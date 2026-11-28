@@ -1,7 +1,7 @@
 # Task 00140: A Clock for an Input (experiment vm-00127)
 
 **Date:** 2026-11-28
-**Status:** Complete (2026-11-28), pending tag `exp/vm-00127` (the owner's word of 2026-11-28): with a clock for an input and memory in its updates the life is in the weights, its large things only (the court's paddle, the food discs; never the ball), and it is read out only when the windows are handed over as memory replayed them. One seed an arm: a look.
+**Status:** Complete, tagged `exp/vm-00127` (2026-11-28; the owner's word of 2026-11-28): with a clock for an input and memory in its updates the life is in the weights, its large things only (the court's paddle, the food discs; never the ball), and it is read out only when the windows are handed over as memory replayed them. One seed an arm: a look.
 
 ## Context
 
