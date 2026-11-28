@@ -783,6 +783,15 @@ The skill of a prediction is 1 − its error ÷ the copy's error, both summed ov
 - **Without memory in the update the real pixels do nothing,** and even a life that sees every pixel needs some 40,000 ticks before it reads its frames (.405, .529, .937 of the pictures by thirds).
 - **What it says for the plan:** a model learns to see from memory, not from the present. Updates on the newest window alone make the weights carry the present; updates on windows from all over the life make them read what they are given. And a dream needs little of the world to stay with it, if the model has learnt to read that little: a tenth of the pixels holds the paddle and begins to hold the ball.
 
+**Fast weights for a life that never sees (vm-00130, 2026-11-28; the owner's word; a look on one seed an arm, two for the main arms).** vm-00126's black lives and vm-00128's dreaming lives with vm-00094's fast weights: W = S + F, where F takes its own step from the newest window's gradient alone and decays. The fast step is given what the model is given.
+
+- **With the fast weights the dream comes into step with the world.** With ten times the fast step and no memory in the update the dreaming life holds the court's paddle within 2 px in .776 of the kept pictures, .928 in its last third (another court: .796); vm-00128's dream without them held it in .315. The black frame gains less (.668 against .540).
+- **The disc world is painted for the first time by a model that never sees:** a food disc found near its place in .920 of the dreaming life's pictures, within 2 px in .098.
+- **The size of the fast step counts, not its decay,** and ten times the usual step is about right: 30 times is worse (.645) and 100 times breaks the picture.
+- **With memory in the update only a trace comes back** (the paddle held in at most .075 of the pictures). No ball in any life.
+- **With learning off the dream stands still:** the fast weights carry the step, not the dream.
+- **What it says for the plan:** vm-00126 had it that the weights as they are, updated once a tick and shared with replay, are no memory for moving things, and named fast weights kept apart from replay as the place to try further. Kept apart, they do carry the present: of a paddle to within 2 px, of discs roughly. But apart from replay only: with memory in the same update they do not outweigh what the slow weights answer. And the model's own picture, which was a hindrance without them (vm-00128), is a help with them: it remembers where things are, and the fast weights write the change (my reading). The two ways in for the world, the update here and a few real pixels in vm-00129, are still to be put together.
+
 **The order of work.**
 1. The worlds to watch and the watching option: built and tested on 2026-11-26 (task 00132, `tests/test_watch.py`).
 2. The contract, the exam and the measures, with the adapter for the four transformers and the floors: built on 2026-11-26 (`dev/wm_measures.py`, `tests/test_wm_measures.py`). DreamerV3's adapter is not written.

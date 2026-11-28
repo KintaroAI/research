@@ -49,7 +49,12 @@ HELD = 2.0                      # px: a thing found this near is held (wm_measur
 
 
 def name_of(run):
-    return os.path.basename(run.rstrip("/")).rsplit("_s", 1)[0]
+    """FL1S for FL1S_s1; another seed is named: FL1S, seed 2 (task 00143)."""
+    base = os.path.basename(run.rstrip("/"))
+    name, sep, seed = base.rpartition("_s")
+    if not sep or not seed.isdigit():
+        return base
+    return name if seed == "1" else "%s, seed %s" % (name, seed)
 
 
 def title_of(run):
@@ -65,6 +70,8 @@ def title_of(run):
     elif q > 0.0:   # task 00142: the mix below 1: so many pixels in a hundred are real, the rest the model's own
         real = 100.0 * (1.0 - q)
         dream = ", sees its frames" if real > 99.9 else ", %g real pixel%s in 100" % (round(real, 2), "" if round(real, 2) == 1 else "s")
+    if float(c["online"].get("fast") or 0.0):   # task 00143: the fast weights' decay and step
+        fast += ", fast weights %g x%g" % (float(c["online"]["fast"]), float(c["online"]["fast_k"]))
     return "%s: %s, %s%s%s" % (name_of(run), world, "no replay" if int(c["online"]["batch"]) == 1 else "with replay", dream, fast)
 
 

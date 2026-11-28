@@ -29,7 +29,7 @@ env.reconfigure, before that tick's move; only keys the world lists in RUNTIME (
 metrics carry env_<key>. The frozen tests and videos take inertia and inertia_drag at their last scheduled value (env_at_end).
 Input noise (online.noise_in = q, task 00088): the model acts and trains on frames noised as env.noise does, one draw for all transformers; the world, memory and targets stay clean.
 A clock for an input (online.clock = 1, task 00140): the frame the model is given is a clock (every pixel a counter with its own constant step, back to 0 when it would be 256 or more) and has nothing of the world in it; the targets and memory are the real frames, every stored step keeps its tick, and a replayed step is given the clock of its own tick (RUN/clock.npy: the steps).
-Its own prediction mixed in (online.mix = q, task 00136): each pixel of every frame the model sees comes from its own prediction of that frame with probability q; the targets and memory are the real frames, and the mix is made again at every update. online.mix_noise = r (task 00137): besides, a share r of the pixels is a random grey. A life that only dreams (online.mix = 1, task 00141): every pixel the model is given is its own; with online.pred_score its picture of a tick is that dreamed frame. online.mix_live = 1 (task 00141): an update's newest window is given the frames the model was given while it lived (the life's running dream), not a mix made again.
+Its own prediction mixed in (online.mix = q, task 00136): each pixel of every frame the model sees comes from its own prediction of that frame with probability q; the targets and memory are the real frames, and the mix is made again at every update. online.mix_noise = r (task 00137): besides, a share r of the pixels is a random grey. The fast weights (online.fast, task 00105) for a life given other frames than the real ones (task 00143): with one transformer the fast step is given the newest window as the update gave it (black, the mix, noise); with online.blind and the four pieces it is refused. A life that only dreams (online.mix = 1, task 00141): every pixel the model is given is its own; with online.pred_score its picture of a tick is that dreamed frame. online.mix_live = 1 (task 00141): an update's newest window is given the frames the model was given while it lived (the life's running dream), not a mix made again.
 Clogged channels (online.clog = p, task 00085): about p of the patches of each step are damaged in each transformer's input, its own damage, drawn fresh each time a
 window is used, some for the whole window and some for one step, black or speckled, while the target stays clean. Memory and acting stay clean.
 
@@ -468,6 +468,8 @@ def main():
     if fast and not (0.0 < fast < 1.0 and on["device"] == "cuda" and uni and not (state or on["sf_windows"] or clog or q_in or q_off or delayed)):
         raise ValueError("online.fast needs 0 < fast < 1, the universal model on the GPU, and none of model.state, self-forcing, "
                          "online.clog, online.noise_in, online.off or env.delays")
+    if fast and blind and S > 1:   # task 00143: the fast step is given the newest window as the update gave it only with one transformer
+        raise ValueError("online.fast with online.blind needs one transformer: with the pieces the fast step would be run on the real frames")
     mem_on = bool(on["mem_score"]) and bool(getattr(env_cfg, "view", 0))   # task 00105: memory measured in life
     if on["mem_score"] and not mem_on:
         raise ValueError("online.mem_score needs a world larger than the view (env.view)")
@@ -480,10 +482,10 @@ def main():
             raise ValueError("online.mix is a share of the pixels in (0, 1], online.mix_jacobi at least 1, and online.mix "
                              "and online.mix_noise add to at most 1")
         if (not uni or on["device"] != "cuda" or not on["ring"] or S > 1 or N0 > 1 or q_in or clog or q_off or delayed or blind
-                or panels or state or fast or tok_sur or refresh or lref or on["instinct_h"] > 1 or hasattr(env, "think")
+                or panels or state or tok_sur or refresh or lref or on["instinct_h"] > 1 or hasattr(env, "think")
                 or (on["pred_record"] and not pred_score)):
             raise ValueError("online.mix needs one universal transformer on the GPU with the ring and one body, without noise_in, "
-                             "clog, off, env.delays, blind, panels, model.state, fast, surprise gating, a refreshed value or label, "
+                             "clog, off, env.delays, blind, panels, model.state, surprise gating, a refreshed value or label, "
                              "a lookahead (instinct_h above 1), env.thought or pred_record without pred_score")
     mix_live = bool(on["mix_live"])   # task 00141: an update's newest window as the model was given it while it lived
     if mix_live and not q_mix:
@@ -1067,8 +1069,11 @@ def main():
                     rollouts[("new", 1)] = cuda_lib.Rollout(L, 1, agent.config["img"], next_frames=False, img_w=agent.config["img_w"])
                 ro_new = rollouts[("new", 1)]
                 fill_rollout(ro_new, {k: v[:1] for k, v in rows.items()}, L)
+                new_in = None   # task 00143: the newest window as the update gave it (black, the mix, noise), not the real frames
+                if S == 1 and inputs is not None:
+                    new_in = (np.ascontiguousarray(inputs[0][:1]), np.ascontiguousarray(inputs[1][:1]))
                 for g in gpus:
-                    g.newest_fast(ro_new, fast, on["fast_k"], ppo)
+                    g.newest_fast(ro_new, fast, on["fast_k"], ppo, inputs=new_in)
             if on["profile"] and gpu:   # wait for the updates, so that their time is theirs
                 for g in gpus:
                     g.sync()

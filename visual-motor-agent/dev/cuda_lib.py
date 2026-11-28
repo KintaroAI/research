@@ -362,10 +362,14 @@ class CudaModel:
         use_grad=False: F only decays); the parameters, which hold S + F, change by F's change."""
         _check(lib().vmc_fast_step(self.handle, float(lam), float(k), C.byref(self._pc(ppo_cfg)), int(use_grad)), "fast_step")
 
-    def newest_fast(self, ro, lam, k, ppo_cfg):
+    def newest_fast(self, ro, lam, k, ppo_cfg, inputs=None):
         """Task 00105: the gradient of the newest window's loss alone (ro: a rollout of that one window), then the fast step on
-        it, without waiting for the GPU."""
+        it, without waiting for the GPU. inputs (task 00143): (frames, bodies) [1, T, ...] as the universal model's token
+        inputs instead of the rollout's (set_uni_inputs): what a life that is given other frames than the real ones (black,
+        its own output) gave the newest window; the rollout's frames stay the targets."""
         self.set_batch(*ro.batch())
+        if inputs is not None:
+            self.set_uni_inputs(*inputs)
         pc = C.byref(self._pc(ppo_cfg))
         _check(lib().vmc_loss_and_grads(self.handle, pc), "loss_and_grads")
         _check(lib().vmc_fast_step(self.handle, float(lam), float(k), pc, 1), "fast_step")
