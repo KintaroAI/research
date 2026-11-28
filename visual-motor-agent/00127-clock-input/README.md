@@ -379,7 +379,7 @@ For the discussion the owner announced ("how to replay it properly so we see the
 
 My order would be 2, then 3: a yes or no on whether the ball can be stored, then the cheapest change that should store it.
 
-**The owner's word on the next experiments (2026-11-28, after this report):** "in next experiments we should not use tick number and attempt to restore exact clock back - we should use the clock we have at the moment of execution." As I read it: memory keeps no tick, no clock of a past tick is made again, and whatever the model is run on, a stored chunk in an update included, is given the clock of the moment. Proposals 1 and 2 give a stored chunk the clock of its own tick, as this experiment's lives and its replay do: under that word they are out. 3 and 4 stand. What to run under it is being discussed.
+**The owner's word on the next experiments (2026-11-28, after this report):** "in next experiments we should not use tick number and attempt to restore exact clock back - we should use the clock we have at the moment of execution." As I read it: memory keeps no tick, no clock of a past tick is made again, and whatever the model is run on, a stored chunk in an update included, is given the clock of the moment. Proposals 1 and 2 give a stored chunk the clock of its own tick, as this experiment's lives and its replay do: under that word they are out. 3 and 4 stand. Asked whether a life under that word is the next one, the owner answered with another: a life that only dreams, without a clock ([vm-00128](../00128-only-dreams/README.md)).
 
 ## Files
 

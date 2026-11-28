@@ -29,7 +29,7 @@ env.reconfigure, before that tick's move; only keys the world lists in RUNTIME (
 metrics carry env_<key>. The frozen tests and videos take inertia and inertia_drag at their last scheduled value (env_at_end).
 Input noise (online.noise_in = q, task 00088): the model acts and trains on frames noised as env.noise does, one draw for all transformers; the world, memory and targets stay clean.
 A clock for an input (online.clock = 1, task 00140): the frame the model is given is a clock (every pixel a counter with its own constant step, back to 0 when it would be 256 or more) and has nothing of the world in it; the targets and memory are the real frames, every stored step keeps its tick, and a replayed step is given the clock of its own tick (RUN/clock.npy: the steps).
-Its own prediction mixed in (online.mix = q, task 00136): each pixel of every frame the model sees comes from its own prediction of that frame with probability q; the targets and memory are the real frames, and the mix is made again at every update. online.mix_noise = r (task 00137): besides, a share r of the pixels is a random grey.
+Its own prediction mixed in (online.mix = q, task 00136): each pixel of every frame the model sees comes from its own prediction of that frame with probability q; the targets and memory are the real frames, and the mix is made again at every update. online.mix_noise = r (task 00137): besides, a share r of the pixels is a random grey. A life that only dreams (online.mix = 1, task 00141): every pixel the model is given is its own; with online.pred_score its picture of a tick is that dreamed frame. online.mix_live = 1 (task 00141): an update's newest window is given the frames the model was given while it lived (the life's running dream), not a mix made again.
 Clogged channels (online.clog = p, task 00085): about p of the patches of each step are damaged in each transformer's input, its own damage, drawn fresh each time a
 window is used, some for the whole window and some for one step, black or speckled, while the target stays clean. Memory and acting stay clean.
 
@@ -481,10 +481,13 @@ def main():
                              "and online.mix_noise add to at most 1")
         if (not uni or on["device"] != "cuda" or not on["ring"] or S > 1 or N0 > 1 or q_in or clog or q_off or delayed or blind
                 or panels or state or fast or tok_sur or refresh or lref or on["instinct_h"] > 1 or hasattr(env, "think")
-                or on["pred_record"] or pred_score):
+                or (on["pred_record"] and not pred_score)):
             raise ValueError("online.mix needs one universal transformer on the GPU with the ring and one body, without noise_in, "
                              "clog, off, env.delays, blind, panels, model.state, fast, surprise gating, a refreshed value or label, "
-                             "a lookahead (instinct_h above 1), env.thought or pred_record")
+                             "a lookahead (instinct_h above 1), env.thought or pred_record without pred_score")
+    mix_live = bool(on["mix_live"])   # task 00141: an update's newest window as the model was given it while it lived
+    if mix_live and not q_mix:
+        raise ValueError("online.mix_live is a part of the mix: it needs online.mix")
     clock = bool(on["clock"])   # task 00140: a clock for an input: the frame given is the clock of its tick, nothing of the world
     if clock and (not uni or on["device"] != "cuda" or not on["ring"] or S > 1 or N0 > 1 or blind or q_mix or q_in or clog or q_off
                   or delayed or panels or state or fast or refresh or lref or on["sf_windows"] or on["instinct_h"] > 1
@@ -513,11 +516,14 @@ def main():
         lag = max(lag, 1)
     if panels:   # task 00115: the targets are panel 1 of the 4 steps after each step
         lag = max(lag, 4)
+    if mix_live and lag:   # task 00141: the frames kept are those of the last ctx ticks
+        raise ValueError("online.mix_live needs a newest window that ends at the present tick (no hindsight label, no stored label)")
     rng = np.random.default_rng(args.seed)
     clog_rng = np.random.default_rng([args.seed, 0xC106])   # its own, so that clog = 0 draws what it always drew
     in_rng, act_rng = np.random.default_rng([args.seed, 0x0154]), np.random.default_rng([args.seed, 0x0155])   # task 00088
     mix_rng, mix_act = np.random.default_rng([args.seed, 0x0136]), np.random.default_rng([args.seed, 0x0137])   # task 00136: the updates' masks, the life's
     seen_buf, mix_rec = [], dict(tick=[], real=[], pred=[], mask=[], seen=[])   # the last L - 1 frames as body 0 saw them; online.mix_record
+    live_buf, mix_pic = [], None   # task 00141: the last L frames as body 0 saw them (online.mix_live); the mix's prediction of this tick
     noised = lambda r: ((noise_frames(r["img"], in_rng, q_in), r["drv"]) if q_in   # noqa: E731
                         else (blind_frames(r["img"], blind), r["drv"]) if blind else None)   # task 00118: the blind spot, the same for every piece
     damaged = lambda r: (clog_frames(r["img"], clog_rng, agent.config["patch"], clog, on["clog_long"]), r["drv"]) if clog else None   # noqa: E731
@@ -682,6 +688,9 @@ def main():
                     mix_rec[key].append(v_)
             seen_buf.append(seen)
             del seen_buf[:-(L - 1)]
+            live_buf.append(seen)   # task 00141
+            del live_buf[:-L]
+            mix_pic = p_[..., 0]
             win_in[0] = seen[None, None]
             win["t_mix"] += time.time() - t_m
         if q_in:   # task 00088: one noisy view for every transformer; the ring holds it, memory gets the clean frame
@@ -751,19 +760,22 @@ def main():
             for k in live:
                 gpus[k].uni_ring_move(a)
         if pred_score:   # task 00139: the model's picture of this frame, from the window as it saw it, before it learns from it
-            st_ = gms[0].stm
-            kk = min(st_.n, L - 1)
-            ix = st_.last(kk)
-            w_img = np.concatenate([st_.frames(ix), obs["image"][:1]])[None]
-            if blind:
-                w_img = blind_frames(w_img, blind)
-            if clock:   # task 00140: the window as the model was given it: the clock of each of its ticks, as memory kept them
-                w_img = clock_frames(clock_d, np.concatenate([st_.tick[ix], [tick]]))[None]
-            w_drv = np.concatenate([st_.drv[ix], obs["drives"][:1]])[None].astype(np.float32)
-            w_act = np.concatenate([st_.act[ix], a[:1]])[None].astype(np.float32)
-            w_es = np.concatenate([st_.es[ix], ep_start[:1]])[None].astype(np.uint8)
-            v = gpus[0].forward_uni_step(w_img, w_drv, w_act, w_es, kk, mode=DECODE["pair"])["values_t"][:, see_lay]
-            pf = uni_frame(agent.config, np.clip(v, 0.0, 1.0))[0, ..., 0]
+            if q_mix:   # task 00141: the mix's own prediction of this frame, made above from the frames before as the model saw them
+                pf = mix_pic
+            else:
+                st_ = gms[0].stm
+                kk = min(st_.n, L - 1)
+                ix = st_.last(kk)
+                w_img = np.concatenate([st_.frames(ix), obs["image"][:1]])[None]
+                if blind:
+                    w_img = blind_frames(w_img, blind)
+                if clock:   # task 00140: the window as the model was given it: the clock of each of its ticks, as memory kept them
+                    w_img = clock_frames(clock_d, np.concatenate([st_.tick[ix], [tick]]))[None]
+                w_drv = np.concatenate([st_.drv[ix], obs["drives"][:1]])[None].astype(np.float32)
+                w_act = np.concatenate([st_.act[ix], a[:1]])[None].astype(np.float32)
+                w_es = np.concatenate([st_.es[ix], ep_start[:1]])[None].astype(np.uint8)
+                v = gpus[0].forward_uni_step(w_img, w_drv, w_act, w_es, kk, mode=DECODE["pair"])["values_t"][:, see_lay]
+                pf = uni_frame(agent.config, np.clip(v, 0.0, 1.0))[0, ..., 0]
             real_ = obs["image"][0, ..., 0]
             if see_last is not None:   # the two that need no model: the last real frame, and the mean of all frames so far
                 r64 = real_.astype(np.float64)
@@ -1019,7 +1031,18 @@ def main():
                         win["stats_k"][k].append(s_)
             elif gpu:
                 inputs = seen_in if seen_in is not None else noised(rows) if q_in or blind else damaged(rows)
-                if q_mix:   # task 00136: every window's mix made again from its first frame on, with the model as it is now
+                if q_mix and mix_live:   # task 00141: the newest window as the model was given it while it lived; the others made again
+                    t_m = time.time()
+                    if len(live_buf) != L or ce_n != 1:
+                        raise RuntimeError("online.mix_live: the frames of the last %d ticks are not all kept" % L)
+                    made = [np.stack(live_buf)[None]]
+                    if len(rows["img"]) > 1:
+                        made.append(mix_inputs(gpu, rows["img"][1:], rows["drv"][1:], rows["act"][1:], rows["es"][1:], mix_rng, q_mix,
+                                               int(on["mix_jacobi"]), noise=q_noise)[0])
+                    inputs = (np.concatenate(made), rows["drv"])
+                    win["t_mix"] += time.time() - t_m
+                    t_ += time.time() - t_m
+                elif q_mix:   # task 00136: every window's mix made again from its first frame on, with the model as it is now
                     t_m = time.time()
                     inputs = (mix_inputs(gpu, rows["img"], rows["drv"], rows["act"], rows["es"], mix_rng, q_mix, int(on["mix_jacobi"]),
                                          noise=q_noise)[0], rows["drv"])

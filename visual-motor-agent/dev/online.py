@@ -195,8 +195,10 @@ DEFAULT_ONLINE = dict(steps=200_000, batch=8, replay=100_000, explore_gain=0.02,
                       # as it is then. mix_record: body 0's first and last so many ticks, as real, predicted, mask and seen
                       # (mix_frames.npz). mix_noise (task 00137): besides, this share of the pixels is a random grey, drawn
                       # anew whenever the mix is made (a pixel is the prediction's, a random grey, or the real one: three
-                      # shares that add to 1)
-                      mix=0.0, mix_jacobi=2, mix_record=0, mix_noise=0.0,
+                      # shares that add to 1). mix = 1 (task 00141): a life that only dreams; no pixel of a real frame is
+                      # given. mix_live (task 00141): 1 = an update's newest window is given the frames the model was given
+                      # while it lived (the life's running dream); only the replayed windows are made again
+                      mix=0.0, mix_jacobi=2, mix_record=0, mix_noise=0.0, mix_live=0,
                       # task 00059 (lifetime.py, the universal model with model.band_n = S): 1 = all S pieces in one
                       # lifetime, one world and one body; each piece its own weights; the body's move from theirs by
                       # piece_rule: mean, max (per axis the proposal of the largest magnitude) or gain (the move of the

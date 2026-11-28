@@ -90,9 +90,8 @@ def test_the_frames_kept(tmp_path):
 
 @pytest.mark.parametrize("sets, config", [(["online.pred_score=1"], "W_discs.json"), (["online.pred_score=1", "online.ring=0"], "W1_discs.json"),
                                           (["online.pred_every=10", "online.pred_record=4"], "W1_discs.json"),
-                                          (["online.pred_score=1", "online.mix=0.5"], "W1_discs.json"),
                                           (["online.pred_score=1", "online.sf_windows=2"], "W1_discs.json")],
-                         ids=["four transformers", "no ring", "pred_every alone", "the mix", "self-forcing"])
+                         ids=["four transformers", "no ring", "pred_every alone", "self-forcing"])   # with the mix: task 00141, test_only_dreams.py
 def test_what_it_is_refused_with(tmp_path, sets, config):
     r = life(tmp_path / "run", ["online.steps=8", "online.log_every=8"] + sets, config=config, ok=False)
     assert "ValueError" in r.stderr
