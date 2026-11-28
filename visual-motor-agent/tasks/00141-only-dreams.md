@@ -1,7 +1,7 @@
 # Task 00141: A Life That Only Dreams (experiment vm-00128)
 
 **Date:** 2026-11-28
-**Status:** Complete (2026-11-28), pending tag `exp/vm-00128` (the owner's word of 2026-11-28): the dream does not come into step with the world; fed its own output the model follows the court's paddle worse than fed a black frame, and with learning off the dream stands still. One seed an arm: a look.
+**Status:** Complete, tagged `exp/vm-00128` (2026-11-28; the owner's word of 2026-11-28): the dream does not come into step with the world; fed its own output the model follows the court's paddle worse than fed a black frame, and with learning off the dream stands still. One seed an arm: a look.
 
 ## Context
 

@@ -2,7 +2,7 @@
 
 **Date:** 2026-11-28
 **Status:** Complete (one seed an arm: a look, not a measurement)
-**Source:** `dev/` (pending tag `exp/vm-00128`)
+**Source:** `exp/vm-00128` (code: `visual-motor-agent/dev/`)
 **Outputs:** `~/data/research/visual-motor-agent/exp_00128/`
 **Task plan:** [`../tasks/00141-only-dreams.md`](../tasks/00141-only-dreams.md)
 
