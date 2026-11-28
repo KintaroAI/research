@@ -12,6 +12,22 @@ online.pred_record it keeps the real frame and the picture at its first and last
     ./venv/bin/python pred_show.py strip RUN -o PNG               the real frame and the picture at a few ticks
     ./venv/bin/python pred_show.py video RUN [RUN ...] -o MP4     the kept ticks as a time-lapse, a life a pair of panels
 
+Task 00140 (a clock for an input, online.clock): the life replayed out of its last weights. The model with learning
+off is given again what the life gave it at every tick from the first on (the clock of that tick) and paints each
+tick's frame; the world is made again from the life's seed, so every picture stands beside the real frame of its tick.
+
+    ./venv/bin/python pred_show.py replay RUN [--window chunk] [--body mean] [--decode mean] [--extra 2000]
+                                                                  (GPU) RUN/wm/replay*.npz, replay*_frames.npz
+    ./venv/bin/python pred_show.py replay RUN --how sliding chunk alone chunk+mean     several replays, the world made once
+    ./venv/bin/python pred_show.py replayed RUN [RUN ...] [--window chunk] [--body mean] [--decode mean] [--by step]
+                                                                  the replay's tables (Markdown)
+    ./venv/bin/python pred_show.py film RUN[@HOW][:LABEL] ... -o MP4     stretches of the life: the clock, the world, each replay
+    ./venv/bin/python pred_show.py filmstrip RUN[@HOW][:LABEL] ... -o PNG   the same at a few ticks
+    ./venv/bin/python pred_show.py held RUN[@HOW][:LABEL] ... -o PNG     the things held in the replay over the life
+    ./venv/bin/python pred_show.py ways RUN [RUN ...]             every replay made of the lives, the whole life in a row
+
+HOW names a replay: words joined by '+', chunk, sliding or alone, meanbody, mean (CB_s1@chunk+mean).
+
 An error is shown as the root of its mean a pixel, in grey levels (rms); skill is 1 - the picture's summed squared
 error / the other's, so 0 is level with it and below 0 worse.
 """
@@ -27,6 +43,9 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 BACK = 64                       # `after` starts this many ticks before the life's end, where the kept frames are
 LR = 0.0003                     # the watching configs' learning rate (a title names a larger one)
 WINDOWS = ((1, 8), (9, 64), (65, 512), (513, 2000))   # ticks after the life's end, in the tables
+BACKS = ((1, 8), (9, 64), (65, 512), (513, 4096), (4097, 32768), (32769, None))   # task 00140: ticks back from the life's last (it is 1)
+OTHER = 500                     # the replay's control: each picture read against the world OTHER ticks later
+HELD = 2.0                      # px: a thing found this near is held (wm_measures)
 
 
 def name_of(run):
@@ -149,25 +168,47 @@ def court_things(run, first=1000):
         return None
     z = np.load(os.path.join(run, "pred_frames.npz"))
     keep = z["tick"] >= first
-    real, pred = z["real"][keep], z["pred"][keep]
+    return court_read(c, z["real"][keep], z["pred"][keep])
+
+
+def paddle_place(c, f):
+    """The court's paddle in frames f [n, S, S]: the mean column of the pixels of its first row above the level between
+    the background and the paddle's grey (nan: none)."""
+    S = f.shape[-1]
+    bright = f[:, int(c.paddle_y), c.wall:S - c.wall] > (c.bg + c.paddle_grey) / 2.0   # [n, columns inside the walls]
+    n = bright.sum(1)
+    return np.where(n > 0, (bright * np.arange(c.wall, S - c.wall)[None]).sum(1) / np.maximum(n, 1), np.nan)
+
+
+def court_read(c, real, pred):
+    """court_things on frames: the real ones [n, S, S] and the pictures of them."""
     S = real.shape[1]
-    row, level = int(c.paddle_y), (c.bg + c.paddle_grey) / 2.0
-
-    def place(f):
-        bright = f[:, row, c.wall:S - c.wall] > level                                  # [n, columns inside the walls]
-        n = bright.sum(1)
-        return np.where(n > 0, (bright * np.arange(c.wall, S - c.wall)[None]).sum(1) / np.maximum(n, 1), np.nan)
-
-    pr, pp = place(real), place(pred)
+    row = int(c.paddle_y)
+    pr, pp = paddle_place(c, real), paddle_place(c, pred)
     both = (pr == pr) & (pp == pp)
     d = np.abs(pp[both] - pr[both])
     still = np.abs(pr[pr == pr] - np.nanmean(pr))
     zone = np.zeros((S, S), bool)
     zone[c.wall:row, c.wall:S - c.wall] = True
     zone[row + int(c.paddle_h):, c.wall:S - c.wall] = True
-    return dict(n=int(keep.sum()), paddle=float((pp == pp).mean()), off=float(np.median(d)) if len(d) else float("nan"),
+    return dict(n=int(len(real)), paddle=float((pp == pp).mean()), off=float(np.median(d)) if len(d) else float("nan"),
                 within2=float((d <= 2).mean()) if len(d) else float("nan"), within6=float((d <= 6).mean()) if len(d) else float("nan"),
                 still=float(np.median(still)), ball=float(((pred > (c.bg + c.ball_grey) / 2.0) & zone[None]).any((1, 2)).mean()))
+
+
+def given_frames(run, info, frames, ticks, whole=False):
+    """What a life gives its model for the world's frames [n, S, S] of its ticks [n], three channels: the clock of
+    those ticks (online.clock, task 00140: nothing of the frames), black in the blind box (online.blind), else the
+    frames. whole: the real frames, whatever the life gave."""
+    from online import blind_frames, clock_frames, clock_steps
+    on = info["config"]["online"]
+    if on.get("clock") and not whole:
+        d = np.load(os.path.join(run, "clock.npy")).astype(np.int64)
+        if (d != clock_steps(info["seed"], *d.shape)).any():
+            raise ValueError("%s: clock.npy is not the clock of seed %d" % (run, info["seed"]))
+        return clock_frames(d, ticks)
+    img = np.repeat(np.asarray(frames)[..., None], 3, -1)
+    return blind_frames(img, on["blind"]) if on.get("blind") and not whole else img
 
 
 def after(run, ticks=2000, step=None, chunk=64, decode="pair", whole=False):
@@ -182,9 +223,9 @@ def after(run, ticks=2000, step=None, chunk=64, decode="pair", whole=False):
     import cuda_lib
     import wm_measures as W
     from lifetime import ckpt_name
-    from online import DECODE, blind_frames, uni_frame
+    from online import DECODE, uni_frame
     info = json.load(open(os.path.join(run, "info.json")))
-    on, steps = info["config"]["online"], int(info["config"]["online"]["steps"])
+    steps = int(info["config"]["online"]["steps"])
     step = steps if step is None else int(step)
     back = min(BACK, step - 8)                       # a short life: as far back as it goes
     exam = W.Exam(info["config"]["env"], seed=info["seed"], copies=1, skip=step - back, ticks=back + ticks + 8)
@@ -199,9 +240,7 @@ def after(run, ticks=2000, step=None, chunk=64, decode="pair", whole=False):
     c = agent.config
     L, lay = c["ctx"], agent_lib.uni_layout(c)["patch"] - 1
     idx = np.arange(L - 1, exam.T)                   # every tick with a whole window before it
-    img = np.repeat(exam.frames[0][..., None], 3, -1)
-    if on.get("blind") and not whole:
-        img = blind_frames(img, on["blind"])
+    img = given_frames(run, info, exam.frames[0], step + np.arange(exam.T) - j, whole)   # index j is the life's tick `step`
     err, cop = [], []
     for i in range(0, len(idx), chunk):
         t = idx[i:i + chunk]
@@ -221,6 +260,480 @@ def after(run, ticks=2000, step=None, chunk=64, decode="pair", whole=False):
     json.dump(res, open(p + ".tmp", "w"))
     os.replace(p + ".tmp", p)
     return res
+
+
+# ------------------------------------------------------------------ task 00140: the life replayed out of its last weights
+def replay_name(window="sliding", body="lived", decode="pair"):
+    return ("replay" + ("" if window == "sliding" else "_" + window) + ("" if body == "lived" else "_" + body + "body")
+            + ("" if decode == "pair" else "_" + decode))
+
+
+def grey_at_things(exam, frames, shift=0, chunk=1024):
+    """What frames [T, S, S] hold where the things are: [things, T], the mean grey over the pixels each thing paints at
+    tick index i + shift (nan: the thing is not there whole, or the index is past the world's end)."""
+    T = len(frames)
+    out = np.full((len(exam.things(np.zeros(1, int), np.zeros(1, int))), T), np.nan)
+    for i in range(0, T - shift, chunk):
+        j = np.arange(i, min(i + chunk, T - shift))
+        ths = exam.things(np.zeros(len(j), int), j + shift)
+        for k, th in enumerate(ths):
+            m = th["shape"] & th["paintable"]
+            n = m.sum((1, 2))
+            out[k, j] = np.where(th["ok"] & (n > 0), (frames[j] * m).sum((1, 2)) / np.maximum(n, 1), np.nan)
+    return out
+
+
+def lifes_world(run, ticks):
+    """The life's own world made again from its seed, from the life's first tick on: a wm_measures.Exam of one copy
+    whose index i is tick i + 1, checked against every frame the life kept (pred_frames.npz, where there is one).
+    Returns the exam and the number of kept frames checked."""
+    import wm_measures as W
+    info = json.load(open(os.path.join(run, "info.json")))
+    exam = W.Exam(info["config"]["env"], seed=info["seed"], copies=1, skip=0, ticks=int(ticks))
+    p, n = os.path.join(run, "pred_frames.npz"), 0
+    if os.path.exists(p):
+        z = np.load(p)
+        keep = z["tick"] <= exam.T
+        if (exam.frames[0, z["tick"][keep] - 1] != z["real"][keep]).any():
+            raise ValueError("%s: the world made again from seed %d is not the life's (its kept frames differ)" % (run, info["seed"]))
+        n = int(keep.sum())
+    return exam, n
+
+
+def replay(run, extra=2000, step=None, chunk=64, window="sliding", body="lived", decode="pair", world=None):
+    """The life replayed out of its last weights (the owner, task 00140: "do a replay and video"). The model with
+    learning off is given again, for every tick from the life's first on, what the life gave it (given_frames: with
+    online.clock the clock of each tick, nothing of the world; the null moves) and paints each tick's frame from the
+    token before each patch, as online.pred_score does in the life. `extra` ticks after the life's end follow: ticks
+    it never lived. The world is made again from the life's seed (lifes_world), so every picture stands beside the
+    real frame of its tick.
+
+    window: how a tick's window is handed over.
+      sliding  the tick and the ctx - 1 ticks before it, the picture read at the window's last step: as the life acts
+               and as it scored its own pictures;
+      chunk    the life cut into the chunks long-term memory holds (ticks 1..ctx, ctx + 1..2 ctx, ...), every tick's
+               picture read at its own step of its chunk: the very windows the updates replayed;
+      alone    every tick by itself, a window of one step with no tick before it: is a tick recalled from its own
+               clock, or from the window it was stored in?
+    body: 'lived' the body's real values, as the life gave them (in the court its hunger is the score); 'mean' their
+    mean over the life at every tick, so that nothing of the world is given at all.
+
+    decode: 'pair' the sharp picture; 'mean' every pixel's expected value, which keeps what the sharp decoding rounds
+    away (a thing the model holds possible at a place shows there as a grey above the background's).
+
+    Writes RUN/wm/<name>.npz (by tick: err, copy, mean, scene, other: the summed squared error a frame of the picture,
+    of the last real frame, of the life's mean frame, of its median frame (the scenery), and of the picture against
+    the real frame OTHER ticks later; the reader's dist and found for every thing, and the same against the world
+    OTHER ticks later; grey, grey_other, grey_scene: the picture's mean grey where each thing is, where it is OTHER
+    ticks later, and the scenery's there; the court's painted ball and paddle) and RUN/wm/<name>_frames.npz (tick,
+    real, pred). world: lifes_world's result for this life and length, to make the world once for several replays."""
+    import agent_lib
+    import cuda_lib
+    import wm_measures as W
+    from lifetime import ckpt_name
+    from online import DECODE, uni_frame
+    from world import make_config
+    if window not in ("sliding", "chunk", "alone") or body not in ("lived", "mean"):
+        raise ValueError("window is 'sliding', 'chunk' or 'alone', body 'lived' or 'mean'")
+    info = json.load(open(os.path.join(run, "info.json")))
+    steps = int(info["config"]["online"]["steps"])
+    step = steps if step is None else int(step)
+    exam, checked = world or lifes_world(run, steps + int(extra))
+    if exam.T != steps + int(extra):
+        raise ValueError("the world given has %d ticks, not %d" % (exam.T, steps + int(extra)))
+    T, real = exam.T, exam.frames[0]
+    tick = np.arange(1, T + 1)
+    img = given_frames(run, info, real, tick)
+    bod = exam.body[0].copy()
+    if body == "mean":
+        bod[:] = exam.body[0][:steps].mean(0)
+    act, es = np.zeros((T, 3), np.float32), np.zeros(T, np.uint8)
+    es[0] = 1                                         # the life's first tick starts its only episode
+    agent = agent_lib.Agent.load(os.path.join(run, ckpt_name(step, 0, 1)))
+    model = cuda_lib.CudaModel(agent)
+    c = agent.config
+    L, lay = c["ctx"], agent_lib.uni_layout(c)["patch"] - 1
+    pred = np.zeros_like(real)
+
+    def paint(win, t):                                # windows [n, k] of indices: the picture of their step t
+        o = model.forward_uni_step(img[win], bod[win], act[win], es[win], t, mode=DECODE[decode])
+        return uni_frame(c, np.clip(o["values_t"][:, lay], 0.0, 1.0))[..., 0]
+
+    if window == "sliding":
+        for i in range(min(L - 1, T)):                # the life's first ticks: the window is what there is
+            pred[i] = paint(np.arange(i + 1)[None], i)[0]
+        idx = np.arange(L - 1, T)
+        for j in range(0, len(idx), chunk):
+            t = idx[j:j + chunk]
+            pred[t] = paint(t[:, None] + np.arange(-(L - 1), 1)[None], L - 1)
+    elif window == "alone":
+        for j in range(0, T, chunk * L):              # as many tokens a pass as the windows of ctx steps have
+            t = np.arange(j, min(j + chunk * L, T))
+            pred[t] = paint(t[:, None], 0)
+    else:
+        first = np.arange(T // L) * L
+        for j in range(0, len(first), chunk):
+            w = first[j:j + chunk, None] + np.arange(L)[None]
+            for k in range(L):
+                pred[w[:, k]] = paint(w, k)
+        if T % L:                                     # the ticks left over: a shorter chunk
+            w = np.arange(T - T % L, T)[None]
+            for k in range(w.shape[1]):
+                pred[w[0, k]] = paint(w, k)[0]
+    model.close()
+    agent.close()
+
+    def sq(a, b):                                     # the summed squared error a frame (whole grey levels), in parts
+        out = []
+        for i in range(0, len(b), 4096):
+            d = a[i:i + 4096].astype(np.int16) - b[i:i + 4096]
+            out.append(np.einsum("ijk,ijk->i", d, d, dtype=np.int64))
+        return np.concatenate(out).astype(np.float64)
+
+    nan = np.full(T, np.nan)
+    err = sq(pred, real)
+    cop = np.concatenate([[np.nan], sq(real[:-1], real[1:])])
+    mean_frame = np.rint(real[:steps].mean(0, dtype=np.float64)).astype(np.uint8)
+    scene_frame = np.rint(np.median(real[:steps:max(1, steps // 6000)], 0)).astype(np.uint8)   # the scenery: every pixel's median
+    mean, scene = sq(np.broadcast_to(mean_frame, real.shape), real), sq(np.broadcast_to(scene_frame, real.shape), real)
+    other = nan.copy()
+    if T > OTHER:
+        other[:T - OTHER] = sq(pred[:T - OTHER], real[OTHER:])
+    e0, s0 = np.zeros(1, int), np.array([-1])
+    dist, found, kinds = W.read_things(exam, e0, s0, pred[None])
+    dist, found = dist[:, 0], found[:, 0]                                             # [things, T]
+    dist_o, found_o = np.full(dist.shape, np.nan), np.zeros(found.shape, bool)
+    if T > OTHER:                                     # each picture read against the things OTHER ticks later
+        d_, f_, _ = W.read_things(exam, e0, s0, np.roll(pred, OTHER, 0)[None])
+        dist_o[:, :T - OTHER], found_o[:, :T - OTHER] = d_[:, 0, OTHER:], f_[:, 0, OTHER:]
+    res = dict(tick=tick, err=err, copy=cop, mean=mean, scene=scene, other=other, dist=dist, found=found, dist_other=dist_o,
+               found_other=found_o, kinds=np.array(kinds), steps=steps, step=step, checked=checked, pixels=real[0].size,
+               grey=grey_at_things(exam, pred), grey_other=grey_at_things(exam, pred, OTHER),
+               grey_scene=grey_at_things(exam, np.broadcast_to(scene_frame, real.shape)))
+    cfg = make_config(info["config"]["env"])
+    if exam.kind == "breakout":
+        b = W.court_balls(exam, pred[None])
+        res.update(blob=np.array(b["ball"]) > 0.5, bright=np.array(b["any"]) > 0.5,
+                   pad_real=paddle_place(cfg, real), pad_pred=paddle_place(cfg, pred))
+    os.makedirs(os.path.join(run, "wm"), exist_ok=True)
+    name = replay_name(window, body, decode)
+    for tail, data in (("", res), ("_frames", dict(tick=tick, real=real, pred=pred))):
+        p = os.path.join(run, "wm", name + tail + ".npz")
+        np.savez_compressed(p + ".tmp.npz", **data)
+        os.replace(p + ".tmp.npz", p)
+    return res
+
+
+def replay_windows(steps, tick):
+    """[(label, mask)] over a replay's ticks: the whole life, then by ticks back from its last tick (which is 1 back),
+    then the ticks after its end."""
+    back, past = steps - tick + 1, tick - steps
+    out = [("the whole life", back >= 1)]
+    for lo, hi in BACKS:
+        m = (back >= lo) & ((back <= hi) if hi else True)
+        if m.any():
+            out.append(("the last %d ticks" % hi if lo == 1 else "{:,} to {:,} back".format(lo, hi) if hi else "{:,} back and more".format(lo), m))
+    for lo, hi in WINDOWS:
+        m = (past >= lo) & (past <= hi)
+        if m.any():
+            out.append(("{:,} to {:,} after the end".format(lo, hi), m))
+    return out
+
+
+def follows(a, b):
+    """How one place follows another over ticks: their correlation where both are there (nan: too few, or one stands)."""
+    ok = (a == a) & (b == b)
+    if ok.sum() < 3 or np.std(a[ok]) == 0 or np.std(b[ok]) == 0:
+        return float("nan")
+    return float(np.corrcoef(a[ok], b[ok])[0, 1])
+
+
+def replay_read(run, window="sliding", body="lived", decode="pair", masks=None):
+    """A replay's numbers by window of ticks: a list of dicts (label, n, the errors as rms a pixel, and by kind of
+    thing the ticks it is there, the shares found and held, the same against the world OTHER ticks later; the
+    court: the pictures with a painted ball and with a painted paddle, the paddle's place off, and how the painted
+    place follows the real one over the window's ticks: their correlation, and against the paddle OTHER ticks later)."""
+    z = np.load(os.path.join(run, "wm", replay_name(window, body, decode) + ".npz"))
+    steps, px, kinds = int(z["steps"]), int(z["pixels"]), [str(k) for k in z["kinds"]]
+    rows = []
+    for label, m in (masks(steps, z["tick"]) if masks else replay_windows(steps, z["tick"])):
+        r = dict(label=label, n=int(m.sum()), things={})
+        for key in ("err", "copy", "mean", "scene", "other"):
+            v = z[key][m]
+            r[key] = rms(float(np.nanmean(v)), px) if (v == v).any() else float("nan")
+        for kind in dict.fromkeys(kinds):
+            i = [j for j, k in enumerate(kinds) if k == kind]
+            d, f, do, fo = z["dist"][i][:, m], z["found"][i][:, m], z["dist_other"][i][:, m], z["found_other"][i][:, m]
+            there, there_o = d == d, do == do
+            r["things"][kind] = dict(there=int(there.sum()), found=float(f[there].mean()) if there.any() else float("nan"),
+                           held=float((f & (d <= HELD))[there].mean()) if there.any() else float("nan"),
+                           held_other=float((fo & (do <= HELD))[there_o].mean()) if there_o.any() else float("nan"))
+            if "grey" in z:   # the picture's grey where the thing is, where it is OTHER ticks later, and the scenery's there
+                g, go, gs = z["grey"][i][:, m], z["grey_other"][i][:, m], z["grey_scene"][i][:, m]
+                r["things"][kind].update(grey=float(np.nanmean(g)) if (g == g).any() else float("nan"),
+                                         grey_other=float(np.nanmean(go)) if (go == go).any() else float("nan"),
+                                         grey_scene=float(np.nanmean(gs)) if (gs == gs).any() else float("nan"))
+        if "blob" in z:
+            ball = z["dist"][kinds.index("ball")][m]
+            pr, pp = z["pad_real"][m], z["pad_pred"][m]
+            both = (pr == pr) & (pp == pp)
+            off = np.abs(pp[both] - pr[both])
+            later = np.flatnonzero(m) + OTHER                                          # the same pictures beside the paddle OTHER ticks later
+            later = later[later < len(z["tick"])]
+            r.update(painted=float(z["blob"][m].mean()), painted_none=float(z["blob"][m][ball != ball].mean()) if (ball != ball).any() else float("nan"),
+                     pad_painted=float((pp == pp).mean()), pad_off=float(np.median(off)) if len(off) else float("nan"),
+                     pad_r=follows(pp, pr), pad_r_other=follows(z["pad_pred"][later - OTHER], z["pad_real"][later]))
+        rows.append(r)
+    return rows
+
+
+def chunk_steps(steps, tick, L=8):
+    """[(label, mask)]: the life's ticks by their step in their chunk of L (the chunks long-term memory holds)."""
+    return [("step %d of its chunk" % (k + 1), (tick <= steps) & ((tick - 1) % L == k)) for k in range(L)]
+
+
+def life_parts(steps, tick, n=12):
+    """[(label, mask)]: the life's ticks in n equal parts, the oldest first."""
+    edge = np.linspace(0, steps, n + 1).astype(int)
+    return [("{:,} to {:,}".format(a + 1, b), (tick > a) & (tick <= b)) for a, b in zip(edge[:-1], edge[1:])]
+
+
+def replayed(runs, window="sliding", body="lived", decode="pair", by="age"):
+    """Markdown: the replays of some lives. by: 'age' (the whole life, by ticks back from its last tick, and after its
+    end), 'step' (the life's ticks by their step in their chunk of 8), 'part' (the life in 12 equal parts)."""
+    how = dict(sliding="each tick with the 7 before it, as the life acts", chunk="the chunks of 8 ticks as memory replays them",
+               alone="each tick alone, no tick before it")[window]
+    how += "" if body == "lived" else "; the body's values held at their mean"
+    how += "" if decode == "pair" else "; the picture as every pixel's expected value"
+    masks = dict(age=None, step=chunk_steps, part=life_parts)[by]
+    ticks = dict(age="Ticks", step="Ticks of the life", part="Ticks of the life")[by]
+    text = ["### The life replayed out of its last weights (%s)\n" % how,
+            "| Life | %s | Frames | The replayed picture, rms | Against the world %d ticks later, rms | The scenery, rms | The mean frame, rms | Copy, rms |" % (ticks, OTHER),
+            "|---|---|---|---|---|---|---|---|"]
+    got = [(run, replay_read(run, window, body, decode, masks)) for run in runs
+           if os.path.exists(os.path.join(run, "wm", replay_name(window, body, decode) + ".npz"))]
+    for run, rows in got:
+        for r in rows:
+            text.append("| %s | %s | %s | %s | %s | %s | %s | %s |" % (name_of(run), r["label"], "{:,}".format(r["n"]), f1(r["err"]), f1(r["other"]),
+                                                                    f1(r["scene"]), f1(r["mean"]), f1(r["copy"])))
+    kinds = [k for k in ("paddle", "ball", "food", "poison") if any(k in rows[0]["things"] for _, rows in got)]
+    for kind in kinds:
+        grey = any("grey" in rows[0]["things"].get(kind, {}) for _, rows in got)
+        text += ["", "### The %s in the replayed pictures (held: found within %d px of its true place; the same pictures against the world %d ticks later)\n" % (
+            kind, int(HELD), OTHER),
+            "| Life | %s | There | Found anywhere near | Held | Held, against the world %d ticks later |%s" % (
+                ticks, OTHER, " The picture's grey where it is | Where it is %d ticks later | The scenery's grey there |" % OTHER if grey else ""),
+            "|---|---|---|---|---|---|" + ("---|---|---|" if grey else "")]
+        for run, rows in got:
+            for r in rows:
+                if kind in r["things"]:
+                    k = r["things"][kind]
+                    text.append("| %s | %s | %s | %s | %s | %s |" % (name_of(run), r["label"], "{:,}".format(k["there"]), f3(k["found"]), f3(k["held"]),
+                                                              f3(k["held_other"]))
+                                + (" %s | %s | %s |" % (f1(k["grey"]), f1(k["grey_other"]), f1(k["grey_scene"])) if grey else ""))
+    if any("painted" in rows[0] for _, rows in got):
+        text += ["", "### The court: what is painted\n",
+                 "| Life | %s | Pictures with a ball | Pictures with a ball where the world has none | Pictures with a paddle | The paddle's place off, median px "
+                 "| The painted paddle's place with the real one's, correlation | With the real one's %d ticks later |" % (ticks, OTHER),
+                 "|---|---|---|---|---|---|---|---|"]
+        for run, rows in got:
+            for r in rows:
+                if "painted" in r:
+                    text.append("| %s | %s | %s | %s | %s | %s | %s | %s |" % (name_of(run), r["label"], f3(r["painted"]), f3(r["painted_none"]),
+                                                                    f3(r["pad_painted"]), f1(r["pad_off"]), f2s(r["pad_r"]), f2s(r["pad_r_other"])))
+    return "\n".join(text) + "\n"
+
+
+WAYS = (("chunk", "lived", "pair"), ("sliding", "lived", "pair"), ("alone", "lived", "pair"), ("chunk", "mean", "pair"),
+        ("sliding", "mean", "pair"), ("chunk", "lived", "mean"))
+
+
+def way_name(window, body, decode):
+    return (dict(chunk="in memory's chunks", sliding="as the life acts", alone="each tick alone")[window]
+            + (", the body's values held" if body == "mean" else "") + (", as expected values" if decode == "mean" else ""))
+
+
+def ways(runs):
+    """Markdown: every replay made of some lives, the whole life in a row: the picture's error and the things held, a
+    table a world (its kinds of things)."""
+    text, got = [], {}
+    for run in runs:
+        for w in WAYS:
+            if os.path.exists(os.path.join(run, "wm", replay_name(*w) + ".npz")):
+                r = replay_read(run, *w)[0]
+                got.setdefault(tuple(r["things"]), []).append((run, w, r))
+    for kinds, rows in got.items():
+        text += ["### The whole life, every way of replaying it: %s\n" % " and ".join("the " + k for k in kinds),
+                 "| Life | The windows handed over | The replayed picture, rms | The scenery, rms |" + "".join(
+                     " The %s held | Against the world %d ticks later |" % (k, OTHER) for k in kinds),
+                 "|---|---|---|---|" + "---|---|" * len(kinds)]
+        for run, w, r in rows:
+            text.append("| %s | %s | %s | %s |" % (name_of(run), way_name(*w), f1(r["err"]), f1(r["scene"])) + "".join(
+                " %s | %s |" % (f3(r["things"][k]["held"]), f3(r["things"][k]["held_other"])) for k in kinds))
+        text.append("")
+    return "\n".join(text)
+
+
+def stretches_of(steps, last, span):
+    """The stretches a film shows: the life's first ticks, its middle, its last ticks, and the ticks after its end."""
+    out = [("the life's first ticks", 1), ("the middle of the life", max(1, steps // 2 - span // 2 + 1)), ("the life's last ticks", max(1, steps - span + 1))]
+    if last >= steps + span:
+        out.append(("after the life's end: ticks it never lived", steps + 1))
+    return out
+
+
+def panel_of(spec, window="sliding", body="lived", decode="pair"):
+    """RUN[@HOW][:LABEL] -> (run, window, body, decode, label). HOW is words joined by '+': chunk, sliding or alone (how
+    the windows are handed over), meanbody (the body's values held at their mean), mean (every pixel's expected value);
+    what it does not say is as given. The label, if none: whose weights paint the panel and how."""
+    run, _, label = spec.partition(":")
+    run, _, how = run.partition("@")
+    for word in [w for w in how.split("+") if w]:
+        if word in ("chunk", "sliding", "alone"):
+            window = word
+        elif word == "meanbody":
+            body = "mean"
+        elif word in ("mean", "pair"):
+            decode = word
+        else:
+            raise ValueError("a replay is named by chunk, sliding, alone, meanbody, mean: not '%s'" % word)
+    if not label:
+        label = "%s, %s" % (name_of(run), dict(chunk="in memory's chunks", sliding="as the life acts", alone="each tick alone")[window])
+        label += (", body held" if body == "mean" else "") + (", expected values" if decode == "mean" else "")
+    return run, window, body, decode, label
+
+
+def film_parts(specs, window, body, decode):
+    """The panels' replays (panel_of) and their lives' settings; the lives must share their world."""
+    panels = [panel_of(sp, window, body, decode) for sp in specs]
+    zs = [np.load(os.path.join(r, "wm", replay_name(w, b, d) + "_frames.npz")) for r, w, b, d, _ in panels]
+    info = json.load(open(os.path.join(panels[0][0], "info.json")))
+    tick, real = zs[0]["tick"], zs[0]["real"]
+    if any(len(z["tick"]) != len(tick) or (z["real"] != real).any() for z in zs[1:]):
+        raise ValueError("the lives do not share their world")
+    shown = [("the world", real)] + [(p[4], z["pred"]) for p, z in zip(panels, zs)]
+    if info["config"]["online"].get("clock"):
+        shown.insert(0, ("what the model is given", given_frames(panels[0][0], info, None, tick)[..., 0]))
+    return shown, len(zs), tick, int(info["config"]["online"]["steps"])
+
+
+def film(specs, path, span=160, scale=3, fps=12, window="sliding", body="lived", decode="pair", stretches=None):
+    """The video of a replay: for stretches of the life (stretches_of, or [(title, first tick)]) what the model is
+    given (the clock, where the life had one), the world's own film, and the replayed pictures of every panel
+    (panel_of: RUN[@HOW][:LABEL]). Returns the number of frames."""
+    from PIL import Image, ImageDraw
+    import wm_video as V
+    panels, n, tick, steps = film_parts(specs, window, body, decode)
+    stretches = stretches or stretches_of(steps, int(tick[-1]), span)
+    S = panels[0][1].shape[1] * scale
+    PAD, GAP, TOP, HEAD = 10, 8, 46, 22
+    w, h = 2 * PAD + len(panels) * S + (len(panels) - 1) * GAP, 2 * PAD + TOP + HEAD + S
+    w, h = w + (-w) % 8, h + (-h) % 8                 # the encoder's blocks
+    f, small = V.font(14), V.font(12)
+
+    def one(title, t):
+        im = Image.new("RGB", (w, h), (17, 17, 17))
+        d = ImageDraw.Draw(im)
+        d.text((PAD, PAD - 2), title, font=f, fill=(235, 235, 235))
+        d.text((PAD, PAD + 18), "tick {:,}".format(int(t)) + (" of {:,}".format(steps) if t <= steps else
+                                                                 ": {:,} after the end".format(int(t) - steps)), font=f, fill=(240, 170, 80))
+        for k, (lab, fr) in enumerate(panels):
+            x = PAD + k * (S + GAP)
+            d.text((x, PAD + TOP), lab, font=small, fill=(150, 150, 150) if k < len(panels) - n else (235, 235, 235))
+            im.paste(Image.fromarray(np.repeat(fr[t - 1][..., None], 3, -1)).resize((S, S), Image.NEAREST), (x, PAD + TOP + HEAD))
+        return np.asarray(im)
+
+    def frames():
+        for title, a in stretches:
+            for t in range(a, min(a + span, int(tick[-1]) + 1)):
+                for _ in range(fps if t == a else 1):     # a stretch's first tick stays a second
+                    yield one(title, t)
+
+    return V.write_mp4(path, frames(), fps)
+
+
+def filmstrip(specs, path, ticks=None, scale=2, window="sliding", body="lived", decode="pair"):
+    """Replays at a few ticks: what the model is given (a clock life), the real frame, and a row a panel (panel_of).
+    Returns the ticks shown."""
+    from PIL import Image, ImageDraw, ImageFont
+    from readme_images import FONT, fit
+    BG, INK, MUTED = (252, 252, 251), (11, 11, 11), (82, 81, 78)
+    PAD, GAP, LEFT, HEAD = 8, 6, 132, 20
+    rows, _, tick, steps = film_parts([specs] if isinstance(specs, str) else specs, window, body, decode)
+    rows = [(dict({"what the model is given": "it is given", "the world": "the real frame"}).get(name, "replayed by " + name), fr) for name, fr in rows]
+    # ticks at several steps of their chunks of 8, one of them (10,000) a chunk's last: there the two ways to hand a window over are one
+    show = sorted({t for t in (ticks or (1, 100, 1001, 10000, steps // 2 + 3, steps - 996, steps - 3, steps + 100)) if 1 <= t <= int(tick[-1])})
+    S = rows[0][1].shape[1] * scale
+    im = Image.new("RGB", (2 * PAD + LEFT + len(show) * S + (len(show) - 1) * GAP, 2 * PAD + HEAD + len(rows) * S + (len(rows) - 1) * GAP), BG)
+    d = ImageDraw.Draw(im)
+    f = ImageFont.truetype(FONT, 12)
+    for r, (name, _) in enumerate(rows):
+        lines = name.split(", ")                              # whose weights, and under it how the window was handed over
+        for k, line in enumerate(lines):
+            d.text((PAD, PAD + HEAD + r * (S + GAP) + S // 2 - 8 * len(lines) + 16 * k), line, font=f, fill=INK if k == 0 else MUTED)
+    for col, t in enumerate(show):
+        x = PAD + LEFT + col * (S + GAP)
+        d.text((x, PAD), "tick {:,}".format(t), font=f, fill=MUTED)
+        for r, (_, fr) in enumerate(rows):
+            y = PAD + HEAD + r * (S + GAP)
+            im.paste(Image.fromarray(np.repeat(fr[t - 1][..., None], 3, -1)).resize((S, S), Image.NEAREST), (x, y))
+            d.rectangle((x - 1, y - 1, x + S, y + S), outline=(230, 229, 225))
+    fit(im, path)
+    return show
+
+
+def held_figure(specs, path, parts=24, window="sliding", body="lived", decode="pair"):
+    """The things held in the replays, over the life: a panel a kind of thing, x the tick of the life, y the share of
+    the ticks with the thing held (found within HELD px of its true place), in `parts` equal parts of the life. A line
+    a replay (panel_of: RUN[@HOW][:LABEL], three at most so that their colours can be told apart), and dashed the
+    first replay's pictures read against the world OTHER ticks later (what a picture of no particular tick scores)."""
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    from readme_images import COLORS, GRID, INK, MUTED_INK, SURFACE, save
+    from wm_curves import spread
+    panels = [panel_of(sp, window, body, decode) for sp in specs]
+    if len(panels) > 3:
+        raise ValueError("three replays at most in one figure")
+    masks = lambda steps, tick: life_parts(steps, tick, parts)                          # noqa: E731
+    got = [replay_read(r, w, b, d, masks) for r, w, b, d, _ in panels]
+    steps = int(json.load(open(os.path.join(panels[0][0], "info.json")))["config"]["online"]["steps"])
+    x = (np.linspace(0, steps, parts + 1)[:-1] + steps / parts / 2.0) / 1000.0
+    kinds = [k for k in ("paddle", "ball", "food", "poison") if k in got[0][0]["things"]]
+    fig, axs = plt.subplots(1, len(kinds), figsize=(4.7 * len(kinds), 3.3), dpi=100, facecolor=SURFACE, squeeze=False)
+    for ax, kind in zip(axs[0], kinds):
+        ends = []
+        y = np.array([r["things"][kind]["held_other"] for r in got[0]])
+        ax.plot(x, y, color=MUTED_INK, lw=1.2, ls=(0, (4, 2)))
+        ends.append((x[-1], y[-1], "a picture of another tick", MUTED_INK))
+        for k, (rows, pn) in enumerate(zip(got, panels)):
+            y = np.array([r["things"][kind]["held"] for r in rows])
+            ax.plot(x, y, color=COLORS[k], lw=2, solid_capstyle="round")
+            ends.append((x[-1], y[-1], pn[4], COLORS[k]))
+        ax.set_xlim(0, x.max() * 1.5)
+        ax.set_ylim(0, 1)
+        ax.set_title("the %s held in the replay" % kind, fontsize=9.5, color=INK, loc="left")
+        ax.set_facecolor(SURFACE)
+        ax.grid(axis="y", color=GRID, lw=1)
+        ax.set_axisbelow(True)
+        ax.set_xlabel("tick of the life, thousands", fontsize=9, color=MUTED_INK)
+        ax.tick_params(colors=MUTED_INK, labelsize=8.5, length=0)
+        for sp in ax.spines.values():
+            sp.set_visible(False)
+        ax._ends = ends
+    axs[0][0].set_ylabel("share of the ticks, within %d px" % int(HELD), fontsize=9, color=MUTED_INK)
+    fig.tight_layout()
+    fig.canvas.draw()
+    for ax in axs[0]:
+        ax.set_xticks([t for t in ax.get_xticks() if 0 <= t <= steps / 1000.0])       # the room right of the life is the labels'
+        pts = [ax.transData.transform((xe, ye))[1] * 72.0 / fig.dpi for xe, ye, _, _ in ax._ends]
+        placed = spread(pts, 9.0)
+        low = ax.transData.transform((0, 0))[1] * 72.0 / fig.dpi + 4.0                # no label below the axis
+        lift = max(0.0, low - min(placed))
+        for (xe, ye, text, col), y0, y1 in zip(ax._ends, pts, placed):
+            ax.annotate(text, xy=(xe, ye), xytext=(5, y1 + lift - y0), textcoords="offset points", va="center", ha="left", fontsize=8, color=col)
+    save(fig, path)
+    return path
 
 
 def curves(runs, path):
@@ -343,10 +856,10 @@ def video(runs, path, scale=3, fps=12, labels=None, cols=3):
 def main():
     ap = argparse.ArgumentParser()
     sub = ap.add_subparsers(dest="cmd", required=True)
-    for cmd in ("table", "curves", "video"):
+    for cmd in ("table", "curves", "video", "ways"):
         a = sub.add_parser(cmd)
         a.add_argument("runs", nargs="+")
-        if cmd != "table":
+        if cmd not in ("table", "ways"):
             a.add_argument("-o", "--path", required=True)
     a = sub.add_parser("strip")
     a.add_argument("run")
@@ -356,15 +869,54 @@ def main():
     a.add_argument("--ticks", type=int, default=2000)
     a.add_argument("--decode", default="pair", choices=["pair", "mean"])
     a.add_argument("--whole", action="store_true", help="a blind life's model shown the real frames for the first time")
+    for cmd in ("replay", "replayed", "film", "filmstrip", "held"):   # task 00140
+        a = sub.add_parser(cmd)
+        a.add_argument("runs", nargs="+")
+        a.add_argument("--window", default="sliding", choices=["sliding", "chunk", "alone"])
+        a.add_argument("--body", default="lived", choices=["lived", "mean"])
+        a.add_argument("--decode", default="pair", choices=["pair", "mean"], help="the sharp picture, or every pixel's expected value")
+        if cmd == "replay":
+            a.add_argument("--extra", type=int, default=2000, help="ticks after the life's end")
+            a.add_argument("--how", nargs="+", default=[""], help="several replays of each life, the world made once: words joined by '+' "
+                           "(chunk, sliding, alone, meanbody, mean), e.g. --how sliding chunk chunk+mean")
+        if cmd == "replayed":
+            a.add_argument("--by", default="age", choices=["age", "step", "part"])
+        if cmd in ("film", "filmstrip", "held"):
+            a.add_argument("-o", "--path", required=True)
+        if cmd == "film":
+            a.add_argument("--span", type=int, default=160, help="ticks a stretch")
+            a.add_argument("--fps", type=int, default=12)
     args = ap.parse_args()
     if args.cmd == "table":
         print(table(args.runs))
+    elif args.cmd == "ways":
+        print(ways(args.runs))
     elif args.cmd == "curves":
         print("wrote", curves(args.runs, args.path))
     elif args.cmd == "strip":
         print("wrote", args.path, "ticks", strip(args.run, args.path))
     elif args.cmd == "video":
         print("wrote %s: %d frames" % (args.path, video(args.runs, args.path)))
+    elif args.cmd == "replay":
+        for run in args.runs:
+            steps = int(json.load(open(os.path.join(run, "info.json")))["config"]["online"]["steps"])
+            world = lifes_world(run, steps + args.extra)
+            for how in args.how:
+                _, window, body, decode, _ = panel_of(run + "@" + how, args.window, args.body, args.decode)
+                r = replay(run, args.extra, window=window, body=body, decode=decode, world=world)
+                lived = r["tick"] <= r["steps"]
+                print("%s: %s of %d ticks (%d kept frames checked): the picture %.1f grey levels a pixel over the life, the scenery %.1f" % (
+                    os.path.basename(run.rstrip("/")), replay_name(window, body, decode), int(lived.sum()), int(r["checked"]),
+                    rms(r["err"][lived].mean(), int(r["pixels"])), rms(r["scene"][lived].mean(), int(r["pixels"]))), flush=True)
+    elif args.cmd == "replayed":
+        print(replayed(args.runs, args.window, args.body, args.decode, args.by))
+    elif args.cmd == "film":
+        print("wrote %s: %d frames" % (args.path, film(args.runs, args.path, args.span, fps=args.fps, window=args.window, body=args.body,
+                                                        decode=args.decode)))
+    elif args.cmd == "held":
+        print("wrote", held_figure(args.runs, args.path, window=args.window, body=args.body, decode=args.decode))
+    elif args.cmd == "filmstrip":
+        print("wrote", args.path, "ticks", filmstrip(args.runs, args.path, window=args.window, body=args.body, decode=args.decode))
     else:
         r = after(args.run, args.ticks, decode=args.decode, whole=args.whole)
         t, e, c = np.array(r["tick"]), np.array(r["err"]), np.array(r["copy"])

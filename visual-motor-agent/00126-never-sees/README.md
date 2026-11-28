@@ -260,6 +260,7 @@ For the owner's word (mine):
 - **What this says about the model.** Its weights can hold the present, but only what stands still, and replay, which the model needs in order to learn a world, wipes it out. As it is, the weights are no place for a moving thing.
 - **If the idea is to be taken further:** a place of their own for the fast weights. vm-00094's flexible layer (`online.fast`) puts the newest window's gradient into separate weights that fade, and replay into the slow ones; given black frames, that would show whether a present kept apart from replay survives it. One court life.
 - **Otherwise back to the dream:** a life trained on frames drawn with dice (vm-00125), and the disc world with variety.
+- **Done since (the owner's next idea):** a clock in place of the black frame ([vm-00127](../00127-clock-input/README.md)). Replay wiped the present out here because a black window of long ago and one of now are the same input; given a frame that says what tick it is, the weights with replay hold the life's large things, and the life can be played back out of them.
 
 ## Files
 

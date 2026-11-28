@@ -28,6 +28,7 @@ World schedule (online.env_sched, task 00094): world settings changed at given t
 env.reconfigure, before that tick's move; only keys the world lists in RUNTIME (CircleWorld: food_show, inertia, inertia_drag). The
 metrics carry env_<key>. The frozen tests and videos take inertia and inertia_drag at their last scheduled value (env_at_end).
 Input noise (online.noise_in = q, task 00088): the model acts and trains on frames noised as env.noise does, one draw for all transformers; the world, memory and targets stay clean.
+A clock for an input (online.clock = 1, task 00140): the frame the model is given is a clock (every pixel a counter with its own constant step, back to 0 when it would be 256 or more) and has nothing of the world in it; the targets and memory are the real frames, every stored step keeps its tick, and a replayed step is given the clock of its own tick (RUN/clock.npy: the steps).
 Its own prediction mixed in (online.mix = q, task 00136): each pixel of every frame the model sees comes from its own prediction of that frame with probability q; the targets and memory are the real frames, and the mix is made again at every update. online.mix_noise = r (task 00137): besides, a share r of the pixels is a random grey.
 Clogged channels (online.clog = p, task 00085): about p of the patches of each step are damaged in each transformer's input, its own damage, drawn fresh each time a
 window is used, some for the whole window and some for one step, black or speckled, while the target stays clean. Memory and acting stay clean.
@@ -77,7 +78,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 import agent_lib  # noqa: E402
 from evaluate import executed_action  # noqa: E402
-from online import (STAT_KEYS, ClogStream, GapTeacher, GatedMemory, blind_frames, clog_frames, delay_targets, dream_inputs, mix_inputs, noise_frames, fill_rollout, load_config, sample_moves,  # noqa: E402
+from online import (STAT_KEYS, ClogStream, GapTeacher, GatedMemory, blind_frames, clock_frames, clock_steps, clog_frames, delay_targets, dream_inputs, mix_inputs, noise_frames, fill_rollout, load_config, sample_moves,  # noqa: E402
                     DECODE, NEED_FLOOR, UNI_CHUNK, MealMonitor, meal_target, panel_targets, thought_dream, uni_act, uni_frame)
 from output_name import next_output  # noqa: E402
 from train import git_hash  # noqa: E402
@@ -484,6 +485,14 @@ def main():
             raise ValueError("online.mix needs one universal transformer on the GPU with the ring and one body, without noise_in, "
                              "clog, off, env.delays, blind, panels, model.state, fast, surprise gating, a refreshed value or label, "
                              "a lookahead (instinct_h above 1), env.thought or pred_record")
+    clock = bool(on["clock"])   # task 00140: a clock for an input: the frame given is the clock of its tick, nothing of the world
+    if clock and (not uni or on["device"] != "cuda" or not on["ring"] or S > 1 or N0 > 1 or blind or q_mix or q_in or clog or q_off
+                  or delayed or panels or state or fast or refresh or lref or on["sf_windows"] or on["instinct_h"] > 1
+                  or hasattr(env, "think")):
+        raise ValueError("online.clock needs one universal transformer on the GPU with the ring and one body, without blind, the mix, "
+                         "noise_in, clog, off, env.delays, panels, model.state, fast, a refreshed value or label, self-forcing, "
+                         "a lookahead (instinct_h above 1) or env.thought")
+    clock_d = clock_steps(args.seed, agent.config["img"], agent.config.get("img_w") or agent.config["img"]) if clock else None
     sched = env_schedule(env, env_cfg, on.get("env_sched"), on["steps"])   # task 00094: {tick: {key: value}}
     off_rng = np.random.default_rng([args.seed, 0x0FF])   # its own: off = 0 draws nothing
     is_off, missed = np.zeros(S, bool), np.zeros(S, int)
@@ -519,7 +528,7 @@ def main():
     # the universal model reads no next frames, and with model.gray one channel (task 00062)
     kept = dict(ch=1 if uni and agent.config["gray"] else 3, next_frames=not uni, img_w=agent.config["img_w"], pieces=bool(q_off),
                 state=(S, agent.config["patch"] ** 2 * (1 if agent.config["gray"] else 3)) if state else None,
-                labels=S if slabel else 0, fut=4 if panels else 0, adv=S if pg else 0)   # task 00109; task 00115; task 00128
+                labels=S if slabel else 0, fut=4 if panels else 0, adv=S if pg else 0, tick=clock)   # task 00109; task 00115; task 00128; task 00140
     gate_on = dict(on, goal_mode="value" if gamma else "future") if future_k else on
     gms = [GatedMemory(gate_on, Lm, agent.config["img"], label_k, args.seed, tokens=tok_sur, **kept)]   # the model's frame (task 00091: not the world's size)
     gms += [GatedMemory(gate_on, Lm, agent.config["img"], label_k, args.seed, store=gms[0].store, rng_key=(b,), tokens=tok_sur, **kept)
@@ -585,6 +594,8 @@ def main():
                 script="lifetime.py")
     with open(os.path.join(out_dir, "info.json"), "w") as f:
         json.dump(info, f, indent=2)
+    if clock:   # task 00140: every pixel's step, as drawn for this life
+        np.save(os.path.join(out_dir, "clock.npy"), clock_d.astype(np.uint8))
     print("out: %s\nparams: %d  threads: %d  batch: bodies + %d replayed x %d steps%s  replay: %d  bodies: %d" % (
         out_dir, agent.num_params, agent_lib.get_threads(), Bm - 1, Lm, " (pairs of windows: task 00104)" if state else "",
         on["replay"], N0), flush=True)
@@ -677,6 +688,8 @@ def main():
             win_in[0] = noise_frames(win_in[0], act_rng, q_in)
         if blind:   # task 00118: the blind spot in what every transformer sees; memory gets the whole frame
             win_in[0] = blind_frames(win_in[0], blind)
+        if clock:   # task 00140: the clock of this tick in place of the frame; memory gets the real frame
+            win_in[0] = clock_frames(clock_d, np.full((N, 1), tick))
         if uni:   # the universal model: its own move prediction, and the instinct; pieces: each its own, the mean made
             for k in live:   # task 00089: back from an outage: the ticks it missed, nothing computed
                 if missed[k]:
@@ -744,6 +757,8 @@ def main():
             w_img = np.concatenate([st_.frames(ix), obs["image"][:1]])[None]
             if blind:
                 w_img = blind_frames(w_img, blind)
+            if clock:   # task 00140: the window as the model was given it: the clock of each of its ticks, as memory kept them
+                w_img = clock_frames(clock_d, np.concatenate([st_.tick[ix], [tick]]))[None]
             w_drv = np.concatenate([st_.drv[ix], obs["drives"][:1]])[None].astype(np.float32)
             w_act = np.concatenate([st_.act[ix], a[:1]])[None].astype(np.float32)
             w_es = np.concatenate([st_.es[ix], ep_start[:1]])[None].astype(np.uint8)
@@ -848,6 +863,8 @@ def main():
                 vb["timg"] = timg[b][..., None]
             if state:
                 vb["st"] = reads[b].astype(np.float16)
+            if clock:   # task 00140: the tick this step was lived at
+                vb["tick"] = tick
             gms[b].stm.add(img=img[b], nimg=inf["terminal_image"][b], drv=drv[b], ndrv=inf["terminal_drives"][b],
                            pa=prev_a[b], pr=prev_r[b], es=ep_start[b], act=a[b], rew=rew[b], done=done[b],
                            hit=inf["success"][b], cmd=cmd[b], **on_bits, **vb)
@@ -943,6 +960,8 @@ def main():
             elif blind and on["blind_target"]:   # task 00118 (vm-00106): the gap in the targets too, black or filled by the teacher
                 seen_in = (blind_frames(rows["img"], blind), rows["drv"])
                 rows = dict(rows, img=seen_in[0] if on["blind_target"] == "black" else rows["timg"])
+            elif clock:   # task 00140: every step of every window is given the clock of its own tick; the targets are the real frames
+                seen_in = (clock_frames(clock_d, rows["tick"]), rows["drv"])
             if state:   # task 00104: the pairs' first and next windows
                 ro1, ro2 = pair_rollouts(len(rows["img"]))
                 fill_rollout(ro1, {k: v[:, :L] for k, v in rows.items()}, L)

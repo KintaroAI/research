@@ -550,6 +550,9 @@ class Pieces:
         self.mix, self.mix_jacobi = (float(on.get("mix") or 0.0), int(on.get("mix_jacobi", 2))) if lived else (0.0, 2)
         self.mix_noise = float(on.get("mix_noise") or 0.0) if lived else 0.0   # task 00137: the life's random greys too
         self.blind = [int(v) for v in (on.get("blind") or [])] if lived else []   # task 00139: the life's blind box (the whole frame: black)
+        if lived and on.get("clock"):   # task 00140: the clock's ticks are the life's own; an exam has other ticks
+            raise ValueError("lived: a life with online.clock is given the clock of its own ticks, which no exam has: "
+                             "read it with pred_show.py replay")
         if lived and not self.blind and (not self.mix or self.S != 1):
             raise ValueError("lived: the run must have online.mix (and one transformer) or online.blind")
         self.agents = [agent_lib.Agent.load(os.path.join(run, ckpt_name(step, k, self.S))) for k in range(self.S)]

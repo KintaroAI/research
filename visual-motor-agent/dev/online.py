@@ -126,6 +126,13 @@ DEFAULT_ONLINE = dict(steps=200_000, batch=8, replay=100_000, explore_gain=0.02,
                       # frame and the picture of the first and last N ticks and of every pred_every-th tick
                       # (pred_frames.npz: tick, real, pred). 0: off
                       pred_score=0, pred_every=0,
+                      # task 00140 (one transformer on the GPU with the ring and one body): a clock for an input. The frame the
+                      # model is given has nothing of the world in it: every pixel is a counter with its own step, a whole
+                      # number of grey levels 0..255 drawn once for the life (clock_steps; RUN/clock.npy). It is 0 at tick 1,
+                      # grows by its step every tick and goes back to 0 when it would be 256 or more (clock_frames). The
+                      # targets and memory are the real frames; every stored step keeps its tick (memory field tick), and a
+                      # replayed step is given the clock of its own tick. 0: off
+                      clock=0,
                       # task 00118 (vm-00106, with blind): the gap in the targets too. "black": the targets have the gap as the
                       # model sees it (the eye's own data); "motion": the gap of each step's target filled from a canvas of the
                       # world painted only with what was seen outside the gap (GapTeacher; the body's position from the world,
@@ -220,7 +227,7 @@ class Replay:
     universal model never reads (task 00062: 12 KB + 12 KB a step down to 4 KB). frames() gives them back in three."""
 
     def __init__(self, cap, img, ch=3, next_frames=True, img_w=0, pieces=False, value=False, state=None, labels=0, cut=False,
-                 timg=False, adv=0):
+                 timg=False, adv=0, tick=False):
         self.cap, self.n, self.w = cap, 0, 0
         self.ch = ch
         self.img = np.zeros((cap, img, img_w or img, ch), np.uint8)
@@ -259,6 +266,9 @@ class Replay:
         if timg:     # task 00118: each step's target frame (the gap filled by GapTeacher), as img
             self.timg = np.zeros((cap, img, img_w or img, ch), np.uint8)
             self.fields = self.fields + ("timg",)
+        if tick:     # task 00140: the tick of the life at which each step was lived (the clock of a replayed step)
+            self.tick = np.zeros(cap, np.int64)
+            self.fields = self.fields + ("tick",)
 
     def add(self, **kw):
         i = self.w
@@ -591,7 +601,7 @@ class GatedMemory:
     Training sequences: the newest one from stm, plus chunks drawn uniformly from long-term memory."""
 
     def __init__(self, on, L, img, goal_k, seed, store=None, rng_key=(), tokens=False, ch=3, next_frames=True, img_w=0,
-                 pieces=False, state=None, labels=0, fut=0, adv=0):
+                 pieces=False, state=None, labels=0, fut=0, adv=0, tick=False):
         self.on, self.L, self.goal_k = on, L, goal_k
         self.fut = int(fut)   # task 00115: windows also carry panel 1 of their steps and the fut steps after (f_img)
         self.goal_mode = on.get("goal_mode", "relief")
@@ -616,7 +626,8 @@ class GatedMemory:
         if on["stm"] < 2 * L + self.D:
             raise ValueError("online.stm must hold at least 2 ctx + D = %d steps" % (2 * L + self.D))
         self.stm = Replay(on["stm"], img, ch, next_frames, img_w, pieces, value=self.goal_mode == "value", state=state, labels=labels,
-                          cut=bool(labels and on.get("full_dose")), timg=on.get("blind_target") == "motion", adv=adv)   # task 00110; task 00118; task 00128
+                          cut=bool(labels and on.get("full_dose")), timg=on.get("blind_target") == "motion", adv=adv,
+                          tick=tick)   # task 00110; task 00118; task 00128; task 00140
         self.store = store or ChunkStore(on, L, self.stm, extra=max(self.vn, self.fut))   # long-term memory (shared between bodies or not)
         self.boot = ("img", "drv", "act", "es") + (("st",) if state else ())   # task 00104: the bootstrap windows' reads too
         self.keys = self.stm.fields + (tuple("b_" + k for k in self.boot) + ("pr_real", "tw") if self.refresh else ()) + (
@@ -894,6 +905,25 @@ def blind_frames(frames, box):
     out = np.array(frames, copy=True)
     out[..., y:y + h, x:x + w, :] = 0
     return out
+
+
+CLOCK_TOP = 256   # task 00140: a pixel of the clock that would reach this goes back to 0 (a grey level has 0..255)
+
+
+def clock_steps(seed, H, W):
+    """Task 00140: every pixel's step of the clock [H, W], a whole number of grey levels 0..255, drawn once for a life
+    from a generator of its own (the life's other draws are what they always were)."""
+    return np.random.default_rng([int(seed), 0x0140]).integers(0, CLOCK_TOP, (int(H), int(W))).astype(np.int64)
+
+
+def clock_frames(steps, ticks):
+    """Task 00140: the clock at ticks [...] of a life (counted from 1): frames [..., H, W, 3] u8. A pixel is 0 at tick 1,
+    grows by its step at every tick and goes back to 0 at the tick it would be CLOCK_TOP or more: its round is
+    P = ceil(CLOCK_TOP / step) ticks and its value ((tick - 1) mod P) x step. A step of 0 stays 0."""
+    steps = np.asarray(steps, np.int64)
+    period = np.where(steps > 0, -(-CLOCK_TOP // np.maximum(steps, 1)), 1)
+    v = ((np.asarray(ticks, np.int64)[..., None, None] - 1) % period) * steps
+    return np.repeat(v.astype(np.uint8)[..., None], 3, axis=-1)
 
 
 class GapTeacher:
