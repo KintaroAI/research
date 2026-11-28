@@ -1,7 +1,7 @@
 # Task 00142: A Few Real Pixels in the Dream (experiment vm-00129)
 
 **Date:** 2026-11-28
-**Status:** Complete (2026-11-28), pending tag `exp/vm-00129` (the owner's word of 2026-11-28): with memory in the update a few real pixels bring the dream into step and the court's ball appears; without memory they do nothing. One seed an arm: a look.
+**Status:** Complete, tagged `exp/vm-00129` (2026-11-28; the owner's word of 2026-11-28): with memory in the update a few real pixels bring the dream into step and the court's ball appears; without memory they do nothing. One seed an arm: a look.
 
 ## Context
 
