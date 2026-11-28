@@ -1,7 +1,7 @@
 # Task 00143: Fast Weights for a Life That Never Sees (experiment vm-00130)
 
 **Date:** 2026-11-28
-**Status:** Complete (2026-11-28), pending tag `exp/vm-00130` (the owner's word of 2026-11-28): with the fast weights (ten times the fast step, no memory in the update) the dream comes into step with the world and the disc world's discs are painted for the first time by a model that never sees; with memory in the update only a trace; no ball. One seed an arm, two for the main arms: a look.
+**Status:** Complete, tagged `exp/vm-00130` (2026-11-28; the owner's word of 2026-11-28): with the fast weights (ten times the fast step, no memory in the update) the dream comes into step with the world and the disc world's discs are painted for the first time by a model that never sees; with memory in the update only a trace; no ball. One seed an arm, two for the main arms: a look.
 
 ## Context
 

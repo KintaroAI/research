@@ -2,7 +2,7 @@
 
 **Date:** 2026-11-28
 **Status:** Complete (one seed an arm, two for the two main arms: a look, not a measurement)
-**Source:** `dev/` (pending tag `exp/vm-00130`)
+**Source:** `exp/vm-00130` (code: `visual-motor-agent/dev/`)
 **Outputs:** `~/data/research/visual-motor-agent/exp_00130/`
 **Task plan:** [`../tasks/00143-fast-weights-blind.md`](../tasks/00143-fast-weights-blind.md)
 
