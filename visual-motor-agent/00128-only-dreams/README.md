@@ -397,6 +397,8 @@ Two directions, as the dream has only one way in for the world and it is narrow:
 
 Both are cheap in the court with the newest window only (a life of 60k ticks in 30 minutes or less). My order would be 2 first, because it needs no code and says how much of the world a dream needs, then 1.
 
+**The owner's word (2026-11-28):** "yes #2 is what I was thinking about - lets do it", then "and then #1" and "faster weights". The first is done: a few real pixels in the dream ([vm-00129](../00129-few-real-pixels/README.md)); the second, the fast weights for a life that never sees, follows as vm-00130.
+
 ## Files
 
 - `Makefile`: `runs`, `after`, `table`, `images`, `video`.

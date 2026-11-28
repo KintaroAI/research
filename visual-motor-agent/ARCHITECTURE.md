@@ -775,6 +775,14 @@ The skill of a prediction is 1 − its error ÷ the copy's error, both summed ov
 - **With memory in the update it is the scenery,** as the black life: a dream made from nothing does not say which window is meant. No ball and no disc in any life.
 - **What it says for the plan:** a model's own picture is no news of the world. A dream stays with the world only by what of the world reaches it: here that is the update alone, one a tick, and it carries a slow thing a few ticks late. vm-00123's mix at .5 gave half the pixels real and its dream held the court's ball; how little of the world is enough is the next question.
 
+**A few real pixels in the dream (vm-00129, 2026-11-28; the owner's word; a look on one seed an arm).** vm-00128's dreaming life with `online.mix` below 1: 1, 5 or 10 pixels in a hundred of every frame the model is given are real, the rest its own prediction. Its picture of a frame is its prediction from the frames before only.
+
+- **With memory in the update the dream comes into step.** The court's paddle is held within 2 px in .927 of the kept pictures at 10 real pixels in a hundred, .826 at 5, .357 at 1, .000 with none.
+- **The ball appears,** and more often as the life goes on: at 10 real pixels in a hundred it is held in .002, .065 and .217 of the pictures by thirds of the life.
+- **The step is the seeing's.** With the last weights and learning off, still given its real pixels, the life with 10 holds the paddle in .972 and the ball in .287 of 2,000 more ticks. When the real pixels stop, it is lost within tens of ticks.
+- **Without memory in the update the real pixels do nothing,** and even a life that sees every pixel needs some 40,000 ticks before it reads its frames (.405, .529, .937 of the pictures by thirds).
+- **What it says for the plan:** a model learns to see from memory, not from the present. Updates on the newest window alone make the weights carry the present; updates on windows from all over the life make them read what they are given. And a dream needs little of the world to stay with it, if the model has learnt to read that little: a tenth of the pixels holds the paddle and begins to hold the ball.
+
 **The order of work.**
 1. The worlds to watch and the watching option: built and tested on 2026-11-26 (task 00132, `tests/test_watch.py`).
 2. The contract, the exam and the measures, with the adapter for the four transformers and the floors: built on 2026-11-26 (`dev/wm_measures.py`, `tests/test_wm_measures.py`). DreamerV3's adapter is not written.

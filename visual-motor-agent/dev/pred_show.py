@@ -59,9 +59,12 @@ def title_of(run):
     world = dict(breakout="the court", watch="the discs").get(c["env"].get("kind", ""), c["env"].get("kind", "the world"))
     lr = float(c.get("ppo", {}).get("lr", LR))
     fast = ", learning rate x%g" % round(lr / LR, 2) if lr > LR * 1.01 else ""
-    dream = ""
-    if float(c["online"].get("mix") or 0.0) >= 1.0:
+    dream, q = "", float(c["online"].get("mix") or 0.0)
+    if q >= 1.0:
         dream = ", learns on its running dream" if c["online"].get("mix_live") else ", learns on a dream made anew"
+    elif q > 0.0:   # task 00142: the mix below 1: so many pixels in a hundred are real, the rest the model's own
+        real = 100.0 * (1.0 - q)
+        dream = ", sees its frames" if real > 99.9 else ", %g real pixel%s in 100" % (round(real, 2), "" if round(real, 2) == 1 else "s")
     return "%s: %s, %s%s%s" % (name_of(run), world, "no replay" if int(c["online"]["batch"]) == 1 else "with replay", dream, fast)
 
 
@@ -175,7 +178,7 @@ def court_things(run, first=1000):
     return court_read(c, z["real"][keep], z["pred"][keep])
 
 
-def kept_things(run, first=1000, parts=3):
+def kept_things(run, first=1000, parts=3, frames="pred_frames.npz"):
     """The reader on the pictures a life kept from tick `first` on (pred_frames.npz; task 00141): the life's world made
     again from its seed (lifes_world), every thing looked for in the picture of its tick (wm_measures.read_things:
     found, and held: within HELD px of its true place), and the same pictures read against the world OTHER ticks later
@@ -183,19 +186,25 @@ def kept_things(run, first=1000, parts=3):
     ticks (online.pred_every), only those are read, evenly over the life. Returns rows: the life's ticks in
     `parts` equal parts and as one ('all'), each with n (pictures), err, scene (the picture's and the scenery's error
     against the real frame, the summed squared error a frame; the scenery is every pixel's median over the life) and
-    things[kind] = there, found, held, held_other."""
+    things[kind] = there, found, held, held_other.
+    frames (task 00142): another file of the run with tick and pred, such as wm/dream_on_frames.npz (the last weights
+    going on after the life's end): all its ticks are read, in the spans of ticks after the end that `after` uses."""
     import wm_measures as W
     info = json.load(open(os.path.join(run, "info.json")))
     steps = int(info["config"]["online"]["steps"])
-    z = np.load(os.path.join(run, "pred_frames.npz"))
-    keep = (z["tick"] >= first) & (z["tick"] <= steps)
+    own = frames == "pred_frames.npz"
+    z = np.load(os.path.join(run, frames))
+    last = steps if own else int(z["tick"].max())
+    if not own:
+        first = int(z["tick"].min())
+    keep = (z["tick"] >= first) & (z["tick"] <= last)
     every = int(info["config"]["online"].get("pred_every") or 0)
-    if every and (keep & (z["tick"] % every == 0)).any():   # the ticks kept at even steps only: the life's last ticks, kept one by one, would weigh its end
+    if own and every and (keep & (z["tick"] % every == 0)).any():   # the ticks kept at even steps only: the life's last ticks, kept one by one, would weigh its end
         keep &= z["tick"] % every == 0
     tick, pred = z["tick"][keep].astype(int), z["pred"][keep]
     if not len(tick):
         raise ValueError("%s kept no picture from tick %d on" % (run, first))
-    exam, checked = lifes_world(run, steps + OTHER)
+    exam, checked = lifes_world(run, last + OTHER)
     real = exam.frames[0]
     scene = np.rint(np.median(real[:steps:max(1, steps // 6000)], 0)).astype(np.int64)
     mine = real[tick - 1].astype(np.int64)
@@ -204,11 +213,14 @@ def kept_things(run, first=1000, parts=3):
     dist, found, kinds = W.read_things(exam, e0, tick - 2, pred[:, None])              # the frame of tick t has index t - 1
     dist_o, found_o, _ = W.read_things(exam, e0, tick - 2 + OTHER, pred[:, None])
     dist, found, dist_o, found_o = dist[..., 0], found[..., 0], dist_o[..., 0], found_o[..., 0]
-    edges = np.linspace(first, steps, parts + 1)
-    spans = [("%dk to %dk" % (round(edges[i] / 1000), round(edges[i + 1] / 1000)), edges[i], edges[i + 1]) for i in range(parts)]
+    if own:
+        edges = np.linspace(first, steps, parts + 1)
+        spans = [("%dk to %dk" % (round(edges[i] / 1000), round(edges[i + 1] / 1000)), edges[i], edges[i + 1]) for i in range(parts)]
+    else:   # ticks after the life's end, both ends in
+        spans = [("%d to %s after the end" % (a, "{:,}".format(min(b, last - steps))), steps + a, steps + b + 0.5) for a, b in WINDOWS if steps + a <= last]
     rows = []
-    for label, lo, hi in spans + [("all", first, steps)]:
-        m = (tick >= lo) & (tick <= hi) if label == "all" or hi == steps else (tick >= lo) & (tick < hi)
+    for label, lo, hi in spans + [("all", first, last)]:
+        m = (tick >= lo) & (tick <= hi) if label == "all" or hi == last else (tick >= lo) & (tick < hi)
         r = dict(label=label, n=int(m.sum()), err=float(err[m].mean()), scene=float(sce[m].mean()), things={}, checked=checked)
         for kind in dict.fromkeys(kinds):
             j = [i for i, k in enumerate(kinds) if k == kind]
@@ -223,13 +235,14 @@ def kept_things(run, first=1000, parts=3):
     return rows
 
 
-def things(runs, first=1000):
+def things(runs, first=1000, frames="pred_frames.npz"):
     """Markdown: kept_things of every life, a table a world."""
-    got = [(run, kept_things(run, first)) for run in runs]
+    got = [(run, kept_things(run, first, frames=frames)) for run in runs]
     text = []
+    what = "kept from tick {:,} on".format(first) if frames == "pred_frames.npz" else "of `%s`" % frames
     for kinds in dict.fromkeys(tuple(rows[0]["things"]) for _, rows in got):
-        text += ["### The things in the pictures kept from tick {:,} on: {} (held: found within 2 px of the true place; the same "
-                 "pictures against the world {} ticks later)\n".format(first, " and ".join("the " + k for k in kinds), OTHER),
+        text += ["### The things in the pictures {}: {} (held: found within 2 px of the true place; the same "
+                 "pictures against the world {} ticks later)\n".format(what, " and ".join("the " + k for k in kinds), OTHER),
                  "| Life | Ticks | Pictures | The picture, rms | The scenery, rms | " + " | ".join(
                      "The %s found | The %s held | Against the world %d ticks later" % (k, k, OTHER) for k in kinds) + " |",
                  "|---|---|---|---|---|" + "---|---|---|" * len(kinds)]
@@ -424,14 +437,18 @@ def after(run, ticks=2000, step=None, chunk=64, decode="pair", whole=False):
     return res
 
 
-def dream_on(run, ticks=2000, start=None):
-    """A life that only dreams (online.mix = 1, task 00141) with its last weights and learning off: the dream goes on.
-    From the frames the model was given at the ctx - 1 ticks up to tick `start` (the life's last by default;
-    mix_frames.npz, which holds the life's last online.mix_record ticks), every next frame is dreamed as the life
-    dreamed it (online.mix_inputs: from the frames before as given, the real bodies), beside the life's own world as
-    it goes on (lifes_world). Nothing of the world reaches the model but the body's values, and no weight changes.
-    Writes RUN/wm/after.json in `after`'s layout (tick 1..ticks after the life's end: the frozen dream) and
-    RUN/wm/dream_on_frames.npz (tick, real, pred). Returns the dreamed frames [ticks, S, S]."""
+def dream_on(run, ticks=2000, start=None, mix=None):
+    """A life with the mix (online.mix; at 1 a life that only dreams, task 00141) with its last weights and learning
+    off: the life goes on. From the frames the model was given at the ctx - 1 ticks up to tick `start` (the life's
+    last by default; mix_frames.npz, which holds the life's last online.mix_record ticks), every next frame is
+    predicted and mixed as the life did it (online.mix_inputs: the prediction from the frames before as given, the
+    real bodies; then every pixel the prediction's with probability `mix`, the real frame's otherwise), beside the
+    life's own world as it goes on (lifes_world). No weight changes. mix (task 00142): the life's own by default; 1
+    stops the real pixels, so that a life that had a few goes on as a dream only. The masks are drawn by a generator
+    of the life's seed. Writes RUN/wm/after.json in `after`'s layout (tick 1..ticks after the life's end: the error of
+    the prediction, of the picture, against the real frame) and RUN/wm/dream_on_frames.npz (tick, real, pred, seen:
+    what was given, mask: 1 where a pixel given is the prediction's); with `mix` named: after_mixQ.json,
+    dream_on_mixQ_frames.npz. Returns the predictions [ticks, S, S]."""
     import agent_lib
     import cuda_lib
     from lifetime import ckpt_name
@@ -439,8 +456,11 @@ def dream_on(run, ticks=2000, start=None):
     info = json.load(open(os.path.join(run, "info.json")))
     on = info["config"]["online"]
     steps = int(on["steps"])
-    if float(on.get("mix") or 0.0) < 1.0:
-        raise ValueError("%s: the dream goes on only for a life that only dreams (online.mix = 1)" % run)
+    if not float(on.get("mix") or 0.0) > 0.0:
+        raise ValueError("%s: only a life with the mix goes on this way (online.mix; at 1 a life that only dreams)" % run)
+    q = float(on["mix"]) if mix is None else float(mix)
+    if not 0.0 < q <= 1.0:
+        raise ValueError("mix is a share of the pixels in (0, 1]")
     start = steps if start is None else int(start)
     exam, checked = lifes_world(run, start + ticks)
     real, body = exam.frames[0], exam.body[0]
@@ -452,15 +472,16 @@ def dream_on(run, ticks=2000, start=None):
     if any(t not in have for t in range(start - L + 2, start + 1)):
         raise ValueError("%s kept no frames as given at the %d ticks up to tick %d (online.mix_record)" % (run, L - 1, start))
     seen = [np.repeat(m["seen"][have[t]][..., None], 3, -1) for t in range(start - L + 2, start + 1)]
-    rng = np.random.default_rng(0)                    # at mix = 1 no draw decides anything
+    rng = np.random.default_rng([int(info["seed"]), 0x0142])   # the masks; at mix = 1 no draw decides anything
     pred = np.zeros((ticks,) + real.shape[1:], np.uint8)
+    given, mask = np.zeros_like(pred), np.zeros_like(pred)
     zero_a, zero_e = np.zeros((1, L, 3), np.float32), np.zeros((1, L), np.uint8)
     for k in range(ticks):                            # the tick start + 1 + k has index start + k
         i = start + k
         w_img = np.concatenate([np.stack(seen), np.repeat(real[i][None, ..., None], 3, -1)])[None]
-        xi = mix_inputs(model, w_img, body[i - (L - 1):i + 1][None].astype(np.float32), zero_a, zero_e, rng, 1.0,
-                        int(on.get("mix_jacobi", 2)), given=L - 1)[0]
-        pred[k] = xi[0, -1, ..., 0]
+        xi, hit, pr = mix_inputs(model, w_img, body[i - (L - 1):i + 1][None].astype(np.float32), zero_a, zero_e, rng, q,
+                                 int(on.get("mix_jacobi", 2)), given=L - 1)
+        pred[k], given[k], mask[k] = pr[0, -1, ..., 0], xi[0, -1, ..., 0], hit[0, -1]
         seen.append(xi[0, -1])
         del seen[:-(L - 1)]
     model.close()
@@ -469,14 +490,15 @@ def dream_on(run, ticks=2000, start=None):
     err = ((pred.astype(np.float64) - r64[start:start + ticks]) ** 2).sum((1, 2)).tolist()
     cop = ((r64[start - 1:start + ticks - 1] - r64[start:start + ticks]) ** 2).sum((1, 2)).tolist()
     res = dict(run=os.path.basename(run.rstrip("/")), step=start, decode="pair", whole=False, back=0, tick=list(range(1, ticks + 1)), err=err,
-               copy=cop, dream=True)
+               copy=cop, dream=True, mix=q)
     if start == steps:
+        tail = "" if mix is None else "_mix%g" % q
         os.makedirs(os.path.join(run, "wm"), exist_ok=True)
-        p = os.path.join(run, "wm", "after.json")
+        p = os.path.join(run, "wm", "after%s.json" % tail)
         json.dump(res, open(p + ".tmp", "w"))
         os.replace(p + ".tmp", p)
-        p = os.path.join(run, "wm", "dream_on_frames.npz")
-        np.savez_compressed(p + ".tmp.npz", tick=start + 1 + np.arange(ticks), real=real[start:start + ticks], pred=pred)
+        p = os.path.join(run, "wm", "dream_on%s_frames.npz" % tail)
+        np.savez_compressed(p + ".tmp.npz", tick=start + 1 + np.arange(ticks), real=real[start:start + ticks], pred=pred, seen=given, mask=mask)
         os.replace(p + ".tmp.npz", p)
     return pred
 
@@ -1128,6 +1150,8 @@ def main():
         a.add_argument("runs", nargs="+")
         if cmd not in ("table", "ways", "things", "trail"):
             a.add_argument("-o", "--path", required=True)
+        if cmd == "things":   # task 00142
+            a.add_argument("--frames", default="pred_frames.npz", help="another file of frames in every run (wm/dream_on_frames.npz)")
         if cmd == "video":   # task 00141
             a.add_argument("--every", type=int, default=0, help="between the first and the last --head kept ticks, only the multiples of this")
             a.add_argument("--head", type=int, default=0)
@@ -1143,6 +1167,7 @@ def main():
     a = sub.add_parser("dream_on")   # task 00141
     a.add_argument("runs", nargs="+")
     a.add_argument("--ticks", type=int, default=2000)
+    a.add_argument("--mix", type=float, default=None, help="task 00142: another share of the prediction's pixels than the life's (1: the real pixels stop)")
     a = sub.add_parser("after")
     a.add_argument("run")
     a.add_argument("--ticks", type=int, default=2000)
@@ -1171,15 +1196,15 @@ def main():
     elif args.cmd == "ways":
         print(ways(args.runs))
     elif args.cmd == "things":
-        print(things(args.runs))
+        print(things(args.runs, frames=args.frames))
     elif args.cmd == "trail":
         print(trails(args.runs))
     elif args.cmd == "sheet":
         print("wrote", args.path, "ticks", sheet(args.runs, args.path, tuple(args.ticks)))
     elif args.cmd == "dream_on":
         for run in args.runs:
-            dream_on(run, args.ticks)
-            r = json.load(open(os.path.join(run, "wm", "after.json")))
+            dream_on(run, args.ticks, mix=args.mix)
+            r = json.load(open(os.path.join(run, "wm", "after%s.json" % ("" if args.mix is None else "_mix%g" % args.mix))))
             t, e, c = np.array(r["tick"]), np.array(r["err"]), np.array(r["copy"])
             print("%s: the dream going on with the last weights: " % r["run"] + "; ".join(
                 "ticks %d..%d the picture %.1f, copy %.1f" % (lo, hi, rms(e[(t >= lo) & (t <= hi)].mean(), pixels_of(run)),
