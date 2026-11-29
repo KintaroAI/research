@@ -1042,7 +1042,7 @@ def borders(runs, step=60000, decode="pair", exams=None):
     return out
 
 
-def course_part(model, exam, H=COURSE_TICKS, fd=None):
+def course_part(model, exam, H=COURSE_TICKS, fd=None, starts=None):
     """Added after vm-00121's first results (task 00134): is a dreamed thing behind the real one on its course, ahead
     of it or aside? The regular starts; at dreamed tick h every thing that is there and whose true steps up to tick h
     are all the step it made into the last real frame, at least COURSE_SPEED px long (it keeps the course the last two
@@ -1051,8 +1051,10 @@ def course_part(model, exam, H=COURSE_TICKS, fd=None):
     held (of n: found within HOLD px) and, over the found, along (the mean px along the course; below 0: behind),
     behind and ahead (the shares more than half a px behind and ahead), aside (the mean px across the course, to either
     side) and travel (the way gone along the course since the last real frame as a share of the true way: 1 keeps the
-    speed, 0 stands still). fd: the dreams of the regular starts, if they are at hand (the regular part's)."""
-    e, s = exam.regular()
+    speed, 0 stands still). fd: the dreams of the regular starts, if they are at hand (the regular part's).
+    starts (task 00146): (e, s), other stretches than the regular ones, with their dreams fd (s: the last real frame of
+    each, as read_things takes it)."""
+    e, s = exam.regular() if starts is None else (np.asarray(starts[0]), np.asarray(starts[1]))
     if fd is None:
         fd, _ = dreams(model, exam, e, s, H)
     H = min(H, fd.shape[1])

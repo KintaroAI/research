@@ -10,7 +10,9 @@ the update is given the offsets the dream was made with; with online.freeze_at n
 the tokens still do; the free dreams (free_dream, online.dreams, online.dreams_from) and their reading
 (pred_show.dreams_read); the frame made again from the corrected tokens (online.tok_again, online.tok_last); rests, in
 which no token takes a step and the weights still learn (online.tok_rest); tokens corrected at some places of the
-window only (task 00145, online.tok_at)."""
+window only (task 00145, online.tok_at); a dream that takes predicted offsets, the dump of the frames as given with
+their offsets, the predictor fitted to it and the course of a dream's things (task 00146: free_dream(predict=),
+online.tok_dump, tok_predict.py, pred_show.dreams_course)."""
 import json
 import os
 import shutil
@@ -228,6 +230,28 @@ def test_a_free_dream_starts_as_the_lifes_next_dream(model):
     assert (plain != dream).any()
     with pytest.raises(ValueError, match="window"):
         O.free_dream(m, list(img[0]), drv[0], 3)
+    # task 00146: a predictor of the offsets, for a window as a life corrected a tick later leaves it: its newest tick
+    # has no offset yet. The guess takes that place once the next frame is dreamed; a guess of zeros is the plain dream,
+    # any other changes the dream from its second frame on
+    late = delta[0, :k].copy()
+    late[k - 1] = 0.0
+    base = O.free_dream(m, list(img[0, :k]), drv[0, :k], 6, 2, delta=list(late))
+    seen = []
+
+    def none(frames):
+        seen.append([f.copy() for f in frames])
+        return np.zeros_like(late[0])
+
+    zero = O.free_dream(m, list(img[0, :k]), drv[0, :k], 6, 2, delta=list(late), predict=none)
+    assert (zero == base).all() and len(seen) == 6
+    assert all((w[-1][..., 0] == base[i]).all() and len(w) == min(k + 1 + i, 8) for i, w in enumerate(seen))   # the frame just dreamed comes last
+    big = (np.random.default_rng(9).standard_normal(late[0].shape) * 0.5).astype(np.float32)
+    guessed = O.free_dream(m, list(img[0, :k]), drv[0, :k], 6, 2, delta=list(late), predict=lambda frames: big)
+    assert (guessed[0] == base[0]).all() and (guessed[1:] != base[1:]).any()
+    held = O.free_dream(m, list(img[0, :k]), drv[0, :k], 6, 2, delta=list(late), predict=lambda frames: None)   # no guess: nothing changes
+    assert (held == base).all()
+    with pytest.raises(ValueError, match="predictor"):
+        O.free_dream(m, list(img[0, :k]), drv[0, :k], 3, predict=none)
 
 
 SETS = ["online.mix=1", "online.mix_live=1", "online.batch=1", "online.tok=0.003", "online.pred_score=1", "online.pred_record=8",
@@ -433,6 +457,60 @@ def test_tokens_corrected_at_some_places_only(tmp_path, monkeypatch, places):
     assert P.title_of(out).endswith("corrected at place%s %s" % ("" if len(places) == 1 else "s", " and ".join(str(v) for v in places)))
 
 
+def test_the_dump_and_the_predictor(tmp_path, monkeypatch):
+    """online.tok_dump (task 00146): for every tick that has left the window, the frame the model was given of it and
+    the offsets it left with. tok_predict.fit finds a made-up linear rule again and its predictor gives that rule's
+    offsets for a window; the fit of the life's own offsets runs."""
+    import tok_predict as T
+    import lifetime
+    ups = []
+    update = cuda_lib.CudaModel.update_rollout
+
+    def watched(self, ro, ppo_cfg, agent, **kw):
+        ups.append(np.array(kw["delta"]))
+        return update(self, ro, ppo_cfg, agent, **kw)
+
+    monkeypatch.setattr(cuda_lib.CudaModel, "update_rollout", watched)
+    out = str(tmp_path / "run")
+    sets = [x for x in SETS if not x.startswith(("online.tok=", "online.mix_record"))]
+    monkeypatch.setattr(sys, "argv", ["lifetime.py", "--config", os.path.join(DEV, "configs", "W1_breakout.json"), "--seed", "1", "-o", out]
+                        + sum([["--set", x] for x in sets + ["online.tok=0.3", "online.tok_at=[7]", "online.steps=160", "online.tok_dump=140",
+                                                             "online.store_warmup=0", "online.mix_record=160"]], []))
+    lifetime.main()
+    z = np.load(os.path.join(out, "tok_dump.npz"))
+    given = {int(t): f for t, f in zip(*[np.load(os.path.join(out, "mix_frames.npz"))[k] for k in ("tick", "seen")])}
+    assert z["tick"].tolist() == list(range(14, 154)) and z["seen"].shape == (140, 64, 64) and z["delta"].shape == (140, 85, 128)
+    assert all((z["seen"][i] == given[int(t)]).all() for i, t in enumerate(z["tick"]))
+    learn = np.isin(agent_lib.uni_layout(dict(json.load(open(os.path.join(out, "info.json")))["config"]["model"], universal=1))["kind"], (1, 2))
+    for i, t in enumerate(z["tick"]):   # the update of tick u has ticks u - 7 .. u: tick t stands at its first place at u = t + 7
+        assert (ups[t + 7 - 8][0, 0][learn] == z["delta"][i]).all()
+    assert z["delta"].any() and (z["drv"][:, 1] >= 0).all()
+    res = T.fit(out, train=90, verbose=False)                                       # the life's own offsets: it runs and says how little it explains
+    assert set(res) == {0, 1, 2, 3, "all"} and res["all"]["tokens"] == 85 and res["all"]["map"] < 0.9
+    # a made-up rule: the offsets are a fixed linear map of the features, with a bias a slot
+    agent = T.model_of(out)
+    lrn, group = T.groups_of(agent.config)
+    assert (lrn == learn).all() and (group[:5] == 0).all() and sorted(set(group.tolist())) == [0, 1, 2, 3]
+    X = T.design(T.features(agent, z["seen"], lrn)).astype(np.float64)
+    rng = np.random.default_rng(3)
+    A = rng.standard_normal((4, X.shape[-1], 128)) * 0.05
+    bias = rng.standard_normal((85, 128)) * 0.1
+    rule = bias + np.einsum("ntf,tfd->ntd", X, A[group])
+    delta = z["delta"].copy()
+    delta[1:-1] = rule
+    np.savez(os.path.join(out, "tok_dump.npz"), tick=z["tick"], seen=z["seen"], drv=z["drv"], delta=delta)
+    res = T.fit(out, train=100, ridge=1e-9, verbose=False)
+    assert res["all"]["map"] > 0.98 and res[0]["map"] > 0.98 and res["all"]["cosine"] > 0.98, res
+    pred = T.Predictor(out, agent)
+    frames = [np.repeat(f[..., None], 3, -1) for f in z["seen"][120:123]]
+    got = pred(frames)
+    assert got.shape == (87, 128) and not got[~learn].any()
+    # the offsets of the dump's 122nd tick from the frames of its 121st to 123rd; the patches, whose map 100 ticks pin down
+    # (a level of summaries has 100 to 1,600 samples for 384 weights a number)
+    np.testing.assert_allclose(got[learn][group == 0], rule[120][group == 0], atol=0.05)   # (offsets of size .1 to .8)
+    assert pred(frames[:2]) is None
+
+
 def test_the_usual_size_is_the_learning_places():
     """token_step with steps: the other places keep their offsets, and the gradient's usual size is taken over the
     learning places (a gradient elsewhere, however large, changes nothing)."""
@@ -505,12 +583,20 @@ def test_the_reading_of_the_free_dreams(tmp_path):
     np.savez_compressed(os.path.join(out, "true_dreams.npz"), tick=d["tick"], pred=own)
     r = P.dreams_read(out)
     assert r["n"] == 2 and r["H"] == 12 and not r["err"].any() and (r["scene"] > 0).all()
+    c = P.dreams_course(out, H=12)                                                 # task 00146: the world's own frames keep the course
+    for kind in c:
+        tr = [v for v, n_ in zip(c[kind]["travel"], c[kind]["n"]) if n_]
+        assert all(abs(v - 1.0) < 1e-9 for v in tr) and all(a == 0 for a, n_ in zip(c[kind]["along"], c[kind]["n"]) if n_)
+    assert "the way gone" in P.dreams_courses([out], None)
     pad = r["things"]["paddle"]
     assert (pad["held"] == 1.0).all() and (pad["kept"] == 12).all() and (r["things"]["ball"]["held"][np.isfinite(r["things"]["ball"]["held"])] == 1.0).all()
     still = np.stack([np.repeat(real[t - 1][None], 12, 0) for t in d["tick"]])     # the frame of tick t, held still
     np.savez_compressed(os.path.join(out, "true_dreams.npz"), tick=d["tick"], pred=still)
     r = P.dreams_read(out)
     np.testing.assert_allclose(r["err"], r["copy"])
+    c = P.dreams_course(out, H=12)                                                 # task 00146: a still frame falls behind on the course
+    way = [v for k in c for v, n_ in zip(c[k]["travel"], c[k]["n"]) if n_ and v == v]   # (read in whole pixels: 1 while the thing has not left its pixel)
+    assert way and max(way) <= 1 + 1e-9 and min(way) < 0.6
     for kind in r["things"]:   # the floor is that dream's own reading
         np.testing.assert_array_equal(r["things"][kind]["held"], r["things"][kind]["still"])
     assert r["things"]["paddle"]["still"][0] > 0.5 and "By the still frame" in P.dreams([out])

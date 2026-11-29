@@ -207,7 +207,7 @@ DEFAULT_ONLINE = dict(steps=200_000, batch=8, replay=100_000, explore_gain=0.02,
                       # pass still gives the tokens their gradient). dreams = [every, length]: after the freeze, every so
                       # many ticks a free dream of that length from the present window (free_dream), kept in
                       # true_dreams.npz
-                      tok=0.0, freeze_at=0, dreams=[], tok_again=0, tok_last=0, dreams_from=0, tok_rest=[], tok_at=[],
+                      tok=0.0, freeze_at=0, dreams=[], tok_again=0, tok_last=0, dreams_from=0, tok_rest=[], tok_at=[], tok_dump=0,
                       # task 00059 (lifetime.py, the universal model with model.band_n = S): 1 = all S pieces in one
                       # lifetime, one world and one body; each piece its own weights; the body's move from theirs by
                       # piece_rule: mean, max (per axis the proposal of the largest magnitude) or gain (the move of the
@@ -1268,13 +1268,16 @@ def token_step(deltas, g, mask, state, eta, keep=False, steps=None):
     return (np.asarray(deltas, np.float64) - eta * np.clip(g / s, -TOK_CLAMP, TOK_CLAMP)).astype(np.float32), float(np.sqrt(ms))
 
 
-def free_dream(model, img, drv, steps, J=2, decode="pair", delta=None):
+def free_dream(model, img, drv, steps, J=2, decode="pair", delta=None, predict=None):
     """Task 00144, the true dream: from a window of frames as given img [k, H, W, 3] u8 with their bodies drv [k, 2] (k
     at most ctx - 1 steps, the newest last) and, with learnable tokens, their offsets delta [k, ntok, d], the model
     dreams on by itself for `steps` ticks. Every new frame is made as the life makes its dream (mix_inputs: J passes
     that start from the frame before; the body from the second pass on is the model's own prediction of it), and then
     stays as it is: its body is the predicted one, its offset 0, and nothing of the world is taken. The window slides
-    by itself. Returns the dreamed frames u8 [steps, H, W]."""
+    by itself. Returns the dreamed frames u8 [steps, H, W].
+    predict (task 00146): a function of the window's frames as given (a list [H, W, 3] u8, the frame just dreamed
+    last) that returns the offset [ntok, d] of the tick before the newest, or None for none: the dream's own guess of
+    the correction that tick would have got in the life once the next frame was there. It needs `delta`."""
     c = model.config
     lay = agent_lib.uni_layout(c)
     pp, L = lay["patch"] - 1, c["ctx"]
@@ -1282,6 +1285,8 @@ def free_dream(model, img, drv, steps, J=2, decode="pair", delta=None):
     dl = None if delta is None else [np.asarray(x, np.float32) for x in delta]
     if not 1 <= len(im) <= L - 1 or len(dv) != len(im) or (dl is not None and len(dl) != len(im)):
         raise ValueError("free_dream: a window of 1 .. ctx - 1 steps, with as many bodies (and offsets)")
+    if predict is not None and dl is None:
+        raise ValueError("free_dream: a predictor of the offsets needs the window's offsets (delta)")
     out = np.zeros((steps,) + im[0].shape[:2], np.uint8)
     for i in range(steps):
         k = len(im)
@@ -1297,6 +1302,10 @@ def free_dream(model, img, drv, steps, J=2, decode="pair", delta=None):
         out[i] = wi[0, k, ..., 0]
         im.append(wi[0, k].copy()), dv.append(wd[0, k].copy())
         if dl is not None:
+            if predict is not None:   # the tick that was the newest: its guessed correction, now that the next frame is dreamed
+                guess = predict(im)
+                if guess is not None:
+                    dl[-1] = np.asarray(guess, np.float32)
             dl.append(np.zeros_like(dl[-1]))
             del dl[:-(L - 1)]
         del im[:-(L - 1)], dv[:-(L - 1)]

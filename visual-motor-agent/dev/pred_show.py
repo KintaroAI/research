@@ -433,6 +433,42 @@ def dreams_read(run, when=None):
     return out
 
 
+COURSE_AT = (1, 2, 3, 4, 6, 8, 12, 16)
+
+
+def dreams_course(run, when=None, H=16):
+    """Task 00146: is a thing of a true dream behind the real one on its course? wm_measures.course_part on a life's
+    true dreams (those of `when`): at dreamed tick h, every thing that keeps the course it had in the last two real
+    frames; per kind, by tick: n, found, held, along (px along the course; below 0: behind), behind, ahead (the shares
+    more than half a px off), aside, travel (the way gone as a share of the true way: 1 keeps the speed, 0 stands)."""
+    import wm_measures as W
+    z = np.load(os.path.join(run, "true_dreams.npz"))
+    start, pred = z["tick"].astype(int), z["pred"]
+    if when:
+        m = start <= life_end(run) if when == "life" else start > life_end(run)
+        start, pred = start[m], pred[m]
+    exam, _ = lifes_world(run, int(start.max()) + H + 2)
+    return W.course_part(None, exam, H, pred[:, :H], starts=(np.zeros(len(start), int), start - 1))
+
+
+def dreams_courses(runs, when="life"):
+    """Markdown: dreams_course of every life: the way gone and the px behind, by dreamed tick."""
+    text = []
+    for run in runs:
+        c = dreams_course(run, when)
+        at = [h for h in COURSE_AT if h <= min(len(o["n"]) for o in c.values())]     # a dream may be shorter than 16 ticks
+        text += ["### %s: the true dream's things on their course (the dreams begun %s)\n" % (
+                     name_of(run), {"life": "while the weights learn", "after": "after the freeze"}.get(when, "at any time")),
+                 "| Thing | Measure | " + " | ".join("%d" % h for h in at) + " |", "|---|---|" + "---|" * len(at)]
+        for kind, o in c.items():
+            for name, key, fmt in (("on a straight course", "n", lambda v: "{:,}".format(int(v))), ("found", "found", lambda v: "{:,}".format(int(v))),
+                                   ("the way gone, share of the true way", "travel", f2s), ("along the course, px (below 0: behind)", "along", px_signed),
+                                   ("more than half a px behind", "behind", f3), ("more than half a px ahead", "ahead", f3)):
+                text.append("| the %s | %s | %s |" % (kind, name, " | ".join(fmt(o[key][h - 1]) if o[key][h - 1] == o[key][h - 1] else "" for h in at)))
+        text.append("")
+    return "\n".join(text)
+
+
 def dreams(runs):
     """Markdown: dreams_read of every life, by dreamed tick, and how long a thing is kept. A life with dreams both while
     its weights learn and after they are frozen has a table for each."""
@@ -1481,10 +1517,12 @@ def dream_frames(run, pick=4, when=None, length=0):
 def main():
     ap = argparse.ArgumentParser()
     sub = ap.add_subparsers(dest="cmd", required=True)
-    for cmd in ("table", "curves", "video", "ways", "things", "trail", "dreams", "rests"):
+    for cmd in ("table", "curves", "video", "ways", "things", "trail", "dreams", "rests", "course"):
         a = sub.add_parser(cmd)
         a.add_argument("runs", nargs="+")
-        if cmd not in ("table", "ways", "things", "trail", "dreams", "rests"):
+        if cmd == "course":   # task 00146
+            a.add_argument("--when", default="life", choices=["life", "after"])
+        if cmd not in ("table", "ways", "things", "trail", "dreams", "rests", "course"):
             a.add_argument("-o", "--path", required=True)
         if cmd == "things":   # task 00142
             a.add_argument("--frames", default="pred_frames.npz", help="another file of frames in every run (wm/dream_on_frames.npz)")
@@ -1563,6 +1601,8 @@ def main():
         print(dreams(args.runs))
     elif args.cmd == "rests":
         print(rests(args.runs))
+    elif args.cmd == "course":
+        print(dreams_courses(args.runs, args.when))
     elif args.cmd == "trail":
         print(trails(args.runs))
     elif args.cmd == "sheet":
