@@ -1,7 +1,7 @@
 # Task 00146: The Correction Predicted (experiment vm-00133)
 
 **Date:** 2026-11-28
-**Status:** Complete (2026-11-29), pending tag `exp/vm-00133` (the owner's word of 2026-11-28): step one says no. The correction is news: at most two parts in a hundred of it can be predicted from the model's own dreamed frames, and a true dream that gives itself the predicted correction is the same dream; step two was not built. The true dream's discs are too slow. No new life: a look.
+**Status:** Complete, tagged `exp/vm-00133` (2026-11-29; the owner's word of 2026-11-28): step one says no. The correction is news: at most two parts in a hundred of it can be predicted from the model's own dreamed frames, and a true dream that gives itself the predicted correction is the same dream; step two was not built. The true dream's discs are too slow. No new life: a look.
 
 ## Context
 

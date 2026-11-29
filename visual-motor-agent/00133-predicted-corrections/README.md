@@ -2,7 +2,7 @@
 
 **Date:** 2026-11-29
 **Status:** Complete (no new life: a look on the weights of one life at three ages)
-**Source:** `dev/` (pending tag `exp/vm-00133`)
+**Source:** `exp/vm-00133` (code: `visual-motor-agent/dev/`)
 **Outputs:** `~/data/research/visual-motor-agent/exp_00133/`
 **Task plan:** [`../tasks/00146-predicted-corrections.md`](../tasks/00146-predicted-corrections.md)
 
