@@ -2,7 +2,7 @@
 
 **Date:** 2026-11-28
 **Status:** Complete (one seed an arm, two for one arm: a look, not a measurement)
-**Source:** `dev/` (pending tag `exp/vm-00131`)
+**Source:** `exp/vm-00131` (code: `visual-motor-agent/dev/`)
 **Outputs:** `~/data/research/visual-motor-agent/exp_00131/`
 **Task plan:** [`../tasks/00144-learnable-tokens.md`](../tasks/00144-learnable-tokens.md)
 

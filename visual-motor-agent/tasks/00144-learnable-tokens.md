@@ -1,7 +1,7 @@
 # Task 00144: Input Tokens That Learn (experiment vm-00131)
 
 **Date:** 2026-11-28
-**Status:** Complete (2026-11-28), pending tag `exp/vm-00131` (the owner's word of 2026-11-28): one disc life of seven came alive, and its tokens carry the present with the weights frozen; in the court the dream comes into step later and less than with the fast weights and most of the step is the weights'; the true dream does not hold (off the world's course within 4 ticks); rests make it worse; no ball. One seed an arm: a look.
+**Status:** Complete, tagged `exp/vm-00131` (2026-11-28; the owner's word of 2026-11-28): one disc life of seven came alive, and its tokens carry the present with the weights frozen; in the court the dream comes into step later and less than with the fast weights and most of the step is the weights'; the true dream does not hold (off the world's course within 4 ticks); rests make it worse; no ball. One seed an arm: a look.
 
 ## Context
 
