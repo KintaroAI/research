@@ -1,7 +1,7 @@
 # Task 00149: The Picture Error for a Rounded Code (experiment vm-00136)
 
 **Date:** 2026-11-29
-**Status:** Complete (2026-11-29), pending tag `exp/vm-00136` (the owner's word of 2026-11-29: "yes please"): two runs of one life differ by more than the differences looked for (the food held at tick 8 by up to .08), so the rounding and the picture error cannot be said to add; across both runs the picture error helps the poison and stops the fading of a rounded code's dream, and the picked code brings back a part of the next frame and of the pace; with 2 levels the picture error harms; the court's ball is untouched. Two independent reviews found the weight set on the wrong frames and that a rounded disc code's dream of a stretch differs with the device and the batch. One seed, four disc lives run twice.
+**Status:** Complete, tagged `exp/vm-00136` (2026-11-29; the owner's word of 2026-11-29: "yes please"): two runs of one life differ by more than the differences looked for (the food held at tick 8 by up to .08), so the rounding and the picture error cannot be said to add; across both runs the picture error helps the poison and stops the fading of a rounded code's dream, and the picked code brings back a part of the next frame and of the pace; with 2 levels the picture error harms; the court's ball is untouched. Two independent reviews found the weight set on the wrong frames and that a rounded disc code's dream of a stretch differs with the device and the batch. One seed, four disc lives run twice.
 
 ## Context
 
