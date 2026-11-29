@@ -1,7 +1,7 @@
 # Task 00145: Tokens Corrected Once (experiment vm-00132)
 
 **Date:** 2026-11-28
-**Status:** Complete (2026-11-28), pending tag `exp/vm-00132` (the owner's word of 2026-11-28): one correction a token does better than eight (with the weights frozen a disc within 2 px in nine pictures of ten), and the true dream begins to carry the discs on, further the longer the life; rests fail again; no dream keeps a disc for 100 ticks. One seed an arm: a look.
+**Status:** Complete, tagged `exp/vm-00132` (2026-11-28; the owner's word of 2026-11-28): one correction a token does better than eight (with the weights frozen a disc within 2 px in nine pictures of ten), and the true dream begins to carry the discs on, further the longer the life; rests fail again; no dream keeps a disc for 100 ticks. One seed an arm: a look.
 
 ## Context
 
