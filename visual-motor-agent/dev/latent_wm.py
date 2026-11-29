@@ -1,0 +1,629 @@
+"""Task 00147 (vm-00134): a transformer on frame codes.
+
+The owner, 2026-11-28: "can we use CNN to create "description of one frame" - 4000 numbers. And then accumulate these
+frames and use it to train transformer? So transformer sees these numbers only and predicts next frame - so
+transformer works only with these abstract numbers".
+
+A PyTorch model beside the universal one (nothing of the C++/CUDA model is used):
+  the eye    a CNN: the frame [S, S] to a code [C, G, G] (G = 4: a grid of 16 cells, C numbers each, in -1 .. 1);
+  the hand   a mirrored CNN: a code back to a frame. Eye and hand learn from the painting error alone;
+  the predictor  a causal transformer over the codes of the last `window` frames. It never sees a pixel. It predicts the
+             change of the code from one frame to the next. tokens = 1: a frame's whole code is one token; tokens =
+             G * G: a cell a token (a frame's tokens see each other and all earlier frames; all of the next frame is
+             predicted at once). Its target is the next real frame's code, with no gradient into the eye; besides,
+             the frame the hand paints from the predicted code is held against the real one, and that gradient goes
+             to the predictor only.
+The dream: from the codes of the last window - 1 real frames the predictor goes on by itself, code after code; frames
+are painted only to be looked at.
+
+The life (as lifetime.py's watching lives): one world stepped with null moves, a step of learning after every tick on
+the newest window and batch - 1 windows drawn from all the life so far (real frames are kept, not codes). Before it
+learns from a frame the model's picture of it is scored: the predicted code, painted (pred_err, pred_copy, pred_mean:
+the summed squared error a frame in grey levels, as the other lives').
+
+  life   --config configs/W1_discs.json --seed 1 -o OUT [--steps 60000] [--tokens 1] [--window 32] [--code 64]
+         writes OUT/info.json, metrics.jsonl, ckpt_<step>.pt (every 10,000 ticks) and ckpt_final.pt
+  score  RUN [--step N] [--set work home] [--parts regular course] [--home-starts 64 --name home64]
+         wm_measures' numbers through the adapter `Latent` (reset, observe, dream), in the token model's files
+         (RUN/wm/step_<N>_pair_<set>.json), so `wm_measures.py compare` sets the two side by side.
+  beside RUN RUN ... [--labels ...] [--set work|home64]
+         lives of one world scored on the same set, a column each (Markdown).
+  long   RUN RUN@draw0.7 ... [--labels ...]
+         their long free dreams (the free part): the court's balls, the bright pixels by tick (Markdown).
+  figure RUN RUN ... -o PNG [--labels ...]
+         their dreams by dreamed tick: skill against copy, each kind of thing held.
+  strip  RUN -o PNG [--beside RUN_OF_THE_TOKEN_MODEL]
+         two stretches of the working set: the world, and under it the dreams.
+Run with a CUDA PyTorch (~/venvs/vm-gpu/bin/python); the tests run it small on the CPU.
+
+Task 00148 (vm-00135; the owner, 2026-11-29: "lets do descreete codes then"): `--levels L` (0: the code as above). Every
+number of the code is rounded to one of L levels evenly spaced from -1 to 1, the gradient passing straight through the
+rounding; the hand paints from the rounded code. The predictor gives the chances of every number's L levels in the
+next frame's code, learnt by cross-entropy against the level the eye gives the next real frame (no painted frame in
+its loss); at birth it says "the level this number has now". The dream: every number takes its most probable level
+(`mode`), or one drawn by its chances raised to 1 / temperature (`score --decode draw0.7 [--dice N]`, RUN@draw0.7 in
+`beside`, `figure`, `strip` and wm_video.py).
+
+Task 00149 (vm-00136; the owner, 2026-11-29: "yes please"): `--soft W` with `--levels` (0: as above). The picture error
+is back in the rounded code's loss: the hand paints the expected next code (every number's levels weighed by their
+chances) and the picture is held against the real next frame, with the weight W beside the cross-entropy; the gradient
+goes to the predictor only. `--pick 1`: the hand paints the picked code (every number's most probable level, the
+code the dream uses) and the gradient is passed to the chances as if the expected code had been painted."""
+import argparse
+import json
+import os
+import sys
+import time
+
+import numpy as np
+import torch
+import torch.nn as nn
+import torch.nn.functional as F
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+
+DEFAULT = dict(size=64, code=64, depth=32, tokens=1, window=32, d_model=192, layers=6, heads=4, batch=8, lr=3e-4, pix=1.0, levels=0, soft=0.0, pick=0)
+STAY = 3.0   # a rounded code at birth: the weight of "the level this number has now" in the predictor's chances
+
+
+def to_level(z, L):
+    """The level (0 .. L - 1) of every number of a code z in -1 .. 1."""
+    return torch.round((z + 1.0) * (0.5 * (L - 1))).long().clamp_(0, L - 1)
+
+
+def of_level(i, L):
+    """The value in -1 .. 1 of level i (0 .. L - 1)."""
+    return i.to(torch.float32) * (2.0 / (L - 1)) - 1.0
+
+
+def temperature(decode):
+    """'draw' or 'draw0.7': the dice's temperature."""
+    if not decode.startswith("draw"):
+        raise ValueError("a decoding of the dream is mode, draw or draw<temperature>, not %r" % decode)
+    T = float(decode[4:] or 1.0)
+    if T <= 0:
+        raise ValueError("a temperature above 0 (mode is the dream without dice)")
+    return T
+
+
+class Eye(nn.Module):
+    """The frame [n, 1, S, S] in 0 .. 1 to its code [n, C, G, G] in -1 .. 1: stride-2 convolutions down to G = S / 16."""
+
+    def __init__(self, code, depth, levels=0):
+        super().__init__()
+        ch = [1, depth, depth * 2, depth * 4, depth * 8]
+        self.net = nn.Sequential(*[m for i in range(4) for m in (nn.Conv2d(ch[i], ch[i + 1], 4, 2, 1), nn.SiLU())])
+        self.out = nn.Conv2d(ch[4], code, 1)
+        self.levels = levels
+
+    def forward(self, x):
+        z = torch.tanh(self.out(self.net(x)))
+        if not self.levels:
+            return z
+        # task 00148: every number rounded to its level; the gradient passes as if it were not (z - z.detach() is exactly 0)
+        return of_level(to_level(z, self.levels), self.levels) + (z - z.detach())
+
+
+class Hand(nn.Module):
+    """A code [n, C, G, G] back to a frame [n, 1, S, S] in 0 .. 1."""
+
+    def __init__(self, code, depth):
+        super().__init__()
+        ch = [depth * 8, depth * 4, depth * 2, depth]
+        self.inp = nn.Conv2d(code, ch[0], 1)
+        up = [m for i in range(3) for m in (nn.ConvTranspose2d(ch[i], ch[i + 1], 4, 2, 1), nn.SiLU())]
+        self.net = nn.Sequential(*up, nn.ConvTranspose2d(ch[3], 1, 4, 2, 1))
+
+    def forward(self, z):
+        return torch.sigmoid(self.net(F.silu(self.inp(z))))
+
+
+class Block(nn.Module):
+    def __init__(self, d, heads):
+        super().__init__()
+        self.n1, self.n2, self.heads = nn.LayerNorm(d), nn.LayerNorm(d), heads
+        self.qkv, self.proj = nn.Linear(d, 3 * d), nn.Linear(d, d)
+        self.mlp = nn.Sequential(nn.Linear(d, 4 * d), nn.GELU(), nn.Linear(4 * d, d))
+
+    def forward(self, x, mask):
+        B, N, d = x.shape
+        q, k, v = self.qkv(self.n1(x)).view(B, N, 3, self.heads, d // self.heads).permute(2, 0, 3, 1, 4)
+        a = F.scaled_dot_product_attention(q, k, v, attn_mask=mask)                 # mask: True where a token may look
+        x = x + self.proj(a.transpose(1, 2).reshape(B, N, d))
+        return x + self.mlp(self.n2(x))
+
+
+class Predictor(nn.Module):
+    """Codes [B, T, C, G, G] of T frames to the predicted change of each frame's code to the next [B, T, C, G, G].
+    A token sees the tokens of its own frame and of all earlier frames, never a later one.
+    levels (task 00148, a rounded code): the chances' logits of every number's levels in the next code instead
+    [B, T, C, G, G, L], the level each number has now weighed by `stay`."""
+
+    def __init__(self, code, grid, tokens, window, d, layers, heads, levels=0):
+        super().__init__()
+        if tokens not in (1, grid * grid):
+            raise ValueError("tokens a frame: 1 (the whole code) or %d (a cell of the grid each)" % (grid * grid))
+        self.code, self.grid, self.tokens, self.window, self.levels = code, grid, tokens, window, levels
+        self.width = code * grid * grid // tokens                                   # the numbers a token holds
+        self.inp, self.out = nn.Linear(self.width, d), nn.Linear(d, self.width * max(1, levels))
+        if levels:
+            self.stay = nn.Parameter(torch.tensor(STAY))
+        self.when = nn.Parameter(torch.zeros(window, 1, d))                         # the frame's place in the window
+        self.where = nn.Parameter(torch.zeros(1, tokens, d))                        # the token's place in the frame
+        nn.init.normal_(self.when, std=0.02), nn.init.normal_(self.where, std=0.02)
+        self.blocks = nn.ModuleList([Block(d, heads) for _ in range(layers)])
+        self.norm = nn.LayerNorm(d)
+        nn.init.zeros_(self.out.weight), nn.init.zeros_(self.out.bias)              # at birth: no change, the next code is this one
+        frame = torch.arange(window).repeat_interleave(tokens)
+        self.register_buffer("mask", frame[None, :] <= frame[:, None], persistent=False)
+
+    def split(self, z):                                                             # [B, T, C, G, G] -> [B, T, tokens, width]
+        B, T = z.shape[:2]
+        if self.tokens == 1:
+            return z.reshape(B, T, 1, -1)
+        return z.reshape(B, T, self.code, self.tokens).transpose(2, 3)
+
+    def join(self, t):                                                              # the inverse of split (axes after the numbers stay)
+        B, T = t.shape[:2]
+        if self.tokens > 1:
+            t = t.transpose(2, 3)
+        return t.reshape(B, T, self.code, self.grid, self.grid, *t.shape[4:])
+
+    def forward(self, z):
+        B, T = z.shape[:2]
+        if T > self.window:
+            raise ValueError("%d frames for a window of %d" % (T, self.window))
+        x = self.inp(self.split(z)) + self.when[:T] + self.where                    # [B, T, tokens, d]
+        x = x.reshape(B, T * self.tokens, -1)
+        m = self.mask[:T * self.tokens, :T * self.tokens]
+        for b in self.blocks:
+            x = b(x, m)
+        x = self.out(self.norm(x))
+        if not self.levels:
+            return self.join(x.view(B, T, self.tokens, self.width))
+        logits = self.join(x.view(B, T, self.tokens, self.width, self.levels))
+        return logits + self.stay * F.one_hot(to_level(z, self.levels), self.levels)
+
+
+class Model(nn.Module):
+    def __init__(self, cfg):
+        super().__init__()
+        c = self.cfg = dict(DEFAULT, **cfg)
+        self.grid = c["size"] // 16
+        self.eye, self.hand = Eye(c["code"], c["depth"], c["levels"]), Hand(c["code"], c["depth"])
+        self.predictor = Predictor(c["code"], self.grid, c["tokens"], c["window"], c["d_model"], c["layers"], c["heads"], c["levels"])
+        self.last = {}
+
+    def codes(self, frames):
+        """Frames u8 or float [B, T, S, S] (grey levels) to their codes [B, T, C, G, G]."""
+        B, T = frames.shape[:2]
+        x = frames.reshape(B * T, 1, *frames.shape[2:]).float() / 255.0
+        return self.eye(x).view(B, T, -1, self.grid, self.grid)
+
+    def paint(self, z):
+        """Codes [B, T, C, G, G] to frames [B, T, S, S] in 0 .. 1."""
+        B, T = z.shape[:2]
+        return self.hand(z.reshape(B * T, *z.shape[2:])).view(B, T, *([self.cfg["size"]] * 2))
+
+    def pick(self, logits, decode="mode", gen=None):
+        """A rounded code from its levels' chances [..., L]: every number's most probable level (mode), or a level
+        drawn by its chances raised to 1 / temperature (draw, draw0.7; gen: the dice)."""
+        L = logits.shape[-1]
+        if decode == "mode":
+            return of_level(logits.argmax(-1), L)
+        p = torch.softmax(logits / temperature(decode), -1)
+        return of_level(torch.multinomial(p.reshape(-1, L), 1, generator=gen).view(logits.shape[:-1]), L)
+
+    def next_codes(self, z, decode="mode", gen=None):
+        """The predicted code of the frame after each of z's frames [B, T, C, G, G]."""
+        if self.cfg["levels"]:
+            return self.pick(self.predictor(z), decode, gen)
+        if decode != "mode":
+            raise ValueError("dice need a rounded code (levels)")
+        return z + self.predictor(z)
+
+    @torch.no_grad()
+    def dream(self, frames, H, decode="mode", gen=None):
+        """From real frames u8 [B, k, S, S] (the last window - 1 are used), H dreamed frames u8 [B, H, S, S]: the
+        predictor goes on from its own codes; no painted frame is read again."""
+        k = self.cfg["window"] - 1
+        z = self.codes(frames[:, -k:])
+        out = []
+        for _ in range(H):
+            if self.cfg["levels"]:   # the dice are thrown for the new frame's numbers only
+                nxt = self.pick(self.predictor(z)[:, -1:], decode, gen)
+            else:
+                nxt = self.next_codes(z, decode)[:, -1:]
+            out.append(nxt)
+            z = torch.cat([z, nxt], 1)[:, -k:]
+        return (self.paint(torch.cat(out, 1)) * 255.0).round().clamp(0, 255).to(torch.uint8)
+
+    def losses(self, frames):
+        """A batch of windows u8 [B, T, S, S]: the painting error (eye and hand), and the predictor's two errors (the
+        next code against the eye's, the frame painted from it against the real one). Returns the three and the
+        parameter groups each belongs to."""
+        x = frames.float() / 255.0
+        z = self.codes(frames)
+        paint = F.mse_loss(self.paint(z), x)
+        zd = z.detach()
+        L = self.cfg["levels"]
+        if L:   # task 00148: the chances of every number's levels against the level the eye gives the next real frame
+            logits, want = self.predictor(zd[:, :-1]), to_level(zd[:, 1:], L)
+            code = F.cross_entropy(logits.reshape(-1, L), want.reshape(-1))
+            with torch.no_grad():   # the numbers whose most probable level is wrong, and those that change their level at all
+                self.last = dict(miss=float((logits.argmax(-1) != want).float().mean()),
+                                 move=float((to_level(zd[:, :-1], L) != want).float().mean()))
+            if not self.cfg["soft"]:
+                return paint, code, torch.zeros((), device=x.device)
+            # task 00149: the frame painted from the expected next code (every number's levels weighed by their chances)
+            # against the real one; pick: painted from the picked code, the gradient passed on as if from the expected one
+            nxt = (torch.softmax(logits, -1) * of_level(torch.arange(L, device=x.device), L)).sum(-1)
+            if self.cfg["pick"]:
+                nxt = nxt + (of_level(logits.argmax(-1), L) - nxt).detach()
+            return paint, code, F.mse_loss(self.paint(nxt), x[:, 1:])
+        nxt = self.next_codes(zd[:, :-1])
+        code = F.mse_loss(nxt, zd[:, 1:])
+        pix = F.mse_loss(self.paint(nxt), x[:, 1:])
+        return paint, code, pix
+
+
+def n_params(m):
+    return sum(p.numel() for p in m.parameters())
+
+
+def update(model, opt_ae, opt_p, frames):
+    """One step of learning on windows [B, T, S, S] u8 (on the model's device). The eye and the hand take the painting
+    error's gradient; the predictor the two prediction errors' (through the hand, which takes none of it); with a
+    rounded code the predictor's error is the cross-entropy alone, or with `soft` the cross-entropy and soft times the
+    picture error of the expected (or picked) code."""
+    paint, code, pix = model.losses(frames)
+    ae = list(model.eye.parameters()) + list(model.hand.parameters())
+    pp = list(model.predictor.parameters())
+    g_ae = torch.autograd.grad(paint, ae, retain_graph=True)
+    c = model.cfg
+    g_p = torch.autograd.grad(code + c["pix"] * pix if not c["levels"] else code + c["soft"] * pix if c["soft"] else code, pp)
+    for p, g in zip(ae, g_ae):
+        p.grad = g
+    for p, g in zip(pp, g_p):
+        p.grad = g
+    opt_ae.step(), opt_p.step()
+    return float(paint.detach()), float(code.detach()), float(pix.detach())
+
+
+def save(model, path):
+    torch.save(dict(cfg=model.cfg, state=model.state_dict()), path)
+
+
+def load(path, device="cpu"):
+    d = torch.load(path, map_location=device)
+    m = Model(d["cfg"]).to(device)
+    m.load_state_dict(d["state"])
+    return m.eval()
+
+
+def life(config, seed, out, steps=60000, device=None, log_every=1000, save_every=10000, **cfg):
+    """One watching life. Returns the model."""
+    from world import make_config, make_world
+    device = device or ("cuda" if torch.cuda.is_available() else "cpu")
+    c = json.load(open(config)) if isinstance(config, str) else config
+    want = dict(DEFAULT, **cfg)   # an option that would do nothing is refused, so that no life is recorded with one it did not have
+    if want["soft"] and not want["levels"]:
+        raise ValueError("--soft is the picture error of a rounded code: it needs --levels")
+    if want["pick"] and not want["soft"]:
+        raise ValueError("--pick paints the picked code for the picture error: it needs --soft (with --levels)")
+    if want["levels"] and want["pix"] != DEFAULT["pix"]:
+        raise ValueError("--pix weighs the unrounded code's painted frame (--levels 0); with --levels use --soft")
+    env = make_config(c["env"], auto_reset=True)
+    torch.manual_seed(seed)
+    model = Model(dict(cfg, size=int(env.size))).to(device)
+    mc = model.cfg
+    W, B = mc["window"], mc["batch"]
+    opt_ae = torch.optim.AdamW(list(model.eye.parameters()) + list(model.hand.parameters()), mc["lr"], weight_decay=0.0)
+    opt_p = torch.optim.AdamW(model.predictor.parameters(), mc["lr"], weight_decay=0.0)
+    os.makedirs(out, exist_ok=True)
+    info = dict(seed=seed, config=dict(env=c["env"], model=mc, online=dict(steps=steps, batch=B, watch=1)),
+                params=dict(eye=n_params(model.eye), hand=n_params(model.hand), predictor=n_params(model.predictor)), kind="latent")
+    json.dump(info, open(os.path.join(out, "info.json"), "w"))
+    world = make_world(1, env, seed=seed)
+    null = np.zeros((1, 3))
+    rng = np.random.default_rng([seed, 0x147])
+    mem = torch.zeros((steps, mc["size"], mc["size"]), dtype=torch.uint8, device=device)   # every real frame of the life
+    obs = world.observe()
+    zero = dict(err=0.0, copy=0.0, mean=0.0, n=0, paint=0.0, code=0.0, pix=0.0, up=0, miss=0.0, move=0.0)
+    acc, t0, total = dict(zero), time.time(), None
+    print("out: %s\nparams: eye %d, hand %d, predictor %d  window %d  tokens a frame %d  code %d numbers%s" % (
+        out, info["params"]["eye"], info["params"]["hand"], info["params"]["predictor"], W, mc["tokens"], mc["code"] * model.grid ** 2,
+        "  of %d levels" % mc["levels"] if mc["levels"] else ""), flush=True)
+    save(model, os.path.join(out, "ckpt_%08d.pt" % 0))
+    with open(os.path.join(out, "metrics.jsonl"), "w") as log:
+        for tick in range(1, steps + 1):
+            if tick > 1:
+                obs = world.step(null)[0]
+            frame = torch.from_numpy(np.ascontiguousarray(obs["image"][0, ..., 0])).to(device)
+            real = frame.double()
+            if tick > 1:   # the model's picture of this frame, from the frames before it, before it learns from it
+                with torch.no_grad():
+                    model.eval()
+                    pic = model.dream(mem[None, max(0, tick - W):tick - 1], 1)[0, 0].double()
+                    model.train()
+                acc["err"] += float(((pic - real) ** 2).sum())
+                acc["copy"] += float(((mem[tick - 2].double() - real) ** 2).sum())
+                acc["mean"] += float((((total / (tick - 1)).round() - real) ** 2).sum())
+                acc["n"] += 1
+            total = real if total is None else total + real
+            mem[tick - 1] = frame
+            if tick >= W:   # the newest window and windows from all the life so far
+                starts = [tick - W] + rng.integers(0, tick - W + 1, B - 1).tolist()
+                batch = torch.stack([mem[s:s + W] for s in starts])
+                p, cd, px = update(model, opt_ae, opt_p, batch)
+                acc["paint"], acc["code"], acc["pix"], acc["up"] = acc["paint"] + p, acc["code"] + cd, acc["pix"] + px, acc["up"] + 1
+                acc["miss"], acc["move"] = acc["miss"] + model.last.get("miss", 0.0), acc["move"] + model.last.get("move", 0.0)
+            if tick % log_every == 0:
+                n, up = max(1, acc["n"]), max(1, acc["up"])
+                row = dict(step=tick, time=time.time() - t0, pred_err=acc["err"] / n, pred_copy=acc["copy"] / n, pred_mean=acc["mean"] / n,
+                           paint=acc["paint"] / up, code=acc["code"] / up, pix=acc["pix"] / up)
+                if mc["levels"]:   # of the next code's numbers: the share whose most probable level is wrong, the share that change
+                    row.update(miss=acc["miss"] / up, move=acc["move"] / up)
+                log.write(json.dumps(row) + "\n"), log.flush()
+                px = float(mc["size"] ** 2)
+                print("tick %7d  %6.1f tps  the picture %.1f  copy %.1f  the mean frame %.1f (rms a pixel)  painting %.5f  code %.5f%s" % (
+                    tick, tick / (time.time() - t0), (row["pred_err"] / px) ** 0.5, (row["pred_copy"] / px) ** 0.5, (row["pred_mean"] / px) ** 0.5,
+                    row["paint"], row["code"], "  levels wrong %.4f of %.4f that change" % (row["miss"], row["move"]) if mc["levels"] else ""), flush=True)
+                acc = dict(zero)
+            if tick % save_every == 0:
+                save(model, os.path.join(out, "ckpt_%08d.pt" % tick))
+    save(model, os.path.join(out, "ckpt_final.pt"))
+    return model
+
+
+class Latent:
+    """The model as wm_measures reads one: reset(n), observe(frame, body, move), dream(H). It carries the frames of the
+    last window - 1 ticks; a dream leaves them as they are. The body is not predicted: a dream's bodies are the last
+    real one."""
+    name, S, temp, dice, peak = "latent", 1, None, 0, False
+
+    def __init__(self, run, step=None, device=None, decode="mode", dice=0):
+        device = device or ("cuda" if torch.cuda.is_available() else "cpu")
+        self.model = load(os.path.join(run, "ckpt_final.pt" if step is None else "ckpt_%08d.pt" % step), device)
+        self.device, self.params = str(device), n_params(self.model)
+        self.keep = self.model.cfg["window"] - 1
+        self.passes, self.unsettled = [], 0
+        self.decode, self.gen = decode, None
+        if decode != "mode":   # task 00148: a dream that rolls dice in the code (two dreams in a row are two throws)
+            if not self.model.cfg["levels"]:
+                raise ValueError("dice need a rounded code (a life with --levels)")
+            self.temp, self.dice = temperature(decode), dice
+            self.gen = torch.Generator(device=device).manual_seed(dice)
+
+    def reset(self, n):
+        self.frames, self.body = [], None
+
+    def observe(self, frame, body, move):
+        self.frames.append(torch.from_numpy(np.ascontiguousarray(frame, dtype=np.uint8)).to(self.device))
+        del self.frames[:-self.keep]
+        self.body = np.asarray(body, np.float32)
+
+    def dream(self, H, moves=None, frames=True):
+        self.passes.append(1.0)
+        b = np.repeat(self.body[:, None], H, 1)
+        if not frames:
+            return None, b
+        return self.model.dream(torch.stack(self.frames, 1), H, self.decode, self.gen).cpu().numpy(), b
+
+    def close(self):
+        pass
+
+
+def score(run, step, sets=("work",), parts=("regular", "course"), home_starts=None, name=None, device=None, decode="mode", dice=0, out_dir=None):
+    """wm_measures' numbers through the adapter. The reference decoding (mode; the unrounded code's only one) is kept
+    under the token model's name for its own, `pair`, so that the tools find it; a dream with dice under its own
+    (step_<N>_draw0.7_<set>.json). out_dir: another folder than RUN/wm (a life of another experiment scored here)."""
+    import wm_measures as W
+    if name and len(sets) > 1:
+        raise ValueError("one name for one set: score the sets one by one")
+    out = {}
+    for which in sets:
+        model = Latent(run, step, device, decode, dice)
+        out[which] = W.score(run, step, "pair" if decode == "mode" else decode, which, tuple(parts), model=model, out_dir=out_dir, dice=dice,
+                             home_starts=home_starts if which == "home" else None, name=name)
+    return out
+
+
+def summary(run, step=60000, which="work"):
+    """A scored summary. RUN@draw0.7: that run's dream with dice; RUN@draw0.7=FOLDER or RUN=FOLDER: the summary kept in
+    FOLDER (score's out_dir)."""
+    run, _, folder = run.partition("=")
+    run, _, decode = run.partition("@")
+    return json.load(open(os.path.join(folder or os.path.join(run, "wm"), "step_%08d_%s_%s.json" % (step, decode or "pair", which))))
+
+
+def label_of(run):
+    run = run.partition("=")[0]
+    run, _, decode = run.partition("@")
+    return os.path.basename(run.rstrip("/")).rsplit("_s", 1)[0] + (", " + decode if decode else "")
+
+
+def beside(runs, labels=None, step=60000, which="work", ticks=(1, 2, 4, 8, 16, 32)):
+    """Markdown: lives of one world scored on the same set, side by side (one seed each: wm_measures' `compare` pairs
+    seeds and needs two). A row a measure, a column a life."""
+    rs = [summary(r, step, which) for r in runs]
+    labels = list(labels or [label_of(r) for r in runs])
+    f3 = lambda v: "" if v is None or v != v else ("−" if v < -0.0005 else "") + ("%.3f" % abs(v)).lstrip("0") if abs(v) < 1 else "%.2f" % v   # noqa: E731
+    f1 = lambda v: "" if v is None or v != v else ("%.1f" % v).replace("-", "−")   # noqa: E731
+    rows = [("Parameters", ["{:,}".format(r["params"]) for r in rs]),
+            ("Next frame: skill against copy", [f3(r["regular"]["next"]["skill"]) for r in rs]),
+            ("Next frame: error, rms a pixel", [f1(r["regular"]["next"]["rmse"]) for r in rs])]
+    kinds = list(rs[0]["regular"]["hold"])
+    for k in kinds:
+        rows.append(("Next frame: the %s's pixels, skill" % k, [f3(r["regular"]["next"]["by"][k]["skill"]) for r in rs]))
+    for h in ticks:
+        rows.append(("The dream at tick %d: skill against copy" % h, [f3(r["regular"]["curve"]["skill_copy"][h - 1]) for r in rs]))
+    rows.append(("The dream beats copy and the mean frame for, ticks", ["%d" % r["regular"]["curve"]["horizon"] for r in rs]))
+    for k in kinds:
+        for h in ticks:
+            rows.append(("The %s held at dreamed tick %d" % (k, h), [f3(r["regular"]["hold"][k]["held"][h - 1]) for r in rs]))
+        rows.append(("The %s held in most dreams for, ticks" % k, ["%d" % r["regular"]["hold"][k]["horizon"] for r in rs]))
+    for k in kinds:
+        for h in (1, 2, 4, 8):
+            rows.append(("The %s's way gone at tick %d, share of the true way" % (k, h),
+                         [f3(r["course"][k]["travel"][h - 1]) if "course" in r and len(r["course"][k]["travel"]) >= h else "" for r in rs]))
+    for h in [t for t in ticks if t >= 8]:
+        rows.append(("Valid frames at tick %d" % h, [f3(r["regular"]["real"]["valid"][h - 1]) for r in rs]))
+    zones = list(rs[0]["regular"]["real"].get("zones", {}))
+    for zn in zones if all("zones" in r["regular"]["real"] for r in rs) else ():   # task 00148: by zone, and the bright pixels
+        if len(zones) > 1:
+            rows.append(("Zone %s: a real frame's count of bright pixels at tick 8" % zn, [f3(r["regular"]["real"]["zones"][zn]["valid"][7]) for r in rs]))
+        for h in [t for t in ticks if t in (1, 8, 16, 32)]:
+            rows.append(("Zone %s: bright pixels at tick %d (the world %.0f)" % (zn, h, rs[0]["regular"]["real"]["zones"][zn]["real"][h - 1]),
+                         [f1(r["regular"]["real"]["zones"][zn]["count"][h - 1]) for r in rs]))
+    head = "| Measure (%s, tick %s) | %s |" % (dict(work="the exam", home64="the life's own world after its end", home="the life's own world").get(which, which),
+                                              "{:,}".format(step), " | ".join(labels))
+    return "\n".join([head, "|---|" + "---|" * len(rs)] + ["| %s | %s |" % (n_, " | ".join(v)) for n_, v in rows]) + "\n"
+
+
+def long_dreams(runs, labels=None, step=60000, which="work", ticks=(1, 32, 100, 200)):
+    """Markdown: the long free dreams (wm_measures' free part) of lives of one world, a column a life or a decoding
+    (RUN@draw0.7): the court's balls served and stray, a ball in the court by tick; the bright pixels by tick."""
+    rs = [summary(r, step, which)["free"] for r in runs]
+    labels = list(labels or [label_of(r) for r in runs])
+    f3 = lambda v: ("%.3f" % v).lstrip("0") if abs(v) < 0.9995 else "%.2f" % v   # noqa: E731
+    rows = [("Dreams", ["%d" % r["starts"] for r in rs])]
+    if all("balls" in r for r in rs):
+        rows += [("Balls served in the dreams (the world: %d)" % rs[0]["balls_real"]["served"], ["%d" % r["balls"]["served"] for r in rs]),
+                 ("Balls that come back elsewhere (the world: %d)" % rs[0]["balls_real"]["back"], ["%d" % r["balls"]["back"] for r in rs])]
+        rows += [("A ball in the court at tick %d (the world %s)" % (h, f3(rs[0]["balls_real"]["ball"][h - 1])), [f3(r["balls"]["ball"][h - 1]) for r in rs])
+                 for h in ticks]
+        rows.append(("Stray bright pixels a frame (the world %s)" % f3(rs[0]["balls_real"]["specks"]), [f3(r["balls"]["specks"]) for r in rs]))
+    for h in ticks:
+        rows.append(("Valid frames at tick %d" % h, [f3(r["valid"][h - 1]) for r in rs]))
+    for zn in rs[0]["zones"]:
+        for h in ticks:
+            rows.append(("Zone %s: bright pixels at tick %d (the world %.1f)" % (zn, h, rs[0]["zones"][zn]["real"][h - 1]),
+                         ["%.1f" % r["zones"][zn]["count"][h - 1] for r in rs]))
+    head = "| The long dreams (%s, tick %s) | %s |" % (dict(work="the exam").get(which, which), "{:,}".format(step), " | ".join(labels))
+    return "\n".join([head, "|---|" + "---|" * len(rs)] + ["| %s | %s |" % (n_, " | ".join(v)) for n_, v in rows]) + "\n"
+
+
+def figure(runs, path, labels=None, step=60000, which="work"):
+    """The dreams of lives of one world on one set, a line a life: the dream's skill against copy by dreamed tick, and
+    each kind of thing held within 2 px (wm_measures' regular part)."""
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    from readme_images import COLORS, GRID, INK, MUTED_INK, SURFACE, save
+    rs = [summary(r, step, which) for r in runs]
+    labels = list(labels or [label_of(r) for r in runs])
+    kinds = list(rs[0]["regular"]["hold"])
+    panels = [("the dream's skill against copy", lambda r: r["regular"]["curve"]["skill_copy"])] + [
+        ("the %s held within 2 px" % k, lambda r, k=k: r["regular"]["hold"][k]["held"]) for k in kinds]
+    fig, axs = plt.subplots(1, len(panels), figsize=(9.4, 3.6), dpi=100, facecolor=SURFACE, squeeze=False)
+    for ax, (title, get) in zip(axs[0], panels):
+        for i, (r, label) in enumerate(zip(rs, labels)):
+            y = np.asarray(get(r), float)
+            ax.plot(np.arange(1, len(y) + 1), y, color=COLORS[i % len(COLORS)], lw=2, solid_capstyle="round", label=label)
+        ax.set_title(title, fontsize=9.5, color=INK, loc="left")
+        ax.set_xlabel("dreamed tick", fontsize=9, color=MUTED_INK)
+        ax.set_ylim(min(0.0, ax.get_ylim()[0]), 1.02)
+        ax.set_facecolor(SURFACE)
+        ax.grid(axis="y", color=GRID, lw=1)
+        ax.set_axisbelow(True)
+        ax.tick_params(colors=MUTED_INK, labelsize=8.5, length=0)
+        for sp in ax.spines.values():
+            sp.set_visible(False)
+    h, l = axs[0][0].get_legend_handles_labels()
+    fig.legend(h, l, loc="upper center", ncol=len(l), frameon=False, fontsize=8.5, labelcolor=INK)
+    fig.tight_layout(rect=(0, 0, 1, 0.93))
+    save(fig, path)
+    return path
+
+
+def strip(run, step, path, beside=None, beside_step=None, start=1200, device=None, more=(), copies=(0, 1), ticks=(1, 2, 4, 8, 16, 32)):
+    """A picture of dreams: stretches of the working set, the world's frames and under them this model's dream and,
+    with `beside` (a run of the token model), that one's dream with pair. run and more: RUN, RUN:LABEL or
+    RUN@draw0.7:LABEL, lives on codes of one world, a row each (the label stands over the first frame: keep it short).
+    The token model's row is its checkpoint of the same tick (beside_step: another). device: where the code models dream
+    (None: the card if this Python has one). A picture is one dream of the stretch: in the disc world a rounded code's
+    dream of a stretch is another on another device or in another batch from about the fourth tick on (vm-00136).
+    ticks: the dreamed ticks drawn (the dream is as long as the last; a long dream: 8 32 64 100 150 200)."""
+    import wm_measures as W
+    models = []
+    if beside:
+        models.append(("patches", W.Pieces(beside, beside_step or step, "pair")))        # (short: the name stands over the first frame)
+    specs = []
+    for spec in [run] + list(more):
+        full, _, label = spec.partition(":")
+        r, _, decode = full.partition("@")
+        specs.append(r)
+        models.append((label or ("codes" if not more and not decode else label_of(full)), Latent(r, step, device, decode or "mode")))
+    run = specs[0]
+    size = W.strip(run, step, path, start=start, models=models, copies=tuple(copies), ticks=tuple(ticks))
+    for _, m in models:
+        m.close()
+    return size
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    a = sub.add_parser("life")
+    a.add_argument("--config", required=True)
+    a.add_argument("--seed", type=int, default=1)
+    a.add_argument("-o", "--out", required=True)
+    a.add_argument("--steps", type=int, default=60000)
+    for key, val in DEFAULT.items():
+        if key != "size":
+            a.add_argument("--" + key, type=type(val), default=val)
+    a = sub.add_parser("score")
+    a.add_argument("run")
+    a.add_argument("--step", type=int, default=60000)
+    a.add_argument("--set", dest="sets", nargs="+", default=["work"], choices=["work", "home"])
+    a.add_argument("--parts", nargs="+", default=["regular", "course"])
+    a.add_argument("--home-starts", type=int, default=None)
+    a.add_argument("--name", default=None)
+    a.add_argument("--decode", default="mode", help="mode, or draw / draw0.7: dice in a rounded code at that temperature")
+    a.add_argument("--dice", type=int, default=0)
+    a.add_argument("--out", default=None, help="the summaries' folder, if not RUN/wm")
+    a.add_argument("--device", default=None, help="cuda, cuda:0, cpu (the card if there is one)")
+    for cmd in ("beside", "long"):
+        a = sub.add_parser(cmd)
+        a.add_argument("runs", nargs="+", help="RUN, RUN@draw0.7 (its dream with dice), RUN=FOLDER (its summary kept in FOLDER)")
+        a.add_argument("--labels", nargs="+", default=None)
+        a.add_argument("--step", type=int, default=60000)
+        a.add_argument("--set", dest="which", default="work")
+    a = sub.add_parser("figure")
+    a.add_argument("runs", nargs="+")
+    a.add_argument("-o", "--path", required=True)
+    a.add_argument("--labels", nargs="+", default=None)
+    a.add_argument("--step", type=int, default=60000)
+    a.add_argument("--set", dest="which", default="work")
+    a = sub.add_parser("strip")
+    a.add_argument("run", nargs="+", help="RUN, RUN:LABEL or RUN@draw0.7:LABEL; a row each")
+    a.add_argument("-o", "--path", required=True)
+    a.add_argument("--step", type=int, default=60000)
+    a.add_argument("--beside", default=None, help="a run of the token model, its dream drawn too")
+    a.add_argument("--start", type=int, default=1200)
+    a.add_argument("--copies", type=int, nargs="+", default=[0, 1], help="the stretches: copies of the working set")
+    a.add_argument("--ticks", type=int, nargs="+", default=[1, 2, 4, 8, 16, 32], help="the dreamed ticks drawn")
+    a.add_argument("--device", default=None, help="where the code models dream: cuda, cpu (the card if there is one)")
+    args = ap.parse_args()
+    if args.cmd == "life":
+        life(args.config, args.seed, args.out, args.steps, **{k: getattr(args, k) for k in DEFAULT if k != "size"})
+    elif args.cmd == "figure":
+        print("wrote", figure(args.runs, args.path, args.labels, args.step, args.which))
+    elif args.cmd == "beside":
+        print(beside(args.runs, args.labels, args.step, args.which))
+    elif args.cmd == "long":
+        print(long_dreams(args.runs, args.labels, args.step, args.which))
+    elif args.cmd == "strip":
+        print("wrote", args.path, strip(args.run[0], args.step, args.path, args.beside, start=args.start, more=args.run[1:], copies=args.copies, ticks=args.ticks,
+                                        device=args.device))
+    else:
+        for which, r in score(args.run, args.step, args.sets, args.parts, args.home_starts, args.name, device=args.device, decode=args.decode,
+                              dice=args.dice, out_dir=args.out).items():
+            reg = r.get("regular", {})
+            print("%s, %s: next-frame skill %.3f, the dream's horizon %s ticks" % (
+                os.path.basename(args.run.rstrip("/")), which, reg.get("next", {}).get("skill", float("nan")), reg.get("curve", {}).get("horizon")))
+
+
+if __name__ == "__main__":
+    main()

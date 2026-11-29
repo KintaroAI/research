@@ -178,7 +178,11 @@ def main():
         raise SystemExit("a stretch does not fit the exam: %d ticks before a start, %d after it" % (max(a.real, a.warm), a.dream))
     dreamed = []
     for (run, label), info, decode in zip(runs, infos, decodes):
-        m = W.Pieces(run, a.step, decode, lived=a.lived and bool(info["config"].get("online", {}).get("mix")), dice=a.dice)   # task 00136
+        if info.get("kind") == "latent":   # task 00147: a transformer on frame codes (latent_wm.py; needs a PyTorch with the card)
+            import latent_wm
+            m = latent_wm.Latent(run, a.step, decode="mode" if decode == "pair" else decode, dice=a.dice)   # task 00148: RUN@draw0.7
+        else:
+            m = W.Pieces(run, a.step, decode, lived=a.lived and bool(info["config"].get("online", {}).get("mix")), dice=a.dice)   # task 00136
         name = label or info["config"].get("name", os.path.basename(run))
         dreamed.append(("dream: " + name, W.dreams(m, exam, e, s, a.dream, warm=a.warm)[0]))
         print("%s: %.1f passes a dreamed tick, %d frames of %d not settled" % (name, float(np.mean(m.passes)), m.unsettled, len(e) * a.dream))

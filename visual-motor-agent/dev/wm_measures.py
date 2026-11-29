@@ -1186,7 +1186,7 @@ def home_skip(info, later=None):
 
 
 def score(run, step, decode="pair", which="work", parts=("regular", "events", "warm"), H=HORIZON, out_dir=None, exam=None,
-          name=None, home_starts=None, lived=False, home_from=None, dice=0):
+          name=None, home_starts=None, lived=False, home_from=None, dice=0, model=None):
     """The measures of one checkpoint on one exam set. Writes (and adds to) RUN/wm/step_<step>_<decode>_<which>.json and
     .npz; returns the summary. exam: a ready one (a test's small one). name: the set's name in the file, if not `which`
     (the learning curve's shorter run on the working set is kept apart as 'learn'). home_starts: the home set with
@@ -1194,7 +1194,8 @@ def score(run, step, decode="pair", which="work", parts=("regular", "events", "w
     lived (task 00136, a run with online.mix): the real ticks shown as the life saw frames (Pieces); the summary says so
     (lived: true), and it needs a name of its own. home_from: the home set from that tick on (home_skip). decode
     'draw' or 'draw0.7' (task 00138): the dream rolls dice at that temperature (Pieces); dice: the generator's number;
-    the summary names both (temp, dice)."""
+    the summary names both (temp, dice). model (task 00147): a ready model of another kind in place of the run's
+    Pieces (anything with reset, observe, dream, close and params, S, temp, passes, unsettled; latent_wm.Latent)."""
     if lived and not name:
         raise ValueError("a scoring with frames as lived needs a name of its own (--name lived)")
     info = json.load(open(os.path.join(run, "info.json")))
@@ -1211,13 +1212,15 @@ def score(run, step, decode="pair", which="work", parts=("regular", "events", "w
     else:
         exam = Exam(env, seed=dict(work=WORK_SEED, final=FINAL_SEED)[which])
     t_exam = time.time() - t0
-    model = Pieces(run, step, decode, lived=lived, dice=dice)
+    model = model if model is not None else Pieces(run, step, decode, lived=lived, dice=dice)
     out_dir = out_dir or os.path.join(run, "wm")
     os.makedirs(out_dir, exist_ok=True)
     base = os.path.join(out_dir, "step_%08d_%s_%s" % (step, decode, name or which))
     res = json.load(open(base + ".json")) if os.path.exists(base + ".json") else {}
     res.update(run=os.path.basename(run.rstrip("/")), seed=info["seed"], step=step, decode=decode, set=which,
                world=exam.kind, params=model.params, pieces=model.S, chunk=CHUNK)
+    if getattr(model, "device", None):   # task 00149: a model of another kind says where it dreamt (a rounded code's dream differs with it)
+        res["device"] = str(model.device)
     if lived:   # task 00136: said in the file, so that a number shown mixed frames is never taken for one shown whole frames
         res["lived"] = True
     if model.temp is not None:   # task 00138: a dream with dice says its temperature and its dice
@@ -1876,10 +1879,11 @@ def figure(out, arm, seeds, path, step=60000, against=None):
     save(fig, path)
 
 
-def strip(run, step, path, copies=(0, 1), start=1200, ticks=(1, 2, 4, 8, 16, 32), scale=2, exam=None):
+def strip(run, step, path, copies=(0, 1), start=1200, ticks=(1, 2, 4, 8, 16, 32), scale=2, exam=None, models=None):
     """A picture of dreams for a README: for each stretch (a copy of the working set at tick `start`) a row of real
     frames (the last real tick, then `ticks` later), and under it the same ticks as the model dreams them with pair and
-    with mean. Returns the rows' next-frame errors for the caption."""
+    with mean. Returns the rows' next-frame errors for the caption. models (task 00147): [(label, model)], ready
+    models of any kind whose dreams are drawn in place of the run's own two (they are not closed here)."""
     from PIL import Image, ImageDraw, ImageFont
     from readme_images import FONT, MUTED_INK, SURFACE, fit
     info = json.load(open(os.path.join(run, "info.json")))
@@ -1888,7 +1892,9 @@ def strip(run, step, path, copies=(0, 1), start=1200, ticks=(1, 2, 4, 8, 16, 32)
     H = max(ticks)
     fr, _ = real(exam, e, s_, H)
     rows = [("the world", fr)]
-    for dec in ("pair", "mean"):
+    for label, m in models or ():
+        rows.append((label, dreams(m, exam, e, s_, H)[0]))
+    for dec in ("pair", "mean") if models is None else ():
         m = Pieces(run, step, dec)
         rows.append(("the dream, `%s`" % dec, dreams(m, exam, e, s_, H)[0]))
         m.close()
