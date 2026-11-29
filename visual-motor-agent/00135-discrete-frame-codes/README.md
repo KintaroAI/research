@@ -2,7 +2,7 @@
 
 **Date:** 2026-11-29
 **Status:** Complete (one seed an arm: a look, not a measurement)
-**Source:** `dev/` (pending tag `exp/vm-00135`)
+**Source:** `exp/vm-00135` (code: `visual-motor-agent/dev/`)
 **Outputs:** `~/data/research/visual-motor-agent/exp_00135/`
 **Task plan:** [`../tasks/00148-discrete-frame-codes.md`](../tasks/00148-discrete-frame-codes.md)
 

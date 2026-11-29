@@ -1,7 +1,7 @@
 # Task 00148: Discrete Frame Codes (experiment vm-00135)
 
 **Date:** 2026-11-29
-**Status:** Complete (2026-11-29), pending tag `exp/vm-00135` (the owner's word of 2026-11-29: "lets do descreete codes then"): in the court a code rounded to a few levels is a clear gain (the ball held half as long again and more, more valid frames than the token model's, a long dream that serves with hardly a stray ball); in the disc world it dreams as well as vm-00134's code and more cleanly (the discs held as often, the next frame worse, some of the pace lost), and far better than the control without the painted frame in the predictor's loss. One seed an arm: a look.
+**Status:** Complete, tagged `exp/vm-00135` (2026-11-29; the owner's word of 2026-11-29: "lets do descreete codes then"): in the court a code rounded to a few levels is a clear gain (the ball held half as long again and more, more valid frames than the token model's, a long dream that serves with hardly a stray ball); in the disc world it dreams as well as vm-00134's code and more cleanly (the discs held as often, the next frame worse, some of the pace lost), and far better than the control without the painted frame in the predictor's loss. One seed an arm: a look.
 
 ## Context
 
