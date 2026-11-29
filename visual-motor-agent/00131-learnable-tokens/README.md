@@ -256,7 +256,7 @@ Four court lives together on the RTX 3090 run at 34 ticks a second each (vm-0012
 
 ## Next
 
-The owner, 2026-11-28, to the rests' result: "we probably want to correct every token only once so model will learn propagate correction back and learn how to predict on non-changing tokes". That is vm-00132, which follows.
+The owner, 2026-11-28, to the rests' result: "we probably want to correct every token only once so model will learn propagate correction back and learn how to predict on non-changing tokes". That is vm-00132 ([`../00132-tokens-corrected-once/README.md`](../00132-tokens-corrected-once/README.md)).
 
 ## New code
 
