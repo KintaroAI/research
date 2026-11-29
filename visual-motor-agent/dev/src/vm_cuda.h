@@ -112,6 +112,10 @@ int vmc_uni_writes(void* h, int n, float* out);
 int vmc_set_uni_carry(void* h, int n, const float* cg);
 int vmc_set_uni_train(void* h, float scale, int accumulate, int read_grads);
 int vmc_uni_read_grads(void* h, int n, float* out);
+// Task 00144: input tokens that learn. Offsets [n, d] added to the input vectors of the next pass's tokens (n = its frames
+// x ntok), used up by that pass; after an update pass that had them, the loss's gradient at them.
+int vmc_set_uni_delta(void* h, int n, const float* delta);
+int vmc_uni_delta_grads(void* h, int n, float* out);
 int vmc_apply_update(void* h, const PPOConfig* pcp);
 // Task 00105, the flexible layer (P holds S + F): F <- lam F - k lr clamp(G / sqrt(v_hat), -1, 1) on the gradients as they are
 // (use_grad = 0: F only decays), P changed by F's change; and F (which 0) or Adam's second moment (1) out [n_params].

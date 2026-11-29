@@ -29,7 +29,7 @@ env.reconfigure, before that tick's move; only keys the world lists in RUNTIME (
 metrics carry env_<key>. The frozen tests and videos take inertia and inertia_drag at their last scheduled value (env_at_end).
 Input noise (online.noise_in = q, task 00088): the model acts and trains on frames noised as env.noise does, one draw for all transformers; the world, memory and targets stay clean.
 A clock for an input (online.clock = 1, task 00140): the frame the model is given is a clock (every pixel a counter with its own constant step, back to 0 when it would be 256 or more) and has nothing of the world in it; the targets and memory are the real frames, every stored step keeps its tick, and a replayed step is given the clock of its own tick (RUN/clock.npy: the steps).
-Its own prediction mixed in (online.mix = q, task 00136): each pixel of every frame the model sees comes from its own prediction of that frame with probability q; the targets and memory are the real frames, and the mix is made again at every update. online.mix_noise = r (task 00137): besides, a share r of the pixels is a random grey. The fast weights (online.fast, task 00105) for a life given other frames than the real ones (task 00143): with one transformer the fast step is given the newest window as the update gave it (black, the mix, noise); with online.blind and the four pieces it is refused. A life that only dreams (online.mix = 1, task 00141): every pixel the model is given is its own; with online.pred_score its picture of a tick is that dreamed frame. online.mix_live = 1 (task 00141): an update's newest window is given the frames the model was given while it lived (the life's running dream), not a mix made again.
+Its own prediction mixed in (online.mix = q, task 00136): each pixel of every frame the model sees comes from its own prediction of that frame with probability q; the targets and memory are the real frames, and the mix is made again at every update. online.mix_noise = r (task 00137): besides, a share r of the pixels is a random grey. The fast weights (online.fast, task 00105) for a life given other frames than the real ones (task 00143): with one transformer the fast step is given the newest window as the update gave it (black, the mix, noise); with online.blind and the four pieces it is refused. Input tokens that learn (online.tok = eta, task 00144; with online.mix, online.mix_live and online.batch = 1): the input vectors of the frame's tokens of the last ctx ticks carry an offset that takes a step against the update's gradient at it after every update, and the next frame is dreamed from the corrected tokens; online.tok_again = n: after the tokens' step the frame the model keeps of the present tick is made again from the corrected tokens of the ticks before it, n times a tick (each further time after one more step of the tokens; RUN/post_frames.npz, metric post_err); online.tok_last = 1: after the last time one more step of the tokens on the window as kept (without it the new frame's tokens start the next tick without an offset); online.tok_rest = [p, k]: rests, with chance p a tick begins 1..k ticks in which no token takes a step while the weights learn as always (the owner: nothing else teaches the model to do without the correction; RUN/rest_ticks.npz: every tick's place in its rest, 0 outside one, and its picture's error); online.tok_at = [places] (task 00145, the owner: "correct every token only once"): only the tokens of these places of the window take a step at an update (8: the newest tick; none named: all); online.freeze_at = N: from tick N + 1 on the weights take no step; online.dreams = [every, length]: after the freeze, or after tick online.dreams_from, free dreams from the present window (RUN/true_dreams.npz). A life that only dreams (online.mix = 1, task 00141): every pixel the model is given is its own; with online.pred_score its picture of a tick is that dreamed frame. online.mix_live = 1 (task 00141): an update's newest window is given the frames the model was given while it lived (the life's running dream), not a mix made again.
 Clogged channels (online.clog = p, task 00085): about p of the patches of each step are damaged in each transformer's input, its own damage, drawn fresh each time a
 window is used, some for the whole window and some for one step, black or speckled, while the target stays clean. Memory and acting stay clean.
 
@@ -78,7 +78,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 import agent_lib  # noqa: E402
 from evaluate import executed_action  # noqa: E402
-from online import (STAT_KEYS, ClogStream, GapTeacher, GatedMemory, blind_frames, clock_frames, clock_steps, clog_frames, delay_targets, dream_inputs, mix_inputs, noise_frames, fill_rollout, load_config, sample_moves,  # noqa: E402
+from online import (STAT_KEYS, ClogStream, GapTeacher, GatedMemory, free_dream, token_step, blind_frames, clock_frames, clock_steps, clog_frames, delay_targets, dream_inputs, mix_inputs, noise_frames, fill_rollout, load_config, sample_moves,  # noqa: E402
                     DECODE, NEED_FLOOR, UNI_CHUNK, MealMonitor, meal_target, panel_targets, thought_dream, uni_act, uni_frame)
 from output_name import next_output  # noqa: E402
 from train import git_hash  # noqa: E402
@@ -490,6 +490,47 @@ def main():
     mix_live = bool(on["mix_live"])   # task 00141: an update's newest window as the model was given it while it lived
     if mix_live and not q_mix:
         raise ValueError("online.mix_live is a part of the mix: it needs online.mix")
+    tok = float(on["tok"] or 0.0)   # task 00144: input tokens that learn: the step of the offsets of the window's tokens
+    freeze_at = int(on["freeze_at"] or 0)   # task 00144: from the tick after this one on the weights take no step
+    dreams = [int(v) for v in (on["dreams"] or [])]   # task 00144: after the freeze, [every, length] of the free dreams
+    if tok and (tok < 0 or not (q_mix and mix_live) or on["batch"] != 1 or fast or q_noise):
+        raise ValueError("online.tok needs online.mix with online.mix_live and online.batch = 1 (the newest window only), without online.fast "
+                         "and online.mix_noise")
+    if freeze_at and (not uni or on["device"] != "cuda" or S > 1 or fast or state or not 0 < freeze_at < on["steps"]):
+        raise ValueError("online.freeze_at is a tick before the life's last, with one universal transformer on the GPU, without online.fast "
+                         "and model.state")
+    dreams_from = int(on["dreams_from"] or 0)   # task 00144: the free dreams begin after this tick (0: after the freeze)
+    if dreams and (len(dreams) != 2 or min(dreams) < 1 or not (freeze_at or dreams_from) or q_mix != 1.0 or not mix_live or on["batch"] != 1):
+        raise ValueError("online.dreams = [every, length] needs online.freeze_at or online.dreams_from and a life that only dreams and learns "
+                         "on its running dream (online.mix = 1, online.mix_live = 1, online.batch = 1)")
+    if dreams_from and (not dreams or not agent.config["ctx"] <= dreams_from < on["steps"]):
+        raise ValueError("online.dreams_from is a tick of the life from which online.dreams are made (at least the window's length)")
+    tok_again = int(on["tok_again"] or 0)   # task 00144: the present tick's frame made again from the corrected tokens, so many times a tick
+    if tok_again and (tok_again < 0 or not tok or q_mix != 1.0):
+        raise ValueError("online.tok_again needs online.tok and a life that only dreams (online.mix = 1)")
+    # task 00144 (the owner: "nothing teaches model to compensate the absense of correction"): rests. online.tok_rest = [p, k]:
+    # at a tick outside a rest, with probability p a rest of 1..k ticks begins (each length as likely). In a rest no token
+    # takes a step (the offsets stay as they are, a new tick's are zero), while the weights learn from the real frames as
+    # always: the window's corrections run out as in a free dream, with the world's frames for a teacher. Until the freeze only.
+    tok_rest = [float(v) for v in (on["tok_rest"] or [])]
+    if tok_rest and (len(tok_rest) != 2 or not tok or not 0.0 < tok_rest[0] < 1.0 or tok_rest[1] < 1 or tok_rest[1] != int(tok_rest[1])):
+        raise ValueError("online.tok_rest = [p, k] needs online.tok, a chance p in (0, 1) and a whole number of ticks k of 1 or more")
+    rest_rng, rest_left, rest_age = np.random.default_rng([args.seed, 0x0144]), 0, 0   # its own: no rests, no draws
+    # every tick's place in its rest (0: its tokens took their step) and its picture's summed squared error (RUN/rest_ticks.npz)
+    rest_of, err_of = np.zeros(on["steps"] + 1, np.uint8), np.full(on["steps"] + 1, np.nan, np.float32)
+    # task 00145 (the owner: "correct every token only once"): online.tok_at = [places]: only the tokens of these places of
+    # the window take a step at an update (8: the newest tick, 7: the tick before it, ...; none named: all, as task 00144
+    # built it). With one place a tick's tokens are corrected once and then stay as they are while the window slides.
+    tok_at = sorted(int(v) for v in (on["tok_at"] or []))
+    if tok_at and (not tok or len(set(tok_at)) != len(tok_at) or tok_at[0] < 1 or tok_at[-1] > agent.config["ctx"]):
+        raise ValueError("online.tok_at names places of the window, 1 (the oldest tick) to ctx (the newest), each once; it needs online.tok")
+    tok_pos = None
+    if tok_at:
+        tok_pos = np.zeros(agent.config["ctx"], bool)
+        tok_pos[[v - 1 for v in tok_at]] = True
+    tok_last = bool(on["tok_last"])   # task 00144: after the frame is made again for the last time, one more step of the tokens
+    if tok_last and not tok_again:
+        raise ValueError("online.tok_last is a step of the tokens after the frame is made again: it needs online.tok_again")
     clock = bool(on["clock"])   # task 00140: a clock for an input: the frame given is the clock of its tick, nothing of the world
     if clock and (not uni or on["device"] != "cuda" or not on["ring"] or S > 1 or N0 > 1 or blind or q_mix or q_in or clog or q_off
                   or delayed or panels or state or fast or refresh or lref or on["sf_windows"] or on["instinct_h"] > 1
@@ -526,6 +567,11 @@ def main():
     mix_rng, mix_act = np.random.default_rng([args.seed, 0x0136]), np.random.default_rng([args.seed, 0x0137])   # task 00136: the updates' masks, the life's
     seen_buf, mix_rec = [], dict(tick=[], real=[], pred=[], mask=[], seen=[])   # the last L - 1 frames as body 0 saw them; online.mix_record
     live_buf, mix_pic = [], None   # task 00141: the last L frames as body 0 saw them (online.mix_live); the mix's prediction of this tick
+    # task 00144: the offsets of the last L ticks' tokens [ntok, d] each; the running mean of the gradient's square and its
+    # count (token_step); the tokens that learn (those made from the frame: patches and summaries); the free dreams kept
+    tok_buf, tok_state, true_dreams = [], [0.0, 0], dict(tick=[], pred=[])
+    tok_mask = np.isin(agent_lib.uni_layout(agent.config)["kind"], (1, 2)) if tok else None
+    tok_zero = np.zeros((agent_lib.uni_layout(agent.config)["nt"], agent.config["d_model"]), np.float32) if tok else None
     noised = lambda r: ((noise_frames(r["img"], in_rng, q_in), r["drv"]) if q_in   # noqa: E731
                         else (blind_frames(r["img"], blind), r["drv"]) if blind else None)   # task 00118: the blind spot, the same for every piece
     damaged = lambda r: (clog_frames(r["img"], clog_rng, agent.config["patch"], clog, on["clog_long"]), r["drv"]) if clog else None   # noqa: E731
@@ -568,6 +614,7 @@ def main():
     frame_rec = []   # task 00111: online.frame_record
     pred_rec, pred_true = [], []   # task 00118: online.pred_record
     see = dict(tick=[], real=[], pred=[])   # task 00139: online.pred_score's kept frames; the last real frame; the frames' sum
+    post = dict(tick=[], real=[], pred=[])   # task 00144: online.tok_again: the kept ticks' frames as they were made again
     see_last, see_sum, see_n = None, None, 0
     see_lay = agent_lib.uni_layout(agent.config)["patch"] - 1 if pred_score else None
     teacher = GapTeacher(N0, env_cfg.size, env_cfg.view, blind) if on["blind_target"] == "motion" else None   # task 00118 (vm-00106)
@@ -634,7 +681,7 @@ def main():
                     body_steps=0, babbled=0, poison=0, all_poison=0, override=0.0, gain=0.0, sf=0, t=time.time(), vh=0.0, vlab=0.0, vlab_n=0, vboot=0.0, vboot_n=0,
                     prop=np.zeros((S, 2)), agree=np.zeros(S), won=np.zeros((S, 2)), stats_k=[[] for _ in range(S)],
                     smooth=0.0, t_window=0.0, t_act=0.0, t_world=0.0, t_memory=0.0, t_batch=0.0, t_update=0.0, t_think=0.0,
-                    t_mix=0.0, mix_px=0, mix_n=0, mix_wrong=0, mix_abs=0.0, mix_grey=0,
+                    t_mix=0.0, mix_px=0, mix_n=0, mix_wrong=0, mix_abs=0.0, mix_grey=0, tok_g=0.0, tok_d=0.0, tok_n=0, post_err=0.0, post_n=0, rest_n=0,
                     see_err=0.0, see_copy=0.0, see_mean=0.0, see_ticks=0,
                     on_k=np.zeros(S), st_n=0, st_sum=0.0, st_sq=0.0, pg_pos=0.0, pg_abs=0.0, move_ent=0.0, held=0)
     win = new_window()
@@ -676,7 +723,10 @@ def main():
             w_drv = np.concatenate([st_.drv[ix], obs["drives"][:1]])[None].astype(np.float32)
             w_act = np.concatenate([st_.act[ix], np.zeros((1, 3), np.float32)])[None].astype(np.float32)
             w_es = np.concatenate([st_.es[ix], ep_start[:1]])[None].astype(np.uint8)
-            xi, hit_, pr_ = mix_inputs(gpu, w_img, w_drv, w_act, w_es, mix_act, q_mix, int(on["mix_jacobi"]), given=kk, noise=q_noise)
+            w_dl = None   # task 00144: the offsets the window's tokens have now; the new frame's are 0
+            if tok:
+                w_dl = np.stack(tok_buf[len(tok_buf) - kk:] + [tok_zero])[None]
+            xi, hit_, pr_ = mix_inputs(gpu, w_img, w_drv, w_act, w_es, mix_act, q_mix, int(on["mix_jacobi"]), given=kk, noise=q_noise, delta=w_dl)
             seen, m_, p_ = xi[0, -1], hit_[0, -1], pr_[0, -1]      # m_: 0 the real pixel, 1 the prediction's, 2 a random grey
             off_ = np.abs(p_[..., 0].astype(np.int16) - obs["image"][0, ..., 0].astype(np.int16))[m_ == 1]
             win["mix_px"] += m_.size
@@ -692,6 +742,9 @@ def main():
             del seen_buf[:-(L - 1)]
             live_buf.append(seen)   # task 00141
             del live_buf[:-L]
+            if tok:   # task 00144: the new tick's tokens start without an offset
+                tok_buf.append(tok_zero)
+                del tok_buf[:-L]
             mix_pic = p_[..., 0]
             win_in[0] = seen[None, None]
             win["t_mix"] += time.time() - t_m
@@ -782,6 +835,8 @@ def main():
             if see_last is not None:   # the two that need no model: the last real frame, and the mean of all frames so far
                 r64 = real_.astype(np.float64)
                 win["see_err"] += float(((pf.astype(np.float64) - r64) ** 2).sum())
+                if tok_rest:
+                    err_of[tick] = ((pf.astype(np.float64) - r64) ** 2).sum()
                 win["see_copy"] += float(((see_last.astype(np.float64) - r64) ** 2).sum())
                 win["see_mean"] += float(((np.rint(see_sum / see_n) - r64) ** 2).sum())
                 win["see_ticks"] += 1
@@ -789,7 +844,8 @@ def main():
             see_sum = real_.astype(np.float64) if see_sum is None else see_sum + real_
             see_n += 1
             if on["pred_record"] and (tick <= on["pred_record"] or tick > on["steps"] - on["pred_record"]
-                                      or (on["pred_every"] and tick % on["pred_every"] == 0)):
+                                      or (on["pred_every"] and tick % on["pred_every"] == 0)
+                                      or (freeze_at and tick > freeze_at)):   # task 00144: every tick after the freeze
                 see["tick"].append(tick), see["real"].append(real_.copy()), see["pred"].append(pf.copy())
         if on["pred_record"] and not pred_score and tick <= on["pred_record"]:   # task 00118: body 0's predicted current frame and the true one
             kk = min(gms[0].stm.n, L - 1)
@@ -1058,8 +1114,64 @@ def main():
                     inputs = dream_inputs(gpu, inputs[0] if q_mix else rows["img"], rows["drv"], rows["act"], rows["es"], idx, k,
                                           on["sf_jacobi"])   # with the mix: the dreamed steps start from the frames as seen
                     win["sf"] += len(idx)
-                st = gpu.update_rollout(ro, ppo, agent, sync=False, stats=tick % on["stats_every"] == 0,
-                                        inputs=inputs, move_weight=pg_weight(rows["adv"][:, :, 0], N) if pg else None)
+                frozen = bool(freeze_at and tick > freeze_at)   # task 00144: the weights take no step any more
+                if tok and len(tok_buf) != L:
+                    raise RuntimeError("online.tok: the offsets of the last %d ticks are not all kept" % L)
+                if frozen and not tok:
+                    st = None   # nothing learns: no pass
+                else:
+                    st = gpu.update_rollout(ro, ppo, agent, sync=False, stats=tick % on["stats_every"] == 0,
+                                            inputs=inputs, move_weight=pg_weight(rows["adv"][:, :, 0], N) if pg else None,
+                                            **(dict(delta=np.stack(tok_buf)[None], frozen=frozen) if tok or frozen else {}))
+                resting = False
+                if tok_rest and not frozen:   # a rest begins, goes on or ends; the picture of a tick in a rest is counted by its place in it
+                    if rest_left == 0 and rest_rng.random() < tok_rest[0]:
+                        rest_left, rest_age = int(rest_rng.integers(1, int(tok_rest[1]) + 1)), 0
+                    if rest_left:
+                        resting, rest_left, rest_age = True, rest_left - 1, rest_age + 1
+                        win["rest_n"] += 1
+                        rest_of[tick] = rest_age
+                if tok and resting:   # no step of the tokens: the pass's gradient at them is left unused
+                    g_rms = float(np.sqrt((gpu.uni_delta_grads(1, L)[0][slice(None) if tok_pos is None else tok_pos][:, tok_mask].astype(np.float64) ** 2).mean()))
+                    win["tok_g"] += g_rms
+                    win["tok_d"] += float(np.sqrt((np.stack(tok_buf)[:, tok_mask].astype(np.float64) ** 2).mean()))
+                    win["tok_n"] += 1
+                elif tok:   # task 00144: the window's tokens take their step against the pass's gradient at their offsets
+                    new, g_rms = token_step(np.stack(tok_buf), gpu.uni_delta_grads(1, L)[0], tok_mask, tok_state, tok, steps=tok_pos)
+                    tok_buf[:] = list(new)
+                    win["tok_g"] += g_rms
+                    win["tok_d"] += float(np.sqrt((new[:, tok_mask].astype(np.float64) ** 2).mean()))
+                    win["tok_n"] += 1
+                    # online.tok_again: the frame the model keeps of this tick is made again from the tokens of the ticks
+                    # before it as the step has left them: the dream that had this error, with the correction the error
+                    # gave. Then, for each further time, one more step of the tokens (a pass that changes no weight, on the
+                    # window as it now is; its gradient measured against the usual size of the tick's first) and the frame
+                    # again. The new frame's own tokens start without an offset. No pixel of the real frame is given.
+                    for i_ in range(tok_again):
+                        if i_:
+                            gpu.update_rollout(ro, ppo, agent, sync=False, stats=False, inputs=(np.stack(live_buf)[None], rows["drv"]),
+                                               delta=np.stack(tok_buf)[None], frozen=True)
+                            tok_buf[:] = list(token_step(np.stack(tok_buf), gpu.uni_delta_grads(1, L)[0], tok_mask, tok_state, tok, keep=True, steps=tok_pos)[0])
+                        made_ = mix_inputs(gpu, np.stack(live_buf)[None], rows["drv"][:1], rows["act"][:1], rows["es"][:1], np.random.default_rng(0),
+                                           1.0, int(on["mix_jacobi"]), given=L - 1, delta=np.stack(tok_buf[:-1] + [tok_zero])[None])[2][0, -1]
+                        live_buf[-1] = seen_buf[-1] = made_
+                        tok_buf[-1] = tok_zero
+                    if tok_last:   # one more step of the tokens on the window as it is kept: the new frame's tokens get a correction of their own
+                        gpu.update_rollout(ro, ppo, agent, sync=False, stats=False, inputs=(np.stack(live_buf)[None], rows["drv"]),
+                                           delta=np.stack(tok_buf)[None], frozen=True)
+                        tok_buf[:] = list(token_step(np.stack(tok_buf), gpu.uni_delta_grads(1, L)[0], tok_mask, tok_state, tok, keep=True, steps=tok_pos)[0])
+                    if tok_again:
+                        truth_ = rows["img"][0, -1, ..., 0]
+                        win["post_err"] += float(((made_[..., 0].astype(np.float64) - truth_) ** 2).sum())
+                        win["post_n"] += 1
+                        if see["tick"] and see["tick"][-1] == tick:   # a tick whose picture is kept: its frame made again too
+                            post["tick"].append(tick), post["real"].append(truth_.copy()), post["pred"].append(made_[..., 0].copy())
+                d0_ = dreams_from or freeze_at
+                if dreams and tick > d0_ and (tick - d0_) % dreams[0] == 0:   # task 00144: a free dream from the present window
+                    ix_ = gms[0].stm.last(L - 1)
+                    true_dreams["tick"].append(tick)
+                    true_dreams["pred"].append(free_dream(gpu, live_buf[1:], gms[0].stm.drv[ix_], dreams[1], int(on["mix_jacobi"]),
+                                                          delta=tok_buf[1:] if tok else None))
             else:
                 st = agent.update(ro, zeros, ppo)
             if S == 1 and st is not None:
@@ -1128,6 +1240,12 @@ def main():
                            mix_err=win["mix_abs"] / max(1, win["mix_n"]))
                 if q_noise:   # task 00137: the share of the pixels seen that were a random grey
                     row.update(noise_share=win["mix_grey"] / max(1, win["mix_px"]))
+            if tok:   # task 00144: the usual size (rms) of the gradient at the learning tokens' offsets, and of the offsets
+                row.update(tok_grad=win["tok_g"] / max(1, win["tok_n"]), tok_rms=win["tok_d"] / max(1, win["tok_n"]))
+                if tok_again:   # the frame made again against the real one: the summed squared error a frame, as pred_err
+                    row.update(post_err=win["post_err"] / max(1, win["post_n"]))
+                if tok_rest:   # the share of the ticks in a rest
+                    row.update(rest_share=win["rest_n"] / max(1, win["tok_n"]))
             if fast:   # task 00105: |F| / |S| over all parameters, and the largest by tensor, the mean over transformers
                 rat, worst = [], []
                 lay = agent.param_layout()
@@ -1187,6 +1305,12 @@ def main():
         ag.save(os.path.join(out_dir, ckpt_name("final", k, S)), with_optimizer=g is None)
     if see["tick"]:   # task 00139: the real frames and the model's pictures of them
         np.savez_compressed(os.path.join(out_dir, "pred_frames.npz"), **{key: np.array(v_) for key, v_ in see.items()})
+    if tok_rest:   # task 00144: the rests: each tick's place in its rest (the picture of the next tick is that many ticks without correction)
+        np.savez_compressed(os.path.join(out_dir, "rest_ticks.npz"), rest=rest_of, err=err_of)
+    if post["tick"]:   # task 00144: the same ticks' frames as the model kept them, made again from the corrected tokens
+        np.savez_compressed(os.path.join(out_dir, "post_frames.npz"), **{key: np.array(v_) for key, v_ in post.items()})
+    if true_dreams["tick"]:   # task 00144: the free dreams after the freeze: their start ticks and frames [n, length, H, W]
+        np.savez_compressed(os.path.join(out_dir, "true_dreams.npz"), tick=np.array(true_dreams["tick"]), pred=np.array(true_dreams["pred"]))
     if q_mix and mix_rec["tick"]:   # task 00136: what body 0 was shown at the life's first and last ticks
         np.savez_compressed(os.path.join(out_dir, "mix_frames.npz"), **{key: np.array(v_) for key, v_ in mix_rec.items()})
     mf.close()

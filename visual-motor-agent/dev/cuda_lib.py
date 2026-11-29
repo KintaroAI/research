@@ -81,6 +81,8 @@ def lib():
             "vmc_apply_update": (i32, [vp, C.POINTER(PPOConfig)]),
             "vmc_fast_step": (i32, [vp, C.c_float, C.c_float, C.POINTER(PPOConfig), i32]),   # task 00105
             "vmc_fast_get": (i32, [vp, i32, fp]),
+            "vmc_set_uni_delta": (i32, [vp, i32, fp]),          # task 00144: input tokens that learn
+            "vmc_uni_delta_grads": (i32, [vp, i32, fp]),
         }
         for name, (res, args) in sig.items():
             if not hasattr(_lib, name):   # an older build without this function (e.g. one a running job loaded)
@@ -211,6 +213,28 @@ class CudaModel:
         _check(lib().vmc_set_uni_inputs(self.handle, img.shape[0], _p(img, C.c_uint8), _p(drv, C.c_float)),
                "set_uni_inputs")
 
+    def set_uni_delta(self, delta):
+        """Task 00144, input tokens that learn: offsets [S, T, ntok, d] added to the input vectors of the next pass's
+        tokens, after the embedding and before the first block. The next forward pass or update pass of the universal
+        model takes them and uses them up (a pass with another number of tokens fails). Set them after set_batch and
+        set_uni_inputs for an update pass, and right before a forward pass."""
+        if not hasattr(lib(), "vmc_set_uni_delta"):
+            raise RuntimeError("libvmcuda.so has no vmc_set_uni_delta: build it again (make libvmcuda.so)")
+        a = np.ascontiguousarray(delta, np.float32)
+        d = self.config["d_model"]
+        if a.ndim != 4 or a.shape[3] != d:
+            raise ValueError("set_uni_delta: offsets are [S, T, ntok, %d]" % d)
+        self._delta = a
+        _check(lib().vmc_set_uni_delta(self.handle, a.shape[0] * a.shape[1] * a.shape[2], _p(a, C.c_float)), "set_uni_delta")
+
+    def uni_delta_grads(self, S, T):
+        """The loss's gradient at the offsets of the last update pass that had them (loss_and_grads, update or
+        update_rollout after set_uni_delta), [S, T, ntok, d]."""
+        nt, d = agent_lib.uni_layout(self.config)["nt"], self.config["d_model"]
+        out = np.empty((S, T, nt, d), np.float32)
+        _check(lib().vmc_uni_delta_grads(self.handle, S * T * nt, _p(out, C.c_float)), "uni_delta_grads")
+        return out
+
     def set_step_mask(self, mask):
         """Task 00089: which steps [S, ctx] of the current batch this model saw (1) or missed (0). A missed step is no key
         for the seen steps and carries no loss. Cleared by the next set_batch."""
@@ -239,15 +263,23 @@ class CudaModel:
         _check(lib().vmc_update(self.handle, C.byref(self._pc(ppo_cfg))), "update")
         return self.stats() if stats else None
 
-    def update_rollout(self, ro, ppo_cfg, agent, sync=True, stats=True, inputs=None, step_mask=None, move_weight=None):
+    def update_rollout(self, ro, ppo_cfg, agent, sync=True, stats=True, inputs=None, step_mask=None, move_weight=None, delta=None,
+                       frozen=False):
         """One update from a filled Rollout. sync: all the weights are copied back to the C++ agent; else only the
         log-std (for sampling moves; call sync_to(agent) before saving it). inputs: (frames, bodies) [N, T, ...] as the
         universal model's token inputs instead of the rollout's (set_uni_inputs). step_mask [N, T] (task 00089): the
-        steps this model saw (set_step_mask). move_weight (task 00128): (w [N, T], ent) for set_move_weight. Returns the
-        stats under agent.update()'s names."""
+        steps this model saw (set_step_mask). move_weight (task 00128): (w [N, T], ent) for set_move_weight. delta (task
+        00144): offsets [N, T, ntok, d] of the tokens' input vectors (set_uni_delta); the gradient at them is
+        uni_delta_grads' afterwards. frozen (task 00144): the pass and its gradients without the weights' step. Returns
+        the stats under agent.update()'s names."""
         self.set_batch(*ro.batch())
         if inputs is not None:
             self.set_uni_inputs(*inputs)
+        if delta is not None:
+            self.set_uni_delta(delta)
+        if frozen:   # no step of the weights: the loss and the gradients only
+            st = self.loss_and_grads(ppo_cfg)
+            return st if stats else None
         if step_mask is not None:
             self.set_step_mask(step_mask)
         if move_weight is not None:
@@ -424,12 +456,17 @@ class CudaModel:
             _check(lib().vmc_apply_update(self.handle, pc), "apply_update")
         return self.stats() if stats else None
 
-    def forward_uni_step(self, images, drives, actions, ep_start, t, mode=False):
+    def forward_uni_step(self, images, drives, actions, ep_start, t, mode=False, delta=None):
         """forward_uni's values of step t only, values_t [S, ntok, V], and next_body [S, T, 2] (task 00029). mode: 0
         (False) each value's expectation, 1 (True) its most probable bin's centre, 2 ("pair", task 00038) the most
-        probable bin and its more probable neighbour, weighted by their probabilities."""
+        probable bin and its more probable neighbour, weighted by their probabilities. delta (task 00144): offsets
+        [S, T, ntok, d] of the tokens' input vectors (set_uni_delta)."""
         img = np.ascontiguousarray(images, np.uint8)
         S, T = img.shape[:2]
+        if delta is not None:
+            if np.shape(delta)[:2] != (S, T):
+                raise ValueError("forward_uni_step: the offsets are for [%d, %d] steps" % (S, T))
+            self.set_uni_delta(delta)
         c = self.config
         nt, V = agent_lib.uni_layout(c)["nt"], c["patch"] ** 2 * (1 if c.get("gray") else 3)
         vt, nb = np.empty((S, nt, V), np.float32), np.empty((S, T, 2 + int(c.get("body_label", 0))), np.float32)

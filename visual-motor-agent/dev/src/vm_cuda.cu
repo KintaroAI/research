@@ -1237,6 +1237,12 @@ struct Model {
     Buf u_st, u_cg, u_wr, u_rg, u_wz, u_wl;
     Buf fastF;                   // task 00105: the flexible layer F (P holds S + F), zero until the first vmc_fast_step
     bool fast_on = false;
+    // Task 00144, input tokens that learn. Offsets [dl_n, d] added to the input vectors of the next pass's tokens (dl_n =
+    // its frames x ntok; vmc_set_uni_delta): set for the next pass of run_uni, a forward pass or an update pass, and used
+    // up by it. After an update pass that had them, the loss's gradient at them [tg_n, d] (vmc_uni_delta_grads).
+    Buf u_dl, u_tg;
+    int dl_n = 0, tg_n = 0;
+    bool has_dl = false;
     int st_n = 0, cg_n = 0, wr_n = 0, rg_n = 0;
     bool has_st = false, has_cg = false, t_accum = false, t_rg = false;
     float t_scale = 1.f;
@@ -1612,6 +1618,25 @@ int vmc_uni_read_grads(void* h, int n, float* out) {
     Model* M = (Model*)h;
     if (!M->D.st || n < 1 || n != M->rg_n || !out) return -1;
     CK(cudaMemcpy(out, M->u_rg.p, (size_t)n * M->D.V * sizeof(float), cudaMemcpyDeviceToHost));
+    return 0;
+}
+
+// Task 00144: input tokens that learn. Offsets [n, d] for the tokens of the next pass of the universal model (n = its
+// frames x ntok, frame by frame, token by token): added to the tokens' input vectors after the embedding and before the
+// first block. The next forward pass or update pass takes them and uses them up; a pass with another number of tokens
+// fails. Uploading a batch does not clear them, so that they can be set before a forward pass that uploads its own.
+int vmc_set_uni_delta(void* h, int n, const float* delta) {
+    Model* M = (Model*)h;
+    if (!M->D.uni || n < 1 || !delta) return -1;
+    CK(cudaMemcpy(M->u_dl.get((size_t)n * M->D.d), delta, (size_t)n * M->D.d * sizeof(float), cudaMemcpyHostToDevice));
+    M->dl_n = n; M->has_dl = true;
+    return 0;
+}
+// The loss's gradient at the offsets of the last update pass that had them, out [n, d].
+int vmc_uni_delta_grads(void* h, int n, float* out) {
+    Model* M = (Model*)h;
+    if (!M->D.uni || n < 1 || n != M->tg_n || !out) return -1;
+    CK(cudaMemcpy(out, M->u_tg.p, (size_t)n * M->D.d * sizeof(float), cudaMemcpyDeviceToHost));
     return 0;
 }
 
@@ -2105,6 +2130,13 @@ __global__ void k_cand_embed(float* x, const float* slot, const float* wpe, cons
     for (long i = blockIdx.x * (long)blockDim.x + threadIdx.x; i < n; i += (long)gridDim.x * blockDim.x)
         x[i] += slot[i % d] + (wpe ? wpe[(long)pos[i / d] * d + i % d] : 0.f);
 }
+// Task 00144: x += a, and dst = src, over n floats
+__global__ void k_add_to(float* x, const float* a, long n) {
+    for (long i = blockIdx.x * (long)blockDim.x + threadIdx.x; i < n; i += (long)gridDim.x * blockDim.x) x[i] += a[i];
+}
+__global__ void k_copy_to(float* dst, const float* src, long n) {
+    for (long i = blockIdx.x * (long)blockDim.x + threadIdx.x; i < n; i += (long)gridDim.x * blockDim.x) dst[i] = src[i];
+}
 // out [B*2, d]: the outputs of the last patch and the move token of each frame (the move and next-body predictions)
 __global__ void k_uni_last2(const float* lnf, float* out, int B, int nt, int d) {
     const long n = (long)B * 2 * d;
@@ -2417,6 +2449,10 @@ static int run_uni(Model* M, const PPOConfig* pcp, bool train, bool all = true) 
     if (train) { cudaDeviceSynchronize(); prof_last = prof_now(); prof_n++; }
 #endif
     if (M->has_st && M->st_n != B) { fprintf(stderr, "vm_cuda: %d states for %d frames\n", M->st_n, B); return -1; }
+    const bool dl = M->has_dl;   // task 00144: this pass's token offsets, used up by it
+    M->has_dl = false;
+    if (train) M->tg_n = 0;
+    if (dl && M->dl_n != rows) { fprintf(stderr, "vm_cuda: %d token offsets for %d tokens\n", M->dl_n, rows); return -1; }
     k_uni_tokens<<<GRID((long)rows * V)>>>(M->has_in ? M->iimg : M->img, M->has_in ? M->idrv : M->drv, M->img, M->drv,
                                          M->act, train ? M->ndrv : nullptr, in, tgt, B, nt, V, D.img, D.patch, D.gp,
                                          D.ch, M->uslot, D.iw, M->has_st ? M->u_st.p : nullptr, D.bl, M->pr);
@@ -2435,6 +2471,7 @@ static int run_uni(Model* M, const PPOConfig* pcp, bool train, bool all = true) 
     PROF(2);
     k_uni_embed<<<GRID((long)rows * d)>>>(xin, P + off[USL], D.age ? nullptr : P + off[WPE], M->pos, B, nt, d, 0, nullptr,
                                           nullptr, (D.ib && !train) ? nullptr : P + off[UIB]);
+    if (dl) k_add_to<<<GRID((long)rows * d)>>>(xin, M->u_dl.p, (long)rows * d);   // task 00144: the tokens' offsets
     PROF(3);
     transformer_fwd(M, rows, KT, M->tstart, M->tend);
     PROF(4);
@@ -2488,6 +2525,10 @@ static int run_uni(Model* M, const PPOConfig* pcp, bool train, bool all = true) 
     if (transformer_bwd(M, rows, KT, M->tstart, M->tend)) return -1;
     PROF(8);
     float* dres = M->dres.p;
+    if (dl) {   // task 00144: the gradient at the tokens' input vectors is the gradient at their offsets
+        k_copy_to<<<GRID((long)rows * d)>>>(M->u_tg.get((size_t)rows * d), dres, (long)rows * d);
+        M->tg_n = rows;
+    }
     if (D.st && M->t_rg) {   // task 00104: the gradient at the reads' values, for the window before
         k_uni_read_grad<<<GRID((long)B * V)>>>(dres, in, P + off[UIW], M->u_rg.get((size_t)B * V), B, nt, V, D.VI, K, d, D.ib);
         M->rg_n = B;

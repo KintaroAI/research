@@ -63,13 +63,22 @@ def title_of(run):
     c = json.load(open(os.path.join(run, "info.json")))["config"]
     world = dict(breakout="the court", watch="the discs").get(c["env"].get("kind", ""), c["env"].get("kind", "the world"))
     lr = float(c.get("ppo", {}).get("lr", LR))
-    fast = ", learning rate x%g" % round(lr / LR, 2) if lr > LR * 1.01 else ""
+    fast = ", learning rate x%g" % round(lr / LR, 2) if lr > LR * 1.01 or 0 < lr < LR * 0.99 else ""   # (a smaller one too, task 00144; 0 is a run with learning off)
     dream, q = "", float(c["online"].get("mix") or 0.0)
     if q >= 1.0:
         dream = ", learns on its running dream" if c["online"].get("mix_live") else ", learns on a dream made anew"
     elif q > 0.0:   # task 00142: the mix below 1: so many pixels in a hundred are real, the rest the model's own
         real = 100.0 * (1.0 - q)
         dream = ", sees its frames" if real > 99.9 else ", %g real pixel%s in 100" % (round(real, 2), "" if round(real, 2) == 1 else "s")
+    if float(c["online"].get("tok") or 0.0):   # task 00144: input tokens that learn, and their step
+        fast += ", tokens learn %g" % float(c["online"]["tok"])
+        again = int(c["online"].get("tok_again") or 0)   # the frame made again from the corrected tokens, so many times a tick
+        fast += ", frame made again%s" % ("" if again == 1 else " x%d" % again) if again else ""
+        fast += " and a last step" if c["online"].get("tok_last") else ""
+        at_ = c["online"].get("tok_at") or []   # task 00145: the places of the window whose tokens take a step
+        fast += ", corrected at place%s %s" % ("" if len(at_) == 1 else "s", " and ".join(str(v) for v in at_)) if at_ else ""
+        rest = c["online"].get("tok_rest") or []   # rests: stretches of ticks in which no token is corrected
+        fast += ", rests %g x 1..%d" % (rest[0], rest[1]) if rest else ""
     if float(c["online"].get("fast") or 0.0):   # task 00143: the fast weights' decay and step
         fast += ", fast weights %g x%g" % (float(c["online"]["fast"]), float(c["online"]["fast_k"]))
     return "%s: %s, %s%s%s" % (name_of(run), world, "no replay" if int(c["online"]["batch"]) == 1 else "with replay", dream, fast)
@@ -81,10 +90,18 @@ def metrics(run):
     return [r for r in rows if "pred_err" in r]
 
 
+def life_end(run):
+    """The life's last tick: where its weights are frozen (online.freeze_at, task 00144), else its last step."""
+    on = json.load(open(os.path.join(run, "info.json")))["config"]["online"]
+    return int(on.get("freeze_at") or on["steps"])
+
+
 def whole(run, after=1000):
     """The life after its first `after` ticks as one: the mean errors a frame (pred_err, pred_copy, pred_mean; every row
-    is a mean over as many ticks), the number of its rows and of those in which the picture beats copy."""
-    rows = [r for r in metrics(run) if r["step"] > after]
+    is a mean over as many ticks), the number of its rows and of those in which the picture beats copy. A life whose
+    weights are frozen at a tick (task 00144) ends there."""
+    end = life_end(run)
+    rows = [r for r in metrics(run) if after < r["step"] <= end]
     if not rows:
         return None
     return dict(pred_err=float(np.mean([r["pred_err"] for r in rows])), pred_copy=float(np.mean([r["pred_copy"] for r in rows])),
@@ -181,11 +198,14 @@ def court_things(run, first=1000):
     if getattr(c, "kind", "") != "breakout":
         return None
     z = np.load(os.path.join(run, "pred_frames.npz"))
-    keep = z["tick"] >= first
+    keep = (z["tick"] >= first) & (z["tick"] <= life_end(run))
     return court_read(c, z["real"][keep], z["pred"][keep])
 
 
-def kept_things(run, first=1000, parts=3, frames="pred_frames.npz"):
+LIFES = ("pred_frames.npz", "post_frames.npz")   # a life's own kept frames: its pictures, and (online.tok_again) the frames made again
+
+
+def kept_things(run, first=1000, parts=3, frames="pred_frames.npz", after=False):
     """The reader on the pictures a life kept from tick `first` on (pred_frames.npz; task 00141): the life's world made
     again from its seed (lifes_world), every thing looked for in the picture of its tick (wm_measures.read_things:
     found, and held: within HELD px of its true place), and the same pictures read against the world OTHER ticks later
@@ -195,15 +215,18 @@ def kept_things(run, first=1000, parts=3, frames="pred_frames.npz"):
     against the real frame, the summed squared error a frame; the scenery is every pixel's median over the life) and
     things[kind] = there, found, held, held_other.
     frames (task 00142): another file of the run with tick and pred, such as wm/dream_on_frames.npz (the last weights
-    going on after the life's end): all its ticks are read, in the spans of ticks after the end that `after` uses."""
+    going on after the life's end): all its ticks are read, in the spans of ticks after the end that `after` uses.
+    after (task 00144): the ticks a life kept after its weights were frozen (online.freeze_at), in the same spans.
+    frames = "post_frames.npz" (task 00144, online.tok_again): the same ticks' frames as the model kept them, made again
+    from the corrected tokens; read like the pictures, over the life or (after) after the freeze."""
     import wm_measures as W
     info = json.load(open(os.path.join(run, "info.json")))
-    steps = int(info["config"]["online"]["steps"])
-    own = frames == "pred_frames.npz"
+    steps = life_end(run)                              # the life: up to the freeze, where there is one
+    own = frames in LIFES and not after
     z = np.load(os.path.join(run, frames))
     last = steps if own else int(z["tick"].max())
     if not own:
-        first = int(z["tick"].min())
+        first = steps + 1 if after else int(z["tick"].min())
     keep = (z["tick"] >= first) & (z["tick"] <= last)
     every = int(info["config"]["online"].get("pred_every") or 0)
     if own and every and (keep & (z["tick"] % every == 0)).any():   # the ticks kept at even steps only: the life's last ticks, kept one by one, would weigh its end
@@ -242,11 +265,13 @@ def kept_things(run, first=1000, parts=3, frames="pred_frames.npz"):
     return rows
 
 
-def things(runs, first=1000, frames="pred_frames.npz"):
+def things(runs, first=1000, frames="pred_frames.npz", after=False):
     """Markdown: kept_things of every life, a table a world."""
-    got = [(run, kept_things(run, first, frames=frames)) for run in runs]
+    got = [(run, kept_things(run, first, frames=frames, after=after)) for run in runs]
     text = []
-    what = "kept from tick {:,} on".format(first) if frames == "pred_frames.npz" else "of `%s`" % frames
+    what = ("after the weights were frozen" if after else "kept from tick {:,} on".format(first) if frames in LIFES else "of `%s`" % frames)
+    if frames == "post_frames.npz":
+        what = "made again from the corrected tokens, " + what
     for kinds in dict.fromkeys(tuple(rows[0]["things"]) for _, rows in got):
         text += ["### The things in the pictures {}: {} (held: found within 2 px of the true place; the same "
                  "pictures against the world {} ticks later)\n".format(what, " and ".join("the " + k for k in kinds), OTHER),
@@ -288,7 +313,7 @@ def trail(run, first=1000, world=None):
     c = make_config(info["config"]["env"])
     if getattr(c, "kind", "") != "breakout":
         return None
-    steps = int(info["config"]["online"]["steps"])
+    steps = life_end(run)
     exam = (world or lifes_world(run, steps))[0]
     pad = exam.state["paddle"][0].astype(np.float64)                       # the real paddle's place at every tick (index tick - 1)
     z = np.load(os.path.join(run, "pred_frames.npz"))
@@ -351,6 +376,166 @@ def trails(runs, first=1000):
                         "the real one between %s and %s." % (name_of(run), "{:,}".format(f["ticks"]), f["frames"], f1(f["lo"]), f1(f["hi"]),
                                                              f1(f["rlo"]), f1(f["rhi"])))
     return "\n".join(text + [""] + tail) + "\n"
+
+
+DREAM_AT = (1, 2, 4, 8, 16, 32, 64, 100, 128, 200)   # task 00144: the dreamed ticks a table shows
+
+
+def dreams_read(run, when=None):
+    """Task 00144, the true dream (the owner: "how long it will dream (without learning) until everything is collapsed"):
+    the free dreams a life made (true_dreams.npz: the tick each starts after, and its frames [n, H, S, S]), read by
+    dreamed tick against the life's own world as it really went on (lifes_world). when: "life", the dreams that start
+    while the weights still learn (up to the freeze; online.dreams_from); "after", those after the freeze; None, all.
+    Returns n, H, start; err, scene, copy [H]: the mean summed squared error a frame of the dreamed picture, of the
+    scenery (every pixel's median over the life) and of the last real frame before the dream, held still; things[kind]:
+    there, found, held, other [H] (the share of the dreams' things found, and held within HELD px, at that dreamed
+    tick; other: held when read against the world OTHER ticks later; still: held by the last real frame before the
+    dream, held still, read the same way: the floor, a thing that stays where it was), kept [n things x dreams] (how
+    many dreamed ticks the thing is held from the first on before it is first lost), kept1 (the same of the things
+    held at the first dreamed tick only); frames: the number of different frames a dream has, its mean over the dreams; last_change [n]:
+    the last dreamed tick whose frame is not the one before it (1: the dream never changes)."""
+    import wm_measures as W
+    z = np.load(os.path.join(run, "true_dreams.npz"))
+    start, pred = z["tick"].astype(int), z["pred"]
+    steps = life_end(run)
+    if when:
+        pick = start <= steps if when == "life" else start > steps
+        start, pred = start[pick], pred[pick]
+    if not len(start):
+        raise ValueError("%s: no free dream %s" % (run, {"life": "while the weights learn", "after": "after the freeze"}.get(when, "")))
+    n, H = pred.shape[:2]
+    exam, checked = lifes_world(run, int(start.max()) + H + OTHER)
+    real = exam.frames[0]
+    scene = np.rint(np.median(real[:steps:max(1, steps // 6000)], 0)).astype(np.int64)
+    at = start[:, None] + np.arange(H)[None]                         # the frame index of dreamed tick h = 1.. is start + h - 1
+    mine = real[at].astype(np.int64)
+    sq = lambda a: ((a - mine) ** 2).sum((2, 3)).mean(0)             # noqa: E731
+    err, sce, cop = sq(pred.astype(np.int64)), sq(scene[None, None]), sq(real[start - 1].astype(np.int64)[:, None])
+    e0 = np.zeros(n, int)
+    dist, found, kinds = W.read_things(exam, e0, start - 1, pred)
+    dist_o, found_o, _ = W.read_things(exam, e0, start - 1 + OTHER, pred)
+    dist_s, found_s, _ = W.read_things(exam, e0, start - 1, np.repeat(real[start - 1][:, None], H, 1))   # the last real frame, held still
+    change = (pred[:, 1:] != pred[:, :-1]).any((2, 3))                # [n, H - 1]: dreamed tick h + 2 is not tick h + 1
+    out = dict(n=n, H=H, start=start, err=err, scene=sce, copy=cop, things={}, checked=checked,
+               frames=float(np.mean([len({f.tobytes() for f in d}) for d in pred])),
+               last_change=np.array([int(np.flatnonzero(c_)[-1]) + 2 if c_.any() else 1 for c_ in change]))
+    for kind in dict.fromkeys(kinds):
+        j = [i for i, k in enumerate(kinds) if k == kind]
+        there, there_o = np.isfinite(dist[j]), np.isfinite(dist_o[j])            # [things, n, H]
+        held = found[j] & (np.nan_to_num(dist[j], nan=1e9) <= HELD)
+        held_o = found_o[j] & (np.nan_to_num(dist_o[j], nan=1e9) <= HELD)
+        held_s = found_s[j] & (np.nan_to_num(dist_s[j], nan=1e9) <= HELD)
+        share = lambda a, m: np.array([a[..., h][m[..., h]].mean() if m[..., h].any() else np.nan for h in range(H)])   # noqa: E731
+        lost = ~held & there                                                      # a thing that is not there is not lost
+        kept = np.where(lost.any(-1), lost.argmax(-1), H).ravel()                 # the dreamed ticks before the first loss
+        out["things"][kind] = dict(there=there.sum((0, 1)), found=share(found[j], there), held=share(held, there), other=share(held_o, there_o),
+                                   still=share(held_s, there), kept=kept, kept1=kept[(held[..., 0] & there[..., 0]).ravel()])
+    return out
+
+
+def dreams(runs):
+    """Markdown: dreams_read of every life, by dreamed tick, and how long a thing is kept. A life with dreams both while
+    its weights learn and after they are frozen has a table for each."""
+    text = []
+    for run in runs:
+        start = np.load(os.path.join(run, "true_dreams.npz"))["tick"]
+        both = (start <= life_end(run)).any() and (start > life_end(run)).any()
+        for when in (("life", "after") if both else (None,)):
+            text += dreams_text(run, dreams_read(run, when), {"life": ", while the weights learn", "after": ", the weights frozen"}.get(when, ""))
+    return "\n".join(text)
+
+
+def dreams_text(run, r, word=""):
+    """The Markdown of one life's free dreams as dreams_read gives them."""
+    text = []
+    if True:
+        px, kinds = pixels_of(run), list(r["things"])
+        text += ["### %s: the true dream%s, %d dreams of %d ticks from ticks %s to %s (no learning, no correction of the tokens; a dream "
+                 "has %.0f different frames in the mean)\n" % (name_of(run), word, r["n"], r["H"], "{:,}".format(int(r["start"].min())),
+                                                                "{:,}".format(int(r["start"].max())), r["frames"]),
+                 "| Dreamed tick | The dream, rms | The scenery, rms | The last real frame held still, rms | " + " | ".join(
+                     "The %s held | By the still frame | Against the world %d ticks later" % (k, OTHER) for k in kinds) + " |",
+                 "|---|---|---|---|" + "---|---|---|" * len(kinds)]
+        for h in DREAM_AT:
+            if h <= r["H"]:
+                text.append("| %d | %s | %s | %s | %s |" % (h, f1(rms(r["err"][h - 1], px)), f1(rms(r["scene"][h - 1], px)), f1(rms(r["copy"][h - 1], px)),
+                                                         " | ".join("%s | %s | %s" % (f3(r["things"][k]["held"][h - 1]), f3(r["things"][k]["still"][h - 1]),
+                                                                                         f3(r["things"][k]["other"][h - 1])) for k in kinds)))
+        text.append("")
+        for k in kinds:
+            kept, kept1 = r["things"][k]["kept"], r["things"][k]["kept1"]
+            text.append("- The %s is kept from the dream's first tick on for a median of %d dreamed ticks (a quarter of the dreams: %d or fewer, "
+                        "a quarter: %d or more); for 100 ticks or more in %s of the dreams.%s" % (
+                            k, int(np.median(kept)), int(np.percentile(kept, 25)), int(np.percentile(kept, 75)), f3(float((kept >= 100).mean())),
+                            " Of the %d that have it at their first tick: a median of %d ticks, the longest %d." % (
+                                len(kept1), int(np.median(kept1)), int(kept1.max())) if len(kept1) else " None has it at its first tick."))
+        last = r["last_change"]
+        text.append("- A dream changes for the last time at a median of dreamed tick %d (a quarter: %d or sooner, a quarter: %d or later, the "
+                    "latest: %d); after that it stands still." % (int(np.median(last)), int(np.percentile(last, 25)), int(np.percentile(last, 75)),
+                                                                  int(last.max())))
+        text.append("")
+    return text
+
+
+def looks(folder, first=200):
+    """Task 00144: looks with frozen weights. Every finished run of `folder` (a life's last weights run on with
+    ppo.lr = 0 and another rule for the tokens) read with the life's reader from tick `first` on: the tokens' step,
+    the places that learn, how often the frame is made again, the picture's error and, for each thing, found, held and
+    held by another tick's picture; where the frame is made again, its error and its things held. Markdown, a table a
+    world."""
+    import glob
+    rows = {}
+    for run in sorted(glob.glob(os.path.join(folder, "*", ""))):
+        run = run.rstrip("/")
+        if not os.path.exists(os.path.join(run, "ckpt_final.bin")):
+            continue
+        o = json.load(open(os.path.join(run, "info.json")))["config"]["online"]
+        px, m = pixels_of(run), [json.loads(x) for x in open(os.path.join(run, "metrics.jsonl"))][1:]
+        r = kept_things(run, first=first)[-1]
+        again = kept_things(run, first=first, frames="post_frames.npz")[-1] if os.path.exists(os.path.join(run, "post_frames.npz")) else None
+        kinds = tuple(r["things"])
+        cells = [os.path.basename(run), ("%g" % float(o.get("tok") or 0)), " and ".join(str(v) for v in (o.get("tok_at") or [])) or "all",
+                 "%d" % int(o.get("tok_again") or 0), f1(rms(float(np.mean([x["pred_err"] for x in m])), px)),
+                 f1(rms(float(np.mean([x["post_err"] for x in m])), px)) if again else ""]
+        for k in kinds:
+            t = r["things"][k]
+            cells += [f3(t["found"]), f3(t["held"]), f3(t["held_other"]), f3(again["things"][k]["held"]) if again else ""]
+        rows.setdefault(kinds, []).append(cells)
+    text = []
+    for kinds, body in rows.items():
+        text += ["### Looks with frozen weights, read from tick {:,} on: {}\n".format(first, " and ".join("the " + k for k in kinds)),
+                 "| Run | The tokens' step | The places that learn | Made again a tick | The picture, rms | The frame made again, rms | " + " | ".join(
+                     "The %s found | The %s held | Another tick's | In the frame made again" % (k, k) for k in kinds) + " |",
+                 "|---|---|---|---|---|---|" + "---|---|---|---|" * len(kinds)]
+        text += ["| " + " | ".join(c) + " |" for c in body] + [""]
+    return "\n".join(text)
+
+
+REST_AT = (0, 1, 2, 3, 4, 6, 8, 12, 16)
+
+
+def rests_read(run, first=1000):
+    """Task 00144, a life with rests (online.tok_rest; rest_ticks.npz): the picture of a tick by the number of updates
+    in a row before it in which no token took a step (0: the tokens were corrected at the tick before). Ticks from
+    `first` to the life's end (the freeze). Returns {ticks without correction: (the ticks counted, the picture's mean
+    summed squared error a frame)} and the share of the ticks in a rest."""
+    z = np.load(os.path.join(run, "rest_ticks.npz"))
+    rest, err = z["rest"].astype(int), z["err"].astype(np.float64)
+    t = np.arange(max(first, 2), life_end(run) + 1)
+    age = rest[t - 1]
+    return {int(a): (int((age == a).sum()), float(err[t][age == a].mean())) for a in np.unique(age)}, float((rest[t] > 0).mean())
+
+
+def rests(runs, first=1000):
+    """Markdown: rests_read of every life, a row a life, a column a number of ticks without correction."""
+    got = [(run, rests_read(run, first)) for run in runs]
+    at = [a for a in REST_AT if any(a in r[0] for _, r in got)]
+    text = ["### The picture by the ticks without correction before it (a life with rests; rms a pixel, the ticks counted in brackets)\n",
+            "| Life | In a rest | " + " | ".join("%d" % a for a in at) + " |", "|---|---|" + "---|" * len(at)]
+    for run, (r, share) in got:
+        px = pixels_of(run)
+        text.append("| %s | %s | %s |" % (name_of(run), f3(share), " | ".join("%s (%s)" % (f1(rms(r[a][1], px)), "{:,}".format(r[a][0])) if a in r else "" for a in at)))
+    return "\n".join(text) + "\n"
 
 
 def paddle_place(c, f):
@@ -1011,7 +1196,13 @@ def curves(runs, path):
         ax.set_ylim(bottom=0)
         head, _, tail = title_of(run).partition(": ")
         parts = tail.split(", ")                      # the world, the update; what a dream life learns on goes on a line of its own
-        ax.set_title("\n".join([head, ", ".join(parts[:2])] + ([", ".join(parts[2:])] if parts[2:] else [])), fontsize=9.5, color=INK, loc="left")
+        lines = [head, ", ".join(parts[:2])]          # the name; the world and the update; then what else it is, in lines a panel can hold
+        for part in parts[2:]:
+            if len(lines) > 2 and len(lines[-1]) + len(part) + 2 <= 40:
+                lines[-1] += ", " + part
+            else:
+                lines.append(part)
+        ax.set_title("\n".join(lines), fontsize=9.5, color=INK, loc="left")
         ax.set_facecolor(SURFACE)
         ax.grid(axis="y", color=GRID, lw=1)
         ax.set_axisbelow(True)
@@ -1109,14 +1300,114 @@ def sheet(runs, path, ticks=(1000, 10000, 20000, 30000, 40000, 50000, 59900, 600
     return show
 
 
-def video(runs, path, scale=3, fps=12, labels=None, cols=3, every=0, head=0, frames="pred_frames.npz"):
+def dream_curves(runs, path, labels=None, when="life", upto=12):
+    """Task 00145: how long a true dream holds its things. A panel a kind of thing: the share of the dreams' things held
+    within HELD px by dreamed tick, a line a life (the colours in their fixed order, named in the legend), and in grey
+    the same share for the last real frame held still (the first life's dreams' floor: a thing that stays where it
+    was). when: "life" (the dreams begun while the weights learn), "after" or None (all)."""
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    from readme_images import COLORS, GRID, INK, MUTED_INK, SURFACE, save
+    got = [dreams_read(run, when) for run in runs]
+    kinds = list(got[0]["things"])
+    labels = list(labels or [name_of(r) for r in runs])
+    x = np.arange(1, upto + 1)
+    fig, axs = plt.subplots(1, len(kinds), figsize=(9.4, 3.9), dpi=100, facecolor=SURFACE, squeeze=False)
+    for ax, kind in zip(axs[0], kinds):
+        ax.plot(x, got[0]["things"][kind]["still"][:upto], color=MUTED_INK, lw=1.3, ls=(0, (4, 2)), label="the last real frame, held still")
+        for k, (r, label) in enumerate(zip(got, labels)):
+            ax.plot(x, r["things"][kind]["held"][:upto], color=COLORS[k % len(COLORS)], lw=2, solid_capstyle="round", marker="o", ms=3.5, label=label)
+        ax.set_title("the %s held within 2 px" % kind, fontsize=9.5, color=INK, loc="left")
+        ax.set_xlabel("dreamed tick", fontsize=9, color=MUTED_INK)
+        ax.set_xticks(x)
+        ax.set_ylim(0, 1.02)
+        ax.set_facecolor(SURFACE)
+        ax.grid(axis="y", color=GRID, lw=1)
+        ax.set_axisbelow(True)
+        ax.tick_params(colors=MUTED_INK, labelsize=8.5, length=0)
+        for sp in ax.spines.values():
+            sp.set_visible(False)
+    axs[0][0].set_ylabel("share of the dreams' things", fontsize=9, color=MUTED_INK)
+    h, l = axs[0][0].get_legend_handles_labels()
+    fig.legend(h, l, loc="upper center", ncol=min(3, len(l)), frameon=False, fontsize=8.5, labelcolor=INK)
+    fig.tight_layout(rect=(0, 0, 1, 1.0 - 0.07 * -(-len(l) // min(3, len(l)))))
+    save(fig, path)
+    return path
+
+
+DREAM_SHEET = (1, 2, 3, 4, 6, 8, 16, 32, 64, 128, 200)
+
+
+def dream_sheet(runs, path, pick=1, when=None, ticks=DREAM_SHEET, scale=2, labels=None, nth=None):
+    """Task 00144: free dreams beside the world as it went on. For each of `pick` dreams (evenly over those of `when`:
+    "life", begun while the weights learn; "after", after the freeze; None: all; or the dreams numbered `nth`, from 0):
+    a row of the world's frames at some dreamed ticks and under it a row a life with its dream at those ticks. The lives
+    must be of one world and have dreamt from the same ticks. Returns the start ticks of the dreams shown."""
+    from PIL import Image, ImageDraw, ImageFont
+    from readme_images import FONT, fit
+    BG, INK, MUTED = (252, 252, 251), (11, 11, 11), (82, 81, 78)
+    PAD, GAP, LEFT, HEAD = 8, 6, 190, 20
+    got = []
+    for run in runs:
+        z = np.load(os.path.join(run, "true_dreams.npz"))
+        start, pred = z["tick"].astype(int), z["pred"]
+        if when:
+            m = start <= life_end(run) if when == "life" else start > life_end(run)
+            start, pred = start[m], pred[m]
+        got.append((start, pred))
+    start = got[0][0]
+    if any(len(g[0]) != len(start) or (g[0] != start).any() for g in got):
+        raise ValueError("the lives dreamt from different ticks")
+    take = list(nth) if nth is not None else np.unique(np.round(np.linspace(0, len(start) - 1, min(pick, len(start)))).astype(int)).tolist()
+    show = [h for h in ticks if h <= got[0][1].shape[1]]
+    real = lifes_world(runs[0], int(start.max()) + max(show))[0].frames[0]
+    S = real.shape[1] * scale
+    names = list(labels or [title_of(r) for r in runs])
+    rows = len(take) * (1 + len(runs))
+    im = Image.new("RGB", (2 * PAD + LEFT + len(show) * S + (len(show) - 1) * GAP, 2 * PAD + HEAD + rows * S + (rows - 1) * GAP + (len(take) - 1) * 2 * GAP), BG)
+    d = ImageDraw.Draw(im)
+    f, small = ImageFont.truetype(FONT, 12), ImageFont.truetype(FONT, 11)
+    for col, h in enumerate(show):
+        d.text((PAD + LEFT + col * (S + GAP), PAD), "dreamed tick %d" % h, font=small, fill=MUTED)
+    r = 0
+    for n_, i in enumerate(take):
+        t0 = int(start[i])
+        for k in range(1 + len(runs)):
+            y = PAD + HEAD + r * (S + GAP) + n_ * 2 * GAP
+            mid = y + S // 2
+            if k == 0:
+                d.text((PAD, mid - 14), "the world", font=f, fill=INK)
+                d.text((PAD, mid + 2), "after tick {:,}".format(t0), font=small, fill=MUTED)
+            else:
+                head, _, tail = names[k - 1].partition(": ")
+                parts = tail.split(", ") if tail else []
+                top = mid - 7 * (len(parts) + 1)
+                d.text((PAD, top), head + ": its dream" if not parts else head, font=f, fill=INK)
+                for j, part in enumerate(parts):
+                    d.text((PAD, top + 16 + 14 * j), part, font=small, fill=MUTED)
+            for col, h in enumerate(show):
+                a = real[t0 + h - 1] if k == 0 else got[k - 1][1][i, h - 1]
+                x = PAD + LEFT + col * (S + GAP)
+                im.paste(Image.fromarray(np.repeat(a[..., None], 3, -1)).resize((S, S), Image.NEAREST), (x, y))
+                d.rectangle((x - 1, y - 1, x + S, y + S), outline=(230, 229, 225))
+            r += 1
+    fit(im, path)
+    return [int(start[i]) for i in take]
+
+
+def video(runs, path, scale=3, fps=12, labels=None, cols=3, every=0, head=0, frames="pred_frames.npz", what=None):
     """The kept ticks as a time-lapse: for every life the real frame beside the model's picture, `cols` lives a row.
     Returns the number of frames. The lives must have kept the same ticks. every (task 00141): of the ticks after the
-    first `head` and before the last `head` kept ones, only the multiples of `every` are shown (0: all)."""
+    first `head` and before the last `head` kept ones, only the multiples of `every` are shown (0: all).
+    what (task 00144): the word over the second panel ("its picture"; "the frame made again" for post_frames.npz). A
+    file of frames may bring its own: `caption` (a line a frame in place of the tick), `hold` (how many video frames a
+    frame stays) and `what` (dream_frames writes them)."""
     from PIL import Image, ImageDraw
     import wm_video as V
-    zs = [np.load(os.path.join(r, frames)) for r in runs]
+    zs = [{key: z[key] for key in z.files} for z in (np.load(os.path.join(r, frames)) for r in runs)]
     tick = zs[0]["tick"]
+    what = what or (str(zs[0]["what"]) if "what" in zs[0] else "the frame made again" if frames == "post_frames.npz" else "its picture")
     if any(len(z["tick"]) != len(tick) or (z["tick"] != tick).any() for z in zs):
         raise ValueError("the lives kept different ticks")
     show = np.arange(len(tick))
@@ -1135,35 +1426,84 @@ def video(runs, path, scale=3, fps=12, labels=None, cols=3, every=0, head=0, fra
     def one(i):
         im = Image.new("RGB", (w, h), (17, 17, 17))
         d = ImageDraw.Draw(im)
-        d.text((PAD, PAD - 2), "tick {:,}".format(int(tick[i])), font=f, fill=(240, 170, 80))
+        d.text((PAD, PAD - 2), str(zs[0]["caption"][i]) if "caption" in zs[0] else "tick {:,}".format(int(tick[i])), font=f, fill=(240, 170, 80))
         for k, z in enumerate(zs):
             x, y = PAD + (k % cols) * (block + 3 * GAP), PAD + TOP + (k // cols) * (HEAD + S + GAP)
             d.text((x, y), labels[k], font=small, fill=(235, 235, 235))
             d.text((x, y + 18), "the world", font=small, fill=(150, 150, 150))
-            d.text((x + S + GAP, y + 18), "its picture", font=small, fill=(150, 150, 150))
+            d.text((x + S + GAP, y + 18), what, font=small, fill=(150, 150, 150))
             for c, a in enumerate((z["real"][i], z["pred"][i])):
                 im.paste(Image.fromarray(np.repeat(a[..., None], 3, -1)).resize((S, S), Image.NEAREST), (x + c * (S + GAP), y + HEAD))
         return np.asarray(im)
 
     hold = lambda i: 6 if (i < 8 or i >= len(tick) - 1) else 1          # noqa: E731   the first ticks and the last one stay a while
+    if "hold" in zs[0]:
+        hold = lambda i: int(zs[0]["hold"][i])                          # noqa: E731
     return V.write_mp4(path, (one(i) for i in show for _ in range(hold(i))), fps)
+
+
+def dream_frames(run, pick=4, when=None, length=0):
+    """Task 00144: some of a life's free dreams as a file of frames for `video` (RUN/wm/true_dream_frames.npz: tick,
+    real, pred, caption, hold, what): `pick` dreams evenly over those of `when` ("life": begun while the weights learn,
+    "after": after the freeze, None: all), each with the 8 real ticks before it (the world in both panels: the model
+    was not given them) and then its dreamed ticks beside the world as it really went on. length: only so many
+    dreamed ticks of each (0: all). Returns the start ticks of the dreams taken."""
+    z = np.load(os.path.join(run, "true_dreams.npz"))
+    start, pred = z["tick"].astype(int), z["pred"]
+    end = life_end(run)
+    if when:
+        m = start <= end if when == "life" else start > end
+        start, pred = start[m], pred[m]
+    if not len(start):
+        raise ValueError("%s: no free dream %s" % (run, when or ""))
+    take = np.unique(np.round(np.linspace(0, len(start) - 1, min(pick, len(start)))).astype(int))
+    H = min(length, pred.shape[1]) if length else pred.shape[1]
+    exam, _ = lifes_world(run, int(start.max()) + H)
+    real = exam.frames[0]
+    out = dict(tick=[], real=[], pred=[], caption=[], hold=[])
+    for n_, i in enumerate(take):
+        t0 = int(start[i])
+        word = "dream %d of %d, begun after tick %s%s" % (n_ + 1, len(take), "{:,}".format(t0), "" if end >= t0 or not when and end >= start.max()
+                                                           else " (the weights frozen)")
+        for t in range(t0 - 7, t0 + 1):                       # the 8 real ticks before it
+            out["tick"].append(t), out["real"].append(real[t - 1]), out["pred"].append(real[t - 1])
+            out["caption"].append(word + ": the world before it, tick {:,}".format(t)), out["hold"].append(2)
+        for h in range(H):
+            out["tick"].append(t0 + h + 1), out["real"].append(real[t0 + h]), out["pred"].append(pred[i, h])
+            out["caption"].append(word + ": dreamed tick %d" % (h + 1)), out["hold"].append(4 if h < 8 else 1)
+        out["hold"][-1] = 12
+    os.makedirs(os.path.join(run, "wm"), exist_ok=True)
+    np.savez_compressed(os.path.join(run, "wm", "true_dream_frames.npz"), tick=np.array(out["tick"]), real=np.array(out["real"]),
+                        pred=np.array(out["pred"]), caption=np.array(out["caption"]), hold=np.array(out["hold"]), what=np.array("its dream"))
+    return start[take].tolist()
 
 
 def main():
     ap = argparse.ArgumentParser()
     sub = ap.add_subparsers(dest="cmd", required=True)
-    for cmd in ("table", "curves", "video", "ways", "things", "trail"):
+    for cmd in ("table", "curves", "video", "ways", "things", "trail", "dreams", "rests"):
         a = sub.add_parser(cmd)
         a.add_argument("runs", nargs="+")
-        if cmd not in ("table", "ways", "things", "trail"):
+        if cmd not in ("table", "ways", "things", "trail", "dreams", "rests"):
             a.add_argument("-o", "--path", required=True)
         if cmd == "things":   # task 00142
             a.add_argument("--frames", default="pred_frames.npz", help="another file of frames in every run (wm/dream_on_frames.npz)")
+            a.add_argument("--after", action="store_true", help="task 00144: the ticks kept after the weights were frozen")
         if cmd == "video":   # task 00141
             a.add_argument("--every", type=int, default=0, help="between the first and the last --head kept ticks, only the multiples of this")
             a.add_argument("--head", type=int, default=0)
             a.add_argument("--cols", type=int, default=3)
-            a.add_argument("--frames", default="pred_frames.npz", help="the file of frames in every run (wm/dream_on_frames.npz: the frozen dream)")
+            a.add_argument("--frames", default="pred_frames.npz", help="the file of frames in every run (wm/dream_on_frames.npz: the frozen dream; "
+                           "post_frames.npz: the frames made again)")
+            a.add_argument("--labels", nargs="+", default=None, help="a label a life in place of its title")
+    a = sub.add_parser("dream_video")   # task 00144: some free dreams beside the world as it went on
+    a.add_argument("runs", nargs="+")
+    a.add_argument("-o", "--path", required=True)
+    a.add_argument("--pick", type=int, default=4, help="so many dreams, evenly over those there are")
+    a.add_argument("--when", default=None, choices=["life", "after"], help="the dreams begun while the weights learn, or after the freeze")
+    a.add_argument("--length", type=int, default=0, help="only so many dreamed ticks of each (0: all)")
+    a.add_argument("--cols", type=int, default=3)
+    a.add_argument("--labels", nargs="+", default=None, help="a label a life in place of its title")
     a = sub.add_parser("strip")
     a.add_argument("run")
     a.add_argument("-o", "--path", required=True)
@@ -1171,6 +1511,21 @@ def main():
     a.add_argument("runs", nargs="+")
     a.add_argument("-o", "--path", required=True)
     a.add_argument("--ticks", type=int, nargs="+", default=[1000, 10000, 20000, 30000, 40000, 50000, 59900, 60000])
+    a = sub.add_parser("dream_sheet")   # task 00144: free dreams beside the world, a picture
+    a.add_argument("runs", nargs="+")
+    a.add_argument("-o", "--path", required=True)
+    a.add_argument("--pick", type=int, default=1)
+    a.add_argument("--nth", type=int, nargs="+", default=None, help="the dreams with these numbers (from 0) in place of --pick")
+    a.add_argument("--when", default=None, choices=["life", "after"])
+    a.add_argument("--labels", nargs="+", default=None)
+    a = sub.add_parser("looks")   # task 00144: runs with frozen weights in a folder
+    a.add_argument("folder")
+    a = sub.add_parser("dream_curves")   # task 00145: the things held by dreamed tick, a line a life
+    a.add_argument("runs", nargs="+")
+    a.add_argument("-o", "--path", required=True)
+    a.add_argument("--when", default="life", choices=["life", "after"])
+    a.add_argument("--upto", type=int, default=12)
+    a.add_argument("--labels", nargs="+", default=None)
     a = sub.add_parser("dream_on")   # task 00141
     a.add_argument("runs", nargs="+")
     a.add_argument("--ticks", type=int, default=2000)
@@ -1203,11 +1558,21 @@ def main():
     elif args.cmd == "ways":
         print(ways(args.runs))
     elif args.cmd == "things":
-        print(things(args.runs, frames=args.frames))
+        print(things(args.runs, frames=args.frames, after=args.after))
+    elif args.cmd == "dreams":
+        print(dreams(args.runs))
+    elif args.cmd == "rests":
+        print(rests(args.runs))
     elif args.cmd == "trail":
         print(trails(args.runs))
     elif args.cmd == "sheet":
         print("wrote", args.path, "ticks", sheet(args.runs, args.path, tuple(args.ticks)))
+    elif args.cmd == "dream_sheet":
+        print("wrote", args.path, "dreams begun after ticks", dream_sheet(args.runs, args.path, args.pick, args.when, labels=args.labels, nth=args.nth))
+    elif args.cmd == "looks":
+        print(looks(args.folder))
+    elif args.cmd == "dream_curves":
+        print("wrote", dream_curves(args.runs, args.path, args.labels, args.when, args.upto))
     elif args.cmd == "dream_on":
         for run in args.runs:
             dream_on(run, args.ticks, mix=args.mix)
@@ -1220,9 +1585,13 @@ def main():
         print("wrote", curves(args.runs, args.path))
     elif args.cmd == "strip":
         print("wrote", args.path, "ticks", strip(args.run, args.path))
+    elif args.cmd == "dream_video":
+        took = [dream_frames(run, args.pick, args.when, args.length) for run in args.runs]
+        print("dreams begun after ticks", took[0])
+        print("wrote %s: %d frames" % (args.path, video(args.runs, args.path, cols=args.cols, frames="wm/true_dream_frames.npz", labels=args.labels)))
     elif args.cmd == "video":
         print("wrote %s: %d frames" % (args.path, video(args.runs, args.path, cols=args.cols, every=args.every, head=args.head,
-                                                        frames=args.frames)))
+                                                        frames=args.frames, labels=args.labels)))
     elif args.cmd == "replay":
         for run in args.runs:
             steps = int(json.load(open(os.path.join(run, "info.json")))["config"]["online"]["steps"])

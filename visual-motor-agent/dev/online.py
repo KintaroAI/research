@@ -199,6 +199,15 @@ DEFAULT_ONLINE = dict(steps=200_000, batch=8, replay=100_000, explore_gain=0.02,
                       # given. mix_live (task 00141): 1 = an update's newest window is given the frames the model was given
                       # while it lived (the life's running dream); only the replayed windows are made again
                       mix=0.0, mix_jacobi=2, mix_record=0, mix_noise=0.0, mix_live=0,
+                      # task 00144 (lifetime.py; with online.mix, online.mix_live and online.batch = 1): input tokens that
+                      # learn. tok = eta (0: off): the input vectors of the frame's tokens (patches and summaries) of the
+                      # last ctx ticks carry an offset, which starts at 0 for a new tick and takes a step against the
+                      # update's gradient at it after every update: eta x clamp(g / s, -30, 30), s the usual size of that
+                      # gradient (token_step). freeze_at = N (0: never): from tick N + 1 on the weights take no step (the
+                      # pass still gives the tokens their gradient). dreams = [every, length]: after the freeze, every so
+                      # many ticks a free dream of that length from the present window (free_dream), kept in
+                      # true_dreams.npz
+                      tok=0.0, freeze_at=0, dreams=[], tok_again=0, tok_last=0, dreams_from=0, tok_rest=[], tok_at=[],
                       # task 00059 (lifetime.py, the universal model with model.band_n = S): 1 = all S pieces in one
                       # lifetime, one world and one body; each piece its own weights; the body's move from theirs by
                       # piece_rule: mean, max (per axis the proposal of the largest magnitude) or gain (the move of the
@@ -1174,7 +1183,7 @@ def dream_inputs(model, img, drv, act, es, idx, k, J=2, decode="pair"):
     return im, dv
 
 
-def mix_inputs(model, img, drv, act, es, rng, q, J=2, given=0, decode="pair", noise=0.0):
+def mix_inputs(model, img, drv, act, es, rng, q, J=2, given=0, decode="pair", noise=0.0, delta=None):
     """Task 00136 (the owner: "50% of pixels in current image comes from dream"): the frames a model sees when its own
     prediction of every frame is mixed into it. img [N, T, H, W, 3] u8: real frames; the first `given` steps are frames
     as seen already and are kept as they are. Every step s from `given` on, in order:
@@ -1191,7 +1200,9 @@ def mix_inputs(model, img, drv, act, es, rng, q, J=2, given=0, decode="pair", no
     Neither the real frame of step s nor anything after it enters the prediction of step s; the frames as seen before
     it do, their random greys included. The bodies shown stay the real ones. model: a CudaModel. Returns the frames as
     seen u8 [N, T, H, W, 3], what each pixel is, u8 [N, T, H, W] (0 the real one, 1 the prediction's, 2 a random grey;
-    0 at the given steps) and the predictions u8 [N, T, H, W, 3] (at the given steps: as given)."""
+    0 at the given steps) and the predictions u8 [N, T, H, W, 3] (at the given steps: as given).
+    delta (task 00144): offsets [N, T, ntok, d] of the tokens' input vectors, those the given steps have now (a step
+    that is made here has none: zeros); every pass is made with them."""
     c = model.config
     pp = agent_lib.uni_layout(c)["patch"] - 1
     N, T = img.shape[:2]
@@ -1213,7 +1224,8 @@ def mix_inputs(model, img, drv, act, es, rng, q, J=2, given=0, decode="pair", no
             im[:, s], dv[:, s] = im[:, s - 1], dv[:, s - 1]
         im[cold, s], dv[cold, s] = 0, body[cold]
         for j in range(J):
-            o = model.forward_uni_step(im[:, :s + 1], dv[:, :s + 1], wa[:, :s + 1], we[:, :s + 1], s, mode=DECODE[decode])
+            o = model.forward_uni_step(im[:, :s + 1], dv[:, :s + 1], wa[:, :s + 1], we[:, :s + 1], s, mode=DECODE[decode],
+                                       delta=None if delta is None else delta[:, :s + 1])
             im[:, s] = uni_frame(c, o["values_t"][:, pp])
             if s and j == 0:   # the move token of the step before: the body this frame comes with, as the model expects it
                 dv[~cold, s] = np.clip(o["next_body"][~cold, s - 1, :2], 0.0, 1.0)
@@ -1223,6 +1235,72 @@ def mix_inputs(model, img, drv, act, es, rng, q, J=2, given=0, decode="pair", no
             im[:, s] = np.where((hit[:, s] == 2)[..., None], grey[:, s, ..., None], im[:, s])
         dv[:, s] = body
     return im, hit, pred
+
+
+TOK_BETA, TOK_CLAMP = 0.99, 30.0   # task 00144: the running mean of the token gradient's square; the largest step in etas
+
+
+def token_step(deltas, g, mask, state, eta, keep=False, steps=None):
+    """Task 00144, input tokens that learn: one step of the offsets [T, ntok, d] of a window's tokens against the loss's
+    gradient g at them. Only the tokens of `mask` [ntok] learn (those made from the frame); the others keep an offset
+    of 0. The step is eta x clamp(g / s, -TOK_CLAMP, TOK_CLAMP): s is the usual size of the gradient, the root of a
+    running mean (rate TOK_BETA, with Adam's correction for its start) of the mean square of g over the learning tokens
+    of a window; state = [that mean, the updates so far] and is changed in place. A token whose gradient is of the
+    usual size moves by eta, and one that is right rests. keep: the usual size stays as it is (a further step of the
+    same tick, online.tok_again: its gradient is measured against the size of the tick's first), so the steps of a
+    tick shrink as its error does; it needs a first step before it. steps (task 00145, online.tok_at): bool [T], the
+    steps of the window whose tokens learn at this update (None: all); the others keep their offsets, and the usual
+    size is that of the learning steps' gradient. Returns the new offsets (a new array) and the gradient's root mean
+    square over the learning tokens."""
+    g = np.array(g, np.float64)
+    g[:, ~mask] = 0.0
+    if steps is not None:
+        g[~np.asarray(steps, bool)] = 0.0
+        ms = float((g[np.asarray(steps, bool)][:, mask] ** 2).mean())
+    else:
+        ms = float((g[:, mask] ** 2).mean())
+    if keep and not state[1]:
+        raise ValueError("token_step: the usual size of the gradient is kept only after a first step has set it")
+    if not keep:
+        state[1] += 1
+        state[0] = TOK_BETA * state[0] + (1.0 - TOK_BETA) * ms
+    s = np.sqrt(state[0] / (1.0 - TOK_BETA ** state[1])) + 1e-20
+    return (np.asarray(deltas, np.float64) - eta * np.clip(g / s, -TOK_CLAMP, TOK_CLAMP)).astype(np.float32), float(np.sqrt(ms))
+
+
+def free_dream(model, img, drv, steps, J=2, decode="pair", delta=None):
+    """Task 00144, the true dream: from a window of frames as given img [k, H, W, 3] u8 with their bodies drv [k, 2] (k
+    at most ctx - 1 steps, the newest last) and, with learnable tokens, their offsets delta [k, ntok, d], the model
+    dreams on by itself for `steps` ticks. Every new frame is made as the life makes its dream (mix_inputs: J passes
+    that start from the frame before; the body from the second pass on is the model's own prediction of it), and then
+    stays as it is: its body is the predicted one, its offset 0, and nothing of the world is taken. The window slides
+    by itself. Returns the dreamed frames u8 [steps, H, W]."""
+    c = model.config
+    lay = agent_lib.uni_layout(c)
+    pp, L = lay["patch"] - 1, c["ctx"]
+    im, dv = [np.asarray(f, np.uint8) for f in img], [np.asarray(b, np.float32)[:2] for b in drv]
+    dl = None if delta is None else [np.asarray(x, np.float32) for x in delta]
+    if not 1 <= len(im) <= L - 1 or len(dv) != len(im) or (dl is not None and len(dl) != len(im)):
+        raise ValueError("free_dream: a window of 1 .. ctx - 1 steps, with as many bodies (and offsets)")
+    out = np.zeros((steps,) + im[0].shape[:2], np.uint8)
+    for i in range(steps):
+        k = len(im)
+        wi = np.stack(im + [im[-1]])[None]                    # the new frame starts from the one before
+        wd = np.stack(dv + [dv[-1]])[None]
+        wl = None if dl is None else np.stack(dl + [np.zeros_like(dl[-1])])[None]
+        wa, we = np.zeros((1, k + 1, 3), np.float32), np.zeros((1, k + 1), np.uint8)
+        for j in range(J):
+            o = model.forward_uni_step(wi, wd, wa, we, k, mode=DECODE[decode], delta=wl)
+            wi[0, k] = uni_frame(c, o["values_t"][:, pp])[0]
+            if j == 0:
+                wd[0, k] = np.clip(o["next_body"][0, k - 1, :2], 0.0, 1.0)
+        out[i] = wi[0, k, ..., 0]
+        im.append(wi[0, k].copy()), dv.append(wd[0, k].copy())
+        if dl is not None:
+            dl.append(np.zeros_like(dl[-1]))
+            del dl[:-(L - 1)]
+        del im[:-(L - 1)], dv[:-(L - 1)]
+    return out
 
 
 def uni_act(model, img, drv, act, es, bins, rng, m=0, tol=0.005, horizon=1, jacobi=2, decode="mean", per_body=False,
