@@ -1,7 +1,7 @@
 # Task 00147: A Transformer on Frame Codes (experiment vm-00134)
 
 **Date:** 2026-11-29
-**Status:** Complete (2026-11-29), pending tag `exp/vm-00134` (the owner's word of 2026-11-28: "yes lets do this"): with a token a cell of the code the transformer on codes is level with the one on patches at the next frame and dreams longer (the court's ball held longer, things at their true pace, long dreams that serve balls); it is not exact (in the court fewer valid frames, in the disc world the dreamed discs fade); one token a frame works only in the court. One seed an arm: a look.
+**Status:** Complete, tagged `exp/vm-00134` (2026-11-29; the owner's word of 2026-11-28: "yes lets do this"): with a token a cell of the code the transformer on codes is level with the one on patches at the next frame and dreams longer (the court's ball held longer, things at their true pace, long dreams that serve balls); it is not exact (in the court fewer valid frames, in the disc world the dreamed discs fade); one token a frame works only in the court. One seed an arm: a look.
 
 ## Context
 
