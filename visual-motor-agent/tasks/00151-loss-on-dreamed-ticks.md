@@ -1,7 +1,7 @@
 # Task 00151: A Loss on Dreamed Ticks (experiment vm-00138)
 
 **Date:** 2026-11-29
-**Status:** Complete (2026-11-29), pending tag `exp/vm-00138` (the owner's word of 2026-11-29: "yes please, that sounds good for #1 and #2 and queue #3 after it"): with the gradient through the dream it is the largest gain so far in how long a dreamed food disc is held, on two seeds and on new discs: on the exam the food is held in most dreams for 9 ticks against 5, 5 and 6 (a ruler through the last two frames 10), its heading off by .182, .207 and .223 px a tick against .354, .321 and .357; next-frame skill on the exam did not pay; how much of the gain needs the gradient is not settled (the control takes three quarters of the heading's gain on seed 1 and .38 on seed 2's one run), and with the gradient a long dream keeps its food discs. Seed 1 in two runs an arm, seed 2 in one (mine, added after a review): a look.
+**Status:** Complete, tagged `exp/vm-00138` (2026-11-29; the owner's word of 2026-11-29: "yes please, that sounds good for #1 and #2 and queue #3 after it"): with the gradient through the dream it is the largest gain so far in how long a dreamed food disc is held, on two seeds and on new discs: on the exam the food is held in most dreams for 9 ticks against 5, 5 and 6 (a ruler through the last two frames 10), its heading off by .182, .207 and .223 px a tick against .354, .321 and .357; next-frame skill on the exam did not pay; how much of the gain needs the gradient is not settled (the control takes three quarters of the heading's gain on seed 1 and .38 on seed 2's one run), and with the gradient a long dream keeps its food discs. Seed 1 in two runs an arm, seed 2 in one (mine, added after a review): a look.
 
 ## Context
 

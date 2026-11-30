@@ -2,7 +2,7 @@
 
 **Date:** 2026-11-29
 **Status:** Complete (seed 1 in two runs an arm and seed 2 in one: a look, not a measurement)
-**Source:** `dev/` (pending tag `exp/vm-00138`)
+**Source:** `exp/vm-00138` (code: `visual-motor-agent/dev/`)
 **Outputs:** `~/data/research/visual-motor-agent/exp_00138/`
 **Task plan:** [`../tasks/00151-loss-on-dreamed-ticks.md`](../tasks/00151-loss-on-dreamed-ticks.md)
 
