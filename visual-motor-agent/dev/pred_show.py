@@ -1549,6 +1549,7 @@ def main():
     a.add_argument("runs", nargs="+")
     a.add_argument("-o", "--path", required=True)
     a.add_argument("--ticks", type=int, nargs="+", default=[1000, 10000, 20000, 30000, 40000, 50000, 59900, 60000])
+    a.add_argument("--labels", nargs="+", default=None, help="a label a life in place of its title (task 00153)")
     a = sub.add_parser("dream_sheet")   # task 00144: free dreams beside the world, a picture
     a.add_argument("runs", nargs="+")
     a.add_argument("-o", "--path", required=True)
@@ -1606,7 +1607,7 @@ def main():
     elif args.cmd == "trail":
         print(trails(args.runs))
     elif args.cmd == "sheet":
-        print("wrote", args.path, "ticks", sheet(args.runs, args.path, tuple(args.ticks)))
+        print("wrote", args.path, "ticks", sheet(args.runs, args.path, tuple(args.ticks), labels=args.labels))
     elif args.cmd == "dream_sheet":
         print("wrote", args.path, "dreams begun after ticks", dream_sheet(args.runs, args.path, args.pick, args.when, labels=args.labels, nth=args.nth))
     elif args.cmd == "looks":
