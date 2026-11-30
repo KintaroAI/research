@@ -1,7 +1,7 @@
 # Task 00153: A CNN That Only Dreams, Its State Corrected by Backprop (experiment vm-00140)
 
 **Date:** 2026-11-30
-**Status:** Complete (2026-11-30), pending tag `exp/vm-00140` (the owner's word of 2026-11-30: "yes lets do this")
+**Status:** Complete, tagged `exp/vm-00140` (2026-11-30; the owner's word of 2026-11-30: "yes lets do this")
 
 ## Context
 

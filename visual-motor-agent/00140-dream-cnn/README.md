@@ -2,7 +2,7 @@
 
 **Date:** 2026-11-30
 **Status:** Complete (seed 1, two of the lives run twice; seed 2 in one run: a look, not a measurement)
-**Source:** `dev/` (pending tag `exp/vm-00140`)
+**Source:** `exp/vm-00140` (code: `visual-motor-agent/dev/`)
 **Outputs:** `~/data/research/visual-motor-agent/exp_00140/`
 **Task plan:** [`../tasks/00153-dream-cnn.md`](../tasks/00153-dream-cnn.md)
 
