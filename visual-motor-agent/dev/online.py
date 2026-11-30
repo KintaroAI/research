@@ -188,6 +188,11 @@ DEFAULT_ONLINE = dict(steps=200_000, batch=8, replay=100_000, explore_gain=0.02,
                       # windows per update (0: off) get their last 1..sf_steps steps' inputs (frame, body) from the
                       # model's own predictions (sf_jacobi Jacobi iterations per frame, pair decoding); targets stay real
                       sf_windows=0, sf_steps=3, sf_jacobi=2,
+                      # task 00152: sf_beside=1: the windows that get dreamed steps are copies added to the update, so
+                      # every window of the usual batch keeps its real inputs (the dreamed steps are learned beside
+                      # the real ones, not in their place); sf_fixed=1: every dreamed window gets exactly sf_steps
+                      # dreamed steps, not a number drawn from 1..sf_steps
+                      sf_beside=0, sf_fixed=0,
                       # task 00136 (lifetime.py, one universal transformer on the GPU with the ring, one body): each pixel of
                       # every frame the model sees is taken from its own prediction of that frame with probability mix
                       # (0: off), from the real frame otherwise (mix_inputs: mix_jacobi passes a frame, pair decoding). The
@@ -1150,6 +1155,17 @@ def thought_dream(model, img, drv, act, es, J=2, decode="pair"):
         out = uni_frame(dict(c, img_w=0), o["values_t"][:, pp])
         im[:, -1, :, H:] = out
     return out
+
+
+def sf_copies(rows, idx):
+    """Task 00152 (online.sf_beside): the update's windows with those of idx added a second time at the end. rows: a
+    dict of arrays [N, ...]; returns the new dict (every array [N + len(idx), ...], the first N rows as they were) and
+    the places of the copies, which are the windows that get the dreamed steps."""
+    idx = np.asarray(idx, int)
+    n = len(next(iter(rows.values())))
+    if any(len(v) != n for v in rows.values()):
+        raise ValueError("sf_copies: every array of the rows must have one entry a window")
+    return {f: np.concatenate([v, v[idx]]) for f, v in rows.items()}, np.arange(n, n + len(idx))
 
 
 def dream_inputs(model, img, drv, act, es, idx, k, J=2, decode="pair"):

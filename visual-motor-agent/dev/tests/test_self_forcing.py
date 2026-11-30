@@ -90,3 +90,59 @@ def test_short_lifetime_with_self_forcing(tmp_path):
     assert rows[-1]["sf_dreamed"] > 0 and all(r["uni_ce_patch"] > 0 for r in rows)
     bad = subprocess.run(cmd + ["--set", "online.device=cpu"], cwd=DEV, capture_output=True, text=True)
     assert bad.returncode != 0 and "self-forcing" in bad.stderr
+
+
+# ---- task 00152 (vm-00139): the dreamed steps beside the real ones (online.sf_beside), a fixed number of them (online.sf_fixed)
+def test_copies_beside_keep_the_batch(model):
+    """The windows that get dreamed steps are copies at the end of the update's windows; the batch's own windows keep
+    their real inputs, and a copy has its window's real steps before its dreamed ones."""
+    c = model.config
+    T = c["ctx"]
+    img, drv, act, es, _ = windows(c, 4, T, 1, 2)
+    rows = dict(img=img, drv=drv, act=act, es=es)
+    more, idx = online.sf_copies(rows, [1, 3])
+    np.testing.assert_array_equal(idx, [4, 5])
+    for f in rows:
+        assert len(more[f]) == 6
+        np.testing.assert_array_equal(more[f][:4], rows[f])
+        np.testing.assert_array_equal(more[f][4:], rows[f][[1, 3]])
+    im, dv = online.dream_inputs(model, more["img"], more["drv"], more["act"], more["es"], idx, np.full(2, 3), J=2)
+    np.testing.assert_array_equal(im[:4], img)
+    np.testing.assert_array_equal(dv[:4], drv)
+    for j, i in enumerate((1, 3)):
+        np.testing.assert_array_equal(im[4 + j, :T - 3], img[i, :T - 3])
+        assert not np.array_equal(im[4 + j, T - 3:], img[i, T - 3:])
+    with pytest.raises(ValueError):
+        online.sf_copies(dict(rows, bad=np.zeros(3)), [1])
+    none, idx0 = online.sf_copies(rows, [])                      # no window to copy: the rows as they were
+    assert len(idx0) == 0 and all(np.array_equal(none[f], rows[f]) for f in rows)
+
+
+def test_short_lifetime_with_copies_beside(tmp_path):
+    """A short universal lifetime whose dreamed windows are copies beside the batch, each with the full number of dreamed
+    steps: it runs, says so and reports the dreamed windows. The options alone, a depth the window cannot hold and an
+    update with other inputs are refused."""
+    if not cuda_lib.has("vmc_set_uni_inputs"):
+        pytest.skip("libvmcuda.so without vmc_set_uni_inputs")
+    out = str(tmp_path / "run")
+    base = ["model.img=32", "env.size=32", "model.d_model=16", "model.n_head=2", "model.d_ff=32", "model.bins=8",
+            "online.steps=120", "online.log_every=60", "online.save_every=120", "online.stm=64",
+            "online.replay=2000", "online.instinct_m=4"]
+    cmd = [sys.executable, os.path.join(DEV, "lifetime.py"), "--config", os.path.join(DEV, "configs", "U_universal.json"),
+           "--seed", "4", "-o", out] + sum([["--set", s] for s in base], [])
+    sf = ["--set", "online.sf_windows=3", "--set", "online.sf_steps=3"]
+    done = subprocess.run(cmd + sf + ["--set", "online.sf_beside=1", "--set", "online.sf_fixed=1"], check=True, cwd=DEV, capture_output=True, text=True)
+    assert "+ 3 copies with dreamed steps" in done.stdout
+    rows = [json.loads(line) for line in open(os.path.join(out, "metrics.jsonl"))]
+    assert rows[-1]["sf_dreamed"] == 3 * 60 and all(r["uni_ce_patch"] > 0 for r in rows)   # 3 copies at every update of the window
+    ctx = json.load(open(os.path.join(out, "info.json")))["config"]["model"]["ctx"]
+    for extra, word in ((["--set", "online.sf_beside=1"], "need online.sf_windows"), (["--set", "online.sf_fixed=1"], "need online.sf_windows"),
+                        (["--set", "online.sf_windows=3", "--set", "online.sf_steps=%d" % ctx], "online.sf_steps must be")):
+        bad = subprocess.run(cmd + extra, cwd=DEV, capture_output=True, text=True)
+        assert bad.returncode != 0 and word in bad.stderr, (extra, bad.stderr[-300:])
+    # the mix runs with self-forcing (the watching model) and gives the update other inputs: not with the copies
+    mix = [sys.executable, os.path.join(DEV, "lifetime.py"), "--config", os.path.join(DEV, "configs", "W1_discs.json"), "--seed", "4",
+           "-o", str(tmp_path / "mix"), "--set", "online.steps=40", "--set", "online.mix=0.5", "--set", "online.sf_windows=2",
+           "--set", "online.sf_beside=1"]
+    bad = subprocess.run(mix, cwd=DEV, capture_output=True, text=True)
+    assert bad.returncode != 0 and "online.sf_beside needs" in bad.stderr, bad.stderr[-300:]

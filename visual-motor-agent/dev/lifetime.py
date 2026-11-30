@@ -78,7 +78,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 import agent_lib  # noqa: E402
 from evaluate import executed_action  # noqa: E402
-from online import (STAT_KEYS, ClogStream, GapTeacher, GatedMemory, free_dream, token_step, blind_frames, clock_frames, clock_steps, clog_frames, delay_targets, dream_inputs, mix_inputs, noise_frames, fill_rollout, load_config, sample_moves,  # noqa: E402
+from online import (STAT_KEYS, ClogStream, GapTeacher, GatedMemory, free_dream, sf_copies, token_step, blind_frames, clock_frames, clock_steps, clog_frames, delay_targets, dream_inputs, mix_inputs, noise_frames, fill_rollout, load_config, sample_moves,  # noqa: E402
                     DECODE, NEED_FLOOR, UNI_CHUNK, MealMonitor, meal_target, panel_targets, thought_dream, uni_act, uni_frame)
 from output_name import next_output  # noqa: E402
 from train import git_hash  # noqa: E402
@@ -545,6 +545,13 @@ def main():
                          "noise_in, clog, off, env.delays, panels, model.state, fast, a refreshed value or label, self-forcing, "
                          "a lookahead (instinct_h above 1) or env.thought")
     clock_d = clock_steps(args.seed, agent.config["img"], agent.config.get("img_w") or agent.config["img"]) if clock else None
+    if (on["sf_beside"] or on["sf_fixed"]) and not on["sf_windows"]:   # task 00152
+        raise ValueError("online.sf_beside and online.sf_fixed are options of self-forcing: they need online.sf_windows")
+    if on["sf_windows"] and not 1 <= on["sf_steps"] <= agent.config["ctx"] - 1:
+        raise ValueError("online.sf_steps must be 1 .. the window less 1 (model.ctx = %d)" % agent.config["ctx"])
+    if on["sf_beside"] and (S > 1 or blind or q_mix or q_in or clog or q_off or delayed or panels or state or fast or tok or clock):
+        raise ValueError("online.sf_beside needs one transformer and an update with the real frames as inputs: not with blind, the "
+                         "mix, noise_in, clog, off, env.delays, panels, model.state, fast, tok or a clock")
     sched = env_schedule(env, env_cfg, on.get("env_sched"), on["steps"])   # task 00094: {tick: {key: value}}
     off_rng = np.random.default_rng([args.seed, 0x0FF])   # its own: off = 0 draws nothing
     is_off, missed = np.zeros(S, bool), np.zeros(S, int)
@@ -658,7 +665,8 @@ def main():
     if clock:   # task 00140: every pixel's step, as drawn for this life
         np.save(os.path.join(out_dir, "clock.npy"), clock_d.astype(np.uint8))
     print("out: %s\nparams: %d  threads: %d  batch: bodies + %d replayed x %d steps%s  replay: %d  bodies: %d" % (
-        out_dir, agent.num_params, agent_lib.get_threads(), Bm - 1, Lm, " (pairs of windows: task 00104)" if state else "",
+        out_dir, agent.num_params, agent_lib.get_threads(), Bm - 1, Lm, " (pairs of windows: task 00104)" if state else
+        " + %d copies with dreamed steps" % min(on["sf_windows"], Bm - 1) if on["sf_beside"] else "",
         on["replay"], N0), flush=True)
     for k, a in enumerate(agents):
         a.save(os.path.join(out_dir, ckpt_name(0, k, S)), with_optimizer=False)
@@ -1038,6 +1046,11 @@ def main():
                 rows = dict(rows, img=seen_in[0] if on["blind_target"] == "black" else rows["timg"])
             elif clock:   # task 00140: every step of every window is given the clock of its own tick; the targets are the real frames
                 seen_in = (clock_frames(clock_d, rows["tick"]), rows["drv"])
+            sf_idx = None
+            if on["sf_beside"]:   # task 00152: the windows that get dreamed steps are copies; the batch's own keep their real inputs
+                ok = np.flatnonzero(~rows["es"][:, 1:].any(1))
+                ok = ok[ok >= ce_n]
+                rows, sf_idx = sf_copies(rows, rng.choice(ok, min(on["sf_windows"], len(ok)), replace=False))
             if state:   # task 00104: the pairs' first and next windows
                 ro1, ro2 = pair_rollouts(len(rows["img"]))
                 fill_rollout(ro1, {k: v[:, :L] for k, v in rows.items()}, L)
@@ -1113,10 +1126,13 @@ def main():
                     win["t_mix"] += time.time() - t_m
                     t_ += time.time() - t_m   # its time is its own, not the update's
                 if on["sf_windows"]:   # self-forcing (task 00039): replayed windows only, none with an episode start
-                    ok = np.flatnonzero(~rows["es"][:, 1:].any(1))
-                    ok = ok[ok >= ce_n]
-                    idx = rng.choice(ok, min(on["sf_windows"], len(ok)), replace=False)
-                    k = rng.integers(1, on["sf_steps"] + 1, len(idx))
+                    if sf_idx is not None:   # task 00152: the copies made above
+                        idx = sf_idx
+                    else:
+                        ok = np.flatnonzero(~rows["es"][:, 1:].any(1))
+                        ok = ok[ok >= ce_n]
+                        idx = rng.choice(ok, min(on["sf_windows"], len(ok)), replace=False)
+                    k = np.full(len(idx), on["sf_steps"]) if on["sf_fixed"] else rng.integers(1, on["sf_steps"] + 1, len(idx))
                     inputs = dream_inputs(gpu, inputs[0] if q_mix else rows["img"], rows["drv"], rows["act"], rows["es"], idx, k,
                                           on["sf_jacobi"])   # with the mix: the dreamed steps start from the frames as seen
                     win["sf"] += len(idx)
