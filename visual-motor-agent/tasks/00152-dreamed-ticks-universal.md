@@ -1,7 +1,7 @@
 # Task 00152: The Loss on Dreamed Ticks in the Universal Model (experiment vm-00139)
 
 **Date:** 2026-11-29
-**Status:** Complete (2026-11-30), pending tag `exp/vm-00139` (the owner's word of 2026-11-29: "lets do #2 yes - lets for same loos in the universal model")
+**Status:** Complete, tagged `exp/vm-00139` (2026-11-30; the owner's word of 2026-11-29: "lets do #2 yes - lets for same loos in the universal model")
 
 ## Context
 

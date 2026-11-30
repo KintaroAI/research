@@ -2,7 +2,7 @@
 
 **Date:** 2026-11-30
 **Status:** Complete (seeds 1 and 2, one run a life: a look, not a measurement)
-**Source:** `dev/` (pending tag `exp/vm-00139`)
+**Source:** `exp/vm-00139` (code: `visual-motor-agent/dev/`)
 **Outputs:** `~/data/research/visual-motor-agent/exp_00139/`
 **Task plan:** [`../tasks/00152-dreamed-ticks-universal.md`](../tasks/00152-dreamed-ticks-universal.md)
 
