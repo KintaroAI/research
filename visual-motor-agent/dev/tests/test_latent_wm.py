@@ -414,3 +414,25 @@ def test_names_labels_and_the_device(tmp_path, monkeypatch):
     assert seen["labels"] == ["codes"]
     L.strip("/x/QB8_s1@draw", 40, "p.png", beside="/x/OB_s1", beside_step=60000)
     assert seen["labels"] == ["patches", "QB8, draw"] and seen["pieces"][1] == 60000
+
+
+# ---- task 00150 (vm-00137): what the code keeps of a disc's place
+def test_what_the_code_keeps_of_a_place(tmp_path):
+    """`place` reads the real frames and the frames painted back from their codes with the finer reader. The real
+    frames are read almost exactly, and a ruler through two of them stays on a disc that flies straight; an untrained
+    hand paints no disc, and that must read as nothing found, not as a place."""
+    out = str(tmp_path / "AD16_s1")
+    cfg = json.load(open(os.path.join(DEV, "configs", "W1_discs.json")))
+    L.life(cfg, 1, out, steps=12, device="cpu", log_every=6, save_every=12, tokens=16, **SMALL)
+    exam = W.Exam(cfg["env"], seed=5, copies=2, ticks=260, starts=(80, 160))
+    r = L.place(out, 12, "cpu", exam=exam)
+    assert os.path.exists(os.path.join(out, "wm", "step_00000012_place_work.json")) and r["starts"] == 4 and r["back"] == 4
+    assert set(r["place"]) == {"food", "poison"} and set(r["rulers"]) == {"2", "4"}
+    for k, lim in (("food", 0.08), ("poison", 0.2)):
+        assert r["own"][k]["found"] == 1.0 and r["own"][k]["rms"] < lim
+        st = r["own_rulers"]["2"]["things"][k]["steady"]
+        assert abs(st["along"]) < 0.1 and st["across"] < 0.2 and r["own_rulers"]["2"]["things"][k]["held"][3] == 1.0
+        assert 0.0 <= r["place"][k]["found"] <= 1.0
+    with pytest.raises(ValueError, match="disc world"):
+        court = json.load(open(os.path.join(DEV, "configs", "W1_breakout.json")))
+        L.place(out, 12, "cpu", exam=W.Exam(court["env"], seed=5, copies=2, ticks=260, starts=(80, 160)))

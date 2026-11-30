@@ -34,6 +34,9 @@ the summed squared error a frame in grey levels, as the other lives').
          their dreams by dreamed tick: skill against copy, each kind of thing held.
   strip  RUN -o PNG [--beside RUN_OF_THE_TOKEN_MODEL]
          two stretches of the working set: the world, and under it the dreams.
+  place  RUN [--step N] [--out DIR]
+         task 00150, the disc world: what the code keeps of a disc's place and speed (real frames through the eye
+         and back through the hand, read by wm_measures' finer reader; a ruler through two repainted frames).
 Run with a CUDA PyTorch (~/venvs/vm-gpu/bin/python); the tests run it small on the CPU.
 
 Task 00148 (vm-00135; the owner, 2026-11-29: "lets do descreete codes then"): `--levels L` (0: the code as above). Every
@@ -429,6 +432,62 @@ def score(run, step, sets=("work",), parts=("regular", "course"), home_starts=No
     return out
 
 
+def place(run, step=60000, device=None, out_dir=None, back=4, exam=None):
+    """Task 00150 (the disc world): what the code keeps of a disc's place and of its speed, as far as the hand shows
+    it. The real frames of the last `back` ticks of every regular start of the exam's working set go through the eye
+    and are painted back by the hand; wm_measures' finer reader places every disc in the repainted frames.
+    place: the repainted disc's distance from the true one (found, the median, the root mean square; px), and `own`,
+    the same reading of the real frames themselves (the reader's own error).
+    rulers: the straight line through a disc's places as repainted in the last 2 and in the last `back` frames, in the
+    drift part's numbers (wm_measures.drift_stats: its steady error in px a tick is the ruler's error of speed and
+    heading) over the things on course and over those with a straight past, and how long it holds every disc (hold);
+    own_rulers: the same lines through the real frames as the finer reader places them.
+    Writes <out_dir or RUN/wm>/step_<step>_place_work.json; returns the summary. exam: a ready one (a test's small one)."""
+    import wm_measures as W
+    info = json.load(open(os.path.join(run, "info.json")))
+    exam = exam if exam is not None else W.Exam(info["config"]["env"], seed=W.WORK_SEED)
+    if exam.kind != "watch":
+        raise ValueError("the finer reader knows the disc world only")
+    device = device or ("cuda" if torch.cuda.is_available() else "cpu")
+    model = load(os.path.join(run, "ckpt_%08d.pt" % step), device)
+    e, s = exam.regular()
+    H, S = W.DRIFT_TICKS, float(exam.S)
+    fr = exam.frames[e[:, None], s[:, None] - np.arange(back - 1, -1, -1)]              # [M, back, S, S]: ticks s - back + 1 .. s
+    with torch.no_grad():
+        rp = torch.cat([(model.paint(model.codes(torch.from_numpy(fr[i:i + 64]).to(device))) * 255.0).round().clamp(0, 255).to(torch.uint8).cpu()
+                        for i in range(0, len(e), 64)]).numpy()
+    first, course, straight, kinds = W.on_course(exam, e, s, H)
+    past = course & straight[..., None]
+    true = np.stack([exam.positions(e, s + h)[0] for h in range(-back + 1, H + 1)], -2)   # [n, M, back + H, 2]
+    res = dict(run=os.path.basename(run.rstrip("/")), seed=info["seed"], step=step, set="work", device=str(device), back=back,
+               levels=model.cfg["levels"], starts=len(e))
+    for name, frames in (("", rp), ("own", fr)):
+        shift, _ = W.read_fine(exam, e, s - back, frames)                               # [n, M, back, 2]: as read less the true place
+        pl = {}
+        for k in dict.fromkeys(kinds):
+            d = shift[[i for i, x in enumerate(kinds) if x == k]].reshape(-1, 2)
+            got = ~np.isnan(d[:, 0])
+            r = np.hypot(d[got, 0], d[got, 1])
+            pl[k] = dict(n=int(len(d)), found=float(got.mean()), med=float(np.median(r)) if len(r) else float("nan"),
+                         rms=float(np.sqrt((r ** 2).mean())) if len(r) else float("nan"))
+        rulers = {}
+        for k in sorted({2, back}):
+            step_ = (shift[:, :, -1] - shift[:, :, -k] + W.wrap_delta(true[:, :, back - 1], true[:, :, back - k], S)) / (k - 1)
+            rs = np.stack([shift[:, :, -1] + h * step_ + W.wrap_delta(true[:, :, back - 1], true[:, :, back - 1 + h], S)
+                           for h in range(1, H + 1)], -2)                                 # the ruler's place less the true one
+            rulers[str(k)] = dict(things=W.drift_stats(rs, course, first, kinds), straight=W.drift_stats(rs, past, first, kinds),
+                                  hold=W.hold_summary(np.hypot(rs[..., 0], rs[..., 1]), ~np.isnan(rs[..., 0]), kinds))
+        res["place" if not name else "own"] = pl
+        res["rulers" if not name else "own_rulers"] = rulers
+    out_dir = out_dir or os.path.join(run, "wm")
+    os.makedirs(out_dir, exist_ok=True)
+    path = os.path.join(out_dir, "step_%08d_place_work.json" % step)
+    with open(path + ".tmp", "w") as f:
+        json.dump(res, f)
+    os.replace(path + ".tmp", path)
+    return res
+
+
 def summary(run, step=60000, which="work"):
     """A scored summary. RUN@draw0.7: that run's dream with dice; RUN@draw0.7=FOLDER or RUN=FOLDER: the summary kept in
     FOLDER (score's out_dir)."""
@@ -596,6 +655,11 @@ def main():
     a.add_argument("--labels", nargs="+", default=None)
     a.add_argument("--step", type=int, default=60000)
     a.add_argument("--set", dest="which", default="work")
+    a = sub.add_parser("place", help="task 00150: what the code keeps of a disc's place and speed (the repainted frames, read finely)")
+    a.add_argument("run")
+    a.add_argument("--step", type=int, default=60000)
+    a.add_argument("--out", default=None, help="the summary's folder, if not RUN/wm")
+    a.add_argument("--device", default=None)
     a = sub.add_parser("strip")
     a.add_argument("run", nargs="+", help="RUN, RUN:LABEL or RUN@draw0.7:LABEL; a row each")
     a.add_argument("-o", "--path", required=True)
@@ -608,6 +672,12 @@ def main():
     args = ap.parse_args()
     if args.cmd == "life":
         life(args.config, args.seed, args.out, args.steps, **{k: getattr(args, k) for k in DEFAULT if k != "size"})
+    elif args.cmd == "place":
+        r = place(args.run, args.step, args.device, args.out)
+        for k, v in r["place"].items():
+            st = r["rulers"]["2"]["things"][k]["steady"]
+            print("%s, %s: the repainted disc %.3f px from the true one (median; rms %.3f, found %.3f); the ruler through two repaints: %+.3f px a tick along, %.3f across" % (
+                r["run"], k, v["med"], v["rms"], v["found"], st["along"], st["across"]))
     elif args.cmd == "figure":
         print("wrote", figure(args.runs, args.path, args.labels, args.step, args.which))
     elif args.cmd == "beside":

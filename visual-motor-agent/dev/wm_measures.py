@@ -84,6 +84,11 @@ SEAM, SEAM_TICKS = 4, 8                 # the seam part: px on each side of a qu
 COURSE_TICKS, COURSE_SPEED, COURSE_EPS = 16, 0.1, 1e-3   # the course part: dreamed ticks; a thing slower than this (px a
 #                                         tick) has no course; two true steps this near (px) are the same step
 COURSE_KEYS = ("n", "found", "held", "along", "behind", "ahead", "aside", "travel")
+FINE = ((1.0, 0.25), (0.25, 0.05), (0.05, 0.01))   # the finer reader (task 00150): each pass looks this far (px) around the
+#                                         place so far, in these steps
+DRIFT_TICKS, DRIFT_FIT, DRIFT_PAST = 16, 8, 8   # the drift part: dreamed ticks read; the ticks the steady error is the
+#                                         straight line through; the real ticks a thing "with a straight past" kept its course
+DRIFT_WARM = (2, 3, 4, 8, 32)           # the part driftwarm: the real ticks shown before the dream
 CHUNK = 256                             # windows per forward pass
 
 
@@ -160,7 +165,8 @@ class Exam:
         """The things at ticks (e [M], t [M]), each a dict: kind; shape [M, S, S] (the pixels it covers); paintable
         ([S, S]: where it paints when it covers a pixel; a checker disc shows the view's checker); paint (its grey
         level); B [M, S, S] (the real frame without it, the other things in their places); ok [M] (it is there, whole);
-        wrap (a torus); axis ("xy", or "x": it moves along its row only); pos [M, 2] (px; for the floors)."""
+        wrap (a torus); axis ("xy", or "x": it moves along its row only); pos [M, 2] (px; for the floors); a disc
+        also rad [M] (px; for the finer reader, task 00150)."""
         e, t = np.asarray(e), np.asarray(t)
         c, S, M = self.cfg, self.S, len(e)
         F = self.frames[e, t]
@@ -176,7 +182,7 @@ class Exam:
                 paintable = self.chk if k == 1 else np.ones((S, S), bool)
                 out.append(dict(kind=self.thing_kinds[int(k)], shape=inside[:, j], paintable=paintable, paint=float(c.grey),
                                 B=np.where(inside[:, j] & paintable, dots, F), ok=np.ones(M, bool), wrap=True, axis="xy",
-                                pos=pos[:, j]))
+                                pos=pos[:, j], rad=rad[:, j]))
             return out
         st = self.state
         court = self._court()
@@ -345,6 +351,69 @@ def read_things(exam, e, s, fd, chunk=1024):
     return dist.reshape(-1, M, H), found.reshape(-1, M, H), kinds
 
 
+def locate_fine(F, th, sh, chunk=64):
+    """The disc world's reader made finer (task 00150): `locate` places a thing to the whole pixel, this one to a
+    fraction. F [M, S, S]; th a disc of Exam.things at the frames' ticks; sh [M, 2] the whole-pixel shift locate
+    found. The disc is drawn as the world draws it (a pixel is the disc's if its centre lies within the radius of the
+    disc's centre) at centres a fraction of a pixel from the place found so far, FINE's passes one after the other:
+    within 1 px in steps of .25, then within .25 px of the best in steps of .05, then within .05 in steps of .01. The
+    place of a pass is where locate's gain is largest, the middle of those places if several are equal (a disc with
+    hard edges covers the same pixels from a small patch of centres). Returns the shift [M, 2] of the disc from its
+    true place (px) and the gain there [M]. Nothing of a model is used: the frames, the disc's radius and its paint."""
+    F, B = np.asarray(F, np.float64), th["B"].astype(np.float64)
+    M, S = F.shape[0], F.shape[-1]
+    out, best = np.zeros((M, 2)), np.zeros(M)
+    if not M:
+        return out, best
+    G = (np.abs(F - B) - np.abs(F - th["paint"])) * th["paintable"]
+    c0 = th["pos"] + np.asarray(sh, np.float64)                                   # the centre found so far [M, 2] (x, y)
+    R = int(np.ceil(th["rad"].max() + sum(p[0] for p in FINE))) + 1
+    o = np.arange(-R, R + 1)
+    for i in range(0, M, chunk):
+        j = slice(i, i + chunk)
+        m = len(c0[j])
+        bx, by = np.floor(c0[j, 0]).astype(int), np.floor(c0[j, 1]).astype(int)
+        rx, ry = bx[:, None] + o + 0.5 - c0[j, 0, None], by[:, None] + o + 0.5 - c0[j, 1, None]   # pixel centres about c0
+        Gp = G[j][np.arange(m)[:, None, None], ((by[:, None] + o) % S)[:, :, None], ((bx[:, None] + o) % S)[:, None, :]]
+        r2 = (th["rad"][j] ** 2)[:, None, None, None, None]
+        cur, top = np.zeros((m, 2)), np.zeros(m)
+        for span, step in FINE:
+            d = np.arange(-int(round(span / step)), int(round(span / step)) + 1) * step
+            ax = (rx[:, None, :] - (cur[:, 0, None] + d)[:, :, None]) ** 2            # [m, K, P]
+            ay = (ry[:, None, :] - (cur[:, 1, None] + d)[:, :, None]) ** 2
+            inside = ay[:, :, None, :, None] + ax[:, None, :, None, :] <= r2          # [m, Ky, Kx, P, P]
+            g = (inside * Gp[:, None, None]).sum((-2, -1))                            # [m, Ky, Kx]
+            top = g.reshape(m, -1).max(1)
+            tie = g >= (top - 1e-6 * (1.0 + np.abs(top)))[:, None, None]
+            n = tie.sum((1, 2))
+            cur = cur + np.stack([(tie * d[None, None, :]).sum((1, 2)) / n, (tie * d[None, :, None]).sum((1, 2)) / n], 1)
+        out[j], best[j] = np.asarray(sh, np.float64)[j] + cur, top
+    return out, best
+
+
+def read_fine(exam, e, s, fd, chunk=256):
+    """The finer reader on dreamed frames fd [M, H, S, S] of stretches (e, s) of the disc world: the shift [n things,
+    M, H, 2] of every thing from its true place at that tick (px; nan: not found); kinds [n]."""
+    if exam.kind != "watch":
+        raise ValueError("the finer reader knows the disc world only (the court draws at whole pixels)")
+    M, H = fd.shape[:2]
+    ee, tt = np.repeat(e, H), (np.asarray(s)[:, None] + 1 + np.arange(H)).ravel()
+    F = fd.reshape(M * H, *fd.shape[2:])
+    shift = kinds = None
+    for i in range(0, M * H, chunk):
+        ths = exam.things(ee[i:i + chunk], tt[i:i + chunk])
+        if shift is None:
+            kinds = [th["kind"] for th in ths]
+            shift = np.full((len(ths), M * H, 2), np.nan)
+        for j, th in enumerate(ths):
+            sh, gain = locate(F[i:i + chunk], th)
+            ok = np.flatnonzero(th["ok"] & (gain > 0))
+            if len(ok):
+                part = dict(th, B=th["B"][ok], pos=th["pos"][ok], rad=th["rad"][ok])
+                shift[j, i + ok] = locate_fine(F[i:i + chunk][ok], part, sh[ok])[0]
+    return shift.reshape(-1, M, H, 2), kinds
+
+
 def floor_things(exam, e, s, H):
     """The floors' distances to the truth [n things, M, H] (nan: not there): linear (each thing kept moving as it moved
     from tick s - 1 to s) and copy (it stays where it was at s); kinds [n]."""
@@ -367,27 +436,30 @@ def seen_things(exam, e, s, H, k):
     so two frames give its speed to the pixel only; in the disc world a disc's place is read as the centroid of the
     pixels it covers. Returns the distances [n things, M, H] to the true places (nan: not there) and kinds [n]."""
     e, s = np.asarray(e), np.asarray(s)
-
-    def seen(t):
-        p, ok, kinds = exam.positions(e, t)
-        if exam.kind == "breakout":
-            return np.rint(p), ok, kinds
-        S, out = exam.S, []
-        ang = 2.0 * np.pi * (np.arange(S) + 0.5) / S
-        for th in exam.things(e, t):                                              # the centroid on the torus
-            m = th["shape"]
-            x = np.angle((m.sum(1) * np.exp(1j * ang)).sum(1)) / (2.0 * np.pi) * S
-            y = np.angle((m.sum(2) * np.exp(1j * ang)).sum(1)) / (2.0 * np.pi) * S
-            out.append(np.stack([np.mod(x, S), np.mod(y, S)], 1))
-        return np.stack(out), ok, kinds
-    p0, ok0, kinds = seen(s - k + 1)
-    p1, ok1, _ = seen(s)
+    p0, ok0, kinds = seen_places(exam, e, s - k + 1)
+    p1, ok1, _ = seen_places(exam, e, s)
     step = (wrap_delta(p1, p0, float(exam.S)) if exam.kind == "watch" else p1 - p0) / (k - 1)
     out = []
     for h in range(1, H + 1):
         p, ok, _ = exam.positions(e, s + h)
         out.append(np.where(ok & ok0 & ok1, exam.apart(p1 + h * step, p), np.nan))
     return np.stack(out, -1), kinds
+
+
+def seen_places(exam, e, t):
+    """The things' places as the frames of ticks (e, t) show them [n things, M, 2], ok [n, M] and kinds [n]: the court's
+    at whole pixels; a disc's as the centroid of the pixels it covers (on the torus)."""
+    p, ok, kinds = exam.positions(e, t)
+    if exam.kind == "breakout":
+        return np.rint(p), ok, kinds
+    S, out = exam.S, []
+    ang = 2.0 * np.pi * (np.arange(S) + 0.5) / S
+    for th in exam.things(e, t):                                                  # the centroid on the torus
+        m = th["shape"]
+        x = np.angle((m.sum(1) * np.exp(1j * ang)).sum(1)) / (2.0 * np.pi) * S
+        y = np.angle((m.sum(2) * np.exp(1j * ang)).sum(1)) / (2.0 * np.pi) * S
+        out.append(np.stack([np.mod(x, S), np.mod(y, S)], 1))
+    return np.stack(out), ok, kinds
 
 
 SEEN = (2, 4, 8)   # the frames a seen straight line is drawn through
@@ -1096,6 +1168,368 @@ def course_part(model, exam, H=COURSE_TICKS, fd=None, starts=None):
     return out
 
 
+# ------------------------------------------------------------------------------------------------- the drift (task 00150)
+def on_course(exam, e, s, H, past=DRIFT_PAST):
+    """The things that keep the course of the last two real frames, as the course part takes them. Returns first
+    [n things, M, 2] (the true step into the last real frame, px), course [n, M, H] (the thing is there and its true
+    steps into ticks s + 1 .. s + h are all that step, at least COURSE_SPEED px long: no turn, no push, not standing),
+    straight [n, M] (its steps into the last `past` real frames were that step too: a straight past) and kinds [n]."""
+    e, s = np.asarray(e), np.asarray(s)
+    S, torus = float(exam.S), exam.kind == "watch"
+    delta = (lambda a, b: wrap_delta(a, b, S)) if torus else (lambda a, b: a - b)
+    before, ok0, kinds = exam.positions(e, s - 1)
+    prev, ok1, _ = exam.positions(e, s)
+    first = delta(prev, before)
+    on = ok0 & ok1 & (np.hypot(first[..., 0], first[..., 1]) >= COURSE_SPEED)
+    course = np.zeros(on.shape + (H,), bool)
+    for h in range(1, H + 1):
+        pos, ok, _ = exam.positions(e, s + h)
+        on = on & ok & (np.abs(delta(pos, prev) - first).max(-1) < COURSE_EPS)
+        prev, course[..., h - 1] = pos, on
+    straight, later = course[..., 0].copy(), before
+    for b in range(2, past):                                                      # the steps into ticks s - 1, s - 2, ...
+        earlier, ok, _ = exam.positions(e, s - b)
+        straight &= ok & (np.abs(delta(later, earlier) - first).max(-1) < COURSE_EPS)
+        later = earlier
+    return first, course, straight, kinds
+
+
+def ruler_shift(exam, e, s, H, k):
+    """A floor in the drift part's form: the shift [n things, M, H, 2] from the true place of each thing kept moving
+    along the straight line through its places as the frames of ticks s - k + 1 and s show them (seen_places; k = 1:
+    the last real frame held still)."""
+    e, s = np.asarray(e), np.asarray(s)
+    S, torus = float(exam.S), exam.kind == "watch"
+    delta = (lambda a, b: wrap_delta(a, b, S)) if torus else (lambda a, b: a - b)
+    p1 = seen_places(exam, e, s)[0]
+    step = delta(p1, seen_places(exam, e, s - k + 1)[0]) / (k - 1) if k > 1 else np.zeros_like(p1)
+    return np.stack([delta(p1 + h * step, exam.positions(e, s + h)[0]) for h in range(1, H + 1)], -2)
+
+
+def drift_stats(shift, course, first, kinds, fit=DRIFT_FIT):
+    """The drift of dreamed things from their true course, per kind. shift [n things, M, H, 2]: the dreamed place less
+    the true one (px; nan: not found); course [n, M, H] and first [n, M, 2] as on_course gives them.
+    By dreamed tick (lists of H), over the things on course through that tick: n; found; held (the share within HOLD
+    px); off (the median distance of the found, px); along (the mean px along the course; below 0: behind); aside
+    (the mean px to either side); step_along and step_aside (what that one tick added: the mean along and the root
+    mean square across, over the things found at this tick and the one before).
+    steady: over the things on course through tick `fit` and found at every tick up to it, the straight line through a
+    thing's shifts from no shift at the last real frame (least squares), a velocity error in px a tick: n; speed (the
+    true speed); along (its mean along the course; below 0: too slow) and along_sd; pace (1 + along / speed: the share
+    of the true way gone); across (the root mean square across the course) and across_med (the median size); angle
+    (the root mean square of the heading's error, degrees); jitter (what is left around the line, the root mean square
+    distance, px); kept_across and kept_along (the correlation over the things between the error made in the first
+    half of the ticks and in the second: 1 one wrong course kept, 0 a new error each tick).
+    first: the first dreamed tick alone (the dream of one tick from a real history): n, along, along_sd, across (rms)."""
+    out = {}
+    H = shift.shape[2]
+    ticks = np.arange(1, H + 1)
+    rms = lambda x: float(np.sqrt(np.mean(np.square(x)))) if len(x) else float("nan")   # noqa: E731
+    mean = lambda x: float(np.mean(x)) if len(x) else float("nan")                       # noqa: E731
+
+    def corr(a, b):
+        return float(np.corrcoef(a, b)[0, 1]) if len(a) > 2 and np.std(a) > 0 and np.std(b) > 0 else float("nan")
+    for k in dict.fromkeys(kinds):
+        sel = [i for i, x in enumerate(kinds) if x == k]
+        d, c = shift[sel].reshape(-1, H, 2), course[sel].reshape(-1, H)
+        f = first[sel].reshape(-1, 2)
+        sp = np.maximum(np.hypot(f[:, 0], f[:, 1]), 1e-9)
+        u = f / sp[:, None]
+        got = ~np.isnan(d[..., 0])
+        dz = np.nan_to_num(d)
+        along = dz[..., 0] * u[:, None, 0] + dz[..., 1] * u[:, None, 1]                  # [N, H]
+        across = dz[..., 1] * u[:, None, 0] - dz[..., 0] * u[:, None, 1]
+        dist = np.hypot(dz[..., 0], dz[..., 1])
+        o = dict(n=[], found=[], held=[], off=[], along=[], aside=[], step_along=[], step_aside=[])
+        for h in range(H):
+            on = c[:, h]
+            g = on & got[:, h]
+            n = int(on.sum())
+            o["n"].append(n), o["found"].append(int(g.sum()))
+            o["held"].append(float((g & (dist[:, h] <= HOLD)).sum() / n) if n else float("nan"))
+            o["off"].append(float(np.median(dist[g, h])) if g.any() else float("nan"))
+            o["along"].append(mean(along[g, h])), o["aside"].append(mean(np.abs(across[g, h])))
+            g2 = g & (got[:, h - 1] if h else True)
+            o["step_along"].append(mean(along[g2, h] - (along[g2, h - 1] if h else 0.0)))
+            o["step_aside"].append(rms(across[g2, h] - (across[g2, h - 1] if h else 0.0)))
+        fit_ = min(fit, H)
+        g = c[:, fit_ - 1] & got[:, :fit_].all(1)
+        t = ticks[:fit_].astype(np.float64)
+        wa, wc = (along[g, :fit_] * t).sum(1) / (t * t).sum(), (across[g, :fit_] * t).sum(1) / (t * t).sum()
+        left = np.hypot(along[g, :fit_] - wa[:, None] * t, across[g, :fit_] - wc[:, None] * t)
+        half = fit_ // 2
+        o["steady"] = dict(
+            n=int(g.sum()), ticks=fit_, speed=mean(sp[g]), along=mean(wa), along_sd=float(np.std(wa)) if g.any() else float("nan"),
+            pace=mean(1.0 + wa / sp[g]), across=rms(wc), across_med=float(np.median(np.abs(wc))) if g.any() else float("nan"),
+            angle=rms(np.degrees(np.arctan2(wc, sp[g] + wa))), jitter=rms(left),
+            kept_across=corr(across[g, half - 1] / half, (across[g, fit_ - 1] - across[g, half - 1]) / (fit_ - half)) if half else float("nan"),
+            kept_along=corr(along[g, half - 1] / half, (along[g, fit_ - 1] - along[g, half - 1]) / (fit_ - half)) if half else float("nan"))
+        g = c[:, 0] & got[:, 0]
+        o["first"] = dict(n=int(g.sum()), along=mean(along[g, 0]), along_sd=float(np.std(along[g, 0])) if g.any() else float("nan"),
+                          across=rms(across[g, 0]))
+        out[k] = o
+    return out
+
+
+def drift_part(model, exam, H=DRIFT_TICKS, fd=None):
+    """Task 00150 (the disc world): how far a dreamed thing drifts from its true course, read to a fraction of a pixel
+    (read_fine). The regular starts; the things that keep the course of the last two real frames (on_course). Returns
+    the summary (things: drift_stats of the dream; floors: the same numbers for the rulers through the last 2 and 4
+    frames as seen and for the last real frame held still; straight: the dream's and the rulers' numbers over the
+    things with a straight past only) and the arrays by stretch (shift, course, straight, first, kinds). fd: the
+    regular part's dreams, if they are at hand."""
+    e, s = exam.regular()
+    if fd is None:
+        fd, _ = dreams(model, exam, e, s, H)
+    H = min(H, fd.shape[1])
+    shift, kinds = read_fine(exam, e, s, fd[:, :H])
+    first, course, straight, _ = on_course(exam, e, s, H)
+    rulers = {"seen2": ruler_shift(exam, e, s, H, 2), "seen4": ruler_shift(exam, e, s, H, 4), "copy": ruler_shift(exam, e, s, H, 1)}
+    past = course & straight[..., None]
+    out = dict(ticks=H, fit=min(DRIFT_FIT, H), past=DRIFT_PAST, things=drift_stats(shift, course, first, kinds),
+               floors={n: drift_stats(r, course, first, kinds) for n, r in rulers.items()},
+               straight=dict(things=drift_stats(shift, past, first, kinds),
+                             floors={n: drift_stats(r, past, first, kinds) for n, r in rulers.items()}))
+    arrays = dict(shift=shift.astype(np.float32), course=course, straight=straight, first=first.astype(np.float32),
+                  kinds=np.array(kinds))
+    return out, arrays
+
+
+def drift_warm_part(model, exam, ks=DRIFT_WARM, H=DRIFT_FIT):
+    """Task 00150: does a longer history make the dreamed course finer? From a reset, shown the last k real ticks, the
+    regular starts are dreamed for H ticks; drift_stats over the things with a straight past (their course kept through
+    the last DRIFT_PAST real ticks, so that every k shows the same straight flight). Beside each, where k frames can be
+    had, the ruler through the first and the last of those k frames as seen."""
+    e, s = exam.regular()
+    first, course, straight, kinds = on_course(exam, e, s, H)
+    past = course & straight[..., None]
+    out = dict(ticks=H, past=DRIFT_PAST, things={}, floors={})
+    for k in ks:
+        fd, _ = dreams(model, exam, e, s, H, warm=k)
+        out["things"][str(k)] = drift_stats(read_fine(exam, e, s, fd)[0], past, first, kinds, fit=H)
+        if k <= DRIFT_PAST:
+            out["floors"][str(k)] = drift_stats(ruler_shift(exam, e, s, H, k), past, first, kinds, fit=H)
+    return out
+
+
+def drift_open(spec, step=60000, which="work"):
+    """A scored drift: FOLDER[@STEP][:LABEL], the folder that holds step_<STEP>_pair_<set>.json (a run's wm folder, or
+    score's --out). Returns (the summary, the code model's place summary beside it or None, the label)."""
+    path, _, label = spec.partition(":")
+    path, _, st = path.partition("@")
+    st = int(st or step)
+    r = json.load(open(os.path.join(path, "step_%08d_pair_%s.json" % (st, which))))
+    if "drift" not in r:
+        raise ValueError("%s has no drift part: score --parts drift" % path)
+    pl = os.path.join(path, "step_%08d_place_work.json" % st)
+    return r, (json.load(open(pl)) if os.path.exists(pl) else None), label or os.path.basename(path.rstrip("/"))
+
+
+DRIFT_ROWS = (   # (the row's name with %s the kind of thing, the path in a kind's stats, the sign shown, decimals)
+    ("held", "The %s held within 2 px at dreamed tick 8", ("held", 7), 1, 3),
+    ("off", "The %s: median distance at tick 8, px", ("off", 7), 1, 2),
+    ("behind", "The %s: px behind at tick 8", ("along", 7), -1, 2),
+    ("aside", "The %s: px to the side at tick 8", ("aside", 7), 1, 2),
+    ("slow", "The %s: too slow by, px a tick", ("steady", "along"), -1, 3),
+    ("pace", "The %s: share of the true way gone", ("steady", "pace"), 1, 3),
+    ("across", "The %s: off its heading by, px a tick (rms)", ("steady", "across"), 1, 3),
+    ("angle", "The %s: off its heading by, degrees (rms)", ("steady", "angle"), 1, 1),
+    ("first", "The %s: to the side at the first dreamed tick, px (rms)", ("first", "across"), 1, 3))
+
+
+def _at(o, path):
+    for k in path:
+        o = o[k]
+    return o
+
+
+def _num(v, dec):
+    if v is None or v != v:
+        return ""
+    t = "%.*f" % (dec, abs(v))
+    t = t[1:] if t.startswith("0.") and dec >= 3 else t
+    return ("−" if v < 0 and float(t if not t.startswith(".") else "0" + t) != 0 else "") + t
+
+
+def drift_tables(specs, step=60000, which="work", pairs=(), out=print):
+    """Markdown (task 00150): the drift part of lives of the disc world scored on one set, a column a life, the rulers
+    (which need no model) in the last columns; with the code model's place summaries, what the code keeps; with the
+    part driftwarm, the steady error by the real ticks shown. pairs: labels two by two, runs of one life: for every
+    number how far the two runs differ, beside how far the lives differ and where the ruler is."""
+    rs = [drift_open(sp, step, which) for sp in specs]
+    labels = [l for _, _, l in rs]
+    D = [r["drift"] for r, _, _ in rs]
+    kinds = list(D[0]["things"])
+    fl = D[0]["floors"]
+    head = lambda title, cols: out("| %s | %s |\n|---|%s" % (title, " | ".join(cols), "---|" * len(cols)))   # noqa: E731
+    row = lambda name, cells: out("| %s | %s |" % (name, " | ".join(cells)))                                      # noqa: E731
+
+    def block(title, rows, src="things", floors=("seen2",), stats=None):   # (a ruler through 4 frames: only where the past is straight)
+        stats = stats or (lambda d: d)
+        head(title, labels + ["a ruler through 2 frames", "a ruler through 4 frames"][:len(floors)])
+        for k in kinds:
+            for name, path, sign, dec in rows:
+                row(name % k, [_num(sign * _at(stats(d)[src][k], path), dec) for d in D]
+                    + [_num(sign * _at(stats(D[0])["floors"][f][k], path), dec) for f in floors])
+        out("")
+    n8 = ", ".join("%s %d" % (k, D[0]["things"][k]["n"][7]) for k in kinds)
+    block("A disc on its course at dreamed tick 8 (%s; on course: %s)" % (dict(work="the exam").get(which, which), n8),
+          [("The %s still in the dream", None, 1, 3)][:0] + [(n, p, sg, dc) for _, n, p, sg, dc in DRIFT_ROWS[:4]])
+    head("Still in the dream at tick 8 (found)", labels)
+    for k in kinds:
+        row("The %s" % k, [_num(d["things"][k]["found"][7] / max(1, d["things"][k]["n"][7]), 3) for d in D])
+    out("")
+    block("The steady error of the first %d dreamed ticks" % D[0]["fit"],
+          [(n, p, sg, dc) for _, n, p, sg, dc in DRIFT_ROWS[4:8]] + [
+              ("The %s: spread of the speed's error, px a tick (sd)", ("steady", "along_sd"), 1, 3),
+              ("The %s: what is left around the straight line, px (rms)", ("steady", "jitter"), 1, 2),
+              ("The %s: the sideways error kept from ticks 1 to 4 to ticks 5 to 8 (correlation)", ("steady", "kept_across"), 1, 2),
+              ("The %s: the speed's error kept (correlation)", ("steady", "kept_along"), 1, 2)])
+    block("The same, the things with a straight past only (their course kept through the last %d real ticks)" % D[0]["past"],
+          [(n, p, sg, dc) for _, n, p, sg, dc in DRIFT_ROWS[4:8]], floors=("seen2", "seen4"), stats=lambda d: d["straight"])
+    block("The first dreamed tick (everything the model was given is real)",
+          [("The %s: behind, px", ("first", "along"), -1, 3), ("The %s: spread of that, px (sd)", ("first", "along_sd"), 1, 3),
+           ("The %s: to the side, px (rms)", ("first", "across"), 1, 3)])
+    ticks = [t for t in (1, 2, 4, 8, 12, 16) if t <= D[0]["ticks"]]
+    block("What one dreamed tick adds",
+          [("The %%s: to the side at tick %d, px (rms)" % t, ("step_aside", t - 1), 1, 3) for t in ticks]
+          + [("The %%s: behind at tick %d, px" % t, ("step_along", t - 1), -1, 3) for t in ticks])
+    if any(p for _, p, _ in rs):
+        head("What the code keeps (the real frames painted back by the hand, read finely)", labels + ["the real frames themselves"])
+        own = next(p for _, p, _ in rs if p)
+        for k in kinds:
+            for name, get in (("The %s as repainted: from its true place, px (median)", lambda q, o: q[o and "own" or "place"][k]["med"]),
+                              ("The %s as repainted: from its true place, px (rms)", lambda q, o: q[o and "own" or "place"][k]["rms"]),
+                              ("The %s: a ruler through 2 repainted frames is off its heading by, px a tick (rms)",
+                               lambda q, o: q[o and "own_rulers" or "rulers"]["2"]["things"][k]["steady"]["across"]),
+                              ("The %s: that ruler is too slow by, px a tick", lambda q, o: -q[o and "own_rulers" or "rulers"]["2"]["things"][k]["steady"]["along"]),
+                              ("The %s: that ruler holds it within 2 px at tick 8 (on course)", lambda q, o: q[o and "own_rulers" or "rulers"]["2"]["things"][k]["held"][7]),
+                              ("The %s: a ruler through 4 repainted frames, off its heading by, px a tick (rms; a straight past)",
+                               lambda q, o: q[o and "own_rulers" or "rulers"]["4"]["straight"][k]["steady"]["across"])):
+                row(name % k, [_num(get(p, False), 3) if p else "" for _, p, _ in rs] + [_num(get(own, True), 3)])
+        out("")
+    W_ = [r.get("drift_warm") for r, _, _ in rs]
+    if any(W_):
+        ks = list(next(w for w in W_ if w)["things"])
+        fw = next(w for w in W_ if w)["floors"]
+        for what, path, sign, dec in (("off its heading by, px a tick (rms)", ("steady", "across"), 1, 3),
+                                      ("too slow by, px a tick", ("steady", "along"), -1, 3)):
+            head("Shown only the last k real ticks: %s (8 dreamed ticks; a straight past)" % what, labels + ["a ruler through those frames"])
+            for k in kinds:
+                for kk in ks:
+                    row("The %s, k = %s" % (k, kk), [_num(sign * _at(w["things"][kk][k], path), dec) if w else "" for w in W_]
+                        + [_num(sign * _at(fw[kk][k], path), dec) if kk in fw else ""])
+            out("")
+    if pairs:
+        names = [(a, b) for a, b in zip(pairs[::2], pairs[1::2])]
+        ix = {l: i for i, l in enumerate(labels)}
+        head("How far two runs of one life differ (%s)" % "; ".join("%s and %s" % ab for ab in names),
+             ["two runs differ by, at most", "on average", "the lives lie between", "the ruler through 2 frames", "the lives' range over the largest difference"])
+        for k in kinds:
+            for _, name, path, sign, dec in DRIFT_ROWS:
+                v = [sign * _at(d["things"][k], path) for d in D]
+                df = [abs(v[ix[a]] - v[ix[b]]) for a, b in names]
+                ratio = (max(v) - min(v)) / max(df) if max(df) > 0 else float("inf")
+                row(name % k, [_num(max(df), dec), _num(sum(df) / len(df), dec), "%s to %s" % (_num(min(v), dec), _num(max(v), dec)),
+                               _num(sign * _at(fl["seen2"][k], path), dec), "%.1f" % ratio])
+        out("")
+
+
+def drift_figure(specs, path, step=60000, which="work", show=None, last=12):
+    """A README picture of the drift part (task 00150): how far a dreamed disc on its course is behind (left) and to
+    the side (right), by dreamed tick; a row a kind of thing, a line a life (six at most: `show` names the labels drawn),
+    the ruler through the last two frames as seen beside them and the 2 px inside which a thing counts as held."""
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    from readme_images import COLORS, GRID, INK, MUTED_INK, SURFACE, save
+    rs = [drift_open(sp, step, which) for sp in specs]
+    rs = [r for r in rs if not show or r[2] in show]
+    if len(rs) > 6:
+        raise ValueError("six lives a picture at most (their colours must be told apart): name them with --show")
+    kinds = list(rs[0][0]["drift"]["things"])
+    H = min(last, rs[0][0]["drift"]["ticks"])
+    x = np.arange(1, H + 1)
+    cols = (("px behind", "along", -1.0), ("px to the side", "aside", 1.0))
+    fig, axs = plt.subplots(len(kinds), 2, figsize=(9.2, 3.1 * len(kinds)), dpi=100, facecolor=SURFACE, squeeze=False)
+    for i, k in enumerate(kinds):
+        for j, (title, key, sign) in enumerate(cols):
+            ax = axs[i][j]
+            top = HOLD * 1.2
+            for (r, _, label), col in zip(rs, COLORS):
+                y = sign * np.array(r["drift"]["things"][k][key][:H], np.float64)
+                ax.plot(x, y, color=col, lw=2, solid_capstyle="round", label=label)
+                top = max(top, float(np.nanmax(y)))
+            y = sign * np.array(rs[0][0]["drift"]["floors"]["seen2"][k][key][:H], np.float64)
+            ax.plot(x, y, color=MUTED_INK, lw=1.4, ls=(0, (4, 2)), label="a ruler through the last 2 frames")
+            ax.axhline(HOLD, color=INK, lw=0.8)
+            ax.annotate("%g px: held inside" % HOLD, (1, HOLD), xytext=(2, 3), textcoords="offset points", fontsize=8, color=MUTED_INK)
+            ax.set_ylim(min(0.0, float(np.nanmin(y))) - 0.05, top * 1.06)
+            ax.set_title("The %s: %s" % (k, title), fontsize=10, color=INK, loc="left")
+            ax.set_facecolor(SURFACE)
+            ax.set_xticks([t for t in (1, 2, 4, 6, 8, 10, 12, 16) if t <= H])
+            ax.set_xlim(1, H)
+            ax.set_xlabel("dreamed tick", fontsize=9, color=MUTED_INK)
+            ax.grid(axis="y", color=GRID, lw=1)
+            ax.set_axisbelow(True)
+            for sp in ("top", "right", "left"):
+                ax.spines[sp].set_visible(False)
+            ax.spines["bottom"].set_color(GRID)
+            ax.tick_params(colors=MUTED_INK, labelsize=9, length=0)
+    h, l = axs[0][0].get_legend_handles_labels()
+    fig.legend(h, l, frameon=False, fontsize=8.5, labelcolor=MUTED_INK, ncol=4, loc="lower center", handlelength=2.0, columnspacing=1.4)
+    fig.tight_layout(w_pad=2.4, h_pad=1.6, rect=(0, 0.09 if len(l) > 4 else 0.06, 1, 1))
+    save(fig, path)
+    return path
+
+
+def drift_warm_figure(specs, path, step=60000, which="work", show=None):
+    """A README picture of the part driftwarm (task 00150): the dream's error of heading (px a tick, the root mean
+    square over the things with a straight past) by the number of real ticks the model was shown, a panel a kind of
+    thing, a line a life (six at most), beside the ruler laid through those frames as seen. A logarithmic scale: the
+    question is by what factor the error falls."""
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    from readme_images import COLORS, GRID, INK, MUTED_INK, SURFACE, save
+    rs = [drift_open(sp, step, which) for sp in specs]
+    rs = [r for r in rs if (not show or r[2] in show) and "drift_warm" in r[0]]
+    if not rs or len(rs) > 6:
+        raise ValueError("one to six lives with the part driftwarm (name them with --show)")
+    w0 = rs[0][0]["drift_warm"]
+    ks, kinds = list(w0["things"]), list(w0["things"][next(iter(w0["things"]))])
+    x = np.arange(len(ks))
+    fig, axs = plt.subplots(1, len(kinds), figsize=(9.2, 3.7), dpi=100, facecolor=SURFACE, squeeze=False)
+    for ax, k in zip(axs[0], kinds):
+        for (r, _, label), col in zip(rs, COLORS):
+            ax.plot(x, [r["drift_warm"]["things"][kk][k]["steady"]["across"] for kk in ks], color=col, lw=2, marker="o", ms=4.5,
+                    solid_capstyle="round", label=label)
+        fk = [kk for kk in ks if kk in w0["floors"]]
+        ax.plot([ks.index(kk) for kk in fk], [w0["floors"][kk][k]["steady"]["across"] for kk in fk], color=MUTED_INK, lw=1.4,
+                ls=(0, (4, 2)), marker="o", ms=4, label="a ruler through those frames")
+        ax.set_yscale("log")
+        ax.set_yticks([0.01, 0.02, 0.05, 0.1, 0.2, 0.5])
+        ax.yaxis.set_major_formatter(matplotlib.ticker.FuncFormatter(lambda v, _: ("%g" % v).lstrip("0")))
+        ax.yaxis.set_minor_locator(matplotlib.ticker.NullLocator())
+        ax.set_ylim(0.01, 0.6)
+        ax.set_xticks(x)
+        ax.set_xticklabels(ks)
+        ax.set_xlabel("real ticks shown before the dream", fontsize=9, color=MUTED_INK)
+        ax.set_title("The %s: off its heading by, px a tick" % k, fontsize=10, color=INK, loc="left")
+        ax.set_facecolor(SURFACE)
+        ax.grid(axis="y", color=GRID, lw=1)
+        ax.set_axisbelow(True)
+        for sp in ("top", "right", "left"):
+            ax.spines[sp].set_visible(False)
+        ax.spines["bottom"].set_color(GRID)
+        ax.tick_params(colors=MUTED_INK, labelsize=9, length=0)
+    h, l = axs[0][0].get_legend_handles_labels()
+    fig.legend(h, l, frameon=False, fontsize=8.5, labelcolor=MUTED_INK, ncol=4, loc="lower center", handlelength=2.0, columnspacing=1.4)
+    fig.tight_layout(w_pad=2.4, rect=(0, 0.12 if len(l) > 4 else 0.08, 1, 1))
+    save(fig, path)
+    return path
+
+
 def court_balls(exam, f):
     """Task 00138, the court: the balls of long dreams' frames f [M, H, S, S] (or of the world's own continuation).
 
@@ -1249,6 +1683,11 @@ def score(run, step, decode="pair", which="work", parts=("regular", "events", "w
             res["seam"] = seam_part(model, exam)
         elif part == "free":
             res["free"] = free_part(model, exam)
+        elif part == "drift":    # task 00150: the regular part's dreams again, if this call made them
+            res["drift"], arrays = drift_part(model, exam, fd=regfd if regfd is not None and regfd.shape[1] >= DRIFT_TICKS else None)
+            np.savez_compressed(base + "_drift.npz", **arrays)
+        elif part == "driftwarm":
+            res["drift_warm"] = drift_warm_part(model, exam)
         elif part == "course":   # the regular part's dreams again, if this call made them
             res["course"] = course_part(model, exam, fd=regfd if regfd is not None and regfd.shape[1] >= COURSE_TICKS else None)
         else:
@@ -1966,6 +2405,14 @@ def main():
     a.add_argument("runs", nargs="+")
     a.add_argument("--step", type=int, default=60000)
     a.add_argument("--decode", default="pair")
+    a = sub.add_parser("drift", help="task 00150: the drift part's tables (no model)")
+    a.add_argument("runs", nargs="+", help="FOLDER[@STEP][:LABEL]: the folder with step_<STEP>_pair_<set>.json")
+    a.add_argument("--step", type=int, default=60000)
+    a.add_argument("--set", dest="which", default="work")
+    a.add_argument("--pairs", nargs="+", default=[], help="labels two by two: runs of one life")
+    a.add_argument("-o", "--path", default=None, help="a picture instead of the tables")
+    a.add_argument("--show", nargs="+", default=None, help="the labels drawn (six at most)")
+    a.add_argument("--warm", action="store_true", help="with -o: the heading's error by the real ticks shown (the part driftwarm)")
     a = sub.add_parser("table")
     a.add_argument("out")
     a.add_argument("arm")
@@ -1978,6 +2425,10 @@ def main():
         return compare(args.out_a, args.arm_a, args.out_b, args.arm_b, args.seeds, args.step)
     if args.cmd == "table":
         return tables(args.out, args.arm, args.seeds, args.step)
+    if args.cmd == "drift":
+        if args.path:
+            return print("wrote", (drift_warm_figure if args.warm else drift_figure)(args.runs, args.path, args.step, args.which, args.show))
+        return drift_tables(args.runs, args.step, args.which, args.pairs)
     if args.cmd == "borders":
         for r in borders(args.runs, args.step, args.decode):
             print("%-10s %6d %-5s  inside one quarter at tick 4: %s" % (r["run"], r["step"], r["decode"], ", ".join(
