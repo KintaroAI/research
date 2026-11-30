@@ -1,7 +1,7 @@
 # Task 00150: Where a Dreamed Disc Goes Wrong (experiment vm-00137)
 
 **Date:** 2026-11-29
-**Status:** Complete (2026-11-29), pending tag `exp/vm-00137` (the owner's word of 2026-11-29: "yes please, that sounds good for #1 and #2 and queue #3 after it"): a dreamed disc is not lost but misplaced (every model off its heading by .30 to .39 px a tick, a ruler through the last two frames by .08); the code keeps the place to .03 px and the predictor does not use it; the error is there at the first dreamed tick and grows; a longer history does not help; new discs cost pace and the heading is the dream's own; the pixel numbers are not a quieter yardstick than the share held (two runs of one life differ by up to .058 of the heading's error). Existing weights, seed 1, no new life.
+**Status:** Complete, tagged `exp/vm-00137` (2026-11-29; the owner's word of 2026-11-29: "yes please, that sounds good for #1 and #2 and queue #3 after it"): a dreamed disc is not lost but misplaced (every model off its heading by .30 to .39 px a tick, a ruler through the last two frames by .08); the code keeps the place to .03 px and the predictor does not use it; the error is there at the first dreamed tick and grows; a longer history does not help; new discs cost pace and the heading is the dream's own; the pixel numbers are not a quieter yardstick than the share held (two runs of one life differ by up to .058 of the heading's error). Existing weights, seed 1, no new life.
 
 ## Context
 

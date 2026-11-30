@@ -2,7 +2,7 @@
 
 **Date:** 2026-11-29
 **Status:** Complete (existing weights, one seed, no new life: a look, not a measurement)
-**Source:** `dev/` (pending tag `exp/vm-00137`)
+**Source:** `exp/vm-00137` (code: `visual-motor-agent/dev/`)
 **Outputs:** `~/data/research/visual-motor-agent/exp_00137/`
 **Task plan:** [`../tasks/00150-disc-course-precision.md`](../tasks/00150-disc-course-precision.md)
 
