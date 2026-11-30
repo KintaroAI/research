@@ -8,7 +8,7 @@
 
 ## Goal
 
-Since vm-00119 no change has made the disc world's dream hold a disc longer. One transformer, self-forcing, a life of 200k ticks, frame codes, rounding and the picture error all leave a food disc held for 5 or 6 dreamed ticks, where a ruler laid through the last two frames holds it for 10.
+Since vm-00120 no change has made the disc world's dream hold a new disc clearly longer. Self-forcing, a life of 200k ticks, frame codes, rounding and the picture error all leave a food disc held on the exam for about 5 dreamed ticks (3 to 7 by seed and run), where a ruler laid through the last two frames holds it for 10. *(Corrected 2026-11-29 after a review of vm-00138. This had read "since vm-00119" and "5 or 6 dreamed ticks": one transformer in place of four had lengthened it, vm-00120, and with dreamed steps seed 1 holds the food for 7, the only one of vm-00121's six seeds to gain.)*
 
 The owner, 2026-11-29: "lets think - can you estimate what we need to do (concentrate our effort) in the first plast with our research to move forward?" My estimate was one thing, the precision of motion in the dream, in three steps. The owner: "yes please, that sounds good for #1 and #2 and queue #3 after it".
 

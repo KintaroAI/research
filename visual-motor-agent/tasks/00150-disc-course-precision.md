@@ -7,7 +7,7 @@
 
 The owner, 2026-11-29: "lets think - can you estimate what we need to do (concentrate our effort) in the first plast with our research to move forward?"
 
-My estimate was one thing: the precision of motion in the dream. Since vm-00119 nothing has moved the disc world's dream: one transformer, self-forcing, a life of 200k ticks, frame codes, rounding and the picture error all leave a food disc held for 5 or 6 dreamed ticks, where a ruler laid through the last two frames holds it for 10.
+My estimate was one thing: the precision of motion in the dream. Since vm-00119 nothing has moved the disc world's dream: one transformer, self-forcing, a life of 200k ticks, frame codes, rounding and the picture error all leave a food disc held for 5 or 6 dreamed ticks, where a ruler laid through the last two frames holds it for 10. (Not exact, found by a review of vm-00138 on 2026-11-29: one transformer in place of four had lengthened it, vm-00120; by seed and run the food is held for 3 to 7 ticks, and with dreamed steps seed 1 holds it for 7, the only one of vm-00121's six seeds to gain on the exam.)
 
 Before answering I read the score files we already have (the course part, a reader in whole pixels; one seed; in no report yet). At dreamed tick 8 a food disc on a straight course is still in the dream in .94 to 1.00 of the dreams of every model; it is in the wrong place, about 1.5 px behind and about 2.4 px to the side:
 

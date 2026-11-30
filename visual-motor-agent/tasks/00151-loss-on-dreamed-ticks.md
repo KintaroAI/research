@@ -1,7 +1,7 @@
 # Task 00151: A Loss on Dreamed Ticks (experiment vm-00138)
 
 **Date:** 2026-11-29
-**Status:** Running (the owner's word of 2026-11-29: "yes please, that sounds good for #1 and #2 and queue #3 after it")
+**Status:** Complete (2026-11-29), pending tag `exp/vm-00138` (the owner's word of 2026-11-29: "yes please, that sounds good for #1 and #2 and queue #3 after it"): with the gradient through the dream it is the largest gain so far in how long a dreamed food disc is held, on two seeds and on new discs: on the exam the food is held in most dreams for 9 ticks against 5, 5 and 6 (a ruler through the last two frames 10), its heading off by .182, .207 and .223 px a tick against .354, .321 and .357; next-frame skill on the exam did not pay; how much of the gain needs the gradient is not settled (the control takes three quarters of the heading's gain on seed 1 and .38 on seed 2's one run), and with the gradient a long dream keeps its food discs. Seed 1 in two runs an arm, seed 2 in one (mine, added after a review): a look.
 
 ## Context
 
@@ -71,3 +71,15 @@ Two runs an arm; two runs of one life differ by up to .058 of the food's heading
 ## What follows
 
 If it gains: the same in the court as a guard (the ball's 12 ticks must stay), K 16, and how to bring it home to the universal model. If it gains at home only: variety in the watched world. If it does not gain: what the far ticks' loss did instead (blur, a slower dream), and whether a loss that does not reward a blur is needed.
+
+## What was done differently from this plan
+
+- **Strips, a picture of the long dreams and two videos** were added (`make images`, `make video`; `images/long200.png` and `long200_s2.png` from a scratch script).
+- **Two scratch counts beside the measures** (`exp_00138/scratch/long138.py`), added after a look at the strips: whether a long dream's things are still discs (the pixels at an edge, patches like a food disc and like a poison disc, by dreamed tick), and how much of a dot's brightness the dream shows at its true place (beside places where no dot is).
+- **An independent review of the first report** (one reviewer, the report against its files). Every number matched. It found sentences that said more than the numbers (rewritten: "the first change since vm-00119", "halved", "most of the gain needs no gradient" read from differences inside the run-to-run yardstick, "a longer history begins to help", "nothing was paid") and one thing that changed the plan: in vm-00121 seed 1 was the only one of six seeds where training on dreamed steps gained on the exam.
+- **A second seed** (mine, after the review; told to the owner when it was started): the life without the loss (vm-00134's AD16), FD8 and CD8 with seed 2, one run each (`make runs SEED=2`, `make score SEED=2`, `make table2`). A second review read the rewritten report with seed 2 in it: every number matched again, and ten places where a sentence said more than one run of a seed can carry were rewritten ("differs by seed", the fading read from one run, "the largest gain" without saying in what, the home set's yardstick).
+- **Speed:** the lives ran at 11 to 12 ticks a second, not 15; the four of seed 1 took about 85 minutes, two on each card.
+
+## Results
+
+`00138-loss-on-dreamed-ticks/README.md`. Against the readings (set for seed 1): a gain in both runs of both arms (the food's heading .182 and .207 px a tick with the gradient, .245 and .217 without; under .26), and on seed 2 with the gradient (.223) and not without it (.307; its life without the loss .357); the line for a clear success missed (.182 with the pace .927, .207 with .931, seed 2 .223); the guards held for the arm (next-frame skill .582 and .583, seed 2 .531 against .506 without the loss; a food disc on its course found at tick 8 in every case on seed 1 and in .969 of them on seed 2; 720 and 779 bright pixels at tick 32, seed 2 600 against 568 without the loss); the gain on the exam as at home on seed 1, and on seed 2's exam too; the control takes three quarters of the heading's gain on seed 1 (.55 to .93 by which runs are paired) and .38 on seed 2's one run, and in a long dream the lives with the gradient keep their food discs. My expectations: right for a gain, the pace on seed 1, the life's own discs and the first tick's sideways error; not right on either seed for the control's share (I had said about half: three quarters and .38); wrong for the fading, for the next frame and for the speed; not foreseen were the long dream, the food's first tick falling further behind with the gradient, the dots, and how much the two seeds differ.
