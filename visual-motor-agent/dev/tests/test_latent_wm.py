@@ -436,3 +436,92 @@ def test_what_the_code_keeps_of_a_place(tmp_path):
     with pytest.raises(ValueError, match="disc world"):
         court = json.load(open(os.path.join(DEV, "configs", "W1_breakout.json")))
         L.place(out, 12, "cpu", exam=W.Exam(court["env"], seed=5, copies=2, ticks=260, starts=(80, 160)))
+
+
+# ---- task 00151 (vm-00138): a loss on dreamed ticks
+@pytest.mark.parametrize("tokens", [1, 16])
+def test_the_dream_inside_a_window_is_the_plain_dream(tokens):
+    """`ahead` computes only each dreamed frame's tokens against what was kept of the usual pass; it must give the
+    codes and the gradients of the plain way (every dreamed frame from a whole new pass), with the gradient through
+    the dream and with the dreamed codes cut."""
+    m = model(tokens)
+    torch.manual_seed(3)
+    z = torch.randn(2, 8, 8, 4, 4) * 0.3
+    w = [m.predictor.out.weight, m.predictor.inp.weight, m.predictor.blocks[0].qkv.weight, m.predictor.when]
+    got = {}
+    for cut in (0, 1):
+        kept = []
+        nxt = z[:, :-1] + m.predictor(z[:, :-1], keep=kept)
+        assert len(kept) == len(m.predictor.blocks) and kept[0][0].shape[2] == 7 * tokens
+        far = m.ahead(z, nxt, kept, 4, cut=cut)
+        plain = m.ahead_plain(z, 4, cut=bool(cut))
+        assert far.shape == (2, 3, 8, 4, 4) and torch.allclose(far, plain, atol=1e-5)
+        ga = torch.autograd.grad((far ** 2).sum(), w)
+        gb = torch.autograd.grad((plain ** 2).sum(), w)
+        assert all(torch.allclose(a, b, atol=1e-4, rtol=1e-3) for a, b in zip(ga, gb))
+        got[cut] = (far.detach(), ga)
+    assert torch.allclose(got[0][0], got[1][0], atol=1e-6)                          # the same dream ...
+    assert not torch.allclose(got[0][1][0], got[1][1][0], atol=1e-6)                 # ... another gradient
+    # the first dreamed tick is the usual prediction; a later real frame changes no dreamed tick before it
+    kept = []
+    nxt = z[:, :-1] + m.predictor(z[:, :-1], keep=kept)
+    other = z.clone()
+    other[:, 5:] += 1.0                                                              # frames 5 .. 7: the dreamed ones but the first
+    kept2 = []
+    nxt2 = other[:, :-1] + m.predictor(other[:, :-1], keep=kept2)
+    assert torch.allclose(m.ahead(z, nxt, kept, 4), m.ahead(other, nxt2, kept2, 4), atol=1e-5)   # the dream never reads them
+    with pytest.raises(ValueError, match="ahead"):
+        m.ahead(z, nxt, kept, 8)
+    with pytest.raises(ValueError, match="window"):
+        m.predictor.more(z[:, 0], kept, 8)
+
+
+@pytest.mark.parametrize("cut", [0, 1])
+def test_the_dreamed_ticks_in_the_loss(cut):
+    """The far loss is the two errors of dreamed ticks 2 .. K; the predictor takes it, the eye and the hand do not."""
+    torch.manual_seed(1)
+    m = L.Model(dict(SMALL, tokens=16, ahead=4, ahead_cut=cut))
+    frames = lively(m)
+    paint, code, pix = m.losses(frames)
+    x, z = frames.float() / 255.0, m.codes(frames).detach()
+    far = m.ahead_plain(z, 4, cut=bool(cut))
+    fc, fp = torch.nn.functional.mse_loss(far, z[:, -3:]), torch.nn.functional.mse_loss(m.paint(far), x[:, -3:])
+    near = lambda a, b: abs(float(a) - float(b)) <= 1e-4 * abs(float(b))            # noqa: E731 (the cut and the plain way add in another order)
+    assert near(m.far, fc + fp) and m.far.requires_grad
+    assert near(m.last["ahead_code"], fc) and near(m.last["ahead_pix"], fp)
+    assert fc > code and fp > 0                                                      # further ahead, further off (a lively predictor)
+    assert all(g is None for g in torch.autograd.grad(m.far, list(m.eye.parameters()), retain_graph=True, allow_unused=True))
+    # one step of learning: the eye and the hand step as without the dreamed ticks, the predictor otherwise
+    steps = []
+    for ahead in (4, 0):
+        torch.manual_seed(1)
+        a = L.Model(dict(SMALL, tokens=16, ahead=ahead, ahead_cut=cut if ahead else 0))
+        f = lively(a)
+        o1 = torch.optim.SGD(list(a.eye.parameters()) + list(a.hand.parameters()), 0.1)
+        o2 = torch.optim.SGD(a.predictor.parameters(), 0.1)
+        L.update(a, o1, o2, f)
+        steps.append(([p.grad.clone() for p in list(a.eye.parameters()) + list(a.hand.parameters())], a.predictor.out.weight.grad.clone()))
+    assert all(torch.equal(g, h) for g, h in zip(steps[0][0], steps[1][0]))
+    assert not torch.allclose(steps[0][1], steps[1][1], atol=1e-8)
+    plain = L.Model(dict(SMALL, tokens=16))
+    plain.losses(lively(plain))
+    assert plain.far is None and plain.last == {}
+
+
+def test_a_life_with_dreamed_ticks(tmp_path):
+    cfg = json.load(open(os.path.join(DEV, "configs", "W1_discs.json")))
+    out = str(tmp_path / "FD3_s1")
+    L.life(cfg, 1, out, steps=24, device="cpu", log_every=12, save_every=24, tokens=16, ahead=3, **SMALL)
+    info = json.load(open(os.path.join(out, "info.json")))
+    assert info["config"]["model"]["ahead"] == 3 and info["config"]["model"]["ahead_cut"] == 0
+    rows = [json.loads(x) for x in open(os.path.join(out, "metrics.jsonl"))]
+    assert all(r["ahead_code"] > 0 and r["ahead_pix"] > 0 for r in rows)
+    back = L.load(os.path.join(out, "ckpt_final.pt"))
+    assert back.cfg["ahead"] == 3 and back.dream(torch.zeros(1, 9, 64, 64, dtype=torch.uint8), 4).shape == (1, 4, 64, 64)
+    L.life(cfg, 1, str(tmp_path / "CD3_s1"), steps=10, device="cpu", log_every=10, save_every=10, tokens=16, ahead=3, ahead_cut=1, **SMALL)
+    old = L.Model(dict(SMALL, tokens=16))                                           # a model saved before the option has none of it
+    assert old.cfg["ahead"] == 0 and old.cfg["ahead_w"] == 1.0
+    for bad, word in ((dict(ahead=3, levels=4), "levels"), (dict(ahead=1), "2 dreamed ticks"), (dict(ahead=8), "2 dreamed ticks"),
+                      (dict(ahead_cut=1), "need --ahead"), (dict(ahead_w=2.0), "need --ahead")):
+        with pytest.raises(ValueError, match=word):
+            L.life(cfg, 1, str(tmp_path / "bad"), steps=2, device="cpu", tokens=16, **dict(SMALL, **bad))

@@ -22,6 +22,7 @@ learns from a frame the model's picture of it is scored: the predicted code, pai
 the summed squared error a frame in grey levels, as the other lives').
 
   life   --config configs/W1_discs.json --seed 1 -o OUT [--steps 60000] [--tokens 1] [--window 32] [--code 64]
+         [--ahead 8 [--ahead_cut 1]]: task 00151, below
          writes OUT/info.json, metrics.jsonl, ckpt_<step>.pt (every 10,000 ticks) and ckpt_final.pt
   score  RUN [--step N] [--set work home] [--parts regular course] [--home-starts 64 --name home64]
          wm_measures' numbers through the adapter `Latent` (reset, observe, dream), in the token model's files
@@ -51,7 +52,15 @@ Task 00149 (vm-00136; the owner, 2026-11-29: "yes please"): `--soft W` with `--l
 is back in the rounded code's loss: the hand paints the expected next code (every number's levels weighed by their
 chances) and the picture is held against the real next frame, with the weight W beside the cross-entropy; the gradient
 goes to the predictor only. `--pick 1`: the hand paints the picked code (every number's most probable level, the
-code the dream uses) and the gradient is passed to the chances as if the expected code had been painted."""
+code the dream uses) and the gradient is passed to the chances as if the expected code had been painted.
+
+Task 00151 (vm-00138; the owner, 2026-11-29: "yes please, that sounds good for #1 and #2 and queue #3 after it"):
+`--ahead K` (0: as above; the unrounded code only). The last K frames of every window are also predicted as a dream:
+the first from real frames (the usual prediction), each further one from the real frames before and the predictor's
+own predicted codes of the dreamed frames so far. Dreamed ticks 2 to K give a loss beside the usual one (weight
+`--ahead_w`): the dreamed code against the eye's code of the real frame, and the frame painted from it against the
+real one. The gradient passes back through the dream; `--ahead_cut 1` (the control) feeds a dreamed code in again
+without its gradient."""
 import argparse
 import json
 import os
@@ -65,7 +74,8 @@ import torch.nn.functional as F
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
-DEFAULT = dict(size=64, code=64, depth=32, tokens=1, window=32, d_model=192, layers=6, heads=4, batch=8, lr=3e-4, pix=1.0, levels=0, soft=0.0, pick=0)
+DEFAULT = dict(size=64, code=64, depth=32, tokens=1, window=32, d_model=192, layers=6, heads=4, batch=8, lr=3e-4, pix=1.0, levels=0, soft=0.0, pick=0,
+               ahead=0, ahead_w=1.0, ahead_cut=0)
 STAY = 3.0   # a rounded code at birth: the weight of "the level this number has now" in the predictor's chances
 
 
@@ -128,12 +138,24 @@ class Block(nn.Module):
         self.qkv, self.proj = nn.Linear(d, 3 * d), nn.Linear(d, d)
         self.mlp = nn.Sequential(nn.Linear(d, 4 * d), nn.GELU(), nn.Linear(4 * d, d))
 
-    def forward(self, x, mask):
+    def forward(self, x, mask, keep=None):
         B, N, d = x.shape
         q, k, v = self.qkv(self.n1(x)).view(B, N, 3, self.heads, d // self.heads).permute(2, 0, 3, 1, 4)
+        if keep is not None:                                                        # task 00151: for `more`
+            keep.append((k, v))
         a = F.scaled_dot_product_attention(q, k, v, attn_mask=mask)                 # mask: True where a token may look
         x = x + self.proj(a.transpose(1, 2).reshape(B, N, d))
         return x + self.mlp(self.n2(x))
+
+    def more(self, x, kv):
+        """Task 00151: the tokens x [B, n, d] of one more frame after the tokens whose keys and values are kv: they
+        see all of those and each other, as `forward` lets a frame's tokens. Returns their output and the keys and
+        values with theirs added."""
+        B, n, d = x.shape
+        q, k, v = self.qkv(self.n1(x)).view(B, n, 3, self.heads, d // self.heads).permute(2, 0, 3, 1, 4)
+        k, v = torch.cat([kv[0], k], 2), torch.cat([kv[1], v], 2)
+        x = x + self.proj(F.scaled_dot_product_attention(q, k, v).transpose(1, 2).reshape(B, n, d))
+        return x + self.mlp(self.n2(x)), (k, v)
 
 
 class Predictor(nn.Module):
@@ -172,7 +194,8 @@ class Predictor(nn.Module):
             t = t.transpose(2, 3)
         return t.reshape(B, T, self.code, self.grid, self.grid, *t.shape[4:])
 
-    def forward(self, z):
+    def forward(self, z, keep=None):
+        """keep (task 00151): a list that takes every block's keys and values, for `more`."""
         B, T = z.shape[:2]
         if T > self.window:
             raise ValueError("%d frames for a window of %d" % (T, self.window))
@@ -180,12 +203,30 @@ class Predictor(nn.Module):
         x = x.reshape(B, T * self.tokens, -1)
         m = self.mask[:T * self.tokens, :T * self.tokens]
         for b in self.blocks:
-            x = b(x, m)
+            x = b(x, m, keep)
         x = self.out(self.norm(x))
         if not self.levels:
             return self.join(x.view(B, T, self.tokens, self.width))
         logits = self.join(x.view(B, T, self.tokens, self.width, self.levels))
         return logits + self.stay * F.one_hot(to_level(z, self.levels), self.levels)
+
+    def more(self, z, kept, t):
+        """Task 00151 (the unrounded code): the predicted change of one more frame's code z [B, C, G, G], the frame at
+        place t of the window, after the t frames whose keys and values are in `kept` (a pair a block, as `forward`
+        keeps them, cut to those frames' tokens). Only the new frame's tokens are computed: a frame's tokens see
+        earlier frames and their own, so nothing computed for the earlier frames changes. Returns the change
+        [B, C, G, G] and the keys and values with this frame's added."""
+        if self.levels:
+            raise ValueError("more: the unrounded code only")
+        if t >= self.window:
+            raise ValueError("place %d in a window of %d" % (t, self.window))
+        B = z.shape[0]
+        x = (self.inp(self.split(z[:, None])) + self.when[t] + self.where).reshape(B, self.tokens, -1)
+        out = []
+        for b, kv in zip(self.blocks, kept):
+            x, kv = b.more(x, kv)
+            out.append(kv)
+        return self.join(self.out(self.norm(x)).view(B, 1, self.tokens, self.width))[:, 0], out
 
 
 class Model(nn.Module):
@@ -195,7 +236,7 @@ class Model(nn.Module):
         self.grid = c["size"] // 16
         self.eye, self.hand = Eye(c["code"], c["depth"], c["levels"]), Hand(c["code"], c["depth"])
         self.predictor = Predictor(c["code"], self.grid, c["tokens"], c["window"], c["d_model"], c["layers"], c["heads"], c["levels"])
-        self.last = {}
+        self.last, self.far = {}, None   # far (task 00151): the loss of the dreamed ticks of the last call of `losses`
 
     def codes(self, frames):
         """Frames u8 or float [B, T, S, S] (grey levels) to their codes [B, T, C, G, G]."""
@@ -264,10 +305,51 @@ class Model(nn.Module):
             if self.cfg["pick"]:
                 nxt = nxt + (of_level(logits.argmax(-1), L) - nxt).detach()
             return paint, code, F.mse_loss(self.paint(nxt), x[:, 1:])
-        nxt = self.next_codes(zd[:, :-1])
+        K = self.cfg["ahead"]
+        kept = [] if K else None
+        nxt = zd[:, :-1] + self.predictor(zd[:, :-1], keep=kept)
         code = F.mse_loss(nxt, zd[:, 1:])
         pix = F.mse_loss(self.paint(nxt), x[:, 1:])
+        if K:   # task 00151: the window's last K frames as a dream; the loss of dreamed ticks 2 .. K
+            far = self.ahead(zd, nxt, kept, K)
+            fc = F.mse_loss(far, zd[:, -(K - 1):])
+            fp = F.mse_loss(self.paint(far), x[:, -(K - 1):])
+            self.far = fc + self.cfg["pix"] * fp
+            self.last = dict(ahead_code=float(fc.detach()), ahead_pix=float(fp.detach()))
         return paint, code, pix
+
+    def ahead(self, zd, nxt, kept, K, cut=None):
+        """Task 00151: the dream of the last K frames of windows of codes zd [B, T, C, G, G] (the eye's, without
+        gradient). nxt [B, T - 1, ...]: the usual predictions of frames 1 .. T - 1 from real frames; kept: the keys
+        and values of that pass (Predictor.forward(zd[:, :-1], keep=)). Dreamed tick 1 is nxt's prediction of frame
+        T - K, from real frames. Each further tick is predicted from the real frames 0 .. T - K - 1 and the dreamed
+        codes so far, only the new frame's tokens being computed (Predictor.more). Returns the dreamed codes of ticks
+        2 .. K [B, K - 1, C, G, G], the frames T - K + 1 .. T - 1. The gradient passes back through the dreamed codes
+        that are fed in again, unless cut (cfg ahead_cut: the control)."""
+        T, tok = zd.shape[1], self.predictor.tokens
+        if not 1 < K < T:
+            raise ValueError("ahead: from 2 dreamed ticks to one less than the window's frames")
+        cut = self.cfg["ahead_cut"] if cut is None else cut
+        c = T - K                                                                    # the first dreamed frame
+        kept = [(k[:, :, :c * tok], v[:, :, :c * tok]) for k, v in kept]             # the real frames 0 .. c - 1
+        z, out = nxt[:, c - 1], []
+        for j in range(1, K):
+            d, kept = self.predictor.more(z.detach() if cut else z, kept, c + j - 1)
+            z = (z.detach() if cut else z) + d
+            out.append(z)
+        return torch.stack(out, 1)
+
+    def ahead_plain(self, zd, K, cut=False):
+        """The same dream the plain way, every dreamed frame from a whole new pass over the frames so far: what
+        `ahead` must equal (a test). Returns the dreamed codes of ticks 2 .. K."""
+        T = zd.shape[1]
+        ctx, out = zd[:, :T - K], []
+        for j in range(K):
+            z = ctx[:, -1] + self.predictor(ctx)[:, -1]
+            if j:
+                out.append(z)
+            ctx = torch.cat([ctx, (z.detach() if cut else z)[:, None]], 1)
+        return torch.stack(out, 1)
 
 
 def n_params(m):
@@ -278,13 +360,17 @@ def update(model, opt_ae, opt_p, frames):
     """One step of learning on windows [B, T, S, S] u8 (on the model's device). The eye and the hand take the painting
     error's gradient; the predictor the two prediction errors' (through the hand, which takes none of it); with a
     rounded code the predictor's error is the cross-entropy alone, or with `soft` the cross-entropy and soft times the
-    picture error of the expected (or picked) code."""
+    picture error of the expected (or picked) code. With `ahead` (task 00151) the predictor also takes ahead_w times
+    the two errors of the dreamed ticks."""
     paint, code, pix = model.losses(frames)
     ae = list(model.eye.parameters()) + list(model.hand.parameters())
     pp = list(model.predictor.parameters())
     g_ae = torch.autograd.grad(paint, ae, retain_graph=True)
     c = model.cfg
-    g_p = torch.autograd.grad(code + c["pix"] * pix if not c["levels"] else code + c["soft"] * pix if c["soft"] else code, pp)
+    loss = code + c["pix"] * pix if not c["levels"] else code + c["soft"] * pix if c["soft"] else code
+    if c["ahead"]:   # task 00151: and the dreamed ticks' two errors
+        loss = loss + c["ahead_w"] * model.far
+    g_p = torch.autograd.grad(loss, pp)
     for p, g in zip(ae, g_ae):
         p.grad = g
     for p, g in zip(pp, g_p):
@@ -316,6 +402,12 @@ def life(config, seed, out, steps=60000, device=None, log_every=1000, save_every
         raise ValueError("--pick paints the picked code for the picture error: it needs --soft (with --levels)")
     if want["levels"] and want["pix"] != DEFAULT["pix"]:
         raise ValueError("--pix weighs the unrounded code's painted frame (--levels 0); with --levels use --soft")
+    if want["ahead"] and want["levels"]:
+        raise ValueError("--ahead is the loss on dreamed ticks of the unrounded code (--levels 0): a pick of levels passes no gradient")
+    if want["ahead"] and not 1 < want["ahead"] < want["window"]:
+        raise ValueError("--ahead: from 2 dreamed ticks to one less than the window (1 would dream nothing)")
+    if (want["ahead_cut"] or want["ahead_w"] != DEFAULT["ahead_w"]) and not want["ahead"]:
+        raise ValueError("--ahead_cut and --ahead_w belong to the loss on dreamed ticks: they need --ahead")
     env = make_config(c["env"], auto_reset=True)
     torch.manual_seed(seed)
     model = Model(dict(cfg, size=int(env.size))).to(device)
@@ -332,7 +424,7 @@ def life(config, seed, out, steps=60000, device=None, log_every=1000, save_every
     rng = np.random.default_rng([seed, 0x147])
     mem = torch.zeros((steps, mc["size"], mc["size"]), dtype=torch.uint8, device=device)   # every real frame of the life
     obs = world.observe()
-    zero = dict(err=0.0, copy=0.0, mean=0.0, n=0, paint=0.0, code=0.0, pix=0.0, up=0, miss=0.0, move=0.0)
+    zero = dict(err=0.0, copy=0.0, mean=0.0, n=0, paint=0.0, code=0.0, pix=0.0, up=0, miss=0.0, move=0.0, ahead_code=0.0, ahead_pix=0.0)
     acc, t0, total = dict(zero), time.time(), None
     print("out: %s\nparams: eye %d, hand %d, predictor %d  window %d  tokens a frame %d  code %d numbers%s" % (
         out, info["params"]["eye"], info["params"]["hand"], info["params"]["predictor"], W, mc["tokens"], mc["code"] * model.grid ** 2,
@@ -361,17 +453,21 @@ def life(config, seed, out, steps=60000, device=None, log_every=1000, save_every
                 p, cd, px = update(model, opt_ae, opt_p, batch)
                 acc["paint"], acc["code"], acc["pix"], acc["up"] = acc["paint"] + p, acc["code"] + cd, acc["pix"] + px, acc["up"] + 1
                 acc["miss"], acc["move"] = acc["miss"] + model.last.get("miss", 0.0), acc["move"] + model.last.get("move", 0.0)
+                acc["ahead_code"], acc["ahead_pix"] = acc["ahead_code"] + model.last.get("ahead_code", 0.0), acc["ahead_pix"] + model.last.get("ahead_pix", 0.0)
             if tick % log_every == 0:
                 n, up = max(1, acc["n"]), max(1, acc["up"])
                 row = dict(step=tick, time=time.time() - t0, pred_err=acc["err"] / n, pred_copy=acc["copy"] / n, pred_mean=acc["mean"] / n,
                            paint=acc["paint"] / up, code=acc["code"] / up, pix=acc["pix"] / up)
                 if mc["levels"]:   # of the next code's numbers: the share whose most probable level is wrong, the share that change
                     row.update(miss=acc["miss"] / up, move=acc["move"] / up)
+                if mc["ahead"]:    # task 00151: the two errors of dreamed ticks 2 .. K
+                    row.update(ahead_code=acc["ahead_code"] / up, ahead_pix=acc["ahead_pix"] / up)
                 log.write(json.dumps(row) + "\n"), log.flush()
                 px = float(mc["size"] ** 2)
                 print("tick %7d  %6.1f tps  the picture %.1f  copy %.1f  the mean frame %.1f (rms a pixel)  painting %.5f  code %.5f%s" % (
                     tick, tick / (time.time() - t0), (row["pred_err"] / px) ** 0.5, (row["pred_copy"] / px) ** 0.5, (row["pred_mean"] / px) ** 0.5,
-                    row["paint"], row["code"], "  levels wrong %.4f of %.4f that change" % (row["miss"], row["move"]) if mc["levels"] else ""), flush=True)
+                    row["paint"], row["code"], "  levels wrong %.4f of %.4f that change" % (row["miss"], row["move"]) if mc["levels"]
+                    else "  dreamed ticks: code %.5f  picture %.5f" % (row["ahead_code"], row["ahead_pix"]) if mc["ahead"] else ""), flush=True)
                 acc = dict(zero)
             if tick % save_every == 0:
                 save(model, os.path.join(out, "ckpt_%08d.pt" % tick))
