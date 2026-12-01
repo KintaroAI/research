@@ -98,8 +98,16 @@ class Exam:
     scoring only, the world's state in `state` (name -> [E, T, ...]). keep: ticks at which a copy of the world is kept
     (for other dice). skip: ticks stepped before the recording starts. starts: the regular starts of every copy."""
 
-    def __init__(self, env, seed=WORK_SEED, copies=COPIES, ticks=TICKS, skip=0, keep=(), starts=STARTS):
+    def __init__(self, env, seed=WORK_SEED, copies=COPIES, ticks=TICKS, skip=0, keep=(), starts=STARTS, fine=1):
+        """fine (task 00154, a world slowed by env.slow): the world is stepped `fine` times between two recorded ticks,
+        so that a recorded tick is as much world time as a tick of the world not slowed, and every measure counts in
+        those. fine_frames [E, (T - 1) * fine + 1, S, S] keeps every world tick for the model to be shown (index i is
+        recorded tick i / fine); skip counts world ticks. A thing has turned at a recorded tick if it turned at any
+        world tick since the one before."""
         self.env, self.seed, self.skip = dict(env), int(seed), int(skip)
+        self.fine = F = int(fine)
+        if F < 1 or (F > 1 and dict(env).get("kind") != "watch"):
+            raise ValueError("fine: a whole number of world ticks a recorded tick, above 1 only in the disc world")
         self.starts, self.first = tuple(starts), int(starts[0])            # the regular starts; no start before the first
         self.cfg = cfg = make_config(self.env, auto_reset=True)
         self.kind = getattr(cfg, "kind", "circle")
@@ -113,10 +121,20 @@ class Exam:
         self.frames = np.zeros((E, T, S, S), np.uint8)
         self.body = np.zeros((E, T, 2), np.float32)
         self.state, self.worlds = {}, {}
+        self.fine_frames = np.zeros((E, (T - 1) * F + 1, S, S), np.uint8) if F > 1 else None
         obs, info = w.observe(), None
         for t in range(T):
             if t:
-                obs, _, _, info = w.step(null)
+                turned = None
+                for f in range(F):
+                    obs, _, _, info = w.step(null)
+                    if F > 1:
+                        self.fine_frames[:, (t - 1) * F + f + 1] = obs["image"][..., 0]
+                        turned = info["gt_bounce"] if turned is None else turned | info["gt_bounce"]
+                if F > 1:
+                    info = dict(info, gt_bounce=turned)
+            elif F > 1:
+                self.fine_frames[:, 0] = obs["image"][..., 0]
             self.frames[:, t], self.body[:, t] = obs["image"][..., 0], obs["drives"]
             for name, val in self._read(w, info).items():
                 val = np.asarray(val)
@@ -772,10 +790,54 @@ class Pieces:
             a.close()
 
 
+def not_slowed(env, what):
+    """Task 00154: a tool that reads an exam tick by tick refuses a slowed world. Its numbers would count in world ticks,
+    where a slowed life's scores count in ticks of the world not slowed (score builds Exam(fine=) and Fine for it)."""
+    slow = float(dict(env).get("slow", 1.0) or 1.0)
+    if slow != 1.0:
+        raise ValueError("%s is not built for a slowed world (env.slow = %g): only score, with its parts regular, course "
+                         "and drift, reads one at every slow-th world tick" % (what, slow))
+
+
+class Fine:
+    """Task 00154: a model examined in a world slowed `fine` times (Exam(fine=)). It is shown every world tick (the last
+    warm x fine of them) and dreams H x fine world ticks; the measures get its dream at every fine-th dreamed tick, so
+    that a tick of theirs is as much world time as in the world not slowed. Everything else is the model's own."""
+
+    def __init__(self, model, fine):
+        self.__dict__.update(model=model, fine=int(fine))
+
+    def __getattr__(self, name):
+        return getattr(self.model, name)
+
+    def __setattr__(self, name, value):   # the scoring sets passes and unsettled on what it holds
+        setattr(self.model, name, value)
+
+    def dream_from(self, exam, e, s, H, warm=WARM, frames=True):
+        F, m = self.fine, self.model
+        if exam.fine != F:
+            raise ValueError("the exam records every %dth world tick, the model is read at every %dth" % (exam.fine, F))
+        if len(s) and s.min() - warm + 1 < 0:
+            raise ValueError("a start has fewer than %d ticks before it" % warm)
+        fs, bs = [], []
+        for i in range(0, len(e), CHUNK):
+            ee, ss = e[i:i + CHUNK], s[i:i + CHUNK]
+            null = np.zeros((len(ee), 3), np.float32)
+            m.reset(len(ee))
+            for j in range(warm * F - 1, -1, -1):
+                m.observe(exam.fine_frames[ee, ss * F - j], exam.body[ee, ss - j // F], null)
+            f, b = m.dream(H * F, frames=frames) if not frames else m.dream(H * F)
+            fs.append(None if f is None else f[:, F - 1::F]), bs.append(b[:, F - 1::F])
+        return (np.concatenate(fs) if frames else None), np.concatenate(bs)
+
+
 def dreams(model, exam, e, s, H, warm=WARM, frames=True):
     """The model's dream of H ticks from each stretch (e, s) after `warm` real ticks: frames [M, H, S, S] (None with
-    frames=False) and bodies [M, H, 2]. A ceiling reads the exam itself (dream_from)."""
+    frames=False) and bodies [M, H, 2]. A ceiling reads the exam itself (dream_from). A model in a slowed world (Fine,
+    task 00154) is shown and dreams every world tick."""
     e, s = np.asarray(e), np.asarray(s)
+    if isinstance(model, Fine):
+        return model.dream_from(exam, e, s, H, warm, frames)
     if hasattr(model, "dream_from"):
         return model.dream_from(exam, e, s, H)
     if len(s) and s.min() - warm + 1 < 0:
@@ -1100,6 +1162,7 @@ def borders(runs, step=60000, decode="pair", exams=None):
     for run in runs:
         info = json.load(open(os.path.join(run, "info.json")))
         kind = make_config(info["config"]["env"]).kind
+        not_slowed(info["config"]["env"], "borders")
         if kind not in exams:
             exams[kind] = Exam(info["config"]["env"], seed=WORK_SEED)
         base = os.path.join(run, "wm", "step_%08d_%s_work" % (step, decode))
@@ -1634,6 +1697,10 @@ def score(run, step, decode="pair", which="work", parts=("regular", "events", "w
         raise ValueError("a scoring with frames as lived needs a name of its own (--name lived)")
     info = json.load(open(os.path.join(run, "info.json")))
     env = info["config"]["env"]
+    slow = float(env.get("slow", 1.0) or 1.0)   # task 00154: a slowed world is read at every slow-th world tick
+    if slow != int(slow):
+        raise ValueError("a life in a world slowed by %g cannot be examined: env.slow must be a whole number" % slow)
+    fine = int(slow)
     t0 = time.time()
     if exam is not None:
         pass
@@ -1642,17 +1709,21 @@ def score(run, step, decode="pair", which="work", parts=("regular", "events", "w
         if home_starts:
             st = tuple(range(STARTS[0], STARTS[0] + 125 * int(home_starts), 125))
             more = dict(starts=st, ticks=st[-1] + TICKS - STARTS[-1])
-        exam = Exam(env, seed=info["seed"], copies=1, skip=home_skip(info, home_from), **more)
+        exam = Exam(env, seed=info["seed"], copies=1, skip=home_skip(info, home_from), fine=fine, **more)
     else:
-        exam = Exam(env, seed=dict(work=WORK_SEED, final=FINAL_SEED)[which])
+        exam = Exam(env, seed=dict(work=WORK_SEED, final=FINAL_SEED)[which], fine=fine)
     t_exam = time.time() - t0
     model = model if model is not None else Pieces(run, step, decode, lived=lived, dice=dice)
+    if exam.fine > 1:
+        if lived or any(p not in ("regular", "course", "drift") for p in parts):
+            raise ValueError("in a slowed world the parts regular, course and drift are built (shown whole frames)")
+        model = Fine(model, exam.fine)
     out_dir = out_dir or os.path.join(run, "wm")
     os.makedirs(out_dir, exist_ok=True)
     base = os.path.join(out_dir, "step_%08d_%s_%s" % (step, decode, name or which))
     res = json.load(open(base + ".json")) if os.path.exists(base + ".json") else {}
     res.update(run=os.path.basename(run.rstrip("/")), seed=info["seed"], step=step, decode=decode, set=which,
-               world=exam.kind, params=model.params, pieces=model.S, chunk=CHUNK)
+               world=exam.kind, params=model.params, pieces=model.S, chunk=CHUNK, fine=exam.fine)
     if getattr(model, "device", None):   # task 00149: a model of another kind says where it dreamt (a rounded code's dream differs with it)
         res["device"] = str(model.device)
     if lived:   # task 00136: said in the file, so that a number shown mixed frames is never taken for one shown whole frames
@@ -1705,6 +1776,7 @@ def anchors(env, which="work", H=HORIZON, exam=None):
     """The floors and the ceilings on an exam set, with the same numbers as a model's: copy, the mean frame, the world
     itself and, in the court, other dice (exam: a ready one, with its worlds kept at the regular starts)."""
     if exam is None:
+        not_slowed(env, "anchors")
         exam = Exam(env, seed=dict(work=WORK_SEED, final=FINAL_SEED)[which],
                     keep=STARTS if make_config(env).kind == "breakout" else ())
     out = dict(world=exam.kind, set=which, starts=len(exam.starts) * exam.E,
@@ -1786,7 +1858,9 @@ def after_a_turn(out, arm, seeds, step=60000, early=2, at=4, exam=None):
     read for the dream (`pair`, from the saved distances) and for each disc kept moving as it last moved.
     Returns rows (kind, group, discs, the dream's held shares by seed, linear's held share)."""
     P = load(out, arm, step, "pair", "work", seeds)
-    exam = exam or Exam(json.load(open(os.path.join(out, "%s_s%d" % (arm, next(iter(P))), "info.json")))["config"]["env"])
+    env = json.load(open(os.path.join(out, "%s_s%d" % (arm, next(iter(P))), "info.json")))["config"]["env"]
+    not_slowed(env, "after_a_turn")
+    exam = exam or Exam(env)
     e, s = exam.regular()
     turned = np.stack([exam.state["turned"][e, s + h] for h in range(1, at + 1)], -1)      # [M, K, at]
     first = np.where(turned.any(-1), turned.argmax(-1) + 1, 10 ** 6).T                      # [K, M]: the first tick it turns
@@ -2326,6 +2400,7 @@ def strip(run, step, path, copies=(0, 1), start=1200, ticks=(1, 2, 4, 8, 16, 32)
     from PIL import Image, ImageDraw, ImageFont
     from readme_images import FONT, MUTED_INK, SURFACE, fit
     info = json.load(open(os.path.join(run, "info.json")))
+    not_slowed(info["config"]["env"], "strip")
     exam = exam or Exam(info["config"]["env"])
     e, s_ = np.array(copies), np.full(len(copies), start)
     H = max(ticks)

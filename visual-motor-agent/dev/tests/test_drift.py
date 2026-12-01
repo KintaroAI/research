@@ -141,3 +141,15 @@ def test_the_tables(exam, tmp_path, capsys):
         os.makedirs(tmp_path / "C")
         json.dump({}, open(tmp_path / "C" / "step_00060000_pair_work.json", "w"))
         W.drift_tables([str(tmp_path / "C")])
+
+
+def test_a_slowed_world_is_refused_where_it_is_not_built():
+    """Task 00154: the tools that read an exam tick by tick refuse a world with env.slow (their numbers would count in
+    world ticks beside scores that count in ticks of the world not slowed); a world not slowed passes."""
+    env = json.load(open(os.path.join(DEV, "configs", "W1_discs.json")))["env"]
+    W.not_slowed(env, "anything")
+    W.not_slowed(dict(env, slow=1), "anything")
+    with pytest.raises(ValueError, match="slowed world"):
+        W.not_slowed(dict(env, slow=4), "anything")
+    with pytest.raises(ValueError, match="anchors"):
+        W.anchors(dict(env, slow=4))

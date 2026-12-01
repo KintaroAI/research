@@ -136,6 +136,25 @@ def test_nothing_is_left_to_chance_and_the_move_does_nothing():
     assert (oa["image"] == oc["image"]).all() and c.t == a.t
 
 
+def test_a_slowed_world_is_the_same_world_with_less_time_a_tick():
+    """Task 00154: env.slow divides every speed. Until a disc meets another, the world slowed 4 times is at its 4th,
+    8th, ... tick where the world not slowed is at its 1st, 2nd, ...; its dots too."""
+    a = WatchWorld(3, WatchConfig(), seed=5)
+    b = WatchWorld(3, WatchConfig(slow=4.0), seed=5)
+    assert np.allclose(b.vel * 4.0, a.vel) and np.allclose(b.dot_vel * 4.0, a.dot_vel) and (a.rad == b.rad).all() and (a.pos == b.pos).all()
+    null = np.zeros((3, 3))
+    met = np.zeros((3, a.pos.shape[1]), bool)
+    for _ in range(6):
+        met |= a.step(null)[3]["gt_bounce"]
+        for _ in range(4):
+            met |= b.step(null)[3]["gt_bounce"]
+        d = wrap_delta(a.pos, b.pos, 64.0)
+        assert np.abs(d[~met]).max() < 1e-9 and np.abs(wrap_delta(a.dot_pos, b.dot_pos, 64.0)).max() < 1e-9
+    assert (~met).any() and b.t == 24
+    with pytest.raises(ValueError):
+        WatchConfig(slow=0.0).validate()
+
+
 def test_validate():
     for bad in (dict(food_speed=9.0), dict(foods=0, poisons=0), dict(foods=8, poisons=8), dict(food_radius=(5.0, 3.0)),
                 dict(size=8), dict(bg=94)):

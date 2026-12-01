@@ -157,6 +157,28 @@ def test_the_dream_leaves_the_window_as_it_is_and_is_the_same_twice():
         assert (C.to_u8(C.pair(m(p1, o1))) == a[:, 1]).all()
 
 
+def test_a_soft_dream_feeds_back_the_expected_value_as_it_is():
+    """Task 00154: decode "mean". A two-hot grey level's expected value is the grey level; the dream's next tick is made
+    from the expected values not rounded."""
+    f = frames(1, 3)
+    K = 32
+    pos = f.double() * ((K - 1) / 255.0)
+    lo = pos.floor().clamp(max=K - 2).long()
+    w = pos - lo
+    t = torch.zeros(1, K, 64, 64, dtype=torch.float64)
+    t.scatter_(1, lo[:, None], (1 - w)[:, None]).scatter_add_(1, lo[:, None] + 1, w[:, None])
+    assert (C.to_u8(C.expected((t + 1e-30).log())) == f).all()
+    m = model(tok=0.0, extra=0, sees=1)
+    pics, offs = torch.rand(1, 4, 64, 64), torch.zeros(1, 4, 1, 64, 64)
+    d = m.dream(pics, offs, 2, "mean")
+    with torch.no_grad():
+        v = C.expected(m(pics, offs))
+        assert (C.to_u8(v) == d[:, 0]).all()
+        nxt = C.expected(m(torch.cat([pics[:, 1:], v[:, None]], 1), offs))
+        assert (C.to_u8(nxt) == d[:, 1]).all()
+    assert (m.dream(pics, offs, 2) != d).any()                                       # the sharp dream is another
+
+
 def test_on_a_torus_a_shifted_window_gives_the_shifted_picture():
     m = model(tok=0.1)
     pics, offs = torch.rand(1, 4, 64, 64), 0.1 * torch.randn(1, 4, 3, 64, 64)
@@ -236,6 +258,73 @@ def test_the_true_dream_is_the_life_without_correction_and_learning(tmp_path):
     z, d = np.load(os.path.join(out, "pred_frames.npz")), np.load(os.path.join(out, "true_dreams.npz"))
     assert d["tick"].tolist() == [8, 12]
     assert (d["pred"][0] == z["pred"][8:13]).all()                                    # the dream after tick 8: the pictures of ticks 9 .. 13
+
+
+def test_a_spread_window_reads_frames_some_ticks_apart():
+    """Task 00154: --stride k. The net reads the newest frame and those k, 2k, ... ticks before it; frames between
+    them are carried and not read; a dream still goes on a tick at a time."""
+    m = model(tok=0.0, extra=0, sees=1, stride=3)
+    assert m.L == 10 and m.idx == [0, 3, 6, 9]
+    pics, offs = m.window(1)
+    assert pics.shape == (1, 10, 64, 64)
+    pics = torch.rand(1, 10, 64, 64)
+    other = pics.clone()
+    other[:, [1, 2, 4, 5, 7, 8]] = torch.rand(1, 6, 64, 64)                           # the frames between: not read
+    with torch.no_grad():
+        a, b = m(pics, offs), m(other, offs)
+        assert torch.equal(a, b)
+        other[:, 6] += 0.5                                                           # a frame of the window: read
+        assert not torch.equal(a, m(other, offs))
+    d = m.dream(pics, offs, 5)                                                       # the 5th dreamed tick reads the 4th and the 1st (3 ticks before it)
+    p, o = pics, offs
+    for h in range(4):
+        p, o = C.slide(p, o, d[:, h])
+    assert torch.allclose(p[:, m.idx[3]], d[:, 3].float() / 255.0) and torch.allclose(p[:, m.idx[2]], d[:, 0].float() / 255.0)
+    with torch.no_grad():
+        assert (C.to_u8(C.pair(m(p, o))) == d[:, 4]).all()
+    with pytest.raises(ValueError):                                                  # with a correction it is not built
+        C.check(dict(C.DEFAULT, stride=2), 10, 0, [], 0)
+
+
+def test_an_exam_of_a_slowed_world_counts_in_the_same_ticks():
+    """Task 00154 (wm_measures.Exam(fine=), Fine): the exam of a world slowed 4 times records every 4th world tick, the
+    model is shown every world tick and its dream is read at every 4th dreamed tick."""
+    env = dict(json.load(open(CFG))["env"], slow=4)
+    exam = W.Exam(env, seed=5, copies=2, ticks=40, starts=(20, 25), fine=4)
+    assert exam.fine_frames.shape == (2, 39 * 4 + 1, 64, 64) and (exam.frames == exam.fine_frames[:, ::4]).all()
+    plain = W.Exam(dict(env, slow=1), seed=5, copies=2, ticks=40, starts=(20, 25))
+    still = ~np.cumsum(plain.state["turned"] | exam.state["turned"], 1).astype(bool)   # [E, T, K]: no disc has met another yet
+    assert still[:, 3].any() and np.abs(wrap(plain.state["pos"] - exam.state["pos"])[still]).max() < 1e-9
+
+    class Seen:   # a model that keeps what it was shown and dreams the count of its ticks
+        params, S, temp, dice, peak, passes, unsettled = 0, 1, None, 0, False, [], 0
+
+        def reset(self, n):
+            self.shown = []
+
+        def observe(self, frame, body, move):
+            self.shown.append(np.array(frame))
+
+        def dream(self, H, moves=None, frames=True):
+            f = np.zeros((len(self.shown[0]), H, 64, 64), np.uint8)
+            f[:] = (np.arange(H) + 1)[None, :, None, None]
+            return f, np.zeros((len(f), H, 2), np.float32)
+
+    inner = Seen()
+    m = W.Fine(inner, 4)
+    e, s = np.array([0, 1]), np.array([20, 25])
+    fd, bd = W.dreams(m, exam, e, s, 3, warm=5)
+    assert fd.shape == (2, 3, 64, 64) and (fd[:, :, 0, 0] == np.array([4, 8, 12])).all() and bd.shape == (2, 3, 2)
+    assert len(inner.shown) == 20 and (inner.shown[-1] == exam.frames[e, s]).all() and (inner.shown[-5] == exam.frames[e, s - 1]).all()
+    assert (inner.shown[0] == exam.fine_frames[e, s * 4 - 19]).all()
+    m.passes = [7]                                                                   # what the scoring sets reaches the model
+    assert inner.passes == [7] and m.params == 0
+    with pytest.raises(ValueError):
+        W.Exam(dict(env, kind="breakout"), seed=5, copies=1, ticks=10, fine=4)
+
+
+def wrap(d, size=64.0):
+    return (d + size / 2) % size - size / 2
 
 
 def test_the_log_keeps_the_lifes_last_ticks(tmp_path):

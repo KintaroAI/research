@@ -541,6 +541,7 @@ def place(run, step=60000, device=None, out_dir=None, back=4, exam=None):
     Writes <out_dir or RUN/wm>/step_<step>_place_work.json; returns the summary. exam: a ready one (a test's small one)."""
     import wm_measures as W
     info = json.load(open(os.path.join(run, "info.json")))
+    W.not_slowed(info["config"]["env"], "place")
     exam = exam if exam is not None else W.Exam(info["config"]["env"], seed=W.WORK_SEED)
     if exam.kind != "watch":
         raise ValueError("the finer reader knows the disc world only")

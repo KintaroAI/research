@@ -35,6 +35,8 @@ class WatchConfig:
     dots: int = 8
     dot_size: int = 2
     dot_speed: tuple = (0.5, 2.0)       # px per tick ~ U[min, max] per dot, in a uniform direction
+    slow: float = 1.0                   # task 00154: every speed (discs and dots) divided by this: the same world, in
+    #                                     which one tick is that much less time (16: the food moves 1.5 / 16 px a tick)
     dot_grey: tuple = (60.0, 180.0)     # grey level ~ U[min, max] per dot
     bg: int = 21                        # grey levels: the food world's background and circles under gray
     grey: int = 94
@@ -61,6 +63,8 @@ class WatchConfig:
             if not 0 < lo <= hi:
                 raise ValueError(f"{name} must be (min, max) with 0 < min <= max")
         r_min = min(([self.food_radius[0]] if self.foods else []) + ([self.poison_radius[0]] if self.poisons else []))
+        if not self.slow > 0:
+            raise ValueError("slow must be above 0 (1: the speeds as they are)")
         if not (0 <= self.food_speed < r_min and 0 <= self.poison_speed < r_min):
             raise ValueError("speeds must be >= 0 and below the smallest radius a tick (or two discs can pass through each other)")
         area = np.pi * (self.foods * self.food_radius[1] ** 2 + self.poisons * self.poison_radius[1] ** 2)
@@ -100,12 +104,12 @@ class WatchWorld:
                 self.pos[e, j] = p
         ang = 2.0 * np.pi * rng.random((n, k))
         speed = np.where(self.kind == 0, c.food_speed, c.poison_speed)
-        self.vel = speed[None, :, None] * np.stack([np.cos(ang), np.sin(ang)], -1)
+        self.vel = speed[None, :, None] * np.stack([np.cos(ang), np.sin(ang)], -1) / float(c.slow)
         d = c.dots
         self.dot_pos = size * rng.random((n, d, 2))
         ang = 2.0 * np.pi * rng.random((n, d))
         sp = c.dot_speed[0] + (c.dot_speed[1] - c.dot_speed[0]) * rng.random((n, d))
-        self.dot_vel = sp[..., None] * np.stack([np.cos(ang), np.sin(ang)], -1)
+        self.dot_vel = sp[..., None] * np.stack([np.cos(ang), np.sin(ang)], -1) / float(c.slow)
         self.dot_val = c.dot_grey[0] + (c.dot_grey[1] - c.dot_grey[0]) * rng.random((n, d))
         self.bounces = np.zeros(n, np.int64)
         self._chk = _checker(c.size, c.checker_cell)

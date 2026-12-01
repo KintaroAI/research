@@ -30,6 +30,10 @@ corrected offsets; each further time after one more step of the offsets), vm-001
   tok 0     no correction: a dream that nothing corrects (vm-00128's life)
   extra 0   the offset on the picture's pixels alone
   sees 1    the window holds the real frames (no offsets): the same net as a plain next-frame predictor, the ceiling
+  stride k  (task 00154, with sees) the window's frames are k ticks apart: the newest, the one k ticks before it, ...
+            A history of (window - 1) x k + 1 frames is carried; the net still gives the next tick's frame, and a
+            dream still goes on tick by tick. For a slowed world (--set env.slow=k), in which 8 ticks side by side
+            show almost no motion.
 
 The true dream: from the window as it is, the net goes on by itself; every new picture joins the window with no offset.
 
@@ -57,7 +61,7 @@ import torch.nn.functional as F
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
-DEFAULT = dict(size=64, window=8, extra=7, width=32, bins=32, lr=3e-4, tok=0.1, at=None, again=0, sees=0, pad=None)
+DEFAULT = dict(size=64, window=8, extra=7, width=32, bins=32, lr=3e-4, tok=0.1, at=None, again=0, sees=0, pad=None, stride=1)
 TOK_BETA, TOK_CLAMP = 0.99, 30.0   # as online.py's (task 00144): the running mean of the gradient's square; the largest step in toks
 
 
@@ -73,6 +77,12 @@ def pair(logits):
     nb = torch.where(best == 0, torch.ones_like(best), torch.where(best == K - 1, torch.full_like(best, K - 2), nb))
     pb, pn = p.gather(1, best), p.gather(1, nb)
     return ((pb * best + pn * nb) / ((pb + pn) * (K - 1)))[:, 0]
+
+
+def expected(logits):
+    """Every pixel's expected value in 0 .. 1 from chances over bins [B, K, H, W] (the universal model's `mean`)."""
+    K = logits.shape[1]
+    return (logits.softmax(1) * torch.arange(K, device=logits.device, dtype=logits.dtype).view(1, K, 1, 1)).sum(1) / (K - 1)
 
 
 def to_u8(v):
@@ -132,19 +142,26 @@ class Model(nn.Module):
         c["pad"] = c["pad"] or "circular"
         c["at"] = [int(v) for v in (c["at"] if c["at"] is not None else [c["window"]])]
         self.K, self.E, self.S = int(c["window"]), int(c["extra"]), int(c["size"])
+        self.stride = int(c.get("stride", 1) or 1)
+        self.L = (self.K - 1) * self.stride + 1                          # the frames carried: the window's, and those between them
+        self.idx = [self.L - 1 - (self.K - 1 - i) * self.stride for i in range(self.K)]   # the window's places in them, the oldest first
         if self.S % 4:
             raise ValueError("the frame's size must be a multiple of 4 (the net works at a quarter of it)")
         self.net = Net(self.K * (1 + self.E), int(c["width"]), int(c["bins"]), c["pad"])
         self.tok_state = [0.0, 0]   # state_step's: the running mean of the offsets' gradient's square, the steps so far
 
     def window(self, n=1, device=None):
-        """An empty window for n copies: pictures [n, K, S, S] (grey / 255) and offsets [n, K, 1 + E, S, S], all 0."""
+        """An empty window for n copies: pictures [n, L, S, S] (grey / 255) and offsets [n, L, 1 + E, S, S], all 0.
+        L is the window's K frames, or with a stride the (K - 1) x stride + 1 frames from its oldest to its newest."""
         d = device or next(self.parameters()).device
-        return torch.zeros((n, self.K, self.S, self.S), device=d), torch.zeros((n, self.K, 1 + self.E, self.S, self.S), device=d)
+        return torch.zeros((n, self.L, self.S, self.S), device=d), torch.zeros((n, self.L, 1 + self.E, self.S, self.S), device=d)
 
     def forward(self, pics, offs):
-        """The chances of the next frame's bins [B, bins, S, S] from a window: pictures [B, K, S, S], offsets
-        [B, K, 1 + E, S, S]. A frame's channels: the picture plus the offset's first channel, then the others."""
+        """The chances of the next frame's bins [B, bins, S, S] from a window: pictures [B, L, S, S], offsets
+        [B, L, 1 + E, S, S] (with a stride the net reads every stride-th of them, the newest among them). A frame's
+        channels: the picture plus the offset's first channel, then the others."""
+        if self.stride > 1:
+            pics, offs = pics[:, self.idx], offs[:, self.idx]
         x = torch.cat([pics[:, :, None] + offs[:, :, :1], offs[:, :, 1:]], 2)
         return self.net(x.flatten(1, 2))
 
@@ -159,14 +176,22 @@ class Model(nn.Module):
         return m
 
     @torch.no_grad()
-    def dream(self, pics, offs, H):
+    def dream(self, pics, offs, H, decode="pair"):
         """The true dream: from windows (pictures [B, K, S, S], offsets [B, K, 1 + E, S, S]) the net goes on by itself
         for H ticks; every new picture joins its window with no offset. Returns u8 [B, H, S, S]; the windows given stay
-        as they are."""
+        as they are. decode "mean" (task 00154): every pixel's expected value in place of the sharp one, and it joins
+        the window as it is, not rounded to a grey level: a soft rim can say how far a disc is between two pixels."""
         out = torch.zeros((pics.shape[0], H, self.S, self.S), dtype=torch.uint8, device=pics.device)
         for h in range(H):
-            out[:, h] = to_u8(pair(self(pics, offs)))
-            pics, offs = slide(pics, offs, out[:, h])
+            logits = self(pics, offs)
+            if decode == "mean":
+                v = expected(logits)
+                out[:, h] = to_u8(v)
+                pics = torch.cat([pics[:, 1:], v[:, None].to(pics.dtype)], 1)
+                offs = torch.cat([offs[:, 1:], torch.zeros_like(offs[:, :1])], 1)
+            else:
+                out[:, h] = to_u8(pair(logits))
+                pics, offs = slide(pics, offs, out[:, h])
         return out
 
 
@@ -228,6 +253,8 @@ def check(mc, steps, freeze_at, dreams, dreams_from):
         raise ValueError("without a correction the extra channels stay 0: --extra 0 with --tok 0 (and with --sees)")
     if int(mc["again"]) < 0:
         raise ValueError("--again: 0 or more times")
+    if int(mc.get("stride", 1)) < 1 or (int(mc.get("stride", 1)) > 1 and not mc["sees"]):
+        raise ValueError("--stride: 1 or more ticks between the window's frames; above 1 it is built for a net that sees (--sees 1)")
     if freeze_at and not 0 < freeze_at < steps:
         raise ValueError("--freeze_at is a tick before the life's last")
     if dreams and (len(dreams) != 2 or min(dreams) < 1 or not (freeze_at or dreams_from)):
@@ -237,12 +264,15 @@ def check(mc, steps, freeze_at, dreams, dreams_from):
 
 
 def life(config, seed, out, steps=60000, device=None, log_every=1000, save_every=10000, freeze_at=0, dreams=(), dreams_from=0,
-         pred_record=160, pred_every=20, init=None, **cfg):
+         pred_record=160, pred_every=20, init=None, env_set=None, **cfg):
     """One watching life of a model that only dreams. Returns the model. init: a checkpoint whose weights (and the
-    offsets' usual gradient size) start the life; the world starts at its first tick."""
+    offsets' usual gradient size) start the life; the world starts at its first tick. env_set: settings of the
+    config's world to change (task 00154: {"slow": 4})."""
     from world import make_config, make_world
     device = device or ("cuda" if torch.cuda.is_available() else "cpu")
     c = json.load(open(config)) if isinstance(config, str) else config
+    if env_set:
+        c = dict(c, env=dict(c["env"], **env_set))
     env = make_config(c["env"], auto_reset=True)
     dreams = [int(v) for v in dreams]
     want = dict(DEFAULT, **cfg)
@@ -274,8 +304,9 @@ def life(config, seed, out, steps=60000, device=None, log_every=1000, save_every
     acc, t0, total, last = dict(zero), time.time(), None, None
     see, true = dict(tick=[], real=[], pred=[]), dict(tick=[], pred=[])
     d0 = dreams_from or freeze_at
-    print("out: %s\nparams: %d  window %d  extra channels %d  the offsets' step %g at %s%s%s" % (
-        out, info["params"], K, model.E, tok, "all places" if 0 in mc["at"] else "place %s" % " and ".join(str(v) for v in mc["at"]),
+    print("out: %s\nparams: %d  window %d%s  extra channels %d  the offsets' step %g at %s%s%s" % (
+        out, info["params"], K, " (its frames %d ticks apart)" % model.stride if model.stride > 1 else "", model.E, tok,
+        "all places" if 0 in mc["at"] else "place %s" % " and ".join(str(v) for v in mc["at"]),
         "  frame made again x%d" % again if again else "", "  SEES its frames" if sees else ""), flush=True)
     save(model, os.path.join(out, "ckpt_%08d.pt" % 0))
     model.train()
@@ -357,8 +388,11 @@ class Watcher:
     dream leaves the windows as they are. The body is not predicted: a dream's bodies are the last real one."""
     name, S, temp, dice, peak = "dreamcnn", 1, None, 0, False
 
-    def __init__(self, run, step=None, device=None):
+    def __init__(self, run, step=None, device=None, decode="pair"):
         device = device or ("cuda" if torch.cuda.is_available() else "cpu")
+        if decode not in ("pair", "mean"):
+            raise ValueError("a dream is decoded pair (sharp) or mean (every pixel's expected value, fed back as it is)")
+        self.decode = decode
         self.model = load(os.path.join(run, "ckpt_final.pt" if step is None else "ckpt_%08d.pt" % step), device)
         self.device, self.params = str(device), n_params(self.model)
         self.places = self.model.places().to(device)
@@ -402,13 +436,13 @@ class Watcher:
         b = np.repeat(self.body[:, None], H, 1)
         if not frames:
             return None, b
-        return self.model.dream(self.pics, self.offs, H).cpu().numpy(), b
+        return self.model.dream(self.pics, self.offs, H, self.decode).cpu().numpy(), b
 
     def close(self):
         pass
 
 
-def score(run, step, sets=("work",), parts=("regular", "drift"), home_starts=None, name=None, device=None, out_dir=None):
+def score(run, step, sets=("work",), parts=("regular", "drift"), home_starts=None, name=None, device=None, out_dir=None, horizon=None, decode="pair"):
     """wm_measures' numbers through the adapter, in the token model's files (RUN/wm/step_<N>_pair_<set>.json): the
     picture is decoded with pair, as the universal model's. step None: the life's last weights (ckpt_final.pt), kept
     under the life's last tick with learning weights."""
@@ -419,8 +453,8 @@ def score(run, step, sets=("work",), parts=("regular", "drift"), home_starts=Non
     at = int(step if step is not None else on.get("freeze_at") or on["steps"])
     out = {}
     for which in sets:
-        out[which] = W.score(run, at, "pair", which, tuple(parts), model=Watcher(run, step, device), out_dir=out_dir,
-                             home_starts=home_starts if which == "home" else None, name=name)
+        out[which] = W.score(run, at, decode, which, tuple(parts), model=Watcher(run, step, device, decode), out_dir=out_dir,
+                             home_starts=home_starts if which == "home" else None, name=name, **(dict(H=int(horizon)) if horizon else {}))
     return out
 
 
@@ -439,6 +473,7 @@ def main():
     p.add_argument("--pred_every", type=int, default=20)
     p.add_argument("--init")
     p.add_argument("--device")
+    p.add_argument("--set", action="append", default=[], metavar="env.KEY=VALUE", help="a setting of the config's world (env.slow=4)")
     for k, v in DEFAULT.items():
         if k == "at":
             p.add_argument("--at", type=int, nargs="+")
@@ -455,17 +490,25 @@ def main():
     p.add_argument("--name")
     p.add_argument("--out")
     p.add_argument("--chunk", type=int)
+    p.add_argument("--horizon", type=int, help="dreamed ticks of the exam (32)")
+    p.add_argument("--decode", default="pair", choices=("pair", "mean"), help="the dream's frames: sharp, or every pixel's expected value fed back as it is")
     p.add_argument("--device")
     a = ap.parse_args()
     if a.cmd == "life":
         cfg = {k: getattr(a, k) for k in DEFAULT if k != "size" and getattr(a, k) is not None}
+        env_set = {}
+        for item in a.set:
+            key, _, val = item.partition("=")
+            if not key.startswith("env.") or not val:
+                raise SystemExit("--set takes a setting of the world: env.KEY=VALUE")
+            env_set[key[4:]] = json.loads(val)
         life(a.config, a.seed, a.out, a.steps, a.device, freeze_at=a.freeze_at, dreams=a.dreams, dreams_from=a.dreams_from,
-             pred_record=a.pred_record, pred_every=a.pred_every, init=a.init, **cfg)
+             pred_record=a.pred_record, pred_every=a.pred_every, init=a.init, env_set=env_set, **cfg)
     else:
         if a.chunk:
             import wm_measures as W
             W.CHUNK = a.chunk
-        for which, r in score(a.run, a.step, a.set, a.parts, a.home_starts, a.name, a.device, a.out).items():
+        for which, r in score(a.run, a.step, a.set, a.parts, a.home_starts, a.name, a.device, a.out, a.horizon, a.decode).items():
             print(which, "next-frame skill %.3f" % r["regular"]["next"]["skill"] if "regular" in r else "", r.get("seconds"))
 
 
