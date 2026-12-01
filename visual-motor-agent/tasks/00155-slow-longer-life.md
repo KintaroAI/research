@@ -1,7 +1,7 @@
 # Task 00155: A Slowed Life Run Twice, and Run for as Much World Time (experiment vm-00142)
 
 **Date:** 2026-12-01
-**Status:** Complete (2026-12-01), pending tag `exp/vm-00142` (the owner's word of 2026-12-01: "yes lets do #1 and #2"; #2 was this step, proposed at the end of vm-00141; the report: `../00142-slow-longer-life/README.md`)
+**Status:** Complete, tagged `exp/vm-00142` (2026-12-01; the owner's word of 2026-12-01: "yes lets do #1 and #2"; #2 was this step, proposed at the end of vm-00141; the report: `../00142-slow-longer-life/README.md`)
 
 ## Context
 

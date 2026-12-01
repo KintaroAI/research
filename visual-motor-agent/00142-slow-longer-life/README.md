@@ -2,7 +2,7 @@
 
 **Date:** 2026-12-01
 **Status:** Complete (seed 1; three runs of each life to 60,000 ticks, one to 240,000: a look, not a measurement)
-**Source:** `dev/` (pending tag `exp/vm-00142`; no new code: vm-00141's)
+**Source:** `exp/vm-00142` (code: `visual-motor-agent/dev/`; no new code: vm-00141's)
 **Outputs:** `~/data/research/visual-motor-agent/exp_00142/`
 **Task plan:** [`../tasks/00155-slow-longer-life.md`](../tasks/00155-slow-longer-life.md)
 
