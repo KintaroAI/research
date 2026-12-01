@@ -1,7 +1,7 @@
 # Task 00154: A Slower World (experiment vm-00141)
 
 **Date:** 2026-11-30
-**Status:** Complete (2026-11-30), pending tag `exp/vm-00141` (seed 1, one run a life: a look; the report: `../00141-slow-world/README.md`)
+**Status:** Complete, tagged `exp/vm-00141` (2026-11-30, tagged 2026-12-01; seed 1, one run a life: a look; the report: `../00141-slow-world/README.md`)
 
 ## Context
 

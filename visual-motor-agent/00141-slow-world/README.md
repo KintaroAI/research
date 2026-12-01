@@ -2,7 +2,7 @@
 
 **Date:** 2026-11-30
 **Status:** Complete (seed 1, one run a life: a look, not a measurement)
-**Source:** `dev/` (pending tag `exp/vm-00141`)
+**Source:** `exp/vm-00141` (code: `visual-motor-agent/dev/`)
 **Outputs:** `~/data/research/visual-motor-agent/exp_00141/`
 **Task plan:** [`../tasks/00154-slow-world.md`](../tasks/00154-slow-world.md)
 
