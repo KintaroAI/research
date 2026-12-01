@@ -1,7 +1,7 @@
 # Task 00156: Which Window a Slowed World Needs (experiment vm-00143)
 
 **Date:** 2026-12-01
-**Status:** Complete, pending tag (2026-12-01; the owner's word of 2026-12-01: "do #1 and lest do #2"; #1 was committing vm-00142, #2 this step, proposed at the end of vm-00142; the report: `../00143-slow-which-window/README.md`)
+**Status:** Complete, tagged `exp/vm-00143` (2026-12-01; the owner's word of 2026-12-01: "do #1 and lest do #2"; #1 was committing vm-00142, #2 this step, proposed at the end of vm-00142; the report: `../00143-slow-which-window/README.md`)
 
 ## Context
 

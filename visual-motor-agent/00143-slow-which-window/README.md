@@ -2,7 +2,7 @@
 
 **Date:** 2026-12-01
 **Status:** Complete (seed 1; four lives of 240,000 ticks beside vm-00142's two, one run each: a look, not a measurement)
-**Source:** `dev/` (pending tag `exp/vm-00143`; no new code: vm-00141's)
+**Source:** `exp/vm-00143` (code: `visual-motor-agent/dev/`; no new code: vm-00141's)
 **Outputs:** `~/data/research/visual-motor-agent/exp_00143/`
 **Task plan:** [`../tasks/00156-slow-which-window.md`](../tasks/00156-slow-which-window.md)
 
