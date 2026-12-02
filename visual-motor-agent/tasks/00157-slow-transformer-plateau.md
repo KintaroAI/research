@@ -1,7 +1,7 @@
 # Task 00157: The Transformer in a Slowed World, Run Long: Does It Keep Learning? (experiment vm-00144)
 
 **Date:** 2026-12-01
-**Status:** Complete, pending tag (2026-12-01; the owner's word of 2026-12-01 to my proposal at the end of vm-00143: "yes to both and we need to understand if transformer keep learning or there is a plateu happening"; the report: `../00144-slow-transformer-plateau/README.md`)
+**Status:** Complete, tagged `exp/vm-00144` (2026-12-02; the owner's word of 2026-12-01 to my proposal at the end of vm-00143: "yes to both and we need to understand if transformer keep learning or there is a plateu happening"; the report: `../00144-slow-transformer-plateau/README.md`)
 
 ## Context
 

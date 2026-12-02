@@ -2,7 +2,7 @@
 
 **Date:** 2026-12-01
 **Status:** Complete (seed 1; two lives of 240,000 ticks, one run each: a look, not a measurement)
-**Source:** `dev/` (pending tag `exp/vm-00144`; no new code: vm-00141's)
+**Source:** `exp/vm-00144` (code: `visual-motor-agent/dev/`; no new code: vm-00141's)
 **Outputs:** `~/data/research/visual-motor-agent/exp_00144/`
 **Task plan:** [`../tasks/00157-slow-transformer-plateau.md`](../tasks/00157-slow-transformer-plateau.md)
 
