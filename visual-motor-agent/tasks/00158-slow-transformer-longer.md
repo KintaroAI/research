@@ -1,7 +1,7 @@
 # Task 00158: The Transformer in a Slowed World, Another Seed and Twice as Long (experiment vm-00145)
 
 **Date:** 2026-12-02
-**Status:** Complete, pending tag (2026-12-03; the owner's word of 2026-12-02 to my proposal at the end of vm-00144: "#2 lets do that as well (480k ticks)"; the report: `../00145-slow-transformer-longer/README.md`)
+**Status:** Complete, tagged `exp/vm-00145` (2026-12-03; the owner's word of 2026-12-02 to my proposal at the end of vm-00144: "#2 lets do that as well (480k ticks)"; the report: `../00145-slow-transformer-longer/README.md`)
 
 ## Context
 

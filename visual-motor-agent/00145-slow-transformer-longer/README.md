@@ -2,7 +2,7 @@
 
 **Date:** 2026-12-02 (the seed-2 life), 2026-12-03 (the seed-1 life)
 **Status:** Complete (2026-12-03; two lives, one run each: a look, not a measurement). The seed-2 life (the owner's word) was written up and read by an independent reader on 2026-12-02; the seed-1 life (mine) ended in the night after, and its parts were read by a second independent reader. Both readers' findings are worked in; the rewritten parts were not read again
-**Source:** `dev/` (pending tag; no new code: vm-00141's)
+**Source:** `exp/vm-00145` (code: `visual-motor-agent/dev/`; no new code: vm-00141's)
 **Outputs:** `~/data/research/visual-motor-agent/exp_00145/`
 **Task plan:** [`../tasks/00158-slow-transformer-longer.md`](../tasks/00158-slow-transformer-longer.md)
 
