@@ -206,6 +206,55 @@ def attn_allow(cfg):
     return allow
 
 
+def slot_cells(t, k):
+    """The cells slot k of uni_slot_table's t covers on the patch grid (task 00159): (first row, last row, first column,
+    last column); a patch its own cell, a pyramid summary its block; None for a slot without a place (body, move)."""
+    if t["kind"][k] == 1:
+        return int(t["r"][k]), int(t["r"][k]), int(t["c"][k]), int(t["c"][k])
+    if t["kind"][k] == 2:
+        b = 2 ** int(t["level"][k])
+        return int(t["r"][k]) * b, int(t["r"][k]) * b + b - 1, int(t["c"][k]) * b, int(t["c"][k]) * b + b - 1
+    return None
+
+
+def attn_past(cfg):
+    """The tube through the past (task 00159; vm_attn_past in vm_agent.h): past [nt, nt] bool, a token of slot q may
+    attend to a token of slot k of an EARLIER step; None without model.attn_tube (the keys of earlier steps are then
+    attn_allow's, as those of the reader's own step always are). A token is about what its slot holds and about what it
+    predicts, the next slot (the last slot, the move, predicts the next step's body). With attn_tube = W and
+    R = (W - 1) // 2, slot q reads slot k of an earlier step if k is the body or the move, or what q predicts has no
+    place (the move, the next body), or the cells of k or of what k predicts lie within R rows and columns of the cells
+    of what q predicts. No wrap at the frame's edge."""
+    W = cfg.get("attn_tube", 0)
+    if not cfg.get("universal") or W <= 0:
+        return None
+    R = (W - 1) // 2
+    t = uni_slot_table(cfg)
+    nt = len(t["kind"])
+    cells = [slot_cells(t, k) for k in range(nt)] + [None]
+
+    def near(a, b):   # two sets of cells within R rows and columns of each other
+        return b is not None and b[0] <= a[1] + R and b[1] >= a[0] - R and b[2] <= a[3] + R and b[3] >= a[2] - R
+
+    past = np.ones((nt, nt), bool)
+    for q in range(nt):
+        aim = cells[q + 1]                                    # what q predicts
+        for k in range(nt):
+            if aim is not None and t["kind"][k] not in (0, 3):
+                past[q, k] = near(aim, cells[k]) or near(aim, cells[k + 1])
+    return past
+
+
+def attn_ages(cfg, T):
+    """The ages a token may read (task 00159, model.attn_ages; vm_attn_age_mask): bool [T], index a = a key a steps back
+    is read at all (index 0, the own step, always). 0: every age; N > 0: only the last N steps; -1: only ages that are
+    powers of two. None when no age is left out."""
+    n = cfg.get("attn_ages", 0)
+    if not n:
+        return None
+    return np.array([a == 0 or (a <= n if n > 0 else a & (a - 1) == 0) for a in range(T)])
+
+
 def uni_shapes(cfg):
     d, on = cfg["d_model"], uni_on(cfg)
     if not on:
@@ -659,9 +708,14 @@ def forward_uni(P, cfg, images, drives, actions, ep_start, step_mask=None, state
     first = np.repeat(ss, nt, axis=1) * nt                                         # first token each token sees
     idx = np.arange(T * nt)
     mask = (idx[None, None, :] <= idx[None, :, None]) & (idx[None, None, :] >= first[:, :, None])
-    allow = attn_allow(cfg)
-    if allow is not None:   # attention regions (task 00044): by the slots of query and key
-        mask = mask & allow[idx[:, None] % nt, idx[None, :] % nt][None]
+    allow, past = attn_allow(cfg), attn_past(cfg)
+    if allow is not None or past is not None:   # attention regions (task 00044): by the slots of query and key; task
+        own = np.ones((nt, nt), bool) if allow is None else allow   # 00159: a key of an earlier step by the tube's table
+        by_slot = lambda a: a[idx[:, None] % nt, idx[None, :] % nt]
+        mask = mask & np.where(step[:, None] == step[None, :], by_slot(own), by_slot(own if past is None else past))[None]
+    ages = attn_ages(cfg, T)
+    if ages is not None:   # task 00159: only the earlier steps of these ages
+        mask = mask & ages[np.clip(step[:, None] - step[None, :], 0, None)][None]
     if step_mask is not None:
         seen = np.repeat(np.asarray(step_mask, bool), nt, axis=1)                   # [S, T nt]
         mask = mask & (~seen[:, :, None] | seen[:, None, :])

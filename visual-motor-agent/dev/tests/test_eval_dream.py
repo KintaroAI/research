@@ -22,8 +22,9 @@ import eval_dream  # noqa: E402
 
 
 @pytest.mark.parametrize("extra", [dict(), dict(uni_sum=2), dict(uni_sum=1, attn_win=1), dict(uni_pyr=2, attn_win=1),
-                                   dict(uni_pyr=2, attn_win=1, sum_thumb=1)],
-                         ids=["plain", "R2", "W1_R1", "W1_pyr2", "W1_pyr2_thumb"])
+                                   dict(uni_pyr=2, attn_win=1, sum_thumb=1), dict(uni_pyr=2, sum_thumb=1, attn_tube=3),
+                                   dict(attn_tube=1)],
+                         ids=["plain", "R2", "W1_R1", "W1_pyr2", "W1_pyr2_thumb", "pyr2_thumb_tube3", "tube1"])
 def test_dream_step_is_sequential_decoding(extra):
     agent = agent_lib.Agent(dict(SMALL_UNI, gray=1, in_bins=1, **extra), seed=5)
     m = cuda_lib.CudaModel(agent)

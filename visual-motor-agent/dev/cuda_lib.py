@@ -205,6 +205,14 @@ class CudaModel:
         _check(lib().vmc_set_batch(self.handle, S, *[None if x is None else _p(x, ct) for x, ct in zip(a, cts)], full),
                "set_batch")
 
+    def tube_dense(self, on=True):
+        """Task 00159: a model with model.attn_tube computes only the tube's pairs; on=True switches it to the masked dense
+        attention (every pair computed and masked), which gives the same numbers to rounding: for tests and timing.
+        Returns whether the model has a tube."""
+        fn = lib().vmc_set_tube_dense
+        fn.restype, fn.argtypes = C.c_int, [C.c_void_p, C.c_int]
+        return bool(fn(self.handle, int(bool(on))))
+
     def set_uni_inputs(self, images, drives):
         """The universal model's token inputs (frames [S, ctx, H, W, 3], bodies [S, ctx, 2]) for the current batch,
         instead of its own; the targets stay the batch's (self-forcing, task 00039). Cleared by the next set_batch."""

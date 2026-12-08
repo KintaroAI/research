@@ -84,7 +84,15 @@ MODELS = {"basic": dict(BASIC), "basic_hidden_head": dict(BASIC, pi_hidden=128),
                                             uni_pyr=3),
           # task 00049: summaries with thumbnails
           "universal_gray_inbins_thumb": dict(BASIC, patch=8, universal=1, bins=32, gray=1, in_bins=1, attn_win=1,
-                                              uni_pyr=3, sum_thumb=1)}
+                                              uni_pyr=3, sum_thumb=1),
+          # task 00159: a tube through the past
+          "universal_gray_inbins_tube": dict(BASIC, patch=8, universal=1, bins=32, gray=1, in_bins=1, uni_pyr=3,
+                                             sum_thumb=1, attn_tube=3),
+          "small_universal_tube": dict(SMALL, patch=8, universal=1, bins=8, in_bins=1, attn_tube=1),
+          # task 00159: only some of the earlier steps (the last 3; those 1, 2, 4, ... back)
+          "small_universal_tube_last3": dict(SMALL, patch=8, universal=1, bins=8, in_bins=1, attn_tube=3, attn_ages=3),
+          "universal_gray_inbins_tube_log": dict(BASIC, patch=8, universal=1, bins=32, gray=1, in_bins=1, uni_pyr=3,
+                                                 sum_thumb=1, age_key=1, attn_tube=1, attn_ages=-1)}
 LOSSES = {"detached": dict(PC), "move_into_features": dict(PC, pi_detach=0),
           "scaled_prediction": dict(PC, pred_backbone_scale=0.3, drive_coef=0.5, move_coef=1.5),
           "no_move": dict(PC, move_coef=0.0),
@@ -264,7 +272,8 @@ def test_planner_calls_match_cpp(setup):
                                    "small_universal_inbins", "small_universal_split", "universal_gray_inbins_split",
                                    "universal_gray_inbins_split_pg", "universal_gray_inbins_checker",
                                    "universal_gray_inbins_hier", "small_universal_hier", "universal_gray_inbins_pyr",
-                                   "universal_gray_inbins_thumb"])
+                                   "universal_gray_inbins_thumb", "universal_gray_inbins_tube", "small_universal_tube",
+                                   "small_universal_tube_last3", "universal_gray_inbins_tube_log"])
 def test_uni_candidates_match_full_pass(model):
     """The instinct's fast path (task 00026): each candidate's predicted next hunger from the move token alone, against
     the full forward pass with that candidate as the window's last move."""

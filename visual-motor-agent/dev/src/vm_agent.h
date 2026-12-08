@@ -94,6 +94,13 @@ typedef struct {
                         //     (VC one larger, the move's channel after it). Its input is blank (0.5): a move's label is known only
                         //     after the next prediction. The move token predicts it; its target is the frame's prev_reward slot
                         //     (unused by the universal model otherwise). 0 = off
+    int attn_tube;      // universal: W > 0 (odd) = a tube through the past (task 00159): a token still reads every earlier
+                        //     token of its own step, and of the earlier steps only the body, the move and the tokens that hold
+                        //     or predict something within (W - 1) / 2 cells of what it predicts itself (vm_attn_past); the
+                        //     tokens that predict the move or the next body read everything. 0 = off
+    int attn_ages;      // universal with attn_tube (task 00159): which earlier steps a token reads at all, by their age
+                        //     (its own step less the key's). 0 = every one; N > 0 = only the last N; -1 = only those whose
+                        //     age is a power of two (1, 2, 4, 8, ... back). Every token, the predictors of the move too.
 } VMConfig;
 #define VM_UNI_EXTRA 5   // uni_chan: the value positions after a patch's: the body's 2, the move's 3 (task 00075); body_label: + 1
 
@@ -275,6 +282,53 @@ static inline int vm_attn_allow(const VMConfig* c, unsigned char* allow) {
         }
     return nt;
 }
+// The cells a slot covers on the patch grid (task 00159): a patch its own, a pyramid summary its block's (rows r0..r1,
+// columns c0..c1). Returns 0 for a slot without a place (the body, the move).
+static inline int vm_slot_cells(const VMSlot* s, int* r0, int* r1, int* c0, int* c1) {
+    if (s->kind == 1) { *r0 = *r1 = s->r; *c0 = *c1 = s->c; return 1; }
+    if (s->kind != 2) return 0;
+    const int b = 1 << s->lev;
+    *r0 = s->r * b; *r1 = *r0 + b - 1; *c0 = s->c * b; *c1 = *c0 + b - 1;
+    return 1;
+}
+// The tube through the past (task 00159, attn_tube = W, R = (W - 1) / 2): past[q * nt + k] = 1 if a token of slot q may
+// attend to a token of slot k of an EARLIER step (a key of the reader's own step is vm_attn_allow's matter). A token is
+// about what its slot holds and about what it predicts, the next slot (the move, the last slot, predicts the next step's
+// body). Slot q reads slot k of an earlier step if k is the body or the move; or if what q predicts has no place (the
+// move, the next body: their predictors see the whole view); or if the cells of k, or of what k predicts, lie within R
+// rows and columns of the cells of what q predicts. No wrap at the frame's edge. Returns nt, or 0 without a tube (past
+// untouched; past may be NULL to ask only for nt).
+static inline int vm_attn_past(const VMConfig* c, unsigned char* past) {
+    if (!c->universal || c->patch <= 0 || c->attn_tube <= 0) return 0;
+    const int nt = vm_uni_nt(c), R = (c->attn_tube - 1) / 2;
+    if (!past) return nt;
+    VMSlot* sl = (VMSlot*)malloc(sizeof(VMSlot) * nt);
+    vm_uni_layout(c, sl);
+    for (int q = 0; q < nt; q++) {
+        int a0 = 0, a1 = 0, b0 = 0, b1 = 0;
+        const int placed = q + 1 < nt && vm_slot_cells(&sl[q + 1], &a0, &a1, &b0, &b1);
+        for (int k = 0; k < nt; k++) {
+            int ok = sl[k].kind == 0 || sl[k].kind == 3 || !placed;
+            for (int j = k; j <= k + 1 && j < nt && !ok; j++) {   // k's own cells, then the cells of what it predicts
+                int r0, r1, c0, c1;
+                if (vm_slot_cells(&sl[j], &r0, &r1, &c0, &c1))
+                    ok = r0 <= a1 + R && r1 >= a0 - R && c0 <= b1 + R && c1 >= b0 - R;
+            }
+            past[q * nt + k] = (unsigned char)ok;
+        }
+    }
+    free(sl);
+    return nt;
+}
+// The ages a token may read (task 00159, attn_ages): bit a set = a key a steps back is read (bit 0, the own step,
+// always). Ages of 64 and more are not read when any age is left out.
+static inline unsigned long long vm_attn_age_mask(const VMConfig* c) {
+    if (c->attn_ages == 0) return ~0ull;
+    unsigned long long m = 1ull;
+    for (int a = 1; a < 64; a++)
+        if (c->attn_ages > 0 ? a <= c->attn_ages : (a & (a - 1)) == 0) m |= 1ull << a;
+    return m;
+}
 // attn_split / attn_overlap / attn_win / uni_sum valid for this config
 static inline int vm_attn_valid(const VMConfig* c) {
     if (c->attn_split < 0 || c->attn_overlap < 0 || c->attn_win < 0 || c->uni_sum < 0) return 0;
@@ -287,6 +341,11 @@ static inline int vm_attn_valid(const VMConfig* c) {
     if (c->img_w < 0) return 0;
     if (c->uni_chan < 0 || c->uni_chan > 1 || (c->uni_chan && (!c->universal || !c->in_bins))) return 0;
     if (c->body_label < 0 || c->body_label > 1 || (c->body_label && (!c->universal || !c->uni_chan || c->state))) return 0;   // 00109
+    if (c->attn_tube < 0 || (c->attn_tube > 0 && (c->attn_tube % 2 == 0 || !c->universal || c->patch <= 0 ||   // task 00159
+                                                  c->attn_split > 1 || c->attn_win > 0 || c->uni_sum > 0 || c->sum_only ||
+                                                  c->band_n || c->state || c->img_w > 0)))
+        return 0;
+    if (c->attn_ages < -1 || (c->attn_ages != 0 && (c->attn_tube <= 0 || c->ctx > 64))) return 0;
     if (c->img_w > 0 && (!c->universal || c->patch <= 0 || c->img_w % c->patch || c->attn_split > 1 || c->attn_win ||
                          c->uni_sum || c->band_cols == 2))   // task 00064
         return 0;
@@ -383,6 +442,9 @@ void  vm_set_threads(int n);
 int   vm_get_threads(void);
 
 // ---- acting ----
+// The tube's table (task 00159): out [nt * nt] bytes, a token of slot q may attend to slot k of an earlier step if
+// out[q * nt + k]; out may be NULL. Returns nt, 0 for a config without a tube, -1 for one that is not valid.
+int   vm_attn_past_table(const VMConfig* cfg, unsigned char* out);
 void* vm_ctx_create(void* agent, int n_envs, uint64_t seed);
 void  vm_ctx_free(void* ctx);
 void  vm_ctx_reset(void* ctx, const uint8_t* mask); // restart contexts of envs with mask[i] != 0 (NULL = all + phase)

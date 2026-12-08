@@ -44,6 +44,8 @@ def logits_on(P, cfg, img, drv, act, device):
     if not cfg.get("age_key", 0):
         h = h + P["wpe"][:T][None, :, None]
     h = h.reshape(S, T * nt, -1)
+    if cfg.get("attn_tube"):
+        raise ValueError("letter_ce does not know model.attn_tube (task 00159)")
     mask = torch.ones(T * nt, T * nt, dtype=torch.bool, device=device).tril()
     allow = ref.attn_allow(cfg)
     if allow is not None:

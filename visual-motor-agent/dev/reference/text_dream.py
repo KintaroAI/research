@@ -54,6 +54,8 @@ class Uni:
         if c.get("sum_thumb"):                                                   # task 00049: they carry thumbnails
             self.m[self.ss] = 1
         self.m[self.nt - 1, :3] = 1
+        if c.get("attn_tube"):
+            raise ValueError("text_dream does not know model.attn_tube (task 00159)")
         al = ref.attn_allow(c)                            # attention regions (task 00044), by slot; None = none
         self.allow = None if al is None else torch.tensor(al, device=device)
         self.device = device

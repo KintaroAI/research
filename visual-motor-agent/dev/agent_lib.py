@@ -30,7 +30,8 @@ class VMConfig(C.Structure):
                  ("uni_pyr", C.c_int), ("sum_thumb", C.c_int), ("sum_only", C.c_int),
                  ("band_n", C.c_int), ("band_k", C.c_int), ("band_cols", C.c_int), ("band_win", C.c_int), ("age_key", C.c_int), ("img_w", C.c_int), ("uni_chan", C.c_int),
                  ("state", C.c_int),   # task 00104
-                 ("body_label", C.c_int)]   # task 00109
+                 ("body_label", C.c_int),   # task 00109
+                 ("attn_tube", C.c_int), ("attn_ages", C.c_int)]    # task 00159
 
 
 class PPOConfig(C.Structure):
@@ -63,7 +64,8 @@ DEFAULT_MODEL = dict(img=64, c1=16, c2=32, c3=32, feat=128, d_model=128, n_layer
                      pred_residual=0, pred_skip=0, inv_hidden=0, dyn_hidden=0, one_frame=0, pi_hidden=0, patch=0,
                      act_token=0, universal=0, bins=32, gray=0, in_bins=0, attn_split=0, attn_overlap=0, attn_pred_global=0, attn_cols=0,
                      attn_checker=0, attn_win=0, uni_sum=0,
-                     uni_pyr=0, sum_thumb=0, sum_only=0, band_n=0, band_k=0, band_cols=0, band_win=0, age_key=0, img_w=0, uni_chan=0, state=0, body_label=0)
+                     uni_pyr=0, sum_thumb=0, sum_only=0, band_n=0, band_k=0, band_cols=0, band_win=0, age_key=0, img_w=0, uni_chan=0, state=0, body_label=0,
+                     attn_tube=0, attn_ages=0)
 
 DEFAULT_PPO = dict(gamma=0.99, lam=0.95, clip_eps=0.2, vf_coef=0.5, ent_coef=0.01, pred_coef=0.0, drive_coef=0.0,
                    pred_backbone_scale=1.0, max_grad_norm=0.5, lr=2.5e-4, beta1=0.9, beta2=0.999, adam_eps=1e-5,
@@ -134,6 +136,22 @@ def uni_layout(cfg):
                 move=len(kind) - 1)
 
 
+def attn_past(cfg):
+    """The tube's table as the C++ model builds it (task 00159; vm_attn_past): bool [nt, nt], a token of slot q may attend
+    to a token of slot k of an earlier step; None without model.attn_tube. cfg: a model config (missing keys: defaults).
+    Raises ValueError for a config the model refuses."""
+    full = dict(DEFAULT_MODEL, **cfg)
+    st = _struct(VMConfig, full)
+    nt = lib().vm_attn_past_table(C.byref(st), None)
+    if nt < 0:
+        raise ValueError("invalid model config")
+    if nt == 0:
+        return None
+    out = np.zeros((nt, nt), np.uint8)
+    lib().vm_attn_past_table(C.byref(st), out.ctypes.data_as(C.c_void_p))
+    return out.astype(bool)
+
+
 def _struct(cls, values):
     s = cls()
     for name, _ in cls._fields_:
@@ -179,6 +197,7 @@ def _load_lib(path=LIB_PATH):
         "vm_inverse": (None, [vp, i32, vp, vp, vp]),
         "vm_imagine": (None, [vp, i32, i32, vp, vp, vp, vp, vp, vp]),
         "vm_decode": (None, [vp, i32, vp, vp]),
+        "vm_attn_past_table": (i32, [C.POINTER(VMConfig), vp]),
     }
     for name, (res, args) in sig.items():
         if not hasattr(lib, name):   # an older build without this function (e.g. one a running experiment loaded)

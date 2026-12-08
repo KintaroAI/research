@@ -341,15 +341,27 @@ static void layernorm_bwd(float* dinp, float* dw, float* db, const float* dout, 
     }
 }
 
+// A key (token index `key`, nt tokens a step) may be attended to by a reader of step st: a key of the reader's own step
+// by the table al, one of an earlier step by ap (task 00159; without a tube ap is al). A table that is NULL allows all.
+// ages (task 00159, attn_ages): bit a set = a key a steps back may be read at all.
+static inline bool key_seen(const unsigned char* al, const unsigned char* ap, int nt, int key, int st,
+                            unsigned long long ages = ~0ull) {
+    const int age = st - key / nt;
+    if (age > 0 && ages != ~0ull && (age > 63 || !(ages >> age & 1))) return false;
+    const unsigned char* a = age == 0 ? al : ap;
+    return !a || a[key % nt];
+}
 // Softmax attention of one query over nk keys/values (rows at kb + j*ks, vb + j*vs); weights -> w[0..nk)
 // al (attention regions, task 00044): key j may be attended to only if al[(s0 + j) % nt]; else its weight is 0
 // ab (the age key, task 00062): the score of key j gains ab[st - (s0 + j) / nt], that key's age
+// ap (task 00159): the table for the keys of steps before the reader's (st); al then judges its own step's only
 static void attend_one(const float* q, const float* kb, int ks, const float* vb, int vs, int nk, int hs, float scale,
                        float* w, float* out, const unsigned char* al = nullptr, int nt = 1, int s0 = 0,
-                       const float* ab = nullptr, int st = 0) {
+                       const float* ab = nullptr, int st = 0, const unsigned char* ap = nullptr,
+                       unsigned long long ages = ~0ull) {
     float mx = -FLT_MAX;
     for (int j = 0; j < nk; j++) {
-        if (al && !al[(s0 + j) % nt]) continue;
+        if (!key_seen(al, ap, nt, s0 + j, st, ages)) continue;
         const float* k = kb + (size_t)j * ks;
         float s = 0.f;
         for (int i = 0; i < hs; i++) s += q[i] * k[i];
@@ -360,7 +372,7 @@ static void attend_one(const float* q, const float* kb, int ks, const float* vb,
     }
     float sum = 0.f;
     for (int j = 0; j < nk; j++) {
-        if (al && !al[(s0 + j) % nt]) { w[j] = 0.f; continue; }
+        if (!key_seen(al, ap, nt, s0 + j, st, ages)) { w[j] = 0.f; continue; }
         float e = expf(w[j] - mx); w[j] = e; sum += e;
     }
     float inv = 1.0f / sum;
@@ -375,8 +387,10 @@ static void attend_one(const float* q, const float* kb, int ks, const float* vb,
 // qkv [T, 3d] -> out [T, d]; att [nh, Kmax, Kmax] (row t: weights at columns ss[t]..se[t], se = NULL: ..t).
 // allow (attention regions, task 00044; NULL = none): token t attends to t2 only if allow[(t % nt) * nt + t2 % nt]
 // E (the age key, task 00062; NULL = none): rows [age, d], a head's key its slice as K's; token t's step is t / nt
+// past (task 00159; NULL = none): the table as allow's for the keys of earlier steps, allow then judging the own step's
 static void attention_fwd(float* out, float* att, const float* qkv, const int* ss, const int* se, int T, int Kmax,
-                          int d, int nh, const unsigned char* allow = nullptr, int nt = 1, const float* E = nullptr) {
+                          int d, int nh, const unsigned char* allow = nullptr, int nt = 1, const float* E = nullptr,
+                          const unsigned char* past = nullptr, unsigned long long ages = ~0ull) {
     const int hs = d / nh, d3 = 3 * d;
     const float scale = 1.0f / sqrtf((float)hs);
     std::vector<float> ab(E ? T / nt + 1 : 0);
@@ -394,7 +408,8 @@ static void attention_fwd(float* out, float* att, const float* qkv, const int* s
                 }
             attend_one(q, qkv + (size_t)lo * d3 + d + h * hs, d3, qkv + (size_t)lo * d3 + 2 * d + h * hs, d3,
                        hi - lo + 1, hs, scale, arow + lo, out + (size_t)t * d + h * hs,
-                       allow ? allow + (size_t)(t % nt) * nt : nullptr, nt, lo, E ? ab.data() : nullptr, t / nt);
+                       allow ? allow + (size_t)(t % nt) * nt : nullptr, nt, lo, E ? ab.data() : nullptr, t / nt,
+                       past ? past + (size_t)(t % nt) * nt : nullptr, ages);
         }
 }
 // dqkv += (must be zeroed by caller); datt: scratch [Kmax]
@@ -734,6 +749,7 @@ struct Model {
     VMConfig cfg;
     Dims D;
     std::vector<unsigned char> allow;   // attention regions (task 00044): [ntok * ntok], empty = none
+    std::vector<unsigned char> past;    // the same for the keys of earlier steps: the tube's table (task 00159), else allow's
     std::vector<VMSlot> uslot;          // the universal model's slot layout (tasks 00047, 00048): [ntok]
     long off[NUM_P], sz[NUM_P], n_params = 0;
     std::vector<float> params, grads, wt, m, v;
@@ -961,6 +977,11 @@ static Model* model_new(const VMConfig& cfg) {
         M->allow.resize((size_t)nt * nt);
         vm_attn_allow(&cfg, M->allow.data());
     }
+    M->past = M->allow;
+    if (const int nt = vm_attn_past(&cfg, nullptr)) {   // the tube through the past (task 00159)
+        M->past.resize((size_t)nt * nt);
+        vm_attn_past(&cfg, M->past.data());
+    }
     if (M->D.uni) {
         M->uslot.resize(M->D.ntok);
         vm_uni_layout(&cfg, M->uslot.data());
@@ -1075,7 +1096,8 @@ static void transformer_fwd(const Model* M, Workspace* W, int T, const int* ss, 
         layernorm_fwd(ln1, ln1m, ln1r, x, P + M->off[LN1W] + l * d, P + M->off[LN1B] + l * d, T, d);
         linear_fwd(qkv, ln1, WT + M->off[QKVW] + (size_t)l * 3 * d * d, P + M->off[QKVB] + l * 3 * d, T, d, 3 * d);
         attention_fwd(atty, att, qkv, ss, se, T, K, d, D.nh, M->allow.empty() ? nullptr : M->allow.data(), D.ntok,
-                      M->cfg.age_key ? P + M->off[WPE] : nullptr);
+                      M->cfg.age_key ? P + M->off[WPE] : nullptr, M->past.empty() ? nullptr : M->past.data(),
+                      vm_attn_age_mask(&M->cfg));
         linear_fwd(proj, atty, WT + M->off[APW] + (size_t)l * d * d, P + M->off[APB] + l * d, T, d, d);
         for (int i = 0; i < T * d; i++) res1[i] = x[i] + proj[i];
         layernorm_fwd(ln2, ln2m, ln2r, res1, P + M->off[LN2W] + l * d, P + M->off[LN2B] + l * d, T, d);
@@ -2607,6 +2629,8 @@ static void config_to_header(const VMConfig& c, int* h) {
     h[60] = c.uni_chan;
     h[61] = c.state;   // task 00104
     h[62] = c.body_label;   // task 00109
+    h[63] = c.attn_tube;    // task 00159
+    h[64] = c.attn_ages;
 }
 static void header_to_config(const int* h, VMConfig& c) {
     int k = 2;
@@ -2646,12 +2670,21 @@ static void header_to_config(const int* h, VMConfig& c) {
     c.uni_chan = h[60];
     c.state = h[61];
     c.body_label = h[62];
+    c.attn_tube = h[63];
+    c.attn_ages = h[64];
 }
 
 // =====================================================================================
 // C API
 // =====================================================================================
 extern "C" {
+
+// The tube's table (task 00159; vm_attn_past): out [nt * nt] (may be NULL); returns nt, 0 without a tube, -1 for a
+// config that is not valid.
+int vm_attn_past_table(const VMConfig* cfg, unsigned char* out) {
+    if (!config_valid(*cfg)) return -1;
+    return vm_attn_past(cfg, out);
+}
 
 void* vm_create(const VMConfig* cfg, uint64_t seed) {
     Model* M = model_new(*cfg);

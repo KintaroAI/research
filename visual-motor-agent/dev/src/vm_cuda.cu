@@ -82,7 +82,7 @@ static bool make_dims(const VMConfig& c, Dims& D) {
         D.nsum = D.uni ? vm_uni_nsum(&c) : 0; D.nnot = D.uni ? vm_uni_untargeted(&c) : 0;
         D.age = D.uni ? c.age_key : 0;
         D.st = D.uni ? c.state : 0;
-        if (D.age && c.ctx > 32) return false;   // the softmax kernels keep one lane per age
+        if (D.age && c.ctx > 64) return false;   // the softmax kernels keep a score per age (task 00159: 64, was 32)
         if (!vm_attn_valid(&c)) return false;
         D.ch = (D.uni && c.gray) ? 1 : 3;
         D.V = D.uni ? D.patch * D.patch * D.ch : 0; D.nbin = D.uni ? c.bins : 0;
@@ -359,21 +359,30 @@ __global__ void k_ln_bwd(float* dinp, float* dw, float* db, const float* dout, c
         dx[i] += (dn - dm - nrm * dnm) * r;
     }
 }
+// Task 00159 (attn_ages): bit a of ages set = a key a steps back may be read at all; every bit set: every age.
+__device__ inline bool age_ok_(unsigned long long ages, int age) {
+    return age <= 0 || ages == ~0ull || (age < 64 && ((ages >> age) & 1ull));
+}
 // Causal attention within a context block: query b attends to keys lo..b, lo = start[b]. One thread per (b, head);
 // att[(b*nh + h)*K + (j - blk)] holds the weights, blk = the block's first frame.
 // allow (attention regions, task 00044; NULL = none): row b attends to key j only if allow[(b % nt) * nt + j % nt]
+// past (task 00159; NULL = none): the same table for the keys of steps before the row's own (b / nt), allow then
+// judging the keys of its own step only; without a tube the caller passes allow for both
 __global__ void k_attn_fwd(const float* qkv, float* att, float* out, const int* start, const int* end, int B, int K,
-                           int d, int nh, const unsigned char* allow, int nt) {
+                           int d, int nh, const unsigned char* allow, int nt, const unsigned char* past,
+                           unsigned long long ages) {
     const int i = blockIdx.x * blockDim.x + threadIdx.x;
     if (i >= B * nh) return;
     const int b = i / nh, h = i % nh, hs = d / nh, d3 = 3 * d, lo = start[b], hi = end ? end[b] : b, blk = (b / K) * K;
     const float scale = 1.0f / sqrtf((float)hs);
     const float* q = qkv + (long)b * d3 + h * hs;
     const unsigned char* al = allow ? allow + (b % nt) * nt : nullptr;
+    const unsigned char* ap = past ? past + (b % nt) * nt : nullptr;
     float* w = att + (long)i * K;
     float mx = -1e30f;
     for (int j = lo; j <= hi; j++) {
-        if (al && !al[j % nt]) { w[j - blk] = -INFINITY; continue; }   // weight exp(-inf) = 0
+        const unsigned char* a = j / nt == b / nt ? al : ap;
+        if ((a && !a[j % nt]) || !age_ok_(ages, b / nt - j / nt)) { w[j - blk] = -INFINITY; continue; }   // weight exp(-inf) = 0
         const float* k = qkv + (long)j * d3 + d + h * hs;
         float s = 0.f;
         for (int c = 0; c < hs; c++) s += q[c] * k[c];
@@ -424,47 +433,52 @@ __global__ void k_attn_bwd(float* dqkv, const float* dout, const float* qkv, con
 // Long blocks (K > ATT_GEMM_K, patch tokens): the scores come from batched GEMMs. One warp per (row b, head):
 // softmax of the scaled scores in place over keys start[b]..end[b] (end = NULL: ..b) of its block, 0 elsewhere.
 #define ATT_GEMM_K 32
-// The age key (task 00062; E, ctx <= 32): a[age] = q . e[age], scaled, computed here, one lane per age, and added to the
+// The age key (task 00062; E, ctx <= 64): a[age] = q . e[age], scaled, computed here, one lane per age, and added to the
 // scores of that age's keys; a row's step is (b % K) / nt.
 // Task 00089 (km, NULL = none): a row whose byte is 1 reads only keys whose byte is 1; a row of a missed step (0) reads
 // as before, and nothing reads it.
+// Task 00159 (past, NULL = none): the table as allow's for the keys of steps before the row's own.
 __global__ void k_attn_softmax(float* att, const int* start, const int* end, int B, int K, int nh,
                                const unsigned char* allow, int nt, const float* qkv, const float* E, int d, float scale,
-                               int ntok, const uint8_t* km) {
+                               int ntok, const uint8_t* km, const unsigned char* past, unsigned long long ages) {
     const int i = (blockIdx.x * blockDim.x + threadIdx.x) / 32, lane = threadIdx.x % 32;
     if (i >= B * nh) return;
     const int b = i / nh, blk = (b / K) * K, lo = start[b] - blk, hi = (end ? end[b] : b) - blk;
     const unsigned char* al = allow ? allow + (b % nt) * nt : nullptr;   // attention regions (as k_attn_fwd)
+    const unsigned char* ap = past ? past + (b % nt) * nt : nullptr;     // the keys of earlier steps (task 00159)
     float* w = att + (long)i * K;
-    float a[32];
+    float a[64];
     const int st = (b - blk) / ntok;
+#define SEEN_(c) ((c) >= lo && (c) <= hi && (!((c) / ntok == st ? al : ap) || ((c) / ntok == st ? al : ap)[(blk + (c)) % nt]) && \
+                  (!kq || km[blk + (c)]) && age_ok_(ages, st - (c) / ntok))
     if (E) {
         const int h = i % nh, hs = d / nh;
         const float* q = qkv + (long)b * 3 * d + h * hs;
-        for (int g = 0; g <= st; g++) {
+        for (int g = 0; g <= st; g++) {   // lane g % 32 computes it, all keep it
             float v = 0.f;
-            if (lane == g) {
+            if (lane == (g & 31)) {
                 const float* e = E + (long)g * d + h * hs;
                 for (int c = 0; c < hs; c++) v += q[c] * e[c];
                 v *= scale;
             }
-            a[g] = __shfl_sync(0xffffffff, v, g);
+            a[g] = __shfl_sync(0xffffffff, v, g & 31);
         }
     }
     const bool kq = km && km[b];
     float mx = -1e30f;
     for (int c = lane; c < K; c += 32)
-        if (c >= lo && c <= hi && (!al || al[(blk + c) % nt]) && (!kq || km[blk + c])) {
+        if (SEEN_(c)) {
             if (E) w[c] += a[st - c / ntok];
             mx = fmaxf(mx, w[c]);
         }
     for (int o = 16; o; o >>= 1) mx = fmaxf(mx, __shfl_xor_sync(0xffffffff, mx, o));
     float sum = 0.f;
     for (int c = lane; c < K; c += 32) {
-        const float e = (c >= lo && c <= hi && (!al || al[(blk + c) % nt]) && (!kq || km[blk + c])) ? expf(w[c] - mx) : 0.f;
+        const float e = SEEN_(c) ? expf(w[c] - mx) : 0.f;
         w[c] = e;
         sum += e;
     }
+#undef SEEN_
     for (int o = 16; o; o >>= 1) sum += __shfl_xor_sync(0xffffffff, sum, o);
     const float inv = 1.0f / sum;
     for (int c = lane; c < K; c += 32) w[c] *= inv;
@@ -483,7 +497,7 @@ __global__ void k_attn_softmax_bwd(float* dp, const float* att, int B, int K, in
     for (int c = lane; c < K; c += 32) g[c] = w[c] * (g[c] - s) * scale;
     if (!Dg) return;
     const int st = ((i / nh) % K) / nt;
-    float a[32];
+    float a[64];
     for (int t = 0; t < T; t++) a[t] = 0.f;
     for (int c = lane; c < K; c += 32)
         if (c / nt <= st) a[st - c / nt] += g[c];
@@ -499,49 +513,250 @@ __global__ void k_attn_softmax_bwd(float* dp, const float* att, int B, int K, in
         dq[c] = v;
     }
 }
-// The age key's own gradient: gE [age, d] += the sum over rows of Dg [(b nh + h) T + age] q_b,h
-__global__ void k_attn_age_ge(float* gE, const float* Dg, const float* qkv, int B, int nh, int d, int T) {
-    const int n = T * d, hs = d / nh;
-    for (int i = blockIdx.x * blockDim.x + threadIdx.x; i < n; i += gridDim.x * blockDim.x) {
-        const int t = i / d, j = i % d, h = j / hs;
-        float v = 0.f;
-        for (int b = 0; b < B; b++) v += Dg[((long)b * nh + h) * T + t] * qkv[(long)b * 3 * d + j];
-        gE[i] += v;
-    }
-}
 // The ring (task 00062): the new step's R rows (body r / nt, token r % nt) against a window of Kw keys: the age scores
 // added, then softmax over keys lo[body] * nt .. cur * nt + token, 0 elsewhere. One warp per (row, head).
 // Task 00089: sn [ctx], the window's slots, 1 = a step computed; a skipped tick's slot is no key.
+// Task 00159: past [nt, nt] (NULL = none), row token r % nt reads key token c % nt of an earlier step only if set.
 __global__ void k_ring_softmax(float* att, const float* q3, const float* E, const int* lo, int R, int Kw, int nh, int nt,
-                               int d, int cur, float scale, const int* sn) {
+                               int d, int cur, float scale, const int* sn, const unsigned char* past,
+                               unsigned long long ages) {
     const int i = (blockIdx.x * blockDim.x + threadIdx.x) / 32, lane = threadIdx.x % 32;
     if (i >= R * nh) return;
     const int r = i / nh, h = i % nh, hs = d / nh, c0 = lo[r / nt] * nt, c1 = cur * nt + r % nt;
+    const unsigned char* ap = past ? past + (r % nt) * nt : nullptr;
+#define RSEEN_(c) ((c) >= c0 && (c) <= c1 && sn[(c) / nt] && (!ap || (c) / nt == cur || ap[(c) % nt]) && \
+                   age_ok_(ages, cur - (c) / nt))
     float* w = att + (long)i * Kw;
-    float a[32];
+    float a[64];
     const float* q = q3 + (long)r * 3 * d + h * hs;
-    for (int g = 0; g <= cur; g++) {   // q . e[age], one lane per age (ctx <= 32)
+    for (int g = 0; g <= cur; g++) {   // q . e[age]: lane age % 32 computes it, all keep it (ctx <= 64)
         float v = 0.f;
-        if (lane == g) {
+        if (lane == (g & 31)) {
             const float* e = E + (long)g * d + h * hs;
             for (int c = 0; c < hs; c++) v += q[c] * e[c];
             v *= scale;
         }
-        a[g] = __shfl_sync(0xffffffff, v, g);
+        a[g] = __shfl_sync(0xffffffff, v, g & 31);
     }
     float mx = -1e30f;
     for (int c = lane; c < Kw; c += 32)
-        if (c >= c0 && c <= c1 && sn[c / nt]) { w[c] += a[cur - c / nt]; mx = fmaxf(mx, w[c]); }
+        if (RSEEN_(c)) { w[c] += a[cur - c / nt]; mx = fmaxf(mx, w[c]); }
     for (int o = 16; o; o >>= 1) mx = fmaxf(mx, __shfl_xor_sync(0xffffffff, mx, o));
     float sum = 0.f;
     for (int c = lane; c < Kw; c += 32) {
-        const float e = (c >= c0 && c <= c1 && sn[c / nt]) ? expf(w[c] - mx) : 0.f;
+        const float e = RSEEN_(c) ? expf(w[c] - mx) : 0.f;
         w[c] = e;
+        sum += e;
+    }
+#undef RSEEN_
+    for (int o = 16; o; o >>= 1) sum += __shfl_xor_sync(0xffffffff, sum, o);
+    const float inv = 1.0f / sum;
+    for (int c = lane; c < Kw; c += 32) w[c] *= inv;
+}
+
+// ---- The tube's attention with only its pairs computed (task 00159, stage 2) ----
+// A row (window s, tick t, slot q; b = s K + t nt + q) reads the tokens of its own tick up to itself and, at each age of
+// the list ag [A] (ascending from 1; every age or attn_ages') that stays inside its window and its context, the slots of
+// its list (lp [nt + 1], li [NL]: the rows of the tube's table, vm_attn_past). The weights of a layer are kept for those
+// pairs only:
+//   aS [B nh nt]: row b, head h, key slot j of its own tick at (b nh + h) nt + j (j <= q);
+//   aP [(B / K) nh T (A NL)]: at ((s nh + h) T + t) A NL + A lp[q] + i n_q + n the weight on the n-th slot of q's list
+//   at tick t - ag[i] (n_q = lp[q + 1] - lp[q]; 0 before the context's start).
+// The same sums as the masked dense attention (k_attn_softmax between two GEMMs), in another order.
+#define TUBE_AGES 64   // ages a row keeps a score for
+// The ages of the list a row at tick t reads: those up to t - t0 (returns their number; the list is ascending)
+__device__ inline int tube_ages_(const int* ag, int A, int reach) {
+    int n = 0;
+    while (n < A && ag[n] <= reach) n++;
+    return n;
+}
+// x . y over a head's hs <= 64 dimensions by one warp: each lane holds its dimensions of y (y0: lane, y1: lane + 32) and
+// reads its own of x (one coalesced read), then the lanes are summed; every lane gets the sum.
+__device__ inline float warp_dot_(const float* x, float y0, float y1, int hs, int lane) {
+    float p = lane < hs ? y0 * x[lane] : 0.f;
+    if (lane + 32 < hs) p += y1 * x[lane + 32];
+    for (int o = 16; o; o >>= 1) p += __shfl_xor_sync(0xffffffff, p, o);
+    return p;
+}
+// One warp per (row, head): the scores (a key at a time, the warp its dot product), the softmax over both parts, then
+// y = sum of weight x value (a lane a dimension of the head).
+__global__ void k_tube_fwd(const float* qkv, float* aS, float* aP, float* out, const int* start, int B, int K, int d,
+                           int nh, int nt, const int* lp, const int* li, const int* ag, int A, const float* E,
+                           float scale) {
+    const int i = (blockIdx.x * blockDim.x + threadIdx.x) / 32, lane = threadIdx.x % 32;
+    if (i >= B * nh) return;
+    const int b = i / nh, h = i % nh, hs = d / nh, d3 = 3 * d, T = K / nt, NL = lp[nt];
+    const int s = b / K, blk = s * K, t = (b - blk) / nt, q = b - blk - t * nt;
+    const int t0 = (start[b] - blk) / nt, nq = lp[q + 1] - lp[q];
+    const int At = tube_ages_(ag, A, t - t0), m1 = At * nq, m2 = tube_ages_(ag, A, t) * nq;
+    const int* lq = li + lp[q];
+    float* wS = aS + (long)i * nt;
+    float* wP = aP + ((long)(s * nh + h) * T + t) * ((long)A * NL) + (long)A * lp[q];
+    const float* qv = qkv + (long)b * d3 + h * hs;
+    const float* kb = qkv + (long)blk * d3 + d + h * hs;   // the window's keys: token r at kb + r d3; its values d further
+    const float q0 = lane < hs ? qv[lane] : 0.f, q1 = lane + 32 < hs ? qv[lane + 32] : 0.f;
+    float mx = -1e30f;                                       // every lane holds the same scores: no reduction
+    for (int ai = 0; ai < At; ai++) {
+        const float* kt = kb + (long)(t - ag[ai]) * nt * d3;
+        const float aa = E ? warp_dot_(E + (long)ag[ai] * d + h * hs, q0, q1, hs, lane) * scale : 0.f;   // q . e[age]
+        float* w = wP + (long)ai * nq;
+        for (int n = 0; n < nq; n++) {
+            const float sc = warp_dot_(kt + (long)lq[n] * d3, q0, q1, hs, lane) * scale + aa;
+            if (lane == 0) w[n] = sc;
+            mx = fmaxf(mx, sc);
+        }
+    }
+    {
+        const float* kt = kb + (long)t * nt * d3;
+        const float aa = E ? warp_dot_(E + h * hs, q0, q1, hs, lane) * scale : 0.f;
+        for (int j = 0; j <= q; j++) {
+            const float sc = warp_dot_(kt + (long)j * d3, q0, q1, hs, lane) * scale + aa;
+            if (lane == 0) wS[j] = sc;
+            mx = fmaxf(mx, sc);
+        }
+    }
+    __syncwarp();                                            // lane 0 wrote the scores; every lane reads its share
+    float sum = 0.f;
+    for (int m = lane; m < m1; m += 32) {
+        const float e = expf(wP[m] - mx);
+        wP[m] = e;
+        sum += e;
+    }
+    for (int j = lane; j <= q; j += 32) {
+        const float e = expf(wS[j] - mx);
+        wS[j] = e;
         sum += e;
     }
     for (int o = 16; o; o >>= 1) sum += __shfl_xor_sync(0xffffffff, sum, o);
     const float inv = 1.0f / sum;
-    for (int c = lane; c < Kw; c += 32) w[c] *= inv;
+    for (int m = lane; m < m1; m += 32) wP[m] *= inv;
+    for (int m = m1 + lane; m < m2; m += 32) wP[m] = 0.f;   // inside the window, before the context's start
+    for (int j = lane; j <= q; j += 32) wS[j] *= inv;
+    __syncwarp();                                            // every lane reads every weight below
+    const float* vb = kb + d;
+    for (int c = lane; c < hs; c += 32) {
+        float acc = 0.f;
+        for (int ai = 0; ai < At; ai++) {
+            const float* w = wP + (long)ai * nq;
+            const float* v = vb + (long)(t - ag[ai]) * nt * d3 + c;
+            for (int n = 0; n < nq; n++) acc += w[n] * v[(long)lq[n] * d3];
+        }
+        const float* v = vb + (long)t * nt * d3 + c;
+        for (int j = 0; j <= q; j++) acc += wS[j] * v[(long)j * d3];
+        out[(long)b * d + h * hs + c] = acc;
+    }
+}
+// Backward, the rows' side. One warp per (row, head): dP = dy . v per pair, dS = P (dP - sum P dP) scale into gS, gP (laid
+// out as aS, aP), dS summed by age into Dg [(b nh + h) T + age] (NULL without the age key), and
+// dq = sum of dS x (key + e[age]) into dqkv's q.
+__global__ void k_tube_bwd_rows(float* dqkv, const float* dout, const float* qkv, const float* aS, const float* aP,
+                                float* gS, float* gP, float* Dg, const int* start, int B, int K, int d, int nh, int nt,
+                                const int* lp, const int* li, const int* ag, int A, const float* E, float scale) {
+    const int i = (blockIdx.x * blockDim.x + threadIdx.x) / 32, lane = threadIdx.x % 32;
+    if (i >= B * nh) return;
+    const int b = i / nh, h = i % nh, hs = d / nh, d3 = 3 * d, T = K / nt, NL = lp[nt];
+    const int s = b / K, blk = s * K, t = (b - blk) / nt, q = b - blk - t * nt;
+    const int t0 = (start[b] - blk) / nt, nq = lp[q + 1] - lp[q];
+    const int At = tube_ages_(ag, A, t - t0), m1 = At * nq, m2 = tube_ages_(ag, A, t) * nq;
+    const int* lq = li + lp[q];
+    const long oP = ((long)(s * nh + h) * T + t) * ((long)A * NL) + (long)A * lp[q];
+    const float* wS = aS + (long)i * nt;
+    const float* wP = aP + oP;
+    float* gs = gS + (long)i * nt;
+    float* gp = gP + oP;
+    const float* dy = dout + (long)b * d + h * hs;
+    const float* kb = qkv + (long)blk * d3 + d + h * hs;
+    const float* vb = kb + d;
+    const float y0 = lane < hs ? dy[lane] : 0.f, y1 = lane + 32 < hs ? dy[lane + 32] : 0.f;
+    float sm = 0.f;                                          // every lane holds the same sum: no reduction
+    for (int ai = 0; ai < At; ai++) {
+        const float* vt = vb + (long)(t - ag[ai]) * nt * d3;
+        const float* w = wP + (long)ai * nq;
+        float* g = gp + (long)ai * nq;
+        for (int n = 0; n < nq; n++) {
+            const float dp = warp_dot_(vt + (long)lq[n] * d3, y0, y1, hs, lane);
+            if (lane == 0) g[n] = dp;
+            sm += w[n] * dp;
+        }
+    }
+    {
+        const float* vt = vb + (long)t * nt * d3;
+        for (int j = 0; j <= q; j++) {
+            const float dp = warp_dot_(vt + (long)j * d3, y0, y1, hs, lane);
+            if (lane == 0) gs[j] = dp;
+            sm += wS[j] * dp;
+        }
+    }
+    __syncwarp();                                            // lane 0 wrote dP; every lane reads its share
+    float a[TUBE_AGES + 1];                                  // dS summed: [0] the own tick, [i + 1] age ag[i]
+    for (int g = 0; g <= At; g++) a[g] = 0.f;
+    for (int m = lane; m < m1; m += 32) {
+        const float g = wP[m] * (gp[m] - sm) * scale;
+        gp[m] = g;
+        a[m / nq + 1] += g;
+    }
+    for (int m = m1 + lane; m < m2; m += 32) gp[m] = 0.f;
+    for (int j = lane; j <= q; j += 32) {
+        const float g = wS[j] * (gs[j] - sm) * scale;
+        gs[j] = g;
+        a[0] += g;
+    }
+    __syncwarp();                                            // every lane reads every dS below
+    if (Dg) {
+        for (int g = lane; g < T; g += 32) Dg[(long)i * T + g] = 0.f;
+        __syncwarp();                                        // the zeros before lane 0's sums
+        for (int g = 0; g <= At; g++) {
+            for (int o = 16; o; o >>= 1) a[g] += __shfl_xor_sync(0xffffffff, a[g], o);
+            if (lane == 0) Dg[(long)i * T + (g ? ag[g - 1] : 0)] = a[g];
+        }
+    }
+    for (int c = lane; c < hs; c += 32) {
+        float acc = 0.f;
+        for (int ai = 0; ai < At; ai++) {
+            const float* g = gp + (long)ai * nq;
+            const float* k = kb + (long)(t - ag[ai]) * nt * d3 + c;
+            for (int n = 0; n < nq; n++) acc += g[n] * k[(long)lq[n] * d3];
+        }
+        const float* k = kb + (long)t * nt * d3 + c;
+        for (int j = 0; j <= q; j++) acc += gs[j] * k[(long)j * d3];
+        if (Dg)
+            for (int g = 0; g <= At; g++) acc += a[g] * E[(long)(g ? ag[g - 1] : 0) * d + h * hs + c];
+        dqkv[(long)b * d3 + h * hs + c] = acc;
+    }
+}
+// Backward, the keys' side. One warp per (key token, head), a lane a dimension: dv = the sum over the rows that read
+// this key of P x dy, dk = of dS x q. Its readers: the later tokens of its own tick, and at each of the list's ages after
+// it the slots whose list holds its slot (ip [nt + 1], iq, in: for key slot k the readers' slots and the place of k in
+// their lists).
+__global__ void k_tube_bwd_keys(float* dqkv, const float* dout, const float* qkv, const float* aS, const float* aP,
+                                const float* gS, const float* gP, int B, int K, int d, int nh, int nt, const int* lp,
+                                const int* ip, const int* iq, const int* in, const int* ag, int A) {
+    const int i = (blockIdx.x * blockDim.x + threadIdx.x) / 32, lane = threadIdx.x % 32;
+    if (i >= B * nh) return;
+    const int b = i / nh, h = i % nh, hs = d / nh, d3 = 3 * d, T = K / nt, NL = lp[nt];
+    const int s = b / K, blk = s * K, tp = (b - blk) / nt, k = b - blk - tp * nt;
+    const long base = (long)(s * nh + h) * T, per = (long)A * NL;
+    const int Ar = tube_ages_(ag, A, T - 1 - tp);            // the ages at which a later tick of the window reads it
+    for (int c = lane; c < hs; c += 32) {
+        float dv = 0.f, dk = 0.f;
+        for (int q = k; q < nt; q++) {   // its own tick
+            const long r = (long)b - k + q, w = (r * nh + h) * nt + k;
+            dv += aS[w] * dout[r * d + h * hs + c];
+            dk += gS[w] * qkv[r * d3 + h * hs + c];
+        }
+        for (int e = ip[k]; e < ip[k + 1]; e++) {   // later ticks
+            const int q = iq[e], nq = lp[q + 1] - lp[q];
+            const long o = (long)A * lp[q] + in[e];
+            for (int ai = 0; ai < Ar; ai++) {
+                const int t = tp + ag[ai];
+                const long w = (base + t) * per + o + (long)ai * nq, r = (long)blk + t * nt + q;
+                dv += aP[w] * dout[r * d + h * hs + c];
+                dk += gP[w] * qkv[r * d3 + h * hs + c];
+            }
+        }
+        dqkv[(long)b * d3 + d + h * hs + c] = dk;
+        dqkv[(long)b * d3 + 2 * d + h * hs + c] = dv;
+    }
 }
 #define GELU_S 0.7978845608028654f
 __global__ void k_gelu_fwd(float* out, const float* inp, long n) {
@@ -1134,7 +1349,7 @@ struct Buf {   // device float buffer, grown on demand; freed with its owner (no
 };
 
 struct Scratch {
-    Buf xin, ln1, ln1m, ln1r, att, datt, atty, res1, ln2, ln2m, ln2r, fch, fchg, res2, lnf, lnfm, lnfr, dz, dres, dln, datty, dqkv, dfch, dfchg, u_in, u_tgt, u_log, u_lc, u_val, u_hot, dage, zm;
+    Buf xin, ln1, ln1m, ln1r, att, datt, atty, res1, ln2, ln2m, ln2r, fch, fchg, res2, lnf, lnfm, lnfr, dz, dres, dln, datty, dqkv, dfch, dfchg, u_in, u_tgt, u_log, u_lc, u_val, u_hot, dage, dageE, zm;
 };
 static Scratch* scratch_ = nullptr;
 static int scratch_users_ = 0;
@@ -1155,7 +1370,7 @@ struct Model {
         &fchg = scr->fchg, &res2 = scr->res2, &lnf = scr->lnf, &lnfm = scr->lnfm, &lnfr = scr->lnfr, &dz = scr->dz,
         &dres = scr->dres, &dln = scr->dln, &datty = scr->datty, &dqkv = scr->dqkv, &dfch = scr->dfch,
         &dfchg = scr->dfchg, &u_in = scr->u_in, &u_tgt = scr->u_tgt, &u_log = scr->u_log, &u_lc = scr->u_lc, &u_val = scr->u_val,
-        &u_hot = scr->u_hot, &dage = scr->dage, &zm = scr->zm;
+        &u_hot = scr->u_hot, &dage = scr->dage, &dageE = scr->dageE, &zm = scr->zm;
     VMConfig cfg;
     Dims D;
     long off[NUM_P], sz[NUM_P], n_params = 0;
@@ -1220,6 +1435,16 @@ struct Model {
     Buf c_lc, r_lc;                  // with a channel per value (task 00075): the head's logits by channel
     int *tstart = nullptr, *tend = nullptr;      // patch tokens: each token's key range
     unsigned char* allow = nullptr;              // attention regions (task 00044): [allow_nt^2] on the device, or NULL
+    unsigned char* past = nullptr;               // the same for the keys of earlier steps: the tube's table (task 00159),
+                                                 // else allow itself (not owned then)
+    // The tube's table as lists (task 00159, stage 2), on the device: tl = [lp (nt + 1), li (NL), ip (nt + 1), iq (NL),
+    // in (NL)]: a slot's list of the slots it reads at an earlier step, and for a slot its readers with its place in
+    // their lists. tl_n = NL (0: no tube). tube_dense: the masked dense attention instead (a test's switch).
+    int* tl = nullptr;
+    int tl_n = 0;
+    bool tube_dense = false;
+    unsigned long long ages = ~0ull;             // the ages a key may have (attn_ages, vm_attn_age_mask); the tube's lists
+    std::vector<int> age_list;                   // end with them as a list, ascending from 1: tl + 3 NL + 2 (nt + 1)
     int* uslot = nullptr;                        // the universal model's slots [UNI_SLOT * ntok] on the device
     int allow_nt = 1;
     int tcap = 0;
@@ -1256,14 +1481,6 @@ static void gemm(Model* M, bool ta, bool tb, int m, int n, int k, const float* A
     const cublasStatus_t st = cublasSgemm(M->cb, tb ? CUBLAS_OP_T : CUBLAS_OP_N, ta ? CUBLAS_OP_T : CUBLAS_OP_N, n, m,
                                           k, &one, B, ldb, A, lda, &beta, C, ldc);
     if (st != CUBLAS_STATUS_SUCCESS) die_("cublasSgemm (m x n x k)", (size_t)m * n * k, (int)st);
-}
-// gemm over `batch` independent problems, the i-th at A + i sA, B + i sB, C + i sC (row-major, as gemm)
-static void gemm_sb(Model* M, bool ta, bool tb, int m, int n, int k, float alpha, const float* A, int lda, long sA,
-                    const float* B, int ldb, long sB, float beta, float* C, int ldc, long sC, int batch) {
-    const cublasStatus_t st = cublasSgemmStridedBatched(M->cb, tb ? CUBLAS_OP_T : CUBLAS_OP_N,
-                                                        ta ? CUBLAS_OP_T : CUBLAS_OP_N, n, m, k, &alpha, B, ldb, sB,
-                                                        A, lda, sA, &beta, C, ldc, sC, batch);
-    if (st != CUBLAS_STATUS_SUCCESS) die_("cublasSgemmStridedBatched (m x n x k)", (size_t)m * n * k, (int)st);
 }
 // gemm over the heads and windows in one call (task 00062): an update's time goes with its number of calls, so one call
 // for nh x ns problems instead of nh. The (h, w)-th problem is at A + h sAh + w sAw, likewise B and C. The device arrays
@@ -1325,12 +1542,44 @@ extern "C" void vmc_prof_print() {
 // thread per (row, head). Long blocks: per head, scores = Q K^T and Y = P V as GEMMs batched over the blocks, with a
 // masked softmax in between; att holds the weights of row b, head h at [(b nh + h) K + key - block start] as in
 // k_attn_fwd (0 outside the row's keys).
+// Task 00159: the tube's attention computes only its pairs when the batch has no step mask (and no test asked for the
+// masked dense one); the universal model's windows are whole steps and a row's last key is the token itself.
+static bool tube_sparse(const Model* M, int B, int K) {
+    const Dims& D = M->D;
+    return M->tl_n > 0 && !M->tube_dense && !M->has_mask && D.uni && K % D.ntok == 0 && B % K == 0 &&
+           K / D.ntok <= TUBE_AGES && D.hs <= 64;
+}
+// The ages of the tube's list that a window of T ticks can hold (the list is ascending)
+static int tube_A(const Model* M, int T) {
+    int n = 0;
+    while (n < (int)M->age_list.size() && M->age_list[n] <= T - 1) n++;
+    return n > 0 ? n : 1;
+}
+// The attention weights a layer keeps, in floats: all pairs of a window, or the tube's (aS, then aP)
+static size_t att_layer(const Model* M, int B, int K) {
+    const Dims& D = M->D;
+    if (!tube_sparse(M, B, K)) return (size_t)B * D.nh * K;
+    const size_t T = K / D.ntok;
+    return (size_t)B * D.nh * D.ntok + (size_t)(B / K) * D.nh * T * tube_A(M, (int)T) * M->tl_n;
+}
 static void attention_fwd(Model* M, const float* qkv, float* att, float* y, const int* start, const int* end, int B,
                           int K) {
     const Dims& D = M->D;
     const int d = D.d, nh = D.nh, hs = D.hs, ns = B / K;
+    if (tube_sparse(M, B, K)) {
+        const int nt = D.ntok;
+        k_tube_fwd<<<(unsigned)(((long)B * nh * 32 + 255) / 256), 256>>>(qkv, att, att + (size_t)B * nh * nt, y, start, B, K,
+                                                                          d, nh, nt, M->tl, M->tl + nt + 1,
+                                                                          M->tl + 2 * (nt + 1) + 3 * M->tl_n,
+                                                                          tube_A(M, K / nt),
+                                                                          D.age ? M->P + M->off[WPE] : nullptr,
+                                                                          1.0f / sqrtf((float)hs));
+        PROFX(23);
+        return;
+    }
     if (K <= ATT_GEMM_K && !D.age) {
-        k_attn_fwd<<<(B * nh + 127) / 128, 128>>>(qkv, att, y, start, end, B, K, d, nh, M->allow, M->allow_nt);
+        k_attn_fwd<<<(B * nh + 127) / 128, 128>>>(qkv, att, y, start, end, B, K, d, nh, M->allow, M->allow_nt, M->past,
+                                                  M->ages);
         return;
     }
     const float scale = 1.0f / sqrtf((float)hs);
@@ -1340,15 +1589,51 @@ static void attention_fwd(Model* M, const float* qkv, float* att, float* y, cons
     k_attn_softmax<<<(unsigned)(((long)B * nh * 32 + 255) / 256), 256>>>(att, start, end, B, K, nh, M->allow, M->allow_nt,
                                                                           qkv, D.age ? M->P + M->off[WPE] : nullptr, d,
                                                                           scale, D.ntok,
-                                                                          M->has_mask ? (const uint8_t*)M->kmask.p : nullptr);
+                                                                          M->has_mask ? (const uint8_t*)M->kmask.p : nullptr,
+                                                                          M->past, M->ages);
     PROFX(23);
     gemm_heads(M, false, false, K, hs, K, 1.f, att, nh * K, K, sa, qkv + 2 * d, 3 * d, hs, sq, 0.f, y, d, hs, sy, nh, ns);
+}
+// The age key's own gradient (task 00062): gE [age, d] += the sum over rows of Dg [(b nh + h) T + age] q_b,h. One plain
+// GEMM for all heads, E [nh T, d] = Dg^T [nh T, B] Q [B, d], of which head h's rows (h T + age) and head h's columns are
+// the gradient (task 00159: first a kernel with a thread per (age, dimension) that walked every row, then a batched GEMM
+// a head, which cuBLAS runs slowly with so long an inner dimension: 0.8 ms a layer where this takes a tenth of it).
+__global__ void k_age_fold(float* gE, const float* E, int nh, int hs, int T) {
+    const int d = nh * hs, i = blockIdx.x * blockDim.x + threadIdx.x;
+    if (i >= T * d) return;
+    const int age = i / d, j = i % d, h = j / hs;
+    gE[i] += E[((size_t)h * T + age) * d + j];
+}
+static void age_key_grad(Model* M, const float* Dg, const float* qkv, int B, int T) {
+    const Dims& D = M->D;
+    float* E = M->dageE.get((size_t)D.nh * T * D.d);
+    gemm(M, true, false, D.nh * T, D.d, B, Dg, D.nh * T, qkv, 3 * D.d, 0.f, E, D.d);
+    k_age_fold<<<(T * D.d + 255) / 256, 256>>>(M->G + M->off[WPE], E, D.nh, D.hs, T);
 }
 // Backward of attention_fwd: dqkv (zeroed first) from dy
 static void attention_bwd(Model* M, float* dqkv, const float* dy, const float* qkv, const float* att, const int* start,
                           const int* end, int B, int K) {
     const Dims& D = M->D;
     const int d = D.d, nh = D.nh, hs = D.hs, ns = B / K;
+    if (tube_sparse(M, B, K)) {
+        const int nt = D.ntok, T = K / nt, NL = M->tl_n;
+        const size_t nS = (size_t)B * nh * nt;
+        float* g = M->datt.get(att_layer(M, B, K));
+        float* Dg = D.age ? M->dage.get((size_t)B * nh * T) : nullptr;
+        const int* lp = M->tl;
+        const int* ag = lp + 2 * (nt + 1) + 3 * NL;
+        const int A = tube_A(M, T);
+        const unsigned grid = (unsigned)(((long)B * nh * 32 + 255) / 256);
+        k_tube_bwd_rows<<<grid, 256>>>(dqkv, dy, qkv, att, att + nS, g, g + nS, Dg, start, B, K, d, nh, nt, lp, lp + nt + 1,
+                                       ag, A, D.age ? M->P + M->off[WPE] : nullptr, 1.0f / sqrtf((float)hs));
+        PROFX(25);
+        k_tube_bwd_keys<<<grid, 256>>>(dqkv, dy, qkv, att, att + nS, g, g + nS, B, K, d, nh, nt, lp, lp + nt + 1 + NL,
+                                       lp + 2 * (nt + 1) + NL, lp + 2 * (nt + 1) + 2 * NL, ag, A);
+        PROFX(26);
+        if (D.age) age_key_grad(M, Dg, qkv, B, T);
+        PROFX(27);
+        return;
+    }
     if (K <= ATT_GEMM_K && !D.age) {
         cudaMemsetAsync(dqkv, 0, sizeof(float) * B * 3 * d);
         k_attn_bwd<<<(B * nh + 127) / 128, 128>>>(dqkv, dy, qkv, att, start, end, B, K, d, nh);
@@ -1370,7 +1655,7 @@ static void attention_bwd(Model* M, float* dqkv, const float* dy, const float* q
                sq, nh, ns);
     gemm_heads(M, true, false, K, hs, K, 1.f, dp, nh * K, K, sa, qkv, 3 * d, hs, sq, 0.f, dqkv + d, 3 * d, hs, sq, nh, ns);
     PROFX(26);
-    if (D.age) k_attn_age_ge<<<GRID((long)T * d)>>>(M->G + M->off[WPE], Dg, qkv, B, nh, d, T);   // task 00062
+    if (D.age) age_key_grad(M, Dg, qkv, B, T);   // task 00062
     PROFX(27);
 }
 // out [T, OC] = inp [T, C] W^T (+ b, act); W [OC, C]
@@ -1437,6 +1722,43 @@ void* vmc_create(const VMConfig* cfg, const float* params, long n_params, const 
         }
         M->allow_nt = nt;
     }
+    M->past = M->allow;
+    if (const int nt = vm_attn_past(cfg, nullptr)) {   // the tube through the past (task 00159): no table for the own step
+        std::vector<unsigned char> al((size_t)nt * nt);
+        vm_attn_past(cfg, al.data());
+        M->past = nullptr;
+        if (cudaMalloc(&M->past, al.size()) ||
+            cudaMemcpy(M->past, al.data(), al.size(), cudaMemcpyHostToDevice)) {
+            fprintf(stderr, "vm_cuda: out of device memory\n"); return nullptr;
+        }
+        M->allow_nt = nt;
+        std::vector<int> lp(nt + 1, 0), li, ip(nt + 1, 0), iq, in;   // the lists (stage 2)
+        for (int q = 0; q < nt; q++) {
+            for (int k = 0; k < nt; k++)
+                if (al[(size_t)q * nt + k]) li.push_back(k);
+            lp[q + 1] = (int)li.size();
+        }
+        for (int k = 0; k < nt; k++) {
+            for (int q = 0; q < nt; q++)
+                for (int n = lp[q]; n < lp[q + 1]; n++)
+                    if (li[n] == k) { iq.push_back(q); in.push_back(n - lp[q]); }
+            ip[k + 1] = (int)iq.size();
+        }
+        std::vector<int> all;
+        all.insert(all.end(), lp.begin(), lp.end()); all.insert(all.end(), li.begin(), li.end());
+        all.insert(all.end(), ip.begin(), ip.end()); all.insert(all.end(), iq.begin(), iq.end());
+        all.insert(all.end(), in.begin(), in.end());
+        M->ages = vm_attn_age_mask(cfg);
+        for (int a = 1; a < cfg->ctx && a < 64; a++)
+            if ((M->ages >> a) & 1ull) M->age_list.push_back(a);
+        all.insert(all.end(), M->age_list.begin(), M->age_list.end());
+        all.push_back(1 << 30);   // the list's end: no age
+        if (cudaMalloc(&M->tl, all.size() * sizeof(int)) ||
+            cudaMemcpy(M->tl, all.data(), all.size() * sizeof(int), cudaMemcpyHostToDevice)) {
+            fprintf(stderr, "vm_cuda: out of device memory\n"); return nullptr;
+        }
+        M->tl_n = (int)li.size();
+    }
     if (D.uni) {   // the slot layout (tasks 00047, 00048)
         std::vector<VMSlot> sl(D.ntok);
         vm_uni_layout(cfg, sl.data());
@@ -1479,6 +1801,8 @@ void vmc_free(void* h) {
     // every Buf member frees itself in delete M (they used to be listed here, and new ones were missed)
     for (int* q : {M->ch_b, M->ch_j, M->ch_par, M->ch_lt, M->ch_hl, M->ch_fr, M->im_idx, M->im_par, M->tstart, M->tend})
         cudaFree(q);
+    if (M->past && M->past != M->allow) cudaFree(M->past);
+    if (M->tl) cudaFree(M->tl);
     if (M->allow) cudaFree(M->allow);
     if (M->uslot) cudaFree(M->uslot);
     cublasDestroy(M->cb);
@@ -1816,7 +2140,8 @@ static void transformer_fwd(Model* M, int B, int K, const int* start, const int*
     const long* off = M->off;
     const float* xin = M->xin.p;
     float* ln1 = M->ln1.get((size_t)L * B * d); float* ln1m = M->ln1m.get((size_t)L * B); float* ln1r = M->ln1r.get((size_t)L * B);
-    float* qkv = M->qkv.get((size_t)L * B * 3 * d); float* att = M->att.get((size_t)L * B * D.nh * K);
+    float* qkv = M->qkv.get((size_t)L * B * 3 * d); const size_t asz = att_layer(M, B, K);
+    float* att = M->att.get((size_t)L * asz);
     float* atty = M->atty.get((size_t)L * B * d); float* res1 = M->res1.get((size_t)L * B * d);
     float* ln2 = M->ln2.get((size_t)L * B * d); float* ln2m = M->ln2m.get((size_t)L * B); float* ln2r = M->ln2r.get((size_t)L * B);
     float* fch = M->fch.get((size_t)L * B * D.dff); float* fchg = M->fchg.get((size_t)L * B * D.dff);
@@ -1830,7 +2155,7 @@ static void transformer_fwd(Model* M, int B, int K, const int* start, const int*
         PROFX(16);
         linear(M, qkv + bd * 3, ln1 + bd, P + off[QKVW] + (size_t)l * 3 * d * d, P + off[QKVB] + l * 3 * d, B, d, 3 * d, 0);
         PROFX(17);
-        attention_fwd(M, qkv + bd * 3, att + (size_t)l * B * D.nh * K, atty + bd, start, end, B, K);
+        attention_fwd(M, qkv + bd * 3, att + (size_t)l * asz, atty + bd, start, end, B, K);
         PROFX(18);
         gemm(M, false, true, B, d, d, atty + bd, d, P + off[APW] + (size_t)l * d * d, d, 0.f, res1 + bd, d);
         k_add_res<<<GRID((long)B * d)>>>(res1 + bd, x, P + off[APB] + l * d, (long)B, d);
@@ -1877,7 +2202,7 @@ static int transformer_bwd(Model* M, int B, int K, const int* start, const int* 
         linear_bwd(M, dres, atty + bd, P + off[APW] + (size_t)l * d * d, B, d, d, datty, false,
                    G + off[APW] + (size_t)l * d * d, G + off[APB] + l * d);
         PROFX(28);
-        attention_bwd(M, dqkv, datty, qkv + bd * 3, att + (size_t)l * B * D.nh * K, start, end, B, K);
+        attention_bwd(M, dqkv, datty, qkv + bd * 3, att + (size_t)l * att_layer(M, B, K), start, end, B, K);
         PROFX(29);
         linear_bwd(M, dqkv, ln1 + bd, P + off[QKVW] + (size_t)l * 3 * d * d, B, d, 3 * d, dln, false,
                    G + off[QKVW] + (size_t)l * 3 * d * d, G + off[QKVB] + l * 3 * d);
@@ -2087,8 +2412,9 @@ __global__ void k_uni_loss(float* lg, const float* tgt, int rows, int nt, int V,
 // each lane runs an online softmax over every 32nd key, then the lanes' partial results are merged (head size <= 64).
 // With the age key (E, task 00062): a key's age is (hi[r] - j) / nt, hi[r] being the last token of the reader's step.
 // Task 00089 (the ring): sn [2 ctx] per slot of a body's buffer of cap rows, 1 = a step computed; NULL = every key.
+// Task 00159: ages, the ages a key may have (age_ok_).
 __global__ void k_attn_decode(const float* qc, const float* qkv, const int* lo, const int* hi, float* out, int R, int d,
-                              int nh, const float* E, int nt, const int* sn, int cap) {
+                              int nh, const float* E, int nt, const int* sn, int cap, unsigned long long ages) {
     const int i = (blockIdx.x * blockDim.x + threadIdx.x) / 32, lane = threadIdx.x & 31;
     if (i >= R * nh) return;
     const int r = i / nh, h = i % nh, hs = d / nh, d3 = 3 * d;
@@ -2099,6 +2425,7 @@ __global__ void k_attn_decode(const float* qc, const float* qkv, const int* lo, 
     float m = -1e30f, l = 0.f;
     for (int j = lo[r] + lane; j <= hi[r]; j += 32) {   // hi[r]: the candidate itself
         if (sn && j < hi[r] && !sn[(j % cap) / nt]) continue;
+        if (!age_ok_(ages, (hi[r] - j) / nt)) continue;
         const float* kv = j < hi[r] ? qkv + (long)j * d3 : qc + (long)r * d3;
         float s = 0.f;
         for (int c = 0; c < hs; c++) s += q[c] * kv[d + h * hs + c];
@@ -2940,7 +3267,8 @@ static int uni_cand_core(Model* M, int Mc, const float* cand, float* hunger, boo
         linear(M, qc, ln, P + off[QKVW] + (size_t)l * 3 * d * d, P + off[QKVB] + l * 3 * d, R, d, 3 * d, 0);
         const float* keys = (ring ? M->r_kv.p : M->qkv.p) + (size_t)l * rows * 3 * d;
         k_attn_decode<<<(R * D.nh * 32 + 127) / 128, 128>>>(qc, keys, ip, ip + R, att, R, d, D.nh,
-                                                            D.age ? P + off[WPE] : nullptr, nt, ring ? ip + 3 * R : nullptr, cap);
+                                                            D.age ? P + off[WPE] : nullptr, nt, ring ? ip + 3 * R : nullptr, cap,
+                                                            M->ages);
         if (store)
             CK(cudaMemcpy2DAsync(M->r_kv.p + (size_t)l * rows * 3 * d + ((size_t)M->r_wp * nt + nt - 1) * 3 * d,
                                  (size_t)cap * 3 * d * sizeof(float), qc, 3 * d * sizeof(float),
@@ -3076,7 +3404,7 @@ int vmc_uni_ring_step(void* h, const uint8_t* images, const float* drives, const
         gemm_heads(M, false, true, nt, Kw, hs, scale, q3, 3 * d, hs, sq, win + d, 3 * d, hs, sk, 0.f, att, nh * Kw, Kw, sa, nh,
                    N);
         k_ring_softmax<<<(unsigned)(((long)R * nh * 32 + 255) / 256), 256>>>(att, q3, E, ilo, R, Kw, nh, nt, d, cur, scale,
-                                                                             ilo + N);
+                                                                             ilo + N, M->past, M->ages);
         gemm_heads(M, false, false, nt, hs, Kw, 1.f, att, nh * Kw, Kw, sa, win + 2 * d, 3 * d, hs, sk, 0.f, y, d, hs,
                    (long)nt * d, nh, N);
         gemm(M, false, true, R, d, d, y, d, P + off[APW] + (size_t)l * d * d, d, 0.f, res, d);
@@ -3298,5 +3626,12 @@ int vmc_tie(void** hs, int n, long off, long len, int mean) {
     return 0;
 }
 int vmc_sync(void* h) { CK(cudaDeviceSynchronize()); return 0; }
+// Task 00159: on = 1, a model with a tube computes every pair and masks (the dense attention, as without stage 2); 0, the
+// default: only the tube's pairs. The two give the same numbers to rounding. Returns 1 if the model has a tube.
+int vmc_set_tube_dense(void* h, int on) {
+    Model* M = (Model*)h;
+    M->tube_dense = on != 0;
+    return M->tl_n > 0;
+}
 
 }   // extern "C"

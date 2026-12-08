@@ -41,6 +41,9 @@ int vmc_set_batch(void* h, int S, const uint8_t* images, const float* drives, co
                   const float* next_drives, int next_full);
 // The universal model (task 00039, self-forcing): the token inputs' frames and bodies of the current batch (S sequences
 // as in vmc_set_batch), used instead of the batch's own; the targets stay the batch's. Cleared by the next batch.
+// Task 00159: a model with a tube (attn_tube) computes only the tube's pairs; on = 1 switches it to the masked dense
+// attention (every pair computed), which gives the same numbers to rounding: for tests and timing. Returns 1 with a tube.
+int vmc_set_tube_dense(void* h, int on);
 int vmc_set_uni_inputs(void* h, int S, const uint8_t* images, const float* drives);
 // Task 00089: which steps of the uploaded batch this transformer saw, mask [S, ctx] (1 seen, 0 missed): a missed step is no
 // key for the seen steps and has no loss. Cleared by the next batch.
