@@ -2,7 +2,7 @@
 
 **Date:** 2026-12-07 (the lives), 2026-12-08 (the report)
 **Status:** Complete (2026-12-08; two lives, one run each on one seed: a look, not a measurement). The code and the report each had an independent reading (sections 12 and 13); what the report's reader found was counted again and the report rewritten, and the rewritten parts were not read again.
-**Source:** `dev/` (pending tag; the lives ran with an earlier state of the code, see Reproduction)
+**Source:** `exp/vm-00146` (code: `visual-motor-agent/dev/`; the lives ran with an earlier state of the code, see Reproduction)
 **Outputs:** `~/data/research/visual-motor-agent/exp_00146/`
 **Task plan:** [`../tasks/00159-attention-tube.md`](../tasks/00159-attention-tube.md)
 
