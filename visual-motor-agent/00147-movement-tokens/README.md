@@ -2,7 +2,7 @@
 
 **Date:** 2026-12-09
 **Status:** Complete (2026-12-09; six lives, seed 1 in two runs an arm and seed 2 in one: a look, not a measurement). The code and the report each had an independent reading (sections 10 and 11); what the report's reader found was counted again and the report rewritten, and the rewritten parts were not read again.
-**Source:** `dev/` (pending tag; the lives ran `dev/latent_wm.py` as this commit holds it, see Reproduction)
+**Source:** `exp/vm-00147` (code: `visual-motor-agent/dev/`; the lives ran `dev/latent_wm.py` as the tag holds it, see Reproduction)
 **Outputs:** `~/data/research/visual-motor-agent/exp_00147/`
 **Task plan:** [`../tasks/00160-movement-tokens.md`](../tasks/00160-movement-tokens.md)
 
