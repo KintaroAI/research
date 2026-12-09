@@ -22,7 +22,7 @@ learns from a frame the model's picture of it is scored: the predicted code, pai
 the summed squared error a frame in grey levels, as the other lives').
 
   life   --config configs/W1_discs.json --seed 1 -o OUT [--steps 60000] [--tokens 1] [--window 32] [--code 64]
-         [--ahead 8 [--ahead_cut 1]]: task 00151, below
+         [--ahead 8 [--ahead_cut 1]]: task 00151, below; [--move 8 [--move_gap 4]] [--set env.slow=4]: task 00160
          writes OUT/info.json, metrics.jsonl, ckpt_<step>.pt (every 10,000 ticks) and ckpt_final.pt
   score  RUN [--step N] [--set work home] [--parts regular course] [--home-starts 64 --name home64]
          wm_measures' numbers through the adapter `Latent` (reset, observe, dream), in the token model's files
@@ -60,7 +60,27 @@ the first from real frames (the usual prediction), each further one from the rea
 own predicted codes of the dreamed frames so far. Dreamed ticks 2 to K give a loss beside the usual one (weight
 `--ahead_w`): the dreamed code against the eye's code of the real frame, and the frame painted from it against the
 real one. The gradient passes back through the dream; `--ahead_cut 1` (the control) feeds a dreamed code in again
-without its gradient."""
+without its gradient.
+
+Task 00160 (vm-00147; the owner, 2026-12-08: "there can be multiple bottlenecks ... another set is movement"; "yes lets
+do this"): `--move M [--move_gap g]` (0: as above). A second bottleneck beside the frame's code: a movement eye, a CNN
+that is given the frame g ticks before and the frame itself (g = 4; where there is no frame g ticks before, the earliest
+there is), gives M numbers a cell, rounded to the code's levels where the code is rounded. A frame's code is then C + M
+numbers a cell, the appearance numbers first; the predictor is the same transformer on tokens that wide and predicts
+all of them. The hand paints from the appearance numbers alone, so a dream's picture is made as before. What teaches
+the movement eye: a second hand paints the present frame from the appearance code of the frame g ticks before (given
+without gradient) and the present frame's movement code; that painting error goes to the movement eye and the second
+hand and to nothing else. Beside it the movement eye takes a penalty that keeps each of its numbers, before the tanh,
+at a mean of 0 and a spread of 1 over a batch (`InRange`, weight `--move_pen`, 1), so that none can stand still as a
+bias. Two forms that were looked at for 20,000 ticks and that no life ran with: `--move_place 1` (the mean by the
+cell, with an offset by the cell in the eye, `Eye.place`: no pattern stands still over the cells, and the code moves
+under the predictor) and `--move_diff 1` (the movement eye is also given what changed between its two frames, as a
+third picture).
+The log: `paint_m` (the second painting error), `blind` (the same with the movement code of
+another window of the batch: what the code tells is the distance between the two), `stale` (the earlier picture
+alone), `pen` (the penalty), `off` (the largest abs(mean) / sd of a movement number in a batch; with `--move_place` of a number at a
+cell), `miss_m` and `move_m` (the movement numbers' levels; `miss` and `move` are the appearance numbers'). `life --set env.slow=4`: a setting of the config's world; `score --horizon 16`: the exam's
+dreamed ticks (a slowed world's exam counts in ticks of the world not slowed)."""
 import argparse
 import json
 import os
@@ -75,7 +95,7 @@ import torch.nn.functional as F
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 DEFAULT = dict(size=64, code=64, depth=32, tokens=1, window=32, d_model=192, layers=6, heads=4, batch=8, lr=3e-4, pix=1.0, levels=0, soft=0.0, pick=0,
-               ahead=0, ahead_w=1.0, ahead_cut=0)
+               ahead=0, ahead_w=1.0, ahead_cut=0, move=0, move_gap=4, move_pen=1.0, move_place=0, move_diff=0)
 STAY = 3.0   # a rounded code at birth: the weight of "the level this number has now" in the predictor's chances
 
 
@@ -100,21 +120,82 @@ def temperature(decode):
 
 
 class Eye(nn.Module):
-    """The frame [n, 1, S, S] in 0 .. 1 to its code [n, C, G, G] in -1 .. 1: stride-2 convolutions down to G = S / 16."""
+    """The frame [n, 1, S, S] in 0 .. 1 to its code [n, C, G, G] in -1 .. 1: stride-2 convolutions down to G = S / 16.
+    inp (task 00160, the movement eye): the frames it is given side by side, [n, inp, S, S]; place: a learnable
+    offset for each number at each of place x place cells (0 at birth), added before the tanh; raw: also the numbers
+    before the tanh."""
 
-    def __init__(self, code, depth, levels=0):
+    def __init__(self, code, depth, levels=0, inp=1, place=0):
         super().__init__()
-        ch = [1, depth, depth * 2, depth * 4, depth * 8]
+        ch = [inp, depth, depth * 2, depth * 4, depth * 8]
         self.net = nn.Sequential(*[m for i in range(4) for m in (nn.Conv2d(ch[i], ch[i + 1], 4, 2, 1), nn.SiLU())])
         self.out = nn.Conv2d(ch[4], code, 1)
         self.levels = levels
+        if place:
+            self.place = nn.Parameter(torch.zeros(code, place, place))
 
-    def forward(self, x):
-        z = torch.tanh(self.out(self.net(x)))
-        if not self.levels:
-            return z
-        # task 00148: every number rounded to its level; the gradient passes as if it were not (z - z.detach() is exactly 0)
-        return of_level(to_level(z, self.levels), self.levels) + (z - z.detach())
+    def forward(self, x, raw=False):
+        r = self.out(self.net(x))
+        if hasattr(self, "place"):
+            r = r + self.place
+        z = torch.tanh(r)
+        if self.levels:   # task 00148: every number rounded to its level; the gradient passes as if it were not (z - z.detach() is exactly 0)
+            z = of_level(to_level(z, self.levels), self.levels) + (z - z.detach())
+        return (z, r) if raw else z
+
+
+class InRange(nn.Module):
+    """Task 00160: what keeps a movement code alive. A penalty on the movement eye's numbers before the tanh,
+    r [..., M, G, G]. Why a penalty at all: a number that is the same at every tick is a bias to the hand that reads
+    it, and the hand's first gradients drive it to an end of its range, where the tanh passes no gradient (the first
+    short look: every movement number at -1 or 1 by tick 4,000, for good).
+
+    The form the lives ran with (by_cell False): for each of the M numbers, its mean squared and (its standard
+    deviation - 1) squared, both over the ticks and the cells of the batch counted together; the mean over the M. 0
+    where every number has the mean 0 and the spread 1. It keeps no averages. Its known weakness: a number that
+    differs from cell to cell and is the same at every tick has such a mean and such a spread, and at 20,000 ticks
+    about nine tenths of a number's spread was of that kind (the reader's second round).
+
+    by_cell (`--move_place 1`; looked at for 20,000 ticks, no life ran with it), of two parts:
+      place   each number at each of the G * G cells: its usual value (its mean over the ticks) squared; the mean over
+              them all. The usual value is a running average over the batches learnt from (rate; the first batch sets
+              it); the penalty's value is its, and the gradient passes through the batch at hand's mean, so a batch
+              that only happens to lie off (8 windows are few; in a slow world what differs from window to window is
+              the movement) is not pulled back. The eye has an offset by the cell to meet it with (Eye.place);
+      spread  each number: (its spread - 1) squared, the spread being the root mean square, over the ticks and the
+              cells of the batch, of its distance from the usual value of its cell; the mean over the M.
+    The running average is the penalty's own; no code is computed from it. With it nothing of the code stands still,
+    and the code of the same frames changes in half to three quarters of its numbers within 100 learning steps (the
+    fifth short look), which is why the lives did not run with it.
+
+    Returns the penalty and, for the log, the largest abs(mean) / sd of a number (by_cell: of a number at a cell);
+    `parts` keeps the two parts of the last call."""
+
+    def __init__(self, numbers, cells, by_cell=False, rate=0.01):
+        super().__init__()
+        self.by_cell, self.rate, self.parts = by_cell, rate, None
+        if by_cell:
+            self.register_buffer("mean", torch.zeros(numbers, cells))
+            self.register_buffer("seen", torch.zeros((), dtype=torch.long))
+
+    def forward(self, r):
+        if not self.by_cell:
+            r = r.transpose(-3, 0).reshape(r.shape[-3], -1)                         # [M, everything else]
+            m, sd = r.mean(1), r.std(1, unbiased=False)
+            self.parts = ((m ** 2).mean(), ((sd - 1.0) ** 2).mean())
+            return (m ** 2 + (sd - 1.0) ** 2).mean(), float((m.abs() / (sd + 1e-12)).max().detach())
+        r = r.reshape(-1, r.shape[-3], r.shape[-2] * r.shape[-1])                   # [ticks, M, cells]
+        mb = r.mean(0)
+        with torch.no_grad():
+            if int(self.seen) == 0:
+                self.mean.copy_(mb)
+            else:
+                self.mean.lerp_(mb, self.rate)
+            self.seen += 1
+        m = self.mean + (mb - mb.detach())
+        sd = ((r - self.mean) ** 2).mean((0, 2)).clamp_min(1e-12).sqrt()            # [M]
+        self.parts = ((m ** 2).mean(), ((sd - 1.0) ** 2).mean())
+        return self.parts[0] + self.parts[1], float((self.mean.abs() / sd[:, None]).max().detach())
 
 
 class Hand(nn.Module):
@@ -234,20 +315,67 @@ class Model(nn.Module):
         super().__init__()
         c = self.cfg = dict(DEFAULT, **cfg)
         self.grid = c["size"] // 16
+        self.move, self.gap = int(c["move"]), int(c["move_gap"])   # task 00160: the movement code's numbers a cell (0: none)
+        if self.move < 0 or (self.move and self.gap < 1):
+            raise ValueError("a movement code has numbers a cell (move, 0: none) and a gap of 1 tick or more (move_gap)")
         self.eye, self.hand = Eye(c["code"], c["depth"], c["levels"]), Hand(c["code"], c["depth"])
-        self.predictor = Predictor(c["code"], self.grid, c["tokens"], c["window"], c["d_model"], c["layers"], c["heads"], c["levels"])
+        self.predictor = Predictor(c["code"] + self.move, self.grid, c["tokens"], c["window"], c["d_model"], c["layers"], c["heads"], c["levels"])
+        if self.move:   # made after the rest, so that the eye and the hand are born as in a model without it
+            self.eye_m = Eye(self.move, c["depth"], c["levels"], inp=3 if c["move_diff"] else 2, place=self.grid if c["move_place"] else 0)
+            self.hand_m = Hand(c["code"] + self.move, c["depth"])
+            self.range = InRange(self.move, self.grid ** 2, by_cell=bool(c["move_place"]))   # the penalty that keeps the movement numbers in range
         self.last, self.far = {}, None   # far (task 00151): the loss of the dreamed ticks of the last call of `losses`
+        self.second = None               # task 00160: the second hand's painting error of the last call of `losses`,
+        self.hold = None                 # and that penalty
 
-    def codes(self, frames):
-        """Frames u8 or float [B, T, S, S] (grey levels) to their codes [B, T, C, G, G]."""
-        B, T = frames.shape[:2]
-        x = frames.reshape(B * T, 1, *frames.shape[2:]).float() / 255.0
-        return self.eye(x).view(B, T, -1, self.grid, self.grid)
+    def painters(self):
+        """What learns from a painting error: the eye and the hand, and with a movement code its eye and the second hand."""
+        return [p for m in (self.eye, self.hand) + ((self.eye_m, self.hand_m) if self.move else ()) for p in m.parameters()]
+
+    def earlier(self, n, lead):
+        """Task 00160: for the last n - lead of n frames given, the place among them of the frame `move_gap` before
+        each (the earliest given where there is none)."""
+        return (torch.arange(lead, n) - self.gap).clamp_(min=0)
+
+    def movement(self, x, lead=0, raw=False):
+        """Task 00160: the movement code [B, T, M, G, G] of the last T of the frames x [B, lead + T, S, S] in 0 .. 1.
+        The movement eye is given every frame with the one `move_gap` before it. raw: also its numbers before the tanh."""
+        B, n = x.shape[:2]
+        then = self.earlier(n, lead).to(x.device)
+        pair = [x[:, then], x[:, lead:]]
+        if self.cfg["move_diff"]:   # and what changed between the two, as a third picture
+            pair.append(pair[1] - pair[0])
+        out = self.eye_m(torch.stack(pair, 2).reshape(B * (n - lead), len(pair), *x.shape[2:]), raw=raw)
+        shape = (B, n - lead, -1, self.grid, self.grid)
+        return (out[0].view(shape), out[1].view(shape)) if raw else out.view(shape)
+
+    def codes(self, frames, lead=0):
+        """Frames u8 or float [B, T, S, S] (grey levels) to their codes [B, T, C, G, G]. With a movement code (task
+        00160) [B, T, C + M, G, G], the appearance numbers first; lead: that many frames in front of the T are given
+        for the movement eye only (frames [B, lead + T, S, S])."""
+        B, T = frames.shape[0], frames.shape[1] - lead
+        if not self.move:
+            if lead:
+                raise ValueError("frames in front of the window are for a movement code (move)")
+            x = frames.reshape(B * T, 1, *frames.shape[2:]).float() / 255.0
+            return self.eye(x).view(B, T, -1, self.grid, self.grid)
+        return torch.cat(self.apart(frames, lead), 2)
+
+    def apart(self, frames, lead=0, raw=False):
+        """Task 00160: the two parts of `codes`, the appearance code [B, T, C, G, G] and the movement code
+        [B, T, M, G, G] of the last T of the frames [B, lead + T, S, S]; raw: and the movement eye's numbers before
+        the tanh."""
+        B, T = frames.shape[0], frames.shape[1] - lead
+        x = frames.float() / 255.0
+        za = self.eye(x[:, lead:].reshape(B * T, 1, *frames.shape[2:])).view(B, T, -1, self.grid, self.grid)
+        return (za,) + (self.movement(x, lead, True) if raw else (self.movement(x, lead),))
 
     def paint(self, z):
-        """Codes [B, T, C, G, G] to frames [B, T, S, S] in 0 .. 1."""
+        """Codes [B, T, C, G, G] to frames [B, T, S, S] in 0 .. 1. Of a code with movement numbers (task 00160) the
+        hand reads the appearance numbers alone."""
         B, T = z.shape[:2]
-        return self.hand(z.reshape(B * T, *z.shape[2:])).view(B, T, *([self.cfg["size"]] * 2))
+        z = z.reshape(B * T, *z.shape[2:])
+        return self.hand(z[:, :self.cfg["code"]] if self.move else z).view(B, T, *([self.cfg["size"]] * 2))
 
     def pick(self, logits, decode="mode", gen=None):
         """A rounded code from its levels' chances [..., L]: every number's most probable level (mode), or a level
@@ -266,12 +394,22 @@ class Model(nn.Module):
             raise ValueError("dice need a rounded code (levels)")
         return z + self.predictor(z)
 
+    def history(self, frames):
+        """The codes a dream starts from: of the last window - 1 of the real frames given [B, k, S, S]; with a movement
+        code (task 00160) up to `move_gap` more frames in front are used, for the movement eye only."""
+        k = self.cfg["window"] - 1
+        if not self.move:
+            return self.codes(frames[:, -k:])
+        frames = frames[:, -(k + self.gap):]
+        return self.codes(frames, max(0, frames.shape[1] - k))
+
     @torch.no_grad()
     def dream(self, frames, H, decode="mode", gen=None):
         """From real frames u8 [B, k, S, S] (the last window - 1 are used), H dreamed frames u8 [B, H, S, S]: the
-        predictor goes on from its own codes; no painted frame is read again."""
+        predictor goes on from its own codes; no painted frame is read again. With a movement code (task 00160) up to
+        `move_gap` more frames in front are used, for the movement eye only."""
         k = self.cfg["window"] - 1
-        z = self.codes(frames[:, -k:])
+        z = self.history(frames)
         out = []
         for _ in range(H):
             if self.cfg["levels"]:   # the dice are thrown for the new frame's numbers only
@@ -282,21 +420,47 @@ class Model(nn.Module):
             z = torch.cat([z, nxt], 1)[:, -k:]
         return (self.paint(torch.cat(out, 1)) * 255.0).round().clamp(0, 255).to(torch.uint8)
 
-    def losses(self, frames):
+    def losses(self, frames, lead=0):
         """A batch of windows u8 [B, T, S, S]: the painting error (eye and hand), and the predictor's two errors (the
         next code against the eye's, the frame painted from it against the real one). Returns the three and the
-        parameter groups each belongs to."""
+        parameter groups each belongs to. With a movement code (task 00160) the windows come with `lead` frames in
+        front, [B, lead + T, S, S], for the movement eye, and `second` is the second hand's painting error: the
+        present frame from the appearance code of the frame `move_gap` before (no gradient into it) and the present
+        frame's movement code."""
         x = frames.float() / 255.0
-        z = self.codes(frames)
-        paint = F.mse_loss(self.paint(z), x)
+        C, more = self.cfg["code"], {}
+        if self.move:   # task 00160: each painting error from its own eye's code, so that neither reaches the other eye
+            x, front = x[:, lead:], x[:, :lead]
+            B, T = x.shape[:2]
+            za, zm, rm = self.apart(frames, lead, raw=True)
+            self.hold, off = self.range(rm)
+            z = torch.cat([za, zm], 2)
+            with torch.no_grad():   # the appearance codes of the frames in front, and every frame's earlier one's
+                old = za
+                if lead:
+                    old = torch.cat([self.eye(front.reshape(B * lead, 1, *x.shape[2:])).view(B, lead, C, self.grid, self.grid), za], 1)
+                old = old[:, self.earlier(lead + T, lead).to(x.device)]
+                stale = F.mse_loss(self.paint(old), x)   # the earlier picture alone, held against the present frame
+            both = torch.cat([old, zm], 2)
+            self.second = F.mse_loss(self.hand_m(both.reshape(B * T, *both.shape[2:])).view(B, T, *x.shape[2:]), x)
+            with torch.no_grad():   # the same with the movement codes of another window of the batch (another moment's): what the code tells
+                other = torch.cat([old, zm.roll(1, 0)], 2)
+                blind = F.mse_loss(self.hand_m(other.reshape(B * T, *other.shape[2:])).view(B, T, *x.shape[2:]), x)
+            more = dict(paint_m=float(self.second.detach()), stale=float(stale), blind=float(blind), pen=float(self.hold.detach()), off=off)
+            paint = F.mse_loss(self.paint(za), x)
+        else:
+            z = self.codes(frames, lead)
+            paint = F.mse_loss(self.paint(z), x)
         zd = z.detach()
         L = self.cfg["levels"]
         if L:   # task 00148: the chances of every number's levels against the level the eye gives the next real frame
             logits, want = self.predictor(zd[:, :-1]), to_level(zd[:, 1:], L)
             code = F.cross_entropy(logits.reshape(-1, L), want.reshape(-1))
             with torch.no_grad():   # the numbers whose most probable level is wrong, and those that change their level at all
-                self.last = dict(miss=float((logits.argmax(-1) != want).float().mean()),
-                                 move=float((to_level(zd[:, :-1], L) != want).float().mean()))
+                wrong, changed = (logits.argmax(-1) != want).float(), (to_level(zd[:, :-1], L) != want).float()
+                self.last = dict(miss=float(wrong[:, :, :C].mean()), move=float(changed[:, :, :C].mean()), **more)
+                if self.move:   # task 00160: the same of the movement numbers (miss and move are the appearance numbers')
+                    self.last.update(miss_m=float(wrong[:, :, C:].mean()), move_m=float(changed[:, :, C:].mean()))
             if not self.cfg["soft"]:
                 return paint, code, torch.zeros((), device=x.device)
             # task 00149: the frame painted from the expected next code (every number's levels weighed by their chances)
@@ -316,6 +480,7 @@ class Model(nn.Module):
             fp = F.mse_loss(self.paint(far), x[:, -(K - 1):])
             self.far = fc + self.cfg["pix"] * fp
             self.last = dict(ahead_code=float(fc.detach()), ahead_pix=float(fp.detach()))
+        self.last.update(more)
         return paint, code, pix
 
     def ahead(self, zd, nxt, kept, K, cut=None):
@@ -356,16 +521,21 @@ def n_params(m):
     return sum(p.numel() for p in m.parameters())
 
 
-def update(model, opt_ae, opt_p, frames):
+def update(model, opt_ae, opt_p, frames, lead=0):
     """One step of learning on windows [B, T, S, S] u8 (on the model's device). The eye and the hand take the painting
     error's gradient; the predictor the two prediction errors' (through the hand, which takes none of it); with a
     rounded code the predictor's error is the cross-entropy alone, or with `soft` the cross-entropy and soft times the
     picture error of the expected (or picked) code. With `ahead` (task 00151) the predictor also takes ahead_w times
-    the two errors of the dreamed ticks."""
-    paint, code, pix = model.losses(frames)
+    the two errors of the dreamed ticks. With a movement code (task 00160; the windows with `lead` frames in front)
+    the movement eye and the second hand take the second painting error's gradient; opt_ae steps them too
+    (Model.painters)."""
+    paint, code, pix = model.losses(frames, lead)
     ae = list(model.eye.parameters()) + list(model.hand.parameters())
     pp = list(model.predictor.parameters())
     g_ae = torch.autograd.grad(paint, ae, retain_graph=True)
+    if model.move:   # and the penalty that keeps the movement numbers in range (the movement eye alone is in it)
+        am = list(model.eye_m.parameters()) + list(model.hand_m.parameters())
+        ae, g_ae = ae + am, g_ae + torch.autograd.grad(model.second + model.cfg["move_pen"] * model.hold, am, retain_graph=True)
     c = model.cfg
     loss = code + c["pix"] * pix if not c["levels"] else code + c["soft"] * pix if c["soft"] else code
     if c["ahead"]:   # task 00151: and the dreamed ticks' two errors
@@ -390,11 +560,14 @@ def load(path, device="cpu"):
     return m.eval()
 
 
-def life(config, seed, out, steps=60000, device=None, log_every=1000, save_every=10000, **cfg):
-    """One watching life. Returns the model."""
+def life(config, seed, out, steps=60000, device=None, log_every=1000, save_every=10000, env_set=None, **cfg):
+    """One watching life. Returns the model. env_set (task 00160): settings of the config's world to change
+    ({"slow": 4}: the disc world slowed 4 times, task 00154)."""
     from world import make_config, make_world
     device = device or ("cuda" if torch.cuda.is_available() else "cpu")
     c = json.load(open(config)) if isinstance(config, str) else config
+    if env_set:
+        c = dict(c, env=dict(c["env"], **env_set))
     want = dict(DEFAULT, **cfg)   # an option that would do nothing is refused, so that no life is recorded with one it did not have
     if want["soft"] and not want["levels"]:
         raise ValueError("--soft is the picture error of a rounded code: it needs --levels")
@@ -408,27 +581,41 @@ def life(config, seed, out, steps=60000, device=None, log_every=1000, save_every
         raise ValueError("--ahead: from 2 dreamed ticks to one less than the window (1 would dream nothing)")
     if (want["ahead_cut"] or want["ahead_w"] != DEFAULT["ahead_w"]) and not want["ahead"]:
         raise ValueError("--ahead_cut and --ahead_w belong to the loss on dreamed ticks: they need --ahead")
+    if want["move"] < 0 or (want["move"] and want["move_gap"] < 1):
+        raise ValueError("--move is the movement code's numbers a cell (0: none), --move_gap the ticks between the two frames its eye is given (1 or more)")
+    if (want["move_gap"] != DEFAULT["move_gap"] or want["move_pen"] != DEFAULT["move_pen"] or want["move_place"] or want["move_diff"]) and not want["move"]:
+        raise ValueError("--move_gap, --move_pen, --move_place and --move_diff belong to the movement code: they need --move")
+    if want["move_pen"] < 0:
+        raise ValueError("--move_pen is the weight of the penalty that keeps the movement numbers in range: 0 or more")
+    if want["move"] and (want["ahead"] or want["soft"]):
+        raise ValueError("--move is not built with --ahead or --soft (neither was tried with a movement code)")
     env = make_config(c["env"], auto_reset=True)
     torch.manual_seed(seed)
     model = Model(dict(cfg, size=int(env.size))).to(device)
     mc = model.cfg
     W, B = mc["window"], mc["batch"]
-    opt_ae = torch.optim.AdamW(list(model.eye.parameters()) + list(model.hand.parameters()), mc["lr"], weight_decay=0.0)
+    G = model.gap if model.move else 0   # task 00160: the frames in front of a window, for the movement eye
+    opt_ae = torch.optim.AdamW(model.painters(), mc["lr"], weight_decay=0.0)
     opt_p = torch.optim.AdamW(model.predictor.parameters(), mc["lr"], weight_decay=0.0)
     os.makedirs(out, exist_ok=True)
     info = dict(seed=seed, config=dict(env=c["env"], model=mc, online=dict(steps=steps, batch=B, watch=1)),
                 params=dict(eye=n_params(model.eye), hand=n_params(model.hand), predictor=n_params(model.predictor)), kind="latent")
+    if model.move:
+        info["params"].update(eye_m=n_params(model.eye_m), hand_m=n_params(model.hand_m))
     json.dump(info, open(os.path.join(out, "info.json"), "w"))
     world = make_world(1, env, seed=seed)
     null = np.zeros((1, 3))
     rng = np.random.default_rng([seed, 0x147])
     mem = torch.zeros((steps, mc["size"], mc["size"]), dtype=torch.uint8, device=device)   # every real frame of the life
     obs = world.observe()
-    zero = dict(err=0.0, copy=0.0, mean=0.0, n=0, paint=0.0, code=0.0, pix=0.0, up=0, miss=0.0, move=0.0, ahead_code=0.0, ahead_pix=0.0)
+    also = ("miss", "move", "ahead_code", "ahead_pix", "paint_m", "stale", "blind", "pen", "off", "miss_m", "move_m")   # what `losses` leaves in model.last
+    zero = dict(err=0.0, copy=0.0, mean=0.0, n=0, paint=0.0, code=0.0, pix=0.0, up=0, **{k: 0.0 for k in also})
     acc, t0, total = dict(zero), time.time(), None
-    print("out: %s\nparams: eye %d, hand %d, predictor %d  window %d  tokens a frame %d  code %d numbers%s" % (
+    print("out: %s\nparams: eye %d, hand %d, predictor %d  window %d  tokens a frame %d  code %d numbers%s%s" % (
         out, info["params"]["eye"], info["params"]["hand"], info["params"]["predictor"], W, mc["tokens"], mc["code"] * model.grid ** 2,
-        "  of %d levels" % mc["levels"] if mc["levels"] else ""), flush=True)
+        "  of %d levels" % mc["levels"] if mc["levels"] else "",
+        "  and %d movement numbers a cell from frames %d ticks apart (its eye %d, the second hand %d)" % (
+            model.move, model.gap, info["params"]["eye_m"], info["params"]["hand_m"]) if model.move else ""), flush=True)
     save(model, os.path.join(out, "ckpt_%08d.pt" % 0))
     with open(os.path.join(out, "metrics.jsonl"), "w") as log:
         for tick in range(1, steps + 1):
@@ -439,7 +626,7 @@ def life(config, seed, out, steps=60000, device=None, log_every=1000, save_every
             if tick > 1:   # the model's picture of this frame, from the frames before it, before it learns from it
                 with torch.no_grad():
                     model.eval()
-                    pic = model.dream(mem[None, max(0, tick - W):tick - 1], 1)[0, 0].double()
+                    pic = model.dream(mem[None, max(0, tick - W - G):tick - 1], 1)[0, 0].double()
                     model.train()
                 acc["err"] += float(((pic - real) ** 2).sum())
                 acc["copy"] += float(((mem[tick - 2].double() - real) ** 2).sum())
@@ -449,11 +636,14 @@ def life(config, seed, out, steps=60000, device=None, log_every=1000, save_every
             mem[tick - 1] = frame
             if tick >= W:   # the newest window and windows from all the life so far
                 starts = [tick - W] + rng.integers(0, tick - W + 1, B - 1).tolist()
-                batch = torch.stack([mem[s:s + W] for s in starts])
-                p, cd, px = update(model, opt_ae, opt_p, batch)
+                if G:   # task 00160: with G frames in front of every window (the life's first frame where there are none)
+                    batch = mem[(torch.tensor(starts, device=device)[:, None] + torch.arange(-G, W, device=device)).clamp_(min=0)]
+                else:
+                    batch = torch.stack([mem[s:s + W] for s in starts])
+                p, cd, px = update(model, opt_ae, opt_p, batch, G)
                 acc["paint"], acc["code"], acc["pix"], acc["up"] = acc["paint"] + p, acc["code"] + cd, acc["pix"] + px, acc["up"] + 1
-                acc["miss"], acc["move"] = acc["miss"] + model.last.get("miss", 0.0), acc["move"] + model.last.get("move", 0.0)
-                acc["ahead_code"], acc["ahead_pix"] = acc["ahead_code"] + model.last.get("ahead_code", 0.0), acc["ahead_pix"] + model.last.get("ahead_pix", 0.0)
+                for k in also:
+                    acc[k] += model.last.get(k, 0.0)
             if tick % log_every == 0:
                 n, up = max(1, acc["n"]), max(1, acc["up"])
                 row = dict(step=tick, time=time.time() - t0, pred_err=acc["err"] / n, pred_copy=acc["copy"] / n, pred_mean=acc["mean"] / n,
@@ -462,12 +652,20 @@ def life(config, seed, out, steps=60000, device=None, log_every=1000, save_every
                     row.update(miss=acc["miss"] / up, move=acc["move"] / up)
                 if mc["ahead"]:    # task 00151: the two errors of dreamed ticks 2 .. K
                     row.update(ahead_code=acc["ahead_code"] / up, ahead_pix=acc["ahead_pix"] / up)
+                if mc["move"]:     # task 00160: the second hand's painting error, the same with another moment's movement code, the
+                    row.update(paint_m=acc["paint_m"] / up, stale=acc["stale"] / up, blind=acc["blind"] / up)   # earlier picture alone, the movement numbers' levels
+                    row.update(pen=acc["pen"] / up, off=acc["off"] / up)   # the penalty that keeps them in range, the largest abs(mean) / sd of a number at a cell
+                    if mc["levels"]:
+                        row.update(miss_m=acc["miss_m"] / up, move_m=acc["move_m"] / up)
                 log.write(json.dumps(row) + "\n"), log.flush()
                 px = float(mc["size"] ** 2)
                 print("tick %7d  %6.1f tps  the picture %.1f  copy %.1f  the mean frame %.1f (rms a pixel)  painting %.5f  code %.5f%s" % (
                     tick, tick / (time.time() - t0), (row["pred_err"] / px) ** 0.5, (row["pred_copy"] / px) ** 0.5, (row["pred_mean"] / px) ** 0.5,
                     row["paint"], row["code"], "  levels wrong %.4f of %.4f that change" % (row["miss"], row["move"]) if mc["levels"]
-                    else "  dreamed ticks: code %.5f  picture %.5f" % (row["ahead_code"], row["ahead_pix"]) if mc["ahead"] else ""), flush=True)
+                    else "  dreamed ticks: code %.5f  picture %.5f" % (row["ahead_code"], row["ahead_pix"]) if mc["ahead"] else "") + (
+                    "  movement: painting %.5f (another moment's code %.5f, the earlier picture alone %.5f)%s" % (
+                        row["paint_m"], row["blind"], row["stale"], "  levels wrong %.4f of %.4f" % (row["miss_m"], row["move_m"]) if mc["levels"] else "")
+                    if mc["move"] else ""), flush=True)
                 acc = dict(zero)
             if tick % save_every == 0:
                 save(model, os.path.join(out, "ckpt_%08d.pt" % tick))
@@ -477,15 +675,15 @@ def life(config, seed, out, steps=60000, device=None, log_every=1000, save_every
 
 class Latent:
     """The model as wm_measures reads one: reset(n), observe(frame, body, move), dream(H). It carries the frames of the
-    last window - 1 ticks; a dream leaves them as they are. The body is not predicted: a dream's bodies are the last
-    real one."""
+    last window - 1 ticks (with a movement code, task 00160, `move_gap` more for its eye); a dream leaves them as they
+    are. The body is not predicted: a dream's bodies are the last real one."""
     name, S, temp, dice, peak = "latent", 1, None, 0, False
 
     def __init__(self, run, step=None, device=None, decode="mode", dice=0):
         device = device or ("cuda" if torch.cuda.is_available() else "cpu")
         self.model = load(os.path.join(run, "ckpt_final.pt" if step is None else "ckpt_%08d.pt" % step), device)
         self.device, self.params = str(device), n_params(self.model)
-        self.keep = self.model.cfg["window"] - 1
+        self.keep = self.model.cfg["window"] - 1 + (self.model.gap if self.model.move else 0)
         self.passes, self.unsettled = [], 0
         self.decode, self.gen = decode, None
         if decode != "mode":   # task 00148: a dream that rolls dice in the code (two dreams in a row are two throws)
@@ -513,10 +711,13 @@ class Latent:
         pass
 
 
-def score(run, step, sets=("work",), parts=("regular", "course"), home_starts=None, name=None, device=None, decode="mode", dice=0, out_dir=None):
+def score(run, step, sets=("work",), parts=("regular", "course"), home_starts=None, name=None, device=None, decode="mode", dice=0, out_dir=None,
+          horizon=None):
     """wm_measures' numbers through the adapter. The reference decoding (mode; the unrounded code's only one) is kept
     under the token model's name for its own, `pair`, so that the tools find it; a dream with dice under its own
-    (step_<N>_draw0.7_<set>.json). out_dir: another folder than RUN/wm (a life of another experiment scored here)."""
+    (step_<N>_draw0.7_<set>.json). out_dir: another folder than RUN/wm (a life of another experiment scored here).
+    horizon (task 00160): the exam's dreamed ticks (16 for a slowed world, whose dream is that many times env.slow
+    world ticks)."""
     import wm_measures as W
     if name and len(sets) > 1:
         raise ValueError("one name for one set: score the sets one by one")
@@ -524,7 +725,7 @@ def score(run, step, sets=("work",), parts=("regular", "course"), home_starts=No
     for which in sets:
         model = Latent(run, step, device, decode, dice)
         out[which] = W.score(run, step, "pair" if decode == "mode" else decode, which, tuple(parts), model=model, out_dir=out_dir, dice=dice,
-                             home_starts=home_starts if which == "home" else None, name=name)
+                             home_starts=home_starts if which == "home" else None, name=name, **(dict(H=int(horizon)) if horizon else {}))
     return out
 
 
@@ -729,6 +930,7 @@ def main():
     for key, val in DEFAULT.items():
         if key != "size":
             a.add_argument("--" + key, type=type(val), default=val)
+    a.add_argument("--set", action="append", default=[], metavar="env.KEY=VALUE", help="a setting of the config's world (env.slow=4)")
     a = sub.add_parser("score")
     a.add_argument("run")
     a.add_argument("--step", type=int, default=60000)
@@ -740,6 +942,7 @@ def main():
     a.add_argument("--dice", type=int, default=0)
     a.add_argument("--out", default=None, help="the summaries' folder, if not RUN/wm")
     a.add_argument("--device", default=None, help="cuda, cuda:0, cpu (the card if there is one)")
+    a.add_argument("--horizon", type=int, default=None, help="dreamed ticks of the exam (32; 16 for a slowed world)")
     for cmd in ("beside", "long"):
         a = sub.add_parser(cmd)
         a.add_argument("runs", nargs="+", help="RUN, RUN@draw0.7 (its dream with dice), RUN=FOLDER (its summary kept in FOLDER)")
@@ -768,7 +971,13 @@ def main():
     a.add_argument("--device", default=None, help="where the code models dream: cuda, cpu (the card if there is one)")
     args = ap.parse_args()
     if args.cmd == "life":
-        life(args.config, args.seed, args.out, args.steps, **{k: getattr(args, k) for k in DEFAULT if k != "size"})
+        env_set = {}
+        for item in args.set:
+            key, _, val = item.partition("=")
+            if not key.startswith("env.") or not val:
+                raise SystemExit("--set takes a setting of the world: env.KEY=VALUE")
+            env_set[key[4:]] = json.loads(val)
+        life(args.config, args.seed, args.out, args.steps, env_set=env_set, **{k: getattr(args, k) for k in DEFAULT if k != "size"})
     elif args.cmd == "place":
         r = place(args.run, args.step, args.device, args.out)
         for k, v in r["place"].items():
@@ -786,7 +995,7 @@ def main():
                                         device=args.device))
     else:
         for which, r in score(args.run, args.step, args.sets, args.parts, args.home_starts, args.name, device=args.device, decode=args.decode,
-                              dice=args.dice, out_dir=args.out).items():
+                              dice=args.dice, out_dir=args.out, horizon=args.horizon).items():
             reg = r.get("regular", {})
             print("%s, %s: next-frame skill %.3f, the dream's horizon %s ticks" % (
                 os.path.basename(args.run.rstrip("/")), which, reg.get("next", {}).get("skill", float("nan")), reg.get("curve", {}).get("horizon")))
