@@ -2,7 +2,7 @@
 
 **Date:** 2026-12-10 (the lives ran on 2026-12-09)
 **Status:** Complete (2026-12-10; four lives, one seed, one run a life: a look, not a measurement); read independently and rewritten after that reading.
-**Source:** `dev/` (pending tag; `dev/both_ways.py`: the S lives ran it as it stood before three options were added, the N lives as kept in `exp_00149/src/`, see section 7)
+**Source:** `exp/vm-00149` (code: `visual-motor-agent/dev/`; `dev/both_ways.py`: the S lives ran it as it stood before three options were added, the N lives as kept in `exp_00149/src/`, see section 7)
 **Outputs:** `~/data/research/visual-motor-agent/exp_00149/`
 **Task plan:** [`../tasks/00162-one-net-both-ways.md`](../tasks/00162-one-net-both-ways.md)
 
