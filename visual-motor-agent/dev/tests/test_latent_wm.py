@@ -758,6 +758,18 @@ def test_the_movement_codes_refusals_and_the_command_line(tmp_path, monkeypatch)
     monkeypatch.setattr(sys, "argv", ["latent_wm.py", "life", "--config", "x.json", "-o", out, "--set", "slow=4"])
     with pytest.raises(SystemExit, match="env.KEY=VALUE"):
         L.main()
+    # task 00161: a checkpoint every N ticks from the command line (10,000 unless said)
+    out5 = str(tmp_path / "cli5")
+    monkeypatch.setattr(sys, "argv", ["latent_wm.py", "life", "--config", os.path.join(DEV, "configs", "W1_breakout.json"), "-o", out5, "--steps", "10",
+                                      "--save_every", "5", "--tokens", "16", "--levels", "8", "--move", "3", "--move_gap", "1",
+                                      "--window", "8", "--d_model", "32", "--layers", "2", "--heads", "2", "--depth", "4", "--code", "8"])
+    L.main()
+    assert sorted(f for f in os.listdir(out5) if f.startswith("ckpt_0")) == ["ckpt_%08d.pt" % t for t in (0, 5, 10)]
+    assert sorted(f for f in os.listdir(out) if f.startswith("ckpt_0")) == ["ckpt_%08d.pt" % 0]
+    assert json.load(open(os.path.join(out5, "info.json")))["config"]["model"]["move_gap"] == 1
+    monkeypatch.setattr(sys, "argv", ["latent_wm.py", "life", "--config", "x.json", "-o", out5, "--save_every", "0"])
+    with pytest.raises(SystemExit, match="save_every"):
+        L.main()
     seen = {}
     monkeypatch.setattr(W, "score", lambda *a, **k: seen.update(k) or {})
     L.score(out, None, horizon=16, device="cpu")

@@ -23,7 +23,8 @@ the summed squared error a frame in grey levels, as the other lives').
 
   life   --config configs/W1_discs.json --seed 1 -o OUT [--steps 60000] [--tokens 1] [--window 32] [--code 64]
          [--ahead 8 [--ahead_cut 1]]: task 00151, below; [--move 8 [--move_gap 4]] [--set env.slow=4]: task 00160
-         writes OUT/info.json, metrics.jsonl, ckpt_<step>.pt (every 10,000 ticks) and ckpt_final.pt
+         [--save_every 5000]: task 00161
+         writes OUT/info.json, metrics.jsonl, ckpt_<step>.pt (every 10,000 ticks, or --save_every) and ckpt_final.pt
   score  RUN [--step N] [--set work home] [--parts regular course] [--home-starts 64 --name home64]
          wm_measures' numbers through the adapter `Latent` (reset, observe, dream), in the token model's files
          (RUN/wm/step_<N>_pair_<set>.json), so `wm_measures.py compare` sets the two side by side.
@@ -931,6 +932,7 @@ def main():
         if key != "size":
             a.add_argument("--" + key, type=type(val), default=val)
     a.add_argument("--set", action="append", default=[], metavar="env.KEY=VALUE", help="a setting of the config's world (env.slow=4)")
+    a.add_argument("--save_every", type=int, default=10000, help="a checkpoint every that many ticks")
     a = sub.add_parser("score")
     a.add_argument("run")
     a.add_argument("--step", type=int, default=60000)
@@ -977,7 +979,9 @@ def main():
             if not key.startswith("env.") or not val:
                 raise SystemExit("--set takes a setting of the world: env.KEY=VALUE")
             env_set[key[4:]] = json.loads(val)
-        life(args.config, args.seed, args.out, args.steps, env_set=env_set, **{k: getattr(args, k) for k in DEFAULT if k != "size"})
+        if args.save_every < 1:
+            raise SystemExit("--save_every: a checkpoint every that many ticks (1 or more)")
+        life(args.config, args.seed, args.out, args.steps, save_every=args.save_every, env_set=env_set, **{k: getattr(args, k) for k in DEFAULT if k != "size"})
     elif args.cmd == "place":
         r = place(args.run, args.step, args.device, args.out)
         for k, v in r["place"].items():
