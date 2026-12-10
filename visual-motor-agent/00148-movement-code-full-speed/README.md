@@ -2,7 +2,7 @@
 
 **Date:** 2026-12-09
 **Status:** Complete (2026-12-09; 18 lives, seed 1 in two runs an arm and seed 2 in one: a look, not a measurement); read independently and rewritten after that reading.
-**Source:** `dev/` (pending tag; the lives ran `dev/latent_wm.py` as this commit holds it, see Reproduction)
+**Source:** `exp/vm-00148` (code: `visual-motor-agent/dev/`; the lives ran `dev/latent_wm.py` as the tag holds it, see Reproduction)
 **Outputs:** `~/data/research/visual-motor-agent/exp_00148/`
 **Task plan:** [`../tasks/00161-movement-code-full-speed.md`](../tasks/00161-movement-code-full-speed.md)
 
