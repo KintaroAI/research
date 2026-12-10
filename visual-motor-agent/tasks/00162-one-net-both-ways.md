@@ -85,7 +85,7 @@ The N lives are then run again with the setting taken; S is not touched.
 - **The reader's control** (N with a state that never moves, three lives of 20,000 ticks of its own) is read from its logs, not run again.
 - **What comes after, changed:** the lives with leaky units are proposed with two runs an arm (two GELU runs of one setting differ by more than the look could read); still for the owner's word.
 
-**Videos (2026-12-10, 07:05 to 07:30; the owner: "is there a video?"; no life was run).** `make video`: the four lives as kept (`pred_show.py video`, N beside S) and learning off (`exp_00149/scratch/video149.py`: the look's leaky checkpoints at 20,000 ticks going on with the weights frozen as `cont149.py` runs them, 64 ticks of following and a dream of 16, four times over), in `exp_00149/videos/`.
+**Videos (2026-12-10, 07:05 to 07:10; the owner: "is there a video?"; no life was run).** `make video`: the four lives as kept (`pred_show.py video`, N beside S) and learning off (`exp_00149/scratch/video149.py`: the look's leaky checkpoints at 20,000 ticks going on with the weights frozen as `cont149.py` runs them, 64 ticks of following and a dream of 16, four times over), in `exp_00149/videos/`.
 
 ## Readings, set before any life
 
