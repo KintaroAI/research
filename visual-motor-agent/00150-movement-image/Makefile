@@ -74,8 +74,9 @@ FPS = $(filter FP% YFP%,$(ALL))
 FTDS = $(filter FTD% YFTD%,$(ALL))
 HALF = 35000 40000 45000 50000 55000 60000
 GT = env $(G) OMP_NUM_THREADS=4 $(TORCH)
-# the report's builder: the paragraph on the report's independent reading (and, once tagged, BUILD='--review ... --source "..."')
-BUILD ?= --review $(SC)/review150.txt
+# the report's builder: the paragraph on the report's independent reading, and the report's source line
+SOURCE = `exp/vm-00150` (code: `visual-motor-agent/dev/`; the lives ran `dev/dream_cnn.py` as the tag holds it but for three small faults in options not used here, mended after the lives: section 9)
+BUILD ?= --review $(SC)/review150.txt --source '$(SOURCE)'
 pad = $$(printf %08d $(1))
 
 .PHONY: pilot lives life score scores looks tables images video test

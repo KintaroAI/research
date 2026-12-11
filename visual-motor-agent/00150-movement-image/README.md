@@ -2,7 +2,7 @@
 
 **Date:** 2026-12-11 (the lives ran in the night of 2026-12-10)
 **Status:** Complete (2026-12-11; 30 lives, seed 1 in two runs an arm and seed 2 in one: a look, not a measurement); read independently and rewritten after that reading (the rewritten parts were not read again).
-**Source:** `visual-motor-agent/dev/` (`dev/dream_cnn.py`; pending tag)
+**Source:** `exp/vm-00150` (code: `visual-motor-agent/dev/`; the lives ran `dev/dream_cnn.py` as the tag holds it but for three small faults in options not used here, mended after the lives: section 9)
 **Outputs:** `~/data/research/visual-motor-agent/exp_00150/`
 **Task plan:** [`../tasks/00163-movement-image.md`](../tasks/00163-movement-image.md)
 
