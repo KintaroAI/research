@@ -37,9 +37,25 @@ corrected offsets; each further time after one more step of the offsets), vm-001
 
 The true dream: from the window as it is, the net goes on by itself; every new picture joins the window with no offset.
 
+One frame and one movement image (task 00163, vm-00150; the owner, 2026-12-10: "one frame and one movement image of a
+size of a frame that somehow shows the movement of the objects"; with sees and a window of 1):
+  move_img 1  the net is given two pictures: the movement image M(t) and the frame I(t) (grey / 255). M is signed, in
+              -1 .. 1: M(t) = I(t) - A(t-1), A a fading average of the frames so far (A(t) = fade x A(t-1) +
+              (1 - fade) x I(t)); M of the first frame is 0. One step needs only the pair before:
+              M(t+1) = I(t+1) - I(t) + fade x M(t)  (Model.join).
+  fade F      0: the difference of two frames (the frame and its difference hold exactly the last two frames);
+              0 < F < 1: a trail (a past frame counts F times less every tick).
+  move_out 1  a second output: the chances of the next movement image's bins + 1 bins over -1 .. 1 (an odd number, so
+              that "nothing moved" is a bin's centre), taught by the real next movement image (move_w beside the
+              frame's loss). Without it the net paints the next frame only.
+  A dream from the pair: the net paints the next frame; the next movement image is computed by the step above from the
+  painted frame, the frame before as the net was given it and the movement image before (never rounded to grey
+  levels), or with move_out it is the painted one, fed back as painted.
+
   life    --config configs/W1_discs.json --seed 1 -o OUT [--steps 62200 --freeze_at 60000 --dreams 50 200
           --dreams_from 57800] [--tok 0.1] [--at 8] [--extra 7] [--again 0] [--sees 0] [--window 8] [--width 32]
-          writes OUT/info.json, metrics.jsonl, ckpt_<tick>.pt (every 10,000 ticks), ckpt_final.pt (the weights at the
+          [--save_every 10000] [--sees 1 --tok 0 --extra 0 --window 1 --move_img 1 [--fade 0.8] [--move_out 1]]
+          writes OUT/info.json, metrics.jsonl, ckpt_<tick>.pt (every save_every ticks, 10,000), ckpt_final.pt (the weights at the
           freeze, or at the end), pred_frames.npz (tick, real, pred: the pictures of the first and last pred_record
           ticks, of every pred_every-th and of every tick after the freeze) and true_dreams.npz (tick, pred), in
           lifetime.py's layout: pred_show.py reads them (things, dreams, course, sheet, video).
@@ -61,7 +77,8 @@ import torch.nn.functional as F
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
-DEFAULT = dict(size=64, window=8, extra=7, width=32, bins=32, lr=3e-4, tok=0.1, at=None, again=0, sees=0, pad=None, stride=1)
+DEFAULT = dict(size=64, window=8, extra=7, width=32, bins=32, lr=3e-4, tok=0.1, at=None, again=0, sees=0, pad=None, stride=1,
+               move_img=0, fade=0.0, move_out=0, move_w=1.0)
 TOK_BETA, TOK_CLAMP = 0.99, 30.0   # as online.py's (task 00144): the running mean of the gradient's square; the largest step in toks
 
 
@@ -95,6 +112,17 @@ def two_hot_loss(logits, frames):
     between two bins' centres k / (K - 1) is shared by them), the mean over the pixels of each frame: [B]."""
     K = logits.shape[1]
     pos = frames.to(logits.dtype) * ((K - 1) / 255.0)
+    lo = pos.floor().clamp(max=K - 2).long()
+    w = pos - lo
+    lp = logits.log_softmax(1)
+    a, b = lp.gather(1, lo[:, None])[:, 0], lp.gather(1, lo[:, None] + 1)[:, 0]
+    return -((1.0 - w) * a + w * b).mean((1, 2))
+
+
+def two_hot_values_loss(logits, values):
+    """The same for targets given as values in 0 .. 1 ([B, H, W], any value, not only a grey level): [B]."""
+    K = logits.shape[1]
+    pos = values.to(logits.dtype).clamp(0.0, 1.0) * (K - 1)
     lo = pos.floor().clamp(max=K - 2).long()
     w = pos - lo
     lp = logits.log_softmax(1)
@@ -147,7 +175,16 @@ class Model(nn.Module):
         self.idx = [self.L - 1 - (self.K - 1 - i) * self.stride for i in range(self.K)]   # the window's places in them, the oldest first
         if self.S % 4:
             raise ValueError("the frame's size must be a multiple of 4 (the net works at a quarter of it)")
-        self.net = Net(self.K * (1 + self.E), int(c["width"]), int(c["bins"]), c["pad"])
+        self.M, self.MO, self.fade = bool(c.get("move_img")), bool(c.get("move_out")), float(c.get("fade") or 0.0)
+        self.B = int(c["bins"])
+        self.MB = self.B + 1 + self.B % 2                                 # the movement image's bins: an odd number, 0 at a bin's centre
+        if self.M:
+            if self.K != 1 or self.stride != 1 or self.E or not c["sees"]:
+                raise ValueError("a movement image stands beside one frame of a net that sees (sees 1, window 1, no extra channels, no stride)")
+            self.L = 2                                                    # what is carried: the movement image and the frame
+        elif self.MO or self.fade:
+            raise ValueError("fade and move_out belong to the movement image (move_img 1)")
+        self.net = Net(2 if self.M else self.K * (1 + self.E), int(c["width"]), self.B + (self.MB if self.MO else 0), c["pad"])
         self.tok_state = [0.0, 0]   # state_step's: the running mean of the offsets' gradient's square, the steps so far
 
     def window(self, n=1, device=None):
@@ -156,14 +193,29 @@ class Model(nn.Module):
         d = device or next(self.parameters()).device
         return torch.zeros((n, self.L, self.S, self.S), device=d), torch.zeros((n, self.L, 1 + self.E, self.S, self.S), device=d)
 
-    def forward(self, pics, offs):
+    def forward(self, pics, offs, both=False):
         """The chances of the next frame's bins [B, bins, S, S] from a window: pictures [B, L, S, S], offsets
         [B, L, 1 + E, S, S] (with a stride the net reads every stride-th of them, the newest among them). A frame's
-        channels: the picture plus the offset's first channel, then the others."""
-        if self.stride > 1:
-            pics, offs = pics[:, self.idx], offs[:, self.idx]
-        x = torch.cat([pics[:, :, None] + offs[:, :, :1], offs[:, :, 1:]], 2)
-        return self.net(x.flatten(1, 2))
+        channels: the picture plus the offset's first channel, then the others. With a movement image the pictures
+        are [B, 2, S, S], the movement image and the frame, and the offsets are not read. both: also the chances of the
+        next movement image's bins [B, bins + 1, S, S] (None without move_out)."""
+        if self.M:
+            out = self.net(pics)
+        else:
+            if self.stride > 1:
+                pics, offs = pics[:, self.idx], offs[:, self.idx]
+            x = torch.cat([pics[:, :, None] + offs[:, :, :1], offs[:, :, 1:]], 2)
+            out = self.net(x.flatten(1, 2))
+        if both:
+            return out[:, :self.B], (out[:, self.B:] if self.MO else None)
+        return out[:, :self.B] if self.MO else out
+
+    def join(self, pics, frame, first=False):
+        """The pair (movement image, frame) [B, 2, S, S] after a new frame (values in 0 .. 1, [B, S, S]) has come:
+        M(t+1) = I(t+1) - I(t) + fade x M(t). first: the frame is the first one, its movement image is 0. A new tensor."""
+        f = frame.to(pics.dtype)
+        m = torch.zeros_like(f) if first else f - pics[:, 1] + self.fade * pics[:, 0]
+        return torch.stack([m, f], 1)
 
     def places(self):
         """bool [K]: the places of the window whose offsets take a step (cfg at; a 0 among them: all)."""
@@ -180,8 +232,21 @@ class Model(nn.Module):
         """The true dream: from windows (pictures [B, K, S, S], offsets [B, K, 1 + E, S, S]) the net goes on by itself
         for H ticks; every new picture joins its window with no offset. Returns u8 [B, H, S, S]; the windows given stay
         as they are. decode "mean" (task 00154): every pixel's expected value in place of the sharp one, and it joins
-        the window as it is, not rounded to a grey level: a soft rim can say how far a disc is between two pixels."""
+        the window as it is, not rounded to a grey level: a soft rim can say how far a disc is between two pixels.
+        With a movement image the windows are the pairs (movement image, frame) [B, 2, S, S]: see the file's head."""
         out = torch.zeros((pics.shape[0], H, self.S, self.S), dtype=torch.uint8, device=pics.device)
+        if self.M:   # from the pair: the painted frame joins; the movement image is computed from it, or the painted one
+            for h in range(H):
+                logits, mlog = self(pics, offs, both=True)
+                v = expected(logits) if decode == "mean" else pair(logits)
+                out[:, h] = to_u8(v)
+                f = v.to(pics.dtype) if decode == "mean" else out[:, h].to(pics.dtype) / 255.0
+                if self.MO:
+                    mv = (expected(mlog) if decode == "mean" else pair(mlog)) * 2.0 - 1.0
+                    pics = torch.stack([mv.to(pics.dtype), f], 1)
+                else:
+                    pics = self.join(pics, f)
+            return out
         for h in range(H):
             logits = self(pics, offs)
             if decode == "mean":
@@ -255,6 +320,15 @@ def check(mc, steps, freeze_at, dreams, dreams_from):
         raise ValueError("--again: 0 or more times")
     if int(mc.get("stride", 1)) < 1 or (int(mc.get("stride", 1)) > 1 and not mc["sees"]):
         raise ValueError("--stride: 1 or more ticks between the window's frames; above 1 it is built for a net that sees (--sees 1)")
+    mi, mo, fade, mw = int(mc.get("move_img", 0)), int(mc.get("move_out", 0)), float(mc.get("fade", 0.0)), float(mc.get("move_w", 1.0))
+    if mi and not (mc["sees"] and K == 1 and int(mc.get("stride", 1)) == 1):
+        raise ValueError("--move_img: one frame and one movement image, for a net that sees (--sees 1 --window 1, no --stride)")
+    if not mi and (mo or fade):
+        raise ValueError("--fade and --move_out belong to the movement image: they need --move_img 1")
+    if not 0.0 <= fade < 1.0:
+        raise ValueError("--fade: 0 (the difference of two frames) or a trail's fading, above 0 and below 1")
+    if (mw != 1.0 and not mo) or mw <= 0:
+        raise ValueError("--move_w is the weight of the painted movement image's loss (above 0): it needs --move_out 1")
     if freeze_at and not 0 < freeze_at < steps:
         raise ValueError("--freeze_at is a tick before the life's last")
     if dreams and (len(dreams) != 2 or min(dreams) < 1 or not (freeze_at or dreams_from)):
@@ -277,6 +351,8 @@ def life(config, seed, out, steps=60000, device=None, log_every=1000, save_every
     dreams = [int(v) for v in dreams]
     want = dict(DEFAULT, **cfg)
     check(want, steps, freeze_at, dreams, dreams_from)
+    if int(save_every) < 1:
+        raise ValueError("--save_every: a numbered checkpoint every so many ticks, 1 or more")
     want["pad"] = want["pad"] or ("circular" if c["env"].get("kind") == "watch" else "zeros")   # the disc world is a torus
     torch.manual_seed(seed)
     torch.backends.cudnn.benchmark = True
@@ -300,14 +376,17 @@ def life(config, seed, out, steps=60000, device=None, log_every=1000, save_every
     null = np.zeros((1, 3))
     obs = world.observe()
     pics, offs = model.window(1, device)
-    zero = dict(err=0.0, copy=0.0, mean=0.0, n=0, loss=0.0, tok_g=0.0, tok_d=0.0, post=0.0, ticks=0)
+    zero = dict(err=0.0, copy=0.0, mean=0.0, n=0, loss=0.0, loss_move=0.0, tok_g=0.0, tok_d=0.0, post=0.0, ticks=0)
+    move_w = float(mc.get("move_w", 1.0))
     acc, t0, total, last = dict(zero), time.time(), None, None
     see, true = dict(tick=[], real=[], pred=[]), dict(tick=[], pred=[])
     d0 = dreams_from or freeze_at
-    print("out: %s\nparams: %d  window %d%s  extra channels %d  the offsets' step %g at %s%s%s" % (
+    print("out: %s\nparams: %d  window %d%s  extra channels %d  the offsets' step %g at %s%s%s%s" % (
         out, info["params"], K, " (its frames %d ticks apart)" % model.stride if model.stride > 1 else "", model.E, tok,
         "all places" if 0 in mc["at"] else "place %s" % " and ".join(str(v) for v in mc["at"]),
-        "  frame made again x%d" % again if again else "", "  SEES its frames" if sees else ""), flush=True)
+        "  frame made again x%d" % again if again else "", "  SEES its frames" if sees else "",
+        "  with a MOVEMENT IMAGE (%s)%s" % ("the difference of two frames" if not model.fade else "a trail, fade %g" % model.fade,
+                                            ", painted too (weight %g)" % move_w if model.MO else "") if model.M else ""), flush=True)
     save(model, os.path.join(out, "ckpt_%08d.pt" % 0))
     model.train()
     with open(os.path.join(out, "metrics.jsonl"), "w") as log:
@@ -318,8 +397,13 @@ def life(config, seed, out, steps=60000, device=None, log_every=1000, save_every
             real = frame.double()
             frozen = bool(freeze_at and tick > freeze_at)
             o = offs.clone().requires_grad_(bool(tok))
-            logits = model(pics, o)
+            logits, mlog = model(pics, o, both=True)
             loss = two_hot_loss(logits, frame[None])[0]
+            if model.M:   # the pair as it will be once the frame has joined; its movement image is the second output's target
+                joined = model.join(pics, frame[None].to(pics.dtype) / 255.0, first=tick == 1)
+            if model.MO:
+                loss_m = two_hot_values_loss(mlog, (joined[:, 0] + 1.0) / 2.0)[0]
+                acc["loss_move"] += float(loss_m.detach())
             pic = to_u8(pair(logits.detach()))[0]                     # the picture of this tick, before anything learns from its frame
             acc["err"] += float(((pic.double() - real) ** 2).sum())
             if tick > 1:
@@ -332,7 +416,7 @@ def life(config, seed, out, steps=60000, device=None, log_every=1000, save_every
                 g = torch.autograd.grad(loss, o)[0] if tok else None
             else:
                 opt.zero_grad(set_to_none=True)
-                loss.backward()
+                (loss + move_w * loss_m if model.MO else loss).backward()
                 opt.step()
                 g = o.grad if tok else None
             made = pic
@@ -351,7 +435,10 @@ def life(config, seed, out, steps=60000, device=None, log_every=1000, save_every
                     acc["post"] += float(((made.double() - real) ** 2).sum())
             if pred_record and (tick <= pred_record or tick > steps - pred_record or (pred_every and tick % pred_every == 0) or frozen):
                 see["tick"].append(tick), see["real"].append(frame.cpu().numpy()), see["pred"].append(pic.cpu().numpy())
-            pics, offs = slide(pics, offs.detach(), (frame if sees else made)[None])
+            if model.M:
+                pics = joined
+            else:
+                pics, offs = slide(pics, offs.detach(), (frame if sees else made)[None])
             if dreams and tick > d0 and (tick - d0) % dreams[0] == 0:   # a true dream from the window as it is
                 true["tick"].append(tick), true["pred"].append(model.dream(pics, offs, dreams[1])[0].cpu().numpy())
             acc["ticks"] += 1
@@ -363,6 +450,8 @@ def life(config, seed, out, steps=60000, device=None, log_every=1000, save_every
                     row.update(tok_grad=acc["tok_g"] / k, tok_rms=acc["tok_d"] / k)
                 if again:
                     row["post_err"] = acc["post"] / k
+                if model.MO:
+                    row["loss_move"] = acc["loss_move"] / k
                 log.write(json.dumps(row) + "\n"), log.flush()
                 px = float(S * S)
                 print("tick %7d  %6.1f tps  the picture %.1f  copy %.1f  the mean frame %.1f (rms a pixel)  loss %.4f%s%s" % (
@@ -402,12 +491,15 @@ class Watcher:
 
     def reset(self, n):
         self.pics, self.offs = self.model.window(n, self.device)
-        self.body = None
+        self.body, self.first = None, True
 
     def observe(self, frame, body, move):
         m, c = self.model, self.model.cfg
         frame = torch.from_numpy(np.ascontiguousarray(frame, dtype=np.uint8)).to(self.device)
         self.body = np.asarray(body, np.float32)
+        if m.M:   # as the life: the movement image from the observed frames, the first one's 0
+            self.pics, self.first = m.join(self.pics, frame.to(self.pics.dtype) / 255.0, first=self.first), False
+            return
         if c["sees"]:
             self.pics, self.offs = slide(self.pics, self.offs, frame)
             return
@@ -471,6 +563,7 @@ def main():
     p.add_argument("--dreams_from", type=int, default=0)
     p.add_argument("--pred_record", type=int, default=160)
     p.add_argument("--pred_every", type=int, default=20)
+    p.add_argument("--save_every", type=int, default=10000, help="a numbered checkpoint every so many ticks")
     p.add_argument("--init")
     p.add_argument("--device")
     p.add_argument("--set", action="append", default=[], metavar="env.KEY=VALUE", help="a setting of the config's world (env.slow=4)")
@@ -503,7 +596,7 @@ def main():
                 raise SystemExit("--set takes a setting of the world: env.KEY=VALUE")
             env_set[key[4:]] = json.loads(val)
         life(a.config, a.seed, a.out, a.steps, a.device, freeze_at=a.freeze_at, dreams=a.dreams, dreams_from=a.dreams_from,
-             pred_record=a.pred_record, pred_every=a.pred_every, init=a.init, env_set=env_set, **cfg)
+             pred_record=a.pred_record, pred_every=a.pred_every, init=a.init, env_set=env_set, save_every=a.save_every, **cfg)
     else:
         if a.chunk:
             import wm_measures as W

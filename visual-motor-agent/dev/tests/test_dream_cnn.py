@@ -348,3 +348,185 @@ def test_wm_measures_scores_it_through_the_adapter(lived, tmp_path):
     f, b = w.dream(4)
     assert f.shape == (3, 4, 64, 64) and b.shape == (3, 4, 2) and (w.pics == p0).all() and (w.offs == o0).all()
     assert (f[0] == f[2]).all()                                                       # two copies shown the same frames dream the same
+
+
+# ---- task 00163 (vm-00150): one frame and one movement image in place of the window ----
+
+MOVE = dict(window=1, extra=0, width=8, tok=0.0, sees=1, move_img=1)
+
+
+def test_the_movement_image_is_the_frame_less_a_fading_average():
+    """M(t) = I(t) - A(t-1) with A(t) = fade A(t-1) + (1 - fade) I(t) and A(0) = I(1): Model.join's one step from the
+    pair before gives it. With fade 0 it is the difference of two frames, and the frame less it is the frame before."""
+    fs = frames(12, 4).double() / 255.0
+    for fade in (0.0, 0.8):
+        m = model(**dict(MOVE, fade=fade)).double()
+        pics = m.window(1)[0].double()
+        assert pics.shape == (1, 2, 64, 64)
+        A = fs[0].clone()
+        for t in range(12):
+            given, before = pics, pics.clone()
+            pics = m.join(given, fs[t:t + 1], first=t == 0)
+            assert pics is not given and (given == before).all()                            # a new tensor: the pair given is untouched
+            assert torch.allclose(pics[0, 0], fs[t] - A, atol=1e-12) and (pics[0, 1] == fs[t]).all()
+            assert float(pics[0, 0].abs().max()) <= 1.0
+            if t == 0:
+                assert (pics[0, 0] == 0).all()                                              # the first frame's movement image
+            elif fade == 0.0:
+                assert torch.allclose(pics[0, 1] - pics[0, 0], fs[t - 1], atol=1e-12)       # the frame and its difference hold the last two frames
+            A = fade * A + (1.0 - fade) * fs[t]
+
+
+def test_nothing_moved_is_a_bins_centre_and_a_movement_value_decodes_exactly():
+    v = torch.tensor([-1.0, -0.37, 0.0, 0.004, 0.5, 1.0], dtype=torch.float64).view(1, 6, 1).repeat(1, 1, 2)
+    K = 33
+    pos = (v + 1.0) / 2.0 * (K - 1)
+    lo = pos.floor().clamp(max=K - 2).long()
+    w = pos - lo
+    t = torch.zeros(1, K, 6, 2, dtype=torch.float64)
+    t.scatter_(1, lo[:, None], (1 - w)[:, None]).scatter_add_(1, lo[:, None] + 1, w[:, None])
+    assert float(t[0, 16, 2, 0]) == 1.0                                                     # 0 is the 17th bin of 33, alone
+    lg = (t + 1e-30).log()
+    assert torch.allclose(C.pair(lg) * 2.0 - 1.0, v, atol=1e-9)
+    at, off = C.two_hot_values_loss(lg, (v + 1.0) / 2.0), C.two_hot_values_loss(lg, (v.flip(1) + 1.0) / 2.0)
+    assert float(at) < float(off)
+    f = frames(1, 6)                                                                        # on grey levels it is the frame's loss
+    x = torch.randn(1, 32, 64, 64, dtype=torch.float64)
+    assert torch.allclose(C.two_hot_values_loss(x, f.double() / 255.0), C.two_hot_loss(x, f), atol=1e-9)
+
+
+def test_a_dream_goes_on_from_one_frame_and_its_movement_image():
+    """Computed: the painted frame joins, and the next movement image is the arithmetic of the dream's own frames.
+    Painted (move_out): the second output's picture is fed back as painted, which is another dream."""
+    for fade in (0.0, 0.8):
+        m = model(**dict(MOVE, fade=fade))
+        torch.manual_seed(3)
+        pics, offs = torch.stack([0.2 * torch.randn(2, 64, 64), torch.rand(2, 64, 64)], 1), m.window(2)[1]
+        p0 = pics.clone()
+        a, b = m.dream(pics, offs, 4), m.dream(pics, offs, 4)
+        assert a.shape == (2, 4, 64, 64) and a.dtype == torch.uint8 and (a == b).all() and (pics == p0).all()
+        q = pics
+        with torch.no_grad():
+            for h in range(4):
+                assert m(q, offs).shape[1] == 32
+                f = C.to_u8(C.pair(m(q, offs)))
+                assert (f == a[:, h]).all()
+                q = torch.stack([f.float() / 255.0 - q[:, 1] + fade * q[:, 0], f.float() / 255.0], 1)
+    m = model(**dict(MOVE, fade=0.8, move_out=1))
+    torch.manual_seed(3)
+    pics, offs = torch.stack([0.2 * torch.randn(2, 64, 64), torch.rand(2, 64, 64)], 1), m.window(2)[1]
+    a = m.dream(pics, offs, 4)
+    q, c, differs = pics, pics, False
+    with torch.no_grad():
+        for h in range(4):
+            lg, ml = m(q, offs, both=True)
+            assert lg.shape[1] == 32 and ml.shape[1] == 33 and m(q, offs).shape[1] == 32
+            f = C.to_u8(C.pair(lg))
+            assert (f == a[:, h]).all()
+            q = torch.stack([C.pair(ml) * 2.0 - 1.0, f.float() / 255.0], 1)
+            g = C.to_u8(C.pair(m(c, offs)))                                                 # the same net with its movement image computed
+            differs |= bool((g != f).any())
+            c = m.join(c, g.float() / 255.0)
+    assert differs
+    soft = m.dream(pics, offs, 3, "mean")
+    with torch.no_grad():
+        lg, ml = m(pics, offs, both=True)
+        v = C.expected(lg)
+        assert (C.to_u8(v) == soft[:, 0]).all()
+        nxt = C.expected(m(torch.stack([C.expected(ml) * 2.0 - 1.0, v], 1), offs))
+        assert (C.to_u8(nxt) == soft[:, 1]).all()
+
+
+def test_movement_options_that_would_do_nothing_are_refused(tmp_path):
+    plain = dict(window=1, extra=0, width=8, tok=0.0, sees=1)
+    bad = [dict(MOVE, window=2), dict(MOVE, sees=0), dict(MOVE, stride=2), dict(plain, fade=0.5), dict(plain, move_out=1), dict(MOVE, fade=1.0),
+           dict(MOVE, fade=-0.1), dict(MOVE, move_w=2.0), dict(MOVE, move_out=1, move_w=0.0)]
+    for more in bad:
+        with pytest.raises(ValueError):
+            C.life(CFG, 1, str(tmp_path / "x"), steps=5, device="cpu", **more)
+    with pytest.raises(ValueError):
+        C.Model(dict(MOVE, window=2))
+    with pytest.raises(ValueError):
+        C.Model(dict(plain, fade=0.5))
+    with pytest.raises(ValueError):
+        C.life(CFG, 1, str(tmp_path / "x"), steps=5, device="cpu", save_every=0, **MOVE)
+    assert C.Model(dict(MOVE, move_out=1, bins=33)).MB == 35 and C.Model(dict(MOVE, move_out=1)).MB == 33     # an odd number of bins for the movement image
+
+
+@pytest.mark.parametrize("more", [dict(MOVE), dict(MOVE, fade=0.8), dict(MOVE, fade=0.8, move_out=1), dict(window=2, extra=0, width=8, tok=0.0, sees=1)],
+                         ids=["difference", "trail", "painted", "two-frames"])
+def test_the_adapter_gives_the_net_what_the_life_gives_it(tmp_path, more):
+    """A short life, every picture kept. From the checkpoint at tick 20 the adapter, shown the life's first 20 frames,
+    holds the pair the definition gives, and its dream's first frame is the life's picture of tick 21: the picture of a
+    tick is made before the tick's frame is used, and no later frame is needed for it."""
+    out = str(tmp_path / "life")
+    m = C.life(CFG, 1, out, steps=30, device="cpu", log_every=10, save_every=10, pred_record=30, pred_every=0, **more)
+    z = np.load(os.path.join(out, "pred_frames.npz"))
+    assert z["tick"].tolist() == list(range(1, 31))
+    rows = [json.loads(x) for x in open(os.path.join(out, "metrics.jsonl"))]
+    assert ("loss_move" in rows[0]) == bool(more.get("move_out"))
+    info = json.load(open(os.path.join(out, "info.json")))["config"]["model"]
+    assert info["move_img"] == more.get("move_img", 0) and info["fade"] == more.get("fade", 0.0)
+    w = C.Watcher(out, step=20, device="cpu")
+    w.reset(1)
+    for t in range(20):
+        w.observe(z["real"][t:t + 1], np.zeros((1, 2)), None)
+    if more.get("move_img"):
+        fade, fs = more.get("fade", 0.0), torch.from_numpy(z["real"][:20]).float() / 255.0
+        A = fs[0].clone()
+        for t in range(19):
+            A = fade * A + (1.0 - fade) * fs[t]
+        assert torch.allclose(w.pics[0, 0], fs[19] - A, atol=1e-5) and (w.pics[0, 1] == fs[19]).all()
+    f, _ = w.dream(3)
+    assert (f[0, 0] == z["pred"][20]).all()                                                 # the life's picture of tick 21
+    if more.get("move_out"):                                                                # the second output learns
+        a, b = C.load(os.path.join(out, "ckpt_00000000.pt")), C.load(os.path.join(out, "ckpt_00000020.pt"))
+        assert (a.net.head.weight[32:] != b.net.head.weight[32:]).any() and rows[-1]["loss_move"] < rows[0]["loss_move"]
+        assert C.n_params(m) == C.n_params(C.Model(dict(MOVE, fade=0.8))) + 33 * (8 + 1)
+    exam = W.Exam(json.load(open(os.path.join(out, "info.json")))["config"]["env"], seed=5, copies=2, ticks=120, starts=(70, 80))
+    r = W.score(out, 20, "pair", "work", ("regular", "drift"), H=8, exam=exam, model=C.Watcher(out, step=20, device="cpu"), out_dir=str(tmp_path / "wm"))
+    assert "skill" in r["regular"]["next"] and "food" in r["drift"]["things"]
+
+
+def test_an_older_checkpoint_loads_and_paints_as_before(tmp_path):
+    """A checkpoint written before the movement image has none of its settings: it loads, and dreams as the same net."""
+    m = model(tok=0.0, extra=0, sees=1)
+    cfg = {k: v for k, v in m.cfg.items() if k not in ("move_img", "fade", "move_out", "move_w")}
+    path = str(tmp_path / "old.pt")
+    torch.save(dict(cfg=cfg, state=m.state_dict(), tok_state=list(m.tok_state)), path)
+    old = C.load(path)
+    assert not old.M and not old.MO and old.net.head.out_channels == 32
+    pics, offs = torch.rand(1, 4, 64, 64), torch.zeros(1, 4, 1, 64, 64)
+    assert (old.dream(pics, offs, 3) == m.dream(pics, offs, 3)).all()
+    assert C.n_params(model(**MOVE)) == C.n_params(model(window=2, extra=0, tok=0.0, sees=1))    # two pictures in, as two frames
+
+
+def test_the_second_output_is_taught_the_real_next_movement_image(tmp_path, monkeypatch):
+    """Found untested by the independent reader of the code (vm-00150): what the second output's loss is held against,
+    caught at the loss in a short life: (M(t) + 1) / 2 of the tick's own real frame, by the definition."""
+    seen, real = [], C.two_hot_values_loss
+    monkeypatch.setattr(C, "two_hot_values_loss", lambda lg, v: (seen.append(v.detach().clone()), real(lg, v))[1])
+    out = str(tmp_path / "FP")
+    C.life(CFG, 1, out, steps=12, device="cpu", log_every=100, pred_record=12, pred_every=0, **dict(MOVE, fade=0.8, move_out=1))
+    fs = torch.from_numpy(np.load(os.path.join(out, "pred_frames.npz"))["real"]).double() / 255.0
+    assert len(seen) == 12
+    A = fs[0].clone()
+    for t in range(12):
+        assert torch.allclose(seen[t][0].double(), (fs[t] - A + 1.0) / 2.0, atol=1e-6)
+        A = 0.8 * A + 0.2 * fs[t]
+    assert float((seen[5] - 0.5).abs().max()) > 0.01                                        # and it is not an empty picture
+
+
+def test_a_net_without_a_movement_image_gives_the_numbers_it_gave_before():
+    """The reader's second find: the test above this one's sibling compared today's code with itself. A fingerprint of
+    the file as committed before the movement image (9260a9e): a fixed small net on a fixed window, some of its logits
+    and the grey sum of its dream. A changed order of the window's frames or of the picture's bins fails it."""
+    torch.manual_seed(0)
+    m = C.Model(dict(window=4, extra=0, width=8, tok=0.0, sees=1)).eval()
+    pics = torch.from_numpy(np.random.default_rng(0).integers(0, 256, (1, 4, 64, 64), dtype=np.uint8)).float() / 255.0
+    offs = torch.zeros(1, 4, 1, 64, 64)
+    with torch.no_grad():
+        lg = m(pics, offs)
+    got = lg[0, [0, 5, 31], 3, 7].tolist() + [float(lg.mean()), float(lg.std())]
+    assert np.allclose(got, [-0.3280124366283417, 0.4357926845550537, -0.202931210398674, -0.013994116336107254, 0.4081196188926697], atol=1e-5)
+    assert int(m.dream(pics, offs, 3).long().sum()) == 1662558
