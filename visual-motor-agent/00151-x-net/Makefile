@@ -71,8 +71,9 @@ SPARES = 3001 3002 3003
 pad = $$(printf %08d $(1))
 
 SC = $(OUT)/scratch
-# the report's builder: the paragraph on the report's independent reading (and, once tagged, the source line)
-BUILD ?= --review $(SC)/review151.txt
+# the report's builder: the paragraph on the report's independent reading, and the report's source line
+SOURCE = `exp/vm-00151` (code: `visual-motor-agent/dev/`; the lives ran `dev/x_net.py` as kept in `exp_00151/src/x_net_lives.py`; everything a life runs is the same text in the tagged file, and only the scoring was changed after, section 7)
+BUILD ?= --review $(SC)/review151.txt --source '$(SOURCE)'
 LIVED = X3D XFD XPD X3B
 STRETCHES = 0 5000 10000 20000 30000 40000 50000 55000
 GT = env $(G) OMP_NUM_THREADS=8 $(TORCH)

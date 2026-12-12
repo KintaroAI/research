@@ -2,7 +2,7 @@
 
 **Date:** 2026-12-11
 **Status:** Complete (2026-12-11; 20 lives, seeds 1 and 2, one run each: a look, not a measurement); the code read independently beside the lives, the report read independently and rewritten after that reading (the rewritten parts were not read again)
-**Source:** `visual-motor-agent/dev/` (`dev/x_net.py`; pending tag)
+**Source:** `exp/vm-00151` (code: `visual-motor-agent/dev/`; the lives ran `dev/x_net.py` as kept in `exp_00151/src/x_net_lives.py`; everything a life runs is the same text in the tagged file, and only the scoring was changed after, section 7)
 **Outputs:** `~/data/research/visual-motor-agent/exp_00151/`
 **Task plan:** [`../tasks/00164-x-net.md`](../tasks/00164-x-net.md)
 
