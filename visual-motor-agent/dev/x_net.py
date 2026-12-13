@@ -65,13 +65,14 @@ PAST, FAR = 8, 30                # a thing's other way: its path of the last FAR
 
 class Eye(nn.Module):
     """One picture [B, 1, S, S] down to [B, out, cells, cells]: at every halving a convolution and a block (widths w,
-    2w, 4w, ... from half the frame's size on; nothing is computed at the frame's own size but the first convolution)."""
+    2w, 4w, ... from half the frame's size on; nothing is computed at the frame's own size but the first convolution).
+    inp (task 00165): the pictures given at once, [B, inp, S, S] (the X net: 1)."""
 
-    def __init__(self, w, downs, pad):
+    def __init__(self, w, downs, pad, inp=1):
         super().__init__()
         conv = lambda a, b: nn.Conv2d(a, b, 3, stride=2, padding=1, padding_mode=pad)   # noqa: E731
         ch = [w * 2 ** i for i in range(downs)]
-        layers = [conv(1, w), Res(w, pad)]
+        layers = [conv(inp, w), Res(w, pad)]
         for a, b in zip(ch[:-1], ch[1:]):
             layers += [conv(a, b), Res(b, pad)]
         self.body, self.out = nn.Sequential(*layers), ch[-1]
