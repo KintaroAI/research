@@ -332,7 +332,7 @@ of, reward. Then test whether that knowledge helps it learn the task.
 ## Setup
 
 - **Hardware:** QEMU VM, 128 vCPUs (AVX, AVX2 and FMA since 2026-12-08, no AVX-512; SSE4.2 only before), 251 GB RAM; an RTX 3090 (24 GB) since 2026-10-24.
-  An RTX 4090 stood beside it from 2026-10-25 and was taken out by the owner on 2026-12-10: one card now. Lifetimes run
+  An RTX 4090 stands beside it since 2026-10-25 (the owner had it out from 2026-12-10 to 2026-12-12: vm-00150 and vm-00151 ran on the RTX 3090 alone). Lifetimes run
   on the GPU (`libvmcuda.so`, `online.device=cuda`), several at once.
 - **Model:** C++17 + OpenMP + hand-written SSE GEMM, verified against a float64 PyTorch reference
   (gradients match to about 1e-7 relative error); the CUDA port (`dev/src/vm_cuda.cu`) is checked against both.

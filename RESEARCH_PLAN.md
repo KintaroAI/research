@@ -2,6 +2,8 @@
 
 A research project investigating whether thalamocortical principles — gated routing, predictive categorization, surprise-driven plasticity — produce better streaming world models than standard recurrent baselines.
 
+> **2026-12-12:** the phases below have not been run as written. The plan being followed is `visual-motor-agent/ARCHITECTURE.md` section 16 (a carried state first, then many small predictors): it takes up this plan's questions (a recurrent baseline, local prediction, the sorter and routing, surprise) in another order, each judged by the visual-motor agent's model-agnostic measures.
+
 ---
 
 ## Memo: origins and motivation

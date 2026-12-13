@@ -1001,3 +1001,92 @@ The skill of a prediction is 1 − its error ÷ the copy's error, both summed ov
    - **patch codes** in place of pixels predicted one by one (a guess, not yet tested in the universal model): the numbers it should move are the things held and the valid frames. A first look outside the universal model is vm-00134 (above): a transformer on a CNN's frame codes holds the court's ball in most dreams for 12 ticks against 9, and in the court fewer of its frames are exactly valid (.648 against .723 at dreamed tick 8). With the code rounded to a few levels (vm-00135, above) it holds the ball for 18 to 22 ticks and its frames are valid more often than the token model's (.820 and .918); in the disc world its dream is as good as the unrounded code's and cleaner, and the next frame is worse;
    - **an outside reference:** DreamerV3's world model through the same three calls.
 5. Then the model's own moves again: measures 3 and 12, the acting rule, rehearsal; and vm-00114's lookahead again with `pair` (its dream was decoded with the expected value, which loses the ball).
+6. Since 2026-12-12 the plan of section 16 is followed: a state carried between ticks first (its stage A is this section's step "the window, then memory").
+
+## 16. A Carried State, Then Many Small Predictors: the Plan of 2026-12-12
+
+**Where this comes from.** Two documents the owner gave on 2026-12-12, read against this project's results: "shared recurrent context" (what such a state is and four ways to organize it) and "KintaroAI research plan: can many small predictors learn one coherent world?" (six stages of experiments). The owner: "I want to summarize both docs I've gave you (taking into account your push backs and recommendations) and add it to our md so we can follow it". This section is that summary. It is a plan, not a result: where it says what our results show, the experiment is named; the rest is proposal, and "expected" marks a guess. Section 15 stays in force (the world model first, watching first): of the stages below only A lies inside it, and the others wait for the owner's word.
+
+**The idea.** A shared recurrent context is a state that lasts through the agent's life, that several networks read and write, and whose value at one tick takes part in computing its value at the next: C(t) = F(C(t − 1), X(t)).
+- **Shared:** more than one network has access to it.
+- **Recurrent:** the state before goes into the state after, so every earlier input can still have a say in the present.
+- **Context:** it changes how what comes in is read (the same sound means another thing after a cat was seen to go behind the couch).
+- It is not reset during a life, and it goes on changing when nothing comes in. What it holds is not designed: training decides, by what makes the next prediction better.
+
+**The working hypothesis** (the research plan's): a network of small recurrent predictors may come to hold one model of its surroundings through local learning, selective communication and its own moves. Three claims, to be tested apart; a yes to one leaves the others open:
+1. **Persistence:** an agent can keep and revise useful beliefs about what it does not see at the moment, without painting the picture again at every tick.
+2. **Organization:** local predictors can specialize and exchange enough to match one central model, at less cost or with less interference between skills.
+3. **Development:** a few drives can lead an agent from random weights to find its body, learn useful moves and in the end use symbols.
+
+The biology (thalamus, columns, aphantasia) gives the questions; these tests show nothing about how a brain does it.
+
+**What our results already say for a carried state.**
+- **One frame does not hold the way** (vm-00151): given the frame alone the X net paints where things move and not which way (+.011 and +.010 for the food discs, where 1 is the right way). Short of a window of frames, only something carried between ticks can hold it.
+- **The trail is such a state made by hand** (vm-00150): M(t) = I(t) − I(t − 1) + .8 x M(t − 1) is a leaky state with a fixed gate. One frame and its trail held the slow discs in a dream at tick 8 in .636, .639 and .608 of the cases, against .285, .253 and .305 with the difference of two frames and .685, .674 and .726 with 8 frames. A learned state is the same thing with the gate and the content learned.
+- **A state costs the same per tick whatever the length of the past.** The owner's time model (one tick about 1 ms) asks for a long past: slowed 4 times the transformer with a window of 16 ticks held the food for 5.50 dreamed ticks where the window of 8 held it for 2.67 (vm-00144), and an update at a window of 32 ticks costs four times the update at 16 (153.3 ms against 39.1, vm-00146).
+- **A dream that runs in the state has a place for a part of a pixel.** Rolled on sharp frames a slow dream has nowhere to keep it (vm-00141), and a painted movement image fed back did worse than the computed one (vm-00150).
+- **Training with an input missing is what made a shared layer usable from one side** (vm-00151: the net taught with both inputs only gave back nothing of a missing one).
+
+**What we change in the documents' proposals** (my push-backs of 2026-12-12, which the owner asked to have taken in):
+1. **A grid, not one flat vector.** One token a frame held the food at dreamed tick 4 in .164 of the dreams where 16 tokens held it in .695 (vm-00134), and vm-00149's state of 768 numbers followed the world weakly. The first state is 8 x 8 cells of 32 numbers, each cell updated from its 3 x 3 neighbourhood: the document's "64 units of 32 numbers with 8 neighbours", and the X net's shared layer with an update from tick to tick. The vector of 256 numbers is a baseline that is expected to be weak in the disc world.
+2. **Memory in the update.** The documents' learning loop learns from the newest ticks only. In our lives the replay of stored ticks is what taught the nets to see (vm-00129), and a net that learns from the newest tick alone keeps some of the present in its weights (vm-00126; the drift of vm-00142, my reading). With a state, replay means stored stretches of ticks, run from an empty state.
+3. **A loss on ticks without input.** With a loss on the next tick alone a state follows and does not dream (vm-00149: the paddle found in .975 of the dreams at dreamed tick 4, in .113 at tick 8 and in none at tick 16), and a loss on dreamed ticks with the gradient through the dream gave the largest gain in how long a dreamed disc is held (vm-00138: 9 ticks against 5, 5 and 6). So some ticks of every stretch get no input, or a part of the input is hidden, and the error of what is painted then goes back through the state. It is the owner's idea of the same day ("turn off input sometimes and train model on absent of one of the inputs") with a state to carry the world through the gap. A caution: in the token-correction line, ticks without correction made the dream worse (vm-00131, vm-00132), there without a gradient through them.
+4. **The hub waits.** A thalamus-like hub that picks what is broadcast (the first document's own preference) has nothing to coordinate while there is one 64 x 64 picture. It comes when there are several modules (the body, the moves, a second sense), and then its simplest form first: no state of its own, only a choice of a few active units whose state all others may read.
+5. **Measures stay model-agnostic** (the owner's rule, section 15). The research plan reads a hidden disc's place with a linear readout fitted on each model's features; here the place is read in the painted frame by the project's reader, and a readout is a second look for the cases where the picture is switched off on purpose.
+6. **Half of the plan's first experiment exists.** The exam already dreams without input for 32 ticks, reads a disc's place at dreamed tick 8 and has the straight line through the last two frames beside it. New are the matched pairs, the hiding with the rest of the world in view, and the swaps of the state.
+7. **Training without a pixel loss is risky here.** An eye taught by the predictor collapsed (vm-00002), and without the painted frame in the loss the disc dream of the frame-code model fell from .271 to .186 of the food held at dreamed tick 8 (vm-00135). It is a later arm, with the collapse watched.
+8. **Few seeds first** (the owner's rule): 1 to 2 seeds an arm; the plan's eight paired seeds with intervals are for something worth confirming, on the owner's word.
+9. **Known limit:** one state of fixed numbers painted with a squared or expected-value reading blurs where the world is random (the court's serve). The bins and the `pair` decoding stay; a state that is drawn (Dreamer's) is a later step.
+
+**Four ways to organize the state** (the first document's options):
+
+| Option | What it is | Where it stands |
+|---|---|---|
+| A. One vector | One recurrent cell of 256 numbers that every network reads and writes | A baseline; expected to be weak in the disc world (push-back 1) |
+| B. Persistent tokens | Some 16 vectors of 64 numbers that stay from tick to tick and that the networks read and write selectively (attention, or the best-matching few) | The form that fits the universal transformer: tokens that stay beside the window. It needs a gradient across ticks in the C++/CUDA model; a PyTorch look first |
+| C. A state in every unit | No central state: each unit keeps a small state and talks to a few neighbours; the whole of them is the world model | The first to build, as a grid (push-back 1): vm-00152 |
+| D. Units and a small hub | Option C with a narrow channel for the whole: of 1,024 units some 16 broadcast at a tick, chosen by prediction error, activity, relevance and fatigue | Waits for several modules (push-back 4) |
+
+**Keeping and forgetting.** A gated unit keeps a part of its state and takes a part of a proposal: h(t) = (1 − g) x h(t − 1) + g x proposal, with g between 0 and 1. With a constant gate the state's half-life is about .69 / g ticks: 7 ticks at g = .1, 69 at .01, 693 at .001 (the trail's fade of .8 is g = .2, about 3 ticks). A gate that depends on the input can hold a state until something relevant happens, so slow things (a room) and fast things (a ball) can have their own time scales without a designed hierarchy. Whether they do is a question for the measurements.
+
+**How it learns what to keep.** By the gradient through a stretch of ticks (the document: 32 ticks at a time, the state kept and its gradient cut between stretches), with push-backs 2 and 3. Later, local rules in place of the gradient across units and time (stage B).
+
+**Three ways to run it.**
+- **Seeing:** C(t + 1) = F(C(t), X(t), A(t)), with the real input X and the real move A.
+- **Imagining with pictures:** the same with its own painted input and a move it tries.
+- **In the state alone:** C(t + 1) = G(C(t), A(t)), with no picture made at all. This is the test of knowing where a thing is without seeing it (stage A2), and with copies of the state it gives one future per move to choose among (the bridge to acting, which waits).
+
+**The stages** (the research plan's six; the labels are the plan's and reserve no experiment numbers):
+
+| Stage | Its question | What we take from it | When |
+|---|---|---|---|
+| A. Persistent state | Can a state carried between ticks hold what a frame does not: the way, and a thing out of sight? | A1: pairs of stretches that end on the same frame with the disc coming from opposite sides (a single frame must read exactly chance: a zero built into the test); the disc hidden for longer than a window; the state reset, and the states of a pair swapped (the forecast must follow the donor). A2: the state rolled with no painted picture fed back; a net trained without a pixel loss (later, push-back 7). A3: a second sense whose cues can conflict (later) | Now: vm-00152 |
+| B. Local prediction over time | Can units that learn locally hold a context over time? | The two sequences A, B, C and X, B, Y with the same middle, then more identical middles. Three rules on the same wiring: each unit its next input only (no gradient across units); a local target of discounted future features, f(t + 1) + discount x the unit's own prediction at t + 1, held fixed; joint training as the reference. The second gives a reason to keep A through the identical B's, which the first does not. In the pixel worlds its target would be a trail of the future (a fading sum of the frames to come), painted as a second output and never fed back: my note, untested | Later; a toy first, in `column/` or `thalamus-sorter/` |
+| C. Sorting, routing, gain | Which of three functions earns its cost: slow sorting (who is whose neighbour), routing (who talks to whom), fast gain (how much a message counts now)? | Pixels scrambled once per life, with random neighbourhoods, learned sorting and the true grid, scored by a learner downstream and not by the map alone (the test `thalamus-sorter` lacks: ts-00010 recovered neighbourhoods, and in ts-00026 the stabler categories went with 4 times less food). A quiet cue beside a loud distractor (activity, surprise and use told apart). Clues split between units. Fixed wiring is kept unless routing buys something that repeats | Later |
+| D. How action starts | Which few drives are enough? | Random bursts, curiosity as learning progress, controllability, homeostasis, each with its failure to watch for. The test of control: copies of one world state stepped with different moves and the same dice, with a disconnected motor and a decoy; does the model order the outcomes? It is measure 3 of section 15 and what vm-00116 found missing | When moves come back (section 15, step 5) |
+| E. One life, several worlds | Where does an old skill go: overwritten, out of reach, or cut off from the choice of moves? | First vm-00117's follow-up as named there (optimizer and memory carried through the switch). Old parts restored one at a time, with the whole old checkpoint as the positive control. Kept share: (now − untrained) / (before the switch − untrained), with the raw scores beside it | After D |
+| F. Language | Do symbols become useful for action? | Grounding, a partner who answers a request, composition of known parts, a private channel back to itself. Inner speech is credited only if scrambling it harms more than the loss of its compute does | Far |
+
+**The first experiment (vm-00152; the owner, 2026-12-12: "proceed with one experiment you suggested to do").** The X net of vm-00151 with its shared layer carried from tick to tick; it is given the frame only and paints the next frame and the next movement image.
+- **The life:** the disc world, with a band of the input hidden at times (the hiding is in the eye, as `online.blind`, so the standard exam still applies); learning from stored stretches of ticks.
+- **The exam:** matched pairs, the disc hidden for 1, 4, 8 and 16 ticks, its place read in the painted frame; and the standard exam's dream, run in the state alone and with the painted frames fed back.
+- **The arms:** one frame and no state (the zero), a window of 8 frames and no state (it cannot know more once the disc has been out of its window), the carried state.
+- **The controls:** the state reset at the hiding, and the states of a pair swapped.
+- The numbered task plan is written before any code, with the readings set before any life.
+
+**Rules for these experiments.** Ours stay (the rule and its number set before the lives, in the world's units; floors and a ceiling that need no model; each measure shown to have its zero; the final exam set unopened; an independent reading before a finding is told). Taken from the research plan:
+- lives are the independent observations, and frames of one life are repeated measures;
+- experience and cost are recorded (ticks, replayed samples, updates, parameters, memory, time), and arms are compared at equal experience first;
+- probes, resets and swaps are made on frozen copies, never on the life that goes on;
+- an architecture stops growing when the simpler baseline matches its score and costs less, and negative findings are kept;
+- when a control fails, the test is repaired before the result is read.
+
+**Interventions that tell the state from the weights** (the first document's list): the shared state reset while the local ones stay, and the other way round; communication between units cut; the input taken away; the states of two agents in different situations swapped; the weights frozen while the states go on.
+
+**To read** (named from memory on 2026-12-12, not looked up): Recurrent Independent Mechanisms (independent recurrent modules of which the best-matching few are active: option D's neighbour), the shared global workspace of the same group (a narrow channel between modules), Dreamer's recurrent state model (dreaming in the state), R2D2 (replay with a recurrent state: stored states and a warm-up), convolutional recurrent cells and neural cellular automata (option C). The research plan's own list: the hippocampus as a predictive map (the successor representation behind stage B's second rule), pulvinar and thalamic routing, Oudeyer's learning progress, a child's-eye view of word learning, and the KintaroAI notes on the definition of intelligence, sensory input hacking and AGI ranks.
+
+**The order.**
+1. vm-00152, the carried state (stages A1 and the first part of A2).
+2. By its result: longer gaps and the slowed disc world (where the window was the cost); the state as persistent tokens beside the transformer's window (option B); the vector of 256 numbers as the baseline; stage B's discounted target as a second thing to paint.
+3. Stages B and C as toys in the parked topics, on the owner's word.
+4. Stage D when moves come back; E and F after it.
