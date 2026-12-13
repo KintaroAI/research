@@ -2,7 +2,7 @@
 
 **Date:** 2026-12-12 (the lives and the first scores), 2026-12-13 (the other scores, the report, its independent reading and the readings added after it)
 **Status:** Complete (2026-12-13; 8 lives, seeds 1 and 2, one run each: a look, not a measurement); the code read independently beside the lives; the report read independently, its findings counted again and the report rewritten after that (section 9; the rewritten parts were not read again)
-**Source:** pending tag (code: `visual-motor-agent/dev/`)
+**Source:** `exp/vm-00152` (code: `visual-motor-agent/dev/`; the lives ran `dev/state_net.py` as kept in `exp_00152/src/state_net_lives.py`; a short life of every arm ends with the same weights to the last bit under both files, and only the scoring was changed after, sections 4 and 9)
 **Outputs:** `~/data/research/visual-motor-agent/exp_00152/`
 **Task plan:** [`../tasks/00165-carried-state.md`](../tasks/00165-carried-state.md)
 

@@ -69,7 +69,7 @@ STATE = SD ND
 pad = $$(printf %08d $(1))
 SC = $(OUT)/scratch
 # the report's builder: the paragraph on the report's independent reading, and the report's source line
-SOURCE = pending tag (code: `visual-motor-agent/dev/`)
+SOURCE = `exp/vm-00152` (code: `visual-motor-agent/dev/`; the lives ran `dev/state_net.py` as kept in `exp_00152/src/state_net_lives.py`; a short life of every arm ends with the same weights to the last bit under both files, and only the scoring was changed after, sections 4 and 9)
 BUILD ?= --review $(SC)/review152.txt --tests $(SC)/tests152.txt --source '$(SOURCE)'
 GT = env CUDA_DEVICE_ORDER=PCI_BUS_ID CUDA_VISIBLE_DEVICES=$(or $(CARD),1) OMP_NUM_THREADS=8 $(TORCH)
 
