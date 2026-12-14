@@ -2,7 +2,7 @@
 
 **Date:** 2026-12-13 and 2026-12-14
 **Status:** Complete (2026-12-14; 16 lives, seeds 1 and 2, one run each: a look, not a measurement); the code read independently beside the lives; the report read independently, its findings counted again and the report rewritten after that (section 9; the rewritten parts were not read again)
-**Source:** (to be set when the experiment is tagged)
+**Source:** `exp/vm-00154` (code: `visual-motor-agent/dev/`; the lives ran `dev/latent_wm.py` as kept in `exp_00154/src/`, in three copies: the first eight lives, the arms without blanks, and the mended block arms. Each later copy adds options and changes nothing an earlier life ran. The dream of several passes was mended before any score: section 9)
 **Outputs:** `~/data/research/visual-motor-agent/exp_00154/`
 **Task plan:** [`../tasks/00168-frames-at-once.md`](../tasks/00168-frames-at-once.md)
 

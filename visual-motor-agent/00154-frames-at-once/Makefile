@@ -68,7 +68,7 @@ set_R8 = --block 8 --echo 1 --window 16
 set_BW = --block 8 --wide 1
 set_BPW = --block 8 --noise 1 --wide 1
 run = $(OUT)/$(1)_s$(2)
-SOURCE = (to be set when the experiment is tagged)
+SOURCE = `exp/vm-00154` (code: `visual-motor-agent/dev/`; the lives ran `dev/latent_wm.py` as kept in `exp_00154/src/`, in three copies: the first eight lives, the arms without blanks, and the mended block arms. Each later copy adds options and changes nothing an earlier life ran. The dream of several passes was mended before any score: section 9)
 pad = $$(printf %08d $(1))
 
 .PHONY: pilot lives life score scores tables images video test
