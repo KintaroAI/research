@@ -96,7 +96,9 @@ CHUNK = 256                             # windows per forward pass
 class Exam:
     """Recorded ticks of a world stepped with null moves: frames [E, T, S, S] (grey levels), body [E, T, 2] and, for
     scoring only, the world's state in `state` (name -> [E, T, ...]). keep: ticks at which a copy of the world is kept
-    (for other dice). skip: ticks stepped before the recording starts. starts: the regular starts of every copy."""
+    (for other dice). skip: ticks stepped before the recording starts. starts: the regular starts of every copy.
+    A disc world with variety (env.renew, task 00166) replaces discs during the skipped ticks only: from the first
+    recorded tick on its discs stay (`renewed` keeps the setting)."""
 
     def __init__(self, env, seed=WORK_SEED, copies=COPIES, ticks=TICKS, skip=0, keep=(), starts=STARTS, fine=1):
         """fine (task 00154, a world slowed by env.slow): the world is stepped `fine` times between two recorded ticks,
@@ -117,6 +119,9 @@ class Exam:
         null = np.zeros((copies, 3))
         for _ in range(self.skip):
             w.step(null)
+        self.renewed = int(getattr(cfg, "renew", 0) or 0)
+        if self.renewed:   # task 00166: an exam's discs stay. The working exam is the same for a life with variety
+            w.stay()       # (env.renew) and one without; a home set is the discs the life's world has at its last tick
         self.E, self.T, self.S = E, T, S = int(copies), int(ticks), int(cfg.size)
         self.frames = np.zeros((E, T, S, S), np.uint8)
         self.body = np.zeros((E, T, 2), np.float32)
@@ -797,6 +802,16 @@ def not_slowed(env, what):
     if slow != 1.0:
         raise ValueError("%s is not built for a slowed world (env.slow = %g): only score, with its parts regular, course "
                          "and drift, reads one at every slow-th world tick" % (what, slow))
+
+
+def not_renewed(env, what):
+    """Task 00166: a tool that makes ticks a life has LIVED again as an Exam refuses a world with variety (env.renew). An
+    exam's discs stay (Exam ends the replacements where its recording starts), so from the next replacement on it
+    would be another world than the life's."""
+    n = int(dict(env).get("renew", 0) or 0)
+    if n:
+        raise ValueError("%s makes a life's lived ticks again as an exam, and an exam's discs stay: it is not built for a "
+                         "world with variety (env.renew = %d)" % (what, n))
 
 
 class Fine:
@@ -1672,10 +1687,16 @@ def free_part(model, exam):
     return res
 
 
-def home_skip(info, later=None):
+def home_skip(info, later=None, step=None):
     """The tick from which a life's own world is its home set: after its last tick (60,000 for the lives of vm-00119
     to vm-00121; a longer life, task 00135, must not be examined on ticks it has lived). later (task 00136): a later
-    tick asked for, so that a shorter life is examined on the stretch a longer one was; never an earlier one."""
+    tick asked for, so that a shorter life is examined on the stretch a longer one was; never an earlier one.
+    A life in a world with variety (env.renew, task 00166) and a checkpoint's tick `step`: the home set starts at
+    world tick step - 1, the last frame that checkpoint was given, and holds the four discs the world has then (an
+    exam's discs stay). From the life's last tick on it would hold discs an earlier checkpoint has never met, and
+    one replaced at that very tick, which no life is shown."""
+    if later is None and step is not None and int(info["config"].get("env", {}).get("renew", 0) or 0):
+        return int(step) - 1
     skip = max(HOME_SKIP, int(info["config"].get("online", {}).get("steps", 0)))
     if later is not None and int(later) < skip:
         raise ValueError("the home set cannot start at tick %d: the life has lived to tick %d" % (int(later), skip))
@@ -1709,7 +1730,7 @@ def score(run, step, decode="pair", which="work", parts=("regular", "events", "w
         if home_starts:
             st = tuple(range(STARTS[0], STARTS[0] + 125 * int(home_starts), 125))
             more = dict(starts=st, ticks=st[-1] + TICKS - STARTS[-1])
-        exam = Exam(env, seed=info["seed"], copies=1, skip=home_skip(info, home_from), fine=fine, **more)
+        exam = Exam(env, seed=info["seed"], copies=1, skip=home_skip(info, home_from, step), fine=fine, **more)
     else:
         exam = Exam(env, seed=dict(work=WORK_SEED, final=FINAL_SEED)[which], fine=fine)
     t_exam = time.time() - t0

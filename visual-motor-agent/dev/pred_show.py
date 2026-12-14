@@ -631,6 +631,7 @@ def after(run, ticks=2000, step=None, chunk=64, decode="pair", whole=False):
     steps = int(info["config"]["online"]["steps"])
     step = steps if step is None else int(step)
     back = min(BACK, step - 8)                       # a short life: as far back as it goes
+    W.not_renewed(info["config"]["env"], "pred_show (a dream beside the life's own world)")
     exam = W.Exam(info["config"]["env"], seed=info["seed"], copies=1, skip=step - back, ticks=back + ticks + 8)
     z = np.load(os.path.join(run, "pred_frames.npz"))
     last = z["real"][list(z["tick"]).index(step)]
@@ -758,6 +759,7 @@ def lifes_world(run, ticks):
     Returns the exam and the number of kept frames checked."""
     import wm_measures as W
     info = json.load(open(os.path.join(run, "info.json")))
+    W.not_renewed(info["config"]["env"], "pred_show (the life's own world made again)")
     exam = W.Exam(info["config"]["env"], seed=info["seed"], copies=1, skip=0, ticks=int(ticks))
     p, n = os.path.join(run, "pred_frames.npz"), 0
     if os.path.exists(p):

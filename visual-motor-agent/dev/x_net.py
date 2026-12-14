@@ -566,6 +566,7 @@ def score(run, step=None, which="work", exam_seed=None, every=5, out_dir=None, n
             skip = int(info["config"]["online"]["steps"]) - W.TICKS if lived_from is None else int(lived_from)
             if not 0 <= skip <= int(info["config"]["online"]["steps"]) - W.TICKS:
                 raise ValueError("a stretch of the life's own ticks must lie inside the life")
+            W.not_renewed(env, "x_net.py score --set lived")
             exam = W.Exam(env, seed=info["seed"], copies=1, skip=skip)
             name = name or ("lived" if lived_from is None else "lived%d" % skip)
         else:

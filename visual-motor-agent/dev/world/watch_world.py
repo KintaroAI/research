@@ -11,14 +11,27 @@ shows the view's checkerboard, both the same grey on the same background, small 
 - Dots move on straight lines under everything and touch nothing.
 - After the first frame nothing is left to chance: the world is fully determined by its state.
 
+Task 00166 (vm-00153), `renew` N: a world with variety. At every tick that is a multiple of N one disc is replaced, in
+turn (disc 0, 1, 2, ...: the foods first, then the poisons), in every copy: it vanishes and a new one of its kind
+appears in the same tick, with a new radius (its kind's range), a new centre (clear of the other discs by a pixel, as
+at birth) and a new heading; its speed is its kind's. If no clear place is found in RENEW_TRIES draws the disc stays
+due and is tried again at the next tick, with the radius drawn for it (a new radius at every try would lean to small
+discs in a crowded world). The draws come from a generator of their own, so the birth, and with renew 0 (the
+default) the whole world, is what it was without the option. N counts world ticks (it is not divided by `slow`).
+stay(): no replacement from here on (an exam's discs stay). A life is given the frames of world ticks 0 to its
+last tick less one, so the replacement that falls on its last tick is not shown to it.
+
 The body's values are constants (0): lifetime.py needs `drives`. The gt_* keys are for scoring only.
 """
+import copy
 import dataclasses
 from typing import Any, Dict, Optional
 
 import numpy as np
 
 from .circle_world import _checker, _draw_dots, wrap_delta
+
+RENEW_TRIES = 1000   # task 00166: the places tried a tick for a new disc
 
 
 @dataclasses.dataclass
@@ -38,6 +51,8 @@ class WatchConfig:
     slow: float = 1.0                   # task 00154: every speed (discs and dots) divided by this: the same world, in
     #                                     which one tick is that much less time (16: the food moves 1.5 / 16 px a tick)
     dot_grey: tuple = (60.0, 180.0)     # grey level ~ U[min, max] per dot
+    renew: int = 0                      # task 00166: every `renew` ticks one disc is replaced by a new one of its kind (a
+    #                                     new radius, place and heading), the discs in turn; 0: never (the world as it was)
     bg: int = 21                        # grey levels: the food world's background and circles under gray
     grey: int = 94
     # read by the agent loops, as in EnvConfig
@@ -65,6 +80,8 @@ class WatchConfig:
         r_min = min(([self.food_radius[0]] if self.foods else []) + ([self.poison_radius[0]] if self.poisons else []))
         if not self.slow > 0:
             raise ValueError("slow must be above 0 (1: the speeds as they are)")
+        if isinstance(self.renew, bool) or int(self.renew) != self.renew or self.renew < 0:
+            raise ValueError("renew must be a whole number of ticks, 0 (never) or more")
         if not (0 <= self.food_speed < r_min and 0 <= self.poison_speed < r_min):
             raise ValueError("speeds must be >= 0 and below the smallest radius a tick (or two discs can pass through each other)")
         area = np.pi * (self.foods * self.food_radius[1] ** 2 + self.poisons * self.poison_radius[1] ** 2)
@@ -114,6 +131,12 @@ class WatchWorld:
         self.bounces = np.zeros(n, np.int64)
         self._chk = _checker(c.size, c.checker_cell)
         self._frame = None
+        # task 00166: the replacements. A generator of their own, so that the draws of the birth above are untouched.
+        self.renew = int(c.renew)
+        self._rng_new = np.random.default_rng([int(seed), 166])
+        self.due = np.zeros((n, k), bool)                                 # discs waiting for a clear place
+        self.due_rad = np.zeros((n, k))                                   # the radius drawn for a waiting disc (0: none yet)
+        self.renewals = np.zeros(n, np.int64)
 
     # ------------------------------------------------------------------ the discs
     def _bounce(self) -> np.ndarray:
@@ -150,6 +173,47 @@ class WatchWorld:
                     break
             self.pos[e] = np.mod(pos, size)
         return turned
+
+    # ------------------------------------------------------------------ variety (task 00166)
+    def stay(self) -> None:
+        """No replacement from here on: the discs the world has now stay (an exam's recording; wm_measures.Exam)."""
+        self.renew = 0
+        self.due[:] = False
+        self.due_rad[:] = 0.0
+
+    def _renew(self) -> np.ndarray:
+        """After the discs moved and bounced at tick self.t: the disc whose turn it is becomes due in every copy, and
+        every due disc is replaced if a clear place is found. Returns [N, K] bool: who was replaced at this tick."""
+        c = self.config
+        n, k = self.rad.shape
+        new = np.zeros((n, k), bool)
+        if self.renew <= 0:
+            return new
+        if self.t % self.renew == 0:
+            self.due[:, (self.t // self.renew - 1) % k] = True
+        if not self.due.any():
+            return new
+        size, rng = float(c.size), self._rng_new
+        for e, j in zip(*np.nonzero(self.due)):
+            lo, hi = c.food_radius if self.kind[j] == 0 else c.poison_radius
+            if self.due_rad[e, j] == 0.0:   # drawn once: a disc that waits for a place keeps the radius drawn for it
+                self.due_rad[e, j] = lo + (hi - lo) * rng.random()
+            r = self.due_rad[e, j]
+            others = np.arange(k) != j
+            for _ in range(RENEW_TRIES):
+                p = size * rng.random(2)
+                d = wrap_delta(p[None], self.pos[e, others], size)
+                if np.all(np.hypot(d[:, 0], d[:, 1]) > r + self.rad[e, others] + 1.0):
+                    break
+            else:
+                continue   # no clear place at this tick: the old disc goes on, and is tried again at the next
+            ang = 2.0 * np.pi * rng.random()
+            speed = (c.food_speed if self.kind[j] == 0 else c.poison_speed) / float(c.slow)
+            self.rad[e, j], self.pos[e, j] = r, p
+            self.vel[e, j] = speed * np.array((np.cos(ang), np.sin(ang)))
+            self.due[e, j], new[e, j], self.due_rad[e, j] = False, True, 0.0
+            self.renewals[e] += 1
+        return new
 
     # ------------------------------------------------------------------ frames and body
     def _frames(self) -> np.ndarray:
@@ -189,6 +253,7 @@ class WatchWorld:
         self.dot_pos = np.mod(self.dot_pos + self.dot_vel, size)
         self.t += 1
         self.bounces += turned.any(1)
+        new = self._renew()
         self._frame = None
         obs = self.observe()
         f = np.zeros(n, bool)
@@ -198,12 +263,14 @@ class WatchWorld:
                     ep_clicks=nan.copy(),
                     # --- evaluation-only ground truth: NEVER a model input ---
                     gt_drives=np.zeros((n, 2)), gt_pos=self.pos.copy(), gt_vel=self.vel.copy(), gt_rad=self.rad.copy(),
-                    gt_kind=np.broadcast_to(self.kind, self.rad.shape).copy(), gt_bounce=turned, gt_dots=self.dot_pos.copy())
+                    gt_kind=np.broadcast_to(self.kind, self.rad.shape).copy(), gt_bounce=turned, gt_dots=self.dot_pos.copy(), gt_new=new)
         return obs, np.zeros(n, np.float32), f.copy(), info
 
     def get_state(self) -> Dict[str, Any]:
         return dict(t=self.t, pos=self.pos.copy(), vel=self.vel.copy(), rad=self.rad.copy(), dot_pos=self.dot_pos.copy(),
-                    dot_vel=self.dot_vel.copy(), dot_val=self.dot_val.copy(), bounces=self.bounces.copy())
+                    dot_vel=self.dot_vel.copy(), dot_val=self.dot_val.copy(), bounces=self.bounces.copy(),
+                    renew=self.renew, due=self.due.copy(), due_rad=self.due_rad.copy(), renewals=self.renewals.copy(),
+                    rng_new=copy.deepcopy(self._rng_new.bit_generator.state))
 
     def set_state(self, state: Dict[str, Any]) -> None:
         for name in ("pos", "vel", "rad", "dot_pos", "dot_vel", "dot_val", "bounces"):
@@ -212,10 +279,15 @@ class WatchWorld:
                 raise ValueError(f"set_state: {name} has shape {arr.shape}, this world's is {getattr(self, name).shape}")
             setattr(self, name, arr)
         self.t = int(state["t"])
+        if "rng_new" in state:   # task 00166: a state of a world with variety (an older state has none of these)
+            self.renew = int(state["renew"])
+            self.due, self.renewals = np.array(state["due"], bool), np.array(state["renewals"], np.int64)
+            self.due_rad = np.array(state["due_rad"], float) if "due_rad" in state else np.zeros(self.rad.shape)
+            self._rng_new.bit_generator.state = copy.deepcopy(state["rng_new"])
         self._frame = None
 
     def stats(self) -> Dict[str, Any]:
-        return dict(wa_bounces=int(self.bounces.sum()))
+        return dict(wa_bounces=int(self.bounces.sum()), **(dict(wa_renewals=int(self.renewals.sum())) if self.config.renew else {}))
 
     def close(self) -> None:
         pass

@@ -54,6 +54,7 @@ Read first:
   - **Configs** (`configs/`): `U_agent.json` is the default agent (vm-00101's TT, since 2026-11-22). `W_discs.json` and
     `W_breakout.json` are the watched worlds (moving discs; the Breakout court played by a script); `W1_discs.json` and
     `W1_breakout.json` are the same with one transformer on the whole frame, the watching model since vm-00120.
+    `--set env.renew=500` gives the disc world variety: one disc replaced every 500 ticks (vm-00153, `notes/variety.md`).
   - **The measures:** `wm_measures.py` (the exam of worlds no life has seen: next-frame skill, what a dream holds and
     for how long, the parts `course` and `drift`), `wm_curves.py` (a life's numbers by its ticks), `pred_show.py`.
   - **PyTorch models beside the universal one:** `latent_wm.py` (a transformer on frame codes), `dream_cnn.py` (a CNN
@@ -80,6 +81,7 @@ entry (`grep -n 'vm-00150\|--move_img' notes/*.md`, or the Contents list at each
 | `notes/watching.md` | vm-00119 to vm-00133: the watched worlds, `wm_measures.py` (parts, decodings, exam sets), one transformer, self-forcing (vm-00121, vm-00139), `online.mix`, dice, and the lives that never see (`online.blind`, `online.clock`, `online.fast`, `online.tok`) |
 | `notes/codes-cnn-slow.md` | vm-00134 to vm-00145: `latent_wm.py` (`--levels`, `--soft`, `--ahead`), the part `drift`, `dream_cnn.py`, `env.slow` and the slowed lives |
 | `notes/masks-movement-state.md` | vm-00146 to vm-00152: `model.attn_tube`, `latent_wm.py --move`, `both_ways.py`, `dream_cnn.py --move_img`, `x_net.py`, `state_net.py`, `twins.py` |
+| `notes/variety.md` | vm-00153 on: the watched disc world with variety (`env.renew`: a disc replaced now and then), how an exam and a home set are made for it, the tools of `exp_00153/scratch/` |
 | `notes/design-decisions.md` | Why the C++/CUDA agent is built as it is, the checkpoint header, what the CPU change of 2026-12-08 means for the build, the MuJoCo source build |
 | `notes/focus-log.md` | One paragraph per experiment from vm-00117 to vm-00152: the owner's words, what was run and found, what was proposed next. A record; new experiments do not add to it |
 
@@ -113,7 +115,7 @@ CUDA_DEVICE_ORDER=PCI_BUS_ID CUDA_VISIBLE_DEVICES=1 ./venv/bin/python wm_measure
 
 For any other command line, copy from the newest Makefile of that model: vm-00145 (the universal model watching),
 vm-00148 (`latent_wm.py`), vm-00149 (`both_ways.py`), vm-00150 (`dream_cnn.py`), vm-00151 (`x_net.py`), vm-00152
-(`state_net.py`, `twins.py`).
+(`state_net.py`, `twins.py`), vm-00153 (the universal model and `dream_cnn.py` in the world with variety).
 
 ## The machine and long jobs
 
@@ -124,7 +126,8 @@ vm-00148 (`latent_wm.py`), vm-00149 (`both_ways.py`), vm-00150 (`dream_cnn.py`),
 - **The owner runs llama.cpp (`llama-server`) on this machine.** Leave its processes and files alone. Look at the load
   and at `nvidia-smi` before any timing, and time a GPU change alone on its card.
 - **At most four scoring processes a card,** fewer beside lives. Limit them by count, never by reading the card's
-  memory.
+  memory. Of the universal model with windows of 64 (`--chunk 64`) at most two: one holds about 7.7 GB, and four
+  ran both cards out of memory (vm-00153).
 - **MPS** is not running and the PyTorch lives do not need it. Ask the owner before starting or restarting the daemon.
 - **A long job runs detached and ends by writing a marker file**
   (`setsid nohup sh SCRIPT > /dev/null 2>&1 < /dev/null &`); wait for it with one background waiter per marker
@@ -152,7 +155,9 @@ Each of these changed a report's headline at least once. The experiment named ha
   tick 8, vm-00136). A difference is a finding only against what two runs differ by. Two runs of one seed of
   `dream_cnn.py` are near-copies: use a second seed (vm-00150).
 - **One checkpoint is a sample** (this CNN swings by up to 4 dreamed ticks between checkpoints, vm-00142). Read the six
-  checkpoints of the second half, and give the by-checkpoint row beside any lead.
+  checkpoints of the second half, and give the by-checkpoint row beside any lead. And a mean over checkpoints
+  can hide a net that refits to what it has at each: where the world changes between checkpoints, read each against
+  what the life has then (vm-00153).
 - **A life's level on the disc exam is set in good part by its own two disc sizes** (vm-00145). Split the exam by disc
   size before reading a difference between seeds.
 - **"Held within 2 px" forgives a disc repainted too large and does not see a disc that is gone.** Read the centre rule
