@@ -50,7 +50,7 @@ run = $(OUT)/$(1)_s$(2)
 TCARD ?= 1
 G_T = CUDA_DEVICE_ORDER=PCI_BUS_ID CUDA_VISIBLE_DEVICES=$(TCARD)
 CNN = --sees 1 --tok 0 --extra 0 --window 8 --save_every $(SAVE)
-SOURCE = (to be set when the experiment is tagged)
+SOURCE = `exp/vm-00153` (code: `visual-motor-agent/dev/`; the lives ran `dev/world/watch_world.py` as kept in `exp_00153/src/watch_world_lives.py`. After the lives a waiting disc was made to keep the radius drawn for it; no disc waited in these lives, and a test pins their worlds to the bit. The scoring was changed on the code reader's findings before any table: section 9)
 pad = $$(printf %08d $(1))
 
 .PHONY: pilot lives life score scores tables early images video test
