@@ -8,22 +8,22 @@ Research repository for AGI development (KintaroAI): small hands-on experiments 
 
 There are four topics. Each is a directory with its own `README.md` (overview, current state, progress table), its own `CLAUDE.md` (how to work in it: read it before working there), numbered experiments, `tasks/` and `dev/`.
 
-### Topics and state (2026-12-13)
+### Topics and state (2026-12-14)
 
 | Topic | What it is | State | Latest experiment |
 |---|---|---|---|
-| `visual-motor-agent/` | One universal next-token model (pixels, body, moves) living one life and learning online; C++/CUDA model, Python worlds, small PyTorch models beside it | **Active** since 2026-10-23 | vm-00153 (2026-12-13): variety in the watched disc world (one disc replaced every 500 ticks). The universal transformer then paints new discs at their true size and its seeds agree, but its dream gains little; a CNN that learns from the newest tick alone gains on average and is refit to whichever discs it has |
+| `visual-motor-agent/` | One universal next-token model (pixels, body, moves) living one life and learning online; C++/CUDA model, Python worlds, small PyTorch models beside it | **Active** since 2026-10-23 | vm-00154 (2026-12-14): many frames at once. A frame-code transformer taught to paint 8 frames in one pass dreams far better than the plain one, but the gain is from being taught on later ticks; against the model taught on its own dreamed steps it is behind at equal ticks and ahead at equal time |
 | `thalamus-sorter/` | Topographic maps from temporal correlation; clusters wired to columns, a feedback loop, a forage benchmark | Parked | ts-00028 (2026-11-14); before it ts-00027 (April) |
 | `column/` | A soft winner-take-all cell with Hebbian learning and no backprop (a cortical minicolumn model) | Parked since 2026-03-18 | 00016 |
 | `llm-fundamentals/` | GPT-2 training in raw CUDA/C: banded sparsity, grokking, sequential evaluation, fact memorization | Parked since 2026-11-12 | 00021 |
 
-### Current focus (2026-12-13)
+### Current focus (2026-12-14)
 
 All current work is in `visual-motor-agent/`. Its `CLAUDE.md` has the owner's standing decisions, where things are, and the rules for running, reading and reporting.
 
 - **The world model first, and watching first** (the owner, 2026-11-26). Prediction, dream and memory are improved before anything else, for now without the model's own moves or decisions: it watches worlds that move by themselves (moving discs; the Breakout court played by a script). Two models are compared by measures that do not depend on their parts, never by the loss (`visual-motor-agent/dev/wm_measures.py`; `visual-motor-agent/ARCHITECTURE.md` section 15).
-- **The plan being followed** is `visual-motor-agent/ARCHITECTURE.md` section 16 (2026-12-12): a state carried between ticks first, then many small predictors. Its first experiment is vm-00152; vm-00153 (variety in the watched world) was put before its next step on 2026-12-13.
-- **The latest result** (vm-00153): in a watched disc world where discs are replaced now and then (`env.renew`), the universal transformer stops painting its own discs' size onto new discs and its two seeds agree, but its dream of new discs gains little; a CNN that learns from the newest tick alone is refit to whichever discs it has. The report is `visual-motor-agent/00153-variety-of-discs/README.md`; its section Next lists the proposals, and `visual-motor-agent/tasks/00167-an-eye-that-moves.md` is a plan (not started) for moves as an input without decisions.
+- **The plan being followed** is `visual-motor-agent/ARCHITECTURE.md` section 16 (2026-12-12): a state carried between ticks first, then many small predictors. Its first experiment is vm-00152; vm-00153 (variety in the watched world) and vm-00154 (many frames at once) were put before its next step.
+- **The latest result** (vm-00154, the owner's idea): the frame-code transformer (`dev/latent_wm.py --block 8`) paints the next 8 frames in one pass. It dreams far better than the same model painting one frame at a time, because it is taught on later ticks; the model taught on its own dreamed steps is ahead of it at equal ticks and behind it at equal time. Blank future frames are not needed (`--echo 1`), and the cleaning passes of a video model did not help. The report is `visual-motor-agent/00154-frames-at-once/README.md`; its section Next lists the proposals. Before it, vm-00153: the watched disc world with variety (`env.renew`), in which the universal transformer stops painting its own discs' size onto new discs. `visual-motor-agent/tasks/00167-an-eye-that-moves.md` is a plan (not started) for moves as an input without decisions.
 - **What comes next is the owner's to choose.** Nothing new starts without the owner's word.
 - **The default agent** of `visual-motor-agent` is `dev/configs/U_agent.json` (vm-00101's TT, since 2026-11-22). Experiments in the food worlds start from it. Where it stands, its reference numbers and known limits: `visual-motor-agent/README.md`, section Current state.
 - **The history, one paragraph per experiment since 2026-11-26:** `visual-motor-agent/notes/focus-log.md`. One row per experiment: the Progress table of `visual-motor-agent/README.md`.

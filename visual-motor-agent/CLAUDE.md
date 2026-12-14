@@ -81,6 +81,7 @@ entry (`grep -n 'vm-00150\|--move_img' notes/*.md`, or the Contents list at each
 | `notes/watching.md` | vm-00119 to vm-00133: the watched worlds, `wm_measures.py` (parts, decodings, exam sets), one transformer, self-forcing (vm-00121, vm-00139), `online.mix`, dice, and the lives that never see (`online.blind`, `online.clock`, `online.fast`, `online.tok`) |
 | `notes/codes-cnn-slow.md` | vm-00134 to vm-00145: `latent_wm.py` (`--levels`, `--soft`, `--ahead`), the part `drift`, `dream_cnn.py`, `env.slow` and the slowed lives |
 | `notes/masks-movement-state.md` | vm-00146 to vm-00152: `model.attn_tube`, `latent_wm.py --move`, `both_ways.py`, `dream_cnn.py --move_img`, `x_net.py`, `state_net.py`, `twins.py` |
+| `notes/blocks.md` | vm-00154 on: `latent_wm.py --block` (a block of future frames in one pass), `--wide`, `--noise` and `score --passes`, `--echo`; a model's own zero (the repainted last frame) |
 | `notes/variety.md` | vm-00153 on: the watched disc world with variety (`env.renew`: a disc replaced now and then), how an exam and a home set are made for it, the tools of `exp_00153/scratch/` |
 | `notes/design-decisions.md` | Why the C++/CUDA agent is built as it is, the checkpoint header, what the CPU change of 2026-12-08 means for the build, the MuJoCo source build |
 | `notes/focus-log.md` | One paragraph per experiment from vm-00117 to vm-00152: the owner's words, what was run and found, what was proposed next. A record; new experiments do not add to it |
@@ -115,7 +116,7 @@ CUDA_DEVICE_ORDER=PCI_BUS_ID CUDA_VISIBLE_DEVICES=1 ./venv/bin/python wm_measure
 
 For any other command line, copy from the newest Makefile of that model: vm-00145 (the universal model watching),
 vm-00148 (`latent_wm.py`), vm-00149 (`both_ways.py`), vm-00150 (`dream_cnn.py`), vm-00151 (`x_net.py`), vm-00152
-(`state_net.py`, `twins.py`), vm-00153 (the universal model and `dream_cnn.py` in the world with variety).
+(`state_net.py`, `twins.py`), vm-00153 (the universal model and `dream_cnn.py` in the world with variety), vm-00154 (`latent_wm.py` with a block of frames).
 
 ## The machine and long jobs
 
@@ -162,7 +163,8 @@ Each of these changed a report's headline at least once. The experiment named ha
   size before reading a difference between seeds.
 - **"Held within 2 px" forgives a disc repainted too large and does not see a disc that is gone.** Read the centre rule
   and the painted area beside it (`twins.centre`; vm-00145, vm-00152) and the share not found at all (vm-00146).
-- **A measure must be shown to have its zero and its one for every arm** (vm-00151). An arm that reads a zero by
+- **A measure must be shown to have its zero and its one for every arm** (vm-00151). A model's zero is its own repainted
+  last frame, not the raw one: a pilot read "against copying" passed a block that had learnt nothing (vm-00154). An arm that reads a zero by
   construction has no reading there: give the baseline the fair form of the test before saying what a new part adds
   (vm-00152).
 - **A rule read at a floor or a ceiling sees nothing** (vm-00147, vm-00151). Check the number beforehand; set the rule

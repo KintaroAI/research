@@ -81,7 +81,37 @@ The log: `paint_m` (the second painting error), `blind` (the same with the movem
 another window of the batch: what the code tells is the distance between the two), `stale` (the earlier picture
 alone), `pen` (the penalty), `off` (the largest abs(mean) / sd of a movement number in a batch; with `--move_place` of a number at a
 cell), `miss_m` and `move_m` (the movement numbers' levels; `miss` and `move` are the appearance numbers'). `life --set env.slow=4`: a setting of the config's world; `score --horizon 16`: the exam's
-dreamed ticks (a slowed world's exam counts in ticks of the world not slowed)."""
+dreamed ticks (a slowed world's exam counts in ticks of the world not slowed).
+
+Task 00168 (vm-00154; the owner, 2026-12-13: "can we try to train model to produce multiple frames at once? so as you
+say model attend between space and time?"): `--block H` (0: as above; the unrounded code only). A window's last H
+frames are a block that the predictor gives in ONE pass from the frames before it. The predictor is given the codes
+of the past frames and H future places, each a learned blank token with its place in time and in the frame. A cell
+of a future frame sees every cell of every past frame and of every future frame of the block; past cells see the
+past as before and never a future place. Each future code is given as a change from the last real frame's code (at
+birth: that frame held still). The loss is the model's two, on the H frames: the predicted codes against the eye's
+codes of the real frames, and the frames painted from them against the real ones. The dream: a block a pass; a
+longer dream goes on from the last window - H codes, real and dreamed (a seam every H ticks).
+`--noise 1` (with --block): the cleaning passes of a video model in their plainest form. In learning the future
+places are given the block's true codes with noise added, x = z + sigma x noise, sigma drawn anew for every window
+(evenly in its logarithm from SIG_MIN to SIG_MAX; in a share PURE of the windows pure noise of the level SIG_MAX and
+nothing of z), scaled by 1 / sqrt(sigma^2 + SIG_DATA^2), and the level is added to the blank token; the target is
+the clean codes. The dream with P passes (`score --passes P`): the first pass is given pure noise and gives a draft;
+each further pass is given the draft with the noise that is left at a lower level (sigma from SIG_MAX down to
+SIG_LAST, evenly in its logarithm; x = draft + (sigma_next / sigma) x (x - draft): no new dice), and gives a new
+draft. The dice of a dream are a generator of its own (number 0 unless one is given), so a dream is the same twice.
+`--echo 1` (with --block; the owner, 2026-12-13: "8 real in, 8 out, no blanks"): no future places and no blank token.
+The block's H frames are given out at the places of the last H real frames (the place of the j-th of them gives the
+j-th future frame). Those H frames' tokens see every token of the past, each other included; earlier frames see
+their own frame and earlier ones. The window's first window - H frames are the past as with blanks, so `--window 16
+--block 8 --echo 1` is 8 real frames in and 8 out, and `--window 32` gives the same 24 past frames a block from
+blanks has. A past shorter than H frames (a life's first ticks) is filled up in front with its first frame.
+`--wide 1` (with --block, without --echo; added on the finding of the code's independent reader): the places in time
+and in the frame are born with a spread of WIDE in place of .02. A blank future place is then something attention can
+match on. Without it a block from blanks painted "the last frame held still" for the first 15,000 to 25,000 ticks of
+its life (the reader's measure: the dream's error as a share of the error of holding the last frame; 1 while nothing
+is learnt), where the arms without blanks learnt from the start. The log of a block has `hold`, the code error of
+holding the last real frame, beside `code`: a block that has learnt nothing shows the two equal."""
 import argparse
 import json
 import os
@@ -96,8 +126,22 @@ import torch.nn.functional as F
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 DEFAULT = dict(size=64, code=64, depth=32, tokens=1, window=32, d_model=192, layers=6, heads=4, batch=8, lr=3e-4, pix=1.0, levels=0, soft=0.0, pick=0,
-               ahead=0, ahead_w=1.0, ahead_cut=0, move=0, move_gap=4, move_pen=1.0, move_place=0, move_diff=0)
+               ahead=0, ahead_w=1.0, ahead_cut=0, move=0, move_gap=4, move_pen=1.0, move_place=0, move_diff=0, block=0, noise=0, echo=0, wide=0)
 STAY = 3.0   # a rounded code at birth: the weight of "the level this number has now" in the predictor's chances
+# task 00168, a block taught with noise: the levels of the noise in learning, the spread of a code's numbers the scaling
+# takes, the lowest level a dream of several passes ends at, the share of windows given pure noise
+SIG_MIN, SIG_MAX, SIG_DATA, SIG_LAST, PURE = 0.02, 3.0, 0.5, 0.05, 0.25
+WIDE = 0.5   # --wide 1: the spread the places in time and in the frame are born with (a token's own numbers have about .7)
+
+
+def pass_levels(passes):
+    """Task 00168: the noise levels of a dream's passes, from SIG_MAX down to SIG_LAST evenly in the logarithm (one pass:
+    SIG_MAX alone)."""
+    if int(passes) != passes or passes < 1:
+        raise ValueError("a dream has 1 pass or more")
+    if passes == 1:
+        return [SIG_MAX]
+    return [SIG_MAX * (SIG_LAST / SIG_MAX) ** (i / (passes - 1)) for i in range(passes)]
 
 
 def to_level(z, L):
@@ -246,7 +290,7 @@ class Predictor(nn.Module):
     levels (task 00148, a rounded code): the chances' logits of every number's levels in the next code instead
     [B, T, C, G, G, L], the level each number has now weighed by `stay`."""
 
-    def __init__(self, code, grid, tokens, window, d, layers, heads, levels=0):
+    def __init__(self, code, grid, tokens, window, d, layers, heads, levels=0, block=0, noise=0, echo=0, wide=0):
         super().__init__()
         if tokens not in (1, grid * grid):
             raise ValueError("tokens a frame: 1 (the whole code) or %d (a cell of the grid each)" % (grid * grid))
@@ -263,6 +307,15 @@ class Predictor(nn.Module):
         nn.init.zeros_(self.out.weight), nn.init.zeros_(self.out.bias)              # at birth: no change, the next code is this one
         frame = torch.arange(window).repeat_interleave(tokens)
         self.register_buffer("mask", frame[None, :] <= frame[:, None], persistent=False)
+        self.block, self.noise, self.echo = int(block), int(noise), int(echo)
+        if self.block and not self.echo:   # task 00168: made after the rest, so that a model without a block is born as before
+            self.blank = nn.Parameter(torch.zeros(d))                                # a future place: nothing but its place
+            nn.init.normal_(self.blank, std=0.02)
+            if self.noise:   # the block's noised codes, and the level of the noise
+                self.inp_x = nn.Linear(self.width, d)
+                self.level = nn.Sequential(nn.Linear(1, d), nn.SiLU(), nn.Linear(d, d))
+            if wide:   # the places born wide enough for a blank place to be matched on (drawn last: nothing else is born otherwise)
+                nn.init.normal_(self.when, std=WIDE), nn.init.normal_(self.where, std=WIDE)
 
     def split(self, z):                                                             # [B, T, C, G, G] -> [B, T, tokens, width]
         B, T = z.shape[:2]
@@ -292,6 +345,59 @@ class Predictor(nn.Module):
         logits = self.join(x.view(B, T, self.tokens, self.width, self.levels))
         return logits + self.stay * F.one_hot(to_level(z, self.levels), self.levels)
 
+    def block_mask(self, n, device=None):
+        """Task 00168: who may look at whom among the tokens of n past frames and the block's (True: may look). A
+        past frame's tokens see their own frame and earlier ones, never a future place; a future place's tokens see
+        every token. echo: there are no future places; the tokens of the last `block` of the n frames, which give
+        the block out, see every token, and earlier frames their own frame and earlier ones."""
+        if self.echo:
+            frame = torch.arange(n, device=device).repeat_interleave(self.tokens)
+            return (frame[None, :] <= frame[:, None]) | (frame[:, None] >= n - self.block)
+        frame = torch.arange(n + self.block, device=device).repeat_interleave(self.tokens)
+        return (frame[None, :] <= frame[:, None]) | (frame[:, None] >= n)
+
+    def ahead_block(self, z, x=None, sigma=None):
+        """Task 00168: the codes of the `block` frames after the frames z [B, n, C, G, G] (n from 1 to window - block),
+        in one pass, each as a change from the last given frame's code: [B, block, C, G, G]. The past frames stand at
+        the places in time just before the block's (a shorter past leaves the earliest places empty). A future
+        place's tokens see every token of the past and of the block; a past frame's see their own frame and earlier
+        ones. With noise: x [B, block, C, G, G] the block's noised codes (or a draft with noise left) and sigma [B]
+        the level of the noise. echo: the same block read at the places of the last `block` real frames, with no
+        future places (a past shorter than that is filled up in front with its first frame)."""
+        H, W = self.block, self.window
+        if not H:
+            raise ValueError("ahead_block: a model with a block (block)")
+        B, n = z.shape[:2]
+        if not 1 <= n <= W - H:
+            raise ValueError("%d past frames for a window of %d with a block of %d" % (n, W, H))
+        if self.echo:   # no future places: the last H real frames' places give the block out
+            if x is not None or sigma is not None:
+                raise ValueError("noised codes are for a block taught with noise (noise)")
+            if n < H:   # a life's first ticks: the past filled up in front with its first frame
+                z, n = torch.cat([z[:, :1].expand(B, H - n, *z.shape[2:]), z], 1), H
+            xx = (self.inp(self.split(z)) + self.when[W - H - n:W - H] + self.where).reshape(B, n * self.tokens, -1)
+            mask = self.block_mask(n, z.device)
+            for b in self.blocks:
+                xx = b(xx, mask)
+            out = self.out(self.norm(xx[:, (n - H) * self.tokens:]))
+            return self.join(out.view(B, H, self.tokens, self.width))
+        past = self.inp(self.split(z)) + self.when[W - H - n:W - H] + self.where     # [B, n, tokens, d]
+        fut = (self.blank + self.when[W - H:] + self.where).expand(B, H, self.tokens, -1)
+        if self.noise:
+            if x is None or sigma is None:
+                raise ValueError("a block taught with noise is given the noised codes and the level of the noise")
+            sigma = sigma.to(z.dtype).view(B, 1, 1, 1)
+            scaled = x / torch.sqrt(sigma.view(B, 1, 1, 1, 1) ** 2 + SIG_DATA ** 2)
+            fut = fut + self.inp_x(self.split(scaled)) + self.level(torch.log(sigma).view(B, 1)).view(B, 1, 1, -1)
+        elif x is not None or sigma is not None:
+            raise ValueError("noised codes are for a block taught with noise (noise)")
+        xx = torch.cat([past, fut], 1).reshape(B, (n + H) * self.tokens, -1)
+        mask = self.block_mask(n, z.device)
+        for b in self.blocks:
+            xx = b(xx, mask)
+        out = self.out(self.norm(xx[:, n * self.tokens:]))
+        return self.join(out.view(B, H, self.tokens, self.width))
+
     def more(self, z, kept, t):
         """Task 00151 (the unrounded code): the predicted change of one more frame's code z [B, C, G, G], the frame at
         place t of the window, after the t frames whose keys and values are in `kept` (a pair a block, as `forward`
@@ -320,7 +426,18 @@ class Model(nn.Module):
         if self.move < 0 or (self.move and self.gap < 1):
             raise ValueError("a movement code has numbers a cell (move, 0: none) and a gap of 1 tick or more (move_gap)")
         self.eye, self.hand = Eye(c["code"], c["depth"], c["levels"]), Hand(c["code"], c["depth"])
-        self.predictor = Predictor(c["code"] + self.move, self.grid, c["tokens"], c["window"], c["d_model"], c["layers"], c["heads"], c["levels"])
+        self.block, self.noise = int(c.get("block", 0)), int(c.get("noise", 0))   # task 00168: a block of frames in one pass (0: none)
+        self.echo = int(c.get("echo", 0))                                           # the block given out at the last real frames' places, no blanks
+        if self.block and not 1 <= self.block < c["window"]:
+            raise ValueError("a block is 1 frame or more and leaves at least one frame of the window before it")
+        if self.noise and not self.block:
+            raise ValueError("noise belongs to a block (block)")
+        if self.echo and (not self.block or self.noise or c["window"] < 2 * self.block):
+            raise ValueError("echo gives a block out at the last real frames' places: it needs a block, no noise, and a window of twice the block or more")
+        if int(c.get("wide", 0)) and (not self.block or self.echo):
+            raise ValueError("wide is for a block from blank places (block, not echo)")
+        self.predictor = Predictor(c["code"] + self.move, self.grid, c["tokens"], c["window"], c["d_model"], c["layers"], c["heads"], c["levels"],
+                                   **(dict(block=self.block, noise=self.noise, echo=self.echo, wide=int(c.get("wide", 0))) if self.block else {}))
         if self.move:   # made after the rest, so that the eye and the hand are born as in a model without it
             self.eye_m = Eye(self.move, c["depth"], c["levels"], inp=3 if c["move_diff"] else 2, place=self.grid if c["move_place"] else 0)
             self.hand_m = Hand(c["code"] + self.move, c["depth"])
@@ -396,19 +513,61 @@ class Model(nn.Module):
         return z + self.predictor(z)
 
     def history(self, frames):
-        """The codes a dream starts from: of the last window - 1 of the real frames given [B, k, S, S]; with a movement
-        code (task 00160) up to `move_gap` more frames in front are used, for the movement eye only."""
-        k = self.cfg["window"] - 1
+        """The codes a dream starts from: of the last window - 1 of the real frames given [B, k, S, S] (with a block,
+        task 00168: the last window - block); with a movement code (task 00160) up to `move_gap` more frames in front
+        are used, for the movement eye only."""
+        k = self.cfg["window"] - (self.block or 1)
         if not self.move:
             return self.codes(frames[:, -k:])
         frames = frames[:, -(k + self.gap):]
         return self.codes(frames, max(0, frames.shape[1] - k))
 
+    def block_codes(self, z, passes=1, gen=None):
+        """Task 00168: the codes of the block after the frames z [B, n, C, G, G]: [B, block, C, G, G]. From blanks in
+        one pass; a block taught with noise from pure noise in `passes` passes (the first gives a draft; each further
+        one is given the draft with the noise that is left at a lower level, and no new dice). gen: the dice of the
+        first pass's noise (number 0 if none is given: a dream is the same twice; `dream` gives every block of one
+        dream the same generator, so a later block has other noise than the first)."""
+        base = z[:, -1:]
+        if not self.noise:
+            if passes != 1:
+                raise ValueError("several passes are for a block taught with noise (noise)")
+            return base + self.predictor.ahead_block(z)
+        B = z.shape[0]
+        if gen is None:
+            gen = torch.Generator(device=z.device).manual_seed(0)
+        levels = pass_levels(passes)
+        unit = torch.randn((B, self.block) + tuple(z.shape[2:]), generator=gen, device=z.device, dtype=z.dtype)
+        x = SIG_MAX * unit
+        for i, s in enumerate(levels):
+            draft = base + self.predictor.ahead_block(z, x, torch.full((B,), s, device=z.device, dtype=z.dtype))
+            if i + 1 < len(levels):
+                # the first pass was given noise alone, with nothing of a draft in it: what the second is given is the
+                # draft and that noise at the next level (as learning gives the truth and noise). From then on the
+                # noise that is left is what x holds beside the draft.
+                x = draft + levels[i + 1] * unit if i == 0 else draft + (levels[i + 1] / s) * (x - draft)
+        return draft
+
     @torch.no_grad()
-    def dream(self, frames, H, decode="mode", gen=None):
+    def dream(self, frames, H, decode="mode", gen=None, passes=1):
         """From real frames u8 [B, k, S, S] (the last window - 1 are used), H dreamed frames u8 [B, H, S, S]: the
         predictor goes on from its own codes; no painted frame is read again. With a movement code (task 00160) up to
-        `move_gap` more frames in front are used, for the movement eye only."""
+        `move_gap` more frames in front are used, for the movement eye only. With a block (task 00168): a block a
+        pass (or `passes` passes), each further block from the last window - block codes, real and dreamed."""
+        if self.block:
+            if decode != "mode":
+                raise ValueError("dice need a rounded code (levels)")
+            k = self.cfg["window"] - self.block
+            z, out = self.history(frames), []
+            if self.noise and gen is None:   # one set of dice a dream: a block's noise is not the block before's
+                gen = torch.Generator(device=z.device).manual_seed(0)
+            for _ in range(0, H, self.block):
+                nxt = self.block_codes(z, passes, gen)
+                out.append(nxt)
+                z = torch.cat([z, nxt], 1)[:, -k:]
+            return (self.paint(torch.cat(out, 1)[:, :H]) * 255.0).round().clamp(0, 255).to(torch.uint8)
+        if passes != 1:
+            raise ValueError("several passes are for a block taught with noise (block, noise)")
         k = self.cfg["window"] - 1
         z = self.history(frames)
         out = []
@@ -470,6 +629,21 @@ class Model(nn.Module):
             if self.cfg["pick"]:
                 nxt = nxt + (of_level(logits.argmax(-1), L) - nxt).detach()
             return paint, code, F.mse_loss(self.paint(nxt), x[:, 1:])
+        if self.block:   # task 00168: the window's last frames as a block, in one pass from the frames before it
+            n = zd.shape[1] - self.block
+            past, want = zd[:, :n], zd[:, n:]
+            if self.noise:   # the block's true codes with noise of a level drawn anew for every window; some windows pure noise
+                Bn = zd.shape[0]
+                sigma = torch.exp(np.log(SIG_MIN) + torch.rand(Bn, device=x.device) * (np.log(SIG_MAX) - np.log(SIG_MIN)))
+                pure = torch.rand(Bn, device=x.device) < PURE
+                sigma = torch.where(pure, torch.full_like(sigma, SIG_MAX), sigma)
+                given = torch.where(pure.view(Bn, 1, 1, 1, 1), torch.zeros_like(want), want) + sigma.view(Bn, 1, 1, 1, 1) * torch.randn_like(want)
+                nxt = past[:, -1:] + self.predictor.ahead_block(past, given, sigma)
+            else:
+                nxt = past[:, -1:] + self.predictor.ahead_block(past)
+            self.last.update(more)
+            self.last["hold"] = float(F.mse_loss(past[:, -1:].expand_as(want), want))   # the code error of holding the last real frame
+            return paint, F.mse_loss(nxt, want), F.mse_loss(self.paint(nxt), x[:, n:])
         K = self.cfg["ahead"]
         kept = [] if K else None
         nxt = zd[:, :-1] + self.predictor(zd[:, :-1], keep=kept)
@@ -590,6 +764,16 @@ def life(config, seed, out, steps=60000, device=None, log_every=1000, save_every
         raise ValueError("--move_pen is the weight of the penalty that keeps the movement numbers in range: 0 or more")
     if want["move"] and (want["ahead"] or want["soft"]):
         raise ValueError("--move is not built with --ahead or --soft (neither was tried with a movement code)")
+    if want["block"] and (want["levels"] or want["ahead"] or want["move"]):
+        raise ValueError("--block is built for the unrounded code alone (not with --levels, --ahead or --move)")
+    if want["block"] and not 1 <= want["block"] < want["window"]:
+        raise ValueError("--block: 1 frame or more, and at least one frame of the window before it")
+    if want["noise"] not in (0, 1) or (want["noise"] and not want["block"]):
+        raise ValueError("--noise 1 teaches a block with noised codes: it needs --block")
+    if want["echo"] not in (0, 1) or (want["echo"] and (not want["block"] or want["noise"] or want["window"] < 2 * want["block"])):
+        raise ValueError("--echo 1 gives the block out at the last real frames' places (no blanks): it needs --block, no --noise, and a window of twice the block or more")
+    if want["wide"] not in (0, 1) or (want["wide"] and (not want["block"] or want["echo"])):
+        raise ValueError("--wide 1 gives a block from blank places wide places to match on: it needs --block, without --echo")
     env = make_config(c["env"], auto_reset=True)
     torch.manual_seed(seed)
     model = Model(dict(cfg, size=int(env.size))).to(device)
@@ -609,14 +793,18 @@ def life(config, seed, out, steps=60000, device=None, log_every=1000, save_every
     rng = np.random.default_rng([seed, 0x147])
     mem = torch.zeros((steps, mc["size"], mc["size"]), dtype=torch.uint8, device=device)   # every real frame of the life
     obs = world.observe()
-    also = ("miss", "move", "ahead_code", "ahead_pix", "paint_m", "stale", "blind", "pen", "off", "miss_m", "move_m")   # what `losses` leaves in model.last
+    also = ("miss", "move", "ahead_code", "ahead_pix", "paint_m", "stale", "blind", "pen", "off", "miss_m", "move_m", "hold")   # what `losses` leaves in model.last
     zero = dict(err=0.0, copy=0.0, mean=0.0, n=0, paint=0.0, code=0.0, pix=0.0, up=0, **{k: 0.0 for k in also})
     acc, t0, total = dict(zero), time.time(), None
     print("out: %s\nparams: eye %d, hand %d, predictor %d  window %d  tokens a frame %d  code %d numbers%s%s" % (
         out, info["params"]["eye"], info["params"]["hand"], info["params"]["predictor"], W, mc["tokens"], mc["code"] * model.grid ** 2,
         "  of %d levels" % mc["levels"] if mc["levels"] else "",
         "  and %d movement numbers a cell from frames %d ticks apart (its eye %d, the second hand %d)" % (
-            model.move, model.gap, info["params"]["eye_m"], info["params"]["hand_m"]) if model.move else ""), flush=True)
+            model.move, model.gap, info["params"]["eye_m"], info["params"]["hand_m"]) if model.move else "") + (
+        "  a BLOCK of %d frames in one pass from the %d before it%s%s" % (model.block, W - model.block, ", taught with noise" if model.noise else
+                                                                           ", given out at the last real frames' places (no blanks)" if model.echo else "",
+                                                                           ", its places born wide" if mc.get("wide") else "")
+        if model.block else ""), flush=True)
     save(model, os.path.join(out, "ckpt_%08d.pt" % 0))
     with open(os.path.join(out, "metrics.jsonl"), "w") as log:
         for tick in range(1, steps + 1):
@@ -653,6 +841,8 @@ def life(config, seed, out, steps=60000, device=None, log_every=1000, save_every
                     row.update(miss=acc["miss"] / up, move=acc["move"] / up)
                 if mc["ahead"]:    # task 00151: the two errors of dreamed ticks 2 .. K
                     row.update(ahead_code=acc["ahead_code"] / up, ahead_pix=acc["ahead_pix"] / up)
+                if mc["block"]:    # task 00168: the code error of holding the last real frame (a block that has learnt nothing: equal to `code`)
+                    row.update(hold=acc["hold"] / up)
                 if mc["move"]:     # task 00160: the second hand's painting error, the same with another moment's movement code, the
                     row.update(paint_m=acc["paint_m"] / up, stale=acc["stale"] / up, blind=acc["blind"] / up)   # earlier picture alone, the movement numbers' levels
                     row.update(pen=acc["pen"] / up, off=acc["off"] / up)   # the penalty that keeps them in range, the largest abs(mean) / sd of a number at a cell
@@ -663,7 +853,8 @@ def life(config, seed, out, steps=60000, device=None, log_every=1000, save_every
                 print("tick %7d  %6.1f tps  the picture %.1f  copy %.1f  the mean frame %.1f (rms a pixel)  painting %.5f  code %.5f%s" % (
                     tick, tick / (time.time() - t0), (row["pred_err"] / px) ** 0.5, (row["pred_copy"] / px) ** 0.5, (row["pred_mean"] / px) ** 0.5,
                     row["paint"], row["code"], "  levels wrong %.4f of %.4f that change" % (row["miss"], row["move"]) if mc["levels"]
-                    else "  dreamed ticks: code %.5f  picture %.5f" % (row["ahead_code"], row["ahead_pix"]) if mc["ahead"] else "") + (
+                    else "  dreamed ticks: code %.5f  picture %.5f" % (row["ahead_code"], row["ahead_pix"]) if mc["ahead"]
+                    else "  (holding the last frame %.5f)" % row["hold"] if mc["block"] else "") + (
                     "  movement: painting %.5f (another moment's code %.5f, the earlier picture alone %.5f)%s" % (
                         row["paint_m"], row["blind"], row["stale"], "  levels wrong %.4f of %.4f" % (row["miss_m"], row["move_m"]) if mc["levels"] else "")
                     if mc["move"] else ""), flush=True)
@@ -680,9 +871,12 @@ class Latent:
     are. The body is not predicted: a dream's bodies are the last real one."""
     name, S, temp, dice, peak = "latent", 1, None, 0, False
 
-    def __init__(self, run, step=None, device=None, decode="mode", dice=0):
+    def __init__(self, run, step=None, device=None, decode="mode", dice=0, passes=1):
         device = device or ("cuda" if torch.cuda.is_available() else "cpu")
         self.model = load(os.path.join(run, "ckpt_final.pt" if step is None else "ckpt_%08d.pt" % step), device)
+        self.npass = int(passes)   # task 00168: the passes of a block's dream (several: a block taught with noise)
+        if self.npass < 1 or (self.npass > 1 and not self.model.noise):
+            raise ValueError("--passes: 1 or more, and more than 1 only for a life with --block and --noise 1")
         self.device, self.params = str(device), n_params(self.model)
         self.keep = self.model.cfg["window"] - 1 + (self.model.gap if self.model.move else 0)
         self.passes, self.unsettled = [], 0
@@ -702,29 +896,32 @@ class Latent:
         self.body = np.asarray(body, np.float32)
 
     def dream(self, H, moves=None, frames=True):
-        self.passes.append(1.0)
+        self.passes.append(float(self.npass))   # a block's passes (1 for every other model): the score file's `passes` says so
         b = np.repeat(self.body[:, None], H, 1)
         if not frames:
             return None, b
-        return self.model.dream(torch.stack(self.frames, 1), H, self.decode, self.gen).cpu().numpy(), b
+        return self.model.dream(torch.stack(self.frames, 1), H, self.decode, self.gen, passes=self.npass).cpu().numpy(), b
 
     def close(self):
         pass
 
 
 def score(run, step, sets=("work",), parts=("regular", "course"), home_starts=None, name=None, device=None, decode="mode", dice=0, out_dir=None,
-          horizon=None):
+          horizon=None, passes=1):
     """wm_measures' numbers through the adapter. The reference decoding (mode; the unrounded code's only one) is kept
     under the token model's name for its own, `pair`, so that the tools find it; a dream with dice under its own
     (step_<N>_draw0.7_<set>.json). out_dir: another folder than RUN/wm (a life of another experiment scored here).
     horizon (task 00160): the exam's dreamed ticks (16 for a slowed world, whose dream is that many times env.slow
-    world ticks)."""
+    world ticks). passes (task 00168): the passes of a block's dream; a scoring with several needs a folder of its
+    own (out_dir), so that it is never taken for the dream of one pass."""
     import wm_measures as W
     if name and len(sets) > 1:
         raise ValueError("one name for one set: score the sets one by one")
+    if passes != 1 and (not out_dir or os.path.abspath(out_dir) == os.path.abspath(os.path.join(run, "wm"))):
+        raise ValueError("a dream of several passes is kept in a folder of its own (--out, not RUN/wm)")
     out = {}
     for which in sets:
-        model = Latent(run, step, device, decode, dice)
+        model = Latent(run, step, device, decode, dice, **(dict(passes=passes) if passes != 1 else {}))
         out[which] = W.score(run, step, "pair" if decode == "mode" else decode, which, tuple(parts), model=model, out_dir=out_dir, dice=dice,
                              home_starts=home_starts if which == "home" else None, name=name, **(dict(H=int(horizon)) if horizon else {}))
     return out
@@ -945,6 +1142,7 @@ def main():
     a.add_argument("--out", default=None, help="the summaries' folder, if not RUN/wm")
     a.add_argument("--device", default=None, help="cuda, cuda:0, cpu (the card if there is one)")
     a.add_argument("--horizon", type=int, default=None, help="dreamed ticks of the exam (32; 16 for a slowed world)")
+    a.add_argument("--passes", type=int, default=1, help="task 00168: the passes of a block's dream (more than 1: a life with --noise 1; needs --out)")
     for cmd in ("beside", "long"):
         a = sub.add_parser(cmd)
         a.add_argument("runs", nargs="+", help="RUN, RUN@draw0.7 (its dream with dice), RUN=FOLDER (its summary kept in FOLDER)")
@@ -999,7 +1197,7 @@ def main():
                                         device=args.device))
     else:
         for which, r in score(args.run, args.step, args.sets, args.parts, args.home_starts, args.name, device=args.device, decode=args.decode,
-                              dice=args.dice, out_dir=args.out, horizon=args.horizon).items():
+                              dice=args.dice, out_dir=args.out, horizon=args.horizon, passes=args.passes).items():
             reg = r.get("regular", {})
             print("%s, %s: next-frame skill %.3f, the dream's horizon %s ticks" % (
                 os.path.basename(args.run.rstrip("/")), which, reg.get("next", {}).get("skill", float("nan")), reg.get("curve", {}).get("horizon")))
