@@ -2,7 +2,7 @@
 
 **Date:** 2026-12-14
 **Status:** Complete (2026-12-14; 2 new lives, seeds 1 and 2, one run each, beside 2 lives of vm-00154: a look, not a measurement); the report and its scripts read independently, and its first headline corrected on that reading (section 11)
-**Source:** (to be set when the experiment is tagged)
+**Source:** `exp/vm-00155` (code: `visual-motor-agent/dev/`, unchanged since `exp/vm-00154`; the lives ran `dev/latent_wm.py` as kept in `exp_00155/src/`)
 **Outputs:** `~/data/research/visual-motor-agent/exp_00155/`
 **Task plan:** [`../tasks/00169-block-at-equal-time.md`](../tasks/00169-block-at-equal-time.md)
 

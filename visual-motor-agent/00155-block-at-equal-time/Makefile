@@ -43,7 +43,7 @@ set_BW = --block 8 --wide 1
 set_R = --block 8 --echo 1
 STEPS = 55000 60000 65000 70000 75000 80000 85000 90000 95000 100000 105000 110000 115000 120000
 EXAMS = work spare3001 spare3002 spare3003
-SOURCE = (to be set when the experiment is tagged)
+SOURCE = `exp/vm-00155` (code: `visual-motor-agent/dev/`, unchanged since `exp/vm-00154`; the lives ran `dev/latent_wm.py` as kept in `exp_00155/src/`)
 
 .PHONY: timing full util life score sd tables images video test
 
