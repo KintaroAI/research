@@ -1,7 +1,7 @@
 """CarWorld (task 00067): a car in MuJoCo with CircleWorld's interface. Frames; a seed repeats; the moves move it; touching food and
 poison; the torus; a short lifetime of the default model through lifetime.py; invalid configs.
 
-Needs mujoco in the venv (a no-AVX build here, see CLAUDE.md) and EGL; the lifetime also libvmcuda.so and a GPU.
+Needs mujoco in the venv (a source build here, see notes/design-decisions.md) and EGL; the lifetime also libvmcuda.so and a GPU.
 """
 import json
 import os

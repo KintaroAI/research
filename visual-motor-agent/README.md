@@ -7,7 +7,7 @@
 Plan: [`../visual_motor_learning_plan.md`](../visual_motor_learning_plan.md) · Literature notes:
 [`RESEARCH.md`](RESEARCH.md) · Code: [`dev/`](dev/README.md) · Design and research plan:
 [`ARCHITECTURE.md`](ARCHITECTURE.md) · The model as built: [`ARCHITECTURE_REVIEW.md`](ARCHITECTURE_REVIEW.md) ·
-Options and tools: [`CLAUDE.md`](CLAUDE.md)
+How to work here: [`CLAUDE.md`](CLAUDE.md) · Options, tools and pitfalls by line of work: [`notes/`](notes/)
 
 ## Current state (2026-12-13)
 

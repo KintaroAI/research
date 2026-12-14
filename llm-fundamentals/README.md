@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-11-25):** parked since 00021 (2026-11-12). 22 experiment directories, 00001 to 00021 (two share the number 00005). The CUDA trainer is in `dev/` (build notes: `../CLAUDE.md`), the fact-memory code in `dev/facts/`.
+**State (2026-11-25):** parked since 00021 (2026-11-12). 22 experiment directories, 00001 to 00021 (two share the number 00005). The CUDA trainer is in `dev/` (build notes: `CLAUDE.md`), the fact-memory code in `dev/facts/`.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
