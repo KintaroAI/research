@@ -81,7 +81,7 @@ entry (`grep -n 'vm-00150\|--move_img' notes/*.md`, or the Contents list at each
 | `notes/watching.md` | vm-00119 to vm-00133: the watched worlds, `wm_measures.py` (parts, decodings, exam sets), one transformer, self-forcing (vm-00121, vm-00139), `online.mix`, dice, and the lives that never see (`online.blind`, `online.clock`, `online.fast`, `online.tok`) |
 | `notes/codes-cnn-slow.md` | vm-00134 to vm-00145: `latent_wm.py` (`--levels`, `--soft`, `--ahead`), the part `drift`, `dream_cnn.py`, `env.slow` and the slowed lives |
 | `notes/masks-movement-state.md` | vm-00146 to vm-00152: `model.attn_tube`, `latent_wm.py --move`, `both_ways.py`, `dream_cnn.py --move_img`, `x_net.py`, `state_net.py`, `twins.py` |
-| `notes/blocks.md` | vm-00154 on: `latent_wm.py --block` (a block of future frames in one pass), `--wide`, `--noise` and `score --passes`, `--echo`; a model's own zero (the repainted last frame) |
+| `notes/blocks.md` | vm-00154 on: `latent_wm.py --block` (a block of future frames in one pass), `--wide`, `--noise` and `score --passes`, `--echo`; a model's own zero (the repainted last frame); vm-00155: the block against SD at equal time, the cost of a tick alone and with the card full |
 | `notes/variety.md` | vm-00153 on: the watched disc world with variety (`env.renew`: a disc replaced now and then), how an exam and a home set are made for it, the tools of `exp_00153/scratch/` |
 | `notes/design-decisions.md` | Why the C++/CUDA agent is built as it is, the checkpoint header, what the CPU change of 2026-12-08 means for the build, the MuJoCo source build |
 | `notes/focus-log.md` | One paragraph per experiment from vm-00117 to vm-00152: the owner's words, what was run and found, what was proposed next. A record; new experiments do not add to it |
@@ -125,7 +125,9 @@ vm-00148 (`latent_wm.py`), vm-00149 (`both_ways.py`), vm-00150 (`dream_cnn.py`),
   first). The 4090 is about 1.5 times faster. Makefiles differ in their default card (`CARD ?= 0` in vm-00150 and
   vm-00151, written while the 4090 was out; `CARD ?= 1` in most others).
 - **The owner runs llama.cpp (`llama-server`) on this machine.** Leave its processes and files alone. Look at the load
-  and at `nvidia-smi` before any timing, and time a GPU change alone on its card.
+  and at `nvidia-smi` before any timing, and time a GPU change alone on its card. A cost of a tick is not one number:
+  a PyTorch life alone on a card can be held back by one CPU core with the card mostly idle, so time it with the card
+  full as well (vm-00155: `exp_00155/scratch/full.sh`, `util.sh`).
 - **At most four scoring processes a card,** fewer beside lives. Limit them by count, never by reading the card's
   memory. Of the universal model with windows of 64 (`--chunk 64`) at most two: one holds about 7.7 GB, and four
   ran both cards out of memory (vm-00153).
