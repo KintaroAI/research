@@ -2,7 +2,7 @@
 
 **Date:** 2026-12-13
 **Status:** Complete (2026-12-13; 8 lives, seeds 1 and 2, one run each: a look, not a measurement); the code read independently beside the lives; the report read independently, its findings counted again and the report rewritten after that (section 9; the rewritten parts were not read again)
-**Source:** (to be set when the experiment is tagged)
+**Source:** `exp/vm-00153` (code: `visual-motor-agent/dev/`; the lives ran `dev/world/watch_world.py` as kept in `exp_00153/src/watch_world_lives.py`. After the lives a waiting disc was made to keep the radius drawn for it; no disc waited in these lives, and a test pins their worlds to the bit. The scoring was changed on the findings of the reader of the code before any table: section 9)
 **Outputs:** `~/data/research/visual-motor-agent/exp_00153/`
 **Task plan:** [`../tasks/00166-variety-of-discs.md`](../tasks/00166-variety-of-discs.md)
 
