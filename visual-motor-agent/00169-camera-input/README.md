@@ -1,6 +1,6 @@
 # vm-00169 — A second input for scripted camera motion
 
-**Complete, pending tag · 2026-12-16.** Source pending · [Task 00183](../tasks/00183-camera-input.md) · [Makefile](Makefile) · [Model](../dev/camera_wm.py)
+**Complete · 2026-12-16.** Source `exp/vm-00169` · [Task 00183](../tasks/00183-camera-input.md) · [Makefile](Makefile) · [Model](../dev/camera_wm.py)
 
 **The transformer uses a second input to steer the predicted video.** With the camera plan, the model located **38.9%** of food discs within two pixels eight ticks ahead. The image-only control reached **8.4%**. Withholding commands from the trained model at test time brought it down to **10.5%**. These are means over the six saves from 70k to 120k and four open exams.
 
