@@ -1,6 +1,6 @@
 # vm-00182 — How much does an extra predicted block cost?
 
-**Complete, pending tag · 2026-12-16.** Source pending · [Task 00196](../tasks/00196-drift.md) · [Makefile](Makefile) · [Evaluation](../dev/drift_forecast.py)
+**Complete · 2026-12-16.** Source `exp/vm-00182` · [Task 00196](../tasks/00196-drift.md) · [Makefile](Makefile) · [Evaluation](../dev/drift_forecast.py)
 
 **Withholding eight more observations cost Mask 42.3 percentage points on food discs and 12.8 on the ball.** We asked for exactly the same target each time. With fresh observations, Mask placed 68.4% of food discs and 91.3% of balls within two pixels. Ending observations eight frames earlier lowered those scores to 26.1% and 78.6%.
 
