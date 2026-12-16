@@ -1,6 +1,6 @@
 # vm-00179 — Breakout — Camera commands
 
-**Complete, pending tag · 2026-12-16.** Source pending · [Task 00193](../tasks/00193-court-camera.md) · [Makefile](Makefile) · [Model](../dev/camera_wm.py)
+**Complete · 2026-12-16.** Source `exp/vm-00179` · [Task 00193](../tasks/00193-court-camera.md) · [Makefile](Makefile) · [Model](../dev/camera_wm.py)
 
 **The second input steered the court image. The ball was usually missing.** On the same history with opposite movement plans, the forecast was closer to its own true future in every paired comparison at +1 and +8. Both training seeds reached 100%. Both blind controls reached 50%. The walls move with the camera and could identify the correct view by themselves. At +8 on these paired paths, the model with commands located just 2.6% of eligible balls.
 
