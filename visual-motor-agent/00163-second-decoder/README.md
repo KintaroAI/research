@@ -1,6 +1,6 @@
 # vm-00163 — A second decoder for changes between frames
 
-**Complete, pending tag · 2026-12-16.** Source pending · [Task 00177](../tasks/00177-second-decoder.md) · [Makefile](Makefile) · [Model](../dev/decoder_wm.py)
+**Complete · 2026-12-16.** Source `exp/vm-00163` · [Task 00177](../tasks/00177-second-decoder.md) · [Makefile](Makefile) · [Model](../dev/decoder_wm.py)
 
 **Training a second decoder to predict motion gave no consistent improvement.** At +16 the main decoder put **19.5%** of food discs within two pixels when the second decoder learned frame differences. A second decoder learning the original image reached **20.6%**. The single-decoder reference reached **19.9%**. These are averages over the last six checkpoints from 35k to 60k.
 
