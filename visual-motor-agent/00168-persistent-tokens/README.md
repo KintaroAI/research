@@ -1,6 +1,6 @@
 # vm-00168 — Persistent tokens beside the observed clips
 
-**Complete, pending tag · 2026-12-16.** Source pending · [Task 00182](../tasks/00182-persistent-tokens.md) · [Makefile](Makefile) · [Model](../dev/memory_wm.py)
+**Complete · 2026-12-16.** Source `exp/vm-00168` · [Task 00182](../tasks/00182-persistent-tokens.md) · [Makefile](Makefile) · [Model](../dev/memory_wm.py)
 
 **The recurrent state retained some information about the scene, but the model lost the discs.** After 32 missing frames, neither Carry nor Recent located a single food disc within two pixels at the eighth frame beyond the gap. This is +40 from the last observation. The [primary comparison](../tasks/00182-persistent-tokens.md) stayed unresolved at zero across all six saves from 70k to 120k.
 
