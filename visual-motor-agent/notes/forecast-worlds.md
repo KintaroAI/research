@@ -13,6 +13,9 @@ Numbers are **percentage points** relative to the named reference. Positive valu
 | Refinement · [Discs](../00162-iterative-refinement/README.md) / [Court](../00172-court-refinement/README.md) | Two minus Eight | -1.90 | +2.29 | -1.12 | +2.27 |
 |  | Quad minus Eight | +0.03 | **+12.68** | +0.06 | **+14.50** |
 |  | Quad minus QuadFirst | **+22.03** | +0.41 | **+12.98** | -0.35 |
+| Second decoder · [Discs](../00163-second-decoder/README.md) / [Court](../00173-court-decoder/README.md) | Change minus Eight | -0.03 | +5.56 | -0.37 | +7.52 |
+|  | Repeat minus Eight | +1.01 | -21.78 | +0.67 | -20.17† |
+|  | Change minus Repeat | -1.04 | +27.34 | -1.04 | +27.69 |
 
 Eight predicts eight frames per pass from 24 observed frames. It trains for 60k world ticks. Single uses the same approach with checkpoints through 120k ticks. Both feed back their own predicted grids during evaluation. Each trained model receives the same number of world ticks as its reference. Training and inference costs vary.
 

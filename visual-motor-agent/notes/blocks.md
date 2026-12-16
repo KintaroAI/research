@@ -23,6 +23,7 @@ Options, tools, results and pitfalls, by experiment. Find an entry and read only
 - Interleaving two watched worlds (vm-00170)
 - Breakout — Forecast length (vm-00171)
 - Breakout — Correcting the same forecast (vm-00172)
+- Breakout — A second decoder (vm-00173)
 
 ## Entries
 
@@ -191,3 +192,8 @@ another system can change the resulting weights even with the same seeds.
   - `refine_wm.py --passes 2` or `--passes 4` reuses the same transformer for all estimates. At evaluation the same exit is used on every block. `court_media.py` can show QuadFirst, QuadSecond and Quad together when pointed at the same set of runs.
   - The model’s first pass can improve with multi-pass training. Separate the comparison between trained models from the comparison between exits. These runs match world ticks but have different compute costs.
   - Training with four passes raised Breakout ball accuracy at +16 from 56.0% to 70.5%. Stopping that trained model after its first pass gave 70.8%. On Discs, later passes improved the draft but the final score matched the one-pass reference.
+
+- **[Breakout — A second decoder](../00173-court-decoder/README.md)** (task 00187, vm-00173, 2026-12-16).
+  - `decoder_wm.py --target change` uses the scaled signed frame difference. `--target repeat` uses a duplicate image target and the same additional parameter count. Both add auxiliary reconstruction and prediction errors with weight 0.5. The main decoder supplies all scored forecasts.
+  - The slow start of one Repeat run dominated the average. Check the paired learning curves before interpreting a large difference between auxiliary losses.
+  - An extra decoder for frame changes reached 63.5% ball accuracy at +16, compared with 56.0% for one decoder. It gained 17.1 points on one seed and lost 2.1 on the other. Neither world showed a consistent gain.
