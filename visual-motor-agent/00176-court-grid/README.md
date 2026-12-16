@@ -1,6 +1,6 @@
 # vm-00176 — Breakout — Spatial compression
 
-**Complete, pending tag · 2026-12-16.** Source pending · [Task 00190](../tasks/00190-court-grid.md) · [Makefile](Makefile) · [Model](../dev/grid_wm.py)
+**Complete · 2026-12-16.** Source `exp/vm-00176` · [Task 00190](../tasks/00190-court-grid.md) · [Makefile](Makefile) · [Model](../dev/grid_wm.py)
 
 **The 2 × 2 representation lost ground in both worlds, even at fixed latent size.** At +16 on Breakout it placed **19.0%** of balls correctly. The original 4 × 4 grid reached **56.0%** and the 8 × 8 grid **54.4%**. These are six-save averages from 35k through 60k. Both larger grids beat the coarsest design on both seeds at +8 and +16. All six checkpoint omissions preserved those results, on Discs as well as Breakout.
 
