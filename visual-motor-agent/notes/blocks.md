@@ -12,6 +12,7 @@ Options, tools, results and pitfalls, by experiment. Find an entry and read only
 - Four and eight frames per grid over 240k ticks (vm-00159)
 - Training on two predicted blocks (vm-00160)
 - How far to predict in one pass (vm-00161)
+- Refining the same forecast (vm-00162)
 
 ## Entries
 
@@ -121,3 +122,9 @@ another system can change the resulting weights even with the same seeds.
   - `forecast_eval.py` rolls out 100 frames on four open exams, using batches of 64 on CPU. `--follow` waits for a closed checkpoint. Each compressed per-disc record has a JSON marker with its digest. `forecast_tables.py` pairs the last six saves, `forecast_check.py` independently recounts them, `forecast_report.py` formats the report tables and `forecast_media.py` makes matched figures and a movie. `forecast.mk` supplies the common targets.
   - The position score and pixel RMSE can favor different forecast lengths. At +16 Sixteen missed 31.2% of food discs. Interpret the long-horizon RMSE alongside the movie.
   - At +16, predicting 16 frames at once placed 10.3% of food discs within two pixels, compared with 19.9% for blocks of eight and 20.9% for blocks of four. The paired comparisons remained unresolved across seeds. Keep the eight-frame forecast as the reference.
+
+- **[Refining the same forecast](../00162-iterative-refinement/README.md)** (task 00176, vm-00162, 2026-12-16).
+  - `refine_wm.py --passes 2` or `--passes 4` counts the initial draft. The model uses the existing input projection to encode each draft. Transformer calls share weights. Code and pixel losses are averaged over passes with the full gradient through earlier drafts.
+  - `clip_train.py` loads the model and shares the training options. `forecast_train.mk` pairs the two seeds on different GPUs. `forecast_eval.py --passes` limits every block in the rollout. Compare exits of the same checkpoint to isolate the effect of extra calls.
+  - At +16, the four-pass model rose from 7.0% at one pass to 18.6% at two and 20.0% at four. Four passes beat a direct 16-frame prediction there. That comparison also changes the block length and the number of times the model feeds itself.
+  - The four-pass model improved its own +8 forecast from 38.3% to 60.0% on pass two and 60.3% on pass four. A separate one-pass model reached 60.3%. The extra work gave no consistent advantage over that baseline at +8 or +16.

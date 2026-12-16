@@ -8,22 +8,22 @@ Research repository for AGI development (KintaroAI): small hands-on experiments 
 
 There are four topics. Each is a directory with its own `README.md` (overview, current state, progress table), its own `CLAUDE.md` (how to work in it: read it before working there), numbered experiments, `tasks/` and `dev/`.
 
-### Topics and state (2026-12-15)
+### Topics and state (2026-12-16)
 
 | Topic | What it is | State | Latest experiment |
 |---|---|---|---|
-| `visual-motor-agent/` | One universal next-token model (pixels, body, moves) living one life and learning online; C++/CUDA model, Python worlds, small PyTorch models beside it | **Active** since 2026-10-23 | vm-00161 (2026-12-15). Forecasting 16 frames at once gave 10.3% food position accuracy at +16 versus 19.9% for blocks of eight. The difference varied by seed. |
+| `visual-motor-agent/` | One universal next-token model (pixels, body, moves) living one life and learning online; C++/CUDA model, Python worlds, small PyTorch models beside it | **Active** since 2026-10-23 | vm-00162 (2026-12-16). The second pass took +8 accuracy from 38.3% to 60.0% in the four-pass model. Its final 60.3% matched the one-pass baseline to one decimal place. |
 | `thalamus-sorter/` | Topographic maps from temporal correlation; clusters wired to columns, a feedback loop, a forage benchmark | Parked | ts-00028 (2026-11-14); before it ts-00027 (April) |
 | `column/` | A soft winner-take-all cell with Hebbian learning and no backprop (a cortical minicolumn model) | Parked since 2026-03-18 | 00016 |
 | `llm-fundamentals/` | GPT-2 training in raw CUDA/C: banded sparsity, grokking, sequential evaluation, fact memorization | Parked since 2026-11-12 | 00021 |
 
-### Current focus (2026-12-15)
+### Current focus (2026-12-16)
 
 All current work is in `visual-motor-agent/`. Its `CLAUDE.md` has the owner's standing decisions, where things are, and the rules for running, reading and reporting.
 
 - **The world model first, and watching first** (the owner, 2026-11-26). Prediction, dream and memory are improved before anything else, for now without the model's own moves or decisions: it watches worlds that move by themselves (moving discs; the Breakout court played by a script). Two models are compared by measures that do not depend on their parts, never by the loss (`visual-motor-agent/dev/wm_measures.py`; `visual-motor-agent/ARCHITECTURE.md` section 15).
 - **The plan being followed** is `visual-motor-agent/ARCHITECTURE.md` section 16 (2026-12-12): a state carried between ticks first, then many small predictors. Its first experiment is vm-00152; vm-00153 (variety in the watched world), vm-00154 (many frames at once), vm-00155 (the block at equal time) and vm-00156–00160 (video prediction) were put before its next step.
-- **[vm-00161](visual-motor-agent/00161-forecast-length/README.md).** At +16, predicting 16 frames at once placed 10.3% of food discs within two pixels, compared with 19.9% for blocks of eight and 20.9% for blocks of four. The paired comparisons remained unresolved across seeds. Keep the eight-frame forecast as the reference.
+- **[vm-00162](visual-motor-agent/00162-iterative-refinement/README.md).** The four-pass model improved its own +8 forecast from 38.3% to 60.0% on pass two and 60.3% on pass four. A separate one-pass model reached 60.3%. The extra work gave no consistent advantage over that baseline at +8 or +16.
 - **Forecasts.** The owner approved the ten overnight experiments on 2026-12-15, starting with vm-00161. Other new experiments still need the owner's word.
 - **The default agent** of `visual-motor-agent` is `dev/configs/U_agent.json` (vm-00101's TT, since 2026-11-22). Experiments in the food worlds start from it. Where it stands, its reference numbers and known limits: `visual-motor-agent/README.md`, section Current state.
 - **The history, one paragraph per experiment since 2026-11-26:** `visual-motor-agent/notes/focus-log.md`. One row per experiment: the Progress table of `visual-motor-agent/README.md`.

@@ -368,18 +368,21 @@ class Predictor(nn.Module):
         frame = torch.arange(n + self.block, device=device).repeat_interleave(self.tokens)
         return (frame[None, :] <= frame[:, None]) | (frame[:, None] >= n)
 
-    def ahead_block(self, z, x=None, sigma=None):
+    def ahead_block(self, z, x=None, sigma=None, *, draft=None):
         """Task 00168: the codes of the `block` frames after the frames z [B, n, C, G, G] (n from 1 to window - block),
         in one pass, each as a change from the last given frame's code: [B, block, C, G, G]. The past frames stand at
         the places in time just before the block's (a shorter past leaves the earliest places empty). A future
         place's tokens see every token of the past and of the block; a past frame's see their own frame and earlier
         ones. With noise: x [B, block, C, G, G] the block's noised codes (or a draft with noise left) and sigma [B]
         the level of the noise. echo: the same block read at the places of the last `block` real frames, with no
-        future places (a past shorter than that is filled up in front with its first frame)."""
+        future places (a past shorter than that is filled up in front with its first frame).
+        Task 00176: a deterministic draft reuses the past input projection in the future slots."""
         H, W = self.block, self.window
         if not H:
             raise ValueError("ahead_block: a model with a block (block)")
         B, n = z.shape[:2]
+        if draft is not None and (self.echo or self.noise or draft.shape != (B, H, *z.shape[2:])):
+            raise ValueError("a draft needs one grid per future slot, without echo or noise")
         if not 1 <= n <= W - H:
             raise ValueError("%d past frames for a window of %d with a block of %d" % (n, W, H))
         if self.echo:   # no future places: the last H real frames' places give the block out
@@ -403,6 +406,8 @@ class Predictor(nn.Module):
             fut = fut + self.inp_x(self.split(scaled)) + self.level(torch.log(sigma).view(B, 1)).view(B, 1, 1, -1)
         elif x is not None or sigma is not None:
             raise ValueError("noised codes are for a block taught with noise (noise)")
+        if draft is not None:
+            fut = fut + self.inp(self.split(draft))
         xx = torch.cat([past, fut], 1).reshape(B, (n + H) * self.tokens, -1)
         mask = self.block_mask(n, z.device)
         for b in self.blocks:
@@ -780,12 +785,15 @@ def save(model, path):
 
 def load(path, device="cpu"):
     d = torch.load(path, map_location=device)
+    if d["cfg"].get("refine_steps"):
+        raise ValueError("use refine_wm.load to select the number of refinement passes")
     m = Model(d["cfg"]).to(device)
     m.load_state_dict(d["state"])
     return m.eval()
 
 
-def life(config, seed, out, steps=60000, device=None, log_every=1000, save_every=10000, env_set=None, **cfg):
+def life(config, seed, out, steps=60000, device=None, log_every=1000, save_every=10000, env_set=None,
+         model_factory=Model, **cfg):
     """One watching life. Returns the model. env_set (task 00160): settings of the config's world to change
     ({"slow": 4}: the disc world slowed 4 times, task 00154)."""
     from world import make_config, make_world
@@ -826,7 +834,7 @@ def life(config, seed, out, steps=60000, device=None, log_every=1000, save_every
         raise ValueError("--wide 1 gives a block from blank places wide places to match on: it needs --block, without --echo")
     env = make_config(c["env"], auto_reset=True)
     torch.manual_seed(seed)
-    model = Model(dict(cfg, size=int(env.size))).to(device)
+    model = model_factory(dict(cfg, size=int(env.size))).to(device)
     mc = model.cfg
     W, B = mc["window"], mc["batch"]
     sample = model.train_window
@@ -853,7 +861,7 @@ def life(config, seed, out, steps=60000, device=None, log_every=1000, save_every
         "  of %d levels" % mc["levels"] if mc["levels"] else "",
         "  and %d movement numbers a cell from frames %d ticks apart (its eye %d, the second hand %d)" % (
             model.move, model.gap, info["params"]["eye_m"], info["params"]["hand_m"]) if model.move else "") + (
-        "  a BLOCK of %d frames in one pass from the %d before it%s%s" % (model.block, W - model.block, ", taught with noise" if model.noise else
+        "  a BLOCK of %d frames in %d pass(es) from the %d before it%s%s" % (model.block, mc.get("refine_steps", 1), W - model.block, ", taught with noise" if model.noise else
                                                                            ", given out at the last real frames' places (no blanks)" if model.echo else "",
                                                                            ", its places born wide" if mc.get("wide") else "")
         if model.block else "") + ("  %d frames per grid, joint %d" % (model.clip, mc["joint"])) +
