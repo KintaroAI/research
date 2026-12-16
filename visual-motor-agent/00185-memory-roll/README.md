@@ -1,6 +1,6 @@
 # vm-00185 · What does memory add during a gap?
 
-**Complete, pending tag · 2026-12-16.** Source pending · [Task 00199](../tasks/00199-memory-roll.md) · [Makefile](Makefile) · [Evaluation](../dev/memory_roll.py)
+**Complete · 2026-12-16.** Source `exp/vm-00185` · [Task 00199](../tasks/00199-memory-roll.md) · [Makefile](Makefile) · [Evaluation](../dev/memory_roll.py)
 
 **The Breakout model relies heavily on its recurrent state.** After 32 missing frames and eight more forecast frames, continuing with the state intact put **30.4%** of balls within two pixels. Resetting it once at the start of the gap reduced accuracy to **0.7%**. The advantage was 31.38 percentage points on seed 1 and 28.01 on seed 2. It cleared the planned rule and survived all six checkpoint omissions.
 
