@@ -1,6 +1,6 @@
 # vm-00170 — Interleaving two watched worlds
 
-**Complete, pending tag · 2026-12-16.** Source pending · [Task 00184](../tasks/00184-two-worlds.md) · [Makefile](Makefile) · [Model](../dev/worlds_train.py)
+**Complete · 2026-12-16.** Source `exp/vm-00170` · [Task 00184](../tasks/00184-two-worlds.md) · [Makefile](Makefile) · [Model](../dev/worlds_train.py)
 
 **One set of weights can forecast both worlds if training keeps returning to each.** At the final checkpoint, the same encoder, transformer and decoder located **84.0% of balls** and **28.1% of food discs** within two pixels at +16. It saw only images. Each forecast began with a history from one world.
 
