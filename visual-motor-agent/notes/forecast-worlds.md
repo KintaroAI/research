@@ -2,6 +2,30 @@
 
 Each comparison uses the same model change and training budget in two worlds. We trained a fresh network in each world and measured how often it located the target within two pixels. The one [joint experiment](../00170-two-worlds/README.md) tests whether the same weights can forecast both worlds.
 
+## What I would keep
+
+**A 4 × 4 grid, eight frames per pass and joint training from the start.** The reference encoder turns four 64 × 64 grey images into 16 tokens of 64 values each. One transformer reads the latest six grids and predicts two more in one call. The decoder turns each grid back into four images. To keep going, the model appends its predicted grids and calls the same transformer again.
+
+**Try masking first.** Hiding each observed token independently with probability 1/16 during training improved clean accuracy at both +8 and +16 in both worlds. At +16 the share of food discs located within two pixels rose from 19.9% to 24.6%. For the ball it rose from 56.0% to 72.1%. The gains survived every checkpoint omission. At the 60k endpoint alone the ball gap was smaller, 72.9% to 79.9%. A longer matched test would show whether the gain persists. At +100 the masked model still located only 0.4% of food discs and 6.0% of balls.
+
+**Four passes helped in different ways.** On Discs the transformer improved its own first draft and finished level with an independently trained one-pass model. On Breakout the four-pass model led at +16, 70.5% to 56.0%. Using only the first pass on each eight-frame block reached 70.8%. This makes the training procedure worth investigating before spending more inference time.
+
+**When observations stop, keep forecasting.** At +16, training on two predicted blocks did not reliably beat ordinary one-block training in either world. During a gap, the one-block model still rolls forward on its own predictions. With 32 frames missing it located 39.8% of balls at +40. The recurrent model given explicit missing inputs located 1.1% of balls and 71.1% of paddles. The two models also differ in architecture and training.
+
+**The transformer used a second input.** A small encoder supplied planned camera movements to the same transformer. On identical histories followed by opposing commands the forecast favored the correct view on both worlds. With ordinary camera motion the +8 paddle score was 92.2%, but the model only placed 2.6% of balls correctly. The translated walls can identify the camera path on their own. On Discs the input raised +8 food accuracy from 8.4% to 38.9%. At long horizons nearly white disc forecasts fooled the position reader on one seed. [The wrong-scene check](../00169-camera-input/README.md#why-the-long-range-score-rises) shows why we also inspect images and pixel errors.
+
+## One model trained on both worlds
+
+In [vm-00170](../00170-two-worlds/README.md) each world supplied 120k ticks. At the final checkpoint the alternating model located **84.0% of balls and 28.1% of food discs** at +16, compared with 86.4% and 33.1% from the two separate models. The cost of sharing remained unresolved across the two seeds. Training entirely on Breakout and then entirely on Discs erased the ball score at +16 by the first check after the switch. We tested only this order and did not replay the first world after switching.
+
+## How to read the comparisons
+
+There are nine pairs and one shared two-world experiment, 80 training runs and 6,960,000 ticks. The same two seed numbers use the same respective GPUs throughout. Reused references, early exits and control readings add no training runs.
+
+The models observe images alone except when the camera experiment also supplies the movement plan. A script plays Breakout. No model chooses actions. At +16 the targets span two blocks for the reference model. The two plots below use the same scale.
+
+![Comparison of food and ball position accuracy 16 ticks ahead](../00179-court-camera/images/worlds.png)
+
 ## Changes in position accuracy
 
 Numbers are **percentage points** relative to the named reference. Positive values favor the first method. Each column averages two training seeds, four exam recordings and the six comparison checkpoints for each experiment. Bold values cleared the planned threshold in either direction, at least three points on both seeds in the same three or more exams. A dagger (†) means at least one of the six checks that left out a checkpoint changed the decision. Plain numbers are unresolved.
@@ -29,12 +53,16 @@ Numbers are **percentage points** relative to the named reference. Positive valu
 | Memory · [Discs](../00168-persistent-tokens/README.md) / [Court](../00178-court-memory/README.md) | Carry minus Single | -1.28 | **-10.57**† | -2.12 | -9.45† |
 |  | Recent minus Single | -1.98 | **-14.75** | -2.35 | **-16.51** |
 |  | Carry minus Recent | +0.70 | +4.19 | +0.23 | +7.06 |
+| Camera · [Discs](../00169-camera-input/README.md) / [Court](../00179-court-camera/README.md) | Given minus Silent | **+30.53** | +2.62 | +7.43† | +0.77 |
+|  | Given minus Hidden | **+28.41** | +2.60 | +7.72† | +0.77 |
 
 Eight predicts eight frames per pass from 24 observed frames. It trains for 60k world ticks. Single uses the same approach with checkpoints through 120k ticks. Both feed back their own predicted grids during evaluation. Each trained model receives the same number of world ticks as its reference. Training and inference costs vary.
 
 Quad trains the same transformer to predict an eight-frame block in four passes. QuadFirst uses those weights and stops after one pass on each block. The comparison with Eight changes the training as well. The comparison with QuadFirst isolates the extra calls at inference.
 
 The memory rows show ordinary forecasts with no gap. The [separate memory test](../00178-court-memory/README.md#comparing-the-worlds) asks what remains eight ticks after 32 missing frames. Its primary comparison uses Recent as the reference.
+
+For the camera comparison, Given can read planned movements. Silent sees only the translated images. Both train for 120k ticks. Hidden uses Given’s weights with movement commands withheld. Their scores come from moving views.
 
 ## The same architecture on different scenes
 
@@ -49,3 +77,5 @@ The baseline predicts a 64 × 64 grey image at each tick. The horizons below cou
 For a visual comparison, open `~/data/research/visual-motor-agent/exp_00171/videos/eight_worlds.mp4`. Each row shows the real scene and both training seeds at 60k. Outlines mark true locations. The examples come from recording 3001 and the two worlds use different scenes.
 
 The reports include the secondary comparisons, per-seed checks, model settings and reproduction commands. These are exploratory results from two training seeds. The final exam remains closed.
+
+Rebuild the chart with [court_overview.py](../dev/court_overview.py) using the [archived scores](../00179-court-camera/README.md#reproduction).

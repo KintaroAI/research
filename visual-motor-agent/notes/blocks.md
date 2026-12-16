@@ -29,6 +29,7 @@ Options, tools, results and pitfalls, by experiment. Find an entry and read only
 - Breakout — Spatial compression (vm-00176)
 - Breakout — Masking and noise (vm-00177)
 - Breakout — Persistent tokens (vm-00178)
+- Breakout — Camera commands (vm-00179)
 
 ## Entries
 
@@ -228,3 +229,8 @@ another system can change the resulting weights even with the same seeds.
   - The scene test at 120k compares the full predicted image with two futures. With 32 missing frames, Carry still places most paddles but few balls. Check target-specific scores even when whole-scene preferences and swap tests are strong.
   - `court_memory_media.py` verifies the recurrent clip hashes and Single’s pixel errors against two possible futures before drawing the gap panels.
   - After 32 missing frames, carried memory located 71.1% of paddles but just 1.1% of balls at +40. Rolling the model’s predictions forward instead reached 39.8% on the ball. The recurrent state still identified the correct scene 90.8% of the time at 120k.
+
+- **[Breakout — Camera commands](../00179-court-camera/README.md)** (task 00193, vm-00179, 2026-12-16).
+  - `camera_wm.py` uses ordered movement vectors and a presence flag with the court stream. `court_camera.py` removes the known wrapped shift before checking ball eligibility and positions. `court_camera_check.py` verifies camera scripts, input streams, scores and blind controls. `court_camera_media.py` shows the paired branches and the position scores.
+  - The paired image comparison can succeed on the walls alone. Check the ball and paddle separately. The [comparison across worlds](forecast-worlds.md) and `court_overview.py` summarize the nine paired experiments. vm-00170 supplies the separate two-world study.
+  - With camera commands the forecast favored the correct view every time in the left/right test. On ordinary moving views it located 92.2% of paddles but only 2.6% of balls at +8. The ball comparison was unresolved. Across the 19 experiments, training with masked tokens improved clean +8 and +16 accuracy on both worlds.
