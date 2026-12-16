@@ -15,6 +15,7 @@ Options, tools, results and pitfalls, by experiment. Find an entry and read only
 - Refining the same forecast (vm-00162)
 - A second decoder for changes between frames (vm-00163)
 - Reconstructing before forecasting (vm-00164)
+- Gradually increasing the forecast horizon (vm-00165)
 
 ## Entries
 
@@ -140,3 +141,8 @@ another system can change the resulting weights even with the same seeds.
   - `pretrain_wm.py --after adapt` or `--after freeze` trains the encoder and decoder on reconstruction through tick 10,000. The transformer learns on ticks 10,001–60,000. Freeze holds the decoder weights fixed while letting pixel gradients reach the transformer.
   - Equal initial weights and inputs did not give identical encoder and decoder weights at 10k. To isolate the switch itself, branch twice from one saved optimizer, model, replay, world and random state. Compare early variation with `forecast.npz` fields `unique` and `spread` alongside the position score.
   - Keep training the encoder and decoder. After reconstruction pretraining, continuing to adapt them reached 60.4% at +8 and freezing them reached 42.8%. Joint training from the beginning reached 60.3%. The pretrained runs began forecasting from different learned weights.
+
+- **[Gradually increasing the forecast horizon](../00165-progressive/README.md)** (task 00179, vm-00165, 2026-12-16).
+  - `progressive_wm.py --curriculum ramp` trains one block for 60k ticks and then gradually increases two-block updates. `--curriculum always` trains both from the first full window. Feedback uses predicted codes and carries gradients. `make reference` rescores the historical vm-00159 Four model as Single.
+  - `--resume` uses `state_00060000.pt` or `state_00120000.pt` with the matching configuration and a fresh output directory. `progressive_check.py` verifies the replay draws and optimizer counts. Keep the training state alongside the small evaluation checkpoints.
+  - Introducing feedback gradually reached 29.0% food position accuracy at +16, compared with 20.7% for feedback from the start and 29.8% for one-block training. The lead over immediate feedback held in three of six omissions. The gradual schedule lowered pixel error versus one block.

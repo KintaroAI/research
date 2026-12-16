@@ -793,7 +793,7 @@ def load(path, device="cpu"):
 
 
 def life(config, seed, out, steps=60000, device=None, log_every=1000, save_every=10000, env_set=None,
-         model_factory=Model, step_fn=None, **cfg):
+         model_factory=Model, step_fn=None, schedule=None, **cfg):
     """One watching life. Returns the model. env_set (task 00160): settings of the config's world to change
     ({"slow": 4}: the disc world slowed 4 times, task 00154)."""
     from world import make_config, make_world
@@ -866,9 +866,12 @@ def life(config, seed, out, steps=60000, device=None, log_every=1000, save_every
                                                                            ", its places born wide" if mc.get("wide") else "")
         if model.block else "") + ("  %d frames per grid, joint %d" % (model.clip, mc["joint"])) +
         (f"  training on {sample} frames, two_blocks {model.two_blocks}" if model.two_blocks else ""), flush=True)
-    save(model, os.path.join(out, "ckpt_%08d.pt" % 0))
+    start = 0
+    if schedule is not None:  # task 00179, a curriculum can also resume from a full training state
+        start, total = schedule.begin(out, info, model, opt_ae, opt_p, world, rng, mem, log_every)
+    save(model, os.path.join(out, "ckpt_%08d.pt" % start))
     with open(os.path.join(out, "metrics.jsonl"), "w") as log:
-        for tick in range(1, steps + 1):
+        for tick in range(start + 1, steps + 1):
             if tick > 1:
                 obs = world.step(null)[0]
             frame = torch.from_numpy(np.ascontiguousarray(obs["image"][0, ..., 0])).to(device)
@@ -884,8 +887,12 @@ def life(config, seed, out, steps=60000, device=None, log_every=1000, save_every
                 acc["n"] += 1
             total = real if total is None else total + real
             mem[tick - 1] = frame
+            if schedule is not None:
+                sample = schedule.window(tick)
             if tick >= sample:   # the newest window and windows from all the life so far
                 starts = [tick - sample] + rng.integers(0, tick - sample + 1, B - 1).tolist()
+                if schedule is not None:
+                    schedule.record(tick, starts)
                 if replay is not None:
                     replay.update(np.asarray(starts, dtype="<i8").tobytes())
                 if G:   # task 00160: with G frames in front of every window (the life's first frame where there are none)
@@ -929,6 +936,8 @@ def life(config, seed, out, steps=60000, device=None, log_every=1000, save_every
                 acc = dict(zero)
             if tick % save_every == 0:
                 save(model, os.path.join(out, "ckpt_%08d.pt" % tick))
+            if schedule is not None:
+                schedule.checkpoint(tick)
     save(model, os.path.join(out, "ckpt_final.pt"))
     if replay is not None:
         with open(os.path.join(out, "replay.sha256"), "w") as f:
