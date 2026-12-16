@@ -1,4 +1,4 @@
-"""vm-00156 through vm-00158. Read every forecast on the same starts as vm-00154.
+"""vm-00156 through vm-00159. Read every forecast on the same starts as vm-00154.
 
 One worker per GPU, one training seed per worker. Only the four named exams can be built.
 The NPZ retains per-disc readings for re-counting. A JSON file marks a complete score.
@@ -19,12 +19,13 @@ import wm_measures as W
 DATA = Path.home() / "data/research/visual-motor-agent"
 EXAMS = dict(work=W.WORK_SEED, spare3001=3001, spare3002=3002, spare3003=3003)
 STEPS = tuple(range(35000, 60001, 5000))
+LONG_STEPS = tuple(range(10000, 240001, 10000))
 TICKS = (1, 2, 4, 8, 16)
 H = 16
 ARMS = ("BW", "Clip", "Joint", "SD")
 # Training runs scored here, keyed by experiment. Each pair is (frames per grid, joint).
 MODELS = {156: {"Clip": (4, 0), "Joint": (4, 1)}, 157: {"Frame": (1, 1)},
-          158: {"Swap": (1, 1), "Eight": (8, 1)}}
+          158: {"Swap": (1, 1), "Eight": (8, 1)}, 159: {"Four": (4, 1), "Eight": (8, 1)}}
 
 
 def run_folders(out, reference, clips=None, frames=None):
@@ -98,7 +99,13 @@ def controls(model, exam, e, s, forecast):
     return out
 
 
-def score(adapter, exam, pairs=None):
+def variation(clips):
+    """Variation across starts at each pixel and time offset, after rounding to grey levels."""
+    return dict(unique=len({v.tobytes() for v in clips}),
+                spread=float(np.sqrt(np.var(clips, axis=0, dtype=np.float64).mean())))
+
+
+def score(adapter, exam, pairs=None, activity=False):
     e, s = exam.regular()
     fd, _ = W.dreams(adapter, exam, e, s, H)
     d, found, kinds = W.read_things(exam, e, s, fd)
@@ -112,10 +119,12 @@ def score(adapter, exam, pairs=None):
     summary = dict(frames=fingerprint(exam), seed=exam.seed, starts=len(e), ticks=TICKS,
                    held={k: [v["held"][h - 1] for h in TICKS] for k, v in W.hold_summary(d, found, kinds).items()},
                    next=dict(skill=first["skill"], rmse=first["rmse"], copy_rmse=first["copy_rmse"]))
+    if activity:
+        summary["activity"] = variation(fd[:, :8])
     return arrays, summary
 
 
-def latest_closed(run):
+def latest_closed(run, final_step=STEPS[-1]):
     """A metric *after* a checkpoint implies the writer has closed it. For the last one use the exit marker."""
     status = run.with_suffix(".status")
     if status.exists():
@@ -123,7 +132,7 @@ def latest_closed(run):
         if code and code != "0":
             raise RuntimeError(f"Training failed for {run}, see {run}.log")
         if code == "0":
-            return STEPS[-1]
+            return final_step
     log = run / "metrics.jsonl"
     rows = log.read_text().splitlines() if log.exists() else []
     return json.loads(rows[-1])["step"] - 1 if rows and rows[-1].endswith("}") else 0
@@ -131,8 +140,10 @@ def latest_closed(run):
 
 def evaluate(out, reference, seed, follow, experiment):
     models = MODELS[experiment]
+    steps = LONG_STEPS if experiment == 159 else STEPS
     runs = [out / f"{arm}_s{seed}" for arm in models]
     ref = json.loads((reference / f"BW_s{seed}/info.json").read_text())["config"]
+    ref["online"]["steps"] = steps[-1]
     for run, (clip, joint) in zip(runs, models.values()):
         cfg = json.loads((run / "info.json").read_text())
         if cfg["seed"] != seed or cfg["config"] != dict(ref, model=dict(ref["model"], clip=clip, joint=joint)):
@@ -147,10 +158,10 @@ def evaluate(out, reference, seed, follow, experiment):
             raise ValueError(f"{name} differs from the recorded reference")
         print(name, fingerprint(exam), "matches vm-00154")
     pairs = matched(exams["work"])
-    todo = [(step, run) for step in STEPS for run in runs]
+    todo = [(step, run) for step in steps for run in runs]
     while todo:
         if follow:
-            closed = {r: latest_closed(r) for r in runs}
+            closed = {r: latest_closed(r, steps[-1]) for r in runs}
         for step, run in todo.copy():
             if follow and step > closed[run]:
                 continue
@@ -159,7 +170,8 @@ def evaluate(out, reference, seed, follow, experiment):
                 adapter = L.Latent(run, step)
                 for name in names:
                     base = out / f"exams/{name}/{run.name}_{step}"
-                    arrays, summary = score(adapter, exams[name], pairs if name == "work" else None)
+                    arrays, summary = score(adapter, exams[name], pairs if name == "work" else None,
+                                            activity=experiment == 159 and name == "work")
                     np.savez_compressed(base.with_suffix(".tmp.npz"), **arrays)
                     base.with_suffix(".tmp.npz").replace(base.with_suffix(".npz"))
                     summary.update(life=run.name, step=step, exam=name)

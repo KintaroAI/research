@@ -1,4 +1,4 @@
-"""vm-00156 through vm-00158. Keep the training seeds separate for the registered decisions."""
+"""Shared clip measurements and vm-00156 through vm-00158 comparisons."""
 import argparse
 import json
 from pathlib import Path
@@ -70,6 +70,8 @@ def read_one(base, course, mark, e, s, by_size=False):
         small = a["rad"][food] < 9.5
         row["food_size"] = [held[food][mask].mean(0) for mask in (small, ~small)]
     if "pair_kind" in a:
+        if "activity" in meta:
+            row.update(unique=meta["activity"]["unique"], spread=meta["activity"]["spread"])
         row["direction"] = [TW.share(a["right"][a["pair_kind"] == k], a["tie"][a["pair_kind"] == k]) for k in (0, 1)]
         for kind in ("food", "poison"):
             k = a["kinds"] == kind
@@ -85,8 +87,12 @@ def read_one(base, course, mark, e, s, by_size=False):
 
 def collect(out, ref, clips=None, frames=None):
     """Each arm has axes [exam, seed, checkpoint, ...]. The extra controls use the working exam only."""
-    env = json.loads((ref / "BW_s1/info.json").read_text())["config"]["env"]
     roots = run_folders(out, ref, clips, frames)
+    return collect_runs(roots, ref, STEPS, by_size=frames is not None)
+
+
+def collect_runs(roots, ref, steps, by_size=False):
+    env = json.loads((ref / "BW_s1/info.json").read_text())["config"]["env"]
     rows = {arm: {} for arm in roots}
     line, slow_line, paths, counts = [], [], [], []
     for name in EXAMS:
@@ -104,14 +110,14 @@ def collect(out, ref, clips=None, frames=None):
         for arm, root in roots.items():
             folder = root / "exams" / name
             for seed in SEEDS:
-                for step in STEPS:
+                for step in steps:
                     base = folder / f"{arm}_s{seed}_{step}"
-                    for field, value in read_one(base, course, mark, e, s, by_size=frames is not None).items():
+                    for field, value in read_one(base, course, mark, e, s, by_size=by_size).items():
                         rows[arm].setdefault(field, []).append(value)
     for arm, values in rows.items():
         for field, group in values.items():
             a = np.array(group)
-            values[field] = a.reshape(-1, len(SEEDS), len(STEPS), *a.shape[1:])
+            values[field] = a.reshape(-1, len(SEEDS), len(steps), *a.shape[1:])
     rows["line"] = dict(food=np.array(line), poison=np.array(slow_line), food_split=np.array(paths), straight_n=np.array(counts))
     return rows
 

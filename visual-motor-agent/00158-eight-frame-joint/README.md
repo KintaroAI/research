@@ -305,6 +305,8 @@ I would keep four frames per grid as the working setting. Eight frames are
 attractive when memory is the constraint. To test whether the four-frame lead
 survives the change of hardware, the most informative next comparison would run
 four frames on the swapped assignment under the same sharing conditions.
+[vm-00159](../00159-long-clips/README.md) subsequently paired Four and Eight
+on the same card per seed for 240k ticks.
 
 ## Reproduction
 

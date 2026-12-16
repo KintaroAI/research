@@ -9,6 +9,7 @@ Options, tools, results and pitfalls, by experiment. Find an entry and read only
 - Predicting video four frames per grid (vm-00156)
 - One frame per grid under joint training (vm-00157)
 - Eight frames per grid with the GPUs swapped (vm-00158)
+- Four and eight frames per grid over 240k ticks (vm-00159)
 
 ## Entries
 
@@ -100,3 +101,9 @@ another system can change the resulting weights even with the same seeds.
   - `clip_eval.py --experiment 158` scores Swap and Eight. The control replays a complete reconstructed clip for Eight. Pass both `--frames` (vm-00157) and `--clips` (vm-00156) to the table, recount and media tools. The plots separate seeds. `clip_motion.py --swapped` checks straight paths and `clip_activity.py` reads variation across scenes at fixed locations. See the [Makefile](../00158-eight-frame-joint/Makefile).
   - At tick 8 the one-frame seed gap shrank from 39.0 to 11.6 points after swapping GPUs. It persisted on every exam. These repeats also changed GPU sharing. Eight frames per grid gained 7.8 points on seed 1 and lost 6.8 on seed 2 against the new one-frame runs, with 57% less peak tensor memory. Eight versus one remained unresolved at both horizons. Four versus eight spans different GPU assignments.
   - On seed 2 the eight-frame model gave the same rounded forecast for 256 different working starts at every 5k save from 5k to 20k. At 25k it gave 256 distinct clips without intervention. When a model seems stuck, check variation at each grid position across inputs. Different cells can have different values even if every scene has the same code. Data and video are in `exp_00158/`.
+
+- **[Four and eight frames per grid over 240k ticks](../00159-long-clips/README.md)** (task 00173, vm-00159, 2026-12-15).
+  - Four fresh runs with `--clip 4` or `--clip 8`, `--joint 1 --block 8 --tokens 16 --wide 1 --steps 240000 --save_every 10000`. Each seed shared a GPU between the two models. Earlier checkpoints omit optimizer, replay and world state. Compare within each new run using its 60k and 240k checkpoints.
+  - `clip_eval.py --experiment 159` scores 24 checkpoints per run, including distinct rounded forecasts on the working exam. `long_clip_tables.py` computes the quarterly comparisons. `long_clip_check.py` recounts the stored readings. `long_clip_media.py` plots both seeds and compares the 60k and 240k forecasts on the same scenes as vm-00158. See the [Makefile](../00159-long-clips/Makefile) and `exp_00159/videos/clip_forecast.mp4`.
+  - At tick 8, Four rose from 65.3% to 79.8% and Eight from 59.2% to 77.4%. At tick 16, Four rose from 23.9% to 40.4% and Eight from 18.6% to 39.3%. In the last quarter Eight trailed on seed 1 and caught up on seed 2. Neither model led consistently. Four had the higher mean. The final quarter beat the first for both models but the change from the third quarter was unresolved.
+  - On seed 2 both models gave one rounded clip across the working exam at 10k. Four gave 256 different clips by 20k and Eight by 30k. Near a rounding boundary even tiny changes from CPU to GPU arithmetic can change the count. Also check variation before rounding with `clip_activity.activity`.
