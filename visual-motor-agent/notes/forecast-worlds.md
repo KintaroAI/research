@@ -10,8 +10,13 @@ Numbers are **percentage points** relative to the named reference. Positive valu
 |---|---|---:|---:|---:|---:|
 | Length · [Discs](../00161-forecast-length/README.md) / [Court](../00171-court-length/README.md) | Four minus Eight | +1.23 | +1.72 | +1.04 | -2.31 |
 |  | Sixteen minus Eight | -9.62 | **-45.11** | -9.60 | **-47.51** |
+| Refinement · [Discs](../00162-iterative-refinement/README.md) / [Court](../00172-court-refinement/README.md) | Two minus Eight | -1.90 | +2.29 | -1.12 | +2.27 |
+|  | Quad minus Eight | +0.03 | **+12.68** | +0.06 | **+14.50** |
+|  | Quad minus QuadFirst | **+22.03** | +0.41 | **+12.98** | -0.35 |
 
 Eight predicts eight frames per pass from 24 observed frames. It trains for 60k world ticks. Single uses the same approach with checkpoints through 120k ticks. Both feed back their own predicted grids during evaluation. Each trained model receives the same number of world ticks as its reference. Training and inference costs vary.
+
+Quad trains the same transformer to predict an eight-frame block in four passes. QuadFirst uses those weights and stops after one pass on each block. The comparison with Eight changes the training as well. The comparison with QuadFirst isolates the extra calls at inference.
 
 ## The same architecture on different scenes
 

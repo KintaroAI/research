@@ -12,7 +12,7 @@ There are four topics. Each is a directory with its own `README.md` (overview, c
 
 | Topic | What it is | State | Latest experiment |
 |---|---|---|---|
-| `visual-motor-agent/` | One universal next-token model (pixels, body, moves) living one life and learning online; C++/CUDA model, Python worlds, small PyTorch models beside it | **Active** since 2026-10-23 | vm-00171 (2026-12-16). Predicting eight frames per pass reached 56.0% ball accuracy at +16 on Breakout. Predicting sixteen at once reached 8.5%. |
+| `visual-motor-agent/` | One universal next-token model (pixels, body, moves) living one life and learning online; C++/CUDA model, Python worlds, small PyTorch models beside it | **Active** since 2026-10-23 | vm-00172 (2026-12-16). Four-pass training improved Breakout forecasts. Its first pass already reached 70.8% ball accuracy at +16, compared with 56.0% for ordinary training. |
 | `thalamus-sorter/` | Topographic maps from temporal correlation; clusters wired to columns, a feedback loop, a forage benchmark | Parked | ts-00028 (2026-11-14); before it ts-00027 (April) |
 | `column/` | A soft winner-take-all cell with Hebbian learning and no backprop (a cortical minicolumn model) | Parked since 2026-03-18 | 00016 |
 | `llm-fundamentals/` | GPT-2 training in raw CUDA/C: banded sparsity, grokking, sequential evaluation, fact memorization | Parked since 2026-11-12 | 00021 |
@@ -23,7 +23,7 @@ All current work is in `visual-motor-agent/`. Its `CLAUDE.md` has the owner's st
 
 - **The world model first, and watching first** (the owner, 2026-11-26). Prediction, dream and memory are improved before anything else, for now without the model's own moves or decisions: it watches worlds that move by themselves (moving discs; the Breakout court played by a script). Two models are compared by measures that do not depend on their parts, never by the loss (`visual-motor-agent/dev/wm_measures.py`; `visual-motor-agent/ARCHITECTURE.md` section 15).
 - **The plan being followed** is `visual-motor-agent/ARCHITECTURE.md` section 16. The carried state was first tried in vm-00152 and revisited with video clips in vm-00168.
-- **[vm-00171](visual-motor-agent/00171-court-length/README.md).** Eight frames per pass located 56.0% of Breakout balls at +16, versus 8.5% for sixteen frames. Both seeds favored Eight. Four reached 53.7% and the seeds disagreed. Eight remains the reference for both worlds.
+- **[vm-00172](visual-motor-agent/00172-court-refinement/README.md).** Training with four passes raised Breakout ball accuracy at +16 from 56.0% to 70.5%. Stopping that trained model after its first pass gave 70.8%. On Discs, later passes improved the draft but the final score matched the one-pass reference.
 - **Forecasts.** The owner approved the ten overnight experiments on 2026-12-15, starting with vm-00161. On 2026-12-16 the owner also requested the matching Breakout experiments. Other experiments still need the owner's word.
 - **The default agent** of `visual-motor-agent` is `dev/configs/U_agent.json` (vm-00101's TT, since 2026-11-22). Experiments in the food worlds start from it. Where it stands, its reference numbers and known limits: `visual-motor-agent/README.md`, section Current state.
 - **The history, one paragraph per experiment since 2026-11-26:** `visual-motor-agent/notes/focus-log.md`. One row per experiment: the Progress table of `visual-motor-agent/README.md`.

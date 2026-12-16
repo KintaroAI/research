@@ -22,6 +22,7 @@ Options, tools, results and pitfalls, by experiment. Find an entry and read only
 - A second input for scripted camera motion (vm-00169)
 - Interleaving two watched worlds (vm-00170)
 - Breakout — Forecast length (vm-00171)
+- Breakout — Correcting the same forecast (vm-00172)
 
 ## Entries
 
@@ -185,3 +186,8 @@ another system can change the resulting weights even with the same seeds.
   - `court_eval.py`, `court_tables.py` and `court_check.py` use eligible whole, active balls. A straight line also requires the ball visible on both input frames. The paddle and pixel error can look good long after the model has lost the ball.
   - `court_media.py` makes the matching plots and movies. `court_pair_media.py` shows both worlds at 60k. `court_compare.py` reads the two sets of decisions and checks the pair names and offsets. [Cross-world results](forecast-worlds.md) collect the matched changes.
   - Eight frames per pass located 56.0% of Breakout balls at +16, versus 8.5% for sixteen frames. Both seeds favored Eight. Four reached 53.7% and the seeds disagreed. Eight remains the reference for both worlds.
+
+- **[Breakout — Correcting the same forecast](../00172-court-refinement/README.md)** (task 00186, vm-00172, 2026-12-16).
+  - `refine_wm.py --passes 2` or `--passes 4` reuses the same transformer for all estimates. At evaluation the same exit is used on every block. `court_media.py` can show QuadFirst, QuadSecond and Quad together when pointed at the same set of runs.
+  - The model’s first pass can improve with multi-pass training. Separate the comparison between trained models from the comparison between exits. These runs match world ticks but have different compute costs.
+  - Training with four passes raised Breakout ball accuracy at +16 from 56.0% to 70.5%. Stopping that trained model after its first pass gave 70.8%. On Discs, later passes improved the draft but the final score matched the one-pass reference.
