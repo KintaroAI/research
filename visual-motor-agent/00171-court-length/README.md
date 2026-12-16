@@ -1,6 +1,6 @@
 # vm-00171 — Breakout — Forecast length
 
-**Complete, pending tag · 2026-12-16.** Source pending · [Task 00185](../tasks/00185-court-length.md) · [Makefile](Makefile) · [Model](../dev/latent_wm.py)
+**Complete · 2026-12-16.** Source `exp/vm-00171` · [Task 00185](../tasks/00185-court-length.md) · [Makefile](Makefile) · [Model](../dev/latent_wm.py)
 
 **Keep predicting eight frames at a time.** At +16, two eight-frame passes located **56.0%** of visible balls within two pixels. One sixteen-frame pass reached **8.5%**. Four shorter passes reached **53.7%**. These are means across four exams, two training seeds and the six saves from 35k through 60k.
 
