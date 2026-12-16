@@ -1,6 +1,6 @@
 # vm-00166 — Spatial compression at a fixed latent and token count
 
-**Complete, pending tag · 2026-12-16.** Source pending · [Task 00180](../tasks/00180-spatial-compression.md) · [Makefile](Makefile) · [Model](../dev/grid_wm.py)
+**Complete · 2026-12-16.** Source `exp/vm-00166` · [Task 00180](../tasks/00180-spatial-compression.md) · [Makefile](Makefile) · [Model](../dev/grid_wm.py)
 
 **Keep the 4 × 4 grid as the reference.** Packing the same number of latent values into a 2 × 2 grid gave much worse forecasts. At +16 it located **2.2%** of food discs within two pixels, compared with **19.9%** for the reference. The 8 × 8 grid reached **16.8%**. Both larger grids beat the coarsest design at +8 and +16 on both seeds under the [planned rule](../tasks/00180-spatial-compression.md).
 
