@@ -1,6 +1,6 @@
 # vm-00164 — Reconstructing before forecasting
 
-**Complete, pending tag · 2026-12-16.** Source pending · [Task 00178](../tasks/00178-pretrain.md) · [Makefile](Makefile) · [Model](../dev/pretrain_wm.py)
+**Complete · 2026-12-16.** Source `exp/vm-00164` · [Task 00178](../tasks/00178-pretrain.md) · [Makefile](Makefile) · [Model](../dev/pretrain_wm.py)
 
 **Keep training the encoder and decoder alongside the transformer.** Averaged over the six saves from 35k through 60k, joint training after 10k ticks of reconstruction placed **60.4%** of food discs within two pixels at +8. Freezing the encoder and decoder reached **42.8%**. The difference met the [planned criterion](../tasks/00178-pretrain.md) on both seeds. Training everything together from the start reached **60.3%**. Pretraining gave no consistent advantage over that simpler schedule.
 
