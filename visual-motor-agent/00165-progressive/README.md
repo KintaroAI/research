@@ -1,6 +1,6 @@
 # vm-00165 — Gradually increasing the forecast horizon
 
-**Complete, pending tag · 2026-12-16.** Source pending · [Task 00179](../tasks/00179-progressive.md) · [Makefile](Makefile) · [Model](../dev/progressive_wm.py)
+**Complete · 2026-12-16.** Source `exp/vm-00165` · [Task 00179](../tasks/00179-progressive.md) · [Makefile](Makefile) · [Model](../dev/progressive_wm.py)
 
 **Learn the first eight frames before adding feedback.** At +16, gradually introducing training on predicted grids placed **29.0%** of food discs within two pixels. Training on predicted grids from the start reached **20.7%**. Both seeds favored the gradual schedule under the [planned test](../tasks/00179-progressive.md), by 13.2 and 3.5 percentage points. The result was sensitive to checkpoint choice. Only three of the six omissions preserved that lead. At +8 the gradual schedule led 70.5% to 60.3% and passed all six checks.
 
