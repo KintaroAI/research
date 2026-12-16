@@ -1,6 +1,6 @@
 # vm-00172 — Breakout — Correcting the same forecast
 
-**Complete, pending tag · 2026-12-16.** Source pending · [Task 00186](../tasks/00186-court-refinement.md) · [Makefile](Makefile) · [Model](../dev/refine_wm.py)
+**Complete · 2026-12-16.** Source `exp/vm-00172` · [Task 00186](../tasks/00186-court-refinement.md) · [Makefile](Makefile) · [Model](../dev/refine_wm.py)
 
 **On Breakout, training with four passes helped even when we stopped after one.** Across the six saves from 35k to 60k, Quad located **70.5%** of eligible balls within two pixels at +16. The single-pass reference reached **56.0%**. The gains were 7.3 and 21.7 percentage points by seed. Quad led at +8 as well, 85.5% versus 72.9%. Both leads for the full four passes survived every checkpoint omission. Training with two passes gave 58.3% at +16 and no consistent lead over the reference.
 
