@@ -25,6 +25,7 @@ Options, tools, results and pitfalls, by experiment. Find an entry and read only
 - Breakout — Correcting the same forecast (vm-00172)
 - Breakout — A second decoder (vm-00173)
 - Breakout — Reconstruction before prediction (vm-00174)
+- Breakout — Gradual feedback (vm-00175)
 
 ## Entries
 
@@ -203,3 +204,8 @@ another system can change the resulting weights even with the same seeds.
   - `pretrain_wm.py --after adapt` starts joint updates at tick 10,001. `--after freeze` trains the predictor alone with fixed image weights after that point. Both pretrained models start with identical weights by seed, but their independent reconstructions yield different 10k image weights.
   - Check per-seed accuracy alongside clip counts. A varied output can still omit the ball. Seed 2 of Adapt only recovered varied clips at the last save and still failed at +8 and +16.
   - Freezing the image encoder and decoder after 10k reconstruction ticks gave zero ball hits at +8 on Breakout, versus 72.9% for joint training from the start. Continuing joint training after pretraining worked on only one seed.
+
+- **[Breakout — Gradual feedback](../00175-court-feedback/README.md)** (task 00189, vm-00175, 2026-12-16).
+  - `progressive_wm.py --curriculum ramp` and `--curriculum always` alternate 32- and 40-frame training windows or always use 40. The loss on the second block backpropagates through the first. `progressive_check.py` verifies replay, optimizer counts and the schedule. State files at 60k and 120k include the delayed paddle’s history.
+  - Single follows the court-only prefix of Sequence from vm-00170 via `reference_s1` and `reference_s2`. Rescore only the first 120k with `court_eval.py` and retain the original 240k archive for verification.
+  - Gradual feedback beat feedback from the first update at +8 in both worlds. At +16 on Breakout it reached 83.5% versus 76.7% for immediate feedback and 80.3% for ordinary training. Neither +16 difference cleared the two-seed rule.
