@@ -1,6 +1,6 @@
 # vm-00174 — Breakout — Reconstruction before prediction
 
-**Complete, pending tag · 2026-12-16.** Source pending · [Task 00188](../tasks/00188-court-pretrain.md) · [Makefile](Makefile) · [Model](../dev/pretrain_wm.py)
+**Complete · 2026-12-16.** Source `exp/vm-00174` · [Task 00188](../tasks/00188-court-pretrain.md) · [Makefile](Makefile) · [Model](../dev/pretrain_wm.py)
 
 **Freezing after reconstruction training hurt both worlds.** The two frozen court models located **zero balls at +8** across all six saves from 35k to 60k. At +16 they scored four hits in 12,120 eligible readings. The ordinary jointly trained Eight model reached 72.9% at +8 and 56.0% at +16. The deficit for Freeze held at both offsets on both seeds and through every checkpoint omission. On Discs the same schedule also fell behind the ordinary model, though it retained some position accuracy.
 
