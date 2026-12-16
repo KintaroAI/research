@@ -13,6 +13,7 @@ Options, tools, results and pitfalls, by experiment. Find an entry and read only
 - Training on two predicted blocks (vm-00160)
 - How far to predict in one pass (vm-00161)
 - Refining the same forecast (vm-00162)
+- A second decoder for changes between frames (vm-00163)
 
 ## Entries
 
@@ -128,3 +129,8 @@ another system can change the resulting weights even with the same seeds.
   - `clip_train.py` loads the model and shares the training options. `forecast_train.mk` pairs the two seeds on different GPUs. `forecast_eval.py --passes` limits every block in the rollout. Compare exits of the same checkpoint to isolate the effect of extra calls.
   - At +16, the four-pass model rose from 7.0% at one pass to 18.6% at two and 20.0% at four. Four passes beat a direct 16-frame prediction there. That comparison also changes the block length and the number of times the model feeds itself.
   - The four-pass model improved its own +8 forecast from 38.3% to 60.0% on pass two and 60.3% on pass four. A separate one-pass model reached 60.3%. The extra work gave no consistent advantage over that baseline at +8 or +16.
+
+- **[A second decoder for changes between frames](../00163-second-decoder/README.md)** (task 00177, vm-00163, 2026-12-16).
+  - `decoder_wm.py --target change` or `--target repeat` adds a second decoder after initializing the shared model. Reconstruct frames 2–32 on this branch and train on all eight predicted frames. Each extra loss carries weight 0.5.
+  - The change target is `(1 + x[t] - x[t-1]) / 2`. It covers the transition across the observation boundary. At inference the regular decoder alone reads the predicted grids. A second image target controls for additional weights and an extra learning signal. The two signals can differ in scale.
+  - Predicting frame changes with a second decoder gave 19.5% food position accuracy at +16. A second image decoder gave 20.6% and the original single decoder 19.9%. The ranking switched across seeds. Keep the single decoder for the reference model.
