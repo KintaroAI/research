@@ -19,6 +19,7 @@ Options, tools, results and pitfalls, by experiment. Find an entry and read only
 - Spatial compression at a fixed latent and token count (vm-00166)
 - Perturbing observations during training (vm-00167)
 - Persistent tokens beside the observed clips (vm-00168)
+- A second input for scripted camera motion (vm-00169)
 
 ## Entries
 
@@ -165,3 +166,9 @@ another system can change the resulting weights even with the same seeds.
   - `make probe` and `make probe-check` compare the eighth forecast after each gap, exchange or reset states after 32 and 64 missing frames, and check whether the two paired clips exchange exactly. `memory_media.py` draws the paired examples from archived checkpoints and verifies them against the probe records.
   - After gaps of 8 and 16, Single forecasting through the gap beat explicit missing inputs with Carry. Whole-scene similarity and object positions answer different questions. A nearly blank picture can have low pixel error.
   - After 32 missing frames, carried memory kept some information about the scene. At 120k its image was closer to its own future 58.7% of the time, falling to 50% after reset. Both recurrent models placed zero food discs within two pixels. Predicted feedback alone reached 2.0% over six saves.
+
+- **[A second input for scripted camera motion](../00169-camera-input/README.md)** (task 00183, vm-00169, 2026-12-16).
+  - `camera_wm.py life --commands 1` adds a two-layer movement encoder to the wide joint clip model. It embeds four ordered commands and a presence bit for each grid, with independent 1/8 window dropout. `--commands 0` suppresses the contribution. The model sees the command plan to the end of the block, including +104 when reading +100.
+  - `camera_eval.py` scores the moving scene and a paired left/right continuation. Undo the exact wrapped camera offset before reading positions. `camera_check.py` checks replay, command sequences, scores and paired controls. `camera_media.py` makes the movie and figures.
+  - Use `camera_diagnostic.py OUT` to repeat the additional 120k check for white frames and wrong-scene hits. A bright field can match the shape at the true location even on a different copy. Check pixel range alongside both position readers.
+  - When told how the camera would move, the model located 38.9% of food discs eight ticks ahead, versus 8.4% without the channel and 10.5% with it withheld at evaluation. The +16 result was unresolved. One seed produced nearly white long forecasts that fooled the position reader.

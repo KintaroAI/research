@@ -368,7 +368,7 @@ class Predictor(nn.Module):
         frame = torch.arange(n + self.block, device=device).repeat_interleave(self.tokens)
         return (frame[None, :] <= frame[:, None]) | (frame[:, None] >= n)
 
-    def ahead_block(self, z, x=None, sigma=None, *, draft=None):
+    def ahead_block(self, z, x=None, sigma=None, *, draft=None, condition=None):
         """Task 00168: the codes of the `block` frames after the frames z [B, n, C, G, G] (n from 1 to window - block),
         in one pass, each as a change from the last given frame's code: [B, block, C, G, G]. The past frames stand at
         the places in time just before the block's (a shorter past leaves the earliest places empty). A future
@@ -383,6 +383,9 @@ class Predictor(nn.Module):
         B, n = z.shape[:2]
         if draft is not None and (self.echo or self.noise or draft.shape != (B, H, *z.shape[2:])):
             raise ValueError("a draft needs one grid per future slot, without echo or noise")
+        if condition is not None and (self.echo or self.noise or draft is not None
+                                      or condition.shape != (B, n + H, self.when.shape[-1])):
+            raise ValueError("expected one conditioning vector per past and future grid of a blank forecast")
         if not 1 <= n <= W - H:
             raise ValueError("%d past frames for a window of %d with a block of %d" % (n, W, H))
         if self.echo:   # no future places: the last H real frames' places give the block out
@@ -408,6 +411,9 @@ class Predictor(nn.Module):
             raise ValueError("noised codes are for a block taught with noise (noise)")
         if draft is not None:
             fut = fut + self.inp(self.split(draft))
+        if condition is not None:  # task 00183, time-aligned commands shared by all spatial positions
+            past = past + condition[:, :n, None]
+            fut = fut + condition[:, n:, None]
         xx = torch.cat([past, fut], 1).reshape(B, (n + H) * self.tokens, -1)
         mask = self.block_mask(n, z.device)
         for b in self.blocks:
@@ -793,7 +799,7 @@ def load(path, device="cpu"):
 
 
 def life(config, seed, out, steps=60000, device=None, log_every=1000, save_every=10000, env_set=None,
-         model_factory=Model, step_fn=None, schedule=None, live_factory=None, **cfg):
+         model_factory=Model, step_fn=None, schedule=None, live_factory=None, view=None, **cfg):
     """One watching life. Returns the model. env_set (task 00160): settings of the config's world to change
     ({"slow": 4}: the disc world slowed 4 times, task 00154)."""
     from world import make_config, make_world
@@ -878,6 +884,8 @@ def life(config, seed, out, steps=60000, device=None, log_every=1000, save_every
             if tick > 1:
                 obs = world.step(null)[0]
             frame = torch.from_numpy(np.ascontiguousarray(obs["image"][0, ..., 0])).to(device)
+            if view is not None:
+                frame = view.observe(model, tick, frame)
             real = frame.double()
             if tick > 1:   # the model's picture of this frame, from the frames before it, before it learns from it
                 with torch.no_grad():
@@ -898,6 +906,8 @@ def life(config, seed, out, steps=60000, device=None, log_every=1000, save_every
                 sample = schedule.window(tick)
             if tick >= sample:   # the newest window and windows from all the life so far
                 starts = [tick - sample] + rng.integers(0, tick - sample + 1, B - 1).tolist()
+                if view is not None:
+                    view.replay(model, starts, sample)
                 if schedule is not None:
                     schedule.record(tick, starts)
                 if replay is not None:
