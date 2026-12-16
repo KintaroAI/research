@@ -79,3 +79,9 @@ For a visual comparison, open `~/data/research/visual-motor-agent/exp_00171/vide
 The reports include the secondary comparisons, per-seed checks, model settings and reproduction commands. These are exploratory results from two training seeds. The final exam remains closed.
 
 Rebuild the chart with [court_overview.py](../dev/court_overview.py) using the [archived scores](../00179-court-camera/README.md#reproduction).
+
+## Fixed targets with earlier observation cutoffs
+
+[vm-00182](../00182-drift/README.md) reused Eight and Mask at 60k in both worlds. Ending observation eight ticks earlier while keeping the target fixed cost Mask 42.3 percentage points on food and 12.8 on the ball. We could not resolve whether training with masking reduced the first drop. This test changes both the information available and the number of predictions fed back.
+
+Run `make -j2 score` in that directory with the original archives in `DATA`. The two `drift_forecast.py` jobs retain the endpoint images. Use `make check report media` to compare them against the project reader, recount all 32 original gap-zero records and generate the tables and movie. The largest gap shows 32 predicted frames, with the 24 real observations preceding the displayed interval. These are single-checkpoint scores.
