@@ -24,6 +24,8 @@ Numbers are **percentage points** relative to the named reference. Positive valu
 |  | Ramp minus Always | **+10.15** | **+6.17** | **+8.34**† | +6.77† |
 | Grid · [Discs](../00166-spatial-compression/README.md) / [Court](../00176-court-grid/README.md) | Coarse minus Eight | **-42.72** | **-44.77** | **-17.68** | **-36.94** |
 |  | Fine minus Eight | -4.85 | +3.16 | -3.15 | -1.55 |
+| Inputs · [Discs](../00167-input-regularization/README.md) / [Court](../00177-court-regularization/README.md) | Mask minus Eight | **+5.24** | **+12.05** | **+4.72** | **+16.06** |
+|  | Jitter minus Eight | +0.71 | -21.18 | +0.14 | -14.48 |
 
 Eight predicts eight frames per pass from 24 observed frames. It trains for 60k world ticks. Single uses the same approach with checkpoints through 120k ticks. Both feed back their own predicted grids during evaluation. Each trained model receives the same number of world ticks as its reference. Training and inference costs vary.
 

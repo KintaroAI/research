@@ -27,6 +27,7 @@ Options, tools, results and pitfalls, by experiment. Find an entry and read only
 - Breakout — Reconstruction before prediction (vm-00174)
 - Breakout — Gradual feedback (vm-00175)
 - Breakout — Spatial compression (vm-00176)
+- Breakout — Masking and noise (vm-00177)
 
 ## Entries
 
@@ -215,3 +216,8 @@ another system can change the resulting weights even with the same seeds.
   - `grid_wm.py --grid_size 2` or `--grid_size 8` uses a fixed permutation between the native grid and the transformer. Each four-frame clip retains 1,024 values and 16 tokens. Changing the native grid changes the convolutional architecture too.
   - An accurate paddle and many distinct forecasts can coexist with a missing ball. Coarse missed 71.2% of balls at +16 while placing 92.7% of paddles correctly.
   - The 2 × 2 grid lost accuracy in both worlds at fixed latent size. Breakout ball accuracy at +16 fell from 56.0% on 4 × 4 to 19.0% on 2 × 2. The 8 × 8 grid reached 54.4%, with no consistent advantage over 4 × 4.
+
+- **[Breakout — Masking and noise](../00177-court-regularization/README.md)** (task 00191, vm-00177, 2026-12-16).
+  - `regular_wm.py --perturb mask` zeroes each observed token with probability 1/16 in training. `--perturb jitter` adds Gaussian noise per value. Reconstruction and targets stay clean. Ordinary inference is unchanged.
+  - `court_perturb.py` applies fixed paired draws to the initial six grids at 60k and compares each score with the same model’s clean predictions. The probe pools eligible starts, while the main table gives each exam equal weight. A smaller effect at the last save leaves the size of the long-run gain open.
+  - Hiding one in sixteen observed tokens on average during training improved clean +16 accuracy from 56.0% to 72.1% on the Breakout ball and from 19.9% to 24.6% on food discs. The +8 and +16 leads in both worlds survived every checkpoint omission.
