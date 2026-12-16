@@ -11,6 +11,7 @@ Options, tools, results and pitfalls, by experiment. Find an entry and read only
 - Eight frames per grid with the GPUs swapped (vm-00158)
 - Four and eight frames per grid over 240k ticks (vm-00159)
 - Training on two predicted blocks (vm-00160)
+- How far to predict in one pass (vm-00161)
 
 ## Entries
 
@@ -114,3 +115,9 @@ another system can change the resulting weights even with the same seeds.
   - `clip_eval.py --experiment 160` scores Feed and Teacher every 5k ticks. `two_block_tables.py` compares them at 35k–60k, with Four from vm-00159 at the shared 10k intervals for context. `two_block_check.py` checks the replay digest, inputs and weights, then recounts the saved measurements. `two_block_media.py` uses the same four scenes as vm-00159. `two_block_pixels.py` repeats the pixel check on all open exams. Data and video are under `exp_00160/`.
   - At 35k–60k, Feed had lower second-block RMSE than Teacher on both seeds, all four exams and all six saves. The pooled reduction was 6.2%. Tick-16 food accuracy gained 3.7 percentage points on seed 1 and lost 3.1 on seed 2. Both methods produced nearly constant forecasts on seed 2 through the 15k save, with 256 distinct clips by 20k.
   - Keep positional accuracy and image error separate. Teacher sees a real first block in training, so its training loss alone gives no comparison of free forecasts. Both methods advance time on the second call. The earlier noise model in vm-00154 could revise a draft at the same time positions. Four, Feed and Teacher cannot.
+
+- **[How far to predict in one pass](../00161-forecast-length/README.md)** (task 00175, vm-00161, 2026-12-15).
+  - Keep 24 observed frames with `--clip 4 --joint 1 --tokens 16 --wide 1`. Use `--block` 4, 8 or 16 and `--window` 28, 32 or 40. Names here describe prediction length. Eight is the architecture called Four in vm-00159.
+  - `forecast_eval.py` rolls out 100 frames on four open exams, using batches of 64 on CPU. `--follow` waits for a closed checkpoint. Each compressed per-disc record has a JSON marker with its digest. `forecast_tables.py` pairs the last six saves, `forecast_check.py` independently recounts them, `forecast_report.py` formats the report tables and `forecast_media.py` makes matched figures and a movie. `forecast.mk` supplies the common targets.
+  - The position score and pixel RMSE can favor different forecast lengths. At +16 Sixteen missed 31.2% of food discs. Interpret the long-horizon RMSE alongside the movie.
+  - At +16, predicting 16 frames at once placed 10.3% of food discs within two pixels, compared with 19.9% for blocks of eight and 20.9% for blocks of four. The paired comparisons remained unresolved across seeds. Keep the eight-frame forecast as the reference.
