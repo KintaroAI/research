@@ -1,6 +1,6 @@
 # vm-00177 — Breakout — Masking and noise
 
-**Complete, pending tag · 2026-12-16.** Source pending · [Task 00191](../tasks/00191-court-regularization.md) · [Makefile](Makefile) · [Model](../dev/regular_wm.py)
+**Complete · 2026-12-16.** Source `exp/vm-00177` · [Task 00191](../tasks/00191-court-regularization.md) · [Makefile](Makefile) · [Model](../dev/regular_wm.py)
 
 **Masking helped in both worlds on clean video.** Hiding a random fraction of the transformer’s observed tokens during training improved Breakout ball accuracy from **72.9% to 84.9% at +8** and **56.0% to 72.1% at +16**. On [Discs](../00167-input-regularization/README.md), food accuracy rose from 60.3% to 65.6% at +8 and from 19.9% to 24.6% at +16. We use the six saves from 35k to 60k. The leads over Eight survived all six checkpoint omissions at both offsets in both worlds.
 
