@@ -1,6 +1,6 @@
 # vm-00167 — Perturbing observations during training
 
-**Complete, pending tag · 2026-12-16.** Source pending · [Task 00181](../tasks/00181-input-regularization.md) · [Makefile](Makefile) · [Model](../dev/regular_wm.py)
+**Complete · 2026-12-16.** Source `exp/vm-00167` · [Task 00181](../tasks/00181-input-regularization.md) · [Makefile](Makefile) · [Model](../dev/regular_wm.py)
 
 **Hiding some observed tokens during training improved forecasts on clean images.** Compared with the unmodified model, Mask raised food position accuracy from **60.3% to 65.6% at +8** and from **19.9% to 24.6% at +16**. These figures average the six saves from 35k through 60k. The gain met the [planned rule](../tasks/00181-input-regularization.md) on both seeds on all four exams at +8 and three of four at +16. It survived every paired checkpoint omission on both readers.
 
