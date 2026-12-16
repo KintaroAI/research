@@ -8,22 +8,22 @@ Research repository for AGI development (KintaroAI): small hands-on experiments 
 
 There are four topics. Each is a directory with its own `README.md` (overview, current state, progress table), its own `CLAUDE.md` (how to work in it: read it before working there), numbered experiments, `tasks/` and `dev/`.
 
-### Topics and state (2026-12-14)
+### Topics and state (2026-12-15)
 
 | Topic | What it is | State | Latest experiment |
 |---|---|---|---|
-| `visual-motor-agent/` | One universal next-token model (pixels, body, moves) living one life and learning online; C++/CUDA model, Python worlds, small PyTorch models beside it | **Active** since 2026-10-23 | vm-00155 (2026-12-14): the block of 8 frames against the step-by-step dreamer at equal time. Which is ahead depends on what a tick of the dreamer is counted as: the block is far ahead for one life alone on a card (2.9 to 4.1), on the edge with the card full (1.9 to 2.3), and behind at equal ticks |
+| `visual-motor-agent/` | One universal next-token model (pixels, body, moves) living one life and learning online; C++/CUDA model, Python worlds, small PyTorch models beside it | **Active** since 2026-10-23 | vm-00156 (2026-12-15). Joint training with four frames per grid raised food position accuracy at tick 8 from 44.6% to 58.1%. |
 | `thalamus-sorter/` | Topographic maps from temporal correlation; clusters wired to columns, a feedback loop, a forage benchmark | Parked | ts-00028 (2026-11-14); before it ts-00027 (April) |
 | `column/` | A soft winner-take-all cell with Hebbian learning and no backprop (a cortical minicolumn model) | Parked since 2026-03-18 | 00016 |
 | `llm-fundamentals/` | GPT-2 training in raw CUDA/C: banded sparsity, grokking, sequential evaluation, fact memorization | Parked since 2026-11-12 | 00021 |
 
-### Current focus (2026-12-14)
+### Current focus (2026-12-15)
 
 All current work is in `visual-motor-agent/`. Its `CLAUDE.md` has the owner's standing decisions, where things are, and the rules for running, reading and reporting.
 
 - **The world model first, and watching first** (the owner, 2026-11-26). Prediction, dream and memory are improved before anything else, for now without the model's own moves or decisions: it watches worlds that move by themselves (moving discs; the Breakout court played by a script). Two models are compared by measures that do not depend on their parts, never by the loss (`visual-motor-agent/dev/wm_measures.py`; `visual-motor-agent/ARCHITECTURE.md` section 15).
-- **The plan being followed** is `visual-motor-agent/ARCHITECTURE.md` section 16 (2026-12-12): a state carried between ticks first, then many small predictors. Its first experiment is vm-00152; vm-00153 (variety in the watched world), vm-00154 (many frames at once) and vm-00155 (the block at equal time) were put before its next step.
-- **The latest result** (vm-00155): the frame-code transformer painting the next 8 frames in one pass (`dev/latent_wm.py --block 8 --wide 1`, the owner's idea, vm-00154) run for 120k ticks against the same model taught on its own dreamed steps (SD) at equal time. A tick of SD costs 2.9 to 4.1 ticks of the block for one life alone on a card and 1.9 to 2.3 with the card full; the block is behind at equal ticks, not told apart up to 1.9, on the edge at 2 and ahead from 2.2. It loses more discs outright than SD. The report is `visual-motor-agent/00155-block-at-equal-time/README.md`; its section Next lists the proposals. `visual-motor-agent/tasks/00167-an-eye-that-moves.md` is a plan (not started) for moves as an input without decisions.
+- **The plan being followed** is `visual-motor-agent/ARCHITECTURE.md` section 16 (2026-12-12): a state carried between ticks first, then many small predictors. Its first experiment is vm-00152; vm-00153 (variety in the watched world), vm-00154 (many frames at once), vm-00155 (the block at equal time) and vm-00156 (video prediction) were put before its next step.
+- **[vm-00156](visual-motor-agent/00156-video-prediction/README.md).** Joint training with four frames per grid raised food position accuracy at tick 8 from 44.6% to 58.1%.
 - **What comes next is the owner's to choose.** Nothing new starts without the owner's word.
 - **The default agent** of `visual-motor-agent` is `dev/configs/U_agent.json` (vm-00101's TT, since 2026-11-22). Experiments in the food worlds start from it. Where it stands, its reference numbers and known limits: `visual-motor-agent/README.md`, section Current state.
 - **The history, one paragraph per experiment since 2026-11-26:** `visual-motor-agent/notes/focus-log.md`. One row per experiment: the Progress table of `visual-motor-agent/README.md`.
@@ -67,7 +67,7 @@ Rules for all of them:
 
 ## Conventions
 
-- Commit, tag and push only on the owner's word; no co-authored-by lines in commit messages
+- The owner authorized committing, tagging and pushing each finished experiment on 2026-12-15. Verify that each tag includes the model and reproduction code. See the topic's reporting procedure. Other commits, tags and pushes still need approval. No co-authored-by lines in commit messages.
 - Few seeds first (the owner, 2026-11-27): a new idea is tried on 1 to 2 seeds an arm to see whether it works at all; runs of many seeds wait until something is worth confirming, and for the owner's word (`visual-motor-agent/CLAUDE.md`, the owner's standing decisions)
 - No CI/CD or linting — pure research workflow
 - Experiment READMEs serve as technical reports (hypothesis, method, results, analysis)

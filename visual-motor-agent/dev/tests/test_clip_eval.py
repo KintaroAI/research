@@ -1,0 +1,82 @@
+"""Small CPU checks for recording, reference comparisons and the vm-00156 decision."""
+import json
+import sys
+from pathlib import Path
+
+import numpy as np
+import pytest
+
+torch = pytest.importorskip("torch")
+DEV = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(DEV))
+import clip_eval as C
+import clip_tables as T
+
+
+def test_wait_for_save_to_close(tmp_path):
+    run = tmp_path / "Clip_s1"
+    run.mkdir()
+    log = run / "metrics.jsonl"
+    log.write_text('{"step": 35000}\n')
+    assert C.latest_closed(run) < 35000
+    log.write_text('{"step": 36000}\n')
+    assert C.latest_closed(run) >= 35000
+    log.write_text('{"step": 60000}\n')
+    assert C.latest_closed(run) < 60000
+    run.with_suffix(".status").write_text("0\n")
+    assert C.latest_closed(run) == 60000
+    run.with_suffix(".status").write_text("1\n")
+    with pytest.raises(RuntimeError):
+        C.latest_closed(run)
+
+
+def test_paired_rule_not_a_grand_mean():
+    d = np.full((4, 2), .03)
+    d[3] = -1
+    assert T.verdict(d) == "ahead" and T.verdict(-d) == "behind"
+    d[2, 0] = .029
+    assert T.verdict(d) == T.verdict(-d) == "unresolved"
+    d[1] = np.nan
+    with pytest.raises(ValueError):
+        T.verdict(d)
+
+
+def test_checkpoint_headers(capsys):
+    T.table("By checkpoint", ["Model", *C.STEPS], [["Clip", *range(6)]])
+    lines = capsys.readouterr().out.splitlines()
+    assert lines[2] == "| Model | 35000 | 40000 | 45000 | 50000 | 55000 | 60000 |"
+    assert lines[2].count("|") == lines[4].count("|")
+
+
+@pytest.mark.parametrize("clip, control", [(4, "loop"), (1, "still")])
+def test_zero_residual_and_perfect_reconstruction(tmp_path, clip, control):
+    torch.manual_seed(1)
+    env = json.loads((DEV / "configs/W1_discs.json").read_text())["env"]
+    assert C.W.FINAL_SEED not in C.EXAMS.values()
+    ex = C.W.Exam(env, seed=123, copies=2, ticks=180, starts=(70, 108, 151))
+    e, s = ex.regular()
+    m = C.L.Model(dict(window=32, clip=clip, joint=1, block=8, tokens=16, code=4, depth=4, d_model=16, layers=1, heads=2))
+    C.L.save(m, tmp_path / "ckpt_final.pt")
+    adapter = C.L.Latent(tmp_path, device="cpu")
+    width = max(4, clip)
+    x = ex.frames[e[:, None], s[:, None] + np.arange(1 - width, 1)]
+    _, found, area = C.centres(ex, e, s - width, x, range(1, width + 1))
+    assert found.all()
+    np.testing.assert_allclose(area, 1.)
+    # A last-frame-only guess receives exactly half on the balanced pairs.
+    pairs = C.matched(ex)
+    assert pairs[0].size
+    assert C.TW.share(*C.TW.side(pairs[0][:, -1], *pairs[1:3])) == .5
+    a, meta = C.score(adapter, ex, pairs)
+    assert a["dist"].shape == (4, len(e), C.H)
+    np.testing.assert_array_equal(a["sq"], a[control + "_sq"])
+    assert a["rec_dist"].shape == (4, len(e), width)
+    np.testing.assert_array_equal(a["still_sq"][:, width-1::width], a["loop_sq"][:, width-1::width])
+    base = tmp_path / "Clip_s1_35000"
+    np.savez(base.with_suffix(".npz"), **a)
+    base.with_suffix(".json").write_text(json.dumps(dict(meta, life="Clip_s1", step=35000)))
+    course = C.W.on_course(ex, e, s, C.H)[1]
+    row = T.read_one(base, course, C.fingerprint(ex), e, s)
+    np.testing.assert_array_equal(row["over_" + control], np.ones(C.H))
+    with pytest.raises(ValueError):
+        T.read_one(base, course, "different world", e, s)

@@ -1,0 +1,167 @@
+"""vm-00156. Read every clip forecast on the same starts as vm-00154.
+
+One worker per GPU, one pair of lives per worker. Only the four named exams can be built.
+The NPZ retains per-disc readings for re-counting. A JSON file marks a complete score.
+"""
+import argparse
+import hashlib
+import json
+import time
+from pathlib import Path
+
+import numpy as np
+import torch
+
+import latent_wm as L
+import twins as TW
+import wm_measures as W
+
+DATA = Path.home() / "data/research/visual-motor-agent"
+EXAMS = dict(work=W.WORK_SEED, spare3001=3001, spare3002=3002, spare3003=3003)
+STEPS = tuple(range(35000, 60001, 5000))
+TICKS = (1, 2, 4, 8, 16)
+H = 16
+ARMS = ("BW", "Clip", "Joint", "SD")
+
+
+def exam_for(env, name):
+    return W.Exam({k: v for k, v in env.items() if k != "renew"}, seed=EXAMS[name])
+
+
+def fingerprint(exam):
+    return hashlib.sha256(exam.frames).hexdigest()[:16]
+
+
+def matched(exam):
+    """Two histories of eight frames with the same last image and opposite motion of one disc."""
+    pairs = TW.pairs(exam)
+    a, b, *_ = TW.stretches(exam, pairs)
+    n = pairs["watch"]
+    np.testing.assert_array_equal(a[:, n - 1], b[:, n - 1])
+    return (np.concatenate([a[:, :n], b[:, :n]]), np.concatenate([a[:, n], b[:, n]]),
+            np.concatenate([b[:, n], a[:, n]]), np.tile(pairs["kind"], 2))
+
+
+@torch.no_grad()
+def read_direction(model, examples):
+    x, own, other, kind = examples
+    device = next(model.parameters()).device
+    batches = torch.from_numpy(x).split(W.CHUNK)
+    forecast = torch.cat([model.dream(b.to(device), 1)[:, 0].cpu() for b in batches]).numpy()
+    right, tie = TW.side(forecast, own, other)
+    return dict(pair_kind=kind, right=right, tie=tie)
+
+
+def centres(exam, e, s, frames, ticks):
+    # Tick h of the input sequence is at world time s+h. s can be shifted for reconstruction.
+    out = [np.empty((len(exam.kinds), len(e), len(ticks)), dtype=t) for t in (np.float32, bool, np.float32)]
+    for i, h in enumerate(ticks):
+        for j, thing in enumerate(exam.things(e, s + h)):
+            for values, value in zip(out, TW.centre(frames[:, h - 1], thing)):
+                values[j, :, i] = value
+    return out
+
+
+@torch.no_grad()
+def controls(model, exam, e, s, forecast):
+    """Compare errors with holding the last decoded frame and replaying the last decoded clip."""
+    observed = exam.frames[e[:, None], s[:, None] + np.arange(-3, 1)]
+    device = next(model.parameters()).device
+    codes = model.codes(torch.from_numpy(observed).to(device))
+    last = (255 * model.paint(codes)).round().byte().cpu().numpy()
+    cd, cf, area = centres(exam, e, s - 4, last, range(1, 5))
+    real, _ = W.real(exam, e, s, H)
+    still = np.broadcast_to(last[:, -1:], real.shape)
+    loop = np.tile(last, (1, H // 4, 1, 1))
+    out = dict(rec_dist=cd, rec_found=cf, rec_area=area, rec_sq=W.sq(last, observed), sq=W.sq(forecast, real))
+    for label, alternative in (("still", still), ("loop", loop)):
+        out[label + "_sq"] = W.sq(alternative, real)
+        # At both registered horizons the controls end on exactly the same decoded frame.
+        np.testing.assert_array_equal(alternative[:, 7::8], still[:, 7::8])
+    out["still_held"] = np.stack([
+        W.hold_summary(*W.read_things(exam, e, s + h - 1, still[:, :1]))["food"]["held"][0] for h in (8, 16)])
+    return out
+
+
+def score(adapter, exam, pairs=None):
+    e, s = exam.regular()
+    fd, _ = W.dreams(adapter, exam, e, s, H)
+    d, found, kinds = W.read_things(exam, e, s, fd)
+    cdist, cfound, area = centres(exam, e, s, fd, TICKS)
+    first = W.next_frame(exam, e, s, fd[:, 0], exam.frames[e, s + 1])
+    arrays = dict(dist=d.astype(np.float32), found=found, kinds=np.array(kinds), e=e, s=s,
+                  rad=exam.rad[e].T, ticks=TICKS, cdist=cdist, cfound=cfound, area=area)
+    if pairs is not None:
+        arrays.update(controls(adapter.model, exam, e, s, fd))
+        arrays.update(read_direction(adapter.model, pairs))
+    summary = dict(frames=fingerprint(exam), seed=exam.seed, starts=len(e), ticks=TICKS,
+                   held={k: [v["held"][h - 1] for h in TICKS] for k, v in W.hold_summary(d, found, kinds).items()},
+                   next=dict(skill=first["skill"], rmse=first["rmse"], copy_rmse=first["copy_rmse"]))
+    return arrays, summary
+
+
+def latest_closed(run):
+    """A metric *after* a checkpoint implies the writer has closed it. For the last one use the exit marker."""
+    status = run.with_suffix(".status")
+    if status.exists():
+        code = status.read_text().strip()
+        if code and code != "0":
+            raise RuntimeError(f"Training failed for {run}, see {run}.log")
+        if code == "0":
+            return STEPS[-1]
+    log = run / "metrics.jsonl"
+    rows = log.read_text().splitlines() if log.exists() else []
+    return json.loads(rows[-1])["step"] - 1 if rows and rows[-1].endswith("}") else 0
+
+
+def evaluate(out, reference, seed, follow):
+    runs = [out / f"{arm}_s{seed}" for arm in ("Clip", "Joint")]
+    ref = json.loads((reference / f"BW_s{seed}/info.json").read_text())["config"]
+    for joint, run in enumerate(runs):
+        cfg = json.loads((run / "info.json").read_text())
+        if cfg["seed"] != seed or cfg["config"] != dict(ref, model=dict(ref["model"], clip=4, joint=joint)):
+            raise ValueError(f"{run} does not match the reference")
+    exams = {}
+    for name in EXAMS:
+        path = out / "exams" / name
+        path.mkdir(parents=True, exist_ok=True)
+        exam = exams[name] = exam_for(ref["env"], name)
+        baseline = json.loads((reference / f"exams/{name}/BW_s{seed}_60000.json").read_text())
+        if fingerprint(exam) != baseline["frames"]:
+            raise ValueError(f"{name} differs from the recorded reference")
+        print(name, fingerprint(exam), "matches vm-00154")
+    pairs = matched(exams["work"])
+    todo = [(step, run) for step in STEPS for run in runs]
+    while todo:
+        if follow:
+            closed = {r: latest_closed(r) for r in runs}
+        for step, run in todo.copy():
+            if follow and step > closed[run]:
+                continue
+            names = [name for name in EXAMS if not (out / f"exams/{name}/{run.name}_{step}.json").exists()]
+            if names:
+                adapter = L.Latent(run, step)
+                for name in names:
+                    base = out / f"exams/{name}/{run.name}_{step}"
+                    arrays, summary = score(adapter, exams[name], pairs if name == "work" else None)
+                    np.savez_compressed(base.with_suffix(".tmp.npz"), **arrays)
+                    base.with_suffix(".tmp.npz").replace(base.with_suffix(".npz"))
+                    summary.update(life=run.name, step=step, exam=name)
+                    base.with_suffix(".tmp").write_text(json.dumps(summary, allow_nan=False))
+                    base.with_suffix(".tmp").replace(base.with_suffix(".json"))
+                    print("Scored", base.name, name)
+                adapter.close()
+                del adapter
+            todo.remove((step, run))
+        if todo:
+            time.sleep(20)
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--out", type=Path, default=DATA / "exp_00156")
+    parser.add_argument("--reference", type=Path, default=DATA / "exp_00154")
+    parser.add_argument("--seed", type=int, choices=(1, 2), required=True)
+    parser.add_argument("--follow", action="store_true")
+    args = parser.parse_args()
+    evaluate(args.out, args.reference, args.seed, args.follow)

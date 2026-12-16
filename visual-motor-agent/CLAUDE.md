@@ -40,7 +40,8 @@ Read first:
 - **Nothing new starts without the owner's word:** no new experiment (new lives or arms), no more seeds, no change of a
   plan on interim results. Proposals go into the report's section Next.
 - **No lead or finding goes to the owner before the report has had its independent reading.**
-- **Commit, tag and push only on the owner's word.** No `Co-Authored-By` lines.
+- **Commit, tag and push each finished experiment** (owner, 2026-12-15). Include the model code and verify it against
+  the run. Other commits, tags and pushes need the owner's word. No `Co-Authored-By` lines.
 - **The exam's final set (seed 2001) stays unopened.** The spare seeds 3001, 3002 and 3003 are for looks.
 - vm-00115's seeds 7 to 12 and its frozen tests were cancelled by the owner: do not run them.
 
@@ -206,8 +207,11 @@ Each of these changed a report's headline at least once. The experiment named ha
   5. The root tables.
 
   Check that no row is missing: `ls -d [0-9]*/ | wc -l` and `grep -c '^| \[\?0' README.md` must be equal.
-- **On the owner's word:** commit the write-up ("... written up (Complete, pending tag)"), tag it `exp/vm-NNNNN`, set
-  the report's source line and commit "Mark experiment complete (source: exp/vm-NNNNN)", push both.
+- **After each experiment finishes:** commit the report, task, Makefile, figures, model and evaluation code, tests
+  and documentation ("... written up (Complete, pending tag)"). Tag that commit `exp/vm-NNNNN`. Verify the tagged
+  model, config and scripts against the run and check the reproduction commands from a clean checkout. Set the
+  report's source line and commit "Mark experiment complete (source: exp/vm-NNNNN)". Push the branch and the new
+  tag, then verify both remote references. Keep checkpoints, logs and videos in the data folder.
 - No literal pipe characters inside markdown table cells (write words or `abs(d)`).
 
 ## Keeping this file short

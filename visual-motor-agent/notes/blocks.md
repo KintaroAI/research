@@ -6,6 +6,7 @@ Options, tools, results and pitfalls, by experiment. Find an entry and read only
 
 - A block of future frames in one pass (vm-00154)
 - The block against the step-by-step dreamer at equal time (vm-00155)
+- Predicting video four frames per grid (vm-00156)
 
 ## Entries
 
@@ -62,3 +63,26 @@ Options, tools, results and pitfalls, by experiment. Find an entry and read only
     - **At a high count the pairs set one arm late in its life beside the other early in its own.** Say how far into the other's life the pairs reach, and give each arm at its end.
     - **"Over the straight line" in sum hides two halves.** On discs that keep their course the line is right by the way the split is made; a net is under it there and over it where discs turn.
     - **Do not score on a card on which a life is being timed alone** (SD's first half was scored on the RTX 3090 beside the block's seed 2 for five minutes).
+
+### Reproducing the video experiments from vm-00156 onward
+
+Use the experiment's source tag and its own Makefile. The tagged `dev/latent_wm.py` contains
+the model and training loop. The Makefile specifies the command, seed, card and training duration.
+The world is in `dev/world/`, the base config in `dev/configs/W1_discs.json` and the reader in
+`dev/wm_measures.py`. The two environments on the training machine on 2026-12-15 used Python
+3.12.3 and NumPy 2.5.4. Training used PyTorch 2.14.1+cu130 at `~/venvs/vm-gpu`. The CPU
+environment at `dev/venv` used PyTorch 2.14.1+cpu, Pillow 13.0.0, Matplotlib 3.11.2,
+imageio-ffmpeg 0.6.0 and pytest 9.1.1.
+
+For a fresh repeat, keep `DATA` pointing at the earlier experiments and set `OUT` to a new
+absolute directory. The archived weights, logs and evaluation files live outside Git.
+Reproducing the comparisons requires the reference runs named in the Makefile. Training on
+another system can change the resulting weights even with the same seeds.
+
+- **[Predicting video four frames per grid](../00156-video-prediction/README.md)** (task 00170, vm-00156, 2026-12-15).
+  - `latent_wm.py life --tokens 16 --block 8 --wide 1 --clip 4` groups the input channels and output channels in chronological order. Window and block sizes still count raw frames. Both must divide evenly into clips. Short histories repeat the first frame on the left. At zero residual the decoder loops the last reconstructed clip.
+  - `--joint 1` lets the future pixel error train the eye on past inputs and the hand alongside the predictor. Both optimizers use the same forward pass. The code matching loss trains only the predictor. Defaults of `--clip 1 --joint 0` preserve old checkpoints. Both new options require a continuous block from blanks without noise.
+  - `tests/test_clip.py` checks the gradient routes, chronological order, short histories, continuation, target isolation and checkpoint loading. CUDA runs log peak allocated tensor memory in bytes under `peak_bytes`.
+  - `clip_eval.py` scores complete checkpoints against the original exam hashes. In follow mode it waits for the next log row after a save, or a successful exit marker. `clip_tables.py` uses vm-00154’s BW and SD readings and the new per-disc scores. `clip_check.py` recounts them with `wm_measures.hold_summary`. `clip_media.py` renders stills and a movie. `clip_cost.py` times the training loop alone and with four workers, and times one forecast alone. See the [Makefile](../00156-video-prediction/Makefile).
+  - Four runs of 60k ticks, seeds 1 and 2. At tick 8 Clip joint held 58.1% of the food discs within 2 px, Clip 44.6%, BW 47.9% and SD 55.1%. Clip joint gained 20.9 and 6.1 percentage points over Clip, with a gain above three on each exam. At tick 16 seed 2 gained just 1.5 points. Leaving out 35k would change the decision there. The six checkpoints give an unresolved comparison.
+  - Fewer tokens saved memory and raised throughput with four workers. Single-forecast latency barely changed. Be explicit about how many workers share a GPU and the number of frames allocated for replay when comparing memory. Data and video are under `exp_00156/`.
