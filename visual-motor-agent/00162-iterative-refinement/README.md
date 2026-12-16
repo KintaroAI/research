@@ -1,6 +1,6 @@
 # vm-00162 — Refining the same forecast
 
-**Complete, pending tag · 2026-12-16.** Source pending · [Task 00176](../tasks/00176-iterative-refinement.md) · [Makefile](Makefile) · [Model](../dev/refine_wm.py)
+**Complete · 2026-12-16.** Source `exp/vm-00162` · [Task 00176](../tasks/00176-iterative-refinement.md) · [Makefile](Makefile) · [Model](../dev/refine_wm.py)
 
 **The transformer learned to correct its own draft.** The model trained with four passes revisited the same eight future frames. Averaged over the six saves from 35k through 60k, its food position accuracy at +8 rose on pass two from **38.3% to 60.0%**. Using all four passes reached **60.3%**. Both seeds improved on the first correction. The last two passes added little on average.
 
