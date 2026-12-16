@@ -1,6 +1,6 @@
 # vm-00156 — Predicting video four frames per grid
 
-**Complete, pending tag · 2026-12-15.** [Task 00170](../tasks/00170-video-prediction.md) sets the comparisons
+**Complete · 2026-12-15.** Source `exp/vm-00156` · [Task 00170](../tasks/00170-video-prediction.md) sets the comparisons
 and decision rule. [Implementation](../dev/latent_wm.py) · [Tests](../dev/tests/test_clip.py) ·
 [Makefile](Makefile)
 
