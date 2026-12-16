@@ -1,6 +1,6 @@
 # vm-00159 — Four and eight frames per grid over 240k ticks
 
-**Complete, pending tag · 2026-12-15.** [Task 00173](../tasks/00173-long-clips.md) · [Makefile](Makefile)
+**Complete · 2026-12-15.** Source `exp/vm-00159` · [Task 00173](../tasks/00173-long-clips.md) · [Makefile](Makefile)
 
 **Longer training helped both models.** At 240,000 ticks, Four located 79.8%
 of food discs within two pixels eight frames ahead. Eight located 77.4%.
