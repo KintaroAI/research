@@ -20,6 +20,7 @@ Options, tools, results and pitfalls, by experiment. Find an entry and read only
 - Perturbing observations during training (vm-00167)
 - Persistent tokens beside the observed clips (vm-00168)
 - A second input for scripted camera motion (vm-00169)
+- Interleaving two watched worlds (vm-00170)
 
 ## Entries
 
@@ -172,3 +173,8 @@ another system can change the resulting weights even with the same seeds.
   - `camera_eval.py` scores the moving scene and a paired left/right continuation. Undo the exact wrapped camera offset before reading positions. `camera_check.py` checks replay, command sequences, scores and paired controls. `camera_media.py` makes the movie and figures.
   - Use `camera_diagnostic.py OUT` to repeat the additional 120k check for white frames and wrong-scene hits. A bright field can match the shape at the true location even on a different copy. Check pixel range alongside both position readers.
   - When told how the camera would move, the model located 38.9% of food discs eight ticks ahead, versus 8.4% without the channel and 10.5% with it withheld at evaluation. The +16 result was unresolved. One seed produced nearly white long forecasts that fooled the position reader.
+
+- **[Interleaving two watched worlds](../00170-two-worlds/README.md)** (task 00184, vm-00170, 2026-12-16).
+  - `worlds_train.py --schedule` trains one Eight model on two streams. Mixed alternates individual ticks starting with Breakout. Sequence trains on the court first, then the discs. Each stream has its own frame history and replay. The model receives no world label. The optimizer continues through the switch.
+  - `worlds_eval.py` compares both models with Sequence’s pre-switch court checkpoints and vm-00159 Four on discs. `worlds_check.py` verifies the stream hashes, replay, initial weights and scores. `worlds_media.py` makes both movies and the court retention figure. Only the endpoint matches all three methods for ticks seen in each world.
+  - Alternating worlds let one model forecast both. At 240k it located 84.0% of balls and 28.1% of food discs at +16. Switching entirely from the court to discs took ball accuracy from 86.4% at the switch to zero at every later exam checkpoint.
