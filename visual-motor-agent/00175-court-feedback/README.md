@@ -1,6 +1,6 @@
 # vm-00175 — Breakout — Gradual feedback
 
-**Complete, pending tag · 2026-12-16.** Source pending · [Task 00189](../tasks/00189-court-feedback.md) · [Makefile](Makefile) · [Model](../dev/progressive_wm.py)
+**Complete · 2026-12-16.** Source `exp/vm-00175` · [Task 00189](../tasks/00189-court-feedback.md) · [Makefile](Makefile) · [Model](../dev/progressive_wm.py)
 
 **Introducing feedback gradually beat immediate feedback at +8 in both worlds.** On Breakout, Ramp placed **91.8%** of balls correctly at +8, compared with **85.6%** for Always. At +8, both Ramp and ordinary single-block training beat immediate feedback on both seeds, including all checkpoint omissions. Discs gave the same pattern. In neither world did Ramp reliably improve on ordinary training at +8 or +16. Ramp also trained on far fewer feedback examples than Always, so the timing and amount of feedback both changed.
 
