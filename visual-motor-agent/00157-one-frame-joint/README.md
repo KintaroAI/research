@@ -1,6 +1,6 @@
 # vm-00157 — Does temporal compression help when the model learns end to end?
 
-**Complete, pending tag · 2026-12-15.** [Task 00171](../tasks/00171-one-frame-joint.md) · [Makefile](Makefile)
+**Complete · 2026-12-15.** Source `exp/vm-00157` · [Task 00171](../tasks/00171-one-frame-joint.md) · [Makefile](Makefile)
 
 We trained the one-frame version jointly for 60,000 ticks on seeds 1 and 2 and compared it with the one-frame BW reference from [vm-00154](../00154-frames-at-once/README.md)
 and both four-frame models from [vm-00156](../00156-video-prediction/README.md).
