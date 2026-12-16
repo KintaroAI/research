@@ -18,6 +18,7 @@ Options, tools, results and pitfalls, by experiment. Find an entry and read only
 - Gradually increasing the forecast horizon (vm-00165)
 - Spatial compression at a fixed latent and token count (vm-00166)
 - Perturbing observations during training (vm-00167)
+- Persistent tokens beside the observed clips (vm-00168)
 
 ## Entries
 
@@ -158,3 +159,9 @@ another system can change the resulting weights even with the same seeds.
   - `regular_wm.py --perturb mask` zeros individual observed tokens with probability 1/16. `--perturb jitter` adds Gaussian noise of standard deviation 0.05. Apply to the observed history and residual base only. Both evaluate cleanly with a deterministic single pass.
   - `make probe` uses `regular_probe.py` to perturb only the six initial grids. It shares masks and offsets across both seeds and all models. At 60k, masking the test input cost 1.3 points at +8 for Mask and 16.8 for Eight, averaged over seeds. `probe.npz` stores per-disc results and `probe.md` reports changes from clean.
   - Masking 1 in 16 observed tokens during training improved clean position accuracy from 60.3% to 65.6% at +8 and from 19.9% to 24.6% at +16. Both seeds cleared the threshold, including all six checkpoint omissions. This is a candidate for a longer run.
+
+- **[Persistent tokens beside the observed clips](../00168-persistent-tokens/README.md)** (task 00182, vm-00168, 2026-12-16).
+  - `memory_wm.py --memory carry` updates 16 recurrent tokens across the available clips. Recent resets before its last six grids. Both train on 72 frames, reconstructing the whole sample and hiding a random suffix of the history for half the forecasts in expectation. The live model keeps four phases of the recurrent state.
+  - `make probe` and `make probe-check` compare the eighth forecast after each gap, exchange or reset states after 32 and 64 missing frames, and check whether the two paired clips exchange exactly. `memory_media.py` draws the paired examples from archived checkpoints and verifies them against the probe records.
+  - After gaps of 8 and 16, Single forecasting through the gap beat explicit missing inputs with Carry. Whole-scene similarity and object positions answer different questions. A nearly blank picture can have low pixel error.
+  - After 32 missing frames, carried memory kept some information about the scene. At 120k its image was closer to its own future 58.7% of the time, falling to 50% after reset. Both recurrent models placed zero food discs within two pixels. Predicted feedback alone reached 2.0% over six saves.

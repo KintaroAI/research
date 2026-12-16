@@ -31,10 +31,11 @@ TRAIN = {
     "Always": ("progressive_wm", 8, dict(curriculum="always", span=60000)),
     "Single": ("latent_wm", 8, {}),
     "Coarse": ("grid_wm", 8, dict(grid_size=2)), "Fine": ("grid_wm", 8, dict(grid_size=8)),
+    "Carry": ("memory_wm", 8, dict(memory="carry")), "Recent": ("memory_wm", 8, dict(memory="recent")),
     "Mask": ("regular_wm", 8, dict(perturb="mask")), "Jitter": ("regular_wm", 8, dict(perturb="jitter")),
 }
 EXITS = {"TwoFirst": ("Two", 1), "QuadFirst": ("Quad", 1), "QuadSecond": ("Quad", 2)}
-LONG_RUNS = {"Ramp": C.STEPS[:12], "Always": C.STEPS[:12], "Single": C.STEPS}
+LONG_RUNS = {"Carry": C.STEPS[:12], "Recent": C.STEPS[:12], "Ramp": C.STEPS[:12], "Always": C.STEPS[:12], "Single": C.STEPS}
 
 
 def roots_for(out, arms):
@@ -70,7 +71,14 @@ def initial(run, seed, module, cfg, reference):
         for key, value in reference.items():
             same = cfg["block"] == 8 if key.startswith("predictor.") else module != "grid_wm"
             if same:
-                torch.testing.assert_close(first["state"][key], value, rtol=0, atol=0, msg=f"{run} {key}")
+                tensor = first["state"][key]
+                if module == "memory_wm" and key == "predictor.when":
+                    tensor = tensor[1:]
+                torch.testing.assert_close(tensor, value, rtol=0, atol=0, msg=f"{run} {key}")
+    if module == "memory_wm":
+        draws = np.random.default_rng([seed, 182]).integers(8, size=(120000 - 71, 8))
+        gaps = np.array([0, 0, 0, 0, 8, 16, 24, 32], np.uint8)[draws]
+        np.testing.assert_equal((run / "mask.sha256").read_text().strip(), hashlib.sha256(gaps).hexdigest())
     if module == "pretrain_wm":
         phases(run, first["state"], cfg["after"])
     return {k: L.n_params(getattr(expected, k)) for k in ("eye", "hand", "predictor")}

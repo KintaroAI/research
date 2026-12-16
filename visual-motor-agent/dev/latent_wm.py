@@ -793,7 +793,7 @@ def load(path, device="cpu"):
 
 
 def life(config, seed, out, steps=60000, device=None, log_every=1000, save_every=10000, env_set=None,
-         model_factory=Model, step_fn=None, schedule=None, **cfg):
+         model_factory=Model, step_fn=None, schedule=None, live_factory=None, **cfg):
     """One watching life. Returns the model. env_set (task 00160): settings of the config's world to change
     ({"slow": 4}: the disc world slowed 4 times, task 00154)."""
     from world import make_config, make_world
@@ -867,6 +867,9 @@ def life(config, seed, out, steps=60000, device=None, log_every=1000, save_every
         if model.block else "") + ("  %d frames per grid, joint %d" % (model.clip, mc["joint"])) +
         (f"  training on {sample} frames, two_blocks {model.two_blocks}" if model.two_blocks else ""), flush=True)
     start = 0
+    if live_factory is not None and schedule is not None:
+        raise ValueError("A persistent observation stream is not part of the curriculum checkpoints")
+    live = live_factory(model) if live_factory is not None else None
     if schedule is not None:  # task 00179, a curriculum can also resume from a full training state
         start, total = schedule.begin(out, info, model, opt_ae, opt_p, world, rng, mem, log_every)
     save(model, os.path.join(out, "ckpt_%08d.pt" % start))
@@ -879,7 +882,11 @@ def life(config, seed, out, steps=60000, device=None, log_every=1000, save_every
             if tick > 1:   # the model's picture of this frame, from the frames before it, before it learns from it
                 with torch.no_grad():
                     model.eval()
-                    pic = model.dream(mem[None, max(0, tick - W - G):tick - 1], 1)[0, 0].double()
+                    if live is None:
+                        pic = model.dream(mem[None, max(0, tick - W - G):tick - 1], 1)[0, 0].double()
+                    else:
+                        # Supply precisely one observation, never the frame being scored.
+                        pic = live.next_frame(mem[tick - 2]).double()
                     model.train()
                 acc["err"] += float(((pic - real) ** 2).sum())
                 acc["copy"] += float(((mem[tick - 2].double() - real) ** 2).sum())
