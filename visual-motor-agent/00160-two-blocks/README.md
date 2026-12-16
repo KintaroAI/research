@@ -1,6 +1,6 @@
 # vm-00160 — Training on two predicted blocks
 
-**Complete, pending tag · 2026-12-15.** [Task 00174](../tasks/00174-two-blocks.md) · [Makefile](Makefile) · [Model](../dev/latent_wm.py)
+**Complete · 2026-12-15.** Source `exp/vm-00160` · [Task 00174](../tasks/00174-two-blocks.md) · [Makefile](Makefile) · [Model](../dev/latent_wm.py)
 
 **Feeding the transformer its own predictions reduced pixel RMSE in frames
 9–16 by 6.2% compared with training on the real first block.** The reduction
@@ -317,6 +317,11 @@ identical starts. Measure pixel error and disc positions separately. This
 experiment only tested feedback that advances time.
 
 ## Reproduction
+
+A clean checkout of `exp/vm-00160` matched the archived model, configuration,
+world and scripts. All four 60k checkpoints loaded and generated 16 frames.
+Rebuilding the tables from the saved evaluations reproduced all 79 arrays,
+the decisions and the pixel summary. We did not repeat the training.
 
 Run the [Makefile](Makefile) from this directory. The archive is
 `~/data/research/visual-motor-agent/exp_00160/`. For a new run, set
