@@ -1,6 +1,6 @@
 # vm-00178 — Breakout — Persistent tokens
 
-**Complete, pending tag · 2026-12-16.** Source pending · [Task 00192](../tasks/00192-court-memory.md) · [Makefile](Makefile) · [Model](../dev/memory_wm.py)
+**Complete · 2026-12-16.** Source `exp/vm-00178` · [Task 00192](../tasks/00192-court-memory.md) · [Makefile](Makefile) · [Model](../dev/memory_wm.py)
 
 **The recurrent state kept the paddle much better than the ball.** We hid 32 frames and evaluated the next block’s final frame, 40 ticks after the last observation. Across six checkpoints from 70k to 120k, Carry located **71.1% of paddles** but just **1.1% of eligible balls**. Recent, which had lost its last real inputs by then, placed neither. The primary difference on the ball fell below the three-point threshold on both seeds.
 
