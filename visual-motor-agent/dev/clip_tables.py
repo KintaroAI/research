@@ -46,6 +46,12 @@ def area_by_tick(area, found):
                      for values, seen in zip(area.T, found.T)])
 
 
+def retention(food_hits):
+    """Of the food positions within tolerance at tick 8, how many also qualify at tick 16?"""
+    first = food_hits[..., 7]
+    return food_hits[..., 15][first].mean() if first.any() else np.nan
+
+
 def read_one(base, course, mark, e, s, by_size=False):
     meta = json.loads(base.with_suffix(".json").read_text())
     if meta["frames"] != mark or meta["starts"] != len(e) or meta["life"] + "_" + str(meta["step"]) != base.name:
@@ -69,6 +75,7 @@ def read_one(base, course, mark, e, s, by_size=False):
         food = a["kinds"] == "food"
         small = a["rad"][food] < 9.5
         row["food_size"] = [held[food][mask].mean(0) for mask in (small, ~small)]
+        row["retention"] = retention(held[food])
     if "pair_kind" in a:
         if "activity" in meta:
             row.update(unique=meta["activity"]["unique"], spread=meta["activity"]["spread"])
@@ -79,6 +86,7 @@ def read_one(base, course, mark, e, s, by_size=False):
             row[kind + "_rec"] = (valid & (a["rec_dist"][k] <= W.HOLD)).mean((0, 1))
             row[kind + "_rec_area"] = area_by_tick(a["rec_area"][k], valid)
         row["rec_rmse"] = np.sqrt(a["rec_sq"].mean(0) / 64**2)
+        row["rmse"] = np.sqrt(a["sq"].mean(0) / 64**2)
         row["still_held"] = a["still_held"]
         for label in ("still", "loop"):
             row["over_" + label] = a["sq"].sum(0) / a[label + "_sq"].sum(0)
@@ -92,6 +100,8 @@ def collect(out, ref, clips=None, frames=None):
 
 
 def collect_runs(roots, ref, steps, by_size=False):
+    """Read the same starts for all runs. Steps may be shared or keyed by model."""
+    schedules = steps if isinstance(steps, dict) else dict.fromkeys(roots, steps)
     env = json.loads((ref / "BW_s1/info.json").read_text())["config"]["env"]
     rows = {arm: {} for arm in roots}
     line, slow_line, paths, counts = [], [], [], []
@@ -110,14 +120,14 @@ def collect_runs(roots, ref, steps, by_size=False):
         for arm, root in roots.items():
             folder = root / "exams" / name
             for seed in SEEDS:
-                for step in steps:
+                for step in schedules[arm]:
                     base = folder / f"{arm}_s{seed}_{step}"
                     for field, value in read_one(base, course, mark, e, s, by_size=by_size).items():
                         rows[arm].setdefault(field, []).append(value)
     for arm, values in rows.items():
         for field, group in values.items():
             a = np.array(group)
-            values[field] = a.reshape(-1, len(SEEDS), len(steps), *a.shape[1:])
+            values[field] = a.reshape(-1, len(SEEDS), len(schedules[arm]), *a.shape[1:])
     rows["line"] = dict(food=np.array(line), poison=np.array(slow_line), food_split=np.array(paths), straight_n=np.array(counts))
     return rows
 

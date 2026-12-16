@@ -10,6 +10,7 @@ Options, tools, results and pitfalls, by experiment. Find an entry and read only
 - One frame per grid under joint training (vm-00157)
 - Eight frames per grid with the GPUs swapped (vm-00158)
 - Four and eight frames per grid over 240k ticks (vm-00159)
+- Training on two predicted blocks (vm-00160)
 
 ## Entries
 
@@ -107,3 +108,9 @@ another system can change the resulting weights even with the same seeds.
   - `clip_eval.py --experiment 159` scores 24 checkpoints per run, including distinct rounded forecasts on the working exam. `long_clip_tables.py` computes the quarterly comparisons. `long_clip_check.py` recounts the stored readings. `long_clip_media.py` plots both seeds and compares the 60k and 240k forecasts on the same scenes as vm-00158. See the [Makefile](../00159-long-clips/Makefile) and `exp_00159/videos/clip_forecast.mp4`.
   - At tick 8, Four rose from 65.3% to 79.8% and Eight from 59.2% to 77.4%. At tick 16, Four rose from 23.9% to 40.4% and Eight from 18.6% to 39.3%. In the last quarter Eight trailed on seed 1 and caught up on seed 2. Neither model led consistently. Four had the higher mean. The final quarter beat the first for both models but the change from the third quarter was unresolved.
   - On seed 2 both models gave one rounded clip across the working exam at 10k. Four gave 256 different clips by 20k and Eight by 30k. Near a rounding boundary even tiny changes from CPU to GPU arithmetic can change the count. Also check variation before rounding with `clip_activity.activity`.
+
+- **[Training on two predicted blocks](../00160-two-blocks/README.md)** (task 00174, vm-00160, 2026-12-15).
+  - With `--joint 1`, `--two_blocks 1` feeds the first forecast's grids into the second call with full gradients. Mode 2 gives the real first block to the second call in training. The default 0 keeps single-block training. Both new modes add one block to the sampled training span and leave the model's context unchanged. See the [Makefile](../00160-two-blocks/Makefile).
+  - `clip_eval.py --experiment 160` scores Feed and Teacher every 5k ticks. `two_block_tables.py` compares them at 35k–60k, with Four from vm-00159 at the shared 10k intervals for context. `two_block_check.py` checks the replay digest, inputs and weights, then recounts the saved measurements. `two_block_media.py` uses the same four scenes as vm-00159. `two_block_pixels.py` repeats the pixel check on all open exams. Data and video are under `exp_00160/`.
+  - At 35k–60k, Feed had lower second-block RMSE than Teacher on both seeds, all four exams and all six saves. The pooled reduction was 6.2%. Tick-16 food accuracy gained 3.7 percentage points on seed 1 and lost 3.1 on seed 2. Both methods produced nearly constant forecasts on seed 2 through the 15k save, with 256 distinct clips by 20k.
+  - Keep positional accuracy and image error separate. Teacher sees a real first block in training, so its training loss alone gives no comparison of free forecasts. Both methods advance time on the second call. The earlier noise model in vm-00154 could revise a draft at the same time positions. Four, Feed and Teacher cannot.

@@ -1,4 +1,4 @@
-"""vm-00156 through vm-00159. Read every forecast on the same starts as vm-00154.
+"""vm-00156 through vm-00160. Read every forecast on the same starts as vm-00154.
 
 One worker per GPU, one training seed per worker. Only the four named exams can be built.
 The NPZ retains per-disc readings for re-counting. A JSON file marks a complete score.
@@ -20,12 +20,15 @@ DATA = Path.home() / "data/research/visual-motor-agent"
 EXAMS = dict(work=W.WORK_SEED, spare3001=3001, spare3002=3002, spare3003=3003)
 STEPS = tuple(range(35000, 60001, 5000))
 LONG_STEPS = tuple(range(10000, 240001, 10000))
+TWO_STEPS = tuple(range(5000, 60001, 5000))
+FEEDBACK = {"Feed": 1, "Teacher": 2}
 TICKS = (1, 2, 4, 8, 16)
 H = 16
 ARMS = ("BW", "Clip", "Joint", "SD")
 # Training runs scored here, keyed by experiment. Each pair is (frames per grid, joint).
 MODELS = {156: {"Clip": (4, 0), "Joint": (4, 1)}, 157: {"Frame": (1, 1)},
-          158: {"Swap": (1, 1), "Eight": (8, 1)}, 159: {"Four": (4, 1), "Eight": (8, 1)}}
+          158: {"Swap": (1, 1), "Eight": (8, 1)}, 159: {"Four": (4, 1), "Eight": (8, 1)},
+          160: {arm: (4, 1) for arm in FEEDBACK}}
 
 
 def run_folders(out, reference, clips=None, frames=None):
@@ -138,16 +141,25 @@ def latest_closed(run, final_step=STEPS[-1]):
     return json.loads(rows[-1])["step"] - 1 if rows and rows[-1].endswith("}") else 0
 
 
-def evaluate(out, reference, seed, follow, experiment):
-    models = MODELS[experiment]
-    steps = LONG_STEPS if experiment == 159 else STEPS
-    runs = [out / f"{arm}_s{seed}" for arm in models]
-    ref = json.loads((reference / f"BW_s{seed}/info.json").read_text())["config"]
-    ref["online"]["steps"] = steps[-1]
-    for run, (clip, joint) in zip(runs, models.values()):
+def check_runs(out, ref, seed, experiment):
+    """Allow omitted defaults in older configs, but require the correct feedback mode for each run."""
+    steps = {159: LONG_STEPS, 160: TWO_STEPS}.get(experiment, STEPS)
+    runs = []
+    for arm, (clip, joint) in MODELS[experiment].items():
+        run = out / f"{arm}_s{seed}"
         cfg = json.loads((run / "info.json").read_text())
-        if cfg["seed"] != seed or cfg["config"] != dict(ref, model=dict(ref["model"], clip=clip, joint=joint)):
+        cfg["config"]["model"].setdefault("two_blocks", 0)
+        expected = dict(ref, online=dict(ref["online"], steps=steps[-1]),
+                        model=dict(ref["model"], clip=clip, joint=joint, two_blocks=FEEDBACK.get(arm, 0)))
+        if cfg["seed"] != seed or cfg["config"] != expected:
             raise ValueError(f"{run} does not match the reference")
+        runs.append(run)
+    return steps, runs
+
+
+def evaluate(out, reference, seed, follow, experiment):
+    ref = json.loads((reference / f"BW_s{seed}/info.json").read_text())["config"]
+    steps, runs = check_runs(out, ref, seed, experiment)
     exams = {}
     for name in EXAMS:
         path = out / "exams" / name
@@ -171,7 +183,7 @@ def evaluate(out, reference, seed, follow, experiment):
                 for name in names:
                     base = out / f"exams/{name}/{run.name}_{step}"
                     arrays, summary = score(adapter, exams[name], pairs if name == "work" else None,
-                                            activity=experiment == 159 and name == "work")
+                                            activity=experiment in (159, 160) and name == "work")
                     np.savez_compressed(base.with_suffix(".tmp.npz"), **arrays)
                     base.with_suffix(".tmp.npz").replace(base.with_suffix(".npz"))
                     summary.update(life=run.name, step=step, exam=name)

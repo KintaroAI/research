@@ -32,6 +32,8 @@ def same_weights(first, second):
     import torch
 
     a, b = [torch.load(p, weights_only=True, map_location="cpu") for p in (first, second)]
+    for checkpoint in (a, b):
+        checkpoint["cfg"].setdefault("two_blocks", 0)  # Pre-vm-00160 archives omit this default.
     np.testing.assert_equal(a["cfg"], b["cfg"])
     if a["state"].keys() != b["state"].keys():
         raise ValueError(f"State keys differ in {first} and {second}")

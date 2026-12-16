@@ -12,7 +12,7 @@ There are four topics. Each is a directory with its own `README.md` (overview, c
 
 | Topic | What it is | State | Latest experiment |
 |---|---|---|---|
-| `visual-motor-agent/` | One universal next-token model (pixels, body, moves) living one life and learning online; C++/CUDA model, Python worlds, small PyTorch models beside it | **Active** since 2026-10-23 | vm-00159 (2026-12-15). At 240k ticks, four and eight frames per grid reached 79.8% and 77.4% food position accuracy eight frames ahead. Neither led consistently on both seeds. |
+| `visual-motor-agent/` | One universal next-token model (pixels, body, moves) living one life and learning online; C++/CUDA model, Python worlds, small PyTorch models beside it | **Active** since 2026-10-23 | vm-00160 (2026-12-15). Training on predicted grids reduced second-block pixel error versus real grids. The position comparison was unresolved. |
 | `thalamus-sorter/` | Topographic maps from temporal correlation; clusters wired to columns, a feedback loop, a forage benchmark | Parked | ts-00028 (2026-11-14); before it ts-00027 (April) |
 | `column/` | A soft winner-take-all cell with Hebbian learning and no backprop (a cortical minicolumn model) | Parked since 2026-03-18 | 00016 |
 | `llm-fundamentals/` | GPT-2 training in raw CUDA/C: banded sparsity, grokking, sequential evaluation, fact memorization | Parked since 2026-11-12 | 00021 |
@@ -22,8 +22,8 @@ There are four topics. Each is a directory with its own `README.md` (overview, c
 All current work is in `visual-motor-agent/`. Its `CLAUDE.md` has the owner's standing decisions, where things are, and the rules for running, reading and reporting.
 
 - **The world model first, and watching first** (the owner, 2026-11-26). Prediction, dream and memory are improved before anything else, for now without the model's own moves or decisions: it watches worlds that move by themselves (moving discs; the Breakout court played by a script). Two models are compared by measures that do not depend on their parts, never by the loss (`visual-motor-agent/dev/wm_measures.py`; `visual-motor-agent/ARCHITECTURE.md` section 15).
-- **The plan being followed** is `visual-motor-agent/ARCHITECTURE.md` section 16 (2026-12-12): a state carried between ticks first, then many small predictors. Its first experiment is vm-00152; vm-00153 (variety in the watched world), vm-00154 (many frames at once), vm-00155 (the block at equal time) and vm-00156–00159 (video prediction) were put before its next step.
-- **[vm-00159](visual-motor-agent/00159-long-clips/README.md).** At 240k ticks, four and eight frames per grid reached 79.8% and 77.4% food position accuracy eight frames ahead. Neither led consistently on both seeds.
+- **The plan being followed** is `visual-motor-agent/ARCHITECTURE.md` section 16 (2026-12-12): a state carried between ticks first, then many small predictors. Its first experiment is vm-00152; vm-00153 (variety in the watched world), vm-00154 (many frames at once), vm-00155 (the block at equal time) and vm-00156–00160 (video prediction) were put before its next step.
+- **[vm-00160](visual-motor-agent/00160-two-blocks/README.md).** After 60k ticks the original one-block Four remains the working model. Training on predicted grids cut second-block pixel RMSE by 6.2% versus training on real grids over the last six saves. The change in food position accuracy switched sign across seeds.
 - **What comes next is the owner's to choose.** Nothing new starts without the owner's word.
 - **The default agent** of `visual-motor-agent` is `dev/configs/U_agent.json` (vm-00101's TT, since 2026-11-22). Experiments in the food worlds start from it. Where it stands, its reference numbers and known limits: `visual-motor-agent/README.md`, section Current state.
 - **The history, one paragraph per experiment since 2026-11-26:** `visual-motor-agent/notes/focus-log.md`. One row per experiment: the Progress table of `visual-motor-agent/README.md`.

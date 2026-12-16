@@ -116,8 +116,14 @@ holding the last real frame, beside `code`: a block that has learnt nothing show
 Task 00170 (vm-00156). With a continuous block from blanks, --clip K groups K consecutive frames into
 one grid. Window and block still count frames. At birth the predictor repeats the last clip in order.
 With --joint 1 the future picture error also trains the eye on the observed past and the hand.
-Only the transformer learns from matching predicted codes to the codes of real future clips."""
+Only the transformer learns from matching predicted codes to the codes of real future clips.
+
+Task 00174 (vm-00160). With --joint 1, --two_blocks 1 trains on two successive forecasts,
+feeding the predicted grids back with gradients. The control --two_blocks 2 feeds the real
+first block back in training. Both add one block of targets to the sampled training window.
+The transformer context and the free-running dream stay the same."""
 import argparse
+import hashlib
 import json
 import os
 import sys
@@ -132,7 +138,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 DEFAULT = dict(size=64, code=64, depth=32, tokens=1, window=32, d_model=192, layers=6, heads=4, batch=8, lr=3e-4, pix=1.0, levels=0, soft=0.0, pick=0,
                ahead=0, ahead_w=1.0, ahead_cut=0, move=0, move_gap=4, move_pen=1.0, move_place=0, move_diff=0, block=0, noise=0, echo=0, wide=0,
-               clip=1, joint=0)
+               clip=1, joint=0, two_blocks=0)
 STAY = 3.0   # a rounded code at birth: the weight of "the level this number has now" in the predictor's chances
 # task 00168, a block taught with noise: the levels of the noise in learning, the spread of a code's numbers the scaling
 # takes, the lowest level a dream of several passes ends at, the share of windows given pure noise
@@ -446,6 +452,10 @@ class Model(nn.Module):
             raise ValueError("--clip must be a positive integer dividing both --window and --block")
         if c["joint"] not in (0, 1):
             raise ValueError("--joint must be 0 or 1")
+        self.two_blocks = c["two_blocks"]
+        if self.two_blocks not in (0, 1, 2) or (self.two_blocks and not c["joint"]):
+            raise ValueError("--two_blocks needs --joint 1 and mode 1 (predicted) or 2 (real), or 0 to disable")
+        self.train_window = c["window"] + (self.block if self.two_blocks else 0)
         if (self.clip > 1 or c["joint"]) and (not self.block or self.noise or self.echo or self.move or c["levels"] or c["ahead"]):
             raise ValueError("--clip and --joint require a continuous block from blanks without noise, echo, move or ahead")
         self.eye = Eye(c["code"], c["depth"], c["levels"], inp=self.clip)
@@ -613,12 +623,20 @@ class Model(nn.Module):
         C, more = self.cfg["code"], {}
         if self.clip > 1 or self.cfg["joint"]:
             # Split raw ticks first. No encoder call can see across the forecast boundary.
-            past = self.codes(frames[:, :-self.block], lead)
-            want = self.codes(frames[:, -self.block:])
+            if self.two_blocks and frames.size(1) != self.train_window:
+                raise ValueError(f"--two_blocks expects {self.train_window} training frames")
+            horizon = self.block * (2 if self.two_blocks else 1)
+            past = self.codes(frames[:, :-horizon], lead)
+            want = self.codes(frames[:, -horizon:])
             paint = F.mse_loss(self.paint(torch.cat([past, want], 1)), x)
             nxt = self.block_codes(past if self.cfg["joint"] else past.detach())
+            if self.two_blocks:
+                # Only the control can read the first real target block. Never detach the predicted feedback.
+                feedback = nxt if self.two_blocks == 1 else want[:, :nxt.size(1)]
+                context = torch.cat([past, feedback], 1)[:, -past.size(1):]
+                nxt = torch.cat([nxt, self.block_codes(context)], 1)
             self.last["hold"] = float(F.mse_loss(past[:, -1:].detach().expand_as(want), want.detach()))
-            return paint, F.mse_loss(nxt, want.detach()), F.mse_loss(self.paint(nxt), x[:, -self.block:])
+            return paint, F.mse_loss(nxt, want.detach()), F.mse_loss(self.paint(nxt), x[:, -horizon:])
         if self.move:   # task 00160: each painting error from its own eye's code, so that neither reaches the other eye
             x, front = x[:, lead:], x[:, :lead]
             B, T = x.shape[:2]
@@ -811,6 +829,8 @@ def life(config, seed, out, steps=60000, device=None, log_every=1000, save_every
     model = Model(dict(cfg, size=int(env.size))).to(device)
     mc = model.cfg
     W, B = mc["window"], mc["batch"]
+    sample = model.train_window
+    replay = hashlib.sha256() if model.two_blocks else None
     G = model.gap if model.move else 0   # task 00160: the frames in front of a window, for the movement eye
     opt_ae = torch.optim.AdamW(model.painters(), mc["lr"], weight_decay=0.0)
     opt_p = torch.optim.AdamW(model.predictor.parameters(), mc["lr"], weight_decay=0.0)
@@ -836,7 +856,8 @@ def life(config, seed, out, steps=60000, device=None, log_every=1000, save_every
         "  a BLOCK of %d frames in one pass from the %d before it%s%s" % (model.block, W - model.block, ", taught with noise" if model.noise else
                                                                            ", given out at the last real frames' places (no blanks)" if model.echo else "",
                                                                            ", its places born wide" if mc.get("wide") else "")
-        if model.block else "") + ("  %d frames per grid, joint %d" % (model.clip, mc["joint"])), flush=True)
+        if model.block else "") + ("  %d frames per grid, joint %d" % (model.clip, mc["joint"])) +
+        (f"  training on {sample} frames, two_blocks {model.two_blocks}" if model.two_blocks else ""), flush=True)
     save(model, os.path.join(out, "ckpt_%08d.pt" % 0))
     with open(os.path.join(out, "metrics.jsonl"), "w") as log:
         for tick in range(1, steps + 1):
@@ -855,12 +876,14 @@ def life(config, seed, out, steps=60000, device=None, log_every=1000, save_every
                 acc["n"] += 1
             total = real if total is None else total + real
             mem[tick - 1] = frame
-            if tick >= W:   # the newest window and windows from all the life so far
-                starts = [tick - W] + rng.integers(0, tick - W + 1, B - 1).tolist()
+            if tick >= sample:   # the newest window and windows from all the life so far
+                starts = [tick - sample] + rng.integers(0, tick - sample + 1, B - 1).tolist()
+                if replay is not None:
+                    replay.update(np.asarray(starts, dtype="<i8").tobytes())
                 if G:   # task 00160: with G frames in front of every window (the life's first frame where there are none)
-                    batch = mem[(torch.tensor(starts, device=device)[:, None] + torch.arange(-G, W, device=device)).clamp_(min=0)]
+                    batch = mem[(torch.tensor(starts, device=device)[:, None] + torch.arange(-G, sample, device=device)).clamp_(min=0)]
                 else:
-                    batch = torch.stack([mem[s:s + W] for s in starts])
+                    batch = torch.stack([mem[s:s + sample] for s in starts])
                 p, cd, px = update(model, opt_ae, opt_p, batch, G)
                 acc["paint"], acc["code"], acc["pix"], acc["up"] = acc["paint"] + p, acc["code"] + cd, acc["pix"] + px, acc["up"] + 1
                 for k in also:
@@ -896,6 +919,9 @@ def life(config, seed, out, steps=60000, device=None, log_every=1000, save_every
             if tick % save_every == 0:
                 save(model, os.path.join(out, "ckpt_%08d.pt" % tick))
     save(model, os.path.join(out, "ckpt_final.pt"))
+    if replay is not None:
+        with open(os.path.join(out, "replay.sha256"), "w") as f:
+            f.write(replay.hexdigest() + "\n")
     return model
 
 
