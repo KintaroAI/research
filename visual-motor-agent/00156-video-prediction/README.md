@@ -14,7 +14,8 @@ from 11.7% to 17.8%, but seed 2 improved by only 1.5 points. That comparison is 
 
 **Compressing time alone gave mixed results.** Against the one-frame model BW, Clip fell
 behind on seed 1 and gained a little on seed 2. Clip joint beat BW at tick 8 on both seeds,
-but that comparison changes two things.
+but that comparison changes two things. The [one-frame joint control](../00157-one-frame-joint/README.md)
+compares the two frame groupings under the same training rule.
 
 ![Food and poison discs within two pixels over sixteen forecast ticks](images/forecast.png)
 
@@ -233,6 +234,11 @@ the 192 combinations of model, seed, checkpoint and exam. The original vm-00154 
 also reproduced the position, centre, missing-disc and area readings and all four decisions.
 These were separate computational checks. The model and scoring suites passed 152 tests.
 An independent human review is still pending.
+
+**Follow-up.** [vm-00157](../00157-one-frame-joint/README.md) trained BW with joint
+gradients (`--clip 1 --joint 1`) on the same two seeds. The four-frame model gained
+43.1 percentage points on seed 1 and 1.4 points on seed 2 at tick 8. The benefit of
+temporal compression under joint training remains unresolved.
 
 ## Reproduction
 

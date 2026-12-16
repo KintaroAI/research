@@ -1,14 +1,13 @@
-"""vm-00156. Aggregate the registered checkpoints without pooling training seeds for the decision."""
+"""vm-00156 and vm-00157. Keep the training seeds separate for the registered decisions."""
 import argparse
 import json
 from pathlib import Path
 
 import numpy as np
 
-from clip_eval import ARMS, DATA, EXAMS, H, STEPS, TICKS, TW, W, exam_for, fingerprint
+from clip_eval import DATA, EXAMS, H, STEPS, TICKS, TW, W, exam_for, fingerprint, run_folders
 
 HORIZONS = (8, 16)
-METHODS = ("Clip", "Joint")
 SEEDS = (1, 2)
 
 
@@ -62,10 +61,11 @@ def read_one(base, course, mark, e, s):
     return row
 
 
-def collect(out, ref, arms=ARMS):
+def collect(out, ref, clips=None):
     """Each arm has axes [exam, seed, checkpoint, ...]. The extra controls use the working exam only."""
     env = json.loads((ref / "BW_s1/info.json").read_text())["config"]["env"]
-    rows = {arm: {} for arm in arms}
+    roots = run_folders(out, ref, clips)
+    rows = {arm: {} for arm in roots}
     line, slow_line, paths, counts = [], [], [], []
     for name in EXAMS:
         exam = exam_for(env, name)
@@ -79,8 +79,8 @@ def collect(out, ref, arms=ARMS):
         slow_line.append(seen[~food].mean((0, 1)))
         paths.append(split(seen[food], straight))
         counts.append(straight.sum((0, 1)))
-        for arm in arms:
-            folder = (ref if arm in ("BW", "SD") else out) / "exams" / name
+        for arm, root in roots.items():
+            folder = root / "exams" / name
             for seed in SEEDS:
                 for step in STEPS:
                     base = folder / f"{arm}_s{seed}_{step}"
@@ -95,7 +95,8 @@ def collect(out, ref, arms=ARMS):
 
 
 def table(title, labels, rows):
-    print("##", title, "\n")
+    print("##", title)
+    print()
     print("| " + " | ".join(map(str, labels)) + " |")
     print("|" + "---|" * len(labels))
     for row in rows:
@@ -103,29 +104,45 @@ def table(title, labels, rows):
     print()
 
 
+def interaction(values):
+    """Change in the gain from joint training when going from one frame per grid to four."""
+    return (values["Joint"] - values["Clip"]) - (values["Frame"] - values["BW"])
+
+
 def report(d):
-    print("# vm-00156 measurements\n\nShares run from 0 to 1. Each seed has six checkpoints.\n")
+    arms = [a for a in d if a != "line"]
+    methods = [a for a in arms if "direction" in d[a]]
+    pairs = [("Clip", "BW"), ("Joint", "Clip")]
+    if "Frame" in d:
+        pairs = [("Joint", "Frame"), ("Frame", "BW")] + pairs
+    experiment = "vm-00157" if "Frame" in d else "vm-00156"
+    print(f"# {experiment} measurements\n\nShares run from 0 to 1. Each seed has six checkpoints.\n")
     for h in HORIZONS:
         i, ci = h - 1, TICKS.index(h)
         labels = ["Model"] + [f"{name} s{seed}" for name in EXAMS for seed in SEEDS]
         for field, index in (("food", i), ("food_centre", ci)):
-            values = {arm: d[arm][field][..., index] for arm in ARMS}
+            values = {arm: d[arm][field][..., index] for arm in arms}
             rows = [[arm, *v.mean(2).ravel()] for arm, v in values.items()]
             if field == "food":
                 rows.append(["Line", *np.repeat(d["line"]["food"][:, i], 2)])
             table(f"{field} within 2 px at tick {h}", labels, rows)
             rows = []
-            for left, right in (("Clip", "BW"), ("Joint", "Clip")):
+            for left, right in pairs:
                 diff = values[left] - values[right]
                 decision = verdict(diff.mean(2))
                 stable = sum(verdict(np.delete(diff, j, 2).mean(2)) == decision for j in range(len(STEPS)))
                 rows.append([f"{left} minus {right}", *diff.mean(2).ravel(), decision, stable,
                              verdict(diff[:, :, -3:].mean(2)), verdict(diff[:, :, -1])])
-            table(f"Paired differences at tick {h}", labels + ["Rule", "Same dropping one of six", "Last three", "Last alone"], rows)
+            table(f"Paired differences in {field} at tick {h}", labels + ["Rule", "Same dropping one of six", "Last three", "Last alone"], rows)
+            if "Frame" in d:
+                table(f"Difference of joint-training gains in {field} at tick {h}", labels,
+                      [["Four minus one", *interaction(values).mean(2).ravel()]])
         table(f"Food within 2 px at tick {h} by checkpoint, working exam",
-              ["Model", "Seed", *STEPS], [[a, n, *d[a]["food"][0, n-1, :, i]] for a in ARMS for n in SEEDS])
+              ["Model", "Seed", *STEPS], [[a, n, *d[a]["food"][0, n-1, :, i]] for a in arms for n in SEEDS])
+        table(f"Food within 2 px at tick {h} by checkpoint, mean of four exams",
+              ["Model", "Seed", *STEPS], [[a, n, *d[a]["food"][:, n-1, :, i].mean(0)] for a in arms for n in SEEDS])
         rows = []
-        for a in ARMS:
+        for a in arms:
             for n in SEEDS:
                 q = d[a]
                 rows.append([a, n, q["first"][:, n-1].mean(), q["food_lost"][:, n-1, :, i].mean(),
@@ -135,10 +152,10 @@ def report(d):
         table(f"Diagnostics at tick {h}, mean of four exams",
               ["Model", "Seed", "Skill at 1", "Food lost", "Food area ratio", "Poison held", "Poison lost", "Straight", "Turn"], rows)
 
-    table("Food within 2 px by forecast tick, mean of four exams and two seeds", ["Tick", *ARMS, "Line"],
-          [[i + 1, *(d[a]["food"][..., i].mean() for a in ARMS), d["line"]["food"][:, i].mean()] for i in range(H)])
+    table("Food within 2 px by forecast tick, mean of four exams and two seeds", ["Tick", *arms, "Line"],
+          [[i + 1, *(d[a]["food"][..., i].mean() for a in arms), d["line"]["food"][:, i].mean()] for i in range(H)])
     rows = []
-    for arm in METHODS:
+    for arm in methods:
         for n in SEEDS:
             q = d[arm]
             rows.append([arm, n, *q["direction"][0, n-1].mean(0), *q["still_held"][0, n-1].mean(0),
@@ -148,15 +165,17 @@ def report(d):
            *[f"{label} {h}" for label in ("Still", "Loop") for h in (1, 5, 8, 16)]], rows)
     table("Working exam, real clips reconstructed at each offset, both seeds",
           ["Model", "Measure", "1", "2", "3", "4"],
-          [[a, key, *d[a][key].mean((0, 1, 2))] for a in METHODS
+          [[a, key, *d[a][key].mean((0, 1, 2))] for a in methods
            for key in ("rec_rmse", "food_rec", "food_rec_area", "poison_rec", "poison_rec_area")])
 
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("--out", type=Path, default=DATA / "exp_00156")
+    p.add_argument("--out", type=Path)
     p.add_argument("--reference", type=Path, default=DATA / "exp_00154")
+    p.add_argument("--clips", type=Path, help="for vm-00157, supply the results directory of vm-00156")
     args = p.parse_args()
-    data = collect(args.out, args.reference)
+    out = args.out or DATA / ("exp_00157" if args.clips else "exp_00156")
+    data = collect(out, args.reference, args.clips)
     report(data)
-    np.savez_compressed(args.out / "summary.npz", **{f"{a}_{k}": v for a, fields in data.items() for k, v in fields.items()})
+    np.savez_compressed(out / "summary.npz", **{f"{a}_{k}": v for a, fields in data.items() for k, v in fields.items()})

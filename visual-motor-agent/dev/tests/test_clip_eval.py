@@ -48,6 +48,16 @@ def test_checkpoint_headers(capsys):
     assert lines[2].count("|") == lines[4].count("|")
 
 
+def test_frame_joint_comparison(tmp_path):
+    one, four, control = (tmp_path / name for name in ("one", "four", "control"))
+    assert C.run_folders(four, one) == dict(BW=one, Clip=four, Joint=four, SD=one)
+    assert C.run_folders(control, one, four) == dict(BW=one, Frame=control, Clip=four, Joint=four)
+    values = dict(BW=.4, Frame=.45, Clip=.35, Joint=.55)
+    assert T.interaction(values) == pytest.approx(.15)
+    values.update(Frame=.6)
+    assert T.interaction(values) == pytest.approx(0.)
+
+
 @pytest.mark.parametrize("clip, control", [(4, "loop"), (1, "still")])
 def test_zero_residual_and_perfect_reconstruction(tmp_path, clip, control):
     torch.manual_seed(1)

@@ -1,7 +1,7 @@
-"""vm-00156. Recount from raw distances using wm_measures and compare to the exported tables.
+"""vm-00156 and vm-00157. Recount from raw distances with wm_measures and check the tables.
 
 This deliberately does not import the code that computed the tables. Checkpoint counts, exam
-seeds and the comparisons are taken from task 00170. Also check the unchanged input stream.
+seeds and the comparisons are taken from tasks 00170 and 00171. Also check the input stream.
 """
 import argparse
 import json
@@ -12,16 +12,22 @@ import numpy as np
 import wm_measures as W
 
 
-def check(out, ref):
+def check(out, ref, clips=None):
     exams = ("work", "spare3001", "spare3002", "spare3003")
-    arms = ("BW", "Clip", "Joint", "SD")
+    arms = dict(BW=ref, Clip=out, Joint=out, SD=ref)
+    pairs = [("Clip", "BW"), ("Joint", "Clip")]
+    if clips is not None:
+        arms = dict(BW=ref, Frame=out, Clip=clips, Joint=clips)
+        pairs.extend([("Joint", "Frame"), ("Frame", "BW")])
     half = range(35000, 60001, 5000)
     with np.load(out / "summary.npz") as raw:
         data = dict(raw)
     for seed in (1, 2):
         streams = []
-        for arm in ("BW", "Clip", "Joint"):
-            path = (ref if arm == "BW" else out) / f"{arm}_s{seed}/metrics.jsonl"
+        for arm in arms:
+            if arm == "SD":
+                continue
+            path = arms[arm] / f"{arm}_s{seed}/metrics.jsonl"
             logs = [json.loads(line) for line in path.read_text().splitlines()]
             np.testing.assert_array_equal([r["step"] for r in logs], np.arange(1000, 60001, 1000))
             streams.append([(r["pred_copy"], r["pred_mean"]) for r in logs])
@@ -33,7 +39,7 @@ def check(out, ref):
     scores = {}
     for ix, name in enumerate(exams):
         for arm in arms:
-            base = (ref if arm in ("BW", "SD") else out) / "exams" / name
+            base = arms[arm] / "exams" / name
             for seed in (1, 2):
                 totals = {8: [], 16: []}
                 for j, step in enumerate(half):
@@ -52,7 +58,7 @@ def check(out, ref):
                             np.testing.assert_array_equal(data[f"{arm}_{field}"][loc], v)
                     for h in totals:
                         totals[h].append(regular["food"]["held"][h - 1])
-                    if arm in ("Clip", "Joint") and ix == 0:
+                    if arm in ("Clip", "Joint", "Frame") and ix == 0:
                         for label in ("loop", "still"):
                             ratio = np.average(a["sq"], 0) / np.average(a[label + "_sq"], 0)
                             np.testing.assert_allclose(data[f"{arm}_over_{label}"][loc], ratio)
@@ -63,7 +69,7 @@ def check(out, ref):
                 for h, v in totals.items():
                     scores[arm, seed, name, h] = sum(v) / 6
     for h in (8, 16):
-        for left, right in (("Clip", "BW"), ("Joint", "Clip")):
+        for left, right in pairs:
             signs = []
             for name in exams:
                 d = [scores[left, seed, name, h] - scores[right, seed, name, h] for seed in (1, 2)]
@@ -77,5 +83,6 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("out", type=Path)
     p.add_argument("reference", type=Path)
+    p.add_argument("--clips", type=Path, help="for vm-00157, supply the results directory of vm-00156")
     args = p.parse_args()
-    check(args.out, args.reference)
+    check(args.out, args.reference, args.clips)

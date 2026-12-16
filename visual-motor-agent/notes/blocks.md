@@ -7,6 +7,7 @@ Options, tools, results and pitfalls, by experiment. Find an entry and read only
 - A block of future frames in one pass (vm-00154)
 - The block against the step-by-step dreamer at equal time (vm-00155)
 - Predicting video four frames per grid (vm-00156)
+- One frame per grid under joint training (vm-00157)
 
 ## Entries
 
@@ -84,5 +85,11 @@ another system can change the resulting weights even with the same seeds.
   - `--joint 1` lets the future pixel error train the eye on past inputs and the hand alongside the predictor. Both optimizers use the same forward pass. The code matching loss trains only the predictor. Defaults of `--clip 1 --joint 0` preserve old checkpoints. Both new options require a continuous block from blanks without noise.
   - `tests/test_clip.py` checks the gradient routes, chronological order, short histories, continuation, target isolation and checkpoint loading. CUDA runs log peak allocated tensor memory in bytes under `peak_bytes`.
   - `clip_eval.py` scores complete checkpoints against the original exam hashes. In follow mode it waits for the next log row after a save, or a successful exit marker. `clip_tables.py` uses vm-00154’s BW and SD readings and the new per-disc scores. `clip_check.py` recounts them with `wm_measures.hold_summary`. `clip_media.py` renders stills and a movie. `clip_cost.py` times the training loop alone and with four workers, and times one forecast alone. See the [Makefile](../00156-video-prediction/Makefile).
-  - Four runs of 60k ticks, seeds 1 and 2. At tick 8 Clip joint held 58.1% of the food discs within 2 px, Clip 44.6%, BW 47.9% and SD 55.1%. Clip joint gained 20.9 and 6.1 percentage points over Clip, with a gain above three on each exam. At tick 16 seed 2 gained just 1.5 points. Leaving out 35k would change the decision there. The six checkpoints give an unresolved comparison.
+  - Four runs of 60k ticks, seeds 1 and 2. At tick 8 Clip joint held 58.1% of the food discs within 2 px, Clip 44.6%, BW 47.9% and SD 55.1%. Clip joint gained 20.9 and 6.1 percentage points over Clip, with a gain above three on each exam. At tick 16 seed 2 gained just 1.5 points. Leaving out 35k would change the decision there. The six checkpoints give an unresolved comparison. See [vm-00157](../00157-one-frame-joint/README.md) for the one-frame joint control.
   - Fewer tokens saved memory and raised throughput with four workers. Single-forecast latency barely changed. Be explicit about how many workers share a GPU and the number of frames allocated for replay when comparing memory. Data and video are under `exp_00156/`.
+
+- **[One frame per grid under joint training](../00157-one-frame-joint/README.md)** (task 00171, vm-00157, 2026-12-15).
+  - `latent_wm.py life --tokens 16 --block 8 --wide 1 --clip 1 --joint 1` uses BW's weights at birth. Only the future pixel loss adds a gradient to the encoder and decoder. Match the forecast horizon when checking GPU outputs. The same predicted grids can decode one grey level apart if the batch size changes.
+  - `clip_eval.py --frame-joint` scores the new runs. Pass `--clips` with the path to vm-00156 to `clip_tables.py`, `clip_check.py` and `clip_media.py` to compare both training rules at one and four frames per grid. All runs use the same tick-8 and tick-16 frames from 16-tick forecasts.
+  - Two 60k-tick runs. At tick 8 Frame joint held 16.3% and 55.4% of food on seeds 1 and 2, Clip joint 59.4% and 56.7%. The improvement on seed 2 fell below three points on every exam. Both the effect of compression with joint training and that of joint training with one frame per grid were unresolved at ticks 8 and 16.
+  - `clip_motion.py` reruns the straight-path check on saved weights. At tick 8 on the working exam, detected food discs in Frame joint on seed 1 lagged 2.36 px and drifted sideways by 3.03 px on average. Both seeds chose the correct food direction on every matched pair. The cause of the split is unknown. Each seed had its own world and GPU. See the [Makefile](../00157-one-frame-joint/Makefile). Data and video are under `exp_00157/`.

@@ -1,6 +1,6 @@
-"""vm-00156. Read every clip forecast on the same starts as vm-00154.
+"""vm-00156 and vm-00157. Read every forecast on the same starts as vm-00154.
 
-One worker per GPU, one pair of lives per worker. Only the four named exams can be built.
+One worker per GPU, one training seed per worker. Only the four named exams can be built.
 The NPZ retains per-disc readings for re-counting. A JSON file marks a complete score.
 """
 import argparse
@@ -22,6 +22,13 @@ STEPS = tuple(range(35000, 60001, 5000))
 TICKS = (1, 2, 4, 8, 16)
 H = 16
 ARMS = ("BW", "Clip", "Joint", "SD")
+
+
+def run_folders(out, reference, clips=None):
+    """With the vm-00156 results supplied separately, OUT contains the one-frame joint control."""
+    if clips is not None:
+        return dict(BW=reference, Frame=out, Clip=clips, Joint=clips)
+    return dict(BW=reference, Clip=out, Joint=out, SD=reference)
 
 
 def exam_for(env, name):
@@ -64,7 +71,7 @@ def centres(exam, e, s, frames, ticks):
 
 @torch.no_grad()
 def controls(model, exam, e, s, forecast):
-    """Compare errors with holding the last decoded frame and replaying the last decoded clip."""
+    """Hold the last reconstruction still, and separately replay the last four reconstructed frames."""
     observed = exam.frames[e[:, None], s[:, None] + np.arange(-3, 1)]
     device = next(model.parameters()).device
     codes = model.codes(torch.from_numpy(observed).to(device))
@@ -114,12 +121,13 @@ def latest_closed(run):
     return json.loads(rows[-1])["step"] - 1 if rows and rows[-1].endswith("}") else 0
 
 
-def evaluate(out, reference, seed, follow):
-    runs = [out / f"{arm}_s{seed}" for arm in ("Clip", "Joint")]
+def evaluate(out, reference, seed, follow, frame_joint=False):
+    models = {"Frame": (1, 1)} if frame_joint else {"Clip": (4, 0), "Joint": (4, 1)}
+    runs = [out / f"{arm}_s{seed}" for arm in models]
     ref = json.loads((reference / f"BW_s{seed}/info.json").read_text())["config"]
-    for joint, run in enumerate(runs):
+    for run, (clip, joint) in zip(runs, models.values()):
         cfg = json.loads((run / "info.json").read_text())
-        if cfg["seed"] != seed or cfg["config"] != dict(ref, model=dict(ref["model"], clip=4, joint=joint)):
+        if cfg["seed"] != seed or cfg["config"] != dict(ref, model=dict(ref["model"], clip=clip, joint=joint)):
             raise ValueError(f"{run} does not match the reference")
     exams = {}
     for name in EXAMS:
@@ -159,9 +167,11 @@ def evaluate(out, reference, seed, follow):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--out", type=Path, default=DATA / "exp_00156")
+    parser.add_argument("--out", type=Path)
     parser.add_argument("--reference", type=Path, default=DATA / "exp_00154")
     parser.add_argument("--seed", type=int, choices=(1, 2), required=True)
     parser.add_argument("--follow", action="store_true")
+    parser.add_argument("--frame-joint", action="store_true", help="score vm-00157's one-frame joint control")
     args = parser.parse_args()
-    evaluate(args.out, args.reference, args.seed, args.follow)
+    out = args.out or DATA / ("exp_00157" if args.frame_joint else "exp_00156")
+    evaluate(out, args.reference, args.seed, args.follow, args.frame_joint)
