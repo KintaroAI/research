@@ -1,6 +1,6 @@
 # vm-00173 — Breakout — A second decoder
 
-**Complete, pending tag · 2026-12-16.** Source pending · [Task 00187](../tasks/00187-court-decoder.md) · [Makefile](Makefile) · [Model](../dev/decoder_wm.py)
+**Complete · 2026-12-16.** Source `exp/vm-00173` · [Task 00187](../tasks/00187-court-decoder.md) · [Makefile](Makefile) · [Model](../dev/decoder_wm.py)
 
 **The extra decoder gave a promising average on Breakout, but the two seeds disagreed.** When a second decoder learned changes between consecutive images, the main decoder placed **63.5%** of balls within two pixels at +16. A second decoder trained to repeat the image gave **35.8%**. The original single decoder gave **56.0%**. We average six saves from 35k to 60k.
 
