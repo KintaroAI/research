@@ -17,6 +17,7 @@ Options, tools, results and pitfalls, by experiment. Find an entry and read only
 - Reconstructing before forecasting (vm-00164)
 - Gradually increasing the forecast horizon (vm-00165)
 - Spatial compression at a fixed latent and token count (vm-00166)
+- Perturbing observations during training (vm-00167)
 
 ## Entries
 
@@ -152,3 +153,8 @@ another system can change the resulting weights even with the same seeds.
   - `grid_wm.py --grid_size 2` uses pixel shuffle to spread each cell over four tokens. `--grid_size 8` uses pixel unshuffle to group four cells per token. Every clip has 1,024 values feeding 16 transformer tokens of width 64.
   - The transformer starts with the same weights across designs. The encoder and decoder change in depth, width, grouping and receptive field. Their individual parameter counts are within 0.18% of Eight. Attribute differences to the full designs.
   - Keep the 4 × 4 grid. At +16 it placed 19.9% of food discs within two pixels. The 2 × 2 model reached 2.2% and trailed on both seeds. The 8 × 8 model reached 16.8% and its comparison with 4 × 4 changed direction by seed.
+
+- **[Perturbing observations during training](../00167-input-regularization/README.md)** (task 00181, vm-00167, 2026-12-16).
+  - `regular_wm.py --perturb mask` zeros individual observed tokens with probability 1/16. `--perturb jitter` adds Gaussian noise of standard deviation 0.05. Apply to the observed history and residual base only. Both evaluate cleanly with a deterministic single pass.
+  - `make probe` uses `regular_probe.py` to perturb only the six initial grids. It shares masks and offsets across both seeds and all models. At 60k, masking the test input cost 1.3 points at +8 for Mask and 16.8 for Eight, averaged over seeds. `probe.npz` stores per-disc results and `probe.md` reports changes from clean.
+  - Masking 1 in 16 observed tokens during training improved clean position accuracy from 60.3% to 65.6% at +8 and from 19.9% to 24.6% at +16. Both seeds cleared the threshold, including all six checkpoint omissions. This is a candidate for a longer run.
