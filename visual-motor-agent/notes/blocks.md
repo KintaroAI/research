@@ -24,6 +24,7 @@ Options, tools, results and pitfalls, by experiment. Find an entry and read only
 - Breakout — Forecast length (vm-00171)
 - Breakout — Correcting the same forecast (vm-00172)
 - Breakout — A second decoder (vm-00173)
+- Breakout — Reconstruction before prediction (vm-00174)
 
 ## Entries
 
@@ -197,3 +198,8 @@ another system can change the resulting weights even with the same seeds.
   - `decoder_wm.py --target change` uses the scaled signed frame difference. `--target repeat` uses a duplicate image target and the same additional parameter count. Both add auxiliary reconstruction and prediction errors with weight 0.5. The main decoder supplies all scored forecasts.
   - The slow start of one Repeat run dominated the average. Check the paired learning curves before interpreting a large difference between auxiliary losses.
   - An extra decoder for frame changes reached 63.5% ball accuracy at +16, compared with 56.0% for one decoder. It gained 17.1 points on one seed and lost 2.1 on the other. Neither world showed a consistent gain.
+
+- **[Breakout — Reconstruction before prediction](../00174-court-pretrain/README.md)** (task 00188, vm-00174, 2026-12-16).
+  - `pretrain_wm.py --after adapt` starts joint updates at tick 10,001. `--after freeze` trains the predictor alone with fixed image weights after that point. Both pretrained models start with identical weights by seed, but their independent reconstructions yield different 10k image weights.
+  - Check per-seed accuracy alongside clip counts. A varied output can still omit the ball. Seed 2 of Adapt only recovered varied clips at the last save and still failed at +8 and +16.
+  - Freezing the image encoder and decoder after 10k reconstruction ticks gave zero ball hits at +8 on Breakout, versus 72.9% for joint training from the start. Continuing joint training after pretraining worked on only one seed.

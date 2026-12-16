@@ -16,6 +16,9 @@ Numbers are **percentage points** relative to the named reference. Positive valu
 | Second decoder · [Discs](../00163-second-decoder/README.md) / [Court](../00173-court-decoder/README.md) | Change minus Eight | -0.03 | +5.56 | -0.37 | +7.52 |
 |  | Repeat minus Eight | +1.01 | -21.78 | +0.67 | -20.17† |
 |  | Change minus Repeat | -1.04 | +27.34 | -1.04 | +27.69 |
+| Pretraining · [Discs](../00164-pretrain/README.md) / [Court](../00174-court-pretrain/README.md) | Adapt minus Eight | +0.11 | -31.06 | -0.57 | -22.19 |
+|  | Freeze minus Eight | **-17.52** | **-72.86** | **-8.74**† | **-55.96** |
+|  | Adapt minus Freeze | **+17.63** | +41.80 | +8.17 | +33.77 |
 
 Eight predicts eight frames per pass from 24 observed frames. It trains for 60k world ticks. Single uses the same approach with checkpoints through 120k ticks. Both feed back their own predicted grids during evaluation. Each trained model receives the same number of world ticks as its reference. Training and inference costs vary.
 

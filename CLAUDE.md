@@ -12,7 +12,7 @@ There are four topics. Each is a directory with its own `README.md` (overview, c
 
 | Topic | What it is | State | Latest experiment |
 |---|---|---|---|
-| `visual-motor-agent/` | One universal next-token model (pixels, body, moves) living one life and learning online; C++/CUDA model, Python worlds, small PyTorch models beside it | **Active** since 2026-10-23 | vm-00173 (2026-12-16). A second decoder for frame changes gave inconsistent results across seeds on Breakout and Discs. |
+| `visual-motor-agent/` | One universal next-token model (pixels, body, moves) living one life and learning online; C++/CUDA model, Python worlds, small PyTorch models beside it | **Active** since 2026-10-23 | vm-00174 (2026-12-16). Freezing after reconstruction training hurt both worlds. On Breakout the frozen models placed no balls correctly eight ticks ahead. |
 | `thalamus-sorter/` | Topographic maps from temporal correlation; clusters wired to columns, a feedback loop, a forage benchmark | Parked | ts-00028 (2026-11-14); before it ts-00027 (April) |
 | `column/` | A soft winner-take-all cell with Hebbian learning and no backprop (a cortical minicolumn model) | Parked since 2026-03-18 | 00016 |
 | `llm-fundamentals/` | GPT-2 training in raw CUDA/C: banded sparsity, grokking, sequential evaluation, fact memorization | Parked since 2026-11-12 | 00021 |
@@ -23,7 +23,7 @@ All current work is in `visual-motor-agent/`. Its `CLAUDE.md` has the owner's st
 
 - **The world model first, and watching first** (the owner, 2026-11-26). Prediction, dream and memory are improved before anything else, for now without the model's own moves or decisions: it watches worlds that move by themselves (moving discs; the Breakout court played by a script). Two models are compared by measures that do not depend on their parts, never by the loss (`visual-motor-agent/dev/wm_measures.py`; `visual-motor-agent/ARCHITECTURE.md` section 15).
 - **The plan being followed** is `visual-motor-agent/ARCHITECTURE.md` section 16. The carried state was first tried in vm-00152 and revisited with video clips in vm-00168.
-- **[vm-00173](visual-motor-agent/00173-court-decoder/README.md).** An extra decoder for frame changes reached 63.5% ball accuracy at +16, compared with 56.0% for one decoder. It gained 17.1 points on one seed and lost 2.1 on the other. Neither world showed a consistent gain.
+- **[vm-00174](visual-motor-agent/00174-court-pretrain/README.md).** Freezing the image encoder and decoder after 10k reconstruction ticks gave zero ball hits at +8 on Breakout, versus 72.9% for joint training from the start. Continuing joint training after pretraining worked on only one seed.
 - **Forecasts.** The owner approved the ten overnight experiments on 2026-12-15, starting with vm-00161. On 2026-12-16 the owner also requested the matching Breakout experiments. Other experiments still need the owner's word.
 - **The default agent** of `visual-motor-agent` is `dev/configs/U_agent.json` (vm-00101's TT, since 2026-11-22). Experiments in the food worlds start from it. Where it stands, its reference numbers and known limits: `visual-motor-agent/README.md`, section Current state.
 - **The history, one paragraph per experiment since 2026-11-26:** `visual-motor-agent/notes/focus-log.md`. One row per experiment: the Progress table of `visual-motor-agent/README.md`.
