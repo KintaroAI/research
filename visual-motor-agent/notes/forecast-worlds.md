@@ -1,0 +1,28 @@
+# Which changes helped in both worlds?
+
+Each comparison uses the same model change and training budget in two worlds. We trained a fresh network in each world and measured how often it located the target within two pixels. The one [joint experiment](../00170-two-worlds/README.md) tests whether the same weights can forecast both worlds.
+
+## Changes in position accuracy
+
+Numbers are **percentage points** relative to the named reference. Positive values favor the first method. Each column averages two training seeds, four exam recordings and the six comparison checkpoints for each experiment. Bold values cleared the planned threshold in either direction, at least three points on both seeds in the same three or more exams. A dagger (†) means at least one of the six checks that left out a checkpoint changed the decision. Plain numbers are unresolved.
+
+| Question and reports | Method minus reference | Food +8 | Ball +8 | Food +16 | Ball +16 |
+|---|---|---:|---:|---:|---:|
+| Length · [Discs](../00161-forecast-length/README.md) / [Court](../00171-court-length/README.md) | Four minus Eight | +1.23 | +1.72 | +1.04 | -2.31 |
+|  | Sixteen minus Eight | -9.62 | **-45.11** | -9.60 | **-47.51** |
+
+Eight predicts eight frames per pass from 24 observed frames. It trains for 60k world ticks. Single uses the same approach with checkpoints through 120k ticks. Both feed back their own predicted grids during evaluation. Each trained model receives the same number of world ticks as its reference. Training and inference costs vary.
+
+## The same architecture on different scenes
+
+The baseline predicts a 64 × 64 grey image at each tick. The horizons below count from the last observation. A missing detection counts as a miss. We evaluate two food discs at every start and only whole, active balls. The paddle is tracked separately. The objects and backgrounds differ, so compare each change with its own reference in the table above.
+
+| Position within two pixels, 35k–60k (%) | +8 | +16 | +32 | +64 | +100 |
+|---|---:|---:|---:|---:|---:|
+| [Food discs](../00161-forecast-length/README.md) | 60.3 | 19.9 | 2.5 | 0.4 | 0.3 |
+| [Ball](../00171-court-length/README.md) | 72.9 | 56.0 | 27.5 | 7.5 | 3.2 |
+| [Paddle](../00171-court-length/README.md) | 98.2 | 94.2 | 75.3 | 38.2 | 21.2 |
+
+For a visual comparison, open `~/data/research/visual-motor-agent/exp_00171/videos/eight_worlds.mp4`. Each row shows the real scene and both training seeds at 60k. Outlines mark true locations. The examples come from recording 3001 and the two worlds use different scenes.
+
+The reports include the secondary comparisons, per-seed checks, model settings and reproduction commands. These are exploratory results from two training seeds. The final exam remains closed.

@@ -144,6 +144,43 @@ class BreakoutWorld:
         self._serve(np.arange(n))
         self._frame = None
 
+    def _state_fields(self):
+        names = ("t", "paddle", "ball", "vel", "live", "wait", "hunger", "restlessness",
+                 "cum_move", "hits", "misses", "food_seen")
+        if self.config.auto_lag:
+            names += ("seen_x", "seen_live")
+        if self.config.bricks:
+            names += ("layout", "alive", "bricks_hit", "clears", "pref_hit", "pref_stand")
+        return names
+
+    def get_state(self) -> Dict[str, Any]:
+        """Save a complete tick boundary, including the paddle's delayed observations."""
+        state = dict(config=dataclasses.asdict(self.config), rng=self.rng.bit_generator.state)
+        if self.config.bricks:
+            state["brng"] = self.brng.bit_generator.state
+        for key in self._state_fields():
+            value = getattr(self, key)
+            state[key] = value.copy() if isinstance(value, np.ndarray) else value
+        return state
+
+    def set_state(self, state: Dict[str, Any]) -> None:
+        """Resume in a matching world. Do not share arrays or the cached image with the checkpoint."""
+        if state["config"] != dataclasses.asdict(self.config):
+            raise ValueError("Different Breakout settings")
+        for key in self._state_fields():
+            expected = getattr(self, key)
+            value = state[key]
+            if isinstance(expected, np.ndarray):
+                if value.shape != expected.shape or value.dtype != expected.dtype:
+                    raise ValueError(f"Different shape or type for {key}")
+        for key in self._state_fields():
+            value = state[key]
+            setattr(self, key, value.copy() if isinstance(value, np.ndarray) else value)
+        self.rng.bit_generator.state = state["rng"]
+        if self.config.bricks:
+            self.brng.bit_generator.state = state["brng"]
+        self._frame = None
+
     # ------------------------------------------------------------------ the ball
     def _serve(self, idx) -> None:
         c = self.config

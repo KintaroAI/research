@@ -63,7 +63,7 @@ def scores_image(scores, path):
                     value = row.mean() if h < 5 else row[-1]
                     draw.rectangle((x, top, x + 94, top + 31), fill=R.matplotlib.colors.to_hex(palette(value)))
                     draw.text((x + 47, top + 16), f"{value:.1%}", font=V.font(15), anchor="mm",
-                              fill="white" if value > .72 else "#0a1f33")
+                              fill="white" if value > .79 else "black")
     draw.text((20, 754), "At the last checkpoint each model has seen 120k ticks of the tested world.",
               fill=R.MUTED_INK, font=V.font(15))
     draw.text((20, 778), "On the court, Separate is Sequence before it switched to discs.",

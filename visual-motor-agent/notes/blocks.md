@@ -21,6 +21,7 @@ Options, tools, results and pitfalls, by experiment. Find an entry and read only
 - Persistent tokens beside the observed clips (vm-00168)
 - A second input for scripted camera motion (vm-00169)
 - Interleaving two watched worlds (vm-00170)
+- Breakout — Forecast length (vm-00171)
 
 ## Entries
 
@@ -178,3 +179,9 @@ another system can change the resulting weights even with the same seeds.
   - `worlds_train.py --schedule` trains one Eight model on two streams. Mixed alternates individual ticks starting with Breakout. Sequence trains on the court first, then the discs. Each stream has its own frame history and replay. The model receives no world label. The optimizer continues through the switch.
   - `worlds_eval.py` compares both models with Sequence’s pre-switch court checkpoints and vm-00159 Four on discs. `worlds_check.py` verifies the stream hashes, replay, initial weights and scores. `worlds_media.py` makes both movies and the court retention figure. Only the endpoint matches all three methods for ticks seen in each world.
   - Alternating worlds let one model forecast both. At 240k it located 84.0% of balls and 28.1% of food discs at +16. Switching entirely from the court to discs took ball accuracy from 86.4% at the switch to zero at every later exam checkpoint.
+
+- **[Breakout — Forecast length](../00171-court-length/README.md)** (task 00185, vm-00171, 2026-12-16).
+  - `court.mk` pairs the Discs procedures with `configs/W1_breakout.json` and `auto_lag=6`. The court observer receives only the pixels. `world/breakout_world.py` preserves the lag history and random state across restarts. See `tests/test_breakout_resume.py`.
+  - `court_eval.py`, `court_tables.py` and `court_check.py` use eligible whole, active balls. A straight line also requires the ball visible on both input frames. The paddle and pixel error can look good long after the model has lost the ball.
+  - `court_media.py` makes the matching plots and movies. `court_pair_media.py` shows both worlds at 60k. `court_compare.py` reads the two sets of decisions and checks the pair names and offsets. [Cross-world results](forecast-worlds.md) collect the matched changes.
+  - Eight frames per pass located 56.0% of Breakout balls at +16, versus 8.5% for sixteen frames. Both seeds favored Eight. Four reached 53.7% and the seeds disagreed. Eight remains the reference for both worlds.
