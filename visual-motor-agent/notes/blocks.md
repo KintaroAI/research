@@ -16,6 +16,7 @@ Options, tools, results and pitfalls, by experiment. Find an entry and read only
 - A second decoder for changes between frames (vm-00163)
 - Reconstructing before forecasting (vm-00164)
 - Gradually increasing the forecast horizon (vm-00165)
+- Spatial compression at a fixed latent and token count (vm-00166)
 
 ## Entries
 
@@ -146,3 +147,8 @@ another system can change the resulting weights even with the same seeds.
   - `progressive_wm.py --curriculum ramp` trains one block for 60k ticks and then gradually increases two-block updates. `--curriculum always` trains both from the first full window. Feedback uses predicted codes and carries gradients. `make reference` rescores the historical vm-00159 Four model as Single.
   - `--resume` uses `state_00060000.pt` or `state_00120000.pt` with the matching configuration and a fresh output directory. `progressive_check.py` verifies the replay draws and optimizer counts. Keep the training state alongside the small evaluation checkpoints.
   - Introducing feedback gradually reached 29.0% food position accuracy at +16, compared with 20.7% for feedback from the start and 29.8% for one-block training. The lead over immediate feedback held in three of six omissions. The gradual schedule lowered pixel error versus one block.
+
+- **[Spatial compression at a fixed latent and token count](../00166-spatial-compression/README.md)** (task 00180, vm-00166, 2026-12-16).
+  - `grid_wm.py --grid_size 2` uses pixel shuffle to spread each cell over four tokens. `--grid_size 8` uses pixel unshuffle to group four cells per token. Every clip has 1,024 values feeding 16 transformer tokens of width 64.
+  - The transformer starts with the same weights across designs. The encoder and decoder change in depth, width, grouping and receptive field. Their individual parameter counts are within 0.18% of Eight. Attribute differences to the full designs.
+  - Keep the 4 × 4 grid. At +16 it placed 19.9% of food discs within two pixels. The 2 × 2 model reached 2.2% and trailed on both seeds. The 8 × 8 model reached 16.8% and its comparison with 4 × 4 changed direction by seed.
