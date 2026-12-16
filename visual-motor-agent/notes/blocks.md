@@ -14,6 +14,7 @@ Options, tools, results and pitfalls, by experiment. Find an entry and read only
 - How far to predict in one pass (vm-00161)
 - Refining the same forecast (vm-00162)
 - A second decoder for changes between frames (vm-00163)
+- Reconstructing before forecasting (vm-00164)
 
 ## Entries
 
@@ -134,3 +135,8 @@ another system can change the resulting weights even with the same seeds.
   - `decoder_wm.py --target change` or `--target repeat` adds a second decoder after initializing the shared model. Reconstruct frames 2–32 on this branch and train on all eight predicted frames. Each extra loss carries weight 0.5.
   - The change target is `(1 + x[t] - x[t-1]) / 2`. It covers the transition across the observation boundary. At inference the regular decoder alone reads the predicted grids. A second image target controls for additional weights and an extra learning signal. The two signals can differ in scale.
   - Predicting frame changes with a second decoder gave 19.5% food position accuracy at +16. A second image decoder gave 20.6% and the original single decoder 19.9%. The ranking switched across seeds. Keep the single decoder for the reference model.
+
+- **[Reconstructing before forecasting](../00164-pretrain/README.md)** (task 00178, vm-00164, 2026-12-16).
+  - `pretrain_wm.py --after adapt` or `--after freeze` trains the encoder and decoder on reconstruction through tick 10,000. The transformer learns on ticks 10,001–60,000. Freeze holds the decoder weights fixed while letting pixel gradients reach the transformer.
+  - Equal initial weights and inputs did not give identical encoder and decoder weights at 10k. To isolate the switch itself, branch twice from one saved optimizer, model, replay, world and random state. Compare early variation with `forecast.npz` fields `unique` and `spread` alongside the position score.
+  - Keep training the encoder and decoder. After reconstruction pretraining, continuing to adapt them reached 60.4% at +8 and freezing them reached 42.8%. Joint training from the beginning reached 60.3%. The pretrained runs began forecasting from different learned weights.

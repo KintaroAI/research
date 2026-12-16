@@ -793,7 +793,7 @@ def load(path, device="cpu"):
 
 
 def life(config, seed, out, steps=60000, device=None, log_every=1000, save_every=10000, env_set=None,
-         model_factory=Model, **cfg):
+         model_factory=Model, step_fn=None, **cfg):
     """One watching life. Returns the model. env_set (task 00160): settings of the config's world to change
     ({"slow": 4}: the disc world slowed 4 times, task 00154)."""
     from world import make_config, make_world
@@ -892,7 +892,10 @@ def life(config, seed, out, steps=60000, device=None, log_every=1000, save_every
                     batch = mem[(torch.tensor(starts, device=device)[:, None] + torch.arange(-G, sample, device=device)).clamp_(min=0)]
                 else:
                     batch = torch.stack([mem[s:s + sample] for s in starts])
-                p, cd, px = update(model, opt_ae, opt_p, batch, G)
+                if step_fn is None:
+                    p, cd, px = update(model, opt_ae, opt_p, batch, G)
+                else:
+                    p, cd, px = step_fn(tick, model, opt_ae, opt_p, batch, G)
                 acc["paint"], acc["code"], acc["pix"], acc["up"] = acc["paint"] + p, acc["code"] + cd, acc["pix"] + px, acc["up"] + 1
                 for k in also:
                     acc[k] += model.last.get(k, 0.0)
