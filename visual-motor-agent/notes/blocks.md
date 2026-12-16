@@ -8,6 +8,7 @@ Options, tools, results and pitfalls, by experiment. Find an entry and read only
 - The block against the step-by-step dreamer at equal time (vm-00155)
 - Predicting video four frames per grid (vm-00156)
 - One frame per grid under joint training (vm-00157)
+- Eight frames per grid with the GPUs swapped (vm-00158)
 
 ## Entries
 
@@ -92,4 +93,10 @@ another system can change the resulting weights even with the same seeds.
   - `latent_wm.py life --tokens 16 --block 8 --wide 1 --clip 1 --joint 1` uses BW's weights at birth. Only the future pixel loss adds a gradient to the encoder and decoder. Match the forecast horizon when checking GPU outputs. The same predicted grids can decode one grey level apart if the batch size changes.
   - `clip_eval.py --frame-joint` scores the new runs. Pass `--clips` with the path to vm-00156 to `clip_tables.py`, `clip_check.py` and `clip_media.py` to compare both training rules at one and four frames per grid. All runs use the same tick-8 and tick-16 frames from 16-tick forecasts.
   - Two 60k-tick runs. At tick 8 Frame joint held 16.3% and 55.4% of food on seeds 1 and 2, Clip joint 59.4% and 56.7%. The improvement on seed 2 fell below three points on every exam. Both the effect of compression with joint training and that of joint training with one frame per grid were unresolved at ticks 8 and 16.
-  - `clip_motion.py` reruns the straight-path check on saved weights. At tick 8 on the working exam, detected food discs in Frame joint on seed 1 lagged 2.36 px and drifted sideways by 3.03 px on average. Both seeds chose the correct food direction on every matched pair. The cause of the split is unknown. Each seed had its own world and GPU. See the [Makefile](../00157-one-frame-joint/Makefile). Data and video are under `exp_00157/`.
+  - `clip_motion.py` reruns the straight-path check on saved weights. At tick 8 on the working exam, detected food discs in Frame joint on seed 1 lagged 2.36 px and drifted sideways by 3.03 px on average. Both seeds chose the correct food direction on every matched pair. The cause of the split is unknown. Each seed had its own world and GPU. See [vm-00158](../00158-eight-frame-joint/README.md) for the one-frame repeat on the other cards. See the [Makefile](../00157-one-frame-joint/Makefile). Data and video are under `exp_00157/`.
+
+- **[Eight frames per grid with the GPUs swapped](../00158-eight-frame-joint/README.md)** (task 00172, vm-00158, 2026-12-15).
+  - `--clip 8 --block 8 --wide 1 --tokens 16 --joint 1` gives three observed grids and one predicted grid. The joint one-frame repeat and this model share a card per seed. Under PCI bus ordering, seed 1 now uses card 0 and seed 2 uses card 1.
+  - `clip_eval.py --experiment 158` scores Swap and Eight. The control replays a complete reconstructed clip for Eight. Pass both `--frames` (vm-00157) and `--clips` (vm-00156) to the table, recount and media tools. The plots separate seeds. `clip_motion.py --swapped` checks straight paths and `clip_activity.py` reads variation across scenes at fixed locations. See the [Makefile](../00158-eight-frame-joint/Makefile).
+  - At tick 8 the one-frame seed gap shrank from 39.0 to 11.6 points after swapping GPUs. It persisted on every exam. These repeats also changed GPU sharing. Eight frames per grid gained 7.8 points on seed 1 and lost 6.8 on seed 2 against the new one-frame runs, with 57% less peak tensor memory. Eight versus one remained unresolved at both horizons. Four versus eight spans different GPU assignments.
+  - On seed 2 the eight-frame model gave the same rounded forecast for 256 different working starts at every 5k save from 5k to 20k. At 25k it gave 256 distinct clips without intervention. When a model seems stuck, check variation at each grid position across inputs. Different cells can have different values even if every scene has the same code. Data and video are in `exp_00158/`.

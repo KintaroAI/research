@@ -224,7 +224,9 @@ Keep Clip joint as the working configuration. The most informative follow-up wou
 repeat the two joint configurations on the same seeds with the GPU assignments
 exchanged. This would check whether the extreme split recurs, since training seed,
 world and GPU were paired here. Further independent seeds would help estimate how
-often a run like seed 1 occurs.
+often a run like seed 1 occurs. The [follow-up](../00158-eight-frame-joint/README.md) repeated
+the one-frame runs on the other GPUs and trained eight frames per grid on those cards.
+The one-frame gap shrank from 39.0 to 11.6 points at tick 8.
 
 ## Reproduction
 

@@ -1,4 +1,4 @@
-"""vm-00156 and vm-00157. Read every forecast on the same starts as vm-00154.
+"""vm-00156 through vm-00158. Read every forecast on the same starts as vm-00154.
 
 One worker per GPU, one training seed per worker. Only the four named exams can be built.
 The NPZ retains per-disc readings for re-counting. A JSON file marks a complete score.
@@ -22,10 +22,17 @@ STEPS = tuple(range(35000, 60001, 5000))
 TICKS = (1, 2, 4, 8, 16)
 H = 16
 ARMS = ("BW", "Clip", "Joint", "SD")
+# Training runs scored here, keyed by experiment. Each pair is (frames per grid, joint).
+MODELS = {156: {"Clip": (4, 0), "Joint": (4, 1)}, 157: {"Frame": (1, 1)},
+          158: {"Swap": (1, 1), "Eight": (8, 1)}}
 
 
-def run_folders(out, reference, clips=None):
-    """With the vm-00156 results supplied separately, OUT contains the one-frame joint control."""
+def run_folders(out, reference, clips=None, frames=None):
+    """Resolve archived runs separately from the new runs in OUT."""
+    if frames is not None:
+        if clips is None:
+            raise ValueError("vm-00158 needs both --clips and --frames")
+        return dict(Frame=frames, Swap=out, Joint=clips, Eight=out)
     if clips is not None:
         return dict(BW=reference, Frame=out, Clip=clips, Joint=clips)
     return dict(BW=reference, Clip=out, Joint=out, SD=reference)
@@ -71,15 +78,16 @@ def centres(exam, e, s, frames, ticks):
 
 @torch.no_grad()
 def controls(model, exam, e, s, forecast):
-    """Hold the last reconstruction still, and separately replay the last four reconstructed frames."""
-    observed = exam.frames[e[:, None], s[:, None] + np.arange(-3, 1)]
+    """Hold the last reconstruction still and replay one complete clip (four frames for the old control)."""
+    length = max(4, model.clip)
+    observed = exam.frames[e[:, None], s[:, None] + np.arange(1 - length, 1)]
     device = next(model.parameters()).device
     codes = model.codes(torch.from_numpy(observed).to(device))
     last = (255 * model.paint(codes)).round().byte().cpu().numpy()
-    cd, cf, area = centres(exam, e, s - 4, last, range(1, 5))
+    cd, cf, area = centres(exam, e, s - length, last, range(1, length + 1))
     real, _ = W.real(exam, e, s, H)
     still = np.broadcast_to(last[:, -1:], real.shape)
-    loop = np.tile(last, (1, H // 4, 1, 1))
+    loop = np.tile(last, (1, H // length, 1, 1))
     out = dict(rec_dist=cd, rec_found=cf, rec_area=area, rec_sq=W.sq(last, observed), sq=W.sq(forecast, real))
     for label, alternative in (("still", still), ("loop", loop)):
         out[label + "_sq"] = W.sq(alternative, real)
@@ -121,8 +129,8 @@ def latest_closed(run):
     return json.loads(rows[-1])["step"] - 1 if rows and rows[-1].endswith("}") else 0
 
 
-def evaluate(out, reference, seed, follow, frame_joint=False):
-    models = {"Frame": (1, 1)} if frame_joint else {"Clip": (4, 0), "Joint": (4, 1)}
+def evaluate(out, reference, seed, follow, experiment):
+    models = MODELS[experiment]
     runs = [out / f"{arm}_s{seed}" for arm in models]
     ref = json.loads((reference / f"BW_s{seed}/info.json").read_text())["config"]
     for run, (clip, joint) in zip(runs, models.values()):
@@ -171,7 +179,10 @@ if __name__ == "__main__":
     parser.add_argument("--reference", type=Path, default=DATA / "exp_00154")
     parser.add_argument("--seed", type=int, choices=(1, 2), required=True)
     parser.add_argument("--follow", action="store_true")
-    parser.add_argument("--frame-joint", action="store_true", help="score vm-00157's one-frame joint control")
+    group = parser.add_mutually_exclusive_group()
+    group.add_argument("--experiment", type=int, choices=MODELS, default=156)
+    group.add_argument("--frame-joint", action="store_const", dest="experiment", const=157,
+                       help="alias for --experiment 157")
     args = parser.parse_args()
-    out = args.out or DATA / ("exp_00157" if args.frame_joint else "exp_00156")
-    evaluate(out, args.reference, args.seed, args.follow, args.frame_joint)
+    out = args.out or DATA / f"exp_{args.experiment:05d}"
+    evaluate(out, args.reference, args.seed, args.follow, args.experiment)

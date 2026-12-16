@@ -10,6 +10,7 @@ torch = pytest.importorskip("torch")
 DEV = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(DEV))
 import clip_eval as C
+import clip_activity as A
 import clip_tables as T
 
 
@@ -58,7 +59,44 @@ def test_frame_joint_comparison(tmp_path):
     assert T.interaction(values) == pytest.approx(0.)
 
 
-@pytest.mark.parametrize("clip, control", [(4, "loop"), (1, "still")])
+def test_swapped_models_and_seed_rule(tmp_path):
+    base, clips, old, new = (tmp_path / str(i) for i in (154, 156, 157, 158))
+    assert C.MODELS[158] == {"Swap": (1, 1), "Eight": (8, 1)}
+    assert C.run_folders(new, base, clips, old) == dict(Frame=old, Swap=new, Joint=clips, Eight=new)
+    with pytest.raises(ValueError):
+        C.run_folders(new, base, frames=old)
+    gaps = np.full((4, 2), .03)
+    gaps[0, 0] = gaps[1, 1] = -.9
+    assert T.seed_pattern(gaps) == T.seed_pattern(-gaps) == "recurs"
+    gaps[:, 1] *= -1
+    assert T.seed_pattern(gaps) == T.seed_pattern(-gaps) == "reverses"
+    gaps[2, 1] = -.029
+    assert T.seed_pattern(gaps) == "unresolved"
+    gaps[0] = np.nan
+    with pytest.raises(ValueError):
+        T.seed_pattern(gaps)
+
+
+def test_area_when_every_disc_is_missing(capsys):
+    # Two discs, two starts, two ticks. Detections only at tick 1.
+    area = np.array([[[.8, 1.], [1.1, .9]], [[1.8, 1.], [1.2, 1.]]])
+    seen = np.zeros_like(area, dtype=bool)
+    seen[0, :, 0] = True
+    values = T.area_by_tick(area, seen)
+    np.testing.assert_allclose(values, [.95, np.nan])
+    T.table("Area", [1, 2], [values])
+    assert "| 0.9500 | — |" in capsys.readouterr().out
+
+
+def test_variation_counts_scenes_not_spatial_patterns():
+    repeated = torch.arange(8).reshape(1, 2, 2, 2).repeat(3, 1, 1, 1)
+    assert A.spread(repeated) == 0 and A.distinct(repeated) == 1
+    varied = repeated + torch.tensor([-1, 0, 1])[:, None, None, None]
+    assert A.spread(varied) == pytest.approx(np.sqrt(2 / 3))
+    assert A.distinct(varied) == 3
+
+
+@pytest.mark.parametrize("clip, control", [(4, "loop"), (1, "still"), (8, "loop")])
 def test_zero_residual_and_perfect_reconstruction(tmp_path, clip, control):
     torch.manual_seed(1)
     env = json.loads((DEV / "configs/W1_discs.json").read_text())["env"]
