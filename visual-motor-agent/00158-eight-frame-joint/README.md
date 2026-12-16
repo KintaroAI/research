@@ -1,6 +1,6 @@
 # vm-00158 — Eight frames per grid with the GPUs swapped
 
-**Complete, pending tag · 2026-12-15.** [Task 00172](../tasks/00172-eight-frame-joint.md) · [Makefile](Makefile)
+**Complete · 2026-12-15.** Source `exp/vm-00158` · [Task 00172](../tasks/00172-eight-frame-joint.md) · [Makefile](Makefile)
 
 **The weaker seed stayed weaker after we swapped GPUs, but most of the gap disappeared.**
 For one frame per grid, the share of food discs located within two pixels at tick 8
