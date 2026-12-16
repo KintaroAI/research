@@ -1,6 +1,6 @@
 # vm-00161 — How far to predict in one pass
 
-**Complete, pending tag · 2026-12-15.** Source pending · [Task 00175](../tasks/00175-forecast-length.md) · [Makefile](Makefile) · [Model](../dev/latent_wm.py)
+**Complete · 2026-12-15.** Source `exp/vm-00161` · [Task 00175](../tasks/00175-forecast-length.md) · [Makefile](Makefile) · [Model](../dev/latent_wm.py)
 
 **Keep forecasting eight frames at a time.** Asking for 16 frames in one call did not improve the position forecast at +16. Across the six saves from 35k to 60k, Sixteen placed **10.3%** of food discs within two pixels. Eight placed **19.9%** and Four **20.9%**.
 
