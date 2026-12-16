@@ -28,6 +28,7 @@ Options, tools, results and pitfalls, by experiment. Find an entry and read only
 - Breakout — Gradual feedback (vm-00175)
 - Breakout — Spatial compression (vm-00176)
 - Breakout — Masking and noise (vm-00177)
+- Breakout — Persistent tokens (vm-00178)
 
 ## Entries
 
@@ -221,3 +222,9 @@ another system can change the resulting weights even with the same seeds.
   - `regular_wm.py --perturb mask` zeroes each observed token with probability 1/16 in training. `--perturb jitter` adds Gaussian noise per value. Reconstruction and targets stay clean. Ordinary inference is unchanged.
   - `court_perturb.py` applies fixed paired draws to the initial six grids at 60k and compares each score with the same model’s clean predictions. The probe pools eligible starts, while the main table gives each exam equal weight. A smaller effect at the last save leaves the size of the long-run gain open.
   - Hiding one in sixteen observed tokens on average during training improved clean +16 accuracy from 56.0% to 72.1% on the Breakout ball and from 19.9% to 24.6% on food discs. The +8 and +16 leads in both worlds survived every checkpoint omission.
+
+- **[Breakout — Persistent tokens](../00178-court-memory/README.md)** (task 00192, vm-00178, 2026-12-16).
+  - `memory_wm.py --memory carry` updates 16 recurrent tokens from the whole history. `--memory recent` rebuilds them from the last six grids. In `court_memory.py` the gap is additional to 64 observations. The comparison with Single uses predicted grids through the gap and differs in training and architecture.
+  - The scene test at 120k compares the full predicted image with two futures. With 32 missing frames, Carry still places most paddles but few balls. Check target-specific scores even when whole-scene preferences and swap tests are strong.
+  - `court_memory_media.py` verifies the recurrent clip hashes and Single’s pixel errors against two possible futures before drawing the gap panels.
+  - After 32 missing frames, carried memory located 71.1% of paddles but just 1.1% of balls at +40. Rolling the model’s predictions forward instead reached 39.8% on the ball. The recurrent state still identified the correct scene 90.8% of the time at 120k.

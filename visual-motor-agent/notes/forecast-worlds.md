@@ -26,10 +26,15 @@ Numbers are **percentage points** relative to the named reference. Positive valu
 |  | Fine minus Eight | -4.85 | +3.16 | -3.15 | -1.55 |
 | Inputs · [Discs](../00167-input-regularization/README.md) / [Court](../00177-court-regularization/README.md) | Mask minus Eight | **+5.24** | **+12.05** | **+4.72** | **+16.06** |
 |  | Jitter minus Eight | +0.71 | -21.18 | +0.14 | -14.48 |
+| Memory · [Discs](../00168-persistent-tokens/README.md) / [Court](../00178-court-memory/README.md) | Carry minus Single | -1.28 | **-10.57**† | -2.12 | -9.45† |
+|  | Recent minus Single | -1.98 | **-14.75** | -2.35 | **-16.51** |
+|  | Carry minus Recent | +0.70 | +4.19 | +0.23 | +7.06 |
 
 Eight predicts eight frames per pass from 24 observed frames. It trains for 60k world ticks. Single uses the same approach with checkpoints through 120k ticks. Both feed back their own predicted grids during evaluation. Each trained model receives the same number of world ticks as its reference. Training and inference costs vary.
 
 Quad trains the same transformer to predict an eight-frame block in four passes. QuadFirst uses those weights and stops after one pass on each block. The comparison with Eight changes the training as well. The comparison with QuadFirst isolates the extra calls at inference.
+
+The memory rows show ordinary forecasts with no gap. The [separate memory test](../00178-court-memory/README.md#comparing-the-worlds) asks what remains eight ticks after 32 missing frames. Its primary comparison uses Recent as the reference.
 
 ## The same architecture on different scenes
 
