@@ -1,6 +1,6 @@
 # vm-00184 · Fast and slow transformers
 
-**Complete, pending tag · 2026-12-17.** Source pending · [Task 00198](../tasks/00198-dual-rate.md) · [Makefile](Makefile)
+**Complete · 2026-12-17.** Source `exp/vm-00184` · [Task 00198](../tasks/00198-dual-rate.md) · [Makefile](Makefile)
 
 **The two-transformer model with guidance beat the original model on the court. Whether the guidance itself caused the gain is unresolved.** Guide located 42.85% of balls at +32, ahead of Eight at 27.49%. Against the matched Parallel control at 33.95%, the gain varied from 2.40 to 15.40 points by seed and was unresolved. Neither new model beat Eight on food. At comparable training time the court ranking depended on the seed.
 
