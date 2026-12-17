@@ -1,6 +1,6 @@
 # vm-00181 · Four passes with and without masking
 
-**Complete, pending tag · 2026-12-17.** Source pending · [Task 00195](../tasks/00195-mask-refine.md) · [Makefile](Makefile)
+**Complete · 2026-12-17.** Source `exp/vm-00181` · [Task 00195](../tasks/00195-mask-refine.md) · [Makefile](Makefile)
 
 **Without masking, four-pass training produced a better first draft on the court. Spending three more passes on that draft at inference showed no clear benefit there.** At +32 the first draft located 73.8% of balls, the fourth 73.3% and the standard one-pass model 66.8%. The masked four-pass model failed to establish the planned advantage over both masking alone and four passes alone in either world. Training took about 2.7 times as long as for a one-pass model.
 
