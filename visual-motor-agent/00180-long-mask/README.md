@@ -1,6 +1,6 @@
 # vm-00180 · Long training with and without masking
 
-**Complete, pending tag · 2026-12-16.** Source pending · [Task 00194](../tasks/00194-long-mask.md) · [Makefile](Makefile)
+**Complete · 2026-12-16.** Source `exp/vm-00180` · [Task 00194](../tasks/00194-long-mask.md) · [Makefile](Makefile)
 
 **Masking raised late +32 ball accuracy from 66.8% to 72.7%. The lead disappeared when we omitted 160k. The +32 food and both +16 comparisons were unresolved.** At 240k alone the ball gap had narrowed to 2.4 percentage points. At +100 the disc forecasts looked different from one another but matched the wrong scene about as often as the right one.
 
