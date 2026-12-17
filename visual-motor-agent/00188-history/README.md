@@ -1,6 +1,6 @@
 # vm-00188 · Compression of older observations
 
-**Complete, pending tag · 2026-12-17.** Source pending · [Task 00202](../tasks/00202-history.md) · [Makefile](Makefile)
+**Complete · 2026-12-17.** Source `exp/vm-00188` · [Task 00202](../tasks/00202-history.md) · [Makefile](Makefile)
 
 **The older frames helped on the court within this architecture.** At +32, adding two summaries of older observations raised ball accuracy from 16.43% to 31.60% against the matched control. The comparison with ordinary Eight at 27.49% remained unresolved, as did the food comparison. One weak control run accounts for much of the gap, though the other seed also benefited.
 
