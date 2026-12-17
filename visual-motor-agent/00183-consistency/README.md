@@ -1,6 +1,6 @@
 # vm-00183 · Consistency between two forecast paths
 
-**Complete, pending tag · 2026-12-17.** Source pending · [Task 00197](../tasks/00197-consistency.md) · [Makefile](Makefile)
+**Complete · 2026-12-17.** Source `exp/vm-00183` · [Task 00197](../tasks/00197-consistency.md) · [Makefile](Makefile)
 
 **Adding a consistency penalty did not reliably improve the forecast in either world.** At +32 the consistency term moved food accuracy from 0.96% to 1.31% and ball accuracy from 27.83% to 28.17%. The two seeds disagreed on the direction in both worlds. At +16 on Discs, a 6.76-point gain on one seed came with a 2.29-point loss on the other.
 
