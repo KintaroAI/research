@@ -121,3 +121,7 @@ The default score archives for Eight are vm-00161 and vm-00171. Recompute their 
 ## Several possible futures
 
 [vm-00189](../00189-futures/README.md) trains [futures_wm.py](../dev/futures_wm.py) with `--objective average` or `winner`. Both route to the most probable branch on each eight-frame step. Passing a random generator samples the next branch instead. Run `make distribution distribution-check` in order after the main scores. [futures_eval.py](../dev/futures_eval.py) saves the +8 candidate images and branch logits, measures exact expected distances, energy and coverage, and generates `videos/futures.mp4`. The distribution score improved on both worlds with all six omissions. The change came mostly from greater diversity. Only the top choice can be used as the model’s deterministic forecast. Hindsight coverage is an upper bound per target. At +32 neither world had a resolved difference.
+
+## Masking in a shared model
+
+[vm-00186](../00186-shared-mask/README.md) uses [rehearsal.py](../dev/rehearsal.py) with `--arm Shared`, alternating the court and discs with independent replay histories. It compares 240k alternating ticks with Mixed from vm-00170 and the first 120k ticks per world of Mask from vm-00180. Use [rehearsal_eval.py](../dev/rehearsal_eval.py) with `shared`. At +16 the changes from masking were +10.82 and +0.57 points for food, +4.52 and +0.40 for the ball. The gain came mainly from one seed. The comparison with separate Mask models also remained unresolved at +16. Omitting the last save produced a +32 ball deficit against Mask.
