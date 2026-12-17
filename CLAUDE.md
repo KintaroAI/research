@@ -12,7 +12,7 @@ There are four topics. Each is a directory with its own `README.md` (overview, c
 
 | Topic | What it is | State | Latest experiment |
 |---|---|---|---|
-| `visual-motor-agent/` | One universal next-token model (pixels, body, moves) living one life and learning online; C++/CUDA model, Python worlds, small PyTorch models beside it | **Active** since 2026-10-23 | vm-00186 (2026-12-17). One masked model learned both worlds. A masking gain at +16 was unresolved in each. |
+| `visual-motor-agent/` | One universal next-token model (pixels, body, moves) living one life and learning online; C++/CUDA model, Python worlds, small PyTorch models beside it | **Active** since 2026-10-23 | vm-00187 (2026-12-17). After a switch, the smallest replay rate that helped at +16 was 1% for Discs first and 10% for Breakout first. Neither preserved pre-switch accuracy. |
 | `thalamus-sorter/` | Topographic maps from temporal correlation; clusters wired to columns, a feedback loop, a forage benchmark | Parked | ts-00028 (2026-11-14); before it ts-00027 (April) |
 | `column/` | A soft winner-take-all cell with Hebbian learning and no backprop (a cortical minicolumn model) | Parked since 2026-03-18 | 00016 |
 | `llm-fundamentals/` | GPT-2 training in raw CUDA/C: banded sparsity, grokking, sequential evaluation, fact memorization | Parked since 2026-11-12 | 00021 |
@@ -23,8 +23,8 @@ All current work is in `visual-motor-agent/`. Its `CLAUDE.md` has the owner's st
 
 - **The world model first, and watching first** (the owner, 2026-11-26). Prediction, dream and memory are improved before anything else, for now without the model's own moves or decisions: it watches worlds that move by themselves (moving discs; the Breakout court played by a script). Two models are compared by measures that do not depend on their parts, never by the loss (`visual-motor-agent/dev/wm_measures.py`; `visual-motor-agent/ARCHITECTURE.md` section 15).
 - **The plan being followed** is `visual-motor-agent/ARCHITECTURE.md` section 16. The carried state was first tried in vm-00152 and revisited with video clips in vm-00168 and vm-00178.
-- [vm-00186](visual-motor-agent/00186-shared-mask/README.md) (2026-12-17). At +16 the masked shared model found 31.42% of food and 83.12% of balls, compared with 25.72% and 80.67% without masking. Most of the gains came from one seed. Neither world cleared the paired rule.
-- **Forecasts.** The [comparisons](visual-motor-agent/notes/forecast-worlds.md) cover vm-00161 through vm-00179 and the follow-ups approved 2026-12-16, vm-00180 through vm-00189. 9 of 10 follow-ups are complete.
+- [vm-00187](visual-motor-agent/00187-rehearsal/README.md) (2026-12-17). With no first-world replay, +16 accuracy fell to 0.00% on food and 0.02% on balls. The smallest tested replay rate that helped at +16 without a measured second-world deficit was 1% for Discs first and 10% for Breakout first. Even 10% left ball accuracy at 7.34%, down from 84.90%.
+- **Forecasts.** The [comparisons](visual-motor-agent/notes/forecast-worlds.md) cover vm-00161 through vm-00179 and the follow-ups approved 2026-12-16, vm-00180 through vm-00189. All ten follow-ups are complete.
 - **The default agent** of `visual-motor-agent` is `dev/configs/U_agent.json` (vm-00101's TT, since 2026-11-22). Experiments in the food worlds start from it. Where it stands, its reference numbers and known limits: `visual-motor-agent/README.md`, section Current state.
 - **History.** The Progress table in `visual-motor-agent/README.md` covers every experiment. The older `visual-motor-agent/notes/focus-log.md` covers vm-00117 through vm-00152.
 - **Hardware:** a QEMU VM with 128 vCPUs (an AMD EPYC 7702P passed through; AVX, AVX2 and FMA since 2026-12-08, no AVX-512), 251 GB RAM, and two cards: an RTX 3090 (GPU 0) and an RTX 4090 (GPU 1), in that order only under `CUDA_DEVICE_ORDER=PCI_BUS_ID`. The RTX 4090 is about 1.5 times faster.

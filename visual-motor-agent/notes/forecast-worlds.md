@@ -1,12 +1,12 @@
 # Which changes helped in both worlds?
 
-Each comparison uses the same model change and training budget in two worlds. We trained a fresh network in each world and measured how often it located the target within two pixels. The one [joint experiment](../00170-two-worlds/README.md) tests whether the same weights can forecast both worlds.
+We score how often a model that watches grey images can locate a food disc or a ball within two pixels. Most comparisons train separate models on the same budget in the two worlds. Three experiments train one model on both, either alternating the worlds or switching once.
 
 ## What I would keep
 
 **A 4 × 4 grid, eight frames per pass and joint training from the start.** The reference encoder turns four 64 × 64 grey images into 16 tokens of 64 values each. One transformer reads the latest six grids and predicts two more in one call. The decoder turns each grid back into four images. To keep going, the model appends its predicted grids and calls the same transformer again.
 
-**Try masking first.** Hiding each observed token independently with probability 1/16 during training improved clean accuracy at both +8 and +16 in both worlds. At +16 the share of food discs located within two pixels rose from 19.9% to 24.6%. For the ball it rose from 56.0% to 72.1%. The gains survived every checkpoint omission. At the 60k endpoint alone the ball gap was smaller, 72.9% to 79.9%. A longer matched test would show whether the gain persists. At +100 the masked model still located only 0.4% of food discs and 6.0% of balls.
+**Masking helped at 60k ticks.** Hiding each observed token independently with probability 1/16 during training improved clean accuracy at both +8 and +16 in both worlds. At +16 the share of food discs located within two pixels rose from 19.9% to 24.6%. For the ball it rose from 56.0% to 72.1%. The gains survived every checkpoint omission. At the 60k endpoint alone the ball gap was smaller, 72.9% to 79.9%. The [240k comparison](../00180-long-mask/README.md) left both +16 differences unresolved. At +32 a ball advantage depended on one checkpoint. At +100 the masked model still located only 0.4% of food discs and 6.0% of balls.
 
 **Four passes helped in different ways.** On Discs the transformer improved its own first draft and finished level with an independently trained one-pass model. On Breakout the four-pass model led at +16, 70.5% to 56.0%. Using only the first pass on each eight-frame block reached 70.8%. This makes the training procedure worth investigating before spending more inference time.
 
@@ -16,11 +16,13 @@ Each comparison uses the same model change and training budget in two worlds. We
 
 ## One model trained on both worlds
 
-In [vm-00170](../00170-two-worlds/README.md) each world supplied 120k ticks. At the final checkpoint the alternating model located **84.0% of balls and 28.1% of food discs** at +16, compared with 86.4% and 33.1% from the two separate models. The cost of sharing remained unresolved across the two seeds. Training entirely on Breakout and then entirely on Discs erased the ball score at +16 by the first check after the switch. We tested only this order and did not replay the first world after switching.
+In [vm-00170](../00170-two-worlds/README.md) each world supplied 120k ticks. At the final checkpoint the alternating model located **84.0% of balls and 28.1% of food discs** at +16, compared with 86.4% and 33.1% from the two separate models. The cost of sharing remained unresolved across the two seeds. Training entirely on Breakout and then entirely on Discs erased the ball score at +16 by the first check after the switch. That study tested only this order and used no replay from the first world.
+
+[Masking in an alternating model](../00186-shared-mask/README.md) left the +16 differences unresolved. [After a switch](../00187-rehearsal/README.md), zero first-world replay left nearly zero +16 accuracy in either order. With 10% of replay slots from the first world, the original food score averaged 23.42% against 34.23% before the switch. The original ball score averaged just 7.34% against 84.90% before. When both streams remain available, I would keep alternating.
 
 ## How to read the comparisons
 
-There are nine pairs and one shared two-world experiment, 80 training runs and 6,960,000 ticks. The same two seed numbers use the same respective GPUs throughout. Reused references, early exits and control readings add no training runs.
+The original series, vm-00161 through vm-00179, has nine pairs and one shared two-world experiment, 80 training runs and 6,960,000 ticks. The same two seed numbers use the same respective GPUs throughout. Reused references, early exits and control readings add no training runs.
 
 The models observe images alone except when the camera experiment also supplies the movement plan. A script plays Breakout. No model chooses actions. At +16 the targets span two blocks for the reference model. The two plots below use the same scale.
 
@@ -80,6 +82,25 @@ The reports include the secondary comparisons, per-seed checks, model settings a
 
 Rebuild the chart with [court_overview.py](../dev/court_overview.py) using the [archived scores](../00179-court-camera/README.md#reproduction).
 
+## Ten follow-ups, vm-00180 through vm-00189
+
+These studies used 70 new training jobs and 8,640,000 ticks. Two used frozen checkpoints only. In the switch study each first-world run counts once even though four continuations used its weights. The studies used two training seeds and four open recordings per world. The held-out exam remains closed. Different budgets and forecasting horizons make direct rankings across rows misleading.
+
+| Question | Reading |
+|---|---|
+| [Masking at 240k](../00180-long-mask/README.md) | At +32, ball accuracy rose from 66.8% to 72.7%. Omitting 160k removed the lead. |
+| [Four passes](../00181-mask-refine/README.md) | At +32 the first draft located 73.8% of balls and the fourth 73.3%. Training took about 2.7 times as long as for one pass. |
+| [Cutting observations short](../00182-drift/README.md) | Losing eight observations cost 42.3 points on food and 12.8 on balls with the same target. |
+| [Consistency loss](../00183-consistency/README.md) | The two seeds disagreed about the direction of the +32 change in each world. |
+| [Slower guidance](../00184-dual-rate/README.md) | Better +32 ball accuracy than Eight. The difference from the matched two-transformer control was unresolved. |
+| [Recurrent state](../00185-memory-roll/README.md) | At +40 keeping the state gave 30.4% ball accuracy, clearing it 0.7%. The reset also impaired short forecasts. |
+| [Masking across worlds](../00186-shared-mask/README.md) | At +16 one seed gained 10.82 points on food, the other 0.57. Both worlds remained unresolved. |
+| [Replaying old windows](../00187-rehearsal/README.md) | The smallest rate to help at +16 without a measured deficit on the new world was 1% for Discs first and 10% for Breakout first. |
+| [Older history](../00188-history/README.md) | At +32 the ball score rose from 16.4% to 31.6% against the matched control. The comparison with ordinary Eight was unresolved. |
+| [Three futures](../00189-futures/README.md) | More diverse predictions improved the +8 distribution score. Choosing one branch gave no clear +32 position gain. |
+
+I would keep the eight-frame single-pass model as the starting point. When evaluating replay, report old and new accuracy separately. The paddle score can remain high even when the ball has all but disappeared.
+
 ## Fixed targets with earlier observation cutoffs
 
 [vm-00182](../00182-drift/README.md) reused Eight and Mask at 60k in both worlds. Ending observation eight ticks earlier while keeping the target fixed cost Mask 42.3 percentage points on food and 12.8 on the ball. We could not resolve whether training with masking reduced the first drop. This test changes both the information available and the number of predictions fed back.
@@ -125,3 +146,9 @@ The default score archives for Eight are vm-00161 and vm-00171. Recompute their 
 ## Masking in a shared model
 
 [vm-00186](../00186-shared-mask/README.md) uses [rehearsal.py](../dev/rehearsal.py) with `--arm Shared`, alternating the court and discs with independent replay histories. It compares 240k alternating ticks with Mixed from vm-00170 and the first 120k ticks per world of Mask from vm-00180. Use [rehearsal_eval.py](../dev/rehearsal_eval.py) with `shared`. At +16 the changes from masking were +10.82 and +0.57 points for food, +4.52 and +0.40 for the ball. The gain came mainly from one seed. The comparison with separate Mask models also remained unresolved at +16. Omitting the last save produced a +32 ball deficit against Mask.
+
+## Replaying an earlier world after a switch
+
+[vm-00187](../00187-rehearsal/README.md) runs [rehearsal.py](../dev/rehearsal.py) with Court or Discs for the first 120k ticks, then restores weights, optimizers and random states for each 120k continuation. Rate suffixes 0, 1, 5 and 10 specify the percentage of seven replay slots taken from the first world. Every step with a complete window includes the latest real example. The 0% condition still samples seven current-world windows. Use [rehearsal_eval.py](../dev/rehearsal_eval.py) with `rehearsal` and [rehearsal_check.py](../dev/rehearsal_check.py) to verify the branch point and paired comparisons.
+
+The smallest rate to improve first-world accuracy at +16 without a measured second-world deficit was 1% for Discs first and 10% for Breakout first. Both decisions survived all six omissions. At 10% the ball score after switching to Discs reached just 7.34% versus 84.90% before. The same replay fraction in the other direction hurt new ball forecasts at +32, and at +16 when omitting either of the last two saves. No tested rate restored the pre-switch score at +16 in either order.
