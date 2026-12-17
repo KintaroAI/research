@@ -1,6 +1,6 @@
 # vm-00186 · Training one masked model on both worlds
 
-**Complete, pending tag · 2026-12-17.** Source pending · [Task 00200](../tasks/00200-shared-mask.md) · [Makefile](Makefile) · [Training](../dev/rehearsal.py) · [Evaluation](../dev/rehearsal_eval.py)
+**Complete · 2026-12-17.** Source `exp/vm-00186` · [Task 00200](../tasks/00200-shared-mask.md) · [Makefile](Makefile) · [Training](../dev/rehearsal.py) · [Evaluation](../dev/rehearsal_eval.py)
 
 **A single masked predictor learned both worlds. The benefit from masking remains uncertain.** At +16, Shared found 31.42% of food and 83.12% of balls. Training the same architecture without masking gave 25.72% and 80.67%. Almost all the gain came from seed 1. The planned test needed a lead in both worlds and found one in neither.
 
