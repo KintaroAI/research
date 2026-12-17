@@ -7,6 +7,7 @@ import torch
 from torch.nn import functional as F
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import consistency_wm as A
 import latent_wm as L
 import mask_refine as Q
 import refine_wm as R
@@ -46,7 +47,33 @@ def test_one_mask_per_sample_set_and_clean_targets(monkeypatch):
     assert len(calls) == 1
 
 
-@pytest.mark.parametrize("module,extra", [(Q, dict(perturb="mask", refine_steps=4))])
+def test_teacher_is_detached_and_feed_matches_original(monkeypatch):
+    torch.manual_seed(31)
+    m = A.Model(dict(BASE, two_blocks=1, consistency=.5))
+    torch.nn.init.normal_(m.predictor.out.weight, std=.1)
+    x = images(40)
+    original = L.Model.losses(m, x)
+    recorded = []
+    raw = m.block_codes
+    def call(z):
+        y = raw(z)
+        recorded.append((z, y))
+        return y
+    monkeypatch.setattr(m, "block_codes", call)
+    rec, code, pix = m.losses(x)
+    (_, first), (second_input, second), (observed, teacher) = recorded
+    assert first.requires_grad and second.requires_grad and not teacher.requires_grad
+    torch.testing.assert_close(second_input[:, -2:], first)
+    torch.testing.assert_close(observed[:, -2:], m.codes(x[:, 24:32]))
+    assert torch.autograd.grad(second.square().mean(), first, retain_graph=True)[0].abs().sum() > 0
+    torch.testing.assert_close((rec, code, pix),
+                               (original[0], original[1]+.5*F.mse_loss(second, teacher), original[2]))
+    m.cfg["consistency"] = 0.
+    torch.testing.assert_close(m.losses(x), original)
+
+
+@pytest.mark.parametrize("module,extra", [(Q, dict(perturb="mask", refine_steps=4)),
+    (A, dict(two_blocks=1, consistency=.5))])
 def test_training_update_and_roundtrip(tmp_path, module, extra):
     torch.manual_seed(52)
     m = module.Model(dict(BASE, **extra))

@@ -12,7 +12,7 @@ There are four topics. Each is a directory with its own `README.md` (overview, c
 
 | Topic | What it is | State | Latest experiment |
 |---|---|---|---|
-| `visual-motor-agent/` | One universal next-token model (pixels, body, moves) living one life and learning online; C++/CUDA model, Python worlds, small PyTorch models beside it | **Active** since 2026-10-23 | vm-00181 (2026-12-17). The first of four drafts already held the ball forecast advantage over plain one-pass training. |
+| `visual-motor-agent/` | One universal next-token model (pixels, body, moves) living one life and learning online; C++/CUDA model, Python worlds, small PyTorch models beside it | **Active** since 2026-10-23 | vm-00183 (2026-12-17). Matching a forecast made with more observations gave no clear gain in either world. |
 | `thalamus-sorter/` | Topographic maps from temporal correlation; clusters wired to columns, a feedback loop, a forage benchmark | Parked | ts-00028 (2026-11-14); before it ts-00027 (April) |
 | `column/` | A soft winner-take-all cell with Hebbian learning and no backprop (a cortical minicolumn model) | Parked since 2026-03-18 | 00016 |
 | `llm-fundamentals/` | GPT-2 training in raw CUDA/C: banded sparsity, grokking, sequential evaluation, fact memorization | Parked since 2026-11-12 | 00021 |
@@ -23,8 +23,8 @@ All current work is in `visual-motor-agent/`. Its `CLAUDE.md` has the owner's st
 
 - **The world model first, and watching first** (the owner, 2026-11-26). Prediction, dream and memory are improved before anything else, for now without the model's own moves or decisions: it watches worlds that move by themselves (moving discs; the Breakout court played by a script). Two models are compared by measures that do not depend on their parts, never by the loss (`visual-motor-agent/dev/wm_measures.py`; `visual-motor-agent/ARCHITECTURE.md` section 15).
 - **The plan being followed** is `visual-motor-agent/ARCHITECTURE.md` section 16. The carried state was first tried in vm-00152 and revisited with video clips in vm-00168 and vm-00178.
-- [vm-00181](visual-motor-agent/00181-mask-refine/README.md) (2026-12-17). At +32 on Breakout, Quad’s first draft scored 73.8% and its fourth 73.3%, versus 66.8% for Eight. On Discs, revising helped at +16 but only brought Quad level with Eight. Combining masking and four passes gave no clear gain over either alone.
-- **Forecasts.** The [comparisons](visual-motor-agent/notes/forecast-worlds.md) cover vm-00161 through vm-00179 and the follow-ups approved 2026-12-16, vm-00180 through vm-00189. 4 of 10 follow-ups are complete.
+- [vm-00183](visual-motor-agent/00183-consistency/README.md) (2026-12-17). At +32 the consistency term moved food accuracy from 0.96% to 1.31% and ball accuracy from 27.83% to 28.17%. The two seeds disagreed on the direction in both worlds.
+- **Forecasts.** The [comparisons](visual-motor-agent/notes/forecast-worlds.md) cover vm-00161 through vm-00179 and the follow-ups approved 2026-12-16, vm-00180 through vm-00189. 5 of 10 follow-ups are complete.
 - **The default agent** of `visual-motor-agent` is `dev/configs/U_agent.json` (vm-00101's TT, since 2026-11-22). Experiments in the food worlds start from it. Where it stands, its reference numbers and known limits: `visual-motor-agent/README.md`, section Current state.
 - **History.** The Progress table in `visual-motor-agent/README.md` covers every experiment. The older `visual-motor-agent/notes/focus-log.md` covers vm-00117 through vm-00152.
 - **Hardware:** a QEMU VM with 128 vCPUs (an AMD EPYC 7702P passed through; AVX, AVX2 and FMA since 2026-12-08, no AVX-512), 251 GB RAM, and two cards: an RTX 3090 (GPU 0) and an RTX 4090 (GPU 1), in that order only under `CUDA_DEVICE_ORDER=PCI_BUS_ID`. The RTX 4090 is about 1.5 times faster.
