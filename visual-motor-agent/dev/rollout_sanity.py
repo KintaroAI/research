@@ -14,6 +14,7 @@ import multiprocessing
 from pathlib import Path
 
 import numpy as np
+import torch
 
 from camera_diagnostic import partners
 import clip_eval as E
@@ -122,7 +123,12 @@ def record(args, world, root, arm, seed, name, exam, adapter):
 def worker(job):
     args, world, seed = job
     exams, rows = {}, []
+    threads = torch.get_num_threads()
     for arm, root in R.sources(args.id, world, args.data, args.out).items():
+        # The archived Eight forecasts in vm-00161 and vm-00171 used eight CPU
+        # threads. Match their reduction order when checking the rounded images.
+        if args.id in (184, 188) and not args.check:
+            torch.set_num_threads(8 if arm == "Eight" else threads)
         source, module, passes, cfg = R.settings(arm)
         run = root / f"{source}_s{seed}"
         info = json.loads((run / "info.json").read_text())
