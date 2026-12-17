@@ -1,6 +1,6 @@
 # vm-00189 · Several possible futures
 
-**Complete, pending tag · 2026-12-17.** Source pending · [Task 00203](../tasks/00203-futures.md) · [Makefile](Makefile)
+**Complete · 2026-12-17.** Source `exp/vm-00189` · [Task 00203](../tasks/00203-futures.md) · [Makefile](Makefile)
 
 **The three predictions became meaningfully different, and the distribution score improved on both worlds.** Whether the model could pick a more accurate future 32 frames ahead was unresolved. In the late saves Winner’s selected forecast located 26.90% of balls versus 21.07% for Average. The first seed lost 10.58 percentage points and the other gained 22.25.
 
