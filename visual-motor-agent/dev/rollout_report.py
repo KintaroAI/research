@@ -118,7 +118,7 @@ def tables(number, world, roots, dest, steps):
                  for a, d in data.items() for j in range(2)])
         if number == 181:
             interaction = (data["MaskQuad"][field]-data["Quad"][field])-(data["Mask"][field]-data["Eight"][field])
-            section("Change in the masking effect with four passes (pp)", ["Seed", *TICKS],
+            section("Change in the masking effect with four passes (pp)", ["Seed", *[f"+{t}" for t in TICKS]],
                     [[j+1, *(f"{x*100:+.2f}" for x in interaction[:, j, -6:].mean((0, 1)))] for j in range(2)])
         by_time(roots, steps, field, data)
         helper.report(data, results, steps)

@@ -1,0 +1,5 @@
+# Task 00195 · Combining masked inputs and four refinement passes
+
+**Approved 2026-12-16.** [vm-00181](../00181-mask-refine/README.md). Use the full [vm-00180 plan](00194-long-mask.md) for worlds, two seeds, checkpoints, 240k duration, training and scoring rules. Add Quad (vm-00162) and MaskQuad, which applies the same observed-token mask to all four drafts. Supervise all drafts equally. Evaluate both with four passes and with just the first pass per block at every horizon. The training targets and all exam histories stay clean.
+
+Primary comparisons at +32 are MaskQuad against Mask and Quad separately. Require leads on both comparisons before calling the combination better than either. Also report Quad against Eight, early exits against four passes and the difference of the two masking effects. Use the same paired rule at +16. Compare the nearest available saves at matched elapsed training times per seed descriptively, with contention noted. Expect stronger early drafts on the court and small gains from further correction. Include reconstructions, misses, sanity checks, by-save readings and raw forecasts. No selection by training loss.

@@ -50,3 +50,18 @@ def test_three_paired_horizons_on_late_saves(world):
     decisions = R.comparisons(180, world, data)
     assert decisions[f"Mask minus Eight {key} +32"]["verdict"] == "ahead"
     assert decisions[f"Mask minus Eight {key} +16"]["verdict"] == "unresolved"
+
+
+def test_refinement_interaction_table(tmp_path, monkeypatch):
+    shape = (4, 2, 12, 5)
+    data = {arm: dict(ball=np.zeros(shape), n=np.full(shape, 256))
+            for arm in (*R.ARMS[180], *R.ARMS[181])}
+    data["MaskQuad"]["ball"][:, 0, -6:, 2] = .25
+    data["Mask"]["ball"][:, 0, -6:, 2] = .125
+    monkeypatch.setattr(R.CT, "collect", lambda roots, steps: data)
+    monkeypatch.setattr(R.CT, "report", lambda *args: None)
+    monkeypatch.setattr(R, "by_time", lambda *args: None)
+    R.tables(181, "court", {}, tmp_path, list(range(20000, 240001, 20000)))
+    text = (tmp_path / "tables.md").read_text()
+    assert "| Seed | +8 | +16 | +32 | +64 | +100 |" in text
+    assert "| 1 | +0.00 | +0.00 | +12.50 | +0.00 | +0.00 |" in text
