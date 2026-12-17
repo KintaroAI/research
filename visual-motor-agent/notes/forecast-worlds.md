@@ -117,3 +117,7 @@ The default score archives for Eight are vm-00161 and vm-00171. Recompute their 
 ## Compression of older observations
 
 [vm-00188](../00188-history/README.md) uses [history_wm.py](../dev/history_wm.py) with `--window 72 --block 8 --clip 4 --history pooled` or `recent`. The two summary positions hold five-grid averages or zeros. Both models still store 16 grids and recompute the summaries on every block. Give both 64 frames at inference even though the movie shows the latest 24. At +32 on the court, Pooled beat RecentOnly 31.60% to 16.43% and led on both seeds. The latter located just 0.76% of balls on seed 2. The comparison with ordinary Eight stayed unresolved in both worlds. Keep whole-frame checks separate from tracking a small ball.
+
+## Several possible futures
+
+[vm-00189](../00189-futures/README.md) trains [futures_wm.py](../dev/futures_wm.py) with `--objective average` or `winner`. Both route to the most probable branch on each eight-frame step. Passing a random generator samples the next branch instead. Run `make distribution distribution-check` in order after the main scores. [futures_eval.py](../dev/futures_eval.py) saves the +8 candidate images and branch logits, measures exact expected distances, energy and coverage, and generates `videos/futures.mp4`. The distribution score improved on both worlds with all six omissions. The change came mostly from greater diversity. Only the top choice can be used as the model’s deterministic forecast. Hindsight coverage is an upper bound per target. At +32 neither world had a resolved difference.

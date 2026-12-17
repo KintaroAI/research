@@ -8,6 +8,7 @@ from torch.nn import functional as F
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import consistency_wm as A
+import futures_wm as U
 import latent_wm as L
 import mask_refine as Q
 import refine_wm as R
@@ -72,8 +73,32 @@ def test_teacher_is_detached_and_feed_matches_original(monkeypatch):
     torch.testing.assert_close(m.losses(x), original)
 
 
+@pytest.mark.parametrize("objective", ["average", "winner"])
+def test_futures_use_only_observed_frames_at_inference(objective):
+    torch.manual_seed(8)
+    m = U.Model(dict(BASE, objective=objective))
+    x = images(32)
+    past, target = m.codes(x[:, :-8]), m.codes(x[:, -8:])
+    pred, logits = m.candidates(past)
+    assert pred.shape == (3, 3, 2, 64, 4, 4)
+    assert not torch.equal(pred[:, 0], pred[:, 1])
+    expected = pred[torch.arange(len(x)), logits.argmax(1)]
+    torch.testing.assert_close(m.block_codes(past), expected)
+    cs = (pred-target[:, None]).square().flatten(2).mean(-1)
+    ps = (m.paint(pred.flatten(0, 1)).unflatten(0, (3, 3))-x[:, None, -8:]/255).square().flatten(2).mean(-1)
+    best = (cs+BASE["pix"]*ps).argmin(1)
+    w = torch.ones_like(cs)/3
+    if objective == "winner":
+        w = .1*w+.9*F.one_hot(best, 3)
+    _, code, pix = m.losses(x)
+    torch.testing.assert_close(code, (cs*w).sum()/3+.01*F.cross_entropy(logits, best))
+    torch.testing.assert_close(pix, (ps*w).sum()/3)
+    torch.testing.assert_close(m.dream(x[:, :24], 32, gen=torch.Generator().manual_seed(41)),
+                               m.dream(x[:, :24], 32, gen=torch.Generator().manual_seed(41)))
+
+
 @pytest.mark.parametrize("module,extra", [(Q, dict(perturb="mask", refine_steps=4)),
-    (A, dict(two_blocks=1, consistency=.5))])
+    (A, dict(two_blocks=1, consistency=.5)), (U, dict(objective="winner")), (U, dict(objective="average"))])
 def test_training_update_and_roundtrip(tmp_path, module, extra):
     torch.manual_seed(52)
     m = module.Model(dict(BASE, **extra))
