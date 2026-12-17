@@ -1,6 +1,6 @@
 # vm-00187 · Replaying an earlier world after a switch
 
-**Complete, pending tag · 2026-12-17.** Source pending · [Task 00201](../tasks/00201-rehearsal.md) · [Makefile](Makefile) · [Training](../dev/rehearsal.py) · [Evaluation](../dev/rehearsal_eval.py)
+**Complete · 2026-12-17.** Source `exp/vm-00187` · [Task 00201](../tasks/00201-rehearsal.md) · [Makefile](Makefile) · [Training](../dev/rehearsal.py) · [Evaluation](../dev/rehearsal_eval.py)
 
 **Switching worlds erased almost all measured accuracy on the first world unless training kept returning to it.** A little replay helped far more for food than for the ball. We tested both orders of the same worlds. The table shows how often the model located the original target within two pixels, 16 frames into a forecast.
 
