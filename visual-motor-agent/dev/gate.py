@@ -1,7 +1,9 @@
-"""Task 00205. Choose the slow or combined predictor using only observed pixels.
+"""Tasks 00205 and 00206. Choose between frozen forecasts using only observed pixels.
 
 Run once per order and seed. No training or loading of future forecast scores.
 A separate pass joins these choices to the two archived 100-frame forecasts.
+With --ordinary the slow_sq field describes the frozen switch, combined_sq
+describes the ordinary continuation and fast selects that continuation.
 """
 import argparse
 from pathlib import Path
@@ -18,14 +20,15 @@ RECENT = 8
 
 
 def records(out, first, domain, arm, seed, step, fingerprints):
-    if (first not in A.ORDERS or domain not in E.DOMAINS or arm not in A.SPLIT
+    if (first not in A.ORDERS or domain not in E.DOMAINS or arm not in (*A.SPLIT, "Ordinary")
             or seed not in (1, 2) or step not in A.STEPS):
         raise ValueError("Invalid gate series")
     for name, exam_seed in E.EXAMS.items():
         path = out / "choices" / domain / name / f"{first}_{arm}_s{seed}_{step}"
         meta = dict(first=first, domain=domain, arm=arm, seed=seed, step=step,
                     exam=name, exam_seed=exam_seed, frames=fingerprints[domain][name],
-                    context=CONTEXT, recent=RECENT, starts=256, tie="combined")
+                    context=CONTEXT, recent=RECENT, starts=256,
+                    tie="ordinary" if arm == "Ordinary" else "combined")
         yield path, meta
 
 
@@ -92,11 +95,11 @@ def observations(fingerprints):
     return inputs
 
 
-def run(out, previous, mixed, first, seed):
+def run(out, previous, mixed, first, seed, ordinary=False):
     marks = A.marks(mixed)
     inputs = observations(marks)
     frozen = {}
-    for arm in A.SPLIT:
+    for arm in (("Ordinary",) if ordinary else A.SPLIT):
         for step in A.STEPS:
             pending = [(path, meta) for d in E.DOMAINS
                        for path, meta in records(out, first, d, arm, seed, step, marks)
@@ -104,18 +107,19 @@ def run(out, previous, mixed, first, seed):
             if not pending:
                 continue
             # vm-00190 verified every Decay slow checkpoint against the switch.
-            source, tick = ("Before", 0) if arm == "Decay" else ("Slow", step)
+            use_switch = arm in ("Decay", "Ordinary")
+            source, tick = ("Before", 0) if use_switch else ("Slow", step)
             slow = A.adapter(previous, first, source, seed, tick)
             combined = A.adapter(previous, first, arm, seed, step)
             try:
                 for path, meta in pending:
                     key = meta["domain"], meta["exam"]
                     e, s, history = inputs[key]
-                    if arm == "Decay" and key in frozen:
+                    if use_switch and key in frozen:
                         slow_sq = frozen[key]
                     else:
                         slow_sq = recent_error(slow.model, history)
-                        if arm == "Decay":
+                        if use_switch:
                             frozen[key] = slow_sq
                     combined_sq = recent_error(combined.model, history)
                     fast = choose(slow_sq, combined_sq)
@@ -133,4 +137,5 @@ if __name__ == "__main__":
     p.add_argument("--mixed", type=Path, default=E.DATA / "exp_00170")
     p.add_argument("--first", choices=A.ORDERS, required=True)
     p.add_argument("--seed", type=int, choices=(1, 2), required=True)
+    p.add_argument("--ordinary", action="store_true", help="vm-00192 switch vs ordinary continuation")
     run(**vars(p.parse_args()))

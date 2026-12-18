@@ -1,4 +1,4 @@
-"""Repeat four complete vm-00191 records from pixels, without looking up choices first.
+"""Repeat four complete vm-00191 or vm-00192 records from pixels, without looking up choices first.
 
 Use after make choices. The full check recomputes selections for all records from
 saved errors. Here we repeat both the history prediction and the selected video
@@ -57,7 +57,7 @@ class Replay:
 def repeat(out, previous, marks, first, arm, seed, step, domain, name):
     exam = E.exam_for(A.env(domain), name)
     assert E.fingerprint(exam) == marks[domain][name]
-    slow, age = ("Before", 0) if arm == "Decay" else ("Slow", step)
+    slow, age = ("Before", 0) if arm in ("Decay", "Ordinary") else ("Slow", step)
     fixed = A.adapter(previous, first, slow, seed, age)
     both = A.adapter(previous, first, arm, seed, step)
     try:
@@ -95,7 +95,9 @@ if __name__ == "__main__":
     p.add_argument("--out", type=Path, required=True)
     p.add_argument("--previous", type=Path, default=E.DATA / "exp_00190")
     p.add_argument("--mixed", type=Path, default=E.DATA / "exp_00170")
+    p.add_argument("--ordinary", action="store_true", help="vm-00192 switch vs ordinary continuation")
     args = p.parse_args()
     marks = A.marks(args.mixed)
-    for case in CASES:
-        repeat(args.out, args.previous, marks, *case)
+    for first, arm, seed, step, domain, name in CASES:
+        repeat(args.out, args.previous, marks, first, "Ordinary" if args.ordinary else arm,
+               seed, step, domain, name)

@@ -1,4 +1,6 @@
 """Task 00205. The gate can see only fully observed frames."""
+import json
+
 import numpy as np
 import pytest
 import torch
@@ -58,7 +60,8 @@ def test_ties_extremes_and_batch_order():
         G.recent_error(fast, x[:, :-1])
 
 
-def test_causal_choice_has_no_access_to_dataset_labels(tmp_path, monkeypatch):
+@pytest.mark.parametrize("ordinary", [False, True])
+def test_causal_choice_has_no_access_to_dataset_labels(tmp_path, monkeypatch, ordinary):
     e, s = np.zeros(2, dtype=int), np.array([90, 91])
     history = np.zeros((2, 32, 64, 64), dtype=np.uint8)
     history[1, -8:] = 255
@@ -70,19 +73,24 @@ def test_causal_choice_has_no_access_to_dataset_labels(tmp_path, monkeypatch):
     calls = []
     class Adapter:
         def __init__(self, root, first, arm, seed, step):
-            self.model = Predictor(255 if arm in G.A.SPLIT else 0)
+            self.model = Predictor(255 if arm in (*G.A.SPLIT, "Ordinary") else 0)
             calls.append((arm, step, self.model))
         def close(self):
             pass
     monkeypatch.setattr(G.A, "adapter", Adapter)
-    G.run(tmp_path, None, None, "Court", 2)
-    assert len(calls) == 8
-    assert [(arm,n) for arm,n,m in calls if m.contexts] == [
+    G.run(tmp_path, None, None, "Court", 2, ordinary=ordinary)
+    expected = [("Before", 0), ("Ordinary", 2000), ("Ordinary", 5000)] if ordinary else [
         ("Before",0), ("Decay",2000), ("Decay",5000), ("Slow",2000),
         ("Constant",2000), ("Slow",5000), ("Constant",5000)]
-    for p in tmp_path.rglob("*.npz"):
+    assert [(arm, n) for arm, n, model in calls if model.contexts] == expected
+    files = list(tmp_path.rglob("*.npz"))
+    assert len(files) == (2 if ordinary else 4)
+    for p in files:
+        assert ("_Ordinary_" in p.name) == ordinary
+        meta = json.loads(p.with_suffix(".json").read_text())
+        assert meta["tie"] == ("ordinary" if ordinary else "combined")
         with np.load(p) as record:
             np.testing.assert_array_equal(record["fast"], [False, True])
             np.testing.assert_array_equal(record["s"], s)
-    G.run(tmp_path, None, None, "Court", 2)
-    assert len(calls) == 8
+    G.run(tmp_path, None, None, "Court", 2, ordinary=ordinary)
+    assert len(calls) == (4 if ordinary else 8)
