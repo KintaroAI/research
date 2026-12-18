@@ -1,6 +1,6 @@
 # vm-00194 · Restoring parts of a model after a switch
 
-**Complete, pending tag · 2026-12-18.** [Task 00208](../tasks/00208-parts.md) · [Makefile](Makefile) · [Model assembly](../dev/parts.py)
+**Complete · 2026-12-18.** Source `exp/vm-00194` · [Task 00208](../tasks/00208-parts.md) · [Makefile](Makefile) · [Model assembly](../dev/parts.py)
 
 **After 20k ticks in the new world, only restoring all three old modules recovered the original skill in either order.** The best partial combination located 0.25% of old balls versus 84.90% with the full frozen model. In the opposite order the best partial combination located 1.25% of old food targets versus 34.23% with the full model. Even with the correct world supplied, swapping whole modules did not reduce the extra storage needed under our rule. No fixed combination met both skill requirements.
 
