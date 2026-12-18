@@ -1,0 +1,22 @@
+# Task 00207 · Learning from repeated returns
+
+Approved 2026-12-18. [vm-00193](../00193-cadence/README.md) tests whether a slowly moving average of a shared predictor can retain both skills when experiences recur. vm-00190 switched only once. Each evaluated predictor must run by itself.
+
+## Fixed design
+
+Train Eight from scratch for 240,000 ticks per run. Use the same two 120k-frame streams, replay draws and model initialization for all conditions within a seed. Seed 1 starts with Breakout, seed 2 with Discs. Starting order is confounded with seed. Each world pauses while the other runs. Train once per valid window on the newest 32 frames and seven uniform draws from complete windows of that world. The first 31 frames of each stream have no update. Use the vm-00170 objective, LR 0.0003, AdamW without weight decay, no fast decay. Pre-rendering watched images and draws is allowed with prefix-only indexing. Check their hashes against vm-00187. Allow fused AdamW and CUDA graphs with identical settings across arms and a direct parity test. Omit per-tick diagnostic forecasts.
+
+- Tick, Short, Long alternate every 1, 2,000, 20,000 ticks respectively.
+- Balance uses Short plus homeostatic regulation. Track RMS activation by hidden unit after GELU in the six transformer feed-forward layers. Adjust each incoming row and bias together every 100 updates toward the layer's typical activity. Use a running mean of squared activity with a 1,000-update half-life and bound each adjustment to about 0.1%. Record diagnostics. Compare with Short.
+- Track Live plus slow copies at half-lives 1,000, 7,000, 20,000, 100,000 optimizer updates, initialized at birth. Use the new combined weights after each step. These copies never affect the teacher. The longest copy retains about 19% of initialization at the endpoint.
+- Short also tracks Reward with H7000 and a 32-fold rate in log-retention units on success from the scripted paddle. Control delays those pulses by 512 court updates, including across pauses. Record counts, including any truncated at the end. Watched discs give no reward. No reward enters the predictor or optimizer. This tests the timing of faster transfer in a passive observer.
+
+## Decisions before training
+
+Read both phases of the cycles ending at 160k, 200k, 240k. For each block length b use the checkpoint at end minus b, then at end. Group by last world. At the full cycle exposure is equal. At the other phase the discrepancy depends on b. Compare on the same four open recordings and starts as vm-00170, 1001 and 3001–3003. Never open 2001. Main measures are visible ball and food position within two pixels at +16, averaged equally over cycles and recordings. Report both seeds, both phases, each cycle, +8 and +32 context, missing detections and alternate food reader. Leave out each cycle in turn.
+
+A gain needs at least three percentage points on both seeds in at least three of the same four recordings for that phase. Reverse for a deficit. Otherwise unresolved. For each Short and Long half-life compare against its own Live. Call it useful for retention if it improves either skill after the opposite world with no detected deficit in any of the four task-by-phase comparisons. Also compare to Tick Live, whose frequent returns are the reference. No detected deficit does not establish equivalence. For Balance versus Short compare Live and H7000 separately. Reward must beat both Control and H7000 on ball after Discs without detected deficits elsewhere. All comparisons exploratory, no selection on the final exam. Show examples fixed before inspecting the results. No stopping on interim scores.
+
+## Supplementary activity reading
+
+Added 2026-12-18 after the first six lives finished, before any Balance checkpoint or Balance forecast scores. This descriptive diagnostic leaves the training, primary outcomes and rules above unchanged. It asks whether Balance moved the quantity it targeted. Compare Short and Balance Live after both phases of all three cycles, on the same 256 starts per world from work recording 1001. Use only the most recent 24 observed frames. For the first forecast pass collect per-unit post-GELU root mean square activity over all tokens and starts in each layer. Report the coefficient of variation (population standard deviation divided by mean) and the fraction of squared activity from the largest eight of 768 units per layer. Average equally over layers, phases, training seeds, worlds and cycles. A reduction alone says nothing about task accuracy.
