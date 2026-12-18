@@ -1,6 +1,6 @@
 # vm-00191 · Choosing when to use fast weights
 
-**Complete, pending tag · 2026-12-17.** Source pending · [Task 00205](../tasks/00205-gate.md) · [Makefile](Makefile) · [Selector](../dev/gate.py) · [Scoring](../dev/gate_eval.py)
+**Complete · 2026-12-17.** Source `exp/vm-00191` · [Task 00205](../tasks/00205-gate.md) · [Makefile](Makefile) · [Selector](../dev/gate.py) · [Scoring](../dev/gate_eval.py)
 
 **Comparing two predictions of the last eight observed frames recovered the original skill whenever the slow weights were frozen.** Across all 40,960 Decay choices, the selector always chose the slow weights on the original world and the combined weights on the new world. It received no world label. The result held in both orders, on both training seeds, at all five checkpoints. At 20k ticks it recovered the full pre-switch score of 84.90% for the Breakout ball or 34.23% for food.
 
