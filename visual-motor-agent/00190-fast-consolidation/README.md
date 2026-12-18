@@ -1,6 +1,6 @@
 # vm-00190 · Fast and slow weights after a world switch
 
-**Complete, pending tag · 2026-12-17.** Source pending · [Task 00204](../tasks/00204-fast-consolidation.md) · [Makefile](Makefile) · [Training](../dev/consolidation.py) · [Evaluation](../dev/consolidation_eval.py)
+**Complete · 2026-12-17.** Source `exp/vm-00190` · [Task 00204](../tasks/00204-fast-consolidation.md) · [Makefile](Makefile) · [Training](../dev/consolidation.py) · [Evaluation](../dev/consolidation_eval.py)
 
 **Fast and slow weights delayed some forgetting, but neither method preserved the first skill at 20k ticks. We stopped at the pilot.** After switching from Discs to Breakout, decay alone located 4 of 4,096 old food targets and constant transfer located 3. They also learned ball tracking more slowly. Ordinary training reached 63.95% on the new ball task, against 10.20% with decay alone and 29.45% with constant transfer. In the opposite order all three scored zero on the old ball task by the first check at 2k ticks.
 
