@@ -1,6 +1,6 @@
 # vm-00192 · Choosing between a frozen model and ordinary learning
 
-**Complete, pending tag · 2026-12-17.** Source pending · [Task 00206](../tasks/00206-switch-gate.md) · [Makefile](Makefile) · [Selector](../dev/gate.py) · [Scoring](../dev/switch_gate_eval.py)
+**Complete · 2026-12-17.** Source `exp/vm-00192` · [Task 00206](../tasks/00206-switch-gate.md) · [Makefile](Makefile) · [Selector](../dev/gate.py) · [Scoring](../dev/switch_gate_eval.py)
 
 **The selector kept the original forecast accuracy and matched ordinary learning on the new world in both orders.** Across 40,960 choices it picked the frozen checkpoint on all 20,480 old-world starts and the ordinary continuation on all 20,480 new-world starts. There were no ties. This held on both seeds at all five checkpoints. The same recording starts recur across models and ages.
 
