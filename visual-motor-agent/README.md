@@ -11,7 +11,7 @@ How to work here: [`CLAUDE.md`](CLAUDE.md) · Options, tools and pitfalls by lin
 
 ## Current state (2026-12-17)
 
-[Forecasts on Discs and Breakout](notes/forecast-worlds.md) compares the same changes across both worlds. [The ten follow-ups](notes/forecast-worlds.md#ten-follow-ups-vm-00180-through-vm-00189) cover longer training, refinement, memory and replay.
+[Forecasts on Discs and Breakout](notes/forecast-worlds.md) compares the same changes across both worlds. [The ten follow-ups](notes/forecast-worlds.md#ten-follow-ups-vm-00180-through-vm-00189) cover longer training, refinement, memory and replay. In [vm-00190](00190-fast-consolidation/README.md) slow weights alone still tracked 82.72% of Breakout balls after 2k ticks on Discs, while adding the fast changes reduced this to zero. Neither split method qualified for 120k. The next question is whether recent prediction errors can tell the model when to use the fast changes.
 
 The project began with the click task described below (vm-00001 to vm-00018). Since vm-00019 it studies one
 **universal model** living **one life**: a causal Transformer in which every token (image patch, body value, move)
@@ -609,6 +609,7 @@ of, reward. Then test whether that knowledge helps it learn the task.
 | [00187](00187-rehearsal/README.md) | Replaying an earlier world after a switch (task 00201). Two orders, two seeds and four replay rates at the same update count. | Complete (2026-12-17, `exp/vm-00187`) | With no first-world replay, +16 accuracy fell to 0.00% on food and 0.02% on balls. The smallest tested replay rate that helped at +16 without a measured second-world deficit was 1% for Discs first and 10% for Breakout first. Even 10% left ball accuracy at 7.34%, down from 84.90%. |
 | [00188](00188-history/README.md) | Compression of older observations (task 00202). Pooled and RecentOnly, two worlds and seeds, 60k ticks. Historical Eight references. | Complete (2026-12-17, `exp/vm-00188`) | At +32, adding two summaries of older observations raised ball accuracy from 16.43% to 31.60% against the matched control. The comparison with ordinary Eight at 27.49% remained unresolved, as did the food comparison. |
 | [00189](00189-futures/README.md) | Several possible futures (task 00203). Average and Winner, two worlds, two seeds and 60k ticks. Three branches each. | Complete (2026-12-17, `exp/vm-00189`) | Giving the best candidate more weight reduced the +8 energy score from 16.47 to 14.13 on Discs and 6.76 to 5.23 on Breakout. Selecting one branch at +32 gave no reliable position gain. |
+| [00190](00190-fast-consolidation/README.md) | Fast and slow weights after a world switch (task 00204). Three update rules, both orders, two seeds and 20k new ticks without first-world replay. | Complete (2026-12-17, `exp/vm-00190`) | All three missed every old ball at +16. Decay retained 0.10% on old food and constant transfer 0.07%. New ball accuracy reached 63.95% with ordinary updates, 10.20% with decay and 29.45% with transfer. Neither method qualified for 120k. |
 
 ## Open Questions
 

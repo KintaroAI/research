@@ -122,7 +122,8 @@ vm-00148 (`latent_wm.py`), vm-00149 (`both_ways.py`), vm-00150 (`dream_cnn.py`),
 
 ## The machine and long jobs
 
-- **Two cards:** GPU 0 is the RTX 3090 and GPU 1 the RTX 4090, but only under
+- **GPU availability.** Only the RTX 3090 is visible as of 2026-12-17. Use `CARD=0` for this machine.
+  When both cards are available, GPU 0 is the RTX 3090 and GPU 1 the RTX 4090 under
   `CUDA_DEVICE_ORDER=PCI_BUS_ID CUDA_VISIBLE_DEVICES=N` (without the order variable CUDA numbers the fastest card
   first). The 4090 is about 1.5 times faster. Makefiles differ in their default card (`CARD ?= 0` in vm-00150 and
   vm-00151, written while the 4090 was out; `CARD ?= 1` in most others).
