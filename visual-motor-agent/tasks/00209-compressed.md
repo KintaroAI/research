@@ -1,0 +1,13 @@
+# Task 00209 · Keeping compressed memories across the whole network
+
+Additional overnight test authorized 2026-12-18. The module swaps of vm-00194 motivate distributing the same extra storage across all modules. No new training. Use the same four frozen vm-00190 Ordinary models and their continuations after 20k ticks. Both orders, seeds 1 and 2. The operating point is a fixed pair of checkpoints. A residual is tied to its specific live checkpoint. Keeping that memory across further learning would require updating the reference.
+
+## Storage and access
+
+Keep the current predictor in full precision. Encode the previous predictor in five ways. Half stores every old parameter in FP16. Old4 and Old8 quantize the old weights directly. Diff4 and Diff8 quantize the signed difference between old and current. Use symmetric nearest rounding in consecutive blocks of 64 scalars, zero-centred with 7 or 127 positive levels. Store one FP32 scale per block, including for all-zero blocks. Include all parameters and store actual packed bytes. Report the payload against a raw FP32 copy. Exclude common architecture, external run identifiers, workspace for decoding and training state. Decode to FP32 for forecasts. Assess both the compressed old model alone and a selection between it and the ordinary continuation. This tests storage at rest and access to a single earlier state.
+
+Reuse the vm-00192 gate. Each candidate predicts the last eight already observed images from the preceding 24. Choose the lower squared error, ties to the current model. Lock the choice throughout the following 100 frames. Recompute the compressed candidate and use validated Ordinary forecasts and historical errors from vm-00190 and vm-00192. Compare to the uncompressed two-model gate. No world labels in selection and no future images in the choice.
+
+## Readings fixed in advance
+
+Use the same 256 starts on 1001 and 3001–3003 in each world as vm-00170. Never open 2001. Primary score is within two pixels at +16 for active visible balls and food, misses included. For each storage format and order require the gate to score no more than 3 percentage points below the full gate on both worlds in every recording and both training seeds. Report the smallest passing format across both orders and all tied formats by payload. If none qualifies, say so. Do not infer equivalence outside these cases. Also report raw compressed accuracy, gate choices, worst recording shortfall, +8, +32, +64, +100, missing detections and alternate food centre. Use training seed 1, recording 1001 and deterministic starts for examples. No stopping or changing formats on interim scores.
