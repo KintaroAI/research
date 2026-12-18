@@ -1,6 +1,6 @@
 # vm-00195 · Compressed memories across the whole network
 
-**Complete, pending tag · 2026-12-18.** [Task 00209](../tasks/00209-compressed.md) · [Makefile](Makefile) · [Model and encoding](../dev/compressed.py)
+**Complete · 2026-12-18.** Source `exp/vm-00195` · [Task 00209](../tasks/00209-compressed.md) · [Makefile](Makefile) · [Model and encoding](../dev/compressed.py)
 
 **Both eight-bit formats met the three-point accuracy bound in every tested case with 26.56% of the extra storage of a second full model.** The largest loss at +16 was 0.79 percentage points for the directly stored weights and 0.40 points for stored differences. Both formats used 4,370,496 extra bytes. Counting the current model too, the pair took 20,823,888 bytes, down from 32,906,784 for two full copies.
 
@@ -73,7 +73,7 @@ make -j8 score
 make tables check media
 ```
 
-[Encoding and inference](../dev/compressed.py) use four CPU threads per worker. The [tables](../dev/compressed_tables.py) also rebuild the original 20k scores. The [independent check](../dev/compressed_check.py) compares packed bytes and decoded model parameters, verifies the historical errors against the original choices and recounts all decisions from the saved predictions. The [movie](../dev/compressed_media.py) uses training seed 1 and four fixed starts in each world on recording 1001. Watch the observed history, the choice made on the last eight real frames, then the forecast through +32.
+[Encoding and inference](../dev/compressed.py) use four CPU threads per worker. The [tables](../dev/compressed_tables.py) also rebuild the original 20k scores. The [independent check](../dev/compressed_check.py) compares packed bytes and decoded model parameters, verifies the reused Ordinary errors against the original records and recounts all decisions from the saved predictions. The [movie](../dev/compressed_media.py) uses training seed 1 and four fixed starts in each world on recording 1001. Watch the observed history, the choice made on the last eight real frames, then the forecast through +32.
 
 The data archive is `~/data/research/visual-motor-agent/exp_00195/`. Packed parameters are in `packed/` and the movie is in `videos/compressed.mp4`.
 
