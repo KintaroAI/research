@@ -1,6 +1,6 @@
 # vm-00193 · Slow weights when worlds recur
 
-**Complete, pending tag · 2026-12-18.** [Task 00207](../tasks/00207-cadence.md) · [Makefile](Makefile) · [Training](../dev/cadence.py) · [Scoring](../dev/cadence_eval.py)
+**Complete · 2026-12-18.** Source `exp/vm-00193` · [Task 00207](../tasks/00207-cadence.md) · [Makefile](Makefile) · [Training](../dev/cadence.py) · [Scoring](../dev/cadence_eval.py)
 
 **Averaging helped a single predictor remember both worlds when they recurred often enough.** When training switched every 2,000 ticks, the current model located only 0.08% of balls 16 frames ahead after a block of Discs. A moving average with a 7,000-update half-life found 58.78%. After a block of Breakout it found 18.83% of food targets, up from 7.83%. With 20,000-tick blocks every tested average scored zero on balls after Discs.
 
