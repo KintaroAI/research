@@ -203,6 +203,12 @@ Both eight-bit formats took 4,370,496 extra bytes. Their largest shortfalls agai
 
 The [vm-00196 report](../00196-returns/README.md) recommends 250-tick visits with H4000 as a practical early reference. On the matched 2k schedule, longer training brought H7000 to 93.18% retained balls and 41.41% retained food. Feedback did not pass at 240k. In the [supplement](../tasks/00212-familiarity.md) returning to the other familiar world induced a larger change than moving to a later segment of the current one. The [encoder diagnostic](../dev/returns_codes.py) found a single saturated code across 512 histories for B100 seed 2 Live at 240k. Run with the production four CPU threads to match rounded errors. [Task 00211](../tasks/00211-fixed-mask.md) specifies the 50/50 learning masks.
 
+## Fixed learning masks by world · vm-00197
+
+[Task 00211](../tasks/00211-fixed-mask.md) assigns A to Breakout and B to Discs across all returns and both seeds. [Split](../00197-fixed-mask/README.md) and [Alternating](../00198-alternating-mask/README.md) share the partition, inputs and training budget. Run each in its own output folder. The commands below apply to both. Split needs the `OTHER` archive for Alternating when running `tables`, `check` or `media`. Its training and scoring are independent.
+
+Split preserved the idle halves and optimizer states across 240 visits. Predictions still changed. It retained 0% on balls and 0.71% on food, with a clear deficit in recent ball accuracy against Ordinary (40.66% vs 77.24%). The food retention difference from Ordinary was unresolved under the two-seed rule. At the last pair on recording 1001, after Discs the model could reconstruct 47.22% and 64.68% of balls from the true clips in the two seeds but forecast none within two pixels. The reconstruction check reads actual future frames in a separate pass. Never include it in the forecast results.
+
 ## Alternating learning masks · vm-00198
 
 [Task 00213](../tasks/00213-alternating-mask.md) tests the independent control. The [trainer](../dev/fixed_mask.py) gathers half of a dense gradient into one packed AdamW optimizer per half, with separate moments and bias correction clocks. Alternating uses A on odd updates and B on even updates across world switches. Count optimizer updates after the 31 warmup ticks in each stream. Each forward pass uses all the weights. A zero gradient would still let momentum move an idle weight.
