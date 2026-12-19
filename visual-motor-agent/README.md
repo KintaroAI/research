@@ -11,7 +11,9 @@ How to work here: [`CLAUDE.md`](CLAUDE.md) · Options, tools and pitfalls by lin
 
 ## Current state (2026-12-18)
 
-[vm-00196](00196-returns/README.md) tested a shared predictor over 4.4 million ticks. With 250-tick visits and a 4,000-update weight average it retained 90.59% of balls after Discs and 37.33% of food after Breakout in the early window. A 7,000-update average with 2,000-tick visits reached 93.18% and 41.41% over the final three sampled cycles of a million ticks. Adding fast decay did not consistently improve retention at 240k. [Task 00211](tasks/00211-fixed-mask.md) proposes complementary learning masks for a future pilot.
+[vm-00198](00198-alternating-mask/README.md) switched the trainable half of the weights after every update. Even on the world just practiced, accuracy at +16 averaged 0.02% on balls and 0.15% on food. The separate [world-linked comparison](00197-fixed-mask/README.md) is under review.
+
+[vm-00196](00196-returns/README.md) tested a shared predictor over 4.4 million ticks. With 250-tick visits and a 4,000-update weight average it retained 90.59% of balls after Discs and 37.33% of food after Breakout in the early window. A 7,000-update average with 2,000-tick visits reached 93.18% and 41.41% over the final three sampled cycles of a million ticks. Adding fast decay did not consistently improve retention at 240k.
 
 [vm-00193](00193-cadence/README.md) trained one model across repeated changes of world. Switching every tick and averaging the weights with a 1,000-update half-life reached about 89% on balls and 32% on food at +16. Averaging also helped after 2k-tick blocks. After 20k-tick blocks no tested average retained ball accuracy following Discs.
 
@@ -622,6 +624,8 @@ of, reward. Then test whether that knowledge helps it learn the task.
 | [00194](00194-parts/README.md) | Restoring earlier modules (task 00208). All eight combinations of encoder, transformer and decoder after 2k and 20k ticks, both orders and two seeds. | Complete (2026-12-18, `exp/vm-00194`) | At 20k the best partial restoration located 0.25% of old balls and 1.25% of old food targets. Only the full old model recovered the original skill. |
 | [00195](00195-compressed/README.md) | Compressed copies and differences (task 00209). Five formats at 20k ticks, both orders and two seeds. | Complete (2026-12-18, `exp/vm-00195`) | Both eight-bit formats stayed within three points of the full selector on every +16 comparison with 26.56% of the extra bytes. Four-bit differences missed the bound on one of 32 comparisons. |
 | [00196](00196-returns/README.md) | Repeated visits, intermediate averaging rates and fast decay (tasks 00210 and 00212). Two 1M-tick runs and ten 240k-tick runs across two seeds. | Complete (2026-12-18, `exp/vm-00196`) | At 250 ticks per visit a 4k average retained 90.59% on balls and 37.33% on food. At 2k ticks per visit a 7k average reached 93.18% and 41.41% late in training. Active decay gave no reliable benefit at 240k. One 100-tick run lost all variation in the encoded histories. |
+| [00197](00197-fixed-mask/README.md) | Fixed random halves for learning (task 00211). Two seeds at 240k ticks. | Under review | Breakout always trains A and Discs always trains B. Both use the full model. |
+| [00198](00198-alternating-mask/README.md) | Independent alternating control (task 00213). Two seeds at 240k ticks. | Complete, pending tag (2026-12-18) | Switching halves every update gave 0.02% on balls after Breakout and 0.15% on food after Discs. Neither retention score improved by the planned margin. |
 
 ## Open Questions
 

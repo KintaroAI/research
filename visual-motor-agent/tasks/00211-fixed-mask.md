@@ -1,6 +1,6 @@
 # Task 00211 · Can two fixed learning masks protect a shared predictor?
 
-**Plan only · 2026-12-18.** The owner proposes giving each world permission to update a different random half of the same model. Both worlds use every weight on every forward pass. Can the model still predict one world after learning the other, while continuing to learn both?
+**Approved for vm-00197 · 2026-12-18.** The owner confirmed that the mask limits learning only. Give each world permission to update a different random half of the same model. Both worlds use every weight on every forward pass. Can the model still predict one world after learning the other, while continuing to learn both?
 
 ## Three paired conditions
 
@@ -12,7 +12,7 @@ Use [vm-00193](../00193-cadence/README.md)'s Short schedule. It left room to imp
 | Split | A in Breakout, B in Discs. The training loop selects the mask from the current world. |
 | Alternating | A on odd optimizer steps, B on even steps, counting from 1 across the entire run. Each half learns both worlds. |
 
-The two masked conditions require four new runs. Alternating matches Split in trainable scalars per update, total capacity and updates per scalar. Each half receives 59,985 updates from one world and 59,984 from the other. It changes masks more often, so a difference could also reflect switch frequency. Neither condition needs a world label, mask or selector at inference. Changes to either half can still affect both predictions.
+Run Split as vm-00197. Run Alternating separately in parallel as [vm-00198](00213-alternating-mask.md), with independent models, optimizers, processes and output folders. The two masked conditions require four new runs. Alternating matches Split in trainable scalars per update, total capacity and updates per scalar. Each half receives 59,985 updates from one world and 59,984 from the other. It changes masks more often, so a difference could also reflect switch frequency. Neither condition needs a world label, mask or selector at inference. Changes to either half can still affect both predictions.
 
 ## Fixed partition and optimizer
 
