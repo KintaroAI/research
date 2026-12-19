@@ -38,11 +38,12 @@ def detections(d, hits, reference=False):
     return raw
 
 
-def create_archives(folder):
+def create_archives(folder, routed=False):
     pytest.importorskip("torch")
     import fixed_mask_eval as M
 
-    roots = {name: folder / name for name in ("Split", "Ordinary", "Alternating")}
+    names = ("Split", "Ordinary", "Routed" if routed else "Alternating")
+    roots = {name: folder / name for name in names}
     mixed = folder / "mixed"
     for d, (name, seed) in product(R.KINDS, R.EXAMS.items()):
         path = mixed / "exams" / d / name / "Mixed_s1_140000"
@@ -61,16 +62,21 @@ def create_archives(folder):
                     hits += 18
                 if last == "court" and cycle == 240000:
                     hits -= 7
+            if arm == "Routed":
+                # Only the second world may have changed across the pair.
+                hits = 80 if d == M.FIRST[seed] or d != last else 85
             raw = detections(d, hits)
             held = {kind: [0.]*3 for kind in R.KINDS[d]}
             held[R.KINDS[d][0]][1] = hits / (200 if d == "court" else 512)
             for path, expected in M.records(roots[arm], arm, seed, cycle, last, d, marks):
                 M.E.save(path, raw, dict(expected, held=held))
-    for arm in ("Split", "Alternating"):
+    for arm in (("Routed",) if routed else ("Split", "Alternating")):
         args = ["--out", str(roots[arm]), "--ordinary", str(roots["Ordinary"]), "--summary",
                 "--mixed", str(mixed), "--arm", arm]
         if arm == "Split":
             args.extend(["--other", str(roots["Alternating"])])
+        if arm == "Routed":
+            args.extend(["--other", str(roots["Split"])])
         M.main(args)
     return roots, mixed
 
@@ -108,3 +114,35 @@ def test_recount_and_reject_wrong_verdict_scores_and_metadata(tmp_path, capsys):
     marker.write_text(json.dumps(dict(json.loads(marker.read_text()), exposure=78000)))
     with pytest.raises(ValueError, match="exposure"):
         R.readings(roots, mixed)
+
+
+def test_routed_controls_and_identical_idle_readings(tmp_path, capsys):
+    pytest.importorskip("torch")
+    import fixed_mask_eval as M
+
+    roots, mixed = create_archives(tmp_path, routed=True)
+    out = roots["Routed"]
+    R.recount(out, "Routed", mixed, roots["Ordinary"], roots["Split"])
+    assert "24 first-world recording pairs" in capsys.readouterr().out
+    report = json.loads((out / "decisions.json").read_text())
+    assert report["controls"] == ["Ordinary", "Split"]
+    assert report["primary"]["both"]
+    # Redo the digest too. A tiny raw change must fail even if hits and means are unchanged.
+    for seed, domain in ((1, "court"), (2, "discs")):
+        path = out / "exams" / domain / "work" / f"Routed_s{seed}_Live_200000"
+        marker = json.loads(path.with_suffix(".json").read_text())
+        assert marker["route"] == domain and marker["mask_sha256"] == R.PARTITION
+        with np.load(path.with_suffix(".npz")) as saved:
+            rows = dict(saved)
+        rows["sq"][0, 0] += 1
+        rows["sq"][1, 0] -= 1
+        M.E.save(path, rows, marker)
+        with pytest.raises(AssertionError, match="Routed sq changed"):
+            R.readings({"Routed": out}, mixed)
+        rows["sq"][0, 0] -= 1
+        rows["sq"][1, 0] += 1
+        M.E.save(path, rows, marker)
+    marker["route"] = "court"
+    path.with_suffix(".json").write_text(json.dumps(marker))
+    with pytest.raises(ValueError, match="route"):
+        R.readings({"Routed": out}, mixed)

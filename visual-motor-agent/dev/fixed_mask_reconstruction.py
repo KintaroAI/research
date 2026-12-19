@@ -1,8 +1,9 @@
-"""Post-hoc diagnostic for vm-00197 and vm-00198, separate from all forecast decisions.
+"""Reconstruction diagnostic for vm-00197 through vm-00199, separate from forecast decisions.
 
 On recording 1001 at the final pair of checkpoints, can each model reconstruct
 the +16 target when shown the actual four frames ending there? Compare with the
 archived forecast on exactly the same starts, replaying that forecast first.
+Routed uses the evaluated world's half for both passes at both checkpoints.
 """
 import argparse
 from contextlib import closing
@@ -53,7 +54,7 @@ def inspect(root, arm, seed, last, domain, exam, marks):
     if exam.seed != 1001 or len(e) != 256 or E.fingerprint(exam) != meta["frames"]:
         raise ValueError("Unexpected recording")
     kind = E.KINDS[domain][0]
-    with closing(A.adapter(root, arm, seed, step)) as reader:
+    with closing(A.adapter(root, arm, seed, step, domain=domain)) as reader:
         forecast = replay(reader, exam, e, s, path, meta)[:, 15]
         actual = measure(exam, e, s, forecast, kind)
         archived = A.read_record(path, meta, {})

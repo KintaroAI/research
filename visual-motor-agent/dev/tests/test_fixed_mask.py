@@ -35,6 +35,7 @@ def test_world_link(seed):
     worlds = [d for d, n in C.plan(M.BLOCK, seed) if n >= 31]
     assert len(worlds) == 239938 and worlds[0] == seed-1
     assert [M.select("Split", d, i) for i, d in enumerate(worlds)] == worlds
+    assert [M.select("Routed", d, i) for i, d in enumerate(worlds)] == worlds
     other = [M.select("Alternating", d, i) for i, d in enumerate(worlds)]
     assert other == [0, 1]*119969
     assert sorted(np.bincount(np.array(worlds)*2+other)) == [59984, 59984, 59985, 59985]
@@ -79,3 +80,60 @@ def test_dense_math_and_reload():
         w[active] = .999*w[active] + .001*grad[active].square()
         x[active] -= .0003*(v[active]/(1-.9**t))/((w[active]/(1-.999**t)).sqrt()+1e-8)
         torch.testing.assert_close(tr.live, x.float(), rtol=1e-6, atol=2e-7)
+
+
+def test_routed_views_and_restore(tmp_path):
+    torch.manual_seed(214)
+    m = small()
+    mask = M.partition(sum(p.numel() for p in m.parameters()))
+    tr = M.RoutedTrainer(m, mask, graph=False)
+    probe = torch.randint(256, (1, 24, 64, 64), dtype=torch.uint8)
+    initial = tr.live.clone()
+    previous = tr.probe(probe)
+    with pytest.raises(ValueError):
+        tr.activate(None)
+    for world in [0, 1, 1, 0, 1, 0]:
+        frozen = tr.signature(1-world)
+        tr.step(torch.randint(256, tr.batch.shape, dtype=torch.uint8), world)
+        assert tr.active == world
+        assert tr.signature(1-world) == frozen
+        result = tr.probe(probe)
+        assert result[1-world] == previous[1-world]
+        previous = result
+    both = tr.training("fixed")
+    flat = torch.cat([p.flatten() for p in both["state"].values()])
+    for d in M.T.DOMAINS:
+        (tmp_path / d).mkdir()
+    tr.write(tmp_path, 2000, "fixed")
+    for which, d in enumerate(M.T.DOMAINS):
+        keep = torch.from_numpy(mask if which == 0 else ~mask)
+        saved = torch.load(tmp_path / d / "ckpt_00002000.pt", weights_only=True)
+        assert saved["domain"] == d and saved["mask_sha256"] == "fixed"
+        weights = torch.cat([p.flatten() for p in saved["state"].values()])
+        assert torch.equal(weights, torch.where(keep, flat, 0))
+        assert not torch.equal(weights[keep], initial[keep])
+        reader = C.L.Model(saved["cfg"])
+        reader.load_state_dict(saved["state"])
+        assert M.digest(reader.dream(probe, 16)) == previous[which]
+    with pytest.raises(ValueError):
+        M.Trainer(small(), mask, graph=False).restore(both, "fixed")
+    resume = M.RoutedTrainer(small(), mask, graph=False)
+    resume.restore(copy.deepcopy(both), "fixed")
+    assert resume.probe(probe) == previous
+    for world in (0, 1):
+        batch = torch.randint(256, tr.batch.shape, dtype=torch.uint8)
+        assert torch.equal(tr.step(batch, world), resume.step(batch, world))
+        assert torch.equal(tr.live, resume.live)
+        assert tr.signature(world) == resume.signature(world)
+
+
+def test_routed_inactive_perturbation():
+    m = small()
+    mask = M.partition(sum(p.numel() for p in m.parameters()))
+    tr = M.RoutedTrainer(m, mask, graph=False)
+    batch = torch.randint(256, (2, 24, 64, 64), dtype=torch.uint8)
+    original = tr.probe(batch)
+    tr.activate(0)
+    tr.halves[1].weight.detach().fill_(.04)
+    changed = tr.probe(batch)
+    assert original[0] == changed[0] and original[1] != changed[1]

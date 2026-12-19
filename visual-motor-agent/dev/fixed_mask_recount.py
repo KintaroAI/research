@@ -1,7 +1,8 @@
-"""Tasks 00211 and 00213. Independently recount mask comparisons from saved detections.
+"""Tasks 00211, 00213 and 00214. Independently recount mask comparisons from saved detections.
 
 Read only the four open exam recordings. vm-00170 supplies the eligibility
-mask and start order. vm-00193 supplies the Ordinary measurements.
+mask and start order. vm-00193 supplies the Ordinary measurements. For
+Routed, compare every archived reading before and after an idle block.
 """
 import argparse
 from itertools import product
@@ -14,14 +15,30 @@ import cadence_recount as R
 from cadence_recount import CYCLES, EXAMS, KINDS, TICKS, require, same
 
 
+CONTROLS = {"Alternating": ["Ordinary"], "Split": ["Ordinary", "Alternating"],
+            "Routed": ["Ordinary", "Split"]}
+# Pinned independently to vm-00197's mask.bin.
+PARTITION = "e76d6996df50804553f1cede2d3afb16e850b4b9f4a191a2a0dcf196e0553657"
+
+
 def series(arm, domain):
-    """All three runs follow the schedule of Short Live, including the unequal first phase."""
+    """All runs follow the schedule of Short Live, including the unequal first phase."""
     for label, meta, prefix, j, k in R.series(domain):
         if meta["arm"] == "Short" and meta["view"] == "Live":
             if arm != "Ordinary":
                 meta.update(arm=arm, run=f"{arm}_s{j+1}")
                 label = f"{meta['run']}_Live_{meta['step']}"
+                if arm == "Routed":
+                    meta.update(route=domain, mask_sha256=PARTITION)
             yield label, meta, prefix.replace("Short_", arm+"_"), j, k
+
+
+def check_pair(first, second, path):
+    """Require exact equality for every field, including NaNs in unavailable positions."""
+    require(first.keys() == second.keys(), f"Routed fields changed across an idle visit at {path}")
+    for field, values in first.items():
+        np.testing.assert_array_equal(values, second[field], strict=True,
+                                      err_msg=f"Routed {field} changed across an idle visit at {path}")
 
 
 def readings(roots, mixed):
@@ -39,9 +56,16 @@ def readings(roots, mixed):
                 pattern = "Short_s*_Live_*" if arm == "Ordinary" else "*"
                 actual = {p.stem for p in (root / folder).glob(pattern + suffix)}
                 require(labels == actual, f"Missing or extra {arm} records in {folder}: {sorted(labels ^ actual)}")
+            idle = {}
             for label, meta, prefix, j, k in planned:
                 path = root / folder / label
                 raw, marker = R.record(path, dict(common, **meta, frames=frames, ticks=list(TICKS)))
+                if arm == "Routed" and d == ("court", "discs")[j]:
+                    # This seed trained d in the first phase. It did not train d during the second.
+                    if meta["step"] < meta["cycle"]:
+                        idle[k] = raw
+                    else:
+                        check_pair(idle.pop(k), raw, path)
                 row, hits = R.measure(raw, mask)
                 require(set(marker["held"]) == set(KINDS[d]), f"Wrong detector labels at {path}")
                 for field, values in marker["held"].items():
@@ -52,6 +76,7 @@ def readings(roots, mixed):
                         if key not in dest:
                             dest[key] = np.empty(shape, dtype=int if dest is counts or field == "n" else float)
                         dest[key][i, j, k] = value
+            require(not idle, f"Incomplete Routed visit pair in {folder}")
     return data, counts
 
 
@@ -81,7 +106,7 @@ def check_rule(actual, votes, label):
 
 
 def verify_decisions(report, arm, data, counts):
-    controls = ["Ordinary", "Alternating"] if arm == "Split" else ["Ordinary"]
+    controls = CONTROLS[arm]
     require(report.keys() == {"comparisons", "arm", "controls", "primary", "endpoint", "omissions", "scores"},
             "Unexpected decision fields")
     require(report["arm"] == arm and report["controls"] == controls, "Wrong arm or controls")
@@ -115,11 +140,11 @@ def verify_decisions(report, arm, data, counts):
 
 
 def recount(out, arm, mixed, ordinary, other=None):
-    require(arm in ("Split", "Alternating") and (arm == "Split") == (other is not None),
-            "Supply --other only for Split")
+    require(arm in CONTROLS and (len(CONTROLS[arm]) == 2) == (other is not None),
+            "Supply --other only for Split or Routed")
     roots = {"Ordinary": ordinary, arm: out}
     if other is not None:
-        roots["Alternating"] = other
+        roots[CONTROLS[arm][1]] = other
     data, counts = readings(roots, mixed)
     report = json.loads((out / "decisions.json").read_text())
     verify_scores(out, report["scores"], data)
@@ -127,12 +152,14 @@ def recount(out, arm, mixed, ordinary, other=None):
     n = len(report["comparisons"])
     print(f"Recounted {96*len(roots)} records, {n} comparisons and endpoints, {3*n} omissions "
           f"and all five retention decisions for {arm}")
+    if arm == "Routed":
+        print("All raw fields matched across 24 first-world recording pairs.")
 
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--out", type=Path, required=True)
-    p.add_argument("--arm", choices=("Split", "Alternating"), required=True)
+    p.add_argument("--arm", choices=CONTROLS, required=True)
     p.add_argument("--mixed", type=Path, default=Path.home() / "data/research/visual-motor-agent/exp_00170")
     p.add_argument("--ordinary", type=Path, required=True)
     p.add_argument("--other", type=Path)

@@ -1,4 +1,4 @@
-"""Tasks 00211 and 00213. Dense Eight with fixed, complementary AdamW update sets."""
+"""Tasks 00211, 00213 and 00214. Fixed, complementary AdamW sets with dense or routed prediction."""
 import argparse
 import json
 from pathlib import Path
@@ -13,7 +13,7 @@ import cadence_tape as T
 
 
 TOTAL, MASK_SEED, BLOCK = 4_113_348, 211, C.BLOCKS["Short"]
-ARMS = ("Split", "Alternating")
+ARMS = ("Split", "Alternating", "Routed")
 MASK_HASH = "e76d6996df50804553f1cede2d3afb16e850b4b9f4a191a2a0dcf196e0553657"
 
 
@@ -59,7 +59,7 @@ def select(arm, world, count):
     """World and count before the current valid optimizer update, both zero-based."""
     if arm not in ARMS or world not in (0, 1):
         raise ValueError("Invalid arm or world")
-    return world if arm == "Split" else count % 2
+    return count % 2 if arm == "Alternating" else world
 
 
 def digest(tensor):
@@ -85,18 +85,22 @@ class Half:
         self.live.index_copy_(0, self.index, self.weight)
 
     @torch.no_grad()
-    def signature(self):
+    def signature(self, visible=True):
         state = self.opt.state.get(self.weight, {})
         if self.clock != (int(state["step"].item()) if state else 0):
             raise RuntimeError("Optimizer clock mismatch")
-        if not torch.equal(self.live.index_select(0, self.index).view(torch.int32), self.weight.view(torch.int32)):
-            raise RuntimeError("Packed weights disagree with the dense model")
+        actual = self.live.index_select(0, self.index).view(torch.int32)
+        expected = self.weight.view(torch.int32) if visible else torch.zeros_like(actual)
+        if not torch.equal(actual, expected):
+            raise RuntimeError("Packed weights disagree with the effective model")
         return dict(step=self.clock, weight=digest(self.weight),
                     exp_avg=digest(state["exp_avg"]) if state else None,
                     exp_avg_sq=digest(state["exp_avg_sq"]) if state else None)
 
 
 class Trainer:
+    routed = False
+
     def __init__(self, model, mask, graph=True):
         self.model = model
         self.live = parameters_to_vector(model.parameters()).detach()
@@ -110,6 +114,9 @@ class Trainer:
         self.outputs = [None, None]
         self.warm = [0, 0]
         self.count = 0
+
+    def signature(self, which):
+        return self.halves[which].signature()
 
     def step(self, batch, which):
         half = self.halves[which]
@@ -134,6 +141,8 @@ class Trainer:
                     updates=self.count, mask_sha256=sha)
 
     def restore(self, data, sha):
+        if bool(data.get("routed")) != self.routed:
+            raise ValueError("Mismatched forward path")
         if self.count or data["mask_sha256"] != sha:
             raise ValueError("Reload into a fresh trainer with the matching mask")
         self.model.load_state_dict(data["state"])
@@ -144,6 +153,66 @@ class Trainer:
         self.count = sum(h.clock for h in self.halves)
         if self.count != data["updates"]:
             raise ValueError("Inconsistent checkpoint clocks")
+
+
+class RoutedTrainer(Trainer):
+    """The packed halves own the weights. One fixed buffer feeds every model operation."""
+    routed = True
+
+    def __init__(self, model, mask, graph=True):
+        super().__init__(model, mask, graph)
+        # Both halves are present solely for the initial checksum and state restoration.
+        self.active = None
+
+    @torch.no_grad()
+    def activate(self, which):
+        if which not in (0, 1):
+            raise ValueError("Choose the world before using the network")
+        if which != self.active:
+            half = self.halves[which]
+            self.live.zero_()
+            self.live.index_copy_(0, half.index, half.weight)
+            self.active = which
+
+    def step(self, batch, which):
+        self.activate(which)
+        return super().step(batch, which)
+
+    def signature(self, which):
+        return self.halves[which].signature(self.active in (None, which))
+
+    @torch.no_grad()
+    def probe(self, batch):
+        results = []
+        for i in range(2):
+            self.activate(i)
+            results.append(digest(self.model.dream(batch, 16)))
+        return results
+
+    def write(self, run, tick, sha):
+        # Forecasts load the evaluated world's view, independently of the last training block.
+        for i, domain in enumerate(T.DOMAINS):
+            self.activate(i)
+            C.save(run / domain / f"ckpt_{tick:08d}.pt",
+                   dict(cfg=self.model.cfg, state=self.model.state_dict(), domain=domain, mask_sha256=sha))
+
+    @torch.no_grad()
+    def training(self, sha):
+        # Save both sets for resumption, never a half-zeroed scratch buffer.
+        data = super().training(sha)
+        both = torch.empty_like(self.live)
+        for h in self.halves:
+            both.index_copy_(0, h.index, h.weight)
+        offset = 0
+        for name, p in self.model.named_parameters():
+            data["state"][name] = both[offset:offset+p.numel()].view_as(p)
+            offset += p.numel()
+        data["routed"] = True
+        return data
+
+    def restore(self, data, sha):
+        super().restore(data, sha)
+        self.active = None
 
 
 def life(out, ordinary, arm, seed):
@@ -157,7 +226,11 @@ def life(out, ordinary, arm, seed):
     torch.manual_seed(seed)
     model = C.L.Model(C.MODEL).cuda()
     mask, sha = load_mask(out, model)
-    tr = Trainer(model, mask)
+    routed = arm == "Routed"
+    tr = RoutedTrainer(model, mask) if routed else Trainer(model, mask)
+    if routed:
+        probe = torch.from_numpy(np.random.default_rng(214).integers(
+            256, size=(1, 24, 64, 64), dtype=np.uint8)).cuda()
     env = T.environments()
     info = dict(seed=seed, first=T.DOMAINS[seed-1], kind="latent", block=BLOCK,
                 params={k: C.L.n_params(getattr(model, k)) for k in ("eye", "hand", "predictor")},
@@ -173,17 +246,20 @@ def life(out, ordinary, arm, seed):
         data.append((windows, torch.from_numpy(starts).cuda()))
     if streams != json.loads((reference / "streams.json").read_text()):
         raise ValueError("Exposure mismatch with Ordinary")
-    info.update(arm=arm, views=["Live"], mask_sha256=sha, device=torch.cuda.get_device_name(),
+    info.update(arm=arm, views=list(T.DOMAINS) if routed else ["Live"], mask_sha256=sha, device=torch.cuda.get_device_name(),
                 torch=str(torch.__version__), cuda=torch.version.cuda)
     C.json_file(run / "info.json", info)
     C.json_file(run / "streams.json", streams)
-    (run / "Live").mkdir()
+    for view in info["views"]:
+        (run / view).mkdir()
     events = np.empty((2*(T.LENGTH-T.WIDTH+1), 4), dtype=np.int32)
     totals = torch.zeros(3, device="cuda", dtype=torch.float64)
     begin = time.monotonic()
     with (run / "metrics.jsonl").open("w") as log, (run / "boundaries.jsonl").open("w") as checks:
         def boundary(t):
-            row = dict(step=t, updates=tr.count, mask_sha256=sha, halves=[h.signature() for h in tr.halves])
+            row = dict(step=t, updates=tr.count, mask_sha256=sha, halves=[tr.signature(i) for i in range(2)])
+            if routed:
+                row["forecasts"] = tr.probe(probe)
             print(json.dumps(row), file=checks, flush=True)
             return row
 
@@ -195,7 +271,7 @@ def life(out, ordinary, arm, seed):
                 events[tr.count] = d, n+1, which, tr.halves[which].clock+1
                 batch = windows.index_select(0, starts[n-T.WIDTH+1])
                 totals.add_(tr.step(batch, which))
-                if tr.count == prev["updates"]+1 and tr.halves[1-which].signature() != prev["halves"][1-which]:
+                if tr.count == prev["updates"]+1 and tr.signature(1-which) != prev["halves"][1-which]:
                     raise RuntimeError("Inactive optimizer changed on the first update of a visit")
             if t % 1000 == 0:
                 elapsed = time.monotonic()-begin
@@ -207,7 +283,7 @@ def life(out, ordinary, arm, seed):
                 a, b = prev["updates"], tr.count
                 np.testing.assert_array_equal(schedule[a:b], events[a:b, :2])
                 chosen = events[a:b, 2]
-                expected_half = events[a:b, 0] if arm == "Split" else np.arange(a, b) % 2
+                expected_half = np.arange(a, b) % 2 if arm == "Alternating" else events[a:b, 0]
                 np.testing.assert_array_equal(chosen, expected_half)
                 if T.digest(np.packbits(mask, bitorder="little")) != sha:
                     raise RuntimeError("Mask changed")
@@ -218,9 +294,14 @@ def life(out, ordinary, arm, seed):
                     moves = np.count_nonzero(chosen == i)
                     if after["step"] != before["step"]+moves or (not moves and before != after):
                         raise RuntimeError("Optimizer freeze or clock violation")
+                    if routed and not moves and now["forecasts"][i] != prev["forecasts"][i]:
+                        raise RuntimeError("Inactive forecast changed")
                 prev = now
             if t in C.checkpoints(BLOCK):
-                C.save(run / "Live" / f"ckpt_{t:08d}.pt", dict(cfg=model.cfg, state=model.state_dict()))
+                if routed:
+                    tr.write(run, t, sha)
+                else:
+                    C.save(run / "Live" / f"ckpt_{t:08d}.pt", dict(cfg=model.cfg, state=model.state_dict()))
     if len(schedule) != tr.count or tr.count != len(events) or any(h.clock*2 != tr.count for h in tr.halves):
         raise RuntimeError("Unequal update counts")
     np.save(run / "events.npy", events, allow_pickle=False)

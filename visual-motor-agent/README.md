@@ -9,7 +9,9 @@ Plan: [`../visual_motor_learning_plan.md`](../visual_motor_learning_plan.md) · 
 [`ARCHITECTURE.md`](ARCHITECTURE.md) · The model as built: [`ARCHITECTURE_REVIEW.md`](ARCHITECTURE_REVIEW.md) ·
 How to work here: [`CLAUDE.md`](CLAUDE.md) · Options, tools and pitfalls by line of work: [`notes/`](notes/)
 
-## Current state (2026-12-18)
+## Current state (2026-12-19)
+
+[vm-00199](00199-routed-mask/README.md) restricted both predictions and updates to the same fixed half of the weights for each world. At +16, accuracy remained 79.35% on balls after Discs and 29.58% on food after Breakout. All measurements for the idle world remained identical at matched exposure. This requires the world identity at prediction time and gives two independent paths with no direct sharing of learned weights.
 
 [vm-00197](00197-fixed-mask/README.md) gave each world a fixed random half of the weights to train. Both worlds predicted with the whole model. The idle weights stayed unchanged, yet at +16 the model retained 0% of balls after Discs and 0.71% of food after Breakout. Even immediately after Breakout, accuracy fell from 77.24% to 40.66%. [vm-00198](00198-alternating-mask/README.md) switched halves independently at each update and scored under 0.2% on both recent skills. Frequent visits with weight averaging remain the stronger reference.
 
@@ -626,6 +628,7 @@ of, reward. Then test whether that knowledge helps it learn the task.
 | [00196](00196-returns/README.md) | Repeated visits, intermediate averaging rates and fast decay (tasks 00210 and 00212). Two 1M-tick runs and ten 240k-tick runs across two seeds. | Complete (2026-12-18, `exp/vm-00196`) | At 250 ticks per visit a 4k average retained 90.59% on balls and 37.33% on food. At 2k ticks per visit a 7k average reached 93.18% and 41.41% late in training. Active decay gave no reliable benefit at 240k. One 100-tick run lost all variation in the encoded histories. |
 | [00197](00197-fixed-mask/README.md) | Fixed random halves for learning (task 00211). Two seeds at 240k ticks. | Complete (2026-12-18, `exp/vm-00197`) | With fixed halves for Breakout and Discs, the full model retained 0% of balls and 0.71% of food after visiting the other world. Ball accuracy immediately after Breakout fell from 77.24% to 40.66%. |
 | [00198](00198-alternating-mask/README.md) | Independent alternating control (task 00213). Two seeds at 240k ticks. | Complete (2026-12-18, `exp/vm-00198`) | Switching halves every update gave 0.02% on balls after Breakout and 0.15% on food after Discs. Neither retention score improved by the planned margin. |
+| [00199](00199-routed-mask/README.md) | Fixed halves at prediction and learning time (task 00214). Two seeds at 240k ticks. | Complete, pending tag (2026-12-19) | Using the known world to select half the weights for both training and inference retained 79.35% ball and 29.58% food accuracy at +16. Both beat ordinary training and the learning-only split. |
 
 ## Open Questions
 

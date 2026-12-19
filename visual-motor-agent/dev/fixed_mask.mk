@@ -1,4 +1,4 @@
-# Run from either experiment directory. Only Split's analysis reads Alternating.
+# From vm-00197, vm-00198 or vm-00199. Routed uses Split as its second control.
 DATA ?= $(HOME)/data/research/visual-motor-agent
 OUT ?= $(DATA)/exp_$(EXPERIMENT)
 ORDINARY ?= $(DATA)/exp_00193
@@ -17,13 +17,19 @@ RUNS := $(ARM)_s1 $(ARM)_s2
 SCORES := $(addprefix score_,$(RUNS))
 ARGS = --out "$(DEST)" --arm $(ARM)
 INPUTS = $(ARGS) --ordinary "$(abspath $(ORDINARY))"
-COMPARE = $(INPUTS) --mixed "$(abspath $(MIXED))" $(if $(filter Split,$(ARM)),--other "$(abspath $(OTHER))")
+COMPARE = $(INPUTS) --mixed "$(abspath $(MIXED))" $(if $(filter Split Routed,$(ARM)),--other "$(abspath $(OTHER))")
 
 .PHONY: prepare parity train $(RUNS) score $(SCORES) tables check-training check media test
 prepare:
+ifeq ($(ARM),Routed)
+	@mkdir -p "$(DEST)"
+	@test ! -e "$(DEST)/mask.bin" && test ! -e "$(DEST)/mask.json"
+	cp "$(abspath $(OTHER))/mask.bin" "$(abspath $(OTHER))/mask.json" "$(DEST)/"
+else
 	cd $(DEV) && $(CPU) fixed_mask.py --prepare --out "$(DEST)"
+endif
 parity:
-	cd $(DEV) && $(GPU) fixed_mask_parity.py
+	cd $(DEV) && $(GPU) fixed_mask_parity.py $(if $(filter Routed,$(ARM)),--routed)
 
 train:
 	+$(MAKE) -j1 $(RUNS)
@@ -41,7 +47,7 @@ $(SCORES):
 tables:
 	cd $(DEV) && $(CPU) fixed_mask_eval.py $(COMPARE) --summary > "$(DEST)/tables.md.tmp" && mv "$(DEST)/tables.md.tmp" "$(DEST)/tables.md"
 check-training:
-	cd $(DEV) && $(CPU) fixed_mask_check.py $(INPUTS)
+	cd $(DEV) && $(CPU) fixed_mask_check.py $(INPUTS) $(if $(filter Routed,$(ARM)),--other "$(abspath $(OTHER))")
 check: check-training
 	cd $(DEV) && $(CPU) fixed_mask_recount.py $(COMPARE)
 media:

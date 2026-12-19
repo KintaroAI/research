@@ -61,7 +61,7 @@ def test_paired_recording_threshold_and_omissions():
         M.decisions(data, "Alternating")
 
 
-@pytest.mark.parametrize("arm,extra", [("Split", []), ("Alternating", ["--other", "wrong"])])
+@pytest.mark.parametrize("arm,extra", [("Split", []), ("Routed", []), ("Alternating", ["--other", "wrong"])])
 def test_required_control_and_bad_follow_status(tmp_path, arm, extra):
     with pytest.raises(SystemExit):
         M.main(["--out", str(tmp_path), "--arm", arm, "--summary", "--ordinary", "control", *extra])
@@ -138,3 +138,74 @@ def test_read_archived_short_and_score_each_new_arm_once(tmp_path, monkeypatch, 
         M.collect(roots, MARKS)
     M.evaluate(roots["Alternating"], "Alternating", 1, MARKS)
     assert len(scored) == 289 and scored[-1] == 158000
+
+
+def test_routed_adapter_checks_exact_partition_and_selected_world(tmp_path):
+    import torch
+    import fixed_mask as F
+
+    run = tmp_path / "Routed_s1"
+    for d in M.E.DOMAINS:
+        (run / d).mkdir(parents=True)
+    cfg = dict(model=M.MODEL, env=M.env("discs"), court=M.env("court"), online=dict(steps=240000, batch=8, watch=1))
+    info = dict(arm="Routed", seed=1, first="court", kind="latent", block=2000,
+                views=["court", "discs"], config=cfg, mask_sha256=M.MASK_HASH)
+    (run / "info.json").write_text(json.dumps(info))
+    F.prepare(tmp_path)
+    model = M.E.L.Model(M.MODEL)
+    mask, digest = F.load_mask(tmp_path, model)
+    both = torch.nn.utils.parameters_to_vector(model.parameters()).detach()
+    tr = F.RoutedTrainer(model, mask, graph=False)
+    tr.write(run, 158000, digest)
+    with pytest.raises(ValueError, match="evaluated world"):
+        M.adapter(tmp_path, "Routed", 1, 158000)
+    for domain in M.E.DOMAINS:
+        reader = M.adapter(tmp_path, "Routed", 1, 158000, domain=domain)
+        actual = torch.nn.utils.parameters_to_vector(reader.model.parameters()).detach()
+        expected = both * torch.from_numpy(mask if domain == "court" else ~mask)
+        assert torch.equal(actual, expected)
+        reader.close()
+    path = run / "court" / "ckpt_00158000.pt"
+    saved = torch.load(path, weights_only=True, map_location="cpu")
+    for change in ({"domain": "discs"}, {"mask_sha256": "wrong"}):
+        torch.save({**saved, **change}, path)
+        with pytest.raises(ValueError, match="route or partition"):
+            M.adapter(tmp_path, "Routed", 1, 158000, "court")
+    next(iter(saved["state"].values())).fill_(1.)
+    torch.save(saved, path)
+    with pytest.raises(ValueError, match="inactive weights"):
+        M.adapter(tmp_path, "Routed", 1, 158000, "court")
+    bits = tmp_path / "mask.bin"
+    bits.write_bytes(bytes(bits.stat().st_size))
+    with pytest.raises(ValueError, match="Partition"):
+        M.adapter(tmp_path, "Routed", 1, 158000, "discs")
+
+
+def test_routed_scorer_selects_world_independently_of_last_visit(tmp_path, monkeypatch):
+    loaded, waited, markers = [], [], []
+
+    def adapter(out, arm, seed, step, domain):
+        loaded.append((step, domain))
+        return SimpleNamespace(domain=domain, close=lambda: None)
+
+    def fake_exam(env, name):
+        d = "court" if env["kind"] == "breakout" else "discs"
+        return SimpleNamespace(domain=d, name=name, regular=lambda: (np.zeros(256),))
+
+    def score(model, exam):
+        assert model.domain == exam.domain
+
+    monkeypatch.setattr(M, "adapter", adapter)
+    monkeypatch.setattr(M, "wait_for_checkpoint", lambda run, view, step: waited.append((step, view)))
+    monkeypatch.setattr(M.E, "exam_for", fake_exam)
+    monkeypatch.setattr(M.E, "fingerprint", lambda x: MARKS[x.domain][x.name])
+    monkeypatch.setattr(M.C, "score", score)
+    monkeypatch.setattr(M.C, "measure", lambda raw, d: dict.fromkeys(M.E.KINDS[d]))
+    monkeypatch.setattr(M.E, "save", lambda path, raw, meta: markers.append((path, meta)))
+    M.evaluate(tmp_path, "Routed", 2, MARKS, follow=True)
+    assert waited == loaded == list(product((158000, 160000, 198000, 200000, 238000, 240000), M.E.DOMAINS))
+    assert len(markers) == 48
+    for path, meta in markers:
+        assert path.name == f"Routed_s2_Live_{meta['step']}"
+        assert meta["route"] == meta["domain"] == path.parent.parent.name
+        assert meta["mask_sha256"] == M.MASK_HASH

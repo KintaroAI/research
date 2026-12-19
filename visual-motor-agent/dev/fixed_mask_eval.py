@@ -1,12 +1,13 @@
-"""Task 00211. Evaluate dense predictions after alternating updates to fixed parameter subsets.
+"""Tasks 00211, 00213 and 00214. Evaluate forecasts after fixed-mask training.
 
 Each masked condition has its own output directory. Only the requested arm
-writes forecast records. Both summaries read the archived Short Live scores
-and the Split summary additionally requires the Alternating scores.
+writes forecast records. All summaries use archived Short Live scores.
+Split also reads Alternating. Routed also reads Split and selects the
+checkpoint by the evaluated world, regardless of the most recent visit.
 """
 import argparse
 from contextlib import closing
-from itertools import product
+from itertools import groupby, product
 import json
 import os
 from pathlib import Path
@@ -19,11 +20,13 @@ from cadence_eval import CYCLES, FIRST, TICKS
 from cadence_check import MODEL
 from clip_tables import table
 from consolidation_eval import env, marks
+from fixed_mask import MASK_HASH, load_mask
 from returns_eval import read_record, wait_for_checkpoint
 import worlds_eval as E
 
 
-CONTROLS = {"Alternating": ("Ordinary",), "Split": ("Ordinary", "Alternating")}
+CONTROLS = {"Alternating": ("Ordinary",), "Split": ("Ordinary", "Alternating"),
+            "Routed": ("Ordinary", "Split")}
 
 
 def step_at(seed, cycle, last):
@@ -39,11 +42,26 @@ def records(out, arm, seed, cycle, last, domain, fingerprints):
             run = f"{arm}_s{seed}"
             path = path.with_name(f"{run}_Live_{meta['step']}")
             meta.update(arm=arm, run=run)
+            if arm == "Routed":
+                meta.update(route=domain, mask_sha256=MASK_HASH)
         yield path, meta
 
 
-def adapter(out, arm, seed, step):
-    """The whole model forecasts each world with the usual latent rollout."""
+@torch.no_grad()
+def check_route(out, path, model, domain):
+    """Verify the partition and the effective weights actually used for forecasting."""
+    mask, digest = load_mask(out, model)
+    saved = torch.load(path, map_location="cpu", mmap=True, weights_only=True)
+    if saved.get("domain") != domain or saved.get("mask_sha256") != digest:
+        raise ValueError(f"Wrong route or partition at {path}")
+    inactive = ~mask if domain == "court" else mask
+    weights = torch.nn.utils.parameters_to_vector(model.parameters()).numpy()
+    if not np.isfinite(weights).all() or weights[inactive].any():
+        raise ValueError(f"Nonfinite or nonzero inactive weights at {path}")
+
+
+def adapter(out, arm, seed, step, domain=None):
+    """Only Routed needs the evaluated world to select the model used for the rollout."""
     if arm == "Ordinary":
         return C.adapter(out, "Short", seed, "Live", step)
     if arm not in CONTROLS or seed not in FIRST or step not in {t for _, _, t in C.snapshots("Short", seed)}:
@@ -52,11 +70,20 @@ def adapter(out, arm, seed, step):
     info = json.loads((run / "info.json").read_text())
     config = dict(model=MODEL, env=env("discs"), court=env("court"),
                   online=dict(steps=CYCLES[-1], batch=MODEL["batch"], watch=1))
-    expected = dict(arm=arm, seed=seed, first=FIRST[seed], kind="latent", views=["Live"],
+    routed = arm == "Routed"
+    if routed and domain not in E.DOMAINS:
+        raise ValueError("Routed needs the evaluated world")
+    view = domain if routed else "Live"
+    expected = dict(arm=arm, seed=seed, first=FIRST[seed], kind="latent",
+                    views=["court", "discs"] if routed else ["Live"],
                     block=C.BLOCKS["Short"], config=config)
+    if routed:
+        expected["mask_sha256"] = MASK_HASH
     np.testing.assert_equal({k: info.get(k) for k in expected}, expected, err_msg=str(run))
-    model = E.L.Latent(run / "Live", step, device="cpu")
+    model = E.L.Latent(run / view, step, device="cpu")
     np.testing.assert_equal(model.model.cfg, MODEL, err_msg=str(run))
+    if routed:
+        check_route(out, run / view / f"ckpt_{step:08d}.pt", model.model, domain)
     return model
 
 
@@ -67,22 +94,21 @@ def evaluate(out, arm, seed, fingerprints, follow=False):
     for cycle, last, step in C.snapshots("Short", seed):
         todo = [(p, m) for d in E.DOMAINS
                 for p, m in records(out, arm, seed, cycle, last, d, fingerprints) if not E.complete(p, m)]
-        if not todo:
-            continue
-        if follow:
-            wait_for_checkpoint(out / f"{arm}_s{seed}", "Live", step)
-        with closing(adapter(out, arm, seed, step)) as model:
-            for path, meta in todo:
-                d, name = meta["domain"], meta["exam"]
-                if (d, name) not in exams:
-                    exam = E.exam_for(env(d), name)
-                    if E.fingerprint(exam) != meta["frames"] or len(exam.regular()[0]) != meta["starts"]:
-                        raise ValueError(f"Unexpected recording for {d} {name}")
-                    exams[d, name] = exam
-                raw = C.score(model, exams[d, name])
-                readings = C.measure(raw, d)
-                E.save(path, raw, dict(meta, held={kind: readings[kind] for kind in E.KINDS[d]}))
-                print(path.name, d, name, flush=True)
+        for route, jobs in groupby(todo, key=lambda item: item[1].get("route")):
+            if follow:
+                wait_for_checkpoint(out / f"{arm}_s{seed}", route or "Live", step)
+            with closing(adapter(out, arm, seed, step, domain=route)) as model:
+                for path, meta in jobs:
+                    d, name = meta["domain"], meta["exam"]
+                    if (d, name) not in exams:
+                        exam = E.exam_for(env(d), name)
+                        if E.fingerprint(exam) != meta["frames"] or len(exam.regular()[0]) != meta["starts"]:
+                            raise ValueError(f"Unexpected recording for {d} {name}")
+                        exams[d, name] = exam
+                    raw = C.score(model, exams[d, name])
+                    readings = C.measure(raw, d)
+                    E.save(path, raw, dict(meta, held={kind: readings[kind] for kind in E.KINDS[d]}))
+                    print(path.name, d, name, flush=True)
 
 
 def collect(roots, fingerprints):
@@ -178,11 +204,11 @@ def main(argv=None):
     if args.summary:
         if args.seed or args.follow or not args.ordinary:
             parser.error("Use --summary with --ordinary and without --seed or --follow")
-        if (args.arm == "Split") != bool(args.other):
-            parser.error("Only Split requires --other pointing to the Alternating archive")
+        if (len(CONTROLS[args.arm]) == 2) != bool(args.other):
+            parser.error("Supply --other for Split (Alternating archive) or Routed (Split archive) only")
         roots = {"Ordinary": args.ordinary, args.arm: args.out}
         if args.other:
-            roots["Alternating"] = args.other
+            roots[CONTROLS[args.arm][1]] = args.other
         data = collect(roots, marks(args.mixed))
         result = dict(decisions(data, args.arm), scores=C.scores(data))
         np.savez_compressed(args.out / "worlds.npz", **data)

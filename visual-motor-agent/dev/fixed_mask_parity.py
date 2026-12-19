@@ -1,4 +1,5 @@
 """Independent full-vector AdamW reference for the packed CUDA graph updates."""
+import argparse
 from io import BytesIO
 
 import numpy as np
@@ -67,7 +68,62 @@ def parity():
     print("All-active path matched Ordinary on nine steps.")
 
 
+def routed_parity():
+    """Compare with two independent dense models, explicitly zeroing forbidden weights."""
+    torch.manual_seed(214)
+    model = C.L.Model(C.MODEL).cuda()
+    mask = M.partition(M.TOTAL)
+    tr = M.RoutedTrainer(model, mask)
+    refs = []
+    for keep in (mask, ~mask):
+        m = C.L.Model(C.MODEL).cuda()
+        m.load_state_dict(model.state_dict())
+        ref = C.Trainer(m, "Long", halves=())
+        selected = torch.from_numpy(keep).cuda()
+        ref.average.live.masked_fill_(~selected, 0.)
+        refs.append((ref, selected))
+    probe = torch.randint(256, (1, 24, 64, 64), device="cuda", dtype=torch.uint8)
+    previous = tr.probe(probe)
+    for i, which in enumerate([1]*8 + [0]*8 + [1, 0]*10):
+        if i == 20:
+            checkpoint = BytesIO()
+            torch.save(tr.training(M.MASK_HASH), checkpoint)
+            checkpoint.seek(0)
+            tr = M.RoutedTrainer(C.L.Model(C.MODEL).cuda(), mask)
+            tr.restore(torch.load(checkpoint, weights_only=True), M.MASK_HASH)
+            if tr.probe(probe) != previous:
+                raise RuntimeError("Forecast changed on restore")
+        ref, keep = refs[which]
+        frozen = tr.signature(1-which)
+        tr.activate(which)
+        same(tr.live, ref.average.live)
+        batch = torch.randint(256, tr.batch.shape, device="cuda", dtype=torch.uint8)
+        got = tr.step(batch, which)
+        expected = C.update(ref.model, ref.opts, batch)
+        ref.average.live.masked_fill_(~keep, 0.)
+        same(got, expected)
+        same(tr.live, ref.average.live)
+        h = tr.halves[which]
+        for name in ("exp_avg", "exp_avg_sq"):
+            states = {p: o.state[p][name] for o in ref.opts for p in o.state}
+            dense = torch.cat([states[p].flatten() for p in ref.model.parameters()])
+            same(h.opt.state[h.weight][name], dense[keep])
+        forecasts = tr.probe(probe)
+        if forecasts[which] != M.digest(ref.model.dream(probe, 16)):
+            raise RuntimeError("Forecast differs from the independent network")
+        if forecasts[1-which] != previous[1-which] or tr.signature(1-which) != frozen:
+            raise RuntimeError("Inactive forecast or state changed")
+        previous = forecasts
+    print("36 routed updates, moments and forecasts matched two independent zero-masked networks through reload.")
+
+
 if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--routed", action="store_true")
+    args = parser.parse_args()
     torch.use_deterministic_algorithms(True)
     with torch.cuda.stream(torch.cuda.Stream()):
-        parity()
+        if args.routed:
+            routed_parity()
+        else:
+            parity()

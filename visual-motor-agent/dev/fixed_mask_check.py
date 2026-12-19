@@ -1,9 +1,10 @@
-"""Tasks 00211 and 00213. Audit the two packed optimizers and dense forecasts on CPU.
+"""Tasks 00211, 00213 and 00214. Audit packed optimizers and forecast states on CPU.
 
 Rebuild the partition independently. Check the logged updates against the
 archived Short run, then use the two optimizer clocks to identify idle halves.
-Split leaves one half idle for each visit. Alternating updates both within
-each visit, so its boundary records alone cannot detect per-step drift.
+Split and Routed leave one half idle for each visit. Routed also records a
+fixed probe prediction for each world. Alternating updates both within each
+visit, so its boundary records alone cannot detect per-step drift.
 """
 import argparse
 import hashlib
@@ -20,7 +21,7 @@ from cadence_check import require
 
 STEPS, BLOCK = 240000, 2000
 SAVES = (158000, 160000, 198000, 200000, 238000, 240000)
-ARMS = ("Split", "Alternating")
+ARMS = ("Split", "Alternating", "Routed")
 
 
 def digest(value):
@@ -67,7 +68,7 @@ def history(run, arm, ticks, ordinary):
     events = np.load(run / "events.npy", allow_pickle=False)
     require(events.shape == (239938, 4) and events.dtype == np.int32, (run, "event shape or dtype"))
     np.testing.assert_array_equal(events[:, :2], ordinary, err_msg=f"Different examples at {run}")
-    halves = ordinary[:, 0] if arm == "Split" else np.arange(len(ticks)) % 2
+    halves = np.arange(len(ticks)) % 2 if arm == "Alternating" else ordinary[:, 0]
     clocks = np.zeros((len(ticks)+1, 2), dtype=np.int32)
     for half in (0, 1):
         clocks[1:, half] = np.cumsum(halves == half)
@@ -90,15 +91,21 @@ def history(run, arm, ticks, ordinary):
     return clocks[ticks.searchsorted(np.arange(0, STEPS+1, BLOCK), side="right")]
 
 
-def boundaries(run, label, clocks):
-    """Compare every idle half byte for byte by weight and moment hashes."""
+def boundaries(run, label, clocks, *, routed=False):
+    """Check idle weights, moments and, for Routed, fixed-input prediction hashes."""
     lines = (run / "boundaries.jsonl").read_text().splitlines()
     snapshots = {}
+    previous = None
     for step, line, counts in zip(range(0, STEPS+1, BLOCK), lines, clocks, strict=True):
         row = json.loads(line)
         require((row["step"], row["updates"], row["mask_sha256"]) == (step, counts.sum(), label),
                 (run, step, "boundary counters or mask"))
         halves = row["halves"]
+        if routed:
+            forecasts = row.get("forecasts")
+            require(isinstance(forecasts, list) and len(forecasts) == 2 and
+                    all(isinstance(x, str) and re.fullmatch("[0-9a-f]{64}", x) for x in forecasts),
+                    (run, step, "forecast hashes"))
         for i, (count, half) in enumerate(zip(counts, halves, strict=True)):
             require(half["step"] == count, (run, step, i, "boundary clock"))
             for key in ("weight", "exp_avg", "exp_avg_sq"):
@@ -112,9 +119,13 @@ def boundaries(run, label, clocks):
                 prev = snapshots[step-BLOCK][i]
                 if count == prev["step"]:
                     require(half == prev, (run, step, i, "inactive state changed"))
+                    if routed:
+                        require(forecasts[i] == previous[i], (run, step, i, "inactive forecast changed"))
                 else:
                     require(half["weight"] != prev["weight"], (run, step, i, "no weight update"))
         snapshots[step] = halves
+        if routed:
+            previous = forecasts
     return snapshots
 
 
@@ -134,30 +145,41 @@ def check_optimizer(opt, size, final):
     require((state["exp_avg_sq"] >= 0).all(), "Negative second moment")
 
 
-def weights(run, model, label, indices, snapshots):
-    """Link the initial and all six dense forecast states to the boundary log."""
+def weights(run, model, label, indices, snapshots, *, routed=False):
+    """Reassemble each Routed pair into one dense state before checking both packed hashes."""
     params = dict(model.named_parameters())
-    paths = {step: run / "Live" / f"ckpt_{step:08d}.pt" for step in SAVES}
+    views = C.DOMAINS if routed else ("Live",)
+    paths = {(step, view): run / view / f"ckpt_{step:08d}.pt" for step in SAVES for view in views}
     require(set(run.glob("*/ckpt_*.pt")) == set(paths.values()), (run, "unexpected snapshots"))
+    dense = C.vector(model.state_dict(), params, run).numpy()
     for step in (0, *SAVES):
         if step:
-            saved = C.load(paths[step])
-            require(saved["cfg"] == model.cfg, (run, step, "checkpoint configuration"))
-            state = saved["state"]
-        else:
-            state = model.state_dict()
-        dense = C.vector(state, params, run).numpy()
+            for i, view in enumerate(views):
+                path = paths[step, view]
+                saved = C.load(path)
+                require(saved["cfg"] == model.cfg, (path, "checkpoint configuration"))
+                current = C.vector(saved["state"], params, path).numpy()
+                if routed:
+                    require(saved.get("domain") == view and saved.get("mask_sha256") == label,
+                            (path, "checkpoint domain or mask"))
+                    require(not current[indices[1-i]].any(), (path, "nonzero inactive coordinates"))
+                    dense[indices[i]] = current[indices[i]]
+                else:
+                    dense = current
         for idx, half in zip(indices, snapshots[step], strict=True):
             require(digest(dense[idx]) == half["weight"], (run, step, "packed weight mismatch"))
     trained = C.load(run / "training.pt")
+    require(trained.get("routed", False) is routed, (run, "wrong checkpoint forward path"))
     require(trained["mask_sha256"] == label and trained["updates"] == 239938, (run, "final counters or mask"))
     require(digest(C.vector(trained["state"], params, run).numpy()) == digest(dense),
-            (run, "final Live mismatch"))
+            (run, "final joint state mismatch" if routed else "final Live mismatch"))
     for idx, half, opt in zip(indices, snapshots[STEPS], trained["optimizers"], strict=True):
         check_optimizer(opt, len(idx), half)
 
 
-def check_run(out, ordinary, arm, seed):
+def check_run(out, ordinary, arm, seed, other=None):
+    routed = arm == "Routed"
+    require(routed == (other is not None), "Supply --other pointing to Split only for Routed")
     run, prior = out / f"{arm}_s{seed}", ordinary / f"Short_s{seed}"
     torch.random.default_generator.manual_seed(seed)
     model = C.L.Model(C.MODEL)
@@ -168,21 +190,36 @@ def check_run(out, ordinary, arm, seed):
     env = C.environments()
     config = dict(model=C.MODEL, env=env["discs"], court=env["court"], online=dict(steps=STEPS, batch=8, watch=1))
     sizes = {k: C.L.n_params(getattr(model, k)) for k in ("eye", "hand", "predictor")}
-    for folder, condition in ((prior, "Short"), (run, arm)):
+    controls = [(prior, "Short")]
+    if routed:
+        split = other / f"Split_s{seed}"
+        controls.append((split, "Split"))
+        for file in ("mask.bin", "mask.json"):
+            require((out / file).read_bytes() == (other / file).read_bytes(), (out, "different Split mask", file))
+        require(C.read(run / "streams.json") == C.read(split / "streams.json"), (run, "different Split inputs"))
+        np.testing.assert_array_equal(np.load(run / "events.npy", allow_pickle=False),
+                                      np.load(split / "events.npy", allow_pickle=False),
+                                      err_msg=f"Different Split updates at {run}")
+    for folder, condition in [*controls, (run, arm)]:
         require(folder.with_suffix(".status").read_text().strip() == "0", (folder, "failed run"))
         info = C.read(folder / "info.json")
         expected = dict(seed=seed, arm=condition, block=BLOCK, first=C.DOMAINS[seed-1], kind="latent",
                         params=sizes, config=config, initial_sha256=digest(initial.numpy()))
-        if folder == run:
-            expected.update(views=["Live"], mask_sha256=label)
+        if condition != "Short":
+            expected.update(views=list(C.DOMAINS) if condition == "Routed" else ["Live"], mask_sha256=label)
         for key, value in expected.items():
             require(info.get(key) == value, (folder, key))
     ticks, original = inputs(run, prior, seed)
     clocks = history(run, arm, ticks, original)
-    snapshots = boundaries(run, label, clocks)
-    weights(run, model, label, indices, snapshots)
-    print(f"{run.name} matched Short, 239938 updates, 119969 per half, "
-          f"{len(snapshots)-1} visits and {len(SAVES)} dense checkpoints", flush=True)
+    if routed:
+        C.check_optimizers(C.load(prior / "training.pt")["optimizers"], model, len(ticks))
+        weights(split, model, label, indices, boundaries(split, label, clocks))
+    snapshots = boundaries(run, label, clocks, routed=routed)
+    weights(run, model, label, indices, snapshots, routed=routed)
+    names = " and ".join(condition for _, condition in controls)
+    views = "routed" if routed else "dense"
+    print(f"{run.name} matched {names}, 239938 updates, 119969 per half, "
+          f"{len(snapshots)-1} visits and {len(SAVES)*len(info['views'])} {views} checkpoints", flush=True)
     return info["torch"], info["cuda"], info["device"]
 
 
@@ -190,9 +227,10 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--out", type=Path, required=True)
     p.add_argument("--ordinary", type=Path, required=True)
+    p.add_argument("--other", type=Path, help="Archived Split root, required for Routed only")
     p.add_argument("--arm", choices=ARMS, required=True)
     p.add_argument("--seed", type=int, choices=(1, 2))
     args = p.parse_args()
     seeds = [args.seed] if args.seed else (1, 2)
-    settings = {check_run(args.out, args.ordinary, args.arm, s) for s in seeds}
+    settings = {check_run(args.out, args.ordinary, args.arm, s, args.other) for s in seeds}
     require(len(settings) == 1, "Different training environments")
