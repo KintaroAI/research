@@ -1,6 +1,6 @@
 # vm-00199 · Using the same half for learning and prediction
 
-**Complete, pending tag · 2026-12-19.** [Task 00214](../tasks/00214-routed-mask.md) · [Makefile](Makefile) · [Training](../dev/fixed_mask.py) · [Scoring](../dev/fixed_mask_eval.py)
+**Complete · 2026-12-19.** Source `exp/vm-00199` · [Task 00214](../tasks/00214-routed-mask.md) · [Makefile](Makefile) · [Training](../dev/fixed_mask.py) · [Scoring](../dev/fixed_mask_eval.py)
 
 **Both skills survived the switch.** With a fixed random half of the weights per world, the model located 79.35% of balls after training on Discs and 29.58% of food targets after training on Breakout. The earlier learning-only split retained 0% and 0.71%. At matched exposure, all recorded measurements for the idle world stayed identical.
 
