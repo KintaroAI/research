@@ -1,6 +1,6 @@
 # vm-00197 · One fixed half of the weights per world
 
-**Complete, pending tag · 2026-12-18.** [Task 00211](../tasks/00211-fixed-mask.md) · [Makefile](Makefile) · [Training](../dev/fixed_mask.py) · [Scoring](../dev/fixed_mask_eval.py)
+**Complete · 2026-12-18.** Source `exp/vm-00197` · [Task 00211](../tasks/00211-fixed-mask.md) · [Makefile](Makefile) · [Training](../dev/fixed_mask.py) · [Scoring](../dev/fixed_mask_eval.py)
 
 **The split preserved the weights assigned to each world, but the predictor still forgot.** After a Discs visit it missed every eligible ball 16 frames ahead in both training seeds. After Breakout it located 0.71% of food targets within two pixels, compared with 7.83% for Ordinary. Even immediately after Breakout, ball accuracy fell from 77.24% with Ordinary to 40.66% with the split.
 
