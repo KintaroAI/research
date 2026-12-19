@@ -1,6 +1,6 @@
 # vm-00196 · How often should a model revisit each world?
 
-**Complete, pending tag · 2026-12-18.** [Task 00210](../tasks/00210-returns.md) · [Makefile](Makefile) · [Trainer](../dev/returns_train.py) · [Evaluation](../dev/returns_eval.py)
+**Complete · 2026-12-18.** Source `exp/vm-00196` · [Task 00210](../tasks/00210-returns.md) · [Makefile](Makefile) · [Trainer](../dev/returns_train.py) · [Evaluation](../dev/returns_eval.py)
 
 **A single averaged model kept both skills with 250-tick visits.** Across the cycles ending at 160k, 200k and 240k ticks, the 4,000-update average located 90.59% of balls after training on Discs and 37.33% of food targets after Breakout. Both were within 0.2 percentage points of the scores immediately after training on the target world. With 2,000-tick visits the same average retained 54.21% of balls and 19.97% of food targets.
 
