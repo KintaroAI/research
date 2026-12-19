@@ -1,6 +1,6 @@
 # vm-00200 · Can recent forecast errors pick the right half?
 
-**Complete, pending tag · 2026-12-19.** [Task 00215](../tasks/00215-automatic-mask.md) · [Makefile](Makefile) · [Selector](../dev/auto_mask.py) · [Forecasts](../dev/auto_mask_forecast.py)
+**Complete · 2026-12-19.** Source `exp/vm-00200` · [Task 00215](../tasks/00215-automatic-mask.md) · [Makefile](Makefile) · [Selector](../dev/auto_mask.py) · [Forecasts](../dev/auto_mask_forecast.py)
 
 **Yes, for these two familiar worlds.** With no world label or switch signal, the model picked the right half on 97.26% of eligible observations. A string of eight correct choices typically began on the fourth new frame entering Discs and the fifth entering Breakout. At the regular forecast starts, automatic selection matched the supplied world on every one of 4,096 choices and gave the same +16 accuracy, **84.11% on balls and 31.20% on food**.
 
