@@ -22,8 +22,8 @@ DELAY = 512
 ENDS = (160000, 200000, 240000)
 
 
-def checkpoints(block):
-    return tuple(t for end in ENDS for t in (end - block, end))
+def checkpoints(block, ends=ENDS):
+    return tuple(t for end in ends for t in (end - block, end))
 
 
 def rate(half, pulses=1):
@@ -79,11 +79,16 @@ class Balance:
 
 class Averages:
     """Flat storage keeps the FP64 filters cheap. Only live parameters take gradients."""
-    def __init__(self, model, reward):
+    def __init__(self, model, reward, *, halves=HALVES, feedback=None):
         self.model = model
         self.live = parameters_to_vector(model.parameters()).detach()
         vector_to_parameters(self.live, model.parameters())
-        self.rates = {f"H{h}": rate(h) for h in HALVES}
+        self.rates = {f"H{h}": rate(h) for h in halves}
+        self.feedback = feedback
+        if feedback is not None:
+            half, decay = feedback
+            if half not in halves or decay <= 0 or reward:
+                raise ValueError("Feedback requires an unmodulated slow copy and positive decay half-life")
         if reward:
             self.rates.update(Reward=rate(7000), Control=rate(7000))
         self.values = {k: self.live.double() for k in self.rates}
@@ -95,6 +100,10 @@ class Averages:
             if (label == "Reward" and reward) or (label == "Control" and control):
                 alpha = rate(7000, 32)
             self.values[label].lerp_(current, alpha)
+        if self.feedback is not None:
+            # U is the provisional AdamW result. Retain only part of U - S_new.
+            half, decay = self.feedback
+            self.live.copy_(current.lerp_(self.values[f"H{half}"], rate(decay)))
 
     def write(self, run, tick):
         for view in ("Live", *self.values):
@@ -133,9 +142,9 @@ def update(m, opts, frames):
 
 
 class Trainer:
-    def __init__(self, model, arm, graph=True):
+    def __init__(self, model, arm, graph=True, *, halves=HALVES, feedback=None):
         self.model = model
-        self.average = Averages(model, arm == "Short")
+        self.average = Averages(model, arm == "Short", halves=halves, feedback=feedback)
         self.balance = Balance(model) if arm == "Balance" else None
         self.opts = tuple(torch.optim.AdamW(ps, lr=model.cfg["lr"], weight_decay=0.,
                                            capturable=graph, fused=graph)
@@ -165,22 +174,31 @@ class Trainer:
         return losses
 
 
-def life(out, arm, seed, limit=2*T.LENGTH):
-    block = BLOCKS[arm]
+def life(out, arm, seed, limit=2*T.LENGTH, *, block=None, ends=ENDS, halves=HALVES,
+         feedback=None, tape_length=T.LENGTH):
+    block = BLOCKS[arm] if block is None else block
+    if not 0 < limit <= 2*tape_length or tape_length % block:
+        raise ValueError("Schedule exceeds the available tape or leaves an incomplete block")
     run = out / f"{arm}_s{seed}"
     run.mkdir(parents=True, exist_ok=True)
     if any(run.iterdir()):
         raise FileExistsError("Use an empty run folder")
     torch.manual_seed(seed)
     model = L.Model(MODEL).cuda()
-    tr = Trainer(model, arm)
+    tr = Trainer(model, arm, halves=halves, feedback=feedback)
     views = ["Live", *tr.average.values]
     for view in views:
         (run / view).mkdir()
     env = T.environments()
     streams, data = {}, []
     for domain in T.DOMAINS:
-        frames, starts, success, record = T.load(out, domain, seed)
+        frames, starts, success, record = T.load(out, domain, seed, length=tape_length)
+        if limit < 2*tape_length and limit == ends[-1]:
+            # Only the prefix this schedule can reach belongs to its exposure record.
+            frames = frames[:limit//2]
+            starts = starts[:len(frames)-T.WIDTH+1]
+            record = dict(ticks=len(frames), updates=len(starts),
+                          frames=T.digest(frames), replay=T.digest(starts))
         streams[domain] = record
         # The sliding window is a view. Only rows drawn from the observed prefix are read.
         images = torch.from_numpy(frames).cuda()
@@ -192,14 +210,16 @@ def life(out, arm, seed, limit=2*T.LENGTH):
                             online=dict(steps=limit, batch=T.BATCH, watch=1)),
                 initial_sha256=T.digest(tr.average.live.detach().cpu().numpy()),
                 device=torch.cuda.get_device_name(), torch=str(torch.__version__), cuda=torch.version.cuda)
+    if feedback is not None:
+        info["feedback"] = dict(transfer=feedback[0], decay=feedback[1])
     json_file(run / "info.json", info)
     begin = time.monotonic()
     events = np.empty((limit, 4), dtype=np.int32)
     totals = torch.zeros(3, device="cuda", dtype=torch.float64)
     hits = delayed = 0
-    for_save = checkpoints(block)
+    for_save = checkpoints(block, ends)
     with (run / "metrics.jsonl").open("w") as log:
-        for t, (d, n) in enumerate(plan(block, seed), 1):
+        for t, (d, n) in enumerate(plan(block, seed, tape_length), 1):
             windows, starts, success = data[d]
             if n >= T.WIDTH - 1:
                 reward, control = flags(success, n) if arm == "Short" and d == 0 else (False, False)
@@ -230,7 +250,7 @@ def life(out, arm, seed, limit=2*T.LENGTH):
     save(run / "training.pt", dict(state=model.state_dict(), optimizers=[o.state_dict() for o in tr.opts],
                                    averages=tr.average.values, updates=tr.count,
                                    activity=tr.balance.power if tr.balance is not None else None))
-    if limit == 2*T.LENGTH:
+    if limit == ends[-1]:
         json_file(run / "streams.json", streams)
 
 

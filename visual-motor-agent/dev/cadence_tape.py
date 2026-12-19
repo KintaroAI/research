@@ -59,7 +59,7 @@ def prepare(out, domain, seed, length=LENGTH):
     print(path.name, meta, flush=True)
 
 
-def load(out, domain, seed):
+def load(out, domain, seed, length=LENGTH):
     path = out / "tapes" / f"{domain}_s{seed}"
     meta = json.loads((path / "meta.json").read_text())
     frames, starts, success = [np.load(path / (k+".npy"), mmap_mode="c", allow_pickle=False)
@@ -67,8 +67,8 @@ def load(out, domain, seed):
     record = dict(ticks=len(frames), updates=len(starts), frames=digest(frames), replay=digest(starts))
     if meta != dict(record=record, success=digest(success), count=int(success.sum())):
         raise ValueError(f"Damaged tape {path}")
-    if (frames.shape != (LENGTH, 64, 64) or frames.dtype != np.uint8 or success.shape != (LENGTH,)
-            or success.dtype != np.bool_ or starts.shape != (LENGTH-WIDTH+1, BATCH)
+    if (frames.shape != (length, 64, 64) or frames.dtype != np.uint8 or success.shape != (length,)
+            or success.dtype != np.bool_ or starts.shape != (length-WIDTH+1, BATCH)
             or starts.dtype != np.int64 or starts.min() < 0 or (starts > starts[:, :1]).any()
             or not np.array_equal(starts[:, 0], np.arange(len(starts)))):
         raise ValueError(f"Invalid exposure or noncausal draw {path}")
@@ -80,4 +80,5 @@ if __name__ == "__main__":
     p.add_argument("--out", type=Path, required=True)
     p.add_argument("--domain", choices=DOMAINS, required=True)
     p.add_argument("--seed", type=int, choices=(1, 2), required=True)
+    p.add_argument("--length", type=int, default=LENGTH)
     prepare(**vars(p.parse_args()))
