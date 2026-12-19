@@ -1,6 +1,6 @@
 # vm-00201 · Can prediction error decide which half learns?
 
-**Complete, pending tag · 2026-12-19.** [Task 00216](../tasks/00216-learning-mask.md) · [Makefile](Makefile) · [Trainer](../dev/learning_mask.py) · [Scorer](../dev/learning_mask_eval.py)
+**Complete · 2026-12-19.** Source `exp/vm-00201` · [Task 00216](../tasks/00216-learning-mask.md) · [Makefile](Makefile) · [Trainer](../dev/learning_mask.py) · [Scorer](../dev/learning_mask_eval.py)
 
 **The rule preserved an existing division of work. It failed to create one from scratch.** In both random starts, the first winner received every example from tick 32 through tick 60,000. The other half received no gradient updates. With already specialized halves, automatic assignment agreed with the intended world on every example drawn entirely from one world.
 
