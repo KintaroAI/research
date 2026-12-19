@@ -29,7 +29,9 @@ def assignments(choice, error, rule, world, path):
     require(choice.shape == world.shape and choice.dtype == np.int8, (path, "choice"))
     require(error.shape == (*choice.shape, 2) and error.dtype == np.int64, (path, "error"))
     require(error.min() >= 0 and error.max() <= 8 * 4096 * 255**2, (path, "squared errors"))
-    expected = error[..., 1] < error[..., 0] if rule == "Auto" else world
+    # Only the Known control is given a world label. The energy interventions
+    # affect learning alone, even when the forecast is taken before withdrawal.
+    expected = world if rule == "Known" else error[..., 1] < error[..., 0]
     np.testing.assert_array_equal(choice, expected, err_msg=f"Wrong assignment at {path}")
 
 
@@ -178,12 +180,15 @@ def references(mixed, previous, report):
     return frames, masks, old
 
 
-def scores(out, frames, masks, report):
+def scores(out, frames, masks, report, runs=RUNS):
     rates = {}
-    require(report["scores"].keys() == report["phases"].keys() == RUNS.keys(), "Wrong forecast runs")
-    for run, (start, rule, seed) in RUNS.items():
+    require(report["scores"].keys() == report["phases"].keys() == runs.keys(), "Wrong forecast runs")
+    for run, (start, rule, seed) in runs.items():
         saved = report["scores"][run]
         require(saved.keys() == set(map(str, STEPS[start])), (run, "checkpoints"))
+        require(report["phases"][run].keys() == set(DOMAINS), (run, "last worlds"))
+        for data in (*saved.values(), *report["phases"][run].values()):
+            require(data.keys() == set(DOMAINS), (run, "domains"))
         groups = {(d, last): [] for d, last in product(DOMAINS, repeat=2)}
         for step in STEPS[start]:
             last = DOMAINS[(step // 2000 + seed) % 2]
@@ -208,29 +213,35 @@ def scores(out, frames, masks, report):
     return rates
 
 
+def verify_skill(row, auto, known, old):
+    """Check one phase with exact hit fractions and the predeclared inclusive cutoffs."""
+    start, seed, d = row["start"], row["seed"], row["domain"]
+    key = start, row.get("rule", "Auto"), seed, row["last"], d
+    values = dict(auto=auto, known=known, delta=auto-known)
+    if start == "Warm":
+        prior = old[seed, d]
+        passed = 100 * (max(prior, known) - auto) <= 3
+        values.update(previous=prior, vs_previous=auto-prior, floor=None)
+    else:
+        floor = Fraction(20 if d == "court" else 10, 100)
+        passed = 100 * (known - auto) <= 3 and auto >= floor
+        values.update(previous=None, vs_previous=None, floor=floor)
+    for field, expected in values.items():
+        if expected is None:
+            require(row[field] is None, (key, field))
+        else:
+            same(row[field], expected, f"{key} {field}")
+    require(row["passed"] is passed, (key, "wrong skill decision"))
+    return passed
+
+
 def decisions(report, rates, old):
     rows = A.by_key(report["decisions"], "start", "seed", "last", "domain")
     skill = {s: True for s in STEPS}
     for key in product(STEPS, SEEDS, DOMAINS, DOMAINS):
         start, seed, last, d = key
         auto, known = [rates[start, rule, seed, last, d] for rule in RULES]
-        row = rows.pop(key)
-        values = dict(auto=auto, known=known, delta=auto-known)
-        if start == "Warm":
-            prior = old[seed, d]
-            passed = 100 * (max(prior, known) - auto) <= 3
-            values.update(previous=prior, vs_previous=auto-prior, floor=None)
-        else:
-            floor = Fraction(20 if d == "court" else 10, 100)
-            passed = 100 * (known - auto) <= 3 and auto >= floor
-            values.update(previous=None, vs_previous=None, floor=floor)
-        for field, expected in values.items():
-            if expected is None:
-                require(row[field] is None, (key, field))
-            else:
-                same(row[field], expected, f"{key} {field}")
-        require(row["passed"] is passed, (key, "wrong skill decision"))
-        skill[start] &= passed
+        skill[start] &= verify_skill(rows.pop(key), auto, known, old)
     require(not rows and report["skill"] == skill, "Wrong overall skill decision")
     return skill
 

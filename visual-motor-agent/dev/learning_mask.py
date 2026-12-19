@@ -20,10 +20,13 @@ CYCLES = {"Warm": (16000, 20000, 24000), "Cold": (40000, 48000, 60000)}
 SPECS = {f"{start}{rule}_s{seed}": (start, rule, seed)
          for start in CYCLES for seed in (1, 2) for rule in ("Auto", "Known")}
 RUNS = tuple(SPECS)
+ENERGY_RULES = tuple("ABCDEF")
+ENERGY_SPECS = {f"{start}{rule}_s{seed}": (start, rule, seed)
+                for start in CYCLES for rule in ENERGY_RULES for seed in (1, 2)}
 
 
 def spec(run):
-    return SPECS[run]
+    return SPECS[run] if run in SPECS else ENERGY_SPECS[run]
 
 
 def checkpoints(start):
@@ -112,15 +115,19 @@ class Trainer(F.RoutedTrainer):
         return self.decision
 
     def learn(self, batch, choice):
-        """Take exactly one mean-loss step per nonempty group, in original row order."""
+        """One mean-loss step per nonempty group. A whole batch of 2s trains both."""
         if choice.shape != (T.BATCH,) or choice.dtype != np.int8:
             raise ValueError("One binary assignment per row required")
         key = choice.tobytes()
         if key not in self.groups:
-            if not np.isin(choice, (0, 1)).all():
+            if np.all(choice == 2):
+                rows = torch.arange(T.BATCH, device=batch.device)
+                self.groups[key] = [(0, rows), (1, rows)]
+            elif not np.isin(choice, (0, 1)).all():
                 raise ValueError("Invalid assignment")
-            self.groups[key] = [(i, torch.as_tensor(np.flatnonzero(choice == i), device=batch.device))
-                                for i in (0, 1) if np.any(choice == i)]
+            else:
+                self.groups[key] = [(i, torch.as_tensor(np.flatnonzero(choice == i), device=batch.device))
+                                    for i in (0, 1) if np.any(choice == i)]
         for i, idx in self.groups[key]:
             self.activate(i)
             size = len(idx)
@@ -156,8 +163,10 @@ def initialize(out, previous, start, seed):
     return tr
 
 
-def life(out, previous, tapes, run):
+def life(out, previous, tapes, run, policy=None):
     start, rule, seed = spec(run)
+    if (policy is None) != (run in SPECS) or (policy is not None and policy.rule != rule):
+        raise ValueError("Unexpected training policy")
     path = out / run
     path.mkdir(exist_ok=True)
     if any(path.iterdir()):
@@ -183,6 +192,7 @@ def life(out, previous, tapes, run):
     ref = previous / f"Routed_s{seed}" / "boundaries.jsonl"
     old = json.loads(ref.read_text().splitlines()[-1 if start == "Warm" else 0])
     choices = np.empty(origins.shape, np.int8)
+    actions = np.zeros(len(origins), np.uint8)
     errors = torch.empty((*origins.shape, 2), dtype=torch.int64, device="cuda")
     begin = time.monotonic()
     with (path / "boundaries.jsonl").open("x") as checks:
@@ -202,26 +212,31 @@ def life(out, previous, tapes, run):
             batch = windows.index_select(0, draws[i])
             chosen, error = tr.assign(batch)
             errors[i].copy_(error)
-            choices[i] = chosen.cpu().numpy() if forced is None else forced[i]
+            if policy is None:
+                choices[i] = chosen.cpu().numpy() if forced is None else forced[i]
+            else:
+                choices[i], actions[i] = policy.choose(error.cpu().numpy())
             tr.learn(batch, choices[i])
             if tick % BLOCK == 0:
                 now = boundary(tick)
                 decisions = choices[left:i+1]
                 for k in (0, 1):
-                    moves = int((decisions == k).any(axis=1).sum())
+                    moves = int(((decisions == k) | (decisions == 2)).any(axis=1).sum())
                     before, after = prev["halves"][k], now["halves"][k]
                     if after["step"] != before["step"] + moves:
                         raise RuntimeError("Optimizer clock disagrees with assignments")
                     if not moves and (before != after or prev["forecasts"][k] != now["forecasts"][k]):
                         raise RuntimeError("Idle path changed")
-                np.testing.assert_array_equal(choices[left:i+1], errors[left:i+1].argmin(-1).cpu().numpy()
-                                              if forced is None else forced[left:i+1])
+                if policy is None or tick > steps - policy.withdraw:
+                    np.testing.assert_array_equal(decisions, errors[left:i+1].argmin(-1).cpu().numpy()
+                                                  if forced is None else forced[left:i+1])
                 prev, left = now, i+1
                 print(run, tick, f"{tick/now['elapsed']:.2f} tps", "clocks",
                       [h.clock for h in tr.halves], flush=True)
                 if tick in checkpoints(start):
                     tr.write(path, tick, F.MASK_HASH)
-    np.savez_compressed(path / "events.npz", starts=origins, choice=choices, error=errors.cpu().numpy())
+    extra = {} if policy is None else {"action": actions}
+    np.savez_compressed(path / "events.npz", starts=origins, choice=choices, error=errors.cpu().numpy(), **extra)
     C.save(path / "training.pt", tr.training(F.MASK_HASH))
 
 

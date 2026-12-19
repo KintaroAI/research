@@ -68,7 +68,7 @@ def parity(device="cuda"):
 
     # Force all nine splits repeatedly with different row orders. Also train on
     # the actual automatic choices, including after restoring both optimizers.
-    splits = [0] * 8 + [8] * 8 + list(range(9)) * 8 + [None] * 8
+    splits = [0] * 8 + [8] * 8 + list(range(9)) * 8 + [None] * 8 + ["both"] * 8
     for tick, n_a in enumerate(splits):
         if tick in (8, 88):
             checkpoint = BytesIO()
@@ -87,10 +87,13 @@ def parity(device="cuda"):
         choice, got = tr.assign(batch)
         same(got, errors)
         same(choice, expected)
-        routes = expected.cpu().numpy() if n_a is None else (rng.permutation(8) >= n_a).astype(np.int8)
+        if n_a == "both":
+            routes = np.full(8, 2, np.int8)
+        else:
+            routes = expected.cpu().numpy() if n_a is None else (rng.permutation(8) >= n_a).astype(np.int8)
         tr.learn(batch.clone(), routes.copy())
         for i, (ref, keep) in enumerate(refs):
-            rows = np.flatnonzero(routes == i)
+            rows = np.arange(8) if n_a == "both" else np.flatnonzero(routes == i)
             if len(rows):
                 subset = batch.index_select(0, torch.from_numpy(rows).to(device))
                 C.update(ref.model, ref.opts, subset)

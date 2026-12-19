@@ -74,7 +74,7 @@ def record(out, run, step, domain, name, fingerprints, weights):
 def classify(models, exam, domain, rule):
     """Apply vm-00200 to the 32 frames ending at s. Known still records both errors."""
     e, s = exam.regular()
-    if rule not in ("Auto", "Known") or domain not in E.DOMAINS or s.min() < A.WIDTH-1:
+    if rule not in ("Auto", "Known", *M.ENERGY_RULES) or domain not in E.DOMAINS or s.min() < A.WIDTH-1:
         raise ValueError("Invalid selector, world or history")
     pair = [models[r].model for r in A.ROUTES]
     choice = np.empty(len(e), np.int8)
@@ -109,7 +109,7 @@ def load(out, run, step, domain, name, fingerprints, weights=None):
             or error.dtype != np.int64 or error.shape != (len(choice), 2)
             or np.any(error < 0) or np.any(error > A.RECENT*64**2*255**2)):
         raise ValueError(f"Invalid selection arrays at {path}")
-    expected = error.argmin(1) if meta["rule"] == "Auto" else np.full_like(choice, A.ROUTES.index(domain))
+    expected = error.argmin(1) if meta["rule"] != "Known" else np.full_like(choice, A.ROUTES.index(domain))
     np.testing.assert_array_equal(choice, expected, err_msg=str(path))
     selected = raw["selected"]
     P.match(selected, P.automatic(raw, choice), path)
@@ -276,7 +276,7 @@ def main(argv=None):
         parser.add_argument("--" + arg, type=Path, required=True)
     parser.add_argument("--follow", action="store_true")
     mode = parser.add_mutually_exclusive_group(required=True)
-    mode.add_argument("--run", choices=M.RUNS)
+    mode.add_argument("--run", choices=(*M.RUNS, *M.ENERGY_SPECS))
     mode.add_argument("--summary", action="store_true")
     args = parser.parse_args(argv)
     if args.summary and args.follow:

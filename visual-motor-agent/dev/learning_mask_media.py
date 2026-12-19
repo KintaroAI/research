@@ -193,7 +193,7 @@ def replay(out, run, domain, exam, marks):
     start, rule, _ = M.spec(run)
     step = M.CYCLES[start][-1]
     raw, choice, error = L.load(out, run, step, domain, RECORDING, marks)
-    expected = error.argmin(-1) if rule == "Auto" else np.full(len(choice), ROUTES.index(domain))
+    expected = error.argmin(-1) if rule != "Known" else np.full(len(choice), ROUTES.index(domain))
     np.testing.assert_array_equal(choice, expected, err_msg=run)
     e, s = exam.regular()
     for key in (*ROUTES, "selected"):
