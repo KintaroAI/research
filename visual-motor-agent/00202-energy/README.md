@@ -1,6 +1,6 @@
 # vm-00202 · Can a training budget create two specialists?
 
-**Complete, pending tag · 2026-12-19.** [Task 00217](../tasks/00217-energy.md) · [Makefile](Makefile) · [Budget rules](../dev/energy.py) · [Trainer](../dev/learning_mask.py)
+**Complete · 2026-12-19.** Source `exp/vm-00202` · [Task 00217](../tasks/00217-energy.md) · [Makefile](Makefile) · [Budget rules](../dev/energy.py) · [Trainer](../dev/learning_mask.py)
 
 **Yes. Three rules produced separate specialists that kept their roles after the extra help ended.** Training both halves together for the first 500 batches gave a perfect split from scratch. Combining fatigue with guaranteed training for an idle half worked with or without protection for replay expertise. Fatigue alone, hunger alone and starting guarantees earlier on surprising examples all missed the target.
 
