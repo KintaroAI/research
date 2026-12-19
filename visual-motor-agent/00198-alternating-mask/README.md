@@ -1,6 +1,6 @@
 # vm-00198 · Switching the trainable half at every update
 
-**Complete, pending tag · 2026-12-18.** [Task 00213](../tasks/00213-alternating-mask.md) · [Makefile](Makefile) · [Training](../dev/fixed_mask.py) · [Scoring](../dev/fixed_mask_eval.py)
+**Complete · 2026-12-18.** Source `exp/vm-00198` · [Task 00213](../tasks/00213-alternating-mask.md) · [Makefile](Makefile) · [Training](../dev/fixed_mask.py) · [Scoring](../dev/fixed_mask_eval.py)
 
 **Alternating halves failed even on the world just practiced.** At +16, ball accuracy immediately after Breakout averaged 0.02% against 77.24% for ordinary training. Food accuracy immediately after Discs averaged 0.15% against 21.29%. Both deficits appeared in both training seeds. We found no retention gain.
 
