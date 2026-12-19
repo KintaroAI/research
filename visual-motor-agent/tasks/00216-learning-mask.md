@@ -1,0 +1,21 @@
+# Task 00216 · Can the better predictor choose which half learns?
+
+**Approved for vm-00201 · 2026-12-19.** Two questions follow [vm-00200](../00200-automatic-mask/README.md). Can trained halves continue to learn without labels? Can randomly initialized halves find separate roles without labels? Check for one path winning everything, including in replay. No balancing, new masks, freezing schedule, reward or noise.
+
+## Matched runs
+
+Use seeds 1 and 2, Breakout first for seed 1 and Discs first for seed 2. Same fixed seed-211 partition, Eight model, learning rate, zero weight decay and separate AdamW states as vm-00199. Use 2,000-tick visits with each world paused while away. Use the continuous recordings archived by vm-00196. Verify their first 120k frames per world against vm-00199.
+
+- **Warm** continues both vm-00199 halves, including their moments and clocks, for 24k more ticks (six cycles), starting at local index 120,000 in each world.
+- **Cold** starts at local index 0 with the original random initialization, for 60k ticks (15 cycles). The longer run allows time to learn both tasks.
+
+For each start and seed run **Auto** and its **Known** control. Assemble one continuous stream with 31 frames of warmup at the start of each run. Start the same fresh replay memory in both treatments. Use the newest 32 observed frames plus seven uniform 32-frame windows from the complete stream prefix, with replacement and identical draws. Do not split memory or reset the window at switches. A window may span a switch.
+
+For every example, including each replay draw, let each pre-update half predict the final eight observed frames from the first 24. Auto assigns that example to the smaller squared pixel error with deterministic byte decoding, ties to A as in vm-00200. It gets no world labels. Known assigns each example by the world of its last observed frame, A for Breakout and B for Discs. Group each half's winners and take one ordinary joint Eight update on their mean loss. Only nonempty groups advance their own moments, weights and clock. Never update on the other half's examples. No gradient through the choice. Save both errors, assignments and replay origins for audit.
+
+## Decisions fixed before training
+
+1. **Specialization.** On pure windows of the final 12k ticks, require at least 95% of each world's examples to go to its own distinct half, separately for newest and replayed windows in each seed. Warm must keep its original assignment. For Cold, allow either permutation per seed, using the same one for all four rates. Flag monopoly if one half takes at least 99% of all assignments in the final 12k. Report per-visit and whole-run shares, ties, mixed windows, switch errors and optimizer counts. A mixed window has observations from both worlds. Classify by final frame only for diagnostics and the control.
+2. **Skill.** At 14/16k, 18/20k, 22/24k for Warm and 38/40k, 46/48k, 58/60k for Cold inspect both worlds just before and after the final visit in each sampled cycle. Run Auto with the vm-00200 past-error selector at inference. Run Known with the supplied world. For each skill after each last world, require Auto to stay within three percentage points of Known or better in each seed when averaging recordings and the three cycles equally. Also require Warm Auto to stay within three points of the matching vm-00199 240k accuracy or better, using the same rule. For Cold require at least 20% ball and 10% food accuracy in all respective phase means for each seed to avoid a pass at a shared floor. Each start must pass both specialization and skill to qualify.
+
+Score a visible target within two pixels at +16 on all 256 regular starts per open recording 1001 and 3001–3003. Missing detections count as failures. Keep 2001 closed. Save forecasts and past errors for both paths on the same inputs. Read +8, +32, missing detections, food centre and painted area, per-seed, per-cycle and final results. Include seed 1 examples from recording 1001. Audit updates against an independent implementation and recount the decisions. Report these as short pilots. The two seeds confound starting order with initialization. New assignments are recomputed on replay, so the same window may later go to a different half.

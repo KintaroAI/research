@@ -11,6 +11,8 @@ How to work here: [`CLAUDE.md`](CLAUDE.md) · Options, tools and pitfalls by lin
 
 ## Current state (2026-12-19)
 
+[vm-00201](00201-learning-mask/README.md) gave each observed and replayed example to the half that predicted it better. Trained halves kept their roles on all 378,561 examples drawn entirely from one world. Accuracy at +16 stayed within 1.26 percentage points of the known-world control across the eight phase means, but both methods declined from the 240k starting checkpoint. From scratch, one half took all 479,752 examples in each seed. The other never received an update.
+
 [vm-00200](00200-automatic-mask/README.md) hid the world identity during inference. Comparing the last eight observed frames with each path's predictions selected the correct path on 97.26% of eligible observations. At regular starts, +16 accuracy matched a supplied world label at 84.11% on balls and 31.20% on food. Every choice was correct from observation 12 of a switched visit onward. Even with the right choice, ball accuracy was only 20.96% after eight new frames. The paths stayed frozen and the median time per forecast more than doubled.
 
 [vm-00199](00199-routed-mask/README.md) restricted both predictions and updates to the same fixed half of the weights for each world. At +16, accuracy remained 79.35% on balls after Discs and 29.58% on food after Breakout. All measurements for the idle world remained identical at matched exposure. That experiment supplied the world identity during training and prediction. The two paths share no learned weights.
@@ -632,6 +634,7 @@ of, reward. Then test whether that knowledge helps it learn the task.
 | [00198](00198-alternating-mask/README.md) | Independent alternating control (task 00213). Two seeds at 240k ticks. | Complete (2026-12-18, `exp/vm-00198`) | Switching halves every update gave 0.02% on balls after Breakout and 0.15% on food after Discs. Neither retention score improved by the planned margin. |
 | [00199](00199-routed-mask/README.md) | Fixed halves at prediction and learning time (task 00214). Two seeds at 240k ticks. | Complete (2026-12-19, `exp/vm-00199`) | Using the known world to select half the weights for both training and inference retained 79.35% ball and 29.58% food accuracy at +16. Both beat ordinary training and the learning-only split. |
 | [00200](00200-automatic-mask/README.md) | Recent errors select one frozen half of vm-00199 (task 00215). Two seeds at 240k ticks. | Complete (2026-12-19, `exp/vm-00200`) | The selector chose correctly on 97.26% of eligible ticks, including every choice from observation 12 of each switched visit onward. Regular +16 scores matched the supplied world at 84.11% on balls and 31.20% on food. |
+| [00201](00201-learning-mask/README.md) | Choose the learning mask per example, automatic vs known world (task 00216). Two seeds, 24k ticks from trained weights and 60k from scratch. | Complete, pending tag (2026-12-19) | The trained halves kept their roles. Automatic +16 phase means were within 1.26 points of Known, but fell 4.17–12.31 points from the starting checkpoint. From scratch the first winner took every example in each seed. |
 
 ## Open Questions
 
