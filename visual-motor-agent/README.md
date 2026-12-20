@@ -9,7 +9,9 @@ Plan: [`../visual_motor_learning_plan.md`](../visual_motor_learning_plan.md) · 
 [`ARCHITECTURE.md`](ARCHITECTURE.md) · The model as built: [`ARCHITECTURE_REVIEW.md`](ARCHITECTURE_REVIEW.md) ·
 How to work here: [`CLAUDE.md`](CLAUDE.md) · Options, tools and pitfalls by line of work: [`notes/`](notes/)
 
-## Current state (2026-12-19)
+## Current state (2026-12-20)
+
+[vm-00204](00204-recruit/README.md) tested three equal groups. Neither competition nor a training guarantee for an idle group recruited the spare for Orbit. With the guarantee, one group won at least 98.83% on each world and example type in the final 12k. Even with labels, both starting models repeated a single Breakout image 16 ticks ahead across 1,024 inputs. We need a working starting model to test retention.
 
 [vm-00203](00203-joint-long/README.md) extended the 500-batch joint start and its matched labeled control to 240k. Joint kept both roles and passed the forecast test in both starting orders. Across six late checkpoints Joint located 79.30% of balls and 28.26% of food targets within two pixels at +16. The labeled control reached 77.58% and 27.14%. The closest comparison passed by 0.23 points and failed when the first checkpoint pair was left out.
 
@@ -641,6 +643,7 @@ of, reward. Then test whether that knowledge helps it learn the task.
 | [00201](00201-learning-mask/README.md) | Choose the learning mask per example, automatic vs known world (task 00216). Two seeds, 24k ticks from trained weights and 60k from scratch. | Complete (2026-12-19, `exp/vm-00201`) | The trained halves kept their roles. Automatic +16 phase means were within 1.26 points of Known, but fell 4.17–12.31 points from the starting checkpoint. From scratch the first winner took every example in each seed. |
 | [00202](00202-energy/README.md) | Six rules for training competing halves (task 00217). Two seeds at 60k each, then the top two rules for 24k on pretrained weights. | Complete (2026-12-19, `exp/vm-00202`) | The joint start split all 189,045 pure examples correctly after withdrawal. Fatigue plus hunger succeeded with and without replay protection. None passed the full forecast test. On pretrained halves, restarting joint learning broke one split. |
 | [00203](00203-joint-long/README.md) | Joint start and labeled control, two seeds each from 60k to 240k (task 00218). | Complete (2026-12-19, `exp/vm-00203`) | Only 12 of 2,835,522 single-world examples went to the other half. Joint averaged 79.30% on balls and 28.26% on food at +16. All eight comparisons passed, with one sensitive to the checkpoint choice. |
+| [00204](00204-recruit/README.md) | Two labeled 240k starts, each followed by Plain, Hunger and Known for 100k with a third world (task 00219). | Complete, pending tag (2026-12-20) | Plain gave the spare zero steps. Hunger gave it 16,795 and 11,719, then it won just 6 and 7 of 3,938 new Orbit windows. Both starts already scored 0% on the ball. |
 
 ## Open Questions
 
