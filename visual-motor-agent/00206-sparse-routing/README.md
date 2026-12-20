@@ -1,6 +1,6 @@
 # vm-00206 · Can local competition route a movie?
 
-**Complete, pending tag · 2026-12-20.** [Task 00221](../tasks/00221-sparse-routing.md) · [Brain research and designs](../notes/cortical-routing.md) · [Router](../dev/sparse_route.py) · [Live dispatch](../dev/sparse_dispatch.py) · [Channel masks](../dev/sparse_hidden.py) · [Makefile](Makefile)
+**Complete · 2026-12-20.** Source `exp/vm-00206` · [Task 00221](../tasks/00221-sparse-routing.md) · [Brain research and designs](../notes/cortical-routing.md) · [Router](../dev/sparse_route.py) · [Live dispatch](../dev/sparse_dispatch.py) · [Channel masks](../dev/sparse_hidden.py) · [Makefile](Makefile)
 
 **Use the signature to choose where to send an input.** A readout trained on whole clips sent both halves of a two-world clip to their designated specialists in 99.76% of cases. The dense control managed 76.58%. The split was given. The test checks two routing decisions, without asking either predictor to simulate a composite scene.
 
@@ -86,7 +86,7 @@ No mask passed. Even keeping half cost 6.75 points on the ball in seed 2. Local 
 
 ## Checks and reproduction
 
-The [tables](../dev/sparse_tables.py) use the project's original measurements. An independent recount rebuilt all five readouts, checked choices and overlaps, and rescored all 7,680 saved +16 images with the original detectors. Dense GPU hits matched the previous CPU hits for every target. An initial live check found gray values differing by one level with different GPU precision settings. Matching deterministic settings and disabling cuDNN TF32 across the scripts resolved this. No calibration winner or routing decision changed. All eight synthetic tests passed.
+The [tables](../dev/sparse_tables.py) use the project's original measurements. An independent recount rebuilt all five readouts, checked choices and overlaps, and rescored all 7,680 saved +16 images with the original detectors. Dense GPU hits matched the previous CPU hits for every target. An initial live check found gray values differing by one level with different GPU precision settings. Matching deterministic settings and disabling cuDNN TF32 across the scripts resolved this. No calibration winner or routing decision changed. All eight synthetic tests passed. A clean run of the source tag reproduced all 220 arrays, both figures and the video. The combined test suite for this and the preceding specialist models passed all 133 tests.
 
 Use a fresh destination and the earlier data under `~/data/research/visual-motor-agent`. The training prefixes come from vm-00196 and the Orbit generator. Checkpoints, masks and per-path exam files come from vm-00205. The task uses the GPU PyTorch environment for prediction and the CPU environment for tests, tables and media. No final exam data are used.
 
