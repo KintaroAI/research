@@ -11,7 +11,9 @@ How to work here: [`CLAUDE.md`](CLAUDE.md) · Options, tools and pitfalls by lin
 
 ## Current state (2026-12-20)
 
-[vm-00209](00209-cooperation/README.md) let neighboring tiles with compatible motion pool their votes for two experts. Across a tile boundary, the same pair appeared at the moving center 74.40% of the time versus 27.82% with Persist. Nearby distinct squares also shared a pair much more often (32.39% versus 3.62%). At +16, Coop reached 13.86% versus 14.20% for Persist and 14.10% for Fixed. Removing Coop's selected branches at 60k changed the score by less than 0.2 points in both seeds, while 6–7% of individual outcomes flipped. The next question is how much the assignment of experts affects prediction.
+[vm-00210](00210-shuffle/README.md) redistributed whole expert pairs within each active grid of the frozen models, preserving branch usage. At +16, normal assignments led shuffling by 0.26 points for Coop, 0.01 for Persist and 0.56 for Fixed. No router reached two points in both seeds. The next step to consider is training experts to correct errors of a frozen shared predictor.
+
+[vm-00209](00209-cooperation/README.md) let neighboring tiles with compatible motion pool their votes for two experts. Across a tile boundary, the same pair appeared at the moving center 74.40% of the time versus 27.82% with Persist. Nearby distinct squares also shared a pair much more often (32.39% versus 3.62%). At +16, Coop reached 13.86% versus 14.20% for Persist and 14.10% for Fixed. Removing Coop's selected branches at 60k changed the score by less than 0.2 points in both seeds, while 6–7% of individual outcomes flipped.
 
 [vm-00208](00208-motion/README.md) kept winning experts on the same moving signal for up to eight extra frames. Across tile boundaries, adjusted pair retention rose from 0.21 to 25.18 percentage points. At +16, Persist reached 14.20% on unfamiliar combinations against 14.10% for Fixed and 12.86% for Motion. Holding the pair added latency and missed the forecast target.
 
@@ -659,6 +661,7 @@ of, reward. Then test whether that knowledge helps it learn the task.
 | [00207](00207-composite/README.md) | Shared prediction or two of twenty local experts with fixed or learned routing (task 00222). Three moving squares, two seeds, 60k ticks each. | Complete (2026-12-20, `exp/vm-00207`) | Unseen combinations at +16 averaged 14.10% for Fixed, 12.54% for Dense and 10.85% for Learned. Neither router met the planned gain in both seeds. Fixed placed all three correctly only 0.32% of the time. |
 | [00208](00208-motion/README.md) | Competition on motion history and persistent expert pairs (task 00223). Two arms, two seeds, 60k ticks each. | Complete (2026-12-20, `exp/vm-00208`) | Holding pairs raised adjusted retention at crossings by 24.97 points. Unseen +16 accuracy averaged 14.20% for Persist, 14.10% for Fixed and 12.86% for Motion. Neither change met the forecasting target in both seeds. |
 | [00209](00209-cooperation/README.md) | Neighboring tiles with compatible motion vote together (task 00224). Coop, two seeds, 60k ticks each. | Complete (2026-12-20, `exp/vm-00209`) | All tiles on a split square agreed 80.56% of the time versus 23.01% with Persist. Nearby pairs also matched more often. Coop scored 13.86% at +16 versus 14.20% for Persist and 14.10% for Fixed. |
+| [00210](00210-shuffle/README.md) | Shuffle active expert pairs at fixed workload in the frozen Coop, Persist and Fixed models (task 00225). Both seeds and six late checkpoints. | Complete, pending tag (2026-12-20) | At +16 Coop scored 13.86% normally, 13.60% with shuffled pairs and 13.34% with branches removed. Fixed lost 0.56 points with shuffling in both seeds. Persist was nearly unchanged. |
 
 ## Open Questions
 
