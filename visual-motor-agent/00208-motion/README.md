@@ -1,6 +1,6 @@
 # vm-00208 · Following motion across patch boundaries
 
-**Complete, pending tag · 2026-12-20.** [Task 00223](../tasks/00223-motion.md) · [Router](../dev/motion_model.py) · [Training](../dev/composite_train.py) · [Forecasts](../dev/motion_eval.py) · [Makefile](Makefile)
+**Complete · 2026-12-20.** Source `exp/vm-00208` · [Task 00223](../tasks/00223-motion.md) · [Router](../dev/motion_model.py) · [Training](../dev/composite_train.py) · [Forecasts](../dev/motion_eval.py) · [Makefile](Makefile)
 
 **Holding the winning pair made routing more stable. Forecasts were about even with the simpler fixed router.** Across tile boundaries, the same two experts appeared at the square's center 27.82% of the time with Persist and 1.78% with Motion. After subtracting matches with other squares, the gain was 24.97 percentage points. This cleared the ten-point target. The rule is fixed, so the two seeds make identical choices on the same observed images.
 
@@ -162,6 +162,8 @@ Seed 1 ran on the RTX 3090 and seed 2 on the RTX 4090 in PCI order. Frozen scori
 All 171 regression tests passed. On both GPUs, the grouped operations and gradients agreed with the reference within tolerance, and the captured training graph matched eleven eager updates exactly. True frames scored 100% and blank frames 0% on eligible targets. Copying the last frame scored 0.53% at +16 on unseen combinations.
 
 The [independent recount](../dev/motion_check.py) checked 151 frozen files, the inputs, initialization, replay and optimizer records. It counted 903,168 scored frames in 98 archives and checked 3,840 corresponding movie frames. It reproduced the forecast and removal tables and the four-frame pooled retention and control rates. It also rebuilt Persist's decisions on observed grids using the saved fresh choices from Motion and independently computed pixel changes. This check does not independently reconstruct the random projection or later choices during the forecast.
+
+From a clean export of `exp/vm-00208`, we matched all 333 source and configuration digests and repeated the tests, GPU parity checks and recount. [Replaying the four new runs from their checkpoints](../dev/motion_verify.py) reproduced all 368,640 scored images, 110,592 first-pass route maps and 16,384 movie-source frames exactly. The summaries, link breakdowns, figures and video matched byte for byte. We did not retrain the models or repeat the timing measurements.
 
 ## Next
 
