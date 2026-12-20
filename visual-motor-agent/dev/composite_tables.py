@@ -110,13 +110,14 @@ def mean(rows, group, field):
     return np.mean([r[group][field] for r in rows[-6:]], 0)
 
 
-def tables(out):
+def tables(out, *, folders=None):
     index = route_index()
     summary, removed = {}, {}
     reference = None
     print("Copy on novel assignments", percent(controls()["novel"]["accuracy"]))
-    for run in E.RUNS:
-        folder = out / run
+    if folders is None:
+        folders = {run: out / run for run in E.RUNS}
+    for run, folder in folders.items():
         source = json.loads((folder / "exam.json").read_text())
         if reference is None:
             reference = source["inputs"]

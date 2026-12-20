@@ -15,15 +15,15 @@ from composite_train import W
 RUNS = tuple(f"{arm}_s{seed}" for seed in W.TRAIN_SEEDS for arm in T.ARMS)
 
 
-def load(out, run, tick, device):
-    if run not in RUNS or tick not in T.STEPS:
+def load(out, run, tick, device, *, runs=RUNS, factory=T.build):
+    if run not in runs or tick not in T.STEPS:
         raise ValueError("Unregistered arm or save")
     arm, seed = run.split("_s")
     record = torch.load(out / run / f"{tick}.pt", map_location="cpu", weights_only=True)
     if (record["tick"], record["arm"], record["seed"], record["updates"]) != (
             tick, arm, int(seed), tick//500*469):
         raise ValueError("Wrong save")
-    model = T.build(arm, int(seed))
+    model = factory(arm, int(seed))
     model.load_state_dict(record["state"])
     return model.to(device).eval()
 
@@ -45,14 +45,15 @@ def rollout(model, history, ablate=False):
     if ablate and not routed:
         raise ValueError("Cannot remove experts from dense model")
     z = model.codes(history)
-    paths = None
+    paths = carry = None
     frames = []
     if routed:
         layer.ablate = ablate
     try:
         for i in range(4):
             if routed and not ablate:
-                layer.prepare(history)
+                # Only a router returning state carries decisions across blocks.
+                carry = layer.prepare(history) if carry is None else layer.prepare(history, carry)
             nxt = model.block_codes(z)
             if routed and not ablate and i == 0:
                 paths = layer.choices.reshape(len(history), 8, 16, 2).byte()
@@ -85,7 +86,7 @@ def readings(images, paths, exam):
     return scores
 
 
-def evaluate(out, run):
+def evaluate(out, run, *, loader=load):
     folder = out / run
     exams = [W.exam(seed, p) for seed in W.OPEN_SEEDS for p in range(6)]
     hashes = [T.C.T.digest(exam.frames) for exam in exams]
@@ -93,7 +94,7 @@ def evaluate(out, run):
     begin = time.monotonic()
     with ThreadPoolExecutor(max_workers=3) as workers:
         for tick in T.STEPS:
-            model = load(out, run, tick, "cuda")
+            model = loader(out, run, tick, "cuda")
             for ablate in ((False, True) if tick == T.STEPS[-1] and not run.startswith("Dense") else (False,)):
                 jobs = []
                 for hist, exam in zip(histories, exams):
@@ -109,12 +110,12 @@ def evaluate(out, run):
                                              steps=T.STEPS, horizons=S.TICKS, device=torch.cuda.get_device_name()))
 
 
-def benchmark(out):
+def benchmark(out, *, runs=RUNS, loader=load):
     """Wall-clock latency for a 32-frame prediction with resident inputs, excluding scoring."""
     obs = torch.from_numpy(observed(W.exam(1001, 3))).cuda()
     rows = []
-    for run in RUNS:
-        model = load(out, run, 60000, "cuda")
+    for run in runs:
+        model = loader(out, run, 60000, "cuda")
         for n in (1, 32):
             batches = [obs[j*n:(j+1)*n] for j in range(len(obs)//n)]
             for j in range(6):

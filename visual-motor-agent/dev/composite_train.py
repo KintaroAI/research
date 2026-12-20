@@ -82,12 +82,12 @@ class Trainer:
         return self.output
 
 
-def train(out, arm, seed):
+def train(out, arm, seed, *, factory=build):
     run = out / f"{arm}_s{seed}"
     if run.exists():
         raise FileExistsError(run)
     frames, starts = W.train(seed), replay(seed)
-    model = build(arm, seed).cuda()
+    model = factory(arm, seed).cuda()
     tr = Trainer(model, arm != "Dense")
     windows = torch.from_numpy(frames).cuda().unfold(0, 32, 1).movedim(-1, 1)
     indices = torch.from_numpy(starts).cuda()

@@ -26,8 +26,8 @@ def gemm():
     print("Grouped forward and both derivatives agree, including empty experts")
 
 
-def parity(arm):
-    a = T.build(arm, 1).cuda()
+def parity(arm, factory=T.build):
+    a = factory(arm, 1).cuda()
     b = copy.deepcopy(a)
     if arm != "Dense":
         fast, slow = (m.predictor.blocks[2].mlp for m in (a, b))
