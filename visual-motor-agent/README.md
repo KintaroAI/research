@@ -11,7 +11,9 @@ How to work here: [`CLAUDE.md`](CLAUDE.md) · Options, tools and pitfalls by lin
 
 ## Current state (2026-12-20)
 
-[vm-00211](00211-correction/README.md) froze Dense and trained two of twenty local experts per tile to correct its predictions. At +16, corrected accuracy was 17.63%, compared with 15.80% for Dense and 5.35% after shuffling expert pairs. Accuracy on the first assignment held within two points of the switch, with its examples still present in over 98% of later updates. The proposed next test removes replay and extends the life.
+[vm-00212](00212-latest/README.md) gave each update just the latest window. At +16 on unseen combinations the six-save means were 17.63% with replay, 16.40% without replay at the same 60k budget and 14.11% without replay near 480k. The longer life matched the replay run's example count. Performance declined on both past and current assignments. The proposed next test keeps a slow average of the trainable weights for evaluation.
+
+[vm-00211](00211-correction/README.md) froze Dense and trained two of twenty local experts per tile to correct its predictions. At +16, corrected accuracy was 17.63%, compared with 15.80% for Dense and 5.35% after shuffling expert pairs. Accuracy on the first assignment held within two points of the switch, with its examples still present in over 98% of later updates.
 
 [vm-00210](00210-shuffle/README.md) redistributed whole expert pairs within each active grid of the frozen models, preserving branch usage. At +16, normal assignments led shuffling by 0.26 points for Coop, 0.01 for Persist and 0.56 for Fixed. No router reached two points in both seeds.
 
@@ -665,6 +667,7 @@ of, reward. Then test whether that knowledge helps it learn the task.
 | [00209](00209-cooperation/README.md) | Neighboring tiles with compatible motion vote together (task 00224). Coop, two seeds, 60k ticks each. | Complete (2026-12-20, `exp/vm-00209`) | All tiles on a split square agreed 80.56% of the time versus 23.01% with Persist. Nearby pairs also matched more often. Coop scored 13.86% at +16 versus 14.20% for Persist and 14.10% for Fixed. |
 | [00210](00210-shuffle/README.md) | Shuffle active expert pairs at fixed workload in the frozen Coop, Persist and Fixed models (task 00225). Both seeds and six late checkpoints. | Complete (2026-12-20, `exp/vm-00210`) | At +16 Coop scored 13.86% normally, 13.60% with shuffled pairs and 13.34% with branches removed. Fixed lost 0.56 points with shuffling in both seeds. Persist was nearly unchanged. |
 | [00211](00211-correction/README.md) | Train two of twenty experts per tile to correct a frozen Dense predictor (task 00226). Two seeds, 60k more ticks each. | Complete (2026-12-20, `exp/vm-00211`) | At +16, corrections beat Dense by 0.72 and 2.93 points and shuffled pairs by 9.79 and 14.77. First-assignment accuracy held up under heavy replay. |
+| [00212](00212-latest/README.md) | Learn corrections on the latest window only for 480k ticks each, seeds 1 and 2 (task 00227). | Complete, pending tag (2026-12-20) | Unseen +16 accuracy fell from 16.40% over 35k–60k to 14.11% over 455k–480k. Replay reached 17.63% at the shorter budget. First and later assignments both declined. |
 
 ## Open Questions
 
