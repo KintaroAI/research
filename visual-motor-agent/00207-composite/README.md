@@ -1,6 +1,6 @@
 # vm-00207 · Can local experts share a scene?
 
-**Complete, pending tag · 2026-12-20.** [Task 00222](../tasks/00222-composite.md) · [Model](../dev/composite_experts.py) · [Training](../dev/composite_train.py) · [Forecasts](../dev/composite_eval.py) · [Makefile](Makefile)
+**Complete · 2026-12-20.** Source `exp/vm-00207` · [Task 00222](../tasks/00222-composite.md) · [Model](../dev/composite_experts.py) · [Training](../dev/composite_train.py) · [Forecasts](../dev/composite_eval.py) · [Makefile](Makefile)
 
 **Fixed routing is worth another test. Neither router cleared the planned bar.** With unfamiliar combinations, Fixed raised individual position accuracy at +16 by 0.22 percentage points in seed 1 and 2.91 in seed 2. The planned improvement was at least two points in each. Learned trailed Dense by 0.90 and 2.47 points. Both routed implementations took longer to run than Dense.
 
@@ -149,7 +149,7 @@ make media
 
 For one card use `make -j1` with `CARD1=0 CARD2=0 EVALCARD=0`. The original run used the RTX 3090 for seed 1 and the RTX 4090 for seed 2. The RTX 4090 ran all frozen forecasts. The commands read checkpoints from the output folder. The [training audit](../dev/composite_check.py) independently regenerates replay and checks tape hashes, initialization, checkpoints, update counts and AdamW state. The [parity test](../dev/composite_parity.py) compares the GPU projections and gradients with ordinary linear layers and compares graph replay with eleven eager updates.
 
-All 156 tests passed, including the earlier routing and specialist tests. True images scored 100% and blank images 0% on every eligible target. Copying the last frame reached 0.53% on unseen assignments at +16. The [independent recount](../dev/composite_recount.py) read 534,528 images from 58 archives, checked 2,304 corresponding video-source frames, rebuilt eligibility and overlaps from pixels, and matched the [main tables](../dev/composite_tables.py) and all four branch-removal summaries. The data archive is `~/data/research/visual-motor-agent/exp_00207/`.
+All 156 tests passed, including the earlier routing and specialist tests. True images scored 100% and blank images 0% on every eligible target. Copying the last frame reached 0.53% on unseen assignments at +16. The [independent recount](../dev/composite_recount.py) read 534,528 images from 58 archives, checked 2,304 corresponding video-source frames, rebuilt eligibility and overlaps from pixels, and matched the [main tables](../dev/composite_tables.py) and all four branch-removal summaries. From a clean export of the source tag we checked the model and scripts against the run, reproduced all 24,576 held-out movie-source frames from the six final checkpoints, and reproduced both summaries, all three figures and the video. We did not repeat the training runs. The data archive is `~/data/research/visual-motor-agent/exp_00207/`.
 
 ## Next
 
