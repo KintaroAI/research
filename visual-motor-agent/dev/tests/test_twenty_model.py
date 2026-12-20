@@ -104,3 +104,21 @@ def test_different_targets_do_not_choose_different_winners():
     assert left[-2] != right[-2]
     with pytest.raises(ValueError, match="one 32-frame window"):
         a.step(batch.repeat(2, 1, 1, 1))
+
+
+def test_frozen_gate_has_identical_start_and_no_adam_or_feedback(monkeypatch, tmp_path):
+    torch.manual_seed(42)
+    model = L.Model(T.C.MODEL).requires_grad_(False).eval()
+    monkeypatch.setattr(T.M, "frozen", lambda *_: (copy.deepcopy(model), "dense"))
+    codec, net, fixed, _ = T.initial(tmp_path, "Random", 1, "cpu")
+    _, _, learned, _ = T.initial(tmp_path, "Twenty", 1, "cpu")
+    batch = torch.randint(256, (1, 32, 64, 64), dtype=torch.uint8)
+    assert torch.equal(T.flat(learned.parameters()), T.flat(fixed.parameters()))
+    assert not any(p.requires_grad for p in fixed.parameters())
+    t = T.Trainer(codec, net, fixed, graph=False)
+    a = t.step(batch)
+    b = t.step(batch)
+    assert a[-1] == b[-1] == 0 and torch.equal(a[:4], b[:4])
+    assert t.gopt is None and t.bank.steps.sum() == 4 and (t.share == .05).all()
+    assert torch.equal(T.flat(learned.parameters()), T.flat(fixed.parameters()))
+    assert all(p.grad is None for p in fixed.parameters())

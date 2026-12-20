@@ -42,13 +42,13 @@ def identities(ids):
 
 
 def training(folder, dense, digest, arm, seed, tape):
-    n, k = (20, 2) if arm == "Twenty" else (1, 1)
+    n, k = (20, 2) if arm in ("Twenty", "Random") else (1, 1)
     meta = dict(arm=arm, seed=seed, base_sha256=digest)
     info = read(folder / "info.json")
     expected = dict(**meta, frames=tape, model=C.MODEL, steps=list(SAVES), batch=1,
                     lr=.00003, bank=n, active=k, frozen=1414148, per_predictor=2699200,
-                    gate=122900 if n > 1 else 0, rate=1/256 if n > 1 else 0,
-                    penalty=.0001 if n > 1 else 0)
+                    gate=122900 if n > 1 else 0, rate=1/256 if arm == "Twenty" else 0,
+                    penalty=.0001 if arm == "Twenty" else 0)
     require(all(info[key] == val for key, val in expected.items()), (folder, "Model or tape mismatch"))
     with np.load(folder / "training.npz") as f:
         starts, ids, gains, losses = (f[key] for key in ("starts", "ids", "gains", "losses"))
@@ -68,6 +68,10 @@ def training(folder, dense, digest, arm, seed, tape):
     vector = torch.cat([v.flatten() for name, v in initial.items() if name.startswith("predictor.")])
     last = vector.expand(n, -1)
     prev = torch.zeros(n)
+    if arm == "Random":
+        torch.manual_seed(22900 + seed)
+        fixed = torch.nn.Linear(6144, 20).state_dict()
+        require((losses[:, 2] == 0).all(), "Unexpected load objective")
     for tick in SAVES:
         count = tick//500*469
         record = load(folder / f"{tick}.pt")
@@ -75,6 +79,9 @@ def training(folder, dense, digest, arm, seed, tape):
         require(record == dict(**meta, tick=tick, updates=count), (folder, tick, "Metadata"))
         require(weights.shape == (n, 2699200) and weights.dtype == torch.float32
                 and torch.isfinite(weights).all(), "Invalid full predictor")
+        if arm == "Random":
+            for key, value in fixed.items():
+                require(torch.equal(value, gate["score."+key]), "Gate differs from initial random matrix")
         if n == 20:
             require(gate["score.weight"].shape == (20, 6144) and gate["score.bias"].shape == (20,)
                     and all(torch.isfinite(x).all() for x in gate.values()), "Gate")
@@ -87,7 +94,9 @@ def training(folder, dense, digest, arm, seed, tape):
     require(torch.equal(opt["steps"], prev) and opt["moments"].shape == (n, 2, 2699200)
             and torch.isfinite(opt["moments"]).all() and torch.all(opt["moments"][:, 1] >= 0),
             "Optimizer state")
-    if n == 20:
+    if arm == "Random":
+        require(opt["gate"] is None and (opt["share"] == .05).all(), "Fixed gate acquired optimizer state")
+    if arm == "Twenty":
         require(all(v["step"].item() == 56280 for v in opt["gate"]["state"].values()), "Gate clock")
         history = ((255/256)**np.arange(56279, -1, -1) / 512).repeat(2)
         final = np.bincount(ids.ravel(), weights=history, minlength=20)
@@ -106,7 +115,7 @@ def route(record):
                 recolored_change=changed/(4*6*5*128))
 
 
-def intervene(folder, clips, normal, pairs):
+def intervene(folder, clips, normal, pairs, end=60000):
     source = np.load(folder / "source.npy")
     results = {}
     for draw in range(4):
@@ -116,7 +125,7 @@ def intervene(folder, clips, normal, pairs):
             order = np.random.default_rng([229, R.SEEDS[r], p, draw]).permutation(128)
             np.testing.assert_array_equal(mapping[order], np.r_[order[1:], order[0]])
             changed[r, p] = pairs[r, p] != pairs[r, p, mapping]
-        _, shuffled = L.recount(folder / f"shuffle_60000_{draw}.npz", clips)
+        _, shuffled = L.recount(folder / f"shuffle_{end}_{draw}.npz", clips)
         results[str(draw)] = {g: dict(**shuffled[g], changed=changed[:, L.GROUPS[g]].mean(),
                                       delta=np.subtract(normal[g]["accuracy"], shuffled[g]["accuracy"]))
                               for g in GROUPS}
@@ -146,8 +155,8 @@ def check_run(root, previous, arm, seed):
             before = data["hit"][:, 0, :, 1].copy()
         if arm != "Latest":
             with np.load(folder / f"routes_{tick}.npz") as f:
-                inspect_choices(f["ids"], f["gains"], (4, 6, 128, 4, 2 if arm == "Twenty" else 1))
-                if arm == "Twenty":
+                inspect_choices(f["ids"], f["gains"], (4, 6, 128, 4, 2 if arm in ("Twenty", "Random") else 1))
+                if arm in ("Twenty", "Random"):
                     routes[str(tick)] = route(f)
                     pairs = identities(f["ids"])
     result = dict(mean=S.average(list(rows.values())[1:]), by_save=rows)
@@ -158,7 +167,7 @@ def check_run(root, previous, arm, seed):
         if seed == 1:
             np.testing.assert_array_equal(data["images"][0, 3],
                                           np.load(folder / "movie_60000.npy")[:, [7, 15, 31]])
-        if arm == "Twenty":
+        if arm in ("Twenty", "Random"):
             result.update(training=train, routing=routes,
                           shuffle=intervene(folder, clips, rows["60000"], pairs))
     return result

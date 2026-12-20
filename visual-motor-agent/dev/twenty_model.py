@@ -1,4 +1,4 @@
-"""Task 00229. An input gate selects complete independent latent Transformers."""
+"""Tasks 00229–00231. An input gate selects complete independent latent Transformers."""
 import argparse
 import copy
 import json
@@ -15,8 +15,9 @@ import cadence as C
 import composite_world as W
 import correction_model as M
 
-ARMS = {"Solo": (1, 1), "Twenty": (20, 2)}
+ARMS = {"Solo": (1, 1), "Twenty": (20, 2), "Random": (20, 2)}
 STEPS = (20000, 35000, 40000, 45000, 50000, 55000, 60000)
+EXTENDED = (120000, 240000, 360000, 455000, 460000, 465000, 470000, 475000, 480000)
 VALID, LR, PENALTY, RATE = 469, 3.e-5, 1.e-4, 1/256
 
 
@@ -35,7 +36,11 @@ def initial(previous, arm, seed, device):
     predictor = codec.predictor
     del codec.predictor  # Only the frozen image interface is shared.
     torch.manual_seed(22900 + seed)
-    gate = Gate().to(device) if arm == "Twenty" else None
+    if arm not in ARMS:
+        raise ValueError("Unknown routing condition")
+    gate = Gate().to(device) if arm != "Solo" else None
+    if arm == "Random":
+        gate.requires_grad_(False)
     return codec, predictor, gate, digest
 
 
@@ -45,7 +50,7 @@ def load(folder, previous, arm, seed, tick, device):
     data = torch.load(folder / f"{tick}.pt", map_location="cpu", weights_only=True)
     n, k = ARMS[arm]
     weights, router, counts = (data.pop(key) for key in ("weights", "gate", "steps"))
-    if tick not in STEPS or data != dict(arm=arm, seed=seed, tick=tick, base_sha256=digest,
+    if tick not in STEPS + EXTENDED or data != dict(arm=arm, seed=seed, tick=tick, base_sha256=digest,
                                         updates=tick//500*VALID):
         raise ValueError("Wrong checkpoint")
     if (weights.shape != (n, C.L.n_params(template)) or weights.dtype != torch.float32
@@ -58,6 +63,10 @@ def load(folder, previous, arm, seed, tick, device):
         bind(row, predictor.parameters())
         predictors.append(predictor.eval())
     if gate is not None:
+        if arm == "Random":
+            for key, value in gate.state_dict().items():
+                if not torch.equal(value.cpu(), router[key]):
+                    raise ValueError("Random gate changed")
         gate.load_state_dict(router)
         gate.eval().requires_grad_(False)
     return codec, predictors, gate
@@ -115,7 +124,8 @@ class Trainer:
         self.batch = self.bank.steps.new_empty((1, 32, 64, 64), dtype=torch.uint8)
         self.share = torch.full_like(self.bank.steps, 1/len(self.bank.steps))
         self.labels = torch.arange(len(self.share), device=self.share.device)
-        self.gopt = adam(gate.parameters(), self.batch.is_cuda) if gate is not None else None
+        self.learn_gate = gate is not None and any(p.requires_grad for p in gate.parameters())
+        self.gopt = adam(gate.parameters(), self.batch.is_cuda) if self.learn_gate else None
         self.count, self.capture = 0, None
 
     def update(self):
@@ -126,15 +136,17 @@ class Trainer:
             logits = self.gate(past)[0]
             values, ids = logits.topk(2)
             gains = values.softmax(0)
-            balance = 20 * torch.dot(logits.softmax(0), self.share)
-            self.gopt.zero_grad(set_to_none=True)
+            balance = past.new_zeros(())
+            if self.learn_gate:
+                balance = 20 * torch.dot(logits.softmax(0), self.share)
+                self.gopt.zero_grad(set_to_none=True)
         nxt = self.bank.forward(past, ids, gains)
         target = self.batch[:, 24:]
         code = F.mse_loss(nxt, self.codec.codes(target))
         pixel = F.mse_loss(self.codec.paint(nxt), target.float()/255.)
         (code + pixel + PENALTY*balance).backward()
         self.bank.advance(ids)
-        if self.gate is not None:
+        if self.learn_gate:
             self.gopt.step()
             selected = (self.labels[None, :] == ids[:, None]).float().mean(0)
             self.share.lerp_(selected, RATE)
@@ -161,6 +173,7 @@ def train(out, previous, arm, seed):
     codec, template, gate, digest = initial(previous, arm, seed, "cuda")
     original = {k: v.cpu() for k, v in codec.state_dict().items()}
     tr = Trainer(codec, template, gate)
+    fixed = copy.deepcopy(gate.state_dict()) if arm == "Random" else None
     n, k = ARMS[arm]
     frames = W.train(seed)
     dense = json.loads((previous / f"Dense_s{seed}" / "info.json").read_text())
@@ -169,7 +182,7 @@ def train(out, previous, arm, seed):
     meta = dict(arm=arm, seed=seed, base_sha256=digest)
     info = dict(**meta, model=codec.cfg, frames=dense["frames"], steps=STEPS, batch=1, lr=LR,
                 frozen=C.L.n_params(codec), per_predictor=C.L.n_params(template), bank=n, active=k,
-                gate=C.L.n_params(gate) if gate else 0, penalty=PENALTY if gate else 0, rate=RATE if gate else 0,
+                gate=C.L.n_params(gate) if gate else 0, penalty=PENALTY if tr.learn_gate else 0, rate=RATE if tr.learn_gate else 0,
                 device=torch.cuda.get_device_name(), torch=str(torch.__version__), cuda=torch.version.cuda)
     starts = np.empty(W.EPISODES*VALID, dtype=np.int64)
     trace = torch.empty((len(starts), 2*k+3), device="cuda")
@@ -196,7 +209,9 @@ def train(out, previous, arm, seed):
                 counts = trace[:tr.count, :k].long().flatten().cpu().bincount(minlength=n)
                 if not torch.equal(counts, tr.bank.steps.cpu()) or tr.count != tick//500*VALID:
                     raise ValueError("Unmatched expert clocks")
-                if gate and any(x["step"].item() != tr.count for x in tr.gopt.state.values()):
+                if fixed is not None and any(not torch.equal(v, fixed[k0]) for k0, v in gate.state_dict().items()):
+                    raise ValueError("Frozen gate drifted")
+                if tr.learn_gate and any(x["step"].item() != tr.count for x in tr.gopt.state.values()):
                     raise ValueError("Gate optimizer lost synchronization")
                 C.save(run / f"{tick}.pt", dict(**meta, tick=tick, updates=tr.count,
                        weights=tr.bank.rows[:, 0].contiguous().cpu().clone(), steps=counts,
@@ -205,7 +220,7 @@ def train(out, previous, arm, seed):
     np.savez(run / "training.npz", starts=starts, ids=rows[:, :k].astype(np.uint8),
              gains=rows[:, k:2*k], losses=rows[:, -3:])
     C.save(run / "optimizers.pt", dict(steps=tr.bank.steps, moments=tr.bank.rows[:, 1:].contiguous().clone(),
-                                       share=tr.share, gate=tr.gopt.state_dict() if gate else None))
+                                       share=tr.share, gate=tr.gopt.state_dict() if tr.learn_gate else None))
 
 
 def parity(previous, seed, device="cuda", steps=16):
@@ -218,13 +233,20 @@ def parity(previous, seed, device="cuda", steps=16):
         nets = [copy.deepcopy(predictor).requires_grad_(True) for _ in range(n)]
         opts = [adam(net.parameters(), cuda) for net in nets]
         control = copy.deepcopy(gate)
-        if control:
+        learned = arm == "Twenty"
+        if learned:
             gopt = adam(control.parameters(), cuda)
         shares = torch.full_like(tr.share, 1/n)
         visits = [0]*n
         for i in range(steps):
             if i % 3 != 2:
-                batch = torch.randint(256, tr.batch.shape, dtype=torch.uint8, device=device)
+                # Uniform noise can select a single pair. Use distinct moving scenes for the fixed gate.
+                if arm == "Random":
+                    xy, depth = W._episode(seed, i, False)
+                    frames = W._paint(xy[:32], depth, i % 3)
+                    batch = torch.from_numpy(frames).to(device)[None]
+                else:
+                    batch = torch.randint(256, tr.batch.shape, dtype=torch.uint8, device=device)
             else:
                 batch = batch.clone()
                 batch[:, 24:].fill_(20)
@@ -234,8 +256,10 @@ def parity(previous, seed, device="cuda", steps=16):
                 logits = control(history)[0]
                 scores, ids = logits.topk(2)
                 gains = scores.softmax(0)
-                balance = n * torch.dot(logits.softmax(0), shares)
-                gopt.zero_grad(set_to_none=True)
+                balance = history.new_zeros(())
+                if learned:
+                    balance = n * torch.dot(logits.softmax(0), shares)
+                    gopt.zero_grad(set_to_none=True)
             else:
                 ids, gains = torch.zeros(1, dtype=torch.long, device=device), shares
                 balance = history.new_zeros(())
@@ -250,7 +274,7 @@ def parity(previous, seed, device="cuda", steps=16):
             for j in chosen:
                 opts[j].step()
                 visits[j] += 1
-            if control:
+            if learned:
                 gopt.step()
                 used = torch.zeros_like(shares)
                 used[ids] = 1/k

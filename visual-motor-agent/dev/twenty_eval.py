@@ -1,4 +1,4 @@
-"""Task 00229. Route a whole clip before each block and test wrong pair schedules."""
+"""Tasks 00229–00231. Route each whole clip and test reassigned pair schedules."""
 import argparse
 from concurrent.futures import ThreadPoolExecutor
 import json
@@ -12,11 +12,13 @@ import composite_eval as E
 import latest_eval as L
 import shuffle_eval as S
 import slow_switch as V
+import twenty_model as M
 
 
 STARTS = E.W.COPIES * len(E.W.STARTS)
 PERMS = len(E.W.PERMS)
-END = 60000
+END = M.STEPS[-1]
+SCHEDULES = {END: M.STEPS, M.EXTENDED[-1]: M.EXTENDED}
 
 
 def sources():
@@ -115,13 +117,17 @@ def sampled(pixels):
     return pixels[:, S.HORIZONS].cpu().numpy().reshape(PERMS, STARTS, 3, 64, 64)
 
 
-def evaluate(out, previous, arm, seed, mixed, verify=False):
-    from twenty_model import STEPS, load
-
+def evaluate(out, previous, arm, seed, mixed, verify=False, *, end=END):
     begin = time.monotonic()
     folder = out / f"{arm}_s{seed}"
-    video = arm == "Twenty" and seed == 1
-    if not verify and (any(folder.glob("forecast_*.npz")) or (video and (out / "switch.npz").exists())):
+    ticks = SCHEDULES[end]
+    k = M.ARMS[arm][1]
+    routed = k == 2
+    video = routed and seed == 1
+    # At 60k each bank has its own archive. At 480k both banks share one.
+    prefix = "" if end == END else f"{arm}_"
+    traces = {key: out / f"{prefix}{key}.npz" for key in ("switch", "shades")} if video else {}
+    if not verify and (any(folder.glob("forecast_*.npz")) or any(p.exists() for p in traces.values())):
         raise FileExistsError(folder)
     exams = [E.W.exam(s, p) for s in E.W.OPEN_SEEDS for p in range(PERMS)]
     reference = json.loads((previous / f"Dense_s{seed}" / "exam.json").read_text())
@@ -130,30 +136,30 @@ def evaluate(out, previous, arm, seed, mixed, verify=False):
     # One batch per recording, all six assignments in order.
     batches = [torch.from_numpy(np.concatenate([E.observed(e) for e in exams[i:i+PERMS]])).cuda()
                for i in range(0, len(exams), PERMS)]
-    if arm == "Twenty":
+    if routed:
         source = sources()
         L.movie(folder / "source.npy", source, verify)
     jobs = []
     with ThreadPoolExecutor(max_workers=5) as pool:
-        for tick in STEPS:
-            model = load(folder, previous, arm, seed, tick, "cuda")
+        for tick in ticks:
+            model = M.load(folder, previous, arm, seed, tick, "cuda")
             images, choices, weights = [], [], []
-            shuffled = {d: [] for d in S.DRAWS} if arm == "Twenty" and tick == END else {}
+            shuffled = {d: [] for d in S.DRAWS} if routed and tick == end else {}
             for r, observed in enumerate(batches):
                 pixels, schedule = predict(*model, observed)
                 ids, gains = schedule
                 choices.append(ids.byte().cpu().numpy())
                 weights.append(gains.cpu().numpy())
                 images.extend(sampled(pixels))
-                if seed == 1 and r == 0 and tick == END:
-                    L.movie(folder / "movie_60000.npy", pixels[3*STARTS:4*STARTS].cpu().numpy(), verify)
+                if seed == 1 and r == 0 and tick == end:
+                    L.movie(folder / f"movie_{end}.npy", pixels[3*STARTS:4*STARTS].cpu().numpy(), verify)
                 if shuffled:
                     if not torch.equal(pixels, predict(*model, observed, schedule)[0]):
                         raise ValueError("Identity replay changed the normal rollout")
                     for draw, result in shuffled.items():
                         forced = reassign(ids, source[draw, r]), gains
                         result.extend(sampled(predict(*model, observed, forced)[0]))
-            shape = (len(batches), PERMS, STARTS, 4, 2 if arm == "Twenty" else 1)
+            shape = (len(batches), PERMS, STARTS, 4, k)
             routes = dict(ids=np.stack(choices).reshape(shape), gains=np.stack(weights).reshape(shape))
             S.archive(folder / f"routes_{tick}.npz", routes, verify)
             for job in jobs:
@@ -161,14 +167,14 @@ def evaluate(out, previous, arm, seed, mixed, verify=False):
             jobs = [pool.submit(L.save_normal, folder / f"forecast_{tick}.npz", images, exams, verify)]
             for draw, result in shuffled.items():
                 jobs.append(pool.submit(L.save_normal, folder / f"shuffle_{tick}_{draw}.npz", result, exams, verify))
-            if video and tick == END:
+            if video and tick == end:
                 for name, frames in V.streams(mixed).items():
-                    S.archive(out / f"{name}.npz", continuous(*model, frames, "cuda"), verify)
+                    S.archive(traces[name], continuous(*model, frames, "cuda"), verify)
             print(folder.name, tick, round(time.monotonic()-begin, 1), "seconds", flush=True)
         for job in jobs:
             job.result()
-    meta = dict(run=folder.name, ticks=STEPS, recordings=E.W.OPEN_SEEDS, assignments=list(range(PERMS)),
-                draws=S.DRAWS if arm == "Twenty" else [], starts=STARTS, batch=PERMS*STARTS,
+    meta = dict(run=folder.name, ticks=ticks, recordings=E.W.OPEN_SEEDS, assignments=list(range(PERMS)),
+                draws=S.DRAWS if routed else [], starts=STARTS, batch=PERMS*STARTS,
                 device=torch.cuda.get_device_name(), torch=str(torch.__version__), cuda=torch.version.cuda)
     if verify:
         if json.loads(json.dumps(meta)) != json.loads((folder / "verify.json").read_text()):
@@ -182,7 +188,9 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--previous", type=Path, required=True)
-    parser.add_argument("--arm", choices=("Solo", "Twenty"), required=True)
+    parser.add_argument("--arm", choices=M.ARMS, required=True)
+    parser.add_argument("--end", type=int, choices=SCHEDULES, default=END,
+                        help="Score the original saves (60000) or the continuation only (480000)")
     parser.add_argument("--seed", type=int, choices=E.W.TRAIN_SEEDS, required=True)
     parser.add_argument("--mixed", type=Path, default=Path.home() / "data/research/visual-motor-agent/exp_00170")
     parser.add_argument("--verify", action="store_true")

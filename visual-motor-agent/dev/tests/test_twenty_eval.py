@@ -1,4 +1,7 @@
-"""Independent checks of full-scene routing, feedback and intervention in vm-00214."""
+"""Independent checks of full-scene routing, feedback and reassignment."""
+import json
+from types import SimpleNamespace
+
 import numpy as np
 import pytest
 import torch
@@ -128,3 +131,65 @@ def test_continuous_trace_uses_every_observation_after_warmup():
     for m in models:
         starts = np.flatnonzero((result["ids"] == m.number).any(1))-20
         np.testing.assert_allclose(m.calls[0][:, 0, 0, 0, 0], frames[starts, 0, 0]/255.)
+
+
+@pytest.mark.parametrize("arm,end,seed", [
+    ("Twenty", 60000, 1), ("Random", 60000, 1), ("Random", 480000, 1),
+    ("Twenty", 480000, 1), ("Solo", 480000, 1), ("Random", 480000, 2),
+])
+def test_both_budgets_write_and_verify_separate_rollouts(tmp_path, monkeypatch, arm, end, seed):
+    """Keep the four recordings and six assignments but use two synthetic starts on CPU."""
+    monkeypatch.setattr(A, "STARTS", 2)
+    monkeypatch.setattr(torch.Tensor, "cuda", lambda t: t)
+    monkeypatch.setattr(torch.cuda, "get_device_name", lambda: "cpu fixture")
+    monkeypatch.setattr(A.E, "observed", lambda exam: exam.frames)
+    monkeypatch.setattr(A.E.S, "score", lambda *args: {})
+
+    def recording(s, p):
+        pixels = np.full((2, 24, 64, 64), (s+p) % 20, np.uint8)
+        pixels[1] += 4
+        return SimpleNamespace(frames=pixels, perm=p)
+
+    monkeypatch.setattr(A.E.W, "exam", recording)
+    reference = tmp_path / f"Dense_s{seed}"
+    reference.mkdir()
+    inputs = [A.E.T.C.T.digest(recording(s, p).frames) for s in A.E.W.OPEN_SEEDS for p in range(6)]
+    (reference / "exam.json").write_text(json.dumps(dict(inputs=inputs)))
+    folder = tmp_path / f"{arm}_s{seed}"
+    folder.mkdir()
+    loaded = []
+
+    def load(path, previous, name, run_seed, tick, device):
+        assert path == folder and (name, run_seed) == (arm, seed)
+        loaded.append(tick)
+        if name == "Solo":
+            return TinyCodec(), [Delta(1)], None
+        return TinyCodec(), [Delta(j) for j in range(20)], gate
+
+    monkeypatch.setattr(A.M, "load", load)
+    streams = {key: np.full((500, 64, 64), i, np.uint8) for i, key in enumerate(("switch", "shades"))}
+    monkeypatch.setattr(A.V, "streams", lambda _: streams)
+    trace = A.continuous
+    monkeypatch.setattr(A, "continuous", lambda *args: trace(*args[:-1], "cpu"))
+    # Original vm-00214 callers do not pass --end.
+    budget = {} if end == 60000 else dict(end=end)
+    for verify in (False, True):
+        A.evaluate(tmp_path, tmp_path, arm, seed, None, verify, **budget)
+    ticks = ([20000, *range(35000, 60001, 5000)] if end == 60000
+             else [120000, 240000, 360000, *range(455000, 480001, 5000)])
+    assert loaded == ticks * 2
+    assert json.loads((folder / "verify.json").read_text())["ticks"] == ticks
+    assert {p.name for p in folder.glob("forecast_*")} == {f"forecast_{t}.npz" for t in ticks}
+    with np.load(folder / f"routes_{end}.npz") as result:
+        assert result["ids"].shape == result["gains"].shape == (4, 6, 2, 4, 1 if arm == "Solo" else 2)
+    draws = range(4) if arm != "Solo" else ()
+    assert {p.name for p in folder.glob("shuffle_*")} == {f"shuffle_{end}_{d}.npz" for d in draws}
+    assert (folder / "source.npy").exists() == (arm != "Solo")
+    movie = folder / f"movie_{end}.npy"
+    assert movie.exists() == (seed == 1)
+    if seed == 1:
+        with np.load(folder / f"forecast_{end}.npz") as f:
+            np.testing.assert_array_equal(np.load(movie)[:, [7, 15, 31]], f["images"][0, 3])
+    prefix = f"{arm}_" if end == 480000 else ""
+    names = {f"{prefix}{key}.npz" for key in streams} if seed == 1 and arm != "Solo" else set()
+    assert {p.name for p in tmp_path.glob("*.npz")} == names
