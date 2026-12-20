@@ -1,6 +1,6 @@
 # vm-00209 · Competition with local cooperation
 
-**Complete, pending tag · 2026-12-20.** [Task 00224](../tasks/00224-cooperation.md) · [Router](../dev/coop_model.py) · [Training](../dev/composite_train.py) · [Scoring](../dev/coop_eval.py) · [Makefile](Makefile)
+**Complete · 2026-12-20.** Source `exp/vm-00209` · [Task 00224](../tasks/00224-cooperation.md) · [Router](../dev/coop_model.py) · [Training](../dev/composite_train.py) · [Scoring](../dev/coop_eval.py) · [Makefile](Makefile)
 
 **Local cooperation kept parts of a moving square together, but it also grouped different squares.** When one square straddled a tile boundary, all its tiles chose the same two experts **80.56%** of the time with Coop, up from **23.01%** with Persist. The center had the same pair before and after a boundary crossing in 74.40% of cases, up from 27.82%. At the centers of two nearby squares, pair matches also rose from 3.62% to 32.39%.
 
@@ -182,6 +182,8 @@ Use PCI order, the RTX 3090 for seed 1 and the RTX 4090 for seed 2, scoring and 
 All 184 regression tests passed. The grouped operations and gradients agreed with the reference within tolerance. On both GPUs the captured graph matched eleven eager updates exactly. True images scored 100% on eligible targets and blank images 0%. Copying the last input scored 0.53% at +16 on unseen combinations.
 
 The [independent audit](../dev/coop_check.py) checked 154 reference files against the two earlier archives and verified the training inputs, replay, initial weights and optimizer records. It recounted 718,848 images in 78 archives and checked 3,072 corresponding movie frames. It independently reconstructed all 294,912 observed tile choices across the open inputs, including grouping and hold timers, and matched the tracking, proximity and split-square results. A separate check using visible pixels agreed with the footprint classification. The independent routing reconstruction covers observed inputs only.
+
+From a clean export of `exp/vm-00209`, we verified the source and configuration digests, reran the regression tests and GPU parity checks and repeated the independent recount. [Replaying both new runs](../dev/motion_verify.py) from their checkpoints reproduced all 184,320 scored images, 55,296 first-pass route maps and 8,192 movie-source frames exactly. All six summaries, the two figures and the video matched byte for byte. We did not retrain the models or repeat the timing measurements.
 
 ## Next
 
