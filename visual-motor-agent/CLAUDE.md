@@ -84,6 +84,7 @@ entry (`grep -n 'vm-00150\|--move_img' notes/*.md`, or the Contents list at each
 | `notes/masks-movement-state.md` | vm-00146 to vm-00152: `model.attn_tube`, `latent_wm.py --move`, `both_ways.py`, `dream_cnn.py --move_img`, `x_net.py`, `state_net.py`, `twins.py` |
 | `notes/blocks.md` | vm-00154 on: `latent_wm.py --block` (a block of future frames in one pass), `--wide`, `--noise` and `score --passes`, `--echo`; a model's own zero (the repainted last frame); vm-00155: the block against SD at equal time, the cost of a tick alone and with the card full |
 | [Forecasts on Discs and Breakout](notes/forecast-worlds.md) | Matched comparisons of forecast models in vm-00161 through vm-00179, including the runs trained on both worlds |
+| [Cortical competition and routing](notes/cortical-routing.md) | Evidence, local signatures, sparse feedforward experts and learning in a changing world (vm-00206) |
 | `notes/variety.md` | vm-00153 on: the watched disc world with variety (`env.renew`: a disc replaced now and then), how an exam and a home set are made for it, the tools of `exp_00153/scratch/` |
 | `notes/design-decisions.md` | Why the C++/CUDA agent is built as it is, the checkpoint header, what the CPU change of 2026-12-08 means for the build, the MuJoCo source build |
 | `notes/focus-log.md` | One paragraph per experiment from vm-00117 to vm-00152: the owner's words, what was run and found, what was proposed next. A record; new experiments do not add to it |
@@ -122,8 +123,7 @@ vm-00148 (`latent_wm.py`), vm-00149 (`both_ways.py`), vm-00150 (`dream_cnn.py`),
 
 ## The machine and long jobs
 
-- **GPU availability.** Only the RTX 3090 is visible as of 2026-12-17. Use `CARD=0` for this machine.
-  When both cards are available, GPU 0 is the RTX 3090 and GPU 1 the RTX 4090 under
+- **GPU availability.** Both GPUs are available again as of 2026-12-20. GPU 0 is the RTX 3090 and GPU 1 the RTX 4090 under
   `CUDA_DEVICE_ORDER=PCI_BUS_ID CUDA_VISIBLE_DEVICES=N` (without the order variable CUDA numbers the fastest card
   first). The 4090 is about 1.5 times faster. Makefiles differ in their default card (`CARD ?= 0` in vm-00150 and
   vm-00151, written while the 4090 was out; `CARD ?= 1` in most others).

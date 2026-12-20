@@ -11,6 +11,8 @@ How to work here: [`CLAUDE.md`](CLAUDE.md) · Options, tools and pitfalls by lin
 
 ## Current state (2026-12-20)
 
+[vm-00206](00206-sparse-routing/README.md) tested [local competition](notes/cortical-routing.md) on the frozen labeled models. A visual signature with 32 active bits out of 320 per tile picked both specialists on 99.76% of split clips, given the seam. The dense readout got 76.58%. Both were perfect on whole clips. Applying a 10.42% feedforward mask after training dropped +16 ball accuracy from 88.69% to 25.00% with local groups. The next question is whether learned routing helps two objects with different dynamics in the same scene.
+
 [vm-00205](00205-spare/README.md) restored the working pair from vm-00203. Giving the spare a turn when both old groups repeatedly predicted poorly found Orbit on its 48th observation in both seeds. C received 144 and 124 updates, no replay and no natural wins. The Discs group learned Orbit while keeping its original skill. Plain competition cleared the forecast criteria in both seeds. The labeled control missed the Orbit threshold in seed 1.
 
 [vm-00204](00204-recruit/README.md) tested three equal groups. Neither competition nor a training guarantee for an idle group recruited the spare for Orbit. With the guarantee, one group won at least 98.83% on each world and example type in the final 12k. Even with labels, both starting models repeated a single Breakout image 16 ticks ahead across 1,024 inputs. We need a working starting model to test retention.
@@ -647,6 +649,7 @@ of, reward. Then test whether that knowledge helps it learn the task.
 | [00203](00203-joint-long/README.md) | Joint start and labeled control, two seeds each from 60k to 240k (task 00218). | Complete (2026-12-19, `exp/vm-00203`) | Only 12 of 2,835,522 single-world examples went to the other half. Joint averaged 79.30% on balls and 28.26% on food at +16. All eight comparisons passed, with one sensitive to the checkpoint choice. |
 | [00204](00204-recruit/README.md) | Two labeled 240k starts, each followed by Plain, Hunger and Known for 100k with a third world (task 00219). | Complete (2026-12-20, `exp/vm-00204`) | Plain gave the spare zero steps. Hunger gave it 16,795 and 11,719, then it won just 6 and 7 of 3,938 new Orbit windows. Both starts already scored 0% on the ball. |
 | [00205](00205-spare/README.md) | Restore the two labeled 240k halves and add a spare of equal size (task 00220). Known, Plain and Novel for 100k each in both seeds. | Complete (2026-12-20, `exp/vm-00205`) | All 268 forced updates went to Orbit. C never won an example. B covered Discs and Orbit. Plain reached 22.29% on the square and Novel 22.31% at +16. |
+| [00206](00206-sparse-routing/README.md) | Local competition before and inside the frozen predictors (task 00221). Two seeds, three worlds at 340k. | Complete, pending tag | With a given seam, a sparse readout routed both sides correctly on 99.76% of split clips versus 76.58% dense. Keeping 5 of 48 channels per group cut +16 ball accuracy from 88.69% to 25.00%. |
 
 ## Open Questions
 
