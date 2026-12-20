@@ -113,16 +113,18 @@ def compare(recordings, domain, scores, paths, routing, label):
             same(actual[key], mean, f"{label} {name} {key}")
 
 
-def check(out, mixed):
-    require(hashlib.sha256((out / "mask.bin").read_bytes()).hexdigest() == MASK, "Wrong partition")
-    report = json.loads((out / "skills.json").read_text())
+def check(out, mixed, *, runs=None, mask=None, filename="skills.json"):
+    runs = RUNS if runs is None else runs
+    mask = MASK if mask is None else mask
+    require(hashlib.sha256((out / "mask.bin").read_bytes()).hexdigest() == mask, "Wrong partition")
+    report = json.loads((out / filename).read_text())
     if "ticks" in report:
         same(report["ticks"], TICKS, "Forecast horizons")
     sections = [report[key] for key in ("scores", "paths", "routing")]
-    require(all(s.keys() == RUNS.keys() for s in sections), "Wrong forecast runs")
+    require(all(s.keys() == runs.keys() for s in sections), "Wrong forecast runs")
     refs = {(d, name): reference(mixed, d, name) for d in ROUTES for name in EXAMS}
     records = 0
-    for run, (rule, seed, steps) in RUNS.items():
+    for run, (rule, seed, steps) in runs.items():
         require(all(s[run].keys() == set(map(str, steps)) for s in sections), f"Wrong checkpoints for {run}")
         for step in steps:
             tables = [s[run][str(step)] for s in sections]
@@ -135,7 +137,7 @@ def check(out, mixed):
                     available, mark, truth = refs[d, name]
                     path = out / "exams" / d / name / f"{run}_{step}"
                     meta = dict(run=run, rule=rule, training_seed=seed, step=step, domain=d, exam=name,
-                                seed=exam_seed, frames=mark, mask_sha256=MASK, routes=list(ROUTES),
+                                seed=exam_seed, frames=mark, mask_sha256=mask, routes=list(ROUTES),
                                 weights=weights, starts=256, context=24, recent=8, select_batch=128,
                                 ticks=list(TICKS), batch=64)
                     data, marker = read(path, meta)

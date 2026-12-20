@@ -11,6 +11,8 @@ How to work here: [`CLAUDE.md`](CLAUDE.md) · Options, tools and pitfalls by lin
 
 ## Current state (2026-12-20)
 
+[vm-00205](00205-spare/README.md) restored the working pair from vm-00203. Giving the spare a turn when both old groups repeatedly predicted poorly found Orbit on its 48th observation in both seeds. C received 144 and 124 updates, no replay and no natural wins. The Discs group learned Orbit while keeping its original skill. Plain competition cleared the forecast criteria in both seeds. The labeled control missed the Orbit threshold in seed 1.
+
 [vm-00204](00204-recruit/README.md) tested three equal groups. Neither competition nor a training guarantee for an idle group recruited the spare for Orbit. With the guarantee, one group won at least 98.83% on each world and example type in the final 12k. Even with labels, both starting models repeated a single Breakout image 16 ticks ahead across 1,024 inputs. We need a working starting model to test retention.
 
 [vm-00203](00203-joint-long/README.md) extended the 500-batch joint start and its matched labeled control to 240k. Joint kept both roles and passed the forecast test in both starting orders. Across six late checkpoints Joint located 79.30% of balls and 28.26% of food targets within two pixels at +16. The labeled control reached 77.58% and 27.14%. The closest comparison passed by 0.23 points and failed when the first checkpoint pair was left out.
@@ -644,6 +646,7 @@ of, reward. Then test whether that knowledge helps it learn the task.
 | [00202](00202-energy/README.md) | Six rules for training competing halves (task 00217). Two seeds at 60k each, then the top two rules for 24k on pretrained weights. | Complete (2026-12-19, `exp/vm-00202`) | The joint start split all 189,045 pure examples correctly after withdrawal. Fatigue plus hunger succeeded with and without replay protection. None passed the full forecast test. On pretrained halves, restarting joint learning broke one split. |
 | [00203](00203-joint-long/README.md) | Joint start and labeled control, two seeds each from 60k to 240k (task 00218). | Complete (2026-12-19, `exp/vm-00203`) | Only 12 of 2,835,522 single-world examples went to the other half. Joint averaged 79.30% on balls and 28.26% on food at +16. All eight comparisons passed, with one sensitive to the checkpoint choice. |
 | [00204](00204-recruit/README.md) | Two labeled 240k starts, each followed by Plain, Hunger and Known for 100k with a third world (task 00219). | Complete (2026-12-20, `exp/vm-00204`) | Plain gave the spare zero steps. Hunger gave it 16,795 and 11,719, then it won just 6 and 7 of 3,938 new Orbit windows. Both starts already scored 0% on the ball. |
+| [00205](00205-spare/README.md) | Restore the two labeled 240k halves and add a spare of equal size (task 00220). Known, Plain and Novel for 100k each in both seeds. | Complete, pending tag (2026-12-20) | All 268 forced updates went to Orbit. C never won an example. B covered Discs and Orbit. Plain reached 22.29% on the square and Novel 22.31% at +16. |
 
 ## Open Questions
 

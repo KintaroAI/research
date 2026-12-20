@@ -33,7 +33,7 @@ GROUPS = ("#366caa", "#e7ac4d", "#14826e")
 SIDE = 256
 
 
-def scores(skills):
+def scores(skills, rules=RULES):
     """Join the common starting point to each of the three branches."""
     np.testing.assert_array_equal(skills["ticks"], F.TICKS)
     data = skills["scores"]
@@ -42,7 +42,7 @@ def scores(skills):
         key = F.KINDS[domain][0]
         for seed in (1, 2):
             base = data[f"Base_s{seed}"][str(P.BRANCH)][domain][key][1]
-            for rule in RULES:
+            for rule in rules:
                 branch = data[f"{rule}_s{seed}"]
                 a = np.array([base, *(branch[str(step)][domain][key][1] for step in P.CHECKPOINTS)])
                 if not ((0 <= a) & (a <= 1)).all():
@@ -68,7 +68,7 @@ def shares(events, seed, rule):
         np.testing.assert_array_equal(choice, labels)
     else:
         np.testing.assert_array_equal(choice[:, 1:], raw[:, 1:])
-        rows = final if rule == "Hunger" else slice(None)
+        rows = final if rule in ("Hunger", "Novel") else slice(None)
         np.testing.assert_array_equal(choice[rows], raw[rows])
     result = {}
     for j, domain in enumerate(P.ROUTES):
@@ -89,30 +89,31 @@ def shares(events, seed, rule):
     return result
 
 
-def assignments(out):
+def assignments(out, rules=RULES):
     result = {}
     for seed in (1, 2):
-        for rule in RULES:
+        for rule in rules:
             with np.load(out / f"{rule}_s{seed}" / "events.npz", allow_pickle=False) as events:
                 for domain, row in shares(events, seed, rule).items():
                     result[domain, seed, rule] = row
     return result
 
 
-def row_labels(draw, top):
+def row_labels(draw, top, rules=RULES):
     for seed in (1, 2):
         y = top+44+94*(seed-1)
         if seed == 2:
             draw.line((20, y-18, 939, y-18), fill=R.GRID)
         draw.text((43, y+30), str(seed), font=bold(16), fill=R.INK, anchor="mm")
-        for i, rule in enumerate(RULES):
+        for i, rule in enumerate(rules):
             draw.text((77, y+30*i), rule, font=bold(14), fill=COLORS[i], anchor="lm")
             yield y+30*i, seed, rule, COLORS[i]
 
 
-def forecast_chart(rows, path):
+def forecast_chart(rows, path, rules=RULES, notes=()):
     im, d = heading("Forecast accuracy 16 ticks ahead",
-                    "Visible targets within two pixels, averaged over four recordings. Orbit first appears just after 244k ticks.", 844)
+                    "Visible targets within two pixels, averaged over four recordings. Orbit first appears just after 244k ticks.",
+                    844+23*len(notes))
     labels = ["Seed", "Rule", *(f"{step//1000}k" for step in (P.BRANCH, *P.CHECKPOINTS)), "Mean"]
     columns = [186+j*77 for j in range(9)] + [893]
     for x, label in zip([43, 105, *columns], labels):
@@ -120,7 +121,7 @@ def forecast_chart(rows, path):
     for j, domain in enumerate(P.ROUTES):
         top = 108+216*j
         band(d, top, OBJECTS[domain], f"Minimum accuracy for the final mean    /    {10 if j == 1 else 20}%")
-        for y, seed, rule, color in row_labels(d, top):
+        for y, seed, rule, color in row_labels(d, top, rules):
             values = rows[domain, seed, rule]
             for x, v in zip(columns, [*values, values[-2:].mean()]):
                 font = bold(14) if x == columns[-1] else V.font(14)
@@ -130,14 +131,16 @@ def forecast_chart(rows, path):
                     d.rectangle((x-31, y+8, x-32+width, y+11), fill=color)
     footer(im, d, 761, [
         "The 240k starting state is shared within each seed. Bars span 0 to 100%. The mean covers 334k and 340k only.",
-        "Known uses the world label. Plain and Hunger choose the group with the lowest error on the last eight observations.",
+        *notes,
+        f"Known uses the world label. Plain and {rules[-1]} choose the group with the lowest error on the last eight observations.",
         "Each final mean must also be within three points of Known or better. The old worlds must stay within three of 240k or better."
     ], path)
 
 
-def assignment_chart(rows, path):
+def assignment_chart(rows, path, rules=RULES, descriptions=None, notes=()):
     im, d = heading("Which group wins and which group learns?",
-                    "Each bar shows one visit after Orbit arrives. The line before visit 15 marks the end of Hunger’s forced updates.", 876)
+                    f"Each bar shows one visit after Orbit arrives. The line before visit 15 marks the end of {rules[-1]}’s forced updates.",
+                    876+23*len(notes))
     for j, name in enumerate(("A    Breakout", "B    Discs", "C    Orbit")):
         x = 20+160*j
         d.rectangle((x, 84, x+21, 95), fill=GROUPS[j])
@@ -149,8 +152,9 @@ def assignment_chart(rows, path):
         d.text((x, 121), label, font=bold(14), fill=R.MUTED_INK, anchor="mm")
     for j, domain in enumerate(P.ROUTES):
         top = 140+216*j
-        band(d, top, NAMES[domain], f"Expected group    /    {'ABC'[j]}")
-        for y, seed, rule, _ in row_labels(d, top):
+        description = descriptions[domain] if descriptions is not None else f"Expected group    /    {'ABC'[j]}"
+        band(d, top, NAMES[domain], description)
+        for y, seed, rule, _ in row_labels(d, top, rules):
             raw, trained, fresh, replay = rows[domain, seed, rule]
             for left, visits in ((161, raw), (458, trained)):
                 for k, share in enumerate(visits):
@@ -166,26 +170,27 @@ def assignment_chart(rows, path):
                 d.text((x, y), percentage(value), font=bold(14) if value >= .95 else V.font(14),
                        fill=R.INK, anchor="mm")
     footer(im, d, 793, [
-        "Raw wins use prediction errors before learning. Known always trains by label. Hunger can override only the newest row.",
+        f"Raw wins use prediction errors before learning. Known always trains by label. {rules[-1]} can override only the newest row.",
+        *notes,
         "Only windows contained in a single visit count. Replay includes draws from the full history, grouped by source world.",
         "Bold rates reach 95%. Recruitment requires this for every world, both row types and both seeds in the final 12k."
     ], path)
 
 
 @torch.inference_mode()
-def replay(out, run, domain, exam, marks):
+def replay(out, run, domain, exam, marks, forecast=F):
     """Repeat the first full score batch for every path and verify the selector actually shown."""
-    raw, winners, error = F.load(out, run, P.END, domain, RECORDING, marks)
-    fixed = P.SPECS[run][0] == "Known"
+    raw, winners, error = forecast.load(out, run, P.END, domain, RECORDING, marks)
+    fixed = forecast.SPECS[run][0] == "Known"
     choice = np.full_like(winners, P.ROUTES.index(domain)) if fixed else winners
     e, s = exam.regular()
     rows = slice(0, E.BATCH)
     e, s = e[rows], s[rows]
-    ticks = np.array(F.TICKS)
+    ticks = np.array(forecast.TICKS)
     truth = exam.frames[e[:, None], s[:, None]+ticks]
     paths = []
     for route in P.ROUTES:
-        with closing(F.adapter(out, run, P.END, route)) as model:
+        with closing(forecast.adapter(out, run, P.END, route)) as model:
             forecasts, _ = E.W.dreams(model, exam, e, s, HORIZON, warm=64)
         sq = E.W.sq(forecasts[:, ticks-1], truth)
         np.testing.assert_array_equal(sq, raw[route]["sq"][rows], err_msg=f"{run} {route}")
@@ -208,7 +213,7 @@ def outline(panel, domain, exam, copy, tick):
                    outline=V.RIM["ball"])
 
 
-def scene(domain, exam, copy, tick, paths, rates):
+def scene(domain, exam, copy, tick, paths, rates, rules=RULES, context=None):
     """Use the same history and origin for truth and all three independently trained forecasts."""
     template = Image.new("RGB", (1280, 720), "#11161e")
     d = ImageDraw.Draw(template)
@@ -222,16 +227,18 @@ def scene(domain, exam, copy, tick, paths, rates):
     history = exam.frames[copy, tick-23:tick+1]
     for j, frame in enumerate(history):
         template.paste(tile(frame, 48), (40+j*50, 101))
-    d.text((40, 181), "Known uses the world label. Plain and Hunger choose the lowest error on the last eight observed frames.",
+    d.text((40, 181), f"Known uses the world label. Plain and {rules[-1]} choose the lowest error on the last eight observed frames.",
            font=text, fill=muted, anchor="lm")
     xs = (40, 355, 670, 985)
     d.text((xs[0], 222), "Actual world", font=head, fill=V.REAL, anchor="lm")
     d.text((xs[0], 540), f"{OBJECTS[domain]}    /    +16 hits", font=head, fill=ink, anchor="lm")
-    for x, rule, forecast, rate in zip(xs[1:], RULES, paths, rates):
+    for x, rule, forecast, rate in zip(xs[1:], rules, paths, rates):
         d.text((x, 222), f"{rule}    /    Group {'ABC'[forecast.choice]}", font=head, fill=ink, anchor="lm")
         d.text((x, 540), f"{rate:.2%}", font=head, fill=ink, anchor="lm")
     d.text((40, 580), "Hits within two pixels, averaged over four recordings for seed 1 at 340k ticks.",
            font=text, fill=muted, anchor="lm")
+    if context:
+        d.text((40, 616), context, font=text, fill=muted, anchor="lm")
     key = "green for food and red for poison" if domain == "discs" else "yellow for the " + (
         "ball" if domain == "court" else "square")
     d.text((1240, 662), f"True positions on forecasts    /    {key}", font=text, fill=muted, anchor="rm")
@@ -252,37 +259,47 @@ def scene(domain, exam, copy, tick, paths, rates):
         yield np.asarray(im)
 
 
-def movie(out, marks, rows):
+def scenes(out, marks, rows, forecast, rules, draw):
     for domain in P.ROUTES:
-        exam = F.exam_for(domain, RECORDING)
+        exam = forecast.exam_for(domain, RECORDING)
         if exam.seed != E.EXAMS[RECORDING] or E.fingerprint(exam) != marks[domain][RECORDING]:
             raise ValueError("Unexpected movie recording")
         e, s = exam.regular()
-        paths = [replay(out, f"{rule}_s{SEED}", domain, exam, marks) for rule in RULES]
-        rates = [rows[domain, SEED, rule][-1] for rule in RULES]
+        paths = [replay(out, f"{rule}_s{SEED}", domain, exam, marks, forecast) for rule in rules]
+        rates = [rows[domain, SEED, rule][-1] for rule in rules]
         for i in range(EXAMPLES):
-            yield from scene(domain, exam, e[i], s[i], [p[i] for p in paths], rates)
+            yield from draw(domain, exam, e[i], s[i], [p[i] for p in paths], rates)
 
 
-def render(out, mixed, images, charts_only=False):
-    rows = scores(json.loads((out / "skills.json").read_text()))
-    assignment_chart(assignments(out), images / "assignments.png")
-    forecast_chart(rows, images / "forecasts.png")
-    if charts_only:
-        return
-    path = out / "videos" / "recruit.mp4"
+def movie(out, marks, rows):
+    return scenes(out, marks, rows, F, RULES, scene)
+
+
+def write_movie(path, frames):
     temp = path.with_suffix(".tmp.mp4")
-    count = V.write_mp4(str(temp), movie(out, F.marks(mixed), rows), fps=FPS)
+    count = V.write_mp4(str(temp), frames, fps=FPS)
     if count != len(P.ROUTES)*EXAMPLES*len(TIMELINE):
         raise ValueError(f"Unexpected movie length of {count} frames")
     temp.replace(path)
     print(path, count, "frames", flush=True)
 
 
-if __name__ == "__main__":
-    p = argparse.ArgumentParser(description=__doc__)
+def render(out, mixed, images, charts_only=False):
+    rows = scores(json.loads((out / "skills.json").read_text()))
+    assignment_chart(assignments(out), images / "assignments.png")
+    forecast_chart(rows, images / "forecasts.png")
+    if not charts_only:
+        write_movie(out / "videos" / "recruit.mp4", movie(out, F.marks(mixed), rows))
+
+
+def main(description, render):
+    p = argparse.ArgumentParser(description=description)
     for arg in ("out", "mixed", "images"):
         p.add_argument("--"+arg, type=Path, required=True)
     p.add_argument("--charts-only", action="store_true")
     torch.set_num_threads(int(os.environ.get("OMP_NUM_THREADS", "4")))
     render(**vars(p.parse_args()))
+
+
+if __name__ == "__main__":
+    main(__doc__, render)

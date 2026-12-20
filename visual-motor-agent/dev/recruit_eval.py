@@ -39,14 +39,14 @@ def accuracy(rows, domain):
     return total / len(rows)
 
 
-def checkpoint(out, run, step, marks, visible, rates):
-    weights = F.digests(out, run, step)
+def checkpoint(out, run, step, marks, visible, rates, *, forecast=F):
+    weights = forecast.digests(out, run, step)
     paths, routing = {}, {}
     for domain in P.ROUTES:
         records = {}
         counts, ties = np.zeros(3, dtype=int), 0
         for name in F.E.EXAMS:
-            raw, choice, error = F.load(out, run, step, domain, name, marks, weights)
+            raw, choice, error = forecast.load(out, run, step, domain, name, marks, weights)
             if domain != "orbit":
                 np.testing.assert_array_equal(np.isfinite(raw["selected"]["dist"]), visible[domain, name])
             counts += np.bincount(choice, minlength=3)
@@ -60,7 +60,7 @@ def checkpoint(out, run, step, marks, visible, rates):
     return paths, routing
 
 
-def compare(rates, recruitment):
+def assess(rates, rules, intervention):
     """Final judgments compare each seed internally before combining any results."""
     trials, advantage = {}, {}
     for seed in (1, 2):
@@ -69,7 +69,7 @@ def compare(rates, recruitment):
         def late(rule, domain, path="selected"):
             return sum(rates[f"{rule}_s{seed}", t, domain, path] for t in P.CHECKPOINTS[-2:]) / 2
 
-        for rule in P.RULES:
+        for rule in rules:
             run = f"{rule}_s{seed}"
             checks = {}
             for domain in P.ROUTES:
@@ -92,29 +92,40 @@ def compare(rates, recruitment):
                      for path in ("orbit", "selected")}
             trials[run] = dict(checks=checks, skill=all(x["passed"] for x in checks.values()),
                                first_square=first)
-        delta = {d: late("Hunger", d) - late("Plain", d) for d in P.ROUTES}
+        if intervention is None:
+            continue
+        delta = {d: late(intervention, d) - late("Plain", d) for d in P.ROUTES}
         advantage[str(seed)] = dict(delta={d: float(x) for d, x in delta.items()},
                                     passed=all(x >= (MARGIN if d == "orbit" else -MARGIN)
                                                for d, x in delta.items()))
-    skill = {rule: all(trials[f"{rule}_s{s}"]["skill"] for s in (1, 2)) for rule in P.RULES}
+    skill = {rule: all(trials[f"{rule}_s{s}"]["skill"] for s in (1, 2)) for rule in rules}
+    return trials, skill, advantage
+
+
+def compare(rates, recruitment):
+    trials, skill, advantage = assess(rates, P.RULES, "Hunger")
     success = {rule: recruitment[rule] and skill[rule] for rule in ("Plain", "Hunger")}
     return dict(trials=trials, skill=skill, success=success, hunger_comparison=advantage,
                 hunger_advantage=recruitment["Hunger"] and all(x["passed"] for x in advantage.values()))
 
 
-def collect(out, mixed):
-    events = json.loads((out / "events.json").read_text())
-    marks = F.marks(mixed)
+def readings(out, mixed, runs, forecast):
+    marks = forecast.marks(mixed)
     visible = visibility(mixed)
     paths, scores, routing, rates = {}, {}, {}, {}
-    for run in P.SPECS:
+    for run in runs:
         paths[run], scores[run], routing[run] = {}, {}, {}
-        for t in F.steps(run):
-            readings, choices = checkpoint(out, run, t, marks, visible, rates)
+        for t in forecast.steps(run):
+            readings, choices = checkpoint(out, run, t, marks, visible, rates, forecast=forecast)
             paths[run][str(t)], routing[run][str(t)] = readings, choices
             scores[run][str(t)] = {d: row["selected"] for d, row in readings.items()}
-    return dict(ticks=F.TICKS, paths=paths, scores=scores, routing=routing,
-                **compare(rates, events["recruitment"]))
+    return dict(ticks=F.TICKS, paths=paths, scores=scores, routing=routing), rates
+
+
+def collect(out, mixed):
+    events = json.loads((out / "events.json").read_text())
+    summary, rates = readings(out, mixed, P.SPECS, F)
+    return dict(summary, **compare(rates, events["recruitment"]))
 
 
 if __name__ == "__main__":

@@ -1,16 +1,18 @@
-"""Task 00219. Score three frozen paths from the same observed history on each open world.
+"""Tasks 00219 and 00220. Score three frozen paths from the same observed history on each open world.
 
 The archive stores the raw winner, the label and each path's complete object
 readings. load() reconstructs both selectors and the treatment's active one.
 """
 import argparse
 from contextlib import ExitStack, closing
+from dataclasses import dataclass
 from functools import lru_cache
 import hashlib
 from itertools import product
 import json
 import os
 from pathlib import Path
+from typing import Callable
 
 import numpy as np
 import torch
@@ -34,6 +36,25 @@ def steps(run):
     return (BRANCH,) if SPECS[run][0] == "Base" else CHECKPOINTS
 
 
+@dataclass(frozen=True)
+class Layout:
+    """Keep training identities, checkpoint schedule and active coordinates together."""
+    specs: dict
+    steps: Callable
+    mask_hash: str
+    active: Callable
+    name: str | None = None
+
+
+def third(out, model, route):
+    ids, _ = load_mask(out, model)
+    return ids == ROUTES.index(route)
+
+
+def thirds():
+    return Layout(SPECS, steps, MASK_HASH, third)
+
+
 @lru_cache(maxsize=4)
 def orbit_exam(name):
     return orbit.exam(E.EXAMS[name])
@@ -50,24 +71,27 @@ def exam_for(domain, name):
 
 
 @torch.no_grad()
-def adapter(out, run, step, route):
-    rule, seed = SPECS[run]
-    if step not in steps(run) or route not in ROUTES:
+def adapter(out, run, step, route, *, layout=None):
+    layout = layout or thirds()
+    rule, seed = layout.specs[run]
+    if step not in layout.steps(run) or route not in ROUTES:
         raise ValueError("Unexpected path or checkpoint")
     folder = out / run
     info = json.loads((folder / "info.json").read_text())
-    if info["rule"] != rule or info["seed"] != seed or info["mask_sha256"] != MASK_HASH:
+    if (info["rule"] != rule or info["seed"] != seed or info["mask_sha256"] != layout.mask_hash
+            or (layout.name is not None and info.get("layout") != layout.name)):
         raise ValueError(f"Wrong training run at {folder}")
     np.testing.assert_equal(info["config"]["model"], MODEL)
     path = folder / route / f"ckpt_{step:08d}.pt"
     saved = torch.load(path, map_location="cpu", weights_only=True, mmap=True)
-    if saved["domain"] != route or saved["mask_sha256"] != MASK_HASH:
+    if saved["domain"] != route or saved["mask_sha256"] != layout.mask_hash:
         raise ValueError(f"Unexpected path or partition at {path}")
     model = E.L.Latent(folder / route, step, device="cpu")
     np.testing.assert_equal(model.model.cfg, MODEL)
-    ids, _ = load_mask(out, model.model)
+    active = layout.active(out, model.model, route)
     weights = torch.nn.utils.parameters_to_vector(model.model.parameters()).numpy()
-    if weights.shape != ids.shape or not np.isfinite(weights).all() or weights[ids != ROUTES.index(route)].any():
+    if (active.dtype != bool or weights.shape != active.shape
+            or not np.isfinite(weights).all() or weights[~active].any()):
         raise ValueError(f"Invalid effective weights at {path}")
     return model
 
@@ -77,13 +101,14 @@ def digests(out, run, step):
             for r in ROUTES]
 
 
-def record(out, run, step, domain, name, fingerprints, weights):
-    rule, seed = SPECS[run]
-    if step not in steps(run) or domain not in ROUTES or name not in E.EXAMS:
+def record(out, run, step, domain, name, fingerprints, weights, *, layout=None):
+    layout = layout or thirds()
+    rule, seed = layout.specs[run]
+    if step not in layout.steps(run) or domain not in ROUTES or name not in E.EXAMS:
         raise ValueError("Unexpected checkpoint or exam")
     path = out / "exams" / domain / name / f"{run}_{step}"
     meta = dict(run=run, rule=rule, training_seed=seed, step=step, domain=domain, exam=name,
-                seed=E.EXAMS[name], frames=fingerprints[domain][name], mask_sha256=MASK_HASH,
+                seed=E.EXAMS[name], frames=fingerprints[domain][name], mask_sha256=layout.mask_hash,
                 routes=list(ROUTES), weights=weights, starts=256, context=CONTEXT, recent=RECENT,
                 select_batch=BATCH, ticks=list(TICKS), batch=E.BATCH)
     return path, meta
@@ -192,11 +217,11 @@ def validate(raw, domain, path):
             raise ValueError(f"Invalid painted areas at {path}")
 
 
-def load(out, run, step, domain, name, fingerprints, weights=None):
+def load(out, run, step, domain, name, fingerprints, weights=None, *, layout=None):
     """Return per-path results and derived selectors, raw choices and past errors."""
     if weights is None:
         weights = digests(out, run, step)
-    path, meta = record(out, run, step, domain, name, fingerprints, weights)
+    path, meta = record(out, run, step, domain, name, fingerprints, weights, layout=layout)
     if not E.complete(path, meta):
         raise ValueError(f"Missing or damaged forecast at {path}")
     paths = (*ROUTES, "copy") if domain == "orbit" else ROUTES
@@ -219,6 +244,10 @@ def load(out, run, step, domain, name, fingerprints, weights=None):
 
 
 def evaluate(out, run, fingerprints, follow=False):
+    score_all(out, run, fingerprints, follow, steps=steps, adapter=adapter, record=record, load=load)
+
+
+def score_all(out, run, fingerprints, follow, *, steps, adapter, record, load):
     exams = {}
     for step in steps(run):
         if follow:
@@ -253,12 +282,16 @@ def evaluate(out, run, fingerprints, follow=False):
                 print(run, step, d, name, flush=True)
 
 
-if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description=__doc__)
+def main(description, specs, evaluate):
+    parser = argparse.ArgumentParser(description=description)
     for arg in ("out", "mixed"):
         parser.add_argument("--"+arg, type=Path, required=True)
-    parser.add_argument("--run", choices=tuple(SPECS), required=True)
+    parser.add_argument("--run", choices=tuple(specs), required=True)
     parser.add_argument("--follow", action="store_true")
     args = parser.parse_args()
     torch.set_num_threads(int(os.environ.get("OMP_NUM_THREADS", "4")))
     evaluate(args.out, args.run, marks(args.mixed), args.follow)
+
+
+if __name__ == "__main__":
+    main(__doc__, SPECS, evaluate)
