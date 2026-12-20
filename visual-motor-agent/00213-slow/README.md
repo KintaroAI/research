@@ -1,6 +1,6 @@
 # vm-00213 · Does a slow copy preserve useful corrections?
 
-**Complete, pending tag · 2026-12-20.** [Task 00228](../tasks/00228-slow.md) · [Training](../dev/slow_model.py) · [Evaluation](../dev/slow_eval.py) · [Tables](../dev/slow_tables.py) · [Audit](../dev/slow_check.py) · [Makefile](Makefile)
+**Complete · 2026-12-20.** Source `exp/vm-00213` · [Task 00228](../tasks/00228-slow.md) · [Training](../dev/slow_model.py) · [Evaluation](../dev/slow_eval.py) · [Tables](../dev/slow_tables.py) · [Audit](../dev/slow_check.py) · [Makefile](Makefile)
 
 **The experts switch frequently within a world.** Even away from a world change in the Breakout and Discs clip, at least one of the 16 tiles changed its pair on 365 of 404 steps. Watch the yellow tile to see how long a single pair lasts. The earlier two-path selector changed only after each world change in this recording.
 
@@ -167,6 +167,8 @@ make verify
 All 38 live weight snapshots and both final optimizer states matched vm-00212. An independent calculation followed 15 parameter coordinates per seed across all 450,240 updates. All 570 saved values matched after rounding. The [audit](../dev/slow_check.py) recounted 700,416 regular and 147,456 shuffled forecast frames and matched the scores and routing statistics. A separate recount matched the summary and checked sensitivity to omitting one checkpoint.
 
 For each continuous 20-expert video a separate check compared the decoded movie to the source choices, including 16,000 tile positions (15,264 pairs and 736 blanks during warm-up) and 20,000 expert indicators across the two panels. A second count of changes from the recorded IDs matched the table. The earlier selector's 469 decisions came from the original archive.
+
+A clean export of `exp/vm-00213` matched the recorded source and configuration hashes, passed all 226 tests and repeated the checks on both GPUs. From the saved weights it reproduced the scored forecasts, routes, retention readings, continuous choices and movie sources. The summary, all three figures and the four videos matched byte for byte. The two full training runs were not repeated.
 
 ## Next
 
