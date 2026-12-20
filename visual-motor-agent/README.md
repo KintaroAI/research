@@ -11,6 +11,8 @@ How to work here: [`CLAUDE.md`](CLAUDE.md) · Options, tools and pitfalls by lin
 
 ## Current state (2026-12-20)
 
+[vm-00214](00214-twenty/README.md) moved competition ahead of prediction. Two of twenty full Transformers now predict the whole scene. Across two seeds without replay, unseen +16 accuracy averaged 15.37% versus 14.14% for one trainable Transformer and 15.80% for the frozen starting model. [Switching videos](00214-twenty/README.md#when-do-the-transformers-switch) show the two active IDs. Reassigning pairs changed almost all choices but cost only 0.93 and 0.13 points at 60k.
+
 [vm-00213](00213-slow/README.md) kept a slow copy of the 20 experts and their gate during the same two lives without replay. Averaging reduced the variation across checkpoints in all 12 comparisons. On unseen combinations at +16 near 480k, the slow copy scored 14.57%, the live model 14.11% and the frozen predictor alone 15.80%. In the [switching videos](00213-slow/README.md#when-do-the-experts-switch), individual tiles frequently change experts within a world.
 
 [vm-00212](00212-latest/README.md) gave each update just the latest window. At +16 on unseen combinations the six-save means were 17.63% with replay, 16.40% without replay at the same 60k budget and 14.11% without replay near 480k. The longer life matched the replay run's example count. Performance declined on both past and current assignments.
@@ -671,6 +673,7 @@ of, reward. Then test whether that knowledge helps it learn the task.
 | [00211](00211-correction/README.md) | Train two of twenty experts per tile to correct a frozen Dense predictor (task 00226). Two seeds, 60k more ticks each. | Complete (2026-12-20, `exp/vm-00211`) | At +16, corrections beat Dense by 0.72 and 2.93 points and shuffled pairs by 9.79 and 14.77. First-assignment accuracy held up under heavy replay. |
 | [00212](00212-latest/README.md) | Learn corrections on the latest window only for 480k ticks each, seeds 1 and 2 (task 00227). | Complete (2026-12-20, `exp/vm-00212`) | Unseen +16 accuracy fell from 16.40% over 35k–60k to 14.11% over 455k–480k. Replay reached 17.63% at the shorter budget. First and later assignments both declined. |
 | [00213](00213-slow/README.md) | Compare live corrections with a 7,000-update moving average without replay, seeds 1 and 2 for 480k ticks each (task 00228). | Complete (2026-12-20, `exp/vm-00213`) | At +16 on unseen combinations over 455k–480k, Slow scored 14.57%, Live 14.11% and Dense 15.80%. Averaging reduced variation in all 12 comparisons. |
+| [00214](00214-twenty/README.md) | Route each scene to two of twenty full Transformers or train one, seeds 1 and 2 for 60k ticks each (task 00229). | Complete, pending tag (2026-12-20) | Unseen +16 accuracy without replay averaged 15.37% for two of twenty, 14.14% for one and 15.80% for the frozen starting model. Reassigning pairs cost 0.93 and 0.13 points at 60k. |
 
 ## Open Questions
 
