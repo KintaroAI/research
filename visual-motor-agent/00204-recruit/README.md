@@ -1,6 +1,6 @@
 # vm-00204 · Can an unused group learn a new world?
 
-**Complete, pending tag · 2026-12-20.** [Task 00219](../tasks/00219-recruit.md) · [Trainer](../dev/recruit.py) · [Model](../dev/recruit_model.py) · [Makefile](Makefile)
+**Complete · 2026-12-20.** Source `exp/vm-00204` · [Task 00219](../tasks/00219-recruit.md) · [Trainer](../dev/recruit.py) · [Model](../dev/recruit_model.py) · [Makefile](Makefile)
 
 **Neither automatic rule recruited the spare group.** Plain competition gave C zero updates. Hunger gave it 16,795 updates in seed 1 and 11,719 in seed 2. After the guarantees ended, C won just 6 of 3,938 new single-world Orbit windows in seed 1 and 7 of 3,938 in seed 2. Under Hunger, B, originally assigned to Discs, won almost every single-world example in all three worlds.
 
