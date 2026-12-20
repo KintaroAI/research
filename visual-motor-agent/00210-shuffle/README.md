@@ -1,6 +1,6 @@
 # vm-00210 · Does it matter which experts win?
 
-**Complete, pending tag · 2026-12-20.** [Task 00225](../tasks/00225-shuffle.md) · [Experiment](../dev/shuffle_eval.py) · [Tables](../dev/shuffle_tables.py) · [Audit](../dev/shuffle_check.py) · [Makefile](Makefile)
+**Complete · 2026-12-20.** Source `exp/vm-00210` · [Task 00225](../tasks/00225-shuffle.md) · [Experiment](../dev/shuffle_eval.py) · [Tables](../dev/shuffle_tables.py) · [Audit](../dev/shuffle_check.py) · [Makefile](Makefile)
 
 **Coop gained 0.26 percentage points from its original expert assignments.** With two of twenty experts still active at each position, shuffling their assignments reduced accuracy 16 frames ahead from **13.86% to 13.60%**. Removing both branches reduced it to **13.34%**. The four shuffles changed the expert pair on 71.65% of active uses. The original assignments had a small advantage over redistributing the same pairs.
 
@@ -150,6 +150,8 @@ make verify
 Set `EVALCARD` to choose a different GPU index. The replay requires exact pixels, and different hardware or library versions can change rounding. `make verify` compares the recorded device and software versions as well.
 
 All 196 regression tests passed. The identity replay reproduced all 32 frames for each of the 55,296 reference forecasts. The original predictions matched the earlier archives at every scored horizon. At 60k the full removal readings also matched. The [CPU audit](../dev/shuffle_check.py) reread 995,328 scored frames, verified 221,184 shuffled schedules, checked 24,576 normal movie frames and matched the three scored horizons in all movie conditions. It independently reconstructed the active masks from observations and from normal predictions where full movies were available. It checked permutation order, untouched tiles, workload, matched outcomes and the summary by save and draw.
+
+A clean export of `exp/vm-00210` matched the recorded source and configuration hashes and passed all 196 tests. It reproduced the 829,440 scored images from shuffling and branch removal, the recorded schedules, all 73,728 movie-source frames and the normal reference scores. The independent recount passed again. The summary, three figures and video matched byte for byte. No weights were updated.
 
 ## Next
 
