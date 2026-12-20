@@ -1,6 +1,6 @@
 # vm-00212 · Can longer lives replace replay?
 
-**Complete, pending tag · 2026-12-20.** [Task 00227](../tasks/00227-latest.md) · [Training](../dev/latest_model.py) · [Forecasts](../dev/latest_eval.py) · [Tables](../dev/latest_tables.py) · [Audit](../dev/latest_check.py) · [Makefile](Makefile)
+**Complete · 2026-12-20.** Source `exp/vm-00212` · [Task 00227](../tasks/00227-latest.md) · [Training](../dev/latest_model.py) · [Forecasts](../dev/latest_eval.py) · [Tables](../dev/latest_tables.py) · [Audit](../dev/latest_check.py) · [Makefile](Makefile)
 
 **A longer life did not make up for removing replay.** On unseen combinations 16 frames ahead, the two-seed average was **17.63% with replay**, **16.40% without it** over 35k–60k and **14.11% without it** over 455k–480k. The frozen predictor alone reached **15.80%**. After matching the original number of training windows with fresh footage, turning the corrections off improved accuracy on average.
 
@@ -141,6 +141,8 @@ make verify
 The training command uses `REPLAY` only to check metadata against the previous experiment. Each new checkpoint stores the gate and expert parameters and the hash of the required Dense checkpoint. Logs, input indices, weights, measurements and video are under `~/data/research/visual-motor-agent/exp_00212/`.
 
 All 218 regression tests passed. The grouped corrector and gradients matched the reference on one window. On each GPU 11 captured steps matched eager updates exactly. The frozen state matched at every save. An independent CPU audit repainted the 960 episodes per seed and verified both video hashes, every window index, the 19 saves and optimizer state. It rescored 350,208 regular, 73,728 shuffled and 138,240 archived reference frames. It checked 24,576 shuffled schedules and the matched target counts. Unchanged schedule replay reproduced every frame on both endpoint interventions. Switching corrections off reproduced the original Dense pixels at the scored horizons.
+
+A clean export of `exp/vm-00212` matched the recorded source and configuration hashes, passed all 218 tests and repeated the checks on both GPUs. From the saved weights it reproduced the scored forecasts, routes, retention readings and movie sources. The summary, both figures and the video matched byte for byte. The two full training runs were not repeated.
 
 ## Next
 
