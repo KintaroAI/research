@@ -1,6 +1,6 @@
 # vm-00214 · Can two of twenty Transformers predict a whole scene?
 
-**Complete, pending tag · 2026-12-20.** [Task 00229](../tasks/00229-twenty.md) · [Model](../dev/twenty_model.py) · [Forecasts](../dev/twenty_eval.py) · [Tables](../dev/twenty_tables.py) · [Audit](../dev/twenty_check.py) · [Videos](../dev/twenty_media.py) · [Makefile](Makefile)
+**Complete · 2026-12-20.** Source `exp/vm-00214` · [Task 00229](../tasks/00229-twenty.md) · [Model](../dev/twenty_model.py) · [Forecasts](../dev/twenty_eval.py) · [Tables](../dev/twenty_tables.py) · [Audit](../dev/twenty_check.py) · [Videos](../dev/twenty_media.py) · [Makefile](Makefile)
 
 **Two of twenty full Transformers beat one trainable Transformer in both seeds, but keeping the original model frozen still scored higher.** On unseen combinations 16 frames ahead, the late means were 15.37% for Twenty, 14.14% for Solo and 15.80% for frozen Dense. All 20 predictors participated, although swapping pairs between clips had little effect on accuracy in the second seed.
 
@@ -155,6 +155,8 @@ make verify
 `PREVIOUS` supplies the initial weights, reference forecasts and recorded examples. `LATEST` supplies the earlier local corrections for comparison. `MIXED` supplies the continuous world stream. Checkpoints, logs, source hashes, routing traces, scored frames and movies are under `~/data/research/visual-motor-agent/exp_00214/`.
 
 On each GPU both implementations matched the reference with independently instantiated predictors over 16 fixture steps, including weights and both Adam moments. In the lives, all 225,120 training windows and the per-predictor clocks matched the logs. The CPU audit rescored 479,232 frames across 52 archives, including the old references and forced schedules. At 60k, imposing each original schedule reproduced the original pixels. A separate decoded-video audit checked both routing displays and the forecast comparison.
+
+A clean export of `exp/vm-00214` matched the recorded source and configuration hashes, passed all 242 tests and repeated the checks on both GPUs. From the saved weights it reproduced the scored forecasts, routes, retention readings, continuous choices and movie sources. The summary, all three figures and videos matched byte for byte. The four full training runs were not repeated.
 
 ## Next
 
