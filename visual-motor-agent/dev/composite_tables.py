@@ -110,7 +110,7 @@ def mean(rows, group, field):
     return np.mean([r[group][field] for r in rows[-6:]], 0)
 
 
-def tables(out, *, folders=None):
+def tables(out, *, folders=None, comparisons=T.ARMS[1:]):
     index = route_index()
     summary, removed = {}, {}
     reference = None
@@ -151,7 +151,7 @@ def tables(out, *, folders=None):
                                                   for k in ("law", "shade")]))
     for seed in W.TRAIN_SEEDS:
         dense = summary[f"Dense_s{seed}"]
-        for arm in T.ARMS[1:]:
+        for arm in comparisons:
             name = f"{arm}_s{seed}"
             diff = {k: float(mean(summary[name], k, "accuracy")[1] - mean(dense, k, "accuracy")[1])
                     for k in ("novel", "old")}

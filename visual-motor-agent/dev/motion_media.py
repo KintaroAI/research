@@ -59,9 +59,12 @@ def examples(exam):
 
 
 def load(out, previous):
+    return load_runs([(previous if arm == "Fixed" else out) / f"{arm}_s{SEED}" for arm in ARMS])
+
+
+def load_runs(folders):
     movies, paths = [], []
-    for arm in ARMS:
-        folder = (previous if arm == "Fixed" else out) / f"{arm}_s{SEED}"
+    for folder in folders:
         movie = np.load(folder / "movie.npy", mmap_mode="r", allow_pickle=False)
         if movie.shape != (128, FUTURE, W.SIZE, W.SIZE) or movie.dtype != np.uint8:
             raise ValueError(f"Incomplete forecasts in {folder}")
@@ -109,6 +112,10 @@ def observation(exam, case, h, size):
 
 
 def sheet(exam, case, movies, paths, path):
+    R.fit(sheet_image(exam, case, movies, paths), str(path.absolute()))
+
+
+def sheet_image(exam, case, movies, paths, *, arms=ARMS):
     pairs, same = trace(paths, case)
     im, d = heading("Does the expert pair stay the same across a tile boundary?",
                     f"Seed 1    /    60k ticks    /    Recording 1001    /    Held-out combination 3    /    "
@@ -117,7 +124,7 @@ def sheet(exam, case, movies, paths, path):
            "Tick 0 is the last input.", font=V.font(15), fill=R.INK)
     for y, text in ((122, "Tick"), (280, "Center tile")):
         d.text((20, y), text, font=bold(15), anchor="lm", fill=R.INK)
-    for i, arm in enumerate(ARMS):
+    for i, arm in enumerate(arms):
         y = 321+43*i
         d.text((20, y-9), arm, font=bold(15), anchor="lm", fill=R.INK)
         d.text((20, y+9), "Same pair" if same[i] else "Changed", font=V.font(14), anchor="lm",
@@ -138,7 +145,7 @@ def sheet(exam, case, movies, paths, path):
            "Order does not matter.", font=V.font(14), fill=R.MUTED_INK)
     d.text((20, 469), "Columns A–D run left to right. Rows 1–4 run top to bottom. A repeated pair alone cannot prove tracking.",
            font=V.font(14), fill=R.MUTED_INK)
-    for i, label in enumerate(("Actual", *ARMS)):
+    for i, label in enumerate(("Actual", *arms)):
         x = 149+200*i
         d.text((x+96, 517), label, font=bold(17), fill=R.INK, anchor="mm")
         for j, h in enumerate(TICKS):
@@ -151,10 +158,10 @@ def sheet(exam, case, movies, paths, path):
             im.paste(tile(frame, 192), (x, y))
     d.text((20, 1138), "All three models saw the same 24 frames. Each then continued from its own predictions.",
            fill=R.MUTED_INK, font=V.font(15))
-    R.fit(im, str(path.absolute()))
+    return im
 
 
-def route_map(ids, target):
+def route_map(ids, target, group=None):
     panel = Image.new("RGB", (256, 256), "#171e28")
     d = ImageDraw.Draw(panel)
     if ids is None:
@@ -164,12 +171,14 @@ def route_map(ids, target):
         x, y = k%4*64, k//4*64
         d.rectangle((x, y, x+63, y+63), fill="#453c24" if k == target else "#212c38",
                     outline=GOLD if k == target else "#394756", width=3 if k == target else 1)
+        if group is not None and group[k] and k != target:
+            d.rectangle((x, y, x+63, y+63), outline=RIMS[1], width=3)
         d.text((x+32, y+32), pair(experts), fill=GOLD if k == target else MUTED,
                font=bold(15) if k == target else V.font(15), anchor="mm")
     return panel
 
 
-def history(d, case, pairs, same, done):
+def history(d, case, pairs, same, done, *, arms=ARMS):
     """Keep the observed pair history on screen during the forecasts."""
     d.text((36, 450), "Expert IDs at the marked center", font=bold(19), anchor="lm", fill=V.INK)
     d.text((1244, 450), "Shading marks the crossing. Compare IDs within each row, in either order.",
@@ -186,7 +195,7 @@ def history(d, case, pairs, same, done):
             for i, row in enumerate(pairs):
                 d.text((x, 568+46*i), pair(row[g]), font=bold(20), fill=V.INK, anchor="mm")
     d.text((1145, 516), "At crossing", font=bold(17), fill=MUTED, anchor="mm")
-    for i, arm in enumerate(ARMS):
+    for i, arm in enumerate(arms):
         y = 568+46*i
         d.text((36, y), arm, font=bold(20), fill=V.INK, anchor="lm")
         if done > case.after:
@@ -194,7 +203,7 @@ def history(d, case, pairs, same, done):
                    fill="#78e6ca" if same[i] else "#ffb780", anchor="mm")
 
 
-def scene(exam, case, movies, paths, number, count):
+def scene(exam, case, movies, paths, number, count, *, arms=ARMS, groups=None):
     pairs, same = trace(paths, case)
     canvas = Image.new("RGB", (1280, 720), "#11161e")
     d = ImageDraw.Draw(canvas)
@@ -209,14 +218,18 @@ def scene(exam, case, movies, paths, number, count):
         im = canvas.copy()
         d = ImageDraw.Draw(im)
         done = min(PAST, h+PAST)//4
-        history(d, case, pairs, same, done)
+        history(d, case, pairs, same, done, arms=arms)
         if h <= 0:
             status = f"Observation {PAST+h} of {PAST}"
             note = "Maps show the last complete four-frame grid. Yellow marks the tile containing the square’s center."
+            if groups:
+                note = "Latest four-frame grid. Yellow marks the center tile. Teal marks other tiles grouped with it."
             panels = [observation(exam, case, h, 256)]
-            for arm in paths:
-                panels.append(route_map(arm[case.index, done-1] if done else None,
-                                        case.tiles[done-1] if done else None))
+            target = case.tiles[done-1] if done else None
+            for name, arm in zip(arms, paths):
+                members = groups.get((name, case.index)) if groups and done else None
+                group = members[done-1, target] if members is not None else None
+                panels.append(route_map(arm[case.index, done-1] if done else None, target, group))
         else:
             status = f"Forecast +{h} of {FUTURE}"
             note = "Yellow corners mark the true position, even during overlap."
@@ -226,7 +239,7 @@ def scene(exam, case, movies, paths, number, count):
                 corners(panel, [exam.xy[case.copy, case.tick+h, case.law]])
         d.text((280, 70), status, font=bold(19), fill=V.DREAM if h > 0 else V.REAL, anchor="lm")
         d.text((1244, 103), note, font=V.font(16), fill=MUTED, anchor="rm")
-        for i, (name, panel) in enumerate(zip(("Actual", *ARMS), panels)):
+        for i, (name, panel) in enumerate(zip(("Actual", *arms), panels)):
             x = 36+317*i
             if i and h <= 0:
                 name += f"    /    t = {ENDS[done-1]}" if done else "    /    pending"
@@ -237,20 +250,23 @@ def scene(exam, case, movies, paths, number, count):
         yield from [np.asarray(im)]*repeats
 
 
-def render(out, previous, images):
-    exam = W.exam(RECORDING, PERM)
-    cases = examples(exam)
-    movies, paths = load(out, previous)
-    sheet(exam, cases[0], movies, paths, images / "crossing.png")
+def movie(exam, cases, movies, paths, path, *, arms=ARMS, groups=None):
     frames = (frame for i, case in enumerate(cases, 1)
-              for frame in scene(exam, case, movies, paths, i, len(cases)))
-    path = out / "videos" / "motion.mp4"
+              for frame in scene(exam, case, movies, paths, i, len(cases), arms=arms, groups=groups))
     temp = path.with_suffix(".tmp.mp4")
     count = V.write_mp4(str(temp), frames, fps=FPS)
     if count != len(cases)*8*FPS:
         raise ValueError(f"Unexpected frame count {count}")
     temp.replace(path)
     print(path, count, "frames", flush=True)
+
+
+def render(out, previous, images):
+    exam = W.exam(RECORDING, PERM)
+    cases = examples(exam)
+    movies, paths = load(out, previous)
+    sheet(exam, cases[0], movies, paths, images / "crossing.png")
+    movie(exam, cases, movies, paths, out / "videos" / "motion.mp4")
 
 
 if __name__ == "__main__":

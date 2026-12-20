@@ -8,13 +8,13 @@ import torch
 from motion_eval import E, M, load
 
 
-def verify(out):
+def verify(out, *, runs=M.RUNS, loader=load):
     histories = {(i, p): torch.from_numpy(E.observed(E.W.exam(seed, p))).cuda()
                  for i, seed in enumerate(E.W.OPEN_SEEDS) for p in range(6)}
     scored = movies = routed = 0
-    for run in M.RUNS:
+    for run in runs:
         for tick in E.T.STEPS:
-            model = load(out, run, tick, "cuda")
+            model = loader(out, run, tick, "cuda")
             for ablate in ((False, True) if tick == 60000 else (False,)):
                 name = "ablate.npz" if ablate else f"forecast_{tick}.npz"
                 with np.load(out / run / name, allow_pickle=False) as data:

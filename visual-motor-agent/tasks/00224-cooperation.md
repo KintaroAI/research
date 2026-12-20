@@ -1,0 +1,14 @@
+# Task 00224 · Can neighboring patches choose experts together?
+
+2026-12-20. The owner approved the next step in vm-00208. This plan precedes implementation and training.
+
+## One new arm
+
+Coop uses the same pixel-only change features, nearest links, decayed evidence and fixed vote matrix as Persist. Within each four-frame grid, connect edge neighbors only if both tiles are active, their centers of change are within ten pixels and their estimated motion directions have cosine similarity at least 0.5. Estimate direction from negative temporal change times spatial intensity gradient, summed within each tile. Require a nonzero direction. Group by connected components. Add the member tiles' expert scores and choose two winners for the whole group. For the hold, use the previous link of the member with the greatest total absolute pixel change among linked members. Break ties by tile order. If none has a link, compete again. The same three-grid timer, blank slots and forecast carry as Persist apply. A singleton must behave like Persist in isolation. No true masks, classes, movement vectors or world identifiers reach the model.
+
+Run seeds 1 and 2 for 60k ticks each in the vm-00207 world. Keep initialization, two selected experts out of twenty, active width, losses, optimizer, replay, stream and nine checkpoints fixed. Reuse the verified Dense and Fixed runs from vm-00207 and Persist from vm-00208. Use the four open recordings only. No extra arms or tuning on these results.
+
+## What counts
+
+- The main forecast comparison is Coop versus Persist and Fixed. Use individual correct-shade positions within two pixels at +16 on combinations 3–5, equally weighting assignments, recordings and the last six checkpoints (35k to 60k). To recommend a replacement, require a gain of at least two percentage points over each comparator in both seeds with at most two points lost on assignment 0. Include +8 and +32, all three together, original retention, overlaps, +16 after crossings, expert removal at 60k and timed rollout.
+- Use the vm-00208 adjusted crossing retention over all five observed transitions and list each transition separately. A useful routing effect needs ten points more than Persist. Check how often parts of a fully visible square on opposite sides of a tile boundary agree. Count the fraction of nearby distinct squares routed together and how often the rule actually puts both in one component. Use fully visible objects in distinct center tiles, with centers at most 16 pixels apart, and a farther comparison. Allow at most five points more nearby pair matches than Persist for a clean routing result. Report counts and +16 forecast accuracy for nearby objects. Keep labels strictly for scoring. A repeated pair alone cannot establish an object track or learned specialization.

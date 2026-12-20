@@ -21,12 +21,12 @@ RUNS = C.RUNS | NEW
 SAVES = R.SAVES
 
 
-def frozen(previous, seeds, train_only):
-    """Check the files we reuse against the archived vm-00207 manifest."""
+def frozen(previous, seeds, train_only, *, runs=C.RUNS, source="vm-00207"):
+    """Check the files we reuse against the archived result manifest."""
     entries = (line.split(maxsplit=1) for line in (previous / "SHA256RESULT").read_text().splitlines())
     hashes = {Path(name): value for value, name in entries}
     files = [] if train_only else [Path(f) for f in ("latency.json", "summary.json", "ablated.json")]
-    for name, (arm, seed) in C.RUNS.items():
+    for name, (arm, seed) in runs.items():
         if seed not in seeds:
             continue
         filenames = ["info.json", "replay.npy", "metrics.jsonl", "optimizers.pt", *(f"{t}.pt" for t in SAVES)]
@@ -38,20 +38,21 @@ def frozen(previous, seeds, train_only):
     for f in files:
         with (previous / f).open("rb") as stream:
             require(hashlib.file_digest(stream, "sha256").hexdigest() == hashes[f], (f, "Reference digest"))
-    print(f"Verified {len(files)} frozen files against vm-00207 SHA256RESULT", flush=True)
+    print(f"Verified {len(files)} frozen files against {source} SHA256RESULT", flush=True)
 
 
-def training(out, previous, selected):
+def training(out, previous, selected, *, runs=RUNS, roots=None):
     """Reconstruct the expected tensors and replay without calling the training code."""
-    for seed in sorted({NEW[r][1] for r in selected}):
+    for seed in sorted({runs[r][1] for r in selected}):
         tape, draws, initial = C.tape_digest(seed), C.replay(seed), C.initial(seed)
-        for name, (arm, s) in RUNS.items():
-            if s != seed or name in NEW and name not in selected:
+        for name, (arm, s) in runs.items():
+            variant = name not in C.RUNS
+            if s != seed or variant and name not in selected:
                 continue
-            base = "Fixed" if name in NEW else arm
+            base = "Fixed" if variant else arm
             params, buffers = initial[base]
-            if name in NEW:
-                folder = out / name
+            if variant:
+                folder = (roots[name] if roots is not None else out) / name
                 info, expected = read(folder / "info.json"), read(previous / f"Fixed_s{seed}" / "info.json")
                 expected["arm"] = arm
                 for field in ("torch", "cuda", "device"):
@@ -126,9 +127,9 @@ def average(rows):
     return {k: np.mean([row[k] for row in rows]) for k in rows[0]}
 
 
-def evaluation(folder, combined, tracking, verify_pairs):
+def evaluation(folder, combined, tracking, verify_pairs, *, runs=RUNS):
     name = folder.name
-    arm, seed = RUNS[name]
+    arm, seed = runs[name]
     clips = R.recordings(folder)
     require({f.name for f in folder.glob("forecast_*.npz")} == {f"forecast_{t}.npz" for t in SAVES},
             (folder, "Forecast files"))
@@ -138,8 +139,8 @@ def evaluation(folder, combined, tracking, verify_pairs):
     rows, signatures, pairs = [], set(), {}
     for i, tick in enumerate(SAVES):
         path = folder / f"forecast_{tick}.npz"
-        # The three deterministic routers duplicate the last observed pair at blank positions.
-        row, signature = R.check_archive(path, clips, tick, "Fixed" if name in NEW else arm)
+        # Deterministic routers duplicate the last observed pair at blank positions.
+        row, signature = R.check_archive(path, clips, tick, "Fixed" if name not in C.RUNS else arm)
         rows.append(row)
         if signature:
             signatures.add(signature)
