@@ -1,6 +1,6 @@
 # vm-00203 · Can the joint start keep up with labels through 240k ticks?
 
-**Complete, pending tag · 2026-12-19.** [Task 00218](../tasks/00218-joint-long.md) · [Makefile](Makefile) · [Continuation](../dev/joint_long.py) · [Scoring](../dev/joint_long_eval.py)
+**Complete · 2026-12-19.** Source `exp/vm-00203` · [Task 00218](../tasks/00218-joint-long.md) · [Makefile](Makefile) · [Continuation](../dev/joint_long.py) · [Scoring](../dev/joint_long_eval.py)
 
 **Yes, in this two-seed pilot.** After training both halves together for the first 500 batches, giving every subsequent example to the better predictor sustained the division of work through 240,000 ticks. Joint passed all eight forecast comparisons against the labeled control. The closest pass was sensitive to which checkpoints we included.
 
