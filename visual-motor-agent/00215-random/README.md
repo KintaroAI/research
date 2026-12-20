@@ -1,6 +1,6 @@
 # vm-00215 · Does learning the router help?
 
-**Complete, pending tag · 2026-12-20.** [Task 00230](../tasks/00230-random.md) · [Model](../dev/twenty_model.py) · [Evaluation](../dev/twenty_eval.py) · [Tables](../dev/router_tables.py) · [Audit](../dev/router_check.py) · [Videos](../dev/router_media.py) · [Makefile](Makefile)
+**Complete · 2026-12-20.** Source `exp/vm-00215` · [Task 00230](../tasks/00230-random.md) · [Model](../dev/twenty_model.py) · [Evaluation](../dev/twenty_eval.py) · [Tables](../dev/router_tables.py) · [Audit](../dev/router_check.py) · [Videos](../dev/router_media.py) · [Makefile](Makefile)
 
 **The randomly initialized gate did better when we left its weights fixed.** Predicting 16 frames ahead on unseen combinations, the fixed gate scored 16.47%, the learned gate 15.37%, the single trainable Transformer 14.14% and the frozen starting model 15.80%. These are means across two seeds and six checkpoints. The difference between the gates fell short of the two-point threshold in both seeds.
 
@@ -123,6 +123,8 @@ make verify
 ```
 
 The two training streams and first pair choices matched the earlier learned runs. All 14 saved gates matched their initialization. All first-block choices and mixing weights from the fixed gate agreed across the seven checkpoints. The CPU audit rescored 552,960 frames in 60 archives and checked the choices, training clocks and comparisons. An independent reading matched the summary. A decoded-video check matched all three movies to the recorded inputs, choices and forecast panels. The outputs are in `~/data/research/visual-motor-agent/exp_00215/`.
+
+A clean export of `exp/vm-00215` matched the recorded source and configuration hashes, passed all 256 tests and repeated the checks on both GPUs. From the saved weights it reproduced the scored forecasts, routes, retention readings, continuous choices and movie sources. The summary, all three figures and videos matched byte for byte. The two training runs were not repeated.
 
 ## Next
 
