@@ -1,6 +1,6 @@
 # vm-00205 · Can repeated prediction errors recruit a spare specialist?
 
-**Complete, pending tag · 2026-12-20.** [Task 00220](../tasks/00220-spare.md) · [Trainer](../dev/spare.py) · [Trigger](../dev/spare_plan.py) · [Makefile](Makefile)
+**Complete · 2026-12-20.** Source `exp/vm-00205` · [Task 00220](../tasks/00220-spare.md) · [Trainer](../dev/spare.py) · [Trigger](../dev/spare_plan.py) · [Makefile](Makefile)
 
 **The trigger found Orbit in both seeds, but C never won an example on its own.** The first opportunity began on the 48th observation in Orbit. All 268 overrides across both seeds went to windows entirely in Orbit. C received 144 optimizer steps in seed 1 and 124 in seed 2. It received no replay. With labels, C received more than 52,000 optimizer steps per seed.
 
