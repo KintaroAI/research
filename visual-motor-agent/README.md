@@ -11,6 +11,8 @@ How to work here: [`CLAUDE.md`](CLAUDE.md) · Options, tools and pitfalls by lin
 
 ## Current state (2026-12-19)
 
+[vm-00203](00203-joint-long/README.md) extended the 500-batch joint start and its matched labeled control to 240k. Joint kept both roles and passed the forecast test in both starting orders. Across six late checkpoints Joint located 79.30% of balls and 28.26% of food targets within two pixels at +16. The labeled control reached 77.58% and 27.14%. The closest comparison passed by 0.23 points and failed when the first checkpoint pair was left out.
+
 [vm-00202](00202-energy/README.md) gave both halves the first 500 batches, then let the better predictor learn. From scratch the two halves divided all 189,045 single-world examples correctly over the final 12k ticks. Combined fatigue and guaranteed training for an idle half also produced specialists. No rule passed the full forecast test. Restarting joint training on pretrained halves disrupted one of two runs. Combined fatigue and guaranteed training preserved both divisions of work, with +16 means close to ordinary competition.
 
 [vm-00201](00201-learning-mask/README.md) gave each observed and replayed example to the half that predicted it better. Trained halves kept their roles on all 378,561 examples drawn entirely from one world. Accuracy at +16 stayed within 1.26 percentage points of the known-world control across the eight phase means, but both methods declined from the 240k starting checkpoint. From scratch, one half took all 479,752 examples in each seed. The other never received an update.
@@ -638,6 +640,7 @@ of, reward. Then test whether that knowledge helps it learn the task.
 | [00200](00200-automatic-mask/README.md) | Recent errors select one frozen half of vm-00199 (task 00215). Two seeds at 240k ticks. | Complete (2026-12-19, `exp/vm-00200`) | The selector chose correctly on 97.26% of eligible ticks, including every choice from observation 12 of each switched visit onward. Regular +16 scores matched the supplied world at 84.11% on balls and 31.20% on food. |
 | [00201](00201-learning-mask/README.md) | Choose the learning mask per example, automatic vs known world (task 00216). Two seeds, 24k ticks from trained weights and 60k from scratch. | Complete (2026-12-19, `exp/vm-00201`) | The trained halves kept their roles. Automatic +16 phase means were within 1.26 points of Known, but fell 4.17–12.31 points from the starting checkpoint. From scratch the first winner took every example in each seed. |
 | [00202](00202-energy/README.md) | Six rules for training competing halves (task 00217). Two seeds at 60k each, then the top two rules for 24k on pretrained weights. | Complete (2026-12-19, `exp/vm-00202`) | The joint start split all 189,045 pure examples correctly after withdrawal. Fatigue plus hunger succeeded with and without replay protection. None passed the full forecast test. On pretrained halves, restarting joint learning broke one split. |
+| [00203](00203-joint-long/README.md) | Joint start and labeled control, two seeds each from 60k to 240k (task 00218). | Complete, pending tag (2026-12-19) | Only 12 of 2,835,522 single-world examples went to the other half. Joint averaged 79.30% on balls and 28.26% on food at +16. All eight comparisons passed, with one sensitive to the checkpoint choice. |
 
 ## Open Questions
 

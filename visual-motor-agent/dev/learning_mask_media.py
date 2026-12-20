@@ -191,7 +191,7 @@ def forecast_chart(rows, path):
 def replay(out, run, domain, exam, marks):
     """Reproduce the first score batch. Check both paths and the choice at every measured horizon."""
     start, rule, _ = M.spec(run)
-    step = M.CYCLES[start][-1]
+    step = M.cycles(start)[-1]
     raw, choice, error = L.load(out, run, step, domain, RECORDING, marks)
     expected = error.argmin(-1) if rule != "Known" else np.full(len(choice), ROUTES.index(domain))
     np.testing.assert_array_equal(choice, expected, err_msg=run)

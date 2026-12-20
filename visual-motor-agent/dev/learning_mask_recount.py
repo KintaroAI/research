@@ -180,30 +180,38 @@ def references(mixed, previous, report):
     return frames, masks, old
 
 
-def scores(out, frames, masks, report, runs=RUNS):
+def checkpoint(out, frames, masks, run, spec, step):
+    """Authenticate one forecast set against both checkpoint files and the open recordings."""
+    start, rule, seed = spec
+    last = DOMAINS[(step // 2000 + seed) % 2]
+    weights = [hashlib.sha256((out / run / d / f"ckpt_{step:08d}.pt").read_bytes()).hexdigest()
+               for d in DOMAINS]
+    records = {d: [] for d in DOMAINS}
+    for j, d in enumerate(DOMAINS):
+        for name, exam_seed in EXAMS.items():
+            path = out / "exams" / d / name / f"{run}_{step}"
+            meta = dict(run=run, start=start, rule=rule, training_seed=seed, step=step,
+                        cycle=((step + 3999) // 4000) * 4000, last=last, domain=d, exam=name,
+                        seed=exam_seed, frames=frames[name][j], mask_sha256=PARTITION,
+                        routes=list(DOMAINS), weights=weights, starts=256, context=24, recent=8,
+                        batch=64, select_batch=128, ticks=list(TICKS))
+            records[d].append(forecast(path, meta, masks[d, name]))
+    return last, records
+
+
+def scores(out, frames, masks, report, runs=RUNS, steps=STEPS):
     rates = {}
     require(report["scores"].keys() == report["phases"].keys() == runs.keys(), "Wrong forecast runs")
     for run, (start, rule, seed) in runs.items():
         saved = report["scores"][run]
-        require(saved.keys() == set(map(str, STEPS[start])), (run, "checkpoints"))
+        require(saved.keys() == set(map(str, steps[start])), (run, "checkpoints"))
         require(report["phases"][run].keys() == set(DOMAINS), (run, "last worlds"))
         for data in (*saved.values(), *report["phases"][run].values()):
             require(data.keys() == set(DOMAINS), (run, "domains"))
         groups = {(d, last): [] for d, last in product(DOMAINS, repeat=2)}
-        for step in STEPS[start]:
-            last = DOMAINS[(step // 2000 + seed) % 2]
-            weights = [hashlib.sha256((out / run / d / f"ckpt_{step:08d}.pt").read_bytes()).hexdigest()
-                       for d in DOMAINS]
-            for j, d in enumerate(DOMAINS):
-                records = []
-                for name, exam_seed in EXAMS.items():
-                    path = out / "exams" / d / name / f"{run}_{step}"
-                    meta = dict(run=run, start=start, rule=rule, training_seed=seed, step=step,
-                                cycle=((step + 3999) // 4000) * 4000, last=last, domain=d, exam=name,
-                                seed=exam_seed, frames=frames[name][j], mask_sha256=PARTITION,
-                                routes=list(DOMAINS), weights=weights, starts=256, context=24, recent=8,
-                                batch=64, select_batch=128, ticks=list(TICKS))
-                    records.append(forecast(path, meta, masks[d, name]))
+        for step in steps[start]:
+            last, by_world = checkpoint(out, frames, masks, run, runs[run], step)
+            for d, records in by_world.items():
                 verify_mean(saved[str(step)][d], records, f"{run} {step} {d}")
                 groups[d, last].extend(records)
         for (d, last), records in groups.items():

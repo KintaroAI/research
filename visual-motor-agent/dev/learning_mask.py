@@ -23,14 +23,22 @@ RUNS = tuple(SPECS)
 ENERGY_RULES = tuple("ABCDEF")
 ENERGY_SPECS = {f"{start}{rule}_s{seed}": (start, rule, seed)
                 for start in CYCLES for rule in ENERGY_RULES for seed in (1, 2)}
+LONG_SPECS = {f"Long{rule}_s{seed}": ("Long", rule, seed)
+              for seed in (1, 2) for rule in ("C", "Known")}
 
 
 def spec(run):
+    if run in LONG_SPECS:
+        return LONG_SPECS[run]
     return SPECS[run] if run in SPECS else ENERGY_SPECS[run]
 
 
+def cycles(start):
+    return (160000, 200000, 240000) if start == "Long" else CYCLES[start]
+
+
 def checkpoints(start):
-    return C.checkpoints(BLOCK, CYCLES[start])
+    return C.checkpoints(BLOCK, cycles(start))
 
 
 def schedule(seed, steps):
@@ -61,7 +69,7 @@ def interleave(sources, seed, steps):
 def stream(tapes, previous, start, seed):
     """Check that warm examples really follow vm-00199, with no frame rewind."""
     history = json.loads((previous / f"Routed_s{seed}" / "streams.json").read_text())
-    steps = CYCLES[start][-1]
+    steps = cycles(start)[-1]
     first = T.LENGTH if start == "Warm" else 0
     segments = []
     for d in T.DOMAINS:
@@ -163,15 +171,17 @@ def initialize(out, previous, start, seed):
     return tr
 
 
-def life(out, previous, tapes, run, policy=None):
+def life(out, previous, tapes, run, policy=None, resume=None):
     start, rule, seed = spec(run)
-    if (policy is None) != (run in SPECS) or (policy is not None and policy.rule != rule):
+    if ((resume is not None) != (run in LONG_SPECS)
+            or (policy is not None) != (run in ENERGY_SPECS)
+            or (policy is not None and policy.rule != rule)):
         raise ValueError("Unexpected training policy")
     path = out / run
     path.mkdir(exist_ok=True)
     if any(path.iterdir()):
         raise FileExistsError("Use a fresh run directory")
-    steps = CYCLES[start][-1]
+    steps = cycles(start)[-1]
     frames = stream(tapes, previous, start, seed)
     origins = schedule(seed, steps)
     forced = labels(seed, origins) if rule == "Known" else None
@@ -185,7 +195,6 @@ def life(out, previous, tapes, run, policy=None):
                             online=dict(steps=steps, batch=T.BATCH, watch=1)),
                 stream_sha256=T.digest(frames), draws_sha256=T.digest(origins),
                 device=torch.cuda.get_device_name(), torch=str(torch.__version__), cuda=torch.version.cuda)
-    C.json_file(path / "info.json", info)
     for d in T.DOMAINS:
         (path / d).mkdir()
     probe = torch.from_numpy(np.random.default_rng(214).integers(256, size=(1, 24, 64, 64), dtype=np.uint8)).cuda()
@@ -194,20 +203,27 @@ def life(out, previous, tapes, run, policy=None):
     choices = np.empty(origins.shape, np.int8)
     actions = np.zeros(len(origins), np.uint8)
     errors = torch.empty((*origins.shape, 2), dtype=torch.int64, device="cuda")
-    begin = time.monotonic()
+    left = 0
+    prior_time = 0.
     with (path / "boundaries.jsonl").open("x") as checks:
+        if resume is not None:
+            left, prev = resume.restore(tr, info, frames, origins, choices, errors, probe, path, checks)
+            prior_time = prev["elapsed"]
+        C.json_file(path / "info.json", info)
+        begin = time.monotonic()
+
         def boundary(t):
             row = dict(step=t, updates=tr.count, halves=[tr.signature(i) for i in range(2)],
-                       forecasts=tr.probe(probe), elapsed=time.monotonic()-begin)
+                       forecasts=tr.probe(probe), elapsed=prior_time + (time.monotonic()-begin))
             print(json.dumps(row), file=checks, flush=True)
             return row
 
-        prev = boundary(0)
-        for key in ("updates", "halves", "forecasts"):
-            if prev[key] != old[key]:
-                raise ValueError(f"Initial vm-00199 state differs in {key}")
-        left = 0
-        for i in range(len(origins)):
+        if resume is None:
+            prev = boundary(0)
+            for key in ("updates", "halves", "forecasts"):
+                if prev[key] != old[key]:
+                    raise ValueError(f"Initial vm-00199 state differs in {key}")
+        for i in range(left, len(origins)):
             tick = i + T.WIDTH
             batch = windows.index_select(0, draws[i])
             chosen, error = tr.assign(batch)

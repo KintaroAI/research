@@ -31,7 +31,7 @@ def phase(run, step):
     start, _, seed = M.spec(run)
     if step not in M.checkpoints(start):
         raise ValueError("Unexpected checkpoint")
-    if step in M.CYCLES[start]:
+    if step in M.cycles(start):
         return step, next(d for d in A.ROUTES if d != C.FIRST[seed])
     return step + M.BLOCK, C.FIRST[seed]
 
@@ -43,7 +43,7 @@ def adapter(out, run, step, route):
     folder = out / run
     info = json.loads((folder / "info.json").read_text())
     config = dict(env=F.env("discs"), court=F.env("court"), model=F.MODEL,
-                  online=dict(steps=M.CYCLES[start][-1], batch=8, watch=1))
+                  online=dict(steps=M.cycles(start)[-1], batch=8, watch=1))
     expected = dict(start=start, rule=rule, seed=seed, first=C.FIRST[seed], block=M.BLOCK,
                     mask_sha256=F.MASK_HASH, kind="latent", views=list(A.ROUTES), config=config)
     np.testing.assert_equal({k: info.get(k) for k in expected}, expected, err_msg=run)
@@ -276,7 +276,7 @@ def main(argv=None):
         parser.add_argument("--" + arg, type=Path, required=True)
     parser.add_argument("--follow", action="store_true")
     mode = parser.add_mutually_exclusive_group(required=True)
-    mode.add_argument("--run", choices=(*M.RUNS, *M.ENERGY_SPECS))
+    mode.add_argument("--run", choices=(*M.RUNS, *M.ENERGY_SPECS, *M.LONG_SPECS))
     mode.add_argument("--summary", action="store_true")
     args = parser.parse_args(argv)
     if args.summary and args.follow:
