@@ -1,6 +1,6 @@
 # vm-00211 · Can competing experts correct a frozen predictor?
 
-**Complete, pending tag · 2026-12-20.** [Task 00226](../tasks/00226-correction.md) · [Model](../dev/correction_model.py) · [Evaluation](../dev/correction_eval.py) · [Tables](../dev/correction_tables.py) · [Retention](../dev/correction_retention.py) · [Makefile](Makefile)
+**Complete · 2026-12-20.** Source `exp/vm-00211` · [Task 00226](../tasks/00226-correction.md) · [Model](../dev/correction_model.py) · [Evaluation](../dev/correction_eval.py) · [Tables](../dev/correction_tables.py) · [Retention](../dev/correction_retention.py) · [Makefile](Makefile)
 
 **The choice of experts mattered much more than the improvement they delivered.** On unfamiliar combinations of shade and motion, the corrected model placed **17.63%** of individual squares correctly 16 frames ahead. The frozen predictor alone achieved **15.80%**. Sending the same pairs of experts to other locations dropped the score to **5.35%**. Both seeds benefited from corrections, but only one gained the two points we asked for. Both easily cleared that threshold against shuffling.
 
@@ -99,6 +99,8 @@ make verify
 For a single card use `make -j1` and set `CARD1=0 CARD2=0 EVALCARD=0`. Each new checkpoint stores only the correction weights and a hash of its required Dense checkpoint. The archived outputs, logs, checksums, figures and video are in `~/data/research/visual-motor-agent/exp_00211/`.
 
 All 206 tests passed. Grouped operations and derivatives matched their reference and 11 captured updates matched eager execution exactly on each GPU. Each run completed 56,280 steps. Identity replay matched all 32 frames on 18,432 forecasts. Disabling corrections reproduced the archived Dense pixels at all scored horizons and on the saved movies. The [audit](../dev/correction_check.py) reread 331,776 scored images and verified 73,728 shuffled schedules. A separate recount checked the +16 retention results on 21,504 corrected and 3,072 Dense images and regenerated the replay indices.
+
+A clean export of `exp/vm-00211` matched the recorded source and configuration hashes, passed all 206 tests and repeated the checks on both GPUs. From the saved weights it reproduced the scored forecasts, routes, retention readings and movie sources. The two summaries, both figures and the video matched byte for byte. The two full training runs were not repeated.
 
 ## Next
 
