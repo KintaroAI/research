@@ -42,7 +42,7 @@ class LatestTrainer(M.Trainer):
         return super().step(batch)
 
 
-def train(out, previous, replay, seed):
+def train(out, previous, replay, seed, *, observer=None):
     run = out / f"Latest_s{seed}"
     run.mkdir(parents=True, exist_ok=False)
     dense = json.loads((previous / f"Dense_s{seed}" / "info.json").read_text())
@@ -59,6 +59,8 @@ def train(out, previous, replay, seed):
     info = dict(**meta, model=base.cfg, steps=STEPS, batch=1, parameters=C.L.n_params(bank),
                 frozen=dense["parameters"], penalty=PENALTY, initial=initial,
                 device=torch.cuda.get_device_name(), torch=str(torch.__version__), cuda=torch.version.cuda)
+    if observer is not None:
+        observer.start(bank, digest)
     starts = np.empty(UPDATES, dtype="<i8")
     stream = hashlib.sha256()
     totals = torch.zeros(23, dtype=torch.float64, device="cuda")
@@ -81,6 +83,8 @@ def train(out, previous, replay, seed):
                             raise ValueError("Nonzero initial correction")
                 starts[tr.count] = i*W.EPISODE + offset
                 totals.add_(tr.step(batch))
+                if observer is not None:
+                    observer.advance()
                 n += 1
             tick = (i+1)*W.EPISODE
             if tick == 60000:
@@ -103,6 +107,8 @@ def train(out, previous, replay, seed):
                 if any(v["step"].item() != tr.count for v in tr.opt.state.values()):
                     raise RuntimeError("Optimizer lost synchronization")
                 C.save(run / f"{tick}.pt", dict(**meta, tick=tick, updates=tr.count, state=bank.state_dict()))
+                if observer is not None:
+                    observer.save(tick, tr.count)
     if tr.count != UPDATES or not np.all(np.diff(starts) > 0):
         raise RuntimeError("Invalid online schedule")
     np.save(run / "starts.npy", starts)

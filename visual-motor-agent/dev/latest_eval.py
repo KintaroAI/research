@@ -54,9 +54,9 @@ def movie(path, pixels, verify):
         tmp.replace(path)
 
 
-def evaluate(out, previous, seed, verify=False):
+def evaluate(out, previous, seed, verify=False, *, arm="Latest", loader=load):
     start = time.monotonic()
-    folder = out / f"Latest_s{seed}"
+    folder = out / f"{arm}_s{seed}"
     old = previous / f"Dense_s{seed}"
     if not verify and any(folder.glob("forecast_*.npz")):
         raise FileExistsError(folder)
@@ -76,7 +76,7 @@ def evaluate(out, previous, seed, verify=False):
     jobs = []
     with ThreadPoolExecutor(max_workers=5) as workers:
         for tick in L.STEPS:
-            bank = load(folder, seed, tick, digest, "cuda")
+            bank = loader(folder, seed, tick, digest, "cuda")
             images, entries, routes = [], [], []
             for j, obs in enumerate(histories):
                 if tick in ENDS and exams[j].perm >= 3:
