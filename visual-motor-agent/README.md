@@ -11,6 +11,8 @@ How to work here: [`CLAUDE.md`](CLAUDE.md) · Options, tools and pitfalls by lin
 
 ## Current state (2026-12-20)
 
+[vm-00220](00220-pages/README.md) tested 20 competing Transformers with frozen shared vision. During withdrawal of Text, deployed +1 accuracy fell from 8.79% and 10.55% to 2.34% in both seeds. It returned to 6.84% and 8.40% after another 6k Text ticks. Neither bank met the acquisition threshold of beating a space-only predictor by two points. The withdrawal cannot establish catastrophic forgetting. No team showed a consistent advantage on its own world.
+
 [vm-00219](00219-print/README.md) trained a single visual encoder and decoder on equal batches of Breakout, Discs and printed Shakespeare. At 40k steps they reconstructed 99.96% of printed characters on the opening passage and recovered 99.60% of balls and 100% of food discs. These are reconstruction checks with real frames supplied.
 
 [vm-00218](00218-challenge/README.md) tested 20 independently initialized or pretrained Transformers competing for three seats. Over 395k–420k, unseen +16 accuracy reached 15.16% for Warm and 15.37% for the matched random control. Cold scored 0.35% against 0.56% for its control. Early stable pairs did not last. Original Warm trios lost 4.00 and 2.44 points on the withdrawn shade mapping, with further losses from switching IDs.
@@ -689,6 +691,7 @@ of, reward. Then test whether that knowledge helps it learn the task.
 | [00217](00217-clock/README.md) | Pick two random Transformers for every 16 ticks, seeds 1 and 2 through 480k (task 00232). | Complete (2026-12-20, `exp/vm-00217`) | Clock scored 16.01% at 35k–60k and 15.28% at 455k–480k. Learned scored 15.37% and 15.09%. Fixed led Clock on all 12 late paired saves by an average of 1.68 points. |
 | [00218](00218-challenge/README.md) | Two leaders, a high-error learner and a challenger, warm and independent starts, seeds 1 and 2 (task 00233). | Complete (2026-12-20, `exp/vm-00218`) | Over 395k–420k, Warm scored 15.16% versus 15.37% for matched random swaps. Cold scored 0.35% versus 0.56%. Cold first held two seats steadily at 35k and 25k, then lost stability. Original Warm trios lost 4.00 and 2.44 points on the old mapping. |
 | [00219](00219-print/README.md) | One shared encoder and decoder for Breakout, Discs and printed Shakespeare, seed 1 (task 00234). | Complete (2026-12-20, `exp/vm-00219`) | At 40k, a shared encoder and decoder reconstructed 99.96% of characters in a Shakespeare passage and preserved the ball and food in 99.60% and 100% of cases. Both older visual systems matched about 1.2% of printed characters at best. |
+| [00220](00220-pages/README.md) | Breakout, Discs and printed Shakespeare with frozen common vision and 20 independent Transformers, seeds 1 and 2 (task 00235). | Complete, pending tag (2026-12-20) | At 180k next-symbol accuracy reached 8.79% and 10.55% against a 15.23% space-only baseline. Neither bank passed acquisition. After 60k ticks away both scored 2.34%, then 6.84% and 8.40% after 6k back. No useful specialization passed the two-seed check. |
 
 ## Open Questions
 
