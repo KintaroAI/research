@@ -1,6 +1,6 @@
 # vm-00244 · How far apart can Discs visits be?
 
-**Complete, pending tag · 2026-12-21.** [Plan](../tasks/00259-reminders.md) · [Training](../dev/recall_train.py) · [Forecasts](../dev/cross_eval.py) · [Scoring](../dev/recall_scores.py) · [Audit](../dev/recall_check.py) · [Makefile](Makefile)
+**Complete · 2026-12-21.** Source `exp/vm-00244` · [Plan](../tasks/00259-reminders.md) · [Training](../dev/recall_train.py) · [Forecasts](../dev/cross_eval.py) · [Scoring](../dev/recall_scores.py) · [Audit](../dev/recall_check.py) · [Makefile](Makefile)
 
 **Six 1,000-tick visits gave the highest minimum Discs accuracy before a visit.** With one such visit after every 40k letter ticks, the lowest pre-visit food score was 45.36%. With a single 6k visit after all 240k letter ticks it was 8.64%. This 36.72-point improvement came close to our protection criterion. No schedule met it. Once all practice was complete the single long visit had the highest food score, 49.41%.
 
@@ -96,6 +96,8 @@ make verify
 ```
 
 The independent CPU audit reconstructs training inputs and checkpoint clocks, checks parent weights and optimizer state, samples predictions and recounts the open forecasts. This is a one-seed exploratory comparison.
+
+A clean export of `exp/vm-00244` matched the recorded source and configuration hashes and passed all 125 tests. We used the saved training checkpoints and traces for the five schedules. Replaying all forecasts from that code matched the original pixels exactly. The independent audit passed and the summary, figures, video and interactive gallery were reproduced byte for byte.
 
 ## Next
 
