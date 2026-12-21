@@ -1,6 +1,6 @@
 # vm-00246 · Can old Discs episodes replace new visits?
 
-**Complete, pending tag · 2026-12-21.** [Plan](../tasks/00261-replay.md) · [Model and schedule](../dev/trace_train.py) · [Forecasts](../dev/cross_eval.py) · [Scores](../dev/trace_scores.py) · [Audit](../dev/trace_check.py) · [Makefile](Makefile)
+**Complete · 2026-12-21.** Source `exp/vm-00246` · [Plan](../tasks/00261-replay.md) · [Model and schedule](../dev/trace_train.py) · [Forecasts](../dev/cross_eval.py) · [Scores](../dev/trace_scores.py) · [Audit](../dev/trace_check.py) · [Makefile](Makefile)
 
 **Stored episodes kept much of the Discs skill available during 240k letter ticks without any new Discs footage.** The lowest pre-visit food score was 41.65% with replay, 45.36% with equally spaced new experience and 8.64% when all Discs practice waited until the end. Replay met the five-point comparison with fresh visits but fell short of the 45.91% protection floor.
 
@@ -62,6 +62,8 @@ make verify
 ```
 
 The independent CPU audit checks predictor sources and scores, reconstructs relevant inputs, replays sampled predictions and recounts all saved forecasts. This is an exploratory result from one seed.
+
+A clean export of `exp/vm-00246` matched the recorded source and configuration hashes and passed all 153 tests. Repeating the full replay run reproduced all checkpoints and the training trace byte for byte. All forecasts, the summary, figure, video and interactive gallery matched exactly. The independent CPU audit also passed.
 
 ## Next
 
