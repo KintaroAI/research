@@ -1,6 +1,6 @@
 # vm-00232 · Can the predictor retain both shifts after 480k alternating ticks?
 
-**Complete, pending tag · 2026-12-21.** [Plan](../tasks/00247-gap-480k.md) · [Schedule](../dev/switch_train.py) · [Training](../dev/shift_train.py) · [Evaluation](../dev/shift_eval.py) · [Scoring](../dev/switch_scores.py) · [Audit](../dev/switch_check.py) · [Makefile](Makefile)
+**Complete · 2026-12-21.** Source `exp/vm-00232` · [Plan](../tasks/00247-gap-480k.md) · [Schedule](../dev/switch_train.py) · [Training](../dev/shift_train.py) · [Evaluation](../dev/shift_eval.py) · [Scoring](../dev/switch_scores.py) · [Audit](../dev/switch_check.py) · [Makefile](Makefile)
 
 **Leftward prediction went from 88.67% to 35.44% during 240k ticks of rightward training.** After 6k ticks back on the left it reached 89.06%. The test of retention ends before those return updates.
 
@@ -94,6 +94,8 @@ make verify
 ```
 
 The independent CPU audit rebuilds the training pages, checks the optimizer clocks and saved inputs, samples predictions and recounts every score from the stored forecasts.
+
+A clean export of `exp/vm-00232` matched the recorded source and configuration hashes, passed all 104 tests and repeated the training run from its registered starting state. Every checkpoint, loss trace, reconstruction and forecast matched the original. The tag also reproduced the summaries, paired decisions, figure, movie and interactive comparison.
 
 ## Next
 

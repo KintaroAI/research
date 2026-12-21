@@ -727,7 +727,7 @@ of, reward. Then test whether that knowledge helps it learn the task.
 | [00229](00229-alternate/README.md) | Alternate every 500 ticks, one Transformer (task 00244). | Complete (2026-12-21, `exp/vm-00229`) | With 48k per direction the last 500 ticks reversed which direction scored better. Joint accuracy was 0.39% before that episode and 0.38% after it. |
 | [00230](00230-long-alternation/README.md) | Alternate for 480k ticks (task 00245). | Complete (2026-12-21, `exp/vm-00230`) | At 480,000 ticks, 88.58% right and 88.67% left at +7. Joint accuracy was 86.56%. The lower paired score at the final two checks was 86.56%. |
 | [00231](00231-interleave/README.md) | Alternate every update with two live streams (task 00246). | Complete (2026-12-21, `exp/vm-00231`) | At 480,000 ticks, 89.15% right and 89.20% left at +7. Joint accuracy was 86.80%. The lower paired score at the final two checks was 86.80%. |
-| [00232](00232-gap-480k/README.md) | Long gap after 480k (task 00247). | Complete, pending tag (2026-12-21) | After 480k alternating ticks, left accuracy went from 88.67% to 35.44% over 240k right ticks. It reached 89.06% after 6k left ticks. The lower paired score at the final two checks was 85.76%. |
+| [00232](00232-gap-480k/README.md) | Long gap after 480k (task 00247). | Complete (2026-12-21, `exp/vm-00232`) | After 480k alternating ticks, left accuracy went from 88.67% to 35.44% over 240k right ticks. It reached 89.06% after 6k left ticks. The lower paired score at the final two checks was 85.76%. |
 
 ## Open Questions
 
