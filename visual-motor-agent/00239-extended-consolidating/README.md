@@ -1,6 +1,6 @@
 # vm-00239 · Fast and slow weights over 1.2 million ticks
 
-**Complete, pending tag · 2026-12-21.** [Plan](../tasks/00254-extended-consolidating.md) · [Schedule](../dev/switch_train.py) · [Training](../dev/shift_train.py) · [Evaluation](../dev/shift_eval.py) · [Scoring](../dev/switch_scores.py) · [Audit](../dev/switch_check.py) · [Makefile](Makefile)
+**Complete · 2026-12-21.** Source `exp/vm-00239` · [Plan](../tasks/00254-extended-consolidating.md) · [Schedule](../dev/switch_train.py) · [Training](../dev/shift_train.py) · [Evaluation](../dev/shift_eval.py) · [Scoring](../dev/switch_scores.py) · [Audit](../dev/switch_check.py) · [Makefile](Makefile)
 
 **The lower joint rate across opposite visit endings went from 0.20% at 480k to 1.19% at 1.2 million ticks.** The predictor fell short of the joint reliability criterion. At 1,200,000 ticks the +7 scores were 8.45% right, 89.14% left and 8.29% correct for both histories.
 
@@ -92,6 +92,8 @@ make verify
 ```
 
 The independent CPU audit rebuilds the training pages, checks the optimizer clocks and saved inputs, samples predictions and recounts every score from the stored forecasts.
+
+A clean export of `exp/vm-00239` matched the recorded source and configuration hashes, passed all 110 tests and repeated the training run from its registered starting state. Every checkpoint, loss trace, reconstruction and forecast matched the original. The tag also reproduced the summaries, paired decisions, figure, movie and interactive comparison.
 
 ## Next
 
