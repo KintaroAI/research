@@ -1,6 +1,6 @@
 # vm-00252 · Does consolidation protect Discs for a million ticks?
 
-**Complete, pending tag · 2026-12-21.** [Plan](../tasks/00267-long-dual.md) · [Training](../dev/balance_train.py) · [Forecasts](../dev/cross_eval.py) · [Scoring](../dev/balance_scores.py) · [Audit](../dev/balance_check.py) · [Makefile](Makefile)
+**Complete · 2026-12-21.** Source `exp/vm-00252` · [Plan](../tasks/00267-long-dual.md) · [Training](../dev/balance_train.py) · [Forecasts](../dev/cross_eval.py) · [Scoring](../dev/balance_scores.py) · [Audit](../dev/balance_check.py) · [Makefile](Makefile)
 
 **Fast and slow weights delayed forgetting across a million ticks of letter training.** Food accuracy fell from 55.91% to 17.77% without replay. Ordinary training reached 0.20% over the same absence. The slow weights alone scored 18.21%. Both readings show a large loss of the original skill.
 
@@ -75,6 +75,8 @@ make verify
 ```
 
 The independent audit regenerates training histories, checks starting weights, optimizer state and clocks, samples losses and forecasts and recounts the open scores. These results are exploratory and use one training seed.
+
+A clean export of `exp/vm-00252` matched the recorded source and configuration hashes and passed all 190 tests. We audited the saved 760k continuation, independently repeated the first 32 updates and regenerated all the slow-only checkpoints. All forecasts, the summary, figures, video and interactive gallery matched exactly. The independent CPU audit also passed.
 
 ## Next
 
