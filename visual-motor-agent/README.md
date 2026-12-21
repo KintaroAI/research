@@ -11,6 +11,8 @@ How to work here: [`CLAUDE.md`](CLAUDE.md) · Options, tools and pitfalls by lin
 
 ## Current state (2026-12-21)
 
+[vm-00240](00240-substitution/README.md) kept fixed substitutions after 240k ticks on right shifts alone. Substitution accuracy at +7 was 88.25% before the gap and 89.14% afterward. Of 11,602 disagreement cells solved under both histories, 11,537 were also solved at the end of the gap. A common lookup across the two latest pages can still solve both tasks.
+
 [vm-00239](00239-extended-consolidating/README.md) extended the fast and slow run to 1.2 million ticks. At 1,200,000 ticks, 8.45% right and 89.14% left at +7. Joint accuracy was 8.29%.
 
 [vm-00238](00238-extended-ordinary/README.md) extended the ordinary run to 1.2 million ticks. At 1,200,000 ticks, 86.07% right and 89.26% left at +7. Joint accuracy was 84.91%.
@@ -749,6 +751,7 @@ of, reward. Then test whether that knowledge helps it learn the task.
 | [00237](00237-memory/README.md) | Fast decay and slow consolidation (task 00252). | Complete (2026-12-21, `exp/vm-00237`) | At 480,000 ticks, 0.29% right and 89.96% left at +7. Joint accuracy was 0.20%. The lower paired score at the final two checks was 0.20%. |
 | [00238](00238-extended-ordinary/README.md) | Ordinary weights with extended visits (task 00253). | Complete (2026-12-21, `exp/vm-00238`) | At 1,200,000 ticks, 86.07% right and 89.26% left at +7. Joint accuracy was 84.91%. The lower paired score at the final two checks was 77.67%. |
 | [00239](00239-extended-consolidating/README.md) | Fast and slow weights with extended visits (task 00254). | Complete (2026-12-21, `exp/vm-00239`) | At 1,200,000 ticks, 8.45% right and 89.14% left at +7. Joint accuracy was 8.29%. The lower paired score at the final two checks was 1.19%. |
+| [00240](00240-substitution/README.md) | One Transformer, seed 1. A 96k D control and a 1,206,000-tick run with a 240k A-only gap (task 00255). | Complete, pending tag (2026-12-21) | The predictor solved both histories on 86.91% of disagreements before the gap and 86.80% afterward. Substitutions went from 88.25% to 89.14% at +7. A single lookup can solve both tasks. |
 
 ## Open Questions
 
