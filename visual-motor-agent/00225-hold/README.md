@@ -1,6 +1,6 @@
 # vm-00225 · Seven ticks per page
 
-**Complete, pending tag · 2026-12-21.** [Plan](../tasks/00240-hold-pages.md) · [One-tick reference](../00224-folio/README.md) · [Data](../dev/held_data.py) · [Training](../dev/folio_train.py) · [Scoring](../dev/held_scores.py) · [Audit](../dev/held_check.py) · [Makefile](Makefile)
+**Complete · 2026-12-21.** Source `exp/vm-00225` · [Plan](../tasks/00240-hold-pages.md) · [One-tick reference](../00224-folio/README.md) · [Data](../dev/held_data.py) · [Training](../dev/folio_train.py) · [Scoring](../dev/held_scores.py) · [Audit](../dev/held_check.py) · [Makefile](Makefile)
 
 **Holding each page for seven ticks made the real text much easier to reconstruct. Forecasts of the next page got worse.** On the same 16-character continuations, the frozen visual system recovered 89.79% of characters with the longer display, up from 21.30%. After 48k ticks the Transformer predicted 3.56% correctly, down from 4.99%. Copying the last page scored 4.97%.
 
@@ -76,6 +76,8 @@ make verify
 ```
 
 The optimizer matched a per-parameter AdamW reference over 32 updates. The independent CPU audit checked training inputs, clocks, weights, sampled losses, paired pages and every reported count from the saved pixels.
+
+A clean export of `exp/vm-00225` matched the recorded source and configuration hashes, passed all 70 tests and repeated the training run from its registered starting state. Every checkpoint, loss trace, reconstruction and forecast matched the original. The tag also reproduced the summary, figure, movie and interactive comparison.
 
 ## Next
 
