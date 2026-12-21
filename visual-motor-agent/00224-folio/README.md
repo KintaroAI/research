@@ -1,6 +1,6 @@
 # vm-00224 · One Transformer reading letters or whole pages
 
-**Complete, pending tag · 2026-12-20.** [Plan](../tasks/00239-text-rate.md) · [Data](../dev/folio_data.py) · [Training](../dev/folio_train.py) · [Scoring](../dev/folio_eval.py) · [Independent checks](../dev/folio_check.py) · [Makefile](Makefile)
+**Complete · 2026-12-20.** Source `exp/vm-00224` · [Plan](../tasks/00239-text-rate.md) · [Data](../dev/folio_data.py) · [Training](../dev/folio_train.py) · [Scoring](../dev/folio_eval.py) · [Independent checks](../dev/folio_check.py) · [Makefile](Makefile)
 
 **Printing a full page every tick did not improve prediction.** Of the same first eight new characters, the reader matched 6.30% for Char and 5.27% for Page after 48k frames. Always choosing a space matched 14.58%. A bigram matched 16.63%. Neither model passed the prediction test.
 
@@ -148,6 +148,8 @@ For the exploratory prediction histogram, run the following command after the sc
 ```
 
 Before training, both GPUs matched a separate per-parameter AdamW reference over 32 updates, including weights and moments. The CPU audit reproduced the training inputs, exam histories, cell identities, controls and all reported forecast counts. It also sampled losses and replayed 16 examples at each checkpoint. The initial check on true clips flagged CPU rounding differences of one gray level. The final check compares root mean square error in each eight-frame block, requiring less than 0.25 gray levels on true clips and one on forecasts. The largest block error averaged over the 16 examples was 0.137 gray levels. The pixel archives used for scoring stayed unchanged.
+
+A clean export of `exp/vm-00224` matched the recorded source and configuration hashes, passed all 55 tests and repeated both training runs from scratch. Every checkpoint, loss trace, reconstruction and forecast matched the original. The tag also reproduced the summary, figure, movie and interactive comparison.
 
 ## Next
 
