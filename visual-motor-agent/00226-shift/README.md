@@ -1,6 +1,6 @@
 # vm-00226 · Can a single Transformer predict a deterministic page?
 
-**Complete, pending tag · 2026-12-21.** [Plan](../tasks/00241-shift.md) · [World](../dev/shift_data.py) · [Training](../dev/shift_train.py) · [Scores](../dev/shift_scores.py) · [Audit](../dev/shift_check.py) · [Makefile](Makefile)
+**Complete · 2026-12-21.** Source `exp/vm-00226` · [Plan](../tasks/00241-shift.md) · [World](../dev/shift_data.py) · [Training](../dev/shift_train.py) · [Scores](../dev/shift_scores.py) · [Audit](../dev/shift_check.py) · [Makefile](Makefile)
 
 **The Transformer learned to shift letters on pages it had never seen.** At 48k ticks it predicted 80.93% of the letters correctly seven ticks ahead and got all 16 letters right on 529 of 896 pages (59.04%). Timing mattered. Ages 0 and 1 accounted for 2,564 of the 2,734 errors.
 
@@ -71,6 +71,8 @@ make verify
 ```
 
 Weights and moments matched a per-parameter AdamW reference over 32 updates. The independent CPU audit checked rotations, inputs, clocks, optimizer states, sampled predictions and every reported count from the saved pixels.
+
+A clean export of `exp/vm-00226` matched the recorded source and configuration hashes, passed all 57 tests and repeated the training run from its registered starting state. Every checkpoint, loss trace, reconstruction and forecast matched the original. The tag also reproduced the summary, figure, movie and interactive comparison.
 
 ## Next
 
