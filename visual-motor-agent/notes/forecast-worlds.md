@@ -353,3 +353,10 @@ Shuffling Coop changed 71.65% of active uses, flipped 5.30% and 5.41% of individ
 
 - `twenty_model.py --arm Random` freezes the initial linear router and omits its optimizer, penalty and load tracking. Two of twenty predictors train with their own AdamW clocks. The latest 24 frames still choose the pair. `twenty_eval.py` saves all four forecast block choices. `router_tables.py --end 60000` compares Random with Twenty, Solo and Dense. `router_check.py` checks every gate snapshot against initialization, re-scores the pixels and checks the matched choices. `router_media.py` shows paired timelines, usage and the nine crossing examples.
 - The 35k–60k unseen +16 mean was 16.47% with the fixed gate. Its lead over the learned gate was 0.68 and 1.52 points. Its lead over Solo reached 2.03 and 2.62 points but depended on including the 55k save in seed 1. Pair reassignment gave similar scores to the original choices. The fixed gate shared weight more evenly. This leaves the effect of input-based selection unresolved.
+
+## vm-00216 · Continuing the banks to 480k
+
+[Report](../00216-long-bank/README.md) · [Task 00231](../tasks/00231-long-bank.md) · [Makefile](../00216-long-bank/Makefile). Add `LATEST` from vm-00212 and `RANDOM_INPUT` from vm-00215 to the vm-00215 inputs. Use a fresh `OUT`. Keep the same device for each seed.
+
+- `long_bank.py` restores 60k weights, gate, load history, private AdamW moments and step counters. One new window per eligible tick gives 393,960 more updates without replay. The parity test uses one CUDA graph and an eager reference. `twenty_eval.py --end 480000` scores nine new saves. `router_tables.py` combines prefix and continuation, `long_check.py` verifies the restoration and scores, and `router_media.py` shows the two banks side by side.
+- Over 455k–480k, unseen +16 accuracy averaged 16.96% for Fixed, 15.46% for Solo, 15.09% for Learned and 15.80% for Dense. No continued arm improved by two points in both seeds. One ID took over 99% of the forecast weight in each learned bank at 480k. Counting active IDs alone can obscure concentration. The report includes the weight recount.

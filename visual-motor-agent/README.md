@@ -11,6 +11,8 @@ How to work here: [`CLAUDE.md`](CLAUDE.md) · Options, tools and pitfalls by lin
 
 ## Current state (2026-12-20)
 
+[vm-00216](00216-long-bank/README.md) continued both Transformer banks and Solo from 60k to 480k without replay. The learned gate’s unseen +16 mean fell from 15.37% to 15.09%. At 480k a single ID received over 99% of the mixing weight in each seed. The fixed input gate scored 16.96% and Solo 15.46%.
+
 [vm-00215](00215-random/README.md) froze the randomly initialized input gate and trained only the selected Transformers. Unseen +16 accuracy over 35k–60k averaged 16.47%, compared with 15.37% for the learned gate and 14.14% for Solo. Reassigning nearly every fixed-gate pair did little harm. The fixed gate split the forecast more evenly between winners.
 
 [vm-00214](00214-twenty/README.md) moved competition ahead of prediction. Two of twenty full Transformers now predict the whole scene. Across two seeds without replay, unseen +16 accuracy averaged 15.37% versus 14.14% for one trainable Transformer and 15.80% for the frozen starting model. [Switching videos](00214-twenty/README.md#when-do-the-transformers-switch) show the two active IDs. Reassigning pairs changed almost all choices but cost only 0.93 and 0.13 points at 60k.
@@ -677,6 +679,7 @@ of, reward. Then test whether that knowledge helps it learn the task.
 | [00213](00213-slow/README.md) | Compare live corrections with a 7,000-update moving average without replay, seeds 1 and 2 for 480k ticks each (task 00228). | Complete (2026-12-20, `exp/vm-00213`) | At +16 on unseen combinations over 455k–480k, Slow scored 14.57%, Live 14.11% and Dense 15.80%. Averaging reduced variation in all 12 comparisons. |
 | [00214](00214-twenty/README.md) | Route each scene to two of twenty full Transformers or train one, seeds 1 and 2 for 60k ticks each (task 00229). | Complete (2026-12-20, `exp/vm-00214`) | Unseen +16 accuracy without replay averaged 15.37% for two of twenty, 14.14% for one and 15.80% for the frozen starting model. Reassigning pairs cost 0.93 and 0.13 points at 60k. |
 | [00215](00215-random/README.md) | Freeze the initial random gate while training two of twenty full Transformers, seeds 1 and 2 for 60k ticks each (task 00230). | Complete (2026-12-20, `exp/vm-00215`) | Unseen +16 accuracy was 16.47% with the fixed gate and 15.37% with the learned gate. Only the fixed gate's lead over Solo cleared two points in both seeds. |
+| [00216](00216-long-bank/README.md) | Continue learned, fixed and single Transformers to 480k ticks, seeds 1 and 2 (task 00231). | Complete, pending tag (2026-12-20) | Unseen +16 averaged 16.96% for Fixed, 15.46% for Solo and 15.09% for Learned over 455k–480k. Fixed led Learned on all 12 paired saves. Learned concentrated over 99% of the forecast weight on one ID per seed. |
 
 ## Open Questions
 
