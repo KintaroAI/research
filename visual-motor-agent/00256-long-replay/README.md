@@ -1,6 +1,6 @@
 # vm-00256 · Can replay protect Discs for a million letter ticks?
 
-**Complete, pending tag · 2026-12-21.** [Plan](../tasks/00271-long-replay.md) · [Training](../dev/revisit_train.py) · [Forecasts](../dev/cross_eval.py) · [Scoring](../dev/revisit_scores.py) · [Audit](../dev/revisit_check.py) · [Restart check](../dev/revisit_verify.py) · [Makefile](Makefile)
+**Complete · 2026-12-21.** Source `exp/vm-00256` · [Plan](../tasks/00271-long-replay.md) · [Training](../dev/revisit_train.py) · [Forecasts](../dev/cross_eval.py) · [Scoring](../dev/revisit_scores.py) · [Audit](../dev/revisit_check.py) · [Restart check](../dev/revisit_verify.py) · [Makefile](Makefile)
 
 **After one million letter ticks, the predictor with replay still found food at 55.96% accuracy, almost exactly the starting 55.91%.** The same fast and slow method without replay had fallen to 17.77%. We measured this after 40,000 consecutive letter ticks since the last reminder, just before visit 25. That visit immediately reduced combined accuracy to 44.24%, while the slow weights alone reached 57.18%.
 
@@ -162,6 +162,8 @@ PYTHON
 ```
 
 </details>
+
+A clean export of `exp/vm-00256` matched the recorded source and configuration hashes and passed all 241 tests. Verification reused the recorded trajectories. We checked the first episode after each nonterminal save, including both episodes of any replay visit. The two recorded loss terms matched exactly on every sampled update. All forecasts, the summary, figures, video and interactive gallery matched exactly. The independent CPU audit also passed.
 
 ## Next
 
