@@ -1,6 +1,6 @@
 # vm-00257 · Does quarter-rate replay hold up for a million ticks?
 
-**Complete, pending tag · 2026-12-21.** [Plan](../tasks/00272-recovery.md) · [Training](../dev/recovery_train.py) · [Forecasts](../dev/recovery_eval.py) · [Scoring](../dev/recovery_scores.py) · [Audit](../dev/recovery_check.py) · [Restart check](../dev/recovery_verify.py) · [Makefile](Makefile)
+**Complete · 2026-12-21.** Source `exp/vm-00257` · [Plan](../tasks/00272-recovery.md) · [Training](../dev/recovery_train.py) · [Forecasts](../dev/recovery_eval.py) · [Scoring](../dev/recovery_scores.py) · [Audit](../dev/recovery_check.py) · [Restart check](../dev/recovery_verify.py) · [Makefile](Makefile)
 
 **Quarter-rate AdamW with replay kept the old motion skill for a million letter ticks.** Before the last replay visit it predicted 59.52% of food positions correctly versus 55.96% for fast and slow weights. Shift accuracy was within 0.05 percentage points. The combined fast and slow predictor showed a temporary drop of at least five food points after 15 of the 25 visits. Quarter had none.
 
@@ -144,6 +144,8 @@ make restart verify
 ```
 
 The independent CPU audit rebuilds the schedules, checks saved states and overlapping losses, recomputes sampled training losses and forecasts, and recounts the scores. The GPU restart check covers both replay episodes and the first subsequent A episode at every visit for both methods. For a full training rerun and comparison against an existing output directory, use `make repeat`.
+
+A clean export of `exp/vm-00257` matched the recorded source hashes and passed 268 tests. We reused the training trajectories and restarted all 50 visits through 500 ticks after replay. All 70,350 update loss pairs and the sampled weights matched exactly. The tagged code reproduced every archived forecast, score, chart, video and gallery, and passed the independent CPU audit.
 
 ## Next
 
