@@ -89,7 +89,8 @@ def test_interleaved_training_rejects_swapped_or_blocked_updates(tmp_path):
 
 
 @pytest.mark.parametrize("interleave", [False, True])
-def test_training_rejects_metadata_and_clock_drift(tmp_path, monkeypatch, interleave):
+@pytest.mark.parametrize("memory", [False, True])
+def test_training_rejects_metadata_and_clock_drift(tmp_path, monkeypatch, interleave, memory):
     episodes = 2 if interleave else 1
     directions, saves = "RL"*episodes, [0, 500*episodes, 1000*episodes]
     frames, trace = stream(tmp_path, directions, interleave)
@@ -111,23 +112,61 @@ def test_training_rejects_metadata_and_clock_drift(tmp_path, monkeypatch, interl
                 base_sha256=C.F.SHA256, initial_sha256=C.F.INITIAL)
     if interleave:
         info["interleave"] = True
+    if memory:
+        info["memory"] = dict(slow=3000, decay=1000)
     (tmp_path / "info.json").write_text(json.dumps(info))
     for i, tick in enumerate(saves):
         state = dict(seed=1, mode="Pixels", tick=tick, updates=i*episodes*469, base_sha256=C.F.SHA256,
                      weights=torch.full((3,), float(i)), moments=torch.full((2, 3), float(i)),
                      input_sha256=hashlib.sha256(frames[:i*episodes]).hexdigest())
         torch.save(state, tmp_path / f"{tick}.pt")
-    A.run(tmp_path, model, directions, saves, interleave)
+        if memory:
+            torch.save(state["weights"].double()/4, tmp_path / f"slow_{tick}.pt")
+    A.run(tmp_path, model, directions, saves, interleave, memory)
     assert called == [0, 1]
     with pytest.raises(ValueError, match="interleave"):
-        A.run(tmp_path, model, directions, saves, not interleave)
+        A.run(tmp_path, model, directions, saves, not interleave, memory)
+    with pytest.raises(ValueError, match="memory"):
+        A.run(tmp_path, model, directions, saves, interleave, not memory)
     with pytest.raises(ValueError, match="directions"):
-        A.run(tmp_path, model, "LR", saves, interleave)
+        A.run(tmp_path, model, "LR", saves, interleave, memory)
     called.clear()
     state["updates"] = 469
     torch.save(state, tmp_path / f"{saves[-1]}.pt")
     with pytest.raises(ValueError, match="clock"):
-        A.run(tmp_path, model, directions, saves, interleave)
+        A.run(tmp_path, model, directions, saves, interleave, memory)
+    if memory:
+        (tmp_path / "slow_0.pt").unlink()
+        with pytest.raises(ValueError, match="slow checkpoints"):
+            A.run(tmp_path, model, directions, saves, interleave, memory)
+        info["memory"]["decay"] = 999
+        (tmp_path / "info.json").write_text(json.dumps(info))
+        with pytest.raises(ValueError, match="memory"):
+            A.run(tmp_path, model, directions, saves, interleave, memory)
+
+
+def test_memory_identity_precision_movement_and_norms(tmp_path, monkeypatch, capsys):
+    monkeypatch.setattr(C.F, "PARAMETERS", 2)
+    start = torch.tensor([1., 0.])
+    torch.save(start.double(), tmp_path / "slow_0.pt")
+    previous = A.memory_checkpoint(tmp_path, 0, start, None).clone()
+    assert "Memory 0 slow_l2 1.0 fast_l2 0.0" in capsys.readouterr().out
+    # A sub-float32 mismatch must fail even though casting S to W's dtype would hide it.
+    torch.save(start.double()+torch.tensor([1.e-12, 0.]), tmp_path / "slow_0.pt")
+    with pytest.raises(ValueError, match="start"):
+        A.memory_checkpoint(tmp_path, 0, start, None)
+    live = torch.tensor([8., 4.])
+    path = tmp_path / "slow_500.pt"
+    for bad, error in [(live, "Invalid"), (live.double()[None], "Invalid"),
+                       (live.double(), "vanished"), (previous, "move"),
+                       (torch.tensor([float("nan"), 0.], dtype=torch.double), "Non-finite"),
+                       (torch.full((2,), 1.e300, dtype=torch.double), "Non-finite")]:
+        torch.save(bad, path)
+        with pytest.raises(ValueError, match=error):
+            A.memory_checkpoint(tmp_path, 500, live, previous)
+    torch.save(torch.tensor([3., 4.], dtype=torch.float64), path)
+    A.memory_checkpoint(tmp_path, 500, live, previous)
+    assert "Memory 500 slow_l2 5.0 fast_l2 5.0" in capsys.readouterr().out
 
 
 def test_common_answer_vs_joint_success_and_legibility():

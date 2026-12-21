@@ -512,3 +512,11 @@ Compared with [vm-00230](../00230-long-alternation/README.md), the lower joint s
 [vm-00236](../00236-irregular/README.md) · [Plan](../tasks/00251-irregular.md) · [Makefile](../00236-irregular/Makefile). The run shuffled directions in balanced groups. At 480,000 ticks, 89.21% right and 89.24% left at +7. Joint accuracy was 86.66%.
 
 Compared with [vm-00230](../00230-long-alternation/README.md), the lower joint score was 0.10 percentage points higher. This is below the ten-point margin for a material difference. The schedule contained 562 switches. The longest uninterrupted visit was 3,500 ticks. The visit lengths, number of switches and assignment of directions to grids all changed, so this comparison cannot isolate unpredictability.
+
+## vm-00237 · Does decay toward slow weights help?
+
+[vm-00237](../00237-memory/README.md) · [Plan](../tasks/00252-memory.md) · [Makefile](../00237-memory/Makefile). The run combined fast decay and slow consolidation during 4,000-tick visits. At 480,000 ticks, 0.29% right and 89.96% left at +7. Joint accuracy was 0.20%.
+
+Compared with [vm-00234](../00234-visits-4000/README.md), the lower joint score was 57.56 percentage points lower. This is a material decline. This single schedule was chosen using the earlier results. A change could reflect altered effective learning speed as well as consolidation. No reward or direction signal controlled the transfer. All tests used the live predictor. A separate test of slow weights alone would address a different question.
+
+Slow weights started with a Euclidean norm of 84.9796. The fast component started at zero. At the last save the slow norm was 87.4187 and the fast norm was 1.0546, or 1.21% of the slow norm. Both components were finite at every save. Norms describe parameter changes, without measuring how much knowledge each component contains.

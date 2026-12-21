@@ -8,6 +8,7 @@ the pixels under the two histories of each current grid.
 import argparse
 import hashlib
 import json
+import math
 from pathlib import Path
 
 import numpy as np
@@ -63,10 +64,37 @@ def training(folder, directions, saves, interleave=False):
     return prefixes, probes
 
 
-def run(folder, model, directions, saves, interleave=False):
+def memory_checkpoint(folder, tick, weights, previous):
+    """Inspect S and recover the implicit F from the actual live predictor W."""
+    def cpu_storage(storage, location):
+        require(location == "cpu", f"Expected CPU slow weights at {tick}")
+        return storage
+
+    path = folder / f"slow_{tick}.pt"
+    slow = torch.load(path, map_location=cpu_storage, weights_only=True, mmap=True)
+    require(isinstance(slow, torch.Tensor) and slow.dtype == torch.float64
+            and slow.layout == torch.strided and slow.shape == weights.shape == (C.F.PARAMETERS,)
+            and slow.device.type == "cpu", f"Invalid slow weights at {tick}")
+    fast = weights.double() - slow
+    norms = tuple(torch.linalg.vector_norm(x).item() for x in (slow, fast))
+    require(all(math.isfinite(x) for x in norms), f"Non-finite slow or fast norm at {tick}")
+    if tick == 0:
+        require(torch.equal(slow, weights.double()), "Slow weights must start at the live predictor")
+    else:
+        require(norms[1] > 0 and not torch.equal(slow, previous),
+                f"Slow weights did not move or fast component vanished at {tick}")
+    print("Memory", tick, "slow_l2", norms[0], "fast_l2", norms[1], flush=True)
+    return slow
+
+
+def run(folder, model, directions, saves, interleave=False, memory=False):
     info = json.loads((folder / "info.json").read_text())
     require(isinstance(info.get("name"), str) and info["name"].strip(), "Missing run name")
     require(info.get("interleave", False) is interleave, "Wrong training metadata for interleave")
+    require(info.get("memory") == {"slow": 3000, "decay": 1000} if memory else "memory" not in info,
+            "Wrong training metadata for memory")
+    expected_slow = {f"slow_{tick}.pt" for tick in saves} if memory else set()
+    require({p.name for p in folder.glob("slow_*.pt")} == expected_slow, "Wrong set of slow checkpoints")
     expected = dict(mode="Pixels", seed=1, base_sha256=C.F.SHA256, initial_sha256=C.F.INITIAL,
                     directions=directions, saves=list(saves), tests=list(TESTS), prior_updates=0,
                     lr=3.e-5, model=model.cfg)
@@ -74,8 +102,11 @@ def run(folder, model, directions, saves, interleave=False):
         require(info.get(key) == value, f"Wrong training metadata for {key}")
     prefixes, probes = training(folder, directions, saves, interleave)
     previous = None
+    slow = None
     for tick in saves:
         weights, previous = C.checkpoint(folder, "Pixels", tick, 0, prefixes[tick], previous)
+        if memory:
+            slow = memory_checkpoint(folder, tick, weights, slow)
         if tick in probes:
             torch.nn.utils.vector_to_parameters(weights, model.predictor.parameters())
             C.loss_probe(model, "Pixels", *probes[tick])
@@ -167,11 +198,11 @@ def pairs(outputs, scores, saves):
     return dict(saves=list(saves), horizon=7, results=rows, decision=decision(rows, saves))
 
 
-def check(out, vision, directions, saves, interleave=False):
+def check(out, vision, directions, saves, interleave=False, memory=False):
     schedule(directions, saves, interleave)
     folder = out / "Run"
     model = C.F.initial(vision)
-    run(folder, model, directions, saves, interleave)
+    run(folder, model, directions, saves, interleave, memory)
     summary = json.loads((out / "summary.json").read_text())
     scores = summary.pop("results")
     require(summary == dict(mode="Pixels", tests=list(TESTS), saves=list(saves), letters=C.LETTERS,
@@ -194,6 +225,8 @@ if __name__ == "__main__":
     parser.add_argument("--directions", required=True)
     parser.add_argument("--interleave", action="store_true",
                         help="Check right then left updates at each offset of each pair")
+    parser.add_argument("--memory", action="store_true",
+                        help="Check slow weights and report the implicit fast component at each save")
     parser.add_argument("--saves", type=lambda s: tuple(map(int, s.split(","))), required=True)
     torch.set_num_threads(2)
     check(**vars(parser.parse_args()))

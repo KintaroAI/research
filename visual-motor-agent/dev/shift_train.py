@@ -18,6 +18,42 @@ import twenty_model as M
 
 MODES = ("Pixels", "Symbols")
 STEPS = D.LENGTH-31
+MEMORY = {"slow": 3000, "decay": 1000}
+
+
+@torch.no_grad()
+def consolidate(live, slow):
+    """AdamW has just written U into live. Store S in float64 and keep W = S + F."""
+    candidate = live.double()
+    slow.lerp_(candidate, 1 - 2**(-1/MEMORY["slow"]))
+    # U + (1 - retention) * (S - U) equals S + retention * (U - S).
+    live.copy_(candidate.lerp_(slow, 1 - 2**(-1/MEMORY["decay"])))
+
+
+def save_slow(folder, tick, live, slow):
+    """The ordinary checkpoint remains the complete model for evaluation."""
+    if slow.ndim != 1 or slow.shape != live.shape or slow.dtype != torch.float64:
+        raise ValueError("Invalid slow weight layout")
+    fast = live.double()-slow
+    if not (torch.isfinite(slow).all() and torch.isfinite(fast).all()):
+        raise ValueError("Non-finite memory")
+    if tick == 0 and fast.count_nonzero().item():
+        raise ValueError("Fast component must start at zero")
+    with (folder/f"slow_{tick}.pt").open("xb") as file:
+        torch.save(slow.cpu(), file)
+
+
+class MemoryTrainer(M.Trainer):
+    """Consolidate inside update so warm-up and graph replay both do it exactly once."""
+    def __init__(self, codec, predictor, graph=True):
+        super().__init__(codec, predictor, None, graph=graph)
+        self.slow = self.bank.rows[0, 0].double()
+
+    def update(self):
+        losses = super().update()
+        consolidate(self.bank.rows[0, 0], self.slow)
+        return losses
+
 
 
 class Symbols:
@@ -76,10 +112,15 @@ def checkpoint(folder, tick, mode):
     return state
 
 
-def setup(mode, vision, parent):
+def setup(mode, vision, parent, *, memory=False):
+    if memory and (mode != "Pixels" or parent is not None):
+        raise ValueError("Memory starts from a fresh pixel predictor")
     visual, predictor = initial(vision, "cuda")
     codec = visual if mode == "Pixels" else Symbols("cuda")
-    trainer = M.Trainer(codec, predictor, None) if mode == "Pixels" else SymbolTrainer(codec, predictor)
+    if memory:
+        trainer = MemoryTrainer(codec, predictor)
+    else:
+        trainer = M.Trainer(codec, predictor, None) if mode == "Pixels" else SymbolTrainer(codec, predictor)
     if parent is not None:
         state = checkpoint(parent/"Run", D.SAVES[-1], mode)
         if state["updates"] != 96*STEPS:
@@ -90,10 +131,17 @@ def setup(mode, vision, parent):
     return visual, predictor, trainer
 
 
-def parity(mode, vision, parent):
+def parity(mode, vision, parent, *, schedule=None, memory=False):
     """Compare against per-parameter AdamW, also after restoring a nonzero clock."""
-    visual, predictor, trainer = setup(mode, vision, parent)
+    if schedule is not None:
+        schedule.check()
+    visual, predictor, trainer = setup(mode, vision, parent, memory=memory)
     bank = trainer.bank
+    original = {k: v.cpu() for k, v in visual.state_dict().items()}
+    if memory:
+        slow = M.flat(predictor.parameters()).double()
+        torch.testing.assert_close(slow, trainer.slow, atol=0, rtol=0)
+        torch.testing.assert_close(slow, bank.rows[0, 0].double(), atol=0, rtol=0)
     net = copy.deepcopy(predictor).requires_grad_(True)
     M.bind(bank.rows[0, 0].clone(), net.parameters())
     opt = torch.optim.AdamW(net.parameters(), lr=3.e-5, weight_decay=0., capturable=True, fused=True)
@@ -103,11 +151,14 @@ def parity(mode, vision, parent):
         opt.state[p] = dict(step=bank.steps[0].clone(), exp_avg=bank.rows[0, 1, offset:hi].clone().view_as(p),
                             exp_avg_sq=bank.rows[0, 2, offset:hi].clone().view_as(p))
         offset = hi
-    ids = D.episode(96 if parent is not None else 0)
-    x = inputs(mode, ids, "cuda")
-    target_pixels = torch.from_numpy(D.render(ids)).cuda()
+    width = 2 if schedule is not None and schedule.interleave else 1
+    boards = ([schedule.episode(k) for k in range(width)] if schedule is not None else
+              [D.episode(96 if parent is not None else 0)])
+    streams = [(inputs(mode, ids, "cuda"), torch.from_numpy(D.render(ids)).cuda()) for ids in boards]
     for i in range(32):
-        batch = x[None, i:i+32]
+        j, k = divmod(i, width)
+        x, target_pixels = streams[k]
+        batch = x[None, j:j+32]
         got = trainer.step(batch)
         if mode == "Pixels":
             got = got[2:4]
@@ -119,22 +170,50 @@ def parity(mode, vision, parent):
             z, targets = all_z[:, :6], all_z[:, 6:]
         nxt = z[:, -1:]+net.ahead_block(z)
         code = (nxt-targets).square().mean()
-        pixel = (trainer.codec.paint(nxt)-target_pixels[None, i+24:i+32].float()/255).square().mean()
+        pixel = (trainer.codec.paint(nxt)-target_pixels[None, j+24:j+32].float()/255).square().mean()
         expected = torch.stack((code, pixel))
         torch.testing.assert_close(got, expected.detach(), atol=0, rtol=0)
         expected.sum().backward()
         opt.step()
         opt.zero_grad(set_to_none=True)
+        if memory:
+            # Independent per-parameter optimizer above. Compute the explicit fast
+            # residual here instead of interpolating the live weights in place.
+            with torch.no_grad():
+                candidate = M.flat(net.parameters()).double()
+                slow = torch.add(slow, candidate-slow, alpha=1-2**(-1/3000))
+                fast = (candidate-slow)*2**(-1/1000)
+                expected_live = (slow+fast).float()
+                M.bind(expected_live, net.parameters())
+                torch.testing.assert_close(trainer.slow, slow, atol=0, rtol=0)
+                torch.testing.assert_close(bank.rows[0, 0], expected_live, atol=0, rtol=0)
+                for row, key in enumerate(("exp_avg", "exp_avg_sq"), 1):
+                    ref = M.flat(opt.state[p][key] for p in net.parameters())
+                    torch.testing.assert_close(bank.rows[0, row], ref, atol=0, rtol=0)
+                clocks = torch.stack([opt.state[p]["step"] for p in net.parameters()])
+                if trainer.count != i+1 or bank.steps.item() != i+1 or not (clocks == i+1).all():
+                    raise ValueError("Memory update clock mismatch")
+                if (trainer.capture is not None) != (i >= 5):
+                    raise ValueError("Unexpected graph capture boundary")
+                reference = z[:, -1:]+net.ahead_block(z)
+                actual = bank.forward(z, trainer.labels, trainer.share)
+                torch.testing.assert_close(actual, reference, atol=0, rtol=0)
+                torch.testing.assert_close(visual.paint(actual), visual.paint(reference), atol=0, rtol=0)
+    check_base(visual, original)
     torch.testing.assert_close(bank.rows[0, 0], M.flat(net.parameters()), atol=0, rtol=0)
     for j, key in enumerate(("exp_avg", "exp_avg_sq"), 1):
         exp = M.flat(opt.state[p][key] for p in net.parameters())
         torch.testing.assert_close(bank.rows[0, j], exp, atol=0, rtol=0)
     if any(opt.state[p]["step"] != bank.steps[0] for p in net.parameters()):
         raise ValueError("Optimizer clock mismatch")
-    print("Matched 32 independent updates including weights and moments", mode, flush=True)
+    if memory:
+        print("Matched 32 independent updates including slow and live weights, moments, clocks, "
+              "losses and forecasts across graph capture", mode, flush=True)
+    else:
+        print("Matched 32 independent updates including weights and moments", mode, flush=True)
 
 
-def train(out, mode, vision, parent, *, schedule=None):
+def train(out, mode, vision, parent, *, schedule=None, memory=False):
     if schedule is None:
         D.disjoint()
     else:
@@ -143,7 +222,7 @@ def train(out, mode, vision, parent, *, schedule=None):
         schedule.check()
     folder = out/"Run"
     folder.mkdir(parents=True, exist_ok=False)
-    visual, _, trainer = setup(mode, vision, parent)
+    visual, _, trainer = setup(mode, vision, parent, memory=memory)
     original = {k: v.cpu() for k, v in visual.state_dict().items()}
     bank = trainer.bank
     prior = int(bank.steps.item())
@@ -160,6 +239,8 @@ def train(out, mode, vision, parent, *, schedule=None):
     width = 2 if schedule is not None and schedule.interleave else 1
     if width == 2:
         info["interleave"] = True
+    if memory:
+        info["memory"] = MEMORY
     (folder/"info.json").write_text(json.dumps(info, indent=2)+"\n")
     horizon = saves[-1]
     n = horizon//D.LENGTH
@@ -178,6 +259,8 @@ def train(out, mode, vision, parent, *, schedule=None):
             raise ValueError("Updates lost")
         if not torch.isfinite(bank.rows).all() or not torch.isfinite(losses[:trainer.count]).all():
             raise ValueError("Non-finite training")
+        if memory:
+            save_slow(folder, tick, bank.rows[0, 0], trainer.slow)
         with (folder/f"{tick}.pt").open("xb") as file:
             torch.save(dict(mode=mode, seed=1, base_sha256=shared_vision.SHA256, tick=tick, updates=updates,
                             input_sha256=digest.hexdigest(), weights=bank.rows[0, 0].cpu(),

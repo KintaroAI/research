@@ -47,12 +47,21 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--vision", type=Path, required=True)
-    parser.add_argument("--name", required=True)
-    parser.add_argument("--directions", required=True)
-    parser.add_argument("--saves", required=True)
+    parser.add_argument("--name")
+    parser.add_argument("--directions")
+    parser.add_argument("--saves")
     parser.add_argument("--interleave", action="store_true")
+    parser.add_argument("--memory", action="store_true", help="Consolidate after each AdamW update")
+    parser.add_argument("--parity", action="store_true", help="Check the first 32 updates without training a run")
     args = parser.parse_args()
-    schedule = Schedule(args.directions, tuple(map(int, args.saves.split(","))), args.name, args.interleave)
+    schedule = None
+    if not args.parity or any((args.name, args.directions, args.saves, args.interleave)):
+        if not all((args.name, args.directions, args.saves)):
+            parser.error("Pass --name, --directions and --saves together")
+        schedule = Schedule(args.directions, tuple(map(int, args.saves.split(","))), args.name, args.interleave)
     torch.use_deterministic_algorithms(True)
     with torch.cuda.stream(torch.cuda.Stream()):
-        shift_train.train(args.out, "Pixels", args.vision, None, schedule=schedule)
+        if args.parity:
+            shift_train.parity("Pixels", args.vision, None, schedule=schedule, memory=args.memory)
+        else:
+            shift_train.train(args.out, "Pixels", args.vision, None, schedule=schedule, memory=args.memory)
