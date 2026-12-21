@@ -537,6 +537,12 @@ Compared with [vm-00238](../00238-extended-ordinary/README.md) at 1.2 million ti
 
 ## vm-00240 · One predictor for shifts and fixed substitutions
 
-[vm-00240](../00240-substitution/README.md) · [Plan](../tasks/00255-substitution.md) · [Makefile](../00240-substitution/Makefile). kept fixed substitutions after 240k ticks on right shifts alone. Substitution accuracy at +7 was 88.25% before the gap and 89.14% afterward. Of 11,602 disagreement cells solved under both histories, 11,537 were also solved at the end of the gap. A common lookup across the two latest pages can still solve both tasks.
+[vm-00240](../00240-substitution/README.md) · [Plan](../tasks/00255-substitution.md) · [Makefile](../00240-substitution/Makefile). The model kept fixed substitutions after 240k ticks on right shifts alone. Substitution accuracy at +7 was 88.25% before the gap and 89.14% afterward. Of 11,602 disagreement cells solved under both histories, 11,537 were also solved at the end of the gap. A common lookup across the two latest pages can still solve both tasks.
 
 The 500-tick alternation lasted 960k ticks with ordinary AdamW and frozen vm-00222 vision. The final 6k return measures relearning. The new `cross_data` and `cross_train` modules create fresh predictors for the single-world control and the alternating run. The `cross_eval` forecasts, `cross_scores` tables, `cross_check` audit and `cross_media` comparison use only open exams. Run `cross_retention.py` after scoring to follow identical hits. All 65 lost pairs at the end of the gap came from pages that had just changed. Every page contains exactly one of each letter, allowing a common transition lookup. Distinct stored rules remain unproven.
+
+## vm-00241 · A long absence from moving Discs
+
+[vm-00241](../00241-discs/README.md) · [Plan](../tasks/00256-discs.md) · [Makefile](../00241-discs/Makefile). The model learned rightward letter shifts and moving Discs before a 240k letter-only gap. Food accuracy at +8 fell from 55.91% to 8.59%. It returned to 48.10% after 2k Discs ticks and 49.32% after 6k. The same initial predictor and A frames as vm-00240 gave a different retention outcome. The visual weights stayed frozen.
+
+Use the original seed 1 Discs tape from vm-00196 and the frozen 80k shared vision from vm-00222. The `cross_discs` module reads food and poison at +8 across four open recordings. The `cross_retention` module pairs the same food targets through the gap and splits them by recorded turns. Of 1,145 pre-gap hits, 131 were still correct after the gap. The local template search matched 774 of the lost hits outside tolerance and missed 240. The quick rebound is compatible with residual knowledge. The fresh control saw another segment and does not identify the mechanism.
