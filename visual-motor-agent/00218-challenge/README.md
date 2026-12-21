@@ -1,6 +1,6 @@
 # vm-00218 · When do the same Transformers keep winning?
 
-**Complete, pending tag · 2026-12-20.** [Plan](../tasks/00233-challenge.md) · [Follow-up reading](../tasks/00233-memory.md) · [Model](../dev/challenge_bank.py) · [Scoring](../dev/challenge_eval.py) · [Tables](../dev/challenge_tables.py) · [Memory](../dev/challenge_memory.py) · [Makefile](Makefile)
+**Complete · 2026-12-20.** Source `exp/vm-00218` · [Plan](../tasks/00233-challenge.md) · [Follow-up reading](../tasks/00233-memory.md) · [Model](../dev/challenge_bank.py) · [Scoring](../dev/challenge_eval.py) · [Tables](../dev/challenge_tables.py) · [Memory](../dev/challenge_memory.py) · [Makefile](Makefile)
 
 **Replacing the best or the worst by prediction error showed no advantage over random replacement at the same times.** Over 395k–420k, Warm reached 15.16% on unseen +16 forecasts and Warm random reached 15.37%. Cold reached 0.35% against 0.56% for Cold random. The warm advantage over starting from scratch was much larger than the differences between replacement rules.
 
@@ -291,6 +291,8 @@ The eight lives contain 3,151,680 complete windows. Each window trains three inc
 On GPU 1 two jobs stopped with CUDA illegal memory access errors. The last complete logs were at 171k for Cold random seed 2 and 240k for Cold seed 2. We restarted each from its original initialization. We checked every earlier checkpoint, calibration and 60k training, optimizer and contest archive byte for byte. All earlier logged metrics agreed except elapsed time. The random control continued to read complete swap decisions, with an identical prefix verified against the new run.
 
 The training audit checks the choice and timing of every contest, the full update schedule, sampled pixel errors every 500 contests, frozen visual weights, starting weights and private update counts. A separate scorer recomputes hits from forecast pixels. We checked the single-model and fixed-team probes against the original active-team predictions.
+
+A clean export of `exp/vm-00218` matched the recorded source and configuration hashes, passed all 311 tests and repeated the checks on both GPUs. From the saved weights it reproduced the scored forecasts, individual memory probes and movie sources. All six summaries, six figures and four videos matched byte for byte. We repeated the evaluations from the saved checkpoints. The eight full training runs were not repeated.
 
 ## Next
 
