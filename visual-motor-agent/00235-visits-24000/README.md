@@ -1,6 +1,6 @@
 # vm-00235 · What survives 24,000 ticks away?
 
-**Complete, pending tag · 2026-12-21.** [Plan](../tasks/00250-visits-24000.md) · [Schedule](../dev/switch_train.py) · [Training](../dev/shift_train.py) · [Evaluation](../dev/shift_eval.py) · [Scoring](../dev/switch_scores.py) · [Audit](../dev/switch_check.py) · [Makefile](Makefile)
+**Complete · 2026-12-21.** Source `exp/vm-00235` · [Plan](../tasks/00250-visits-24000.md) · [Schedule](../dev/switch_train.py) · [Training](../dev/shift_train.py) · [Evaluation](../dev/shift_eval.py) · [Scoring](../dev/switch_scores.py) · [Audit](../dev/switch_check.py) · [Makefile](Makefile)
 
 **The lower joint accuracy at the final two checks was 0.29%, compared with 86.56% under strict 500-tick alternation.** The predictor fell short of the joint reliability criterion. At 480,000 ticks the +7 scores were 0.38% right, 89.73% left and 0.29% correct for both histories.
 
@@ -90,6 +90,8 @@ make verify
 ```
 
 The independent CPU audit rebuilds the training pages, checks the optimizer clocks and saved inputs, samples predictions and recounts every score from the stored forecasts.
+
+A clean export of `exp/vm-00235` matched the recorded source and configuration hashes, passed all 104 tests and repeated the training run from its registered starting state. Every checkpoint, loss trace, reconstruction and forecast matched the original. The tag also reproduced the summaries, paired decisions, figure, movie and interactive comparison.
 
 ## Next
 
