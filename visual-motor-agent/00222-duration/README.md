@@ -1,6 +1,6 @@
 # vm-00222 · Does more visual training sharpen the image?
 
-**Complete, pending tag · 2026-12-20.** [Plan](../tasks/00237-visual-duration.md) · [Training](../dev/duration_train.py) · [Measurements](../dev/duration_eval.py) · [Recount](../dev/duration_check.py) · [Makefile](Makefile)
+**Complete · 2026-12-20.** Source `exp/vm-00222` · [Plan](../tasks/00237-visual-duration.md) · [Training](../dev/duration_train.py) · [Measurements](../dev/duration_eval.py) · [Recount](../dev/duration_check.py) · [Makefile](Makefile)
 
 **More training helped, and the solid discs still look soft.** From 40k to 80k updates, mean edge error fell 8.79% and every recognition check passed. The solid food outlines recovered only 36.96% of their original contrast at 80k, up 2.57 percentage points. That missed our five-point goal for those boundaries. The same four-frame tracker got more precise, but straight-line projections were still far less accurate than with the original images.
 
@@ -83,6 +83,8 @@ The CPU recount compares the 40k results with the archived measurements, reconst
 ## Default for new three-world runs
 
 Use the frozen 80k pair with `from shared_vision import load` and `codec = load()` from `dev`. [The loader](../dev/shared_vision.py) checks the archived file and preserves the random state used to initialize new predictors. Keep each existing predictor paired with the vision weights it trained on. Further sharpness work is deferred in the [research plan](../ARCHITECTURE.md#shared-vision-for-new-three-world-experiments-2026-12-20).
+
+A clean export of `exp/vm-00222` matched the recorded source and configuration hashes, passed all 79 tests and repeated all 80k training steps. All five checkpoints, loss traces and final AdamW state matched exactly. The comparison table, gallery, figure and video matched byte for byte.
 
 ## Next · deferred
 
