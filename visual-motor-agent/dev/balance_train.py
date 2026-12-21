@@ -1,4 +1,4 @@
-"""Tasks 00264–267. Retention, acquisition and replay with a shared trained start."""
+"""Tasks 00264–267 and 00273. Retention, acquisition and replay from a shared start."""
 import argparse
 import copy
 import hashlib
@@ -16,7 +16,7 @@ import shift_train as T
 import trace_train as parent
 
 NEW = ("Standard", "Reduced", "Dual")
-ARMS = ("Quarter", *NEW, "DualReplay", "Long", "LongSlow")
+ARMS = ("Quarter", "QuarterLong", *NEW, "DualReplay", "Long", "LongSlow")
 MEMORY = ("Dual", "DualReplay", "Long")
 LIVE_HASH = "259af91b787bfc47d4dfbb591514ba90f0ba89446cc0bd26b8e10eaccb6771af"
 SLOW_HASH = "ed0474a24f6fea7be4b2acbf3963f3d6d3982a12470944b2779ff7d35fdbcaa4"
@@ -25,6 +25,10 @@ SLOW_HASH = "ed0474a24f6fea7be4b2acbf3963f3d6d3982a12470944b2779ff7d35fdbcaa4"
 def schedule(arm):
     if arm == "Quarter":
         return parent.schedule("Live")
+    if arm == "QuarterLong":
+        # vm-00249 followed by the same 760k A ticks as vm-00252.
+        letters = parent.schedule("Live")[0] + parent.schedule("Main")[0]
+        return letters, list(range(0, 1000001, 40000))
     if arm in NEW:
         return data.schedule("D", True), [0, 500, 3000, 12000, 24000, 48000, 72000, 96000]
     if arm == "DualReplay":
@@ -37,7 +41,7 @@ def schedule(arm):
 
 
 def learning_rate(arm):
-    return T.M.LR / 4 if arm in ("Quarter", "Reduced") else T.M.LR
+    return T.M.LR / 4 if arm in ("Quarter", "QuarterLong", "Reduced") else T.M.LR
 
 
 def continued(folder):
@@ -76,7 +80,7 @@ def parity_check(arm, codec, predictor, trainer, first):
     prior = int(bank.steps.item())
     net = copy.deepcopy(predictor).requires_grad_(True)
     T.M.bind(bank.rows[0,0].clone(), net.parameters())
-    rate = 7.5e-6 if arm in ("Quarter","Reduced") else 3.e-5
+    rate = 7.5e-6 if arm in ("Quarter","QuarterLong","Reduced") else 3.e-5
     opt = torch.optim.AdamW(net.parameters(), lr=rate, weight_decay=0., fused=True, capturable=True)
     offset = 0
     for p in net.parameters():
@@ -204,11 +208,17 @@ def train(out, arm, vision, tape, discs, consolidate, parity):
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
-    for key in ("out","vision","tape","discs","consolidate"):
+    for key in ("out","vision","discs"):
         p.add_argument("--"+key,type=Path,required=True)
+    p.add_argument("--tape", type=Path)
+    p.add_argument("--consolidate", type=Path)
     p.add_argument("--arm",choices=ARMS,required=True)
     p.add_argument("--parity",action="store_true")
     args = p.parse_args()
+    if args.arm == "DualReplay" and args.tape is None:
+        p.error("DualReplay requires --tape")
+    if args.arm == "Long" and args.consolidate is None:
+        p.error("Long requires --consolidate")
     parent.check_grids()
     data.check_grids()
     torch.use_deterministic_algorithms(True)

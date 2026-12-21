@@ -7,6 +7,12 @@ import balance_train as B
 
 def test_schedules():
     assert B.schedule("Quarter") == B.parent.schedule("Live")
+    episodes, times = B.schedule("QuarterLong")
+    assert episodes == [("A", i) for i in range(1920, 3920)]
+    assert times == [40000*j for j in range(26)]
+    assert episodes[:480] == B.schedule("Quarter")[0]
+    assert episodes[480:] == B.schedule("Long")[0]
+    assert "QuarterLong" not in B.MEMORY
     assert B.schedule("DualReplay") == B.parent.schedule("Replay")
     assert B.schedule("Long") == B.parent.schedule("Main")
     assert B.schedule("LongSlow") == ([],B.schedule("Long")[1])
@@ -35,7 +41,7 @@ def test_state_and_rate(monkeypatch,tmp_path,arm):
     assert info["tick"] == (240000 if arm=="Long" else 960000)
     assert torch.equal(weights,bank.rows[0,0]) and torch.equal(moments,bank.rows[0,1:])
     assert bank.steps.item() == state["updates"]
-    assert bank.opt.param_groups[0]["lr"] == (7.5e-6 if arm in ("Reduced","Quarter") else 3.e-5)
+    assert bank.opt.param_groups[0]["lr"] == (7.5e-6 if arm in ("Reduced","Quarter","QuarterLong") else 3.e-5)
     if arm in ("Dual","Long","DualReplay"):
         assert torch.equal(trainer.slow,inherited if arm=="Long" else weights.double())
     else:
