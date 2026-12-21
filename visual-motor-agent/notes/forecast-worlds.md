@@ -582,3 +582,9 @@ Replay uses the same 480 A episodes as G40. Select twelve old 500-tick Discs epi
 [vm-00247](../00247-consolidate/README.md) · [Plan](../tasks/00262-consolidate.md) · [Makefile](../00247-consolidate/Makefile). The experiment kept 54.25% food accuracy after 240k letter ticks with fast and slow weights and no replay. Slow weights alone reached 54.44% and ordinary training reached 8.64%. Both skills were already familiar.
 
 Put the trained 960k predictor in slow weights and start with a zero fast residual. Keep the ordinary AdamW state and apply the vm-00239 update after each step. The half-lives are 3,000 updates for slow transfer and 1,000 for residual decay. Of 1,145 original hits, the combined predictor retained 1,012 and G240 retained 128. The combined predictor moved about one third as far in parameter space. Compare with ordinary AdamW at a lower rate and test acquisition of a new skill before attributing the gain to separate timescales.
+
+## vm-00248 · Relearning after a million ticks of letters
+
+[vm-00248](../00248-long-gap/README.md) · [Plan](../tasks/00263-long-gap.md) · [Makefile](../00248-long-gap/Makefile). The experiment found that 750k and 1M letter ticks left identical food scores of 0.20%, yet 2k ticks back in Discs brought them to 21.97% and 4.49%. The million-tick copy reached 29.25% by 6k, ahead of both controls.
+
+Continue the 1.2M checkpoint of vm-00241 with its optimizer for 760k A ticks. At each return, copy the predictor, reset AdamW and train on the 6k Discs ticks used in vm-00242. The main run stays on A throughout. At 2k back the food scores were 48.97%, 37.84%, 21.97% and 4.49% after 240k, 500k, 750k and 1M ticks away. The last branch missed the ten-point advantage test on both absolute level and gain. The later advantage at 6k is secondary. The old controls lack the additional A experience.
