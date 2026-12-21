@@ -1,6 +1,6 @@
 # vm-00216 · Do longer lives help the Transformer bank?
 
-**Complete, pending tag · 2026-12-20.** [Task 00231](../tasks/00231-long-bank.md) · [Continuation](../dev/long_bank.py) · [Model](../dev/twenty_model.py) · [Scoring](../dev/twenty_eval.py) · [Tables](../dev/router_tables.py) · [Audit](../dev/long_check.py) · [Videos](../dev/router_media.py) · [Makefile](Makefile)
+**Complete · 2026-12-20.** Source `exp/vm-00216` · [Task 00231](../tasks/00231-long-bank.md) · [Continuation](../dev/long_bank.py) · [Model](../dev/twenty_model.py) · [Scoring](../dev/twenty_eval.py) · [Tables](../dev/router_tables.py) · [Audit](../dev/long_check.py) · [Videos](../dev/router_media.py) · [Makefile](Makefile)
 
 **Longer training did not improve the learned router on unseen combinations.** Its two-seed average fell from 15.37% to 15.09% at +16. The fixed input gate went from 16.47% to 16.96%, and Solo from 14.14% to 15.46%. None gained two percentage points in both seeds. This is a pilot.
 
@@ -205,6 +205,8 @@ make verify
 An initial resume test on the 3090 failed during CUDA graph capture before training. We switched the reference path of the test to eager execution and retained graph capture on the resumed path. The original 4090 test had already passed. Only the parity fixture changed. The original source, diff and hashes are archived with the results.
 
 The CPU audit rebuilt the optimizer state from each of the six saved prefixes, checked the next predicted choices and recounted 70 new and 92 archived forecasts. It checked restored tensors and selected IDs exactly, allowing small CPU and GPU differences on the first resumed mixing weights and losses. A separate check decoded the three videos and matched the IDs, weights and forecast panels to their sources. Full outputs are in `~/data/research/visual-motor-agent/exp_00216/`.
+
+A clean export of `exp/vm-00216` matched the recorded source and configuration hashes, passed all 261 tests and repeated the checks on both GPUs. From the saved weights it reproduced the scored forecasts, routes, retention readings, continuous choices and movie sources. The summary, three figures and three videos matched byte for byte. The six continuations were not repeated.
 
 ## Next
 
