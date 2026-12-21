@@ -600,3 +600,9 @@ The control uses the original trained weights, moments and step from vm-00241 at
 [vm-00250](../00250-third-rule/README.md) · [Plan](../tasks/00265-third-rule.md) · [Makefile](../00250-third-rule/Makefile). The experiment found fast and slow weights learned substitution quickly while retaining 51.95% food accuracy, versus 19.34% for ordinary training. All three methods lost the original shift rule.
 
 Train on vm-00240 D only, starting from the vm-00241 960k predictor. Compare Standard, Reduced and Dual on identical sequences and contexts. All methods passed 70% at the first 500-tick checkpoint and all failed joint retention. The exploratory balance_onset.py replay samples 14 states within the first episode and checks all 469 loss pairs and the endpoint against the main run. At update 96 Dual reached 77.18% on D, Reduced just 20.01%. At 96k all three gave the D answer on roughly four in five disputed cells in A histories. Matching probes on conflicting histories are essential.
+
+## vm-00251 · Fast and slow weights with stored episodes
+
+[vm-00251](../00251-dual-replay/README.md) · [Plan](../tasks/00266-dual-replay.md) · [Makefile](../00251-dual-replay/Makefile). The experiment reached 60.16% food accuracy with fast and slow weights plus replay before the last visit, versus 54.25% without replay. After that visit combined accuracy fell to 56.10% while slow weights alone scored 60.50%.
+
+DualReplay repeats the vm-00246 replay draw and schedule with the vm-00247 split. At 240k A ticks and 5k replay ticks it had 1,232 food hits versus 1,111 for Live. The last visit cost 83 combined hits. In a separate diagnostic, replay_slow.py checked 1,238 slow hits before that visit and 1,239 afterward. Read both predictors around a visit and keep the final post-visit score separate from retention before each visit. Quarter-rate replay is an open control.

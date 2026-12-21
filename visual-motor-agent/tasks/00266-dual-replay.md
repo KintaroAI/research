@@ -1,0 +1,5 @@
+# Task 00266 · Does replay add to fast and slow weights?
+
+Use the vm-00241 seed 1 predictor at 960k and its AdamW state with vm-00247 consolidation and initially zero fast weights. Use the same 480 A and twelve old Discs episodes as vm-00246, in the same order. Six 1k replay visits follow blocks of 40k A ticks, 246k total ticks. DualReplay uses the RTX 4090, the frozen vm-00222 vision model and the same single newest-window updates as before. No new Discs frames in training. Use the same eight evaluation times as vm-00246 and four open recordings, no final exam.
+
+Measure minimum pre-visit food accuracy at +8 and minimum A at +7 over all checkpoints. Require a floor within ten points of initial food and five of initial A for protection. Compare minimum food against vm-00246 Replay. To claim an added benefit over vm-00247 Live without replay, require at least five points more food at the equal-A 240k checkpoint immediately before the last visit, losing at most five points of A there. Report after-visit results separately. The replay arm has more updates than Live. One seed.

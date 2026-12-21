@@ -11,6 +11,8 @@ How to work here: [`CLAUDE.md`](CLAUDE.md) · Options, tools and pitfalls by lin
 
 ## Current state (2026-12-21)
 
+[vm-00251](00251-dual-replay/README.md) reached 60.16% food accuracy with fast and slow weights plus replay before the last visit, versus 54.25% without replay. After that visit combined accuracy fell to 56.10% while slow weights alone scored 60.50%.
+
 [vm-00250](00250-third-rule/README.md) found fast and slow weights learned substitution quickly while retaining 51.95% food accuracy, versus 19.34% for ordinary training. All three methods lost the original shift rule.
 
 [vm-00249](00249-quarter/README.md) found that quarter-rate AdamW kept food accuracy at 54.35% after 240k familiar letter ticks. Fast and slow weights reached 54.25% and ordinary full-rate training reached 8.64%.
@@ -782,6 +784,7 @@ of, reward. Then test whether that knowledge helps it learn the task.
 | [00248](00248-long-gap/README.md) | Seed 1, extend ordinary letter practice by 760k ticks and test independent 6k Discs returns after 500k, 750k and 1M away (task 00263). | Complete (2026-12-21, `exp/vm-00248`) | The 1M branch missed the 2k relearning threshold. Its 2k score had fallen 44.48 points from the 240k reference. At 6k it scored 29.25% versus 4.49% and 1.07% for controls. |
 | [00249](00249-quarter/README.md) | Seed 1, ordinary AdamW at 0.0000075 through 240k ticks of the familiar shift (task 00264). | Complete (2026-12-21, `exp/vm-00249`) | Both protection and competitiveness passed. Two food hits separated quarter rate from fast and slow weights. The simpler control reproduced the retention result. |
 | [00250](00250-third-rule/README.md) | Seed 1, ordinary, quarter-rate and fast plus slow AdamW on 96k ticks of a third rule (task 00265). | Complete (2026-12-21, `exp/vm-00250`) | By update 96, fast and slow reached 77.18% substitution versus 20.01% at quarter rate. All cleared 70% by 500 ticks. Joint letter accuracy stayed below 1% at the endpoint. |
+| [00251](00251-dual-replay/README.md) | Seed 1, six replay visits totaling 6k old Discs ticks during 240k ticks of A, with fast and slow weights (task 00266). | Complete, pending tag (2026-12-21) | The minimum pre-visit score was 56.98%, versus 41.65% with ordinary replay. The 5.91-point gain over Live before the last visit passes the planned test by 0.91 points on one seed. |
 
 ## Open Questions
 
