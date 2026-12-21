@@ -742,7 +742,7 @@ of, reward. Then test whether that knowledge helps it learn the task.
 | [00234](00234-visits-4000/README.md) | Visits of 4000 ticks (task 00249). | Complete (2026-12-21, `exp/vm-00234`) | At 480,000 ticks, 72.65% right and 89.56% left at +7. Joint accuracy was 71.76%. The lower paired score at the final two checks was 57.76%. |
 | [00235](00235-visits-24000/README.md) | Visits of 24000 ticks (task 00250). | Complete (2026-12-21, `exp/vm-00235`) | At 480,000 ticks, 0.38% right and 89.73% left at +7. Joint accuracy was 0.29%. The lower paired score at the final two checks was 0.29%. |
 | [00236](00236-irregular/README.md) | Irregular visits (task 00251). | Complete (2026-12-21, `exp/vm-00236`) | At 480,000 ticks, 89.21% right and 89.24% left at +7. Joint accuracy was 86.66%. The lower paired score at the final two checks was 86.66%. |
-| [00237](00237-memory/README.md) | Fast decay and slow consolidation (task 00252). | Complete, pending tag (2026-12-21) | At 480,000 ticks, 0.29% right and 89.96% left at +7. Joint accuracy was 0.20%. The lower paired score at the final two checks was 0.20%. |
+| [00237](00237-memory/README.md) | Fast decay and slow consolidation (task 00252). | Complete (2026-12-21, `exp/vm-00237`) | At 480,000 ticks, 0.29% right and 89.96% left at +7. Joint accuracy was 0.20%. The lower paired score at the final two checks was 0.20%. |
 
 ## Open Questions
 

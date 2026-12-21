@@ -1,6 +1,6 @@
 # vm-00237 · Does decay toward slow weights help?
 
-**Complete, pending tag · 2026-12-21.** [Plan](../tasks/00252-memory.md) · [Schedule](../dev/switch_train.py) · [Training](../dev/shift_train.py) · [Evaluation](../dev/shift_eval.py) · [Scoring](../dev/switch_scores.py) · [Audit](../dev/switch_check.py) · [Makefile](Makefile)
+**Complete · 2026-12-21.** Source `exp/vm-00237` · [Plan](../tasks/00252-memory.md) · [Schedule](../dev/switch_train.py) · [Training](../dev/shift_train.py) · [Evaluation](../dev/shift_eval.py) · [Scoring](../dev/switch_scores.py) · [Audit](../dev/switch_check.py) · [Makefile](Makefile)
 
 **The lower joint score across the final two saves was 0.20% with fast and slow weights, versus 57.76% with ordinary training.** The predictor fell short of the joint reliability criterion. At 480,000 ticks the +7 scores were 0.29% right, 89.96% left and 0.20% correct for both histories.
 
@@ -92,6 +92,8 @@ make verify
 ```
 
 The independent CPU audit rebuilds the training pages, checks the optimizer clocks and saved inputs, samples predictions and recounts every score from the stored forecasts.
+
+A clean export of `exp/vm-00237` matched the recorded source and configuration hashes, passed all 110 tests and repeated the training run from its registered starting state. Every checkpoint, loss trace, reconstruction and forecast matched the original. The tag also reproduced the summaries, paired decisions, figure, movie and interactive comparison.
 
 ## Next
 
