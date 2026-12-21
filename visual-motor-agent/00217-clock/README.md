@@ -1,6 +1,6 @@
 # vm-00217 · A random pair for sixteen ticks
 
-**Complete, pending tag · 2026-12-20.** [Task 00232](../tasks/00232-clock.md) · [Training](../dev/clock_bank.py) · [Scoring](../dev/clock_eval.py) · [Tables](../dev/clock_tables.py) · [Audit](../dev/clock_check.py) · [Videos](../dev/clock_media.py) · [Makefile](Makefile)
+**Complete · 2026-12-20.** Source `exp/vm-00217` · [Task 00232](../tasks/00232-clock.md) · [Training](../dev/clock_bank.py) · [Scoring](../dev/clock_eval.py) · [Tables](../dev/clock_tables.py) · [Audit](../dev/clock_check.py) · [Videos](../dev/clock_media.py) · [Makefile](Makefile)
 
 **A random pair for 16 ticks kept up with the learned router.** The two-seed averages at +16 on unseen combinations were 16.01% for Clock and 15.37% for Learned over 35k–60k. By 455k–480k they were 15.28% and 15.09%. The two seeds favored different methods late. Neither had a two-point advantage over the other in both seeds.
 
@@ -161,6 +161,8 @@ make verify
 For an early reading while training continues, wait for both `Clock_s*/ready_60000` files and use `ENDS=60000` with the scoring, table, check and media targets. Then use `ENDS=480000` for those targets to complete the second reading. The 480k comparison needs vm-00216. The 60k comparison only needs the earlier controls. We used this staged procedure.
 
 On each GPU, the trainer matched 42 direct steps, including the private optimizer states. The CPU audit regenerated the schedules and rescored 128 Clock archives containing 1,179,648 forecast frames. The 56 archives in the early reading are included in that total. The independent reading also covered the comparison tables, and decoded video checks compared the predictor lights and forecast panels with the saved data. Full outputs are in `~/data/research/visual-motor-agent/exp_00217/`.
+
+A clean export of `exp/vm-00217` matched the recorded source and configuration hashes, passed all 274 tests and repeated the checks on both GPUs. From the saved weights it reproduced the scored forecasts, routes, retention readings, continuous choices and movie sources. Both summaries, four figures and six videos matched byte for byte. The two training runs were not repeated.
 
 ## Next
 
