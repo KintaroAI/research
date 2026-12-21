@@ -1,6 +1,6 @@
 # vm-00243 · Do letter shifts survive a long stretch of Discs?
 
-**Complete, pending tag · 2026-12-21.** [Plan](../tasks/00258-reverse-gap.md) · [Training](../dev/recall_train.py) · [Forecasts](../dev/cross_eval.py) · [Scoring](../dev/recall_scores.py) · [Audit](../dev/recall_check.py) · [Makefile](Makefile)
+**Complete · 2026-12-21.** Source `exp/vm-00243` · [Plan](../tasks/00258-reverse-gap.md) · [Training](../dev/recall_train.py) · [Forecasts](../dev/cross_eval.py) · [Scoring](../dev/recall_scores.py) · [Audit](../dev/recall_check.py) · [Makefile](Makefile)
 
 **Discs practice also displaced the letter skill.** After 240k ticks watching only moving Discs, exact letter accuracy seven frames ahead fell from 88.09% to 2.75%. The predictor still located 59.23% of food centers within two pixels at +8. From 96k onward it produced zero fully correct pages out of 896 at each check.
 
@@ -62,6 +62,8 @@ make verify
 ```
 
 The independent CPU audit reconstructs training inputs and checkpoint clocks, checks parent weights and optimizer state, samples predictions and recounts the open forecasts. This is a one-seed exploratory comparison.
+
+A clean export of `exp/vm-00243` matched the recorded source and configuration hashes and passed all 125 tests. We repeated the training from the registered starting states and matched all checkpoints and training traces byte for byte. Replaying all forecasts from that code matched the original pixels exactly. The independent audit passed and the summary, figure, video and interactive gallery were reproduced byte for byte.
 
 ## Next
 
