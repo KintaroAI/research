@@ -1,6 +1,6 @@
 # vm-00229 · Can switching every 500 ticks teach both directions?
 
-**Complete, pending tag · 2026-12-21.** [Plan](../tasks/00244-alternate.md) · [Schedule](../dev/switch_train.py) · [Training](../dev/shift_train.py) · [Evaluation](../dev/shift_eval.py) · [Scoring](../dev/switch_scores.py) · [Audit](../dev/switch_check.py) · [Makefile](Makefile)
+**Complete · 2026-12-21.** Source `exp/vm-00229` · [Plan](../tasks/00244-alternate.md) · [Schedule](../dev/switch_train.py) · [Training](../dev/shift_train.py) · [Evaluation](../dev/shift_eval.py) · [Scoring](../dev/switch_scores.py) · [Audit](../dev/switch_check.py) · [Makefile](Makefile)
 
 **After 96k ticks the predictor still favored the most recent direction.** Over one 500-tick leftward episode, rightward accuracy fell from 25.84% to 10.72% while leftward accuracy rose from 11.26% to 27.51%. At the end only 54 of 14,336 cells (0.38%) were correct for both histories.
 
@@ -86,6 +86,8 @@ make verify
 ```
 
 The independent CPU audit rebuilds the training pages, checks the optimizer clocks and saved inputs, samples predictions and recounts every score from the stored forecasts.
+
+A clean export of `exp/vm-00229` matched the recorded source and configuration hashes, passed all 97 tests and repeated the training run from its registered starting state. Every checkpoint, loss trace, reconstruction and forecast matched the original. The tag also reproduced the summaries, paired decisions, figure, movie and interactive comparison.
 
 ## Next
 
