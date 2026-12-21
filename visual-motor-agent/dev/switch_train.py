@@ -15,6 +15,7 @@ class Schedule:
     directions: str
     saves: tuple
     name: str
+    interleave: bool = False
 
     def first(self, index):
         if not 0 <= index < len(self.directions):
@@ -33,6 +34,9 @@ class Schedule:
                 or self.saves[0] != 0 or self.saves[-1] != D.LENGTH*len(self.directions)
                 or any(t % D.LENGTH for t in self.saves)):
             raise ValueError("Invalid direction schedule or checkpoint")
+        if self.interleave and (self.directions != "RL" * (len(self.directions)//2)
+                                or any(t % (2*D.LENGTH) for t in self.saves)):
+            raise ValueError("Interleaving requires complete pairs of right and left episodes")
         boards = [self.first(i) for i in range(len(self.directions))]
         boards.extend(D.exam("right")["history"][0, :, -1])
         if len({np.roll(b, -int(b.argmin())).tobytes() for b in boards}) != len(boards):
@@ -46,8 +50,9 @@ if __name__ == "__main__":
     parser.add_argument("--name", required=True)
     parser.add_argument("--directions", required=True)
     parser.add_argument("--saves", required=True)
+    parser.add_argument("--interleave", action="store_true")
     args = parser.parse_args()
-    schedule = Schedule(args.directions, tuple(map(int, args.saves.split(","))), args.name)
+    schedule = Schedule(args.directions, tuple(map(int, args.saves.split(","))), args.name, args.interleave)
     torch.use_deterministic_algorithms(True)
     with torch.cuda.stream(torch.cuda.Stream()):
         shift_train.train(args.out, "Pixels", args.vision, None, schedule=schedule)

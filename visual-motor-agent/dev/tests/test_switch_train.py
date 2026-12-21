@@ -27,3 +27,14 @@ def test_same_boards_and_unchanged_blocked_schedule():
 def test_reject_invalid_schedule(directions, saves):
     with pytest.raises(ValueError):
         Schedule(directions, saves, "Test").check()
+
+
+def test_live_streams_use_the_original_episodes():
+    plan = Schedule("RLRL", (0, 1000, 2000), "Two streams", True)
+    plan.check()
+    sequential = Schedule("RLRL", (0, 1000, 2000), "One stream")
+    for i in range(4):
+        np.testing.assert_array_equal(plan.episode(i), sequential.episode(i))
+    for dirs, times in (("RRLL", (0, 1000, 2000)), ("RLRL", (0, 500, 2000)), ("RLR", (0, 1000, 1500))):
+        with pytest.raises(ValueError):
+            Schedule(dirs, times, "Invalid", True).check()

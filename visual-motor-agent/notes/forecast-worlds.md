@@ -466,3 +466,13 @@ At 95.5k ticks the rightward test scored 25.84% and leftward 11.26%. After one l
 [vm-00230](../00230-long-alternation/README.md) · [Plan](../tasks/00245-long-alternation.md) · [Makefile](../00230-long-alternation/Makefile). The run alternated every 500 ticks for 480k ticks. At 480,000 ticks, 88.58% right and 88.67% left at +7. Joint accuracy was 86.56%.
 
 The lower of the last two joint scores was 86.18 percentage points higher than at 96k. This is a material gain under the planned comparison. The model saw more fresh grids as well as more updates. A change here cannot be attributed to either factor alone.
+
+## vm-00231 · Does alternating after each update help?
+
+[vm-00231](../00231-interleave/README.md) · [Plan](../tasks/00246-interleave.md) · [Makefile](../00231-interleave/Makefile). The run alternated updates between two live streams. Joint success at 96k rose from 0.38% to 50.71% in this comparison. At 480,000 ticks, 89.15% right and 89.20% left at +7. Joint accuracy was 86.80%.
+
+At 96,000 ticks paired accuracy was 50.71% against 0.38% in [vm-00229](../00229-alternate/README.md). The result is a material gain. At 480,000 ticks paired accuracy was 86.80% against 86.56% in [vm-00230](../00230-long-alternation/README.md). The result is below the ten-point margin for a material difference.
+
+Both comparisons use equal numbers of windows at the shared endpoint. The two final checks here both follow a left update, a thousand ticks apart. They measure stability across recent training, without comparing opposite visit endings. Device-dependent numerical differences may also affect the trajectory. Treat any difference below ten points as inconclusive.
+
+With both adjacent checks required, 96,000 ticks passed reliability and failed the strong criterion. 480,000 ticks passed reliability and passed the strong criterion.

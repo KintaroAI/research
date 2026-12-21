@@ -11,7 +11,7 @@ import shift_check as C
 import switch_check as A
 
 
-def stream(folder, directions):
+def stream(folder, directions, interleave=False):
     episodes = []
     for i, direction in enumerate(directions):
         board = np.random.default_rng([241, 1, i]).permutation(16).astype(np.uint8)
@@ -20,6 +20,8 @@ def stream(folder, directions):
         episodes.append(pages[(np.arange(500)//7) % 16])
     hashes = np.array([list(hashlib.sha256(x).digest()) for x in episodes], np.uint8)
     starts = np.flatnonzero(np.arange(len(directions)*500) % 500 <= 468)
+    if interleave:
+        starts = starts.reshape(-1, 2, 469).transpose(0, 2, 1).ravel()
     losses = np.arange(starts.size*2, dtype=np.float32).reshape(-1, 2)
     trace = dict(starts=starts, losses=losses, sha256=hashes)
     np.savez(folder / "training.npz", **trace)
@@ -58,9 +60,39 @@ def test_bad_schedules(directions, saves):
         A.schedule(directions, saves)
 
 
-def test_training_rejects_metadata_and_clock_drift(tmp_path, monkeypatch):
-    directions, saves = "RL", [0, 500, 1000]
-    frames, trace = stream(tmp_path, directions)
+@pytest.mark.parametrize("directions,saves", [
+    ("LRLR", (0, 1000, 2000)), ("RLLR", (0, 1000, 2000)),
+    ("RLR", (0, 1000, 1500)), ("RLRL", (0, 500, 2000)),
+])
+def test_interleaving_requires_complete_right_left_pairs(directions, saves):
+    A.schedule(directions, saves)
+    with pytest.raises(ValueError, match="complete RL pairs"):
+        A.schedule(directions, saves, interleave=True)
+
+
+def test_interleaved_training_rejects_swapped_or_blocked_updates(tmp_path):
+    directions, saves = "RLRLRL", (0, 1000, 3000)
+    _, trace = stream(tmp_path, directions, interleave=True)
+    starts = trace["starts"]
+    assert starts[:4].tolist() == [0, 500, 1, 501]
+    assert starts[936:940].tolist() == [468, 968, 1000, 1500]
+    A.training(tmp_path, directions, saves, interleave=True)
+    with pytest.raises(AssertionError):
+        A.training(tmp_path, directions, saves)
+    starts[[940, 941]] = starts[[941, 940]]
+    np.savez(tmp_path / "training.npz", **trace)
+    with pytest.raises(AssertionError):
+        A.training(tmp_path, directions, saves, interleave=True)
+    stream(tmp_path, directions)
+    with pytest.raises(AssertionError):
+        A.training(tmp_path, directions, saves, interleave=True)
+
+
+@pytest.mark.parametrize("interleave", [False, True])
+def test_training_rejects_metadata_and_clock_drift(tmp_path, monkeypatch, interleave):
+    episodes = 2 if interleave else 1
+    directions, saves = "RL"*episodes, [0, 500*episodes, 1000*episodes]
+    frames, trace = stream(tmp_path, directions, interleave)
     model = SimpleNamespace(cfg={"tiny": True}, predictor=torch.nn.Linear(2, 1))
     monkeypatch.setattr(C.F, "PARAMETERS", 3)
     monkeypatch.setattr(C.F, "INITIAL", C.F.digest(np.zeros(3, np.float32)))
@@ -68,8 +100,8 @@ def test_training_rejects_metadata_and_clock_drift(tmp_path, monkeypatch):
 
     def replay(net, mode, observed, loss):
         i = len(called)
-        np.testing.assert_array_equal(observed, frames[i, :32])
-        np.testing.assert_array_equal(loss, trace["losses"][i*469])
+        np.testing.assert_array_equal(observed, frames[i*episodes, :32])
+        np.testing.assert_array_equal(loss, trace["losses"][i*episodes*469])
         assert mode == "Pixels" and net.predictor.weight.eq(i).all()
         called.append(i)
 
@@ -77,21 +109,25 @@ def test_training_rejects_metadata_and_clock_drift(tmp_path, monkeypatch):
     info = dict(name="Test", seed=1, mode="Pixels", directions=directions, saves=saves,
                 model=model.cfg, prior_updates=0, tests=["right", "left"], lr=3.e-5,
                 base_sha256=C.F.SHA256, initial_sha256=C.F.INITIAL)
+    if interleave:
+        info["interleave"] = True
     (tmp_path / "info.json").write_text(json.dumps(info))
     for i, tick in enumerate(saves):
-        state = dict(seed=1, mode="Pixels", tick=tick, updates=i*469, base_sha256=C.F.SHA256,
+        state = dict(seed=1, mode="Pixels", tick=tick, updates=i*episodes*469, base_sha256=C.F.SHA256,
                      weights=torch.full((3,), float(i)), moments=torch.full((2, 3), float(i)),
-                     input_sha256=hashlib.sha256(frames[:i]).hexdigest())
+                     input_sha256=hashlib.sha256(frames[:i*episodes]).hexdigest())
         torch.save(state, tmp_path / f"{tick}.pt")
-    A.run(tmp_path, model, directions, saves)
+    A.run(tmp_path, model, directions, saves, interleave)
     assert called == [0, 1]
+    with pytest.raises(ValueError, match="interleave"):
+        A.run(tmp_path, model, directions, saves, not interleave)
     with pytest.raises(ValueError, match="directions"):
-        A.run(tmp_path, model, "LR", saves)
+        A.run(tmp_path, model, "LR", saves, interleave)
     called.clear()
     state["updates"] = 469
-    torch.save(state, tmp_path / "1000.pt")
+    torch.save(state, tmp_path / f"{saves[-1]}.pt")
     with pytest.raises(ValueError, match="clock"):
-        A.run(tmp_path, model, directions, saves)
+        A.run(tmp_path, model, directions, saves, interleave)
 
 
 def test_common_answer_vs_joint_success_and_legibility():

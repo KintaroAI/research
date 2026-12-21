@@ -20,20 +20,28 @@ from folio_check import require
 TESTS = ("right", "left")
 
 
-def schedule(directions, saves):
+def schedule(directions, saves, interleave=False):
     require(set(directions) == {"R", "L"}, "Expected a schedule of R and L episodes")
     require(len(saves) >= 3 and saves[0] == 0 and saves[-1] == 500*len(directions)
             and all(a < b and b % 500 == 0 for a, b in zip(saves, saves[1:])),
             "Expected increasing saves from zero through the last episode")
+    if interleave:
+        require(directions == "RL"*(len(directions)//2) and all(t % 1000 == 0 for t in saves),
+                "Interleaving requires complete RL pairs and saves after both episodes")
 
 
-def training(folder, directions, saves):
+def training(folder, directions, saves, interleave=False):
     """Rebuild the stream without using the trainer's episode generator."""
-    schedule(directions, saves)
+    schedule(directions, saves, interleave)
     with np.load(folder / "training.npz", allow_pickle=False) as archive:
         starts, losses, hashes = (archive[key] for key in ("starts", "losses", "sha256"))
     n = len(directions)
-    expected = (500*np.arange(n)[:, None]+np.arange(469)).ravel()
+    if interleave:
+        # Decode each optimizer step as a pair number, a window offset and a stream.
+        pair, step = np.divmod(np.arange(n*469), 938)
+        expected = 1000*pair + 500*(step % 2) + step//2
+    else:
+        expected = (500*np.arange(n)[:, None]+np.arange(469)).ravel()
     np.testing.assert_array_equal(starts, expected, strict=True)
     require(losses.shape == (n*469, 2) and losses.dtype == np.float32
             and np.isfinite(losses).all() and (losses >= 0).all(), "Invalid loss trace")
@@ -46,6 +54,7 @@ def training(folder, directions, saves):
         boards.append(frames[0].copy())
         tick = 500*i
         if tick in saves:
+            # Hashes stay in episode order. The next update after a pair starts on the right.
             prefixes[tick] = stream.hexdigest()
             probes[tick] = frames[:32].copy(), losses[i*469]
         stream.update(frames)
@@ -54,15 +63,16 @@ def training(folder, directions, saves):
     return prefixes, probes
 
 
-def run(folder, model, directions, saves):
+def run(folder, model, directions, saves, interleave=False):
     info = json.loads((folder / "info.json").read_text())
     require(isinstance(info.get("name"), str) and info["name"].strip(), "Missing run name")
+    require(info.get("interleave", False) is interleave, "Wrong training metadata for interleave")
     expected = dict(mode="Pixels", seed=1, base_sha256=C.F.SHA256, initial_sha256=C.F.INITIAL,
                     directions=directions, saves=list(saves), tests=list(TESTS), prior_updates=0,
                     lr=3.e-5, model=model.cfg)
     for key, value in expected.items():
         require(info.get(key) == value, f"Wrong training metadata for {key}")
-    prefixes, probes = training(folder, directions, saves)
+    prefixes, probes = training(folder, directions, saves, interleave)
     previous = None
     for tick in saves:
         weights, previous = C.checkpoint(folder, "Pixels", tick, 0, prefixes[tick], previous)
@@ -157,11 +167,11 @@ def pairs(outputs, scores, saves):
     return dict(saves=list(saves), horizon=7, results=rows, decision=decision(rows, saves))
 
 
-def check(out, vision, directions, saves):
-    schedule(directions, saves)
+def check(out, vision, directions, saves, interleave=False):
+    schedule(directions, saves, interleave)
     folder = out / "Run"
     model = C.F.initial(vision)
-    run(folder, model, directions, saves)
+    run(folder, model, directions, saves, interleave)
     summary = json.loads((out / "summary.json").read_text())
     scores = summary.pop("results")
     require(summary == dict(mode="Pixels", tests=list(TESTS), saves=list(saves), letters=C.LETTERS,
@@ -182,6 +192,8 @@ if __name__ == "__main__":
     for name in ("out", "vision"):
         parser.add_argument("--"+name, type=Path, required=True)
     parser.add_argument("--directions", required=True)
+    parser.add_argument("--interleave", action="store_true",
+                        help="Check right then left updates at each offset of each pair")
     parser.add_argument("--saves", type=lambda s: tuple(map(int, s.split(","))), required=True)
     torch.set_num_threads(2)
     check(**vars(parser.parse_args()))

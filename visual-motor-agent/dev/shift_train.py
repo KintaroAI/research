@@ -157,11 +157,16 @@ def train(out, mode, vision, parent, *, schedule=None):
     if schedule is not None:
         saves = schedule.saves
         info.update(saves=saves, directions=schedule.directions, name=schedule.name, tests=["right", "left"])
+    width = 2 if schedule is not None and schedule.interleave else 1
+    if width == 2:
+        info["interleave"] = True
     (folder/"info.json").write_text(json.dumps(info, indent=2)+"\n")
     horizon = saves[-1]
     n = horizon//D.LENGTH
     starts = np.arange(horizon)
     starts = starts[starts % D.LENGTH < STEPS]
+    if width == 2:
+        starts = starts.reshape(-1, width, STEPS).transpose(0, 2, 1).reshape(-1)
     losses = bank.rows.new_empty((len(starts), 2))
     hashes = np.empty((n, 32), np.uint8)
     digest = hashlib.sha256()
@@ -180,16 +185,22 @@ def train(out, mode, vision, parent, *, schedule=None):
 
     save(0)
     start = time.monotonic()
-    for e in range(n):
-        ids = D.episode(offset+e) if schedule is None else schedule.episode(e)
-        hashes[e] = np.frombuffer(hashlib.sha256(ids).digest(), np.uint8)
-        digest.update(ids)
-        frames = inputs(mode, ids, "cuda")
+    for first in range(0, n, width):
+        streams = []
+        for e in range(first, first+width):
+            ids = D.episode(offset+e) if schedule is None else schedule.episode(e)
+            hashes[e] = np.frombuffer(hashlib.sha256(ids).digest(), np.uint8)
+            digest.update(ids)
+            streams.append(inputs(mode, ids, "cuda"))
+        # Each stream contributes its newest 32-frame window exactly once.
         for j in range(STEPS):
-            i = trainer.count
-            row = trainer.step(frames[None, j:j+32])
-            losses[i].copy_(row[2:4] if mode == "Pixels" else row)
-        tick = (e+1)*D.LENGTH
+            for k, frames in enumerate(streams):
+                i = trainer.count
+                if starts[i] != (first+k)*D.LENGTH+j:
+                    raise ValueError("Unexpected training window")
+                row = trainer.step(frames[None, j:j+32])
+                losses[i].copy_(row[2:4] if mode == "Pixels" else row)
+        tick = (first+width)*D.LENGTH
         if tick in saves:
             save(tick)
         if tick % 1000 == 0:
