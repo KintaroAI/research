@@ -1,6 +1,6 @@
 # vm-00231 · Does alternating after each update help?
 
-**Complete, pending tag · 2026-12-21.** [Plan](../tasks/00246-interleave.md) · [Schedule](../dev/switch_train.py) · [Training](../dev/shift_train.py) · [Evaluation](../dev/shift_eval.py) · [Scoring](../dev/switch_scores.py) · [Audit](../dev/switch_check.py) · [Makefile](Makefile)
+**Complete · 2026-12-21.** Source `exp/vm-00231` · [Plan](../tasks/00246-interleave.md) · [Schedule](../dev/switch_train.py) · [Training](../dev/shift_train.py) · [Evaluation](../dev/shift_eval.py) · [Scoring](../dev/switch_scores.py) · [Audit](../dev/switch_check.py) · [Makefile](Makefile)
 
 **Alternating after each update led to much earlier success on this run.** At 96k ticks the predictor got 50.71% of cells right under both histories, versus 0.38% for 500-tick visits. By 480k the gap was just 0.24 percentage points. Two live streams made early learning easier here, with no clear advantage in final accuracy.
 
@@ -120,6 +120,8 @@ make verify
 ```
 
 The independent CPU audit rebuilds the training pages, checks the optimizer clocks and saved inputs, samples predictions and recounts every score from the stored forecasts.
+
+A clean export of `exp/vm-00231` matched the recorded source and configuration hashes, passed all 104 tests and repeated the training run from its registered starting state. Every checkpoint, loss trace, reconstruction and forecast matched the original. The tag also reproduced the summaries, paired decisions, figure, movie and interactive comparison.
 
 ## Next
 
