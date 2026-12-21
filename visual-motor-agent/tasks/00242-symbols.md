@@ -1,0 +1,7 @@
+# Task 00242 · Direct letters against rendered pages
+
+Repeat [task 00241](00241-shift.md) on the same training and held-out permutations, with the same schedule, seed, predictor weights, 45,024 online updates, checkpoints and acquisition criteria. Replace learned visual encoding and decoding with a fixed character interface. Do not train new visual weights.
+
+One-hot encode each of 16 letters in each cell. Stack four consecutive frames in order to make 64 channels, preserving the 4 × 4 grid and all predictor shapes. Use the same sum of latent and rendered pixel squared errors. Render a code as the mean of the 16 glyphs plus the weighted sum of their deviations from that mean. On a one-hot vector this recovers the exact glyph. The raw output is continuous, with no hard symbol selection inside training. Also record argmax against 16 letters as a separate readout. The shared 65-glyph external reader on rendered images stays primary.
+
+Compare the 48k +7 external accuracy and clarity between the two interfaces. Count an advantage if both are ahead by at least two percentage points. Check paired counts over identical cells. The comparison changes input and output mappings and the geometry of the objective. It cannot isolate encoder from decoder. Compare guesses on the first new page, persistence and the inverse rule. This is a diagnostic for this small world, not a language benchmark.

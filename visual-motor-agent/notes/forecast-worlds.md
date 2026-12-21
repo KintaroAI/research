@@ -440,3 +440,10 @@ Shuffling Coop changed 71.65% of active uses, flipped 5.30% and 5.41% of individ
 
 - `shift_data.py` defines the boards. `shift_train.py` uses one fresh predictor and the existing flat AdamW implementation. `shift_eval.py` freezes it and saves all eight forecasts. `shift_scores.py` counts hits at +7, onset and +1. `shift_check.py` independently rebuilds traces, cases and scores. `shift_media.py` renders a movie and standalone gallery.
 - After 48k ticks the +7 score reached 80.93%, with 529 of 896 pages exactly correct. At onset it reached 51.01%. A phase average masks the range from 4.64% to 100% at +7. The true-clip hit rate averaged 89.57%. Even with incomplete reconstruction this predictor acquired a measurable skill. This test uses a deterministic permutation with no language modeling.
+
+## vm-00227 · Direct letter codes
+
+[Report](../00227-symbols/README.md) · [Task 00242](../tasks/00242-symbols.md) · [Makefile](../00227-symbols/Makefile). Use `shift_train.py --mode Symbols` on the same boards with the same Transformer initialization. The 64 channels at each location represent four consecutive one-hot letter vectors. The fixed linear rendering of glyph deviations around the mean is differentiable. Call `shift_check.py --pixels` with the original vm-00226 run for matched counts.
+
+- At 48k the shared glyph reader recovered 7.41% at +7, below Pixels at 80.93%. Raw argmax matches reached 1.24%. The previous page continued to dominate many guesses. At age zero the repeated clip can give an apparent inverse shift by copying the previous tick. A match with the opposite rule alone is inconclusive.
+- The direct path changes code geometry, input processing and the mapping of prediction error into gradients. A single run cannot establish an inherent disadvantage for categorical input. In particular this compares two interfaces under a shared regression setup, without a categorical cross-entropy objective.

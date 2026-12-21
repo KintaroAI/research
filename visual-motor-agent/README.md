@@ -11,6 +11,8 @@ How to work here: [`CLAUDE.md`](CLAUDE.md) · Options, tools and pitfalls by lin
 
 ## Current state (2026-12-21)
 
+[vm-00227](00227-symbols/README.md) compared the same page shifts through frozen vision and direct one-hot letter codes. The common pixel reader scored 80.93% versus 7.41% at +7. Reading the raw letter scores by argmax gave 1.24%. The direct path reproduced supplied characters perfectly, but it struggled to forecast the change.
+
 [vm-00226](00226-shift/README.md) learned to predict a deterministic shift through the frozen visual system. At 48k, one Transformer got 80.93% of letters right at +7 on unseen permutations, with 529 of 896 pages entirely correct. On the first tick a new page appeared, accuracy was 51.01%. The phase within a four-frame clip still matters.
 
 [vm-00225](00225-hold/README.md) held each 16-character page for seven ticks. On the same unseen Page targets, true-clip reconstruction rose from 21.30% to 89.79%. Forecast accuracy fell from 4.99% to 3.56% after 48k ticks. In six out of seven phases the next frame repeats the last page, so a +1 score can reward copying.
@@ -710,6 +712,7 @@ of, reward. Then test whether that knowledge helps it learn the task.
 | [00224](00224-folio/README.md) | One Transformer on Text alone, printing one new character or all 16 per frame (task 00239). | Complete (2026-12-20, `exp/vm-00224`) | Over 4,096 new cells the two forecasts got 258 and 216 right, of which 40 and 90 also passed clarity. The reader marked 90.43% of Page guesses as lowercase ‘o’. No intact page survived even when the correct frames were supplied. |
 | [00225](00225-hold/README.md) | One Transformer and a seven-tick hold per 16-character page, seed 1 (task 00240). | Complete (2026-12-21, `exp/vm-00225`) | After 45,024 updates, +7 accuracy on the next page was 3.56% against 4.97% for copy and 14.64% for space. At +1 the model scored 76.79% against 86.42% for copy. Temporal repetition improved reconstruction, with no benefit for predicting unseen letters. |
 | [00226](00226-shift/README.md) | One Transformer on predictable letter shifts through frozen vision, seed 1 (task 00241). | Complete (2026-12-21, `exp/vm-00226`) | At +7 the rightward shift reached 80.93% exact, 77.02% clear and correct, against 6.25% expected for uniform guessing. True-clip reconstruction reached 89.57%. The rule was learned well enough for a retention test. |
+| [00227](00227-symbols/README.md) | The same shift with direct character input, seed 1 (task 00242). | Complete, pending tag (2026-12-21) | Pixels won the paired comparison at 48k, with 10,593 cells right only through vision and 53 right only through direct letters. Only Pixels qualified for reversal. A shared architecture need not learn equally well in different code spaces. |
 
 ## Open Questions
 
