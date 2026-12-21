@@ -1,6 +1,6 @@
 # vm-00228 · Does a learned direction survive the opposite world?
 
-**Complete, pending tag · 2026-12-21.** [Plan](../tasks/00243-reverse.md) · [Parent](../00226-shift/README.md) · [Training](../dev/shift_train.py) · [Scoring](../dev/shift_scores.py) · [Audit](../dev/shift_check.py) · [Makefile](Makefile)
+**Complete · 2026-12-21.** Source `exp/vm-00228` · [Plan](../tasks/00243-reverse.md) · [Parent](../00226-shift/README.md) · [Training](../dev/shift_train.py) · [Scoring](../dev/shift_scores.py) · [Audit](../dev/shift_check.py) · [Makefile](Makefile)
 
 **One Transformer learned each direction in turn and lost the other.** After 48k ticks of leftward motion, rightward accuracy dropped from 80.93% to 0.26%. Just 6k ticks back on the right brought it to 85.34%, while leftward accuracy fell from 84.47% to 0.27%. The recovery was fast. We found no checkpoint where the model could predict both directions well.
 
@@ -116,6 +116,8 @@ for tick, direction in ((0, 1), (48000, -1), (54000, 1)):
     elif tick == 54000:
         print([paired(x, y) for x, y in zip(before, hits)])
 ```
+
+A clean export of `exp/vm-00228` matched the recorded source and configuration hashes, passed all 57 tests and repeated the training run from its registered starting state. Every checkpoint, loss trace, reconstruction and forecast matched the original. The tag also reproduced the summary, figure, movie and interactive comparison.
 
 ## Next
 
