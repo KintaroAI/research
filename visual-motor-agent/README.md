@@ -721,7 +721,7 @@ of, reward. Then test whether that knowledge helps it learn the task.
 | [00227](00227-symbols/README.md) | The same shift with direct character input, seed 1 (task 00242). | Complete (2026-12-21, `exp/vm-00227`) | Pixels won the paired comparison at 48k, with 10,593 cells right only through vision and 53 right only through direct letters. Only Pixels qualified for reversal. A shared architecture need not learn equally well in different code spaces. |
 | [00228](00228-reverse/README.md) | Reverse a learned page shift and return to the original direction, seed 1 (task 00243). | Complete (2026-12-21, `exp/vm-00228`) | One predictor switched from right to left and back. The previously learned direction fell below 1% at each switch by the end of the training block. Opposite histories ending on the same page often got the same answer. |
 | [00229](00229-alternate/README.md) | Alternate every 500 ticks, one Transformer (task 00244). | Complete (2026-12-21, `exp/vm-00229`) | With 48k per direction the last 500 ticks reversed which direction scored better. Joint accuracy was 0.39% before that episode and 0.38% after it. |
-| [00230](00230-long-alternation/README.md) | Alternate for 480k ticks (task 00245). | Complete, pending tag (2026-12-21) | At 480,000 ticks, 88.58% right and 88.67% left at +7. Joint accuracy was 86.56%. The lower paired score at the final two checks was 86.56%. |
+| [00230](00230-long-alternation/README.md) | Alternate for 480k ticks (task 00245). | Complete (2026-12-21, `exp/vm-00230`) | At 480,000 ticks, 88.58% right and 88.67% left at +7. Joint accuracy was 86.56%. The lower paired score at the final two checks was 86.56%. |
 
 ## Open Questions
 

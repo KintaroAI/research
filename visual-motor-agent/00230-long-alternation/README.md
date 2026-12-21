@@ -1,6 +1,6 @@
 # vm-00230 · What changes with five times the exposure?
 
-**Complete, pending tag · 2026-12-21.** [Plan](../tasks/00245-long-alternation.md) · [Schedule](../dev/switch_train.py) · [Training](../dev/shift_train.py) · [Evaluation](../dev/shift_eval.py) · [Scoring](../dev/switch_scores.py) · [Audit](../dev/switch_check.py) · [Makefile](Makefile)
+**Complete · 2026-12-21.** Source `exp/vm-00230` · [Plan](../tasks/00245-long-alternation.md) · [Schedule](../dev/switch_train.py) · [Training](../dev/shift_train.py) · [Evaluation](../dev/shift_eval.py) · [Scoring](../dev/switch_scores.py) · [Audit](../dev/switch_check.py) · [Makefile](Makefile)
 
 **The lower paired accuracy across adjacent checks went from 0.38% at 96k to 86.56% at 480k.** The predictor cleared the joint reliability criterion. At 480,000 ticks the +7 scores were 88.58% right, 88.67% left and 86.56% correct for both histories.
 
@@ -92,6 +92,8 @@ make verify
 ```
 
 The independent CPU audit rebuilds the training pages, checks the optimizer clocks and saved inputs, samples predictions and recounts every score from the stored forecasts.
+
+A clean export of `exp/vm-00230` matched the recorded source and configuration hashes, passed all 97 tests and repeated the training run from its registered starting state. Every checkpoint, loss trace, reconstruction and forecast matched the original. The tag also reproduced the summaries, paired decisions, figure, movie and interactive comparison.
 
 ## Next
 
