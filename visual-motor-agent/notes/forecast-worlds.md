@@ -500,3 +500,9 @@ With a 480k lead-in, [vm-00232](../00232-gap-480k/README.md) changed from 88.67%
 [vm-00234](../00234-visits-4000/README.md) · [Plan](../tasks/00249-visits-4000.md) · [Makefile](../00234-visits-4000/Makefile). The run switched every 4,000 ticks. At 480,000 ticks, 72.65% right and 89.56% left at +7. Joint accuracy was 71.76%.
 
 Compared with [vm-00230](../00230-long-alternation/README.md), the lower joint score was 28.80 percentage points lower. This is a material decline. Rightward accuracy went from 89.45% before the final 4,000-tick left visit to 72.65% after it. The acquired rightward skill declined by at least ten points.
+
+## vm-00235 · What survives 24,000 ticks away?
+
+[vm-00235](../00235-visits-24000/README.md) · [Plan](../tasks/00250-visits-24000.md) · [Makefile](../00235-visits-24000/Makefile). The run switched every 24,000 ticks. At 480,000 ticks, 0.38% right and 89.73% left at +7. Joint accuracy was 0.29%.
+
+Compared with [vm-00230](../00230-long-alternation/README.md), the lower joint score was 86.27 percentage points lower. This is a material decline. Rightward accuracy went from 88.30% before the final 24,000-tick left visit to 0.38% after it. The acquired rightward skill declined by at least ten points.
