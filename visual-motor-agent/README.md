@@ -11,6 +11,8 @@ How to work here: [`CLAUDE.md`](CLAUDE.md) · Options, tools and pitfalls by lin
 
 ## Current state (2026-12-21)
 
+[vm-00249](00249-quarter/README.md) found that quarter-rate AdamW kept food accuracy at 54.35% after 240k familiar letter ticks. Fast and slow weights reached 54.25% and ordinary full-rate training reached 8.64%.
+
 [vm-00248](00248-long-gap/README.md) found that 750k and 1M letter ticks left identical food scores of 0.20%, yet 2k ticks back in Discs brought them to 21.97% and 4.49%. The million-tick copy reached 29.25% by 6k, ahead of both controls.
 
 [vm-00247](00247-consolidate/README.md) kept 54.25% food accuracy after 240k letter ticks with fast and slow weights and no replay. Slow weights alone reached 54.44% and ordinary training reached 8.64%. Both skills were already familiar.
@@ -776,6 +778,7 @@ of, reward. Then test whether that knowledge helps it learn the task.
 | [00246](00246-replay/README.md) | Seed 1, six 1k visits replayed from the original alternation between 240k ticks of letter shifts (task 00261). | Complete (2026-12-21, `exp/vm-00246`) | Minimum food accuracy before a visit was 41.65%, within 3.71 points of new visits but short of the 45.91% protection floor. A stayed at or above 87.01%. |
 | [00247](00247-consolidate/README.md) | Seed 1, fast and slow weights during 240k letter ticks after learning both worlds (task 00262). | Complete (2026-12-21, `exp/vm-00247`) | Food fell only 1.66 points from the initial 55.91%. Letter accuracy was 1.93 points below ordinary training. Both tests passed. Smaller weight changes may explain the benefit. |
 | [00248](00248-long-gap/README.md) | Seed 1, extend ordinary letter practice by 760k ticks and test independent 6k Discs returns after 500k, 750k and 1M away (task 00263). | Complete (2026-12-21, `exp/vm-00248`) | The 1M branch missed the 2k relearning threshold. Its 2k score had fallen 44.48 points from the 240k reference. At 6k it scored 29.25% versus 4.49% and 1.07% for controls. |
+| [00249](00249-quarter/README.md) | Seed 1, ordinary AdamW at 0.0000075 through 240k ticks of the familiar shift (task 00264). | Complete, pending tag (2026-12-21) | Both protection and competitiveness passed. Two food hits separated quarter rate from fast and slow weights. The simpler control reproduced the retention result. |
 
 ## Open Questions
 

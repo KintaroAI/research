@@ -1,0 +1,5 @@
+# Task 00264 · Can a smaller AdamW step protect Discs?
+
+Start from the vm-00241 seed 1 predictor at 960k, preserving weights, moments and step 900,480. Use the exact vm-00247 480 A episodes for 240k ticks with ordinary AdamW at 0.0000075. That is one quarter of the usual rate, motivated by the persistent part of an isolated update in vm-00247. Keep the same RTX 4090, frozen vm-00222 vision, one update per newest complete window, zero weight decay and no replay. Read Quarter at the same eight times as Live. Compare with vm-00247 Live and the same-card vm-00244 G240 endpoint just before its return. Report Euclidean predictor displacement from the shared starting weights.
+
+Use four open recordings for all experiments in this batch. Score food within two pixels at +8 and exact letter cells at +7. Require Quarter to stay within ten percentage points of the starting food score and five points of G240 letters at 240k for protection. Call it competitive with Live if at most five points behind Live on each. A single rate cannot prove equivalence or match weight distance by construction. One seed, final exam closed.

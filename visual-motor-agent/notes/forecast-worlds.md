@@ -588,3 +588,9 @@ Put the trained 960k predictor in slow weights and start with a zero fast residu
 [vm-00248](../00248-long-gap/README.md) · [Plan](../tasks/00263-long-gap.md) · [Makefile](../00248-long-gap/Makefile). The experiment found that 750k and 1M letter ticks left identical food scores of 0.20%, yet 2k ticks back in Discs brought them to 21.97% and 4.49%. The million-tick copy reached 29.25% by 6k, ahead of both controls.
 
 Continue the 1.2M checkpoint of vm-00241 with its optimizer for 760k A ticks. At each return, copy the predictor, reset AdamW and train on the 6k Discs ticks used in vm-00242. The main run stays on A throughout. At 2k back the food scores were 48.97%, 37.84%, 21.97% and 4.49% after 240k, 500k, 750k and 1M ticks away. The last branch missed the ten-point advantage test on both absolute level and gain. The later advantage at 6k is secondary. The old controls lack the additional A experience.
+
+## vm-00249 · Quarter-rate AdamW as a retention control
+
+[vm-00249](../00249-quarter/README.md) · [Plan](../tasks/00264-quarter.md) · [Makefile](../00249-quarter/Makefile). The experiment found that quarter-rate AdamW kept food accuracy at 54.35% after 240k familiar letter ticks. Fast and slow weights reached 54.25% and ordinary full-rate training reached 8.64%.
+
+The control uses the original trained weights, moments and step from vm-00241 at 960k. For the first 32 updates the per-tensor AdamW reference matches the captured optimizer at the specified rate. Weight distances from the fork were 10.89 at quarter rate, 10.02 with fast and slow weights and 30.20 at full rate. A lower ordinary rate suffices for retention on this familiar task. Include a lower-rate control in future claims about consolidation.
