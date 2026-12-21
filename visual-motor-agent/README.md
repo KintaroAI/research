@@ -11,6 +11,8 @@ How to work here: [`CLAUDE.md`](CLAUDE.md) · Options, tools and pitfalls by lin
 
 ## Current state (2026-12-20)
 
+[vm-00218](00218-challenge/README.md) tested 20 independently initialized or pretrained Transformers competing for three seats. Over 395k–420k, unseen +16 accuracy reached 15.16% for Warm and 15.37% for the matched random control. Cold scored 0.35% against 0.56% for its control. Early stable pairs did not last. Original Warm trios lost 4.00 and 2.44 points on the withdrawn shade mapping, with further losses from switching IDs.
+
 [vm-00217](00217-clock/README.md) tested a uniform pair drawn every 16 ticks. Its unseen +16 accuracy averaged 16.01% early and 15.28% late. The learned router scored 15.37% and 15.09%. The fixed input gate led both late at 16.96%. No comparison with the random pair reached two points in both seeds.
 
 [vm-00216](00216-long-bank/README.md) continued both Transformer banks and Solo from 60k to 480k without replay. The learned gate’s unseen +16 mean fell from 15.37% to 15.09%. At 480k a single ID received over 99% of the mixing weight in each seed. The fixed input gate scored 16.96% and Solo 15.46%.
@@ -683,6 +685,7 @@ of, reward. Then test whether that knowledge helps it learn the task.
 | [00215](00215-random/README.md) | Freeze the initial random gate while training two of twenty full Transformers, seeds 1 and 2 for 60k ticks each (task 00230). | Complete (2026-12-20, `exp/vm-00215`) | Unseen +16 accuracy was 16.47% with the fixed gate and 15.37% with the learned gate. Only the fixed gate's lead over Solo cleared two points in both seeds. |
 | [00216](00216-long-bank/README.md) | Continue learned, fixed and single Transformers to 480k ticks, seeds 1 and 2 (task 00231). | Complete (2026-12-20, `exp/vm-00216`) | Unseen +16 averaged 16.96% for Fixed, 15.46% for Solo and 15.09% for Learned over 455k–480k. Fixed led Learned on all 12 paired saves. Learned concentrated over 99% of the forecast weight on one ID per seed. |
 | [00217](00217-clock/README.md) | Pick two random Transformers for every 16 ticks, seeds 1 and 2 through 480k (task 00232). | Complete (2026-12-20, `exp/vm-00217`) | Clock scored 16.01% at 35k–60k and 15.28% at 455k–480k. Learned scored 15.37% and 15.09%. Fixed led Clock on all 12 late paired saves by an average of 1.68 points. |
+| [00218](00218-challenge/README.md) | Two leaders, a high-error learner and a challenger, warm and independent starts, seeds 1 and 2 (task 00233). | Complete, pending tag (2026-12-20) | Over 395k–420k, Warm scored 15.16% versus 15.37% for matched random swaps. Cold scored 0.35% versus 0.56%. Cold first held two seats steadily at 35k and 25k, then lost stability. Original Warm trios lost 4.00 and 2.44 points on the old mapping. |
 
 ## Open Questions
 
