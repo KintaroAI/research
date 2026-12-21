@@ -1,6 +1,6 @@
 # vm-00255 · Can persistent errors regulate slow learning?
 
-**Complete, pending tag · 2026-12-21.** [Plan](../tasks/00270-adaptive.md) · [Training](../dev/revisit_train.py) · [Forecasts](../dev/cross_eval.py) · [Scoring](../dev/revisit_scores.py) · [Audit](../dev/revisit_check.py) · [Restart check](../dev/revisit_verify.py) · [Makefile](Makefile)
+**Complete · 2026-12-21.** Source `exp/vm-00255` · [Plan](../tasks/00270-adaptive.md) · [Training](../dev/revisit_train.py) · [Forecasts](../dev/cross_eval.py) · [Scoring](../dev/revisit_scores.py) · [Audit](../dev/revisit_check.py) · [Restart check](../dev/revisit_verify.py) · [Makefile](Makefile)
 
 **The transfer rule reacted to the new task in the first episode, but the model still lost the original letter shift.** The slow transfer fraction averaged 2.19 times its usual value during the first substitution episode and 0.52 times during the first familiar episode. Food accuracy improved by 1.66 and 0.88 percentage points over fixed transfer, below the planned five-point improvement in both tests.
 
@@ -105,6 +105,8 @@ do
         --discs "$data/exp_00241" --dual-replay "$data/exp_00251"
 done
 ```
+
+A clean export of `exp/vm-00255` matched the recorded source and configuration hashes and passed all 241 tests. Verification reused the recorded trajectories. We checked the first episode after each nonterminal save. The two recorded loss terms and adaptive transfer state matched exactly on every sampled update. All forecasts, the summary, figures, video and interactive gallery matched exactly. The independent CPU audit also passed.
 
 ## Next
 
