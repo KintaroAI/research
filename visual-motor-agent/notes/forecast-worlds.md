@@ -476,3 +476,11 @@ At 96,000 ticks paired accuracy was 50.71% against 0.38% in [vm-00229](../00229-
 Both comparisons use equal numbers of windows at the shared endpoint. The two final checks here both follow a left update, a thousand ticks apart. They measure stability across recent training, without comparing opposite visit endings. Device-dependent numerical differences may also affect the trajectory. Treat any difference below ten points as inconclusive.
 
 With both adjacent checks required, 96,000 ticks passed reliability and failed the strong criterion. 480,000 ticks passed reliability and passed the strong criterion.
+
+## vm-00232 · Can the predictor retain both shifts after 480k alternating ticks?
+
+[vm-00232](../00232-gap-480k/README.md) · [Plan](../tasks/00247-gap-480k.md) · [Makefile](../00232-gap-480k/Makefile). The run withheld leftward motion for 240k ticks after 480k alternating ticks. After 480k alternating ticks, left accuracy went from 88.67% to 35.44% over 240k right ticks. It reached 89.06% after 6k left ticks.
+
+The left score was 87.14% after 48k ticks away. By the end of the absence it was 53.24 percentage points lower relative to the start, so it declined by at least ten points and finished above the exact-score floor. Its lowest observed value during the absence was 35.44% after 240,000 ticks. That minimum met the exact-score floor. Rightward accuracy at the start, after 48k and at the end of the absence was 88.58%, 89.27% and 88.67%, respectively.
+
+After 2k ticks back, leftward accuracy reached 87.59%. After 6k it met the return criterion of at least 86.67%. These are scores after further learning. The last pair of saves measures the return phase only. The age and legibility tables also refer to the return. The loss test uses a 16.25% floor on exact hits. Full acquisition also requires clear hits.
