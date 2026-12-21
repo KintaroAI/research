@@ -1,0 +1,9 @@
+# Task 00251 · Does the spacing of returns matter?
+
+Within each group of 16 episodes, shuffle seven right and seven left directions, then finish with right and left. Use Python random.Random(249) and a fresh list in each group. This preserves equal exposure every 8k ticks and the last two directions at the checkpoints. Runs of the same direction are possible. Compare with [strict alternation](../00230-long-alternation/README.md).
+
+Use the [vm-00229 protocol](00244-alternate.md). Train a fresh seed 1, six-layer Pixels Transformer online for 480,000 ticks with the same starting grids indexed by episode. There are 480 right and 480 left episodes of 500 ticks. Clear the observation window and restart the page clock at each episode. Keep optimizer state across episodes. Train on the newest complete window once per update. There is no replay, direction input or change to vision. Record the sequence explicitly in the Makefile. Verify all training hashes, checkpoint clocks, frozen weights, and disjointness up to rotation.
+
+Score at ticks 0, 95500, 96000, 191500, 192000, 287500, 288000, 383500, 384000, 479500, 480000. Use matched +7 glyphs, with direction-specific accuracy and joint hits on the same board, cell and age. Include onset, +1, clear hits, exact pages, copy, inverse, shared answers and per-age joint scores. Keep the final exam closed. Use the separate acquisition, reliable and strong criteria from task 00244, assessed at the last two checks. One trajectory with correlated ages gives a preliminary answer.
+
+Require ten percentage points of change in the lower joint score at the last two checks relative to vm-00230 for a material difference. Count the actual number of switches and maximum uninterrupted visit. The visit distribution, switch count and assignment of directions to starting grids change together. Do not attribute a difference to unpredictability alone.

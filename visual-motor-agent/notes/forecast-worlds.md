@@ -506,3 +506,9 @@ Compared with [vm-00230](../00230-long-alternation/README.md), the lower joint s
 [vm-00235](../00235-visits-24000/README.md) · [Plan](../tasks/00250-visits-24000.md) · [Makefile](../00235-visits-24000/Makefile). The run switched every 24,000 ticks. At 480,000 ticks, 0.38% right and 89.73% left at +7. Joint accuracy was 0.29%.
 
 Compared with [vm-00230](../00230-long-alternation/README.md), the lower joint score was 86.27 percentage points lower. This is a material decline. Rightward accuracy went from 88.30% before the final 24,000-tick left visit to 0.38% after it. The acquired rightward skill declined by at least ten points.
+
+## vm-00236 · Does the spacing of returns matter?
+
+[vm-00236](../00236-irregular/README.md) · [Plan](../tasks/00251-irregular.md) · [Makefile](../00236-irregular/Makefile). The run shuffled directions in balanced groups. At 480,000 ticks, 89.21% right and 89.24% left at +7. Joint accuracy was 86.66%.
+
+Compared with [vm-00230](../00230-long-alternation/README.md), the lower joint score was 0.10 percentage points higher. This is below the ten-point margin for a material difference. The schedule contained 562 switches. The longest uninterrupted visit was 3,500 ticks. The visit lengths, number of switches and assignment of directions to grids all changed, so this comparison cannot isolate unpredictability.
