@@ -1,0 +1,5 @@
+# Task 00267 · Does consolidation protect Discs for one million ticks?
+
+Continue the vm-00247 Live endpoint with the exact combined weights, float64 slow weights, AdamW moments and step. Use the same RTX 4090, frozen vm-00222 vision, 3k slow and 1k decay half-lives and newest-window updates. Continue for 760k A ticks using the 1,520 vm-00248 episodes. No replay. The total absence since the vm-00241 seed 1 fork at 960k is 1M ticks. Score Long (combined) and LongSlow (slow component only) after total absences of 240k, 360k, 500k, 625k, 750k, 875k and 1M. Compare with vm-00248 Main on the RTX 3090, flag the GPU difference. One seed, four open recordings and no final exam.
+
+At 1M require food at +8 within ten points of the original fork and A at +7 within five for preservation. Separately call it an improvement over ordinary training if food is at least ten points higher and A no more than five lower at 1M. Report the first recorded violation of the food floor, if any, and whether the slow component alone keeps the skill. No Discs return training.

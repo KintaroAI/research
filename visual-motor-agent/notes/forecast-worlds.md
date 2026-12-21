@@ -606,3 +606,9 @@ Train on vm-00240 D only, starting from the vm-00241 960k predictor. Compare Sta
 [vm-00251](../00251-dual-replay/README.md) · [Plan](../tasks/00266-dual-replay.md) · [Makefile](../00251-dual-replay/Makefile). The experiment reached 60.16% food accuracy with fast and slow weights plus replay before the last visit, versus 54.25% without replay. After that visit combined accuracy fell to 56.10% while slow weights alone scored 60.50%.
 
 DualReplay repeats the vm-00246 replay draw and schedule with the vm-00247 split. At 240k A ticks and 5k replay ticks it had 1,232 food hits versus 1,111 for Live. The last visit cost 83 combined hits. In a separate diagnostic, replay_slow.py checked 1,238 slow hits before that visit and 1,239 afterward. Read both predictors around a visit and keep the final post-visit score separate from retention before each visit. Quarter-rate replay is an open control.
+
+## vm-00252 · Fast and slow weights through a million ticks without Discs
+
+[vm-00252](../00252-long-dual/README.md) · [Plan](../tasks/00267-long-dual.md) · [Makefile](../00252-long-dual/Makefile). The experiment found that fast and slow weights delayed forgetting. After a million ticks away from Discs, food accuracy was 17.77% with both components, 18.21% with slow weights and 0.20% with ordinary training.
+
+Long inherits vm-00247 Live at 240k with its actual fast residual, float64 slow weights and optimizer state. Continue on the same 1,520 A episodes as vm-00248 Main. The food score fell to 44.82% at 500k, 30.86% at 750k and 17.77% at 1M. The slow-only score tracked the combined score within 1.37 points. These results cover unassisted performance on one seed. A million-tick quarter-rate control remains open.
