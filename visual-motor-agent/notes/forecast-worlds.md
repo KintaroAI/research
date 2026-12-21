@@ -564,3 +564,9 @@ Use `make tape` to extend the original seed 1 stream through frame 719,999. The 
 [vm-00244](../00244-reminders/README.md) · [Plan](../tasks/00259-reminders.md) · [Makefile](../00244-reminders/Makefile). The experiment found that six 1k Discs visits, one after every 40k letter ticks, gave the highest minimum food score before a visit. That score of 45.36% beat 8.64% with a single visit but missed the 45.91% floor. A single 6k visit gave the highest final score at 49.41%.
 
 All schedules continued the same vm-00241 optimizer and predictor from 960k. Use `recall_train` for the five G schedules, `recall_scores` for all pre-visit minima and `reminder_plot` for the chart. This used new Discs experience. Changing gap size and visit duration together does not separate their effects. At equal total exposure, the single and two-visit endpoints were within six food hits. The first test to try with stored replay is the six-visit schedule.
+
+## vm-00245 · Single-group restoration after forgetting
+
+[vm-00245](../00245-restore/README.md) · [Plan](../tasks/00260-restore.md) · [Makefile](../00245-restore/Makefile). The experiment recovered 31.27% of the Discs food gap by restoring the first Transformer block, with no learning. Food accuracy rose from 8.59% to 23.39%. No single group restored half of the lost score.
+
+Swap uses checkpoint numbers as variant IDs. Zero is the degraded predictor, 1–6 replace a Transformer block, 7 replaces the input and embeddings, 8 replaces output and final normalization, and 9 is the original. The groups partition all 2,699,200 parameters. A hybrid can improve because of directly restored information or changes in how the other weights are used. Use `trace_train`, `trace_scores`, `trace_check` and `trace_media` for these studies.

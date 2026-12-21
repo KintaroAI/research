@@ -11,6 +11,8 @@ How to work here: [`CLAUDE.md`](CLAUDE.md) · Options, tools and pitfalls by lin
 
 ## Current state (2026-12-21)
 
+[vm-00245](00245-restore/README.md) recovered 31.27% of the Discs food gap by restoring the first Transformer block, with no learning. Food accuracy rose from 8.59% to 23.39%. No single group restored half of the lost score.
+
 [vm-00244](00244-reminders/README.md) found that six 1k Discs visits, one after every 40k letter ticks, gave the highest minimum food score before a visit. That score of 45.36% beat 8.64% with a single visit but missed the 45.91% floor. A single 6k visit gave the highest final score at 49.41%.
 
 [vm-00243](00243-reverse-gap/README.md) found forgetting in the reverse direction. A fell from 88.09% to 2.75% after 240k ticks of Discs alone. By 96k no complete letter pages were correct. Food finished at 59.23% within two pixels at +8.
@@ -764,6 +766,7 @@ of, reward. Then test whether that knowledge helps it learn the task.
 | [00242](00242-recall/README.md) | Three seed 1 predictors with reset AdamW and identical 6k Discs returns (task 00257). | Complete (2026-12-21, `exp/vm-00242`) | After 2k ticks, the prior Discs predictor reached 48.97% on food, the letters-only predictor 1.46% and the fresh predictor 1.07%. The rebound survived a reset of both moments and the step clock. |
 | [00243](00243-reverse-gap/README.md) | Seed 1 continuation from vm-00241 at 960k with 240k Discs ticks only (task 00258). | Complete (2026-12-21, `exp/vm-00243`) | A fell to 77.43% at 48k, 30.62% at 96k and 2.75% at 240k. Food ended at 59.23%. Both directions of withdrawal now show a loss of measured performance. |
 | [00244](00244-reminders/README.md) | Five seed 1 continuations with 240k A ticks and 6k Discs ticks each, one to twelve visits (task 00259). | Complete (2026-12-21, `exp/vm-00244`) | Worst food scores before visits were 8.64%, 28.17%, 41.94%, 45.36% and 37.11% for one, two, four, six and twelve visits. No schedule passed every threshold. One visit ended highest at 49.41%. |
+| [00245](00245-restore/README.md) | Eight independent parameter replacements and two frozen controls from vm-00241, seed 1 (task 00260). | Complete, pending tag (2026-12-21) | Restoring block 1 gained 14.79 food points and cost 0.31 letter points. The input group gained 6.88 food points. No single replacement recovered half the gap. |
 
 ## Open Questions
 
