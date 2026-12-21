@@ -54,9 +54,11 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--out", type=Path, required=True)
     p.add_argument("--vision", type=Path, required=True)
-    p.add_argument("--arm", choices=["Solo","Run"])
+    p.add_argument("--arm", help="Single arm folder directly under --out")
     p.add_argument("--verify", action="store_true")
     args = p.parse_args()
+    if args.arm is not None and not args.arm.isalnum():
+        p.error("Expected one alphanumeric arm name")
     torch.use_deterministic_algorithms(True)
     for arm in ([args.arm] if args.arm else ["Solo","Run"]):
         evaluate(args.out,args.vision,args.verify,arm)
