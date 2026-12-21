@@ -520,3 +520,9 @@ Compared with [vm-00230](../00230-long-alternation/README.md), the lower joint s
 Compared with [vm-00234](../00234-visits-4000/README.md), the lower joint score was 57.56 percentage points lower. This is a material decline. This single schedule was chosen using the earlier results. A change could reflect altered effective learning speed as well as consolidation. No reward or direction signal controlled the transfer. All tests used the live predictor. A separate test of slow weights alone would address a different question.
 
 Slow weights started with a Euclidean norm of 84.9796. The fast component started at zero. At the last save the slow norm was 87.4187 and the fast norm was 1.0546, or 1.21% of the slow norm. Both components were finite at every save. Norms describe parameter changes, without measuring how much knowledge each component contains.
+
+## vm-00238 · Ordinary weights over 1.2 million ticks
+
+[vm-00238](../00238-extended-ordinary/README.md) · [Plan](../tasks/00253-extended-ordinary.md) · [Makefile](../00238-extended-ordinary/Makefile). The run extended the ordinary run to 1.2 million ticks. At 1,200,000 ticks, 86.07% right and 89.26% left at +7. Joint accuracy was 84.91%.
+
+The final comparison with [vm-00234](../00234-visits-4000/README.md) was 19.91 percentage points higher, a material gain. The optimizer state, losses and forecasts matched the shorter reference at 480k. This single trajectory changes both the number of updates and the number of fresh starting grids.

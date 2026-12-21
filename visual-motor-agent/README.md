@@ -11,6 +11,8 @@ How to work here: [`CLAUDE.md`](CLAUDE.md) · Options, tools and pitfalls by lin
 
 ## Current state (2026-12-21)
 
+[vm-00238](00238-extended-ordinary/README.md) extended the ordinary run to 1.2 million ticks. At 1,200,000 ticks, 86.07% right and 89.26% left at +7. Joint accuracy was 84.91%.
+
 [vm-00237](00237-memory/README.md) combined fast decay and slow consolidation during 4,000-tick visits. At 480,000 ticks, 0.29% right and 89.96% left at +7. Joint accuracy was 0.20%.
 
 [vm-00236](00236-irregular/README.md) shuffled directions in balanced groups. At 480,000 ticks, 89.21% right and 89.24% left at +7. Joint accuracy was 86.66%.
@@ -743,6 +745,7 @@ of, reward. Then test whether that knowledge helps it learn the task.
 | [00235](00235-visits-24000/README.md) | Visits of 24000 ticks (task 00250). | Complete (2026-12-21, `exp/vm-00235`) | At 480,000 ticks, 0.38% right and 89.73% left at +7. Joint accuracy was 0.29%. The lower paired score at the final two checks was 0.29%. |
 | [00236](00236-irregular/README.md) | Irregular visits (task 00251). | Complete (2026-12-21, `exp/vm-00236`) | At 480,000 ticks, 89.21% right and 89.24% left at +7. Joint accuracy was 86.66%. The lower paired score at the final two checks was 86.66%. |
 | [00237](00237-memory/README.md) | Fast decay and slow consolidation (task 00252). | Complete (2026-12-21, `exp/vm-00237`) | At 480,000 ticks, 0.29% right and 89.96% left at +7. Joint accuracy was 0.20%. The lower paired score at the final two checks was 0.20%. |
+| [00238](00238-extended-ordinary/README.md) | Ordinary weights with extended visits (task 00253). | Complete, pending tag (2026-12-21) | At 1,200,000 ticks, 86.07% right and 89.26% left at +7. Joint accuracy was 84.91%. The lower paired score at the final two checks was 77.67%. |
 
 ## Open Questions
 

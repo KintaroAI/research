@@ -1,0 +1,9 @@
+# Task 00253 · Ordinary weights over 1.2 million ticks
+
+Extend [vm-00234](../00234-visits-4000/README.md) to 1.2 million ticks, preserving the 4,000-tick visits and every episode through tick 480,000. Use the exact same initialization. Compare the end of each right visit with the end of the next left visit at five evenly spaced intervals. The schedule was selected for [vm-00237](../00237-memory/README.md) using earlier results, so this is an exploratory comparison.
+
+Use the [vm-00229 protocol](00244-alternate.md). Train a fresh seed 1, six-layer Pixels Transformer online for 1,200,000 ticks with the same starting grids indexed by episode. There are 1200 right and 1200 left episodes of 500 ticks. Clear the observation window and restart the page clock at each episode. Keep optimizer state across episodes. Train on the newest complete window once per update. There is no replay, direction input or change to vision. Record the sequence explicitly in the Makefile. Verify all training hashes, checkpoint clocks, frozen weights, and disjointness up to rotation.
+
+Score at ticks 0, 236000, 240000, 476000, 480000, 716000, 720000, 956000, 960000, 1196000, 1200000. Use matched +7 glyphs, with direction-specific accuracy and joint hits on the same board, cell and age. Include onset, +1, clear hits, exact pages, copy, inverse, shared answers and per-age joint scores. Keep the final exam closed. Use the separate acquisition, reliable and strong criteria from task 00244, assessed at the last two checks. One trajectory with correlated ages gives a preliminary answer.
+
+The main reading is the lower paired +7 accuracy at the final two checks, compared with the same measure at 480k. A rise or fall of at least ten percentage points is material. Require the 480k checkpoint, losses through that point and forecasts to match the shorter reference. This is one extended trajectory. Increases in data diversity and number of updates occur together.
