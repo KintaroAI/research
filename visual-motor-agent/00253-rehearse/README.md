@@ -1,6 +1,6 @@
 # vm-00253 · Can occasional shift replay preserve three skills?
 
-**Complete, pending tag · 2026-12-21.** [Plan](../tasks/00268-rehearse.md) · [Training](../dev/revisit_train.py) · [Forecasts](../dev/cross_eval.py) · [Scoring](../dev/revisit_scores.py) · [Audit](../dev/revisit_check.py) · [Restart check](../dev/revisit_verify.py) · [Makefile](Makefile)
+**Complete · 2026-12-21.** Source `exp/vm-00253` · [Plan](../tasks/00268-rehearse.md) · [Training](../dev/revisit_train.py) · [Forecasts](../dev/cross_eval.py) · [Scoring](../dev/revisit_scores.py) · [Audit](../dev/revisit_check.py) · [Restart check](../dev/revisit_verify.py) · [Makefile](Makefile)
 
 **One old shift update per sixteen new substitution updates helped the predictor recover the old rule. It still forgot it initially.** With quarter-rate AdamW, shift accuracy went from 88.09% to 6.62% after 500 ticks, then recovered to 69.13% at 96,000. Without reminders the same method ended at 6.54%. None of the three methods met the full retention requirement.
 
@@ -121,6 +121,8 @@ do
         --discs "$data/exp_00241" --dual-replay "$data/exp_00251"
 done
 ```
+
+A clean export of `exp/vm-00253` matched the recorded source and configuration hashes and passed all 241 tests. Verification reused the recorded trajectories. We checked the first episode after each nonterminal save. The two recorded loss terms matched exactly on every sampled update. All forecasts, the summary, figures, video and interactive gallery matched exactly. The independent CPU audit also passed.
 
 ## Next
 
