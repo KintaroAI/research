@@ -558,3 +558,9 @@ The recall_train module restores the prior predictor while clearing optimizer st
 [vm-00243](../00243-reverse-gap/README.md) · [Plan](../tasks/00258-reverse-gap.md) · [Makefile](../00243-reverse-gap/Makefile). The experiment found forgetting in the reverse direction. A fell from 88.09% to 2.75% after 240k ticks of Discs alone. By 96k no complete letter pages were correct. Food finished at 59.23% within two pixels at +8.
 
 Use `make tape` to extend the original seed 1 stream through frame 719,999. The first 500,000 frames reproduced vm-00196 exactly. Reverse used only new frames and continued both optimizer moments and clock. A first fell below 16.25% at the 144k check. Compare trajectories with vm-00241 separately because the thresholds and score units differ. No return to A was trained.
+
+## vm-00244 · Spacing a fixed budget of new Discs experience
+
+[vm-00244](../00244-reminders/README.md) · [Plan](../tasks/00259-reminders.md) · [Makefile](../00244-reminders/Makefile). The experiment found that six 1k Discs visits, one after every 40k letter ticks, gave the highest minimum food score before a visit. That score of 45.36% beat 8.64% with a single visit but missed the 45.91% floor. A single 6k visit gave the highest final score at 49.41%.
+
+All schedules continued the same vm-00241 optimizer and predictor from 960k. Use `recall_train` for the five G schedules, `recall_scores` for all pre-visit minima and `reminder_plot` for the chart. This used new Discs experience. Changing gap size and visit duration together does not separate their effects. At equal total exposure, the single and two-visit endpoints were within six food hits. The first test to try with stored replay is the six-visit schedule.
