@@ -1,6 +1,6 @@
 # vm-00251 · Does replay add to fast and slow weights?
 
-**Complete, pending tag · 2026-12-21.** [Plan](../tasks/00266-dual-replay.md) · [Training](../dev/balance_train.py) · [Forecasts](../dev/cross_eval.py) · [Scoring](../dev/balance_scores.py) · [Audit](../dev/balance_check.py) · [Makefile](Makefile)
+**Complete · 2026-12-21.** Source `exp/vm-00251` · [Plan](../tasks/00266-dual-replay.md) · [Training](../dev/balance_train.py) · [Forecasts](../dev/cross_eval.py) · [Scoring](../dev/balance_scores.py) · [Audit](../dev/balance_check.py) · [Makefile](Makefile)
 
 **Fast and slow weights plus stored episodes scored 60.16% on Discs just before the last replay visit.** At the same 240k letter ticks the split predictor without replay scored 54.25% and ordinary training with replay scored 43.60%. Immediately after the last visit the combined score fell to 56.10%. The slow weights alone still scored 60.50%.
 
@@ -76,6 +76,8 @@ export CUDA_DEVICE_ORDER=PCI_BUS_ID CUDA_VISIBLE_DEVICES=1 CUBLAS_WORKSPACE_CONF
 export OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=1
 "$HOME/venvs/vm-gpu/bin/python" -B ../dev/replay_slow.py --out "$OUT" --vision "$HOME/data/research/visual-motor-agent/exp_00222" --dest "$OUT/diagnostic"
 ```
+
+A clean export of `exp/vm-00251` matched the recorded source and configuration hashes and passed all 190 tests. Repeating training with consolidation and replay reproduced all combined and slow checkpoints and the training trace byte for byte. All forecasts, the summary, figures, video and interactive gallery matched exactly. The independent CPU audit also passed.
 
 ## Next
 
