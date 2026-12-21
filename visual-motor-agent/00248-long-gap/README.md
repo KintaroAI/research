@@ -1,6 +1,6 @@
 # vm-00248 · How long does the relearning advantage last?
 
-**Complete, pending tag · 2026-12-21.** [Plan](../tasks/00263-long-gap.md) · [Model and schedule](../dev/trace_train.py) · [Forecasts](../dev/cross_eval.py) · [Scores](../dev/trace_scores.py) · [Audit](../dev/trace_check.py) · [Makefile](Makefile)
+**Complete · 2026-12-21.** Source `exp/vm-00248` · [Plan](../tasks/00263-long-gap.md) · [Model and schedule](../dev/trace_train.py) · [Forecasts](../dev/cross_eval.py) · [Scores](../dev/trace_scores.py) · [Audit](../dev/trace_check.py) · [Makefile](Makefile)
 
 **After a million ticks away from Discs, the predictor needed more practice to show a clear relearning advantage.** It placed only 4 of 2,048 food targets correctly before returning. After 2,000 ticks back it scored 4.49%, below the planned threshold for a strong advantage. By 6,000 ticks it reached 29.25%. The two predictors with no previous Discs training reached 4.49% and 1.07% at that point.
 
@@ -86,6 +86,8 @@ make verify
 ```
 
 The independent CPU audit checks predictor sources and scores, reconstructs relevant inputs, replays sampled predictions and recounts all saved forecasts. This is an exploratory result from one seed.
+
+A clean export of `exp/vm-00248` matched the recorded source and configuration hashes and passed all 153 tests. We audited the stored 760k continuation and repeated all three 6k return branches, reproducing all their checkpoints and training traces byte for byte. All forecasts, the summary, figures, video and interactive gallery matched exactly. The independent CPU audit also passed.
 
 ## Next
 
