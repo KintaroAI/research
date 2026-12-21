@@ -433,3 +433,10 @@ Shuffling Coop changed 71.65% of active uses, flipped 5.30% and 5.41% of individ
 
 - `folio_train.py --arm Hold7` selects the new input. `held_eval.py` forecasts the first eight frames. `held_scores.py` compares the first unseen page at onset and at +7, while `held_check.py` audits curves from the frames. `held_media.py` makes the gallery and movie.
 - True-clip accuracy rose from 21.30% to 89.79% at +7 and reached only 65.87% at first appearance. The phase within a four-frame clip matters. The deployed model got 3.56% right at +7, below 4.99% on the original one-tick stream. Copying achieves 86.42% at +1 without learning any new text. Repetition reduces the number of distinct training characters.
+
+## vm-00226 · A shift with an exact answer
+
+[Report](../00226-shift/README.md) · [Task 00241](../tasks/00241-shift.md) · [Makefile](../00226-shift/Makefile). Each episode has a new random permutation of 16 distinct lowercase letters. Advance by one cell around a single ring every seven ticks. Reset timing with each episode. No shifted answer appears in the 24-frame history. All evaluation and training boards are distinct even allowing rotations.
+
+- `shift_data.py` defines the boards. `shift_train.py` uses one fresh predictor and the existing flat AdamW implementation. `shift_eval.py` freezes it and saves all eight forecasts. `shift_scores.py` counts hits at +7, onset and +1. `shift_check.py` independently rebuilds traces, cases and scores. `shift_media.py` renders a movie and standalone gallery.
+- After 48k ticks the +7 score reached 80.93%, with 529 of 896 pages exactly correct. At onset it reached 51.01%. A phase average masks the range from 4.64% to 100% at +7. The true-clip hit rate averaged 89.57%. Even with incomplete reconstruction this predictor acquired a measurable skill. This test uses a deterministic permutation with no language modeling.
