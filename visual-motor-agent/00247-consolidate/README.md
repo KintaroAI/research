@@ -1,6 +1,6 @@
 # vm-00247 · Can slow weights protect an acquired skill?
 
-**Complete, pending tag · 2026-12-21.** [Plan](../tasks/00262-consolidate.md) · [Model and schedule](../dev/trace_train.py) · [Forecasts](../dev/cross_eval.py) · [Scores](../dev/trace_scores.py) · [Audit](../dev/trace_check.py) · [Makefile](Makefile)
+**Complete · 2026-12-21.** Source `exp/vm-00247` · [Plan](../tasks/00262-consolidate.md) · [Model and schedule](../dev/trace_train.py) · [Forecasts](../dev/cross_eval.py) · [Scores](../dev/trace_scores.py) · [Audit](../dev/trace_check.py) · [Makefile](Makefile)
 
 **Fast and slow weights preserved Discs accuracy through 240,000 ticks of letter training without replay.** Food accuracy started at 55.91% and finished at 54.25% with both components active, 54.44% with slow weights alone and 8.64% with ordinary training. Both skills were familiar at the start.
 
@@ -75,6 +75,8 @@ make verify
 ```
 
 The independent CPU audit checks predictor sources and scores, reconstructs relevant inputs, replays sampled predictions and recounts all saved forecasts. This is an exploratory result from one seed.
+
+A clean export of `exp/vm-00247` matched the recorded source and configuration hashes and passed all 153 tests. Repeating the full consolidation run reproduced all live and slow checkpoints and the training trace byte for byte. All forecasts, the summary, figure, video and interactive gallery matched exactly. The independent CPU audit also passed.
 
 ## Next
 
