@@ -1,0 +1,20 @@
+# Task 00236 · Representation size and edge quality
+
+The owner noted soft square edges and asked for a few tests of quality versus representation size. This is an isolated visual reconstruction check. Leave both Transformer experiments unchanged. Run this small comparison while they train.
+
+## Matched visual training
+
+Compare 16, 32, 64 and 128 continuous values per location of the 4 × 4 grid. The four-frame input is always 64 × 64, grayscale. At float32 this means 1, 2, 4 or 8 KiB per clip, compared with a 16 KiB uint8 original. Keep all 16 spatial tokens. Reuse the actual 64-channel model from vm-00219. Train the three new widths with the same code for the optimized update, seed 1, the same 1,920,000 sampled clips in the same order, identical rates, relative loss weights and 40k steps. Verify by regenerating the initial steps of the 64-channel run. Report the small change in parameter count. Frozen CPU evaluation. This is a single-seed screen. It cannot establish speed or quality of Transformer forecasting at different widths.
+
+## What to measure
+
+- Repeat the original vm-00219 balanced and natural text check and the ball and food reconstruction check over four open recordings at the 40k endpoint. Retain the same minimums (95% character matches on both tests, blank paper with zero false marks, 90% on each moving object). Include the stricter clear character rate. Keep the held-out language passages for prediction.
+- Measure edge quality across the three worlds. Use the 256 real clips per open recording ending at the original +16 for the moving worlds and all 1,024 consecutive clips from the first 4,096 training characters for Text. Compute ordinary frame pixel RMSE and RMSE on both sides of every horizontal or vertical pair of neighboring reference pixels differing by at least 32 gray levels. Measure the percentage of original edge contrast recovered as the sum of predicted directed differences aligned to each original change, divided by the sum of absolute original differences. Perfect matches give 100%, softened edges reduce the score, overshoot can exceed 100%. Pool by world. Show each world separately and average the three edge RMSEs equally for a common summary. Never weight by the size of a world's background.
+- Include moving squares on recording 1001, assignment 3, as a separate transfer check using the 128 original target clips ending at +16. Compare with the old Dense seed 1 visual interface. The shared models never train on moving squares. Show this transfer separately from the three-world decision.
+- Among models passing the original minimums, identify the smallest within 10% of the lowest passing three-world mean edge RMSE. Report both quality and size if there is no clear advantage. Show matched crops and full images of identical clips in the report and video. Include the training data digests and recheck readings independently.
+
+## Follow-up on blur and motion
+
+The owner asked why the letters look sharper and whether soft boundaries prevent motion prediction. Use the existing 40k, 64-channel checkpoint without updates. Split contrast on the existing recordings by kind of edge and by whether the glyph has just appeared. On the final four observed frames of each open Discs history, compare how well motion can be read from original pixels and reconstructed pixels. Locate two solid discs from pixels alone, pair them by shortest travel, then compare their end-to-end displacements with the simulator. Count all targets, include a zero-motion reference, and keep this diagnostic separate from forecasting. A reader can demonstrate what information survives without showing that the Transformer uses it.
+
+As a separate calculation, extend those same three-tick displacement estimates in straight lines by 16 ticks, with no fitting or additional training. Measure distance to the simulator’s centers, report all targets and the subset where the actual motion stays straight. This tests how measurement errors can grow with time. The Transformer has a longer history and predicts images, so its normal score is separate.

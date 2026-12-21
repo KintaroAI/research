@@ -11,6 +11,8 @@ How to work here: [`CLAUDE.md`](CLAUDE.md) · Options, tools and pitfalls by lin
 
 ## Current state (2026-12-20)
 
+[vm-00221](00221-width/README.md) compared 16, 32, 64 and 128 channels at the same 16 spatial locations. With one training seed, 32 was the smallest width passing all reconstruction checks within 10% of the best mean edge error. It halved storage relative to 64 at a cost of 3.00% more edge error. Transfer to unfamiliar squares remained poor at all widths. Forecasting with a smaller representation remains untested.
+
 [vm-00220](00220-pages/README.md) tested 20 competing Transformers with frozen shared vision. During withdrawal of Text, deployed +1 accuracy fell from 8.79% and 10.55% to 2.34% in both seeds. It returned to 6.84% and 8.40% after another 6k Text ticks. Neither bank met the acquisition threshold of beating a space-only predictor by two points. The withdrawal cannot establish catastrophic forgetting. No team showed a consistent advantage on its own world.
 
 [vm-00219](00219-print/README.md) trained a single visual encoder and decoder on equal batches of Breakout, Discs and printed Shakespeare. At 40k steps they reconstructed 99.96% of printed characters on the opening passage and recovered 99.60% of balls and 100% of food discs. These are reconstruction checks with real frames supplied.
@@ -692,6 +694,7 @@ of, reward. Then test whether that knowledge helps it learn the task.
 | [00218](00218-challenge/README.md) | Two leaders, a high-error learner and a challenger, warm and independent starts, seeds 1 and 2 (task 00233). | Complete (2026-12-20, `exp/vm-00218`) | Over 395k–420k, Warm scored 15.16% versus 15.37% for matched random swaps. Cold scored 0.35% versus 0.56%. Cold first held two seats steadily at 35k and 25k, then lost stability. Original Warm trios lost 4.00 and 2.44 points on the old mapping. |
 | [00219](00219-print/README.md) | One shared encoder and decoder for Breakout, Discs and printed Shakespeare, seed 1 (task 00234). | Complete (2026-12-20, `exp/vm-00219`) | At 40k, a shared encoder and decoder reconstructed 99.96% of characters in a Shakespeare passage and preserved the ball and food in 99.60% and 100% of cases. Both older visual systems matched about 1.2% of printed characters at best. |
 | [00220](00220-pages/README.md) | Breakout, Discs and printed Shakespeare with frozen common vision and 20 independent Transformers, seeds 1 and 2 (task 00235). | Complete (2026-12-20, `exp/vm-00220`) | At 180k next-symbol accuracy reached 8.79% and 10.55% against a 15.23% space-only baseline. Neither bank passed acquisition. After 60k ticks away both scored 2.34%, then 6.84% and 8.40% after 6k back. No useful specialization passed the two-seed check. |
+| [00221](00221-width/README.md) | Visual reconstruction with 16, 32, 64 and 128 channels per spatial location (task 00236). | Complete, pending tag (2026-12-20) | A 2 KiB code with 32 channels had 3.00% more mean edge error than the 4 KiB baseline. The 8 KiB code cut it by 2.99%. All four widths passed the object and letter checks. |
 
 ## Open Questions
 
