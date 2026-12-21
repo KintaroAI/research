@@ -1,6 +1,6 @@
 # vm-00221 · How much space do crisp edges need?
 
-**Complete, pending tag · 2026-12-20.** [Plan](../tasks/00236-visual-width.md) · [Training](../dev/width_train.py) · [Scoring](../dev/width_eval.py) · [Independent recount](../dev/width_check.py) · [Makefile](Makefile)
+**Complete · 2026-12-20.** Source `exp/vm-00221` · [Plan](../tasks/00236-visual-width.md) · [Training](../dev/width_train.py) · [Scoring](../dev/width_eval.py) · [Independent recount](../dev/width_check.py) · [Makefile](Makefile)
 
 **32 values per location is the smallest option that met the quality target.** Each four-frame clip uses 2 KiB, half the 64-channel baseline. Mean error along edges rose 3.00% from the baseline. Doubling the baseline to 128 channels cut edge error 2.99%. The largest model had the lowest mean edge error. Disc edges still lost more than a third of their contrast.
 
@@ -151,6 +151,8 @@ make split motion projection gallery
 ```
 
 The CPU check rebuilds the measurements from the source frames and saved weights. It checks the sampling schedule and frame digests, verifies the initial loss with the supplied cache and compares the recorded interval means when logs are available. A separate [video check](/home/user/data/research/visual-motor-agent/exp_00221/src/check_video.py) matched individual frames and crops to the source data. Its [output](/home/user/data/research/visual-motor-agent/exp_00221/videos.log) is archived alongside the movie.
+
+A clean export of `exp/vm-00221` matched the recorded source and configuration hashes, passed all 58 tests and repeated the complete training of the 16-, 32- and 128-channel models. All three new checkpoints and loss traces matched exactly. The original 64-channel model supplied the reference. The comparison table, edge breakdown, motion and projection checks, gallery, all three figures and video matched byte for byte.
 
 ## Next
 
