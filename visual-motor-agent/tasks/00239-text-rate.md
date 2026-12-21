@@ -1,0 +1,18 @@
+# Task 00239 · One Transformer reading letters or whole pages
+
+Test the two display rates in Text alone before considering other worlds. Can a single Transformer forecast Shakespeare more accurately from a whole fresh 4 × 4 page each tick than when the world adds one character at a time? Use one matched initialization for this pilot. No routing, other worlds, replay or visual retraining.
+
+## Training
+
+- Use the [vm-00222](../00222-duration/README.md) frozen encoder and decoder and the first fresh predictor draw from seed 1 of [vm-00223](00238-four-transformers.md). For each format initialize a separate copy with new AdamW state. Use the same learning rate 0.00003 with no weight decay, online batch of one and latent plus pixel squared error.
+- Both read the training split of Tiny Shakespeare from character 200,000. Char starts each episode with a blank page and adds a glyph per tick, clearing after 16. Page replaces all 16 cells each tick with the next contiguous characters in row-major order. Keep the same visible space and line break, font, 16 × 16 cells and 64 × 64 screen. No wrap, held-out passages or visual training slices.
+- Each arm sees 96 consecutive episodes of 500 frames. Reset history at episode boundaries. Each newest window of 32 frames gives one update, with 24 observed and eight joint targets. Save at 0, 3k, 12k, 24k and 48k ticks. Check identical initial weights, direct optimizer parity, unchanged vision, clock, stream and all scores.
+- At 48k ticks the number of updates is matched but Page sees 16 times more characters. Also compare Char at 48k with Page at 3k, the same first 48,000 characters. The context in frames is equal, the amount of visible text differs.
+
+## Evaluation
+
+Use only open recordings 1001, 3001, 3002, 3003. Keep the final exam closed. For each of the 512 registered passage and origin pairs in printed_exam, place the first new character at passage start + 384 + origin − 23 in the validation split. Char starts its episode at passage start + 360, keeping the original page phases. Page reads 384 preceding characters in 24 full frames. Score the same continuations, without future input. Generate four joint blocks of eight frames using the preceding latent predictions. Eight frames mean eight new characters in Char and 128 in Page. At +16 frames this becomes 16 vs 256.
+
+For both arms, check the frozen vision pair separately by reconstructing actual future clips. Count only newly arriving cells. If the optical control misses more than 5% of new characters, flag the format as visually compromised and report scores with this limitation. Use the current glyph reader with blank rejection and a separate clarity threshold. Compare to last-frame copy, the most common training character, and a training bigram that advances without future truth. Include non-whitespace, clear and blank counts and whole-frame hits. Report per-character offsets +1, +2, +4, +8, +16, +32 and pooled first 8, 16, 32 characters. Also report by frame at those six horizons and over the first joint block.
+
+Use the first eight new characters as the primary paired comparison, with +1 shown separately. At equal updates call a format promising if its exact accuracy exceeds the other by at least two percentage points and its clear-correct rate also improves. Report whether the direction holds at equal characters. Require a gain of two points over both frequency and copy to call either format predictive on this measure. Show the bigram gap separately. Overlapping passages do not supply independent trials. Illustrate the two formats and forecasts in a video.
