@@ -1,0 +1,5 @@
+# Task 00269 · Is replay as effective with a smaller ordinary learning rate?
+
+Start SmallReplay at the vm-00241 seed 1 fork at 960k with inherited AdamW state. Use quarter-rate ordinary AdamW (0.0000075), the identical six replay visits from vm-00246 and vm-00251, the same 480 fresh A and twelve stored Discs episodes and the RTX 4090. A visit of 1,000 old frames follows each 40k A ticks. As in those studies, use frozen vm-00222 vision, no weight decay, one update on each complete newest window, no world label. Total 246k ticks and 230,748 updates.
+
+Score at the eight checkpoints of vm-00251 on the same four open exams. Compare food at +8 before all visits, especially after 240k A, and the score after visit six. Protection requires the minimum pre-visit food score within ten points of start and minimum A at +7 within five points. Competitive with DualReplay requires minimum pre-visit food and pre-six food and A each at most five points behind vm-00251. Also report whether the pre-six gain versus vm-00249 Quarter is at least five points with at most five lost on A. Use vm-00246 for ordinary replay. One seed, no final exam.

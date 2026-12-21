@@ -11,6 +11,8 @@ How to work here: [`CLAUDE.md`](CLAUDE.md) · Options, tools and pitfalls by lin
 
 ## Current state (2026-12-21)
 
+[vm-00254](00254-quarter-replay/README.md) found that quarter-rate AdamW with replay matched fast and slow weights with replay before visit six. They scored 1,231 and 1,232 food hits out of 2,048. Immediately after replay they scored 61.52% and 56.10%.
+
 [vm-00252](00252-long-dual/README.md) found that fast and slow weights delayed forgetting. After a million ticks away from Discs, food accuracy was 17.77% with both components, 18.21% with slow weights and 0.20% with ordinary training.
 
 [vm-00251](00251-dual-replay/README.md) reached 60.16% food accuracy with fast and slow weights plus replay before the last visit, versus 54.25% without replay. After that visit combined accuracy fell to 56.10% while slow weights alone scored 60.50%.
@@ -788,6 +790,7 @@ of, reward. Then test whether that knowledge helps it learn the task.
 | [00250](00250-third-rule/README.md) | Seed 1, ordinary, quarter-rate and fast plus slow AdamW on 96k ticks of a third rule (task 00265). | Complete (2026-12-21, `exp/vm-00250`) | By update 96, fast and slow reached 77.18% substitution versus 20.01% at quarter rate. All cleared 70% by 500 ticks. Joint letter accuracy stayed below 1% at the endpoint. |
 | [00251](00251-dual-replay/README.md) | Seed 1, six replay visits totaling 6k old Discs ticks during 240k ticks of A, with fast and slow weights (task 00266). | Complete (2026-12-21, `exp/vm-00251`) | The minimum pre-visit score was 56.98%, versus 41.65% with ordinary replay. The 5.91-point gain over Live before the last visit passes the planned test by 0.91 points on one seed. |
 | [00252](00252-long-dual/README.md) | Seed 1, continue fast and slow training for 760k more A ticks, one million total since Discs (task 00267). | Complete (2026-12-21, `exp/vm-00252`) | The combined predictor was 17.58 points ahead of ordinary training at 1M but failed the 45.91% protection floor. The first recorded violation was at 500k, versus 96k for ordinary training. |
+| [00254](00254-quarter-replay/README.md) | SmallReplay, seed 1, 240k A ticks and 6k stored Discs ticks with quarter-rate AdamW (task 00269). | Complete, pending tag (2026-12-21) | SmallReplay scored 60.11% versus 60.16% for DualReplay before visit six. It gained 5.76 food points over quarter-rate training without replay and lost 0.03 points on A. |
 
 ## Open Questions
 

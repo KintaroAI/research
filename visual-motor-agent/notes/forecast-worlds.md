@@ -612,3 +612,9 @@ DualReplay repeats the vm-00246 replay draw and schedule with the vm-00247 split
 [vm-00252](../00252-long-dual/README.md) · [Plan](../tasks/00267-long-dual.md) · [Makefile](../00252-long-dual/Makefile). The experiment found that fast and slow weights delayed forgetting. After a million ticks away from Discs, food accuracy was 17.77% with both components, 18.21% with slow weights and 0.20% with ordinary training.
 
 Long inherits vm-00247 Live at 240k with its actual fast residual, float64 slow weights and optimizer state. Continue on the same 1,520 A episodes as vm-00248 Main. The food score fell to 44.82% at 500k, 30.86% at 750k and 17.77% at 1M. The slow-only score tracked the combined score within 1.37 points. These results cover unassisted performance on one seed. A million-tick quarter-rate control remains open.
+
+## vm-00254 · Quarter-rate AdamW with Discs replay
+
+[vm-00254](../00254-quarter-replay/README.md) · [Plan](../tasks/00269-quarter-replay.md) · [Makefile](../00254-quarter-replay/Makefile). The experiment found that quarter-rate AdamW with replay matched fast and slow weights with replay before visit six. They scored 1,231 and 1,232 food hits out of 2,048. Immediately after replay they scored 61.52% and 56.10%.
+
+SmallReplay uses the vm-00246 sequence and vm-00241 starting optimizer state with AdamW at 0.0000075. Its minimum pre-visit food score was 56.93% versus 56.98% for DualReplay, and the minimum A score was 87.63%. Compared with vm-00249 Quarter, it gained 118 food hits distributed across all four recordings, with extra updates. The final visit gave SmallReplay 29 more hits while DualReplay lost 83. Compare at the same time relative to a visit. revisit_train.py implements the schedules. revisit_scores.py applies the planned tests, revisit_check.py recounts them, and revisit_verify.py restarts training after each nonterminal checkpoint. revisit_media.py and revisit_plot.py regenerate the gallery, video and figures.
