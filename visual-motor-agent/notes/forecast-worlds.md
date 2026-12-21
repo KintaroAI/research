@@ -594,3 +594,9 @@ Continue the 1.2M checkpoint of vm-00241 with its optimizer for 760k A ticks. At
 [vm-00249](../00249-quarter/README.md) · [Plan](../tasks/00264-quarter.md) · [Makefile](../00249-quarter/Makefile). The experiment found that quarter-rate AdamW kept food accuracy at 54.35% after 240k familiar letter ticks. Fast and slow weights reached 54.25% and ordinary full-rate training reached 8.64%.
 
 The control uses the original trained weights, moments and step from vm-00241 at 960k. For the first 32 updates the per-tensor AdamW reference matches the captured optimizer at the specified rate. Weight distances from the fork were 10.89 at quarter rate, 10.02 with fast and slow weights and 30.20 at full rate. A lower ordinary rate suffices for retention on this familiar task. Include a lower-rate control in future claims about consolidation.
+
+## vm-00250 · Substitution after learning shifts and Discs
+
+[vm-00250](../00250-third-rule/README.md) · [Plan](../tasks/00265-third-rule.md) · [Makefile](../00250-third-rule/Makefile). The experiment found fast and slow weights learned substitution quickly while retaining 51.95% food accuracy, versus 19.34% for ordinary training. All three methods lost the original shift rule.
+
+Train on vm-00240 D only, starting from the vm-00241 960k predictor. Compare Standard, Reduced and Dual on identical sequences and contexts. All methods passed 70% at the first 500-tick checkpoint and all failed joint retention. The exploratory balance_onset.py replay samples 14 states within the first episode and checks all 469 loss pairs and the endpoint against the main run. At update 96 Dual reached 77.18% on D, Reduced just 20.01%. At 96k all three gave the D answer on roughly four in five disputed cells in A histories. Matching probes on conflicting histories are essential.
