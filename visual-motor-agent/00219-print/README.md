@@ -1,6 +1,6 @@
 # vm-00219 · Can one visual system preserve letters and moving objects?
 
-**Complete, pending tag · 2026-12-20.** [Plan](../tasks/00234-printed-world.md) · [Printed world](../dev/world/printed_world.py) · [Training](../dev/printed_train.py) · [Letter scoring](../dev/printed_scores.py) · [Object scoring](../dev/printed_objects.py) · [Makefile](Makefile)
+**Complete · 2026-12-20.** Source `exp/vm-00219` · [Plan](../tasks/00234-printed-world.md) · [Printed world](../dev/world/printed_world.py) · [Training](../dev/printed_train.py) · [Letter scoring](../dev/printed_scores.py) · [Object scoring](../dev/printed_objects.py) · [Makefile](Makefile)
 
 **Yes, for reconstruction.** A single encoder and decoder recovered 16,377 of 16,384 newly printed characters (99.96%) on the opening Shakespeare passage. They also recovered 99.60% of the visible Breakout balls and 100% of the food discs within two pixels. Both older visual systems recovered about 1.2% of printed characters at best on the same passage. These tests supply the real target frames to the encoder. A Transformer still has to predict what comes next.
 
@@ -65,6 +65,8 @@ make test preflight prepare parity train score media squares
 ```
 
 Training used an RTX 4090. The optimized path matched 32 direct updates exactly, including AdamW state on both sides of the rate change. An independent check confirmed the source pixels, all 1.92 million sampled clips, weighting and loss gradients. Both 576-frame videos and the additional 256-frame comparison were decoded and compared against their source images.
+
+A clean export of `exp/vm-00219` matched the source hashes, passed all 34 tests and repeated the full 40k training run. The sampled starts, losses, four vision checkpoints, reconstruction scores, all three figures and all three videos matched byte for byte.
 
 ## Next
 
