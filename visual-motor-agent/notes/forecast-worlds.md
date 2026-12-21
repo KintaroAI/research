@@ -454,3 +454,9 @@ Shuffling Coop changed 71.65% of active uses, flipped 5.30% and 5.41% of individ
 
 - Rightward accuracy fell from 80.93% to 4.16% within the first 3k ticks. Leftward accuracy was still 5.52%. After 48k ticks moving left, the scores were 0.26% right and 84.47% left. The model gave the left answer under both histories in 11,627 of 14,336 cells. Six thousand ticks back on the right reversed the preference, with 85.34% right and 0.27% left.
 - This loss can occur while visual weights stay fixed. The run cannot measure how much additional forgetting live visual training would cause. The model recovered quickly when trained again. To test whether a single predictor can condition on history, the next proposal is to alternate directions across episodes and check both answers on each paired grid.
+
+## vm-00229 · Alternating directions
+
+[Report](../00229-alternate/README.md) · [Task 00244](../tasks/00244-alternate.md) · [Makefile](../00229-alternate/Makefile). Use `switch_train.py` for a schedule of R and L, one per 500-tick episode. Keep the vm-00226 predictor, optimizer, frozen vision and episode starts. `switch_scores.py` joins the right and left forecasts at +7 by grid, age and cell in pairs.json. `switch_check.py` independently replays samples, reconstructs the training sequence and recounts the scores. `switch_media.py` shows the last two checkpoints and both histories together.
+
+At 95.5k ticks the rightward test scored 25.84% and leftward 11.26%. After one leftward episode that became 10.72% right and 27.51% left. Only 54 of 14,336 paired cells were right for both histories at the end. The same grids in the blocked comparison gave 17 pairs. Under either schedule joint use of the two directions was rare after 96k ticks. Use the lower score at the last two saves to avoid choosing a favorable phase.

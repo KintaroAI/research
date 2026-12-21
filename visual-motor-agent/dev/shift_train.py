@@ -134,8 +134,13 @@ def parity(mode, vision, parent):
     print("Matched 32 independent updates including weights and moments", mode, flush=True)
 
 
-def train(out, mode, vision, parent):
-    D.disjoint()
+def train(out, mode, vision, parent, *, schedule=None):
+    if schedule is None:
+        D.disjoint()
+    else:
+        if parent is not None or mode != "Pixels":
+            raise ValueError("Scheduled runs require a fresh pixel model")
+        schedule.check()
     folder = out/"Run"
     folder.mkdir(parents=True, exist_ok=False)
     visual, _, trainer = setup(mode, vision, parent)
@@ -149,6 +154,9 @@ def train(out, mode, vision, parent):
                 saves=saves, tests=["right", "left"] if offset else ["right"], lr=M.LR,
                 model=visual.cfg, device=torch.cuda.get_device_name(), torch=str(torch.__version__),
                 cuda=torch.version.cuda)
+    if schedule is not None:
+        saves = schedule.saves
+        info.update(saves=saves, directions=schedule.directions, name=schedule.name, tests=["right", "left"])
     (folder/"info.json").write_text(json.dumps(info, indent=2)+"\n")
     horizon = saves[-1]
     n = horizon//D.LENGTH
@@ -173,7 +181,7 @@ def train(out, mode, vision, parent):
     save(0)
     start = time.monotonic()
     for e in range(n):
-        ids = D.episode(offset+e)
+        ids = D.episode(offset+e) if schedule is None else schedule.episode(e)
         hashes[e] = np.frombuffer(hashlib.sha256(ids).digest(), np.uint8)
         digest.update(ids)
         frames = inputs(mode, ids, "cuda")
