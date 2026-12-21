@@ -11,6 +11,8 @@ How to work here: [`CLAUDE.md`](CLAUDE.md) · Options, tools and pitfalls by lin
 
 ## Current state (2026-12-21)
 
+[vm-00255](00255-adaptive/README.md) found that sustained error briefly accelerated slow transfer on new substitutions. Shift accuracy still fell to 6.42% by tick 500. Food gains over fixed transfer were 1.66 points on substitutions and 0.88 points on familiar shifts.
+
 [vm-00253](00253-rehearse/README.md) recovered part of the original letter shift by replaying one old window per sixteen substitution updates. Quarter-rate AdamW reached 69.13% on shifts versus 6.54% without reminders. All three methods lost the shift initially and missed the retention target.
 
 [vm-00254](00254-quarter-replay/README.md) found that quarter-rate AdamW with replay matched fast and slow weights with replay before visit six. They scored 1,231 and 1,232 food hits out of 2,048. Immediately after replay they scored 61.52% and 56.10%.
@@ -794,6 +796,7 @@ of, reward. Then test whether that knowledge helps it learn the task.
 | [00252](00252-long-dual/README.md) | Seed 1, continue fast and slow training for 760k more A ticks, one million total since Discs (task 00267). | Complete (2026-12-21, `exp/vm-00252`) | The combined predictor was 17.58 points ahead of ordinary training at 1M but failed the 45.91% protection floor. The first recorded violation was at 500k, versus 96k for ordinary training. |
 | [00253](00253-rehearse/README.md) | Practice, Gentle and Split, seed 1, 96k substitution ticks and 5,628 old shift updates each (task 00268). | Complete (2026-12-21, `exp/vm-00253`) | Gentle answered both histories correctly on 66.06% of disagreements and retained 51.66% food accuracy. Split reached 54.74% food, but its joint score fell to 16.79% at 72k before recovering to 62.27%. |
 | [00254](00254-quarter-replay/README.md) | SmallReplay, seed 1, 240k A ticks and 6k stored Discs ticks with quarter-rate AdamW (task 00269). | Complete (2026-12-21, `exp/vm-00254`) | SmallReplay scored 60.11% versus 60.16% for DualReplay before visit six. It gained 5.76 food points over quarter-rate training without replay and lost 0.03 points on A. |
+| [00255](00255-adaptive/README.md) | SurpriseD and SurpriseA, seed 1, 96k new substitution ticks and 240k familiar shift ticks in separate runs without replay (task 00270). | Complete, pending tag (2026-12-21) | First-episode multipliers were 2.19 on substitutions and 0.52 on familiar shifts. Neither run gained the required five food points. The familiar run preserved both tested skills, while substitutions displaced the shift. |
 
 ## Open Questions
 
