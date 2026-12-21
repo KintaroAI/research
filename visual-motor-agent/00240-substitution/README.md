@@ -1,6 +1,6 @@
 # vm-00240 · Can one Transformer retain both movement and substitution?
 
-**Complete, pending tag · 2026-12-21.** [Plan](../tasks/00255-substitution.md) · [Inputs](../dev/cross_data.py) · [Training](../dev/cross_train.py) · [Forecasts](../dev/cross_eval.py) · [Scoring](../dev/cross_scores.py) · [Audit](../dev/cross_check.py) · [Makefile](Makefile)
+**Complete · 2026-12-21.** Source `exp/vm-00240` · [Plan](../tasks/00255-substitution.md) · [Inputs](../dev/cross_data.py) · [Training](../dev/cross_train.py) · [Forecasts](../dev/cross_eval.py) · [Scoring](../dev/cross_scores.py) · [Audit](../dev/cross_check.py) · [Makefile](Makefile)
 
 **The Transformer kept the substitution skill through 240,000 ticks of shifts alone.** At +7, substitution accuracy went from 88.25% before the gap to 89.14% at its end. On cells where the two rules demanded different answers, the predictor solved both histories 86.91% of the time before the gap and 86.80% after it. The two rules still admit a common solution.
 
@@ -116,6 +116,8 @@ make verify
 ```
 
 The independent CPU audit rebuilds the training inputs, verifies episode hashes and optimizer clocks, samples predictions and recounts the scores from archived pixels. This is an exploratory result from a single seed.
+
+A clean export of `exp/vm-00240` matched the recorded source and configuration hashes and passed all 84 tests. Repeating the 96k control reproduced every saved checkpoint and the full training trace byte for byte. For the long run we used the original mixed checkpoints and audited the input stream and training trace. Recomputing the forecasts for both runs reproduced every forecast, the summary, retention counts, figure, video and interactive comparison byte for byte.
 
 ## Next
 
