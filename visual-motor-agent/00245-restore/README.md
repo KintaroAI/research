@@ -1,6 +1,6 @@
 # vm-00245 · Can restoring a single block bring Discs back?
 
-**Complete, pending tag · 2026-12-21.** [Plan](../tasks/00260-restore.md) · [Model and schedule](../dev/trace_train.py) · [Forecasts](../dev/cross_eval.py) · [Scores](../dev/trace_scores.py) · [Audit](../dev/trace_check.py) · [Makefile](Makefile)
+**Complete · 2026-12-21.** Source `exp/vm-00245` · [Plan](../tasks/00260-restore.md) · [Model and schedule](../dev/trace_train.py) · [Forecasts](../dev/cross_eval.py) · [Scores](../dev/trace_scores.py) · [Audit](../dev/trace_check.py) · [Makefile](Makefile)
 
 **Restoring just the first Transformer block brought food accuracy from 8.59% to 23.39% without a single update.** This recovered 31.27% of the gap to the original 55.91%. Letter accuracy fell by 0.31 percentage points. Only the first block met the ten-point improvement criterion. No individual group recovered half the gap.
 
@@ -67,6 +67,8 @@ make verify
 ```
 
 The independent CPU audit checks predictor sources and scores, reconstructs relevant inputs, replays sampled predictions and recounts all saved forecasts. This is an exploratory result from one seed.
+
+A clean export of `exp/vm-00245` matched the recorded source and configuration hashes and passed all 153 tests. Rebuilding the ten frozen predictors reproduced each checkpoint exactly. All forecasts, the summary, figure, video and interactive gallery matched exactly. The independent CPU audit also passed.
 
 ## Next
 
