@@ -11,6 +11,8 @@ How to work here: [`CLAUDE.md`](CLAUDE.md) · Options, tools and pitfalls by lin
 
 ## Current state (2026-12-21)
 
+[vm-00230](00230-long-alternation/README.md) alternated every 500 ticks for 480k ticks. At 480,000 ticks, 88.58% right and 88.67% left at +7. Joint accuracy was 86.56%.
+
 [vm-00229](00229-alternate/README.md) alternated right and left every 500 ticks. After 96k ticks the model predicted 10.72% of right and 27.51% of left shifts at +7. It answered both histories correctly in only 54 of 14,336 matched positions (0.38%). The most recent direction still had the advantage.
 
 [vm-00228](00228-reverse/README.md) found a sharp loss of the earlier direction even with frozen vision. Left training took rightward accuracy at +7 from 80.93% to 0.26% as leftward accuracy reached 84.47%. After 6k ticks back on the right, accuracy was 85.34% right and 0.27% left. The speed of recovery leaves open how much knowledge survived. No saved checkpoint handled both directions well.
@@ -719,6 +721,7 @@ of, reward. Then test whether that knowledge helps it learn the task.
 | [00227](00227-symbols/README.md) | The same shift with direct character input, seed 1 (task 00242). | Complete (2026-12-21, `exp/vm-00227`) | Pixels won the paired comparison at 48k, with 10,593 cells right only through vision and 53 right only through direct letters. Only Pixels qualified for reversal. A shared architecture need not learn equally well in different code spaces. |
 | [00228](00228-reverse/README.md) | Reverse a learned page shift and return to the original direction, seed 1 (task 00243). | Complete (2026-12-21, `exp/vm-00228`) | One predictor switched from right to left and back. The previously learned direction fell below 1% at each switch by the end of the training block. Opposite histories ending on the same page often got the same answer. |
 | [00229](00229-alternate/README.md) | Alternate every 500 ticks, one Transformer (task 00244). | Complete (2026-12-21, `exp/vm-00229`) | With 48k per direction the last 500 ticks reversed which direction scored better. Joint accuracy was 0.39% before that episode and 0.38% after it. |
+| [00230](00230-long-alternation/README.md) | Alternate for 480k ticks (task 00245). | Complete, pending tag (2026-12-21) | At 480,000 ticks, 88.58% right and 88.67% left at +7. Joint accuracy was 86.56%. The lower paired score at the final two checks was 86.56%. |
 
 ## Open Questions
 
