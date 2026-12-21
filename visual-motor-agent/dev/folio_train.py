@@ -1,4 +1,4 @@
-"""Task 00239. A single fresh predictor per text display rate, without replay."""
+"""Tasks 00239 and 00240. A single fresh predictor per text display rate, without replay."""
 import argparse
 import copy
 import hashlib
@@ -11,11 +11,17 @@ import torch
 
 from correction_model import check_base
 from folio_data import ARMS, EPISODE, OFFSET, SAVES, WIDTH, episodes, exam
+import held_data
 import latent_wm as L
 import shared_vision as V
 import twenty_model as M
 
 SEED, VALID = 1, EPISODE-31
+FORMATS = (*ARMS, held_data.ARM)
+
+
+def stream(arm, corpus):
+    return held_data.episodes(corpus) if arm == held_data.ARM else episodes(arm, corpus)
 
 
 def initial(vision, device):
@@ -28,7 +34,7 @@ def initial(vision, device):
 
 
 def metadata(arm, tick):
-    if tick not in SAVES or arm not in ARMS:
+    if tick not in SAVES or arm not in FORMATS:
         raise ValueError("Unexpected display rate or checkpoint")
     return dict(arm=arm, seed=SEED, tick=tick, updates=tick//EPISODE*VALID, base_sha256=V.SHA256)
 
@@ -55,7 +61,7 @@ def parity(arm, vision, corpus):
     direct = copy.deepcopy(predictor).requires_grad_(True)
     optimizer = torch.optim.AdamW(direct.parameters(), lr=3e-5, weight_decay=0.,
                                   fused=True, capturable=True)
-    video = torch.from_numpy(next(episodes(arm, corpus))).cuda()
+    video = torch.from_numpy(next(stream(arm, corpus))).cuda()
     for i in range(32):
         window = video[None, i:i+32]
         actual = trainer.step(window)
@@ -105,7 +111,7 @@ def train(out, arm, vision, corpus):
 
     save(0)
     start = time.monotonic()
-    for episode, frames in enumerate(episodes(arm, corpus)):
+    for episode, frames in enumerate(stream(arm, corpus)):
         inputs.update(frames)
         hashes[episode] = np.frombuffer(hashlib.sha256(frames).digest(), np.uint8)
         video = torch.from_numpy(frames).cuda()
@@ -122,11 +128,14 @@ def train(out, arm, vision, corpus):
         raise ValueError("Incomplete training")
     np.savez(folder/"training.npz", starts=starts, losses=losses.cpu().numpy(), sha256=hashes)
     # The registration hash is computed after the final training update.
-    history = exam(arm, corpus)["history"]
-    info = dict(arm=arm, seed=SEED, width=WIDTH[arm], offset=OFFSET, frames=SAVES[-1],
+    held = arm == held_data.ARM
+    history = (held_data.exam(corpus) if held else exam(arm, corpus))["history"]
+    info = dict(arm=arm, seed=SEED, width=16 if held else WIDTH[arm], offset=OFFSET, frames=SAVES[-1],
                 base_sha256=V.SHA256, initial_sha256=init, history_sha256=hashlib.sha256(history).hexdigest(),
                 lr=M.LR, model=codec.cfg, parameters=weights.numel(), saves=SAVES,
                 device=torch.cuda.get_device_name(), torch=str(torch.__version__), cuda=torch.version.cuda)
+    if held:
+        info["hold"] = held_data.HOLD
     with (folder/"info.json").open("x") as f:
         json.dump(info, f, indent=2)
 
@@ -135,7 +144,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ("out", "vision", "corpus"):
         parser.add_argument("--"+name, type=Path, required=True)
-    parser.add_argument("--arm", choices=ARMS, required=True)
+    parser.add_argument("--arm", choices=FORMATS, required=True)
     parser.add_argument("--parity", action="store_true")
     args = parser.parse_args()
     torch.use_deterministic_algorithms(True)

@@ -9,7 +9,9 @@ Plan: [`../visual_motor_learning_plan.md`](../visual_motor_learning_plan.md) · 
 [`ARCHITECTURE.md`](ARCHITECTURE.md) · The model as built: [`ARCHITECTURE_REVIEW.md`](ARCHITECTURE_REVIEW.md) ·
 How to work here: [`CLAUDE.md`](CLAUDE.md) · Options, tools and pitfalls by line of work: [`notes/`](notes/)
 
-## Current state (2026-12-20)
+## Current state (2026-12-21)
+
+[vm-00225](00225-hold/README.md) held each 16-character page for seven ticks. On the same unseen Page targets, true-clip reconstruction rose from 21.30% to 89.79%. Forecast accuracy fell from 4.99% to 3.56% after 48k ticks. In six out of seven phases the next frame repeats the last page, so a +1 score can reward copying.
 
 [vm-00224](00224-folio/README.md) tested a single Transformer on printed Shakespeare. For the same eight unseen characters, adding a letter per frame scored 6.30% and replacing a whole page scored 5.27%. Always guessing a space scored 14.58%. On true clips the frozen 80k visual system recovered 99.99% of the new letters in the first format and 22.67% in the second. The page comparison is limited by vision.
 
@@ -704,6 +706,7 @@ of, reward. Then test whether that knowledge helps it learn the task.
 | [00222](00222-duration/README.md) | Extend 64-channel visual training from 40k to 80k updates on the same three tapes, seed 1 (task 00237). | Complete (2026-12-20, `exp/vm-00222`) | Mean edge error fell 8.79% with all recognition checks passing. Solid food contrast rose 34.39% to 36.96%. A four-frame tracker projected straight paths within two pixels in 94 of 452 cases at 80k, up from 74 at 40k. |
 | [00223](00223-four/README.md) | Three-world forecasting from four fresh Transformers and frozen 80k shared vision, seeds 1 and 2 (task 00238). | Complete (2026-12-20, `exp/vm-00223`) | Next-character matches fell to 0.98% and 2.15% during 60k ticks without Text. They returned to 4.30% and 4.88% after 6k ticks back. Neither acquisition nor specialization passed. Forgetting remains unresolved. |
 | [00224](00224-folio/README.md) | One Transformer on Text alone, printing one new character or all 16 per frame (task 00239). | Complete (2026-12-20, `exp/vm-00224`) | Over 4,096 new cells the two forecasts got 258 and 216 right, of which 40 and 90 also passed clarity. The reader marked 90.43% of Page guesses as lowercase ‘o’. No intact page survived even when the correct frames were supplied. |
+| [00225](00225-hold/README.md) | One Transformer and a seven-tick hold per 16-character page, seed 1 (task 00240). | Complete, pending tag (2026-12-21) | After 45,024 updates, +7 accuracy on the next page was 3.56% against 4.97% for copy and 14.64% for space. At +1 the model scored 76.79% against 86.42% for copy. Temporal repetition improved reconstruction, with no benefit for predicting unseen letters. |
 
 ## Open Questions
 
