@@ -1,0 +1,38 @@
+# Predict a rotation of sixteen letters after seven ticks.
+DATA ?= $(HOME)/data/research/visual-motor-agent
+OUT ?= $(DATA)/exp_00228
+PARENT ?= $(DATA)/exp_00226
+VISION ?= $(DATA)/exp_00222
+PYTHON ?= ./venv/bin/python
+TORCH ?= $(HOME)/venvs/vm-gpu/bin/python
+CARD ?= 1
+CPU = env CUDA_VISIBLE_DEVICES= OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=1 $(PYTHON) -Bu
+GPU = env CUDA_DEVICE_ORDER=PCI_BUS_ID CUDA_VISIBLE_DEVICES=$(CARD) CUBLAS_WORKSPACE_CONFIG=:4096:8 OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=1 $(TORCH) -Bu
+DEST = --out "$(abspath $(OUT))"
+ARGS = $(DEST) --vision "$(abspath $(VISION))"
+TRAIN = $(ARGS) --mode Pixels --parent "$(abspath $(PARENT))"
+.PHONY: test parity run score tables check media verify
+
+test:
+	cd ../dev && $(CPU) -m pytest -q -p no:cacheprovider tests/test_shift*.py tests/test_held*.py tests/test_folio*.py tests/test_shared_vision.py
+
+parity:
+	cd ../dev && $(GPU) shift_train.py $(TRAIN) --parity
+
+run:
+	cd ../dev && $(GPU) shift_train.py $(TRAIN)
+
+score:
+	cd ../dev && $(GPU) shift_eval.py $(ARGS)
+
+verify:
+	cd ../dev && $(GPU) shift_eval.py $(ARGS) --verify
+
+tables:
+	cd ../dev && $(CPU) shift_scores.py $(DEST)
+
+check:
+	cd ../dev && $(CPU) shift_check.py $(ARGS) --parent "$(abspath $(PARENT))"
+
+media:
+	cd ../dev && $(CPU) shift_media.py $(DEST)

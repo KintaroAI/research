@@ -447,3 +447,10 @@ Shuffling Coop changed 71.65% of active uses, flipped 5.30% and 5.41% of individ
 
 - At 48k the shared glyph reader recovered 7.41% at +7, below Pixels at 80.93%. Raw argmax matches reached 1.24%. The previous page continued to dominate many guesses. At age zero the repeated clip can give an apparent inverse shift by copying the previous tick. A match with the opposite rule alone is inconclusive.
 - The direct path changes code geometry, input processing and the mapping of prediction error into gradients. A single run cannot establish an inherent disadvantage for categorical input. In particular this compares two interfaces under a shared regression setup, without a categorical cross-entropy objective.
+
+## vm-00228 · Reversing the shift
+
+[Report](../00228-reverse/README.md) · [Task 00243](../tasks/00243-reverse.md) · [Makefile](../00228-reverse/Makefile). The `--parent` option on `shift_train.py` resumes vm-00226 at 45,024 updates including both AdamW moments. Use 96 new 500-tick episodes shifting left and 12 more shifting right. Only the latest complete window trains. The two tests pair opposite histories ending on identical grids. At +7 every cell needs different answers in the two tests.
+
+- Rightward accuracy fell from 80.93% to 4.16% within the first 3k ticks. Leftward accuracy was still 5.52%. After 48k ticks moving left, the scores were 0.26% right and 84.47% left. The model gave the left answer under both histories in 11,627 of 14,336 cells. Six thousand ticks back on the right reversed the preference, with 85.34% right and 0.27% left.
+- This loss can occur while visual weights stay fixed. The run cannot measure how much additional forgetting live visual training would cause. The model recovered quickly when trained again. To test whether a single predictor can condition on history, the next proposal is to alternate directions across episodes and check both answers on each paired grid.
