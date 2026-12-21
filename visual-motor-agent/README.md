@@ -11,6 +11,8 @@ How to work here: [`CLAUDE.md`](CLAUDE.md) · Options, tools and pitfalls by lin
 
 ## Current state (2026-12-21)
 
+[vm-00247](00247-consolidate/README.md) kept 54.25% food accuracy after 240k letter ticks with fast and slow weights and no replay. Slow weights alone reached 54.44% and ordinary training reached 8.64%. Both skills were already familiar.
+
 [vm-00246](00246-replay/README.md) kept food accuracy at or above 41.65% before every replay visit, using 6k stored Discs frames during 240k letter ticks. Fresh visits had a 45.36% minimum and uninterrupted letter practice reached 8.64%.
 
 [vm-00245](00245-restore/README.md) recovered 31.27% of the Discs food gap by restoring the first Transformer block, with no learning. Food accuracy rose from 8.59% to 23.39%. No single group restored half of the lost score.
@@ -770,6 +772,7 @@ of, reward. Then test whether that knowledge helps it learn the task.
 | [00244](00244-reminders/README.md) | Five seed 1 continuations with 240k A ticks and 6k Discs ticks each, one to twelve visits (task 00259). | Complete (2026-12-21, `exp/vm-00244`) | Worst food scores before visits were 8.64%, 28.17%, 41.94%, 45.36% and 37.11% for one, two, four, six and twelve visits. No schedule passed every threshold. One visit ended highest at 49.41%. |
 | [00245](00245-restore/README.md) | Eight independent parameter replacements and two frozen controls from vm-00241, seed 1 (task 00260). | Complete (2026-12-21, `exp/vm-00245`) | Restoring block 1 gained 14.79 food points and cost 0.31 letter points. The input group gained 6.88 food points. No single replacement recovered half the gap. |
 | [00246](00246-replay/README.md) | Seed 1, six 1k visits replayed from the original alternation between 240k ticks of letter shifts (task 00261). | Complete (2026-12-21, `exp/vm-00246`) | Minimum food accuracy before a visit was 41.65%, within 3.71 points of new visits but short of the 45.91% protection floor. A stayed at or above 87.01%. |
+| [00247](00247-consolidate/README.md) | Seed 1, fast and slow weights during 240k letter ticks after learning both worlds (task 00262). | Complete, pending tag (2026-12-21) | Food fell only 1.66 points from the initial 55.91%. Letter accuracy was 1.93 points below ordinary training. Both tests passed. Smaller weight changes may explain the benefit. |
 
 ## Open Questions
 

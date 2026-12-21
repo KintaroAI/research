@@ -576,3 +576,9 @@ Swap uses checkpoint numbers as variant IDs. Zero is the degraded predictor, 1鈥
 [vm-00246](../00246-replay/README.md) 路 [Plan](../tasks/00261-replay.md) 路 [Makefile](../00246-replay/Makefile). The experiment kept food accuracy at or above 41.65% before every replay visit, using 6k stored Discs frames during 240k letter ticks. Fresh visits had a 45.36% minimum and uninterrupted letter practice reached 8.64%.
 
 Replay uses the same 480 A episodes as G40. Select twelve old 500-tick Discs episodes with NumPy default_rng(261), without replacement, and replay a pair after each 40k A block. It is a fixed-budget comparison with the same 230,748 updates. The endpoint ordering differed from the worst pre-visit ordering. Repeat with other episode draws before drawing conclusions about small differences.
+
+## vm-00247 路 Slow weights initialized from a trained predictor
+
+[vm-00247](../00247-consolidate/README.md) 路 [Plan](../tasks/00262-consolidate.md) 路 [Makefile](../00247-consolidate/Makefile). The experiment kept 54.25% food accuracy after 240k letter ticks with fast and slow weights and no replay. Slow weights alone reached 54.44% and ordinary training reached 8.64%. Both skills were already familiar.
+
+Put the trained 960k predictor in slow weights and start with a zero fast residual. Keep the ordinary AdamW state and apply the vm-00239 update after each step. The half-lives are 3,000 updates for slow transfer and 1,000 for residual decay. Of 1,145 original hits, the combined predictor retained 1,012 and G240 retained 128. The combined predictor moved about one third as far in parameter space. Compare with ordinary AdamW at a lower rate and test acquisition of a new skill before attributing the gain to separate timescales.
