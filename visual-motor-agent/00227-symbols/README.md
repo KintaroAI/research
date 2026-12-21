@@ -1,6 +1,6 @@
 # vm-00227 · Direct letters against rendered pages
 
-**Complete, pending tag · 2026-12-21.** [Plan](../tasks/00242-symbols.md) · [Pixels reference](../00226-shift/README.md) · [World](../dev/shift_data.py) · [Training](../dev/shift_train.py) · [Evaluation](../dev/shift_eval.py) · [Scoring](../dev/shift_scores.py) · [Audit](../dev/shift_check.py) · [Makefile](Makefile)
+**Complete · 2026-12-21.** Source `exp/vm-00227` · [Plan](../tasks/00242-symbols.md) · [Pixels reference](../00226-shift/README.md) · [World](../dev/shift_data.py) · [Training](../dev/shift_train.py) · [Evaluation](../dev/shift_eval.py) · [Scoring](../dev/shift_scores.py) · [Audit](../dev/shift_check.py) · [Makefile](Makefile)
 
 **The fixed letter interface reconstructed every target perfectly, yet its Transformer predicted only 7.41% of shifted letters correctly.** The model using the frozen visual system reached 80.93% on the same targets. Reading the letter model's 16 scores directly gave just 1.24% correct. Its most common behavior was to repeat a recent frame.
 
@@ -85,6 +85,8 @@ make verify
 ```
 
 The optimizer matched a per-parameter AdamW reference over 32 updates. The CPU audit checked the input grids, optimizer clocks, sampled predictions, all saved scores and the paired outcomes across both runs.
+
+A clean export of `exp/vm-00227` matched the recorded source and configuration hashes, passed all 57 tests and repeated the training run from its registered starting state. Every checkpoint, loss trace, reconstruction and forecast matched the original. The tag also reproduced the summary, figure, movie and interactive comparison.
 
 ## Next
 
