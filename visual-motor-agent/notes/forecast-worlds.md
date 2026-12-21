@@ -526,3 +526,11 @@ Slow weights started with a Euclidean norm of 84.9796. The fast component starte
 [vm-00238](../00238-extended-ordinary/README.md) · [Plan](../tasks/00253-extended-ordinary.md) · [Makefile](../00238-extended-ordinary/Makefile). The run extended the ordinary run to 1.2 million ticks. At 1,200,000 ticks, 86.07% right and 89.26% left at +7. Joint accuracy was 84.91%.
 
 The final comparison with [vm-00234](../00234-visits-4000/README.md) was 19.91 percentage points higher, a material gain. The optimizer state, losses and forecasts matched the shorter reference at 480k. This single trajectory changes both the number of updates and the number of fresh starting grids.
+
+## vm-00239 · Fast and slow weights over 1.2 million ticks
+
+[vm-00239](../00239-extended-consolidating/README.md) · [Plan](../tasks/00254-extended-consolidating.md) · [Makefile](../00239-extended-consolidating/Makefile). The run extended the fast and slow run to 1.2 million ticks. At 1,200,000 ticks, 8.45% right and 89.14% left at +7. Joint accuracy was 8.29%.
+
+The final comparison with [vm-00237](../00237-memory/README.md) was 0.99 percentage points higher, below the ten-point margin for a material difference. The optimizer state, losses and forecasts matched the shorter reference at 480k. This single trajectory changes both the number of updates and the number of fresh starting grids.
+
+Compared with [vm-00238](../00238-extended-ordinary/README.md) at 1.2 million ticks (77.67%), the lower joint rate was 76.49 percentage points lower. This is a material decline. Both runs started from the same predictor and used the same windows. Feedback also changes the effective update rate. At initialization the slow norm was 84.9796 and the fast norm was zero. At the final checkpoint the slow and fast norms were 89.8454 and 1.0640, respectively. All saved norms were finite.
