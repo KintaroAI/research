@@ -1,6 +1,6 @@
 # vm-00254 · Can quarter-rate training benefit from stored replay?
 
-**Complete, pending tag · 2026-12-21.** [Plan](../tasks/00269-quarter-replay.md) · [Training](../dev/revisit_train.py) · [Forecasts](../dev/cross_eval.py) · [Scoring](../dev/revisit_scores.py) · [Audit](../dev/revisit_check.py) · [Restart check](../dev/revisit_verify.py) · [Makefile](Makefile)
+**Complete · 2026-12-21.** Source `exp/vm-00254` · [Plan](../tasks/00269-quarter-replay.md) · [Training](../dev/revisit_train.py) · [Forecasts](../dev/cross_eval.py) · [Scoring](../dev/revisit_scores.py) · [Audit](../dev/revisit_check.py) · [Restart check](../dev/revisit_verify.py) · [Makefile](Makefile)
 
 **With the same replay schedule, quarter-rate AdamW and fast and slow weights were one food hit apart before the sixth visit.** They scored 60.11% and 60.16%, respectively. Quarter-rate training without replay scored 54.35%. The two replay methods responded differently to the last visit.
 
@@ -89,6 +89,8 @@ do
         --discs "$data/exp_00241" --dual-replay "$data/exp_00251"
 done
 ```
+
+A clean export of `exp/vm-00254` matched the recorded source and configuration hashes and passed all 241 tests. Verification reused the recorded trajectories. We checked the first episode after each nonterminal save, including both episodes of any replay visit. The two recorded loss terms matched exactly on every sampled update. All forecasts, the summary, figures, video and interactive gallery matched exactly. The independent CPU audit also passed.
 
 ## Next
 
