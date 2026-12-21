@@ -1,6 +1,6 @@
 # vm-00258 · Is quarter-rate AdamW enough without replay?
 
-**Complete, pending tag · 2026-12-21.** [Plan](../tasks/00273-no-replay.md) · [Training](../dev/balance_train.py) · [Forecasts](../dev/cross_eval.py) · [Scoring](../dev/no_replay_scores.py) · [Audit](../dev/no_replay_check.py) · [Restart check](../dev/no_replay_verify.py) · [Makefile](Makefile)
+**Complete · 2026-12-21.** Source `exp/vm-00258` · [Plan](../tasks/00273-no-replay.md) · [Training](../dev/balance_train.py) · [Forecasts](../dev/cross_eval.py) · [Scoring](../dev/no_replay_scores.py) · [Audit](../dev/no_replay_check.py) · [Restart check](../dev/no_replay_verify.py) · [Makefile](Makefile)
 
 **A smaller learning rate delayed forgetting. It did not preserve the old motion skill for a million ticks.** Food accuracy started at 55.91%, was 54.35% at 240,000 letter ticks and fell to 28.37% by one million. With replay at the same learning rate it ended at 59.52%. The two predictors finished only three correct letter cells apart.
 
@@ -120,6 +120,8 @@ make restart verify
 ```
 
 The independent CPU audit checks the training record, forecasts and scores. The GPU restart check repeats one episode after every nonterminal checkpoint. The forecast check regenerates the open predictions from the archived weights.
+
+A clean export of `exp/vm-00258` matched the recorded source hashes and passed 290 tests. Verification reused the recorded trajectory. We restarted the first 500 ticks after each of the 25 nonterminal checkpoints. Both loss terms matched exactly on all 11,725 sampled updates. The tagged code reproduced every archived forecast, score, chart, video and gallery, and passed the independent CPU audit.
 
 ## Next
 
