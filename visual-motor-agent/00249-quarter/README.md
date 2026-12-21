@@ -1,6 +1,6 @@
 # vm-00249 · Can a smaller AdamW step protect Discs?
 
-**Complete, pending tag · 2026-12-21.** [Plan](../tasks/00264-quarter.md) · [Training](../dev/balance_train.py) · [Forecasts](../dev/cross_eval.py) · [Scoring](../dev/balance_scores.py) · [Audit](../dev/balance_check.py) · [Makefile](Makefile)
+**Complete · 2026-12-21.** Source `exp/vm-00249` · [Plan](../tasks/00264-quarter.md) · [Training](../dev/balance_train.py) · [Forecasts](../dev/cross_eval.py) · [Scoring](../dev/balance_scores.py) · [Audit](../dev/balance_check.py) · [Makefile](Makefile)
 
 **Ordinary AdamW at a quarter of the usual learning rate preserved Discs as well as fast and slow weights in this test.** After 240k ticks of familiar letters, the lower rate scored 54.35% on food and the split predictor scored 54.25%. The difference was two hits out of 2,048. Ordinary training at the original rate finished at 8.64%.
 
@@ -59,6 +59,8 @@ make verify
 ```
 
 The independent audit regenerates training histories, checks starting weights, optimizer state and clocks, samples losses and forecasts and recounts the open scores. These results are exploratory and use one training seed.
+
+A clean export of `exp/vm-00249` matched the recorded source and configuration hashes and passed all 190 tests. Repeating quarter-rate training reproduced every checkpoint and the training trace byte for byte. All forecasts, the summary, figures, video and interactive gallery matched exactly. The independent CPU audit also passed.
 
 ## Next
 
