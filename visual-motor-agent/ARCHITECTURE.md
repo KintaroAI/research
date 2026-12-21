@@ -1118,3 +1118,30 @@ What of the third document goes into the stages above:
 4. Dreams as rehearsal (branch H): does a dream keep a world that is no longer watched?
 5. Moves again (stage D), with the four cursors (branch I) and the look that is chosen (branch J).
 6. Stages E and F after it; stages B and C and branch K as toys in the parked topics, on the owner's word.
+
+### Shared vision for new three-world experiments (2026-12-20)
+
+**Use now.** Start new Breakout, Discs and printed Shakespeare predictors with the frozen 80k encoder and decoder from [vm-00222](00222-duration/README.md). The pair uses 64 channels at each of 4 × 4 spatial positions per four-frame clip. Load it with [shared_vision.load](dev/shared_vision.py) and record the checkpoint digest with the predictor. It has the lowest mean edge error and smallest median observed displacement error among the tested durations. A Transformer advantage remains untested. Reproductions and continued lives keep their original pair. In particular, [vm-00220](00220-pages/README.md) uses the 40k [vm-00219](00219-print/README.md) pair throughout. A change in the visual code can invalidate a predictor trained on the earlier representation.
+
+**Defer further vision work.** The solid food outline recovers only 36.96% of the original contrast. A simple tracker projecting constant motion 16 ticks ahead landed within two pixels on 94 of 452 reconstructed tracks, compared with 418 on the original pixels. Revisit the following when we return to the encoder and decoder.
+
+1. Compare a shared loss on horizontal and vertical pixel differences against the current objective at equal training exposure. Check for halos and overshoot alongside edge error.
+2. Compare 8 × 8 locations with 16 channels against 4 × 4 with 64 at the same 4 KiB per clip. Measure the cost of four times as many spatial tokens.
+3. Keep the [matched checks](00221-width/README.md) for object location, glyphs, solid outlines, observed displacement and straight tracks. Test +16 forecasts with predictors trained against each frozen representation before attributing better prediction to sharper images.
+
+### Deferred test of forgetting with frozen and live vision (2026-12-20)
+
+**Question.** Does an encoder and decoder that keep learning during another world's absence contribute to catastrophic forgetting? Even when they reconstruct that world well in isolation, the code a predictor learned to read or write may have shifted. This is a hypothesis to test.
+
+**Paired comparison.** Start from the same [80k vision weights](00222-duration/README.md). First establish that a predictor has actually learned the world we intend to withdraw. Save a common pre-withdrawal checkpoint including the predictors, routing state, optimizer moments, clocks and random generator states. Clone it for two continuations.
+
+- **Frozen vision.** Keep the encoder and decoder fixed while the predictors continue to learn.
+- **Live vision.** Also update the shared encoder and decoder each step on the current world's frames using the same visual reconstruction objective. Keep the predictor objective and gradient path fixed across the two runs. Do not backpropagate the prediction loss into vision in only one arm.
+
+Feed both copies the same ordered frames, episode boundaries and update opportunities without replay of the absent world. Hold all other training settings constant. For the three-world schedule, use the [withdrawal and return protocol](tasks/00235-three-worlds.md) where acquisition has been demonstrated. Test before withdrawal, during the absence, immediately before the first returning update and during relearning. Compare the loss of previously acquired skill in each arm on identical held-out targets. The extra loss in the live arm estimates the contribution of continued visual training under these conditions. Also check the worlds still being trained for general degradation.
+
+**Locate the change.** At evaluation only, freeze learning and use the same clips throughout.
+
+1. Compare current and original encoder–decoder pairs on real clips. Cross the old and new encoder with both decoders to see whether they still agree on the meaning of a code.
+2. Score forecasts with the originally selected predictor IDs as well as the currently deployed team. For the fixed IDs, evaluate all eight combinations of pre- and post-withdrawal encoder, predictor weights and decoder. Include the original complete pipeline as the reference. This separates changes in team selection from changes in the components.
+3. Measure reconstruction, object positions, motion and new-character accuracy separately. Count retained, lost and newly correct targets. If the world was never learned above baseline, its forgetting remains unresolved. A failing mixed combination can show incompatibility even when each intact pipeline works. Latent drift or parameter movement alone does not demonstrate forgetting.
