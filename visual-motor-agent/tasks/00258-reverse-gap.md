@@ -1,0 +1,5 @@
+# Task 00258 · Does practicing Discs displace letter shifts?
+
+Continue vm-00241 at 960k including optimizer state. Watch Discs alone for 240k ticks. Extend the seed 1 Discs recording to 720k, verifying the original 500k prefix. Use frames [480k,720k) in order with 500-tick episodes, 469 ordinary AdamW updates per episode and unchanged frozen vision. No replay or world labels. Save at 0, 3k, 12k, 48k, 96k, 144k, 192k and 240k elapsed. This is the reverse of the gap in vm-00241, with no return training.
+
+On the same open exams as vm-00241, measure exact A letters seven ticks ahead, clear correct hits, whole pages and food and poison within two pixels at +8 with nondetection counts. No final exam. Compare A after 48k and 240k away with A at the fork. Require prior acquisition at both adjacent checkpoints in vm-00241. A drop of at least ten percentage points is substantial, below 16.25% is loss. Check that food remains acquired (at least 11.07421875%). Report the two directions separately. Different tasks and metrics, one seed.

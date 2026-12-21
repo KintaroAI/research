@@ -11,6 +11,8 @@ How to work here: [`CLAUDE.md`](CLAUDE.md) · Options, tools and pitfalls by lin
 
 ## Current state (2026-12-21)
 
+[vm-00243](00243-reverse-gap/README.md) found forgetting in the reverse direction. A fell from 88.09% to 2.75% after 240k ticks of Discs alone. By 96k no complete letter pages were correct. Food finished at 59.23% within two pixels at +8.
+
 [vm-00242](00242-recall/README.md) found that prior Discs training still helped after the long gap and an AdamW reset. Food accuracy rose from 8.59% to 43.31% in 500 ticks and 48.97% at 2k. Two controls reached 1.46% and 1.07% at 2k.
 
 [vm-00241](00241-discs/README.md) learned rightward letter shifts and moving Discs before a 240k letter-only gap. Food accuracy at +8 fell from 55.91% to 8.59%. It returned to 48.10% after 2k Discs ticks and 49.32% after 6k. The same initial predictor and A frames as vm-00240 gave a different retention outcome. The visual weights stayed frozen.
@@ -758,6 +760,7 @@ of, reward. Then test whether that knowledge helps it learn the task.
 | [00240](00240-substitution/README.md) | One Transformer, seed 1. A 96k D control and a 1,206,000-tick run with a 240k A-only gap (task 00255). | Complete (2026-12-21, `exp/vm-00240`) | The predictor solved both histories on 86.91% of disagreements before the gap and 86.80% afterward. Substitutions went from 88.25% to 89.14% at +7. A single lookup can solve both tasks. |
 | [00241](00241-discs/README.md) | One Transformer, seed 1. A 96k Discs control and a 1,206,000-tick run with right shifts and moving Discs (task 00256). | Complete (2026-12-21, `exp/vm-00241`) | Food at +8 fell from 55.91% to 8.59% during 240k ticks of A. It returned to 48.10% after 2k and 49.32% after 6k, below the recovery criterion. A remained above 87% at every gap check. |
 | [00242](00242-recall/README.md) | Three seed 1 predictors with reset AdamW and identical 6k Discs returns (task 00257). | Complete (2026-12-21, `exp/vm-00242`) | After 2k ticks, the prior Discs predictor reached 48.97% on food, the letters-only predictor 1.46% and the fresh predictor 1.07%. The rebound survived a reset of both moments and the step clock. |
+| [00243](00243-reverse-gap/README.md) | Seed 1 continuation from vm-00241 at 960k with 240k Discs ticks only (task 00258). | Complete, pending tag (2026-12-21) | A fell to 77.43% at 48k, 30.62% at 96k and 2.75% at 240k. Food ended at 59.23%. Both directions of withdrawal now show a loss of measured performance. |
 
 ## Open Questions
 

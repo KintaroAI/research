@@ -552,3 +552,9 @@ Use the original seed 1 Discs tape from vm-00196 and the frozen 80k shared visio
 [vm-00242](../00242-recall/README.md) · [Plan](../tasks/00257-recall.md) · [Makefile](../00242-recall/Makefile). The experiment found that prior Discs training still helped after the long gap and an AdamW reset. Food accuracy rose from 8.59% to 43.31% in 500 ticks and 48.97% at 2k. Two controls reached 1.46% and 1.07% at 2k.
 
 The recall_train module restores the prior predictor while clearing optimizer state for Experienced and Letters. Fresh shares their frozen vision. All three see identical Discs frames 480,000 to 485,999. Use recall_scores for the two gain comparisons, recall_check for an independent CPU audit and recall_media for the video and gallery. The pre-trained predictors came from vm-00241 and vm-00240 at 1.2M. Useful information in the weights survived a major loss of measured accuracy. This does not identify where the information is stored.
+
+## vm-00243 · Letter retention during Discs training
+
+[vm-00243](../00243-reverse-gap/README.md) · [Plan](../tasks/00258-reverse-gap.md) · [Makefile](../00243-reverse-gap/Makefile). The experiment found forgetting in the reverse direction. A fell from 88.09% to 2.75% after 240k ticks of Discs alone. By 96k no complete letter pages were correct. Food finished at 59.23% within two pixels at +8.
+
+Use `make tape` to extend the original seed 1 stream through frame 719,999. The first 500,000 frames reproduced vm-00196 exactly. Reverse used only new frames and continued both optimizer moments and clock. A first fell below 16.25% at the 144k check. Compare trajectories with vm-00241 separately because the thresholds and score units differ. No return to A was trained.
