@@ -91,3 +91,56 @@ def test_text_example_order_and_registered_horizon_labels():
             assert frame[480:510, 350:610, 0].max() > 150
             assert frame[530:560, 350:610, 0].max() < 100
     assert i == 95
+
+
+def four_events(path):
+    """One replacement at tick 532 and one rank-only change at 548."""
+    events(path)
+    with np.load(path / "contests_1000.npz") as data:
+        origin, errors, swap = (data[k] for k in ("origin", "errors", "swap"))
+    ids = np.tile(np.uint8([0, 1, 3, 2]), (len(origin), 1))
+    ids[30] = [2, 1, 3, 0]
+    ids[31:] = [1, 2, 3, 0]
+    errors[30, :2] = [.2, .1]
+    after = np.vstack((ids[1:, :3], ids[-1, :3]))
+    np.savez(path / "contests_1000.npz", origin=origin, errors=errors, swap=swap, ids=ids, after=after)
+    with np.load(path / "training_1000.npz") as data:
+        starts = data["starts"]
+    teams = np.repeat(ids[0:1, :3], len(starts), axis=0)
+    teams[470:486] = [2, 1, 3]
+    teams[486:] = [1, 2, 3]
+    np.savez(path / "training_1000.npz", starts=starts, ids=teams)
+    (path / "info.json").write_text('{"bank":4}')
+
+
+def test_size_validated_against_metadata_and_observed_ids(tmp_path):
+    events(tmp_path)
+    assert M.trace(tmp_path, 1000).size == 20
+    with pytest.raises(ValueError, match="contest"):
+        M.trace(tmp_path, 1000, size=4)
+    four_events(tmp_path)
+    assert M.trace(tmp_path, 1000).size == 4
+    with pytest.raises(ValueError, match="bank size"):
+        M.trace(tmp_path, 1000, size=20)
+
+
+def test_four_model_lamps_and_replacement_markers(tmp_path, monkeypatch):
+    four_events(tmp_path)
+    row = M.trace(tmp_path, 1000, size=4)
+    monkeypatch.setattr(M, "CUTS", (500,))
+    frames = np.zeros((192, 64, 64), np.uint8)
+    states = {500: [0, 1, 3, -1], 523: [0, 1, 3, 2], 531: [0, 1, 3, 2],
+              532: [2, 1, 3, -1], 548: [1, 2, 3, -1], 595: [1, 2, 3, 0]}
+    for t, image in enumerate(M.dashboard(row, 500, "court", "text", frames), 404):
+        if t not in states:
+            continue
+        expected = np.tile(ImageColor.getrgb(M.CARD), (4, 1))
+        for code, color in zip(states[t], M.COLORS):
+            if code >= 0:
+                expected[code] = ImageColor.getrgb(color)
+                assert tuple(image[570+53*code, M.LEFT+6*(t-404)+3]) == ImageColor.getrgb(color)
+        np.testing.assert_array_equal(image[180, M.LIGHTS+134*np.arange(4)+12], expected)
+        # A change of rank can change a lamp color without changing membership.
+        for marker in (532, 548):
+            dot = image[764, M.LEFT+6*(marker-404)+3]
+            assert (tuple(dot) == ImageColor.getrgb(M.INK)) == (marker == 532 and t >= 532)

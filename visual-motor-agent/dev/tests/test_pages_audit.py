@@ -34,15 +34,16 @@ def test_independent_episode_order_and_offsets(monkeypatch, tmp_path):
         np.testing.assert_array_equal(last, train[offset+65500:offset+66000])
 
 
-def test_calibration_prefix_and_saved_probe_scores(tmp_path, monkeypatch):
+@pytest.mark.parametrize("size", [20, 4])
+def test_calibration_prefix_and_saved_probe_scores(tmp_path, monkeypatch, size):
     monkeypatch.setattr(A, "SAVES", (0, 500, 1000))
     frames = np.broadcast_to((np.arange(1000) % 256).astype(np.uint8)[:, None, None], (1000, 64, 64)).copy()
     stream = [frames[:500], frames[500:]]
     for t in A.SAVES:
         (tmp_path / f"ready_{t}").write_text(hashlib.sha256(frames[:t or 32]).hexdigest())
-    pixels = np.full((20, 8, 64, 64), .5, np.float32)
+    pixels = np.full((size, 8, 64, 64), .5, np.float32)
     errors = ((pixels - frames[24:32]/np.float32(255))**2).mean((1, 2, 3))
-    np.savez(tmp_path / "calibration.npz", errors=errors, pixels=pixels, selected=np.array([0, 1, 19]))
+    np.savez(tmp_path / "calibration.npz", errors=errors, pixels=pixels, selected=np.array([0, 1, size-1]))
     origins = np.arange(501)
     origins[[0, 500]] = [39, 523]
     archived = np.zeros((2, 4, 8, 64, 64), np.float32)
@@ -51,9 +52,9 @@ def test_calibration_prefix_and_saved_probe_scores(tmp_path, monkeypatch):
         t = origins[pos]
         error[pos] = ((archived[i]-frames[t+1:t+9]/np.float32(255))**2).mean((1, 2, 3))
     samples = dict(indices=np.array([0, 500]), pixels=archived)
-    args = (tmp_path, stream, dict(origin=origins, errors=error), samples, 1000)
+    args = (tmp_path, stream, dict(origin=origins, errors=error), samples, 1000, size)
     selected, prefixes = A.inputs(*args)
-    assert selected.tolist() == [0, 1, 19] and len(prefixes) == 3
+    assert selected.tolist() == [0, 1, size-1] and len(prefixes) == 3
     archived[1, 3] = 1.
     with pytest.raises(AssertionError):
         A.inputs(*args)
@@ -63,14 +64,14 @@ def test_calibration_prefix_and_saved_probe_scores(tmp_path, monkeypatch):
         A.inputs(*args)
 
 
-def traces(seed):
+def traces(seed, size=20):
     """Create all three stages using the production policy, with a tie, two swaps and a quiet period."""
     order = A.plan(seed)
     starts = np.flatnonzero(np.arange(len(order)*500) % 500 < 469)
     origins = starts[starts % 500 % 16 == 0][1:]+23
     n = len(origins)
-    selected = np.array([0, 1, 19])
-    policy = Policy(seed)
+    selected = np.array([0, 1, size-1])
+    policy = Policy(seed, size)
     team = selected.tolist()
     ids = np.empty((n, 4), np.uint8)
     after = np.empty((n, 3), np.uint8)
@@ -181,31 +182,32 @@ def test_source_initial_draws_and_metric_log(tmp_path, monkeypatch):
         A.metrics(tmp_path, train, A.plan(1), 1000)
 
 
-def test_private_steps_and_change_masks(tmp_path, monkeypatch):
+@pytest.mark.parametrize("size", [20, 4])
+def test_private_steps_and_change_masks(tmp_path, monkeypatch, size):
     monkeypatch.setattr(A, "SAVES", (0, 500, 1000))
     monkeypatch.setattr(A, "TRACE", (500, 1000))
     monkeypatch.setattr(A, "WIDTH", 3)
-    active = np.repeat([[0, 1, 19], [0, 1, 2]], 469, axis=0).astype(np.uint8)
+    active = np.repeat([[0, 1, size-1], [0, 1, 2]], 469, axis=0).astype(np.uint8)
     meta = dict(arm="Pages", seed=1, base_sha256="sha")
-    init = torch.arange(60, dtype=torch.float32).view(20, 3)
+    init = torch.arange(size*3, dtype=torch.float32).view(size, 3)
     hashes = [A.hash_row(row) for row in init]
     for t in A.SAVES:
         n = t//500*469
-        steps = torch.from_numpy(np.bincount(active[:n].ravel(), minlength=20))
+        steps = torch.from_numpy(np.bincount(active[:n].ravel(), minlength=size))
         record = dict(**meta, tick=t, updates=n, active=torch.tensor(active[max(n-1, 0)]).long(),
                       weights=init+steps[:, None], steps=steps)
         torch.save(record, tmp_path / f"{t}.pt")
         opt = dict(steps=steps, moments=steps[:, None, None].repeat(1, 2, 3).float())
         torch.save(opt, tmp_path / f"optimizers_{t}.pt")
-    args = tmp_path, meta, hashes, active, 1000
+    args = tmp_path, meta, hashes, active, 1000, size
     A.snapshots(*args)
-    record["weights"][19, 1] += 1
+    record["weights"][size-1, 1] += 1
     torch.save(record, tmp_path / "1000.pt")
     with pytest.raises(AssertionError):
         A.snapshots(*args)
-    record["weights"][19, 1] -= 1
+    record["weights"][size-1, 1] -= 1
     torch.save(record, tmp_path / "1000.pt")
-    opt["moments"][19, 0, 0] += 1
+    opt["moments"][size-1, 0, 0] += 1
     torch.save(opt, tmp_path / "optimizers_1000.pt")
     with pytest.raises(AssertionError):
         A.snapshots(*args)
@@ -213,3 +215,47 @@ def test_private_steps_and_change_masks(tmp_path, monkeypatch):
     torch.save(opt, tmp_path / "optimizers_1000.pt")
     with pytest.raises(ValueError, match="moments"):
         A.snapshots(*args)
+
+
+def test_four_predictors_have_one_eligible_challenger(tmp_path):
+    selected, train, contests = traces(1, 4)
+    assert selected.tolist() == [0, 1, 3]
+    assert np.all(np.sort(contests["ids"], axis=1) == np.arange(4))
+    names = A.plan(1)
+    (tmp_path / "info.json").write_text(json.dumps(dict(episodes=names, bank=4)))
+    np.savez(tmp_path / "training_180000.npz", **{k: x[:168840] for k, x in train.items()})
+    np.savez(tmp_path / "contests_180000.npz", **{k: x[:10799] for k, x in contests.items()})
+    winners = A.decisions(1, selected, train, contests, 246000, size=4)
+    result = A.behavior(tmp_path, names, train, contests, winners, 246000, size=4)
+    for stage in result["stages"].values():
+        for group in [stage["overall"], *stage["worlds"].values()]:
+            assert len(group["active"]) == len(group["wins"]) == 4
+            assert sum(group["active"]) == 3*group["updates"]
+            assert sum(group["wins"]) == group["contests"]
+    # The outsider is known without a random draw. Duplicate an incumbent instead.
+    contests["ids"][0, 3] = contests["ids"][0, 0]
+    with pytest.raises(ValueError, match="challenger"):
+        A.decisions(1, selected, train, contests, 246000, size=4)
+
+
+def test_four_predictors_require_the_pinned_80k_vision(tmp_path, monkeypatch):
+    class Tiny(torch.nn.Module):
+        def __init__(self, cfg):
+            super().__init__()
+            self.eye = torch.nn.Linear(1, 1)
+            self.predictor = torch.nn.Linear(2, 1)
+
+    monkeypatch.setattr(A, "WIDTH", 3)
+    monkeypatch.setattr(A.L, "Model", Tiny)
+    cfg = dict(clip=4, block=8)
+    net = Tiny(cfg)
+    del net.predictor
+    path = tmp_path / "vision_80000.pt"
+    torch.save(dict(seed=1, tick=80000, cell=16, domains=A.WORLDS, model=cfg, state=net.state_dict()), path)
+    with pytest.raises(ValueError, match="vision source"):
+        A.source(tmp_path, 4)
+    digest = hashlib.sha256(path.read_bytes()).hexdigest()
+    monkeypatch.setattr(A.shared_vision, "SHA256", digest)
+    assert A.source(tmp_path, 4) == (digest, cfg, 2)
+    for seed in (1, 2):
+        assert A.initial(seed, cfg, size=4) == A.initial(seed, cfg)[:4]

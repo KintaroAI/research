@@ -13,7 +13,7 @@ from torch.nn.utils import vector_to_parameters
 
 from challenge_eval import predict
 import latent_wm as L
-from pages_train import DOMAIN, STEPS, VALID, digest
+from pages_train import DOMAIN, STEPS, VALID, digest, visual_interface
 from pages_teams import teams
 from printed_exam import DEFAULT_CORPUS, OPEN, PrintedExam
 from consolidation_eval import env
@@ -43,7 +43,7 @@ def motion_exam(shared, domain, name):
     return exam
 
 
-def checkpoint(folder, seed, tick, base, width):
+def checkpoint(folder, seed, tick, base, width, size=20):
     """Validate the deployed team, the requested alternatives and the private update clocks."""
     data = torch.load(folder / f"{tick}.pt", map_location="cpu", weights_only=True, mmap=True)
     updates = tick//500 * VALID
@@ -51,10 +51,10 @@ def checkpoint(folder, seed, tick, base, width):
     if tick not in STEPS or any(data[key] != value for key, value in meta.items()):
         raise ValueError("Wrong checkpoint or shared vision source")
     active, weights, steps = (data[key] for key in ("active", "weights", "steps"))
-    if (steps.shape != (20,) or steps.dtype != torch.long or (steps < 0).any()
+    if (size not in (4, 20) or steps.shape != (size,) or steps.dtype != torch.long or (steps < 0).any()
             or steps.sum().item() != 3*updates or (steps > updates).any()):
         raise ValueError("Invalid private optimizer clocks")
-    if weights.shape != (20, width) or weights.dtype != torch.float32:
+    if weights.shape != (size, width) or weights.dtype != torch.float32:
         raise ValueError("Invalid predictor bank")
     labels = teams(folder, tick)
     expected = ["selected"]
@@ -66,7 +66,7 @@ def checkpoint(folder, seed, tick, base, width):
             or labels["selected"] != active.tolist()):
         raise ValueError("Unexpected team labels or selected trio")
     for ids in labels.values():
-        if len(ids) != 3 or len(set(ids)) != 3 or any(type(i) is not int or not 0 <= i < 20 for i in ids):
+        if len(ids) != 3 or len(set(ids)) != 3 or any(type(i) is not int or not 0 <= i < size for i in ids):
             raise ValueError("Expected three distinct predictor IDs")
     return weights, labels
 
@@ -165,10 +165,10 @@ def score(folder, seed, tick, labels, domain, exams, forecasts, verify):
     return scores
 
 
-def run_tick(folder, seed, tick, codec, team, base, exams, histories, device, verify):
+def run_tick(folder, seed, tick, codec, team, base, exams, histories, device, verify, size=20):
     target = folder / f"forecast_{tick}.json"
     verify = verify or target.exists()
-    weights, labels = checkpoint(folder, seed, tick, base, L.n_params(team[0]))
+    weights, labels = checkpoint(folder, seed, tick, base, L.n_params(team[0]), size)
     # Canonical summation order removes rounding differences between ranked permutations.
     groups = {}
     for label, ids in labels.items():
@@ -211,19 +211,22 @@ def run_tick(folder, seed, tick, codec, team, base, exams, histories, device, ve
     return labels
 
 
-def evaluate(out, vision, shared, corpus, seed, tick, verify=False, device="cuda"):
+def evaluate(out, vision, shared, corpus, seed, tick, verify=False, device="cuda", size=20):
     start = time.monotonic()
     ticks = [tick] if isinstance(tick, int) else tick
     if seed not in (1, 2) or not ticks or any(t not in STEPS for t in ticks):
         raise ValueError("Expected a registered seed and checkpoint")
     folder = out / f"Pages_s{seed}"
-    base = digest(vision / "vision_40000.pt")
-    codec = V.load(vision, 40000, device)
+    if size == 20:
+        base = digest(vision / "vision_40000.pt")
+        codec = V.load(vision, 40000, device)
+    else:
+        codec, base = visual_interface(vision, size, device)
     template = L.Model(codec.cfg).predictor.to(device).eval().requires_grad_(False)
     team = [copy.deepcopy(template) for _ in range(3)]
     exams, histories = observations(codec, shared, corpus, device)
     for t in ticks:
-        labels = run_tick(folder, seed, t, codec, team, base, exams, histories, device, verify)
+        labels = run_tick(folder, seed, t, codec, team, base, exams, histories, device, verify, size)
         print(folder.name, t, labels, round(time.monotonic()-start, 1), "seconds", flush=True)
 
 
@@ -234,6 +237,7 @@ if __name__ == "__main__":
     parser.add_argument("--corpus", type=Path, default=DEFAULT_CORPUS)
     parser.add_argument("--seed", type=int, choices=(1, 2), required=True)
     parser.add_argument("--tick", type=int, choices=STEPS, required=True, nargs="+")
+    parser.add_argument("--size", type=int, choices=(4, 20), default=20)
     parser.add_argument("--verify", action="store_true")
     parser.add_argument("--device", default="cuda")
     torch.use_deterministic_algorithms(True)

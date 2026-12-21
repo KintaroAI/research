@@ -88,7 +88,7 @@ def score(pixels, seed, origin, expected):
     np.testing.assert_allclose(mse, expected, rtol=2.e-6, atol=1.e-10)
 
 
-def rankings(seed, selected, data, interventions):
+def rankings(seed, selected, data, interventions, size=20):
     """Recreate the outsider stream, swap slot and subsequent sorted team."""
     draws = np.random.default_rng([233, seed])
     displacement = np.random.default_rng([233, seed, 1])
@@ -100,7 +100,7 @@ def rankings(seed, selected, data, interventions):
     for j, (ids, errors, decision, after) in enumerate(zip(
             data["ids"], data["errors"], data["swap"], data["after"], strict=True)):
         if not queue:
-            queue = list(draws.permutation(np.setdiff1d(np.arange(20), team)))
+            queue = list(draws.permutation(np.setdiff1d(np.arange(size), team)))
         outsider = int(queue.pop())
         require(ids.tolist() == team+[outsider], f"Contest {j} has an ineligible or unexpected challenger")
         values = sorted(zip(errors[:3], team))

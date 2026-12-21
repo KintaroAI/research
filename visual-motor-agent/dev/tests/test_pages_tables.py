@@ -1,10 +1,13 @@
-"""Task 00235. Synthetic forecast outcomes only, with no recording or checkpoint access."""
+"""Tasks 00235 and 00238. Synthetic team histories and forecast outcomes."""
 import json
 
 import numpy as np
 import pytest
+import torch
 
 import pages_tables as T
+from pages_teams import activity
+from pages_train import schedule
 
 
 def text_fields(correct):
@@ -35,6 +38,65 @@ def choices(folder, tick):
     if tick in (240000, 246000):
         result.update(original=[0, 1, 2])
     return result
+
+
+def four(folder, tick):
+    teams = {"selected": [0, 1, 3] if tick <= 180000 else [1, 2, 3]}
+    if tick == 180000:
+        teams.update(court=[0, 1, 2], discs=[0, 2, 3], text=[1, 2, 3])
+    if tick in T.RETURN:
+        teams.update(original=[0, 1, 3])
+    return teams
+
+
+def test_activity_and_selections_for_four_predictors(tmp_path):
+    plan = schedule(2)
+    (tmp_path / "info.json").write_text(json.dumps(dict(bank=4, episodes=plan)))
+    starts = np.arange(300, 360)*500
+    ids = np.tile([3, 0, 2, 1], (len(starts), 1))
+    errors = np.zeros_like(ids)
+    for i, t in enumerate(starts):
+        errors[i, :3] = 2
+        errors[i, T.DOMAIN.index(plan[t//500])] = 1
+    # ID 1 always has the smallest error, but cannot win as the challenger.
+    np.savez(tmp_path / "contests_180000.npz", ids=ids, errors=errors, origin=starts+23)
+    np.savez(tmp_path / "training_180000.npz", ids=ids[:, :3], starts=starts)
+    for tick in (180000, *T.RETURN):
+        torch.save(dict(tick=tick, active=torch.tensor(four(None, tick)["selected"])), tmp_path / f"{tick}.pt")
+    for rows in activity(tmp_path).values():
+        for d, winner in zip(T.DOMAIN, [3, 0, 2], strict=True):
+            row = rows[d]
+            assert row["active"] == [row["updates"], 0, row["updates"], row["updates"]]
+            assert len(row["wins"]) == 4 and row["wins"][winner] == sum(row["wins"]) == row["contests"]
+    assert T.teams(tmp_path, 180000) == dict(selected=[0, 1, 3], court=[3, 0, 1], discs=[0, 1, 2], text=[2, 0, 1])
+    for tick in T.RETURN:
+        assert T.teams(tmp_path, tick) == four(None, tick)
+    ids[0, 3] = 4
+    np.savez(tmp_path / "contests_180000.npz", ids=ids, errors=errors, origin=starts+23)
+    with pytest.raises(ValueError, match="outside"):
+        activity(tmp_path)
+    torch.save(dict(tick=0, active=torch.tensor([0, 1, 4])), tmp_path / "0.pt")
+    with pytest.raises(ValueError, match="snapshot"):
+        T.teams(tmp_path, 0)
+
+
+def test_bank_metadata_and_table_bounds(tmp_path, monkeypatch):
+    info = tmp_path / "info.json"
+    for meta in ({}, {"bank": 20}, {"bank": 4}):
+        info.write_text(json.dumps(meta))
+        assert T.bank_size(tmp_path) == meta.get("bank", 20)
+    monkeypatch.setattr(T, "teams", lambda folder, tick: {"selected": [0, 1, 4]})
+    with pytest.raises(ValueError, match="forecast teams"):
+        T.run(tmp_path, [0], {})
+    info.write_text(json.dumps(dict(bank=5)))
+    with pytest.raises(ValueError, match="bank size"):
+        T.bank_size(tmp_path)
+    for seed, size in enumerate((4, 20), 1):
+        folder = tmp_path / f"Pages_s{seed}"
+        folder.mkdir()
+        (folder / "info.json").write_text(json.dumps(dict(bank=size)))
+    with pytest.raises(ValueError, match="Mismatched"):
+        T.tables(tmp_path, 180000)
 
 
 def test_motion_averages_recordings_and_keeps_integer_counts():
@@ -83,13 +145,16 @@ def test_shared_membership_and_both_seed_rules():
     assert not check["text_acquired"] and check["text_decline"] == dict(selected=None, original=None)
 
 
-def test_complete_summary_and_target_pairing(tmp_path, monkeypatch):
-    monkeypatch.setattr(T, "teams", choices)
+@pytest.mark.parametrize("size,chooser", [(20, choices), (4, four)])
+def test_complete_summary_and_target_pairing(tmp_path, monkeypatch, size, chooser):
+    monkeypatch.setattr(T, "teams", chooser)
     for seed in (1, 2):
         folder = tmp_path / f"Pages_s{seed}"
         folder.mkdir()
+        if size == 4:
+            (folder / "info.json").write_text(json.dumps(dict(bank=size)))
         for tick in T.STEPS:
-            for label, ids in choices(folder, tick).items():
+            for label, ids in chooser(folder, tick).items():
                 for d in T.DOMAIN:
                     if label == "selected":
                         n = {180000: 96, 240000: 64, 246000: 112}.get(tick, 32)

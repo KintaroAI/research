@@ -192,3 +192,17 @@ def test_reject_changed_arrays_on_replay_and_resume(tmp_path):
             A.save(path, dict(fields, eligible=np.array([False])), verify)
         with pytest.raises(ValueError, match="fields"):
             A.save(path, dict(images=fields["images"]), verify)
+
+
+def test_four_checkpoints_reject_mismatched_bank(tmp_path, monkeypatch):
+    labels = {"selected": [0, 1, 3]}
+    monkeypatch.setattr(A, "teams", lambda *_: labels)
+    data = dict(arm="Pages", seed=1, tick=0, updates=0, base_sha256="new-vision",
+                weights=torch.zeros(4, 3), active=torch.tensor(labels["selected"]),
+                steps=torch.zeros(4, dtype=torch.long))
+    torch.save(data, tmp_path / "0.pt")
+    assert A.checkpoint(tmp_path, 1, 0, "new-vision", 3, size=4)[1] == labels
+    with pytest.raises(ValueError):
+        A.checkpoint(tmp_path, 1, 0, "new-vision", 3)
+    with pytest.raises(ValueError):
+        A.checkpoint(tmp_path, 1, 0, "old-vision", 3, size=4)

@@ -1,5 +1,6 @@
-"""Task 00235. Recorded switches and held-out forecasts from the three-world bank."""
+"""Tasks 00235 and 00238. Observed switches and forecasts from both three-world banks."""
 import argparse
+import json
 from pathlib import Path
 from typing import NamedTuple
 
@@ -31,10 +32,17 @@ class Trace(NamedTuple):
     winner: np.ndarray      # Best incumbent before applying the latest decision
     replaced: np.ndarray    # ID leaving the team, -1 if the outsider stays out
     after: np.ndarray
+    size: int = 20
 
 
-def trace(folder, end):
+def trace(folder, end, size=None):
     """Index the original team at its update, including the eight ticks until a verdict."""
+    info = folder / "info.json"
+    recorded = json.loads(info.read_text())["bank"] if info.exists() else None
+    if size is None:
+        size = recorded if recorded is not None else 20
+    if size not in (4, 20) or (recorded is not None and recorded != size):
+        raise ValueError("Expected the recorded bank size of 4 or 20")
     with np.load(folder / f"training_{end}.npz") as f:
         starts, teams = f["starts"], f["ids"]
     with np.load(folder / f"contests_{end}.npz") as f:
@@ -43,7 +51,7 @@ def trace(folder, end):
     np.testing.assert_array_equal(starts, (offsets+np.arange(469)).ravel())
     np.testing.assert_array_equal(origin, (offsets+np.arange(23, 488, 16)).ravel()[1:])
     if (ids.shape != (len(origin), 4) or errors.shape != ids.shape or teams.shape != (len(starts), 3)
-            or (ids < 0).any() or (ids > 19).any() or not np.isfinite(errors).all()
+            or (ids < 0).any() or (ids >= size).any() or not np.isfinite(errors).all()
             or (np.diff(np.sort(ids, axis=1), axis=1) == 0).any()):
         raise ValueError("Invalid recorded contest")
     # Rank ties by smaller ID. The challenger's error must be strictly more extreme.
@@ -61,7 +69,7 @@ def trace(folder, end):
     roles[origin[:, None]+np.arange(9), 3] = ids[:, 3:4]
     np.testing.assert_array_equal(roles[origin], ids)
     np.testing.assert_array_equal(roles[starts+31, :3], teams)
-    return Trace(roles, verdict, ranked[:, 0], leaving, after)
+    return Trace(roles, verdict, ranked[:, 0], leaving, after, size)
 
 
 def windows(cache, corpus):
@@ -98,6 +106,22 @@ def event(d, row, t):
         label(d, 947+74*j, 371, str(value), 22, COLORS[j], True)
 
 
+def four_lamps(d, roles, t, changes):
+    """Fixed columns keep each ID in place as its role changes."""
+    for i in range(4):
+        left = LIGHTS+134*i
+        rank = np.flatnonzero(roles == i)
+        role = int(rank[0]) if len(rank) else None
+        color = COLORS[role] if role is not None else DIM
+        d.rounded_rectangle((left, 167, left+115, 282), 9, fill=color if role is not None else CARD)
+        label(d, left+58, 225, str(i), 48, BG if role is not None else DIM, True, "mm")
+        label(d, left+58, 308, ROLES[role] if role is not None else "Outside", 16, color, True, "mm")
+        state = "Idle" if role is None else "Read only" if role == 3 else (
+            "Selected" if t % 500 < 31 else "Learning")
+        label(d, left+58, 336, state, 16, DIM, anchor="mm")
+    label(d, LIGHTS, 385, f"Team changes in view    {changes}", 20, INK, True)
+
+
 def dashboard(row, cut, before, after, frames, still=None):
     if frames.shape != (2*SIDE, 64, 64) or frames.dtype != np.uint8:
         raise ValueError("Expected a 192-frame switch window")
@@ -108,14 +132,21 @@ def dashboard(row, cut, before, after, frames, still=None):
     label(d, 1256, 77, "Text returns after 60k ticks" if cut == 240000 else
           "Text leaves for 60k ticks" if cut == 180000 else "One visit lasts 2,000 ticks", 18, DIM, anchor="rm")
     d.line((24, 104, 1256, 104), fill=CARD, width=2)
-    label(d, LIGHTS, 135, "Selected Transformers", 21, INK, True)
-    for i in range(20):
-        lamp(d, LIGHTS, i)
-        y = 550+11*i
-        label(d, LEFT-13, y+5, str(i), 13, DIM, anchor="rm")
-        d.rectangle((LEFT, y, LEFT+STEP*2*SIDE-1, y+9), fill=CARD if i%2 else PANEL)
-    for i, (role, color) in enumerate(zip(ROLES, COLORS)):
-        label(d, 710, 191+62*i, role, 17, color, True)
+    small = row.size == 4
+    label(d, LIGHTS, 135, "Four Transformers" if small else "Selected Transformers", 21, INK, True)
+    pitch, height = (53, 43) if small else (11, 9)
+    for i in range(row.size):
+        y = 550+pitch*i
+        label(d, LEFT-13, y+height//2+1, str(i), 22 if small else 13, DIM, anchor="rm")
+        d.rectangle((LEFT, y, LEFT+STEP*2*SIDE-1, y+height), fill=CARD if i%2 else PANEL)
+    if not small:
+        for i in range(20):
+            lamp(d, LIGHTS, i)
+        for i, (role, color) in enumerate(zip(ROLES, COLORS)):
+            label(d, 710, 191+62*i, role, 17, color, True)
+    # The outgoing trio still learns at the verdict. A swap is visible one tick later.
+    changed = set(row.verdict[row.replaced >= 0] + 1) if small else set()
+    changes = 0
     d.rounded_rectangle((927, 163, 1255, 404), 7, fill=PANEL)
     for j, name in enumerate((before, after)):
         label(d, LEFT+STEP*SIDE*(j+.5), 523, NAMES[name], 18, INK, True, "mm")
@@ -128,17 +159,23 @@ def dashboard(row, cut, before, after, frames, still=None):
         x = LEFT+i*STEP
         for value, color in zip(roles, COLORS):
             if value >= 0:
-                y = 550+11*int(value)
-                d.rectangle((x, y, x+STEP-1, y+9), fill=color)
+                y = 550+pitch*int(value)
+                d.rectangle((x, y, x+STEP-1, y+height), fill=color)
+        if t in changed:
+            changes += 1
+            d.polygon([(x+3, 757), (x-3, 767), (x+9, 767)], fill=INK)
         im = base.copy()
         pen = ImageDraw.Draw(im)
         im.paste(tile(pixels, 320), (24, 163))
         label(pen, 24, 135, NAMES[before if t < cut else after], 21, GOLD, True)
         label(pen, 1256, 34, f"Tick {t:,}", 28, GOLD, True, "rm")
-        for j, (value, color) in enumerate(zip(roles, COLORS)):
-            if value >= 0:
-                lamp(pen, LIGHTS, value, color)
-            label(pen, 894, 191+62*j, str(value) if value >= 0 else "—", 21, color, True, "rm")
+        if small:
+            four_lamps(pen, roles, t, changes)
+        else:
+            for j, (value, color) in enumerate(zip(roles, COLORS)):
+                if value >= 0:
+                    lamp(pen, LIGHTS, value, color)
+                label(pen, 894, 191+62*j, str(value) if value >= 0 else "—", 21, color, True, "rm")
         event(pen, row, t)
         if t%500 < 31:
             state = f"No update    /    Collecting frames    {t%500+1} of 31"
@@ -149,8 +186,9 @@ def dashboard(row, cut, before, after, frames, still=None):
             delta = row.verdict[row.verdict.searchsorted(t)]-t
             note = f"Verdict at {t+delta:,}" if delta else "Verdict after this update"
             label(pen, 1256, 441, note, 18, COLORS[3], True, "rm")
-        label(pen, LIGHTS, 478, "A challenger predicts without learning. A new ranking takes effect on the next tick.",
-              17, DIM)
+        note = ("White triangles mark a change of team. Colors also show changes of rank." if small else
+                "A challenger predicts without learning. A new ranking takes effect on the next tick.")
+        label(pen, LIGHTS, 478, note, 17, DIM)
         pen.line((center, 538, center, 772), fill=GOLD, width=2)
         pen.line((x+STEP, 545, x+STEP, 771), fill=INK, width=2)
         if still and i == len(frames)-1:
@@ -240,14 +278,15 @@ def team(ids):
     return " · ".join(map(str, ids))
 
 
-def scene(domain, data, case, sample):
+def scene(domain, data, case, sample, size=20):
     a = data[0]
     last = a["origins"][0, case]
     ep = a["episodes"][0, case]
     base = Image.new("RGB", (1280, 752), BG)
     d = ImageDraw.Draw(base)
     label(d, 24, 33, f"Held-out forecasts    /    {NAMES[domain]}", 27, INK, True)
-    label(d, 1256, 33, f"Sample {sample} of 2    /    Seed 1    /    Learning off", 19, GOLD, True, "rm")
+    bank = "Four Transformers    /    " if size == 4 else ""
+    label(d, 1256, 33, f"{bank}Sample {sample} of 2    /    Seed 1    /    Learning off", 19, GOLD, True, "rm")
     label(d, 1256, 76, f"Recording 1001    /    Episode {ep}    /    Last observed tick {last}", 17, DIM, anchor="rm")
     for i, title in enumerate(("Actual", *TITLES)):
         x = 24+311*i
@@ -309,12 +348,13 @@ def scene(domain, data, case, sample):
         yield from [np.asarray(im)]*holds.get(h, 1)
 
 
-def sheet(scenes, path):
+def sheet(scenes, path, size=20):
     im = Image.new("RGB", (960, 1250), R.SURFACE)
     d = ImageDraw.Draw(im)
     label(d, 20, 29, "How do the same forecasts change when text returns?", 23, R.INK, True)
-    label(d, 20, 62, "Seed 1    /    Recording 1001    /    Each trio sees the same 24 frames and predicts without updates.",
-          15, R.MUTED_INK)
+    note = ("Four Transformers    /    Seed 1    /    Recording 1001    /    Same 24 frames, learning off." if size == 4 else
+            "Seed 1    /    Recording 1001    /    Each trio sees the same 24 frames and predicts without updates.")
+    label(d, 20, 62, note, 15, R.MUTED_INK)
     for i, title in enumerate(("Last input", "Actual", "180k", "240k", "246k")):
         x = 110+185*i
         label(d, x, 103, title, 18, R.INK, True, "mm")
@@ -348,9 +388,9 @@ def sheet(scenes, path):
     R.fit(im, str(path.absolute()))
 
 
-def render(out, cache, corpus):
+def render(out, cache, corpus, size=None):
     folder = out / "Pages_s1"
-    row = trace(folder, SAVES[-1])
+    row = trace(folder, SAVES[-1], size)
     images, videos = out / "images", out / "videos"
     videos.mkdir(exist_ok=True)
     activity = (im for cut, before, after, frames in windows(cache, corpus)
@@ -361,8 +401,8 @@ def render(out, cache, corpus):
     for domain in T.DOMAIN:
         data = read_world(folder, domain, row)
         samples.extend((domain, data, case) for case in examples(domain, data[0]))
-    sheet([samples[i] for i in (0, 2, 4, 5)], images / "forecast.png")
-    movie = (im for i, sample in enumerate(samples) for im in scene(*sample, i%2+1))
+    sheet([samples[i] for i in (0, 2, 4, 5)], images / "forecast.png", row.size)
+    movie = (im for i, sample in enumerate(samples) for im in scene(*sample, i%2+1, row.size))
     write(videos / "forecast.mp4", movie, len(samples)*96)
 
 
@@ -371,4 +411,5 @@ if __name__ == "__main__":
     p.add_argument("--out", required=True, type=Path)
     p.add_argument("--cache", required=True, type=Path)
     p.add_argument("--corpus", default=T.DEFAULT_CORPUS, type=Path)
+    p.add_argument("--size", type=int, choices=(4, 20), help="Bank size, defaults to info.json or 20")
     render(**vars(p.parse_args()))

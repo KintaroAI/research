@@ -1,4 +1,4 @@
-"""Task 00235. Frozen three-world forecasts, team substitutions and paired retention.
+"""Tasks 00235 and 00238. Frozen three-world forecasts, team substitutions and paired retention.
 
 All accuracy differences are fractions. Motion rates weight recordings equally.
 Text rates pool character positions, with nulls for empty subsets. The primary
@@ -10,7 +10,7 @@ from pathlib import Path
 
 import numpy as np
 
-from pages_teams import teams
+from pages_teams import bank_size, teams
 from pages_train import DOMAIN, STEPS
 from printed_exam import OPEN
 from printed_read import BLANK, HORIZONS, WHITESPACE
@@ -152,6 +152,7 @@ def retention(before, after, old_hits, new_hits, references):
 
 
 def run(folder, saves, references):
+    size = bank_size(folder)
     by_save, memory = {}, {}
     for tick in saves:
         chosen = teams(folder, tick)
@@ -160,7 +161,7 @@ def run(folder, saves, references):
             labels.update(DOMAIN)
         if tick in RETURN:
             labels.add("original")
-        if set(chosen) != labels or any(len(x) != 3 or len(set(x)) != 3 or min(x) < 0 or max(x) >= 20
+        if set(chosen) != labels or any(len(x) != 3 or len(set(x)) != 3 or min(x) < 0 or max(x) >= size
                                         for x in chosen.values()):
             raise ValueError(f"Wrong forecast teams at {folder} {tick}")
         row, hits = dict(teams=chosen), {}
@@ -216,6 +217,8 @@ def report(summary):
 def tables(out, end):
     saves = [t for t in STEPS if t <= end]
     references, runs = {}, {}
+    if len({bank_size(out / f"Pages_s{seed}") for seed in SEEDS}) != 1:
+        raise ValueError("Mismatched predictor bank sizes across seeds")
     for seed in SEEDS:
         name = f"Pages_s{seed}"
         runs[name] = run(out / name, saves, references)

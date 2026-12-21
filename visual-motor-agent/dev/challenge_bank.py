@@ -40,20 +40,25 @@ def ranks(ids, errors):
 
 
 def selection(errors):
-    order = ranks(list(range(20)), errors)
+    if len(errors) not in (4, 20):
+        raise ValueError("Unexpected calibration size")
+    order = ranks(list(range(len(errors))), errors)
     return [order[0], order[1], order[-1]]
 
 
 class Policy:
     """Randomize only the order of trials and, in the control, which incumbent is displaced."""
-    def __init__(self, seed):
+    def __init__(self, seed, size=20):
+        if size not in (4, 20):
+            raise ValueError("Expected a bank of four or twenty")
+        self.size = size
         self.rng = np.random.default_rng([233, seed])
         self.replace = np.random.default_rng([233, seed, 1])
         self.queue = []
 
     def outsider(self, active):
         if not self.queue:
-            self.queue = self.rng.permutation([i for i in range(20) if i not in active]).tolist()
+            self.queue = self.rng.permutation([i for i in range(self.size) if i not in active]).tolist()
         return self.queue.pop()
 
     def verdict(self, ids, errors, *, intervention=None):

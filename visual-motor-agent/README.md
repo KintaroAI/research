@@ -11,6 +11,8 @@ How to work here: [`CLAUDE.md`](CLAUDE.md) · Options, tools and pitfalls by lin
 
 ## Current state (2026-12-20)
 
+[vm-00223](00223-four/README.md) repeated the 246k three-world pilot with four fresh Transformers and the frozen 80k visual interface. Next-character matches reached 4.88% and 5.86% before withdrawal, below the 15.23% space control. Neither motion test improved at +16. The four predictors each received five times as many updates on average as in vm-00220. Vision changed too, so the comparison cannot isolate the effect of predictor count.
+
 [vm-00222](00222-duration/README.md) continued the shared 64-channel encoder and decoder from 40k to 80k updates. Mean edge error fell 8.79%. Solid food edges recovered 36.96% of their original contrast after 80k, up 2.57 points. A tracker reading the last four frames measured movement more precisely, although the images still look soft. Use its [80k visual weights](dev/shared_vision.py) for new three-world predictors. [Further vision work](ARCHITECTURE.md#shared-vision-for-new-three-world-experiments-2026-12-20) is deferred.
 
 [vm-00221](00221-width/README.md) compared 16, 32, 64 and 128 channels at the same 16 spatial locations. With one training seed, 32 was the smallest width passing all reconstruction checks within 10% of the best mean edge error. It halved storage relative to 64 at a cost of 3.00% more edge error. Transfer to unfamiliar squares remained poor at all widths. Forecasting with a smaller representation remains untested.
@@ -698,6 +700,7 @@ of, reward. Then test whether that knowledge helps it learn the task.
 | [00220](00220-pages/README.md) | Breakout, Discs and printed Shakespeare with frozen common vision and 20 independent Transformers, seeds 1 and 2 (task 00235). | Complete (2026-12-20, `exp/vm-00220`) | At 180k next-symbol accuracy reached 8.79% and 10.55% against a 15.23% space-only baseline. Neither bank passed acquisition. After 60k ticks away both scored 2.34%, then 6.84% and 8.40% after 6k back. No useful specialization passed the two-seed check. |
 | [00221](00221-width/README.md) | Visual reconstruction with 16, 32, 64 and 128 channels per spatial location (task 00236). | Complete (2026-12-20, `exp/vm-00221`) | A 2 KiB code with 32 channels had 3.00% more mean edge error than the 4 KiB baseline. The 8 KiB code cut it by 2.99%. All four widths passed the object and letter checks. |
 | [00222](00222-duration/README.md) | Extend 64-channel visual training from 40k to 80k updates on the same three tapes, seed 1 (task 00237). | Complete (2026-12-20, `exp/vm-00222`) | Mean edge error fell 8.79% with all recognition checks passing. Solid food contrast rose 34.39% to 36.96%. A four-frame tracker projected straight paths within two pixels in 94 of 452 cases at 80k, up from 74 at 40k. |
+| [00223](00223-four/README.md) | Three-world forecasting from four fresh Transformers and frozen 80k shared vision, seeds 1 and 2 (task 00238). | Complete, pending tag (2026-12-20) | Next-character matches fell to 0.98% and 2.15% during 60k ticks without Text. They returned to 4.30% and 4.88% after 6k ticks back. Neither acquisition nor specialization passed. Forgetting remains unresolved. |
 
 ## Open Questions
 

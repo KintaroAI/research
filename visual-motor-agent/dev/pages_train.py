@@ -1,4 +1,4 @@
-"""Task 00235. The vm-00218 Cold bank on Breakout, Discs and printed Shakespeare."""
+"""Tasks 00235 and 00238. The vm-00218 Cold bank on Breakout, Discs and printed Shakespeare."""
 import argparse
 import copy
 import hashlib
@@ -50,40 +50,50 @@ def stream(cache, seed, corpus):
         yield domain, frames
 
 
-def create(vision, seed, device):
+def visual_interface(vision, size, device):
+    """The historical 20-model run stays paired with its original 40k vision."""
+    if size == 4:
+        import shared_vision
+        return shared_vision.load(device, folder=vision), shared_vision.SHA256
+    if size != 20:
+        raise ValueError("Only the four and twenty predictor runs are specified")
     report = json.loads((vision / "letters.json").read_text())
     tick = 40000
     base = digest(vision / f"vision_{tick}.pt")
     if (not report["accepted"] or report["tick"] != tick or report["cell"] != 16
             or report["checkpoints"][str(tick)]["codec"] != base):
         raise ValueError("Expected the verified, frozen shared codec")
-    codec = vision_model.load(vision, tick, device)
+    return vision_model.load(vision, tick, device), base
+
+
+def create(vision, seed, device, size=20):
+    codec, base = visual_interface(vision, size, device)
     # Preserve the exact independent initialization and per-ID AdamW of vm-00218.
     with torch.random.fork_rng(devices=[]):
         torch.set_rng_state(torch.Generator().manual_seed(23300+seed).get_state())
         template = C.L.Model(codec.cfg).predictor.to(device).eval().requires_grad_(False)
-        bank = M.Bank(template, 20, 3)
+        bank = M.Bank(template, size, 3)
         for row in bank.rows[1:]:
             predictor = C.L.Model(codec.cfg).predictor
             row[0].copy_(M.flat(predictor.parameters()).detach())
     hashes = [hashlib.sha256(row.cpu().numpy()).hexdigest() for row in bank.rows[:, 0]]
-    if len(set(hashes)) != 20:
+    if len(set(hashes)) != size:
         raise ValueError("Duplicate initialization")
     return codec, template, bank, base, hashes
 
 
-def train(out, vision, cache, seed, corpus):
+def train(out, vision, cache, seed, corpus, size=20):
     check(cache, seed)
     run = out / f"Pages_s{seed}"
     run.mkdir(parents=True, exist_ok=False)
-    codec, template, bank, base_hash, hashes = create(vision, seed, "cuda")
+    codec, template, bank, base_hash, hashes = create(vision, seed, "cuda", size)
     original = {k: x.cpu() for k, x in codec.state_dict().items()}
-    trainer, policy = Trainer(codec, template, bank), Policy(seed)
+    trainer, policy = Trainer(codec, template, bank), Policy(seed, size)
     base = dict(arm="Pages", seed=seed, base_sha256=base_hash)
     inputs = hashlib.sha256()
     batch_names = schedule(seed)
     info = dict(**base, model=codec.cfg, steps=STEPS, batch=1, lr=M.LR, period=PERIOD,
-                episodes=batch_names, bank=20, active=3, challenger=1,
+                episodes=batch_names, bank=size, active=3, challenger=1,
                 initial_hashes=hashes, per_predictor=bank.rows.shape[-1], frozen=C.L.n_params(codec),
                 device=torch.cuda.get_device_name(), torch=str(torch.__version__), cuda=torch.version.cuda)
     C.json_file(run / "info.json", info)
@@ -99,7 +109,7 @@ def train(out, vision, cache, seed, corpus):
 
     def save(tick):
         correction.check_base(codec, original)
-        current = torch.from_numpy(np.bincount(ids[:trainer.count].ravel(), minlength=20))
+        current = torch.from_numpy(np.bincount(ids[:trainer.count].ravel(), minlength=size))
         if not torch.equal(current, bank.steps.cpu()) or trainer.count != tick//500*VALID:
             raise ValueError("Lost private update or skipped window")
         C.save(run / f"{tick}.pt", dict(**base, tick=tick, updates=trainer.count, steps=current,
@@ -122,7 +132,7 @@ def train(out, vision, cache, seed, corpus):
                 raise ValueError("Unexpected world")
             video = torch.from_numpy(frames).cuda()
             if ep == 0:
-                initial = trainer.predict(video[None, :24], torch.arange(20, device="cuda"))
+                initial = trainer.predict(video[None, :24], torch.arange(size, device="cuda"))
                 scores = errors(initial, video[None, 24:32])
                 active = selection(scores)
                 archive(run / "calibration.npz", errors=scores, selected=np.array(active), pixels=initial.cpu().numpy())
@@ -156,7 +166,7 @@ def train(out, vision, cache, seed, corpus):
                 if not np.isfinite(part).all():
                     raise ArithmeticError("Non-finite loss")
                 row = dict(tick=tick, domain=domain, updates=j, contests=n, elapsed=time.monotonic()-begin,
-                           counts=np.bincount(ids[j-938:j].ravel(), minlength=20).tolist(),
+                           counts=np.bincount(ids[j-938:j].ravel(), minlength=size).tolist(),
                            losses=part.mean((0, 1)).tolist(), peak_bytes=torch.cuda.max_memory_allocated())
                 print(json.dumps(row, allow_nan=False), file=log, flush=True)
                 print(run.name, tick, j, domain, round(j/row["elapsed"], 1), "updates/s", flush=True)
@@ -164,9 +174,9 @@ def train(out, vision, cache, seed, corpus):
                 save(tick)
 
 
-def parity(vision, corpus, seed, device="cuda"):
+def parity(vision, corpus, seed, device="cuda", size=20):
     """Check the vm-00218 updates with the new vision interface and a training passage."""
-    codec, template, bank, _, _ = create(vision, seed, device)
+    codec, template, bank, _, _ = create(vision, seed, device, size)
     gpu = bank.rows.is_cuda
     tr = Trainer(codec, template, bank, graph=gpu)
     direct, optimizers = [], []
@@ -184,6 +194,8 @@ def parity(vision, corpus, seed, device="cuda"):
         optimizers.append(opt)
     video = torch.from_numpy(PrintedWorld("train", 16, corpus).episode(0)).to(device)
     groups = [(1, 4, 2, 7), (7, 1, 9, 4), (19, 2, 4, 1), (1, 7, 2, 9)]
+    if size == 4:
+        groups = [(0, 1, 3, 2), (2, 1, 3, 0), (1, 0, 2, 3), (3, 2, 0, 1)]
     for t in range(32):
         group = groups[t//8]
         window = video[None, t:t+32]
@@ -223,11 +235,12 @@ if __name__ == "__main__":
         parser.add_argument("--"+name, type=Path, required=True)
     parser.add_argument("--seed", type=int, choices=(1, 2), required=True)
     parser.add_argument("--corpus", type=Path, default=DEFAULT_CORPUS)
+    parser.add_argument("--size", type=int, choices=(4, 20), default=20)
     parser.add_argument("--parity", action="store_true")
     args = parser.parse_args()
     torch.use_deterministic_algorithms(True)
     with torch.cuda.stream(torch.cuda.Stream()):
         if args.parity:
-            parity(args.vision, args.corpus, args.seed)
+            parity(args.vision, args.corpus, args.seed, size=args.size)
         else:
-            train(args.out, args.vision, args.cache, args.seed, args.corpus)
+            train(args.out, args.vision, args.cache, args.seed, args.corpus, args.size)

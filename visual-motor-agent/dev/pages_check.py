@@ -1,4 +1,4 @@
-"""Task 00235. Independently recount each scored forecast from pixels on CPU.
+"""Tasks 00235 and 00238. Independently recount each scored forecast from pixels on CPU.
 
 Rebuild the teams, recording positions, character answers and training-count
 baselines before checking each evaluation JSON and the paired summary. Neither
@@ -13,6 +13,7 @@ import numpy as np
 import torch
 
 from challenge_check import compare, read, require
+import shared_vision
 import wm_measures as W
 from world.printed_glyphs import ALPHABET, BACKGROUND, INK, glyphs
 from world.printed_world import CORPUS_SHA256
@@ -29,12 +30,18 @@ LETTERS = glyphs(16)
 MOVIE = 16
 
 
-def lineups(folder, seed, end):
+def lineups(folder, seed, end, size=20):
     """Use the final verdict before a save and the best incumbents before swaps."""
     info = read(folder / "info.json")
     require((info["arm"], info["seed"], info["steps"]) == ("Pages", seed, list(SAVES)), "Run metadata")
+    require(size in (4, 20) and info.get("bank", 20) == size, "Wrong predictor count")
+    if size == 4:
+        require(info["base_sha256"] == shared_vision.SHA256, "Wrong shared vision source")
     with np.load(folder / "calibration.npz") as f:
-        order = sorted(range(20), key=lambda j: (f["errors"][j], j))
+        errors = f["errors"]
+        require(errors.shape == (size,) and np.isfinite(errors).all() and np.unique(errors).size == 1,
+                "Expected a cold calibration tie")
+        order = sorted(range(size), key=lambda j: (errors[j], j))
         initial = [order[0], order[1], order[-1]]
         np.testing.assert_array_equal(f["selected"], initial)
     with np.load(folder / f"training_{end}.npz") as f:
@@ -44,8 +51,12 @@ def lineups(folder, seed, end):
     expected = (500*np.arange(end//500)[:, None]+np.arange(23, 488, 16)).ravel()[1:]
     np.testing.assert_array_equal(origin, expected)
     require(active.shape == (end//500*469, 3), "Incomplete training trace")
+    require(active.min() >= 0 and active.max() < size and entrants.shape == (len(origin), 4)
+            and entrants.min() >= 0 and entrants.max() < size, "Out-of-range predictor ID")
+    if size == 4:
+        require(np.all(np.sort(entrants, axis=1) == np.arange(4)), "Missing the sole challenger")
     moving = ("court", "discs") if seed == 1 else ("discs", "court")
-    counts = {d: [0]*20 for d in DOMAINS}
+    counts = {d: [0]*size for d in DOMAINS}
     for i in np.flatnonzero((origin >= 150000) & (origin < 180000)):
         domain = (*moving, "text")[origin[i]//2000 % 3]
         _, best = min(zip(errors[i, :3], entrants[i, :3], strict=True))
@@ -61,12 +72,12 @@ def lineups(folder, seed, end):
         require((record["arm"], record["seed"], record["tick"], record["updates"], record["base_sha256"])
                 == ("Pages", seed, tick, n, info["base_sha256"]), (folder, tick, "Checkpoint"))
         np.testing.assert_array_equal(record["active"].numpy(), ids)
-        np.testing.assert_array_equal(record["steps"].numpy(), np.bincount(active[:n].ravel(), minlength=20))
+        np.testing.assert_array_equal(record["steps"].numpy(), np.bincount(active[:n].ravel(), minlength=size))
         labels = dict(selected=ids)
         if tick == 180000:
             for d, votes in counts.items():
                 require(sum(votes) == 600, (d, "Expected 10,000 ticks of contests"))
-                labels[d] = sorted(range(20), key=lambda j: (-votes[j], j))[:3]
+                labels[d] = sorted(range(size), key=lambda j: (-votes[j], j))[:3]
         if tick in (240000, 246000):
             labels["original"] = teams[180000]["selected"]
         teams[tick] = labels
@@ -351,14 +362,14 @@ def decisions(runs, end):
     return dict(text_acquired=acquired, specialization=special, text_decline=decline)
 
 
-def check(out, corpus, shared, end):
+def check(out, corpus, shared, end, size=20):
     summary = read(out / f"summary_{end}.json")
     headers = dict(end=end, saves=[t for t in SAVES if t <= end], recordings=list(OPEN), horizons=TIMES)
     runs, jobs, choices, bases = {}, {}, {}, {}
     with ProcessPoolExecutor(max_workers=4) as pool:
         for seed in (1, 2):
             folder = out / f"Pages_s{seed}"
-            choices[seed], bases[seed] = lineups(folder, seed, end)
+            choices[seed], bases[seed] = lineups(folder, seed, end, size)
             jobs[seed] = {d: pool.submit(domain_scores, folder, seed, d, choices[seed], shared, corpus)
                           for d in DOMAINS}
         require(bases[1] == bases[2], "The two runs must use one frozen visual interface")
@@ -379,4 +390,5 @@ if __name__ == "__main__":
     for name in ("out", "corpus", "shared"):
         parser.add_argument("--"+name, type=Path, required=True)
     parser.add_argument("--end", choices=(180000, 246000), type=int, required=True)
+    parser.add_argument("--size", type=int, choices=(4, 20), default=20)
     check(**vars(parser.parse_args()))

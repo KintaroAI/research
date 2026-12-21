@@ -410,3 +410,11 @@ Shuffling Coop changed 71.65% of active uses, flipped 5.30% and 5.41% of individ
 - For new three-world predictors, use `shared_vision.load()` to load the frozen vm-00222 80k checkpoint. Record `shared_vision.SHA256` alongside new predictions. Previous experiments retain the same visual interface used during their training. [Further visual work](../ARCHITECTURE.md#shared-vision-for-new-three-world-experiments-2026-12-20) is deferred.
 
 - [Deferred forgetting comparison](../ARCHITECTURE.md#deferred-test-of-forgetting-with-frozen-and-live-vision-2026-12-20). From a common acquired checkpoint, continue learning with the encoder and decoder frozen or live. Compare pre-return forecast losses, intact and crossed visual pairs, and fixed versus selected predictor IDs. Check for drift in the visual representation as a possible cause.
+
+## vm-00223 · Four fresh Transformers across the same three worlds
+
+[Report](../00223-four/README.md) · [Task 00238](../tasks/00238-four-transformers.md) · [Makefile](../00223-four/Makefile). The first four predictor draws, world order, every input prefix and exam are paired with vm-00220 by seed. The visual system is the frozen 80k model from vm-00222. Four predictors compete for three places. The one outsider forecasts every 16 ticks within an episode and cannot learn on that window. Initial ties select 0, 1, 3.
+
+- Pass `--size 4` to the training, evaluation, audit, scoring check and movie scripts. Tables infer the bank size. The default remains 20 for the original 40k interface. A small bank makes all trios overlap. The number of private optimizer updates per predictor increases fivefold on average. No added replay.
+- Before withdrawal, deployed +1 accuracy was 4.88% and 5.86%, compared with 8.79% and 10.55% in the 20-model run and 15.23% for space. After withdrawal the original IDs lost 2.54 and 4.49 points. Switching teams moved the scores in opposite directions. After 6k ticks back fewer guesses were blank but no +1 hit passed clarity. We still lack prior acquisition for a forgetting claim.
+- No useful two-seed specialization or +16 motion progress. More concentrated training is not evidence of spare or exhausted capacity. A capacity test should measure new learning and retention on fixed IDs with routing disabled, then compare fitting both skills together at matched data and different widths.

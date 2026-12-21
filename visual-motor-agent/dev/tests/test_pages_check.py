@@ -117,3 +117,42 @@ def test_recomputed_decisions_and_turnover():
     checks = C.decisions(runs, 246000)
     assert not checks["text_acquired"] and not checks["specialization"]["text"]
     assert checks["text_decline"] == dict(selected=None, original=None)
+
+
+def test_four_predictor_lineups_validate_vision_and_only_outsider(tmp_path):
+    info = dict(arm="Pages", seed=1, bank=4, steps=C.SAVES, base_sha256=C.shared_vision.SHA256)
+    (tmp_path / "info.json").write_text(json.dumps(info))
+    np.savez(tmp_path / "calibration.npz", errors=np.ones(4), selected=[0, 1, 3])
+    starts = np.arange(246000)
+    starts = starts[starts % 500 <= 468]
+    active = np.tile(np.uint8([0, 1, 3]), (len(starts), 1))
+    np.savez(tmp_path / "training_246000.npz", ids=active)
+    origins = starts[(starts % 500) % 16 == 0][1:]+23
+    entrants = np.tile(np.uint8([0, 1, 3, 2]), (len(origins), 1))
+    errors = np.ones_like(entrants, dtype=np.float32)
+    errors[np.arange(len(origins)), (origins//2000)%3] = .5
+    errors[:, 3] = .75
+
+    def save():
+        np.savez(tmp_path / "contests_246000.npz", origin=origins, ids=entrants, errors=errors,
+                 after=active[:len(origins)])
+
+    save()
+    for tick in C.SAVES:
+        n = tick//500*469
+        torch.save(dict(arm="Pages", seed=1, tick=tick, updates=n, base_sha256=info["base_sha256"],
+                        active=torch.tensor([0, 1, 3]), steps=torch.tensor([n, n, 0, n])), tmp_path / f"{tick}.pt")
+    with pytest.raises(ValueError, match="predictor count"):
+        C.lineups(tmp_path, 1, 246000)
+    teams, base = C.lineups(tmp_path, 1, 246000, size=4)
+    assert base == C.shared_vision.SHA256
+    assert teams[180000] == dict(selected=[0, 1, 3], court=[0, 1, 2], discs=[1, 0, 2], text=[3, 0, 1])
+    assert teams[240000] == teams[246000] == dict(selected=[0, 1, 3], original=[0, 1, 3])
+    entrants[2, 3] = 0
+    save()
+    with pytest.raises(ValueError, match="sole challenger"):
+        C.lineups(tmp_path, 1, 246000, size=4)
+    info["base_sha256"] = "different"
+    (tmp_path / "info.json").write_text(json.dumps(info))
+    with pytest.raises(ValueError, match="vision source"):
+        C.lineups(tmp_path, 1, 246000, size=4)
