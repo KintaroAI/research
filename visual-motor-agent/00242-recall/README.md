@@ -1,6 +1,6 @@
 # vm-00242 · What did the predictor remember about Discs?
 
-**Complete, pending tag · 2026-12-21.** [Plan](../tasks/00257-recall.md) · [Training](../dev/recall_train.py) · [Forecasts](../dev/cross_eval.py) · [Scoring](../dev/recall_scores.py) · [Audit](../dev/recall_check.py) · [Makefile](Makefile)
+**Complete · 2026-12-21.** Source `exp/vm-00242` · [Plan](../tasks/00257-recall.md) · [Training](../dev/recall_train.py) · [Forecasts](../dev/cross_eval.py) · [Scoring](../dev/recall_scores.py) · [Audit](../dev/recall_check.py) · [Makefile](Makefile)
 
 **Prior Discs training left a large relearning advantage in the predictor weights.** After resetting AdamW, the previously trained predictor rose from 8.59% to 43.31% on food centers in its first 500 ticks back. By 2k it reached 48.97%. The equally trained letters-only predictor reached 1.46%, and the fresh predictor reached 1.07%.
 
@@ -70,6 +70,8 @@ make verify
 ```
 
 The independent CPU audit reconstructs training inputs and checkpoint clocks, checks parent weights and optimizer state, samples predictions and recounts the open forecasts. This is a one-seed exploratory comparison.
+
+A clean export of `exp/vm-00242` matched the recorded source and configuration hashes and passed all 125 tests. We repeated the training from the registered starting states and matched all checkpoints and training traces byte for byte. Replaying all forecasts from that code matched the original pixels exactly. The independent audit passed and the summary, figure, video and interactive gallery were reproduced byte for byte.
 
 ## Next
 
