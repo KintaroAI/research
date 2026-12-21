@@ -1,6 +1,6 @@
 # vm-00223 · Four Transformers on Breakout, Discs and printed Shakespeare
 
-**Complete, pending tag · 2026-12-20.** [Plan](../tasks/00238-four-transformers.md) · [Twenty-model reference](../00220-pages/README.md) · [Frozen visual weights](../00222-duration/README.md) · [Training](../dev/pages_train.py) · [Evaluation](../dev/pages_eval.py) · [Tables](../dev/pages_tables.py) · [Makefile](Makefile)
+**Complete · 2026-12-20.** Source `exp/vm-00223` · [Plan](../tasks/00238-four-transformers.md) · [Twenty-model reference](../00220-pages/README.md) · [Frozen visual weights](../00222-duration/README.md) · [Training](../dev/pages_train.py) · [Evaluation](../dev/pages_eval.py) · [Tables](../dev/pages_tables.py) · [Makefile](Makefile)
 
 **Four fresh Transformers gave weaker forecasts at the 180k comparison.** Before Text was withdrawn, the two teams matched 4.88% and 5.86% of next characters. The 20-model comparison reached 8.79% and 10.55%. Always predicting a space scored 15.23%. Neither four-model run learned enough to support a claim of catastrophic forgetting.
 
@@ -232,6 +232,8 @@ make -j2 verify
 ```
 
 The [training audit](../dev/pages_audit.py) checks initial hashes, the visual weights, every contest decision, selected IDs, optimizer clocks and input prefixes. It recomputes the calibration errors and pixel scores for every 500th contest. A [separate scorer](../dev/pages_check.py) reads saved predictions and checks motion, text, baseline and retention scores. The videos illustrate seed 1. The activity movie spans the changes at 176k, 178k, 180k and 240k.
+
+A clean export of `exp/vm-00223` matched the recorded source and configuration hashes, passed all 107 tests and reproduced all 26 forecast checkpoints. Training traces, model choices, object detections, glyph matches, summary tables, both figures and both videos passed the independent checks. The two full training runs were not repeated during tag verification.
 
 ## Next
 
