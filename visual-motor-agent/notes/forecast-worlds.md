@@ -570,3 +570,9 @@ All schedules continued the same vm-00241 optimizer and predictor from 960k. Use
 [vm-00245](../00245-restore/README.md) · [Plan](../tasks/00260-restore.md) · [Makefile](../00245-restore/Makefile). The experiment recovered 31.27% of the Discs food gap by restoring the first Transformer block, with no learning. Food accuracy rose from 8.59% to 23.39%. No single group restored half of the lost score.
 
 Swap uses checkpoint numbers as variant IDs. Zero is the degraded predictor, 1–6 replace a Transformer block, 7 replaces the input and embeddings, 8 replaces output and final normalization, and 9 is the original. The groups partition all 2,699,200 parameters. A hybrid can improve because of directly restored information or changes in how the other weights are used. Use `trace_train`, `trace_scores`, `trace_check` and `trace_media` for these studies.
+
+## vm-00246 · Six visits made from stored Discs episodes
+
+[vm-00246](../00246-replay/README.md) · [Plan](../tasks/00261-replay.md) · [Makefile](../00246-replay/Makefile). The experiment kept food accuracy at or above 41.65% before every replay visit, using 6k stored Discs frames during 240k letter ticks. Fresh visits had a 45.36% minimum and uninterrupted letter practice reached 8.64%.
+
+Replay uses the same 480 A episodes as G40. Select twelve old 500-tick Discs episodes with NumPy default_rng(261), without replacement, and replay a pair after each 40k A block. It is a fixed-budget comparison with the same 230,748 updates. The endpoint ordering differed from the worst pre-visit ordering. Repeat with other episode draws before drawing conclusions about small differences.
