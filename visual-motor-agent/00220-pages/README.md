@@ -1,6 +1,6 @@
 # vm-00220 · Breakout, Discs and printed Shakespeare
 
-**Complete, pending tag · 2026-12-20.** [Plan](../tasks/00235-three-worlds.md) · [Common vision](../00219-print/README.md) · [Training](../dev/pages_train.py) · [Evaluation](../dev/pages_eval.py) · [Tables](../dev/pages_tables.py) · [Makefile](Makefile)
+**Complete · 2026-12-20.** Source `exp/vm-00220` · [Plan](../tasks/00235-three-worlds.md) · [Common vision](../00219-print/README.md) · [Training](../dev/pages_train.py) · [Evaluation](../dev/pages_eval.py) · [Tables](../dev/pages_tables.py) · [Makefile](Makefile)
 
 **Text accuracy fell during withdrawal and partly recovered on return. The model never beat the simplest character-frequency control.** At 180k the two banks got 8.79% and 10.55% of new characters right, compared with 15.23% for always predicting a space. After 60k ticks without Text both banks scored 2.34%. After 6k ticks back on Text they scored 6.84% and 8.40%. The planned acquisition test failed, so we cannot conclude that the models catastrophically forgot a learned text skill.
 
@@ -204,6 +204,8 @@ make -j2 verify
 A session interruption stopped the first training jobs after 19k and 24k logged ticks respectively. Both jobs restarted from initialization. The completed runs matched every earlier metric row except elapsed time and both available checkpoints per seed byte for byte. The first GPU scoring invocation encountered an unavailable plotting import before generating results. The evaluator now reads the same exam registrations directly, with no plotting dependency. All reported forecasts used that version.
 
 The [training audit](../dev/pages_audit.py) checks initial hashes, the visual weights, every contest decision, selected IDs, optimizer clocks and input prefixes. It recomputes the calibration errors and pixel scores for every 500th contest. A [separate scorer](../dev/pages_check.py) reads saved predictions and checks motion, text, baseline and retention scores. The videos illustrate seed 1. The activity movie spans the changes at 176k, 178k, 180k and 240k.
+
+A clean export of `exp/vm-00220` matched the recorded source and configuration hashes, passed all 92 tests and reproduced all 26 forecast checkpoints. Training traces, model choices, object detections, glyph matches, summary tables, both figures and both videos passed the independent checks. The two full training runs were not repeated during tag verification.
 
 ## Next
 
