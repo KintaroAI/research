@@ -1,6 +1,6 @@
 # vm-00250 · Can the predictor acquire a third world?
 
-**Complete, pending tag · 2026-12-21.** [Plan](../tasks/00265-third-rule.md) · [Training](../dev/balance_train.py) · [Forecasts](../dev/cross_eval.py) · [Scoring](../dev/balance_scores.py) · [Audit](../dev/balance_check.py) · [Makefile](Makefile)
+**Complete · 2026-12-21.** Source `exp/vm-00250` · [Plan](../tasks/00265-third-rule.md) · [Training](../dev/balance_train.py) · [Forecasts](../dev/cross_eval.py) · [Scoring](../dev/balance_scores.py) · [Audit](../dev/balance_check.py) · [Makefile](Makefile)
 
 **Fast and slow weights first reached 70% substitution accuracy at the same sampled update as ordinary training and retained much more of Discs. All three methods lost the original shift rule.** After 96k ticks, Dual scored 88.04% on the new rule and 51.95% on food. Its shift score fell from 88.09% to 6.47%. The first episode explains why the learning rate still matters.
 
@@ -125,6 +125,8 @@ export OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=1
 ```
 
 The independent audit regenerates training histories, checks starting weights, optimizer state and clocks, samples losses and forecasts and recounts the open scores. These results are exploratory and use one training seed.
+
+A clean export of `exp/vm-00250` matched the recorded source and configuration hashes and passed all 190 main tests and the additional onset test. The first-episode replay and intermediate images also matched. Repeating the three acquisition runs reproduced every checkpoint and training trace byte for byte. All forecasts, the summary, figures, video and interactive gallery matched exactly. The independent CPU audit also passed.
 
 ## Next
 
