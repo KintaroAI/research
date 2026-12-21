@@ -1,6 +1,6 @@
 # vm-00241 · Can a letter predictor also remember moving Discs?
 
-**Complete, pending tag · 2026-12-21.** [Plan](../tasks/00256-discs.md) · [Inputs](../dev/cross_data.py) · [Training](../dev/cross_train.py) · [Forecasts](../dev/cross_eval.py) · [Scoring](../dev/cross_scores.py) · [Audit](../dev/cross_check.py) · [Makefile](Makefile)
+**Complete · 2026-12-21.** Source `exp/vm-00241` · [Plan](../tasks/00256-discs.md) · [Inputs](../dev/cross_data.py) · [Training](../dev/cross_train.py) · [Forecasts](../dev/cross_eval.py) · [Scoring](../dev/cross_scores.py) · [Audit](../dev/cross_check.py) · [Makefile](Makefile)
 
 **The model learned both worlds, then lost most of its Discs accuracy during a long stretch of letters.** Before the gap it located 55.91% of food discs within two pixels eight frames ahead. After 240,000 ticks on A alone it located 8.59%, below the 11.07% acquisition floor. Accuracy rebounded to 48.10% after just 2,000 more Discs ticks. By 6,000 it reached 49.32%, still 6.59 points below the reference.
 
@@ -132,6 +132,8 @@ make verify
 ```
 
 The independent CPU audit rebuilds the training inputs, verifies episode hashes and optimizer clocks, samples predictions and recounts the scores from archived pixels. This is an exploratory result from a single seed.
+
+A clean export of `exp/vm-00241` matched the recorded source and configuration hashes and passed all 84 tests. Repeating the 96k control reproduced every saved checkpoint and the full training trace byte for byte. For the long run we used the original mixed checkpoints and audited the input stream and training trace. Recomputing the forecasts for both runs reproduced every forecast, the summary, retention counts, figure, video and interactive comparison byte for byte.
 
 ## Next
 
