@@ -985,7 +985,7 @@ of, reward. Then test whether that knowledge helps it learn the task.
 | [00365](00365-ratepair/README.md) | Match every rate while retaining AdamW histories (task 00380). | Complete (2026-12-22, `exp/vm-00365`) | Matched vs One at identical rates, −0.29 points on mean live paddle exits. Matched vs Keep with the same history policy, +3.46 live and +5.30 confirmed. No incorrect permanent updates. Seed 379. |
 | [00366](00366-firstfour/README.md) | Confirm the first four updates on short visits (task 00381). | Complete (2026-12-22, `exp/vm-00366`) | First confirmed at ticks 92–96 vs 120–124 for One. All five adjustable worlds kept four updates on a 96-tick visit. Three improved and two declined on return, averaging −0.028 points. All 699 mixed updates rolled back. |
 | [00367](00367-five/README.md) | Five full Transformers compete on observed prediction error (task 00382). | Complete (2026-12-22, `exp/vm-00367`) | Both passed from the first D reading. Greedy switched 55 times and trained all five. The margin switched three times and initially relied on untouched copies for A. |
-| [00368](00368-dstart/README.md) | Put the unfamiliar rule first (task 00383). | Complete, pending tag (2026-12-22) | The first Transformer traded A for D in 500 ticks. Both policies kept D for 60k ticks away, with 86.16% and 86.27% joint before returning. An untouched copy initially covered A. |
+| [00368](00368-dstart/README.md) | Put the unfamiliar rule first (task 00383). | Complete (2026-12-22, `exp/vm-00368`) | The first Transformer traded A for D in 500 ticks. Both policies kept D for 60k ticks away, with 86.16% and 86.27% joint before returning. An untouched copy initially covered A. |
 
 ## Open Questions
 

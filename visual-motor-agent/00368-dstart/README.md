@@ -1,6 +1,6 @@
 # vm-00368 · Starting with the unknown rule leaves its specialist intact for 60,000 ticks
 
-**Complete, pending tag · 2026-12-22.** [Plan](../tasks/00383-dstart.md) · [Order](../dev/dstart.py) · [Training](../dev/five_train.py) · [Scoring](../dev/five_eval.py) · [Audit](../dev/five_check.py) · [Movie](../dev/five_media.py) · [Makefile](Makefile)
+**Complete · 2026-12-22.** Source `exp/vm-00368` · [Plan](../tasks/00383-dstart.md) · [Order](../dev/dstart.py) · [Training](../dev/five_train.py) · [Scoring](../dev/five_eval.py) · [Audit](../dev/five_check.py) · [Movie](../dev/five_media.py) · [Makefile](Makefile)
 
 With D first, both policies learned it in the first 500 ticks and kept it accessible for 60,000 ticks without practice. At the end of that gap both scored 88.32% D. The first Transformer lost A immediately. An untouched second copy covered A until A training began.
 
@@ -98,6 +98,8 @@ make test run CARD=1
 ```
 
 Use an empty output directory. Training, open scoring, an independent audit and the video run in order. The audit's --replay checks saved updates without training the evaluated predictors. To check the cross-order comparison, compare the first 48 A episodes in the two policies against their corresponding vm-00367 logs. The row hashes use indices 2–5 here and 1–4 there, numbered from one.
+
+A clean export of `exp/vm-00368` matched the source manifest and passed 157 tests. We checked the reproduction commands and regenerated the chart and video byte for byte from the audited results. This tag check used the saved measurements.
 
 ## Next
 
