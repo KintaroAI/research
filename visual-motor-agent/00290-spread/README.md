@@ -1,6 +1,6 @@
 # vm-00290 · Reserving a slot for an unfamiliar visual pattern
 
-**Complete, pending tag · 2026-12-22.** [Plan](../tasks/00305-spread.md) · [Inputs](../dev/spread_inputs.py) · [Routing](../dev/spread_run.py) · [Checks](../dev/spread_check.py) · [Makefile](Makefile)
+**Complete · 2026-12-22.** Source `exp/vm-00290` · [Plan](../tasks/00305-spread.md) · [Inputs](../dev/spread_inputs.py) · [Routing](../dev/spread_run.py) · [Checks](../dev/spread_check.py) · [Makefile](Makefile)
 
 **With no teacher, the selector assigned 1,631 of 1,632 episodes consistently in the original order. It passed only four of twelve order and phase conditions.** This test assigned slots without training the predictors. Even one mistaken episode would send 469 updates to the wrong model.
 
@@ -55,6 +55,8 @@ From this directory use the project CPU environment with the vm-00222 vision and
 export OUT="$(mktemp -d)"
 make test run
 ```
+
+A clean export of `exp/vm-00290` passed 47 tests. All result files, the chart and the video reproduced byte for byte.
 
 ## Next
 

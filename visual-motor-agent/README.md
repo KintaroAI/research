@@ -895,7 +895,7 @@ of, reward. Then test whether that knowledge helps it learn the task.
 | [00286](00286-events/README.md) | Predict one change at a time at an inferred cadence (task 00301). | Complete (2026-12-22, `exp/vm-00286`) | All 3,810 two-change conflicts correct with predicted frames fed back. Eight-horizon mean at five, seven and nine frames was 100%, 100% and 85.89%. Two frozen specialists, reused boards, no training. |
 | [00288](00288-interval/README.md) | Infer timing from one complete interval on fresh boards (task 00303). | Complete (2026-12-22, `exp/vm-00288`) | One observed interval raised the eight-horizon mean from 76.72% to 100% at duration ten. It lost 11.83 points on alternating durations. Keep the regular result only. |
 | [00289](00289-keys/README.md) | Use channel correlations to call just one trained predictor (task 00304). | Complete (2026-12-22, `exp/vm-00289`) | Only seven disagreements on 2,816 histories after 24 examples. Lag scored 86.18% joint, within 0.57 points of comparing all three predictors. The order criterion failed. |
-| [00290](00290-spread/README.md) | Allocate unused slots by similarity to visual activity (task 00305). | Complete, pending tag (2026-12-22) | One disputed episode in the original sequence. Only four of twelve order and phase conditions passed. This screens assignments without training the predictors. |
+| [00290](00290-spread/README.md) | Allocate unused slots by similarity to visual activity (task 00305). | Complete (2026-12-22, `exp/vm-00290`) | One disputed episode in the original sequence. Only four of twelve order and phase conditions passed. This screens assignments without training the predictors. |
 
 ## Open Questions
 
