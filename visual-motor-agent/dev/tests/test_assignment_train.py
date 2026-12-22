@@ -68,3 +68,18 @@ def test_three_copy_competition():
     assert train.copies("Three")==train.copies("RandomThree")==3
     with pytest.raises(ValueError):
         train.choose("Three",scores[0,:2],rng)
+
+
+def test_margin_has_no_effect_on_first_episode_and_exact_threshold_holds():
+    scores = np.array([[[2,2],[3,1],[1,1]],[[.5,1],[1,2],[.5,1.5]],
+                       [[2,1],[.25,.25],[.5,1.5]],[[.46,0],[.25,.25],[0,.48]]],np.float32)
+    for arm in train.MARGINS:
+        history = []
+        for x in scores:
+            history.append(train.choose(arm,x,None,history[-1] if history else None))
+        assert history[0]==2 and history[-1]==1
+        assert history==check.decisions(arm,scores).tolist()
+    assert train.choose("Quarter",scores[1],None,2)==2
+    assert train.choose("Ten",scores[1],None,2)==0
+    with pytest.raises(ValueError):
+        train.choose("Half",scores[1],None,3)

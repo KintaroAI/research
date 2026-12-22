@@ -231,3 +231,9 @@ Local and Delta both used the last free slot on the second Discs episode in the 
 [Report](../00287-vectors/README.md). `vectors_train.py` optimizes either all weights, one-dimensional parameters or a random set of the same size. `vectors_eval.py` materializes a second view from the frozen base and private replacements. The selector compares the two views on the observed suffix. `vectors_check.py` compares each update to per-tensor AdamW for 16 steps, checks the frozen state and replays a sample of the predictions. `vectors_media.py` illustrates the differences. Use VISION, DISCS and SOURCE from vm-00222, vm-00241 and vm-00250.
 
 Private vector values take 63,232 bytes at 32 bits each if the positions are implicit. Joint rose to 85.74% at 96k with 88.40% D. Even the better whole forecast per history with the answers known would reach only 77.70% D at 24k. Neither small view passed the acquisition deadline. Retaining the original predictor was essential.
+
+## vm-00285 · A margin for changing the writer
+
+[Report](../00285-margin/README.md). The assignment scripts add Ten, Quarter and Half and a margins mode to check and visualize their first divergence from vm-00281 Three. Set PREVIOUS to that archive. A challenger must beat the last writer by strictly more than the margin. Open evaluation makes a fresh choice from each 24-frame history.
+
+Quarter gained 34.41 mean joint points with all 40 readings from 500 ticks passing. Half preserved a slot for A, but the 52.08% advantage at the first Discs handoff was barely sufficient. These are comparisons on the same 816k stream. A margin cannot create an advantage when all models make similar errors.

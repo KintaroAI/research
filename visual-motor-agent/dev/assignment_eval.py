@@ -1,4 +1,4 @@
-"""Tasks 00295–296. Read open histories with each copy, then score fixed or routed forecasts."""
+"""Tasks 00295–296, 00300. Read open histories with each copy, then score fixed or routed forecasts."""
 import argparse
 from concurrent.futures import ThreadPoolExecutor
 import hashlib
@@ -8,7 +8,7 @@ from pathlib import Path
 import numpy as np
 import torch
 
-from assignment_train import ARMS, CAPACITY, PRIOR, SAVES, copies
+from assignment_train import ARMS, CAPACITY, MARGINS, PRIOR, SAVES, copies
 import cross_discs
 import cross_scores
 from folio_eval import archive
@@ -174,7 +174,7 @@ def score(folder,ticks,n,workers):
 if __name__=="__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--out",type=Path,required=True)
-    p.add_argument("--arm",choices=tuple(dict.fromkeys((*ARMS,*CAPACITY))),required=True)
+    p.add_argument("--arm",choices=tuple(dict.fromkeys((*ARMS,*CAPACITY,*MARGINS))),required=True)
     p.add_argument("--vision",type=Path)
     p.add_argument("--ticks",type=int,choices=SAVES,nargs="+",default=SAVES)
     p.add_argument("--only",choices=("eval","score"))

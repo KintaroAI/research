@@ -1,4 +1,4 @@
-"""Tasks 00295–296. Show who learned each episode and what each copy still predicts."""
+"""Tasks 00295–296, 00300. Show who learned each episode and what each copy still predicts."""
 import argparse
 import json
 from pathlib import Path
@@ -9,7 +9,7 @@ import numpy as np
 from PIL import Image
 
 from assignment_eval import FORCED, ROWS, SAMPLES, choose
-from assignment_train import ARMS, CAPACITY, SAVES, VISITS, copies
+from assignment_train import ARMS, CAPACITY, MARGINS, SAVES, VISITS, copies
 import cross_data
 import cross_discs
 from draws_media import FPS, GOOD, INK, NOTE, PALE, SIZE, TIE, Page
@@ -20,6 +20,7 @@ from suffix_media import COLORS as PAIR_COLORS, WORLDS, panel
 LABELS = {"A":"A shift","D":"D substitution","Discs":"Discs"}
 COLORS = (*PAIR_COLORS,"#a65b00")
 RULER = {"Single":TIE,"Random":"#b56a0c","Error":GOOD,"Three":"#225397",
+         "Ten":"#b56a0c","Quarter":GOOD,"Half":"#af3859",
          "RandomThree":"#b56a0c","Informed":"#6e42aa"}
 METRICS = (("A","A +7"),("D","D +7"),("joint","Joint +7"),("Discs","Food +8"),("poison","Poison +8"))
 BOUNDS = np.r_[0,np.cumsum([n for _,_,n in VISITS])]
@@ -62,12 +63,17 @@ def example(folder,tick,n):
     return result
 
 
-def read(out,capacity):
-    arms,main = (CAPACITY,"Three") if capacity else (ARMS,"Error")
+def read(out,capacity=False,margins=False,previous=None):
+    if margins:
+        if capacity or previous is None:
+            raise ValueError("Margins require --previous and exclude --capacity")
+        arms,main = ("Three",*MARGINS),"Quarter"
+    else:
+        arms,main = (CAPACITY,"Three") if capacity else (ARMS,"Error")
     scores = {name:[] for name in (*arms,"Informed")}
     chosen = {}
     for arm in arms:
-        folder = out/arm
+        folder = previous/arm if margins and arm=="Three" else out/arm
         with np.load(folder/"training.npz") as f:
             a = f["chosen"]
         if a.shape != (BOUNDS[-1],) or a.dtype != np.uint8 or (a>=copies(arm)).any():
@@ -113,29 +119,37 @@ def assignment_bar(p,chosen,x,y,width,height,*,until=None):
 
 
 def assignments(p,d):
+    margins = d.main=="Quarter"
     p.text(28,33,"Which copy received each episode?",24,INK,True)
     for i,name in enumerate(FORCED[:copies(d.main)]):
         x = 610+113*i
         p.box(x,25,x+15,40,COLORS[i])
         p.text(x+22,33,name,14,NOTE,True)
-    p.text(28,75,"12 episodes per bar. Each has 500 ticks and 469 updates.",15,NOTE)
+    p.text(28,75,("12 episodes per bar. Each episode has 500 ticks and 469 updates." if margins else
+                  "12 episodes per bar. Each has 500 ticks and 469 updates."),15,NOTE)
     if d.main=="Three":
         p.text(932,75,third_status(d.chosen[d.main]),15,COLORS[2],True,"rm")
-    x0 = 158 if d.main=="Three" else 116
+    if margins:
+        p.text(932,75,"Primary comparison   ·   Quarter vs Three",15,GOOD,True,"rm")
+    x0 = 158 if copies(d.main)==3 else 116
     width = 932-x0
     for j,(world,_,_) in enumerate(VISITS):
         left,right = x0+width*BOUNDS[j:j+2]/BOUNDS[-1]
         p.text((left+right)/2,112,f"{world} · {ENDS[j]//1000}k",13,NOTE,True,"mm")
+    pitch,height = (31,23) if margins else (40,28)
     for j,arm in enumerate(d.arms):
-        y = 132+40*j
-        p.text(28,y+14,arm,15,INK,True)
-        assignment_bar(p,d.chosen[arm],x0,y,width,28)
+        y = 132+pitch*j
+        title = f"{arm}  {MARGINS.get(arm,0):.0%}" if margins else arm
+        p.text(28,y+height/2,title,15,INK,True)
+        assignment_bar(p,d.chosen[arm],x0,y,width,height)
         for pos in BOUNDS[1:-1]:
             x = x0+width*pos/BOUNDS[-1]
-            p.box(x-1,y,x+1,y+28,P.SURFACE)
+            p.box(x-1,y,x+1,y+height,P.SURFACE)
     caption = ("Fit to frames 17–24 picks the learner in Error (2 copies) and Three (3). RandomThree draws uniformly."
                if d.main=="Three" else
                "Single trains one copy. Random flips a coin. Error trains the copy with lower error on frames 17–24.")
+    if margins:
+        caption = "Three picks the lowest error. To switch learners, a challenger must cut the current learner’s error by more than the margin."
     p.text(28,273,caption,14,NOTE)
 
 
@@ -144,7 +158,7 @@ def curves(p,d,top=0):
     text = p.text
     text(28,top+33,"What skills remain?",24,INK,True)
     for j,name in enumerate(d.scores):
-        x = 340+j*150
+        x = 340+j*(122 if d.main=="Quarter" else 150)
         p.box(x,top+25,x+15,top+40,RULER[name])
         text(x+23,top+33,name,14,NOTE,True)
     text(28,top+76,"Readings are evenly spaced. The first point after a switch is 500 ticks later. Dotted lines mark the targets.",15,NOTE)
@@ -175,6 +189,12 @@ def curves(p,d,top=0):
     text(28,top+578,f"Ticks at visit ends. Informed uses test answers to pick one copy per world from the {d.main} run.",14,NOTE)
 
 
+def endpoints(d,arm):
+    rows = [d.scores[arm][SAVES.index(t)] for t in ENDS]
+    passed = sum(r["joint"]>=60 and r["D"]>=80 and r["Discs"]>=45 for r in rows)
+    return passed,np.mean([r["joint"] for r in rows])
+
+
 def table(p,d,top=0):
     text = p.text
     text(28,top+34,"Accuracy at the end of each visit",24,INK,True)
@@ -192,7 +212,7 @@ def table(p,d,top=0):
         text(28,base+12,LABELS[world],14,INK,True)
         text(28,base+42,f"{ENDS[j]//1000}k ticks",14,NOTE)
         for k,arm in enumerate(d.arms):
-            y = base+k*29
+            y = base+k*(21 if d.main=="Quarter" else 29)
             chosen = d.chosen[arm][BOUNDS[j]:BOUNDS[j+1]]
             allocation = " / ".join(map(str,np.bincount(chosen,minlength=copies(arm))))
             text(157,y,arm,14,RULER[arm],True)
@@ -201,7 +221,12 @@ def table(p,d,top=0):
                 value = d.scores[arm][i][metric]
                 text(x,y,f"{value:.2f}%",14,INK,arm==d.main,"mm")
     text(28,top+526,"Joint requires both answers on each of 13,349 A/D conflicts. Discs count centers within two pixels.",14,NOTE)
-    if d.main=="Three":
+    if d.main=="Quarter":
+        passed,joint = endpoints(d,d.main)
+        gap = joint-endpoints(d,"Three")[1]
+        text(28,top+553,"Each visit end needs ≥ 60% joint, 80% D and 45% food. Mean joint must beat Three by ≥ 10 points.",14,INK,True)
+        text(28,top+580,f"Quarter met all three targets at {passed} of 4 visit ends. Mean joint difference vs Three was {gap:+.2f} points.",14,GOOD,True)
+    elif d.main=="Three":
         text(28,top+553,"Each visit end needs ≥ 60% joint, 80% D and 45% food. Mean joint must beat RandomThree by 10 points.",14,INK,True)
         text(28,top+580,"Against Error, Three must rescue a failed visit end or add 10 points to mean joint.",14,INK,True)
     else:
@@ -215,9 +240,12 @@ def chart(path,d):
     table(p,d,900)
     for y in (295,895):
         p.box(28,y,932,y+1,P.GRID)
-    p.image.resize((960,1500),Image.Resampling.LANCZOS).quantize(224,dither=Image.Dither.NONE).save(path,optimize=True)
-    if path.stat().st_size >= 200000:
-        raise ValueError("Oversized chart")
+    image = p.image.resize((960,1500),Image.Resampling.LANCZOS)
+    for colors in (224,160,96,64):
+        image.quantize(colors,dither=Image.Dither.NONE).save(path,optimize=True)
+        if path.stat().st_size < 200000:
+            return
+    raise ValueError("Oversized chart")
 
 
 def snapshot(d,i,age=0,step=None):
@@ -232,7 +260,10 @@ def snapshot(d,i,age=0,step=None):
     n = copies(d.main)
     counts = np.bincount(assignments[BOUNDS[visit]:latest],minlength=n)
     heading = "VM 00281   /   THREE" if n==3 else "VM 00280   /   ERROR PAIR"
-    text(28,26,f"{heading}    ·    READING {i+1} OF {len(SAVES)}",13,GOOD,True)
+    label = f"{heading}    ·    READING {i+1} OF {len(SAVES)}"
+    if d.main=="Quarter":
+        label = f"VM 00285   /   QUARTER 25%    ·    {i+1} / {len(SAVES)}"
+    text(28,26,label,13,GOOD,True)
     if n==3:
         text(540,26,third_status(assignments[:latest]),13,COLORS[2],True,"mm")
     text(932,26,f"{tick:,} training ticks",16,INK,True,"rm")
@@ -271,10 +302,30 @@ def snapshot(d,i,age=0,step=None):
     text(28,549,"Joint +7",19,INK,True)
     text(28,575,"All conflicts",14,NOTE)
     for j,name in enumerate(d.scores):
-        x = 243+j*191
+        x = 198+j*160 if d.main=="Quarter" else 243+j*191
         text(x,544,name if name!="Informed" else "Informed (answers)",15,RULER[name],True,"mm")
         text(x,573,f"{d.scores[name][i]['joint']:.2f}%",17,INK,True,"mm")
     return p
+
+
+def margin_comparison(p,d):
+    """Show all writer assignments only after the last episode."""
+    assignments(p,d)
+    p.box(28,295,932,296,P.GRID)
+    p.text(28,328,"How often did the learner change?",22,INK,True)
+    p.text(28,365,"All four runs used three copies. At test time the copy with the lowest error on observed frames predicts.",15,NOTE)
+    for x,label in ((310,"Learner changes"),(516,"Visit ends passed"),(697,"Mean joint"),(850,"vs Three")):
+        p.text(x,410,label,15,NOTE,True,"mm")
+    for j,arm in enumerate(d.arms):
+        y = 446+32*j
+        changes = np.count_nonzero(np.diff(d.chosen[arm]))
+        passed,joint = endpoints(d,arm)
+        gap = joint-endpoints(d,"Three")[1]
+        p.text(28,y,arm,16,RULER[arm],True)
+        values = (f"{changes:,}",f"{passed} / 4",f"{joint:.2f}%","—" if arm=="Three" else f"{gap:+.2f} pp")
+        for x,value in zip((310,516,697,850),values,strict=True):
+            p.text(x,y,value,16,INK,arm==d.main,"mm")
+    p.text(28,580,"Mean joint uses the four visit ends. The difference from Three is in percentage points.",14,NOTE)
 
 
 def scenes(d):
@@ -284,14 +335,15 @@ def scenes(d):
                 yield snapshot(d,i,step=step),3
         yield snapshot(d,i),30 if not tick else 22 if tick in ENDS else 10
     yield snapshot(d,len(SAVES)-1,age=3),44
-    for draw in (curves,table):
+    panels = (margin_comparison,curves,table) if d.main=="Quarter" else (curves,table)
+    for draw in panels:
         p = Page()
         draw(p,d)
         yield p,8*FPS
 
 
-def render(out,capacity=False):
-    d = read(out,capacity)
+def render(out,capacity=False,margins=False,previous=None):
+    d = read(out,capacity,margins,previous)
     (out/"images").mkdir(exist_ok=True)
     (out/"videos").mkdir(exist_ok=True)
     chart(out/"images"/"accuracy.png",d)
@@ -310,5 +362,8 @@ def render(out,capacity=False):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out",type=Path,required=True)
-    parser.add_argument("--capacity",action="store_true",help="Show Three and its controls for task 00296.")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--capacity",action="store_true",help="Show Three and its controls for task 00296.")
+    mode.add_argument("--margins",action="store_true",help="Compare training margins to Three in task 00300.")
+    parser.add_argument("--previous",type=Path,help="Path to the vm-00281 results for --margins.")
     render(**vars(parser.parse_args()))

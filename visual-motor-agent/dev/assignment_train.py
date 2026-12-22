@@ -1,4 +1,4 @@
-"""Tasks 00295–296. Assign the next episode from its first 24 frames, then learn online."""
+"""Tasks 00295–296, 00300. Assign the next episode from its first 24 frames, then learn online."""
 import argparse
 import hashlib
 import json
@@ -19,6 +19,7 @@ from trace_train import original
 
 ARMS = ("Single", "Random", "Error")
 CAPACITY = ("Error", "Three", "RandomThree")
+MARGINS = {"Ten":.1, "Quarter":.25, "Half":.5}
 
 
 def copies(arm):
@@ -26,7 +27,7 @@ def copies(arm):
         return 1
     if arm in ("Random","Error"):
         return 2
-    if arm in ("Three","RandomThree"):
+    if arm in ("Three","RandomThree",*MARGINS):
         return 3
     raise ValueError("Unknown assignment")
 
@@ -101,11 +102,20 @@ def evidence(codec,trainers,observed):
     return torch.stack(rows).cpu().numpy()
 
 
-def choose(arm,loss,rng):
+def choose(arm,loss,rng,previous=None):
     require(loss.shape==(copies(arm),2) and np.isfinite(loss).all(),
             "Invalid evidence")
     if arm in ("Random","RandomThree"):
         return int(rng.integers(copies(arm)))
+    if arm in MARGINS:
+        total = loss.sum(1)
+        best = int(total.argmin())
+        if previous is None:
+            return best
+        require(0<=previous<len(total),"Unknown previous writer")
+        if float(total[best]) < (1-MARGINS[arm])*float(total[previous]):
+            return best
+        return previous
     if arm in ("Single","Error","Three"):
         return int(loss.sum(1).argmin())
     raise ValueError("Unknown assignment")
@@ -137,6 +147,8 @@ def train(out,arm,vision,discs,tape):
     info = dict(arm=arm,source=source,seed=1,visits=VISITS,saves=SAVES,base_sha256=shared_vision.SHA256,
                 frames_sha256=TAPE_DIGEST,prior_updates=PRIOR,model=codec.cfg,lr=T.M.LR,
                 torch=str(torch.__version__),cuda=torch.version.cuda,device=torch.cuda.get_device_name())
+    if arm in MARGINS:
+        info["margin"] = MARGINS[arm]
     (folder/"info.json").write_text(json.dumps(info,indent=2)+"\n")
     rng = generator(arm)
     chosen = np.empty(len(PLAN),np.uint8)
@@ -151,7 +163,7 @@ def train(out,arm,vision,discs,tape):
         hashes[i] = np.frombuffer(hashlib.sha256(x).digest(),np.uint8)
         batch = torch.from_numpy(x).cuda()
         scores[i] = evidence(codec,trainers,batch[:24].clone())
-        winner = choose(arm,scores[i],rng)
+        winner = choose(arm,scores[i],rng,int(chosen[i-1]) if i else None)
         chosen[i] = winner
         frozen = [(t.bank,t.bank.rows.clone()) for j,t in enumerate(trainers) if j!=winner]
         for j in range(469):
@@ -175,7 +187,7 @@ if __name__=="__main__":
     p = argparse.ArgumentParser(description=__doc__)
     for item in ("out","vision","discs","tape"):
         p.add_argument("--"+item,type=Path,required=True)
-    p.add_argument("--arm",choices=(*ARMS,"Three","RandomThree"),required=True)
+    p.add_argument("--arm",choices=(*ARMS,"Three","RandomThree",*MARGINS),required=True)
     args = p.parse_args()
     torch.use_deterministic_algorithms(True)
     with torch.cuda.stream(torch.cuda.Stream()):

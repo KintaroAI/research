@@ -1,4 +1,4 @@
-"""Tasks 00295–296. Rebuild the streams, replay visit openings, and audit test choices."""
+"""Tasks 00295–296, 00300. Rebuild the streams, replay visit openings, and audit test choices."""
 import argparse
 import hashlib
 import json
@@ -58,7 +58,14 @@ def decisions(name,scores):
         n,seed = (2,295) if name=="Random" else (3,296)
         rng = np.random.default_rng(seed)
         return np.array([rng.integers(n) for _ in scores],np.uint8)
-    return (scores[:,:,0]+scores[:,:,1]).argmin(1).astype(np.uint8)
+    best = (scores[:,:,0]+scores[:,:,1]).argmin(1).astype(np.uint8)
+    if name in ("Ten","Quarter","Half"):
+        retain = dict(Ten=90,Quarter=75,Half=50)[name]
+        values = scores.sum(-1).astype(float)
+        for i in range(1,len(best)):
+            if values[i,best[i]]*100>=values[i,best[i-1]]*retain:
+                best[i] = best[i-1]
+    return best
 
 
 def trace(folder,n,hashes):
@@ -237,11 +244,49 @@ def capacity_result(out,summary):
                 first_third_tick=int(uses[0])*500+1 if len(uses) else None)
 
 
-def audit(out,discs,vision,tape,source,capacity=False):
+def compare_writer(out,previous,arm):
+    """Verify the common prefix against vm-00281, including the decision at divergence."""
+    control = previous/"Three"
+    folder = out/arm
+    metadata = json.loads((folder/"info.json").read_text())
+    require(metadata["margin"]==train.MARGINS[arm] and metadata["arm"]==arm, "Wrong recorded writer rule")
+    reference_device = json.loads((control/"info.json").read_text())["device"]
+    require(metadata["device"]==reference_device,"Different device from control")
+    with np.load(control/"training.npz") as ref,np.load(folder/"training.npz") as data:
+        np.testing.assert_array_equal(data["sha256"],ref["sha256"],strict=True)
+        different = np.flatnonzero(data["chosen"]!=ref["chosen"])
+        length = int(different[0]) if len(different) else len(ref["chosen"])
+        np.testing.assert_array_equal(data["scores"][:length+1],ref["scores"][:length+1],strict=True)
+        np.testing.assert_array_equal(data["losses"][:length],ref["losses"][:length],strict=True)
+        chosen = data["chosen"]
+        offers = data["scores"].sum(-1).argmin(1)[1:]!=chosen[:-1]
+        held = offers & (chosen[1:]==chosen[:-1])
+    for t in train.SAVES:
+        if t>length*500:
+            break
+        with np.load(control/f"{t}.npz") as a,np.load(folder/f"{t}.npz") as b:
+            for k in a.files:
+                np.testing.assert_array_equal(a[k],b[k],strict=True)
+    return dict(common_episodes=length,offers=int(offers.sum()),held=int(held.sum()))
+
+
+def margins_result(out,previous,summary):
+    ref = json.loads((previous/"summary.json").read_text())["arms"]["Three"]
+    for arm in train.MARGINS:
+        row = summary[arm]
+        row["writer"] = compare_writer(out,previous,arm)
+        row["gain"] = row["mean_joint"]-ref["mean_joint"]
+        row["passes"] = row["all_ends"] and row["gain"]>=10
+    return dict(arms=summary,control=ref,advance=summary["Quarter"]["passes"])
+
+
+def audit(out,discs,vision,tape,source,capacity=False,margins=False,previous=None):
     hashes,episodes = stream(tape)
     codec,net = initial(vision,"cuda")
     summary = {}
-    for arm in train.CAPACITY if capacity else train.ARMS:
+    require(not margins or (not capacity and previous is not None),"Need the three-copy reference")
+    arms = train.MARGINS if margins else (train.CAPACITY if capacity else train.ARMS)
+    for arm in arms:
         folder = out/arm
         n = train.copies(arm)
         log = trace(folder,n,hashes)
@@ -251,6 +296,8 @@ def audit(out,discs,vision,tape,source,capacity=False):
         summary[arm] = readings(folder,n,log[0])
         row = summary[arm]
         print(arm,row["first_pass"],row["mean_joint"],row["all_ends"],row["visits"],flush=True)
+    if margins:
+        return archive(out/"summary.json",margins_result(out,previous,summary),False)
     if capacity:
         return archive(out/"summary.json",capacity_result(out,summary),False)
     e = summary["Error"]
@@ -263,5 +310,7 @@ if __name__=="__main__":
     for name in ("out","discs","vision","tape","source"):
         p.add_argument("--"+name,type=Path,required=True)
     p.add_argument("--capacity",action="store_true")
+    p.add_argument("--margins",action="store_true")
+    p.add_argument("--previous",type=Path)
     torch.use_deterministic_algorithms(True)
     audit(**vars(p.parse_args()))
