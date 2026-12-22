@@ -11,7 +11,9 @@ How to work here: [`CLAUDE.md`](CLAUDE.md) · Options, tools and pitfalls by lin
 
 ## Current state (2026-12-22)
 
-[vm-00320](00320-veto/README.md) tested refusal when every compatible slot scores below 0.5. A full router that could refuse mismatches held D at 88.05% but rejected all 47,999 subsequent Breakout windows. Paddle accuracy stayed at 1.86%. On the old training stream the same static gate admitted all single-world A and D windows and 99.91% of Discs. The next test reserves one slot for sustained novelty.
+[vm-00321](00321-vacant/README.md) tested a fourth private slot on sustained mismatches. A spare slot recruited on tick 33 held D at 88.05% and learned the Breakout paddle (73.34% at 48k). It hit zero of 1,005 balls at 48k. Every recorded old skill matched refusal alone. The next test returns to three slots with D and E.
+
+[vm-00320](00320-veto/README.md) tested refusal when every compatible slot scores below 0.5. A full router that could refuse mismatches held D at 88.05% but rejected all 47,999 subsequent Breakout windows. Paddle accuracy stayed at 1.86%. On the old training stream the same static gate admitted all single-world A and D windows and 99.91% of Discs.
 
 [vm-00319](00319-breakout/README.md) tested Breakout as a fourth world with three slots. Watching Breakout for 48k ticks reduced D from 88.05% to 6.70%. The model predicted 75.29% of paddles and 0 of 1,005 balls within two pixels at +8. D had already fallen to 11.35% by 12k while the router was still finding the correct slot on every D history.
 
@@ -920,6 +922,7 @@ of, reward. Then test whether that knowledge helps it learn the task.
 | [00318](00318-competition/README.md) | Four worlds competing for three slots (task 00333). | Complete (2026-12-22, `exp/vm-00318`) | Steady from vm-00317, seed 333, 48k ticks of E. Slot two took 47,969 updates. D fell from 88.05% to 1.97%, E reached 89.35% and only 1.26% were right on both. A and Discs stayed above 85% and 60%. |
 | [00319](00319-breakout/README.md) | Breakout as a fourth world for three slots (task 00334). | Complete (2026-12-22, `exp/vm-00319`) | Steady from vm-00317, seed 334, 48k ticks of Breakout. D reached 6.70% with visual lookup and 2.92% when forced. A held at 87.92% and food at 60.94%. Paddle reached 75.29%, ball 0/1,005. |
 | [00320](00320-veto/README.md) | A full writer may decline (task 00335). | Complete (2026-12-22, `exp/vm-00320`) | Seed 334, same 48k Breakout ticks as vm-00319. One mixed update to Discs, then 47,999 refusals. D stayed at 88.05%, paddle at 1.86%, ball 0/1,005. |
+| [00321](00321-vacant/README.md) | Recruit one spare for sustained novelty (task 00336). | Complete, pending tag (2026-12-22) | Seed 334, 48k Breakout ticks. Spare trained from tick 33, D 88.05%, joint 84.75%, food 60.94%. Paddle ≥70.90% across all seven late readings, ball at most one hit. |
 
 ## Open Questions
 
