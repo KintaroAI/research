@@ -1,6 +1,6 @@
 # vm-00262 · Rehearsing a frozen predictor’s latent continuations
 
-**Complete, pending tag · 2026-12-21.** [Plan](../tasks/00277-dream.md) · [Training](../dev/dream_train.py) · [Evaluation](../dev/dream_exam.py) · [Scores](../dev/joint_scores.py) · [Audit](../dev/dream_check.py) · [Makefile](Makefile)
+**Complete · 2026-12-21.** Source `exp/vm-00262` · [Plan](../tasks/00277-dream.md) · [Training](../dev/dream_train.py) · [Evaluation](../dev/dream_exam.py) · [Scores](../dev/joint_scores.py) · [Audit](../dev/dream_check.py) · [Makefile](Makefile)
 
 **Latent rehearsal missed the joint target.** At 24k the learner answered both histories correctly on just 0.67% of disagreements, against 61.56% with old examples. D reached 88.30% and food reached 53.03%. No checkpoint earned an extension.
 
@@ -88,6 +88,8 @@ export OUT="$(mktemp -d)"
 make test parity
 make run check media
 ```
+
+A clean export of `exp/vm-00262` passed 71 tests. Training from the original checkpoint reproduced all saved weights, optimizer states, input hashes, losses and forecasts byte for byte. The scores, figures and video also matched exactly, and the CPU audit passed.
 
 ## Next
 

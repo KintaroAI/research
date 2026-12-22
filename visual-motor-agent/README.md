@@ -817,7 +817,7 @@ of, reward. Then test whether that knowledge helps it learn the task.
 | [00259](00259-half-replay/README.md) | HalfReplay, seed 1, quarter-rate AdamW for 1M A ticks with one 500-tick episode per 40k against none and two (task 00274). | Complete (2026-12-21, `exp/vm-00259`) | One episode kept 941 of 1,145 original food hits and reached 57.42% vs 28.37% without replay. It trailed two by 2.10 points at 1M and 1.74 in the late mean, missing the replacement target at the endpoint. |
 | [00260](00260-eighth/README.md) | Seed 1 from vm-00241, one A window per eight D updates at 0.0000075, 24k D ticks (task 00275). | Complete (2026-12-21, `exp/vm-00260`) | Joint accuracy reached 37.00% vs 8.37% with one in sixteen. D scored 88.87% and food 51.86%. No 48k extension. |
 | [00261](00261-fourth/README.md) | Seed 1 from vm-00241, one A window per four D updates at 0.0000075, 24k D ticks plus confirmation at 48k (task 00276). | Complete (2026-12-21, `exp/vm-00261`) | Joint, D and food passed at 24k (61.56%, 88.78%, 48.34%) and 48k (74.93%, 87.96%, 47.46%). Shift fell to 10.58% at 500 before recovering. |
-| [00262](00262-dream/README.md) | Seed 1 from vm-00241, one synthetic latent update per four live updates at 0.0000075, 24k D ticks (task 00277). | Complete, pending tag (2026-12-21) | At 24k joint accuracy was 0.67% against 61.56% with old examples. D and food reached 88.30% and 53.03%. No extension. |
+| [00262](00262-dream/README.md) | Seed 1 from vm-00241, one synthetic latent update per four live updates at 0.0000075, 24k D ticks (task 00277). | Complete (2026-12-21, `exp/vm-00262`) | At 24k joint accuracy was 0.67% against 61.56% with old examples. D and food reached 88.30% and 53.03%. No extension. |
 
 ## Open Questions
 
