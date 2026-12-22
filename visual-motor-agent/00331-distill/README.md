@@ -1,6 +1,6 @@
 # vm-00331 · Can imagined inputs protect motion?
 
-**Complete, pending tag · 2026-12-22.** [Plan](../tasks/00346-distill.md) · [Generator](../dev/distill_stats.py) · [Teacher and student](../dev/distill_train.py) · [Checks](../dev/distill_check.py) · [Makefile](Makefile)
+**Complete · 2026-12-22.** Source `exp/vm-00331` · [Plan](../tasks/00346-distill.md) · [Generator](../dev/distill_stats.py) · [Teacher and student](../dev/distill_train.py) · [Checks](../dev/distill_check.py) · [Makefile](Makefile)
 
 **Synthetic rehearsal protected some motion skill even when the router blocked motion updates.** Matching a teacher on random codes gained 2.78 points of mean food accuracy. Advancing the teacher three times gained 3.46 points over the same control. The extra 0.68 points fell short of our one-point requirement for the rollout.
 
@@ -67,6 +67,8 @@ make test run CARD=1
 ```
 
 Use END=6000 and a fresh directory for the screen.
+
+A clean export of `exp/vm-00331` matched the source manifest and passed 219 tests. We checked the reproduction commands and regenerated the chart and video byte for byte from the audited results. This tag check used the saved measurements.
 
 ## Next
 
