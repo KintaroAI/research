@@ -1,6 +1,6 @@
 # vm-00304 · What caused the early loss of D?
 
-**Complete, pending tag · 2026-12-22.** [Plan](../tasks/00319-reassign.md) · [Training](../dev/reassign_run.py) · [Checks](../dev/reassign_check.py) · [Makefile](Makefile)
+**Complete · 2026-12-22.** Source `exp/vm-00304` · [Plan](../tasks/00319-reassign.md) · [Training](../dev/reassign_run.py) · [Checks](../dev/reassign_check.py) · [Makefile](Makefile)
 
 **Correcting which slot learned from pure A examples lifted joint accuracy at 6k from 47.35% to 83.65%.** That intervention alone changed the late mean by only 0.07 points. The version that also reassigned examples spanning changes reached 83.54% late joint, 1.59 points above the original run. The improvement fell short of the planned two points.
 
@@ -51,6 +51,8 @@ Use the CPU and CUDA project environments and archives from vm-00222, vm-00241, 
 export OUT="$(mktemp -d)"
 make test run CARD=1
 ```
+
+A clean export of `exp/vm-00304` matched the source manifest and passed 106 tests. We checked the reproduction commands and regenerated the chart and video byte for byte from the audited results. This tag check used the saved measurements.
 
 ## Next
 

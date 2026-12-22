@@ -943,7 +943,7 @@ of, reward. Then test whether that knowledge helps it learn the task.
 | [00301](00301-window/README.md) | Use the full training window to decide who learns (task 00316). | Complete (2026-12-22, `exp/vm-00301`) | Same error limit, three sample sets and six block orders. Full passed all 18 schedules versus 6 for either shorter check. Open identification used the first 24 visible frames only. |
 | [00302](00302-reorder/README.md) | Transfer the learning margin to an A-first stream (task 00317). | Complete (2026-12-22, `exp/vm-00302`) | One 816k A-first stream, three full copies. Zero, 25% and 50% margins passed all 30 checks with mean joint of 86.74%, 86.22% and 86.36%. Neither margin reached the ten-point gain. |
 | [00303](00303-consensus/README.md) | Wait for seven prediction votes before learning (task 00318). | Complete (2026-12-22, `exp/vm-00303`) | Two packed runs over 816k ticks. Seven corrected seven A assignments and raised worst joint from 0.43% to 86.20%. Both finished above 86% after D returned. |
-| [00304](00304-reassign/README.md) | Correct learning decisions on rapid continuous films (task 00319). | Complete, pending tag (2026-12-22) | Guard, Patch and Radius. One 96k stream, 95,008 updates each. Correcting pure errors prevented the early failure. Radius kept at least 87.60% D and increased late joint from 81.96% to 83.54%. |
+| [00304](00304-reassign/README.md) | Correct learning decisions on rapid continuous films (task 00319). | Complete (2026-12-22, `exp/vm-00304`) | Guard, Patch and Radius. One 96k stream, 95,008 updates each. Correcting pure errors prevented the early failure. Radius kept at least 87.60% D and increased late joint from 81.96% to 83.54%. |
 
 ## Open Questions
 
