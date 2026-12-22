@@ -523,3 +523,7 @@ A full router that could refuse mismatches held D at 88.05% but rejected all 47,
 ## vm-00348 · Wait for consistent evidence before recruiting
 
 [Report](../00348-cohere/README.md). Requiring rejected observations to agree saved the last specialist for F. Nine blocks were rejected before recruitment at tick 343. D+F reached 85.94% versus 5.92% on the identical stream. Each block of 32 high rejections had to match the norm of the nearest eligible parent’s mean signature. This can reject a new but more variable world.
+
+## vm-00349 · Unequal visits favor gentler restarts
+
+[Report](../00349-uneven/README.md). Under 60 unequal visits the quarter rate on cold starts raised the late paddle minimum from 67.29% to 77.15%. Both readers passed every late check. No 64- or 96-tick visit retained a weight update. Five real interruptions preserved both prior histories. Live paddle averaged 79.44% versus 74.80%.

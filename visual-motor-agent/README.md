@@ -11,6 +11,8 @@ How to work here: [`CLAUDE.md`](CLAUDE.md) · Options, tools and pitfalls by lin
 
 ## Current state (2026-12-22)
 
+[vm-00349](00349-uneven/README.md) checked optimizer restarts on an unequal schedule. Under 60 unequal visits the quarter rate on cold starts raised the late paddle minimum from 67.29% to 77.15%. Both readers passed every late check. No 64- or 96-tick visit retained a weight update.
+
 [vm-00348](00348-cohere/README.md) tested a consistency requirement before allocating a specialist. Requiring rejected observations to agree saved the last specialist for F. Nine blocks were rejected before recruitment at tick 343. D+F reached 85.94% versus 5.92% on the identical stream.
 
 [vm-00347](00347-decoy/README.md) tested whether a brief unpredictable stream can waste a slot. A 256-tick shuffled prelude took the last specialist at tick 44. It retained 32 updates on shuffles, then trained on no F-only window. Paired D+F fell to 5.92% versus 85.86% on the clean arrival.
@@ -1004,6 +1006,7 @@ of, reward. Then test whether that knowledge helps it learn the task.
 | [00346](00346-moments/README.md) | Does the child need learned optimizer statistics? (task 00361). | Complete (2026-12-22, `exp/vm-00346`) | Committed D+F at 250 was 26.41% with reset state, 80.80% with the old clock, 61.53% after adding the second moment and 61.31% with the full history. |
 | [00347](00347-decoy/README.md) | Can a brief unstructured stream spend the last specialist? (task 00362). | Complete (2026-12-22, `exp/vm-00347`) | Forcing the new predictor on F scored zero on conflicts. D retained 86.35% on the same cells. A run of rejections alone was insufficient evidence for recruitment. |
 | [00348](00348-cohere/README.md) | Require agreement among rejected observations before spending a slot (task 00363). | Complete (2026-12-22, `exp/vm-00348`) | 4,928 F updates retained, no mixed or wrong commits. The extra sum costs 16,384 temporary bytes. The disturbance informed the design, so transfer remains open. |
+| [00349](00349-uneven/README.md) | Short interruptions and long absences across six worlds (task 00364). | Complete, pending tag (2026-12-22) | Each of four writers retained 7,072 new steps. Five aborted cold starts evicted no optimizer. All 453 mixed writes rolled back. Ball at most 1/1,005 late. |
 
 ## Open Questions
 
