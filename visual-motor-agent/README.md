@@ -976,7 +976,7 @@ of, reward. Then test whether that knowledge helps it learn the task.
 | [00336](00336-cede/README.md) | Can a full bank learn Breakout by giving a familiar slot back to the frozen base? (task 00351). | Complete (2026-12-22, `exp/vm-00336`) | Three adjustable plus the frozen option. At 6k, 86.19% paired A+D, 89.42% D, 89.29% E, 55.91% food, 168 paddles and zero balls. Forced slot reached 329 paddles. |
 | [00337](00337-relative/README.md) | Can an uncontested specialist earn the right to learn? (task 00352). | Complete (2026-12-22, `exp/vm-00337`) | At 48k, 86.19% A+D, 89.42% D, 89.29% E, 55.91% food, 73.44% paddle, 0/1,005 balls. No D writes on the earlier E regression. |
 | [00338](00338-circuit/README.md) | Can the five skills survive repeated changes in every direction? (task 00353). | Complete (2026-12-22, `exp/vm-00338`) | Seed 353. Live 48k scored 86.34% A+D, 89.33% E, 55.91% food, 74.51% paddle and 2 ball hits. Removing one repeated open Breakout query kept all decisions. |
-| [00339](00339-nearby/README.md) | What if a new rule disagrees with D on only three letters? (task 00354). | Complete, pending tag (2026-12-22) | Stopped at 6k. On 2,688 conflicting cells D reached 86.35%, F 6.29% and paired D+F 5.92%. Forcing D on F got 73.30% overall but 1.15% on the conflict. |
+| [00339](00339-nearby/README.md) | What if a new rule disagrees with D on only three letters? (task 00354). | Complete (2026-12-22, `exp/vm-00339`) | Stopped at 6k. On 2,688 conflicting cells D reached 86.35%, F 6.29% and paired D+F 5.92%. Forcing D on F got 73.30% overall but 1.15% on the conflict. |
 
 ## Open Questions
 

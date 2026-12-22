@@ -1,6 +1,6 @@
 # vm-00339 · Three changed letters and no spare slot
 
-**Complete, pending tag · 2026-12-22.** [Plan](../tasks/00354-nearby.md) · [New rule](../dev/nearby_inputs.py) · [Routing](../dev/nearby_route.py) · [Training](../dev/nearby_train.py) · [Evaluation](../dev/nearby_eval.py) · [Checks](../dev/nearby_check.py) · [Makefile](Makefile)
+**Complete · 2026-12-22.** Source `exp/vm-00339` · [Plan](../tasks/00354-nearby.md) · [New rule](../dev/nearby_inputs.py) · [Routing](../dev/nearby_route.py) · [Training](../dev/nearby_train.py) · [Evaluation](../dev/nearby_eval.py) · [Checks](../dev/nearby_check.py) · [Makefile](Makefile)
 
 **The bank protected D and failed to learn F.** No pure F window produced a gradient. The D predictor still scored 86.35% on the changed letters, while the routed F score on those letters was 6.29%. Only 5.92% of the conflicting cells were right in both contexts. We stopped at 6k.
 
@@ -47,6 +47,8 @@ make test run CARD=1
 ```
 
 END=6000 reproduces the complete screen. The full 48k recording was generated before the screen.
+
+A clean export of `exp/vm-00339` matched the source manifest and passed 331 tests. We checked the reproduction commands and regenerated the chart and video byte for byte from the audited results. This tag check used the saved measurements.
 
 ## Next
 
