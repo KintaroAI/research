@@ -1,0 +1,13 @@
+# Task 00355 · Buy a fourth specialist with the space of two moment pairs
+
+[vm-00339](../00339-nearby/README.md) has no spare slot for the new F substitution. The old D weights survived and F remained unlearned. Can a fixed private-memory budget hold a useful extra specialist? Test one way to change what we store upon a refused assignment.
+
+## One intervention
+
+Repeat exactly the F arrival from vm-00337 Cede. Preserve the old reader and all update and refusal tests up to allocation. On 32 successive refused high-error proposals when the writer is idle, try to recruit once. Among existing high-error keys take the one with greatest cosine to the current signature. Give its committed private values, two AdamW moments and clock to the new specialist as a copy. The parent remains independently writable. The current signature initializes a new key, and the requests count for the initial 32-proposal wait. Do not initialize from targets or from the whole request history.
+
+Retain values for the other two specialists but discard both of their optimizer histories. After allocation keep moments for just the new writer and its parent. The other two specialists remain available for prediction only in this trial. The frozen base already handles the shared low-error key. All five prediction options share the frozen matrices. Count every key sum and all persistent private data. The old budget was three vectors with two moment vectors each and four key sums, plus clocks, counters, the working state and one pending snapshot. The new budget is four vectors with two moment pairs and five key sums, plus small metadata and the same working and pending states. Reallocate on demand. Do not keep a second copy of released optimizer memories in the learner. Saved experimental records are unavailable to prediction and training. No earlier examples or synthetic inputs.
+
+## Test
+
+Keep the exact 6k screen and 48k horizon of vm-00339. At 6k stop if D loses more than 20 points on the changed cells, there is no permanent F-stream update, or both F conflict accuracy and joint D+F conflict accuracy are under 20%. Score 0, 500, 3k, 6k, then 12k, 24k and every 4k to 48k. Require at least 60% paired D+F on the conflicting cells, 60% A+D, 80% D and E, 45% food and 70% paddle at every late reading. Track ball and poison, ready versus committed predictions, key competition, mixed updates, wrong writes and memory costs. Compare against the 6k no-recruitment result. The main risk is a new key that captures some D inputs, or cannot acquire F. Confirm implementation, outcomes and known limitations. Keep the closed exam sealed.

@@ -487,3 +487,7 @@ A full router that could refuse mismatches held D at 88.05% but rejected all 47,
 ## vm-00339 · Three changed letters and no spare slot
 
 [Report](../00339-nearby/README.md). The full bank protected D and failed to learn a sixth rule that differs on three letters. It accepted 76 isolated histories into the D key without a single pure F update. Retaining a skill does not demonstrate acquisition. The three changed successors reveal failure even when most answers would match D.
+
+## vm-00340 · A sixth world within the previous storage budget
+
+[Report](../00340-repack/README.md). Reusing two idle optimizer histories paid for a sixth world. D+F on the three changed letters reached 85.86% at 6k and 85.42% at 48k. Two private predictors became read-only. At tick 44 the closest high-error key supplied the new weights and optimizer history. The next question is how to keep every specialist writable.
