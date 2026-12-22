@@ -1,6 +1,6 @@
 # vm-00293 · A predictor's own surprise can open a slot
 
-**Complete, pending tag · 2026-12-22.** [Plan](../tasks/00308-surprise.md) · [Assignment and training](../dev/surprise_train.py) · [Readout](../dev/surprise_eval.py) · [Audit](../dev/surprise_check.py) · [Makefile](Makefile)
+**Complete · 2026-12-22.** Source `exp/vm-00293` · [Plan](../tasks/00308-surprise.md) · [Assignment and training](../dev/surprise_train.py) · [Readout](../dev/surprise_eval.py) · [Audit](../dev/surprise_check.py) · [Makefile](Makefile)
 
 **One alarm on the first D episode was enough to give D its own predictor.** On returning to A, joint accuracy stayed at 86.79% by the end of that visit. Without the alarm it fell to 0.30%. Both runs finished above 86% after D returned. The important difference was what happened while D was absent.
 
@@ -60,6 +60,8 @@ Use the CPU and CUDA project environments and the vm-00222 and vm-00241 archives
 export OUT="$(mktemp -d)"
 make test run CARD=1
 ```
+
+A clean export of `exp/vm-00293` matched the source manifest and passed 83 tests. We checked the reproduction commands and regenerated the chart and video byte for byte from the audited results. This tag check used the saved measurements.
 
 ## Next
 
