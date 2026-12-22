@@ -151,3 +151,11 @@ The optional seed in band_data.strips uses separate live and test streams and ke
 Two visually supported wins could switch the predictor when three of the last eight challenges persisted. A separate four-win choice lets the controller keep monitoring even after an early switch. Use persistence_data.py to permute the two orders together on the frozen vm-00276 forecasts and persistence_run.py to carry one state across changing conditions. The matched opposite-rule example provides the feedback during a burst. This requires identical histories, forecast pixels and a verified outcome swap. persistence_scores.py measures switching costs, persistence_check.py reconstructs the reference and chosen paths, and persistence_media.py shows two challenges in the same stream.
 
 Across 128 paired schedules Adaptive nearly tied the fixed shortcut. It saved 110.1 letters per stream in stable periods but lost 100.9 during rapid changes. Most of that loss came in the first sixth of the rapid periods. The detector changed its permission in the expected direction. Waiting to accumulate evidence cost almost all of the possible gain.
+
+## vm-00278 · Revising a forecast before confirming a switch
+
+[Report](../00278-provisional/README.md) · [Plan](../tasks/00293-provisional.md) · [Run](../00278-provisional/Makefile) · [Controller](../dev/provisional_run.py)
+
+Keep the four-win reference. Temporarily forecast with the challenger after two supported wins, restoring the reference if the streak breaks before confirmation. provisional_run.py extends the earlier streams with 128 fresh paired draws, longer bursts and interruptions relocated across true changes. provisional_scores.py counts through the first correct prediction in each visit. provisional_check.py reconstructs the choices from runs of evidence. provisional_media.py shows how changing the length of a single burst affects the forecast.
+
+Provisional won all 128 new draws with short, isolated bursts, preserving every genuine delay and saving 170.4 letters against Two. The benefit came from recovery. With four or five misleading examples both policies committed to the wrong choice. With relocated bursts Provisional won 70 draws, tied six and lost 52. Rapid periods regressed, so test overlap before assuming faster rollback is generally useful.
