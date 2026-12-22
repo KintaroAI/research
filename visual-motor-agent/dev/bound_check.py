@@ -30,7 +30,12 @@ LETTER = dict(frames=Y.MOVIE,
 ARMS = ("Fixed", "Radius", "Spare")
 
 
-def admit(x, unusual, sums, counts, high, previous, adaptive):
+def validate_tolerance(arms, tolerance):
+    require(tolerance == 0 or (tuple(arms) == ("Spare",) and tolerance == .05),
+            "Only the provisional spare may lower the mature-center cutoff by 0.05")
+
+
+def admit(x, unusual, sums, counts, high, previous, adaptive, tolerance=0.):
     """Apply admission to the best compatible center before considering the previous writer."""
     compatible = np.flatnonzero((counts > 0) & ((2*high > counts) == unusual))
     limit = .5
@@ -41,7 +46,7 @@ def admit(x, unusual, sums, counts, high, previous, adaptive):
         scores[j] = np.dot(x, sums[j])/np.linalg.norm(sums[j])
     best = int(scores.argmax())
     if adaptive and unusual and counts[best] >= 32:
-        limit = max(limit, np.linalg.norm(sums[best])/counts[best])
+        limit = max(limit, np.linalg.norm(sums[best])/counts[best]-tolerance)
     value = scores[best]
     if value < limit:
         return Q.REFUSE, value, limit
@@ -50,7 +55,8 @@ def admit(x, unusual, sums, counts, high, previous, adaptive):
     return best, value, limit
 
 
-def route(keys, flags, old, ticks, arm):
+def route(keys, flags, old, ticks, arm, tolerance=0.):
+    validate_tolerance((arm,), tolerance)
     require(ticks[0] == 0 and ticks[-1] == len(flags) and np.all(np.diff(ticks) > 0),
             "Incomplete selection schedule")
     free = len(old["counts"][-1])
@@ -66,7 +72,8 @@ def route(keys, flags, old, ticks, arm):
     similarity, threshold = np.empty((2, len(flags)), np.float64)
     requests, held = np.zeros((2, len(flags)), bool)
     for i, (x, f) in enumerate(zip(keys, flags, strict=True)):
-        slot, similarity[i], threshold[i] = admit(x, f, sums, counts, high, previous, arm != "Fixed")
+        slot, similarity[i], threshold[i] = admit(x, f, sums, counts, high, previous,
+                                                   arm != "Fixed", tolerance)
         if spare and counts[free] == 0 and slot == Q.REFUSE:
             slot = free
             requests[i] = True
@@ -218,7 +225,8 @@ def summarize(arm, rows, states, selector, writes, ticks, static=None):
     return result
 
 
-def audit(out, vision, discs, start, letter, parent, cal, workers, replay, arms):
+def audit(out, vision, discs, start, letter, parent, cal, workers, replay, arms, tolerance=0.):
+    validate_tolerance(arms, tolerance)
     require(workers >= 1 and len(set(arms)) == len(arms), "Invalid arm or worker count")
     torch.use_deterministic_algorithms(True)
     torch.set_num_threads(1)
@@ -246,7 +254,7 @@ def audit(out, vision, discs, start, letter, parent, cal, workers, replay, arms)
         initial = R.append_private(inherited, base, ids) if arm == "Spare" else inherited
         n = len(initial[2])
         keys = A.features(data["clips"][:end+28], end)
-        records[arm] = route(keys, flags, old, ticks, arm)
+        records[arm] = route(keys, flags, old, ticks, arm, tolerance)
         selection(folder, cases, records[arm])
         writes[arm] = Q.writes(old["chosen"], records[arm]["chosen"], n)
         costs, devices[arm] = trace(folder, arm, source, digest, data["frames"], writes[arm], ticks, n)
@@ -270,6 +278,8 @@ def audit(out, vision, discs, start, letter, parent, cal, workers, replay, arms)
     result = dict(arms=results, end=end, device=devices[arms[0]], resume_sha256=digest,
                   unfamiliar=int(flags.sum()), advance=any(r["advance"] for r in results.values()),
                   proceed=any(r.get("proceed", False) for r in results.values()))
+    if tolerance:
+        result["tolerance"] = tolerance
     archive(out/"summary.json", result, False)
 
 
@@ -280,4 +290,5 @@ if __name__ == "__main__":
     p.add_argument("--workers", type=int, default=8)
     p.add_argument("--replay", action="store_true")
     p.add_argument("--arms", nargs="+", required=True, choices=ARMS)
+    p.add_argument("--tolerance", type=float, default=0., choices=(0., .05))
     audit(**vars(p.parse_args()))

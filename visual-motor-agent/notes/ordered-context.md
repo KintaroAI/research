@@ -427,3 +427,7 @@ A full router that could refuse mismatches held D at 88.05% but rejected all 47,
 ## vm-00324 · When the spare becomes too selective
 
 [Report](../00324-reserve/README.md). The Spare arm in bound_route.py creates a fourth private vector with its first accepted key after 32 consecutive requests. A spare learned for 32 ticks and then its own cutoff rose above 0.98. Every E history found the new slot, but E stayed at 1.00% from tick 500 through 6k. At tick 64 the new threshold was 0.9868 and a 0.9811 similarity was refused. After tick 63 no run of proposals reached 32, although 136 further keys entered the center.
+
+## vm-00325 · A small tolerance lets the spare learn
+
+[Report](../00325-tolerance/README.md). Use bound_route.py and bound_check.py with --tolerance 0.05 for Spare. Each high-error slot requires at least max(0.5, norm(sum)/count − 0.05) once it holds 32 keys. The previous-writer margin stays separate. With four slots and 0.05 tolerance, the model reached 81.03% E by 3k. At 48k it held 88.05% D, 88.64% E, 83.92% paired A+D and 60.84% food. At 48k A lost 0.79 points as eight histories selected the new slot. The screen and long prefix matched. All original positions were protected, but the fourth slot adds 15,808 private values and state. A return to learning old worlds is still untested.

@@ -16,17 +16,18 @@ DATA = {"clips":"6eda23cdbf608aec24cceee54dae4e86033f418554af2563290ceb4f0f4ed4b
         "loss":"53683af718d1bf53bbb68c3c1654c691659aaea1b7b42169aaf219f24e69d7aa"}
 
 
-def admission(scores,previous,sums,counts,flag,adaptive):
+def admission(scores,previous,sums,counts,flag,adaptive,tolerance=0.):
     j,sim = R.choose(scores,previous)
     bound = R.MATCH
     if adaptive and flag and np.isfinite(scores).any():
         best = int(scores.argmax())
         if counts[best]>=32:
-            bound = max(bound,float(np.linalg.norm(sums[best])/counts[best]))
+            bound = max(bound,float(np.linalg.norm(sums[best])/counts[best])-tolerance)
     return (R.REFUSE if sim<bound else j),sim,bound
 
 
-def advance(clips,flags,sums,counts,high,previous,ticks,arm):
+def advance(clips,flags,sums,counts,high,previous,ticks,arm,tolerance=0.):
+    require(tolerance==0 or (arm=="Spare" and tolerance==.05),"Unsupported tolerance")
     require(arm in ("Fixed","Radius","Spare") and (counts>0).all() and
             len(flags)==ticks[-1] and ticks[0]==0 and np.all(np.diff(ticks)>0),
             "Expected occupied slots and ordered readings")
@@ -43,7 +44,7 @@ def advance(clips,flags,sums,counts,high,previous,ticks,arm):
         for t,x in enumerate(xx,a):
             scores = R.similarities(sums,counts,high,x,flags[t])
             j,similarity[t],threshold[t] = admission(scores,previous,sums,counts,flags[t],
-                                                    arm!="Fixed")
+                                                    arm!="Fixed",tolerance)
             if j==R.REFUSE and arm=="Spare" and not counts[free]:
                 j = free
                 requests[t] = True
@@ -63,11 +64,11 @@ def advance(clips,flags,sums,counts,high,previous,ticks,arm):
                 threshold=threshold,requests=requests,held=held)
 
 
-def route(out,vision,letter,parent,start,cal,arms,end):
+def route(out,vision,letter,parent,start,cal,arms,end,tolerance=0.):
     out.mkdir(parents=True,exist_ok=True)
     clips,flags = R.observed(letter,DATA,R.threshold(cal),end)
     ticks = tuple(t for t in I.SAVES if t<=end)
-    plans = {a:advance(clips,flags,*R.opening(start),ticks,a) for a in arms}
+    plans = {a:advance(clips,flags,*R.opening(start),ticks,a,tolerance) for a in arms}
     # Readout histories are used only after the entire causal trace is fixed.
     extra = keys(vision,render(I.exam()["history"].reshape(-1,24,16)))
     archive(out/"letter_keys.npy",extra,False)
@@ -84,4 +85,5 @@ if __name__=="__main__":
         p.add_argument("--"+k,type=Path,required=True)
     p.add_argument("--arms",nargs="+",required=True)
     p.add_argument("--end",type=int,choices=(6000,48000),default=6000)
+    p.add_argument("--tolerance",type=float,choices=(0.,.05),default=0.)
     route(**vars(p.parse_args()))
