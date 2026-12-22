@@ -1,6 +1,6 @@
 # vm-00281 · A third copy helps when D returns
 
-**Complete, pending tag · 2026-12-22.** [Plan](../tasks/00296-third-copy.md) · [Training](../dev/assignment_train.py) · [Evaluation](../dev/assignment_eval.py) · [Verification](../dev/assignment_check.py) · [Makefile](Makefile)
+**Complete · 2026-12-22.** Source `exp/vm-00281` · [Plan](../tasks/00296-third-copy.md) · [Training](../dev/assignment_train.py) · [Evaluation](../dev/assignment_eval.py) · [Verification](../dev/assignment_check.py) · [Makefile](Makefile)
 
 **Three copies recovered from 1.44% joint to 86.31% in the first 500 ticks back on D. They failed the retention test at two of four visit ends.** The third copy first trained in episode three of the Discs visit. By the end of that visit neither of the two copies training on motion could still shift letters reliably.
 
@@ -55,6 +55,8 @@ From this directory use the project CPU and GPU environments, an RTX 4090 and th
 export OUT="$(mktemp -d)"
 make test run CARD=1
 ```
+
+A clean export of `exp/vm-00281` passed 99 tests. Starting with the saved checkpoints and traces, it reproduced every open forecast file, score, chart and video byte for byte. It also replayed the first 469 updates of each visit in each arm with a separate optimizer. The rest of the training stream was not run twice.
 
 ## Next
 
