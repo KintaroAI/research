@@ -1,6 +1,6 @@
 # vm-00279 · Can the input history select its own predictor?
 
-**Complete, pending tag · 2026-12-21.** [Plan](../tasks/00294-suffix.md) · [Model](../dev/suffix_model.py) · [Scoring](../dev/suffix_scores.py) · [Checks](../dev/suffix_check.py) · [Makefile](Makefile)
+**Complete · 2026-12-21.** Source `exp/vm-00279` · [Plan](../tasks/00294-suffix.md) · [Model](../dev/suffix_model.py) · [Scoring](../dev/suffix_scores.py) · [Checks](../dev/suffix_check.py) · [Makefile](Makefile)
 
 **Both histories end on the same board. Their earlier frames were enough to pick the right specialist in all 1,792 letter cases.** Two frozen predictors reached 86.32% joint correctness. The unresolved error is concentrated at the instant the board changes.
 
@@ -46,6 +46,8 @@ Use the project CPU environment, the GPU environment on an RTX 3090 and the vm-0
 export OUT="$(mktemp -d)"
 make test run
 ```
+
+A clean export of `exp/vm-00279` passed 83 tests. All result files, the chart and the video reproduced byte for byte.
 
 ## Next
 
