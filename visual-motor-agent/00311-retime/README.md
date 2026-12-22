@@ -1,6 +1,6 @@
 # vm-00311 · Recognize the same rule at another speed
 
-**Complete, pending tag · 2026-12-22.** [Plan](../tasks/00326-retime.md) · [Observations](../dev/retime_inputs.py) · [Routing](../dev/retime_run.py) · [Checks](../dev/retime_check.py) · [Makefile](Makefile)
+**Complete · 2026-12-22.** Source `exp/vm-00311` · [Plan](../tasks/00326-retime.md) · [Observations](../dev/retime_inputs.py) · [Routing](../dev/retime_run.py) · [Checks](../dev/retime_check.py) · [Makefile](Makefile)
 
 **Presenting the last five images separated by visible changes at the original speed removed all 1,919 false alarms on familiar A at the new speeds.** The best combination still passed only 70 of 126 changed timing tests. Correctly recognizing a familiar transformation does not tell the router which familiar slot to use.
 
@@ -55,6 +55,8 @@ Use the project CPU environment with the vm-00222, vm-00241, vm-00290, vm-00300 
 export OUT="$(mktemp -d)"
 make test run
 ```
+
+An independent run from a clean source tree reproduced every result file, chart and video byte for byte. The plan, Makefile and complete development tree matched the subsequent export of `exp/vm-00311`. That export passed 87 tests and reproduced the media again.
 
 ## Next
 
