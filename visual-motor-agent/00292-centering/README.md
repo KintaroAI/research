@@ -1,6 +1,6 @@
 # vm-00292 · Does subtracting the stationary scene help?
 
-**Complete, pending tag · 2026-12-22.** [Plan](../tasks/00307-centering.md) · [Representations](../dev/centering_model.py) · [Checks](../dev/centering_check.py) · [Makefile](Makefile)
+**Complete · 2026-12-22.** Source `exp/vm-00292` · [Plan](../tasks/00307-centering.md) · [Representations](../dev/centering_model.py) · [Checks](../dev/centering_check.py) · [Makefile](Makefile)
 
 **Both ways of removing stationary activity failed all twelve tests.** In the original order, each used the final spare slot on the second motion episode. Neither could reserve a separate slot for A. The original representation passed four conditions.
 
@@ -53,6 +53,8 @@ From this directory use the project CPU environment with the vm-00222 vision, vm
 export OUT="$(mktemp -d)"
 make test run
 ```
+
+A clean export of `exp/vm-00292` passed 56 tests. All result files, the chart and the video reproduced byte for byte.
 
 ## Next
 

@@ -898,7 +898,7 @@ of, reward. Then test whether that knowledge helps it learn the task.
 | [00288](00288-interval/README.md) | Infer timing from one complete interval on fresh boards (task 00303). | Complete (2026-12-22, `exp/vm-00288`) | One observed interval raised the eight-horizon mean from 76.72% to 100% at duration ten. It lost 11.83 points on alternating durations. Keep the regular result only. |
 | [00289](00289-keys/README.md) | Use channel correlations to call just one trained predictor (task 00304). | Complete (2026-12-22, `exp/vm-00289`) | Only seven disagreements on 2,816 histories after 24 examples. Lag scored 86.18% joint, within 0.57 points of comparing all three predictors. The order criterion failed. |
 | [00290](00290-spread/README.md) | Allocate unused slots by similarity to visual activity (task 00305). | Complete (2026-12-22, `exp/vm-00290`) | One disputed episode in the original sequence. Only four of twelve order and phase conditions passed. This screens assignments without training the predictors. |
-| [00292](00292-centering/README.md) | Remove persistent visual activity before recruiting (task 00307). | Complete, pending tag (2026-12-22) | Both changes lost the four previous passes. Local missed at least 210 of 1,632 assignments in every condition, Delta at least 478. |
+| [00292](00292-centering/README.md) | Remove persistent visual activity before recruiting (task 00307). | Complete (2026-12-22, `exp/vm-00292`) | Both changes lost the four previous passes. Local missed at least 210 of 1,632 assignments in every condition, Delta at least 478. |
 
 ## Open Questions
 
