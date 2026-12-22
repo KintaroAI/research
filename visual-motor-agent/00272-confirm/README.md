@@ -1,6 +1,6 @@
 # vm-00272 · Should a branch have to win twice?
 
-**Complete, pending tag · 2026-12-21.** [Plan](../tasks/00287-confirm.md) · [Previous experiment](../00271-hidden/README.md) · [Makefile](Makefile)
+**Complete · 2026-12-21.** Source `exp/vm-00272` · [Plan](../tasks/00287-confirm.md) · [Previous experiment](../00271-hidden/README.md) · [Makefile](Makefile)
 
 **Yes for isolated misleading outcomes in a mostly stable world.** In the noisy part of the live stream, switching after one win caused 325 false switches. Waiting for two consecutive wins prevented all 325. It cost one extra wrong prediction on each of 11 real rule changes. The net effect was **5,024 fewer incorrect letters**, a 93.42% reduction on the conflicting rules.
 
@@ -92,6 +92,8 @@ export OUT="$(mktemp -d)"
 export CACHE="$OUT/features"
 make test run
 ```
+
+A clean export of `exp/vm-00272` passed 29 tests. The cached inputs, every model and optimizer checkpoint, training traces, 36 forecast archives, scores, routing statistics, live forecasts, chart and video reproduced byte for byte. The CPU audit also passed.
 
 ## Next
 
