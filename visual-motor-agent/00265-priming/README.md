@@ -1,6 +1,6 @@
 # vm-00265 · Does order memory need predictive feedback?
 
-**Complete, pending tag · 2026-12-21.** [Plan](../tasks/00280-priming.md) · [Circuit hypothesis](../notes/ordered-context.md) · [Makefile](Makefile)
+**Complete · 2026-12-21.** Source `exp/vm-00265` · [Plan](../tasks/00280-priming.md) · [Circuit hypothesis](../notes/ordered-context.md) · [Makefile](Makefile)
 
 **Direct access to earlier changes solved the order test. Predictive feedback added no measurable advantage there.** The clock-only correction got 2 of 4,096 paired cells right. The ordered correction got all 4,096, including repeated letters and a common 16-frame ending. All four models with that input scored 100%. This is a short, fixed-delay recall result. The timing problem from [vm-00264](../00264-routing/README.md) remains.
 
@@ -129,6 +129,8 @@ export OUT="$(mktemp -d)"
 export CACHE="$OUT/features"
 make test run
 ```
+
+A clean export of `exp/vm-00265` passed 38 tests. The cached inputs, every model and optimizer checkpoint, training traces, 62 forecast archives, scores, routing statistics, chart and video reproduced byte for byte. The CPU audit also passed.
 
 ## Next
 
