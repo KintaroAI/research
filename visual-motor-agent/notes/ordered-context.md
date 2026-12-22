@@ -619,3 +619,7 @@ A full router that could refuse mismatches held D at 88.05% but rejected all 47,
 ## vm-00372 · Accurate live forecasts can conceal severe loss of an old skill
 
 [Report](../00372-livefive/README.md). Every 16 ticks all five issue a 24-to-8 forecast, scored on arrival before choosing the current writer. Seed 324. There were 5,270 mixed training windows. Greedy T3 went from 86.80% D to zero with 1,955 pure D writes and 125 mixed windows. Pure live forecasts and final scores are insufficient retention tests.
+
+## vm-00373 · A stable three-model assignment emerges on a second recording
+
+[Report](../00373-liveagain/README.md). Same live procedure as vm-00372. A stable mapping eventually emerged on one recording, with T3 recovering A after falling to 12.07%. No individual kept A throughout. Quarter had 164 switches on both streams, with different failures. Only Greedy on seed 321 passed all scheduled requirements.
