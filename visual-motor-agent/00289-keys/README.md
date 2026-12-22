@@ -1,6 +1,6 @@
 # vm-00289 · Choosing one predictor from visual activity
 
-**Complete, pending tag · 2026-12-22.** [Plan](../tasks/00304-keys.md) · [Selector](../dev/keys_model.py) · [Scores](../dev/keys_scores.py) · [Checks](../dev/keys_check.py) · [Makefile](Makefile)
+**Complete · 2026-12-22.** Source `exp/vm-00289` · [Plan](../tasks/00304-keys.md) · [Selector](../dev/keys_model.py) · [Scores](../dev/keys_scores.py) · [Checks](../dev/keys_check.py) · [Makefile](Makefile)
 
 **A small selector matched 2,809 of the 2,816 decisions of three competing Transformers after seeing just 24 examples.** The choice needs only the shared encoder and the saved channel correlations. Joint letter accuracy fell by 0.57 percentage points. The same seven disagreements persisted with more examples.
 
@@ -53,6 +53,8 @@ From this directory with the project CPU environment and the vm-00222 and vm-002
 export OUT="$(mktemp -d)"
 make test run
 ```
+
+A clean export of `exp/vm-00289` passed 85 tests. All result files, the chart and the video reproduced byte for byte.
 
 ## Next
 
