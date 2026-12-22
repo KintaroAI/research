@@ -11,6 +11,8 @@ How to work here: [`CLAUDE.md`](CLAUDE.md) · Options, tools and pitfalls by lin
 
 ## Current state (2026-12-21)
 
+[vm-00279](00279-suffix/README.md) chose between two frozen predictors by asking which could better predict the last eight frames already on screen from the first 16. It chose the intended specialist in all 1,792 A/D histories with 86.32% joint and 55.81% food. Of 1,826 joint errors, 1,819 came at the moment the board changed. Learning assignments remain untested.
+
 [vm-00278](00278-provisional/README.md) kept the trusted route until a fourth win while trying a challenger after two supported wins. That saved 170.4 letters per draw against Two and won all 128 fresh draws on short isolated bursts. The difference vanished on longer bursts. Overlap with real rule changes reduced the win count to 70.
 
 [vm-00277](00277-persistence/README.md) allowed an early switch when at least three of the last eight challenges persisted. It saved 110.1 letters on stable stretches and lost 100.9 on rapid ones relative to Two. With 60 wins in 128 draws this fell short of the 75% criterion. Both paths were frozen.
@@ -866,6 +868,7 @@ of, reward. Then test whether that knowledge helps it learn the task.
 | [00276](00276-draws/README.md) | 512 paired visual cue draws on the fixed 63k stream and final open tests (task 00291). | Complete (2026-12-21, `exp/vm-00276`) | Three saved 13.6 letters on average over Four and won 58.6% of draws, below the planned 75%. Two won every frequent-change comparison on individual errors. Training credit stayed fixed. |
 | [00277](00277-persistence/README.md) | Adaptive waiting on alternating schedules, 128 paired draws (task 00292). | Complete (2026-12-21, `exp/vm-00277`) | Adaptive won 60 of 128 draws against Two, saving 9.25 letters on average. Most of its extra errors during rapid changes came early in each period. Keep Two for this mixed schedule. |
 | [00278](00278-provisional/README.md) | Provisional early switches on new and shifted feedback schedules (task 00293). | Complete (2026-12-21, `exp/vm-00278`) | Provisional and Two made the same number of false switches on short bursts. Returning immediately after a failed challenge saved 170.4 letters on average with identical delays. Longer bursts produced 128 ties. |
+| [00279](00279-suffix/README.md) | Two frozen specialists compared on the observed last eight frames (task 00294). | Complete, pending tag (2026-12-21) | Prediction error on observed frames reached 86.32% joint versus 22.69% shuffled and at most 0.55% from one checkpoint. The informed control tied it on letters. Both predictors were frozen. |
 
 ## Open Questions
 

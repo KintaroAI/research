@@ -159,3 +159,9 @@ Across 128 paired schedules Adaptive nearly tied the fixed shortcut. It saved 11
 Keep the four-win reference. Temporarily forecast with the challenger after two supported wins, restoring the reference if the streak breaks before confirmation. provisional_run.py extends the earlier streams with 128 fresh paired draws, longer bursts and interruptions relocated across true changes. provisional_scores.py counts through the first correct prediction in each visit. provisional_check.py reconstructs the choices from runs of evidence. provisional_media.py shows how changing the length of a single burst affects the forecast.
 
 Provisional won all 128 new draws with short, isolated bursts, preserving every genuine delay and saving 170.4 letters against Two. The benefit came from recovery. With four or five misleading examples both policies committed to the wrong choice. With relocated bursts Provisional won 70 draws, tied six and lost 52. Rapid periods regressed, so test overlap before assuming faster rollback is generally useful.
+
+## vm-00279 · Choosing from the observed frames
+
+[Report](../00279-suffix/README.md). Run `make run` with VISION pointing to vm-00222 and SOURCE to vm-00250. In `suffix_model.py` the two Reduced checkpoints each predict observed frames 17 through 24 using 16 frames. Compare mean squared code error plus mean squared pixel error. Use all 24 frames for the actual prediction. `suffix_scores.py` compares constant, shuffled and informed choices. `suffix_check.py` checks the split history, decisions and forecast selection. `suffix_media.py` shows the short and full predictions.
+
+Every letter decision agreed with the informed control on these boards. Joint reached 86.32% and food 55.81%. The timing of the first change remains difficult. The two snapshots were chosen after separate stages of training. No automatic assignment of updates or test of retention yet.
