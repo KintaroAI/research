@@ -273,3 +273,9 @@ Packed Guard passed all 38 readings from 24k and averaged 86.42% joint at the fo
 [Report](../00297-transitions/README.md). `transition_inputs.py` makes 32 rapid films of 3k frames from seed family 312. `transition_train.py` applies all, single-rule only, or randomly matched updates on packed states. No crossing a film boundary. `transition_eval.py` uses mature Guard keys for the primary test. The `auto` row in the summary means Key. The raw per-tick Auto choice is the suffix diagnostic. `transition_check.py` rebuilds the films and replays 500 ticks. `transition_media.py` shows the example windows. FULL is vm-00291 and RATES vm-00294.
 
 After film 2, even Pure fell to 18.17% joint. Guard sent 522 pure A windows to D on this film. All three arms recovered by 12k. Late joint averaged 81.96% with all windows and 86.20% with the hidden-boundary control.
+
+## vm-00298 · The spread of a mature visual group
+
+[Report](../00298-radius/README.md). `radius_inputs.py` generates 3,000-frame letter streams, extended to 3,500 when Discs is inserted. `radius_run.py` uses mean cosine distance to each center, obtainable from the stored sum and count. Use VISION, PARENT, FULL and PRIOR from vm-00222, vm-00290, vm-00291 and vm-00297. `radius_scores.py` stores confusion counts for pure and mixed windows. `radius_check.py` reconstructs all decisions. `radius_media.py` shows a disagreement and motion cut.
+
+The D radius was 0.01521 and A's was 0.22657. Radius eliminated all 265 errors on the fresh movies but produced 58 extra switches. Use the logarithmic penalty. Dividing distance by radius alone missed all but one pure D window across the new movies. The older films used for design stay separate.

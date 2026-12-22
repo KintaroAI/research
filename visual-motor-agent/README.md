@@ -11,6 +11,8 @@ How to work here: [`CLAUDE.md`](CLAUDE.md) · Options, tools and pitfalls by lin
 
 ## Current state (2026-12-22)
 
+[vm-00298](00298-radius/README.md) used the spread of past visual keys to compare distances. Radius routed all 134,778 single-rule examples correctly across 64 fresh films, including 15,008 Discs windows. Guard missed 265 A examples. Radius switched 58 more times and took longer to settle on D.
+
 [vm-00297](00297-transitions/README.md) trained through 32 films of rapid letter-rule changes. Even skipping every mixed window gave just 18.17% joint at 6k, then 86.20% on average at the three late checks. The second film sent 522 pure A examples to D. All arms recovered by 12k.
 
 [vm-00295](00295-packed/README.md) used one working Transformer with three sets of 15,808 writable values. Guard passed all 38 readings from 24k and averaged 86.42% joint at the visit ends versus 86.43% for full copies. Spread misplaced one A episode and D fell from 89.66% to 8.64% until D returned. Both used the known vm-00291 routing traces.
@@ -923,6 +925,7 @@ of, reward. Then test whether that knowledge helps it learn the task.
 | [00295](00295-packed/README.md) | Swap three small writable contexts into one Transformer (task 00310). | Complete (2026-12-22, `exp/vm-00295`) | Three small contexts, one seed, 816k ticks. Guard passed all required readings. A single assignment error cost Spread 81.02 points of D. One episode back on D restored 88.93%. |
 | [00296](00296-handoffs/README.md) | Track hidden rule changes with mature visual keys (task 00311). | Complete (2026-12-22, `exp/vm-00296`) | Eight fresh boards, three schedules, 512 actions each. Guard routed all 72,994 pure examples correctly and settled within 31 frames on 398 of 400 switches. It still sent all 12,374 mixed windows to one of the letter slots. |
 | [00297](00297-transitions/README.md) | Measure the cost of learning through switches (task 00312). | Complete (2026-12-22, `exp/vm-00297`) | One 96k stream, three update schedules. All, Pure and Matched fell to 47.35%, 18.17% and 26.38% joint at 6k. Late joint means were 81.96%, 86.20% and 83.88%. |
+| [00298](00298-radius/README.md) | Normalize the distances to visual centers (task 00313). | Complete, pending tag (2026-12-22) | Frozen keys, 64 fresh films. Radius removed all 265 Guard mistakes on pure windows. Omitting the logarithm missed almost every D window. No updates were applied. |
 
 ## Open Questions
 
