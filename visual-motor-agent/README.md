@@ -907,7 +907,7 @@ of, reward. Then test whether that knowledge helps it learn the task.
 | [00313](00313-drift/README.md) | Route changes of speed and rule in one continuous stream (task 00328). | Complete (2026-12-22, `exp/vm-00313`) | Regular and jittered 48k streams, three rotations. A-first pure mistakes fell from 13,305 to 10 with Probe and seven with Aligned. Both passed on both clocks. Frozen predictors. |
 | [00314](00314-selective/README.md) | Measure the effect of blocking updates on transitions (task 00329). | Complete (2026-12-22, `exp/vm-00314`) | One 48k recording, Provisional assignments. Skipping mixed examples gave 88.98% mean late D, 11.08 points above learning on every tick and 8.40 above matched random drops. The rule used hidden boundaries. |
 | [00315](00315-steady/README.md) | Pause updates after the chosen writer changes (task 00330). | Complete (2026-12-22, `exp/vm-00315`) | A 31-tick pause dropped 4,730 of 5,270 mixed windows and 1,065 pure ones. Mean late D beat All by 9.55 points and matched random skips by 5.24. Slower at 6k. |
-| [00316](00316-second-stream/README.md) | Test the writer pause on a second recording (task 00331). | Complete, pending tag (2026-12-22) | A second recording confirmed the pause. At 48k, joint was 85.12%, D 87.58% and food 58.69%. Mean late D gained 19.80 points over training every tick. Slower at 12k. Both sequences were known. |
+| [00316](00316-second-stream/README.md) | Test the writer pause on a second recording (task 00331). | Complete (2026-12-22, `exp/vm-00316`) | A second recording confirmed the pause. At 48k, joint was 85.12%, D 87.58% and food 58.69%. Mean late D gained 19.80 points over training every tick. Slower at 12k. Both sequences were known. |
 
 ## Open Questions
 

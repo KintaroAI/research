@@ -1,6 +1,6 @@
 # vm-00316 · Does the pause work on a second recording?
 
-**Complete, pending tag · 2026-12-22.** [Plan](../tasks/00331-second-stream.md) · [Pause rule](../dev/steady_train.py) · [Training](../dev/second_stream_train.py) · [Verification](../dev/second_stream_check.py) · [Makefile](Makefile) · [Overnight findings](OVERNIGHT.md)
+**Complete · 2026-12-22.** Source `exp/vm-00316` · [Plan](../tasks/00331-second-stream.md) · [Pause rule](../dev/steady_train.py) · [Training](../dev/second_stream_train.py) · [Verification](../dev/second_stream_check.py) · [Makefile](Makefile) · [Overnight findings](OVERNIGHT.md)
 
 **Yes, on both recordings.** Waiting for 32 consecutive choices of the same writer before resuming updates raised D accuracy on this recording from 69.27% to 87.58% at 48k. It also delayed learning. At 12k the paused learner still trailed by 7.73 points on D. Both recordings started on A and were already known to us.
 
@@ -81,6 +81,8 @@ Use the project environments and vm-00222, vm-00241, vm-00290, vm-00294, vm-0030
 export OUT="$(mktemp -d)"
 make test run CARD=0
 ```
+
+A clean export of `exp/vm-00316` matched the source manifest and passed 118 tests. We checked the reproduction commands and regenerated the chart and video byte for byte from the audited results. This tag check used the saved measurements.
 
 ## Next
 
