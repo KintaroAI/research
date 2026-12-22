@@ -1,6 +1,6 @@
 # vm-00322 · Which half should stay fixed?
 
-**Complete, pending tag · 2026-12-22.** [Plan](../tasks/00337-synapse.md) · [Training](../dev/synapse_train.py) · [Scores](../dev/synapse_eval.py) · [Verification](../dev/synapse_check.py) · [Makefile](Makefile)
+**Complete · 2026-12-22.** Source `exp/vm-00322` · [Plan](../tasks/00337-synapse.md) · [Training](../dev/synapse_train.py) · [Scores](../dev/synapse_eval.py) · [Verification](../dev/synapse_check.py) · [Makefile](Makefile)
 
 **Protecting the highest-ranked half reduced the drop at 500 ticks but left D at 4.23% after 6k ticks.** Protecting a random half left it at 4.45%. Both versions learned E. The comparison stopped at the planned 6k decision.
 
@@ -39,6 +39,8 @@ All 113 tests passed. Checks independently reconstructed both masks, verified al
 export OUT="$(mktemp -d)"
 make test run CARD=1
 ```
+
+A clean export of `exp/vm-00322` matched the source manifest and passed 113 tests. We checked the reproduction commands and regenerated the chart and video byte for byte from the audited results. This tag check used the saved measurements.
 
 ## Next
 
