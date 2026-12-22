@@ -11,7 +11,9 @@ How to work here: [`CLAUDE.md`](CLAUDE.md) · Options, tools and pitfalls by lin
 
 ## Current state (2026-12-22)
 
-[vm-00319](00319-breakout/README.md) tested Breakout as a fourth world with three slots. Watching Breakout for 48k ticks reduced D from 88.05% to 6.70%. The model predicted 75.29% of paddles and 0 of 1,005 balls within two pixels at +8. D had already fallen to 11.35% by 12k while the router was still finding the correct slot on every D history. The next test is to let low visual similarity recruit a spare slot before learning.
+[vm-00320](00320-veto/README.md) tested refusal when every compatible slot scores below 0.5. A full router that could refuse mismatches held D at 88.05% but rejected all 47,999 subsequent Breakout windows. Paddle accuracy stayed at 1.86%. On the old training stream the same static gate admitted all single-world A and D windows and 99.91% of Discs. The next test reserves one slot for sustained novelty.
+
+[vm-00319](00319-breakout/README.md) tested Breakout as a fourth world with three slots. Watching Breakout for 48k ticks reduced D from 88.05% to 6.70%. The model predicted 75.29% of paddles and 0 of 1,005 balls within two pixels at +8. D had already fallen to 11.35% by 12k while the router was still finding the correct slot on every D history.
 
 [vm-00318](00318-competition/README.md) exposed the limit of the 31-tick pause. A fourth letter rule E took over D’s slot. After 469 updates D fell from 88.05% to 6.45% despite correct retrieval on every D history. At 48k ticks E scored 89.35% and D scored 1.97%.
 
@@ -917,6 +919,7 @@ of, reward. Then test whether that knowledge helps it learn the task.
 | [00317](00317-absence/README.md) | Test D retention over 240k A and Discs ticks from the same Steady checkpoint, with and without a pause (task 00332). | Complete (2026-12-22, `exp/vm-00317`) | Seed 332, vm-00315 Steady at 48k, 240k further ticks. Pausing held joint / D / food at 84.75 / 88.05 / 60.84% at the end. Continuous learning reached 0.98% D. The pause protected by isolation. |
 | [00318](00318-competition/README.md) | Four worlds competing for three slots (task 00333). | Complete (2026-12-22, `exp/vm-00318`) | Steady from vm-00317, seed 333, 48k ticks of E. Slot two took 47,969 updates. D fell from 88.05% to 1.97%, E reached 89.35% and only 1.26% were right on both. A and Discs stayed above 85% and 60%. |
 | [00319](00319-breakout/README.md) | Breakout as a fourth world for three slots (task 00334). | Complete (2026-12-22, `exp/vm-00319`) | Steady from vm-00317, seed 334, 48k ticks of Breakout. D reached 6.70% with visual lookup and 2.92% when forced. A held at 87.92% and food at 60.94%. Paddle reached 75.29%, ball 0/1,005. |
+| [00320](00320-veto/README.md) | A full writer may decline (task 00335). | Complete, pending tag (2026-12-22) | Seed 334, same 48k Breakout ticks as vm-00319. One mixed update to Discs, then 47,999 refusals. D stayed at 88.05%, paddle at 1.86%, ball 0/1,005. |
 
 ## Open Questions
 
