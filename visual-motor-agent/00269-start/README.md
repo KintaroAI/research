@@ -1,6 +1,6 @@
 # vm-00269 · Learning a starting state or retrieving one
 
-**Complete, pending tag · 2026-12-21.** [Plan](../tasks/00284-start.md) · [Previous experiment](../00268-reset/README.md) · [Makefile](Makefile)
+**Complete · 2026-12-21.** Source `exp/vm-00269` · [Plan](../tasks/00284-start.md) · [Previous experiment](../00268-reset/README.md) · [Makefile](Makefile)
 
 **The model learned a useful starting state alongside the new rule from prediction errors alone.** Starting from zero, the learned state reached 99.98% joint accuracy after 3,000 new windows and 100% at 6,000, 12,000 and 24,000. Holding the state at zero reached 66.00% at 24k. All 4,864 old test histories kept every scored pixel unchanged.
 
@@ -97,6 +97,8 @@ export OUT="$(mktemp -d)"
 export CACHE="$OUT/features"
 make test run
 ```
+
+A clean export of `exp/vm-00269` passed 17 tests. The cached inputs, every model and optimizer checkpoint, training traces, 26 forecast archives, scores, routing statistics, diagnostic probes, chart and video reproduced byte for byte. The CPU audit also passed.
 
 ## Next
 
