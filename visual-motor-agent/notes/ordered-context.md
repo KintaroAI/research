@@ -499,3 +499,7 @@ A full router that could refuse mismatches held D at 88.05% but rejected all 47,
 ## vm-00342 · Which part of a specialist makes the next one learn faster?
 
 [Report](../00342-inherit/README.md). A close relative learned faster with its parent’s optimizer history as well as its weights. The first paired 60% readings were 250 ticks with both, 500 with only weights and 3k from the fixed reference. Both early contrasts exceeded five points, although the first shrank to two points by 500. The contribution of the clock is unresolved.
+
+## vm-00343 · Wait before changing a routing key
+
+[Report](../00343-guard/README.md). Delaying routing changes removed all 302 mixed key contributions on the six-world return without changing any forecast. On arrival it blocked 76 wrong contributions to D and changed some F reads. Fresh training is required to verify the changed query decisions. The two extra sums take the older three-predictor version over the earlier storage allowance.

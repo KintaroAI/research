@@ -11,6 +11,8 @@ How to work here: [`CLAUDE.md`](CLAUDE.md) · Options, tools and pitfalls by lin
 
 ## Current state (2026-12-22)
 
+[vm-00343](00343-guard/README.md) confirmed routing keys after a second block of updates. Delaying routing changes removed all 302 mixed key contributions on the six-world return without changing any forecast. On arrival it blocked 76 wrong contributions to D and changed some F reads.
+
 [vm-00342](00342-inherit/README.md) separated inherited parameters from optimizer state. A close relative learned faster with its parent’s optimizer history as well as its weights. The first paired 60% readings were 250 ticks with both, 500 with only weights and 3k from the fixed reference.
 
 [vm-00341](00341-resident/README.md) tested reactivation across six worlds. Four specialists took turns using two optimizer histories. Each retained 7,040 correct updates with no mixed commits. Live paddle accuracy dipped to 68.07% at 32k while committed accuracy stayed above 70%.
@@ -986,6 +988,7 @@ of, reward. Then test whether that knowledge helps it learn the task.
 | [00340](00340-repack/README.md) | Buy a fourth specialist with the space of two moment pairs (task 00355). | Complete (2026-12-22, `exp/vm-00340`) | Held D at 86.35% on conflicts. Private values, moments and key sums fell from 634,624 to 587,776 bytes. All late floors passed, ball 0/1,005. |
 | [00341](00341-resident/README.md) | Can four specialists take turns with two optimizer histories? (task 00356). | Complete (2026-12-22, `exp/vm-00341`) | Parked passed late live floors but could update only D and F. Replace had 28 cold starts and 28 evictions. D+F averaged 85.78%, with no clear general accuracy gain. |
 | [00342](00342-inherit/README.md) | Which part of D should a newly recruited specialist inherit? (task 00357). | Complete (2026-12-22, `exp/vm-00342`) | Committed D+F at 250 reached 61.31%, 26.41% and 1.45%. All three exceeded 85% by 6k. Identical training assignments and F retrieval. |
+| [00343](00343-guard/README.md) | Confirm changes to routing memory as well as weights (task 00358). | Complete, pending tag (2026-12-22) | Two sums cost 32,768 bytes. All training slots matched, but 17 arrival lookups changed across three readings. The 32k live paddle miss remains. |
 
 ## Open Questions
 
