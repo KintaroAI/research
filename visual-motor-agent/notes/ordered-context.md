@@ -599,3 +599,7 @@ A full router that could refuse mismatches held D at 88.05% but rejected all 47,
 ## vm-00367 · Five competing Transformers keep two skills and acquire a third
 
 [Report](../00367-five/README.md). Five copies of vm-00241 at 960k, same optimizer states and frozen vision. Rank by observed suffix error at episode starts. Greedy had 52 within-visit writer changes, Quarter none. At 84k D remained 88.39% and 88.29% before returning. Both winners had forgotten A. Distinguish trained alternatives from untouched backups and test the original writer separately.
+
+## vm-00368 · Starting with the unknown rule leaves its specialist intact for 60,000 ticks
+
+[Report](../00368-dstart/README.md). Same episodes and hardware as vm-00367, first visits reversed. D took T1 immediately. With T1 busy, all 22,512 initial A loss pairs and four corresponding rows matched the earlier order one position over. D stayed unchanged until return. The order and duration of absence changed together.
