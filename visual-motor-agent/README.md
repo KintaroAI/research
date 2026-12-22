@@ -11,6 +11,8 @@ How to work here: [`CLAUDE.md`](CLAUDE.md) · Options, tools and pitfalls by lin
 
 ## Current state (2026-12-22)
 
+[vm-00344](00344-intact/README.md) verified protection on the original F arrival. A fresh run kept D’s key and weights exactly while refusing every F-only training update. Paired D+F remained 5.99%. Protecting memory alone did not teach the rule.
+
 [vm-00343](00343-guard/README.md) confirmed routing keys after a second block of updates. Delaying routing changes removed all 302 mixed key contributions on the six-world return without changing any forecast. On arrival it blocked 76 wrong contributions to D and changed some F reads.
 
 [vm-00342](00342-inherit/README.md) separated inherited parameters from optimizer state. A close relative learned faster with its parent’s optimizer history as well as its weights. The first paired 60% readings were 250 ticks with both, 500 with only weights and 3k from the fixed reference.
@@ -989,6 +991,7 @@ of, reward. Then test whether that knowledge helps it learn the task.
 | [00341](00341-resident/README.md) | Can four specialists take turns with two optimizer histories? (task 00356). | Complete (2026-12-22, `exp/vm-00341`) | Parked passed late live floors but could update only D and F. Replace had 28 cold starts and 28 evictions. D+F averaged 85.78%, with no clear general accuracy gain. |
 | [00342](00342-inherit/README.md) | Which part of D should a newly recruited specialist inherit? (task 00357). | Complete (2026-12-22, `exp/vm-00342`) | Committed D+F at 250 reached 61.31%, 26.41% and 1.45%. All three exceeded 85% by 6k. Identical training assignments and F retrieval. |
 | [00343](00343-guard/README.md) | Confirm changes to routing memory as well as weights (task 00358). | Complete (2026-12-22, `exp/vm-00343`) | Two sums cost 32,768 bytes. All training slots matched, but 17 arrival lookups changed across three readings. The 32k live paddle miss remains. |
+| [00344](00344-intact/README.md) | Fresh training with a guarded D key (task 00359). | Complete, pending tag (2026-12-22) | Confirmed 12 changed F lookups at 6k. Every predictor’s scores were recomputed. The guarded key sums add 32,768 bytes. |
 
 ## Open Questions
 

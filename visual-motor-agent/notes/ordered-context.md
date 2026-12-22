@@ -503,3 +503,7 @@ A full router that could refuse mismatches held D at 88.05% but rejected all 47,
 ## vm-00343 · Wait before changing a routing key
 
 [Report](../00343-guard/README.md). Delaying routing changes removed all 302 mixed key contributions on the six-world return without changing any forecast. On arrival it blocked 76 wrong contributions to D and changed some F reads. Fresh training is required to verify the changed query decisions. The two extra sums take the older three-predictor version over the earlier storage allowance.
+
+## vm-00344 · Protection without learning when F arrives
+
+[Report](../00344-intact/README.md). A fresh run kept D’s key and weights exactly while refusing every F-only training update. Paired D+F remained 5.99%. Protecting memory alone did not teach the rule. Compared with immediate key updates, the reader gained three F cells and lost 137. This is verification on the original recording.
