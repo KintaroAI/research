@@ -195,3 +195,9 @@ All 3,810 two-change conflicts correct with feedback versus zero when holding th
 [Report](../00288-interval/README.md). `interval_model.py` compares ordinary prediction, two equal intervals and one complete interval. `interval_scores.py` separates incorrect change counts from incorrect content. `interval_check.py` replays a physical tape and `interval_media.py` illustrates the timing errors. VISION, SOURCE and PARENT point to vm-00222, vm-00250 and vm-00286.
 
 On 64 fresh boards, One reached 100% mean glyph accuracy across horizons for fixed durations four, six, eight and ten. It had the right rule even when durations alternated, but the last duration predicted the wrong one every time. Mean accuracy fell to 53.125% versus Raw at 64.96%. Treat the timing rule as conditional on regular displays. At duration ten the conflict metric alone misses all errors from ages zero through two.
+
+## vm-00280 · Assigning complete episodes
+
+[Report](../00280-assignment/README.md). In `assignment_train.py` each episode gets a writer before learning, based on the first 24 frames. Keep every idle weight, moment and optimizer clock fixed. `assignment_eval.py` scores independent error routing, forced predictors and an informed choice per world. `assignment_check.py` rebuilds the inputs and repeats the first episode of each visit with per-parameter AdamW. Match the gradient flags of the live slots even inside no_grad when checking the exact errors. `assignment_media.py` renders the chart and video. VISION, DISCS, TAPE and SOURCE use vm-00222, vm-00241, vm-00243 and vm-00250. CARD=0 uses the RTX 3090 with PCI ordering.
+
+One Error copy learned all of D, A and the second D. The other learned all of Discs. Final food was 59.23% but the letter skills replaced each other, ending at 0.67% joint. The first D result of 86.51% depends on an untouched reserve.
