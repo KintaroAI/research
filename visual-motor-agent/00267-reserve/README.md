@@ -1,6 +1,6 @@
 # vm-00267 · Can a spare branch learn the reverse rule?
 
-**Complete, pending tag · 2026-12-21.** [Plan](../tasks/00282-reserve.md) · [Earlier study](../00266-loop/README.md) · [Makefile](Makefile)
+**Complete · 2026-12-21.** Source `exp/vm-00267` · [Plan](../tasks/00282-reserve.md) · [Earlier study](../00266-loop/README.md) · [Makefile](Makefile)
 
 **The old skills stayed intact. The new branch learned very little.** All 4,864 old test windows kept their original scored pixels. Both ways of choosing the new branch selected the right histories after recruitment. At 24,000 new examples only 167 of 12,288 paired cells passed both rules (1.36%). The best checkpoint reached 2.53% at 12k. None passed the planned 95% threshold.
 
@@ -76,6 +76,8 @@ export OUT="$(mktemp -d)"
 export CACHE="$OUT/features"
 make test run
 ```
+
+A clean export of `exp/vm-00267` passed 17 tests. The cached inputs, every model and optimizer checkpoint, training traces, 14 forecast archives, scores, routing statistics, diagnostic probes, chart and video reproduced byte for byte. The CPU audit also passed.
 
 ## Next
 
