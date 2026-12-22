@@ -1,6 +1,6 @@
 # vm-00323 · Can the router refuse similar letters?
 
-**Complete, pending tag · 2026-12-22.** [Plan](../tasks/00338-bound.md) · [Admission](../dev/bound_route.py) · [Diagnostic](../dev/bound_diagnostic.py) · [Training](../dev/bound_train.py) · [Checks](../dev/bound_check.py) · [Makefile](Makefile)
+**Complete · 2026-12-22.** Source `exp/vm-00323` · [Plan](../tasks/00338-bound.md) · [Admission](../dev/bound_route.py) · [Diagnostic](../dev/bound_diagnostic.py) · [Training](../dev/bound_train.py) · [Checks](../dev/bound_check.py) · [Makefile](Makefile)
 
 **The adaptive cutoff preserved 88.05% D and learned nothing about E.** The fixed cutoff admitted most E windows, giving 87.91% E and just 3.75% D by tick 6,000. A refusal rule that worked on visually distinct Breakout needed a different cutoff for letters.
 
@@ -54,6 +54,8 @@ To reproduce from this directory with the project environments and vm-00222, vm-
 export OUT="$(mktemp -d)"
 make test run CARD=1
 ```
+
+A clean export of `exp/vm-00323` matched the source manifest and passed 142 tests. We checked the reproduction commands and regenerated the chart and video byte for byte from the audited results. This tag check used the saved measurements.
 
 ## Next
 
