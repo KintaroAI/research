@@ -1,6 +1,6 @@
 # vm-00313 · Changing speed and rule in the same sequence
 
-**Complete, pending tag · 2026-12-22.** [Plan](../tasks/00328-drift.md) · [Recordings](../dev/drift_inputs.py) · [Assignments](../dev/drift_run.py) · [Checks](../dev/drift_check.py) · [Makefile](Makefile)
+**Complete · 2026-12-22.** Source `exp/vm-00313` · [Plan](../tasks/00328-drift.md) · [Recordings](../dev/drift_inputs.py) · [Assignments](../dev/drift_run.py) · [Checks](../dev/drift_check.py) · [Makefile](Makefile)
 
 **Under a changing display clock, using a familiar speed for the recognition probe cut the number of pure examples sent to the wrong writer from 13,305 to 10 out of 42,693 in the A-first order.** Reusing that view for the visual key too brought the count to seven. Both versions passed from all three starts, including at the original speed. This tests assignment with frozen predictors. No neural updates were applied.
 
@@ -55,6 +55,8 @@ Use the project CPU environment with the vm-00222, vm-00241, vm-00290, vm-00300 
 export OUT="$(mktemp -d)"
 make test run
 ```
+
+A clean export of `exp/vm-00313` matched the source manifest and passed 111 tests. We checked the reproduction commands and regenerated the chart and video byte for byte from the audited results. This tag check used the saved measurements.
 
 ## Next
 
