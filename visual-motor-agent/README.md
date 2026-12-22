@@ -11,7 +11,9 @@ How to work here: [`CLAUDE.md`](CLAUDE.md) · Options, tools and pitfalls by lin
 
 ## Current state (2026-12-22)
 
-[vm-00325](00325-tolerance/README.md) let the writer admit keys up to 0.05 below its high-error center’s mean match. With four slots and 0.05 tolerance, the model reached 81.03% E by 3k. At 48k it held 88.05% D, 88.64% E, 83.92% paired A+D and 60.84% food. All seven late readings passed. Next, test whether one of the original three slots can be freed.
+[vm-00326](00326-retire/README.md) recycled a position for E after combining two familiar centers. Three occupied slots could cover four worlds when the motion slot took over A. The planned loss ratio retired the motion slot instead and failed the food criterion. The reversed control held 82.28% paired A+D, 88.05% D, 88.64% E and 60.84% food at 48k.
+
+[vm-00325](00325-tolerance/README.md) let the writer admit keys up to 0.05 below its high-error center’s mean match. With four slots and 0.05 tolerance, the model reached 81.03% E by 3k. At 48k it held 88.05% D, 88.64% E, 83.92% paired A+D and 60.84% food. All seven late readings passed.
 
 [vm-00324](00324-reserve/README.md) applied the adaptive cutoff to a new slot. A spare learned for 32 ticks and then its own cutoff rose above 0.98. Every E history found the new slot, but E stayed at 1.00% from tick 500 through 6k. D held at 88.05%.
 
@@ -935,6 +937,7 @@ of, reward. Then test whether that knowledge helps it learn the task.
 | [00323](00323-bound/README.md) | Can a full bank refuse a visually similar rule? (task 00338). | Complete (2026-12-22, `exp/vm-00323`) | Seed 333. Static gate admits 0 of 47,969 pure E windows, all D. In live use 0 writes vs 5,942 with fixed cutoff. D/E 88.05/6.30 vs 3.75/87.91% at 6k. |
 | [00324](00324-reserve/README.md) | Can a newly recruited slot keep learning? (task 00339). | Complete (2026-12-22, `exp/vm-00324`) | Seed 333. Full match on E retrieval by 500, only 32 updates, 5,801 refusals, D/E 88.05/1.00%. Stopped at 6k. |
 | [00325](00325-tolerance/README.md) | Allow a 0.05 tolerance around the center (task 00340). | Complete (2026-12-22, `exp/vm-00325`) | Seed 333, 48k E ticks. New slot trained 44,599 times. Old slots untouched. D 88.05%, E 88.64%, paired D+E 86.04%, A+D 83.92%, food 60.84%. All late readings passed. |
+| [00326](00326-retire/README.md) | Recycle one of three occupied slots (task 00341). | Complete, pending tag (2026-12-22) | Seed 333. Recycling by live loss cost dropped food to 40.53%. The reverse kept 60.84%, with 82.28% A+D, 88.05% D and 88.64% E. Three slots, all late readings passed in the control. |
 
 ## Open Questions
 
