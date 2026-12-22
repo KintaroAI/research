@@ -291,3 +291,9 @@ On D the relative bit changed with starting phase and sent only 453 of 896 open 
 [Report](../00300-envelope/README.md). `envelope_threshold.py` uses only updates 810432 through 900479 for its estimates. `envelope_inputs.py` creates seed 315 observations and `envelope_run.py` augments the prior schedules with six new orders. `envelope_check.py` verifies the training prefix and assignments. `envelope_media.py` shows the phase effect. Use VISION, DISCS, PARENT and PRIOR from vm-00222, vm-00241, vm-00290 and vm-00299.
 
 Maximum (0.0341093) and Quantile (0.0278802) transferred poorly from the 24-frame training context to a 16-frame input. They mislabeled 174 and 264 of 480 familiar A episodes respectively. The development threshold of 0.125 passed the new stream.
+
+## vm-00301 · The age of a prediction check
+
+[Report](../00301-window/README.md). `window_inputs.py` predicts observations 25–32 with either 16 or 24 prior images. `window_run.py` separates a write decision on a completed example from a visual lookup with the last 24 observations. `window_check.py` recounts all phases and matches the Early assignments to Maximum. `window_media.py` illustrates paired histories on seed 315. Set CAL, PRIOR and PARENT to vm-00300, vm-00299 and vm-00290. Use the vm-00243 tape with the original vision and predictor.
+
+Keep the probe length consistent with the error estimate. Full passed all 18 allocation schedules. The 16-frame versions each passed six. Even Full marked seven aligned A episodes unfamiliar and sent them to the D slot, a risk with learning enabled.
