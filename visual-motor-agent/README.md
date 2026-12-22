@@ -11,6 +11,8 @@ How to work here: [`CLAUDE.md`](CLAUDE.md) · Options, tools and pitfalls by lin
 
 ## Current state (2026-12-21)
 
+[vm-00270](00270-stream/README.md) recruited two branches after four missed predictions each and reused the right one immediately on all 18 returns. With visible openings and a trainable state starting at zero, joint accuracy across three rules reached 99.92% at 6,000 total windows. Retrieval helped one rule and slowed the other. Both learners reached 100% by 24,000 and held it through 63,000.
+
 [vm-00269](00269-start/README.md) learned 512 starting values from new prediction errors alone. Both rules reached 99.98% joint at 3k and 100% at 6k, 12k and 24k with old forecasts unchanged. Retrieval helped earlier, but the winning entry was also the only repeated opening. A fixed zero state reached 66.00% at 24k.
 
 [vm-00268](00268-reset/README.md) trained one spare branch with a saved familiar recurrent state immediately after the new marker. Both rules passed on 12,286 of 12,288 paired cells at 3k and all cells at 6k, 12k and 24k. Every scored pixel on earlier tasks stayed unchanged. The selector learned to recognize the new marker, while the choice of familiar state was explicit.
@@ -839,6 +841,7 @@ of, reward. Then test whether that knowledge helps it learn the task.
 | [00267](00267-reserve/README.md) | Seed 1 from calibrated vm-00266 Budget. One protected branch, two selectors and 24,000 N-only windows (task 00282). | Complete (2026-12-21, `exp/vm-00267`) | All old forecasts held. The new rule peaked at 2.53% paired at 12k and ended at 1.36%. Both selectors agreed after recruitment. Frozen memory made the new answer much easier to read immediately after the cues than after the gap. |
 | [00268](00268-reset/README.md) | Seed 1 from calibrated vm-00266 Budget. One protected continuation using the familiar state after the new marker, with vm-00267 controls (task 00283). | Complete (2026-12-21, `exp/vm-00268`) | Joint R and N reached 100% by 6k and stayed there through 24k. At 24k it was 1.36% without the reset, 0.11% with it only in training and zero with it only at evaluation. Old forecasts held exactly. |
 | [00269](00269-start/README.md) | Seed 1 with zero, learned and automatically retrieved starting states versus the vm-00268 reference (task 00284). | Complete (2026-12-21, `exp/vm-00269`) | At 500 windows retrieval led learning 45.93% to 1.20%. Both reached 99.98% at 3k and 100% by 6k. Clearing their states at 24k dropped joint accuracy to 26.12% for retrieval and 31.40% for learning. All old scored pixels stayed fixed. |
+| [00270](00270-stream/README.md) | Error-driven branch recruitment with 42 interleaved visits and two ways to initialize the starting state (task 00285). | Complete, pending tag (2026-12-21) | The first window routed correctly on every return. Starting from zero passed at 6k with 99.92% joint. Retrieval reached 3.125% then and passed at 24k. Both held 100% from 24k through 63k, with all earlier scored pixels unchanged. Each rule had a unique opening and there were two spare branches. |
 
 ## Open Questions
 

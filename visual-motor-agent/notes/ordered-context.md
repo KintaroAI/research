@@ -83,3 +83,11 @@ Selecting two of four branches settled on one pair. A penalty for recent activit
 ## Learning a post-marker state from prediction error
 
 [vm-00269](../00269-start/README.md) learned a separate 512-value starting state for the new context by backpropagating through the frozen GRU. It reached 99.98% joint R and N at 3k and 100% by 6k while preserving old forecasts. A state retrieved from earlier contexts helped sooner, but the only repeated opening also won the similarity comparison. Clearing the learned state at evaluation dropped the 24k joint score to 31.40%. Training with zero throughout reached 66.00%. For a new context with the same cue dynamics, the evidence supports learning an initial state alongside the spare branch. Whether retrieval accelerates this under equally frequent prior openings remains open.
+
+## vm-00270 · Recovering a rule after an interruption
+
+[Report](../00270-stream/README.md) · [Task 00285](../tasks/00285-stream.md) · [Controller](../dev/stream_model.py) · [Return scores](../dev/stream_live.py)
+
+Test a stream of 42 unannounced visits. The original readout stays frozen. Four high-error unmatched observations sharing a distinctive opening recruit a branch. It keeps its own learned post-opening state, optimizer and partial batch until the next visit. Each novel rule returned nine times. All 18 returns selected the correct branch immediately. An early return can still fail while the branch is learning. On N's second visit both learners chose slot 0 and got zero of 16 cells right on the first cue pair.
+
+With a zero start, the first passing held-out checkpoint was 6k (99.92% joint across R, N and S). With retrieval it was 24k. The bank had one prior observation for each distinct opening. Retrieving an R state helped S, while the O state selected for N slowed acquisition. Both learners scored 100% from 24k to 63k. Every old scored pixel stayed intact. The first pair was perfect at all subsequent visits after each novel rule first passed a 16-pair block. This result relies on stable visual markers and available slots. A next test would share an opening between incompatible rules and use recent prediction errors to choose again.
