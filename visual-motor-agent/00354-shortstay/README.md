@@ -1,6 +1,6 @@
 # vm-00354 · Short visits can leave eight permanent updates
 
-**Complete, pending tag · 2026-12-22.** [Plan](../tasks/00369-shortstay.md) · [Screen](../dev/shortstay_route.py) · [Training](../dev/shortstay_train.py) · [Evaluation](../dev/shortstay_eval.py) · [Audit](../dev/shortstay_check.py) · [Makefile](Makefile)
+**Complete · 2026-12-22.** Source `exp/vm-00354` · [Plan](../tasks/00369-shortstay.md) · [Screen](../dev/shortstay_route.py) · [Training](../dev/shortstay_train.py) · [Evaluation](../dev/shortstay_eval.py) · [Audit](../dev/shortstay_check.py) · [Makefile](Makefile)
 
 **All four 96-tick visits to trainable specialists kept eight updates each.** None had survived under the earlier policy. Every late check still passed. Mean late live paddle accuracy moved only 0.03 percentage points. The evidence is for access to memory, with no clear gain in prediction.
 
@@ -60,6 +60,8 @@ make test run CARD=1
 ```
 
 Use END=6000 for the screen in a fresh directory. Both lengths audit the complete fixed schedule before training.
+
+A clean export of `exp/vm-00354` matched the source manifest and passed 406 tests. We checked the reproduction commands and regenerated the chart and video byte for byte from the audited results. This tag check used the saved measurements.
 
 ## Next
 
