@@ -479,3 +479,7 @@ A full router that could refuse mismatches held D at 88.05% but rejected all 47,
 ## vm-00337 · Let a clear winner learn
 
 [Report](../00337-relative/README.md). Admitting a clear winner raised paddle accuracy from 16.41% to 71.09% at 6k with three adjustable vectors and a frozen prediction option. All five floors held through 48k. The ball still failed. The relative exception kept cosine at least 0.50 and at least twice the runner-up, with unchanged familiarity constraints. Of 47,958 pure updates, 47,904 were permanent. Four read options include the fixed base for A and Discs. No claim that these two skills can still update.
+
+## vm-00338 · Five worlds, every direction of change
+
+[Report](../00338-circuit/README.md). The live model cleared all five floors through 60 changes of world at late readings. The committed copy missed the paddle floor once. None of 415 mixed updates became permanent. At 40k the live and committed paddle scores were 74.02% and 68.65%. The A and Discs base remained frozen. Row 274 of the open court test repeated, so a second recount drops it from every reading.

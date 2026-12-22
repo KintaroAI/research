@@ -11,6 +11,8 @@ How to work here: [`CLAUDE.md`](CLAUDE.md) · Options, tools and pitfalls by lin
 
 ## Current state (2026-12-22)
 
+[vm-00338](00338-circuit/README.md) returned to all five worlds with balanced directed changes. The live model cleared all five floors through 60 changes of world at late readings. The committed copy missed the paddle floor once. None of 415 mixed updates became permanent.
+
 [vm-00337](00337-relative/README.md) tested relative competition during reading and writing. Admitting a clear winner raised paddle accuracy from 16.41% to 71.09% at 6k with three adjustable vectors and a frozen prediction option. All five floors held through 48k. The ball still failed.
 
 [vm-00336](00336-cede/README.md) tested capacity reuse without another adjustable vector. Giving the familiar slot back to the frozen predictor freed it for Breakout at tick 43. Only 64 pure updates survived. Paddle reached 16.41%, below copying, so the test stopped at 6k.
@@ -971,6 +973,7 @@ of, reward. Then test whether that knowledge helps it learn the task.
 | [00335](00335-offset/README.md) | Keep something from a short visit without accepting a switch (task 00350). | Complete (2026-12-22, `exp/vm-00335`) | Seed 348, same 44,047 applied updates. Offset kept 40,816 versus 40,192 in Jitter. Halving the delay to 16 would keep mixed writes on two earlier traces. |
 | [00336](00336-cede/README.md) | Can a full bank learn Breakout by giving a familiar slot back to the frozen base? (task 00351). | Complete (2026-12-22, `exp/vm-00336`) | Three adjustable plus the frozen option. At 6k, 86.19% paired A+D, 89.42% D, 89.29% E, 55.91% food, 168 paddles and zero balls. Forced slot reached 329 paddles. |
 | [00337](00337-relative/README.md) | Can an uncontested specialist earn the right to learn? (task 00352). | Complete (2026-12-22, `exp/vm-00337`) | At 48k, 86.19% A+D, 89.42% D, 89.29% E, 55.91% food, 73.44% paddle, 0/1,005 balls. No D writes on the earlier E regression. |
+| [00338](00338-circuit/README.md) | Can the five skills survive repeated changes in every direction? (task 00353). | Complete, pending tag (2026-12-22) | Seed 353. Live 48k scored 86.34% A+D, 89.33% E, 55.91% food, 74.51% paddle and 2 ball hits. Removing one repeated open Breakout query kept all decisions. |
 
 ## Open Questions
 
