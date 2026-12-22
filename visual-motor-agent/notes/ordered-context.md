@@ -357,3 +357,9 @@ All three policies missed the primary goal. With One the visual reader lost moti
 [Report](../00311-retime/README.md). `retime_inputs.exposure` returns the last five runs of identical images with three complete inner durations of at least four. Their representatives occupy 6, 7, 7, 7 and 5 frames or we keep the real last 32. `retime_run` crosses the two clocks with one or two requests before storing a routing key. Use the vm-00305 observations and keep their original keys.
 
 Retiming eliminated all 1,919 changed speed false alarms. Retime Two passed 48/48 original and 70/126 changed tests. In 12 failures the assignments were perfect and the open lookup failed. Distinguish retrospective recognition from real-time prediction. The rule assumes exact repeated pixels and the training cadence.
+
+## vm-00312 · Match the writer key to the observed forecast
+
+[Report](../00312-aligned/README.md). `aligned_inputs.py` chooses the existing 24-frame retimed predictor input as the source of the writer key if eligible. Otherwise keep the ordinary first 24 frames. `aligned_run.py` compares both against the exact same familiarity marks. Open lookup sees raw 24-frame histories. Set TEMPO to vm-00305 and PRIOR to vm-00311.
+
+This raised changed speed passes from 70/126 to 126/126 on both sets. The fresh writer had zero mistakes. The earlier boards still had 116 isolated A errors across the original and changed schedules. Check this in continuous time before using it as a training rule. It assumes exact repeated pictures and a known display cadence.
