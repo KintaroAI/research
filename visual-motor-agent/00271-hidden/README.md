@@ -1,6 +1,6 @@
 # vm-00271 · Can prediction error reveal a hidden rule change?
 
-**Complete, pending tag · 2026-12-21.** [Plan](../tasks/00286-hidden.md) · [Previous experiment](../00270-stream/README.md) · [Makefile](Makefile)
+**Complete · 2026-12-21.** Source `exp/vm-00271` · [Plan](../tasks/00286-hidden.md) · [Previous experiment](../00270-stream/README.md) · [Makefile](Makefile)
 
 **One wrong prediction was enough to recover the right path on all 14 switches after recruitment.** The two rules showed the same opening and required opposite answers. On the 11 switches after 6,000 windows, the predictor got 0 of 16 letters right on the first window and 16 of 16 on the second, every time. No weight update occurred between those predictions. The controller used the observed error to change which existing branch it trusted.
 
@@ -101,6 +101,8 @@ export OUT="$(mktemp -d)"
 export CACHE="$OUT/features"
 make test run
 ```
+
+A clean export of `exp/vm-00271` passed 28 tests. The cached inputs, every model and optimizer checkpoint, training traces, 36 forecast archives, scores, routing statistics, live forecasts, chart and video reproduced byte for byte. The CPU audit also passed.
 
 ## Next
 
