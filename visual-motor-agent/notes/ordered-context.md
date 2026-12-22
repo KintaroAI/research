@@ -451,3 +451,7 @@ A full router that could refuse mismatches held D at 88.05% but rejected all 47,
 ## vm-00330 · Should the two keys write different layers?
 
 [Report](../00330-contest/README.md). At merger, contest_train.py compares normalized private Adam second-moment mass per block. Slots 1 and 3 in vm-00317 give keys for A and Discs, assigned blocks 4–6 and 1–3 respectively under Ranked. Each can train 7,488 coordinates while all layers predict. Both exclude 832 interface coordinates. Splitting the six writable blocks between A and motion lost 4.65 points of mean food accuracy against unrestricted sharing. Reversing the assignment also fell short. Only the two restricted arms match on both interface and writable count. D and E followed the same trajectory as in vm-00329.
+
+## vm-00331 · Can imagined inputs protect motion?
+
+[Report](../00331-distill/README.md). Synthetic teacher rehearsal recovered 2.78 to 3.46 points of mean food accuracy when the router refused pure motion windows. Rolling the teacher forward fell short of the extra point required. The frozen private vector, pooled moments of old code planes and count cost 71,432 bytes. Added 1,412 auxiliary losses without an extra optimizer step. All teacher targets matched hashes after mirroring parameter flags under no_grad. The generator never saw an old example at return.
