@@ -11,6 +11,8 @@ How to work here: [`CLAUDE.md`](CLAUDE.md) · Options, tools and pitfalls by lin
 
 ## Current state (2026-12-22)
 
+[vm-00357](00357-presplit/README.md) reused the admission sum to delay changes to occupied keys. One temporary sum protected the keys before recruitment. It removed 13 unsafe additions on the combined recording and 563 on a familiar circuit. The old keys still adapted.
+
 [vm-00356](00356-smooth/README.md) tested a time-sensitive admission rule. Local continuity stopped all 127 individually shuffled blocks. A shuffle of eight-frame groups got the slot at 75, just like the real movie.
 
 [vm-00355](00355-scramble/README.md) tested which property the motion slot recognizes. Chronological Breakout got a slot at tick 75. Shuffling the identical images got one at 43. Distance from old keys can make disorder look like a stronger candidate.
@@ -1028,6 +1030,7 @@ of, reward. Then test whether that knowledge helps it learn the task.
 | [00354](00354-shortstay/README.md) | Save the first eight updates of a short visit (task 00369). | Complete (2026-12-22, `exp/vm-00354`) | 28,320 correct steps kept. No mixed step retained. Evictions rose from 16 to 19. All six late floors held for both readers. |
 | [00355](00355-scramble/README.md) | Does isolated motion get a slot even in a random order? (task 00370). | Complete (2026-12-22, `exp/vm-00355`) | Only two original adjacencies survived. The router would confirm 3,648 shuffled steps. Decision test only. |
 | [00356](00356-smooth/README.md) | Does local continuity fix the false release? (task 00371). | Complete (2026-12-22, `exp/vm-00356`) | The groups preserved 3,584 adjacent steps. Ordered decisions were unchanged. No training. |
+| [00357](00357-presplit/README.md) | Protect keys while a full bank is still looking for a specialist (task 00372). | Complete, pending tag (2026-12-22) | No changed writers. All combined open lookups unchanged. On the familiar circuit 14 supplemental F lookups changed. No new training. |
 
 ## Open Questions
 
