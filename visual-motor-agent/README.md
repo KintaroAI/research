@@ -1042,7 +1042,7 @@ of, reward. Then test whether that knowledge helps it learn the task.
 | [00358](00358-peak/README.md) | Does one large jump expose a shuffled sequence of clips? (task 00373). | Complete (2026-12-22, `exp/vm-00358`) | Three small clip joins passed in one window. The router would confirm 1,184 shuffled updates. No training. |
 | [00359](00359-twice/README.md) | Require two consecutive pieces of evidence before the exception (task 00374). | Complete (2026-12-22, `exp/vm-00359`) | The shuffled clip block at 2,859 failed to repeat at 2,891. Ordered paid 32 ticks. Allocation only, with learning still to test. |
 | [00360](00360-recover/README.md) | Will waiting for a second block still let motion be learned? (task 00375). | Complete (2026-12-22, `exp/vm-00360`) | All 4,896 retained writes were correct. Eleven mixed signatures remained in the E key. Zero ball hits at the end. |
-| [00361](00361-arrivals/README.md) | How often does the two-block rule miss a real arrival? (task 00376). | Complete, pending tag (2026-12-22) | The median wait fell from 283 to 107. Fourteen shuffled blocks qualified alone, none in consecutive pairs. No training. |
+| [00361](00361-arrivals/README.md) | How often does the two-block rule miss a real arrival? (task 00376). | Complete (2026-12-22, `exp/vm-00361`) | The median wait fell from 283 to 107. Fourteen shuffled blocks qualified alone, none in consecutive pairs. No training. |
 
 ## Open Questions
 

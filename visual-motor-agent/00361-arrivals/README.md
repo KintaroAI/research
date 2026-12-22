@@ -1,6 +1,6 @@
 # vm-00361 · A less restrictive motion test admitted all eight arrivals at tick 107
 
-**Complete, pending tag · 2026-12-22.** [Plan](../tasks/00376-arrivals.md) · [Recordings](../dev/arrivals_inputs.py) · [Decisions](../dev/arrivals_route.py) · [Audit](../dev/arrivals_check.py) · [Makefile](Makefile)
+**Complete · 2026-12-22.** Source `exp/vm-00361` · [Plan](../tasks/00376-arrivals.md) · [Recordings](../dev/arrivals_inputs.py) · [Decisions](../dev/arrivals_route.py) · [Audit](../dev/arrivals_check.py) · [Makefile](Makefile)
 
 **Relaxed passed eight of eight pairs. Strict passed seven.** Both refused every shuffled recording through tick 4,096. On ordered motion, changing one multiplier reduced the median wait from 283 ticks to 107. Neither rule admitted an arrival by tick 100.
 
@@ -50,6 +50,8 @@ make test run CARD=1
 ```
 
 The comparison runs on CPU.
+
+A clean export of `exp/vm-00361` matched the source manifest and passed 183 tests. We checked the reproduction commands and regenerated the chart and video byte for byte from the audited results. This tag check used the saved measurements.
 
 ## Next
 
