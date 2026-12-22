@@ -423,3 +423,7 @@ A full router that could refuse mismatches held D at 88.05% but rejected all 47,
 ## vm-00323 · Can the router refuse similar letters?
 
 [Report](../00323-bound/README.md). bound_route.py raises the minimum match for high-error histories once the best compatible center has 32 keys. Its norm divided by count is the assigned keys’ mean cosine to the center. bound_diagnostic.py checks static admission separately. A cutoff based on a slot’s average similarity protected D at 88.05% on a new letter rule. It refused all 6,000 windows and left E at 6.30%. On prior training windows minimum D similarity was 0.9477 and maximum E 0.8005. The opening center gave 0.8329. This is an exploratory separation on recordings we inspected. The gate alone does not teach the new rule.
+
+## vm-00324 · When the spare becomes too selective
+
+[Report](../00324-reserve/README.md). The Spare arm in bound_route.py creates a fourth private vector with its first accepted key after 32 consecutive requests. A spare learned for 32 ticks and then its own cutoff rose above 0.98. Every E history found the new slot, but E stayed at 1.00% from tick 500 through 6k. At tick 64 the new threshold was 0.9868 and a 0.9811 similarity was refused. After tick 63 no run of proposals reached 32, although 136 further keys entered the center.
