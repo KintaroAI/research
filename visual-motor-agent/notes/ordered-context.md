@@ -419,3 +419,7 @@ A full router that could refuse mismatches held D at 88.05% but rejected all 47,
 ## vm-00322 · Which half should stay fixed?
 
 [Report](../00322-synapse/README.md). The mask ranks inherited change from vm-00241 times the square root of Adam v within each private tensor. synapse_train.py restores protected values and moments after each update. The stream is locked to vm-00318 and can only train slot 2. synapse_eval.py scores each distinct vector once and can reuse saved visual routes. Freezing the highest-ranked half of D’s private weights left 4.23% D after 6k ticks on E, compared with 4.45% for a random half. Both learned E. At 6k Ranked returned E answers on 10,975 of 14,336 D positions. This is a negative result for this proxy, fraction and one shuffle.
+
+## vm-00323 · Can the router refuse similar letters?
+
+[Report](../00323-bound/README.md). bound_route.py raises the minimum match for high-error histories once the best compatible center has 32 keys. Its norm divided by count is the assigned keys’ mean cosine to the center. bound_diagnostic.py checks static admission separately. A cutoff based on a slot’s average similarity protected D at 88.05% on a new letter rule. It refused all 6,000 windows and left E at 6.30%. On prior training windows minimum D similarity was 0.9477 and maximum E 0.8005. The opening center gave 0.8329. This is an exploratory separation on recordings we inspected. The gate alone does not teach the new rule.
