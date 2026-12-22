@@ -955,7 +955,7 @@ of, reward. Then test whether that knowledge helps it learn the task.
 | [00305](00305-tempo/README.md) | Test the timing of familiarity votes on fresh boards (task 00320). | Complete (2026-12-22, `exp/vm-00305`) | Frozen 38-frame decisions, six orders and 29 timings. Seven passed 28/48 at the trained speed and 8/126 elsewhere. The second A board could claim a second slot even when every familiarity mark was right. |
 | [00306](00306-unbroken/README.md) | Discover writers without episode boundaries (task 00321). | Complete (2026-12-22, `exp/vm-00306`) | Two starting points, four writers. Radius passed both. Last got just 5 or 4 of 7,504 pure motion examples right despite early eight-hit runs. No cold policy passed. |
 | [00307](00307-patience/README.md) | Require repeated requests before opening a slot (task 00322). | Complete (2026-12-22, `exp/vm-00307`) | Four delays on two 48k orders. At 16 the third slot got 61 or 7,623 examples. Waiting for 32 restored 1,024/1,024 motion lookups but exceeded the limit of eight consecutive errors. |
-| [00308](00308-probation/README.md) | Activate a new writer before committing its key (task 00323). | Complete, pending tag (2026-12-22) | Two paired 48k orders. Provisional passed with all 174 switches recovered by 31 ticks in each order. None of its temporary assignments was abandoned. |
+| [00308](00308-probation/README.md) | Activate a new writer before committing its key (task 00323). | Complete (2026-12-22, `exp/vm-00308`) | Two paired 48k orders. Provisional passed with all 174 switches recovered by 31 ticks in each order. None of its temporary assignments was abandoned. |
 
 ## Open Questions
 

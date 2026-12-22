@@ -1,6 +1,6 @@
 # vm-00308 · Use the slot now and learn its key later
 
-**Complete, pending tag · 2026-12-22.** [Plan](../tasks/00323-probation.md) · [Selector](../dev/probation_run.py) · [Checks](../dev/probation_check.py) · [Makefile](Makefile)
+**Complete · 2026-12-22.** Source `exp/vm-00308` · [Plan](../tasks/00323-probation.md) · [Selector](../dev/probation_run.py) · [Checks](../dev/probation_check.py) · [Makefile](Makefile)
 
 **Provisional routing reduced the longest mistake streak from 12 to one in both orders.** It used a new slot as soon as the existing ones stopped matching. It waited for 32 consecutive requests to give the slot a permanent center. Simply waiting for 24 requests also passed on this sequence.
 
@@ -49,6 +49,8 @@ The independent checker reconstructed the earlier ThirtyTwo control, all respons
 export OUT="$(mktemp -d)"
 make test run
 ```
+
+An independent run from a clean source tree reproduced every result file, chart and video byte for byte. The plan, Makefile and complete development tree matched the subsequent export of `exp/vm-00308`. That export passed 80 tests and reproduced the media again.
 
 ## Next
 
