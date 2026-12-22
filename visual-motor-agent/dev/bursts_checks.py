@@ -60,24 +60,34 @@ def durations(cache):
     return 4*clips+8
 
 
-def compare(out, previous):
+def compare(out, previous, arms=ARMS, reference=None):
     """Require clean-prefix identity. Report any divergence between policies."""
-    C.compare_runs(out,previous)
     root = out/"Run"
-    ref = load(root/"One","controller")["learnslot"]
-    for arm in ARMS[1:]:
+    first = arms[0]
+    if reference is None:
+        C.compare_runs(out,previous)
+    else:
+        old = reference/"Run"/first
+        for name in ("controller","trace","live",*map(str,TIMES)):
+            baseline, actual = load(old,name), load(root/first,name)
+            if name.isdigit():
+                actual.pop("band")
+            require(C.same(baseline,actual), "Control differs from reference at "+name)
+        print(first,"matched reference training")
+    ref = load(root/first,"controller")["learnslot"]
+    for arm in arms[1:]:
         folder = root/arm
         diff = (load(folder,"controller")["learnslot"] != ref).nonzero().flatten()
-        trace_same = C.same(load(root/"One","trace"),load(folder,"trace"))
-        print(arm, "assignments differing from One", len(diff), "equal training traces", trace_same)
+        trace_same = C.same(load(root/first,"trace"),load(folder,"trace"))
+        print(arm, "assignments differing from",first, len(diff), "equal training traces", trace_same)
         if not len(diff):
             require(trace_same,"Different losses on identical training examples")
         for t in TIMES:
-            a,b = load(root/"One",str(t)),load(folder,str(t))
+            a,b = load(root/first,str(t)),load(folder,str(t))
             equal = {k:C.same(a[k],b[k]) for k in ("model","adam","states","pending")}
             if not len(diff) or int(diff[0]) >= t:
                 require(all(equal.values()),"State diverged before differing credit")
-            print(arm,t,"equal to One",equal)
+            print(arm,t,"equal to",first,equal)
 
 
 def policy(folder, cache, source, previous, codec, need, evidence, routes, flips):

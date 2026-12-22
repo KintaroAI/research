@@ -117,3 +117,13 @@ Keep the vm-00272 corruption budget and turn isolated reversals into 65 doubles 
 In the held-out test, genuine changes were frequent. Four missed twice as many individual letters as One under bursts but got more paired cells completely correct. None reached 95% joint with burst feedback. In these tests, waiting has to outlast the entire burst to save errors on it. Otherwise the wait just moves some mistakes into the following clean period.
 
 Use bursts_data.py to generate the two masks and bursts_run.py to invoke the shared training, evaluation and scoring code. bursts_audit.py verifies held-out images. bursts_checks.py independently checks the stream, timing, selection and learning. bursts_media.py shows three events one decision at a time.
+
+## vm-00274 · A second visual cue for faster switching
+
+[Report](../00274-band/README.md) · [Plan](../tasks/00289-band.md) · [Run](../00274-band/Makefile) · [Controller](../dev/band_model.py)
+
+Use two rows of background pixels as a separate cue. During 6k clean examples, associate the brighter side with low-error predictions by each path for that opening. Freeze those counts. If the first two challenger wins each have cue support, switch immediately after the second. Otherwise keep the four-win rule. The visual front end explicitly separates the strip and restores the blank edge for the frozen image encoder.
+
+Aligned shortened 7 of 11 genuine changes after 6k. Mean delay fell from 165 to 113 frames. The same shortcut triggered 12 false switches. Compared with Four it saved 224 letters on real changes and cost 704 on bursts and recovery. Shuffling the timing of the strip yielded 31 false switches and 2,706 live errors, against 1,186 aligned and 706 for Four. All training assignments and model weights matched. On the frequently changing held-out burst test Aligned missed 544 fewer letters than Four but lost more joint cells. No policy reached 95% joint.
+
+band_data.py renders the strip and generates a matched shuffle after calibration. band_run.py uses the shared training and evaluation code. band_live.py separates the costs, band_checks.py and band_audit.py verify decisions and scores, and band_media.py displays the original opening and a high-contrast enlargement of the strip. Keep the timing of the cue separate from its total frequency. The control preserves the R/N imbalance.

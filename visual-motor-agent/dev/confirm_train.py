@@ -16,7 +16,7 @@ from stream_model import TIMES, scan
 from stream_train import read
 
 
-def checkpoint(folder, t, net, parent, learners, wins):
+def checkpoint(folder, t, net, parent, learners, wins, router=None):
     states = {s:[v.detach() for v in x.trainer.initial.learn] for s,x in learners.items()}
     pending = {s:torch.tensor(x.pending,dtype=torch.long) for s,x in learners.items()}
     active = {s:x.current for s,x in learners.items()}
@@ -26,12 +26,13 @@ def checkpoint(folder, t, net, parent, learners, wins):
         raise ArithmeticError("Nonfinite checkpoint")
     with (folder/f"{t}.pt").open("xb") as f:
         torch.save(dict(rows=t, model=net.state_dict(), adam=parent.state, states=states,
-                        pending=pending, active=active, streaks=wins), f)
+                        pending=pending, active=active, streaks=wins,
+                        **({} if router is None else {"band":router.state})), f)
     print(folder.name,t,"steps",{s:x.trainer.calls for s,x in learners.items()},
           "active",active,"streaks",wins,flush=True)
 
 
-def continuation(folder, required, source, stream, default, codec, found):
+def continuation(folder, required, source, stream, default, codec, found, router=None):
     folder.mkdir()
     net, parent = restore(source/"Run","Budget","cuda")
     net.requires_grad_(False)
@@ -53,7 +54,7 @@ def continuation(folder, required, source, stream, default, codec, found):
         while i < t:
             s = slots[i]
             if s < 0:
-                # Both policies use the same unmodified four-example trigger.
+                # All policies use the same unmodified four-example trigger.
                 if events[i] >= 0:
                     new = events[i]
                     example = {k:v[i-3:i+1] for k,v in data.items()}
@@ -77,7 +78,8 @@ def continuation(folder, required, source, stream, default, codec, found):
                 if current == s:
                     live[i].copy_(images[j])
                     log["loss"][i] = cost
-                decision = decide(required,s,current,wins[s],frozen[i],cost,threshold)
+                inputs = (s,current,wins[s],frozen[i],cost,threshold)
+                decision = (decide(required,*inputs) if router is None else router.step(i,*inputs))
                 learner.current, wins[s] = decision.after, decision.streak
                 log["spare"][i] = cost
                 for field, value in zip(("after","streak","probe","learnslot"),decision,strict=True):
@@ -87,7 +89,7 @@ def continuation(folder, required, source, stream, default, codec, found):
                 i += 1
             if len(learner.pending) == 4:
                 learner.update(data)
-        checkpoint(folder,t,net,parent,learners,wins)
+        checkpoint(folder,t,net,parent,learners,wins,router)
     traces = {s:torch.stack(x.trace).cpu() for s,x in learners.items()}
     if any(not torch.isfinite(v).all() for v in traces.values()):
         raise ArithmeticError("Invalid trace")
@@ -96,7 +98,7 @@ def continuation(folder, required, source, stream, default, codec, found):
     torch.save(live.cpu(),folder/"live.pt")
 
 
-def train(out,source,cache,vision, *, policies=REQUIRED):
+def train(out,source,cache,vision, *, policies=REQUIRED, routers=None):
     verify(source)
     folder = out/"Run"
     folder.mkdir(parents=True)
@@ -112,7 +114,8 @@ def train(out,source,cache,vision, *, policies=REQUIRED):
     if len(found["route"]) != TIMES[-1]:
         raise ValueError("Unexpected stream length")
     for name,required in policies.items():
-        continuation(folder/name,required,source,stream,default,codec,found)
+        continuation(folder/name,required,source,stream,default,codec,found,
+                     None if routers is None else routers[name])
     info = dict(batch=4,rows=TIMES[-1],version=str(torch.__version__),
                 device=torch.cuda.get_device_name(),cuda=torch.version.cuda)
     (folder/"continue.json").write_text(json.dumps(info,indent=2)+"\n")

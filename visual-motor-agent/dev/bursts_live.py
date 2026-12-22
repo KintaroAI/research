@@ -112,7 +112,8 @@ def decision(arms):
     return dict(ranking=ranking, preferred=ranking[0], vs_two=result)
 
 
-def summarize(schedule, traces, truth, displayed, predictions, noise, duration, cutoff=data.CUTOFF):
+def summarize(schedule, traces, truth, displayed, predictions, noise, duration, cutoff=data.CUTOFF,
+              *, arms_to_score=data.ARMS, decide=decision):
     n = len(truth)
     require(truth.shape == displayed.shape == (n, 16) and 0 <= cutoff <= n and cutoff % 2 == 0,
             "Invalid scoring dimensions")
@@ -138,7 +139,7 @@ def summarize(schedule, traces, truth, displayed, predictions, noise, duration, 
             np.all(((clean == m) & (shown == letter_n)) | ((clean == letter_n) & (shown == m))),
             "Unexpected displayed feedback")
     arms, events = {}, {}
-    for arm in data.ARMS:
+    for arm in arms_to_score:
         trace, pred = traces[arm], predictions[arm]
         require(pred.shape == truth.shape, "Invalid live predictions")
         # The previous scorer counted windows with a pending win. Generalize
@@ -157,7 +158,7 @@ def summarize(schedule, traces, truth, displayed, predictions, noise, duration, 
         arms[arm] = detail
         events[arm] = [dict(window=i+1, slot=int(trace["event"][i]), trigger_kinds=kinds[i-3:i+1].tolist())
                        for i in np.flatnonzero(trace["event"] >= 0).tolist()]
-    return dict(visits=rows, events=events, arms=arms, decision=decision(arms))
+    return dict(visits=rows, events=events, arms=arms, decision=decide(arms))
 
 
 def indices(schedule, timeline):
@@ -166,7 +167,7 @@ def indices(schedule, timeline):
     return np.union1d(base, following.ravel())
 
 
-def tables(out, cache):
+def tables(out, cache, *, policies=data.REQUIRED, decide=decision, extra=None):
     schedule, n = D.schedule(), sum(D.COUNTS.values())
     actual = np.empty(n, np.uint8)
     for row in schedule:
@@ -178,12 +179,12 @@ def tables(out, cache):
                   target=load(cache, "truth").numpy(), displayed=stream["pixels"][:, 6].numpy())
     default = load(cache, "default")["prediction"].numpy()
     traces, live, thresholds = {}, {}, []
-    for arm in data.ARMS:
+    for arm in policies:
         folder = out/"Run"/arm
         trace, threshold = H.read_trace(folder, n)
         streak = load(folder, "controller")["streak"].numpy()
         require(streak.shape == (n,) and streak.dtype == np.int8 and
-                ((streak >= 0) & (streak < data.REQUIRED[arm])).all(), "Invalid pending wins")
+                ((streak >= 0) & (streak < policies[arm])).all(), "Invalid pending wins")
         traces[arm] = dict(**trace, streak=streak)
         thresholds.append(threshold)
         live[arm] = load(folder, "live").numpy()
@@ -197,20 +198,25 @@ def tables(out, cache):
     displayed = truth.copy()
     displayed[noise] = _read(images["displayed"][noise])
     predictions = {}
-    for arm in data.ARMS:
+    for arm in policies:
         frozen = np.flatnonzero(traces[arm]["route"] == -1)
         for i in range(0, len(frozen), 1024):
             j = frozen[i:i+1024]
             require(np.array_equal(live[arm][j], default[j]), "Altered frozen forecast")
         predictions[arm] = _read(live[arm])
-    scores = summarize(schedule, traces, truth, displayed, predictions, noise, duration)
-    timeline = {k:np.stack([traces[a][k] for a in data.ARMS]) for k in (*H.FIELDS, "streak")}
+    scores = summarize(schedule, traces, truth, displayed, predictions, noise, duration,
+                       arms_to_score=policies, decide=decide)
+    timeline = {k:np.stack([traces[a][k] for a in policies]) for k in (*H.FIELDS, "streak")}
     for k, labels in (("hits", truth), ("displayed_hits", displayed)):
-        timeline[k] = np.stack([(predictions[a] == labels).sum(1) for a in data.ARMS]).astype(np.uint8)
+        timeline[k] = np.stack([(predictions[a] == labels).sum(1) for a in policies]).astype(np.uint8)
     timeline.update(actual=actual, noise=noise, threshold=np.array(thresholds), duration=duration)
+    if extra is not None:
+        extra(timeline, scores, cache)
     index = indices(schedule, timeline)
-    previews = {k:np.stack([x[index]]*len(data.ARMS)) for k,x in images.items()}
-    previews["prediction"] = np.stack([live[arm][index] for arm in data.ARMS])
+    previews = {k:np.stack([x[index]]*len(policies)) for k,x in images.items()}
+    previews["prediction"] = np.stack([live[arm][index] for arm in policies])
+    if "band" in timeline:
+        previews["opening"][:, :, -2:] = timeline["band"][:, index]
     save(out/"timeline.npz", timeline)
     save(out/"previews.npz", dict(index=index, **previews))
     archive(out/"visits.json", scores, False)

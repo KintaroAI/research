@@ -23,7 +23,7 @@ from stream_model import TIMES, routes_for
 
 
 @torch.inference_mode()
-def evaluate(out, source, cache, vision, *, policies=REQUIRED, test_mask=None):
+def evaluate(out, source, cache, vision, *, policies=REQUIRED, test_mask=None, controller=None):
     verify(source)
     dest = out/"pages"
     dest.mkdir()
@@ -75,8 +75,11 @@ def evaluate(out, source, cache, vision, *, policies=REQUIRED, test_mask=None):
                     name = f"{arm}{suffix}_{t}"
                     evidence[name] = costs[j]
                     # Restart each test at the same saved state. No online weight updates.
-                    use = follow(ids,matches,saved["active"],saved["streaks"],frozen[j],
-                                 costs[j],ctl["threshold"],required)
+                    if controller is None:
+                        use = follow(ids,matches,saved["active"],saved["streaks"],frozen[j],
+                                     costs[j],ctl["threshold"],required)
+                    else:
+                        use = controller(arm,saved,ids,matches,frozen[j],costs[j],ctl["threshold"])
                     routes[name] = use
                     mask = torch.from_numpy(use >= 0).cuda()
                     images = torch.where(mask[:,None,None,None],other,base)
