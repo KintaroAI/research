@@ -1,6 +1,6 @@
 # vm-00364 · Seven worlds return with one saved optimizer history
 
-**Complete, pending tag · 2026-12-22.** [Plan](../tasks/00379-sevenback.md) · [Stream](../dev/sevenback_inputs.py) · [Routing](../dev/sevenback_route.py) · [Updates](../dev/sevenback_train.py) · [Scoring](../dev/sevenback_eval.py) · [Visits](../dev/sevenback_visits.py) · [Audit](../dev/sevenback_check.py) · [Movie](../dev/sevenback_media.py) · [Makefile](Makefile)
+**Complete · 2026-12-22.** Source `exp/vm-00364` · [Plan](../tasks/00379-sevenback.md) · [Stream](../dev/sevenback_inputs.py) · [Routing](../dev/sevenback_route.py) · [Updates](../dev/sevenback_train.py) · [Scoring](../dev/sevenback_eval.py) · [Visits](../dev/sevenback_visits.py) · [Audit](../dev/sevenback_check.py) · [Movie](../dev/sevenback_media.py) · [Makefile](Makefile)
 
 **One saved AdamW history was enough on this 48,000-tick stream.** The seven-world model kept all nine prediction scores above their thresholds at every one of 130 checks, both with live weights and with confirmed weights. All five adjustable specialists continued learning. The comparison that saved every available history fell below the paddle threshold, even though it recovered by the end. This is a useful reason to keep the smaller policy for now. The comparison also changed how often the learner used a reduced rate.
 
@@ -119,6 +119,8 @@ make test run CARD=1
 ```
 
 The visits file records before, mid and after scores and the fate of updates. The check target independently replays optimizer steps for verification. None of those steps are used as learning examples.
+
+A clean export of `exp/vm-00364` matched the source manifest and passed 167 tests. We checked the reproduction commands and regenerated the chart and video byte for byte from the audited results. This tag check used the saved measurements.
 
 ## Next
 
