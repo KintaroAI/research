@@ -660,3 +660,9 @@ revisit_train.py adds HalfReplay, keeping the first episode of each vm-00257 pai
 [vm-00260](../00260-eighth/README.md) · [Plan](../tasks/00275-eighth.md) · [Makefile](../00260-eighth/Makefile). The experiment raised joint accuracy on the two conflicting letter rules at 24k from 8.37% to 37.00% by replaying one old shift update per eight substitution updates. Substitutions scored 88.87% and food scored 51.86%. The trial stopped at 24k.
 
 joint_train.py reuses the vm-00253 optimizer and stored episode order, changing the replay stride in revisit_train.py. The trial checks the fork and 500, 3k, 6k, 12k and 24k new D ticks. Reaching 60% joint, 80% D and 45% food together earns a 48k check. Confirmation requires both 24k and 48k passes. joint_scores.py reads the +7 and +8 pixels, joint_check.py audits the training trace and scores on CPU, and joint_media.py shows both histories and their forecasts. The first 12k stayed below 2% joint accuracy. The rise by 24k argues against stopping early on that signal.
+
+## vm-00261 · One shift update per four substitution updates
+
+[vm-00261](../00261-fourth/README.md) · [Plan](../tasks/00276-fourth.md) · [Makefile](../00261-fourth/Makefile). The experiment met the conflicting letter-rule goal with one old shift update per four substitution updates. Joint accuracy reached 61.56% at 24k and 74.93% at 48k. Substitution and food accuracy stayed above 80% and 45% at both checks. The initial shift collapse remains.
+
+joint_train.py with --stride 4, quarter-rate AdamW and no Discs reminders added 5,628 replay updates to 22,512 new updates by 24k. Use the same order as vm-00253 and extend the draw without replacement for confirmation. Joint accuracy rose from 7.81% at 12k to 61.56% at 24k. At 48k the 10,003 joint hits out of 13,349, 12,610 D hits out of 14,336 and 972 food hits out of 2,048 all cleared the targets. This was recovery on one seed. Initial shift accuracy collapsed despite replay.
