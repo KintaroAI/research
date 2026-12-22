@@ -12,7 +12,7 @@ There are four topics. Each is a directory with its own `README.md` (overview, c
 
 | Topic | What it is | State | Latest experiment |
 |---|---|---|---|
-| `visual-motor-agent/` | One universal next-token model (pixels, body, moves) living one life and learning online; C++/CUDA model, Python worlds, small PyTorch models beside it | **Active** since 2026-10-23 | vm-00293 (2026-12-22). A single alarm at 12.73 times the predictor’s mean error gave D its own slot. On the return to A, joint held at 86.79% by the end of the visit versus 0.30% without the alarm. |
+| `visual-motor-agent/` | One universal next-token model (pixels, body, moves) living one life and learning online; C++/CUDA model, Python worlds, small PyTorch models beside it | **Active** since 2026-10-23 | vm-00295 (2026-12-22). One Transformer with 15,808 private parameters per context averaged 86.42% joint across four visit ends with Guard. A single misplaced episode still cut D from 89.66% to 8.64%. |
 | `thalamus-sorter/` | Topographic maps from temporal correlation; clusters wired to columns, a feedback loop, a forage benchmark | Parked | ts-00028 (2026-11-14); before it ts-00027 (April) |
 | `column/` | A soft winner-take-all cell with Hebbian learning and no backprop (a cortical minicolumn model) | Parked since 2026-03-18 | 00016 |
 | `llm-fundamentals/` | GPT-2 training in raw CUDA/C: banded sparsity, grokking, sequential evaluation, fact memorization | Parked since 2026-11-12 | 00021 |
@@ -23,7 +23,7 @@ All current work is in `visual-motor-agent/`. Its `CLAUDE.md` has the owner's st
 
 - **The world model first, and watching first** (the owner, 2026-11-26). Prediction, dream and memory are improved before anything else, for now without the model's own moves or decisions: it watches worlds that move by themselves (moving discs; the Breakout court played by a script). Two models are compared by measures that do not depend on their parts, never by the loss (`visual-motor-agent/dev/wm_measures.py`; `visual-motor-agent/ARCHITECTURE.md` section 15).
 - **The plan being followed** is `visual-motor-agent/ARCHITECTURE.md` section 16. The carried state was first tried in vm-00152 and revisited with video clips in vm-00168 and vm-00178.
-- [vm-00293](visual-motor-agent/00293-surprise/README.md) (2026-12-22). A single alarm at 12.73 times the predictor’s mean error gave D its own slot. On the return to A, joint held at 86.79% by the end of the visit versus 0.30% without the alarm.
+- [vm-00295](visual-motor-agent/00295-packed/README.md) (2026-12-22). One Transformer with 15,808 private parameters per context averaged 86.42% joint across four visit ends with Guard. A single misplaced episode still cut D from 89.66% to 8.64%.
 - **Forecasts.** The [comparisons](visual-motor-agent/notes/forecast-worlds.md) cover vm-00161 through vm-00179 and the follow-ups approved 2026-12-16, vm-00180 through vm-00189. All ten follow-ups are complete.
 - **The default agent** of `visual-motor-agent` is `dev/configs/U_agent.json` (vm-00101's TT, since 2026-11-22). Experiments in the food worlds start from it. Where it stands, its reference numbers and known limits: `visual-motor-agent/README.md`, section Current state.
 - **History.** The Progress table in `visual-motor-agent/README.md` covers every experiment. The older `visual-motor-agent/notes/focus-log.md` covers vm-00117 through vm-00152.

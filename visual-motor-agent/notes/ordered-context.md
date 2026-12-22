@@ -261,3 +261,9 @@ Guard made 400 changes across 400 actual switches versus 618 for Nearest. All pu
 [Report](../00293-surprise/README.md). `surprise_train.py` compares the chosen predictor's error over observed frames 17–24 with three times its running mean after at least 32 writes. The mean uses gain 1/32 once mature. Use a trusted lower-error alternative or a spare. `surprise_eval.py` records Auto as the primary suffix selector, Key as a single visual lookup. Auto compares all three. Key uses an unused predictor only when no slot is occupied or the best similarity is below 0.50.
 
 A single alarm on the first D episode at 12.73 times the mean opened a separate slot for D even though A had lower absolute error than either spare. The fresh A-first order gave 86.73% four-endpoint joint for Surprise, 64.91% for Near. Near recovered in one episode after D returned. The 500-tick boundaries were given. There is little evidence for the precise threshold.
+
+## vm-00295 · Three small contexts in one Transformer
+
+[Report](../00295-packed/README.md). `packed_train.py` loads the active one-dimensional parameters, AdamW moments and clock before each episode and saves them after 469 updates. It reuses the two vm-00291 writer traces and the vm-00294 winning rate. Use FULL for vm-00291 and RATES for vm-00294. Key in the test files is the visual lookup. Auto compares observed suffix errors.
+
+Packed Guard passed all 38 readings from 24k and averaged 86.42% joint at the four visit ends versus 86.43% for full Guard. Spread sent one A episode to D and cut forced D from 89.66% to 8.64% for 226k ticks. Check the scores before the return. Training still computes full gradients, and the comparison changes both the writable subset and the learning rate.

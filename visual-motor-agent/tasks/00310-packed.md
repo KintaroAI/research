@@ -1,0 +1,15 @@
+# Task 00310 · Can one Transformer host three small writable contexts?
+
+In [task 00302](00302-vectors.md) a single new letter skill learned in 15,808 private weights but needed more than 24k ticks at the original rate. Run this trial only if [task 00309](00309-rates.md) has a successful faster rate. Use its preferred rate without tuning. Can three sets of those parameters support the whole 816k stream? Does one misassigned episode still matter when most of the model is shared and frozen?
+
+## Use one working predictor
+
+Share the vm-00241 predictor from 960k. Preserve the original matrices and position embeddings. Allow each context to replace only its one-dimensional parameters (15,808 of 2,699,200). Each starts with a copy of those values, their two AdamW moments and the original clock. Use one full Transformer for the training pass. Load the selected context into the working model and optimizer when the writer changes. Only these entries can receive weight updates. Save the context independently, keep the others unchanged, and verify the shared parameters bit for bit. Report logical storage, indexing costs and transient buffers separately.
+
+Use the unchanged vm-00222 vision, one update on each new complete 24 + 8 window, 469 updates per 500-tick episode and no replay. Apply the two writer sequences from [task 00306](00306-writers.md) to exactly the same inputs. The keys come from the frozen encoder alone and can be computed before training. Spread and Guard differ on one A episode. Keep the same independent visual lookup at test time, with a suffix comparison and individual forced predictions for diagnosis. The two arms isolate the effect of one disputed episode on this implementation. Compared to full training in task 00306, both the writable subset and its learning rate change.
+
+## Readings and decision
+
+Use the 43 readings of task 00306 including 349,500 and 350,000 ticks around the disputed episode. Guard is primary. Require 60% joint, 80% D and 45% food together at all readings from 24k through 816k, including all four visit ends. Check whether the single training error in Spread costs at least 30 points of forced D and leaves it below 80% through the end of A. Report smaller losses too. Compare worst scores, first passes and the four visit-end joint scores to the corresponding full arms. For a practical replacement also require mean visit-end joint within five points of full Guard. Report failures even if final joint recovers.
+
+Check identical assignments against task 00306, match all shared input hashes and clocks, reproduce all common readings of the initial D training against the winning rate from task 00309, and check equality of both arms until they diverge. Audit inactive state and replay the disputed update sequence using an independent optimizer. Stop for broken parity, wrong slot state, invalid values or leakage. No selection from the open scores during training and no closed exam inputs. This uses one known order and a previously identified routing mistake. No conclusion about unseen orders or learned episode boundaries.

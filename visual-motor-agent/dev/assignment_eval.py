@@ -85,14 +85,14 @@ def snapshot(folder,tick,n,width):
 
 
 @torch.inference_mode()
-def evaluate(folder,vision,ticks,n):
+def evaluate(folder,vision,ticks,n,restore=snapshot):
     torch.use_deterministic_algorithms(True)
     codec,net = initial(vision,"cuda")
     width = sum(p.numel() for p in net.parameters())
     cases = {w:inputs(codec,w) for w in WORLDS}
     cache = {}
     for tick in ticks:
-        weights = snapshot(folder,tick,n,width)
+        weights = restore(folder,tick,n,width)
         # The copies start identical and often only one changes. Keep one
         # checkpoint of results, keyed by the exact predictor bytes.
         keys = [hashlib.sha256(w).digest() for w in weights]

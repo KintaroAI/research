@@ -11,6 +11,8 @@ How to work here: [`CLAUDE.md`](CLAUDE.md) · Options, tools and pitfalls by lin
 
 ## Current state (2026-12-22)
 
+[vm-00295](00295-packed/README.md) used one working Transformer with three sets of 15,808 writable values. Guard passed all 38 readings from 24k and averaged 86.42% joint at the visit ends versus 86.43% for full copies. Spread misplaced one A episode and D fell from 89.66% to 8.64% until D returned. Both used the known vm-00291 routing traces.
+
 [vm-00293](00293-surprise/README.md) let a slot with unusually high prediction error yield to a spare. One alarm on the first D episode raised mean joint across four visit ends from 64.91% to 86.73%. The cheaper visual lookup also passed every reading after D appeared. This used three full predictors and known 500-tick episodes.
 
 [vm-00296](00296-handoffs/README.md) tracked changes in the letter rule on continuous boards. Guard and Nearest both routed every single-rule window correctly. Guard switched 400 times and Nearest 618. Rapid changes left 36.87% of training examples spanning a switch. No updates were applied.
@@ -916,6 +918,7 @@ of, reward. Then test whether that knowledge helps it learn the task.
 | [00292](00292-centering/README.md) | Remove persistent visual activity before recruiting (task 00307). | Complete (2026-12-22, `exp/vm-00292`) | Both changes lost the four previous passes. Local missed at least 210 of 1,632 assignments in every condition, Delta at least 478. |
 | [00293](00293-surprise/README.md) | Recruit on unexpectedly high prediction error (task 00308). | Complete (2026-12-22, `exp/vm-00293`) | Near and Surprise, one new A-first order over 816k ticks with three full copies. Surprise passed all 30 required readings and Near passed 22. One alarm protected D during the second A visit. |
 | [00294](00294-rates/README.md) | Raise the rate for 15,808 writable parameters (task 00309). | Complete (2026-12-22, `exp/vm-00294`) | Two faster rates, one seed, 96k D ticks and no replay. Ten first passed at 3k and reached 86.64% joint by 96k. Both rates passed at 24k, 48k and 96k. The learner was assigned in advance. |
+| [00295](00295-packed/README.md) | Swap three small writable contexts into one Transformer (task 00310). | Complete, pending tag (2026-12-22) | Three small contexts, one seed, 816k ticks. Guard passed all required readings. A single assignment error cost Spread 81.02 points of D. One episode back on D restored 88.93%. |
 | [00296](00296-handoffs/README.md) | Track hidden rule changes with mature visual keys (task 00311). | Complete (2026-12-22, `exp/vm-00296`) | Eight fresh boards, three schedules, 512 actions each. Guard routed all 72,994 pure examples correctly and settled within 31 frames on 398 of 400 switches. It still sent all 12,374 mixed windows to one of the letter slots. |
 
 ## Open Questions
