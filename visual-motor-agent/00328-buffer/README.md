@@ -1,6 +1,6 @@
 # vm-00328 · Learn immediately and confirm later
 
-**Complete, pending tag · 2026-12-22.** [Plan](../tasks/00343-buffer.md) · [Fast and committed states](../dev/buffer_train.py) · [Evaluation](../dev/return_eval.py) · [Checks](../dev/buffer_check.py) · [Makefile](Makefile)
+**Complete · 2026-12-22.** Source `exp/vm-00328` · [Plan](../tasks/00343-buffer.md) · [Fast and committed states](../dev/buffer_train.py) · [Evaluation](../dev/return_eval.py) · [Checks](../dev/buffer_check.py) · [Makefile](Makefile)
 
 **A one-block delay in making updates permanent kept D above 88% at all seven late readings.** At 6k ticks the same sequence that previously dropped D to 32.32% now gave 89.01%. Both three and four slots passed the four accuracy floors throughout the late test.
 
@@ -73,6 +73,8 @@ make test run CARD=1
 ```
 
 Use a fresh output directory and END=6000 for the short screen.
+
+A clean export of `exp/vm-00328` matched the source manifest and passed 203 tests. We checked the reproduction commands and regenerated the chart and video byte for byte from the audited results. This tag check used the saved measurements.
 
 ## Next
 
