@@ -1,6 +1,6 @@
 # vm-00336 · Can a full bank give one slot back?
 
-**Complete, pending tag · 2026-12-22.** [Plan](../tasks/00351-cede.md) · [Stream](../dev/cede_inputs.py) · [Release](../dev/cede_route.py) · [Continuation](../dev/cede_train.py) · [Evaluation](../dev/cede_eval.py) · [Checks](../dev/cede_check.py) · [Makefile](Makefile)
+**Complete · 2026-12-22.** Source `exp/vm-00336` · [Plan](../tasks/00351-cede.md) · [Stream](../dev/cede_inputs.py) · [Release](../dev/cede_route.py) · [Continuation](../dev/cede_train.py) · [Evaluation](../dev/cede_eval.py) · [Checks](../dev/cede_check.py) · [Makefile](Makefile)
 
 **The router freed a slot but learned too little from it.** The new writer made only 64 changes permanent in 6,000 ticks. Paddle accuracy reached 16.41%, below the 40% continuation threshold and below copying. Forcing the new predictor reached 32.13%. We stopped at the planned screen.
 
@@ -53,6 +53,8 @@ make test run CARD=1
 ```
 
 The default END=6000 is the complete screened experiment.
+
+A clean export of `exp/vm-00336` matched the source manifest and passed 282 tests. We checked the reproduction commands and regenerated the chart and video byte for byte from the audited results. This tag check used the saved measurements.
 
 ## Next
 
