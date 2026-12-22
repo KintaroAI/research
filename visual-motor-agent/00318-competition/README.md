@@ -1,6 +1,6 @@
 # vm-00318 · Can a fourth rule share three occupied slots?
 
-**Complete, pending tag · 2026-12-22.** [Plan](../tasks/00333-competition.md) · [Recording](../dev/competition_inputs.py) · [Routing](../dev/competition_route.py) · [Training](../dev/competition_train.py) · [Evaluation](../dev/competition_eval.py) · [Verification](../dev/competition_check.py) · [Makefile](Makefile)
+**Complete · 2026-12-22.** Source `exp/vm-00318` · [Plan](../tasks/00333-competition.md) · [Recording](../dev/competition_inputs.py) · [Routing](../dev/competition_route.py) · [Training](../dev/competition_train.py) · [Evaluation](../dev/competition_eval.py) · [Verification](../dev/competition_check.py) · [Makefile](Makefile)
 
 **E replaced D in the same slot.** After 500 ticks of E, the model still picked D’s original slot on all 896 D histories. D accuracy had already fallen from 88.05% to 6.45%. After 48,000 ticks, the model scored 89.35% on E and 1.97% on D. Given D histories it now supplied the E answer for 10,364 of 14,336 letters.
 
@@ -55,6 +55,8 @@ Use the project environments and the vm-00222, vm-00241, vm-00290, vm-00300 and 
 export OUT="$(mktemp -d)"
 make test run CARD=1
 ```
+
+A clean export of `exp/vm-00318` matched the source manifest and passed 155 tests. We checked the reproduction commands and regenerated the chart and video byte for byte from the audited results. This tag check used the saved measurements.
 
 ## Next
 
