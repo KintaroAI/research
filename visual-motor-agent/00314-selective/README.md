@@ -1,6 +1,6 @@
 # vm-00314 · Which examples should a writer skip?
 
-**Complete, pending tag · 2026-12-22.** [Plan](../tasks/00329-selective.md) · [Masks](../dev/selective_train.py) · [Optimizer loop](../dev/ongoing_train.py) · [Checks](../dev/selective_check.py) · [Makefile](Makefile)
+**Complete · 2026-12-22.** Source `exp/vm-00314` · [Plan](../tasks/00329-selective.md) · [Masks](../dev/selective_train.py) · [Optimizer loop](../dev/ongoing_train.py) · [Checks](../dev/selective_check.py) · [Makefile](Makefile)
 
 **Skipping windows that crossed a change raised D accuracy at 48k from 77.69% to 89.22%.** Skipping the same number at random gave 75.05%. The change-aware policy required hidden boundaries. It demonstrates the benefit available from choosing when to train, with the same image histories, writer assignments and open lookup.
 
@@ -73,6 +73,8 @@ target = w.targets()["D"][0]
 print((guess.reshape(target.shape) == target).reshape(7, -1).sum(axis=1))
 PY
 ```
+
+A clean export of `exp/vm-00314` matched the source manifest and passed 97 tests. We checked the reproduction commands and regenerated the chart and video byte for byte from the audited results. This tag check used the saved measurements.
 
 ## Next
 
