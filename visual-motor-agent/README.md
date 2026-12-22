@@ -11,6 +11,8 @@ How to work here: [`CLAUDE.md`](CLAUDE.md) · Options, tools and pitfalls by lin
 
 ## Current state (2026-12-22)
 
+[vm-00330](00330-contest/README.md) tested layer competition within the shared slot. Splitting the six writable blocks between A and motion lost 4.65 points of mean food accuracy against unrestricted sharing. Reversing the assignment also fell short. Full sharing remains the preferred baseline.
+
 [vm-00329](00329-twokeys/README.md) kept four signatures behind three trainable private vectors. Two compact keys restored motion learning in all twelve visits while sharing one slot with A. With three slots the model reached 85.15% A+D, 89.17% D, 88.78% E and 59.03% food at 48k. All seven late readings passed. Mean food trailed the four-slot learner by 0.90 points.
 
 [vm-00328](00328-buffer/README.md) tested an active copy with a pending block and committed slots. Delaying permanent updates by one 32-update block kept D at 89.17% and E at 88.78% at 48k with both banks. None of the 367 mixed updates survived. At 6k D rose from 32.32% in the immediate control to 89.01%. The three-slot bank still refused every pure Discs window.
@@ -947,6 +949,7 @@ of, reward. Then test whether that knowledge helps it learn the task.
 | [00327](00327-return/README.md) | Return to all four worlds with learning enabled (task 00342). | Complete (2026-12-22, `exp/vm-00327`) | Seed 342, twelve A/Discs/D/E cycles. In both arms 367 mixed writes. D never passed 80% at the seven late readings. Food at 48k was 55.13% in Three, 59.38% in Four. |
 | [00328](00328-buffer/README.md) | Let fast changes mature before they become permanent (task 00343). | Complete (2026-12-22, `exp/vm-00328`) | Same returns as vm-00327. D 89.17%, E 88.78% after 48k. Both banks pass all late readings. Three/Four food 55.03/59.91%. All 367 mixed writes discarded per arm. |
 | [00329](00329-twokeys/README.md) | Can two visual centers train one familiar slot? (task 00344). | Complete (2026-12-22, `exp/vm-00329`) | Four float32 centers, three private vectors. Committed 9,920 motion updates vs zero pooled. Mean food rose 4.42 points. D/E 89.17/88.78%, paired A+D 85.15% at 48k. |
+| [00330](00330-contest/README.md) | Let familiar keys compete for writable layers (task 00345). | Complete, pending tag (2026-12-22) | Seed 342, same two-key stream. Mean food 54.05% for Ranked, 51.90% for Reverse, 58.71% for unrestricted. Both assignments met the absolute floors but neither improved on sharing. |
 
 ## Open Questions
 
