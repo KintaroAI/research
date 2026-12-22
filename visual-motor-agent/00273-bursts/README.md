@@ -1,6 +1,6 @@
 # vm-00273 · How long should a branch wait through a burst of misleading outcomes?
 
-**Complete, pending tag · 2026-12-21.** [Plan](../tasks/00288-bursts.md) · [Previous experiment](../00272-confirm/README.md) · [Makefile](Makefile)
+**Complete · 2026-12-21.** Source `exp/vm-00273` · [Plan](../tasks/00288-bursts.md) · [Previous experiment](../00272-confirm/README.md) · [Makefile](Makefile)
 
 **Four consecutive wins rejected all 130 bursts.** Waiting for four reduced live letter errors from 5,554 to 706 compared with waiting for two. That is an 87.29% reduction across the two conflicting rules, including all genuine changes after the clean prefix.
 
@@ -99,6 +99,8 @@ export OUT="$(mktemp -d)"
 export CACHE="$OUT/features"
 make test run
 ```
+
+A clean export of `exp/vm-00273` passed 54 tests. The cached inputs, every model and optimizer checkpoint, training traces, 72 forecast archives, scores, routing statistics, live forecasts, chart and video reproduced byte for byte. The CPU audit also passed.
 
 ## Next
 
