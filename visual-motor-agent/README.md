@@ -820,7 +820,7 @@ of, reward. Then test whether that knowledge helps it learn the task.
 | [00260](00260-eighth/README.md) | Seed 1 from vm-00241, one A window per eight D updates at 0.0000075, 24k D ticks (task 00275). | Complete (2026-12-21, `exp/vm-00260`) | Joint accuracy reached 37.00% vs 8.37% with one in sixteen. D scored 88.87% and food 51.86%. No 48k extension. |
 | [00261](00261-fourth/README.md) | Seed 1 from vm-00241, one A window per four D updates at 0.0000075, 24k D ticks plus confirmation at 48k (task 00276). | Complete (2026-12-21, `exp/vm-00261`) | Joint, D and food passed at 24k (61.56%, 88.78%, 48.34%) and 48k (74.93%, 87.96%, 47.46%). Shift fell to 10.58% at 500 before recovering. |
 | [00262](00262-dream/README.md) | Seed 1 from vm-00241, one synthetic latent update per four live updates at 0.0000075, 24k D ticks (task 00277). | Complete (2026-12-21, `exp/vm-00262`) | At 24k joint accuracy was 0.67% against 61.56% with old examples. D and food reached 88.30% and 53.03%. No extension. |
-| [00263](00263-fragments/README.md) | Seed 1 from vm-00241, one reconstructed update per four D updates at 0.0000075, 24k D ticks plus a 48k confirmation (task 00278). | Complete, pending tag (2026-12-21) | Joint, D and food passed at 24k (86.16%, 88.67%, 50.88%) and 48k (85.99%, 87.97%, 51.22%). The first frame after a change remains difficult. |
+| [00263](00263-fragments/README.md) | Seed 1 from vm-00241, one reconstructed update per four D updates at 0.0000075, 24k D ticks plus a 48k confirmation (task 00278). | Complete (2026-12-21, `exp/vm-00263`) | Joint, D and food passed at 24k (86.16%, 88.67%, 50.88%) and 48k (85.99%, 87.97%, 51.22%). The first frame after a change remains difficult. |
 
 ## Open Questions
 

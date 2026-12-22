@@ -1,6 +1,6 @@
 # vm-00263 · Rehearsal from current image patches and inferred motion
 
-**Complete, pending tag · 2026-12-21.** [Plan](../tasks/00278-fragments.md) · [Training](../dev/dream_train.py) · [Evaluation](../dev/dream_exam.py) · [Scores](../dev/joint_scores.py) · [Audit](../dev/dream_check.py) · [Makefile](Makefile)
+**Complete · 2026-12-21.** Source `exp/vm-00263` · [Plan](../tasks/00278-fragments.md) · [Training](../dev/dream_train.py) · [Evaluation](../dev/dream_exam.py) · [Scores](../dev/joint_scores.py) · [Audit](../dev/dream_check.py) · [Makefile](Makefile)
 
 **The student met all three targets at 12k, 24k and 48k without replaying any old episode.** Joint accuracy was 86.16% at 24k and 85.99% at 48k, compared with 61.56% and 74.93% using real replay. The generator inferred the shift from a frozen copy of the starting predictor. The two worlds share the same objects, layout and clock.
 
@@ -111,6 +111,8 @@ export OUT="$(mktemp -d)"
 make test parity
 make run check media
 ```
+
+A clean export of `exp/vm-00263` passed 85 tests. Training from the original checkpoint reproduced all saved weights, optimizer states, input hashes, losses and forecasts byte for byte. The scores, figures and video also matched exactly, and the CPU audit passed.
 
 ## Next
 
