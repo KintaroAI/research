@@ -1,6 +1,6 @@
 # vm-00303 · Seven votes protected D while learning A
 
-**Complete, pending tag · 2026-12-22.** [Plan](../tasks/00318-consensus.md) · [Votes](../dev/consensus_inputs.py) · [Training](../dev/consensus_train.py) · [Readout](../dev/consensus_eval.py) · [Audit](../dev/consensus_check.py) · [Makefile](Makefile)
+**Complete · 2026-12-22.** Source `exp/vm-00303` · [Plan](../tasks/00318-consensus.md) · [Votes](../dev/consensus_inputs.py) · [Training](../dev/consensus_train.py) · [Readout](../dev/consensus_eval.py) · [Audit](../dev/consensus_check.py) · [Makefile](Makefile)
 
 **One misassigned A episode dropped joint accuracy from 86.58% to 9.25%.** Requiring a majority of seven overlapping forecasts kept the same episode in A's slot and joint at 86.55%. Both models finished above 86% after D returned. Looking only at the final score would miss the loss of D during its absence.
 
@@ -57,6 +57,8 @@ Use the project CPU and CUDA environments with the archived vision, checkpoint, 
 export OUT="$(mktemp -d)"
 make test run CARD=0
 ```
+
+A clean export of `exp/vm-00303` matched the source manifest and passed 210 tests. We checked the reproduction commands and regenerated the chart and video byte for byte from the audited results. This tag check used the saved measurements.
 
 ## Next
 
