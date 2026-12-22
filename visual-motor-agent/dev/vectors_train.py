@@ -35,7 +35,7 @@ def indices(arm,net):
 
 class Trainer(M.Trainer):
     """Use the parent's graph-captured step with a packed optimizer for active values."""
-    def __init__(self,codec,net,state,arm,graph=True):
+    def __init__(self,codec,net,state,arm,graph=True,lr=M.LR):
         self.codec,self.net = codec,net.requires_grad_(True)
         self.batch = torch.empty((1,32,64,64),dtype=torch.uint8,device="cuda")
         self.count,self.capture,self.graph = 0,None,graph
@@ -45,6 +45,8 @@ class Trainer(M.Trainer):
         M.bind(self.live,net.parameters())
         self.private = torch.nn.Parameter(self.live if self.full else self.live[self.ids])
         self.opt = M.adam([self.private],True)
+        require(lr>0 and np.isfinite(lr),"Invalid learning rate")
+        self.opt.param_groups[0]["lr"] = lr
         self.clock = torch.tensor(float(state["updates"]),device="cuda")
         self.moments = state["moments"].cuda()[:,self.ids].contiguous()
         self.opt.state[self.private] = dict(step=self.clock,exp_avg=self.moments[0],exp_avg_sq=self.moments[1])
@@ -78,16 +80,16 @@ class Trainer(M.Trainer):
                     step=np.int64(self.clock.item()))
 
 
-def train(out,arm,vision,discs):
+def train(out,arm,vision,discs,*,mask=None,lr=M.LR):
     cross_data.check_grids()
     base,source = original(discs,960000)
     codec,net = initial(vision,"cuda")
     visual = {k:v.cpu() for k,v in codec.state_dict().items()}
-    trainer = Trainer(codec,net,base,arm)
+    trainer = Trainer(codec,net,base,arm if mask is None else mask,lr=lr)
     folder = out/arm
     folder.mkdir(parents=True,exist_ok=False)
     info = dict(arm=arm,saves=SAVES,parameters=WIDTH,private=len(trainer.ids),source=source,
-                prior_updates=base["updates"],lr=M.LR,device=torch.cuda.get_device_name(),
+                prior_updates=base["updates"],lr=lr,device=torch.cuda.get_device_name(),
                 cuda=torch.version.cuda,torch=str(torch.__version__))
     (folder/"info.json").write_text(json.dumps(info,indent=2)+"\n")
     hashes = np.empty((192,32),np.uint8)

@@ -39,18 +39,18 @@ def expected(arm,net):
     return vec
 
 
-def parity(vision,discs):
+def parity(vision,discs,arms=tr.ARMS,lr=.00003):
     """Do ordinary per-tensor AdamW then restore the shared values after every step."""
     base,_ = original(discs,960000)
     x = torch.from_numpy(data.frames("D",0,None)).cuda()
-    for arm in tr.ARMS:
+    for arm in arms:
         codec,net = initial(vision,"cuda")
         control = copy.deepcopy(net).requires_grad_(True)
         M.bind(base["weights"].cuda(),control.parameters())
-        trial = tr.Trainer(codec,net,base,arm)
+        trial = tr.Trainer(codec,net,base,arm,lr=lr)
         ids = torch.from_numpy(expected(arm,control)).cuda()
         require(torch.equal(ids,trial.ids),"Wrong edited parameters")
-        opt = torch.optim.AdamW(control.parameters(),lr=.00003,weight_decay=0.,fused=True,capturable=True)
+        opt = torch.optim.AdamW(control.parameters(),lr=lr,weight_decay=0.,fused=True,capturable=True)
         offset = 0
         for p in control.parameters():
             end = offset+p.numel()

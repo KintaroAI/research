@@ -11,6 +11,8 @@ How to work here: [`CLAUDE.md`](CLAUDE.md) · Options, tools and pitfalls by lin
 
 ## Current state (2026-12-22)
 
+[vm-00294](00294-rates/README.md) raised only the learning rate of the 15,808 private vector parameters. Triple passed from 12k and Ten from 3k, compared with 48k at the old rate. Ten reached 86.15% joint, 89.11% D and 55.91% food by 24k. Its own A score was only 6.51% at 96k. The original predictor was still essential.
+
 [vm-00285](00285-margin/README.md) kept the previous writer unless a competitor reduced observed error by more than 25%. Mean visit-end joint rose from 47.04% to 81.45%. All 40 readings from tick 500 passed. The 50% sensitivity run had a minimum of 86.24% joint on this one stream, with a narrow margin at the first handoff.
 
 [vm-00287](00287-vectors/README.md) kept the old predictor and gave a second view just 15,808 private parameters (0.586%). Joint reached 85.74% for vector parameters and 85.93% for a random set at 96k. Both missed 80% on D at 24k, including with an answer-informed selector. The experiment designated the new learner.
@@ -905,6 +907,7 @@ of, reward. Then test whether that knowledge helps it learn the task.
 | [00289](00289-keys/README.md) | Use channel correlations to call just one trained predictor (task 00304). | Complete (2026-12-22, `exp/vm-00289`) | Only seven disagreements on 2,816 histories after 24 examples. Lag scored 86.18% joint, within 0.57 points of comparing all three predictors. The order criterion failed. |
 | [00290](00290-spread/README.md) | Allocate unused slots by similarity to visual activity (task 00305). | Complete (2026-12-22, `exp/vm-00290`) | One disputed episode in the original sequence. Only four of twelve order and phase conditions passed. This screens assignments without training the predictors. |
 | [00292](00292-centering/README.md) | Remove persistent visual activity before recruiting (task 00307). | Complete (2026-12-22, `exp/vm-00292`) | Both changes lost the four previous passes. Local missed at least 210 of 1,632 assignments in every condition, Delta at least 478. |
+| [00294](00294-rates/README.md) | Raise the rate for 15,808 writable parameters (task 00309). | Complete, pending tag (2026-12-22) | Two faster rates, one seed, 96k D ticks and no replay. Ten first passed at 3k and reached 86.64% joint by 96k. Both rates passed at 24k, 48k and 96k. The learner was assigned in advance. |
 
 ## Open Questions
 

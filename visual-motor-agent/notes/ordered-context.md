@@ -237,3 +237,9 @@ Private vector values take 63,232 bytes at 32 bits each if the positions are imp
 [Report](../00285-margin/README.md). The assignment scripts add Ten, Quarter and Half and a margins mode to check and visualize their first divergence from vm-00281 Three. Set PREVIOUS to that archive. A challenger must beat the last writer by strictly more than the margin. Open evaluation makes a fresh choice from each 24-frame history.
 
 Quarter gained 34.41 mean joint points with all 40 readings from 500 ticks passing. Half preserved a slot for A, but the 52.08% advantage at the first Discs handoff was barely sufficient. These are comparisons on the same 816k stream. A margin cannot create an advantage when all models make similar errors.
+
+## vm-00294 · Learning rate of private vectors
+
+[Report](../00294-rates/README.md). `rates.py` runs Triple (0.00009) and Ten (0.00030) through the Vectors trainer with a learning rate argument. Keep 0.00003 for prior comparisons. `rates_check.py` compares forecasts and scores with the two archived controls and applies the predeclared tie rule. `rates_media.py` displays the original and the competing trained forecasts. Set VISION, DISCS and PARENT to the archives from vm-00222, vm-00241 and vm-00287.
+
+Ten first passed at 3k and cleared all later readings. At 24k it gave 86.15% joint, 89.11% D and 55.91% food. Keep the frozen original available for A and motion. The alternate view alone dropped to 6.51% A and 0.05% food at 96k.
