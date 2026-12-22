@@ -113,19 +113,25 @@ def run(out,vision,discs,prior,workers):
     torch.use_deterministic_algorithms(True)
     out.mkdir(parents=True,exist_ok=True)
     frames,record = continuation(prior)
+    prepare(out,vision,discs,workers,frames,record,LENGTH)
+
+
+def prepare(out,vision,discs,workers,frames,record,length):
+    """Encode one continuous recording with the previous 31 frames attached."""
+    require(len(frames)==length+31, "Invalid recording length")
     archive(out/"frames.npy",frames,False)
     save(out/"stream.npz",record)
-    print("Generated", LENGTH, "new frames after 31 observed frames",flush=True)
-    require(1<=workers<=64 and LENGTH%64==0,"Unexpected worker count or length")
-    batches = np.array_split(np.arange((LENGTH+28+383)//384),workers)
+    print("Generated", length, "new frames after 31 observed frames",flush=True)
+    require(1<=workers<=64 and length%64==0,"Unexpected worker count or length")
+    batches = np.array_split(np.arange((length+28+383)//384),workers)
     with ProcessPoolExecutor(max_workers=workers) as pool:
         clips = np.concatenate(list(pool.map(encode, [(out,vision,b) for b in batches])))
-        require(clips.shape==(LENGTH+28,64,4,4) and np.isfinite(clips).all(),"Invalid clips")
+        require(clips.shape==(length+28,64,4,4) and np.isfinite(clips).all(),"Invalid clips")
         archive(out/"clips.npy",clips,False)
         print("Encoded",len(clips),"four-frame starts",flush=True)
-        batches = np.array_split(np.arange(LENGTH//64),workers)
+        batches = np.array_split(np.arange(length//64),workers)
         loss = np.concatenate(list(pool.map(probe, [(out,vision,discs,b) for b in batches])))
-    require(loss.shape==(LENGTH,2) and np.isfinite(loss).all() and (loss>=0).all(),"Invalid loss")
+    require(loss.shape==(length,2) and np.isfinite(loss).all() and (loss>=0).all(),"Invalid loss")
     archive(out/"loss.npy",loss,False)
     print("Scored",len(loss),"completed examples with the frozen predictor",flush=True)
 

@@ -11,7 +11,9 @@ How to work here: [`CLAUDE.md`](CLAUDE.md) · Options, tools and pitfalls by lin
 
 ## Current state (2026-12-22)
 
-[vm-00317](00317-absence/README.md) tested a 240,000-tick absence of D while A and Discs continued. Both models started at 88.05% D. Training every tick dropped D to 12.25% after just 101 misplaced updates and to 0.98% by the end. The pause blocked every update to D's slot and held 88.05%. The longest run of proposals to this slot lasted 30 ticks, so a sustained unfamiliar pattern remains the next test.
+[vm-00318](00318-competition/README.md) exposed the limit of the 31-tick pause. A fourth letter rule E took over D’s slot. After 469 updates D fell from 88.05% to 6.45% despite correct retrieval on every D history. At 48k ticks E scored 89.35% and D scored 1.97%. The next comparison uses Breakout from the same checkpoint.
+
+[vm-00317](00317-absence/README.md) tested a 240,000-tick absence of D while A and Discs continued. Both models started at 88.05% D. Training every tick dropped D to 12.25% after just 101 misplaced updates and to 0.98% by the end. The pause blocked every update to D's slot and held 88.05%. The longest run of proposals to this slot lasted 30 ticks.
 
 **[Overnight findings, vm-00277 through vm-00316](00316-second-stream/OVERNIGHT.md)** · [Scores and replication](00316-second-stream/README.md) · [Watch the writer switch](/home/user/data/research/visual-motor-agent/exp_00316/videos/forecast.mp4)
 
@@ -911,6 +913,7 @@ of, reward. Then test whether that knowledge helps it learn the task.
 | [00315](00315-steady/README.md) | Pause updates after the chosen writer changes (task 00330). | Complete (2026-12-22, `exp/vm-00315`) | A 31-tick pause dropped 4,730 of 5,270 mixed windows and 1,065 pure ones. Mean late D beat All by 9.55 points and matched random skips by 5.24. Slower at 6k. |
 | [00316](00316-second-stream/README.md) | Test the writer pause on a second recording (task 00331). | Complete (2026-12-22, `exp/vm-00316`) | A second recording confirmed the pause. At 48k, joint was 85.12%, D 87.58% and food 58.69%. Mean late D gained 19.80 points over training every tick. Slower at 12k. Both sequences were known. |
 | [00317](00317-absence/README.md) | Test D retention over 240k A and Discs ticks from the same Steady checkpoint, with and without a pause (task 00332). | Complete (2026-12-22, `exp/vm-00317`) | Seed 332, vm-00315 Steady at 48k, 240k further ticks. Pausing held joint / D / food at 84.75 / 88.05 / 60.84% at the end. Continuous learning reached 0.98% D. The pause protected by isolation. |
+| [00318](00318-competition/README.md) | Four worlds competing for three slots (task 00333). | Complete, pending tag (2026-12-22) | Steady from vm-00317, seed 333, 48k ticks of E. Slot two took 47,969 updates. D fell from 88.05% to 1.97%, E reached 89.35% and only 1.26% were right on both. A and Discs stayed above 85% and 60%. |
 
 ## Open Questions
 

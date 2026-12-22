@@ -8,8 +8,8 @@ import time
 import numpy as np
 import torch
 
-from absence_inputs import CHECKPOINT, CHECKPOINTS, LENGTH, SAVES, SEED, verify
-from absence_route import history
+import absence_inputs
+from absence_inputs import CHECKPOINT, SAVES, verify
 from correction_model import check_base
 from folio_train import initial
 from packed_train import Contexts, save
@@ -33,8 +33,8 @@ def mask(arm, chosen, prefix):
 
 
 @torch.no_grad()
-def restore(bank, path, previous):
-    with np.load(verify(path,CHECKPOINT)) as f:
+def restore(bank, path, previous, digest=None):
+    with np.load(verify(path,CHECKPOINT if digest is None else digest)) as f:
         np.testing.assert_array_equal(bank.learner.ids.cpu().numpy(),f["indices"],strict=True)
         for buf,name in ((bank.values,"values"),(bank.moments,"moments"),(bank.steps,"steps")):
             x = f[name]
@@ -48,11 +48,12 @@ def restore(bank, path, previous):
     return clocks
 
 
-def fit(folder,codec,net,state,start,frames,records,arm):
-    require(frames.shape==(LENGTH+31,64,64) and frames.dtype==np.uint8,"Invalid observations")
+def fit(folder,codec,net,state,start,frames,records,arm,run,resume):
+    checkpoint = start/f"Steady/{resume}.npz"
+    require(frames.shape==(run.LENGTH+31,64,64) and frames.dtype==np.uint8,"Invalid observations")
     chosen = records["chosen"]
-    require(chosen.shape==(LENGTH,) and chosen.dtype==np.uint8 and (chosen<3).all(),"Invalid route")
-    with history(start) as previous:
+    require(chosen.shape==(run.LENGTH,) and chosen.dtype==np.uint8 and (chosen<3).all(),"Invalid route")
+    with np.load(verify(start/"Steady/selection.npz",run.SELECTION)) as previous:
         prefix = previous["chosen"]
     keep = mask(arm,chosen,prefix)
     written = chosen.copy()
@@ -61,10 +62,10 @@ def fit(folder,codec,net,state,start,frames,records,arm):
     trainer = vectors.Trainer(codec,net,state,"Vectors",lr=LR)
     bank = Contexts(trainer)
     last = int(prefix[-1])
-    clocks = restore(bank,start/"Steady/48000.npz",last)
+    clocks = restore(bank,checkpoint,last,run.CHECKPOINT)
     np.savez(folder/"selection.npz",**records)
     observed = torch.from_numpy(frames).cuda()
-    losses = trainer.live.new_full((LENGTH,2),-1.)
+    losses = trainer.live.new_full((run.LENGTH,2),-1.)
     begin = time.monotonic()
 
     def snapshot(tick):
@@ -74,14 +75,14 @@ def fit(folder,codec,net,state,start,frames,records,arm):
         np.testing.assert_array_equal(record["steps"],clocks+done,strict=True)
         require(trainer.count==done.sum() and torch.isfinite(losses[:tick]).all(),"Bad update")
         if tick==0:
-            with np.load(start/"Steady/48000.npz") as f:
+            with np.load(checkpoint) as f:
                 for name in record:
                     np.testing.assert_array_equal(record[name],f[name],strict=True)
         save(folder,tick,record)
         print(folder.name,tick,done.tolist(),round(time.monotonic()-begin,2),flush=True)
 
     snapshot(0)
-    for lo,hi in zip(CHECKPOINTS, CHECKPOINTS[1:]):
+    for lo,hi in zip(run.CHECKPOINTS, run.CHECKPOINTS[1:]):
         for a,b,k in segments(chosen[lo:hi]):
             idx = [j for j in range(3) if j!=k]
             before = bank.values[idx], bank.moments[idx], bank.steps[idx]
@@ -98,10 +99,10 @@ def fit(folder,codec,net,state,start,frames,records,arm):
     np.savez(folder/"training.npz",sha256=digest,chosen=written,losses=losses.cpu().numpy())
 
 
-def train(out,arm,vision,discs,start):
+def train(out,arm,vision,discs,start,*,run=absence_inputs,resume=48000):
     state,source = original(discs,960000)
     codec,net = initial(vision,"cuda")
-    info = dict(arm=arm,source=source,resume_sha256=CHECKPOINT,seed=SEED,saves=SAVES,
+    info = dict(arm=arm,source=source,resume_sha256=run.CHECKPOINT,seed=run.SEED,saves=run.SAVES,
                 device=torch.cuda.get_device_name(),lr=LR,private=vectors.PRIVATE,
                 shared=vectors.WIDTH-vectors.PRIVATE,torch=str(torch.__version__),cuda=torch.version.cuda)
     folder = out/arm
@@ -109,7 +110,7 @@ def train(out,arm,vision,discs,start):
     (folder/"info.json").write_text(json.dumps(info,indent=2)+"\n")
     with np.load(out/"routing.npz") as f:
         records = dict(f)
-    fit(folder,codec,net,state,start,np.load(out/"frames.npy"),records,arm)
+    fit(folder,codec,net,state,start,np.load(out/"frames.npy"),records,arm,run,resume)
 
 
 if __name__=="__main__":
