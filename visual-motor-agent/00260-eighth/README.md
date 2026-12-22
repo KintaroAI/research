@@ -1,6 +1,6 @@
 # vm-00260 · One shift update per eight substitution updates
 
-**Complete, pending tag · 2026-12-21.** [Plan](../tasks/00275-eighth.md) · [Training](../dev/joint_train.py) · [Scores](../dev/joint_scores.py) · [Audit](../dev/joint_check.py) · [Makefile](Makefile)
+**Complete · 2026-12-21.** Source `exp/vm-00260` · [Plan](../tasks/00275-eighth.md) · [Training](../dev/joint_train.py) · [Scores](../dev/joint_scores.py) · [Audit](../dev/joint_check.py) · [Makefile](Makefile)
 
 **Doubling rehearsal raised joint accuracy from 8.37% to 37.00% at 24k.** The new rule scored 88.87% and food scored 51.86%. Both cleared their targets, but the model still missed the 60% joint requirement.
 
@@ -52,6 +52,8 @@ export OUT="$(mktemp -d)"
 make test parity
 make run tables check media
 ```
+
+A clean export of `exp/vm-00260` passed 88 tests. Training from the original checkpoint reproduced all saved weights, optimizer states, input hashes, losses and forecasts byte for byte. The scores, chart and video also matched exactly, and the CPU audit passed.
 
 ## Next
 
