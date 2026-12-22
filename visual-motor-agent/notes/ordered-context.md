@@ -559,3 +559,7 @@ A full router that could refuse mismatches held D at 88.05% but rejected all 47,
 ## vm-00357 · Protecting the old keys before recruitment
 
 [Report](../00357-presplit/README.md). One temporary sum protected the keys before recruitment. It removed 13 unsafe additions on the combined recording and 563 on a familiar circuit. The old keys still adapted. No changed writers. All combined open lookups unchanged. On the familiar circuit 14 supplemental F lookups changed. No new training.
+
+## vm-00358 · The largest jump caught the first scramble but missed a later one
+
+[Report](../00358-peak/README.md). The largest one-tick jump delayed a false release on shuffled eight-frame clips from 75 to 2,859. Ordered still released at 75. Individually shuffled frames never released. Three small clip joins passed in one window. The router would confirm 1,184 shuffled updates. No training.

@@ -11,6 +11,8 @@ How to work here: [`CLAUDE.md`](CLAUDE.md) · Options, tools and pitfalls by lin
 
 ## Current state (2026-12-22)
 
+[vm-00358](00358-peak/README.md) tested peak pixel change on known recordings. The largest one-tick jump delayed a false release on shuffled eight-frame clips from 75 to 2,859. Ordered still released at 75. Individually shuffled frames never released.
+
 [vm-00357](00357-presplit/README.md) reused the admission sum to delay changes to occupied keys. One temporary sum protected the keys before recruitment. It removed 13 unsafe additions on the combined recording and 563 on a familiar circuit. The old keys still adapted.
 
 [vm-00356](00356-smooth/README.md) tested a time-sensitive admission rule. Local continuity stopped all 127 individually shuffled blocks. A shuffle of eight-frame groups got the slot at 75, just like the real movie.
@@ -1031,6 +1033,7 @@ of, reward. Then test whether that knowledge helps it learn the task.
 | [00355](00355-scramble/README.md) | Does isolated motion get a slot even in a random order? (task 00370). | Complete (2026-12-22, `exp/vm-00355`) | Only two original adjacencies survived. The router would confirm 3,648 shuffled steps. Decision test only. |
 | [00356](00356-smooth/README.md) | Does local continuity fix the false release? (task 00371). | Complete (2026-12-22, `exp/vm-00356`) | The groups preserved 3,584 adjacent steps. Ordered decisions were unchanged. No training. |
 | [00357](00357-presplit/README.md) | Protect keys while a full bank is still looking for a specialist (task 00372). | Complete (2026-12-22, `exp/vm-00357`) | No changed writers. All combined open lookups unchanged. On the familiar circuit 14 supplemental F lookups changed. No new training. |
+| [00358](00358-peak/README.md) | Does one large jump expose a shuffled sequence of clips? (task 00373). | Complete, pending tag (2026-12-22) | Three small clip joins passed in one window. The router would confirm 1,184 shuffled updates. No training. |
 
 ## Open Questions
 
