@@ -455,3 +455,7 @@ A full router that could refuse mismatches held D at 88.05% but rejected all 47,
 ## vm-00331 · Can imagined inputs protect motion?
 
 [Report](../00331-distill/README.md). Synthetic teacher rehearsal recovered 2.78 to 3.46 points of mean food accuracy when the router refused pure motion windows. Rolling the teacher forward fell short of the extra point required. The frozen private vector, pooled moments of old code planes and count cost 71,432 bytes. Added 1,412 auxiliary losses without an extra optimizer step. All teacher targets matched hashes after mirroring parameter flags under no_grad. The generator never saw an old example at return.
+
+## vm-00332 · Can an empty router find four keys for three slots?
+
+[Report](../00332-fresh/README.md). An empty router discovered four keys using three private vectors. It learned D and E and kept all four floors at every late reading. Early visual lookup missed A even when its predictor remained accurate. At 3k, 621 of 896 A histories went to D, but the first slot still scored 88.76%. Letting all private vectors predict the observed suffix gave 85.64% mean late A+D versus 77.65% by visual lookup.
