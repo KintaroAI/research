@@ -1,6 +1,6 @@
 # vm-00307 · How long should the last slot wait?
 
-**Complete, pending tag · 2026-12-22.** [Plan](../tasks/00322-patience.md) · [Decisions](../dev/patience_run.py) · [Checks](../dev/patience_check.py) · [Makefile](Makefile)
+**Complete · 2026-12-22.** Source `exp/vm-00307` · [Plan](../tasks/00322-patience.md) · [Decisions](../dev/patience_run.py) · [Checks](../dev/patience_check.py) · [Makefile](Makefile)
 
 **No fixed delay we tested passed in both orders.** After 16 consecutive requests, the first use of the last slot lasted one tick with A first and 473 with D first. Waiting for 32 requests preserved a useful motion slot both times. The price was a run of 12 wrong assignments at the first motion visit.
 
@@ -45,6 +45,8 @@ With the project CPU environment and the vm-00290, vm-00300 and vm-00306 archive
 export OUT="$(mktemp -d)"
 make test run
 ```
+
+An independent run from a clean source tree reproduced every result file, chart and video byte for byte. The plan, Makefile and complete development tree matched the subsequent export of `exp/vm-00307`. That export passed 66 tests and reproduced the media again.
 
 ## Next
 
