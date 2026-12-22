@@ -1033,7 +1033,7 @@ of, reward. Then test whether that knowledge helps it learn the task.
 | [00355](00355-scramble/README.md) | Does isolated motion get a slot even in a random order? (task 00370). | Complete (2026-12-22, `exp/vm-00355`) | Only two original adjacencies survived. The router would confirm 3,648 shuffled steps. Decision test only. |
 | [00356](00356-smooth/README.md) | Does local continuity fix the false release? (task 00371). | Complete (2026-12-22, `exp/vm-00356`) | The groups preserved 3,584 adjacent steps. Ordered decisions were unchanged. No training. |
 | [00357](00357-presplit/README.md) | Protect keys while a full bank is still looking for a specialist (task 00372). | Complete (2026-12-22, `exp/vm-00357`) | No changed writers. All combined open lookups unchanged. On the familiar circuit 14 supplemental F lookups changed. No new training. |
-| [00358](00358-peak/README.md) | Does one large jump expose a shuffled sequence of clips? (task 00373). | Complete, pending tag (2026-12-22) | Three small clip joins passed in one window. The router would confirm 1,184 shuffled updates. No training. |
+| [00358](00358-peak/README.md) | Does one large jump expose a shuffled sequence of clips? (task 00373). | Complete (2026-12-22, `exp/vm-00358`) | Three small clip joins passed in one window. The router would confirm 1,184 shuffled updates. No training. |
 
 ## Open Questions
 

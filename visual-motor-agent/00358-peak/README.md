@@ -1,6 +1,6 @@
 # vm-00358 · The largest jump caught the first scramble but missed a later one
 
-**Complete, pending tag · 2026-12-22.** [Plan](../tasks/00373-peak.md) · [Decisions](../dev/peak_route.py) · [Audit](../dev/peak_check.py) · [Video source](../dev/peak_media.py) · [Makefile](Makefile)
+**Complete · 2026-12-22.** Source `exp/vm-00358` · [Plan](../tasks/00373-peak.md) · [Decisions](../dev/peak_route.py) · [Audit](../dev/peak_check.py) · [Video source](../dev/peak_media.py) · [Makefile](Makefile)
 
 **The motion slot still went to shuffled clips.** Looking for a single abrupt jump delayed the mistake from tick 75 to 2,859. Ordered motion still received a slot at 75. Individually shuffled frames received none.
 
@@ -50,6 +50,8 @@ make test run CARD=1
 ```
 
 The comparison runs on CPU.
+
+A clean export of `exp/vm-00358` matched the source manifest and passed 159 tests. We checked the reproduction commands and regenerated the chart and video byte for byte from the audited results. This tag check used the saved measurements.
 
 ## Next
 
