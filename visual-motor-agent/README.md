@@ -11,7 +11,9 @@ How to work here: [`CLAUDE.md`](CLAUDE.md) · Options, tools and pitfalls by lin
 
 ## Current state (2026-12-22)
 
-[vm-00327](00327-return/README.md) returned to all four worlds over 48k ticks with continued learning. On return, 19 updates spanning a D-to-E switch dropped D from 89.03% to 32.32%. Both banks still found D’s slot on every history. The three-slot bank also rejected all 11,628 pure Discs windows. The next tests separate recent updates from permanent storage and restore separate keys for motion and A.
+[vm-00328](00328-buffer/README.md) tested an active copy with a pending block and committed slots. Delaying permanent updates by one 32-update block kept D at 89.17% and E at 88.78% at 48k with both banks. None of the 367 mixed updates survived. At 6k D rose from 32.32% in the immediate control to 89.01%. The three-slot bank still refused every pure Discs window.
+
+[vm-00327](00327-return/README.md) returned to all four worlds over 48k ticks with continued learning. On return, 19 updates spanning a D-to-E switch dropped D from 89.03% to 32.32%. Both banks still found D’s slot on every history. The three-slot bank also rejected all 11,628 pure Discs windows.
 
 [vm-00326](00326-retire/README.md) recycled a position for E after combining two familiar centers. Three occupied slots could cover four worlds when the motion slot took over A. The planned loss ratio retired the motion slot instead and failed the food criterion. The reversed control held 82.28% paired A+D, 88.05% D, 88.64% E and 60.84% food at 48k.
 
@@ -941,6 +943,7 @@ of, reward. Then test whether that knowledge helps it learn the task.
 | [00325](00325-tolerance/README.md) | Allow a 0.05 tolerance around the center (task 00340). | Complete (2026-12-22, `exp/vm-00325`) | Seed 333, 48k E ticks. New slot trained 44,599 times. Old slots untouched. D 88.05%, E 88.64%, paired D+E 86.04%, A+D 83.92%, food 60.84%. All late readings passed. |
 | [00326](00326-retire/README.md) | Recycle one of three occupied slots (task 00341). | Complete (2026-12-22, `exp/vm-00326`) | Seed 333. Recycling by live loss cost dropped food to 40.53%. The reverse kept 60.84%, with 82.28% A+D, 88.05% D and 88.64% E. Three slots, all late readings passed in the control. |
 | [00327](00327-return/README.md) | Return to all four worlds with learning enabled (task 00342). | Complete (2026-12-22, `exp/vm-00327`) | Seed 342, twelve A/Discs/D/E cycles. In both arms 367 mixed writes. D never passed 80% at the seven late readings. Food at 48k was 55.13% in Three, 59.38% in Four. |
+| [00328](00328-buffer/README.md) | Let fast changes mature before they become permanent (task 00343). | Complete, pending tag (2026-12-22) | Same returns as vm-00327. D 89.17%, E 88.78% after 48k. Both banks pass all late readings. Three/Four food 55.03/59.91%. All 367 mixed writes discarded per arm. |
 
 ## Open Questions
 
