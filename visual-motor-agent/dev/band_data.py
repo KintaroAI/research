@@ -22,10 +22,11 @@ def kinds(test):
     return np.repeat([v["kind"] for v in visits], [v["stop"]-v["start"] for v in visits])
 
 
-def strips(test):
+def strips(test, *, seed=None):
     """All stimulus design, including shuffling, happens outside the controller."""
     labels = kinds(test)
-    rng = np.random.default_rng([289, 2 if test else 1])
+    stream = 2 if test else 1
+    rng = np.random.default_rng([289, stream] if seed is None else [291, seed, stream])
     chance = np.where(labels == "N", .75, np.where(labels == "R", .25, .5))
     right = rng.random(len(labels)) < chance
     pixels = rng.integers(22, 30, size=(len(labels),2,64), dtype=np.uint8)

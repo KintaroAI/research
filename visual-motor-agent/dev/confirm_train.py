@@ -32,7 +32,7 @@ def checkpoint(folder, t, net, parent, learners, wins, router=None):
           "active",active,"streaks",wins,flush=True)
 
 
-def continuation(folder, required, source, stream, default, codec, found, router=None):
+def continuation(folder, required, source, stream, default, codec, found, router=None, *, record=False):
     folder.mkdir()
     net, parent = restore(source/"Run","Budget","cuda")
     net.requires_grad_(False)
@@ -47,6 +47,9 @@ def continuation(folder, required, source, stream, default, codec, found, router
     slots, events = match.tolist(),event.tolist()
     data = {k:v.cuda() for k,v in stream.items()}
     live = default["prediction"].cuda()
+    # A controller replay needs the spare even on examples where it lost.
+    # Keep the frozen page on unmatched openings. Never expose pages to the router.
+    candidates = live.clone() if record else None
     frozen = default["loss"].tolist()
     learners, wins = {}, {}
     i = 0
@@ -70,6 +73,8 @@ def continuation(folder, required, source, stream, default, codec, found, router
             while end < min(t,i+4-len(learner.pending)) and slots[end] == s:
                 end += 1
             scores, images = learner.candidate({k:v[i:end] for k,v in data.items()})
+            if record:
+                candidates[i:end].copy_(images)
             for j,cost in enumerate(scores):
                 if not math.isfinite(cost):
                     raise ArithmeticError("Invalid candidate")
@@ -96,9 +101,11 @@ def continuation(folder, required, source, stream, default, codec, found, router
     torch.save(traces,folder/"trace.pt")
     torch.save(control,folder/"controller.pt")
     torch.save(live.cpu(),folder/"live.pt")
+    if record:
+        torch.save(candidates.cpu(),folder/"candidates.pt")
 
 
-def train(out,source,cache,vision, *, policies=REQUIRED, routers=None):
+def train(out,source,cache,vision, *, policies=REQUIRED, routers=None, record=False):
     verify(source)
     folder = out/"Run"
     folder.mkdir(parents=True)
@@ -115,7 +122,7 @@ def train(out,source,cache,vision, *, policies=REQUIRED, routers=None):
         raise ValueError("Unexpected stream length")
     for name,required in policies.items():
         continuation(folder/name,required,source,stream,default,codec,found,
-                     None if routers is None else routers[name])
+                     None if routers is None else routers[name], record=record)
     info = dict(batch=4,rows=TIMES[-1],version=str(torch.__version__),
                 device=torch.cuda.get_device_name(),cuda=torch.version.cuda)
     (folder/"continue.json").write_text(json.dumps(info,indent=2)+"\n")

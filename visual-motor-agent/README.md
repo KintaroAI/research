@@ -11,6 +11,8 @@ How to work here: [`CLAUDE.md`](CLAUDE.md) · Options, tools and pitfalls by lin
 
 ## Current state (2026-12-21)
 
+[vm-00276](00276-draws/README.md) repeated the visual cues and their timing shuffles on the same prediction history. Three beat Four on 300 of 512 draws, tied on 46 and lost on 166. Its mean saving of 13.6 letters out of 520,128 fell short of one forecast. Keep Four for the long stream. Two made the fewest individual letter errors on every draw in both frequent-change tests.
+
 [vm-00275](00275-three/README.md) required three consecutive challenger wins with three supporting visual cues to switch early. This prevented 11 of the 12 false switches seen with two wins. Late R/N letter errors fell from 1,186 to 674. The fixed four-win rule missed 706 letters. The advantage over that baseline amounted to only two forecasts on this seed.
 
 [vm-00274](00274-band/README.md) learned which side of a faint background band favored each path. When the cue supported the first two challenger wins, the controller could skip the remaining two. This sped up 7 of 11 genuine changes after 6k and reduced mean delay from 165 to 113 frames. Twelve false switches raised live letter errors from 706 to 1,186. The same pixels shuffled in time gave 2,706 errors. All three predictors learned identical weights.
@@ -857,6 +859,7 @@ of, reward. Then test whether that knowledge helps it learn the task.
 | [00273](00273-bursts/README.md) | Seed 1, one to four consecutive wins under double and triple reversals, 63k windows each (task 00288). | Complete (2026-12-21, `exp/vm-00273`) | Four wins blocked 130 bursts and cut R/N letter errors by 87.29% vs Two after 6k. Each of the 11 later changes took 128–208 frames. One met the 100-frame limit on all 11 changes and made the fewest individual errors on the frequently switching held-out stream. All four learned the same weights. |
 | [00274](00274-band/README.md) | Seed 1, correlated and shuffled background cues vs four wins, 63k windows each (task 00289). | Complete (2026-12-21, `exp/vm-00274`) | The aligned cue reduced switching time by 31.7% but added 480 live letter errors vs Four. On the frequently changing held-out burst test it saved 544 letters, with 93.23% joint accuracy vs 93.75% for Four. Keep Four as the default for the long stream. |
 | [00275](00275-three/README.md) | Seed 1, three wins with supporting visual cues vs four wins, 63k windows each (task 00290). | Complete (2026-12-21, `exp/vm-00275`) | Three saved six wrong forecasts at real changes and lost four on one false alarm vs Four. Live errors were 674 vs 706 for Four and 1,186 for Two. The margin over Four needs confirmation. |
+| [00276](00276-draws/README.md) | 512 paired visual cue draws on the fixed 63k stream and final open tests (task 00291). | Complete, pending tag (2026-12-21) | Three saved 13.6 letters on average over Four and won 58.6% of draws, below the planned 75%. Two won every frequent-change comparison on individual errors. Training credit stayed fixed. |
 
 ## Open Questions
 

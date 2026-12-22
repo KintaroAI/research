@@ -23,7 +23,8 @@ from stream_model import TIMES, routes_for
 
 
 @torch.inference_mode()
-def evaluate(out, source, cache, vision, *, policies=REQUIRED, test_mask=None, controller=None):
+def evaluate(out, source, cache, vision, *, policies=REQUIRED, test_mask=None, controller=None,
+                   times=TIMES, record=False):
     verify(source)
     dest = out/"pages"
     dest.mkdir()
@@ -45,13 +46,15 @@ def evaluate(out, source, cache, vision, *, policies=REQUIRED, test_mask=None, c
     before = torch.cat([net(x)[0] for x in chunks(inputs)])
     base, frozen = candidates(before)
     evidence = dict(default=frozen[0],defaultNoisy=frozen[1])
+    if record:
+        save(dest/"frozen.npz",fields(base))
     ids = order()
     routes, jobs = {}, []
     with ThreadPoolExecutor(max_workers=3) as pool:
         for arm,required in policies.items():
             folder = out/"Run"/arm
             ctl = torch.load(folder/"controller.pt",map_location="cpu",weights_only=True)
-            for t in TIMES:
+            for t in times:
                 saved = torch.load(folder/f"{t}.pt",map_location="cuda",weights_only=True)
                 if saved["rows"] != t or set(saved["states"]) != {k["slot"] for k in ctl["keys"] if k["at"] <= t}:
                     raise ValueError("Activation mismatch")
@@ -69,6 +72,8 @@ def evaluate(out, source, cache, vision, *, policies=REQUIRED, test_mask=None, c
                     start = state[0].tanh()
                     pred[selected] = torch.cat([spare(from_start(net,x,start)) for x in chunks(batch)])
                 other, costs = candidates(pred)
+                if record:
+                    save(dest/f"spare_{arm}_{t}.npz",fields(other))
                 matches = match.cpu().numpy()
                 evidence[f"match_{arm}_{t}"] = matches
                 for j,suffix in enumerate(("", "Noisy")):
