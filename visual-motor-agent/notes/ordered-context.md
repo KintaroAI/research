@@ -467,3 +467,7 @@ A full router that could refuse mismatches held D at 88.05% but rejected all 47,
 ## vm-00334 · Let the familiar predictor handle uncertain reads
 
 [Report](../00334-radiusread/README.md). Falling back from weak specialist matches to the familiar slot gained 3.44, 3.58 and 7.36 points of mean paired A+D across three schedules. This required no retraining or extra predictor pass. This was post hoc on vm-00332 and transferred to the training schedules of vm-00333. Fallback matched late suffix-based scores. At 6k Jitter had yet to keep a single D update and joint accuracy was only 0.13%.
+
+## vm-00335 · Can a short visit leave a lasting update?
+
+[Report](../00335-offset/README.md). Taking the pending copy after eight updates preserved 88 updates across 11 of 12 short visits, with zero mixed commits. Mean paired accuracy changed by +0.06 points. The original snapshot rule left all 96-tick visits without permanent updates. Offset leaves 24–55 unconfirmed changes instead of 32–63 after a full block. No accuracy advantage is established.
