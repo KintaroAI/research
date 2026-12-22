@@ -955,7 +955,7 @@ of, reward. Then test whether that knowledge helps it learn the task.
 | [00329](00329-twokeys/README.md) | Can two visual centers train one familiar slot? (task 00344). | Complete (2026-12-22, `exp/vm-00329`) | Four float32 centers, three private vectors. Committed 9,920 motion updates vs zero pooled. Mean food rose 4.42 points. D/E 89.17/88.78%, paired A+D 85.15% at 48k. |
 | [00330](00330-contest/README.md) | Let familiar keys compete for writable layers (task 00345). | Complete (2026-12-22, `exp/vm-00330`) | Seed 342, same two-key stream. Mean food 54.05% for Ranked, 51.90% for Reverse, 58.71% for unrestricted. Both assignments met the absolute floors but neither improved on sharing. |
 | [00331](00331-distill/README.md) | Can predictions from imagined contexts protect old motion? (task 00346). | Complete (2026-12-22, `exp/vm-00331`) | Seed 342. Seven late food scores averaged 54.29% without rehearsal, 57.07% with random codes and 57.75% with rollout. The four-key replay-free method reached 58.71%. |
-| [00332](00332-fresh/README.md) | Can four signatures emerge without an inherited router? (task 00347). | Complete, pending tag (2026-12-22) | Seed 342, no replay. Empty allocated at 63, 1053, 2032 and 3043. At 48k, 81.03% A+D, 89.42% D, 88.43% E and 57.76% food. No mixed update became permanent. |
+| [00332](00332-fresh/README.md) | Can four signatures emerge without an inherited router? (task 00347). | Complete (2026-12-22, `exp/vm-00332`) | Seed 342, no replay. Empty allocated at 63, 1053, 2032 and 3043. At 48k, 81.03% A+D, 89.42% D, 88.43% E and 57.76% food. No mixed update became permanent. |
 
 ## Open Questions
 

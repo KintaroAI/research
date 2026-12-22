@@ -1,6 +1,6 @@
 # vm-00332 · Can an empty router find four keys for three slots?
 
-**Complete, pending tag · 2026-12-22.** [Plan](../tasks/00347-fresh.md) · [Recruitment](../dev/fresh_route.py) · [Learning](../dev/fresh_train.py) · [Evaluation](../dev/return_eval.py) · [Checks](../dev/fresh_check.py) · [Makefile](Makefile)
+**Complete · 2026-12-22.** Source `exp/vm-00332` · [Plan](../tasks/00347-fresh.md) · [Recruitment](../dev/fresh_route.py) · [Learning](../dev/fresh_train.py) · [Evaluation](../dev/return_eval.py) · [Checks](../dev/fresh_check.py) · [Makefile](Makefile)
 
 **Yes on this stream.** Starting from the same predictor in every slot, the router found a shared slot for A and Discs and recruited a separate slot for each new letter rule. It passed the four floors at all seven late readings. Retrieval was fragile early on. At 3k, visual A accuracy fell to 31.89% while the correct slot still scored 88.76%.
 
@@ -79,6 +79,8 @@ make test run CARD=1
 ```
 
 Use END=6000 and a fresh directory for the screen.
+
+A clean export of `exp/vm-00332` matched the source manifest and passed 231 tests. We checked the reproduction commands and regenerated the chart and video byte for byte from the audited results. This tag check used the saved measurements.
 
 ## Next
 
