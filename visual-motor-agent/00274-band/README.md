@@ -1,6 +1,6 @@
 # vm-00274 · Can a weak background cue speed up switching?
 
-**Complete, pending tag · 2026-12-21.** [Plan](../tasks/00289-band.md) · [Previous experiment](../00273-bursts/README.md) · [Makefile](Makefile)
+**Complete · 2026-12-21.** Source `exp/vm-00274` · [Plan](../tasks/00289-band.md) · [Previous experiment](../00273-bursts/README.md) · [Makefile](Makefile)
 
 **The cue helped identify real changes sooner, but the shortcut cost more errors than it saved on the long stream.** Using a second visual signal cut average switching time from 165.1 to 112.7 frames. It saved 224 letter errors on genuine changes and caused 704 through false switches. I would keep the four-win default for this stream.
 
@@ -84,6 +84,8 @@ export OUT="$(mktemp -d)"
 export CACHE="$OUT/features"
 make test run
 ```
+
+A clean export of `exp/vm-00274` passed 77 tests. The cached inputs, every model and optimizer checkpoint, training traces, 54 forecast archives, scores, routing statistics, live forecasts, chart and video reproduced byte for byte. The CPU audit also passed.
 
 ## Next
 
