@@ -1,6 +1,6 @@
 # vm-00288 · Recognizing the clock from one interval
 
-**Complete, pending tag · 2026-12-22.** [Plan](../tasks/00303-interval.md) · [Model](../dev/interval_model.py) · [Scores](../dev/interval_scores.py) · [Checks](../dev/interval_check.py) · [Makefile](Makefile)
+**Complete · 2026-12-22.** Source `exp/vm-00288` · [Plan](../tasks/00303-interval.md) · [Model](../dev/interval_model.py) · [Scores](../dev/interval_scores.py) · [Checks](../dev/interval_check.py) · [Makefile](Makefile)
 
 **One complete interval was enough for perfect glyph reads on all four regular schedules.** When short and long displays alternated, the estimate always pointed to the wrong duration. Accuracy then fell to 53.125%, below the unmodified 64.96%.
 
@@ -53,6 +53,8 @@ From this directory with the project CPU environment and the archives of vm-0022
 export OUT="$(mktemp -d)"
 make test run
 ```
+
+A clean export of `exp/vm-00288` passed 96 tests. All result files, the chart and the video reproduced byte for byte.
 
 ## Next
 
