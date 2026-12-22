@@ -507,3 +507,7 @@ A full router that could refuse mismatches held D at 88.05% but rejected all 47,
 ## vm-00344 · Protection without learning when F arrives
 
 [Report](../00344-intact/README.md). A fresh run kept D’s key and weights exactly while refusing every F-only training update. Paired D+F remained 5.99%. Protecting memory alone did not teach the rule. Compared with immediate key updates, the reader gained three F cells and lost 137. This is verification on the original recording.
+
+## vm-00345 · Use smaller updates when optimizer history is missing
+
+[Report](../00345-temper/README.md). Reducing the learning rate on cold restarts raised the worst late paddle score from 68.07% to 75.88%. All four specialists kept learning and both readers cleared every late floor. The cold rate is one quarter for the whole run. Prior optimizer availability alone determines the rate. Transfer beyond the 800-tick visits is open.
