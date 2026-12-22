@@ -11,7 +11,9 @@ How to work here: [`CLAUDE.md`](CLAUDE.md) · Options, tools and pitfalls by lin
 
 ## Current state (2026-12-22)
 
-[vm-00321](00321-vacant/README.md) tested a fourth private slot on sustained mismatches. A spare slot recruited on tick 33 held D at 88.05% and learned the Breakout paddle (73.34% at 48k). It hit zero of 1,005 balls at 48k. Every recorded old skill matched refusal alone. The next test returns to three slots with D and E.
+[vm-00322](00322-synapse/README.md) tested importance against a matched random mask. Freezing the highest-ranked half of D’s private weights left 4.23% D after 6k ticks on E, compared with 4.45% for a random half. Both learned E. Every D and E history still retrieved the same slot at 6k.
+
+[vm-00321](00321-vacant/README.md) tested a fourth private slot on sustained mismatches. A spare slot recruited on tick 33 held D at 88.05% and learned the Breakout paddle (73.34% at 48k). It hit zero of 1,005 balls at 48k. Every recorded old skill matched refusal alone.
 
 [vm-00320](00320-veto/README.md) tested refusal when every compatible slot scores below 0.5. A full router that could refuse mismatches held D at 88.05% but rejected all 47,999 subsequent Breakout windows. Paddle accuracy stayed at 1.86%. On the old training stream the same static gate admitted all single-world A and D windows and 99.91% of Discs.
 
@@ -923,6 +925,7 @@ of, reward. Then test whether that knowledge helps it learn the task.
 | [00319](00319-breakout/README.md) | Breakout as a fourth world for three slots (task 00334). | Complete (2026-12-22, `exp/vm-00319`) | Steady from vm-00317, seed 334, 48k ticks of Breakout. D reached 6.70% with visual lookup and 2.92% when forced. A held at 87.92% and food at 60.94%. Paddle reached 75.29%, ball 0/1,005. |
 | [00320](00320-veto/README.md) | A full writer may decline (task 00335). | Complete (2026-12-22, `exp/vm-00320`) | Seed 334, same 48k Breakout ticks as vm-00319. One mixed update to Discs, then 47,999 refusals. D stayed at 88.05%, paddle at 1.86%, ball 0/1,005. |
 | [00321](00321-vacant/README.md) | Recruit one spare for sustained novelty (task 00336). | Complete (2026-12-22, `exp/vm-00321`) | Seed 334, 48k Breakout ticks. Spare trained from tick 33, D 88.05%, joint 84.75%, food 60.94%. Paddle ≥70.90% across all seven late readings, ball at most one hit. |
+| [00322](00322-synapse/README.md) | Protect the most changed, sensitive coordinates (task 00337). | Complete, pending tag (2026-12-22) | Same E stream as vm-00318, two fixed learning masks. Ranked D/E 4.23/83.41%, shuffled 4.45/84.33% at 6k. Neither qualified to continue. |
 
 ## Open Questions
 

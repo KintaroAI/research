@@ -415,3 +415,7 @@ A full router that could refuse mismatches held D at 88.05% but rejected all 47,
 ## vm-00321 · A spare slot for Breakout
 
 [Report](../00321-vacant/README.md). The provisional spare inherits the vm-00241 state and stores the first key only on request 32. Use vacant_route.py and vacant_train.py, then veto_eval.py, vacant_check.py and vacant_media.py. A spare slot recruited on tick 33 held D at 88.05% and learned the Breakout paddle (73.34% at 48k). It hit zero of 1,005 balls at 48k. All three earlier slots and their optimizer states matched vm-00320 at every checkpoint. Only a single mixed update reached Discs, followed by 31 pending requests and 47,968 updates to the spare. Still one shared Transformer. This increased capacity by 15,808 values plus state. It leaves the full-bank problem open.
+
+## vm-00322 · Which half should stay fixed?
+
+[Report](../00322-synapse/README.md). The mask ranks inherited change from vm-00241 times the square root of Adam v within each private tensor. synapse_train.py restores protected values and moments after each update. The stream is locked to vm-00318 and can only train slot 2. synapse_eval.py scores each distinct vector once and can reuse saved visual routes. Freezing the highest-ranked half of D’s private weights left 4.23% D after 6k ticks on E, compared with 4.45% for a random half. Both learned E. At 6k Ranked returned E answers on 10,975 of 14,336 D positions. This is a negative result for this proxy, fraction and one shuffle.
