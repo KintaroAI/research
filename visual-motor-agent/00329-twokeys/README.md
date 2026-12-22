@@ -1,6 +1,6 @@
 # vm-00329 · Two keys can share one set of weights
 
-**Complete, pending tag · 2026-12-22.** [Plan](../tasks/00344-twokeys.md) · [Routing](../dev/twokeys_route.py) · [Training](../dev/twokeys_train.py) · [Checks](../dev/twokeys_check.py) · [Makefile](Makefile)
+**Complete · 2026-12-22.** Source `exp/vm-00329` · [Plan](../tasks/00344-twokeys.md) · [Routing](../dev/twokeys_route.py) · [Training](../dev/twokeys_train.py) · [Checks](../dev/twokeys_check.py) · [Makefile](Makefile)
 
 **Separate visual centers restored motion learning in all twelve visits.** The three-slot model reached 89.17% D, 88.78% E, 85.15% paired A+D and 59.03% food at 48k ticks. It passed every late reading. One Transformer still handles each prediction.
 
@@ -72,6 +72,8 @@ make test run CARD=1
 ```
 
 Set END=6000 in a fresh output directory for the short screen.
+
+A clean export of `exp/vm-00329` matched the source manifest and passed 215 tests. We checked the reproduction commands and regenerated the chart and video byte for byte from the audited results. This tag check used the saved measurements.
 
 ## Next
 
