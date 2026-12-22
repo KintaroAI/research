@@ -11,6 +11,8 @@ How to work here: [`CLAUDE.md`](CLAUDE.md) · Options, tools and pitfalls by lin
 
 ## Current state (2026-12-22)
 
+[vm-00297](00297-transitions/README.md) trained through 32 films of rapid letter-rule changes. Even skipping every mixed window gave just 18.17% joint at 6k, then 86.20% on average at the three late checks. The second film sent 522 pure A examples to D. All arms recovered by 12k.
+
 [vm-00295](00295-packed/README.md) used one working Transformer with three sets of 15,808 writable values. Guard passed all 38 readings from 24k and averaged 86.42% joint at the visit ends versus 86.43% for full copies. Spread misplaced one A episode and D fell from 89.66% to 8.64% until D returned. Both used the known vm-00291 routing traces.
 
 [vm-00293](00293-surprise/README.md) let a slot with unusually high prediction error yield to a spare. One alarm on the first D episode raised mean joint across four visit ends from 64.91% to 86.73%. The cheaper visual lookup also passed every reading after D appeared. This used three full predictors and known 500-tick episodes.
@@ -920,6 +922,7 @@ of, reward. Then test whether that knowledge helps it learn the task.
 | [00294](00294-rates/README.md) | Raise the rate for 15,808 writable parameters (task 00309). | Complete (2026-12-22, `exp/vm-00294`) | Two faster rates, one seed, 96k D ticks and no replay. Ten first passed at 3k and reached 86.64% joint by 96k. Both rates passed at 24k, 48k and 96k. The learner was assigned in advance. |
 | [00295](00295-packed/README.md) | Swap three small writable contexts into one Transformer (task 00310). | Complete (2026-12-22, `exp/vm-00295`) | Three small contexts, one seed, 816k ticks. Guard passed all required readings. A single assignment error cost Spread 81.02 points of D. One episode back on D restored 88.93%. |
 | [00296](00296-handoffs/README.md) | Track hidden rule changes with mature visual keys (task 00311). | Complete (2026-12-22, `exp/vm-00296`) | Eight fresh boards, three schedules, 512 actions each. Guard routed all 72,994 pure examples correctly and settled within 31 frames on 398 of 400 switches. It still sent all 12,374 mixed windows to one of the letter slots. |
+| [00297](00297-transitions/README.md) | Measure the cost of learning through switches (task 00312). | Complete, pending tag (2026-12-22) | One 96k stream, three update schedules. All, Pure and Matched fell to 47.35%, 18.17% and 26.38% joint at 6k. Late joint means were 81.96%, 86.20% and 83.88%. |
 
 ## Open Questions
 

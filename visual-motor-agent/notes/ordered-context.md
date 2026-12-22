@@ -267,3 +267,9 @@ A single alarm on the first D episode at 12.73 times the mean opened a separate 
 [Report](../00295-packed/README.md). `packed_train.py` loads the active one-dimensional parameters, AdamW moments and clock before each episode and saves them after 469 updates. It reuses the two vm-00291 writer traces and the vm-00294 winning rate. Use FULL for vm-00291 and RATES for vm-00294. Key in the test files is the visual lookup. Auto compares observed suffix errors.
 
 Packed Guard passed all 38 readings from 24k and averaged 86.42% joint at the four visit ends versus 86.43% for full Guard. Spread sent one A episode to D and cut forced D from 89.66% to 8.64% for 226k ticks. Check the scores before the return. Training still computes full gradients, and the comparison changes both the writable subset and the learning rate.
+
+## vm-00297 · Windows spanning a hidden switch
+
+[Report](../00297-transitions/README.md). `transition_inputs.py` makes 32 rapid films of 3k frames from seed family 312. `transition_train.py` applies all, single-rule only, or randomly matched updates on packed states. No crossing a film boundary. `transition_eval.py` uses mature Guard keys for the primary test. The `auto` row in the summary means Key. The raw per-tick Auto choice is the suffix diagnostic. `transition_check.py` rebuilds the films and replays 500 ticks. `transition_media.py` shows the example windows. FULL is vm-00291 and RATES vm-00294.
+
+After film 2, even Pure fell to 18.17% joint. Guard sent 522 pure A windows to D on this film. All three arms recovered by 12k. Late joint averaged 81.96% with all windows and 86.20% with the hidden-boundary control.
