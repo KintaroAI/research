@@ -1,4 +1,4 @@
-"""Task 00295. Assign the next episode from its first 24 frames, then learn online."""
+"""Tasks 00295–296. Assign the next episode from its first 24 frames, then learn online."""
 import argparse
 import hashlib
 import json
@@ -18,6 +18,23 @@ from suffix_model import costs, predict
 from trace_train import original
 
 ARMS = ("Single", "Random", "Error")
+CAPACITY = ("Error", "Three", "RandomThree")
+
+
+def copies(arm):
+    if arm=="Single":
+        return 1
+    if arm in ("Random","Error"):
+        return 2
+    if arm in ("Three","RandomThree"):
+        return 3
+    raise ValueError("Unknown assignment")
+
+
+def generator(arm):
+    return np.random.default_rng(296 if arm=="RandomThree" else 295)
+
+
 # Rule, first training episode, number of episodes. Only the generator uses the rule.
 VISITS = (("D",0,192), ("Discs",960,480), ("A",1920,480), ("D",192,480))
 GRID = (500,3000,6000,12000,24000,48000,96000,120000,192000,216000,240000)
@@ -85,11 +102,11 @@ def evidence(codec,trainers,observed):
 
 
 def choose(arm,loss,rng):
-    require(loss.shape==(1 if arm=="Single" else 2,2) and np.isfinite(loss).all(),
+    require(loss.shape==(copies(arm),2) and np.isfinite(loss).all(),
             "Invalid evidence")
-    if arm=="Random":
-        return int(rng.integers(2))
-    if arm in ("Single","Error"):
+    if arm in ("Random","RandomThree"):
+        return int(rng.integers(copies(arm)))
+    if arm in ("Single","Error","Three"):
         return int(loss.sum(1).argmin())
     raise ValueError("Unknown assignment")
 
@@ -112,7 +129,7 @@ def train(out,arm,vision,discs,tape):
     check_schedule(PLAN)
     frames = read_tape(tape,True)
     require(hashlib.sha256(frames).hexdigest()==TAPE_DIGEST,"Wrong extended tape")
-    n = 1 if arm=="Single" else 2
+    n = copies(arm)
     codec,trainers,source = initialize(vision,discs,n)
     visual = {k:v.cpu() for k,v in codec.state_dict().items()}
     folder = out/arm
@@ -121,7 +138,7 @@ def train(out,arm,vision,discs,tape):
                 frames_sha256=TAPE_DIGEST,prior_updates=PRIOR,model=codec.cfg,lr=T.M.LR,
                 torch=str(torch.__version__),cuda=torch.version.cuda,device=torch.cuda.get_device_name())
     (folder/"info.json").write_text(json.dumps(info,indent=2)+"\n")
-    rng = np.random.default_rng(295)
+    rng = generator(arm)
     chosen = np.empty(len(PLAN),np.uint8)
     scores = np.empty((len(PLAN),n,2),np.float32)
     hashes = np.empty((len(PLAN),32),np.uint8)
@@ -158,7 +175,7 @@ if __name__=="__main__":
     p = argparse.ArgumentParser(description=__doc__)
     for item in ("out","vision","discs","tape"):
         p.add_argument("--"+item,type=Path,required=True)
-    p.add_argument("--arm",choices=ARMS,required=True)
+    p.add_argument("--arm",choices=(*ARMS,"Three","RandomThree"),required=True)
     args = p.parse_args()
     torch.use_deterministic_algorithms(True)
     with torch.cuda.stream(torch.cuda.Stream()):

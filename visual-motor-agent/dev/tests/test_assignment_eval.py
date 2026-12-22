@@ -1,4 +1,4 @@
-"""Task 00295. The automatic decision and the informed diagnostic stay separate."""
+"""Tasks 00295–296. The automatic decision and the informed diagnostic stay separate."""
 import numpy as np
 import pytest
 
@@ -15,6 +15,14 @@ def test_automatic_uses_both_costs_and_breaks_ties_like_suffix():
         loss[0,0,0] = bad
         with pytest.raises(ValueError):
             E.choose(loss)
+
+
+def test_third_competes_on_every_history_with_low_index_tie_breaking():
+    assert [E.copies(arm) for arm in E.CAPACITY]==[2,3,3]
+    loss = np.array([[[1,1],[2,2],[1,1]],[[1,1],[2,1],[2,2]],[[1,1],[1,2],[1,0]]],np.float32)
+    np.testing.assert_array_equal(E.choose(loss),[0,1,2])
+    with pytest.raises(ValueError):
+        E.choose(np.concatenate((loss,loss[:1])))
 
 
 def test_snapshot_checks_clocks_and_copy_count(tmp_path):
@@ -55,11 +63,11 @@ def test_saved_decisions_and_future_indices_are_checked(tmp_path,monkeypatch):
         E.read(path,2)
 
 
-@pytest.mark.parametrize("n",[1,2])
+@pytest.mark.parametrize("n",[1,2,3])
 def test_informed_selects_per_world_by_forced_scores_and_food_only(monkeypatch,n):
     def mock_score(file,targets):
         with np.load(file) as f:
-            a,d,discs = (f[w].reshape(-1,64,64)[:,0,0] for w in E.WORLDS)
+            a,d,discs = (f[w].reshape(-1,64,64)[:,0,0]/max(1,n-1) for w in E.WORLDS)
         return dict(pct=dict(A=100*(1-a.mean()),D=100*d.mean(),Discs=100*discs.mean()),
                     Discs=dict(poison=dict(hits=int(2048*(1-discs.mean())),n=2048)))
 
@@ -71,8 +79,13 @@ def test_informed_selects_per_world_by_forced_scores_and_food_only(monkeypatch,n
     if n==1:
         assert "Second" not in rows
         assert rows["Auto"]==rows["First"]==rows["Informed"]
-    else:
+    elif n==2:
         assert rows["Auto"]["pct"]==dict(A=50,D=50,Discs=50,poison=50)
         assert rows["Auto"]["choice"]["A"]==[448,448]
         assert rows["Informed"]["pct"]==dict(A=100,D=100,Discs=100,poison=0)
         assert rows["Informed"]["choice"]==dict(A=[896,0],D=[0,896],Discs=[0,1024])
+    else:
+        assert rows["Auto"]["choice"]["A"]==[299,299,298]
+        assert rows["Third"]["pct"]==dict(A=0,D=100,Discs=100,poison=0)
+        assert rows["Informed"]["pct"]==dict(A=100,D=100,Discs=100,poison=0)
+        assert rows["Informed"]["choice"]==dict(A=[896,0,0],D=[0,0,896],Discs=[0,0,1024])

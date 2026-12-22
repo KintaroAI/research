@@ -58,3 +58,13 @@ def test_no_crossing_into_unseen_frames():
     assert train.evidence(Codec(),trainers,history).tolist()==[[1.,1.]]
     with pytest.raises(ValueError):
         train.evidence(Codec(),trainers,torch.cat((history,history[:1])))
+
+
+def test_three_copy_competition():
+    rng = np.random.default_rng(296)
+    scores = np.array([[[1,0],[0,1],[0,1]],[[1,2],[1,3],[1,0]]]*25,np.float32)
+    assert [train.choose("Three",s,rng) for s in scores]==[0,2]*25
+    assert [train.choose("RandomThree",s,rng) for s in scores]==check.decisions("RandomThree",scores).tolist()
+    assert train.copies("Three")==train.copies("RandomThree")==3
+    with pytest.raises(ValueError):
+        train.choose("Three",scores[0,:2],rng)

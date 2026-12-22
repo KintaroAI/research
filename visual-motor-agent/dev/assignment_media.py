@@ -1,4 +1,4 @@
-"""Task 00295. Show who learned each episode and what the pair can still predict."""
+"""Tasks 00295–296. Show who learned each episode and what each copy still predicts."""
 import argparse
 import json
 from pathlib import Path
@@ -8,21 +8,22 @@ import imageio_ffmpeg
 import numpy as np
 from PIL import Image
 
-from assignment_eval import ROWS, SAMPLES, choose
-from assignment_train import ARMS, SAVES, VISITS
+from assignment_eval import FORCED, ROWS, SAMPLES, choose
+from assignment_train import ARMS, CAPACITY, SAVES, VISITS, copies
 import cross_data
 import cross_discs
 from draws_media import FPS, GOOD, INK, NOTE, PALE, SIZE, TIE, Page
 import readme_images as P
-from suffix_media import COLORS, WORLDS, panel
+from suffix_media import COLORS as PAIR_COLORS, WORLDS, panel
 
 
 LABELS = {"A":"A shift","D":"D substitution","Discs":"Discs"}
-RULER = {**dict(zip(ARMS,(TIE,"#b56a0c",GOOD),strict=True)),"Informed":"#6e42aa"}
+COLORS = (*PAIR_COLORS,"#a65b00")
+RULER = {"Single":TIE,"Random":"#b56a0c","Error":GOOD,"Three":"#225397",
+         "RandomThree":"#b56a0c","Informed":"#6e42aa"}
 METRICS = (("A","A +7"),("D","D +7"),("joint","Joint +7"),("Discs","Food +8"),("poison","Poison +8"))
 BOUNDS = np.r_[0,np.cumsum([n for _,_,n in VISITS])]
 ENDS = 500*BOUNDS[1:]
-NAMES = (*ARMS,"Informed")
 
 
 def boards():
@@ -42,16 +43,16 @@ def boards():
     return cases
 
 
-def example(folder,tick):
-    """Only the Error arm supplies the videos. Check each choice against its loss."""
+def example(folder,tick,n):
+    """Check the featured arm's saved choices against the observed losses."""
     result = {}
     with np.load(folder/f"test_{tick}.npz") as f:
         for world in WORLDS:
             losses = f[world+"_loss"]
             chosen = f[world+"_choice"]
             pixels = f[world+"_sample"]
-            if (pixels.shape != (2,len(SAMPLES[world]),8,64,64) or pixels.dtype != np.uint8
-                    or losses.shape != (2,ROWS[world],2)):
+            if (pixels.shape != (n,len(SAMPLES[world]),8,64,64) or pixels.dtype != np.uint8
+                    or losses.shape != (n,ROWS[world],2)):
                 raise ValueError("Invalid candidate forecasts")
             np.testing.assert_array_equal(chosen,choose(losses),strict=True)
             for age in ((0,3) if world!="Discs" else (0,)):
@@ -61,26 +62,39 @@ def example(folder,tick):
     return result
 
 
-def read(out):
-    scores = {name:[] for name in NAMES}
+def read(out,capacity):
+    arms,main = (CAPACITY,"Three") if capacity else (ARMS,"Error")
+    scores = {name:[] for name in (*arms,"Informed")}
     chosen = {}
-    for arm in ARMS:
+    for arm in arms:
         folder = out/arm
         with np.load(folder/"training.npz") as f:
             a = f["chosen"]
-        if a.shape != (BOUNDS[-1],) or not np.isin(a,(0,) if arm=="Single" else (0,1)).all():
+        if a.shape != (BOUNDS[-1],) or a.dtype != np.uint8 or (a>=copies(arm)).any():
             raise ValueError("Invalid training assignments")
         chosen[arm] = a
         for tick in SAVES:
             summary = json.loads((folder/f"test_{tick}.json").read_text())
             scores[arm].append(summary["Auto"]["pct"])
-            if arm=="Error":
+            if arm==main:
                 scores["Informed"].append(summary["Informed"]["pct"])
     for readings in scores.values():
         if not all(0 <= row[k] <= 100 for row in readings for k,_ in METRICS):
             raise ValueError("Invalid percentages")
-    clips = [example(out/"Error",tick) for tick in SAVES]
-    return SimpleNamespace(chosen=chosen,scores=scores,clips=clips,truth=boards())
+    clips = [example(out/main,tick,copies(main)) for tick in SAVES]
+    return SimpleNamespace(arms=arms,main=main,chosen=chosen,scores=scores,clips=clips,truth=boards())
+
+
+def third_status(chosen):
+    """One-based episode within the visit. Only pass completed episodes."""
+    start = np.flatnonzero(chosen==2)
+    if not len(start):
+        return "Third copy has no updates"
+    index = start[0]
+    visit = np.searchsorted(BOUNDS[1:],index,side="right")
+    local = index-BOUNDS[visit]+1
+    world = VISITS[visit][0]
+    return f"Third started · visit {visit+1} · {world} · episode {local}"
 
 
 def assignment_bar(p,chosen,x,y,width,height,*,until=None):
@@ -90,40 +104,47 @@ def assignment_bar(p,chosen,x,y,width,height,*,until=None):
     for a in range(0,until,12):
         b = min(a+12,until)
         left,right = x+width*a/len(chosen),x+width*b/len(chosen)
-        frac = chosen[a:b].mean()
-        mid = y+height*(1-frac)
-        if frac<1:
-            p.box(left,y,right,mid,COLORS[0])
-        if frac>0:
-            p.box(left,mid,right,y+height,COLORS[1])
+        top = y
+        for k,count in enumerate(np.bincount(chosen[a:b])):
+            if count:
+                bottom = top+height*count/(b-a)
+                p.box(left,top,right,bottom,COLORS[k])
+                top = bottom
 
 
 def assignments(p,d):
     p.text(28,33,"Which copy received each episode?",24,INK,True)
-    for i,name in enumerate(("First copy","Second copy")):
-        x = 640+142*i
+    for i,name in enumerate(FORCED[:copies(d.main)]):
+        x = 610+113*i
         p.box(x,25,x+15,40,COLORS[i])
         p.text(x+22,33,name,14,NOTE,True)
-    p.text(28,75,"Each bar groups 12 episodes of 500 ticks. One assignment applies to all 469 updates in an episode.",15,NOTE)
+    p.text(28,75,"12 episodes per bar. Each has 500 ticks and 469 updates.",15,NOTE)
+    if d.main=="Three":
+        p.text(932,75,third_status(d.chosen[d.main]),15,COLORS[2],True,"rm")
+    x0 = 158 if d.main=="Three" else 116
+    width = 932-x0
     for j,(world,_,_) in enumerate(VISITS):
-        left,right = 116+816*BOUNDS[j:j+2]/BOUNDS[-1]
+        left,right = x0+width*BOUNDS[j:j+2]/BOUNDS[-1]
         p.text((left+right)/2,112,f"{world} · {ENDS[j]//1000}k",13,NOTE,True,"mm")
-    for j,arm in enumerate(ARMS):
+    for j,arm in enumerate(d.arms):
         y = 132+40*j
         p.text(28,y+14,arm,15,INK,True)
-        assignment_bar(p,d.chosen[arm],116,y,816,28)
+        assignment_bar(p,d.chosen[arm],x0,y,width,28)
         for pos in BOUNDS[1:-1]:
-            x = 116+816*pos/BOUNDS[-1]
+            x = x0+width*pos/BOUNDS[-1]
             p.box(x-1,y,x+1,y+28,P.SURFACE)
-    p.text(28,273,"Single trains one copy. Random flips a coin. Error trains the copy with lower error on frames 17–24.",14,NOTE)
+    caption = ("Fit to frames 17–24 picks the learner in Error (2 copies) and Three (3). RandomThree draws uniformly."
+               if d.main=="Three" else
+               "Single trains one copy. Random flips a coin. Error trains the copy with lower error on frames 17–24.")
+    p.text(28,273,caption,14,NOTE)
 
 
 def curves(p,d,top=0):
     """Equal spacing between readings makes the first 500 ticks visible."""
     text = p.text
     text(28,top+33,"What skills remain?",24,INK,True)
-    for j,name in enumerate(NAMES):
-        x = 438+j*123
+    for j,name in enumerate(d.scores):
+        x = 340+j*150
         p.box(x,top+25,x+15,top+40,RULER[name])
         text(x+23,top+33,name,14,NOTE,True)
     text(28,top+76,"Readings are evenly spaced. The first point after a switch is 500 ticks later. Dotted lines mark the targets.",15,NOTE)
@@ -142,8 +163,8 @@ def curves(p,d,top=0):
         for u in np.arange(110,930,8):
             p.box(u,y-goal*1.06,u+4,y-goal*1.06+.7,NOTE)
         text(20,y-72,name,15,INK,True)
-        # Show informed as a wider reference so overlaps with Error remain visible.
-        for arm in ("Informed",*ARMS):
+        # Draw the diagnostic reference wider, then the featured arm last.
+        for arm in ("Informed",*(a for a in d.arms if a!=d.main),d.main):
             series = [(round(2*u),round(2*(y-1.06*r[metric]))) for r,u in zip(d.scores[arm],x,strict=True)]
             p.draw.line(series,RULER[arm],10 if arm=="Informed" else 4,joint="curve")
             for u,v in series:
@@ -151,16 +172,16 @@ def curves(p,d,top=0):
                 p.draw.ellipse((u-r,v-r,u+r,v+r),fill=RULER[arm])
     for i,t in zip(marks,[0,*ENDS],strict=True):
         text(x[i],top+543,f"{t//1000}k" if t else "0",13,NOTE,True,"rm" if i==marks[-1] else "mm")
-    text(28,top+578,"Ticks at visit ends. Informed uses the test answers to select one copy of the Error pair per world.",14,NOTE)
+    text(28,top+578,f"Ticks at visit ends. Informed uses test answers to pick one copy per world from the {d.main} run.",14,NOTE)
 
 
 def table(p,d,top=0):
     text = p.text
     text(28,top+34,"Accuracy at the end of each visit",24,INK,True)
-    text(28,top+74,"Episodes show first / second copy counts. At test time both pairs choose afresh using the first 24 frames.",15,NOTE)
-    columns = (453,554,655,763,874)
-    for title,x in (("Visit",28),("Policy",157),("Episodes",301)):
-        text(x,top+116,title,14,NOTE,True,"mm" if x==301 else "lm")
+    text(28,top+74,"Episodes count assignments in copy order. Each test history gets a fresh choice from its first 24 frames.",15,NOTE)
+    columns = (465,565,665,765,874)
+    for title,x in (("Visit",28),("Policy",157),("Episodes",339)):
+        text(x,top+116,title,14,NOTE,True,"mm" if x==339 else "lm")
     for (_,title),x in zip(METRICS,columns,strict=True):
         text(x,top+116,title,14,NOTE,True,"mm")
     for j,(world,_,_) in enumerate(VISITS):
@@ -170,18 +191,21 @@ def table(p,d,top=0):
             p.box(22,base-15,938,base+75,PALE)
         text(28,base+12,LABELS[world],14,INK,True)
         text(28,base+42,f"{ENDS[j]//1000}k ticks",14,NOTE)
-        for k,arm in enumerate(ARMS):
+        for k,arm in enumerate(d.arms):
             y = base+k*29
             chosen = d.chosen[arm][BOUNDS[j]:BOUNDS[j+1]]
-            second = int(chosen.sum())
-            allocation = str(len(chosen)) if arm=="Single" else f"{len(chosen)-second} / {second}"
+            allocation = " / ".join(map(str,np.bincount(chosen,minlength=copies(arm))))
             text(157,y,arm,14,RULER[arm],True)
-            text(301,y,allocation,14,INK,False,"mm")
+            text(339,y,allocation,14,INK,False,"mm")
             for (metric,_),x in zip(METRICS,columns,strict=True):
                 value = d.scores[arm][i][metric]
-                text(x,y,f"{value:.2f}%",14,INK,arm=="Error","mm")
-    text(28,top+536,"Joint requires both answers on each of 13,349 A/D conflicts. Discs count centers within two pixels.",14,NOTE)
-    text(28,top+569,"Joint ≥ 60%, D ≥ 80%, food ≥ 45% every visit end. Mean joint must beat both controls by 10 points.",15,INK,True)
+                text(x,y,f"{value:.2f}%",14,INK,arm==d.main,"mm")
+    text(28,top+526,"Joint requires both answers on each of 13,349 A/D conflicts. Discs count centers within two pixels.",14,NOTE)
+    if d.main=="Three":
+        text(28,top+553,"Each visit end needs ≥ 60% joint, 80% D and 45% food. Mean joint must beat RandomThree by 10 points.",14,INK,True)
+        text(28,top+580,"Against Error, Three must rescue a failed visit end or add 10 points to mean joint.",14,INK,True)
+    else:
+        text(28,top+569,"Joint ≥ 60%, D ≥ 80%, food ≥ 45% every visit end. Mean joint must beat both controls by 10 points.",15,INK,True)
 
 
 def chart(path,d):
@@ -204,44 +228,49 @@ def snapshot(d,i,age=0,step=None):
     visit = np.searchsorted(ENDS,tick)
     world = VISITS[visit][0]
     latest = tick//500
-    assignments = d.chosen["Error"]
-    recent = assignments[BOUNDS[visit]:latest]
-    second = int(recent.sum())
-    text(28,26,f"VM 00280    /    ERROR PAIR     ·     READING {i+1} OF {len(SAVES)}",13,GOOD,True)
+    assignments = d.chosen[d.main]
+    n = copies(d.main)
+    counts = np.bincount(assignments[BOUNDS[visit]:latest],minlength=n)
+    heading = "VM 00281   /   THREE" if n==3 else "VM 00280   /   ERROR PAIR"
+    text(28,26,f"{heading}    ·    READING {i+1} OF {len(SAVES)}",13,GOOD,True)
+    if n==3:
+        text(540,26,third_status(assignments[:latest]),13,COLORS[2],True,"mm")
     text(932,26,f"{tick:,} training ticks",16,INK,True,"rm")
-    title = f"Visit {visit+1}   /   {LABELS[world]}" if tick else "Two identical copies"
+    initial = "Three identical copies" if n==3 else "Two identical copies"
+    title = f"Visit {visit+1}   /   {LABELS[world]}" if tick else initial
     text(28,62,title,24,INK,True)
-    text(474,63,"Episodes this visit",15,NOTE,True)
-    for j,(label,value) in enumerate((("First",len(recent)-second),("Second",second))):
-        text(768+j*164,63,f"{label}   {value}",17,COLORS[j],True,"rm")
+    text(420,63,"Episodes this visit",14,NOTE,True)
+    for j,value in enumerate(counts):
+        text(932-(n-j-1)*125,63,f"{FORCED[j]}  {value}",16,COLORS[j],True,"rm")
     assignment_bar(p,assignments,28,89,904,16,until=latest)
     for pos in BOUNDS[1:-1]:
         x = 28+904*pos/BOUNDS[-1]
         p.box(x-1,88,x+1,106,P.SURFACE)
 
-    for j,name in enumerate(("Last input","First","Second","Selected","True future","All histories")):
-        color = COLORS[j-1] if j in (1,2) else INK
-        text(163+j*142,132,name,15,color,True,"mm")
+    columns = np.linspace(135 if n==3 else 163,873,n+4)
+    for j,name in enumerate(("Last input",*FORCED[:n],"Selected","True future","All histories")):
+        color = COLORS[j-1] if 1<=j<=n else INK
+        text(columns[j],132,name,15,color,True,"mm")
     for j,w in enumerate(WORLDS):
         key = w,0 if w=="Discs" else age
         last,actual = d.truth[key]
-        pair,winner = d.clips[i][key]
+        candidates,winner = d.clips[i][key]
         horizon = 8 if w=="Discs" else 7
         t = (step if step is not None else horizon)-1
         y = 156+j*110
         text(28,y+28,w,19,INK,True)
         text(28,y+60,f"+{t+1}",18,NOTE,True)
-        for k,image in enumerate((last,*pair[:,t],pair[winner,t],actual[t])):
-            border = COLORS[winner] if k in (1+winner,3) else None
-            panel(p,163+k*142,y,92,image,border)
+        for k,image in enumerate((last,*candidates[:,t],candidates[winner,t],actual[t])):
+            border = COLORS[winner] if k in (1+winner,n+1) else None
+            panel(p,columns[k],y,92,image,border)
         metric = "Food" if w=="Discs" else w
         text(873,y+28,f"{metric} +{horizon}",15,NOTE,True,"mm")
-        text(873,y+60,f"{d.scores['Error'][i][w]:.2f}%",18,INK,True,"mm")
-    text(28,495,f"First board, {age} ticks since change. First Discs clip. Borders mark best fit to frames 17–24. First wins ties.",15,NOTE)
+        text(873,y+60,f"{d.scores[d.main][i][w]:.2f}%",18,INK,True,"mm")
+    text(28,495,f"First board, {age} ticks since change. First Discs clip. Borders mark best fit to frames 17–24. Ties favor earlier copies.",15,NOTE)
     p.box(28,517,932,518,P.GRID)
     text(28,549,"Joint +7",19,INK,True)
     text(28,575,"All conflicts",14,NOTE)
-    for j,name in enumerate(NAMES):
+    for j,name in enumerate(d.scores):
         x = 243+j*191
         text(x,544,name if name!="Informed" else "Informed (answers)",15,RULER[name],True,"mm")
         text(x,573,f"{d.scores[name][i]['joint']:.2f}%",17,INK,True,"mm")
@@ -261,8 +290,8 @@ def scenes(d):
         yield p,8*FPS
 
 
-def render(out):
-    d = read(out)
+def render(out,capacity=False):
+    d = read(out,capacity)
     (out/"images").mkdir(exist_ok=True)
     (out/"videos").mkdir(exist_ok=True)
     chart(out/"images"/"accuracy.png",d)
@@ -281,4 +310,5 @@ def render(out):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out",type=Path,required=True)
+    parser.add_argument("--capacity",action="store_true",help="Show Three and its controls for task 00296.")
     render(**vars(parser.parse_args()))

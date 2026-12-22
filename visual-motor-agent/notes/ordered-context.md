@@ -201,3 +201,9 @@ On 64 fresh boards, One reached 100% mean glyph accuracy across horizons for fix
 [Report](../00280-assignment/README.md). In `assignment_train.py` each episode gets a writer before learning, based on the first 24 frames. Keep every idle weight, moment and optimizer clock fixed. `assignment_eval.py` scores independent error routing, forced predictors and an informed choice per world. `assignment_check.py` rebuilds the inputs and repeats the first episode of each visit with per-parameter AdamW. Match the gradient flags of the live slots even inside no_grad when checking the exact errors. `assignment_media.py` renders the chart and video. VISION, DISCS, TAPE and SOURCE use vm-00222, vm-00241, vm-00243 and vm-00250. CARD=0 uses the RTX 3090 with PCI ordering.
 
 One Error copy learned all of D, A and the second D. The other learned all of Discs. Final food was 59.23% but the letter skills replaced each other, ending at 0.67% joint. The first D result of 86.51% depends on an untouched reserve.
+
+## vm-00281 · Competition for a spare third copy
+
+[Report](../00281-third-copy/README.md). Extend the assignment scripts with Three and RandomThree and use the capacity audit and media options on CARD=1. The vm-00280 two-copy repeat uses the same stream with slightly different numerical results on the RTX 4090. Compare Error and Three only through the first difference in chosen writer when checking training parity.
+
+Three let both spare copies learn Discs, switching the writer 229 times within that visit. Joint fell to 13.46% after Discs and 1.44% after A. One episode back on D restored 86.31% and the last three-way separation held through the final reading. The original first D episode reached 86.24%, so the speed of the recovery alone says little about savings in relearning.

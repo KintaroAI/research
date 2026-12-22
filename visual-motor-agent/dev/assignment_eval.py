@@ -1,4 +1,4 @@
-"""Task 00295. Read open histories with each copy, then score fixed or routed forecasts."""
+"""Tasks 00295–296. Read open histories with each copy, then score fixed or routed forecasts."""
 import argparse
 from concurrent.futures import ThreadPoolExecutor
 import hashlib
@@ -8,7 +8,7 @@ from pathlib import Path
 import numpy as np
 import torch
 
-from assignment_train import ARMS, PRIOR, SAVES
+from assignment_train import ARMS, CAPACITY, PRIOR, SAVES, copies
 import cross_discs
 import cross_scores
 from folio_eval import archive
@@ -23,11 +23,12 @@ from suffix_model import WORLDS, costs, image, predict, visible
 SAMPLES = {"A":(0,384), "D":(0,384), "Discs":(0,)}
 ROWS = {"A":896, "D":896, "Discs":1024}
 HORIZON = {"A":7, "D":7, "Discs":8}
+FORCED = ("First","Second","Third")
 
 
 def choose(loss):
     """One decision per history from its two observed mean squared errors."""
-    require(loss.ndim==3 and loss.shape[0] in (1,2) and loss.shape[2]==2
+    require(loss.ndim==3 and 1<=loss.shape[0]<=len(FORCED) and loss.shape[2]==2
             and loss.dtype==np.float32 and np.isfinite(loss).all() and (loss>=0).all(),
             "Invalid evidence")
     total = loss.sum(-1)
@@ -147,7 +148,7 @@ def scores(choices,pixels,targets):
         return cache[key]
 
     rows = {"Auto":measure(choices)}
-    forced = ("First","Second")[:n]
+    forced = FORCED[:n]
     for i,name in enumerate(forced):
         rows[name] = measure({w:np.full_like(a,i) for w,a in choices.items()})
     best = {w:np.argmax([rows[name]["pct"][w] for name in forced]) for w in WORLDS}
@@ -173,7 +174,7 @@ def score(folder,ticks,n,workers):
 if __name__=="__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--out",type=Path,required=True)
-    p.add_argument("--arm",choices=ARMS,required=True)
+    p.add_argument("--arm",choices=tuple(dict.fromkeys((*ARMS,*CAPACITY))),required=True)
     p.add_argument("--vision",type=Path)
     p.add_argument("--ticks",type=int,choices=SAVES,nargs="+",default=SAVES)
     p.add_argument("--only",choices=("eval","score"))
@@ -182,7 +183,7 @@ if __name__=="__main__":
     if len(set(args.ticks))!=len(args.ticks) or args.workers<1:
         p.error("Require unique ticks and a positive worker count")
     folder = args.out/args.arm
-    n = 1 if args.arm=="Single" else 2
+    n = copies(args.arm)
     if args.only!="score":
         if args.vision is None:
             p.error("Evaluation requires --vision")

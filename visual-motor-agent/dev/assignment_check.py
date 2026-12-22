@@ -1,4 +1,4 @@
-"""Task 00295. Rebuild the streams, replay visit openings, and audit test choices."""
+"""Tasks 00295–296. Rebuild the streams, replay visit openings, and audit test choices."""
 import argparse
 import hashlib
 import json
@@ -20,7 +20,7 @@ from trace_train import original
 
 ENDS = (96000,336000,576000,816000)
 OPENINGS = (0,*ENDS[:-1])
-NAMES = ("First","Second")
+NAMES = ("First","Second","Third")
 
 
 def grid(rule,i):
@@ -54,9 +54,10 @@ def stream(tape):
 
 def decisions(name,scores):
     require(np.isfinite(scores).all() and (scores>=0).all(),"Invalid selection costs")
-    if name=="Random":
-        rng = np.random.default_rng(295)
-        return np.array([rng.integers(2) for _ in scores],np.uint8)
+    if name in ("Random","RandomThree"):
+        n,seed = (2,295) if name=="Random" else (3,296)
+        rng = np.random.default_rng(seed)
+        return np.array([rng.integers(n) for _ in scores],np.uint8)
     return (scores[:,:,0]+scores[:,:,1]).argmin(1).astype(np.uint8)
 
 
@@ -215,13 +216,34 @@ def readings(folder,n,chosen):
                 all_ends=all(results[str(t)]["passed"] for t in ENDS))
 
 
-def audit(out,discs,vision,tape,source):
+def capacity_result(out,summary):
+    with np.load(out/"Error"/"training.npz") as two, np.load(out/"Three"/"training.npz") as three:
+        different = np.flatnonzero(two["chosen"]!=three["chosen"])
+        stop = int(different[0]) if len(different) else len(two["chosen"])
+        np.testing.assert_array_equal(two["scores"][:stop],three["scores"][:stop,:2],strict=True)
+        np.testing.assert_array_equal(two["losses"][:stop],three["losses"][:stop],strict=True)
+        for t in train.SAVES:
+            if t>stop*500:
+                break
+            with np.load(out/"Error"/f"{t}.npz") as ref,np.load(out/"Three"/f"{t}.npz") as extra:
+                for key in ref.files:
+                    np.testing.assert_array_equal(ref[key],extra[key][:2],strict=True)
+        uses = np.flatnonzero(three["chosen"]==2)
+    three,two,random = (summary[k] for k in ("Three","Error","RandomThree"))
+    gain = three["mean_joint"]-two["mean_joint"]
+    lead = three["mean_joint"]-random["mean_joint"]
+    advance = three["all_ends"] and lead>=10 and (not two["all_ends"] or gain>=10)
+    return dict(arms=summary,lead=lead,gain=gain,advance=advance,common_episodes=stop,
+                first_third_tick=int(uses[0])*500+1 if len(uses) else None)
+
+
+def audit(out,discs,vision,tape,source,capacity=False):
     hashes,episodes = stream(tape)
     codec,net = initial(vision,"cuda")
     summary = {}
-    for arm in train.ARMS:
+    for arm in train.CAPACITY if capacity else train.ARMS:
         folder = out/arm
-        n = 1 if arm=="Single" else 2
+        n = train.copies(arm)
         log = trace(folder,n,hashes)
         states(folder,n,discs,codec,net,episodes,log)
         if arm=="Single":
@@ -229,6 +251,8 @@ def audit(out,discs,vision,tape,source):
         summary[arm] = readings(folder,n,log[0])
         row = summary[arm]
         print(arm,row["first_pass"],row["mean_joint"],row["all_ends"],row["visits"],flush=True)
+    if capacity:
+        return archive(out/"summary.json",capacity_result(out,summary),False)
     e = summary["Error"]
     lead = e["mean_joint"]-max(summary[k]["mean_joint"] for k in ("Single","Random"))
     archive(out/"summary.json",dict(arms=summary,lead=lead,advance=e["all_ends"] and lead>=10),False)
@@ -238,5 +262,6 @@ if __name__=="__main__":
     p = argparse.ArgumentParser(description=__doc__)
     for name in ("out","discs","vision","tape","source"):
         p.add_argument("--"+name,type=Path,required=True)
+    p.add_argument("--capacity",action="store_true")
     torch.use_deterministic_algorithms(True)
     audit(**vars(p.parse_args()))
