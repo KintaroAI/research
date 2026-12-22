@@ -519,3 +519,7 @@ A full router that could refuse mismatches held D at 88.05% but rejected all 47,
 ## vm-00347 · A shuffled prelude consumes the last specialist
 
 [Report](../00347-decoy/README.md). A 256-tick shuffled prelude took the last specialist at tick 44. It retained 32 updates on shuffles, then trained on no F-only window. Paired D+F fell to 5.92% versus 85.86% on the clean arrival. The rule protected previous weights but spent its available capacity on random pages.
+
+## vm-00348 · Wait for consistent evidence before recruiting
+
+[Report](../00348-cohere/README.md). Requiring rejected observations to agree saved the last specialist for F. Nine blocks were rejected before recruitment at tick 343. D+F reached 85.94% versus 5.92% on the identical stream. Each block of 32 high rejections had to match the norm of the nearest eligible parent’s mean signature. This can reject a new but more variable world.
