@@ -1,6 +1,6 @@
 # vm-00330 · Should the two keys write different layers?
 
-**Complete, pending tag · 2026-12-22.** [Plan](../tasks/00345-contest.md) · [Layer competition](../dev/contest_train.py) · [Evaluation](../dev/return_eval.py) · [Verification](../dev/contest_check.py) · [Makefile](Makefile)
+**Complete · 2026-12-22.** Source `exp/vm-00330` · [Plan](../tasks/00345-contest.md) · [Layer competition](../dev/contest_train.py) · [Evaluation](../dev/return_eval.py) · [Verification](../dev/contest_check.py) · [Makefile](Makefile)
 
 **Letting both keys update the whole private vector worked better.** Both three-block assignments passed the absolute accuracy floors, but the stronger one on food still lost 4.65 points against unrestricted sharing. Its A score also fell.
 
@@ -67,6 +67,8 @@ make test run CARD=1
 ```
 
 Use a fresh output directory and END=6000 for the short screen.
+
+A clean export of `exp/vm-00330` matched the source manifest and passed 215 tests. We checked the reproduction commands and regenerated the chart and video byte for byte from the audited results. This tag check used the saved measurements.
 
 ## Next
 

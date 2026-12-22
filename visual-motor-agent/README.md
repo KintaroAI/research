@@ -949,7 +949,7 @@ of, reward. Then test whether that knowledge helps it learn the task.
 | [00327](00327-return/README.md) | Return to all four worlds with learning enabled (task 00342). | Complete (2026-12-22, `exp/vm-00327`) | Seed 342, twelve A/Discs/D/E cycles. In both arms 367 mixed writes. D never passed 80% at the seven late readings. Food at 48k was 55.13% in Three, 59.38% in Four. |
 | [00328](00328-buffer/README.md) | Let fast changes mature before they become permanent (task 00343). | Complete (2026-12-22, `exp/vm-00328`) | Same returns as vm-00327. D 89.17%, E 88.78% after 48k. Both banks pass all late readings. Three/Four food 55.03/59.91%. All 367 mixed writes discarded per arm. |
 | [00329](00329-twokeys/README.md) | Can two visual centers train one familiar slot? (task 00344). | Complete (2026-12-22, `exp/vm-00329`) | Four float32 centers, three private vectors. Committed 9,920 motion updates vs zero pooled. Mean food rose 4.42 points. D/E 89.17/88.78%, paired A+D 85.15% at 48k. |
-| [00330](00330-contest/README.md) | Let familiar keys compete for writable layers (task 00345). | Complete, pending tag (2026-12-22) | Seed 342, same two-key stream. Mean food 54.05% for Ranked, 51.90% for Reverse, 58.71% for unrestricted. Both assignments met the absolute floors but neither improved on sharing. |
+| [00330](00330-contest/README.md) | Let familiar keys compete for writable layers (task 00345). | Complete (2026-12-22, `exp/vm-00330`) | Seed 342, same two-key stream. Mean food 54.05% for Ranked, 51.90% for Reverse, 58.71% for unrestricted. Both assignments met the absolute floors but neither improved on sharing. |
 
 ## Open Questions
 
