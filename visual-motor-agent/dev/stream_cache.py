@@ -15,7 +15,7 @@ import stream_data as data
 
 
 @torch.no_grad()
-def prepare(cache, vision, parent, source):
+def prepare(cache, vision, parent, source, *, train=data.train, test=data.test, references=None):
     verify(source)
     previous = json.loads((source/"manifest.json").read_text())
     cache.mkdir(parents=True)
@@ -32,7 +32,7 @@ def prepare(cache, vision, parent, source):
     for k, count in data.COUNTS.items():
         digest = hashlib.sha256()
         n = 0
-        for raw in data.train(k):
+        for raw in train(k):
             digest.update(raw)
             history = torch.from_numpy(raw[:, :-8]).cuda()
             batch = observe(codec, predictor, history, 11)
@@ -69,13 +69,14 @@ def prepare(cache, vision, parent, source):
         name = "test_"+k
         digest = hashlib.sha256()
         chunks = []
-        for x,_ in data.test(k):
+        for x,_ in test(k):
             digest.update(x)
             parts = observe(codec, predictor, torch.from_numpy(x).cuda(), 19)
             chunks.append({j:v.cpu() for j,v in parts.items()})
         saved = {j:torch.cat([p[j] for p in chunks]) for j in chunks[0]}
         manifest[name] = dict(n=len(saved["p"]),sha256=digest.hexdigest())
-        if k in TEST_ROWS and manifest[name] != previous[name]:
+        reference = (references or {}).get(name, name)
+        if k in TEST_ROWS and manifest[name] != previous[reference]:
             raise ValueError("Open inputs changed")
         if any(not v.isfinite().all() for v in saved.values()):
             raise ValueError("Invalid open stream")
