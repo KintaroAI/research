@@ -1,6 +1,6 @@
 # vm-00369 · A large prediction error can protect the Transformer that learned A
 
-**Complete, pending tag · 2026-12-22.** [Plan](../tasks/00384-threeskills.md) · [Policy and audit](../dev/threeskills.py) · [Training control](../dev/five_train.py) · [Scoring](../dev/five_eval.py) · [Checks](../dev/five_check.py) · [Movie](../dev/five_media.py) · [Makefile](Makefile)
+**Complete · 2026-12-22.** Source `exp/vm-00369` · [Plan](../tasks/00384-threeskills.md) · [Policy and audit](../dev/threeskills.py) · [Training control](../dev/five_train.py) · [Scoring](../dev/five_eval.py) · [Checks](../dev/five_check.py) · [Movie](../dev/five_media.py) · [Makefile](Makefile)
 
 The alarm passed the stricter retention test. It moved the first D episode to T2. T1 stayed at 87.06% A throughout the absence, compared with 6.29% after the first D episode without the alarm. The trade-off came later. T2 also trained on Discs and lost 4.08 points of D before D returned.
 
@@ -104,6 +104,8 @@ make test run CARD=1
 ```
 
 Use an empty output directory. Training, open scoring, an independent audit and the video run in order. The audit's --replay checks saved updates without training the evaluated predictors. The recorded movie separates training assignments from example forecasts.
+
+A clean export of `exp/vm-00369` matched the source manifest and passed 164 tests. We checked the reproduction commands and regenerated the chart and video byte for byte from the audited results. This tag check used the saved measurements.
 
 ## Next
 
