@@ -1,6 +1,6 @@
 # vm-00294 · Faster learning in a small set of weights
 
-**Complete, pending tag · 2026-12-22.** [Plan](../tasks/00309-rates.md) · [Rates](../dev/rates.py) · [Optimizer](../dev/vectors_train.py) · [Checks](../dev/rates_check.py) · [Makefile](Makefile)
+**Complete · 2026-12-22.** Source `exp/vm-00294` · [Plan](../tasks/00309-rates.md) · [Rates](../dev/rates.py) · [Optimizer](../dev/vectors_train.py) · [Checks](../dev/rates_check.py) · [Makefile](Makefile)
 
 **The same 15,808 private parameters first met all three targets at 3,000 ticks with the tenfold learning rate.** They needed 48,000 ticks at the original rate and 12,000 with the threefold rate. At 24,000 ticks the tenfold run reached 86.15% joint, 89.11% D and 55.91% food. It held all three thresholds at 48,000 and 96,000.
 
@@ -43,6 +43,8 @@ To reproduce, use the project environments with the vm-00222, vm-00241 and vm-00
 export OUT="$(mktemp -d)"
 make test run CARD=0
 ```
+
+A clean export of `exp/vm-00294` passed 132 tests. All result files, the chart and the video reproduced byte for byte.
 
 ## Next
 

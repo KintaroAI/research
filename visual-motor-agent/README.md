@@ -907,7 +907,7 @@ of, reward. Then test whether that knowledge helps it learn the task.
 | [00289](00289-keys/README.md) | Use channel correlations to call just one trained predictor (task 00304). | Complete (2026-12-22, `exp/vm-00289`) | Only seven disagreements on 2,816 histories after 24 examples. Lag scored 86.18% joint, within 0.57 points of comparing all three predictors. The order criterion failed. |
 | [00290](00290-spread/README.md) | Allocate unused slots by similarity to visual activity (task 00305). | Complete (2026-12-22, `exp/vm-00290`) | One disputed episode in the original sequence. Only four of twelve order and phase conditions passed. This screens assignments without training the predictors. |
 | [00292](00292-centering/README.md) | Remove persistent visual activity before recruiting (task 00307). | Complete (2026-12-22, `exp/vm-00292`) | Both changes lost the four previous passes. Local missed at least 210 of 1,632 assignments in every condition, Delta at least 478. |
-| [00294](00294-rates/README.md) | Raise the rate for 15,808 writable parameters (task 00309). | Complete, pending tag (2026-12-22) | Two faster rates, one seed, 96k D ticks and no replay. Ten first passed at 3k and reached 86.64% joint by 96k. Both rates passed at 24k, 48k and 96k. The learner was assigned in advance. |
+| [00294](00294-rates/README.md) | Raise the rate for 15,808 writable parameters (task 00309). | Complete (2026-12-22, `exp/vm-00294`) | Two faster rates, one seed, 96k D ticks and no replay. Ten first passed at 3k and reached 86.64% joint by 96k. Both rates passed at 24k, 48k and 96k. The learner was assigned in advance. |
 
 ## Open Questions
 
