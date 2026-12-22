@@ -11,6 +11,8 @@ How to work here: [`CLAUDE.md`](CLAUDE.md) · Options, tools and pitfalls by lin
 
 ## Current state (2026-12-21)
 
+[vm-00268](00268-reset/README.md) trained one spare branch with a saved familiar recurrent state immediately after the new marker. Both rules passed on 12,286 of 12,288 paired cells at 3k and all cells at 6k, 12k and 24k. Every scored pixel on earlier tasks stayed unchanged. The selector learned to recognize the new marker, while the choice of familiar state was explicit.
+
 [vm-00267](00267-reserve/README.md) kept every scored pixel on the old tasks unchanged by freezing the existing predictor and training one idle branch. A visual key picked the right path for all 6,400 open histories after recruitment. The branch learned only 1.36% of new paired cells by 24k. Linear decoding of the new answer from frozen memory fell from 99.70% immediately after the cues to 23.56% after the distractors.
 
 [vm-00266](00266-loop/README.md) found that 32 recurrent values per location remembered cue order across 64 distractor frames. After learning the reverse rule alone, all three models lost nearly all old-rule accuracy. Restoring the original mixture weights recovered joint A/D from 55.77% to 84.68% for the fatigue model, with no recovery of the old delayed rule.
@@ -833,6 +835,7 @@ of, reward. Then test whether that knowledge helps it learn the task.
 | [00265](00265-priming/README.md) | Seed 1 from vm-00263 at 48k. Six matched calibrations and four forks through 24,000 fresh D-only windows (task 00280). | Complete (2026-12-21, `exp/vm-00265`) | Trace got all 4,096 paired order cells correct versus two with Clock. Age-zero +7 remained weak. Gated updates with and without masks tied at 86.32% joint and 100% order after 24k. The signed differences retain access to every clip. |
 | [00266](00266-loop/README.md) | Seed 1 from vm-00263 at 48k. Four calibrations and three continuations through 24,000 new-rule windows (task 00281). | Complete (2026-12-21, `exp/vm-00266`) | Recurrent memory got 8,191 of 8,192 paired cells beyond the original window. Fatigue reduced the leading branch’s first-choice share from 100% to 59.47%. At 24k N-only windows each model got at least 99.91% N and at most 0.01% R. The two-branch budget retained 85.44% joint A/D. |
 | [00267](00267-reserve/README.md) | Seed 1 from calibrated vm-00266 Budget. One protected branch, two selectors and 24,000 N-only windows (task 00282). | Complete (2026-12-21, `exp/vm-00267`) | All old forecasts held. The new rule peaked at 2.53% paired at 12k and ended at 1.36%. Both selectors agreed after recruitment. Frozen memory made the new answer much easier to read immediately after the cues than after the gap. |
+| [00268](00268-reset/README.md) | Seed 1 from calibrated vm-00266 Budget. One protected continuation using the familiar state after the new marker, with vm-00267 controls (task 00283). | Complete, pending tag (2026-12-21) | Joint R and N reached 100% by 6k and stayed there through 24k. At 24k it was 1.36% without the reset, 0.11% with it only in training and zero with it only at evaluation. Old forecasts held exactly. |
 
 ## Open Questions
 
