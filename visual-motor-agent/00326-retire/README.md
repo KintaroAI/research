@@ -1,6 +1,6 @@
 # vm-00326 · Which of three slots can we reuse?
 
-**Complete, pending tag · 2026-12-22.** [Plan](../tasks/00341-retire.md) · [Calibration](../dev/retire_calibration.py) · [Router](../dev/retire_route.py) · [Training](../dev/retire_train.py) · [Checks](../dev/retire_check.py) · [Makefile](Makefile)
+**Complete · 2026-12-22.** Source `exp/vm-00326` · [Plan](../tasks/00341-retire.md) · [Calibration](../dev/retire_calibration.py) · [Router](../dev/retire_route.py) · [Training](../dev/retire_train.py) · [Checks](../dev/retire_check.py) · [Makefile](Makefile)
 
 **Three slots were enough on this recording, but the planned rule freed the wrong one.** Removing the motion slot reduced food accuracy to 40.53%. The reversed control kept the motion slot, used it for A too, and passed all seven late readings. At 48k it achieved 82.28% A+D, 88.05% D, 88.64% E and 60.84% food.
 
@@ -66,6 +66,8 @@ make test run CARD=1
 ```
 
 Use a fresh output directory and END=6000 for the short screen.
+
+A clean export of `exp/vm-00326` matched the source manifest and passed 166 tests. We checked the reproduction commands and regenerated the chart and video byte for byte from the audited results. This tag check used the saved measurements.
 
 ## Next
 
