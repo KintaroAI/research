@@ -285,3 +285,9 @@ The D radius was 0.01521 and A's was 0.22657. Radius eliminated all 265 errors o
 [Report](../00299-familiarity/README.md). `familiarity_inputs.py` compares the vm-00241 forecast of frames 17–24 from 1–16 with repeating the last encoded clip twice. `familiarity_run.py` matches the resulting bit to the majority in each occupied slot. `familiarity_check.py` verifies the predictions and allocations. `familiarity_media.py` shows the mistakes over a complete order. VISION, DISCS, TAPE and PARENT are from vm-00222, vm-00241, vm-00243 and vm-00290.
 
 On D the relative bit changed with starting phase and sent only 453 of 896 open queries to the D slot. A fixed threshold of 0.125 passed all orders. Treat that as a development control because the value came from open data.
+
+## vm-00300 · Thresholds from training errors
+
+[Report](../00300-envelope/README.md). `envelope_threshold.py` uses only updates 810432 through 900479 for its estimates. `envelope_inputs.py` creates seed 315 observations and `envelope_run.py` augments the prior schedules with six new orders. `envelope_check.py` verifies the training prefix and assignments. `envelope_media.py` shows the phase effect. Use VISION, DISCS, PARENT and PRIOR from vm-00222, vm-00241, vm-00290 and vm-00299.
+
+Maximum (0.0341093) and Quantile (0.0278802) transferred poorly from the 24-frame training context to a 16-frame input. They mislabeled 174 and 264 of 480 familiar A episodes respectively. The development threshold of 0.125 passed the new stream.
