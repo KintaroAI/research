@@ -20,14 +20,13 @@ from suffix_model import WORLDS
 
 
 @torch.inference_mode()
-def keys(vision):
+def keys(vision,frames):
     torch.use_deterministic_algorithms(True)
     codec = shared_vision.load("cpu",folder=vision)
-    frames = render(I.exam()["history"].reshape(-1,24,16))
     return np.concatenate([feature(codec.codes(b).numpy()) for b in chunks(frames)])
 
 
-def route(out,vision,start,parent,cal):
+def route(out,vision,start,parent,cal,*,world="E",visible=None):
     threshold = json.loads(verify(cal/"bounds.json",CAL).read_text())["thresholds"]["Maximum"]
     clips = np.load(out/"clips.npy",mmap_mode="r")
     loss = np.load(out/"loss.npy")
@@ -43,7 +42,12 @@ def route(out,vision,start,parent,cal):
             for w in WORLDS:
                 result[w+"_route"] = read(result["sums"],cases[w])
                 np.testing.assert_array_equal(result[w+"_route"][0],old[w+"_route"][-1],strict=True)
-    result["E_route"] = read(result["sums"],keys(vision))
+    if visible is None:
+        require(world=="E","Missing fourth-world histories")
+        frames = render(I.exam()["history"].reshape(-1,24,16))
+    else:
+        frames = visible()
+    result[world+"_route"] = read(result["sums"],keys(vision,frames))
     save(out/"routing.npz",result)
     print("Writer counts",np.bincount(result["chosen"],minlength=3),flush=True)
 
