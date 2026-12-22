@@ -1,6 +1,6 @@
 # vm-00373 · A stable three-model assignment emerges on a second recording
 
-**Complete, pending tag · 2026-12-22.** [Plan](../tasks/00388-liveagain.md) · [Movie selection](../dev/liveagain.py) · [Training](../dev/livefive.py) · [Scoring](../dev/five_eval.py) · [Audit](../dev/livefive_check.py) · [Movie](../dev/livefive_media.py) · [Makefile](Makefile)
+**Complete · 2026-12-22.** Source `exp/vm-00373` · [Plan](../tasks/00388-liveagain.md) · [Movie selection](../dev/liveagain.py) · [Training](../dev/livefive.py) · [Scoring](../dev/five_eval.py) · [Audit](../dev/livefive_check.py) · [Movie](../dev/livefive_media.py) · [Makefile](Makefile)
 
 Greedy passed all scheduled requirements on this recording. From tick 26,501 to the end, every training window wholly inside one world went to the same three models. T1 took D, T2 took Discs and T3 took A. Quarter ended with slightly higher joint accuracy but failed earlier readings. Neither policy passed on both recordings.
 
@@ -118,6 +118,8 @@ make test run CARD=1
 ```
 
 The open reader and live incumbent are measured separately. The only source file used by the learner from vm-00306 is frames.npy.
+
+A clean export of `exp/vm-00373` matched the source manifest and passed 180 tests. We checked the reproduction commands and regenerated the chart and video byte for byte from the audited results. This tag check used the saved measurements.
 
 ## Next
 
