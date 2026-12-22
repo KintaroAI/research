@@ -511,3 +511,7 @@ A full router that could refuse mismatches held D at 88.05% but rejected all 47,
 ## vm-00345 · Use smaller updates when optimizer history is missing
 
 [Report](../00345-temper/README.md). Reducing the learning rate on cold restarts raised the worst late paddle score from 68.07% to 75.88%. All four specialists kept learning and both readers cleared every late floor. The cold rate is one quarter for the whole run. Prior optimizer availability alone determines the rate. Transfer beyond the 800-tick visits is open.
+
+## vm-00346 · The optimizer clock explains the early gain
+
+[Report](../00346-moments/README.md). The fastest F learner copied D weights and its step counter while resetting both moments. Paired D+F first cleared 60% at tick 150. All four conditions finished at 85.83% committed. Inheriting the old counter changed the effective first step. Its norm was 3.12 times the fresh optimizer step. This new-skill test does not cover resuming an older specialist.

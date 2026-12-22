@@ -11,6 +11,8 @@ How to work here: [`CLAUDE.md`](CLAUDE.md) · Options, tools and pitfalls by lin
 
 ## Current state (2026-12-22)
 
+[vm-00346](00346-moments/README.md) isolated the step counter from learned optimizer statistics. The fastest F learner copied D weights and its step counter while resetting both moments. Paired D+F first cleared 60% at tick 150. All four conditions finished at 85.83% committed.
+
 [vm-00345](00345-temper/README.md) stabilized the six-world return stream. Reducing the learning rate on cold restarts raised the worst late paddle score from 68.07% to 75.88%. All four specialists kept learning and both readers cleared every late floor.
 
 [vm-00344](00344-intact/README.md) verified protection on the original F arrival. A fresh run kept D’s key and weights exactly while refusing every F-only training update. Paired D+F remained 5.99%. Protecting memory alone did not teach the rule.
@@ -995,6 +997,7 @@ of, reward. Then test whether that knowledge helps it learn the task.
 | [00343](00343-guard/README.md) | Confirm changes to routing memory as well as weights (task 00358). | Complete (2026-12-22, `exp/vm-00343`) | Two sums cost 32,768 bytes. All training slots matched, but 17 arrival lookups changed across three readings. The 32k live paddle miss remains. |
 | [00344](00344-intact/README.md) | Fresh training with a guarded D key (task 00359). | Complete (2026-12-22, `exp/vm-00344`) | Confirmed 12 changed F lookups at 6k. Every predictor’s scores were recomputed. The guarded key sums add 32,768 bytes. |
 | [00345](00345-temper/README.md) | Gentler updates on cold optimizer restarts (task 00360). | Complete (2026-12-22, `exp/vm-00345`) | Live paddle averaged 78.31% versus 75.81%, paired D+F averaged 85.61%. Each of four specialists kept 7,040 correct steps. Ball at most 2/1,005. |
+| [00346](00346-moments/README.md) | Does the child need learned optimizer statistics? (task 00361). | Complete, pending tag (2026-12-22) | Committed D+F at 250 was 26.41% with reset state, 80.80% with the old clock, 61.53% after adding the second moment and 61.31% with the full history. |
 
 ## Open Questions
 
