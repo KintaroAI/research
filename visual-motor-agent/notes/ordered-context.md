@@ -547,3 +547,7 @@ A full router that could refuse mismatches held D at 88.05% but rejected all 47,
 ## vm-00354 · Short visits can leave eight permanent updates
 
 [Report](../00354-shortstay/README.md). Earlier first confirmation kept eight updates in each of four 96-tick visits. None survived at 64 ticks. Mean live paddle changed by just +0.03 points. 28,320 correct steps kept. No mixed step retained. Evictions rose from 16 to 19. All six late floors held for both readers.
+
+## vm-00355 · The router spent its motion slot sooner on shuffled frames
+
+[Report](../00355-scramble/README.md). Chronological Breakout got a slot at tick 75. Shuffling the identical images got one at 43. Distance from old keys can make disorder look like a stronger candidate. Only two original adjacencies survived. The router would confirm 3,648 shuffled steps. Decision test only.
