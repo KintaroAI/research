@@ -225,3 +225,9 @@ With a threshold based on past concentration, only one A episode would update D 
 [Report](../00292-centering/README.md). `centering_model.py` substitutes local temporal means or first differences for the global baseline in the vm-00290 key. `centering_check.py` derives all input keys again and checks the original decisions. `centering_media.py` illustrates rapid allocation of the final slot. Use VISION, TAPE and PARENT from vm-00222, vm-00243 and vm-00290.
 
 Local and Delta both used the last free slot on the second Discs episode in the original order. Neither passed any order or phase condition. Global replicated all four prior passes. These comparisons leave the original thresholds in place.
+
+## vm-00287 · Small private parameter sets
+
+[Report](../00287-vectors/README.md). `vectors_train.py` optimizes either all weights, one-dimensional parameters or a random set of the same size. `vectors_eval.py` materializes a second view from the frozen base and private replacements. The selector compares the two views on the observed suffix. `vectors_check.py` compares each update to per-tensor AdamW for 16 steps, checks the frozen state and replays a sample of the predictions. `vectors_media.py` illustrates the differences. Use VISION, DISCS and SOURCE from vm-00222, vm-00241 and vm-00250.
+
+Private vector values take 63,232 bytes at 32 bits each if the positions are implicit. Joint rose to 85.74% at 96k with 88.40% D. Even the better whole forecast per history with the answers known would reach only 77.70% D at 24k. Neither small view passed the acquisition deadline. Retaining the original predictor was essential.
