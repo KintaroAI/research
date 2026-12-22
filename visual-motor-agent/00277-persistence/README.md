@@ -1,6 +1,6 @@
 # vm-00277 · Can one controller adjust its waiting time?
 
-**Complete, pending tag · 2026-12-21.** [Plan](../tasks/00292-persistence.md) · [Previous experiment](../00276-draws/README.md) · [Makefile](Makefile)
+**Complete · 2026-12-21.** Source `exp/vm-00277` · [Plan](../tasks/00292-persistence.md) · [Previous experiment](../00276-draws/README.md) · [Makefile](Makefile)
 
 **The controller learned when to be cautious, but its response lag cost nearly all the benefit.** Compared with always allowing the two-win shortcut, Adaptive saved 110.1 letters in stable periods and lost 100.9 during rapid changes. It won 60 of 128 draws, tied on 11 and lost on 57. The planned criterion was at least 96 wins.
 
@@ -65,6 +65,8 @@ A separate event calculation reproduced all 3,538,944 choices using the isolated
 export OUT="$(mktemp -d)"
 make test run
 ```
+
+A clean export of `exp/vm-00277` passed 79 tests. All result files, the chart and the video reproduced byte for byte.
 
 ## Next
 
