@@ -14,7 +14,7 @@ def test_method_labels_and_comparator(tmp_path):
     previous = M.series(info, summary)
     assert M.schedule(previous) == "One A update per 4 D updates    /    Learning rate 0.0000075"
     assert previous.reference == "Gentle"
-    for method in ("latent", "other"):
+    for method in ("latent", "fragments", "other"):
         run = M.series(dict(info, method=method), summary)
         assert run.reference == "Replay"
         assert f"Generated rehearsal · {method}" in M.schedule(run)
@@ -25,12 +25,23 @@ def test_method_labels_and_comparator(tmp_path):
         assert Image.open(path).width == 960 and path.stat().st_size < 200000
 
 
-def test_all_observed_and_generated_tiles(tmp_path):
+@pytest.mark.parametrize("method", ["latent", "fragments"])
+def test_all_observed_and_generated_tiles(method, tmp_path, monkeypatch):
     frames = np.arange(56, dtype=np.uint8)[:, None, None]*4 + np.zeros((56, 64, 64), np.uint8)
     frames[:, 7:12, 31:48] = 254
     sample, path = tmp_path/"sample.npz", tmp_path/"dream.png"
     np.savez(sample, cue=frames[:24], generated=frames[24:])
-    M.dream(sample, path)
+    labels = []
+    original = M.label
+
+    def capture(draw, x, y, text, *args):
+        labels.append(text)
+        original(draw, x, y, text, *args)
+
+    monkeypatch.setattr(M, "label", capture)
+    M.dream(sample, path, method)
+    assert ("raw patches from the last D frame" in labels[1]) == (method == "fragments")
+    assert ("four blocks of eight" in labels[1]) == (method == "latent")
     image = np.asarray(Image.open(path))
     assert image.shape == (1264, 960) and path.stat().st_size < 200000
     for k, pixels in enumerate(frames):

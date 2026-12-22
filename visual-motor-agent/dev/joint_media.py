@@ -195,8 +195,8 @@ def accuracy(run, path):
         raise ValueError("Oversized accuracy figure")
 
 
-def dream(sample, path):
-    """Show the teacher's cue and decoded rehearsal without replaying any simulator."""
+def dream(sample, path, method="latent"):
+    """Show the actual cue and generated frames from the first rehearsal."""
     with np.load(sample, allow_pickle=False) as f:
         cue, generated = f["cue"], f["generated"]
     if (cue.shape != (24, 64, 64) or generated.shape != (32, 64, 64)
@@ -205,7 +205,11 @@ def dream(sample, path):
     im = Image.new("L", (960, 1264), 252)
     d = ImageDraw.Draw(im)
     label(d, 20, 34, "First rehearsal from a live D sequence", 25, 12, True)
-    label(d, 20, 78, "The frozen teacher sees 24 D frames and generates four blocks of eight. Each block feeds the next.", 16, 45)
+    caption = {
+        "latent": "The frozen teacher sees 24 D frames and generates four blocks of eight. Each block feeds the next.",
+        "fragments": "One teacher forecast guides where to place raw patches from the last D frame. D changes set the timing.",
+    }.get(method, "The first 24 D frames provide the cue for a 32-frame rehearsal.")
+    label(d, 20, 78, caption, 16, 45)
     label(d, 20, 109, "The student uses generated frames 1–24 as its history and learns to predict frames 25–32.", 16, 45)
     label(d, 20, 159, "Role", 15, 61, True)
     for k in range(8):
@@ -332,7 +336,7 @@ def render(out):
     (out/"videos").mkdir(exist_ok=True)
     accuracy(run, out/"images"/"accuracy.png")
     if run.method:
-        dream(folder/"sample.npz", out/"images"/"dream.png")
+        dream(folder/"sample.npz", out/"images"/"dream.png", run.method)
     stream = imageio_ffmpeg.write_frames(str(out/"videos"/"forecast.mp4"), SIZE, fps=12, codec="libx264",
                                          quality=None, output_params=["-crf", "11", "-preset", "veryfast", "-threads", "2"])
     stream.send(None)

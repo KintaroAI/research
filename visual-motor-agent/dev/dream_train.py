@@ -7,6 +7,7 @@ import argparse
 import copy
 import hashlib
 import json
+import math
 from pathlib import Path
 import time
 
@@ -18,7 +19,7 @@ from trace_train import original, data, T, shared_vision, check_base
 
 CHECKS = (0, 500, 3000, 6000, 12000, 24000)
 FORK = 900480
-METHODS = ("latent",)
+METHODS = ("latent", "fragments")
 
 
 def steps(tick, stride):
@@ -50,6 +51,72 @@ def imagine(codec, teacher, cue, method):
         blocks.append(block)
         z = torch.cat((z[:, 2:], block), dim=1)
     return torch.cat(blocks, dim=1)
+
+
+def patches(frame, grid):
+    """Split one square image into a row-major view of the vision grid."""
+    h = frame.shape[-1]//grid
+    return frame.reshape(grid, h, grid, h).transpose(1, 2).reshape(grid*grid, h, h)
+
+
+@torch.no_grad()
+def correspondence(codec, teacher, cue):
+    """Infer one spatial lookup and its cadence from the first visible cue."""
+    if cue.shape != (1, 24, 64, 64) or cue.dtype != torch.uint8:
+        raise ValueError("Expected the first 24 observed frames")
+    changed = (cue[0, 1:] != cue[0, :-1]).flatten(1).any(1)
+    changes = changed.nonzero().flatten().tolist()
+    if len(changes) < 2:
+        raise ValueError("Need two visible changes to estimate timing")
+    period = changes[-1]-changes[-2]
+    age = len(changed)-1-changes[-1]
+    if age >= period or any(b-a != period for a, b in zip(changes, changes[1:])):
+        raise ValueError("No consistent timing in the visible cue")
+    z = codec.codes(cue)
+    forecast = codec.paint(z[:, -1:]+teacher.ahead_block(z))
+    if period > forecast.shape[1] or not torch.isfinite(forecast).all():
+        raise ValueError("No usable forecast at the measured interval")
+    grid = math.isqrt(codec.cfg["tokens"])
+    source = patches(cue[0, -1].float()/255, grid)
+    predicted = patches(forecast[0, period-1], grid)
+    costs = (predicted[:, None]-source[None]).square().flatten(2).mean(2)
+    return period, age, costs.argmin(1)
+
+
+class Fragments:
+    """Retain the inferred patch indices for one episode. No frame cache."""
+
+    def __init__(self, live, teacher):
+        self.live, self.teacher = live, teacher
+        self.grid = math.isqrt(live.codec.cfg["tokens"])
+        self.count = 0
+
+    def begin(self, cue):
+        period, self.age, indices = correspondence(self.live.codec, self.teacher, cue)
+        # Precompute the repeated index lookups for all possible phases.
+        powers = [torch.arange(indices.numel(), device=indices.device)]
+        for _ in range((period-1+32)//period):
+            powers.append(powers[-1][indices])
+        ticks = torch.arange(1, 32+period, device=indices.device)
+        self.lookup = torch.stack(powers)[ticks//period]
+        self.period = period
+        return np.array([period, *indices.tolist()], dtype=np.int64)
+
+    def frames(self, cue, offset):
+        if cue.shape != self.live.batch[:, :24].shape or cue.dtype != torch.uint8:
+            raise ValueError("Expected only the current visible history")
+        phase = (self.age+offset) % self.period
+        ids = self.lookup[phase:phase+32]
+        tiles = patches(cue[0, -1], self.grid)[ids]
+        g, h = self.grid, tiles.shape[-1]
+        return tiles.view(32, g, g, h, h).transpose(2, 3).reshape_as(self.live.batch)
+
+    def step(self, cue, offset):
+        self.count += 1
+        generated = self.frames(cue, offset)
+        if self.count == 1:
+            self.sample = generated.clone()
+        return self.live.step(generated)[2:4]
 
 
 class Rehearsal:
@@ -90,7 +157,7 @@ class Rehearsal:
 
 
 def parity(trainer, replay, stride, rate):
-    """Check both CUDA graphs against ordinary per-tensor AdamW on the same stream."""
+    """Check the CUDA updates against ordinary per-tensor AdamW on the same stream."""
     bank = trainer.bank
     codec = trainer.codec
     net = copy.deepcopy(replay.teacher).requires_grad_(True)
@@ -102,14 +169,21 @@ def parity(trainer, replay, stride, rate):
                             exp_avg_sq=bank.rows[0, 2, start:end].clone().view_as(p))
         start = end
     batch = torch.from_numpy(current(0)).cuda()
+    fragments = isinstance(replay, Fragments)
+    if fragments:
+        replay.begin(batch[None, :24])
     for k in range(32):
         j, offset = divmod(k, stride+1)
         i = j*stride+max(0, offset-1)
         cue = batch[None, i:i+24]
-        if offset:
-            x = batch[None, i:i+32]
-            got = trainer.step(x)[2:4]
-            h, z, target = codec.codes(cue), codec.codes(x[:, 24:]), x[:, 24:].float()/255
+        if offset or fragments:
+            if offset:
+                x = batch[None, i:i+32]
+                got = trainer.step(x)[2:4]
+            else:
+                x = replay.frames(cue, i)
+                got = replay.step(cue, i)
+            h, z, target = codec.codes(x[:, :24]), codec.codes(x[:, 24:]), x[:, 24:].float()/255
         else:
             got = replay.step(cue)
             y = imagine(codec, replay.teacher, cue, replay.method)
@@ -125,8 +199,8 @@ def parity(trainer, replay, stride, rate):
             torch.testing.assert_close(bank.rows[0, idx], ref, atol=0, rtol=0)
         if bank.steps.item() != FORK+k+1:
             raise ValueError("Clock mismatch")
-    if replay.graph is None or trainer.capture is None:
-        raise ValueError("Parity did not exercise both CUDA graphs")
+    if trainer.capture is None or (not fragments and replay.graph is None):
+        raise ValueError("Parity did not exercise the CUDA updates")
     print("Matched 32 independent updates including losses, weights, moments and clocks", flush=True)
 
 
@@ -148,7 +222,8 @@ def train(out, vision, discs, method, stride, lr, extend=False, check=False):
     bank.steps.fill_(state["updates"])
     for group in bank.opt.param_groups:
         group["lr"] = lr
-    replay = Rehearsal(live, teacher, method)
+    fragments = method == "fragments"
+    replay = Fragments(live, teacher) if fragments else Rehearsal(live, teacher, method)
 
     def immutable():
         check_base(codec, frozen)
@@ -179,12 +254,17 @@ def train(out, vision, discs, method, stride, lr, extend=False, check=False):
             raise ValueError("Invalid restart")
     else:
         folder.mkdir(parents=True, exist_ok=False)
+    if fragments:
+        (folder/"maps").mkdir(exist_ok=extend)
     clock = time.monotonic()
 
     def save(t):
         immutable()
+        completed = index-steps(tick0, stride)
+        incoming = (t-tick0)//500*469
         if (index != steps(t, stride) or bank.steps.item() != FORK+index
-                or live.count+replay.count != index-steps(tick0, stride)
+                or replay.count != completed-incoming
+                or live.count != (completed if fragments else incoming)
                 or any(g["lr"] != lr for g in bank.opt.param_groups)):
             raise ValueError("Wrong update count or learning rate")
         if not torch.isfinite(bank.rows).all() or not torch.isfinite(losses[:index]).all():
@@ -202,12 +282,20 @@ def train(out, vision, discs, method, stride, lr, extend=False, check=False):
         x = current(ep)
         hashes[ep] = np.frombuffer(hashlib.sha256(x).digest(), np.uint8)
         batch = torch.from_numpy(x).cuda()
+        if fragments:
+            diagnostic = replay.begin(batch[None, :24])
+            with (folder/"maps"/f"{ep}.npy").open("xb") as f:
+                np.save(f, diagnostic)
         for j in range(469):
             window = batch[None, j:j+32]
             if (469*ep+j) % stride == 0:
-                losses[index].copy_(replay.step(window[:, :24]))
+                cue = window[:, :24]
+                losses[index].copy_(replay.step(cue, j) if fragments else replay.step(cue))
                 if index == 0:
-                    sample = (replay.sample[0]*255).round().clamp(0, 255).byte().cpu().numpy()
+                    sample = replay.sample[0]
+                    if not fragments:
+                        sample = (sample*255).round().clamp(0, 255).byte()
+                    sample = sample.cpu().numpy()
                     np.savez(folder/"sample.npz", cue=x[:24], generated=sample)
                 if replay.count == 1:
                     del replay.sample

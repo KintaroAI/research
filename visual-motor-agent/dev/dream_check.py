@@ -7,6 +7,7 @@ import argparse
 from copy import deepcopy
 import hashlib
 import json
+from math import isqrt
 from pathlib import Path
 
 import numpy as np
@@ -39,14 +40,69 @@ def latent(teacher, history):
     return sequence[:, 6:]
 
 
-METHODS = {"latent": latent}
+METHODS = ("latent", "fragments")
+
+
+def changes(cue):
+    """Indices of the first frame showing each newly observed image."""
+    return np.flatnonzero((cue[1:] != cue[:-1]).any(axis=(1, 2)))+1
+
+
+def patches(frame, count):
+    side = isqrt(count)
+    h, w = frame.shape
+    require(side*side == count and h % side == w % side == 0, "Bad token grid")
+    return frame.reshape(side, h//side, side, w//side).swapaxes(1, 2).reshape(count, h//side, w//side)
 
 
 @torch.inference_mode()
-def rehearsal(model, teacher, cue, expected, method, sample=None):
+def fragment_map(model, teacher, cue):
+    """Infer correspondences independently from one frozen forecast per episode."""
+    times = changes(cue)
+    require(len(times) >= 2, "Cannot infer period from fewer than two changes")
+    period = int(times[-1]-times[-2])
+    require(1 <= period <= model.cfg["block"], "Period outside forecast horizon")
+    history = model.codes(torch.from_numpy(cue[None]))
+    prediction = model.paint(history[:, -1:]+teacher.ahead_block(history))[0, period-1]
+    require(torch.isfinite(prediction).all(), "Nonfinite teacher forecast")
+    count = model.cfg["tokens"]
+    source = patches(cue[-1], count).astype(np.float64)/255
+    targets = patches(prediction.double().numpy(), count)
+    indices = [np.argmin(np.square(source-patch).sum(axis=(1, 2))) for patch in targets]
+    return np.array([period, *indices], dtype=np.int64)
+
+
+def fragments(cue, motion):
+    """At each inferred boundary, gather again from the last synthesized image."""
+    times = changes(cue)
+    require(len(times) > 0, "No visible change for phase")
+    age = len(cue)-1-times[-1]
+    period, indices = motion[0], motion[1:]
+    require(0 <= age < period, "Invalid observed age")
+    tiles = patches(cue[-1], len(indices))
+    side = isqrt(len(indices))
+    output = np.empty((32, *cue.shape[1:]), dtype=np.uint8)
+    for t in range(1, 33):
+        if (age+t) % period == 0:
+            tiles = tiles[indices]
+        output[t-1] = tiles.reshape(side, side, *tiles.shape[1:]).swapaxes(1, 2).reshape(cue.shape[1:])
+    return output
+
+
+@torch.inference_mode()
+def rehearsal(model, teacher, cue, expected, method, sample=None, motion=None):
     """The student sees only the first three generated blocks and predicts the fourth."""
+    if method == "fragments":
+        frames = fragments(cue, motion)
+        if sample is not None:
+            with np.load(sample, allow_pickle=False) as f:
+                require(set(f.files) == {"cue", "generated"}, "Invalid sample fields")
+                np.testing.assert_array_equal(f["cue"], cue, strict=True)
+                np.testing.assert_array_equal(f["generated"], frames, strict=True)
+        C.F.loss_probe(model, frames, expected)
+        return
     codes = model.codes(torch.from_numpy(cue[None]))
-    generated = METHODS[method](teacher, codes)
+    generated = latent(teacher, codes)
     history, target = generated[:, :6], generated[:, 6:]
     forecast = history[:, -1:] + model.predictor.ahead_block(history)
     error = (target-forecast).square().mean()
@@ -90,12 +146,20 @@ def training(folder, model, discs, stride, lr, method):
     teacher = deepcopy(model.predictor)
     torch.nn.utils.vector_to_parameters(parent["weights"], teacher.parameters())
     episodes = times[-1]//500
+    if method == "fragments":
+        require({p.name for p in (folder/"maps").iterdir()} == {f"{ep}.npy" for ep in range(episodes)},
+                "Wrong set of episode maps")
     hashes, losses = trace(folder, episodes, stride)
     stream = hashlib.sha256()
     for ep in range(episodes):
         frames = B.frames("D", ep, None)
         digest = hashlib.sha256(frames).digest()
         require(digest == hashes[ep].tobytes(), f"Wrong D episode {ep}")
+        motion = None
+        if method == "fragments":
+            motion = fragment_map(model, teacher, frames[:24])
+            saved = np.load(folder/"maps"/f"{ep}.npy", allow_pickle=False)
+            np.testing.assert_array_equal(saved, motion, strict=True, err_msg=f"Map for D episode {ep}")
         if ep*500 in times:
             torch.nn.utils.vector_to_parameters(weights, model.predictor.parameters())
             n = ep*469
@@ -104,12 +168,14 @@ def training(folder, model, discs, stride, lr, method):
                 C.F.loss_probe(model, frames[:32].copy(), expected)
             else:
                 rehearsal(model, teacher, frames[:24].copy(), expected, method,
-                          folder/"sample.npz" if ep == 0 else None)
+                          folder/"sample.npz" if ep == 0 else None, motion)
         stream.update(digest)
         t = (ep+1)*500
         if t in times:
             extra = J.inserted((ep+1)*469, stride)
             weights, previous = C.checkpoint(folder, "Pixels", t, prior+extra, stream.hexdigest(), previous)
+    if method == "fragments":
+        print("Verified", episodes, "episode maps from one teacher call each.", flush=True)
     print("Checked", episodes*469, "D updates and", extra, "rehearsals, teacher sample,",
           "input hashes, optimizer clocks and next losses.", flush=True)
     return times
