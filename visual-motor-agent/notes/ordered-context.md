@@ -351,3 +351,9 @@ Wait24 and Provisional passed every start. Provisional missed seven pure motion 
 [Report](../00310-ongoing/README.md). `ongoing_train.py` reconstructs the sums and counts for each prefix of vm-00309's A-first run. All 47,963 decisions lead to private updates, even during provisional use. The summary calls the visual lookup auto and the error-based reader suffix. In test files these are Key and Auto.
 
 All three policies missed the primary goal. With One the visual reader lost motion and the suffix reader found it in the same slot as A, passing at 24k, 36k and 48k. Provisional assigned all pure D correctly, but gave its D writer 3,164 mixed examples too. Its D score was 78.00% at 24k and 77.69% at 48k by either readout.
+
+## vm-00311 · Retime the familiarity probe
+
+[Report](../00311-retime/README.md). `retime_inputs.exposure` returns the last five runs of identical images with three complete inner durations of at least four. Their representatives occupy 6, 7, 7, 7 and 5 frames or we keep the real last 32. `retime_run` crosses the two clocks with one or two requests before storing a routing key. Use the vm-00305 observations and keep their original keys.
+
+Retiming eliminated all 1,919 changed speed false alarms. Retime Two passed 48/48 original and 70/126 changed tests. In 12 failures the assignments were perfect and the open lookup failed. Distinguish retrospective recognition from real-time prediction. The rule assumes exact repeated pixels and the training cadence.

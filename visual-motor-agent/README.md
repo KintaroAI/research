@@ -11,6 +11,8 @@ How to work here: [`CLAUDE.md`](CLAUDE.md) · Options, tools and pitfalls by lin
 
 ## Current state (2026-12-22)
 
+[vm-00311](00311-retime/README.md) showed that recognizing a familiar rule can survive a change of speed. Repeating five observed pictures at a familiar cadence eliminated every false alarm. The visual key still used the original clock. With a second request before admitting a spare, this passed all 48 original and 70 of 126 transfer conditions. Twelve failures had perfect assignments and poor open lookup.
+
 [vm-00310](00310-ongoing/README.md) trained the three unannounced-switch policies on 47,963 consecutive windows. None passed using the visual lookup. At 24k Provisional reached 75.63% joint, 78.00% D and 60.50% food. Immediate admission stored A and motion together. Reading that control by suffix error passed the three late checks without changing the weights.
 
 [vm-00309](00309-entry/README.md) tested three starts on a fresh continuous stream. Provisional made seven errors in 42,693 pure examples per start and recovered within 31 ticks at all 170 switches. Wait24 also passed. An interruption produced ten abandoned selections. No weights changed.
@@ -962,6 +964,7 @@ of, reward. Then test whether that knowledge helps it learn the task.
 | [00308](00308-probation/README.md) | Activate a new writer before committing its key (task 00323). | Complete (2026-12-22, `exp/vm-00308`) | Two paired 48k orders. Provisional passed with all 174 switches recovered by 31 ticks in each order. None of its temporary assignments was abandoned. |
 | [00309](00309-entry/README.md) | Test admission on fresh continuous starts and a short interruption (task 00324). | Complete (2026-12-22, `exp/vm-00309`) | Fresh 48k stream, three starts and a one-action interruption. Wait24 and Provisional passed all four. Immediate commitment missed 7,491–7,497 pure examples on regular starts. |
 | [00310](00310-ongoing/README.md) | Acquire an additional rule with no supplied resets (task 00325). | Complete (2026-12-22, `exp/vm-00310`) | One A-first stream with 15,808 private values per slot. No visual lookup passed. D stayed under 80% for both delayed methods. With One, suffix error recovered motion, reaching 78.96% joint, 84.15% D and 58.11% food at 48k. |
+| [00311](00311-retime/README.md) | Test recognition of a familiar rule at a different speed (task 00326). | Complete, pending tag (2026-12-22) | One set of boards, 29 clocks and six orders. Retiming removed all 1,919 changed speed false alarms. Requiring confirmation too reduced assignment errors from 10,455 to 2,419. Only 70 of 126 changed conditions passed. No training. |
 
 ## Open Questions
 
