@@ -107,3 +107,13 @@ Clean feedback let this policy react quickly. During initial learning it made 77
 Wait for two consecutive challenger wins on the same opening before changing paths. Any intervening win by the incumbent, tie or low error clears that key's pending win. Still use the immediate evidence for training. The same 325 reversals of m/n feedback after 6k caused 325 false changes under one win and none under two. The latter required a second wrong forecast on each of 11 real switches. Overall live R/N errors after 6k fell from 5,378 to 354. The policies trained on identical examples and produced the same weights. Both sent 104 reversed R examples to N and omitted 221 reversed N examples. A reversal from R is a valid answer for N here.
 
 Equal numbers of misleading events and real changes in the final held-out stress test led to 1,536 letter errors each. Joint paired accuracy differed because one or two missed windows in the same pair cost the same score. With clean feedback one win cost half as many individual errors. No bursts were tested. A useful check would cluster the same number of misleading outcomes into runs of two or three.
+
+## vm-00273 · Bursts of misleading feedback
+
+[Report](../00273-bursts/README.md) · [Plan](../tasks/00288-bursts.md) · [Run](../00273-bursts/Makefile) · [Controller](../dev/confirm_model.py) · [Timing and recovery](../dev/bursts_live.py)
+
+Keep the vm-00272 corruption budget and turn isolated reversals into 65 doubles and 65 triples. The same key must collect one to four consecutive challenger wins. Credit stays immediate. Four stopped all 130 false switches after 6k. Compared with Two, live R/N errors fell from 5,554 to 706. All four runs learned identical weights. Each of 11 later genuine changes under Four cost four wrong forecasts, taking 128–208 rendered frames. Each training example includes 24–44 history frames plus eight target frames. A hundred examples and a hundred frames are very different allowances.
+
+In the held-out test, genuine changes were frequent. Four missed twice as many individual letters as One under bursts but got more paired cells completely correct. None reached 95% joint with burst feedback. In these tests, waiting has to outlast the entire burst to save errors on it. Otherwise the wait just moves some mistakes into the following clean period.
+
+Use bursts_data.py to generate the two masks and bursts_run.py to invoke the shared training, evaluation and scoring code. bursts_audit.py verifies held-out images. bursts_checks.py independently checks the stream, timing, selection and learning. bursts_media.py shows three events one decision at a time.

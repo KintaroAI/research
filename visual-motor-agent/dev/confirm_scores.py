@@ -28,8 +28,8 @@ def measure(path):
         return score(dict(data))
 
 
-def tables(out):
-    paths = [out/"pages"/(name+".npz") for name in NAMES]
+def tables(out, names=NAMES):
+    paths = [out/"pages"/(name+".npz") for name in names]
     if set(paths) != set((out/"pages").glob("*.npz")):
         raise ValueError("Missing or unexpected forecast archives")
     result = {}
@@ -41,9 +41,9 @@ def tables(out):
               "glyph errors", missed, flush=True)
 
     # Warm the immutable targets once before sharing them between workers.
-    record(NAMES[0], measure(paths[0]))
+    record(names[0], measure(paths[0]))
     with ThreadPoolExecutor(max_workers=3) as pool:
-        for name, row in zip(NAMES[1:], pool.map(measure, paths[1:]), strict=True):
+        for name, row in zip(names[1:], pool.map(measure, paths[1:]), strict=True):
             record(name, row)
     archive(out/"summary.json", result, False)
     return result

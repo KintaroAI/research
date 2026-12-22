@@ -15,7 +15,6 @@ import stream_audit as A
 
 
 RUNS = tuple((arm, t) for t in A.SAVES for arm in ("One", "Two"))
-ROWS = {f"{arm}{suffix}_{t}" for arm, t in RUNS for suffix in ("", "Noisy")}
 
 
 def check_noise(mask):
@@ -58,14 +57,15 @@ def check_shared(clean, stress, base_route, noisy_route, flips):
         require(not diff[~switch].any(), f"Same route gave different images on {key}")
 
 
-def forecasts(out, source, previous, labels, flips):
+def forecasts(out, source, previous, labels, flips, runs=RUNS):
+    rows = {f"{arm}{suffix}_{t}" for arm,t in runs for suffix in ("", "Noisy")}
     summary = json.loads((out/"summary.json").read_text())
     prior = json.loads((previous/"summary.json").read_text())
     with np.load(out/"routes.npz", allow_pickle=False) as file:
         routes = dict(file)
     with np.load(previous/"routes.npz", allow_pickle=False) as file:
         old_routes = {t: file[f"Hidden_{t}"] for t in A.SAVES if t <= 6000}
-    require(set(summary) == set(routes) == ROWS == {p.stem for p in (out/"pages").glob("*.npz")},
+    require(set(summary) == set(routes) == rows == {p.stem for p in (out/"pages").glob("*.npz")},
             "Missing or unexpected forecast archives")
     original = read_pages(source, "Budget")
     original["S"] = A.load_pages(previous, "Hidden_0")["S"]
@@ -89,9 +89,9 @@ def forecasts(out, source, previous, labels, flips):
         return int(np.count_nonzero(routes[base] != routes[noisy]))
 
     with ThreadPoolExecutor(max_workers=3) as pool:
-        for (arm, t), changes in zip(RUNS, pool.map(check, RUNS), strict=True):
+        for (arm, t), changes in zip(runs, pool.map(check, runs), strict=True):
             print(arm, t, "verified original truth and frozen pixels, route differences", changes, flush=True)
-    for arm in ("One", "Two", "OneNoisy", "TwoNoisy"):
+    for arm in sorted({arm+suffix for arm,_ in runs for suffix in ("", "Noisy")}):
         print(arm, "accuracy passes", [t for t in A.SAVES if A.accurate(summary[f"{arm}_{t}"])], flush=True)
 
 

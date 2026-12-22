@@ -18,7 +18,7 @@ class Choice(NamedTuple):
 
 def decide(required, slot, current, streak, frozen, spare, threshold):
     """Credit the observation immediately, but delay changing the stored choice."""
-    if required not in (1,2) or not 0 <= streak < required:
+    if required not in (1,2,3,4) or not 0 <= streak < required:
         raise ValueError("Invalid confirmation state")
     instant = revise(slot,current,frozen,spare,threshold)
     if instant.after == current:

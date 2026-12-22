@@ -96,7 +96,7 @@ def continuation(folder, required, source, stream, default, codec, found):
     torch.save(live.cpu(),folder/"live.pt")
 
 
-def train(out,source,cache,vision):
+def train(out,source,cache,vision, *, policies=REQUIRED):
     verify(source)
     folder = out/"Run"
     folder.mkdir(parents=True)
@@ -111,7 +111,7 @@ def train(out,source,cache,vision):
     found = scan(stream["z"],stream["length"],default["loss"],baseline,idle)
     if len(found["route"]) != TIMES[-1]:
         raise ValueError("Unexpected stream length")
-    for name,required in REQUIRED.items():
+    for name,required in policies.items():
         continuation(folder/name,required,source,stream,default,codec,found)
     info = dict(batch=4,rows=TIMES[-1],version=str(torch.__version__),
                 device=torch.cuda.get_device_name(),cuda=torch.version.cuda)

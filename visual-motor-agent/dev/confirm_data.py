@@ -62,14 +62,15 @@ def opposite(images):
     return changed.transpose(0,1,3,2,4).reshape(images.shape)
 
 
-def prepare(cache, vision, parent, source, previous):
+def prepare(cache, vision, parent, source, previous, *, train_mask=None, test_mask=None):
     import torch
     import stream_cache
 
     torch.use_deterministic_algorithms(True)
     old = json.loads((previous/"manifest.json").read_text())["Hidden"]
     dest = np.argsort(stream_data.order())
-    flip = noise()
+    flip = noise() if train_mask is None else train_mask
+    held_out = test_noise() if test_mask is None else test_mask
     truth = np.empty((len(flip),64,64), np.uint8)
     offset = 0
 
@@ -99,7 +100,7 @@ def prepare(cache, vision, parent, source, previous):
         if (old[k] != manifest[k]) != (k in ("train_N","train_R")):
             raise ValueError("Unexpected change in data")
     manifest["flips"] = dict(train=np.flatnonzero(flip).tolist(),
-                             test=np.flatnonzero(test_noise()).tolist())
+                             test=np.flatnonzero(held_out).tolist())
     (cache/"manifest.json").write_text(json.dumps(manifest,indent=2)+"\n")
 
 

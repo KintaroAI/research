@@ -85,6 +85,7 @@ entry (`grep -n 'vm-00150\|--move_img' notes/*.md`, or the Contents list at each
 | `notes/blocks.md` | vm-00154 on: `latent_wm.py --block` (a block of future frames in one pass), `--wide`, `--noise` and `score --passes`, `--echo`; a model's own zero (the repainted last frame); vm-00155: the block against SD at equal time, the cost of a tick alone and with the card full |
 | [Forecasts on Discs and Breakout](notes/forecast-worlds.md) | Matched comparisons of forecast models in vm-00161 through vm-00179, including the runs trained on both worlds |
 | [Cortical competition and routing](notes/cortical-routing.md) | Evidence, local signatures, sparse feedforward experts and learning in a changing world (vm-00206) |
+| [Ordered context and feedback](notes/ordered-context.md) | Evidence, recurrent state, competing readouts, interrupted streams and switching under misleading feedback from vm-00264 onward |
 | `notes/variety.md` | vm-00153 on: the watched disc world with variety (`env.renew`: a disc replaced now and then), how an exam and a home set are made for it, the tools of `exp_00153/scratch/` |
 | `notes/design-decisions.md` | Why the C++/CUDA agent is built as it is, the checkpoint header, what the CPU change of 2026-12-08 means for the build, the MuJoCo source build |
 | `notes/focus-log.md` | One paragraph per experiment from vm-00117 to vm-00152: the owner's words, what was run and found, what was proposed next. A record; new experiments do not add to it |

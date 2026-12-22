@@ -23,14 +23,14 @@ from stream_model import TIMES, routes_for
 
 
 @torch.inference_mode()
-def evaluate(out, source, cache, vision):
+def evaluate(out, source, cache, vision, *, policies=REQUIRED, test_mask=None):
     verify(source)
     dest = out/"pages"
     dest.mkdir()
     codec = shared_vision.load("cuda",folder=vision)
     inputs = load_data(cache,["test_"+k for k in ROWS])
     targets = outcomes(codec,True)
-    flip = np.flatnonzero(test_noise())
+    flip = np.flatnonzero(test_noise() if test_mask is None else test_mask)
     ix = torch.from_numpy(flip).cuda()
     observed = torch.from_numpy(opposite(targets["pixels"][ix].cpu().numpy())).cuda()
     altered = dict(pixels=observed,target=flat(codec.codes(observed)))
@@ -48,7 +48,7 @@ def evaluate(out, source, cache, vision):
     ids = order()
     routes, jobs = {}, []
     with ThreadPoolExecutor(max_workers=3) as pool:
-        for arm,required in REQUIRED.items():
+        for arm,required in policies.items():
             folder = out/"Run"/arm
             ctl = torch.load(folder/"controller.pt",map_location="cpu",weights_only=True)
             for t in TIMES:

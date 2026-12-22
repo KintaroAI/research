@@ -16,15 +16,17 @@ import stream_data
 from stream_model import TIMES, scan
 
 
-def check_stream(cache):
+def check_stream(cache, mask=None):
     stream_data.disjoint()
     views = load(cache,"views")
     stream = load(cache,"stream")
     truth = load(cache,"truth")
-    mask = confirm_data.noise()
+    if mask is None:
+        mask = confirm_data.noise()
+        require(np.diff(np.flatnonzero(mask)).min() >= 9, "Spacing")
     manifest = json.loads((cache/"manifest.json").read_text())
     require(np.flatnonzero(mask).tolist() == manifest["flips"]["train"], "Mask mismatch")
-    require(not mask[:6000].any() and np.diff(np.flatnonzero(mask)).min() >= 9, "Spacing")
+    require(not mask[:6000].any(), "Corrupted clean prefix")
     dest = np.argsort(stream_data.order())
     offset = 0
     for k,count in stream_data.COUNTS.items():
@@ -129,9 +131,10 @@ def compare_runs(out,previous):
     print("Different learning assignments", int((a != b).sum()))
 
 
-def check_evidence(evidence, clean, noisy):
+def check_evidence(evidence, clean, noisy, mask=None):
     a,b = evidence[clean],evidence[noisy]
-    mask = confirm_data.test_noise()
+    if mask is None:
+        mask = confirm_data.test_noise()
     require(np.isfinite(a).all() and np.isfinite(b).all(),"Nonfinite evaluation cost")
     np.testing.assert_array_equal(a[~mask],b[~mask])
     # Equivalent input and opposite answers in the original open R/N pair.
