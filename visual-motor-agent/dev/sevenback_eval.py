@@ -18,9 +18,9 @@ from trace_train import original
 from veto_eval import fingerprint
 
 
-def routes(out):
+def routes(out, arms=ARMS):
     result = {}
-    for arm in ARMS:
+    for arm in arms:
         with np.load(out/arm/"selection.npz") as data:
             np.testing.assert_array_equal(data["ticks"], np.asarray(TICKS, np.int64), strict=True)
             for w in WORLDS:
@@ -130,10 +130,10 @@ def gather(cache, world, names, choices):
 
 
 @torch.inference_mode()
-def evaluate(out, vision, discs, seventh, workers):
+def evaluate(out, vision, discs, seventh, workers, arms=ARMS):
     require(workers > 0, "Expected positive workers")
     torch.use_deterministic_algorithms(True)
-    readings = routes(out)
+    readings = routes(out, arms)
     state, _ = original(discs, 960000)
     frozen = state["weights"].numpy()
     codec, net = C.initial(vision, "cuda")
@@ -163,7 +163,7 @@ def evaluate(out, vision, discs, seventh, workers):
     with ThreadPoolExecutor(max_workers=workers) as pool:
         for i, tick in enumerate(TICKS):
             key = {w:v[i] for w, v in readings.items()}
-            for arm in ARMS:
+            for arm in arms:
                 for prefix, report in (("", ""), ("slow_", "permanent_")):
                     values = predictors(out/arm/f"{prefix}{tick}.npz", ids, frozen)
                     names = tuple(fingerprint(v) for v in values)

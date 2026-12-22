@@ -72,6 +72,10 @@ class Session(Temper):
         b.values = torch.cat((b.values, b.values[parent:parent+1]))
         self.check_storage()
 
+    def reduced_on_entry(self, j):
+        """By default, reduce the rate only when starting without moments."""
+        return self.cold
+
     @torch.no_grad()
     def switch(self, j):
         self.evicted = IDLE
@@ -84,7 +88,7 @@ class Session(Temper):
             self.active, self.run = j, 0
             if j != IDLE:
                 self.activate(j)
-            self.cold_rate = self.cold
+            self.cold_rate = self.reduced_on_entry(j)
             self.live.use_rate(COLD if self.cold_rate else C.LR)
         self.rate_log.append(self.cold_rate and j != IDLE)
 

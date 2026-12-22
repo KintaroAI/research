@@ -405,7 +405,7 @@ def unpack(data, name, anchor, base):
 def inventory(states, record, frozen):
     """Derive exactly the selected world and predictor pairs from the verified states."""
     views, private, anchors, prior = {}, {}, {}, set()
-    for arm in ARMS:
+    for arm in states:
         for b in (0, 1):
             for i, t in enumerate(TICKS):
                 names = []
