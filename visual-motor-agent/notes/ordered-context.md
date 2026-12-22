@@ -563,3 +563,7 @@ A full router that could refuse mismatches held D at 88.05% but rejected all 47,
 ## vm-00358 · The largest jump caught the first scramble but missed a later one
 
 [Report](../00358-peak/README.md). The largest one-tick jump delayed a false release on shuffled eight-frame clips from 75 to 2,859. Ordered still released at 75. Individually shuffled frames never released. Three small clip joins passed in one window. The router would confirm 1,184 shuffled updates. No training.
+
+## vm-00359 · A second block separated ordered motion from shuffled clips
+
+[Report](../00359-twice/README.md). Two consecutive qualifying blocks allocated the motion slot at tick 107 and withheld it across both 4,096-frame permutations. The shuffled clip block at 2,859 failed to repeat at 2,891. Ordered paid 32 ticks. Allocation only, with learning still to test.

@@ -11,6 +11,8 @@ How to work here: [`CLAUDE.md`](CLAUDE.md) · Options, tools and pitfalls by lin
 
 ## Current state (2026-12-22)
 
+[vm-00359](00359-twice/README.md) tested one bit of evidence on three known recordings. Two consecutive qualifying blocks allocated the motion slot at tick 107 and withheld it across both 4,096-frame permutations.
+
 [vm-00358](00358-peak/README.md) tested peak pixel change on known recordings. The largest one-tick jump delayed a false release on shuffled eight-frame clips from 75 to 2,859. Ordered still released at 75. Individually shuffled frames never released.
 
 [vm-00357](00357-presplit/README.md) reused the admission sum to delay changes to occupied keys. One temporary sum protected the keys before recruitment. It removed 13 unsafe additions on the combined recording and 563 on a familiar circuit. The old keys still adapted.
@@ -1034,6 +1036,7 @@ of, reward. Then test whether that knowledge helps it learn the task.
 | [00356](00356-smooth/README.md) | Does local continuity fix the false release? (task 00371). | Complete (2026-12-22, `exp/vm-00356`) | The groups preserved 3,584 adjacent steps. Ordered decisions were unchanged. No training. |
 | [00357](00357-presplit/README.md) | Protect keys while a full bank is still looking for a specialist (task 00372). | Complete (2026-12-22, `exp/vm-00357`) | No changed writers. All combined open lookups unchanged. On the familiar circuit 14 supplemental F lookups changed. No new training. |
 | [00358](00358-peak/README.md) | Does one large jump expose a shuffled sequence of clips? (task 00373). | Complete (2026-12-22, `exp/vm-00358`) | Three small clip joins passed in one window. The router would confirm 1,184 shuffled updates. No training. |
+| [00359](00359-twice/README.md) | Require two consecutive pieces of evidence before the exception (task 00374). | Complete, pending tag (2026-12-22) | The shuffled clip block at 2,859 failed to repeat at 2,891. Ordered paid 32 ticks. Allocation only, with learning still to test. |
 
 ## Open Questions
 
