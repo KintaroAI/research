@@ -1,6 +1,6 @@
 # vm-00296 · Can the router follow a rule change on the same board?
 
-**Complete, pending tag · 2026-12-22.** [Plan](../tasks/00311-handoffs.md) · [Streams](../dev/handoff_run.py) · [Measures](../dev/handoff_scores.py) · [Independent check](../dev/handoff_check.py) · [Makefile](Makefile)
+**Complete · 2026-12-22.** Source `exp/vm-00296` · [Plan](../tasks/00311-handoffs.md) · [Streams](../dev/handoff_run.py) · [Measures](../dev/handoff_scores.py) · [Independent check](../dev/handoff_check.py) · [Makefile](Makefile)
 
 **Guard changed writers 400 times for 400 hidden rule switches.** It delivered all 72,994 single-rule windows correctly. Nearest also got those right but switched 618 times. The practical risk lies in the other 12,374 examples. They straddled a change, and a learner that updates on every frame would train on all of them.
 
@@ -54,6 +54,8 @@ The verifier reconstructed all frames and input hashes, recomputed the 85,368 se
 export OUT="$(mktemp -d)"
 make test run
 ```
+
+A clean export of `exp/vm-00296` passed 40 tests. All result files, the chart and the video reproduced byte for byte.
 
 ## Next
 
