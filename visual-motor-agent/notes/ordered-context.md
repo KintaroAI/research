@@ -539,3 +539,7 @@ A full router that could refuse mismatches held D at 88.05% but rejected all 47,
 ## vm-00352 · The letter consistency test blocks motion
 
 [Report](../00352-motiongate/README.md). The consistency test that protected against shuffled letters rejected all 187 Breakout blocks in 6k ticks. Paddle stayed at 4.59% versus 71.09% with immediate release. A separate routing check through 48k rejected all 1,499 blocks including those first 187. Training and scoring stopped at 6k. The comparison used the vm-00337 arrival.
+
+## vm-00353 · Distance from familiar keys lets motion through
+
+[Report](../00353-isolate/README.md). Requiring strong separation from all old keys as an alternative to letter consistency let Breakout enter at tick 75. Paddle reached 71.09% at 6k and the late minimum was 70.70%. Ball prediction failed. The known motion run retained 47,872 Breakout updates. All 11 mixed E steps rolled back. The letter comparisons checked decisions only.
