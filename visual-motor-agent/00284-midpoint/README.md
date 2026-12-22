@@ -1,6 +1,6 @@
 # vm-00284 · Read the middle of an expected display
 
-**Complete, pending tag · 2026-12-22.** [Plan](../tasks/00299-midpoint.md) · [Model](../dev/midpoint_model.py) · [Scoring](../dev/midpoint_scores.py) · [Verification](../dev/midpoint_check.py) · [Makefile](Makefile)
+**Complete · 2026-12-22.** Source `exp/vm-00284` · [Plan](../tasks/00299-midpoint.md) · [Model](../dev/midpoint_model.py) · [Scoring](../dev/midpoint_scores.py) · [Verification](../dev/midpoint_check.py) · [Makefile](Makefile)
 
 **The Combined method got all 13,349 conflicting cells right at +7 on the familiar seven-frame schedule. Both timing corrections failed the transfer criterion.** At five frames per display, combining the two corrections reduced joint accuracy to 26.16%. The prediction time and the length of the hold matter.
 
@@ -69,6 +69,8 @@ Run from this directory using the project CPU environment and the vm-00222, vm-0
 export OUT="$(mktemp -d)"
 make test run
 ```
+
+A clean export of `exp/vm-00284` passed 72 tests. All result files, the chart and the video reproduced byte for byte.
 
 ## Next
 

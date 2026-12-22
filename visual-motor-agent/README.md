@@ -877,7 +877,7 @@ of, reward. Then test whether that knowledge helps it learn the task.
 | [00279](00279-suffix/README.md) | Two frozen specialists compared on the observed last eight frames (task 00294). | Complete (2026-12-21, `exp/vm-00279`) | Prediction error on observed frames reached 86.32% joint versus 22.69% shuffled and at most 0.55% from one checkpoint. The informed control tied it on letters. Both predictors were frozen. |
 | [00282](00282-crossing/README.md) | Follow actual changes between letter rules in one continuous stream (task 00297). | Complete (2026-12-22, `exp/vm-00282`) | One win was best in all six settings. In rapid short reversals, One missed 1,022.93 letters per 8,192 and Provisional missed 1,991.65. The informed choice missed none. |
 | [00283](00283-alignment/README.md) | Fill an incomplete clip with a predicted hold (task 00298). | Complete (2026-12-22, `exp/vm-00283`) | Repeating the newest image to complete a clip hurt age-zero joint accuracy and increased stream mistakes. The conditional version preserved food. A fixed three-frame repeat cut food to 0.68%. |
-| [00284](00284-midpoint/README.md) | Read a representative frame for each predicted display (task 00299). | Complete, pending tag (2026-12-22) | All 13,349 familiar +7 conflicts correct, but none of the 3,810 two-change conflicts on the five-frame clock. Neither readout passed both new durations. |
+| [00284](00284-midpoint/README.md) | Read a representative frame for each predicted display (task 00299). | Complete (2026-12-22, `exp/vm-00284`) | All 13,349 familiar +7 conflicts correct, but none of the 3,810 two-change conflicts on the five-frame clock. Neither readout passed both new durations. |
 
 ## Open Questions
 
