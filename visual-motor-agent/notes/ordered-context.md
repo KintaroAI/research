@@ -363,3 +363,9 @@ Retiming eliminated all 1,919 changed speed false alarms. Retime Two passed 48/4
 [Report](../00312-aligned/README.md). `aligned_inputs.py` chooses the existing 24-frame retimed predictor input as the source of the writer key if eligible. Otherwise keep the ordinary first 24 frames. `aligned_run.py` compares both against the exact same familiarity marks. Open lookup sees raw 24-frame histories. Set TEMPO to vm-00305 and PRIOR to vm-00311.
 
 This raised changed speed passes from 70/126 to 126/126 on both sets. The fresh writer had zero mistakes. The earlier boards still had 116 isolated A errors across the original and changed schedules. Check this in continuous time before using it as a training rule. It assumes exact repeated pictures and a known display cadence.
+
+## vm-00313 · Display jitter and continuous switching
+
+[Report](../00313-drift/README.md). `drift_inputs.py` changes the durations of the same boards from vm-00309, retaining total time and all motion frames. It shares one frozen forecast for each repeated tuple of five source indices. `drift_run.py` applies Probe to the familiarity signal only and Aligned to the writer key as well. Base both on the most recent 38 frames. Keep the real last 32 frames for scoring assignments and the actual first 24 of those for Live and Probe keys.
+
+A-first jitter mistakes fell from 13,305 to 10 of 42,693 pure windows with Probe and seven with Aligned. Both passed all starts. The simpler Probe meets the criterion here. Keep Aligned in mind for independent episodes. No weights changed in this comparison.
