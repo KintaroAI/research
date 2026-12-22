@@ -333,3 +333,9 @@ Delay is measured eight ticks later than in vm-00298. Radius retained all pure a
 [Report](../00307-patience/README.md). `patience_run.py` delays recruitment and updates the existing winner during the wait. The count resets when an existing slot wins directly. `patience_check.py` reconstructs the earlier baseline and checks all deferred and accepted choices. `patience_media.py` separates the first mixed recovery from sustained hits after the motion onset. PRIOR is vm-00306.
 
 Sixteen requests passed only with D first. A-first gave the third slot 61 mixed examples and zero pure ones. At 32 the 12 consecutive errors were all held choices on the first motion visit. At one and eight requests the early recoveries occurred on mixed examples and masked poor pure accuracy.
+
+## vm-00308 · Provisional assignments
+
+[Report](../00308-probation/README.md). `probation_run.py` activates a temporary writer at a request but withholds updates to key sums and counts until the 32nd consecutive request. Predictions remain frozen. The output `held` records these temporary assignments in Provisional and deferred openings in the delay controls. `probation_check.py` verifies every path. `probation_media.py` shows the distinction between activation and commitment. PRIOR is vm-00306, DELAY vm-00307.
+
+Both Provisional and a shorter delay of 24 passed in both orders. The longest pure error run fell from 12 to one for Provisional. All 62 provisional assignments per order led to a permanent slot. If requests end early, real learning would leave changes to the tentative slot.
