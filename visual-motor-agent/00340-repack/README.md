@@ -1,6 +1,6 @@
 # vm-00340 · A sixth world within the previous storage budget
 
-**Complete, pending tag · 2026-12-22.** [Plan](../tasks/00355-repack.md) · [Router](../dev/repack_route.py) · [Training](../dev/repack_train.py) · [Evaluation](../dev/repack_eval.py) · [Checks](../dev/repack_check.py) · [Makefile](Makefile)
+**Complete · 2026-12-22.** Source `exp/vm-00340` · [Plan](../tasks/00355-repack.md) · [Router](../dev/repack_route.py) · [Training](../dev/repack_train.py) · [Evaluation](../dev/repack_eval.py) · [Checks](../dev/repack_check.py) · [Makefile](Makefile)
 
 **The new specialist learned F while D kept its old answers.** At 6k, paired accuracy on the three changed successors reached 85.86%, up from 5.92% with refusal alone. It held at 85.42% after 48k. The trade was to give up the optimizer histories of two other specialists and leave their predictions available.
 
@@ -61,6 +61,8 @@ make test run CARD=1
 ```
 
 Use END=6000 in a separate empty output directory for the screen. The default runs 48k.
+
+A clean export of `exp/vm-00340` matched the source manifest and passed 347 tests. We checked the reproduction commands and regenerated the chart and video byte for byte from the audited results. This tag check used the saved measurements.
 
 ## Next
 
