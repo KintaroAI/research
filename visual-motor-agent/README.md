@@ -1006,7 +1006,7 @@ of, reward. Then test whether that knowledge helps it learn the task.
 | [00346](00346-moments/README.md) | Does the child need learned optimizer statistics? (task 00361). | Complete (2026-12-22, `exp/vm-00346`) | Committed D+F at 250 was 26.41% with reset state, 80.80% with the old clock, 61.53% after adding the second moment and 61.31% with the full history. |
 | [00347](00347-decoy/README.md) | Can a brief unstructured stream spend the last specialist? (task 00362). | Complete (2026-12-22, `exp/vm-00347`) | Forcing the new predictor on F scored zero on conflicts. D retained 86.35% on the same cells. A run of rejections alone was insufficient evidence for recruitment. |
 | [00348](00348-cohere/README.md) | Require agreement among rejected observations before spending a slot (task 00363). | Complete (2026-12-22, `exp/vm-00348`) | 4,928 F updates retained, no mixed or wrong commits. The extra sum costs 16,384 temporary bytes. The disturbance informed the design, so transfer remains open. |
-| [00349](00349-uneven/README.md) | Short interruptions and long absences across six worlds (task 00364). | Complete, pending tag (2026-12-22) | Each of four writers retained 7,072 new steps. Five aborted cold starts evicted no optimizer. All 453 mixed writes rolled back. Ball at most 1/1,005 late. |
+| [00349](00349-uneven/README.md) | Short interruptions and long absences across six worlds (task 00364). | Complete (2026-12-22, `exp/vm-00349`) | Each of four writers retained 7,072 new steps. Five aborted cold starts evicted no optimizer. All 453 mixed writes rolled back. Ball at most 1/1,005 late. |
 
 ## Open Questions
 

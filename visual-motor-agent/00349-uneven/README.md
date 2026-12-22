@@ -1,6 +1,6 @@
 # vm-00349 · Unequal visits favor gentler restarts
 
-**Complete, pending tag · 2026-12-22.** [Plan](../tasks/00364-uneven.md) · [Stream](../dev/uneven_inputs.py) · [Routing](../dev/uneven_route.py) · [Rates](../dev/uneven_train.py) · [Audit](../dev/uneven_check.py) · [Makefile](Makefile)
+**Complete · 2026-12-22.** Source `exp/vm-00349` · [Plan](../tasks/00364-uneven.md) · [Stream](../dev/uneven_inputs.py) · [Routing](../dev/uneven_route.py) · [Rates](../dev/uneven_train.py) · [Audit](../dev/uneven_check.py) · [Makefile](Makefile)
 
 **The smaller restart rate helped on a second schedule.** Quarter raised the lowest late live paddle score from 67.29% to 77.15% and the mean from 74.80% to 79.44%. Every late check passed for both live and committed predictions. But all eight trainable visits of 64 or 96 ticks retained no weight updates.
 
@@ -66,6 +66,8 @@ make test run CARD=1
 ```
 
 END=6000 in a separate output directory runs the short screen.
+
+A clean export of `exp/vm-00349` matched the source manifest and passed 390 tests. We checked the reproduction commands and regenerated the chart and video byte for byte from the audited results. This tag check used the saved measurements.
 
 ## Next
 
