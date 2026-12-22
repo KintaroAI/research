@@ -527,3 +527,7 @@ A full router that could refuse mismatches held D at 88.05% but rejected all 47,
 ## vm-00349 · Unequal visits favor gentler restarts
 
 [Report](../00349-uneven/README.md). Under 60 unequal visits the quarter rate on cold starts raised the late paddle minimum from 67.29% to 77.15%. Both readers passed every late check. No 64- or 96-tick visit retained a weight update. Five real interruptions preserved both prior histories. Live paddle averaged 79.44% versus 74.80%.
+
+## vm-00350 · Saving a slot through 4,096 shuffled ticks
+
+[Report](../00350-shuffles/README.md). The guard preserved the last slot through 4,096 shuffled ticks. After 6,000 F ticks paired D+F reached 85.94% versus 5.92% with immediate recruitment. All pure shuffled windows were refused. One pure F entered the D key. The F trajectory matched the shorter disturbance.
