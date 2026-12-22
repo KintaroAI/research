@@ -1,6 +1,6 @@
 # vm-00374 · A smaller switching margin spared the D model but cost the original A specialist
 
-**Complete, pending tag · 2026-12-22.** [Plan](../tasks/00389-alarmgap.md) · [Training and alarm](../dev/alarmgap.py) · [Schedule](../dev/fivegap.py) · [Scoring](../dev/five_eval.py) · [Audit](../dev/five_check.py) · [Movie](../dev/five_media.py) · [Makefile](Makefile)
+**Complete · 2026-12-22.** Source `exp/vm-00374` · [Plan](../tasks/00389-alarmgap.md) · [Training and alarm](../dev/alarmgap.py) · [Schedule](../dev/fivegap.py) · [Scoring](../dev/five_eval.py) · [Audit](../dev/five_check.py) · [Movie](../dev/five_media.py) · [Makefile](Makefile)
 
 After 240,000 motion ticks, the original D model still scored 88.32% under the 10% rule. Under the 25% rule it scored 2.83%. The 10% rule passed every group requirement by using a different model for A. Neither policy kept both original letter specialists intact.
 
@@ -113,6 +113,8 @@ make test run CARD=0
 ```
 
 Use an empty output directory. Training, open scoring, an independent audit and the video run in order. The audit's --replay checks saved updates without training the evaluated predictors. The alarm log uses zero-based model IDs and one-based episodes. The tables start at T1.
+
+A clean export of `exp/vm-00374` matched the source manifest and passed 170 tests. We checked the reproduction commands and regenerated the chart and video byte for byte from the audited results. This tag check used the saved measurements.
 
 ## Next
 
