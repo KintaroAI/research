@@ -11,89 +11,13 @@ How to work here: [`CLAUDE.md`](CLAUDE.md) · Options, tools and pitfalls by lin
 
 ## Current state (2026-12-22)
 
-[vm-00361](00361-arrivals/README.md) tested eight later sections of the same court recording. Relaxing one motion threshold admitted all eight ordered arrivals at tick 107. The original passed seven of eight by 500. Neither allocated a slot on shuffled clips.
+**Continual learning at capacity.** [Session summary, vm-00320 to vm-00362](00362-sooner/SESSION.md) · [Local movies and charts](/home/user/data/research/visual-motor-agent/exp_00362/router-v1.html)
 
-[vm-00360](00360-recover/README.md) measured learning after a noisy arrival. After 4,096 shuffled frames, the router waited 1,067 ordered ticks. Paddle recovered to 71.09% live and 71.00% committed. The 500-tick deadline failed.
+- [Refusing a poor match](00320-veto/README.md) preserved D at 88.05% instead of 6.70%, but the model failed to learn the new world. [Confirming updates after another block](00328-buffer/README.md) protected the weights during switches.
+- [One shared Transformer, six worlds](00351-journey/README.md) used four private vectors and two saved optimizer histories. After 4,096 scrambled ticks it reached 80.54% paired D+F in 500 F ticks. Both readers passed the six late floors across 60 unequal visits. The ball still failed. [Protecting keys before recruitment](00357-presplit/README.md) separately removed 13 unsafe additions without changing those assignments.
+- [Eight pairs of motion arrivals](00361-arrivals/README.md) showed faster decisions without early releases on the shuffled clips. [vm-00362](00362-sooner/README.md) tested actual training on a harder transition. On the same shuffled-to-ordered movie, Breakout training began at ordered tick 683 instead of 1,067. Paddle reached 71.58%, but the 500-tick target and ball prediction still failed.
 
-[vm-00359](00359-twice/README.md) tested one bit of evidence on three known recordings. Two consecutive qualifying blocks allocated the motion slot at tick 107 and withheld it across both 4,096-frame permutations.
-
-[vm-00358](00358-peak/README.md) tested peak pixel change on known recordings. The largest one-tick jump delayed a false release on shuffled eight-frame clips from 75 to 2,859. Ordered still released at 75. Individually shuffled frames never released.
-
-[vm-00357](00357-presplit/README.md) reused the admission sum to delay changes to occupied keys. One temporary sum protected the keys before recruitment. It removed 13 unsafe additions on the combined recording and 563 on a familiar circuit. The old keys still adapted.
-
-[vm-00356](00356-smooth/README.md) tested a time-sensitive admission rule. Local continuity stopped all 127 individually shuffled blocks. A shuffle of eight-frame groups got the slot at 75, just like the real movie.
-
-[vm-00355](00355-scramble/README.md) tested which property the motion slot recognizes. Chronological Breakout got a slot at tick 75. Shuffling the identical images got one at 43. Distance from old keys can make disorder look like a stronger candidate.
-
-[vm-00354](00354-shortstay/README.md) tested a smaller first block on brief visits. Earlier first confirmation kept eight updates in each of four 96-tick visits. None survived at 64 ticks. Mean live paddle changed by just +0.03 points.
-
-[vm-00353](00353-isolate/README.md) tested a second way to qualify for scarce space. Requiring strong separation from all old keys as an alternative to letter consistency let Breakout enter at tick 75. Paddle reached 71.09% at 6k and the late minimum was 70.70%. Ball prediction failed.
-
-[vm-00352](00352-motiongate/README.md) tested transfer of the letter consistency requirement to motion. The consistency test that protected against shuffled letters rejected all 187 Breakout blocks in 6k ticks. Paddle stayed at 4.59% versus 71.09% with immediate release.
-
-[vm-00351](00351-journey/README.md) combined refusal, recruitment, guarded memory and optimizer replacement. After 4,096 shuffled ticks the router learned F alongside five older skills. Paired D+F reached 80.54% in 500 F ticks and 86.09% after 60 visits. All nine late checks passed. Ball 1/1,005 at the end.
-
-[vm-00350](00350-shuffles/README.md) tested a sixteenfold longer disturbance. The guard preserved the last slot through 4,096 shuffled ticks. After 6,000 F ticks paired D+F reached 85.94% versus 5.92% with immediate recruitment.
-
-[vm-00349](00349-uneven/README.md) checked optimizer restarts on an unequal schedule. Under 60 unequal visits the quarter rate on cold starts raised the late paddle minimum from 67.29% to 77.15%. Both readers passed every late check. No 64- or 96-tick visit retained a weight update.
-
-[vm-00348](00348-cohere/README.md) tested a consistency requirement before allocating a specialist. Requiring rejected observations to agree saved the last specialist for F. Nine blocks were rejected before recruitment at tick 343. D+F reached 85.94% versus 5.92% on the identical stream.
-
-[vm-00347](00347-decoy/README.md) tested whether a brief unpredictable stream can waste a slot. A 256-tick shuffled prelude took the last specialist at tick 44. It retained 32 updates on shuffles, then trained on no F-only window. Paired D+F fell to 5.92% versus 85.86% on the clean arrival.
-
-[vm-00346](00346-moments/README.md) isolated the step counter from learned optimizer statistics. The fastest F learner copied D weights and its step counter while resetting both moments. Paired D+F first cleared 60% at tick 150. All four conditions finished at 85.83% committed.
-
-[vm-00345](00345-temper/README.md) stabilized the six-world return stream. Reducing the learning rate on cold restarts raised the worst late paddle score from 68.07% to 75.88%. All four specialists kept learning and both readers cleared every late floor.
-
-[vm-00344](00344-intact/README.md) verified protection on the original F arrival. A fresh run kept D’s key and weights exactly while refusing every F-only training update. Paired D+F remained 5.99%. Protecting memory alone did not teach the rule.
-
-[vm-00343](00343-guard/README.md) confirmed routing keys after a second block of updates. Delaying routing changes removed all 302 mixed key contributions on the six-world return without changing any forecast. On arrival it blocked 76 wrong contributions to D and changed some F reads.
-
-[vm-00342](00342-inherit/README.md) separated inherited parameters from optimizer state. A close relative learned faster with its parent’s optimizer history as well as its weights. The first paired 60% readings were 250 ticks with both, 500 with only weights and 3k from the fixed reference.
-
-[vm-00341](00341-resident/README.md) tested reactivation across six worlds. Four specialists took turns using two optimizer histories. Each retained 7,040 correct updates with no mixed commits. Live paddle accuracy dipped to 68.07% at 32k while committed accuracy stayed above 70%.
-
-[vm-00340](00340-repack/README.md) recruited F while keeping the existing storage limit. Reusing two idle optimizer histories paid for a sixth world. D+F on the three changed letters reached 85.86% at 6k and 85.42% at 48k. Two private predictors became read-only.
-
-[vm-00339](00339-nearby/README.md) tested a nearby letter rule with no spare capacity. The full bank protected D and failed to learn a sixth rule that differs on three letters. It accepted 76 isolated histories into the D key without a single pure F update.
-
-[vm-00338](00338-circuit/README.md) returned to all five worlds with balanced directed changes. The live model cleared all five floors through 60 changes of world at late readings. The committed copy missed the paddle floor once. None of 415 mixed updates became permanent.
-
-[vm-00337](00337-relative/README.md) tested relative competition during reading and writing. Admitting a clear winner raised paddle accuracy from 16.41% to 71.09% at 6k with three adjustable vectors and a frozen prediction option. All five floors held through 48k. The ball still failed.
-
-[vm-00336](00336-cede/README.md) tested capacity reuse without another adjustable vector. Giving the familiar slot back to the frozen predictor freed it for Breakout at tick 43. Only 64 pure updates survived. Paddle reached 16.41%, below copying, so the test stopped at 6k.
-
-[vm-00335](00335-offset/README.md) tested earlier snapshots with the same pending storage. Taking the pending copy after eight updates preserved 88 updates across 11 of 12 short visits, with zero mixed commits. Mean paired accuracy changed by +0.06 points.
-
-[vm-00334](00334-radiusread/README.md) tested the existing write cutoff during visual readout. Falling back from weak specialist matches to the familiar slot gained 3.44, 3.58 and 7.36 points of mean paired A+D across three schedules. This required no retraining or extra predictor pass.
-
-[vm-00333](00333-interleave/README.md) tested an empty router on balanced changes in order and duration. Changing visit order cost 0.27 points of mean A+D and varying duration cost another 3.78. All three schedules passed all late floors, but no 96-tick visit retained any update.
-
-[vm-00332](00332-fresh/README.md) reset all slots to vm-00241 and learned the router on the stream. An empty router discovered four keys using three private vectors. It learned D and E and kept all four floors at every late reading. Early visual lookup missed A even when its predictor remained accurate.
-
-[vm-00331](00331-distill/README.md) tested synthetic rehearsal on the weaker pooled key. Synthetic teacher rehearsal recovered 2.78 to 3.46 points of mean food accuracy when the router refused pure motion windows. Rolling the teacher forward fell short of the extra point required.
-
-[vm-00330](00330-contest/README.md) tested layer competition within the shared slot. Splitting the six writable blocks between A and motion lost 4.65 points of mean food accuracy against unrestricted sharing. Reversing the assignment also fell short. Full sharing remains the preferred baseline.
-
-[vm-00329](00329-twokeys/README.md) kept four signatures behind three trainable private vectors. Two compact keys restored motion learning in all twelve visits while sharing one slot with A. With three slots the model reached 85.15% A+D, 89.17% D, 88.78% E and 59.03% food at 48k. All seven late readings passed. Mean food trailed the four-slot learner by 0.90 points.
-
-[vm-00328](00328-buffer/README.md) tested an active copy with a pending block and committed slots. Delaying permanent updates by one 32-update block kept D at 89.17% and E at 88.78% at 48k with both banks. None of the 367 mixed updates survived. At 6k D rose from 32.32% in the immediate control to 89.01%. The three-slot bank still refused every pure Discs window.
-
-[vm-00327](00327-return/README.md) returned to all four worlds over 48k ticks with continued learning. On return, 19 updates spanning a D-to-E switch dropped D from 89.03% to 32.32%. Both banks still found D’s slot on every history. The three-slot bank also rejected all 11,628 pure Discs windows.
-
-[vm-00326](00326-retire/README.md) recycled a position for E after combining two familiar centers. Three occupied slots could cover four worlds when the motion slot took over A. The planned loss ratio retired the motion slot instead and failed the food criterion. The reversed control held 82.28% paired A+D, 88.05% D, 88.64% E and 60.84% food at 48k.
-
-[vm-00325](00325-tolerance/README.md) let the writer admit keys up to 0.05 below its high-error center’s mean match. With four slots and 0.05 tolerance, the model reached 81.03% E by 3k. At 48k it held 88.05% D, 88.64% E, 83.92% paired A+D and 60.84% food. All seven late readings passed.
-
-[vm-00324](00324-reserve/README.md) applied the adaptive cutoff to a new slot. A spare learned for 32 ticks and then its own cutoff rose above 0.98. Every E history found the new slot, but E stayed at 1.00% from tick 500 through 6k. D held at 88.05%.
-
-[vm-00323](00323-bound/README.md) compared full-bank admission cutoffs. A cutoff based on a slot’s average similarity protected D at 88.05% on a new letter rule. It refused all 6,000 windows and left E at 6.30%. A fixed 0.5 cutoff learned E at 87.91% and left D at 3.75%.
-
-[vm-00322](00322-synapse/README.md) tested importance against a matched random mask. Freezing the highest-ranked half of D’s private weights left 4.23% D after 6k ticks on E, compared with 4.45% for a random half. Both learned E. Every D and E history still retrieved the same slot at 6k.
-
-[vm-00321](00321-vacant/README.md) tested a fourth private slot on sustained mismatches. A spare slot recruited on tick 33 held D at 88.05% and learned the Breakout paddle (73.34% at 48k). It hit zero of 1,005 balls at 48k. Every recorded old skill matched refusal alone.
-
-[vm-00320](00320-veto/README.md) tested refusal when every compatible slot scores below 0.5. A full router that could refuse mismatches held D at 88.05% but rejected all 47,999 subsequent Breakout windows. Paddle accuracy stayed at 1.86%. On the old training stream the same static gate admitted all single-world A and D windows and 99.91% of Discs.
+The strongest results come from fixed vision and a frozen shared predictor on open recordings. Combining the key and motion policies, generalization to new worlds and the next capacity limit remain open. The [progress table](#progress) and [ordered-context notes](notes/ordered-context.md) retain the individual experiments.
 
 [vm-00319](00319-breakout/README.md) tested Breakout as a fourth world with three slots. Watching Breakout for 48k ticks reduced D from 88.05% to 6.70%. The model predicted 75.29% of paddles and 0 of 1,005 balls within two pixels at +8. D had already fallen to 11.35% by 12k while the router was still finding the correct slot on every D history.
 
@@ -1043,6 +967,7 @@ of, reward. Then test whether that knowledge helps it learn the task.
 | [00359](00359-twice/README.md) | Require two consecutive pieces of evidence before the exception (task 00374). | Complete (2026-12-22, `exp/vm-00359`) | The shuffled clip block at 2,859 failed to repeat at 2,891. Ordered paid 32 ticks. Allocation only, with learning still to test. |
 | [00360](00360-recover/README.md) | Will waiting for a second block still let motion be learned? (task 00375). | Complete (2026-12-22, `exp/vm-00360`) | All 4,896 retained writes were correct. Eleven mixed signatures remained in the E key. Zero ball hits at the end. |
 | [00361](00361-arrivals/README.md) | How often does the two-block rule miss a real arrival? (task 00376). | Complete (2026-12-22, `exp/vm-00361`) | The median wait fell from 283 to 107. Fourteen shuffled blocks qualified alone, none in consecutive pairs. No training. |
+| [00362](00362-sooner/README.md) | Does earlier release improve actual recovery on the same movie? (task 00377). | Complete, pending tag (2026-12-22) | 4,096 shuffled and 6,000 ordered ticks. No shuffled or mixed weight update retained. Paddle +6.54 points early, +0.49 at the end. Ball 0/1,005. |
 
 ## Open Questions
 

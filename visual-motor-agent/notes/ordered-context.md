@@ -575,3 +575,7 @@ A full router that could refuse mismatches held D at 88.05% but rejected all 47,
 ## vm-00361 · A less restrictive motion test admitted all eight arrivals at tick 107
 
 [Report](../00361-arrivals/README.md). Relaxing one motion threshold admitted all eight ordered arrivals at tick 107. The original passed seven of eight by 500. Neither allocated a slot on shuffled clips. The median wait fell from 283 to 107. Fourteen shuffled blocks qualified alone, none in consecutive pairs. No training.
+
+## vm-00362 · Earlier motion learning after a shuffled movie
+
+[Report](../00362-sooner/README.md). On the same shuffled-to-ordered movie, Breakout training began at ordered tick 683 instead of 1,067. Paddle reached 71.58%, but the 500-tick target and ball prediction still failed. 4,096 shuffled and 6,000 ordered ticks. No shuffled or mixed weight update retained. Paddle +6.54 points early, +0.49 at the end. Ball 0/1,005. [Summary of all 43 full-router experiments](../00362-sooner/SESSION.md).
