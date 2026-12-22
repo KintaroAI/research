@@ -11,6 +11,8 @@ How to work here: [`CLAUDE.md`](CLAUDE.md) · Options, tools and pitfalls by lin
 
 ## Current state (2026-12-22)
 
+[vm-00333](00333-interleave/README.md) tested an empty router on balanced changes in order and duration. Changing visit order cost 0.27 points of mean A+D and varying duration cost another 3.78. All three schedules passed all late floors, but no 96-tick visit retained any update.
+
 [vm-00332](00332-fresh/README.md) reset all slots to vm-00241 and learned the router on the stream. An empty router discovered four keys using three private vectors. It learned D and E and kept all four floors at every late reading. Early visual lookup missed A even when its predictor remained accurate.
 
 [vm-00331](00331-distill/README.md) tested synthetic rehearsal on the weaker pooled key. Synthetic teacher rehearsal recovered 2.78 to 3.46 points of mean food accuracy when the router refused pure motion windows. Rolling the teacher forward fell short of the extra point required.
@@ -956,6 +958,7 @@ of, reward. Then test whether that knowledge helps it learn the task.
 | [00330](00330-contest/README.md) | Let familiar keys compete for writable layers (task 00345). | Complete (2026-12-22, `exp/vm-00330`) | Seed 342, same two-key stream. Mean food 54.05% for Ranked, 51.90% for Reverse, 58.71% for unrestricted. Both assignments met the absolute floors but neither improved on sharing. |
 | [00331](00331-distill/README.md) | Can predictions from imagined contexts protect old motion? (task 00346). | Complete (2026-12-22, `exp/vm-00331`) | Seed 342. Seven late food scores averaged 54.29% without rehearsal, 57.07% with random codes and 57.75% with rollout. The four-key replay-free method reached 58.71%. |
 | [00332](00332-fresh/README.md) | Can four signatures emerge without an inherited router? (task 00347). | Complete (2026-12-22, `exp/vm-00332`) | Seed 342, no replay. Empty allocated at 63, 1053, 2032 and 3043. At 48k, 81.03% A+D, 89.42% D, 88.43% E and 57.76% food. No mixed update became permanent. |
+| [00333](00333-interleave/README.md) | Stress the order and duration of return visits (task 00348). | Complete, pending tag (2026-12-22) | Seed 348. Mean late A+D 82.20% Fixed, 81.93% Shuffled and 78.16% Jitter. Zero mixed commits. Jitter scored 85.52% with suffix-based lookup. |
 
 ## Open Questions
 

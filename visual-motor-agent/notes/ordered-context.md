@@ -459,3 +459,7 @@ A full router that could refuse mismatches held D at 88.05% but rejected all 47,
 ## vm-00332 · Can an empty router find four keys for three slots?
 
 [Report](../00332-fresh/README.md). An empty router discovered four keys using three private vectors. It learned D and E and kept all four floors at every late reading. Early visual lookup missed A even when its predictor remained accurate. At 3k, 621 of 896 A histories went to D, but the first slot still scored 88.76%. Letting all private vectors predict the observed suffix gave 85.64% mean late A+D versus 77.65% by visual lookup.
+
+## vm-00333 · Does the order or length of a visit matter?
+
+[Report](../00333-interleave/README.md). Changing visit order cost 0.27 points of mean A+D and varying duration cost another 3.78. All three schedules passed all late floors, but no 96-tick visit retained any update. The 504-tick visit to the fifth A board also retained nothing. None of the 809 applied mixed windows reached committed weights. The controls share boards and within-world motion, with new visit lengths changing the letter cycle counts.
