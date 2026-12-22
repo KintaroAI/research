@@ -135,24 +135,30 @@ def save_snapshot(folder,tick,trainers,full):
     tmp.rename(folder/f"{tick}.npz")
 
 
-def train(out,arm,vision,discs,tape):
+def train(out,arm,vision,discs,tape,*,selection=None,saves=SAVES,moments=()):
     check_schedule(PLAN)
     frames = read_tape(tape,True)
     require(hashlib.sha256(frames).hexdigest()==TAPE_DIGEST,"Wrong extended tape")
-    n = copies(arm)
+    n = copies(arm) if selection is None else selection["counts"].shape[-1]
+    if selection is not None:
+        picks = selection["chosen"]
+        require(picks.shape==(len(PLAN),) and picks.dtype==np.uint8 and picks.max()<n,
+                "Invalid writer schedule")
     codec,trainers,source = initialize(vision,discs,n)
     visual = {k:v.cpu() for k,v in codec.state_dict().items()}
     folder = out/arm
     folder.mkdir(parents=True,exist_ok=False)
-    info = dict(arm=arm,source=source,seed=1,visits=VISITS,saves=SAVES,base_sha256=shared_vision.SHA256,
+    info = dict(arm=arm,source=source,seed=1,visits=VISITS,saves=saves,base_sha256=shared_vision.SHA256,
                 frames_sha256=TAPE_DIGEST,prior_updates=PRIOR,model=codec.cfg,lr=T.M.LR,
                 torch=str(torch.__version__),cuda=torch.version.cuda,device=torch.cuda.get_device_name())
+    if selection is not None:
+        np.savez(folder/"selection.npz",**selection)
     if arm in MARGINS:
         info["margin"] = MARGINS[arm]
     (folder/"info.json").write_text(json.dumps(info,indent=2)+"\n")
     rng = generator(arm)
     chosen = np.empty(len(PLAN),np.uint8)
-    scores = np.empty((len(PLAN),n,2),np.float32)
+    scores = np.empty((len(PLAN),n,2),np.float32) if selection is None else None
     hashes = np.empty((len(PLAN),32),np.uint8)
     losses = trainers[0].bank.rows.new_empty((len(PLAN),469,2))
     ends = set(500*np.cumsum([v[2] for v in VISITS]))
@@ -162,8 +168,11 @@ def train(out,arm,vision,discs,tape):
         x = data.frames(*task,frames)
         hashes[i] = np.frombuffer(hashlib.sha256(x).digest(),np.uint8)
         batch = torch.from_numpy(x).cuda()
-        scores[i] = evidence(codec,trainers,batch[:24].clone())
-        winner = choose(arm,scores[i],rng,int(chosen[i-1]) if i else None)
+        if selection is None:
+            scores[i] = evidence(codec,trainers,batch[:24].clone())
+            winner = choose(arm,scores[i],rng,int(chosen[i-1]) if i else None)
+        else:
+            winner = int(picks[i])
         chosen[i] = winner
         frozen = [(t.bank,t.bank.rows.clone()) for j,t in enumerate(trainers) if j!=winner]
         for j in range(469):
@@ -174,13 +183,14 @@ def train(out,arm,vision,discs,tape):
             count = int((chosen[:i+1]==j).sum())*469
             require(count==t.count and t.bank.steps.item()==PRIOR+count,"Wrong clock")
         tick = (i+1)*500
-        if tick in SAVES:
+        if tick in saves:
             check_base(codec,visual)
             require(torch.isfinite(losses[:i+1]).all().item(),"Invalid update loss")
-            save_snapshot(folder,tick,trainers,tick in ends)
-        if tick in SAVES or tick%10000==0:
+            save_snapshot(folder,tick,trainers,tick in ends or tick in moments)
+        if tick in saves or tick%10000==0:
             print(arm,tick,[t.count for t in trainers],round(time.monotonic()-start,2),"seconds",flush=True)
-    np.savez(folder/"training.npz",sha256=hashes,chosen=chosen,scores=scores,losses=losses.cpu().numpy())
+    extra = {} if scores is None else dict(scores=scores)
+    np.savez(folder/"training.npz",sha256=hashes,chosen=chosen,losses=losses.cpu().numpy(),**extra)
 
 
 if __name__=="__main__":

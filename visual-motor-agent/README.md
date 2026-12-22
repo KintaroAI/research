@@ -11,6 +11,8 @@ How to work here: [`CLAUDE.md`](CLAUDE.md) · Options, tools and pitfalls by lin
 
 ## Current state (2026-12-22)
 
+[vm-00291](00291-writers/README.md) found that 469 misplaced updates cut forced D from 89.02% to 27.71%. It stayed there for 226k ticks, then reached 88.62% in one episode back on D. Guard changed one of 1,632 assignments and raised average joint across the four visit ends from 71.05% to 86.43%. Its 0.05 preference was chosen after seeing this example.
+
 [vm-00294](00294-rates/README.md) raised only the learning rate of the 15,808 private vector parameters. Triple passed from 12k and Ten from 3k, compared with 48k at the old rate. Ten reached 86.15% joint, 89.11% D and 55.91% food by 24k. Its own A score was only 6.51% at 96k. The original predictor was still essential.
 
 [vm-00285](00285-margin/README.md) kept the previous writer unless a competitor reduced observed error by more than 25%. Mean visit-end joint rose from 47.04% to 81.45%. All 40 readings from tick 500 passed. The 50% sensitivity run had a minimum of 86.24% joint on this one stream, with a narrow margin at the first handoff.
@@ -906,6 +908,7 @@ of, reward. Then test whether that knowledge helps it learn the task.
 | [00288](00288-interval/README.md) | Infer timing from one complete interval on fresh boards (task 00303). | Complete (2026-12-22, `exp/vm-00288`) | One observed interval raised the eight-horizon mean from 76.72% to 100% at duration ten. It lost 11.83 points on alternating durations. Keep the regular result only. |
 | [00289](00289-keys/README.md) | Use channel correlations to call just one trained predictor (task 00304). | Complete (2026-12-22, `exp/vm-00289`) | Only seven disagreements on 2,816 histories after 24 examples. Lag scored 86.18% joint, within 0.57 points of comparing all three predictors. The order criterion failed. |
 | [00290](00290-spread/README.md) | Allocate unused slots by similarity to visual activity (task 00305). | Complete (2026-12-22, `exp/vm-00290`) | One disputed episode in the original sequence. Only four of twelve order and phase conditions passed. This screens assignments without training the predictors. |
+| [00291](00291-writers/README.md) | Measure the cost of one misplaced episode (task 00306). | Complete, pending tag (2026-12-22) | Spread and Guard, three full copies, one seed, 816k ticks. One misplaced A episode cost 61.31 points of D. Guard prevented it and passed every reading from 24k. Both exceeded 86% joint at the last reading. |
 | [00292](00292-centering/README.md) | Remove persistent visual activity before recruiting (task 00307). | Complete (2026-12-22, `exp/vm-00292`) | Both changes lost the four previous passes. Local missed at least 210 of 1,632 assignments in every condition, Delta at least 478. |
 | [00294](00294-rates/README.md) | Raise the rate for 15,808 writable parameters (task 00309). | Complete (2026-12-22, `exp/vm-00294`) | Two faster rates, one seed, 96k D ticks and no replay. Ten first passed at 3k and reached 86.64% joint by 96k. Both rates passed at 24k, 48k and 96k. The learner was assigned in advance. |
 

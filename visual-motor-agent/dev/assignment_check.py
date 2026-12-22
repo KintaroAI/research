@@ -27,7 +27,7 @@ def grid(rule,i):
     return np.random.default_rng([241 if rule=="A" else 255,1,i]).permutation(16).astype(np.uint8)
 
 
-def stream(tape):
+def stream(tape,saves=train.SAVES):
     """Use separate implementations of the cycles, board equivalence and renderer."""
     tape = np.load(tape,mmap_mode="r",allow_pickle=False)
     require(hashlib.sha256(tape).hexdigest()==train.TAPE_DIGEST,"Wrong Discs stream")
@@ -46,7 +46,7 @@ def stream(tape):
                 seen.add(key)
                 x = C.C.pixels(C.pages(rule,board))[(np.arange(500)//7)%16]
             t = 500*len(hashes)
-            if t in train.SAVES:
+            if t in saves:
                 replay[t] = x.copy()
             hashes.append(np.frombuffer(hashlib.sha256(x).digest(),np.uint8))
     return np.stack(hashes),replay
@@ -128,12 +128,12 @@ def replay(codec,net,x,w,m,step,reference):
     return M.flat(net.parameters()).cpu().numpy()
 
 
-def states(folder,n,discs,codec,net,episodes,trace):
+def states(folder,n,discs,codec,net,episodes,trace,saves=train.SAVES,verify_evidence=True):
     chosen,scores,losses = trace
     state,_ = original(discs,960000)
     prior = state["updates"]
     prev = expected = None
-    for t in train.SAVES:
+    for t in saves:
         i = t//500
         with np.load(folder/f"{t}.npz") as f:
             w,steps = f["weights"],f["steps"]
@@ -155,13 +155,16 @@ def states(folder,n,discs,codec,net,episodes,trace):
             expected = None
         if t in episodes:
             x = episodes[t]
-            np.testing.assert_array_equal(evidence(codec,net,w,x),scores[i],strict=True)
+            if verify_evidence:
+                np.testing.assert_array_equal(evidence(codec,net,w,x),scores[i],strict=True)
             if t in OPENINGS:
                 j = chosen[i]
                 expected = w.copy()
                 expected[j] = replay(codec,net,x,w[j],m[j],steps[j],losses[i])
         prev = w,counts
-    print(folder.name,"checked all clocks, 40 decisions from pixels and 4 complete opening episodes")
+    print(folder.name,"checked all clocks and 4 complete opening episodes")
+    if verify_evidence:
+        print(folder.name,"checked",len(episodes),"decisions from pixels")
 
 
 def standard(folder,source,losses):

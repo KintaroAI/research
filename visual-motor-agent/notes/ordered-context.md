@@ -243,3 +243,9 @@ Quarter gained 34.41 mean joint points with all 40 readings from 500 ticks passi
 [Report](../00294-rates/README.md). `rates.py` runs Triple (0.00009) and Ten (0.00030) through the Vectors trainer with a learning rate argument. Keep 0.00003 for prior comparisons. `rates_check.py` compares forecasts and scores with the two archived controls and applies the predeclared tie rule. `rates_media.py` displays the original and the competing trained forecasts. Set VISION, DISCS and PARENT to the archives from vm-00222, vm-00241 and vm-00287.
 
 Ten first passed at 3k and cleared all later readings. At 24k it gave 86.15% joint, 89.11% D and 55.91% food. Keep the frozen original available for A and motion. The alternate view alone dropped to 6.51% A and 0.05% food at 96k.
+
+## vm-00291 · One misplaced episode
+
+[Report](../00291-writers/README.md). `writer_train.py` precomputes frozen Lag decisions from vm-00290. Guard keeps the previous occupied writer within 0.05. `writer_eval.py` uses Key for independent visual lookup. Auto in the test files is the separate suffix selector. `writer_check.py` checks 43 readings, including both edges of the disputed 469 updates at 349,500 and 350,000.
+
+Spread lost 61.31 points of forced D after one A episode went to the wrong copy. D stayed at 27.71% until the first episode back on D. Guard changed just that assignment, held 89.02% D through A and cleared every joint, D and food threshold from 24k. Score inside each absence. Looking only at the final 816k reading hides the loss.

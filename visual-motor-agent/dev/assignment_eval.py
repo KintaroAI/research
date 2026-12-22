@@ -124,7 +124,7 @@ def read(path,n):
     return choices,pixels
 
 
-def scores(choices,pixels,targets):
+def scores(choices,pixels,targets,keys=None):
     """Auto sees only observation errors. Informed uses forced test scores per world."""
     n = len(pixels["A"])
     cache = {}
@@ -148,6 +148,8 @@ def scores(choices,pixels,targets):
         return cache[key]
 
     rows = {"Auto":measure(choices)}
+    if keys is not None:
+        rows["Key"] = measure(keys)
     forced = FORCED[:n]
     for i,name in enumerate(forced):
         rows[name] = measure({w:np.full_like(a,i) for w,a in choices.items()})
@@ -156,13 +158,14 @@ def scores(choices,pixels,targets):
     return rows
 
 
-def score(folder,ticks,n,workers):
+def score(folder,ticks,n,workers,selection=None):
     targets = cross_scores.targets()
     cross_discs.cases()  # Warm the common read-only recording cache before creating threads.
 
     def one(tick):
         path = folder/f"test_{tick}.npz"
-        rows = scores(*read(path,n),targets)
+        keys = None if selection is None else selection[tick]
+        rows = scores(*read(path,n),targets,keys)
         archive(path.with_suffix(".json"),rows,False)
         return tick,rows["Auto"]["pct"]
 
