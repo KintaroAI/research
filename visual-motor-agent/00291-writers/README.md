@@ -1,6 +1,6 @@
 # vm-00291 · One mistake during 1,632 episodes
 
-**Complete, pending tag · 2026-12-22.** [Plan](../tasks/00306-writers.md) · [Writer](../dev/writer_train.py) · [Evaluation](../dev/writer_eval.py) · [Checks](../dev/writer_check.py) · [Makefile](Makefile)
+**Complete · 2026-12-22.** Source `exp/vm-00291` · [Plan](../tasks/00306-writers.md) · [Writer](../dev/writer_train.py) · [Evaluation](../dev/writer_eval.py) · [Checks](../dev/writer_check.py) · [Makefile](Makefile)
 
 **Sending one episode of A to the D predictor dropped its D accuracy from 89.02% to 27.71%.** It stayed there for the remaining 226,000 ticks of A. A small preference for the previous writer changed exactly one decision in the whole run. That preserved D at 89.02% throughout A. One episode back on D restored D to 88.62%, so a final score alone would have missed the failure.
 
@@ -48,6 +48,8 @@ Use the project CPU and CUDA environments, vm-00222, vm-00241, the vm-00243 Disc
 export OUT="$(mktemp -d)"
 make test run CARD=0
 ```
+
+A clean export of `exp/vm-00291` passed 125 tests. Starting with the saved checkpoints and traces, it reproduced every open forecast file, score, chart and video byte for byte. It also replayed the first 469 updates of each visit in each arm with a separate optimizer. It replayed the entire disputed episode as well. The rest of the training stream was not run twice.
 
 ## Next
 
