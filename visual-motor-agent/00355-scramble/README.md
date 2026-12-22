@@ -1,6 +1,6 @@
 # vm-00355 · The router spent its motion slot sooner on shuffled frames
 
-**Complete, pending tag · 2026-12-22.** [Plan](../tasks/00370-scramble.md) · [Permutation](../dev/scramble_inputs.py) · [Decisions](../dev/scramble_route.py) · [Audit](../dev/scramble_check.py) · [Makefile](Makefile)
+**Complete · 2026-12-22.** Source `exp/vm-00355` · [Plan](../tasks/00370-scramble.md) · [Permutation](../dev/scramble_inputs.py) · [Decisions](../dev/scramble_route.py) · [Audit](../dev/scramble_check.py) · [Makefile](Makefile)
 
 **The new release rule failed.** Given the same 4,096 images, it allocated a specialist at tick 75 in chronological order and tick 43 in random order. Only two of the 4,095 shuffled transitions preserved consecutive source frames. The rule could recognize a different visual scene even when its motion had been scrambled.
 
@@ -45,6 +45,8 @@ make test run CARD=1
 ```
 
 The comparison runs on CPU.
+
+A clean export of `exp/vm-00355` matched the source manifest and passed 133 tests. We checked the reproduction commands and regenerated the chart and video byte for byte from the audited results. This tag check used the saved measurements.
 
 ## Next
 

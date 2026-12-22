@@ -1024,7 +1024,7 @@ of, reward. Then test whether that knowledge helps it learn the task.
 | [00352](00352-motiongate/README.md) | Does a criterion developed on letters also admit motion? (task 00367). | Complete (2026-12-22, `exp/vm-00352`) | The best motion block reached 0.97651, below even the lower letter reference of 0.97888. All 11 mixed weight updates rolled back. No pure update was accepted. |
 | [00353](00353-isolate/README.md) | Admit a coherent block far from all known keys (task 00368). | Complete (2026-12-22, `exp/vm-00353`) | The new exception changed none of 142 earlier letter decisions. All three paths used the same F suffix. This comparison reused the recordings that informed the design. |
 | [00354](00354-shortstay/README.md) | Save the first eight updates of a short visit (task 00369). | Complete (2026-12-22, `exp/vm-00354`) | 28,320 correct steps kept. No mixed step retained. Evictions rose from 16 to 19. All six late floors held for both readers. |
-| [00355](00355-scramble/README.md) | Does isolated motion get a slot even in a random order? (task 00370). | Complete, pending tag (2026-12-22) | Only two original adjacencies survived. The router would confirm 3,648 shuffled steps. Decision test only. |
+| [00355](00355-scramble/README.md) | Does isolated motion get a slot even in a random order? (task 00370). | Complete (2026-12-22, `exp/vm-00355`) | Only two original adjacencies survived. The router would confirm 3,648 shuffled steps. Decision test only. |
 
 ## Open Questions
 
