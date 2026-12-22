@@ -11,6 +11,8 @@ How to work here: [`CLAUDE.md`](CLAUDE.md) · Options, tools and pitfalls by lin
 
 ## Current state (2026-12-22)
 
+[vm-00372](00372-livefive/README.md) tested actual forecasts from five full Transformers without reset or change signals
+
 [vm-00371](00371-distinctfive/README.md) removed exact initialization ties among the five competing Transformers
 
 [vm-00370](00370-fivegap/README.md) extended the motion visit tenfold in the five-Transformer comparison
@@ -995,6 +997,7 @@ of, reward. Then test whether that knowledge helps it learn the task.
 | [00369](00369-threeskills/README.md) | Require the original writer to retain its skill (task 00384). | Complete (2026-12-22, `exp/vm-00369`) | Only two of five full Transformers trained with the alarm. Both policies passed the deployed tests. Only the alarm protected the original A writer. Its lowest late joint score was 81.08%. |
 | [00370](00370-fivegap/README.md) | Can five predictors keep their letter skills through 240k Discs ticks? (task 00385). | Complete (2026-12-22, `exp/vm-00370`) | After 240k Discs, joint was 82.54% Greedy and 86.42% with a 25% margin. Both passed throughout the planned checks. D remained isolated. A lost backups. |
 | [00371](00371-distinctfive/README.md) | Start with five different pretrained Transformers (task 00386). | Complete (2026-12-22, `exp/vm-00371`) | Without identical copies, late joint stayed at least 85.95% and 86.11%. Both chose the same D specialist. Greedy switched 53 times against three with a 25% margin. |
+| [00372](00372-livefive/README.md) | Five full Transformers on 170 hidden world changes (task 00387). | Complete, pending tag (2026-12-22) | Greedy made 236 handoffs and Quarter 164. Greedy ended at 69.58% A. Quarter dropped to 7.09% A at 24k and recovered. Both failed the full set of checks. |
 
 ## Open Questions
 

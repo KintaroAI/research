@@ -615,3 +615,7 @@ A full router that could refuse mismatches held D at 88.05% but rejected all 47,
 ## vm-00371 · Five different starting checkpoints still produce a D specialist
 
 [Report](../00371-distinctfive/README.md). Different points along the same vm-00241 trajectory. T5 learned D in both arms, while all four other models retained A. Greedy kept its most-used A writer above 87% until A practice resumed. Quarter switched too late for that writer. Both D specialists fell below the food floor eventually.
+
+## vm-00372 · Accurate live forecasts can conceal severe loss of an old skill
+
+[Report](../00372-livefive/README.md). Every 16 ticks all five issue a 24-to-8 forecast, scored on arrival before choosing the current writer. Seed 324. There were 5,270 mixed training windows. Greedy T3 went from 86.80% D to zero with 1,955 pure D writes and 125 mixed windows. Pure live forecasts and final scores are insufficient retention tests.
