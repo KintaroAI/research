@@ -551,3 +551,7 @@ A full router that could refuse mismatches held D at 88.05% but rejected all 47,
 ## vm-00355 · The router spent its motion slot sooner on shuffled frames
 
 [Report](../00355-scramble/README.md). Chronological Breakout got a slot at tick 75. Shuffling the identical images got one at 43. Distance from old keys can make disorder look like a stronger candidate. Only two original adjacencies survived. The router would confirm 3,648 shuffled steps. Decision test only.
+
+## vm-00356 · Local continuity works until entire clips are shuffled
+
+[Report](../00356-smooth/README.md). Local continuity stopped all 127 individually shuffled blocks. A shuffle of eight-frame groups got the slot at 75, just like the real movie. The groups preserved 3,584 adjacent steps. Ordered decisions were unchanged. No training.
