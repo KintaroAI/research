@@ -1,6 +1,6 @@
 # vm-00347 · A shuffled prelude consumes the last specialist
 
-**Complete, pending tag · 2026-12-22.** [Plan](../tasks/00362-decoy.md) · [Inputs](../dev/decoy_inputs.py) · [Routing](../dev/decoy_route.py) · [Training](../dev/decoy_train.py) · [Audit](../dev/decoy_check.py) · [Makefile](Makefile)
+**Complete · 2026-12-22.** Source `exp/vm-00347` · [Plan](../tasks/00362-decoy.md) · [Inputs](../dev/decoy_inputs.py) · [Routing](../dev/decoy_route.py) · [Training](../dev/decoy_train.py) · [Audit](../dev/decoy_check.py) · [Makefile](Makefile)
 
 **After 256 ticks of random pages the model had no room to learn F.** It had already allocated its only new specialist at tick 44. That specialist retained 32 updates on the shuffled pages. No F-only example reached training. The final paired D+F score was 5.92%, compared with 85.86% for the same 6k F exposures after a clean arrival.
 
@@ -46,6 +46,8 @@ make test run CARD=1
 ```
 
 The comparison uses matched F exposures, so the two main checkpoints here are at 756 and 6,256 total ticks.
+
+A clean export of `exp/vm-00347` matched the source manifest and passed 358 tests. We checked the reproduction commands and regenerated the chart and video byte for byte from the audited results. This tag check used the saved measurements.
 
 ## Next
 
