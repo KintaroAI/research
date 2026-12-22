@@ -1,6 +1,6 @@
 # vm-00365 · Which mattered more on return, optimizer history or learning rate?
 
-**Complete, pending tag · 2026-12-22.** [Plan](../tasks/00380-ratepair.md) · [Training](../dev/ratepair_train.py) · [Scoring](../dev/ratepair_eval.py) · [Audit](../dev/ratepair_check.py) · [Video](../dev/ratepair_media.py) · [Makefile](Makefile)
+**Complete · 2026-12-22.** Source `exp/vm-00365` · [Plan](../tasks/00380-ratepair.md) · [Training](../dev/ratepair_train.py) · [Scoring](../dev/ratepair_eval.py) · [Audit](../dev/ratepair_check.py) · [Video](../dev/ratepair_media.py) · [Makefile](Makefile)
 
 **Keep one optimizer history for now.** On this seven-world stream, applying the smaller learning rate on more returns raised mean live Breakout paddle accuracy by **3.46 percentage points** while keeping up to five histories. At those same rates, keeping five histories instead of one changed accuracy by **−0.29 points**. The extra memory did not earn the three-point gain we required.
 
@@ -116,6 +116,8 @@ make test run CARD=1
 ```
 
 The Makefile trains Matched and verifies the archived controls. Its optimizer replay is an independent check that never updates the trained model.
+
+A clean export of `exp/vm-00365` matched the source manifest and passed 183 tests. We checked the reproduction commands and regenerated the chart and video byte for byte from the audited results. This tag check used the saved measurements.
 
 ## Next
 
