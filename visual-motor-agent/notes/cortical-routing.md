@@ -37,3 +37,7 @@ Use a single scene containing two independently moving objects. Keep their appea
 Compare dense prediction, a fixed sparse signature and a learned gate. Include a stable random assignment with similar utilization to distinguish the value of similarity from the value of partitioning. [Hash Layers](https://proceedings.neurips.cc/paper_files/paper/2021/file/92bf5e6240737e0326ea59846a83e076-Paper.pdf) found that deliberately grouping related inputs could underperform a random assignment in a language model. Keep active width, replay origins and update budgets matched. Report stored capacity separately.
 
 Score each object at +8, +16 and +32, both correct together, earlier-world retention, reassignment at a crossing, and accuracy lost when removing a selected branch. Track spontaneous and forced choices, effective number of experts, distinct branches touched per batch, optimizer steps, latency and memory. A visually attractive sparse code is useful here only if one of forecast quality, retention or measured cost improves.
+
+## Follow-up on sequence and feedback
+
+[Ordered context in a thalamocortical loop](ordered-context.md) examines the roles of cortical output and feedback, with a [read-only analysis of vm-00263](../00264-routing/README.md).

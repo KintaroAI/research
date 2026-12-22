@@ -11,6 +11,8 @@ How to work here: [`CLAUDE.md`](CLAUDE.md) · Options, tools and pitfalls by lin
 
 ## Current state (2026-12-21)
 
+[vm-00264](00264-routing/README.md) examined the frozen vm-00263 forecasts. At the first frame of a new grid the two simultaneous outputs reached 4.93% joint accuracy at +7 and 51.18% at +8 on the same targets. A directed match between earlier clips separated all letter conflicts. Its raw patch version transferred poorly to Discs.
+
 [vm-00263](00263-fragments/README.md) met the joint goal without stored episodes by using a frozen predictor to rearrange current patches. Joint accuracy reached 86.16% at 24k and 85.99% at 48k. The student recovered from early forgetting. The worlds share their objects and timing.
 
 [vm-00262](00262-dream/README.md) tested latent rollouts from a frozen predictor with no stored old episodes. Joint accuracy reached only 0.67% at 24k. The student learned D and retained food localization.
@@ -821,6 +823,7 @@ of, reward. Then test whether that knowledge helps it learn the task.
 | [00261](00261-fourth/README.md) | Seed 1 from vm-00241, one A window per four D updates at 0.0000075, 24k D ticks plus confirmation at 48k (task 00276). | Complete (2026-12-21, `exp/vm-00261`) | Joint, D and food passed at 24k (61.56%, 88.78%, 48.34%) and 48k (74.93%, 87.96%, 47.46%). Shift fell to 10.58% at 500 before recovering. |
 | [00262](00262-dream/README.md) | Seed 1 from vm-00241, one synthetic latent update per four live updates at 0.0000075, 24k D ticks (task 00277). | Complete (2026-12-21, `exp/vm-00262`) | At 24k joint accuracy was 0.67% against 61.56% with old examples. D and food reached 88.30% and 53.03%. No extension. |
 | [00263](00263-fragments/README.md) | Seed 1 from vm-00241, one reconstructed update per four D updates at 0.0000075, 24k D ticks plus a 48k confirmation (task 00278). | Complete (2026-12-21, `exp/vm-00263`) | Joint, D and food passed at 24k (86.16%, 88.67%, 50.88%) and 48k (85.99%, 87.97%, 51.22%). The first frame after a change remains difficult. |
+| [00264](00264-routing/README.md) | Read-only study of the vm-00263 seed 1 student at 48k, with ordered patch matches and two simultaneous horizons (task 00279). | Complete, pending tag (2026-12-21) | Earlier clip matches separated all 13,349 letter conflicts. Age-zero joint was 4.93% at +7 and 51.18% at +8 for the same targets. Patch reassignment reduced error on changed Discs patches by just 1.37% versus copying. |
 
 ## Open Questions
 
