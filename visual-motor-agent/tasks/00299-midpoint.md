@@ -1,0 +1,13 @@
+# Task 00299 · Can one predicted image stand for a stable interval?
+
+In [vm-00283](../00283-alignment/README.md), predicting three initial copies of the board improved the input clip but still left us asking for the output at a transition. Use the same inferred interval to choose where to read a future image. Neither elapsed time nor the next observation is supplied.
+
+## One mechanism
+
+Keep the two frozen predictors, the original suffix choice and the two input variants Raw and Alignment. For each variant compare its original readout against the following operation on the same forecasts. Detect a regular display only after two complete equal intervals of at least four frames between visible changes. Infer its duration and the current age from the most recent change. For targets expected before the next change, copy the last observation. For every later target, select the predicted image closest to the center of its inferred display interval. Use the later middle for even durations. Clamp to the available model outputs. Account for any repeated frames already appended by Alignment. Without a detected period return the original forecast. No image from beyond the 24 observations is available. No training, waiting, visual cue or world label.
+
+## Comparison
+
+Keep the 128 open boards and seven ages from vm-00283. Include all phases of five- and nine-frame displays of the same boards as transfer tests, untrained durations here. Use A and D accuracy at all eight horizons and joint accuracy at +7 where the two correct answers differ. Report conflict denominators and distinguish two changes from one or zero changes. Record control accuracy, motion at +8 on the four open Discs recordings, age-zero joint at +7 and errors at other ages. Check vm-00283 reference scores. Use a different rapid short draw from vm-00282 (draw 1), four starting boards and all seven display ages for the continuous test. Switch using each method's previous +7 winner and compare with the informed choices. Never use the closed exam.
+
+Advance a midpoint readout for the familiar cadence if it gains at least 30 points at age zero, loses at most one point for all other ages together, keeps food within one point, lowers total continuous misses and improves mean accuracy across the eight horizons and both rules. Compare with its own input control and Raw. Call it transferable only if the same readout also gains at least five points in eight-horizon mean compared with Raw on both unseen durations, with no more than one point lost in +7 joint on either. The same 128 boards and timing experiments informed the hypothesis. This is an exploratory transfer check.

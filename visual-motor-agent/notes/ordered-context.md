@@ -177,3 +177,9 @@ Provisional beat Supported in at least 75% of draws at each pace with short burs
 [Report](../00283-alignment/README.md). `alignment_run.py` checks for two equal complete display intervals, pads the current display to four copies and counts the padding against the forecast horizon. `alignment_scores.py` tests +7 letters, all eight horizons, motion +8 and the first rapid short draw of vm-00282. `alignment_check.py` and `alignment_media.py` audit and illustrate the time correspondence. Use `make run` with VISION, SOURCE, PARENT and CROSSING pointing to vm-00222, vm-00250, vm-00279 and vm-00282.
 
 Conditional repetition left Discs unchanged but worsened the first displayed frame. At age zero, the target at +7 becomes the fourth model prediction after adding three copies. Both correspond to a transition. The right specialist alone is insufficient there.
+
+## vm-00284 · A single forecast per inferred interval
+
+[Report](../00284-midpoint/README.md). `midpoint_model.py` reads the output step nearest the estimated middle of each future display, with and without input alignment. `midpoint_scores.py` compares against vm-00283 and checks transfer to five and nine frames. `midpoint_check.py` reconstructs the times, predicts a subset and recounts the measures. `midpoint_media.py` shows how a shifted input provides a model prediction beyond the original +8. Use VISION, SOURCE, PARENT and CROSSING from vm-00222, vm-00250, vm-00283 and vm-00282 respectively.
+
+Both corrections together reached 13,349 of 13,349 at +7 on the familiar seven-frame displays. The mean across eight horizons rose on the two unseen durations. The joint scores fell enough to fail the transfer criterion. None of the four methods got any of the faster two-change conflicts right.
