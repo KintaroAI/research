@@ -1,6 +1,6 @@
 # vm-00353 · Distance from familiar keys lets motion through
 
-**Complete, pending tag · 2026-12-22.** [Plan](../tasks/00368-isolate.md) · [Release](../dev/isolate_route.py) · [Training](../dev/cede_train.py) · [Scoring](../dev/cede_eval.py) · [Audit](../dev/isolate_check.py) · [Makefile](Makefile)
+**Complete · 2026-12-22.** Source `exp/vm-00353` · [Plan](../tasks/00368-isolate.md) · [Release](../dev/isolate_route.py) · [Training](../dev/cede_train.py) · [Scoring](../dev/cede_eval.py) · [Audit](../dev/isolate_check.py) · [Makefile](Makefile)
 
 **The new exception opened a slot for Breakout at tick 75.** Paddle accuracy reached 71.09% by 6k, up from 4.59% with the strict rule. All seven late readings passed the paddle and old-skill floors. Ball prediction still failed.
 
@@ -81,6 +81,8 @@ make test run CARD=1
 ```
 
 Use END=6000 in a fresh output directory to repeat the early screen.
+
+A clean export of `exp/vm-00353` matched the source manifest and passed 336 tests. We checked the reproduction commands and regenerated the chart and video byte for byte from the audited results. This tag check used the saved measurements.
 
 ## Next
 
