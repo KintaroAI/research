@@ -1,6 +1,6 @@
 # vm-00270 · Can a predictor recognize a returning rule?
 
-**Complete, pending tag · 2026-12-21.** [Plan](../tasks/00285-stream.md) · [Previous experiment](../00269-start/README.md) · [Makefile](Makefile)
+**Complete · 2026-12-21.** Source `exp/vm-00270` · [Plan](../tasks/00285-stream.md) · [Previous experiment](../00269-start/README.md) · [Makefile](Makefile)
 
 **Yes, when each rule has a distinctive opening.** Without switch notifications the controller recruited two branches from their first four failed examples and chose the right branch on the first window of all 18 returns to those rules. Once a branch had reached 95% on a block, every later visit began with a perfect first pair, before any update on that visit. Every scored pixel on the five older tasks stayed unchanged.
 
@@ -111,6 +111,8 @@ export CACHE="$OUT/features"
 make test run
 (cd ../dev && ./venv/bin/python stream_returns.py --out "$OUT" --cache "$CACHE")
 ```
+
+A clean export of `exp/vm-00270` passed 26 tests. The cached inputs, every model and optimizer checkpoint, training traces, 18 forecast archives, scores, routing statistics, live forecasts, chart and video reproduced byte for byte. The CPU audit also passed.
 
 ## Next
 
