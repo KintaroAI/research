@@ -1,6 +1,6 @@
 # vm-00362 · Earlier motion learning after a shuffled movie
 
-**Complete, pending tag · 2026-12-22.** [Plan](../tasks/00377-sooner.md) · [Matched input and router](../dev/sooner_route.py) · [Trainer](../dev/recover_train.py) · [Evaluation](../dev/recover_eval.py) · [Audit](../dev/sooner_check.py) · [Makefile](Makefile)
+**Complete · 2026-12-22.** Source `exp/vm-00362` · [Plan](../tasks/00377-sooner.md) · [Matched input and router](../dev/sooner_route.py) · [Trainer](../dev/recover_train.py) · [Evaluation](../dev/recover_eval.py) · [Audit](../dev/sooner_check.py) · [Makefile](Makefile)
 
 **The faster rule let Breakout training start 384 ticks earlier. It still missed the 500-tick target.** The wait fell from 1,067 to 683 chronological observations. The largest measured live paddle advantage was 6.54 points. It shrank to 0.49 points by the end. No shuffled or mixed weight update became permanent.
 
@@ -57,6 +57,8 @@ make test run CARD=1
 ```
 
 The generated router-v1.html gallery uses relative paths to the other local experiment archives. The trial itself needs only the listed dependencies.
+
+A clean export of `exp/vm-00362` matched the source manifest and passed 227 tests. We checked the reproduction commands and regenerated the chart and video byte for byte from the audited results. This tag check used the saved measurements.
 
 ## Next
 
