@@ -1,6 +1,6 @@
 # vm-00334 · Let the familiar predictor handle uncertain reads
 
-**Complete, pending tag · 2026-12-22.** [Plan](../tasks/00349-radiusread.md) · [Fallback](../dev/radiusread_eval.py) · [Checks](../dev/radiusread_check.py) · [Makefile](Makefile)
+**Complete · 2026-12-22.** Source `exp/vm-00334` · [Plan](../tasks/00349-radiusread.md) · [Fallback](../dev/radiusread_eval.py) · [Checks](../dev/radiusread_check.py) · [Makefile](Makefile)
 
 **The same weights answered more questions correctly.** Mean paired A+D rose by 3.44 points on Fixed, 3.58 on Shuffled and 7.36 on Jitter. The fallback made one prediction per history and matched the late paired scores of comparing all three predictors on their observed errors.
 
@@ -80,6 +80,8 @@ make test run CARD=1
 ```
 
 This is a CPU readout experiment. It reads the prior recordings and saved predictions.
+
+A clean export of `exp/vm-00334` matched the source manifest and passed 132 tests. We checked the reproduction commands and regenerated the chart and video byte for byte from the audited results. This tag check used the saved measurements.
 
 ## Next
 
