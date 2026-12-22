@@ -11,6 +11,8 @@ How to work here: [`CLAUDE.md`](CLAUDE.md) · Options, tools and pitfalls by lin
 
 ## Current state (2026-12-22)
 
+[vm-00293](00293-surprise/README.md) let a slot with unusually high prediction error yield to a spare. One alarm on the first D episode raised mean joint across four visit ends from 64.91% to 86.73%. The cheaper visual lookup also passed every reading after D appeared. This used three full predictors and known 500-tick episodes.
+
 [vm-00296](00296-handoffs/README.md) tracked changes in the letter rule on continuous boards. Guard and Nearest both routed every single-rule window correctly. Guard switched 400 times and Nearest 618. Rapid changes left 36.87% of training examples spanning a switch. No updates were applied.
 
 [vm-00291](00291-writers/README.md) found that 469 misplaced updates cut forced D from 89.02% to 27.71%. It stayed there for 226k ticks, then reached 88.62% in one episode back on D. Guard changed one of 1,632 assignments and raised average joint across the four visit ends from 71.05% to 86.43%. Its 0.05 preference was chosen after seeing this example.
@@ -912,6 +914,7 @@ of, reward. Then test whether that knowledge helps it learn the task.
 | [00290](00290-spread/README.md) | Allocate unused slots by similarity to visual activity (task 00305). | Complete (2026-12-22, `exp/vm-00290`) | One disputed episode in the original sequence. Only four of twelve order and phase conditions passed. This screens assignments without training the predictors. |
 | [00291](00291-writers/README.md) | Measure the cost of one misplaced episode (task 00306). | Complete (2026-12-22, `exp/vm-00291`) | Spread and Guard, three full copies, one seed, 816k ticks. One misplaced A episode cost 61.31 points of D. Guard prevented it and passed every reading from 24k. Both exceeded 86% joint at the last reading. |
 | [00292](00292-centering/README.md) | Remove persistent visual activity before recruiting (task 00307). | Complete (2026-12-22, `exp/vm-00292`) | Both changes lost the four previous passes. Local missed at least 210 of 1,632 assignments in every condition, Delta at least 478. |
+| [00293](00293-surprise/README.md) | Recruit on unexpectedly high prediction error (task 00308). | Complete, pending tag (2026-12-22) | Near and Surprise, one new A-first order over 816k ticks with three full copies. Surprise passed all 30 required readings and Near passed 22. One alarm protected D during the second A visit. |
 | [00294](00294-rates/README.md) | Raise the rate for 15,808 writable parameters (task 00309). | Complete (2026-12-22, `exp/vm-00294`) | Two faster rates, one seed, 96k D ticks and no replay. Ten first passed at 3k and reached 86.64% joint by 96k. Both rates passed at 24k, 48k and 96k. The learner was assigned in advance. |
 | [00296](00296-handoffs/README.md) | Track hidden rule changes with mature visual keys (task 00311). | Complete (2026-12-22, `exp/vm-00296`) | Eight fresh boards, three schedules, 512 actions each. Guard routed all 72,994 pure examples correctly and settled within 31 frames on 398 of 400 switches. It still sent all 12,374 mixed windows to one of the letter slots. |
 

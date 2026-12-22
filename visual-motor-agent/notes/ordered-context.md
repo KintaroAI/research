@@ -255,3 +255,9 @@ Spread lost 61.31 points of forced D after one A episode went to the wrong copy.
 [Report](../00296-handoffs/README.md). Use VISION from vm-00222, PARENT from vm-00290 and FULL from vm-00291. `handoff_run.py` computes decisions for all 24-frame histories with eight targets left. `handoff_scores.py` separates pure and mixed 32-frame windows. It counts recovery at the start of eight consecutive correct decisions. `handoff_check.py` rebuilds the scores using unique four-frame clips, and `handoff_media.py` shows the rapid switches. WORKERS controls CPU processes.
 
 Guard made 400 changes across 400 actual switches versus 618 for Nearest. All pure windows were correct for both. Two final changes left too few ticks after Guard handed off to demonstrate recovery. Almost 37% of rapid examples were mixed. An immediate update on each complete window would write all of them.
+
+## vm-00293 · A slot's own error history
+
+[Report](../00293-surprise/README.md). `surprise_train.py` compares the chosen predictor's error over observed frames 17–24 with three times its running mean after at least 32 writes. The mean uses gain 1/32 once mature. Use a trusted lower-error alternative or a spare. `surprise_eval.py` records Auto as the primary suffix selector, Key as a single visual lookup. Auto compares all three. Key uses an unused predictor only when no slot is occupied or the best similarity is below 0.50.
+
+A single alarm on the first D episode at 12.73 times the mean opened a separate slot for D even though A had lower absolute error than either spare. The fresh A-first order gave 86.73% four-endpoint joint for Surprise, 64.91% for Near. Near recovered in one episode after D returned. The 500-tick boundaries were given. There is little evidence for the precise threshold.
