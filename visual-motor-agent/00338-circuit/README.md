@@ -1,6 +1,6 @@
 # vm-00338 · Five worlds, every direction of change
 
-**Complete, pending tag · 2026-12-22.** [Plan](../tasks/00353-circuit.md) · [Stream](../dev/circuit_inputs.py) · [Routing](../dev/circuit_route.py) · [Training](../dev/circuit_train.py) · [Evaluation](../dev/circuit_eval.py) · [Checks](../dev/circuit_check.py) · [Makefile](Makefile)
+**Complete · 2026-12-22.** Source `exp/vm-00338` · [Plan](../tasks/00353-circuit.md) · [Stream](../dev/circuit_inputs.py) · [Routing](../dev/circuit_route.py) · [Training](../dev/circuit_train.py) · [Evaluation](../dev/circuit_eval.py) · [Checks](../dev/circuit_check.py) · [Makefile](Makefile)
 
 **The live predictor cleared all five accuracy floors throughout the late test. The committed copy missed one.** At 40k ticks the paddle scored 74.02% live and 68.65% committed. All 415 updates from mixed transitions were discarded. The ball still failed.
 
@@ -90,6 +90,8 @@ make test run CARD=1
 ```
 
 Use END=6000 and a fresh directory for the screen.
+
+A clean export of `exp/vm-00338` matched the source manifest and passed 318 tests. We checked the reproduction commands and regenerated the chart and video byte for byte from the audited results. This tag check used the saved measurements.
 
 ## Next
 
