@@ -11,13 +11,15 @@ How to work here: [`CLAUDE.md`](CLAUDE.md) · Options, tools and pitfalls by lin
 
 ## Current state (2026-12-22)
 
+[vm-00363](00363-seventh/README.md) tested a seventh world after vm-00351. The learner gave up one of two saved optimizer histories, kept the previous six worlds' scores and reached 84.41% paired D+G at tick 1,000 without replay. Only one saved optimizer history remains. Learning on return visits still needs a test.
+
 **Continual learning at capacity.** [Session summary, vm-00320 to vm-00362](00362-sooner/SESSION.md) · [Local movies and charts](/home/user/data/research/visual-motor-agent/exp_00362/router-v1.html)
 
 - [Refusing a poor match](00320-veto/README.md) preserved D at 88.05% instead of 6.70%, but the model failed to learn the new world. [Confirming updates after another block](00328-buffer/README.md) protected the weights during switches.
 - [One shared Transformer, six worlds](00351-journey/README.md) used four private vectors and two saved optimizer histories. After 4,096 scrambled ticks it reached 80.54% paired D+F in 500 F ticks. Both readers passed the six late floors across 60 unequal visits. The ball still failed. [Protecting keys before recruitment](00357-presplit/README.md) separately removed 13 unsafe additions without changing those assignments.
 - [Eight pairs of motion arrivals](00361-arrivals/README.md) showed faster decisions without early releases on the shuffled clips. [vm-00362](00362-sooner/README.md) tested actual training on a harder transition. On the same shuffled-to-ordered movie, Breakout training began at ordered tick 683 instead of 1,067. Paddle reached 71.58%, but the 500-tick target and ball prediction still failed.
 
-The strongest results come from fixed vision and a frozen shared predictor on open recordings. Combining the key and motion policies, generalization to new worlds and the next capacity limit remain open. The [progress table](#progress) and [ordered-context notes](notes/ordered-context.md) retain the individual experiments.
+The strongest results come from fixed vision and a frozen shared predictor on open recordings. Learning on return visits with one saved optimizer history, transfer to other kinds of worlds and the next capacity limit remain open. The [progress table](#progress) and [ordered-context notes](notes/ordered-context.md) retain the individual experiments.
 
 [vm-00319](00319-breakout/README.md) tested Breakout as a fourth world with three slots. Watching Breakout for 48k ticks reduced D from 88.05% to 6.70%. The model predicted 75.29% of paddles and 0 of 1,005 balls within two pixels at +8. D had already fallen to 11.35% by 12k while the router was still finding the correct slot on every D history.
 
@@ -968,6 +970,7 @@ of, reward. Then test whether that knowledge helps it learn the task.
 | [00360](00360-recover/README.md) | Will waiting for a second block still let motion be learned? (task 00375). | Complete (2026-12-22, `exp/vm-00360`) | All 4,896 retained writes were correct. Eleven mixed signatures remained in the E key. Zero ball hits at the end. |
 | [00361](00361-arrivals/README.md) | How often does the two-block rule miss a real arrival? (task 00376). | Complete (2026-12-22, `exp/vm-00361`) | The median wait fell from 283 to 107. Fourteen shuffled blocks qualified alone, none in consecutive pairs. No training. |
 | [00362](00362-sooner/README.md) | Does earlier release improve actual recovery on the same movie? (task 00377). | Complete (2026-12-22, `exp/vm-00362`) | 4,096 shuffled and 6,000 ordered ticks. No shuffled or mixed weight update retained. Paddle +6.54 points early, +0.49 at the end. Ball 0/1,005. |
+| [00363](00363-seventh/README.md) | A seventh world after the last allocation (task 00378). | Complete, pending tag (2026-12-22) | Full vs Trade, seed 378, 6,000 G ticks after vm-00351. Trade recruited at 77, confirmed at 140 and retained 4,992 updates. D+G 88.24% vs 5.32%, F+G 87.41%, D+F 86.24%. Single-rule board resets still entered 31 retained windows. |
 
 ## Open Questions
 
