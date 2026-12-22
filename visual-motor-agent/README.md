@@ -11,6 +11,8 @@ How to work here: [`CLAUDE.md`](CLAUDE.md) · Options, tools and pitfalls by lin
 
 ## Current state (2026-12-21)
 
+[vm-00272](00272-confirm/README.md) prevented all 325 false switches caused by isolated misleading outcomes by requiring two consecutive wins on the same opening. Each of 11 real changes took one extra prediction to recover. Live errors on the two conflicting rules fell from 5,378 to 354 after 6k. Both policies made identical learning assignments and learned identical weights.
+
 [vm-00271](00271-hidden/README.md) recovered the right prediction path after one error on all 14 hidden switches following recruitment. On the last 11, the first prediction got 0/16 letters and the second 16/16, before any weight update. With identical openings the held-out joint score reached 96.875% including transition costs. The same weights with a fixed opening selector scored 0%.
 
 [vm-00270](00270-stream/README.md) recruited two branches after four missed predictions each and reused the right one immediately on all 18 returns. With visible openings and a trainable state starting at zero, joint accuracy across three rules reached 99.92% at 6,000 total windows. Retrieval helped one rule and slowed the other. Both learners reached 100% by 24,000 and held it through 63,000.
@@ -845,6 +847,7 @@ of, reward. Then test whether that knowledge helps it learn the task.
 | [00269](00269-start/README.md) | Seed 1 with zero, learned and automatically retrieved starting states versus the vm-00268 reference (task 00284). | Complete (2026-12-21, `exp/vm-00269`) | At 500 windows retrieval led learning 45.93% to 1.20%. Both reached 99.98% at 3k and 100% by 6k. Clearing their states at 24k dropped joint accuracy to 26.12% for retrieval and 31.40% for learning. All old scored pixels stayed fixed. |
 | [00270](00270-stream/README.md) | Error-driven branch recruitment with 42 interleaved visits and two ways to initialize the starting state (task 00285). | Complete (2026-12-21, `exp/vm-00270`) | The first window routed correctly on every return. Starting from zero passed at 6k with 99.92% joint. Retrieval reached 3.125% then and passed at 24k. Both held 100% from 24k through 63k, with all earlier scored pixels unchanged. Each rule had a unique opening and there were two spare branches. |
 | [00271](00271-hidden/README.md) | Seed 1, two 63k-window runs with competing paths behind shared or distinct openings (task 00286). | Complete (2026-12-21, `exp/vm-00271`) | After 6k, each of 11 hidden changes cost one wrong choice and there were no other wrong choices. Joint accuracy reached 96.875% with feedback and 0% without it. Earlier there were 77 harmful revisions and two familiar examples went to the wrong branch. A/D/O/Discs pixels remained intact. |
+| [00272](00272-confirm/README.md) | Seed 1, one or two wins to change prediction paths under isolated misleading outcomes, 63k windows each (task 00287). | Complete, pending tag (2026-12-21) | Waiting prevented 325 false switches and cost one extra wrong window per real change. R/N errors fell 93.42% after 6k. With clean held-out feedback, waiting doubled individual errors. With 48 misleading outcomes it scored 96.875% vs 91.016% joint, yet individual errors tied. Training assignments did not improve. |
 
 ## Open Questions
 
