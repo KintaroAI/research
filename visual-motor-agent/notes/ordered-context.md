@@ -603,3 +603,7 @@ A full router that could refuse mismatches held D at 88.05% but rejected all 47,
 ## vm-00368 · Starting with the unknown rule leaves its specialist intact for 60,000 ticks
 
 [Report](../00368-dstart/README.md). Same episodes and hardware as vm-00367, first visits reversed. D took T1 immediately. With T1 busy, all 22,512 initial A loss pairs and four corresponding rows matched the earlier order one position over. D stayed unchanged until return. The order and duration of absence changed together.
+
+## vm-00369 · A large prediction error can protect the Transformer that learned A
+
+[Report](../00369-threeskills/README.md). One opening surprise exceeded three times the proposed writer's previous mean after at least 32 episodes. It reassigned D to unused T2 even though T1 won on raw error. The 25% margin then kept T2 on Discs despite a 23.76% improvement available elsewhere. Test longer absence and sensitivity to this threshold.

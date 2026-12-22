@@ -11,6 +11,8 @@ How to work here: [`CLAUDE.md`](CLAUDE.md) · Options, tools and pitfalls by lin
 
 ## Current state (2026-12-22)
 
+[vm-00369](00369-threeskills/README.md) protected the trained A writer with a high-error override
+
 [vm-00368](00368-dstart/README.md) reordered the same five-Transformer test to start with novel D
 
 [vm-00367](00367-five/README.md) tested five full pretrained Transformers on A, novel D and Discs with two prediction-error policies
@@ -986,6 +988,7 @@ of, reward. Then test whether that knowledge helps it learn the task.
 | [00366](00366-firstfour/README.md) | Confirm the first four updates on short visits (task 00381). | Complete (2026-12-22, `exp/vm-00366`) | First confirmed at ticks 92–96 vs 120–124 for One. All five adjustable worlds kept four updates on a 96-tick visit. Three improved and two declined on return, averaging −0.028 points. All 699 mixed updates rolled back. |
 | [00367](00367-five/README.md) | Five full Transformers compete on observed prediction error (task 00382). | Complete (2026-12-22, `exp/vm-00367`) | Both passed from the first D reading. Greedy switched 55 times and trained all five. The margin switched three times and initially relied on untouched copies for A. |
 | [00368](00368-dstart/README.md) | Put the unfamiliar rule first (task 00383). | Complete (2026-12-22, `exp/vm-00368`) | The first Transformer traded A for D in 500 ticks. Both policies kept D for 60k ticks away, with 86.16% and 86.27% joint before returning. An untouched copy initially covered A. |
+| [00369](00369-threeskills/README.md) | Require the original writer to retain its skill (task 00384). | Complete, pending tag (2026-12-22) | Only two of five full Transformers trained with the alarm. Both policies passed the deployed tests. Only the alarm protected the original A writer. Its lowest late joint score was 81.08%. |
 
 ## Open Questions
 
