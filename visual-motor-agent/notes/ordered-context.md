@@ -627,3 +627,7 @@ A full router that could refuse mismatches held D at 88.05% but rejected all 47,
 ## vm-00374 · A smaller switching margin spared the D model but cost the original A specialist
 
 [Report](../00374-alarmgap/README.md). The same alarm assigned new D to T2 in both arms. T3 offered a 23.76% improvement on Discs. Only Ten switched. Quarter first lost D at 96k. Ten first lost A on T1 at 240k but T5 already covered A. Two similar final joint scores hid different types of forgetting.
+
+## vm-00375 · A pause after a handoff skips mixed windows but still loses skills
+
+[Report](../00375-livepause/README.md). The writer can stay in place through a change. Waiting until the decision changes can also miss the damaging updates. Both policies continued to make every forecast. The first skips were at 48 and 624.
