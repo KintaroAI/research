@@ -48,7 +48,7 @@ def movie(folder,i,index):
     return frames,chosen,digest
 
 
-def train(out,arm,vision,discs,rates):
+def train(out,arm,vision,discs,rates,*,arms=ARMS):
     name,lr = preferred(rates)
     state,source = original(discs,960000)
     codec,net = initial(vision,"cuda")
@@ -80,7 +80,7 @@ def train(out,arm,vision,discs,rates):
     snapshot(0)
     start = time.monotonic()
     for i in range(FILMS):
-        frames,chosen[i],hashes[i] = movie(out/"inputs",i,ARMS.index(arm))
+        frames,chosen[i],hashes[i] = movie(out/"inputs",i,arms.index(arm))
         batch = torch.from_numpy(frames).cuda()
         a = 0
         for b in ([500-31,WIDTH] if i==0 else [WIDTH]):

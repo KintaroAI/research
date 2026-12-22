@@ -309,3 +309,9 @@ The margins cut 66 writer changes to seven and three. Mean joint at the last fou
 [Report](../00303-consensus/README.md). `consensus_inputs.py` compares the frozen 24-to-8 error with the vm-00300 maximum at seven successive offsets. Single uses the first vote and Seven requires four. Both packed models start updating at frame 38 and take 463 updates per episode. Auto selects among all three slots by error on observed frames 17–24.
 
 On the aligned D, Discs, A, D stream the first vote sent seven A episodes to D's slot. The first such episode dropped joint from 86.58% to 9.25%. Seven kept all A episodes together and passed 52/52 readings from 24k, versus 32/52 for Single. The extra 9,792 frozen probes may be avoidable. Every later offset alone agreed with the majority on this stream.
+
+## vm-00304 · Learning after correcting the writer
+
+[Report](../00304-reassign/README.md). `reassign_run.py` reuses Guard from vm-00297 All. Patch changes 777 pure A examples with boundary information. Radius changes these and 8,406 mixed examples without that information. The open visual lookup is fixed. `reassign_check.py` compares the common prefixes and replays the first disagreements.
+
+By 6k the only difference in Guard and Patch assignments was 522 A examples sent to D. Correcting these raised joint from 47.35% to 83.65%. Radius reached 84.01% there. Its gain across the three late readings was 1.59 points over Guard, below two. This assumes mature centers and an existing D slot.

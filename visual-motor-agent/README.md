@@ -11,6 +11,8 @@ How to work here: [`CLAUDE.md`](CLAUDE.md) · Options, tools and pitfalls by lin
 
 ## Current state (2026-12-22)
 
+[vm-00304](00304-reassign/README.md) isolated the cause of the 6k failure on rapid films. Correcting 522 pure A assignments raised joint from 47.35% to 83.65%. Radius also changed choices around transitions and passed all readings with no supplied changes inside films. The late gain was 1.59 points, below the planned two. The centers and skills were already available.
+
 [vm-00303](00303-consensus/README.md) waited for seven overlapping forecasts before choosing which private weights to train. Seven passed all 52 readings from 24k and Single passed 32. Every later offset alone agreed with the majority on this aligned stream.
 
 [vm-00302](00302-reorder/README.md) tested switching margins on the 816k A-first sequence. All three policies passed every required reading. Requiring 25% or 50% lower error reduced writer changes from 66 to seven or three, with no gain in mean joint. The first D episode cut one copy's A score from 88.83% to 6.42% while the readout recovered A from a spare.
@@ -941,6 +943,7 @@ of, reward. Then test whether that knowledge helps it learn the task.
 | [00301](00301-window/README.md) | Use the full training window to decide who learns (task 00316). | Complete (2026-12-22, `exp/vm-00301`) | Same error limit, three sample sets and six block orders. Full passed all 18 schedules versus 6 for either shorter check. Open identification used the first 24 visible frames only. |
 | [00302](00302-reorder/README.md) | Transfer the learning margin to an A-first stream (task 00317). | Complete (2026-12-22, `exp/vm-00302`) | One 816k A-first stream, three full copies. Zero, 25% and 50% margins passed all 30 checks with mean joint of 86.74%, 86.22% and 86.36%. Neither margin reached the ten-point gain. |
 | [00303](00303-consensus/README.md) | Wait for seven prediction votes before learning (task 00318). | Complete (2026-12-22, `exp/vm-00303`) | Two packed runs over 816k ticks. Seven corrected seven A assignments and raised worst joint from 0.43% to 86.20%. Both finished above 86% after D returned. |
+| [00304](00304-reassign/README.md) | Correct learning decisions on rapid continuous films (task 00319). | Complete, pending tag (2026-12-22) | Guard, Patch and Radius. One 96k stream, 95,008 updates each. Correcting pure errors prevented the early failure. Radius kept at least 87.60% D and increased late joint from 81.96% to 83.54%. |
 
 ## Open Questions
 
