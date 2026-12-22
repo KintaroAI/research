@@ -571,3 +571,7 @@ A full router that could refuse mismatches held D at 88.05% but rejected all 47,
 ## vm-00360 · Motion can be learned after refusal, with a long wait
 
 [Report](../00360-recover/README.md). After 4,096 shuffled frames, the router waited 1,067 ordered ticks. Paddle recovered to 71.09% live and 71.00% committed. The 500-tick deadline failed. All 4,896 retained writes were correct. Eleven mixed signatures remained in the E key. Zero ball hits at the end.
+
+## vm-00361 · A less restrictive motion test admitted all eight arrivals at tick 107
+
+[Report](../00361-arrivals/README.md). Relaxing one motion threshold admitted all eight ordered arrivals at tick 107. The original passed seven of eight by 500. Neither allocated a slot on shuffled clips. The median wait fell from 283 to 107. Fourteen shuffled blocks qualified alone, none in consecutive pairs. No training.
