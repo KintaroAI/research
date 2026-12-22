@@ -1,6 +1,6 @@
 # vm-00321 · A spare slot for Breakout
 
-**Complete, pending tag · 2026-12-22.** [Plan](../tasks/00336-vacant.md) · [Router](../dev/vacant_route.py) · [Learner](../dev/vacant_train.py) · [Evaluation](../dev/veto_eval.py) · [Verification](../dev/vacant_check.py) · [Makefile](Makefile)
+**Complete · 2026-12-22.** Source `exp/vm-00321` · [Plan](../tasks/00336-vacant.md) · [Router](../dev/vacant_route.py) · [Learner](../dev/vacant_train.py) · [Evaluation](../dev/veto_eval.py) · [Verification](../dev/vacant_check.py) · [Makefile](Makefile)
 
 **A spare slot kept D at 88.05% and learned the paddle. Ball prediction still failed.** At 48k ticks the model hit 751 of 1,024 paddles (73.34%) and none of 1,005 balls. Refusing without a spare had preserved D but hit only 19 paddles.
 
@@ -49,6 +49,8 @@ All 124 tests passed. Independent checks reconstructed selection, recruitment an
 export OUT="$(mktemp -d)"
 make test run CARD=1
 ```
+
+A clean export of `exp/vm-00321` matched the source manifest and passed 124 tests. We checked the reproduction commands and regenerated the chart and video byte for byte from the audited results. This tag check used the saved measurements.
 
 ## Next
 
