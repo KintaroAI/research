@@ -611,3 +611,7 @@ A full router that could refuse mismatches held D at 88.05% but rejected all 47,
 ## vm-00370 · D survives 252,000 ticks away while motion erodes the A backups
 
 [Report](../00370-fivegap/README.md). Within the 3090 run, Greedy went from four A models to one by the end of Discs. Quarter assigned 314 and 165 of 480 motion episodes to T2 and T3. T4 with one and T5 with zero gave all A predictions at 288k. Compare duration inside this run as the short run used a different card.
+
+## vm-00371 · Five different starting checkpoints still produce a D specialist
+
+[Report](../00371-distinctfive/README.md). Different points along the same vm-00241 trajectory. T5 learned D in both arms, while all four other models retained A. Greedy kept its most-used A writer above 87% until A practice resumed. Quarter switched too late for that writer. Both D specialists fell below the food floor eventually.
