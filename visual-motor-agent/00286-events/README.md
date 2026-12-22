@@ -1,6 +1,6 @@
 # vm-00286 · Predict a change, then feed it back
 
-**Complete, pending tag · 2026-12-22.** [Plan](../tasks/00301-events.md) · [Model](../dev/events_model.py) · [Scoring](../dev/events_scores.py) · [Verification](../dev/events_check.py) · [Makefile](Makefile)
+**Complete · 2026-12-22.** Source `exp/vm-00286` · [Plan](../tasks/00301-events.md) · [Model](../dev/events_model.py) · [Scoring](../dev/events_scores.py) · [Verification](../dev/events_check.py) · [Makefile](Makefile)
 
 **The predictors got all 3,810 two-change conflicts right on the fast display.** With the same inputs and no second prediction they got zero. Across all eight future frames, the new method read every letter correctly at the five- and seven-frame cadences. At nine frames per display it reached 85.89%. All remaining letter errors on those regular displays occurred where the method lacked enough history to measure the interval twice.
 
@@ -63,6 +63,8 @@ From this directory use the CPU environment and the vm-00222, vm-00250, vm-00282
 export OUT="$(mktemp -d)"
 make test run
 ```
+
+A clean export of `exp/vm-00286` passed 73 tests. All result files, the chart and the video reproduced byte for byte.
 
 ## Next
 

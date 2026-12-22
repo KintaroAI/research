@@ -880,7 +880,7 @@ of, reward. Then test whether that knowledge helps it learn the task.
 | [00282](00282-crossing/README.md) | Follow actual changes between letter rules in one continuous stream (task 00297). | Complete (2026-12-22, `exp/vm-00282`) | One win was best in all six settings. In rapid short reversals, One missed 1,022.93 letters per 8,192 and Provisional missed 1,991.65. The informed choice missed none. |
 | [00283](00283-alignment/README.md) | Fill an incomplete clip with a predicted hold (task 00298). | Complete (2026-12-22, `exp/vm-00283`) | Repeating the newest image to complete a clip hurt age-zero joint accuracy and increased stream mistakes. The conditional version preserved food. A fixed three-frame repeat cut food to 0.68%. |
 | [00284](00284-midpoint/README.md) | Read a representative frame for each predicted display (task 00299). | Complete (2026-12-22, `exp/vm-00284`) | All 13,349 familiar +7 conflicts correct, but none of the 3,810 two-change conflicts on the five-frame clock. Neither readout passed both new durations. |
-| [00286](00286-events/README.md) | Predict one change at a time at an inferred cadence (task 00301). | Complete, pending tag (2026-12-22) | All 3,810 two-change conflicts correct with predicted frames fed back. Eight-horizon mean at five, seven and nine frames was 100%, 100% and 85.89%. Two frozen specialists, reused boards, no training. |
+| [00286](00286-events/README.md) | Predict one change at a time at an inferred cadence (task 00301). | Complete (2026-12-22, `exp/vm-00286`) | All 3,810 two-change conflicts correct with predicted frames fed back. Eight-horizon mean at five, seven and nine frames was 100%, 100% and 85.89%. Two frozen specialists, reused boards, no training. |
 
 ## Open Questions
 
