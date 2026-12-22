@@ -24,9 +24,9 @@ STABLE,RAPID,MOTION = 0,1,2
 STARTS = (0,3000)
 
 
-def actions(i):
-    phase = int(np.random.default_rng([321,i,1]).integers(7))
-    rng = np.random.default_rng([321,i,2])
+def actions(i,seed=321):
+    phase = int(np.random.default_rng([seed,i,1]).integers(7))
+    rng = np.random.default_rng([seed,i,2])
     rules,speeds = np.empty((2,357),np.uint8)
     j,r,p = 0,(A if i%2==0 else D),(STABLE if i%4<2 else RAPID)
     while j<len(rules):
@@ -36,8 +36,11 @@ def actions(i):
     return phase,rules,speeds
 
 
-def display(i,board):
-    phase,rules,speeds = actions(i)
+def display(i,board,seed=321,interrupt=False):
+    phase,rules,speeds = actions(i,seed)
+    if interrupt:
+        require(i==0 and (rules[19:22]==A).all(),"Pulse must interrupt a stable A run")
+        rules[20],speeds[20] = D,RAPID
     d = np.r_[0,np.cumsum(rules==D,dtype=np.int64)]
     a = np.arange(len(d))-d
     pages = data.substitute(board[(np.arange(16)-a[:,None])%16],d[:,None])
@@ -48,11 +51,15 @@ def display(i,board):
     return frames,labels,pace,phase,rules
 
 
-def movie():
-    boards = np.array([np.random.default_rng([321,i,0]).permutation(16) for i in range(PIECES)],np.uint8)
-    tempo_inputs.validate(np.concatenate((boards,tempo_inputs.sample_boards())))
+def movie(seed=321):
+    boards = np.array([np.random.default_rng([seed,i,0]).permutation(16) for i in range(PIECES)],np.uint8)
+    groups = [boards,tempo_inputs.sample_boards()]
+    if seed!=321:
+        groups.append(np.array([np.random.default_rng([321,i,0]).permutation(16)
+                                for i in range(PIECES)],np.uint8))
+    tempo_inputs.validate(np.concatenate(groups))
     config = tapes.make_config(tapes.environments()["discs"],auto_reset=True)
-    sim = tapes.make_world(1,config,seed=321)
+    sim = tapes.make_world(1,config,seed=seed)
     frames = np.empty((LENGTH,64,64),np.uint8)
     labels = np.full(LENGTH,DISCS,np.uint8)
     pace = np.full(LENGTH,MOTION,np.uint8)
@@ -61,7 +68,7 @@ def movie():
     null = np.zeros((1,3))
     for i,board in enumerate(boards):
         sl = slice(3000*i,3000*i+2500)
-        frames[sl],labels[sl],pace[sl],phase[i],rules[i] = display(i,board)
+        frames[sl],labels[sl],pace[sl],phase[i],rules[i] = display(i,board,seed)
         for j in range(500):
             obs = sim.observe() if i==j==0 else sim.step(null)[0]
             frames[3000*i+2500+j] = obs["image"][0,...,0]
@@ -69,10 +76,10 @@ def movie():
 
 
 @torch.inference_mode()
-def encode(vision,frames):
+def encode(vision,frames,n=LENGTH):
     model = shared_vision.load("cpu",folder=vision)
     chunks = []
-    for i in range(0,LENGTH,384):
+    for i in range(0,n,384):
         ix = np.arange(i,i+384)[:,None]+np.arange(4)
         chunks.append(model.codes(torch.from_numpy(frames[ix%LENGTH]))[:,0].numpy())
     return np.concatenate(chunks)
@@ -97,11 +104,11 @@ def probe(job):
     return np.concatenate(batches)
 
 
-def run(out,vision,discs,workers):
+def run(out,vision,discs,workers,seed=321):
     torch.use_deterministic_algorithms(True)
     torch.set_num_threads(1)
     out.mkdir(parents=True,exist_ok=True)
-    frames,record = movie()
+    frames,record = movie(seed)
     archive(out/"frames.npy",frames,False)
     save(out/"stream.npz",record)
     print("Observed 48k frames",flush=True)

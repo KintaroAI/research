@@ -23,25 +23,28 @@ STARTS = (0, 3000)
 N = 48000
 
 
-def boards():
+def boards(seed=321):
     seen = E.known()
     for w, lo, hi in E.FRESH:
         if w != "Discs":
             seen.update(cross.identity(S.grid(w, i)) for i in range(lo, hi))
-    for seed, count in ((303, 64), (320, 224)):
-        rng = np.random.default_rng(seed)
+    for prior, count in ((303, 64), (320, 224)):
+        rng = np.random.default_rng(prior)
         seen.update(cross.identity(rng.permutation(16).astype(np.uint8)) for _ in range(count))
+    if seed != 321:
+        for i in range(16):
+            seen.add(cross.identity(np.random.default_rng([321, i, 0]).permutation(16).astype(np.uint8)))
     for i in range(16):
-        b = np.random.default_rng([321, i, 0]).permutation(16).astype(np.uint8)
+        b = np.random.default_rng([seed, i, 0]).permutation(16).astype(np.uint8)
         orbit = cross.identity(b)
         require(orbit not in seen, "Repeated board orbit")
         seen.add(orbit)
         yield b
 
 
-def letters(i, first):
-    phase = int(np.random.default_rng([321, i, 1]).integers(7))
-    rng = np.random.default_rng([321, i, 2])
+def letters(i, first, seed=321, interrupt=False):
+    phase = int(np.random.default_rng([seed, i, 1]).integers(7))
+    rng = np.random.default_rng([seed, i, 2])
     ends, t = [], 0
     while t < 357:
         rapid = (i//2+len(ends)) % 2
@@ -51,6 +54,9 @@ def letters(i, first):
     runs = np.searchsorted(ends, np.arange(357), side="right")
     rules = np.where((runs+i) % 2, 0, 2).astype(np.uint8)
     speeds = ((runs+i//2) % 2).astype(np.uint8)
+    if interrupt:
+        require(i == 0 and (rules[19:22] == 2).all(), "Invalid interruption")
+        rules[20], speeds[20] = 0, 1
     pages = [first]
     for rule in rules:
         pages.append(cross.NEXT[pages[-1]] if rule == 0 else np.roll(pages[-1], 1))
@@ -59,17 +65,17 @@ def letters(i, first):
     return C.pixels(np.stack(pages))[index], rules[actions], speeds[actions], phase, rules
 
 
-def stream(out):
-    discs = E.motion(np.zeros(16, int), n=500, seed=321)
+def stream(out, seed=321):
+    discs = E.motion(np.zeros(16, int), n=500, seed=seed)
     frames = np.load(out/"frames.npy")
     require(frames.shape == (N, 64, 64) and frames.dtype == np.uint8, "Bad recording")
-    starts = np.stack(list(boards()))
+    starts = np.stack(list(boards(seed)))
     phase = np.empty(16, np.uint8)
     actions = np.empty((16, 357), np.uint8)
     labels, pace = np.full(N, 1, np.uint8), np.full(N, 2, np.uint8)
     for i, first in enumerate(starts):
         j = 3000*i
-        x, y, p, phase[i], actions[i] = letters(i, first)
+        x, y, p, phase[i], actions[i] = letters(i, first, seed)
         labels[j:j+2500], pace[j:j+2500] = y, p
         np.testing.assert_array_equal(frames[j:j+2500], x, strict=True)
         np.testing.assert_array_equal(frames[j+2500:j+3000], discs[i], strict=True)
@@ -102,20 +108,22 @@ def probe_batch(model, frames, clips, loss, keys, start):
     keys[start:start+64] = S.lag(prefix.numpy())
 
 
-def verify(model, frames, clips, loss, workers):
+def verify(model, frames, clips, loss, workers, count=None):
     """All workers share one frozen CPU model and read-only inputs. Each writes disjoint keys."""
     n = len(frames)
-    require(n > 0 and n % 384 == 0 and workers > 0, "Expected complete batches")
+    if count is None:
+        count = n
+    require(0 < count <= n and count % 384 == 0 and workers > 0, "Expected complete batches")
     require(clips.shape == (n, 64, 4, 4) and clips.dtype == np.float32 and np.isfinite(clips).all(),
             "Invalid clip codes")
     require(loss.shape == (n, 2) and loss.dtype == np.float32 and np.isfinite(loss).all()
             and (loss >= 0).all(), "Invalid probe costs")
-    keys = np.empty((n, 4096), np.float64)
+    keys = np.empty((count, 4096), np.float64)
     with ThreadPoolExecutor(max_workers=workers, initializer=torch.set_num_threads, initargs=(1,)) as pool:
-        for _ in pool.map(lambda j: clip_batch(model, frames, clips, j), range(0, n, 384)):
+        for _ in pool.map(lambda j: clip_batch(model, frames, clips, j), range(0, count, 384)):
             pass
-        print("Verified all", n, "four-frame clips", flush=True)
-        for _ in pool.map(lambda j: probe_batch(model, frames, clips, loss, keys, j), range(0, n, 64)):
+        print("Verified", count, "four-frame clips", flush=True)
+        for _ in pool.map(lambda j: probe_batch(model, frames, clips, loss, keys, j), range(0, count, 64)):
             pass
     return keys
 

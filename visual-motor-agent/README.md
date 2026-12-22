@@ -11,6 +11,8 @@ How to work here: [`CLAUDE.md`](CLAUDE.md) · Options, tools and pitfalls by lin
 
 ## Current state (2026-12-22)
 
+[vm-00309](00309-entry/README.md) tested three starts on a fresh continuous stream. Provisional made seven errors in 42,693 pure examples per start and recovered within 31 ticks at all 170 switches. Wait24 also passed. An interruption produced ten abandoned selections. No weights changed.
+
 [vm-00308](00308-probation/README.md) separated first activation from commitment of the routing key. Provisional reduced pure mistakes to 34/42,569 and the longest streak to one per order. Wait24 also passed both known orders. No model training.
 
 [vm-00307](00307-patience/README.md) tested how many requests to require before admitting a slot. Waiting for 16 passed only with D first. At 32 both orders preserved motion but had a 12-error streak on the opening visit.
@@ -956,6 +958,7 @@ of, reward. Then test whether that knowledge helps it learn the task.
 | [00306](00306-unbroken/README.md) | Discover writers without episode boundaries (task 00321). | Complete (2026-12-22, `exp/vm-00306`) | Two starting points, four writers. Radius passed both. Last got just 5 or 4 of 7,504 pure motion examples right despite early eight-hit runs. No cold policy passed. |
 | [00307](00307-patience/README.md) | Require repeated requests before opening a slot (task 00322). | Complete (2026-12-22, `exp/vm-00307`) | Four delays on two 48k orders. At 16 the third slot got 61 or 7,623 examples. Waiting for 32 restored 1,024/1,024 motion lookups but exceeded the limit of eight consecutive errors. |
 | [00308](00308-probation/README.md) | Activate a new writer before committing its key (task 00323). | Complete (2026-12-22, `exp/vm-00308`) | Two paired 48k orders. Provisional passed with all 174 switches recovered by 31 ticks in each order. None of its temporary assignments was abandoned. |
+| [00309](00309-entry/README.md) | Test admission on fresh continuous starts and a short interruption (task 00324). | Complete, pending tag (2026-12-22) | Fresh 48k stream, three starts and a one-action interruption. Wait24 and Provisional passed all four. Immediate commitment missed 7,491–7,497 pure examples on regular starts. |
 
 ## Open Questions
 

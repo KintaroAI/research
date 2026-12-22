@@ -339,3 +339,9 @@ Sixteen requests passed only with D first. A-first gave the third slot 61 mixed 
 [Report](../00308-probation/README.md). `probation_run.py` activates a temporary writer at a request but withholds updates to key sums and counts until the 32nd consecutive request. Predictions remain frozen. The output `held` records these temporary assignments in Provisional and deferred openings in the delay controls. `probation_check.py` verifies every path. `probation_media.py` shows the distinction between activation and commitment. PRIOR is vm-00306, DELAY vm-00307.
 
 Both Provisional and a shorter delay of 24 passed in both orders. The longest pure error run fell from 12 to one for Provisional. All 62 provisional assignments per order led to a permanent slot. If requests end early, real learning would leave changes to the tentative slot.
+
+## vm-00309 · Fresh continuous starts
+
+[Report](../00309-entry/README.md). `entry_inputs.py` uses the seed and interruption options of `unbroken_inputs.py`. `entry_run.py` tests the 48k stream from A, D and motion, then repeats A with a one-action D interruption. `entry_check.py` verifies the changed prefix and every assignment. `entry_media.py` pairs the altered and original frames. The fourth order overlays the first 2,500 frames in `pulse.npz`. The original order is the one in `frames.npy`.
+
+Wait24 and Provisional passed every start. Provisional missed seven pure motion examples per pass and retained every pure letter assignment. Its ten provisional assignments on ticks 143–152 of the stress case were abandoned. A real update during those ticks would remain in the later D slot.
