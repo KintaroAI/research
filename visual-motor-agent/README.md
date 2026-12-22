@@ -970,7 +970,7 @@ of, reward. Then test whether that knowledge helps it learn the task.
 | [00334](00334-radiusread/README.md) | Should an uncertain specialist yield to the familiar predictor? (task 00349). | Complete (2026-12-22, `exp/vm-00334`) | Same checkpoints. Fixed, Shuffled and Jitter mean A+D reached 85.64%, 85.51% and 85.52% with unchanged late D, E and motion. |
 | [00335](00335-offset/README.md) | Keep something from a short visit without accepting a switch (task 00350). | Complete (2026-12-22, `exp/vm-00335`) | Seed 348, same 44,047 applied updates. Offset kept 40,816 versus 40,192 in Jitter. Halving the delay to 16 would keep mixed writes on two earlier traces. |
 | [00336](00336-cede/README.md) | Can a full bank learn Breakout by giving a familiar slot back to the frozen base? (task 00351). | Complete (2026-12-22, `exp/vm-00336`) | Three adjustable plus the frozen option. At 6k, 86.19% paired A+D, 89.42% D, 89.29% E, 55.91% food, 168 paddles and zero balls. Forced slot reached 329 paddles. |
-| [00337](00337-relative/README.md) | Can an uncontested specialist earn the right to learn? (task 00352). | Complete, pending tag (2026-12-22) | At 48k, 86.19% A+D, 89.42% D, 89.29% E, 55.91% food, 73.44% paddle, 0/1,005 balls. No D writes on the earlier E regression. |
+| [00337](00337-relative/README.md) | Can an uncontested specialist earn the right to learn? (task 00352). | Complete (2026-12-22, `exp/vm-00337`) | At 48k, 86.19% A+D, 89.42% D, 89.29% E, 55.91% food, 73.44% paddle, 0/1,005 balls. No D writes on the earlier E regression. |
 
 ## Open Questions
 

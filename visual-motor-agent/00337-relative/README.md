@@ -1,6 +1,6 @@
 # vm-00337 · Let a clear winner learn
 
-**Complete, pending tag · 2026-12-22.** [Plan](../tasks/00352-relative.md) · [Admission and prediction](../dev/relative_route.py) · [Training](../dev/cede_train.py) · [Forecasts](../dev/cede_eval.py) · [Regression checks](../dev/relative_audit.py) · [Verification](../dev/relative_check.py) · [Makefile](Makefile)
+**Complete · 2026-12-22.** Source `exp/vm-00337` · [Plan](../tasks/00352-relative.md) · [Admission and prediction](../dev/relative_route.py) · [Training](../dev/cede_train.py) · [Forecasts](../dev/cede_eval.py) · [Regression checks](../dev/relative_audit.py) · [Verification](../dev/relative_check.py) · [Makefile](Makefile)
 
 **The same three adjustable slots now learned the paddle while retaining the four prior scores above their floors.** Paddle accuracy reached 71.09% at 6k and 73.44% at 48k. The ball still failed. The frozen base now answers for two old skills, which cannot keep learning.
 
@@ -74,6 +74,8 @@ make test run CARD=1
 ```
 
 Use END=6000 and a fresh directory for the screen.
+
+A clean export of `exp/vm-00337` matched the source manifest and passed 303 tests. We checked the reproduction commands and regenerated the chart and video byte for byte from the audited results. This tag check used the saved measurements.
 
 ## Next
 
