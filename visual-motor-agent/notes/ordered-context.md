@@ -165,3 +165,9 @@ Provisional won all 128 new draws with short, isolated bursts, preserving every 
 [Report](../00279-suffix/README.md). Run `make run` with VISION pointing to vm-00222 and SOURCE to vm-00250. In `suffix_model.py` the two Reduced checkpoints each predict observed frames 17 through 24 using 16 frames. Compare mean squared code error plus mean squared pixel error. Use all 24 frames for the actual prediction. `suffix_scores.py` compares constant, shuffled and informed choices. `suffix_check.py` checks the split history, decisions and forecast selection. `suffix_media.py` shows the short and full predictions.
 
 Every letter decision agreed with the informed control on these boards. Joint reached 86.32% and food 55.81%. The timing of the first change remains difficult. The two snapshots were chosen after separate stages of training. No automatic assignment of updates or test of retention yet.
+
+## vm-00282 · Real reversals on a continuous board
+
+[Report](../00282-crossing/README.md). `crossing_cache.py` evaluates the two frozen vm-00279 choices at age three on the four finite sets of reachable boards. `crossing_run.py` indexes by past actions and current board, supplies only the current suffix choice and completed +7 errors to each controller, and compares actual letter misses. `crossing_check.py` reconstructs the trajectories, routes and readings. `crossing_media.py` shows the first rapid short reversals. Use `make run` with VISION from vm-00222, SOURCE from vm-00250 and PARENT from vm-00279.
+
+Provisional beat Supported in at least 75% of draws at each pace with short bursts. Choosing the last +7 winner beat Provisional on every draw across six conditions. The action that just finished was always recognizable at this age. Real reversals affect the next input. This differs from the earlier artificial feedback errors. No updates, other ages or unseen visual vocabulary tested.
