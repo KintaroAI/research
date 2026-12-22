@@ -515,3 +515,7 @@ A full router that could refuse mismatches held D at 88.05% but rejected all 47,
 ## vm-00346 · The optimizer clock explains the early gain
 
 [Report](../00346-moments/README.md). The fastest F learner copied D weights and its step counter while resetting both moments. Paired D+F first cleared 60% at tick 150. All four conditions finished at 85.83% committed. Inheriting the old counter changed the effective first step. Its norm was 3.12 times the fresh optimizer step. This new-skill test does not cover resuming an older specialist.
+
+## vm-00347 · A shuffled prelude consumes the last specialist
+
+[Report](../00347-decoy/README.md). A 256-tick shuffled prelude took the last specialist at tick 44. It retained 32 updates on shuffles, then trained on no F-only window. Paired D+F fell to 5.92% versus 85.86% on the clean arrival. The rule protected previous weights but spent its available capacity on random pages.
