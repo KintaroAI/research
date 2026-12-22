@@ -1,6 +1,6 @@
 # vm-00275 · Should a shortcut need three supporting observations?
 
-**Complete, pending tag · 2026-12-21.** [Plan](../tasks/00290-three.md) · [Previous experiment](../00274-band/README.md) · [Makefile](Makefile)
+**Complete · 2026-12-21.** Source `exp/vm-00275` · [Plan](../tasks/00290-three.md) · [Previous experiment](../00274-band/README.md) · [Makefile](Makefile)
 
 **The three-win shortcut improved on the two-win shortcut on the long stream. Its advantage over simply waiting for four was small.** Requiring a third confirming visual cue cut false switches from 12 to 1 and saved 512 letter errors compared with Two. Against Four, Three saved six wrong forecasts at real changes and lost four recovering from one false alarm. That leaves a benefit of two forecasts, or 32 letters out of 520,128.
 
@@ -103,6 +103,8 @@ export OUT="$(mktemp -d)"
 export CACHE="$OUT/features"
 make test run
 ```
+
+A clean export of `exp/vm-00275` passed 108 tests. The cached inputs, every model and optimizer checkpoint, training traces, 54 forecast archives, scores, routing statistics, live forecasts, chart and video reproduced byte for byte. The CPU audit also passed.
 
 ## Next
 
