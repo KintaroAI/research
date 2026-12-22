@@ -1,6 +1,6 @@
 # vm-00319 · Can Breakout join three worlds in three slots?
 
-**Complete, pending tag · 2026-12-22.** [Plan](../tasks/00334-breakout.md) · [Stream](../dev/fourth_inputs.py) · [Router](../dev/fourth_route.py) · [Training](../dev/fourth_train.py) · [Scores](../dev/fourth_eval.py) · [Checks](../dev/fourth_check.py) · [Makefile](Makefile)
+**Complete · 2026-12-22.** Source `exp/vm-00319` · [Plan](../tasks/00334-breakout.md) · [Stream](../dev/fourth_inputs.py) · [Router](../dev/fourth_route.py) · [Training](../dev/fourth_train.py) · [Scores](../dev/fourth_eval.py) · [Checks](../dev/fourth_check.py) · [Makefile](Makefile)
 
 **Breakout took over D’s slot. The model learned to predict the paddle but failed to locate the ball.** At 48k it placed 771 of 1,024 paddles and zero of 1,005 balls within two pixels of their true positions eight frames ahead. Accuracy on the old letter rule D fell from 88.05% to 6.70%. Forcing its original slot gave only 2.92%. A and Discs remained close to their starting scores.
 
@@ -87,6 +87,8 @@ for k,x in (("D",old),("Breakout",new)):
 print("first update for slot two",new[1])
 PY
 ```
+
+A clean export of `exp/vm-00319` matched the source manifest and passed 171 tests. We checked the reproduction commands and regenerated the chart and video byte for byte from the audited results. This tag check used the saved measurements.
 
 ## Next
 
