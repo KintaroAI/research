@@ -1,6 +1,6 @@
 # vm-00372 · Accurate live forecasts can conceal severe loss of an old skill
 
-**Complete, pending tag · 2026-12-22.** [Plan](../tasks/00387-livefive.md) · [Learning](../dev/livefive.py) · [Open tests](../dev/five_eval.py) · [Audit](../dev/livefive_check.py) · [Prefix](../dev/livefive_replay.py) · [Movie](../dev/livefive_media.py) · [Makefile](Makefile)
+**Complete · 2026-12-22.** Source `exp/vm-00372` · [Plan](../tasks/00387-livefive.md) · [Learning](../dev/livefive.py) · [Open tests](../dev/five_eval.py) · [Audit](../dev/livefive_check.py) · [Prefix](../dev/livefive_replay.py) · [Movie](../dev/livefive_media.py) · [Makefile](Makefile)
 
 Neither policy protected both letter rules across the full test. Both scored over 87% on each rule in uninterrupted parts of the live stream. Yet after 24,000 ticks with a switching margin, A accuracy on other boards was only 7.09%. The best individual model managed 8.14%. The final score hid the loss.
 
@@ -115,6 +115,8 @@ make test run CARD=1
 ```
 
 Run from an empty output directory. The source recording provides only frames to the learner. The movie and audit use its labels for analysis. The prefix check trains independent copies solely to verify the run.
+
+A clean export of `exp/vm-00372` matched the source manifest and passed 179 tests. We checked the reproduction commands and regenerated the chart and video byte for byte from the audited results. This tag check used the saved measurements.
 
 ## Next
 
