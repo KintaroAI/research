@@ -279,3 +279,9 @@ After film 2, even Pure fell to 18.17% joint. Guard sent 522 pure A windows to D
 [Report](../00298-radius/README.md). `radius_inputs.py` generates 3,000-frame letter streams, extended to 3,500 when Discs is inserted. `radius_run.py` uses mean cosine distance to each center, obtainable from the stored sum and count. Use VISION, PARENT, FULL and PRIOR from vm-00222, vm-00290, vm-00291 and vm-00297. `radius_scores.py` stores confusion counts for pure and mixed windows. `radius_check.py` reconstructs all decisions. `radius_media.py` shows a disagreement and motion cut.
 
 The D radius was 0.01521 and A's was 0.22657. Radius eliminated all 265 errors on the fresh movies but produced 58 extra switches. Use the logarithmic penalty. Dividing distance by radius alone missed all but one pure D window across the new movies. The older films used for design stay separate.
+
+## vm-00299 · Familiarity of a frozen predictor
+
+[Report](../00299-familiarity/README.md). `familiarity_inputs.py` compares the vm-00241 forecast of frames 17–24 from 1–16 with repeating the last encoded clip twice. `familiarity_run.py` matches the resulting bit to the majority in each occupied slot. `familiarity_check.py` verifies the predictions and allocations. `familiarity_media.py` shows the mistakes over a complete order. VISION, DISCS, TAPE and PARENT are from vm-00222, vm-00241, vm-00243 and vm-00290.
+
+On D the relative bit changed with starting phase and sent only 453 of 896 open queries to the D slot. A fixed threshold of 0.125 passed all orders. Treat that as a development control because the value came from open data.
