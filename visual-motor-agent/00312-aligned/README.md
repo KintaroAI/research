@@ -1,6 +1,6 @@
 # vm-00312 · Remember the view that the model recognized
 
-**Complete, pending tag · 2026-12-22.** [Plan](../tasks/00327-aligned.md) · [Inputs](../dev/aligned_inputs.py) · [Routing](../dev/aligned_run.py) · [Checks](../dev/aligned_check.py) · [Makefile](Makefile)
+**Complete · 2026-12-22.** Source `exp/vm-00312` · [Plan](../tasks/00327-aligned.md) · [Inputs](../dev/aligned_inputs.py) · [Routing](../dev/aligned_run.py) · [Checks](../dev/aligned_check.py) · [Makefile](Makefile)
 
 **Using the same visual timing for recognition and for storing the routing key raised passes at changed speeds from 70 to 126 out of 126.** This happened both on the development boards and on a new set. The new set had zero assignment errors. The development set still had isolated mistakes, including more at the original speed. This test changed no Transformer weights.
 
@@ -56,6 +56,8 @@ Use the project CPU environment with vm-00222, vm-00241, vm-00290, vm-00300, vm-
 export OUT="$(mktemp -d)"
 make test run
 ```
+
+An independent run from a clean source tree reproduced every result file, chart and video byte for byte. The plan, Makefile and complete development tree matched the subsequent export of `exp/vm-00312`. That export passed 100 tests and reproduced the media again.
 
 ## Next
 
