@@ -994,7 +994,7 @@ of, reward. Then test whether that knowledge helps it learn the task.
 | [00342](00342-inherit/README.md) | Which part of D should a newly recruited specialist inherit? (task 00357). | Complete (2026-12-22, `exp/vm-00342`) | Committed D+F at 250 reached 61.31%, 26.41% and 1.45%. All three exceeded 85% by 6k. Identical training assignments and F retrieval. |
 | [00343](00343-guard/README.md) | Confirm changes to routing memory as well as weights (task 00358). | Complete (2026-12-22, `exp/vm-00343`) | Two sums cost 32,768 bytes. All training slots matched, but 17 arrival lookups changed across three readings. The 32k live paddle miss remains. |
 | [00344](00344-intact/README.md) | Fresh training with a guarded D key (task 00359). | Complete (2026-12-22, `exp/vm-00344`) | Confirmed 12 changed F lookups at 6k. Every predictor’s scores were recomputed. The guarded key sums add 32,768 bytes. |
-| [00345](00345-temper/README.md) | Gentler updates on cold optimizer restarts (task 00360). | Complete, pending tag (2026-12-22) | Live paddle averaged 78.31% versus 75.81%, paired D+F averaged 85.61%. Each of four specialists kept 7,040 correct steps. Ball at most 2/1,005. |
+| [00345](00345-temper/README.md) | Gentler updates on cold optimizer restarts (task 00360). | Complete (2026-12-22, `exp/vm-00345`) | Live paddle averaged 78.31% versus 75.81%, paired D+F averaged 85.61%. Each of four specialists kept 7,040 correct steps. Ball at most 2/1,005. |
 
 ## Open Questions
 

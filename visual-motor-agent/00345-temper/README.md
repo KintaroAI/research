@@ -1,6 +1,6 @@
 # vm-00345 · Use smaller updates when optimizer history is missing
 
-**Complete, pending tag · 2026-12-22.** [Plan](../tasks/00360-temper.md) · [Schedule](../dev/temper_route.py) · [Learning rates](../dev/temper_train.py) · [Scoring](../dev/resident_eval.py) · [Audit](../dev/temper_check.py) · [Makefile](Makefile)
+**Complete · 2026-12-22.** Source `exp/vm-00345` · [Plan](../tasks/00360-temper.md) · [Schedule](../dev/temper_route.py) · [Learning rates](../dev/temper_train.py) · [Scoring](../dev/resident_eval.py) · [Audit](../dev/temper_check.py) · [Makefile](Makefile)
 
 **All four specialists could keep learning and both readers passed every late check.** The worst late live paddle score rose from 68.07% to 75.88%. The average rose from 75.81% to 78.31%. The ball still scored at most two hits in 1,005.
 
@@ -49,6 +49,8 @@ make test run CARD=1
 ```
 
 Set END=6000 in another empty output directory for the short screen.
+
+A clean export of `exp/vm-00345` matched the source manifest and passed 379 tests. We checked the reproduction commands and regenerated the chart and video byte for byte from the audited results. This tag check used the saved measurements.
 
 ## Next
 
