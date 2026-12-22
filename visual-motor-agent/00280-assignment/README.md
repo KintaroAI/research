@@ -1,6 +1,6 @@
 # vm-00280 · Which predictor should learn from the next episode?
 
-**Complete, pending tag · 2026-12-22.** [Plan](../tasks/00295-assignment.md) · [Training](../dev/assignment_train.py) · [Evaluation](../dev/assignment_eval.py) · [Verification](../dev/assignment_check.py) · [Makefile](Makefile)
+**Complete · 2026-12-22.** Source `exp/vm-00280` · [Plan](../tasks/00295-assignment.md) · [Training](../dev/assignment_train.py) · [Evaluation](../dev/assignment_eval.py) · [Verification](../dev/assignment_check.py) · [Makefile](Makefile)
 
 **Giving each episode to the more accurate copy protected motion but failed to preserve both letter rules.** Two initially identical copies reached 86.24% joint accuracy after one episode. After extended Discs practice they scored 0.94%. One copy retained motion through both later letter visits. The other lost D while learning A, then lost A while relearning D.
 
@@ -58,6 +58,8 @@ From this directory use the project CPU and GPU environments and the vm-00222, v
 export OUT="$(mktemp -d)"
 make test run CARD=0
 ```
+
+A clean export of `exp/vm-00280` passed 92 tests. Starting with the saved checkpoints and traces, it reproduced every open forecast file, score, chart and video byte for byte. It also replayed the first 469 updates of each visit in each arm with a separate optimizer. The rest of the training stream was not run twice.
 
 ## Next
 
