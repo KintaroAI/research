@@ -11,6 +11,8 @@ How to work here: [`CLAUDE.md`](CLAUDE.md) · Options, tools and pitfalls by lin
 
 ## Current state (2026-12-22)
 
+[vm-00374](00374-alarmgap/README.md) tested preserving both original writers through 240k motion ticks using two switching margins
+
 [vm-00373](00373-liveagain/README.md) repeated unannounced competition on the original seed-321 stream
 
 [vm-00372](00372-livefive/README.md) tested actual forecasts from five full Transformers without reset or change signals
@@ -1001,6 +1003,7 @@ of, reward. Then test whether that knowledge helps it learn the task.
 | [00371](00371-distinctfive/README.md) | Start with five different pretrained Transformers (task 00386). | Complete (2026-12-22, `exp/vm-00371`) | Without identical copies, late joint stayed at least 85.95% and 86.11%. Both chose the same D specialist. Greedy switched 53 times against three with a 25% margin. |
 | [00372](00372-livefive/README.md) | Five full Transformers on 170 hidden world changes (task 00387). | Complete (2026-12-22, `exp/vm-00372`) | Greedy made 236 handoffs and Quarter 164. Greedy ended at 69.58% A. Quarter dropped to 7.09% A at 24k and recovered. Both failed the full set of checks. |
 | [00373](00373-liveagain/README.md) | Check live prediction-error routing on the other recording (task 00388). | Complete (2026-12-22, `exp/vm-00373`) | Greedy gave all 17,453 pure D updates to T1. A moved among models. Final joint was 84.49% and 85.15%, but Quarter fell short before the end. |
+| [00374](00374-alarmgap/README.md) | Protect both trained specialists through 240,000 motion ticks (task 00389). | Complete, pending tag (2026-12-22) | Ten passed the group requirements. Neither policy preserved both original specialists. Quarter recovered after D returned by training a fresh T4. |
 
 ## Open Questions
 

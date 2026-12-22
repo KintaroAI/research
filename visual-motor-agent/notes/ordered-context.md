@@ -623,3 +623,7 @@ A full router that could refuse mismatches held D at 88.05% but rejected all 47,
 ## vm-00373 · A stable three-model assignment emerges on a second recording
 
 [Report](../00373-liveagain/README.md). Same live procedure as vm-00372. A stable mapping eventually emerged on one recording, with T3 recovering A after falling to 12.07%. No individual kept A throughout. Quarter had 164 switches on both streams, with different failures. Only Greedy on seed 321 passed all scheduled requirements.
+
+## vm-00374 · A smaller switching margin spared the D model but cost the original A specialist
+
+[Report](../00374-alarmgap/README.md). The same alarm assigned new D to T2 in both arms. T3 offered a 23.76% improvement on Discs. Only Ten switched. Quarter first lost D at 96k. Ten first lost A on T1 at 240k but T5 already covered A. Two similar final joint scores hid different types of forgetting.
