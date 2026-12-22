@@ -35,8 +35,10 @@ class Router(Arrival):
         self.waiting, self.parent = 0, -1
 
 
-def advance(clips, flags, old, ticks=TICKS):
+def advance(clips, flags, old, ticks=TICKS, first_block=BLOCK):
+    require(1 <= first_block <= BLOCK, "Invalid first block length")
     session = Router(old)
+    session.guard.next_first = first_block
     n = len(flags)
     require(ticks[0] == 0 and ticks[-1] == n, "Missing readings")
     fields = {k: np.zeros(n, np.uint8 if v.type is int else v.type)
@@ -50,7 +52,9 @@ def advance(clips, flags, old, ticks=TICKS):
                 fields[k][i] = v
             if d.promoted:
                 # A promotion early in the first visit can refer to previous G updates.
-                fields["incorporated"][max(0, i+1-2*BLOCK):max(0, i+1-BLOCK)] = True
+                end = i+1-BLOCK
+                size = session.guard.promoted_size()
+                fields["incorporated"][max(0, end-size):max(0, end)] = True
             if i+1 in saved:
                 history.append(session.snapshot())
     snapshots = {k: np.stack([a[k] for a in history]) for k in history[0]}

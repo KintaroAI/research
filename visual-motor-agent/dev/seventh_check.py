@@ -310,7 +310,7 @@ def events(folder, prior, old_hashes, record, event):
     return logs, rates, points, hashes, values
 
 
-def pending(path, width, info, when, hashes):
+def pending(path, width, info, when, hashes, block=32):
     with np.load(path) as data:
         require(set(data) == {"active", "run", "values", "moments", "step", "cold_rate"},
                 "Wrong pending fields")
@@ -323,7 +323,7 @@ def pending(path, width, info, when, hashes):
     if when is None:
         require(not v.any() and not m.any() and step == 0, "Pending state after interruption")
     else:
-        require(step == info["slow"][info["active"]]+32, "Wrong pending clock")
+        require(step == info["slow"][info["active"]]+block, "Wrong pending clock")
         np.testing.assert_array_equal(H.digest(v, m, step), hashes[when], strict=True)
     return v, m, np.int64(step)
 

@@ -19,6 +19,10 @@ BLOCK = 32
 
 class Guard:
     """Two sums, no frames or individual signatures. The reader sees committed sums."""
+    # A new policy may change the first block on the next switch. The
+    # in-flight run still uses the width it had when it started.
+    next_first = first = BLOCK
+
     def __init__(self,sums,counts,high):
         self.sums,self.counts,self.high = sums,counts,high
         self.work,self.pending = np.zeros((2,sums.shape[1]),np.float32)
@@ -28,6 +32,7 @@ class Guard:
     def observe(self,j,x,flag):
         if j!=self.current:
             self.current = j
+            self.first = self.next_first
             self.work.fill(0)
             self.pending.fill(0)
             self.age = self.flags = self.pending_flags = 0
@@ -36,17 +41,21 @@ class Guard:
         self.work += x
         self.flags += int(flag)
         self.age += 1
-        if self.age%BLOCK:
+        if self.age < self.first or (self.age-self.first)%BLOCK:
             return False
-        promote = self.age>BLOCK
+        promote = self.age > self.first
         if promote:
             self.sums[j] += self.pending
-            self.counts[j] += BLOCK
+            self.counts[j] += self.promoted_size()
             self.high[j] += self.pending_flags
         self.work,self.pending = self.pending,self.work
         self.work.fill(0)
         self.pending_flags,self.flags = self.flags,0
         return promote
+
+    def promoted_size(self):
+        """Size of the pending block just promoted at the current age."""
+        return self.first if self.age == self.first + BLOCK else BLOCK
 
 
 def advance(clips,flags,initial,ticks,eligible):

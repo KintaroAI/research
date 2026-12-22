@@ -22,6 +22,8 @@ PENDING = "bc6d3c37580e34ef62366801cc78ab9cc217a38351cac486a1db4351be159a67"
 
 
 class Working(Residents):
+    first_block = C.B.BLOCK
+
     @torch.no_grad()
     def __init__(self,learner,prior,replace):
         self.live,self.replace = learner,replace
@@ -78,9 +80,10 @@ class Working(Residents):
     @torch.no_grad()
     def updated(self,t):
         self.run += 1
-        if self.run%C.B.BLOCK:
+        first = self.first_block
+        if self.run < first or (self.run-first)%C.B.BLOCK:
             return
-        if self.run>C.B.BLOCK:
+        if self.run>first:
             self.promote()
         x,y,k = self.pending
         l = self.live
@@ -88,7 +91,8 @@ class Working(Residents):
         y.copy_(l.moments)
         k.copy_(l.clock)
         prior = self.bank.steps[self.resident.index(self.active)].item() if self.active in self.resident else 0
-        require(k.item()==prior+C.B.BLOCK,"Clock did not follow current writer")
+        size = first if self.run == first else C.B.BLOCK
+        require(k.item()==prior+size,"Clock did not follow current writer")
         v = x.cpu().numpy()
         self.ledger.append((t,self.active,C.B.signature(v,y.cpu().numpy(),k.item())))
         self.value_hashes.append(np.frombuffer(hashlib.sha256(v).digest(),np.uint8))

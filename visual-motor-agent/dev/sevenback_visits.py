@@ -51,10 +51,10 @@ def labels_by_time(labels):
     return age >= 31
 
 
-def visits(folder, prior, stream):
+def visits(folder, prior, stream, attribution=confirmations):
     with np.load(folder / "selection.npz") as data:
         writes, promoted, chosen = (data[k] for k in ("writes", "promoted", "chosen"))
-        status, when = confirmations(writes, prior, promoted)
+        status, when = attribution(writes, prior, promoted)
         np.testing.assert_array_equal(data["incorporated"], when > 0)
     with np.load(folder / "events.npz") as events:
         cold, evicted, residents = (events[k] for k in ("cold", "evicted", "residents"))

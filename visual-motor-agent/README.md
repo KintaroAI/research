@@ -11,6 +11,8 @@ How to work here: [`CLAUDE.md`](CLAUDE.md) · Options, tools and pitfalls by lin
 
 ## Current state (2026-12-22)
 
+[vm-00366](00366-firstfour/README.md) tested an earlier first confirmation on the same 48,000 ticks. Shortening the first block to four updates while retaining the 32-update safety delay let all five adjustable worlds retain changes from their 96-tick visits. The weights survived until the next visit, but the average accuracy benefit was −0.028 points. All nine accuracy floors held. Visits of 64 ticks still left no permanent changes.
+
 [vm-00365](00365-ratepair/README.md) separated optimizer history from learning rate on the same 48,000 ticks. Mean live paddle accuracy at exit was 80.12% with one history, 79.83% with up to five at the same rates and 76.37% with up to five at the higher rates. Keep one history for now. Both lower-rate policies passed all nine accuracy floors at all 130 checks.
 
 [vm-00364](00364-sevenback/README.md) returned to all seven worlds without replay. The one-history learner passed all nine accuracy thresholds at all 130 readings and retained 5,728 new updates per adjustable specialist. The control kept every available optimizer history but fell below 70% paddle accuracy.
@@ -23,7 +25,7 @@ How to work here: [`CLAUDE.md`](CLAUDE.md) · Options, tools and pitfalls by lin
 - [One shared Transformer, six worlds](00351-journey/README.md) used four private vectors and two saved optimizer histories. After 4,096 scrambled ticks it reached 80.54% paired D+F in 500 F ticks. Both readers passed the six late floors across 60 unequal visits. The ball still failed. [Protecting keys before recruitment](00357-presplit/README.md) separately removed 13 unsafe additions without changing those assignments.
 - [Eight pairs of motion arrivals](00361-arrivals/README.md) showed faster decisions without early releases on the shuffled clips. [vm-00362](00362-sooner/README.md) tested actual training on a harder transition. On the same shuffled-to-ordered movie, Breakout training began at ordered tick 683 instead of 1,067. Paddle reached 71.58%, but the 500-tick target and ball prediction still failed.
 
-The strongest results come from fixed vision and a frozen shared predictor on open recordings. Learning from short visits, transfer to other kinds of worlds and the next capacity limit remain open. The [progress table](#progress) and [ordered-context notes](notes/ordered-context.md) retain the individual experiments.
+The strongest results come from fixed vision and a frozen shared predictor on open recordings. Learning a new rule over repeated short visits, transfer to other kinds of worlds and the next capacity limit remain open. The [progress table](#progress) and [ordered-context notes](notes/ordered-context.md) retain the individual experiments.
 
 [vm-00319](00319-breakout/README.md) tested Breakout as a fourth world with three slots. Watching Breakout for 48k ticks reduced D from 88.05% to 6.70%. The model predicted 75.29% of paddles and 0 of 1,005 balls within two pixels at +8. D had already fallen to 11.35% by 12k while the router was still finding the correct slot on every D history.
 
@@ -977,6 +979,7 @@ of, reward. Then test whether that knowledge helps it learn the task.
 | [00363](00363-seventh/README.md) | A seventh world after the last allocation (task 00378). | Complete (2026-12-22, `exp/vm-00363`) | Full vs Trade, seed 378, 6,000 G ticks after vm-00351. Trade recruited at 77, confirmed at 140 and retained 4,992 updates. D+G 88.24% vs 5.32%, F+G 87.41%, D+F 86.24%. Single-rule board resets still entered 31 retained windows. |
 | [00364](00364-sevenback/README.md) | Returning to seven worlds with one optimizer history (task 00379). | Complete (2026-12-22, `exp/vm-00364`) | One vs Keep, seed 379, 48k ticks over 84 unequal visits. Late minimum live paddle 76.66% vs 68.36%. All 699 mixed updates rolled back. First new confirmation after 120–124 ticks on 50 visits, none on ten shorter trainable visits. |
 | [00365](00365-ratepair/README.md) | Match every rate while retaining AdamW histories (task 00380). | Complete (2026-12-22, `exp/vm-00365`) | Matched vs One at identical rates, −0.29 points on mean live paddle exits. Matched vs Keep with the same history policy, +3.46 live and +5.30 confirmed. No incorrect permanent updates. Seed 379. |
+| [00366](00366-firstfour/README.md) | Confirm the first four updates on short visits (task 00381). | Complete, pending tag (2026-12-22) | First confirmed at ticks 92–96 vs 120–124 for One. All five adjustable worlds kept four updates on a 96-tick visit. Three improved and two declined on return, averaging −0.028 points. All 699 mixed updates rolled back. |
 
 ## Open Questions
 

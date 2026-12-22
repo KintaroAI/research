@@ -138,7 +138,7 @@ def recording(out, seventh):
     return movie, labels, lengths
 
 
-def route(features, flags, old, ticks=TICKS):
+def route(features, flags, old, ticks=TICKS, *, first_block=32):
     """Decide before incorporating the just-confirmed block into the readout."""
     n = len(flags)
     s, c, h, m = (old[k][-1].copy() for k in D.FIELDS)
@@ -149,6 +149,7 @@ def route(features, flags, old, ticks=TICKS):
     work, pending = (old[k][-1].copy() for k in ("work", "pending"))
     age, count, last = (int(old[k][-1]) for k in ("age", "flags", "pending_flags"))
     previous = int(old["writes"][-1])
+    first = 32  # The inherited writer always finishes under its old rule.
 
     def snapshot():
         return dict(sums=s.copy(), counts=c.copy(), high=h.copy(), mapping=m.copy(), age=age,
@@ -162,6 +163,7 @@ def route(features, flags, old, ticks=TICKS):
         if j != Q.REFUSE and (history[i:i+32] == j).all():
             writes[i] = m[j]
         if writes[i] != previous:
+            first = first_block
             work.fill(0)
             pending.fill(0)
             age = count = last = 0
@@ -170,13 +172,14 @@ def route(features, flags, old, ticks=TICKS):
             age += 1
             work += x
             count += int(flag)
-            if age % 32 == 0:
-                if age > 32:
+            if age >= first and (age-first) % 32 == 0:
+                if age > first:
+                    width = first if age == first+32 else 32
                     s[j] += pending
-                    c[j] += 32
+                    c[j] += width
                     h[j] += last
                     promoted[i] = True
-                    added[max(0, i-63):max(0, i-31)] = True
+                    added[max(0, i-31-width):max(0, i-31)] = True
                 pending = work
                 work = np.zeros_like(pending)
                 last, count = count, 0
@@ -189,10 +192,12 @@ def route(features, flags, old, ticks=TICKS):
                 incorporated=added, agreement=np.full(n, -1.), required=np.full(n, -1.))
 
 
-def trace(folder, source, record, movie):
+def trace(folder, source, record, movie, *, first_block=32):
     expected = dict(arm=folder.name, source=source, source_arm="Trade", seed=SEED, block=32,
                     resume_sha256=LIVE, saves=list(TICKS), private=15808, shared=2683392,
                     lr=A.LR, cold_lr=M.COLD)
+    if first_block != 32:
+        expected["first_block"] = first_block
     info = json.loads((folder/"info.json").read_text())
     require(set(info) == set(expected) | {"device", "torch", "cuda"} and
             all(info[k] == v for k, v in expected.items()), "Incorrect settings")
@@ -209,9 +214,10 @@ def trace(folder, source, record, movie):
     return loss, info["device"]
 
 
-def timeline(writes, capacity, ticks=TICKS):
+def timeline(writes, capacity, ticks=TICKS, *, first_block=32):
     """Use ordered Python mappings for retained clocks. Cold status lasts the whole run."""
     active, age, clock, reduced = 4, 441, 5049, False
+    first = 32
     retained = {4:4992}
     cold, rates = np.zeros((2, len(writes)), bool)
     evicted = np.full(len(writes), IDLE, np.uint8)
@@ -232,6 +238,7 @@ def timeline(writes, capacity, ticks=TICKS):
     save(0)
     for i, j in enumerate(map(int, writes)):
         if active != j:
+            first = first_block
             active, age = j, 0
             cold[i] = reduced = j != IDLE and j not in retained
             clock = retained.get(j, 0)
@@ -239,7 +246,7 @@ def timeline(writes, capacity, ticks=TICKS):
             rates[i] = reduced
             clock += 1
             age += 1
-            if age >= 64 and age % 32 == 0:
+            if age >= first+32 and (age-first) % 32 == 0:
                 retained.pop(j, None)
                 if len(retained) == capacity:
                     evicted[i] = next(iter(retained))
@@ -251,16 +258,18 @@ def timeline(writes, capacity, ticks=TICKS):
     return dict(cold=cold, evicted=evicted, residents=owners), rates, checkpoints
 
 
-def events(folder, prior, old_hashes, record):
+def events(folder, prior, old_hashes, record, *, capacity=None, first_block=32, ledger_fn=H.ledger):
     writes = record["writes"]
-    logs, rates, points = timeline(writes, 1 if folder.name == "One" else 5)
+    if capacity is None:
+        capacity = 1 if folder.name == "One" else 5
+    logs, rates, points = timeline(writes, capacity, first_block=first_block)
     with np.load(folder/"events.npz") as data:
         require(set(data) == set(logs), "Wrong event fields")
         for k in logs:
             np.testing.assert_array_equal(logs[k], data[k], strict=True, err_msg=k)
     np.testing.assert_array_equal(rates, np.load(folder/"cold_rate.npy"), strict=True)
     n = len(prior)
-    plan = H.ledger(np.r_[prior, writes], IDLE)
+    plan = ledger_fn(np.r_[prior, writes], IDLE)
     mask = plan["tick"] > n
     times = plan["tick"][mask]
     with np.load(folder/"blocks.npz") as data:
@@ -274,19 +283,20 @@ def events(folder, prior, old_hashes, record):
     return logs, rates, points, hashes, values
 
 
-def snapshots(folder, ids, opening, prior, record, points, hashes, values):
+def snapshots(folder, ids, opening, prior, record, points, hashes, values, *, ledger_fn=H.ledger):
     joined = np.r_[prior, record["writes"]]
     n = len(prior)
     root = H.ledger(prior, IDLE)
     live, slow, queued = {}, {}, {}
     for t in TICKS:
-        plan = H.ledger(joined[:n+t], IDLE)
+        plan = ledger_fn(joined[:n+t], IDLE)
         point = points[t]
         require((point["active"], point["run"]) == (plan["active"], plan["run"]), "Wrong active run")
         resident, visible = point["resident"], point["visible"]
         slow[t] = D.state(folder/f"slow_{t}.npz", ids, resident, point["slow"])
         live[t] = D.state(folder/f"{t}.npz", ids, visible, point["live"])
-        queued[t] = S.pending(folder/f"pending_{t}.npz", len(ids), point, plan["pending"], hashes)
+        queued[t] = S.pending(folder/f"pending_{t}.npz", len(ids), point, plan["pending"], hashes,
+                              block=plan.get("pending_width", 32))
         for j, when in enumerate(plan["confirmed"]):
             if when in values:
                 R.verify_value(slow[t][0][j], values[when])
@@ -309,7 +319,7 @@ def snapshots(folder, ids, opening, prior, record, points, hashes, values):
 
 
 def replay(codec, net, base, ids, prior, opening, movie, writes, loss,
-           saved, logs, rates, points, hashes, values):
+           saved, logs, rates, points, hashes, values, *, ledger_fn=H.ledger):
     """Independent conventional AdamW on every accepted example through the first 6k."""
     n, joined = len(prior), np.r_[prior, writes[:REPLAY]]
     root = H.ledger(prior, IDLE)
@@ -331,7 +341,7 @@ def replay(codec, net, base, ids, prior, opening, movie, writes, loss,
         if not a and j == root["active"]:
             start = D.row(opening[0], j, [4])
         else:
-            when = H.ledger(joined[:n+a], IDLE)["confirmed"][j]
+            when = ledger_fn(joined[:n+a], IDLE)["confirmed"][j]
             start = state(j, when, logs["cold"][a])
         require((rates[a:b] == rates[a]).all(), "Rate changed within a run")
         lr = M.COLD if rates[a] else A.LR
@@ -350,7 +360,7 @@ def replay(codec, net, base, ids, prior, opening, movie, writes, loss,
     for t in TICKS:
         if not 0 < t <= REPLAY:
             continue
-        plan = H.ledger(joined[:n+t], IDLE)
+        plan = ledger_fn(joined[:n+t], IDLE)
         for branch, field in enumerate(("visible", "resident")):
             residents = points[t][field]
             for j in residents:
@@ -516,10 +526,10 @@ def scores(decoded, tokens, routes, truth):
                          reverse=int((selected["E"] == truth["D"]).sum())))
 
 
-def coverage(prior, record, labels, logs, rates):
+def coverage(prior, record, labels, logs, rates, *, first_block=32, ledger_fn=H.ledger):
     """Assign each update and key addition to its source, including the inherited overlap."""
     w, chosen = record["writes"], record["chosen"]
-    ledger = H.ledger(np.r_[prior, w], IDLE)
+    ledger = ledger_fn(np.r_[prior, w], IDLE)
     before = H.ledger(prior, IDLE)
     inherited = H.counts(ledger["status"][:len(prior)][before["status"] == H.LIVE])
     status = ledger["status"][len(prior):]
@@ -537,7 +547,7 @@ def coverage(prior, record, labels, logs, rates):
     interrupted = np.zeros(len(w), bool)
     waiting = np.zeros(len(w), bool)
     for a, b, _ in H.spans(w, IDLE):
-        if logs["cold"][a] and b-a < 64:
+        if logs["cold"][a] and b-a < first_block+32:
             (waiting if b == len(w) else interrupted)[a] = True
 
     def counts(mask):
@@ -556,9 +566,14 @@ def coverage(prior, record, labels, logs, rates):
         visit = (positions >= a) & (positions < b)
         mask = visit & pure & wrote & ~wrong
         correct = np.flatnonzero(mask)
-        confirmations = np.flatnonzero(visit & record["promoted"] & mask)
         # Only count a commitment of new, correctly addressed work from this visit.
-        first = next((int(t+1-a) for t in confirmations if mask[max(0, t-63):t-31].any()), None)
+        if "when" in ledger:
+            due = ledger["when"][len(prior):][mask] - len(prior)
+            due = due[(due > a) & (due <= b)]
+            first = int(due.min()-a) if len(due) else None
+        else:
+            confirmations = np.flatnonzero(visit & record["promoted"] & mask)
+            first = next((int(t+1-a) for t in confirmations if mask[max(0, t-63):max(0, t-31)].any()), None)
         visits.append(dict(start=int(a), end=int(b), length=int(b-a), world=WORLDS[labels[a]],
                            first_write=int(correct[0]+1-a) if len(correct) else None,
                            first_confirmation=first, pure=counts(visit & pure), mixed=counts(visit & ~pure)))
@@ -575,12 +590,13 @@ def coverage(prior, record, labels, logs, rates):
                 interrupted_ticks=(np.flatnonzero(interrupted)+1).tolist())
 
 
-def readings(folder, seventh, record, prior, saved, points, logs, rates, views, decoded, truth):
+def readings(folder, seventh, record, prior, saved, points, logs, rates, views, decoded, truth, *,
+             ledger_fn=H.ledger):
     rows, permanent = {}, {}
     for i, t in enumerate(TICKS):
         routes = {w:record[w+"_route"][i] for w in WORLDS}
         writes = record["writes"][:t]
-        ledger = H.ledger(np.r_[prior, writes], IDLE)
+        ledger = ledger_fn(np.r_[prior, writes], IDLE)
         for b, (prefix, table) in enumerate((("", rows), ("permanent_", permanent))):
             names = views[folder.name, b, t]
             row = table[str(t)] = scores(decoded, names, routes, truth)
@@ -616,15 +632,16 @@ def decision(report):
 METRIC = dict(A="joint", Discs="Discs", D="DG", E="E", Breakout="paddle", F="DF", G="DG")
 
 
-def validate_visits(stored, result, prior, record, events, rates):
+def validate_visits(stored, result, prior, record, events, rates, *, first_block=32):
     """Check the per-visit diagnostic independently, including delayed credit across exits."""
     writes = record["writes"]
     n = len(prior)
     joined = np.r_[prior, writes]
     when = np.zeros(len(joined), int)
     for a, b, _ in H.spans(joined, IDLE):
-        for end in range(a+64, b+1, 32):
-            when[end-64:end-32] = end
+        first = 32 if a < n else first_block
+        for end in range(a+first+32, b+1, 32):
+            when[max(a, end-64):end-32] = end
     when = np.maximum(0, when[n:]-n)
     np.testing.assert_array_equal(when > 0, record["incorporated"])
     last = {"G":0}
