@@ -11,6 +11,8 @@ How to work here: [`CLAUDE.md`](CLAUDE.md) · Options, tools and pitfalls by lin
 
 ## Current state (2026-12-22)
 
+[vm-00283](00283-alignment/README.md) predicted a hold to fill the last clip before calling the model. Joint accuracy at the first displayed frame fell from 4.67% to 0.89% and misses on the switching stream increased by 4,487. The output corresponding to the instant of transition stayed unreliable even with the correct rule supplied.
+
 [vm-00282](00282-crossing/README.md) tested actual A and D reversals without a synthetic cue. Choosing the winner of the last completed prediction gave the lowest mean error in all six settings. Provisional switching beat Supported on 128 of 128 stable and 101 of 128 rapid short-burst draws, but lost every draw to one win. The models were frozen and all predictions started at age three.
 
 [vm-00279](00279-suffix/README.md) chose between two frozen predictors by asking which could better predict the last eight frames already on screen from the first 16. It chose the intended specialist in all 1,792 A/D histories with 86.32% joint and 55.81% food. Of 1,826 joint errors, 1,819 came at the moment the board changed. Learning assignments remain untested.
@@ -872,6 +874,7 @@ of, reward. Then test whether that knowledge helps it learn the task.
 | [00278](00278-provisional/README.md) | Provisional early switches on new and shifted feedback schedules (task 00293). | Complete (2026-12-21, `exp/vm-00278`) | Provisional and Two made the same number of false switches on short bursts. Returning immediately after a failed challenge saved 170.4 letters on average with identical delays. Longer bursts produced 128 ties. |
 | [00279](00279-suffix/README.md) | Two frozen specialists compared on the observed last eight frames (task 00294). | Complete (2026-12-21, `exp/vm-00279`) | Prediction error on observed frames reached 86.32% joint versus 22.69% shuffled and at most 0.55% from one checkpoint. The informed control tied it on letters. Both predictors were frozen. |
 | [00282](00282-crossing/README.md) | Follow actual changes between letter rules in one continuous stream (task 00297). | Complete (2026-12-22, `exp/vm-00282`) | One win was best in all six settings. In rapid short reversals, One missed 1,022.93 letters per 8,192 and Provisional missed 1,991.65. The informed choice missed none. |
+| [00283](00283-alignment/README.md) | Fill an incomplete clip with a predicted hold (task 00298). | Complete, pending tag (2026-12-22) | Repeating the newest image to complete a clip hurt age-zero joint accuracy and increased stream mistakes. The conditional version preserved food. A fixed three-frame repeat cut food to 0.68%. |
 
 ## Open Questions
 

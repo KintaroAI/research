@@ -171,3 +171,9 @@ Every letter decision agreed with the informed control on these boards. Joint re
 [Report](../00282-crossing/README.md). `crossing_cache.py` evaluates the two frozen vm-00279 choices at age three on the four finite sets of reachable boards. `crossing_run.py` indexes by past actions and current board, supplies only the current suffix choice and completed +7 errors to each controller, and compares actual letter misses. `crossing_check.py` reconstructs the trajectories, routes and readings. `crossing_media.py` shows the first rapid short reversals. Use `make run` with VISION from vm-00222, SOURCE from vm-00250 and PARENT from vm-00279.
 
 Provisional beat Supported in at least 75% of draws at each pace with short bursts. Choosing the last +7 winner beat Provisional on every draw across six conditions. The action that just finished was always recognizable at this age. Real reversals affect the next input. This differs from the earlier artificial feedback errors. No updates, other ages or unseen visual vocabulary tested.
+
+## vm-00283 · Shift the input while preserving the target time
+
+[Report](../00283-alignment/README.md). `alignment_run.py` checks for two equal complete display intervals, pads the current display to four copies and counts the padding against the forecast horizon. `alignment_scores.py` tests +7 letters, all eight horizons, motion +8 and the first rapid short draw of vm-00282. `alignment_check.py` and `alignment_media.py` audit and illustrate the time correspondence. Use `make run` with VISION, SOURCE, PARENT and CROSSING pointing to vm-00222, vm-00250, vm-00279 and vm-00282.
+
+Conditional repetition left Discs unchanged but worsened the first displayed frame. At age zero, the target at +7 becomes the fourth model prediction after adding three copies. Both correspond to a transition. The right specialist alone is insufficient there.
