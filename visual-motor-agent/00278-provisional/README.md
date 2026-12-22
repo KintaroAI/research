@@ -1,6 +1,6 @@
 # vm-00278 · Can a provisional switch reduce the cost of a false alarm?
 
-**Complete, pending tag · 2026-12-21.** [Plan](../tasks/00293-provisional.md) · [Previous experiment](../00277-persistence/README.md) · [Makefile](Makefile)
+**Complete · 2026-12-21.** Source `exp/vm-00278` · [Plan](../tasks/00293-provisional.md) · [Previous experiment](../00277-persistence/README.md) · [Makefile](Makefile)
 
 **A temporary choice saved 170.4 letters on average and won all 128 fresh draws with short, isolated bursts.** It matched the two-win shortcut's time to the first correct prediction at all 6,656 genuine changes. When misleading feedback continued for four or five observations the benefit disappeared. When bursts could overlap real changes the result depended on the pace.
 
@@ -63,6 +63,8 @@ Use the CPU environment and the vm-00276 and vm-00277 archives. From this direct
 export OUT="$(mktemp -d)"
 make test run
 ```
+
+A clean export of `exp/vm-00278` passed 44 tests. All result files, the chart and the video reproduced byte for byte.
 
 ## Next
 
