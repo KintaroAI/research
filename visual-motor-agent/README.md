@@ -11,6 +11,8 @@ How to work here: [`CLAUDE.md`](CLAUDE.md) · Options, tools and pitfalls by lin
 
 ## Current state (2026-12-22)
 
+[vm-00354](00354-shortstay/README.md) tested a smaller first block on brief visits. Earlier first confirmation kept eight updates in each of four 96-tick visits. None survived at 64 ticks. Mean live paddle changed by just +0.03 points.
+
 [vm-00353](00353-isolate/README.md) tested a second way to qualify for scarce space. Requiring strong separation from all old keys as an alternative to letter consistency let Breakout enter at tick 75. Paddle reached 71.09% at 6k and the late minimum was 70.70%. Ball prediction failed.
 
 [vm-00352](00352-motiongate/README.md) tested transfer of the letter consistency requirement to motion. The consistency test that protected against shuffled letters rejected all 187 Breakout blocks in 6k ticks. Paddle stayed at 4.59% versus 71.09% with immediate release.
@@ -1019,6 +1021,7 @@ of, reward. Then test whether that knowledge helps it learn the task.
 | [00351](00351-journey/README.md) | One policy through disturbance, acquisition and returns (task 00366). | Complete (2026-12-22, `exp/vm-00351`) | 28,672 correct weight updates retained, none mixed. After recruitment no mixed key additions. Thirteen bad additions before it. Worst late paddle 77.15%. |
 | [00352](00352-motiongate/README.md) | Does a criterion developed on letters also admit motion? (task 00367). | Complete (2026-12-22, `exp/vm-00352`) | The best motion block reached 0.97651, below even the lower letter reference of 0.97888. All 11 mixed weight updates rolled back. No pure update was accepted. |
 | [00353](00353-isolate/README.md) | Admit a coherent block far from all known keys (task 00368). | Complete (2026-12-22, `exp/vm-00353`) | The new exception changed none of 142 earlier letter decisions. All three paths used the same F suffix. This comparison reused the recordings that informed the design. |
+| [00354](00354-shortstay/README.md) | Save the first eight updates of a short visit (task 00369). | Complete, pending tag (2026-12-22) | 28,320 correct steps kept. No mixed step retained. Evictions rose from 16 to 19. All six late floors held for both readers. |
 
 ## Open Questions
 

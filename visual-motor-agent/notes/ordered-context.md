@@ -543,3 +543,7 @@ A full router that could refuse mismatches held D at 88.05% but rejected all 47,
 ## vm-00353 · Distance from familiar keys lets motion through
 
 [Report](../00353-isolate/README.md). Requiring strong separation from all old keys as an alternative to letter consistency let Breakout enter at tick 75. Paddle reached 71.09% at 6k and the late minimum was 70.70%. Ball prediction failed. The known motion run retained 47,872 Breakout updates. All 11 mixed E steps rolled back. The letter comparisons checked decisions only.
+
+## vm-00354 · Short visits can leave eight permanent updates
+
+[Report](../00354-shortstay/README.md). Earlier first confirmation kept eight updates in each of four 96-tick visits. None survived at 64 ticks. Mean live paddle changed by just +0.03 points. 28,320 correct steps kept. No mixed step retained. Evictions rose from 16 to 19. All six late floors held for both readers.
