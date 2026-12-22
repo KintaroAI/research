@@ -607,3 +607,7 @@ A full router that could refuse mismatches held D at 88.05% but rejected all 47,
 ## vm-00369 · A large prediction error can protect the Transformer that learned A
 
 [Report](../00369-threeskills/README.md). One opening surprise exceeded three times the proposed writer's previous mean after at least 32 episodes. It reassigned D to unused T2 even though T1 won on raw error. The 25% margin then kept T2 on Discs despite a 23.76% improvement available elsewhere. Test longer absence and sensitivity to this threshold.
+
+## vm-00370 · D survives 252,000 ticks away while motion erodes the A backups
+
+[Report](../00370-fivegap/README.md). Within the 3090 run, Greedy went from four A models to one by the end of Discs. Quarter assigned 314 and 165 of 480 motion episodes to T2 and T3. T4 with one and T5 with zero gave all A predictions at 288k. Compare duration inside this run as the short run used a different card.

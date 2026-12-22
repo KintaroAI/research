@@ -1,0 +1,7 @@
+# Task 00385 · Can five predictors keep their letter skills through 240k Discs ticks?
+
+Stress the no-margin and 25% error rules from vm-00367 in an independent paired run. Use the RTX 3090 for both. Begin with five independent full pretrained vm-00241 960k Transformers that know A and Discs, including optimizer moments. D is new. Use shared frozen vm-00222 vision, no replay or world labels. Keep the observed-suffix writer and evaluation rules, 500-tick episode boundaries, 469 fresh updates per episode and tie handling from vm-00367.
+
+Use 24k A, 24k D, 240k Discs, 12k A and 12k D. Extend only the motion part of the input sequence, to all 480 fresh vm-00243 episodes numbered 960–1439. Compare the two methods on this device and compare each with its own scores after 24k Discs. Cross-GPU studies cannot establish a pure duration effect. Score at the original 500, 3k, 6k, 12k, 24k ticks within visits that reach those durations, at all boundaries and also 48k, 96k, 120k, 192k, 216k and 240k into Discs. No early stopping except for invalid data or state.
+
+Require deployed A ≥80% and food ≥45% throughout, D ≥80% and conflicting joint ≥60% from the first 24k D onward. Test survival before each return and forced scores of all five predictors. Report the number and timing of handoffs and inactive models. Check whether one model learned D while another kept A and which predictors received motion updates. Report poison separately. Do not reopen the closed exam. Verify, document and publish both outcomes, model code, comparison chart and movie.
