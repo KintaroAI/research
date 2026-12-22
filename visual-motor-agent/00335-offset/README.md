@@ -1,6 +1,6 @@
 # vm-00335 · Can a short visit leave a lasting update?
 
-**Complete, pending tag · 2026-12-22.** [Plan](../tasks/00350-offset.md) · [Snapshot timing](../dev/offset_train.py) · [Timing audit](../dev/offset_audit.py) · [Evaluation](../dev/interleave_eval.py) · [Checks](../dev/offset_check.py) · [Makefile](Makefile)
+**Complete · 2026-12-22.** Source `exp/vm-00335` · [Plan](../tasks/00350-offset.md) · [Snapshot timing](../dev/offset_train.py) · [Timing audit](../dev/offset_audit.py) · [Evaluation](../dev/interleave_eval.py) · [Checks](../dev/offset_check.py) · [Makefile](Makefile)
 
 **Moving the snapshot earlier kept 88 updates across 11 of 12 short visits.** The original rule kept none. No mixed update became permanent on this recording. Mean paired accuracy changed by just +0.06 points.
 
@@ -85,6 +85,8 @@ make test run CARD=1
 ```
 
 Use END=16000 and a fresh directory for the screen. The six-trace timing audit is also in [timing.json](/home/user/data/research/visual-motor-agent/exp_00335/timing.json).
+
+A clean export of `exp/vm-00335` matched the source manifest and passed 277 tests. We checked the reproduction commands and regenerated the chart and video byte for byte from the audited results. This tag check used the saved measurements.
 
 ## Next
 
