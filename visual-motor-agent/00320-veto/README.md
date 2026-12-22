@@ -1,6 +1,6 @@
 # vm-00320 · What if a full router can decline?
 
-**Complete, pending tag · 2026-12-22.** [Plan](../tasks/00335-veto.md) · [Router](../dev/veto_route.py) · [Training](../dev/veto_train.py) · [Scoring](../dev/veto_eval.py) · [Checks](../dev/veto_check.py) · [Makefile](Makefile)
+**Complete · 2026-12-22.** Source `exp/vm-00320` · [Plan](../tasks/00335-veto.md) · [Router](../dev/veto_route.py) · [Training](../dev/veto_train.py) · [Scoring](../dev/veto_eval.py) · [Checks](../dev/veto_check.py) · [Makefile](Makefile)
 
 **Refusal preserved D at 88.05% and prevented the model from learning Breakout.** The same 48,000 frames previously brought D down to 6.70%. With the new rule, only the first mixed example reached the learner. It still made predictions, but paddle accuracy stayed at 1.86% against 75.29% for the original writer.
 
@@ -53,6 +53,8 @@ Run from this directory with the project environments and vm-00222, vm-00241, vm
 export OUT="$(mktemp -d)"
 make test run CARD=1
 ```
+
+A clean export of `exp/vm-00320` matched the source manifest and passed 112 tests. We checked the reproduction commands and regenerated the chart and video byte for byte from the audited results. This tag check used the saved measurements.
 
 ## Next
 

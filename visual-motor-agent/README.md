@@ -919,7 +919,7 @@ of, reward. Then test whether that knowledge helps it learn the task.
 | [00317](00317-absence/README.md) | Test D retention over 240k A and Discs ticks from the same Steady checkpoint, with and without a pause (task 00332). | Complete (2026-12-22, `exp/vm-00317`) | Seed 332, vm-00315 Steady at 48k, 240k further ticks. Pausing held joint / D / food at 84.75 / 88.05 / 60.84% at the end. Continuous learning reached 0.98% D. The pause protected by isolation. |
 | [00318](00318-competition/README.md) | Four worlds competing for three slots (task 00333). | Complete (2026-12-22, `exp/vm-00318`) | Steady from vm-00317, seed 333, 48k ticks of E. Slot two took 47,969 updates. D fell from 88.05% to 1.97%, E reached 89.35% and only 1.26% were right on both. A and Discs stayed above 85% and 60%. |
 | [00319](00319-breakout/README.md) | Breakout as a fourth world for three slots (task 00334). | Complete (2026-12-22, `exp/vm-00319`) | Steady from vm-00317, seed 334, 48k ticks of Breakout. D reached 6.70% with visual lookup and 2.92% when forced. A held at 87.92% and food at 60.94%. Paddle reached 75.29%, ball 0/1,005. |
-| [00320](00320-veto/README.md) | A full writer may decline (task 00335). | Complete, pending tag (2026-12-22) | Seed 334, same 48k Breakout ticks as vm-00319. One mixed update to Discs, then 47,999 refusals. D stayed at 88.05%, paddle at 1.86%, ball 0/1,005. |
+| [00320](00320-veto/README.md) | A full writer may decline (task 00335). | Complete (2026-12-22, `exp/vm-00320`) | Seed 334, same 48k Breakout ticks as vm-00319. One mixed update to Discs, then 47,999 refusals. D stayed at 88.05%, paddle at 1.86%, ball 0/1,005. |
 
 ## Open Questions
 
