@@ -1,4 +1,4 @@
-"""Task 00289. Learn a per-opening association, then condition a switch on it."""
+"""Tasks 00289–00290. Learn a per-opening association, then condition a switch on it."""
 from copy import deepcopy
 
 import numpy as np
@@ -26,7 +26,10 @@ def preference(counts):
 
 
 class Router:
-    def __init__(self, strips, enabled, saved=None, *, evaluate=False):
+    def __init__(self, strips, enabled, saved=None, *, evaluate=False, wins=2):
+        if wins not in (2,3):
+            raise ValueError("Expected a two- or three-win shortcut")
+        self.wins = wins
         self.right = brighter_right(strips).tolist()
         self.enabled = enabled
         self.evaluate = evaluate
@@ -37,7 +40,9 @@ class Router:
         standard = decide(4,slot,current,streak,frozen,spare,threshold)
         counts = self.state["counts"].setdefault(slot, [0,0,0,0])
         first = self.state["first"]
-        paired = first.get(slot,False)
+        # Keep one bit per key. Every win in the current prefix must have
+        # cue support. A mismatch rules out the shortcut for this streak.
+        supported = streak == 0 or first.get(slot,False)
         first[slot] = False
         if not self.evaluate and i < CUTOFF:
             if not standard.probe:
@@ -49,24 +54,24 @@ class Router:
         if not self.enabled or direction is None or not standard.streak:
             return standard
         supports_spare = self.right[i] == direction
-        if supports_spare == (current == -1):
-            if standard.streak == 1:
+        if supported and supports_spare == (current == -1):
+            if standard.streak < self.wins:
                 first[slot] = True
-            elif standard.streak == 2 and paired:
+            elif standard.streak == self.wins:
                 challenger = slot if current == -1 else -1
                 return Choice(challenger,0,standard.probe,standard.learn)
         return standard
 
 
-def follow(strips, enabled, saved, ids, match, frozen, spare, threshold):
+def follow(strips, enabled, saved, ids, match, frozen, spare, threshold, *, wins=2):
     """A fresh copy of all controller state for one held-out feedback condition."""
-    active, wins = dict(saved["active"]), dict(saved["streaks"])
-    router = Router(strips,enabled and saved["rows"] >= CUTOFF,saved["band"],evaluate=True)
+    active, streaks = dict(saved["active"]), dict(saved["streaks"])
+    router = Router(strips,enabled and saved["rows"] >= CUTOFF,saved["band"],evaluate=True,wins=wins)
     route = np.full(len(match),-1,np.int8)
     for i in ids:
         s = int(match[i])
         if s >= 0:
             route[i] = active[s]
-            result = router.step(i,s,active[s],wins[s],frozen[i],spare[i],threshold)
-            active[s],wins[s] = result.after,result.streak
+            result = router.step(i,s,active[s],streaks[s],frozen[i],spare[i],threshold)
+            active[s],streaks[s] = result.after,result.streak
     return route

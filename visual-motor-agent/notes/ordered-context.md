@@ -127,3 +127,11 @@ Use two rows of background pixels as a separate cue. During 6k clean examples, a
 Aligned shortened 7 of 11 genuine changes after 6k. Mean delay fell from 165 to 113 frames. The same shortcut triggered 12 false switches. Compared with Four it saved 224 letters on real changes and cost 704 on bursts and recovery. Shuffling the timing of the strip yielded 31 false switches and 2,706 live errors, against 1,186 aligned and 706 for Four. All training assignments and model weights matched. On the frequently changing held-out burst test Aligned missed 544 fewer letters than Four but lost more joint cells. No policy reached 95% joint.
 
 band_data.py renders the strip and generates a matched shuffle after calibration. band_run.py uses the shared training and evaluation code. band_live.py separates the costs, band_checks.py and band_audit.py verify decisions and scores, and band_media.py displays the original opening and a high-contrast enlargement of the strip. Keep the timing of the cue separate from its total frequency. The control preserves the R/N imbalance.
+
+## vm-00275 · Waiting for a third supporting observation
+
+[Report](../00275-three/README.md) · [Plan](../tasks/00290-three.md) · [Run](../00275-three/Makefile) · [Controller](../dev/band_model.py)
+
+Use `--wins 3` with band_run.py to require visual support on the first three challenger wins, otherwise wait for four. The saved support bit records agreement throughout the current streak on that opening. The default remains two for vm-00274. band_live.py compares both shortcuts on the saved stream. band_checks.py and band_audit.py verify that only routing changed, including equality on shared predictions. three_media.py aligns the earlier and current results by example.
+
+Three took an early switch on 6 of 11 genuine changes. It rejected all 65 doubles and 64 of 65 triples. Its single false switch cost four wrong predictions in recovery. Letter errors fell from 1,186 with Two to 674 with Three, but Four had only 706. One more false alarm would have erased the advantage. Under frequent held-out changes, Two missed 368 fewer letters than Three with bursts. Neither reached 95% joint. Check sensitivity to new cue draws before settling on a default.

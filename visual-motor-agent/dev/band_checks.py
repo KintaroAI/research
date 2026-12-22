@@ -1,4 +1,4 @@
-"""Task 00289. CPU reference for the visual channels and both feedback clocks."""
+"""Tasks 00289–290. CPU reference for the visual channels and feedback clocks."""
 import argparse
 from copy import deepcopy
 from fractions import Fraction
@@ -8,7 +8,7 @@ from pathlib import Path
 import numpy as np
 import torch
 
-from band_audit import ARMS
+from band_audit import ARMS, validate
 import bursts_checks as B
 import bursts_data
 import confirm_checks as C
@@ -73,12 +73,14 @@ def favored(counts, key, right):
     return key if (gap > 0) == bool(right) else -1
 
 
-def replay(match, frozen, spare, threshold, right, enabled, *, event=None, snapshot=None, order=None):
+def replay(match, frozen, spare, threshold, right, enabled, *, event=None, snapshot=None, order=None,
+           required=2):
     """Step in observation order, with isolated states for each matching opening.
 
     Live feedback updates calibration before window 6001 only. An open evaluation
     starts with a private copy of the saved votes and never updates the counts.
     """
+    require(required in (2,3),"Unsupported shortcut length")
     n = len(match)
     live = snapshot is None
     if live:
@@ -127,8 +129,11 @@ def replay(match, frozen, spare, threshold, right, enabled, *, event=None, snaps
         wins[key] = wins[key]+1 if win else 0
         can_use = enabled and (i if live else snapshot["rows"]) >= 6000
         support = can_use and win and favored(pair,key,right[i]) == other
-        first[key] = bool(wins[key] == 1 and support)
-        shortcut[i] = wins[key] == 2 and remembered and support
+        # Every win starting with the first must support a shortcut. Once any
+        # strip fails it cannot requalify until the next streak on that key.
+        complete = support and (wins[key] == 1 or remembered)
+        first[key] = bool(complete and wins[key] < required)
+        shortcut[i] = wins[key] == required and complete
         if wins[key] == 4 or shortcut[i]:
             active[key],wins[key] = other,0
         vectors["after"][i],vectors["streak"][i] = active[key],wins[key]
@@ -137,7 +142,7 @@ def replay(match, frozen, spare, threshold, right, enabled, *, event=None, snaps
     return vectors,checkpoints,shortcut
 
 
-def chronology(folder, default, found, right):
+def chronology(folder, default, found, right, wins=2):
     ctl = load(folder,"controller")
     require(ctl["threshold"] == 4*found["baseline"], "Wrong comparison threshold")
     require(torch.equal(ctl["match"],found["route"]) and torch.equal(ctl["event"],found["event"])
@@ -145,7 +150,8 @@ def chronology(folder, default, found, right):
     require(torch.isfinite(ctl["spare"]).all() and torch.isfinite(ctl["loss"]).all(),
             "Invalid branch error")
     vectors,snaps,short = replay(ctl["match"].numpy(),default["loss"].numpy(),ctl["spare"].numpy(),
-                               ctl["threshold"],right,folder.name != "Four",event=ctl["event"].numpy())
+                               ctl["threshold"],right,folder.name != "Four",event=ctl["event"].numpy(),
+                               required=wins)
     for field,values in vectors.items():
         np.testing.assert_array_equal(values,ctl[field].numpy(),strict=True)
     use = ctl["route"] < 0
@@ -171,7 +177,7 @@ def openings(cache):
     return torch.cat(first)
 
 
-def open_choices(folder, keys, threshold, first, right, evidence, routes, flips):
+def open_choices(folder, keys, threshold, first, right, evidence, routes, flips, wins=2):
     """Verify eligibility independently from the keys recorded by the training scan."""
     match = np.full(len(first),-1,np.int8)
     best = np.full(len(first),np.inf)
@@ -189,18 +195,22 @@ def open_choices(folder, keys, threshold, first, right, evidence, routes, flips)
         C.check_evidence(evidence,name,noisy,mask=flips)
         for record,base in ((name,"default"),(noisy,"defaultNoisy")):
             values,_,_ = replay(match,evidence[base],evidence[record],threshold,right,
-                                folder.name != "Four",snapshot=snap,order=hidden_data.order())
+                                folder.name != "Four",snapshot=snap,order=hidden_data.order(),
+                                required=wins)
             np.testing.assert_array_equal(values["route"],routes[record])
     print(folder.name,"matched every open choice from its saved controller state",flush=True)
 
 
-def timing(arm, late, right, shortcut, visits, kinds, noise, blocks):
+def timing(arm, late, right, shortcut, visits, kinds, noise, blocks, wins=2):
     """Relate the generated cue to the underlying task, independently of feedback."""
     wrong = right != (kinds == "N")
     changes = late["changes"]
     starts = [visits[i]["start"] for i in B.changes(visits)["changes"] if visits[i]["start"] >= 6000]
     require(len(starts) == 11,"Unexpected number of late changes")
-    pairs = np.array([[a,a+1] for a in starts])
+    first = np.add.outer(starts,np.arange(wins))
+    if wins == 3:
+        require(int((~wrong[first]).all(1).sum()) == changes["cue_support"],
+                "Incorrect three-strip support on true changes")
     quick = sum(bool(wait) and bool(shortcut[a+wait-1])
                 for a,wait in zip(starts,changes["latency"],strict=True))
     require(quick == changes["shortcuts"] and late["shortcuts"] == int(shortcut.sum()),
@@ -215,10 +225,13 @@ def timing(arm, late, right, shortcut, visits, kinds, noise, blocks):
         require(sum(int(x.sum()) for x in selected) == group["cue_wrong"]
                 and sum(x[:2].all() for x in selected) == group["cue_both_wrong"],
                 "Incorrect cue counts during reversals")
+        if wins == 3:
+            require(sum(x.all() for x in selected) == group["cue_all_wrong"],
+                    "Incorrect all-wrong cue count")
     following = np.concatenate([np.arange(b,b+8) for _,b in blocks])
     ix = np.arange(6000,len(kinds))
     groups = dict(R=ix[kinds[ix] == "R"],N=ix[kinds[ix] == "N"],noise=np.flatnonzero(noise),
-                  following=following,changes=pairs.ravel())
+                  following=following,changes=first.ravel())
     groups["rn"] = np.r_[groups["R"],groups["N"]]
     for key,idx in groups.items():
         n = int(wrong[idx].sum())
@@ -226,7 +239,87 @@ def timing(arm, late, right, shortcut, visits, kinds, noise, blocks):
                 f"{arm} incorrect cue rate {key}")
 
 
-def decision(summary):
+def measure(timeline, arm, kinds, blocks):
+    """Recount the costs of both shortcut policies directly from their timelines."""
+    r = ARMS.index(arm)
+    route = timeline["route"][r]
+    want = np.where(kinds == "N",0,-1)
+    wrong = route != want
+    false = (~wrong) & (timeline["after"][r] != want)
+    duration = timeline["duration"]
+    errors = 16-timeline["hits"][r].astype(np.int64)
+    rn = np.flatnonzero((np.arange(len(wrong)) >= 6000) & np.isin(kinds,("R","N")))
+    # Segment in R/N occurrence order, so intervening other visits do not
+    # affect whether a true change is counted.
+    starts = rn[1:][want[rn[1:]] != want[rn[:-1]]]
+    changes = np.zeros(len(wrong),bool)
+    for i in starts:
+        stop = i
+        while stop < len(wrong) and kinds[stop] == kinds[i] and wrong[stop]:
+            stop += 1
+        require(stop < len(wrong) and kinds[stop] == kinds[i], "Unresolved change")
+        changes[i:stop] = True
+    burst, recovery = np.zeros_like(changes),np.zeros_like(changes)
+    for a,b in blocks:
+        burst[a:b+8] = True
+        recovery[b:b+8] = True
+    return dict(errors=int(errors[rn].sum()), false_switches=int(false[rn].sum()),
+                wrong_routes=int(wrong[rn].sum()), change_windows=int(changes.sum()),
+                change_frames=int(duration[changes].sum()), burst_windows=int((burst & wrong).sum()),
+                burst_frames=int(duration[burst & wrong].sum()), burst_errors=int(errors[burst].sum()),
+                recovery_windows=int((recovery & wrong).sum()),
+                recovery_frames=int(duration[recovery & wrong].sum()),
+                recovery_errors=int(errors[recovery].sum()))
+
+
+def differences(two, three):
+    comp = {}
+    for arm in ARMS:
+        row = dict(two=two[arm],three=three[arm])
+        for label,base in (("saved_vs_two",two[arm]),("saved_vs_four",three["Four"])):
+            row[label] = {k:v-three[arm][k] for k,v in base.items()}
+        comp[arm] = row
+    return comp
+
+
+def prior_comparison(out, prior, timeline, kinds, blocks):
+    """Require unchanged stimuli, comparable evidence and the same training trajectory."""
+    require((out/"manifest.json").read_bytes() == (prior/"manifest.json").read_bytes(),
+            "Changed stimuli or burst masks from vm-00274")
+    with np.load(prior/"band.npz") as old, np.load(out/"band.npz") as new:
+        for k in ("live","test"):
+            np.testing.assert_array_equal(new[k],old[k],strict=True)
+    with np.load(prior/"timeline.npz") as file:
+        before = dict(file)
+    for k in ("actual","duration","noise","threshold","right","band","match","event"):
+        np.testing.assert_array_equal(timeline[k],before[k],strict=True)
+    for arm in ARMS:
+        old,now = (p/"Run"/arm for p in (prior,out))
+        a,b = load(old,"controller"),load(now,"controller")
+        for key in ("keys","threshold","spare","learnslot"):
+            require(C.same(a[key],b[key]),f"{arm} changed {key} from vm-00274")
+        for key in ("route","after","loss","streak","probe"):
+            stop = len(kinds) if arm == "Four" else 6000
+            require(torch.equal(a[key][:stop],b[key][:stop]),f"{arm} changed control {key}")
+        require(C.same(load(old,"trace"),load(now,"trace")),f"{arm} changed update losses")
+        for t in TIMES:
+            x,y = load(old,str(t)),load(now,str(t))
+            require(x["band"]["counts"] == y["band"]["counts"], "Calibration counts changed")
+            fields = x.keys() if arm == "Four" or t <= 6000 else ("model","adam","states","pending")
+            require(all(C.same(x[k],y[k]) for k in fields),f"{arm} state changed at {t}")
+        x,y = load(old,"live"),load(now,"live")
+        for i in range(0,len(kinds),1024):
+            sl = slice(i,i+1024)
+            shared = a["route"][sl] == b["route"][sl]
+            require(torch.equal(x[sl][shared],y[sl][shared]),f"{arm} common live image drift")
+        print(arm,"matched vm-00274 credit, losses, optimizer, weights and common images",flush=True)
+    totals = [{arm:measure(line,arm,kinds,blocks) for arm in ARMS}
+              for line in (before,timeline)]
+    require(totals[0]["Four"] == totals[1]["Four"],"Changed Four costs")
+    return differences(*totals)
+
+
+def decision(summary, comparison=None):
     base,test,control = (summary["arms"][arm]["late"] for arm in ARMS)
     before,after = (item["changes"]["frames"] for item in (base,test))
     faster = None not in before+after and sum(after) < sum(before)
@@ -236,6 +329,12 @@ def decision(summary):
     beats = test["rn"]["errors"] < base["rn"]["errors"]
     expected = dict(faster=faster,fewer_false=fewer,fewer_errors=fewer_errors,useful=useful,
                     beats_four=beats,adoption_candidate=useful and beats)
+    if comparison is not None:
+        require(summary["comparison"] == comparison, "Invalid vm-00274 cost comparison")
+        savings = comparison["Aligned"]["saved_vs_two"]
+        prefer = savings["false_switches"] > 0 and savings["errors"] > 0
+        expected.update(prefer_three=prefer,adoption_candidate=useful and beats and prefer,
+                        repeat=0 < comparison["Aligned"]["saved_vs_four"]["errors"] <= 16)
     require(summary["decision"] == expected,"Incorrect timing or adoption decision")
     print("Verified live criteria",expected,flush=True)
 
@@ -249,7 +348,8 @@ def preview(out, cache, live):
                     and np.array_equal(opening[:,-2:],live[j,ids]),"Preview opening changed")
 
 
-def check(out, source, cache, vision, previous, reference):
+def check(out, source, cache, vision, previous, reference, wins=2, prior=None):
+    validate(wins,prior)
     visits = D.schedule()
     kinds = np.concatenate([np.repeat(v["kind"],v["stop"]-v["start"]) for v in visits])
     noise,flips = bursts_data.noise(),bursts_data.test_noise()
@@ -282,10 +382,10 @@ def check(out, source, cache, vision, previous, reference):
         C.check_evidence(evidence,"default","defaultNoisy",mask=flips)
         for j,arm in enumerate(ARMS):
             folder = out/"Run"/arm
-            ctl,short = chronology(folder,default,found,right[j])
+            ctl,short = chronology(folder,default,found,right[j],wins)
             ids = hidden_checks.weights(folder,ctl,source,previous)
             hidden_checks.next_batches(cache,folder,source,codec,ctl,ids)
-            open_choices(folder,found["keys"],ctl["threshold"],first,opened[j],evidence,routes,flips)
+            open_choices(folder,found["keys"],ctl["threshold"],first,opened[j],evidence,routes,flips,wins)
             for k in ("route","match","learnslot","after","event","streak","probe","loss"):
                 np.testing.assert_array_equal(timeline[k][j],ctl[k].numpy())
             np.testing.assert_array_equal(timeline["shortcut"][j],short)
@@ -294,12 +394,15 @@ def check(out, source, cache, vision, previous, reference):
             np.testing.assert_array_equal((pred == truth).sum(1),timeline["hits"][j])
             np.testing.assert_array_equal((pred == shown).sum(1),timeline["displayed_hits"][j])
             B.verify_live(arm,summary,visits,kinds,duration,placed,noise,ctl,truth,shown,pred)
-            timing(arm,summary["arms"][arm]["late"],right[j],short,visits,kinds,noise,placed)
-    decision(summary)
+            timing(arm,summary["arms"][arm]["late"],right[j],short,visits,kinds,noise,placed,wins)
+    comparison = None if prior is None else prior_comparison(out,prior,timeline,kinds,placed)
+    decision(summary,comparison)
 
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     for k in ("out","source","cache","vision","previous","reference"):
         p.add_argument("--"+k,type=Path,required=True)
+    p.add_argument("--wins",type=int,choices=(2,3),default=2)
+    p.add_argument("--prior",type=Path)
     check(**vars(p.parse_args()))

@@ -70,6 +70,17 @@ class Case(NamedTuple):
     title: str
 
 
+class Policies(NamedTuple):
+    names: tuple
+    hints: tuple
+    wins: tuple
+    caption: str
+
+
+DEFAULT = Policies(ARMS, ("Cue off", "Cue on", "Reordered"), (4, 2, 2),
+                   "Four waits for four consecutive wins. Aligned and Shuffled switch in two if both strips also favor the challenger.")
+
+
 def cases(live):
     """Choose the first occurrence of each stated outcome after the clean prefix."""
     d = live.data
@@ -93,10 +104,10 @@ def cases(live):
     return events
 
 
-def sequence(live):
+def sequence(live, examples=None):
     d = live.data
     lookup = dict(zip(d.index, range(len(d.index)), strict=True))
-    for number, event in enumerate(cases(live), 1):
+    for number, event in enumerate(cases(live) if examples is None else examples, 1):
         for h in range(event.count):
             i = event.first+h
             if i not in lookup or d.actual[i] != d.actual[event.first]:
@@ -105,7 +116,7 @@ def sequence(live):
             yield number, event, lookup[i], True, (42 if h in (1, event.count-1) else 32)
 
 
-def frame(live, number, event, j, reveal):
+def frame(live, number, event, j, reveal, policies=DEFAULT):
     d = live.data
     im = Image.new("RGB", SIZE, BG)
     draw = ImageDraw.Draw(im)
@@ -122,7 +133,7 @@ def frame(live, number, event, j, reveal):
         kind = f"{count-5} reversals during {rule}"
     text(32, 42, f"{title}   /   {kind}", 32, INK, True)
     text(1568, 42, f"Example {number} of 3    /    Window {i+1:,}", 25, GOLD, True, "rm")
-    text(32, 96, "Four waits for four consecutive wins. Aligned and Shuffled switch in two if both strips also favor the challenger.", 22, DIM)
+    text(32, 96, policies.caption, 22, DIM)
     for x, name, data in ((32, "Last input", d.last), (264, "Feedback +7", d.displayed), (496, "Truth +7", d.target)):
         color = GREEN if x == 496 else RED if x == 264 and reveal and d.noise[i] else INK
         text(x+96, 146, name, 22, color, True, "mm")
@@ -154,12 +165,12 @@ def frame(live, number, event, j, reveal):
     for x, name in ((97, "Policy"), (251, "Opening"), (502, "Strip and recent cues"), (792, "Path used"),
                     (975, "Forecast +7"), (1188, "Letters right"), (1433, "Next path")):
         text(x, 407, name, 21, INK, True, "mm")
-    for k, name in enumerate(ARMS):
+    for k, name in enumerate(policies.names):
         y = 432+170*k
         active, nxt = d.route[k, i], d.after[k, i]
         draw.rounded_rectangle((20, y, 1580, y+157), radius=12, fill=CARD)
         text(97, y+59, name, 24, INK, True, "mm")
-        text(97, y+99, ("Cue off", "Cue on", "Reordered")[k], 18, DIM, anchor="mm")
+        text(97, y+99, policies.hints[k], 18, DIM, anchor="mm")
         im.paste(tile(live.opening[k, j], 128), (187, y+15))
         draw.line((184, y+136, 184, y+145, 317, y+145, 317, y+136), fill=GOLD, width=2)
         strip = Image.fromarray(10*(live.band[k, i]-22)+8).resize((320, 32), Image.Resampling.NEAREST)
@@ -185,7 +196,7 @@ def frame(live, number, event, j, reveal):
             text(1188, y+103, f"Shown   {d.displayed_hits[k, i]} / 16", 21, DIM, anchor="mm")
             text(1433, y+54, PATHS[nxt], 24, COLORS[nxt], True, "mm")
             streak = d.streak[k, i]
-            action = ("2 wins + cues" if live.shortcut[k, i] else "4 wins" if active != nxt else
+            action = (f"{policies.wins[k]} wins + cues" if live.shortcut[k, i] else "4 wins" if active != nxt else
                       f"{streak} pending" if streak else "Stayed")
             text(1433, y+103, action, 21, GOLD if active != nxt or streak else DIM, True, "mm")
         else:
@@ -195,7 +206,7 @@ def frame(live, number, event, j, reveal):
     return im
 
 
-def counts(live):
+def counts(live, shortcut=2):
     """Count every late R/N error once and time each change through the decision."""
     d = live.data
     mask = np.isin(d.actual, (R, N)) & (np.arange(len(d.actual)) >= CUTOFF)
@@ -229,7 +240,7 @@ def counts(live):
                      str(false[k, double[:, None]+np.arange(2)].sum()),
                      str(false[k, triple[:, None]+np.arange(3)].sum()),
                      str(false[k, mask].sum()),
-                     str((windows[k] == 2).sum()),
+                     str((windows[k] == shortcut).sum()),
                      f"{windows[k].mean():.2f}" if windows[k].min() >= 0 else "—",
                      f"{frames[k].mean():.1f}" if frames[k].min() >= 0 else "—"])
     return errors, rows, frames
@@ -337,22 +348,26 @@ def accuracy(live, results, path):
         raise ValueError("Oversized accuracy figure")
 
 
+def movie(path, live, examples=None, policies=DEFAULT):
+    video = imageio_ffmpeg.write_frames(str(path), SIZE, fps=FPS, codec="libx264",
+                                        quality=None, output_params=["-crf", "13", "-preset", "veryfast", "-threads", "2"])
+    video.send(None)
+    try:
+        for *args, count in sequence(live, examples):
+            pixels = frame(live, *args, policies=policies).tobytes()
+            for _ in range(count):
+                video.send(pixels)
+    finally:
+        video.close()
+
+
 def render(out):
     live = load(out)
     results = scores(json.loads((out/"summary.json").read_text()))
     (out/"images").mkdir(exist_ok=True)
     (out/"videos").mkdir(exist_ok=True)
     accuracy(live, results, out/"images"/"accuracy.png")
-    video = imageio_ffmpeg.write_frames(str(out/"videos"/"forecast.mp4"), SIZE, fps=FPS, codec="libx264",
-                                        quality=None, output_params=["-crf", "13", "-preset", "veryfast", "-threads", "2"])
-    video.send(None)
-    try:
-        for *args, count in sequence(live):
-            pixels = frame(live, *args).tobytes()
-            for _ in range(count):
-                video.send(pixels)
-    finally:
-        video.close()
+    movie(out/"videos"/"forecast.mp4", live)
 
 
 if __name__ == "__main__":

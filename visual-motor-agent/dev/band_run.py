@@ -1,4 +1,4 @@
-"""Task 00289. Run the same controller and scoring pipeline on clustered feedback with an extra visual channel."""
+"""Tasks 00289–00290. Run the same controller and scoring pipeline on clustered feedback with an extra visual channel."""
 import argparse
 from pathlib import Path
 
@@ -22,6 +22,7 @@ def main():
     steps = parser.add_subparsers(dest="step", required=True)
     for name in ("train", "evaluate"):
         task = steps.add_parser(name)
+        task.add_argument("--wins", type=int, choices=(2,3), default=2)
         for key in ("source", "cache", "vision"):
             task.add_argument("--"+key, type=Path, required=True)
     steps.add_parser("score")
@@ -35,13 +36,13 @@ def main():
     with np.load(args.cache/"band.npz") as data:
         strips = dict(zip(ARMS,data["live" if args.step == "train" else "test"],strict=True))
     if args.step == "train":
-        routers = {name:Router(pixels,name != "Four") for name,pixels in strips.items()}
+        routers = {name:Router(pixels,name != "Four",wins=args.wins) for name,pixels in strips.items()}
         with torch.cuda.stream(torch.cuda.Stream()):
             confirm_train.train(args.out, args.source, args.cache, args.vision, policies=POLICIES,
                                 routers=routers)
     else:
         def route(name, *inputs):
-            return follow(strips[name],name != "Four",*inputs)
+            return follow(strips[name],name != "Four",*inputs,wins=args.wins)
 
         confirm_eval.evaluate(args.out, args.source, args.cache, args.vision,
                               policies=POLICIES, test_mask=test_noise(), controller=route)
