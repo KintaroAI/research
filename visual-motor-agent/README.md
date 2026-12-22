@@ -11,6 +11,8 @@ How to work here: [`CLAUDE.md`](CLAUDE.md) · Options, tools and pitfalls by lin
 
 ## Current state (2026-12-22)
 
+[vm-00339](00339-nearby/README.md) tested a nearby letter rule with no spare capacity. The full bank protected D and failed to learn a sixth rule that differs on three letters. It accepted 76 isolated histories into the D key without a single pure F update.
+
 [vm-00338](00338-circuit/README.md) returned to all five worlds with balanced directed changes. The live model cleared all five floors through 60 changes of world at late readings. The committed copy missed the paddle floor once. None of 415 mixed updates became permanent.
 
 [vm-00337](00337-relative/README.md) tested relative competition during reading and writing. Admitting a clear winner raised paddle accuracy from 16.41% to 71.09% at 6k with three adjustable vectors and a frozen prediction option. All five floors held through 48k. The ball still failed.
@@ -974,6 +976,7 @@ of, reward. Then test whether that knowledge helps it learn the task.
 | [00336](00336-cede/README.md) | Can a full bank learn Breakout by giving a familiar slot back to the frozen base? (task 00351). | Complete (2026-12-22, `exp/vm-00336`) | Three adjustable plus the frozen option. At 6k, 86.19% paired A+D, 89.42% D, 89.29% E, 55.91% food, 168 paddles and zero balls. Forced slot reached 329 paddles. |
 | [00337](00337-relative/README.md) | Can an uncontested specialist earn the right to learn? (task 00352). | Complete (2026-12-22, `exp/vm-00337`) | At 48k, 86.19% A+D, 89.42% D, 89.29% E, 55.91% food, 73.44% paddle, 0/1,005 balls. No D writes on the earlier E regression. |
 | [00338](00338-circuit/README.md) | Can the five skills survive repeated changes in every direction? (task 00353). | Complete (2026-12-22, `exp/vm-00338`) | Seed 353. Live 48k scored 86.34% A+D, 89.33% E, 55.91% food, 74.51% paddle and 2 ball hits. Removing one repeated open Breakout query kept all decisions. |
+| [00339](00339-nearby/README.md) | What if a new rule disagrees with D on only three letters? (task 00354). | Complete, pending tag (2026-12-22) | Stopped at 6k. On 2,688 conflicting cells D reached 86.35%, F 6.29% and paired D+F 5.92%. Forcing D on F got 73.30% overall but 1.15% on the conflict. |
 
 ## Open Questions
 

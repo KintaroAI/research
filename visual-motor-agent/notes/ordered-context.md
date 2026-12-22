@@ -483,3 +483,7 @@ A full router that could refuse mismatches held D at 88.05% but rejected all 47,
 ## vm-00338 · Five worlds, every direction of change
 
 [Report](../00338-circuit/README.md). The live model cleared all five floors through 60 changes of world at late readings. The committed copy missed the paddle floor once. None of 415 mixed updates became permanent. At 40k the live and committed paddle scores were 74.02% and 68.65%. The A and Discs base remained frozen. Row 274 of the open court test repeated, so a second recount drops it from every reading.
+
+## vm-00339 · Three changed letters and no spare slot
+
+[Report](../00339-nearby/README.md). The full bank protected D and failed to learn a sixth rule that differs on three letters. It accepted 76 isolated histories into the D key without a single pure F update. Retaining a skill does not demonstrate acquisition. The three changed successors reveal failure even when most answers would match D.
