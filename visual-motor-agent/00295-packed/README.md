@@ -1,6 +1,6 @@
 # vm-00295 · Three small writable contexts in one Transformer
 
-**Complete, pending tag · 2026-12-22.** [Plan](../tasks/00310-packed.md) · [Training](../dev/packed_train.py) · [Evaluation](../dev/packed_eval.py) · [Checks](../dev/packed_check.py) · [Makefile](Makefile)
+**Complete · 2026-12-22.** Source `exp/vm-00295` · [Plan](../tasks/00310-packed.md) · [Training](../dev/packed_train.py) · [Evaluation](../dev/packed_eval.py) · [Checks](../dev/packed_check.py) · [Makefile](Makefile)
 
 **With 15,808 writable values per context, Guard averaged 86.42% joint across four visit ends, compared with 86.43% for three full predictors.** One misplaced A episode still cut D accuracy from 89.66% to 8.64%. D stayed there through the rest of A and recovered to 88.93% in one episode back on D. The final reading hid the damage.
 
@@ -56,6 +56,8 @@ Use the project CPU and CUDA environments with vm-00222, vm-00241, the vm-00243 
 export OUT="$(mktemp -d)"
 make test run CARD=0
 ```
+
+A clean export of `exp/vm-00295` matched the source manifest and passed 165 tests. We checked the reproduction commands and regenerated the chart and video byte for byte from the audited results. This tag check used the saved measurements.
 
 ## Next
 
