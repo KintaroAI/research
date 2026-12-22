@@ -934,7 +934,7 @@ of, reward. Then test whether that knowledge helps it learn the task.
 | [00322](00322-synapse/README.md) | Protect the most changed, sensitive coordinates (task 00337). | Complete (2026-12-22, `exp/vm-00322`) | Same E stream as vm-00318, two fixed learning masks. Ranked D/E 4.23/83.41%, shuffled 4.45/84.33% at 6k. Neither qualified to continue. |
 | [00323](00323-bound/README.md) | Can a full bank refuse a visually similar rule? (task 00338). | Complete (2026-12-22, `exp/vm-00323`) | Seed 333. Static gate admits 0 of 47,969 pure E windows, all D. In live use 0 writes vs 5,942 with fixed cutoff. D/E 88.05/6.30 vs 3.75/87.91% at 6k. |
 | [00324](00324-reserve/README.md) | Can a newly recruited slot keep learning? (task 00339). | Complete (2026-12-22, `exp/vm-00324`) | Seed 333. Full match on E retrieval by 500, only 32 updates, 5,801 refusals, D/E 88.05/1.00%. Stopped at 6k. |
-| [00325](00325-tolerance/README.md) | Allow a 0.05 tolerance around the center (task 00340). | Complete, pending tag (2026-12-22) | Seed 333, 48k E ticks. New slot trained 44,599 times. Old slots untouched. D 88.05%, E 88.64%, paired D+E 86.04%, A+D 83.92%, food 60.84%. All late readings passed. |
+| [00325](00325-tolerance/README.md) | Allow a 0.05 tolerance around the center (task 00340). | Complete (2026-12-22, `exp/vm-00325`) | Seed 333, 48k E ticks. New slot trained 44,599 times. Old slots untouched. D 88.05%, E 88.64%, paired D+E 86.04%, A+D 83.92%, food 60.84%. All late readings passed. |
 
 ## Open Questions
 

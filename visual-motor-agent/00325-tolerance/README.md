@@ -1,6 +1,6 @@
 # vm-00325 · A small tolerance lets the spare learn
 
-**Complete, pending tag · 2026-12-22.** [Plan](../tasks/00340-tolerance.md) · [Admission](../dev/bound_route.py) · [Training](../dev/bound_train.py) · [Evaluation](../dev/synapse_eval.py) · [Audit](../dev/bound_check.py) · [Makefile](Makefile)
+**Complete · 2026-12-22.** Source `exp/vm-00325` · [Plan](../tasks/00340-tolerance.md) · [Admission](../dev/bound_route.py) · [Training](../dev/bound_train.py) · [Evaluation](../dev/synapse_eval.py) · [Audit](../dev/bound_check.py) · [Makefile](Makefile)
 
 **The new E slot reached 81.03% at 3k and 88.64% at 48k. D held 88.05%.** The visual reader met all four floors at every reading from 24k through 48k. This took a fourth private slot and one shared Transformer.
 
@@ -57,6 +57,8 @@ make test run CARD=1
 ```
 
 Use a fresh output directory and END=6000 for the short screen.
+
+A clean export of `exp/vm-00325` matched the source manifest and passed 148 tests. We checked the reproduction commands and regenerated the chart and video byte for byte from the audited results. This tag check used the saved measurements.
 
 ## Next
 
