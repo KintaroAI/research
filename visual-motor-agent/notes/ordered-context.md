@@ -531,3 +531,7 @@ A full router that could refuse mismatches held D at 88.05% but rejected all 47,
 ## vm-00350 · Saving a slot through 4,096 shuffled ticks
 
 [Report](../00350-shuffles/README.md). The guard preserved the last slot through 4,096 shuffled ticks. After 6,000 F ticks paired D+F reached 85.94% versus 5.92% with immediate recruitment. All pure shuffled windows were refused. One pure F entered the D key. The F trajectory matched the shorter disturbance.
+
+## vm-00351 · One continuous run through noise, a new rule and six returning worlds
+
+[Report](../00351-journey/README.md). After 4,096 shuffled ticks the router learned F alongside five older skills. Paired D+F reached 80.54% in 500 F ticks and 86.09% after 60 visits. All nine late checks passed. Ball 1/1,005 at the end. 28,672 correct weight updates retained, none mixed. After recruitment no mixed key additions. Thirteen bad additions before it. Worst late paddle 77.15%.
