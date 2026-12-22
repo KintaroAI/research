@@ -219,3 +219,9 @@ Lag lost 76 joint hits, all on the seven ages of one A board. It reached 86.18% 
 [Report](../00290-spread/README.md). `spread_inputs.py` generates normalized Lag keys for the original vm-00280 episodes and a set with a shifted observation start. `spread_run.py` takes only the available keys, chooses an existing or unused slot and adds the new key. `spread_check.py` and `spread_media.py` verify and illustrate allocation across visit orders. Use VISION from vm-00222 and TAPE from vm-00243.
 
 With a threshold based on past concentration, only one A episode would update D in the original sequence. A first created a broad group that could absorb D, while D first could split A when a spare slot remained. Four of twelve conditions passed, none with either fixed threshold. No predictor weights changed.
+
+## vm-00292 · Temporal baselines for recruitment
+
+[Report](../00292-centering/README.md). `centering_model.py` substitutes local temporal means or first differences for the global baseline in the vm-00290 key. `centering_check.py` derives all input keys again and checks the original decisions. `centering_media.py` illustrates rapid allocation of the final slot. Use VISION, TAPE and PARENT from vm-00222, vm-00243 and vm-00290.
+
+Local and Delta both used the last free slot on the second Discs episode in the original order. Neither passed any order or phase condition. Global replicated all four prior passes. These comparisons leave the original thresholds in place.

@@ -11,6 +11,8 @@ How to work here: [`CLAUDE.md`](CLAUDE.md) · Options, tools and pitfalls by lin
 
 ## Current state (2026-12-22)
 
+[vm-00292](00292-centering/README.md) subtracted either the local temporal mean or the previous clip before computing the similarity key. Both alternatives used the last spare slot on the second motion episode in the original order. Neither passed any of the twelve conditions, compared with four passes for the earlier global baseline.
+
 [vm-00290](00290-spread/README.md) started three visual activity sums from zero without the earlier teacher. An adaptive similarity threshold assigned 1,631/1,632 episodes consistently in the original order. It passed just four of twelve order and phase conditions. When A came first, its broad range of activity could absorb D. This screened potential writers without applying the updates.
 
 [vm-00289](00289-keys/README.md) used a sum of channel correlations for each of the three trained specialists to choose a single predictor. After 24 examples the selector agreed with the three-way error comparison on 2,809/2,816 histories. Joint accuracy was 86.18% versus 86.75% for the teacher. A simultaneous correlation control reached 83.71% with 336 examples, leaving the specific benefit of temporal order unresolved.
@@ -896,6 +898,7 @@ of, reward. Then test whether that knowledge helps it learn the task.
 | [00288](00288-interval/README.md) | Infer timing from one complete interval on fresh boards (task 00303). | Complete (2026-12-22, `exp/vm-00288`) | One observed interval raised the eight-horizon mean from 76.72% to 100% at duration ten. It lost 11.83 points on alternating durations. Keep the regular result only. |
 | [00289](00289-keys/README.md) | Use channel correlations to call just one trained predictor (task 00304). | Complete (2026-12-22, `exp/vm-00289`) | Only seven disagreements on 2,816 histories after 24 examples. Lag scored 86.18% joint, within 0.57 points of comparing all three predictors. The order criterion failed. |
 | [00290](00290-spread/README.md) | Allocate unused slots by similarity to visual activity (task 00305). | Complete (2026-12-22, `exp/vm-00290`) | One disputed episode in the original sequence. Only four of twelve order and phase conditions passed. This screens assignments without training the predictors. |
+| [00292](00292-centering/README.md) | Remove persistent visual activity before recruiting (task 00307). | Complete, pending tag (2026-12-22) | Both changes lost the four previous passes. Local missed at least 210 of 1,632 assignments in every condition, Delta at least 478. |
 
 ## Open Questions
 
