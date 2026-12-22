@@ -1,6 +1,6 @@
 # vm-00344 · Protection without learning when F arrives
 
-**Complete, pending tag · 2026-12-22.** [Plan](../tasks/00359-intact.md) · [Route](../dev/intact_route.py) · [Key buffer](../dev/guard_route.py) · [Training](../dev/nearby_train.py) · [Checks](../dev/intact_check.py) · [Makefile](Makefile)
+**Complete · 2026-12-22.** Source `exp/vm-00344` · [Plan](../tasks/00359-intact.md) · [Route](../dev/intact_route.py) · [Key buffer](../dev/guard_route.py) · [Training](../dev/nearby_train.py) · [Checks](../dev/intact_check.py) · [Makefile](Makefile)
 
 **D kept both its weights and its key exactly. F did not learn.** The new run confirmed the changed reads predicted by [vm-00343](../00343-guard/README.md). Under the guarded policy the router sent 8 of 896 F histories to D at 6k, versus 20 previously. The other 888 used the fixed reference.
 
@@ -41,6 +41,8 @@ make test run CARD=1
 ```
 
 The first 6,031 frames include the final 31 frames of the preceding movie.
+
+A clean export of `exp/vm-00344` matched the source manifest and passed 350 tests. We checked the reproduction commands and regenerated the chart and video byte for byte from the audited results. This tag check used the saved measurements.
 
 ## Next
 
