@@ -1,6 +1,6 @@
 # vm-00299 · Can a familiar prediction guide the first assignment?
 
-**Complete, pending tag · 2026-12-22.** [Plan](../tasks/00314-familiarity.md) · [Probe](../dev/familiarity_inputs.py) · [Routing](../dev/familiarity_run.py) · [Checks](../dev/familiarity_check.py) · [Makefile](Makefile)
+**Complete · 2026-12-22.** Source `exp/vm-00299` · [Plan](../tasks/00314-familiarity.md) · [Probe](../dev/familiarity_inputs.py) · [Routing](../dev/familiarity_run.py) · [Checks](../dev/familiarity_check.py) · [Makefile](Makefile)
 
 **Asking whether the model beat a simple repeat failed all 12 conditions.** The decision varied with where the 24-frame sample began. An error threshold chosen from open examples separated D from the other worlds. Visual keys separated A from Discs. Together they got every assignment right in every order. That is a development control. We still need a way to set the threshold without those examples.
 
@@ -55,6 +55,8 @@ Use the project CPU environment with the vm-00222, vm-00241, vm-00243 and vm-002
 export OUT="$(mktemp -d)"
 make test run
 ```
+
+An independent run from a clean source tree reproduced every result file, chart and video byte for byte. The plan, Makefile and complete development tree matched the subsequent export of `exp/vm-00299`. That export passed 29 tests and reproduced the media again.
 
 ## Next
 
