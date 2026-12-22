@@ -123,7 +123,7 @@ def fit(folder,codec,net,state,frames,records,lr,checkpoints=CHECKPOINTS,*,keep=
     np.savez(folder/"training.npz",sha256=digest,chosen=applied,losses=losses.cpu().numpy())
 
 
-def train(out,arm,vision,discs,rates,prior,parent,*,records=None,keep=None):
+def train(out,arm,vision,discs,rates,prior,parent,*,records=None,keep=None,seed=324):
     name,lr = preferred(rates)
     state,source = original(discs,960000)
     if records is None:
@@ -131,7 +131,7 @@ def train(out,arm,vision,discs,rates,prior,parent,*,records=None,keep=None):
     frames = np.load(prior/"frames.npy")
     require(frames.shape==(48000,64,64) and frames.dtype==np.uint8,"Wrong observations")
     codec,net = initial(vision,"cuda")
-    info = dict(arm=arm,source=source,seed=324,saves=SAVES,base_sha256=shared_vision.SHA256,
+    info = dict(arm=arm,source=source,seed=seed,saves=SAVES,base_sha256=shared_vision.SHA256,
                 prior_updates=base.PRIOR,model=codec.cfg,lr=lr,private=vectors.PRIVATE,
                 shared=vectors.WIDTH-vectors.PRIVATE,rate=name,torch=str(torch.__version__),
                 cuda=torch.version.cuda,device=torch.cuda.get_device_name())

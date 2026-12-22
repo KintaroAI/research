@@ -381,3 +381,9 @@ Both new runs kept 42,693 updates. Pure needed hidden labels but passed from 12k
 [Report](../00315-steady/README.md). `steady_train.steady` retains an update when all available proposals in the latest 32 agree. A change pauses writes for 31 ticks, with no pause at startup. Proposals and evaluation reads continue. Matched is a diagnostic that knows future counts per slot and checkpoint interval.
 
 Steady trained on 42,168 examples and averaged 87.45% D over 24k, 36k and 48k. It beat All by 9.55 points and Matched by 5.24 on the first recording. It removed all seven wrong pure writes and 4,730 of 5,270 mixed ones but lagged at 6k. The first visible age accounted for 1,641 of 1,713 D errors at 48k.
+
+## vm-00316 · Same pause, second recording
+
+[Report](../00316-second-stream/README.md) · [Overnight findings](../00316-second-stream/OVERNIGHT.md). Use the vm-00306 stream (321) and vm-00308 A-first Provisional trace with the unchanged vm-00315 pause. Both arms ran on the 3090. Seed 324 used a 4090. Both started from the original vm-00241 checkpoint.
+
+Steady first passed all floors at 24k and held at 36k and 48k, gaining 19.80 points on mean late D versus All. On seed 324 the gain was 9.55. The second recording was used in routing development. It had no matched random control. At 48k the latest board's first frame accounted for 1,680 of 1,780 D errors. Test long absences before concluding that pausing preserves the skill.

@@ -11,83 +11,13 @@ How to work here: [`CLAUDE.md`](CLAUDE.md) · Options, tools and pitfalls by lin
 
 ## Current state (2026-12-22)
 
-[vm-00315](00315-steady/README.md) paused learning after a writer change using only past and current choices. Steady first passed at 12k. At 48k it scored 85.59% joint, 88.05% D and 58.64% food. Equal random skips reached 80.56% D.
+**[Overnight findings, vm-00277 through vm-00316](00316-second-stream/OVERNIGHT.md)** · [Scores and replication](00316-second-stream/README.md) · [Watch the writer switch](/home/user/data/research/visual-motor-agent/exp_00316/videos/forecast.mp4)
 
-[vm-00314](00314-selective/README.md) kept every writer choice but skipped neural updates crossing a known change. Pure passed from 12k and reached 86.04% joint, 89.22% D and 58.74% food at 48k. Random skipping with matched counts passed at 24k and 36k but fell to 75.05% D at 48k.
+**Pause learning for 31 ticks when the router changes which slot should learn.** One shared Transformer with 15,808 adjustable values per slot learned letter substitution D while retaining the shift rule A and moving Discs. On [one recording](00315-steady/README.md) it reached 85.59% joint, 88.05% D and 58.64% food at 48k. On [a second](00316-second-stream/README.md) it reached 85.12%, 87.58% and 58.69%. Both passed at 24k, 36k and 48k. Neither used replay or switch labels. Both started from vm-00241 with frozen vision, on known streams starting with A.
 
-[vm-00313](00313-drift/README.md) varied display timing within the continuous sequence. Live failed all three starts under jitter. Probe changed only familiarity and Aligned changed its visual key too. Both recovered within 31 ticks on all 510 changes across three rotations. This tests routing on a single recording.
+**Choosing what to predict and choosing when to learn are separate decisions.** [Observed errors](00279-suffix/README.md) distinguished two familiar predictors. In [long training](00295-packed/README.md), just 469 misplaced A updates erased most of one slot's D skill. On [continuous streams](00309-entry/README.md) the router rarely assigned a single-world window to the wrong slot, yet [training on every window](00310-ongoing/README.md) missed the targets. [Skipping windows across known changes](00314-selective/README.md) exposed the cost of mixing rules. The causal pause beat equal random skips by 5.24 points on mean late D in the first comparison but delayed initial learning.
 
-[vm-00312](00312-aligned/README.md) reused the familiarity probe’s encoded input for the writer key. Passes at changed speeds rose from 70 to 126 of 126 on both sets. On fresh boards the writer made zero errors. On the development boards, original speed mistakes doubled from 16 to 32. This used separate single-world observations and frozen predictors.
-
-[vm-00311](00311-retime/README.md) showed that recognizing a familiar rule can survive a change of speed. Repeating five observed pictures at a familiar cadence eliminated every false alarm. The visual key still used the original clock. With a second request before admitting a spare, this passed all 48 original and 70 of 126 transfer conditions. Twelve failures had perfect assignments and poor open lookup.
-
-[vm-00310](00310-ongoing/README.md) trained the three unannounced-switch policies on 47,963 consecutive windows. None passed using the visual lookup. At 24k Provisional reached 75.63% joint, 78.00% D and 60.50% food. Immediate admission stored A and motion together. Reading that control by suffix error passed the three late checks without changing the weights.
-
-[vm-00309](00309-entry/README.md) tested three starts on a fresh continuous stream. Provisional made seven errors in 42,693 pure examples per start and recovered within 31 ticks at all 170 switches. Wait24 also passed. An interruption produced ten abandoned selections. No weights changed.
-
-[vm-00308](00308-probation/README.md) separated first activation from commitment of the routing key. Provisional reduced pure mistakes to 34/42,569 and the longest streak to one per order. Wait24 also passed both known orders. No model training.
-
-[vm-00307](00307-patience/README.md) tested how many requests to require before admitting a slot. Waiting for 16 passed only with D first. At 32 both orders preserved motion but had a 12-error streak on the opening visit.
-
-[vm-00306](00306-unbroken/README.md) alternated stable and fast rules with motion on a 48,000-frame stream. With no resets, mature Radius routed every pure example correctly. Last appeared to recover within 31 ticks on all 174 changes in both orders but misrouted nearly all subsequent motion. No weight updates.
-
-[vm-00305](00305-tempo/README.md) tested seven overlapping forecasts against each individual offset on 224 new board orbits. The majority marked all familiar-speed inputs correctly, yet passed only 28/48 orders with phases. At changed speeds it made 11,365 assignment errors versus 10,455 using just the latest forecast.
-
-[vm-00304](00304-reassign/README.md) isolated the cause of the 6k failure on rapid films. Correcting 522 pure A assignments raised joint from 47.35% to 83.65%. Radius also changed choices around transitions and passed all readings with no supplied changes inside films. The late gain was 1.59 points, below the planned two. The centers and skills were already available.
-
-[vm-00303](00303-consensus/README.md) waited for seven overlapping forecasts before choosing which private weights to train. Seven passed all 52 readings from 24k and Single passed 32. Every later offset alone agreed with the majority on this aligned stream.
-
-[vm-00302](00302-reorder/README.md) tested switching margins on the 816k A-first sequence. All three policies passed every required reading. Requiring 25% or 50% lower error reduced writer changes from 66 to seven or three, with no gain in mean joint. The first D episode cut one copy's A score from 88.83% to 6.42% while the readout recovered A from a spare.
-
-[vm-00301](00301-window/README.md) waited until the first complete training window to decide which slot learns. Extending the predictor input from 16 to 24 images on identical targets removed all 179 false A alarms on seed 315. Full passed all 18 assignment schedules, with seven isolated mistakes in each original aligned order. No weights changed.
-
-[vm-00300](00300-envelope/README.md) took the maximum or 99.9th percentile of the last 90,048 training errors to set the familiarity threshold. Both missed all 18 conditions. The original 0.125 control kept all new assignments correct. Training used 24 frames to predict eight, the probe only 16.
-
-[vm-00299](00299-familiarity/README.md) added a familiarity mark to visual assignment. Requiring a frozen model to beat the last clip repeated twice identified only 453 of 896 open D histories. A threshold of 0.125 plus visual keys separated every episode and open history, but the threshold was chosen after seeing open errors.
-
-[vm-00298](00298-radius/README.md) used the spread of past visual keys to compare distances. Radius routed all 134,778 single-rule examples correctly across 64 fresh films, including 15,008 Discs windows. Guard missed 265 A examples. Radius switched 58 more times and took longer to settle on D.
-
-[vm-00297](00297-transitions/README.md) trained through 32 films of rapid letter-rule changes. Even skipping every mixed window gave just 18.17% joint at 6k, then 86.20% on average at the three late checks. The second film sent 522 pure A examples to D. All arms recovered by 12k.
-
-[vm-00295](00295-packed/README.md) used one working Transformer with three sets of 15,808 writable values. Guard passed all 38 readings from 24k and averaged 86.42% joint at the visit ends versus 86.43% for full copies. Spread misplaced one A episode and D fell from 89.66% to 8.64% until D returned. Both used the known vm-00291 routing traces.
-
-[vm-00293](00293-surprise/README.md) let a slot with unusually high prediction error yield to a spare. One alarm on the first D episode raised mean joint across four visit ends from 64.91% to 86.73%. The cheaper visual lookup also passed every reading after D appeared. This used three full predictors and known 500-tick episodes.
-
-[vm-00296](00296-handoffs/README.md) tracked changes in the letter rule on continuous boards. Guard and Nearest both routed every single-rule window correctly. Guard switched 400 times and Nearest 618. Rapid changes left 36.87% of training examples spanning a switch. No updates were applied.
-
-[vm-00291](00291-writers/README.md) found that 469 misplaced updates cut forced D from 89.02% to 27.71%. It stayed there for 226k ticks, then reached 88.62% in one episode back on D. Guard changed one of 1,632 assignments and raised average joint across the four visit ends from 71.05% to 86.43%. Its 0.05 preference was chosen after seeing this example.
-
-[vm-00294](00294-rates/README.md) raised only the learning rate of the 15,808 private vector parameters. Triple passed from 12k and Ten from 3k, compared with 48k at the old rate. Ten reached 86.15% joint, 89.11% D and 55.91% food by 24k. Its own A score was only 6.51% at 96k. The original predictor was still essential.
-
-[vm-00285](00285-margin/README.md) kept the previous writer unless a competitor reduced observed error by more than 25%. Mean visit-end joint rose from 47.04% to 81.45%. All 40 readings from tick 500 passed. The 50% sensitivity run had a minimum of 86.24% joint on this one stream, with a narrow margin at the first handoff.
-
-[vm-00287](00287-vectors/README.md) kept the old predictor and gave a second view just 15,808 private parameters (0.586%). Joint reached 85.74% for vector parameters and 85.93% for a random set at 96k. Both missed 80% on D at 24k, including with an answer-informed selector. The experiment designated the new learner.
-
-[vm-00292](00292-centering/README.md) subtracted either the local temporal mean or the previous clip before computing the similarity key. Both alternatives used the last spare slot on the second motion episode in the original order. Neither passed any of the twelve conditions, compared with four passes for the earlier global baseline.
-
-[vm-00290](00290-spread/README.md) started three visual activity sums from zero without the earlier teacher. An adaptive similarity threshold assigned 1,631/1,632 episodes consistently in the original order. It passed just four of twelve order and phase conditions. When A came first, its broad range of activity could absorb D. This screened potential writers without applying the updates.
-
-[vm-00289](00289-keys/README.md) used a sum of channel correlations for each of the three trained specialists to choose a single predictor. After 24 examples the selector agreed with the three-way error comparison on 2,809/2,816 histories. Joint accuracy was 86.18% versus 86.75% for the teacher. A simultaneous correlation control reached 83.71% with 336 examples, leaving the specific benefit of temporal order unresolved.
-
-[vm-00281](00281-third-copy/README.md) added a third copy. Motion recruited both previously idle copies and switched between them 229 times. Joint fell to 13.46% after Discs and 1.44% after A. One episode back on D restored 86.31%, about the same as the very first D episode. The final 86.75% obscures the two failed visit ends.
-
-[vm-00280](00280-assignment/README.md) gave each 500-tick episode to whichever of two copies better predicted the last eight observed frames. Joint reached 86.51% after D but fell to 0.94% after Discs. One copy kept motion through the final return to D, with 59.23% food. The other repeatedly replaced its letter skill. Even choosing the best complete forecast per history with access to answers could recover only 3.00% joint after Discs.
-
-[vm-00288](00288-interval/README.md) used two frozen specialists and one complete interval as a timing estimate. The glyph reader was perfect at four new regular speeds on 64 fresh boards. It scored only 53.125% when six- and ten-frame durations alternated. Every error of this method came with a wrong predicted number of changes.
-
-[vm-00286](00286-events/README.md) translated the last four observed images to the training cadence and fed the predicted image back when a second change was due. This solved all 3,810 fast two-change conflicts versus zero for holding the first prediction. Eight-horizon glyph accuracy reached 100% on five- and seven-frame displays and 85.89% on nine. The four continuous switch boards still incurred 28,560 misses.
-
-[vm-00284](00284-midpoint/README.md) combined a shifted input with an output near the middle of the expected display. Joint reached 100% at +7 on the original seven-frame cadence. It fell to 26.16% with five-frame displays and 89.00% with nine-frame displays. The four methods all missed every two-change conflict on the faster clock.
-
-[vm-00283](00283-alignment/README.md) predicted a hold to fill the last clip before calling the model. Joint accuracy at the first displayed frame fell from 4.67% to 0.89% and misses on the switching stream increased by 4,487. The output corresponding to the instant of transition stayed unreliable even with the correct rule supplied.
-
-[vm-00282](00282-crossing/README.md) tested actual A and D reversals without a synthetic cue. Choosing the winner of the last completed prediction gave the lowest mean error in all six settings. Provisional switching beat Supported on 128 of 128 stable and 101 of 128 rapid short-burst draws, but lost every draw to one win. The models were frozen and all predictions started at age three.
-
-[vm-00279](00279-suffix/README.md) chose between two frozen predictors by asking which could better predict the last eight frames already on screen from the first 16. It chose the intended specialist in all 1,792 A/D histories with 86.32% joint and 55.81% food. Of 1,826 joint errors, 1,819 came at the moment the board changed. Learning assignments remain untested.
-
-[vm-00278](00278-provisional/README.md) kept the trusted route until a fourth win while trying a challenger after two supported wins. That saved 170.4 letters per draw against Two and won all 128 fresh draws on short isolated bursts. The difference vanished on longer bursts. Overlap with real rule changes reduced the win count to 70.
-
-[vm-00277](00277-persistence/README.md) allowed an early switch when at least three of the last eight challenges persisted. It saved 110.1 letters on stable stretches and lost 100.9 on rapid ones relative to Two. With 60 wins in 128 draws this fell short of the 75% criterion. Both paths were frozen.
+**Limits.** The first visible frame of a board still accounts for over 94% of late D misses at 48k on each recording. [Changing the display speed](00313-drift/README.md) disrupted assignment until we restored familiar timing for a frozen recognition probe. The next test is retention after a long absence on fresh material. Measure D before its first update back, both with visual lookup and with its slot forced. The closed exam remains sealed.
 
 [vm-00276](00276-draws/README.md) repeated the visual cues and their timing shuffles on the same prediction history. Three beat Four on 300 of 512 draws, tied on 46 and lost on 166. Its mean saving of 13.6 letters out of 520,128 fell short of one forecast. Keep Four for the long stream. Two made the fewest individual letter errors on every draw in both frequent-change tests.
 
@@ -977,6 +907,7 @@ of, reward. Then test whether that knowledge helps it learn the task.
 | [00313](00313-drift/README.md) | Route changes of speed and rule in one continuous stream (task 00328). | Complete (2026-12-22, `exp/vm-00313`) | Regular and jittered 48k streams, three rotations. A-first pure mistakes fell from 13,305 to 10 with Probe and seven with Aligned. Both passed on both clocks. Frozen predictors. |
 | [00314](00314-selective/README.md) | Measure the effect of blocking updates on transitions (task 00329). | Complete (2026-12-22, `exp/vm-00314`) | One 48k recording, Provisional assignments. Skipping mixed examples gave 88.98% mean late D, 11.08 points above learning on every tick and 8.40 above matched random drops. The rule used hidden boundaries. |
 | [00315](00315-steady/README.md) | Pause updates after the chosen writer changes (task 00330). | Complete (2026-12-22, `exp/vm-00315`) | A 31-tick pause dropped 4,730 of 5,270 mixed windows and 1,065 pure ones. Mean late D beat All by 9.55 points and matched random skips by 5.24. Slower at 6k. |
+| [00316](00316-second-stream/README.md) | Test the writer pause on a second recording (task 00331). | Complete, pending tag (2026-12-22) | A second recording confirmed the pause. At 48k, joint was 85.12%, D 87.58% and food 58.69%. Mean late D gained 19.80 points over training every tick. Slower at 12k. Both sequences were known. |
 
 ## Open Questions
 
