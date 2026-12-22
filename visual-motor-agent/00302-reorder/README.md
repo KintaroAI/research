@@ -1,6 +1,6 @@
 # vm-00302 · How much better must a new writer be?
 
-**Complete, pending tag · 2026-12-22.** [Plan](../tasks/00317-reorder.md) · [Learning](../dev/reorder_train.py) · [Readout](../dev/reorder_eval.py) · [Audit](../dev/reorder_check.py) · [Makefile](Makefile)
+**Complete · 2026-12-22.** Source `exp/vm-00302` · [Plan](../tasks/00317-reorder.md) · [Learning](../dev/reorder_train.py) · [Readout](../dev/reorder_eval.py) · [Audit](../dev/reorder_check.py) · [Makefile](Makefile)
 
 **A 25% switching margin cut writer changes from 66 to seven. It gave no accuracy gain.** All three policies passed every required reading. Mean joint accuracy across the last four visits was 86.74% without a margin, 86.22% with 25% and 86.36% with 50%. Both margins missed the required ten-point improvement.
 
@@ -73,6 +73,8 @@ Use the project CPU and CUDA environments with the vm-00222, vm-00241 and vm-002
 export OUT="$(mktemp -d)"
 make test run CARD=1
 ```
+
+A clean export of `exp/vm-00302` matched the source manifest and passed 137 tests. We checked the reproduction commands and regenerated the chart and video byte for byte from the audited results. This tag check used the saved measurements.
 
 ## Next
 

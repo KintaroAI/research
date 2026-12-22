@@ -937,7 +937,7 @@ of, reward. Then test whether that knowledge helps it learn the task.
 | [00299](00299-familiarity/README.md) | Ask whether a frozen predictor beats repeating the last clip (task 00314). | Complete (2026-12-22, `exp/vm-00299`) | One frozen probe, three policies, two phases and six block orders. A relative error check and vision alone passed zero conditions. A threshold chosen on open errors passed 12/12. No predictor updates. |
 | [00300](00300-envelope/README.md) | Calibrate a familiarity mark from recent training errors (task 00315). | Complete (2026-12-22, `exp/vm-00300`) | The recent maximum marked 174 of 480 fresh A episodes unfamiliar. Both learned thresholds failed every order. The development threshold passed 18/18, including six orders on new data. |
 | [00301](00301-window/README.md) | Use the full training window to decide who learns (task 00316). | Complete (2026-12-22, `exp/vm-00301`) | Same error limit, three sample sets and six block orders. Full passed all 18 schedules versus 6 for either shorter check. Open identification used the first 24 visible frames only. |
-| [00302](00302-reorder/README.md) | Transfer the learning margin to an A-first stream (task 00317). | Complete, pending tag (2026-12-22) | One 816k A-first stream, three full copies. Zero, 25% and 50% margins passed all 30 checks with mean joint of 86.74%, 86.22% and 86.36%. Neither margin reached the ten-point gain. |
+| [00302](00302-reorder/README.md) | Transfer the learning margin to an A-first stream (task 00317). | Complete (2026-12-22, `exp/vm-00302`) | One 816k A-first stream, three full copies. Zero, 25% and 50% margins passed all 30 checks with mean joint of 86.74%, 86.22% and 86.36%. Neither margin reached the ten-point gain. |
 
 ## Open Questions
 
