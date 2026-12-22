@@ -922,7 +922,7 @@ of, reward. Then test whether that knowledge helps it learn the task.
 | [00294](00294-rates/README.md) | Raise the rate for 15,808 writable parameters (task 00309). | Complete (2026-12-22, `exp/vm-00294`) | Two faster rates, one seed, 96k D ticks and no replay. Ten first passed at 3k and reached 86.64% joint by 96k. Both rates passed at 24k, 48k and 96k. The learner was assigned in advance. |
 | [00295](00295-packed/README.md) | Swap three small writable contexts into one Transformer (task 00310). | Complete (2026-12-22, `exp/vm-00295`) | Three small contexts, one seed, 816k ticks. Guard passed all required readings. A single assignment error cost Spread 81.02 points of D. One episode back on D restored 88.93%. |
 | [00296](00296-handoffs/README.md) | Track hidden rule changes with mature visual keys (task 00311). | Complete (2026-12-22, `exp/vm-00296`) | Eight fresh boards, three schedules, 512 actions each. Guard routed all 72,994 pure examples correctly and settled within 31 frames on 398 of 400 switches. It still sent all 12,374 mixed windows to one of the letter slots. |
-| [00297](00297-transitions/README.md) | Measure the cost of learning through switches (task 00312). | Complete, pending tag (2026-12-22) | One 96k stream, three update schedules. All, Pure and Matched fell to 47.35%, 18.17% and 26.38% joint at 6k. Late joint means were 81.96%, 86.20% and 83.88%. |
+| [00297](00297-transitions/README.md) | Measure the cost of learning through switches (task 00312). | Complete (2026-12-22, `exp/vm-00297`) | One 96k stream, three update schedules. All, Pure and Matched fell to 47.35%, 18.17% and 26.38% joint at 6k. Late joint means were 81.96%, 86.20% and 83.88%. |
 
 ## Open Questions
 

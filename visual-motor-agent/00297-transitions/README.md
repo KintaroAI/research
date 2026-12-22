@@ -1,6 +1,6 @@
 # vm-00297 · Keep learning through hidden rule changes
 
-**Complete, pending tag · 2026-12-22.** [Plan](../tasks/00312-transitions.md) · [Films](../dev/transition_inputs.py) · [Training](../dev/transition_train.py) · [Tests](../dev/transition_eval.py) · [Checks](../dev/transition_check.py) · [Makefile](Makefile)
+**Complete · 2026-12-22.** Source `exp/vm-00297` · [Plan](../tasks/00312-transitions.md) · [Films](../dev/transition_inputs.py) · [Training](../dev/transition_train.py) · [Tests](../dev/transition_eval.py) · [Checks](../dev/transition_check.py) · [Makefile](Makefile)
 
 **All three runs lost D on the second film and recovered by tick 12,000.** Skipping every window that contained a rule change gave the best late joint score, 86.20%. That same control suffered the largest early drop, to 18.17% joint. Even a clean training window can go to the wrong writer.
 
@@ -55,6 +55,8 @@ Use the project CPU and GPU environments with the vm-00222, vm-00241, vm-00290, 
 export OUT="$(mktemp -d)"
 make test run CARD=1
 ```
+
+A clean export of `exp/vm-00297` matched the source manifest and passed 67 tests. We checked the reproduction commands and regenerated the chart and video byte for byte from the audited results. This tag check used the saved measurements.
 
 ## Next
 
