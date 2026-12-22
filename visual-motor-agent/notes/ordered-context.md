@@ -249,3 +249,9 @@ Ten first passed at 3k and cleared all later readings. At 24k it gave 86.15% joi
 [Report](../00291-writers/README.md). `writer_train.py` precomputes frozen Lag decisions from vm-00290. Guard keeps the previous occupied writer within 0.05. `writer_eval.py` uses Key for independent visual lookup. Auto in the test files is the separate suffix selector. `writer_check.py` checks 43 readings, including both edges of the disputed 469 updates at 349,500 and 350,000.
 
 Spread lost 61.31 points of forced D after one A episode went to the wrong copy. D stayed at 27.71% until the first episode back on D. Guard changed just that assignment, held 89.02% D through A and cleared every joint, D and food threshold from 24k. Score inside each absence. Looking only at the final 816k reading hides the loss.
+
+## vm-00296 · Hidden switches with mature keys
+
+[Report](../00296-handoffs/README.md). Use VISION from vm-00222, PARENT from vm-00290 and FULL from vm-00291. `handoff_run.py` computes decisions for all 24-frame histories with eight targets left. `handoff_scores.py` separates pure and mixed 32-frame windows. It counts recovery at the start of eight consecutive correct decisions. `handoff_check.py` rebuilds the scores using unique four-frame clips, and `handoff_media.py` shows the rapid switches. WORKERS controls CPU processes.
+
+Guard made 400 changes across 400 actual switches versus 618 for Nearest. All pure windows were correct for both. Two final changes left too few ticks after Guard handed off to demonstrate recovery. Almost 37% of rapid examples were mixed. An immediate update on each complete window would write all of them.
