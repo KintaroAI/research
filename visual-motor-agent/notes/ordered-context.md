@@ -463,3 +463,7 @@ A full router that could refuse mismatches held D at 88.05% but rejected all 47,
 ## vm-00333 · Does the order or length of a visit matter?
 
 [Report](../00333-interleave/README.md). Changing visit order cost 0.27 points of mean A+D and varying duration cost another 3.78. All three schedules passed all late floors, but no 96-tick visit retained any update. The 504-tick visit to the fifth A board also retained nothing. None of the 809 applied mixed windows reached committed weights. The controls share boards and within-world motion, with new visit lengths changing the letter cycle counts.
+
+## vm-00334 · Let the familiar predictor handle uncertain reads
+
+[Report](../00334-radiusread/README.md). Falling back from weak specialist matches to the familiar slot gained 3.44, 3.58 and 7.36 points of mean paired A+D across three schedules. This required no retraining or extra predictor pass. This was post hoc on vm-00332 and transferred to the training schedules of vm-00333. Fallback matched late suffix-based scores. At 6k Jitter had yet to keep a single D update and joint accuracy was only 0.13%.
