@@ -1,6 +1,6 @@
 # vm-00350 · Saving a slot through 4,096 shuffled ticks
 
-**Complete, pending tag · 2026-12-22.** [Plan](../tasks/00365-shuffles.md) · [Pages](../dev/shuffles_inputs.py) · [Recruitment](../dev/shuffles_route.py) · [Learning](../dev/shuffles_train.py) · [Audit](../dev/shuffles_check.py) · [Makefile](Makefile)
+**Complete · 2026-12-22.** Source `exp/vm-00350` · [Plan](../tasks/00365-shuffles.md) · [Pages](../dev/shuffles_inputs.py) · [Recruitment](../dev/shuffles_route.py) · [Learning](../dev/shuffles_train.py) · [Audit](../dev/shuffles_check.py) · [Makefile](Makefile)
 
 **Waiting for a consistent pattern saved the only remaining slot.** With the guard, paired D+F accuracy reached 80.54% after 500 F ticks and 85.94% after 6,000. Immediate allocation spent the slot on scrambled letters and finished at 5.92%.
 
@@ -47,6 +47,8 @@ make test run CARD=1
 ```
 
 The clean Agreement control covers decisions only.
+
+A clean export of `exp/vm-00350` matched the source manifest and passed 379 tests. We checked the reproduction commands and regenerated the chart and video byte for byte from the audited results. This tag check used the saved measurements.
 
 ## Next
 
