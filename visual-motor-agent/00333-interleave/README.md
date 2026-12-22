@@ -1,6 +1,6 @@
 # vm-00333 · Does the order or length of a visit matter?
 
-**Complete, pending tag · 2026-12-22.** [Plan](../tasks/00348-interleave.md) · [Recordings](../dev/interleave_inputs.py) · [Routing](../dev/interleave_route.py) · [Learning](../dev/interleave_train.py) · [Evaluation](../dev/interleave_eval.py) · [Checks](../dev/interleave_check.py) · [Makefile](Makefile)
+**Complete · 2026-12-22.** Source `exp/vm-00333` · [Plan](../tasks/00348-interleave.md) · [Recordings](../dev/interleave_inputs.py) · [Routing](../dev/interleave_route.py) · [Learning](../dev/interleave_train.py) · [Evaluation](../dev/interleave_eval.py) · [Checks](../dev/interleave_check.py) · [Makefile](Makefile)
 
 **The router learned with all three schedules.** Shuffling visits changed mean paired accuracy by only 0.27 points. Varying their length cost another 3.78 points. All twelve 96-tick visits ended without a single permanent update.
 
@@ -85,6 +85,8 @@ make test run CARD=1
 ```
 
 Use END=16000 and a fresh directory for the screen.
+
+A clean export of `exp/vm-00333` matched the source manifest and passed 247 tests. We checked the reproduction commands and regenerated the chart and video byte for byte from the audited results. This tag check used the saved measurements.
 
 ## Next
 
