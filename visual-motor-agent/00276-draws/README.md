@@ -1,6 +1,6 @@
 # vm-00276 · Does the advantage survive fresh visual cues?
 
-**Complete, pending tag · 2026-12-21.** [Plan](../tasks/00291-draws.md) · [Previous experiment](../00275-three/README.md) · [Makefile](Makefile)
+**Complete · 2026-12-21.** Source `exp/vm-00276` · [Plan](../tasks/00291-draws.md) · [Previous experiment](../00275-three/README.md) · [Makefile](Makefile)
 
 **Keep the four-win rule as the default for the long stream.** Across 512 fresh visual cue draws the three-win shortcut saved 13.6 letters on average out of 520,128. It beat Four on 300 draws (58.6%), tied on 46 and lost on 166. We set a 75% win rate in advance to justify a change. On the held-out test with frequent rule changes, the two-win shortcut made the fewest individual letter errors on every draw, with both clean and misleading feedback.
 
@@ -101,6 +101,8 @@ export OUT="$(mktemp -d)"
 export CACHE="$OUT/features"
 make test run
 ```
+
+A clean export of `exp/vm-00276` passed 120 tests. The cached inputs, every model and optimizer checkpoint, training traces, both forecast candidates, all 512 paired draws, route histories, scores, chart and video reproduced byte for byte. The CPU audit also passed.
 
 ## Next
 
