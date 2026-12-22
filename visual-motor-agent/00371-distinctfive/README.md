@@ -1,6 +1,6 @@
 # vm-00371 · Five different starting checkpoints still produce a D specialist
 
-**Complete, pending tag · 2026-12-22.** [Plan](../tasks/00386-distinctfive.md) · [Training](../dev/distinctfive.py) · [Scoring](../dev/five_eval.py) · [Audit](../dev/distinctfive_check.py) · [Movie](../dev/five_media.py) · [Makefile](Makefile)
+**Complete · 2026-12-22.** Source `exp/vm-00371` · [Plan](../tasks/00386-distinctfive.md) · [Training](../dev/distinctfive.py) · [Scoring](../dev/five_eval.py) · [Audit](../dev/distinctfive_check.py) · [Movie](../dev/five_media.py) · [Makefile](Makefile)
 
 Exact ties between identical pretrained copies were unnecessary on this stream. Both policies chose T5 for every D episode and retained D at 88.30% through 36,000 ticks without practice. Greedy kept the most-used A model. With the 25% margin, the only initial A writer became the D specialist and lost A.
 
@@ -100,6 +100,8 @@ make test run CARD=1
 ```
 
 Use an empty output directory. Training, open scoring, an independent audit and the video run in order. The audit's --replay checks saved updates without training the evaluated predictors. All five source checkpoints come from the same Run directory.
+
+A clean export of `exp/vm-00371` matched the source manifest and passed 162 tests. We checked the reproduction commands and regenerated the chart and video byte for byte from the audited results. This tag check used the saved measurements.
 
 ## Next
 
