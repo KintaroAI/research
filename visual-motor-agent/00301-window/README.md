@@ -1,6 +1,6 @@
 # vm-00301 · Wait for a full window before deciding who learns
 
-**Complete, pending tag · 2026-12-22.** [Plan](../tasks/00316-window.md) · [Probes](../dev/window_inputs.py) · [Assignments](../dev/window_run.py) · [Independent checks](../dev/window_check.py) · [Makefile](Makefile)
+**Complete · 2026-12-22.** Source `exp/vm-00301` · [Plan](../tasks/00316-window.md) · [Probes](../dev/window_inputs.py) · [Assignments](../dev/window_run.py) · [Independent checks](../dev/window_check.py) · [Makefile](Makefile)
 
 **Matching the prediction check to the training history raised assignment passes from 6 to 18 out of 18.** On the seed 315 stream, extending the input from 16 to 24 frames removed all 179 false alarms on familiar A episodes with exactly the same targets. Full still made occasional errors in the two older sets of episodes.
 
@@ -60,6 +60,8 @@ Use the CPU environment with archives from vm-00222, vm-00241, vm-00243, vm-0029
 export OUT="$(mktemp -d)"
 make test run
 ```
+
+An independent run from a clean source tree reproduced every result file, chart and video byte for byte. The plan, Makefile and complete development tree matched the subsequent export of `exp/vm-00301`. That export passed 54 tests and reproduced the media again.
 
 ## Next
 
