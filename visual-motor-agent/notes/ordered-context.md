@@ -567,3 +567,7 @@ A full router that could refuse mismatches held D at 88.05% but rejected all 47,
 ## vm-00359 · A second block separated ordered motion from shuffled clips
 
 [Report](../00359-twice/README.md). Two consecutive qualifying blocks allocated the motion slot at tick 107 and withheld it across both 4,096-frame permutations. The shuffled clip block at 2,859 failed to repeat at 2,891. Ordered paid 32 ticks. Allocation only, with learning still to test.
+
+## vm-00360 · Motion can be learned after refusal, with a long wait
+
+[Report](../00360-recover/README.md). After 4,096 shuffled frames, the router waited 1,067 ordered ticks. Paddle recovered to 71.09% live and 71.00% committed. The 500-tick deadline failed. All 4,896 retained writes were correct. Eleven mixed signatures remained in the E key. Zero ball hits at the end.
