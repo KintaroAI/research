@@ -1,6 +1,6 @@
 # vm-00268 · One familiar starting state lets a spare branch learn the reverse rule
 
-**Complete, pending tag · 2026-12-21.** [Plan](../tasks/00283-reset.md) · [Previous experiment](../00267-reserve/README.md) · [Makefile](Makefile)
+**Complete · 2026-12-21.** Source `exp/vm-00268` · [Plan](../tasks/00283-reset.md) · [Previous experiment](../00267-reserve/README.md) · [Makefile](Makefile)
 
 **Both rules passed on all 12,288 paired cells at every checkpoint from 6,000 training windows onward.** The previous branch reached 1.36% at 24k. The change was to give the frozen recurrent memory its familiar starting state after it recognized the new marker. Every scored pixel stayed unchanged on all 4,864 old test histories.
 
@@ -82,6 +82,8 @@ export OUT="$(mktemp -d)"
 export CACHE="$OUT/features"
 make test run
 ```
+
+A clean export of `exp/vm-00268` passed 18 tests. The cached inputs, every model and optimizer checkpoint, training traces, 14 forecast archives, scores, routing statistics, diagnostic probes, chart and video reproduced byte for byte. The CPU audit also passed.
 
 ## Next
 
