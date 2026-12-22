@@ -1,6 +1,6 @@
 # vm-00360 · Motion can be learned after refusal, with a long wait
 
-**Complete, pending tag · 2026-12-22.** [Plan](../tasks/00375-recover.md) · [Stream](../dev/recover_inputs.py) · [Router](../dev/recover_route.py) · [Trainer](../dev/recover_train.py) · [Reader](../dev/recover_eval.py) · [Checks](../dev/recover_check.py) · [Makefile](Makefile)
+**Complete · 2026-12-22.** Source `exp/vm-00360` · [Plan](../tasks/00375-recover.md) · [Stream](../dev/recover_inputs.py) · [Router](../dev/recover_route.py) · [Trainer](../dev/recover_train.py) · [Reader](../dev/recover_eval.py) · [Checks](../dev/recover_check.py) · [Makefile](Makefile)
 
 **The router saved the slot through the shuffled movie and then learned the paddle. It missed the timing target.** It took 1,067 chronological ticks to release a slot, more than twice the planned 500. Paddle accuracy reached 71.09% live and 71.00% with only confirmed weights. Neither reader predicted the ball reliably.
 
@@ -51,6 +51,8 @@ make test run CARD=1
 ```
 
 The routing screen runs before any optimization.
+
+A clean export of `exp/vm-00360` matched the source manifest and passed 210 tests. We checked the reproduction commands and regenerated the chart and video byte for byte from the audited results. This tag check used the saved measurements.
 
 ## Next
 

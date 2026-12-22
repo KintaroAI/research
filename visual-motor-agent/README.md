@@ -1039,7 +1039,7 @@ of, reward. Then test whether that knowledge helps it learn the task.
 | [00357](00357-presplit/README.md) | Protect keys while a full bank is still looking for a specialist (task 00372). | Complete (2026-12-22, `exp/vm-00357`) | No changed writers. All combined open lookups unchanged. On the familiar circuit 14 supplemental F lookups changed. No new training. |
 | [00358](00358-peak/README.md) | Does one large jump expose a shuffled sequence of clips? (task 00373). | Complete (2026-12-22, `exp/vm-00358`) | Three small clip joins passed in one window. The router would confirm 1,184 shuffled updates. No training. |
 | [00359](00359-twice/README.md) | Require two consecutive pieces of evidence before the exception (task 00374). | Complete (2026-12-22, `exp/vm-00359`) | The shuffled clip block at 2,859 failed to repeat at 2,891. Ordered paid 32 ticks. Allocation only, with learning still to test. |
-| [00360](00360-recover/README.md) | Will waiting for a second block still let motion be learned? (task 00375). | Complete, pending tag (2026-12-22) | All 4,896 retained writes were correct. Eleven mixed signatures remained in the E key. Zero ball hits at the end. |
+| [00360](00360-recover/README.md) | Will waiting for a second block still let motion be learned? (task 00375). | Complete (2026-12-22, `exp/vm-00360`) | All 4,896 retained writes were correct. Eleven mixed signatures remained in the E key. Zero ball hits at the end. |
 
 ## Open Questions
 
