@@ -11,6 +11,8 @@ How to work here: [`CLAUDE.md`](CLAUDE.md) · Options, tools and pitfalls by lin
 
 ## Current state (2026-12-22)
 
+[vm-00286](00286-events/README.md) translated the last four observed images to the training cadence and fed the predicted image back when a second change was due. This solved all 3,810 fast two-change conflicts versus zero for holding the first prediction. Eight-horizon glyph accuracy reached 100% on five- and seven-frame displays and 85.89% on nine. The four continuous switch boards still incurred 28,560 misses.
+
 [vm-00284](00284-midpoint/README.md) combined a shifted input with an output near the middle of the expected display. Joint reached 100% at +7 on the original seven-frame cadence. It fell to 26.16% with five-frame displays and 89.00% with nine-frame displays. The four methods all missed every two-change conflict on the faster clock.
 
 [vm-00283](00283-alignment/README.md) predicted a hold to fill the last clip before calling the model. Joint accuracy at the first displayed frame fell from 4.67% to 0.89% and misses on the switching stream increased by 4,487. The output corresponding to the instant of transition stayed unreliable even with the correct rule supplied.
@@ -878,6 +880,7 @@ of, reward. Then test whether that knowledge helps it learn the task.
 | [00282](00282-crossing/README.md) | Follow actual changes between letter rules in one continuous stream (task 00297). | Complete (2026-12-22, `exp/vm-00282`) | One win was best in all six settings. In rapid short reversals, One missed 1,022.93 letters per 8,192 and Provisional missed 1,991.65. The informed choice missed none. |
 | [00283](00283-alignment/README.md) | Fill an incomplete clip with a predicted hold (task 00298). | Complete (2026-12-22, `exp/vm-00283`) | Repeating the newest image to complete a clip hurt age-zero joint accuracy and increased stream mistakes. The conditional version preserved food. A fixed three-frame repeat cut food to 0.68%. |
 | [00284](00284-midpoint/README.md) | Read a representative frame for each predicted display (task 00299). | Complete (2026-12-22, `exp/vm-00284`) | All 13,349 familiar +7 conflicts correct, but none of the 3,810 two-change conflicts on the five-frame clock. Neither readout passed both new durations. |
+| [00286](00286-events/README.md) | Predict one change at a time at an inferred cadence (task 00301). | Complete, pending tag (2026-12-22) | All 3,810 two-change conflicts correct with predicted frames fed back. Eight-horizon mean at five, seven and nine frames was 100%, 100% and 85.89%. Two frozen specialists, reused boards, no training. |
 
 ## Open Questions
 

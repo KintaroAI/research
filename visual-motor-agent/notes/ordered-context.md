@@ -183,3 +183,9 @@ Conditional repetition left Discs unchanged but worsened the first displayed fra
 [Report](../00284-midpoint/README.md). `midpoint_model.py` reads the output step nearest the estimated middle of each future display, with and without input alignment. `midpoint_scores.py` compares against vm-00283 and checks transfer to five and nine frames. `midpoint_check.py` reconstructs the times, predicts a subset and recounts the measures. `midpoint_media.py` shows how a shifted input provides a model prediction beyond the original +8. Use VISION, SOURCE, PARENT and CROSSING from vm-00222, vm-00250, vm-00283 and vm-00282 respectively.
 
 Both corrections together reached 13,349 of 13,349 at +7 on the familiar seven-frame displays. The mean across eight horizons rose on the two unseen durations. The joint scores fell enough to fail the transfer criterion. None of the four methods got any of the faster two-change conflicts right.
+
+## vm-00286 · Predict changes on the training clock
+
+[Report](../00286-events/README.md). `events_model.py` displays the four most recent distinct states for 6, 7, 7 and 4 steps. If two changes are due it builds another context from the model's own rendered first prediction. `events_scores.py` counts the one- and two-change contrasts and control choices. `events_check.py` and `events_media.py` verify and illustrate the result. Use VISION, SOURCE, CROSSING and PARENT from vm-00222, vm-00250, vm-00282 and vm-00284.
+
+All 3,810 two-change conflicts correct with feedback versus zero when holding the first estimate. Both fast and familiar regular displays reached 100% glyph accuracy at all eight horizons. All 41,613 misses on the longer display came from ages five through eight, where only one complete interval was visible. This is a frozen replay-free inference test with exact repeats.
