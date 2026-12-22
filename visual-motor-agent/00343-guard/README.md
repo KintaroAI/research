@@ -1,6 +1,6 @@
 # vm-00343 · Wait before changing a routing key
 
-**Complete, pending tag · 2026-12-22.** [Plan](../tasks/00358-guard.md) · [Confirmed sums](../dev/guard_route.py) · [Independent audit](../dev/guard_check.py) · [Video](../dev/guard_media.py) · [Makefile](Makefile)
+**Complete · 2026-12-22.** Source `exp/vm-00343` · [Plan](../tasks/00358-guard.md) · [Confirmed sums](../dev/guard_route.py) · [Independent audit](../dev/guard_check.py) · [Video](../dev/guard_media.py) · [Makefile](Makefile)
 
 **The delay kept every wrong and mixed observation out of the keys on these two recordings.** Every weight update went to the same writer, and the same ticks were skipped. For the six-world return stream every open query also stayed the same. At the original arrival of F, 17 query decisions changed across three readings. That branch requires a fresh run.
 
@@ -48,6 +48,8 @@ make test run CARD=1
 ```
 
 The CPU run produces a new routing record for each opening. Original forecasts and optimizer states remain in the referenced archives.
+
+A clean export of `exp/vm-00343` matched the source manifest and passed 379 tests. We checked the reproduction commands and regenerated the chart and video byte for byte from the audited results. This tag check used the saved measurements.
 
 ## Next
 
