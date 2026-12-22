@@ -1,6 +1,6 @@
 # vm-00356 · Local continuity works until entire clips are shuffled
 
-**Complete, pending tag · 2026-12-22.** [Plan](../tasks/00371-smooth.md) · [Clips](../dev/smooth_inputs.py) · [Rule](../dev/smooth_route.py) · [Independent checks](../dev/smooth_check.py) · [Makefile](Makefile)
+**Complete · 2026-12-22.** Source `exp/vm-00356` · [Plan](../tasks/00371-smooth.md) · [Clips](../dev/smooth_inputs.py) · [Rule](../dev/smooth_route.py) · [Independent checks](../dev/smooth_check.py) · [Makefile](Makefile)
 
 **The router refused all 127 opportunities to allocate a slot on individually shuffled frames.** But it released at tick 75 on both the real movie and the same movie shuffled in eight-frame groups. This rule recognized local continuity. It did not establish that motion stayed predictable through the next group.
 
@@ -49,6 +49,8 @@ make test run CARD=1
 ```
 
 All three paths run on CPU.
+
+A clean export of `exp/vm-00356` matched the source manifest and passed 150 tests. We checked the reproduction commands and regenerated the chart and video byte for byte from the audited results. This tag check used the saved measurements.
 
 ## Next
 
