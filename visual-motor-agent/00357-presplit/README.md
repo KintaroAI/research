@@ -1,6 +1,6 @@
 # vm-00357 · Protecting the old keys before recruitment
 
-**Complete, pending tag · 2026-12-22.** [Plan](../tasks/00372-presplit.md) · [Router](../dev/presplit_route.py) · [Checks](../dev/presplit_check.py) · [Makefile](Makefile)
+**Complete · 2026-12-22.** Source `exp/vm-00357` · [Plan](../tasks/00372-presplit.md) · [Router](../dev/presplit_route.py) · [Checks](../dev/presplit_check.py) · [Makefile](Makefile)
 
 **The changed router kept all 13 unsafe observations out of the old keys on the combined run.** Across a second recording with sustained visits to known worlds, it removed 563 mixed contributions and still saved 4,224 correct signatures each for Breakout, D and E. The training assignments stayed unchanged on both paths.
 
@@ -45,6 +45,8 @@ make test run CARD=1
 ```
 
 This CPU comparison uses archived frozen features and reference errors.
+
+A clean export of `exp/vm-00357` matched the source manifest and passed 173 tests. We checked the reproduction commands and regenerated the chart and video byte for byte from the audited results. This tag check used the saved measurements.
 
 ## Next
 
