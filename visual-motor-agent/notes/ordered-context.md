@@ -471,3 +471,7 @@ A full router that could refuse mismatches held D at 88.05% but rejected all 47,
 ## vm-00335 · Can a short visit leave a lasting update?
 
 [Report](../00335-offset/README.md). Taking the pending copy after eight updates preserved 88 updates across 11 of 12 short visits, with zero mixed commits. Mean paired accuracy changed by +0.06 points. The original snapshot rule left all 96-tick visits without permanent updates. Offset leaves 24–55 unconfirmed changes instead of 32–63 after a full block. No accuracy advantage is established.
+
+## vm-00336 · Can a full bank give one slot back?
+
+[Report](../00336-cede/README.md). Giving the familiar slot back to the frozen predictor freed it for Breakout at tick 43. Only 64 pure updates survived. Paddle reached 16.41%, below copying, so the test stopped at 6k. The shared slot reverted to base and was reinitialized with its base moments for the new specialist. Frozen skills lost the ability to update. No mixed changes became permanent.

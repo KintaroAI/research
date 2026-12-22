@@ -11,6 +11,8 @@ How to work here: [`CLAUDE.md`](CLAUDE.md) · Options, tools and pitfalls by lin
 
 ## Current state (2026-12-22)
 
+[vm-00336](00336-cede/README.md) tested capacity reuse without another adjustable vector. Giving the familiar slot back to the frozen predictor freed it for Breakout at tick 43. Only 64 pure updates survived. Paddle reached 16.41%, below copying, so the test stopped at 6k.
+
 [vm-00335](00335-offset/README.md) tested earlier snapshots with the same pending storage. Taking the pending copy after eight updates preserved 88 updates across 11 of 12 short visits, with zero mixed commits. Mean paired accuracy changed by +0.06 points.
 
 [vm-00334](00334-radiusread/README.md) tested the existing write cutoff during visual readout. Falling back from weak specialist matches to the familiar slot gained 3.44, 3.58 and 7.36 points of mean paired A+D across three schedules. This required no retraining or extra predictor pass.
@@ -965,6 +967,7 @@ of, reward. Then test whether that knowledge helps it learn the task.
 | [00333](00333-interleave/README.md) | Stress the order and duration of return visits (task 00348). | Complete (2026-12-22, `exp/vm-00333`) | Seed 348. Mean late A+D 82.20% Fixed, 81.93% Shuffled and 78.16% Jitter. Zero mixed commits. Jitter scored 85.52% with suffix-based lookup. |
 | [00334](00334-radiusread/README.md) | Should an uncertain specialist yield to the familiar predictor? (task 00349). | Complete (2026-12-22, `exp/vm-00334`) | Same checkpoints. Fixed, Shuffled and Jitter mean A+D reached 85.64%, 85.51% and 85.52% with unchanged late D, E and motion. |
 | [00335](00335-offset/README.md) | Keep something from a short visit without accepting a switch (task 00350). | Complete (2026-12-22, `exp/vm-00335`) | Seed 348, same 44,047 applied updates. Offset kept 40,816 versus 40,192 in Jitter. Halving the delay to 16 would keep mixed writes on two earlier traces. |
+| [00336](00336-cede/README.md) | Can a full bank learn Breakout by giving a familiar slot back to the frozen base? (task 00351). | Complete, pending tag (2026-12-22) | Three adjustable plus the frozen option. At 6k, 86.19% paired A+D, 89.42% D, 89.29% E, 55.91% food, 168 paddles and zero balls. Forced slot reached 329 paddles. |
 
 ## Open Questions
 
