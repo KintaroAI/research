@@ -207,3 +207,9 @@ One Error copy learned all of D, A and the second D. The other learned all of Di
 [Report](../00281-third-copy/README.md). Extend the assignment scripts with Three and RandomThree and use the capacity audit and media options on CARD=1. The vm-00280 two-copy repeat uses the same stream with slightly different numerical results on the RTX 4090. Compare Error and Three only through the first difference in chosen writer when checking training parity.
 
 Three let both spare copies learn Discs, switching the writer 229 times within that visit. Joint fell to 13.46% after Discs and 1.44% after A. One episode back on D restored 86.31% and the last three-way separation held through the final reading. The original first D episode reached 86.24%, so the speed of the recovery alone says little about savings in relearning.
+
+## vm-00289 · Remembering which frozen predictor to call
+
+[Report](../00289-keys/README.md). `keys_model.py` collects one sum per specialist. Lag correlates activities across consecutive clips, Static within a clip and Scrambled across randomly permuted clips. Each lookup uses one encoder and three dot products with normalized sums after key formation. `keys_scores.py` selects the corresponding archived forecast from vm-00281 Three at 816k. `keys_check.py` and `keys_media.py` audit and illustrate disagreements. VISION uses vm-00222, PARENT uses vm-00281.
+
+Lag lost 76 joint hits, all on the seven ages of one A board. It reached 86.18% joint with only 24 calibration examples, but its final lead over Static was just 2.47 points. This selector saw a mixed calibration draw with all three specialist choices already available.

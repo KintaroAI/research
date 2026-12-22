@@ -11,6 +11,8 @@ How to work here: [`CLAUDE.md`](CLAUDE.md) · Options, tools and pitfalls by lin
 
 ## Current state (2026-12-22)
 
+[vm-00289](00289-keys/README.md) used a sum of channel correlations for each of the three trained specialists to choose a single predictor. After 24 examples the selector agreed with the three-way error comparison on 2,809/2,816 histories. Joint accuracy was 86.18% versus 86.75% for the teacher. A simultaneous correlation control reached 83.71% with 336 examples, leaving the specific benefit of temporal order unresolved.
+
 [vm-00281](00281-third-copy/README.md) added a third copy. Motion recruited both previously idle copies and switched between them 229 times. Joint fell to 13.46% after Discs and 1.44% after A. One episode back on D restored 86.31%, about the same as the very first D episode. The final 86.75% obscures the two failed visit ends.
 
 [vm-00280](00280-assignment/README.md) gave each 500-tick episode to whichever of two copies better predicted the last eight observed frames. Joint reached 86.51% after D but fell to 0.94% after Discs. One copy kept motion through the final return to D, with 59.23% food. The other repeatedly replaced its letter skill. Even choosing the best complete forecast per history with access to answers could recover only 3.00% joint after Discs.
@@ -890,6 +892,7 @@ of, reward. Then test whether that knowledge helps it learn the task.
 | [00284](00284-midpoint/README.md) | Read a representative frame for each predicted display (task 00299). | Complete (2026-12-22, `exp/vm-00284`) | All 13,349 familiar +7 conflicts correct, but none of the 3,810 two-change conflicts on the five-frame clock. Neither readout passed both new durations. |
 | [00286](00286-events/README.md) | Predict one change at a time at an inferred cadence (task 00301). | Complete (2026-12-22, `exp/vm-00286`) | All 3,810 two-change conflicts correct with predicted frames fed back. Eight-horizon mean at five, seven and nine frames was 100%, 100% and 85.89%. Two frozen specialists, reused boards, no training. |
 | [00288](00288-interval/README.md) | Infer timing from one complete interval on fresh boards (task 00303). | Complete (2026-12-22, `exp/vm-00288`) | One observed interval raised the eight-horizon mean from 76.72% to 100% at duration ten. It lost 11.83 points on alternating durations. Keep the regular result only. |
+| [00289](00289-keys/README.md) | Use channel correlations to call just one trained predictor (task 00304). | Complete, pending tag (2026-12-22) | Only seven disagreements on 2,816 histories after 24 examples. Lag scored 86.18% joint, within 0.57 points of comparing all three predictors. The order criterion failed. |
 
 ## Open Questions
 
