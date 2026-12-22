@@ -1,6 +1,6 @@
 # vm-00341 · Four specialists take turns with two optimizer histories
 
-**Complete, pending tag · 2026-12-22.** [Plan](../tasks/00356-resident.md) · [World order](../dev/resident_inputs.py) · [Routing](../dev/resident_route.py) · [Update policy](../dev/resident_train.py) · [Scoring](../dev/resident_eval.py) · [Verification](../dev/resident_check.py) · [Makefile](Makefile)
+**Complete · 2026-12-22.** Source `exp/vm-00341` · [Plan](../tasks/00356-resident.md) · [World order](../dev/resident_inputs.py) · [Routing](../dev/resident_route.py) · [Update policy](../dev/resident_train.py) · [Scoring](../dev/resident_eval.py) · [Verification](../dev/resident_check.py) · [Makefile](Makefile)
 
 **All four private predictors could learn again.** Each kept 7,040 correct new updates. No update from a mixed or wrongly assigned window became permanent. On the open test, the live paddle score dipped to 68.07% at 32k, below the required 70%. Committed weights scored 73.14% then. Neither policy passed both the access and live performance tests.
 
@@ -61,6 +61,8 @@ make test run CARD=1
 ```
 
 Use END=6000 in a separate output directory to reproduce the gate. The default is 48k.
+
+A clean export of `exp/vm-00341` matched the source manifest and passed 368 tests. We checked the reproduction commands and regenerated the chart and video byte for byte from the audited results. This tag check used the saved measurements.
 
 ## Next
 
