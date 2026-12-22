@@ -931,7 +931,7 @@ of, reward. Then test whether that knowledge helps it learn the task.
 | [00297](00297-transitions/README.md) | Measure the cost of learning through switches (task 00312). | Complete (2026-12-22, `exp/vm-00297`) | One 96k stream, three update schedules. All, Pure and Matched fell to 47.35%, 18.17% and 26.38% joint at 6k. Late joint means were 81.96%, 86.20% and 83.88%. |
 | [00298](00298-radius/README.md) | Normalize the distances to visual centers (task 00313). | Complete (2026-12-22, `exp/vm-00298`) | Frozen keys, 64 fresh films. Radius removed all 265 Guard mistakes on pure windows. Omitting the logarithm missed almost every D window. No updates were applied. |
 | [00299](00299-familiarity/README.md) | Ask whether a frozen predictor beats repeating the last clip (task 00314). | Complete (2026-12-22, `exp/vm-00299`) | One frozen probe, three policies, two phases and six block orders. A relative error check and vision alone passed zero conditions. A threshold chosen on open errors passed 12/12. No predictor updates. |
-| [00300](00300-envelope/README.md) | Calibrate a familiarity mark from recent training errors (task 00315). | Complete, pending tag (2026-12-22) | The recent maximum marked 174 of 480 fresh A episodes unfamiliar. Both learned thresholds failed every order. The development threshold passed 18/18, including six orders on new data. |
+| [00300](00300-envelope/README.md) | Calibrate a familiarity mark from recent training errors (task 00315). | Complete (2026-12-22, `exp/vm-00300`) | The recent maximum marked 174 of 480 fresh A episodes unfamiliar. Both learned thresholds failed every order. The development threshold passed 18/18, including six orders on new data. |
 
 ## Open Questions
 

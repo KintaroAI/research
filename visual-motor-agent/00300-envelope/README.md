@@ -1,6 +1,6 @@
 # vm-00300 · Can the learner set its own unfamiliarity threshold?
 
-**Complete, pending tag · 2026-12-22.** [Plan](../tasks/00315-envelope.md) · [Calibration](../dev/envelope_threshold.py) · [Fresh inputs](../dev/envelope_inputs.py) · [Assignment](../dev/envelope_run.py) · [Checks](../dev/envelope_check.py) · [Makefile](Makefile)
+**Complete · 2026-12-22.** Source `exp/vm-00300` · [Plan](../tasks/00315-envelope.md) · [Calibration](../dev/envelope_threshold.py) · [Fresh inputs](../dev/envelope_inputs.py) · [Assignment](../dev/envelope_run.py) · [Checks](../dev/envelope_check.py) · [Makefile](Makefile)
 
 **The largest error in the last 96k training ticks proved too small for a shorter prediction check.** It marked 174 of 480 familiar A episodes as unfamiliar on a fresh stream. The training maximum and the 99.9th percentile both failed every schedule. The previously selected 0.125 threshold combined with visual keys gave perfect assignments on all six new orders.
 
@@ -47,6 +47,8 @@ Run on CPU with the vm-00222, vm-00241, vm-00290 and vm-00299 archives.
 export OUT="$(mktemp -d)"
 make test run
 ```
+
+An independent run from a clean source tree reproduced every result file, chart and video byte for byte. The plan, Makefile and complete development tree matched the subsequent export of `exp/vm-00300`. That export passed 45 tests and reproduced the media again.
 
 ## Next
 
