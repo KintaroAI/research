@@ -1,6 +1,6 @@
 # vm-00261 · One shift update per four substitution updates
 
-**Complete, pending tag · 2026-12-21.** [Plan](../tasks/00276-fourth.md) · [Training](../dev/joint_train.py) · [Scores](../dev/joint_scores.py) · [Audit](../dev/joint_check.py) · [Makefile](Makefile)
+**Complete · 2026-12-21.** Source `exp/vm-00261` · [Plan](../tasks/00276-fourth.md) · [Training](../dev/joint_train.py) · [Scores](../dev/joint_scores.py) · [Audit](../dev/joint_check.py) · [Makefile](Makefile)
 
 **The model met all three targets at 24k and again at 48k.** At 24k, it answered both histories correctly on 61.56% of disagreements, predicted 88.78% of new substitutions correctly and located 48.34% of food targets. At 48k the scores were 74.93%, 87.96% and 47.46%, respectively.
 
@@ -79,6 +79,8 @@ export OUT="$(mktemp -d)"
 make test parity
 make run tables check media
 ```
+
+A clean export of `exp/vm-00261` passed 88 tests. Training from the original checkpoint reproduced all saved weights, optimizer states, input hashes, losses and forecasts byte for byte. The scores, chart and video also matched exactly, and the CPU audit passed.
 
 ## Next
 
