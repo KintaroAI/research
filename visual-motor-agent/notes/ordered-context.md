@@ -213,3 +213,9 @@ Three let both spare copies learn Discs, switching the writer 229 times within t
 [Report](../00289-keys/README.md). `keys_model.py` collects one sum per specialist. Lag correlates activities across consecutive clips, Static within a clip and Scrambled across randomly permuted clips. Each lookup uses one encoder and three dot products with normalized sums after key formation. `keys_scores.py` selects the corresponding archived forecast from vm-00281 Three at 816k. `keys_check.py` and `keys_media.py` audit and illustrate disagreements. VISION uses vm-00222, PARENT uses vm-00281.
 
 Lag lost 76 joint hits, all on the seven ages of one A board. It reached 86.18% joint with only 24 calibration examples, but its final lead over Static was just 2.47 points. This selector saw a mixed calibration draw with all three specialist choices already available.
+
+## vm-00290 · Recruiting slots by visual similarity
+
+[Report](../00290-spread/README.md). `spread_inputs.py` generates normalized Lag keys for the original vm-00280 episodes and a set with a shifted observation start. `spread_run.py` takes only the available keys, chooses an existing or unused slot and adds the new key. `spread_check.py` and `spread_media.py` verify and illustrate allocation across visit orders. Use VISION from vm-00222 and TAPE from vm-00243.
+
+With a threshold based on past concentration, only one A episode would update D in the original sequence. A first created a broad group that could absorb D, while D first could split A when a spare slot remained. Four of twelve conditions passed, none with either fixed threshold. No predictor weights changed.
