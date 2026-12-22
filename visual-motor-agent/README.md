@@ -925,7 +925,7 @@ of, reward. Then test whether that knowledge helps it learn the task.
 | [00295](00295-packed/README.md) | Swap three small writable contexts into one Transformer (task 00310). | Complete (2026-12-22, `exp/vm-00295`) | Three small contexts, one seed, 816k ticks. Guard passed all required readings. A single assignment error cost Spread 81.02 points of D. One episode back on D restored 88.93%. |
 | [00296](00296-handoffs/README.md) | Track hidden rule changes with mature visual keys (task 00311). | Complete (2026-12-22, `exp/vm-00296`) | Eight fresh boards, three schedules, 512 actions each. Guard routed all 72,994 pure examples correctly and settled within 31 frames on 398 of 400 switches. It still sent all 12,374 mixed windows to one of the letter slots. |
 | [00297](00297-transitions/README.md) | Measure the cost of learning through switches (task 00312). | Complete (2026-12-22, `exp/vm-00297`) | One 96k stream, three update schedules. All, Pure and Matched fell to 47.35%, 18.17% and 26.38% joint at 6k. Late joint means were 81.96%, 86.20% and 83.88%. |
-| [00298](00298-radius/README.md) | Normalize the distances to visual centers (task 00313). | Complete, pending tag (2026-12-22) | Frozen keys, 64 fresh films. Radius removed all 265 Guard mistakes on pure windows. Omitting the logarithm missed almost every D window. No updates were applied. |
+| [00298](00298-radius/README.md) | Normalize the distances to visual centers (task 00313). | Complete (2026-12-22, `exp/vm-00298`) | Frozen keys, 64 fresh films. Radius removed all 265 Guard mistakes on pure windows. Omitting the logarithm missed almost every D window. No updates were applied. |
 
 ## Open Questions
 

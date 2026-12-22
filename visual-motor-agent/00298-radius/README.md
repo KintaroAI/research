@@ -1,6 +1,6 @@
 # vm-00298 · Compare a new input with the spread of past inputs
 
-**Complete, pending tag · 2026-12-22.** [Plan](../tasks/00313-radius.md) · [Films](../dev/radius_inputs.py) · [Routing](../dev/radius_run.py) · [Measures](../dev/radius_scores.py) · [Checks](../dev/radius_check.py) · [Makefile](Makefile)
+**Complete · 2026-12-22.** Source `exp/vm-00298` · [Plan](../tasks/00313-radius.md) · [Films](../dev/radius_inputs.py) · [Routing](../dev/radius_run.py) · [Measures](../dev/radius_scores.py) · [Checks](../dev/radius_check.py) · [Makefile](Makefile)
 
 **Accounting for each group's spread removed 265 routing errors on the new films.** Radius sent all 134,778 single-world examples to the intended slots. It made 58 more changes than Guard and took longer to recognize D. This is a test of selecting among mature contexts with no learning.
 
@@ -47,6 +47,8 @@ The checker independently reconstructed the prior decisions and the new inputs, 
 export OUT="$(mktemp -d)"
 make test run
 ```
+
+An independent run from a clean source tree reproduced every result file, chart and video byte for byte. The plan, Makefile and complete development tree matched the subsequent export of `exp/vm-00298`. That export passed 55 tests and reproduced the media again.
 
 ## Next
 
