@@ -1,6 +1,6 @@
 # vm-00367 · Five competing Transformers keep two skills and acquire a third
 
-**Complete, pending tag · 2026-12-22.** [Plan](../tasks/00382-five.md) · [Training](../dev/five_train.py) · [Scoring](../dev/five_eval.py) · [Audit](../dev/five_check.py) · [Movie](../dev/five_media.py) · [Makefile](Makefile)
+**Complete · 2026-12-22.** Source `exp/vm-00367` · [Plan](../tasks/00382-five.md) · [Training](../dev/five_train.py) · [Scoring](../dev/five_eval.py) · [Audit](../dev/five_check.py) · [Movie](../dev/five_media.py) · [Makefile](Makefile)
 
 Both training policies passed by the first reading after D appeared, 500 ticks later. The D specialist lost about 81 percentage points on A in those 469 updates. Other copies preserved A. With the lowest-error policy, two of those copies had already trained on A. With a 25% switching margin, after D arrived every A forecast initially came from an untouched copy.
 
@@ -98,6 +98,8 @@ make test run CARD=1
 ```
 
 Use an empty output directory. Training, open scoring, an independent audit and the video run in order. The audit's --replay checks saved updates without training the evaluated predictors. The two policies can train concurrently with make -j2 train.
+
+A clean export of `exp/vm-00367` matched the source manifest and passed 155 tests. We checked the reproduction commands and regenerated the chart and video byte for byte from the audited results. This tag check used the saved measurements.
 
 ## Next
 
