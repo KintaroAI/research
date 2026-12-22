@@ -491,3 +491,7 @@ A full router that could refuse mismatches held D at 88.05% but rejected all 47,
 ## vm-00340 · A sixth world within the previous storage budget
 
 [Report](../00340-repack/README.md). Reusing two idle optimizer histories paid for a sixth world. D+F on the three changed letters reached 85.86% at 6k and 85.42% at 48k. Two private predictors became read-only. At tick 44 the closest high-error key supplied the new weights and optimizer history. The next question is how to keep every specialist writable.
+
+## vm-00341 · Four specialists take turns with two optimizer histories
+
+[Report](../00341-resident/README.md). Four specialists took turns using two optimizer histories. Each retained 7,040 correct updates with no mixed commits. Live paddle accuracy dipped to 68.07% at 32k while committed accuracy stayed above 70%. All 28 cold starts reached promotion, so aborted attempts have unit coverage only. The six-world circuit tests a previously trained bank.

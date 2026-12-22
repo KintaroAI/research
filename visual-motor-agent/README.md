@@ -11,6 +11,8 @@ How to work here: [`CLAUDE.md`](CLAUDE.md) · Options, tools and pitfalls by lin
 
 ## Current state (2026-12-22)
 
+[vm-00341](00341-resident/README.md) tested reactivation across six worlds. Four specialists took turns using two optimizer histories. Each retained 7,040 correct updates with no mixed commits. Live paddle accuracy dipped to 68.07% at 32k while committed accuracy stayed above 70%.
+
 [vm-00340](00340-repack/README.md) recruited F while keeping the existing storage limit. Reusing two idle optimizer histories paid for a sixth world. D+F on the three changed letters reached 85.86% at 6k and 85.42% at 48k. Two private predictors became read-only.
 
 [vm-00339](00339-nearby/README.md) tested a nearby letter rule with no spare capacity. The full bank protected D and failed to learn a sixth rule that differs on three letters. It accepted 76 isolated histories into the D key without a single pure F update.
@@ -980,6 +982,7 @@ of, reward. Then test whether that knowledge helps it learn the task.
 | [00338](00338-circuit/README.md) | Can the five skills survive repeated changes in every direction? (task 00353). | Complete (2026-12-22, `exp/vm-00338`) | Seed 353. Live 48k scored 86.34% A+D, 89.33% E, 55.91% food, 74.51% paddle and 2 ball hits. Removing one repeated open Breakout query kept all decisions. |
 | [00339](00339-nearby/README.md) | What if a new rule disagrees with D on only three letters? (task 00354). | Complete (2026-12-22, `exp/vm-00339`) | Stopped at 6k. On 2,688 conflicting cells D reached 86.35%, F 6.29% and paired D+F 5.92%. Forcing D on F got 73.30% overall but 1.15% on the conflict. |
 | [00340](00340-repack/README.md) | Buy a fourth specialist with the space of two moment pairs (task 00355). | Complete (2026-12-22, `exp/vm-00340`) | Held D at 86.35% on conflicts. Private values, moments and key sums fell from 634,624 to 587,776 bytes. All late floors passed, ball 0/1,005. |
+| [00341](00341-resident/README.md) | Can four specialists take turns with two optimizer histories? (task 00356). | Complete, pending tag (2026-12-22) | Parked passed late live floors but could update only D and F. Replace had 28 cold starts and 28 evictions. D+F averaged 85.78%, with no clear general accuracy gain. |
 
 ## Open Questions
 
