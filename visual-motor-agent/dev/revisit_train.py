@@ -135,22 +135,23 @@ def restore(arm,trainer,discs,dual_replay):
     return source
 
 
-def windows(batch,episode,old):
+def windows(batch,episode,old,stride=16):
     """An old window and a new window are separate optimizer steps."""
     for j in range(469):
-        pos = (episode%16)*469+j
-        if old is not None and pos%16==0:
-            yield old[None,pos//16:pos//16+32]
+        pos = (episode%stride)*469+j
+        if old is not None and pos%stride==0:
+            yield old[None,pos//stride:pos//stride+32]
         yield batch[None,j:j+32]
 
 
-def parity_check(arm,codec,predictor,trainer,first):
+def parity_check(arm,codec,predictor,trainer,first,*,stride=16,rate=None):
     """Replay the first 32 actual updates against per-tensor AdamW, including capture."""
     bank = trainer.bank
     prior = int(bank.steps.item())
     net = copy.deepcopy(predictor).requires_grad_(True)
     T.M.bind(bank.rows[0,0].clone(), net.parameters())
-    rate = 7.5e-6 if arm in ("Gentle","SmallReplay","HalfReplay") else 3.e-5
+    if rate is None:
+        rate = 7.5e-6 if arm in ("Gentle","SmallReplay","HalfReplay") else 3.e-5
     opt = torch.optim.AdamW(net.parameters(), lr=rate, weight_decay=0., fused=True, capturable=True)
     offset = 0
     for param in net.parameters():
@@ -163,9 +164,10 @@ def parity_check(arm,codec,predictor,trainer,first):
     b,p = GATE["initial"],0.
     old = torch.from_numpy(data.frames("A",108,None)).cuda() if arm in PRACTICE else None
     frames = torch.from_numpy(first).cuda()
+    period = stride+1
     for j in range(32):
-        k = j-j//17-1 if old is not None else j
-        batch = old[None,j//17:j//17+32] if old is not None and j%17==0 else frames[None,k:k+32]
+        k = j-j//period-1 if old is not None else j
+        batch = old[None,j//period:j//period+32] if old is not None and j%period==0 else frames[None,k:k+32]
         got = trainer.step(batch)[2:4]
         z = codec.codes(batch[:,:24])
         nxt = z[:,-1:] + net.ahead_block(z)

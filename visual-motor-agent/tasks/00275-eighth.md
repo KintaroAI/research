@@ -1,0 +1,9 @@
+# Task 00275 · Can twice as much shift rehearsal bring joint accuracy forward?
+
+Iteration 1 of at most 40. Start from the vm-00241 predictor at 960,000 ticks, seed 1, preserving optimizer moments and step 900,480. Keep vm-00222 frozen vision, one six-layer Transformer, 24 frames predicting eight, no labels, quarter-rate AdamW (0.0000075) with zero weight decay, no Discs replay and the RTX 3090. Change only replay frequency from vm-00253 Gentle. Before every eight new D updates, insert one A update from the next ordered window in the same stored episode sequence as Gentle. Each group of eight D episodes uses the 469 windows of one previously seen A episode. No windows span episode boundaries. Report the cost of extra optimizer updates.
+
+Time counts new D ticks as in vm-00253. Read the fork and 500, 3,000, 6,000, 12,000 and 24,000 ticks. Count exact glyphs at +7 for both histories and their joint accuracy on the 13,349 cells for which the two correct answers differ. Measure food centers within two pixels at +8 on open recordings 1001 and 3001–3003. Keep the final exam closed.
+
+Require joint accuracy at least 60%, D at least 80%, and food at least 45% together by 24k. Continue a qualifying trajectory to 48k for confirmation. Require all three thresholds at 24k and 48k to call it stable. Report every reading, including the first passing tick, earlier dips and any later regression. No rounding for decisions.
+
+Stop immediately on an invalid checkpoint, input, optimizer clock or nonfinite training state. Gentle learned D by 3k but had only 2.94% joint accuracy at 12k before a late rise. Take every requested reading through 24k even if early joint scores are low. Skip the second 24k and end this trial if no scheduled reading has qualified by 24k. Compare against the archived Gentle scores at common checkpoints. Use the result to choose one change for the next trial.

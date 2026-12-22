@@ -11,6 +11,8 @@ How to work here: [`CLAUDE.md`](CLAUDE.md) · Options, tools and pitfalls by lin
 
 ## Current state (2026-12-21)
 
+[vm-00260](00260-eighth/README.md) raised joint accuracy on the two conflicting letter rules at 24k from 8.37% to 37.00% by replaying one old shift update per eight substitution updates. Substitutions scored 88.87% and food scored 51.86%. The trial stopped at 24k.
+
 [vm-00259](00259-half-replay/README.md) found that one stored Discs episode every 40,000 letter ticks kept food accuracy at 57.42% after a million letter ticks. Two episodes reached 59.52% and no replay reached 28.37%. The final gap of 2.10 points narrowly exceeded the two-point allowance. All three models reached about 89.3% on letters.
 
 [vm-00258](00258-no-replay/README.md) found that quarter-rate AdamW alone lost food accuracy from 55.91% to 28.37% over one million letter ticks. With replay at the same rate the score was 59.52%. The two endpoints differed by only three correct letter cells out of 14,336.
@@ -809,6 +811,7 @@ of, reward. Then test whether that knowledge helps it learn the task.
 | [00257](00257-recovery/README.md) | Quarter and Split with a slow-only readout, seed 1, 1M letter ticks, 25k stored Discs ticks and a 10k final follow-up (task 00272). | Complete (2026-12-21, `exp/vm-00257`) | Quarter led by 3.56 points on food and trailed by 0.05 on shifts before the last visit. Quarter and Slow had no immediate food declines of five points. Split fell to 44.24% after the last visit and recovered to 55.47% after 2k A ticks. |
 | [00258](00258-no-replay/README.md) | QuarterLong, seed 1, 1M A ticks at 0.0000075 without replay, compared with vm-00257 before each of 25 visits (task 00273). | Complete (2026-12-21, `exp/vm-00258`) | Food first fell below the retention floor at 520k. At 1M, replay added 638 food hits out of 2,048, or 31.15 points. It kept 967 of the original 1,145 hits versus 496 without replay. |
 | [00259](00259-half-replay/README.md) | HalfReplay, seed 1, quarter-rate AdamW for 1M A ticks with one 500-tick episode per 40k against none and two (task 00274). | Complete (2026-12-21, `exp/vm-00259`) | One episode kept 941 of 1,145 original food hits and reached 57.42% vs 28.37% without replay. It trailed two by 2.10 points at 1M and 1.74 in the late mean, missing the replacement target at the endpoint. |
+| [00260](00260-eighth/README.md) | Seed 1 from vm-00241, one A window per eight D updates at 0.0000075, 24k D ticks (task 00275). | Complete, pending tag (2026-12-21) | Joint accuracy reached 37.00% vs 8.37% with one in sixteen. D scored 88.87% and food 51.86%. No 48k extension. |
 
 ## Open Questions
 
