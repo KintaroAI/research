@@ -11,6 +11,8 @@ How to work here: [`CLAUDE.md`](CLAUDE.md) · Options, tools and pitfalls by lin
 
 ## Current state (2026-12-22)
 
+[vm-00310](00310-ongoing/README.md) trained the three unannounced-switch policies on 47,963 consecutive windows. None passed using the visual lookup. At 24k Provisional reached 75.63% joint, 78.00% D and 60.50% food. Immediate admission stored A and motion together. Reading that control by suffix error passed the three late checks without changing the weights.
+
 [vm-00309](00309-entry/README.md) tested three starts on a fresh continuous stream. Provisional made seven errors in 42,693 pure examples per start and recovered within 31 ticks at all 170 switches. Wait24 also passed. An interruption produced ten abandoned selections. No weights changed.
 
 [vm-00308](00308-probation/README.md) separated first activation from commitment of the routing key. Provisional reduced pure mistakes to 34/42,569 and the longest streak to one per order. Wait24 also passed both known orders. No model training.
@@ -959,6 +961,7 @@ of, reward. Then test whether that knowledge helps it learn the task.
 | [00307](00307-patience/README.md) | Require repeated requests before opening a slot (task 00322). | Complete (2026-12-22, `exp/vm-00307`) | Four delays on two 48k orders. At 16 the third slot got 61 or 7,623 examples. Waiting for 32 restored 1,024/1,024 motion lookups but exceeded the limit of eight consecutive errors. |
 | [00308](00308-probation/README.md) | Activate a new writer before committing its key (task 00323). | Complete (2026-12-22, `exp/vm-00308`) | Two paired 48k orders. Provisional passed with all 174 switches recovered by 31 ticks in each order. None of its temporary assignments was abandoned. |
 | [00309](00309-entry/README.md) | Test admission on fresh continuous starts and a short interruption (task 00324). | Complete (2026-12-22, `exp/vm-00309`) | Fresh 48k stream, three starts and a one-action interruption. Wait24 and Provisional passed all four. Immediate commitment missed 7,491–7,497 pure examples on regular starts. |
+| [00310](00310-ongoing/README.md) | Acquire an additional rule with no supplied resets (task 00325). | Complete, pending tag (2026-12-22) | One A-first stream with 15,808 private values per slot. No visual lookup passed. D stayed under 80% for both delayed methods. With One, suffix error recovered motion, reaching 78.96% joint, 84.15% D and 58.11% food at 48k. |
 
 ## Open Questions
 

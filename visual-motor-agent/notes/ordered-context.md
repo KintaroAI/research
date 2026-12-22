@@ -345,3 +345,9 @@ Both Provisional and a shorter delay of 24 passed in both orders. The longest pu
 [Report](../00309-entry/README.md). `entry_inputs.py` uses the seed and interruption options of `unbroken_inputs.py`. `entry_run.py` tests the 48k stream from A, D and motion, then repeats A with a one-action D interruption. `entry_check.py` verifies the changed prefix and every assignment. `entry_media.py` pairs the altered and original frames. The fourth order overlays the first 2,500 frames in `pulse.npz`. The original order is the one in `frames.npy`.
 
 Wait24 and Provisional passed every start. Provisional missed seven pure motion examples per pass and retained every pure letter assignment. Its ten provisional assignments on ticks 143–152 of the stress case were abandoned. A real update during those ticks would remain in the later D slot.
+
+## vm-00310 · Train the uninterrupted stream
+
+[Report](../00310-ongoing/README.md). `ongoing_train.py` reconstructs the sums and counts for each prefix of vm-00309's A-first run. All 47,963 decisions lead to private updates, even during provisional use. The summary calls the visual lookup auto and the error-based reader suffix. In test files these are Key and Auto.
+
+All three policies missed the primary goal. With One the visual reader lost motion and the suffix reader found it in the same slot as A, passing at 24k, 36k and 48k. Provisional assigned all pure D correctly, but gave its D writer 3,164 mixed examples too. Its D score was 78.00% at 24k and 77.69% at 48k by either readout.
