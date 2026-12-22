@@ -1,6 +1,6 @@
 # vm-00363 · Learning a seventh world by giving up one optimizer history
 
-**Complete, pending tag · 2026-12-22.** [Plan](../tasks/00378-seventh.md) · [Stream](../dev/seventh_inputs.py) · [Router](../dev/seventh_route.py) · [Training](../dev/seventh_train.py) · [Scoring](../dev/seventh_eval.py) · [Audit](../dev/seventh_check.py) · [Video](../dev/seventh_media.py) · [Makefile](Makefile)
+**Complete · 2026-12-22.** Source `exp/vm-00363` · [Plan](../tasks/00378-seventh.md) · [Stream](../dev/seventh_inputs.py) · [Router](../dev/seventh_route.py) · [Training](../dev/seventh_train.py) · [Scoring](../dev/seventh_eval.py) · [Audit](../dev/seventh_check.py) · [Video](../dev/seventh_media.py) · [Makefile](Makefile)
 
 **The model learned a seventh world while preserving the six familiar worlds on the open tests.** Given the same boards, the existing full router scored 5.32% paired D+G accuracy. This requires both rules to give the correct answer on a cell where they disagree. Trading one saved AdamW history for a new specialist raised that score to **84.41% at 1,000 ticks and 88.24% at 6,000**. The older specialists retained every committed parameter. Only one optimizer history remains. The cost of returning to old worlds is still unknown.
 
@@ -88,6 +88,8 @@ make test run CARD=1
 ```
 
 The check target independently replays the recorded optimizer steps for verification. These checks never feed the training process.
+
+A clean export of `exp/vm-00363` matched the source manifest and passed 144 tests. We checked the reproduction commands and regenerated the chart and video byte for byte from the audited results. This tag check used the saved measurements.
 
 ## Next
 

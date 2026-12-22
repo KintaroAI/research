@@ -970,7 +970,7 @@ of, reward. Then test whether that knowledge helps it learn the task.
 | [00360](00360-recover/README.md) | Will waiting for a second block still let motion be learned? (task 00375). | Complete (2026-12-22, `exp/vm-00360`) | All 4,896 retained writes were correct. Eleven mixed signatures remained in the E key. Zero ball hits at the end. |
 | [00361](00361-arrivals/README.md) | How often does the two-block rule miss a real arrival? (task 00376). | Complete (2026-12-22, `exp/vm-00361`) | The median wait fell from 283 to 107. Fourteen shuffled blocks qualified alone, none in consecutive pairs. No training. |
 | [00362](00362-sooner/README.md) | Does earlier release improve actual recovery on the same movie? (task 00377). | Complete (2026-12-22, `exp/vm-00362`) | 4,096 shuffled and 6,000 ordered ticks. No shuffled or mixed weight update retained. Paddle +6.54 points early, +0.49 at the end. Ball 0/1,005. |
-| [00363](00363-seventh/README.md) | A seventh world after the last allocation (task 00378). | Complete, pending tag (2026-12-22) | Full vs Trade, seed 378, 6,000 G ticks after vm-00351. Trade recruited at 77, confirmed at 140 and retained 4,992 updates. D+G 88.24% vs 5.32%, F+G 87.41%, D+F 86.24%. Single-rule board resets still entered 31 retained windows. |
+| [00363](00363-seventh/README.md) | A seventh world after the last allocation (task 00378). | Complete (2026-12-22, `exp/vm-00363`) | Full vs Trade, seed 378, 6,000 G ticks after vm-00351. Trade recruited at 77, confirmed at 140 and retained 4,992 updates. D+G 88.24% vs 5.32%, F+G 87.41%, D+F 86.24%. Single-rule board resets still entered 31 retained windows. |
 
 ## Open Questions
 
