@@ -976,7 +976,7 @@ of, reward. Then test whether that knowledge helps it learn the task.
 | [00312](00312-aligned/README.md) | Use the recognized view for the writer key (task 00327). | Complete (2026-12-22, `exp/vm-00312`) | Two sets of boards and motion, 29 clocks and six orders. Reusing the probe input for assignment passed 174 of 174 on each set with ordinary open lookup. Changed speed errors fell from 2,419 to 84 and from 2,090 to zero. No training. |
 | [00313](00313-drift/README.md) | Route changes of speed and rule in one continuous stream (task 00328). | Complete (2026-12-22, `exp/vm-00313`) | Regular and jittered 48k streams, three rotations. A-first pure mistakes fell from 13,305 to 10 with Probe and seven with Aligned. Both passed on both clocks. Frozen predictors. |
 | [00314](00314-selective/README.md) | Measure the effect of blocking updates on transitions (task 00329). | Complete (2026-12-22, `exp/vm-00314`) | One 48k recording, Provisional assignments. Skipping mixed examples gave 88.98% mean late D, 11.08 points above learning on every tick and 8.40 above matched random drops. The rule used hidden boundaries. |
-| [00315](00315-steady/README.md) | Pause updates after the chosen writer changes (task 00330). | Complete, pending tag (2026-12-22) | A 31-tick pause dropped 4,730 of 5,270 mixed windows and 1,065 pure ones. Mean late D beat All by 9.55 points and matched random skips by 5.24. Slower at 6k. |
+| [00315](00315-steady/README.md) | Pause updates after the chosen writer changes (task 00330). | Complete (2026-12-22, `exp/vm-00315`) | A 31-tick pause dropped 4,730 of 5,270 mixed windows and 1,065 pure ones. Mean late D beat All by 9.55 points and matched random skips by 5.24. Slower at 6k. |
 
 ## Open Questions
 

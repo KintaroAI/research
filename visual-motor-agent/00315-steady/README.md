@@ -1,6 +1,6 @@
 # vm-00315 · Pause learning when the writer changes
 
-**Complete, pending tag · 2026-12-22.** [Plan](../tasks/00330-steady.md) · [Pause rule](../dev/steady_train.py) · [Training](../dev/ongoing_train.py) · [Checks](../dev/steady_check.py) · [Makefile](Makefile)
+**Complete · 2026-12-22.** Source `exp/vm-00315` · [Plan](../tasks/00330-steady.md) · [Pause rule](../dev/steady_train.py) · [Training](../dev/ongoing_train.py) · [Checks](../dev/steady_check.py) · [Makefile](Makefile)
 
 **A 31-tick pause after each writer change raised D accuracy at 48k from 77.69% to 88.05%.** Random pauses with the same number of updates per slot reached 80.56%. The learner saw no switch labels and never replayed a skipped window. Learning was slower at first.
 
@@ -61,6 +61,8 @@ Use the project environments and vm-00222, vm-00241, vm-00290, vm-00294, vm-0030
 export OUT="$(mktemp -d)"
 make test run CARD=1
 ```
+
+A clean export of `exp/vm-00315` matched the source manifest and passed 108 tests. We checked the reproduction commands and regenerated the chart and video byte for byte from the audited results. This tag check used the saved measurements.
 
 ## Next
 
