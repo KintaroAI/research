@@ -56,7 +56,7 @@ def test_restore(arm,tmp_path,monkeypatch):
     assert t==(246000 if arm=="Visits" else 960000)
     assert torch.equal(bank.rows[0,0],w) and torch.equal(bank.rows[0,1:],state["moments"])
     assert bank.steps.item()==state["updates"]
-    assert bank.opt.param_groups[0]["lr"]==(7.5e-6 if arm in ("SmallReplay","Gentle") else 3e-5)
+    assert bank.opt.param_groups[0]["lr"]==(7.5e-6 if arm in ("SmallReplay","HalfReplay","Gentle") else 3e-5)
     if arm in R.MEMORY:
         assert torch.equal(trainer.slow,old if arm=="Visits" else w.double())
 
@@ -84,3 +84,19 @@ def test_familiar_loss_at_baseline():
     R.adapt(live,slow,g,torch.tensor([.25,.75]))
     np.testing.assert_allclose(g.numpy(),[1.,0.,.25])
     np.testing.assert_allclose(slow.numpy(),.25*(1-2**(-1/3000)))
+
+def test_half_replay_matches_the_first_of_each_pair():
+    from recovery_train import plan
+    full = plan()
+    episodes, saves = R.schedule("HalfReplay")
+    assert saves == [0] + [40000*j + 500*(j-1) for j in range(1,26)]
+    assert len(episodes) == 2024 and saves[-1] == 500*len(episodes)
+    assert [n for kind,n in episodes if kind == "A"] == list(range(1920,3920))
+    old = [episode for episode in full if episode[0] == "Discs"]
+    assert len(old) == 50
+    for i,tick in enumerate(saves[1:-1]):
+        assert episodes[tick//500] == old[2*i]
+    assert episodes[-1] == ("A",3919)
+    assert R.updates("HalfReplay",saves[-1]) == 949256
+    assert R.learning_rate("HalfReplay") == 7.5e-6
+    assert "HalfReplay" not in R.MEMORY

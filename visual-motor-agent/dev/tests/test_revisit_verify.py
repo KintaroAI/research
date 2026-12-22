@@ -10,7 +10,10 @@ def test_segments(arm):
     assert [t for t,_,_ in intervals] == times[:-1]
     for start,end,compare in intervals:
         rules = [w for w,_ in plan[start//500:end//500]]
-        assert rules==(["Discs","Discs"] if rules[0]=="Discs" else [rules[0]])
+        if rules[0] == "Discs":
+            assert rules == ["Discs"] * (1 if arm == "HalfReplay" else 2)
+        else:
+            assert rules == [rules[0]]
         assert compare == (end in times)
 
 

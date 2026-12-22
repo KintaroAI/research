@@ -1,7 +1,7 @@
-"""GPU replay check for tasks 00268–271, including the updates following every save.
+"""GPU replay check for tasks 00268–271 and 00274, including the updates following every save.
 
 Restore each nonterminal snapshot independently. Check an entire new episode,
-or both episodes if it is a Discs visit. Compare the full logged update slice
+or the entire Discs visit. Compare the full logged update slice
 and, when the next checkpoint falls there, compare all weights and moments.
 """
 import argparse
@@ -16,8 +16,10 @@ import revisit_train as R
 def segments(arm):
     plan,saves = R.schedule(arm)
     for start,following in zip(saves,saves[1:]):
-        kind,_ = plan[start//500]
-        end = min(following,start+(1000 if kind=="Discs" else 500))
+        end = start+500
+        if plan[start//500][0] == "Discs":
+            while end < following and plan[end//500][0] == "Discs":
+                end += 500
         yield start,end,following==end
 
 
@@ -43,7 +45,7 @@ def verify(out,arm,vision,tape,discs,dual_replay):
     R.restore(arm,trainer,discs,dual_replay)
     bank = trainer.bank
     base = int(bank.steps.item())
-    tape = R.data.discs(tape) if arm in ("SmallReplay","Visits") else None
+    tape = R.data.discs(tape) if any(kind == "Discs" for kind, _ in plan) else None
     with np.load(folder/"training.npz",allow_pickle=False) as trace:
         losses = torch.from_numpy(trace["losses"])
         gates = torch.from_numpy(trace["gate"]) if arm in R.ADAPTIVE else None

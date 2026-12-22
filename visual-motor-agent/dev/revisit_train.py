@@ -1,4 +1,4 @@
-"""Tasks 00268–271. Rehearse known observations and adapt slow transfer."""
+"""Tasks 00268–271 and 00274. Rehearse known observations and adapt slow transfer."""
 import argparse
 import copy
 import hashlib
@@ -18,7 +18,7 @@ import trace_train as parent
 
 PRACTICE = ("Practice", "Gentle", "Split")
 ADAPTIVE = ("SurpriseD", "SurpriseA")
-ARMS = (*PRACTICE, "SmallReplay", *ADAPTIVE, "Visits", "VisitSlow")
+ARMS = (*PRACTICE, "SmallReplay", "HalfReplay", *ADAPTIVE, "Visits", "VisitSlow")
 MEMORY = ("Split", *ADAPTIVE, "Visits")
 LIVE_HASH = "1511ea4e3bbe7a77bbe1deaa378718d650a070ad243706a15a7b2eec8b8781c7"
 SLOW_HASH = "3be7bf5d593a6fbcbc43039d371f077e301e57fb3f310e5665486ed817b2b3aa"
@@ -34,6 +34,16 @@ def schedule(arm):
         return parent.schedule("Live")
     if arm == "SmallReplay":
         return parent.schedule("Replay")
+    if arm == "HalfReplay":
+        # Keep the first episode of each vm-00257 pair. Stop before visit 25.
+        full = schedule("SmallReplay")[0] + schedule("Visits")[0]
+        plan, saves = [], [0]
+        for start in range(0, len(full), 82):
+            plan.extend(full[start:start+80])
+            saves.append(len(plan)*500)
+            if start+82 < len(full):
+                plan.append(full[start+80])
+        return plan, saves
     if arm == "VisitSlow":
         return [], [0,163000,368000,573000,778000,779000]
     if arm != "Visits":
@@ -56,7 +66,7 @@ def updates(arm, tick):
 
 
 def learning_rate(arm):
-    return 7.5e-6 if arm in ("Gentle","SmallReplay") else 3.e-5
+    return 7.5e-6 if arm in ("Gentle","SmallReplay","HalfReplay") else 3.e-5
 
 
 def initial_baseline(discs):
@@ -140,7 +150,7 @@ def parity_check(arm,codec,predictor,trainer,first):
     prior = int(bank.steps.item())
     net = copy.deepcopy(predictor).requires_grad_(True)
     T.M.bind(bank.rows[0,0].clone(), net.parameters())
-    rate = 7.5e-6 if arm in ("Gentle","SmallReplay") else 3.e-5
+    rate = 7.5e-6 if arm in ("Gentle","SmallReplay","HalfReplay") else 3.e-5
     opt = torch.optim.AdamW(net.parameters(), lr=rate, weight_decay=0., fused=True, capturable=True)
     offset = 0
     for param in net.parameters():
@@ -213,7 +223,7 @@ def train(out,arm,vision,tape,discs,dual_replay,parity):
         if parity:
             raise ValueError("Inference only")
         return slow_only(out,saves)
-    tape = data.discs(tape) if arm in ("SmallReplay","Visits") else None
+    tape = data.discs(tape) if arm in ("SmallReplay","HalfReplay","Visits") else None
     if arm in ADAPTIVE:
         codec,predictor = T.initial(vision,"cuda")
         trainer = AdaptiveTrainer(codec,predictor,initial_baseline(discs))
@@ -303,11 +313,14 @@ def train(out,arm,vision,tape,discs,dual_replay,parity):
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
-    for key in ("out","vision","tape","discs","dual-replay"):
+    for key in ("out","vision","tape","discs"):
         p.add_argument("--"+key,type=Path,required=True)
+    p.add_argument("--dual-replay",type=Path)
     p.add_argument("--arm",choices=ARMS,required=True)
     p.add_argument("--parity",action="store_true")
     args=p.parse_args()
+    if args.arm=="Visits" and args.dual_replay is None:
+        p.error("Visits requires --dual-replay")
     parent.check_grids()
     data.check_grids()
     torch.use_deterministic_algorithms(True)
