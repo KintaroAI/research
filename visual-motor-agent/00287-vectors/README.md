@@ -1,6 +1,6 @@
 # vm-00287 · How much of a Transformer must change to learn D?
 
-**Complete, pending tag · 2026-12-22.** [Plan](../tasks/00302-vectors.md) · [Training](../dev/vectors_train.py) · [Evaluation](../dev/vectors_eval.py) · [Checks](../dev/vectors_check.py) · [Makefile](Makefile)
+**Complete · 2026-12-22.** Source `exp/vm-00287` · [Plan](../tasks/00302-vectors.md) · [Training](../dev/vectors_train.py) · [Evaluation](../dev/vectors_eval.py) · [Checks](../dev/vectors_check.py) · [Makefile](Makefile)
 
 **Changing just 0.586% of the weights gave over 85% joint accuracy by 96k ticks. Both small alternatives learned too slowly to pass at 24k.** At that point even a selector with the answers could have scored at most 77.70% on D using the vector parameters and 66.35% using random parameters.
 
@@ -67,6 +67,8 @@ From this directory use the project CPU and GPU environments and the vm-00222, v
 export OUT="$(mktemp -d)"
 make test run CARD=0
 ```
+
+A clean export of `exp/vm-00287` passed 113 tests. All result files, the chart and the video reproduced byte for byte.
 
 ## Next
 
