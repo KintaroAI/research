@@ -1,6 +1,6 @@
 # vm-00309 · Start from any of the three worlds
 
-**Complete, pending tag · 2026-12-22.** [Plan](../tasks/00324-entry.md) · [Fresh data](../dev/entry_inputs.py) · [Routing](../dev/entry_run.py) · [Audit](../dev/entry_check.py) · [Makefile](Makefile)
+**Complete · 2026-12-22.** Source `exp/vm-00309` · [Plan](../tasks/00324-entry.md) · [Fresh data](../dev/entry_inputs.py) · [Routing](../dev/entry_run.py) · [Audit](../dev/entry_check.py) · [Makefile](Makefile)
 
 **Both delayed commitment methods passed from A, D and Discs on a fresh 48,000-frame stream.** Activating a slot immediately and waiting for 32 requests before storing its routing key made seven mistakes among 42,693 pure examples in each order. The immediate commitment control sent almost every pure Discs example to the wrong slot.
 
@@ -58,6 +58,8 @@ make test run
 ```
 
 The three starts share one recording and the stress run overlaps it. The model already knew A and motion. The letter timing stayed at seven frames. These results establish allocation on this sample, with no evidence yet about the skills produced by the proposed updates.
+
+An independent run from a clean source tree reproduced every result file, chart and video byte for byte. The plan, Makefile and complete development tree matched the subsequent export of `exp/vm-00309`. That export passed 113 tests and reproduced the media again.
 
 ## Next
 
