@@ -1,6 +1,6 @@
 # vm-00317 · Can the model remember D without seeing it for 240,000 ticks?
 
-**Complete, pending tag · 2026-12-22.** [Plan](../tasks/00332-absence.md) · [Recording](../dev/absence_inputs.py) · [Routing](../dev/absence_route.py) · [Training](../dev/absence_train.py) · [Scoring](../dev/absence_eval.py) · [Verification](../dev/absence_check.py) · [Makefile](Makefile)
+**Complete · 2026-12-22.** Source `exp/vm-00317` · [Plan](../tasks/00332-absence.md) · [Recording](../dev/absence_inputs.py) · [Routing](../dev/absence_route.py) · [Training](../dev/absence_train.py) · [Scoring](../dev/absence_eval.py) · [Verification](../dev/absence_check.py) · [Makefile](Makefile)
 
 **Yes. D held at 88.05% with a 31-tick pause after each writer change. Continuous learning dropped it from 88.05% to 0.98%.** Visual lookup picked the original D slot on every D history in both arms. The pause kept its parameters untouched. The control made 4,776 updates to them while seeing only A and Discs. Its correct D predictions fell from 12,623 to 141 out of 14,336 letters.
 
@@ -103,6 +103,8 @@ print(len(edges), lengths.max(), lengths.sum())
 print([(int(a+1), int(b)) for a,b in edges if a < 6000])
 PY
 ```
+
+A clean export of `exp/vm-00317` matched the source manifest and passed 138 tests. We checked the reproduction commands and regenerated the chart and video byte for byte from the audited results. This tag check used the saved measurements.
 
 ## Next
 
