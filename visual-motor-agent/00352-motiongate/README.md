@@ -1,6 +1,6 @@
 # vm-00352 · The letter consistency test blocks motion
 
-**Complete, pending tag · 2026-12-22.** [Plan](../tasks/00367-motiongate.md) · [Release](../dev/motiongate_route.py) · [Training](../dev/cede_train.py) · [Scoring](../dev/cede_eval.py) · [Audit](../dev/motiongate_check.py) · [Makefile](Makefile)
+**Complete · 2026-12-22.** Source `exp/vm-00352` · [Plan](../tasks/00367-motiongate.md) · [Release](../dev/motiongate_route.py) · [Training](../dev/cede_train.py) · [Scoring](../dev/cede_eval.py) · [Audit](../dev/motiongate_check.py) · [Makefile](Makefile)
 
 **The router rejected all 187 opportunities to allocate a Breakout specialist in 6,000 ticks.** Paddle accuracy stayed at 4.59%. The original policy reached 71.09% on the same observations. Training stopped at 6k.
 
@@ -53,6 +53,8 @@ make test run CARD=1
 ```
 
 The default 6k screen includes the separate routing check if no slot opens.
+
+A clean export of `exp/vm-00352` matched the source manifest and passed 320 tests. We checked the reproduction commands and regenerated the chart and video byte for byte from the audited results. This tag check used the saved measurements.
 
 ## Next
 

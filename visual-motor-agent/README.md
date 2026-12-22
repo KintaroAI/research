@@ -1015,7 +1015,7 @@ of, reward. Then test whether that knowledge helps it learn the task.
 | [00349](00349-uneven/README.md) | Short interruptions and long absences across six worlds (task 00364). | Complete (2026-12-22, `exp/vm-00349`) | Each of four writers retained 7,072 new steps. Five aborted cold starts evicted no optimizer. All 453 mixed writes rolled back. Ball at most 1/1,005 late. |
 | [00350](00350-shuffles/README.md) | Can one slot survive a much longer unpredictable prelude? (task 00365). | Complete (2026-12-22, `exp/vm-00350`) | 129 failed blocks before F tick 87. Agreement retained 4,928 F steps, Immediate kept 832 shuffled steps. Same F suffix as before. |
 | [00351](00351-journey/README.md) | One policy through disturbance, acquisition and returns (task 00366). | Complete (2026-12-22, `exp/vm-00351`) | 28,672 correct weight updates retained, none mixed. After recruitment no mixed key additions. Thirteen bad additions before it. Worst late paddle 77.15%. |
-| [00352](00352-motiongate/README.md) | Does a criterion developed on letters also admit motion? (task 00367). | Complete, pending tag (2026-12-22) | The best motion block reached 0.97651, below even the lower letter reference of 0.97888. All 11 mixed weight updates rolled back. No pure update was accepted. |
+| [00352](00352-motiongate/README.md) | Does a criterion developed on letters also admit motion? (task 00367). | Complete (2026-12-22, `exp/vm-00352`) | The best motion block reached 0.97651, below even the lower letter reference of 0.97888. All 11 mixed weight updates rolled back. No pure update was accepted. |
 
 ## Open Questions
 
