@@ -327,3 +327,9 @@ At six and eight frames the majority treated all 1,568 A examples as unfamiliar.
 [Report](../00306-unbroken/README.md). `unbroken_inputs.py` builds a circular cache for two orders of a single 48k stream, including four-frame codes and scores. `unbroken_run.py` selects writers and scores them at the update tick from frame 38. `unbroken_check.py` reproduces inputs and paths. `unbroken_media.py` shows the active slot, window purity and 120-tick history ribbons at the first motion entry.
 
 Delay is measured eight ticks later than in vm-00298. Radius retained all pure assignments. Last started a run of eight correct choices within 31 ticks on every switch but identified just four or five of 7,504 pure motion windows. Check sustained routing through each visit. The reference uses mature centers and the three other methods start empty.
+
+## vm-00307 · Count requests for a new slot
+
+[Report](../00307-patience/README.md). `patience_run.py` delays recruitment and updates the existing winner during the wait. The count resets when an existing slot wins directly. `patience_check.py` reconstructs the earlier baseline and checks all deferred and accepted choices. `patience_media.py` separates the first mixed recovery from sustained hits after the motion onset. PRIOR is vm-00306.
+
+Sixteen requests passed only with D first. A-first gave the third slot 61 mixed examples and zero pure ones. At 32 the 12 consecutive errors were all held choices on the first motion visit. At one and eight requests the early recoveries occurred on mixed examples and masked poor pure accuracy.
