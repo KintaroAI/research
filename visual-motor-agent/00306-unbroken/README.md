@@ -1,6 +1,6 @@
 # vm-00306 · No reset after the first observation
 
-**Complete, pending tag · 2026-12-22.** [Plan](../tasks/00321-unbroken.md) · [Stream and forecasts](../dev/unbroken_inputs.py) · [Routing](../dev/unbroken_run.py) · [Audit](../dev/unbroken_check.py) · [Makefile](Makefile)
+**Complete · 2026-12-22.** Source `exp/vm-00306` · [Plan](../tasks/00321-unbroken.md) · [Stream and forecasts](../dev/unbroken_inputs.py) · [Routing](../dev/unbroken_run.py) · [Audit](../dev/unbroken_check.py) · [Makefile](Makefile)
 
 **Established visual contexts handled all 174 hidden changes in both orders. None of the three methods starting with empty slots passed.** A single forecast error separated A from D on more than 99.8% of their pure examples, but the third slot captured the transition to motion. It missed almost every subsequent Discs example.
 
@@ -61,6 +61,8 @@ With the project CPU environment and archives of vm-00222, vm-00241, vm-00290, v
 export OUT="$(mktemp -d)"
 make test run
 ```
+
+An independent run from a clean source tree reproduced every result file, chart and video byte for byte. The plan, Makefile and complete development tree matched the subsequent export of `exp/vm-00306`. That export passed 71 tests and reproduced the media again.
 
 ## Next
 
