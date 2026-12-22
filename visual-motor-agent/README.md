@@ -985,7 +985,7 @@ of, reward. Then test whether that knowledge helps it learn the task.
 | [00339](00339-nearby/README.md) | What if a new rule disagrees with D on only three letters? (task 00354). | Complete (2026-12-22, `exp/vm-00339`) | Stopped at 6k. On 2,688 conflicting cells D reached 86.35%, F 6.29% and paired D+F 5.92%. Forcing D on F got 73.30% overall but 1.15% on the conflict. |
 | [00340](00340-repack/README.md) | Buy a fourth specialist with the space of two moment pairs (task 00355). | Complete (2026-12-22, `exp/vm-00340`) | Held D at 86.35% on conflicts. Private values, moments and key sums fell from 634,624 to 587,776 bytes. All late floors passed, ball 0/1,005. |
 | [00341](00341-resident/README.md) | Can four specialists take turns with two optimizer histories? (task 00356). | Complete (2026-12-22, `exp/vm-00341`) | Parked passed late live floors but could update only D and F. Replace had 28 cold starts and 28 evictions. D+F averaged 85.78%, with no clear general accuracy gain. |
-| [00342](00342-inherit/README.md) | Which part of D should a newly recruited specialist inherit? (task 00357). | Complete, pending tag (2026-12-22) | Committed D+F at 250 reached 61.31%, 26.41% and 1.45%. All three exceeded 85% by 6k. Identical training assignments and F retrieval. |
+| [00342](00342-inherit/README.md) | Which part of D should a newly recruited specialist inherit? (task 00357). | Complete (2026-12-22, `exp/vm-00342`) | Committed D+F at 250 reached 61.31%, 26.41% and 1.45%. All three exceeded 85% by 6k. Identical training assignments and F retrieval. |
 
 ## Open Questions
 

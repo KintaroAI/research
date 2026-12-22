@@ -1,6 +1,6 @@
 # vm-00342 · Which part of a specialist makes the next one learn faster?
 
-**Complete, pending tag · 2026-12-22.** [Plan](../tasks/00357-inherit.md) · [Routing](../dev/inherit_route.py) · [Initialization](../dev/inherit_train.py) · [Evaluation](../dev/inherit_eval.py) · [Audit](../dev/inherit_check.py) · [Makefile](Makefile)
+**Complete · 2026-12-22.** Source `exp/vm-00342` · [Plan](../tasks/00357-inherit.md) · [Routing](../dev/inherit_route.py) · [Initialization](../dev/inherit_train.py) · [Evaluation](../dev/inherit_eval.py) · [Audit](../dev/inherit_check.py) · [Makefile](Makefile)
 
 **Both pieces helped early on.** At 250 ticks the new specialist reached 61.31% paired D+F with the parent weights and optimizer history. It reached 26.41% with just the weights, and 1.45% starting at the fixed reference. These are committed scores. By 6k all three exceeded 85%.
 
@@ -59,6 +59,8 @@ make test run CARD=1
 ```
 
 The fixed 6k recording prefix is identical for all three arms.
+
+A clean export of `exp/vm-00342` matched the source manifest and passed 362 tests. We checked the reproduction commands and regenerated the chart and video byte for byte from the audited results. This tag check used the saved measurements.
 
 ## Next
 
