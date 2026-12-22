@@ -1,6 +1,6 @@
 # vm-00259 · Can one stored episode replace two?
 
-**Complete, pending tag · 2026-12-21.** [Plan](../tasks/00274-half-replay.md) · [Training](../dev/revisit_train.py) · [Forecasts](../dev/cross_eval.py) · [Scoring](../dev/half_replay_scores.py) · [Audit](../dev/half_replay_check.py) · [Restart check](../dev/half_replay_verify.py) · [Makefile](Makefile)
+**Complete · 2026-12-21.** Source `exp/vm-00259` · [Plan](../tasks/00274-half-replay.md) · [Training](../dev/revisit_train.py) · [Forecasts](../dev/cross_eval.py) · [Scoring](../dev/half_replay_scores.py) · [Audit](../dev/half_replay_check.py) · [Restart check](../dev/half_replay_verify.py) · [Makefile](Makefile)
 
 **One stored episode every 40,000 letter ticks preserved motion prediction. It narrowly missed the target for replacing two episodes.** After a million letter ticks, food accuracy was 57.42% with one episode, 59.52% with two and 28.37% without replay. All three finished near 89.3% on letters.
 
@@ -136,6 +136,8 @@ make restart verify
 The older [visit verifier](../dev/revisit_verify.py) assumed a reminder always comprised two episodes. A regression test caught this during training. We corrected the verifier and its test after the run. The training code stayed unchanged. The original file list is archived in `src/pre-training.sha256`. The two verification files are tracked separately in `src/SHA256POST` alongside the new checks.
 
 The CPU audit checks the trajectory and recounts the predictions. The GPU checks restore every nonterminal checkpoint, repeat the recorded updates at the reminder boundaries and regenerate the open forecasts from the saved weights.
+
+A clean export of `exp/vm-00259` matched the recorded source hashes and passed 319 tests. Verification reused the recorded trajectory. We restarted the first letter episode, then each of the 24 stored episodes and the first letter episode after each reminder. Both loss terms matched exactly on all 22,981 sampled updates. The tagged code reproduced every archived forecast, score, chart, video and gallery, and passed the independent CPU audit.
 
 ## Next
 
