@@ -1,6 +1,6 @@
 # vm-00266 · Memory across changing delays
 
-**Complete, pending tag · 2026-12-21.** [Plan](../tasks/00281-loop.md) · [Circuit hypothesis](../notes/ordered-context.md) · [Makefile](Makefile)
+**Complete · 2026-12-21.** Source `exp/vm-00266` · [Plan](../tasks/00281-loop.md) · [Circuit hypothesis](../notes/ordered-context.md) · [Makefile](Makefile)
 
 **A small recurrent state remembered cue order across 64 intervening frames. Learning the reverse rule then broke the original skill in all three models.** With 24 or more intervening frames the four-branch Memory model got 8,191 of 8,192 paired cells right. Resetting memory at the start of the last 24 frames reduced that to zero. After 24,000 windows of the new rule alone, each model solved at least 99.91% of new paired cells and at most one old paired cell out of 12,288.
 
@@ -160,6 +160,8 @@ for stem in ("Memory_swap", "Memory_24000", "Budget_24000", "Fatigue_24000"):
 PYTHON
 )
 ```
+
+A clean export of `exp/vm-00266` passed 29 tests. The cached inputs, every model and optimizer checkpoint, training traces, 44 forecast archives, scores, routing statistics, chart and video reproduced byte for byte. The CPU audit also passed.
 
 ## Next
 
