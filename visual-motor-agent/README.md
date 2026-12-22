@@ -11,13 +11,15 @@ How to work here: [`CLAUDE.md`](CLAUDE.md) · Options, tools and pitfalls by lin
 
 ## Current state (2026-12-22)
 
+[vm-00317](00317-absence/README.md) tested a 240,000-tick absence of D while A and Discs continued. Both models started at 88.05% D. Training every tick dropped D to 12.25% after just 101 misplaced updates and to 0.98% by the end. The pause blocked every update to D's slot and held 88.05%. The longest run of proposals to this slot lasted 30 ticks, so a sustained unfamiliar pattern remains the next test.
+
 **[Overnight findings, vm-00277 through vm-00316](00316-second-stream/OVERNIGHT.md)** · [Scores and replication](00316-second-stream/README.md) · [Watch the writer switch](/home/user/data/research/visual-motor-agent/exp_00316/videos/forecast.mp4)
 
 **Pause learning for 31 ticks when the router changes which slot should learn.** One shared Transformer with 15,808 adjustable values per slot learned letter substitution D while retaining the shift rule A and moving Discs. On [one recording](00315-steady/README.md) it reached 85.59% joint, 88.05% D and 58.64% food at 48k. On [a second](00316-second-stream/README.md) it reached 85.12%, 87.58% and 58.69%. Both passed at 24k, 36k and 48k. Neither used replay or switch labels. Both started from vm-00241 with frozen vision, on known streams starting with A.
 
 **Choosing what to predict and choosing when to learn are separate decisions.** [Observed errors](00279-suffix/README.md) distinguished two familiar predictors. In [long training](00295-packed/README.md), just 469 misplaced A updates erased most of one slot's D skill. On [continuous streams](00309-entry/README.md) the router rarely assigned a single-world window to the wrong slot, yet [training on every window](00310-ongoing/README.md) missed the targets. [Skipping windows across known changes](00314-selective/README.md) exposed the cost of mixing rules. The causal pause beat equal random skips by 5.24 points on mean late D in the first comparison but delayed initial learning.
 
-**Limits.** The first visible frame of a board still accounts for over 94% of late D misses at 48k on each recording. [Changing the display speed](00313-drift/README.md) disrupted assignment until we restored familiar timing for a frozen recognition probe. The next test is retention after a long absence on fresh material. Measure D before its first update back, both with visual lookup and with its slot forced. The closed exam remains sealed.
+**Limits.** The first visible frame of a board still accounts for over 94% of late D misses at 48k on each recording. [Changing the display speed](00313-drift/README.md) disrupted assignment until we restored familiar timing for a frozen recognition probe. The closed exam remains sealed.
 
 [vm-00276](00276-draws/README.md) repeated the visual cues and their timing shuffles on the same prediction history. Three beat Four on 300 of 512 draws, tied on 46 and lost on 166. Its mean saving of 13.6 letters out of 520,128 fell short of one forecast. Keep Four for the long stream. Two made the fewest individual letter errors on every draw in both frequent-change tests.
 
@@ -908,6 +910,7 @@ of, reward. Then test whether that knowledge helps it learn the task.
 | [00314](00314-selective/README.md) | Measure the effect of blocking updates on transitions (task 00329). | Complete (2026-12-22, `exp/vm-00314`) | One 48k recording, Provisional assignments. Skipping mixed examples gave 88.98% mean late D, 11.08 points above learning on every tick and 8.40 above matched random drops. The rule used hidden boundaries. |
 | [00315](00315-steady/README.md) | Pause updates after the chosen writer changes (task 00330). | Complete (2026-12-22, `exp/vm-00315`) | A 31-tick pause dropped 4,730 of 5,270 mixed windows and 1,065 pure ones. Mean late D beat All by 9.55 points and matched random skips by 5.24. Slower at 6k. |
 | [00316](00316-second-stream/README.md) | Test the writer pause on a second recording (task 00331). | Complete (2026-12-22, `exp/vm-00316`) | A second recording confirmed the pause. At 48k, joint was 85.12%, D 87.58% and food 58.69%. Mean late D gained 19.80 points over training every tick. Slower at 12k. Both sequences were known. |
+| [00317](00317-absence/README.md) | Test D retention over 240k A and Discs ticks from the same Steady checkpoint, with and without a pause (task 00332). | Complete, pending tag (2026-12-22) | Seed 332, vm-00315 Steady at 48k, 240k further ticks. Pausing held joint / D / food at 84.75 / 88.05 / 60.84% at the end. Continuous learning reached 0.98% D. The pause protected by isolation. |
 
 ## Open Questions
 

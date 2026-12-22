@@ -387,3 +387,9 @@ Steady trained on 42,168 examples and averaged 87.45% D over 24k, 36k and 48k. I
 [Report](../00316-second-stream/README.md) · [Overnight findings](../00316-second-stream/OVERNIGHT.md). Use the vm-00306 stream (321) and vm-00308 A-first Provisional trace with the unchanged vm-00315 pause. Both arms ran on the 3090. Seed 324 used a 4090. Both started from the original vm-00241 checkpoint.
 
 Steady first passed all floors at 24k and held at 36k and 48k, gaining 19.80 points on mean late D versus All. On seed 324 the gain was 9.55. The second recording was used in routing development. It had no matched random control. At 48k the latest board's first frame accounted for 1,680 of 1,780 D errors. Test long absences before concluding that pausing preserves the skill.
+
+## vm-00317 · Retention during an absence
+
+[Report](../00317-absence/README.md). Resume vm-00315 Steady including the final 31 frames and writer proposals, visual sums, familiarity counts, private values, moments and clocks. Use the last vm-00309 Discs frames, the vm-00300 threshold and the vm-00290 open keys. The continuation in `absence_inputs.py` uses seed 332 and 80 blocks of 2,500 A and 500 motion frames. `absence_route.py` uses the committed router throughout. The gap's first possible write has no warm-up delay. `absence_check.py` reconstructs the decisions and supports optional CPU prechecks with `--cache` and `--ticks`. Production tests leave the learner untouched.
+
+After 240,000 ticks without D, a 31-tick pause on writer changes preserved 88.05% D by blocking all 4,776 proposed writes to its slot. Continuous learning ended at 0.98% D. After 6k ticks all 101 writes to D under continuous learning had mixed worlds. Directly reading that slot confirmed damage. Only slot two was eligible for unfamiliar examples. No run of those lasted the 32 ticks needed to resume updates. This tests isolation and leaves long runs of unfamiliar examples open.
