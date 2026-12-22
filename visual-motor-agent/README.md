@@ -1003,7 +1003,7 @@ of, reward. Then test whether that knowledge helps it learn the task.
 | [00345](00345-temper/README.md) | Gentler updates on cold optimizer restarts (task 00360). | Complete (2026-12-22, `exp/vm-00345`) | Live paddle averaged 78.31% versus 75.81%, paired D+F averaged 85.61%. Each of four specialists kept 7,040 correct steps. Ball at most 2/1,005. |
 | [00346](00346-moments/README.md) | Does the child need learned optimizer statistics? (task 00361). | Complete (2026-12-22, `exp/vm-00346`) | Committed D+F at 250 was 26.41% with reset state, 80.80% with the old clock, 61.53% after adding the second moment and 61.31% with the full history. |
 | [00347](00347-decoy/README.md) | Can a brief unstructured stream spend the last specialist? (task 00362). | Complete (2026-12-22, `exp/vm-00347`) | Forcing the new predictor on F scored zero on conflicts. D retained 86.35% on the same cells. A run of rejections alone was insufficient evidence for recruitment. |
-| [00348](00348-cohere/README.md) | Require agreement among rejected observations before spending a slot (task 00363). | Complete, pending tag (2026-12-22) | 4,928 F updates retained, no mixed or wrong commits. The extra sum costs 16,384 temporary bytes. The disturbance informed the design, so transfer remains open. |
+| [00348](00348-cohere/README.md) | Require agreement among rejected observations before spending a slot (task 00363). | Complete (2026-12-22, `exp/vm-00348`) | 4,928 F updates retained, no mixed or wrong commits. The extra sum costs 16,384 temporary bytes. The disturbance informed the design, so transfer remains open. |
 
 ## Open Questions
 

@@ -1,6 +1,6 @@
 # vm-00348 · Wait for consistent evidence before recruiting
 
-**Complete, pending tag · 2026-12-22.** [Plan](../tasks/00363-cohere.md) · [Recruitment](../dev/cohere_route.py) · [Training](../dev/decoy_train.py) · [Scoring](../dev/repack_eval.py) · [Audit](../dev/cohere_check.py) · [Makefile](Makefile)
+**Complete · 2026-12-22.** Source `exp/vm-00348` · [Plan](../tasks/00363-cohere.md) · [Recruitment](../dev/cohere_route.py) · [Training](../dev/decoy_train.py) · [Scoring](../dev/repack_eval.py) · [Audit](../dev/cohere_check.py) · [Makefile](Makefile)
 
 **The router kept its last specialist free through the shuffled pages and recruited it on the 87th F observation.** Paired D+F reached 80.54% after 500 F ticks and 85.94% after 6k. The previous policy scored 5.99% and 5.92% respectively on the same stream.
 
@@ -61,6 +61,8 @@ make test run CARD=1
 ```
 
 The 16 alignment frames in the input archive are outside the 6,256 training decisions.
+
+A clean export of `exp/vm-00348` matched the source manifest and passed 367 tests. We checked the reproduction commands and regenerated the chart and video byte for byte from the audited results. This tag check used the saved measurements.
 
 ## Next
 
