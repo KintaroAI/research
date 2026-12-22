@@ -65,3 +65,9 @@ The [existing sorter](../../thalamus-sorter/dev/conscience_with_predictive_overr
 ## First tests
 
 [vm-00265](../00265-priming/README.md) tested the four steps above. The clock alone left age-zero performance low. Supplying a delay line of signed changes solved fixed-delay recall, and swapping the priming signal left that result unchanged. The delay line plus the latest code can reconstruct every earlier clip. Testing a compressed state will require a task with an unpredictable delay and a target that depends on the relation between events. The learning mask selected the same two branches throughout D-only adaptation. There was no measurable retention advantage under the learned routing policy.
+
+## Separating memory within an episode from retention across training
+
+[vm-00266](../00266-loop/README.md) used a recurrent vector of 32 values per location. With 24 to 64 distractor frames, the model answered 8,191 of 8,192 paired cells correctly. Swapping the final state between orders while keeping the original mixture weights removed all credit. This supports carrying a learned state through a sequence. It leaves the circuit that computes such a state in the brain an open question.
+
+Selecting two of four branches settled on one pair. A penalty for recent activity spread first choices but left most of the mixing weight on two branches. Learning only the new rule drove old-rule accuracy close to zero in every model. Reinstating the former mixture on the same inputs restored much of the fatigue model's joint A/D accuracy, from 55.77% to 84.68%, while old-rule performance remained zero. Future tests should measure control of access and stability of the representation separately.
