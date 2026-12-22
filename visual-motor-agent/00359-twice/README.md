@@ -1,6 +1,6 @@
 # vm-00359 · A second block separated ordered motion from shuffled clips
 
-**Complete, pending tag · 2026-12-22.** [Plan](../tasks/00374-twice.md) · [Decisions](../dev/twice_route.py) · [Audit](../dev/twice_check.py) · [Video source](../dev/twice_media.py) · [Makefile](Makefile)
+**Complete · 2026-12-22.** Source `exp/vm-00359` · [Plan](../tasks/00374-twice.md) · [Decisions](../dev/twice_route.py) · [Audit](../dev/twice_check.py) · [Video source](../dev/twice_media.py) · [Makefile](Makefile)
 
 **The router passed all three decision checks.** Ordered Breakout got the slot at tick 107, 32 ticks later than before. Neither shuffled recording received the slot during 4,096 observations. The experiment measured allocation only.
 
@@ -56,6 +56,8 @@ make test run CARD=1
 ```
 
 The comparison runs on CPU.
+
+A clean export of `exp/vm-00359` matched the source manifest and passed 173 tests. We checked the reproduction commands and regenerated the chart and video byte for byte from the audited results. This tag check used the saved measurements.
 
 ## Next
 
