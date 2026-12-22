@@ -1,6 +1,6 @@
 # vm-00264 · What should the cortex send back?
 
-**Complete, pending tag · 2026-12-21.** [Plan](../tasks/00279-routing.md) · [Circuit evidence and controller design](../notes/ordered-context.md) · [Diagnostic](../dev/routing_probe.py) · [Display](../dev/routing_display.py) · [Makefile](Makefile)
+**Complete · 2026-12-21.** Source `exp/vm-00264` · [Plan](../tasks/00279-routing.md) · [Circuit evidence and controller design](../notes/ordered-context.md) · [Diagnostic](../dev/routing_probe.py) · [Display](../dev/routing_display.py) · [Makefile](Makefile)
 
 **Keep a short record of which features led to which other features, how long that took, and whether the last prediction was correct.** We can extract the earlier U → V map in every letter history from the existing frozen encoder. Using the same hard patch matches on Discs barely improves on copying. The representation needs a way to decline an unreliable match.
 
@@ -55,6 +55,8 @@ make test probe media
 ```
 
 The input hashes are pinned in the diagnostic. The displayed example is the first age-zero grid, fixed before scoring. Its arrows or highlights illustrate the independently computed correspondence. They do not expose attention weights. The age-zero archive includes all eight outputs. Independent CPU calculations reproduced the code matches and rescored the archived GPU forecasts. A fresh CPU forward pass can change a few near-tied glyphs. Exact reproduction uses the original GPU configuration.
+
+A clean export of `exp/vm-00264` passed 54 tests. The frozen analysis reproduced the scores, forecast archive, example, interactive display and video byte for byte.
 
 ## Next
 
