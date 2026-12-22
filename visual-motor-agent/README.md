@@ -940,7 +940,7 @@ of, reward. Then test whether that knowledge helps it learn the task.
 | [00324](00324-reserve/README.md) | Can a newly recruited slot keep learning? (task 00339). | Complete (2026-12-22, `exp/vm-00324`) | Seed 333. Full match on E retrieval by 500, only 32 updates, 5,801 refusals, D/E 88.05/1.00%. Stopped at 6k. |
 | [00325](00325-tolerance/README.md) | Allow a 0.05 tolerance around the center (task 00340). | Complete (2026-12-22, `exp/vm-00325`) | Seed 333, 48k E ticks. New slot trained 44,599 times. Old slots untouched. D 88.05%, E 88.64%, paired D+E 86.04%, A+D 83.92%, food 60.84%. All late readings passed. |
 | [00326](00326-retire/README.md) | Recycle one of three occupied slots (task 00341). | Complete (2026-12-22, `exp/vm-00326`) | Seed 333. Recycling by live loss cost dropped food to 40.53%. The reverse kept 60.84%, with 82.28% A+D, 88.05% D and 88.64% E. Three slots, all late readings passed in the control. |
-| [00327](00327-return/README.md) | Return to all four worlds with learning enabled (task 00342). | Complete, pending tag (2026-12-22) | Seed 342, twelve A/Discs/D/E cycles. In both arms 367 mixed writes. D never passed 80% at the seven late readings. Food at 48k was 55.13% in Three, 59.38% in Four. |
+| [00327](00327-return/README.md) | Return to all four worlds with learning enabled (task 00342). | Complete (2026-12-22, `exp/vm-00327`) | Seed 342, twelve A/Discs/D/E cycles. In both arms 367 mixed writes. D never passed 80% at the seven late readings. Food at 48k was 55.13% in Three, 59.38% in Four. |
 
 ## Open Questions
 

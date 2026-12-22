@@ -1,6 +1,6 @@
 # vm-00327 · What breaks when all four worlds return?
 
-**Complete, pending tag · 2026-12-22.** [Plan](../tasks/00342-return.md) · [Recording](../dev/return_inputs.py) · [Routing](../dev/return_route.py) · [Training](../dev/return_train.py) · [Checks](../dev/return_check.py) · [Makefile](Makefile)
+**Complete · 2026-12-22.** Source `exp/vm-00327` · [Plan](../tasks/00342-return.md) · [Recording](../dev/return_inputs.py) · [Routing](../dev/return_route.py) · [Training](../dev/return_train.py) · [Checks](../dev/return_check.py) · [Makefile](Makefile)
 
 **Nineteen updates across a switch dropped D from 89.03% to 32.32%.** Both banks still found D's slot for all 896 histories. In the smaller bank a second problem appeared. The merged slot learned from A but rejected every complete Discs window.
 
@@ -61,6 +61,8 @@ make test run CARD=1
 ```
 
 For just the short screen use END=6000 with a fresh output directory.
+
+A clean export of `exp/vm-00327` matched the source manifest and passed 183 tests. We checked the reproduction commands and regenerated the chart and video byte for byte from the audited results. This tag check used the saved measurements.
 
 ## Next
 
