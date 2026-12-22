@@ -189,3 +189,9 @@ Both corrections together reached 13,349 of 13,349 at +7 on the familiar seven-f
 [Report](../00286-events/README.md). `events_model.py` displays the four most recent distinct states for 6, 7, 7 and 4 steps. If two changes are due it builds another context from the model's own rendered first prediction. `events_scores.py` counts the one- and two-change contrasts and control choices. `events_check.py` and `events_media.py` verify and illustrate the result. Use VISION, SOURCE, CROSSING and PARENT from vm-00222, vm-00250, vm-00282 and vm-00284.
 
 All 3,810 two-change conflicts correct with feedback versus zero when holding the first estimate. Both fast and familiar regular displays reached 100% glyph accuracy at all eight horizons. All 41,613 misses on the longer display came from ages five through eight, where only one complete interval was visible. This is a frozen replay-free inference test with exact repeats.
+
+## vm-00288 · One observed interval
+
+[Report](../00288-interval/README.md). `interval_model.py` compares ordinary prediction, two equal intervals and one complete interval. `interval_scores.py` separates incorrect change counts from incorrect content. `interval_check.py` replays a physical tape and `interval_media.py` illustrates the timing errors. VISION, SOURCE and PARENT point to vm-00222, vm-00250 and vm-00286.
+
+On 64 fresh boards, One reached 100% mean glyph accuracy across horizons for fixed durations four, six, eight and ten. It had the right rule even when durations alternated, but the last duration predicted the wrong one every time. Mean accuracy fell to 53.125% versus Raw at 64.96%. Treat the timing rule as conditional on regular displays. At duration ten the conflict metric alone misses all errors from ages zero through two.
