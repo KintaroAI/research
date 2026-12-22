@@ -11,6 +11,8 @@ How to work here: [`CLAUDE.md`](CLAUDE.md) · Options, tools and pitfalls by lin
 
 ## Current state (2026-12-21)
 
+[vm-00265](00265-priming/README.md) tested four proposed changes to the vm-00263 output. An ordered history of differences solved the fixed-delay recall test (4,096 of 4,096 paired cells). A clock alone got two. Predictive feedback added no benefit on this test. Restricting updates to the same two branches did not improve retention.
+
 [vm-00264](00264-routing/README.md) examined the frozen vm-00263 forecasts. At the first frame of a new grid the two simultaneous outputs reached 4.93% joint accuracy at +7 and 51.18% at +8 on the same targets. A directed match between earlier clips separated all letter conflicts. Its raw patch version transferred poorly to Discs.
 
 [vm-00263](00263-fragments/README.md) met the joint goal without stored episodes by using a frozen predictor to rearrange current patches. Joint accuracy reached 86.16% at 24k and 85.99% at 48k. The student recovered from early forgetting. The worlds share their objects and timing.
@@ -824,6 +826,7 @@ of, reward. Then test whether that knowledge helps it learn the task.
 | [00262](00262-dream/README.md) | Seed 1 from vm-00241, one synthetic latent update per four live updates at 0.0000075, 24k D ticks (task 00277). | Complete (2026-12-21, `exp/vm-00262`) | At 24k joint accuracy was 0.67% against 61.56% with old examples. D and food reached 88.30% and 53.03%. No extension. |
 | [00263](00263-fragments/README.md) | Seed 1 from vm-00241, one reconstructed update per four D updates at 0.0000075, 24k D ticks plus a 48k confirmation (task 00278). | Complete (2026-12-21, `exp/vm-00263`) | Joint, D and food passed at 24k (86.16%, 88.67%, 50.88%) and 48k (85.99%, 87.97%, 51.22%). The first frame after a change remains difficult. |
 | [00264](00264-routing/README.md) | Read-only study of the vm-00263 seed 1 student at 48k, with ordered patch matches and two simultaneous horizons (task 00279). | Complete (2026-12-21, `exp/vm-00264`) | Earlier clip matches separated all 13,349 letter conflicts. Age-zero joint was 4.93% at +7 and 51.18% at +8 for the same targets. Patch reassignment reduced error on changed Discs patches by just 1.37% versus copying. |
+| [00265](00265-priming/README.md) | Seed 1 from vm-00263 at 48k. Six matched calibrations and four forks through 24,000 fresh D-only windows (task 00280). | Complete, pending tag (2026-12-21) | Trace got all 4,096 paired order cells correct versus two with Clock. Age-zero +7 remained weak. Gated updates with and without masks tied at 86.32% joint and 100% order after 24k. The signed differences retain access to every clip. |
 
 ## Open Questions
 
