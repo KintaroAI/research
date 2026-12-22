@@ -303,3 +303,9 @@ Keep the probe length consistent with the error estimate. Full passed all 18 all
 [Report](../00302-reorder/README.md). `reorder_train.py` uses the vm-00285 writer rules on the vm-00293 stream. Three chooses the lowest observed prediction error. Quarter and Half require a reduction greater than 25% and 50% respectively to change writers. `reorder_eval.py` always uses the lowest-error suffix prediction independently at test time.
 
 The margins cut 66 writer changes to seven and three. Mean joint at the last four visit ends was 86.74%, 86.22% and 86.36%. All passed 30/30 required readings. Neither margin improved mean joint by ten points. In both margin runs the first D episode cut the first copy's A score from 88.83% to 6.42%. A spare preserved the aggregate score. Check individual copies as well as the independent readout.
+
+## vm-00303 · Seven votes before a write
+
+[Report](../00303-consensus/README.md). `consensus_inputs.py` compares the frozen 24-to-8 error with the vm-00300 maximum at seven successive offsets. Single uses the first vote and Seven requires four. Both packed models start updating at frame 38 and take 463 updates per episode. Auto selects among all three slots by error on observed frames 17–24.
+
+On the aligned D, Discs, A, D stream the first vote sent seven A episodes to D's slot. The first such episode dropped joint from 86.58% to 9.25%. Seven kept all A episodes together and passed 52/52 readings from 24k, versus 32/52 for Single. The extra 9,792 frozen probes may be avoidable. Every later offset alone agreed with the majority on this stream.
