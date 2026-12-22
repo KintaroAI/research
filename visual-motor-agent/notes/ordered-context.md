@@ -375,3 +375,9 @@ A-first jitter mistakes fell from 13,305 to 10 of 42,693 pure windows with Probe
 [Report](../00314-selective/README.md). `ongoing_train.fit` accepts a boolean keep vector. All routing statistics and choices remain in selection.npz. Training logs use sentinel index 3 (real slot indices 0–2) and costs −1 on skipped updates and advance no optimizer clocks. `selective_train.py` compares drops based on true transitions with random drops matched per writer between every saved state. Use vm-00310 as CONTROL.
 
 Both new runs kept 42,693 updates. Pure needed hidden labels but passed from 12k. At 48k it reached 89.22% D, with 97.93% of its errors on the first visible frame. Matched required future counts and fell to 75.05% D. The ordinary online learner needs a causal substitute.
+
+## vm-00315 · Wait for agreement before learning
+
+[Report](../00315-steady/README.md). `steady_train.steady` retains an update when all available proposals in the latest 32 agree. A change pauses writes for 31 ticks, with no pause at startup. Proposals and evaluation reads continue. Matched is a diagnostic that knows future counts per slot and checkpoint interval.
+
+Steady trained on 42,168 examples and averaged 87.45% D over 24k, 36k and 48k. It beat All by 9.55 points and Matched by 5.24 on the first recording. It removed all seven wrong pure writes and 4,730 of 5,270 mixed ones but lagged at 6k. The first visible age accounted for 1,641 of 1,713 D errors at 48k.
