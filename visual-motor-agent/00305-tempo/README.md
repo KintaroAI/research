@@ -1,6 +1,6 @@
 # vm-00305 · A familiar rule on a different clock
 
-**Complete, pending tag · 2026-12-22.** [Plan](../tasks/00320-tempo.md) · [Observations](../dev/tempo_inputs.py) · [Selection](../dev/tempo_run.py) · [Audit](../dev/tempo_check.py) · [Makefile](Makefile)
+**Complete · 2026-12-22.** Source `exp/vm-00305` · [Plan](../tasks/00320-tempo.md) · [Observations](../dev/tempo_inputs.py) · [Selection](../dev/tempo_run.py) · [Audit](../dev/tempo_check.py) · [Makefile](Makefile)
 
 **Seven votes made more assignment errors than either single forecast when display timing changed.** The frozen model treated every A sample on regular six- and eight-frame displays as unfamiliar by majority vote. Even at its original speed, perfect familiarity marks did not prevent early decisions from consuming spare slots.
 
@@ -53,6 +53,8 @@ Use the project CPU environment with vm-00222, vm-00241, vm-00290, vm-00300 and 
 export OUT="$(mktemp -d)"
 make test run
 ```
+
+An independent run from a clean source tree reproduced every result file, chart and video byte for byte. The plan, Makefile and complete development tree matched the subsequent export of `exp/vm-00305`. That export passed 70 tests and reproduced the media again.
 
 ## Next
 

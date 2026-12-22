@@ -946,7 +946,7 @@ of, reward. Then test whether that knowledge helps it learn the task.
 | [00302](00302-reorder/README.md) | Transfer the learning margin to an A-first stream (task 00317). | Complete (2026-12-22, `exp/vm-00302`) | One 816k A-first stream, three full copies. Zero, 25% and 50% margins passed all 30 checks with mean joint of 86.74%, 86.22% and 86.36%. Neither margin reached the ten-point gain. |
 | [00303](00303-consensus/README.md) | Wait for seven prediction votes before learning (task 00318). | Complete (2026-12-22, `exp/vm-00303`) | Two packed runs over 816k ticks. Seven corrected seven A assignments and raised worst joint from 0.43% to 86.20%. Both finished above 86% after D returned. |
 | [00304](00304-reassign/README.md) | Correct learning decisions on rapid continuous films (task 00319). | Complete (2026-12-22, `exp/vm-00304`) | Guard, Patch and Radius. One 96k stream, 95,008 updates each. Correcting pure errors prevented the early failure. Radius kept at least 87.60% D and increased late joint from 81.96% to 83.54%. |
-| [00305](00305-tempo/README.md) | Test the timing of familiarity votes on fresh boards (task 00320). | Complete, pending tag (2026-12-22) | Frozen 38-frame decisions, six orders and 29 timings. Seven passed 28/48 at the trained speed and 8/126 elsewhere. The second A board could claim a second slot even when every familiarity mark was right. |
+| [00305](00305-tempo/README.md) | Test the timing of familiarity votes on fresh boards (task 00320). | Complete (2026-12-22, `exp/vm-00305`) | Frozen 38-frame decisions, six orders and 29 timings. Seven passed 28/48 at the trained speed and 8/126 elsewhere. The second A board could claim a second slot even when every familiarity mark was right. |
 
 ## Open Questions
 
