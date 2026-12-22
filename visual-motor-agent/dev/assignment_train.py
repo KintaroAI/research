@@ -138,33 +138,43 @@ def save_snapshot(folder,tick,trainers,full):
 def train(out,arm,vision,discs,tape,*,selection=None,saves=SAVES,moments=()):
     check_schedule(PLAN)
     frames = read_tape(tape,True)
-    require(hashlib.sha256(frames).hexdigest()==TAPE_DIGEST,"Wrong extended tape")
+    fit(out,arm,vision,discs,frames,TAPE_DIGEST,VISITS,saves,selection=selection,moments=moments)
+
+
+def fit(out,arm,vision,discs,frames,digest,visits,saves,*,selection=None,moments=(),motion_seed=None):
+    """The same assignment and optimization for an independently checked visit order."""
+    plan,required = schedule(visits)
+    require(tuple(sorted(set(saves)))==tuple(saves) and set(required)<=set(saves)
+            and saves[-1]==len(plan)*500,"Missing or invalid readings")
+    require(hashlib.sha256(frames).hexdigest()==digest,"Wrong extended tape")
     n = copies(arm) if selection is None else selection["counts"].shape[-1]
     if selection is not None:
         picks = selection["chosen"]
-        require(picks.shape==(len(PLAN),) and picks.dtype==np.uint8 and picks.max()<n,
+        require(picks.shape==(len(plan),) and picks.dtype==np.uint8 and picks.max()<n,
                 "Invalid writer schedule")
     codec,trainers,source = initialize(vision,discs,n)
     visual = {k:v.cpu() for k,v in codec.state_dict().items()}
     folder = out/arm
     folder.mkdir(parents=True,exist_ok=False)
-    info = dict(arm=arm,source=source,seed=1,visits=VISITS,saves=saves,base_sha256=shared_vision.SHA256,
-                frames_sha256=TAPE_DIGEST,prior_updates=PRIOR,model=codec.cfg,lr=T.M.LR,
+    info = dict(arm=arm,source=source,seed=1,visits=visits,saves=saves,base_sha256=shared_vision.SHA256,
+                frames_sha256=digest,prior_updates=PRIOR,model=codec.cfg,lr=T.M.LR,
                 torch=str(torch.__version__),cuda=torch.version.cuda,device=torch.cuda.get_device_name())
+    if motion_seed is not None:
+        info["motion_seed"] = motion_seed
     if selection is not None:
         np.savez(folder/"selection.npz",**selection)
     if arm in MARGINS:
         info["margin"] = MARGINS[arm]
     (folder/"info.json").write_text(json.dumps(info,indent=2)+"\n")
     rng = generator(arm)
-    chosen = np.empty(len(PLAN),np.uint8)
-    scores = np.empty((len(PLAN),n,2),np.float32) if selection is None else None
-    hashes = np.empty((len(PLAN),32),np.uint8)
-    losses = trainers[0].bank.rows.new_empty((len(PLAN),469,2))
-    ends = set(500*np.cumsum([v[2] for v in VISITS]))
+    chosen = np.empty(len(plan),np.uint8)
+    scores = np.empty((len(plan),n,2),np.float32) if selection is None else None
+    hashes = np.empty((len(plan),32),np.uint8)
+    losses = trainers[0].bank.rows.new_empty((len(plan),469,2))
+    ends = set(500*np.cumsum([v[2] for v in visits]))
     save_snapshot(folder,0,trainers,True)
     start = time.monotonic()
-    for i,task in enumerate(PLAN):
+    for i,task in enumerate(plan):
         x = data.frames(*task,frames)
         hashes[i] = np.frombuffer(hashlib.sha256(x).digest(),np.uint8)
         batch = torch.from_numpy(x).cuda()

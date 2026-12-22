@@ -11,6 +11,8 @@ How to work here: [`CLAUDE.md`](CLAUDE.md) · Options, tools and pitfalls by lin
 
 ## Current state (2026-12-22)
 
+[vm-00302](00302-reorder/README.md) tested switching margins on the 816k A-first sequence. All three policies passed every required reading. Requiring 25% or 50% lower error reduced writer changes from 66 to seven or three, with no gain in mean joint. The first D episode cut one copy's A score from 88.83% to 6.42% while the readout recovered A from a spare.
+
 [vm-00301](00301-window/README.md) waited until the first complete training window to decide which slot learns. Extending the predictor input from 16 to 24 images on identical targets removed all 179 false A alarms on seed 315. Full passed all 18 assignment schedules, with seven isolated mistakes in each original aligned order. No weights changed.
 
 [vm-00300](00300-envelope/README.md) took the maximum or 99.9th percentile of the last 90,048 training errors to set the familiarity threshold. Both missed all 18 conditions. The original 0.125 control kept all new assignments correct. Training used 24 frames to predict eight, the probe only 16.
@@ -935,6 +937,7 @@ of, reward. Then test whether that knowledge helps it learn the task.
 | [00299](00299-familiarity/README.md) | Ask whether a frozen predictor beats repeating the last clip (task 00314). | Complete (2026-12-22, `exp/vm-00299`) | One frozen probe, three policies, two phases and six block orders. A relative error check and vision alone passed zero conditions. A threshold chosen on open errors passed 12/12. No predictor updates. |
 | [00300](00300-envelope/README.md) | Calibrate a familiarity mark from recent training errors (task 00315). | Complete (2026-12-22, `exp/vm-00300`) | The recent maximum marked 174 of 480 fresh A episodes unfamiliar. Both learned thresholds failed every order. The development threshold passed 18/18, including six orders on new data. |
 | [00301](00301-window/README.md) | Use the full training window to decide who learns (task 00316). | Complete (2026-12-22, `exp/vm-00301`) | Same error limit, three sample sets and six block orders. Full passed all 18 schedules versus 6 for either shorter check. Open identification used the first 24 visible frames only. |
+| [00302](00302-reorder/README.md) | Transfer the learning margin to an A-first stream (task 00317). | Complete, pending tag (2026-12-22) | One 816k A-first stream, three full copies. Zero, 25% and 50% margins passed all 30 checks with mean joint of 86.74%, 86.22% and 86.36%. Neither margin reached the ten-point gain. |
 
 ## Open Questions
 

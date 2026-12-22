@@ -297,3 +297,9 @@ Maximum (0.0341093) and Quantile (0.0278802) transferred poorly from the 24-fram
 [Report](../00301-window/README.md). `window_inputs.py` predicts observations 25–32 with either 16 or 24 prior images. `window_run.py` separates a write decision on a completed example from a visual lookup with the last 24 observations. `window_check.py` recounts all phases and matches the Early assignments to Maximum. `window_media.py` illustrates paired histories on seed 315. Set CAL, PRIOR and PARENT to vm-00300, vm-00299 and vm-00290. Use the vm-00243 tape with the original vision and predictor.
 
 Keep the probe length consistent with the error estimate. Full passed all 18 allocation schedules. The 16-frame versions each passed six. Even Full marked seven aligned A episodes unfamiliar and sent them to the D slot, a risk with learning enabled.
+
+## vm-00302 · A-first test of writer margins
+
+[Report](../00302-reorder/README.md). `reorder_train.py` uses the vm-00285 writer rules on the vm-00293 stream. Three chooses the lowest observed prediction error. Quarter and Half require a reduction greater than 25% and 50% respectively to change writers. `reorder_eval.py` always uses the lowest-error suffix prediction independently at test time.
+
+The margins cut 66 writer changes to seven and three. Mean joint at the last four visit ends was 86.74%, 86.22% and 86.36%. All passed 30/30 required readings. Neither margin improved mean joint by ten points. In both margin runs the first D episode cut the first copy's A score from 88.83% to 6.42%. A spare preserved the aggregate score. Check individual copies as well as the independent readout.
