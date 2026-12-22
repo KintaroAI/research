@@ -1,6 +1,6 @@
 # vm-00370 · D survives 252,000 ticks away while motion erodes the A backups
 
-**Complete, pending tag · 2026-12-22.** [Plan](../tasks/00385-fivegap.md) · [Schedule](../dev/fivegap.py) · [Training](../dev/five_train.py) · [Scoring](../dev/five_eval.py) · [Audit](../dev/five_check.py) · [Movie](../dev/five_media.py) · [Makefile](Makefile)
+**Complete · 2026-12-22.** Source `exp/vm-00370` · [Plan](../tasks/00385-fivegap.md) · [Schedule](../dev/fivegap.py) · [Training](../dev/five_train.py) · [Scoring](../dev/five_eval.py) · [Audit](../dev/five_check.py) · [Movie](../dev/five_media.py) · [Makefile](Makefile)
 
 Both policies kept A, D and moving Discs accessible. D was still above 88% before returning after 252,000 ticks. Under Greedy, four models could handle A after the first 24,000 Discs ticks. Only one still cleared 80% after 240,000. With a 25% margin, the two busiest motion models both fell below 80% A. The two least-used copies answered every A question before A returned.
 
@@ -109,6 +109,8 @@ make test run CARD=0
 ```
 
 Use an empty output directory. Training, open scoring, an independent audit and the video run in order. The audit's --replay checks saved updates without training the evaluated predictors. Use the same device for each arm of the comparison.
+
+A clean export of `exp/vm-00370` matched the source manifest and passed 157 tests. We checked the reproduction commands and regenerated the chart and video byte for byte from the audited results. This tag check used the saved measurements.
 
 ## Next
 
