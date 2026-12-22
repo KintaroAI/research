@@ -1,6 +1,6 @@
 # vm-00283 · Can a predicted hold prevent errors at the first frame?
 
-**Complete, pending tag · 2026-12-22.** [Plan](../tasks/00298-alignment.md) · [Model](../dev/alignment_run.py) · [Scoring](../dev/alignment_scores.py) · [Checks](../dev/alignment_check.py) · [Makefile](Makefile)
+**Complete · 2026-12-22.** Source `exp/vm-00283` · [Plan](../tasks/00298-alignment.md) · [Model](../dev/alignment_run.py) · [Scoring](../dev/alignment_scores.py) · [Checks](../dev/alignment_check.py) · [Makefile](Makefile)
 
 **No.** Filling the last four-frame clip with copies of a newly arrived image made the first change harder to predict. Joint accuracy at that age fell from 4.67% to 0.89%. Even telling the controller the upcoming rule left most of those errors on the continuous stream.
 
@@ -60,6 +60,8 @@ Use the project CPU environment and the vm-00222, vm-00250, vm-00279 and vm-0028
 export OUT="$(mktemp -d)"
 make test run
 ```
+
+A clean export of `exp/vm-00283` passed 60 tests. All result files, the chart and the video reproduced byte for byte.
 
 ## Next
 
