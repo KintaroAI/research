@@ -475,3 +475,7 @@ A full router that could refuse mismatches held D at 88.05% but rejected all 47,
 ## vm-00336 · Can a full bank give one slot back?
 
 [Report](../00336-cede/README.md). Giving the familiar slot back to the frozen predictor freed it for Breakout at tick 43. Only 64 pure updates survived. Paddle reached 16.41%, below copying, so the test stopped at 6k. The shared slot reverted to base and was reinitialized with its base moments for the new specialist. Frozen skills lost the ability to update. No mixed changes became permanent.
+
+## vm-00337 · Let a clear winner learn
+
+[Report](../00337-relative/README.md). Admitting a clear winner raised paddle accuracy from 16.41% to 71.09% at 6k with three adjustable vectors and a frozen prediction option. All five floors held through 48k. The ball still failed. The relative exception kept cosine at least 0.50 and at least twice the runner-up, with unchanged familiarity constraints. Of 47,958 pure updates, 47,904 were permanent. Four read options include the fixed base for A and Discs. No claim that these two skills can still update.
