@@ -1,6 +1,6 @@
 # vm-00310 · Add D on an uninterrupted stream
 
-**Complete, pending tag · 2026-12-22.** [Plan](../tasks/00325-ongoing.md) · [Learning](../dev/ongoing_train.py) · [Readout](../dev/ongoing_eval.py) · [Audit](../dev/ongoing_check.py) · [Makefile](Makefile)
+**Complete · 2026-12-22.** Source `exp/vm-00310` · [Plan](../tasks/00325-ongoing.md) · [Learning](../dev/ongoing_train.py) · [Readout](../dev/ongoing_eval.py) · [Audit](../dev/ongoing_check.py) · [Makefile](Makefile)
 
 **None of the three writers passed the primary test.** The two that assigned examples most accurately retained A and motion, but D plateaued around 78%, short of 80%. Immediate admission did learn D. Its visual lookup failed to retrieve motion even though that skill was present. Reading by prediction error instead passed all three late checks for that control.
 
@@ -67,6 +67,8 @@ Use the project CPU and CUDA environments with vm-00222, vm-00241, vm-00290, vm-
 export OUT="$(mktemp -d)"
 make test run CARD=1
 ```
+
+A clean export of `exp/vm-00310` matched the source manifest and passed 84 tests. We checked the reproduction commands and regenerated the chart and video byte for byte from the audited results. This tag check used the saved measurements.
 
 ## Next
 
