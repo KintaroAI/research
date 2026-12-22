@@ -1,0 +1,107 @@
+import hashlib
+import json
+from types import SimpleNamespace
+
+import numpy as np
+import pytest
+import torch
+
+import dream_check as D
+
+
+class Next:
+    def __init__(self, first):
+        self.first = first
+        self.seen = []
+
+    def ahead_block(self, history):
+        self.seen.append(history.flatten().tolist())
+        return torch.tensor([[self.first, self.first+1]], dtype=torch.float32)
+
+
+def test_four_generated_blocks_and_first_sample(tmp_path):
+    teacher, student = Next(1), Next(0)
+    cue = np.zeros((24, 64, 64), np.uint8)
+    generated = np.broadcast_to(np.repeat(np.arange(7, 15, dtype=np.uint8), 4)[:, None, None],
+                                (32, 64, 64))
+    sample = tmp_path/"sample.npz"
+    np.savez(sample, cue=cue, generated=generated)
+    model = SimpleNamespace(
+        predictor=student, codes=lambda x: torch.arange(1., 7.)[None],
+        paint=lambda z: (z.repeat_interleave(4, 1)/255)[:, :, None, None].expand(-1, -1, 64, 64))
+    expected = [1., 1./255**2]
+    D.rehearsal(model, teacher, cue, expected, "latent", sample)
+    assert teacher.seen == [list(range(i, i+6)) for i in (1, 3, 5, 7)]
+    assert student.seen == [list(range(7, 13))]
+    np.savez(sample, cue=cue, generated=np.zeros_like(generated))
+    with pytest.raises(ValueError, match="teacher prediction"):
+        D.rehearsal(model, teacher, cue, expected, "latent", sample)
+    with pytest.raises(AssertionError):
+        D.rehearsal(model, teacher, cue, [0., 0.], "latent")
+
+
+def test_d_only_training_and_clock(tmp_path, monkeypatch):
+    model = SimpleNamespace(cfg={}, predictor=torch.nn.Linear(1, 1, bias=False))
+    meta = dict(mode="Pixels", seed=1, prior_updates=900480, source={}, model={},
+                base_sha256=D.C.F.SHA256, lr=7.5e-6, stride=4, method="latent",
+                device="NVIDIA GeForce RTX 3090", saves=D.J.TIMES, torch="test", cuda="test")
+    for t in D.J.TIMES:
+        (tmp_path/f"{t}.pt").touch()
+        (tmp_path/f"{t}.npz").touch()
+    (tmp_path/"sample.npz").touch()
+    (tmp_path/"info.json").write_text(json.dumps(meta))
+    hashes = np.stack([np.frombuffer(hashlib.sha256(bytes([i])*500).digest(), np.uint8)
+                       for i in range(48)])
+    losses = np.arange(28140, dtype=np.float32)[:, None].repeat(2, axis=1)
+    np.savez(tmp_path/"training.npz", sha256=hashes, losses=losses)
+
+    def episode(rule, i, tape):
+        assert rule == "D" and tape is None
+        return np.full(500, i, np.uint8)
+
+    def checkpoint(folder, mode, t, prior, digest, previous):
+        ep = t//500
+        assert digest == hashlib.sha256(hashes[:ep]).hexdigest()
+        assert prior == 900480 + len(range(0, 469*ep, 4))
+        return torch.tensor([float(ep)]), None
+
+    probes = []
+    monkeypatch.setattr(D.B, "frames", episode)
+    monkeypatch.setattr(D.R, "parent", lambda *args: ({}, dict(weights=torch.zeros(1))))
+    monkeypatch.setattr(D.R, "initial", lambda *args: (torch.zeros(1), None, 900480))
+    monkeypatch.setattr(D.C, "checkpoint", checkpoint)
+    monkeypatch.setattr(D, "rehearsal", lambda m, t, cue, expected, *args:
+                        probes.append((len(cue), cue[0], expected[0])))
+    monkeypatch.setattr(D.C.F, "loss_probe", lambda m, window, expected:
+                        probes.append((len(window), window[0], expected[0])))
+    assert D.training(tmp_path, model, None, 4, 7.5e-6, "latent") == D.J.TIMES
+    assert probes == [(24, 0, 0), (32, 1, 587), (32, 6, 3518), (24, 12, 7035), (24, 24, 14070)]
+    meta["replay_ids"] = []
+    (tmp_path/"info.json").write_text(json.dumps(meta))
+    with pytest.raises(ValueError, match="metadata"):
+        D.metadata(tmp_path, model, {}, 4, 7.5e-6, "latent")
+    np.savez(tmp_path/"training.npz", sha256=hashes, losses=losses, replay_sha256=hashes)
+    with pytest.raises(ValueError, match="fields"):
+        D.trace(tmp_path, 48, 4)
+
+
+def test_confirmation_requires_empty_flag_only_on_extension(tmp_path):
+    def reading(count):
+        return dict(pct={}, pairs=dict(disagree=dict(both=count)),
+                    D=dict(correct=11469), Discs=dict(food=dict(hits=922)))
+
+    rows = {str(t): reading(8009) for t in D.J.TIMES}
+    baseline = {t: {} for t in rows}
+    report = dict(rows=rows, baseline=baseline, first_pass=None, confirmed=False)
+    flag = tmp_path/"confirm.flag"
+    D.decisions(tmp_path, rows, baseline, report)
+    flag.touch()
+    with pytest.raises(ValueError, match="without a pass"):
+        D.decisions(tmp_path, rows, baseline, report)
+    rows["24000"] = rows["48000"] = reading(8010)
+    baseline["48000"] = {}
+    report.update(first_pass=24000, confirmed=True)
+    D.decisions(tmp_path, rows, baseline, report)
+    flag.write_text("pass")
+    with pytest.raises(ValueError, match="nonempty"):
+        D.decisions(tmp_path, rows, baseline, report)

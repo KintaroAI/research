@@ -666,3 +666,9 @@ joint_train.py reuses the vm-00253 optimizer and stored episode order, changing 
 [vm-00261](../00261-fourth/README.md) · [Plan](../tasks/00276-fourth.md) · [Makefile](../00261-fourth/Makefile). The experiment met the conflicting letter-rule goal with one old shift update per four substitution updates. Joint accuracy reached 61.56% at 24k and 74.93% at 48k. Substitution and food accuracy stayed above 80% and 45% at both checks. The initial shift collapse remains.
 
 joint_train.py with --stride 4, quarter-rate AdamW and no Discs reminders added 5,628 replay updates to 22,512 new updates by 24k. Use the same order as vm-00253 and extend the draw without replacement for confirmation. Joint accuracy rose from 7.81% at 12k to 61.56% at 24k. At 48k the 10,003 joint hits out of 13,349, 12,610 D hits out of 14,336 and 972 food hits out of 2,048 all cleared the targets. This was recovery on one seed. Initial shift accuracy collapsed despite replay.
+
+## vm-00262 · Rehearsing a frozen predictor’s latent continuations
+
+[vm-00262](../00262-dream/README.md) · [Plan](../tasks/00277-dream.md) · [Makefile](../00262-dream/Makefile). The experiment tested latent rollouts from a frozen predictor with no stored old episodes. Joint accuracy reached only 0.67% at 24k. The student learned D and retained food localization.
+
+dream_train.py --method latent predicts four blocks from a current D cue for each of 5,628 rehearsal updates. Its frozen teacher adds 10.30 MiB of parameters and 22,512 block predictions. dream_exam.py evaluates the student in a separate process, dream_check.py checks training and recounts the open tests, and joint_media.py displays the first synthetic sequence. A fell to 6.72%. Blurred teacher outputs or the difference between synthetic and observed inputs may matter. The experiment did not identify a cause.

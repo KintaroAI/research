@@ -28,7 +28,12 @@ class Series(NamedTuple):
     stride: int
     lr: float
     scores: np.ndarray    # time, metric
-    gentle: np.ndarray    # same shape with NaN for missing readings
+    gentle: np.ndarray    # original field name for the baseline, NaN for missing readings
+    method: str | None = None
+
+    @property
+    def reference(self):
+        return "Replay" if self.method else "Gentle"
 
 
 class Example(NamedTuple):
@@ -50,10 +55,10 @@ def series(info, summary):
         if str(t) in baseline:
             gentle[j] = [baseline[str(t)][k] for k in TESTS]
             if not np.isfinite(gentle[j]).all():
-                raise ValueError("Invalid Gentle score")
+                raise ValueError("Invalid baseline score")
     if not np.isfinite(scores).all() or np.nanmin([scores, gentle]) < 0 or np.nanmax([scores, gentle]) > 100:
         raise ValueError("Expected percentages in the range 0–100")
-    return Series(times, info["stride"], info["lr"], scores, gentle)
+    return Series(times, info["stride"], info["lr"], scores, gentle, info.get("method"))
 
 
 def read(path):
@@ -101,6 +106,8 @@ def example(folder, times):
 def schedule(run):
     rate = np.format_float_positional(run.lr, trim="-")
     interval = "D update" if run.stride == 1 else f"{run.stride} D updates"
+    if run.method:
+        return f"Generated rehearsal · {run.method}   /   1 per {interval}   /   LR {rate}"
     return f"One A update per {interval}    /    Learning rate {rate}"
 
 
@@ -109,7 +116,7 @@ def short(t):
 
 
 def accuracy(run, path):
-    """Use categorical checkpoints and separate markers for unmeasured Gentle times."""
+    """Use categorical checkpoints and leave gaps at missing baseline times."""
     height = 906+39*len(run.times)
     im = Image.new("RGB", (1920, 2*height), P.SURFACE)
     d = ImageDraw.Draw(im)
@@ -119,7 +126,9 @@ def accuracy(run, path):
 
     text(20, 34, "Can one predictor keep both letter rules?", 25, P.INK, True)
     text(20, 75, schedule(run), 17, BLUE, True)
-    text(20, 111, "Gentle inserts one A update per 16 D updates.", 16, ORANGE, True)
+    reference = ("Stored A replay every 4 D updates (vm261)." if run.method else
+                 "Gentle inserts one A update per 16 D updates.")
+    text(20, 111, reference, 16, ORANGE, True)
     text(458, 111, "Checkpoints are equally spaced here. Scores are percentages.", 15, P.MUTED_INK)
     for i, title in enumerate(("Joint on different answers at +7", "D substitution at +7",
                                "Food within two pixels at +8", "A shift at +7")):
@@ -163,8 +172,10 @@ def accuracy(run, path):
                     d.ellipse(box, fill=color)
                 prev = (h, v)
 
-    text(20, 686, "This run and its difference from Gentle", 21, P.INK, True)
-    text(20, 724, "Each entry gives the score (%) and change in percentage points. A dash means Gentle has no reading.", 16)
+    title = ("Generated rehearsal and its difference from stored replay" if run.method else
+             "This run and its difference from Gentle")
+    text(20, 686, title, 21, P.INK, True)
+    text(20, 724, f"Each entry gives the score (%) and change in percentage points. A dash means {run.reference} has no reading.", 16)
     text(20, 770, "D ticks", 16, P.MUTED_INK, True)
     for i, title in enumerate(NAMES):
         text(205+207*i, 770, title, 16, P.MUTED_INK, True, "mm")
@@ -182,6 +193,38 @@ def accuracy(run, path):
     im.resize((960, height), Image.Resampling.LANCZOS).quantize(160, dither=Image.Dither.NONE).save(path, optimize=True)
     if path.stat().st_size >= 200000:
         raise ValueError("Oversized accuracy figure")
+
+
+def dream(sample, path):
+    """Show the teacher's cue and decoded rehearsal without replaying any simulator."""
+    with np.load(sample, allow_pickle=False) as f:
+        cue, generated = f["cue"], f["generated"]
+    if (cue.shape != (24, 64, 64) or generated.shape != (32, 64, 64)
+            or cue.dtype != np.uint8 or generated.dtype != np.uint8):
+        raise ValueError("Expected 24 cue frames and 32 generated frames")
+    im = Image.new("L", (960, 1264), 252)
+    d = ImageDraw.Draw(im)
+    label(d, 20, 34, "First rehearsal from a live D sequence", 25, 12, True)
+    label(d, 20, 78, "The frozen teacher sees 24 D frames and generates four blocks of eight. Each block feeds the next.", 16, 45)
+    label(d, 20, 109, "The student uses generated frames 1–24 as its history and learns to predict frames 25–32.", 16, 45)
+    label(d, 20, 159, "Role", 15, 61, True)
+    for k in range(8):
+        label(d, 196+77*k, 159, str(k+1), 15, 61, True, "mm")
+    label(d, 870, 159, "Last frame ×2", 15, 61, True, "mm")
+    for i, block in enumerate(np.concatenate((cue, generated)).reshape(7, 8, 64, 64)):
+        y = 189+152*i
+        role = "D cue" if i < 3 else "History" if i < 6 else "Target"
+        start = (i if i < 3 else i-3)*8+1
+        d.line((20, y-10, 938, y-10), fill=80 if i in (3, 6) else 210, width=2)
+        label(d, 20, y+29, role, 18, 12, True)
+        label(d, 20, y+64, "Observed" if i < 3 else "Generated", 15, 64)
+        label(d, 20, y+97, f"Frames {start}–{start+7}", 15, 64)
+        for k, pixels in enumerate(block):
+            im.paste(Image.fromarray(pixels), (164+77*k, y+32))
+        im.paste(tile(block[-1], 128), (806, y))
+    im.save(path, optimize=True)
+    if path.stat().st_size >= 200000:
+        raise ValueError("Oversized rehearsal figure")
 
 
 def sequence(n):
@@ -251,7 +294,7 @@ def frame(run, case, j, h):
         label(d, 1010, 814, "Count centers within two pixels at +8.", 21, DIM)
     else:
         label(d, 1010, 166, "All open examples   /   % correct", 22, INK, True)
-        for x, title in ((1253, "Current"), (1393, "Gentle"), (1510, "Goal")):
+        for x, title in ((1253, "Current"), (1393, run.reference), (1510, "Goal")):
             label(d, x, 223, title, 18, GOLD if x == 1253 else DIM, True, "rm")
         for i, title in enumerate(("Joint +7", "D +7", "Food +8", "A +7")):
             y = 277+49*i
@@ -260,7 +303,9 @@ def frame(run, case, j, h):
             label(d, 1253, y, f"{v:.2f}", 20, GOLD, True, "rm")
             label(d, 1393, y, f"{g:.2f}" if np.isfinite(g) else "—", 20, INK, True, "rm")
             label(d, 1510, y, str(LIMITS[i] or "—"), 20, DIM, True, "rm")
-        label(d, 1010, 482, "Gentle uses one A update per 16 D updates.", 19, DIM)
+        note = ("Replay uses stored A every 4 D updates." if run.method else
+                "Gentle uses one A update per 16 D updates.")
+        label(d, 1010, 482, note, 19, DIM)
         label(d, 1010, 522, "Joint counts both correct on differing cells.", 19, DIM)
         p = 6 if h is None else h-1
         cells = case.joint[j, p]
@@ -286,6 +331,8 @@ def render(out):
     (out/"images").mkdir(exist_ok=True)
     (out/"videos").mkdir(exist_ok=True)
     accuracy(run, out/"images"/"accuracy.png")
+    if run.method:
+        dream(folder/"sample.npz", out/"images"/"dream.png")
     stream = imageio_ffmpeg.write_frames(str(out/"videos"/"forecast.mp4"), SIZE, fps=12, codec="libx264",
                                          quality=None, output_params=["-crf", "11", "-preset", "veryfast", "-threads", "2"])
     stream.send(None)
