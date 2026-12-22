@@ -495,3 +495,7 @@ A full router that could refuse mismatches held D at 88.05% but rejected all 47,
 ## vm-00341 · Four specialists take turns with two optimizer histories
 
 [Report](../00341-resident/README.md). Four specialists took turns using two optimizer histories. Each retained 7,040 correct updates with no mixed commits. Live paddle accuracy dipped to 68.07% at 32k while committed accuracy stayed above 70%. All 28 cold starts reached promotion, so aborted attempts have unit coverage only. The six-world circuit tests a previously trained bank.
+
+## vm-00342 · Which part of a specialist makes the next one learn faster?
+
+[Report](../00342-inherit/README.md). A close relative learned faster with its parent’s optimizer history as well as its weights. The first paired 60% readings were 250 ticks with both, 500 with only weights and 3k from the fixed reference. Both early contrasts exceeded five points, although the first shrank to two points by 500. The contribution of the clock is unresolved.
