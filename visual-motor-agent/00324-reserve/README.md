@@ -1,6 +1,6 @@
 # vm-00324 · When the spare becomes too selective
 
-**Complete, pending tag · 2026-12-22.** [Plan](../tasks/00339-reserve.md) · [Admission](../dev/bound_route.py) · [Training](../dev/bound_train.py) · [Checks](../dev/bound_check.py) · [Makefile](Makefile)
+**Complete · 2026-12-22.** Source `exp/vm-00324` · [Plan](../tasks/00339-reserve.md) · [Admission](../dev/bound_route.py) · [Training](../dev/bound_train.py) · [Checks](../dev/bound_check.py) · [Makefile](Makefile)
 
 **The spare trained 32 times and then stopped.** Every E history found the new slot by tick 500, but E scored only 1.00% at 6k. D stayed at 88.05%. The 6k result failed the continuation rule.
 
@@ -37,6 +37,8 @@ The audit independently reconstructed the decisions and centers, checked all clo
 export OUT="$(mktemp -d)"
 make test run CARD=1
 ```
+
+A clean export of `exp/vm-00324` matched the source manifest and passed 142 tests. We checked the reproduction commands and regenerated the chart and video byte for byte from the audited results. This tag check used the saved measurements.
 
 ## Next
 

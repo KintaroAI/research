@@ -931,7 +931,7 @@ of, reward. Then test whether that knowledge helps it learn the task.
 | [00321](00321-vacant/README.md) | Recruit one spare for sustained novelty (task 00336). | Complete (2026-12-22, `exp/vm-00321`) | Seed 334, 48k Breakout ticks. Spare trained from tick 33, D 88.05%, joint 84.75%, food 60.94%. Paddle ≥70.90% across all seven late readings, ball at most one hit. |
 | [00322](00322-synapse/README.md) | Protect the most changed, sensitive coordinates (task 00337). | Complete (2026-12-22, `exp/vm-00322`) | Same E stream as vm-00318, two fixed learning masks. Ranked D/E 4.23/83.41%, shuffled 4.45/84.33% at 6k. Neither qualified to continue. |
 | [00323](00323-bound/README.md) | Can a full bank refuse a visually similar rule? (task 00338). | Complete (2026-12-22, `exp/vm-00323`) | Seed 333. Static gate admits 0 of 47,969 pure E windows, all D. In live use 0 writes vs 5,942 with fixed cutoff. D/E 88.05/6.30 vs 3.75/87.91% at 6k. |
-| [00324](00324-reserve/README.md) | Can a newly recruited slot keep learning? (task 00339). | Complete, pending tag (2026-12-22) | Seed 333. Full match on E retrieval by 500, only 32 updates, 5,801 refusals, D/E 88.05/1.00%. Stopped at 6k. |
+| [00324](00324-reserve/README.md) | Can a newly recruited slot keep learning? (task 00339). | Complete (2026-12-22, `exp/vm-00324`) | Seed 333. Full match on E retrieval by 500, only 32 updates, 5,801 refusals, D/E 88.05/1.00%. Stopped at 6k. |
 
 ## Open Questions
 
