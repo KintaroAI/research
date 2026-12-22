@@ -11,6 +11,8 @@ How to work here: [`CLAUDE.md`](CLAUDE.md) · Options, tools and pitfalls by lin
 
 ## Current state (2026-12-21)
 
+[vm-00277](00277-persistence/README.md) allowed an early switch when at least three of the last eight challenges persisted. It saved 110.1 letters on stable stretches and lost 100.9 on rapid ones relative to Two. With 60 wins in 128 draws this fell short of the 75% criterion. Both paths were frozen.
+
 [vm-00276](00276-draws/README.md) repeated the visual cues and their timing shuffles on the same prediction history. Three beat Four on 300 of 512 draws, tied on 46 and lost on 166. Its mean saving of 13.6 letters out of 520,128 fell short of one forecast. Keep Four for the long stream. Two made the fewest individual letter errors on every draw in both frequent-change tests.
 
 [vm-00275](00275-three/README.md) required three consecutive challenger wins with three supporting visual cues to switch early. This prevented 11 of the 12 false switches seen with two wins. Late R/N letter errors fell from 1,186 to 674. The fixed four-win rule missed 706 letters. The advantage over that baseline amounted to only two forecasts on this seed.
@@ -860,6 +862,7 @@ of, reward. Then test whether that knowledge helps it learn the task.
 | [00274](00274-band/README.md) | Seed 1, correlated and shuffled background cues vs four wins, 63k windows each (task 00289). | Complete (2026-12-21, `exp/vm-00274`) | The aligned cue reduced switching time by 31.7% but added 480 live letter errors vs Four. On the frequently changing held-out burst test it saved 544 letters, with 93.23% joint accuracy vs 93.75% for Four. Keep Four as the default for the long stream. |
 | [00275](00275-three/README.md) | Seed 1, three wins with supporting visual cues vs four wins, 63k windows each (task 00290). | Complete (2026-12-21, `exp/vm-00275`) | Three saved six wrong forecasts at real changes and lost four on one false alarm vs Four. Live errors were 674 vs 706 for Four and 1,186 for Two. The margin over Four needs confirmation. |
 | [00276](00276-draws/README.md) | 512 paired visual cue draws on the fixed 63k stream and final open tests (task 00291). | Complete (2026-12-21, `exp/vm-00276`) | Three saved 13.6 letters on average over Four and won 58.6% of draws, below the planned 75%. Two won every frequent-change comparison on individual errors. Training credit stayed fixed. |
+| [00277](00277-persistence/README.md) | Adaptive waiting on alternating schedules, 128 paired draws (task 00292). | Complete, pending tag (2026-12-21) | Adaptive won 60 of 128 draws against Two, saving 9.25 letters on average. Most of its extra errors during rapid changes came early in each period. Keep Two for this mixed schedule. |
 
 ## Open Questions
 
