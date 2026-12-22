@@ -315,3 +315,9 @@ On the aligned D, Discs, A, D stream the first vote sent seven A episodes to D's
 [Report](../00304-reassign/README.md). `reassign_run.py` reuses Guard from vm-00297 All. Patch changes 777 pure A examples with boundary information. Radius changes these and 8,406 mixed examples without that information. The open visual lookup is fixed. `reassign_check.py` compares the common prefixes and replays the first disagreements.
 
 By 6k the only difference in Guard and Patch assignments was 522 A examples sent to D. Correcting these raised joint from 47.35% to 83.65%. Radius reached 84.01% there. Its gain across the three late readings was 1.59 points over Guard, below two. This assumes mature centers and an existing D slot.
+
+## vm-00305 · Clock and allocation failures
+
+[Report](../00305-tempo/README.md). `tempo_inputs.py` draws paired display timings on separate orbits and caches the seven overlapping votes. `tempo_run.py` compares all offsets and their majority at frame 38. `tempo_check.py` reconstructs every observation and choice. `tempo_media.py` separates mark from assignment errors. Set PRIOR to vm-00303, CAL to vm-00300 and PARENT to vm-00290.
+
+At six and eight frames the majority treated all 1,568 A examples as unfamiliar. At seven frames every majority mark was right but the policy passed 28/48 orders with starting phases. A low second cosine can spend an extra slot within A before motion or D arrives.
