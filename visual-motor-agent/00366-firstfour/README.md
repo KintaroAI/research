@@ -1,6 +1,6 @@
 # vm-00366 · What survives a 96-tick visit?
 
-**Complete, pending tag · 2026-12-22.** [Plan](../tasks/00381-firstfour.md) · [Routing and safety check](../dev/firstfour_route.py) · [Training](../dev/firstfour_train.py) · [Evaluation](../dev/firstfour_eval.py) · [Audit](../dev/firstfour_check.py) · [Video](../dev/firstfour_media.py) · [Makefile](Makefile)
+**Complete · 2026-12-22.** Source `exp/vm-00366` · [Plan](../tasks/00381-firstfour.md) · [Routing and safety check](../dev/firstfour_route.py) · [Training](../dev/firstfour_train.py) · [Evaluation](../dev/firstfour_eval.py) · [Audit](../dev/firstfour_check.py) · [Video](../dev/firstfour_media.py) · [Makefile](Makefile)
 
 **All five 96-tick visits to adjustable worlds left a lasting change. Average prediction accuracy was essentially unchanged.** Each adjustable specialist kept four updates, and all five saved vectors survived exactly until the next visit. Three scores improved slightly and two declined. The mean benefit was **−0.028 percentage points** against a target of +1. At 64 ticks neither policy saved any new work.
 
@@ -112,6 +112,8 @@ make test run CARD=1
 ```
 
 The route target rejects unsafe assignments before the train target runs. The check target separately reconstructs optimizer arithmetic. None of its verification steps train the saved model.
+
+A clean export of `exp/vm-00366` matched the source manifest and passed 201 tests. We checked the reproduction commands and regenerated the chart and video byte for byte from the audited results. This tag check used the saved measurements.
 
 ## Next
 
