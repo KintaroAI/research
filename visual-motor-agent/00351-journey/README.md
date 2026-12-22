@@ -1,6 +1,6 @@
 # vm-00351 · One continuous run through noise, a new rule and six returning worlds
 
-**Complete, pending tag · 2026-12-22.** [Plan](../tasks/00366-journey.md) · [Stream](../dev/journey_inputs.py) · [Router](../dev/journey_route.py) · [Learning](../dev/journey_train.py) · [Forecasts](../dev/journey_eval.py) · [Audit](../dev/journey_check.py) · [Makefile](Makefile)
+**Complete · 2026-12-22.** Source `exp/vm-00351` · [Plan](../tasks/00366-journey.md) · [Stream](../dev/journey_inputs.py) · [Router](../dev/journey_route.py) · [Learning](../dev/journey_train.py) · [Forecasts](../dev/journey_eval.py) · [Audit](../dev/journey_check.py) · [Makefile](Makefile)
 
 **The last slot survived 4,096 shuffled ticks and learned F before the older worlds returned.** On the letters where F and D disagree, the model got both right 5.99% of the time before F, 80.54% after 500 ticks of F and 86.09% at the end. Both readers passed all six thresholds at all nine late readings. Ball prediction remained near zero.
 
@@ -68,6 +68,8 @@ make test run CARD=1
 ```
 
 Use END=6000 in a separate output directory for the initial screen.
+
+A clean export of `exp/vm-00351` matched the source manifest and passed 437 tests. We checked the reproduction commands and regenerated the chart and video byte for byte from the audited results. This tag check used the saved measurements.
 
 ## Next
 

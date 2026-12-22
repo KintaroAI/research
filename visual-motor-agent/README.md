@@ -1012,7 +1012,7 @@ of, reward. Then test whether that knowledge helps it learn the task.
 | [00348](00348-cohere/README.md) | Require agreement among rejected observations before spending a slot (task 00363). | Complete (2026-12-22, `exp/vm-00348`) | 4,928 F updates retained, no mixed or wrong commits. The extra sum costs 16,384 temporary bytes. The disturbance informed the design, so transfer remains open. |
 | [00349](00349-uneven/README.md) | Short interruptions and long absences across six worlds (task 00364). | Complete (2026-12-22, `exp/vm-00349`) | Each of four writers retained 7,072 new steps. Five aborted cold starts evicted no optimizer. All 453 mixed writes rolled back. Ball at most 1/1,005 late. |
 | [00350](00350-shuffles/README.md) | Can one slot survive a much longer unpredictable prelude? (task 00365). | Complete (2026-12-22, `exp/vm-00350`) | 129 failed blocks before F tick 87. Agreement retained 4,928 F steps, Immediate kept 832 shuffled steps. Same F suffix as before. |
-| [00351](00351-journey/README.md) | One policy through disturbance, acquisition and returns (task 00366). | Complete, pending tag (2026-12-22) | 28,672 correct weight updates retained, none mixed. After recruitment no mixed key additions. Thirteen bad additions before it. Worst late paddle 77.15%. |
+| [00351](00351-journey/README.md) | One policy through disturbance, acquisition and returns (task 00366). | Complete (2026-12-22, `exp/vm-00351`) | 28,672 correct weight updates retained, none mixed. After recruitment no mixed key additions. Thirteen bad additions before it. Worst late paddle 77.15%. |
 
 ## Open Questions
 
