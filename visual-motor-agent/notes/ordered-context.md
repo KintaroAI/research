@@ -369,3 +369,9 @@ This raised changed speed passes from 70/126 to 126/126 on both sets. The fresh 
 [Report](../00313-drift/README.md). `drift_inputs.py` changes the durations of the same boards from vm-00309, retaining total time and all motion frames. It shares one frozen forecast for each repeated tuple of five source indices. `drift_run.py` applies Probe to the familiarity signal only and Aligned to the writer key as well. Base both on the most recent 38 frames. Keep the real last 32 frames for scoring assignments and the actual first 24 of those for Live and Probe keys.
 
 A-first jitter mistakes fell from 13,305 to 10 of 42,693 pure windows with Probe and seven with Aligned. Both passed all starts. The simpler Probe meets the criterion here. Keep Aligned in mind for independent episodes. No weights changed in this comparison.
+
+## vm-00314 · Which updates to suppress
+
+[Report](../00314-selective/README.md). `ongoing_train.fit` accepts a boolean keep vector. All routing statistics and choices remain in selection.npz. Training logs use sentinel index 3 (real slot indices 0–2) and costs −1 on skipped updates and advance no optimizer clocks. `selective_train.py` compares drops based on true transitions with random drops matched per writer between every saved state. Use vm-00310 as CONTROL.
+
+Both new runs kept 42,693 updates. Pure needed hidden labels but passed from 12k. At 48k it reached 89.22% D, with 97.93% of its errors on the first visible frame. Matched required future counts and fell to 75.05% D. The ordinary online learner needs a causal substitute.

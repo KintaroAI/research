@@ -1,0 +1,40 @@
+# Task 00329. Run in an empty OUT with the tested A-first sequence.
+DATA ?= $(HOME)/data/research/visual-motor-agent
+OUT ?= $(DATA)/exp_00314
+VISION ?= $(DATA)/exp_00222
+DISCS ?= $(DATA)/exp_00241
+PARENT ?= $(DATA)/exp_00290
+RATES ?= $(DATA)/exp_00294
+PRIOR ?= $(DATA)/exp_00309
+CONTROL ?= $(DATA)/exp_00310
+CARD ?= 1
+WORKERS ?= 8
+PYTHON ?= ./venv/bin/python
+TORCH ?= $(HOME)/venvs/vm-gpu/bin/python
+CPU = env CUDA_VISIBLE_DEVICES= OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=1 $(PYTHON) -Bu
+GPU = env CUDA_DEVICE_ORDER=PCI_BUS_ID CUDA_VISIBLE_DEVICES=$(CARD) CUBLAS_WORKSPACE_CONFIG=:4096:8 OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=1 $(TORCH) -Bu
+DEST = --out "$(abspath $(OUT))"
+MODEL = $(DEST) --vision "$(abspath $(VISION))" --discs "$(abspath $(DISCS))"
+SOURCE = $(MODEL) --prior "$(abspath $(PRIOR))" --parent "$(abspath $(PARENT))" --rates "$(abspath $(RATES))" --control "$(abspath $(CONTROL))"
+ARMS = Pure Matched
+
+.PHONY: test train $(ARMS) eval scores check media run
+test:
+	cd ../dev && $(CPU) -m pytest -q -p no:cacheprovider tests/test_selective*.py tests/test_ongoing*.py tests/test_entry*.py tests/test_probation*.py tests/test_transition*.py tests/test_packed*.py tests/test_writer*.py tests/test_shared_vision.py
+train: $(ARMS)
+$(ARMS):
+	cd ../dev && $(GPU) selective_train.py $(SOURCE) --arm $@
+eval:
+	cd ../dev && set -e && for arm in $(ARMS); do $(GPU) selective_eval.py $(MODEL) --arm "$$arm" --only eval; done
+scores:
+	cd ../dev && set -e && for arm in $(ARMS); do $(CPU) selective_eval.py $(MODEL) --arm "$$arm" --only score --workers $(WORKERS); done
+check:
+	cd ../dev && $(GPU) selective_check.py $(SOURCE)
+media:
+	cd ../dev && $(CPU) selective_media.py $(DEST) --prior "$(abspath $(PRIOR))" --control "$(abspath $(CONTROL))"
+run:
+	$(MAKE) -j2 train
+	$(MAKE) eval
+	$(MAKE) scores
+	$(MAKE) check
+	$(MAKE) media

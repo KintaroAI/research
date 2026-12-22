@@ -79,22 +79,29 @@ def intervals(choices,checkpoints=CHECKPOINTS):
         a = b
 
 
-def fit(folder,codec,net,state,frames,records,lr,checkpoints=CHECKPOINTS):
+def fit(folder,codec,net,state,frames,records,lr,checkpoints=CHECKPOINTS,*,keep=None):
     visual = {k:v.cpu() for k,v in codec.state_dict().items()}
     trainer = vectors.Trainer(codec,net,state,"Vectors",lr=lr)
     bank = Contexts(trainer)
     chosen = records["chosen"]
     np.savez(folder/"selection.npz",**records)
     digest = np.frombuffer(hashlib.sha256(frames).digest(),np.uint8)
-    losses = trainer.live.new_empty((len(chosen),2))
+    # A withheld update still contributes to the frozen router. The training
+    # log alone uses index 3 and cost -1 to distinguish it from a real step.
+    if keep is None:
+        keep = np.ones(len(chosen),bool)
+    require(keep.shape==chosen.shape and keep.dtype==bool,"Bad training mask")
+    applied = chosen.copy()
+    applied[~keep] = 3
+    losses = trainer.live.new_full((len(chosen),2),-1.)
     observations = torch.from_numpy(frames).cuda()
 
     def snapshot(tick,k,steps):
         check_base(codec,visual)
         record = bank.snapshot(state["weights"],k)
-        expected = base.PRIOR+np.bincount(chosen[:steps],minlength=3)
+        expected = base.PRIOR+np.bincount(applied[:steps],minlength=4)[:3]
         np.testing.assert_array_equal(record["steps"],expected,strict=True)
-        require(trainer.count==steps and torch.isfinite(losses[:steps]).all(),"Invalid step or loss")
+        require(trainer.count==int(keep[:steps].sum()) and torch.isfinite(losses[:steps]).all(),"Invalid step or loss")
         save(folder,tick,record)
         print(folder.name,tick,(expected-base.PRIOR).tolist(),round(time.monotonic()-start,2),flush=True)
 
@@ -106,19 +113,21 @@ def fit(folder,codec,net,state,frames,records,lr,checkpoints=CHECKPOINTS):
         bank.activate(k)
         for j in range(a,b):
             # Decision 0 uses frames 7–38, decision 1 uses frames 8–39.
-            losses[j].copy_(trainer.step(observations[None,j+6:j+38]))
-        bank.store(b-a)
+            if keep[j]:
+                losses[j].copy_(trainer.step(observations[None,j+6:j+38]))
+        bank.store(int(keep[a:b].sum()))
         require(torch.equal(bank.values[idle],before[0]) and torch.equal(bank.moments[idle],before[1]),
                 "Updated idle context")
         if tick is not None:
             snapshot(tick,k,b)
-    np.savez(folder/"training.npz",sha256=digest,chosen=chosen,losses=losses.cpu().numpy())
+    np.savez(folder/"training.npz",sha256=digest,chosen=applied,losses=losses.cpu().numpy())
 
 
-def train(out,arm,vision,discs,rates,prior,parent):
+def train(out,arm,vision,discs,rates,prior,parent,*,records=None,keep=None):
     name,lr = preferred(rates)
     state,source = original(discs,960000)
-    records = selection(prior,parent,arm)
+    if records is None:
+        records = selection(prior,parent,arm)
     frames = np.load(prior/"frames.npy")
     require(frames.shape==(48000,64,64) and frames.dtype==np.uint8,"Wrong observations")
     codec,net = initial(vision,"cuda")
@@ -129,7 +138,7 @@ def train(out,arm,vision,discs,rates,prior,parent):
     folder = out/arm
     folder.mkdir(parents=True,exist_ok=False)
     (folder/"info.json").write_text(json.dumps(info,indent=2)+"\n")
-    fit(folder,codec,net,state,frames,records,lr)
+    fit(folder,codec,net,state,frames,records,lr,keep=keep)
 
 
 if __name__=="__main__":

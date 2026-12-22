@@ -11,6 +11,8 @@ How to work here: [`CLAUDE.md`](CLAUDE.md) · Options, tools and pitfalls by lin
 
 ## Current state (2026-12-22)
 
+[vm-00314](00314-selective/README.md) kept every writer choice but skipped neural updates crossing a known change. Pure passed from 12k and reached 86.04% joint, 89.22% D and 58.74% food at 48k. Random skipping with matched counts passed at 24k and 36k but fell to 75.05% D at 48k.
+
 [vm-00313](00313-drift/README.md) varied display timing within the continuous sequence. Live failed all three starts under jitter. Probe changed only familiarity and Aligned changed its visual key too. Both recovered within 31 ticks on all 510 changes across three rotations. This tests routing on a single recording.
 
 [vm-00312](00312-aligned/README.md) reused the familiarity probe’s encoded input for the writer key. Passes at changed speeds rose from 70 to 126 of 126 on both sets. On fresh boards the writer made zero errors. On the development boards, original speed mistakes doubled from 16 to 32. This used separate single-world observations and frozen predictors.
@@ -971,6 +973,7 @@ of, reward. Then test whether that knowledge helps it learn the task.
 | [00311](00311-retime/README.md) | Test recognition of a familiar rule at a different speed (task 00326). | Complete (2026-12-22, `exp/vm-00311`) | One set of boards, 29 clocks and six orders. Retiming removed all 1,919 changed speed false alarms. Requiring confirmation too reduced assignment errors from 10,455 to 2,419. Only 70 of 126 changed conditions passed. No training. |
 | [00312](00312-aligned/README.md) | Use the recognized view for the writer key (task 00327). | Complete (2026-12-22, `exp/vm-00312`) | Two sets of boards and motion, 29 clocks and six orders. Reusing the probe input for assignment passed 174 of 174 on each set with ordinary open lookup. Changed speed errors fell from 2,419 to 84 and from 2,090 to zero. No training. |
 | [00313](00313-drift/README.md) | Route changes of speed and rule in one continuous stream (task 00328). | Complete (2026-12-22, `exp/vm-00313`) | Regular and jittered 48k streams, three rotations. A-first pure mistakes fell from 13,305 to 10 with Probe and seven with Aligned. Both passed on both clocks. Frozen predictors. |
+| [00314](00314-selective/README.md) | Measure the effect of blocking updates on transitions (task 00329). | Complete, pending tag (2026-12-22) | One 48k recording, Provisional assignments. Skipping mixed examples gave 88.98% mean late D, 11.08 points above learning on every tick and 8.40 above matched random drops. The rule used hidden boundaries. |
 
 ## Open Questions
 
