@@ -1,6 +1,6 @@
 # vm-00285 · Require a clear win to take over learning
 
-**Complete, pending tag · 2026-12-22.** [Plan](../tasks/00300-margin.md) · [Training](../dev/assignment_train.py) · [Evaluation](../dev/assignment_eval.py) · [Checks](../dev/assignment_check.py) · [Makefile](Makefile)
+**Complete · 2026-12-22.** Source `exp/vm-00285` · [Plan](../tasks/00300-margin.md) · [Training](../dev/assignment_train.py) · [Evaluation](../dev/assignment_eval.py) · [Checks](../dev/assignment_check.py) · [Makefile](Makefile)
 
 **Keeping the previous writer until another reduced prediction error by more than 25% lifted mean visit-end joint accuracy from 47.04% to 81.45%.** It stayed above all three thresholds at every scheduled reading from tick 500 through 816,000. The 50% sensitivity run preserved a separate copy for each skill and kept joint above 86% throughout those readings.
 
@@ -56,6 +56,8 @@ The independent audit checked assignments, clocks and input hashes, recomputed 4
 export OUT="$(mktemp -d)"
 make test run CARD=1
 ```
+
+A clean export of `exp/vm-00285` passed 105 tests. Starting with the saved checkpoints and traces, it reproduced every open forecast file, score, chart and video byte for byte. It also replayed the first 469 updates of each visit in each arm with a separate optimizer. The rest of the training stream was not run twice.
 
 ## Next
 
