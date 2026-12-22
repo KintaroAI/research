@@ -1,6 +1,6 @@
 # vm-00282 · Following real changes in a continuous letter stream
 
-**Complete, pending tag · 2026-12-22.** [Plan](../tasks/00297-crossing.md) · [Predictions](../dev/crossing_cache.py) · [Routing](../dev/crossing_run.py) · [Audit](../dev/crossing_check.py) · [Makefile](Makefile)
+**Complete · 2026-12-22.** Source `exp/vm-00282` · [Plan](../tasks/00297-crossing.md) · [Predictions](../dev/crossing_cache.py) · [Routing](../dev/crossing_run.py) · [Audit](../dev/crossing_check.py) · [Makefile](Makefile)
 
 **Switching after one observed win had the fewest letter errors among the uninformed policies in all six settings.** A slower provisional switch passed its comparisons with two other cautious policies but lost to one win on every draw.
 
@@ -60,6 +60,8 @@ From this directory with the project CPU environment and vm-00222, vm-00250 and 
 export OUT="$(mktemp -d)"
 make test run
 ```
+
+A clean export of `exp/vm-00282` passed 63 tests. All result files, the chart and the video reproduced byte for byte.
 
 ## Next
 
