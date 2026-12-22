@@ -1,6 +1,6 @@
 # vm-00346 · The optimizer clock explains the early gain
 
-**Complete, pending tag · 2026-12-22.** [Plan](../tasks/00361-moments.md) · [Observation schedule](../dev/moments_route.py) · [Initialization](../dev/moments_train.py) · [Independent audit](../dev/moments_check.py) · [Makefile](Makefile)
+**Complete · 2026-12-22.** Source `exp/vm-00346` · [Plan](../tasks/00361-moments.md) · [Observation schedule](../dev/moments_route.py) · [Initialization](../dev/moments_train.py) · [Independent audit](../dev/moments_check.py) · [Makefile](Makefile)
 
 **The fastest child copied D’s weights and step counter and started both moments at zero.** At tick 250 its committed paired D+F score was 80.80%. Copying the whole optimizer reached 61.31%. Resetting everything except the weights reached 26.41%. By 6k all four committed readers reached exactly 2,307 of 2,688 paired conflicts.
 
@@ -61,6 +61,8 @@ make test run CARD=1
 ```
 
 The comparison uses the original two endpoints and generates fresh child states, scores and forecasts for the two intermediate conditions.
+
+A clean export of `exp/vm-00346` matched the source manifest and passed 370 tests. We checked the reproduction commands and regenerated the chart and video byte for byte from the audited results. This tag check used the saved measurements.
 
 ## Next
 
