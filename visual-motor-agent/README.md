@@ -1027,7 +1027,7 @@ of, reward. Then test whether that knowledge helps it learn the task.
 | [00379](00379-coolagain/README.md) | Does the seven-tick loss response transfer? (task 00394). | Complete (2026-12-22, `exp/vm-00379`) | Quarter passed twice and scored 80.21% or higher late joint here. Greedy missed A four times, despite good live forecasts. |
 | [00380](00380-freshfive/README.md) | A new recording for the high-loss pause (task 00395). | Complete (2026-12-22, `exp/vm-00380`) | At 12k full-rate A was only 13.25% even on the best model. With pauses, three models kept A throughout and all but seven pure D updates went to T1. |
 | [00381](00381-onceagain/README.md) | Does one update per decision transfer to the other recording? (task 00396). | Complete (2026-12-22, `exp/vm-00381`) | Quarter passed again. T2 learned D and took all 472 pure Discs updates. At 24k Greedy had 87.90% A available on T3 but gave 128 of 896 questions to T5. |
-| [00382](00382-lateonce/README.md) | Same update budget, different windows (task 00397). | Complete, pending tag (2026-12-22) | Both passed by 6k. Minimum late joint was 85.64% and 84.88%. Greedy changed writers 425 times, down from 758 with immediate updates. |
+| [00382](00382-lateonce/README.md) | Same update budget, different windows (task 00397). | Complete (2026-12-22, `exp/vm-00382`) | Both passed by 6k. Minimum late joint was 85.64% and 84.88%. Greedy changed writers 425 times, down from 758 with immediate updates. |
 
 ## Open Questions
 

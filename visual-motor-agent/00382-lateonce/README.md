@@ -1,6 +1,6 @@
 # vm-00382 · Delaying a sparse update by eight ticks still preserved the skills
 
-**Complete, pending tag · 2026-12-22.** [Plan](../tasks/00397-lateonce.md) · [Scheduling](../dev/lateonce.py) · [Training](../dev/livefive.py) · [Audit](../dev/livefive_check.py) · [Movie](../dev/livefive_media.py) · [Makefile](Makefile)
+**Complete · 2026-12-22.** Source `exp/vm-00382` · [Plan](../tasks/00397-lateonce.md) · [Scheduling](../dev/lateonce.py) · [Training](../dev/livefive.py) · [Audit](../dev/livefive_check.py) · [Movie](../dev/livefive_media.py) · [Makefile](Makefile)
 
 Both policies passed and kept two individual models above 80% A throughout. Each model bank learned from 2,999 windows. Only the last one was identical in timing to the corresponding immediate update. Exact alignment of the scored examples and training was unnecessary for success on this stream.
 
@@ -131,6 +131,8 @@ make test run CARD=1
 ```
 
 The immediate schedule's measurements are used for verification only.
+
+A clean export of `exp/vm-00382` matched the source manifest and passed 184 tests. We checked the reproduction commands and regenerated the chart and video byte for byte from the audited results. This tag check used the saved measurements.
 
 ## Next
 
