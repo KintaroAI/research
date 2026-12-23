@@ -687,3 +687,7 @@ A full router that could refuse mismatches held D at 88.05% but rejected all 47,
 ## vm-00389 · World changes touched 11% of forecasts and accounted for 35% of pixel error
 
 [Report](../00389-livecost/README.md). Mean error per clip was highest when the targets included a change. When a change occurred during the input and targets stayed in one visit, a different trained predictor often had much lower error. Timeliness of feedback is worth testing.
+
+## vm-00390 · Fresh feedback halved the error after a world change in the inputs
+
+[Report](../00390-lagfive/README.md). Training and forecast times stayed fixed. Almost all savings came from changes during the observed history. Changes during the targets were still difficult. Test scoring every eight ticks while training every 16 on a longer recording beginning with D.

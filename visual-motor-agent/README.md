@@ -11,6 +11,8 @@ How to work here: [`CLAUDE.md`](CLAUDE.md) · Options, tools and pitfalls by lin
 
 ## Current state (2026-12-22)
 
+[vm-00390](00390-lagfive/README.md) isolated the cost of feedback delay on one eight-tick recording. See [the five-Transformer comparison](00387-fiveatlas/README.md) and [interactive results](/home/user/data/research/visual-motor-agent/exp_00387/comparison.html).
+
 [vm-00389](00389-livecost/README.md) counted transition errors in all 17,994 scored live forecasts and tested changing the supplier independently of training
 
 [vm-00388](00388-readfive/README.md) compared three ways to select a trained predictor using only the already observed frames
@@ -1049,6 +1051,7 @@ of, reward. Then test whether that knowledge helps it learn the task.
 | [00387](00387-fiveatlas/README.md) | Compare all five-Transformer experiments without training new models (task 00402). | Complete (2026-12-22, `exp/vm-00387`) | Each of the three sparse runs had nine fixed qualifying trios. The same switching rule failed at full update rate on all three. A short pause after high loss also passed. |
 | [00388](00388-readfive/README.md) | Does the reader miss a retained model because of its error metric? (task 00403). | Complete (2026-12-22, `exp/vm-00388`) | Pixel error lifted A from 77.19% to 80.28% on one open check and slightly hurt a second. Live performance is unchanged. |
 | [00389](00389-livecost/README.md) | Count the cost of a change of world in delivered predictions (task 00404). | Complete (2026-12-22, `exp/vm-00389`) | Pixel-only selection helped one of six runs. Mixed windows accounted for 90.58–96.74% of the gap to choosing the best whole forecast in hindsight. |
+| [00390](00390-lagfive/README.md) | Does eight-tick-old feedback explain transition costs? (task 00405). | Complete, pending tag (2026-12-22) | Immediate feedback cut error after a change in the inputs by 52.57% for Greedy and 49.62% for Quarter. Overall error fell by 12.49% and 12.07%. |
 
 ## Open Questions
 
