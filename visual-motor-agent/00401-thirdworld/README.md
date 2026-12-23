@@ -1,6 +1,6 @@
 # vm-00401 · Does a random Transformer take up Breakout when the other two know Discs and A?
 
-**Complete, pending tag · 2026-12-23.** [Plan](../tasks/00416-thirdworld.md) · [Inputs](../dev/thirdworld_inputs.py) · [Starting weights](../dev/thirdworld.py) · [Contest](../dev/tencontest.py) · [Checks](../dev/thirdworld_check.py) · [Probes](../dev/thirdworld_eval.py) · [Scores](../dev/thirdworld_scores.py) · [Live letters](../dev/thirdworld_letters.py) · [Media](../dev/thirdworld_media.py) · [Makefile](Makefile)
+**Complete · 2026-12-23.** Source `exp/vm-00401` · [Plan](../tasks/00416-thirdworld.md) · [Inputs](../dev/thirdworld_inputs.py) · [Starting weights](../dev/thirdworld.py) · [Contest](../dev/tencontest.py) · [Checks](../dev/thirdworld_check.py) · [Probes](../dev/thirdworld_eval.py) · [Scores](../dev/thirdworld_scores.py) · [Live letters](../dev/thirdworld_letters.py) · [Media](../dev/thirdworld_media.py) · [Makefile](Makefile)
 
 **New earned training in all ten Breakout visits and learned little from it.** It trained on 528 of the 20,000 Breakout ticks. Its ball accuracy was 0.60% before the first visit and 0.60% at the end. P1 and P2 learned to locate the paddle while losing accuracy on their old skills. None cleared the ball criterion.
 
@@ -184,6 +184,8 @@ Training used the 4090, with evaluation following completed saves on the 3090. T
 ```
 
 The data archive includes the full training log, checkpoint weights, sampled contest forecasts, open predictions, summary and separate letters.json.
+
+A clean export of `exp/vm-00401` matched the source manifest and passed 64 tests. We checked the reproduction commands and regenerated the chart and video byte for byte from the audited results. This tag check used the saved measurements.
 
 ## Next
 
