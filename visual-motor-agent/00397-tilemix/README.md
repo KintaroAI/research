@@ -1,6 +1,6 @@
 # vm-00397 · Does the right training weight need to land on the right patch?
 
-**Complete, pending tag · 2026-12-22.** [Plan](../tasks/00412-tilemix.md) · [Trainer](../dev/tilemix.py) · [Forecasts](../dev/tilemix_eval.py) · [Scores](../dev/tilemix_scores.py) · [Media](../dev/tilemix_media.py) · [Makefile](Makefile)
+**Complete · 2026-12-22.** Source `exp/vm-00397` · [Plan](../tasks/00412-tilemix.md) · [Trainer](../dev/tilemix.py) · [Forecasts](../dev/tilemix_eval.py) · [Scores](../dev/tilemix_scores.py) · [Media](../dev/tilemix_media.py) · [Makefile](Makefile)
 
 **Putting extra weight on the actual winning regions helped on Breakout.** With the same patch selector, ball accuracy was 25.64% for 75/25, 23.45% with shuffled placement and 22.85% for uniform training. Correct placement beat shuffled placement at all six late checks. On Discs, the food difference was just 0.20 points.
 
@@ -133,6 +133,8 @@ make test run CARD=1
 ```
 
 Training used CARD=1 and evaluation EVAL_CARD=0. Evaluation read saved weights as they became available. The Makefile reproduces the same steps sequentially. The archive contains model snapshots, training counts, selected images, pair forecasts and score details. Control images remain in the vm-00396 archive.
+
+A clean export of `exp/vm-00397` matched the source manifest and passed 12 tests. We checked the reproduction commands and regenerated the chart and video byte for byte from the audited results. This tag check used the saved measurements.
 
 ## Next
 
