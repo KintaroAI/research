@@ -691,3 +691,7 @@ A full router that could refuse mismatches held D at 88.05% but rejected all 47,
 ## vm-00390 · Fresh feedback halved the error after a world change in the inputs
 
 [Report](../00390-lagfive/README.md). Training and forecast times stayed fixed. Almost all savings came from changes during the observed history. Changes during the targets were still difficult. Test scoring every eight ticks while training every 16 on a longer recording beginning with D.
+
+## vm-00391 · Four of ten Transformers took most of the training
+
+[Report](../00391-tencontest/README.md). Use tencontest.py for two active predictors, one read-only challenger every 16 ticks and private AdamW clocks. tencontest_scores.py checks the smallest group covering every late window. tencontest_media.py generates an offline decision timeline and open image comparisons. T4/T6 repeatedly passed on A, T8/T10 on the ball. A fifth model, T9, was needed for 95% coverage in every late window. The final pair scored 5.48% on letters, but choosing by observed suffix error among ten gave 75.08%. All six late snapshots follow Breakout. Include other phases before drawing retention conclusions, and examine false detections alongside hit rates.

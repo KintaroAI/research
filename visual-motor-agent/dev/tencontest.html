@@ -1,0 +1,841 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ten Transformers · A million ticks</title>
+<style>
+:root {
+  color-scheme:light;
+  --paper:#f3f5f4; --ink:#152d3a; --quiet:#506570; --line:#d7e0e0; --pale:#edf2f2;
+  --accent:#006d60; --mint:#e0f4ee; --gold:#8e5417; --warm:#fcf0dc;
+  --mono:ui-monospace,"SFMono-Regular",Consolas,"Liberation Mono",monospace;
+}
+* {box-sizing:border-box}
+body {margin:0; color:var(--ink); background:var(--paper); font:14px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif; font-variant-numeric:tabular-nums}
+main,header>div {width:min(1340px,94%); margin:auto}
+header {background:#122c39; color:white}
+header>div {min-height:56px; padding:10px 0}
+header nav.flex {gap:18px}
+a {color:var(--accent); font-weight:600; text-underline-offset:3px}
+header a {color:#d9f0ea; text-decoration:none}
+a:hover {text-decoration:underline}
+h1,h2,h3,p {margin:0}
+h1,h2,h3 {line-height:1.19; letter-spacing:-.028em; font-weight:680}
+h1 {font-size:clamp(26px,3.5vw,39px)}
+h2 {font-size:21px}
+h3 {font-size:16px}
+button,select,input {font:inherit; color:inherit; margin:0; accent-color:var(--accent); touch-action:manipulation}
+button,select,input[type=number] {min-height:34px; border:1px solid #c9d4d6; font-weight:580; font-size:13px; background:white; padding:5px 10px; border-radius:7px}
+button,select {cursor:pointer}
+button:enabled:hover,select:hover {border-color:var(--accent); background:#edf9f5}
+button[aria-pressed=true],button[aria-pressed=true]:hover {background:var(--ink); color:white; border-color:var(--ink)}
+button:disabled {background:#f7f9f9; color:#809097; cursor:default}
+button.arrow {width:33px; font-size:17px; padding:0}
+button.jump {font-size:12px; min-height:30px; padding:4px 9px}
+input[type=range] {display:block; margin:0; width:100%; min-width:50px; cursor:pointer}
+:focus-visible {outline:3px solid #167aba; outline-offset:3px}
+[hidden] {display:none!important}
+.flex,.tools,.between,.key {display:flex; align-items:center; flex-wrap:wrap; gap:8px}
+.sr {position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap}
+.between {justify-content:space-between; gap:12px}
+.tools {gap:5px}
+.logo {display:grid; grid-template-columns:repeat(5,6px); gap:3px; margin-right:4px}
+.logo i {height:6px; border-radius:1px; background:#66828c}
+.logo i:nth-child(2),.logo i:nth-child(9) {background:#87efcf}
+.brand {font-weight:630; font-size:17px; letter-spacing:-.035em}
+.brand small {border-left:1px solid #6f8c94; padding-left:13px; margin-left:6px; font:12px var(--mono); letter-spacing:.03em; color:#cadbde}
+.kicker {font:600 11px/1.5 var(--mono); text-transform:uppercase; letter-spacing:.095em; color:var(--accent)}
+.intro {padding:23px 0 17px}
+.intro .kicker {margin-bottom:5px}
+.intro p {margin-top:8px; color:var(--quiet)}
+.note,.hint {font-size:13px; color:var(--quiet); line-height:1.5}
+.hint {font-size:12px}
+.tag {display:inline-block; padding:4px 8px; border-radius:5px; font-size:12px; font-weight:630; color:var(--accent); background:var(--mint)}
+.tag.gold {color:var(--gold); background:var(--warm)}
+.tag.gray {background:#eaf0f1; color:var(--quiet)}
+.card {padding:20px 22px; min-width:0; background:white; border:1px solid var(--line); border-radius:14px}
+.split {display:grid; grid-template-columns:minmax(0,2.03fr) minmax(370px,1fr); gap:14px}
+.card>.between:first-child {margin-bottom:9px}
+label {font-weight:600; font-size:13px}
+#timeline {display:flex; flex-direction:column; justify-content:space-between}
+.swatch {display:inline-block; width:11px; height:11px; border-radius:2px; background:var(--color); flex:none}
+.legend {gap:17px; margin:10px 0}
+.key {font-size:12px; font-weight:580; gap:6px; white-space:nowrap; flex-wrap:nowrap}
+#plot {display:grid; grid-template-columns:49px minmax(0,1fr) 50px; align-items:start; position:relative; margin-top:6px}
+#plotLabels>div,#plotCounts>div {height:23px; display:flex; align-items:center}
+#plotCounts>div {justify-content:flex-end; color:var(--quiet); font:12px var(--mono)}
+#plotLabels>div:first-child,#plotCounts>div:first-child {font:600 11px/1 var(--mono); color:var(--quiet)}
+#chart {cursor:crosshair; position:relative; touch-action:pan-y}
+canvas {display:block; width:100%; height:280px}
+#cursor,#guide {position:absolute; top:0; bottom:27px; background:#142d3a; box-shadow:0 0 0 1px #fffd; width:2px; margin-left:-1px; pointer-events:none}
+#cursor:before {content:""; position:absolute; top:-4px; left:-4px; border:5px solid transparent; border-top:6px solid #142d3a}
+#guide {width:1px; background:#66767e}
+#tooltip {position:absolute; background:#0d2432f5; color:white; padding:9px 12px; font-size:12px; border-radius:7px; max-width:100%; width:max-content; line-height:1.6; z-index:1; pointer-events:none}
+#tooltip strong {font-size:13px}
+.scrub {display:grid; grid-template-columns:auto 33px minmax(35px,1fr) 33px; align-items:center; gap:8px; margin:5px 0 9px}
+#play {min-width:69px}
+#position {width:100%}
+.navbar {padding-top:10px; border-top:1px solid var(--line)}
+#goto input {width:96px; font-family:var(--mono); text-align:right}
+#rangeNote {margin:9px 0 0}
+#rangeNote strong {color:var(--ink)}
+#inspect {display:flex; flex-direction:column; justify-content:space-between; gap:11px}
+#inspect>.between:first-of-type {margin:0}
+#inspect h2 {font-size:25px}
+#visit {margin-top:4px}
+#squares {display:grid; grid-template-columns:repeat(10,minmax(0,1fr)); gap:4px}
+.square {display:flex; justify-content:center; align-items:center; aspect-ratio:1; background:#f2f5f5; color:#586972; font:650 12px var(--mono); border:1px solid #dfe6e7; border-radius:5px}
+.square.on {color:white; background:var(--color); border-color:var(--color)}
+.square.trial {border:2px dashed var(--color); color:var(--color); background:white}
+#inspect .legend {margin:5px 0 0; gap:11px}
+#inspect .legend .key {font-weight:470; color:var(--quiet)}
+.outline {border:1.5px dashed #394b55}
+#stage {font-size:13px}
+#stage th,#stage td {padding:7px 5px}
+#stage th:first-child,#stage td:first-child {padding-left:0}
+#stage td:last-child,#stage th:last-child {padding-right:0}
+#stage th:nth-child(2),#stage td:nth-child(2) {text-align:left}
+#stage th {font-weight:550}
+#stage td:nth-child(3) {font-family:var(--mono); font-size:13px}
+#stage .win {font-weight:720; color:var(--accent)}
+#result {padding:10px 12px; background:var(--pale); border-radius:8px}
+#result strong {font-size:16px}
+#result p {margin-top:3px}
+.streaks {display:grid; grid-template-columns:1fr 1fr; gap:10px; border-top:1px solid var(--line); padding-top:10px}
+.streaks strong,.metric strong {display:block; font-size:22px; line-height:1.2; letter-spacing:-.025em; margin:4px 0}
+.streaks span,.metric span {font-size:12px; font-weight:600; color:var(--quiet)}
+#summary,#scores {margin-top:15px}
+.metrics {display:grid; grid-template-columns:repeat(5,1fr); border-block:1px solid var(--line); padding:14px 0; margin-top:13px}
+.metric {padding:0 16px}
+.metric:first-child {padding-left:0}
+.metric+.metric {border-left:1px solid var(--line)}
+.metric small {color:var(--quiet); font-size:12px}
+.tableWrap {max-width:100%; overflow-x:auto; overscroll-behavior-inline:contain; margin-top:9px}
+table {width:100%; border-collapse:separate; border-spacing:0; font-size:13px; text-align:right; white-space:nowrap}
+th,td {padding:8px 10px; border-bottom:1px solid #e3e9e9}
+th {font-weight:610; text-align:inherit}
+th:first-child,td:first-child {text-align:left}
+thead th {font-size:12px; color:var(--quiet); background:white; vertical-align:bottom}
+tbody tr:last-child>* {border-bottom:0}
+tbody tr:hover>* {background-color:#f5f8f9}
+.tableWrap th:first-child {position:sticky; left:0; background:white; padding-left:3px; z-index:1; box-shadow:1px 0 var(--pale)}
+.tableWrap tbody tr:hover th:first-child {background:#f5f8f9}
+.tableWrap tbody th .key {font-size:13px}
+.tableWrap .totals>* {font-weight:680; background:#f3f6f6}
+.tableWrap .totals th {background:#f3f6f6}
+.tableWrap .muted {color:#6a7980}
+.meter {display:inline-block; position:relative; width:clamp(70px,9vw,160px); height:8px; background:var(--pale); border-radius:2px; overflow:hidden; margin-right:12px; vertical-align:middle}
+.meter i {display:block; height:100%; background:var(--color)}
+#usage tr td:nth-child(3) span:last-child {display:inline-block; width:58px}
+.tablesub {padding-top:19px; margin-top:5px; border-top:1px solid var(--line)}
+#usageNote,.afterTable {margin-top:9px}
+#worlds tr td:nth-child(4) {font-weight:620}
+#worlds td:empty:before {content:"—"; color:var(--quiet)}
+#readings td {background-image:linear-gradient(to right,#e7f4f0 var(--score),transparent var(--score)); background-size:100% 4px; background-position:left bottom; background-repeat:no-repeat}
+#readings .best {font-weight:750; color:#006354; background-color:#eaf7f2}
+#readings .selected {color:var(--accent); background:#edf8f5; font-weight:660}
+#readings .selected:after {content:" ◆"; margin-left:8px; font-size:11px}
+#readings .baseline>* {background-color:#f7f9f9}
+#readings .baseline:first-child>* {border-top:1px solid var(--line)}
+#readings .baseline th {font-weight:570}
+#readings .key {display:inline-flex}
+#comparison {margin-top:13px; gap:12px; border-top:1px solid var(--line); padding-top:13px}
+#comparison select {max-width:100%}
+#curve {height:171px}
+#curveBox {position:relative; min-width:0; margin-top:8px; cursor:pointer}
+#curveTooltip {position:absolute; z-index:1; top:0; padding:7px 10px; background:#0d2432f5; color:white; font:12px/1.6 var(--mono); border-radius:7px; pointer-events:none}
+#curveBox canvas {touch-action:pan-y}
+#scoreNote {margin:8px 0}
+#save {font-family:var(--mono)}
+footer {padding:20px 0 28px}
+footer a {margin-left:14px}
+@media(max-width:1120px) {
+  .split {grid-template-columns:minmax(0,1.7fr) minmax(342px,1fr)}
+  .card {padding:17px}
+  .square {font-size:11px}
+  .navbar {gap:7px}
+  .metric {padding:0 12px}
+}
+@media(max-width:920px) {
+  .split {grid-template-columns:1fr}
+  #inspect {display:grid; grid-template-columns:1fr 1fr; column-gap:20px}
+  #inspect>.between:first-of-type,#inspect>.footnote {grid-column:1/-1}
+  #inspect .participants {grid-column:1; grid-row:2}
+  #inspect #stage {grid-column:2; grid-row:2/4}
+  #inspect .streaks {grid-column:1/-1}
+  #squares {max-width:380px}
+  .metrics {grid-template-columns:repeat(3,1fr); row-gap:14px}
+  .metric:nth-child(4) {border-left:0; padding-left:0}
+}
+@media(max-width:680px) {
+  .intro {padding:17px 0 12px}
+  .brand {font-size:15px}
+  .brand small {display:none}
+  header a {font-size:12px}
+  header nav.flex {gap:10px}
+  .card {padding:14px}
+  .split {gap:10px}
+  #summary,#scores {margin-top:10px}
+  h2 {font-size:19px}
+  #inspect {display:flex}
+  #squares {max-width:none}
+  .square {font-size:clamp(10px,2.8vw,13px)}
+  .legend {gap:11px}
+  #plot {grid-template-columns:39px minmax(0,1fr) 45px}
+  .intro .kicker {font-size:10px; letter-spacing:.04em}
+  .tableWrap:before {content:"Scroll sideways for all columns →"; display:block; color:var(--quiet); font-size:12px; position:sticky; left:0}
+  #plotLabels .key {font-size:11px; gap:3px}
+  #plotCounts>div {font-size:11px}
+  #plotLabels>div:first-child,#plotCounts>div:first-child {font-size:10px}
+  #plotLabels .swatch {width:8px}
+  #play {min-width:54px; padding-inline:5px}
+  .scrub {gap:5px}
+  .metric:nth-child(4) {border-left:1px solid var(--line); padding-left:12px}
+  .metric:nth-child(odd) {border-left:0; padding-left:0}
+  .metrics {grid-template-columns:1fr 1fr}
+  .metric:last-child {grid-column:1/-1}
+  .metric strong {font-size:21px}
+  th,td {padding:8px}
+  .navbar .tools {max-width:100%}
+  footer a {margin:0}
+}
+@media(max-width:375px) {
+  header .between {gap:6px}
+  .brand .logo {display:none}
+  .card {padding:12px 10px}
+  .square {border-radius:3px}
+  #squares {gap:3px}
+  #inspect .legend {gap:5px}
+  #inspect .legend .key {font-size:11px}
+  #stage {font-size:12px}
+  #stage td,#stage th {padding:6px 3px}
+  #stage td:nth-child(3) {font-size:12px}
+}
+@media print {
+  .card {break-inside:avoid}
+  button,header nav,.navbar,.scrub {display:none}
+  body {background:white}
+  header {color:var(--ink); background:white}
+  .tableWrap {overflow:visible}
+}
+</style>
+</head>
+<body>
+<header id="top"><div class="between">
+  <div class="brand flex"><span class="logo" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>Visual motor agent <small>VM-00391</small></div>
+  <nav class="flex" aria-label="Study resources"><a href="videos/forecast.mp4">Video ↗</a><a href="images/accuracy.png">Score chart ↗</a></nav>
+</div></header>
+<main>
+  <div class="intro">
+    <div class="kicker">One million ticks · Three worlds · One cold start</div>
+    <h1>Ten Transformers, two training places</h1>
+    <p>Every 16 ticks, one inactive model challenges the two learners. The two lowest forecast errors decide who trains next.</p>
+  </div>
+  <div class="split">
+    <section class="card" id="timeline" aria-labelledby="tlTitle">
+      <div class="between">
+        <h2 id="tlTitle">Who trained when?</h2>
+        <div class="flex"><label for="zoom">Zoom</label>
+          <select id="zoom">
+            <option value="all">Full run</option><option value="180000">180,000 ticks</option>
+            <option value="30000">30,000 ticks</option><option value="visit">One visit</option>
+            <option value="16">16 contests</option>
+          </select>
+        </div>
+      </div>
+      <div class="between">
+        <div class="legend flex" id="legend"></div>
+        <div class="tools">
+          <button class="jump" id="early">Start</button><button class="jump" id="middle">Middle</button>
+          <button class="jump" id="late">Final 180k</button><button class="jump" id="last">End</button>
+        </div>
+      </div>
+      <div id="plot">
+        <div id="plotLabels"></div>
+        <div id="chart" aria-hidden="true">
+          <canvas id="bands"></canvas>
+          <div id="cursor"></div><div id="guide" hidden></div><div id="tooltip" hidden></div>
+        </div>
+        <div id="plotCounts"></div>
+      </div>
+      <div class="scrub">
+        <button id="play" aria-pressed="false" aria-label="Play contests">▶ Play</button>
+        <button class="arrow" id="prev" aria-label="Previous contest">‹</button>
+        <input id="position" type="range" step="1" min="0" max="62497" value="0" aria-label="Contest in displayed timeline">
+        <button class="arrow" id="next" aria-label="Next contest">›</button>
+      </div>
+      <div class="between navbar">
+        <form id="goto" class="tools"><label for="tick">Tick</label>
+          <input type="number" id="tick" min="32" max="1000000" required value="48" title="Show the pair training at this tick, through its next verdict"><button>Go</button>
+        </form>
+        <div class="tools">
+          <button class="arrow" id="prevVisit" aria-label="First contest of previous visit">‹</button>
+          <label for="location">Visit</label><select id="location"></select>
+          <button class="arrow" id="nextVisit" aria-label="First contest of next visit">›</button>
+        </div>
+        <div class="tools">
+          <button id="prevChange" aria-label="Previous admission">← Switch</button>
+          <button id="nextChange" aria-label="Next admission">Switch →</button>
+        </div>
+      </div>
+      <p class="hint" id="rangeNote"></p>
+      <p class="hint">Drag across the tracks or use the slider. Darker bands show more contests with that model active. A switch replaces one member.</p>
+    </section>
+    <section class="card" id="inspect" aria-labelledby="contestTitle">
+      <span class="sr" role="status" id="announce"></span>
+      <div class="between"><div><div class="kicker" id="number"></div><h2 id="contestTitle"></h2><p class="note" id="visit"></p></div><span id="status" class="tag"></span></div>
+      <div class="participants">
+        <div id="squares" role="img"></div>
+        <div class="legend flex" aria-hidden="true">
+          <span class="key"><i class="swatch" style="--color:#334e60"></i>Training</span>
+          <span class="key"><i class="swatch outline"></i>Challenging</span>
+          <span class="key"><i class="swatch" style="--color:#e4e9ea"></i>Idle</span>
+        </div>
+      </div>
+      <table id="stage" aria-label="Individual forecasts in this contest">
+        <thead><tr><th scope="col">Model</th><th scope="col">Role</th><th scope="col">MSE × 1,000</th><th scope="col">Rank</th></tr></thead>
+        <tbody id="entrants"></tbody>
+      </table>
+      <div id="result"><div class="between"><strong id="outcome"></strong><span class="hint" id="from"></span></div><p class="note" id="explain"></p></div>
+      <div class="streaks">
+        <div><span>Active pair streak</span><strong id="pairRun"></strong><div class="hint" id="pairTime"></div></div>
+        <div><span>First place streak</span><strong id="winRun"></strong><div class="hint" id="winTime"></div></div>
+      </div>
+      <div class="footnote">
+        <p class="hint" id="issued"></p>
+        <p class="hint">Streaks count consecutive contests. The same pair can swap ranks. A challenger must beat the weaker learner.</p>
+      </div>
+    </section>
+  </div>
+
+  <section class="card" id="summary" aria-labelledby="summaryTitle">
+    <div class="between">
+      <h2 id="summaryTitle">How concentrated was training?</h2>
+      <div class="flex"><label for="period">Count over</label><select id="period">
+        <option value="all">Full run</option><option value="late">Final 180,000 ticks</option>
+        <option value="shown">Displayed timeline</option>
+      </select></div>
+    </div>
+    <p class="note" id="extent"></p>
+    <div class="metrics">
+      <div class="metric"><span>Top two share</span><strong id="topTwo"></strong><small id="leaders"></small></div>
+      <div class="metric"><span>Top three share</span><strong id="topThree"></strong><small>of individual updates</small></div>
+      <div class="metric"><span>Models for 95%</span><strong id="needed"></strong><small>by update share</small></div>
+      <div class="metric"><span>Effective count</span><strong id="effective"></strong><small>by update share</small></div>
+      <div class="metric"><span>Longest active pair</span><strong id="longest"></strong><button class="jump" id="findLongest">Show streak →</button></div>
+    </div>
+    <div class="between" style="margin-top:17px">
+      <h3>Participation by Transformer</h3>
+      <div class="flex"><label for="world">Windows</label><select id="world">
+        <option value="4">All worlds</option><option value="0">Discs</option>
+        <option value="1">Breakout</option><option value="2">A</option><option value="3">Mixed</option>
+      </select></div>
+    </div>
+    <div class="tableWrap" role="region" tabindex="0" aria-label="Participation by Transformer">
+      <table><thead><tr>
+        <th scope="col">Model</th><th scope="col">Updates</th><th scope="col">Share of updates</th>
+        <th scope="col">Active contests</th><th scope="col">Challenges</th><th scope="col">Admissions</th><th scope="col">First places</th>
+      </tr></thead><tbody id="usage"></tbody></table>
+    </div>
+    <p class="hint" id="usageNote"></p>
+    <h3 class="tablesub">Which pairs returned in each world?</h3>
+    <div class="tableWrap" role="region" tabindex="0" aria-label="Contest frequency by world">
+      <table><thead><tr>
+        <th scope="col">Windows</th><th scope="col">Contests</th><th scope="col">Most active pair</th><th scope="col">Pair frequency</th>
+        <th scope="col">Admissions</th><th scope="col">Rank swaps</th><th scope="col">Most first places</th>
+      </tr></thead><tbody id="worlds"></tbody></table>
+    </div>
+    <p class="hint afterTable">Each world lasts 2,000 ticks. A mixed window spans a world change in its 24 input and eight target frames. All windows remain eligible. Frequencies ignore the order of the two learners. Ties here show the lowest IDs. The effective count is one divided by the sum of squared update shares.</p>
+    <p class="hint afterTable">All ten models forecast at tick 24. The two with the smallest errors start training at tick 32. The eight other models challenge in random order, reshuffled after a switch or once all eight have tried. A challenge alone earns no training.</p>
+  </section>
+
+  <section class="card" id="scores" aria-labelledby="scoresTitle">
+    <div class="between">
+      <h2 id="scoresTitle">What did each model learn?</h2>
+      <div class="tools">
+        <label for="save">Checkpoint</label><button class="arrow" id="backSave" aria-label="Earlier checkpoint">‹</button>
+        <select id="save"></select><button class="arrow" id="nextSave" aria-label="Later checkpoint">›</button>
+        <button id="findSave">Show in timeline ↑</button>
+      </div>
+    </div>
+    <p class="note" id="scoreNote"></p>
+    <div class="tableWrap" role="region" tabindex="0" aria-label="Open test scores at the selected checkpoint">
+      <table>
+        <thead><tr><th scope="col">Model</th><th scope="col">Updates to date</th><th scope="col">Since last save</th>
+          <th scope="col">A · letters</th><th scope="col">Discs · food</th><th scope="col">Discs · poison</th>
+          <th scope="col">Breakout · ball</th><th scope="col">Breakout · paddle</th></tr></thead>
+        <tbody id="readings"></tbody>
+      </table>
+    </div>
+    <p class="hint afterTable">Each Transformer answers the same open questions alone. Green cells mark the best individual score in each column. Letters use the seventh future frame. Motion scores count centers within two pixels on the eighth. The pair averages two forecast images. The suffix choice picks one of ten models by error on the last eight observed frames of each question. Copy repeats the last image.</p>
+    <div class="between" id="comparison">
+      <div class="tools"><label for="model">Track</label><select id="model"></select><label for="skill">on</label>
+        <select id="skill"><option value="0">A letters</option><option value="1">Discs food</option><option value="2">Discs poison</option><option value="3">Breakout ball</option><option value="4">Breakout paddle</option></select>
+      </div>
+      <div class="flex" id="curveKey"></div>
+    </div>
+    <div id="curveBox" aria-hidden="true"><canvas id="curve"></canvas><div id="curveTooltip" hidden></div></div>
+    <p class="hint">Each dot is a saved checkpoint, equally spaced. Select a point or use the checkpoint menu above. The timeline and checkpoint controls move independently.</p>
+  </section>
+  <footer class="between"><p class="hint">Shared frozen vision · Ten independent predictors · No replay · One recording</p><a href="#top">Back to timeline ↑</a></footer>
+</main>
+<noscript>This local viewer requires JavaScript.</noscript>
+<script id="data" type="application/json">__TEN_DATA__</script>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const {ids,after,errors,checks} = JSON.parse($("data").textContent);
+const colors = ["#146c92","#a34c20","#087564","#7b4bb0","#a63f62","#506d20","#415cad","#955419","#137181","#8d448a"];
+const worlds = ["Discs","Breakout","A","Mixed","All windows"];
+const tones = ["#239986","#cc7532","#7264b2","#778891","#284456"];
+const models = colors.map((_,i)=>i);
+const N = ids.length, last = N-1, end = 48+16*last;
+const num = new Intl.NumberFormat("en-US");
+const fmt = n => num.format(n);
+function pct(a,n,p=1){
+  if(!n) return "—";
+  const label=(100*a/n).toFixed(p);
+  if(a>0 && +label===0) return "<"+(10**(-p)).toFixed(p)+"%";
+  if(a<n && +label===100) return ">"+(100-10**(-p)).toFixed(p)+"%";
+  return label+"%";
+}
+const score = v => v.toFixed(2)+"%";
+const clamp = (x,a,b) => Math.max(a,Math.min(b,x));
+const tick = i => 48+16*i;
+const index = t => clamp(Math.round((t-48)/16),0,last);
+const startTick = i => i===0 ? 32 : tick(i)-15;
+const visit = i => Math.floor((tick(i)-1)/2000);
+const startOfVisit = v => index(v*2000+16);
+const elapsed = i => tick(i)-2000*visit(i);
+const world = i => visit(i)%3;
+const windowKind = i => elapsed(i)<32 ? 3 : world(i);
+const id = k => "T"+(k+1);
+const pairKey = p => Math.min(p[0],p[1])*10+Math.max(p[0],p[1]);
+const pairLabel = p => id(p[0])+" + "+id(p[1]);
+const keyLabel = x => pairLabel([Math.floor(x/10),x%10]);
+const key = (color,text) => '<span class="key"><i aria-hidden="true" class="swatch" style="--color:'+color+'"></i>'+text+'</span>';
+const modelKey = k => key(colors[k],id(k));
+const entered = i => after[i].includes(ids[i][2]);
+const swapped = i => !entered(i) && after[i][0]!==ids[i][0];
+const tag = i => entered(i) ? "Switch" : swapped(i) ? "Rank swap" : "Pair held";
+const visitLabel = i => windowKind(i)===3 ? worlds[(world(i)+2)%3]+" → "+worlds[world(i)] : worlds[world(i)];
+const option = (value,label) => '<option value="'+value+'">'+label+'</option>';
+const sum = a => a.reduce((p,q)=>p+q,0);
+const counts = n => Array(n).fill(0);
+const maxIndex = a => a.indexOf(Math.max(...a));
+const pairStart = new Int32Array(N), winStart = new Int32Array(N);
+const previousChange = new Int32Array(N), nextChange = new Int32Array(N);
+let prior = -1;
+for(let i=0;i<N;i++){
+  pairStart[i] = i && pairKey(ids[i])===pairKey(ids[i-1]) ? pairStart[i-1] : i;
+  winStart[i] = i && after[i][0]===after[i-1][0] ? winStart[i-1] : i;
+  previousChange[i] = prior;
+  if(entered(i)) prior=i;
+}
+prior=-1;
+for(let i=last;i>=0;i--){
+  nextChange[i]=prior;
+  if(entered(i)) prior=i;
+}
+const lateStart=index(end-180000+16);
+let at=0, lo=0, hi=last, timer=null;
+let saved=checks.length-1, stats, longestAt=0;
+
+function init(){
+  $("legend").innerHTML=worlds.slice(0,3).map((name,k)=>key(tones[k],name)).join("");
+  $("plotLabels").innerHTML="<div>World</div>"+models.map(k=>"<div>"+modelKey(k)+"</div>").join("");
+  $("location").innerHTML=Array.from({length:visit(last)+1},(_,i)=>option(i,(i+1)+" · "+worlds[i%3])).join("");
+  $("save").innerHTML=checks.map((r,i)=>option(i,fmt(r.tick))).join("");
+  $("model").innerHTML=models.map(k=>option(k,id(k))).join("");
+  $("model").value=String(maxIndex(checks[saved].steps));
+  $("squares").innerHTML=models.map(k=>'<span class="square" style="--color:'+colors[k]+'">'+id(k)+'</span>').join("");
+  redraw();
+  inspect();
+  checkpoint();
+}
+
+function inspect(){
+  const a=ids[at], b=after[at], t=tick(at), v=visit(at), ch=a[2];
+  const role=k=>k===ch ? "Challenger" : "Learner";
+  const selected=pairLabel(a);
+  $("number").textContent="Contest "+fmt(at+1)+" / "+fmt(N);
+  $("contestTitle").textContent="Tick "+fmt(t);
+  $("visit").textContent="Visit "+(v+1)+" · "+visitLabel(at)+(windowKind(at)===3 ? " · mixed" : "");
+  $("status").className="tag"+(entered(at) ? "" : swapped(at) ? " gold" : " gray");
+  $("status").textContent=tag(at);
+  $("squares").setAttribute("aria-label",selected+" training, "+id(ch)+" challenging");
+  for(const k of models){
+    const box=$("squares").children[k];
+    box.className="square"+(k===ch ? " trial" : a.includes(k) ? " on" : "");
+    box.title=id(k)+" · "+(a.includes(k) ? role(k) : "Idle");
+  }
+  $("entrants").innerHTML=a.map((k,j)=>{
+    const rank=k===b[0] ? 1 : k===b[1] ? 2 : 3;
+    const mse=errors[at][j]*1000;
+    return '<tr><th scope="row">'+modelKey(k)+'</th><td>'+role(k)+'</td><td title="'+mse+'">'+mse.toFixed(4)+'</td><td class="'+(rank===1?"win":"")+'">'+rank+'</td></tr>';
+  }).join("");
+  $("outcome").textContent=(at===last?"Final":"Next")+" · "+pairLabel(b);
+  $("from").textContent=at===last ? "No further training" : "From tick "+fmt(t+1);
+  $("explain").textContent=entered(at) ? id(ch)+" replaces "+id(a.slice(0,2).find(k=>!b.includes(k)))+"."
+    : swapped(at) ? "Both stay. "+id(b[0])+" moves into first place." : "Both learners keep their places.";
+  $("pairRun").textContent=fmt(at-pairStart[at]+1);
+  $("pairTime").textContent=selected+" since tick "+fmt(startTick(pairStart[at]));
+  $("winRun").textContent=fmt(at-winStart[at]+1);
+  $("winTime").textContent=id(b[0])+" since verdict "+fmt(tick(winStart[at]));
+  $("issued").textContent="Forecast at tick "+fmt(t-8)+" for ticks "+fmt(t-7)+"–"+fmt(t)+". Lower pixel MSE wins.";
+  $("position").value=String(at);
+  $("position").setAttribute("aria-valuetext","Tick "+fmt(t)+", "+visitLabel(at)+", "+selected+", "+tag(at));
+  if(timer===null && document.activeElement!==$("position")){
+    $("announce").textContent="Tick "+fmt(t)+", "+visitLabel(at)+". "+selected+" training. "+id(ch)+" challenging. "+$("outcome").textContent;
+  }
+  $("cursor").style.left=((at-lo+.5)/(hi-lo+1)*100)+"%";
+  $("tick").value=String(t);
+  $("location").value=String(v);
+  $("prev").disabled=at===0;
+  $("next").disabled=at===last;
+  $("prevVisit").disabled=v===0;
+  $("nextVisit").disabled=v===visit(last);
+  $("prevChange").disabled=previousChange[at]<0;
+  $("nextChange").disabled=nextChange[at]<0;
+}
+
+function zoomBounds(){
+  const zoom=$("zoom").value;
+  if(zoom==="all") return [0,last];
+  if(zoom==="visit") return [startOfVisit(visit(at)),index((visit(at)+1)*2000)];
+  const width=zoom==="16" ? 16 : +zoom/16;
+  const left=clamp(at-Math.floor(width/2),0,N-width);
+  return [left,left+width-1];
+}
+function redraw(){
+  $("position").min=String(lo);
+  $("position").max=String(hi);
+  $("rangeNote").innerHTML="<strong>Verdicts "+fmt(tick(lo))+"–"+fmt(tick(hi))+"</strong> · "+fmt(hi-lo+1)+" contests. Right column shows the fraction active.";
+  drawBands();
+  if(!stats || $("period").value==="shown") summarize();
+}
+function go(i,zoom=null,fixed=null){
+  if(i<0 || i>last) return;
+  at=i;
+  if(zoom!==null) $("zoom").value=zoom;
+  if(fixed || zoom!==null || i<lo || i>hi){
+    [lo,hi]=fixed || zoomBounds();
+    redraw();
+  }
+  inspect();
+}
+function pausePlayback(){
+  if(timer!==null) window.clearInterval(timer);
+  timer=null;
+  $("play").textContent="▶ Play";
+  $("play").setAttribute("aria-pressed","false");
+  $("play").setAttribute("aria-label","Play contests");
+}
+function play(){
+  if(timer!==null){ pausePlayback(); return; }
+  if(at===hi) go(lo);
+  $("play").textContent="Ⅱ Pause";
+  $("play").setAttribute("aria-pressed","true");
+  $("play").setAttribute("aria-label","Pause contests");
+  timer=window.setInterval(()=>{
+    if(at<hi) go(at+1);
+    if(at===hi) pausePlayback();
+  },130);
+}
+function bind(id,fn){$(id).addEventListener("click",()=>{pausePlayback();fn();});}
+$("play").addEventListener("click",play);
+$("zoom").addEventListener("change",()=>{pausePlayback();go(at,$("zoom").value);});
+$("position").addEventListener("input",()=>{pausePlayback();go(+$("position").value);});
+$("location").addEventListener("change",()=>{pausePlayback();go(startOfVisit(+$("location").value));});
+$("goto").addEventListener("submit",event=>{
+  event.preventDefault();
+  pausePlayback();
+  go(clamp(Math.ceil((+$("tick").value-48)/16),0,last));
+});
+$("tick").addEventListener("focus",pausePlayback);
+bind("early",()=>go(0));
+bind("middle",()=>go(index(end/2)));
+bind("late",()=>go(lateStart,"180000",[lateStart,last]));
+bind("last",()=>go(last));
+bind("prev",()=>go(at-1));
+bind("next",()=>go(at+1));
+bind("prevVisit",()=>go(startOfVisit(visit(at)-1)));
+bind("nextVisit",()=>go(startOfVisit(visit(at)+1)));
+bind("nextChange",()=>go(nextChange[at]));
+bind("prevChange",()=>go(previousChange[at]));
+bind("findLongest",()=>{
+  go(longestAt);
+  $("timeline").scrollIntoView({block:"start"});
+  $("position").focus({preventScroll:true});
+});
+document.addEventListener("visibilitychange",()=>{if(document.hidden) pausePlayback();});
+
+function surface(canvas){
+  const d=Math.max(1,window.devicePixelRatio||1);
+  const {width:w,height:h}=canvas.getBoundingClientRect();
+  canvas.width=Math.round(w*d);
+  canvas.height=Math.round(h*d);
+  const ctx=canvas.getContext("2d");
+  ctx.scale(d,d);
+  ctx.font='11px ui-monospace,Consolas,monospace';
+  return {ctx,w,h};
+}
+function drawBands(){
+  const {ctx,w}=surface($("bands"));
+  if(!w) return;
+  const len=hi-lo+1, buckets=Math.max(1,Math.min(len,Math.floor(w)));
+  const totals=counts(10);
+  for(let k=0;k<11;k++){
+    ctx.fillStyle="#edf2f2";
+    ctx.fillRect(0,k*23+3,w,17);
+  }
+  // Bin contiguous contests at overview scales. No contest is skipped.
+  for(let c=0;c<buckets;c++){
+    const from=lo+Math.floor(c*len/buckets), to=lo+Math.floor((c+1)*len/buckets);
+    const n=to-from, x=Math.round((from-lo)*w/len), x2=Math.round((to-lo)*w/len);
+    const width=Math.max(1,x2-x-(x2-x>5 ? 1 : 0));
+    const active=counts(10), places=counts(3);
+    for(let i=from;i<to;i++){
+      places[world(i)]++;
+      active[ids[i][0]]++;
+      active[ids[i][1]]++;
+    }
+    let sy=3;
+    for(let k=0;k<3;k++){
+      if(!places[k]) continue;
+      const piece=places[k]*17/n;
+      ctx.fillStyle=tones[k];
+      ctx.fillRect(x,sy,width,piece);
+      sy+=piece;
+    }
+    for(const k of models){
+      if(!active[k]) continue;
+      totals[k]+=active[k];
+      ctx.globalAlpha=Math.sqrt(active[k]/n);
+      ctx.fillStyle=colors[k];
+      ctx.fillRect(x,26+k*23,width,17);
+    }
+    ctx.globalAlpha=1;
+  }
+  $("plotCounts").innerHTML="<div>Active</div>"+totals.map(n=>"<div>"+pct(n,len,n===len ? 0 : 1)+"</div>").join("");
+  ctx.fillStyle="#536b76";
+  ctx.textAlign="left";
+  ctx.fillText(fmt(tick(lo)),0,271);
+  ctx.textAlign="right";
+  ctx.fillText(fmt(tick(hi)),w,271);
+  const gaps=Math.max(1,Math.floor(w/110));
+  ctx.textAlign="center";
+  for(let i=1;i<gaps;i++){
+    const j=lo+Math.round((len-1)*i/gaps);
+    ctx.fillText(fmt(tick(j)),(j-lo+.5)*w/len,271);
+  }
+}
+
+function cursorX(event,box){
+  const rect=box.getBoundingClientRect();
+  return clamp((event.clientX-rect.left)/rect.width,0,1);
+}
+function positionTip(box,tip,x){
+  const right=x+13;
+  const wanted=right+tip.offsetWidth>box.clientWidth ? x-tip.offsetWidth-13 : right;
+  tip.style.left=clamp(wanted,0,Math.max(0,box.clientWidth-tip.offsetWidth))+"px";
+}
+function hoverBand(e,select){
+  const box=$("chart"), tip=$("tooltip"), guide=$("guide");
+  const x=cursorX(e,box), i=Math.min(hi,lo+Math.floor(x*(hi-lo+1)));
+  if(select) go(i);
+  if(e.pointerType==="touch"){ hideBand();return; }
+  guide.hidden=tip.hidden=false;
+  guide.style.left=100*x+"%";
+  tip.innerHTML="<strong>"+fmt(tick(i))+" · "+visitLabel(i)+"</strong><br>"+pairLabel(ids[i])+" vs "+id(ids[i][2])+"<br>"+tag(i)+" · "+pairLabel(after[i])+" next";
+  tip.style.top=(e.clientY-box.getBoundingClientRect().top<120 ? 147 : 5)+"px";
+  positionTip(box,tip,x*box.clientWidth);
+}
+function hideBand(){$("guide").hidden=$("tooltip").hidden=true;}
+$("chart").addEventListener("pointerdown",e=>{
+  if(e.button!==0) return;
+  pausePlayback();
+  $("chart").setPointerCapture(e.pointerId);
+  hoverBand(e,true);
+});
+$("chart").addEventListener("pointermove",e=>hoverBand(e,$("chart").hasPointerCapture(e.pointerId)));
+$("chart").addEventListener("pointerleave",hideBand);
+$("chart").addEventListener("pointercancel",hideBand);
+
+function emptyCounts(){
+  return {n:0, seats:counts(10), trials:counts(10), admitted:counts(10), wins:counts(10),
+          updates:counts(10), pairs:counts(100), swaps:0};
+}
+function collect(first,final){
+  const rows=worlds.map(emptyCounts);
+  let longest=0, where=first;
+  for(let i=first;i<=final;i++){
+    const a=ids[i], w=world(i), kind=windowKind(i), duration=tick(i)-startTick(i)+1;
+    // The first 31 training windows of a returning world contain two worlds.
+    // The second verdict is pure, though 15 of its 16 updates still cross the cut.
+    const mixed=visit(i) ? clamp(32-elapsed(i)+duration-1,0,duration) : 0;
+    for(let j=0;j<2;j++){
+      const k=a[j];
+      rows[4].updates[k]+=duration;
+      rows[w].updates[k]+=duration-mixed;
+      rows[3].updates[k]+=mixed;
+    }
+    for(const r of [rows[kind],rows[4]]){
+      r.n++;
+      r.seats[a[0]]++;
+      r.seats[a[1]]++;
+      r.pairs[pairKey(a)]++;
+      r.trials[a[2]]++;
+      if(entered(i)) r.admitted[a[2]]++;
+      if(swapped(i)) r.swaps++;
+      r.wins[after[i][0]]++;
+    }
+    const streak=i-Math.max(pairStart[i],first)+1;
+    if(streak>longest){longest=streak;where=i;}
+  }
+  return {rows,longest,where};
+}
+function summarize(){
+  const period=$("period").value;
+  const first=period==="shown" ? lo : period==="late" ? lateStart : 0;
+  const final=period==="shown" ? hi : last;
+  const {rows,longest,where}=collect(first,final);
+  stats=rows;
+  longestAt=where;
+  const all=rows[4], total=sum(all.updates);
+  const leaders=models.slice().sort((a,b)=>all.updates[b]-all.updates[a] || a-b);
+  const cumulative=n=>sum(leaders.slice(0,n).map(k=>all.updates[k]));
+  $("extent").textContent="Ticks "+fmt(startTick(first))+"–"+fmt(tick(final))+" · "+fmt(total)+" individual updates · "+fmt(all.n)+" contests. Both learners train through each verdict.";
+  $("topTwo").textContent=pct(cumulative(2),total,2);
+  $("leaders").textContent=pairLabel(leaders);
+  $("topThree").textContent=pct(cumulative(3),total,2);
+  $("needed").textContent=String(1+models.findIndex(i=>100*cumulative(i+1)>=95*total))+" / 10";
+  $("effective").textContent=(total**2/sum(all.updates.map(n=>n*n))).toFixed(2);
+  $("longest").textContent=fmt(longest)+(longest===1?" contest":" contests");
+  $("findLongest").textContent=pairLabel(ids[where])+" at "+fmt(tick(where))+" ↑";
+  $("worlds").innerHTML=rows.map((r,k)=>{
+    const p=maxIndex(r.pairs), best=maxIndex(r.wins);
+    const pair=r.n ? keyLabel(p) : "";
+    const fraction=r.n ? fmt(r.pairs[p])+" · "+pct(r.pairs[p],r.n) : "";
+    const wins=r.n ? id(best)+" · "+fmt(r.wins[best]) : "";
+    return '<tr'+(k===4?' class="totals"':'')+'><th scope="row">'+key(tones[k],worlds[k])+'</th><td>'+fmt(r.n)+'</td><td>'+pair+'</td><td>'+fraction+'</td><td>'+fmt(sum(r.admitted))+'</td><td>'+fmt(r.swaps)+'</td><td>'+wins+'</td></tr>';
+  }).join("");
+  usage();
+}
+function usage(){
+  const r=stats[+$("world").value], total=sum(r.updates);
+  const cell=n=>'<td'+(n===0?' class="muted"':'')+'>'+fmt(n)+'</td>';
+  $("usage").innerHTML=models.map(k=>{
+    const share=total ? 100*r.updates[k]/total : 0;
+    const meter='<span aria-hidden="true" class="meter"><i style="--color:'+colors[k]+';width:'+share+'%"></i></span>';
+    return '<tr><th scope="row">'+modelKey(k)+'</th>'+cell(r.updates[k])+'<td>'+meter+'<span>'+pct(r.updates[k],total,2)+'</span></td>'+cell(r.seats[k])+cell(r.trials[k])+cell(r.admitted[k])+cell(r.wins[k])+'</tr>';
+  }).join("");
+  $("usageNote").textContent=fmt(total)+" updates and "+fmt(r.n)+(r.n===1?" contest":" contests")+" in these windows. Updates use each tick’s own window. Active counts use the two learners before a verdict. An admitted challenger can start training on the following tick.";
+}
+$("period").addEventListener("change",summarize);
+$("world").addEventListener("change",usage);
+
+function checkpoint(){
+  const r=checks[saved], before=checks[saved-1];
+  $("save").value=String(saved);
+  $("backSave").disabled=saved===0;
+  $("nextSave").disabled=saved===checks.length-1;
+  $("findSave").disabled=r.tick===0;
+  const b=r.active.length ? "◆ "+pairLabel(r.active)+" selected after tick "+fmt(r.tick)+(r.tick===end ? ". No further training." : ".") : "Initialization, before the opening selection.";
+  $("scoreNote").textContent=b+" "+fmt(sum(r.steps))+" cumulative individual updates.";
+  const high=r.copy.map((v,k)=>Math.max(...r.forced.map(x=>x[k])));
+  function cells(values,individual){
+    return values.map((v,k)=>'<td style="--score:'+v+'%"'+(individual && v===high[k]?' class="best"':'')+'>'+score(v)+'</td>').join("");
+  }
+  $("readings").innerHTML=models.map(k=>{
+    const name='<th scope="row"'+(r.active.includes(k)?' class="selected" aria-label="'+id(k)+' selected after this checkpoint"':'')+'>'+modelKey(k)+'</th>';
+    return '<tr>'+name+'<td>'+fmt(r.steps[k])+'</td><td>'+(before ? fmt(r.steps[k]-before.steps[k]) : "—")+'</td>'+cells(r.forced[k],true)+'</tr>';
+  }).join("")+[["Pair mean",r.pair],["Suffix choice",r.auto],["Copy",r.copy]].map(([name,values])=>
+    '<tr class="baseline"><th scope="row">'+name+'</th><td>—</td><td>—</td>'+(values ? cells(values,false) : '<td colspan="5">No pair yet</td>')+'</tr>'
+  ).join("");
+  drawCurve();
+}
+function lines(){
+  const k=+$("model").value, s=+$("skill").value;
+  return [
+    {label:id(k),color:colors[k],read:r=>r.forced[k][s]},
+    {label:"Pair mean",color:"#253e4a",read:r=>r.pair ? r.pair[s] : null},
+    {label:"Copy",color:"#748895",read:r=>r.copy[s]}
+  ];
+}
+const curveLeft=43,curveRight=22;
+function drawCurve(){
+  const {ctx,w,h}=surface($("curve"));
+  if(!w) return;
+  const data=lines();
+  $("curveKey").innerHTML=data.map(l=>key(l.color,l.label)).join("");
+  const x=k=>curveLeft+(w-curveLeft-curveRight)*k/(checks.length-1);
+  const y=p=>h-27-(h-38)*p/100;
+  ctx.lineWidth=1;
+  ctx.textAlign="right";
+  for(let j=0;j<=100;j+=25){
+    ctx.fillStyle="#536b76";
+    ctx.fillText(j+"%",curveLeft-9,y(j)+4);
+    ctx.fillStyle="#e0e8e8";
+    ctx.fillRect(curveLeft,y(j),w-curveLeft-curveRight,1);
+  }
+  ctx.fillStyle="#e9f0ef";
+  ctx.fillRect(x(saved)-7,3,14,h-25);
+  ctx.fillStyle="#536b76";
+  ctx.textAlign="center";
+  const skip=Math.max(1,Math.ceil(50*(checks.length-1)/(w-curveLeft-curveRight)));
+  for(let k=0;k<checks.length;k++){
+    if(k!==checks.length-1 && (k%skip || k>checks.length-1-skip)) continue;
+    const t=checks[k].tick;
+    ctx.fillText(!t ? "0" : t===1000000 ? "1m" : (t/1000)+"k",x(k),h-5);
+  }
+  for(const l of data.slice().reverse()){
+    ctx.strokeStyle=l.color;
+    ctx.fillStyle=l.color;
+    ctx.lineWidth=l===data[0]?2.5:1.6;
+    ctx.setLineDash(l===data[2]?[3,4]:l===data[1]?[7,3]:[]);
+    ctx.beginPath();
+    checks.forEach((r,k)=>{
+      const v=l.read(r);
+      if(v!==null) ctx.lineTo(x(k),y(v));
+    });
+    ctx.stroke();
+    ctx.setLineDash([]);
+    checks.forEach((r,k)=>{
+      const v=l.read(r);
+      if(v===null) return;
+      ctx.beginPath();
+      ctx.arc(x(k),y(v),k===saved?4:2.6,0,2*Math.PI);
+      ctx.fill();
+    });
+  }
+}
+function curveIndex(e){
+  const box=$("curve").getBoundingClientRect();
+  return clamp(Math.round((e.clientX-box.left-curveLeft)/(box.width-curveLeft-curveRight)*(checks.length-1)),0,checks.length-1);
+}
+$("curve").addEventListener("pointermove",e=>{
+  if(e.pointerType==="touch") return;
+  const j=curveIndex(e), r=checks[j], box=$("curveBox"), tip=$("curveTooltip");
+  tip.innerHTML="<strong>Tick "+fmt(r.tick)+"</strong>"+lines().map(l=>"<br>"+l.label+" "+(l.read(r)===null ? "—" : score(l.read(r)))).join("");
+  tip.hidden=false;
+  positionTip(box,tip,cursorX(e,box)*box.clientWidth);
+});
+$("curve").addEventListener("pointerleave",()=>{$("curveTooltip").hidden=true;});
+$("curve").addEventListener("click",e=>{saved=curveIndex(e);checkpoint();});
+$("save").addEventListener("change",()=>{saved=+$("save").value;checkpoint();});
+$("model").addEventListener("change",drawCurve);
+$("skill").addEventListener("change",drawCurve);
+bind("backSave",()=>{saved--;checkpoint();});
+bind("nextSave",()=>{saved++;checkpoint();});
+bind("findSave",()=>{
+  go(index(checks[saved].tick));
+  $("timeline").scrollIntoView({block:"start"});
+  $("position").focus({preventScroll:true});
+});
+window.addEventListener("resize",()=>{drawBands();drawCurve();});
+init();
+</script>
+</body>
+</html>
