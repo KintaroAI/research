@@ -1,6 +1,6 @@
 # vm-00387 · One of five Transformers learned D while three kept A
 
-**Complete, pending tag · 2026-12-22.** [Plan](../tasks/00402-fiveatlas.md) · [Comparison](../dev/fiveatlas.py) · [Independent checks](../dev/fiveatlas_check.py) · [Repeat check](../dev/fiveatlas_repeat.py) · [Movie](../dev/fiveatlas_media.py) · [Training](../dev/livefive.py) · [Sparse updates](../dev/liveonce.py) · [Makefile](Makefile)
+**Complete · 2026-12-22.** Source `exp/vm-00387` · [Plan](../tasks/00402-fiveatlas.md) · [Comparison](../dev/fiveatlas.py) · [Independent checks](../dev/fiveatlas_check.py) · [Repeat check](../dev/fiveatlas_repeat.py) · [Movie](../dev/fiveatlas_media.py) · [Training](../dev/livefive.py) · [Sparse updates](../dev/liveonce.py) · [Makefile](Makefile)
 
 On all three 48,000-tick recordings, a predictor learned the new rule while three others kept the old rule above 80% at every check. The simplest successful schedule made one update every 16 ticks and required over 25% lower prediction error to switch. With the same switching margin, learning every tick failed on all three recordings. Random assignment also failed on the recording where we tested it.
 
@@ -110,6 +110,8 @@ make test run
 ```
 
 This CPU comparison reuses saved measurements. Open comparison.html from the output directory. The links expect sibling exp_00NNN folders. To repeat training, export each source tag, run its Makefile in an empty output directory with the original inputs and hardware, then run the project Python on ../dev/fiveatlas_repeat.py with the original archive and fresh directory as its two arguments.
+
+A clean export of `exp/vm-00387` matched the source manifest and passed 28 tests. We checked the reproduction commands and regenerated the chart and video byte for byte from the audited results. This tag check used the saved measurements.
 
 ## Next
 
