@@ -1,6 +1,6 @@
 # vm-00391 · Four of ten Transformers took most of the training
 
-**Complete, pending tag · 2026-12-22.** [Plan](../tasks/00406-tencontest.md) · [Inputs](../dev/tencontest_inputs.py) · [Training](../dev/tencontest.py) · [Open tests](../dev/tencontest_eval.py) · [Analysis](../dev/tencontest_scores.py) · [Media](../dev/tencontest_media.py) · [Makefile](Makefile)
+**Complete · 2026-12-22.** Source `exp/vm-00391` · [Plan](../tasks/00406-tencontest.md) · [Inputs](../dev/tencontest_inputs.py) · [Training](../dev/tencontest.py) · [Open tests](../dev/tencontest_eval.py) · [Analysis](../dev/tencontest_scores.py) · [Media](../dev/tencontest_media.py) · [Makefile](Makefile)
 
 **The competition settled around two overlapping roles.** T4 and T6 learned the letter shift. T8 and T10 became the strongest Breakout predictors. Discs drew mainly on T6, T8 and T10, and none consistently cleared the food criterion. In the last 180,000 ticks those four models took 95.93% of updates combined. Adding T9 was necessary to reach 95% in each individual 30,000-tick window. All ten received updates in every late window.
 
@@ -185,6 +185,8 @@ Use a 4090 for training (CARD=1) and a 3090 for the open checks (EVAL_CARD=0) in
 Predictor seed 23301 uses the same CPU initialization stream as the earlier cold competition. AdamW uses learning rate 0.00003, no weight decay and one independent latent-plus-pixel objective per active model. The trial order uses seed [406, 1]. The two motion streams started at seed 406. Thirteen Breakout visits contained an exact match to an open input history and were redrawn with seed 407, with one needing another draw with seed 408. The filter used only the observed 24 frames. All 664 training boards were distinct from one another and the open boards up to rotation.
 
 The data folder holds `stream/inputs.json`, `Cold/training.npz`, `Cold/samples.npz`, the saved states, raw forecasts, verification logs, `summary.json` and a checksum manifest. The summary includes all visits, all bins and every model’s changes from its initial and Copy scores. Stored IDs are zero-based, so 0 corresponds to T1. The video shows every contest in the first 6,000 ticks and in the 6,000 ticks following 498k and 990k. Each image shows the final frame of the indicated eight-frame forecast.
+
+A clean export of `exp/vm-00391` matched the source manifest and passed 46 tests. We checked the reproduction commands and regenerated the chart and video byte for byte from the audited results. This tag check used the saved measurements.
 
 ## Next
 
