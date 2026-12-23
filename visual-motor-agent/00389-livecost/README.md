@@ -1,6 +1,6 @@
 # vm-00389 · World changes touched 11% of forecasts and accounted for 35% of pixel error
 
-**Complete, pending tag · 2026-12-22.** [Plan](../tasks/00404-livecost.md) · [Analysis](../dev/livecost.py) · [Independent audit](../dev/livecost_check.py) · [Forecast clock](../dev/livefive.py) · [Movie](../dev/livecost_media.py) · [Makefile](Makefile)
+**Complete · 2026-12-22.** Source `exp/vm-00389` · [Plan](../tasks/00404-livecost.md) · [Analysis](../dev/livecost.py) · [Independent audit](../dev/livecost_check.py) · [Forecast clock](../dev/livefive.py) · [Movie](../dev/livecost_media.py) · [Makefile](Makefile)
 
 Choosing a supplier by the last completed forecast's pixel error alone increased overall error in five of six runs. In every run, most of the gap between actual performance and the best available forecast occurred around changes of world. Often the world had already changed during the observed frames.
 
@@ -87,6 +87,8 @@ make test run
 ```
 
 Only the original stream.npz and training.npz files and their manifests are needed, plus the project code. The calculation runs on CPU.
+
+A clean export of `exp/vm-00389` matched the source manifest and passed 30 tests. We checked the reproduction commands and regenerated the chart and video byte for byte from the audited results. This tag check used the saved measurements.
 
 ## Next
 

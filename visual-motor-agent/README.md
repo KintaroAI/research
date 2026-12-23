@@ -1048,7 +1048,7 @@ of, reward. Then test whether that knowledge helps it learn the task.
 | [00386](00386-sparegap/README.md) | A lower switching margin only for unused models (task 00401). | Complete (2026-12-22, `exp/vm-00386`) | Both settings passed all individual and group requirements. Fresh switched 11 times and Half six. The busiest motion model lost A in both. |
 | [00387](00387-fiveatlas/README.md) | Compare all five-Transformer experiments without training new models (task 00402). | Complete (2026-12-22, `exp/vm-00387`) | Each of the three sparse runs had nine fixed qualifying trios. The same switching rule failed at full update rate on all three. A short pause after high loss also passed. |
 | [00388](00388-readfive/README.md) | Does the reader miss a retained model because of its error metric? (task 00403). | Complete (2026-12-22, `exp/vm-00388`) | Pixel error lifted A from 77.19% to 80.28% on one open check and slightly hurt a second. Live performance is unchanged. |
-| [00389](00389-livecost/README.md) | Count the cost of a change of world in delivered predictions (task 00404). | Complete, pending tag (2026-12-22) | Pixel-only selection helped one of six runs. Mixed windows accounted for 90.58–96.74% of the gap to choosing the best whole forecast in hindsight. |
+| [00389](00389-livecost/README.md) | Count the cost of a change of world in delivered predictions (task 00404). | Complete (2026-12-22, `exp/vm-00389`) | Pixel-only selection helped one of six runs. Mixed windows accounted for 90.58–96.74% of the gap to choosing the best whole forecast in hindsight. |
 
 ## Open Questions
 
