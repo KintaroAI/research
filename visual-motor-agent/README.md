@@ -11,6 +11,8 @@ How to work here: [`CLAUDE.md`](CLAUDE.md) · Options, tools and pitfalls by lin
 
 ## Current state (2026-12-22)
 
+[vm-00397](00397-tilemix/README.md) tested whether the locations of patch weights matter by shuffling them separately at each training step. The 75/25 map beat its shuffle on ball at all six late checks. [Compare the maps and forecasts](/home/user/data/research/visual-motor-agent/exp_00397/comparison.html).
+
 [vm-00396](00396-patchlearn/README.md) weighted training by which predictor won each tile. Keeping the same patch selector, ball accuracy rose from 22.85% to 25.64% and food gained 0.29 points. [Compare both models and the maps](/home/user/data/research/visual-motor-agent/exp_00396/comparison.html).
 
 [vm-00395](00395-driftmap/README.md) tested whether the better predictor for a patch should follow its estimated motion. Moving the map helped letters and discs against fixed tiles across all six checks. [Inspect the maps](/home/user/data/research/visual-motor-agent/exp_00395/comparison.html).
@@ -1070,6 +1072,7 @@ of, reward. Then test whether that knowledge helps it learn the task.
 | [00394](00394-motiontime/README.md) | Does finer future timing help moving objects? (task 00409). | Complete (2026-12-22, `exp/vm-00394`) | One vs four frames per grid at +8 over six late checks. Food 15.36% vs 22.13%, ball 8.67% vs 24.46%. One reduced pixel MAE at every horizon but missed the ball 86.27% of the time. |
 | [00395](00395-driftmap/README.md) | Should a patch winner move with the image? (task 00410). | Complete (2026-12-22, `exp/vm-00395`) | Drift averaged 68.40% letters, 8.26% food and 11.96% ball against Whole at 67.83%, 9.09% and 12.92%. No primary skill met the two-point threshold. |
 | [00396](00396-patchlearn/README.md) | Can learning more from winning patches make the predictors complementary? (task 00411). | Complete (2026-12-22, `exp/vm-00396`) | Training on winning patches raised ball accuracy by 2.79 points with the same selector, ahead at six of six late checks. Local T10 alone scored 28.09%. No clear food gain. |
+| [00397](00397-tilemix/README.md) | Does learning need the correct spatial map? (task 00412). | Complete, pending tag (2026-12-22) | The 75/25 map beat Shuffled by 2.19 points on ball (6/6) and 0.20 on food (3/6). T10 alone gained 2.95 points on ball. Same histogram per update, different placement. |
 
 ## Open Questions
 

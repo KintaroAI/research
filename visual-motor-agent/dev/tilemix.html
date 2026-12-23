@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Learning from winning patches · VM __STUDY__</title>
+<style>
+:root{--ink:#142f41;--note:#496175;--line:#d7e1e3;--green:#006e60}
+*{box-sizing:border-box}
+body{font:15px/1.45 system-ui,sans-serif;font-variant-numeric:tabular-nums;margin:0;color:var(--ink);background:#f3f6f5}
+main,nav{width:min(94%,1210px);margin:auto}
+header{background:var(--ink);color:white;font-weight:650;font-size:14px}
+header strong{letter-spacing:.06em}
+header a{color:#bbecde;text-decoration:none}
+a{color:var(--green)}
+nav,.row,.tools{display:flex;flex-wrap:wrap;align-items:center;gap:9px}
+nav,.row{justify-content:space-between}
+nav{padding:15px 0}
+h1,h2,p,figure{margin:0}
+h1,h2{line-height:1.18;letter-spacing:-.035em}
+h1{font-size:clamp(26px,3.4vw,38px);margin:23px 0 7px}
+h2{font-size:19px}
+p,small{color:var(--note)}
+small,.hint{font-size:13px}
+section{border-radius:13px;margin:15px 0;background:white;border:1px solid var(--line);padding:18px}
+button,select{font:650 14px system-ui,sans-serif;background:white;color:var(--ink);min-height:36px;padding:6px 10px;border:1px solid #becfd0;border-radius:7px;cursor:pointer}
+button:hover,select:hover{border-color:var(--green)}
+button[aria-pressed=true]{background:var(--green);border-color:var(--green);color:white}
+label{font-weight:640}
+select{margin-left:6px}
+input{accent-color:var(--green)}
+#worlds{gap:5px}
+.inputs{display:grid;gap:18px;grid-template-columns:132px 132px 1fr;margin-top:18px;border-top:1px solid var(--line);padding-top:14px;align-items:center}
+canvas{display:block;width:100%;aspect-ratio:1;image-rendering:pixelated;border-radius:4px;background:#171717}
+figure{text-align:center}
+figcaption{font-weight:655;font-size:15px;margin-bottom:6px}
+#history{margin-top:14px}
+#scrub{flex:1;min-width:75px}
+#number{min-width:50px;text-align:right}
+#patch{margin-top:10px;min-height:24px;font-size:14px;color:var(--green);font-weight:650}
+#overlay{vertical-align:middle}
+.compare{margin:16px 0 0;padding:15px 0 1px;border-top:1px solid var(--line)}
+.pred{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px;margin:14px 0 2px}
+.pred canvas{cursor:crosshair;touch-action:pan-y}
+.pred .pixels{position:relative}
+.box{position:absolute;pointer-events:none;box-shadow:0 0 0 1px #18252e,inset 0 0 0 1px #18252e;border:2px solid #ffd36a;width:12.5%;height:12.5%}
+.pred .map{image-rendering:auto}
+table{margin:15px 0 10px;border-collapse:collapse;width:100%;text-align:right}
+td,th{padding:8px 10px;border-bottom:1px solid var(--line)}
+th:first-child{text-align:left;padding-left:0}
+td:last-child,th:last-child{padding-right:0}
+thead{font-size:13px;color:var(--note)}
+.metric{min-width:0}
+.metric h3{margin:0;font-size:16px}
+#metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px;margin:16px 0}
+#metrics table{font-size:14px;margin:8px 0}
+#metrics th,#metrics td{padding:8px 4px}
+#metrics th:last-child,#metrics td:last-child{background:#e5f6ee;font-weight:660}
+#patch{overflow-wrap:anywhere}
+@media(max-width:1040px){#metrics{grid-template-columns:1fr;gap:10px}}
+@media(max-width:490px){
+ #metrics th,#metrics td{font-size:clamp(10px,3.2vw,13px);padding:7px 2px}
+}
+footer{margin:0 0 28px}
+@media(max-width:850px){
+ section{padding:12px}.pred{gap:9px}
+ .inputs{grid-template-columns:114px 114px 1fr;gap:12px}
+ body{font-size:14px}
+ button,select{font-size:13px;padding:5px 8px}
+ figcaption{font-size:13px}
+ .hint,small{font-size:12px}
+ table{font-size:13px}
+ td,th{padding:7px 3px}
+}
+@media(max-width:700px){
+ .pred{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .inputs{grid-template-columns:1fr 1fr}
+ .inputs figure{width:min(100%,160px);margin:auto}
+ .controls{grid-column:1/-1}
+ th,td,thead{font-size:12px}
+ .row{gap:8px}
+}
+@media(max-width:450px){
+ header{font-size:12px}
+ .pred{gap:10px 5px}
+ .pred figcaption{font-size:12px}
+ th,td,thead{font-size:11px}
+ #history{gap:4px}
+}
+</style>
+</head>
+<body>
+<header><nav><strong>VISUAL MOTOR AGENT　/　__STUDY__</strong><div class="tools">
+<a href="#accuracy">Scores ↓</a><a href="videos/forecast.mp4">Video ↗</a><a href="images/accuracy.png">Chart ↗</a>
+</div></nav></header>
+<main>
+<h1>__TITLE__</h1>
+<p>__NOTE__</p>
+<section aria-label="Open forecasts">
+<div class="row">
+  <div class="tools" id="worlds"></div>
+  <label>Training ticks <select id="tick"></select></label>
+  <div class="tools"><button id="prev" aria-label="Previous history">←</button><select aria-label="Open history" id="sample"></select><button id="next" aria-label="Next history">→</button></div>
+  <button id="progress">▶ Play training</button>
+</div>
+__EXTRA__
+<div class="inputs">
+  <figure><figcaption id="inputNumber"></figcaption><canvas id="observed"></canvas></figure>
+  <figure><figcaption>True future +8</figcaption><canvas id="real"></canvas></figure>
+  <div class="controls">
+    <div class="row"><h2>Forecasts at +8</h2><label class="hint"><input id="overlay" type="checkbox"> Tint Hard by model</label></div>
+    <p style="margin-top:6px">Errors on observed frames 17–24 choose one model for the full image (Whole) or one per patch (Hard). Both models then use all 24 inputs. The map shows the model IDs.</p>
+    <div id="history" class="tools">
+      <button id="replay">▶ Play inputs</button>
+      <input type="range" id="scrub" min="1" max="24" value="24" aria-label="Preview input frame">
+      <small id="number"></small>
+    </div>
+  </div>
+</div>
+<div id="arms"></div>
+<p id="patch"></p>
+<p class="hint">Point to an image below a training method to compare the same patch. You can also use the arrow keys on any map. The slider changes only the input preview.</p>
+</section>
+<section id="accuracy">
+<div class="row"><h2 id="title"></h2><small id="stamp"></small></div>
+<div id="metrics"></div>
+<p class="hint">Accuracy counts object centers within two pixels at +8. Shading marks the Hard forecast assembled from the two predictors.</p>
+</section>
+<footer class="row"><p class="hint">Explore 32 fixed examples per world. Each score uses all 1,024 histories across four open recordings.</p><a href="#top">Back to top ↑</a></footer>
+</main>
+<script type="application/json" id="raw">__DATA__</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id),d=JSON.parse($("raw").textContent);
+const tick=$("tick"),sample=$("sample"),scrub=$("scrub");
+const digits=n=>Number(n).toLocaleString("en-US");
+let world="Discs",clock=null,patch=null,rows=[],revision=0;
+const sprites=new Map();
+function load(text){
+  if(!sprites.has(text)){
+    const im=new Image();
+    im.src="data:image/png;base64,"+text;
+    sprites.set(text,im.decode().then(()=>im));
+  }
+  return sprites.get(text);
+}
+function paint(id,sheet,index){
+  const c=$(id);c.width=c.height=64;
+  c.getContext("2d").drawImage(sheet,64*index,0,64,64,0,0,64,64);
+}
+function drawMap(id,map,overlay){
+  const c=$(id),g=c.getContext("2d");
+  if(!overlay)c.width=c.height=512;
+  const size=c.width/8;
+  g.font="bold 34px system-ui";g.textBaseline="middle";g.textAlign="center";
+  map.forEach((bit,j)=>{
+    const x=(j%8)*size,y=Math.floor(j/8)*size;
+    g.fillStyle=d.colors[bit]+(overlay?"69":"");g.fillRect(x,y,size,size);
+    if(!overlay){
+      g.fillStyle="white";g.fillText(d.methods[bit].slice(1),x+size/2,y+size/2);
+      g.strokeStyle="#ffffff5e";g.strokeRect(x,y,size,size);
+    }
+  });
+}
+function focusPatch(index){
+  patch=index;
+  for(const b of document.querySelectorAll(".box")){
+    b.hidden=patch===null;
+    b.style.left=12.5*(index%8)+"%";
+    b.style.top=12.5*Math.floor(index/8)+"%";
+  }
+  $("patch").textContent=patch===null?"":("Row "+(Math.floor(index/8)+1)+" · Column "+(index%8+1)+"  —  "+rows.map((r,i)=>d.arms[i]+" uses "+d.methods[r.hard[index]]).join("  ·  "));
+}
+function inspect(e){
+  const b=e.target.getBoundingClientRect();
+  const cell=x=>Math.min(7,Math.max(0,Math.floor(x*8)));
+  focusPatch(8*cell((e.clientY-b.top)/b.height)+cell((e.clientX-b.left)/b.width));
+}
+function arrow(e){
+  if(!["ArrowUp","ArrowRight","ArrowDown","ArrowLeft"].includes(e.key))return;
+  e.preventDefault();
+  const v=patch??0;
+  const clamp=x=>Math.max(0,Math.min(7,x));
+  const x=clamp(v%8+(e.key==="ArrowRight")-(e.key==="ArrowLeft"));
+  const y=clamp(Math.floor(v/8)+(e.key==="ArrowDown")-(e.key==="ArrowUp"));
+  focusPatch(8*y+x);
+}
+d.arms.forEach((arm,i)=>{
+  const block=document.createElement("div");block.className="compare";
+  block.innerHTML='<div class="row"><h2>'+arm+'</h2><small id="counts'+i+'"></small></div><div class="pred"></div>';
+  const grid=block.lastElementChild;
+  ["T8","T10","Whole","Map","Hard","Truth"].forEach((name,j)=>{
+    const fig=document.createElement("figure");
+    fig.innerHTML='<figcaption>'+name+'</figcaption><div class="pixels"><canvas id="'+name+i+'"></canvas><i class="box" hidden></i></div>';
+    if(j<2)fig.firstElementChild.style.color=d.colors[j];
+    const c=fig.querySelector("canvas");c.onpointermove=c.onpointerdown=inspect;c.onpointerleave=()=>focusPatch(null);
+    if(name==="Map"){
+      c.className="map";c.tabIndex=0;c.onkeydown=arrow;c.onfocus=()=>focusPatch(patch??0);c.onblur=()=>focusPatch(null);
+      c.setAttribute("aria-label",arm+" patch map. Use the arrow keys to inspect the selected model.");
+    }
+    grid.appendChild(fig);
+  });
+  $("arms").appendChild(block);
+});
+function scores(){
+  const kinds=d.kinds[world];
+  $("title").textContent=world+" across 1,024 histories";
+  $("stamp").textContent=digits(tick.value)+" training ticks";
+  const box=$("metrics");box.replaceChildren();
+  for(const k of kinds){
+    const block=document.createElement("div");block.className="metric";
+    block.innerHTML="<h3>"+k[0].toUpperCase()+k.slice(1)+"</h3><table><thead><tr><th>Training</th>"+
+      d.methods.map(m=>"<th>"+m+"</th>").join("")+"</tr></thead><tbody></tbody></table>";
+    const body=block.querySelector("tbody");
+    d.scores[world][tick.value].forEach((a,i)=>{
+      const tr=body.insertRow();tr.innerHTML="<th>"+d.arms[i]+"</th>";
+      for(const key of d.methods)tr.insertCell().textContent=a[key][k].toFixed(2)+"%";
+    });
+    box.appendChild(block);
+  }
+  if(d.life)drawVisits();
+}
+async function draw(){
+  const id=++revision,index=Number(sample.value),selected=d.records[world][tick.value].map(arm=>arm[index]);
+  const [obs,...pred]=await Promise.all([d.inputs[world][index],...selected.map(r=>r.images)].map(load));
+  if(id!==revision)return;
+  rows=selected;
+  for(const b of $("worlds").children)b.setAttribute("aria-pressed",b.textContent===world);
+  $("inputNumber").textContent="Input "+scrub.value;
+  $("number").textContent=scrub.value+" / 24";
+  paint("observed",obs,scrub.value-1);paint("real",obs,31);
+  rows.forEach((r,i)=>{
+    const n=r.hard.reduce((a,b)=>a+b);
+    $("counts"+i).textContent="Whole uses "+d.methods[r.whole]+"   ·   T8 wins "+(64-n)+" patches   ·   T10 wins "+n;
+    d.methods.forEach((name,j)=>paint(name+i,pred[i],j));
+    paint("Truth"+i,obs,31);drawMap("Map"+i,r.hard,false);
+    if($("overlay").checked)drawMap("Hard"+i,r.hard,true);
+  });
+  scores();focusPatch(patch);
+}
+function stop(){
+  clearInterval(clock);clock=null;
+  $("progress").textContent="▶ Play training";$("replay").textContent="▶ Play inputs";
+}
+function select(fn){
+  stop();fn();draw();
+}
+for(const w of Object.keys(d.kinds)){
+  const b=document.createElement("button");b.textContent=w;b.onclick=()=>select(()=>world=w);$("worlds").appendChild(b);
+}
+d.ticks.forEach(t=>tick.add(new Option(digits(t),t)));
+tick.value=d.ticks.at(-1);
+d.rows.forEach((row,i)=>sample.add(new Option("History "+digits(row+1),i)));
+$("next").onclick=()=>select(()=>sample.value=(Number(sample.value)+1)%d.rows.length);
+$("prev").onclick=()=>select(()=>sample.value=(Number(sample.value)+d.rows.length-1)%d.rows.length);
+tick.onchange=sample.onchange=scrub.oninput=()=>{stop();draw()};
+$("overlay").onchange=draw;
+function play(button,next,ms){
+  const pause=button.textContent.includes("Pause");stop();
+  if(pause)return;
+  button.textContent="Ⅱ Pause";
+  const step=()=>{next();draw()};
+  step();clock=setInterval(step,ms);
+}
+$("progress").onclick=()=>play($("progress"),()=>tick.selectedIndex=(tick.selectedIndex+1)%d.ticks.length,1200);
+$("replay").onclick=()=>play($("replay"),()=>scrub.value=Number(scrub.value)%24+1,130);
+draw();
+</script>
+</body></html>

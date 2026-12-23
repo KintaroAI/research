@@ -715,3 +715,7 @@ A full router that could refuse mismatches held D at 88.05% but rejected all 47,
 ## vm-00396 · Do predictors benefit from learning more on the patches they win?
 
 [Report](../00396-patchlearn/README.md). Use patchlearn.py for the fixed pair T8 and T10. After both have predicted, the lower-error model on each 8 × 8 tile gets three times the weight of a loss within its own objective. Normalize separately per predictor and average 2 × 2 tiles to weight the code loss. Training was separate per world. Local Hard reached 25.64% on the ball against 22.85% for Uniform Hard and 23.58% for Uniform Whole. Local Whole reached 26.00%, and Local T10 alone reached 28.09% as a diagnostic. Food changed by 0.29 points under Hard. The gain supports weighting training on Breakout, with little evidence to favor assembling images by tile. This one sequence does not test retention.
+
+## vm-00397 · Does the right training weight need to land on the right patch?
+
+[Report](../00397-tilemix/README.md). Use tilemix.py with study 397 and the authenticated vm-00396 logs. The control preserves the exact multiset of both models' weights on each step and redistributes it across 64 tiles. The original placement raised ball accuracy by 2.19 points over shuffled placement using the same fixed patch selector. It also helped T10 alone. Discs failed the two-point test. The shuffle changes spatial correlations and the distribution after latent pooling. A spatial shift control could preserve more of that structure.
