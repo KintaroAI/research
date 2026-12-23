@@ -11,6 +11,8 @@ How to work here: [`CLAUDE.md`](CLAUDE.md) · Options, tools and pitfalls by lin
 
 ## Current state (2026-12-22)
 
+[vm-00393](00393-patchvote/README.md) tested whether two models should supply different patches of the same image. The runner-up won 33% to 48% of patches, with no reliable accuracy gain. [Explore the maps](/home/user/data/research/visual-motor-agent/exp_00393/comparison.html).
+
 [vm-00392](00392-cliptime/README.md) compared four, two and one future frames per grid. One raised accuracy on letters when a grid spans a change from 67.99% to 89.19%. [Compare the predictions](/home/user/data/research/visual-motor-agent/exp_00392/comparison.html).
 
 [vm-00391](00391-tencontest/README.md) trained ten new Transformers for a million ticks. Four models took 95.93% of late updates. A fifth was needed for 95% in every late window. [Inspect each decision](/home/user/data/research/visual-motor-agent/exp_00391/comparison.html).
@@ -1058,6 +1060,7 @@ of, reward. Then test whether that knowledge helps it learn the task.
 | [00390](00390-lagfive/README.md) | Does eight-tick-old feedback explain transition costs? (task 00405). | Complete (2026-12-22, `exp/vm-00390`) | Immediate feedback cut error after a change in the inputs by 52.57% for Greedy and 49.62% for Quarter. Overall error fell by 12.49% and 12.07%. |
 | [00391](00391-tencontest/README.md) | Do two active predictors stay in power over a million ticks? (task 00406). | Complete (2026-12-22, `exp/vm-00391`) | Ten from scratch, two train every tick. Over the final 180k, T4/T6/T8/T10 took 95.93% of updates. T4 letters 75.26%, T10 ball 22.39%. No repeated food pass. |
 | [00392](00392-cliptime/README.md) | Are letters lost when four future frames share one code? (task 00407). | Complete (2026-12-22, `exp/vm-00392`) | After 24k A ticks per format, six late checks averaged 86.28%, 91.64% and 95.36% on letters at +7 with four, two and one future frames per grid. One cost 4× the output storage. |
+| [00393](00393-patchvote/README.md) | Can different predictors supply different regions of the same forecast? (task 00408). | Complete, pending tag (2026-12-22) | On six vm-00391 checks the whole-image winner scored 67.83% on letters and 12.92% on ball. Local winners scored 66.76% and 12.27%. Global blending reached 70.12% and 7.91%. |
 
 ## Open Questions
 

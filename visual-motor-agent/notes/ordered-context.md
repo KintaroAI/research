@@ -699,3 +699,7 @@ A full router that could refuse mismatches held D at 88.05% but rejected all 47,
 ## vm-00392 · One future frame per grid improved letter prediction
 
 [Report](../00392-cliptime/README.md). Use cliptime.py to expand the future time positions in the T4 predictor while keeping the same 24 observed frames and frozen vm-00222 vision. Each arm continued for 24k A ticks. Across six late checks, one frame per grid improved +7 on the three boundary views from 67.99% to 89.19%, with 99.99% on steady views. Two frames solved much of the first-view problem but shifted errors to view seven and reduced perfect boards. One frame takes 32 KiB of forecast codes instead of 8 KiB and adds computation. The first view remains difficult. This single run says nothing about motion or retention in other worlds.
+
+## vm-00393 · Can two Transformers divide a forecast by region?
+
+[Report](../00393-patchvote/README.md). Use patchvote.py to test ten frozen Transformers on frames 17–24 after seeing the first 16. The two best by whole-image error compete on 8 × 8 or 16 × 16 tiles, with a fixed map over all eight future steps. The runner-up won a third of letter patches and almost half of motion patches. None of the spatial methods met the planned two-point gain with four wins in six checks on letters, food or ball. Blending by global error helped letters but lost 5.01 points on ball. Letting all ten compete per patch hurt every skill. The map might lag moving objects. This test did not train local experts or reproduce the live pair.

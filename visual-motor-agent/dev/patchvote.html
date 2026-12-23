@@ -1,0 +1,445 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Which model supplies each patch? · VM 00393</title>
+<style>
+:root {
+  --bg:#f2f5f4; --ink:#122c39; --quiet:#526873; --edge:#d3dddd; --mint:#e1f3ee;
+  --good:#006b5a; --bad:#a44620; --mono:ui-monospace,"SFMono-Regular",Consolas,monospace;
+}
+* {box-sizing:border-box}
+body {margin:0; font:14px/1.48 system-ui,-apple-system,"Segoe UI",sans-serif; font-variant-numeric:tabular-nums; color:var(--ink); background:var(--bg)}
+main,header>div {width:min(94%,1320px); margin:auto}
+h1,h2,h3,p,figure {margin:0}
+h1,h2,h3 {line-height:1.16; letter-spacing:-.03em}
+h1 {font-size:clamp(25px,3.5vw,39px); margin:7px 0 8px}
+h2 {font-size:21px}
+h3 {font-size:17px}
+a {color:var(--good); text-underline-offset:3px}
+header {background:var(--ink); color:white}
+header>div {min-height:54px; padding:12px 0}
+header nav {display:flex; gap:19px; flex-wrap:wrap}
+header a {color:#cef1ea; text-decoration:none; font-weight:650}
+header a:hover {text-decoration:underline}
+.flex,.between,.tools {display:flex; align-items:center; flex-wrap:wrap; gap:8px}
+.between {justify-content:space-between; gap:12px}
+.brand {font-weight:660; font-size:17px; letter-spacing:-.035em}
+.brand small {font:12px var(--mono); letter-spacing:.02em; border-left:1px solid #80929c; color:#d6e7ed; padding-left:12px; margin-left:7px}
+.logo {display:grid; grid-template-columns:repeat(3,6px); gap:3px; margin-right:5px}
+.logo i {height:6px; background:#96e8d5}
+.logo i:nth-child(5),.logo i:nth-child(6),.logo i:nth-child(9){background:#cb995c}
+.intro {padding:24px 0 17px}
+.kicker {font:650 11px/1.45 var(--mono); text-transform:uppercase; letter-spacing:.08em; color:var(--good)}
+.sub,.hint,small,.label {color:var(--quiet)}
+.sub {font-size:15px}
+.hint {font-size:13px}
+button,select {cursor:pointer; color:inherit; font:600 13px/1.3 system-ui,sans-serif; background:white; padding:6px 10px; border:1px solid #c8d5d5; border-radius:7px; min-height:34px; max-width:100%}
+button:hover,select:hover {border-color:var(--good); background:var(--mint)}
+button[aria-pressed=true] {color:white; background:var(--ink); border-color:var(--ink)}
+button.dir {padding:3px 9px; font-size:18px}
+:focus-visible {outline:3px solid #2286a4; outline-offset:2px}
+input {accent-color:var(--good)}
+.card {background:white; padding:21px; border-radius:15px; border:1px solid var(--edge); min-width:0}
+.controls {display:flex; gap:12px 22px; flex-wrap:wrap; align-items:end}
+.controls>div {max-width:100%}
+.label, .smallcaps {display:block; font-size:12px; font-weight:650; margin-bottom:6px}
+.tools {gap:5px}
+.methods {border-top:1px solid var(--edge); margin:16px 0 4px; padding-top:14px}
+#note {margin-top:9px; min-height:22px}
+.explorer {display:grid; grid-template-columns:minmax(0,2.3fr) minmax(315px,1fr); gap:16px; margin-top:16px; align-items:start}
+.visuals {min-width:0}
+.panes {display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px}
+figure {min-width:0}
+figcaption {display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:3px; font-size:14px; font-weight:680; margin-bottom:7px}
+figcaption small {font-size:12px; font-weight:540}
+.pixels {position:relative; overflow:hidden; border-radius:7px; aspect-ratio:1; background:#17262e}
+canvas {display:block; width:100%; height:100%; image-rendering:pixelated; cursor:crosshair; touch-action:pan-y}
+#map {image-rendering:auto}
+.cursor {box-sizing:border-box; position:absolute; border:2px solid #fbe989; box-shadow:0 0 0 1px #152d37, inset 0 0 0 1px #152d37; pointer-events:none}
+.cursor[hidden]{display:none}
+#who {border-top:1px solid var(--edge); padding-top:12px; margin-top:14px}
+#who .hint {margin-top:9px}
+.legend {gap:7px 14px; min-height:24px}
+.key {display:inline-flex; gap:5px; align-items:center; font-size:13px; font-weight:670}
+.key i {display:inline-block; width:11px; height:11px; background:var(--c); border-radius:2px}
+.key small {font-size:12px; font-weight:500}
+#pos {margin:6px 0 8px}
+aside .hint {margin:8px 0}
+table {width:100%; border-collapse:collapse; font-size:14px; text-align:right}
+th,td {padding:9px 8px; border-bottom:1px solid #e1e9e8; white-space:nowrap}
+th:first-child,td:first-child {text-align:left}
+thead th {vertical-align:bottom; font-size:12px; color:var(--quiet)}
+th:first-child {padding-left:1px}
+th:last-child,td:last-child {padding-right:2px}
+tbody tr:last-child>* {border-bottom:none}
+#ranking {font-size:13px}
+#ranking th,#ranking td {padding:6px 4px}
+#ranking tr.used>* {background:#e9f6f1}
+#ranking tbody td:last-child {font-weight:720; color:var(--good)}
+#source {margin:13px 0; background:var(--mint); padding:12px; border-radius:8px; color:var(--good); font-weight:650; line-height:1.45}
+#overlay {cursor:pointer; margin:1px 4px 1px 0}
+#movie {font-size:12px; min-height:28px; padding:4px 8px}
+#sequence {display:flex; gap:5px; margin:18px 0 8px; align-items:center}
+#sequence button {padding:0; border-radius:3px; min-height:1px; border:2px solid transparent; width:11.11%; aspect-ratio:1; overflow:hidden}
+#sequence canvas {cursor:pointer}
+#sequence button[aria-pressed=true] {border-color:#068371}
+#history {font-size:12px}
+#history input {min-width:68px; flex:1 1 75px}
+#readings {margin:16px 0 0}
+.table {overflow-x:auto; margin-top:14px}
+#readings th:first-child {position:sticky; left:0; background:white; padding:0 12px 0 4px}
+#scores td {padding:10px 8px}
+#scores td small {margin-left:10px; display:inline-block; font:12px var(--mono); width:6ch; text-align:right}
+#scores td.lead {background:var(--mint); font-weight:720}
+#scores .gain {color:var(--good)}
+#scores .loss {color:var(--bad)}
+#scores .selected th {color:var(--good); box-shadow:inset 3px 0 var(--good)}
+#scores button {background:transparent; min-height:30px; border-color:transparent; padding-left:7px}
+#scores button:hover {text-decoration:underline}
+#readings .hint {margin:8px 0 0}
+footer {margin:18px 0 42px}
+@media(max-width:1160px) {
+  .explorer {grid-template-columns:minmax(0,1.96fr) minmax(310px,1fr)}
+  .panes {gap:11px}
+  .card {padding:16px}
+  .controls {gap:12px}
+}
+@media(max-width:960px) {
+  .explorer {grid-template-columns:1fr}
+  aside {display:grid; grid-template-columns:minmax(0,1fr) minmax(318px,1.1fr); gap:20px}
+}
+@media(max-width:710px) {
+  .panes {grid-template-columns:repeat(2,minmax(0,1fr))}
+  figcaption {min-height:40px; align-items:flex-end; align-content:flex-end}
+  figcaption small {display:block; width:100%}
+  aside {display:block}
+  .samples {width:100%}
+  #case {flex:1; min-width:0}
+  .label {margin-bottom:4px}
+  #sequence {gap:2px}
+}
+@media(max-width:480px) {
+  .card {padding:13px}
+  header nav {font-size:12px}
+  .intro {padding:17px 0 13px}
+  .sub {font-size:14px}
+  .explorer {gap:12px; margin-top:12px}
+  button,select {font-size:12px; padding:5px 8px}
+  h2 {font-size:19px}
+  .brand {font-size:15px}
+  .brand small {font-size:11px}
+  #ranking th,#ranking td {padding:6px 2px; font-size:12px}
+  .panes {gap:9px}
+  figcaption {font-size:13px}
+  #scores td {font-size:13px}
+}
+</style>
+</head>
+<body>
+<header><div class="between">
+  <div class="brand flex"><span class="logo" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>Visual motor agent <small>VM-00393</small></div>
+  <nav><a href="#readings">Full scores ↓</a><a href="videos/forecast.mp4">Video ↗</a><a href="images/accuracy.png">Chart ↗</a></nav>
+</div></header>
+<main>
+  <section class="intro">
+    <p class="kicker">Spatial competition · open predictions</p>
+    <h1>Which model supplies each patch?</h1>
+    <p class="sub">Ten Transformers predict frames 17–24 from the first 16. Their errors determine who supplies the next eight frames.</p>
+  </section>
+  <section class="card" aria-label="Question and method">
+    <div class="controls">
+      <div><span class="label">World</span><div class="tools" id="worlds"></div></div>
+      <div><label for="tick" class="label">Training ticks</label><select id="tick"></select></div>
+      <div class="samples"><label for="case" class="label">Open example</label>
+        <div class="tools"><button id="prev" class="dir" aria-label="Previous example">←</button><select id="case"></select><button id="next" class="dir" aria-label="Next example">→</button></div>
+      </div>
+      <div><p id="number" class="hint"></p></div>
+    </div>
+    <div class="between methods">
+      <div id="methods" class="tools"></div>
+      <label class="hint flex"><input type="checkbox" id="overlay">Overlay map on forecast</label>
+    </div>
+    <p id="note"></p>
+  </section>
+  <div class="explorer">
+    <section class="card visuals" aria-label="Predictions and patch selection">
+      <div class="panes">
+        <figure><figcaption>Observation <small id="frame"></small></figcaption><div class="pixels"><canvas id="input" width="64" height="64"></canvas></div></figure>
+        <figure><figcaption id="one"></figcaption><div class="pixels"><canvas id="winner" width="64" height="64"></canvas></div></figure>
+        <figure><figcaption id="two"></figcaption><div class="pixels"><canvas id="runner" width="64" height="64"></canvas></div></figure>
+        <figure><figcaption>Patch map <small id="mapCaption"></small></figcaption><div class="pixels"><canvas id="map" width="800" height="800" tabindex="0" aria-label="Patch map. Use arrow keys to inspect locations."></canvas></div></figure>
+        <figure><figcaption><span id="outTitle"></span><small class="horizon"></small></figcaption><div class="pixels"><canvas id="forecast" width="64" height="64"></canvas></div></figure>
+        <figure><figcaption>True future <small class="horizon"></small></figcaption><div class="pixels"><canvas id="truth" width="64" height="64"></canvas></div></figure>
+      </div>
+      <div id="who">
+        <div class="flex legend" id="legend"></div>
+        <p class="hint" id="key"></p>
+        <p class="hint">Point to any image to inspect a patch. Each method uses all 24 observations for its forecast and holds the map fixed for eight frames.</p>
+      </div>
+      <div id="sequence" aria-label="Frames 16 through 24"></div>
+      <div class="flex" id="history">
+        <button id="movie">Play inputs</button><input type="range" aria-label="Observation frame" min="1" max="24" value="24" id="scrub"><span id="counter"></span>
+      </div>
+      <p class="hint">Thumbnails show frames 16–24. Scrubbing changes only the observation preview.</p>
+    </section>
+    <aside class="card">
+      <div><p class="kicker">Observed evidence</p><h2 id="pos"></h2>
+        <div id="source"></div>
+        <p class="hint" id="rankingNote"></p>
+        <p class="hint">Lower error wins. Numbers are mean squared pixel error × 1,000 over frames 17–24. Future images play no part in the decision.</p>
+      </div>
+      <div><table id="ranking">
+        <thead><tr><th>Model</th><th>Global</th><th id="region">Patch</th><th>Share</th></tr></thead>
+        <tbody></tbody>
+      </table><p class="hint">The table is ordered by whole-image error. The first two are the global candidates for this question.</p></div>
+    </aside>
+  </div>
+  <section class="card" id="readings">
+    <div class="between">
+      <h2>Accuracy on all open questions</h2>
+      <div class="tools" id="scope"><button id="mean">Six-checkpoint mean</button><button id="single">Selected checkpoint</button></div>
+    </div>
+    <p class="hint" id="range"></p>
+    <div class="table"><table id="scores"><thead><tr><th>Method</th><th>Letters +7</th><th>Food +8</th><th>Poison +8</th><th>Ball +8</th><th>Paddle +8</th></tr></thead><tbody></tbody></table></div>
+    <p class="hint">Numbers next to each percentage are changes in percentage points from Whole. Green shading marks the highest score in a column. Select a method name to inspect it above.</p>
+    <p class="hint">The test scores 14,336 exact letters, 2,048 food and 2,048 poison disc locations, 1,005 balls and 1,024 paddles per checkpoint. Object centers must be within two pixels.</p>
+  </section>
+  <footer class="between"><p class="hint">VM-00391 weights · Frozen vision · No further training · Four open recordings per world</p><a href="#top">Back to top ↑</a></footer>
+</main>
+<script type="application/json" id="data">__MAP_DATA__</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const data=JSON.parse($("data").textContent);
+$("data").remove();
+let world="Breakout", method="Hard", tick=data.ticks.at(-1), n=0, sample;
+let evidence, images, x=3, y=4, average=true, frame=24, timer=null, version=0;
+const colors=data.colors;
+const id=k=>"T"+(k+1);
+const badge=k=>'<span class="key" style="--c:'+colors[k]+'"><i></i>'+id(k)+'</span>';
+const percent=p=>(p*100).toFixed(1)+"%";
+const pretty=t=>t.toLocaleString("en-US");
+const press=(element,yes)=>element.setAttribute("aria-pressed",String(yes));
+const option=(value,title)=>new Option(title,String(value));
+const each=(selector,fn)=>document.querySelectorAll(selector).forEach(fn);
+const cursors=[];
+function buttons(where,values,action) {
+  for(const v of values) {
+    const b=document.createElement("button");
+    b.value=v;
+    b.textContent=v==="A"?"Letters A":v;
+    b.onclick=()=>action(v);
+    $(where).append(b);
+  }
+}
+function sprite(raw) {
+  const image=new Image();
+  image.src="data:image/png;base64,"+raw;
+  return image.decode().then(()=>image);
+}
+function tile(canvas,img,j) {
+  const ctx=canvas.getContext("2d");
+  ctx.imageSmoothingEnabled=false;
+  ctx.drawImage(img,64*j,0,64,64,0,0,64,64);
+}
+function options() {
+  $("case").replaceChildren();
+  data.rows[world].forEach((k,i)=>{
+    const view=world==="A"?"view "+(i%7+1)+" of 7":"example "+(i%7+1)+" of 7";
+    $("case").add(option(i,"Recording "+(1+Math.floor(i/7))+" · "+view));
+  });
+}
+function showFrame(value) {
+  frame=value;
+  $("frame").textContent="Frame "+frame;
+  $("scrub").value=frame;
+  $("counter").textContent=frame+" / 24";
+  if(evidence)tile($("input"),evidence,frame-1);
+  each("#sequence button",(b,j)=>press(b,j+16===frame));
+}
+function stop() {
+  clearInterval(timer);
+  timer=null;
+  $("movie").textContent="Play inputs";
+}
+function play() {
+  if(timer!==null){stop();return}
+  if(frame===24)showFrame(1);
+  $("movie").textContent="Pause";
+  timer=setInterval(()=>{showFrame(frame+1);if(frame===24)stop()},190);
+}
+function gridSize() {
+  if(["Hard","Soft","All"].includes(method))return 8;
+  return ["Latent","Coarse"].includes(method)?4:1;
+}
+function shares(r,c) {
+  const [left,right]=sample.ids;
+  const a=Array(10).fill(0);
+  if(method==="Soft" || method==="Mean" || method==="Global"){
+    const w=method==="Soft"?sample.soft[r][c]:method==="Mean"?.5:sample.global_weight;
+    a[left]=1-w; a[right]=w;
+  } else {
+    const k=method==="Whole"?left:method==="Hard"?sample.hard[r][c]:method==="All"?sample.all[r][c]:sample.coarse[r][c];
+    a[k]=1;
+  }
+  return a;
+}
+function mix(arr) {
+  const channel=i=>Math.round(arr.reduce((s,w,k)=>s+w*parseInt(colors[k].slice(i,i+2),16),0));
+  return "rgb("+[1,3,5].map(channel).join(",")+")";
+}
+function ranking() {
+  if(!sample)return;
+  const side=gridSize(), factor=8/side, r=Math.floor(y/factor), c=Math.floor(x/factor);
+  const fraction=shares(r,c);
+  for(const cursor of cursors) {
+    cursor.hidden=side===1;
+    Object.assign(cursor.style,{left:100*c/side+"%",top:100*r/side+"%",height:100/side+"%",width:100/side+"%"});
+  }
+  $("pos").textContent=side===1?"Whole frame":"Row "+(r+1)+" · column "+(c+1);
+  const active=sample.loss.map((loss,k)=>k).sort((a,b)=>sample.loss[a]-sample.loss[b]||a-b);
+  const chosen=active.filter(k=>fraction[k]>0);
+  $("source").textContent=chosen.map(k=>id(k)+(chosen.length===1?"": "   "+percent(fraction[k]))).join("   +   ")+
+    (method==="Latent"?" supplies this code":chosen.length===1?" supplies this region":" of the blend");
+  $("rankingNote").textContent=side===1?"The same decision applies everywhere.":side===4?
+    "This region covers 16 × 16 pixels. Its error averages four neighboring patches.":
+    "This region covers 8 × 8 pixels. Choose another patch to see where the ranking changes.";
+  $("region").textContent=side===1?"Region":"Patch";
+  const body=$("ranking").tBodies[0];
+  body.replaceChildren();
+  for(const k of active){
+    let mse=0;
+    for(let j=r*factor;j<(r+1)*factor;j++)
+      for(let i=c*factor;i<(c+1)*factor;i++)mse+=sample.local[k][j][i];
+    mse=side===1?sample.loss[k]:mse/(factor*factor);
+    const tr=body.insertRow();
+    if(fraction[k]>0)tr.className="used";
+    tr.innerHTML="<th scope='row'>"+badge(k)+"</th><td>"+(1000*sample.loss[k]).toFixed(4)+
+      "</td><td>"+(1000*mse).toFixed(4)+"</td><td>"+(fraction[k]>0?percent(fraction[k]):"—")+"</td>";
+  }
+}
+function map() {
+  if(!images || !sample)return;
+  const index=data.methods.indexOf(method);
+  const [first,second]=sample.ids;
+  const ctx=$("map").getContext("2d"), side=gridSize(), step=800/side, amount=Array(10).fill(0);
+  const blended=["Mean","Global","Soft"].includes(method);
+  ctx.fillStyle="white";ctx.fillRect(0,0,800,800);
+  ctx.textAlign="center";ctx.textBaseline="middle";
+  ctx.font="bold "+(side===8?34:side===4?53:100)+"px system-ui";
+  for(let r=0;r<side;r++)for(let c=0;c<side;c++){
+    const a=shares(r,c);
+    for(let k=0;k<10;k++)amount[k]+=a[k]/(side*side);
+    ctx.fillStyle=mix(a);
+    ctx.fillRect(c*step,r*step,step-3,step-3);
+    ctx.fillStyle="white";
+    ctx.fillText(blended?Math.round(100*a[second])+"%":id(a.indexOf(1)),(c+.5)*step,(r+.5)*step);
+  }
+  $("mapCaption").textContent=side===1?"Global":side+" × "+side;
+  $("outTitle").textContent=method;
+  $("key").textContent=(blended?"Each square shows the percentage from "+id(second)+". ":"Squares identify model IDs. ")+
+    (method==="Latent"?"Shares count code positions. The decoder mixes nearby positions.":"Shares above are averaged over the full image.");
+  $("legend").innerHTML=amount.map((v,k)=>v>0?'<span class="key">'+badge(k)+' <small>'+percent(v)+'</small></span>':"").join("");
+  tile($("forecast"),images,index);
+  if($("overlay").checked){
+    const target=$("forecast").getContext("2d");
+    target.save();target.globalAlpha=.38;
+    for(let r=0;r<side;r++)for(let c=0;c<side;c++){
+      target.fillStyle=mix(shares(r,c));
+      target.fillRect(64*c/side,64*r/side,64/side,64/side);
+    }
+    target.restore();
+  }
+  ranking();
+}
+function scoreTable() {
+  const s=average?data.means:data.scores[tick];
+  press($("mean"),average);press($("single"),!average);
+  $("range").textContent=(average?"Mean across the six checkpoints from 850,000 to 1,000,000 ticks":"At "+pretty(tick)+" training ticks")+
+    ". All open questions count, including those outside the explorer.";
+  const body=$("scores").tBodies[0];
+  body.replaceChildren();
+  for(const m of data.methods){
+    const tr=body.insertRow();
+    if(m===method)tr.className="selected";
+    const th=document.createElement("th"), b=document.createElement("button");
+    th.scope="row";
+    b.textContent=m;b.onclick=()=>{choose(m);$("methods").scrollIntoView({block:"start"})};
+    th.append(b);tr.append(th);
+    for(const k of data.keys){
+      const v=s[m][k], td=tr.insertCell(), d=v-s.Whole[k];
+      if(v===Math.max(...data.methods.map(t=>s[t][k])))td.className="lead";
+      const style=Math.abs(d)<.005?"":d>0?"gain":"loss";
+      td.innerHTML=v.toFixed(2)+"%<small class='"+style+"'>"+(m==="Whole"?"":(d>0?"+":"")+d.toFixed(2))+"</small>";
+    }
+  }
+}
+function choose(m) {
+  method=m;
+  each("#methods button",b=>press(b,b.value===method));
+  $("note").textContent=data.notes[method];
+  map();scoreTable();
+}
+async function load() {
+  stop();
+  const token=++version;
+  $("case").value=n;$("tick").value=tick;
+  each("#worlds button",b=>press(b,b.value===world));
+  const row=data.predictions[tick][world][n];
+  const pair=await Promise.all([sprite(data.cases[world][n]),sprite(row.images)]);
+  if(token!==version)return;
+  sample=row;
+  [evidence,images]=pair;
+  $("number").textContent="Question "+(data.rows[world][n]+1)+" of "+(world==="A"?"896":"1,024");
+  $("one").innerHTML=badge(row.ids[0])+" <small>Winner</small>";
+  $("two").innerHTML=badge(row.ids[1])+" <small>Runner-up</small>";
+  each(".horizon",e=>e.textContent="+"+data.horizon[world]+" ticks");
+  tile($("winner"),images,0);tile($("runner"),images,data.methods.length);tile($("truth"),evidence,24);
+  each("#sequence canvas",(e,j)=>tile(e,evidence,j+15));
+  showFrame(24);choose(method);
+}
+for(const t of data.ticks)$("tick").add(option(t,pretty(t)));
+buttons("worlds",data.worlds,v=>{world=v;options();load()});
+buttons("methods",data.methods,choose);
+for(let i=16;i<=24;i++){
+  const b=document.createElement("button"), c=document.createElement("canvas");
+  b.title="Preview frame "+i;b.setAttribute("aria-label",b.title);
+  c.width=c.height=64;
+  b.append(c);
+  b.onclick=()=>{stop();showFrame(i)};
+  $("sequence").append(b);
+}
+each(".pixels",box=>{
+  const cursor=document.createElement("span");
+  cursor.className="cursor";box.append(cursor);cursors.push(cursor);
+  function hover(e){
+    const r=box.getBoundingClientRect(), pos=v=>Math.min(7,Math.max(0,Math.floor(v*8)));
+    const xx=pos((e.clientX-r.left)/r.width), yy=pos((e.clientY-r.top)/r.height);
+    if(xx===x && yy===y)return;
+    x=xx;y=yy;ranking();
+  }
+  box.addEventListener("pointermove",hover);
+  box.addEventListener("pointerdown",hover);
+});
+$("map").onkeydown=e=>{
+  const dir={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];
+  if(!dir)return;
+  e.preventDefault();
+  const size=8/gridSize(), clamp=q=>Math.max(0,Math.min(7,q));
+  x=clamp(x+dir[0]*size);y=clamp(y+dir[1]*size);ranking();
+};
+$("case").onchange=e=>{n=+e.target.value;load()};
+$("prev").onclick=()=>{n=(n+27)%28;load()};
+$("next").onclick=()=>{n=(n+1)%28;load()};
+$("tick").onchange=e=>{tick=+e.target.value;load()};
+$("mean").onclick=()=>{average=true;scoreTable()};
+$("single").onclick=()=>{average=false;scoreTable()};
+$("movie").onclick=play;
+$("scrub").oninput=e=>{stop();showFrame(+e.target.value)};
+$("overlay").onchange=map;
+options();load();
+</script>
+</body>
+</html>
