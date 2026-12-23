@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Motion forecasts · VM 00394</title>
+<style>
+:root{--ink:#142f41;--note:#496175;--line:#d7e1e3;--green:#006e60;--rust:#99401a}
+*{box-sizing:border-box}
+body{color:var(--ink);background:#f3f6f5;margin:0;font:15px/1.48 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main,nav{width:min(94%,1100px);margin:auto}
+nav,.row,.tools{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+nav,.row{justify-content:space-between}
+nav{padding:15px 0}
+header{background:var(--ink);color:white;font-weight:650;font-size:14px}
+header strong{letter-spacing:.06em}
+header a{color:#bbecde;text-decoration:none}
+a{color:var(--green)}
+h1,h2,p,figure{margin:0}
+h1,h2{line-height:1.18;letter-spacing:-.035em}
+h1{font-size:clamp(26px,3.4vw,38px);margin:26px 0 9px}
+h2{font-size:19px}
+p,small{color:var(--note)}
+small,.hint{font-size:13px}
+section{border-radius:13px;margin:16px 0;background:white;border:1px solid var(--line);padding:20px}
+button,select{font:650 14px system-ui,sans-serif;background:white;color:var(--ink);min-height:36px;padding:6px 10px;border:1px solid #becfd0;border-radius:7px;cursor:pointer}
+button:hover,select:hover{border-color:var(--green)}
+button[aria-pressed=true]{background:var(--green);border-color:var(--green);color:white}
+label{font-weight:640}
+select{margin-left:6px}
+#worlds,.steps{gap:5px}
+.playback{margin:17px 0 21px;padding-top:16px;border-top:1px solid var(--line)}
+.steps{display:grid;grid-template-columns:repeat(8,1fr);flex:1}
+.steps button{padding:5px 1px}
+#play{min-width:135px}
+.grid{display:grid;gap:18px 24px;grid-template-columns:repeat(3,minmax(0,1fr));text-align:center}
+figure{background:#f4f7f9;border-radius:9px;padding:11px;min-width:0}
+figure:first-child,figure:nth-child(4){background:#f0f4f3}
+figcaption{font-weight:700;font-size:17px}
+figcaption small{display:block;font-weight:520;margin-top:2px}
+.grid canvas{width:100%;max-width:205px;aspect-ratio:1;display:block;border-radius:4px;margin:10px auto 1px;image-rendering:pixelated}
+#history{margin-top:15px;gap:8px}
+#scrub{flex:1;min-width:70px;accent-color:var(--green)}
+#frame{min-width:50px;text-align:right}
+.g4{color:var(--rust)}.g1{color:var(--green)}
+table{margin:15px 0 10px;border-collapse:collapse;width:100%;text-align:right}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line)}
+th:first-child{text-align:left;padding-left:0}
+td:last-child,th:last-child{padding-right:0}
+thead{font-size:13px;color:var(--note)}
+footer{margin:0 0 28px}
+@media(max-width:740px){
+ section{padding:12px}.grid{gap:7px}
+ .steps{flex-basis:100%;order:-1}
+ body{font-size:14px}
+ h2{font-size:17px}
+ button,select{font-size:13px;padding:5px 8px}
+ figcaption{font-size:14px}
+ figure{padding:9px 3px}
+ .grid canvas{margin:6px auto 0}
+ .hint,small{font-size:12px}
+ table{font-size:13px}
+ th,td{padding:8px 3px}
+}
+@media(max-width:490px){
+ figure{display:flex;flex-direction:column;justify-content:space-between;padding:8px 2px}
+ figcaption{font-size:13px;line-height:1.3}
+ figcaption small{font-size:11px}
+ .grid{gap:8px 4px}
+ header{font-size:12px}
+ .steps{gap:3px}
+ th,td,thead{font-size:12px}
+ th:first-child{max-width:100px}
+ #history{gap:4px}
+}
+</style>
+</head>
+<body>
+<header><nav><strong>VISUAL MOTOR AGENT　/　00394</strong><div class="tools">
+<a href="#accuracy">Scores ↓</a><a href="videos/forecast.mp4">Video ↗</a><a href="images/accuracy.png">Chart ↗</a>
+</div></nav></header>
+<main>
+<h1>How much motion fits in one grid?</h1>
+<p>Both models see the same 24 frames and predict eight at once. One uses two grids for the future. The other uses eight.</p>
+<section aria-label="Open forecasts">
+<div class="row">
+  <div class="tools" id="worlds"></div>
+  <label>Training ticks <select id="tick"></select></label>
+  <div class="tools"><button id="prev" aria-label="Previous history">←</button><select aria-label="Open history" id="sample"></select><button id="next" aria-label="Next history">→</button></div>
+  <small id="count"></small>
+</div>
+<div class="row playback">
+  <h2>Ticks ahead</h2>
+  <div class="steps" id="steps"></div>
+  <button id="play">▶ Play future</button>
+</div>
+<div class="grid">
+  <figure><figcaption>Input <small id="inputNumber"></small></figcaption><canvas id="observed"></canvas></figure>
+  <figure><figcaption class="g4">4 frames / grid<small class="ahead">Forecast</small></figcaption><canvas id="p0"></canvas></figure>
+  <figure><figcaption class="g1">1 frame / grid<small class="ahead">Forecast</small></figcaption><canvas id="p1"></canvas></figure>
+  <figure><figcaption>True future<small id="target"></small></figcaption><canvas id="real"></canvas></figure>
+  <figure><figcaption class="g4">4 frames / grid<small>Vision alone</small></figcaption><canvas id="v0"></canvas></figure>
+  <figure><figcaption class="g1">1 frame / grid<small>Vision alone</small></figcaption><canvas id="v1"></canvas></figure>
+</div>
+<div id="history" class="tools">
+  <button id="replay">▶ Play inputs</button>
+  <input type="range" id="scrub" min="1" max="24" value="24" aria-label="Preview observed frame">
+  <small id="frame"></small>
+</div>
+<p class="hint">The slider changes only the input preview. The bottom row shows what frozen vision can reconstruct when given the actual future.</p>
+</section>
+<section id="accuracy">
+<div class="row"><h2 id="title"></h2><small id="stamp"></small></div>
+<table>
+<thead><tr><th>Output</th><th id="primary"></th><th id="secondary"></th><th id="error"></th></tr></thead>
+<tbody></tbody>
+</table>
+<p class="hint">Accuracy counts object centers within two pixels at +8. The final column tracks mean absolute pixel error at the selected step on a 0–255 scale. Lower error is better.</p>
+</section>
+<footer class="row"><p class="hint">The examples use eight fixed histories from each of four open recordings. Scores include all 1,024 histories in the selected world.</p><a href="#top">Back to top ↑</a></footer>
+</main>
+<script type="application/json" id="raw">__DATA__</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id),d=JSON.parse($("raw").textContent);
+const tick=$("tick"),sample=$("sample"),scrub=$("scrub");
+const digits=n=>Number(n).toLocaleString("en-US");
+let world="Discs",h=8,clock=null;
+const sprites=new Map();
+function load(text){
+  if(!sprites.has(text)){
+    const im=new Image();
+    im.src="data:image/png;base64,"+text;
+    sprites.set(text,im.decode().then(()=>im));
+  }
+  return sprites.get(text);
+}
+function paint(id,sheet,index){
+  const c=$(id);c.width=c.height=64;
+  c.getContext("2d").drawImage(sheet,64*index,0,64,64,0,0,64,64);
+}
+function add(where,text,action){
+  const b=document.createElement("button");b.textContent=text;b.onclick=action;$(where).appendChild(b);
+}
+function scores(){
+  const [a,b]=d.kinds[world],rows=d.scores[world];
+  $("title").textContent=world+" across 1,024 histories";
+  $("stamp").textContent=digits(tick.value)+" training ticks";
+  $("error").textContent="Error +"+h;
+  $("primary").textContent=a[0].toUpperCase()+a.slice(1)+" +8";
+  $("secondary").textContent=b[0].toUpperCase()+b.slice(1)+" +8";
+  const body=document.querySelector("tbody");body.replaceChildren();
+  for(const key of [tick.value,"vision"]){
+    rows[key].forEach((r,i)=>{
+      const title=(key==="vision"?"Vision":"Forecast")+" · "+(i?"1 frame":"4 frames");
+      const tr=body.insertRow();
+      tr.innerHTML='<th class="'+(i?'g1':'g4')+'">'+title+'</th>';
+      for(const k of [a,b])tr.insertCell().textContent=r.pct[k].toFixed(2)+"%";
+      tr.insertCell().textContent=r.errors[h-1].toFixed(3);
+    });
+  }
+}
+let revision=0;
+async function draw(){
+  const id=++revision,index=Number(sample.value),images=d.records[world];
+  const [obs,p,v]=await Promise.all([d.inputs[world][index],images[tick.value][index],images.vision[index]].map(load));
+  if(id!==revision)return;
+  for(const b of $("worlds").children)b.setAttribute("aria-pressed",b.textContent===world);
+  [...$("steps").children].forEach((b,i)=>b.setAttribute("aria-pressed",i+1===h));
+  $("count").textContent="Example "+(index+1)+" of "+d.rows.length;
+  $("inputNumber").textContent="Frame "+scrub.value;
+  $("frame").textContent=scrub.value+" / 24";
+  $("target").textContent="At +"+h;
+  for(const label of document.querySelectorAll(".ahead"))label.textContent="Forecast +"+h;
+  paint("observed",obs,scrub.value-1);paint("real",obs,23+h);
+  for(let i=0;i<2;i++){
+    paint("p"+i,p,i*8+h-1);paint("v"+i,v,i*8+h-1);
+  }
+  scores();
+}
+function stop(){
+  clearInterval(clock);clock=null;
+  $("play").textContent="▶ Play future";$("replay").textContent="▶ Play inputs";
+}
+function select(fn){
+  stop();fn();draw();
+}
+for(const w of Object.keys(d.kinds))add("worlds",w,()=>select(()=>world=w));
+for(let j=1;j<=8;j++)add("steps","+"+j,()=>select(()=>h=j));
+d.ticks.forEach(t=>tick.add(new Option(digits(t),t)));
+tick.value=d.ticks.at(-1);
+d.rows.forEach((row,i)=>sample.add(new Option("History "+digits(row+1),i)));
+$("next").onclick=()=>select(()=>sample.value=(Number(sample.value)+1)%d.rows.length);
+$("prev").onclick=()=>select(()=>sample.value=(Number(sample.value)+d.rows.length-1)%d.rows.length);
+tick.onchange=sample.onchange=scrub.oninput=()=>{stop();draw()};
+function play(button,next,ms){
+  const pause=button.textContent.includes("Pause");stop();
+  if(pause)return;
+  button.textContent="Ⅱ Pause";
+  const step=()=>{next();draw()};
+  step();clock=setInterval(step,ms);
+}
+$("play").onclick=()=>play($("play"),()=>h=h%8+1,480);
+$("replay").onclick=()=>play($("replay"),()=>scrub.value=Number(scrub.value)%24+1,130);
+draw();
+</script>
+</body></html>

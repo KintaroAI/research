@@ -703,3 +703,7 @@ A full router that could refuse mismatches held D at 88.05% but rejected all 47,
 ## vm-00393 · Can two Transformers divide a forecast by region?
 
 [Report](../00393-patchvote/README.md). Use patchvote.py to test ten frozen Transformers on frames 17–24 after seeing the first 16. The two best by whole-image error compete on 8 × 8 or 16 × 16 tiles, with a fixed map over all eight future steps. The runner-up won a third of letter patches and almost half of motion patches. None of the spatial methods met the planned two-point gain with four wins in six checks on letters, food or ball. Blending by global error helped letters but lost 5.01 points on ball. Letting all ten compete per patch hurt every skill. The map might lag moving objects. This test did not train local experts or reproduce the live pair.
+
+## vm-00394 · Does finer future timing help moving objects?
+
+[Report](../00394-motiontime/README.md). Use motiontime.py for 24k continuations on the Discs and Breakout streams. The original T8 and T10 see identical inputs under both output formats. motiontime_scores.py checks exact object counts, recording splits and misses. One frame per grid gave lower pixel MAE at every horizon, yet lost on both primary measures at every late check. The one-frame round trip preserved all food targets but only 87.16% of the balls. Ball prediction already dropped to zero after conversion. This is a test of adapting the original model to new packing, with no conclusion about training from scratch.
