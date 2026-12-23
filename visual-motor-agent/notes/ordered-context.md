@@ -719,3 +719,7 @@ A full router that could refuse mismatches held D at 88.05% but rejected all 47,
 ## vm-00397 · Does the right training weight need to land on the right patch?
 
 [Report](../00397-tilemix/README.md). Use tilemix.py with study 397 and the authenticated vm-00396 logs. The control preserves the exact multiset of both models' weights on each step and redistributes it across 64 tiles. The original placement raised ball accuracy by 2.19 points over shuffled placement using the same fixed patch selector. It also helped T10 alone. Discs failed the two-point test. The shuffle changes spatial correlations and the distribution after latent pooling. A spatial shift control could preserve more of that structure.
+
+## vm-00398 · Does stronger competition improve motion prediction?
+
+[Report](../00398-tileratio/README.md). Use tilemix.py with study 398 and vm-00396 controls. At 100/0 a model that loses everywhere would skip the entire update, including its AdamW clock. Neither model missed an update. T10 alone reached 32.22% ball accuracy. On Discs both predictors deteriorated, and the combined 5.44% food score fell below either individual score. Stronger competition passed the planned tests for Breakout only. Inspect forecast disagreement and boundaries before increasing competition in a shared system.
