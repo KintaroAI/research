@@ -1,6 +1,6 @@
 # vm-00388 · Choosing by pixel error recovered a narrow miss on A
 
-**Complete, pending tag · 2026-12-22.** [Plan](../tasks/00403-readfive.md) · [Readers](../dev/readfive.py) · [Audit](../dev/readfive_check.py) · [Movie](../dev/readfive_media.py) · [Makefile](Makefile)
+**Complete · 2026-12-22.** Source `exp/vm-00388` · [Plan](../tasks/00403-readfive.md) · [Readers](../dev/readfive.py) · [Audit](../dev/readfive_check.py) · [Movie](../dev/readfive_media.py) · [Makefile](Makefile)
 
 Reusing the exact same forecasts, the pixel-only reader passed all six runs. The original combined error passed five, and latent error alone passed four. The deciding improvement cleared the A floor by just 40 letters out of 14,336. The second difficult case got slightly worse.
 
@@ -78,6 +78,8 @@ make test run
 ```
 
 This is a CPU-only analysis. The comparison uses summary.json, the state and test files, and all cached forecasts from both policies. The age diagnostics use the forced models' pairs.ages entries in the original tests.
+
+A clean export of `exp/vm-00388` matched the source manifest and passed 26 tests. We checked the reproduction commands and regenerated the chart and video byte for byte from the audited results. This tag check used the saved measurements.
 
 ## Next
 
