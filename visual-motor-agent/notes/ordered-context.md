@@ -631,3 +631,7 @@ A full router that could refuse mismatches held D at 88.05% but rejected all 47,
 ## vm-00375 · A pause after a handoff skips mixed windows but still loses skills
 
 [Report](../00375-livepause/README.md). The writer can stay in place through a change. Waiting until the decision changes can also miss the damaging updates. Both policies continued to make every forecast. The first skips were at 48 and 624.
+
+## vm-00376 · Pausing after a large error protected the bank on one recording
+
+[Report](../00376-livecool/README.md). Both policies skipped mostly windows across a change. Quarter skipped 1,925 mixed and 140 pure updates. T3 recovered A after dropping to 52.23%. T3, T1 and T5 could cover the three skills across the final checks. The threshold 0.10 was chosen using this stream.

@@ -11,6 +11,8 @@ How to work here: [`CLAUDE.md`](CLAUDE.md) · Options, tools and pitfalls by lin
 
 ## Current state (2026-12-22)
 
+[vm-00376](00376-livecool/README.md) tested a seven-tick pause after large observed losses on the unannounced stream
+
 [vm-00375](00375-livepause/README.md) tested the earlier pause on five full Transformers competing on real forecasts
 
 [vm-00374](00374-alarmgap/README.md) tested preserving both original writers through 240k motion ticks using two switching margins
@@ -1007,6 +1009,7 @@ of, reward. Then test whether that knowledge helps it learn the task.
 | [00373](00373-liveagain/README.md) | Check live prediction-error routing on the other recording (task 00388). | Complete (2026-12-22, `exp/vm-00373`) | Greedy gave all 17,453 pure D updates to T1. A moved among models. Final joint was 84.49% and 85.15%, but Quarter fell short before the end. |
 | [00374](00374-alarmgap/README.md) | Protect both trained specialists through 240,000 motion ticks (task 00389). | Complete (2026-12-22, `exp/vm-00374`) | Ten passed the group requirements. Neither policy preserved both original specialists. Quarter recovered after D returned by training a fresh T4. |
 | [00375](00375-livepause/README.md) | Pause updates after a live handoff (task 00390). | Complete (2026-12-22, `exp/vm-00375`) | Mixed updates fell from 5,270 to 2,021 and 2,499. Greedy recovered A by 48k but still lost D earlier. Live letter scores also fell. |
+| [00376](00376-livecool/README.md) | Temporarily slow updates after an unusually large loss (task 00391). | Complete, pending tag (2026-12-22) | Quarter passed, with T1 taking all 17,440 pure D updates. No single model kept A throughout. Greedy lost A at 12k, 24k and 48k. |
 
 ## Open Questions
 
