@@ -1,6 +1,6 @@
 # vm-00383 · One update per decision and a switching margin passed all three streams
 
-**Complete, pending tag · 2026-12-22.** [Plan](../tasks/00398-oncefresh.md) · [Recording](../dev/oncefresh.py) · [Learning](../dev/liveonce.py) · [Audit](../dev/livefive_check.py) · [Movie](../dev/livefive_media.py) · [Makefile](Makefile)
+**Complete · 2026-12-22.** Source `exp/vm-00383` · [Plan](../tasks/00398-oncefresh.md) · [Recording](../dev/oncefresh.py) · [Learning](../dev/liveonce.py) · [Audit](../dev/livefive_check.py) · [Movie](../dev/livefive_media.py) · [Makefile](Makefile)
 
 With sparse Quarter on all three recordings the same model indices separated the new letter rule from the old one. T2 took over 99% of pure D updates. T3, T4 and T5 each stayed at or above 80% A on every reading. This pattern emerged under the 25% switching margin with 2,999 updates. No model had a reserved role.
 
@@ -136,6 +136,8 @@ make test run CARD=1
 ```
 
 Use the stream subdirectory from vm-00380. Its recording generator also verifies the input bytes.
+
+A clean export of `exp/vm-00383` matched the source manifest and passed 186 tests. We checked the reproduction commands and regenerated the chart and video byte for byte from the audited results. This tag check used the saved measurements.
 
 ## Next
 
