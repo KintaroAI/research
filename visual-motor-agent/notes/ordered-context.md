@@ -655,3 +655,7 @@ A full router that could refuse mismatches held D at 88.05% but rejected all 47,
 ## vm-00381 · One update per forecast transferred with a switching margin
 
 [Report](../00381-onceagain/README.md). Both policies used 2,999 gradients. Quarter reached 80% D only by 12k. Its T3, T4 and T5 all kept A above 86% despite very different update counts. The single Greedy group failure occurred at 24k and reflected which model supplied the answer.
+
+## vm-00382 · Delaying a sparse update by eight ticks still preserved the skills
+
+[Report](../00382-lateonce/README.md). Only the final training window had the same timing as the immediate control. The budget result is more robust than the identity of the winning expert on this movie. Both schedules still train at a fixed phase relative to choices.
