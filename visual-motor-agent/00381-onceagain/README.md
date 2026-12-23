@@ -1,6 +1,6 @@
 # vm-00381 · One update per forecast transferred with a switching margin
 
-**Complete, pending tag · 2026-12-22.** [Plan](../tasks/00396-onceagain.md) · [Recording](../dev/onceagain.py) · [Policy](../dev/liveonce.py) · [Audit](../dev/livefive_check.py) · [Movie](../dev/livefive_media.py) · [Makefile](Makefile)
+**Complete · 2026-12-22.** Source `exp/vm-00381` · [Plan](../tasks/00396-onceagain.md) · [Recording](../dev/onceagain.py) · [Policy](../dev/liveonce.py) · [Audit](../dev/livefive_check.py) · [Movie](../dev/livefive_media.py) · [Makefile](Makefile)
 
 Quarter passed on a second recording, with three individual models keeping A above 86% throughout. Greedy also had a model that retained A. At 24k its reader chose another model for 128 of 896 A questions and fell to 77.19%. The best forced predictor reached 87.90%.
 
@@ -127,6 +127,8 @@ make test run CARD=1
 ```
 
 The control is used only for the prefix verification.
+
+A clean export of `exp/vm-00381` matched the source manifest and passed 183 tests. We checked the reproduction commands and regenerated the chart and video byte for byte from the audited results. This tag check used the saved measurements.
 
 ## Next
 
