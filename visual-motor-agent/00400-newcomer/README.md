@@ -1,6 +1,6 @@
 # vm-00400 · Can a random newcomer earn training alongside four experienced Transformers?
 
-**Complete, pending tag · 2026-12-23.** [Plan](../tasks/00415-newcomer.md) · [Inputs](../dev/newcomer_inputs.py) · [Starting weights](../dev/newcomer.py) · [Contest](../dev/tencontest.py) · [Checks](../dev/newcomer_check.py) · [Probes](../dev/newcomer_eval.py) · [Analysis](../dev/newcomer_scores.py) · [Media](../dev/newcomer_media.py) · [Makefile](Makefile)
+**Complete · 2026-12-23.** Source `exp/vm-00400` · [Plan](../tasks/00415-newcomer.md) · [Inputs](../dev/newcomer_inputs.py) · [Starting weights](../dev/newcomer.py) · [Contest](../dev/tencontest.py) · [Checks](../dev/newcomer_check.py) · [Probes](../dev/newcomer_eval.py) · [Analysis](../dev/newcomer_scores.py) · [Media](../dev/newcomer_media.py) · [Makefile](Makefile)
 
 **The fifth predictor trained, briefly.** New earned a seat in 11 of 1,199 challenges and took 208 of 119,938 updates (0.173%). It never held a seat longer than 32 ticks. All four pretrained models continued training in every cycle and took 99.83% of updates together. New finished near its starting accuracy on all three worlds.
 
@@ -161,6 +161,8 @@ make test run CARD=1
 ```
 
 Training used the 4090 and the independent open forecasts used the 3090 in PCI bus order. The original evaluation followed completed training checkpoints. The Makefile runs the same stages sequentially. The archive holds the complete stream, optimizer snapshots, training trace, selected live forecasts and open predictions.
+
+A clean export of `exp/vm-00400` matched the source manifest and passed 56 tests. We checked the reproduction commands and regenerated the chart and video byte for byte from the audited results. This tag check used the saved measurements.
 
 ## Next
 
