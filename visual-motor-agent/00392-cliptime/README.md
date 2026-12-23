@@ -1,6 +1,6 @@
 # vm-00392 · One future frame per grid improved letter prediction
 
-**Complete, pending tag · 2026-12-22.** [Plan](../tasks/00407-cliptime.md) · [Model](../dev/cliptime.py) · [Forecasts](../dev/cliptime_eval.py) · [Scoring](../dev/cliptime_scores.py) · [Images](../dev/cliptime_media.py) · [Makefile](Makefile)
+**Complete · 2026-12-22.** Source `exp/vm-00392` · [Plan](../tasks/00407-cliptime.md) · [Model](../dev/cliptime.py) · [Forecasts](../dev/cliptime_eval.py) · [Scoring](../dev/cliptime_scores.py) · [Images](../dev/cliptime_media.py) · [Makefile](Makefile)
 
 **One frame per grid raised +7 letter accuracy from 86.28% to 95.36%.** Where the original four-frame group had to contain two different boards, it raised the score from 67.99% to 89.19%. Both smaller formats beat the four-frame reference on these cases at every late checkpoint. Only the one-frame version also improved the fraction of completely correct boards.
 
@@ -122,6 +122,8 @@ make test run CARD=1
 ```
 
 The original training used CARD=1 (4090) and evaluation EVAL_CARD=0 (3090) in PCI bus order. The `g4`, `g2` and `g1` folders contain the ten snapshots per model, final optimizer moments, losses, predictions and visual controls. The summary includes every score by view and horizon.
+
+A clean export of `exp/vm-00392` matched the source manifest and passed 9 tests. We checked the reproduction commands and regenerated the chart and video byte for byte from the audited results. This tag check used the saved measurements.
 
 ## Next
 

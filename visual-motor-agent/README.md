@@ -1057,7 +1057,7 @@ of, reward. Then test whether that knowledge helps it learn the task.
 | [00389](00389-livecost/README.md) | Count the cost of a change of world in delivered predictions (task 00404). | Complete (2026-12-22, `exp/vm-00389`) | Pixel-only selection helped one of six runs. Mixed windows accounted for 90.58–96.74% of the gap to choosing the best whole forecast in hindsight. |
 | [00390](00390-lagfive/README.md) | Does eight-tick-old feedback explain transition costs? (task 00405). | Complete (2026-12-22, `exp/vm-00390`) | Immediate feedback cut error after a change in the inputs by 52.57% for Greedy and 49.62% for Quarter. Overall error fell by 12.49% and 12.07%. |
 | [00391](00391-tencontest/README.md) | Do two active predictors stay in power over a million ticks? (task 00406). | Complete (2026-12-22, `exp/vm-00391`) | Ten from scratch, two train every tick. Over the final 180k, T4/T6/T8/T10 took 95.93% of updates. T4 letters 75.26%, T10 ball 22.39%. No repeated food pass. |
-| [00392](00392-cliptime/README.md) | Are letters lost when four future frames share one code? (task 00407). | Complete, pending tag (2026-12-22) | After 24k A ticks per format, six late checks averaged 86.28%, 91.64% and 95.36% on letters at +7 with four, two and one future frames per grid. One cost 4× the output storage. |
+| [00392](00392-cliptime/README.md) | Are letters lost when four future frames share one code? (task 00407). | Complete (2026-12-22, `exp/vm-00392`) | After 24k A ticks per format, six late checks averaged 86.28%, 91.64% and 95.36% on letters at +7 with four, two and one future frames per grid. One cost 4× the output storage. |
 
 ## Open Questions
 
