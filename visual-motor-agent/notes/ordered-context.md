@@ -651,3 +651,7 @@ A full router that could refuse mismatches held D at 88.05% but rejected all 47,
 ## vm-00380 · On a new recording, a short pause protected A while another model learned D
 
 [Report](../00380-freshfive/README.md). The pause skipped 1,940 mixed and 258 pure updates, with a significant early acquisition cost. D only just cleared 80% at 24k. Both treatments passed every late check and had similar live letter accuracy. This third movie shares the same generator and open probes.
+
+## vm-00381 · One update per forecast transferred with a switching margin
+
+[Report](../00381-onceagain/README.md). Both policies used 2,999 gradients. Quarter reached 80% D only by 12k. Its T3, T4 and T5 all kept A above 86% despite very different update counts. The single Greedy group failure occurred at 24k and reflected which model supplied the answer.
