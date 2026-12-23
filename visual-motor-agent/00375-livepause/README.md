@@ -1,6 +1,6 @@
 # vm-00375 · A pause after a handoff skips mixed windows but still loses skills
 
-**Complete, pending tag · 2026-12-22.** [Plan](../tasks/00390-livepause.md) · [Policy](../dev/livepause.py) · [Training](../dev/livefive.py) · [Audit](../dev/livefive_check.py) · [Prefix](../dev/livefive_replay.py) · [Movie](../dev/livefive_media.py) · [Makefile](Makefile)
+**Complete · 2026-12-22.** Source `exp/vm-00375` · [Plan](../tasks/00390-livepause.md) · [Policy](../dev/livepause.py) · [Training](../dev/livefive.py) · [Audit](../dev/livefive_check.py) · [Prefix](../dev/livefive_replay.py) · [Movie](../dev/livefive_media.py) · [Makefile](Makefile)
 
 Neither policy passed. Delaying updates for 31 ticks after a switch removed more than half the mixed windows in both runs. Yet Greedy fell to 1.31% D at 12k, and Quarter fell to 4.25% joint at 36k. Both looked considerably better at the end.
 
@@ -119,6 +119,8 @@ make test run CARD=1
 ```
 
 The control supplies only the prefix verification. Neither training run reads a control trace.
+
+A clean export of `exp/vm-00375` matched the source manifest and passed 184 tests. We checked the reproduction commands and regenerated the chart and video byte for byte from the audited results. This tag check used the saved measurements.
 
 ## Next
 
