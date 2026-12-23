@@ -1,6 +1,6 @@
 # vm-00376 · Pausing after a large error protected the bank on one recording
 
-**Complete, pending tag · 2026-12-22.** [Plan](../tasks/00391-livecool.md) · [Policy](../dev/livecool.py) · [Learning](../dev/livefive.py) · [Audit](../dev/livefive_check.py) · [Prefix](../dev/livefive_replay.py) · [Movie](../dev/livefive_media.py) · [Makefile](Makefile)
+**Complete · 2026-12-22.** Source `exp/vm-00376` · [Plan](../tasks/00391-livecool.md) · [Policy](../dev/livecool.py) · [Learning](../dev/livefive.py) · [Audit](../dev/livefive_check.py) · [Prefix](../dev/livefive_replay.py) · [Movie](../dev/livefive_media.py) · [Makefile](Makefile)
 
 Quarter passed every scheduled requirement, with a minimum joint score of 85.48% at the last three checks. One model learned D and kept it. Access to A passed from one model to another. No single model held A above 80% throughout. Greedy still lost A.
 
@@ -124,6 +124,8 @@ make test run CARD=1
 ```
 
 Only the prefix comparison reads the control outputs.
+
+A clean export of `exp/vm-00376` matched the source manifest and passed 187 tests. We checked the reproduction commands and regenerated the chart and video byte for byte from the audited results. This tag check used the saved measurements.
 
 ## Next
 
