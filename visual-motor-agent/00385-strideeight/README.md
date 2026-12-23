@@ -1,6 +1,6 @@
 # vm-00385 · Consecutive eight-frame forecasts improved early D prediction on one recording
 
-**Complete, pending tag · 2026-12-22.** [Plan](../tasks/00400-strideeight.md) · [Schedule](../dev/strideeight.py) · [Policy](../dev/liveonce.py) · [Training](../dev/livefive.py) · [Audit](../dev/livefive_check.py) · [Movie](../dev/livefive_media.py) · [Makefile](Makefile)
+**Complete · 2026-12-22.** Source `exp/vm-00385` · [Plan](../tasks/00400-strideeight.md) · [Schedule](../dev/strideeight.py) · [Policy](../dev/liveonce.py) · [Training](../dev/livefive.py) · [Audit](../dev/livefive_check.py) · [Movie](../dev/livefive_media.py) · [Makefile](Makefile)
 
 Both policies passed. On exactly the live questions from the 16-tick schedule, D accuracy rose from 84.51% to 86.84% for Greedy and from 84.40% to 86.92% for Quarter. At 3k both were better on open D as well. Both first cleared the accuracy floors at the 6k reading.
 
@@ -133,6 +133,8 @@ make test run CARD=1
 ```
 
 The controls supply the initial check. The matching-time table uses the original scores plus the measured subset from this study.
+
+A clean export of `exp/vm-00385` matched the source manifest and passed 183 tests. We checked the reproduction commands and regenerated the chart and video byte for byte from the audited results. This tag check used the saved measurements.
 
 ## Next
 
