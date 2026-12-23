@@ -679,3 +679,7 @@ A full router that could refuse mismatches held D at 88.05% but rejected all 47,
 ## vm-00387 · One of five Transformers learned D while three kept A
 
 [Report](../00387-fiveatlas/README.md). The comparison includes 606 open readings, live forecasts, all assignments and the 240k absence. The sparse policy switched writers only 29 times in 7,508 consecutive pairs fully within one visit. Repeating four full tagged studies reproduced their outputs. These comparisons reuse the same pretraining and open questions.
+
+## vm-00388 · Choosing by pixel error recovered a narrow miss on A
+
+[Report](../00388-readfive/README.md). Reusing the three recordings from vm-00377, vm-00381 and vm-00383 held all learning fixed. Pixels redirected 36 histories to T4 on recording 321. All runs passed with that reader. Latent alone passed four. Every late check had a perfect individual predictor for each rule at display age four. At age zero even the best single model averaged below 19% on each rule. The full interactive comparison of training policies is in vm-00387.
