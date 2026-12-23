@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Can a newcomer earn training time? · VM 00400</title>
+<style>
+:root{--ink:#152e3d;--note:#49616f;--line:#d6e0e2;--green:#006b5c;--new:#a53d16;--warm:#fff1e5}
+*{box-sizing:border-box}
+body{margin:0;background:#f3f6f5;color:var(--ink);font:15px/1.45 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main,nav{width:min(94%,1170px);margin:auto}
+nav,.row,.tools{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+nav,.row{justify-content:space-between}
+header{background:var(--ink);font-size:14px;font-weight:650;color:white}
+header strong{letter-spacing:.07em}
+nav{padding:15px 0}
+a{color:var(--green)}
+header a{color:#bef0df;text-decoration:none}
+h1,h2,h3,p,figure{margin:0}
+h1,h2,h3{letter-spacing:-.034em;line-height:1.2}
+h1{font-size:clamp(26px,3.8vw,38px);margin:24px 0 8px}
+h2{font-size:21px}h3{font-size:17px}
+p,small,.hint{color:var(--note)}
+small,.hint{font-size:13px}
+section{border:1px solid var(--line);background:white;border-radius:13px;padding:19px;margin:15px 0}
+button,select{background:white;color:var(--ink);cursor:pointer;padding:7px 10px;min-height:34px;border:1px solid #bfcfd0;border-radius:7px;font:640 14px system-ui}
+button:hover,select:hover{border-color:var(--green);background:#e7f3ed}
+button:disabled{color:#819597;background:#f5f8f9;cursor:default}
+input{accent-color:var(--green);flex:1;min-width:70px}
+label{font-weight:640;font-size:14px}
+#headline{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin-top:18px}
+.number{background:var(--warm);padding:13px 17px;border-radius:9px}
+.number b{display:block;color:var(--new);font-size:24px}
+.number span{font-size:13px;font-weight:620;color:#844020}
+#bars{display:grid;grid-template-columns:54px minmax(0,1fr);align-items:center;gap:4px 8px;margin:17px 0}
+.track{display:grid;grid-template-columns:repeat(30,minmax(0,1fr));gap:2px}
+.track>*{min-width:0;height:23px;font-size:12px;padding:0;border:0;min-height:0;border-radius:2px}
+.track button{background:var(--color);color:white}
+.track .here{outline:2px solid var(--ink);outline-offset:0}
+.track span{background:var(--color)}
+.key{font-weight:720;font-size:14px;color:var(--c)}
+#cards,#squares{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin:16px 0}
+#squares{margin-top:10px}
+.square{border-radius:8px;text-align:center;padding:8px 2px;font-weight:750;background:#f1f4f5;border:2px solid transparent;color:var(--note)}
+.square small{display:block;color:inherit;font-weight:520}
+.square.on{background:var(--c);color:white}
+.square.trial{color:var(--c);background:white;border:2px dashed var(--c)}
+figure{text-align:center;min-width:0}
+figcaption{margin-bottom:6px;font-size:15px;color:var(--c);font-weight:700}
+canvas{display:block;width:100%;aspect-ratio:1;image-rendering:pixelated;max-width:185px;margin:0 auto 6px;border-radius:5px;background:#e5ecec}
+#result{background:#ebf6ef;border-radius:8px;padding:13px 15px}
+#progress{margin:11px 0;font-size:14px}
+#where{font-weight:670;padding:7px 10px;background:#e9f2f4;border-radius:7px}
+#stepper{margin:14px 0}
+#notice{color:var(--new)}
+table{border-collapse:collapse;margin:12px 0;width:100%;font-size:14px;text-align:right}
+th,td{padding:8px 6px;border-bottom:1px solid #e3e9e9}
+th:first-child{text-align:left}
+thead{color:var(--note);font-size:13px}
+td.best{font-weight:720;color:var(--green)}
+tr.new{background:var(--warm)}
+.split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:25px;margin-top:18px}
+#cycles{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:5px;margin:10px 0}
+#cycles button{padding:7px 0;font-size:14px}
+#cycles small{display:block;font-weight:470;font-size:12px}
+#cycles button.selected{background:#e8f2ed;border-color:var(--green)}
+#testCtrl{margin:12px 0}
+footer{margin:17px 0 34px}
+@media(max-width:980px){
+ .split{grid-template-columns:1fr;gap:10px}
+ h2{font-size:18px}body{font-size:14px}
+ section{padding:14px}
+ button,select{font-size:13px;padding:6px 8px}
+ #cycles{grid-template-columns:repeat(5,1fr)}
+ #cards,#squares{gap:7px}
+}
+@media(max-width:680px){
+ #headline{grid-template-columns:1fr 1fr}
+ .number{padding:9px 12px}.number b{font-size:21px}
+ #cards{grid-template-columns:repeat(6,minmax(0,1fr));row-gap:10px}
+ figure{grid-column:span 2}
+ figure:first-child,figure:last-child{grid-column:span 3;grid-row:1}
+ figcaption{font-size:13px}
+ table,thead,.key{font-size:12px}
+ th,td{padding:6px 2px}
+ #readings th,#readings td{font-size:11px;padding:6px 2px}
+ #bars{grid-template-columns:38px minmax(0,1fr);gap:3px}
+ .track{gap:1px}.track>*{font-size:9px}
+ small,.hint{font-size:12px}
+ .square small{font-size:11px}
+ #squares{gap:4px}.square{font-size:13px}
+ header{font-size:12px}
+}
+@media(max-width:460px){
+ section{padding:11px}
+ #readings thead{display:none}
+ #readings tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;padding:7px}
+ #readings td,#readings th{text-align:left;border:0;font-size:13px}
+ #readings td:before{display:block;content:attr(data-title);font-size:11px;color:var(--note);font-weight:500}
+ #readings th{grid-column:1/-1;padding:0}
+ table,thead{font-size:11px}
+ #squares{gap:2px}.square{padding:6px 0}.square small{font-size:10px}
+ .tools{gap:6px}
+}
+</style>
+</head>
+<body>
+<header><nav><strong>VISUAL MOTOR AGENT　/　00400</strong><div class="tools">
+<a href="#training">Updates ↓</a><a href="#open">Scores ↓</a><a href="videos/forecast.mp4">Video ↗</a><a href="images/accuracy.png">Chart ↗</a>
+</div></nav></header>
+<main>
+<h1>Can a newcomer earn training time?</h1>
+<p>Four experienced Transformers compete alongside <strong style="color:var(--new)">New</strong>, a randomly initialized model. Two learn every tick from tick 32. Every 16 ticks a third gets a trial.</p>
+<div id="headline"></div>
+<section>
+<div class="row"><h2>Who trained during each visit?</h2><span class="hint">60,000 ticks · 30 visits · 2,000 ticks each</span></div>
+<div id="bars"></div>
+<div class="row"><p class="hint">Select a visit. Darker cells mean more updates.</p><small>D = Discs B = Breakout A = Letters</small></div>
+</section>
+<section id="replay">
+<div class="row"><h2 id="where"></h2><div class="tools"><label>Visit <select id="visit"></select></label>
+<select id="filter" aria-label="Contest filter"></select></div></div>
+<div class="tools" id="stepper">
+<button id="play">▶ Play</button><button id="prev" aria-label="Previous contest">←</button><input id="position" min="0" value="0" type="range" aria-label="Contest"><button id="next" aria-label="Next contest">→</button>
+</div>
+<div class="row"><span id="index" class="hint"></span><span class="hint" id="mixed"></span></div>
+<div id="squares"></div>
+<div class="row" id="result"><h3 id="verdict"></h3><strong id="after"></strong></div>
+<div id="progress"></div>
+<p class="hint" id="notice"></p>
+<div id="cards"></div>
+<p class="hint">The numbers under each forecast are mean squared pixel errors over all eight frames × 1,000. Lower wins. The two learners train through the verdict tick. The outlined challenger only predicts and can start learning on the next tick if admitted.</p>
+</section>
+<section id="training">
+<div class="row"><h2>Trials and updates</h2><label>Period <select id="period"></select></label></div>
+<p style="margin-top:15px"><strong>New updates by 6,000-tick cycle</strong></p>
+<div id="cycles"></div>
+<p id="runs" class="hint"></p>
+<div class="split"><div><h3>Changes of pair</h3>
+<table><thead><tr><th>World</th><th>Top pair</th><th>Share</th><th>Switches</th><th>New<br>updates</th></tr></thead><tbody id="pairs"></tbody></table>
+<p class="hint">Pair frequency counts contests before the decision. A switch admits a challenger. World follows the last target tick. Mixed windows span two worlds and also count in the world rows.</p></div>
+<div><div class="row"><h3>Model activity</h3><select id="world" aria-label="World for activity"></select></div>
+<table><thead><tr><th>Model</th><th>Updates</th><th>Share</th><th>Trials</th><th>Entered</th><th>First</th></tr></thead><tbody id="usage"></tbody></table>
+<p id="usageNote" class="hint"></p></div></div>
+</section>
+<section id="open">
+<div class="row"><h2>Open tests</h2><div class="tools"><button id="backSave" aria-label="Previous checkpoint">←</button><label>Tick <select id="save"></select></label><button id="nextSave" aria-label="Next checkpoint">→</button></div></div>
+<div class="hint" id="testCtrl"></div>
+<table id="readings"><thead><tr><th>Predictor</th><th>Updates</th><th>A +7</th><th>Food +8</th><th>Poison +8</th><th>Ball +8</th><th>Paddle +8</th></tr></thead><tbody></tbody></table>
+<p class="hint">Percent correct. A counts exact letters. Motion requires centers within two pixels. Green marks the best individual accuracy. Pair mean averages the selected two. Suffix choice selects one of all five by errors on observed frames 17–24. Copy repeats the last image.</p>
+</section>
+<footer class="row"><small>One initialization and one stream. All five start with fresh optimizers. Vision stays frozen.</small><a href="#top">Back to top ↑</a></footer>
+</main>
+<script type="application/json" id="raw">__DATA__</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id),d=JSON.parse($("raw").textContent);
+const fmt=v=>Number(v).toLocaleString("en-US"),sum=x=>x.reduce((a,b)=>a+b,0),pct=(x,n)=>n?(100*x/n).toFixed(2)+"%":"—";
+const names=d.names,pair=x=>x.map(i=>names[i]).join(" + "),saved=new Set(d.samples);
+const full=d.stats[0].all,period=$("period"),filter=$("filter"),position=$("position"),save=$("save");
+const which=j=>Math.floor((d.ticks[j]-1)/2000);
+let timer=null,choices=[],rev=0;
+const list=(where,labels)=>labels.forEach((s,j)=>where.add(new Option(s,j)));
+const badge=i=>'<span class="key" style="--c:'+d.colors[i]+'">'+names[i]+'</span>';
+$("headline").innerHTML=["New trials","Admissions","New updates","Last update"].map((text,i)=>{
+ const n=[full.offers[4],full.entered[4],full.steps[4],d.runs.at(-1)?.[1]][i];
+ return '<div class="number"><span>'+text+'</span><b>'+(n===undefined?"None":fmt(n))+'</b></div>';
+}).join("");
+function visitName(j){return (j+1)+" · "+d.worlds[j%3]}
+list($("visit"),d.visits.map((_,j)=>visitName(j)));
+for(let i=-1;i<5;i++){
+ const label=document.createElement("span"),track=document.createElement("div");track.className="track";
+ label.innerHTML=i<0?'<small>Visit</small>':badge(i);
+ d.visits.forEach((r,j)=>{
+  const el=document.createElement(i<0?"button":"span");
+  if(i<0){
+   el.textContent="DBA"[j%3];el.style.setProperty("--color",d.tones[j%3]);el.setAttribute("aria-label",visitName(j));
+  }else{
+   const v=Math.sqrt(2*r.steps[i]/sum(r.steps));
+   const rgb=[1,3,5].map(n=>Math.round((1-v)*243+v*parseInt(d.colors[i].slice(n,n+2),16)));
+   el.style.setProperty("--color","rgb("+rgb.join(",")+")");
+  }
+  el.onclick=()=>jumpVisit(j);
+  el.title=visitName(j)+(i<0?"":" · "+names[i]+" · "+fmt(r.steps[i])+" updates");
+  track.appendChild(el);
+ });
+ $("bars").append(label,track);
+}
+const all=d.ticks.map((_,j)=>j);
+const sets=[
+ ["Saved forecasts",d.samples],["All contests",all],
+ ["Pair changes",all.filter(j=>d.after[j].includes(d.ids[j][2]))],
+ ["New trials",all.filter(j=>d.ids[j][2]===4)],
+ ["New admissions",all.filter(j=>d.ids[j][2]===4&&d.after[j].includes(4))],
+ ["New learning",all.filter(j=>d.ids[j].slice(0,2).includes(4))]
+];
+sets.forEach(([title,rows],i)=>{
+ const option=new Option(title+" ("+fmt(rows.length)+")",i);option.disabled=!rows.length;filter.add(option);
+});
+function stop(){clearInterval(timer);timer=null;$("play").textContent="▶ Play"}
+function choose(i,tick=0){
+ stop();filter.value=i;choices=sets[i][1];position.max=choices.length-1;
+ const n=choices.findIndex(j=>d.ticks[j]>=tick);
+ position.value=n<0?choices.length-1:n;draw();
+}
+function jumpVisit(v){choose(0,v*2000+1)}
+function move(delta){position.value=(+position.value+delta+choices.length)%choices.length;draw()}
+filter.onchange=()=>choose(+filter.value);
+$("visit").onchange=()=>jumpVisit(+$("visit").value);
+$("prev").onclick=()=>{stop();move(-1)};
+$("next").onclick=()=>{stop();move(1)};
+position.oninput=()=>{stop();draw()};
+$("play").onclick=()=>{
+ if(timer){stop();return}
+ $("play").textContent="Ⅱ Pause";timer=setInterval(()=>move(1),650);
+};
+async function draw(){
+ const id=++rev,j=choices[+position.value],v=which(j),t=d.ticks[j],ids=d.ids[j],next=d.after[j];
+ const admitted=next.includes(ids[2]),sample=saved.has(j);
+ $("visit").value=v;
+ document.querySelectorAll(".track").forEach(e=>[...e.children].forEach((cell,i)=>cell.classList.toggle("here",i===v)));
+ $("where").textContent=d.worlds[v%3]+" · Tick "+fmt(t);
+ $("index").textContent=fmt(+position.value+1)+" of "+fmt(choices.length)+" selected · Contest "+fmt(j+1)+" of "+fmt(all.length);
+ $("mixed").textContent=(t-1)%2000<31?"Window spans two worlds":"All 32 frames in one world";
+ $("squares").innerHTML=names.map((name,i)=>{
+   const k=ids.indexOf(i),on=k===0||k===1,trial=k===2;
+   return '<div class="square '+(on?"on":trial?"trial":"")+'" style="--c:'+d.colors[i]+'">'+name+'<small>'+(on?"Learner":trial?"Trial":"Idle")+'</small><small>'+fmt(d.totals[j][i])+'</small></div>';
+ }).join("");
+ $("verdict").textContent=admitted?names[ids[2]]+" replaces "+names[ids.slice(0,2).find(i=>!next.includes(i))]:ids[0]!==next[0]?"Same pair, ranks reversed":"Both learners stay";
+ $("after").textContent=(t===60000?"Final selection":"Next pair")+" · "+pair(next);
+ $("progress").textContent="New so far · Trials "+fmt(d.tried[j])+" · Admissions "+fmt(d.admitted[j])+" · Updates "+fmt(d.totals[j][4]);
+ $("notice").textContent=sample?"": "Only the errors were kept for this contest. Choose Saved forecasts to see predictions.";
+ if(t===60000)$("notice").textContent+=" The final selection gets no further updates.";
+ const img=new Image();img.src="data:image/png;base64,"+d.images[j];await img.decode();
+ if(id!==rev)return;
+ const colors=["#49616f",...ids.map(k=>d.colors[k]),"#152e3d"];
+ const cap=["Last input",...ids.map(k=>names[k]),"Truth +8"];
+ const foot=["Tick "+fmt(t-8),...d.errors[j].map(e=>(e*1000).toFixed(4)),"Tick "+fmt(t)];
+ $("cards").replaceChildren();
+ cap.forEach((name,i)=>{
+  const fig=document.createElement("figure"),c=document.createElement("canvas");c.width=c.height=64;
+  fig.style.setProperty("--c",colors[i]);
+  fig.innerHTML="<figcaption>"+name+"</figcaption>";
+  if(sample||i===0||i===4)c.getContext("2d").drawImage(img,-(sample?i:i/4)*64,0);
+  else{
+   const g=c.getContext("2d");g.fillStyle="#526876";g.textAlign="center";g.font="9px system-ui";g.fillText("No image",32,34);
+  }
+  fig.appendChild(c);fig.insertAdjacentHTML("beforeend","<small>"+foot[i]+"</small>");$("cards").appendChild(fig);
+ });
+}
+list(period,["All ticks","Last 18,000",...d.stats.slice(2).map((r,i)=>"Cycle "+(i+1)+" · "+r.start/1000+"–"+r.end/1000+"k")]);
+list($("world"),["All worlds",...d.worlds,"Mixed windows"]);
+d.stats.slice(2).forEach((r,j)=>{
+ const b=document.createElement("button");b.innerHTML=fmt(r.all.steps[4])+"<small>"+r.end/1000+"k</small>";
+ b.onclick=()=>{period.value=j+2;summary()};$("cycles").appendChild(b);
+});
+function summary(){
+ const s=d.stats[period.value],rows=[s.all,...s.worlds,s.mixed],run=d.runs.length?Math.max(...d.runs.map(([a,b])=>b-a+1)):0;
+ $("runs").textContent="Across the full run, New had "+d.runs.length+" uninterrupted runs of updates. Longest run · "+fmt(run)+" ticks. Labels show cycle end ticks.";
+ [...$("cycles").children].forEach((b,i)=>b.classList.toggle("selected",i+2===+period.value));
+ $("pairs").innerHTML=rows.map((r,i)=>{
+  const top=r.pairs[0];
+  return "<tr><th>"+["All",...d.worlds,"Mixed"][i]+"</th><td>"+(top?pair(top[0]):"—")+"</td><td>"+(top?pct(top[1],r.trials):"—")+"</td><td>"+fmt(r.switches)+"</td><td>"+fmt(r.steps[4])+"</td></tr>";
+ }).join("");
+ const a=rows[$("world").value],n=sum(a.steps);
+ $("usage").innerHTML=names.map((key,j)=>'<tr class="'+(j===4?"new":"")+'"><th>'+badge(j)+'</th><td>'+fmt(a.steps[j])+'</td><td>'+pct(a.steps[j],n)+'</td><td>'+fmt(a.offers[j])+'</td><td>'+fmt(a.entered[j])+'</td><td>'+fmt(a.first[j])+'</td></tr>').join("");
+ $("usageNote").textContent=fmt(n)+" updates · "+fmt(a.trials)+" contests · "+fmt(a.flipped)+" rank reversals. First counts the lowest error among all three contenders.";
+}
+period.onchange=$("world").onchange=summary;
+list(save,d.checks.map(x=>fmt(x.tick)));save.value=d.checks.length-1;
+function checkpoint(){
+ const s=d.checks[save.value];
+ $("backSave").disabled=+save.value===0;$("nextSave").disabled=+save.value===d.checks.length-1;
+ $("testCtrl").textContent=s.tick?"Selected after tick "+fmt(s.tick)+" · "+pair(s.active):"Initial weights, before the opening selection";
+ const high=d.keys.map((_,i)=>Math.max(...s.forced.map(row=>row[i])));
+ const headings=["A","Food","Poison","Ball","Paddle"];
+ document.querySelector("#readings tbody").innerHTML=[...s.forced,s.pair,s.auto,s.copy].map((row,j)=>{
+   const label=j<5?badge(j):["Pair mean","Suffix choice","Copy"][j-5];
+   return '<tr class="'+(j===4?"new":"")+'"><th>'+label+'</th><td data-title="Updates">'+(j<5?fmt(s.steps[j]):"—")+'</td>'+headings.map((k,i)=>'<td data-title="'+k+'" class="'+(j<5&&row[i]===high[i]?"best":"")+'">'+(row?row[i].toFixed(2)+"%":"—")+'</td>').join("")+"</tr>";
+ }).join("");
+}
+save.onchange=checkpoint;
+$("backSave").onclick=()=>{save.selectedIndex--;checkpoint()};
+$("nextSave").onclick=()=>{save.selectedIndex++;checkpoint()};
+choose(0);summary();checkpoint();
+</script>
+</body></html>

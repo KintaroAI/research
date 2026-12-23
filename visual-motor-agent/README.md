@@ -9,7 +9,9 @@ Plan: [`../visual_motor_learning_plan.md`](../visual_motor_learning_plan.md) · 
 [`ARCHITECTURE.md`](ARCHITECTURE.md) · The model as built: [`ARCHITECTURE_REVIEW.md`](ARCHITECTURE_REVIEW.md) ·
 How to work here: [`CLAUDE.md`](CLAUDE.md) · Options, tools and pitfalls by line of work: [`notes/`](notes/)
 
-## Current state (2026-12-22)
+## Current state (2026-12-23)
+
+[vm-00400](00400-newcomer/README.md) tested a randomly initialized Transformer against four that each trained on all three worlds. The incumbents took 99.83% of updates. The newcomer earned 11 short stays and never trained on a continuous A board. [Replay the 3,748 contests](/home/user/data/research/visual-motor-agent/exp_00400/comparison.html).
 
 [vm-00399](00399-tilelife/README.md) alternated 12 Discs and 12 Breakout visits with weights and optimizer state carried through every switch. The 75/25 pair was more accurate on the ball after Discs. Both pairs improved on average while away from each world. [Explore all 24 visits](/home/user/data/research/visual-motor-agent/exp_00399/comparison.html).
 
@@ -1079,6 +1081,7 @@ of, reward. Then test whether that knowledge helps it learn the task.
 | [00397](00397-tilemix/README.md) | Does learning need the correct spatial map? (task 00412). | Complete (2026-12-22, `exp/vm-00397`) | The 75/25 map beat Shuffled by 2.19 points on ball (6/6) and 0.20 on food (3/6). T10 alone gained 2.95 points on ball. Same histogram per update, different placement. |
 | [00398](00398-tileratio/README.md) | Does stronger competition improve motion prediction? (task 00413). | Complete (2026-12-22, `exp/vm-00398`) | Against 75/25, ball gained 2.47 points with 90/10 and 4.16 with 100/0. Food lost 6.81 and 15.20. Both models won tiles on every step. |
 | [00399](00399-tilelife/README.md) | Does competitive patch learning reduce forgetting across switches? (task 00414). | Complete (2026-12-22, `exp/vm-00399`) | Over the last six complete gaps, Local gained 2.50 points on ball after Discs, including 1.26 already present before Discs. The retention difference was +1.24 on ball and −0.09 on food. Neither cleared two points. |
+| [00400](00400-newcomer/README.md) | Can a randomly initialized Transformer earn training alongside four experienced ones? (task 00415). | Complete, pending tag (2026-12-23) | With worlds alternating every 2k for 60k, New earned a seat in 11 of 1,199 challenges. It received 96 updates on Discs, 64 on Breakout and 48 across A board cuts. All four pretrained models kept training in every cycle. |
 
 ## Open Questions
 

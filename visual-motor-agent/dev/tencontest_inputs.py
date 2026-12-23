@@ -26,16 +26,18 @@ def check_pages(boards, visible):
         raise ValueError("Overlapping letter rotations")
 
 
-def letters(target):
+def letters(target, first=FIRST, previous=()):
     per_visit = target.shape[1] // X.LENGTH
     count = len(target) * per_visit
-    boards = np.stack([X.grid("A", FIRST+i) for i in range(count)])
+    boards = np.stack([X.grid("A", first+i) for i in range(count)])
     visible = X.exam("A")["history"][0, :, -1]
     check_pages(boards, visible)
+    if previous:
+        check_pages(boards, np.stack([X.grid("A", i) for i in previous]))
     for i in range(count):
         j, k = divmod(i, per_visit)
-        target[j, k*X.LENGTH:(k+1)*X.LENGTH] = X.render(X.episode("A", FIRST+i))
-    return dict(seed_prefix=[241, 1], first=FIRST, boards=count, ticks_per_board=X.LENGTH,
+        target[j, k*X.LENGTH:(k+1)*X.LENGTH] = X.render(X.episode("A", first+i))
+    return dict(seed_prefix=[241, 1], first=first, boards=count, ticks_per_board=X.LENGTH,
                 open_boards=len(visible), disjoint_up_to_rotation=True)
 
 
@@ -64,12 +66,12 @@ def overlaps(visit, histories):
     return hits
 
 
-def motion(target, env, histories, open_seeds):
+def motion(target, env, histories, open_seeds, seed_start=SEED):
     """Replace entire visits if their rendering includes an open input, never a target."""
     pending = np.arange(len(target))
     batches = []
     while len(pending):
-        seed = SEED+len(batches)
+        seed = seed_start+len(batches)
         if seed in open_seeds or len(batches) > 16:
             raise ValueError("Cannot draw fresh training visits")
         batch = target if not batches else np.empty((len(pending), *target.shape[1:]), np.uint8)
@@ -84,24 +86,25 @@ def motion(target, env, histories, open_seeds):
                 retained_matches=0)
 
 
-def prepare(out):
+def prepare(out, *, visits_count=VISITS, seed=SEED, first=FIRST, previous=()):
     import cross_discs
     import fourth_eval
 
     out.mkdir(parents=True, exist_ok=True)
     if (out/"frames.npy").exists() or (out/"inputs.json").exists():
         raise FileExistsError("Choose a fresh tape folder")
+    ticks = visits_count*VISIT
     frames = np.lib.format.open_memmap(out/"frames.npy", mode="w+", dtype=np.uint8,
-                                        shape=(TICKS, 64, 64))
-    visits = frames.reshape(VISITS, VISIT, 64, 64)
+                                        shape=(ticks, 64, 64))
+    visits = frames.reshape(visits_count, VISIT, 64, 64)
     env = cadence_tape.environments()
-    meta = dict(ticks=TICKS, visits=VISITS, visit_ticks=VISIT, order=ORDER)
+    meta = dict(ticks=ticks, visits=visits_count, visit_ticks=VISIT, order=ORDER)
     print("Generating Discs", flush=True)
-    meta["Discs"] = motion(visits[::3], env["discs"], cross_discs.cases()[0], cross_discs.OPEN)
+    meta["Discs"] = motion(visits[::3], env["discs"], cross_discs.cases()[0], cross_discs.OPEN, seed)
     print("Generating Breakout", flush=True)
-    meta["Breakout"] = motion(visits[1::3], env["court"], fourth_eval.visible(), fourth_eval.FRAMES)
+    meta["Breakout"] = motion(visits[1::3], env["court"], fourth_eval.visible(), fourth_eval.FRAMES, seed)
     print("Generating A", flush=True)
-    meta["A"] = letters(visits[2::3])
+    meta["A"] = letters(visits[2::3], first, previous)
     frames.flush()
     meta["sha256"] = hashlib.sha256(frames).hexdigest()
     (out/"inputs.json").write_text(json.dumps(meta, indent=2)+"\n")

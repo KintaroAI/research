@@ -25,24 +25,25 @@ MODEL_SEED = 23301
 
 
 class Contest:
-    def __init__(self):
+    def __init__(self, size=N):
+        self.size = size
         self.rng = np.random.default_rng([406,1])
         self.waiting = []
         self.active = []
 
     def start(self, scores):
-        require(scores.shape == (N,) and np.isfinite(scores).all() and (scores >= 0).all(),
+        require(scores.shape == (self.size,) and np.isfinite(scores).all() and (scores >= 0).all(),
                 "Invalid opening scores")
         self.active = np.argsort(scores, kind="stable")[:2].tolist()
 
     def entrants(self):
         if not self.waiting:
-            inactive = [k for k in range(N) if k not in self.active]
+            inactive = [k for k in range(self.size) if k not in self.active]
             self.waiting = self.rng.permutation(inactive).tolist()
         return [*self.active, self.waiting.pop()]
 
     def decide(self, ids, scores):
-        require(list(ids[:2]) == self.active and len(set(ids)) == 3 and min(ids) >= 0 and max(ids) < N
+        require(list(ids[:2]) == self.active and len(set(ids)) == 3 and min(ids) >= 0 and max(ids) < self.size
                 and scores.shape == (3,) and np.isfinite(scores).all() and (scores >= 0).all(),
                 "Invalid contest")
         # An incumbent keeps a tie against the challenger. Rank tied incumbents by ID.
@@ -99,8 +100,9 @@ class Pair(Trainer):
 
     def calibrate(self, history):
         chunks = []
-        for j in range(0, N, 3):
-            ids = list(range(j, min(j+3,N)))
+        size = len(self.bank.rows)
+        for j in range(0, size, 3):
+            ids = list(range(j, min(j+3,size)))
             chunks.append(self.issue(history, (ids+[0,1])[:3])[:len(ids)])
         return torch.cat(chunks)
 
@@ -108,22 +110,22 @@ class Pair(Trainer):
         self.ids.copy_(torch.tensor(active, dtype=torch.long))
 
 
-def snapshot(folder, tick, trainer, active):
+def snapshot(folder, tick, trainer, active, full=FULL):
     data = trainer.bank.rows.detach().cpu().numpy()
     require(np.isfinite(data).all() and (data[:,2] >= 0).all(), "Invalid state")
     weights = [store(folder/"weights", r[0]) for r in data]
-    moments = [store(folder/"moments", r[1:]) for r in data] if tick in FULL else None
+    moments = [store(folder/"moments", r[1:]) for r in data] if tick in full else None
     if tick == 0:
-        require(len(set(weights)) == N, "Identical initial predictors")
+        require(len(set(weights)) == len(data), "Identical initial predictors")
     state = dict(weights=weights, moments=moments, active=list(active),
                  steps=trainer.bank.steps.cpu().long().tolist())
     archive(folder/f"state_{tick}.json", state, False)
 
 
-def read_frames(tape):
+def read_frames(tape, end=END):
     meta = json.loads((tape/"inputs.json").read_text())
     frames = np.load(tape/"frames.npy", mmap_mode="c", allow_pickle=False)
-    require(frames.shape == (END,64,64) and frames.dtype == np.uint8
+    require(frames.shape == (end,64,64) and frames.dtype == np.uint8
             and hashlib.sha256(frames).hexdigest() == meta["sha256"], "Damaged movie")
     return torch.from_numpy(frames).cuda(), meta["sha256"]
 
@@ -136,43 +138,48 @@ def sampled(origins):
     return np.flatnonzero(keep)
 
 
-def fit(out, vision, tape):
-    folder = out/"Cold"
+def fit(out, vision, tape, *, name="Cold", saves=SAVES, full=FULL, seed=MODEL_SEED,
+        initialize_pair=initialize, sample=sampled):
+    """The same routing and update loop for cold and mixed-start banks."""
+    end = saves[-1]
+    origins = np.arange(40, end-7, 16, dtype=np.int64)
+    folder = out/name
     folder.mkdir(parents=True, exist_ok=False)
     for key in ("weights","moments"):
         (folder/key).mkdir()
-    frames, digest = read_frames(tape)
-    learner = initialize(vision)
+    frames, digest = read_frames(tape, end)
+    learner = initialize_pair(vision)
+    size = len(learner.bank.rows)
     codec = learner.codec
     original = {k:x.cpu() for k,x in codec.state_dict().items()}
-    info = dict(n=N, seed=MODEL_SEED, active=2, period=16, model=codec.cfg, steps=SAVES,
+    info = dict(n=size, seed=seed, active=2, period=16, model=codec.cfg, steps=saves,
                 frames_sha256=digest, base_sha256=shared_vision.SHA256, lr=M.LR,
                 device=torch.cuda.get_device_name(), torch=str(torch.__version__), cuda=torch.version.cuda)
     archive(folder/"info.json", info, False)
-    route = Contest()
-    snapshot(folder, 0, learner, route.active)
+    route = Contest(size)
+    snapshot(folder, 0, learner, route.active, full)
     first = learner.calibrate(frames[None,:24])
     opening = errors(first, frames[None,24:32])
     route.start(opening)
     arrays(folder/"calibration.npz", errors=opening, active=np.array(route.active,np.uint8),
            pixels=first.cpu().numpy())
     learner.activate(route.active)
-    n = len(ORIGINS)
+    n = len(origins)
     ids = np.empty((n,3),np.uint8)
     after = np.empty((n,2),np.uint8)
     trial_errors = np.empty((n,3),np.float32)
     means = np.empty(n,np.float32)
-    writes = np.empty((END-31,2),np.uint8)
+    writes = np.empty((end-31,2),np.uint8)
     losses = learner.bank.rows.new_empty((len(writes),2,2))
-    indices = sampled(ORIGINS)
+    indices = sample(origins)
     samples = frames.new_empty((len(indices),3,8,64,64))
     start = time.monotonic()
     j = k = 0
     pending = None
     with (folder/"progress.jsonl").open("x",buffering=1) as progress:
-        for t in range(32, END+1):
+        for t in range(32, end+1):
             if t >= 40 and t % 16 == 8:
-                require(pending is None and ORIGINS[j] == t, "Out of sequence")
+                require(pending is None and origins[j] == t, "Out of sequence")
                 entrants = route.entrants()
                 ids[j] = entrants
                 pending = learner.issue(frames[None,t-24:t], entrants)
@@ -183,7 +190,7 @@ def fit(out, vision, tape):
             writes[t-32] = route.active
             losses[t-32].copy_(learner.step(frames[None,t-32:t]))
             if t >= 48 and t % 16 == 0:
-                require(pending is not None and ORIGINS[j]+8 == t, "No matching forecast")
+                require(pending is not None and origins[j]+8 == t, "No matching forecast")
                 forecasts = torch.cat([pending,pending[:2].mean(0,keepdim=True)])
                 score = errors(forecasts,frames[None,t-8:t])
                 trial_errors[j], means[j] = score[:3], score[3]
@@ -193,7 +200,7 @@ def fit(out, vision, tape):
                 pending = None
                 j += 1
             if t % 2000 == 0:
-                steps = np.bincount(writes[:t-31].ravel(), minlength=N)
+                steps = np.bincount(writes[:t-31].ravel(), minlength=size)
                 require(learner.count == t-31 and np.array_equal(steps,learner.bank.steps.cpu().numpy()),
                         "Optimizer clock mismatch")
                 require(torch.isfinite(losses[max(0,t-2031):t-31]).all().item(), "Non-finite loss")
@@ -203,11 +210,11 @@ def fit(out, vision, tape):
                 print(json.dumps(row), file=progress)
                 print(t, steps.tolist(), "next",route.active,"seconds",round(time.monotonic()-start,2),
                       flush=True)
-            if t in SAVES:
+            if t in saves:
                 check_base(codec, original)
-                snapshot(folder, t, learner, route.active)
+                snapshot(folder, t, learner, route.active, full)
     require(k == len(indices) and j == n and pending is None, "Incomplete trace")
-    arrays(folder/"training.npz", origin=ORIGINS, ids=ids, errors=trial_errors, after=after,
+    arrays(folder/"training.npz", origin=origins, ids=ids, errors=trial_errors, after=after,
            mean=means, writes=writes, losses=losses.cpu().numpy())
     arrays(folder/"samples.npz", indices=indices, pixels=samples.cpu().numpy())
 

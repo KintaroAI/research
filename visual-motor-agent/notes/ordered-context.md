@@ -727,3 +727,7 @@ A full router that could refuse mismatches held D at 88.05% but rejected all 47,
 ## vm-00399 · Do competitive updates preserve skills when worlds alternate?
 
 [Report](../00399-tilelife/README.md). Use tilelife.py for one stream alternating 2,000 ticks per world. Keep the same pair and AdamW moments. Both pairs improved on both primary objects on average during the late gaps, despite large drops at individual visits. Local beat Uniform on the ball after Discs at all six checks. It already had some of that advantage before Discs. Neither primary met the retention criterion. T10 alone led on ball and T8 alone on food in the Local pair. Check whether the selector can recover these advantages without world labels. This one order and one gap length are a weak test for protection against sustained forgetting.
+
+## vm-00400 · Can a random newcomer earn training alongside four experienced Transformers?
+
+[Report](../00400-newcomer/README.md). Use newcomer.py with the final vm-00391 T4, T6, T8 and T10 vectors, a random fifth and fresh private optimizers. The parents each trained on exactly Discs, Breakout and A. Both incumbents train every tick from 32 and a challenger tries every 16. New got 208 updates, spanning 11 stretches of 16 or 32 ticks. The last came at 49,264. All 48 A windows straddled a board replacement. No substantial skill emerged. Try a minimum stay after admission before changing which models may compete. One seed, one world order and different amounts of pretraining across models.
