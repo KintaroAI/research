@@ -635,3 +635,7 @@ A full router that could refuse mismatches held D at 88.05% but rejected all 47,
 ## vm-00376 · Pausing after a large error protected the bank on one recording
 
 [Report](../00376-livecool/README.md). Both policies skipped mostly windows across a change. Quarter skipped 1,925 mixed and 140 pure updates. T3 recovered A after dropping to 52.23%. T3, T1 and T5 could cover the three skills across the final checks. The threshold 0.10 was chosen using this stream.
+
+## vm-00377 · One update per decision preserved A while a different model learned D
+
+[Report](../00377-liveonce/README.md). First D score above 80% moved to 6k. Live D fell by about four points. Greedy had five fixed late trios and Quarter nine. The change reduces training by 93.75% and aligns the examples with the causal routing evidence, so test timing separately.
