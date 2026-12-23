@@ -1,6 +1,6 @@
 # vm-00390 · Fresh feedback halved the error after a world change in the inputs
 
-**Complete, pending tag · 2026-12-22.** [Plan](../tasks/00405-lagfive.md) · [Timing](../dev/lagfive.py) · [Independent audit](../dev/lagfive_check.py) · [Original training](../dev/strideeight.py) · [Movie](../dev/lagfive_media.py) · [Makefile](Makefile)
+**Complete · 2026-12-22.** Source `exp/vm-00390` · [Plan](../tasks/00405-lagfive.md) · [Timing](../dev/lagfive.py) · [Independent audit](../dev/lagfive_check.py) · [Original training](../dev/strideeight.py) · [Movie](../dev/lagfive_media.py) · [Makefile](Makefile)
 
 On one recording, using the latest available prediction errors cut overall pixel error by 12.49% with Greedy and 12.07% with a switching margin. Almost all of the savings came from the 476 windows where the world had changed during the observations and then stayed the same throughout the targets.
 
@@ -74,6 +74,8 @@ make test run
 ```
 
 This CPU-only analysis uses the recording labels in stream.npz and the two original training.npz files. All three must match their source manifests.
+
+A clean export of `exp/vm-00390` matched the source manifest and passed 24 tests. We checked the reproduction commands and regenerated the chart and video byte for byte from the audited results. This tag check used the saved measurements.
 
 ## Next
 
