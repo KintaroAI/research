@@ -1,6 +1,6 @@
 # vm-00377 · One update per decision preserved A while a different model learned D
 
-**Complete, pending tag · 2026-12-22.** [Plan](../tasks/00392-liveonce.md) · [Policy](../dev/liveonce.py) · [Training](../dev/livefive.py) · [Audit](../dev/livefive_check.py) · [Movie](../dev/livefive_media.py) · [Makefile](Makefile)
+**Complete · 2026-12-22.** Source `exp/vm-00377` · [Plan](../tasks/00392-liveonce.md) · [Policy](../dev/liveonce.py) · [Training](../dev/livefive.py) · [Audit](../dev/livefive_check.py) · [Movie](../dev/livefive_media.py) · [Makefile](Makefile)
 
 Both policies passed every scheduled requirement with 2,999 updates instead of 47,969. Both concentrated D on T2. Other models maintained A throughout, even though Greedy changed writers 758 times and Quarter changed only 159 times. The price was slower acquisition.
 
@@ -128,6 +128,8 @@ make test run CARD=1
 ```
 
 The control supplies only the initial comparison.
+
+A clean export of `exp/vm-00377` matched the source manifest and passed 182 tests. We checked the reproduction commands and regenerated the chart and video byte for byte from the audited results. This tag check used the saved measurements.
 
 ## Next
 
