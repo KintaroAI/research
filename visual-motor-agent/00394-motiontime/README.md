@@ -1,6 +1,6 @@
 # vm-00394 · Does finer future timing help moving objects?
 
-**Complete, pending tag · 2026-12-22.** [Plan](../tasks/00409-motiontime.md) · [Training](../dev/motiontime.py) · [Forecasts](../dev/motiontime_eval.py) · [Scoring](../dev/motiontime_scores.py) · [Media](../dev/motiontime_media.py) · [Makefile](Makefile)
+**Complete · 2026-12-22.** Source `exp/vm-00394` · [Plan](../tasks/00409-motiontime.md) · [Training](../dev/motiontime.py) · [Forecasts](../dev/motiontime_eval.py) · [Scoring](../dev/motiontime_scores.py) · [Media](../dev/motiontime_media.py) · [Makefile](Makefile)
 
 **One future frame per grid lowered average pixel error but made the important moving objects harder to predict.** Eight ticks ahead, food accuracy dropped from 22.13% to 15.36% and ball accuracy from 24.46% to 8.67%. The four-frame model won on both at all six late checks. The [letter improvement](../00392-cliptime/README.md) did not carry over to these motion tasks.
 
@@ -107,6 +107,8 @@ make test run CARD=1
 ```
 
 Training used CARD=1 and evaluation used EVAL_CARD=0 in PCI bus order. The Discs and Breakout folders hold the streams, snapshots, forecasts, reconstruction controls and training metadata. The summary includes counts, missed detections, matched changes and recording splits.
+
+A clean export of `exp/vm-00394` matched the source manifest and passed 12 tests. We checked the reproduction commands and regenerated the chart and video byte for byte from the audited results. This tag check used the saved measurements.
 
 ## Next
 
