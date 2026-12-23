@@ -1021,7 +1021,7 @@ of, reward. Then test whether that knowledge helps it learn the task.
 | [00377](00377-liveonce/README.md) | Learn once from the exact window the five models competed on (task 00392). | Complete (2026-12-22, `exp/vm-00377`) | Both passed with 2,999 updates and a persistent A model. T2 got 1,095 and 1,093 pure D updates. Switching differed sharply at 758 and 159 handoffs. |
 | [00378](00378-blindfive/README.md) | Does competition matter if the worlds alternate quickly? (task 00393). | Complete (2026-12-22, `exp/vm-00378`) | Hold changed writers 155 times, close to Quarter's 164, but only nine changes crossed a world transition. Final joint was 73.15% with Hold and 20.89% with Shuffle. |
 | [00379](00379-coolagain/README.md) | Does the seven-tick loss response transfer? (task 00394). | Complete (2026-12-22, `exp/vm-00379`) | Quarter passed twice and scored 80.21% or higher late joint here. Greedy missed A four times, despite good live forecasts. |
-| [00380](00380-freshfive/README.md) | A new recording for the high-loss pause (task 00395). | Complete, pending tag (2026-12-22) | At 12k full-rate A was only 13.25% even on the best model. With pauses, three models kept A throughout and all but seven pure D updates went to T1. |
+| [00380](00380-freshfive/README.md) | A new recording for the high-loss pause (task 00395). | Complete (2026-12-22, `exp/vm-00380`) | At 12k full-rate A was only 13.25% even on the best model. With pauses, three models kept A throughout and all but seven pure D updates went to T1. |
 
 ## Open Questions
 

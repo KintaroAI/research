@@ -1,6 +1,6 @@
 # vm-00380 · On a new recording, a short pause protected A while another model learned D
 
-**Complete, pending tag · 2026-12-22.** [Plan](../tasks/00395-freshfive.md) · [New recording](../dev/freshfive.py) · [Update rule](../dev/livecool.py) · [Audit](../dev/livefive_check.py) · [Movie](../dev/livefive_media.py) · [Makefile](Makefile)
+**Complete · 2026-12-22.** Source `exp/vm-00380` · [Plan](../tasks/00395-freshfive.md) · [New recording](../dev/freshfive.py) · [Update rule](../dev/livecool.py) · [Audit](../dev/livefive_check.py) · [Movie](../dev/livefive_media.py) · [Makefile](Makefile)
 
 The policy with a pause passed all scheduled requirements for a third recording. Three models individually kept A at or above 80% throughout. A fourth took all but seven pure D updates. Without the pause the best single A score was only 13.25% at 12k. Both policies switched exactly 159 times and both passed the final test.
 
@@ -134,6 +134,8 @@ make test run CARD=1
 ```
 
 The train target generates and verifies the new movie in the output directory. Training reads images only. World annotations are reserved for offline checks and visualization.
+
+A clean export of `exp/vm-00380` matched the source manifest and passed 184 tests. We checked the reproduction commands and regenerated the chart and video byte for byte from the audited results. This tag check used the saved measurements.
 
 ## Next
 
