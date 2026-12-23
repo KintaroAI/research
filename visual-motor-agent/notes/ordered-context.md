@@ -671,3 +671,7 @@ A full router that could refuse mismatches held D at 88.05% but rejected all 47,
 ## vm-00385 · Consecutive eight-frame forecasts improved early D prediction on one recording
 
 [Report](../00385-strideeight/README.md). Across matched forecast times every measured image error improved. This roughly doubles both gradient and routing cost relative to the previous sparse schedule. Check the early A dip on additional streams.
+
+## vm-00386 · A lower hurdle for unused challengers preserved both original letter specialists
+
+[Report](../00386-sparegap/README.md). On the same known-start schedule as vm-00374, the unused T3 improved error by 23.76% and took over on Discs in both policies. The letter specialists stayed unchanged through the long gap. This is protection by routing on one familiar recording. All unused copies were eventually consumed.
