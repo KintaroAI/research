@@ -1,6 +1,6 @@
 # vm-00399 · Do competitive updates preserve skills when worlds alternate?
 
-**Complete, pending tag · 2026-12-22.** [Plan](../tasks/00414-tilelife.md) · [Training](../dev/tilelife.py) · [Forecasts](../dev/tilelife_eval.py) · [Scores](../dev/tilelife_scores.py) · [Media](../dev/tilelife_media.py) · [Makefile](Makefile)
+**Complete · 2026-12-22.** Source `exp/vm-00399` · [Plan](../tasks/00414-tilelife.md) · [Training](../dev/tilelife.py) · [Forecasts](../dev/tilelife_eval.py) · [Scores](../dev/tilelife_scores.py) · [Media](../dev/tilelife_media.py) · [Makefile](Makefile)
 
 **Competition raised ball accuracy after a switch, but neither world passed the retention test.** Across the last six complete gaps, ball accuracy after a 2,000-tick Discs visit averaged 22.70% with the 75/25 pair and 20.20% with Uniform using the patch selector. The competitive pair was already 1.26 points ahead before the switch. Both pairs actually improved on average while away. Food accuracy after Breakout differed by 0.42 points.
 
@@ -177,6 +177,8 @@ make test run CARD=0 EVAL_CARD=0
 ```
 
 Training and evaluation used the 3090 in PCI bus order. The evaluation and scoring jobs read completed saves during training. The Makefile also works sequentially. The Uniform and Local folders contain weights, final moments and training logs. The two world folders hold forecasts and selection maps.
+
+A clean export of `exp/vm-00399` matched the source manifest and passed 9 tests. We checked the reproduction commands and regenerated the chart and video byte for byte from the audited results. This tag check used the saved measurements.
 
 ## Next
 
