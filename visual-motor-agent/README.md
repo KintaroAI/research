@@ -11,6 +11,8 @@ How to work here: [`CLAUDE.md`](CLAUDE.md) · Options, tools and pitfalls by lin
 
 ## Current state (2026-12-22)
 
+[vm-00399](00399-tilelife/README.md) alternated 12 Discs and 12 Breakout visits with weights and optimizer state carried through every switch. The 75/25 pair was more accurate on the ball after Discs. Both pairs improved on average while away from each world. [Explore all 24 visits](/home/user/data/research/visual-motor-agent/exp_00399/comparison.html).
+
 [vm-00398](00398-tileratio/README.md) tested 90/10 and 100/0 weighting of winning and losing tiles. Both beat 75/25 on ball and lost on food at every late check. [Compare forecasts and maps](/home/user/data/research/visual-motor-agent/exp_00398/comparison.html).
 
 [vm-00397](00397-tilemix/README.md) tested whether the locations of patch weights matter by shuffling them separately at each training step. The 75/25 map beat its shuffle on ball at all six late checks. [Compare the maps and forecasts](/home/user/data/research/visual-motor-agent/exp_00397/comparison.html).
@@ -1076,6 +1078,7 @@ of, reward. Then test whether that knowledge helps it learn the task.
 | [00396](00396-patchlearn/README.md) | Can learning more from winning patches make the predictors complementary? (task 00411). | Complete (2026-12-22, `exp/vm-00396`) | Training on winning patches raised ball accuracy by 2.79 points with the same selector, ahead at six of six late checks. Local T10 alone scored 28.09%. No clear food gain. |
 | [00397](00397-tilemix/README.md) | Does learning need the correct spatial map? (task 00412). | Complete (2026-12-22, `exp/vm-00397`) | The 75/25 map beat Shuffled by 2.19 points on ball (6/6) and 0.20 on food (3/6). T10 alone gained 2.95 points on ball. Same histogram per update, different placement. |
 | [00398](00398-tileratio/README.md) | Does stronger competition improve motion prediction? (task 00413). | Complete (2026-12-22, `exp/vm-00398`) | Against 75/25, ball gained 2.47 points with 90/10 and 4.16 with 100/0. Food lost 6.81 and 15.20. Both models won tiles on every step. |
+| [00399](00399-tilelife/README.md) | Does competitive patch learning reduce forgetting across switches? (task 00414). | Complete, pending tag (2026-12-22) | Over the last six complete gaps, Local gained 2.50 points on ball after Discs, including 1.26 already present before Discs. The retention difference was +1.24 on ball and −0.09 on food. Neither cleared two points. |
 
 ## Open Questions
 

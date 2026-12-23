@@ -723,3 +723,7 @@ A full router that could refuse mismatches held D at 88.05% but rejected all 47,
 ## vm-00398 · Does stronger competition improve motion prediction?
 
 [Report](../00398-tileratio/README.md). Use tilemix.py with study 398 and vm-00396 controls. At 100/0 a model that loses everywhere would skip the entire update, including its AdamW clock. Neither model missed an update. T10 alone reached 32.22% ball accuracy. On Discs both predictors deteriorated, and the combined 5.44% food score fell below either individual score. Stronger competition passed the planned tests for Breakout only. Inspect forecast disagreement and boundaries before increasing competition in a shared system.
+
+## vm-00399 · Do competitive updates preserve skills when worlds alternate?
+
+[Report](../00399-tilelife/README.md). Use tilelife.py for one stream alternating 2,000 ticks per world. Keep the same pair and AdamW moments. Both pairs improved on both primary objects on average during the late gaps, despite large drops at individual visits. Local beat Uniform on the ball after Discs at all six checks. It already had some of that advantage before Discs. Neither primary met the retention criterion. T10 alone led on ball and T8 alone on food in the Local pair. Check whether the selector can recover these advantages without world labels. This one order and one gap length are a weak test for protection against sustained forgetting.

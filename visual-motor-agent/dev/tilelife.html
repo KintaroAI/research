@@ -1,0 +1,79 @@
+<style>
+.timeline{border-top:1px solid var(--line);margin-top:16px;padding:16px 0 0}
+.timeline .tools{margin:10px 0}
+#visit{flex:1;min-width:70px}
+#progression{display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr));margin:8px 0 11px}
+.trajectory{border:1px solid var(--line);padding:12px;border-radius:8px}
+.trajectory h3{font-size:16px;margin:0}
+.trajectory svg{width:100%;display:block;cursor:crosshair;overflow:visible}
+.trajectory text{font:13px system-ui;fill:var(--note)}
+.levels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.levels b,.levels small{display:block}
+.levels small{margin-top:1px}
+#location{background:#e7f4ef;color:#005c50;padding:5px 9px;font-weight:650;border-radius:6px}
+#previousVisit,#nextVisit{font-size:14px;padding:5px 10px}
+@media(max-width:860px){#progression{grid-template-columns:1fr}.trajectory svg{max-width:580px;margin:auto}}
+@media(max-width:480px){.trajectory{padding:8px}.levels{font-size:13px}.trajectory text{font-size:16px}}
+</style>
+<div class="timeline">
+  <div class="row">
+    <h2 id="location"></h2>
+    <label>Trace <select id="method"><option>T8</option><option>T10</option><option>Whole</option><option selected>Hard</option></select></label>
+  </div>
+  <div class="tools">
+    <button id="previousVisit" aria-label="Previous visit">←</button>
+    <input type="range" aria-label="Visit number" id="visit" min="0" max="24" value="24">
+    <button id="nextVisit" aria-label="Next visit">→</button>
+  </div>
+  <p class="hint">Each shaded band marks training on the other world. Select a point to inspect the forecasts at that checkpoint. Changes compare consecutive scores in percentage points.</p>
+  <div id="progression"></div>
+  <p class="hint">Each gap spans one visit to the other world. Mean loss uses the last six complete gaps. Positive values mean the score fell. The controls above the charts choose which world to inspect below.</p>
+</div>
+<script>
+function drawVisits(){
+  const i=tick.selectedIndex;
+  $("visit").value=i;
+  $("location").textContent=i?"Visit "+i+" of 24  ·  Trained on "+d.life.visits[i-1]:"Before the first visit";
+  const m=$("method").value,host=$("progression");
+  host.replaceChildren();
+  const colors=["#98451f","#006e60"];
+  for(const [w,keys] of Object.entries(d.kinds)){
+    const k=keys[0],title=w+" · "+k+" at +8";
+    const lines=d.arms.map((a,n)=>d.ticks.map(t=>d.scores[w][t][n][m][k]));
+    const max=Math.max(10,10*Math.ceil(Math.max(...lines.flat())/10));
+    const x=j=>42+17*j,y=v=>116-v*106/max;
+    let svg="";
+    d.life.visits.forEach((name,j)=>{
+      if(name!==w)svg+='<rect x="'+x(j)+'" y="10" width="17" height="106" fill="#edf2f6"/>';
+    });
+    for(const q of [0,max/2,max]){
+      svg+='<path d="M42 '+y(q)+' h408" stroke="#c2d2d5"/><text x="35" y="'+(y(q)+4)+'" text-anchor="end">'+q+'%</text>';
+    }
+    for(let j=0;j<=24;j+=4)svg+='<text x="'+x(j)+'" y="137" text-anchor="middle">'+(j?j*2+'k':'0')+'</text>';
+    svg+='<path d="M'+x(i)+' 7 v113" stroke="#122d3d" stroke-width="1.6"/>';
+    let fields="";
+    lines.forEach((line,n)=>{
+      svg+='<polyline points="'+line.map((v,j)=>x(j)+','+y(v)).join(' ')+'" stroke="'+colors[n]+'" stroke-width="2" fill="none"/>';
+      svg+='<circle cx="'+x(i)+'" cy="'+y(line[i])+'" r="'+(n?4:6)+'" fill="'+colors[n]+'" stroke="white"/>';
+      const delta=line[i]-line[i-1];
+      const change=i===0?"Starting score":Math.abs(delta)<.005?"No change":(delta>0?"Gained ":"Lost ")+Math.abs(delta).toFixed(2);
+      const loss=d.life.gaps[w].slice(-6).reduce((sum,[a,b])=>sum+line[d.ticks.indexOf(a)]-line[d.ticks.indexOf(b)],0)/6;
+      fields+='<div><b style="color:'+colors[n]+'">'+d.arms[n]+' '+line[i].toFixed(2)+'%</b><small>'+change+'</small><small>Mean loss '+(loss>0?'+':'')+loss.toFixed(2)+'</small></div>';
+    });
+    const box=document.createElement("div");box.className="trajectory";
+    box.innerHTML='<h3>'+title+'</h3><svg viewBox="0 0 470 147" role="img" aria-label="'+title+' over 24 visits">'+svg+'</svg><div class="levels">'+fields+'</div>';
+    box.querySelector("svg").onclick=e=>{
+      const bounds=e.currentTarget.getBoundingClientRect();
+      goVisit(Math.round(((e.clientX-bounds.left)*470/bounds.width-42)/17));
+    };
+    host.appendChild(box);
+  }
+}
+function goVisit(n){
+  select(()=>tick.selectedIndex=Math.min(24,Math.max(0,n)));
+}
+document.getElementById("previousVisit").onclick=()=>goVisit(tick.selectedIndex-1);
+document.getElementById("nextVisit").onclick=()=>goVisit(tick.selectedIndex+1);
+document.getElementById("visit").oninput=e=>goVisit(+e.target.value);
+document.getElementById("method").onchange=drawVisits;
+</script>
