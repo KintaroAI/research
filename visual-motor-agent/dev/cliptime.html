@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Letter timing · VM 00392</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f1f4f3;font:15px/1.48 system-ui,sans-serif;color:#18354a;font-variant-numeric:tabular-nums}
+header{background:#122d3d;color:white;padding:15px 0}
+main,nav{width:min(1060px,94vw);margin:auto}
+nav,.row{display:flex;gap:14px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+nav strong{letter-spacing:.07em;font-size:14px}
+nav a{color:#a6e5d7;text-decoration:none;margin-left:16px}
+h1{font-size:clamp(26px,3.4vw,38px);margin:25px 0 2px;letter-spacing:-.036em}
+p{color:#445d6c;margin:6px 0 14px}h2{font-size:17px;margin:4px 0 9px}
+.panel{padding:20px;background:#fff;border:1px solid #d7e0df;border-radius:12px;margin:16px 0}
+button,select{border:1px solid #c4d1d2;border-radius:7px;background:#fff;padding:9px;color:#18354a;font:600 14px system-ui;cursor:pointer}
+button:hover{border-color:#00755e}button[aria-pressed=true]{color:#fff;background:#00755e}
+label{font-weight:600}select{margin:0 6px}
+#views{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.view{padding:10px 2px;font-size:16px}
+.view span{display:block;font-weight:500;font-size:12px}
+.frames{display:grid;grid-template-columns:repeat(5,1fr);gap:3%;text-align:center;margin:auto;max-width:740px}
+.frames canvas{max-width:112px}canvas{display:block;width:100%;margin:5px auto;image-rendering:pixelated;border-radius:3px}
+.cols{display:grid;gap:12px;grid-template-columns:repeat(3,1fr);text-align:center}
+.col canvas{max-width:186px}.col{padding:10px 4px;background:#f6f8fa;border-radius:7px;min-width:0}
+.col strong{font-size:17px}.col b{display:block;font-size:16px}.sub{font-size:13px;color:#456}
+#target{outline:3px solid #00856b;outline-offset:2px}
+.hint{font-size:14px}#detail{color:#00725d;font-weight:650}footer{padding-bottom:30px}
+@media(max-width:640px){.panel{padding:11px}.cols{gap:5px}.view span{display:none}.frames{font-size:11px}.col strong,.col b{font-size:13px}.sub{font-size:11px}.row{gap:8px}header a{margin:0 12px 0 0}select{margin-left:2px}}
+</style></head><body>
+<header><nav><strong>VISUAL MOTOR AGENT　/　00392</strong><div><a href="videos/forecast.mp4">Video ↗</a><a href="images/accuracy.png">Score chart ↗</a></div></nav></header>
+<main>
+<h1>When two pages share one grid</h1>
+<p>Keep the answer fixed and move through seven observations of the same board. Each model sees 24 frames and predicts eight at once.</p>
+<section class="panel">
+<div class="row"><label>Board <select id="board"></select></label><label>Training ticks <select id="save"></select></label><button id="play">▶ Play views</button></div>
+<h2 style="margin-top:16px">How many times has the current page appeared?</h2>
+<div id="views"></div>
+<p class="hint" id="detail"></p>
+<div class="frames" id="frames"></div>
+</section>
+<section class="panel">
+<div class="row"><h2>Forecast at +7</h2><label><input type="checkbox" id="overlay"> Mark incorrect letters</label></div>
+<div class="cols" id="models"></div>
+<h2 style="margin-top:20px">Vision alone, given the correct future</h2>
+<p class="hint">The same decoder reconstructs actual future frames here. The Transformer never sees them in the forecast above.</p>
+<div class="cols" id="vision"></div>
+</section>
+<footer class="hint">Explore 32 boards, every fourth board from the open set. Scores by view include all 128 boards. The highlighted frame is the target. Percentages count exact letters. The images are the stored 64 × 64 outputs.</footer>
+</main>
+<script id="raw" type="application/json">__DATA__</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const d=JSON.parse($("raw").textContent);
+const board=$("board"),save=$("save"),n=d.boards.length;
+let age=0,timer=null;
+const colors=["#99401a","#4059a7","#00735f"];
+d.boards.forEach((b,i)=>board.add(new Option("Page "+(b+1),i)));
+d.ticks.forEach(t=>save.add(new Option(t.toLocaleString("en-US"),t)));
+save.value=24000;
+function canvas(where, key){
+ const c=document.createElement("canvas");c.width=c.height=256;c.id=key;c.setAttribute("aria-label",key);where.appendChild(c);return c;
+}
+["Last input","+5","+6","Target +7","+8"].forEach((v,i)=>{
+ const a=document.createElement("div");a.textContent=v;canvas(a,i===3?"target":"frame"+i);$("frames").appendChild(a)
+});
+function paint(id,bytes,index,mask){
+ const ctx=$(id).getContext("2d"), base=document.createElement("canvas");base.width=base.height=64;
+ const g=base.getContext("2d"),img=g.createImageData(64,64);
+ for(let i=0;i<4096;i++){
+   const m=bytes.charCodeAt(index*4096+i);
+   img.data.set([m,m,m,255],i*4);
+ }
+ g.putImageData(img,0,0);ctx.imageSmoothingEnabled=false;ctx.drawImage(base,0,0,256,256);
+ if(mask && $("overlay").checked){
+  ctx.strokeStyle="#ff9657";ctx.lineWidth=3;
+  for(let i=0;i<16;i++)if(!mask.charCodeAt(i))ctx.strokeRect((i%4)*64+2,Math.floor(i/4)*64+2,60,60)
+ }
+}
+const real=atob(d.truth),previous=atob(d.previous);
+for(let j=0;j<7;j++){
+ const b=document.createElement("button");b.className="view";b.innerHTML=(j+1)+"<span>"+([0,1,6].includes(j)?"Change":"Steady")+"</span>";
+ b.onclick=()=>{age=j;draw()};$("views").appendChild(b)
+}
+for(const id of ["models","vision"]){
+ [4,2,1].forEach((g,i)=>{
+  const a=document.createElement("div");a.className="col";
+  a.innerHTML='<strong style="color:'+colors[i]+'">'+g+" frame"+(g>1?"s":"")+" / grid</strong>";
+  canvas(a,id+i);a.insertAdjacentHTML("beforeend",'<b></b><div class="sub"></div>');$(id).appendChild(a)
+ })
+}
+function draw(){
+ const k=age*n+Number(board.value);
+ [...$("views").children].forEach((b,j)=>b.setAttribute("aria-pressed",age===j));
+ $("detail").textContent="View "+(age+1)+" / 7   ·   "+([0,1,6].includes(age)?"The original grid spans a board change.":"The original grid contains one board throughout.");
+ paint("frame0",previous,k);
+ for(let i=1;i<=4;i++)paint(i===3?"target":"frame"+i,real,4*k+i-1);
+ for(const id of ["models","vision"]){
+  const r=d.records[id==="vision"?id:save.value];
+  if(!r.img){r.img=atob(r.images);r.mask=atob(r.hits)}
+  Array.from($(id).children).forEach((a,i)=>{
+    const q=i*n*7+k,m=r.mask.slice(16*q,16*q+16);
+    paint(id+i,r.img,q,m);
+    a.querySelector("b").textContent=Array.from(m).filter(c=>c.charCodeAt(0)).length+" / 16 correct";
+    a.querySelector(".sub").textContent=r.views[i][age].toFixed(2)+"% across boards";
+  })
+ }
+}
+[board,save,$("overlay")].forEach(x=>x.onchange=draw);
+$("play").onclick=()=>{
+ if(timer){clearInterval(timer);timer=null;$("play").textContent="▶ Play views"}
+ else{timer=setInterval(()=>{age=(age+1)%7;draw()},1250);$("play").textContent="Ⅱ Pause"}
+};
+draw();
+</script></body></html>

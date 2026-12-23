@@ -695,3 +695,7 @@ A full router that could refuse mismatches held D at 88.05% but rejected all 47,
 ## vm-00391 · Four of ten Transformers took most of the training
 
 [Report](../00391-tencontest/README.md). Use tencontest.py for two active predictors, one read-only challenger every 16 ticks and private AdamW clocks. tencontest_scores.py checks the smallest group covering every late window. tencontest_media.py generates an offline decision timeline and open image comparisons. T4/T6 repeatedly passed on A, T8/T10 on the ball. A fifth model, T9, was needed for 95% coverage in every late window. The final pair scored 5.48% on letters, but choosing by observed suffix error among ten gave 75.08%. All six late snapshots follow Breakout. Include other phases before drawing retention conclusions, and examine false detections alongside hit rates.
+
+## vm-00392 · One future frame per grid improved letter prediction
+
+[Report](../00392-cliptime/README.md). Use cliptime.py to expand the future time positions in the T4 predictor while keeping the same 24 observed frames and frozen vm-00222 vision. Each arm continued for 24k A ticks. Across six late checks, one frame per grid improved +7 on the three boundary views from 67.99% to 89.19%, with 99.99% on steady views. Two frames solved much of the first-view problem but shifted errors to view seven and reduced perfect boards. One frame takes 32 KiB of forecast codes instead of 8 KiB and adds computation. The first view remains difficult. This single run says nothing about motion or retention in other worlds.
