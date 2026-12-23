@@ -1,6 +1,6 @@
 # vm-00398 · Does stronger competition improve motion prediction?
 
-**Complete, pending tag · 2026-12-22.** [Plan](../tasks/00413-tileratio.md) · [Trainer](../dev/tilemix.py) · [Forecasts](../dev/tilemix_eval.py) · [Scores](../dev/tilemix_scores.py) · [Media](../dev/tilemix_media.py) · [Makefile](Makefile)
+**Complete · 2026-12-22.** Source `exp/vm-00398` · [Plan](../tasks/00413-tileratio.md) · [Trainer](../dev/tilemix.py) · [Forecasts](../dev/tilemix_eval.py) · [Scores](../dev/tilemix_scores.py) · [Media](../dev/tilemix_media.py) · [Makefile](Makefile)
 
 **Stronger competition helped Breakout and hurt Discs.** Across the last six checks, 100/0 reached 29.80% ball accuracy, up from 25.64% with 75/25. Food accuracy fell from 20.65% to 5.44%. The intermediate 90/10 ratio moved both scores in the same directions. This makes 75/25 the safer common choice among the three competitive settings.
 
@@ -164,6 +164,8 @@ make test run CARD=1
 ```
 
 Training used CARD=1 and evaluation EVAL_CARD=0. Evaluation read saved weights as they became available. The Makefile reproduces the same steps sequentially. The archive contains model snapshots, training counts, selected images, pair forecasts and score details. Control images remain in the vm-00396 archive.
+
+A clean export of `exp/vm-00398` matched the source manifest and passed 15 tests. We checked the reproduction commands and regenerated the chart and video byte for byte from the audited results. This tag check used the saved measurements.
 
 ## Next
 
