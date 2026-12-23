@@ -11,6 +11,8 @@ How to work here: [`CLAUDE.md`](CLAUDE.md) · Options, tools and pitfalls by lin
 
 ## Current state (2026-12-22)
 
+[vm-00384](00384-blindonce/README.md) compared random and error-based writers at the same 2,999-update budget
+
 [vm-00383](00383-oncefresh/README.md) verified the sparse rules on the third fixed stream
 
 [vm-00382](00382-lateonce/README.md) tested whether sparse updates must use exactly the forecast that chose the writer
@@ -1031,6 +1033,7 @@ of, reward. Then test whether that knowledge helps it learn the task.
 | [00381](00381-onceagain/README.md) | Does one update per decision transfer to the other recording? (task 00396). | Complete (2026-12-22, `exp/vm-00381`) | Quarter passed again. T2 learned D and took all 472 pure Discs updates. At 24k Greedy had 87.90% A available on T3 but gave 128 of 896 questions to T5. |
 | [00382](00382-lateonce/README.md) | Same update budget, different windows (task 00397). | Complete (2026-12-22, `exp/vm-00382`) | Both passed by 6k. Minimum late joint was 85.64% and 84.88%. Greedy changed writers 425 times, down from 758 with immediate updates. |
 | [00383](00383-oncefresh/README.md) | Do sparse updates transfer to a third recording? (task 00398). | Complete (2026-12-22, `exp/vm-00383`) | Both passed here. Sparse Quarter used 2,999 updates and its lowest late joint was 79.28%. First simultaneous clearance was 12k. T2 got 1,091 of 1,095 pure D updates. |
+| [00384](00384-blindonce/README.md) | Is a low update count sufficient without competition? (task 00399). | Complete, pending tag (2026-12-22) | Hold had 155 changes versus 159 for the margin rule, with just nine across transitions versus 112. Best forced D under Hold peaked at 72.81%. |
 
 ## Open Questions
 

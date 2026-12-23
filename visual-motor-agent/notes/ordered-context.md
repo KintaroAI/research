@@ -663,3 +663,7 @@ A full router that could refuse mismatches held D at 88.05% but rejected all 47,
 ## vm-00383 · One update per decision and a switching margin passed all three streams
 
 [Report](../00383-oncefresh/README.md). The same model indices retained A on all three streams, while T2 lost A and learned D. All start from identical copies, use lowest-index ties and begin with A. The pause after high loss also passed all three with better live D on this recording. The generalization check is limited to the same generator.
+
+## vm-00384 · The same sparse examples failed with random assignment
+
+[Report](../00384-blindonce/README.md). Same seed 324 stream and model starts. Sparse random assignment sent at most 351 pure D updates to any single predictor, compared with 1,093 on T2 for Quarter. The full-rate random controls also failed, though they acquired D faster. One random sequence per policy.
