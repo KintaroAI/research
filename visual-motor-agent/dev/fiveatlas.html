@@ -1,0 +1,865 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Five Transformers · Continual learning</title>
+<style>
+:root {
+  color-scheme: light;
+  --paper:#f5f6f3; --ink:#172d38; --note:#52666f; --muted:#60727b; --line:#dae1df;
+  --green:#006553; --mint:#e2f3eb; --red:#9a3929; --rose:#fff0e9;
+  --mono:ui-monospace,"SFMono-Regular",Consolas,"Liberation Mono",monospace;
+}
+* {box-sizing:border-box}
+body {background:var(--paper); color:var(--ink); margin:0; font:14px/1.46 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif; font-variant-numeric:tabular-nums}
+h1,h2,h3,p {margin:0}
+h1,h2,h3 {line-height:1.2; letter-spacing:-.025em}
+h1 {font-size:clamp(24px,3vw,34px); font-weight:680}
+h2 {font-size:21px; font-weight:660}
+h3 {font-size:17px}
+a {color:var(--green); font-weight:600; text-underline-offset:.2em}
+button,select,input,a {touch-action:manipulation}
+button,select,input {font:inherit; color:inherit; margin:0; accent-color:var(--green)}
+button,select,.btn {border-radius:7px; border:1px solid #cbd5d3; font-size:13px; font-weight:600; min-height:34px; line-height:1.2; padding:7px 11px; background:white; cursor:pointer}
+button,.btn {display:inline-flex; gap:7px; align-items:center; justify-content:center}
+.btn {text-decoration:none; color:var(--ink)}
+button:disabled {cursor:default; color:#909fa4; background:#f6f7f7}
+button:enabled:hover,.btn:hover,select:hover {border-color:#73968e; background:#f1f8f5}
+button[aria-pressed=true] {background:var(--ink); color:white; border-color:var(--ink)}
+button[aria-pressed=true]:hover {background:#284858}
+:focus-visible {outline:3px solid #3185c5; outline-offset:3px}
+[hidden] {display:none!important}
+.wrap {width:min(1280px,94%); margin:0 auto}
+header {background:#132e39; color:white}
+header .wrap,.row,.tools,.brand,.logo,.key,.legend,.tickbar,.tabs {display:flex; align-items:center}
+header .wrap {min-height:62px; gap:24px}
+header a {color:white; text-decoration:none; padding:8px 0; border-bottom:1px solid #96d5bd}
+header a:hover {color:#b3efdc}
+header small {color:#c0d3d7; margin-left:auto; font:12px var(--mono); letter-spacing:.035em}
+.brand {font-weight:660; font-size:19px; letter-spacing:-.025em; gap:11px; margin-right:auto}
+.logo {gap:3px}
+.logo i {display:block; width:4px; height:20px; background:#80d8c0; border-radius:1px}
+.logo i:nth-child(2) {height:13px}
+.logo i:nth-child(3) {height:25px}
+.logo i:nth-child(4) {height:17px}
+.logo i:last-child {height:10px}
+.row {justify-content:space-between; gap:12px; flex-wrap:wrap}
+.tools,.legend {gap:7px; flex-wrap:wrap}
+.tools.tight {gap:4px}
+.compact {padding:4px 9px; min-height:31px; font-size:13px}
+.arrow {width:32px; padding:4px; font-size:19px; font-weight:500}
+#experiment {max-width:100%; font:600 14px var(--mono)}
+#detail {padding:25px 0 0}
+#detail:focus,#compare:focus {outline:0}
+.eyebrow {font:600 11px/1.4 var(--mono); letter-spacing:.075em; text-transform:uppercase; color:var(--green)}
+.metadata,.note,.hint {color:var(--note)}
+.metadata {margin-top:5px}
+.note {font-size:13px}
+.hint {font-size:12px}
+#heading {margin-top:13px}
+#heading .tools {gap:8px}
+#heading .tools svg {width:16px; height:16px}
+.card,.stats {background:white; border:1px solid var(--line); border-radius:13px; min-width:0}
+.card {padding:21px 23px}
+.stats {display:grid; grid-template-columns:repeat(6,1fr); margin:18px 0 15px}
+.stat {padding:15px 20px; min-width:0}
+.stat+.stat {border-left:1px solid var(--line)}
+.stat span,.stat small {display:block; font-size:12px; color:var(--note)}
+.stat>span {font-weight:600}
+.stat strong {display:block; font-size:24px; letter-spacing:-.03em; margin:5px 0; line-height:1.15}
+.good {color:var(--green)}
+.bad {color:var(--red)}
+.tag {display:inline-block; font-weight:650; font-size:12px; background:var(--mint); color:var(--green); border-radius:5px; padding:3px 7px; line-height:1.35}
+.tag.miss {color:var(--red); background:var(--rose)}
+.split {display:grid; grid-template-columns:minmax(0,2.02fr) minmax(330px,1fr); gap:15px}
+.card .eyebrow {margin-bottom:5px}
+.legend {margin:10px 0; gap:14px}
+#policy {margin-top:8px}
+.key {gap:6px; font-size:12px; font-weight:600}
+.swatch {display:inline-block; width:11px; height:11px; background:var(--color); border-radius:2px; flex-shrink:0}
+#routed {position:relative; display:grid; grid-template-columns:74px minmax(0,1fr) 55px; align-items:start}
+#tracks {position:relative; cursor:crosshair; touch-action:pan-y}
+#bands {display:block; width:100%}
+#trackNames,#shares {font-size:12px; font-weight:600}
+#trackNames>div,#shares>div {height:24px; display:flex; align-items:center}
+#shares>div {justify-content:flex-end; color:var(--note); font-size:12px; font-family:var(--mono)}
+#trackNames .key {gap:6px}
+#cursor {position:absolute; top:0; bottom:24px; width:2px; transform:translateX(-1px); background:#112a37; box-shadow:0 0 0 1px #ffffffda; pointer-events:none}
+#cursor::before {content:""; position:absolute; transform:translateX(-4px); top:-5px; border-left:5px solid transparent; border-right:5px solid transparent; border-top:6px solid var(--ink)}
+.popup {position:absolute; z-index:3; pointer-events:none; border-radius:8px; padding:10px 13px; color:white; background:#102936f7; font-size:12px; line-height:1.6; box-shadow:0 5px 18px #112c3930; max-width:100%; width:max-content}
+.popup strong {font-size:13px}
+.guide {position:absolute; top:0; bottom:24px; width:1px; background:#071f33; box-shadow:0 0 0 1px #fff9; pointer-events:none}
+#guidePlot {top:24px; bottom:27px}
+#scoreTip div {display:flex; gap:16px; justify-content:space-between}
+#scoreTip div span {font-family:var(--mono)}
+#inspect {border-block:1px solid var(--line); margin:6px 0 9px; padding:9px 0; gap:7px}
+#readout {font-size:13px}
+#position {width:100%; display:block; margin:5px 0 11px}
+#routeHint {margin-top:6px}
+.side h2 {margin-bottom:8px}
+.side table {margin:14px 0 10px}
+.side th,.side td {padding:9px 7px}
+.side th:first-child,.side td:first-child {padding-left:0}
+.side th:last-child,.side td:last-child {padding-right:0}
+.side .readings {display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:15px 0}
+.readings div {padding:11px 13px; background:#eef6f4; color:#165d52; border-radius:7px; line-height:1.4}
+.readings strong {display:block; font-size:23px; letter-spacing:-.03em}
+#scoreboard,#compare {margin-top:15px}
+#scoreboard .intro {margin-top:8px; max-width:104ch}
+.tabs {gap:3px; padding:3px; background:#ecf0ee; border-radius:8px}
+.tabs button {border:0; min-height:30px; padding:5px 12px; background:transparent}
+.tabs button[aria-pressed=true] {background:white; color:var(--green); box-shadow:0 1px 4px #10293624}
+.scoregrid {display:grid; grid-template-columns:minmax(0,.95fr) minmax(0,1.1fr); gap:25px; margin-top:18px}
+.chart {min-width:0}
+#plot {cursor:crosshair; width:100%; height:225px; display:block; touch-action:pan-y}
+#plot text {font:11px var(--mono); fill:var(--note)}
+#plotArea {position:relative}
+.legendbutton {padding:6px 1px; flex-direction:column; font:600 13px var(--mono); gap:4px}
+.legendbutton .key {gap:4px; font:600 12px Arial,sans-serif}
+.legendbutton .swatch {width:9px; height:9px}
+#series {display:grid; grid-template-columns:1.25fr repeat(5,1fr); gap:5px; margin:7px 0}
+#series button[aria-pressed=true] .swatch {outline:1px solid white}
+.tickbar {gap:6px; flex-wrap:wrap}
+.tickbar select {min-width:92px; padding:6px 7px}
+#checkpoint .row {margin:0 0 8px}
+.tablebox {overflow:auto; scrollbar-width:thin}
+table {width:100%; border-collapse:separate; border-spacing:0; font-size:13px; text-align:right; white-space:nowrap}
+th,td {padding:7px 8px; border-bottom:1px solid #e8edeb}
+th {font-size:12px; font-weight:600; color:var(--note)}
+th:first-child,td:first-child {text-align:left}
+tbody th {font-size:13px; color:var(--ink)}
+tbody tr:last-child>* {border-bottom:none}
+#matrix {min-width:505px}
+#matrix th,#matrix td {padding:6px 5px}
+#matrix thead tr:first-child th,#matrix th[colspan] {text-align:center; background:#f3f6f4}
+#matrix th[rowspan] {text-align:left!important}
+#matrix th:nth-child(7),#matrix td:nth-child(7),#matrix thead tr:nth-child(2) th:nth-child(6),#matrix th[colspan="3"] {border-left:1px solid var(--line)}
+#matrix tr.reader>* {font-weight:650}
+#matrix .met {background:#edf7f1; color:#155d4d}
+#matrix .fell {background:var(--rose); color:var(--red)}
+#matrix .metric {box-shadow:inset 0 -2px var(--green); color:var(--green)}
+#matrix .focus>* {box-shadow:inset 0 2px #bbcdc7,inset 0 -2px #bbcdc7}
+#matrixNote {margin-top:10px}
+#tableView,.swipe {display:none}
+details {margin-top:14px; padding-top:11px; border-top:1px solid var(--line); font-size:13px}
+summary {color:var(--green); cursor:pointer; font-weight:600; width:fit-content}
+details p {max-width:108ch; margin:8px 0; color:var(--note)}
+#compare {scroll-margin:10px}
+#compare .note {margin:8px 0 14px; max-width:110ch}
+#overview {min-width:1050px}
+#overview thead th {position:sticky; top:0; z-index:2; background:#f0f3f2; padding:10px 7px}
+#overview tr>*:first-child {position:sticky; left:0; background:white; z-index:1; text-align:left}
+#overview tr[data-id] th:first-child {border-right:1px solid #e8edeb}
+#overview thead th:first-child {background:#f0f3f2; z-index:3}
+#overview .method {white-space:normal; text-align:left; min-width:142px; max-width:245px}
+#overview tbody tr[data-id] {cursor:pointer}
+#overview tbody tr[data-id]:hover>* {background:#eff5f3}
+#overview tbody tr[aria-current=true]>* {background:#e2f3ec}
+#overview tbody tr[aria-current=true]>*:first-child {box-shadow:inset 3px 0 var(--green)}
+#overview button {color:var(--green); padding:2px; min-height:27px; border:0; background:none; font-size:13px}
+#overview button:hover {text-decoration:underline}
+#overview button span {font:12px var(--mono); color:var(--note)}
+#overview tr.group th {padding:15px 8px 8px; font-size:13px; color:var(--ink); text-align:left; background:white}
+#overview tr.group span {position:sticky; left:8px}
+#overview .weak {color:var(--red); font-weight:650}
+#overview td {font-size:13px; padding:7px}
+#overviewBox {max-height:72vh; border-bottom:1px solid var(--line); margin-bottom:12px}
+#empty {text-align:center; padding:25px}
+footer {padding:20px 0 35px; font-size:13px; color:var(--note)}
+@media(max-width:1150px) {
+  .card {padding:17px}
+  .stat {padding:14px}
+  .scoregrid {gap:16px; grid-template-columns:minmax(0,1fr) minmax(515px,1.1fr)}
+  .swipe {display:block; color:var(--green); font-weight:600; font-size:12px; margin-bottom:8px}
+}
+@media(max-width:970px) {
+  .scoregrid,.split {grid-template-columns:minmax(0,1fr)}
+  .side {display:grid; grid-template-columns:1fr 1fr; gap:20px; align-items:center}
+  .side table {margin-top:0}
+  .stat strong {font-size:20px}
+  .stat {padding:12px}
+  header small {display:none}
+  .stats {grid-template-columns:repeat(3,1fr)}
+  .stat:nth-child(n+4) {border-top:1px solid var(--line)}
+  .stat:nth-child(4) {border-left:0}
+}
+@media(max-width:700px) {
+  .wrap {width:calc(100% - 24px)}
+  .card {padding:15px 13px}
+  .side {display:block}
+  .side table {margin-top:12px}
+  header .wrap {gap:10px; min-height:55px}
+  header a {font-size:13px}
+  .brand {font-size:16px; gap:7px}
+  .logo {gap:2px}
+  .logo i {width:3px}
+  #detail {padding-top:15px}
+  h2 {font-size:19px}
+  #heading {margin-top:10px}
+  .stats {margin:13px 0}
+  .stat {padding:11px 9px}
+  .stat strong {font-size:19px}
+  .stat span,.stat small {font-size:11px}
+  .stat span {min-height:1.5em}
+  #routed {grid-template-columns:55px minmax(0,1fr) 43px}
+  #trackNames,.key,#shares>div {font-size:11px}
+  #inspect .tools {margin-left:auto}
+  .tabs {width:100%}
+  .tabs button {padding:5px; flex:auto}
+  #compare .tools {width:100%}
+  #compare .tools select {max-width:100%}
+  .legend {gap:10px}
+  .tickbar select {font-size:14px}
+  #trackNames .key {gap:4px}
+  .legendbutton {font-size:12px}
+  #series {gap:3px}
+  .legendbutton .key {font-size:11px}
+  .legendbutton:first-child .swatch {display:none}
+  .swipe {display:block}
+  .side .readings {margin-bottom:12px}
+}
+@media(max-width:585px) {
+  #tableView {display:flex; margin:8px 0}
+  #matrix {min-width:0; font-size:12px}
+  #matrix th,#matrix td {padding:7px 3px; font-size:12px}
+  #matrix .key {gap:4px}
+  #matrix thead tr:first-child th[colspan],
+  #checkpoint[data-view="scores"] thead tr:nth-child(2) th:nth-child(n+6),
+  #checkpoint[data-view="scores"] tbody td:nth-child(n+7),
+  #checkpoint[data-view="choices"] thead tr:nth-child(2) th:nth-child(-n+5),
+  #checkpoint[data-view="choices"] tbody td:nth-child(-n+6) {display:none}
+  #matrix th[rowspan] {background:white!important}
+  #checkpoint[data-view="choices"] #scoreHelp {display:none}
+}
+@media(max-width:380px) {
+  .brand {font-size:15px}
+  .logo {display:none}
+  #experiment {font-size:12px}
+  #readout {font-size:12px}
+  #compare .tools select {width:100%}
+  .stat {padding:10px 6px}
+  #matrix th,#matrix td {padding:7px 2px; font-size:11px}
+  .stat span {min-height:2.7em}
+  #series {grid-template-columns:repeat(3,1fr)}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="brand"><span class="logo" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>Five Transformers</div>
+    <small id="size"></small>
+    <a href="#compare" id="jump">Compare all ↓</a>
+  </div>
+</header>
+<main class="wrap">
+  <section id="detail" tabindex="-1" aria-labelledby="title">
+    <div class="row">
+      <div class="tools">
+        <select id="experiment" aria-label="Experiment and policy"></select>
+        <button id="prevRun" class="arrow" aria-label="Previous run">‹</button>
+        <button id="nextRun" class="arrow" aria-label="Next run">›</button>
+      </div>
+      <div id="protocol" class="eyebrow"></div>
+    </div>
+    <div class="row" id="heading">
+      <div aria-live="polite"><h1 id="title"></h1><p id="meta" class="metadata"></p></div>
+      <nav class="tools" aria-label="Files for this experiment">
+        <a class="btn" id="video" target="_blank" rel="noopener">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M3 1.7v12.6L14 8Z"/></svg>Forecast video
+        </a>
+        <a class="btn" id="image" target="_blank" rel="noopener">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1 1v13h14M3.5 10l4-5 3 3 4-6"/></svg>Original chart
+        </a>
+      </nav>
+    </div>
+    <div class="stats" id="stats"></div>
+    <div class="split">
+      <article class="card">
+        <div class="row">
+          <div><p class="eyebrow" id="cadence"></p><h2>Which model took over?</h2></div>
+          <div class="tools tight" aria-label="Timeline zoom">
+            <button id="zoomOut" class="arrow" aria-label="Zoom out">−</button>
+            <button id="reset" class="compact" title="Show the whole recording">Full run</button>
+            <button id="zoomIn" class="arrow" aria-label="Zoom in">+</button>
+          </div>
+        </div>
+        <p class="note" id="policy"></p>
+        <div class="legend" id="worldKey"></div>
+        <div id="routed">
+          <div id="trackNames"></div>
+          <div id="tracks" role="slider" tabindex="0" aria-label="Inspect routing decisions" aria-valuemin="1" aria-describedby="routeHint">
+            <canvas id="bands" aria-hidden="true"></canvas><div id="cursor"></div><div class="guide" id="guideTime" hidden></div>
+          </div>
+          <div id="shares"></div>
+          <div id="tooltip" class="popup" hidden aria-hidden="true"></div>
+        </div>
+        <input type="range" id="position" min="1" aria-label="Move across the full recording" hidden>
+        <div id="inspect" class="row">
+          <strong id="readout"></strong>
+          <div class="tools tight">
+            <button class="compact" id="back">← Prev switch</button>
+            <button class="compact" id="forward">Next switch →</button>
+          </div>
+        </div>
+        <p class="note" id="counts"></p>
+        <p class="hint" id="routeHint"></p>
+        <details id="visits">
+          <summary>Which model stayed active for a whole visit?</summary>
+          <p>One visit is an uninterrupted stretch in a world. Count only forecasts whose 24 input frames and eight targets fall inside that visit. T1–T5 count visits where one model supplied all such forecasts. Several means the supplier changed. The timeline samples decision ticks, so brief visits can fall between them.</p>
+          <div class="tablebox" tabindex="0" role="region" aria-label="Visits by forecast supplier">
+            <table><thead><tr><th>World</th><th>Visits</th><th>Scored</th><th>T1</th><th>T2</th><th>T3</th><th>T4</th><th>T5</th><th>Several</th><th>Switches / pairs</th></tr></thead><tbody id="visitRows"></tbody></table>
+          </div>
+          <p>The final column counts changes to the model selected for learning between two consecutive full windows within the same visit. Visits with just one full window contribute no pairs.</p>
+        </details>
+      </article>
+      <article class="card side" id="delivery"></article>
+    </div>
+  </section>
+  <section class="card" id="scoreboard" aria-labelledby="openTitle">
+    <div class="row">
+      <div><p class="eyebrow">Open tests</p><h2 id="openTitle">What did each model retain?</h2></div>
+      <div class="tabs" id="metrics" role="group" aria-label="Score to plot"></div>
+    </div>
+    <p class="note intro">For each 24-frame history, the reader compares five forecasts of its last eight frames. The model with the smallest error predicts the next eight. T1–T5 each answer the whole test alone. These tests run separately from training.</p>
+    <div class="scoregrid">
+      <div class="chart">
+        <div id="plotArea">
+          <svg id="plot" role="slider" tabindex="0" aria-label="Open test checkpoint" aria-valuemin="1" aria-describedby="plotHint"></svg>
+          <div class="guide" id="guidePlot" hidden></div>
+          <div class="popup" id="scoreTip" hidden aria-hidden="true"></div>
+        </div>
+        <div id="series" role="group" aria-label="Isolate a trajectory"></div>
+        <p class="hint" id="plotHint"></p>
+      </div>
+      <div id="checkpoint" data-view="scores">
+        <div class="row">
+          <div class="tickbar">
+            <label for="tick"><b>Tick</b></label>
+            <select id="tick"></select>
+            <button class="arrow" id="earlier" aria-label="Previous checkpoint">‹</button>
+            <button class="arrow" id="later" aria-label="Next checkpoint">›</button>
+          </div>
+          <div id="checkState" aria-live="polite"></div>
+        </div>
+        <div id="tableView" class="tabs" role="group" aria-label="Checkpoint table">
+          <button aria-pressed="true" data-view="scores">Accuracy (%)</button>
+          <button aria-pressed="false" data-view="choices">Reader choices</button>
+        </div>
+        <div class="tablebox" role="region" aria-label="Scores and reader choices at selected checkpoint">
+          <table id="matrix">
+            <thead>
+              <tr><th rowspan="2" scope="col">Predictor</th><th colspan="5" scope="colgroup">Accuracy (%)</th><th colspan="3" scope="colgroup">Reader choices</th></tr>
+              <tr><th>A</th><th>D</th><th>Joint</th><th>Food</th><th>Poison</th><th>A</th><th>D</th><th>Discs</th></tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <p class="hint" id="matrixNote"><span id="scoreHelp"></span> Reader choices count test histories. The first row gives the totals.</p>
+      </div>
+    </div>
+    <details>
+      <summary>How to interpret the checks</summary>
+      <p>A shifts letters on a board. D replaces each letter in place. Letter scores count correct cells seven frames ahead. Joint accuracy requires both answers to be correct where A and D disagree. In Discs, food and poison count objects within two pixels of the correct position eight frames ahead.</p>
+      <p id="criteria"></p>
+      <p>A qualifying trio uses three different models for A, D and food. Each must meet its own threshold and the letter pair must also reach 60% joint accuracy. A fixed trio keeps the same three assignments at every late check. A different trio may qualify at each check even when no fixed trio lasts.</p>
+      <p>These common checks measure access to skills across the five models. Thresholds apply before rounding. Some experiments separately required the original model to retain a skill. Scores can also drop between saved checks.</p>
+      <p>Each run uses five independent full Transformers pretrained on A and Discs in vm-00241. They start at the 960,000-tick checkpoint except in vm-00371, which uses five checkpoints from that run. D is new to the models. Vision stays frozen. The router receives no world labels, and training never replays past examples.</p>
+    </details>
+  </section>
+  <section class="card" id="compare" tabindex="-1" aria-labelledby="comparisonTitle">
+    <div class="row">
+      <div><p class="eyebrow" id="summary"></p><h2 id="comparisonTitle">Compare experiments</h2></div>
+      <div class="tools">
+        <select id="cohort" aria-label="Recording"></select>
+        <select id="outcome" aria-label="Check result">
+          <option value="all">All results</option><option value="pass">Passed</option><option value="miss">Missed</option>
+        </select>
+      </div>
+    </div>
+    <p class="note">Choose a row to inspect it. Scores show the reader’s lowest accuracy (%) across all checks for A, food and poison, and across late checks for D and joint. First gives the earliest tick that met all four score thresholds. Red scores fell below a required threshold. Compare policies on the same recording and schedule.</p>
+    <p class="swipe">Scroll across for all scores →</p>
+    <div class="tablebox" id="overviewBox" tabindex="0" role="region" aria-label="All experimental results by recording">
+      <table id="overview">
+        <thead><tr>
+          <th>Run · policy</th><th>Checks</th><th class="method">Method</th><th>Ticks</th><th>Updates</th><th>Switches</th>
+          <th>First</th><th>A</th><th>D</th><th>Joint</th><th>Food</th><th>Poison</th><th>Kept A</th><th>Fixed trios</th>
+        </tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <p hidden id="empty">No runs match these filters.</p>
+    <p class="hint" id="scope"></p>
+  </section>
+  <footer class="row"><span>Open results only · The closed exam remains sealed.</span><a href="#detail">Back to selected run ↑</a></footer>
+  <noscript>Open this file in a browser with JavaScript enabled to view the recorded results.</noscript>
+</main>
+<script>
+"use strict";
+const runs = __FIVE_RECORDS__;
+const $ = id => document.getElementById(id);
+const fmt = new Intl.NumberFormat("en-US");
+const number = n => fmt.format(n);
+const pct = n => n.toFixed(2);
+const clamp = (n, a, b) => Math.max(a, Math.min(n, b));
+const esc = text => String(text).replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
+const padded = n => String(n).padStart(5, "0");
+const count = (n, word) => number(n)+" "+word+(n === 1 ? "" : word === "switch" ? "es" : "s");
+const names = ["Reader", "T1", "T2", "T3", "T4", "T5"];
+const palette = ["#122e3c", "#315c9b", "#bc560e", "#00806d", "#7b54b0", "#ab3957"];
+const world = {A:"A", D:"D", M:"Discs"};
+const tint = {A:"#95cfdf", D:"#efafc4", M:"#efcc79"};
+const metrics = ["A", "D", "Joint", "Food", "Poison"];
+const floors = [80, 80, 60, 45, null];
+const lateOnly = k => k === 1 || k === 2;
+const minimum = (r, k) => Math.min(...r.scores.filter(s => !lateOnly(k) || s.t >= r.late).map(s => s.auto[k]));
+const swatch = color => '<span class="swatch" style="--color:'+color+'"></span>';
+const marker = (label, color) => '<span class="key">'+swatch(color)+label+'</span>';
+const badge = ok => '<span class="tag'+(ok ? '' : ' miss')+'">'+(ok ? 'Passed' : 'Missed')+'</span>';
+const timing = r => r.live ? "Uninterrupted stream" : "Known episode starts";
+const allSeeds = [...new Set(runs.filter(r => r.live).map(r => r.seed))];
+let current, run, metric = 1, solo = -1, check;
+
+// Keep repeated recordings together and avoid averages across unlike schedules.
+const groups = [
+  ...allSeeds.map(seed => ({title:"Stream · seed "+seed+(seed === 395 ? " · third recording" : ""),
+                           filter:r => r.live && r.seed === seed})),
+  {title:"Known starts · 500 ticks per episode", filter:r => !r.live}
+];
+$("size").textContent = count(new Set(runs.map(r => r.n)).size, "experiment")+"  /  "+count(runs.length, "run");
+$("jump").textContent = "Compare all "+runs.length+" ↓";
+$("scope").textContent = "The streams reuse "+count(allSeeds.length,"recording")+
+  ". The high-loss threshold was chosen on seed 324. Seed 395 was the third recording. Kept A counts models at or above 80% on every check. Fixed trios require the same three specialists across all late checks.";
+$("cohort").add(new Option("All recordings", "all"));
+groups.forEach((g,i) => $("cohort").add(new Option(g.title,i)));
+runs.forEach((r,i) => $("experiment").add(new Option("vm-"+padded(r.n)+" · "+r.arm, i)));
+function compare() {
+  const group = $("cohort").value, status = $("outcome").value;
+  let matching = 0, html = "";
+  groups.forEach((g,j) => {
+    if (group !== "all" && +group !== j) return;
+    let rows = "";
+    runs.forEach((r,i) => {
+      if (!g.filter(r) || (status !== "all" && r.pass !== (status === "pass"))) return;
+      matching++;
+      const scores = metrics.map((_,k) => {
+        const x = minimum(r,k);
+        return '<td class="'+(x < floors[k] ? "weak" : "")+'">'+pct(x)+'</td>';
+      }).join("");
+      rows += '<tr data-id="'+i+'" aria-current="'+(i === current)+'"><th scope="row">'+
+        '<button><span>'+padded(r.n)+'</span> '+esc(r.arm)+'</button></th><td>'+badge(r.pass)+'</td><td class="method">'+esc(r.method)+'</td>'+
+        [r.end,r.updates,r.switches,r.first].map(x => '<td>'+(x == null ? "—" : number(x))+'</td>').join("")+
+        scores+'<td>'+r.persistent.length+'</td><td>'+r.trios+'</td></tr>';
+    });
+    if (rows) html += '<tr class="group"><th colspan="14"><span>'+g.title+'</span></th></tr>'+rows;
+  });
+  $("overview").tBodies[0].innerHTML = html;
+  $("summary").textContent = matching+" of "+count(runs.length, "run");
+  $("empty").hidden = !!matching;
+  $("overviewBox").scrollTop = 0;
+  $("overviewBox").scrollLeft = 0;
+}
+$("cohort").onchange = $("outcome").onchange = compare;
+$("overview").onclick = event => {
+  const tr = event.target.closest("tr[data-id]");
+  if (!tr) return;
+  selectRun(+tr.dataset.id);
+  $("detail").focus({preventScroll:true});
+  $("detail").scrollIntoView();
+};
+function showSummary() {
+  const r = run;
+  $("protocol").textContent = timing(r)+"   /   Seed "+r.seed;
+  $("title").textContent = r.method;
+  $("meta").textContent = "Five independent Transformers   ·   "+count(r.end,"tick")+"   ·   "+
+    count(r.updates,"update")+"   ·   "+count(r.changes,"world change");
+  const base = "../exp_"+padded(r.n)+"/";
+  $("video").href = base+"videos/forecast.mp4";
+  $("image").href = base+"images/accuracy.png";
+  const passed = r.scores.filter(s => s.ok).length;
+  const firstD = r.scores.find(s => s.auto[1] >= 80);
+  const stat = (label, value, note, style="") =>
+    '<div class="stat"><span>'+label+'</span><strong class="'+style+'">'+value+'</strong><small>'+note+'</small></div>';
+  $("stats").innerHTML =
+    stat("Open checks",r.pass ? "Passed" : "Missed",passed+" of "+r.scores.length+" passed",r.pass ? "good" : "bad")+
+    stat("First D ≥ 80%",firstD ? number(firstD.t) : "Never","Open test tick")+
+    stat("All four scores",r.first == null ? "Never" : number(r.first),"Earliest tick")+
+    stat("Lowest late joint",pct(minimum(r,2))+"%","From tick "+number(r.late),minimum(r,2) < 60 ? "bad" : "")+
+    stat("Kept A ≥ 80%",r.persistent.length+" of 5",r.persistent.map(i => names[i]).join(" · ") || "At every check")+
+    stat("Fixed trios",number(r.trios),"All late checks");
+  $("criteria").textContent = "A must reach 80% and food 45% on every open check. From tick "+number(r.late)+
+    " onward, D must also reach 80%, joint accuracy must reach 60% and at least one qualifying trio must be available. Poison is reported separately.";
+}
+
+// Decision time and forecast time differ. Each column represents one decision,
+// including decisions where the chosen model subsequently skipped an update.
+let decision, start, span, switches, rows;
+const nDecisions = () => run.writers.length;
+const atTick = i => (run.live ? 32 : 24) + i*run.stride;
+const isSwitch = i => i > 0 && run.writers[i] !== run.writers[i-1];
+function policy(r) {
+  if (r.arm === "Shuffle") return "Shuffle draws a model uniformly at random at every decision.";
+  if (r.arm === "Hold") return "Hold draws a random model once every 16 decisions.";
+  let rule;
+  if (r.arm === "Greedy") rule = "Greedy selects the model with the lowest observed prediction error.";
+  else if (r.n === 386) rule = "The best challenger must cut error by over 10% if unused here and over "+
+    (r.arm === "Fresh" ? 25 : 50)+"% otherwise.";
+  else rule = "To switch, the best challenger must cut the current model’s prediction error by over "+
+    (r.arm === "Ten" ? 10 : 25)+"%.";
+  if (r.arm === "Alarm" || r.n === 374 || r.n === 386)
+    rule += " An error over three times a model’s mean can override that choice after 32 assignments.";
+  if (r.n === 375) rule += " A switch pauses updates for 31 ticks.";
+  if (r.n === 376 || r.n === 379 || r.arm === "Cool") rule += " Loss above 0.10 pauses the next seven updates.";
+  if (r.n === 382) rule += " The last update is immediate.";
+  return rule;
+}
+function delivery() {
+  if (run.live) {
+    $("delivery").innerHTML =
+      '<div><p class="eyebrow">Live stream</p><h2>Forecasts delivered</h2>'+
+      '<p class="note">The model in use eight ticks earlier supplied each forecast. Scores here include only 32-frame windows in one world.</p>'+
+      '<div class="readings">'+["A","D"].map((w,j) =>
+        '<div>'+w+' at +7<strong>'+pct(run.pure[j])+'%</strong></div>').join("")+'</div></div>'+
+      '<div><table><thead><tr><th>Pixel error</th><th>Delivered</th><th>Copy last</th></tr></thead><tbody>'+
+      ["A","D","Discs"].map((w,j) => '<tr><th scope="row">'+w+'</th><td>'+run.mse[j].toFixed(3)+'</td><td>'+
+        run.copy[j].toFixed(3)+'</td></tr>').join("")+
+      '</tbody></table><p class="hint">Mean squared error × 1,000 across all eight frames. Lower is better. Copy last repeats the last input.</p></div>';
+    return;
+  }
+  let visits = "";
+  for (let i=0; i<nDecisions();) {
+    let end = i+1, handoffs = 0;
+    while (end<nDecisions() && run.trace[end] === run.trace[i]) {
+      if (isSwitch(end)) handoffs++;
+      end++;
+    }
+    const w = run.trace[i];
+    visits += '<tr><th scope="row">'+marker(world[w],tint[w])+'</th><td>'+number(i*run.stride+1)+'–'+
+      number(end*run.stride)+'</td><td>'+number(handoffs)+'</td></tr>';
+    i = end;
+  }
+  $("delivery").innerHTML =
+    '<div><p class="eyebrow">Training episodes</p><h2>Visits by world</h2>'+
+    '<p class="note">Each episode starts with 24 observed frames. One model then learns for the episode. The router sees no world labels.</p></div>'+
+    '<div><table><thead><tr><th>World</th><th>Ticks</th><th>Switches</th></tr></thead><tbody>'+visits+
+    '</tbody></table><p class="hint">Switches here exclude visit boundaries. These runs recorded no separate live forecasts.</p></div>';
+}
+function initTimeline() {
+  decision = start = 0;
+  span = nDecisions();
+  switches = [];
+  for (let i=1; i<span; i++) if (isSwitch(i)) switches.push(i);
+  const counts = [0,0,0,0,0,0];
+  for (const id of run.writers) counts[+id]++;
+  $("cadence").textContent = count(span,"decision")+"   /   Every "+run.stride+" ticks";
+  $("policy").textContent = policy(run);
+  $("worldKey").innerHTML = ["A","D","M"].map(w => marker(world[w],tint[w])).join("")+
+    '<span class="hint">T1–T5 mark the model selected to learn</span>';
+  rows = [{name:"World", id:run.trace, colors:tint, share:""}];
+  if (run.live) rows.push({name:"Delivered", id:run.clips, colors:palette, share:""});
+  for (let id=1; id<=5; id++) {
+    const p = 100*counts[id]/span;
+    rows.push({name:marker(names[id],palette[id]), id:run.writers, colors:palette, only:String(id),
+               share:0<p && p<.1 ? "<0.1%" : p.toFixed(1)+"%"});
+  }
+  $("trackNames").innerHTML = rows.map(r => '<div>'+r.name+'</div>').join("");
+  $("shares").innerHTML = rows.map(r => '<div>'+esc(r.share)+'</div>').join("");
+  $("position").max = span;
+  $("tracks").setAttribute("aria-valuemax",span);
+  $("counts").textContent = count(run.switches, "switch")+
+    " in total. "+number(run.within)+" occurred without a world change between decisions.";
+  $("visits").hidden = !run.live;
+  if (run.live) {
+    const visits = ["A","D","Discs"].map(w => run.visits[w]);
+    const steady = visits.reduce((s,v) => s+v.switches,0);
+    $("counts").textContent += " Only counting consecutive windows fully inside one visit gives "+number(steady)+" switches.";
+    $("visitRows").innerHTML = visits.map((v,i) =>
+      '<tr><th scope="row">'+["A","D","Discs"][i]+'</th>'+
+      [v.total,v.eligible,...v.single,v.mixed].map(k => '<td>'+number(k)+'</td>').join("")+
+      '<td>'+number(v.switches)+' / '+number(v.pairs)+'</td></tr>').join("");
+  }
+  $("routeHint").textContent = "Shares count all decisions"+(run.live ? ", including skipped updates." : ".")+
+    " Select a tick by tapping or using ← and →. Zoom with + and −.";
+  drawBands();
+}
+function drawBands() {
+  const canvas = $("bands"), width = canvas.getBoundingClientRect().width;
+  const dpr = Math.max(1, window.devicePixelRatio), height = 24*(rows.length+1);
+  canvas.width = Math.round(width*dpr);
+  canvas.height = Math.round(height*dpr);
+  canvas.style.height = height+"px";
+  const ctx = canvas.getContext("2d");
+  ctx.scale(dpr,dpr);
+  const dx = width/span, gap = dx>9 ? 1 : 0;
+  rows.forEach((r,j) => {
+    const y = j*24+3;
+    ctx.fillStyle = "#eef1f1";
+    ctx.fillRect(0,y,width,18);
+    // Merge equal neighbors in the overview. Zoom far enough to separate every choice.
+    for (let i=start; i<start+span;) {
+      const value = r.id[i];
+      let next = i+1;
+      if (!gap) while (next<start+span && value === r.id[next]) next++;
+      if (!r.only || value === r.only) {
+        ctx.fillStyle = r.colors[value];
+        ctx.fillRect((i-start)*dx,y,(next-i)*dx-gap,18);
+      }
+      i = next;
+    }
+  });
+  const n = Math.min(span-1,Math.max(1,Math.floor(width/92)));
+  ctx.fillStyle = "#52666f";
+  ctx.font = '11px "Liberation Mono",monospace';
+  for (let j=0; j<=n; j++) {
+    const i = Math.round((span-1)*j/n);
+    ctx.textAlign = !j ? "left" : j === n ? "right" : "center";
+    ctx.fillText(number(atTick(i+start)),!j ? 0 : j===n ? width : (i+.5)*dx,height-6);
+  }
+  $("zoomOut").disabled = $("reset").disabled = span === nDecisions();
+  $("zoomIn").disabled = span <= 8;
+  $("position").hidden = span === nDecisions();
+  inspect(decision);
+}
+function inspect(i) {
+  decision = clamp(i,0,nDecisions()-1);
+  hideTip("tooltip","guideTime");
+  if (decision<start || decision>=start+span) {
+    start = clamp(decision-Math.floor(span/2),0,nDecisions()-span);
+    drawBands();
+    return;
+  }
+  $("cursor").style.left = 100*(decision-start+.5)/span+"%";
+  const selected = "T"+run.writers[decision];
+  const text = "Tick "+number(atTick(decision))+" · "+world[run.trace[decision]]+" · "+
+    (run.live ? "T"+run.clips[decision]+" delivered · " : "")+selected+" selected";
+  $("readout").textContent = text;
+  $("tracks").setAttribute("aria-valuenow",decision+1);
+  $("tracks").setAttribute("aria-valuetext",text);
+  $("position").value = decision+1;
+  $("position").setAttribute("aria-valuetext",text);
+  $("back").disabled = !switches.length || switches[0] >= decision;
+  $("forward").disabled = !switches.length || switches[switches.length-1] <= decision;
+}
+function zoom(newSpan) {
+  span = Math.min(nDecisions(),Math.max(8,Math.round(newSpan)));
+  start = clamp(decision-Math.floor(span/2),0,nDecisions()-span);
+  drawBands();
+}
+function stepSwitch(dir) {
+  if (dir>0) inspect(switches.find(i => i>decision) ?? nDecisions()-1);
+  else {
+    let i = switches.length-1;
+    while (i>=0 && switches[i]>=decision) i--;
+    inspect(i<0 ? 0 : switches[i]);
+  }
+}
+$("back").onclick = () => stepSwitch(-1);
+$("forward").onclick = () => stepSwitch(1);
+$("zoomOut").onclick = () => zoom(span*2);
+$("zoomIn").onclick = () => zoom(span/2);
+$("reset").onclick = () => zoom(nDecisions());
+$("position").oninput = e => {
+  decision = +e.target.value-1;
+  zoom(span);
+};
+function hideTip(tip,guide) {
+  $(tip).hidden = $(guide).hidden = true;
+}
+function showTip(e,tip,guide,xOffset) {
+  const parent = tip.parentElement.getBoundingClientRect();
+  tip.hidden = false;
+  guide.style.left = xOffset+"px";
+  guide.hidden = false;
+  const x = guide.getBoundingClientRect().left-parent.left;
+  tip.style.left = clamp(x>parent.width/2 ? x-tip.offsetWidth-14 : x+14,0,parent.width-tip.offsetWidth)+"px";
+  tip.style.top = clamp(e.clientY-parent.top-tip.offsetHeight/2,0,parent.height-tip.offsetHeight)+"px";
+}
+function inspectPoint(e) {
+  const rect = $("tracks").getBoundingClientRect();
+  const i = start+clamp(Math.floor((e.clientX-rect.left)*span/rect.width),0,span-1);
+  if (e.buttons || e.type === "pointerdown") inspect(i);
+  $("tooltip").innerHTML = "<strong>"+world[run.trace[i]]+" · Tick "+number(atTick(i))+"</strong><br>"+
+    (run.live ? "T"+run.clips[i]+" forecast at "+number(atTick(i)-8)+"<br>" : "Episode "+number(i+1)+"<br>")+
+    (!i ? "Start with T"+run.writers[i] : isSwitch(i) ? "Switch T"+run.writers[i-1]+" → T"+run.writers[i] : "Keep T"+run.writers[i]);
+  showTip(e,$("tooltip"),$("guideTime"),(i-start+.5)*rect.width/span);
+}
+$("tracks").onpointerdown = inspectPoint;
+$("tracks").onpointermove = e => { if (e.pointerType === "mouse" || e.buttons) inspectPoint(e); };
+$("tracks").onpointerleave = $("tracks").onpointercancel = $("tracks").onblur = () => hideTip("tooltip","guideTime");
+function moveKey(e,index,length,set) {
+  const dir = {ArrowLeft:-1, ArrowDown:-1, ArrowRight:1, ArrowUp:1}[e.key];
+  if (dir) set(clamp(index+dir,0,length-1));
+  else if (e.key === "Home") set(0);
+  else if (e.key === "End") set(length-1);
+  else return;
+  e.preventDefault();
+}
+$("tracks").onkeydown = e => {
+  if (e.key === "+" || e.key === "=") zoom(span/2);
+  else if (e.key === "-") zoom(span*2);
+  else if (e.key === "PageUp") stepSwitch(-1);
+  else if (e.key === "PageDown") stepSwitch(1);
+  else return moveKey(e,decision,nDecisions(),inspect);
+  e.preventDefault();
+};
+
+// The reader and each forced predictor have separate, measured trajectories.
+// The x-axis is linear in training time, even for closely spaced readings.
+const value = (s,j) => (j ? s.models[j-1] : s.auto)[metric];
+const leftInset = 36, rightInset = 15;
+function drawPlot() {
+  hideTip("scoreTip","guidePlot");
+  const plot = $("plot"), width = plot.getBoundingClientRect().width;
+  const top = 24, bottom = 198;
+  const x = t => leftInset + (width-leftInset-rightInset)*t/run.end;
+  const y = score => bottom-(bottom-top)*score/100;
+  const col = "#dfe6e4";
+  const line = (x1,y1,x2,y2,color,dash="") =>
+    '<line x1="'+x1+'" x2="'+x2+'" y1="'+y1+'" y2="'+y2+'" stroke="'+color+'" stroke-dasharray="'+dash+'"/>';
+  const label = (xx,yy,text,align) => '<text x="'+xx+'" y="'+yy+'" text-anchor="'+align+'">'+text+'</text>';
+  let svg = '<rect x="'+x(run.late)+'" y="'+top+'" width="'+(x(run.end)-x(run.late))+'" height="'+
+    (bottom-top)+'" fill="#f0f7f5"/>';
+  svg += label(x(run.late)+4,top-9,"Late checks","start");
+  for (const score of [0,25,50,75,100]) {
+    svg += line(x(0),y(score),x(run.end),y(score),col)+label(x(0)-6,y(score)+4,score+"%","end");
+  }
+  const n = width >= 400 ? 4 : 2;
+  for (let i=0; i<=n; i++) {
+    const t = run.end*i/n;
+    svg += label(x(t),bottom+19,number(t),i===n ? "end" : i ? "middle" : "start");
+  }
+  const floor = floors[metric];
+  if (floor != null) {
+    const xx = x(lateOnly(metric) ? run.late : 0);
+    svg += line(xx,y(floor),x(run.end),y(floor),"#637975","5 4");
+  }
+  const point = run.scores[check];
+  svg += line(x(point.t),top,x(point.t),bottom,"#72838d");
+  for (const j of [5,4,3,2,1,0]) {
+    if (solo >= 0 && solo !== j) continue;
+    const points = run.scores.map(s => x(s.t)+","+y(value(s,j))).join(" ");
+    svg += '<polyline fill="none" stroke-linejoin="round" stroke-linecap="round" stroke="'+palette[j]+
+      '" stroke-width="'+(!j || j===solo ? 2.8 : 1.7)+'" points="'+points+'"/>';
+    for (const s of run.scores) {
+      const active = s === point;
+      svg += '<circle cx="'+x(s.t)+'" cy="'+y(value(s,j))+'" r="'+(active ? 4.4 : 2.2)+
+        '" fill="'+palette[j]+'" stroke="white" stroke-width="'+(active ? 1.5 : .5)+'"/>';
+    }
+  }
+  plot.innerHTML = svg;
+  plot.setAttribute("aria-valuenow",check+1);
+  plot.setAttribute("aria-valuetext","Tick "+number(point.t)+", "+metrics[metric]+" for "+names[Math.max(solo,0)]+
+    " "+pct(value(point,Math.max(solo,0)))+"%");
+  for (const [j,button] of [...$("series").children].entries()) {
+    button.setAttribute("aria-pressed",j===solo);
+    button.lastElementChild.textContent = pct(value(point,j));
+  }
+  $("plotHint").textContent = (floor == null ? "Poison has no threshold." : "The dashed line marks the "+floor+"% threshold.")+
+    " "+(solo < 0 ? "Select a predictor to isolate its line." : "Select "+names[solo]+" again to show all lines.")+
+    " Tap the plot or use ← and → to choose a check.";
+}
+function showCheck(index) {
+  check = index;
+  const s = run.scores[check];
+  $("tick").value = index;
+  $("earlier").disabled = !index;
+  $("later").disabled = index === run.scores.length-1;
+  $("checkState").innerHTML = '<span class="note">'+count(s.distinct,"trio")+' &nbsp;</span>'+badge(s.ok);
+  let html = "";
+  const total = [0,1,2].map(k => s.selections.reduce((sum,row) => sum+row[k],0));
+  for (let j=0; j<names.length; j++) {
+    const scores = j ? s.models[j-1] : s.auto;
+    const chosen = j ? s.selections[j-1] : total;
+    html += '<tr class="'+(j ? "" : "reader ")+(j===solo ? "focus" : "")+'"><th scope="row">'+
+      marker(names[j],palette[j])+'</th>';
+    scores.forEach((score,k) => {
+      const style = floors[k] == null ? "" : score>=floors[k] ? "met" :
+        !j && (!lateOnly(k) || s.t>=run.late) ? "fell" : "";
+      html += '<td class="'+style+'">'+pct(score)+'</td>';
+    });
+    html += chosen.map(n => '<td>'+number(n)+'</td>').join("")+'</tr>';
+  }
+  $("matrix").tBodies[0].innerHTML = html;
+  $("scoreHelp").textContent = "Green cells meet the score thresholds. "+
+    (s.t < run.late ? "Only A and food are required here." : "This check also requires D, joint and a qualifying trio.");
+  drawPlot();
+}
+function selectMetric(k) {
+  metric = k;
+  [...$("metrics").children].forEach((button,j) => button.setAttribute("aria-pressed",j===k));
+  [...$("matrix").tHead.rows[1].cells].forEach((cell,j) => cell.classList.toggle("metric",j===k));
+  drawPlot();
+}
+function nearestCheck(e) {
+  const rect = $("plot").getBoundingClientRect();
+  const t = (e.clientX-rect.left-leftInset)*run.end/(rect.width-leftInset-rightInset);
+  let best = 0;
+  run.scores.forEach((s,i) => {
+    if (Math.abs(t-s.t)<Math.abs(t-run.scores[best].t)) best = i;
+  });
+  if (best !== check && (e.buttons || e.type === "pointerdown")) showCheck(best);
+  const s = run.scores[best];
+  $("scoreTip").innerHTML = "<strong>"+metrics[metric]+" · Tick "+number(s.t)+"</strong>"+
+    names.map((name,j) => solo >= 0 && j !== solo ? "" : "<div>"+name+"<span>"+pct(value(s,j))+"%</span></div>").join("");
+  showTip(e,$("scoreTip"),$("guidePlot"),leftInset+s.t/run.end*(rect.width-leftInset-rightInset));
+}
+$("plot").onpointerdown = nearestCheck;
+$("plot").onpointermove = e => { if (e.pointerType === "mouse" || e.buttons) nearestCheck(e); };
+$("plot").onpointerleave = $("plot").onpointercancel = $("plot").onblur = () => hideTip("scoreTip","guidePlot");
+$("plot").onkeydown = e => moveKey(e,check,run.scores.length,showCheck);
+$("tick").onchange = e => showCheck(+e.target.value);
+$("earlier").onclick = () => showCheck(check-1);
+$("later").onclick = () => showCheck(check+1);
+for (const button of $("tableView").children) {
+  button.onclick = () => {
+    $("checkpoint").dataset.view = button.dataset.view;
+    for (const sibling of $("tableView").children) sibling.setAttribute("aria-pressed",sibling === button);
+  };
+}
+metrics.forEach((label,i) => {
+  const button = document.createElement("button");
+  button.textContent = label;
+  button.onclick = () => selectMetric(i);
+  $("metrics").append(button);
+});
+names.forEach((name,j) => {
+  const button = document.createElement("button");
+  button.className = "legendbutton";
+  button.innerHTML = marker(name,palette[j])+"<span></span>";
+  button.onclick = () => {
+    solo = solo === j ? -1 : j;
+    showCheck(check);
+  };
+  $("series").append(button);
+});
+function selectRun(index) {
+  current = index;
+  run = runs[index];
+  solo = -1;
+  $("experiment").value = index;
+  $("prevRun").disabled = !index;
+  $("nextRun").disabled = index === runs.length-1;
+  document.querySelectorAll("#overview [data-id]").forEach(row =>
+    row.setAttribute("aria-current",+row.dataset.id===index));
+  document.title = "vm-"+padded(run.n)+" "+run.arm+" · Five Transformers";
+  showSummary();
+  delivery();
+  initTimeline();
+  $("tick").replaceChildren(...run.scores.map((s,i) => new Option(number(s.t),i)));
+  $("plot").setAttribute("aria-valuemax",run.scores.length);
+  showCheck(run.scores.length-1);
+  selectMetric(metric);
+}
+$("experiment").onchange = e => selectRun(+e.target.value);
+$("prevRun").onclick = () => selectRun(current-1);
+$("nextRun").onclick = () => selectRun(current+1);
+selectRun(Math.max(0,runs.findIndex(r => r.n === 377 && r.arm === "Quarter")));
+compare();
+window.addEventListener("resize",() => {
+  drawBands();
+  drawPlot();
+});
+</script>
+</body>
+</html>

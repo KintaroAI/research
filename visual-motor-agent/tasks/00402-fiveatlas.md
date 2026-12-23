@@ -1,0 +1,15 @@
+# Task 00402 · Compare all five-Transformer experiments without training new models
+
+Combine the recorded open results of vm-00367 through vm-00386. This is a descriptive analysis of the experiments within the two-hour goal. Keep known 500-tick episode starts separate from uninterrupted streams. Do not pool unlike questions, schedules or repeats. Keep the closed exam sealed. Do not retrain or select new weights. Compare access, retention and acquisition on the actual checkpoints, including all failed runs. Report the number of distinct recordings and the shared starting checkpoint. Recompute score limits and simultaneous coverage of separate specialists. Show the difference between finding a working group at each check and the same models consistently qualifying. Include forced A retention over all checkpoints, D acquisition, poison, switch counts and applied updates. For uninterrupted streams compare forecasts actually delivered with the separate open reader.
+
+Build a local interactive comparison page from saved results with a switch timeline and per-model score trajectories, links to the recordings, a chart and a short comparison video. Put the media and comparison.html in the data directory. Include code for reproduction and an image in the report. Validate inputs against published result manifests. Test for indexing mistakes, transient drops, unavailable assignments, missing or altered inputs, and reading scores from the wrong predictor. Independently check calculations, rendered output and links. Keep separate tests on known recordings distinct from the third new recording. A rule that works on these recordings is a candidate for further validation. No new trials, tuning or held-out questions in this study. Document, verify, commit, tag and push.
+
+## Reproduction check
+
+Independently rerun the tagged vm-00377 and vm-00380 studies in empty output folders on the same hardware. These cover the once-per-decision method and the previously unused seed 395 stream. Compare the complete generated file sets against the archive checksums, including weights, moments, training traces, live predictions, open questions, scores, generated inputs, chart and video. Runtime logs and copied sources use separate checks. This is deterministic verification, not an additional sample or new training condition.
+
+## Follow-up on switching
+
+Inspection of the recorded decisions showed that two successive decisions in the same world can still have mixed input windows. Count visits using every frame of the original world trace, including brief visits between decisions. Report which predictor supplied all fully contained 32-frame forecasts for each eligible visit. Separate writer switches between two such windows in one visit from switches counted simply by decision time. This is a descriptive check on the existing logs, with no labels passed to the models.
+
+Extend the same deterministic reproduction check to vm-00381 and vm-00383 to cover all three recordings for the once-per-decision policy.

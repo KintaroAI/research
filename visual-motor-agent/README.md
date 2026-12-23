@@ -11,6 +11,8 @@ How to work here: [`CLAUDE.md`](CLAUDE.md) · Options, tools and pitfalls by lin
 
 ## Current state (2026-12-22)
 
+[vm-00387](00387-fiveatlas/README.md) compared 40 runs from 20 five-Transformer studies. [Open the interactive comparison](/home/user/data/research/visual-motor-agent/exp_00387/comparison.html)
+
 [vm-00386](00386-sparegap/README.md) tested a lower switching margin only for challengers without prior assignments
 
 [vm-00385](00385-strideeight/README.md) made consecutive eight-frame forecasts and trained on each completed block once
@@ -1040,6 +1042,7 @@ of, reward. Then test whether that knowledge helps it learn the task.
 | [00384](00384-blindonce/README.md) | Is a low update count sufficient without competition? (task 00399). | Complete (2026-12-22, `exp/vm-00384`) | Hold had 155 changes versus 159 for the margin rule, with just nine across transitions versus 112. Best forced D under Hold peaked at 72.81%. |
 | [00385](00385-strideeight/README.md) | Score and learn on every eighth tick (task 00400). | Complete (2026-12-22, `exp/vm-00385`) | Quarter assigned all 2,194 pure D updates to T1 and all 944 pure Discs updates to T3. T2, T4 and T5 each retained A. Quarter fell to 80.98% A at 1k. |
 | [00386](00386-sparegap/README.md) | A lower switching margin only for unused models (task 00401). | Complete (2026-12-22, `exp/vm-00386`) | Both settings passed all individual and group requirements. Fresh switched 11 times and Half six. The busiest motion model lost A in both. |
+| [00387](00387-fiveatlas/README.md) | Compare all five-Transformer experiments without training new models (task 00402). | Complete, pending tag (2026-12-22) | Each of the three sparse runs had nine fixed qualifying trios. The same switching rule failed at full update rate on all three. A short pause after high loss also passed. |
 
 ## Open Questions
 

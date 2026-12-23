@@ -675,3 +675,7 @@ A full router that could refuse mismatches held D at 88.05% but rejected all 47,
 ## vm-00386 · A lower hurdle for unused challengers preserved both original letter specialists
 
 [Report](../00386-sparegap/README.md). On the same known-start schedule as vm-00374, the unused T3 improved error by 23.76% and took over on Discs in both policies. The letter specialists stayed unchanged through the long gap. This is protection by routing on one familiar recording. All unused copies were eventually consumed.
+
+## vm-00387 · One of five Transformers learned D while three kept A
+
+[Report](../00387-fiveatlas/README.md). The comparison includes 606 open readings, live forecasts, all assignments and the 240k absence. The sparse policy switched writers only 29 times in 7,508 consecutive pairs fully within one visit. Repeating four full tagged studies reproduced their outputs. These comparisons reuse the same pretraining and open questions.
