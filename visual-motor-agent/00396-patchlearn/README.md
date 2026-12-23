@@ -1,6 +1,6 @@
 # vm-00396 · Do predictors benefit from learning more on the patches they win?
 
-**Complete, pending tag · 2026-12-22.** [Plan](../tasks/00411-patchlearn.md) · [Learning](../dev/patchlearn.py) · [Forecasts](../dev/patchlearn_eval.py) · [Scoring](../dev/patchlearn_scores.py) · [Media](../dev/patchlearn_media.py) · [Makefile](Makefile)
+**Complete · 2026-12-22.** Source `exp/vm-00396` · [Plan](../tasks/00411-patchlearn.md) · [Learning](../dev/patchlearn.py) · [Forecasts](../dev/patchlearn_eval.py) · [Scoring](../dev/patchlearn_scores.py) · [Media](../dev/patchlearn_media.py) · [Makefile](Makefile)
 
 **Learning more from winning patches helped on Breakout.** With the same fixed patch selector, ball accuracy rose from 22.85% to 25.64% at +8, ahead at every late check. Discs food improved by only 0.29 points. The strongest ball score came from using the locally trained T10 alone, at 28.09%.
 
@@ -123,6 +123,8 @@ make test run CARD=1
 ```
 
 Training used CARD=1 and forecasting used EVAL_CARD=0. During the experiment evaluation and scoring read completed outputs as they became available. The default commands execute sequentially. Each world and learning folder includes both parameter vectors, training counts, images, maps and optimizer state. The summary includes every score, detection count and paired comparison.
+
+A clean export of `exp/vm-00396` matched the source manifest and passed 5 tests. We checked the reproduction commands and regenerated the chart and video byte for byte from the audited results. This tag check used the saved measurements.
 
 ## Next
 
