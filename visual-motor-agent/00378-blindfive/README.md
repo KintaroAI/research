@@ -1,6 +1,6 @@
 # vm-00378 · Random writers lost A even with an error-based reader
 
-**Complete, pending tag · 2026-12-22.** [Plan](../tasks/00393-blindfive.md) · [Schedules](../dev/blindfive.py) · [Learning](../dev/livefive.py) · [Audit](../dev/livefive_check.py) · [Movie](../dev/livefive_media.py) · [Makefile](Makefile)
+**Complete · 2026-12-22.** Source `exp/vm-00378` · [Plan](../tasks/00393-blindfive.md) · [Schedules](../dev/blindfive.py) · [Learning](../dev/livefive.py) · [Audit](../dev/livefive_check.py) · [Movie](../dev/livefive_media.py) · [Makefile](Makefile)
 
 Neither random schedule met all four accuracy targets at any of the nine readings. At 6k both banks scored above 87% D but no individual Transformer reached 7% on A. Drawing a new model less frequently helped live letter forecasts on this movie, without solving forgetting.
 
@@ -127,6 +127,8 @@ make test run CARD=1
 ```
 
 Each policy sees only the images and its own random sequence during learning.
+
+A clean export of `exp/vm-00378` matched the source manifest and passed 182 tests. We checked the reproduction commands and regenerated the chart and video byte for byte from the audited results. This tag check used the saved measurements.
 
 ## Next
 
