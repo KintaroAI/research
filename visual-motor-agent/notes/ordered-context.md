@@ -707,3 +707,7 @@ A full router that could refuse mismatches held D at 88.05% but rejected all 47,
 ## vm-00394 · Does finer future timing help moving objects?
 
 [Report](../00394-motiontime/README.md). Use motiontime.py for 24k continuations on the Discs and Breakout streams. The original T8 and T10 see identical inputs under both output formats. motiontime_scores.py checks exact object counts, recording splits and misses. One frame per grid gave lower pixel MAE at every horizon, yet lost on both primary measures at every late check. The one-frame round trip preserved all food targets but only 87.16% of the balls. Ball prediction already dropped to zero after conversion. This is a test of adapting the original model to new packing, with no conclusion about training from scratch.
+
+## vm-00395 · Does a patch winner move with the object?
+
+[Report](../00395-driftmap/README.md). Use driftmap.py with the authenticated vm-00393 archive to move each tile's model ID according to similarity between frames 16 and 24. The original two forecasts stay fixed. Where intensity and model choice both changed, the transported assignment picked the closer forecast 54.65% of the time on letters, 54.09% on Discs and 51.04% on Breakout. Across all pixels whose true intensity changed by at least 16 levels, Drift lowered MSE versus Hard in every world, while Whole still had the lowest MSE. These are six checks of one frozen run. A shuffled displacement control could separate directional evidence from moving the map at all.

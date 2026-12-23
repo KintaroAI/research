@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Moving the winner · vm-00395</title>
+<style>
+*{box-sizing:border-box}body{background:#f2f6f5;color:#162c45;font:16px/1.45 system-ui,sans-serif;margin:auto;padding:2rem 4%;max-width:1080px}
+h1{font-size:clamp(1.6rem,4vw,2.6rem);line-height:1.12;letter-spacing:-.035em;margin:.5rem 0}
+header{font-size:.8rem;font-weight:700;letter-spacing:.12em;color:#117477}
+p{color:#435a71;margin:.65rem 0 1.2rem}
+section,nav,figure{margin:0;background:white;border:1px solid #d5e0df;border-radius:.65rem;padding:1rem}
+nav,aside{display:flex;align-items:center;flex-wrap:wrap;gap:.75rem}
+label{display:flex;align-items:center;gap:.4rem;font-weight:600}
+select,button{color:inherit;background:#eef4f4;border:1px solid #abbdc0;border-radius:.4rem;padding:.5rem;font:inherit;cursor:pointer}
+#play{background:#117477;color:white;min-width:5rem}#range{flex:1;min-width:6rem;width:100%;accent-color:#117477}
+aside{margin:.9rem .2rem;font-size:.92rem}aside b{display:inline-block;border-radius:.2rem;width:1rem;height:1rem;margin-right:.4rem;vertical-align:-.15rem}
+#metadata{margin-left:auto;font-variant-numeric:tabular-nums}
+main{display:grid;grid-template-columns:repeat(4,1fr);gap:.8rem}
+figure{padding:.65rem}figcaption{font-size:.9rem;font-weight:600;margin-bottom:.4rem}img{display:block;image-rendering:pixelated;width:100%;aspect-ratio:1;background:#162c45}
+section{overflow:auto}table{border-collapse:collapse;font-variant-numeric:tabular-nums;text-align:right;width:100%;font-size:.92rem}
+td,th{padding:.55rem .7rem;border-bottom:1px solid #d5e0df}th:first-child{text-align:left}tr:nth-child(4){background:#e4f3ef}
+h2{font-size:1.12rem;margin:.3rem 0}
+@media(max-width:700px){body{padding:1rem 3%}main{grid-template-columns:repeat(2,1fr);gap:.45rem}nav{padding:.7rem}#metadata{margin:0}figure{padding:.4rem}figcaption{font-size:.8rem}select,button{font-size:.9rem}}
+</style>
+<header>VM 00395 &nbsp; / &nbsp; OPEN FORECASTS</header>
+<h1>Does the winner move with the object?</h1>
+<p>Hard assigns each tile to the better predictor on frames 17–24. Drift moves those choices using matches between frames 16 and 24. Both read each forecast at its original pixel. Whole uses the overall winner everywhere.</p>
+<nav aria-label="Example controls">
+<label>World <select id="world"></select></label>
+<label>Ticks <select id="tick"></select></label>
+<button id="back" aria-label="Previous case">←</button>
+<input id="range" type="range" min="0" max="27" value="0" aria-label="Example">
+<button id="next" aria-label="Next case">→</button>
+<output id="number"></output><button id="play">Play</button>
+</nav>
+<aside><span><b style="background:#117477"></b><strong id="first"></strong> overall winner</span>
+<span><b style="background:#f4bc54"></b><strong id="second"></strong> runner-up</span>
+<span id="metadata"></span></aside>
+<main id="panels"></main>
+<p id="counts"></p>
+<p>Yellow dots show projected tile centers. White masks mark pixels where the model changed, where truth differs from input 24 by at least 16 gray levels, and where Hard and Drift produce different rounded outputs. Truth and intensity changes are used only for analysis.</p>
+<section><h2>Accuracy on all open examples (%)</h2>
+<table id="scores"></table>
+<p>Each world shows 28 fixed examples from four recordings. Play cycles through separate questions. It does not display a continuous recording. The mean uses all six checkpoints, which share the same questions.</p></section>
+<script>
+const data=__DRIFT__;
+const by=id=>document.getElementById(id);
+const world=by('world'),tick=by('tick'),range=by('range');
+for(const w of ['Discs','Breakout','A'])world.add(new Option(w,w));
+for(const t of data.ticks)tick.add(new Option(t.toLocaleString('en-US'),t));
+tick.value=1000000;
+const images=data.labels.map(label=>{
+ const fig=document.createElement('figure'),caption=document.createElement('figcaption'),img=new Image();
+ caption.textContent=img.alt=label;fig.append(caption,img);by('panels').append(fig);return img;
+});
+function draw(){
+ const i=+range.value,w=world.value,t=tick.value,c=data.cases[t][w][i];
+ by('number').value=(i+1)+' / 28';
+ by('first').textContent=c.pair[0];by('second').textContent=c.pair[1];
+ by('metadata').textContent='Open row '+c.row+' • recording '+(1+Math.floor(i/7))+' • forecast +'+data.horizon[w];
+ images.forEach((img,j)=>img.src=c.panels[j]);
+ by('counts').textContent=c.tiles+' of 64 tiles projected. '+c.reassigned+' of 4,096 pixels change model. '+c.edits+' change output value.';
+ let rows='<tr><th>Method</th><th>Letter +7</th><th>Food +8</th><th>Poison +8</th><th>Ball +8</th><th>Paddle +8</th></tr>';
+ for (const [tag,table] of [['Selected',data.scores[t]],['Mean',data.means]]){
+  for(const method of ['Whole','Hard','Drift']){
+   rows+='<tr><th>'+tag+' · '+method+'</th>'+['A','food','poison','ball','paddle'].map(k=>'<td>'+table[method][k].toFixed(2)+'</td>').join('')+'</tr>';
+  }
+ }
+ by('scores').innerHTML=rows;
+}
+function step(n){range.value=(+range.value+28+n)%28;draw()}
+for(const control of [world,tick,range])control.addEventListener('input',draw);
+by('next').onclick=()=>step(1);by('back').onclick=()=>step(-1);
+let timer;
+by('play').onclick=()=>{
+ if(timer){clearInterval(timer);timer=null;by('play').textContent='Play'}
+ else{timer=setInterval(()=>step(1),1800);by('play').textContent='Pause'}
+};
+draw();
+</script>
+</html>
