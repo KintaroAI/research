@@ -1,6 +1,6 @@
 # vm-00384 · The same sparse examples failed with random assignment
 
-**Complete, pending tag · 2026-12-22.** [Plan](../tasks/00399-blindonce.md) · [Policy](../dev/blindonce.py) · [Random sequence](../dev/blindfive.py) · [Training](../dev/livefive.py) · [Audit](../dev/livefive_check.py) · [Movie](../dev/livefive_media.py) · [Makefile](Makefile)
+**Complete · 2026-12-22.** Source `exp/vm-00384` · [Plan](../tasks/00399-blindonce.md) · [Policy](../dev/blindonce.py) · [Random sequence](../dev/blindfive.py) · [Training](../dev/livefive.py) · [Audit](../dev/livefive_check.py) · [Movie](../dev/livefive_media.py) · [Makefile](Makefile)
 
 Who receives the updates mattered. With 2,999 gradients and the same examples, both competing groups in vm-00377 reached over 86% joint accuracy at 48k. Random assignment reached 10.30% or 37.85%. Even the best individual model on D under either random policy never reached 73% at a scheduled check.
 
@@ -135,6 +135,8 @@ make test run CARD=1
 ```
 
 Only the independent comparison reads the earlier training traces. Both assignment generators ignore the errors.
+
+A clean export of `exp/vm-00384` matched the source manifest and passed 187 tests. We checked the reproduction commands and regenerated the chart and video byte for byte from the audited results. This tag check used the saved measurements.
 
 ## Next
 
