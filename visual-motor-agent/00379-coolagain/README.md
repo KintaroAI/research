@@ -1,6 +1,6 @@
 # vm-00379 · A loss-triggered pause and switching margin worked on both recordings
 
-**Complete, pending tag · 2026-12-22.** [Plan](../tasks/00394-coolagain.md) · [Recording](../dev/coolagain.py) · [Learning](../dev/livecool.py) · [Audit](../dev/livefive_check.py) · [Movie](../dev/livefive_media.py) · [Makefile](Makefile)
+**Complete · 2026-12-22.** Source `exp/vm-00379` · [Plan](../tasks/00394-coolagain.md) · [Recording](../dev/coolagain.py) · [Learning](../dev/livecool.py) · [Audit](../dev/livefive_check.py) · [Movie](../dev/livefive_media.py) · [Makefile](Makefile)
 
 Quarter passed on the second movie, with a minimum late joint score of 80.21%. T1 learned D. Three other models kept A above 85% at every reading. T1 also learned from 7,103 pure Discs windows. Preserving skills did not require one exclusive owner per world.
 
@@ -128,6 +128,8 @@ make test run CARD=1
 ```
 
 The prior recording supplies frames and offline annotations. Only the comparison after training uses the control outputs.
+
+A clean export of `exp/vm-00379` matched the source manifest and passed 188 tests. We checked the reproduction commands and regenerated the chart and video byte for byte from the audited results. This tag check used the saved measurements.
 
 ## Next
 
