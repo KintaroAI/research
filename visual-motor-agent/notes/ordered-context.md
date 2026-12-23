@@ -643,3 +643,7 @@ A full router that could refuse mismatches held D at 88.05% but rejected all 47,
 ## vm-00378 · Random writers lost A even with an error-based reader
 
 [Report](../00378-blindfive/README.md). Full-rate updates on the seed 324 movie. The best individual A accuracy at 6k was 6.44% or 6.29%. Neither arm had three qualifying models at any reading. The vm-00372 competing controls also missed some open requirements. One sequence cannot estimate the average effect of random assignment.
+
+## vm-00379 · A loss-triggered pause and switching margin worked on both recordings
+
+[Report](../00379-coolagain/README.md). T1 took all pure D updates in both arms. Quarter T3, T4 and T5 each retained A and never received a pure D or Discs update. The pause hurt Greedy relative to the full-rate control. The recordings share a generator and open probes.

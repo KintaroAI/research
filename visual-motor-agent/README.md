@@ -11,6 +11,8 @@ How to work here: [`CLAUDE.md`](CLAUDE.md) · Options, tools and pitfalls by lin
 
 ## Current state (2026-12-22)
 
+[vm-00379](00379-coolagain/README.md) repeated the high-error pause at the same threshold on seed 321
+
 [vm-00378](00378-blindfive/README.md) randomized the training model every 16 or 256 ticks while retaining the error-based open reader
 
 [vm-00377](00377-liveonce/README.md) trained only once per actual forecast on the seed 324 movie
@@ -1016,6 +1018,7 @@ of, reward. Then test whether that knowledge helps it learn the task.
 | [00376](00376-livecool/README.md) | Temporarily slow updates after an unusually large loss (task 00391). | Complete (2026-12-22, `exp/vm-00376`) | Quarter passed, with T1 taking all 17,440 pure D updates. No single model kept A throughout. Greedy lost A at 12k, 24k and 48k. |
 | [00377](00377-liveonce/README.md) | Learn once from the exact window the five models competed on (task 00392). | Complete (2026-12-22, `exp/vm-00377`) | Both passed with 2,999 updates and a persistent A model. T2 got 1,095 and 1,093 pure D updates. Switching differed sharply at 758 and 159 handoffs. |
 | [00378](00378-blindfive/README.md) | Does competition matter if the worlds alternate quickly? (task 00393). | Complete (2026-12-22, `exp/vm-00378`) | Hold changed writers 155 times, close to Quarter's 164, but only nine changes crossed a world transition. Final joint was 73.15% with Hold and 20.89% with Shuffle. |
+| [00379](00379-coolagain/README.md) | Does the seven-tick loss response transfer? (task 00394). | Complete, pending tag (2026-12-22) | Quarter passed twice and scored 80.21% or higher late joint here. Greedy missed A four times, despite good live forecasts. |
 
 ## Open Questions
 
