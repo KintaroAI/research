@@ -14,14 +14,14 @@ import tencontest_eval as E
 import tencontest_verify as V
 
 
-def choose(images):
+def choose(images, size=len(NAMES)):
     selected, choices = {}, {}
     for w, n in E.ROWS.items():
         errors = np.stack([q[w+"_loss"] for q in images])
-        require(errors.shape == (len(NAMES), n) and np.isfinite(errors).all(), "Wrong scores")
+        require(errors.shape == (size, n) and np.isfinite(errors).all(), "Wrong scores")
         ids = errors.argmin(0)
         selected[w] = np.stack([q[w+"_pixels"] for q in images])[ids, np.arange(n)]
-        choices[w] = np.bincount(ids, minlength=len(NAMES)).tolist()
+        choices[w] = np.bincount(ids, minlength=size).tolist()
     return selected, choices
 
 
@@ -36,7 +36,7 @@ def compare_parent(root, key, data):
 
 
 @torch.inference_mode()
-def run(out, vision, bank, follow=False):
+def run(out, vision, bank, follow=False, *, names=NAMES, saves=SAVES):
     torch.use_deterministic_algorithms(True)
     folder = out/"Mixed"
     forecasts = folder/"forecasts"
@@ -51,13 +51,13 @@ def run(out, vision, bank, follow=False):
     inputs = V.encode(verifier)
     seen, cache = set(), {}
     with ThreadPoolExecutor(max_workers=8) as pool:
-        for tick in SAVES:
+        for tick in saves:
             path = folder/f"state_{tick}.json"
             if follow:
                 V.wait_for(path)
             row = json.loads(path.read_text())
             keys, active = row["weights"], row["active"]
-            require(len(keys) == len(NAMES) and (not tick or len(set(active)) == 2), "Bad state")
+            require(len(keys) == len(names) and (not tick or len(set(active)) == 2), "Bad state")
             cache = {k: cache[k] for k in keys if k in cache}
             pending = {}
             for i, key in enumerate(keys):
@@ -65,7 +65,7 @@ def run(out, vision, bank, follow=False):
                     continue
                 vector = E.weights(folder, key)
                 data = E.forecast(codec, net, vector, cases, court)
-                if tick == 0 and i < 4:
+                if tick == 0 and bank is not None and i < 4:
                     compare_parent(bank, key, data)
                 dest = forecasts/f"{key}.npz"
                 cache[key] = data, pool.submit(E.store, dest, data, truth)
@@ -73,7 +73,7 @@ def run(out, vision, bank, follow=False):
                                                     verifier.predictor.parameters())
                 pending[key] = V.regenerate(verifier, inputs)
             images = [cache[k][0] for k in keys]
-            pixels, choices = choose(images)
+            pixels, choices = choose(images, len(names))
             auto = pool.submit(E.measure, pixels, truth)
             pair = None
             if tick:

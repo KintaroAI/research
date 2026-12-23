@@ -11,6 +11,8 @@ How to work here: [`CLAUDE.md`](CLAUDE.md) · Options, tools and pitfalls by lin
 
 ## Current state (2026-12-23)
 
+[vm-00401](00401-thirdworld/README.md) introduced Breakout to two predictors trained on Discs and A plus one randomly initialized predictor. The newcomer trained during every Breakout visit. Its ball and paddle scores finished where they started at the first switch. [Explore all three predictors](/home/user/data/research/visual-motor-agent/exp_00401/comparison.html).
+
 [vm-00400](00400-newcomer/README.md) tested a randomly initialized Transformer against four that each trained on all three worlds. The incumbents took 99.83% of updates. The newcomer earned 11 short stays and never trained on a continuous A board. [Replay the 3,748 contests](/home/user/data/research/visual-motor-agent/exp_00400/comparison.html).
 
 [vm-00399](00399-tilelife/README.md) alternated 12 Discs and 12 Breakout visits with weights and optimizer state carried through every switch. The 75/25 pair was more accurate on the ball after Discs. Both pairs improved on average while away from each world. [Explore all 24 visits](/home/user/data/research/visual-motor-agent/exp_00399/comparison.html).
@@ -1082,6 +1084,7 @@ of, reward. Then test whether that knowledge helps it learn the task.
 | [00398](00398-tileratio/README.md) | Does stronger competition improve motion prediction? (task 00413). | Complete (2026-12-22, `exp/vm-00398`) | Against 75/25, ball gained 2.47 points with 90/10 and 4.16 with 100/0. Food lost 6.81 and 15.20. Both models won tiles on every step. |
 | [00399](00399-tilelife/README.md) | Does competitive patch learning reduce forgetting across switches? (task 00414). | Complete (2026-12-22, `exp/vm-00399`) | Over the last six complete gaps, Local gained 2.50 points on ball after Discs, including 1.26 already present before Discs. The retention difference was +1.24 on ball and −0.09 on food. Neither cleared two points. |
 | [00400](00400-newcomer/README.md) | Can a randomly initialized Transformer earn training alongside four experienced ones? (task 00415). | Complete (2026-12-23, `exp/vm-00400`) | With worlds alternating every 2k for 60k, New earned a seat in 11 of 1,199 challenges. It received 96 updates on Discs, 64 on Breakout and 48 across A board cuts. All four pretrained models kept training in every cycle. |
+| [00401](00401-thirdworld/README.md) | Can a random newcomer learn Breakout alongside two predictors trained on Discs and A? (task 00416). | Complete, pending tag (2026-12-23) | New took 528 updates on Breakout and stayed at 0.60% ball accuracy. P1 and P2 reached 80.18% and 79.10% paddle accuracy. Both fell from over 87% on A to zero during the first 500 Breakout ticks. |
 
 ## Open Questions
 
