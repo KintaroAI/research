@@ -639,3 +639,7 @@ A full router that could refuse mismatches held D at 88.05% but rejected all 47,
 ## vm-00377 · One update per decision preserved A while a different model learned D
 
 [Report](../00377-liveonce/README.md). First D score above 80% moved to 6k. Live D fell by about four points. Greedy had five fixed late trios and Quarter nine. The change reduces training by 93.75% and aligns the examples with the causal routing evidence, so test timing separately.
+
+## vm-00378 · Random writers lost A even with an error-based reader
+
+[Report](../00378-blindfive/README.md). Full-rate updates on the seed 324 movie. The best individual A accuracy at 6k was 6.44% or 6.29%. Neither arm had three qualifying models at any reading. The vm-00372 competing controls also missed some open requirements. One sequence cannot estimate the average effect of random assignment.
