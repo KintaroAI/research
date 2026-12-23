@@ -1,6 +1,6 @@
 # vm-00395 · Does a patch winner move with the object?
 
-**Complete, pending tag · 2026-12-22.** [Plan](../tasks/00410-driftmap.md) · [Transfer](../dev/driftmap.py) · [Audit and scores](../dev/driftmap_scores.py) · [Media](../dev/driftmap_media.py) · [Makefile](Makefile)
+**Complete · 2026-12-22.** Source `exp/vm-00395` · [Plan](../tasks/00410-driftmap.md) · [Transfer](../dev/driftmap.py) · [Audit and scores](../dev/driftmap_scores.py) · [Media](../dev/driftmap_media.py) · [Makefile](Makefile)
 
 **Moving the choices improved letter and disc prediction over a fixed map at all six checkpoints.** Letter accuracy rose from 66.76% to 68.40%. The single predictor with the lowest error on observed frames reached 67.83% and still led on food and the Breakout ball. No primary skill met the planned two-point threshold.
 
@@ -119,6 +119,8 @@ make test run
 ```
 
 The CPU run reads the original archive via MAPS. The pred directory contains observed frames 16 and 24, estimated steps, match improvements, tile owners, the three predictions and open scoring targets. The summary records scores, paired changes and pixel diagnostics at each checkpoint. The examples match the fixed indices from vm-00393 and were chosen independently of scores.
+
+A clean export of `exp/vm-00395` matched the source manifest and passed 7 tests. We checked the reproduction commands and regenerated the chart and video byte for byte from the audited results. This tag check used the saved measurements.
 
 ## Next
 

@@ -1066,7 +1066,7 @@ of, reward. Then test whether that knowledge helps it learn the task.
 | [00392](00392-cliptime/README.md) | Are letters lost when four future frames share one code? (task 00407). | Complete (2026-12-22, `exp/vm-00392`) | After 24k A ticks per format, six late checks averaged 86.28%, 91.64% and 95.36% on letters at +7 with four, two and one future frames per grid. One cost 4× the output storage. |
 | [00393](00393-patchvote/README.md) | Can different predictors supply different regions of the same forecast? (task 00408). | Complete (2026-12-22, `exp/vm-00393`) | On six vm-00391 checks the whole-image winner scored 67.83% on letters and 12.92% on ball. Local winners scored 66.76% and 12.27%. Global blending reached 70.12% and 7.91%. |
 | [00394](00394-motiontime/README.md) | Does finer future timing help moving objects? (task 00409). | Complete (2026-12-22, `exp/vm-00394`) | One vs four frames per grid at +8 over six late checks. Food 15.36% vs 22.13%, ball 8.67% vs 24.46%. One reduced pixel MAE at every horizon but missed the ball 86.27% of the time. |
-| [00395](00395-driftmap/README.md) | Should a patch winner move with the image? (task 00410). | Complete, pending tag (2026-12-22) | Drift averaged 68.40% letters, 8.26% food and 11.96% ball against Whole at 67.83%, 9.09% and 12.92%. No primary skill met the two-point threshold. |
+| [00395](00395-driftmap/README.md) | Should a patch winner move with the image? (task 00410). | Complete (2026-12-22, `exp/vm-00395`) | Drift averaged 68.40% letters, 8.26% food and 11.96% ball against Whole at 67.83%, 9.09% and 12.92%. No primary skill met the two-point threshold. |
 
 ## Open Questions
 
