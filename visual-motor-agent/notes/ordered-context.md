@@ -647,3 +647,7 @@ A full router that could refuse mismatches held D at 88.05% but rejected all 47,
 ## vm-00379 · A loss-triggered pause and switching margin worked on both recordings
 
 [Report](../00379-coolagain/README.md). T1 took all pure D updates in both arms. Quarter T3, T4 and T5 each retained A and never received a pure D or Discs update. The pause hurt Greedy relative to the full-rate control. The recordings share a generator and open probes.
+
+## vm-00380 · On a new recording, a short pause protected A while another model learned D
+
+[Report](../00380-freshfive/README.md). The pause skipped 1,940 mixed and 258 pure updates, with a significant early acquisition cost. D only just cleared 80% at 24k. Both treatments passed every late check and had similar live letter accuracy. This third movie shares the same generator and open probes.
