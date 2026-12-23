@@ -1,6 +1,6 @@
 # vm-00386 · A lower hurdle for unused challengers preserved both original letter specialists
 
-**Complete, pending tag · 2026-12-22.** [Plan](../tasks/00401-sparegap.md) · [Policy](../dev/sparegap.py) · [Training](../dev/alarmgap.py) · [Schedule](../dev/fivegap.py) · [Scoring](../dev/five_eval.py) · [Audit](../dev/five_check.py) · [Movie](../dev/five_media.py) · [Makefile](Makefile)
+**Complete · 2026-12-22.** Source `exp/vm-00386` · [Plan](../tasks/00401-sparegap.md) · [Policy](../dev/sparegap.py) · [Training](../dev/alarmgap.py) · [Schedule](../dev/fivegap.py) · [Scoring](../dev/five_eval.py) · [Audit](../dev/five_check.py) · [Movie](../dev/five_media.py) · [Makefile](Makefile)
 
 All 480 Discs episodes went to T3, T4 and T5. After 240,000 motion ticks T1 still scored 87.06% on A and T2 scored 88.32% on D. Both returned to their original roles. Both settings passed every group and individual requirement on this recording.
 
@@ -114,6 +114,8 @@ make test run CARD=0
 ```
 
 Use an empty output directory. Training, open scoring, an independent audit and the video run in order. The audit's --replay checks saved updates without training the evaluated predictors. The comparison step needs the earlier Ten training log. The alarm log counts models from zero and episodes from one. Tables start at T1.
+
+A clean export of `exp/vm-00386` matched the source manifest and passed 174 tests. We checked the reproduction commands and regenerated the chart and video byte for byte from the audited results. This tag check used the saved measurements.
 
 ## Next
 
