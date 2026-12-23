@@ -667,3 +667,7 @@ A full router that could refuse mismatches held D at 88.05% but rejected all 47,
 ## vm-00384 · The same sparse examples failed with random assignment
 
 [Report](../00384-blindonce/README.md). Same seed 324 stream and model starts. Sparse random assignment sent at most 351 pure D updates to any single predictor, compared with 1,093 on T2 for Quarter. The full-rate random controls also failed, though they acquired D faster. One random sequence per policy.
+
+## vm-00385 · Consecutive eight-frame forecasts improved early D prediction on one recording
+
+[Report](../00385-strideeight/README.md). Across matched forecast times every measured image error improved. This roughly doubles both gradient and routing cost relative to the previous sparse schedule. Check the early A dip on additional streams.
