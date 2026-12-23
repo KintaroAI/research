@@ -1,6 +1,6 @@
 # vm-00393 · Can two Transformers divide a forecast by region?
 
-**Complete, pending tag · 2026-12-22.** [Plan](../tasks/00408-patchvote.md) · [Forecasts](../dev/patchvote.py) · [Scores](../dev/patchvote_scores.py) · [Checks](../dev/patchvote_check.py) · [Media](../dev/patchvote_media.py) · [Makefile](Makefile)
+**Complete · 2026-12-22.** Source `exp/vm-00393` · [Plan](../tasks/00408-patchvote.md) · [Forecasts](../dev/patchvote.py) · [Scores](../dev/patchvote_scores.py) · [Checks](../dev/patchvote_check.py) · [Media](../dev/patchvote_media.py) · [Makefile](Makefile)
 
 **The two models shared almost every image, but the spatial map did not improve prediction reliably.** Giving each 8 × 8 patch to the more accurate of two models reduced mean letter accuracy from 67.83% to 66.76%. Blending them locally reached 69.58%, below the 70.12% from one weight for the whole picture. Both blends lost more than four percentage points on the Breakout ball.
 
@@ -174,6 +174,8 @@ make test run CARD=0 EVAL_CARD=0
 ```
 
 We used GPU 0 (3090) in PCI bus order. The pred directory holds the 18 checkpoint and world files with the observed errors, maps, chosen pairs, future codes and scored images. The summary includes recording splits, usage and paired counts for every save. The interactive page and video use examples chosen by index independently of the scores.
+
+A clean export of `exp/vm-00393` matched the source manifest and passed 19 tests. We checked the reproduction commands and regenerated the chart and video byte for byte from the audited results. This tag check used the saved measurements.
 
 ## Next
 
