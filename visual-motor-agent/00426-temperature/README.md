@@ -1,6 +1,6 @@
 # vm-00426 · Does sampling help Explorer learn routes?
 
-**Complete, pending tag · 2026-12-24.** [Plan](../tasks/00441-temperature.md) · [Reproduce](Makefile) · [Previous experiment](../00425-eligibility/README.md)
+**Complete · 2026-12-24.** Source `exp/vm-00426` · [Plan](../tasks/00441-temperature.md) · [Reproduce](Makefile) · [Previous experiment](../00425-eligibility/README.md)
 
 **Adaptive sampling helped early, then fell behind.** It earned 505 more successful clicks over 100k decisions than the original Trace, a gain of 1.75 percentage points per resolved attempt. In the last 10k it succeeded on 50.5% of attempts versus 62.6% for Trace. With help removed at 100k, Adaptive solved 119 obstacle games versus 123 and retained 63 empty games versus 97. Both fixed temperatures performed substantially worse. None met the planned criteria.
 
@@ -168,6 +168,8 @@ make test run
 - [Sampler](../dev/cursortemp_train.py), [shared game loop](../dev/cursorblock_train.py) and [gradient trace](../dev/cursortrace_train.py). Seeds 43701 and 43702 govern the layout draws and light noise. Seed 44101 supplies one uniform draw per decision.
 - [Live audit](../dev/cursortemp_verify.py), [frozen evaluation](../dev/cursortemp_eval.py), [scoring](../dev/cursortemp_scores.py), [movement credit](../dev/cursortemp_credit.py) and [viewer](../dev/cursortemp_media.py).
 - Each schedule has one training run. We used the same open questions across checkpoints. The closed exam stayed sealed. Differences can reflect how a few early moves changed subsequent boards and training. Comparing frozen models measures what persisted after assistance was removed.
+
+A clean export of `exp/vm-00426` matched the source manifest and passed 238 tests. It checked all three starting states and reconstructed 300,000 decisions, including temperatures, draws and movement credit. It recomputed each new run’s first 20 and last Adam updates and checked sampled forecasts. It regenerated unassisted empty and blocked gameplay, scores, chart, viewer and video byte for byte from the saved trajectories and checkpoints. This check did not repeat full training.
 
 ## Next
 
