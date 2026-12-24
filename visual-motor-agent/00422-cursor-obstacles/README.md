@@ -1,6 +1,6 @@
 # vm-00422 · Can a cursor learn to avoid visible obstacles through play?
 
-**Complete, pending tag · 2026-12-24.** [Plan](../tasks/00437-cursor-obstacles.md) · [Familiarity without obstacles](../00421-cursor-familiarity/README.md) · [Makefile](Makefile)
+**Complete · 2026-12-24.** Source `exp/vm-00422` · [Plan](../tasks/00437-cursor-obstacles.md) · [Familiarity without obstacles](../00421-cursor-familiarity/README.md) · [Makefile](Makefile)
 
 **Familiarity broke the repetition loop during play. Neither learner developed reliable obstacle avoidance or kept its old skill.** Explorer completed 3,345 of 9,784 resolved targets (34.2%) with the rule available. Ordinary completed 19 of 8,345 (0.23%) and learned to click in place. At 100k without help, Explorer solved just one of 360 obstacle layouts and retained 6 of 180 two-target games on the original board. Ordinary scored zero on both.
 
@@ -161,6 +161,8 @@ From this folder use the project CPU and GPU environments, vm-00222 and vm-00411
 export OUT="$(mktemp -d)"
 make test run CARD=1 EVAL_CARD=0
 ~~~
+
+A clean export of `exp/vm-00422` matched the source manifest and passed 131 tests. It reconstructed the 200,000 actions from live predictions and checked sampled forecasts and Adam updates. It regenerated unassisted empty and blocked gameplay, scores, chart, viewer and video byte for byte from the saved trajectories and checkpoints. This check did not repeat full training.
 
 ## Next
 
