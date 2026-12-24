@@ -11,6 +11,8 @@ How to work here: [`CLAUDE.md`](CLAUDE.md) · Options, tools and pitfalls by lin
 
 ## Current state (2026-12-24)
 
+[vm-00414](00414-double-depth/README.md) added six blocks to a trained cursor Transformer without changing its starting forecasts. The original and doubled models fell below 80% success between updates 12 and 16. Average first-target success through 500 Discs updates was 43.38% and 43.47%. Both solved 2/180 starts at 10k. [Compare the paired trajectories](/home/user/data/research/visual-motor-agent/exp_00414/comparison.html).
+
 [vm-00413](00413-direction-center/README.md) tested a common shift of the final block's activations with no new direction labels. After 10k Discs updates, centered classifiers correctly identified 128–144 of 150 horizontal first directions and 0/30 vertical ones. Balanced accuracy reached 42.7–48%, compared with 80–92% after supervised refitting. No method gained the planned ten points at 200k away. [Inspect starts 2 and 11](/home/user/data/research/visual-motor-agent/exp_00413/comparison.html).
 
 [vm-00412](00412-direction-probe/README.md) tested the first direction on 61 frozen square-command checkpoints. After 10k Discs updates the original last-block classifiers scored 25–31.7% balanced accuracy. New classifiers fitted on 228 labeled boards reached 80–92%. After 200k updates away they fell to 43–52% against 42% from frozen vision alone. Only Random 10% just met the ten-point margin and it clicked 0/180 first targets. [Compare the same board across checkpoints](/home/user/data/research/visual-motor-agent/exp_00412/comparison.html).
@@ -1188,3 +1190,4 @@ takes up first, after the measures.
      (0.63–0.82 at 50k against 0.45 at birth), without reward or planner. Moving dots delay it by
      20k–30k steps (vm-00010).
 | [00413](00413-direction-center/README.md) | Can unlabeled centering recover the original direction classifier? (task 00428). | Complete (2026-12-24, `exp/vm-00413`) | Four frozen vm-00411 sequences, five checkpoints each. Matching means on 852 unlabeled boards raised 10k balanced accuracy from 25–31.7% to 42.7–48%. No centered reader chose Up or Down at 10k or 200k. The original clicks were separate from this first-move test. |
+| [00414](00414-double-depth/README.md) | Does doubling a trained Transformer delay cursor forgetting? (task 00429). | Complete, pending tag (2026-12-24) | One paired continuation from vm-00411 Ordinary, 100k Discs then 100k Breakout updates. Doubling the model preserved starting forecasts but left both first drops below 80% between updates 12 and 16. Grown led by nine targets at 32 and trailed by five at 500. |
