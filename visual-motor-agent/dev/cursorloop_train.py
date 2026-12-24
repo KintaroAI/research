@@ -67,6 +67,8 @@ def pixel_mse(painted, target, mask):
 
 
 class Learner(Trainer):
+    adjust_gradient = None
+
     def measure(self):
         history = self.codec.codes(self.batch[:, :24])
         target = self.batch[:, 24:]
@@ -81,6 +83,8 @@ class Learner(Trainer):
         gradient = torch.cat([p.grad.flatten() for p in self.net.parameters()])
         self.net.zero_grad(set_to_none=True)
         dense, _, _ = selection("Dense", self.opt.weights, gradient, WIDTH)
+        if self.adjust_gradient is not None:
+            gradient = self.adjust_gradient(gradient)
         self.opt.advance(gradient, dense)
         return torch.stack((latent.detach(), pixel.detach(), board.detach()))
 

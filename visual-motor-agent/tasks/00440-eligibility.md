@@ -1,0 +1,12 @@
+# Task 00440 · Does reinforcing the route to a click help Explorer?
+
+Resume the vm-00423 visible-practice checkpoint twice for 100,000 self-directed decisions. Keep the same vision, Transformer, Adam state, feedback, exploration, boards, seed, noise, and unassisted open tests. No teacher correction, extra optimizer steps or replay. Reuse Constant (vm-00423 Explorer at 0.000003) and Boost (vm-00424, 0.0000045 on successful clicks and three later decisions, otherwise 0.000003) from the archives.
+
+- **Trace** keeps the base rate of Constant. Maintain one fading sum of prior prediction-loss gradients for movements that actually displaced the cursor on this attempt. Multiply the sum and its weight by 0.75 per decision and add the current raw gradient with weight one for a move. On a successful click only, give Adam the click gradient plus half the preceding weighted mean. Clear the trace after the update on success or timeout. Count every displacement including reversals, without using distance or judging which moves helped. The normalized mean limits the total coefficient irrespective of route length. This is a gradient heuristic, not an estimate of a policy gradient.
+- **Mean** uses the observed nominal mean rate of vm-00424, 0.0000032028 throughout. It makes no reward-dependent adjustment. This controls for the average rate of Boost. It does not match Adam step sizes or compensate for diverging histories.
+
+## Criteria fixed before either continuation
+
+Primary comparison is Trace against Constant. Separately compare Mean against Boost and Trace against Mean. Use the vm-00424 thresholds. During play count hits per resolved attempt, with an improvement of at least five percentage points over the full stream as the target. Report timeouts, false clicks, overrides and collisions. Measure trace use and age. Separately test from frozen weights with help off at 0, 500, 3k, 6k, 12k, 25k, 50k, 75k and 100k.
+
+At both 75k and 100k, require 18 additional successes on 360 obstacle games, at least as many successes on 144 forced detours and at most nine fewer fully solved empty games out of 180. Also report the original goals of 18/36 three-turn pairs and 144/180 empty games at both checks, navigation vs clicking, detour directions and matched gains and losses. Verify all live decisions and credit timing, independently recompute the early optimizer steps through the first hit and reset and check late snapshots. One seed and the same open layouts. No closed exam.

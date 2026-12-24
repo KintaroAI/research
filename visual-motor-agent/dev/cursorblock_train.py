@@ -57,14 +57,15 @@ def train(out, parent, vision, arm):
     interact(out, model, arm, number=422, parent_hash=SOURCE)
 
 
-def interact(out, model, arm, *, number, parent_hash, boost=None):
-    """The two practice conditions use exactly the same live loop and simulator."""
+def interact(out, model, arm, *, number, parent_hash, boost=None, credit=None):
+    """All obstacle learners share the same action selection and simulator."""
+    require(boost is None or credit is None, "Use one schedule per life")
     folder = out/"arms"/arm
     (folder/"weights").mkdir(exist_ok=False, parents=True)
     (folder/"optimizer").mkdir()
     frozen = {k: v.cpu().clone() for k, v in model.codec.state_dict().items()}
     policy = Policy(model)
-    alpha = ALPHA if arm == "Explorer" else 0.
+    alpha = ALPHA if arm == "Explorer" or credit is not None else 0.
     n = W.END
     game = W.Game()
     lights = square_world.lights(n, W.LIGHT_SEED)
@@ -107,11 +108,15 @@ def interact(out, model, arm, *, number, parent_hash, boost=None):
         if boost is not None:
             model.opt.lr.fill_(boost.rate(t, old[1] != new[1]))
             rates[i].copy_(model.opt.lr)
+        if credit is not None:
+            credit.observed(i, old[0] != new[0], old[1] != new[1], game.reset)
         errors[i].copy_(model.step(torch.from_numpy(window).unsqueeze(0)))
         hits += old[1] != new[1]
         overrides += action != proposal
         collisions += W.base.move(old[0], action) == old[2]
-        if boost is not None and t == boost.audit:
+        if credit is not None:
+            credit.save(folder, t)
+        if (boost is not None and t == boost.audit) or (credit is not None and t == credit.audit):
             opt = model.opt
             arrays(folder/"pulse.npz", weights=opt.weights.cpu().numpy(), m=opt.m.cpu().numpy(),
                    v=opt.v.cpu().numpy(), steps=np.int64(START+t))
@@ -122,15 +127,21 @@ def interact(out, model, arm, *, number, parent_hash, boost=None):
             require(torch.isfinite(errors[:t]).all() and np.isfinite(squares[:t]).all(), "Nonfinite output")
             print(arm, t, "updates, hits", hits, "collisions", collisions, "overrides", overrides,
                   "seconds", round(time.monotonic()-started, 2), flush=True)
+    extra, settings = {}, {}
+    if boost is not None:
+        extra["rates"] = rates.cpu().numpy()
+        settings.update(boost=boost.high, length=boost.length)
+    if credit is not None:
+        extra.update(rates=np.full(n, model.opt.lr, np.float32), credit=credit.history)
+        settings.update(decay=credit.decay, strength=credit.strength)
     arrays(folder/"stream.npz", before=before, after=after, reset=reset, repeated=repeated,
            update=np.ones(n, bool), actions=actions, proposed=proposed, familiarity=familiarity,
-           squares=squares, errors=errors.cpu().numpy(),
-           **({"rates": rates.cpu().numpy()} if boost is not None else {}))
+           squares=squares, errors=errors.cpu().numpy(), **extra)
     archive(folder/"info.json", dict(number=number, arm=arm, parent=parent_hash, vision=shared_vision.SHA256,
             device=torch.cuda.get_device_name(), ticks=list(W.TICKS), updates=model.count,
-            clock=START+model.count, seed=W.SEED, light_seed=W.LIGHT_SEED, lr=RATE,
-            alpha=alpha, half_life=HALF_LIFE,
-            **(dict(boost=boost.high, length=boost.length) if boost is not None else {})), False)
+            clock=START+model.count, seed=W.SEED, light_seed=W.LIGHT_SEED,
+            lr=credit.rate if credit is not None else RATE,
+            alpha=alpha, half_life=HALF_LIFE, **settings), False)
 
 
 if __name__ == "__main__":
