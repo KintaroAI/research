@@ -1,6 +1,6 @@
 # vm-00423 · Does a familiar obstacle make detours easier to learn?
 
-**Complete, pending tag · 2026-12-24.** [Plan](../tasks/00438-visible-practice.md) · [Previous comparison](../00422-cursor-obstacles/README.md) · [Makefile](Makefile)
+**Complete · 2026-12-24.** Source `exp/vm-00423` · [Plan](../tasks/00438-visible-practice.md) · [Previous comparison](../00422-cursor-obstacles/README.md) · [Makefile](Makefile)
 
 **Seeing the obstacle during demonstrations largely removed its distracting effect. Explorer learned a few stable detours and became more successful after horizontal collisions. Both models lost much of the original game.** At the end, unassisted Explorer solved 114 of 360 obstacle layouts, compared with 1 in vm-00422, and 31 of 144 forced detours. It kept 45 of 180 empty-board pairs. Ordinary solved no forced detours at any checkpoint.
 
@@ -194,6 +194,8 @@ make test run
 ../dev/venv/bin/python -B ../dev/cursorpractice_detours.py --out "$OUT"
 ../dev/venv/bin/python -B ../dev/cursorpractice_response.py --out "$OUT"
 ~~~
+
+A clean export of `exp/vm-00423` matched the source manifest and passed 147 tests. It verified the original initialization, the 100,000 demonstrated histories and sampled practice updates. It reconstructed the 200,000 autonomous actions from live predictions and checked sampled forecasts and Adam updates. It regenerated unassisted empty and blocked gameplay, scores, chart, viewer and video byte for byte from the saved trajectories and checkpoints. This check did not repeat full training.
 
 ## Next
 
