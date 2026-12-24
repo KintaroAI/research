@@ -1,0 +1,372 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cursor world · Compare saved trials</title>
+<style>
+:root{font-family:system-ui,sans-serif;color:#152f2e;background:#f6f6ef;--deep:#106859;--muted:#46615e;--pale:#e3f0ea;--rule:#d4dfd9;--rust:#a63e21}
+*{box-sizing:border-box}
+body{margin:0;line-height:1.45;font-variant-numeric:tabular-nums}
+body>nav,main,footer{width:min(1190px,95%);margin:auto}
+nav,footer{padding:17px 0;font-size:14px;color:var(--muted)}
+nav{border-bottom:1px solid var(--rule)}
+a{color:var(--deep);font-weight:700;text-underline-offset:.22em}
+nav a{text-decoration:none}
+nav b,.cap{font:700 13px/1.4 ui-monospace,monospace;letter-spacing:.065em;color:var(--deep)}
+h1,h2,h3,p{margin:0}
+h1,h2{letter-spacing:-.04em;line-height:1.15}
+h1{font-size:clamp(30px,4.2vw,51px);margin:24px 0 10px;text-wrap:balance}
+h2{font-size:25px}
+h3{font-size:18px;line-height:1.25}
+p{color:var(--muted)}
+#intro{max-width:980px;margin-bottom:22px}
+.small{font-size:14px}
+.row,.cluster{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.row{justify-content:space-between}
+.panel{border-radius:18px;background:white;border:1px solid var(--rule);padding:20px;margin:14px 0}
+button,select{font:inherit;font-size:14px;font-weight:650;color:inherit;min-height:37px;padding:6px 11px;border:1px solid #b0c3b9;border-radius:9px;background:#fbfcf9;cursor:pointer;max-width:100%}
+button:hover:not(:disabled),select:hover{background:var(--pale);border-color:var(--deep)}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #f1af43;outline-offset:2px}
+button:disabled{opacity:.46;cursor:default}
+button.accent,button.accent:hover:not(:disabled){background:var(--deep);color:white}
+label{font-size:14px;font-weight:650}
+label select{margin-left:4px}
+#legend{font-size:14px;gap:18px;margin:13px 0}
+#legend b:before{content:"";display:inline-block;background:currentColor;width:.8em;height:.8em;border-radius:2px;margin-right:5px}
+#plot{display:flex;gap:5px;align-items:stretch}
+.band{position:relative;background:var(--pale);border-radius:10px;padding:6px}
+.band:nth-child(2){background:#faede3}
+.band:nth-child(3){background:#e8edf2}
+.band>div{font-size:13px;font-weight:700;color:var(--muted);text-align:center}
+.columns{display:grid;gap:0;margin-top:3px}
+.bars{margin:0;background:none;border:1px solid transparent;padding:0 1px 4px;border-radius:6px;min-width:0}
+.bars[aria-pressed=true]{border-color:var(--deep);background:white;box-shadow:inset 0 0 0 1px var(--deep)}
+.bars i{display:flex;align-items:flex-end;justify-content:center;gap:1px;height:112px;padding-top:5px;margin-bottom:5px;background:linear-gradient(to bottom,#b8c9c5 0 1px,transparent 1px 49%,#c8d6d1 49% 50%,transparent 50%);border-bottom:1px solid #a9bdb8}
+.bars em{display:block;min-height:1px;flex:1;max-width:26px}
+.bars span{display:block;line-height:1.25;font-size:12px;letter-spacing:-.02em}
+#caption{margin:9px 0 15px}
+#focus{padding:10px 0;border-top:1px solid var(--rule)}
+#moveCheck{display:flex;align-items:center;gap:9px}
+input[type=range]{accent-color:var(--deep);margin:0;min-width:0;flex:1;cursor:pointer;height:30px}
+#levels,#replays{display:grid;grid-template-columns:repeat(var(--count),minmax(0,1fr));gap:12px}
+#levels{margin-top:9px}
+.level{border-left:4px solid var(--tone);padding:4px 8px 4px 12px;background:#f6f8f6;border-radius:4px}
+.level b{font-size:15px;color:var(--tone)}
+.level strong{font-size:25px;letter-spacing:-.04em}
+.level p{font-size:13px}
+#subset{margin-top:8px}
+#playbar{margin:17px 0}
+#playbar input{min-width:130px}
+#progress{min-width:70px;text-align:center;font-size:14px;font-weight:700}
+.card{border-radius:12px;background:#f3f6f2;padding:14px;border-top:4px solid var(--tone)}
+.card h3{color:var(--tone);font-size:21px}
+.card .state{font-size:13px;color:var(--muted);font-weight:620}
+.board,.letters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:12px;text-align:center}
+.board span,.letters span{font-size:12px;color:var(--muted);font-weight:700}
+.board canvas{margin:4px auto 0;max-width:166px}
+canvas{display:block;width:100%;aspect-ratio:1;image-rendering:pixelated;border-radius:6px}
+.letters{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;max-width:315px;margin:6px auto}
+.letters canvas{margin:3px auto;max-width:68px;border-radius:3px}
+.letters b{font-size:15px;display:block;line-height:1.15}
+.action{text-align:center;background:white;border-radius:9px;padding:10px;margin-top:10px}
+.action b{font-size:19px}
+.action p{font-size:14px}
+.timeline{display:flex;gap:4px;flex-wrap:wrap;margin:10px 0}
+.timeline button{padding:1px;min-width:25px;min-height:26px;font-size:13px;border-radius:6px}
+.timeline .success{background:#ffdb9c}
+.timeline .selected{box-shadow:0 0 0 2px var(--deep);background:var(--deep);color:white}
+.ended .letters{opacity:.55}
+.ended .timeline .selected{box-shadow:none;background:white;color:inherit}
+.key{margin-top:15px}
+#results{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:15px 0}
+#results>div{background:#f5f7f4;border-radius:10px;padding:15px}
+#results p{font-size:15px;margin-top:6px}
+#table{margin:12px 0 4px;display:grid;grid-template-columns:1.8fr repeat(var(--count),minmax(0,1fr));align-items:stretch}
+#table>div{padding:8px 9px;text-align:right;font-size:15px;border-bottom:1px solid var(--rule);display:flex;align-items:center;justify-content:flex-end}
+#table>.lead{justify-content:flex-start;text-align:left;color:var(--muted)}
+#table>.primary{background:var(--pale);font-weight:750}
+@media(max-width:1030px){
+ #plot.multi{display:grid;gap:7px}
+ .multi .bars i{height:72px}
+ .many #replays,.many #levels{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:760px){
+ .panel{padding:14px}
+ #results{grid-template-columns:1fr}
+ #table>div{padding:8px 4px;font-size:13px}
+ #table{grid-template-columns:1.45fr repeat(var(--count),minmax(0,1fr))}
+}
+@media(max-width:590px){
+ .row,.cluster{gap:7px}
+ nav{font-size:13px}
+ #legend{gap:7px 14px;font-size:13px}
+ #plot.multi .bars span{font-size:10px;letter-spacing:-.05em}
+ #plot .bars i{height:72px}
+ .band{padding:4px}
+ .band .bars{padding:0 0 4px}
+ .panel{padding:12px;border-radius:12px}
+ .many #replays,#replays{grid-template-columns:minmax(0,1fr)}
+ .card{padding:12px}
+ h2{font-size:22px}
+ #playbar input{order:4;flex-basis:calc(100% - 90px)}
+ #progress{order:5}
+ #levels{gap:7px}
+ .level{padding-left:8px}
+ .level p,.level b{font-size:12px}
+ .level strong{display:block;font-size:20px}
+ .level .row{display:block}
+ #table,.many #table{display:block}
+ #table .lead{background:var(--pale);font-size:14px;font-weight:700}
+ #table>div{justify-content:space-between}
+ #table .method:before{content:attr(data-name);color:var(--tone);font-weight:700}
+ #table .head{display:none}
+ #table .method.primary{background:white}
+ button,select{padding:6px 9px}
+ #subset,.small{font-size:13px}
+ footer{font-size:13px}
+}
+</style>
+</head>
+<body id="top">
+<nav class="row"><b id="id"></b><div class="cluster"><a href="#measure">Scores</a><a href="#watch">Replay</a><a href="#explain">Details</a></div></nav>
+<main>
+<h1 id="title"></h1><p id="intro"></p>
+<section class="panel" id="measure">
+<div class="row"><h2>Across training</h2>
+<select id="metric" aria-label="Score"></select></div>
+<div id="legend" class="cluster"></div>
+<div id="plot" aria-label="Scores at each frozen check"></div>
+<p id="caption" class="small">Select a group of bars for exact scores and replay. Each band runs from 0% to 100%. Labels count updates within the phase. Checks are evenly spaced.</p>
+<div class="row" id="focus"><div id="moveCheck">
+<button id="earlier" aria-label="Earlier check">←</button>
+<select id="stage" aria-label="Training check"></select>
+<button id="later" aria-label="Later check">→</button>
+</div><button hidden id="align">Compare at 32 Discs frames</button><span class="small" id="population"></span></div>
+<div id="levels" aria-live="polite"></div>
+</section>
+<section class="panel" id="watch">
+<div class="row"><h2>Play the same start</h2>
+<div class="cluster"><select id="group" aria-label="Group"><option value="held">Held out</option><option value="seen">Training eligible</option><option value="click">Click ready</option></select><label>Start<select id="sample"></select></label></div></div>
+<p id="subset" class="small">Replay uses the first 12 starts per group and all 36 click tests, fixed before scoring. Aggregate results use every trial.</p>
+<div id="playbar" class="cluster">
+<button id="play" class="accent">▶ Play</button>
+<button id="prev" aria-label="Previous decision">←</button>
+<button id="next" aria-label="Next decision">→</button>
+<button id="reset">Restart</button>
+<select id="speed" aria-label="Playback speed"><option value="1400">Slow</option><option value="800" selected>Normal</option><option value="360">Fast</option></select>
+<input id="step" type="range" min="0" value="0" aria-label="Decision">
+<span id="progress"></span>
+</div>
+<div class="row"><p class="cap" id="checkpoint"></p><p class="small" id="trial"></p></div>
+<div id="replays" style="margin-top:10px"></div>
+<p class="small key"><b>＋</b> Cursor &nbsp; <b>○</b> Target &nbsp; U, D, L and R move one square. C clicks. Three of the four command tiles must agree. A question mark means no readable command. A blocked move, missed click or invalid vote spends one decision.</p>
+<p class="small key">Each card shows the simulator before and after the step. Tiles +1 through +4 are saved predictions. Only those tiles can trigger an action. After a trial ends its card holds the final decision.</p>
+</section>
+<section class="panel" id="explain">
+<h2>What changed?</h2><div id="results"></div>
+<p id="rule" class="small"></p>
+<h3 style="margin-top:20px" id="detailsTitle"></h3>
+<div id="table"></div>
+<p class="small">Held-out rates use all 180 starts. A second click gets 12 additional steps after the first success, keeping the preceding history. Shortest counts first clicks without wasted steps. Blank and clear tile rates use all 720 first-decision tiles. A blank is uniquely closest to the empty template.</p>
+</section>
+</main>
+<footer class="row"><span>Recorded trials · Offline replay · No weight updates</span><a href="#top">Back to top ↑</a></footer>
+<script id="raw" type="application/json">__DATA__</script>
+<script>
+"use strict";
+const $=s=>document.getElementById(s),d=JSON.parse($("raw").textContent);
+$("raw").remove();
+const {number,stages,arms,names,colors}=d;
+const metric=$("metric"),group=$("group"),sample=$("sample"),stage=$("stage"),step=$("step");
+document.title="VM "+number+" · Cursor world";
+$("id").textContent="VM "+String(number).padStart(5,"0")+" / CURSOR WORLD";
+$("title").textContent=d.title;$("intro").textContent=d.intro;
+document.body.style.setProperty("--count",arms.length);
+if(arms.length===4){document.body.classList.add("many");$("plot").classList.add("multi")}
+const entries={hit:"First click in 12",readable:"Readable first command",teacher:"First move matched teacher",closer:"Moved closer first",reached:"Reached target",shortest:"Shortest first click",second:"Both clicks",clear:"Clear letter tiles",blank:"Blank tiles",familiar:"Eligible first clicks",ready:"Click-ready hits"};
+const fmt=v=>v.toLocaleString("en-US"),pct=(n,m)=>(100*n/m).toFixed(1)+"%";
+const fill=(e,html)=>{e.innerHTML=html};
+for(const [k,label] of Object.entries(entries))metric.add(new Option(label,k));
+stages.forEach((c,i)=>stage.add(new Option(c.label,i)));
+stage.value=d.initial;
+fill($("legend"),arms.map((a,j)=>'<b style="color:'+colors[j]+'">'+names[a]+'</b>').join(""));
+function score(c,a,k){
+ const r=d.data[a][c.ticks[a]];
+ if(k==="clear"||k==="blank")return [r[k],720];
+ if(k==="familiar")return [r.seen.hit,r.seen.n];
+ if(k==="ready")return [r.click.hit,r.click.n];
+ return [r.held[k],r.held.n];
+}
+function plot(){
+ const el=$("plot");el.replaceChildren();let last="",cols,band;
+ for(const [i,c] of stages.entries()){
+  if(!c.aligned)continue;
+  if(c.phase!==last){
+   last=c.phase;
+   band=document.createElement("div");band.className="band";
+   const count=stages.filter(other=>other.phase===last).length;
+   band.style.flex=count+" 1 0";band.innerHTML="<div>"+last+"</div>";
+   cols=document.createElement("div");cols.className="columns";cols.style.gridTemplateColumns="repeat("+count+",minmax(0,1fr))";
+   band.append(cols);el.append(band);
+  }
+  const btn=document.createElement("button");btn.className="bars";btn.onclick=()=>choose(i);
+  let tip=c.label,html="";
+  arms.forEach((a,j)=>{
+   const [n,m]=score(c,a,metric.value);
+   tip+=" · "+names[a]+" "+pct(n,m);
+   html+='<em style="height:'+100*n/m+'%;background:'+colors[j]+'"></em>';
+  });
+  btn.setAttribute("aria-pressed",+stage.value===i);
+  btn.title=tip;btn.setAttribute("aria-label",tip);
+  fill(btn,"<i>"+html+"</i><span>"+c.x+"</span>");cols.append(btn);
+ }
+}
+function results(){
+ const desc=value=>value===null?"not observed":"after "+fmt(value)+(value===1?" update":" updates");
+ const tick=(value)=>value===0?"at the start":desc(value);
+ $("results").replaceChildren();
+ arms.forEach((a,j)=>{
+  const u=d.decision[a];let msg;
+  if(number===408)msg=u.first_below_80_at===null?"No sampled fall below 80%.":"First observed below 80% "+tick(u.first_below_80_at)+".";
+  if(number===409)msg="80% "+tick(u.eighty_at)+". 95% "+tick(u.within_five_at)+".";
+  if(number===410)msg=!u.acquired?"Missed acquisition at 100k. Retention is untested.":
+    (u.retained?"Met cursor retention. ":"Missed cursor retention. ")+(u.within_five_at===null?"No return check was within five points.":u.within_five_at===0?"Already within five points before return.":"Within five points after "+fmt(u.within_five_at)+" return updates.");
+  const box=document.createElement("div");
+  fill(box,'<h3 style="color:'+colors[j]+'">'+names[a]+'</h3><p>'+msg+'</p>');
+  $("results").append(box);
+ });
+ $("rule").textContent={
+  408:"Fresh receives 31 extra frames at each matched positive update count. Select the 32-frame comparison to see Mixed after 32 updates and Fresh after one update.",
+  409:"Thresholds use first clicks across 180 held-out starts, at the first passing check. If both pass at the same check, their order between observations is unknown.",
+  410:"Acquisition requires at least 80% first clicks at 100k and a gain of 30 points. Retention requires at least 80% after 200k away and at most 10 points lost. Return is measured against each method’s taught score. Assess motion learning separately."
+ }[number];
+}
+function measurements(){
+ const i=+stage.value,c=stages[i];
+ $("earlier").disabled=i===0;$("later").disabled=i===stages.length-1;
+ $("population").textContent=({clear:"720 first tiles",blank:"720 first tiles",ready:"36 click tests",familiar:"180 eligible starts"})[metric.value]||"180 held-out starts";
+ fill($("levels"),arms.map((a,j)=>{
+  const [n,m]=score(c,a,metric.value);
+  return '<div class="level" style="--tone:'+colors[j]+'"><div class="row"><b>'+names[a]+'</b><strong>'+pct(n,m)+'</strong></div><p>'+n+' of '+m+' · '+entries[metric.value]+'</p><p>'+d.data[a][c.ticks[a]].note+'</p></div>';
+ }).join(""));
+ $("checkpoint").textContent=c.label;
+ $("detailsTitle").textContent="All tests · "+c.label;
+ let html='<div class="head lead">Measure</div>'+arms.map((a,j)=>'<div class="head" style="color:'+colors[j]+'"><b>'+names[a]+'</b></div>').join("");
+ for(const [k,label] of Object.entries(entries)){
+  const focus=k==="hit"?" primary":"";
+  html+='<div class="lead'+focus+'">'+label+'</div>';
+  arms.forEach((a,j)=>{
+   const [n,m]=score(c,a,k);
+   html+='<div class="method'+focus+'" data-name="'+names[a]+'" style="--tone:'+colors[j]+'" title="'+n+' / '+m+'">'+pct(n,m)+'</div>';
+  });
+ }
+ fill($("table"),html);plot();
+}
+const load=uri=>{const img=new Image();img.src="data:image/png;base64,"+uri;return img.decode().then(()=>img)};
+const atlas=load(d.atlas);
+const direction={U:"Up",L:"Left",R:"Right",D:"Down",C:"Click","?":"No action"};
+let state=null,version=0,timer=null;
+function crop(img,x,y,size){
+ const can=document.createElement("canvas");can.width=can.height=size;
+ can.getContext("2d").drawImage(img,x,y,size,size,0,0,size,size);
+ return can;
+}
+function board(src,[cursor,target]){return crop(src,64*cursor,64*target,64)}
+const distance=([c,t])=>Math.abs(c%6-t%6)+Math.abs(Math.floor(c/6)-Math.floor(t/6));
+function eventText(row,i){
+ const [cursor,target]=row.b[i],after=row.b[i+1][0],a=row.a[i];
+ if(i+1===row.hit[1])return "Both rings clicked";
+ if(i+1===row.hit[0])return group.value==="click"?"Clicked":"First ring clicked";
+ if(a==="?")return "No clear vote";
+ if(a==="C")return "Missed click";
+ if(cursor===after)return "Blocked at edge";
+ if(after===target)return "Ready to click";
+ return distance(row.b[i])>distance(row.b[i+1])?"Moved closer":"Moved away";
+}
+function paint(q){
+ if(!state)return;
+ const {rows,tiles,grid,count}=state;
+ const now=Math.max(0,Math.min(count-1,q));step.value=now;
+ $("progress").textContent=(now+1)+" / "+count;
+ $("prev").disabled=$("reset").disabled=now===0;
+ $("next").disabled=now===count-1;
+ $("play").disabled=count===1;
+ $("replays").replaceChildren();
+ rows.forEach((row,j)=>{
+  const i=Math.min(now,row.a.length-1),done=i!==now,a=arms[j],command=row.a[i];
+  const card=document.createElement("section");card.className="card"+(done?" ended":"");card.style.setProperty("--tone",colors[j]);
+  const label=done?"Ended at "+(i+1):"Step "+(i+1)+" of "+row.a.length;
+  fill(card,'<div class="row"><h3>'+names[a]+'</h3><span class="state">'+label+'</span></div>');
+  const pair=document.createElement("div");pair.className="board";
+  for(const k of [0,1]){
+   const side=document.createElement("span");side.textContent=k?"After":"Before";side.append(board(grid,row.b[i+k]));pair.append(side);
+  }
+  card.append(pair);
+  const letters=document.createElement("div");letters.className="letters";
+  for(let k=0;k<4;k++){
+   const cell=document.createElement("span"),letter=document.createElement("b");
+   cell.textContent="+"+(k+1);letter.textContent=row.v[4*i+k];
+   letter.style.color=letter.textContent==="?"?"var(--rust)":"var(--deep)";
+   cell.append(crop(tiles[j],k*16,i*16,16),letter);letters.append(cell);
+  }
+  card.append(letters);
+  const action=document.createElement("div");action.className="action";
+  const timeout=i===row.a.length-1&&!row.hit[1]&&group.value!=="click";
+  fill(action,"<b>"+command+" · "+direction[command]+"</b><p>"+eventText(row,i)+(timeout?" · Time out":"")+"</p>");
+  card.append(action);
+  const strip=document.createElement("div");strip.className="timeline";
+  for(const [k,ch] of [...row.a].entries()){
+   const btn=document.createElement("button");btn.textContent=ch;
+   btn.setAttribute("aria-label",names[a]+", decision "+(k+1)+", "+direction[ch]);
+   if(row.hit.includes(k+1))btn.classList.add("success");
+   if(k===i)btn.classList.add("selected");
+   btn.onclick=()=>{stop();paint(k)};strip.append(btn);
+  }
+  card.append(strip);
+  const note=document.createElement("p");note.className="small";
+  note.textContent=group.value==="click"?(row.hit[0]?"Successful click":"No click"):
+   "Final result · "+(!row.hit[0]?"No clicks":!row.hit[1]?"First click at "+row.hit[0]:"Clicks at "+row.hit.join(" and "));
+  card.append(note);$("replays").append(card);
+ });
+}
+function stop(){clearInterval(timer);timer=null;$("play").textContent="▶ Play"}
+function play(){
+ if(!state||state.count<2)return;
+ if(timer){stop();return}
+ if(+step.value===state.count-1)paint(0);
+ $("play").textContent="Pause";
+ timer=setInterval(()=>{paint(+step.value+1);if(+step.value===state.count-1)stop()},+$("speed").value);
+}
+async function choose(i){
+ stop();const id=++version;stage.value=i;
+ measurements();
+ const c=stages[i],q=+sample.value,rows=arms.map(a=>d.runs[a][c.ticks[a]][q]);
+ const count=Math.max(...rows.map(row=>row.a.length));
+ const [grid,...tiles]=await Promise.all([atlas,...rows.map(row=>load(row.pixels))]);
+ if(id!==version)return;
+ state={rows,tiles,count,grid};
+ $("trial").textContent=group.options[group.selectedIndex].text+" · Start "+(sample.selectedIndex+1)+(group.value==="click"?"":" · Two rings");
+ step.max=count-1;paint(0);
+}
+function starts(){
+ sample.replaceChildren();const ids=d.groups[group.value];
+ ids.forEach((id,i)=>sample.add(new Option((i+1)+" / "+ids.length,id)));
+ return choose(+stage.value);
+}
+$("play").onclick=play;
+$("speed").onchange=()=>{if(timer){stop();play()}};
+$("prev").onclick=()=>{stop();paint(+step.value-1)};
+$("next").onclick=()=>{stop();paint(+step.value+1)};
+$("reset").onclick=()=>{stop();paint(0)};
+step.oninput=()=>{stop();paint(+step.value)};
+group.onchange=starts;sample.onchange=stage.onchange=()=>choose(+stage.value);
+$("earlier").onclick=()=>choose(+stage.value-1);
+$("later").onclick=()=>choose(+stage.value+1);
+$("align").hidden=number!==408;
+$("align").onclick=()=>choose(stages.length-1);
+metric.onchange=measurements;
+results();starts();
+</script>
+</body>
+</html>
