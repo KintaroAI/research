@@ -1,6 +1,6 @@
 # vm-00410 · Can smaller updates preserve autonomous cursor control?
 
-**Complete, pending tag · 2026-12-23.** [Plan](../tasks/00425-cursor-rates.md) · [Trainer](../dev/command_train.py) · [Evaluation](../dev/command_eval.py) · [Controls](../dev/command_reference.py) · [Verification](../dev/command_verify.py) · [Media](../dev/command_media.py) · [Makefile](Makefile)
+**Complete · 2026-12-23.** Source `exp/vm-00410` · [Plan](../tasks/00425-cursor-rates.md) · [Trainer](../dev/command_train.py) · [Evaluation](../dev/command_eval.py) · [Controls](../dev/command_reference.py) · [Verification](../dev/command_verify.py) · [Media](../dev/command_media.py) · [Makefile](Makefile)
 
 **Random 10% still clicked 155 of 180 targets after 32 Discs updates. By 500 updates all four methods scored zero. With practice, every model returned to within five percentage points of its own trained score.**
 
@@ -192,6 +192,8 @@ make test run CARD=1 EVAL_CARD=0
 Card 1 is the 4090. Card 0 is the 3090. We saved the four command tiles for every decision plus all eight forecast frames for four fixed starts per checkpoint. We independently reconstructed all 42,768 test trajectories from the command tiles, checked their input histories and recounted the scores.
 
 We checked 312,000 training rows per new run and independently reconstructed six Adam updates per run, including switches. We checked paired masks, their generator states, clocks and frozen vision. All 27 Ordinary checkpoints reproduced the corresponding prior trajectories. The [motion checks](../dev/command_motion.py) used two inference paths and an independent pixel recount. [Detailed motion scores](/home/user/data/research/visual-motor-agent/exp_00410/motion.json) and [weight movement](/home/user/data/research/visual-motor-agent/exp_00410/movement.json) are in the archive.
+
+A clean export of `exp/vm-00410` matched the source manifest and passed 113 tests. We checked the reproduction commands. From saved weights, the export reproduced the rollout archives, scores, chart, viewer and video byte for byte. This check did not repeat training.
 
 ## Next
 
