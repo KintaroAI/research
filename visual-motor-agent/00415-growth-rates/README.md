@@ -1,6 +1,6 @@
 # vm-00415 · Does protecting inherited weights help after doubling a Transformer?
 
-**Complete, pending tag · 2026-12-24.** [Plan](../tasks/00430-growth-rates.md) · [Growth controls](../00414-double-depth/README.md) · [Cursor teaching](../00411-cursor-squares/README.md) · [Makefile](Makefile)
+**Complete · 2026-12-24.** Source `exp/vm-00415` · [Plan](../tasks/00430-growth-rates.md) · [Growth controls](../00414-double-depth/README.md) · [Cursor teaching](../00411-cursor-squares/README.md) · [Makefile](Makefile)
 
 **The 1% rate preserved cursor play and learned Discs well, but struggled with the Breakout ball.** With the inherited weights learning at one hundredth of their usual rate, the doubled model clicked the first target on 172/180 starts after Discs and 162/180 after Breakout. Full-rate Grown scored 0 and 4. The cost appeared most clearly on ball prediction, at 12.3% for the 1% model versus 37.3% for Grown. None of the three rates met the full joint criterion.
 
@@ -145,6 +145,8 @@ From this directory use the project CPU and GPU environments with the vm-00222, 
 export OUT="$(mktemp -d)"
 make test run CARD=1 EVAL_CARD=0
 ~~~
+
+A clean export of `exp/vm-00415` matched the source manifest and passed 113 tests. We checked the reproduction commands. The export checked all three training traces and both switch updates for each model. From saved checkpoints it reproduced the new cursor and motion forecasts, scores, chart, viewer and video byte for byte. It did not repeat full training.
 
 ## Next
 
