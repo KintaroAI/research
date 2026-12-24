@@ -1,6 +1,6 @@
 # vm-00424 · Does briefly raising the learning rate on a successful click help?
 
-**Complete, pending tag · 2026-12-24.** [Plan](../tasks/00439-click-boost.md) · [Starting model and control](../00423-visible-practice/README.md) · [Makefile](Makefile)
+**Complete · 2026-12-24.** Source `exp/vm-00424` · [Plan](../tasks/00439-click-boost.md) · [Starting model and control](../00423-visible-practice/README.md) · [Makefile](Makefile)
 
 **The four-update boost made both live play and later unassisted performance worse in this run.** Explorer clicked 35.0% of resolved live targets with the boost versus 65.6% at the constant rate. At 100k, with exploration and learning disabled, it solved 60 of 360 obstacle games versus 114 and retained 7 of 180 empty-board pairs versus 45.
 
@@ -110,6 +110,8 @@ Use the saved vm-00222, vm-00411 and vm-00423 archives and the project CPU and G
 export OUT="$(mktemp -d)"
 make test run
 ~~~
+
+A clean export of `exp/vm-00424` matched the source manifest and passed 166 tests. It verified the starting state, all 100,000 decisions and their learning rates. It recomputed the first 20 updates across the first boost, checked sampled forecasts and verified the last update. It regenerated unassisted empty and blocked gameplay, scores, chart, viewer and video byte for byte from the saved trajectories and checkpoints. This check did not repeat full training.
 
 ## Next
 
