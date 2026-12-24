@@ -1,0 +1,572 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VM 00419 · Cursor self-play</title>
+<style>
+:root{font-family:system-ui,sans-serif;color:#152f2e;background:#f6f6ef;--deep:#106859;--muted:#46615e;--pale:#e3f0ea;--rule:#d4dfd9;--rust:#a63e21}
+*{box-sizing:border-box}
+body{margin:0;line-height:1.45;font-variant-numeric:tabular-nums}
+body>nav,main,footer{width:min(1190px,95%);margin:auto}
+nav,footer{padding:17px 0;font-size:14px;color:var(--muted)}
+nav{border-bottom:1px solid var(--rule)}
+a{color:var(--deep);font-weight:700;text-underline-offset:.22em}
+nav a{text-decoration:none}
+nav b,.cap{font:700 13px/1.4 ui-monospace,monospace;letter-spacing:.065em;color:var(--deep)}
+h1,h2,h3,p{margin:0}
+h1,h2{letter-spacing:-.04em;line-height:1.15}
+h1{font-size:clamp(30px,4.2vw,51px);margin:24px 0 10px;text-wrap:balance}
+h2{font-size:25px}
+h3{font-size:18px;line-height:1.25}
+p{color:var(--muted)}
+#intro{max-width:980px;margin-bottom:22px}
+.small{font-size:14px}
+.row,.cluster{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.row{justify-content:space-between}
+.panel{border-radius:18px;background:white;border:1px solid var(--rule);padding:20px;margin:14px 0}
+button,select{font:inherit;font-size:14px;font-weight:650;color:inherit;min-height:37px;padding:6px 11px;border:1px solid #b0c3b9;border-radius:9px;background:#fbfcf9;cursor:pointer;max-width:100%}
+button:hover:not(:disabled),select:hover{background:var(--pale);border-color:var(--deep)}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #f1af43;outline-offset:2px}
+button:disabled{opacity:.46;cursor:default}
+button.accent,button.accent:hover:not(:disabled){background:var(--deep);color:white}
+label{font-size:14px;font-weight:650}
+label select{margin-left:4px}
+#quick{display:flex;gap:5px;flex-wrap:wrap;margin-top:12px}
+#quick button{min-height:31px;padding:3px 10px;font-size:13px}
+#quick [aria-pressed=true]{background:var(--deep);border-color:var(--deep);color:white}
+#pairs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:12px 0}
+#pairs button{display:flex;gap:5px;flex-wrap:wrap;align-items:center;justify-content:space-between;border-color:var(--rule);font-size:13px}
+#pairs b{font-size:20px;display:block}
+#pairs [aria-pressed=true]{background:var(--pale);border-color:var(--deep)}
+#pairs button:disabled{opacity:.72;background:#eee}
+#watchHead{padding-top:18px;margin-top:18px;border-top:1px solid var(--rule)}
+#buttons input{min-width:130px;flex:1;accent-color:var(--deep);margin:0;cursor:pointer}
+#buttons{margin:14px 0}
+#position{font-size:14px;font-weight:700;min-width:60px;text-align:center}
+#tag{margin:9px 0}
+.card{padding:14px;border:1px solid #d5e0d8;border-top:4px solid var(--tone);border-radius:12px;background:#f6f8f6}
+.card h3{color:var(--tone);font-size:21px}
+.card .state{font-size:13px;font-weight:700;color:var(--muted)}
+.images{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin:12px auto;gap:7px;text-align:center}
+.images.extra{grid-template-columns:repeat(4,minmax(0,1fr))}
+.images div{font-weight:700;color:var(--muted);font-size:12px}
+canvas{image-rendering:pixelated;display:block;aspect-ratio:1;width:100%}
+.images canvas{border-radius:5px;max-width:185px;margin:4px auto}
+.action{padding:9px;border-radius:8px;background:white;text-align:center;margin:9px auto}
+.action strong{font-size:19px}
+.action p{font-size:14px}
+.squares{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;font-size:14px}
+.squares>div{padding:5px;text-align:center;background:white;border-radius:6px}
+.squares .winner{background:#dbebe5;color:#11574c}
+.squares span{display:block;height:7px;margin:4px auto;background:#d9e3de;border-radius:5px}
+.squares i{display:block;background:#728780;height:7px;border-radius:5px}
+.winner i{background:var(--deep)}
+.squares b{display:block}
+.squares .number{font-weight:600;font-size:13px}
+.squares canvas{max-width:44px;margin:3px auto;border-radius:2px}
+#crops{margin-top:15px}
+#crops input{accent-color:var(--deep)}
+.timeline{display:flex;gap:5px;flex-wrap:wrap;margin:10px 0}
+.timeline button{padding:1px;min-width:26px;min-height:27px;font-size:13px;border-radius:6px}
+.timeline .success{background:#ffdb9c}
+.timeline .selected{box-shadow:0 0 0 2px var(--deep);background:var(--deep);color:white}
+.final{font-size:14px}
+.key{font-size:14px;margin-top:12px}
+#detail{margin-top:12px}
+table{width:100%;border-collapse:collapse;margin:12px auto}
+td,th{text-align:right;padding:7px 6px;border-bottom:1px solid var(--rule);font-size:14px}
+td:first-child,th:first-child{text-align:left}
+th{color:var(--muted)}
+details{margin-top:12px}
+summary{font-weight:700;color:var(--deep);cursor:pointer}
+@media(max-width:820px) and (min-height:530px){
+ #buttons{background:white;position:sticky;top:0;z-index:2;padding:6px 0;border-bottom:1px solid var(--rule)}
+}
+@media(max-width:590px){
+ h2{font-size:22px}
+ .row,.cluster{gap:7px}
+ .panel{padding:11px;border-radius:12px}
+ .key,.small{font-size:13px}
+ #buttons input{order:4;flex-basis:calc(100% - 75px)}
+ #position{order:5}
+ button,select{padding:6px 8px}
+ .card{padding:10px}
+ .squares{gap:3px}
+ .squares div{padding:2px}
+ .squares .number{font-size:12px}
+ .images{gap:4px}
+ .images div{font-size:11px}
+ #pairs b{font-size:17px}
+}
+main .panel>p{max-width:1000px}
+#games,.dual{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:13px}
+#games h3{font-size:19px}
+#games h3 small{font-size:14px;font-weight:500}
+#games .voice{font-size:14px}
+#games .voice.wrong{color:var(--rust);font-weight:700}
+.timeline button.wrong{color:var(--rust);font-weight:750}
+.timeline button.wrong.selected{background:#a63e21;box-shadow:0 0 0 2px #a63e21;color:white}
+.images.extra canvas{max-width:136px}
+.images div{overflow-wrap:anywhere}
+#inspect .cluster,#live .cluster{margin-top:12px}
+#shortcuts button{font-size:13px;min-height:31px}
+#shortcuts .cap{font-size:12px}
+#quick button{padding:3px 8px}
+#findings article,.dual article{border:1px solid var(--rule);border-top:4px solid var(--tone);border-radius:12px;padding:13px;background:#fff}
+#findings{margin-bottom:16px}
+article h3{color:var(--tone)}
+.numbers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:12px}
+.numbers b{font-size:clamp(19px,3vw,30px);color:var(--tone);display:block;letter-spacing:-0.04em}
+.numbers small{font-size:13px;color:var(--muted)}
+#learn .dual{gap:22px}
+.sheet{display:grid;align-content:start;grid-template-columns:1fr 1.3fr 1.3fr 1.3fr 1.3fr;gap:4px;align-items:center}
+.sheet b,.sheet span{font-size:14px;font-weight:700;text-align:center}
+.sheet .period{color:var(--muted);text-align:left}
+.sheet .test{grid-column:span 2;padding:5px;border-radius:6px;background:#e9efeb}
+.sheet button{background:var(--pale);border-color:transparent;min-height:32px;border-radius:6px;padding:4px 0;font-weight:700}
+.sheet button.high{background:var(--deep);color:white}
+.sheet button.low{background:#fbe9df;color:var(--rust)}
+.sheet button:hover{background:#d7e3ed;color:inherit}
+.sheet button.active{box-shadow:inset 0 -3px 0 #ebad42}
+.metrics{margin-top:14px;gap:7px}
+.metrics label:not([hidden]){display:flex;align-items:center;gap:4px}
+#timeText,#splitText{margin-top:9px}
+#crossings td{font-variant-numeric:tabular-nums}
+#crossings td:first-child{font-weight:650}
+#live .stats{display:grid;gap:5px;margin-top:12px}
+#live .stats div{display:flex;align-items:baseline;justify-content:space-between;gap:10px;font-size:14px;color:var(--muted);border-bottom:1px solid var(--rule);padding:4px 0}
+#live .stats b{color:var(--tone);white-space:nowrap}
+#live article.pre{background:var(--pale)}
+table{table-layout:fixed}
+td,th{overflow-wrap:anywhere}
+td:first-child,th:first-child{width:17%}
+#intervals td:first-child,#intervals th:first-child{width:21%}
+td .link{background:transparent;text-decoration:underline;text-underline-offset:3px;color:var(--deep);border:none;padding:0;min-height:25px}
+tbody tr:nth-child(even){background:#f3f7f5}
+#loading{color:var(--deep);font-weight:650;margin:20px auto}
+@media(max-width:1060px){
+ #learn .dual{gap:12px}
+ .sheet span,.sheet b,.sheet button{font-size:13px}
+}
+@media(max-width:910px){
+ #learn .dual,#games{grid-template-columns:1fr}
+ #games .images{max-width:620px}
+ .sheet span,.sheet b,.sheet button{font-size:14px}
+ td,th{font-size:13px;padding:6px 4px}
+}
+@media(max-width:740px){
+ .dual{grid-template-columns:1fr;gap:8px}
+ #pairs{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #pairs button{font-size:12px}
+ #findings article,.dual article{padding:11px}
+ .numbers{margin-top:6px}
+ .numbers small{font-size:12px}
+ .numbers b{font-size:22px}
+ table,tbody,td{display:block}
+ thead{display:none}
+ tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:6px;gap:4px;border:1px solid var(--rule);border-radius:8px;margin-top:5px}
+ td,td:first-child,#intervals td:first-child{border:none;width:auto;text-align:left;padding:2px}
+ td:first-child{grid-column:1/-1;color:var(--deep);font-weight:700}
+ td::before{display:block;content:attr(data-k);font-size:12px;color:var(--muted);font-weight:450}
+ td:first-child::before{display:none}
+ #crossings tr{grid-template-columns:repeat(4,minmax(0,1fr))}
+ #live .stats div{font-size:13px}
+}
+@media(max-width:520px){
+ .sheet span,.sheet b,.sheet button{font-size:12px}
+ .sheet{gap:3px;grid-template-columns:.95fr repeat(4,1.1fr)}
+ #games .images.extra{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #games .images.extra canvas{max-width:136px}
+ #games h3{font-size:16px}
+ #games h3 small{font-size:13px}
+ #quick button{font-size:12px;padding:3px 6px}
+ #crossings tr{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .numbers b{font-size:20px}
+}
+@media(max-width:395px){
+ .sheet span,.sheet b,.sheet button{font-size:11px}
+ .numbers b{font-size:18px}
+ .numbers small{font-size:11px}
+}
+</style>
+</head>
+<body id="top">
+<nav class="row"><b>VM 00419 / CURSOR WORLD</b>
+<div class="cluster"><a href="#learn">Scores</a><a href="#inspect">Replay</a><a href="#live">Live play</a></div></nav>
+<main>
+<h1>What happens when the cursor teaches itself?</h1>
+<p id="intro">Two copies of the same model began after 100,000 demonstrations. Each made 100,000 more decisions and learned once per decision. <b>Raw training</b> kept every predicted command square. <b>Lit training</b> replaced them with a noisy light on the chosen action. Both learned from the real outcome. Neither received teacher commands during play.</p>
+<p class="cap">Final Raw test / 180 held starts</p>
+<div class="dual" id="findings"></div>
+<p class="small">Changes are in percentage points from the Raw test before self-play. Teacher match covers all decisions.</p>
+<p id="loading">Opening saved replays…</p>
+<section class="panel" id="learn">
+<div class="row"><h2>Two tests of each checkpoint</h2><label>Score <select id="metric"></select></label></div>
+<p class="key" id="metricHelp"></p>
+<div id="matrix" class="dual"></div>
+<p class="key">Select a score to compare both training runs on that test. Dark green marks at least 95%. Peach marks below 80%. Times count self-play updates. Zero tests the two interfaces before any learning.</p>
+<details><summary>How do the two tests differ?</summary>
+<p class="key">The <b>Raw test</b> chooses the brightest square using the original floating-point values. All five predicted squares return in the next observation. The <b>Standard test</b> rounds the forecast to gray levels before selecting the winner and returns only a noisy light for the chosen command. Standard reproduces the earlier cursor test. Both use frozen weights.</p>
+<p class="key">In training, both versions chose the action at full precision. The models saw 24 frames and predicted eight. Frames 1–4 of the learning target show the real starting board with either five predictions or one lit command. Frames 5–8 show the actual result. These eight frames also enter the history. The targets are detached, vision is frozen and there is no replay.</p>
+</details>
+<details><summary>First drops and recoveries</summary>
+<table id="crossings"></table>
+<p class="small">Each threshold column shows the first check below the threshold and the first later check back at or above it. A dash means the event was never observed. A drop at zero happened before any self-play. The last column shows change in percentage points from the same test at zero.</p>
+<p class="key" id="sustained"></p>
+</details>
+</section>
+<section class="panel" id="inspect">
+<div class="row"><h2>Replay the same board</h2><div class="cluster">
+<button id="earlier" aria-label="Previous check">←</button>
+<select id="stage" aria-label="Updates"></select>
+<button id="laterCheck" aria-label="Next check">→</button></div></div>
+<div id="quick"></div>
+<div class="cluster metrics">
+<label>Compare <select id="pair"><option value="train">Raw vs Lit training</option><option value="test">Raw vs Standard test</option><option value="progress">Before vs after</option></select></label>
+<label id="modelLabel">Training <select id="mode"></select></label>
+<label id="testLabel">Test <select id="test"></select></label>
+<label>Starts <select id="view"><option value="held">Held out · 180</option><option value="seen">Familiar · 180</option><option value="click">Aligned · 36</option></select></label>
+</div>
+<p class="key" id="timeText"></p>
+<table id="detail"></table>
+<p class="small" id="splitText"></p>
+<div id="pairs"></div>
+<p class="small">Filter starts by first-click success. Select the active filter again to see all starts.</p>
+<div class="row" id="watchHead"><h3>Step through the decisions</h3><button id="split">First unequal result</button></div>
+<div class="cluster" id="shortcuts"><span class="cap">Video examples</span></div>
+<div class="row" style="margin-top:12px"><div class="cluster">
+<select id="group" aria-label="Trial group"></select>
+<button id="back" aria-label="Previous start">←</button>
+<select id="sample" aria-label="Test start"></select>
+<button id="forward" aria-label="Next start">→</button>
+</div><button id="first">Show start 1</button></div>
+<div id="buttons" class="cluster">
+<button id="play" class="accent">▶ Play</button>
+<button id="prev" aria-label="Previous step">←</button><button id="next" aria-label="Next step">→</button>
+<button id="reset">Restart</button>
+<select id="speed" aria-label="Playback speed"><option value="1400">Slow</option><option value="780" selected>Normal</option><option value="350">Fast</option></select>
+<input id="step" type="range" min="0" value="0" aria-label="Decision">
+<span id="position"></span>
+</div>
+<div class="row"><span id="tag" class="cap"></span><span class="small" id="count"></span></div>
+<div id="games"></div>
+<div id="crops"><label><input id="rawTiles" type="checkbox"> Show all four sets of predicted squares</label></div>
+<p class="key"><b>＋</b> Cursor &nbsp; <b>○</b> Ring &nbsp; U, D, L and R move one square. C clicks. Highest mean across four forecast frames wins. An exact tie spends one decision with no move. Means use a 0–255 scale and are rounded here. Red commands differ from the teacher, which moves horizontally first. Other routes can also succeed.</p>
+<p class="key">Starts 1 and 2 of the held and familiar sets show the first forecast frame and the corresponding feedback on the real board. The feedback is reconstructed with the test’s original rule and rounded for display. A terminal decision ends the trial before another observation is needed.</p>
+<details><summary>How were the video examples chosen?</summary>
+<p class="key">The film follows held start 1 on seven Raw tests and the final Standard test. We also show the earliest sampled Raw test where only one trained model clicks the first target for a given start, once per winner if available. In ties we take the first such start in archive order. Repeated examples appear once.</p>
+</details>
+</section>
+<section class="panel" id="live">
+<div class="row"><h2>What happened during training?</h2><span class="cap">Live decisions / All 100k</span></div>
+<p class="key">Each model drew from the same ordered sequence of episode layouts. Their paths and episode lengths could differ after a choice. The totals count each run’s actual decisions and finished attempts. First events show the decision number, starting at one.</p>
+<div id="totals" class="dual"></div>
+<p class="key">A repeat means the same wrong command twice in a row on an unchanged board. Held pairs count distinct starting layouts from the held set that appeared incidentally before or after a command during training. The model received no test labels.</p>
+<details><summary>Activity between frozen tests</summary>
+<div class="cluster"><label>Training <select id="liveMode"><option>Raw</option><option>Lit</option></select></label></div>
+<table id="intervals"></table>
+<p class="small">Agreement covers all decisions. Targets count successes among attempts ending during the interval. Both counts episodes ending with two successful clicks. Select a range for the corresponding frozen test at the end.</p>
+</details>
+</section>
+</main>
+<footer class="row"><span>Two single runs · Recorded trials · No live model</span><a href="#top">Back to top ↑</a></footer>
+<script id="raw" type="application/json">__DATA__</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id),d=JSON.parse($("raw").textContent);$("raw").remove();
+const {ticks,tests,modes}=d;
+const view=$("view"),pair=$("pair"),mode=$("mode"),test=$("test"),stage=$("stage"),sample=$("sample"),group=$("group"),step=$("step");
+const fmt=n=>n==null?"—":n.toLocaleString("en-US"),short=t=>t==null?"—":t>=1000?t/1000+"k":String(t);
+const time=t=>t?fmt(t)+(t===1?" update":" updates"):"Before self-play";
+const pct=n=>n.toFixed(1)+"%",sign=n=>(n>0?"+":"")+n.toFixed(1)+" pp";
+const metrics={hit:"First click",second:"Both targets",correct_moves:"All decisions",teacher:"First command",closer:"Moved closer",reached:"Reached target",seen:"Familiar boards",click:"Aligned click"};
+const help={hit:"Clicked the first ring within 12 decisions on 180 held starts.",
+ second:"Clicked the first ring and then the next, within 12 decisions per target on 180 held starts.",
+ correct_moves:"Agreement with the teacher across all decisions on 180 held starts, including the second target and timeouts. The denominator varies with how long each trial lasted.",
+ teacher:"First command matched the teacher on 180 held starts.",
+ closer:"First command reduced the distance to the target on 180 held starts.",
+ reached:"Reached the first ring within 12 decisions on 180 held starts, including arrivals without a click.",
+ seen:"Clicked the first ring within 12 decisions on 180 starts eligible for demonstration.",
+ click:"Clicked on the first decision on 36 boards where the cursor already covered the ring."};
+const groupFor=k=>["seen","click"].includes(k)?k:"held";
+const result=(m,a)=>d.results[m].arms[a];
+const rate=(m,a,t,k="hit")=>{
+ const set=groupFor(k),r=result(m,a).scores[t][set];
+ return 100*r[set==="held"?k:"hit"]/r[k==="correct_moves"?"moves":"n"];
+};
+const boards={held:"Held out",seen:"Familiar",click:"Aligned"};
+const layout=q=>q-d.groups[view.value][0]+1;
+const direction={U:"Up",D:"Down",L:"Left",R:"Right",C:"Click","?":"No action"};
+const teacher=([c,t])=>c%6<t%6?"R":c%6>t%6?"L":c<t?"D":c>t?"U":"C";
+for(const t of ticks)stage.add(new Option(time(t),t));
+for(const m of modes)mode.add(new Option(m,m));
+for(const a of tests)test.add(new Option(a,a));
+for(const [k,v] of Object.entries(metrics))$("metric").add(new Option(v,k));
+const load=async src=>{const img=new Image();img.src="data:image/png;base64,"+src;await img.decode();return img};
+const atlas=load(d.atlas);
+let timer=null,state=null,version=0,paths=[],colors=[],labels=[],names={};
+function button(label,fn){
+ const el=document.createElement("button");el.textContent=label;el.onclick=fn;return el;
+}
+function table(id,cols,rows){
+ $(id).innerHTML="<thead><tr>"+cols.map(c=>"<th>"+c+"</th>").join("")+"</tr></thead><tbody>"+rows.map(r=>"<tr>"+r.map((value,i)=>'<td data-k="'+cols[i]+'">'+value+"</td>").join("")+"</tr>").join("")+"</tbody>";
+}
+function matrix(){
+ const k=$("metric").value;
+ $("metricHelp").textContent=help[k];
+ const head=(title,cls="",color="")=>{
+  const b=document.createElement("b");b.textContent=title;b.className=cls;b.style.color=color;return b;
+ };
+ const cell=(m,a,t)=>{
+  const score=rate(m,a,t,k);
+  const b=button(pct(score),()=>jump(t,a,groupFor(k)));
+  b.title=m+" training · "+a+" test · "+time(t)+" · "+metrics[k]+" · "+pct(score);b.setAttribute("aria-label",b.title);
+  b.className=(score>=95?"high":score<80?"low":"mid")+(t===+stage.value&&paths.some(p=>p[1]===a)?" active":"");return b;
+ };
+ $("matrix").replaceChildren(...[ticks.slice(0,9),ticks.slice(9)].map(set=>{
+  const grid=document.createElement("div");grid.className="sheet";
+  grid.append(head(""),...tests.map(a=>head(a+" test","test")),head("Updates","period"),...tests.flatMap(()=>modes.map(m=>head(m,"",d.colors[m]))));
+  for(const t of set)grid.append(head(short(t),"period"),...tests.flatMap(a=>modes.map(m=>cell(m,a,t))));
+  return grid;
+ }));
+}
+function summaries(){
+ const rows=[];
+ for(const m of modes){
+  const top=document.createElement("article");top.style.setProperty("--tone",d.colors[m]);
+  top.innerHTML="<h3>"+m+" training</h3><div class='numbers'>"+[["hit","First click"],["second","Both targets"],["correct_moves","Teacher match"]].map(([k,label])=>"<div><small>"+label+"</small><b>"+pct(rate(m,"Raw",100000,k))+"</b><small>"+sign(rate(m,"Raw",100000,k)-rate(m,"Raw",0,k))+"</small></div>").join("")+"</div>";
+  $("findings").append(top);
+  for(const a of tests)for(const [k,field] of [["first","hit"],["moves","correct_moves"]]){
+   const record=result(m,a);
+   const threshold=v=>{const r=record.thresholds[k][v];return short(r.below[0])+" → "+short(r.recovered[0])};
+   rows.push([m+" · "+a,metrics[field],threshold(100),threshold(95),threshold(80),sign(rate(m,a,100000,field)-rate(m,a,0,field))]);
+  }
+  const live=d.results[m].live,r=live.totals;
+  const box=document.createElement("article");box.style.setProperty("--tone",d.colors[m]);
+  const lines=[["Teacher agreement",pct(100*r.correct_moves/r.moves)],["Targets clicked",fmt(r.hits)+" / "+fmt(r.goals)],["Both targets",fmt(r.both)+" / "+fmt(r.episodes)],["First disagreement",fmt(live.first_error)],["First timeout",fmt(live.first_timeout)],["Repeated mistakes",fmt(r.incorrect_repeats)],["Incidental held pairs",fmt(live.distinct_boards)+" / 180"]];
+  box.innerHTML="<h3>"+m+" training</h3><div class='stats'>"+lines.map(([k,v])=>"<div>"+k+"<b>"+v+"</b></div>").join("")+"</div>";
+  $("totals").append(box);
+ }
+ const late=modes.map(m=>{
+  const r=result(m,"Raw").sustained;
+  return m+" training "+(r.either?"met this criterion for "+(r.first&&r.moves?"both measures":r.first?"first clicks":"teacher agreement"):"showed no sustained drop on either measure")+".";
+ });
+ $("sustained").textContent="We count a sustained drop when first clicks or all-decision teacher agreement in the Raw test drops by at least five percentage points from its initial value at both 75k and 100k. "+late.join(" ");
+ table("crossings",["Training · Test","Measure","Below 100%","Below 95%","Below 80%","100k vs 0"],rows);
+ for(const [a,t,q] of d.shots){
+  const b=button(a+" · "+short(t)+" · #"+(q+1),()=>jump(t,a,"held",q,false));
+  $("shortcuts").append(b);
+ }
+}
+function intervals(){
+ const m=$("liveMode").value;
+ table("intervals",["Decisions","Agreement","Targets","Both","Timeouts","Repeats","Unchanged"],d.results[m].live.intervals.map(r=>[
+  '<button class="link" data-t="'+r.end+'">'+fmt(r.start)+"–"+fmt(r.end)+"</button>",pct(100*r.correct_moves/r.moves),r.goals?r.hits+" / "+r.goals:"—",fmt(r.both),fmt(r.timeouts),fmt(r.incorrect_repeats),fmt(r.stalled)]));
+ for(const b of $("intervals").querySelectorAll("button"))b.onclick=()=>jump(+b.dataset.t,"Raw","held");
+}
+function crop(img,x,y,size){
+ const can=document.createElement("canvas");can.width=can.height=size;
+ can.getContext("2d").drawImage(img,x,y,size,size,0,0,size,size);
+ return can;
+}
+function board(src,[cursor,target]){return crop(src,64*cursor,64*target,64)}
+const distance=([c,t])=>Math.abs(c%6-t%6)+Math.abs(Math.floor(c/6)-Math.floor(t/6));
+function eventText(row,i){
+ const [cursor,target]=row.b[i],after=row.b[i+1][0],a=row.a[i];
+ if(i+1===row.hit[1])return "Both rings clicked";
+ if(i+1===row.hit[0])return view.value==="click"?"Click succeeded":"First ring clicked";
+ if(a==="?")return "Exact tie";
+ if(a==="C")return "Missed click";
+ if(view.value==="click")return "No click";
+ if(cursor===after)return "Blocked at edge";
+ if(after===target)return "Ready to click";
+ return distance(row.b[i])>distance(row.b[i+1])?"Moved closer":"Moved away";
+}
+function paint(q){
+ if(!state)return;
+ const {rows,tiles,full,grid,count,mask}=state;
+ const now=Math.max(0,Math.min(count-1,q));step.value=now;
+ $("position").textContent=(now+1)+" / "+count;
+ $("prev").disabled=$("reset").disabled=now===0;
+ $("next").disabled=now===count-1;
+ $("play").disabled=count===1;
+ $("games").replaceChildren();
+ rows.forEach((row,j)=>{
+  const i=Math.min(now,row.a.length-1),done=i!==now,command=row.a[i];
+  const card=document.createElement("section");card.className="card";card.style.setProperty("--tone",colors[j]);
+  const label=done?"Ended at "+(i+1):"Step "+(i+1)+" of "+row.a.length;
+  card.innerHTML='<div class="row"><h3>'+paths[j][0]+' training <small> · '+paths[j][1]+' test · '+short(paths[j][2])+'</small></h3><span class="state">'+label+'</span></div>';
+  const pair=document.createElement("div");pair.className=full[j]?"images extra":"images";
+  const pictures=[["Before",board(grid,row.b[i])]];
+  if(full[j]){
+   const frame=crop(full[j],0,i*64,64),signal=board(grid,row.b[i]);
+   const ctx=signal.getContext("2d");
+   if(paths[j][1]==="Raw")for(let k=0;k<5;k++)ctx.drawImage(tiles[j],8*k,32*i,8,8,8+k*10,4,8,8);
+   else if(command!=="?")ctx.drawImage(mask,0,i*8,8,8,8+"UDLRC".indexOf(command)*10,4,8,8);
+   pictures.push(["Forecast +1",frame],["Feedback +1",signal]);
+  }
+  pictures.push(["After",board(grid,row.b[i+1])]);
+  for(const [label,img] of pictures){
+   const side=document.createElement("div");side.textContent=label;side.append(img);pair.append(side);
+  }
+  card.append(pair);
+  const cols=document.createElement("div");cols.className="squares";
+  const values=row.sums[i],sorted=[...values].sort((a,b)=>b-a),lead=(sorted[0]-sorted[1])/256;
+  for(let k=0;k<5;k++){
+   const col=document.createElement("div"),num=document.createElement("div"),code="UDLRC"[k];
+   col.title=direction[code]+" · "+values[k]+"/256 = "+values[k]/256;
+   if(code===command)col.className="winner";
+   col.innerHTML="<b>"+code+'</b><span><i style="width:'+(values[k]/256/255*100)+'%"></i></span>';
+   if(tiles[j]&&$("rawTiles").checked)for(let f=0;f<4;f++)col.append(crop(tiles[j],k*8,i*32+f*8,8));
+   num.className="number";num.textContent=(values[k]/256).toFixed(2);col.append(num);cols.append(col);
+  }
+  card.append(cols);
+  const action=document.createElement("div");action.className="action";
+  const timeout=view.value!=="click"&&i===row.a.length-1&&!row.hit[1];
+  action.innerHTML="<strong>"+command+" · "+direction[command]+"</strong><p>"+(lead===0?"No lead":"Lead "+(lead<0.001?"<0.001":lead.toFixed(3)))+" · "+eventText(row,i)+(timeout?" · Time out":"")+"</p>";
+  const ref=teacher(row.b[i]),voice=document.createElement("p");
+  voice.className="voice"+(ref===command?"":" wrong");
+  voice.textContent="Teacher "+ref+" · "+(ref===command?"Match":"Different command");
+  action.append(voice);card.append(action);
+  const strip=document.createElement("div");strip.className="timeline";
+  for(const [k,ch] of [...row.a].entries()){
+   const btn=document.createElement("button");btn.textContent=ch;
+   btn.setAttribute("aria-label",labels[j]+", decision "+(k+1)+", "+direction[ch]);
+   if(row.hit.includes(k+1))btn.classList.add("success");
+   if(teacher(row.b[k])!==ch)btn.classList.add("wrong");
+   if(k===i)btn.classList.add("selected");
+   btn.onclick=()=>{stop();paint(k)};strip.append(btn);
+  }
+  card.append(strip);
+  const note=document.createElement("p");note.className="final";
+  note.textContent="Final result · "+(!row.hit[0]?"No successful clicks":!row.hit[1]?"First click at "+row.hit[0]:"Clicks at "+row.hit.join(" and "));
+  card.append(note);$("games").append(card);
+ });
+}
+function stop(){clearInterval(timer);timer=null;$("play").textContent="▶ Play"}
+function play(){
+ if(!state||state.count<2)return;
+ if(timer){stop();return}
+ if(+step.value===state.count-1)paint(0);
+ $("play").textContent="Pause";
+ timer=setInterval(()=>{paint(+step.value+1);if(+step.value===state.count-1)stop()},+$("speed").value);
+}
+function comparison(t){
+ if(pair.value==="progress")return [0,t].map(s=>[mode.value,test.value,s]);
+ if(pair.value==="test")return tests.map(a=>[mode.value,a,t]);
+ return modes.map(m=>[m,test.value,t]);
+}
+const game=([m,a,t],q)=>d.runs[m][a][t][q];
+function category(t,q){
+ const [b,g]=comparison(t).map(path=>game(path,q).hit[0]);
+ return b?(g?"both":"lost"):(g?"gained":"neither");
+}
+async function show(){
+ stop();const id=++version;state=null;
+ const t=+stage.value,q=+sample.value,rows=paths.map(p=>game(p,q));
+ const count=Math.max(...rows.map(r=>r.a.length));
+ const get=field=>Promise.all(rows.map(r=>r[field]?load(r[field]):null));
+ const [grid,tiles,full,mask]=await Promise.all([atlas,get("tiles"),get("full"),d.masks[q]?load(d.masks[q]):null]);
+ if(id!==version)return;
+ state={rows,tiles,count,grid,full,mask};
+ $("tag").textContent=time(t)+" · "+boards[view.value]+" · Start "+layout(q);
+ $("count").textContent=names[category(t,q)]+" · "+sample.length+" selected";
+ $("crops").hidden=!tiles[0];
+ $("back").disabled=sample.selectedIndex===0;
+ $("forward").disabled=sample.selectedIndex===sample.length-1;
+ step.max=count-1;paint(0);
+}
+function details(t){
+ const set=view.value;
+ const headers=["Train · Test","Updates","First click"];
+ if(set!=="click")headers.push("Both targets","First matches");
+ if(set==="held")headers.push("All matches");
+ const rows=paths.map(([m,a,s])=>{
+  const r=result(m,a).scores[s][set];
+  const value=(x,n=r.n)=>x+" / "+n+"<br>"+pct(100*x/n);
+  const cells=[m+" · "+a,short(s),value(r.hit)];
+  if(set!=="click")cells.push(value(r.second),value(r.teacher));
+  if(set==="held")cells.push(value(r.correct_moves,r.moves));
+  return cells;
+ });
+ table("detail",headers,rows);
+ $("timeText").textContent=pair.value==="train"?"Both runs play the same "+test.value+" test at the selected update.":pair.value==="test"?mode.value+" training. The same checkpoint plays under both interfaces.":mode.value+" training under the "+test.value+" test, before self-play and at the selected update.";
+ $("splitText").textContent=set==="click"?"One decision on each aligned start.":"Matches measure teacher agreement. The first column of matches uses only the opening command."+(set==="held"?" The final column counts all decisions on both targets.":"");
+}
+function choose(t,filter=group.value,q=+sample.value){
+ paths=comparison(t);stage.value=t;
+ $("modelLabel").hidden=pair.value==="train";
+ $("testLabel").hidden=pair.value==="test";
+ colors=paths.map(([m],j)=>pair.value==="train"||j===1?d.colors[m]:"#405665");
+ labels=paths.map(([m,a,s])=>m+" training · "+a+" test · "+time(s));
+ const sides=pair.value==="train"?modes:pair.value==="test"?tests:["Before",t===0?"Selected":short(t)];
+ names={lost:sides[0]+" only",gained:sides[1]+" only",both:"Both clicked",neither:"Neither clicked"};
+ group.replaceChildren(new Option("All starts","all"),...Object.entries(names).map(([k,v])=>new Option(v,k)));
+ const counts={both:0,lost:0,gained:0,neither:0},j=ticks.indexOf(t);
+ const [lo,hi]=d.groups[view.value];
+ for(let i=lo;i<hi;i++)counts[category(t,i)]++;
+ $("earlier").disabled=j===0;$("laterCheck").disabled=j===ticks.length-1;
+ for(const option of group.options)option.disabled=counts[option.value]===0;
+ group.value=counts[filter]===0?"all":filter;
+ sample.replaceChildren();
+ for(let i=lo;i<hi;i++)if(group.value==="all"||group.value===category(t,i))sample.add(new Option("Start "+layout(i),i));
+ sample.value=q;if(sample.selectedIndex<0)sample.selectedIndex=0;
+ $("pairs").replaceChildren(...Object.keys(names).map(key=>{
+  const b=document.createElement("button"),active=group.value===key;
+  b.innerHTML=names[key]+"<b>"+counts[key]+"</b>";b.disabled=!counts[key];b.setAttribute("aria-pressed",active);
+  b.onclick=()=>choose(t,active?"all":key);return b;
+ }));
+ $("quick").replaceChildren(...ticks.map(k=>{
+  const b=button(short(k),()=>choose(k,"all"));
+  b.setAttribute("aria-pressed",t===k);return b;
+ }));
+ const unequal=k=>{
+  const [a,b]=comparison(k);
+  for(let i=lo;i<hi;i++)if(!!game(a,i).hit[0]!==!!game(b,i).hit[0])return i;
+  return -1;
+ };
+ const first=ticks.find(k=>unequal(k)>=0);
+ $("split").disabled=first===undefined;
+ $("split").onclick=()=>choose(first,"all",unequal(first));
+ matrix();details(t);return show();
+}
+function jump(t,a,set,q,scroll=true){
+ view.value=set;test.value=a;pair.value="train";choose(t,"all",q??d.groups[set][0]);
+ if(scroll)$("inspect").scrollIntoView();
+}
+function setView(){choose(+stage.value,"all",d.groups[view.value][0])}
+view.onchange=setView;
+for(const item of [pair,mode,test,stage])item.onchange=()=>choose(+stage.value,"all");
+$("liveMode").onchange=intervals;
+$("metric").onchange=matrix;
+$("play").onclick=play;
+$("speed").onchange=()=>{if(timer){stop();play()}};
+$("prev").onclick=()=>{stop();paint(+step.value-1)};
+$("next").onclick=()=>{stop();paint(+step.value+1)};
+$("reset").onclick=()=>{stop();paint(0)};
+step.oninput=()=>{stop();paint(+step.value)};
+$("rawTiles").onchange=()=>paint(+step.value);
+group.onchange=()=>choose(+stage.value);
+sample.onchange=show;
+$("earlier").onclick=()=>choose(ticks[stage.selectedIndex-1],"all");
+$("laterCheck").onclick=()=>choose(ticks[stage.selectedIndex+1],"all");
+$("first").onclick=setView;
+$("back").onclick=()=>{sample.selectedIndex--;show()};
+$("forward").onclick=()=>{sample.selectedIndex++;show()};
+async function openArchive(){
+ const bytes=Uint8Array.from(atob(d.archive),c=>c.charCodeAt(0));
+ delete d.archive;
+ const stream=new Blob([bytes]).stream().pipeThrough(new DecompressionStream("deflate"));
+ d.runs=await new Response(stream).json();
+ summaries();intervals();
+ await choose(100000,"all",0);
+ $("loading").hidden=true;
+}
+openArchive().catch(error=>{
+ $("loading").textContent="Could not read the saved replay. Open the complete file in a recent browser.";
+ console.error(error);
+});
+</script>
+</body>
+</html>

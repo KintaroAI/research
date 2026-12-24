@@ -1,0 +1,7 @@
+# Cursor game
+
+The [earlier notes](ordered-context.md) cover the cursor worlds and baselines through [vm-00417](../00417-cursor-width/README.md). Each decision uses 24 observed frames to predict eight frames. The first four show the command squares on the current board, the last four show the resulting board. Each target allows 12 decisions, including the click.
+
+## vm-00419 · Can the cursor model keep playing while learning from its own moves?
+
+[Report](../00419-self-play/README.md). The `selfplay_train.py` modes Raw and Lit choose an unrounded command before learning. The game supplies the board. They differ in both command history and detached targets. Run `selfplay_eval.py` for both test displays, `selfplay_verify.py` to audit live predictions and updates, `selfplay_scores.py` for individual decisions and games, `selfplay_media.py` for the viewer and video, and `selfplay_timing.py` for the extra chart. Use signed positions before computing direction. At 32 updates Raw averaged a winning opening brightness of 43.13 versus unlit 48 and solved nothing. Lit matched all 54,273 live moves before its first error and used only Right and Click after turn 54,275. Its mean training loss fell as it lost the game. Count held-board visits during off-path moves, and compare the late checks separately from the running average. To separate effects, cross the feedback in the target with that in the history.
