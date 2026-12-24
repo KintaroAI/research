@@ -1,0 +1,11 @@
+# Task 00432 · How small can the cursor Transformer be?
+
+Keep the six-by-six board, five command squares, 64 × 64 frames, frozen vm-00222 vision, 24-frame input, eight-frame output and exact [vm-00411](../00411-cursor-squares/README.md) demonstrations. No Discs or Breakout training. Change the hidden width of the six-block, four-head Transformer. Use 192 (original size), 96, 48, 24, 12 and 4. The feed-forward width stays four times the hidden width. Four is the minimum with these four heads. Leave vision out of parameter counts.
+
+Start every predictor freshly with the same initialization rule and seed 43201. The old P1 checkpoint has only the full shape and would give that model an advantage. Use the same dense Adam updates at 0.00003 for 100,000 demonstrations. One sequence per width. Train 192, 48 and 12 on the 4090 and 96, 24 and 4 on the 3090. Assess all on the 3090. Save and assess at 0, 500, 2k, 6k, 12k, 25k, 50k, 75k and 100k.
+
+Use the original frozen gameplay test. Measure the first target clicked within 12 actions on 180 held starts, two consecutive targets, the first command matching the teacher and whether it moves closer, reaching the target, familiar starts and clicks on aligned boards. The simulator returns the outcome of the brightest predicted command. Authenticate the demonstrations, check optimizer updates at the start and end and reconstruct the game from saved command pixels. No closed exam or training on the tests.
+
+- Report the smallest tested width at or above 80% first clicks at 100k (144/180), also whether that level held at both 75k and 100k. Record the first sampled crossing and any later drop.
+- Mark partial play separately. Below 10% (18/180) at every check from 50k onward counts as failure to learn useful complete play in this budget. Check the familiar boards, commands, target reaches and aligned clicks for evidence of component skills. A model that can move or click but cannot finish is different from one showing no improvement.
+- Bound any transition only between measured sizes. A single sequence with one learning rate does not prove a width impossible to train. Note nonmonotonic results and hardware differences. Report size, accuracy, learning speed, interactive examples and video. Audit independently, verify from the source tag and publish.
