@@ -1,0 +1,446 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A million ticks · VM 00402</title>
+<style>
+:root{--navy:#152f3e;--ink:#183545;--muted:#4c6472;--green:#006c5e;--orange:#a54017;--warm:#fff0e4;--edge:#d9e2e3}
+*{box-sizing:border-box}
+body{margin:0;background:#f2f5f4;font:15px/1.48 system-ui,sans-serif;color:var(--ink);font-variant-numeric:tabular-nums}
+main,nav{width:min(94%,1180px);margin:auto}
+nav,.row,.tools{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.row,nav{justify-content:space-between}
+header{background:var(--navy);color:white;font-size:14px;font-weight:650}
+header strong{letter-spacing:.07em}
+header a{color:#c1eee2;text-decoration:none}
+nav{padding:14px 0}
+a{color:var(--green)}
+h1,h2,h3,p,figure{margin:0}
+h1,h2,h3{letter-spacing:-.032em;line-height:1.2}
+h1{font-size:clamp(26px,3.5vw,38px);margin:23px 0 8px}
+h2{font-size:20px}h3{font-size:17px}
+p,small{color:var(--muted)}
+small,.hint{font-size:13px}
+section{padding:19px;border:1px solid var(--edge);background:white;border-radius:13px;margin:16px 0}
+button,select{border:1px solid #bbcfcf;border-radius:7px;background:white;color:var(--ink);font:630 14px system-ui;cursor:pointer;min-height:35px;padding:7px 10px;max-width:100%}
+button:hover,select:hover{border-color:var(--green);background:#edf8f5}
+button:disabled{opacity:.56;cursor:default}
+button[aria-pressed=true]{background:var(--ink);color:white}
+input[type=range]{accent-color:var(--green);flex:1;min-width:52px}
+label{font-weight:660;font-size:14px}
+.numbers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-top:14px}
+.number{padding:12px 16px;background:#f0f5f6;border-radius:9px;color:var(--muted);font-size:14px;font-weight:570}
+.number b{font-size:23px;color:var(--ink);display:block}
+.number:last-child{background:var(--warm)}
+.number:last-child b{color:var(--orange)}
+#plot{display:block;width:100%;height:237px;margin-top:8px;cursor:crosshair}
+#plot text{fill:var(--muted);font:12px system-ui}
+#legend{font-weight:700;margin:11px 0 7px}
+table{width:100%;border-collapse:collapse;margin:12px 0;text-align:right;font-size:14px}
+th,td{padding:8px 6px;border-bottom:1px solid #e2e9e9}
+th:first-child{text-align:left}
+thead{font-size:13px;color:var(--muted)}
+.new{background:var(--warm)}
+.best{font-weight:730;color:var(--green)}
+#test{border-top:1px solid var(--edge);padding-top:13px;margin-top:14px}
+#replay{padding-top:14px;border-top:1px solid var(--edge);margin-top:14px}
+#stepper{margin:15px 0 8px}
+#shots{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;text-align:center;margin:14px 0 10px}
+figcaption{color:var(--c);font-size:15px;font-weight:700}
+canvas{display:block;width:100%;aspect-ratio:1;max-width:188px;margin:6px auto;background:#edf2f6;border-radius:4px;image-rendering:pixelated}
+#roles{margin:11px 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.role{border-radius:8px;text-align:center;padding:9px 2px;font-weight:720;border:2px solid var(--color);color:white;background:var(--color)}
+.role small{display:block;font-weight:550;color:inherit}
+.role.trial{border-style:dashed;background:white;color:var(--color)}
+#decision{padding:10px 13px;border-radius:8px;background:#e9f5ef;font-weight:650}
+#status{margin-top:6px}
+#newStats{font-weight:650;color:var(--orange)}
+#warning{color:var(--orange)}
+footer{margin:0 0 28px}
+@media(max-width:780px){
+ section{padding:13px}body{font-size:14px}
+ button,select{font-size:13px;padding:6px 8px}
+ table,thead,small,.hint{font-size:12px}
+ th,td{padding:6px 3px}
+ h2{font-size:18px}
+ figcaption{font-size:13px}
+ .number{font-size:13px;padding:9px}
+ .number b{font-size:20px}
+}
+@media(max-width:600px){
+ #shots{grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+ figure{grid-column:span 2}
+ figure:first-child,figure:last-child{grid-column:span 3;grid-row:1}
+ .numbers{gap:4px}
+ .number{font-size:12px;padding:8px}
+ .number b{font-size:17px}
+ #roles{gap:5px}
+ .tools,.row{gap:6px}
+ header{font-size:12px}
+}
+@media(max-width:490px){
+ section{padding:10px}
+ .numbers{grid-template-columns:1fr}
+ .number{display:flex;justify-content:space-between;align-items:center;gap:12px}
+ #roles{font-size:13px}#stepper button{padding:5px 7px}
+}
+svg{display:block;width:100%;cursor:crosshair;user-select:none}
+svg text{font:12px system-ui;fill:var(--muted)}
+#activityPlot{height:151px}
+#contestPlot{height:134px}
+#scopeNote,#visitNote,#rangeNote,#newStats{margin-top:8px}
+#legend{gap:8px 18px}
+#legend label{font-size:13px;display:flex;align-items:center}
+#legend input{margin:0 5px 0 0;accent-color:currentColor}
+#visit{min-width:180px}
+#caption{border-top:1px solid var(--edge);margin-top:15px;padding-top:14px}
+#activeCount{font-weight:750}
+#cuts{margin:12px 0}
+#cuts button{min-height:30px;font-size:13px}
+#videoNote{padding:11px 0}
+#activity h3{margin:17px 0 0}
+#stepper button{font-size:13px}
+#boundary{color:var(--orange)}
+.tools label{display:inline-flex;align-items:center;gap:5px}
+#entries{margin-top:12px;background:#fff4e9;border-radius:8px;padding:8px 10px}
+#entries button{min-height:30px;font-size:13px}
+#entries label{font-weight:550;font-size:13px}
+#entryCount{font-weight:720;color:var(--orange)}
+#jump{margin:4px 0}
+[hidden]{display:none!important}
+@media(max-width:780px){
+ #status{gap:3px}
+ #plot text,svg text{font-size:11px}
+ #visit{min-width:0}
+ .tools label{font-size:13px}
+}
+@media(max-width:545px){
+ .wide thead{display:none}
+ .wide tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:5px;border-bottom:1px solid var(--edge)}
+ .wide th,.wide td{text-align:left;border:0;font-size:13px}
+ .wide th{grid-column:1/-1;padding:0}
+ .wide td:before{content:attr(data-key);display:block;font-size:11px;font-weight:490;color:var(--muted)}
+ .role small{font-size:11px}
+ #stepper{gap:4px}
+ .tools{max-width:100%}
+ .tools select{max-width:100%}
+ #scoretools{gap:5px}
+ #legend{gap:7px 10px}
+ .tools label{max-width:100%}
+}
+</style>
+</head>
+<body>
+<header><nav><strong>VISUAL MOTOR AGENT　/　00402</strong><div class="tools">
+<a href="#activity">Training ↓</a><a href="#replay">Contests ↓</a><a href="images/accuracy.png">Chart ↗</a><a href="videos/forecast.mp4">Video ↗</a>
+</div></nav></header>
+<main>
+<h1>Who learned Breakout in a million ticks?</h1>
+<p>P1 and P2 previously learned Discs and A. New starts with random Transformer weights. All three share frozen vision that has seen Breakout. Every 2,000 ticks the world changes, in the order Discs, A, Breakout. The last two visits are Discs and A.</p>
+<section>
+<div class="row"><h2>Late Breakout results</h2><button id="lateZoom">See the final 22k ↓</button></div>
+<div class="numbers" id="figures"></div>
+<table class="wide"><thead><tr><th>Ball +8</th><th>Target</th><th>990k</th><th>996k</th><th>Pass both</th><th>998k</th><th>1M</th></tr></thead><tbody id="targets"></tbody></table>
+<p class="hint">The target is 10 percentage points above the higher of copying and that model’s score at tick 4,000, just before Breakout. Both 990k and 996k must reach it. The next two checks measure retention after Discs at 998k and A at 1M.</p>
+</section>
+<section id="accuracy">
+<div class="row"><h2>Open prediction accuracy</h2>
+<div class="tools" id="scoretools">
+<select id="skill" aria-label="Metric"></select>
+<select id="range" aria-label="Time range">
+<option>Whole run</option><option>First 60k</option><option>First Breakout visit</option>
+<option>Cycle 80 checks</option><option>Final 22k</option>
+</select>
+</div></div>
+<div class="tools" id="legend"></div>
+<svg id="plot" role="img" aria-label="Open prediction accuracy over time"></svg>
+<p class="hint" id="rangeNote"></p>
+<div class="row" id="test"><h3 id="selected"></h3><div class="tools">
+<button id="earlier" aria-label="Previous checkpoint">←</button>
+<label>Tick <select id="save"></select></label>
+<button id="later" aria-label="Next checkpoint">→</button></div></div>
+<table class="wide"><thead><tr><th>Predictor</th><th>Updates</th><th>A +7</th><th>Food +8</th><th>Poison +8</th><th>Ball +8</th><th>Paddle +8</th></tr></thead><tbody id="readings"></tbody></table>
+<p class="hint">A counts exact letters. Motion counts object centers within two pixels. Green marks the best individual score. Pair mean averages the selected two forecasts. Observed choice picks one model using errors on observed frames 17–24. Copy repeats the last input.</p>
+</section>
+<section id="activity">
+<div class="row"><h2>Who got to train?</h2>
+<div class="tools">
+<label>Predictor <select id="model"></select></label>
+<select id="period" aria-label="Training period"></select>
+<select id="scope" aria-label="Window type"><option value="pure">Single world only</option><option value="all">Include mixed windows</option></select>
+</div></div>
+<p class="hint" id="scopeNote"></p>
+<table class="wide"><thead><tr><th>World</th><th>Updates</th><th>Tick share</th><th>Update share</th><th>Trials</th><th>Entries</th><th>First places</th></tr></thead><tbody id="counts"></tbody></table>
+<p class="hint">Two predictors train per tick, so each one’s share of updates is half its share of training ticks. The inactive model predicts on trial. An entry earns a place from the next tick, if one remains. A letter board change stays within A. Mixed windows span worlds and count toward the final target world.</p>
+<div class="row"><h3 id="activityHeading"></h3><div id="activeCount"></div></div>
+<svg id="activityPlot" role="img" aria-label="Tick share by visit for the selected model"></svg>
+<p class="hint">Each column shows a cycle. Darker cells mean more training. Select a cell to inspect that visit. Cycle 167 ends after A.</p>
+</section>
+<section id="replay">
+<div class="row"><h2>Inside a visit</h2><div class="tools">
+<button id="priorVisit" aria-label="Previous visit">←</button>
+<select id="visit" aria-label="Visit"></select><button id="nextVisit" aria-label="Next visit">→</button>
+</div></div>
+<div class="tools" id="cuts">
+<button data-visit="2">First Breakout</button><button data-visit="239">Middle Breakout</button>
+<button data-visit="497">Last Breakout</button><button data-visit="499">Last A</button>
+</div>
+<div class="row" id="entries"><span id="entryCount" class="hint"></span>
+<div class="tools"><label><input type="checkbox" id="onlySaved"> With images only</label>
+<button id="prevEntry">← Previous win</button><button id="nextEntry">Next win →</button></div>
+</div>
+<p class="hint" id="visitNote"></p>
+<svg id="contestPlot" role="img" aria-label="Learners for every contest in the selected visit"></svg>
+<p class="hint">Colored blocks mark the two learners in each contest. The bottom row marks saved forecasts. Select any column for the verdict. The vertical line follows playback.</p>
+<div class="row" id="caption"><h3 id="where"></h3>
+<div class="tools"><select id="filter" aria-label="Contests in this visit"></select>
+<label>Show <select id="horizon"><option value="7">+7</option><option value="8">+8</option></select></label></div></div>
+<div class="tools" id="stepper"><button id="play">▶ Play</button>
+<button id="prev" aria-label="Previous contest">←</button><input type="range" id="position" min="0" value="0" aria-label="Selected contest">
+<button id="next" aria-label="Next contest">→</button></div>
+<div class="row hint" id="status"><span id="index"></span><span id="boundary"></span><span id="gap"></span></div>
+<div id="roles"></div>
+<div id="decision" class="row"><span id="verdict"></span><span id="nextPair"></span></div>
+<div id="shots"></div>
+<div class="row"><span class="hint" id="warning"></span><button id="jump" hidden>Nearest saved forecast</button></div>
+<p class="hint">The filled cards count updates through this tick. The outlined challenger only predicts. Below each forecast is its mean squared pixel error over eight frames × 1,000. To take a place, the challenger must beat at least one learner. The new pair trains from the following tick.</p>
+<p id="newStats"></p>
+<p class="hint" id="videoNote"></p>
+</section>
+<footer class="row"><small>One training stream · Two learning places · No replay · No world labels used for routing</small><a href="#top">Back to top ↑</a></footer>
+</main>
+<script id="raw" type="application/json">__DATA__</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id),d=JSON.parse($("raw").textContent);
+$("raw").remove();
+const fmt=n=>Number(n).toLocaleString("en-US"),pct=n=>n.toFixed(2)+"%",short=t=>t===1000000?"1M":t?t/1000+"k":"0";
+const labels=["A","Food","Poison","Ball","Paddle"],keys=["A +7","Food +8","Poison +8","Ball +8","Paddle +8"];
+const save=$("save"),range=$("range"),skill=$("skill"),period=$("period"),scope=$("scope"),model=$("model");
+const visit=$("visit"),filter=$("filter"),pos=$("position"),horizon=$("horizon");
+const badge=i=>'<span style="color:'+d.colors[i]+'">'+d.names[i]+'</span>';
+const cells=(names,vals)=>vals.map((v,i)=>'<td data-key="'+names[i]+'">'+v+'</td>').join("");
+const showRow=(i,head,body)=>'<tr class="'+(i===2?'new':'')+'"><th>'+head+'</th>'+body+'</tr>';
+const card=(label,value,sub)=>'<div class="number"><span>'+label+'</span><b>'+value+'</b><span>'+sub+'</span></div>';
+const last=d.scopes[2].pure[2],lateShare=last.steps[2]/last.ticks;
+const pass=d.names.filter((name,i)=>d.targets[i].passed);
+$("figures").innerHTML=card("Reached the ball target",pass.length?pass.join(", "):"None","Both checks")+
+ card("New led both checks",d.targets[2].leads?"Yes":"No","Compared with P1 and P2")+
+ card("New’s training ticks",pct(100*lateShare),"Last three Breakout visits · 50% target");
+$("targets").innerHTML=d.names.map((name,i)=>{
+ const score=t=>pct(d.checks[t].forced[i][3]);
+ return showRow(i,badge(i),cells(["Target","990k","996k","Pass both","998k","1M"],
+   [pct(d.targets[i].target),score(990000),score(996000),d.targets[i].passed?"Yes":"No",score(998000),score(1000000)]));
+}).join("");
+const checks=Object.values(d.checks);
+const ranges=[[0,1000000],[0,60000],[4000,6000],[476000,480000],[978000,1000000]];
+const axes=[[0,240000,480000,720000,1000000],[0,12000,24000,36000,48000,60000],
+ [4000,4500,5000,6000],[476000,478000,480000],[978000,984000,990000,996000,1000000]];
+const names=[...d.names,"Copy","Pair mean","Observed choice"],colors=[...d.colors,"#526a7a","#76479a","#9c3668"];
+const metric=(r,i,k)=>i<3?r.forced[i][k]:[r.copy,r.pair,r.auto][i-3]?.[k];
+keys.forEach((label,i)=>skill.add(new Option(label,i)));skill.value="3";
+checks.forEach(r=>save.add(new Option(fmt(r.tick),r.tick)));save.value="996000";
+$("legend").innerHTML=names.map((v,i)=>'<label style="color:'+colors[i]+'"><input type="checkbox" '+(i<=3?'checked':'')+'>'+v+'</label>').join("");
+function curve(){
+ const el=$("plot"),w=el.clientWidth,k=+skill.value,q=range.selectedIndex;
+ const [a,b]=ranges[q],rows=checks.filter(r=>r.tick>=a&&r.tick<=b);
+ const x=t=>42+(t-a)*(w-65)/(b-a);
+ const enabled=[...$("legend").querySelectorAll("input")].map(box=>box.checked);
+ const points=enabled.map((v,i)=>v?rows.filter(r=>metric(r,i,k)!=null):[]);
+ const high=Math.max(10,...points.flatMap((rr,i)=>rr.map(r=>metric(r,i,k))));
+ const top=Math.ceil(high/10)*10,y=v=>202-187*v/top;
+ let svg="";
+ const trained=[1,0,0,2,2][k];
+ if(q)for(let t=Math.floor(a/2000)*2000;t<b;t+=2000)if(t/2000%3===trained)
+   svg+='<rect x="'+x(t)+'" y="15" width="'+(x(t+2000)-x(t))+'" height="187" fill="#fff0e4"/>';
+ for(const f of [0,.5,1]){
+   const py=y(f*top);
+   svg+='<path d="M42 '+py+' H'+(w-23)+'" stroke="#c8d3da"/><text x="35" y="'+(py+4)+'" text-anchor="end">'+f*top+'%</text>';
+ }
+ for(const tick of axes[q])svg+='<text x="'+x(tick)+'" y="224" text-anchor="middle">'+short(tick)+'</text>';
+ svg+='<path d="M'+x(+save.value)+' 8 v200" stroke="#112f42" stroke-width="1.5"/>';
+ for(const i of [3,4,5,0,1,2]){
+   const rr=points[i],pts=rr.map(r=>[x(r.tick),y(metric(r,i,k))]);
+   if(!rr.length)continue;
+   svg+='<polyline fill="none" stroke="'+colors[i]+'" stroke-width="'+(i===2?3:2)+'" '+(i>=3?'stroke-dasharray="4 4"':'')+' points="'+pts.map(p=>p.join(",")).join(" ")+'"/>';
+   pts.forEach(([px,py],j)=>svg+='<circle cx="'+px+'" cy="'+py+'" r="'+(rr[j].tick===+save.value?5:3)+'" stroke="white" fill="'+colors[i]+'"><title>'+fmt(rr[j].tick)+' · '+names[i]+' · '+pct(metric(rr[j],i,k))+'</title></circle>');
+ }
+ el.innerHTML=svg;
+ el.onclick=e=>{
+   const px=e.clientX-el.getBoundingClientRect().left;
+   const best=rows.reduce((s,r)=>Math.abs(x(s.tick)-px)<Math.abs(x(r.tick)-px)?s:r);
+   save.value=best.tick;checkpoint();
+ };
+ $("rangeNote").textContent=(q?"Shading marks training on "+d.worlds[trained]+". ":"Select a smaller range to see individual visits. ")+
+   "Choose a point for the exact checkpoint scores. Lines connect measured values.";
+}
+function checkpoint(){
+ const s=d.checks[save.value],j=save.selectedIndex;
+ const [a,b]=ranges[range.selectedIndex];
+ if(s.tick<a||s.tick>b)range.selectedIndex=0;
+ $("selected").textContent=j?"Selected pair · "+s.active.map(i=>d.names[i]).join(" + "):"Before training";
+ $("earlier").disabled=j===0;$("later").disabled=j===checks.length-1;
+ const best=labels.map((_,i)=>Math.max(...s.forced.map(row=>row[i])));
+ $("readings").innerHTML=[...s.forced,s.pair,s.auto,s.copy].map((row,i)=>{
+   const head=i<3?badge(i):["Pair mean","Observed choice","Copy"][i-3];
+   return showRow(i,head,'<td data-key="Updates">'+(i<3?fmt(s.steps[i]):'—')+'</td>'+labels.map((k,n)=>'<td data-key="'+k+'" class="'+(i<3&&row[n]===best[n]?'best':'')+'">'+(row?pct(row[n]):'—')+'</td>').join(""));
+ }).join("");
+ curve();
+}
+$("lateZoom").onclick=()=>{range.selectedIndex=4;save.value=996000;skill.value=3;checkpoint();$("accuracy").scrollIntoView()};
+range.onchange=()=>{const [a,b]=ranges[range.selectedIndex];if(+save.value<a||+save.value>b)save.value=b;checkpoint()};
+$("earlier").onclick=()=>{save.selectedIndex--;checkpoint()};
+$("later").onclick=()=>{save.selectedIndex++;checkpoint()};
+save.onchange=checkpoint;skill.onchange=curve;$("legend").onchange=curve;
+d.names.forEach((name,i)=>model.add(new Option(name,i)));model.value=2;
+d.scopes.forEach((p,i)=>period.add(new Option(p.label,i)));period.value=d.scopes.length-1;
+const visitName=v=>(v+1)+" · "+d.worlds[v%3]+" · "+short((v+1)*2000);
+d.visits.forEach((_,v)=>visit.add(new Option(visitName(v),v)));
+visit.value=497;
+function activity(){
+ const m=+model.value,key=scope.value,r=d.scopes[period.value];
+ $("scopeNote").textContent=fmt(r.start+1)+"–"+fmt(r.end)+" · "+d.names[m]+" · "+(key==="pure"?"Only windows within one visit.":"Includes windows crossing a world switch.");
+ $("counts").innerHTML=r[key].map((v,w)=>showRow(-1,d.worlds[w],cells(
+   ["Updates","Tick share","Update share","Trials","Entries","First places"],
+   [fmt(v.steps[m]),pct(100*v.steps[m]/v.ticks),pct(50*v.steps[m]/v.ticks),fmt(v.trials[m]),fmt(v.entered[m]),fmt(v.first[m])]))).join("");
+ $("activityHeading").innerHTML=badge(m)+" · training by visit";
+ $("activeCount").textContent=d.visits.filter(s=>s[key].steps[m]>0).length+" visits with updates";
+ const el=$("activityPlot"),w=el.clientWidth,left=74,width=(w-left-2)/167;
+ let svg="";
+ for(const c of (w<560?[1,50,100,150]:[1,20,40,60,80,100,120,140,160]))
+   svg+='<text x="'+(left+width*(c-.5))+'" y="22" text-anchor="middle">'+c+'</text>';
+ svg+='<text x="0" y="22">Cycle</text>';
+ d.worlds.forEach((name,i)=>svg+='<text x="0" y="'+(52+39*i)+'">'+name+'</text>');
+ let cursor="";
+ d.visits.forEach((s,v)=>{
+   const r=s[key],f=r.steps[m]/r.ticks,c=Math.floor(v/3),x=left+Math.round(c*width),y=33+(v%3)*39;
+   const dx=left+Math.round((c+1)*width)-x;
+   svg+='<rect x="'+x+'" y="'+y+'" width="'+dx+'" height="30" fill="'+d.colors[m]+'" fill-opacity="'+(.06+.94*Math.sqrt(f))+'"><title>'+visitName(v)+' · '+fmt(r.steps[m])+' updates · '+pct(100*f)+'</title></rect>';
+   if(v===+visit.value)cursor='<rect x="'+(x-1)+'" y="'+(y-2)+'" width="'+(width+2)+'" height="34" fill="none" stroke="#122f42" stroke-width="2" pointer-events="none"/>';
+ });
+ el.innerHTML=svg+cursor;
+ el.onclick=e=>{
+   const rect=el.getBoundingClientRect(),c=Math.floor((e.clientX-rect.left-left)/width),i=Math.floor((e.clientY-rect.top-30)/39);
+   if(c>=0&&i>=0&&i<=2&&c*3+i<d.visits.length){selectVisit(c*3+i);$("replay").scrollIntoView()}
+ };
+}
+const saved=j=>Object.hasOwn(d.images,j);
+const entered=j=>d.after[j].includes(d.ids[j][2]);
+const events=[["Saved forecasts",saved],["All contests",()=>true],
+ ["Pair switches",j=>entered(j)&&j+1<d.ticks.length],["New trials",j=>d.ids[j][2]===2],
+ ["New entries",j=>d.ids[j][2]===2&&entered(j)],["New learning",j=>d.ids[j][2]!==2]];
+const sets=d.visits.map(()=>[]);
+d.ticks.forEach((t,j)=>sets[Math.floor((t-1)/2000)].push(j));
+// A final verdict cannot provide training. Include only wins followed by a real update.
+const wins=sets.flat().filter(j=>events[4][1](j)&&j+1<d.ticks.length),pictured=wins.filter(saved);
+function entryLinks(j){
+ const list=$("onlySaved").checked?pictured:wins;
+ const index=list.findIndex(k=>k>=j),i=index<0?list.length:index;
+ const current=list[i]===j;
+ $("entryCount").textContent="New’s wins across all visits · "+(current?fmt(i+1)+" of ":"")+fmt(list.length)+
+    ($("onlySaved").checked?" with images":"");
+ for(const [button,target] of [["prevEntry",list[i-1]],["nextEntry",list[i+Number(current)]]]){
+    $(button).disabled=target==null;
+    $(button).onclick=()=>selectVisit(Math.floor((d.ticks[target]-1)/2000),target);
+ }
+}
+$("onlySaved").onchange=()=>entryLinks(choices[pos.value]);
+$("videoNote").textContent="All "+fmt(d.ticks.length)+" contest results are available. Images were saved for "+fmt(Object.keys(d.images).length)+
+ " contests, including all forecasts issued during ticks 474,001–480,000 and 978,001–1,000,000. The video shows the opening of selected visits and each visit’s first saved admission of New when available.";
+let choices=[],timer=null,revision=0;
+function stop(){clearInterval(timer);timer=null;$("play").textContent="▶ Play"}
+function selectVisit(v,entry){
+ visit.value=v;horizon.value=v%3===1?7:8;
+ $("priorVisit").disabled=v===0;$("nextVisit").disabled=v===d.visits.length-1;
+ document.querySelectorAll("[data-visit]").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.visit===v));
+ const rows=sets[v],r=d.visits[v].all;
+ const changes=rows.filter(events[2][1]).length;
+ $("visitNote").textContent="Ticks "+fmt(2000*v+1)+"–"+fmt(2000*(v+1))+" · "+rows.length+" contests · "+changes+
+   " pair switches after a verdict · "+d.names.map((n,i)=>n+" "+fmt(r.steps[i])).join(" / ")+" updates including mixed windows.";
+ filter.replaceChildren();
+ events.forEach(([label,pick],i)=>{
+    const count=rows.filter(pick).length,option=new Option(label+" ("+count+")",i);
+    option.disabled=!count;filter.add(option);
+ });
+ activity();choose(entry==null?0:1,entry);
+}
+function choose(i,j){
+ stop();filter.value=i;choices=sets[visit.value].filter(events[i][1]);
+ pos.max=choices.length-1;pos.value=j==null?0:choices.indexOf(j);
+ $("prev").disabled=$("next").disabled=$("play").disabled=choices.length<2;
+ draw();
+}
+function contestPlot(j){
+ const el=$("contestPlot"),w=el.clientWidth,left=48;
+ const rows=sets[visit.value],width=(w-left-3)/rows.length;
+ let svg="";
+ d.names.forEach((name,i)=>svg+='<text x="0" y="'+(26+30*i)+'">'+name+'</text>');
+ svg+='<text x="0" y="116">Saved</text>';
+ rows.forEach((k,i)=>{
+    const x=left+Math.round(i*width),dx=left+Math.round((i+1)*width)-x;
+    const cell=(y,h,c)=>'<rect x="'+x+'" y="'+y+'" width="'+dx+'" height="'+h+'" fill="'+c+'"/>';
+    d.colors.forEach((color,m)=>svg+=cell(10+m*30,23,d.ids[k][2]===m?"#e9eff2":color));
+    svg+=cell(107,10,saved(k)?"#486275":"#e9eff2");
+ });
+ const x=left+width*(rows.indexOf(j)+.5);
+ el.innerHTML=svg+'<path d="M'+x+' 6v115" stroke="white" stroke-width="4"/><path d="M'+x+' 6v115" stroke="#152f3e" stroke-width="2"/>';
+ el.onclick=e=>{
+    const k=rows[Math.floor((e.clientX-el.getBoundingClientRect().left-left)/width)];
+    if(k!=null)choose(choices.includes(k)?+filter.value:1,k);
+ };
+}
+async function draw(){
+ const p=+pos.value,j=choices[p],t=d.ticks[j],ids=d.ids[j],next=d.after[j],rev=++revision,h=+horizon.value;
+ contestPlot(j);entryLinks(j);
+ $("where").textContent=d.worlds[+visit.value%3]+" · Tick "+fmt(t);
+ $("index").textContent=(p+1)+" of "+choices.length+" selected · Contest "+fmt(j+1);
+ $("boundary").textContent=(t-1)%2000<31?"Window spans two worlds":
+    +visit.value%3===1&&(t-1)%500<31?"Window spans two letter boards":"One uninterrupted window";
+ const gap=j-(p?choices[p-1]+1:sets[visit.value][0]);
+ $("gap").textContent=gap?fmt(gap)+" skipped "+(gap===1?"contest":"contests"):p?"Consecutive contests":"First in this visit";
+ $("roles").innerHTML=d.names.map((name,i)=>'<div style="--color:'+d.colors[i]+'" class="role '+(ids[2]===i?'trial':'')+'">'+
+   name+' · '+(ids[2]===i?"Trial":"Learner")+'<small>'+fmt(d.totals[j][i])+" updates</small></div>").join("");
+ $("verdict").textContent=entered(j)?d.names[ids[2]]+" replaces "+d.names[ids.find(i=>!next.includes(i))]:
+   ids[0]===next[0]?"Both learners stay":"Same pair, ranks reversed";
+ $("nextPair").textContent=(t===1000000?"Final selection":"Next pair")+" · "+next.map(i=>d.names[i]).join(" + ");
+ $("newStats").textContent="New on Breakout so far · "+fmt(d.court[j][0])+" updates · "+fmt(d.court[j][1])+" fully within Breakout";
+ $("warning").textContent=saved(j)?"":"No images were saved for this contest. Its recorded errors are below the empty frames.";
+ $("jump").hidden=saved(j);horizon.disabled=!saved(j);
+ $("jump").onclick=()=>{
+   const closest=sets[visit.value].filter(saved).reduce((a,b)=>Math.abs(a-j)<=Math.abs(b-j)?a:b);
+   choose(0,closest);
+ };
+ $("shots").replaceChildren();
+ let image;
+ if(saved(j)){
+   image=new Image();image.src="data:image/png;base64,"+d.images[j];await image.decode();
+   if(rev!==revision)return;
+ }
+ ["Last input",...d.names,"Actual +"+h].forEach((name,i)=>{
+   const tile=document.createElement("figure"),canvas=document.createElement("canvas");canvas.width=canvas.height=64;
+   const g=canvas.getContext("2d"),edge=i===0||i===4;
+   tile.style.setProperty("--c",d.colors[i-1]||"#4c6472");
+   const column=i===0?0:i+4*(h-7);
+   if(image)g.drawImage(image,-column*64,0);
+   else{g.fillStyle="#526876";g.font="9px system-ui";g.textAlign="center";g.fillText("No image",32,34)}
+   tile.innerHTML="<figcaption>"+name+"</figcaption>";tile.appendChild(canvas);
+   const foot=edge?"Tick "+fmt(t-8+(i?h:0)):(d.errors[j][ids.indexOf(i-1)]*1000).toFixed(4);
+   tile.insertAdjacentHTML("beforeend","<small>"+foot+"</small>");$("shots").appendChild(tile);
+ });
+}
+function move(step){pos.value=(+pos.value+choices.length+step)%choices.length;draw()}
+visit.onchange=()=>selectVisit(+visit.value);filter.onchange=()=>choose(+filter.value);
+$("priorVisit").onclick=()=>selectVisit(+visit.value-1);$("nextVisit").onclick=()=>selectVisit(+visit.value+1);
+document.querySelectorAll("[data-visit]").forEach(b=>b.onclick=()=>selectVisit(+b.dataset.visit));
+$("prev").onclick=()=>{stop();move(-1)};$("next").onclick=()=>{stop();move(1)};
+$("play").onclick=()=>{
+ if(timer){stop();return}
+ $("play").textContent="Ⅱ Pause";timer=setInterval(()=>move(1),700);
+};
+horizon.onchange=pos.oninput=()=>{stop();draw()};
+period.onchange=scope.onchange=model.onchange=activity;
+window.addEventListener("resize",()=>{curve();activity();contestPlot(choices[pos.value])});
+checkpoint();selectVisit(+visit.value);
+</script>
+</body></html>

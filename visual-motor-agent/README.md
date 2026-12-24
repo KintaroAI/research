@@ -11,6 +11,8 @@ How to work here: [`CLAUDE.md`](CLAUDE.md) · Options, tools and pitfalls by lin
 
 ## Current state (2026-12-23)
 
+[vm-00402](00402-longthird/README.md) repeated the 60k competition from the same starts for one million ticks. The pretrained pair occupied both seats on 99.46% of training ticks. At the last Breakout exit they scored 45.97% and 46.67% on the ball. The newcomer got only 16 of 5,907 training ticks fully inside the final three Breakout visits. [Explore all contests](/home/user/data/research/visual-motor-agent/exp_00402/comparison.html).
+
 [vm-00401](00401-thirdworld/README.md) introduced Breakout to two predictors trained on Discs and A plus one randomly initialized predictor. The newcomer trained during every Breakout visit. Its ball and paddle scores finished where they started at the first switch. [Explore all three predictors](/home/user/data/research/visual-motor-agent/exp_00401/comparison.html).
 
 [vm-00400](00400-newcomer/README.md) tested a randomly initialized Transformer against four that each trained on all three worlds. The incumbents took 99.83% of updates. The newcomer earned 11 short stays and never trained on a continuous A board. [Replay the 3,748 contests](/home/user/data/research/visual-motor-agent/exp_00400/comparison.html).
@@ -1085,6 +1087,7 @@ of, reward. Then test whether that knowledge helps it learn the task.
 | [00399](00399-tilelife/README.md) | Does competitive patch learning reduce forgetting across switches? (task 00414). | Complete (2026-12-22, `exp/vm-00399`) | Over the last six complete gaps, Local gained 2.50 points on ball after Discs, including 1.26 already present before Discs. The retention difference was +1.24 on ball and −0.09 on food. Neither cleared two points. |
 | [00400](00400-newcomer/README.md) | Can a randomly initialized Transformer earn training alongside four experienced ones? (task 00415). | Complete (2026-12-23, `exp/vm-00400`) | With worlds alternating every 2k for 60k, New earned a seat in 11 of 1,199 challenges. It received 96 updates on Discs, 64 on Breakout and 48 across A board cuts. All four pretrained models kept training in every cycle. |
 | [00401](00401-thirdworld/README.md) | Can a random newcomer learn Breakout alongside two predictors trained on Discs and A? (task 00416). | Complete (2026-12-23, `exp/vm-00401`) | New took 528 updates on Breakout and stayed at 0.60% ball accuracy. P1 and P2 reached 80.18% and 79.10% paddle accuracy. Both fell from over 87% on A to zero during the first 500 Breakout ticks. |
+| [00402](00402-longthird/README.md) | Does a million ticks let the random third Transformer learn Breakout? (task 00417). | Complete, pending tag (2026-12-23) | One seed, same first 60k as vm-00401, 500 visits. P1 and P2 trained together on 99.46% of eligible ticks. Both passed the ball criterion at 990k and 996k, New stayed at 0.60% and received 5,408 of 1,999,938 updates. The parents kept 82.73% and 77.33% on A at 998k before its return. Their ball scores rose to 68.26% and 65.57% after A at 1M. |
 
 ## Open Questions
 
