@@ -1,6 +1,6 @@
 # vm-00413 · Can unlabeled centering recover the original direction classifier?
 
-**Complete, pending tag · 2026-12-24.** [Plan](../tasks/00428-direction-center.md) · [Frozen classifier study](../00412-direction-probe/README.md) · [Original cursor runs](../00411-cursor-squares/README.md) · [Reproduction](Makefile)
+**Complete · 2026-12-24.** Source `exp/vm-00413` · [Plan](../tasks/00428-direction-center.md) · [Frozen classifier study](../00412-direction-probe/README.md) · [Original cursor runs](../00411-cursor-squares/README.md) · [Reproduction](Makefile)
 
 **Centering helped the classifiers distinguish Left from Right. All four corrected classifiers missed every Up and Down case after 10,000 updates on Discs.** The best result was Lower LR. It got 144 of 150 horizontal directions right and 0 of 30 vertical directions. That is 80% of all boards but only 48% when each direction carries equal weight.
 
@@ -81,6 +81,8 @@ Run from this folder with the project's CPU and GPU environments, an RTX 3090 an
 export OUT="$(mktemp -d)"
 make test run EVAL_CARD=0
 ```
+
+A clean export of `exp/vm-00413` matched the source manifest and passed 70 tests. We checked the reproduction commands. Starting from the frozen vm-00411 weights and vm-00412 diagnostics, the export reproduced every activation file, calibration shift, prediction, score, chart, viewer and video byte for byte. It did not repeat vm-00411 training.
 
 ## Next
 

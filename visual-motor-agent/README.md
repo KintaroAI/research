@@ -1187,4 +1187,4 @@ takes up first, after the measures.
      features hold; with one hidden layer in the head, the command steers it, and the basic agent aims
      (0.63–0.82 at 50k against 0.45 at birth), without reward or planner. Moving dots delay it by
      20k–30k steps (vm-00010).
-| [00413](00413-direction-center/README.md) | Can unlabeled centering recover the original direction classifier? (task 00428). | Complete, pending tag (2026-12-24) | Four frozen vm-00411 sequences, five checkpoints each. Matching means on 852 unlabeled boards raised 10k balanced accuracy from 25–31.7% to 42.7–48%. No centered reader chose Up or Down at 10k or 200k. The original clicks were separate from this first-move test. |
+| [00413](00413-direction-center/README.md) | Can unlabeled centering recover the original direction classifier? (task 00428). | Complete (2026-12-24, `exp/vm-00413`) | Four frozen vm-00411 sequences, five checkpoints each. Matching means on 852 unlabeled boards raised 10k balanced accuracy from 25–31.7% to 42.7–48%. No centered reader chose Up or Down at 10k or 200k. The original clicks were separate from this first-move test. |
