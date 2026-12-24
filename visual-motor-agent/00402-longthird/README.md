@@ -1,6 +1,6 @@
 # vm-00402 · Does the third Transformer learn Breakout given a million ticks?
 
-**Complete, pending tag · 2026-12-23.** [Plan](../tasks/00417-longthird.md) · [Stream](../dev/longthird_inputs.py) · [Training](../dev/longthird.py) · [Contest](../dev/tencontest.py) · [Checks](../dev/longthird_check.py) · [Probes](../dev/longthird_eval.py) · [Scores](../dev/longthird_scores.py) · [Shift diagnostic](../dev/longthird_letters.py) · [Media](../dev/longthird_media.py) · [Makefile](Makefile)
+**Complete · 2026-12-23.** Source `exp/vm-00402` · [Plan](../tasks/00417-longthird.md) · [Stream](../dev/longthird_inputs.py) · [Training](../dev/longthird.py) · [Contest](../dev/tencontest.py) · [Checks](../dev/longthird_check.py) · [Probes](../dev/longthird_eval.py) · [Scores](../dev/longthird_scores.py) · [Shift diagnostic](../dev/longthird_letters.py) · [Media](../dev/longthird_media.py) · [Makefile](Makefile)
 
 **The two pretrained models learned Breakout together. The newcomer never took it over.** P1 and P2 trained together on 99.46% of eligible ticks. At the last Breakout exit they located the ball eight frames ahead on 45.97% and 46.67% of open examples. New managed 0.60%, equal to copying the last frame. In the final three Breakout visits, New trained on only 16 of the 5,907 windows fully inside that world.
 
@@ -210,6 +210,8 @@ Training used the 4090. Evaluation followed completed saves on the 3090. The Mak
 ```sh
 (cd ../dev && ./venv/bin/python -B longthird_letters.py --out "$OUT")
 ```
+
+A clean export of `exp/vm-00402` matched the source manifest and passed 80 tests. We checked the reproduction commands and regenerated the chart and video byte for byte from the audited results. This tag check used the saved measurements.
 
 ## Next
 
