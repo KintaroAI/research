@@ -1,6 +1,6 @@
 # vm-00421 · Can familiarity help a slow learner explore without losing the cursor game?
 
-**Complete, pending tag · 2026-12-24.** [Plan](../tasks/00436-cursor-familiarity.md) · [Short comparison](../00420-cursor-loops/README.md) · [Makefile](Makefile)
+**Complete · 2026-12-24.** Source `exp/vm-00421` · [Plan](../tasks/00436-cursor-familiarity.md) · [Short comparison](../00420-cursor-loops/README.md) · [Makefile](Makefile)
 
 **The slower learning rate preserved the skill for 100,000 more decisions.** Both runs completed all 22,690 resolved live targets. On the fixed test they finished both targets on all 180 starts at each of the final three checks. The familiarity rule never changed a move in this stream. The two independently executed runs had identical recorded predictions, actions, errors and saved weights.
 
@@ -109,6 +109,8 @@ make test run CARD=1 EVAL_CARD=0
 ~~~
 
 Then follow [the additional playback command](PLAYBACK.md). Optimizer snapshots for continued training are under each trained arm's `optimizer/` folder.
+
+A clean export of `exp/vm-00421` matched the source manifest and passed 107 tests. It reconstructed the 212,000 actions from live predictions and checked sampled forecasts and Adam updates. It regenerated assisted and unassisted frozen gameplay, scores, chart, viewer and video byte for byte from the saved trajectories and checkpoints. This check did not repeat full training.
 
 ## Next
 
