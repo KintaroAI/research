@@ -11,6 +11,8 @@ How to work here: [`CLAUDE.md`](CLAUDE.md) · Options, tools and pitfalls by lin
 
 ## Current state (2026-12-23)
 
+[vm-00410](00410-cursor-rates/README.md) compared ordinary training, a lower learning rate and fresh random 10% or 30% updates. At 32 Discs updates Random 10% still clicked 155/180 first targets. All four scored zero at 500. After 200k updates away and 6k return demonstrations each scored at least 158/180. [Compare decisions](/home/user/data/research/visual-motor-agent/exp_00410/comparison.html).
+
 [vm-00409](00409-cursor-return/README.md) extended recovery after 200k updates on motion worlds. First clicks reached 175/180 after 6k new demonstrations versus 17/180 in initial practice. All 180 starts finished both targets optimally after 12k on return. [Compare the learning curves](/home/user/data/research/visual-motor-agent/exp_00409/comparison.html).
 
 [vm-00408](00408-cursor-switch/README.md) resumed two copies of the cursor predictor. After eight updates on Discs, carrying history gave 65/180 first clicks, clearing history gave 5/180. Both reached zero at 16. Mixed windows were unnecessary for the collapse. [Inspect the first commands](/home/user/data/research/visual-motor-agent/exp_00408/comparison.html).
@@ -1109,6 +1111,7 @@ of, reward. Then test whether that knowledge helps it learn the task.
 | [00407](00407-cursor/README.md) | Can predicted command letters drive a cursor and survive practice on other worlds? (task 00422). | Complete (2026-12-23, `exp/vm-00407`) | One P1 Transformer with ordinary updates, 100k teaching decisions (seed 42202), 100k Discs frames, 100k Breakout frames and 500 new decisions (seed 42203). Both targets clicked optimally on 180/180 unseen starts by 24k. First clicks fell to zero after 32 updates in Discs. After 200k motion updates, it scored 0/180 before the return and again after 32, 100 and 500 new demonstrations. |
 | [00408](00408-cursor-switch/README.md) | Does clearing the history prevent early loss of cursor control? (task 00423). | Complete (2026-12-23, `exp/vm-00408`) | Two 500-update continuations of the same vm-00407 predictor and Adam state after 100k cursor decisions. At eight Discs updates Mixed scored 65/180 first clicks and Fresh 5/180. At 16 both fell to zero. Waiting for pure windows delayed the failure in frames. |
 | [00409](00409-cursor-return/README.md) | How quickly can the model regain cursor control? (task 00424). | Complete (2026-12-23, `exp/vm-00409`) | Extended the ordinary cursor run by 11,500 demonstrations (seed 42203). First clicks at 6k rose from 17/180 in initial practice to 175/180 on return. Both the 80% and 95% levels were first observed at 6k on return and 12k initially. |
+| [00410](00410-cursor-rates/README.md) | Can slower or sparse updates preserve cursor control and learn the ball? (task 00425). | Complete, pending tag (2026-12-23) | Three new 312,000-step runs against the ordinary control. Random 10% reached 155/180 at +32, the others zero. All four failed retention. Lower LR led after 2k new demonstrations with 125/180. At 6k Ordinary led with 175/180. Only Random 10% missed the ball criterion. |
 
 ## Open Questions
 

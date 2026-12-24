@@ -767,3 +767,7 @@ A full router that could refuse mismatches held D at 88.05% but rejected all 47,
 ## vm-00409 · How quickly does cursor control come back?
 
 [Report](../00409-cursor-return/README.md). Task 00424. Continue vm-00407 at 300,500 with the original optimizer and the actual visual history. Regenerate seed 42203 from its start, then take only the 11,500 remaining updates. The first 500 ended just after a first click. First clicks reached 175/180 on return at 6k versus 17/180 initially. At 12k both targets were completed optimally on all 180 starts. The runs use different demonstrations and optimizer histories. The samples cannot establish a speed ratio or which part of the skill survived.
+
+## vm-00410 · Can smaller updates preserve autonomous cursor control?
+
+[Report](../00410-cursor-rates/README.md). Task 00425. `command_motion.py` checks open +8 object centers by two inference paths and recounts saved pixels. `command_reference.py` verifies all 27 Ordinary checkpoints from vm-00407 through vm-00409. Use the three archived manifests. Random masks use seed 41801, fresh every update. Both masks leave all weights active for inference and pause Adam state outside the selection. Random 10% held up at +32 but cost more demonstrations to acquire the task. All four models produced first-command tiles closest to blank at +500 and after 200k updates away. At 300k, Random 10% still scored 85.87% on A but just 1.79% on the ball. A blank tile establishes a control failure without resolving whether the navigation rule was lost.
