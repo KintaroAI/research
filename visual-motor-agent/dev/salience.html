@@ -1,0 +1,425 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Protecting A · VM 00403</title>
+<style>
+:root{--ink:#173347;--muted:#485f70;--edge:#d8e3e4;--green:#006c5e;--warm:#fff0e4;--orange:#a43b13}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:#f2f5f4;font:15px/1.48 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main,nav{width:min(94%,1240px);margin:auto}
+nav,.row,.tools{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.row,nav{justify-content:space-between}
+.tools,.row>*{max-width:100%}
+header{background:#152f3e;color:white;font-size:14px;font-weight:650}
+header strong{letter-spacing:.07em}
+header a{color:#c1eee2;text-decoration:none}
+nav{padding:14px 0}
+a{color:var(--green)}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{letter-spacing:-.03em;line-height:1.2}
+h1{font-size:clamp(26px,3.3vw,38px);margin:23px 0 8px}
+h2{font-size:21px}h3{font-size:17px}
+p,small,.hint{color:var(--muted)}
+small,.hint{font-size:13px}
+section{background:white;border:1px solid var(--edge);border-radius:13px;padding:19px;margin:17px 0}
+button,select{max-width:100%;cursor:pointer;background:white;font:630 14px system-ui;color:var(--ink);border:1px solid #bbcfcf;border-radius:7px;padding:7px 10px;min-height:35px}
+button:hover,select:hover{border-color:var(--green);background:#e9f7f1}
+button[aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink)}
+button:disabled{opacity:.56;cursor:default}
+label{display:inline-flex;align-items:center;gap:5px;font-size:14px;font-weight:625}
+input[type=range]{accent-color:var(--green);flex:1;min-width:48px}
+input[type=checkbox]{accent-color:currentColor;margin:0}
+#cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:13px 0}
+.card{padding:13px 16px;border-radius:9px;background:#eff4f6;color:var(--muted);font-size:14px}
+.card:nth-child(2){background:var(--warm)}
+.card strong{font-size:15px}
+.card b{display:block;font-size:25px;letter-spacing:-.02em}
+#gate{font-weight:680;color:var(--ink);margin-bottom:4px}
+#steps,#history{margin:14px 0 8px}
+#history span{min-width:88px}
+#caption{font-weight:690}
+#shots{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:9px;margin:13px 0 5px}
+.shot{padding:7px;border:1px solid #dce5e8;color:var(--c);font-size:15px;font-weight:730;text-align:center;display:flex;flex-direction:column;align-items:center}
+.shot small{display:block;font-weight:575;font-size:13px}
+canvas{display:block;width:100%;aspect-ratio:1;image-rendering:pixelated;background:#eaf0f3;border-radius:3px;margin:6px auto}
+#shots canvas{max-width:172px}
+#hint,#legend,#periodNote,#detailNote{margin-top:10px}
+#detail{padding-top:14px}
+#plot{display:block;width:100%;height:253px;cursor:crosshair}
+#plot text{font:12px system-ui;fill:var(--muted)}
+#legend{gap:7px 16px}
+#legend label{cursor:pointer;font-size:13px}
+#rangeNote{border-bottom:1px solid var(--edge);padding-bottom:12px}
+#tickText{font-size:13px;font-weight:620}
+table{width:100%;border-collapse:collapse;text-align:right;margin:11px 0;font-size:14px}
+th,td{border-bottom:1px solid #e3eaea;padding:8px 7px}
+th:first-child{text-align:left}
+thead{font-size:13px;color:var(--muted)}
+.best{font-weight:750;color:var(--green)}
+.top{background:var(--warm)}
+#cycles button{min-height:27px;padding:2px 8px;font-size:13px}
+#cycles td{font-weight:620}
+dialog{padding:16px;border:1px solid var(--edge);border-radius:12px;color:var(--ink);width:min(94vw,890px)}
+dialog::backdrop{background:#0b2131c9}
+#large{display:grid;grid-template-columns:1fr 1fr;gap:16px;text-align:center;font-weight:690;margin-top:12px}
+#large canvas{max-width:min(380px,65vh)}
+#paired{width:min(95vw,1090px)}
+#paired .hint{margin:8px 0}
+.strip{display:grid;grid-template-columns:100px repeat(6,minmax(0,1fr));gap:9px;text-align:center;font-weight:680;border-top:1px solid var(--edge);padding:12px 0}
+.strip canvas{max-width:143px}
+.strip span{display:block;font-size:13px}
+.strip b{font-size:15px;align-self:center}
+#compare{color:var(--green);background:#e9f7f1}
+footer{margin-bottom:28px}
+[hidden]{display:none!important}
+@media(max-width:1040px){
+ #shots{grid-template-columns:repeat(8,minmax(0,1fr))}
+ .shot{grid-column:span 2}
+ .shot:nth-child(1){grid-column:2/span 2}
+ .strip{grid-template-columns:repeat(6,minmax(0,1fr))}
+ .strip b{grid-column:1/-1;text-align:left}
+ .shot small{font-size:13px}
+ section{padding:14px}
+}
+@media(max-width:780px){
+ body,header{font-size:14px}
+ .tools,.row{gap:6px}
+ button,select{font-size:13px;padding:6px 8px}
+ h2{font-size:18px}
+ table,label,th,.hint{font-size:13px}
+ th,td{padding:6px 3px}
+ #cards,#shots{gap:6px}
+ .card{padding:8px;font-size:13px}
+ .card b{font-size:21px}
+ .shot{font-size:13px;padding:5px}
+ .shot small{font-size:12px}
+}
+@media(max-width:650px){
+ section{padding:10px}
+ #shots{grid-template-columns:repeat(6,minmax(0,1fr))}
+ .shot{grid-column:span 2;padding:4px}
+ .shot:nth-child(1),.shot:nth-child(2),.shot:nth-child(6),.shot:nth-child(7){grid-column:span 3}
+ #shots canvas{max-width:145px}
+ .wide thead{display:none}
+ .wide tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:5px;border-bottom:1px solid var(--edge)}
+ .wide th,.wide td{border:0;text-align:left;font-size:13px}
+ .wide th{grid-column:1/-1;padding:0}
+ .wide td:before{content:attr(data-key);display:block;font-size:11px;font-weight:490;color:var(--muted)}
+ #cycles td{font-size:12px}
+ #legend{gap:6px 10px}
+ #plot text{font-size:11px}
+ .strip{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .strip span{font-size:12px}
+}
+@media(max-width:495px){
+ #cards{grid-template-columns:1fr}
+ .card{display:grid;grid-template-columns:26% 30% 1fr;align-items:center}
+ .card strong,.card{font-size:12px}
+ .card b{font-size:17px}
+ #large{grid-template-columns:1fr}
+ #large canvas{max-width:min(85vw,32vh)}
+ header{font-size:12px}
+ .shot small{font-size:11px}
+ #history .tools{width:100%}
+ #history span{min-width:64px}
+ #period{width:100%}
+ #cycles .arrow{display:block;font-size:10px;line-height:1}
+ #cycles td{text-align:center}
+ #cycles th:not(:first-child){text-align:center}
+ #cycles button{font-size:12px;padding:4px}
+ #steps button{padding:5px 7px}
+}
+</style>
+</head>
+<body>
+<header><nav><strong>VISUAL MOTOR AGENT　/　00403</strong><div class="tools">
+<a href="#examples">Forecasts ↓</a><a href="#scores">Scores ↓</a><a href="#returns">Returns ↓</a><a href="images/accuracy.png">Chart ↗</a><a href="videos/forecast.mp4">Video ↗</a>
+</div></nav></header>
+<main>
+<h1>Does updating 10% of the weights protect A?</h1>
+<p>Three copies of the same Transformer watch Discs, A and Breakout for 2,000 ticks each, ten times. Dense updates every weight. Top picks the largest values of |weight × gradient|. Random draws a fresh set each tick. Top and Random each update 269,920 of 2,699,200 weights. All weights predict during training.</p>
+<section>
+<h2>Letters retained after Breakout</h2>
+<p class="hint">Mean A accuracy with the full predictor at ticks 48k, 54k and 60k. The drop compares each score with the score just before that Breakout visit.</p>
+<div id="cards"></div><p id="gate"></p>
+<p class="hint">Top needs a lead of at least 5 percentage points and a smaller drop against each control. Food, ball and paddle must each stay within 5 points of Dense or improve. A positive drop means skill was lost.</p>
+</section>
+<section id="examples">
+<div class="row"><h2 id="caption"></h2><div class="tools">
+<label>Tick <select id="tick"></select></label>
+<select id="world" aria-label="Open world"></select>
+</div></div>
+<div class="tools" id="steps">
+<button id="play">▶ Play</button><button id="prev" aria-label="Previous checkpoint">←</button>
+<input type="range" id="slider" min="0" value="0" aria-label="Training checkpoint">
+<button id="next" aria-label="Next checkpoint">→</button>
+</div>
+<div class="row"><div class="tools" id="jumps">
+<button data-t="4000">4k</button><button data-t="4500">4.5k</button><button data-t="6000">6k</button>
+<button data-t="58000">58k</button><button data-t="60000">60k</button>
+</div>
+<div class="tools"><button id="prevQ" aria-label="Previous question">←</button>
+<label>Question <select id="question"></select></label><button id="nextQ" aria-label="Next question">→</button></div></div>
+<div id="shots"></div>
+<div class="tools" id="history"><button id="replay">▶ History</button>
+<input type="range" id="frame" min="0" max="23" value="23" aria-label="Input frame to display">
+<span class="hint" id="frameLabel"></span>
+<label id="markLabel"><input type="checkbox" id="marks"> Mark errors</label><button id="compare">Before and after Breakout</button></div>
+<p id="hint" class="hint"></p>
+<p class="hint">Tap an image to enlarge it. All forecasts use the full 24-frame history. The first three predictions use all weights. The last two keep only the latest 10% update mask at inference, with all other predictor parameters set to zero. At tick 0 no update has occurred.</p>
+</section>
+<section id="scores">
+<div class="row"><h2>Open prediction accuracy</h2><div class="tools">
+<select id="skill" aria-label="Accuracy metric"></select>
+<select id="range" aria-label="Time range"><option>Whole run</option><option>First cycle</option><option>Last three cycles</option></select>
+</div></div>
+<div class="tools" id="legend"></div><svg id="plot" role="img" aria-label="Open accuracy through training"></svg>
+<div class="row" id="rangeNote"><span class="hint">Peach bands mark Breakout. Select a point to change the checkpoint and forecasts.</span>
+<a href="#examples" id="tickText"></a></div>
+<div id="detail" class="row"><h3>All five skills</h3>
+<select id="period" aria-label="Scores to show">
+<option value="selected">Selected checkpoint</option>
+<option value="exits">All 30 visit exits</option>
+<option value="discs">Last three Discs exits</option>
+<option value="then">Last three A exits</option>
+<option value="late">Last three Breakout exits</option>
+<option value="practiced">After practice · 9 pairs</option>
+<option value="before">Before return · 9 pairs</option>
+</select></div>
+<p class="hint" id="periodNote"></p>
+<table class="wide"><thead><tr><th>Predictor</th><th>A +7</th><th>Food +8</th><th>Poison +8</th><th>Ball +8</th><th>Paddle +8</th></tr></thead><tbody id="readings"></tbody></table>
+<p class="hint">A scores exact letters. Motion counts object centers within two pixels. Green marks the best full predictor. Copy repeats the last input. The same questions at every check give 14,336 letters, 2,048 food discs, 2,048 poison discs, 1,005 eligible balls and 1,024 paddles.</p>
+</section>
+<section id="returns">
+<div class="row"><h2>What survived between visits?</h2><select id="gap" aria-label="Retention comparison"></select></div>
+<p class="hint" id="detailNote"></p>
+<table id="cycles"><thead><tr><th>Ticks</th><th>Dense</th><th>Top</th><th>Random</th></tr></thead><tbody></tbody></table>
+<p class="hint">Each row compares the same open questions with all predictor weights active. Select a tick pair to inspect its second checkpoint.</p>
+</section>
+<footer class="row"><small>One seed per run · Frozen vision · No replay or world labels · Pilot study</small><a href="#top">Back to top ↑</a></footer>
+</main>
+<dialog id="zoom"><div class="row"><h3 id="zoomLabel"></h3><button id="close">Close</button></div><div id="large"></div></dialog>
+<dialog id="paired"><div class="row"><h3 id="pairLabel"></h3><button id="closePair">Close</button></div>
+<p class="hint" id="pairNote"></p><div id="strips"></div></dialog>
+<script id="raw" type="application/json">__DATA__</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id), d=JSON.parse($("raw").textContent);
+$("raw").remove();
+const fmt=n=>n.toLocaleString("en-US"),pct=v=>v.toFixed(2)+"%",signed=v=>(v>0?"+":"")+v.toFixed(2),short=t=>t?t/1000+"k":"0";
+const tick=$("tick"),slider=$("slider"),world=$("world"),question=$("question"),frame=$("frame");
+const skill=$("skill"),range=$("range"),period=$("period"),gap=$("gap"),zoom=$("zoom");
+const s=d.stats,control=[0,2],lead=control.map(m=>s.late[1][0]-s.late[m][0]),cost=[1,3,4].map(k=>s.late[1][k]-s.late[0][k]);
+const passed=lead.every(v=>v>=5)&&control.every(m=>s.drops[1]<s.drops[m])&&Math.min(...cost)>=-5;
+$("cards").innerHTML=[0,1,2].map(i=>'<div class="card"><strong style="color:'+d.colors[i]+'">'+d.names[i]+
+ '</strong><b style="color:'+d.colors[i]+'">'+pct(s.late[i][0])+'</b><span>Drop '+signed(s.drops[i])+' pt</span></div>').join("");
+const comparison=(n,who)=>n===0?"tied with "+who:Math.abs(n).toFixed(2)+" points "+(n>0?"ahead of ":"behind ")+who;
+const low=Math.min(...cost),weak=["food","ball","paddle"][cost.indexOf(low)];
+$("gate").textContent=(passed?"Top met all conditions. ":"Top missed at least one condition. ")+
+ "On A, Top was "+comparison(lead[0],"Dense")+" and "+comparison(lead[1],"Random")+". "+
+ (low<0?"Among food, ball and paddle, its largest loss against Dense was "+(-low).toFixed(2)+" points on "+weak+".":"It matched or beat Dense on food, ball and paddle.");
+d.ticks.forEach(t=>tick.add(new Option(fmt(t),t)));slider.max=d.ticks.length-1;
+d.worlds.forEach(w=>world.add(new Option(w+" +"+d.horizon[w],w)));
+d.labels.forEach((k,i)=>skill.add(new Option(k,i)));
+$("legend").innerHTML=d.names.map((name,i)=>'<label style="color:'+d.colors[i]+'"><input type="checkbox" '+(i<3?"checked":"")+'>'+name+'</label>').join("");
+const ranges=[[0,60000],[0,6000],[42000,60000]],axes=[[0,12000,24000,36000,48000,60000],[0,2000,4000,6000],[42000,48000,54000,60000]];
+const timeline=()=>ranges[range.selectedIndex];
+function graph(){
+ const el=$("plot"),w=el.clientWidth,k=+skill.value,[a,b]=timeline();
+ const rows=d.ticks.filter(t=>t>=a&&t<=b);
+ const enabled=[...$("legend").querySelectorAll("input")].map(box=>box.checked);
+ const points=enabled.map((show,i)=>show?rows.filter(t=>d.scores[t][i]):[]);
+ const top=10*Math.ceil(Math.max(10,...points.flatMap((rr,i)=>rr.map(t=>d.scores[t][i][k])))/10);
+ const x=t=>41+(t-a)*(w-60)/(b-a),y=v=>211-192*v/top;
+ let svg="";
+ for(let t=a+4000;t<b;t+=6000)svg+='<rect x="'+x(t)+'" y="19" width="'+(x(t+2000)-x(t))+'" height="192" fill="#fff0e4"/>';
+ for(const f of [0,.5,1]){
+   const py=y(f*top);
+   svg+='<path d="M41 '+py+' H'+(w-19)+'" stroke="#c7d5db"/><text x="34" y="'+(py+4)+'" text-anchor="end">'+f*top+'%</text>';
+ }
+ for(const t of axes[range.selectedIndex])svg+='<text x="'+x(t)+'" y="233" text-anchor="middle">'+short(t)+'</text>';
+ svg+='<path d="M'+x(+tick.value)+' 10 v207" stroke="#112d3d" stroke-width="1.5"/>';
+ for(const i of [5,4,3,0,2,1]){
+   const rr=points[i],pts=rr.map(t=>[x(t),y(d.scores[t][i][k])]);
+   if(!rr.length)continue;
+   svg+='<polyline fill="none" stroke="'+d.colors[i]+'" stroke-width="2.2" '+(i>=3?'stroke-dasharray="4 4"':'')+' points="'+pts.map(p=>p.join(",")).join(" ")+'"/>';
+   pts.forEach(([px,py],j)=>svg+='<circle cx="'+px+'" cy="'+py+'" r="'+(rr[j]===+tick.value?5:3)+'" stroke="white" fill="'+d.colors[i]+'"><title>'+fmt(rr[j])+' · '+d.names[i]+' · '+pct(d.scores[rr[j]][i][k])+'</title></circle>');
+ }
+ el.innerHTML=svg;
+ el.onclick=e=>{
+  const px=e.clientX-el.getBoundingClientRect().left;
+  const best=rows.reduce((s,t)=>Math.abs(x(s)-px)<=Math.abs(x(t)-px)?s:t);
+  stop();period.value="selected";choose(best);
+ };
+ $("tickText").textContent="Tick "+fmt(+tick.value)+" · See forecasts ↑";
+}
+function readings(){
+ const key=period.value;
+ const vals=key==="selected"?d.scores[tick.value]:key==="practiced"||key==="before"?
+    d.names.map((_,i)=>s[key].map(row=>row[i])):s[key];
+ const best=d.labels.map((_,k)=>Math.max(...vals.slice(0,3).map(row=>row[k])));
+ $("readings").innerHTML=d.names.map((name,i)=>'<tr class="'+(i===1?'top':'')+'"><th style="color:'+d.colors[i]+'">'+name+'</th>'+
+   d.labels.map((label,k)=>'<td data-key="'+label+'" class="'+(i<3&&vals[i][k]===best[k]?'best':'')+'">'+(vals[i]?pct(vals[i][k]):"—")+'</td>').join("")+'</tr>').join("");
+ $("periodNote").textContent=({selected:"Tick "+fmt(+tick.value)+" · "+d.captions[tick.selectedIndex],
+ exits:"Mean over every 2,000-tick exit, excluding tick 0 and the extra 4.5k check.",
+ discs:"Mean after Discs at 44k, 50k and 56k.",then:"Mean after A at 46k, 52k and 58k.",late:"Mean after Breakout at 48k, 54k and 60k.",
+ practiced:"Mean after the first nine visits to the tested world.",before:"Mean 4,000 ticks later, just before the next visit to the tested world."})[key];
+}
+const options=["A through Breakout",...d.labels.map(k=>k+" before return")];
+options.forEach((name,i)=>gap.add(new Option(name,i)));
+function returns(){
+ const choice=+gap.value,k=Math.max(0,choice-1),count=choice?9:10,offset=choice?4000:2000;
+ const first=[4000,2000,2000,6000,6000][k];
+ const entries=Array.from({length:count},(_,i)=>first+i*6000);
+ $("detailNote").textContent=choice?"Accuracy after practice → before return, with 4,000 ticks in the other two worlds.":
+   "A immediately after letter practice → after 2,000 ticks of Breakout. The last three rows give the late averages above.";
+ $("cycles").querySelector("tbody").innerHTML=entries.map(t=>'<tr class="'+(!choice&&t>=46000?'top':'')+'"><th><button data-end="'+(t+offset)+'">'+short(t)+'–'+short(t+offset)+'</button></th>'+
+   [0,1,2].map(i=>'<td style="color:'+d.colors[i]+'">'+pct(d.scores[t][i][k])+'<span class="arrow"> → </span>'+pct(d.scores[t+offset][i][k])+'</td>').join("")+'</tr>').join("");
+ document.querySelectorAll("[data-end]").forEach(b=>b.onclick=()=>{
+   stop();skill.value=k;world.value=["A","Discs","Discs","Breakout","Breakout"][k];
+   questions();period.value="selected";choose(+b.dataset.end);$("examples").scrollIntoView();
+ });
+}
+let timer=null,revision=0;
+function stop(){
+ clearInterval(timer);timer=null;
+ $("play").textContent="▶ Play";$("replay").textContent="▶ History";
+}
+function questions(){
+ const w=world.value;
+ question.replaceChildren();
+ d.rows[w].forEach((_,i)=>question.add(new Option((i+1)+" / "+d.rows[w].length,i)));
+ question.value=d.example[w];frame.value=23;
+ $("markLabel").hidden=w!=="A";
+}
+async function load(src){
+ const image=new Image();
+ image.src="data:image/png;base64,"+src;
+ await image.decode();return image;
+}
+function tile(img,col,errors){
+ const canvas=document.createElement("canvas"),g=canvas.getContext("2d");
+ canvas.width=canvas.height=64;
+ if(img){
+   g.drawImage(img,col*64,0,64,64,0,0,64,64);
+   if(errors){
+    g.strokeStyle="#ff7354";g.lineWidth=1;
+    for(let i=0;i<16;i++)if(errors&(1<<i))g.strokeRect(16*(i%4)+.5,16*Math.floor(i/4)+.5,15,15);
+   }
+ }else{
+   g.fillStyle="#4d6173";g.font="8px system-ui";g.textAlign="center";g.fillText("No mask",32,34);
+ }
+ return canvas;
+}
+function inspect(name,canvas,target){
+ stop();
+ $("zoomLabel").textContent=world.value+" · Tick "+fmt(+tick.value);
+ const el=$("large");el.replaceChildren();
+ for(const [label,picture] of [[name,canvas],["True +"+d.horizon[world.value],target]]){
+   const column=document.createElement("div");column.textContent=label;
+   column.appendChild(tile(picture,0));el.appendChild(column);
+ }
+ zoom.showModal();
+}
+function boardCount(bits){return (bits.toString(2).split("1").length-1)+" / 16"}
+function motionScores(row,w){
+ return (w==="Discs"?[1,2]:[3,4]).map(k=>d.labels[k].split(" ")[0]+" "+pct(row[k]));
+}
+$("compare").onclick=async()=>{
+ stop();
+ const q=+question.value,w=world.value,el=$("strips"),mark=w==="A"&&$("marks").checked;
+ const [truth,...groups]=await Promise.all([load(d.cases[w][q]),...d.compare.map(t=>load(d.images[t][w][q]))]);
+ $("pairLabel").textContent=w+" · First and last Breakout visits";
+ $("pairNote").textContent="Full predictors at 4k → 4.5k → 6k and 58k → 60k. "+
+  (w==="A"?"Counts show correct letters on this board only.":"Percentages cover all open questions.");
+ el.replaceChildren();
+ for(let m=0;m<3;m++){
+  const strip=document.createElement("div");strip.className="strip";strip.style.color=d.colors[m];
+  strip.innerHTML="<b>"+d.names[m]+"</b>";
+  const actual=document.createElement("div");actual.textContent="True +"+d.horizon[w];actual.appendChild(tile(truth,24));
+  strip.appendChild(actual);
+  groups.forEach((image,i)=>{
+    const t=d.compare[i],cell=document.createElement("div"),bits=w==="A"?d.hits[t][q][m]:0;
+    cell.textContent=short(t);cell.appendChild(tile(image,m,mark?65535^bits:0));
+    const lines=w==="A"?[boardCount(bits)]:motionScores(d.scores[t][m],w);
+    for(const line of lines){const label=document.createElement("span");label.textContent=line;cell.appendChild(label)}
+    strip.appendChild(cell);
+  });
+  el.appendChild(strip);
+ }
+ $("paired").showModal();$("paired").scrollTop=0;
+};
+$("closePair").onclick=()=>$("paired").close();
+async function draw(){
+ const rev=++revision,w=world.value,t=+tick.value,q=+question.value,f=+frame.value;
+ const [history,forecast]=await Promise.all([load(d.cases[w][q]),load(d.images[t][w][q])]);
+ if(rev!==revision)return;
+ const truth=tile(history,24),input=f===23?"Last input":"Input −"+(23-f);
+ const nodes=[];
+ [input,"True +"+d.horizon[w],...d.names.slice(0,5)].forEach((name,i)=>{
+   const button=document.createElement("button"),m=i-2;
+   const row=i<2?null:d.scores[t][m],bits=w==="A"&&row?d.hits[t][q][m]:0;
+   button.className="shot";button.style.setProperty("--c",d.colors[m]||"#405c70");
+   button.textContent=name;
+   const mark=w==="A"&&row&&$("marks").checked;
+   const canvas=i===0?tile(history,f):i===1?truth:tile(row?forecast:null,m,mark?65535^bits:0);
+   button.appendChild(canvas);
+   if(i>1&&!row)button.disabled=true;
+   button.onclick=()=>inspect(name,canvas,truth);
+   let lines;
+   if(i===0)lines=["Frame "+(f+1)+" / 24"];
+   else if(i===1)lines=[w==="A"?"16 letters":w];
+   else if(!row)lines=["No mask yet"];
+   else if(w==="A")lines=[boardCount(bits)+" here",pct(row[0])+" overall"];
+   else lines=motionScores(row,w);
+   for(const line of lines){const label=document.createElement("small");label.textContent=line;button.appendChild(label)}
+   nodes.push(button);
+ });
+ $("shots").replaceChildren(...nodes);
+ $("frameLabel").textContent=(f+1)+" of 24";
+ const label=w==="A"?" The board shifts one cell right every seven ticks. Counts show the example and percentages cover all boards.":
+   " Percentages cover all open questions.";
+ $("hint").textContent="Open "+w+" question "+(d.rows[w][q]+1)+"."+label;
+}
+function choose(t){
+ tick.value=t;slider.value=tick.selectedIndex;
+ const [a,b]=timeline();if(t<a||t>b)range.selectedIndex=0;
+ $("caption").textContent="Tick "+fmt(t)+" · "+d.captions[tick.selectedIndex];
+ document.querySelectorAll("[data-t]").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.t===t));
+ graph();readings();draw();
+}
+function step(n){choose(d.ticks[(tick.selectedIndex+n+d.ticks.length)%d.ticks.length])}
+function questionStep(n){
+ stop();question.selectedIndex=(question.selectedIndex+n+question.length)%question.length;
+ frame.value=23;draw();
+}
+$("prev").onclick=()=>{stop();step(-1)};$("next").onclick=()=>{stop();step(1)};
+$("prevQ").onclick=()=>questionStep(-1);$("nextQ").onclick=()=>questionStep(1);
+$("play").onclick=()=>{
+ const playing=timer&&$("play").textContent.includes("Pause");stop();if(playing)return;
+ frame.value=23;$("play").textContent="Ⅱ Pause";step(1);timer=setInterval(()=>step(1),1080);
+};
+$("replay").onclick=()=>{
+ const playing=timer&&$("replay").textContent.includes("Pause");stop();if(playing)return;
+ frame.value=0;draw();$("replay").textContent="Ⅱ Pause";
+ timer=setInterval(()=>{frame.value=+frame.value+1;draw();if(+frame.value===23)stop()},145);
+};
+document.querySelectorAll("[data-t]").forEach(b=>b.onclick=()=>{stop();choose(+b.dataset.t)});
+tick.onchange=()=>{stop();choose(+tick.value)};
+slider.oninput=()=>{stop();choose(d.ticks[slider.value])};
+frame.oninput=()=>{stop();draw()};
+question.onchange=()=>{stop();frame.value=23;draw()};
+world.onchange=()=>{stop();questions();skill.value={A:0,Discs:1,Breakout:3}[world.value];graph();draw()};
+skill.onchange=()=>{
+ stop();const w=["A","Discs","Discs","Breakout","Breakout"][skill.value];
+ if(world.value!==w){world.value=w;questions();draw()}graph();
+};
+range.onchange=()=>{stop();const [a,b]=timeline(),t=+tick.value;choose(t<a||t>b?b:t)};
+$("legend").onchange=graph;period.onchange=readings;gap.onchange=returns;
+$("marks").onchange=draw;$("close").onclick=()=>zoom.close();
+window.addEventListener("resize",graph);
+questions();returns();choose(60000);
+</script>
+</body></html>

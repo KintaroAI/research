@@ -1,0 +1,15 @@
+# Task 00418 · Does updating the top 10% by weight times gradient protect A?
+
+Run three single-Transformer lives of 60,000 ticks each on the authenticated vm-00401 stream. Each starts from P1 (vm-00241 Run 972k) with the same fresh optimizer and frozen vm-00222 vision. Discs, A and Breakout switch every 2,000 ticks. Retain all windows including those spanning a switch. Use no world ID, reset or replay. No closed exam. One seed per arm.
+
+* Dense updates all weights.
+* Top updates exactly 269,920 of 2,699,200 predictor parameters with the largest absolute value of the current weight times its current loss gradient. Rank globally, including biases, embeddings and normalization parameters. Equal scores at the cutoff may choose any tied members.
+* Random updates the same number drawn anew each tick independently of gradients and worlds.
+
+At every tick from 32 use the same full forward pass, 24 frames in, eight future frames out, and one backward pass on latent plus pixel MSE. Select using the now observed targets only. Recompute the mask every update from that sliding window. Use the Adam rule with beta values 0.9 and 0.999, epsilon 1e-8, rate 0.00003 and no decay, with moments and bias correction clocks advancing only for selected weights. Verify no other writes. This is an update budget, not a compute saving or a lifetime limit on distinct parameters. Track overlap between updates and between visits to the same and different worlds, total coverage and which parts of the Transformer get selected.
+
+Use the open probes at the start, at every visit exit and 500 ticks into the first Breakout visit. For each masked arm compare the full predictor with a copy containing only the exact mask from the latest completed update, zeroing all other predictor parameters for inference only. Never select on a test target. Use the same mask for all open inputs at a given checkpoint. This tests whether the selected weights alone can predict. It need not identify a self-contained subnetwork. Distinguish training effects from masking at inference.
+
+Measure A letter accuracy at +7 and food, poison, ball and paddle centers within two pixels at +8. The main question is whether Top with full inference preserves A through Breakout better than both controls. Compare A after Breakout over the final three cycles (48k, 54k, 60k) and the drop from immediately after A in each cycle. For a useful win ask for at least five points more A than both controls on average and less loss through Breakout, while keeping food, ball and paddle within five points of Dense or better at those checks on average. Also report scores right after practice and just before return, the first switch, any cost on other skills and the results of 10% inference. Report low baselines even if the relative rule passes. Check how much the moving masks overlap and whether accuracy depends on the last world. No claims of permanent protection from a short pilot.
+
+Independently audit update selection, clocks, isolation and scores. Include video and chart. Review, commit, tag, verify and push the finished experiment with the reproduction code.
