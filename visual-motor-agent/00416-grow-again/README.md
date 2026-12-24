@@ -1,6 +1,6 @@
 # vm-00416 · Do we need new layers to keep an old skill?
 
-**Complete, pending tag · 2026-12-24.** [Plan](../tasks/00431-grow-again.md) · [Previous growth rates](../00415-growth-rates/README.md) · [Makefile](Makefile)
+**Complete · 2026-12-24.** Source `exp/vm-00416` · [Plan](../tasks/00431-grow-again.md) · [Previous growth rates](../00415-growth-rates/README.md) · [Makefile](Makefile)
 
 **Slowing the original six blocks was enough to keep cursor control and learn Discs in this sequence.** After 100k Discs updates, they clicked 171/180 targets, one fewer than the doubled model, and came within two points of both Discs scores. The limitation showed up on the Breakout ball, with zero correct locations out of 1,005. Expanding a second time before Breakout kept 161 cursor clicks but lost most of Discs and scored just 6.0% on the ball. Neither strategy met all its goals.
 
@@ -165,6 +165,8 @@ Use the project CPU and GPU environments with the archives for vm-00222, vm-0040
 export OUT="$(mktemp -d)"
 make test run CARD=1 EVAL_CARD=0
 ~~~
+
+A clean export of `exp/vm-00416` matched the source manifest and passed 132 tests. We checked the reproduction commands. The export checked both training traces and the first optimizer update at each new phase. From saved checkpoints it reproduced the new cursor and motion forecasts, scores, chart, viewer and video byte for byte. It did not repeat full training.
 
 ## Next
 
