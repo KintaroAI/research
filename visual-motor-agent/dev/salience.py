@@ -82,8 +82,9 @@ class LocalAdam:
 
 
 class Trainer:
-    def __init__(self, codec, predictor, weights, arm, lr=LR):
+    def __init__(self, codec, predictor, weights, arm, lr=LR, k=None):
         self.codec, self.net, self.arm = codec, predictor, arm
+        self.k = K if k is None else k
         self.opt = LocalAdam(weights, lr)
         vector_to_parameters(weights, predictor.parameters())
         self.net.requires_grad_(True)
@@ -99,7 +100,7 @@ class Trainer:
         (latent+pixel).backward()
         g = torch.cat([p.grad.flatten() for p in self.net.parameters()])
         self.net.zero_grad(set_to_none=True)
-        chosen, low, high = selection(self.arm, self.opt.weights, g, K)
+        chosen, low, high = selection(self.arm, self.opt.weights, g, self.k)
         overlap = self.opt.advance(g, chosen)
         return torch.stack((latent.detach(), pixel.detach(), chosen.sum(dtype=torch.int32),
                             overlap, low, high))

@@ -89,24 +89,28 @@ def snapshot(folder, tick, opt, k):
         archive(folder/f"state_{tick}.json", state, False)
 
 
-def run(out, arm, vision, discs, million, pilot):
+def run(out, arm, vision, discs, million, pilot, *, name=None, random_k=None):
+    name = name or arm
+    k = WIDTH if arm == "Dense" else K
+    if random_k is not None:
+        require(arm == "Random" and 0 < random_k < WIDTH, "Invalid random update budget")
+        k = random_k
     parent, tape = inputs(discs, million, pilot)
-    folder = out/arm
+    folder = out/name
     folder.mkdir(parents=True)
     for part in ("optimizer", "weights", "clocks", "masks"):
         (folder/part).mkdir()
     frames = tape.cuda()
     codec, net = initial(vision, "cuda")
     frozen = {key: x.cpu().clone() for key, x in codec.state_dict().items()}
-    learner = S.Trainer(codec, net, parent.cuda().clone(), arm, lr=RATES[arm])
+    learner = S.Trainer(codec, net, parent.cuda().clone(), arm, lr=RATES[arm], k=k)
     torch.cuda.manual_seed(SEED)
-    k = WIDTH if arm == "Dense" else K
-    info = dict(arm=arm, seed=SEED, initial=INITIAL[0], model=codec.cfg, lr=RATES[arm],
+    info = dict(arm=name, seed=SEED, initial=INITIAL[0], model=codec.cfg, lr=RATES[arm],
                 steps=SAVES, k=k, width=WIDTH, frames_sha256=FRAMES, base_sha256=shared_vision.SHA256,
                 device=torch.cuda.get_device_name(), torch=str(torch.__version__), cuda=torch.version.cuda,
                 pilot=PILOT, million=MILLION)
     archive(folder/"info.json", info, False)
-    print(arm, info, flush=True)
+    print(name, info, flush=True)
     snapshot(folder, 0, learner.opt, k)
     snapshot(folder, 31, learner.opt, k)
     rows = torch.empty((len(frames)-31, 6), device="cuda")
@@ -120,7 +124,7 @@ def run(out, arm, vision, discs, million, pilot):
             group = rows[max(0, t-2031):t-31]
             require(torch.isfinite(group).all() and (group[:, 2] == k).all()
                     and (group[:, 4] >= group[:, 5]).all(), "Invalid mask or loss")
-            print(arm, t, "steps", learner.count, "seconds", round(time.monotonic()-started, 2),
+            print(name, t, "steps", learner.count, "seconds", round(time.monotonic()-started, 2),
                   flush=True)
     data = rows.cpu().numpy()
     arrays(folder/"trace.npz", losses=data[:, :2], counts=data[:, 2].astype(np.int32),

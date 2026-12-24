@@ -1,0 +1,474 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One million ticks · VM 00405</title>
+<style>
+:root{--ink:#162c45;--note:#435a71;--edge:#d5e0e4;--green:#007363;--berry:#94386f;--blue:#205a92;--peach:#fff0e4}
+*{box-sizing:border-box}
+body{margin:0;background:#f3f6f6;color:var(--ink);font:15px/1.48 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main,nav{width:min(94%,1130px);margin:auto}
+nav,.row,.tools{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+nav,.row{justify-content:space-between}
+.row>*,.tools>*{max-width:100%}
+header{background:#152f3e;color:white;font-size:14px;font-weight:650}
+header strong{letter-spacing:.08em}
+nav{padding:13px 0}
+a{color:var(--green)}
+nav a{color:#c5f1ea;text-decoration:none}
+nav .tools{gap:6px 17px}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{letter-spacing:-.03em;line-height:1.2}
+h1{font-size:clamp(26px,3.2vw,38px);margin:21px 0 6px}
+h2{font-size:22px}h3{font-size:17px}
+p,small,.hint{color:var(--note)}
+small,.hint{font-size:13px;line-height:1.47}
+section,article{background:white;border:1px solid var(--edge);border-radius:13px;padding:18px;margin:15px 0}
+article{margin:0;border-left:5px solid var(--c);padding:13px 15px}
+article:nth-child(2){background:#fff7fb}
+article button{padding:3px 5px;font-size:13px;min-height:27px;color:var(--c)}
+#decision{margin:13px 0;font-weight:680;color:var(--ink)}
+#criteria{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:7px 0 12px}
+#criteria p{border:1px solid var(--edge);padding:9px 12px;border-radius:9px}
+article h3,article strong{color:var(--c)}
+article .row{margin:1px 0 5px}
+article strong{font-size:14px}
+article b{font-size:22px;margin-right:6px}
+article div:last-child{font-size:14px;margin-top:4px}
+summary{cursor:pointer;font-weight:680;color:var(--green);font-size:14px}
+details p{margin-top:7px}
+button,select{cursor:pointer;max-width:100%;border:1px solid #b9ccd2;border-radius:7px;padding:6px 10px;min-height:35px;background:white;color:var(--ink);font:640 14px system-ui}
+button:hover,select:hover{border-color:var(--green);background:#e9f7f1}
+button:disabled{opacity:.47;cursor:default}
+button[aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink)}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #e77835}
+label{display:inline-flex;align-items:center;gap:5px;font-size:14px;font-weight:630}
+input[type=range]{accent-color:var(--green);flex:1;min-width:48px}
+input[type=checkbox]{accent-color:var(--green);margin:0}
+#cards,#large{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;margin:14px 0 9px}
+#cards{grid-template-columns:repeat(3,minmax(0,1fr))}
+#steps,#history{margin:11px 0 8px}
+#jumps{gap:5px;margin:7px 0 12px}
+#jumps button,#late button{font-size:13px;min-height:28px;padding:4px 8px}
+#caption{font-weight:710}
+#frameNote{min-width:85px}
+#shots,#gallery{display:grid;gap:9px;margin:12px 0 8px}
+#shots{grid-template-columns:repeat(5,minmax(0,1fr))}
+#gallery{grid-template-columns:repeat(7,minmax(0,1fr))}
+.shot,#gallery button{padding:7px;font-size:15px;line-height:1.35;text-align:center;border-color:var(--edge)}
+.shot{display:flex;flex-direction:column;align-items:center;color:var(--c)}
+.shot small,#gallery small{display:block;font-weight:580}
+canvas{display:block;width:100%;aspect-ratio:1;image-rendering:pixelated;background:#eaf0f3;margin:6px auto;border-radius:3px}
+.shot canvas{max-width:210px}
+#gallery canvas{max-width:115px}
+#gallery button[aria-pressed=true]{background:#eaf4f2;color:var(--ink);box-shadow:inset 0 0 0 2px var(--green)}
+#gallery small{font-size:13px}
+#strip,#all{margin-top:12px;padding-top:13px;border-top:1px solid var(--edge)}
+#stripNote,#detail,#points,#intervals,#legend{margin-top:8px}
+#plot{width:100%;height:247px;display:block;cursor:crosshair}
+#plot text{font:12px system-ui;fill:var(--note)}
+#legend{gap:7px 16px;font-size:14px;font-weight:690}
+#tickText{font-weight:650;font-size:14px}
+table{width:100%;border-collapse:collapse;text-align:right;margin:9px 0;font-size:14px}
+td,th{border-bottom:1px solid #e1e7ea;padding:7px 8px}
+thead{font-size:13px;color:var(--note)}
+th:first-child{text-align:left}
+tr.break{background:var(--peach)}
+#late td{font-weight:650}
+#late th:nth-child(2){text-align:left}
+dialog{color:var(--ink);width:min(95vw,900px);border:0;border-radius:13px;padding:18px}
+dialog::backdrop{background:#0b2131c9}
+#large canvas{max-width:min(380px,60vh)}
+#large{text-align:center;font-weight:690}
+footer{margin-bottom:25px}
+[hidden]{display:none!important}
+@media(max-width:1000px){
+ #cards{grid-template-columns:1fr}
+ #cards article{padding:10px 12px}
+ #cards h3{font-size:16px}
+}
+@media(max-width:900px){
+ #shots{grid-template-columns:repeat(6,minmax(0,1fr))}
+ .shot{grid-column:span 2}
+ .shot:first-child{grid-column:2 / span 2}
+ #gallery{grid-template-columns:repeat(4,minmax(0,1fr))}
+ #gallery canvas{max-width:132px}
+ .shot{font-size:14px}
+ section,article{padding:14px}
+}
+@media(max-width:690px){
+ #criteria{grid-template-columns:1fr}
+ #gallery{grid-template-columns:repeat(3,minmax(0,1fr))}
+ #cards{gap:8px}
+ .shot small{font-size:12px}
+ #history input[type=range]{flex-basis:calc(100% - 233px)}
+ #summaryTable{display:block}
+ #summaryTable thead{display:none}
+ #summaryTable tbody{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+ #summaryTable td,#summaryTable th{display:block;text-align:left;padding:6px 2px}
+ #summaryTable td::before{content:attr(data-label);display:block;font-size:12px;color:var(--note)}
+ #summaryTable th{border-bottom:2px solid var(--edge)}
+ #jumps button{font-size:12px}
+ section{padding:12px}
+}
+@media(max-width:540px){
+ #summaryTable tbody{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #shots{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .shot:first-child{grid-column:span 2}
+ .shot:last-child{grid-column:2 / span 2}
+ #late thead tr th:nth-child(2),#late tbody tr th:nth-child(2){display:none}
+ #late button span{display:block;font-size:11px;font-weight:500}
+}
+@media(min-width:541px){#late button span{display:none}}
+@media(max-width:470px){
+ body{font-size:14px}
+ #gallery{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #shots,#gallery{gap:6px}
+ .shot,#gallery button{padding:5px}
+ #late{font-size:13px}
+ td,th{padding:6px 3px}
+ #late button{font-size:12px;padding:3px 5px}
+ nav{font-size:13px}
+ #large{grid-template-columns:1fr}
+ #large canvas{max-width:min(320px,33vh)}
+ #history input[type=range]{flex-basis:calc(100% - 227px)}
+ #steps,#history{gap:6px}
+ button,select{padding:6px 8px}
+ article{padding:10px}
+}
+</style>
+</head>
+<body>
+<header><nav><strong>VM 00405 &nbsp; / &nbsp; 1M TICKS</strong>
+<div class="tools"><a href="#examples">Forecasts</a><a href="#scores">Accuracy</a><a href="#visits">Late visits</a></div></nav></header>
+<main>
+<h1>Will 30% updates help predict the ball and preserve Discs?</h1>
+<p>The new run updates a fresh 30% of weights per tick, compared with 10% at the same rate. Dense uses a lower rate and another GPU. All weights contribute to prediction.</p>
+<div id="cards"></div>
+<p id="decision"></p>
+<details><summary>How the tests work and where the scores changed</summary>
+<div id="criteria"></div>
+<p>The ball mean uses the last three Breakout exits. The 30% run must gain at least five percentage points over 10%. For both food and poison, the score before returning to Discs must be within three points of 10% or better, with at most three points of extra loss since practice. These compare Discs exits at 980k, 986k and 992k with the same questions 4k later.</p>
+<p>In A, the 16 letters move one position forward in reading order every seven ticks, wrapping from the last cell to the first. We test the letters seven ticks ahead. We compare the means at the last three Breakout exits (984k, 990k, 996k) and just before returning to A (986k, 992k, 998k). Both means must reach 80%. The drop is the loss in percentage points from the preceding A exits (982k, 988k, 994k).</p>
+<p>To learn the ball, the +8 prediction must beat the higher of copying and the same run’s 4k score by at least ten points at both 990k and 996k. The final check at 1M follows A and is separate.</p>
+<p>First and pair refer to the first saved Breakout exit to reach the ball target, and the first two consecutive saved exits that both reached it. Gaps range from 6k to 60k ticks. Earlier crossings alone cannot establish retention.</p>
+<p>All runs begin with one pretrained predictor and follow the same stream. Discs, A and Breakout switch every 2,000 ticks in that order. The random runs update 269,920 or 809,760 of 2,699,200 weights at learning rate 0.00003 on the same GPU. Dense uses 0.00000921758757463284. The 10% and Dense runs come from VM 00404. The comparison covers one seed.</p>
+</details>
+<section id="examples">
+<div class="row"><h2>Compare forecasts</h2>
+<div class="tools"><label>Tick <select id="tick"></select></label><select id="world" aria-label="World and prediction horizon"></select></div></div>
+<div class="tools" id="steps"><button id="play">▶ Play</button>
+<button id="prev" aria-label="Previous checkpoint">←</button><input type="range" id="slider" min="0" value="0" aria-label="Saved checkpoint"><button id="next" aria-label="Next checkpoint">→</button></div>
+<div class="row"><span id="caption"></span><span id="intervals" class="hint"></span></div>
+<div class="tools" id="jumps"></div>
+<div class="row">
+<div class="tools"><label><span id="caseName">Board</span> <select id="question"></select></label><label id="ageLabel">Age <select id="age"></select></label></div>
+<label id="markLabel"><input id="marks" type="checkbox"> Outline missed letters</label>
+</div>
+<div id="shots"></div>
+<div class="tools" id="history"><button id="replay" disabled>▶ History</button><input id="frame" disabled type="range" min="0" max="23" value="23" aria-label="View input frame"><span class="hint" id="frameNote"></span></div>
+<p id="hint" class="hint"></p>
+<p class="hint">Select an image to enlarge it. The history slider reveals the 24 frames used for every prediction. The same open questions appear throughout training.</p>
+<div class="row" id="strip"><h3 id="stripTitle">Timing of the letter shift</h3>
+<select id="mode" aria-label="Gallery comparison">
+<option value="age">Seven ages</option>
+<option value="early">Around first Breakout</option>
+<option value="late">Around last Breakout</option></select></div>
+<p id="stripNote" class="hint"></p><div id="gallery"></div>
+</section>
+<section id="scores">
+<div class="row"><h2>Open prediction accuracy</h2>
+<div class="tools"><select id="skill" aria-label="Accuracy metric"></select>
+<select id="range" aria-label="Time range">
+<option>All checkpoints</option><option>First 6k</option><option>First 60k</option><option>Late visits</option><option>Breakout exits</option></select></div></div>
+<div class="tools" id="legend"><span style="color:var(--green)">● Random 10%</span><span style="color:var(--berry)">◆ Random 30%</span><span style="color:var(--blue)">■ Dense</span>
+<span class="hint">Dashed lines span unsampled visits.</span></div>
+<svg id="plot" role="img" aria-label="Accuracy at saved checkpoints"></svg>
+<div class="row"><span class="hint" id="graphNote"></span><a id="tickText" href="#examples"></a></div>
+<div class="row" id="all"><h3>All five skills</h3><select id="period" aria-label="Scores to show">
+<option value="selected">Selected checkpoint</option>
+<option value="Discs">Late after Discs</option>
+<option value="A">Late after A</option>
+<option value="Breakout">Late after Breakout</option>
+<option value="practice">After practice</option>
+<option value="away">2k away</option>
+<option value="before">Before return</option>
+<option value="final">1M after A</option>
+</select></div>
+<p class="hint" id="detail"></p>
+<table id="summaryTable"><thead><tr><th>Updates</th><th>A +7</th><th>Food +8</th><th>Poison +8</th><th>Ball +8</th><th>Paddle +8</th></tr></thead>
+<tbody id="readings"></tbody></table>
+<p class="hint">A counts exact letters. Motion counts centers within two pixels. Copy repeats the last input frame. Every check uses 14,336 letters, 2,048 food discs, 2,048 poison discs, 1,005 eligible balls and 1,024 paddles.</p>
+</section>
+<section id="visits">
+<div class="row"><h2>What survived the last switches?</h2><select id="metric" aria-label="Late visit metric"></select></div>
+<p class="hint" id="points"></p>
+<table id="late"><thead><tr><th>Tick</th><th>Trained on</th><th>10%</th><th>30%</th><th>Dense</th></tr></thead>
+<tbody></tbody></table>
+<p class="hint">Shaded rows follow Breakout. Select a tick to view its forecasts. This includes every visit ending from 978k through 1M.</p>
+</section>
+<footer class="row"><small>Open probes only · Frozen vision · No replay or world labels</small><a href="#top">Back to top ↑</a></footer>
+</main>
+<dialog id="zoom"><div class="row"><h3 id="zoomTitle"></h3><button id="close">Close</button></div><div id="large"></div></dialog>
+<script id="raw" type="application/json">__DATA__</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id), d=JSON.parse($("raw").textContent);
+$("raw").remove();
+const fmt=n=>n.toLocaleString("en-US"),pct=v=>v.toFixed(2)+"%",signed=v=>(v>0?"+":"")+v.toFixed(2),short=t=>t===1000000?"1M":t?t/1000+"k":"0";
+const tick=$("tick"),slider=$("slider"),world=$("world"),question=$("question"),frame=$("frame"),age=$("age"),mode=$("mode");
+const skill=$("skill"),range=$("range"),period=$("period"),metric=$("metric"),zoom=$("zoom");
+const checks=d.ticks,base=d.results.copy,trials=d.results.trials,change=d.results.comparison;
+function jump(t){return '<button data-t="'+t+'">'+short(t)+'</button>'}
+$("cards").innerHTML=d.arms.map((arm,i)=>{
+ const r=trials[arm],a=r.late.after.Breakout.A,b=r.late.before.A.A,hits=d.results.crossings[arm];
+ const label=["Control","New run","Reference"][i];
+ return '<article style="--c:'+d.colors[i]+'"><div class="row"><h3>'+d.names[i]+'</h3><strong>'+label+'</strong></div>'+
+ '<div><b>'+pct(r.late.after.Breakout.ball)+'</b> late ball mean</div>'+
+ '<p class="hint">990k and 996k &nbsp; <strong>'+pct(d.scores[990000][i][3])+' / '+pct(d.scores[996000][i][3])+'</strong></p>'+
+ '<p class="hint">Target '+pct(r.ball_floor)+' · '+(r.acquired?"met twice":"missed at least once")+'</p>'+
+ '<div class="hint">First '+(hits.first?jump(hits.first):"—")+' &nbsp; Pair '+(hits.pair?hits.pair.map(jump).join(" → "):"—")+'</div>'+
+ '<div class="hint">A after Breakout '+pct(a)+' · Drop '+signed(r.late.drop)+' pt</div>'+
+ '<p class="hint">Before A '+pct(b)+' · '+(r.retained?"A retained":"A test failed")+'</p></article>';
+}).join("");
+$("decision").textContent="The 30% run "+(change.passed?"met":"missed")+" the combined requirements. Late ball accuracy changed by "+signed(change.ball)+" points versus 10%.";
+$("criteria").innerHTML=Object.entries(change.discs).map(([name,v])=>
+ '<p><b>'+name+' · '+(v.passed?"passed":"missed")+'</b><br>'+signed(v.before)+' points before return<br>'+signed(v.extra)+' points of additional loss</p>').join("");
+checks.forEach(t=>tick.add(new Option(fmt(t),t)));slider.max=checks.length-1;
+d.worlds.forEach(w=>world.add(new Option(w+" +"+d.horizon[w],w)));
+d.labels.forEach((name,k)=>{skill.add(new Option(name,k));metric.add(new Option(name,k))});
+for(let j=0;j<7;j++)age.add(new Option(j,j));
+age.value="3";
+const jumps=[0,4000,4500,6000,60000,480000,984000,990000,994000,996000,998000,1000000];
+$("jumps").innerHTML=jumps.map(t=>'<button data-t="'+t+'">'+short(t)+'</button>').join("");
+const spans=[[0,1000000],[0,6000],[0,60000],[978000,1000000],[0,996000]];
+const axes=[[0,240000,480000,720000,1000000],[0,2000,4000,6000],[0,12000,24000,36000,48000,60000],[978000,984000,990000,996000,1000000],[0,240000,480000,720000,996000]];
+const inRange=t=>t>=spans[range.selectedIndex][0]&&t<=spans[range.selectedIndex][1]&&(range.selectedIndex!==4||t%6000===0);
+function graph(){
+ const el=$("plot"),w=el.clientWidth,k=+skill.value,v=range.selectedIndex,[a,b]=spans[v];
+ const rows=checks.filter(inRange);
+ const top=10*Math.ceil(Math.max(10,...rows.flatMap(t=>d.scores[t].map(s=>s[k])))/10);
+ const x=t=>41+(t-a)*(w-60)/(b-a),y=value=>211-192*value/top;
+ let svg="";
+ if(v>0&&v<4)for(let t=a+4000;t+2000<=b;t+=6000)svg+='<rect x="'+x(t)+'" y="19" width="'+(x(t+2000)-x(t))+'" height="192" fill="#fff0e4"/>';
+ for(const f of [0,.5,1]){
+   const py=y(f*top);
+   svg+='<path d="M41 '+py+' H'+(w-19)+'" stroke="#c7d5db"/><text x="34" y="'+(py+4)+'" text-anchor="end">'+f*top+'%</text>';
+ }
+ let last=-100;
+ for(const t of axes[v]){
+   if(t!==b&&(x(t)-last<46||x(b)-x(t)<46))continue;
+   svg+='<text x="'+x(t)+'" y="233" text-anchor="middle">'+short(t)+'</text>';last=x(t);
+ }
+ svg+='<path d="M'+x(+tick.value)+' 10 v207" stroke="#152f3e" stroke-width="1.5"/>';
+ for(const i of [2,0,1]){
+   const points=rows.map(t=>[x(t),y(d.scores[t][i][k])]);
+   for(let j=1;j<rows.length;j++){
+     const skip=rows[j]-rows[j-1]>(v===4?6000:2000);
+     svg+='<path d="M'+points[j-1].join(" ")+' L'+points[j].join(" ")+'" stroke="'+d.colors[i]+'" stroke-width="2.2"'+(skip?' stroke-dasharray="4 4"':'')+'/>';
+   }
+   points.forEach(([px,py],j)=>{
+     const r=(i?4:3)+(rows[j]===+tick.value?2:0),title=fmt(rows[j])+" · "+d.names[i]+" · "+pct(d.scores[rows[j]][i][k]);
+     const shape=i?'rect x="'+(px-r)+'" y="'+(py-r)+'" width="'+(2*r)+'" height="'+(2*r)+'"':'circle cx="'+px+'" cy="'+py+'" r="'+r+'"';
+     const rotation=i===1?' transform="rotate(45 '+px+' '+py+')"':"";
+     svg+='<'+shape+rotation+' stroke="white" fill="'+d.colors[i]+'"><title>'+title+'</title></'+(i?"rect":"circle")+'>';
+   });
+ }
+ el.innerHTML=svg;
+ el.onclick=e=>{
+   const px=e.clientX-el.getBoundingClientRect().left;
+   const best=rows.reduce((s,t)=>Math.abs(x(s)-px)<=Math.abs(x(t)-px)?s:t);
+   stop();choose(best);
+ };
+ $("tickText").textContent="Tick "+fmt(+tick.value)+" · See forecasts ↑";
+ $("graphNote").textContent=(v===4?"Shared start and saved Breakout exits only. ":v?"Shaded bands mark Breakout. ":"Choose a shorter interval to separate closely spaced checks. ")+"Select a point to view that checkpoint.";
+}
+function readings(){
+ const key=period.value,j=["practice","away","before"].indexOf(key);
+ function scores(i){
+   if(j>=0)return d.results.phases.map(group=>group[i][j]);
+   if(key==="selected"||key==="final")return d.scores[key==="final"?1000000:tick.value][i];
+   const group=trials[d.arms[i]].late.after[key];
+   return ["A","food","poison","ball","paddle"].map(k=>group[k]);
+ }
+ const rows=[...d.arms.map((_,i)=>scores(i)),base];
+ $("readings").innerHTML=rows.map((row,i)=>'<tr><th style="color:'+(d.colors[i]||"#435a71")+'">'+(d.names[i]||"Copy")+'</th>'+
+   row.map((v,k)=>'<td data-label="'+d.labels[k]+'">'+pct(v)+'</td>').join("")+'</tr>').join("");
+ $("detail").textContent=({selected:"Tick "+fmt(+tick.value)+" · "+d.captions[tick.selectedIndex],
+   Discs:"Mean after Discs at 980k, 986k and 992k.",A:"Mean after A at 982k, 988k and 994k.",
+   Breakout:"Mean after Breakout at 984k, 990k and 996k.",practice:"Mean at the end of each skill’s own visits in the cycles ending at 984k, 990k and 996k.",
+   away:"Mean one visit later. A is tested after Breakout, Discs after A and Breakout after Discs.",
+   before:"Mean 4,000 ticks after practice in each of those three cycles. The last such check for Breakout coincides with the end of the run.",
+   final:"Tick 1,000,000 follows a visit to A, four thousand ticks after the last Breakout exit."})[key];
+}
+function visits(){
+ const k=+metric.value,selected=+tick.value;
+ const rows=checks.filter(t=>t>=978000);
+ $("late").querySelector("tbody").innerHTML=rows.map(t=>{
+   const label=d.captions[checks.indexOf(t)].slice(6);
+   return '<tr class="'+(label==="Breakout"?"break":"")+'"><th><button data-t="'+t+'" aria-pressed="'+(selected===t)+'">'+short(t)+'<span>'+label+'</span></button></th><th>'+label+'</th>'+
+    d.scores[t].map((row,i)=>'<td style="color:'+d.colors[i]+'">'+pct(row[k])+'</td>').join("")+'</tr>';
+ }).join("");
+ $("points").textContent="Three late visits per world. Mean after practice → 2k away → 4k away. "+d.names.map((name,i)=>
+  name+" "+d.results.phases[k][i].map(pct).join(" → ")).join(". ")+".";
+}
+let timer=null,revision=0;
+function stop(){
+ clearInterval(timer);timer=null;
+ $("play").textContent="▶ Play";$("replay").textContent="▶ History";
+}
+function questions(){
+ const w=world.value,letter=w==="A";
+ question.replaceChildren();
+ const count=letter?4:28;
+ for(let j=0;j<count;j++)question.add(new Option((j+1)+" / "+count,j));
+ question.value=d.example[w];frame.value=23;
+ $("ageLabel").hidden=$("markLabel").hidden=!letter;
+ $("caseName").textContent=letter?"Board":"Question";
+ mode.options[0].disabled=!letter;
+ mode.value=letter?"age":"late";
+}
+async function load(src){
+ const img=new Image();
+ img.src="data:image/png;base64,"+src;
+ await img.decode();return img;
+}
+function tile(img,col,mask){
+ const canvas=document.createElement("canvas"),g=canvas.getContext("2d");
+ canvas.width=canvas.height=64;
+ g.drawImage(img,col*64,0,64,64,0,0,64,64);
+ if(mask!==undefined){
+   g.strokeStyle="#ff7354";g.lineWidth=1;
+   for(let j=0;j<16;j++)if(!(mask&(1<<j)))g.strokeRect(16*(j%4)+.5,16*Math.floor(j/4)+.5,15,15);
+ }
+ return canvas;
+}
+function inspect(name,picture,target){
+ stop();
+ $("zoomTitle").textContent=world.value+" · Tick "+fmt(+tick.value);
+ const el=$("large");el.replaceChildren();
+ for(const [label,img] of [[name,picture],["True +"+d.horizon[world.value],target]]){
+   const column=document.createElement("div");column.textContent=label;
+   column.appendChild(tile(img,0));el.appendChild(column);
+ }
+ zoom.showModal();
+}
+function boardCount(bits){return (bits.toString(2).split("1").length-1)+" / 16"}
+function motionScores(t,w,i){
+ return (w==="Discs"?[1,2]:[3,4]).map(k=>d.labels[k].split(" ")[0]+" "+pct(d.scores[t][i][k]));
+}
+function historyFrame(source){
+ const index=+frame.value;
+ $("frameNote").textContent="Input "+(index+1)+" / 24";
+ const button=$("shots").firstElementChild;
+ button.firstChild.textContent=index===23?"Last input":"Input "+(index+1);
+ button.querySelector("canvas").replaceWith(tile(source,index));
+}
+let currentSource;
+async function draw(){
+ const id=++revision,t=+tick.value,w=world.value,letter=w==="A",a=+age.value;
+ const board=+question.value,q=letter?board*7+a:board;
+ const mark=letter&&$("marks").checked,byAge=mode.value==="age";
+ const start=mode.value==="early"?[2000,4000,4500,6000,8000,10000,12000]:[988000,990000,992000,994000,996000,998000,1000000];
+ const rows=start.map((time,i)=>byAge?[t,board*7+i]:[time,q]);
+ const [source,forecasts,...gallery]=await Promise.all([load(d.cases[w][q]),load(d.images[t][w][q]),...rows.map(([time,j])=>load(d.images[time][w][j]))]);
+ if(id!==revision)return;
+ const target=tile(source,24),shots=$("shots");
+ currentSource=source;shots.replaceChildren();
+ frame.disabled=$("replay").disabled=false;
+ const add=(name,canvas,tags,color)=>{
+    const button=document.createElement("button");
+    button.className="shot";button.style.setProperty("--c",color);
+    const title=document.createElement("span");title.textContent=name;
+    button.append(title,canvas);
+    for(const line of tags){
+      const sub=document.createElement("small");sub.textContent=line;button.appendChild(sub);
+    }
+    button.onclick=()=>inspect(title.textContent,button.querySelector("canvas"),target);
+    shots.appendChild(button);
+ };
+ add("Last input",tile(source,23),[letter?"Age "+a:"History"],"#435a71");
+ add("True +"+d.horizon[w],target,["Target"],"#435a71");
+ d.names.forEach((name,i)=>{
+    const bits=letter?d.flags[t][i][q]:undefined;
+    const tags=letter?[boardCount(bits)+" here",pct(d.ages[t][i][a])+" at age "+a]:motionScores(t,w,i);
+    add(name,tile(forecasts,i,mark?bits:undefined),tags,d.colors[i]);
+ });
+ historyFrame(source);
+ $("hint").textContent=letter?"Each age score includes all 128 boards. Counts out of 16 refer only to this board.":
+   "The percentages below each prediction use all open "+w+" cases.";
+ $("stripTitle").textContent=byAge?"Timing of the letter shift":"One question across visits";
+ $("stripNote").textContent=byAge?
+  "At age 0 the letters just shifted. At age 6 they move next tick. The final input and +7 target stay fixed. Choose an age to inspect it. Percentages use 128 boards.":
+  "Select a checkpoint to inspect it above. Percentages use "+(letter?"128 boards at age "+a:"all open "+w+" cases")+".";
+ const strip=$("gallery");strip.replaceChildren();
+ rows.forEach(([time,j],r)=>{
+   const button=document.createElement("button");
+   button.setAttribute("aria-pressed",String(byAge?r===a:time===t));
+   button.textContent=byAge?"Age "+r:short(time);
+   if(!byAge){
+     const note=document.createElement("small");
+     note.textContent=time===4500?"In Breakout":d.captions[checks.indexOf(time)].slice(6);button.append(note);
+   }
+   d.names.forEach((name,i)=>{
+     const score=letter?pct(d.ages[time][i][j%7]):motionScores(time,w,i).join(" · ");
+     const label=document.createElement("small");label.style.color=d.colors[i];label.textContent=name;
+     const result=document.createElement("small");result.textContent=score;
+     button.append(tile(gallery[r],i,mark?d.flags[time][i][j]:undefined),label,result);
+   });
+   button.onclick=()=>{stop();if(byAge){age.value=r;draw()}else choose(time)};
+   strip.appendChild(button);
+ });
+}
+function choose(t){
+ tick.value=t;slider.value=tick.selectedIndex;
+ const i=tick.selectedIndex;
+ $("prev").disabled=i===0;$("next").disabled=i===checks.length-1;
+ $("caption").textContent="Tick "+fmt(t)+" · "+d.captions[i];
+ $("intervals").textContent="Check "+(i+1)+" / "+checks.length+(i?" · +"+fmt(t-checks[i-1])+" ticks from previous":" · Common start");
+ for(const el of $("jumps").children)el.setAttribute("aria-pressed",String(+el.dataset.t===t));
+ period.value="selected";
+ if(!inRange(t))range.selectedIndex=0;
+ graph();readings();visits();return draw();
+}
+function step(i){stop();choose(checks[i])}
+$("prev").onclick=()=>step(tick.selectedIndex-1);
+$("next").onclick=()=>step(tick.selectedIndex+1);
+tick.onchange=()=>step(tick.selectedIndex);
+slider.oninput=()=>step(+slider.value);
+$("jumps").onclick=e=>{if(e.target.dataset.t){stop();choose(+e.target.dataset.t)}};
+$("play").onclick=()=>{
+ if(timer){stop();return}
+ if(tick.selectedIndex===checks.length-1)choose(0);
+ $("play").textContent="Ⅱ Pause";
+ timer=setInterval(()=>{choose(checks[tick.selectedIndex+1]);if(tick.selectedIndex===checks.length-1)stop()},850);
+};
+$("replay").onclick=()=>{
+ if(timer){stop();return}
+ frame.value=0;historyFrame(currentSource);$("replay").textContent="Ⅱ Pause";
+ timer=setInterval(()=>{frame.value=+frame.value+1;historyFrame(currentSource);if(+frame.value===23)stop()},130);
+};
+frame.oninput=()=>{stop();historyFrame(currentSource)};
+world.onchange=()=>{
+ stop();questions();skill.value=metric.value=({A:0,Discs:1,Breakout:3})[world.value];graph();visits();draw();
+};
+for(const el of [age,question,mode,$("marks")])el.onchange=()=>{stop();draw()};
+$("close").onclick=()=>zoom.close();
+range.onchange=()=>{stop();if(!inRange(+tick.value))choose(spans[range.selectedIndex][1]);else graph()};
+skill.onchange=graph;period.onchange=readings;metric.onchange=visits;
+$("late").onclick=e=>{
+ if(!e.target.dataset.t)return;
+ stop();const k=+metric.value;world.value=["A","Discs","Discs","Breakout","Breakout"][k];skill.value=k;
+ questions();choose(+e.target.dataset.t);$("examples").scrollIntoView();
+};
+$("cards").onclick=e=>{
+ if(!e.target.dataset.t)return;
+ stop();world.value="Breakout";skill.value=metric.value="3";
+ questions();choose(+e.target.dataset.t);$("examples").scrollIntoView();
+};
+window.addEventListener("resize",graph);
+world.value="Breakout";skill.value=metric.value="3";questions();range.selectedIndex=4;choose(996000);
+</script>
+</body>
+</html>
