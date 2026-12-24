@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VM 00412 · First moves</title>
+<style>
+:root{font-family:system-ui,sans-serif;color:#152f2e;background:#f6f6ef;--deep:#106859;--muted:#46615e;--pale:#e3f0ea;--rule:#d4dfd9;--rust:#a63e21}
+*{box-sizing:border-box}
+body{margin:0;line-height:1.45;font-variant-numeric:tabular-nums}
+body>nav,main,footer{width:min(1190px,95%);margin:auto}
+nav,footer{padding:17px 0;font-size:14px;color:var(--muted)}
+nav{border-bottom:1px solid var(--rule)}
+a{color:var(--deep);font-weight:700;text-underline-offset:.22em}
+nav a{text-decoration:none}
+nav b,.cap{font:700 13px/1.4 ui-monospace,monospace;letter-spacing:.065em;color:var(--deep)}
+h1,h2,h3,p{margin:0}
+h1,h2{letter-spacing:-.04em;line-height:1.15}
+h1{font-size:clamp(30px,4.2vw,51px);margin:24px 0 10px;text-wrap:balance}
+h2{font-size:25px}
+h3{font-size:18px;line-height:1.25}
+p{color:var(--muted)}
+#intro{max-width:980px;margin-bottom:22px}
+.small{font-size:14px}
+.row,.cluster{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.row{justify-content:space-between}
+.panel{border-radius:18px;background:white;border:1px solid var(--rule);padding:20px;margin:14px 0}
+button,select{font:inherit;font-size:14px;font-weight:650;color:inherit;min-height:37px;padding:6px 11px;border:1px solid #b0c3b9;border-radius:9px;background:#fbfcf9;cursor:pointer;max-width:100%}
+button:hover:not(:disabled),select:hover{background:var(--pale);border-color:var(--deep)}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #f1af43;outline-offset:2px}
+button:disabled{opacity:.46;cursor:default}
+button.accent,button.accent:hover:not(:disabled){background:var(--deep);color:white}
+label{font-size:14px;font-weight:650}
+label select{margin-left:4px}
+#legend{font-size:14px;gap:18px;margin:13px 0}
+#legend b:before{content:"";display:inline-block;background:currentColor;width:.8em;height:.8em;border-radius:2px;margin-right:5px}
+#plot{display:flex;gap:5px;align-items:stretch}
+.band{position:relative;background:var(--pale);border-radius:10px;padding:6px}
+.band:nth-child(2){background:#faede3}
+.band:nth-child(3){background:#e8edf2}
+.band>div{font-size:13px;font-weight:700;color:var(--muted);text-align:center}
+.columns{display:grid;gap:0;margin-top:3px}
+.bars{margin:0;background:none;border:1px solid transparent;padding:0 1px 4px;border-radius:6px;min-width:0}
+.bars[aria-pressed=true]{border-color:var(--deep);background:white;box-shadow:inset 0 0 0 1px var(--deep)}
+.bars i{display:flex;align-items:flex-end;justify-content:center;gap:1px;height:112px;padding-top:5px;margin-bottom:5px;background:linear-gradient(to bottom,#b8c9c5 0 1px,transparent 1px 49%,#c8d6d1 49% 50%,transparent 50%);border-bottom:1px solid #a9bdb8}
+.bars em{display:block;min-height:0;flex:1;max-width:26px}
+.bars span{display:block;line-height:1.25;font-size:12px;letter-spacing:-.02em}
+#caption{margin:9px 0 15px}
+#focus{padding:10px 0;border-top:1px solid var(--rule)}
+#moveCheck{display:flex;align-items:center;gap:9px}
+input[type=range]{accent-color:var(--deep);margin:0;min-width:0;flex:1;cursor:pointer;height:30px}
+#levels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+#levels{margin-top:9px}
+.level{border-left:4px solid var(--tone);padding:4px 8px 4px 12px;background:#f6f8f6;border-radius:4px}
+.level b{font-size:15px;color:var(--tone)}
+.level strong{font-size:25px;letter-spacing:-.04em}
+.level p{font-size:13px}
+#subset{margin-top:8px}
+.level{padding:11px 14px}
+#readout{margin:12px 0 0}
+#interpret{margin-top:14px;padding:13px;background:#f6f6ef;border-radius:10px}
+#watch{display:grid;grid-template-columns:23% 27% 1fr;gap:22px;margin:20px 0 10px}
+canvas{display:block;width:100%;image-rendering:pixelated;border-radius:4px}
+#board canvas{max-width:238px;margin:10px auto}
+#board,#patches{text-align:center}
+#patches{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
+#patches>div{padding:5px 3px;font-size:13px;border-radius:6px}
+#patches canvas{max-width:46px;margin:2px auto}
+#patches .winner{color:#0a5449;background:#dceee7}
+#calls{display:grid;grid-template-columns:1fr;gap:8px}
+.call{border-radius:9px;background:#f4f7f4;padding:14px}
+.call strong{font-size:21px}
+.call p{font-size:14px}
+.ok,.bad{padding:3px 9px;border-radius:6px;color:#0f5e52;background:#dbefe6;font-weight:700}
+.bad{background:#fff0e7;color:#943519}
+table{width:100%;border-collapse:collapse;margin:18px 0;font-size:15px}
+th,td{text-align:right;padding:8px;border-bottom:1px solid var(--rule)}
+th{font-weight:650;color:var(--muted)}
+th:first-child,td:first-child{text-align:left}
+tr.chosen{background:var(--pale)}
+#layers button{background:none;border:0;padding:0;min-height:24px;color:var(--deep);text-decoration:underline;text-underline-offset:3px}
+details{margin-top:15px}summary{font-weight:bold;color:var(--deep);cursor:pointer}
+#confusion td:empty{background:#f5f7f6}
+#results{margin:12px 0;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#results>p{border-radius:10px;background:#f2f6f2;padding:13px}
+#results b{display:block;color:#173e3d}
+@media(max-width:920px){
+ #watch{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+ #calls{grid-column:1/-1;grid-template-columns:repeat(3,minmax(0,1fr))}
+ #plot{display:grid}
+ .bars i{height:65px}
+ .call{padding:10px}
+ .level strong{font-size:21px}
+}
+@media(max-width:680px){
+ .panel{padding:12px}
+ #levels,#calls,#results{grid-template-columns:1fr;gap:6px}
+ .level{padding:6px 10px}
+ table{font-size:12px}td,th{padding:6px 2px}
+ #layers button{font-size:12px}
+ #watch{gap:12px}
+ .small{font-size:13px}
+ h2{font-size:21px}
+ #legend{gap:8px}
+ .cluster{gap:6px}
+}
+@media(max-width:490px){
+ #watch{grid-template-columns:1fr}
+ #board canvas{max-width:183px}
+ #patches{max-width:270px;margin:auto;width:100%}
+ #layers td:nth-child(5),#layers th:nth-child(5){display:none}
+ .bars span{font-size:11px}
+ #moveCheck{gap:5px}
+ .row{gap:6px}
+}
+</style>
+</head>
+<body id="top">
+<nav class="row"><b>VM 00412 / CURSOR WORLD</b><div class="cluster"><a href="#measure">Scores</a><a href="#trial">Boards</a><a href="#signals">Layers</a></div></nav>
+<main>
+<h1>Can we still read the intended direction?</h1>
+<p id="intro">Native is the frozen predictor’s command from five squares. Fixed uses a linear classifier fitted at 100k. Refit uses one fitted at the selected check. Both try to predict the teacher’s first move. Neither classifier controls the cursor.</p>
+<section class="panel" id="measure">
+<div class="row"><h2>Balanced accuracy</h2>
+<div class="cluster"><label>Method<select id="arm"></select></label><label>Signal<select id="signal"></select></label></div></div>
+<div id="legend" class="cluster"></div>
+<div id="plot"></div>
+<p class="small" id="caption">Each teacher direction counts for 25%, regardless of how often it occurs. Bars run from 0 to 100%. Select a check to see the same boards. Labels count updates within each phase. Checks are evenly spaced.</p>
+<div class="row" id="focus"><div id="moveCheck">
+<button id="prev" aria-label="Earlier check">←</button>
+<select id="stage" aria-label="Training check"></select>
+<button id="next" aria-label="Later check">→</button>
+</div><p id="tick" class="small"></p></div>
+<div id="levels"></div>
+<p id="readout" class="small"></p>
+<p id="interpret" class="small"></p>
+</section>
+<section class="panel" id="trial">
+<div class="row"><h2>Inspect one decision</h2><div class="cluster">
+<select id="filter" aria-label="Filter starts"><option value="all">All starts</option><option value="different">Disagreement</option><option value="U">Teacher up</option><option value="D">Teacher down</option><option value="L">Teacher left</option><option value="R">Teacher right</option></select>
+<button id="back" aria-label="Previous start">←</button><select id="sample" aria-label="Held-out board"></select>
+<button id="forward" aria-label="Next start">→</button></div></div>
+<p id="label" class="cap" style="margin-top:12px"></p>
+<div id="watch"><div id="board"></div><div id="patches"></div><div id="calls"></div></div>
+<p class="small">The teacher moves the cross toward the ring horizontally first. Another move may also shorten the path. Columns show Up, Down, Left, Right and Click. Each contains predicted squares from +1 to +4 and their mean brightness. The highest total wins. Native clicks and exact ties are first-move errors here.</p>
+</section>
+<section class="panel" id="signals">
+<div class="row"><h2>Read the layers</h2><span id="place" class="small"></span></div>
+<p class="small" style="margin-top:10px">The primary signal is L6, the sixth Transformer block. L1–L6 use four future tokens. Norm follows the last block. Vision uses the input alone, and Five means uses the predicted square brightnesses. Select a row to compare its two classifiers.</p>
+<table id="layers"></table>
+<p class="small">Each probe uses 228 separate labeled boards, 57 per direction. Fixed uses the 100k weights and intercept even at P1. Refit trains a separate reader at each check. Shuffles use 32 refits with randomly permuted labels. A refit may learn direction from the board itself.</p>
+<div id="results"></div>
+<p id="rule" class="small"></p>
+<details><summary>Confusion counts on the 180 held-out boards</summary>
+<select style="margin-top:10px" aria-label="Commands to count" id="method"><option value="native">Native</option><option value="locked">Fixed</option><option value="refit">Refit</option></select>
+<table id="confusion"></table><p class="small">Rows are teacher directions. Columns show the selected method’s choice. Diagonal entries count exact matches.</p>
+</details>
+</section>
+</main>
+<footer class="row"><span>Recorded checks · One life per method · No updates here</span><a href="#top">Back to top ↑</a></footer>
+<script id="raw" type="application/json">__DATA__</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id),d=JSON.parse($("raw").textContent);$("raw").remove();
+const arm=$("arm"),signal=$("signal"),sample=$("sample"),filter=$("filter"),stage=$("stage");
+const colors=["#a63e21","#285e95","#106859"],names=["Native","Fixed","Refit"];
+const directions={U:"Up",D:"Down",L:"Left",R:"Right",C:"Click","?":"Tie"};
+const pretty=x=>({vision:"Vision",pixels:"Five means",Norm:"Norm"})[x]||x;
+const label=t=>{
+ const i=d.ticks.Ordinary.indexOf(t);
+ if(t===0)return "P1";
+ if(arm.value==="Fresh"&&t===100000)return "Taught · 100k";
+ return d.phases[i]+" +"+d.labels[i];
+};
+const percent=x=>x.toFixed(1)+"%";
+const row=()=>d.checks[arm.value][stage.value],feat=()=>row().features[signal.value];
+const choices=q=>[row().action[q],feat().fixed[q],feat().new[q]];
+const metrics=r=>[r.native,r.features[signal.value].locked,r.features[signal.value].refit];
+const words=()=>["Native","Fixed · "+pretty(signal.value),"Refit · "+pretty(signal.value)];
+function load(data){
+ const img=new Image();img.src="data:image/png;base64,"+data;return img.decode().then(()=>img)
+}
+const boards=load(d.boards);let tiles,atlas,version=0;
+for(const a of d.arms)arm.add(new Option(d.names[a],a));
+for(const f of d.features)signal.add(new Option(pretty(f),f));signal.value="L6";
+function graph(){
+ $("legend").innerHTML=words().map((s,i)=>'<b style="color:'+colors[i]+'">'+s+'</b>').join("");
+ const root=$("plot");root.replaceChildren();
+ const ticks=d.ticks[arm.value];
+ for(const phase of ["Initial","Away","Return"]){
+  const group=ticks.filter(t=>d.phases[d.ticks.Ordinary.indexOf(t)]===phase);
+  if(!group.length)continue;
+  const band=document.createElement("div");band.className="band";band.style.flex=group.length+" 1 0";
+  band.innerHTML="<div>"+(arm.value==="Fresh"&&phase==="Initial"?"Taught":phase)+"</div>";
+  const cols=document.createElement("div");cols.className="columns";cols.style.gridTemplateColumns="repeat("+group.length+",minmax(0,1fr))";
+  for(const t of group){
+   const b=document.createElement("button");b.className="bars";
+   b.setAttribute("aria-pressed",+stage.value===t);b.onclick=()=>select(t);
+   const values=metrics(d.checks[arm.value][t]).map(m=>m.balanced);
+   b.title=label(t)+" · "+values.map((v,i)=>names[i]+" "+percent(v)).join(" · ");
+   b.setAttribute("aria-label",b.title);
+   b.innerHTML="<i>"+values.map((v,i)=>'<em style="background:'+colors[i]+';height:'+v+'%"></em>').join("")+"</i><span>"+d.labels[d.ticks.Ordinary.indexOf(t)]+"</span>";
+   cols.append(b);
+  }
+  band.append(cols);root.append(band);
+ }
+}
+function results(){
+ const checks=d.checks[arm.value],after=checks[300000],el=$("results");el.replaceChildren();
+ if(!after){$("rule").textContent="Fresh skips the first 31 updates at the Discs switch while waiting for a complete new window. It has no 300k test.";return}
+ const initial=checks[0].features.L6,base=checks[100000].features.L6,late=after.features.L6;
+ const a=late.locked.balanced,b=late.refit.balanced;
+ const fixed=a>=80&&a>=base.locked.balanced-10&&a>=initial.locked.balanced+10;
+ const vision=after.features.vision.refit.balanced;
+ const newFit=b>=initial.refit.balanced+10&&b>=vision+10&&b>late.null_max;
+ const delta=x=>(x>=0?"+":"")+x.toFixed(1);
+ el.innerHTML="<p><b>Fixed L6 after 200k away · "+(fixed?"Passed":"Missed")+"</b>"+percent(a)+" · "+delta(a-base.locked.balanced)+" points vs taught and "+delta(a-initial.locked.balanced)+" vs P1.</p>"+
+ "<p><b>Refit L6 after 200k away · "+(newFit?"Passed":"Missed")+"</b>"+percent(b)+" · "+delta(b-initial.refit.balanced)+" points vs P1 and "+delta(b-vision)+" vs vision. Best shuffle "+percent(late.null_max)+".</p>";
+ $("rule").textContent="These two checks always refer to L6 at 300k total. Fixed needs at least 80%, no more than ten points lost and a gain of ten over P1. Refit must beat P1 and vision by at least ten points and exceed every shuffle. These checks alone cannot establish navigation skill.";
+}
+function counts(){
+ const which=$("method").value,m=which==="native"?row().native:feat()[which];
+ $("confusion").innerHTML="<tr><th>True</th>"+Object.values(directions).map(s=>"<th>"+s+"</th>").join("")+"</tr>"+
+ m.confusion.map((arr,i)=>"<tr><th>"+directions["UDLR"[i]]+"</th>"+arr.map((n,j)=>"<td>"+(i===j?"<b>"+n+"</b>":n)+"</td>").join("")+"</tr>").join("");
+}
+function update(){
+ graph();counts();results();const r=row(),f=feat(),t=+stage.value;
+ $("prev").disabled=stage.selectedIndex===0;$("next").disabled=stage.selectedIndex===stage.length-1;
+ $("tick").textContent=t.toLocaleString("en-US")+" total updates · 180 boards";
+ $("levels").innerHTML=metrics(r).map((m,i)=>'<div class="level" style="--tone:'+colors[i]+'"><div class="row"><b>'+words()[i]+'</b><strong>'+percent(m.balanced)+'</strong></div><p>'+m.correct+' exact · '+m.closer+' closer</p></div>').join("");
+ $("readout").textContent="This signal’s shuffled labels averaged "+percent(f.null_mean)+" and peaked at "+percent(f.null_max)+". The chart gives equal weight to each direction. Counts give equal weight to each board.";
+ $("interpret").textContent="Separately, the original predictor clicked the first ring in 12 steps on "+r.hits+" / 180 boards ("+percent(100*r.hits/180)+"). Only Native played those trials.";
+ $("place").textContent=d.names[arm.value]+" · "+label(t);
+ $("layers").innerHTML="<tr><th>Signal</th><th>Fixed</th><th>Refit</th><th>Shuffle<br>mean</th><th>Shuffle<br>max</th></tr>"+
+ d.features.map(k=>{
+  const p=r.features[k];
+  return '<tr class="'+(signal.value===k?"chosen":"")+'"><td><button data-layer="'+k+'">'+pretty(k)+'</button></td>'+[p.locked.balanced,p.refit.balanced,p.null_mean,p.null_max].map(v=>"<td>"+percent(v)+"</td>").join("")+"</tr>"
+ }).join("");
+ for(const b of $("layers").querySelectorAll("button"))b.onclick=()=>{signal.value=b.dataset.layer;refresh()};
+}
+function tile(img,x,y,side){
+ const c=document.createElement("canvas");c.width=c.height=side;c.getContext("2d").drawImage(img,x,y,side,side,0,0,side,side);return c;
+}
+function paint(){
+ const q=+sample.value,c=q%12,b=Math.floor(q/12);
+ $("back").disabled=sample.selectedIndex===0;$("forward").disabled=sample.selectedIndex===sample.length-1;
+ $("label").textContent=d.names[arm.value]+" · "+label(+stage.value)+" · "+pretty(signal.value);
+ $("board").innerHTML="<b>Teacher · "+directions[d.targets[q]]+"</b>";
+ $("board").append(tile(atlas,64*c,64*b,64));
+ const commands=choices(q);
+ $("patches").replaceChildren();
+ for(let k=0;k<5;k++){
+  const item=document.createElement("div"),ch="UDLRC"[k];item.innerHTML="<b>"+ch+"</b>";let sum=0;
+  if(ch===commands[0])item.className="winner";
+  for(let j=0;j<4;j++){
+   const part=tile(tiles,40*c+8*k,32*b+j*8,8),px=part.getContext("2d").getImageData(0,0,8,8).data;
+   for(let h=0;h<px.length;h+=4)sum+=px[h];
+   item.append(part)
+  }
+  item.append((sum/256).toFixed(1));item.title=directions[ch]+" · "+sum/256;$("patches").append(item)
+ }
+ $("calls").innerHTML=commands.map((ch,i)=>{
+  const match=ch===d.targets[q];
+  return '<div class="call"><div class="row"><b style="color:'+colors[i]+'">'+words()[i]+'</b><span class="'+(match?"ok":"bad")+'">'+(match?"Match":"Different")+'</span></div><strong>'+directions[ch]+'</strong></div>'
+ }).join("");
+}
+function starts(){
+ const old=+sample.value;sample.replaceChildren();
+ for(let q=0;q<180;q++)if(filter.value==="all"||filter.value===d.targets[q]||(filter.value==="different"&&new Set(choices(q)).size>1))sample.add(new Option("Start "+(q+1),q));
+ if(!sample.length){filter.value="all";starts();$("label").textContent+=" · All three agree on every board";return}
+ if([...sample.options].some(o=>+o.value===old))sample.value=old;
+ paint()
+}
+function refresh(){update();starts()}
+async function select(t){
+ const id=++version;
+ const [grid,sheet]=await Promise.all([boards,load(d.tiles[arm.value][t])]);
+ if(id!==version)return;
+ stage.value=t;atlas=grid;tiles=sheet;refresh()
+}
+function setup(){
+ const old=+stage.value,ts=d.ticks[arm.value];
+ stage.replaceChildren();for(const t of ts)stage.add(new Option(label(t),t));
+ return select(ts.includes(old)?old:arm.value==="Fresh"?100032:300000)
+}
+arm.onchange=setup;stage.onchange=()=>select(+stage.value);signal.onchange=refresh;
+$("prev").onclick=()=>select(+stage.options[stage.selectedIndex-1].value);
+$("next").onclick=()=>select(+stage.options[stage.selectedIndex+1].value);
+$("back").onclick=()=>{sample.selectedIndex--;paint()};$("forward").onclick=()=>{sample.selectedIndex++;paint()};
+sample.onchange=paint;filter.onchange=starts;$("method").onchange=counts;
+stage.add(new Option("",300000));setup();
+</script></body></html>
