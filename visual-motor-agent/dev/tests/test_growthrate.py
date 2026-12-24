@@ -45,6 +45,9 @@ def test_original_and_new_rates_include_both_ends_of_flat_vector(arm):
     else:
         assert (full.lr[NEW] == LR).all() and (original(full.lr) == RATES[arm]).all()
     assert all(p.requires_grad for p in net.blocks[6:].parameters())
+    # Measure one Adam step from a fixed nonzero value. Random embeddings above
+    # two have float32 spacing larger than the tolerance of this absolute check.
+    full.weights.fill_(0.25)
     before = full.weights.clone()
     learner.opt.advance(torch.ones_like(learner.opt.weights),
                         torch.ones_like(learner.opt.mask))
