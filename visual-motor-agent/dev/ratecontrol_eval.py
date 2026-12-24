@@ -20,9 +20,10 @@ import tencontest_open as O
 import tencontest_verify as V
 
 
-def checkpoints(out, follow, arms=ARMS):
+def checkpoints(out, follow, arms=ARMS, saves=None):
     """Either trainer can finish a checkpoint while the other is still learning."""
-    pending = [(out/arm, t) for t in SAVES for arm in arms]
+    saves = SAVES if saves is None else saves
+    pending = [(out/arm, t) for t in saves for arm in arms]
     while pending:
         waiting = []
         for folder, tick in pending:
@@ -38,10 +39,11 @@ def checkpoints(out, follow, arms=ARMS):
         pending = waiting
 
 
-def vector(folder, tick, arms=ARMS):
+def vector(folder, tick, arms=ARMS, saves=None):
     """Both approaches use all weights at inference, regardless of the last write mask."""
     state = json.loads((folder/f"state_{tick}.json").read_text())
-    require(folder.name in arms and tick in SAVES and state["tick"] == tick
+    saves = SAVES if saves is None else saves
+    require(folder.name in arms and tick in saves and state["tick"] == tick
             and state["steps"] == max(0, tick-31), "Wrong open checkpoint clock")
     key = state["weights"]
     require(isinstance(key, str) and re.fullmatch("[0-9a-f]{64}", key), "Invalid weight key")
@@ -50,12 +52,12 @@ def vector(folder, tick, arms=ARMS):
     return E.weights(folder, key)
 
 
-def run(out, predict, verify, truth, copied, follow=False, arms=ARMS):
+def run(out, predict, verify, truth, copied, follow=False, arms=ARMS, saves=None):
     with ThreadPoolExecutor(max_workers=1) as pool:
-        for folder, tick in checkpoints(out, follow, arms):
+        for folder, tick in checkpoints(out, follow, arms, saves):
             path = folder/"forecasts"/f"{tick}_Full.npz"
             path.parent.mkdir(exist_ok=True)
-            weights = vector(folder, tick, arms)
+            weights = vector(folder, tick, arms, saves)
             # Score and compress on CPU while the second model regenerates the same outputs.
             job = pool.submit(E.store, path, predict(weights), truth)
             expected = verify(weights)
@@ -66,7 +68,7 @@ def run(out, predict, verify, truth, copied, follow=False, arms=ARMS):
 
 
 @torch.inference_mode()
-def evaluate(out, vision, follow=False, arms=ARMS):
+def evaluate(out, vision, follow=False, arms=ARMS, saves=None):
     torch.use_deterministic_algorithms(True)
     codec, net = E.initial(vision, "cuda")
     cases = {w: E.base.inputs(codec, w) for w in ("A", "Discs")}
@@ -85,7 +87,7 @@ def evaluate(out, vision, follow=False, arms=ARMS):
                                             verifier.predictor.parameters())
         return V.regenerate(verifier, inputs)
 
-    run(out, predict, verify, truth, copied, follow, arms)
+    run(out, predict, verify, truth, copied, follow, arms, saves)
 
 
 def compare_pilot(pilot, files, tick, row, loss, images):

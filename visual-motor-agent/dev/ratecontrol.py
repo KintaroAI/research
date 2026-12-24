@@ -46,6 +46,11 @@ def inputs(discs, million, pilot):
     movement = json.loads(raw)
     rate = RATES["Random"]*movement["Random"]["first_visit"]/movement["Dense"]["first_visit"]
     require(abs(rate-RATES["Dense"]) < 1.e-17, "Wrong pilot-derived rate")
+    return source_data(discs, million)
+
+
+def source_data(discs, million):
+    """Authenticate P1 and the original vm-00402 recording before using either."""
     _, run, tick, digest = SOURCE[0]
     require(hashlib.sha256((discs/run/f"{tick}.pt").read_bytes()).hexdigest() == digest,
             "Different P1 file")
@@ -65,17 +70,19 @@ def inputs(discs, million, pilot):
     return weights, torch.from_numpy(frames)
 
 
-def snapshot(folder, tick, opt, k):
+def snapshot(folder, tick, opt, k, *, saves=None, audit=None):
+    saves = SAVES if saves is None else saves
+    audit = AUDIT if audit is None else audit
     w = opt.weights.cpu().numpy()
     steps = opt.steps.cpu().numpy()
     mask = np.packbits(opt.mask.cpu().numpy())
     require(np.isfinite(w).all() and steps.dtype == np.int32 and steps.min() >= 0
             and steps.max() <= max(0, tick-31) and steps.sum() == max(0, tick-31)*k,
             "Invalid predictor or optimizer clocks")
-    if tick in AUDIT:
+    if tick in audit:
         arrays(folder/"optimizer"/f"{tick}.npz", weights=w, m=opt.m.cpu().numpy(),
                v=opt.v.cpu().numpy(), steps=steps, mask=mask, rng=torch.cuda.get_rng_state().numpy())
-    if tick in SAVES:
+    if tick in saves:
         key = store(folder/"weights", w)
         # An ordinary clock crosses 65535 just after the short pilot. Keep all 32 bits.
         tmp = folder/"clocks"/f"{tick}.pending"
@@ -96,6 +103,13 @@ def run(out, arm, vision, discs, million, pilot, *, name=None, random_k=None):
         require(arm == "Random" and 0 < random_k < WIDTH, "Invalid random update budget")
         k = random_k
     parent, tape = inputs(discs, million, pilot)
+    fit(out, name, vision, parent, tape, arm, k, RATES[arm], SAVES, AUDIT, FRAMES,
+        dict(pilot=PILOT, million=MILLION))
+
+
+def fit(out, name, vision, parent, tape, arm, k, lr, saves, audit, digest, provenance):
+    """Same sliding-window online learner for any verified tape and save schedule."""
+    require(len(tape) == saves[-1] and saves[0] == 0 and 31 in audit, "Wrong tape schedule")
     folder = out/name
     folder.mkdir(parents=True)
     for part in ("optimizer", "weights", "clocks", "masks"):
@@ -103,22 +117,22 @@ def run(out, arm, vision, discs, million, pilot, *, name=None, random_k=None):
     frames = tape.cuda()
     codec, net = initial(vision, "cuda")
     frozen = {key: x.cpu().clone() for key, x in codec.state_dict().items()}
-    learner = S.Trainer(codec, net, parent.cuda().clone(), arm, lr=RATES[arm], k=k)
+    learner = S.Trainer(codec, net, parent.cuda().clone(), arm, lr=lr, k=k)
     torch.cuda.manual_seed(SEED)
-    info = dict(arm=name, seed=SEED, initial=INITIAL[0], model=codec.cfg, lr=RATES[arm],
-                steps=SAVES, k=k, width=WIDTH, frames_sha256=FRAMES, base_sha256=shared_vision.SHA256,
+    info = dict(arm=name, seed=SEED, initial=INITIAL[0], model=codec.cfg, lr=lr,
+                steps=saves, k=k, width=WIDTH, frames_sha256=digest, base_sha256=shared_vision.SHA256,
                 device=torch.cuda.get_device_name(), torch=str(torch.__version__), cuda=torch.version.cuda,
-                pilot=PILOT, million=MILLION)
+                **provenance)
     archive(folder/"info.json", info, False)
     print(name, info, flush=True)
-    snapshot(folder, 0, learner.opt, k)
-    snapshot(folder, 31, learner.opt, k)
+    snapshot(folder, 0, learner.opt, k, saves=saves, audit=audit)
+    snapshot(folder, 31, learner.opt, k, saves=saves, audit=audit)
     rows = torch.empty((len(frames)-31, 6), device="cuda")
     started = time.monotonic()
-    for t in range(32, END+1):
+    for t in range(32, len(tape)+1):
         rows[t-32].copy_(learner.step(frames[None, t-32:t]))
-        if t in SAVES or t in AUDIT:
-            snapshot(folder, t, learner.opt, k)
+        if t in saves or t in audit:
+            snapshot(folder, t, learner.opt, k, saves=saves, audit=audit)
         if t % 2000 == 0:
             check_base(codec, frozen)
             group = rows[max(0, t-2031):t-31]
