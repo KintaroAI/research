@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VM 00413 · Centering</title>
+<style>
+:root{font-family:system-ui,sans-serif;color:#152f2e;background:#f6f6ef;--deep:#106859;--muted:#46615e;--pale:#e3f0ea;--rule:#d4dfd9;--rust:#a63e21}
+*{box-sizing:border-box}
+body{margin:0;line-height:1.45;font-variant-numeric:tabular-nums}
+body>nav,main,footer{width:min(1190px,95%);margin:auto}
+nav,footer{padding:17px 0;font-size:14px;color:var(--muted)}
+nav{border-bottom:1px solid var(--rule)}
+a{color:var(--deep);font-weight:700;text-underline-offset:.22em}
+nav a{text-decoration:none}
+nav b,.cap{font:700 13px/1.4 ui-monospace,monospace;letter-spacing:.065em;color:var(--deep)}
+h1,h2,h3,p{margin:0}
+h1,h2{letter-spacing:-.04em;line-height:1.15}
+h1{font-size:clamp(30px,4.2vw,51px);margin:24px 0 10px;text-wrap:balance}
+h2{font-size:25px}
+h3{font-size:18px;line-height:1.25}
+p{color:var(--muted)}
+#intro{max-width:980px;margin-bottom:22px}
+.small{font-size:14px}
+.row,.cluster{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.row{justify-content:space-between}
+.panel{border-radius:18px;background:white;border:1px solid var(--rule);padding:20px;margin:14px 0}
+button,select{font:inherit;font-size:14px;font-weight:650;color:inherit;min-height:37px;padding:6px 11px;border:1px solid #b0c3b9;border-radius:9px;background:#fbfcf9;cursor:pointer;max-width:100%}
+button:hover:not(:disabled),select:hover{background:var(--pale);border-color:var(--deep)}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #f1af43;outline-offset:2px}
+button:disabled{opacity:.46;cursor:default}
+button.accent,button.accent:hover:not(:disabled){background:var(--deep);color:white}
+label{font-size:14px;font-weight:650}
+label select{margin-left:4px}
+#legend{font-size:14px;gap:18px;margin:13px 0}
+#legend b:before{content:"";display:inline-block;background:currentColor;width:.8em;height:.8em;border-radius:2px;margin-right:5px}
+#plot{display:flex;gap:5px;align-items:stretch}
+.band{position:relative;background:var(--pale);border-radius:10px;padding:6px}
+.band:nth-child(2){background:#faede3}
+.band:nth-child(3){background:#e8edf2}
+.band>div{font-size:13px;font-weight:700;color:var(--muted);text-align:center}
+.columns{display:grid;gap:0;margin-top:3px}
+.bars{margin:0;background:none;border:1px solid transparent;padding:0 1px 4px;border-radius:6px;min-width:0}
+.bars[aria-pressed=true]{border-color:var(--deep);background:white;box-shadow:inset 0 0 0 1px var(--deep)}
+.bars i{display:flex;align-items:flex-end;justify-content:center;gap:1px;height:128px;padding-top:5px;margin-bottom:5px;background:linear-gradient(to bottom,#b8c9c5 0 1px,transparent 1px 49%,#c8d6d1 49% 50%,transparent 50%);border-bottom:1px solid #a9bdb8}
+.bars em{display:block;min-height:0;flex:1;max-width:26px}
+.bars span{display:block;line-height:1.25;font-size:12px;letter-spacing:-.02em}
+#caption{margin:9px 0 15px}
+#focus{padding:10px 0;border-top:1px solid var(--rule)}
+#moveCheck{display:flex;align-items:center;gap:9px}
+input[type=range]{accent-color:var(--deep);margin:0;min-width:0;flex:1;cursor:pointer;height:30px}
+#levels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+#levels{margin-top:9px}
+.level{border-left:4px solid var(--tone);padding:4px 8px 4px 12px;background:#f6f8f6;border-radius:4px}
+.level b{font-size:15px;color:var(--tone)}
+.level strong{font-size:25px;letter-spacing:-.04em}
+.level p{font-size:13px}
+.level{padding:11px}
+#distribution,#scores{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:12px 0}
+#distribution>div{padding:8px;border-radius:9px;background:#f4f6f2}
+#distribution b{font-size:14px}
+.totals{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px;margin-top:6px;text-align:center}
+.total{background:white;padding:3px 0;border-radius:5px;color:#47615e;font-size:13px}
+.total strong{font-size:18px;display:block;color:#152f2e}
+.total.zero{background:#fce6da}
+#outcome,#native{padding:10px 13px;background:var(--pale);border-radius:8px;margin-top:12px}
+#native{background:#f5f5ed;font-size:14px}
+#example{display:grid;grid-template-columns:minmax(180px,26%) 1fr;align-items:center;gap:25px;margin:12px 0}
+#board{display:block;max-width:266px;width:100%;margin:6px auto 0;image-rendering:pixelated;border-radius:6px}
+#truth{text-align:center}
+table{width:100%;font-size:15px;border-collapse:collapse;margin:13px 0}
+td,th{padding:9px 7px;border-bottom:1px solid var(--rule);text-align:right}
+td:first-child,th:first-child{text-align:left}
+th{color:var(--muted);font-size:14px}
+td.old,td.new{color:#285e95;font-weight:720;background:#e7eff7}
+td.new{color:var(--deep);background:#dceee4}
+#scores>div{padding:8px;text-align:center;font-size:14px;border-radius:9px}
+#scores strong{display:block;font-size:18px}
+.ok{color:#0e564c;background:#dcf0e7}
+.miss{color:#913c1a;background:#fbe9df}
+#jump button{border:none;background:none;padding:0 1px;min-height:28px;color:var(--deep);text-decoration:underline}
+#jump tr.active{background:#eff7f3}
+details{margin-top:14px}summary{font-weight:700;color:var(--deep);cursor:pointer}
+#kind{margin-top:10px}
+@media(max-width:800px){
+ #levels,#distribution{grid-template-columns:1fr;gap:7px}
+ .level{padding:6px 10px}
+ #distribution>div{display:flex;align-items:center;justify-content:space-between}
+ .totals{width:72%;margin:0}
+ #example{grid-template-columns:1fr;gap:6px}
+ #board{max-width:190px}
+ td,th{padding:8px 4px}
+}
+@media(max-width:590px){
+ .panel{padding:13px;border-radius:12px}
+ .small,#native{font-size:13px}
+ h2{font-size:22px}
+ #legend{gap:12px}
+ .bars i{height:90px}
+ .bars span{font-size:11px}
+ #scores{gap:6px}
+ #scores>div{padding:6px 3px}
+ table,th,#jump button{font-size:12px}
+ td,th{padding:6px 2px}
+ #jump td:last-child,#jump th:last-child{display:none}
+ .row,.cluster{gap:7px}
+}
+@media(max-width:380px){
+ table,th,#jump button{font-size:11px}
+ .panel{padding:10px}
+}
+</style>
+</head>
+<body id="top">
+<nav class="row"><b>VM 00413 / CURSOR WORLD</b><div class="cluster"><a href="#measure">Scores</a><a href="#watch">Boards</a><a href="#methods">Methods</a></div></nav>
+<main>
+<h1>One shift for every board</h1>
+<p id="intro">Can the original classifier still tell which way to move? We measured how the sixth Transformer block’s average output changed on 852 unlabeled boards, then shifted every test input back by that difference. The classifier’s weights and intercept stayed frozen.</p>
+<section class="panel" id="measure">
+<div class="row"><h2>Balanced first-move accuracy</h2><select aria-label="Method" id="arm"></select></div>
+<div class="cluster" id="legend"></div>
+<div id="plot"></div>
+<p id="caption" class="small">Bars span 0–100%. All four teacher directions count equally. The predictor saw 100k demonstrations, then 100k updates on Discs and 100k on Breakout. Checks are evenly spaced.</p>
+<div class="row" id="focus">
+<div id="moveCheck"><button id="prev" aria-label="Previous check">←</button><select id="stage" aria-label="Updates away"></select><button id="next" aria-label="Next check">→</button></div>
+<p id="time" class="small"></p>
+</div>
+<div id="levels"></div>
+<p id="outcome"></p>
+<div class="row" style="margin-top:17px"><h3>Predicted directions</h3><p class="small" id="base"></p></div>
+<div id="distribution"></div>
+<p class="small" id="directions"></p>
+<p id="native"></p>
+</section>
+<section class="panel" id="watch">
+<div class="row"><h2>Inspect one start</h2>
+<div class="cluster">
+<select id="filter" aria-label="Select starts"><option value="all">All starts</option><option value="vertical">Teacher up or down</option><option value="gain">Corrected</option><option value="loss">New errors</option><option value="change">Changed direction</option></select>
+<button id="back" aria-label="Previous start">←</button><select id="sample" aria-label="Held-out start"></select><button id="forward" aria-label="Next start">→</button>
+</div></div>
+<p id="label" class="cap" style="margin-top:12px"></p>
+<div id="example">
+<div><h3 id="truth"></h3><canvas id="board" width="64" height="64" aria-label="Held-out cursor and ring"></canvas></div>
+<div>
+<table id="values"></table>
+<p class="small">The highest score wins. Fixed score plus shared offset gives the centered score. Change boards to see how the same offsets affect different inputs. Numbers are rounded for display.</p>
+<div id="scores"></div>
+<p id="actual" class="small"></p>
+</div>
+</div>
+<p class="small">The horizontal-first teacher moves the cross toward the ring. Green answers agree with the teacher. A different answer can also move closer. No direction classifier can click or move the cursor here.</p>
+</section>
+<section class="panel" id="methods">
+<div class="row"><h2>Compare methods</h2><p class="cap" id="when"></p></div>
+<table id="jump"></table>
+<p class="small">Gain measures the change from Fixed to Centered in percentage points. Material improvement requires a gain of at least 10 points. Strong recovery also requires at least 80% and no more than a 10-point gap below Refit. We use unrounded scores.</p>
+<details><summary>How the three readers differ</summary>
+<p><b>Fixed</b> reuses the direction classifier fitted after 100,000 cursor demonstrations.</p>
+<p><b>Centered</b> uses that same classifier. We subtract the current mean of 768 L6 features from the taught mean, then add the resulting vector to every board. This is equivalent to adding the four constants shown above to the old direction scores. We use the same 852 boards for both means, disjoint from all 228 fitting and 180 test boards.</p>
+<p><b>Refit</b> uses the earlier supervised comparison from VM 00412, with the classifier fitted again at each check on 228 labeled boards.</p>
+<p>Methods share one training sequence. All weights contribute to predictions. The random methods updated a fresh fraction of weights each step. Native actions and clicks come from the original trials. These tests measure direction only.</p>
+</details>
+<details><summary>Class confusion on 180 held-out boards</summary>
+<select id="kind" aria-label="Reader for confusion"><option value="locked">Fixed</option><option value="centered" selected>Centered</option><option value="refit">Refit</option><option value="native">Native</option></select>
+<table id="matrix"></table>
+<p class="small">Rows show teacher directions and columns show predictions. Native clicks and ties count as first-move errors.</p>
+</details>
+</section>
+</main>
+<footer class="row"><span>Frozen model outputs · Offline comparison</span><a href="#top">Back to top ↑</a></footer>
+<script id="raw" type="application/json">__DATA__</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id),d=JSON.parse($("raw").textContent);
+$("raw").remove();
+const {arms,ticks,names,colors,words,keys}=d;
+const arm=$("arm"),stage=$("stage"),filter=$("filter"),sample=$("sample");
+const code="UDLRC?",labels=["Up","Down","Left","Right","Click","Tie"];
+const name=c=>labels[code.indexOf(c)],pct=v=>v.toFixed(1)+"%",signed=(v,n=1)=>(v>=0?"+":"")+v.toFixed(n);
+const row=()=>d.checks[arm.value][stage.value],gain=r=>r.centered.balanced-r.locked.balanced;
+const status=r=>r.strong?"Strong":r.material?"Material":"Below 10 pp";
+const totals=m=>labels.slice(0,4).map((_,k)=>m.confusion.reduce((v,c)=>v+c[k],0));
+const stamp=()=>names[arm.value]+" · "+stage.options[stage.selectedIndex].text;
+const atlas=new Image();atlas.src="data:image/png;base64,"+d.atlas;
+for(const a of arms)arm.add(new Option(names[a],a));
+ticks.forEach((t,i)=>stage.add(new Option(i?d.labels[i]+" away":"Taught · 100k",t)));
+stage.value=110000;
+$("legend").innerHTML=words.map((s,j)=>'<b style="color:'+colors[j]+'">'+s+'</b>').join("");
+function graph(){
+ const plot=$("plot");plot.replaceChildren();
+ const band=document.createElement("div");band.className="band";band.style.flex=1;
+ const cols=document.createElement("div");cols.className="columns";cols.style.gridTemplateColumns="repeat(5,minmax(0,1fr))";
+ ticks.forEach((t,i)=>{
+  const r=d.checks[arm.value][t],btn=document.createElement("button");btn.className="bars";
+  btn.onclick=()=>{stage.value=t;update()};
+  btn.setAttribute("aria-pressed",+stage.value===t);
+  btn.title=d.labels[i]+" · "+keys.map((k,j)=>words[j]+" "+pct(r[k].balanced)).join(" · ");
+  btn.setAttribute("aria-label",btn.title);
+  btn.innerHTML="<i>"+keys.map((k,j)=>'<em style="height:'+r[k].balanced+'%;background:'+colors[j]+'"></em>').join("")+"</i><span>"+d.labels[i]+"</span>";
+  cols.append(btn);
+ });
+ band.append(cols);plot.append(band);
+}
+function table(){
+ $("when").textContent=stage.options[stage.selectedIndex].text;
+ $("jump").innerHTML="<tr><th>Method</th><th>Fixed</th><th>Centered</th><th>Gain</th><th>Refit</th><th>Result</th></tr>"+
+ arms.map(a=>{
+  const r=d.checks[a][stage.value];
+  return '<tr class="'+(arm.value===a?"active":"")+'"><td><button data-a="'+a+'">'+names[a]+'</button></td><td>'+pct(r.locked.balanced)+'</td><td>'+pct(r.centered.balanced)+'</td><td>'+signed(gain(r))+'</td><td>'+pct(r.refit.balanced)+'</td><td>'+status(r)+'</td></tr>';
+ }).join("");
+ for(const button of $("jump").querySelectorAll("button"))button.onclick=()=>{arm.value=button.dataset.a;update();$("measure").scrollIntoView()};
+}
+function confusion(){
+ const which=$("kind").value,n=which==="native"?6:4;
+ $("matrix").innerHTML="<tr><th>Teacher</th>"+labels.slice(0,n).map(s=>"<th>"+s+"</th>").join("")+"</tr>"+
+ row()[which].confusion.map((vals,i)=>"<tr><th>"+labels[i]+"</th>"+vals.slice(0,n).map((v,j)=>"<td>"+(i===j?"<b>"+v+"</b>":v)+"</td>").join("")+"</tr>").join("");
+}
+function paint(){
+ const q=+sample.value,r=row(),answer=d.targets[q],cmd=r.choices;
+ $("label").textContent=stamp()+" · Start "+(q+1)+" · "+sample.length+" selected";
+ $("back").disabled=sample.selectedIndex===0;$("forward").disabled=sample.selectedIndex===sample.length-1;
+ $("truth").textContent="Teacher · "+name(answer);
+ $("board").getContext("2d").drawImage(atlas,q%12*64,Math.floor(q/12)*64,64,64,0,0,64,64);
+ $("values").innerHTML="<tr><th>Direction</th><th>Fixed</th><th>Offset</th><th>Centered</th></tr>"+
+ labels.slice(0,4).map((s,i)=>"<tr><th>"+s+"</th>"+[r.before[q][i],r.offset[i],r.after[q][i]].map((v,k)=>{
+  const cls=k===0&&cmd.locked[q]===code[i]?"old":k===2&&cmd.centered[q]===code[i]?"new":"";
+  return '<td title="'+v+'" class="'+cls+'">'+signed(v,4)+'</td>';
+ }).join("")+"</tr>").join("");
+ $("scores").innerHTML=keys.map((k,j)=>'<div class="'+(cmd[k][q]===answer?"ok":"miss")+'">'+words[j]+'<strong>'+name(cmd[k][q])+'</strong></div>').join("");
+ $("actual").textContent="Original predictor’s first command · "+name(cmd.native[q]);
+}
+function starts(){
+ const old=+sample.value,r=row().choices;
+ sample.replaceChildren();
+ const groups={all:[],gain:[],loss:[],change:[],vertical:[]};
+ for(let q=0;q<180;q++){
+  const goal=d.targets[q],before=r.locked[q],after=r.centered[q];
+  groups.all.push(q);
+  if("UD".includes(goal))groups.vertical.push(q);
+  if(before!==after)groups.change.push(q);
+  if(before!==goal&&after===goal)groups.gain.push(q);
+  if(before===goal&&after!==goal)groups.loss.push(q);
+ }
+ for(const o of filter.options)o.disabled=groups[o.value].length===0;
+ if(!groups[filter.value].length)filter.value="all";
+ for(const i of groups[filter.value])sample.add(new Option("Start "+(i+1),i));
+ if(groups[filter.value].includes(old))sample.value=old;
+ paint();
+}
+function update(){
+ const r=row();
+ $("prev").disabled=stage.selectedIndex===0;$("next").disabled=stage.selectedIndex===ticks.length-1;
+ $("time").textContent=(+stage.value).toLocaleString("en-US")+" total updates"+(+stage.value===110000?" · Primary check":"");
+ $("levels").innerHTML=keys.map((k,j)=>'<div class="level" style="--tone:'+colors[j]+'"><div class="row"><b>'+words[j]+'</b><strong>'+pct(r[k].balanced)+'</strong></div><p>'+r[k].correct+' exact · '+r[k].closer+' closer</p></div>').join("");
+ $("outcome").textContent="Centered vs Fixed · "+signed(gain(r))+" percentage points · "+r.gained+" corrected · "+r.lost+" new errors · "+status(r);
+ $("base").textContent="Teacher · "+labels.slice(0,4).map((s,i)=>s+" "+r.locked.confusion[i].reduce((a,b)=>a+b,0)).join(" · ");
+ $("distribution").innerHTML=keys.map((k,j)=>'<div><b style="color:'+colors[j]+'">'+words[j]+'</b><div class="totals">'+totals(r[k]).map((v,i)=>'<span class="total '+(v?"":"zero")+'">'+labels[i]+'<strong>'+v+'</strong></span>').join("")+"</div></div>").join("");
+ const counts=totals(r.centered),vertical=counts[0]+counts[1];
+ $("directions").textContent="The centered reader chose a vertical move on "+vertical+" of 180 boards."+(vertical===0?" With no Up or Down predictions, its balanced accuracy cannot exceed 50%.":"");
+ $("native").textContent="Original predictor · "+pct(r.native.balanced)+" balanced agreement on the first move. It clicked the first ring within 12 moves on "+r.hits+" / 180 boards ("+pct(100*r.hits/180)+"). Only that predictor played.";
+ graph();table();confusion();starts();
+}
+arm.onchange=stage.onchange=update;filter.onchange=starts;sample.onchange=paint;$("kind").onchange=confusion;
+$("back").onclick=()=>{sample.selectedIndex--;paint()};
+$("forward").onclick=()=>{sample.selectedIndex++;paint()};
+$("prev").onclick=()=>{stage.selectedIndex--;update()};
+$("next").onclick=()=>{stage.selectedIndex++;update()};
+atlas.decode().then(update);
+</script></body></html>

@@ -11,6 +11,8 @@ How to work here: [`CLAUDE.md`](CLAUDE.md) · Options, tools and pitfalls by lin
 
 ## Current state (2026-12-24)
 
+[vm-00413](00413-direction-center/README.md) tested a common shift of the final block's activations with no new direction labels. After 10k Discs updates, centered classifiers correctly identified 128–144 of 150 horizontal first directions and 0/30 vertical ones. Balanced accuracy reached 42.7–48%, compared with 80–92% after supervised refitting. No method gained the planned ten points at 200k away. [Inspect starts 2 and 11](/home/user/data/research/visual-motor-agent/exp_00413/comparison.html).
+
 [vm-00412](00412-direction-probe/README.md) tested the first direction on 61 frozen square-command checkpoints. After 10k Discs updates the original last-block classifiers scored 25–31.7% balanced accuracy. New classifiers fitted on 228 labeled boards reached 80–92%. After 200k updates away they fell to 43–52% against 42% from frozen vision alone. Only Random 10% just met the ten-point margin and it clicked 0/180 first targets. [Compare the same board across checkpoints](/home/user/data/research/visual-motor-agent/exp_00412/comparison.html).
 
 [vm-00411](00411-cursor-squares/README.md) replaced letter commands with five squares. After 500 Discs updates Lower LR still clicked 152/180 first targets. After 200k updates away it scored 1/180, then 175/180 after 2k return demonstrations. All methods failed long-term retention. [Compare letters and squares](00411-cursor-squares/images/letters.png) · [Step through the predictions](/home/user/data/research/visual-motor-agent/exp_00411/comparison.html).
@@ -1185,3 +1187,4 @@ takes up first, after the measures.
      features hold; with one hidden layer in the head, the command steers it, and the basic agent aims
      (0.63–0.82 at 50k against 0.45 at birth), without reward or planner. Moving dots delay it by
      20k–30k steps (vm-00010).
+| [00413](00413-direction-center/README.md) | Can unlabeled centering recover the original direction classifier? (task 00428). | Complete, pending tag (2026-12-24) | Four frozen vm-00411 sequences, five checkpoints each. Matching means on 852 unlabeled boards raised 10k balanced accuracy from 25–31.7% to 42.7–48%. No centered reader chose Up or Down at 10k or 200k. The original clicks were separate from this first-move test. |
