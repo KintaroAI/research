@@ -1,6 +1,6 @@
 # vm-00412 · Can we still read the next direction when the cursor loses its way?
 
-**Complete, pending tag · 2026-12-24.** [Plan](../tasks/00427-direction-probe.md) · [Parent experiment](../00411-cursor-squares/README.md) · [Reproduce](Makefile)
+**Complete · 2026-12-24.** Source `exp/vm-00412` · [Plan](../tasks/00427-direction-probe.md) · [Parent experiment](../00411-cursor-squares/README.md) · [Reproduce](Makefile)
 
 **For a while, yes.** After Ordinary trained on Discs for 10,000 updates it clicked just 2 of 180 targets. The classifier fitted to its last block at the end of cursor training now always predicted Right. A new linear classifier reading the same frozen Transformer got the first move right on 147 boards, or 85% after weighting the four directions equally. After 200,000 updates away, that score fell to 43%. A classifier reading the frozen vision model alone already got 42%.
 
@@ -86,6 +86,8 @@ From this directory, with the original RTX 3090 as card 0, the project CPU and G
 export OUT="$(mktemp -d)"
 make test run EVAL_CARD=0
 ```
+
+A clean export of `exp/vm-00412` matched the source manifest and passed 57 tests. We checked the reproduction commands. Starting from the saved vm-00411 weights, the export reproduced every activation file, fitted classifier, prediction, score, chart, viewer and video byte for byte. It did not repeat vm-00411 training.
 
 ## Next
 
