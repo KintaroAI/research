@@ -1,6 +1,6 @@
 # vm-00411 · Do five command squares preserve cursor control?
 
-**Complete, pending tag · 2026-12-24.** [Plan](../tasks/00426-cursor-squares.md) · [Rendering](../dev/square_world.py) · [Vision](../dev/square_vision.py) · [Training](../dev/square_train.py) · [Play](../dev/square_eval.py) · [Pixel check](../dev/square_check.py) · [Training check](../dev/square_verify.py) · [Comparisons](../dev/square_compare.py) · [Media](../dev/square_media.py) · [Makefile](Makefile)
+**Complete · 2026-12-24.** Source `exp/vm-00411` · [Plan](../tasks/00426-cursor-squares.md) · [Rendering](../dev/square_world.py) · [Vision](../dev/square_vision.py) · [Training](../dev/square_train.py) · [Play](../dev/square_eval.py) · [Pixel check](../dev/square_check.py) · [Training check](../dev/square_verify.py) · [Comparisons](../dev/square_compare.py) · [Media](../dev/square_media.py) · [Makefile](Makefile)
 
 **All four square models clicked more targets than their letter counterparts 500 updates after the switch. Three reached their recovery thresholds at earlier checks. All four models lost autonomous control during a long absence. With a lower learning rate the square model clicked 152/180 first targets after 500 Discs updates, 1/180 after 200k updates away and 175/180 after 2k new demonstrations.**
 
@@ -266,6 +266,8 @@ make test run CARD=1 EVAL_CARD=0
 Production used both cards concurrently. Frozen tests consumed only completed snapshots and no training process read a test score. We checked all 1,248,500 updates in the traces, independently reconstructed 28 Adam steps across five runs, verified the lighting patterns and input histories, and checked both paired mask streams and the branch optimizer. We reconstructed 45,936 test trajectories from saved command pixels and verified their feedback histories. Full eight-frame forecasts are also saved for four fixed starts per snapshot. Two inference paths and an independent pixel recount checked the motion forecasts. [Movement](/home/user/data/research/visual-motor-agent/exp_00411/movement.json) and [vision](/home/user/data/research/visual-motor-agent/exp_00411/vision.json) are in the archive.
 
 The archive preserves the original sources and manifests in `src/as-run`. Seven Python files had one trailing empty line removed for publication. We checked that this was the only difference and that their parsed code was identical.
+
+A clean export of `exp/vm-00411` matched the source manifest and passed 131 tests. We checked the reproduction commands. From saved weights, the export reproduced the rollout archives, scores, chart, viewer and video byte for byte. This check did not repeat training.
 
 ## Next
 
