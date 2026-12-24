@@ -1,0 +1,11 @@
+# Task 00433 · Give every cursor model a million more demonstrations
+
+Resume all six [vm-00417](../00417-cursor-width/README.md) predictors at 100,000 demonstrations. Train one million additional updates per predictor, to 1,100,000 total. Keep the exact 1,000,000 total checkpoint as well. The question is whether more practice can turn partial skills into successful play and whether the smallest successful size changes.
+
+Use the same six-by-six game in a 64 × 64 image, five command squares, 24 input and eight output frames, frozen vm-00222 vision and normal learning rate 0.00003. Restore all weights, Adam moments and clocks. Generate the full sequence from the original demonstration and light seeds, check the first 100k against the archived run and train only on the suffix. Preserve histories across the resumption and data chunks. No other worlds, new seeds, new architectures, training on test cases or closed exam. Retain the vm-00417 card assignment.
+
+Score cumulative counts of 100k, 125k, 150k, 200k, 250k, 300k, 400k, 500k, 600k, 750k, 900k, 1M and 1.1M demonstrations. Test the restored models before updating and require exact agreement with their archived forecasts. Use the same 180 held starts, 180 familiar starts and 36 aligned starts without learning. Count the first target clicked within 12 actions, both targets, first commands, moves closer, targets reached and immediate clicks on aligned and unaligned boards. Compare paired starts with each model's own 100k baseline.
+
+Keep the original thresholds. Strong play is 144/180 or more first clicks at the last check. Sustained play requires that score at both 1M and 1.1M. Mark persistent failure within budget for fewer than 18/180 at all three late checks (900k, 1M, 1.1M). Report first observed crossings and later drops, including temporary gains. Compare the time course and smallest tested successful model with the previous study. This is still one sequence per size and one learning rate.
+
+Independently reconstruct the stream, initial state, early and final updates, and frozen gameplay. Prepare an offline comparison and video, verify the report and tagged code, and publish the experiment with the optimizer states available for further continuation.

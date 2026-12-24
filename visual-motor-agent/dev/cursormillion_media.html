@@ -1,0 +1,702 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VM 00418 · A million more demonstrations</title>
+<style>
+:root{font-family:system-ui,sans-serif;color:#152f2e;background:#f6f6ef;--deep:#106859;--muted:#46615e;--pale:#e3f0ea;--rule:#d4dfd9;--rust:#a63e21}
+*{box-sizing:border-box}
+body{margin:0;line-height:1.45;font-variant-numeric:tabular-nums}
+body>nav,main,footer{width:min(1190px,95%);margin:auto}
+nav,footer{padding:17px 0;font-size:14px;color:var(--muted)}
+nav{border-bottom:1px solid var(--rule)}
+a{color:var(--deep);font-weight:700;text-underline-offset:.22em}
+nav a{text-decoration:none}
+nav b,.cap{font:700 13px/1.4 ui-monospace,monospace;letter-spacing:.065em;color:var(--deep)}
+h1,h2,h3,p{margin:0}
+h1,h2{letter-spacing:-.04em;line-height:1.15}
+h1{font-size:clamp(30px,4.2vw,51px);margin:24px 0 10px;text-wrap:balance}
+h2{font-size:25px}
+h3{font-size:18px;line-height:1.25}
+p{color:var(--muted)}
+#intro{max-width:980px;margin-bottom:22px}
+.small{font-size:14px}
+.row,.cluster{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.row{justify-content:space-between}
+.panel{border-radius:18px;background:white;border:1px solid var(--rule);padding:20px;margin:14px 0}
+button,select{font:inherit;font-size:14px;font-weight:650;color:inherit;min-height:37px;padding:6px 11px;border:1px solid #b0c3b9;border-radius:9px;background:#fbfcf9;cursor:pointer;max-width:100%}
+button:hover:not(:disabled),select:hover{background:var(--pale);border-color:var(--deep)}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #f1af43;outline-offset:2px}
+button:disabled{opacity:.46;cursor:default}
+button.accent,button.accent:hover:not(:disabled){background:var(--deep);color:white}
+label{font-size:14px;font-weight:650}
+label select{margin-left:4px}
+#quick{display:flex;gap:5px;flex-wrap:wrap;margin-top:12px}
+#quick button{min-height:31px;padding:3px 10px;font-size:13px}
+#quick [aria-pressed=true]{background:var(--deep);border-color:var(--deep);color:white}
+#pairs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:12px 0}
+#pairs button{display:flex;gap:5px;flex-wrap:wrap;align-items:center;justify-content:space-between;border-color:var(--rule);font-size:13px}
+#pairs b{font-size:20px;display:block}
+#pairs [aria-pressed=true]{background:var(--pale);border-color:var(--deep)}
+#pairs button:disabled{opacity:.72;background:#eee}
+#watchHead{padding-top:18px;margin-top:18px;border-top:1px solid var(--rule)}
+#buttons input{min-width:130px;flex:1;accent-color:var(--deep);margin:0;cursor:pointer}
+#buttons{margin:14px 0}
+#position{font-size:14px;font-weight:700;min-width:60px;text-align:center}
+#tag{margin:9px 0}
+.card{padding:14px;border:1px solid #d5e0d8;border-top:4px solid var(--tone);border-radius:12px;background:#f6f8f6}
+.card h3{color:var(--tone);font-size:21px}
+.card .state{font-size:13px;font-weight:700;color:var(--muted)}
+.images{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin:12px auto;gap:7px;text-align:center}
+.images.extra{grid-template-columns:repeat(3,minmax(0,1fr))}
+.images div{font-weight:700;color:var(--muted);font-size:12px}
+canvas{image-rendering:pixelated;display:block;aspect-ratio:1;width:100%}
+.images canvas{border-radius:5px;max-width:185px;margin:4px auto}
+.action{padding:9px;border-radius:8px;background:white;text-align:center;margin:9px auto}
+.action strong{font-size:19px}
+.action p{font-size:14px}
+.squares{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;font-size:14px}
+.squares>div{padding:5px;text-align:center;background:white;border-radius:6px}
+.squares .winner{background:#dbebe5;color:#11574c}
+.squares span{display:block;height:7px;margin:4px auto;background:#d9e3de;border-radius:5px}
+.squares i{display:block;background:#728780;height:7px;border-radius:5px}
+.winner i{background:var(--deep)}
+.squares b{display:block}
+.squares .number{font-weight:600;font-size:13px}
+.squares canvas{max-width:44px;margin:3px auto;border-radius:2px}
+#crops{margin-top:15px}
+#crops input{accent-color:var(--deep)}
+.timeline{display:flex;gap:5px;flex-wrap:wrap;margin:10px 0}
+.timeline button{padding:1px;min-width:26px;min-height:27px;font-size:13px;border-radius:6px}
+.timeline .success{background:#ffdb9c}
+.timeline .selected{box-shadow:0 0 0 2px var(--deep);background:var(--deep);color:white}
+.final{font-size:14px}
+.key{font-size:14px;margin-top:12px}
+#detail{margin-top:12px}
+table{width:100%;border-collapse:collapse;margin:12px auto}
+td,th{text-align:right;padding:7px 6px;border-bottom:1px solid var(--rule);font-size:14px}
+td:first-child,th:first-child{text-align:left}
+th{color:var(--muted)}
+details{margin-top:12px}
+summary{font-weight:700;color:var(--deep);cursor:pointer}
+@media(max-width:820px) and (min-height:530px){
+ #buttons{background:white;position:sticky;top:0;z-index:2;padding:6px 0;border-bottom:1px solid var(--rule)}
+}
+@media(max-width:590px){
+ h2{font-size:22px}
+ .row,.cluster{gap:7px}
+ .panel{padding:11px;border-radius:12px}
+ .key,.small{font-size:13px}
+ #buttons input{order:4;flex-basis:calc(100% - 75px)}
+ #position{order:5}
+ button,select{padding:6px 8px}
+ .card{padding:10px}
+ .squares{gap:3px}
+ .squares div{padding:2px}
+ .squares .number{font-size:12px}
+ .images{gap:4px}
+ .images div{font-size:11px}
+ #pairs b{font-size:17px}
+}
+#summary td:first-child strong{display:block;font-size:16px}
+#summary small{font-size:13px;color:var(--muted)}
+#summary td{font-weight:650}
+#summary td small{font-weight:450}
+#summary tr:nth-child(2),#detail tr:nth-child(2){background:#eaf2fa}
+#summary tr:last-child,#detail tr:last-child{background:#f4f6f5}
+#summary th{white-space:nowrap}
+#summary td b{font-weight:750}
+#selection{justify-content:flex-start;margin-top:18px;gap:10px}
+#selection select{font-size:15px;min-width:150px}
+#selection .tip{font-size:14px;color:var(--muted)}
+#rates{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px;margin:15px 0}
+#rates button{display:flex;align-items:stretch;flex-direction:column;text-align:left;gap:4px;background:#f6f8f6;border-color:var(--rule);border-top:4px solid var(--tone);border-radius:10px;padding:10px 12px}
+#rates button:first-child{background:#eff4fa}
+#rates button:hover{border-color:var(--tone)}
+#rates button[aria-pressed=true]{box-shadow:0 0 0 1px var(--tone);border-color:var(--tone);background:#fff}
+#rates strong{font-size:26px;color:var(--tone);font-weight:730}
+#rates b{font-size:16px}
+#rates small{font-size:13px;font-weight:500;color:var(--muted)}
+#rates .meter{background:#d9e4df;height:5px;border-radius:5px;overflow:hidden}
+#rates .meter i{display:block;height:100%;background:var(--tone)}
+#rates .tag{font-size:12px;color:var(--tone);font-weight:720;text-transform:uppercase;letter-spacing:.05em}
+#rates .headline{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:4px}
+#shortcuts{margin-top:12px}
+#shortcuts button{font-size:13px;min-height:30px}
+#shortcuts .cap{font-size:12px}
+#games{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:10px auto}
+@media(max-width:850px){#games{grid-template-columns:1fr}}
+#games .state{font-size:14px}
+#games .card h3{font-size:19px}
+#games .card h3 small{font-size:14px;font-weight:520}
+#detail th{text-align:right}
+#detail th:first-child{text-align:left}
+#compareText{color:var(--muted)}
+#notes{margin-top:12px}
+#notes p{margin:8px 0}
+#summary td::before,#detail td::before{display:none}
+#games .card .images div{color:#36544d}
+@media(min-width:1200px){#games .images{min-height:205px}}
+@media(max-width:1010px){
+ .panel{padding:14px}
+ #rates button{padding:8px 9px}
+ #rates b{font-size:15px}
+ #rates small{font-size:12px}
+ #summary td,#summary th{font-size:13px}
+ #selection .tip{width:100%}
+}
+@media(max-width:850px){
+ #games .images{max-width:485px}
+ #summary,#detail,#summary tbody,#detail tbody{display:block}
+ #summary tr,#detail tr{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));padding:8px;border-radius:8px;border:1px solid var(--rule);margin-bottom:6px}
+ #summary tr:first-child,#detail tr:first-child{display:none}
+ #summary td:first-child,#detail td:first-child{grid-column:span 6;display:flex;align-items:center;gap:9px;text-align:left}
+ #summary td,#detail td{padding:3px;font-size:14px;border:none;text-align:left}
+ #summary td::before,#detail td::before{display:block;content:attr(data-k);font-size:12px;font-weight:500;color:var(--muted)}
+ #summary td:first-child::before,#detail td:first-child::before{display:none}
+ #rates{gap:5px}
+ #rates button{padding:7px}
+ #rates strong{font-size:21px}
+ #rates b{font-size:13px}
+ #pairs{grid-template-columns:1fr 1fr}
+}
+@media(max-width:710px){
+ #rates{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+ #rates button:first-child{grid-column:span 2}
+ #rates strong{font-size:21px}
+ #rates b{font-size:15px}
+ #rates small{display:inline-block}
+ #summary tr,#detail tr{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:5px}
+ #summary td:first-child,#detail td:first-child{grid-column:span 3}
+ #summary td,#detail td{padding:2px}
+ #selection select{min-width:85px}
+}
+@media(max-width:590px){
+ .panel{padding:11px}
+ #games .card h3{font-size:17px}
+ #games .card h3 small{font-size:13px}
+ #games .state{font-size:13px}
+ #selection{gap:6px}
+ #selection select{font-size:14px;padding:5px}
+ #inspect .row h2{width:100%}
+ #pairs button{font-size:12px}
+}
+@media(min-width:591px){.short{display:none}}
+@media(max-width:385px){
+ #rates b{font-size:14px}
+ #rates small,#rates .tag{font-size:11px}
+ #summary td,#detail td{font-size:12px}
+ #summary td::before,#detail td::before{font-size:11px}
+ #selection select{font-size:13px}
+ #pairs button{padding:5px}
+}
+#findings{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0}
+#findings article{background:#e7f2ed;padding:15px;border-radius:10px}
+#findings article:last-child{background:#f9efe7}
+#findings article:last-child b{color:var(--rust)}
+#findings b{font-size:25px;color:var(--deep)}
+#findings p{font-size:14px}
+#matrix{display:grid;grid-template-columns:72px repeat(13,minmax(0,1fr));gap:5px;margin:12px 0}
+#matrix b{font-size:14px;text-align:center;align-self:center}
+#matrix button{cursor:pointer;border:none;font-size:14px;font-weight:710;text-align:center;border-radius:6px;line-height:1.15;padding:6px 0}
+#matrix button:hover{outline:2px solid #152f2e;outline-offset:1px}
+#matrix .high{background:#106859;color:white}
+#matrix .mid{background:#e2f0e9}
+#matrix .low{background:#fbe9df;color:#a13918}
+#matrix .active{box-shadow:inset 0 0 0 2px #1a3e35}
+#matrix .high.active{box-shadow:inset 0 0 0 2px #ffcd77}
+#matrix .test{color:var(--muted);font-size:13px}
+#metrics{font-size:14px;color:var(--muted)}
+#rates{grid-template-columns:repeat(6,minmax(0,1fr))}
+#rates .tag{font-size:14px}
+#view{font-size:15px;margin-top:10px}
+#basis{font-weight:620;background:#eef4f0;font-size:14px;padding:11px;margin-top:10px;border-radius:6px}
+#sample{max-width:150px}
+#summary td:first-child{min-width:74px}
+#detail td:first-child{font-weight:700}
+#summary td,#summary th,#detail td,#detail th{font-size:14px}
+#tracker{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:16px}
+#tracker .small{color:var(--muted)}
+@media(max-width:950px){
+ #rates{grid-template-columns:repeat(3,minmax(0,1fr))}
+ #rates button:first-child{grid-column:span 1}
+ #matrix{gap:4px}
+ #matrix button,#matrix b{font-size:12px}
+ #findings article{padding:11px}
+ #findings b{font-size:20px}
+ #findings p{font-size:13px}
+}
+@media(max-width:850px){
+ #summary tr,#detail tr{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:5px}
+ #summary td:first-child,#detail td:first-child{grid-column:span 3}
+}
+@media(max-width:710px){
+ #matrix{grid-template-columns:48px repeat(6,minmax(0,1fr));gap:3px}
+ #matrix button{font-size:12px;min-height:32px}
+ #findings{grid-template-columns:1fr;gap:6px}
+ #findings article{display:flex;gap:10px;align-items:center;justify-content:space-between}
+ #findings b{font-size:18px;min-width:69px}
+ #findings p{max-width:70%;text-align:right}
+}
+@media(max-width:535px){
+ #rates{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #matrix{grid-template-columns:36px repeat(6,minmax(0,1fr));gap:3px}
+ #matrix button,#matrix b,#matrix .test{font-size:11px}
+ #summary td,#detail td{font-size:13px}
+ #metrics{font-size:13px}
+}
+@media(max-width:430px){
+ #matrix{grid-template-columns:30px repeat(6,minmax(0,1fr));gap:2px}
+ #matrix button,#matrix b,#matrix .test{font-size:10px}
+ #matrix button{min-height:30px;border-radius:4px}
+ #matrix .active{box-shadow:inset 0 -3px 0 #152f2e}
+ #matrix .high.active{box-shadow:inset 0 -3px 0 #ffcd77}
+ #summary td,#detail td{font-size:12px}
+}
+@media(max-width:370px){#matrix button{font-size:9px}}
+#findings{grid-template-columns:repeat(4,minmax(0,1fr))}
+#findings article:last-child{background:#e4eef9}
+#findings article:last-child b{color:#285e95}
+#tracker label select{margin-top:0}
+#tracker{margin-bottom:12px}
+#against{font-size:15px;font-weight:650;color:#285e95}
+#paired th,#commands th{font-size:14px}
+#paired td,#commands td{font-size:14px}
+#paired button{color:var(--deep);font-size:14px;min-height:33px}
+#paired td:first-child,#commands td:first-child{font-weight:700}
+#paired .delta{font-weight:680;color:#285e95}
+#paired .gain{font-weight:680;color:var(--deep)}
+#paired .loss{font-weight:680;color:var(--rust)}
+#paired .mine{background:#f1f7f3}
+#paired td:nth-child(7){font-size:13px}
+#commands td{min-width:31px}
+#commands tr:nth-child(even){background:#f4f7f6}
+#commands .peak{background:#ddebe4;color:#165b4d;font-weight:730}
+#commands .opening{text-align:right;padding-left:9px;border-left:1px solid var(--rule)}
+#badges{background:#f9efe7;border-radius:9px;padding:12px;font-size:14px;color:#683825}
+#compareControls{margin:8px 0 14px}
+#paired .narrow,#commands .narrow{display:none}
+#commands {margin-bottom:8px}
+#commands tr:first-child th{font-size:13px}
+#pairs button:disabled{color:#536364}
+@media(max-width:1190px){#matrix button,#matrix b,#matrix .test{font-size:13px}}
+@media(max-width:1090px){#matrix{grid-template-columns:60px repeat(6,minmax(0,1fr))}#matrix button{min-height:31px}}
+@media(max-width:850px){
+ #findings{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #paired th,#commands th,#paired td,#commands td,#paired button{font-size:13px}
+ #paired button{padding:4px 5px}
+}
+@media(max-width:710px){
+ #findings{grid-template-columns:1fr}
+ #paired .narrow,#commands .narrow{display:inline}
+ #paired .wide,#commands .wide{display:none}
+ #paired td,#commands td,#paired th,#commands th{padding:6px 3px}
+ #paired td,#commands td,#paired th,#commands th,#commands tr:first-child th,#paired button{font-size:12px}
+ #matrix{grid-template-columns:45px repeat(6,minmax(0,1fr));gap:3px}
+ #matrix button,#matrix b,#matrix .test{font-size:12px}
+ #commands td{min-width:0}
+ #tracker{align-items:flex-start}
+ #tracker label{display:flex;justify-content:space-between;align-items:center;width:100%}
+}
+@media(max-width:535px){
+ #matrix{grid-template-columns:37px repeat(6,minmax(0,1fr));gap:3px}
+ #matrix button,#matrix b,#matrix .test{font-size:11px}
+ #commands td,#commands th,#paired td,#paired th{padding:6px 1px}
+ #commands td,#commands tr:first-child th,#paired td,#paired th,#paired button{font-size:11px}
+ #commands .opening{padding-left:3px}
+ #paired .fullonly{display:none}
+ #paired button{padding:3px}
+}
+@media(max-width:430px){
+ #matrix{grid-template-columns:32px repeat(6,minmax(0,1fr));gap:2px}
+ #matrix button,#matrix b,#matrix .test{font-size:10px}
+ #matrix button{border-radius:4px}
+ #paired td,#paired th,#paired button,#commands td,#commands tr:first-child th{font-size:10px}
+}
+@media(max-width:365px){
+ #matrix button,#matrix b,#matrix .test{font-size:9px}
+ #paired td,#paired th,#paired button,#commands td,#commands tr:first-child th{font-size:9px}
+}
+</style>
+</head>
+<body id="top">
+<nav class="row"><b>VM 00418 / CURSOR WORLD</b><div class="cluster"><a href="#learn">Learning</a><a href="#sizes">Milestones</a><a href="#inspect">Replay</a><a href="#tables">Skills</a></div></nav>
+<main>
+<h1>A million more cursor demonstrations</h1>
+<p id="intro">We resumed six Transformers at 100,000 demonstrations and trained each for one million more. Every count on this page is cumulative. <b>1M</b> means 900,000 additional updates. <b>1.1M</b> marks the end of the extension.</p>
+<section class="panel" id="learn">
+<div class="row"><h2>Learning across 13 checks</h2><label id="metrics">Score <select id="metric"></select></label></div>
+<p id="metricHelp" class="key"></p>
+<div id="matrix"></div>
+<p class="small">Dark green marks at least 80% and peach marks below 10%. The time gaps vary. Select a cell to replay the model against its own 100k checkpoint.</p>
+<h3 style="margin-top:20px">Smallest tested width with at least 80% first clicks</h3>
+<div id="findings"></div>
+<p class="small">These four summaries always use the first target on 180 held-out boards. Each trial allows 12 decisions. At least 144 successful starts meet the threshold.</p>
+</section>
+<section class="panel" id="sizes">
+<div class="row"><h2>Learning milestones</h2><span class="cap">180 held starts / First clicks</span></div>
+<table id="summary"></table>
+<p class="small">First ≥80% means the first qualifying check from 100k onward. Drop is the first later check below 80%. A dash means that event was never observed. Parameter counts exclude the shared vision model.</p>
+<p id="badges" style="margin-top:12px"></p>
+<details><summary>What stayed the same?</summary>
+<p class="key">Every model kept its own weights, Adam state and input history at resumption. We verified its 100k forecasts against the original width study. Each model continued on the same sequence of demonstrations at a learning rate of 0.00003. Vision stayed frozen.</p>
+<p class="key">Width is the number of features in a token. Each predictor has six blocks and four attention heads. The feed-forward layers are four times the hidden width. Training used the two GPUs shown above. All tests ran on the RTX 3090.</p>
+<p class="key">One sequence per width and one learning rate cannot establish a general minimum size. We measured performance only at the listed checks.</p>
+</details>
+</section>
+<section class="panel" id="inspect">
+<div class="row"><h2>Compare with earlier play</h2>
+<div class="cluster">
+<button id="earlier" aria-label="Previous check">←</button>
+<select id="stage" aria-label="Demonstrations"></select>
+<button id="laterCheck" aria-label="Next check">→</button>
+</div></div>
+<div id="quick"></div>
+<div class="row" id="compareControls"><h3 id="pairedTitle"></h3><span class="cap">Held first clicks</span></div>
+<table id="paired"></table>
+<p class="small">Each row pairs a model with itself on the same starts. A gain is a newly successful first click. A loss is a first click that no longer succeeds. Gap is the change in percentage points. Select a model name for that comparison.</p>
+<div id="tracker">
+<label>Compare <select id="mode"><option value="progress">Same width from 100k</option><option value="cross">Two widths at this check</option></select></label>
+<label>Boards <select id="view"><option value="held">Held out · 180</option><option value="seen">Familiar · 180</option><option value="click">Aligned · 36</option></select></label>
+</div>
+<p id="basis"></p>
+<div id="rates"></div>
+<p class="small">Cards show first clicks at the selected check. Choose a width to replay it from 100k. In two-width mode the cards compare any width with W192.</p>
+<div class="cluster" id="selection">
+<select id="left" aria-label="First model"></select>
+<button id="flip" aria-label="Swap models">⇄</button>
+<select id="right" aria-label="Second model"></select>
+<span id="against"></span><span class="tip" id="compareText"></span>
+</div>
+<div id="pairs"></div>
+<p class="small">Select a group to filter by first-click success. Press it again to see all starts.</p>
+<div class="row" id="watchHead"><h2>Watch the same start</h2><button id="split">First unequal result</button></div>
+<div class="cluster" id="shortcuts"></div>
+<div class="row" style="margin-top:12px"><div class="cluster">
+<select id="group" aria-label="Trial group"></select>
+<button id="back" aria-label="Previous start">←</button>
+<select id="sample" aria-label="Test start"></select>
+<button id="forward" aria-label="Next start">→</button>
+</div><button id="first">Show start 1</button></div>
+<div id="buttons" class="cluster">
+<button id="play" class="accent">▶ Play</button>
+<button id="prev" aria-label="Previous step">←</button><button id="next" aria-label="Next step">→</button>
+<button id="reset">Restart</button>
+<select id="speed" aria-label="Playback speed"><option value="1400">Slow</option><option value="780" selected>Normal</option><option value="350">Fast</option></select>
+<input id="step" type="range" min="0" value="0" aria-label="Decision">
+<span id="position"></span>
+</div>
+<div class="row"><span id="tag" class="cap"></span><span class="small" id="count"></span></div>
+<div id="games"></div>
+<div id="crops"><label><input id="rawTiles" type="checkbox"> Show all four sets of predicted squares</label></div>
+<p class="key"><b>＋</b> Cursor &nbsp; <b>○</b> Ring &nbsp; U, D, L and R move one square. C clicks. The brightest command square wins, based on its mean gray level across forecast frames +1 to +4. A tie spends a decision without moving. The displayed means are rounded.</p>
+<p class="key">Before and After show the simulator. Starts 1 and 2 of the held and familiar board sets include the actual first predicted frame. After clicking a target the model gets 12 more decisions to click the next one. The aligned test ends after one decision.</p>
+<details><summary>How were the video examples chosen?</summary>
+<p class="key" id="selectionRule"></p></details>
+</section>
+<section class="panel" id="tables">
+<div class="row"><h2>Parts of the task</h2><div class="cluster"><span id="where" class="cap"></span><button id="last">Show 1.1M</button></div></div>
+<table id="detail"></table>
+<p class="small">Teacher, Closer, Reached and Both use the 180 held starts. Teacher compares only the first command with the horizontal-first teacher. Closer means the first command reduced distance. Reached counts arriving at the first target in 12 decisions even without a click. Both requires clicking two successive targets.</p>
+<p class="key">Familiar measures first target success on 180 training-eligible starts. Aligned asks for a single click on each of 36 boards with the cursor already on the ring. A successful first movement or an aligned click can coexist with poor completion of the full task.</p>
+<h3 style="margin-top:20px">First command on held starts</h3>
+<table id="commands"></table>
+<p class="small">The first six columns count commands on 180 off-target starts. Shading shows the most frequent command. A question mark means a tie. Off target and Aligned compare immediate click rates on these 180 starts and on 36 starts already covering the target.</p>
+</section>
+</main>
+<footer class="row"><span>Recorded trials · No live model</span><a href="#top">Back to top ↑</a></footer>
+<script id="raw" type="application/json">__DATA__</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id),d=JSON.parse($("raw").textContent);$("raw").remove();
+const {ticks,order}=d,mode=$("mode"),view=$("view"),left=$("left"),right=$("right"),stage=$("stage"),sample=$("sample"),group=$("group"),step=$("step");
+const fmt=t=>t.toLocaleString("en-US"),short=t=>t==null?"—":t===1000000?"1M":t===1100000?"1.1M":t/1000+"k";
+const notes=Object.fromEntries(order.map(a=>[a,fmt(d.arms[a].parameters)+" parameters"]));
+const time=t=>fmt(t)+" total";
+const pct=n=>n.toFixed(1)+"%";
+const metrics={hit:"First click",second:"Both targets",teacher:"Teacher match",closer:"Moved closer",reached:"Reached target",seen:"Familiar boards",click:"Aligned click",off:"Off-target click"};
+const help={hit:"Clicked the first ring within 12 decisions. Each model plays the same 180 held-out starts.",
+ second:"Clicked the first ring in 12 decisions and the next ring in up to 12 more, across 180 held starts.",
+ teacher:"First command matched the teacher on 180 held starts. The teacher moves horizontally first.",
+ closer:"First command reduced the distance to the target across 180 held starts.",
+ reached:"Reached the first target in 12 decisions, with or without a click, across 180 held starts.",
+ seen:"Clicked the first ring within 12 decisions across 180 starts eligible for demonstration.",
+ click:"Clicked immediately on 36 boards where the cursor already covered the ring.",
+ off:"Clicked immediately on 180 held starts where the cursor was away from the ring. A lower rate means fewer premature clicks."};
+const groupFor=k=>["seen","click"].includes(k)?k:"held";
+const rate=(a,t,k="hit")=>{
+ if(k==="off")return 100*d.arms[a].opening[t].C/180;
+ const set=groupFor(k),r=d.arms[a].scores[t][set];
+ return 100*r[set==="held"?k:"hit"]/r.n;
+};
+const boards={held:"Held out",seen:"Familiar",click:"Aligned"};
+const metricForView=()=>view.value==="held"?"hit":view.value;
+const layout=q=>q-d.groups[view.value][0]+1;
+const direction={U:"Up",D:"Down",L:"Left",R:"Right",C:"Click","?":"No action"};
+for(const t of ticks)stage.add(new Option(time(t),t));
+for(const a of order){left.add(new Option(a,a));right.add(new Option(a,a))}
+for(const [k,v] of Object.entries(metrics))$("metric").add(new Option(v,k));
+$("metric").value="hit";
+const load=async src=>{const img=new Image();img.src="data:image/png;base64,"+src;await img.decode();return img};
+const atlas=load(d.atlas);
+let timer=null,state=null,version=0,arms=[],colors=[],labels=[],names={};
+function button(label,fn){
+ const el=document.createElement("button");el.textContent=label;el.onclick=fn;return el;
+}
+function matrix(){
+ const k=$("metric").value,small=window.innerWidth<=1090;
+ $("metricHelp").textContent=help[k];
+ const head=(title,a)=>{
+  const b=document.createElement("b");b.textContent=title;
+  if(a)b.style.color=d.colors[a];else b.className="test";return b;
+ };
+ const cell=(a,t)=>{
+  const score=rate(a,t,k);
+  const pair=[a,a];
+  const b=button(pct(score),()=>jump(t,pair,groupFor(k)));
+  b.title=a+" · "+time(t)+" · "+metrics[k]+" · "+pct(score); b.setAttribute("aria-label",b.title);
+  b.className=(score>=80?"high":score<10?"low":"mid")+(t===+stage.value?" active":"");return b;
+ };
+ const content=[head("Demos")];
+ if(small){
+  content.push(...order.map(a=>head(a,a)));
+  for(const t of ticks)content.push(head(short(t)),...order.map(a=>cell(a,t)));
+ }else{
+  content.push(...ticks.map(t=>head(short(t))));
+  for(const a of order)content.push(head(a,a),...ticks.map(t=>cell(a,t)));
+ }
+ $("matrix").replaceChildren(...content);
+}
+window.addEventListener("resize",matrix);
+function table(id,columns,cells){
+ const row=a=>'<tr><td style="color:'+d.colors[a]+'">'+a+'</td>'+cells(a).map((value,i)=>'<td data-k="'+columns[i]+'">'+value+'</td>').join("")+'</tr>';
+ $(id).innerHTML="<tr><th>Model</th>"+columns.map(k=>"<th>"+k+"</th>").join("")+"</tr>"+order.map(row).join("");
+}
+function summary(){
+ const at=t=>[...order].reverse().find(a=>rate(a,t)>=80)||"None";
+ const cards=[[at(100000),"At 100k · resumed"],[at(1000000),"At 1M total"],[at(1100000),"At 1.1M total"],
+  [[...order].reverse().find(a=>d.arms[a].sustained)||"None","At both 1M and 1.1M"]];
+ $("findings").innerHTML=cards.map(([v,desc])=>'<article><b>'+v+'</b><p>'+desc+'</p></article>').join("");
+ table("summary",["Parameters","GPU","First ≥80%","Drop","At 1M","At 1.1M"],a=>{
+  const r=d.arms[a];
+  return [fmt(r.parameters),["W192","W48","W12"].includes(a)?"4090":"3090",short(r.first80),short(d.drop[a]),pct(rate(a,1000000)),pct(rate(a,1100000))];
+ });
+ $("badges").innerHTML="<b>Below 10% at all three late checks</b> &nbsp; "+(order.filter(a=>d.arms[a].failed).join(", ")||"None")+" &nbsp; · &nbsp; 900k, 1M and 1.1M.";
+ const note=document.createElement("span");note.textContent="In the video";note.className="cap";$("shortcuts").append(note);
+ for(const [t,q,change] of d.shots){
+  const b=button(short(t)+" · Start "+(q+1),()=>jump(t,[d.example,d.example],"held",q,false));
+  b.title=change?d.example+" · First start with a "+(change==="gained"?"gain":"loss"):"Fixed layout";
+  $("shortcuts").append(b);
+ }
+ $("selectionRule").textContent="The video shows held start 1 at all 13 checks. At 1.1M it also shows the first gain and the first loss for "+d.example+" compared with its own 100k checkpoint, when available. This is the smallest tested model at or above 80% at the end, with W192 used if none qualify. Repeated examples appear once.";
+}
+const dual=(long,short)=>'<span class="wide">'+long+'</span><span class="narrow" title="'+long+'">'+short+'</span>';
+function tables(){
+ const t=+stage.value;
+ $("where").textContent=time(t);
+ table("detail",["Teacher","Closer","Reached","Both","Familiar","Aligned"],a=>["teacher","closer","reached","second","seen","click"].map(k=>pct(rate(a,t,k))));
+ $("commands").innerHTML='<tr><th>Model</th><th>U</th><th>D</th><th>L</th><th>R</th><th>C</th><th>?</th><th>'+dual("Off target","Off")+'</th><th>'+dual("Aligned","On")+'</th></tr>'+
+ order.map(a=>{
+  const commands=d.arms[a].opening[t],max=Math.max(...Object.values(commands));
+  return '<tr><td style="color:'+d.colors[a]+'">'+a+'</td>'+[..."UDLRC?"].map(k=>'<td class="'+(commands[k]===max?"peak":"")+'">'+commands[k]+'</td>').join("")+
+   '<td class="opening">'+pct(rate(a,t,"off"))+'</td><td>'+pct(rate(a,t,"click"))+'</td></tr>';
+ }).join("");
+ $("pairedTitle").textContent="100k to "+short(t)+" · Same model";
+ $("paired").innerHTML='<tr><th>Model</th><th>100k</th><th>'+dual("Selected",short(t))+'</th><th>Gains</th><th>Losses</th><th>Both</th><th class="fullonly">Neither</th><th>Gap</th></tr>'+
+ order.map(a=>{
+  const c=d.paired[a][t],delta=rate(a,t)-rate(a,100000);
+  return '<tr class="'+(mode.value==="progress"&&arms[0]===a?"mine":"")+'"><td><button data-a="'+a+'" style="color:'+d.colors[a]+'">'+a+'</button></td><td>'+pct(rate(a,100000))+'</td><td>'+pct(rate(a,t))+'</td><td class="gain">'+c.gained+'</td><td class="loss">'+c.lost+'</td><td>'+c.both+'</td><td class="fullonly">'+c.neither+'</td><td class="delta">'+(delta>0?"+":"")+delta.toFixed(1)+" pp</td></tr>";
+ }).join("");
+ for(const b of $("paired").querySelectorAll("button"))b.onclick=()=>choose(t,"all",0,[b.dataset.a,b.dataset.a],"held");
+}
+function scores(t){
+ const set=view.value;
+ $("basis").textContent=help[metricForView()];
+ $("rates").replaceChildren(...order.map(a=>{
+  const row=d.arms[a].scores[t][set],idx=arms.indexOf(a);
+  const b=button("",()=>choose(t,"all",+sample.value,mode.value==="progress"?[a,a]:["W192",a==="W192"?arms.find(x=>x!=="W192"):a]));
+  b.style.setProperty("--tone",d.colors[a]);b.setAttribute("aria-pressed",idx>=0);
+  const r=rate(a,t,metricForView());
+  b.innerHTML='<span class="headline"><b>'+a+'</b><span class="tag">'+(idx===-1?"":"✓")+'</span></span>'+
+    '<small>'+notes[a]+'</small><strong>'+pct(r)+'</strong><span class="meter"><i style="width:'+r+'%"></i></span>'+
+    '<small>'+row.hit+'/'+row.n+(set==="click"?" clicks":" first · "+row.second+" both")+'</small>';
+  return b;
+ }));
+}
+function crop(img,x,y,size){
+ const can=document.createElement("canvas");can.width=can.height=size;
+ can.getContext("2d").drawImage(img,x,y,size,size,0,0,size,size);
+ return can;
+}
+function board(src,[cursor,target]){return crop(src,64*cursor,64*target,64)}
+const distance=([c,t])=>Math.abs(c%6-t%6)+Math.abs(Math.floor(c/6)-Math.floor(t/6));
+function eventText(row,i){
+ const [cursor,target]=row.b[i],after=row.b[i+1][0],a=row.a[i];
+ if(i+1===row.hit[1])return "Both rings clicked";
+ if(i+1===row.hit[0])return view.value==="click"?"Click succeeded":"First ring clicked";
+ if(a==="?")return "Exact tie";
+ if(a==="C")return "Missed click";
+ if(view.value==="click")return "No click";
+ if(cursor===after)return "Blocked at edge";
+ if(after===target)return "Ready to click";
+ return distance(row.b[i])>distance(row.b[i+1])?"Moved closer":"Moved away";
+}
+function paint(q){
+ if(!state)return;
+ const {rows,tiles,full,grid,count}=state;
+ const now=Math.max(0,Math.min(count-1,q));step.value=now;
+ $("position").textContent=(now+1)+" / "+count;
+ $("prev").disabled=$("reset").disabled=now===0;
+ $("next").disabled=now===count-1;
+ $("play").disabled=count===1;
+ $("games").replaceChildren();
+ rows.forEach((row,j)=>{
+  const i=Math.min(now,row.a.length-1),done=i!==now,command=row.a[i];
+  const card=document.createElement("section");card.className="card";card.style.setProperty("--tone",colors[j]);
+  const label=done?"Ended at "+(i+1):"Step "+(i+1)+" of "+row.a.length;
+  card.innerHTML='<div class="row"><h3>'+arms[j]+' <small> · '+short(times[j])+' total</small></h3><span class="state">'+label+'</span></div>';
+  const pair=document.createElement("div");pair.className=full[j]?"images extra":"images";
+  const pictures=[["Before",board(grid,row.b[i])]];
+  if(full[j])pictures.push(["Forecast +1",crop(full[j],0,i*64,64)]);
+  pictures.push(["After",board(grid,row.b[i+1])]);
+  for(const [label,img] of pictures){
+   const side=document.createElement("div");side.textContent=label;side.append(img);pair.append(side);
+  }
+  card.append(pair);
+  const cols=document.createElement("div");cols.className="squares";
+  const values=row.sums[i],sorted=[...values].sort((a,b)=>b-a),lead=(sorted[0]-sorted[1])/256;
+  for(let k=0;k<5;k++){
+   const col=document.createElement("div"),num=document.createElement("div"),code="UDLRC"[k];
+   col.title=direction[code]+" · "+values[k]+"/256 = "+values[k]/256;
+   if(code===command)col.className="winner";
+   col.innerHTML="<b>"+code+'</b><span><i style="width:'+(values[k]/256/255*100)+'%"></i></span>';
+   if(tiles[j]&&$("rawTiles").checked)for(let f=0;f<4;f++)col.append(crop(tiles[j],k*8,i*32+f*8,8));
+   num.className="number";num.textContent=(values[k]/256).toFixed(2);col.append(num);cols.append(col);
+  }
+  card.append(cols);
+  const action=document.createElement("div");action.className="action";
+  const timeout=view.value!=="click"&&i===row.a.length-1&&!row.hit[1];
+  action.innerHTML="<strong>"+command+" · "+direction[command]+"</strong><p>"+(lead===0?"No lead":"Lead "+lead.toFixed(3))+" · "+eventText(row,i)+(timeout?" · Time out":"")+"</p>";
+  card.append(action);
+  const strip=document.createElement("div");strip.className="timeline";
+  for(const [k,ch] of [...row.a].entries()){
+   const btn=document.createElement("button");btn.textContent=ch;
+   btn.setAttribute("aria-label",labels[j]+", decision "+(k+1)+", "+direction[ch]);
+   if(row.hit.includes(k+1))btn.classList.add("success");
+   if(k===i)btn.classList.add("selected");
+   btn.onclick=()=>{stop();paint(k)};strip.append(btn);
+  }
+  card.append(strip);
+  const note=document.createElement("p");note.className="final";
+  note.textContent="Final result · "+(!row.hit[0]?"No successful clicks":!row.hit[1]?"First click at "+row.hit[0]:"Clicks at "+row.hit.join(" and "));
+  card.append(note);$("games").append(card);
+ });
+}
+function stop(){clearInterval(timer);timer=null;$("play").textContent="▶ Play"}
+function play(){
+ if(!state||state.count<2)return;
+ if(timer){stop();return}
+ if(+step.value===state.count-1)paint(0);
+ $("play").textContent="Pause";
+ timer=setInterval(()=>{paint(+step.value+1);if(+step.value===state.count-1)stop()},+$("speed").value);
+}
+const own=()=>arms[0]===arms[1];
+const pairTimes=t=>own()?[100000,t]:[t,t];
+let times=[];
+function category(t,q){
+ const [b,g]=arms.map((a,j)=>d.runs[a][pairTimes(t)[j]][q].hit[0]);
+ return b?(g?"both":"lost"):(g?"gained":"neither");
+}
+async function show(){
+ stop();const id=++version;state=null;
+ const t=+stage.value,q=+sample.value,rows=arms.map((a,j)=>d.runs[a][times[j]][q]);
+ const count=Math.max(...rows.map(row=>row.a.length));
+ const get=field=>Promise.all(rows.map(row=>row[field]?load(row[field]):null));
+ const [grid,tiles,full]=await Promise.all([atlas,get("tiles"),get("full")]);
+ if(id!==version)return;
+ state={rows,tiles,count,grid,full};
+ $("tag").textContent=time(t)+" · "+boards[view.value]+" · Start "+layout(q);
+ $("count").textContent=names[category(t,q)]+" · "+sample.length+" selected";
+ $("crops").hidden=!tiles[0];
+ $("back").disabled=sample.selectedIndex===0;
+ $("forward").disabled=sample.selectedIndex===sample.length-1;
+ step.max=count-1;paint(0);
+}
+function choose(t,filter=group.value,q=+sample.value,pair=arms,set=view.value){
+ arms=pair;view.value=set;times=pairTimes(t);
+ mode.value=own()?"progress":"cross";
+ left.value=arms[0];right.value=arms[1];
+ right.hidden=$("flip").hidden=own();
+ colors=own()?["#4a5d70",d.colors[arms[0]]]:arms.map(a=>d.colors[a]);
+ labels=arms.map((a,j)=>a+" · "+short(times[j])+" total");
+ const sides=own()?["100k",t===100000?"Selected":short(t)]:arms;
+ names={lost:sides[0]+" only",gained:sides[1]+" only",both:"Both clicked",neither:"Neither clicked"};
+ $("against").textContent=own()?(t===100000?"Restored checkpoint on both sides":"100k compared with "+short(t)):"";
+ group.replaceChildren(new Option("All starts","all"),...Object.entries(names).map(([k,v])=>new Option(v,k)));
+ stage.value=t;
+ const counts={both:0,lost:0,gained:0,neither:0},j=ticks.indexOf(t);
+ const [lo,hi]=d.groups[view.value];
+ for(let i=lo;i<hi;i++)counts[category(t,i)]++;
+ $("earlier").disabled=j===0;$("laterCheck").disabled=j===ticks.length-1;
+ for(const option of group.options)option.disabled=counts[option.value]===0;
+ group.value=counts[filter]===0?"all":filter;
+ sample.replaceChildren();
+ for(let i=lo;i<hi;i++)if(group.value==="all"||group.value===category(t,i))sample.add(new Option("Start "+layout(i),i));
+ sample.value=q;if(sample.selectedIndex<0)sample.selectedIndex=0;
+ scores(t);
+ const diff=counts.gained-counts.lost;
+ $("compareText").textContent=diff===0?"Equal first-click counts":(diff>0?sides[1]:sides[0])+" succeeded on "+Math.abs(diff)+" more "+(Math.abs(diff)===1?"start":"starts")+" overall";
+ $("pairs").replaceChildren(...Object.keys(names).map(key=>{
+  const b=document.createElement("button"),active=group.value===key;
+  b.innerHTML=names[key]+"<b>"+counts[key]+"</b>";b.disabled=!counts[key];b.setAttribute("aria-pressed",active);
+  b.onclick=()=>choose(t,active?"all":key);return b;
+ }));
+ $("quick").replaceChildren(...ticks.map(k=>{
+  const b=button(k?short(k):"Initial",()=>choose(k,"all"));
+  b.setAttribute("aria-pressed",t===k);return b;
+ }));
+ const unequal=k=>d.runs[arms[0]][pairTimes(k)[0]].findIndex((r,i)=>i>=lo&&i<hi&&!!r.hit[0]!==!!d.runs[arms[1]][k][i].hit[0]);
+ const first=ticks.find(k=>unequal(k)>=0);
+ $("split").disabled=first===undefined;
+ $("split").onclick=()=>choose(first,"all",unequal(first));
+ matrix();tables();return show();
+}
+function jump(t,pair=arms,set=view.value,q=+sample.value,scroll=true){
+ view.value=set;choose(t,"all",q,pair);
+ if(scroll)$("inspect").scrollIntoView();
+}
+function setView(){choose(+stage.value,"all",d.groups[view.value][0])}
+view.onchange=setView;
+$("last").onclick=()=>jump(1100000);
+mode.onchange=()=>{
+ const x=left.value;
+ const pair=mode.value==="progress"?[x,x]:[x,x==="W192"?"W96":"W192"];
+ choose(+stage.value,"all",+sample.value,pair);
+};
+function changePair(){
+ const newPair=own()?[left.value,left.value]:left.value===right.value?[...arms].reverse():[left.value,right.value];
+ choose(+stage.value,"all",+sample.value,newPair);
+}
+left.onchange=right.onchange=changePair;
+$("flip").onclick=()=>choose(+stage.value,"all",+sample.value,[...arms].reverse());
+$("metric").onchange=matrix;
+$("play").onclick=play;
+$("speed").onchange=()=>{if(timer){stop();play()}};
+$("prev").onclick=()=>{stop();paint(+step.value-1)};
+$("next").onclick=()=>{stop();paint(+step.value+1)};
+$("reset").onclick=()=>{stop();paint(0)};
+step.oninput=()=>{stop();paint(+step.value)};
+$("rawTiles").onchange=()=>paint(+step.value);
+stage.onchange=()=>choose(+stage.value,"all");
+group.onchange=()=>choose(+stage.value);
+sample.onchange=show;
+$("earlier").onclick=()=>choose(ticks[stage.selectedIndex-1],"all");
+$("laterCheck").onclick=()=>choose(ticks[stage.selectedIndex+1],"all");
+$("first").onclick=setView;
+$("back").onclick=()=>{sample.selectedIndex--;show()};
+$("forward").onclick=()=>{sample.selectedIndex++;show()};
+summary();choose(1100000,"all",0,[d.example,d.example]);
+</script>
+</body>
+</html>
