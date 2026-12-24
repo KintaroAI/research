@@ -1,6 +1,6 @@
 # vm-00409 · How quickly does cursor control come back?
 
-**Complete, pending tag · 2026-12-23.** [Plan](../tasks/00424-cursor-return.md) · [Trainer](../dev/command_train.py) · [Evaluation](../dev/command_eval.py) · [Controls](../dev/command_reference.py) · [Verification](../dev/command_verify.py) · [Media](../dev/command_media.py) · [Makefile](Makefile)
+**Complete · 2026-12-23.** Source `exp/vm-00409` · [Plan](../tasks/00424-cursor-return.md) · [Trainer](../dev/command_train.py) · [Evaluation](../dev/command_eval.py) · [Controls](../dev/command_reference.py) · [Verification](../dev/command_verify.py) · [Media](../dev/command_media.py) · [Makefile](Makefile)
 
 **At 6,000 demonstrations the returning Transformer clicked 175 of 180 first targets. At the same point in its initial practice it had clicked 17. By 12,000 return demonstrations it completed both clicks optimally on all 180 unseen starts.**
 
@@ -80,6 +80,8 @@ make test run CARD=1 EVAL_CARD=0
 ```
 
 Card 1 is the 4090. Card 0 is the 3090. We saved the four command tiles for every decision plus all eight forecast frames for four fixed starts per checkpoint. We independently reconstructed all 5,544 test trajectories from the command tiles, checked their input histories and recounted the scores.
+
+A clean export of `exp/vm-00409` matched the source manifest and passed 112 tests. We checked the reproduction commands. From saved weights, the export reproduced the rollout archives, scores, chart, viewer and video byte for byte. This check did not repeat training.
 
 ## Next
 
