@@ -57,8 +57,8 @@ def train(out, parent, vision, arm):
     interact(out, model, arm, number=422, parent_hash=SOURCE)
 
 
-def interact(out, model, arm, *, number, parent_hash, boost=None, credit=None):
-    """All obstacle learners share the same action selection and simulator."""
+def interact(out, model, arm, *, number, parent_hash, boost=None, credit=None, sampler=None):
+    """All obstacle learners share the same simulator and feedback."""
     require(boost is None or credit is None, "Use one schedule per life")
     folder = out/"arms"/arm
     (folder/"weights").mkdir(exist_ok=False, parents=True)
@@ -99,6 +99,9 @@ def interact(out, model, arm, *, number, parent_hash, boost=None, credit=None):
         familiarity[i] = memory.observe(key, t)
         squares[i] = policy.read(window[:24])
         proposal, action = choose(squares[i], familiarity[i], alpha)
+        if sampler is not None:
+            action = sampler.choose(i, squares[i], alpha*familiarity[i], action,
+                                    game.used == 0, i > 0 and repeated[i-1])
         proposed[i], actions[i] = proposal, action
         new = game.act(action)
         after[i] = new
@@ -134,6 +137,9 @@ def interact(out, model, arm, *, number, parent_hash, boost=None, credit=None):
     if credit is not None:
         extra.update(rates=np.full(n, model.opt.lr, np.float32), credit=credit.history)
         settings.update(decay=credit.decay, strength=credit.strength)
+    if sampler is not None:
+        extra.update(temperature=sampler.temperature, greedy=sampler.greedy, uniform=sampler.uniform)
+        settings["sample_seed"] = sampler.seed
     arrays(folder/"stream.npz", before=before, after=after, reset=reset, repeated=repeated,
            update=np.ones(n, bool), actions=actions, proposed=proposed, familiarity=familiarity,
            squares=squares, errors=errors.cpu().numpy(), **extra)

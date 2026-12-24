@@ -49,12 +49,13 @@ def trace(folder, t):
     return prior.array(values, (WIDTH,), np.float32, f"trace at {t}")
 
 
-def snapshots(folder, initial):
+def snapshots(folder, initial, *, arm=None):
+    arm = folder.name if arm is None else arm
     for sub, pattern, names in (("weights", "*.npy", {f"{t}.npy" for t in TICKS}),
                                 ("", "state_*.json", {f"state_{t}.json" for t in TICKS}),
                                 ("optimizer", "*.npz", {f"{t}.npz" for t in OPTIMIZER}),
                                 ("", "trace_*.npy", {f"trace_{t}.npy" for t in TRACES}
-                                 if folder.name == "Trace" else set())):
+                                 if arm == "Trace" else set())):
         require({p.name for p in (folder/sub).glob(pattern)} == names, "Wrong checkpoint schedule")
     states = {t: optimizer(folder/f"optimizer/{t}.npz", t) for t in OPTIMIZER}
     states[FIRST] = optimizer(folder/"pulse.npz", FIRST)
@@ -104,8 +105,8 @@ def combine(gradient, previous, credit):
     return effective, updated
 
 
-def replay(folder, codec, net, initial, data, signals, table):
-    arm = folder.name
+def replay(folder, codec, net, initial, data, signals, table, *, arm=None, first_hit=15):
+    arm = folder.name if arm is None else arm
     keys = ("weights", "m", "v")
 
     def snapshot(t):
@@ -135,7 +136,7 @@ def replay(folder, codec, net, initial, data, signals, table):
             if t != FIRST:
                 before = initial if t == 1 else snapshot(t-1)
                 delta = R.adam(before, saved, g.cpu().numpy(), RATES[arm])
-                print(arm, t, "float64 Adam maximum errors", delta, flush=True)
+                print(folder.name, t, "float64 Adam maximum errors", delta, flush=True)
         return values, previous
 
     def tensors(saved):
@@ -146,8 +147,9 @@ def replay(folder, codec, net, initial, data, signals, table):
     for t in range(1, FIRST+1):
         values, previous = step(t, values, previous)
     credited = np.flatnonzero(data["credit"][:FIRST, 2])+1
-    require(arm == "Mean" or 15 in credited, "No credit on the first click")
-    print(arm, "matched first", FIRST, "updates, credit at", credited.tolist(), flush=True)
+    if arm == "Trace" and first_hit is not None:
+        require(first_hit in credited, "No credit on the first click")
+    print(folder.name, "matched first", FIRST, "updates, credit at", credited.tolist(), flush=True)
     for t in sorted(set(TICKS) | set(OPTIMIZER)):
         if FIRST < t < END-1:
             w = np.load(folder/f"weights/{t}.npy", allow_pickle=False)
@@ -155,7 +157,7 @@ def replay(folder, codec, net, initial, data, signals, table):
     if arm == "Trace":
         previous = torch.from_numpy(trace(folder, END-1)).cuda()
     step(END, tensors(snapshot(END-1)), previous)
-    print(arm, "verified sampled forecasts and final update.", flush=True)
+    print(folder.name, "verified sampled forecasts and final update.", flush=True)
 
 
 def run(out, practice, boost, gpu, vision):

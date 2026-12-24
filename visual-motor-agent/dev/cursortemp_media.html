@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VM 00426 · Sampling the next move</title>
+<!-- STYLE -->
+<!-- PICKERS -->
+.temp{padding:7px 10px;background:#e4ebed;border-radius:7px;margin:9px auto 0;font-size:14px;font-weight:650}
+.temp.swap{background:#faefd1;color:#724500}
+.scores .chance{box-shadow:inset 0 -4px var(--tone)}
+.draw{display:flex;position:relative;margin:10px 0 5px;height:19px}
+.draw span{background:#cbdad3;color:#203532;text-align:center;overflow:hidden;font:bold 12px/19px system-ui}
+.draw span:nth-child(even){background:#e0e9e4;box-shadow:inset 1px 0 white}
+.draw span.chosen{background:var(--tone);color:white}
+.draw i{position:absolute;top:-4px;bottom:-4px;width:3px;margin-left:-1px;background:#f7b444;outline:1px solid #473114}
+.track small{display:block;color:inherit;font-size:11px}
+.track button{min-width:34px}
+.legend{display:inline-block;vertical-align:middle;box-shadow:inset 0 -4px #f1b253;padding:1px 4px 3px}
+#sampling td{overflow-wrap:anywhere}
+</style>
+</head>
+<body id="top">
+<nav class="row"><span class="cap">VM 00426 / CURSOR WORLD</span>
+<div class="row"><a href="#live">Live play</a><a href="#sampling">Sampling</a><a href="#paired">Frozen tests</a><a href="#tables">Scores</a><a href="images/accuracy.png">Chart</a><a href="videos/forecast.mp4">Video</a></div></nav>
+<header>
+<h1>Does sampling help the cursor find a way around?</h1>
+<p id="intro">Four copies of the same model learned from their own moves. Each one lowered the score of a move that led to a familiar board. Trace played the highest remaining score. The others sampled a move. Higher temperatures gave lower scores a greater chance.</p>
+<p id="loading">Opening the saved games…</p>
+<div id="results" class="dual"></div>
+<p class="key">Live clicks count hits per completed attempt over 100,000 decisions. The other scores use the final weights with learning, familiarity and sampling off. An empty game requires two clicks. When the cursor clicked the ring, all four models gave extra credit to earlier moves on that attempt.</p>
+</header>
+<main hidden>
+<!-- HEADER -->
+<p class="key">Shortcuts follow the right-hand model and wrap at the end. “Different draw” finds a move that differs from the greedy choice. The gold line shows where the draw landed. The cross must click the ring. The gray block stops movement.</p>
+<!-- LIVE -->
+<p class="key">Light +1 shows the first frame confirming the played move. A <span class="legend">gold underline</span> marks a different draw. Numbers below each move give the temperature. Select a move to replay it.</p>
+<details><summary>How do the scores turn into a move?</summary>
+<p class="key">Raw is the brightest command square before rounding. Each model remembers the last outcome of each move from this board. It subtracts 0.18 times the recent visits to that outcome. Each visit loses half its weight every four decisions. A new target clears this memory. Greedy is the highest adjusted score. A tie is marked “?”.</p>
+<p class="key">Low and Medium hold the temperature at 0.03 and 0.05. Adaptive starts at 0.01 for each target. Revisiting a board raises its next temperature by 0.02 up to 0.05. Reaching a new board lowers it by 0.01 down to 0.01.</p>
+<p class="key">Chance uses softmax on adjusted scores divided by temperature. From left to right, each command gets its share of the interval from 0 to 1. The command containing the draw wins. All three models use the same random number at each decision. Trace plays the greedy command every time. Hover over values for more precision.</p>
+<p class="key">The board error compares four predicted outcome frames with the actual outcome. During learning, successful clicks add half the average gradient from moves that displaced the cursor on that attempt. A move’s weight in this average falls by 25% per decision.</p>
+</details>
+</section>
+<section id="sampling">
+<h2>When did the choice change?</h2>
+<p>The first three columns count differences at each stage of a decision. A draw can undo the familiarity adjustment. The last two columns count decisions immediately after hitting the block on the same target.</p>
+<table id="changes"></table>
+<p class="key">“Repeated move” counts attempts to make the same move again after a collision. “Different draw” means the sampled action differed from the adjusted greedy command.</p>
+</section>
+<!-- TEST -->
+<!-- TABLES -->
+<script>
+<!-- CORE -->
+function distribution(r){
+ if(!r.t)return [...commands].map(c=>+(c===r.a));
+ const s=r.m.map((x,k)=>x-.18*r.v[k]),peak=Math.max(...s);
+ const w=s.map(x=>Math.exp((x-peak)/(r.t/100))),sum=w.reduce((a,b)=>a+b);
+ return w.map(x=>x/sum);
+}
+function chance(p){
+ if(!p)return "0%";
+ if(p===1)return "100%";
+ if(p<0.0005)return "<0.1%";
+ if(p>0.9995)return ">99.9%";
+ return (100*p).toFixed(1)+"%";
+}
+function liveCards(i){
+ const rows=d.order.map(a=>live[a][i]);
+ $("position").textContent="Decision "+fmt(i+1)+" · "+(same(rows[0].b,rows[1].b)?"Same board":"Different boards")+" · Weights updated after each outcome";
+ $("streams").replaceChildren();
+ for(const [j,name] of d.order.entries()){
+  const r=rows[j],start=i+1-r.turn,p=distribution(r),changed=r.a!==r.g;
+  const c=card(name,"Target "+fmt(r.goal)+" · Turn "+r.turn+" of 12",tones[j]);
+  const timeout=r.turn===12&&r.result!=="Clicked"?" · Timeout":"";
+  const penalty=r.v.map(x=>x*d.alpha[name]);
+  const temp=newTag("div","","row temp"+(changed?" swap":""));
+  const label=r.t?"Temperature "+(r.t/100).toFixed(2):"Greedy only";
+  const detail=r.t?"Draw "+r.u.toFixed(5)+" · "+(changed?"Different draw":"Kept greedy move"):"No draw";
+  temp.append(newTag("span",label),newTag("span",detail));
+  if(r.t)temp.title="Draw "+r.u;
+  const panel=scores(r.a,[["Brightness",r.m],["Penalty",penalty],["Adjusted",r.m.map((x,k)=>x-penalty[k])],["Chance",p.map(chance)]]);
+  const axis=newTag("div","","draw");
+  p.forEach((v,k)=>{
+   const cell=panel.children[panel.children.length-commands.length+k];
+   cell.title=commands[k]+" · Probability "+v;
+   const chosen=commands[k]===r.a;
+   if(chosen)cell.classList.add("chance");
+   const part=newTag("span",v>.06?commands[k]:"",chosen?"chosen":"");
+   part.title=cell.title;part.style.width=(100*v)+"%";axis.append(part);
+  });
+  if(r.t){
+   const marker=newTag("i");
+   marker.style.left=(100*r.u)+"%";marker.title=temp.title;axis.append(marker);
+  }
+  c.append(images(["Before",board(r.b)],["Light +1",board(r.b,r.a,i)],["After",board(r.z)]),
+    notice("Raw "+r.p+" → Greedy "+r.g+" → Played "+r.a,r.result+timeout,mark(r.result)),temp,axis,panel);
+  const attempt=[];
+  for(let k=start;k<end&&live[name][k].goal===r.goal;k++){
+   const u=live[name][k];
+   attempt.push({a:u.a,result:u.result,changed:u.g!==u.a,note:"Decision "+fmt(k+1)+" · "+u.result});
+  }
+  const line=track(attempt,i-start,k=>run.go(start+k+1));
+  for(const [k,b] of [...line.children].entries()){
+   const step=live[name][start+k];
+   b.append(newTag("small",step.t?(step.t/100).toFixed(2):"–"));
+   if(step.share)b.title+=" · Movement share "+(100*step.share).toFixed(1)+"%";
+  }
+  const message="Commands for this target · Board error × 1,000 = "+(r.error*1000).toFixed(4);
+  c.append(newTag("p",message,"foot"),line);
+  $("streams").append(c);
+ }
+}
+function jumpLinks(){
+ const rows=live[d.order[1]],other=live[d.order[0]];
+ $("jump").replaceChildren();
+ const shortcuts=[
+  ["Start",()=>true],["First different move",(r,i)=>r.a!==other[i].a],
+  ["Next different draw",r=>r.g!==r.a],["Next adjustment",r=>r.p!==r.g],
+  ["Next collision",r=>r.result==="Collision"],["Next different draw after collision",(r,i)=>r.g!==r.a&&r.turn>1&&rows[i-1].result==="Collision"],
+  ["Next miss",r=>r.result==="Missed click"],["Next click",r=>r.result==="Clicked"],
+  ["Next click after collision",(r,i)=>r.result==="Clicked"&&rows.slice(i+1-r.turn,i).some(v=>v.result==="Collision")]];
+ for(const [title,match] of shortcuts){
+  const first=rows.findIndex(match);
+  const b=button(title,()=>{
+   const start=title.startsWith("Next")?+$("number").value:0;
+   for(let i=start;i<end;i++)if(match(rows[i],i)){run.go(i+1);return}
+   run.go(first+1);
+  });
+  b.disabled=first<0;b.title=b.disabled?"Never observed":"First occurrence at decision "+fmt(first+1);
+  $("jump").append(b);
+ }
+ $("jump").append(button("Final turn",()=>run.go(end)));
+}
+<!-- TABLE -->
+function compare(left,right){
+ d.order=[left,right];
+ for(const box of document.querySelectorAll(".pickers")){
+  box.replaceChildren();
+  for(const [i,name] of d.order.entries()){
+   tones[i]=d.colors[name];
+   const field=newTag("label",i?"Right":"Left"),menu=newTag("select");
+   for(const model of d.names)menu.add(new Option(model,model));
+   menu.value=name;menu.style.setProperty("--tone",tones[i]);
+   menu.onchange=()=>{
+    const same=menu.value===d.order[1-i];
+    if(same)compare(right,left);else if(i)compare(left,menu.value);else compare(menu.value,right);
+   };
+   field.append(menu);box.append(field);
+  }
+  for(const a of d.names.slice(1))box.append(button("Trace vs "+a,()=>compare("Trace",a)));
+ }
+<!-- COMPARE -->
+function summaries(){
+ const how={Trace:"Greedy after adjustment",Low:"Fixed at 0.03",Medium:"Fixed at 0.05",Adaptive:"Varies from 0.01 to 0.05"};
+ const changes=[];
+ for(const name of d.names){
+  const a=d.arms[name],r=a.live.all,s=a.scores[end],c=card(name,how[name],d.colors[name]);
+  const stats=newTag("div","","stats");
+  for(const [label,value] of [["Live clicks",percent(r.hits,r.goals)],["With a block",s.block.hit+" / 360"],["Empty board",s.held.second+" / 180"]]){
+   const cell=newTag("div");cell.append(newTag("small",label),newTag("b",value));stats.append(cell);
+  }
+  c.append(stats,newTag("p",fmt(r.hits)+" / "+fmt(r.goals)+" live clicks · "+s.axial.hit+" / 144 forced detours","foot"));
+  $("results").append(c);
+  const x=a.sampling,rate=n=>fmt(n)+" / "+fmt(x.after_collision)+" ("+percent(n,x.after_collision)+")";
+  changes.push([name,fmt(x.adjusted),fmt(x.sampled),fmt(x.changed),rate(x.sampled_after),rate(x.repeated_after)]);
+ }
+ $("changes").replaceChildren();
+ table("changes",["Model","Raw ≠ greedy","Greedy ≠ played","Raw ≠ played","Different draw","Repeated move"],changes);
+<!-- MATCH -->
+ $("base").onclick=()=>{tick.value=0;choose()};$("final").onclick=()=>{tick.value=end;choose()};
+ sample.onchange=showTrial;
+ $("minus").onclick=()=>{sample.selectedIndex--;showTrial()};
+ $("plus").onclick=()=>{sample.selectedIndex++;showTrial()};
+ compare("Trace","Adaptive");run.go(Math.max(1,live.Adaptive.findIndex(r=>r.a!==r.g)+1));
+ $("loading").hidden=true;document.querySelector("main").hidden=false;
+}
+init().catch(e=>{
+ $("loading").textContent="Could not open the saved games. Check that the file is complete and use a recent browser.";
+ console.error(e);
+});
+</script>
+</body>
+</html>
