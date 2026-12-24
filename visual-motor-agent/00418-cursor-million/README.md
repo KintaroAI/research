@@ -1,6 +1,6 @@
 # vm-00418 · How much can a million more demonstrations teach a smaller cursor model?
 
-**Complete, pending tag · 2026-12-24.** [Plan](../tasks/00433-cursor-million.md) · [Original width comparison](../00417-cursor-width/README.md) · [Makefile](Makefile)
+**Complete · 2026-12-24.** Source `exp/vm-00418` · [Plan](../tasks/00433-cursor-million.md) · [Original width comparison](../00417-cursor-width/README.md) · [Makefile](Makefile)
 
 **W24 was the smallest tested model to sustain at least 80% first-target success.** Its 47,152 trainable parameters are about 1/57 of W192's. It went from zero first clicks at 100k demonstrations to 179/180 at 1M and 177/180 at 1.1M. At the final check W48 and W96 completed both targets on every reserved start. W12 reached 140/180 first clicks, four short of the threshold and still improving at the last check. We found no clear size below which learning was impossible.
 
@@ -103,6 +103,8 @@ Use the project CPU and GPU environments and vm-00222, vm-00411 and vm-00417 arc
 export OUT="$(mktemp -d)"
 make test run CARD=1 EVAL_CARD=0
 ~~~
+
+A clean export of `exp/vm-00418` matched the source manifest and passed 105 tests. We checked the reproduction commands. The export checked all six training traces and the first resumed, first post-chunk and last optimizer updates per size. From saved checkpoints it reproduced the new cursor forecasts, scores, chart, viewer and video byte for byte. It did not repeat full training.
 
 ## Next
 
