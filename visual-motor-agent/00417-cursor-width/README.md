@@ -1,6 +1,6 @@
 # vm-00417 · How small can a Transformer be and still play the cursor game?
 
-**Complete, pending tag · 2026-12-24.** [Plan](../tasks/00432-cursor-width.md) · [Square game](../00411-cursor-squares/README.md) · [Makefile](Makefile)
+**Complete · 2026-12-24.** Source `exp/vm-00417` · [Plan](../tasks/00432-cursor-width.md) · [Square game](../00411-cursor-squares/README.md) · [Makefile](Makefile)
 
 **W96 was the smallest tested model with clear partial play.** It used 686,080 parameters and clicked 33/180 first targets. At the next smaller width, W48 with 177,184 parameters, the model never completed a held start at any of nine checks. W192 reached 138/180. Even this full-size model fell six starts short of the 80% target after training from scratch.
 
@@ -104,6 +104,8 @@ Use the project CPU and GPU environments and the vm-00222 and vm-00411 archives.
 export OUT="$(mktemp -d)"
 make test run CARD=1 EVAL_CARD=0
 ~~~
+
+A clean export of `exp/vm-00417` matched the source manifest and passed 87 tests. We checked the reproduction commands. The export checked all six training traces and the first and last optimizer updates per size. From saved checkpoints it reproduced the new cursor forecasts, scores, chart, viewer and video byte for byte. It did not repeat full training.
 
 ## Next
 
