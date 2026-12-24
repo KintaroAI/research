@@ -763,3 +763,7 @@ A full router that could refuse mismatches held D at 88.05% but rejected all 47,
 ## vm-00408 · Does clearing the frame history protect cursor control?
 
 [Report](../00408-cursor-switch/README.md). Task 00423. command_train.py resumes the predictor, moments and dense clocks. Mixed preserves the last 31 frames. Fresh waits for a full Discs window. Both lost cursor control without changing the reader. At 32 elapsed frames Fresh still had 180/180 hits after one update, Mixed had 0/180 after 32. At 16 updates all 720 initial command tiles in each were closest to blank. Compare both frames and optimizer steps. command_eval.py repeats the frozen rollouts, command_verify.py checks the updates and command_reference.py matches overlapping controls.
+
+## vm-00409 · How quickly does cursor control come back?
+
+[Report](../00409-cursor-return/README.md). Task 00424. Continue vm-00407 at 300,500 with the original optimizer and the actual visual history. Regenerate seed 42203 from its start, then take only the 11,500 remaining updates. The first 500 ended just after a first click. First clicks reached 175/180 on return at 6k versus 17/180 initially. At 12k both targets were completed optimally on all 180 starts. The runs use different demonstrations and optimizer histories. The samples cannot establish a speed ratio or which part of the skill survived.
