@@ -9,7 +9,9 @@ Plan: [`../visual_motor_learning_plan.md`](../visual_motor_learning_plan.md) · 
 [`ARCHITECTURE.md`](ARCHITECTURE.md) · The model as built: [`ARCHITECTURE_REVIEW.md`](ARCHITECTURE_REVIEW.md) ·
 How to work here: [`CLAUDE.md`](CLAUDE.md) · Options, tools and pitfalls by line of work: [`notes/`](notes/)
 
-## Current state (2026-12-23)
+## Current state (2026-12-24)
+
+[vm-00411](00411-cursor-squares/README.md) replaced letter commands with five squares. After 500 Discs updates Lower LR still clicked 152/180 first targets. After 200k updates away it scored 1/180, then 175/180 after 2k return demonstrations. All methods failed long-term retention. [Compare letters and squares](00411-cursor-squares/images/letters.png) · [Step through the predictions](/home/user/data/research/visual-motor-agent/exp_00411/comparison.html).
 
 [vm-00410](00410-cursor-rates/README.md) compared ordinary training, a lower learning rate and fresh random 10% or 30% updates. At 32 Discs updates Random 10% still clicked 155/180 first targets. All four scored zero at 500. After 200k updates away and 6k return demonstrations each scored at least 158/180. [Compare decisions](/home/user/data/research/visual-motor-agent/exp_00410/comparison.html).
 
@@ -1112,6 +1114,7 @@ of, reward. Then test whether that knowledge helps it learn the task.
 | [00408](00408-cursor-switch/README.md) | Does clearing the history prevent early loss of cursor control? (task 00423). | Complete (2026-12-23, `exp/vm-00408`) | Two 500-update continuations of the same vm-00407 predictor and Adam state after 100k cursor decisions. At eight Discs updates Mixed scored 65/180 first clicks and Fresh 5/180. At 16 both fell to zero. Waiting for pure windows delayed the failure in frames. |
 | [00409](00409-cursor-return/README.md) | How quickly can the model regain cursor control? (task 00424). | Complete (2026-12-23, `exp/vm-00409`) | Extended the ordinary cursor run by 11,500 demonstrations (seed 42203). First clicks at 6k rose from 17/180 in initial practice to 175/180 on return. Both the 80% and 95% levels were first observed at 6k on return and 12k initially. |
 | [00410](00410-cursor-rates/README.md) | Can slower or sparse updates preserve cursor control and learn the ball? (task 00425). | Complete (2026-12-23, `exp/vm-00410`) | Three new 312,000-step runs against the ordinary control. Random 10% reached 155/180 at +32, the others zero. All four failed retention. Lower LR led after 2k new demonstrations with 125/180. At 6k Ordinary led with 175/180. Only Random 10% missed the ball criterion. |
+| [00411](00411-cursor-squares/README.md) | Do five command squares preserve cursor control? (task 00426). | Complete, pending tag (2026-12-24) | Four 312k runs from P1 plus a 500-update branch with a fresh Discs window. After 32 updates Fresh scored 155/180 first clicks to Mixed’s 104. After 200k away no model scored above 3/180. Lower LR scored 175/180 after 2k return demonstrations, Random 30% 159/180. |
 
 ## Open Questions
 
