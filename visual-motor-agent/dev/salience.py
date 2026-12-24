@@ -55,8 +55,9 @@ def selection(arm, w, g, k):
 
 class LocalAdam:
     """Bias correction by actual updates per coordinate, including newly active weights."""
-    def __init__(self, weights):
+    def __init__(self, weights, lr=LR):
         self.weights = weights
+        self.lr = lr
         self.m = torch.zeros_like(weights)
         self.v = torch.zeros_like(weights)
         self.steps = torch.zeros_like(weights, dtype=torch.int32)
@@ -70,7 +71,7 @@ class LocalAdam:
         v = self.v.mul(.999).addcmul_(gradient, gradient, value=.001)
         c1 = -torch.expm1(n*math.log(.9))
         c2 = -torch.expm1(n*math.log(.999))
-        delta = LR*(m/c1)/((v/c2).sqrt()+1.e-8)
+        delta = self.lr*(m/c1)/((v/c2).sqrt()+1.e-8)
         self.weights.copy_(torch.where(mask, self.weights-delta, self.weights))
         self.m.copy_(torch.where(mask, m, self.m))
         self.v.copy_(torch.where(mask, v, self.v))
@@ -81,9 +82,9 @@ class LocalAdam:
 
 
 class Trainer:
-    def __init__(self, codec, predictor, weights, arm):
+    def __init__(self, codec, predictor, weights, arm, lr=LR):
         self.codec, self.net, self.arm = codec, predictor, arm
-        self.opt = LocalAdam(weights)
+        self.opt = LocalAdam(weights, lr)
         vector_to_parameters(weights, predictor.parameters())
         self.net.requires_grad_(True)
         self.batch = torch.empty((1, 32, 64, 64), device=weights.device, dtype=torch.uint8)
