@@ -1,0 +1,17 @@
+# Task 00436 · Does fading familiarity keep a slow learner exploring?
+
+Resume vm-00419 Lit at 50k self-directed decisions, including the game state, visible history and Adam moments and clocks. Run 100k additional decisions per condition, through 150k total self-directed turns. Keep the same episode stream (seed 43401), command noise (43402), frozen vision, one dense Adam update per move at 0.000003, and the actual board. Actions come from the first four predicted command frames. Show the chosen square with 48 random bright pixels per frame as in Lit. No reward, teacher correction, replay, test updates or closed exam. Compare **Slow** without intervention and **Fade** with the rule below. Reproduce vm-00420 Slow for the first 6,000 moves of the control.
+
+## Decaying familiarity
+
+Use the unlit board pixels as a state. Remember the last observed successor of each previously executed state and command within this episode. At the start of the turn include the current board in the visit counts. Each visit contributes one initially and halves every four decisions. Subtract 0.18 times the current familiarity of each command's remembered successor from its mean predicted brightness on a 0–1 scale. A command with no known outcome receives no penalty. Use the brightest adjusted command, preserving the original tie rule. Retain the memory from the current episode at the fork, clear at subsequent episode resets and never look ahead to choose. The penalty modifies only action selection. The actual command and resulting board are still learned from, including detours. These constants are pilot choices intended to allow a repeated visit to outweigh a typical command margin.
+
+## Measurements
+
+Use the same unassisted Standard assessment at cumulative 50k, 56k, 60k, 75k, 100k, 125k, 140k and 150k. Report first clicks and pairs out of 180 reserved starts, all-move agreement, familiar and aligned controls. Sustained retention requires at least 144 first clicks at each of 125k, 140k and 150k. Count every overridden proposal and record the first action divergence. Report whole-stream and consecutive 10k intervals of within-episode new outcomes, cursor movement, unchanged frames, reversals, command distribution, teacher agreement after acting, target completions, incidental reserved-board exposure and prediction error on actual outcomes. Do not treat teacher agreement as intrinsic reward. A good alternative path can differ.
+
+Primary exploration comparison is the final 10k, with a meaningful gain defined as at least ten percentage points more outcomes new to the episode and sustained retention. Check for ceiling effects and for no action differences. If no actions differ, check whether both trajectories and learned weights are identical. Absence of interventions cannot establish an advantage.
+
+## Loop check and verification
+
+Separately compare **Stuck** and **Rescue** for 6k decisions in the same game stream beginning at 50k with the failed vm-00419 100k Lit weights frozen, with familiarity off and on respectively. Reproduce vm-00420 Stuck. Measure the whole 6k and final 1k. Compare with vm-00420 Escape's hard inhibition on the same stream. Interpret increased exploration separately from target completion and learning. Reconstruct live actions independently, verify optimizer state and the original prefixes, regenerate frozen trials from tagged sources and archive checkpoints, viewer and video. One seed and one decay setting.
