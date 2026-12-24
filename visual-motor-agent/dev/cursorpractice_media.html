@@ -1,0 +1,106 @@
+<body id="top">
+<nav class="row"><span class="cap">VM 00423 / CURSOR WORLD</span>
+<div class="row"><a href="#paired">Frozen tests</a><a href="#live">Live play</a><a href="#practice">Teacher</a><a href="#compare">Compare</a><a href="#tables">Scores</a><a href="videos/forecast.mp4">Video</a></div></nav>
+<header>
+<h1>Does seeing a block during practice help?</h1>
+<p id="intro">The teacher showed 100,000 commands with a visible gray block always clear of the route. When the models took over, the block could obstruct the way. Ordinary took the brightest command. Explorer could discount familiar outcomes. Both learned after each move.</p>
+<!-- Panels -->
+<section id="practice">
+<div class="row"><h2>What the teacher showed</h2><span class="cap">Same route / Same command lights</span></div>
+<p>This is the first demonstration after a reset that needs both horizontal and vertical movement. The teacher goes across first and never needs a detour. Select a command to see the corresponding frames.</p>
+<div class="cluster" id="demoTrack"></div>
+<div class="dual" id="teacher"></div>
+<p>Light +1 shows the first frame confirming the teacher’s command. Clicking on the ring replaces the target and the block.</p>
+</section>
+<section id="compare">
+<div class="row"><h2>What did practice change?</h2><span class="cap">vm422 → vm423</span></div>
+<p>Every arrow compares empty-board practice in vm422 with visible-block practice in vm423. Both models face the same frozen test boards. The first row compares the two starting models before they begin choosing actions.</p>
+<table id="clearResults"></table>
+<p>Clear route counts clicks on 180 held starts with the block off the teacher’s path. Click first counts premature click commands. Changed counts first commands that differ from the corresponding empty board. Select a checkpoint for the side-by-side replay.</p>
+<details><summary>Obstacle and empty-board tests across all checkpoints</summary>
+<table id="oldTests"></table>
+<p class="key">Both in 3 requires two three-turn solutions per pair. Detours and obstacle clicks count individual games solved within 12 turns. Empty counts games where the model clicked both targets.</p></details>
+<details><summary>Which routes were solved after visible-block practice?</summary>
+<p class="key">Each direction contains nine diagonal pairs. It describes where the ring starts relative to the cross. Success requires both layouts solved in three turns. The last two columns count individual clicks on obstacle boards within 12 decisions, split by whether the block obstructed the demonstrated route.</p>
+<table id="directions"></table></details>
+<details><summary>Live results with and without the block during practice</summary>
+<table id="oldLive"></table>
+<p class="key">Each row uses 100,000 decisions. Live games can differ once earlier actions diverge. Hit rate uses resolved targets as its denominator.</p></details>
+<details><summary>How did the models respond after a collision?</summary>
+<p class="key">These counts use vm423 decisions immediately following a collision on the same target. Repeated means the model proposed the same command. Redirected counts repetitions the controller changed. Moved counts changes in cursor position.</p>
+<table id="reaction"></table></details>
+</section>
+<script>
+function demonstration(i){
+ const r=d.demo[i],start=d.demo[0].t,step=newTag("span","Teacher decision "+fmt(r.t),"state");
+ const t=d.demo.map(s=>({a:s.a,result:s.a==="C"?"Clicked":"Moved",note:"Teacher decision "+fmt(s.t)}));
+ const sequence=track(t,i,demonstration);sequence.style.marginTop="0";
+ $("demoTrack").replaceChildren(step,sequence,newTag("span","Decisions "+fmt(start)+"–"+fmt(d.demo.at(-1).t),"state"));
+ $("teacher").replaceChildren();
+ for(const j of [0,1]){
+  const b=r.b.slice(0,2+j),z=r.z.slice(0,2+j);
+  const panel=card(j?"vm423 · Block present":"vm422 · Empty board","Teacher "+r.a,tones[j]);
+  const light=board(b),ctx=light.getContext("2d");
+  d.teaching[i].forEach((row,y)=>row.forEach((v,x)=>{
+   ctx.fillStyle="rgb("+v+","+v+","+v+")";ctx.fillRect(8+10*commands.indexOf(r.a)+x,4+y,1,1);
+  }));
+  panel.append(images(["Before",board(b)],["Light +1",light],["After",board(z)]));
+  $("teacher").append(panel);
+ }
+}
+function configureExtraTests(){
+ const {q,arm:name,t}=d.pair;
+ const start=d.arms.Ordinary.scores[0];
+ const note="Before self-play, the model clicked "+start.clear.hit+" of 180 clear-route targets after visible-block practice and "+start.prior_clear.hit+" after empty-board practice.";
+ $("intro").after(newTag("p",note,"key"));
+ tests.clear=[180,0,"The gray block leaves the demonstrated route open. Both models see the same board and lighting. Each game ends after a click or 12 decisions.",{
+  ticks:d.clearTicks,
+  compare(index){
+   const g=frozen[arm.value][tick.value];
+   const a=g.prior_clear[index],b=g.clear[index];
+   $("verdict").textContent="First commands · "+a.a[0]+" in vm422 and "+b.a[0]+" in vm423";
+   return [[a,"vm422 · Empty practice","#53677e"],[b,"vm423 · Visible practice",tones[d.order.indexOf(arm.value)]]];
+  }
+ }];
+ set.add(new Option("Clear route · vm422 vs vm423","clear"),0);
+ const jump=(m,n,which,index)=>{
+  run.stop();arm.value=m;tick.value=n;set.value=which;choose(index);$("paired").scrollIntoView();
+ };
+ $("example").textContent=name+" · Pair "+(q+1)+" at "+fmt(t);
+ $("example").onclick=()=>jump(name,t,"pair",q);
+ const control=button("Clear route · Start "+(d.clear+1),()=>jump("Ordinary",0,"clear",d.clear));
+ $("example").before(control);
+ const explain=newTag("p","The selected pair comes from the check with the most three-turn pairs, using direct openings and then later checks to break ties. The clear-route example uses the first difference in click success at zero, or the first start if all outcomes agree.","key");
+ $("description").after(explain);
+ const compare=(a,b)=>fmt(a)+" → "+fmt(b);
+ const controls=[],results=[],history=[],directions=[],reaction=[];
+ for(const n of d.ticks)for(const a of d.order){
+  if(n===0&&a!==d.order[0])continue;
+  const label=n?a+" · "+fmt(n):"Before play";
+  const curr=d.arms[a].scores[n],old=d.prior[a].scores[n];
+  if(d.clearTicks.includes(n)){
+   const v=curr.clear,u=curr.prior_clear;
+   const field=k=>compare(u[k],v[k]);
+   controls.push([button(label,()=>jump(a,n,"clear",0)),field("empty_hit"),field("hit"),field("first_click"),field("changed"),field("shortest")]);
+  }
+  const field=(g,k)=>compare(old[g][k],curr[g][k]);
+  results.push([label,field("paired","first"),field("paired","three"),field("axial","hit"),field("block","hit"),field("held","second")]);
+  const r=curr.routes;
+  directions.push([label,...["UL","UR","DL","DR"].map(k=>r.direction[k].three),r.blocked,r.free]);
+ }
+ for(const name of d.order){
+  const u=d.prior[name].live.all,v=d.arms[name].live.all;
+  const rate=r=>percent(r.hits,r.goals),field=k=>compare(u[k],v[k]);
+  history.push([name,field("hits"),rate(u)+" → "+rate(v),field("collisions"),field("timeouts"),field("overrides")]);
+  const r=d.arms[name].live.responses;
+  reaction.push([name,...[v.after_collision,r.repeated_proposal,r.redirected,v.move_after].map(fmt)]);
+ }
+ table("clearResults",["Checkpoint","Empty first","Clear route","Click first","Changed","Shortest"],controls);
+ table("oldTests",["Checkpoint","First move / 36","Both in 3 / 36","Detours / 144","Obstacle clicks / 360","Empty / 180"],results);
+ table("oldLive",["Model","Clicks","Hit rate","Collisions","Timeouts","Changed"],history);
+ table("directions",["Checkpoint","Up left","Up right","Down left","Down right","Blocked / 324","Clear / 36"],directions);
+ table("reaction",["Model","Following turns","Repeated","Redirected","Moved"],reaction);
+ set.value="clear";tick.value=0;arm.value="Ordinary";
+ demonstration(0);
+}
+</script>

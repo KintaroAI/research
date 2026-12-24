@@ -182,6 +182,7 @@ td button{font-size:14px;color:var(--deep);text-decoration:underline;text-underl
 <p class="key">Scores are rounded for display. Hover over a score to inspect the value before display rounding. The board error compares the last four predicted frames with the real outcome after the chosen command.</p>
 </details>
 </section>
+<!-- Extra test panels -->
 <section id="tables">
 <h2>Progress at each check</h2>
 <p>Select a checkpoint to replay its paired tests. Each row uses the same reserved boards. The initial weights are identical.</p>
@@ -317,6 +318,8 @@ function showTrial(){
   $("verdict").textContent=label[pairScore(pair)]+" · "+pair[0].a[0]+" and "+pair[1].a[0]+" first";
   [...$("pairmap").children].forEach((b,i)=>b.setAttribute("aria-pressed",i===q));
   selections=pair.map((r,j)=>[r,j?"Vertical start blocked":"Horizontal start blocked",tones[arm.selectedIndex===0?1:0]]);
+ }else if(tests[which][3]){
+  selections=tests[which][3].compare(q);
  }else{
   const field=["axial","bent"].includes(which)?"block":"empty";
   selections=d.order.map((name,j)=>[frozen[name][tick.value][field][tests[which][1]+q],name,tones[j]]);
@@ -326,8 +329,10 @@ function showTrial(){
 }
 let selections=[];
 function choose(q=+sample.value){
- const paired=isPair(),[count,_,intro]=tests[set.value];
- $("description").textContent=intro;$("pairs").hidden=$("which").hidden=!paired;
+ const paired=isPair(),[count,_,intro,extra]=tests[set.value];
+ $("description").textContent=intro;$("pairs").hidden=!paired;$("which").hidden=!paired&&!extra;
+ for(const opt of tick.options)opt.disabled=!!extra&&!extra.ticks.includes(+opt.value);
+ if(extra&&!extra.ticks.includes(+tick.value))tick.value=extra.ticks[0];
  sample.replaceChildren();
  for(let j=0;j<count;j++)sample.add(new Option((paired?"Pair ":"Start ")+(j+1),j));
  sample.value=Math.min(q,count-1);
@@ -458,6 +463,7 @@ async function init(){
  sample.onchange=showTrial;
  $("minus").onclick=()=>{sample.selectedIndex--;showTrial()};
  $("plus").onclick=()=>{sample.selectedIndex++;showTrial()};
+ if(typeof configureExtraTests==="function")configureExtraTests();
  choose(0);run.go(d.arms.Explorer.live.first_override||1);
  $("loading").hidden=true;document.querySelector("main").hidden=false;
 }

@@ -103,7 +103,7 @@ def stream(data, arm, signals):
                 "Pixel MSE cannot cover outcome and command")
 
 
-def snapshots(folder, arm, initial):
+def snapshots(folder, arm, initial, *, number=422, parent_hash=PARENT):
     for sub, pattern, names in (("weights", "*.npy", {f"{t}.npy" for t in TICKS}),
                                 ("", "state_*.json", {f"state_{t}.json" for t in TICKS}),
                                 ("optimizer", "*.npz", {f"{t}.npz" for t in OPTIMIZER})):
@@ -124,8 +124,8 @@ def snapshots(folder, arm, initial):
         if t in weights:
             require(weights[t] == states[t]["weights"], "Adam state and predictor disagree")
     info = read_json(folder/"info.json")
-    expected = dict(number=422, arm=arm, lr=3.e-6, updates=END, clock=100000+END,
-                    ticks=list(TICKS), parent=PARENT, vision=V.shared_vision.SHA256,
+    expected = dict(number=number, arm=arm, lr=3.e-6, updates=END, clock=100000+END,
+                    ticks=list(TICKS), parent=parent_hash, vision=V.shared_vision.SHA256,
                     seed=43701, light_seed=43702, alpha=ALPHA[arm], half_life=4)
     require("4090" in info["device"] and all(info[k] == v for k, v in expected.items()),
             "Different training settings or counts for "+arm)
@@ -152,7 +152,10 @@ def paired(first, second, control, treatment):
 
 
 def run(out, parent):
-    initial = inherited(parent)
+    verify_arms(out, inherited(parent), number=422, parent_hash=PARENT)
+
+
+def verify_arms(out, initial, *, number, parent_hash):
     require(initial["mask"].all() and (initial["steps"] == 100000).all(),
             "Incomplete inherited Adam state")
     signals = lights(END)
@@ -161,7 +164,7 @@ def run(out, parent):
         with np.load(folder/"stream.npz", allow_pickle=False) as f:
             data = dict(f)
         stream(data, arm, signals)
-        states = snapshots(folder, arm, initial)
+        states = snapshots(folder, arm, initial, number=number, parent_hash=parent_hash)
         if arm == "Ordinary":
             first, control = data, states
         else:

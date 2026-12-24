@@ -53,10 +53,15 @@ def snapshot(folder, model, t):
 def train(out, parent, vision, arm):
     torch.use_deterministic_algorithms(True)
     require("4090" in torch.cuda.get_device_name(), "Use the original training device")
+    model = load_start(parent, vision)
+    interact(out, model, arm, number=422, parent_hash=SOURCE)
+
+
+def interact(out, model, arm, *, number, parent_hash):
+    """The two practice conditions use exactly the same live loop and simulator."""
     folder = out/"arms"/arm
     (folder/"weights").mkdir(exist_ok=False, parents=True)
     (folder/"optimizer").mkdir()
-    model = load_start(parent, vision)
     frozen = {k: v.cpu().clone() for k, v in model.codec.state_dict().items()}
     policy = Policy(model)
     alpha = ALPHA if arm == "Explorer" else 0.
@@ -109,7 +114,7 @@ def train(out, parent, vision, arm):
     arrays(folder/"stream.npz", before=before, after=after, reset=reset, repeated=repeated,
            update=np.ones(n, bool), actions=actions, proposed=proposed, familiarity=familiarity,
            squares=squares, errors=errors.cpu().numpy())
-    archive(folder/"info.json", dict(number=422, arm=arm, parent=SOURCE, vision=shared_vision.SHA256,
+    archive(folder/"info.json", dict(number=number, arm=arm, parent=parent_hash, vision=shared_vision.SHA256,
             device=torch.cuda.get_device_name(), ticks=list(W.TICKS), updates=model.count,
             clock=START+model.count, seed=W.SEED, light_seed=W.LIGHT_SEED, lr=RATE,
             alpha=alpha, half_life=HALF_LIFE), False)
