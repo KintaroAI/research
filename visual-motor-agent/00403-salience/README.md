@@ -1,6 +1,6 @@
 # vm-00403 · Can a Transformer keep its old skills by updating only 10% of its weights?
 
-**Complete, pending tag · 2026-12-23.** [Plan](../tasks/00418-salience.md) · [Training](../dev/salience.py) · [Checks](../dev/salience_check.py) · [Probes](../dev/salience_eval.py) · [Scores](../dev/salience_scores.py) · [Movement](../dev/salience_displacement.py) · [Media](../dev/salience_media.py) · [Makefile](Makefile)
+**Complete · 2026-12-23.** Source `exp/vm-00403` · [Plan](../tasks/00418-salience.md) · [Training](../dev/salience.py) · [Checks](../dev/salience_check.py) · [Probes](../dev/salience_eval.py) · [Scores](../dev/salience_scores.py) · [Movement](../dev/salience_displacement.py) · [Media](../dev/salience_media.py) · [Makefile](Makefile)
 
 **A fresh random 10% on every update preserved the most letter skill.** At the last three Breakout exits it averaged 87.26% on A, compared with 77.64% for the top 10% by weight times gradient and 49.55% for ordinary training. All three predictions used the full model. Restricting inference to the latest 10% left both masked models below 0.5% on A at those checks on average. All three learned to locate the paddle. None predicted the ball reliably.
 
@@ -148,6 +148,8 @@ Training and evaluation used the 3090. Evaluation followed completed saves. The 
 ```sh
 (cd ../dev && ./venv/bin/python -B salience_displacement.py --out "$OUT")
 ```
+
+A clean export of `exp/vm-00403` matched the source manifest and passed 75 tests. We checked the reproduction commands and regenerated the chart and video byte for byte from the audited results. This tag check used the saved measurements.
 
 ## Next
 
