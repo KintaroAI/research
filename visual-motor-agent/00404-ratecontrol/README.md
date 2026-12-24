@@ -1,6 +1,6 @@
 # vm-00404 · Can a random tenth keep letters and learn the ball in a million ticks?
 
-**Complete, pending tag · 2026-12-23.** [Plan](../tasks/00419-ratecontrol.md) · [Training](../dev/ratecontrol.py) · [Optimizer](../dev/salience.py) · [Checks](../dev/ratecontrol_check.py) · [Probes](../dev/ratecontrol_eval.py) · [Pilot check](../dev/ratecontrol_prefix.py) · [Scores](../dev/ratecontrol_scores.py) · [Media](../dev/ratecontrol_media.py) · [Makefile](Makefile)
+**Complete · 2026-12-23.** Source `exp/vm-00404` · [Plan](../tasks/00419-ratecontrol.md) · [Training](../dev/ratecontrol.py) · [Optimizer](../dev/salience.py) · [Checks](../dev/ratecontrol_check.py) · [Probes](../dev/ratecontrol_eval.py) · [Pilot check](../dev/ratecontrol_prefix.py) · [Scores](../dev/ratecontrol_scores.py) · [Media](../dev/ratecontrol_media.py) · [Makefile](Makefile)
 
 **Both methods kept the letter rule and passed the minimum ball test. Ordinary training at a lower rate learned the ball much better.** Over the last three complete cycles it placed the ball within two pixels in 37.18% of forecasts after Breakout. Updating a fresh random tenth managed 11.18%. The advantage went the other way on Discs. Before Discs returned, Random kept 71.08% on poison discs and Dense kept 60.97%.
 
@@ -185,6 +185,8 @@ make test run CARD=0 DENSE_CARD=1 EVAL_CARD=1
 ```
 
 Use the 3090 as card 0 and the 4090 as card 1. In the experiment, evaluation followed completed snapshots during training. The same commands run sequential stages by default. The archive includes raw counts, timing breakdowns, traces, saved weights, masks, clocks, forecasts, per-device checks and the interactive viewer.
+
+A clean export of `exp/vm-00404` matched the source manifest and passed 67 tests. We checked the reproduction commands and regenerated the chart and video byte for byte from the audited results. This tag check used the saved measurements.
 
 ## Next
 
