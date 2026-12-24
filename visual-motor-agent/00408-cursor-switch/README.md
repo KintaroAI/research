@@ -1,6 +1,6 @@
 # vm-00408 · Does clearing the frame history protect cursor control?
 
-**Complete, pending tag · 2026-12-23.** [Plan](../tasks/00423-cursor-switch.md) · [Trainer](../dev/command_train.py) · [Evaluation](../dev/command_eval.py) · [Controls](../dev/command_reference.py) · [Verification](../dev/command_verify.py) · [Media](../dev/command_media.py) · [Makefile](Makefile)
+**Complete · 2026-12-23.** Source `exp/vm-00408` · [Plan](../tasks/00423-cursor-switch.md) · [Trainer](../dev/command_train.py) · [Evaluation](../dev/command_eval.py) · [Controls](../dev/command_reference.py) · [Verification](../dev/command_verify.py) · [Media](../dev/command_media.py) · [Makefile](Makefile)
 
 **No. Both histories fell below 80% at the eight-update check. After 16 updates neither could issue a first command on any of the 180 unseen starts.**
 
@@ -89,6 +89,8 @@ make test run CARD=1 EVAL_CARD=0
 ```
 
 Card 1 is the 4090. Card 0 is the 3090. We saved the four command tiles for every decision plus all eight forecast frames for four fixed starts per checkpoint. We independently reconstructed all 6,336 test trajectories from the command tiles, checked their input histories and recounted the scores.
+
+A clean export of `exp/vm-00408` matched the source manifest and passed 112 tests. We checked the reproduction commands. From saved weights, the export reproduced the rollout archives, scores, chart, viewer and video byte for byte. This check did not repeat training.
 
 ## Next
 
