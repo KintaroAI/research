@@ -1,6 +1,6 @@
 # vm-00420 · What makes a cursor keep pushing against a wall?
 
-**Complete, pending tag · 2026-12-24.** [Plan](../tasks/00435-cursor-loops.md) · [Original self-play](../00419-self-play/README.md) · [Makefile](Makefile)
+**Complete · 2026-12-24.** Source `exp/vm-00420` · [Plan](../tasks/00435-cursor-loops.md) · [Original self-play](../00419-self-play/README.md) · [Makefile](Makefile)
 
 **Three outcomes came apart.** The ordinary model showed slightly lower pixel error on unchanged boards. An external rule could make it try a different move. Neither guaranteed a successful game. With the failed predictor frozen, temporarily blocking actions already tried on the current board increased cursor moves from 207 to 594 in the final 1,000 decisions. It still clicked just 17 of 94 resolved targets.
 
@@ -164,6 +164,8 @@ Use the project CPU and GPU environments with the vm-00222 and vm-00419 archives
 export OUT="$(mktemp -d)"
 make test run CARD=1 EVAL_CARD=0
 ~~~
+
+A clean export of `exp/vm-00420` matched the source manifest and passed 85 tests. It repeated all eleven continuations from the parent archive. The live trajectories, saved weights, unassisted tests, scores, chart, viewer and video reproduced byte for byte.
 
 ## Next
 
