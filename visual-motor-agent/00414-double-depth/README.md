@@ -1,6 +1,6 @@
 # vm-00414 · Does doubling a trained Transformer delay forgetting?
 
-**Complete, pending tag · 2026-12-24.** [Plan](../tasks/00429-double-depth.md) · [Original training](../00411-cursor-squares/README.md) · [Makefile](Makefile)
+**Complete · 2026-12-24.** Source `exp/vm-00414` · [Plan](../tasks/00429-double-depth.md) · [Original training](../00411-cursor-squares/README.md) · [Makefile](Makefile)
 
 **Doubling the parameter count did not delay the first measured drop in cursor skill.** Both models first fell below 80% success between Discs updates 12 and 16, and below 50% between 32 and 64. The larger model briefly completed nine more starts, then five fewer. By 10k updates both clicked the target on the same two boards out of 180.
 
@@ -107,6 +107,8 @@ From this directory with the project CPU and GPU environments, use the original 
 export OUT="$(mktemp -d)"
 make test run CARD=1 EVAL_CARD=0
 ~~~
+
+A clean export of `exp/vm-00414` matched the source manifest and passed 85 tests. We checked the reproduction commands. The export checked the training trace and both switch updates. From saved checkpoints it reproduced the new cursor and motion forecasts, scores, chart, viewer and video byte for byte. It did not repeat full training.
 
 ## Next
 
