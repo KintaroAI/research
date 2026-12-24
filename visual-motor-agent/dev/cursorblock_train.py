@@ -1,0 +1,124 @@
+"""Task 00437. Only observed command frames and the obstacle world's real boards teach the model."""
+import argparse
+from pathlib import Path
+import time
+
+import numpy as np
+import torch
+
+from challenge_bank import archive as arrays
+from command_train import checked
+from correction_model import check_base
+from cursor_train import digest
+from cursorfade_train import ALPHA, HALF_LIFE, RATE, Familiarity, choose
+from cursorloop_train import restore
+import cursorblock_world as W
+from folio_eval import archive
+from movecheck import SOURCE
+from priming_audit import require
+from ratecontrol import manifest
+from selfplay_train import Policy, START
+import shared_vision
+import square_world
+
+
+def load_start(parent, vision):
+    files = manifest(parent, SOURCE)
+    src = checked(parent, files, "Ordinary/optimizer/100000.npz")
+    with np.load(src, allow_pickle=False) as f:
+        state = dict(f)
+    require(state["steps"].item() == START, "Unexpected Adam age")
+    weights = checked(parent, files, "Ordinary/weights/100000.npy")
+    np.testing.assert_array_equal(state["weights"], np.load(weights, allow_pickle=False), strict=True)
+    learner = restore(vision, state, "Slow", RATE)
+    # vm411 ended its demonstrations here. No obstacle-free self-play has taken place.
+    learner.opt.steps.fill_(START)
+    return learner
+
+
+def snapshot(folder, model, t):
+    opt = model.opt
+    require(model.count == t and (opt.steps == START+t).all() and opt.mask.all(),
+            "Expected one dense Adam update per decision")
+    weights = opt.weights.cpu().numpy()
+    require(np.isfinite(weights).all(), "Nonfinite weights")
+    if t in W.AUDIT:
+        arrays(folder/"optimizer"/f"{t}.npz", weights=weights, m=opt.m.cpu().numpy(),
+               v=opt.v.cpu().numpy(), steps=np.int64(START+t))
+    if t in W.TICKS:
+        archive(folder/"weights"/f"{t}.npy", weights, False)
+        archive(folder/f"state_{t}.json", dict(tick=t, sha256=digest(weights)), False)
+
+
+def train(out, parent, vision, arm):
+    torch.use_deterministic_algorithms(True)
+    require("4090" in torch.cuda.get_device_name(), "Use the original training device")
+    folder = out/"arms"/arm
+    (folder/"weights").mkdir(exist_ok=False, parents=True)
+    (folder/"optimizer").mkdir()
+    model = load_start(parent, vision)
+    frozen = {k: v.cpu().clone() for k, v in model.codec.state_dict().items()}
+    policy = Policy(model)
+    alpha = ALPHA if arm == "Explorer" else 0.
+    n = W.END
+    game = W.Game()
+    lights = square_world.lights(n, W.LIGHT_SEED)
+    window = np.empty((32, 64, 64), np.float32)
+    before, after = np.empty((2, n, 3), np.uint8)
+    reset, repeated = np.zeros((2, n), bool)
+    actions, proposed = np.empty((2, n), "S1")
+    familiarity = np.empty((n, 5), np.float64)
+    squares = np.empty((n, 4, 5, 8, 8), np.float32)
+    errors = torch.empty((n, 3), device="cuda")
+    snapshot(folder, model, 0)
+    started = time.monotonic()
+    hits = collisions = overrides = 0
+    for i in range(n):
+        t = i+1
+        reset[i] = game.reset
+        if game.reset:
+            game.start()
+            window[:24] = W.draw(*game.current)
+        else:
+            window[:24] = window[8:]
+        if game.used == 0:
+            memory = Familiarity()
+        old = game.current
+        before[i] = old
+        key = window[23].astype(np.uint8).tobytes()
+        familiarity[i] = memory.observe(key, t)
+        squares[i] = policy.read(window[:24])
+        proposal, action = choose(squares[i], familiarity[i], alpha)
+        proposed[i], actions[i] = proposal, action
+        new = game.act(action)
+        after[i] = new
+        window[24:28] = W.signal(*old, action, lights[i])
+        window[28:] = W.draw(*new)
+        repeated[i] = memory.record(key, action, window[-1].astype(np.uint8).tobytes())
+        errors[i].copy_(model.step(torch.from_numpy(window).unsqueeze(0)))
+        hits += old[1] != new[1]
+        overrides += action != proposal
+        collisions += W.base.move(old[0], action) == old[2]
+        if t in W.TICKS or t in W.AUDIT:
+            check_base(model.codec, frozen)
+            snapshot(folder, model, t)
+        if t in W.TICKS or t % 5000 == 0:
+            require(torch.isfinite(errors[:t]).all() and np.isfinite(squares[:t]).all(), "Nonfinite output")
+            print(arm, t, "updates, hits", hits, "collisions", collisions, "overrides", overrides,
+                  "seconds", round(time.monotonic()-started, 2), flush=True)
+    arrays(folder/"stream.npz", before=before, after=after, reset=reset, repeated=repeated,
+           update=np.ones(n, bool), actions=actions, proposed=proposed, familiarity=familiarity,
+           squares=squares, errors=errors.cpu().numpy())
+    archive(folder/"info.json", dict(number=422, arm=arm, parent=SOURCE, vision=shared_vision.SHA256,
+            device=torch.cuda.get_device_name(), ticks=list(W.TICKS), updates=model.count,
+            clock=START+model.count, seed=W.SEED, light_seed=W.LIGHT_SEED, lr=RATE,
+            alpha=alpha, half_life=HALF_LIFE), False)
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--arm", choices=W.ARMS, required=True)
+    for flag in ("out", "parent", "vision"):
+        parser.add_argument("--"+flag, type=Path, required=True)
+    with torch.cuda.stream(torch.cuda.Stream()):
+        train(**vars(parser.parse_args()))
