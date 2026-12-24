@@ -1,0 +1,445 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Click the circle · VM 00407</title>
+<style>
+:root{--ink:#152f2e;--muted:#4d6462;--pine:#106859;--blue:#285e95;--rust:#a63e21;--edge:#d3dfd6;--paper:#f6f6ef;--mint:#dfefe8;--peach:#fbe9df}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main,nav{width:min(94%,1120px);margin:auto}
+nav,.row,.tools{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+nav,.row{justify-content:space-between}
+.row>*,.tools>*{max-width:100%}
+nav{font-weight:660;padding:16px 0;font-size:14px;color:var(--pine);border-bottom:1px solid var(--edge)}
+a{color:var(--pine);font-weight:670}
+nav a{text-decoration:none;padding-left:8px}
+.cap{letter-spacing:.08em;font:700 12px ui-monospace,monospace;text-transform:uppercase}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{letter-spacing:-.04em;line-height:1.15}
+h1{font-size:clamp(32px,4vw,50px)}h2{font-size:23px}h3{font-size:17px}
+header{margin:21px 0}
+header p{margin-top:5px}
+p,.hint,small{color:var(--muted)}
+.hint,small{font-size:13px;line-height:1.45}
+.panel{background:white;padding:18px 20px;border:1px solid var(--edge);border-radius:16px;margin:16px 0}
+button,select{cursor:pointer;max-width:100%;font:640 14px system-ui;border-radius:8px;padding:7px 10px;background:#fbfcf8;color:var(--ink);border:1px solid #bfcec5;min-height:35px}
+select{padding-right:6px}
+button:hover,select:hover{border-color:var(--pine);background:var(--mint)}
+button:disabled{cursor:default;opacity:.45}
+button[aria-pressed=true],button.primary{background:var(--pine);border-color:var(--pine);color:white}
+button[aria-pressed=true]:hover,button.primary:hover{background:#084e45}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #e08122;outline-offset:2px}
+input[type=range]{flex:1;min-width:45px;accent-color:var(--pine)}
+label{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:660}
+#headline{gap:20px}
+#summary{display:flex;gap:14px;flex-wrap:wrap}
+#summary a{text-decoration:none;color:var(--pine)}
+#summary strong{display:block;font-size:24px;letter-spacing:-.04em}
+#summary small{font-size:12px}
+#jumps{margin:14px 0 8px;gap:6px}
+#jumps button,#rows button,#outcomes button{min-height:28px;padding:4px 9px;font-size:13px}
+#controls{margin-top:10px}
+#checkpoint{max-width:min(247px,66vw)}
+#question{max-width:100px}
+#aboutRun{padding:12px 0;font-weight:600}
+#teacher[aria-pressed=true]{color:#503413;background:#ffdb9c;border-color:#ecb157}
+#game{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr) minmax(0,1fr);gap:14px}
+.board,.vote{border-radius:16px;display:flex;align-items:center;flex-direction:column;text-align:center;justify-content:center}
+.board{background:#151f1e;color:white;padding:13px}
+.board .cap{color:#d3e1dc}
+.board canvas{max-width:288px;margin-top:9px}
+canvas{display:block;image-rendering:pixelated;width:100%;aspect-ratio:1}
+.vote{background:#eef3ed;border:1px solid var(--edge);padding:13px}
+.vote .cap{color:var(--pine)}
+#votes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;width:100%;margin:17px 0}
+#votes canvas{border-radius:3px;margin:6px auto;max-width:76px}
+#votes b{font:700 21px ui-monospace,monospace;color:var(--pine)}
+#command,#event{font-weight:700}
+#command{font-size:22px;line-height:1.35;letter-spacing:-.025em}
+#event{margin-top:3px;font-size:15px}
+#decision{margin-top:12px}
+#timeline{display:flex;flex-wrap:wrap;gap:4px;margin:11px 0 6px}
+#timeline button{font:700 16px ui-monospace,monospace;min-height:32px;padding:3px;width:34px}
+#timeline .hit{background:#ffdb9c;color:#503413;border-color:#ecb157}
+#timeline [aria-pressed=true]{outline:2px solid #102e2b;outline-offset:1px}
+#stat{font-weight:730}
+#guide{margin-top:9px}
+#inspect{display:grid;grid-template-columns:1fr 3.1fr;gap:22px;align-items:start}
+#context{padding-right:18px;border-right:1px solid var(--edge)}
+#context canvas{max-width:164px;margin:10px auto;border-radius:5px}
+#sequence{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:7px;margin:10px 0}
+#sequence button{padding:4px;min-height:unset;font-size:12px}
+#sequence canvas{border-radius:3px;margin-top:4px}
+#sequence button:nth-child(-n+4){background:var(--mint);border-color:#a4cabe}
+#inspect h3{margin-bottom:4px}
+#inspect strong{color:var(--pine)}
+#snap{font-weight:650}
+#plot{height:247px;width:100%;display:block;cursor:crosshair}
+#plot text{font:12px system-ui;fill:var(--muted)}
+#scale{margin-top:12px;gap:12px;font-weight:680;font-size:14px}
+#detail,#outcomes,#caption{margin-top:12px}
+#detail{border-top:1px solid var(--edge);padding-top:13px}
+table{width:100%;border-collapse:collapse;font-size:14px;margin-top:10px;text-align:right}
+th,td{padding:7px 8px;border-bottom:1px solid #e2e7e1}
+th:first-child{text-align:left}
+thead{font-size:13px;color:var(--muted)}
+tr:first-child th{color:var(--pine)}
+#rows tr:nth-child(2) th{color:var(--blue)}
+#rows td:nth-child(5){font-weight:730}
+#outcomes{background:var(--mint);border-radius:8px;padding:12px;font-weight:620}
+#guide b{color:var(--ink)}
+#readout p{margin-top:10px}
+#comparison{margin-top:14px}
+details{margin-top:13px}
+summary{cursor:pointer;font-weight:680;color:var(--pine)}
+dialog{color:var(--ink);padding:18px;width:min(95vw,780px);border:0;border-radius:16px}
+dialog::backdrop{background:#102521c4}
+#zoomPair{display:grid;grid-template-columns:1fr 1fr;gap:15px;text-align:center;font-weight:680;margin-top:10px}
+#zoomPair canvas{max-width:340px;margin:8px auto;border-radius:6px}
+footer{margin:15px 0 26px}
+[hidden]{display:none!important}
+@media(max-width:1000px){
+ #sequence{grid-template-columns:repeat(4,minmax(0,1fr))}
+ #sequence canvas{max-width:100px;margin:3px auto}
+ #checkpoint{max-width:min(215px,66vw)}
+ .panel{padding:14px}
+ #game{gap:9px}
+ #votes{margin:9px 0}
+ .board,.vote{padding:10px}
+ #votes b{font-size:17px}
+ #command{font-size:19px}
+}
+@media(max-width:780px){
+ #historyTitle{font-size:16px}
+ #game{grid-template-columns:1fr 1fr}
+ .vote{grid-row:2;grid-column:1/-1;padding:11px}
+ #votes{max-width:342px}
+ #summary{gap:12px}
+ #readout table.wide,#rows{display:block}
+ #readout table.wide thead{display:none}
+ #rows{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+ #rows td,#rows th{display:flex;justify-content:space-between;padding:5px 2px}
+ #rows td:before{content:attr(data-label);font-size:12px;font-weight:500;color:var(--muted)}
+ #inspect{grid-template-columns:1fr 2fr;gap:14px}
+ #context{padding-right:12px}
+ #inspect h3{font-size:16px}
+}
+@media(max-width:535px){
+ nav{font-size:13px}
+ #inspect{grid-template-columns:1fr}
+ #context{padding-right:0;border-right:0}
+ .panel{padding:11px}
+ .tools{gap:6px}
+ #votes{max-width:292px}#jumps button{font-size:12px;padding:4px 7px}
+ select,button{font-size:13px;padding:6px 8px}
+ #summary strong{font-size:21px}#summary small{font-size:11px}
+ #game{gap:7px}.board{padding:8px}.board .cap{font-size:10px}
+ #timeline button{width:31px}
+ #compare{font-size:13px}
+ #rows{gap:9px}#rows td{font-size:13px}
+ #rows th{font-size:13px}
+ td,th{padding:5px 2px;font-size:12px}
+ #zoomPair{grid-template-columns:1fr}#zoomPair canvas{max-width:min(250px,32vh)}
+}
+@media(max-width:380px){
+ #rows{grid-template-columns:1fr}
+ #summary{gap:9px}#summary strong{font-size:18px}
+ #summary small{font-size:10px}
+ #command{font-size:18px}
+}
+</style>
+</head>
+<body>
+<nav><span class="cap">VM 00407 / Cursor world</span><div><a href="#playback">Replay</a><a href="#inspect">Pixels</a><a href="#readout">Results</a></div></nav>
+<main>
+<header>
+<div id="headline" class="row"><h1>Click the circle</h1><div id="summary"></div></div>
+<p>Can a video predictor move the cross onto the ring and click? Each step uses only a letter read from the predicted pixels.</p>
+</header>
+<section id="playback" class="panel">
+<div class="row"><h2>Watch a decision</h2>
+<div class="tools"><label>Check <select id="checkpoint"></select></label><select id="group" aria-label="Start group">
+<option value="held">Held out</option><option value="seen">Training eligible</option><option value="click">Click ready</option></select>
+<label>Start <select id="question"></select></label>
+<button id="teacher" aria-pressed="false">Scripted teacher</button></div></div>
+<div id="jumps" class="tools"></div>
+<div class="tools"><button id="prevCheck" aria-label="Previous checkpoint">←</button>
+<input type="range" id="training" aria-label="Saved checkpoint" min="0" value="0"><button id="nextCheck" aria-label="Next checkpoint">→</button></div>
+<div id="aboutRun" class="row"><span id="stage"></span><small id="population"></small></div>
+<div id="game">
+<div class="board"><div class="cap">01 · Last input</div><canvas id="before" width="64" height="64" aria-label="Last input board"></canvas></div>
+<div class="vote"><div class="cap" id="voteTitle">02 · Predicted letters</div>
+<div id="votes"></div><div id="command"></div><div id="event"></div></div>
+<div class="board"><div class="cap">03 · Real outcome</div><canvas id="after" width="64" height="64" aria-label="Simulator board after this action"></canvas></div>
+</div>
+<div class="row" id="decision"><strong id="stat"></strong><span class="hint" id="progress"></span></div>
+<div id="timeline" aria-label="Commands in this trial"></div>
+<div id="controls" class="row"><div class="tools">
+<button class="primary" id="play">▶ Play</button><button id="prev" aria-label="Previous decision">← Back</button><button id="next">Step →</button>
+<button id="reset">Restart</button><select id="speed" aria-label="Playback speed"><option value="1400">Slow</option><option selected value="800">Normal</option><option value="330">Fast</option></select></div>
+<div class="tools"><button id="prevQ">← Prior start</button><button id="nextQ">Next start →</button></div></div>
+<p class="hint" id="guide"><b>+ Cursor &nbsp; ○ Target</b> &nbsp; U, D, L and R move one square. C clicks. Three of the first four forecasts must agree. A question mark means an unreadable tile or no valid vote. Even a failed action uses one step.</p>
+</section>
+<section class="panel" id="inspect">
+<div id="context"><h3 id="historyTitle">Input history</h3><p class="hint">24 simulator frames</p>
+<canvas id="input" width="64" height="64" aria-label="Historical input"></canvas>
+<div class="tools"><input type="range" min="0" max="23" value="23" id="history" aria-label="Input frame"><span class="hint" id="historyText"></span></div>
+</div>
+<div><h3>Eight frames ahead</h3><p id="snap" class="hint"></p>
+<div id="sequence"></div><p id="pixelsNote" class="hint"></p></div>
+</section>
+<section class="panel" id="readout">
+<div class="row"><h2>How practice changes play</h2>
+<select id="metric" aria-label="Score to plot"><option value="hit">First click in 12</option><option value="second">Both clicks</option>
+<option value="shortest">Shortest first success</option><option value="readable">Readable opening</option>
+<option value="closer">Closer on step one</option><option value="teacher">Teacher match on step one</option>
+<option value="reached">Reached the ring</option></select></div>
+<div id="scale" class="tools"><span style="color:var(--pine)">● Held out</span><span style="color:var(--blue)">■ Training eligible</span>
+<span class="hint">180 starts per group</span></div>
+<svg id="plot" role="img" aria-label="Scores at saved checks"></svg>
+<div class="row"><span class="hint">Labels count updates within each phase. Points are evenly spaced by check. Select a point to see its scores and saved replay.</span><a id="anchor" href="#playback">View replay ↑</a></div>
+<div class="row" id="detail"><h3 id="current"></h3><strong id="ready"></strong></div>
+<table class="wide"><thead><tr><th>Group</th><th>Readable</th><th>Closer</th><th>Reached</th><th>Clicked</th><th>Shortest</th><th>Both</th><th>Teacher</th></tr></thead><tbody id="rows"></tbody></table>
+<p class="hint">Readable, Closer and Teacher describe the first action. Reached includes landing on the ring without clicking. Clicked requires success in 12 actions. Shortest counts successes without extra actions. Both allows 12 additional actions after a first click. Each percentage uses all 180 starts.</p>
+<p class="hint" id="extras"></p>
+<div id="outcomes"></div>
+<details><summary>What the tests measure</summary>
+<p>One Transformer learns from 100,000 demonstrations, then spends 100,000 updates each watching Discs and Breakout. The final 500 demonstrations come from a new sequence. An update uses eight new cursor frames or one motion frame. Evaluation uses frozen copies of the predictor.</p>
+<p>The held-out group contains 180 cursor and target pairs excluded from demonstrations. The comparison starts match direction and distance and are eligible for training. They need not all occur. The 36 click-ready boards test a single command on an already aligned cursor.</p>
+<p>The teacher moves horizontally first when both directions differ. Either shortest route can earn full credit. On a first success the target changes, keeping the previous history. On the final click the recorded terminal board keeps the last ring.</p>
+<p>Acquisition requires 80% on the held-out first click after practice and a gain of at least 30 percentage points. Retention requires at least 80% before returning to the cursor and at most 10 points lost. The first saved return within five points of the post-practice score is reported only when the skill was acquired.</p>
+<p>A single life provides a comparison along this sequence. Fast recovery alone cannot distinguish retained skill from relearning.</p>
+</details>
+<div id="comparison"><h3>Short practice comparison</h3>
+<table id="compare"><thead><tr><th>Examples</th><th>Initial practice</th><th>Return practice</th></tr></thead><tbody id="pairs"></tbody></table>
+<p class="hint">Held-out first clicks. The two practice blocks use different demonstrations.</p></div>
+</section>
+<footer class="row"><small>Recorded evaluations · Local replay · No model updates</small><a href="#top">Back to top ↑</a></footer>
+</main>
+<dialog id="zoom"><div class="row"><h3 id="zoomTitle"></h3><button id="close">Close</button></div><div id="zoomPair"></div></dialog>
+<script id="raw" type="application/json">__DATA__</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id),d=JSON.parse($("raw").textContent);
+$("raw").remove();
+const training=$("training"),checkpoint=$("checkpoint"),group=$("group"),question=$("question"),historySlider=$("history"),metric=$("metric");
+const names={U:"Up",D:"Down",L:"Left",R:"Right",C:"Click","?":"No action"};
+const fmt=n=>n.toLocaleString("en-US"),pct=(row,key)=>100*row[key]/row.n,score=(t,g="held",k="hit")=>pct(d.checks[t][g],k);
+const print=n=>n.toFixed(1)+"%",time=t=>t>=1000&&t%1000===0?t/1000+"k":fmt(t);
+const tags=["Held out","Training eligible","Click ready"];
+const milestones=[0,32,100,500,2000,12000,100000,200000,300000,300032,300100,300500];
+$("jumps").innerHTML=milestones.map(t=>'<button data-t="'+t+'">'+time(t)+'</button>').join("");
+$("summary").innerHTML=[100000,300000,300500].map((t,i)=>'<a href="#readout" data-t="'+t+'"><strong>'+print(score(t))+'</strong><small>'+["After teaching","After time away","After return"][i]+'</small></a>').join("");
+d.ticks.forEach((t,i)=>checkpoint.add(new Option(d.names[i],t)));
+training.max=d.ticks.length-1;
+const dist=(c,g)=>Math.abs(c%6-g%6)+Math.abs(Math.floor(c/6)-Math.floor(g/6));
+function load(text){
+ const img=new Image();img.src="data:image/png;base64,"+text;return img.decode().then(()=>img);
+}
+const sources=Promise.all([load(d.atlas),load(d.stamps)]);
+function tile(img,x,y,n,canvas=document.createElement("canvas")){
+ canvas.width=canvas.height=n;
+ canvas.getContext("2d").drawImage(img,x,y,n,n,0,0,n,n);return canvas;
+}
+let atlas,stamps,current=null,version=0,timer=null,reference=false;
+function world([cursor,target],canvas){
+ return tile(atlas,64*cursor,64*target,64,canvas);
+}
+function signal(row,i,canvas){
+ const target=world(row.b[i],canvas),letter=d.commands.indexOf(row.a[i]);
+ if(letter>=0)target.getContext("2d").drawImage(stamps,letter*16,0,16,16,0,0,16,16);
+ return target;
+}
+function historyFrame(){
+ if(!current)return;
+ const {row,i}=current,h=+historySlider.value,j=i-3+Math.floor(h/8);
+ if(j<0)world(row.b[0],$("input"));
+ else if(h%8<4)signal(row,j,$("input"));
+ else world(row.b[j+1],$("input"));
+ $("historyText").textContent=(h+1)+" / 24";
+}
+function inspect(k){
+ stop();
+ const {row,full,i}=current;
+ $("zoomTitle").textContent="Frame +"+(k+1)+" · Decision "+(i+1);
+ const expected=k<4?signal(row,i):world(row.b[i+1]);
+ const el=$("zoomPair");el.replaceChildren();
+ for(const [name,frame] of [["Predicted",tile(full,k*64,i*64,64)],["Simulator",expected]]){
+    const item=document.createElement("div");item.textContent=name;item.append(frame);el.appendChild(item);
+ }
+ $("zoom").showModal();
+}
+function details(){
+ const {row,full,i}=current;
+ const strip=$("sequence");strip.replaceChildren();
+ $("snap").textContent="Decision "+(i+1)+" · "+(reference?"Scripted example":d.names[checkpoint.selectedIndex]);
+ if(!full){
+   $("pixelsNote").textContent=reference?"The teacher draws the command directly and never predicts a future board.":
+     "This start saved the four command tiles above. Full forecasts are available for starts 1 and 2 of the held-out and training-eligible groups.";
+   return;
+ }
+ for(let k=0;k<8;k++){
+    const btn=document.createElement("button");btn.textContent="+"+(k+1);btn.appendChild(tile(full,k*64,i*64,64));btn.onclick=()=>inspect(k);
+    strip.appendChild(btn);
+ }
+ $("pixelsNote").textContent="Select a forecast to compare it with the simulator. Only the upper-left 16 × 16 pixels of the first four predictions can cause an action. The last four predict the outcome. The next history uses true simulator frames throughout.";
+}
+function event(row,i){
+ const [c,g]=row.b[i],after=row.b[i+1][0],a=row.a[i],clicked=row.hit.includes(i+1);
+ if(clicked)return [group.value==="click"?"Click accepted":i+1===row.hit[0]?"Hit! Ring 2 appears":"Both rings clicked",true];
+ if(a==="?")return ["No valid vote",false];
+ if(a==="C")return ["Missed click",false];
+ if(after===c)return ["Blocked at the edge",false];
+ if(after===g)return ["Ready to click",true];
+ return dist(after,g)<dist(c,g)?["Moved closer",true]:["Moved away",false];
+}
+function paint(i){
+ const {row,pixels}=current;
+ current.i=i;
+ world(row.b[i],$("before"));world(row.b[i+1],$("after"));
+ $("votes").replaceChildren();
+ for(let k=0;k<4;k++){
+    const item=document.createElement("div"),label=document.createElement("small"),read=document.createElement("b");
+    label.textContent="+"+(k+1);read.textContent=row.v[4*i+k];
+    if(read.textContent==="?")read.style.color="var(--rust)";
+    item.append(label,tile(pixels,k*16,i*16,16),read);$("votes").appendChild(item);
+ }
+ const a=row.a[i],first=row.hit[0],second=first>0&&i>=first,step=i+1-(second?first:0),end=i+1===row.a.length;
+ const [message,good]=event(row,i),fail=end&&!row.hit.includes(i+1),one=group.value==="click";
+ $("voteTitle").textContent=reference?"02 · Teacher signal":"02 · Predicted letters";
+ $("command").textContent=(a==="?"?"":a+" · ")+names[a];
+ $("event").textContent=message+(fail&&!one?" · Time out":"");
+ $("event").style.color=good&&!fail?"var(--pine)":"var(--rust)";
+ $("stat").textContent=one?"One click-ready decision":("Ring "+(second?2:1)+" of 2 · Step "+step+" of 12");
+ const gap=dist(...row.b[i]);
+ $("progress").textContent="Before action · "+gap+" squares away · "+(i+1)+" / "+row.a.length+" decisions shown";
+ const timeline=$("timeline");timeline.replaceChildren();
+ [...row.a].forEach((ch,j)=>{
+   const b=document.createElement("button");b.textContent=ch;
+   b.title="Decision "+(j+1)+" · "+names[ch];
+   b.setAttribute("aria-label",b.title);b.setAttribute("aria-pressed",String(i===j));
+   if(row.hit.includes(j+1))b.className="hit";
+   b.onclick=()=>{stop();paint(j)};timeline.appendChild(b);
+ });
+ $("prev").disabled=!i;$("next").disabled=end;$("play").disabled=row.a.length===1;
+ $("reset").disabled=!i;
+ historyFrame();details();
+}
+function questions(){
+ const [a,b]=d.groups[group.value];question.replaceChildren();
+ for(let k=a;k<b;k++)question.add(new Option((k-a+1)+" / "+(b-a),k));
+}
+function stop(){
+ clearInterval(timer);timer=null;$("play").textContent="▶ Play";
+}
+async function choose(t=+checkpoint.value){
+ stop();const id=++version;
+ checkpoint.value=t;training.value=checkpoint.selectedIndex;historySlider.value=23;
+ const k=+question.value,row=reference?d.teacher[k]:d.runs[t][k],s=d.checks[t][group.value];
+ const [[boards,templates],pixels,full]=await Promise.all([sources,load(row.pixels),row.full?load(row.full):null]);
+ if(version!==id)return;
+ atlas=boards;stamps=templates;current={row,pixels,full,i:0};
+ $("prevCheck").disabled=checkpoint.selectedIndex===0;$("nextCheck").disabled=checkpoint.selectedIndex===d.ticks.length-1;
+ $("prevQ").disabled=!question.selectedIndex;$("nextQ").disabled=question.selectedIndex===question.length-1;
+ $("teacher").setAttribute("aria-pressed",String(reference));
+ $("teacher").textContent=reference?"Show predictor":"Scripted teacher";
+ $("stage").textContent=reference?"Shortest-path script · Same layout":"Update "+fmt(t)+" · "+d.names[checkpoint.selectedIndex];
+ $("population").textContent=reference?"Separate illustration. The scores below use the predictor.":tags[group.selectedIndex]+" · "+s.hit+" / "+s.n+" first clicks";
+ for(const b of $("jumps").children)b.setAttribute("aria-pressed",String(+b.dataset.t===t));
+ paint(0);readings();graph();
+}
+function select(t){reference=false;return choose(t)}
+function plotX(j,w){return 48+(w-69)*j/(d.ticks.length-1)}
+function graph(){
+ const el=$("plot"),w=el.clientWidth,key=metric.value,index=checkpoint.selectedIndex;
+ const x=j=>plotX(j,w),y=value=>207-164*value/100;
+ let svg="";
+ for(const [a,b,name,shade] of [[0,10,"Practice","#dfefe8"],[11,15,"Away","#fbe9df"],[16,18,"Back","#e4ebed"]]){
+   const left=x(a-.42),right=x(b+.42);
+   svg+='<rect x="'+left+'" y="5" width="'+(right-left)+'" height="209" rx="6" fill="'+shade+'"/>'+
+    '<text x="'+x((a+b)/2)+'" y="23" text-anchor="middle">'+name+'</text>';
+ }
+ for(const v of [0,25,50,75,100]){
+   svg+='<path d="M41 '+y(v)+' H'+(w-15)+'" stroke="#bdccc6"/><text x="36" y="'+(y(v)+4)+'" text-anchor="end">'+v+'%</text>';
+ }
+ const labels=["0","32","100","500","2k","6k","12k","24k","48k","75k","100k","32","500","10k","100k","200k","32","100","500"];
+ const indices=w>=860?d.ticks.map((_,j)=>j):w>=480?[0,3,5,7,10,12,15,18]:[0,5,10,15,18];
+ for(const j of indices)svg+='<text x="'+x(j)+'" y="234" text-anchor="middle">'+labels[j]+'</text>';
+ svg+='<path d="M'+x(index)+' 30 V215" stroke="#152f2e" stroke-width="1.7"/>';
+ for(const [keyName,label,color] of [["seen","Training eligible","#285e95"],["held","Held out","#106859"]]){
+   const points=d.ticks.map((t,i)=>[x(i),y(score(t,keyName,key))]);
+   svg+='<polyline fill="none" stroke="'+color+'" stroke-width="2.4" points="'+points.map(p=>p.join(",")).join(" ")+'"/>';
+   points.forEach(([px,py],j)=>{
+      const r=(keyName==="seen"?5:3.5)+(index===j?1:0);
+      const shape=keyName==="seen"?'rect x="'+(px-r)+'" y="'+(py-r)+'" width="'+(2*r)+'" height="'+(2*r)+'"':'circle cx="'+px+'" cy="'+py+'" r="'+r+'"';
+      svg+='<'+shape+' stroke="white" fill="'+color+'"><title>'+d.names[j]+' · '+label+' · '+print(score(d.ticks[j],keyName,key))+'</title></'+shape.split(" ")[0]+'>';
+   });
+ }
+ el.innerHTML=svg;
+ el.onclick=e=>{
+   const xx=e.clientX-el.getBoundingClientRect().left;
+   const j=Math.max(0,Math.min(d.ticks.length-1,Math.round((xx-x(0))/(x(1)-x(0)))));
+   select(d.ticks[j]);
+ };
+ $("anchor").textContent="Update "+fmt(+checkpoint.value)+" · View replay ↑";
+}
+function readings(){
+ const t=+checkpoint.value,s=d.checks[t],cols=["readable","closer","reached","hit","shortest","second","teacher"];
+ const headers=["Readable","Closer","Reached","Clicked","Shortest","Both","Teacher"];
+ $("current").textContent=d.names[checkpoint.selectedIndex];
+ $("ready").textContent="Click-ready · "+s.click.hit+" / "+s.click.n;
+ $("rows").innerHTML=["held","seen"].map((g,j)=>'<tr><th>'+tags[j]+'</th>'+
+   cols.map((key,k)=>'<td data-label="'+headers[k]+'">'+print(pct(s[g],key))+'</td>').join("")+'</tr>').join("");
+ $("extras").textContent=["held","seen"].map((g,i)=>{
+   const z=s[g],extra=z.hit?(z.excess/z.hit).toFixed(2)+" extra steps per first success":"no first successes";
+   return tags[i]+" · "+extra+" · "+fmt(z.unreadable)+" unreadable decisions out of "+fmt(z.moves);
+ }).join(". ")+".";
+}
+const result=d.outcome;
+const gap=score(100000,"seen")-score(100000);
+$("outcomes").textContent=(result.acquired?
+ "The model acquired the skill. "+(result.retained?"It met the retention criterion. ":"It missed the retention criterion. ")+
+ (result.recovery===null?"No return check was within five points of the taught score. ":
+ result.recovery===0?"The check just before return was already within five points of the taught score. ":
+ "The first return check within five points came after "+result.recovery+" new demonstrations. "):
+ "The 100k score missed the acquisition criterion, so these scores cannot establish forgetting or recovery. ")+
+ "At 100k the training-eligible group scored "+(gap>=0?"+":"")+gap.toFixed(1)+" points relative to held-out starts.";
+$("pairs").innerHTML=[0,32,100,500].map(offset=>'<tr><th>+'+offset+'</th><td>'+print(score(offset))+'</td><td>'+print(score(300000+offset))+'</td></tr>').join("");
+$("play").onclick=()=>{
+ if(!current)return;
+ if(timer){stop();return}
+ if(current.i+1===current.row.a.length)paint(0);
+ $("play").textContent="Ⅱ Pause";
+ timer=setInterval(()=>{paint(current.i+1);if(current.i+1===current.row.a.length)stop()},+$("speed").value);
+};
+$("speed").onchange=()=>{if(timer){stop();$("play").click()}};
+$("prev").onclick=()=>{stop();paint(Math.max(0,current.i-1))};
+$("next").onclick=()=>{stop();paint(Math.min(current.row.a.length-1,current.i+1))};
+$("reset").onclick=()=>{stop();paint(0)};
+$("teacher").onclick=()=>{reference=!reference;choose()};
+$("prevQ").onclick=()=>{question.selectedIndex--;choose()};
+$("nextQ").onclick=()=>{question.selectedIndex++;choose()};
+$("prevCheck").onclick=()=>select(d.ticks[checkpoint.selectedIndex-1]);
+$("nextCheck").onclick=()=>select(d.ticks[checkpoint.selectedIndex+1]);
+for(const el of [$("summary"),$("jumps")])el.onclick=e=>{
+ const button=e.target.closest("[data-t]");if(button)select(+button.dataset.t);
+};
+training.oninput=()=>select(d.ticks[+training.value]);
+checkpoint.onchange=()=>select(+checkpoint.value);
+group.onchange=()=>{questions();choose()};
+question.onchange=()=>choose();
+metric.onchange=graph;
+historySlider.oninput=()=>{stop();historyFrame()};
+$("close").onclick=()=>$("zoom").close();
+window.addEventListener("resize",graph);
+window.addEventListener("keydown",e=>{
+ if(!current||$("zoom").open||e.metaKey||e.altKey||e.ctrlKey||e.target.closest("input,select,button,summary,a"))return;
+ const id={ArrowRight:"next",ArrowLeft:"prev"," ":"play"}[e.key];
+ if(id){e.preventDefault();$(id).click()}
+});
+questions();select(100000);
+</script>
+</body>
+</html>

@@ -1,0 +1,23 @@
+# Task 00422 · Can a predicted letter control the cursor?
+
+Train one ordinary Transformer from the vm-00241 P1 weights with frozen vm-00222 vision. Test whether demonstrations suffice to learn a new multi-step skill, how well it transfers to new layouts and whether a break spent predicting two other worlds disrupts it. This is imitation from video. No action head, reward, coordinates, teacher at evaluation, training replay or closed exam.
+
+## Interface and checks before learning
+
+Reproduce the approved cursor preview. Below a 16-pixel strip on a 64 × 64 grayscale board, a cross and a white ring occupy cells of a 6 × 6 grid. One cursor training tick is one decision and one gradient update. Given 24 frames ending with a blank command tile, forecast eight frames together. The first four show the command on the old board. The next four show the real outcome with that tile cleared. Recover U, D, L, R or C solely from the predicted 16 × 16 top-left tile. Use the project alphabet and blank, reject ties and normalized RMS errors above 20%, then require at least three identical clear votes out of four. An invalid vote, blocked move or missed click spends a step. A correct click spawns a different target. Push the actual eight simulator frames into history, never a predicted board or future teacher frames. Start each test with 24 copies of the unmarked board.
+
+First check the reader on exact images and through the frozen vision round trip for all five commands across the board. Require at least 95% correct votes per command and at most 1% false actions on blank tiles to proceed. Report how often a nearest-template check can locate the cursor and ring in reconstructed blank-command boards. This is a diagnostic, not input to the policy.
+
+## One stream
+
+Use fixed seed 42201 for layout selection. Hold out 180 different ordered starting pairs, including 30 on a common row, 30 on a common column and 120 differing on both axes. Reserve them even as intermediate states or spawns. Compare 180 training-eligible starts matched on direction category and distance. Check actual exposure counts. Use a prescribed second target on each trial. Also check all 36 click-ready states separately.
+
+The teacher follows a horizontal-first shortest path and clicks on overlap. Use fresh starts and sequences of two consecutive targets, clearing history at the start of each sequence. Generate 100,000 teaching decisions (seed 42202). Train on 100,000 Discs frames then 100,000 Breakout frames using the first 50 clips of each from vm-00402, in order within each world. As in vm-00406 take one update per incoming motion frame on the latest 32 frames, keeping the trailing history at switches. Then give 500 new cursor demonstrations (seed 42203) from fresh history. Keep Adam state throughout, use all weights at 0.00003, latent plus pixel MSE on all eight forecasts, without extra emphasis on the command tile. Use one 4090 for training. Count updates throughout. A cursor update consumes eight new video frames whereas a motion update consumes one.
+
+## Frozen tests and decisions
+
+Measure before practice and after 32, 100, 500, 2k, 6k, 12k, 24k, 48k, 75k and 100k cursor decisions. Measure 32, 500 and 10k updates into Discs, at the end of each motion world, and after 32, 100 and 500 steps of renewed demonstration. Each test uses an immutable copy, isolated from practice. Use the 3090 for evaluation. Report the first command (readability, teacher match, any shortest step), reaching the target, a successful click in 12 decisions, shortest successes and excess moves, then both clicks (12 more decisions for the second target, retaining history). Count timeouts as failures. Score a successful path irrespective of axis order.
+
+The primary score is the fraction of held-out starts clicked within 12 actions. Call the skill acquired at 100k if at least 80% succeed and the score exceeds the initial predictor by at least 30 percentage points. Report the gap to familiar starts. After both other worlds, require at least 80% and at most ten points lost for retention. If learned, report the first return check within five points of the post-teaching level. Compare with the first 32, 100 and 500 updates from P1 as a short-practice reference. They use different demonstrations. Only interpret forgetting or recovery if acquisition succeeds. A single sequence and one model cannot establish generality.
+
+Independently check layouts, saved command pixels, trajectories, scoring, frozen vision, optimizer and training counts. Archive forecasts, checkpoints, results, chart, viewer and video. Review, commit, tag, verify and push.
