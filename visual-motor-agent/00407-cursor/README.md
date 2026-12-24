@@ -1,6 +1,6 @@
 # vm-00407 · Can a Transformer play a cursor puzzle by drawing its next command?
 
-**Complete, pending tag · 2026-12-23.** [Plan](../tasks/00422-cursor.md) · [Simulator](../dev/cursor_world.py) · [Vision](../dev/cursor_vision.py) · [Training](../dev/cursor_train.py) · [Autonomous play](../dev/cursor_eval.py) · [Scores](../dev/cursor_scores.py) · [Checks](../dev/cursor_check.py) · [Optimizer audit](../dev/cursor_verify.py) · [Media](../dev/cursor_media.py) · [Reproduce](Makefile)
+**Complete · 2026-12-23.** Source `exp/vm-00407` · [Plan](../tasks/00422-cursor.md) · [Simulator](../dev/cursor_world.py) · [Vision](../dev/cursor_vision.py) · [Training](../dev/cursor_train.py) · [Autonomous play](../dev/cursor_eval.py) · [Scores](../dev/cursor_scores.py) · [Checks](../dev/cursor_check.py) · [Optimizer audit](../dev/cursor_verify.py) · [Media](../dev/cursor_media.py) · [Reproduce](Makefile)
 
 **After 24,000 demonstrations the model clicked two successive targets on all 180 held-out starts, taking a shortest path on both legs every time.** It repeated that performance at 48k, 75k and 100k. Just 32 updates into Discs the score was zero. After a total of 200,000 motion updates, 500 new demonstrations still yielded no readable first action.
 
@@ -139,6 +139,8 @@ make test run CARD=1 EVAL_CARD=0
 ```
 
 Training and vision checks used a 4090. Frozen play used a 3090 as snapshots became available. The Makefile evaluates those same snapshots after training.
+
+A clean export of `exp/vm-00407` matched the source manifest and passed 88 tests. We checked the reproduction commands. From saved weights, the export reproduced all 19 rollout archives, scores, chart, viewer and video byte for byte. This check did not repeat training.
 
 ## Next
 
