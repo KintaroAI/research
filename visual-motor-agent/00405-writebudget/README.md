@@ -1,6 +1,6 @@
 # vm-00405 · Can a fresh random 30% learn the ball faster while preserving Discs?
 
-**Complete, pending tag · 2026-12-23.** [Plan](../tasks/00420-writebudget.md) · [Run](../dev/writebudget.py) · [Training](../dev/ratecontrol.py) · [Optimizer](../dev/salience.py) · [Checks](../dev/writebudget_check.py) · [Recount](../dev/writebudget_recount.py) · [Scores](../dev/writebudget_scores.py) · [Media](../dev/writebudget_media.py) · [Makefile](Makefile)
+**Complete · 2026-12-23.** Source `exp/vm-00405` · [Plan](../tasks/00420-writebudget.md) · [Run](../dev/writebudget.py) · [Training](../dev/ratecontrol.py) · [Optimizer](../dev/salience.py) · [Checks](../dev/writebudget_check.py) · [Recount](../dev/writebudget_recount.py) · [Scores](../dev/writebudget_scores.py) · [Media](../dev/writebudget_media.py) · [Makefile](Makefile)
 
 **Random 30% learned the ball faster than 10% and kept most of its Discs accuracy.** It reached 37.21% ball accuracy after Breakout, up from 11.18% with 10%. Lower-rate ordinary training averaged 37.18%, a difference of one hit across three repeats of 1,005 questions. Random 30% also retained 69.48% on poison discs before their return, close to 10% (71.08%) and well above ordinary training (60.97%).
 
@@ -215,6 +215,8 @@ make test run CARD=0 EVAL_CARD=1
 ```
 
 Use the 3090 as card 0 and the 4090 as card 1. Evaluation followed saved checkpoints during training. The Makefile runs these stages in sequence by default. The data folder contains the new weights, masks, clocks, forecast pixels, all three score series, comparison viewer and video.
+
+A clean export of `exp/vm-00405` matched the source manifest and passed 99 tests. We checked the reproduction commands and regenerated the chart and video byte for byte from the audited results. This tag check used the saved measurements.
 
 ## Next
 
