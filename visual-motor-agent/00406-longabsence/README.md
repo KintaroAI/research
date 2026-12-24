@@ -1,6 +1,6 @@
 # vm-00406 · How much does a Transformer forget in 200,000 ticks away?
 
-**Complete, pending tag · 2026-12-23.** [Plan](../tasks/00421-longabsence.md) · [Run](../dev/longabsence.py) · [Training](../dev/ratecontrol.py) · [Optimizer](../dev/salience.py) · [Checks](../dev/longabsence_check.py) · [Recount](../dev/longabsence_recount.py) · [Scores](../dev/longabsence_scores.py) · [Media](../dev/longabsence_media.py) · [Makefile](Makefile)
+**Complete · 2026-12-23.** Source `exp/vm-00406` · [Plan](../tasks/00421-longabsence.md) · [Run](../dev/longabsence.py) · [Training](../dev/ratecontrol.py) · [Optimizer](../dev/salience.py) · [Checks](../dev/longabsence_check.py) · [Recount](../dev/longabsence_recount.py) · [Scores](../dev/longabsence_scores.py) · [Media](../dev/longabsence_media.py) · [Makefile](Makefile)
 
 **Only Random 10% retained the letter rule after 200,000 ticks away. It was also the only method that missed the ball acquisition target.** Ordinary training learned the ball best but lost most of its earlier accuracy on letters and Discs. All four returned to high letter scores once they could practice again.
 
@@ -243,6 +243,8 @@ make test run CARD=0 DENSE_CARD=1 EVAL_CARD=1
 ```
 
 Use the 3090 as card 0 and the 4090 as card 1. Evaluation followed completed snapshots in this experiment. The reproduction commands run evaluation after training.
+
+A clean export of `exp/vm-00406` matched the source manifest and passed 127 tests. We checked the reproduction commands and regenerated the chart and video byte for byte from the audited results. This tag check used the saved measurements.
 
 ## Next
 
