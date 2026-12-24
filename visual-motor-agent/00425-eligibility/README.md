@@ -1,6 +1,6 @@
 # vm-00425 · Does reinforcing the route to a click help Explorer?
 
-**Complete, pending tag · 2026-12-24.** [Plan](../tasks/00440-eligibility.md) · [Reproduce](Makefile) · [Previous comparison](../00424-click-boost/README.md)
+**Complete · 2026-12-24.** Source `exp/vm-00425` · [Plan](../tasks/00440-eligibility.md) · [Reproduce](Makefile) · [Previous comparison](../00424-click-boost/README.md)
 
 **Trace improved live play and preserved more of the original skill. The improvement on unassisted obstacle tests fell short of our goal.** Explorer clicked 72.4% of resolved live targets with the trace versus 65.6% with ordinary updates. With exploration and learning off at 100k, it solved 123 of 360 obstacle games versus 114 and 97 of 180 empty pairs versus 45. Both schedules still lost much of the original game.
 
@@ -140,6 +140,8 @@ make test run
 - [Gradient trace](../dev/cursortrace_train.py), [shared game loop](../dev/cursorblock_train.py) and [Adam input](../dev/cursorloop_train.py). The schedule uses device tensors for varying coefficients during CUDA graph replay. Seeds 43701 and 43702 govern the layout draws and light noise.
 - [Live audit](../dev/cursortrace_verify.py), [frozen games](../dev/cursortrace_eval.py), [independent scoring](../dev/cursortrace_scores.py), [detour overlap](../dev/cursortrace_stability.py) and [viewer](../dev/cursortrace_media.py).
 - One seed per schedule and the same open questions across checkpoints. The closed exam stayed sealed. Mean matches the time average of Boost's nominal learning rate. The comparison cannot equalize actual parameter changes, optimizer histories or later boards. Trace reuses past prediction gradients evaluated at earlier weights. It does not estimate how much each action caused the reward.
+
+A clean export of `exp/vm-00425` matched the source manifest and passed 197 tests. It checked both starting states and reconstructed 200,000 decisions, including rates and movement credit. It recomputed each run’s first 20 and last Adam updates, including the first success and trace reset. It also checked sampled forecasts. It regenerated unassisted empty and blocked gameplay, scores, chart, viewer and video byte for byte from the saved trajectories and checkpoints. This check did not repeat full training.
 
 ## Next
 
