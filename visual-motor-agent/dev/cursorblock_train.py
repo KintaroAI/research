@@ -57,7 +57,7 @@ def train(out, parent, vision, arm):
     interact(out, model, arm, number=422, parent_hash=SOURCE)
 
 
-def interact(out, model, arm, *, number, parent_hash):
+def interact(out, model, arm, *, number, parent_hash, boost=None):
     """The two practice conditions use exactly the same live loop and simulator."""
     folder = out/"arms"/arm
     (folder/"weights").mkdir(exist_ok=False, parents=True)
@@ -75,6 +75,10 @@ def interact(out, model, arm, *, number, parent_hash):
     familiarity = np.empty((n, 5), np.float64)
     squares = np.empty((n, 4, 5, 8, 8), np.float32)
     errors = torch.empty((n, 3), device="cuda")
+    if boost is not None:
+        # Graph replays read this same device address at every step.
+        model.opt.lr = torch.tensor(RATE, device="cuda", dtype=torch.float32)
+        rates = model.opt.lr.new_empty(n)
     snapshot(folder, model, 0)
     started = time.monotonic()
     hits = collisions = overrides = 0
@@ -100,10 +104,17 @@ def interact(out, model, arm, *, number, parent_hash):
         window[24:28] = W.signal(*old, action, lights[i])
         window[28:] = W.draw(*new)
         repeated[i] = memory.record(key, action, window[-1].astype(np.uint8).tobytes())
+        if boost is not None:
+            model.opt.lr.fill_(boost.rate(t, old[1] != new[1]))
+            rates[i].copy_(model.opt.lr)
         errors[i].copy_(model.step(torch.from_numpy(window).unsqueeze(0)))
         hits += old[1] != new[1]
         overrides += action != proposal
         collisions += W.base.move(old[0], action) == old[2]
+        if boost is not None and t == boost.audit:
+            opt = model.opt
+            arrays(folder/"pulse.npz", weights=opt.weights.cpu().numpy(), m=opt.m.cpu().numpy(),
+                   v=opt.v.cpu().numpy(), steps=np.int64(START+t))
         if t in W.TICKS or t in W.AUDIT:
             check_base(model.codec, frozen)
             snapshot(folder, model, t)
@@ -113,11 +124,13 @@ def interact(out, model, arm, *, number, parent_hash):
                   "seconds", round(time.monotonic()-started, 2), flush=True)
     arrays(folder/"stream.npz", before=before, after=after, reset=reset, repeated=repeated,
            update=np.ones(n, bool), actions=actions, proposed=proposed, familiarity=familiarity,
-           squares=squares, errors=errors.cpu().numpy())
+           squares=squares, errors=errors.cpu().numpy(),
+           **({"rates": rates.cpu().numpy()} if boost is not None else {}))
     archive(folder/"info.json", dict(number=number, arm=arm, parent=parent_hash, vision=shared_vision.SHA256,
             device=torch.cuda.get_device_name(), ticks=list(W.TICKS), updates=model.count,
             clock=START+model.count, seed=W.SEED, light_seed=W.LIGHT_SEED, lr=RATE,
-            alpha=alpha, half_life=HALF_LIFE), False)
+            alpha=alpha, half_life=HALF_LIFE,
+            **(dict(boost=boost.high, length=boost.length) if boost is not None else {})), False)
 
 
 if __name__ == "__main__":

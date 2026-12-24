@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VM 00424 · Learning after a click</title>
+<!-- STYLE -->
+.rate{border-radius:7px;background:#e4ebed;color:#263b4a;font-weight:650;font-size:14px;padding:8px}
+.rate.hot{background:#d4ebdf;color:var(--deep)}
+.rate .cap{color:inherit}
+#examples{display:contents}
+</style>
+</head>
+<body id="top">
+<nav class="row"><span class="cap">VM 00424 / CURSOR WORLD</span>
+<div class="row"><a href="#paired">Frozen tests</a><a href="#live">Live play</a><a href="#tables">Scores</a><a href="images/accuracy.png">Chart</a><a href="videos/forecast.mp4">Video</a></div></nav>
+<header>
+<h1>Does learning faster after a click help?</h1>
+<p id="intro">The cross must click the ring. Both models learned the same game with a gray block beside the route. Now the block can get in the way. Each model can avoid familiar outcomes while playing. Boost raises its learning rate by 50% for the successful click and the next three updates. A new success restarts the count.</p>
+<p id="loading">Opening the saved games…</p>
+<div id="results" class="dual"></div>
+<p class="key">Live clicks count successes per resolved attempt in 100,000 decisions. The other scores use the final weights with assistance off. The empty board requires two clicks per game.</p>
+</header>
+<main hidden>
+<section id="paired">
+<div class="row"><h2>Can it find a detour on its own?</h2><span class="cap">Frozen weights / No assistance</span></div>
+<p id="description"></p>
+<div class="cluster">
+<label>Test <select id="set"><option value="pair">Paired obstacles</option><option value="axial" selected>Straight route blocked</option><option value="bent">Bent route blocked</option><option value="held">Empty · held out</option><option value="seen">Empty · familiar</option><option value="click">Empty · aligned</option></select></label>
+<label id="which">Model <select id="arm"><option>Boost</option><option>Constant</option></select></label>
+<label>Decisions <select id="time"></select></label>
+<div id="examples"></div><button id="base">Before self-play</button><button id="final">Final weights</button>
+</div>
+<p class="key">The detour shortcuts show the first layout solved by only one model at 100k, one per side when available. If outcomes agree on all detours they show start 1.</p>
+<!-- TEST -->
+<p class="key">The rate on each board applies after that move. Clicks that miss have no effect on the rate. Shortcuts follow Boost and wrap around at the end.</p>
+<!-- LIVE -->
+<details><summary>What changed the move?</summary>
+<p class="key">Live decisions use unrounded predictions. Each model tracks where commands from this board last led. It subtracts 0.18 times the number of recent visits to that destination. A visit loses half its weight every four decisions. This memory clears at each new target. An untried move gets zero penalty.</p>
+<p class="key">Hover over a score to see its unrounded value. Board error compares the last four predicted frames with the actual outcome of the move.</p>
+</details>
+</section>
+<section>
+<h2>Which layouts changed?</h2>
+<p>Each count compares the same starting boards with both models frozen. Choose a count to see the first layout solved only by that model. A detour is one of 144 obstacle tests where the block lies directly between the cursor and the ring.</p>
+<table id="matched"></table>
+</section>
+<!-- TABLES -->
+<script>
+<!-- CORE -->
+  const rate=newTag("div","","row rate"+(r.pulse?" hot":""));
+  rate.append(newTag("span",r.pulse?"Boost "+r.pulse+" of 4":"Base rate","cap"),
+              newTag("span",r.pulse?"0.0000045":"0.000003"));
+  c.querySelector(".scores").before(rate);
+  $("streams").append(c);
+ }
+}
+function jumpLinks(){
+ const rows=live.Boost;
+ const shortcuts=[
+  ["First boost",r=>r.pulse===1],["First different move",(r,i)=>r.a!==live.Constant[i].a],
+  ["Next boost",r=>r.pulse===1],["Next renewal",(r,i)=>r.pulse===1&&i>0&&rows[i-1].pulse&&rows[i-1].pulse<4],
+  ["Next collision",r=>r.result==="Collision"],["Next override",r=>r.p!==r.a],
+  ["Next miss",r=>r.result==="Missed click"],
+  ["Next click after collision",(r,i)=>r.pulse===1&&rows.slice(i+1-r.turn,i).some(v=>v.result==="Collision")]];
+ for(const [title,match] of shortcuts){
+  const first=rows.findIndex(match);
+  const b=button(title,()=>{
+   const start=title.startsWith("Next")?+$("number").value:0;
+   for(let i=start;i<end;i++)if(match(rows[i],i)){run.go(i+1);return}
+   run.go(first+1);
+  });
+  b.disabled=first<0;b.title=b.disabled?"Never observed":"First occurrence at decision "+fmt(first+1);
+  $("jump").append(b);
+ }
+ $("jump").append(button("Final turn",()=>run.go(end)));
+}
+<!-- TABLE -->
+function summaries(){
+ for(const [j,name] of d.order.entries()){
+  const a=d.arms[name],r=a.live.all,s=a.scores[end],c=card(name,j?"Four updates at 1.5×":"Fixed rate",tones[j]);
+  const stats=newTag("div","","stats");
+  for(const [label,value] of [["Live clicks",percent(r.hits,r.goals)],["With a block",s.block.hit+" / 360"],["Empty board",s.held.second+" / 180"]]){
+   const cell=newTag("div");cell.append(newTag("small",label),newTag("b",value));stats.append(cell);
+  }
+  c.append(stats,newTag("p",fmt(r.hits)+" / "+fmt(r.goals)+" live clicks · "+fmt(a.exposure.boosted)+" updates at 1.5×","foot"));
+  $("results").append(c);
+ }
+ const compared=[];
+ for(const t of [50000,75000,end])for(const [name,kind,key,offset,n] of [
+   ["Detours","axial","block",72,144],["Empty pairs","held","empty",0,180]]){
+  const hit=d.order.map(a=>frozen[a][t][key].slice(offset,offset+n).map(r=>!!r.h.at(-1)));
+  const both=hit[0].filter((ok,i)=>ok&&hit[1][i]).length;
+  const only=hit.map((group,j)=>{
+   const wins=group.map((ok,i)=>ok&&!hit[1-j][i]?i:-1).filter(i=>i>=0);
+   return wins.length?button(fmt(wins.length),()=>{
+    run.stop();tick.value=t;set.value=kind;choose(wins[0]);$("paired").scrollIntoView();
+   }):"0";
+  });
+  compared.push([name+" · "+fmt(t),both,...only,hit[0].filter((ok,i)=>!ok&&!hit[1][i]).length]);
+ }
+ table("matched",["Test","Both","Constant only","Boost only","Neither"],compared);
+<!-- COUNTS -->
+<!-- LOAD -->
+ for(const index of d.examples){
+  $("examples").append(button("Detour "+(index+1)+" at 100k",()=>{tick.value=end;set.value="axial";choose(index)}));
+ }
+ $("base").onclick=()=>{tick.value=0;choose()};$("final").onclick=()=>{tick.value=end;choose()};
+ sample.onchange=showTrial;
+ $("minus").onclick=()=>{sample.selectedIndex--;showTrial()};
+ $("plus").onclick=()=>{sample.selectedIndex++;showTrial()};
+ choose(d.examples[0]);run.go(live.Boost.findIndex(r=>r.pulse===1)+1);
+ $("loading").hidden=true;document.querySelector("main").hidden=false;
+}
+init().catch(e=>{
+ $("loading").textContent="Could not open the saved games. Check that the file is complete and use a recent browser.";
+ console.error(e);
+});
+</script>
+</body>
+</html>
