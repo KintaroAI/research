@@ -1,6 +1,6 @@
 # vm-00419 · Can the cursor model keep playing while learning from its own moves?
 
-**Complete, pending tag · 2026-12-24.** [Plan](../tasks/00434-self-play.md) · [Starting game](../00411-cursor-squares/README.md) · [Makefile](Makefile)
+**Complete · 2026-12-24.** Source `exp/vm-00419` · [Plan](../tasks/00434-self-play.md) · [Starting game](../00411-cursor-squares/README.md) · [Makefile](Makefile)
 
 **Redrawing the chosen square delayed the collapse. Neither version retained the full skill over 100k updates.** When the model learned directly from its own unrounded command squares (Raw), first-target success on 180 reserved starts fell from 180 at the start to zero by update 32. When the game redrew the winning square with random bright pixels (Lit), the model completed both targets on all 180 starts at 50k. At 75k and 100k it managed 15 first targets and zero pairs. Both test interfaces showed the same late scores.
 
@@ -131,6 +131,8 @@ export OUT="$(mktemp -d)"
 make test run CARD=1 EVAL_CARD=0
 ../dev/venv/bin/python -B ../dev/selfplay_timing.py --out "$OUT"
 ~~~
+
+A clean export of `exp/vm-00419` matched the source manifest and passed 106 tests. We checked the reproduction commands. The export checked both live streams and three optimizer updates per mode. From saved checkpoints it reproduced the new cursor forecasts, scores, charts, viewer and video byte for byte. It did not repeat full training.
 
 ## Next
 
