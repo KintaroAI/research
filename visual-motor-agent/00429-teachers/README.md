@@ -1,6 +1,6 @@
 # vm-00429 · Can a second predictor protect Explorer without replay?
 
-**Complete, pending tag · 2026-12-24.** [Plan](../tasks/00444-teachers.md) · [Reproduce](Makefile) · [Practice checkpoint](../00423-visible-practice/README.md)
+**Complete · 2026-12-24.** Source `exp/vm-00429` · [Plan](../tasks/00444-teachers.md) · [Reproduce](Makefile) · [Practice checkpoint](../00423-visible-practice/README.md)
 
 **All three students kept the original game. The moving teachers also helped the students learn detours.** After 100,000 decisions, Reward still solved 180 of 180 empty games and all 46 obstacle games it knew at the start. It added 149 new obstacle wins for a total of 195 out of 360. The matched no-teacher control kept only 14 empty games and solved 53 obstacle games. Slow and Reward each succeeded on 87.3% of live attempts, compared with 63.1% for Control.
 
@@ -222,6 +222,8 @@ make test run
 ```
 
 The [data folder](/home/user/data/research/visual-motor-agent/exp_00429/) stores checkpoints, optimizer samples, command forecasts, the live streams, open tests, per-layout comparisons, source hashes and the interactive replay. The [student audit](../dev/cursorteach_verify.py) and [control audit](../dev/cursorteach_control_verify.py) reconstruct the game and check selected model updates. [Scoring](../dev/cursorteach_scores.py) reads the actual commands and boards back from each run.
+
+A [clean copy of the tag](/home/user/data/research/visual-motor-agent/exp_00429/tag-verification.log) passed 368 tests, the action audits and sampled optimizer checks. Starting with saved trajectories and checkpoints, it reproduced all forecasts, scores, graphics, HTML and video byte for byte. This verification did not repeat the full training.
 
 ## Next
 
