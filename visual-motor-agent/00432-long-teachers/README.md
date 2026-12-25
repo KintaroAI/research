@@ -1,6 +1,6 @@
 # vm-00432 · Does the cursor game hold up over half a million autonomous decisions?
 
-**Complete, pending tag · 2026-12-25.** [Plan](../tasks/00447-long-teachers.md) · [Reproduce](Makefile) · [Shorter study](../00431-cold-teachers/README.md)
+**Complete · 2026-12-25.** Source `exp/vm-00432` · [Plan](../tasks/00447-long-teachers.md) · [Reproduce](Makefile) · [Shorter study](../00431-cold-teachers/README.md)
 
 **All four students solved 180 of 180 two-target games after 500k demonstrations. After 500k more decisions with continued learning, Ramp retained 176, Reward 170, Mean 168 and the student without a teacher only 3.** Ramp succeeded on 92.0% of live attempts overall, rising from 90.4% in the first 100k to 92.4% in the last 100k. Mean led unassisted obstacle tests at 166 of 360. Ramp solved all 72 horizontal forced detours and none of the 72 vertical ones in the final unassisted test.
 
@@ -234,6 +234,8 @@ make test run
 ```
 
 [Action verification](/home/user/data/research/visual-motor-agent/exp_00432/verify.log) · [Sampled predictions and updates](/home/user/data/research/visual-motor-agent/exp_00432/audit.log) · [Scoring code](../dev/cursorstretch_scores.py) · [File hashes](/home/user/data/research/visual-motor-agent/exp_00432/SHA256RESULT)
+
+A [clean copy of the tag](/home/user/data/research/visual-motor-agent/exp_00432/tag-verification.log) passed 454 tests, the action audits and sampled optimizer checks. Starting with saved trajectories and checkpoints, it reproduced all forecasts, scores, graphics, HTML and video byte for byte. This verification did not repeat the full training.
 
 ## Next
 
