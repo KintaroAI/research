@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VM 00429 · Teaching the cursor during play</title>
+<!-- STYLE -->
+#results h3 small{font-size:14px}
+#results .stats b{font-size:clamp(17px,2vw,23px);white-space:nowrap}
+#results .stats{margin-top:5px}
+#results article{padding:10px 14px}
+.rate .phase{display:flex;gap:4px}
+.phase b{border-radius:4px;padding:1px 7px;color:inherit;font-size:12px;font-weight:600;background:#fffb}
+.phase b.active{color:white;background:var(--deep)}
+.rate small{width:100%;font-size:13px;font-weight:500;color:inherit}
+@media(max-width:800px){#results{grid-template-columns:1fr;gap:8px}}
+@media(max-width:401px){
+ #results article{padding:9px}
+ #results .stats b{font-size:16px}
+ #disagreement tr,#gaps tr,#exposure tr{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+</style>
+</head>
+<body id="top">
+<nav class="row"><span class="cap">VM 00429 / CURSOR WORLD</span>
+<div class="row"><a href="#live">Live play</a><a href="#teaching">Teachers</a><a href="#paired">Tests</a><a href="#tables">Scores</a><a href="images/accuracy.png">Chart</a><a href="videos/forecast.mp4">Video</a></div></nav>
+<header>
+<h1>Can a teacher protect cursor control?</h1>
+<p id="intro">Four students learn from their own moves and the real board. Three also learn to match a teacher’s forecast. Frozen keeps the original teacher. Slow and Reward move the teacher 0.01% toward the student after each update. Reward cuts the penalty for disagreement by 90% on a successful click and the next three updates.</p>
+<!-- HEADER -->
+<p class="key">Only the student plays. All start from the same 100,000 demonstrations and keep the learning rate at 0.000003. All four trained on the same RTX 3090, with one run per model.</p>
+</header>
+<main hidden>
+<!-- LIVE -->
+<p class="key">Shortcuts follow the right-hand model. With Reward selected on the right, jump to a renewal or the end of a discount. A filled number marks the current update in a four-step window.</p>
+<!-- CONTROLS -->
+<p class="key">The first light frame shows the played action. The teacher and student each predict eight frames from the preceding 24. After the world executes the move, the student learns from both the real outcome and any teacher penalty. The gap adds the latent and pixel mean squared errors between forecasts. The penalty multiplies this gap by the displayed weight.</p>
+<!-- NOTES -->
+<h2 id="teaching">How often did Reward reduce the penalty?</h2>
+<table id="exposure"></table>
+<p class="key">Every successful click starts a four-update window. Another hit inside it renews the discount without stacking. Following updates are those in the window without another hit. Missed clicks can fall in a window but never trigger one. The mean weight includes all 100,000 decisions.</p>
+<h2>How closely did students follow their teachers?</h2>
+<p class="key">Values are mean errors multiplied by 1,000. The gap sums the two teacher errors before weighting. Weighted is the actual penalty added to training. Outcome compares the student’s predictions with the executed command and the real board. Live histories can differ.</p>
+<table id="disagreement"></table>
+<details><summary>Disagreement every 10,000 decisions</summary>
+<table id="gaps"></table></details>
+<details><summary>Could the moving teachers play on their own?</summary>
+<p class="key">In these separate tests the moving teacher and its student each play the same starting boards alone. Neither learns during the test. The teacher never controls the student’s live game. Pairs count two layouts solved in three turns each.</p>
+<table id="readout"></table></details>
+<h2>Did live play improve over time?</h2>
+<table id="periods"></table>
+<p class="key">Each entry counts successful clicks per completed attempt. The last 10k decisions are part of the second half.</p>
+</section>
+<!-- TESTS -->
+<section>
+<!-- CORE -->
+  const strip=newTag("div","","row rate"+(r.pulse?" hot":""));
+  if(r.mse){
+   const weight=r.pulse?0.1:1,gap=r.mse[0]+r.mse[1];
+   strip.append(newTag("span","Teacher weight × "+weight,"cap"));
+   if(r.pulse){
+    const phase=newTag("div","","phase");
+    for(let k=1;k<=4;k++)phase.append(newTag("b",String(k),r.pulse===k?"active":""));
+    strip.append(phase);
+   }
+   strip.append(newTag("small","Gap "+gap.toPrecision(4)+" · Penalty "+(weight*gap).toPrecision(4)+
+    " · Latent "+r.mse[0].toPrecision(4)+" · Pixels "+r.mse[1].toPrecision(4)));
+  }else strip.append(newTag("span","No teacher penalty","cap"),newTag("small","Learns from the played command and the real board."));
+  c.querySelector(".scores").before(strip);
+<!-- JUMP -->
+  ["Next renewal",(r,i)=>i>0&&r.pulse===1&&rows[i-1].pulse&&rows[i-1].pulse<4],
+  ["Next full penalty",(r,i)=>i>0&&!r.pulse&&rows[i-1].pulse],
+<!-- SELECT -->
+  for(const [a,b] of [["Control","Reward"],["Frozen","Slow"],["Slow","Reward"]]){
+   box.append(button(a+" vs "+b,()=>compare(a,b)));
+  }
+ }
+<!-- COMPARE -->
+ const how={Control:"No teacher",Frozen:"Original teacher",Slow:"Moving teacher",Reward:"Moving teacher · Lower penalty after a hit"};
+<!-- CARDS -->
+ const weights=[],gaps=[],periods=[],intervals=[];
+ const gapRow=(label,row)=>[label,...["latent","pixel","disagreement","weighted","observed"].map(k=>(row[k]*1000).toFixed(4))];
+ for(const name of d.names){
+  const a=d.arms[name],x=a.exposure;
+  if(a.teacher){
+   weights.push([name,fmt(x.base),fmt(x.reduced),fmt(x.triggers),fmt(x.renewals),fmt(x.following),fmt(x.wrong_click),x.mean_penalty.toFixed(4)]);
+   gaps.push(gapRow(name,a.teacher.all));
+   for(const row of a.teacher.intervals)intervals.push(gapRow(name+" · "+fmt(row.end),row));
+  }
+  const segment=rows=>percent(rows.reduce((v,s)=>v+s.hits,0),rows.reduce((v,s)=>v+s.goals,0));
+  const lr=a.live.intervals;
+  periods.push([name,segment(lr.slice(0,5)),segment(lr.slice(5)),segment(lr.slice(-1)),segment(lr)]);
+ }
+ for(const id of ["exposure","periods","disagreement","gaps","readout"])$(id).replaceChildren();
+ table("exposure",["Student","Full weight","Reduced","Triggers","Of which renewed","Following","Misses inside","Mean weight"],weights);
+ const columns=["Latent","Pixels","Gap","Weighted","Outcome"];
+ table("disagreement",["Student",...columns],gaps);
+ table("gaps",["Student · Through",...columns],intervals);
+ const alone=[];
+ for(const t of d.ticks.slice(-3))for(const name of d.names){
+  const a=d.arms[name];
+  if(!a.readout)continue;
+  const s=a.scores[t],r=a.readout[t],label=name+" · "+fmt(t)+" · ";
+  alone.push([label+"Student",s.block.hit,s.axial.hit,s.held.second,s.paired.three],
+             [label+"Teacher",r.obstacles,r.detours,r.empty,r.pairs]);
+ }
+ table("readout",["Model · Decisions","Obstacle / 360","Detour / 144","Empty / 180","Pairs / 36"],alone);
+ table("periods",["Student","First 50k","Last 50k","Last 10k","All 100k"],periods);
+<!-- TABLES -->
+ compare("Control","Reward");run.go(Math.max(1,live.Reward.findIndex(r=>r.pulse===1)+1));
+<!-- END -->
+</html>

@@ -57,15 +57,15 @@ def train(out, parent, vision, arm):
     interact(out, model, arm, number=422, parent_hash=SOURCE)
 
 
-def interact(out, model, arm, *, number, parent_hash, click_rate=None, credit=None, sampler=None):
+def interact(out, model, arm, *, number, parent_hash, click_rate=None, credit=None, sampler=None, teacher=None):
     """All obstacle learners share the same simulator and feedback."""
-    require(click_rate is None or credit is None, "Use one schedule per life")
+    require(sum(s is not None for s in (click_rate, credit, teacher)) <= 1, "Use one schedule per life")
     folder = out/"arms"/arm
     (folder/"weights").mkdir(exist_ok=False, parents=True)
     (folder/"optimizer").mkdir()
     frozen = {k: v.cpu().clone() for k, v in model.codec.state_dict().items()}
     policy = Policy(model)
-    alpha = ALPHA if arm == "Explorer" or credit is not None else 0.
+    alpha = ALPHA if arm == "Explorer" or credit is not None or teacher is not None else 0.
     n = W.END
     game = W.Game()
     lights = square_world.lights(n, W.LIGHT_SEED)
@@ -81,6 +81,8 @@ def interact(out, model, arm, *, number, parent_hash, click_rate=None, credit=No
         model.opt.lr = torch.tensor(RATE, device="cuda", dtype=torch.float32)
         rates = model.opt.lr.new_empty(n)
     snapshot(folder, model, 0)
+    if teacher is not None:
+        teacher.save(folder, 0)
     started = time.monotonic()
     hits = collisions = overrides = 0
     for i in range(n):
@@ -113,13 +115,18 @@ def interact(out, model, arm, *, number, parent_hash, click_rate=None, credit=No
             rates[i].copy_(model.opt.lr)
         if credit is not None:
             credit.observed(i, old[0] != new[0], old[1] != new[1], game.reset)
+        if teacher is not None:
+            teacher.confirm(t, old[1] != new[1])
         errors[i].copy_(model.step(torch.from_numpy(window).unsqueeze(0)))
+        if teacher is not None:
+            teacher.record(i)
+            teacher.save(folder, t)
         hits += old[1] != new[1]
         overrides += action != proposal
         collisions += W.base.move(old[0], action) == old[2]
         if credit is not None:
             credit.save(folder, t)
-        if (click_rate is not None and t == click_rate.audit) or (credit is not None and t == credit.audit):
+        if any(s is not None and t == s.audit for s in (click_rate, credit, teacher)):
             opt = model.opt
             arrays(folder/"pulse.npz", weights=opt.weights.cpu().numpy(), m=opt.m.cpu().numpy(),
                    v=opt.v.cpu().numpy(), steps=np.int64(START+t))
@@ -141,6 +148,10 @@ def interact(out, model, arm, *, number, parent_hash, click_rate=None, credit=No
     if sampler is not None:
         extra.update(temperature=sampler.temperature, greedy=sampler.greedy, uniform=sampler.uniform)
         settings["sample_seed"] = sampler.seed
+    if teacher is not None:
+        extra.update(teacher_loss=teacher.losses.cpu().numpy(), penalty=teacher.penalties.cpu().numpy())
+        settings.update(teacher_rate=teacher.rate, penalty=1., hit_penalty=teacher.hit_penalty,
+                        length=teacher.length)
     arrays(folder/"stream.npz", before=before, after=after, reset=reset, repeated=repeated,
            update=np.ones(n, bool), actions=actions, proposed=proposed, familiarity=familiarity,
            squares=squares, errors=errors.cpu().numpy(), **extra)

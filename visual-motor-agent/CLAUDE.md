@@ -109,9 +109,9 @@ Two Pythons: `dev/venv/bin/python` (CPU torch; the universal model reaches the c
 
 ```bash
 # a life of the watching universal model, then its exam at one checkpoint
-CUDA_DEVICE_ORDER=PCI_BUS_ID CUDA_VISIBLE_DEVICES=1 ./venv/bin/python lifetime.py --config configs/W1_discs.json \
+CUDA_DEVICE_ORDER=PCI_BUS_ID CUDA_VISIBLE_DEVICES=0 ./venv/bin/python lifetime.py --config configs/W1_discs.json \
     --seed 1 --set name=ARM --set online.steps=60000
-CUDA_DEVICE_ORDER=PCI_BUS_ID CUDA_VISIBLE_DEVICES=1 ./venv/bin/python wm_measures.py score RUN_DIR --step 60000 --decode pair
+CUDA_DEVICE_ORDER=PCI_BUS_ID CUDA_VISIBLE_DEVICES=0 ./venv/bin/python wm_measures.py score RUN_DIR --step 60000 --decode pair
 
 # the first agent's PPO loop and its tools (vm-00001 to vm-00018)
 ./venv/bin/python train.py --config configs/A_baseline.json --seed 1 --total-steps 1000000 --set train.threads=64
@@ -125,10 +125,9 @@ vm-00148 (`latent_wm.py`), vm-00149 (`both_ways.py`), vm-00150 (`dream_cnn.py`),
 
 ## The machine and long jobs
 
-- **GPU availability.** Both GPUs are available again as of 2026-12-20. GPU 0 is the RTX 3090 and GPU 1 the RTX 4090 under
-  `CUDA_DEVICE_ORDER=PCI_BUS_ID CUDA_VISIBLE_DEVICES=N` (without the order variable CUDA numbers the fastest card
-  first). The 4090 is about 1.5 times faster. Makefiles differ in their default card (`CARD ?= 0` in vm-00150 and
-  vm-00151, written while the 4090 was out; `CARD ?= 1` in most others).
+- **GPU availability.** As of 2026-12-24 the RTX 3090 is the only available GPU. Use
+  `CUDA_DEVICE_ORDER=PCI_BUS_ID CUDA_VISIBLE_DEVICES=0`. The RTX 4090 is offline. Some old Makefiles
+  default to `CARD=1`. Check the original hardware requirements before trying to reproduce an older run.
 - **The owner runs llama.cpp (`llama-server`) on this machine.** Leave its processes and files alone. Look at the load
   and at `nvidia-smi` before any timing, and time a GPU change alone on its card. A cost of a tick is not one number:
   a PyTorch life alone on a card can be held back by one CPU core with the card mostly idle, so time it with the card
