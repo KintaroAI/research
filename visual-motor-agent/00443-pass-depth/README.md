@@ -1,6 +1,6 @@
 # vm-00443 · Ten reconstructions or a noisy second pass?
 
-**Complete, pending tag · 2026-12-25.** [Plan](../tasks/00458-pass-depth.md) · [Reproduce](Makefile)
+**Complete · 2026-12-25.** Source `exp/vm-00443` · [Plan](../tasks/00458-pass-depth.md) · [Reproduce](Makefile)
 
 **Add noise on the second pass.** With the usual speckled command, the two-pass model trained with fresh noise kept 782 of 792 boards correct throughout 1,000 reconstructions, both clean and at σ 25. The original two-pass model kept 756 and 753. Ten passes of training kept only 414 in either condition. Noisy is our best learned setup here. It still falls short of the brightness and 99% board criteria.
 
@@ -100,6 +100,8 @@ export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
 ```
 
 The checks compare 24 direct and captured updates per model, including the rate change and optimizer moments. The archived training inputs and targets match vm442 at all five audit points. We verified both noise schedules, the second inputs on 240 sampled clips, all 40,000 loss averages per model, saved checkpoints, final optimizer states and paired counts. CPU checks repeat the first two training losses and 264 sampled one-step reconstructions for each model. The ten-step CPU comparison reports the later loss differences separately because rounding errors can accumulate.
+
+A [clean copy of the tag](/home/user/data/research/visual-motor-agent/exp_00443/tag-verification.log) passed 166 tests, the visual audits and CPU checks. It regenerated the scores, pass-by-pass table, chart, still image, interactive viewer and video byte for byte. For each model the GPU replay matched every loss and weight through update 500, then every metric and saved image for 384 clips over 1,000 passes with the 40k checkpoint. The remaining training updates were checked from their recorded outputs.
 
 ## Next
 
