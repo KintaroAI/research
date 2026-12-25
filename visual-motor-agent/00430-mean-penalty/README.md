@@ -1,6 +1,6 @@
 # vm-00430 · Does the timing of a weaker teacher penalty matter?
 
-**Complete, pending tag · 2026-12-24.** [Plan](../tasks/00445-mean-penalty.md) · [Reproduce](Makefile) · [Previous experiment](../00429-teachers/README.md)
+**Complete · 2026-12-24.** Source `exp/vm-00430` · [Plan](../tasks/00445-mean-penalty.md) · [Reproduce](Makefile) · [Previous experiment](../00429-teachers/README.md)
 
 **The constant penalty preserved the original game and recovered most of Reward’s final performance.** Mean and Reward both kept all 180 empty games and all 46 original obstacle wins. At 100k Reward solved 195 obstacle games against Mean’s 188. Its clearest advantage came earlier, at 50k, when it solved 36 more games. Neither schedule met the planned test for a lasting advantage over the other.
 
@@ -203,6 +203,8 @@ make test run
 ```
 
 The [data folder](/home/user/data/research/visual-motor-agent/exp_00430/) contains the new checkpoints, optimizer samples, live history, forecasts, tests, replay and source hashes. The [audit](../dev/cursormean_verify.py) checks the schedule, actions and selected student and teacher updates. [Scoring](../dev/cursormean_scores.py) matches layouts and reads the archived controls.
+
+A [clean copy of the tag](/home/user/data/research/visual-motor-agent/exp_00430/tag-verification.log) passed 401 tests, the action audits and sampled optimizer checks. Starting with saved trajectories and checkpoints, it reproduced all forecasts, scores, graphics, HTML and video byte for byte. This verification did not repeat the full training.
 
 ## Next
 
