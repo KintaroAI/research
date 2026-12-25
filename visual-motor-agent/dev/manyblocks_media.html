@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zero to ten obstacles · vm-00439</title>
+__STYLE__
+:root{--size:192px}#boards{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(min-width:1200px){:root{--size:256px}}
+@media(max-width:930px){:root{--size:128px}}
+@media(max-width:704px){#boards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:475px) and (max-width:704px){:root{--size:192px}}
+@media(max-width:308px){#boards{grid-template-columns:1fr}}
+.set{flex-wrap:wrap;gap:4px}
+.controls{display:grid;gap:12px;justify-content:stretch}
+.controls>.row{justify-content:space-between;align-items:end;gap:12px}
+#pass button[aria-pressed=true]{background:#91baff}
+#crop select{font-size:13px;min-height:31px;padding:5px}
+#hint{font-size:13px;color:#b5c7d7}
+#boards article{position:relative}
+.readout{display:block;min-height:25px;line-height:23px;margin-top:4px;font-size:13px;color:var(--mint)}
+button.readout{color:#f9bb72;margin:4px auto 0;padding:0 4px;min-height:25px}
+#strip{display:grid;gap:8px;grid-template-columns:repeat(5,minmax(0,1fr));margin-top:12px}
+#strip button{padding:10px 4px;font-size:14px;display:grid;gap:8px}
+#strip canvas{width:128px;height:128px}
+#strip button[aria-pressed=true]{background:#284166;border-color:#91baff;color:#fff}
+#strip .tint{color:#accdfb}
+#strip button:only-child{grid-column:1/-1;min-width:0;max-width:300px}
+@media(max-width:875px){#strip canvas{width:64px;height:64px}}
+@media(max-width:660px){#strip{grid-template-columns:repeat(3,minmax(0,1fr))}#strip button{font-size:12px}}
+@media(max-width:420px){#strip{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<main>
+<div class="flex"><span class="kicker">VM 00439 &nbsp; / &nbsp; Board vision</span><small>64 × 64 pixels · Four frames per clip</small></div>
+<h1>What changes as obstacles fill the board?</h1>
+<p>Prior learned on boards with up to one obstacle. Once learned with up to ten. Each pass feeds the reconstructed clip back into the model.</p>
+<div class="controls">
+<div class="row">
+<div class="control"><span class="label">Gray obstacles</span><div id="count" class="set"></div></div>
+<div class="control"><label for="layout">Layout</label><select id="layout"></select></div>
+<div class="control"><span class="label">Command</span><div class="set"><button id="off">Unlit</button><button id="on">Lit</button></div></div>
+<div class="control"><span class="label">Frame</span><div id="frame" class="set"></div></div>
+</div>
+<div class="row">
+<div class="control"><span class="label">Input noise σ</span><div class="set" id="noise"></div></div>
+<div class="control"><span class="label">Reconstruction pass</span><div class="set" id="pass"></div></div>
+<div id="hint">At σ 12 only pass 1 was recorded.</div>
+</div>
+</div>
+<div class="flex">
+<h2 id="title">Loading layout</h2>
+<div class="row" id="crop"><span class="note">Enlarge</span><button id="cursor">Cursor</button><button id="target">Target</button><button id="square">Command</button><select id="block" aria-label="Obstacle to enlarge"></select></div>
+</div>
+<p id="message" role="status">Opening the comparison…</p>
+<div id="boards"></div>
+<div class="flex">
+<p class="note">Click a board or use the arrow keys to position the crop.</p>
+<div class="row"><span id="location"></span><button id="outline" aria-pressed="true">Crop outline</button></div>
+</div>
+<p class="note statline">Each error is a mean absolute difference from the original on a 0–255 scale. An orange button locates a misread tile in this frame.</p>
+<section class="box">
+<div class="flex"><h2>How many boards stay intact?</h2><span class="note" id="summary"></span></div>
+<p class="note">Select a pass to enlarge it. The scores count clips with all objects correct in all four frames. Each count covers 72 layouts, both lit and unlit.</p>
+<div id="strip"></div>
+</section>
+<details class="box">
+<summary>How to read this comparison</summary>
+<p>The cross is the cursor, the white ring the target and each gray tile an obstacle. The five command squares indicate Up, Down, Left, Right and Click. No move is executed.</p>
+<p>Each layout keeps the same cursor, target, lighting pattern and noise field as you change the number of obstacles. Each additional obstacle occupies a distinct cell. The gallery uses five separate cursor and target pairs plus one overlap, selected before inspecting reconstructions.</p>
+<p>Prior trained for 20,000 updates with at most one obstacle. Once trained for 40,000 updates with up to ten. Both models are frozen here. Each pass reconstructs all four frames together. The selected frame can look right while another frame in that clip contains a mistake.</p>
+<p>A tile is misread if the closest simulator sprite changes or is ambiguous. The board score checks the cursor, target and all obstacle positions. Command brightness and small changes in pixel values are excluded. Prior may have seen some empty boards with the cursor already on the target.</p>
+</details>
+</main>
+<script id="payload" type="application/json">__PAYLOAD__</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id),d=JSON.parse($("payload").textContent),fmt=n=>n.toLocaleString("en-US");
+const cache=new Map(),lengthPerCount=d.rows.length/d.counts.length;
+let index=0,count=10,lit=true,sigma=25,pass=1,t=0,x=24,y=24,outlined=true,revision=0;
+const row=()=>d.rows[count*lengthPerCount+index];
+const clip=()=>count*lengthPerCount+index+(lit?d.rows.length:0);
+const key=(arm,k)=>arm+"_"+sigma+"_"+k;
+const keys=()=>["target","input_"+sigma,...d.arms.map(a=>key(a,pass))];
+__VIEW__
+const active=(id,k)=>Array.from($(id).children).forEach((btn,j)=>pressed(btn,j===k));
+function paint(canvas,img){
+ const ctx=canvas.getContext("2d");ctx.imageSmoothingEnabled=false;
+ ctx.drawImage(img,t*64,clip()*64,64,64,0,0,64,64);
+}
+function focusTile(cell){region(...center(cell))}
+function chooseLayout(){
+ const sel=$("block");
+ sel.replaceChildren(new Option(count?"Obstacle…":"No obstacles",""));sel.disabled=!count;
+ for(let j=1;j<=count;j++)sel.add(new Option("Obstacle "+j,j));
+ focusTile(row().start[count?count+1:0]);
+ render();
+}
+function readout(card,report){
+ const wrong=report.wrong[clip()][t],cell=report.first[clip()][t];
+ const node=document.createElement(wrong?"button":"span");
+ node.className="readout";node.textContent=wrong?wrong+" error"+(wrong===1?"":"s")+" · Zoom":"Objects intact";
+ if(wrong){node.onclick=()=>focusTile(cell);node.title="Enlarge first misread tile"}
+ card.note.append(node);
+}
+function strip(passes,images){
+ const area=$("strip");area.replaceChildren();
+ $("summary").textContent=count+" obstacle"+(count===1?"":"s")+" · σ "+sigma+" · 144 clips";
+ for(const k of passes){
+  const b=document.createElement("button");b.textContent="Pass "+fmt(k);pressed(b,k===pass);
+  b.onclick=()=>{pass=k;render()};
+  for(const a of d.arms){
+   const id=key(a,k),canvas=document.createElement("canvas"),label=document.createElement("span");
+   canvas.width=canvas.height=64;paint(canvas,images[id]);
+   label.textContent=a+" "+d.reports[id].exact[count]+"/144";
+   if(a==="Once")label.className="tint";
+   b.append(canvas,label);
+  }
+  area.append(b);
+ }
+}
+async function render(){
+ const id=++revision;
+ const passes=sigma===12?[1]:d.passes;
+ const names=[...new Set(keys().concat(passes.flatMap(k=>d.arms.map(a=>key(a,k)))))];
+ const images=Object.fromEntries(await Promise.all(names.map(async name=>[name,await load(name)])));
+ if(id!==revision)return;
+ active("count",count);active("noise",d.sigmas.indexOf(sigma));active("pass",d.passes.indexOf(pass));active("frame",t);
+ Array.from($("pass").children).forEach((b,j)=>b.disabled=sigma===12&&j>0);
+ $("layout").selectedIndex=index;
+ const command=d.commands[row().action];
+ $("on").textContent="Lit · "+command;pressed($("on"),lit);pressed($("off"),!lit);
+ $("title").textContent=count+" obstacle"+(count===1?"":"s")+" · "+(lit?command:"Unlit")+" · Frame "+(t+1);
+ cards.forEach((card,j)=>{
+  const name=keys()[j];
+  paint(card.board,images[name]);
+  card.note.textContent=["Simulator","Input σ "+sigma,"20k updates · Pass "+fmt(pass),"40k updates · Pass "+fmt(pass)][j];
+  if(j>=2)readout(card,d.reports[name]);
+  else{
+   const node=document.createElement("span");node.className="readout";
+   node.textContent=j?(sigma?"Noise added once":"No added noise"):"Clean reference";
+   card.note.append(node);
+  }
+ });
+ strip(passes,images);region(x+8,y+8);$("message").hidden=true;
+}
+d.rows.slice(0,lengthPerCount).forEach((r,j)=>{
+ const scene=r.start[0]===r.start[1]?"Overlap":d.commands[r.action];
+ $("layout").add(new Option((r.base+1)+" · "+scene,j));
+});
+buttons("count",d.counts,k=>{count=k;chooseLayout()});
+buttons("noise",d.sigmas,k=>{sigma=k;if(k===12)pass=1;render()});
+buttons("pass",d.passes.map(fmt),(_,j)=>{pass=d.passes[j];render()});
+buttons("frame",[1,2,3,4],(_,j)=>{t=j;render()});
+$("layout").onchange=e=>{index=+e.target.value;chooseLayout()};
+$("on").onclick=()=>{lit=true;render()};$("off").onclick=()=>{lit=false;render()};
+$("block").onchange=e=>{if(e.target.value)focusTile(row().start[1+Number(e.target.value)]);e.target.selectedIndex=0};
+$("cursor").onclick=()=>focusTile(row().start[0]);
+$("target").onclick=()=>focusTile(row().start[1]);
+$("square").onclick=()=>region(12+"UDLRC".indexOf(row().action)*10,8);
+$("outline").onclick=()=>{outlined=!outlined;pressed($("outline"),outlined);region(x+8,y+8)};
+window.addEventListener("unhandledrejection",()=>{$("message").hidden=false;$("message").textContent="Could not read the saved images. Reopen the original comparison file."});
+chooseLayout();
+</script>
+</body>
+</html>

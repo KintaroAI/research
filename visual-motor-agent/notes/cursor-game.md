@@ -107,3 +107,11 @@ At σ 50 Denoise recovered all positions in every frame on 1,223/1,224 clips and
 Use `make run` with the vm-00437 archive. The Denoise encoder receives every decoded four-frame clip directly, with normal 8-bit rounding. No extra noise enters after the start. The traces record all 1,000 passes. `scores` summarizes drift and retention. `objects` counts tile changes by class.
 
 After 1,000 passes the original obstacle looked like a cursor in 494/864 clean-start clips and 501/864 noisy-start clips. Object accuracy stayed high without obstacles. Most losses occurred in the first ten passes. Tiny changes late in the loop can coexist with a persistently wrong scene. A single noisy-image restoration test cannot measure this failure. The latent-only Transformer loop is a different feedback path.
+
+## vm-00439 · Command lighting and board stability
+
+[Report](../00439-many-obstacles/README.md) · [Viewer](/home/user/data/research/visual-motor-agent/exp_00439/comparison.html) · [Video](/home/user/data/research/visual-motor-agent/exp_00439/videos/forecast.mp4)
+
+Use the task Makefile with a fresh `OUT` and the vm-00222 and vm-00437 archives. `manyblocks_eval.load` loads the new board vision. `manyblocks_lights.py --out <folder>` breaks down the 1,000-pass traces by whether the command strip is lit. The viewer compares Prior and Once at σ 0, 12 and 25, with feedback recorded at 0 and 25.
+
+Training one pass on 0–10 obstacles at σ 0–25 for 40k steps improved overall retention. From a noisy start, the new model kept all 792 unlit boards correct throughout, while only 421/792 lit boards were correct at the end. The old model kept 426 unlit and 381 lit boards. Check sparse boards separately. With zero obstacles, even the new model lost more boards than the old one. Every raw input already passed the object test, so inspect edge error and repeated feedback too. Command accuracy alone can hide board corruption. Existing Transformers still use their original vision.
