@@ -68,7 +68,7 @@ def batches(arm):
             yield slice(start, min(start+64, N)), slice(None)
 
 
-def repeat(codec, data, arm, sigma):
+def repeat(codec, data, arm, sigma, feedback=None):
     labels = data["actions"]
     ids = np.full(N, -1, np.int64) if arm == "Off" else (labels[:, None] == COMMANDS).argmax(1)
     target = data[arm+"_0"]
@@ -77,7 +77,8 @@ def repeat(codec, data, arm, sigma):
     start = time.monotonic()
     for batch, take in batches(arm):
         readout = ManyReadout(*(torch.from_numpy(v[batch]).cuda() for v in (target, data["starts"], ids)))
-        saved, stats = loop(codec, torch.from_numpy(images[batch]).cuda(), readout, saves=SAVES)
+        saved, stats = loop(codec, torch.from_numpy(images[batch]).cuda(), readout,
+                            saves=SAVES, feedback=feedback)
         snaps.append({i: x[take] for i, x in saved.items()})
         traces.append({k: x[:, take] for k, x in stats.items()})
         if len(snaps) % 4 == 0 or batch.stop == N:

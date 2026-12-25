@@ -123,3 +123,11 @@ Training one pass on 0–10 obstacles at σ 0–25 for 40k steps improved overal
 Use `make test run` with a fresh `OUT` and the vm-00439 archive as `PARENT`. The input generator reuses the original lit noise field before clipping in every condition. The new noisy Off group therefore differs from vm-00439. The viewer includes the initial inputs and seven saved passes. Layout 37 with zero obstacles shows how the Up square changes while the cursor disappears.
 
 Uniform starts with the active square filled at 181, close to the speckled mean of 180.75. The frozen model recreates speckles within a few passes. At pass 1,000 Uniform kept 462/792 clean and 445/792 noisy boards correct. Speckled kept 469 and 421. All commands stayed readable. Applying a solid square only on input cannot establish what happens if its pixels stay uniform on every pass. A follow-up could flatten each output square to its own mean before feedback, scoring the output first.
+
+## vm-00441 · Averaging each command square before feedback
+
+[Report](../00441-flat-feedback/README.md) · [Viewer](/home/user/data/research/visual-motor-agent/exp_00441/comparison.html) · [Video](/home/user/data/research/visual-motor-agent/exp_00441/videos/forecast.mp4)
+
+Use `make test run` with a fresh `OUT`, vm-00439 weights in `PARENT` and the vm-00440 archive in `CONTROL`. Run `flatstrip_failures.py --out <folder>` for the layout breakdown. The optional feedback transform in `visionloop.loop` is applied between passes only. Score the raw outputs first. `flatstrip.flatten_squares` averages all five squares separately in each frame, preserving the model's predicted brightness to the nearest integer.
+
+For speckled commands, 1,000-pass accuracy improved from 469/792 clean and 421/792 noisy to 784/792 in both cases. All lit starts failed on the same eight variations of layout 14. A second cursor appeared inside the ring while the real cursor remained in place. The method still missed 99% by one board. Test other command and position combinations before generalizing from these nested layouts. The transform uses known game coordinates. It has only been tested in frozen image reconstruction.

@@ -63,14 +63,17 @@ class Readout:
                             change, total(shift[..., 16:64, 8:56])], 1)
 
 
-def step(codec, image, previous, readout):
-    pixels = codec.paint(codec.codes(image))
+def step(codec, image, previous, readout, feedback=None):
+    # Keep the history and all measurements on raw decoded pixels even when
+    # the next encoder input has been processed.
+    source = image if feedback is None else feedback(image)
+    pixels = codec.paint(codec.codes(source))
     decoded = (pixels*255).round().clamp(0, 255).byte()
     return decoded, readout.measure(decoded, image, previous), torch.isfinite(pixels).all()
 
 
-def loop(codec, initial, readout, saves=SAVES, capture=True):
-    """The graph computes one pass only. Feed back exactly once per recorded iteration."""
+def loop(codec, initial, readout, saves=SAVES, capture=True, feedback=None):
+    """Apply optional feedback only between passes. Always score the raw decoder output."""
     current = initial.clone()
     older = torch.zeros_like(current)
     record = torch.empty((saves[-1], len(current), len(COUNTS+FLAGS+ERRORS)),
@@ -78,16 +81,19 @@ def loop(codec, initial, readout, saves=SAVES, capture=True):
     finite = torch.empty(saves[-1], dtype=torch.bool, device=current.device)
     if capture:
         for _ in range(3):
-            step(codec, current, older, readout)
+            step(codec, current, older, readout, feedback)
         graph = torch.cuda.CUDAGraph()
         with torch.cuda.graph(graph, stream=torch.cuda.current_stream()):
-            decoded, stats, ok = step(codec, current, older, readout)
+            captured = step(codec, current, older, readout, feedback)
     snapshots = {}
     for i in range(saves[-1]):
-        if capture:
-            graph.replay()
-        else:
+        if i == 0 and feedback is not None:
             decoded, stats, ok = step(codec, current, older, readout)
+        elif capture:
+            graph.replay()
+            decoded, stats, ok = captured
+        else:
+            decoded, stats, ok = step(codec, current, older, readout, feedback)
         finite[i].copy_(ok)
         record[i].copy_(stats)
         older.copy_(current)
