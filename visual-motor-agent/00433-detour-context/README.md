@@ -1,6 +1,6 @@
 # vm-00433 · Why Ramp missed vertical detours
 
-**Complete, pending tag · 2026-12-25.** [Plan](../tasks/00448-detour-context.md) · [Reproduce](Makefile)
+**Complete · 2026-12-25.** Source `exp/vm-00433` · [Plan](../tasks/00448-detour-context.md) · [Reproduce](Makefile)
 
 **Ramp can route around a vertical obstruction. Its success depends heavily on where the obstruction sits.** On the same 192 vertical trials, sliding the obstacle one cell toward the cursor raised the frozen student's wins from **1 to 152**. On the original 72 vertical tests, restoring recent frames alone added zero wins. The visit rule added six. Neither intervention recovered half the failures.
 
@@ -78,6 +78,8 @@ make test run
 ```
 
 The verifier independently reconstructs the histories, lighting, transitions, commands and visit penalties. It checked 128 sampled forecasts per student on CPU. All 256 brightest commands matched, with maximum absolute brightness differences below 0.000631 for Ramp and 0.000127 for Mean. The full student forecasts use the GPU. The browser check covered 76 displayed boards and 124 outcome cells, and the video check covered 240 rendered boards. Each approach has one student on a common training seed. No training, new lives or closed exam were used.
+
+A [clean copy of the tag](/home/user/data/research/visual-motor-agent/exp_00433/tag-verification.log) passed 141 tests, the action audits and the sampled CPU forecast checks. From the two earlier archives it regenerated all inputs, forecasts, scores, graphics, HTML and video byte for byte.
 
 ## Next
 
