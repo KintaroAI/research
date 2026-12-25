@@ -23,6 +23,8 @@ ARMS = ("Low", "Medium", "Adaptive")
 
 def schedule(arm, starts, repeated):
     """Use only outcomes through the preceding turn, discarding them at a boundary."""
+    if arm == "Repeat":
+        return .05 * np.r_[False, repeated[:-1] & ~starts[1:]]
     if arm != "Adaptive":
         return np.full(len(starts), {"Trace": 0., "Low": .03, "Medium": .05}[arm])
     levels = np.empty(len(starts), int)
@@ -48,6 +50,7 @@ def sampling(arm, data, flags):
         np.testing.assert_array_equal(data["uniform"], draws, strict=True)
     adjusted = greedy != proposed
     sampled = actions != greedy
+    require(not (sampled & (temp == 0)).any(), "Action differs from greedy on an unsampled turn")
     changed = actions != proposed
     after = flags["after_collision"]
     last = np.roll(actions, 1)

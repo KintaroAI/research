@@ -1,4 +1,4 @@
-"""Task 00441. Sample Explorer's action after its usual familiarity adjustment."""
+"""Tasks 00441–00442. Sample Explorer's action after its usual familiarity adjustment."""
 import argparse
 from pathlib import Path
 
@@ -29,14 +29,18 @@ def draw(scores, temperature, u):
 class Sampler:
     def __init__(self, arm, n):
         self.arm = arm
-        self.level = {"Low": 3, "Medium": 5, "Adaptive": 1}[arm]
+        self.level = {"Low": 3, "Medium": 5, "Adaptive": 1, "Repeat": 0}[arm]
         self.seed = SEED
         self.uniform = np.random.default_rng(self.seed).random(n)
         self.greedy = np.empty(n, "S1")
         self.temperature = np.empty(n, np.float64)
 
     def choose(self, i, pixels, penalty, greedy, start, repeated):
-        if self.arm == "Adaptive":
+        if self.arm == "Repeat":
+            # The previous outcome is known before this decision. A target change
+            # or timeout starts fresh even if the previous attempt ended in a loop.
+            self.level = 5 if repeated and not start else 0
+        elif self.arm == "Adaptive":
             if start:
                 self.level = 1
             elif repeated:
@@ -45,6 +49,8 @@ class Sampler:
                 self.level = max(1, self.level-1)
         self.temperature[i] = self.level/100
         self.greedy[i] = greedy
+        if self.level == 0:
+            return greedy
         scores = pixels.mean((0, 2, 3), dtype=np.float64) - penalty
         return draw(scores, self.temperature[i], self.uniform[i])
 
@@ -63,13 +69,13 @@ def train(out, practice, trace, vision, arm):
     model.opt.steps.fill_(START)
     credit = Credit("Trace", model.opt.weights, W.END)
     model.adjust_gradient = credit.adjust
-    interact(out, model, arm, number=426, parent_hash=files[name], credit=credit,
+    interact(out, model, arm, number=427 if arm == "Repeat" else 426, parent_hash=files[name], credit=credit,
              sampler=Sampler(arm, W.END))
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--arm", choices=ARMS, required=True)
+    parser.add_argument("--arm", choices=(*ARMS, "Repeat"), required=True)
     for flag in ("out", "practice", "trace", "vision"):
         parser.add_argument("--"+flag, type=Path, required=True)
     with torch.cuda.stream(torch.cuda.Stream()):

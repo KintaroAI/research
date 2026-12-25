@@ -1,4 +1,4 @@
-"""Task 00441. Sampling boundaries, causal temperature changes and live-record corruption."""
+"""Tasks 00441–00442. Sampling boundaries, causal temperature changes and live-record corruption."""
 import numpy as np
 import pytest
 
@@ -22,6 +22,12 @@ def test_adaptive_uses_only_previous_outcome_and_resets_on_success_or_timeout():
     clear = [False]*6+[True, False, False, True, False]
     actual = audit.temperatures("Adaptive", repeated, clear)
     assert actual.tolist() == [.01, .03, .05, .05, .04, .03, .05, .01, .01, .03, .01]
+
+
+def test_repeat_is_greedy_on_new_boards_and_across_attempt_boundaries():
+    repeated = [True, True, False, True, True, False, True]
+    clear = [False, False, False, True, False, True, False]
+    assert audit.temperatures("Repeat", repeated, clear).tolist() == [0., .05, .05, 0., 0., .05, 0.]
 
 
 def sample(arm="Adaptive"):
@@ -49,6 +55,37 @@ def sample(arm="Adaptive"):
 @pytest.mark.parametrize("arm", audit.ARMS)
 def test_short_play(arm):
     assert not audit.stream(sample(arm), arm, audit.lights(4)).any()
+
+
+def repeat_sample():
+    # The first U hits a wall. On turn two the penalty favors L, but the
+    # second draw chooses D. Turns three and four visit new boards.
+    data = sample()
+    data["squares"][0, :, 0] = .05
+    data["squares"][1, :, 2] = .055
+    data["squares"][2, :, :2] = .049
+    data["squares"][2, :, 2] = .05
+    data["squares"][3, :, 3] = .05
+    data["temperature"][:] = [0., .05, 0., 0.]
+    data["proposed"][:] = list("UULR")
+    data["greedy"][:] = list("ULLR")
+    return data
+
+
+def test_repeat_checks_greedy_and_random_turns_without_dividing_by_zero():
+    with np.errstate(divide="raise", invalid="raise"):
+        assert not audit.stream(repeat_sample(), "Repeat", audit.lights(4)).any()
+
+
+@pytest.mark.parametrize("field,index,value", [
+    ("temperature", 0, .05), ("temperature", 1, 0.), ("temperature", 2, .05),
+    ("actions", 1, b"L"), ("actions", 2, b"D"), ("uniform", 2, .99),
+])
+def test_repeat_rejects_wrong_schedule_command_or_unused_draw(field, index, value):
+    data = repeat_sample()
+    data[field][index] = value
+    with pytest.raises(ValueError):
+        audit.stream(data, "Repeat", audit.lights(4))
 
 
 @pytest.mark.parametrize("field,index,value", [

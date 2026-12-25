@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VM 00427 · Sampling only on a repeat</title>
+<!-- STYLE -->
+#results{grid-template-columns:repeat(3,minmax(0,1fr))}
+#results h3 small{font-size:13px}
+#results .stats b{font-size:clamp(19px,1.85vw,23px)}
+@media(max-width:1070px){
+ #results{grid-template-columns:1fr;gap:7px}
+ #results article{padding:10px}
+ #results .stats{margin-top:5px}
+}
+</style>
+</head>
+<body id="top">
+<nav class="row"><span class="cap">VM 00427 / CURSOR WORLD</span>
+<!-- NAV -->
+<header>
+<h1>Does sampling only on a repeat help?</h1>
+<p id="intro">Three copies of the same model learned from their own moves. Each lowered the scores of moves that led to familiar boards. Trace always picked the highest remaining score. Adaptive sampled every turn. Repeat sampled only when it saw a board it had visited on the same attempt.</p>
+<p id="loading">Opening the saved games…</p>
+<div id="results" class="dual"></div>
+<p class="key">Live clicks count hits per completed attempt over 100,000 decisions. The other scores use the final weights with learning, familiarity and sampling off. An empty game requires two clicks.</p>
+<!-- CONTROLS -->
+<p class="key">Repeat switches to 0.05 on a revisited board. It immediately returns to greedy play on a new board, a new target or a timeout. Adaptive starts at 0.01 for each target. Revisiting a board raises its next temperature by 0.02 up to 0.05. A new board lowers it by 0.01 down to 0.01.</p>
+<p class="key">Chance uses softmax on adjusted scores divided by temperature when sampling is on. From left to right, each command gets its share of the interval from 0 to 1. The command containing the draw wins. Adaptive and Repeat use the same sequence of draws. Repeat ignores the draw when it plays greedily. Hover over values for more precision.</p>
+<!-- CREDIT -->
+<section id="sampling">
+<h2>How often did a draw change the move?</h2>
+<p>The first columns count decisions with sampling on and how often the draw changed the greedy choice. The last two count decisions immediately after a collision with the block on the same target.</p>
+<table id="changes"></table>
+<p class="key">“Different draw” means the move differed from the adjusted winner. “Same move” counts attempts to repeat the command that just hit the block.</p>
+<h2>Did the behavior last?</h2>
+<table id="periods"></table>
+<p class="key">Each entry shows successful clicks per completed attempt. The last 10k decisions are part of the second half.</p>
+</section>
+<!-- GAMES -->
+  const reason=name!=="Repeat"?"":r.t?"Revisited · ":r.turn===1?"Start · ":"New board · ";
+  const label=reason+(r.t?"Temperature "+(r.t/100).toFixed(2):"Greedy only");
+<!-- LIVE -->
+  ["Next sampling start",(r,i)=>i&&r.t&&!rows[i-1].t],
+  ["Next switch off",(r,i)=>r.turn>1&&!r.t&&rows[i-1].t],
+<!-- PICKERS -->
+ const how={Trace:"Always greedy",Adaptive:"Temperature 0.01 to 0.05",Repeat:"0.05 on a repeated board"};
+ const changes=[],periods=[];
+<!-- CARDS -->
+  const enabled=end-x.temperature_counts["0.00"];
+  changes.push([name,fmt(enabled),fmt(x.sampled),enabled?percent(x.sampled,enabled):"–",rate(x.sampled_after),rate(x.repeated_after)]);
+  const segment=rows=>percent(rows.reduce((v,s)=>v+s.hits,0),rows.reduce((v,s)=>v+s.goals,0));
+  const lr=a.live.intervals;
+  periods.push([name,segment(lr.slice(0,5)),segment(lr.slice(5)),segment(lr.slice(-1)),segment(lr)]);
+ }
+ $("changes").replaceChildren();
+ table("changes",["Model","Sampled","Different draw","Share changed","After block · Different draw","After block · Same move"],changes);
+ $("periods").replaceChildren();
+ table("periods",["Model","First 50k","Last 50k","Last 10k","All 100k"],periods);
+<!-- TESTS -->
+ compare("Trace","Repeat");run.go(Math.max(1,live.Repeat.findIndex(r=>r.a!==r.g)+1));
+<!-- END -->
+</html>

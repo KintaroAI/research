@@ -1,4 +1,4 @@
-"""Task 00441. Test sampled learners with deterministic control and no familiarity."""
+"""Tasks 00441–00442. Test sampled learners with deterministic control and no familiarity."""
 import argparse
 from pathlib import Path
 
@@ -22,7 +22,7 @@ from stream_live import save
 
 
 @torch.inference_mode()
-def evaluate(out, practice, trace, vision, follow):
+def evaluate(out, practice, trace, vision, follow, repeat=False):
     torch.use_deterministic_algorithms(True)
     require("3090" in torch.cuda.get_device_name(), "Use the original evaluation card")
     files = manifest(practice, PRACTICE)
@@ -43,7 +43,7 @@ def evaluate(out, practice, trace, vision, follow):
             path = checked(trace, prior, f"arms/Trace/forecasts/{prefix}{t}.npz")
             with np.load(path, allow_pickle=False) as source:
                 reference[prefix] = source["starts"]
-        for arm in ARMS:
+        for arm in (("Repeat",) if repeat else ARMS):
             folder = out/"arms"/arm
             dest = folder/"forecasts"
             dest.mkdir(parents=True, exist_ok=True)
@@ -73,4 +73,5 @@ if __name__ == "__main__":
     for flag in ("out", "practice", "trace", "vision"):
         parser.add_argument("--"+flag, type=Path, required=True)
     parser.add_argument("--follow", action="store_true")
+    parser.add_argument("--repeat", action="store_true")
     evaluate(**vars(parser.parse_args()))

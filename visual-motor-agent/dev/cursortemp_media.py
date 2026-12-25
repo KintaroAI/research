@@ -1,4 +1,4 @@
-"""Task 00441. Replay sampled actions and compare unassisted games with greedy Trace."""
+"""Tasks 00441–00442. Replay sampled actions and compare unassisted games with greedy Trace."""
 import argparse
 import base64
 import json
@@ -25,6 +25,7 @@ TRACE = "e80b6e0e2ca3658af68e43ed9d8f8e9f166ca09d450c7f6ee073036506194f07"
 ARMS = ("Trace", "Low", "Medium", "Adaptive")
 PAIR = ("Trace", "Adaptive")
 COLORS = dict(zip(ARMS, (BLUE, "#a54a14", "#6834ac", PINE), strict=True))
+COLORS["Repeat"] = "#743e9b"
 
 
 def probabilities(scores, temperature):
@@ -41,14 +42,18 @@ def sampled_rows(data, arm):
     draws = np.random.default_rng(44101).random(n)
     np.testing.assert_array_equal(draws, data["uniform"], strict=True)
     t = data["temperature"]
-    require(t.shape == (n,) and t.dtype == np.float64 and (t > 0).all(), "Bad temperatures")
-    probs = probabilities(levels-.18*visits, t)
-    choices = (np.cumsum(probs, axis=1)[:, :-1] <= draws[:, None]).sum(axis=1)
-    np.testing.assert_array_equal(CODES[choices], data["actions"], strict=True)
+    require(t.shape == (n,) and t.dtype == np.float64 and (t >= 0).all(), "Bad temperatures")
+    # A zero-temperature decision keeps the greedy answer, including any tie.
+    enabled = t > 0
+    expected = data["greedy"].copy()
+    probs = probabilities(levels[enabled]-.18*visits[enabled], t[enabled])
+    choices = (np.cumsum(probs, axis=1)[:, :-1] <= draws[enabled, None]).sum(axis=1)
+    expected[enabled] = CODES[choices]
+    np.testing.assert_array_equal(expected, data["actions"], strict=True)
 
     rows, visited = [], set()
     goal, turn, reset = 1, 1, True
-    level = {"Low": 3, "Medium": 5, "Adaptive": 1}[arm]
+    level = {"Low": 3, "Medium": 5, "Adaptive": 1, "Repeat": 0}[arm]
     for i, act in enumerate(data["actions"]):
         b, z = data["before"][i].tolist(), data["after"][i].tolist()
         require(bool(data["reset"][i]) == reset and (reset or rows[-1]["z"] == b), "Broken episode")
@@ -70,22 +75,25 @@ def sampled_rows(data, arm):
             visited.clear()
         else:
             turn += 1
-        if arm == "Adaptive":
+        if arm == "Repeat":
+            level = 5 if repeat and turn != 1 else 0
+        elif arm == "Adaptive":
             level = 1 if turn == 1 else min(5, level+2) if repeat else max(1, level-1)
     return rows
 
 
-def collect(out, trace):
+def collect(out, trace, *, number=426, arms=ARMS, sources=None):
     d = json.loads((out/"summary.json").read_text())
-    require(d["number"] == 426 and set(d["arms"]) == set(ARMS), "Unexpected study")
+    require(d["number"] == number and set(d["arms"]) == set(arms), "Unexpected study")
     files = manifest(trace, TRACE)
     live, frozen, blocks = {}, {}, world.trials()
     with np.load(verified(trace, files, "arms/Trace/forecasts/0.npz"), allow_pickle=False) as f:
         empty = f["starts"]
-    for name in ARMS:
+    archived = {"Trace": (trace, files), **(sources or {})}
+    for name in arms:
         def source(path):
-            if name == "Trace":
-                return verified(trace, files, "arms/Trace/"+path)
+            if name in archived:
+                return verified(*archived[name], f"arms/{name}/"+path)
             return out/"arms"/name/path
 
         report = d["arms"][name]
@@ -114,16 +122,17 @@ def collect(out, trace):
     return d, live, frozen
 
 
-def dashboard(out, d, live, frozen, lights):
+def dashboard(out, d, live, frozen, lights, *, arms=ARMS, pair=PAIR, viewer=None):
     atlas = squares.boards().transpose(1, 2, 0, 3).reshape(36*64, 36*64)
     masks = lights[:, 0].reshape(400, 250, 8, 8).transpose(0, 2, 1, 3).reshape(3200, 2000)
     source = json.dumps(dict(live=live, frozen=frozen), allow_nan=False, separators=(",", ":")).encode()
     archive = base64.b64encode(zlib.compress(source, level=5)).decode("ascii")
-    payload = dict(number=426, arms=d["arms"], names=ARMS, order=PAIR, colors=COLORS,
-                   alpha=dict.fromkeys(ARMS, .18), ticks=TICKS, atlas=cm.png(atlas), masks=cm.png(masks),
+    payload = dict(number=d["number"], arms=d["arms"], names=arms, order=pair,
+                   colors={name: COLORS[name] for name in arms}, alpha=dict.fromkeys(arms, .18),
+                   ticks=TICKS, atlas=cm.png(atlas), masks=cm.png(masks),
                    block=cm.png(world.draw(0, 1, 2)[17:24, 25:32]), archive=archive)
     text = json.dumps(payload, allow_nan=False, separators=(",", ":"))
-    (out/"comparison.html").write_text(template().replace("__DATA__", text))
+    (out/"comparison.html").write_text((viewer or template()).replace("__DATA__", text))
 
 
 def template():
@@ -162,7 +171,7 @@ def marker(p, name, x, y):
         p.pen.polygon([(x, y-6), (x+6, y), (x, y+6), (x-6, y)], color)
 
 
-def curves(p, x, y, name, labels, values):
+def curves(p, x, y, name, labels, values, order):
     p.text(x, y, name, 18, INK, True)
     w, h = 492, 135
     for k in (0, 25, 50, 75, 100):
@@ -171,31 +180,32 @@ def curves(p, x, y, name, labels, values):
         p.text(x-10, row, f"{k}%", 14, NOTE, False, "rm")
     for i, label in enumerate(labels):
         p.text(x+i*w/(len(labels)-1), y+190, label, 15, NOTE, True, "mm")
-    for arm in ("Low", "Medium", *PAIR):
+    for arm in order:
         points = [(x+i*w/(len(labels)-1), y+167-h*v) for i, v in enumerate(values[arm])]
         p.pen.line(points, fill=COLORS[arm], width=3, joint="curve")
         for xx, yy in points:
             marker(p, arm, xx, yy)
 
 
-def chart(d):
+def chart(d, *, names=ARMS, order=("Low", "Medium", *PAIR)):
     p = page(d, "Success across training", "One seed   /   100,000 decisions per model")
-    for j, arm in enumerate(ARMS):
-        x = 675+145*j
+    for j, arm in enumerate(names):
+        x = 675+145*(4-len(names)+j)
         marker(p, arm, x, 83)
         p.text(x+16, 84, arm, 18, COLORS[arm], True)
     arms = d["arms"]
     curves(p, 93, 149, "Live   /   Clicks per completed attempt in each 10k",
            [f"{x}k" for x in range(10, 101, 10)],
-           {a: [r["hits"]/r["goals"] for r in arms[a]["live"]["intervals"]] for a in ARMS})
+           {a: [r["hits"]/r["goals"] for r in arms[a]["live"]["intervals"]] for a in names}, order)
     for x, y, title, key, metric, total in (
             (719, 149, "Test   /   One click with a block", "block", "hit", 360),
             (93, 395, "Test   /   Forced detours solved", "axial", "hit", 144),
             (719, 395, "Test   /   Two clicks on the empty board", "held", "second", 180)):
         curves(p, x, y, f"{title}  (of {total})", [str(t) if t < 1000 else f"{t//1000}k" for t in TICKS],
-               {a: [arms[a]["scores"][str(t)][key][metric]/total for t in TICKS] for a in ARMS})
+               {a: [arms[a]["scores"][str(t)][key][metric]/total for t in TICKS] for a in names}, order)
     p.text(40, 647, "The horizontal labels count decisions. Test checkpoints are equally spaced here. Overlapping points can hide ties.", 18, NOTE)
-    p.text(40, 683, "Live boards can differ. All four models take the same tests with learning, sampling and familiarity switched off.", 18, NOTE)
+    count = {3: "three", 4: "four"}[len(names)]
+    p.text(40, 683, f"Live boards can differ. All {count} models take the same tests with learning, sampling and familiarity switched off.", 18, NOTE)
     return p
 
 
@@ -238,12 +248,12 @@ def odds(row):
     return probabilities(scores, row["t"]/100)
 
 
-def live_page(d, live, lights, i):
-    rows = [live[a][i] for a in PAIR]
+def live_page(d, live, lights, i, *, pair=PAIR, message=None):
+    rows = [live[a][i] for a in pair]
     caption = "Same board" if rows[0]["b"] == rows[1]["b"] else "Different boards   /   Same decision number"
     p = page(d, f"Live decision {i+1:,}", caption)
     p.text(40, 140, "The cross must click the ring. The five lights are Up, Down, Left, Right and Click. Gray blocks stop motion.", 18, NOTE)
-    for j, (name, r) in enumerate(zip(PAIR, rows, strict=True)):
+    for j, (name, r) in enumerate(zip(pair, rows, strict=True)):
         x = 335+j*610
         p.box(x-295, 173, 590, 450, "white", 12)
         p.text(x-265, 211, name, 24, COLORS[name], True)
@@ -268,14 +278,15 @@ def live_page(d, live, lights, i):
             percent = "<0.1%" if 0 < prob < .0005 else ">99.9%" if .9995 < prob < 1 else f"{100*prob:.1f}%"
             p.text(xx, 584, percent, 16, color, True, "mm")
     p.text(40, 653, "Raw is the brightest light. Greedy is the highest score after the familiarity penalty. Played is the executed move.", 18, NOTE)
-    p.text(40, 685, "The five percentages show each move’s chance. A higher temperature increases the chances of lower scores.", 18, NOTE)
+    note = message or "The five percentages show each move’s chance. A higher temperature increases the chances of lower scores."
+    p.text(40, 685, note, 18, NOTE)
     return p
 
 
-def examples(frozen):
+def examples(frozen, pair=PAIR):
     """First final detour solved by each side alone, when available."""
     starts = {}
-    left, right = (frozen[name][END]["block"][72:216] for name in PAIR)
+    left, right = (frozen[name][END]["block"][72:216] for name in pair)
     for q, (a, b) in enumerate(zip(left, right, strict=True)):
         win = bool(a["h"][0]), bool(b["h"][0])
         if win[0] != win[1]:
@@ -325,13 +336,17 @@ def render(out, trace):
     (out/"videos").mkdir(exist_ok=True)
     cm.chart(pages, out/"images/accuracy.png")
     dashboard(out, d, live, frozen, lights)
+    video(out, sequence(d, live, frozen, lights, pages))
+
+
+def video(out, frames):
     writer = imageio_ffmpeg.write_frames(str(out/"videos/forecast.mp4"), cm.SIZE, fps=cm.FPS,
                                         codec="libx264", quality=None, macro_block_size=8,
                                         output_params=["-crf", "14", "-preset", "veryfast", "-threads", "2",
                                                        "-movflags", "+faststart"])
     writer.send(None)
     try:
-        for p, count in sequence(d, live, frozen, lights, pages):
+        for p, count in frames:
             frame = p.image.tobytes()
             for _ in range(count):
                 writer.send(frame)

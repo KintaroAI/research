@@ -1,4 +1,4 @@
-"""Task 00441. Reconstruct the temperature draws and audit the sampled-action feedback."""
+"""Tasks 00441–00442. Reconstruct the temperature draws and audit the action feedback."""
 import argparse
 from pathlib import Path
 
@@ -18,6 +18,9 @@ ARMS = ("Low", "Medium", "Adaptive")
 def temperatures(arm, repeated, clear):
     """Compute the next decision's temperature from each completed transition."""
     n = len(repeated)
+    if arm == "Repeat":
+        previous = np.asarray(repeated[:-1], bool) & ~np.asarray(clear[:-1], bool)
+        return np.r_[0., previous * .05]
     if arm != "Adaptive":
         return np.full(n, {"Low": .03, "Medium": .05}[arm])
     levels = np.ones(n, np.int32)
@@ -50,10 +53,14 @@ def stream(data, arm, signals):
     uniform = np.random.default_rng(SEED).random(n)
     levels = raw.mean((1, 3, 4), dtype=np.float64)
     adjusted = levels-.18*data["familiarity"]
-    index = sample(adjusted, temperature, uniform)
-    # Drive the independent simulator with one-hot scores for the regenerated moves.
+    # Keep the original adjusted scores on greedy turns, including tie handling.
+    # Overwrite only sampled rows with one-hot scores for the regenerated moves.
     # This rechecks every assumed familiarity value, repeated board and target boundary.
-    expected = trajectory(np.eye(5)[index], "Ordinary")
+    active = temperature > 0
+    scores = adjusted.copy()
+    index = sample(adjusted[active], temperature[active], uniform[active])
+    scores[active] = np.eye(5)[index]
+    expected = trajectory(scores, "Ordinary")
     expected.update(proposed=winner(levels), greedy=winner(adjusted),
                     temperature=temperature, uniform=uniform)
     require(set(data) == {*expected, "squares", "errors", "rates", "credit"}, "Wrong fields")
@@ -78,11 +85,15 @@ def verify(folder, control, data, initial, reference, signals):
         if data["credit"][t-1, 1]:
             require(not vector.any(), "Trace leaked across a target boundary")
     first = paired(reference, data, ({1: control},), ({1: saved[1]},))
+    if arm == "Repeat" and first is not None:
+        require(data["temperature"][first-1] == .05 and
+                data["greedy"][first-1] == reference["actions"][first-1],
+                "First divergence from Trace was not a sampled action")
     print(arm, "verified", END, "draws,", int(hit.sum()), "hits,",
           len(saved), "optimizer states. First move different from Trace at", first, flush=True)
 
 
-def run(out, practice, trace, gpu, vision):
+def run(out, practice, trace, gpu, vision, repeat=False):
     files = R.manifest(practice, PRACTICE)
     prior_files = R.manifest(trace, TRACE)
 
@@ -109,9 +120,10 @@ def run(out, practice, trace, gpu, vision):
         control = optimizer(source("optimizer/1.npz"), 1)
         with np.load(source("stream.npz"), allow_pickle=False) as old:
             reference = dict(old)
-    for arm in ARMS:
+    number, arms = (427, ("Repeat",)) if repeat else (426, ARMS)
+    for arm in arms:
         folder = out/"arms"/arm
-        expected = dict(previous, number=426, arm=arm, sample_seed=SEED)
+        expected = dict(previous, number=number, arm=arm, sample_seed=SEED)
         require(read_json(folder/"info.json") == expected, "Wrong settings for "+arm)
         with np.load(folder/"stream.npz", allow_pickle=False) as live:
             data = dict(live)
@@ -130,6 +142,7 @@ def run(out, practice, trace, gpu, vision):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--gpu", action="store_true")
+    parser.add_argument("--repeat", action="store_true", help="Audit the vm-00427 Repeat run")
     for flag in ("out", "practice", "trace", "vision"):
         parser.add_argument("--"+flag, type=Path, required=flag != "vision")
     args = parser.parse_args()

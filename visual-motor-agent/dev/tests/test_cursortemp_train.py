@@ -35,3 +35,29 @@ def test_shared_draws_and_familiarity_before_sampling(arm):
     assert (policy.greedy == b"?").all()
     if arm != "Adaptive":
         assert (policy.temperature == {"Low": .03, "Medium": .05}[arm]).all()
+
+
+def test_repeat_greedy_until_a_return_and_greedy_immediately_after_escape():
+    policy = Sampler("Repeat", 8)
+    patches = np.zeros((4, 5, 8, 8))
+    patches[:, 4] = .5
+    patches[:, 2] = .0001
+    # Penalty suppresses the brightest square and leaves Left slightly ahead.
+    penalty = np.array([0., 0., 0., 0., .5])
+    policy.uniform.fill(.75)
+    repeats = [False, False, True, True, False, True, True, False]
+    moves = [policy.choose(i, patches, penalty, "L", i in (0, 6), r)
+             for i, r in enumerate(repeats)]
+    np.testing.assert_array_equal(policy.temperature, [0, 0, .05, .05, 0, .05, 0, 0])
+    assert "".join(moves) == "LLRRLRLL"
+    assert (policy.greedy == b"L").all()
+
+
+def test_repeat_uses_the_draw_for_this_decision_including_after_idle_turns():
+    policy = Sampler("Repeat", 10)
+    control = Sampler("Medium", 10)
+    for i in range(10):
+        args = i, np.zeros((4, 5, 8, 8)), np.zeros(5), "?", i == 0, i in (3, 7)
+        actual, sampled = policy.choose(*args), control.choose(*args)
+        assert actual == (sampled if i in (3, 7) else "?")
+    np.testing.assert_array_equal(policy.uniform, control.uniform)
