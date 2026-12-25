@@ -22,6 +22,7 @@ ARMS = ("Frozen", "Slow", "Reward")
 
 class Teacher:
     audit, length = 20, 4
+    saves = (*W.TICKS, *W.AUDIT)
     base_penalty = 1.
 
     def __init__(self, arm, net, student, n):
@@ -62,7 +63,7 @@ class Teacher:
             self.weights.lerp_(student, self.rate)
 
     def save(self, folder, tick):
-        if tick in W.TICKS or tick in W.AUDIT or tick == self.audit:
+        if tick in self.saves or tick == self.audit:
             path = folder/"teacher"
             path.mkdir(exist_ok=True)
             archive(path/f"{tick}.npy", self.weights.cpu().numpy(), False)

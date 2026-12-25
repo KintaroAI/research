@@ -36,16 +36,16 @@ def load_start(parent, vision):
     return learner
 
 
-def snapshot(folder, model, t, *, start=START):
+def snapshot(folder, model, t, *, start=START, ticks=W.TICKS, audit=W.AUDIT):
     opt = model.opt
     require(model.count == t and (opt.steps == start+t).all() and opt.mask.all(),
             "Expected one dense Adam update per decision")
     weights = opt.weights.cpu().numpy()
     require(np.isfinite(weights).all(), "Nonfinite weights")
-    if t in W.AUDIT or (start == 0 and t == 0):
+    if t in audit or (start == 0 and t == 0):
         arrays(folder/"optimizer"/f"{t}.npz", weights=weights, m=opt.m.cpu().numpy(),
                v=opt.v.cpu().numpy(), steps=np.int64(start+t))
-    if t in W.TICKS:
+    if t in ticks:
         archive(folder/"weights"/f"{t}.npy", weights, False)
         archive(folder/f"state_{t}.json", dict(tick=t, sha256=digest(weights)), False)
 
@@ -57,7 +57,8 @@ def train(out, parent, vision, arm):
     interact(out, model, arm, number=422, parent_hash=SOURCE)
 
 
-def interact(out, model, arm, *, number, parent_hash, click_rate=None, credit=None, sampler=None, teacher=None):
+def interact(out, model, arm, *, number, parent_hash, click_rate=None, credit=None, sampler=None,
+             teacher=None, ticks=W.TICKS, audit=W.AUDIT, start=START):
     """All obstacle learners share the same simulator and feedback."""
     require(sum(s is not None for s in (click_rate, credit, teacher)) <= 1, "Use one schedule per life")
     folder = out/"arms"/arm
@@ -66,7 +67,7 @@ def interact(out, model, arm, *, number, parent_hash, click_rate=None, credit=No
     frozen = {k: v.cpu().clone() for k, v in model.codec.state_dict().items()}
     policy = Policy(model)
     alpha = ALPHA if arm in ("Explorer", "Control") or credit is not None or teacher is not None else 0.
-    n = W.END
+    n = ticks[-1]
     game = W.Game()
     lights = square_world.lights(n, W.LIGHT_SEED)
     window = np.empty((32, 64, 64), np.float32)
@@ -80,9 +81,9 @@ def interact(out, model, arm, *, number, parent_hash, click_rate=None, credit=No
         # Graph replays read this same device address at every step.
         model.opt.lr = torch.tensor(RATE, device="cuda", dtype=torch.float32)
         rates = model.opt.lr.new_empty(n)
-    snapshot(folder, model, 0)
     if teacher is not None:
         teacher.save(folder, 0)
+    snapshot(folder, model, 0, start=start, ticks=ticks, audit=audit)
     started = time.monotonic()
     hits = collisions = overrides = 0
     for i in range(n):
@@ -129,11 +130,11 @@ def interact(out, model, arm, *, number, parent_hash, click_rate=None, credit=No
         if any(s is not None and t == s.audit for s in (click_rate, credit, teacher)):
             opt = model.opt
             arrays(folder/"pulse.npz", weights=opt.weights.cpu().numpy(), m=opt.m.cpu().numpy(),
-                   v=opt.v.cpu().numpy(), steps=np.int64(START+t))
-        if t in W.TICKS or t in W.AUDIT:
+                   v=opt.v.cpu().numpy(), steps=np.int64(start+t))
+        if t in ticks or t in audit:
             check_base(model.codec, frozen)
-            snapshot(folder, model, t)
-        if t in W.TICKS or t % 5000 == 0:
+            snapshot(folder, model, t, start=start, ticks=ticks, audit=audit)
+        if t in ticks or t % 5000 == 0:
             require(torch.isfinite(errors[:t]).all() and np.isfinite(squares[:t]).all(), "Nonfinite output")
             print(arm, t, "updates, hits", hits, "collisions", collisions, "overrides", overrides,
                   "seconds", round(time.monotonic()-started, 2), flush=True)
@@ -156,8 +157,8 @@ def interact(out, model, arm, *, number, parent_hash, click_rate=None, credit=No
            update=np.ones(n, bool), actions=actions, proposed=proposed, familiarity=familiarity,
            squares=squares, errors=errors.cpu().numpy(), **extra)
     archive(folder/"info.json", dict(number=number, arm=arm, parent=parent_hash, vision=shared_vision.SHA256,
-            device=torch.cuda.get_device_name(), ticks=list(W.TICKS), updates=model.count,
-            clock=START+model.count, seed=W.SEED, light_seed=W.LIGHT_SEED,
+            device=torch.cuda.get_device_name(), ticks=list(ticks), updates=model.count,
+            clock=start+model.count, seed=W.SEED, light_seed=W.LIGHT_SEED,
             lr=credit.rate if credit is not None else RATE,
             alpha=alpha, half_life=HALF_LIFE, **settings), False)
 

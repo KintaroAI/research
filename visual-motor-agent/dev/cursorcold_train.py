@@ -33,13 +33,13 @@ RANDOM = "734f19325d402c2a6bc1d1a17ceca28f94b48b0d74c0251db88611cf6acc4efa"
 
 
 class ColdTeacher(Teacher):
-    def __init__(self, arm, net, reference, demos):
+    def __init__(self, arm, net, reference, demos, n=W.END):
         require(arm in ARMS[1:], "Unexpected teacher arm")
         self.ramp = RAMP if arm == "Ramp" and demos else 0
         if arm != "Reward":
             self.base_penalty = MEAN
             self.length = 0
-        super().__init__("Reward" if arm == "Reward" else "Slow", net, reference, W.END)
+        super().__init__("Reward" if arm == "Reward" else "Slow", net, reference, n)
         if arm != "Reward":
             self.hit_penalty = MEAN
 
@@ -50,7 +50,7 @@ class ColdTeacher(Teacher):
             super().confirm(tick, hit)
 
 
-def create(vision, arm, state=None, reference=None):
+def create(vision, arm, state=None, reference=None, *, n=W.END):
     codec, net = initial(vision, "cuda")
     demos = state is None
     if demos:
@@ -61,7 +61,7 @@ def create(vision, arm, state=None, reference=None):
     teacher = None
     if arm != "Control":
         start = weights if demos else torch.from_numpy(reference).cuda()
-        teacher = ColdTeacher(arm, copy.deepcopy(net), start, demos)
+        teacher = ColdTeacher(arm, copy.deepcopy(net), start, demos, n)
     learner = Student if teacher else Learner
     model = learner(codec, net, weights, "Dense", lr=LR if demos else RATE, k=WIDTH)
     model.omit = False
@@ -70,7 +70,7 @@ def create(vision, arm, state=None, reference=None):
     if not demos:
         for key in ("m", "v"):
             getattr(model.opt, key).copy_(torch.from_numpy(state[key]))
-        model.opt.steps.fill_(W.END)
+        model.opt.steps.fill_(int(state["steps"]))
     model.opt.mask.fill_(True)
     return model
 
