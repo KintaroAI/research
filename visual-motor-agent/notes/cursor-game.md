@@ -99,3 +99,11 @@ Sharp templates failed on every reconstructed start. Position-specific templates
 Use `boardvision_eval.load(out, "Denoise", 20000, device)` for board-only visual round trips. The four-frame code is still 64×4×4. The old predictors continue to use `shared_vision.load`. Swapping in the fine-tuned pair changes the meaning of the codes and needs separate validation. Use `make media` to compare checkpoints, lighting and noise and `make moves` for the archived two-target game at individual-frame resolution.
 
 At σ 50 Denoise recovered all positions in every frame on 1,223/1,224 clips and all 612 commands. Raw noisy inputs already passed the sharp tile reader on 1,211 clips, while edge error fell from 46.18 to 5.23 with Denoise. The random patterns within lit squares were harder. Stronger noise at σ 75 gave more exact clips at 12k than at 20k. The denoising targets still repeated the board four times. Compression across real consecutive moves needs to be tested separately.
+
+## vm-00438 · Repeated reconstruction can turn obstacles into crosses
+
+[Report](../00438-vision-loop/README.md) · [Reproduce](../00438-vision-loop/Makefile)
+
+Use `make run` with the vm-00437 archive. The Denoise encoder receives every decoded four-frame clip directly, with normal 8-bit rounding. No extra noise enters after the start. The traces record all 1,000 passes. `scores` summarizes drift and retention. `objects` counts tile changes by class.
+
+After 1,000 passes the original obstacle looked like a cursor in 494/864 clean-start clips and 501/864 noisy-start clips. Object accuracy stayed high without obstacles. Most losses occurred in the first ten passes. Tiny changes late in the loop can coexist with a persistently wrong scene. A single noisy-image restoration test cannot measure this failure. The latent-only Transformer loop is a different feedback path.

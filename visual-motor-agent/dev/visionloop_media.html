@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>1,000 passes through board vision · vm-00438</title>
+__STYLE__
+#passes{display:grid;grid-template-columns:repeat(auto-fit,minmax(82px,1fr));gap:6px;margin:10px 0}
+#passes button{border-top:3px solid var(--mint);padding:7px 4px}
+#passes button.bad{border-top-color:#efb777}
+#passes canvas{width:64px;height:64px;margin-bottom:4px}
+#passes button[aria-pressed=true]{background:#29456b;color:#fff;border-color:#91baff}
+.bad{color:#efb777}
+#status{font-size:14px;color:var(--note)}
+#cases{margin-top:13px;gap:6px}
+#cases button{font-size:13px}
+progress{width:90%;height:7px;accent-color:#efb777;display:block;margin:9px auto}
+</style>
+</head>
+<body>
+<main>
+<div class="flex"><span class="kicker">VM 00438 &nbsp; / &nbsp; Board vision</span><small>Frozen Denoise · 20,000 training updates</small></div>
+<h1>What changes after 1,000 passes?</h1>
+<p>Each pass feeds four reconstructed frames straight back into the same encoder. Only the input gets noise. The board stays still and no moves are executed.</p>
+<div class="row" id="cases"></div>
+__CONTROLS__
+<section class="box">
+<div class="flex"><h2>Saved passes</h2><span class="note">Choose a pass or play the sequence. Time between samples varies.</span></div>
+<div id="passes"></div>
+<p id="status"></p>
+</section>
+<details class="box">
+<summary>How to read this comparison</summary>
+<p>Original is the simulator’s clean frame. Input is the clip at the selected starting noise level. The first and final passes remain visible around the blue panel as you play through the saved images.</p>
+<p>Each bottom image magnifies the same 16 × 16 area. Frame and crop errors measure average absolute differences from the original. Each bar spans 0 to 255 gray levels of mean crop error. Small pixel differences may leave all object positions intact.</p>
+<p>The strip marks a pass in orange if even one of the four frames has a missing, extra, misplaced or ambiguous object. The clip score checks the cross, ring and obstacle. It excludes command brightness. Counts cover all 1,224 clips at the chosen noise level.</p>
+<p>The fixed examples use the same 15 layouts as vm-00437, each lit and unlit. Where available, an additional example shows an object error, prioritizing a newly lost board at the last pass, then a later error at a saved pass, then an error already present at the first pass.</p>
+</details>
+</main>
+<script type="application/json" id="payload">__PAYLOAD__</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const d=JSON.parse($("payload").textContent),fmt=n=>n.toLocaleString("en-US");
+const cache=new Map();
+let index=1,lit=true,sigma=0,tick=10,t=0,x=24,y=24,outlined=true,timer=0,revision=0;
+const row=()=>d.rows[index];
+const clip=()=>index+(lit?d.rows.length:0);
+const keys=()=>["target","input_"+sigma,sigma+"_1",sigma+"_"+tick,sigma+"_1000"];
+__READER__
+function updateErrors(){
+ const a=bytes(cards[0].board),b=bytes(cards[0].crop);
+ cards.forEach(({board,crop,stats},j)=>{
+  const error=mae(b,bytes(crop));
+  stats.innerHTML=j?"Frame error <b>"+mae(a,bytes(board))+"</b><small>Crop error "+error+"</small>":"Reference<small>Original pixels</small>";
+  const bar=document.createElement("progress");bar.max=255;bar.value=+error;
+  bar.title="Mean crop error out of 255";bar.setAttribute("aria-label",bar.title);stats.append(bar);
+ });
+}
+async function render(){
+ const id=++revision;
+ const images=await Promise.all(keys().concat(d.ticks.map(k=>sigma+"_"+k)).map(load));
+ if(id!==revision)return;
+ const label=lit?d.commands[row().action]:"Unlit";
+ $("title").textContent=d.groups[row().group]+" · "+label+" · Frame "+(t+1)+" of 4";
+ $("layout").selectedIndex=index;$("block").disabled=row().start[2]<0;
+ $("on").textContent="Lit · "+d.commands[row().action];
+ pressed($("on"),lit);pressed($("off"),!lit);$("tick").value=tick;
+ Array.from($("noise").children).forEach((b,k)=>pressed(b,d.sigmas[k]===sigma));
+ Array.from($("frame").children).forEach((b,k)=>pressed(b,t===k));
+ const report=d.stats[sigma],good=report.exact[clip()];
+ function paint(canvas,image){
+  const ctx=canvas.getContext("2d");ctx.imageSmoothingEnabled=false;
+  ctx.drawImage(image,64*t,64*clip(),64,64,0,0,64,64);
+ }
+ cards.forEach(({board,note},j)=>{
+  paint(board,images[j]);
+  if(j<2)note.textContent=j?(sigma?"Initial σ = "+sigma:"Clean input"):"Simulator";
+  else{
+   const k=[1,tick,1000][j-2],ok=good[d.ticks.indexOf(k)];
+   note.textContent=ok?"Objects intact":"Object error";
+   note.className=ok?"":"bad";
+   board.parentNode.parentNode.querySelector("h2").textContent="Pass "+fmt(k);
+   board.setAttribute("aria-label","Pass "+fmt(k)+" board");
+  }
+ });
+ Array.from($("passes").children).forEach((b,j)=>{
+  paint(b.querySelector("canvas"),images[5+j]);pressed(b,d.ticks[j]===tick);b.classList.toggle("bad",!good[j]);
+  b.title="Pass "+fmt(d.ticks[j])+" · "+(good[j]?"All four boards correct":"Object error in this clip");
+ });
+ const first=report.first[clip()];
+ $("status").textContent="Object errors across all four frames are checked at every pass. "+
+  (first?"First error at pass "+fmt(first)+". This clip has errors on "+fmt(report.errors[clip()])+" of 1,000 passes.":"This clip kept all objects for 1,000 passes.")+
+  " At pass "+fmt(tick)+", "+fmt(report.totals[tick-1])+" of 1,224 clips have all objects correct.";
+ region(x+8,y+8);$("message").hidden=true;
+
+}
+function pause(){clearInterval(timer);timer=0;$("play").textContent="Play passes"}
+function choose(i){pause();index=(i+d.rows.length)%d.rows.length;objects();render()}
+function select(k){pause();tick=k;render()}
+function inspect(i,s,pass,frame,xy){
+ pause();index=i%d.rows.length;lit=i>=d.rows.length;sigma=s;tick=pass;t=frame;
+ if(xy)region(xy[0]+8,xy[1]+8);else objects();render();
+}
+d.rows.forEach((r,i)=>$("layout").add(new Option(d.groups[r.group]+" · "+(r.index+1),i)));
+d.ticks.forEach(k=>{
+ $("tick").add(new Option(fmt(k),k));
+ const b=document.createElement("button");
+ b.innerHTML='<canvas width="64" height="64"></canvas>'+fmt(k);
+ b.onclick=()=>select(k);$("passes").append(b);
+});
+buttons("cases",["Stable · lit","Noisy · unlit","Overlap",...d.examples.map(e=>"Object error · σ "+e.sigma)],(_,j)=>{
+ if(j<3){inspect([d.rows.length+1,7,10+d.rows.length][j],j?50:0,10,0);return}
+ const e=d.examples[j-3];inspect(e.i,e.sigma,e.k,e.t,e.xy);
+});
+$("layout").onchange=e=>choose(+e.target.value);
+$("prev").onclick=()=>choose(index-1);$("next").onclick=()=>choose(index+1);
+$("on").onclick=()=>{lit=true;render()};$("off").onclick=()=>{lit=false;render()};
+$("tick").onchange=e=>select(+e.target.value);
+buttons("noise",d.sigmas,k=>{sigma=k;render()});buttons("frame",[1,2,3,4],(_,k)=>{t=k;render()});
+$("play").onclick=()=>{
+ if(timer){pause();return}
+ tick=1;render();$("play").textContent="Pause";
+ timer=setInterval(()=>{tick=d.ticks[d.ticks.indexOf(tick)+1];render();if(tick===1000)pause()},750);
+};
+__CROP__
+choose(1);
+</script>
+</body>
+</html>
