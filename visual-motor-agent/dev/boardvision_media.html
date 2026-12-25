@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Board vision · vm-00437</title>
+<style>
+:root{color-scheme:dark;--paper:#10151c;--tile:#19212b;--line:#34414f;--ink:#f1f5f8;--note:#abbcca;--mint:#63e4bd;--size:192px}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1510px;margin:auto;padding:24px clamp(12px,2.5vw,36px) 42px}
+h1,h2,p{margin:0}h1{font-size:clamp(30px,3vw,42px);letter-spacing:-.035em;line-height:1.2;margin:10px 0 7px}
+h2{font-size:20px}small,.note{font-size:14px;color:var(--note)}
+.flex,.row{display:flex;flex-wrap:wrap;gap:9px;align-items:center}.flex{justify-content:space-between}
+.kicker{color:var(--mint);font-weight:720;letter-spacing:.12em;text-transform:uppercase;font-size:13px}
+.controls,.box{padding:15px 17px;border:1px solid var(--line);border-radius:14px;background:var(--tile);margin:17px 0}
+.controls{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between}
+.control{display:grid;gap:6px;align-content:start}.label,label{font-size:13px;font-weight:660;color:var(--note)}
+button,select{color:inherit;font:inherit;font-size:14px;font-weight:580;border-radius:8px;border:1px solid #455665;background:#111922;padding:7px 10px;cursor:pointer;max-width:100%;min-height:37px}
+select{padding-right:23px}button:hover:not(:disabled),select:hover{border-color:var(--mint)}
+:focus-visible{outline:3px solid var(--mint);outline-offset:3px}
+button[aria-pressed=true],button.primary{background:var(--mint);color:#0a2726;border-color:transparent}
+button:disabled{cursor:default;opacity:.38}.set{display:flex;gap:3px}.set button{min-width:36px}
+#play{min-width:68px}#noise button[aria-pressed=true]{background:#efb777}
+#boards{display:grid;gap:10px;grid-template-columns:repeat(5,minmax(0,1fr));margin:13px 0}
+article{background:var(--tile);border-top:3px solid var(--tint);border-radius:11px;padding:11px 8px 14px;text-align:center}
+article h2{font-size:18px;color:var(--tint)}article small{display:block;font-size:13px}
+canvas{display:block;image-rendering:pixelated;width:var(--size);height:var(--size);margin:auto;outline:1px solid #404d59}
+.viewport{position:relative;cursor:crosshair;width:var(--size);margin:11px auto}
+.area{position:absolute;width:25%;height:25%;outline:1px solid #63e4bd;box-shadow:0 0 0 2px #0d121caa;pointer-events:none}
+.zoom{margin:10px 0 7px;color:var(--note);font-size:12px;letter-spacing:.09em;text-transform:uppercase;font-weight:650}
+.stats{font-size:14px;margin-top:11px}article b{color:var(--tint)}
+#location{font-size:13px;color:var(--mint)}#crop button{font-size:13px;min-height:31px;padding:5px 9px}
+#crop{gap:5px}.statline{margin-top:12px}#message{color:#efb777}
+details p{margin:9px 0;color:#ccd9e2}summary{font-weight:650;cursor:pointer}
+[hidden]{display:none!important}
+@media(min-width:1470px){:root{--size:256px}}
+@media(max-width:1160px){:root{--size:128px}.controls{justify-content:start}}
+@media(max-width:840px){#boards{grid-template-columns:repeat(3,minmax(0,1fr))}.controls{gap:10px;justify-content:space-between}}
+@media(min-width:685px) and (max-width:840px){:root{--size:192px}}
+@media(max-width:540px){
+ #boards{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.controls{padding:12px}
+ article{padding:9px 4px}.row{gap:6px}button,select{font-size:13px;padding:7px 8px}
+ article small{font-size:12px}article h2{font-size:16px}
+}
+@media(max-width:308px){#boards{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main>
+<div class="flex"><span class="kicker">VM 00437 &nbsp; / &nbsp; Board vision</span><div class="row"><small>64 × 64 pixels · Four frames per clip</small><a href="moves.html" style="color:var(--mint);font-weight:650;text-underline-offset:4px">Watch the moves →</a></div></div>
+<h1>How much detail survives reconstruction?</h1>
+<p>Compare the original board and the input seen by three vision models. Each independent clip shows one board and a command pattern. No move is executed.</p>
+<div class="controls">
+<div class="control"><label for="layout">Held-out layout</label>
+<div class="row"><button id="prev" aria-label="Previous layout">←</button><select id="layout"></select><button id="next" aria-label="Next layout">→</button></div></div>
+<div class="control"><span class="label">Command square</span><div id="lighting" class="set"><button id="off">Unlit</button><button id="on">Lit</button></div></div>
+<div class="control"><span class="label">Noise σ · gray levels</span><div id="noise" class="set"></div></div>
+<div class="control"><label for="tick">Training updates</label><select id="tick"></select></div>
+<div class="control"><span class="label">Frame</span><div class="row"><div id="frame" class="set"></div><button id="play">Play</button></div></div>
+</div>
+<div class="flex">
+<h2 id="title"></h2>
+<div class="row" id="crop"><span class="note">Enlarge</span><button id="objects">Objects</button><button id="cursor">Cursor</button><button id="target">Target</button><button id="block">Block</button><button id="square">Command</button></div>
+</div>
+<p id="message" role="status">Opening the comparison…</p>
+<div id="boards"></div>
+<div class="flex">
+<p class="note">Click any upper board to move the shared crop. Use the arrow keys for one-pixel steps.</p>
+<div class="row"><span id="location"></span><button id="outline" aria-pressed="true">Crop outline</button></div>
+</div>
+<p class="note statline">Errors are mean absolute differences from the original in gray levels from 0 to 255. Smaller is closer. The cross is the cursor, the ring is the target and the gray tile is the obstacle.</p>
+<details class="box">
+<summary>Which images and models are shown?</summary>
+<p><strong>Original</strong> shows the simulated board. <strong>Input</strong> is the same frame with the selected noise. Setting σ to zero keeps every pixel. The natural pattern inside a lit command square is part of the original.</p>
+<p><strong>Shared</strong> is the unchanged vm-00222 encoder and decoder. <strong>Clean</strong> and <strong>Denoise</strong> started with the same weights and practiced on the same boards. Clean saw clean inputs. Denoise saw a mix of clean inputs and noisy inputs with σ between 5 and 50. The highest setting, 75, tests stronger noise.</p>
+<p>Five representative layouts per group are paired across lit and unlit clips. Selection uses the layout and command only. Changing the noise level preserves the noise pattern. Every model receives the same clip and reconstructs all four frames together. No Transformer or future prediction is involved.</p>
+</details>
+</main>
+<script type="application/json" id="payload">__PAYLOAD__</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const d=JSON.parse($("payload").textContent),fmt=n=>n.toLocaleString("en-US");
+const cache=new Map();
+let index=0,lit=true,sigma=50,tick=20000,t=0,x=24,y=24,outlined=true,timer=0,revision=0;
+const row=()=>d.rows[index];
+const keys=()=>["target","input_"+sigma,"Shared_0_"+sigma,"Clean_"+tick+"_"+sigma,"Denoise_"+tick+"_"+sigma];
+const pressed=(b,yes)=>b.setAttribute("aria-pressed",String(yes));
+function load(key){
+ if(!cache.has(key)){
+  const img=new Image();img.src="data:image/png;base64,"+d.tiles[key];
+  cache.set(key,img.decode().then(()=>img));
+ }
+ return cache.get(key);
+}
+function buttons(id,labels,fn){
+ labels.forEach((value,i)=>{
+  const b=document.createElement("button");b.textContent=value;b.onclick=()=>fn(value,i);$(id).append(b);
+ });
+}
+function region(px,py){
+ x=Math.max(0,Math.min(48,Math.floor(px)-8));y=Math.max(0,Math.min(48,Math.floor(py)-8));
+ $("location").textContent="16 × 16 crop · x "+x+"–"+(x+15)+" · y "+y+"–"+(y+15);
+ cards.forEach(({board,crop,area})=>{
+  area.hidden=!outlined;area.style.left=x/64*100+"%";area.style.top=y/64*100+"%";
+  const ctx=crop.getContext("2d");ctx.imageSmoothingEnabled=false;ctx.drawImage(board,x,y,16,16,0,0,16,16);
+ });
+ updateErrors();
+}
+function center(i){return [12+8*(i%6),20+8*Math.floor(i/6)]}
+function objects(){
+ const [a,b]=row().start,[u,v]=center(a),[r,s]=center(b);
+ if(Math.abs(r-u)<=8&&Math.abs(s-v)<=8)region((u+r)/2,(v+s)/2);else region(u,v);
+}
+const cards=d.labels.map((label,j)=>{
+ const card=document.createElement("article");card.style.setProperty("--tint",d.colors[j]);
+ card.innerHTML='<h2></h2><small></small><div class="viewport"><canvas width="64" height="64" tabindex="0"></canvas><div class="area"></div></div><div class="zoom">Detail · 4×</div><canvas width="16" height="16"></canvas><div class="stats"></div>';
+ card.querySelector("h2").textContent=label;
+ const [board,crop]=card.querySelectorAll("canvas");
+ board.setAttribute("aria-label",label+" board. Choose a crop with arrow keys.");
+ crop.setAttribute("aria-label",label+" enlarged detail");
+ board.onclick=e=>{const r=board.getBoundingClientRect();region(64*(e.clientX-r.left)/r.width,64*(e.clientY-r.top)/r.height)};
+ board.onkeydown=e=>{
+  const delta=({ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0]})[e.key];
+  if(delta){e.preventDefault();region(x+8+delta[0],y+8+delta[1])}
+ };
+ $("boards").append(card);
+ return {board,crop,area:card.querySelector(".area"),note:card.querySelector("small"),stats:card.querySelector(".stats")};
+});
+function bytes(canvas){return canvas.getContext("2d").getImageData(0,0,canvas.width,canvas.height).data}
+function mae(a,b){
+ let sum=0;for(let i=0;i<a.length;i+=4)sum+=Math.abs(a[i]-b[i]);
+ return (sum/(a.length/4)).toFixed(2);
+}
+function updateErrors(){
+ const a=bytes(cards[0].board),b=bytes(cards[0].crop);
+ cards.forEach(({board,crop,stats},j)=>{
+  stats.innerHTML=j?"Frame error <b>"+mae(a,bytes(board))+"</b><small>Crop error "+mae(b,bytes(crop))+"</small>":"Reference<small>Original pixels</small>";
+ });
+}
+async function render(){
+ const id=++revision;
+ const images=await Promise.all(keys().map(load));
+ if(id!==revision)return;
+ const label=lit?d.commands[row().action]:"Unlit";
+ $("title").textContent=d.groups[row().group]+" · "+label+" · Frame "+(t+1)+" of 4";
+ $("layout").selectedIndex=index;$("block").disabled=row().start[2]<0;
+ $("on").textContent="Lit · "+d.commands[row().action];
+ pressed($("on"),lit);pressed($("off"),!lit);
+ Array.from($("noise").children).forEach((b,k)=>pressed(b,d.sigmas[k]===sigma));
+ Array.from($("frame").children).forEach((b,k)=>pressed(b,t===k));
+ cards.forEach(({board,note},j)=>{
+  const ctx=board.getContext("2d");ctx.imageSmoothingEnabled=false;
+  ctx.drawImage(images[j],64*t,64*(index+(lit?d.rows.length:0)),64,64,0,0,64,64);
+  note.textContent=["Simulator",sigma?"Noise σ = "+sigma:"No added noise","vm-00222",fmt(tick)+" updates",fmt(tick)+" updates"][j];
+ });
+ region(x+8,y+8);$("message").hidden=true;
+}
+function pause(){clearInterval(timer);timer=0;$("play").textContent="Play"}
+function choose(i){
+ pause();index=(i+d.rows.length)%d.rows.length;objects();render();
+}
+d.rows.forEach((r,i)=>$("layout").add(new Option(d.groups[r.group]+" · "+(r.index+1),i)));
+d.ticks.forEach(k=>$("tick").add(new Option(fmt(k),k)));$("tick").value=tick;
+$("layout").onchange=e=>choose(+e.target.value);
+$("prev").onclick=()=>choose(index-1);$("next").onclick=()=>choose(index+1);
+$("on").onclick=()=>{lit=true;render()};$("off").onclick=()=>{lit=false;render()};
+$("tick").onchange=e=>{tick=+e.target.value;render()};
+buttons("noise",d.sigmas,k=>{sigma=k;render()});buttons("frame",[1,2,3,4],(_,k)=>{pause();t=k;render()});
+$("play").onclick=()=>{
+ if(timer){pause();return}
+ $("play").textContent="Pause";timer=setInterval(()=>{t=(t+1)%4;render()},650);
+};
+$("objects").onclick=objects;
+["cursor","target","block"].forEach((id,i)=>$(id).onclick=()=>region(...center(row().start[i])));
+$("square").onclick=()=>region(12+"UDLRC".indexOf(row().action)*10,8);
+$("outline").onclick=()=>{outlined=!outlined;pressed($("outline"),outlined);region(x+8,y+8)};
+window.addEventListener("unhandledrejection",()=>{$("message").hidden=false;$("message").textContent="Could not decode the saved image. Reopen the original comparison file."});
+choose(0);
+</script>
+</body>
+</html>

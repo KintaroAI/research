@@ -91,3 +91,11 @@ The student kept every one of the 180 shortest two-target solutions. It fell fro
 Use `make run` to roll the final vm-00435 Ramp student forward without real feedback. `eval` carries two predicted codes into the next six-code context, `verify` independently checks command pixels, simulator paths and tile labels, `scores` measures scene accuracy and click success, `motion` tests cursor location with static scenery supplied and shortest paths, and `media` compares real and imagined boards. Score through the move before the first successful click, since a new target could appear next.
 
 Sharp templates failed on every reconstructed start. Position-specific templates from frozen vision recovered 987/996 real starts, 609/996 first forecasts and only 22/876 uninterrupted pairs. Supplying the original target and obstacle lets us recover the cursor reliably for one decision on open boards and familiar clear routes. On those two sets, four consecutive commands still followed a shortest path at the 90% cutoff. Forced detours failed every cutoff. A policy can issue useful commands while its visible scene drifts. The model chooses the moves itself, so a test of alternative actions needs action conditioning.
+
+## vm-00437 · Crisp cursor boards and denoising
+
+[Report](../00437-board-vision/README.md) · [Reproduce](../00437-board-vision/Makefile)
+
+Use `boardvision_eval.load(out, "Denoise", 20000, device)` for board-only visual round trips. The four-frame code is still 64×4×4. The old predictors continue to use `shared_vision.load`. Swapping in the fine-tuned pair changes the meaning of the codes and needs separate validation. Use `make media` to compare checkpoints, lighting and noise and `make moves` for the archived two-target game at individual-frame resolution.
+
+At σ 50 Denoise recovered all positions in every frame on 1,223/1,224 clips and all 612 commands. Raw noisy inputs already passed the sharp tile reader on 1,211 clips, while edge error fell from 46.18 to 5.23 with Denoise. The random patterns within lit squares were harder. Stronger noise at σ 75 gave more exact clips at 12k than at 20k. The denoising targets still repeated the board four times. Compression across real consecutive moves needs to be tested separately.

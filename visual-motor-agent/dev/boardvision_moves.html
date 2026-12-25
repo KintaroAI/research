@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cursor vision · 14 moves in slow motion</title>
+<style>
+*{box-sizing:border-box}body{background:#f4f6f3;color:#183436;font:15px/1.46 system-ui,sans-serif;margin:0}main{max-width:1250px;padding:26px;margin:auto}header,.tools,.status,.row{display:flex;align-items:center;justify-content:space-between;gap:9px;flex-wrap:wrap}header{font-size:13px;font-weight:700;letter-spacing:.05em;color:#075f53}a{color:#086652}h1{letter-spacing:-.035em;font-size:clamp(24px,3vw,34px);margin:15px 0 4px}p{margin:5px 0;color:#465e61}section,figure{background:#fff;border-radius:14px;border:1px solid #d4e1dd;margin:0;padding:16px}section{margin:17px 0}button,select{background:#fff;color:#123f42;cursor:pointer;border:1px solid #b8cecc;border-radius:8px;padding:9px 13px;font:600 14px system-ui}button:disabled{opacity:.4;cursor:default}button:hover,select:hover{border-color:#046353}#play,button[aria-pressed=true]{background:#116458;color:white}#play{width:78px}input{min-width:100px;flex:1;accent-color:#126051}.strip{display:grid;grid-template-columns:repeat(14,1fr);gap:6px;margin:15px 0}.strip button{padding:6px 0}.strip small{display:block;font-weight:450;font-size:12px}#slots{display:grid;grid-template-columns:repeat(8,1fr);gap:5px;margin:10px 0 0}#slots button{font-size:13px;padding:6px 0}#slots button[aria-pressed=false]{background:#edf3f6;border-color:#edf3f6}#slots button:nth-child(n+5)[aria-pressed=false]{background:#e5f1e9;border-color:#e5f1e9}.status{font-size:16px;color:#134f4a}.status strong{font-size:18px}.panels{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}figure{padding:12px}img{image-rendering:pixelated;width:100%;display:block;border-radius:3px}figcaption{text-align:center;margin:2px 0 10px}figcaption b{font-size:17px}figcaption small{display:block;color:#51696b;font-size:13px;margin:4px 0}aside{margin-top:20px;max-width:950px}#keys{display:flex;gap:7px;justify-content:center;margin-top:12px}#keys span{font-weight:600;background:#e3e9e8;border-radius:5px;padding:3px 12px;color:#455758}#keys .lit{background:#ffda80;color:#3d2c20}
+@media(max-width:880px){main{padding:14px}.strip{grid-template-columns:repeat(7,1fr)}.panels{grid-template-columns:repeat(2,minmax(0,1fr))}#slots{grid-template-columns:repeat(4,1fr)}figure{padding:6px}#keys span{padding:3px 7px}.status{font-size:14px}}
+</style></head>
+<body><main>
+<header><span>VM-00437 &nbsp; / &nbsp; GAME REPLAY</span><a href="comparison.html">Compare board reconstructions →</a></header>
+<h1>Four frames show the move. Four show its result.</h1>
+<p>Watch the original Transformer play a two-target game. The new vision model sees noisy game frames and tries to restore them.</p>
+<section>
+<div class="tools"><button id="play">Play</button><button id="prev" aria-label="Previous frame">←</button><input type="range" min="0" max="111" id="time" value="0" aria-label="Frame"><button id="next" aria-label="Next frame">→</button><select id="speed" aria-label="Speed"><option value="750">Slow</option><option value="333" selected>Normal</option><option value="125">Fast</option></select></div>
+<div id="moves" class="strip"></div>
+<div class="status"><strong id="move"></strong><span id="state"></span></div>
+<div id="slots"></div>
+</section>
+<div class="panels">
+<figure><figcaption><b>Original forecast</b><small>Transformer from vm-00435</small></figcaption><img alt="Original decoded prediction"></figure>
+<figure><figcaption><b>Game</b><small>Clean frame from the simulator</small></figcaption><img alt="Simulator"></figure>
+<figure><figcaption><b>Noisy game</b><small>Added noise with σ of 50</small></figcaption><img alt="Corrupted simulator frame"></figure>
+<figure><figcaption><b>Denoised</b><small>New vision after 20k updates</small></figcaption><img alt="Reconstruction of noisy frame"></figure>
+</div>
+<div id="keys"><span>Up</span><span>Down</span><span>Left</span><span>Right</span><span>Click</span></div>
+<aside><p>The five squares use the order shown above. The brightest square across frames 1–4 selects one action. The game executes it once. Frames 5–8 repeat the resulting board, including any newly placed target.</p>
+<p>All 112 frames are shown individually. Each prediction came from the original model with real feedback. The new encoder and decoder only restore images. They never choose the move. The paths are a demonstration, separate from the held-out image scores.</p></aside>
+</main><script>
+const rows=__REPLAY__,el=id=>document.getElementById(id),last=8*rows.length-1;
+let index=0,timer;
+function buttons(id,n,label,go){
+ for(let i=0;i<n;i++){let b=document.createElement('button');b.innerHTML=label(i);b.onclick=()=>jump(go(i));el(id).append(b)}
+}
+buttons('moves',rows.length,i=>'<small>'+(i+1)+'</small>'+rows[i].move,i=>i*8);
+buttons('slots',8,j=>(j<4?'Command ':'Board ')+(j+1),j=>Math.floor(index/8)*8+j);
+function paint(){
+ const i=Math.floor(index/8),j=index%8,r=rows[i];
+ el('time').value=index;el('prev').disabled=index===0;el('next').disabled=index===last;
+ el('move').textContent='Move '+(i+1)+' of 14  ·  '+r.move;
+ el('state').textContent=j<4?'Command selected from four frames':r.outcome;
+ for(let [name,k] of [['moves',i],['slots',j]])Array.from(el(name).children).forEach((b,l)=>b.setAttribute('aria-pressed',String(l===k)));
+ document.querySelectorAll('img').forEach((im,k)=>im.src='data:image/png;base64,'+r.frames[j][k]);
+ for(const k of el('keys').children)k.classList.toggle('lit',j<4&&k.textContent===r.move);
+}
+function stop(){clearInterval(timer);timer=null;el('play').textContent='Play'}
+function jump(n){stop();index=Math.min(last,Math.max(n,0));paint()}
+function play(){if(index===last)jump(0);el('play').textContent='Pause';timer=setInterval(()=>{index++;paint();if(index===last)stop()},Number(el('speed').value))}
+el('play').onclick=()=>timer?stop():play();el('prev').onclick=()=>jump(index-1);el('next').onclick=()=>jump(index+1);
+el('time').oninput=()=>jump(+el('time').value);el('speed').onchange=()=>{if(timer){stop();play()}};
+document.onkeydown=e=>{if(['INPUT','SELECT'].includes(e.target.tagName))return;if(e.key==='ArrowLeft')jump(index-1);if(e.key==='ArrowRight')jump(index+1)};
+paint()
+</script></body></html>
