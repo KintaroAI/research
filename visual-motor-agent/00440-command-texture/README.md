@@ -1,6 +1,6 @@
 # vm-00440 · Does a solid command square protect the board?
 
-**Complete, pending tag · 2026-12-25.** [Plan](../tasks/00455-command-texture.md) · [Reproduce](Makefile)
+**Complete · 2026-12-25.** Source `exp/vm-00440` · [Plan](../tasks/00455-command-texture.md) · [Reproduce](Makefile)
 
 **Starting with a solid command bought a few extra passes. The model soon drew speckles back into the square.** At pass 1,000 the solid start preserved 7 fewer clean boards and 24 more noisy boards than the usual speckled command. We had required a gain of at least 40 in both conditions. All commands stayed readable throughout, even as board objects disappeared.
 
@@ -76,6 +76,8 @@ Each cell covers 72 layouts. Off kept all 72 at every count. In the clean compar
 - This is a test of repeated image reconstruction with one frozen checkpoint and a fixed set of probes. It changes spatial and temporal variation together. No learning, Transformer prediction or game action occurred. The closed exam stayed sealed.
 
 Run `make test run OUT=/tmp/vm440-copy` from this directory with a fresh output path and the vm-00439 archive. The verifier checked all six inputs, 42 saved reconstructions per layout, histories, texture and paired counts. It matched all overlapping saved images and traces for clean Off and both Speckled cases to vm-00439. In 264 sampled CPU reconstructions the largest difference from GPU was one gray level.
+
+A [clean copy of the tag](/home/user/data/research/visual-motor-agent/exp_00440/tag-verification.log) passed 93 tests, the visual audits and CPU checks. It regenerated the scores, still image, interactive viewer and video byte for byte. A separate clean replay of the same evaluation code reproduced all 4,752,000 pass records and all saved reconstructions byte for byte.
 
 ## Next
 
