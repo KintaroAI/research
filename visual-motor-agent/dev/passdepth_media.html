@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Repeated reconstruction · vm-00443</title>
+__STYLE__
+#light button[aria-pressed=true]{background:#f0bb7f}
+#noise button[aria-pressed=true]{background:var(--mint)}
+#examples{gap:6px;margin-top:13px}
+#examples button{font-size:13px;min-height:32px;padding:5px 10px}
+#strip span{font-size:13px}
+#strip button{gap:4px}
+#strip canvas{margin-top:9px}
+#boards article h2{font-size:20px}
+#boards .reading,.history{font-size:13px;color:var(--note);margin-top:4px}
+.history{padding-top:7px;border-top:1px solid var(--line)}
+#boards .reading.miss{color:#efb777}
+#boards .pair small{font-size:13px}
+#summary,#condition{color:var(--mint)}
+table{border-collapse:collapse;width:100%;margin:10px 0}
+th,td{padding:9px 4px;text-align:right;font-size:15px;border-top:1px solid var(--line)}
+th:first-child{text-align:left}
+td{font-weight:700;min-width:16%}
+tbody th{font-weight:500;color:#d0dce6}
+@media(max-width:620px){th,td{font-size:13px;padding:7px 3px}}
+</style>
+</head>
+<body>
+<main>
+<div class="flex"><span class="kicker">VM 00443 &nbsp; / &nbsp; Board vision</span><small>40,000 updates · 64 × 64 pixels · Four frames</small></div>
+<h1>What keeps a board intact for 1,000 passes?</h1>
+<p>Twice learned from two reconstructions. Noisy also learned from two, with fresh noise on the second input. Ten learned from ten in sequence. During this test, all three feed their own pixels straight back. Only the starting input can receive noise.</p>
+<div class="row" id="examples"><span class="note">Inspect</span></div>
+__FIELDS__
+<section class="box">
+<div class="flex"><h2>All 792 boards</h2><span class="note" id="condition"></span></div>
+<table>
+<thead><tr><th scope="col">Correct clips</th><th scope="col">Twice</th><th scope="col">Noisy</th><th scope="col">Ten</th></tr></thead>
+<tbody id="totals"></tbody>
+</table>
+<p class="note">These counts cover 72 layouts at each of 11 obstacle counts. A board is intact only when every object is in the right place in all four frames. Command accuracy is separate.</p>
+</section>
+<section class="box">
+<div class="flex"><h2>From input to pass 1,000</h2><span class="note" id="summary"></span></div>
+<p class="note">Choose a column for a closer look. Each score counts intact boards across all 72 layouts at the selected obstacle count.</p>
+<div id="strip"></div>
+</section>
+<details class="box">
+<summary>How to read this comparison</summary>
+<p>The cross is the cursor, the ring the target and the gray tiles obstacles. The five command squares represent Up, Down, Left, Right and Click. No move is executed.</p>
+<p>Input is pass 0. Off leaves every command square at 48. Uniform fills one at 181. Speckled fills 48 pixels at 225 and 16 at 48. The initial clip is identical across columns. No model learns during this test. Each pass is one trip through the frozen encoder and decoder, even for Ten.</p>
+<p>During training, each reconstruction aimed at the same clean original. The three models started from the same weights and received the same first inputs. Noisy used independent Gaussian noise on the second input, with σ from 0 to 25. The losses were averaged before each update. Ten used more computation per update.</p>
+<p>The command readout averages each square over all four frames. The brightest square wins unless there is a tie or every square is below <span id="threshold"></span>. The enlarged square follows the assigned position even when unlit. Success requires the correct square to be bright or all five to remain dark for Off.</p>
+<p>Orange buttons locate the first missing, extra, ambiguous or misplaced object in the selected frame. The history beneath a board covers the entire clip across all 1,000 passes, including passes between the saved pictures.</p>
+<p>The first two examples were selected after inspecting final outcomes. The first favors errors by Twice avoided by a new model. The second favors a remaining error where Noisy and Ten differ. Selection favors clips all three models reconstructed correctly on pass one. If no example qualifies, the viewer uses a previous layout. Scores include every tested layout.</p>
+</details>
+</main>
+<script type="application/json" id="payload">__PAYLOAD__</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id),d=JSON.parse($("payload").textContent),fmt=k=>k?k.toLocaleString("en-US"):"Input";
+const cache=new Map(),perCount=d.rows.length/d.counts.length;
+let index=0,count=0,sigma=0,pass=1000,t=0,x=8,y=24,outlined=true,revision=0,light="Speckled";
+const clip=()=>count*perCount+index,row=()=>d.rows[clip()];
+const keys=k=>d.keys[light+"_"+sigma+"_"+k];
+__READER__
+__CARDS__
+$("threshold").textContent=d.threshold;
+cards.forEach((card,j)=>{
+ const reading=document.createElement("div");
+ reading.className="reading";card.summary.after(reading);card.reading=reading;
+ const history=document.createElement("div");
+ history.className="history";card.status.after(history);card.history=history;
+ document.querySelectorAll("thead th")[j+1].style.color=d.colors[j];
+});
+function scoreTable(){
+ $("condition").textContent=light+" · σ "+sigma+" · All obstacle counts";
+ const body=$("totals");body.replaceChildren();
+ const line=(label,values)=>{
+  const tr=document.createElement("tr"),head=document.createElement("th");
+  head.scope="row";head.textContent=label;tr.append(head);
+  values.forEach(n=>{const cell=document.createElement("td");cell.textContent=n;tr.append(cell)});
+  body.append(tr);
+ };
+ if(pass!==1000)line(pass?"Boards at pass "+fmt(pass):"Input boards",keys(pass).map(name=>d.reports[name].exact.reduce((a,b)=>a+b,0)));
+ line("Boards at pass 1,000",keys(1000).map(name=>d.totals[name].final));
+ line("Boards correct on every pass",keys(1000).map(name=>d.totals[name].board));
+ line("Commands correct on every pass",keys(1000).map(name=>d.totals[name].command));
+}
+function strip(images){
+ const wrap=$("strip");wrap.replaceChildren();
+ $("summary").textContent=count+" obstacle"+(count===1?"":"s")+" · "+light+" · σ "+sigma;
+ for(const k of d.passes){
+  const b=document.createElement("button");b.textContent=k?"Pass "+fmt(k):"Input";pressed(b,k===pass);
+  b.onclick=()=>{pass=k;render()};
+  keys(k).forEach((id,j)=>{
+   const mini=document.createElement("canvas"),label=document.createElement("span");
+   mini.width=mini.height=64;paint(mini,images[id],64*t,64*clip());
+   label.style.color=d.colors[j];label.textContent=d.arms[j]+" "+d.reports[id].exact[count]+"/72";
+   mini.setAttribute("aria-label",d.arms[j]);b.append(mini,label);
+  });
+  wrap.append(b);
+ }
+}
+async function render(){
+ const id=++revision;
+ const names=[...new Set(d.passes.flatMap(keys))];
+ for(const name of cache.keys())if(!names.includes(name))cache.delete(name);
+ const images=Object.fromEntries(await Promise.all(names.map(async name=>[name,await load(name)])));
+ if(id!==revision)return;
+ active("count",count);active("noise",d.sigmas.indexOf(sigma));active("pass",d.passes.indexOf(pass));active("frame",t);
+ active("light",d.lights.indexOf(light));$("layout").selectedIndex=index;
+ const command=d.commands[row().action],expected=light==="Off"?"Off":command;
+ $("title").textContent=count+" obstacle"+(count===1?"":"s")+" · "+command+" square · Frame "+(t+1);
+ cards.forEach((card,j)=>{
+  const name=keys(pass)[j],report=d.reports[name];
+  paint(card.board,images[name],64*t,64*clip());
+  paint(card.command,card.board,squareX(),4);
+  card.note.textContent=(pass?"Pass "+fmt(pass):"Input · Pass 0")+" · σ "+sigma;
+  card.title.textContent=command+" square";
+  readout(card,report);
+  const got=report.command[clip()];
+  card.reading.textContent="Four-frame command · "+got;
+  card.reading.classList.toggle("miss",got!==expected);
+  const first=d.totals[keys(1000)[j]].first[clip()];
+  card.history.textContent=first?"First board error at pass "+fmt(first):"Board intact for 1,000 passes";
+ });
+ region(x+4,y+4,cards[0].where.textContent==="Misread tile"?"Detail":cards[0].where.textContent);strip(images);scoreTable();$("message").hidden=true;
+}
+__CONTROLS__
+function inspect(j){
+ pass=1000;outlined=true;pressed($("outline"),true);
+ if(j<2){
+  const e=d.examples[j];count=d.rows[e.i].count;index=e.i%perCount;
+  sigma=e.sigma;light=e.light;t=e.t;chooseLayout();focusTile(e.cell,e.focus+" cell");
+ }else{
+  index=j===2?0:5;count=j===2?10:4;sigma=25;t=0;light=j===2?"Speckled":"Off";chooseLayout();
+ }
+}
+const presets=d.examples.map((e,i)=>"Example "+(i+1)+" · Layout "+(d.rows[e.i].base+1)+" · "+e.light);
+buttons("examples",[...presets,"10 obstacles · σ 25","Overlap · Off"],(_,j)=>inspect(j));
+buttons("light",d.lights,k=>{light=k;render()});
+$("reset").onclick=()=>{index=0;count=0;sigma=0;pass=1000;t=0;light="Speckled";outlined=true;pressed($("outline"),true);chooseLayout()};
+$("outline").onclick=()=>{outlined=!outlined;pressed($("outline"),outlined);region(x+4,y+4,cards[0].where.textContent)};
+window.addEventListener("unhandledrejection",()=>{$("message").hidden=false;$("message").textContent="Could not read the saved images. Reopen the original comparison file."});
+inspect(0);
+</script>
+</body>
+</html>

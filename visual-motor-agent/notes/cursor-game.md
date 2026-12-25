@@ -141,3 +141,11 @@ Use the same training schedule and examples as vm-00439. The second pass receive
 With speckled commands, 756 clean and 753 noisy boards out of 792 stayed correct through all 1,000 passes. One-pass training kept 459 and 413 correct throughout. Manual averaging on that earlier model kept 784 with either start. Twice recovered all eight layout 14 failures, but six clean and two noisy clips lost the correct command at some point. All eight started with Left. Vary the command on the same layouts before attributing this to the action. Static feedback does not test prediction of moves.
 
 For a new vision model, train a fresh predictor from the same random weights for each comparison and re-encode the demonstration stream. Use the cursor-only plan above to test real play, predicted boards and imagined sequences on the same saved checkpoints.
+
+## vm-00443 · Ten training passes or fresh noise on the second
+
+[Report](../00443-pass-depth/README.md) · [Example clip](/home/user/data/research/visual-motor-agent/exp_00443/images/clip.png)
+
+Noisy trains through two reconstructions and uses a fresh per-clip scale and fresh per-pixel Gaussian draws before the second. Both losses aim at the original clean pixels. The four frames keep one board and one command, with different speckle patterns. On standard speckled clips 782/792 boards survived 1,000 unmodified passes at each initial noise level. All intended commands stayed brightest. Five Left clips at σ 25 fell below the brightness threshold. A solid initial command regressed relative to vm442.
+
+Ten trains through ten reconstructions with only the first input corrupted. At 40k it preserved 420 boards at pass one and 414 at the end, clean or noisy. The 6k model did better over the first ten feedback passes, then the training loss repeatedly spiked. For the next moving-clip study use the best uninterrupted joint score on the weaker of the two ordinary command conditions. Do not average command predictions across time when the four actions differ.

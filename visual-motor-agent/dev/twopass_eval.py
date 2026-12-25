@@ -18,12 +18,16 @@ from stream_live import save
 
 
 def load(out, tick=CHECKPOINTS[-1], device="cpu"):
-    require(tick in CHECKPOINTS, "Unknown two-pass checkpoint")
+    return load_checkpoint(out/"Twice", "Twice", tick, device)
+
+
+def load_checkpoint(folder, arm, tick, device):
+    require(tick in CHECKPOINTS, "Unknown vision checkpoint")
     model = printed_train.vision("cpu")
-    data = torch.load(out/"Twice"/f"vision_{tick}.pt", map_location="cpu", weights_only=True)
+    data = torch.load(folder/f"vision_{tick}.pt", map_location="cpu", weights_only=True)
     state = data.pop("state")
-    require(data == dict(arm="Twice", tick=tick, source=shared_vision.SHA256, model=model.cfg),
-            "Unexpected two-pass checkpoint")
+    require(data == dict(arm=arm, tick=tick, source=shared_vision.SHA256, model=model.cfg),
+            "Unexpected vision checkpoint")
     model.load_state_dict(state)
     require(all(torch.isfinite(p).all() for p in model.parameters()), "Nonfinite weights")
     return model.eval().requires_grad_(False).to(device)
@@ -36,6 +40,12 @@ def evaluate(out, control):
     with np.load(verified(out, manifest(control, CONTROL), "samples.npz"), allow_pickle=False) as f:
         data = dict(f)
     model = load(out, device="cuda")
+    frozen_loop(out, data, model)
+
+
+@torch.inference_mode()
+def frozen_loop(out, data, model):
+    """Use ordinary rounded feedback on every pass for all six starting conditions."""
     frozen = {k: v.cpu().clone() for k, v in model.state_dict().items()}
     check_base(model, frozen)
     (out/"frames").mkdir(exist_ok=True)
