@@ -1,6 +1,6 @@
 # vm-00427 · Does sampling only after a repeated board help?
 
-**Complete, pending tag · 2026-12-24.** [Plan](../tasks/00442-on-repeat.md) · [Reproduce](Makefile) · [Previous experiment](../00426-temperature/README.md)
+**Complete · 2026-12-24.** Source `exp/vm-00427` · [Plan](../tasks/00442-on-repeat.md) · [Reproduce](Makefile) · [Previous experiment](../00426-temperature/README.md)
 
 **Sampling only on familiar boards kept the original game longer than Adaptive, but the advantage mostly disappeared by 100k.** Repeat solved 153 empty games at 75k and 67 at 100k. Adaptive went from 102 to 63. Both achieved 74.2% success over the full training run. When tested without assistance at 100k, Repeat solved 106 obstacle games against 119 for Adaptive and 123 for deterministic Trace. Repeat missed both planned goals.
 
@@ -182,6 +182,8 @@ make test run
 - [Sampler](../dev/cursortemp_train.py), [game and feedback](../dev/cursorblock_train.py) and [movement credit](../dev/cursortrace_train.py). Seeds 43701 and 43702 govern layout draws and light noise. Repeat and Adaptive share uniform draws in command order Up, Down, Left, Right, Click from seed 44101. The draw index advances on every decision, including greedy turns.
 - [Audit](../dev/cursortemp_verify.py), [frozen evaluation](../dev/cursortemp_eval.py), [scoring](../dev/cursorrepeat_scores.py), [escape counts](../dev/cursorrepeat_escape.py), [one-step comparison](../dev/cursorrepeat_choices.py) and [viewer](../dev/cursorrepeat_media.py).
 - One training seed per rule. Different actions change later games and learning. The groups of attempts with a repeated board can differ in difficulty. The same open tests were reused across checkpoints. The closed exam stayed sealed.
+
+A clean export of `exp/vm-00427` matched the source manifest and passed 270 tests. It checked the starting state and reconstructed 100,000 decisions, including temperatures, draws and movement credit. It recomputed Repeat’s first 20 and last Adam updates and checked sampled forecasts. It regenerated unassisted empty and blocked gameplay, scores, chart, viewer and video byte for byte from the saved trajectories and checkpoints. This check did not repeat full training.
 
 ## Next
 
