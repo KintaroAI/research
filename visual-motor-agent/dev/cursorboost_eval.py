@@ -1,4 +1,4 @@
-"""Task 00439. Score the boosted Explorer without online learning or action help."""
+"""Tasks 00439 and 00443. Score Explorer after a click-dependent rate change without online learning or action help."""
 import argparse
 from pathlib import Path
 
@@ -21,7 +21,7 @@ from stream_live import save
 
 
 @torch.inference_mode()
-def evaluate(out, practice, vision, follow):
+def evaluate(out, practice, vision, follow, dip=False):
     torch.use_deterministic_algorithms(True)
     require("3090" in torch.cuda.get_device_name(), "Use the original evaluation card")
     files = manifest(practice, PRACTICE)
@@ -53,7 +53,7 @@ def evaluate(out, practice, vision, follow):
             save(dest/name, data)
         hit = blocked["hit"]
         pairs = (hit[:72].reshape(36, 2) == 3).all(axis=1)
-        print("Boost", t, "unassisted empty pairs", (empty["hit"][:180, 1] > 0).sum(),
+        print("Dip" if dip else "Boost", t, "unassisted empty pairs", (empty["hit"][:180, 1] > 0).sum(),
               "obstacles", (hit > 0).sum(), "forced detours", (hit[72:216] > 0).sum(),
               "three-turn pairs", pairs.sum(), flush=True)
 
@@ -63,4 +63,5 @@ if __name__ == "__main__":
     for flag in ("out", "practice", "vision"):
         parser.add_argument("--"+flag, type=Path, required=True)
     parser.add_argument("--follow", action="store_true")
+    parser.add_argument("--dip", action="store_true")
     evaluate(**vars(parser.parse_args()))

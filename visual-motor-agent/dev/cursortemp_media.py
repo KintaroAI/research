@@ -26,6 +26,7 @@ ARMS = ("Trace", "Low", "Medium", "Adaptive")
 PAIR = ("Trace", "Adaptive")
 COLORS = dict(zip(ARMS, (BLUE, "#a54a14", "#6834ac", PINE), strict=True))
 COLORS["Repeat"] = "#743e9b"
+COLORS.update(Constant=BLUE, Boost="#a54a14", Dip=PINE)
 
 
 def probabilities(scores, temperature):
@@ -161,9 +162,9 @@ def template():
 
 def marker(p, name, x, y):
     color = COLORS[name]
-    if name == "Trace":
+    if name in ("Trace", "Constant"):
         p.pen.rectangle((x-6, y-6, x+6, y+6), color)
-    elif name == "Adaptive":
+    elif name in ("Adaptive", "Dip"):
         p.pen.ellipse((x-5, y-5, x+5, y+5), color)
     elif name == "Medium":
         p.pen.polygon([(x-6, y+4), (x, y-7), (x+6, y+4)], color)
@@ -205,7 +206,8 @@ def chart(d, *, names=ARMS, order=("Low", "Medium", *PAIR)):
                {a: [arms[a]["scores"][str(t)][key][metric]/total for t in TICKS] for a in names}, order)
     p.text(40, 647, "The horizontal labels count decisions. Test checkpoints are equally spaced here. Overlapping points can hide ties.", 18, NOTE)
     count = {3: "three", 4: "four"}[len(names)]
-    p.text(40, 683, f"Live boards can differ. All {count} models take the same tests with learning, sampling and familiarity switched off.", 18, NOTE)
+    aids = "learning and familiarity" if "Dip" in names else "learning, sampling and familiarity"
+    p.text(40, 683, f"Live boards can differ. All {count} models take the same tests with {aids} switched off.", 18, NOTE)
     return p
 
 

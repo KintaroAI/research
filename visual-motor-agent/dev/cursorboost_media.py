@@ -23,36 +23,40 @@ ARMS = ("Constant", "Boost")
 PRACTICE = "3d0ea99abe9466444af071539495702d7a26fbc1a5003114e5152513a3024328"
 
 
-def phases(rows, rates):
-    """Display a 1–4 index only for updates actually made at the higher rate."""
+def phases(rows, rates, changed=4.5e-6):
+    """Display a 1–4 index only for updates actually made at the temporary rate."""
     age = 0
     for r, rate in zip(rows, rates, strict=True):
         if r["result"] == "Clicked":
             age = 1
         elif age:
             age = (age+1) % 5
-        require(rate == np.float32(4.5e-6 if age else 3e-6), "Click and learning rate disagree")
+        require(rate == np.float32(changed if age else 3e-6), "Click and learning rate disagree")
         r["pulse"] = age
     return sum(r["pulse"] > 0 for r in rows)
 
 
-def collect(out, practice):
+def collect(out, practice, *, boost=None, arms=ARMS):
     d = json.loads((out/"summary.json").read_text())
-    require(d["number"] == 424 and set(d["arms"]) == set(ARMS), "Unexpected study")
-    files = manifest(practice, PRACTICE)
+    require(d["number"] == (428 if boost else 424) and set(d["arms"]) == set(arms), "Unexpected study")
+    archives = {"Constant": (practice, manifest(practice, PRACTICE))}
+    if boost:
+        directory, digest = boost
+        archives["Boost"] = directory, manifest(directory, digest)
     live, frozen, blocks = {}, {}, world.trials()
     with np.load(out/"arms/Explorer/forecasts/0.npz", allow_pickle=False) as f:
         empty = f["starts"]
-    for arm, directory in zip(ARMS, (practice, out), strict=True):
+    for arm in arms:
         def source(path):
             name = "arms/Explorer/"+path
-            return verified(practice, files, name) if arm == "Constant" else directory/name
+            return verified(*archives[arm], name) if arm in archives else out/name
 
         report = d["arms"][arm]
         with np.load(source("stream.npz"), allow_pickle=False) as f:
             live[arm] = rows = replay.live_rows(dict(f), "Explorer")
-            if arm == "Boost":
-                require(phases(rows, f["rates"]) == report["exposure"]["boosted"], "Incorrect pulse count")
+            if arm in ("Boost", "Dip"):
+                rate, field = (1.5e-6, "dipped") if arm == "Dip" else (4.5e-6, "boosted")
+                require(phases(rows, f["rates"], rate) == report["exposure"][field], "Incorrect pulse count")
         totals = report["live"]["all"]
         require(len(rows) == END and totals["hits"] == sum(r["result"] == "Clicked" for r in rows)
                 and totals["collisions"] == sum(r["result"] == "Collision" for r in rows)
@@ -62,7 +66,7 @@ def collect(out, practice):
             frozen[arm][t] = dict(block=replay.games(source(f"forecasts/block_{t}.npz"), blocks, True),
                                   empty=replay.games(source(f"forecasts/{t}.npz"), empty, False))
             replay.check_scores(frozen[arm][t], report["scores"][str(t)])
-    require(frozen["Constant"][0] == frozen["Boost"][0], "Different baseline games")
+        require(frozen["Constant"][0] == frozen[arm][0], "Different baseline games")
     return d, live, frozen
 
 
@@ -182,12 +186,12 @@ def overview(d, live):
     return p
 
 
-def live_page(d, live, lights, i):
-    rows = [live[a][i] for a in ARMS]
+def live_page(d, live, lights, i, pair=ARMS):
+    rows = [live[a][i] for a in pair]
     caption = "Same board" if rows[0]["b"] == rows[1]["b"] else "Different boards   /   Same decision number"
     p = page(d, f"Live decision {i+1:,}", caption)
     p.text(40, 140, "The cross must click the ring. The five command lights are Up, Down, Left, Right and Click. Gray blocks stop motion.", 18, NOTE)
-    for j, (name, r) in enumerate(zip(ARMS, rows, strict=True)):
+    for j, (name, r) in enumerate(zip(pair, rows, strict=True)):
         x = 335+j*610
         p.box(x-295, 173, 590, 450, "white", 12)
         p.text(x-265, 211, name, 24, replay.COLORS[j], True)
@@ -204,8 +208,9 @@ def live_page(d, live, lights, i):
         p.text(x+266, 480, label, 17, RUST if r["result"] == "Collision" else replay.COLORS[j], True, "rm")
         age = r.get("pulse", 0)
         p.box(x-269, 519, 539, 76, MINT if age else PALE, 7)
-        p.text(x-250, 557, "Rate   "+("0.0000045" if age else "0.000003"), 20, PINE if age else INK, True)
-        p.text(x+249, 557, f"Boost   {age} of 4" if age else "Base rate", 20, PINE if age else INK, True, "rm")
+        changed_rate = "0.0000015" if name == "Dip" else "0.0000045"
+        p.text(x-250, 557, "Rate   "+(changed_rate if age else "0.000003"), 20, PINE if age else INK, True)
+        p.text(x+249, 557, f"{name}   {age} of 4" if age else "Base rate", 20, PINE if age else INK, True, "rm")
     p.text(40, 657, "Both models can change a proposal to avoid a familiar outcome. Light +1 shows the first feedback frame.", 18, NOTE)
     p.text(40, 689, "The rate applies after this decision. A successful click replaces both the target and the block.", 18, NOTE)
     return p

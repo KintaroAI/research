@@ -57,9 +57,9 @@ def train(out, parent, vision, arm):
     interact(out, model, arm, number=422, parent_hash=SOURCE)
 
 
-def interact(out, model, arm, *, number, parent_hash, boost=None, credit=None, sampler=None):
+def interact(out, model, arm, *, number, parent_hash, click_rate=None, credit=None, sampler=None):
     """All obstacle learners share the same simulator and feedback."""
-    require(boost is None or credit is None, "Use one schedule per life")
+    require(click_rate is None or credit is None, "Use one schedule per life")
     folder = out/"arms"/arm
     (folder/"weights").mkdir(exist_ok=False, parents=True)
     (folder/"optimizer").mkdir()
@@ -76,7 +76,7 @@ def interact(out, model, arm, *, number, parent_hash, boost=None, credit=None, s
     familiarity = np.empty((n, 5), np.float64)
     squares = np.empty((n, 4, 5, 8, 8), np.float32)
     errors = torch.empty((n, 3), device="cuda")
-    if boost is not None:
+    if click_rate is not None:
         # Graph replays read this same device address at every step.
         model.opt.lr = torch.tensor(RATE, device="cuda", dtype=torch.float32)
         rates = model.opt.lr.new_empty(n)
@@ -108,8 +108,8 @@ def interact(out, model, arm, *, number, parent_hash, boost=None, credit=None, s
         window[24:28] = W.signal(*old, action, lights[i])
         window[28:] = W.draw(*new)
         repeated[i] = memory.record(key, action, window[-1].astype(np.uint8).tobytes())
-        if boost is not None:
-            model.opt.lr.fill_(boost.rate(t, old[1] != new[1]))
+        if click_rate is not None:
+            model.opt.lr.fill_(click_rate.rate(t, old[1] != new[1]))
             rates[i].copy_(model.opt.lr)
         if credit is not None:
             credit.observed(i, old[0] != new[0], old[1] != new[1], game.reset)
@@ -119,7 +119,7 @@ def interact(out, model, arm, *, number, parent_hash, boost=None, credit=None, s
         collisions += W.base.move(old[0], action) == old[2]
         if credit is not None:
             credit.save(folder, t)
-        if (boost is not None and t == boost.audit) or (credit is not None and t == credit.audit):
+        if (click_rate is not None and t == click_rate.audit) or (credit is not None and t == credit.audit):
             opt = model.opt
             arrays(folder/"pulse.npz", weights=opt.weights.cpu().numpy(), m=opt.m.cpu().numpy(),
                    v=opt.v.cpu().numpy(), steps=np.int64(START+t))
@@ -131,9 +131,10 @@ def interact(out, model, arm, *, number, parent_hash, boost=None, credit=None, s
             print(arm, t, "updates, hits", hits, "collisions", collisions, "overrides", overrides,
                   "seconds", round(time.monotonic()-started, 2), flush=True)
     extra, settings = {}, {}
-    if boost is not None:
+    if click_rate is not None:
         extra["rates"] = rates.cpu().numpy()
-        settings.update(boost=boost.high, length=boost.length)
+        settings[click_rate.key] = click_rate.active
+        settings["length"] = click_rate.length
     if credit is not None:
         extra.update(rates=np.full(n, model.opt.lr, np.float32), credit=credit.history)
         settings.update(decay=credit.decay, strength=credit.strength)

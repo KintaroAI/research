@@ -1,4 +1,4 @@
-"""CPU counterexamples for task 00439. No game checkpoints needed."""
+"""CPU counterexamples for tasks 00439 and 00443. No game checkpoints needed."""
 import numpy as np
 import pytest
 import torch
@@ -7,9 +7,9 @@ import cursorboost_verify as audit
 from salience import LocalAdam
 
 
-def sample():
+def sample(dip=False):
     # Decision 1 is a wrong click. Decisions 2, 4 and 10 are valid. The second
-    # success extends the first boost. The last starts on the final update.
+    # success extends the first pulse. The last starts on the final update.
     actions = np.frombuffer(b"CCRCUDRLDC", dtype="S1")
     goals = np.array([1, 1, 2, 2, 6, 6, 6, 6, 6, 6, 7])
     cursors = np.array([0, 1, 1, 2, 2, 2, 2, 3, 2, 6])
@@ -17,11 +17,14 @@ def sample():
     after = before.copy()
     after[:, 1] = goals[1:]
     rates = np.array([3, 4.5, 4.5, 4.5, 4.5, 4.5, 4.5, 3, 3, 4.5], np.float64)*1.e-6
+    if dip:
+        rates = np.array([3, 1.5, 1.5, 1.5, 1.5, 1.5, 1.5, 3, 3, 1.5], np.float64)*1.e-6
     return dict(before=before, after=after, actions=actions, rates=rates.astype(np.float32))
 
 
-def test_renewal_does_not_stack_or_wrap():
-    assert (np.flatnonzero(audit.schedule(sample()))+1).tolist() == [2, 4, 10]
+@pytest.mark.parametrize("dip", [False, True])
+def test_renewal_does_not_stack_or_wrap(dip):
+    assert (np.flatnonzero(audit.schedule(sample(dip), dip))+1).tolist() == [2, 4, 10]
 
 
 @pytest.mark.parametrize("index,rate", [(0, 4.5), (1, 3), (3, 6), (6, 3), (7, 4.5), (9, 3)])
@@ -30,6 +33,20 @@ def test_miss_delay_stacking_duration_and_last_tick(index, rate):
     data["rates"][index] = rate*1.e-6
     with pytest.raises(ValueError, match="rates"):
         audit.schedule(data)
+
+
+@pytest.mark.parametrize("index,rate", [(0, 1.5), (1, 3), (3, .75), (6, 3), (7, 1.5), (9, 3)])
+def test_reduced_rate_requires_a_success_and_expires_on_time(index, rate):
+    data = sample(dip=True)
+    data["rates"][index] = rate*1.e-6
+    with pytest.raises(ValueError, match="rates"):
+        audit.schedule(data, dip=True)
+
+
+@pytest.mark.parametrize("dip", [False, True])
+def test_wrong_pulse_direction(dip):
+    with pytest.raises(ValueError, match="rates"):
+        audit.schedule(sample(not dip), dip)
 
 
 def test_board_change_without_success():
@@ -50,13 +67,14 @@ def test_loss_on_first_success_must_be_identical():
         audit.prefix(current, reference, 2)
 
 
-def test_device_rate_and_eager_reference_agree_in_both_directions():
+@pytest.mark.parametrize("dip", [False, True])
+def test_device_rate_and_eager_reference_agree_in_both_directions(dip):
     # Use a single address for lr across successive dense updates, as in live learning.
     opt = LocalAdam(torch.linspace(-.5, .5, 19), lr=torch.tensor(3.e-6))
     opt.steps.fill_(100000)
     mask = torch.ones(19, dtype=torch.bool)
     values = tuple(x.clone() for x in (opt.weights, opt.m, opt.v))
-    for i, rate in enumerate(sample()["rates"]):
+    for i, rate in enumerate(sample(dip)["rates"]):
         opt.lr.fill_(float(rate))
         grad = torch.linspace(-.3, .4, 19)+.02*i
         opt.advance(grad, mask)

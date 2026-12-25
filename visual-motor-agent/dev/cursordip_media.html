@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VM 00428 · Lowering the rate after success</title>
+<!-- STYLE -->
+#results{grid-template-columns:repeat(3,minmax(0,1fr))}
+#results h3 small{font-size:13px}
+#results .stats b{font-size:clamp(19px,1.85vw,23px)}
+.rate.boost{background:#fbe9df;color:var(--rust)}
+.rate .phase{display:flex;gap:4px}
+.phase b{border-radius:4px;padding:1px 7px;color:inherit;font-size:12px;font-weight:600;background:#fffb}
+.phase b.active{color:white;background:var(--deep)}
+.boost b.active{background:var(--rust)}
+@media(max-width:920px){#exposure td:last-child{grid-column:span 2}}
+@media(max-width:1070px){
+ #results{grid-template-columns:1fr;gap:7px}
+ #results article{padding:10px}
+ #results .stats{margin-top:5px}
+}
+</style>
+</head>
+<body id="top">
+<nav class="row"><span class="cap">VM 00428 / CURSOR WORLD</span>
+<div class="row"><a href="#live">Live play</a><a href="#rates">Rates</a><a href="#paired">Frozen tests</a><a href="#tables">Scores</a><a href="images/accuracy.png">Chart</a><a href="videos/forecast.mp4">Video</a></div></nav>
+<header>
+<h1>Does lowering the learning rate on success help?</h1>
+<p id="intro">The cross must click the ring. All three models start at 0.000003. For each successful click and the next three updates, Dip halves its learning rate and Boost raises it by 50%. Constant keeps the same rate throughout.</p>
+<!-- HEADER -->
+</header>
+<main hidden>
+<!-- LIVE -->
+<p class="key">Shortcuts follow the right-hand model. A filled number marks the current update in a four-step window. A new success restarts the count. A missed click never starts a window.</p>
+<!-- CONTROLS -->
+<p class="key">The model learns after the world executes the move. The first update in each window uses the successful click. Later updates apply to a new target, which may itself be clicked before the window expires.</p>
+<!-- NOTES -->
+<h2 id="rates">How many updates used a different rate?</h2>
+<table id="exposure"></table>
+<p class="key">A renewal is another success during an active window. It counts as a fresh trigger. The other updates in each window occur after the hit, without another success. The mean includes all 100,000 updates.</p>
+<h2>Did the behavior last?</h2>
+<table id="periods"></table>
+<p class="key">Each entry counts successful clicks per completed attempt. The last 10k decisions are part of the second half.</p>
+</section>
+<!-- TESTS -->
+<section>
+<!-- CORE -->
+  const rate=newTag("div","","row rate"+(!r.pulse?"":name==="Dip"?" hot":" boost"));
+  rate.append(newTag("span",r.pulse?name+" · "+r.pulse+" of 4":"Base rate","cap"));
+  if(r.pulse){
+   const strip=newTag("div","","phase");
+   for(let k=1;k<=4;k++)strip.append(newTag("b",String(k),r.pulse===k?"active":""));
+   rate.append(strip);
+  }
+  rate.append(newTag("span",!r.pulse?"0.000003":name==="Dip"?"0.0000015":"0.0000045"));
+  c.querySelector(".scores").before(rate);
+<!-- JUMP -->
+  ["Next renewal",(r,i)=>i>0&&r.pulse===1&&rows[i-1].pulse&&rows[i-1].pulse<4],
+  ["Next return to base",(r,i)=>i>0&&!r.pulse&&rows[i-1].pulse],
+<!-- SELECT -->
+  for(const [a,b] of [["Constant","Dip"],["Boost","Dip"],["Constant","Boost"]]){
+   box.append(button(a+" vs "+b,()=>compare(a,b)));
+  }
+ }
+<!-- COMPARE -->
+ const how={Constant:"Always 0.000003",Boost:"0.0000045 after a hit",Dip:"0.0000015 after a hit"};
+<!-- CARDS -->
+ const rates=[],periods=[];
+ for(const name of d.names){
+  const a=d.arms[name],x=a.exposure;
+  rates.push([name,fmt(x.base),fmt(end-x.base),fmt(x.triggers),fmt(x.renewals),fmt(x.following),x.mean_rate.toFixed(11)]);
+  const segment=rows=>percent(rows.reduce((v,s)=>v+s.hits,0),rows.reduce((v,s)=>v+s.goals,0));
+  const lr=a.live.intervals;
+  periods.push([name,segment(lr.slice(0,5)),segment(lr.slice(5)),segment(lr.slice(-1)),segment(lr)]);
+ }
+ $("exposure").replaceChildren();
+ table("exposure",["Model","Base rate","Other rate","Triggers","Of which renewed","Following updates","Mean rate"],rates);
+ $("periods").replaceChildren();
+ table("periods",["Model","First 50k","Last 50k","Last 10k","All 100k"],periods);
+<!-- TABLES -->
+ compare("Constant","Dip");run.go(live.Dip.findIndex(r=>r.pulse===1)+1);
+<!-- END -->
+</html>

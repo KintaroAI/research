@@ -1,4 +1,4 @@
-"""Task 00439. Rebuild click times and audit Adam across the first rate change."""
+"""Tasks 00439 and 00443. Rebuild click times and audit Adam across the first rate change."""
 import argparse
 from pathlib import Path
 
@@ -10,18 +10,18 @@ from cursorblock_verify import (END, OPTIMIZER, R, TICKS, V, lights, optimizer, 
                                 read_json, require, snapshots, stream)
 
 PRACTICE = "3d0ea99abe9466444af071539495702d7a26fbc1a5003114e5152513a3024328"
-BASE, HIGH = 3.e-6, 4.5e-6
+BASE, HIGH, LOW = 3.e-6, 4.5e-6, 1.5e-6
 PULSE = 20
 
 
-def schedule(data):
+def schedule(data, dip=False):
     """A successful click must have been executed on the target, including on turn 12."""
     c, g, _ = data["before"].T
     hits = (data["actions"] == b"C") & (c == g)
     R.exact(hits, data["after"][:, 1] != g, "success signals")
     # Count successes in a backward-looking window including this one. Overlap is binary.
     recent = np.convolve(hits.astype(np.int32), np.ones(4, np.int32))[:len(hits)]
-    expected = np.where(recent > 0, HIGH, BASE).astype(np.float32)
+    expected = np.where(recent > 0, LOW if dip else HIGH, BASE).astype(np.float32)
     R.exact(data["rates"], expected, "learning rates")
     return hits
 
@@ -33,21 +33,25 @@ def prefix(data, reference, first):
         R.exact(data[name][:first], reference[name][:first], "initial "+name)
 
 
-def verify(folder, practice, files, initial, data, signals):
+def verify(folder, practice, files, initial, data, signals, dip=False):
+    number = 428 if dip else 424
+    pulse = dict(dip=LOW) if dip else dict(boost=HIGH)
     stream({k: v for k, v in data.items() if k != "rates"}, "Explorer", signals)
-    _, saved = snapshots(folder, "Explorer", initial, number=424,
+    _, saved = snapshots(folder, "Explorer", initial, number=number,
                          parent_hash=files["practice/optimizer/100000.npz"])
     optimizer(folder/"pulse.npz", PULSE)
     previous = read_json(R.verified(practice, files, "arms/Explorer/info.json"))
-    require(read_json(folder/"info.json") == dict(previous, number=424, length=4, boost=HIGH),
+    require(read_json(folder/"info.json") == dict(previous, number=number, length=4, **pulse),
             "Expected only the click schedule to change")
     source = R.verified(practice, files, "arms/Explorer/optimizer/1.npz")
     require(saved[1] == optimizer(source, 1), "Different first update from vm-00423")
-    first = int(np.flatnonzero(data["rates"] == np.float32(HIGH))[0])+1
+    changed = np.flatnonzero(data["rates"] != np.float32(BASE))
+    require(changed.size, "No change to the learning rate")
+    first = int(changed[0])+1
     with np.load(R.verified(practice, files, "arms/Explorer/stream.npz"), allow_pickle=False) as old:
         prefix(data, old, first)
     print("Verified", END, "decisions and updates, identical through decision", first,
-          "before applying the higher rate. Verified", len(saved)+1, "Adam snapshots.", flush=True)
+          "before applying the changed rate. Verified", len(saved)+1, "Adam snapshots.", flush=True)
 
 
 @torch.no_grad()
@@ -94,9 +98,9 @@ def replay(folder, initial, data, signals, vision):
                 R.exact(x.cpu().numpy(), saved[k], f"Adam {k} at {t}")
             if t == 1:
                 print(t, "float64 Adam maximum errors", R.adam(initial, saved, grad, BASE))
-    high = np.flatnonzero(rates[:PULSE] == np.float32(HIGH))+1
-    require(high.size and high[-1] < PULSE, "Need a return to the normal rate in the audit")
-    print("Matched first", PULSE, "updates including elevated rates at", high.tolist(), flush=True)
+    changed = np.flatnonzero(rates[:PULSE] != np.float32(BASE))+1
+    require(changed.size and changed[-1] < PULSE, "Need a return to the normal rate in the audit")
+    print("Matched first", PULSE, "updates including changed rates at", changed.tolist(), flush=True)
     for t in sorted(set(TICKS) | set(OPTIMIZER)):
         if t < PULSE or t == END:
             continue
@@ -111,7 +115,7 @@ def replay(folder, initial, data, signals, vision):
     print("Verified sampled command predictions, outcomes and losses with frozen vision.", flush=True)
 
 
-def run(out, practice, gpu, vision):
+def run(out, practice, gpu, vision, dip=False):
     files = R.manifest(practice, PRACTICE)
     R.verified(practice, files, "practice/optimizer/100000.npz")
     initial = V.optimizer(practice/"practice", END)
@@ -120,19 +124,21 @@ def run(out, practice, gpu, vision):
     folder = out/"arms"/"Explorer"
     with np.load(folder/"stream.npz", allow_pickle=False) as live:
         data = dict(live)
-    hits = schedule(data)
-    print("Hits", int(hits.sum()), "boosted decisions", int((data["rates"] == np.float32(HIGH)).sum()),
+    hits = schedule(data, dip)
+    print("Hits", int(hits.sum()), "reduced decisions" if dip else "boosted decisions",
+          int((data["rates"] != np.float32(BASE)).sum()),
           "mean learning rate", data["rates"].mean(dtype=np.float64), flush=True)
     signals = lights(END)
     if gpu:
         replay(folder, initial, data, signals, vision)
     else:
-        verify(folder, practice, files, initial, data, signals)
+        verify(folder, practice, files, initial, data, signals, dip)
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--gpu", action="store_true")
+    parser.add_argument("--dip", action="store_true", help="Audit vm-00428's reduced rate")
     for flag in ("out", "practice", "vision"):
         parser.add_argument("--"+flag, type=Path, required=flag != "vision")
     args = parser.parse_args()
