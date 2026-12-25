@@ -1,6 +1,6 @@
 # vm-00439 · Board vision with zero to ten obstacles
 
-**Complete, pending tag · 2026-12-25.** [Plan](../tasks/00454-many-obstacles.md) · [Reproduce](Makefile)
+**Complete · 2026-12-25.** Source `exp/vm-00439` · [Plan](../tasks/00454-many-obstacles.md) · [Reproduce](Makefile)
 
 **The new model improved 1,000-pass retention from 50.8% to 79.6% on clean starts and from 50.9% to 76.6% at σ 25.** Every board with the command strip off stayed correct throughout the new model's test. With one square lit, only 59.2% and 53.2% of boards respectively were correct at the end. The command itself always stayed readable.
 
@@ -98,6 +98,8 @@ The largest gain is on crowded boards. With ten obstacles, 99 of 144 noisy clips
 - These are static visual probes. Obstacles may block all routes. The test measures neither task success nor the length of a Transformer rollout. The existing predictor and its vision stayed unchanged. The closed exam stayed sealed.
 
 Run `make test run OUT=/tmp/vm439-copy` from this directory with a fresh output path, the vm-00222 and vm-00437 archives, and the project's CPU and CUDA environments. The verifier independently checks the schedule, sampled training targets, noise levels, optimizer, saved readouts and histories. For the additional lighting breakdown run `../dev/venv/bin/python ../dev/manyblocks_lights.py --out /tmp/vm439-copy`.
+
+A [clean copy of the tag](/home/user/data/research/visual-motor-agent/exp_00439/tag-verification.log) passed 70 tests, the visual audits and CPU checks. It regenerated the scores, still image, interactive viewer and video byte for byte. A separate clean replay of the same seed and code reproduced the training schedule, all 40,000 losses, seven checkpoints, final optimizer, 6,336,000 pass records and all saved reconstructions byte for byte.
 
 ## Next
 
