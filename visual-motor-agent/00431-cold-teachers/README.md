@@ -1,6 +1,6 @@
 # vm-00431 · Can a teacher and student learn together from random weights?
 
-**Complete, pending tag · 2026-12-24.** [Plan](../tasks/00446-cold-teachers.md) · [Reproduce](Makefile) · [Previous experiment](../00430-mean-penalty/README.md)
+**Complete · 2026-12-24.** Source `exp/vm-00431` · [Plan](../tasks/00446-cold-teachers.md) · [Reproduce](Makefile) · [Previous experiment](../00430-mean-penalty/README.md)
 
 **The students with moving teachers solved fewer two-target games after demonstrations but kept more of those wins through play. Ramp finished with 86 of 180 two-target games and 71 of 360 obstacle games, versus 5 and 44 without a teacher.** Of 83 games both had solved before play, Ramp kept 46 and Control kept 3. No student reached the 144-game target.
 
@@ -183,6 +183,8 @@ make test run
 ```
 
 The original four jobs shared one RTX 3090. We checked the demonstration pixels, action histories, starting weights, teacher schedules and optimizer state, including the switch. [CPU checks](/home/user/data/research/visual-motor-agent/exp_00431/verify.log) · [Sampled GPU checks](/home/user/data/research/visual-motor-agent/exp_00431/audit.log) · [Recount from forecast squares](../dev/cursorcold_scores.py).
+
+A [clean copy of the tag](/home/user/data/research/visual-motor-agent/exp_00431/tag-verification.log) passed 426 tests, the action audits and sampled optimizer checks. Starting with saved trajectories and checkpoints, it reproduced all forecasts, scores, graphics, HTML and video byte for byte. This verification did not repeat the full training.
 
 ## Next
 
