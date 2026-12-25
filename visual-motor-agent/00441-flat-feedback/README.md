@@ -1,6 +1,6 @@
 # vm-00441 · Keeping command squares uniform during feedback
 
-**Complete, pending tag · 2026-12-25.** [Plan](../tasks/00456-flat-feedback.md) · [Reproduce](Makefile)
+**Complete · 2026-12-25.** Source `exp/vm-00441` · [Plan](../tasks/00456-flat-feedback.md) · [Reproduce](Makefile)
 
 **Averaging the command squares after every reconstruction kept 784 of 792 boards correct through all 1,000 passes.** With the game's speckled command, final accuracy rose from 59.2% to 98.99% for clean starts and from 53.2% to 98.99% at σ 25. The same eight boards failed each time. The model always kept the right command lit.
 
@@ -60,6 +60,8 @@ Mean absolute board error fell from 1.034 to 0.188 gray levels for clean Speckle
 This is a hand-designed operation at known command coordinates, tested on one frozen model. All boards were static. No Transformer, training, game moves, simulator corrections or additional observations entered this loop. The test cannot establish accuracy on imagined future moves. The closed exam stayed sealed.
 
 Run `make test run OUT=/tmp/vm441-copy` in this directory with a fresh output path and the vm-00439 and vm-00440 archives. Run `../dev/venv/bin/python ../dev/flatstrip_failures.py --out /tmp/vm441-copy` for the follow-up by layout. The run regenerated the next inputs from the saved raw frames with the same averaging function. The viewer combines the saved feedback strip with the unchanged raw board. Pass 1,000 shows a preview only. Independent checks covered the raw and averaged snapshots, transitions, paired scores and 264 sampled CPU reconstructions within one gray level.
+
+A [clean copy of the tag](/home/user/data/research/visual-motor-agent/exp_00441/tag-verification.log) passed 116 tests, the visual audits and CPU checks. It regenerated the scores, still image, interactive viewer and video byte for byte. A separate clean replay of the same evaluation code reproduced all 4,752,000 pass records and all saved reconstructions byte for byte.
 
 ## Next
 
