@@ -1,6 +1,6 @@
 # vm-00437 · Can the encoder and decoder restore a crisp cursor board?
 
-**Complete, pending tag · 2026-12-25.** [Plan](../tasks/00452-board-vision.md) · [Reproduce](Makefile)
+**Complete · 2026-12-25.** Source `exp/vm-00437` · [Plan](../tasks/00452-board-vision.md) · [Reproduce](Makefile)
 
 **Yes. With added noise of 50 gray levels, the denoising model preserved every object's position in all four frames on 1,223 of 1,224 clips.** The clean-trained model managed 273. Average edge error dropped from 25.29 to 5.23 gray levels. Both models passed the clean-image requirements. The Denoise checkpoint at 20k is a candidate for board observations. Its latent representation has changed, so the existing Transformer keeps its original vision.
 
@@ -56,6 +56,8 @@ The first game in the [vm-00435](../00435-grown-practice/README.md) recording ha
 ## Verification
 
 An independent verifier reconstructed the held probes and training schedule, checked final optimizer states, recounted placements, edge and command metrics, and replayed 528 sampled clips across 44 reconstruction files on CPU within one gray level. The GPU trainer matched 24 direct updates with graph capture including Adam moments and the rate change. The closed exam stayed sealed.
+
+A [clean copy of the tag](/home/user/data/research/visual-motor-agent/exp_00437/tag-verification.log) passed 61 tests, the visual audits and the CPU reconstruction checks. It regenerated all decoded images, scores, graphics, interactive pages and video byte for byte. An independent replay with the same source reproduced all 40,000 training losses, ten checkpoints and both final optimizer states byte for byte.
 
 ## Next
 
