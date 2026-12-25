@@ -1,6 +1,6 @@
 # vm-00436 · How far can Ramp imagine the cursor game?
 
-**Complete, pending tag · 2026-12-25.** [Plan](../tasks/00451-dream-horizon.md) · [Reproduce](Makefile)
+**Complete · 2026-12-25.** Source `exp/vm-00436` · [Plan](../tasks/00451-dream-horizon.md) · [Reproduce](Makefile)
 
 **Four useful commands, one reliable cursor position with the scenery supplied, zero reliable whole boards.** Those horizons hold on open boards and familiar clear routes at a 90% cutoff. With a mandatory detour, all three fall to zero. The frozen student often reaches its target even as the decoded scene falls apart.
 
@@ -49,6 +49,8 @@ The student's commands can stay useful for four decisions (32 frames) on the eas
 The open boards use the first targets from 180 held pairs. Familiar routes use the first demonstrated starting layout for each of 672 eligible cursor–goal pairs. Forced detours use the 144 reserved straight-line obstructions. These are fixed probes of one checkpoint. The groups differ in difficulty and overlap with practice. No closed exam was opened. The coarse visual readout can miss information still present in hidden states.
 
 An independent verifier regenerated starts, commands and simulator paths, checked both tile readers and all 5,395 scored boards, and matched all 324 comparable opening command patches byte for byte against vm-00435. An independent shortest-path count and cursor fit matched the exploratory tables.
+
+A [clean copy of the tag](/home/user/data/research/visual-motor-agent/exp_00436/tag-verification.log) passed 84 tests, the simulator and board audits and all 324 archived opening comparisons. It regenerated all forecasts, scores, graphics and video byte for byte.
 
 ## Next
 
