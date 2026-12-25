@@ -27,7 +27,7 @@ PAIR = ("Trace", "Adaptive")
 COLORS = dict(zip(ARMS, (BLUE, "#a54a14", "#6834ac", PINE), strict=True))
 COLORS["Repeat"] = "#743e9b"
 COLORS.update(Constant=BLUE, Boost="#a54a14", Dip=PINE)
-COLORS.update(Control=BLUE, Frozen="#a54a14", Slow="#6834ac", Reward=PINE, Mean="#a54a14")
+COLORS.update(Control=BLUE, Frozen="#a54a14", Slow="#6834ac", Reward=PINE, Mean="#a54a14", Ramp="#6834ac")
 
 
 def probabilities(scores, temperature):
@@ -167,7 +167,7 @@ def marker(p, name, x, y):
         p.pen.rectangle((x-6, y-6, x+6, y+6), color)
     elif name in ("Adaptive", "Dip", "Reward"):
         p.pen.ellipse((x-5, y-5, x+5, y+5), color)
-    elif name in ("Medium", "Slow"):
+    elif name in ("Medium", "Slow", "Ramp"):
         p.pen.polygon([(x-6, y+4), (x, y-7), (x+6, y+4)], color)
     else:
         p.pen.polygon([(x, y-6), (x+6, y), (x, y+6), (x-6, y)], color)
@@ -189,8 +189,8 @@ def curves(p, x, y, name, labels, values, order):
             marker(p, arm, xx, yy)
 
 
-def chart(d, *, names=ARMS, order=("Low", "Medium", *PAIR)):
-    p = page(d, "Success across training", "One seed   /   100,000 decisions per model")
+def chart(d, *, names=ARMS, order=("Low", "Medium", *PAIR), title="Success across training"):
+    p = page(d, title, "One seed   /   100,000 decisions per model")
     for j, arm in enumerate(names):
         x = 675+145*(4-len(names)+j)
         marker(p, arm, x, 83)

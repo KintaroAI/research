@@ -36,15 +36,15 @@ def load_start(parent, vision):
     return learner
 
 
-def snapshot(folder, model, t):
+def snapshot(folder, model, t, *, start=START):
     opt = model.opt
-    require(model.count == t and (opt.steps == START+t).all() and opt.mask.all(),
+    require(model.count == t and (opt.steps == start+t).all() and opt.mask.all(),
             "Expected one dense Adam update per decision")
     weights = opt.weights.cpu().numpy()
     require(np.isfinite(weights).all(), "Nonfinite weights")
-    if t in W.AUDIT:
+    if t in W.AUDIT or (start == 0 and t == 0):
         arrays(folder/"optimizer"/f"{t}.npz", weights=weights, m=opt.m.cpu().numpy(),
-               v=opt.v.cpu().numpy(), steps=np.int64(START+t))
+               v=opt.v.cpu().numpy(), steps=np.int64(start+t))
     if t in W.TICKS:
         archive(folder/"weights"/f"{t}.npy", weights, False)
         archive(folder/f"state_{t}.json", dict(tick=t, sha256=digest(weights)), False)
@@ -65,7 +65,7 @@ def interact(out, model, arm, *, number, parent_hash, click_rate=None, credit=No
     (folder/"optimizer").mkdir()
     frozen = {k: v.cpu().clone() for k, v in model.codec.state_dict().items()}
     policy = Policy(model)
-    alpha = ALPHA if arm == "Explorer" or credit is not None or teacher is not None else 0.
+    alpha = ALPHA if arm in ("Explorer", "Control") or credit is not None or teacher is not None else 0.
     n = W.END
     game = W.Game()
     lights = square_world.lights(n, W.LIGHT_SEED)

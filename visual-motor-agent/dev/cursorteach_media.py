@@ -25,7 +25,7 @@ PAIR = ("Control", "Reward")
 
 def attach(rows, name, penalty, loss, *, base=1.):
     """Recover the phase from the world and check it against the teacher log."""
-    require(name in (*ARMS[1:], "Mean") and penalty.shape == (len(rows),) and loss.shape == (len(rows), 2),
+    require(name in (*ARMS[1:], "Mean", "Ramp") and penalty.shape == (len(rows),) and loss.shape == (len(rows), 2),
             "Wrong teacher data")
     require(np.isfinite(loss).all() and (loss >= 0).all(), "Invalid disagreement")
     age = count = 0
@@ -64,7 +64,7 @@ def collect(out, practice):
     return collect_games(d, empty, teachers, lambda name, path: out/path)
 
 
-def collect_games(d, empty, teachers, source):
+def collect_games(d, empty, teachers, source, *, initial=None):
     """Rebuild the four streams and their checks from current or archived runs."""
     live, frozen, blocks = {}, {}, world.trials()
     for name in d["arms"]:
@@ -77,7 +77,7 @@ def collect_games(d, empty, teachers, source):
             if name == "Control":
                 require("penalty" not in f and "teacher_loss" not in f, "Control unexpectedly has a teacher")
             else:
-                base = report["exposure"]["mean_penalty"] if name == "Mean" else 1.
+                base = report["exposure"]["mean_penalty"] if name in ("Mean", "Ramp") else 1.
                 n = attach(rows, name, f["penalty"], f["teacher_loss"], base=base)
                 require(n == report["exposure"]["reduced"], "Wrong penalty count")
                 means = report["teacher"]["all"]
@@ -92,7 +92,8 @@ def collect_games(d, empty, teachers, source):
             frozen[name][t] = dict(block=replay.games(path(f"forecasts/block_{t}.npz"), blocks, True),
                                    empty=replay.games(path(f"forecasts/{t}.npz"), empty, False))
             replay.check_scores(frozen[name][t], report["scores"][str(t)])
-        require(frozen["Control"][0] == frozen[name][0], "Different baseline games")
+        expected = frozen["Control"][0] if initial is None else initial[name]
+        require(expected == frozen[name][0], "Different baseline games")
     for name in teachers:
         def path(key):
             return source(name, f"teachers/{name}/{key}")
@@ -205,7 +206,7 @@ def live_page(d, live, lights, i):
         info, detail = "No teacher", "Learns from the outcome"
         if "mse" in r:
             info = f"Penalty × 0.1   ·   {age} of 4" if age else "Penalty × 1"
-            if name == "Mean":
+            if name in ("Mean", "Ramp"):
                 info = f'Penalty × {d["arms"][name]["exposure"]["mean_penalty"]:.6f}'
             detail = f'Forecast gap   {sum(r["mse"]):.4g}'
         panel(p, name, j, pixels, f'Proposed {r["p"]}  →  Played {r["a"]}', r["result"], info, detail, bool(age))
@@ -224,10 +225,10 @@ def example(frozen, kind):
     return 0, tuple(t[0] for t in trials)
 
 
-def test_page(d, games, kind, start, turn, *, note=None):
+def test_page(d, games, kind, start, turn, *, note=None, stage="Final test"):
     blocked = kind == "block"
     title = "Forced detour" if blocked else "Two clicks on the empty board"
-    p = page(d, title, f"Final test   /   Start {start+1} of {144 if blocked else 180}   /   Turn {turn}")
+    p = page(d, title, f"{stage}   /   Start {start+1} of {144 if blocked else 180}   /   Turn {turn}")
     p.text(40, 139, "All four students start on the same layout. No learning, teacher or familiarity. Boards show the result of each move.", 18, NOTE)
     for j, (name, g) in enumerate(zip(d["arms"], games, strict=True)):
         n = len(g["a"])

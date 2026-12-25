@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VM 00431 · Learning the cursor game from scratch</title>
+<!-- STYLE -->
+#curve{display:block;width:100%;cursor:crosshair;touch-action:pan-y}
+#curve text{font-size:12px;fill:var(--muted)}
+#curve .stage{font-size:14px;font-weight:700;fill:#152f2e}
+#legendKeys{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
+#legendKeys button{border:1px solid var(--line);border-top:4px solid var(--tone);color:var(--tone);background:white;text-align:left}
+#legendKeys button strong{display:block;font-size:20px;font-variant-numeric:tabular-nums}
+#legendKeys button[aria-pressed=false]{color:var(--muted);border-color:var(--line);background:#f4f6f5}
+#legendKeys button[aria-pressed=false] strong{text-decoration:line-through}
+#plotNav{position:static}
+#plotNav input{min-width:108px}
+#plotNav output{font-size:15px;font-weight:700}
+#paired .pickers[hidden],#examples[hidden]{display:none}
+#readout tr:nth-child(2n){background:#eef4f1}
+#retention tr,#readout tr{font-variant-numeric:tabular-nums}
+#lessonBoard img{display:block;width:100%;image-rendering:pixelated;border-radius:6px;margin-top:4px}
+@media(max-width:910px){#lesson{grid-template-columns:1fr}}
+@media(max-width:600px){
+ #legendKeys{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #legendKeys button strong{font-size:16px}
+ #curve text{font-size:11px}
+ #curve .stage{font-size:12px}
+ #plotNav input{order:0}
+ #readout tr,#retention tr,#signals tr{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+</style>
+</head>
+<body id="top">
+<nav class="row"><span class="cap">VM 00431 / CURSOR WORLD</span>
+<div class="row"><a href="#learning">Learning</a><a href="#paired">Tests</a><a href="#live">Live play</a><a href="#teaching">Teachers</a><a href="#tables">Scores</a><a href="images/accuracy.png">Chart</a><a href="videos/forecast.mp4">Video</a></div></nav>
+<header>
+<h1>Can a teacher learn alongside its student?</h1>
+<p id="intro">Four students start with the same random Transformer and frozen vision. They watch the same 100,000 demonstrations, then play for 100,000 decisions each. Three also learn to match a moving copy of themselves. These teachers start with the same random weights and move 0.01% toward their student after every update.</p>
+<p id="loading">Opening the saved games…</p>
+<div id="results" class="dual"></div>
+<p class="key">Live clicks count hits per resolved attempt across all of play. The other results are final tests with learning, teacher and visit penalty off. Each empty game requires two clicks. Each obstacle game needs one. All four use one seed and the same RTX 3090.</p>
+</header>
+<main hidden>
+<section id="learning">
+<div class="row"><h2>When did the students learn?</h2><span class="cap">Unassisted tests</span></div>
+<p>The demonstrator moves horizontally first with the block off the route. Each student then starts choosing its own commands. The learning rate drops from 0.00003 to 0.000003 at the switch. The optimizer and teachers carry over.</p>
+<div class="cluster">
+<label>Measure <select id="metric">
+<option value="held">Two clicks on an empty board</option>
+<option value="block">One click with an obstacle</option>
+<option value="axial">Forced detour</option>
+<option value="pair">Both layouts in three turns</option>
+</select></label>
+<button id="atSwitch">End of practice</button><button id="atEnd">End of play</button>
+</div>
+<svg id="curve" role="img" aria-label="Student test scores across practice and play"></svg>
+<div id="legendKeys"></div>
+<div class="toolbar" id="plotNav">
+<output id="when" for="age" aria-live="polite"></output>
+<input type="range" id="age" aria-label="Checkpoint on the learning curve" min="0" max="16" value="8">
+<button id="watch" class="accent">Replay this test</button>
+</div>
+<p class="key">Select a point or move the slider to read the counts. Select a student to hide or restore its line. Marks can overlap. Checks are equally spaced. The middle point is the same test on both sides of the switch. A dotted line marks the goal of 144 empty games or 18 shortest pairs. Obstacle replays open on the forced detours.</p>
+<details><summary>Inspect a demonstration and its learning signal</summary>
+<div class="cluster">
+<button id="earlier" aria-label="Previous saved demonstration">←</button>
+<label>Practice decision <select id="lessonTime"></select></label>
+<button id="later" aria-label="Next saved demonstration">→</button>
+<button id="rampEnd">End of ramp</button>
+</div>
+<div class="dual" id="lesson"><div id="lessonBoard"></div><div>
+<p class="key">Every student sees these frames. The command comes from the demonstrator. The moving teachers predict from the same past frames as their students.</p>
+<table id="signals"></table></div></div>
+<p class="key">Samples show the first 12 demonstrations, later checks and the end of the ramp. Outcome is the student’s prediction error for the real command and board. Gap measures disagreement with its teacher. The penalty adds the gap times its weight to the outcome error. Values here use the original loss scale.</p>
+</details>
+<h2>What survived autonomous play?</h2>
+<p>First 144 gives the first practice check with two clicks on at least 144 of 180 empty games. At each later test, kept and lost divide that student’s successes at practice end. New counts its earlier misses solved now.</p>
+<table id="retention"></table>
+<p class="key">Select a lost or new count to inspect its first example. Use Before self-play to compare the same start at the switch.</p>
+</section>
+<!-- TESTS -->
+<!-- LIVE -->
+<section id="teaching">
+<div class="row"><h2>Could the teachers play on their own?</h2><span class="cap">Independent tests</span></div>
+<p>Each teacher and its student face identical layouts with learning and visit penalties off. Select a row to compare their first differing detour, or the first layout if the outcomes agree. The teacher never chooses moves during live play.</p>
+<table id="readout"></table>
+<h2>How strongly did the teachers influence learning?</h2>
+<p>The weight multiplies the forecast gap between teacher and student. Mean stays at 0.571546. Ramp increases from zero at demonstration 1 to 0.571546 at 20,000, then stays there. Reward uses 1 except for a weight of 0.1 on each hit and the following three updates. The demonstrator’s hits trigger the discount during practice and the student’s own hits during play.</p>
+<table id="exposure"></table>
+<p class="key">The mean weight includes every decision in that phase. Only Reward has discount windows. Each new hit starts another four updates at 0.1. Renewals count hits before the previous window ended.</p>
+<table id="disagreement"></table>
+<p class="key">All errors are means multiplied by 1,000. Gap adds latent and pixel mean squared errors. Weighted is the penalty added to training. Outcome measures error against the executed command and real board. Live boards can differ.</p>
+<details><summary>Forecast errors every 10,000 decisions</summary>
+<table id="gaps"></table></details>
+<h2>How often did the students click the ring?</h2>
+<table id="periods"></table>
+<p class="key">These live rates use completed attempts. The final 10k decisions are part of the second half.</p>
+</section>
+<!-- TABLES -->
+const role=$("role"),ages=[0,...d.ticks.slice(-3)];
+const models=()=>role.value?[role.value,role.value+" teacher"]:d.order;
+const color=name=>d.colors[name]||"#644d72";
+const unavailable=t=>!!role.value&&!ages.includes(+t);
+function games(label){
+ const teacher=label.endsWith(" teacher");
+ return frozen[teacher?role.value:label][(teacher?"t":"")+tick.value];
+}
+function pairGames(q){return games(arm.value).block.slice(2*q,2*q+2)}
+function pairCounts(){
+ const outcomes=Array.from({length:36},(_,i)=>pairScore(pairGames(i)));
+ return {first:outcomes.filter(Boolean).length,three:outcomes.filter(x=>x==="solved").length};
+}
+function switchRole(name){
+ role.value=name;
+ for(const el of document.querySelectorAll("#paired .pickers,#examples,#exampleNote"))el.hidden=!!name;
+ arm.replaceChildren(...models().slice().reverse().map(a=>new Option(a,a)));
+ if(unavailable(tick.value))tick.value=tick.value==="p"+end?0:end;
+}
+function replay(who,t,kind,q,student){
+ run.stop();
+ if(student&&!d.order.includes(student))compare(d.order[0],student);
+ switchRole(who);
+ set.value=kind;tick.value=t;
+ if(student)arm.value=student;
+ choose(q);$("paired").scrollIntoView();
+}
+<!-- PLAYER -->
+<!-- STREAM -->
+ const how={Control:"No teacher",Mean:"Fixed penalty weight 0.571546",
+   Ramp:"Weight rises over the first 20k demonstrations",Reward:"Weight drops after a successful click"};
+<!-- CARDS -->
+<!-- CHECKS -->
+function teaching(){
+ const weights=[],gaps=[],intervals=[],alone=[],periods=[];
+ const gapRow=(label,row)=>[label,...["latent","pixel","disagreement","weighted","observed"].map(k=>(row[k]*1000).toFixed(4))];
+ for(const name of d.names){
+  const a=d.arms[name];
+  const fraction=rows=>percent(rows.reduce((v,s)=>v+s.hits,0),rows.reduce((v,s)=>v+s.goals,0));
+  const lr=a.live.intervals;
+  periods.push([name,fraction(lr.slice(0,5)),fraction(lr.slice(5)),fraction(lr.slice(-1)),fraction(lr)]);
+  if(!a.teacher)continue;
+  for(const phase of ["Practice","Play"]){
+   const x=phase==="Play"?a.exposure:a.demo_exposure,teacher=phase==="Play"?a.teacher:a.demo_teacher;
+   const title=name+" · "+phase;
+   weights.push([title,x.mean_penalty.toFixed(6),fmt(x.reduced),fmt(x.triggers),fmt(x.renewals),fmt(x.following)]);
+   gaps.push(gapRow(title,teacher.all));
+   for(const row of teacher.intervals)intervals.push(gapRow(title+" · "+fmt(row.end),row));
+  }
+  for(const t of ages){
+   const r=a.readout[t],s=a.scores[t],label=name+" · "+(t?"Play "+short(t):"Switch")+" · ";
+   const jump=type=>button(label+type,()=>{
+    const student=frozen[name][t].block.slice(72,216),teacher=frozen[name]["t"+t].block.slice(72,216);
+    const i=student.findIndex((g,j)=>!!g.h[0]!==!!teacher[j].h[0]);
+    replay(name,t,"axial",Math.max(0,i));
+   });
+   alone.push([jump("Student"),s.block.hit,s.axial.hit,s.held.second,s.paired.three],
+              [jump("Teacher"),r.obstacles,r.detours,r.empty,r.pairs]);
+  }
+ }
+ table("readout",["Model and checkpoint","Obstacle / 360","Detour / 144","Empty / 180","Pairs / 36"],alone);
+ table("exposure",["Phase","Mean weight","Discounted","Hit triggers","Of which renewed","Following"],weights);
+ const cols=["Latent","Pixels","Gap","Weighted","Outcome"];
+ table("disagreement",["Phase",...cols],gaps);
+ table("gaps",["Through",...cols],intervals);
+ table("periods",["Student","First 50k","Last 50k","Last 10k","All 100k"],periods);
+}
+const short=n=>n<1000?String(n):n/1000+"k";
+const checkpoints=[...d.ticks.map(t=>"p"+t),...d.ticks.slice(1)];
+const split=d.ticks.length-1;
+const metrics={held:["held","second",180],block:["block","hit",360],axial:["axial","hit",144],pair:["paired","three",36]};
+const metric=$("metric"),age=$("age"),curve=$("curve"),hidden=new Set();
+function scoresAt(name,t){
+ const a=d.arms[name];
+ return typeof t==="string"?a.practice[t.slice(1)]:a.scores[t];
+}
+function lessons(){
+ const records=__SAMPLES__,menu=$("lessonTime");
+ for(const [j,r] of records.entries())menu.add(new Option(fmt(r.t)+" · "+r.a,j));
+ const show=j=>{
+  menu.selectedIndex=j;
+  $("earlier").disabled=j===0;$("later").disabled=j===records.length-1;
+  const r=records[j],img=new Image();
+  img.src="data:image/png;base64,"+r.signal;img.alt="First command frame";
+  const event=testEvent({b:[r.b,r.z],a:r.a},0);
+  $("lessonBoard").replaceChildren(images(["Before",board(r.b)],["Light +1",img],["After",board(r.z)]),
+    notice(r.a+" · "+event,"Decision "+fmt(r.t),mark(event)));
+  $("signals").replaceChildren();
+  const val=x=>x===0?"0":x.toPrecision(4);
+  table("signals",["Student","Outcome","Gap","Weight","Penalty"],d.names.map(name=>{
+   const a=r.loss[name];
+   return [name,val(a.observed),...(a.weight==null?["—","—","—"]:[val(a.gap),a.weight.toFixed(6),val(a.weight*a.gap)])];
+  }));
+ };
+ menu.onchange=()=>show(menu.selectedIndex);
+ $("earlier").onclick=()=>show(menu.selectedIndex-1);$("later").onclick=()=>show(menu.selectedIndex+1);
+ $("rampEnd").onclick=()=>show(records.findIndex(r=>r.t===20000));
+ show(0);
+}
+function retention(){
+ const rows=[];
+ for(const name of d.names){
+  const first=d.arms[name].acquisition.first_144,prior=frozen[name][0].empty.slice(0,180);
+  for(const t of ages.slice(-2)){
+   const after=frozen[name][t].empty;
+   let kept=0;
+   const gained=[],lost=[];
+   prior.forEach((g,i)=>{
+    if(g.h[1]&&after[i].h[1])kept++;
+    else if(g.h[1])lost.push(i);
+    else if(after[i].h[1])gained.push(i);
+   });
+   const link=ids=>ids.length?button(ids.length,()=>replay("",t,"held",ids[0],name)):"0";
+   rows.push([name+" · Play "+short(t),first==null?"Never":fmt(first),kept+lost.length,kept,link(lost),link(gained),kept+gained.length]);
+  }
+ }
+ table("retention",["Student","First 144","Practice end","Kept","Lost","New","Play test"],rows);
+}
+function plot(){
+ const [key,field,total]=metrics[metric.value],i=+age.value,t=checkpoints[i];
+ const width=Math.max(240,Math.floor(curve.clientWidth)),height=width<500?212:254;
+ const margin=width<500?29:42,right=width<500?16:23,top=36,bottom=height-27;
+ const x=j=>margin+(width-margin-right)*j/(checkpoints.length-1),y=v=>bottom-(bottom-top)*v/total;
+ const stamp=i===split?"Switch · 100k demonstrations":(i<split?"Practice "+fmt(+t.slice(1)):"Play "+fmt(t));
+ $("when").textContent=stamp;
+ curve.setAttribute("height",height);curve.replaceChildren();
+ const svg=(type,attrs,label="")=>{
+  const node=document.createElementNS("http://www.w3.org/2000/svg",type);
+  for(const [k,v] of Object.entries(attrs))node.setAttribute(k,v);
+  node.textContent=label;curve.append(node);return node;
+ };
+ const text=(x,y,title,other={})=>svg("text",{x,y,"text-anchor":"middle",...other},title);
+ for(const [label,left,high,fill] of [["Practice",x(0),x(split),"#f2f5f7"],["Play",x(split),x(2*split),"#f1f7f2"]]){
+  svg("rect",{x:left,y:0,width:high-left,height:bottom,fill,rx:6});
+  text((left+high)/2,21,label,{class:"stage"});
+ }
+ for(let k=0;k<=4;k++){
+  const v=total*k/4;
+  svg("line",{x1:x(0),x2:x(2*split),y1:y(v),y2:y(v),stroke:"#d4dfd9"});
+  text(margin-6,y(v)+4,v,{"text-anchor":"end"});
+ }
+ for(let k=0;k<checkpoints.length;k++){
+  const step=width<480?4:width<840?2:1;
+  if(k%step===0)text(x(k),height-7,k===split?"Switch":short(k<split?+checkpoints[k].slice(1):checkpoints[k]));
+ }
+ svg("line",{x1:x(split),x2:x(split),y1:top-8,y2:bottom,stroke:"#587e74","stroke-dasharray":"4,3"});
+ const goal={held:144,pair:18}[metric.value];
+ if(goal)svg("line",{x1:x(0),x2:x(2*split),y1:y(goal),y2:y(goal),stroke:"#a63e21","stroke-dasharray":"2,3"});
+ svg("line",{x1:x(i),x2:x(i),y1:top-8,y2:bottom,stroke:"#173c3b","stroke-width":2});
+ for(const name of d.names){
+  const tone=d.colors[name],values=checkpoints.map(t=>scoresAt(name,t)[key][field]);
+  const b=$("key"+name);
+  b.querySelector("strong").textContent=values[i]+" / "+total;
+  b.setAttribute("aria-pressed",!hidden.has(name));
+  if(hidden.has(name))continue;
+  const points=values.map((v,k)=>[x(k),y(v)]);
+  svg("polyline",{points:points.join(" "),stroke:tone,fill:"none","stroke-width":2.5,"stroke-linejoin":"round"});
+  points.forEach(([cx,cy],k)=>svg("circle",{cx,cy,r:i===k?5:3,fill:tone,stroke:"white","stroke-width":1}));
+ }
+ curve.onpointerdown=e=>{
+  const j=Math.round((e.clientX-curve.getBoundingClientRect().left-margin)/(x(1)-margin));
+  age.value=Math.max(0,Math.min(2*split,j));plot();
+ };
+}
+function learning(){
+ for(const name of d.names){
+  const b=button(name,()=>{
+   if(hidden.has(name))hidden.delete(name);
+   else if(hidden.size===d.names.length-1)hidden.clear();
+   else hidden.add(name);
+   plot();
+  });
+  b.id="key"+name;b.style.setProperty("--tone",d.colors[name]);
+  b.append(newTag("strong"));$("legendKeys").append(b);
+ }
+ age.oninput=metric.onchange=plot;
+ $("atSwitch").onclick=()=>{age.value=split;plot()};
+ $("atEnd").onclick=()=>{age.value=split*2;plot()};
+ $("watch").onclick=()=>replay("",checkpoints[+age.value],metric.value==="block"?"axial":metric.value,0);
+ new ResizeObserver(plot).observe(curve);
+ lessons();retention();plot();
+}
+<!-- LOADER -->
+ role.add(new Option("Two students",""));
+ for(const name of d.names.slice(1))role.add(new Option(name+" and its teacher",name));
+ for(const t of d.ticks)tick.add(new Option("Practice "+fmt(t),"p"+t));
+ for(const t of d.ticks)tick.add(new Option("Play "+fmt(t),t));
+ tick.value=end;tick.onchange=arm.onchange=()=>choose();set.onchange=()=>choose(0);
+ role.onchange=()=>{switchRole(role.value);choose()};
+ $("base").onclick=()=>{tick.value=0;choose()};$("final").onclick=()=>{tick.value=end;choose()};
+ sample.onchange=showTrial;
+ $("minus").onclick=()=>{sample.selectedIndex--;showTrial()};
+ $("plus").onclick=()=>{sample.selectedIndex++;showTrial()};
+ compare("Control","Ramp");teaching();learning();
+<!-- END -->
+</html>
