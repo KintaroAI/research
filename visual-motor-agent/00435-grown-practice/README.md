@@ -1,6 +1,6 @@
 # vm-00435 · Double Ramp, then continue practice to one million decisions
 
-**Complete, pending tag · 2026-12-25.** [Plan](../tasks/00450-grown-practice.md) · [Reproduce](Makefile)
+**Complete · 2026-12-25.** Source `exp/vm-00435` · [Plan](../tasks/00450-grown-practice.md) · [Reproduce](Makefile)
 
 **The doubled student retained all 180 two-target games. It finished with six fewer obstacle wins and never solved a straight-line detour at any sampled checkpoint.** The extra 500,000 demonstrations added only 152 new starting layouts. None required a detour. The run shows what happened with growth and further practice together. We did not train a six-block student on this same second half.
 
@@ -81,6 +81,8 @@ make test run
 ```
 
 The independent checks reconstructed all one million demonstrations, compared 37 sampled video windows with the packed inputs and replayed the open tests. The CPU check compared both predictors across growth, verified separate Adam ages at seven checkpoints and found changed weights in each of the six new blocks. The GPU check matched 37 sampled predictions and losses, the first 20 updates and the final update, including the moving teacher. The browser checks covered all 42,840 layouts in each of four views, 259 comparison values and 103 rendered images. We also checked 139 recorded boards in the 104-second video. The closed exam stayed sealed.
+
+A [clean copy of the tag](/home/user/data/research/visual-motor-agent/exp_00435/tag-verification.log) passed 255 tests, the action audits and sampled optimizer checks. It regenerated all one million demonstrations and, using saved checkpoints, reproduced the forecasts, scores, graphics, HTML and video byte for byte. This verification did not repeat the full training.
 
 ## Next
 
