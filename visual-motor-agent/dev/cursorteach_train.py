@@ -22,6 +22,7 @@ ARMS = ("Frozen", "Slow", "Reward")
 
 class Teacher:
     audit, length = 20, 4
+    base_penalty = 1.
 
     def __init__(self, arm, net, student, n):
         require(arm in ARMS, "Unknown teacher")
@@ -32,15 +33,15 @@ class Teacher:
         self.net = net.eval().requires_grad_(False)
         vector_to_parameters(self.weights, self.net.parameters())
         # All mutable quantities in the captured graph have stable device addresses.
-        self.penalty = student.new_ones(())
+        self.penalty = student.new_full((), self.base_penalty)
         self.current = student.new_zeros(2)
         self.losses = student.new_empty(n, 2)
         self.penalties = student.new_empty(n)
 
     def confirm(self, tick, hit):
-        if hit:
+        if hit and self.length:
             self.until = tick+self.length-1
-        self.penalty.fill_(self.hit_penalty if tick <= self.until else 1.)
+        self.penalty.fill_(self.hit_penalty if tick <= self.until else self.base_penalty)
 
     def record(self, i):
         self.losses[i].copy_(self.current)
@@ -85,7 +86,7 @@ class Student(Learner):
         return torch.stack((latent.detach(), pixel.detach(), board.detach()))
 
 
-def train(out, practice, vision, arm):
+def train(out, practice, vision, arm, *, teacher_type=Teacher, number=429):
     torch.use_deterministic_algorithms(True)
     require("3090" in torch.cuda.get_device_name(), "Use the vm-00429 training device")
     files = manifest(practice, PRACTICE)
@@ -97,7 +98,7 @@ def train(out, practice, vision, arm):
     np.testing.assert_array_equal(state["weights"], np.load(control, allow_pickle=False), strict=True)
     codec, net = initial(vision, "cuda")
     weights = torch.from_numpy(state["weights"]).cuda()
-    teacher = Teacher(arm, copy.deepcopy(net), weights, W.END)
+    teacher = teacher_type(arm, copy.deepcopy(net), weights, W.END)
     model = Student(codec, net, weights, "Dense", lr=RATE, k=WIDTH)
     model.teacher = teacher
     model.batch = model.batch.float()
@@ -105,7 +106,7 @@ def train(out, practice, vision, arm):
         getattr(model.opt, key).copy_(torch.from_numpy(state[key]))
     model.opt.steps.fill_(START)
     model.opt.mask.fill_(True)
-    interact(out, model, arm, number=429, parent_hash=files[name], teacher=teacher)
+    interact(out, model, arm, number=number, parent_hash=files[name], teacher=teacher)
 
 
 if __name__ == "__main__":

@@ -23,9 +23,9 @@ ARMS = ("Control", "Frozen", "Slow", "Reward")
 PAIR = ("Control", "Reward")
 
 
-def attach(rows, name, penalty, loss):
+def attach(rows, name, penalty, loss, *, base=1.):
     """Recover the phase from the world and check it against the teacher log."""
-    require(name in ARMS[1:] and penalty.shape == (len(rows),) and loss.shape == (len(rows), 2),
+    require(name in (*ARMS[1:], "Mean") and penalty.shape == (len(rows),) and loss.shape == (len(rows), 2),
             "Wrong teacher data")
     require(np.isfinite(loss).all() and (loss >= 0).all(), "Invalid disagreement")
     age = count = 0
@@ -34,7 +34,7 @@ def attach(rows, name, penalty, loss):
             age = 1
         elif age:
             age = (age+1) % 5
-        require(weight == np.float32(.1 if age else 1.), "Teacher weight differs from click history")
+        require(weight == np.float32(.1 if age else base), "Teacher weight differs from click history")
         r.update(pulse=age, mse=gap)
         count += age > 0
     return count
@@ -58,18 +58,27 @@ def students(summary):
 def collect(out, practice):
     d = students(json.loads((out/"summary.json").read_text()))
     files = manifest(practice, PRACTICE)
-    live, frozen, blocks = {}, {}, world.trials()
     with np.load(verified(practice, files, "arms/Explorer/forecasts/0.npz"), allow_pickle=False) as f:
         empty = f["starts"]
-    for name in ARMS:
-        folder = out/"arms"/name
+    teachers = json.loads((out/"teachers.json").read_text())
+    return collect_games(d, empty, teachers, lambda name, path: out/path)
+
+
+def collect_games(d, empty, teachers, source):
+    """Rebuild the four streams and their checks from current or archived runs."""
+    live, frozen, blocks = {}, {}, world.trials()
+    for name in d["arms"]:
+        def path(key):
+            return source(name, f"arms/{name}/{key}")
+
         report = d["arms"][name]
-        with np.load(folder/"stream.npz", allow_pickle=False) as f:
+        with np.load(path("stream.npz"), allow_pickle=False) as f:
             live[name] = rows = replay.live_rows(dict(f), "Explorer")
             if name == "Control":
                 require("penalty" not in f and "teacher_loss" not in f, "Control unexpectedly has a teacher")
             else:
-                n = attach(rows, name, f["penalty"], f["teacher_loss"])
+                base = report["exposure"]["mean_penalty"] if name == "Mean" else 1.
+                n = attach(rows, name, f["penalty"], f["teacher_loss"], base=base)
                 require(n == report["exposure"]["reduced"], "Wrong penalty count")
                 means = report["teacher"]["all"]
                 np.testing.assert_allclose(f["teacher_loss"].mean(axis=0, dtype=np.float64),
@@ -80,16 +89,17 @@ def collect(out, practice):
                 and totals["overrides"] == sum(r["a"] != r["p"] for r in rows), "Live replay differs")
         frozen[name] = {}
         for t in TICKS:
-            frozen[name][t] = dict(block=replay.games(folder/f"forecasts/block_{t}.npz", blocks, True),
-                                   empty=replay.games(folder/f"forecasts/{t}.npz", empty, False))
+            frozen[name][t] = dict(block=replay.games(path(f"forecasts/block_{t}.npz"), blocks, True),
+                                   empty=replay.games(path(f"forecasts/{t}.npz"), empty, False))
             replay.check_scores(frozen[name][t], report["scores"][str(t)])
         require(frozen["Control"][0] == frozen[name][0], "Different baseline games")
-    teachers = json.loads((out/"teachers.json").read_text())
-    for name in ("Slow", "Reward"):
-        folder = out/"teachers"/name
+    for name in teachers:
+        def path(key):
+            return source(name, f"teachers/{name}/{key}")
+
         for t in TICKS[-3:]:
-            actual = teacher_counts(replay.games(folder/f"block_{t}.npz", blocks, True),
-                                    replay.games(folder/f"{t}.npz", empty, False))
+            actual = teacher_counts(replay.games(path(f"block_{t}.npz"), blocks, True),
+                                    replay.games(path(f"{t}.npz"), empty, False))
             require(actual == teachers[name][str(t)], "Different teacher-only test scores")
         d["arms"][name]["readout"] = teachers[name]
     return d, live, frozen
@@ -130,37 +140,42 @@ def overview(d):
               "The teacher keeps the original weights from 100,000 demonstrations.",
               "After every update the teacher moves 0.01% of the way toward the student.",
               "Same as Slow, with 10% of the penalty on a successful click and the next three updates.")
-    for j, (name, label) in enumerate(zip(ARMS, labels, strict=True)):
+    n = d["arms"]["Reward"]["exposure"]["reduced"]
+    caption = f"Reward used the lower penalty on {n:,} of 100,000 decisions. All students kept the learning rate at 0.000003."
+    return overview_rows(p, d, labels, caption)
+
+
+def overview_rows(p, d, labels, caption):
+    for j, (name, label) in enumerate(zip(d["arms"], labels, strict=True)):
         y = 198+41*j
         shared.marker(p, name, 55, y)
         p.text(75, y, name, 20, shared.COLORS[name], True)
         p.text(208, y, label, 19, INK)
-    n = d["arms"]["Reward"]["exposure"]["reduced"]
-    p.text(40, 368, f"Reward used the lower penalty on {n:,} of 100,000 decisions. All students kept the learning rate at 0.000003.", 18, PINE, True)
+    p.text(40, 368, caption, 18, PINE, True)
     p.text(40, 421, "Live clicks per completed attempt", 20, NOTE, True)
     p.text(1225, 421, "Unassisted tests at 100k", 20, NOTE, True, "rm")
     xs = (57, 245, 379, 518, 656, 822, 982, 1154)
     for j, title in enumerate(("Model", "First 50k", "Last 50k", "Last 10k", "Overall", "Obstacle", "Detour", "Empty")):
         p.text(xs[j], 462, title, 17, NOTE, True, "mm" if j else "lm")
-    for j, name in enumerate(ARMS):
+    for j, name in enumerate(d["arms"]):
         arm = d["arms"][name]
         runs, s = arm["live"]["intervals"], arm["scores"][str(END)]
         values = (name, rate(runs[:5]), rate(runs[5:]), rate(runs[-1:]), rate(runs),
                   f'{s["block"]["hit"]} / 360', f'{s["axial"]["hit"]} / 144', f'{s["held"]["second"]} / 180')
         y = 502+40*j
-        p.box(40, y-18, 1200, 36, MINT if name == "Reward" else "white", 7)
+        p.box(40, y-18, 1200, 36, MINT if name in ("Reward", "Mean") else "white", 7)
         for k, value in enumerate(values):
             p.text(xs[k], y, value, 19, shared.COLORS[name], True, "mm" if k else "lm")
     p.text(40, 680, "Detours require leaving a straight path. Empty games require two clicks. All four students trained on the same RTX 3090.", 17, NOTE)
     return p
 
 
-def windows(live):
+def windows(live, other="Slow"):
     """The first reduction and the first behavioral difference between the moving teachers."""
     early = live["Reward"]
     n = len(early)
     first = next((i for i, r in enumerate(early) if r["pulse"]), 0)
-    split = next((i for i, r in enumerate(early) if r["a"] != live["Slow"][i]["a"]), None)
+    split = next((i for i, r in enumerate(early) if r["a"] != live[other][i]["a"]), None)
     stop = min(n, first+6)
     yield max(0, first-2), stop, first
     if split is not None and split >= stop:
@@ -183,13 +198,15 @@ def panel(p, name, j, pixels, label, result, info, detail, highlight):
 def live_page(d, live, lights, i):
     p = page(d, f"Live decision {i+1:,}", "Board before the move    /    Each model plays its own game")
     p.text(40, 139, "Click the ring with the cross. Lights show the played command, from left to right in the order Up, Down, Left, Right, Click.", 18, NOTE)
-    for j, name in enumerate(ARMS):
+    for j, name in enumerate(d["arms"]):
         r = live[name][i]
         pixels = world.signal(*r["b"], r["a"], lights[i])[0]
         age = r.get("pulse", 0)
         info, detail = "No teacher", "Learns from the outcome"
         if "mse" in r:
             info = f"Penalty × 0.1   ·   {age} of 4" if age else "Penalty × 1"
+            if name == "Mean":
+                info = f'Penalty × {d["arms"][name]["exposure"]["mean_penalty"]:.6f}'
             detail = f'Forecast gap   {sum(r["mse"]):.4g}'
         panel(p, name, j, pixels, f'Proposed {r["p"]}  →  Played {r["a"]}', r["result"], info, detail, bool(age))
     p.text(40, 655, "Each student can change its move to avoid familiar outcomes. Only a successful click restarts the four updates.", 18, NOTE)
@@ -207,12 +224,12 @@ def example(frozen, kind):
     return 0, tuple(t[0] for t in trials)
 
 
-def test_page(d, games, kind, start, turn):
+def test_page(d, games, kind, start, turn, *, note=None):
     blocked = kind == "block"
     title = "Forced detour" if blocked else "Two clicks on the empty board"
     p = page(d, title, f"Final test   /   Start {start+1} of {144 if blocked else 180}   /   Turn {turn}")
     p.text(40, 139, "All four students start on the same layout. No learning, teacher or familiarity. Boards show the result of each move.", 18, NOTE)
-    for j, (name, g) in enumerate(zip(ARMS, games, strict=True)):
+    for j, (name, g) in enumerate(zip(d["arms"], games, strict=True)):
         n = len(g["a"])
         t = min(turn, n)
         pixels = (world.draw if blocked else squares.draw)(*g["b"][t])
@@ -223,7 +240,7 @@ def test_page(d, games, kind, start, turn):
         status = "Solved" if win else "Timed out" if t == n else "In play"
         panel(p, name, j, pixels, label, result, status, f"Clicks   {hits} / {len(g['h'])}", win)
     p.text(40, 655, "The last board stays visible when a game ends. U, D, L, R and C mean up, down, left, right and click.", 18, NOTE)
-    p.text(40, 687, "Each test shows the first layout with a difference in success. If all outcomes agree, it shows the first layout.", 18, NOTE)
+    p.text(40, 687, note or "Each test shows the first layout with a difference in success. If all outcomes agree, it shows the first layout.", 18, NOTE)
     return p
 
 

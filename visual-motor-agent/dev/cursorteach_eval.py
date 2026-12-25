@@ -30,7 +30,7 @@ def totals(empty, blocked):
 
 
 @torch.inference_mode()
-def evaluate(out, practice, vision, follow, control=False):
+def evaluate(out, practice, vision, follow, control=False, mean=False):
     torch.use_deterministic_algorithms(True)
     require("3090" in torch.cuda.get_device_name(), "Use the original evaluation card")
     files = manifest(practice, PRACTICE)
@@ -62,7 +62,8 @@ def evaluate(out, practice, vision, follow, control=False):
             save(dest/name, data)
         return totals(empty, blocked)
 
-    arms = ("Control",) if control else ARMS
+    require(not (control and mean), "Choose one experiment")
+    arms = ("Mean",) if mean else ("Control",) if control else ARMS
     for t in world.TICKS:
         for arm in arms:
             folder = out/"arms"/arm
@@ -74,7 +75,7 @@ def evaluate(out, practice, vision, follow, control=False):
 
     # Supplementary open readout. These forecasts never enter the student's history.
     teachers = {}
-    for arm in ("Slow", "Reward"):
+    for arm in (("Mean",) if mean else ("Slow", "Reward")):
         teachers[arm] = {}
         for t in world.TICKS[-3:]:
             weights = np.load(out/"arms"/arm/"teacher"/f"{t}.npy", allow_pickle=False)
@@ -90,4 +91,5 @@ if __name__ == "__main__":
         parser.add_argument("--"+flag, type=Path, required=True)
     parser.add_argument("--follow", action="store_true")
     parser.add_argument("--control", action="store_true")
+    parser.add_argument("--mean", action="store_true", help="Evaluate the vm-00430 student and teacher")
     evaluate(**vars(parser.parse_args()))

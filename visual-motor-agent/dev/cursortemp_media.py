@@ -27,7 +27,7 @@ PAIR = ("Trace", "Adaptive")
 COLORS = dict(zip(ARMS, (BLUE, "#a54a14", "#6834ac", PINE), strict=True))
 COLORS["Repeat"] = "#743e9b"
 COLORS.update(Constant=BLUE, Boost="#a54a14", Dip=PINE)
-COLORS.update(Control=BLUE, Frozen="#a54a14", Slow="#6834ac", Reward=PINE)
+COLORS.update(Control=BLUE, Frozen="#a54a14", Slow="#6834ac", Reward=PINE, Mean="#a54a14")
 
 
 def probabilities(scores, temperature):

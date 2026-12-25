@@ -150,8 +150,8 @@ def interact(out, model, arm, *, number, parent_hash, click_rate=None, credit=No
         settings["sample_seed"] = sampler.seed
     if teacher is not None:
         extra.update(teacher_loss=teacher.losses.cpu().numpy(), penalty=teacher.penalties.cpu().numpy())
-        settings.update(teacher_rate=teacher.rate, penalty=1., hit_penalty=teacher.hit_penalty,
-                        length=teacher.length)
+        settings.update(teacher_rate=teacher.rate, penalty=teacher.base_penalty,
+                        hit_penalty=teacher.hit_penalty, length=teacher.length)
     arrays(folder/"stream.npz", before=before, after=after, reset=reset, repeated=repeated,
            update=np.ones(n, bool), actions=actions, proposed=proposed, familiarity=familiarity,
            squares=squares, errors=errors.cpu().numpy(), **extra)
