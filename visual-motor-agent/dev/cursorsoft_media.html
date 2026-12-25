@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Does a sampled move become a learned skill? · vm-00434</title>
+<style>
+:root{color-scheme:light;--ink:#132e2e;--note:#4e6664;--line:#d1ded8;--pine:#0b6453;--mist:#e5f1eb;--paper:#f6f6ef;--rust:#984021}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.48 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1250px;margin:auto;padding:24px clamp(12px,3vw,37px) 60px}
+h1,h2,p{margin:0}h1{font-size:clamp(28px,3.5vw,41px);line-height:1.14;letter-spacing:-.032em;margin:15px 0 9px}
+h2{font-size:22px;line-height:1.2;margin-bottom:7px}
+a{color:var(--pine);text-underline-offset:3px}
+strong,th{font-weight:670}small,.note{color:var(--note);font-size:14px}
+.flex,.group,nav,.controls{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.flex{justify-content:space-between}.group{gap:6px}nav{font-size:14px;font-weight:630;gap:17px}
+.kicker{color:var(--pine);font-weight:740;letter-spacing:.11em;text-transform:uppercase;font-size:13px}
+.box{background:white;border:1px solid var(--line);border-radius:16px;padding:17px;margin:17px 0;scroll-margin:16px}
+label{display:grid;font-size:13px;font-weight:640;gap:4px;color:var(--note)}
+button,select,input{font:inherit;color:var(--ink);cursor:pointer;min-width:0;max-width:100%;accent-color:var(--pine)}
+button,select{font-size:14px;font-weight:620;border:1px solid #abc0b6;border-radius:8px;padding:7px 11px;background:white}
+button:hover:not(:disabled),select:hover{background:var(--mist);border-color:var(--pine)}
+button:disabled{cursor:default;opacity:.58}
+.primary,.primary:hover:not(:disabled){background:var(--pine);color:white;border-color:var(--pine)}
+:focus-visible{outline:3px solid #2679bc;outline-offset:3px}
+.choices{display:grid;grid-template-columns:1.2fr .9fr 1.1fr 1fr 1.4fr;gap:10px;margin-bottom:14px}
+select{width:100%;height:39px}
+#trial{width:265px}#count{font-weight:660;color:var(--pine)}
+#description{margin-top:12px}#place{min-width:65px;text-align:right;font-size:14px}
+.controls{margin:18px 0 10px}#play{width:79px}#turn{flex:1;min-width:160px}
+#boards{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:12px}
+article{background:white;border:1px solid var(--line);border-top:4px solid var(--color);padding:clamp(8px,1.15vw,15px);border-radius:12px}
+article header{font-weight:750;font-size:clamp(15px,1.6vw,19px);color:var(--color)}
+article small{display:block}article .status{font-size:14px;margin-top:6px;font-weight:640}
+.won{color:var(--pine)}.changed,.lost{color:var(--rust)}
+canvas{display:block;width:100%;max-width:256px;aspect-ratio:1;image-rendering:pixelated;margin:7px auto 11px}
+.action{font-size:15px;font-weight:670}article .detail{min-height:41px;margin:3px 0 5px;font-size:13px}
+.track{display:grid;grid-template-columns:repeat(6,1fr);gap:4px}
+.track button{font-size:14px;padding:3px 0;border-radius:5px;color:var(--ink);background:#f1f3f0;border:1px solid transparent}
+.track button.past{background:var(--mist);color:var(--pine)}
+.track button.override{background:#dae9fa;color:#204f85}
+.track button.sampled{background:#ffe6cc;color:var(--rust)}
+.track button.now{box-shadow:inset 0 0 0 2px var(--color);font-weight:720}
+#legend{margin:10px 0 19px}.visit{color:#204f85}
+#result,.key{background:var(--mist);padding:12px 14px;border-radius:10px;margin-top:12px;font-size:15px}
+.scroll{overflow:auto;margin:10px 0}
+table{border-collapse:collapse;white-space:nowrap;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
+th,td{text-align:right;border-bottom:1px solid var(--line);padding:8px}
+th{color:var(--note)}td:first-child,th:first-child{text-align:left}tbody tr:last-child td{font-weight:650}
+td span{color:var(--note);font-size:12px;padding-left:6px;display:inline-block}
+td .first,td .second{padding:0;font-size:14px;font-weight:650;min-width:23px;text-align:center}td .first{color:#205b90}td .second{color:var(--pine)}td button{font-size:13px;padding:4px 8px}
+summary{cursor:pointer;font-weight:680}details p{margin-top:8px}
+[hidden]{display:none!important}
+@media(max-width:940px){
+ .choices{grid-template-columns:repeat(3,minmax(0,1fr))}#boards{gap:8px}
+ #boards.four{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:670px){
+ .choices{grid-template-columns:repeat(2,minmax(0,1fr))}.choices label:last-child{grid-column:span 2}
+ .box{padding:12px}#boards{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .track{gap:2px}.track button{font-size:12px}.action{font-size:14px}article .detail{font-size:12px}
+ button,select{font-size:13px;padding:8px 7px}nav{gap:11px}#turn{order:1;flex-basis:100%}#trial,.group{width:100%}
+}
+@media(max-width:385px){
+ .choices{grid-template-columns:1fr}.choices label:last-child{grid-column:auto}
+ .controls{gap:4px}#place{min-width:58px}#boards,#boards.four{gap:5px}article{padding:6px}
+ .track{gap:1px}.track button{padding:4px 0}
+}
+</style>
+</head>
+<body>
+<main>
+<div class="flex"><span class="kicker">VM 00434&nbsp; / &nbsp;Cursor world</span><nav><a href="#player">Replay</a><a href="#transfer">Frozen tests</a><a href="#live">Live play</a><a href="#notes">Method</a></nav></div>
+<h1>Does a sampled move become a learned skill?</h1>
+<p>Ramp kept learning for 100,000 more decisions in two branches. Greedy chose the highest score. Mild sampled at temperature 0.01.</p>
+<p id="loading" class="box">Opening the recorded games…</p>
+<div id="content" hidden>
+<div id="result"></div>
+<section id="player" class="box">
+<div class="choices">
+<label>Games<select id="source"><option value="Ramp">Ramp · matched grid</option><option value="Mean">Mean · pilot only</option><option value="test">Original tests</option></select></label>
+<label id="rule">Visit rule<select id="mode"><option value="carry_on">On</option><option value="carry_off">Off</option></select></label>
+<label id="age" hidden>Added play<select id="tick"></select></label>
+<label>Layout<select id="axis"></select></label>
+<label id="position">Block position<select id="subset"><option value="reserved">Reserved</option><option value="eligible">Familiar</option><option value="adjacent">Familiar · near</option><option value="far">Familiar · far</option><option value="all">All</option></select></label>
+<label>Compare outcomes<select id="find"></select></label>
+</div>
+<div class="flex">
+<div class="group"><select id="trial" aria-label="Choose a trial"></select><button id="prev">← Previous</button><button id="next">Next →</button><button id="draw">Next draw</button></div>
+<span id="count"></span>
+</div>
+<p id="description" class="note"></p>
+</section>
+<div id="replay">
+<div class="flex"><h2 id="title"></h2><small id="start"></small></div>
+<div class="controls"><button id="play" class="primary">Play</button><button id="back" aria-label="Previous turn">−1</button>
+<button id="ahead" aria-label="Next turn">+1</button><button id="restart">Restart</button>
+<input type="range" id="turn" min="0" max="12" value="0" aria-label="Turn"><output id="place" for="turn"></output></div>
+<div id="boards"></div>
+<p id="legend" class="note">Move the cross around the gray block and click the ring. Choose any command to see its outcome.
+<span id="rules"><span class="changed">Amber marks sampling changes.</span> <span class="visit">Blue marks visit overrides.</span> </span>C means Click.</p>
+</div>
+<section class="box">
+<h2 id="scope"></h2>
+<p id="counted" class="note"></p>
+<div class="scroll" id="totals"></div>
+<p class="note" id="paired"></p>
+</section>
+<section class="box" id="transfer">
+<h2>Original tests with sampling off</h2>
+<p>Counts show <strong style="color:#205b90">Greedy</strong> then <strong style="color:var(--pine)">Mild</strong>. Choose a checkpoint to play its games without learning or visits.</p>
+<div class="scroll" id="scores"></div>
+<p class="note">At 75k and 100k, Mild must add at least 12 vertical wins while losing at most 6 horizontal wins and 9 two-target wins. A pair requires solving both obstacle placements in three turns each.</p>
+</section>
+<section class="box" id="live">
+<h2>Live play with learning on</h2>
+<p id="fork"></p>
+<div class="scroll" id="intervals"></div>
+<p class="note">A win counts when a target is clicked. Clicks and timeouts count in the interval where each attempt ends. A sampling change means Mild chose a different command from its own highest score after the visit rule. Differences are percentage points.</p>
+</section>
+<details id="notes" class="box">
+<summary>How to read the experiment</summary>
+<p>The starting students trained on 500,000 demonstrations and then 500,000 decisions of autonomous play. Only Ramp continued learning in the two branches. Both resumed the same game with the original student, moving teacher, optimizer, memory and frozen vision.</p>
+<p>The visit rule subtracts 0.18 per recent visit to a known destination, with visit weight halving every four decisions. The greedy policy chooses the brightest adjusted square. The sampled policy draws one of five commands from a softmax over those same scores at temperature 0.01.</p>
+<p>The frozen pilot games are separate from training. Each grid contains all 480 forced detours. Every game uses 20 frames of post-click history and four initial board frames. Each layout has four histories, with four sampled games per history. Within each trial, boards start with identical pixels and use the same lighting. Subsequent moves and observations may differ. On opening, the viewer selects the first reserved vertical trial where sampling changes a loss to a win. The totals include all trials in the group.</p>
+<p>Reserved target and block pairs were excluded from play. All familiar layouts occurred during the original recording. Near means the obstacle touches the target. Far means there is at least one open cell between them.</p>
+<p>The original tests start with repeated board frames, and use the original command readout. Replays always use frozen students. Outcomes on repeated boards are related. These results cover one pair of training runs.</p>
+</details>
+</div>
+</main>
+<script type="application/json" id="payload">__PAYLOAD__</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const d=JSON.parse($("payload").textContent);
+const fmt=n=>n.toLocaleString("en-US");
+const pct=(k,n)=>(100*k/n).toFixed(1)+"%";
+const signed=n=>(n>0?"+":"")+n;
+const chance=p=>p>0&&p<.0005?"<0.1%":pct(p,1);
+const word={U:"Up",D:"Down",L:"Left",R:"Right",C:"Click","?":"Tie"};
+const classic=()=>$("source").value==="test";
+const ramp=()=>$("source").value==="Ramp";
+const mode=()=>$("mode").value;
+const tick=()=>+$("tick").value;
+const axis=()=>$("axis").value;
+const subset=()=>$("subset").value;
+const title=id=>$(id).selectedOptions[0].text;
+let games,n,pool=[],index=0,rows=[],selection=0,timer=0,turn=0;
+__DRAW__
+function options(id,values,chosen){
+ $(id).replaceChildren(...Object.entries(values).map(([k,v])=>new Option(v,k)));
+ if(Object.hasOwn(values,chosen))$(id).value=chosen;
+}
+function table(id,head,body){
+ $(id).innerHTML="<table><thead><tr>"+head.map(s=>"<th>"+s+"</th>").join("")+"</tr></thead><tbody>"+
+  body.map(r=>"<tr>"+r.map(s=>"<td>"+s+"</td>").join("")+"</tr>").join("")+"</tbody></table>";
+}
+const testOptions={vertical:"Vertical",horizontal:"Horizontal",held:"Two targets",block:"All obstacles",pair:"Paired boards",bent:"Bent routes",seen:"Seen targets",click:"Click only"};
+const empty=()=>["held","seen","click"].includes(axis());
+const kind=()=>empty()?"empty":"block";
+function original(){
+ const starts=games.tests.Greedy[0][kind()];
+ const eligible=(r,i)=>{
+  const [c,g]=r.b[0],v=c%6===g%6;
+  switch(axis()){
+   case "held":return i<180;
+   case "seen":return i>=180&&i<360;
+   case "click":return i>=360;
+   case "block":return true;
+   case "pair":return i<72;
+   case "bent":return i>=216;
+   default:return i>=72&&i<216&&v===(axis()==="vertical");
+  }
+ };
+ return starts.map((r,i)=>eligible(r,i)?i:-1).filter(i=>i>=0);
+}
+function groupMatch(x){
+ const g=subset();
+ return x.axis===axis()&&(g==="all"||g===x.group||g==="eligible"&&x.group!=="reserved");
+}
+function pack(i){
+ if(classic())return [games.tests.Greedy[0][kind()][i],...d.order.map(k=>games.tests[k][tick()][kind()][i])];
+ const k=$("source").value,m=mode();
+ const group=[games.baseline[k][m][i%n],games.pilot[k][m][i]];
+ if(ramp())for(const arm of d.order)group.push(games.final[arm][m][i%n]);
+ return group;
+}
+const win=g=>classic()?!!g.h[empty()&&axis()!=="click"?1:0]:!!g.h;
+function match(i){
+ const rs=pack(i),a=+win(rs.at(-2)),b=+win(rs.at(-1)),pilot=+win(rs[1])-win(rs[0]);
+ switch($("find").value){
+  case "sg":return pilot>0;
+  case "sl":return pilot<0;
+  case "sample":return rs[1].a!==rs[1].g;
+  case "gain":return b>a;
+  case "loss":return b<a;
+  case "changed":return a!==b;
+  default:return true;
+ }
+}
+function summary(){
+ const fmtScore=(k,n)=>pct(k,n)+"<span>"+fmt(k)+" / "+fmt(n)+"</span>";
+ const changes=(a,b)=>fmt(a)+" gained, "+fmt(b)+" lost";
+ $("scope").textContent="All results · "+title("axis")+(classic()?" · "+fmt(tick())+" added decisions":" · "+title("subset")+" · Visits "+title("mode").toLowerCase());
+ if(classic()){
+  const ids=original(),outcomes=ids.map(i=>pack(i).map(win));
+  const count=j=>outcomes.filter(r=>r[j]).length;
+  table("totals",["Starting Ramp","Greedy","Mild"],[[0,1,2].map(j=>fmtScore(count(j),ids.length))]);
+  $("counted").textContent=(axis()==="pair"?"Individual obstacle boards. ":empty()&&axis()!=="click"?"Both targets clicked. ":"Target clicked. ")+"Counts ignore the replay outcome filter.";
+  $("paired").textContent="Mild vs Greedy · "+changes(outcomes.filter(r=>r[2]&&!r[1]).length,outcomes.filter(r=>!r[2]&&r[1]).length);
+  return;
+ }
+ const v=d.pilot[$("source").value][axis()][subset()][mode()];
+ const row=[["Sampling now",fmtScore(v.before,v.n),fmtScore(v.hit,v.n),changes(v.gained,v.lost)]];
+ if(ramp()){
+  const s=d.comparison[axis()][subset()][mode()];
+  row.push(["After training",fmtScore(s.before,s.n),fmtScore(s.hit,s.n),changes(s.gained,s.lost)]);
+ }
+ table("totals",["Comparison","Greedy",ramp()?"Sampled or trained with sampling":"Sampled","Change in wins"],row);
+ $("counted").textContent="The pilot repeats each greedy result for four draws. "+(ramp()?"Final tests use each input once. ":"")+"Counts ignore the outcome filter.";
+ $("paired").textContent="Sampling changed "+fmt(v.sampled)+" of "+fmt(v.moves)+" commands ("+pct(v.sampled,v.moves)+") in this pilot group.";
+}
+function setup(wanted){
+ const tests=classic();
+ $("rule").hidden=$("position").hidden=$("draw").hidden=$("rules").hidden=tests;
+ $("age").hidden=!tests;
+ options("axis",tests?testOptions:{vertical:"Vertical",horizontal:"Horizontal"},axis());
+ const filters={all:"All trials"};
+ if(!tests)Object.assign(filters,{sg:"Sampling gains",sl:"Sampling losses",sample:"Sample changed move"});
+ if(tests||ramp())Object.assign(filters,{gain:"Mild gains",loss:"Mild losses",changed:"Mild differs in success"});
+ options("find",filters,$("find").value);
+ refresh(wanted);
+}
+function refresh(wanted){
+ pause();
+ summary();
+ const all=classic()?original():Array.from({length:n*d.tapes},(_,i)=>i).filter(i=>groupMatch(games.info[i%n]));
+ // A final comparison is repeated across the four sampled games for an input.
+ // Show one replay per input when filtering solely on the final students.
+ const finalOnly=ramp()&&["gain","loss","changed"].includes($("find").value);
+ pool=all.filter(i=>(!finalOnly||i<n)&&match(i));
+ if(finalOnly&&wanted!==undefined)wanted%=n;
+ const options=document.createDocumentFragment();
+ for(const i of pool){
+  const info=games.info[i%n];
+  const label=classic()?"Game "+(i+1):"Grid "+(i%n+1)+" · History "+info.rep+" · Draw "+(1+Math.floor(i/n));
+  options.append(new Option(label,i));
+ }
+ $("trial").replaceChildren(options);
+ $("replay").hidden=!pool.length;
+ $("next").disabled=$("prev").disabled=$("trial").disabled=pool.length<2;
+ $("draw").disabled=!pool.length;
+ if(!pool.length){
+  $("description").textContent="No games match this filter. Choose all trials to see the full group.";
+  $("count").textContent="No trials";rows=[];return;
+ }
+ $("description").textContent=classic()?"Each student starts with the same repeated board. No visit rule or sampling.":
+  "The first two panels test the same frozen student. The pilot games never train the student."+
+  (ramp()?" The last two show the continued students, both choosing greedily.":" Mean took part only in the frozen pilot.");
+ pick(Math.max(0,pool.indexOf(wanted)));
+}
+function pick(pos){
+ pause();
+ index=(pos+pool.length)%pool.length;selection=pool[index];
+ $("trial").selectedIndex=index;$("count").textContent=fmt(index+1)+" of "+fmt(pool.length);
+ rows=pack(selection);
+ $("turn").max=Math.max(...rows.map(r=>r.a.length));
+ const [c,g,b]=classic()?rows[0].b[0]:games.info[selection%n].start;
+ $("title").textContent=classic()?title("axis")+" · "+fmt(tick())+" added decisions":
+  title("axis")+" · "+(games.info[selection%n].group==="reserved"?"Reserved":"Familiar")+" · Visits "+title("mode").toLowerCase();
+ $("start").textContent="Cursor "+(c+1)+" · Target "+(g+1)+(b===undefined?"":" · Block "+(b+1));
+ const labels=classic()?["Starting Ramp","Greedy","Mild"]:d.labels.map(s=>s.replace("Ramp",$("source").value));
+ $("boards").replaceChildren();$("boards").style.setProperty("--n",rows.length);
+ $("boards").className=rows.length===4?"four":"";
+ rows.forEach((r,j)=>{
+  const el=document.createElement("article");
+  el.style.setProperty("--color",d.colors[classic()&&j?j+1:j]);
+  el.innerHTML='<header></header><div class="status"></div><canvas width="64" height="64"></canvas><div class="action"></div><small class="detail"></small><div class="track"></div>';
+  el.querySelector("header").textContent=labels[j];
+  el.querySelector("canvas").setAttribute("aria-label",labels[j]+" board");
+  for(let k=0;k<r.a.length;k++){
+   const key=document.createElement("button"),a=r.a[k],greedy=r.g?.[k]??a,raw=r.p?.[k]??a;
+   key.onclick=()=>{pause();seek(k+1)};
+   key.title="Turn "+(k+1)+" · "+(classic()?word[a]:"Raw "+word[raw]+" · Top "+word[greedy]+" · Played "+word[a]);
+   key.textContent=a;key.className=greedy!==a?"sampled":raw!==greedy?"override":"";
+   el.querySelector(".track").append(key);
+  }
+  $("boards").append(el);
+ });
+ seek(0);
+}
+function pause(){clearInterval(timer);timer=0;$("play").textContent="Play"}
+function seek(t){
+ turn=Math.min(+$("turn").max,Math.max(0,t));
+ $("turn").value=turn;$("place").textContent=turn?"Turn "+turn:"Start";
+ $("back").disabled=turn===0;$("ahead").disabled=turn===+$("turn").max;
+ rows.forEach((r,j)=>{
+  const el=$("boards").children[j],k=Math.min(turn,r.a.length),done=k===r.a.length;
+  const status=el.querySelector(".status");
+  status.textContent=done?(win(r)?"Solved in "+k:"Unsolved"):(k?"In play":"Ready");
+  status.className="status"+(done?(win(r)?" won":" lost"):"");
+  const state=i=>classic()?r.b[i]:[r.c[i],...games.info[selection%n].start.slice(1)];
+  draw(el.querySelector("canvas"),...state(k));
+  const action=el.querySelector(".action"),detail=el.querySelector(".detail");
+  action.textContent="Starting board";action.className="action";detail.textContent="No command yet";
+  if(k){
+   const a=r.a[k-1],greedy=r.g?.[k-1]??a,raw=r.p?.[k-1]??a;
+   const [c,g]=state(k-1),hit=a==="C"&&c===g;
+   const result=a==="C"?(hit?"Clicked":"Missed click"):a==="?"?"Tie":c===state(k)[0]?"Blocked":state(k)[0]===g?"On target":"Moved";
+   action.textContent="Turn "+k+" · "+word[a]+" · "+result;
+   action.className="action"+(greedy!==a?" changed":raw!==greedy?" visit":"");
+   detail.textContent=classic()?"Brightness "+pct(Math.max(...r.sums[k-1]),256*255):
+    "Raw "+word[raw]+" · Top "+word[greedy]+(r.chance?" · P("+a+") "+chance(r.chance[k-1]):"");
+  }
+  el.querySelectorAll(".track button").forEach((key,i)=>{key.classList.toggle("now",i===k-1);key.classList.toggle("past",i<k)});
+ });
+ if(turn===+$("turn").max)pause();
+}
+function report(){
+ const choices=d.decision.late;
+ const delta=(t,k)=>signed(choices[t][k]);
+ $("result").textContent="Mild vs Greedy · Vertical wins out of 72 changed by "+delta(75000,"vertical")+" at 75k and "+delta(100000,"vertical")+
+  " at 100k. "+(d.decision.passes?"Both checkpoints met the transfer goal.":"The transfer goal was missed.");
+ const stats=d.ticks.map(t=>{
+  const pair=f=>d.order.map((name,j)=>'<span class="'+(j?"second":"first")+'">'+fmt(f(d.arms[name].scores[t]))+'</span>').join(" · ");
+  return ['<button data-tick="'+t+'">'+fmt(t)+'</button>',pair(x=>x.directions.vertical),pair(x=>x.directions.horizontal),
+   pair(x=>x.held.second),pair(x=>x.block.hit),pair(x=>x.paired.three)];
+ });
+ table("scores",["Added play","Vertical / 72","Horizontal / 72","Two targets / 180","Obstacles / 360","Pairs / 36"],stats);
+ $("scores").querySelectorAll("button").forEach(el=>el.onclick=()=>{
+  $("source").value="test";$("tick").value=el.dataset.tick;$("find").value="all";setup();
+  $("player").scrollIntoView();
+ });
+ const num=d.divergence.actions;
+ $("fork").textContent=(num?"The first action difference was at decision "+fmt(num)+". ":"The action sequences matched. ")+
+  "The branches resume an attempt already "+d.arms.Greedy.live.carried_turns+" turns old. Their boards can diverge.";
+ const intervals=d.arms.Greedy.live.intervals;
+ const values=Array.from({length:intervals.length+1},(_,i)=>{
+  const [g,m]=d.order.map(name=>i===intervals.length?d.arms[name].live.all:d.arms[name].live.intervals[i]);
+  const format=x=>pct(x.hits,x.goals)+"<span>"+fmt(x.hits)+" / "+fmt(x.goals)+"</span>";
+  const diff=100*(m.hits/m.goals-g.hits/g.goals);
+  return [i===intervals.length?"All decisions":fmt(m.start)+" – "+fmt(m.end),format(g),format(m),signed(diff.toFixed(2))+" pp",fmt(m.sampled)+" / "+fmt(m.moves)];
+ });
+ table("intervals",["Decisions","Greedy","Mild","Difference","Sampling changes"],values);
+}
+async function init(){
+ const raw=Uint8Array.from(atob(d.archive),c=>c.charCodeAt(0));
+ const stream=new Blob([raw]).stream().pipeThrough(new DecompressionStream("deflate"));
+ games=await new Response(stream).json();n=games.info.length;
+ options("tick",Object.fromEntries(d.ticks.map(t=>[t,fmt(t)])),100000);
+ report();
+ $("source").onchange=()=>{
+  const board=selection;
+  setup(!classic()&&rows.length&&"c" in rows[0]?board:undefined);
+ };
+ $("mode").onchange=$("tick").onchange=()=>refresh(selection);
+ for(const id of ["axis","subset","find"])$(id).onchange=()=>refresh();
+ $("draw").onclick=()=>{$("find").value="all";refresh((selection+n)%(n*d.tapes))};
+ $("trial").onchange=e=>pick(e.target.selectedIndex);
+ $("prev").onclick=()=>pick(index-1);$("next").onclick=()=>pick(index+1);
+ $("turn").oninput=e=>{pause();seek(+e.target.value)};
+ $("back").onclick=()=>{pause();seek(turn-1)};
+ $("ahead").onclick=()=>{pause();seek(turn+1)};
+ $("restart").onclick=()=>{pause();seek(0)};
+ $("play").onclick=()=>{
+  if(timer){pause();return}
+  if(turn===+$("turn").max)seek(0);
+  $("play").textContent="Pause";timer=setInterval(()=>seek(turn+1),655);
+ };
+ setup();
+ const first=pool.findIndex(i=>{const [a,b]=pack(i);return !win(a)&&win(b)});
+ if(first>=0)pick(first);
+ $("loading").hidden=true;$("content").hidden=false;
+}
+init().catch(error=>{$("loading").textContent="The replay needs a browser with built-in deflate support. "+error.message;console.error(error)});
+</script>
+</body>
+</html>
