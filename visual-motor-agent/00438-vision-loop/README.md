@@ -1,6 +1,6 @@
 # vm-00438 · What survives 1,000 passes through board vision?
 
-**Complete, pending tag · 2026-12-25.** [Plan](../tasks/00453-vision-loop.md) · [Reproduce](Makefile)
+**Complete · 2026-12-25.** Source `exp/vm-00438` · [Plan](../tasks/00453-vision-loop.md) · [Reproduce](Makefile)
 
 **The first pass cleans the image. Repetition corrupts many boards, most often by turning a gray obstacle into a cursor cross.** Starting clean, 644 of 1,224 clips still had the correct objects at pass 1,000. Starting noisy, 648 did. Most failures occurred in the first ten passes. The command stayed readable throughout.
 
@@ -47,6 +47,8 @@ For both conditions all 612 lit commands retained their brightest square on ever
 This is one frozen checkpoint and one fixed set of probes. Brightness rounding is part of the feedback path. These results say how repeated image reconstruction behaves. They cannot establish stability of a latent-only rollout, effects of new game observations or whether the same failures occur with floating-point feedback.
 
 First-pass pixels matched vm-00437 exactly. An independent verifier checked all saved readouts, the recorded transitions and 96 sampled CPU reconstructions within one gray level. The closed exam remained sealed.
+
+A [clean copy of the tag](/home/user/data/research/visual-motor-agent/exp_00438/tag-verification.log) passed 42 tests, the visual audits and CPU checks. It regenerated the scores, still image, interactive viewer and video byte for byte. A separate run of the same evaluation code reproduced all 2,448,000 pass records and all saved images byte for byte.
 
 ## Next
 
