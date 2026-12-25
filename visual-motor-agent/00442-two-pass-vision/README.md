@@ -1,6 +1,6 @@
 # vm-00442 · Can a second reconstruction loss stabilize the board?
 
-**Complete, pending tag · 2026-12-25.** [Plan](../tasks/00457-two-pass-vision.md) · [Reproduce](Makefile)
+**Complete · 2026-12-25.** Source `exp/vm-00442` · [Plan](../tasks/00457-two-pass-vision.md) · [Reproduce](Makefile)
 
 **Training through two passes kept 756/792 clean boards and 753/792 noisy boards correct through 1,000 ordinary reconstructions.** With the game's speckled commands, training through one pass kept 459 and 413 correct throughout. The second loss improved retention substantially, but the model sometimes changed the command. Averaging each command square by hand between passes still led with 784/792 and no command failures.
 
@@ -57,6 +57,8 @@ make test run OUT=/tmp/vm442-copy
 ```
 
 [Verification](../dev/twopass_verify.py) rebuilt the training layouts, checked the matched schedule and sampled inputs, verified the checkpoints, scores and paired comparisons, and repeated 264 one-step reconstructions on CPU within one gray level. The browser and media checks compared displayed frames, command labels, counts, image crops and video panels with the saved outputs.
+
+A [clean copy of the tag](/home/user/data/research/visual-motor-agent/exp_00442/tag-verification.log) passed 137 tests, the visual audits and CPU checks. It regenerated the scores, pass-by-pass table, chart, still image, interactive viewer and video byte for byte. A separate clean replay of the same training and evaluation code reproduced the schedule, both losses for all 40,000 updates, all seven checkpoints, final optimizer, 4,752,000 pass records and all saved reconstructions byte for byte.
 
 ## Next
 
