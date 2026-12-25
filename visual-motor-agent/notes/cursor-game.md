@@ -149,3 +149,13 @@ For a new vision model, train a fresh predictor from the same random weights for
 Noisy trains through two reconstructions and uses a fresh per-clip scale and fresh per-pixel Gaussian draws before the second. Both losses aim at the original clean pixels. The four frames keep one board and one command, with different speckle patterns. On standard speckled clips 782/792 boards survived 1,000 unmodified passes at each initial noise level. All intended commands stayed brightest. Five Left clips at σ 25 fell below the brightness threshold. A solid initial command regressed relative to vm442.
 
 Ten trains through ten reconstructions with only the first input corrupted. At 40k it preserved 420 boards at pass one and 414 at the end, clean or noisy. The 6k model did better over the first ten feedback passes, then the training loss repeatedly spiked. For the next moving-clip study use the best uninterrupted joint score on the weaker of the two ordinary command conditions. Do not average command predictions across time when the four actions differ.
+
+## vm-00444 · Four successive moves in one visual code
+
+[Report](../00444-moving-board/README.md) · [Compare the clips](/home/user/data/research/visual-motor-agent/exp_00444/comparison.html) · [Moving weights](/home/user/data/research/visual-motor-agent/exp_00444/Moving/vision_40000.pt)
+
+Start from vm222 and use the two-pass denoising recipe selected in vm443. Draw fresh noise on both passes with σ from 0 to 25. Each of the four frames shows the board after a legal action, including the target and obstacle changes after a click. Show the corresponding command square on each frame for half the clips and leave the strip dark for the other half. One 64 × 4 × 4 code holds the entire sequence. Read the commands separately in temporal order.
+
+The static model reconstructed zero complete moving clips. The moving model recovered every object and command on 792/792 clips at both noise levels by the 20k checkpoint. The 40k checkpoint reduced pixel error further. With commands lit, 656 clean and 639 noisy clips stayed correct throughout 1,000 reconstructions. A target change between visible frames accounted for most failures. These tests cover 72 paths with 11 obstacle counts and one training seed.
+
+For future prediction, freeze the moving weights and score each of the four horizons separately. Score the decision to click separately from the randomly drawn target that follows it. This experiment only reconstructed observed sequences.

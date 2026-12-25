@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Four moves in one clip · vm-00444</title>
+<style>
+:root{color-scheme:dark;--bg:#10151c;--tile:#19212b;--line:#34414f;--text:#f1f5f8;--note:#aec0ce;--mint:#63e4bd;--amber:#efb777;--blue:#91baff;--side:256px;--thumb:64px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.4 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1450px;margin:auto;padding:22px clamp(12px,1.55vw,28px) 45px}
+h1,h2,p{margin:0}h1{font-size:clamp(30px,3vw,42px);line-height:1.14;letter-spacing:-.035em;margin:9px 0}
+h2{font-size:20px}small,.note,#location{font-size:14px;color:var(--note)}
+.row,.spread,.set,.field{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.spread{justify-content:space-between}.set{gap:4px}.field{align-items:stretch;flex-direction:column;gap:5px}
+.label,label{font-size:13px;color:var(--note);font-weight:620}
+.kicker{color:var(--mint);font-size:13px;font-weight:750;letter-spacing:.12em;text-transform:uppercase}
+button,select{font:600 14px/1.3 system-ui,sans-serif;color:inherit;border-radius:8px;border:1px solid #465867;background:#111922;cursor:pointer;min-height:36px;max-width:100%;padding:6px 10px}
+select{padding-right:20px}
+button:hover,select:hover{border-color:var(--mint)}
+button[aria-pressed=true]{color:#09251f;background:var(--mint);border-color:transparent}
+#pass button[aria-pressed=true]{background:var(--blue)}#sigma button[aria-pressed=true]{background:var(--amber)}
+:focus-visible{outline:3px solid var(--mint);outline-offset:2px}
+#examples{margin:13px 0 14px}
+#examples button,#zoomTools button{min-height:30px;padding:5px 9px;font-size:13px}
+.box{padding:14px 16px;background:var(--tile);border:1px solid var(--line);border-radius:14px;margin:13px 0}
+#controls{display:grid;gap:10px}
+#controls>.spread{gap:12px;align-items:end}
+#count button{min-width:33px;padding:5px 8px}
+#playPass,#playMove{min-width:105px}
+#playMove{color:var(--mint);border-color:#4b9a8a}
+#playMove[aria-pressed=true]{color:#102024}
+#motion{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:16px 0 10px}
+#steps{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;flex:1 1 435px}
+#steps button{padding:8px 5px;display:flex;align-items:center;justify-content:center;gap:7px}
+#steps small{font-weight:500;color:inherit;opacity:.84}
+#event{color:var(--mint);font-weight:630}
+#heading{margin:0 0 12px}
+#cards{display:grid;gap:10px;grid-template-columns:repeat(4,minmax(0,1fr))}
+article{padding:12px 8px 15px;border-top:3px solid var(--tint);border-radius:12px;background:var(--tile);text-align:center}
+article h2{color:var(--tint);font-size:19px}
+article small{display:block;font-size:13px}
+canvas{display:block;image-rendering:pixelated;margin:auto;outline:1px solid #465361}
+.viewport{position:relative;width:var(--side);margin:0 auto}
+.viewport canvas{width:var(--side);height:var(--side);cursor:crosshair}
+.area{position:absolute;pointer-events:none;width:12.5%;height:12.5%;outline:1px solid var(--mint);box-shadow:0 0 0 2px #15202b99}
+.labels{display:flex;justify-content:space-between;padding:0 10.9375%;margin:9px auto 4px;width:var(--side)}
+.labels span{font-weight:700;width:20%;color:var(--note);font-size:13px}
+.labels span.on{color:var(--mint)}
+.status{font-size:14px;min-height:27px;margin:8px auto 5px;display:flex;align-items:center;justify-content:center;gap:8px}
+.status button{font-size:13px;color:var(--amber);min-height:24px;padding:2px 6px}
+.film{display:grid;grid-template-columns:repeat(4,calc(var(--thumb) + 4px));justify-content:center;gap:2px}
+.film button{position:relative;padding:2px 1px 4px;min-height:0;font-size:12px;border-radius:5px}
+.film canvas{width:var(--thumb);height:var(--thumb);margin-bottom:4px;outline:0}
+.film button[aria-pressed=true]{background:#32557e;color:white;border-color:var(--blue)}
+.film button.bad{color:var(--amber);border-bottom-color:var(--amber)}
+.film button.bad[aria-pressed=true]{color:#ffdea5}
+.bad{color:var(--amber)}
+.detail{margin:12px auto 0;display:flex;justify-content:center;gap:14px}
+.detail canvas{width:96px;height:96px;margin-top:4px}
+#zoomTools{margin:13px 0 8px}
+#location{color:var(--mint)}
+#message{color:var(--amber)}
+table{border-collapse:collapse;width:100%;font-size:15px;margin:10px 0}
+td,th{padding:9px 5px;border-top:1px solid var(--line);text-align:right}
+tbody th{font-weight:470}th:first-child{text-align:left}td{font-weight:700;min-width:15%}
+#scores thead th:nth-child(2){color:var(--blue)}
+#scores thead th:nth-child(3){color:var(--mint)}
+details p{margin:9px 0;color:#ccd9e2}summary{cursor:pointer;font-weight:660}
+[hidden]{display:none!important}
+@media(max-width:1249px){:root{--side:192px;--thumb:48px}}
+@media(max-width:975px){:root{--side:256px;--thumb:64px}#cards{grid-template-columns:repeat(2,minmax(0,1fr))}.box{padding:12px}}
+@media(max-width:650px){:root{--side:192px;--thumb:48px}.row,.spread{gap:6px}#steps small{display:none}#steps button{gap:4px}#steps{gap:3px}}
+@media(max-width:500px){:root{--side:256px;--thumb:64px}#cards{grid-template-columns:1fr}table{font-size:13px}td,th{padding:8px 3px}#steps button{font-size:13px}#playMove{min-width:auto}}
+@media(max-width:323px){:root{--side:192px;--thumb:48px}}
+</style>
+</head>
+<body>
+<main>
+<div class="spread"><span class="kicker">VM 00444 &nbsp; / &nbsp; Board vision</span><small>64 × 64 pixels · Four successive actions</small></div>
+<h1>Can one clip preserve four moves?</h1>
+<p>Each frame shows the command above the board after that move. Static learned on still boards. Moving learned on four successive moves. Both reconstruct the whole clip together.</p>
+<div class="row" id="examples"><span class="label">Examples</span></div>
+<div class="box" id="controls">
+<div class="spread">
+<div class="field"><label for="route">Recorded path</label><select id="route"></select></div>
+<div class="field"><span class="label">Obstacles</span><div id="count" class="set"></div></div>
+<div class="field"><span class="label">Command squares</span><div id="light" class="set"></div></div>
+<div class="field"><span class="label">Initial noise σ</span><div id="sigma" class="set"></div></div>
+</div>
+<div class="spread">
+<div class="field"><span class="label">Reconstruction pass</span><div class="row"><div id="pass" class="set"></div><button id="playPass" aria-pressed="false">Play passes</button></div></div>
+<small>Changing the pass repeats the reconstruction of the same four moves.</small>
+</div>
+</div>
+<div id="motion">
+<button id="playMove" aria-pressed="false">Play moves</button>
+<div class="set"><button id="prev" aria-label="Previous move">←</button><button id="next" aria-label="Next move">→</button></div>
+<div id="steps"></div>
+<select id="speed" aria-label="Playback speed"><option value="2000">Slow</option><option value="1100" selected>Normal</option><option value="550">Fast</option></select>
+</div>
+<div class="spread" id="heading"><span id="event" aria-live="polite"></span><span class="note" id="where"></span></div>
+<p id="message" role="status">Opening the saved clips…</p>
+<div id="cards"></div>
+<div class="spread" id="zoomTools">
+<div class="row"><button id="zoom" aria-pressed="false">Enlarge pixels</button><button id="cursor">Follow cursor</button><button id="target">Follow target</button><span id="location"></span></div>
+<span class="note">Click any large board to zoom in. Choose a thumbnail to change the move.</span>
+</div>
+<p class="note"><strong id="first"></strong> The four thumbnails read left to right. Orange marks a misread command or board. A dark strip hides the command while preserving the recorded movement.</p>
+<section id="scores" class="box">
+<div class="spread"><h2>All 792 clips</h2><span class="note" id="condition"></span></div>
+<table>
+<thead><tr><th scope="col">Correct on all four moves</th><th scope="col">Static</th><th scope="col">Moving</th></tr></thead>
+<tbody id="totals"></tbody>
+</table>
+<p class="note">The scores include every path and obstacle count for the selected lighting and noise. A single error in any of the four frames breaks a perfect clip.</p>
+</section>
+<details class="box">
+<summary>How to read the boards</summary>
+<p>The cursor is a cross, the target a ring and obstacles gray tiles. Columns A to F run from left to right. Rows 1 to 6 run from top to bottom. The starting position is recorded but the first visible frame already shows the result of move one.</p>
+<p>The recorded moves are Up, Down, Left, Right and Click. Clicking the target moves the ring and refreshes the obstacles. The move buttons always show the recorded commands. The captions under the images show the command read from that frame alone.</p>
+<p>A command is dark when all five square means are below <span id="threshold"></span>. On lit clips the brightest square must be unique, bright and correct. Off clips require all five to remain dark. Each board needs the cursor, target and all obstacles in exactly the right cells. An orange board button zooms to the first incorrect tile.</p>
+<p>Original shows the clean simulator image. Input adds noise once at the chosen strength. Each model processes the same four input frames in order. Later passes feed all four reconstructed images back without additional noise. No prediction, action selection or training takes place in this test.</p>
+<p>The first four examples were chosen by their sequence of actions. Further examples, when available, show a first-pass improvement or an error remaining after 1,000 passes. They were selected after scoring. The first visible pose is held out from motion training. Later poses can be familiar.</p>
+</details>
+</main>
+<script id="payload" type="application/json">__PAYLOAD__</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id),d=JSON.parse($("payload").textContent);
+const fmt=n=>n.toLocaleString("en-US"),perCount=d.rows.length/d.counts.length,cache=new Map();
+let path=0,count=0,light="Speckled",sigma=0,pass=1,t=0,version=0,mode="",timer=0;
+let zoom=false,follow="Cursor",x=8,y=16;
+const clip=()=>count*perCount+path,row=()=>d.rows[clip()];
+const key=(arm,k)=>arm+"_"+light+"_"+sigma+"_"+k;
+const keys=()=>[light+"_0",light+"_"+sigma,key("Static",pass),key("Moving",pass)];
+const coord=c=>"ABCDEF"[c%6]+(1+Math.floor(c/6));
+const expected=k=>light==="Off"?6:row().actions[k];
+const pressed=(b,yes)=>b.setAttribute("aria-pressed",String(yes));
+const active=(id,i)=>Array.from($(id).children).forEach((b,j)=>pressed(b,j===i));
+function buttons(id,values,fn){
+ values.forEach((value,i)=>{
+  const b=document.createElement("button");b.textContent=value;
+  b.onclick=()=>{pause();fn(value,i)};$(id).append(b);
+ });
+}
+function load(k){
+ if(!cache.has(k)){
+  const img=new Image();img.src="data:image/png;base64,"+d.tiles[k];
+  cache.set(k,img.decode().then(()=>img));
+ }
+ return cache.get(k);
+}
+function paint(canvas,img,u,v){
+ const ctx=canvas.getContext("2d");ctx.imageSmoothingEnabled=false;
+ ctx.drawImage(img,u,v,canvas.width,canvas.height,0,0,canvas.width,canvas.height);
+}
+function crop(){
+ if(follow){
+  const cell=row().states[t+1][follow==="Cursor"?0:1];
+  x=8+8*(cell%6);y=16+8*Math.floor(cell/6);
+ }
+ $("location").textContent=zoom?"x "+x+"–"+(x+7)+" · y "+y+"–"+(y+7):"";
+ pressed($("zoom"),zoom);pressed($("cursor"),zoom&&follow==="Cursor");pressed($("target"),zoom&&follow==="Target");
+ for(const card of cards){
+  card.area.hidden=card.detail.hidden=!zoom;
+  card.area.style.left=x/64*100+"%";card.area.style.top=y/64*100+"%";
+  if(!zoom)continue;
+  const a=row().actions[t];
+  card.labels[0].textContent=d.words[a]+" square";
+  card.labels[1].textContent=follow?follow+" cell":"Detail";
+  paint(card.command,card.board,8+10*a,4);paint(card.focus,card.board,x,y);
+ }
+}
+function region(u,v){
+ pause();zoom=true;follow="";
+ x=Math.max(0,Math.min(56,Math.floor(u)-4));y=Math.max(0,Math.min(56,Math.floor(v)-4));crop();
+}
+const cards=d.labels.map((label,j)=>{
+ const card=document.createElement("article");card.style.setProperty("--tint",d.colors[j]);
+ card.innerHTML='<h2></h2><small></small><div class="labels"></div><div class="viewport"><canvas width="64" height="64" tabindex="0"></canvas><div class="area" hidden></div></div><div class="status"></div><div class="film"></div><div class="detail" hidden><div><small></small><canvas width="8" height="8"></canvas></div><div><small></small><canvas width="8" height="8"></canvas></div></div>';
+ card.querySelector("h2").textContent=label;
+ const [board,command,focus]=card.querySelectorAll("canvas");
+ board.setAttribute("aria-label",label+" board. Use arrows to move the zoom.");
+ board.onclick=e=>{const r=board.getBoundingClientRect();region(64*(e.clientX-r.left)/r.width,64*(e.clientY-r.top)/r.height)};
+ board.onkeydown=e=>{
+  const delta=({ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0]})[e.key];
+  if(delta){e.preventDefault();region(x+4+delta[0],y+4+delta[1])}
+ };
+ const lights=[...d.letters].map(c=>{const el=document.createElement("span");el.textContent=c;card.querySelector(".labels").append(el);return el});
+ const frames=[0,1,2,3].map(k=>{
+  const b=document.createElement("button"),mini=document.createElement("canvas"),note=document.createElement("span");
+  mini.width=mini.height=64;b.append(mini,note);b.onclick=()=>{pause();t=k;render()};
+  card.querySelector(".film").append(b);return {b,mini,note};
+ });
+ $("cards").append(card);
+ return {board,command,focus,frames,lights,area:card.querySelector(".area"),note:card.querySelector("small"),
+  status:card.querySelector(".status"),detail:card.querySelector(".detail"),labels:card.querySelectorAll(".detail small")};
+});
+function show(card,j,img,name){
+ const i=clip(),rec=d.stats[name],call=rec.calls[i],wrong=rec.wrong[i];
+ card.note.textContent=["Clean simulator","Input σ "+sigma,"Still clips · Pass "+fmt(pass),"Moving clips · Pass "+fmt(pass)][j];
+ paint(card.board,img,64*t,64*i);
+ card.lights.forEach((el,k)=>el.classList.toggle("on",call[t]===k));
+ const cmd=document.createElement("span"),obj=document.createElement(wrong[t]?"button":"span");
+ cmd.textContent=d.words[call[t]];cmd.className=call[t]===expected(t)?"":"bad";
+ obj.textContent=wrong[t]?"Board error · Zoom":"Board intact";
+ if(wrong[t])obj.onclick=()=>{const cell=rec.first[i][t];region(12+8*(cell%6),20+8*Math.floor(cell/6))};
+ card.status.replaceChildren(cmd,document.createTextNode("·"),obj);
+ card.frames.forEach(({b,mini,note},k)=>{
+  paint(mini,img,64*k,64*i);pressed(b,k===t);
+  note.textContent=d.words[call[k]];
+  b.title="Move "+(k+1)+" · "+note.textContent+" · "+(wrong[k]?"Board error":"Board intact");
+  b.setAttribute("aria-label",d.labels[j]+" · "+b.title);
+  b.classList.toggle("bad",Boolean(wrong[k])||call[k]!==expected(k));
+ });
+}
+function table(){
+ const body=$("totals");body.replaceChildren();
+ const add=(title,values)=>{
+  const tr=document.createElement("tr"),head=document.createElement("th");head.scope="row";head.textContent=title;tr.append(head);
+  values.forEach(n=>{const cell=document.createElement("td");cell.textContent=n;tr.append(cell)});
+  body.append(tr);
+ };
+ $("condition").textContent=(light==="Off"?"Dark":"Speckled")+" · σ "+sigma+" · All obstacle counts";
+ const models=["Static","Moving"];
+ $("first").textContent="First error in this clip over 1,000 passes · "+models.map(a=>{
+  const k=d.history[a+"_"+light+"_"+sigma].first[clip()];
+  return a+(k?" on pass "+fmt(k):" stayed correct");
+ }).join(" · ")+".";
+ ["Boards","Commands","Boards and commands"].forEach((name,j)=>add(name+" at pass "+fmt(pass),models.map(a=>d.stats[key(a,pass)].counts[j])));
+ add("Boards and commands on every pass",models.map(a=>d.history[a+"_"+light+"_"+sigma].every[2]));
+}
+function eventText(){
+ const before=row().states[t],after=row().states[t+1],a=row().actions[t];
+ let text="Cursor "+coord(before[0]);
+ if(a===4)text+=" · New target "+coord(before[1])+" → "+coord(after[1])+(count?" · Obstacles refreshed":"");
+ else text+=" → "+coord(after[0])+" · Target "+coord(after[1])+(after[0]===after[1]?" · Ready to click":"");
+ $("event").textContent=text;
+ $("where").textContent="Move "+(t+1)+" of 4 · Pass "+fmt(pass)+(light==="Off"?" · Commands hidden":"");
+ Array.from($("steps").children).forEach((btn,i)=>{
+  btn.replaceChildren(document.createTextNode((i+1)+"  "+d.words[row().actions[i]]));
+  const pos=document.createElement("small");pos.textContent=coord(row().states[i+1][0]);btn.append(pos);
+ });
+}
+async function render(){
+ const id=++version,names=keys();
+ if(cache.size>20)for(const k of cache.keys())if(!names.includes(k))cache.delete(k);
+ const imgs=await Promise.all(names.map(load));
+ if(id!==version)return;
+ active("count",count);active("pass",d.passes.indexOf(pass));active("light",d.lights.indexOf(light));active("sigma",d.sigmas.indexOf(sigma));active("steps",t);
+ $("route").selectedIndex=path;eventText();
+ cards.forEach((card,j)=>show(card,j,imgs[j],names[j]));
+ crop();table();$("message").hidden=true;
+}
+function pause(){
+ clearInterval(timer);timer=0;mode="";
+ for(const id of ["playMove","playPass"]){pressed($(id),false);$(id).textContent=id==="playMove"?"Play moves":"Play passes"}
+}
+function play(which){
+ const running=mode===which;pause();if(running)return;
+ mode=which;const b=$(which);pressed(b,true);b.textContent="Pause";
+ if(which==="playMove"&&t===3)t=0;
+ if(which==="playPass"&&pass===1000)pass=1;
+ render();
+ timer=setInterval(()=>{
+  if(which==="playMove")t=(t+1)%4;
+  else{pass=d.passes[d.passes.indexOf(pass)+1];if(pass===1000)pause()}
+  render();
+ },Number($("speed").value));
+}
+function choose(i){
+ const c=d.cases[i];count=c.count;path=c.i%perCount;light=c.light;sigma=c.sigma;pass=c.k;t=c.t;
+ follow="Cursor";zoom=false;render();
+}
+d.rows.slice(0,perCount).forEach((r,j)=>$("route").add(new Option((r.base+1)+" · "+r.actions.map(x=>d.letters[x]).join(" "),j)));
+buttons("examples",d.cases.map(c=>c.label),(_,j)=>choose(j));
+buttons("count",d.counts,k=>{count=k;render()});
+buttons("light",["Speckled","Off"],v=>{light=v;render()});
+buttons("sigma",d.sigmas,v=>{sigma=v;render()});
+buttons("pass",d.passes.map(fmt),(_,j)=>{pass=d.passes[j];render()});
+buttons("steps",[1,2,3,4],(_,j)=>{t=j;render()});
+$("route").onchange=e=>{pause();path=+e.target.value;t=0;follow="Cursor";render()};
+$("prev").onclick=()=>{pause();t=(t+3)%4;render()};
+$("next").onclick=()=>{pause();t=(t+1)%4;render()};
+$("playMove").onclick=()=>play("playMove");$("playPass").onclick=()=>play("playPass");
+$("speed").onchange=()=>{const which=mode;if(which){pause();play(which)}};
+$("zoom").onclick=()=>{zoom=!zoom;crop()};
+$("cursor").onclick=()=>{zoom=true;follow="Cursor";crop()};
+$("target").onclick=()=>{zoom=true;follow="Target";crop()};
+$("threshold").textContent=d.threshold;
+document.addEventListener("visibilitychange",()=>{if(document.hidden)pause()});
+window.addEventListener("unhandledrejection",()=>{$("message").hidden=false;$("message").textContent="Could not read the saved images. Reopen the original comparison file."});
+choose(0);
+</script>
+</body>
+</html>
