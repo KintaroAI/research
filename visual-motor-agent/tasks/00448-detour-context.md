@@ -1,0 +1,17 @@
+# Task 00448 · Why did vertical detours fail on the test boards?
+
+The [long run](../00432-long-teachers/README.md) ended with 72 horizontal and zero vertical forced detours for Ramp on the open unassisted test. Yet in live play it succeeded in 1,321 of 1,747 vertical attempts. Compare the final Ramp and Mean students at 500k of play with all weights frozen. No new training, extra seeds, moving teachers or closed exam.
+
+## Matched tests
+
+Reproduce all 360 original obstacle forecasts with the original 8-bit readout. Check the unrounded command readout used during live play on the same 144 forced detours, feedback and reset history. Use unrounded scores in all other comparisons.
+
+Cross two starting histories with two visit rules. Reset shows 24 copies of the initial board. Carry shows the preceding 20 frames and four copies of the current board. With visits off, choose the brightest of the five predicted command squares averaged over the first four frames. With visits on, apply the same 0.18 penalty and four-decision half-life used in live play. Reset visit memory at each attempt in either case. Give 12 decisions, feed back the executed command with its original noisy square and render the real board. Match the initial input and lighting within each pair except for the intended change. Later history follows that policy’s actual decisions.
+
+1. Replay the starts of all resolved forced detours in each student's autonomous recording. Use its actual lighting and pre-move context. Keep the original hit record for comparison to the frozen student. Separate starts after a hit from those after a reset. Check the final 100k as well as the full recording.
+2. Evaluate every distinct straight-line obstruction on the 6 by 6 board. Use four matched contexts per board. For each cursor take two post-click histories per student from the last 100k moves where the previous block was outside the cursor's row and column. Put the new board after this real click. Both students see exactly these same contexts. Use common feedback lights within each cursor, target and repetition. In the first repetition keep the original lighting for all reserved boards. Verify which layouts were actually seen in vm-00432.
+3. Separate reserved boards from familiar ones with the obstacle next to the target and those farther away. Where possible move the reserved block one step toward the cursor, keeping the target, cursor, history and lighting fixed. The swap changes both obstacle position and whether the combination was reserved. A direct familiar versus reserved comparison also changes geometry. Neither alone measures a pure novelty effect.
+
+## Readings
+
+Primary outcomes are successful clicks on horizontal and vertical detours. Report both absolute counts and matched gains and losses when changing history, visit rule or obstacle. Check if either history or the visit rule restores at least half the missed vertical trials on reserved boards and how far the closest reconstruction gets to observed live success. Separate navigation, click and collision failures. Check whether the model proposes repeat moves and when the visit rule actually changes an action. Give the number of distinct layouts and contexts. The four contexts and repeated starts are dependent observations. Check the history reconstruction, teacher-free forecasts, frozen weights, command extraction, visit penalties and all board transitions independently. Document limits and save a replay, video, chart, scores and executable source.

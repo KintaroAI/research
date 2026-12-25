@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What changes a detour? · vm-00433</title>
+<style>
+:root{color-scheme:light;--ink:#152f2e;--note:#49625e;--pine:#086557;--line:#d6e0db;--mist:#eaf2ed;--rust:#994022;--paper:#f6f6ef}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1250px;padding:25px clamp(12px,3vw,38px) 48px;margin:auto}
+h1,h2,p{margin:0}h1{font-size:clamp(29px,4.4vw,46px);line-height:1.12;letter-spacing:-.035em;margin:10px 0}h2{font-size:22px}
+small,.note{color:var(--note);font-size:14px}strong{font-weight:680}
+.kicker,.flex{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.kicker{font-size:13px;text-transform:uppercase;letter-spacing:.12em;color:var(--pine);font-weight:750}
+input,select,button{font:inherit;accent-color:var(--pine);cursor:pointer;color:inherit;min-width:0;max-width:100%}
+select,button{background:white;border:1px solid #a9bfb4;border-radius:8px;padding:7px 11px;font-size:14px;font-weight:600}
+button:hover:not(:disabled),select:hover{background:var(--mist);border-color:var(--pine)}
+button:disabled{opacity:.52;cursor:default}button.primary,button.primary:hover{background:var(--pine);border-color:var(--pine);color:white}
+:focus-visible{outline:3px solid #2779bf;outline-offset:3px}
+.box{background:white;padding:17px;border:1px solid var(--line);border-radius:16px;margin:17px 0}
+.choices{display:grid;gap:10px;grid-template-columns:1fr 1.55fr 1.12fr 1.5fr 1.6fr}
+label{display:grid;font-size:13px;font-weight:670;gap:4px;color:var(--note)}
+select{color:var(--ink);width:100%;height:39px}
+#selection{color:var(--pine);font-weight:650}#layout{max-width:285px}
+.group{display:flex;align-items:center;gap:6px;flex-wrap:wrap}#playback input{flex:1;min-width:130px}#place{width:90px;text-align:center;font-size:14px}
+#play{min-width:80px}#playback{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:15px 0}
+#boards{display:grid;gap:12px;grid-template-columns:repeat(4,minmax(0,1fr))}
+article{position:relative;background:#fff;border-radius:13px;border:1px solid var(--line);padding:clamp(8px,1.2vw,16px);border-top:4px solid var(--shade)}
+article header{font-size:clamp(15px,1.6vw,19px);font-weight:720;color:var(--shade)}
+article .state{font-size:13px;font-weight:600;color:var(--note);padding:3px 0}
+canvas,img{display:block;image-rendering:pixelated}canvas{width:100%;max-width:256px;aspect-ratio:1;margin:5px auto 11px}
+.move{font-size:16px;font-weight:650;line-height:1.2}article small{display:block;margin:4px 0 11px}
+.track{display:grid;grid-template-columns:repeat(6,1fr);gap:4px}
+.track button{border:1px solid transparent;background:#f1f3f0;font-size:14px;padding:2px 0;height:27px;border-radius:5px;color:#57706e}
+.track button.past{background:#dfebe7;color:#18443f}
+.track button.change{background:#ffe6cc;color:var(--rust)}
+.track button.now{box-shadow:inset 0 0 0 2px var(--shade);font-weight:750}
+.track button:disabled{color:#879996;background:#f7f8f6}
+article .won{color:var(--pine)}article .lost,.changed{color:var(--rust)}
+#history{display:grid;grid-template-columns:1fr minmax(200px,430px);align-items:center;gap:14px}
+#previous{width:100%;margin-bottom:4px}
+#stats{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:14px;margin:11px 0}
+th,td{font-weight:600;text-align:right;padding:8px;min-width:96px;border-bottom:1px solid var(--line)}
+th:first-child,td:first-child{text-align:left}
+td span{display:block;font-size:12px;font-weight:500;color:var(--note)}
+td{background-image:linear-gradient(to right,#ceeade var(--done),#edf2ef var(--done));background-size:calc(100% - 8px) 5px;background-position:4px bottom;background-repeat:no-repeat;padding-bottom:11px}
+td:first-child{background:none}
+.summary{display:grid;gap:13px;grid-template-columns:repeat(2,1fr);margin:15px 0 6px}
+.summary div{padding:12px;border-radius:10px;background:var(--mist);font-size:14px}
+summary{cursor:pointer;font-weight:680}
+details p{margin-top:9px}
+[hidden]{display:none !important}
+@media(max-width:850px){.choices{grid-template-columns:repeat(3,minmax(0,1fr))}#boards{grid-template-columns:repeat(2,minmax(0,1fr))}#history{grid-template-columns:1fr}#previous{max-width:420px}}
+@media(max-width:620px){.choices{grid-template-columns:1fr 1fr}.choices label:last-child{grid-column:span 2}.summary{grid-template-columns:1fr}.box{padding:12px}#layout{max-width:100%;flex:1 1 100%}#playback input{order:1;flex-basis:100%}.group{width:100%}#boards{gap:6px}.track{gap:1px}.track button{font-size:12px}.move{font-size:14px}article small{font-size:12px}button,select{font-size:13px;padding:8px 6px}}
+@media(max-width:360px){.choices{grid-template-columns:1fr}.choices label:last-child{grid-column:auto}#playback{gap:3px}#place{width:68px}}
+</style>
+</head>
+<body>
+<main>
+<div class="kicker"><span>VM 00433 &nbsp; / &nbsp; Cursor world</span><span>Frozen students · 12 decisions</span></div>
+<h1>What changes a detour?</h1>
+<p>One student plays the same board four ways. Move the cross around the gray block and click the ring.</p>
+<section class="box">
+<div class="choices">
+<label>Student<select id="student"><option>Ramp</option><option>Mean</option></select></label>
+<label>Starting boards<select id="set"><option value="grid">All layouts</option><option value="live">Recorded attempts</option></select></label>
+<label>Target direction<select id="axis"><option value="vertical">Vertical</option><option value="horizontal">Horizontal</option><option value="all">Both</option></select></label>
+<label id="category">Block position<select id="group"></select></label>
+<label>Replay outcomes<select id="find">
+<option value="all">All trials</option>
+<option value="history">History changes win</option>
+<option value="visits">Visits change win</option>
+<option value="override">Move overridden</option>
+<option value="swap">Matched block shift</option>
+</select></label>
+</div>
+<div class="flex" style="margin-top:15px">
+<div class="group"><select id="layout" aria-label="Trial"></select><button id="prev">← Previous</button><button id="next">Next →</button><button id="swap">Shift block</button></div>
+<span id="selection"></span></div>
+<p id="descriptor" class="note" style="margin-top:8px"></p>
+</section>
+<div id="empty" hidden>No trials match. Try all outcomes or a different starting group.</div>
+<div id="replay">
+<div class="flex"><h2 id="title"></h2><p class="note">Reset repeats the board. Carry keeps recent frames. On enables the visit rule.</p></div>
+<div id="playback">
+<button id="play" class="primary">Play</button><button id="back" aria-label="Previous turn">−1</button><button id="ahead" aria-label="Next turn">+1</button>
+<button id="start">Restart</button>
+<input type="range" id="seek" min="0" max="12" value="0" aria-label="Turn"><output id="place" for="seek"></output>
+</div>
+<div id="boards"></div>
+<p class="note" style="margin:10px 0">Boards show the outcome of each command. Choose any command to jump to its turn.
+<span class="changed">Amber marks a changed move</span> and an arrow connects the proposal to the executed action. C means Click.</p>
+<section class="box" id="history"><div><h2>Starting history</h2><p id="context"></p>
+<p class="note">Each new board contributes four final frames. Visit memory always starts empty.</p></div>
+<div><img id="previous" width="320" alt="Five snapshots from the starting history in the Carry conditions">
+<small>Carry · One frame per four-frame clip, oldest first</small></div>
+</section>
+</div>
+<section class="box">
+<h2>How often did the student click the target?</h2>
+<p id="scope" class="note"></p>
+<div id="stats"></div><div class="summary" id="paired"></div>
+<p class="note" id="conditions"></p>
+</section>
+<details class="box">
+<summary>How to read this comparison</summary>
+<p>Both models trained on 500,000 demonstrations and 500,000 decisions of autonomous play. The replays use the final student weights. Learning and the moving teacher are off.</p>
+<p><strong>Reset</strong> starts from 24 identical frames. <strong>Carry</strong> keeps 20 earlier frames and shows the starting board for four frames. After the opening, each student sees the moves it actually made and the resulting boards.</p>
+<p>With visits <strong>off</strong>, the brightest predicted command wins. With visits <strong>on</strong>, each known destination costs 0.18 per recent visit. Visits lose half their weight every four decisions. The rule can redirect a move once its destination is known.</p>
+<p><strong>All layouts</strong> tests every horizontal and vertical detour with four post-click histories per starting cell. The first history uses the original lighting on reserved boards. Histories come from both students. Both students get the same frames and lighting within a trial.</p>
+<p><strong>Reserved</strong> target and block pairs were excluded during play. <strong>Adjacent</strong> and <strong>Farther</strong> are familiar positions with the block next to the target or more than one step away. Shift block compares two positions with the same cursor, goal, lighting and earlier frames. It changes position and exposure together.</p>
+<p><strong>Recorded attempts</strong> replays each student’s own forced detour starts with the original lighting. Fresh starts have no earlier click. Original results include training and the visit rule. Repeated trials and overlapping histories are related observations.</p>
+</details>
+</main>
+<script type="application/json" id="payload">__PAYLOAD__</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const d=JSON.parse($("payload").textContent);
+const words={U:"Up",D:"Down",L:"Left",R:"Right",C:"Click","?":"Tie"};
+const panels=d.labels.map((label,i)=>{
+ const el=document.createElement("article");
+ el.style.setProperty("--shade",d.colors[i]);
+ el.innerHTML='<header></header><div class="state"></div><canvas width="64" height="64"></canvas><div class="move"></div><small></small><div class="track"></div>';
+ el.querySelector("header").textContent=label;
+ el.querySelector("canvas").setAttribute("aria-label",label+" board");
+ for(let k=1;k<=12;k++){const key=document.createElement("button");key.onclick=()=>{pause();scrub(k)};el.querySelector(".track").append(key)}
+ $("boards").append(el);return el;
+});
+let pool=[],row,index=0,turn=0,timer=0;
+const data=()=>d.data[$("student").value][$("set").value];
+const grid=()=>$("set").value==="grid";
+const result=(a,b)=>!!a.h!==!!b.h;
+const filters={
+ all:r=>true,
+ history:r=>result(r.games[0],r.games[2])||result(r.games[1],r.games[3]),
+ visits:r=>result(r.games[0],r.games[1])||result(r.games[2],r.games[3]),
+ override:r=>r.games.some(g=>g.p!==g.a),
+ swap:r=>r.swap!=null
+};
+const original=r=>r.actual?"click on "+r.actual:"timeout";
+const name=r=>({reserved:"Reserved",adjacent:"Adjacent",far:"Farther"})[r.position];
+const group=r=>grid()?r.position:r.fresh?"fresh":"post_click";
+const fmt=n=>n.toLocaleString("en-US");
+function draw(canvas,c,g,b){
+ const pen=canvas.getContext("2d"), pixels=pen.createImageData(64,64);
+ const set=(x,y,v)=>{const k=(64*y+x)*4;pixels.data[k]=pixels.data[k+1]=pixels.data[k+2]=v;pixels.data[k+3]=255};
+ for(let y=0;y<64;y++)for(let x=0;x<64;x++)set(x,y,22);
+ for(let k=0;k<5;k++)for(let y=4;y<12;y++)for(let x=8;x<16;x++)set(x+k*10,y,48);
+ for(let i=0;i<36;i++)for(let j=-3;j<=3;j++)for(let k=-3;k<=3;k++){
+  const r=j*j+k*k;
+  const v=i===b?122:i===c&&((!k&&Math.abs(j)<=2)||(!j&&Math.abs(k)<=2))?168:i===g&&r>=6&&r<=12?246:37;
+  set(12+8*(i%6)+k,20+8*Math.floor(i/6)+j,v);
+ }
+ pen.putImageData(pixels,0,0);
+}
+function event(g,t){
+ const [_,goal,block]=row.start,c=g.c[t-1],a=g.a[t-1];
+ if(a==="C")return c===goal?"Clicked":"Missed click";
+ if(a==="?")return "Tie";
+ const next=c+({U:-6,D:6,L:-1,R:1})[a];
+ if((a==="L"&&c%6===0)||(a==="R"&&c%6===5))return "Board edge";
+ if(c===g.c[t])return next===block?"Collision":"Board edge";
+ return g.c[t]===goal?"On target":"Moved";
+}
+function pause(){clearInterval(timer);timer=0;$("play").textContent="Play"}
+function scrub(value){
+ turn=Math.min(+$("seek").max,Math.max(0,value));
+ $("seek").value=turn;$("place").textContent=turn?"Turn "+turn:"Start";
+ $("back").disabled=!turn;$("ahead").disabled=turn===+$("seek").max;
+ panels.forEach((el,j)=>{
+  const g=row.games[j], t=Math.min(turn,g.a.length), done=t===g.a.length;
+  const state=el.querySelector(".state"), move=el.querySelector(".move");
+  state.textContent=done?(g.h?"Solved in "+g.h:"Timed out"):t?"In play":"Ready";
+  state.className="state"+(done?(g.h?" won":" lost"):"");
+  const a=g.a[t-1],p=g.p[t-1];
+  move.textContent=t?(a===p?words[a]:words[p]+" → "+words[a]):"Starting board";
+  move.className="move"+(a!==p?" changed":"");
+  el.querySelector("small").textContent=t?"Turn "+t+" · "+event(g,t):"No command yet";
+  draw(el.querySelector("canvas"),g.c[t],row.start[1],row.start[2]);
+  el.querySelectorAll("button").forEach((key,i)=>{
+    const played=g.a[i], proposed=g.p[i];
+    key.disabled=!played;key.textContent=played||"·";
+    key.title=played?"Turn "+(i+1)+" · "+words[proposed]+(played!==proposed?" → "+words[played]:""):"No move";
+    key.className=(i<t?"past ":"")+(proposed!==played?"change ":"")+(i===t-1?"now":"");
+  });
+ });
+ if(turn===+$("seek").max)pause();
+}
+function pick(pos){
+ pause();index=(pos+pool.length)%pool.length;
+ $("layout").selectedIndex=index;
+ row=data()[pool[index]];
+ $("selection").textContent=fmt(index+1)+" of "+fmt(pool.length);
+ const [c,g,b]=row.start,axis=row.axis==="horizontal"?(c<g?"Right":"Left"):(c<g?"Down":"Up");
+ $("title").textContent=$("student").value+" · "+axis+" · "+name(row)+" block";
+ $("swap").hidden=row.swap==null;
+ $("swap").textContent=row.position==="reserved"?"Shift block":"Return to reserved";
+ $("descriptor").textContent="Cursor "+(c+1)+" · Target "+(g+1)+" · Block "+(b+1)+" · "+row.seen+" starts across the recording"+(row.test?" · Original obstacle test "+row.test:"")+(grid()?"":" · Original result was "+original(row));
+ $("context").textContent=row.fresh?"This attempt followed a reset, so Carry and Reset start with identical frames.":(grid()?"History "+row.rep+" comes from ":"Carry uses the recording of ")+row.donor+" just before decision "+fmt(row.origin)+". The last clip shows a successful click.";
+ $("previous").src="data:image/png;base64,"+d.panels[row.prefix];
+ $("seek").max=Math.max(...row.games.map(g=>g.a.length));scrub(0);
+}
+function scores(){
+ const groupKey=$("group").value;
+ const rows=data().filter(r=>groupKey==="all"||group(r)===groupKey);
+ const modes=grid()?[0,1,2,3]:[-1,0,1,2,3];
+ let body="<table><thead><tr><th>Target</th>"+modes.map(j=>"<th>"+(j<0?"Original":d.labels[j])+"</th>").join("")+"</tr></thead><tbody>";
+ const diff=[];
+ for(const axis of ["vertical","horizontal"]){
+  const trials=rows.filter(r=>r.axis===axis);
+  const n=trials.length, title=axis==="vertical"?"Vertical":"Horizontal";
+  body+="<tr><td>"+title+"</td>"+modes.map(j=>{
+    const k=trials.filter(r=>j<0?r.actual:r.games[j].h).length;
+    return '<td style="--done:'+100*k/n+'%">'+(100*k/n).toFixed(1)+"%<span>"+fmt(k)+" / "+fmt(n)+"</span></td>";
+  }).join("")+"</tr>";
+  const delta=(a,b)=>{
+   const gain=trials.filter(r=>!r.games[a].h&&r.games[b].h).length;
+   const loss=trials.filter(r=>r.games[a].h&&!r.games[b].h).length;
+   return fmt(gain)+" gained, "+fmt(loss)+" lost";
+  };
+  diff.push("<div><strong>"+title+" · Changes in wins</strong><br>Carry vs Reset, visits off · "+delta(0,2)+"<br>Visits on vs off, Carry · "+delta(2,3)+"</div>");
+ }
+ $("stats").innerHTML=body+"</tbody></table>";$("paired").innerHTML=diff.join("");
+ $("scope").textContent=[$("student").value,$("set").selectedOptions[0].text,$("group").selectedOptions[0].text].join(" · ")+". Counts include both directions and ignore the replay outcome filter.";
+ $("conditions").textContent=grid()?"Counts include four trials per layout. Each gain and loss compares the very same trial.":"Original includes learning. All four replays use the same frozen student. Each gain and loss compares the same attempt.";
+}
+function refresh(wanted=-1){
+ pause();scores();
+ const axis=$("axis").value, subset=$("group").value, outcome=filters[$("find").value];
+ pool=[];const content=document.createDocumentFragment();
+ data().forEach((r,i)=>{
+  if((axis!=="all"&&r.axis!==axis)||(subset!=="all"&&group(r)!==subset)||!outcome(r))return;
+  pool.push(i);
+  const label=grid()?"Grid "+(i+1)+" · History "+r.rep:"Start "+(i+1)+" · Decision "+fmt(r.origin);
+  content.append(new Option(label,i));
+ });
+ $("layout").replaceChildren(content);$("empty").hidden=!!pool.length;
+ $("replay").hidden=!pool.length;
+ for(const id of ["prev","next","layout"])$(id).disabled=pool.length<2;
+ if(!pool.length){row=null;$("descriptor").textContent="";$("selection").textContent="No trials";$("swap").hidden=true;return}
+ pick(Math.max(0,pool.indexOf(wanted)));
+}
+function source(){
+ $("category").firstChild.textContent=grid()?"Block position":"Start history";
+ const options=grid()?{all:"All positions",reserved:"Reserved",adjacent:"Adjacent · seen",far:"Farther · seen"}:{all:"All starts",fresh:"Fresh",post_click:"After a click"};
+ $("group").replaceChildren(...Object.entries(options).map(([k,label])=>new Option(label,k)));
+ $("find").querySelector('option[value="swap"]').disabled=!grid();$("find").value="all";
+ if(grid())$("group").value="reserved";refresh();
+}
+$("swap").onclick=()=>{const i=row.swap;$("group").value=data()[i].position;$("find").value="all";refresh(i)};
+$("prev").onclick=()=>pick(index-1);$("next").onclick=()=>pick(index+1);
+$("layout").onchange=e=>pick(e.target.selectedIndex);
+$("student").onchange=()=>refresh(grid()?pool[index]:-1);
+$("set").onchange=source;
+for(const id of ["axis","group","find"])$(id).onchange=()=>refresh();
+$("seek").oninput=e=>{pause();scrub(+e.target.value)};
+$("back").onclick=()=>{pause();scrub(turn-1)};
+$("ahead").onclick=()=>{pause();scrub(turn+1)};
+$("start").onclick=()=>{pause();scrub(0)};
+$("play").onclick=()=>{
+ if(timer){pause();return}
+ if(turn===+$("seek").max)scrub(0);
+ $("play").textContent="Pause";timer=setInterval(()=>scrub(turn+1),655);
+};
+source();
+const first=pool.findIndex(i=>filters.history(data()[i])||filters.visits(data()[i]));
+if(first>=0)pick(first);
+</script>
+</body>
+</html>
