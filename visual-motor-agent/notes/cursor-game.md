@@ -115,3 +115,11 @@ After 1,000 passes the original obstacle looked like a cursor in 494/864 clean-s
 Use the task Makefile with a fresh `OUT` and the vm-00222 and vm-00437 archives. `manyblocks_eval.load` loads the new board vision. `manyblocks_lights.py --out <folder>` breaks down the 1,000-pass traces by whether the command strip is lit. The viewer compares Prior and Once at σ 0, 12 and 25, with feedback recorded at 0 and 25.
 
 Training one pass on 0–10 obstacles at σ 0–25 for 40k steps improved overall retention. From a noisy start, the new model kept all 792 unlit boards correct throughout, while only 421/792 lit boards were correct at the end. The old model kept 426 unlit and 381 lit boards. Check sparse boards separately. With zero obstacles, even the new model lost more boards than the old one. Every raw input already passed the object test, so inspect edge error and repeated feedback too. Command accuracy alone can hide board corruption. Existing Transformers still use their original vision.
+
+## vm-00440 · Solid and speckled commands
+
+[Report](../00440-command-texture/README.md) · [Viewer](/home/user/data/research/visual-motor-agent/exp_00440/comparison.html) · [Video](/home/user/data/research/visual-motor-agent/exp_00440/videos/forecast.mp4)
+
+Use `make test run` with a fresh `OUT` and the vm-00439 archive as `PARENT`. The input generator reuses the original lit noise field before clipping in every condition. The new noisy Off group therefore differs from vm-00439. The viewer includes the initial inputs and seven saved passes. Layout 37 with zero obstacles shows how the Up square changes while the cursor disappears.
+
+Uniform starts with the active square filled at 181, close to the speckled mean of 180.75. The frozen model recreates speckles within a few passes. At pass 1,000 Uniform kept 462/792 clean and 445/792 noisy boards correct. Speckled kept 469 and 421. All commands stayed readable. Applying a solid square only on input cannot establish what happens if its pixels stay uniform on every pass. A follow-up could flatten each output square to its own mean before feedback, scoring the output first.

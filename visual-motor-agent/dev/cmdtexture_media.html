@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Command patterns · vm-00440</title>
+__STYLE__
+:root{--size:256px;--detail:128px}
+main{max-width:1310px}
+.controls{display:grid;gap:12px;justify-content:stretch}
+.controls>.row{justify-content:space-between;align-items:end;gap:12px}
+.set{flex-wrap:wrap;gap:4px}
+#pass button[aria-pressed=true]{background:#91baff}
+#boards{grid-template-columns:repeat(3,minmax(0,1fr))}
+#boards article{padding-top:13px}
+#boards article h2{font-size:20px}
+#boards .area{width:12.5%;height:12.5%}
+#boards .pair{display:flex;gap:12px;justify-content:center}
+.pair canvas{width:var(--detail);height:var(--detail)}
+.pair small{color:#cedbe5;margin:0 0 6px}
+#crop select{padding:5px 8px;min-height:30px;font-size:13px}
+.command{display:block;margin-top:11px;font-size:14px;color:var(--tint)}
+.verdict{display:block;color:var(--mint);font-size:13px;line-height:22px;min-height:25px;margin:5px auto 0}
+button.verdict{color:#efb777;padding:0 6px}
+#strip{display:grid;gap:8px;grid-template-columns:repeat(8,minmax(0,1fr));margin:12px 0 0}
+#strip button{padding:9px 2px;display:grid;gap:5px;justify-items:center;font-size:13px}
+#strip button[aria-pressed=true]{background:#284166;border-color:#91baff;color:#fff}
+#strip canvas{width:64px;height:64px;margin-top:8px}
+#strip span{font-size:12px}
+@media(max-width:1050px){#strip{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:975px){:root{--size:192px;--detail:96px}}
+@media(max-width:760px){:root{--size:128px;--detail:72px}.command{font-size:12px}}
+@media(max-width:620px){
+ #boards{grid-template-columns:1fr}
+ :root{--size:256px;--detail:128px}
+ #strip{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:398px){#strip{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:308px){:root{--size:192px;--detail:96px}}
+</style>
+</head>
+<body>
+<main>
+<div class="flex"><span class="kicker">VM 00440 &nbsp; / &nbsp; Board vision</span><small>Frozen Once · 40,000 updates · 64 × 64 pixels</small></div>
+<h1>Does the command pattern change the board?</h1>
+<p>Only the command square changes between columns. Uniform and Speckled start at nearly the same mean brightness. Each pass reconstructs the previous four frames.</p>
+<div class="controls">
+<div class="row">
+<div class="control"><span class="label">Gray obstacles</span><div id="count" class="set"></div></div>
+<div class="control"><label for="layout">Layout</label><select id="layout"></select></div>
+<div class="control"><span class="label">Initial noise σ</span><div class="set" id="noise"></div></div>
+<div class="control"><span class="label">Frame</span><div id="frame" class="set"></div></div>
+</div>
+<div class="row">
+<div class="control"><span class="label">Reconstruction pass</span><div class="set" id="pass"></div></div>
+<button id="reset">Return to layout 37</button>
+</div>
+</div>
+<div class="flex">
+<h2 id="title">Opening the boards</h2>
+<div class="row" id="crop"><span class="note">Enlarge</span><button id="cursor">Cursor</button><button id="target">Target</button><select id="block" aria-label="Obstacle to enlarge"></select><button id="outline" aria-pressed="true">Outline</button></div>
+</div>
+<p id="message" role="status">Reading the saved images…</p>
+<div id="boards"></div>
+<div class="flex">
+<p class="note">Click a board or use the arrow keys to move the right detail. The left detail always shows the command square.</p>
+<span id="location"></span>
+</div>
+<p class="note statline">Mean and spread describe the 64 pixels inside the command square. Spread is the standard deviation in gray levels. Both refer to the selected frame.</p>
+<section class="box">
+<div class="flex"><h2>From input to pass 1,000</h2><span class="note" id="summary"></span></div>
+<p class="note">Select a column for a closer look. Each score counts boards with all objects correct in all four frames across 72 layouts.</p>
+<div id="strip"></div>
+</section>
+<details class="box">
+<summary>How to read this comparison</summary>
+<p>The cross is the cursor, the ring the target and the gray tiles obstacles. These static clips show Up, Down, Left, Right and Click in the five command positions. No command executes. Off leaves all five squares dark.</p>
+<p>Before noise, the Off square is 48 throughout. Uniform is 181 throughout. Speckled has 48 pixels at 225 and 16 at 48, averaging 180.75. The noise field is identical across conditions and is added once before rounding and clipping. Input means pass 0, before reconstruction.</p>
+<p>The same frozen encoder and decoder process each clip independently. The viewer shows the six layout families from vm-00439. The reference example uses layout 37 with no blocks. A board error means a missing, extra, misplaced or ambiguous object. A command change alone does not affect this score.</p>
+<p>Each orange button zooms to the first misread tile in that frame. The count below each miniature includes every layout at the selected obstacle count and noise level, including those outside this gallery.</p>
+</details>
+</main>
+<script type="application/json" id="payload">__PAYLOAD__</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id),d=JSON.parse($("payload").textContent),fmt=k=>k?k.toLocaleString("en-US"):"Input";
+const cache=new Map(),perCount=d.rows.length/d.counts.length;
+let index=0,count=0,sigma=0,pass=1000,t=0,x=8,y=24,outlined=true,revision=0;
+const clip=()=>count*perCount+index,row=()=>d.rows[clip()];
+const key=(arm,k)=>arm+"_"+sigma+"_"+k;
+__READER__
+const active=(id,k)=>Array.from($(id).children).forEach((btn,j)=>pressed(btn,j===k));
+const squareX=()=>8+10*"UDLRC".indexOf(row().action);
+function paint(canvas,img,sx,sy){
+ const ctx=canvas.getContext("2d");ctx.imageSmoothingEnabled=false;
+ ctx.drawImage(img,sx,sy,canvas.width,canvas.height,0,0,canvas.width,canvas.height);
+}
+function region(a,b,label="Detail"){
+ x=Math.max(0,Math.min(56,Math.floor(a)-4));y=Math.max(0,Math.min(56,Math.floor(b)-4));
+ $("location").textContent="8 × 8 crop · x "+x+"–"+(x+7)+" · y "+y+"–"+(y+7);
+ for(const card of cards){
+  card.area.hidden=!outlined;card.area.style.left=x/64*100+"%";card.area.style.top=y/64*100+"%";
+  card.where.textContent=label;
+  paint(card.detail,card.board,x,y);
+ }
+}
+function focusTile(cell,title){region(12+8*(cell%6),20+8*Math.floor(cell/6),title)}
+const cards=d.arms.map((arm,j)=>{
+ const box=document.createElement("article");box.style.setProperty("--tint",d.colors[j]);
+ box.innerHTML='<h2></h2><small></small><div class="viewport"><canvas width="64" height="64" tabindex="0"></canvas><div class="area"></div></div><div class="pair"><div><small></small><canvas width="8" height="8"></canvas></div><div><small></small><canvas width="8" height="8"></canvas></div></div><span class="command"></span><div class="status"></div>';
+ box.querySelector("h2").textContent=arm;
+ const [board,command,detail]=box.querySelectorAll("canvas");
+ const [note,title,where]=box.querySelectorAll("small");
+ board.setAttribute("aria-label",arm+" board. Use arrows to move the crop.");
+ command.setAttribute("aria-label",arm+" command square");
+ detail.setAttribute("aria-label",arm+" magnified crop");
+ board.onclick=e=>{const r=board.getBoundingClientRect();region(64*(e.clientX-r.left)/r.width,64*(e.clientY-r.top)/r.height)};
+ board.onkeydown=e=>{
+  const m=({ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0]})[e.key];
+  if(m){e.preventDefault();region(x+4+m[0],y+4+m[1])}
+ };
+ $("boards").append(box);
+ return {board,command,detail,note,title,where,area:box.querySelector(".area"),summary:box.querySelector(".command"),status:box.querySelector(".status")};
+});
+function readout(card,report){
+ const pixels=card.command.getContext("2d").getImageData(0,0,8,8).data;
+ let sum=0,total=0;
+ for(let k=0;k<pixels.length;k+=4){sum+=pixels[k];total+=pixels[k]**2}
+ const mean=sum/64,spread=Math.sqrt(total/64-mean**2);
+ card.summary.textContent="Mean "+mean.toFixed(2)+" · Spread "+spread.toFixed(2);
+ const errors=report.wrong[clip()][t],cell=report.first[clip()][t];
+ const node=document.createElement(errors?"button":"span");node.className="verdict";
+ node.textContent=errors?errors+" error"+(errors===1?"":"s")+" · Zoom":"Objects intact";
+ if(errors)node.onclick=()=>focusTile(cell,"Misread tile");
+ card.status.replaceChildren(node);
+}
+function strip(images){
+ const wrap=$("strip");wrap.replaceChildren();
+ $("summary").textContent=count+" obstacle"+(count===1?"":"s")+" · σ "+sigma+" · 72 layouts";
+ for(const k of d.passes){
+  const b=document.createElement("button");b.textContent=k?"Pass "+fmt(k):"Input";pressed(b,k===pass);
+  b.onclick=()=>{pass=k;render()};
+  d.arms.forEach((a,j)=>{
+   const id=key(a,k),mini=document.createElement("canvas"),label=document.createElement("span");
+   mini.width=mini.height=64;paint(mini,images[id],64*t,64*clip());
+   label.style.color=d.colors[j];label.textContent=a+" "+d.reports[id].exact[count]+"/72";
+   b.append(mini,label);
+  });
+  wrap.append(b);
+ }
+}
+async function render(){
+ const id=++revision;
+ const names=d.arms.flatMap(a=>d.passes.map(k=>key(a,k)));
+ const images=Object.fromEntries(await Promise.all(names.map(async name=>[name,await load(name)])));
+ if(id!==revision)return;
+ active("count",count);active("noise",d.sigmas.indexOf(sigma));active("pass",d.passes.indexOf(pass));active("frame",t);
+ $("layout").selectedIndex=index;
+ const command=d.commands[row().action];
+ $("title").textContent=count+" obstacle"+(count===1?"":"s")+" · "+command+" square · Frame "+(t+1);
+ cards.forEach((card,j)=>{
+  const name=key(d.arms[j],pass);
+  paint(card.board,images[name],64*t,64*clip());
+  paint(card.command,card.board,squareX(),4);
+  card.note.textContent=(pass?"Pass "+fmt(pass):"Input · Pass 0")+" · σ "+sigma;
+  card.title.textContent=command+" square";
+  readout(card,d.reports[name]);
+ });
+ region(x+4,y+4,cards[0].where.textContent==="Misread tile"?"Detail":cards[0].where.textContent);strip(images);$("message").hidden=true;
+}
+function chooseLayout(){
+ const sel=$("block");
+ sel.replaceChildren(new Option(count?"Obstacle…":"No obstacles",""));sel.disabled=!count;
+ for(let j=1;j<=count;j++)sel.add(new Option("Obstacle "+j,j));
+ focusTile(row().start[0],"Cursor cell");
+ render();
+}
+d.rows.slice(0,perCount).forEach((r,j)=>{
+ const label=r.start[0]===r.start[1]?"Overlap":d.commands[r.action];
+ $("layout").add(new Option((r.base+1)+" · "+label,j));
+});
+buttons("count",d.counts,k=>{count=k;chooseLayout()});
+buttons("noise",d.sigmas,k=>{sigma=k;render()});
+buttons("pass",d.passes.map(fmt),(_,j)=>{pass=d.passes[j];render()});
+buttons("frame",[1,2,3,4],(_,j)=>{t=j;render()});
+$("layout").onchange=e=>{index=+e.target.value;chooseLayout()};
+$("block").onchange=e=>{if(e.target.value)focusTile(row().start[1+Number(e.target.value)],"Obstacle "+e.target.value);e.target.selectedIndex=0};
+$("cursor").onclick=()=>focusTile(row().start[0],"Cursor cell");
+$("target").onclick=()=>focusTile(row().start[1],"Target cell");
+$("reset").onclick=()=>{index=0;count=0;sigma=0;pass=1000;t=0;outlined=true;pressed($("outline"),true);chooseLayout()};
+$("outline").onclick=()=>{outlined=!outlined;pressed($("outline"),outlined);region(x+4,y+4,cards[0].where.textContent)};
+window.addEventListener("unhandledrejection",()=>{$("message").hidden=false;$("message").textContent="Could not read the saved images. Reopen the original comparison file."});
+chooseLayout();
+</script>
+</body>
+</html>
