@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Did more practice teach a detour? · vm-00435</title>
+<style>
+:root{color-scheme:light;--ink:#152f2e;--note:#49625e;--pine:#096156;--line:#d4e1d9;--mint:#dfefe8;--peach:#fbe9df;--rust:#963b20}
+*{box-sizing:border-box}
+body{margin:0;background:#f6f6ef;color:var(--ink);font:16px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{margin:auto;padding:24px clamp(12px,3vw,38px) 60px;max-width:1250px}
+p,h1,h2,h3{margin:0}h1{font-size:clamp(30px,4vw,44px);line-height:1.12;letter-spacing:-.035em;margin:14px 0 9px}
+h2{font-size:22px;line-height:1.2}h3{font-size:18px}
+strong,th{font-weight:680}small,.note{display:block;color:var(--note);font-size:14px}
+.kicker{font-weight:740;font-size:13px;letter-spacing:.10em;color:var(--pine);text-transform:uppercase}
+a{color:var(--pine);text-underline-offset:3px}
+.flex,nav,.row,.controls{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.flex{justify-content:space-between}nav{gap:17px;font-size:14px;font-weight:660}
+.box{background:white;border:1px solid var(--line);padding:17px;border-radius:16px;margin:17px 0;scroll-margin-top:12px}
+label{display:grid;gap:4px;color:var(--note);font-size:13px;font-weight:670}
+button,select,input{font:inherit;color:var(--ink);cursor:pointer;min-width:0;max-width:100%;accent-color:var(--pine)}
+select,button{font-size:14px;font-weight:610;border:1px solid #adc1b7;border-radius:8px;padding:7px 10px;background:#fff}
+select{width:100%;height:39px}select:hover,button:hover:not(:disabled){border-color:var(--pine);background:#eff6f2}
+button:disabled{cursor:default;opacity:.51}button.primary,.primary:hover:not(:disabled){color:#fff;background:var(--pine);border-color:var(--pine)}
+:focus-visible{outline:3px solid #2679bc;outline-offset:3px}
+#targets,#boards,#summary{display:grid;gap:12px;grid-template-columns:repeat(3,minmax(0,1fr))}
+#targets{margin:18px 0 0}#targets button{text-align:left;padding:10px 14px;border-radius:12px;border-color:var(--line)}
+#targets span{display:block}#targets .score{font-size:21px;letter-spacing:-.015em}
+small.pass,.pass{color:var(--pine)}small.fail,.fail{color:var(--rust)}
+#examples{margin:12px 0;gap:6px}#examples button{font-size:13px}
+#choice{display:grid;gap:10px;grid-template-columns:1.4fr 1.2fr 1fr 1fr 1fr}
+#message{margin-top:10px}#number{width:168px}#count{font-weight:670;color:var(--pine)}
+.controls{margin:12px 0}#play{width:80px}#seek{flex:1;min-width:140px}output{min-width:68px;font-size:14px;text-align:right}
+article{background:white;padding:13px;border:1px solid var(--line);border-radius:15px;border-top:4px solid var(--color)}
+article header{font-size:18px;color:var(--color);font-weight:700}article .state{font-size:14px;font-weight:650}
+canvas,img{width:100%;max-width:256px;aspect-ratio:1;image-rendering:pixelated;display:block;margin:10px auto 12px}
+.move{font-size:15px;font-weight:660}
+.commands{display:grid;gap:3px;grid-template-columns:repeat(12,1fr);margin-top:10px}
+.commands button{font-size:13px;background:#f0f2ef;padding:4px 0;border:1px solid transparent;border-radius:5px}
+.commands button.past{background:var(--mint);color:var(--pine)}.commands button.miss{color:var(--rust);background:var(--peach)}
+.commands button.current{box-shadow:inset 0 0 0 2px var(--color);font-weight:740}
+.bar{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin-top:10px;font-size:12px;text-align:center}
+.bar div{padding:2px;color:var(--note);background:#f5f6ef;border-radius:4px}
+.bar .top{background:var(--color);color:white;font-weight:650}.bar span{display:block}
+#snapshot{display:grid;grid-template-columns:repeat(auto-fit,minmax(55px,1fr));gap:5px;margin:13px 0 8px}
+#snapshot button{padding:5px 1px;font-size:12px;border-radius:6px;border:1px solid transparent}
+#snapshot button span{display:block;font-size:11px}#snapshot .pass{background:var(--mint)}#snapshot .fail{background:var(--peach)}
+#snapshot .now{box-shadow:inset 0 0 0 2px #734492}
+#summary{margin:13px 0 7px}#summary div{border-radius:8px;background:#edf3ee;padding:9px 12px;font-size:14px}
+.box p:not(:first-child){margin-top:8px}.scroll{overflow-x:auto;margin:12px 0}
+table{width:100%;border-collapse:collapse;font-size:14px;white-space:nowrap}
+td,th{text-align:right;padding:6px 8px;border-bottom:1px solid var(--line)}
+td:first-child,th:first-child{text-align:left}th{color:var(--note)}td button{font-size:13px;padding:4px 8px}
+tr.late{background:#edf5ef}td[data-role="teacher"]{font-weight:620;color:var(--pine)}
+#strip{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;text-align:center;margin-top:17px}
+#strip img{max-width:192px;margin:7px auto}
+summary{cursor:pointer;font-weight:680}
+[hidden]{display:none!important}
+@media(max-width:980px){
+ #choice{grid-template-columns:repeat(3,minmax(0,1fr))}.commands{grid-template-columns:repeat(6,1fr)}.bar{gap:1px;font-size:11px}
+ #boards,#targets{gap:7px}article{padding:9px}article header{font-size:16px}
+}
+@media(max-width:730px){
+ #boards{grid-template-columns:repeat(2,minmax(0,1fr))}#targets,#summary{grid-template-columns:1fr;gap:6px}
+ #targets button{display:flex;flex-wrap:wrap;gap:3px 15px;align-items:center;justify-content:space-between}
+ #targets .score{font-size:18px}.box{padding:12px}.bar{font-size:12px}nav{gap:11px}
+ #strip{grid-template-columns:repeat(2,1fr)}#choice{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:530px){
+ .bar,.bar-note{display:none}#choice label:first-child{grid-column:1/-1}#seek{order:1;flex-basis:100%}#number{width:100%}
+ select,button{font-size:13px;padding:7px 5px}article header{font-size:14px}article .state,.move{font-size:13px}
+ #boards{gap:5px}.commands{gap:2px}.box{padding:10px}.controls{gap:4px}
+}
+@media(max-width:370px){#choice{grid-template-columns:1fr}article{padding:6px}}
+</style>
+</head>
+<body>
+<main>
+<div class="flex"><span class="kicker">VM 00435 &nbsp; / &nbsp; Cursor world</span>
+<nav><a href="#player">Replay</a><a href="#scores">Checkpoints</a><a href="#lesson">Growth</a><a href="layouts.html">Training layouts ↗</a></nav></div>
+<h1>Did more practice teach a detour?</h1>
+<p>At 500k demonstrations we doubled Ramp’s depth from 6 to 12 Transformer blocks. Training continued for another 500k scripted moves.</p>
+<p id="loading" class="box">Opening the recorded games…</p>
+<div id="content" hidden>
+<div id="targets"></div>
+<section class="box" id="player">
+<div class="flex"><h2>Compare the same game</h2><span class="note">All three models act independently with learning off.</span></div>
+<div id="examples" class="row"></div>
+<div id="choice">
+<label>Test set<select id="set">
+<option value="block">All obstacles</option><option value="pair">Paired placements</option>
+<option value="axial">Forced detours</option><option value="horizontal">Horizontal detours</option>
+<option value="vertical">Vertical detours</option><option value="bent">Bent routes</option>
+<option value="empty">Two targets · held out</option><option value="seen">Two targets · eligible</option><option value="click">Click only</option>
+</select></label>
+<label>Left vs middle<select id="filter"><option value="all">All games</option><option value="gained">Gained wins</option><option value="lost">Lost wins</option><option value="changed">Commands differ</option><option value="won">Both solve</option><option value="miss">Both miss</option></select></label>
+<label>Left<select id="left"></select></label>
+<label>Middle<select id="middle"></select></label>
+<label>Right<select id="right"></select></label>
+</div>
+<div class="flex" style="margin-top:13px">
+<div class="row"><select id="number" aria-label="Game"></select><button id="prev">← Previous</button><button id="next">Next →</button><button id="other">Switch block</button></div>
+<span id="count"></span>
+</div>
+<p id="message" class="note"></p>
+</section>
+<div id="replay">
+<div class="flex"><h2 id="label"></h2><small id="cells"></small></div>
+<div class="controls">
+<button id="play" class="primary">Play</button><button id="back" aria-label="Previous turn">−1</button><button id="ahead" aria-label="Next turn">+1</button><button id="restart">Restart</button>
+<input type="range" id="seek" min="0" max="12" aria-label="Turn"><output id="place" for="seek"></output>
+</div>
+<div id="boards"></div>
+<p class="note" style="margin-top:10px">Choose any command to see its outcome. Each board shows the last move’s result. <span class="bar-note">The five values give mean command brightness as percentages.</span> C means Click. Orange marks blocked moves, ties and missed clicks.</p>
+<div class="box">
+<h3>Did the student solve this game?</h3>
+<div id="snapshot"></div>
+<small>Choose any point to load it in the middle panel. Labels give total demonstrations. Each result comes from a separate frozen test.</small>
+</div>
+</div>
+<div class="box">
+<h2 id="group"></h2>
+<div id="summary"></div>
+<p class="note" id="difference"></p>
+</div>
+<section class="box" id="scores">
+<h2>All frozen checks</h2>
+<p id="dip"></p>
+<p class="note">Choose a checkpoint to load it in the middle panel. Counts show wins. Gains and losses cover all 360 obstacle games, relative to the same model at 500k.</p>
+<div id="results" class="scroll"></div>
+<p class="note">Each target allows 12 moves and requires a click on the ring. Two-target tests require both clicks. The 144 forced detours are a subset of the obstacle tests. A pair requires solving both opposite obstacle placements in three turns each.</p>
+</section>
+<section class="box" id="lesson">
+<div class="flex"><h2>The same episode continued across growth</h2><a href="layouts.html">Explore training layouts ↗</a></div>
+<p>The lit square shows the scripted command about to be executed. The demonstrator moves horizontally first, then vertically. The gray block always stays clear of that route.</p>
+<div id="strip"></div>
+</section>
+<details class="box"><summary>How this comparison works</summary>
+<p>Six identity residual blocks raised the parameter count from 2,699,200 to 5,398,400. The original weights and Adam state carried over. The new weights started with empty optimizer state. The initial frozen predictions matched the original six-block model.</p>
+<p>The scripted demonstrator supplies correct commands during practice. A separate moving teacher follows the student’s weights slowly and helps shape its training loss. The student and teacher each play alone during these tests. Neither uses sampling or visit penalties.</p>
+<p>One training run combines growth and extra practice. Testing a six-block student on the same million demonstrations would help isolate the effect of growth. The layout explorer also shows an earlier self-play run with different observations and learning rate.</p>
+</details>
+</div>
+</main>
+<script type="application/json" id="payload">__PAYLOAD__</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const d=JSON.parse($("payload").textContent);
+const positions=["left","middle","right"];
+const commands={U:"Up",D:"Down",L:"Left",R:"Right",C:"Click","?":"Tie"};
+const fmt=n=>n.toLocaleString("en-US");
+const age=t=>+t===1000000?"1M":(+t/1000)+"k";
+const role=r=>r==="student"?"Student":"Teacher";
+const test=()=>$("set").value;
+const kind=()=>["empty","seen","click"].includes(test())?"empty":"block";
+const phases=()=>positions.map(k=>$(k).value.split("-"));
+const label=([r,t])=>role(r)+" · "+age(t);
+let games,ids=[],index=0,current=[],turn=0,timer=0;
+__DRAW__
+function trials(){
+ const rows=games.student[500000][kind()];
+ const check=(r,i)=>{
+  const [c,g]=r.b[0],vertical=c%6===g%6;
+  switch(test()){
+   case "pair":return i<72;
+   case "axial":return i>=72&&i<216;
+   case "horizontal":return i>=72&&i<216&&!vertical;
+   case "vertical":return i>=72&&i<216&&vertical;
+   case "bent":return i>=216;
+   case "empty":return i<180;
+   case "seen":return i>=180&&i<360;
+   case "click":return i>=360;
+   default:return true;
+  }
+ };
+ return rows.map((r,i)=>check(r,i)?i:-1).filter(i=>i>=0);
+}
+const success=g=>!!g.h[kind()==="empty"&&test()!=="click"?1:0];
+const records=i=>phases().map(([r,t])=>games[r][t][kind()][i]);
+function result(g,t){
+ const [c,goal,b]=g.b[t-1],a=g.a[t-1],moved=g.b[t][0];
+ if(a==="C")return c===goal?"Clicked":"Missed click";
+ if(a==="?")return "Tie";
+ if(c!==moved)return moved===goal?"On target":"Moved";
+ if((a==="L"&&c%6===0)||(a==="R"&&c%6===5))return "Board edge";
+ return c+({U:-6,D:6,L:-1,R:1})[a]===b?"Collision":"Board edge";
+}
+function pause(){clearInterval(timer);timer=0;$("play").textContent="Play"}
+function seek(n){
+ turn=Math.max(0,Math.min(n,+$("seek").max));$("seek").value=turn;
+ $("place").textContent=turn?"Turn "+turn:"Start";
+ $("back").disabled=!turn;$("ahead").disabled=turn===+$("seek").max;
+ current.forEach((g,j)=>{
+  const card=$("boards").children[j],t=Math.min(turn,g.a.length),done=t===g.a.length;
+  const state=card.querySelector(".state");
+  state.textContent=done?(success(g)?"Solved in "+t:"Unsolved"):!t?"Ready":g.h.length>1&&g.h[0]&&t>=g.h[0]?"Second target":"In play";
+  state.className="state"+(done?(success(g)?" pass":" fail"):"");
+  draw(card.querySelector("canvas"),...g.b[t]);
+  card.querySelector(".move").textContent=t?"Turn "+t+" · "+commands[g.a[t-1]]+" · "+result(g,t):"Starting board";
+  const scores=g.sums[t-1];
+  card.querySelector(".bar").innerHTML=Array.from("UDLRC",(a,k)=>
+   '<div class="'+(a===g.a[t-1]?"top":"")+'">'+a+"<span>"+(scores?(100*scores[k]/(255*256)).toFixed(1):"–")+"</span></div>").join("");
+  card.querySelectorAll(".commands button").forEach((b,k)=>{b.classList.toggle("current",k===t-1);b.classList.toggle("past",k<t)});
+ });
+ if(turn===+$("seek").max)pause();
+}
+function pick(n,note){
+ pause();
+ $("message").textContent=note||"The filter compares the left and middle panels. Checkpoints count all demonstrations, including the first 500k.";index=(n+ids.length)%ids.length;const i=ids[index];
+ current=records(i);
+ $("count").textContent=fmt(index+1)+" of "+fmt(ids.length);
+ $("number").selectedIndex=index;$("seek").max=Math.max(...current.map(g=>g.a.length));
+ const [c,g,b]=current[0].b[0];
+ $("other").hidden=kind()!=="block"||i>=72;
+ $("label").textContent=(kind()==="block"?"Obstacle":"Open board")+" · Game "+(i+1);
+ $("cells").textContent="Cursor "+(c+1)+" · Target "+(g+1)+(b===undefined?"":" · Block "+(b+1));
+ $("boards").replaceChildren();
+ current.forEach((r,j)=>{
+  const el=document.createElement("article"),name=label(phases()[j]);
+  el.style.setProperty("--color",d.colors[j]);
+  el.innerHTML='<div class="flex"><header></header><div class="state"></div></div><canvas width="64" height="64"></canvas><div class="move"></div><div class="bar"></div><div class="commands"></div>';
+  el.querySelector("header").textContent=name;
+  el.querySelector("canvas").setAttribute("aria-label",name+" board");
+  for(let t=1;t<=r.a.length;t++){
+   const b=document.createElement("button"),event=result(r,t);
+   b.title="Turn "+t+" · "+commands[r.a[t-1]]+" · "+event;b.textContent=r.a[t-1];
+   b.onclick=()=>{pause();seek(t)};
+   if(["Missed click","Collision","Board edge","Tie"].includes(event))b.className="miss";
+   el.querySelector(".commands").append(b);
+  }
+  $("boards").append(el);
+ });
+ $("snapshot").replaceChildren();
+ for(const t of d.phases[0][1]){
+  const btn=document.createElement("button"),won=success(games.student[t][kind()][i]);
+  btn.className=(won?"pass":"fail")+($("middle").value==="student-"+t?" now":"");
+  btn.innerHTML=age(t)+"<span>"+(won?"Win":"Miss")+"</span>";
+  btn.onclick=()=>compare("student",t);$("snapshot").append(btn);
+ }
+ seek(0);
+}
+function refresh(wanted,note){
+ pause();
+ const all=trials(),wins=[0,0,0],filter=$("filter").value;
+ let gains=0,losses=0,changes=0;
+ ids=[];
+ for(const i of all){
+  const rs=records(i),[a,b]=rs.map(success),changed=rs[0].a!==rs[1].a;
+  rs.forEach((g,j)=>wins[j]+=success(g));
+  gains+=+(!a&&b);losses+=+(a&&!b);changes+=+changed;
+  if(({all:true,gained:!a&&b,lost:a&&!b,won:a&&b,miss:!a&&!b,changed})[filter])ids.push(i);
+ }
+ $("group").textContent="All results · "+$("set").selectedOptions[0].text;
+ $("summary").innerHTML=phases().map((v,j)=>"<div><strong>"+label(v)+"</strong><br>"+wins[j]+" / "+all.length+" wins · "+(100*wins[j]/all.length).toFixed(1)+"%</div>").join("");
+ $("difference").textContent="Middle relative to left · "+gains+" gains, "+losses+" losses, "+changes+" changed command sequences. Counts include every game in this set."+(test()==="pair"?" Each placement counts separately here. The table below also scores pairs.":"");
+ $("number").replaceChildren(...ids.map(i=>new Option("Game "+(i+1),i)));
+ for(const k of ["number","prev","next"])$(k).disabled=ids.length<2;
+ $("replay").hidden=!ids.length;
+ if(!ids.length){$("message").textContent="No games match this result. Try all games or choose different checkpoints.";$("count").textContent="No games";$("other").hidden=true;current=[];return}
+ pick(Math.max(0,ids.indexOf(wanted)),note);
+}
+function compare(r,t){
+ const i=ids[index];
+ $("middle").value=r+"-"+t;$("filter").value="all";refresh(i);
+ $("player").scrollIntoView();
+}
+function select(set,stages,i,note){
+ $("set").value=set;$("filter").value="all";
+ positions.forEach((k,j)=>$(k).value=stages[j].join("-"));refresh(i,note);
+}
+function example(e){
+ const group=e.kind==="empty"?"empty":e.index<72?"pair":"axial";
+ select(group,e.phases,e.index,e.note);
+}
+function report(){
+ for(const v of d.targets){
+  const b=document.createElement("button");
+  b.innerHTML="<strong>"+v.label+" · "+v.goal+" of "+v.n+" required</strong>"+
+   '<span class="score">'+v.late.join(" → ")+"</span><small class="+(v.met?"pass":"fail")+">950k → 1M · Goal "+(v.met?"met":"missed")+"</small>";
+  b.onclick=()=>select(v.key,[["student",500000],["student",950000],["student",1000000]]);
+  $("targets").append(b);
+ }
+ const [low,back]=d.dip;
+ $("dip").textContent=low?"Two-target wins fell from "+d.values.student[500000].empty+" to "+d.values.student[low].empty+" at "+age(low)+". "+
+   (back?"They first reached baseline again at "+age(back)+".":"No later check reached baseline."):
+   "Two-target wins stayed at or above baseline at every recorded check.";
+ const cols=["Model","Total demos","Two targets / 180","Obstacles / 360","Detours / 144","Vertical / 72","Horizontal / 72","Pairs / 36","Gains","Losses"];
+ let html="<table><thead><tr>"+cols.map(s=>"<th>"+s+"</th>").join("")+"</tr></thead><tbody>";
+ for(const [r,ticks] of d.phases)for(const t of ticks){
+  html+='<tr class="'+(r==="student"&&t>=950000?"late":"")+'"><td data-role="'+r+'">'+role(r)+'</td><td><button data-key="'+r+"-"+t+'">'+fmt(t)+"</button></td>"+
+   ["empty","block","axial","vertical","horizontal","pairs","gained","lost"].map(k=>"<td>"+d.values[r][t][k]+"</td>").join("")+"</tr>";
+ }
+ $("results").innerHTML=html+"</tbody></table>";
+ $("results").querySelectorAll("button").forEach(b=>b.onclick=()=>compare(...b.dataset.key.split("-")));
+ $("strip").innerHTML=d.lesson.map(x=>"<div><strong>"+fmt(x.tick)+'</strong><img width="64" alt="Demonstration before moving" src="data:image/png;base64,'+x.image+'">'+x.label+" · "+(x.tick<=500000?6:12)+" blocks</div>").join("");
+}
+async function init(){
+ const bytes=Uint8Array.from(atob(d.archive),c=>c.charCodeAt(0));
+ games=await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream("deflate"))).json();
+ for(const id of positions){
+  for(const [r,ticks] of d.phases)for(const t of ticks)$(id).add(new Option(label([r,t]),r+"-"+t));
+  $(id).onchange=()=>refresh(ids[index]);
+ }
+ for(const e of d.examples){
+  const btn=document.createElement("button");btn.textContent=e.title;
+  btn.onclick=()=>example(e);$("examples").append(btn);
+ }
+ $("set").onchange=()=>refresh();
+ $("filter").onchange=()=>refresh(ids[index]);
+ $("number").onchange=e=>pick(e.target.selectedIndex);
+ $("prev").onclick=()=>pick(index-1);$("next").onclick=()=>pick(index+1);
+ $("other").onclick=()=>{const i=ids[index]^1;$("filter").value="all";refresh(i)};
+ $("seek").oninput=e=>{pause();seek(+e.target.value)};
+ $("restart").onclick=()=>{pause();seek(0)};
+ $("back").onclick=()=>{pause();seek(turn-1)};
+ $("ahead").onclick=()=>{pause();seek(turn+1)};
+ $("play").onclick=()=>{
+  if(timer){pause();return}
+  if(turn===+$("seek").max)seek(0);
+  $("play").textContent="Pause";timer=setInterval(()=>seek(turn+1),655);
+ };
+ report();example(d.examples[1]);
+ $("loading").hidden=true;$("content").hidden=false;
+}
+init().catch(e=>{$("loading").textContent="This viewer needs a browser with built-in deflate support. "+e.message;console.error(e)});
+</script>
+</body>
+</html>
