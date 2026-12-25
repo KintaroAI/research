@@ -1,6 +1,6 @@
 # vm-00434 · Does a little randomness teach a better detour?
 
-**Complete, pending tag · 2026-12-25.** [Plan](../tasks/00449-soft-ramp.md) · [Reproduce](Makefile)
+**Complete · 2026-12-25.** Source `exp/vm-00434` · [Plan](../tasks/00449-soft-ramp.md) · [Reproduce](Makefile)
 
 **Mild sampling left a small, narrow change. It missed the generalization target.** With sampling turned off, Mild tied Greedy at 1 of 72 vertical detours after 75k decisions and led 2 to 1 at 100k. Both of Mild's final wins used the same target and obstacle. Greedy kept two more two-target games. Live success was 92.32% for Mild and 92.64% for Greedy.
 
@@ -104,6 +104,8 @@ make test run
 ```
 
 The initial launcher stopped on decision six because CUDA graph capture required a non-default stream. We corrected the launcher and restarted both branches from the original checkpoint. No partial continuation was used. The verifier checked initial equality, simulator state, lighting, command choices, shared history through the first differing action, snapshot integrity and all recorded outcomes. GPU checks replayed the first 20 updates and the last one, compared teacher and Adam state at boundaries, and checked forecasts at intermediate checkpoints. The grid audits checked 64 pilot and 64 final forecasts on CPU. All brightest commands agreed, with maximum absolute score difference below 0.0011. The browser check covered 192 counts and 122 boards. The video check covered 156 rendered boards. The closed exam remained sealed.
+
+A [clean copy of the tag](/home/user/data/research/visual-motor-agent/exp_00434/tag-verification.log) passed 292 tests, the action audits and sampled optimizer checks. Starting with saved trajectories and checkpoints, it reproduced all forecasts, scores, graphics, HTML and video byte for byte. This verification did not repeat the full training.
 
 ## Next
 
