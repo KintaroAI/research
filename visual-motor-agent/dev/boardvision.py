@@ -150,8 +150,8 @@ class Training:
         return self.cost
 
 
-def parity(stream, vision):
-    direct, replay = [Training(shared_vision.load("cuda", folder=vision), g) for g in (False, True)]
+def parity(stream, vision, trainer=Training):
+    direct, replay = [trainer(shared_vision.load("cuda", folder=vision), g) for g in (False, True)]
     rng = torch.Generator(device="cuda").manual_seed(45203)
     for i in range(24):
         if i == 12:

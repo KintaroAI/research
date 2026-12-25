@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Two-pass training · vm-00442</title>
+__STYLE__
+#light button[aria-pressed=true]{background:#f0bb7f}
+#noise button[aria-pressed=true]{background:var(--mint)}
+#examples{gap:6px;margin-top:15px}
+#examples button{font-size:13px;min-height:32px;padding:5px 10px}
+#strip span{font-size:13px}
+#strip button{gap:4px}
+#strip canvas{margin-top:9px}
+#boards article h2{font-size:19px}
+#boards .method{color:var(--note);font-size:13px;display:block}
+#boards .reading{font-size:13px;color:var(--note);margin-top:4px}
+#boards .reading.miss{color:#efb777}
+#boards .pair small{font-size:13px}
+#summary{color:var(--mint)}
+@media(min-width:621px) and (max-width:880px){
+ #boards .method{min-height:40px}
+ #boards article h2{font-size:16px}
+}
+</style>
+</head>
+<body>
+<main>
+<div class="flex"><span class="kicker">VM 00442 &nbsp; / &nbsp; Board vision</span><small>40,000 updates · 64 × 64 pixels · Four frames</small></div>
+<h1>Does two-pass training protect the board?</h1>
+<p>Once learned from one reconstruction per example. Twice learned from two in sequence. Only the middle loop averages each command square before the next pass. After the initial input, each column shows the raw decoder output.</p>
+<div class="row" id="examples"><span class="note">Examples</span></div>
+__FIELDS__
+<section class="box">
+<div class="flex"><h2>From input to pass 1,000</h2><span class="note" id="summary"></span></div>
+<p class="note">Select a column for a closer look. Each score counts boards with all objects correct in all four frames across 72 layouts. The middle row uses Once with averaging.</p>
+<div id="strip"></div>
+</section>
+<details class="box">
+<summary>How to read this comparison</summary>
+<p>The cross is the cursor, the ring the target and the gray tiles obstacles. The five command squares represent Up, Down, Left, Right and Click. No move is executed.</p>
+<p>Input is pass 0. All three loops receive the same starting clip. Off leaves every square at 48. Uniform fills one at 181. Speckled fills 48 pixels at 225 and 16 at 48, averaging 180.75. Noise is added once at the start.</p>
+<p>Once and Twice each feed back their own raw output. The middle column uses the same Once model but replaces each command square with its own rounded mean in each frame before feeding the output back. It shows the raw reconstruction before that replacement. Both Once columns therefore match on pass 1.</p>
+<p>Training ended before this test. Twice learned to reconstruct the original clean target from the noisy input and from its own first reconstruction. Its two losses were averaged in a single update. Each displayed pass is one encoder and decoder call for all three loops.</p>
+<p>The command readout averages each square over all four frames. The brightest square wins unless there is a tie or all five are below <span id="threshold"></span>. The enlarged square stays on the assigned command even when unlit. A board error means a misplaced, missing, extra or ambiguous object. The board score excludes the command.</p>
+<p>An orange button locates the first misread tile in that frame. The six examples come from vm-00441. Layout 14 was selected after a failure in that earlier test. All 72 layouts at each obstacle count contribute to the scores.</p>
+</details>
+</main>
+<script type="application/json" id="payload">__PAYLOAD__</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id),d=JSON.parse($("payload").textContent),fmt=k=>k?k.toLocaleString("en-US"):"Input";
+const cache=new Map(),perCount=d.rows.length/d.counts.length;
+let index=0,count=0,sigma=0,pass=1000,t=0,x=8,y=24,outlined=true,revision=0,light="Speckled";
+const clip=()=>count*perCount+index,row=()=>d.rows[clip()];
+const keys=k=>d.keys[light+"_"+sigma+"_"+k];
+__READER__
+__CARDS__
+$("threshold").textContent=d.threshold;
+cards.forEach((card,j)=>{
+ const method=document.createElement("span");
+ method.className="method";
+ method.textContent=["One-pass training · Raw feedback","One-pass training · Averaged squares","Two-pass training · Raw feedback"][j];
+ card.note.before(method);
+ const reading=document.createElement("div");
+ reading.className="reading";card.summary.after(reading);card.reading=reading;
+});
+function strip(images){
+ const wrap=$("strip");wrap.replaceChildren();
+ $("summary").textContent=count+" obstacle"+(count===1?"":"s")+" · "+light+" · σ "+sigma;
+ for(const k of d.passes){
+  const b=document.createElement("button");b.textContent=k?"Pass "+fmt(k):"Input";pressed(b,k===pass);
+  b.onclick=()=>{pass=k;render()};
+  keys(k).forEach((id,j)=>{
+   const mini=document.createElement("canvas"),label=document.createElement("span");
+   mini.width=mini.height=64;paint(mini,images[id],64*t,64*clip());
+   label.style.color=d.colors[j];label.textContent=["Once ","Avg ","Twice "][j]+d.reports[id].exact[count]+"/72";
+   mini.setAttribute("aria-label",d.arms[j]);b.append(mini,label);
+  });
+  wrap.append(b);
+ }
+}
+async function render(){
+ const id=++revision;
+ const names=[...new Set(d.passes.flatMap(keys))];
+ const images=Object.fromEntries(await Promise.all(names.map(async name=>[name,await load(name)])));
+ if(id!==revision)return;
+ active("count",count);active("noise",d.sigmas.indexOf(sigma));active("pass",d.passes.indexOf(pass));active("frame",t);
+ active("light",d.lights.indexOf(light));$("layout").selectedIndex=index;
+ const command=d.commands[row().action],expected=light==="Off"?"Off":command;
+ $("title").textContent=count+" obstacle"+(count===1?"":"s")+" · "+command+" square · Frame "+(t+1);
+ cards.forEach((card,j)=>{
+  const name=keys(pass)[j],report=d.reports[name];
+  paint(card.board,images[name],64*t,64*clip());
+  paint(card.command,card.board,squareX(),4);
+  card.note.textContent=(pass?"Pass "+fmt(pass):"Input · Pass 0")+" · σ "+sigma;
+  card.title.textContent=command+" square";
+  readout(card,report);
+  const got=report.command[clip()];
+  card.reading.textContent="Four-frame command · "+got;
+  card.reading.classList.toggle("miss",got!==expected);
+ });
+ region(x+4,y+4,cards[0].where.textContent==="Misread tile"?"Detail":cards[0].where.textContent);strip(images);$("message").hidden=true;
+}
+__CONTROLS__
+buttons("examples",["37 · Cursor","14 · Target","10 obstacles · Noisy","Overlap · Unlit"],(_,j)=>{
+ index=[0,1,0,5][j];count=[0,0,10,4][j];sigma=j<2?0:25;pass=1000;t=0;
+ light=["Speckled","Uniform","Speckled","Off"][j];
+ chooseLayout();
+ if(j===1)focusTile(row().start[1],"Target cell");
+});
+__LIGHT__
+</script>
+</body>
+</html>

@@ -131,3 +131,13 @@ Uniform starts with the active square filled at 181, close to the speckled mean 
 Use `make test run` with a fresh `OUT`, vm-00439 weights in `PARENT` and the vm-00440 archive in `CONTROL`. Run `flatstrip_failures.py --out <folder>` for the layout breakdown. The optional feedback transform in `visionloop.loop` is applied between passes only. Score the raw outputs first. `flatstrip.flatten_squares` averages all five squares separately in each frame, preserving the model's predicted brightness to the nearest integer.
 
 For speckled commands, 1,000-pass accuracy improved from 469/792 clean and 421/792 noisy to 784/792 in both cases. All lit starts failed on the same eight variations of layout 14. A second cursor appeared inside the ring while the real cursor remained in place. The method still missed 99% by one board. Test other command and position combinations before generalizing from these nested layouts. The transform uses known game coordinates. It has only been tested in frozen image reconstruction.
+
+## vm-00442 · Training through the feedback loop
+
+[Report](../00442-two-pass-vision/README.md) · [Cursor-only repeat plan](cursor-repeat-plan.md)
+
+Use the same training schedule and examples as vm-00439. The second pass receives rounded 8-bit reconstructions, with a straight-through gradient through rounding. One update minimizes the mean of the two losses against the clean target. At test time the model receives ordinary rounded outputs and no command corrections.
+
+With speckled commands, 756 clean and 753 noisy boards out of 792 stayed correct through all 1,000 passes. One-pass training kept 459 and 413 correct throughout. Manual averaging on that earlier model kept 784 with either start. Twice recovered all eight layout 14 failures, but six clean and two noisy clips lost the correct command at some point. All eight started with Left. Vary the command on the same layouts before attributing this to the action. Static feedback does not test prediction of moves.
+
+For a new vision model, train a fresh predictor from the same random weights for each comparison and re-encode the demonstration stream. Use the cursor-only plan above to test real play, predicted boards and imagined sequences on the same saved checkpoints.
