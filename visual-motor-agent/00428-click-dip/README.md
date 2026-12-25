@@ -1,6 +1,6 @@
 # vm-00428 · Does lowering the learning rate on success help?
 
-**Complete, pending tag · 2026-12-24.** [Plan](../tasks/00443-click-dip.md) · [Reproduce](Makefile) · [Earlier rate increase](../00424-click-boost/README.md)
+**Complete · 2026-12-24.** Source `exp/vm-00428` · [Plan](../tasks/00443-click-dip.md) · [Reproduce](Makefile) · [Earlier rate increase](../00424-click-boost/README.md)
 
 **Halving the rate on a successful click and the next three updates made play worse.** Dip clicked 27.8% of resolved targets compared with 65.6% for the constant rate and 35.0% for the earlier increase. At 100k without assistance, Dip solved 48 of 360 obstacle games and retained 7 of 180 empty games. Constant solved 114 and retained 45. Both directions of rate change produced a strong tendency to move left, even when the target was to the right.
 
@@ -164,6 +164,8 @@ make test run
 - [Rate schedules](../dev/cursorboost_train.py), [game and update loop](../dev/cursorblock_train.py), [live audit](../dev/cursorboost_verify.py), [frozen tests](../dev/cursorboost_eval.py), [scoring](../dev/cursordip_scores.py), [first moves](../dev/cursordip_openings.py) and [viewer](../dev/cursordip_media.py).
 - One seed per schedule. The same layout and light seeds (43701 and 43702) can yield different live games after moves diverge. The same open tests were reused across checkpoints. The closed exam stayed sealed.
 - The number of changed updates depends on how often the agent succeeds. Both the timing and the average rate change. This experiment cannot establish how much either effect contributes on its own.
+
+A clean export of `exp/vm-00428` matched the source manifest and passed 295 tests. It checked the starting state and reconstructed 100,000 decisions, including successful clicks, rate changes and renewals. It recomputed Dip’s first 20 and last Adam updates and checked sampled forecasts. It regenerated unassisted empty and blocked gameplay, scores, chart, viewer and video byte for byte from the saved trajectories and checkpoints. This check did not repeat full training.
 
 ## Next
 
