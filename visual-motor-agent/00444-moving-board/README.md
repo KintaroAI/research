@@ -1,6 +1,6 @@
 # vm-00444 · Can one visual code preserve four successive moves?
 
-**Complete, pending tag · 2026-12-25.** [Plan](../tasks/00459-moving-board.md) · [Reproduce](Makefile)
+**Complete · 2026-12-25.** Source `exp/vm-00444` · [Plan](../tasks/00459-moving-board.md) · [Reproduce](Makefile)
 
 **Yes. Training on moving sequences raised first-pass reconstruction from 0/792 to 792/792 complete clips on both clean and noisy inputs.** All four boards and all four commands were correct. The first saved checkpoint to reach that score was 20k. Over 1,000 repeated reconstructions, 656 clean clips and 639 noisy clips stayed correct with commands visible. The main remaining weakness was refreshing the scene after a click.
 
@@ -80,6 +80,8 @@ This study tests the vision system on observed sequences. We did not train a Tra
 Run `make test run OUT=/tmp/vm444-copy` from this directory with a fresh output folder and the vm222 and vm443 archives. To check the initial training and sample the long tests again, run `make replay OUT=/tmp/vm444-copy`. The [selection and training code](../dev/movingboard_train.py) records the hashes of the static candidate traces and the chosen checkpoint. The [evaluator](../dev/movingboard_eval.py) saves the decoded frames and object and command masks. The [scores](../dev/movingboard_scores.py) read the pixels again on CPU. The [verification](../dev/movingboard_verify.py) independently checks legal motion, held positions, all 1,920,000 teaching clips, 240 sampled rendered targets, optimizer state, saved images, paired scores and 352 one-step CPU replays. The [viewer and video](../dev/movingboard_media.py) show saved pixels in order within each clip, with separate controls for feedback passes.
 
 The additional [first-pass checkpoint scores](/home/user/data/research/visual-motor-agent/exp_00444/learning.csv) use the same Speckled test clips. To regenerate the table, use `CUDA_DEVICE_ORDER=PCI_BUS_ID CUDA_VISIBLE_DEVICES=0 CUBLAS_WORKSPACE_CONFIG=:4096:8 ~/venvs/vm-gpu/bin/python ../dev/movingboard_learning.py --out /tmp/vm444-copy` after training and evaluation.
+
+A [clean copy of the tag](/home/user/data/research/visual-motor-agent/exp_00444/tag-verification.log) passed 184 tests, the visual audits and CPU checks. It regenerated the training schedule, held clips, selection, scores, tables, still image, interactive viewer and video byte for byte. The GPU replay matched every training loss and weight through update 500 and all saved frames and metrics from 1,000 feedback passes for 256 clips per model. Later training updates were checked from the recorded outputs.
 
 ## Next
 
