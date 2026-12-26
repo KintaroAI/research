@@ -1,6 +1,6 @@
 # vm-00446 · Can a general video autoencoder preserve the cursor game?
 
-**Complete, pending tag · 2026-12-25.** [Plan](../tasks/00461-wan-vision.md) · [Reproduce](Makefile)
+**Complete · 2026-12-25.** Source `exp/vm-00446` · [Plan](../tasks/00461-wan-vision.md) · [Reproduce](Makefile)
 
 **Keep the game-trained encoder and decoder for 64 × 64 cursor play.** With the true eight frames in hand, the pretrained Wan 2.1 video VAE kept all eight boards and commands readable on 0/180 sequences. Our frozen Moving model kept 178/180. Wan preserved the command squares far better than the moving cursor. This test evaluates reconstruction alone.
 
@@ -69,6 +69,8 @@ Use the project CPU environment and the CUDA PyTorch environment on the RTX 3090
 [Model interface](../dev/wanboard.py) · [Scoring](../dev/wanboard_scores.py) · [Verification](../dev/wanboard_verify.py) · [Replay](../dev/wanboard_replay.py) · [Viewer](../dev/wanboard_media.py) · [Dependency versions](../dev/wanboard_requirements.txt)
 
 The first GPU replay combined seven examples from full batches with one example from the last batch of four. For that last example six decoded Wan pixels differed by one gray level. The replay utility now preserves batch sizes and includes all four final rows. Every replayed pixel matched. The model, source images and measurements were unchanged. The [first check log](/home/user/data/research/visual-motor-agent/exp_00446/src/first-check/tag-replay.log) records the discrepancy.
+
+A [clean copy of the tag](/home/user/data/research/visual-motor-agent/exp_00446/tag-verification.log) passed 53 tests, the visual audits and CPU checks. It reproduced all scores, the figure, viewer and video byte for byte. Direct GPU replays matched every decoded pixel from both models on twelve long sequences and eight examples per short condition, including the history-only Wan prefix check. The remaining clips were verified from the saved pixels.
 
 ## Next
 
