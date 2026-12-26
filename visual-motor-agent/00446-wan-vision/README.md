@@ -68,6 +68,8 @@ Use the project CPU environment and the CUDA PyTorch environment on the RTX 3090
 
 [Model interface](../dev/wanboard.py) · [Scoring](../dev/wanboard_scores.py) · [Verification](../dev/wanboard_verify.py) · [Replay](../dev/wanboard_replay.py) · [Viewer](../dev/wanboard_media.py) · [Dependency versions](../dev/wanboard_requirements.txt)
 
+The first GPU replay combined seven examples from full batches with one example from the last batch of four. For that last example six decoded Wan pixels differed by one gray level. The replay utility now preserves batch sizes and includes all four final rows. Every replayed pixel matched. The model, source images and measurements were unchanged. The [first check log](/home/user/data/research/visual-motor-agent/exp_00446/src/first-check/tag-replay.log) records the discrepancy.
+
 ## Next
 
 Keep the fast game-specific visual interface and the demonstration checkpoint from [vm445](../00445-eight-moves/README.md). Compare play with learning switched off to the recorded online run. The near-perfect recovery of real moving cursors with Moving leaves the predictor and training signal as priorities. Wan could still be useful on higher-resolution natural video. This experiment gives no evidence either way on those inputs.

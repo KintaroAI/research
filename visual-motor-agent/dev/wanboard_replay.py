@@ -28,25 +28,32 @@ def replay(out, vision, wan):
             and meta["diffusers"] == diffusers.__version__, "Unexpected release or model")
     for label in ("Warm", "Clean", "Noisy"):
         with np.load(out/f"{label}.npz", allow_pickle=False) as data:
-            idx = np.linspace(0, len(data["source"])-1, 8, dtype=int)
-            x = torch.from_numpy(data["source"][idx]).cuda()
-            anchor = torch.from_numpy(data["anchor"][idx]).cuda()
-            ref = moving.paint(moving.codes(x))
-            direct = ref.mul(255).round().clamp_(0, 255).byte()
-            np.testing.assert_array_equal(direct.cpu().numpy(), data["Moving"][idx], strict=True)
-            # Build a genuine RGB tensor independently of the original preprocessing helper.
-            video = torch.cat((anchor[:, None], x), dim=1).float().div(127.5).sub(1)
-            video = torch.stack([video]*3, dim=1)
-            latent = model.encode(video).latent_dist.mean
-            rgb = model.decode(latent).sample
-            pred = ((rgb.mean(1)+1)*127.5).round().clamp_(0, 255).byte()
-            np.testing.assert_array_equal(pred[:, 1:].cpu().numpy(), data["Wan"][idx], strict=True)
-            if label == "Warm":
-                short = model.encode(video[:, :, :25].contiguous()).latent_dist.mean
-                delta = (short-latent[:, :, :7]).abs().amax().item()
-                require(delta <= meta["prefix_max_abs"], "Prefix exceeds recorded discrepancy")
-                print("Maximum causal prefix discrepancy", delta)
-            print(label, "matched both models on every pixel for rows", idx, flush=True)
+            # Preserve the original batch shapes, including the four-row tail.
+            # Changing the batch size can change which side of a byte boundary
+            # an FP32 convolution result lands on.
+            n, size = len(data["source"]), meta["batch"]
+            ranges = [np.arange(size)]
+            if n % size:
+                ranges.append(np.arange(n-n%size, n))
+            for idx in ranges:
+                x = torch.from_numpy(data["source"][idx]).cuda()
+                anchor = torch.from_numpy(data["anchor"][idx]).cuda()
+                ref = moving.paint(moving.codes(x))
+                direct = ref.mul(255).round().clamp_(0, 255).byte()
+                np.testing.assert_array_equal(direct.cpu().numpy(), data["Moving"][idx], strict=True)
+                # Build a genuine RGB tensor independently of the original preprocessing helper.
+                video = torch.cat((anchor[:, None], x), dim=1).float().div(127.5).sub(1)
+                video = torch.stack([video]*3, dim=1)
+                latent = model.encode(video).latent_dist.mean
+                rgb = model.decode(latent).sample
+                pred = ((rgb.mean(1)+1)*127.5).round().clamp_(0, 255).byte()
+                np.testing.assert_array_equal(pred[:, 1:].cpu().numpy(), data["Wan"][idx], strict=True)
+                if label == "Warm":
+                    short = model.encode(video[:, :, :25].contiguous()).latent_dist.mean
+                    delta = (short-latent[:, :, :7]).abs().amax().item()
+                    require(delta <= meta["prefix_max_abs"], "Prefix exceeds recorded discrepancy")
+                    print("Maximum causal prefix discrepancy", delta)
+                print(label, "matched both models on every pixel for rows", idx, flush=True)
 
 
 if __name__ == "__main__":
