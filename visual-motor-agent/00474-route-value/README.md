@@ -1,6 +1,6 @@
 # 00474 · Learn the remaining route cost from a frozen code
 
-**Complete, pending tag · 2026-12-26.** [Plan](../tasks/00489-route-value.md) · [Reproduce](Makefile)
+**Complete · 2026-12-26.** Source `exp/vm-00474` · [Plan](../tasks/00489-route-value.md) · [Reproduce](Makefile)
 
 **A small network learned to estimate how far the cursor had to travel.** With the same frozen codes as [vm472](../00472-code-distance/README.md), scoring true legal neighbors by estimated moves remaining gave 89.0% optimal choices. Euclidean distance in those codes gave 55.7%. At required detours the learned score reached 75.4%, versus 42.6% for random legal choice. It passed the planned screen.
 
@@ -27,6 +27,8 @@ The [network](../dev/navvalue.py) receives only the 64 × 4 × 4 frozen code of 
 This uses privileged training labels and true legal successors during evaluation. It tests what we can read from vision. It gives no autonomous completion rate, no evidence yet of learning cost from clicks alone, and no guarantee the head will score an imagined state correctly. The closed exam stayed sealed.
 
 [Independent checks](../dev/navvalue_verify.py) reconstruct labels, score the saved data, verify sample codes and run the saved head on CPU. Run `make test run OUT=/tmp/vm474-copy` with vm451, vm465 and vm469 available. [Settings](/home/user/data/research/visual-motor-agent/exp_00474/config.json) · [Weights](/home/user/data/research/visual-motor-agent/exp_00474/model.pt) · [Archive hashes](/home/user/data/research/visual-motor-agent/exp_00474/SHA256RESULT)
+
+A [clean copy of the tag](/home/user/data/research/visual-motor-agent/exp_00474/tag-verification.log) passed 89 tests, the media tests and independent CPU checks. It reproduced the experiment, scores, viewer, chart and video byte for byte.
 
 ## Next
 
