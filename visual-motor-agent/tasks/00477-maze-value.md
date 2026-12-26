@@ -1,0 +1,11 @@
+# Task 00477 · Learn to rank imagined paths using click rewards
+
+Keep vm461's four-step branches and frozen model. Replace only the hand ranking with a small learned scorer. On separate training layouts with open test walls excluded, collect imagined paths and actual click rewards from a first command followed by the frozen greedy policy. Train on discounted successful clicks with zero for timeouts. Use one fixed seed, a held-back development slice to check value estimates and no selection on the open test. No teacher labels, distance oracle, closed exam or Transformer updates.
+
+Compare the four-step rule and the learned ranking on the same 288 open mazes. Include solves, shortest solutions, stalls, overrides, matched changes, prediction cost, verification and a video. Report how the target and the executed policy differ when we replan.
+
+## Fixed design before collection
+
+Use seed 47701 for 1,024 distinct maze masks absent from the two demonstration streams and the 899 held walls. Start with 24 copies of the unlit board and run greedy for a preselected 0–19 decisions or until the next action would be a successful click. Each resulting history is one example with five alternatives. Starting with each possible command, the simulator provides fresh feedback and the greedy model has up to 32 steps including that command to click. Give a click on step t a return of 0.95 raised to t−1, else zero. No training on open tests.
+
+Using the same first lamp for all dream steps, extract seven indicators per step from the four imagined commands and boards. They mark a predicted successful click, a failed click, a direction with an unreadable cursor, a standstill, a move back to a visited cell, a move to a new cell and a move ending on the target. Stop counting at imagined success. Subtract the mean across the five branches of each start from the features and returns. Fit 28 weights by ridge regression with penalty 1 on the first 768 mazes. Test one choice against actual returns on the remaining 256. No hyperparameter selection. At deployment use greatest predicted relative return, with the same lamp-strength and command-order tie breaks. The scorer never reads the hidden maze state or policy brightness as a feature. The explicit click and movement signals are supplied by a hand-designed visual readout.

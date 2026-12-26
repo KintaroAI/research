@@ -289,3 +289,13 @@ Use the vm460 Makefile and `mazeplan.py --experiment 460` with vm453 and vm451. 
 Looking four and eight moves ahead reduced solves from 285 to 282 and 280 of 288. Shortest finishes fell from 227 to 220 and 213. The eight-step rule recovered all three one-step failures but lost eight other mazes.
 
 Use the vm461 Makefile and `mazeplan.py --experiment 461` with vm453 and vm451. `mazeplan_verify.py` checks simulator trajectories, rankings and sampled neural forecasts. `mazeplan_cases.py` reads saved timeouts and `mazeplan_media.py` displays branches. For each possible first command, we simulate its result. In longer branches the brightest proposal from the imagined history determines each later action. The model gets its own raw output pixels back, with the current lamp texture reused for each new command. No future board or future lamp is available.
+
+## vm-00462 · Can click rewards teach the model to rank imagined paths?
+
+[Report](../00462-maze-value/README.md) · [Inspect](/home/user/data/research/visual-motor-agent/exp_00462/comparison.html) · [Video](/home/user/data/research/visual-motor-agent/exp_00462/videos/forecast.mp4)
+
+A learned four-step score solved 286 of 288 mazes, up from 282 with the hand rule. It also made 92 unsuccessful clicks, up from three. It kept every previous solve and recovered four. Greedy alone solved 285 and had more shortest finishes, 236 versus 225.
+
+Use the vm462 Makefile and `mazeplan.py --experiment 462` with vm453 and vm451. `mazeplan_verify.py` checks simulator trajectories, rankings and sampled neural forecasts. `mazeplan_cases.py` reads saved timeouts and `mazeplan_media.py` displays branches. Both rules use the [same four-step dreams](../00461-maze-paths/README.md). The original rule prefers earlier imagined successes and fewer stalls and unreadable moves. The new rule selects the branch with the highest estimated return relative to the five alternatives on that board. Both break ties by initial policy brightness, then by command order. We keep the Transformer and its encoder and decoder frozen.
+
+`mazevalue.py` collects all five real returns for each of 1,024 starts and fits a fixed linear critic on 768. `mazevalue_verify.py` checks collection, fit and deployment. `mazevalue_cases.py` compares against greedy. Use vm452 as FIRST for excluding prior training mazes. The labels assume a greedy continuation after the first move. Actual deployment repeats the ranking at every turn.
