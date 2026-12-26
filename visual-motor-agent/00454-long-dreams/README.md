@@ -1,6 +1,6 @@
 # 00454 · How many moves can one Transformer imagine?
 
-**Complete, pending tag · 2026-12-25.** [Plan](../tasks/00469-long-dreams.md) · [Reproduce](Makefile)
+**Complete · 2026-12-25.** Source `exp/vm-00454` · [Plan](../tasks/00469-long-dreams.md) · [Reproduce](Makefile)
 
 **At 1M, all 32 imagined boards stayed correct on 67/288 legal walks and 107/288 routes with eight wall attempts. At 500k the counts were 29 and 2. With its own commands and imagined feedback the later model solved 278/288 mazes, including 252 with every preceding board correct.**
 
@@ -115,6 +115,8 @@ The [prediction loop](../dev/longdream.py) draws each supplied command over the 
 Use `make test run OUT=/tmp/vm454-copy` here with the vm451 and vm453 archives. The [scorer](../dev/longdream_scores.py) replays each sequence in the simulator. The [independent check](../dev/longdream_verify.py) reconstructs both routes, the minimal shifts, all feedback histories and scores, and samples forward passes on CPU. The first four boards of the legal and self-chosen walks match vm453. The [event breakdown](../dev/longdream_contacts.py) was added after reading the 500k baseline. [Viewer code](../dev/longdream_media.py) · [Event counts](/home/user/data/research/visual-motor-agent/exp_00454/eval/contacts.json) · [Hashes](/home/user/data/research/visual-motor-agent/exp_00454/SHA256RESULT)
 
 The interactive gallery includes 144 starts, 48 from each distance band. All counts use 288 starts. This is one seed on one open maze generator. Both training duration and exposure to walls changed between checkpoints. The ability to simulate actions and the ability to choose them are separate here. Nothing used the expected consequences to rank commands.
+
+A [clean copy of the tag](/home/user/data/research/visual-motor-agent/exp_00454/tag-verification.log) passed 181 tests, the visual audits and CPU checks. It regenerated all 32-step evaluations from both sets of frozen weights. The predictions, scores, images, viewer and video matched byte for byte.
 
 ## Next
 
