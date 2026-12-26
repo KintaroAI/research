@@ -1,6 +1,6 @@
 # 00475 · Can four imagined actions improve navigation?
 
-**Complete, pending tag · 2026-12-26.** [Plan](../tasks/00490-dream-planner.md) · [Reproduce](Makefile)
+**Complete · 2026-12-26.** Source `exp/vm-00475` · [Plan](../tasks/00490-dream-planner.md) · [Reproduce](Makefile)
 
 **Four-move search helped at a distance but solved only 83 of 288 mazes.** It gained 17 solves and 16 shortest finishes over one-step planning. The failure mode was persistent. Every timeout involved a repeated state, at which point a deterministic planner relying on the current board alone kept making the same choice.
 
@@ -40,6 +40,8 @@ We batched all reachable observations into a stationary policy table. We execute
 A preliminary GPU run using TF32 exceeded the CPU cost tolerance at one sampled action. We kept the check unchanged and reran inference with IEEE float32 convolutions and matrix products. The maximum sampled cost discrepancy dropped from about 0.20 to below 0.0002 moves. The four-step solve count changed from 81 to 83. The table reports the verified IEEE run.
 
 [Verification](../dev/navplan_verify.py) independently enumerates 16 sample searches per horizon, checks 96 forecast images per horizon and replays actions, claims and counts. Run `make test run OUT=/tmp/vm475-copy` with vm451, vm473 and vm474 available. [Configuration](/home/user/data/research/visual-motor-agent/exp_00475/config.json) · [Archive hashes](/home/user/data/research/visual-motor-agent/exp_00475/SHA256RESULT)
+
+A [clean copy of the tag](/home/user/data/research/visual-motor-agent/exp_00475/tag-verification.log) passed 94 tests, the media tests and independent CPU checks. It reproduced the experiment, scores, viewer, chart and video byte for byte.
 
 ## Next
 
