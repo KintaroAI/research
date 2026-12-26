@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cursor world · Open mazes</title>
+<style>
+:root{color-scheme:dark;--bg:#10151c;--panel:#18232f;--line:#344555;--muted:#adc0ce;--fg:#f1f5f8;--green:#63e4bd;--amber:#efb777;--blue:#91baff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.45 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1290px;padding:24px clamp(10px,3vw,38px) 45px;margin:auto}
+h1,h2,p,figure,dl,dd{margin:0}
+h1{font-size:clamp(25px,3vw,36px);line-height:1.18;letter-spacing:-.03em;margin:10px 0}
+h2{font-size:18px}
+p,small,footer,dt{color:var(--muted)}
+small{font-size:13px}
+button,a,select{font:inherit;font-weight:630;border:1px solid #405566;background:#121e29;color:var(--fg);border-radius:8px;cursor:pointer;min-height:36px;padding:6px 12px;text-decoration:none}
+a{font-size:13px;padding:6px 9px;min-height:30px}
+a:hover,button:hover,select:hover{border-color:var(--green)}
+a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--green);outline-offset:3px}
+button:disabled{cursor:default;opacity:.42}
+button[aria-pressed=true]{background:var(--green);color:var(--bg);border-color:var(--green)}
+#meta{font-size:12px;letter-spacing:.11em;font-weight:750;color:var(--green)}
+.row,.spread{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.spread{justify-content:space-between}
+#metrics{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:8px;margin:17px 0 23px}
+#metrics div{background:var(--panel);padding:12px 14px;border-radius:9px;display:flex;flex-direction:column;justify-content:space-between;overflow-wrap:anywhere}
+dt{font-size:13px}dd{font-size:clamp(16px,1.6vw,21px);font-weight:700;line-height:1.27;margin-top:5px}
+#metrics div:first-child dd{color:var(--green)}
+#examples{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 11px}
+#examples button{font-size:13px;min-height:32px;padding:6px 9px}
+#detail{min-height:24px;margin:4px 0 13px;overflow-wrap:anywhere}
+#controls{padding:10px 12px;background:var(--panel);border:1px solid var(--line);border-radius:11px}
+#controls button,#controls select{font-size:14px}
+#play{min-width:76px;color:var(--green);border-color:#568174}
+#play[aria-pressed=true]{color:var(--bg)}
+#slider{flex:1 1 155px;min-width:0;max-width:100%;cursor:pointer;accent-color:var(--green)}
+#counter{min-width:100px;text-align:center;font-weight:700}
+#stage{position:relative;margin:11px 0}
+#panels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+#panels figure{border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:15px 12px 11px;text-align:center;min-width:0}
+#panels figure:nth-child(1){--tone:var(--blue)}
+#panels figure:nth-child(2){--tone:var(--amber)}
+#panels figure:nth-child(3){--tone:var(--green)}
+canvas{display:block;width:100%;height:auto;image-rendering:pixelated;aspect-ratio:1}
+.board{position:relative;margin:auto;width:min(100%,320px);cursor:crosshair;outline:1px solid var(--line)}
+.mark{position:absolute;width:1.5625%;height:1.5625%;outline:1.4px solid var(--green);box-shadow:0 0 0 3px #07141bb0;pointer-events:none}
+figcaption{color:var(--tone);font-weight:700;margin:11px 0 0;overflow-wrap:anywhere}
+#text{font-size:17px;font-weight:580;color:var(--fg);line-height:1.45;text-align:center;margin:15px 0;overflow-wrap:anywhere}
+#inspector{font-size:13px;color:var(--muted);min-height:20px;text-align:center}
+#film{display:grid;gap:5px;grid-template-columns:repeat(var(--cols),minmax(0,1fr));margin-top:10px}
+#film button{overflow-wrap:anywhere;min-width:0;padding:4px 3px;background:var(--panel);font-size:12px;border-color:var(--line)}
+#film button:hover,#film button[aria-pressed=true]{border-color:var(--green)}
+#film button[aria-pressed=true]{background:#183a37;color:var(--green)}
+#film canvas{max-width:64px;margin:0 auto 2px}
+#notes{border-top:1px solid var(--line);padding-top:15px;margin-top:18px;font-size:14px;display:grid;gap:7px}
+#notes p{overflow-wrap:anywhere}
+footer{margin-top:16px;font-size:13px}
+[hidden]{display:none!important}
+@media(max-width:900px){
+ #metrics{grid-template-columns:repeat(3,minmax(0,1fr))}
+ #panels{gap:6px}#panels figure{padding:9px 6px}
+ #film{grid-template-columns:repeat(var(--small),minmax(0,1fr))}
+}
+@media(max-width:620px){
+ body{font-size:14px}main{padding-top:13px}
+ #metrics{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;margin:12px 0}
+ #metrics div{padding:8px}#metrics div:last-child:nth-child(odd){grid-column:span 2}
+ #examples button{font-size:12px;padding:5px 6px}#examples{gap:4px}
+ #controls{gap:4px;padding:7px}#controls button,#controls select{min-height:34px;padding:5px 8px}
+ #play{min-width:58px}#counter{font-size:13px;min-width:75px}
+ #slider{flex-basis:100%;order:5}
+ #panels figure{padding:6px 4px;border-radius:7px}
+ figcaption{font-size:12px;line-height:1.3}#inspector{font-size:11px}
+ #text{font-size:15px}#film{gap:3px}#film button{padding:3px}
+}
+</style>
+<main>
+<header>
+<div class="spread"><div id="meta"></div><a href="videos/forecast.mp4">Watch video ↗</a></div>
+<h1 id="title"></h1>
+<p id="subtitle"></p>
+</header>
+<dl id="metrics" aria-label="Reported measurements"></dl>
+<nav aria-label="Examples" id="examples"></nav>
+<div class="spread"><h2 id="heading"></h2><small id="position"></small></div>
+<p id="detail"></p>
+<div class="row" id="controls">
+<button id="play" aria-pressed="false">Play</button>
+<button id="prev" aria-label="Previous step">‹</button>
+<button id="next" aria-label="Next step">›</button>
+<span id="counter"></span>
+<input type="range" min="1" value="1" id="slider" aria-label="Step">
+<select id="speed" aria-label="Playback speed"><option value="1800">0.5×</option><option value="900" selected>1×</option><option value="450">2×</option><option value="225">4×</option></select>
+</div>
+<p role="status" id="loading">Opening saved images…</p>
+<section id="stage" hidden aria-label="Matched images">
+<div id="panels"></div>
+<p id="text" aria-live="polite"></p>
+<div id="inspector"></div>
+<div id="film" aria-label="Middle panel at each step"></div>
+</section>
+<div id="notes"></div>
+<footer>Use ← and → to step, or ↑ and ↓ to switch examples. Space starts and pauses playback. The strip shows the middle panel at every step.</footer>
+</main>
+<script id="data" type="application/json">__PAYLOAD__</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id),d=JSON.parse($("data").textContent);
+const steps=d.text[0].length,n=d.examples.length;
+const surfaces=[],film=[],buttons=[],images=[];
+let e=0,t=0,timer=null,ready=false;
+function make(parent,tag,label){
+ const node=document.createElement(tag);
+ if(label!==undefined)node.textContent=label;
+ parent.append(node);return node
+}
+function canvas(parent){
+ const c=make(parent,"canvas");
+ c.width=c.height=64;
+ c.setAttribute("aria-hidden","true");
+ const ctx=c.getContext("2d",{willReadFrequently:true});
+ ctx.imageSmoothingEnabled=false;return ctx
+}
+function draw(ctx,j,k){
+ ctx.drawImage(images[e],j*64,k*64,64,64,0,0,64,64)
+}
+function clear(){
+ for(const s of surfaces)s.mark.hidden=true;
+ $("inspector").textContent="Hover or tap any board to compare pixel brightness across the three images."
+}
+function inspect(event){
+ if(!ready)return;
+ const bounds=event.currentTarget.getBoundingClientRect();
+ const pixel=v=>Math.min(63,Math.max(0,Math.floor(64*v)));
+ const x=pixel((event.clientX-bounds.left)/bounds.width),y=pixel((event.clientY-bounds.top)/bounds.height);
+ const values=surfaces.map(({ctx,mark})=>{
+  mark.style.left=x*100/64+"%";mark.style.top=y*100/64+"%";mark.hidden=false;
+  return ctx.getImageData(x,y,1,1).data[0]
+ });
+ $("inspector").textContent="Pixel ("+x+", "+y+") from upper left · Brightness, left to right (0–255) · "+values.join("  /  ")
+}
+function move(){
+ clear();
+ $("counter").textContent="Step "+(t+1)+" / "+steps;$("slider").value=t+1;
+ $("prev").disabled=t===0;$("next").disabled=t===steps-1;
+ $("text").textContent=d.text[e][t];
+ surfaces.forEach(({ctx,label},j)=>{draw(ctx,j,t);label.textContent=d.captions[e][t][j]});
+ film.forEach(({el},i)=>el.setAttribute("aria-pressed",String(i===t)));
+ try{history.replaceState(null,"","#"+(e+1)+"/"+(t+1))}catch(_){}
+}
+function pause(){
+ clearInterval(timer);timer=null;
+ $("play").textContent="Play";$("play").setAttribute("aria-pressed","false")
+}
+function step(k){
+ if(!ready)return;
+ pause();t=Math.min(steps-1,Math.max(0,k));move()
+}
+function select(i,k=null){
+ if(!ready)return;
+ e=(i+n)%n;
+ const row=d.examples[e];
+ buttons.forEach((b,j)=>b.setAttribute("aria-pressed",String(j===e)));
+ $("heading").textContent=row.label;$("detail").textContent=row.description;
+ $("position").textContent="Example "+(e+1)+" of "+n;
+ film.forEach(({ctx,el},s)=>{draw(ctx,1,s);el.title=d.text[e][s];el.lastChild.textContent=steps<=6?(s+1)+" · "+d.captions[e][s][1]:s+1});
+ step(k??d.focus[e])
+}
+function play(){
+ if(!ready||steps===1)return;
+ if(timer){pause();return}
+ if(t===steps-1)step(0);
+ $("play").textContent="Pause";$("play").setAttribute("aria-pressed","true");
+ timer=setInterval(()=>{t++;move();if(t===steps-1)pause()},Number($("speed").value))
+}
+function link(){
+ const [index,k]=location.hash.slice(1).split("/").map(Number);
+ select(Number.isInteger(index)&&index>0&&index<=n?index-1:0,Number.isInteger(k)?k-1:null)
+}
+function controls(){
+ $("slider").max=steps;
+ $("slider").oninput=ev=>step(+ev.target.value-1);
+ $("play").onclick=play;$("play").disabled=steps===1;
+ $("prev").onclick=()=>step(t-1);$("next").onclick=()=>step(t+1);
+ $("speed").onchange=()=>{if(timer){pause();play()}};
+ document.addEventListener("visibilitychange",()=>{if(document.hidden)pause()});
+ window.addEventListener("hashchange",link);
+ window.addEventListener("keydown",ev=>{
+  if(["INPUT","SELECT"].includes(ev.target.tagName)||ev.altKey||ev.ctrlKey||ev.metaKey)return;
+  if(ev.key==="ArrowLeft")step(t-1);
+  else if(ev.key==="ArrowRight")step(t+1);
+  else if(ev.key==="ArrowUp")select(e-1);
+  else if(ev.key==="ArrowDown")select(e+1);
+  else if(ev.key==="Home")step(0);
+  else if(ev.key==="End")step(steps-1);
+  else if(ev.key===" "&&ev.target.tagName!=="BUTTON"&&!ev.repeat)play();
+  else return;
+  ev.preventDefault()
+ })
+}
+async function main(){
+ const id="VM "+String(d.number).padStart(5,"0");
+ document.title=d.title+" · "+id;
+ $("meta").textContent=id+"  /  OPEN MAZES";
+ $("title").textContent=d.title;$("subtitle").textContent=d.subtitle;
+ $("metrics").style.setProperty("--n",d.metrics.length);
+ for(const [key,value] of d.metrics){
+  const box=make($("metrics"),"div");make(box,"dt",key);make(box,"dd",value)
+ }
+ for(const note of d.notes)make($("notes"),"p",note);
+ d.examples.forEach((x,i)=>{
+  const b=make($("examples"),"button",x.label);b.onclick=()=>select(i);buttons.push(b)
+ });
+ for(let j=0;j<3;j++){
+  const fig=make($("panels"),"figure"),box=make(fig,"div");
+  box.className="board";box.onpointermove=box.onpointerdown=inspect;
+  box.onpointerleave=ev=>{if(ev.pointerType!=="touch")clear()};
+  const ctx=canvas(box),mark=make(box,"span");
+  mark.className="mark";mark.hidden=true;
+  surfaces.push({ctx,mark,label:make(fig,"figcaption")})
+ }
+ $("film").style.setProperty("--cols",Math.min(steps,16));
+ $("film").style.setProperty("--small",Math.min(steps,8));
+ for(let s=0;s<steps;s++){
+  const el=make($("film"),"button"),ctx=canvas(el);
+  make(el,"span",s+1);el.setAttribute("aria-label","Step "+(s+1));
+  el.onclick=()=>step(s);film.push({el,ctx})
+ }
+ await Promise.all(d.images.map(async(src,i)=>{
+  const img=images[i]=new Image();
+  img.src="data:image/png;base64,"+src;await img.decode()
+ }));
+ controls();ready=true;link();
+ $("stage").hidden=false;$("loading").hidden=true
+}
+main().catch(err=>{$("loading").textContent="Image loading failed. "+err.message})
+</script>
+</html>
