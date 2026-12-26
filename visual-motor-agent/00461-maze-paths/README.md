@@ -1,6 +1,6 @@
 # 00461 · Does looking farther ahead improve the route?
 
-**Complete, pending tag · 2026-12-26.** [Plan](../tasks/00476-maze-paths.md) · [Reproduce](Makefile)
+**Complete · 2026-12-26.** Source `exp/vm-00461` · [Plan](../tasks/00476-maze-paths.md) · [Reproduce](Makefile)
 
 **Looking four and eight moves ahead reduced solves from 285 to 282 and 280 of 288. Shortest finishes fell from 227 to 220 and 213.** The eight-step rule recovered all three one-step failures but lost eight other mazes.
 
@@ -62,6 +62,8 @@ The [decision code](../dev/mazeplan.py) rebuilds all 288 vm453 histories, fixes 
 This is one checkpoint on an open test already used in development. Greedy solved 285 of 288, leaving little room to improve. A result on one or two mazes is a lead for investigation. The closed exam stayed sealed.
 
 Run `make test run OUT=/tmp/vm461-copy` with the named parent data and vision archives. Use `../dev/venv/bin/python ../dev/mazeplan_cases.py /tmp/vm461-copy` to identify the remaining timeouts. The [viewer and video](../dev/mazeplan_media.py) show the forecast for the executed command and the real result.
+
+A [clean copy of the tag](/home/user/data/research/visual-motor-agent/exp_00461/tag-verification.log) passed 139 tests, the visual audits and CPU checks. It regenerated the decisions and predictions for all arms on GPU. The trajectories, scores, viewer, figure and video matched byte for byte.
 
 ## Next
 
