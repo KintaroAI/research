@@ -1,6 +1,6 @@
 # 00455 · Can Wan restore a larger cursor?
 
-**Complete, pending tag · 2026-12-25.** [Plan](../tasks/00470-wan-cursor.md) · [Reproduce](Makefile)
+**Complete · 2026-12-25.** Source `exp/vm-00455` · [Plan](../tasks/00470-wan-cursor.md) · [Reproduce](Makefile)
 
 **A wider cross made Wan’s restored cursor easier to spot in some frames. Strict location accuracy rose from 106 to 314 of 1,440 frames, mostly on the target. Neither size preserved a complete eight-move sequence out of 180.**
 
@@ -55,6 +55,8 @@ We reused the original vm446 reconstructions and ran Wan on all 180 enlarged seq
 We used the [same Wan weights and settings](../dev/wanboard.py). An unscored anchor precedes 24 observed movements and the eight scored continuations. Grayscale inputs at 64 × 64 are repeated across RGB. Wan encodes the 33 images to nine latent steps. We decode the posterior mean, average channels, and round to byte intensities. Commands must win outright and meet the original brightness threshold. Both the size and the stroke changed. The two matched templates make this a test of readability for each rendering. We did not repeat the shorter noise tests, retrain anything or open the closed exam.
 
 Run `make test run OUT=/tmp/vm455-copy` here with the vm446 archive and cached Wan weights. Then run `make replay OUT=/tmp/vm455-copy`. Use `make setup fetch` with a fresh `EXTRA` directory if the dependencies and weights are missing. The original comparison used Diffusers 0.36.0. The [scores](../dev/wancursor_scores.py) include the original vm446 reader as a cross-check. The [tile breakdown](../dev/wancursor_confusion.py) counts extra obstacles separately after inspecting the first results. The [verifier](../dev/wancursor_verify.py) independently checks the inputs, labels and counts. [Viewer code](../dev/wancursor_media.py) · [Settings](/home/user/data/research/visual-motor-agent/exp_00455/run.json) · [Hashes](/home/user/data/research/visual-motor-agent/exp_00455/SHA256RESULT)
+
+A [clean copy of the tag](/home/user/data/research/visual-motor-agent/exp_00455/tag-verification.log) passed 96 tests, the visual audits and CPU checks. It regenerated both cursor sizes on 12 sequences each with exact GPU pixel matches and checked every score from the saved images. The scores, images, viewer and video matched byte for byte.
 
 ## Next
 
