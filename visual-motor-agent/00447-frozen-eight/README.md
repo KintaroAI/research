@@ -1,6 +1,6 @@
 # vm-00447 · Frozen play after 500k demonstrations
 
-**Complete, pending tag · 2026-12-25.** [Plan](../tasks/00462-frozen-eight.md) · [Reproduce](Makefile)
+**Complete · 2026-12-25.** Source `exp/vm-00447` · [Plan](../tasks/00462-frozen-eight.md) · [Reproduce](Makefile)
 
 **The frozen agent clicked 949 targets in 12,000 decisions after 500k demonstrations.** The same test after 100k demonstrations yielded 679 clicks frozen and 80 when learning from its own play. With a moving history on matched boards, the longer training raised exact first-board forecasts from 29 to 141 of 180. It predicted the first two moves and their resulting boards together on 117/161 starts, up from 4/161.
 
@@ -125,6 +125,8 @@ make replay OUT=/tmp/vm447-copy
 ```
 
 [Model and simulator](../dev/eight.py) · [Resume](../dev/eightlong_train.py) · [Play](../dev/eightlong_play.py) · [Control](../dev/eightlong_control.py) · [Scoring](../dev/eightlong_eval.py) · [Routes](../dev/eightlong_routes.py) · [Checks](../dev/eightlong_verify.py) · [Replay](../dev/eightlong_replay.py) · [Viewer](../dev/eightlong_media.py) · [Archive manifest](/home/user/data/research/visual-motor-agent/exp_00447/SHA256RESULT)
+
+A [clean copy of the tag](/home/user/data/research/visual-motor-agent/exp_00447/tag-verification.log) passed 135 tests, the visual audits and CPU checks. It regenerated all frozen games, scores, comparisons, viewer and video byte for byte. GPU replay matched the first and last 500 new updates, including each loss, both endpoint weight vectors, Adam moments and clocks. Both frozen games were replayed in full. All 24,000 decisions and 192,000 forecast frames matched byte for byte. Intermediate training was checked using the saved states and observations.
 
 ## Next
 
