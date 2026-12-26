@@ -1,6 +1,6 @@
 # 00467 · Can simulator queries preserve prediction skills without interrupting play?
 
-**Complete, pending tag · 2026-12-26.** [Plan](../tasks/00482-board-queries.md) · [Reproduce](Makefile)
+**Complete · 2026-12-26.** Source `exp/vm-00467` · [Plan](../tasks/00482-board-queries.md) · [Reproduce](Makefile)
 
 **Simulator queries kept the student's live click count close to greedy training and reduced forgetting of wall collisions.** At 60k, adding queries raised correct wall forecasts from 200 to 267 for the student and from 244 to 289 for the teacher. Actually taking random moves during training preserved more wall predictions, with 311 and 329 correct. Neither model trained with queries reached the original threshold of 356 out of 387.
 
@@ -78,6 +78,8 @@ The [CPU verifier](../dev/boardqueries_verify.py) reconstructed the greedy traje
 These are three individual continuations of one pair on open tests. The closed exam stayed sealed. Small differences in solve counts need confirmation. The simulator supplies exact one-step answers, so this experiment cannot establish whether training on the model's own imagined outcomes would help.
 
 Run `make test run OUT=/tmp/vm467-copy` in this directory with the vm451, vm452, vm453, vm463, vm464, vm465 and vm466 archives available. [Simulator queries](../dev/boardqueries.py) · [Training loop](../dev/longmentor.py) · [Student update](../dev/mazementor.py) · [Scoring](../dev/boardqueries_scores.py) · [Viewer and video](../dev/boardqueries_media.py) · [Settings](/home/user/data/research/visual-motor-agent/exp_00467/config.json) · [Archive hashes](/home/user/data/research/visual-motor-agent/exp_00467/SHA256RESULT)
+
+A [clean copy of the tag](/home/user/data/research/visual-motor-agent/exp_00467/tag-verification.log) passed 167 tests, the media tests and independent CPU checks. It regenerated the 48,000-decision continuation with 2,400 additional simulator queries, replayed the first and last 500 new updates, and repeated all eight new frozen evaluations. Trajectories, weights, scores, replay page, figure and video matched byte for byte.
 
 ## Next
 
