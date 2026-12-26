@@ -1,0 +1,392 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Learning from wall attempts · VM 00453</title>
+<style>
+:root{color-scheme:dark;--bg:#10161d;--panel:#17232f;--ink:#f3f7fb;--soft:#afc3d4;--line:#334757;--mint:#63e4bd;--blue:#91baff;--amber:#efb777;--rose:#ffada2}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1330px;margin:auto;padding:22px clamp(10px,2.5vw,34px) 48px}
+h1,h2,p{margin:0}h1{font-size:clamp(26px,3vw,36px);line-height:1.2;letter-spacing:-.032em;margin:4px 0}
+h2{font-size:18px;line-height:1.25}p,small{color:var(--soft)}small{font-size:13px}
+.eyebrow{font-weight:750;letter-spacing:.1em;font-size:12px;color:var(--mint)}
+.blue{color:var(--blue)}.mint{color:var(--mint)}.amber{color:var(--amber)}.rose{color:var(--rose)}
+.row,.spread,label{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.spread{justify-content:space-between}label{font-size:14px;color:var(--soft)}
+button,select{font:600 14px/1.25 system-ui,sans-serif;color:inherit;background:#131e29;cursor:pointer;border:1px solid #435b6a;border-radius:8px;padding:8px 11px;min-height:37px;max-width:100%;min-width:0}
+button:hover,select:hover{border-color:var(--mint)}button:disabled{opacity:.45;cursor:default}
+button[aria-pressed=true]{background:var(--mint);color:#10202a;border-color:var(--mint)}
+:focus-visible{outline:3px solid var(--mint);outline-offset:3px}
+nav{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+nav button{padding:8px;border-radius:0;border:0;border-bottom:3px solid transparent;background:transparent;color:var(--soft);font-size:15px}
+nav button[aria-pressed=true]{background:none;color:var(--mint);border-color:var(--mint)}
+#note{margin:7px 0 12px}#loading{margin:10px auto}
+#samples,#choices,#cases{margin:10px 0}
+#samples button,#choices button,#cases button{font-size:13px;padding:6px 9px;min-height:33px}
+#choices button[aria-pressed=true]{background:var(--blue);border-color:var(--blue)}
+#bar,.box,article{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px;min-width:0}
+#bar{margin:12px 0 10px;padding:10px 13px}
+#decision,#move{font-size:16px;font-weight:680}
+#play{min-width:73px;color:var(--mint);border-color:#588375}#play[aria-pressed=true]{color:#10202a}
+#slider{min-width:0;max-width:100%;flex:1 1 150px;accent-color:var(--mint);cursor:pointer}
+#clock{flex:1 1 460px}
+#cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+#cards.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+#cards.six{grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+article{text-align:center;padding:13px 9px}
+article h2{font-size:17px}
+article b{font-size:15px;display:block}
+article small{display:block;margin-top:4px}
+article[data-color=amber]{border-color:#7f674a;background:#302b26}
+article[data-color=blue]{border-color:#537da3;background:#1b3043}
+canvas{display:block;width:100%;height:auto;image-rendering:pixelated;aspect-ratio:1;margin:auto}
+.frame{position:relative;max-width:256px;margin:10px auto;outline:1px solid var(--line)}
+svg{position:absolute;inset:0;pointer-events:none;width:100%;height:auto}
+#explain{font-size:14px;margin:9px 0 13px}
+#stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0 18px}
+#stats>div{display:grid;grid-template-columns:70px 1fr;gap:13px;align-items:center}
+#stats canvas{image-rendering:auto;max-width:70px}
+#stats p{font-size:14px;margin-top:4px}
+#matrix{display:grid;grid-template-columns:repeat(var(--n,5),minmax(0,1fr));gap:7px;margin:10px 0}
+#matrix button{padding:8px;display:grid;gap:6px;grid-template-columns:repeat(2,minmax(0,1fr));background:var(--panel);color:var(--ink);border-color:var(--line)}
+#matrix b,#matrix strong{grid-column:1/-1}
+#matrix button:hover,#matrix button[aria-pressed=true]{border-color:var(--mint)}
+#matrix button[aria-pressed=true]{box-shadow:inset 0 2px 0 var(--mint)}
+#matrix span{min-width:0}#matrix canvas{max-width:129px}
+#matrix strong{font-size:13px}
+#matrix.live{grid-template-columns:repeat(16,minmax(0,1fr));gap:4px}
+#matrix.live button{padding:7px 2px;grid-template-columns:minmax(0,1fr)}
+#matrix.live strong{font-size:17px}
+#matrix.live span{grid-column:1/-1;font-size:11px}
+#legend{font-size:14px}
+.box{margin-top:15px}.box p{margin:8px 0 12px;font-size:14px}
+summary{font-weight:680;cursor:pointer}
+#inputs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+#inputs>div{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px}
+#inputs b{grid-column:1/-1;text-align:center;font-size:13px}
+#inputs canvas{max-width:64px}
+.scroll{overflow:auto}
+table{border-collapse:collapse;font-size:14px;width:100%;min-width:740px}
+th,td{text-align:right;border-top:1px solid var(--line);padding:7px 9px}
+th:first-child,td:first-child{text-align:left;white-space:nowrap}
+td.focus,th.focus{background:#1c373b}
+footer{color:var(--soft);font-size:14px;margin-top:15px}
+[hidden]{display:none!important}
+@media(max-width:1080px){
+ article h2{font-size:14px}article{padding:9px 6px}article small{font-size:12px}
+ #cards{gap:5px}
+ #matrix{gap:4px}#matrix button{font-size:13px;padding:6px 4px}
+ #inputs{grid-template-columns:repeat(3,minmax(0,1fr))}
+ #cards.six{grid-template-columns:repeat(3,minmax(0,1fr))}
+ #cards.six .frame{max-width:140px}
+}
+@media(max-width:850px){
+ .frame{max-width:175px}
+ #matrix.live{grid-template-columns:repeat(8,minmax(0,1fr))}
+ #matrix:not(.live) button{grid-template-columns:minmax(0,1fr)}
+ #matrix:not(.live) canvas{max-width:104px}
+ #stats{grid-template-columns:1fr}
+}
+@media(max-width:680px){
+ main{padding-top:15px}body{font-size:14px}nav{gap:3px}nav button{font-size:13px;padding:7px 5px}
+ .box,#bar{padding:9px}#actions{gap:4px}
+ #actions button{padding:7px 8px;font-size:13px}
+ #clock{gap:4px}#clock button,#clock select{font-size:13px;padding:7px}
+ #slider{flex-basis:100%;order:4}#decision,#move{font-size:14px}
+ #cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+ article{padding:9px 4px}article h2,article b{font-size:13px}article small{font-size:11px}
+ .frame{max-width:128px}
+ #matrix{gap:3px}#matrix button{padding:6px 2px;font-size:12px}#matrix strong{font-size:11px}
+ #inputs{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #stats p{font-size:13px}
+}
+@media(max-width:380px){
+ #matrix button,#matrix strong{font-size:10px}
+ nav button,#actions button{font-size:12px}
+}
+</style>
+<main>
+<header class="spread">
+<div><div class="eyebrow">VM 00453 &nbsp; / &nbsp; CURSOR WORLD</div><h1>What happens at a wall?</h1></div>
+<nav aria-label="Experiment view">
+<button id="trainTab">Training footage</button><button id="testTab">Held mazes</button><button id="playTab">Real play</button>
+</nav>
+</header>
+<p id="note"></p>
+<div id="samples" class="row"></div>
+<div id="browse">
+<div class="row" id="filters">
+<label>Show <select id="filter"></select></label>
+<label>Maze <select id="route"></select></label>
+<button id="another">Next maze ›</button>
+<label><input id="marks" type="checkbox" checked> Mark incorrect cells</label>
+</div>
+<div id="choices" class="row"><small>Compare 500k with</small></div>
+<div id="cases" class="row"><small>1M examples</small></div>
+</div>
+<p class="mint" id="loading" role="status">Opening saved frames…</p>
+<div id="bar" class="spread">
+<div id="actions" class="row"></div>
+<div id="clock" class="row">
+<button id="play">Play</button><button id="prev" aria-label="Previous step">‹</button><button id="next" aria-label="Next step">›</button>
+<select id="speed" aria-label="Time per step"><option value="1600">Slow</option><option value="900" selected>1×</option><option value="450">2×</option><option value="225">4×</option></select>
+<span id="decision"></span><input id="slider" type="range" min="0" value="0" aria-label="Movement">
+</div>
+<div id="move"></div>
+</div>
+<section id="cards" aria-label="Frames"></section>
+<p id="explain"></p>
+<section id="stats"></section>
+<div class="spread"><h2 id="headline"></h2><p id="legend"></p></div>
+<div id="matrix"></div>
+<details class="box" id="past">
+<summary>Inspect the 24 input frames</summary>
+<p>Oldest first. The last frame is the supplied command on the starting board. Each four frames compress into a single code.</p>
+<div id="inputs"></div>
+</details>
+<section class="box">
+<h2>All 288 matched mazes</h2>
+<p>The first four rows count exact boards across all five commands on each start. A correct board matches all 36 cells, regardless of the light. The last four count mazes. Wall attempts and total training time increased together.</p>
+<div id="scores" class="scroll"></div>
+<p>¹ The model imagines four teacher moves without real feedback. Real games allow 32 decisions. A click on the target ends the game, so the final prediction is unscored.</p>
+</section>
+<footer>The brightest square chooses Up, Down, Left, Right or Click, from left to right. A cross marks the cursor, a ring marks the goal and gray squares are walls. Each board cell is read by its closest template. Faint crosses can count as blank. Use the arrow keys to step.</footer>
+</main>
+<script id="payload" type="application/json">__PAYLOAD__</script>
+<script id="viewer">
+"use strict";
+const $=id=>document.getElementById(id),d=JSON.parse($("payload").textContent);
+const cell=v=>String.fromCharCode(65+v%6)+(1+Math.floor(v/6)),fmt=n=>n.toLocaleString("en-US");
+const codes="UDLRC",arrows=["↑","↓","←","→","●"];
+const cursor=k=>k>=0?"Cursor "+cell(k):["No cursor","Multiple cursors","Ambiguous cells"][-k-1];
+const set=(el,val)=>el.setAttribute("aria-pressed",String(val));
+const count=mask=>{let n=0;while(mask>0){n+=mask%2;mask=Math.floor(mask/2)}return n};
+const mismatch=mask=>!mask?"Exact board":mask<0?"Unscored":count(mask)===1?"1 cell differs":count(mask)+" cells differ";
+const forecast=(k,mask)=>mask<0?"Click unscored":cursor(k)+" · "+mismatch(mask);
+let t=0,timer=null,loaded="",image=null;
+function button(id,txt,action){
+ const b=document.createElement("button");b.textContent=txt;b.onclick=action;$(id).append(b);return b
+}
+function active(id,idx){$(id).querySelectorAll("button").forEach((b,i)=>set(b,i===idx))}
+async function load(key,src){
+ if(key===loaded)return true;
+ const img=new Image();img.src="data:image/png;base64,"+src;
+ try{await img.decode()}catch(e){$("loading").hidden=false;$("loading").textContent="Could not open this trial. "+e.message;return false}
+ if(key!==current())return false;
+ image=img;loaded=key;$("loading").hidden=true;return true
+}
+function draw(el,board,light){
+ const g=el.getContext("2d");g.imageSmoothingEnabled=false;
+ g.drawImage(image,0,board*64,64,64,0,0,64,64);
+ if(light!==undefined)g.drawImage(image,0,light*64,64,16,0,0,64,16)
+}
+function overlay(el,mask){
+ el.replaceChildren();if(!$("marks").checked||!mask||mask<0)return;
+ for(let i=0;i<36;i++)if(Math.floor(mask/2**i)%2){
+  const r=document.createElementNS("http://www.w3.org/2000/svg","rect");
+  r.setAttribute("x",8.5+8*(i%6));r.setAttribute("y",16.5+8*Math.floor(i/6));
+  r.setAttribute("width",8);r.setAttribute("height",8);r.setAttribute("fill","none");
+  r.setAttribute("stroke","#ff8272");r.setAttribute("stroke-width",".6");el.append(r)
+ }
+}
+function frame(title,tint,tile,word,label,bad){
+ const box=document.createElement("article");box.dataset.color=tint;
+ box.innerHTML='<h2></h2><div class="frame"><canvas width="64" height="64"></canvas><svg viewBox="0 0 64 64"></svg></div><b></b><small></small>';
+ box.firstChild.textContent=title;box.firstChild.className=tint;
+ draw(box.querySelector("canvas"),...tile);overlay(box.querySelector("svg"),bad);
+ const b=box.querySelector("b"),s=box.querySelector("small");
+ b.textContent=d.words[word];b.className=tint;
+ s.textContent=label;s.className=bad>0?"rose":"";
+ $("cards").append(box)
+}
+function path(el,r,cells){
+ const g=el.getContext("2d"),x=k=>20+(k%6)*40,y=k=>20+Math.floor(k/6)*40;
+ g.clearRect(0,0,240,240);
+ for(let k=0;k<36;k++){g.fillStyle=r.walls.includes(k)?"#657886":"#1c2d3a";g.fillRect(x(k)-18,y(k)-18,36,36)}
+ g.strokeStyle="#63e4bd";g.lineWidth=6;g.lineJoin="round";g.beginPath();
+ for(const k of cells)g.lineTo(x(k),y(k));
+ g.stroke();g.beginPath();g.strokeStyle="#fff";g.lineWidth=4;g.arc(x(r.goal),y(r.goal),16,0,2*Math.PI);g.stroke();
+ g.fillStyle="#63e4bd";g.fillRect(x(cells[0])-7,y(cells[0])-7,14,14);
+ g.beginPath();g.arc(x(cells.at(-1)),y(cells.at(-1)),10,0,2*Math.PI);g.fill()
+}
+function metric(r,cells,title,text,tint=""){
+ const el=document.createElement("div");el.innerHTML='<canvas width="240" height="240"></canvas><div><b></b><p></p></div>';
+ path(el.firstChild,r,cells);const b=el.querySelector("b");b.className=tint;b.textContent=title;
+ el.querySelector("p").textContent=text;$("stats").append(el)
+}
+function historyFrames(seq){
+ const el=$("inputs");
+ if(!el.children.length)for(let j=0;j<6;j++){
+  const g=document.createElement("div");g.innerHTML="<b>Group "+(j+1)+"</b>"+'<canvas width="64" height="64"></canvas>'.repeat(4);el.append(g)
+ }
+ const q=seq.slice(-24);el.querySelectorAll("canvas").forEach((c,k)=>draw(c,...q[k]))
+}
+function pause(){clearInterval(timer);timer=null;$("play").textContent="Play";set($("play"),false)}
+function seek(i){pause();t=Math.min(end(),Math.max(0,i));render()}
+function play(){
+ pause();if(loaded!==current())return;if(t===end())t=0;render();
+ $("play").textContent="Pause";set($("play"),true);
+ timer=setInterval(()=>{t++;render();if(t===end())pause()},Number($("speed").value))
+}
+function controls(){
+ $("route").onchange=()=>choose(Number($("route").value));
+ $("filter").onchange=()=>{t=0;update()};
+ $("another").onclick=()=>{const el=$("route");el.selectedIndex=(el.selectedIndex+1)%el.options.length;el.onchange()};
+ $("marks").onchange=render;
+ $("prev").onclick=()=>seek(t-1);$("next").onclick=()=>seek(t+1);$("slider").oninput=e=>seek(Number(e.target.value));
+ $("play").onclick=()=>timer?pause():play();$("speed").onchange=()=>{if(timer)play()};
+ window.addEventListener("keydown",e=>{
+  if(["INPUT","SELECT"].includes(e.target.tagName))return;
+  if(e.key==="ArrowLeft"||e.key==="ArrowRight"){e.preventDefault();seek(t+(e.key==="ArrowLeft"?-1:1))}
+ });
+ document.addEventListener("visibilitychange",()=>{if(document.hidden)pause()});
+ window.addEventListener("hashchange",link);
+}
+function clock(tag){
+ $("prev").disabled=!t;$("next").disabled=t===end();$("slider").max=end();$("slider").value=t;
+ $("decision").textContent=(t+1)+" / "+(end()+1);
+ active("matrix",t);
+ try{window.history.replaceState(null,"","#"+tag)}catch(_){}
+}
+</script>
+<script>
+let mode="train",demo=1,route=0,cp=5;
+const train=()=>mode==="train",test=()=>mode==="test",live=()=>mode==="play";
+const row=()=>train()?d.clips[demo]:d.rows[route],current=()=>train()?"clip"+demo:"maze"+route;
+const end=()=>train()?row().events.length-1:test()?4:Math.max(...row().games.map(q=>q.actions.length))-1;
+const filters=[
+ ["All mazes",()=>true],["Internal wall",r=>r.kinds.includes("Wall")],
+ ["Wall fixed",r=>r.kinds.some((k,j)=>k==="Wall"&&r.predictions[0].wrong[j]&&!r.predictions[cp].wrong[j])],
+ ["Wall lost",r=>r.kinds.some((k,j)=>k==="Wall"&&!r.predictions[0].wrong[j]&&r.predictions[cp].wrong[j])],
+ ["Wall still wrong",r=>r.kinds.some((k,j)=>k==="Wall"&&r.predictions[0].wrong[j]&&r.predictions[cp].wrong[j])],
+ ["1M · Click gained",r=>!r.games[0].hit&&r.games[1].hit],["1M · Click lost",r=>r.games[0].hit&&!r.games[1].hit]
+];
+function populate(){
+ const filter=$("filter"),menu=$("route"),selected=Number(filter.value)||0;
+ filter.replaceChildren();menu.replaceChildren();
+ const all=filters.map(([name,predicate],i)=>{
+   const ids=d.rows.flatMap((r,j)=>predicate(r)?[j]:[]);
+   const option=new Option(name+" ("+ids.length+")",i);option.disabled=!ids.length;filter.add(option);return ids
+ });
+ const sel=all[selected].length?selected:0;filter.value=sel;
+ const ids=all[sel];if(!ids.includes(route))route=ids[0];
+ for(const i of ids){const r=d.rows[i];menu.add(new Option((i+1)+" · "+cell(r.start)+" → "+cell(r.goal)+" · "+r.length+" moves",i))}
+ menu.value=route;$("another").disabled=ids.length<2;
+ if(test()&&sel>0&&sel<5){
+  const r=row();
+  const test=k=>sel===1?true:sel===2?r.predictions[0].wrong[k]&&!r.predictions[cp].wrong[k]:
+   sel===3?!r.predictions[0].wrong[k]&&r.predictions[cp].wrong[k]:r.predictions[0].wrong[k]&&r.predictions[cp].wrong[k];
+  t=r.kinds.findIndex((k,j)=>k==="Wall"&&test(j))
+ }
+}
+function training(r){
+ const e=r.events[t],a=e.action,start=r.cells[t],dest=r.cells[t+1],path=r.cells.slice(0,t+2);
+ $("move").textContent="Move "+fmt(e.tick)+" · "+e.cause+" · "+cell(start)+" → "+cell(dest);
+ frame("Previous result","",[e.old],e.prior,cursor(start));
+ frame("Attempt","amber",[e.supplied],a,"Old board · "+cell(start));
+ frame("Actual result","mint",[e.actual],a,cursor(dest));
+ $("explain").textContent=e.forced?"The command and result are identical, pixel for pixel. The model learns the outcome of this attempt. The attempt itself is excluded from imitation.":
+ "The light changes before the cursor moves. The chosen square stays lit on the resulting board.";
+ metric(r,path,e.forced?"Wall at "+cell(e.obstacle):t?"Moved away":"Approach","Target "+cell(r.goal)+" · "+d.words[a]+" from "+cell(start),"mint");
+ metric(r,r.cells,"Entire training clip",r.repeat+" consecutive wall "+(r.repeat>1?"attempts":"attempt")+" between two successful moves.")
+}
+function intervention(r){
+ const a=t,key=r.kinds[a],goal=r.next[a],truth=r.truth[a],before=[r.history.at(-1),truth];
+ $("move").textContent=key+" · "+cell(r.start)+" → "+cell(goal);
+ frame("Supplied","mint",before,a,"Old board · "+cell(r.start));
+ for(const j of [0,cp]){
+  const q=r.predictions[j],bad=q.wrong[a],tint=j?"blue":"amber";
+  frame(d.stamps[j]+" forecast",tint,[q.result[a]],q.read[a],forecast(q.cursor[a],bad),bad);
+  const p=d.points[j][key],n=q.wrong.filter(v=>!v).length;
+  metric(r,[r.start,goal],d.stamps[j]+" · "+n+" / 5 exact here",key+" across all mazes · "+p.exact+" / "+p.total+" exact · "+p.missing+" missing cursor",tint)
+ }
+ frame("Simulator","",[truth],a,cursor(goal));
+ const q=d.points[cp][key];$("explain").textContent="Both checkpoints get the same 24 frames. Across the "+q.total+" cases in this category, "+q.gained+" forecasts became correct and "+q.lost+" became wrong.";
+ historyFrames([...r.history.map(k=>[k]),before])
+}
+function games(r){
+ $("move").textContent="Target "+cell(r.goal)+" · "+r.length+" moves + click";
+ r.games.forEach((q,j)=>{
+  const k=Math.min(t,q.actions.length-1),a=q.actions[k],hit=q.hit===k+1,bad=hit?-1:q.wrong[k];
+  const stamp=j?"1M":"500k",tint=j?"blue":"amber";
+  frame(stamp+" forecast",tint,[q.result[k]],q.read[k],forecast(q.cursor[k],bad),bad);
+  frame(stamp+" actual","",[q.truth[k]],a,cursor(q.cells[k+1])+" · "+q.kinds[k]);
+  const event=hit?"Clicked in "+q.hit:t===31?"Timed out":q.kinds[k];
+  metric(r,q.cells.slice(0,k+2),stamp+" · "+event,d.words[a]+" · "+cell(q.cells[k])+" → "+cell(q.cells[k+1])+" · "+q.left[k+1]+" moves left",tint)
+ });
+ $("explain").textContent="Each checkpoint chooses a command and predicts the outcome. Only the real board enters the next decision. A successful click freezes that side."
+}
+function matrix(r){
+ const m=$("matrix");m.replaceChildren();m.className=live()?"live":"";
+ m.style.setProperty("--n",end()+1);
+ $("headline").textContent=train()?"Movement by movement":test()?"All five commands":"Executed moves";
+ $("legend").textContent=train()?"Attempt then actual result":test()?"Forecasts in order · 500k then "+d.stamps[cp]:"Orange · 500k    /    Blue · 1M    /    Dot · Click";
+ for(let j=0;j<=end();j++){
+  const b=button("matrix","",()=>seek(j));
+  if(live()){
+   b.innerHTML="<small>"+(j+1)+"</small>"+r.games.map((q,k)=>"<strong class='"+(k?"blue":"amber")+"'>"+(arrows[q.actions[j]]||"–")+"</strong>").join("");
+  }else{
+   const e=train()?r.events[j]:null;
+   const pair=e?[e.supplied,e.actual]:[r.predictions[0].result[j],r.predictions[cp].result[j]];
+   b.innerHTML="<b></b>"+'<span><canvas width="64" height="64"></canvas></span>'.repeat(2)+"<strong></strong>";
+   b.firstChild.textContent=e?fmt(e.tick):d.words[j];
+   pair.forEach((idx,k)=>draw(b.children[k+1].firstChild,idx));
+   b.lastChild.textContent=e?d.words[e.action]+" · "+e.cause:r.kinds[j];
+   b.lastChild.className=e&&e.forced?"amber":"mint"
+  }
+ }
+}
+function render(){
+ if(loaded!==current())return;
+ active("actions",t);$("cards").replaceChildren();$("stats").replaceChildren();
+ if(train())training(row());else if(test())intervention(row());else games(row());
+ clock(mode+"/"+(train()?demo+1:route+1)+"/"+(test()?codes[t]:t+1)+(test()?"/"+d.ticks[cp]:""))
+}
+async function update(){
+ pause();if(!test())cp=5;if(!train())populate();t=Math.max(0,Math.min(t,end()));
+ if(!await load(current(),train()?d.samples[demo]:d.banks[route]))return;
+ $("note").textContent=train()?"Watch an actual training sequence. The command lights up on the old board, then the simulator supplies the result.":
+ test()?"Insert any command on a held maze. Check whether the cursor stays put on impact and moves when the way is clear.":
+ "Greedy play from identical starts. The two paths may diverge after the first decision. Learning is off.";
+ for(const key of ["train","test","play"])set($(key+"Tab"),mode===key);
+ $("samples").hidden=!train();$("browse").hidden=train();$("past").hidden=!test();
+ $("actions").hidden=!test();$("choices").hidden=!test();$("clock").hidden=test();
+ $("cards").className=train()?"three":"";
+ active("samples",demo);active("choices",cp-1);
+ $("scores").querySelectorAll("tr").forEach(tr=>Array.from(tr.children).forEach((td,j)=>td.classList.toggle("focus",j===1||j===cp+1)));
+ matrix(row());render()
+}
+function choose(i){route=i;if(live())t=0;update()}
+function switchTo(view,i,k){
+ mode=view;$("filter").value=0;t=k;
+ if(train())demo=i;else route=i;
+ update()
+}
+function link(){
+ const [view,id,step,tick]=location.hash.slice(1).split("/");
+ cp=d.ticks.indexOf(Number(tick));if(cp<1)cp=5;
+ const k=Number.isInteger(Number(step))&&Number(step)>0?Number(step)-1:0;
+ if(view==="play"||view==="test"){
+  const i=d.rows[Number(id)-1]?Number(id)-1:0;
+  switchTo(view,i,view==="play"?k:Math.max(0,codes.indexOf(step)))
+ }else switchTo("train",d.clips[Number(id)-1]?Number(id)-1:1,view==="train"?k:1)
+}
+function main(){
+ $("trainTab").onclick=()=>switchTo("train",1,1);
+ $("testTab").onclick=()=>switchTo("test",...(d.examples["Wall fixed"]||d.examples.Wall));
+ $("playTab").onclick=()=>switchTo("play",route,0);
+ d.clips.forEach((q,j)=>button("samples",["Once","Twice","Three times"][j],()=>switchTo("train",j,1)));
+ button("samples","Compare forecasts ›",$("testTab").onclick);
+ d.stamps.forEach((v,j)=>{if(j)button("choices",v,()=>{cp=j;update()})});
+ for(const key of ["Wall fixed","Wall lost","Still wrong","Move lost","Click gained","Click lost"]){
+  if(key in d.examples)button("cases",key,()=>{cp=5;switchTo(key.startsWith("Click")?"play":"test",...d.examples[key])})
+ }
+ d.words.forEach((v,j)=>button("actions",arrows[j]+" "+v,()=>seek(j)));
+ $("scores").innerHTML="<table><thead><tr><th>Training moves</th>"+d.stamps.map(x=>"<th>"+x+"</th>").join("")+"</tr></thead><tbody>"+
+ d.summary.map(([name,n,values])=>"<tr><td>"+name+" / "+n+"</td>"+values.map(v=>"<td>"+v+"</td>").join("")+"</tr>").join("")+"</tbody></table>";
+ controls();link()
+}
+main();
+</script>
+</html>
