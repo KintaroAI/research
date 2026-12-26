@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>12,000 maze decisions · VM 00463</title>
+<style>
+:root{color-scheme:dark;--bg:#10161d;--panel:#17232f;--ink:#f3f7fb;--soft:#afc3d4;--line:#334757;--mint:#63e4bd;--blue:#91baff;--amber:#efb777;--rose:#ffada2}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1450px;margin:auto;padding:22px clamp(10px,2.5vw,34px) 48px}
+h1,h2,p{margin:0}h1{font-size:clamp(26px,3vw,36px);line-height:1.2;letter-spacing:-.032em;margin:4px 0}
+h2{font-size:18px;line-height:1.25}p,small,label{color:var(--soft)}p{margin:6px 0}small{font-size:13px}
+.eyebrow{font-weight:750;letter-spacing:.1em;font-size:12px;color:var(--mint)}
+.row,.spread,label,footer{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.spread{justify-content:space-between}label{font-size:14px}
+button,input,select,a{font:600 14px/1.25 system-ui,sans-serif;color:inherit;background:#131e29;cursor:pointer;border:1px solid #435b6a;border-radius:8px;padding:8px 10px;min-height:37px;max-width:100%;min-width:0}
+a{color:var(--mint);text-decoration:none}
+button:hover,a:hover,select:hover{border-color:var(--mint)}button:disabled{opacity:.45;cursor:default}
+button[aria-pressed=true]{background:var(--mint);color:#10202a;border-color:var(--mint)}
+:focus-visible{outline:3px solid var(--mint);outline-offset:3px}
+.box,article{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px;min-width:0}
+.box{margin:14px auto 10px}
+#markers{margin:8px 0 0}#markers button{font-size:13px;min-height:32px;padding:6px 8px}
+#timeline{height:78px;width:100%;display:block;cursor:crosshair;margin-top:6px}
+#seek{margin:0;padding:0;width:100%;min-height:18px;accent-color:var(--mint)}
+#play{color:var(--mint);width:69px}#play[aria-pressed=true]{color:#10202a}
+#decision{width:96px;cursor:text}
+#cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:12px 0}
+article{--tone:var(--amber);border-top:3px solid var(--tone)}
+article+article{--tone:var(--blue)}article h2,article strong{color:var(--tone)}
+.images{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:12px auto}
+figure{margin:0;min-width:0;text-align:center}
+figcaption{font-size:14px;font-weight:650;margin-bottom:6px}
+article canvas{width:100%;display:block;image-rendering:pixelated;outline:1px solid var(--line)}
+.powers{display:grid;grid-template-columns:minmax(80px,1.8fr) repeat(5,minmax(0,1fr));align-items:center;gap:7px;margin:9px auto}
+.powers>div{display:grid;text-align:center;gap:4px}
+.powers i{display:block;background:#334757;height:5px;border-radius:10px}
+.powers i i{background:#8d9fb6}
+.powers .won i i{background:var(--tone)}.won{color:var(--tone)}
+.powers b{font-size:14px}
+#moves{display:grid;gap:5px;grid-template-columns:repeat(16,minmax(0,1fr))}
+#moves button{display:grid;gap:3px;padding:5px 2px}
+#moves button[aria-pressed=true] small{color:#10202a}
+#moves span{font-size:17px}
+#moves button:not([aria-pressed=true]) span:first-of-type{color:var(--amber)}
+#moves button:not([aria-pressed=true]) span:last-child{color:var(--blue)}
+#moves button[aria-pressed=true] span{color:#10202a}
+#now{margin:12px 0}
+#guide{font-size:14px}footer{margin:16px 0 0}
+@media(max-width:1080px){
+ #cards{grid-template-columns:1fr}article canvas{max-width:212px;margin:auto}
+ .images{max-width:680px}.powers{max-width:650px}
+}
+@media(max-width:680px){
+ article,.box{padding:10px}body{font-size:14px}
+ #moves{grid-template-columns:repeat(8,minmax(0,1fr))}
+ .powers{grid-template-columns:repeat(5,minmax(0,1fr));gap:3px}
+ .powers canvas{grid-column:1/-1;max-width:154px}
+ .images{gap:5px}figure small,figcaption{font-size:12px}
+ .powers b,.powers small{font-size:12px}
+ .row,.spread,label{gap:5px}button,select,input,a{font-size:13px;padding:7px}
+}
+</style>
+<main>
+<header class="spread">
+<div><div class="eyebrow">VM 00463 &nbsp; / &nbsp; ONLINE PLAY</div><h1>When the learner keeps choosing Up</h1></div>
+<a href="videos/forecast.mp4">Watch three games ↗</a>
+</header>
+<p>The learning model clicked 172 targets in 12,000 decisions. It chose Up for the final 9,067 decisions. The frozen control clicked 718 targets over the same budget.</p>
+<section class="box">
+<div class="spread"><h2>Learning run · 12,000 decisions</h2><small>Last hit 2,859 &nbsp; · &nbsp; Up streak from 2,934</small></div>
+<canvas id="timeline" width="2400" height="144" aria-label="Fraction of Up moves per 50 decisions and individual successful clicks"></canvas>
+<input id="seek" type="range" min="1" max="12000" value="2934" aria-label="Learning decision">
+<div class="spread"><small>1</small><small><b style="color:var(--amber)">Up per 50 decisions</b> &nbsp; · &nbsp; <b style="color:var(--mint)">Successful click</b> &nbsp; · &nbsp; White cursor</small><small>12,000</small></div>
+<div id="markers" class="row"></div>
+</section>
+<div class="spread" id="now">
+<div class="row">
+<button id="play">Play</button><button id="prev" aria-label="Previous step">‹</button><button id="next" aria-label="Next step">›</button>
+<label>Decision <input id="decision" type="number" min="1" max="12000" value="2934"></label>
+<select id="speed" aria-label="Playback speed"><option value="1000">Slow</option><option value="400" selected>1×</option><option value="200">2×</option><option value="80">5×</option></select>
+</div>
+<div class="row"><button id="back">‹ Maze</button><label>Maze <select id="maze"></select></label><button id="forward">Maze ›</button><b id="step"></b></div>
+</div>
+<p id="loading">Opening saved frames…</p>
+<div id="cards"></div>
+<p id="guide">The strip shows the raw command forecast. Each number is the sum of its 8 × 8 square’s grayscale pixels, from 0 to 16,320. The brightest wins. A tie goes to the first square. The chosen command is drawn on the old board with a fresh texture. The forecast and the real outcome follow. The real outcome shows the board before any reset.</p>
+<section class="box">
+<div class="spread"><h2>Moves in this maze</h2><small>Learning above · Frozen below · Dash after the frozen game ends</small></div>
+<p>Match by maze and move. A different route changes the history and the global decision number. Each game ends at a successful click or after 32 moves.</p>
+<div id="moves"></div>
+</section>
+<p>Arrow keys step through the learning run. The cursor is a cross, the goal is a ring and gray squares are walls.</p>
+<footer><b>Planning comparisons</b><a href="../exp_00459/comparison.html">459 · One veto</a><a href="../exp_00460/comparison.html">460 · Five actions</a><a href="../exp_00461/comparison.html">461 · Longer plans</a><a href="../exp_00462/comparison.html">462 · Learned score</a></footer>
+</main>
+<script id="payload" type="application/json">__PAYLOAD__</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id),d=JSON.parse($("payload").textContent),fmt=n=>n.toLocaleString("en-US");
+const cell=c=>String.fromCharCode(65+c%6)+(1+Math.floor(c/6)),symbols=["↑","↓","←","→","●"];
+let idx=d.streak,loaded=-1,timer=null,image=[];
+const game=()=>d.ids[idx],row=()=>d.games[game()],local=()=>idx-row().sides[0].start;
+function pause(){clearInterval(timer);timer=null;$("play").setAttribute("aria-pressed","false");$("play").textContent="Play"}
+function seek(i){pause();idx=Math.min(d.ids.length-1,Math.max(0,Math.round(i)));update()}
+function timeline(){
+ const el=$("timeline"),g=el.getContext("2d"),track=d.tracks[0];g.clearRect(0,0,2400,144);
+ g.fillStyle="#263948";g.fillRect(0,0,2400,104);g.fillStyle="#efb777";
+ for(let j=0;j<240;j++){
+  const n=track.actions.slice(j*50,j*50+50).filter(a=>!a).length;
+  g.fillRect(j*10,104-2*n,9,2*n)
+ }
+ g.fillStyle="#63e4bd";track.hit.forEach((ok,k)=>{if(ok)g.fillRect(k/5,112,3,28)});
+ g.fillStyle="#fff";g.fillRect(idx/5-2,0,5,144)
+}
+function draw(el,j,t,source){
+ const h=source===0?16:64;el.width=64;el.height=h;
+ el.getContext("2d").drawImage(image[j],0,t*208+(source?16+64*(source-1):0),64,h,0,0,64,h)
+}
+function card(j){
+ const el=document.createElement("article"),tr=d.tracks[j],span=row().sides[j],k=local(),title=j?"Frozen":"Learning";
+ $("cards").append(el);
+ if(k>=span.n){
+  const end=span.start+span.n-1;
+  el.innerHTML="<h2>Frozen · Game ended</h2><p>"+(tr.hit[end]?"Clicked on":"Timed out at")+" move "+span.n+" (decision "+fmt(end+1)+"). There is no matching move "+(k+1)+".</p>";
+  const b=document.createElement("button");b.textContent="Show final shared move";b.onclick=()=>seek(row().sides[0].start+span.n-1);el.append(b);return
+ }
+ const i=span.start+k,a=tr.actions[i],sums=tr.powers[i],best=sums[a],second=[...sums].sort((x,y)=>y-x)[1];
+ const event=tr.hit[i]?"Hit":tr.timeout[i]?tr.kinds[i]+" · Timeout":tr.kinds[i];
+ el.innerHTML='<div class="spread"><h2>'+title+" · "+d.words[a]+'</h2><small>Decision '+fmt(i+1)+'</small></div>'+
+ '<div class="images">'+["Chosen command","Forecast","Real outcome"].map(x=>'<figure><figcaption>'+x+'</figcaption><canvas></canvas></figure>').join("")+'</div>'+
+ '<div class="spread"><b>'+cell(tr.cells[i])+' → '+cell(tr.result[i])+' · '+event+'</b><strong>'+(best===second?"Tie":"Lead "+fmt(best-second))+'</strong></div>'+
+ '<div class="powers"><canvas aria-label="Raw policy lights"></canvas>'+sums.map((n,u)=>'<div class="'+(u===a?"won":"")+'"><small>'+d.words[u]+'</small><b>'+fmt(n)+'</b><i><i style="width:'+100*n/16320+'%"></i></i></div>').join("")+'</div>';
+ el.querySelectorAll(".images canvas").forEach((c,b)=>draw(c,j,k,b+1));draw(el.querySelector(".powers canvas"),j,k,0)
+}
+function moves(){
+ $("moves").replaceChildren();
+ const [a,b]=row().sides;
+ for(let k=0;k<a.n;k++){
+  const el=document.createElement("button");el.onclick=()=>seek(a.start+k);
+  el.innerHTML="<small>"+(k+1)+"</small><span>"+symbols[d.tracks[0].actions[a.start+k]]+"</span><span>"+(k<b.n?symbols[d.tracks[1].actions[b.start+k]]:"–")+"</span>";
+  $("moves").append(el)
+ }
+}
+async function update(){
+ const n=game();
+ if(loaded!==n){
+  const stack=row().sides.map(s=>{const im=new Image();im.src="data:image/png;base64,"+s.pixels;return im});
+  try{await Promise.all(stack.map(im=>im.decode()))}catch(e){pause();$("loading").hidden=false;$("loading").textContent="Could not decode maze "+(n+1);return}
+  if(n!==game())return;
+  image=stack;loaded=n;$("loading").hidden=true;moves()
+ }
+ $("seek").value=idx+1;$("decision").value=idx+1;$("maze").value=n;
+ $("prev").disabled=idx===0;$("next").disabled=idx===11999;
+ $("back").disabled=!n;$("forward").disabled=n===d.games.length-1;
+ $("step").textContent="Move "+(local()+1)+" · Goal "+cell(row().goal);
+ for(const [k,b] of Array.from($("markers").children).entries())b.setAttribute("aria-pressed",String(idx===Object.values(d.markers)[k]));
+ for(const [k,b] of Array.from($("moves").children).entries())b.setAttribute("aria-pressed",String(k===local()));
+ $("cards").replaceChildren();card(0);card(1);timeline();
+ try{history.replaceState(null,"","#decision/"+(idx+1))}catch(_){}
+}
+function play(){
+ pause();if(idx===11999){idx=0;update()}
+ $("play").textContent="Pause";$("play").setAttribute("aria-pressed","true");
+ timer=setInterval(()=>{idx++;update();if(idx===11999)pause()},Number($("speed").value))
+}
+function link(){const [key,t]=location.hash.slice(1).split("/");seek(key==="decision"&&Number.isInteger(+t)?+t-1:d.streak)}
+for(const [label,k] of Object.entries(d.markers)){
+ const b=document.createElement("button");b.textContent=label+" · "+fmt(k+1);b.onclick=()=>seek(k);$("markers").append(b)
+}
+d.games.forEach((g,i)=>$("maze").add(new Option(i+1,i)));
+$("prev").onclick=()=>seek(idx-1);$("next").onclick=()=>seek(idx+1);
+$("back").onclick=()=>seek(d.games[game()-1].sides[0].start);
+$("forward").onclick=()=>seek(d.games[game()+1].sides[0].start);
+$("seek").oninput=e=>seek(+e.target.value-1);
+$("maze").onchange=e=>seek(d.games[+e.target.value].sides[0].start);
+$("decision").onchange=e=>seek(+e.target.value-1);
+$("decision").onkeydown=e=>{if(e.key==="Enter")e.target.blur()};
+$("timeline").onclick=e=>{const q=e.target.getBoundingClientRect();seek((e.clientX-q.left)*12000/q.width)};
+$("play").onclick=()=>timer?pause():play();$("speed").onchange=()=>{if(timer)play()};
+window.addEventListener("keydown",e=>{
+ if(["INPUT","SELECT"].includes(e.target.tagName))return;
+ if(e.key==="ArrowLeft"||e.key==="ArrowRight"){e.preventDefault();seek(idx+(e.key==="ArrowLeft"?-1:1))}
+});
+document.addEventListener("visibilitychange",()=>{if(document.hidden)pause()});
+window.addEventListener("hashchange",link);link()
+</script>
+</html>
