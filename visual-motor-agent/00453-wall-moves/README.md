@@ -1,6 +1,6 @@
 # 00453 · What happens if Up runs into a wall?
 
-**Complete, pending tag · 2026-12-25.** [Plan](../tasks/00468-wall-moves.md) · [Reproduce](Makefile)
+**Complete · 2026-12-25.** Source `exp/vm-00453` · [Plan](../tasks/00468-wall-moves.md) · [Reproduce](Makefile)
 
 **At 1M the model predicted 363/387 internal collisions and 507/562 legal moves correctly, up from 49 and 479 at 500k. It solved 285/288 mazes with real feedback. In all three failures it continued pushing against walls while correctly predicting that each attempt would leave the cursor in place.**
 
@@ -91,6 +91,8 @@ There were 500,000 further updates, with 338,248 first commands and 477,610 firs
 This is one continuation. The amount of training, maze stream and frequency of collisions changed together. There is no matched 1M control with the original mixture. Scores on this open set cannot establish a causal effect of oversampling or performance on new generators. The side-by-side direction check was added after seeing the early checkpoints.
 
 Run `make test run OUT=/tmp/vm453-copy` here with the vm451 and vm452 data folders, then `make replay OUT=/tmp/vm453-copy`. The [trainer](../dev/wallpair_train.py) reuses the [paired loss](../dev/paired_train.py). The [audit](../dev/wallpair_audit.py) redraws the stream and verifies the handoff, masks, frames, optimizer state and a sample of losses. [Replaying the first and final 500 updates](../dev/wallpair_replay.py) matched the losses, weights, both moments and clocks exactly. The [evaluation](../dev/wallpair_eval.py) checks the archived 500k predictions and scores byte for byte before comparing checkpoints. The [direction check](../dev/wallpair_distinguish.py) and [viewer](../dev/wallpair_media.py) use saved predictions. [Settings](/home/user/data/research/visual-motor-agent/exp_00453/demo/config.json) · [Hashes](/home/user/data/research/visual-motor-agent/exp_00453/SHA256RESULT)
+
+A [clean copy of the tag](/home/user/data/research/visual-motor-agent/exp_00453/tag-verification.log) passed 163 tests, the visual audits and CPU checks. It reproduced the full training stream, replayed the first and last 500 updates including Adam state, and regenerated every evaluation from the saved weights. The predictions, scores, images, viewer and video matched byte for byte.
 
 ## Next
 
