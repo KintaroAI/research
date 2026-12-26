@@ -93,3 +93,55 @@ def test_copy_uses_exactly_last_23_frames_and_alternate_command():
     assert q.input_sha256[0] == hashlib.sha256(copied).hexdigest().encode()
     np.testing.assert_array_equal(frames, old)
     np.testing.assert_array_equal(model.batch.numpy(), old)
+
+
+def test_double_schedule_preserves_existing_draws_and_adds_600_per_block():
+    from boardqueries import double_schedule, schedule
+    original = schedule()
+    extended = double_schedule()
+    assert extended.shape == (60000,) and extended.dtype == np.int8
+    assert np.all(extended[:12000] == -1) and np.all((-1 <= extended) & (extended < 4))
+    np.testing.assert_array_equal(extended[original >= 0], original[original >= 0])
+    extra = (extended >= 0) & (original < 0)
+    np.testing.assert_array_equal(extra.reshape(5, -1).sum(1), [0, 600, 600, 600, 600])
+    assert np.flatnonzero(extra)[0]+1 == 12032
+    assert hashlib.sha256(extended).hexdigest() == '256283cc999e596e084272991362ea1e7ba43671fb7751036f19033375e759ab'
+
+
+def test_query_run_help(monkeypatch, capsys):
+    import runpy
+    import sys
+
+    import pytest
+
+    monkeypatch.setattr(sys, 'argv', ['boardqueries.py', '--help'])
+    with pytest.raises(SystemExit) as done:
+        runpy.run_module('boardqueries', run_name='__main__')
+    assert done.value.code == 0
+    help_text = capsys.readouterr().out
+    assert '--query-run' in help_text and '10%' in help_text
+
+
+def test_first_check_runs_the_frozen_eval_cli_only_for_24k(monkeypatch, tmp_path):
+    import runpy
+    import sys
+
+    import boardqueries as q
+
+    original = q.schedule()
+    observed = []
+    monkeypatch.setattr(q, 'manifest', lambda *args: {})
+    monkeypatch.setattr(q, 'verified', lambda *args: None)
+    monkeypatch.setattr(q, 'load', lambda path: dict(forced=original, direction=original))
+    monkeypatch.setattr(q.pair, 'run', lambda **kwargs: kwargs['first_check']())
+    monkeypatch.setattr(q.pair.paired_eval, 'evaluate', lambda *args: observed.append(args))
+
+    def check_cli(argv, check):
+        assert check and argv[2] == q.pair.__file__
+        monkeypatch.setattr(sys, 'argv', argv[2:])
+        runpy.run_path(argv[2], run_name='__main__')
+
+    monkeypatch.setattr(q.subprocess, 'run', check_cli)
+    q.run(tmp_path, tmp_path, query_run=tmp_path, out=tmp_path, vision=tmp_path/'vision',
+          previous=tmp_path/'previous')
+    assert observed == [(tmp_path/arm, tmp_path/'vision', 1024000) for arm in ('Student', 'Teacher')]

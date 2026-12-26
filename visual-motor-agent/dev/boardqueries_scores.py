@@ -1,16 +1,16 @@
-"""Task 482. Compare unchanged greedy play with live exploration and simulator queries."""
+"""Tasks 482–483. Compare greedy play, live exploration and one-step simulator queries."""
 import argparse
 import json
 from pathlib import Path
 
 import numpy as np
 
-from boardqueries import RANDOM_RUN, REFERENCE, schedule
+import boardqueries as simulator
 from eight_verify import load
 from folio_eval import archive
 from livemaze_media import streak
 from livemaze_scores import distances, results
-from longmentor import PREVIOUS, START, STOP, TICKS, live
+from longmentor import PREVIOUS, START, STOP, TICKS
 from longmentor_scores import intervals, fixed
 from mazecursor_verify import step
 from paired_eval import boards
@@ -19,9 +19,10 @@ from randommoves_scores import common, paired_tests
 from ratecontrol_check import exact, manifest, verified
 
 
-def query_counts(data, query):
+def query_counts(data, query, doubled=False):
     direction = query['direction']
-    exact(direction, schedule(), 'query schedule')
+    standard = simulator.schedule()
+    exact(direction, simulator.double_schedule() if doubled else standard, 'query schedule')
     i = np.flatnonzero(direction >= 0)
     exact(query['ticks'], i+1, 'query times')
     exact(query['before'], data['before'][i], 'state before the live action')
@@ -39,19 +40,37 @@ def query_counts(data, query):
             moved_correct=moved & correct, correct=correct, live_click=data['hit'][i], live_reset=reset,
             duplicate=same, duplicate_wall=same & wall).items()}
 
-    return dict(total=select(i >= START), alternatives=select(~same),
-                periods=[select((i >= t-START) & (i < t)) for t in TICKS])
+    exposure = dict(total=select(i >= START), alternatives=select(~same),
+                    periods=[select((i >= t-START) & (i < t)) for t in TICKS])
+    if doubled:
+        retained = standard >= 0
+        exact(direction[retained], standard[retained], 'retained query directions')
+        original = retained[i]
+        exposure.update(original=select(original), extra=select(~original))
+        for key, count in exposure['total'].items():
+            require(exposure['original'][key]+exposure['extra'][key] == count, 'Query split '+key)
+    return exposure
 
 
-def compare(out, data, games, length, scores, folder, fingerprint):
+def check_prefix(data, old, direction, arm):
+    """A query changes the update after the decision. A real override changes the action itself."""
+    standard = simulator.schedule()
+    changed = direction >= 0
+    if arm == 'copy':
+        changed &= standard < 0
+    first = int(np.flatnonzero(changed)[0])
+    # Even the first imposed action is selected after the policy forecast.
+    stop = first if arm == 'random' and standard[first] >= 0 else first+1
+    for key in ('before', 'actions', 'after', 'policy', 'outcome'):
+        limit = first+1 if key in ('before', 'policy') else stop
+        exact(data[key][:limit], old[key][:limit], 'common live prefix '+key)
+
+
+def compare(out, data, games, length, scores, folder, fingerprint, reference_name, direction):
     files = manifest(folder, fingerprint)
     ref = json.loads(verified(folder, files, 'summary.json').read_text())
     old = load(verified(folder, files, 'Student.npz'))
-    # The first query is trained after the real action, on decision 12,005.
-    first = int(np.flatnonzero(schedule() >= 0)[0])
-    for key in ('before', 'actions', 'after', 'policy', 'outcome'):
-        stop = first+1 if fingerprint == REFERENCE else first
-        exact(data[key][:stop], old[key][:stop], 'common live prefix '+key)
+    check_prefix(data, old, direction, reference_name)
     control, old_games = results(old, length)
     require(control == ref['played'], 'Different reference scores')
     common_games = {str(t): common(old_games, games, stop=t) for t in TICKS}
@@ -66,12 +85,19 @@ def compare(out, data, games, length, scores, folder, fingerprint):
     return dict(common=common_games, paired=paired)
 
 
-def score(out, previous, reference, random_run):
+def score(out, previous, reference, random_run, query_run=None):
     files = manifest(previous, PREVIOUS)
     prior = json.loads(verified(previous, files, 'summary.json').read_text())
     plan = load(out/'mazes.npz')
-    for root, digest in ((reference, REFERENCE), (random_run, RANDOM_RUN)):
-        for key, value in load(verified(root, manifest(root, digest), 'mazes.npz')).items():
+    refs = [('greedy', reference, simulator.REFERENCE), ('random', random_run, simulator.RANDOM_RUN)]
+    if query_run is not None:
+        refs.append(('copy', query_run, simulator.QUERY_RUN))
+    for arm, root, digest in refs:
+        files = manifest(root, digest)
+        if arm == 'copy':
+            with np.load(verified(root, files, 'queries.npz'), allow_pickle=False) as z:
+                exact(z['direction'], simulator.schedule(), 'archived vm467 schedule')
+        for key, value in load(verified(root, files, 'mazes.npz')).items():
             exact(plan[key], value, 'maze and light sequence')
     length = distances(plan['starts'])
     record = load(out/'Student.npz')
@@ -79,11 +105,13 @@ def score(out, previous, reference, random_run):
     periods = intervals(played['blocks'])
     for k, v in periods[0].items():
         require(v == prior['played']['Student'][k], 'Different first 12k '+k)
-    exposure = query_counts(record, load(out/'queries.npz'))
+    with np.load(out/'queries.npz', allow_pickle=False) as query:
+        direction = query['direction']
+        exposure = query_counts(record, query, doubled=query_run is not None)
     print('Query counts', exposure)
     scores = fixed(out, previous, prior)
-    contrasts = {arm: compare(out, record, games, length, scores, root, digest)
-                 for arm, root, digest in [('greedy', reference, REFERENCE), ('random', random_run, RANDOM_RUN)]}
+    contrasts = {arm: compare(out, record, games, length, scores, root, digest, arm, direction)
+                 for arm, root, digest in refs}
     report = dict(played=played, periods=periods, streak=streak(record), queries=exposure,
                   comparisons=contrasts, **scores)
     archive(out/'summary.json', report, False)
@@ -93,4 +121,5 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ('out', 'previous', 'reference', 'random-run'):
         parser.add_argument('--'+name, type=Path, required=True)
+    parser.add_argument('--query-run', type=Path, help='Compare 10%% queries with this 5%% archive')
     score(**vars(parser.parse_args()))

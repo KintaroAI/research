@@ -41,6 +41,9 @@ th:first-child,td:first-child{text-align:left}th{color:var(--soft)}
 footer{font-size:14px;padding-top:8px;border-top:1px solid var(--line)}
 .treatment{padding:12px 14px;margin:9px 0}
 #paths,#images{--cols:4}
+@media(min-width:1040px){.double #paths,.double #images{--cols:5}}
+@media(min-width:881px) and (max-width:1039px){.double #paths,.double #images{--cols:3}}
+.double #paths figure,.double #images figure{padding:10px}
 #paths canvas{max-width:205px}
 #images canvas{max-width:240px}
 #gallery{--cols:3;margin:0;gap:7px}
@@ -57,6 +60,8 @@ footer{font-size:14px;padding-top:8px;border-top:1px solid var(--line)}
 @media(max-width:880px){
  #rooms{grid-template-columns:repeat(12,1fr)}
  #paths,#images{--cols:2}
+ .double #images figure:first-child,.double #paths figure:first-child{grid-column:span 2}
+ .double #images figure:first-child canvas{max-width:160px}
  figure,.box,.treatment{padding:8px}.grid{gap:8px}
 }
 @media(max-width:640px){
@@ -70,14 +75,14 @@ footer{font-size:14px;padding-top:8px;border-top:1px solid var(--line)}
 </style>
 <main>
 <header class="spread">
- <div><strong class="md">VM 00467 &nbsp; / &nbsp; CONTINUAL LEARNING</strong><h1>What if the student tried another move?</h1></div>
+ <div><strong id="edition" class="md">VM 00467 &nbsp; / &nbsp; CONTINUAL LEARNING</strong><h1>What if the student tried another move?</h1></div>
  <a href="videos/forecast.mp4">Watch the comparison ↗</a>
 </header>
-<p>After 12,000 shared decisions, <b style="color:#96bbff">Greedy</b> kept choosing its own commands. <b style="color:#ffd084">Random</b> took a random direction 5% of the time. <strong>Copy</strong> tried those directions on temporary boards while continuing to act greedily.</p>
+<p id="intro">After 12,000 shared decisions, <b style="color:#96bbff">Greedy</b> kept choosing its own commands. <b style="color:#ffd084">Random</b> took a random direction 5% of the time. <strong>Copy</strong> tried those directions on temporary boards while continuing to act greedily.</p>
 <nav><button id="queryTab">Live and copied boards</button><button id="wallTab">Wall forecasts</button><button id="testTab">Frozen routes</button></nav>
 <section id="query">
  <div class="box treatment">
- <div class="spread"><h2>All 2,400 one-step queries</h2>
+ <div class="spread"><h2 id="queryTitle">All 2,400 one-step queries</h2>
  <div class="row">
   <button id="prev" aria-label="Previous query">‹</button><label>Query <input id="jump" type="number" min="1" max="2400" value="1"></label><button id="next" aria-label="Next query">›</button>
   <b id="now"></b>
@@ -85,10 +90,16 @@ footer{font-size:14px;padding-top:8px;border-top:1px solid var(--line)}
  <input id="seek" type="range" min="1" max="2400" value="1" aria-label="Query number">
  <div id="blocks"></div>
  </div>
+ <div id="schedule" class="row" hidden>
+  <label>Browse <select id="subset"><option value="all">All queries</option><option value="extra">Extra queries</option><option value="original">Original positions</option></select></label>
+  <span id="subsetNote"></span>
+ </div>
  <div id="picks" class="row"></div>
  <div id="gallery" class="grid"></div>
  <p id="noteQuery"></p>
  <p>The top row shows real play before any reset. The lower row shows the alternative step from the same state. Only the live stream advances. The copy contributes one prediction error over the board pixels. The command lights are excluded.</p>
+ <div id="split" class="box" hidden><h2>Queries during the 10% run</h2><div class="scroll" id="mix"></div>
+ <p>Original positions reuse the 5% schedule and directions. Earlier decisions can lead to different boards in the two runs. A duplicate uses the same command as live play.</p></div>
  <div class="box"><h2>Training decisions in each run</h2><div class="scroll" id="stats"></div>
  <p>Each row covers 12,000 decisions. Wall attempts count only live moves into internal obstacles. The students can reach different games because their routes differ. The teacher never controls live play.</p></div>
 </section>
@@ -111,11 +122,12 @@ footer{font-size:14px;padding-top:8px;border-top:1px solid var(--line)}
  </div>
  <div id="wall">
   <div id="images" class="grid"></div>
-  <p>All three predictors see the same command into an internal wall. The cross should stay still. We score all 36 tiles. This command is independent of the move each predictor would have chosen.</p>
+  <p>Each predictor sees the same command into an internal wall. The cross should stay still. We score all 36 tiles. This command is independent of the move each predictor would have chosen.</p>
   <div class="scroll" id="timeline"></div>
  </div>
  <div class="box">
-  <div class="spread"><h2 id="comparison"></h2><label>Compare Copy with <select id="base"><option>Greedy</option><option>Random</option></select></label></div>
+  <div class="spread"><h2 id="comparison"></h2><label><span id="compareTitle">Compare Copy with</span> <select id="base"><option>Greedy</option><option>Random</option></select></label></div>
+  <div class="row" id="contrasts"></div>
   <p id="changes"></p><div id="rooms"></div>
  </div>
 </section>
@@ -129,9 +141,11 @@ const cell=c=>String.fromCharCode(65+c%6)+(1+Math.floor(c/6)),on=(e,ok)=>e.setAt
 const button=(id,text,fn)=>{const b=document.createElement("button");b.textContent=text;b.onclick=fn;$(id).append(b);return b};
 const table=(titles,rows)=>"<table>"+[titles,...rows].map((row,j)=>"<tr>"+row.map(x=>j?"<td>"+x+"</td>":"<th>"+x+"</th>").join("")+"</tr>").join("")+"</table>";
 const seq=aa=>'<div class="seq">'+aa.map(a=>'<b>'+"UDLRC"[a]+'</b>').join("")+"</div>";
-let mode,idx=Object.values(d.picks)[0],room=0,wall=0,tick=60000,arm="Student",base="Greedy",stamp=0;
+const double=d.runs.includes("Copy10"),subject=d.runs.at(-1),reference=double?"Copy5":"Greedy",count=d.queries.length;
+let mode,idx=Object.values(d.picks)[0],room=0,wall=0,tick=60000,arm="Student",base=reference,stamp=0;
+let subset=d.queries.map((_,i)=>i);
 const score=(a,t=tick)=>d.results[a][arm][t];
-const tag=a=>'<b style="color:'+d.colors[a]+'">'+a+'</b>';
+const tag=a=>'<b style="color:'+d.colors[a]+'">'+d.labels[a]+'</b>';
 const state=v=>v?'<b class="good">Correct</b>':'<b class="bad">Error</b>';
 function save(hash){try{history.replaceState(null,"","#"+hash)}catch(_){}}
 function tab(name){
@@ -148,10 +162,12 @@ function draw(id,src,labels){
 }
 function query(n){
  tab("query");idx=Math.max(0,Math.min(d.queries.length-1,Math.round(n)));
+ if(!subset.includes(idx))filter("all");
+ const local=subset.indexOf(idx);
  const q=d.queries[idx];
- $("seek").value=$("jump").value=idx+1;$("prev").disabled=!idx;$("next").disabled=idx===d.queries.length-1;
- $("now").textContent="Decision "+fmt(q.tick)+" · Maze "+fmt(q.maze)+" · Move "+q.step;
- Array.from($("blocks").children).forEach((e,j)=>on(e,j===Math.floor(idx/600)));
+ $("seek").value=$("jump").value=local+1;$("prev").disabled=!local;$("next").disabled=local===subset.length-1;
+ $("now").textContent=(double?(q.added?"Extra":"Original")+" · ":"")+"Decision "+fmt(q.tick)+" · Maze "+fmt(q.maze)+" · Move "+q.step;
+ Array.from($("blocks").children).forEach((e,j)=>on(e,j===Math.floor(idx*4/count)));
  Array.from($("picks").children).forEach((e,j)=>on(e,idx===Object.values(d.picks)[j]));
  draw("gallery",d.gallery[idx],[
   ["Live · "+d.words[q.action],0,"From "+cell(q.start)],["Prediction",1,q.reset?"Before reset":state(q.correct)],
@@ -175,10 +191,14 @@ function status(a,w){
  const q=score(a);return w?q.correct:q.routes.map(r=>r.hit>0)
 }
 function differences(w,j){
- const old=status(base,w),ids=status("Copy",w).map((v,i)=>old[i]?v?"both":"loss":v?"gain":"miss");
+ const old=status(base,w),ids=status(subject,w).map((v,i)=>old[i]?v?"both":"loss":v?"gain":"miss");
  $("comparison").textContent=w?"All 387 wall commands":"All 288 test mazes";
  $("base").value=base;
- $("changes").innerHTML=["both","gain","loss","miss"].map((v,i)=>'<span style="color:'+["#afc3d4","#63e4bd","#ffada2","#d9b4ff"][i]+'">'+ids.filter(c=>c===v).length+" "+["both","only Copy","only "+base,"neither"][i]+"</span>").join(" · ");
+ $("changes").innerHTML=["both","gain","loss","miss"].map((v,i)=>'<span style="color:'+["#afc3d4","#63e4bd","#ffada2","#d9b4ff"][i]+'">'+ids.filter(c=>c===v).length+" "+["both","only "+d.labels[subject],"only "+d.labels[base],"neither"][i]+"</span>").join(" · ");
+ $("contrasts").replaceChildren();
+ for(const [outcome,title] of [["gain","Gain"],["loss","Loss"]]){
+  const i=ids.indexOf(outcome),b=button("contrasts",title+" example",()=>browse(i));b.disabled=i<0
+ }
  Array.from($("rooms").children).forEach((e,i)=>{e.hidden=i>=ids.length;on(e,i===j);e.className=ids[i]||"";e.title=(w?"Wall command ":"Maze ")+(i+1)+" · "+ids[i]})
 }
 function tests(w){
@@ -204,7 +224,7 @@ function routes(){
  for(const a of ["Shared 12k",...d.runs]){
   const r=(a==="Shared 12k"?score("Greedy",12000):score(a)).routes[room],el=document.createElement("figure"),tone=d.colors[a]||"#c6d9e8";
   el.style.setProperty("--tone",tone);
-  el.innerHTML='<div class="spread"><b>'+a+"</b>"+(r.hit?"Clicked in "+r.hit:"Timed out")+'</div><canvas width="240" height="240"></canvas>'+seq(r.actions);
+  el.innerHTML='<div class="spread"><b>'+(d.labels[a]||a)+"</b>"+(r.hit?"Clicked in "+r.hit:"Timed out")+'</div><canvas width="240" height="240"></canvas>'+seq(r.actions);
   $("paths").append(el);path(el.querySelector("canvas"),q,r.cells,tone)
  }
 }
@@ -220,29 +240,52 @@ function browse(i){
  else if(mode==="test"){room=Math.max(0,Math.min(i,d.boards.length-1));tests(false)}
  else{wall=Math.max(0,Math.min(i,d.tests.length-1));tests(true)}
 }
-function move(n){browse(n+(mode==="query"?idx:mode==="test"?room:wall))}
+function within(n){query(subset[Math.max(0,Math.min(n,subset.length-1))])}
+function move(n){if(mode==="query")within(subset.indexOf(idx)+n);else browse(n+(mode==="test"?room:wall))}
 function link(){
  const [name,t,j,a,b]=location.hash.slice(1).split("/"),id=+j-1;
  if(name!=="test"&&name!=="wall"){
    const found=d.queries.findIndex(q=>q.tick===+t);query(found>=0?found:idx);return
  }
- arm=d.arms.includes(a)?a:"Student";base=b==="Random"?b:"Greedy";
+ arm=d.arms.includes(a)?a:"Student";base=d.runs.includes(b)&&b!==subject?b:reference;
  tick=d.ticks.includes(+t)?+t:60000;
  mode=name;
  browse(Number.isInteger(id)?id:0)
 }
-for(let j=0;j<4;j++){
- const rows=d.queries.slice(j*600,j*600+600);
- button("blocks",12*(j+1)+"–"+12*(j+2)+"k · "+rows.filter(q=>q.branch==="Wall").length+" wall queries",()=>query(j*600))
+function filter(key){
+ $("subset").value=key;
+ subset=d.queries.map((q,i)=>key==="all"||q.added===(key==="extra")?i:-1).filter(i=>i>=0);
+ $("blocks").replaceChildren();$("seek").max=$("jump").max=subset.length;
+ $("queryTitle").textContent=fmt(subset.length)+" one-step queries"+(double?" · 10% run":"");
+ for(let j=0;j<4;j++){
+  const start=j*subset.length/4,rows=subset.slice(start,start+subset.length/4).map(i=>d.queries[i]);
+  button("blocks",12*(j+1)+"–"+12*(j+2)+"k · "+rows.filter(q=>q.branch==="Wall").length+" wall queries",()=>within(start))
+ }
 }
+if(double){
+ document.title="5% vs 10% simulator queries · VM 00468";
+ document.querySelector("main").classList.add("double");
+ $("edition").textContent="VM 00468   /   CONTINUAL LEARNING";
+ document.querySelector("h1").textContent="Does doubling the queries help?";
+ $("intro").innerHTML="After 12,000 shared decisions, "+tag("Copy10")+" reused the times and directions of "+tag("Copy5")+" and added 600 queries per 12k block. Both played greedily. "+tag("Greedy")+" made no queries. "+tag("Random")+" took 5% random moves in play.";
+ $("base").add(new Option(d.labels.Copy5,"Copy5"));$("compareTitle").textContent="Compare 10% copy with";
+ $("schedule").hidden=$("split").hidden=false;
+ $("subsetNote").textContent="The examples below jump to extra queries.";
+ $("mix").innerHTML=table(["Schedule","Queries","Duplicates","Into walls","Correct walls","All correct"],[false,true].map(extra=>{
+   const r=d.queries.filter(q=>q.added===extra),walls=r.filter(q=>q.branch==="Wall");
+   return [extra?"Extra":"Original",fmt(r.length),r.filter(q=>q.issued===q.action).length,walls.length,walls.filter(q=>q.exact).length,fmt(r.filter(q=>q.exact).length)]
+ }));
+ $("subset").onchange=e=>{filter(e.target.value);within(0)}
+}
+filter("all");
 for(const [label,index] of Object.entries(d.picks))button("picks",label,()=>query(index));
 $("stats").innerHTML=table(["Block","Run","Clicks","Shortest","Timeouts","Wall attempts","Stalls","Repeats"],
- d.periods.Copy.flatMap((v,i)=>d.runs.map(a=>{const r=d.periods[a][i];return [12*i+"–"+(12*i+12)+"k",tag(a),r.clicks,r.shortest,r.timeouts,r.wall,r.stalls,r.repeated]})));
+ d.periods[subject].flatMap((v,i)=>d.runs.map(a=>{const r=d.periods[a][i];return [12*i+"–"+(12*i+12)+"k",tag(a),r.clicks,r.shortest,r.timeouts,r.wall,r.stalls,r.repeated]})));
 d.ticks.forEach(t=>button("ticks",fmt(t),()=>{tick=t;tests(mode==="wall")}));
 d.tests.forEach((r,i)=>button("rooms",i+1,()=>browse(i)));
 for(const a of d.arms)$(a).onclick=()=>{arm=a;tests(mode==="wall")};
-$("seek").oninput=e=>query(+e.target.value-1);
-$("jump").onchange=e=>query(+e.target.value-1);$("jump").onkeydown=e=>{if(e.key==="Enter")e.target.blur()};
+$("seek").oninput=e=>within(+e.target.value-1);
+$("jump").onchange=e=>within(+e.target.value-1);$("jump").onkeydown=e=>{if(e.key==="Enter")e.target.blur()};
 $("case").onchange=e=>browse(+e.target.value);$("base").onchange=e=>{base=e.target.value;tests(mode==="wall")};
 $("prev").onclick=$("back").onclick=()=>move(-1);$("next").onclick=$("more").onclick=()=>move(1);
 $("queryTab").onclick=()=>query(idx);

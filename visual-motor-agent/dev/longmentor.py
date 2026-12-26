@@ -72,7 +72,8 @@ def snapshot(out, model, tick):
             save_npy(out/arm/f'demo/weights/{live.BASE+tick}.npy', weights)
 
 
-def run(out, previous, vision, parent, control, first, *, forced=None, metadata=None, queries=None):
+def run(out, previous, vision, parent, control, first, *, forced=None, metadata=None,
+        queries=None, first_check=None):
     files = manifest(previous, PREVIOUS)
     plan, omitted = extended(first, parent, control)
     old = load(verified(previous, files, 'Student.npz'))
@@ -127,6 +128,8 @@ def run(out, previous, vision, parent, control, first, *, forced=None, metadata=
             windows.append(model.batch.cpu().numpy())
         if tick in TICKS or tick in OPT:
             snapshot(out, model, tick)
+            if tick == TICKS[0] and first_check is not None:
+                first_check()
 
     predict = live.Predictor(model)
     print('Reconstructing vm464 prefix from saved forecasts without updates', flush=True)
@@ -156,13 +159,15 @@ if __name__ == '__main__':
     parser.add_argument('mode', choices=('play', 'eval'))
     for name in ('out', 'previous', 'vision', 'parent', 'control', 'first'):
         parser.add_argument('--'+name, type=Path, required=name in ('out', 'previous', 'vision'))
+    parser.add_argument('--ticks', nargs='+', type=int, choices=TICKS, default=TICKS)
     args = vars(parser.parse_args())
+    ticks = args.pop('ticks')
     torch.use_deterministic_algorithms(True)
     if args.pop('mode') == 'play':
         with torch.cuda.stream(torch.cuda.Stream()):
             run(**args)
     else:
-        for tick in TICKS:
+        for tick in ticks:
             for arm in mentor.ARMS:
                 print('Frozen evaluation', arm, tick, flush=True)
                 paired_eval.evaluate(args['out']/arm, args['vision'], live.BASE+tick)

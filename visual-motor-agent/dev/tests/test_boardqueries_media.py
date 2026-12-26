@@ -90,3 +90,50 @@ def test_three_runs_share_only_the_first_two_checkpoints(monkeypatch):
                 assert bank[0, row, 0, 0] == (0 if t <= 12000 else i*30)
                 seen.add(row)
     assert len(seen) == 28
+
+
+def test_doubled_positions_pairs_and_added_bookmarks():
+    old = np.full(60000, -1, np.int8)
+    extra = old.copy()
+    for j in range(12000, 60000, 12000):
+        old[j+1:j+1200:2] = 3
+        extra[j:j+1200:2] = 0
+    new = np.maximum(old, extra)
+    rows = [dict(tick=int(i)+1, action=2, issued=int(new[i]), kind="Moved", branch="Wall", hit=False,
+                 exact=bool(i % 4 < 2)) for i in np.flatnonzero(new >= 0)]
+    media.distinguish(rows, old, new)
+    assert sum(r["added"] for r in rows) == 2400
+    picks = media.cases(rows)
+    assert rows[picks["Copy hits wall"]]["exact"]
+    assert not rows[picks["Wall error"]]["exact"]
+    assert all(rows[i]["added"] for i in picks.values())
+    bad = new.copy()
+    bad[12001] = 2
+    with pytest.raises(AssertionError):
+        media.distinguish(rows, old, bad)
+    new[12000] = -1
+    with pytest.raises(AssertionError):
+        media.distinguish(rows[1:], old, new)
+
+
+def test_extended_forecasts_keep_all_four_conditions(monkeypatch):
+    def held(folder, previous, report):
+        bank = np.zeros((1, 13, 64, 64), np.uint8)
+        bank[:, 5:] = media.EXTENDED.index(folder)+1
+        arms = {a: {t: dict(row=1+2*i+j, correct=[j == 0], wall=324, solved=282,
+                            shortest=240, all_five=190) for i, t in enumerate(media.TICKS)}
+                for j, a in enumerate(media.ARMS)}
+        return dict(results=arms, boards=[dict(start=0)], tests=[dict(room=0, action=1)]), bank
+
+    monkeypatch.setattr(media, "held", held)
+    folders = {name: name for name in media.EXTENDED}
+    probes, bank = media.compare(folders, None, folders)
+    assert bank.shape == (1, 37, 64, 64)
+    for i, name in enumerate(media.EXTENDED):
+        for arm in media.ARMS:
+            for tick in media.TICKS:
+                row = probes["results"][name][arm][tick]["row"]
+                assert bank[0, row, 0, 0] == (0 if tick <= 12000 else i+1)
+    periods = {name: [dict(clicks=750)]*5 for name in media.EXTENDED}
+    assert media.dose_chart(periods, probes).image.size == (960, 712)
+    assert media.collision(probes, bank, 0, "Student", media.EXTENDED).image.size == (1280, 720)
