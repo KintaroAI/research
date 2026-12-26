@@ -1,6 +1,6 @@
 # 00458 · How much resolution does Wan need for moving Discs?
 
-**Complete, pending tag · 2026-12-26.** [Plan](../tasks/00473-wan-discs.md) · [Reproduce](Makefile)
+**Complete · 2026-12-26.** Source `exp/vm-00458` · [Plan](../tasks/00473-wan-discs.md) · [Reproduce](Makefile)
 
 **The reader located all 5,760 disc centers within two pixels in Wan’s 128 × 128 reconstructions. At 192, all were exact.** The 192 run used 10.29 GiB peak active memory and 19.96 GiB for the process at the final reading. At 256 the edge contrast was 93.8% of the original.
 
@@ -92,6 +92,8 @@ On the cursor test in [vm457](../00457-wan-middle/README.md), the same four reso
 [Reconstruction](../dev/wandiscs.py) · [Scoring](../dev/wandiscs_scores.py) · [Independent checks](../dev/wandiscs_verify.py) · [Viewer and video](../dev/wandiscs_media.py) · [Settings](/home/user/data/research/visual-motor-agent/exp_00458/run.json) · [Log](/home/user/data/research/visual-motor-agent/exp_00458/logs/reconstruct.log) · [Archive hashes](/home/user/data/research/visual-motor-agent/exp_00458/SHA256RESULT)
 
 From this directory run `make test run OUT=/tmp/vm458-copy` and `make replay OUT=/tmp/vm458-copy` with the cached Wan files. If needed run `make setup fetch` first with a fresh `EXTRA` directory and reuse the path. Keep the default four sizes for the full comparison. The viewer includes 16 selected clips, and the video follows one disc in each recording. All results use all 180 clips. The verifier rebuilds the original films from simulator physics, checks hashes and independently recomputes positions and pixel errors from saved reconstructions.
+
+A [clean copy of the tag](/home/user/data/research/visual-motor-agent/exp_00458/tag-verification.log) passed 76 tests, the visual audits and CPU checks. It regenerated the source films and matched all 32 native frames from the first and last clips at each size on GPU. It checked the scores on every saved frame. The scores, images, viewer and video matched byte for byte.
 
 ## Next
 
