@@ -1,6 +1,6 @@
 # 00463 · What happens when the maze predictor learns from its own play?
 
-**Complete, pending tag · 2026-12-26.** [Plan](../tasks/00478-live-maze.md) · [Reproduce](Makefile)
+**Complete · 2026-12-26.** Source `exp/vm-00463` · [Plan](../tasks/00478-live-maze.md) · [Reproduce](Makefile)
 
 **The frozen predictor clicked 718 targets in 12,000 decisions. The learning predictor clicked 172 and then chose Up for its final 9,067 decisions.** On the same 288 test mazes it went from 285 successes to zero. In its final frozen test it could still predict its own next board correctly 98.6% of the time because most moves went nowhere.
 
@@ -74,6 +74,8 @@ The starting test images and scores matched vm453 byte for byte. In live play al
 The [replay tool](../dev/livemaze_gallery.py) reads the saved trajectories after training. The [CPU verifier](../dev/livemaze_verify.py) checked both trajectories, every input history hash, target masks, sampled forecasts and all five evaluations. Replaying decisions 17–516 and 11,501–12,000 reproduced both issued images, the losses, weights, Adam moments and clocks exactly. The closed exam stayed sealed. This single stream does not establish which part of the learning rule caused the collapse. Self-imitation can reinforce repeated commands, and changing actions also changes which boards get training.
 
 Use `make test run OUT=/tmp/vm463-copy` and `make replay OUT=/tmp/vm463-copy` with the vm451, vm452 and vm453 archives. [Run settings](/home/user/data/research/visual-motor-agent/exp_00463/config.json) · [Play and updates](../dev/livemaze.py) · [Scoring](../dev/livemaze_scores.py) · [Video](../dev/livemaze_media.py) · [Archive hashes](/home/user/data/research/visual-motor-agent/exp_00463/SHA256RESULT)
+
+A [clean copy of the tag](/home/user/data/research/visual-motor-agent/exp_00463/tag-verification.log) passed 114 tests, the visual audits and CPU checks. It regenerated both 12,000-decision runs, replayed the first and last 500 updates, and repeated the five frozen evaluations. Trajectories, weights, scores, replay page, figure and video matched byte for byte.
 
 ## Next
 
