@@ -1,6 +1,6 @@
 # 00470 · Can we trust four imagined moves halfway through a maze?
 
-**Complete, pending tag · 2026-12-26.** [Plan](../tasks/00485-midgame-dreams.md) · [Reproduce](Makefile)
+**Complete · 2026-12-26.** Source `exp/vm-00470` · [Plan](../tasks/00485-midgame-dreams.md) · [Reproduce](Makefile)
 
 **Use the frozen 12k teacher for the first learning pilot.** On 11,634 paths that began with a different move from the student's, it kept 11,147 and predicted every board correctly on 11,100. Five of its 216 accepted claims of reaching the target were false. The 60k teacher also passed the screen. It supplied 293 fewer correct paths, though it identified three more real arrivals among kept paths.
 
@@ -62,6 +62,8 @@ These are individual board forecasts on the alternative paths. They can be right
 These histories overlap and the two teachers share training history. This is one student's path through the open set. The test does not establish performance on unfamiliar layouts, long dreams, successful clicks or student learning. The closed exam stayed sealed.
 
 Run `make test run OUT=/tmp/vm470-copy` with vm451, vm464 and vm468 available. [Settings](/home/user/data/research/visual-motor-agent/exp_00470/config.json) · [Viewer code](../dev/midream_media.py) · [Archive hashes](/home/user/data/research/visual-motor-agent/exp_00470/SHA256RESULT)
+
+A [clean copy of the tag](/home/user/data/research/visual-motor-agent/exp_00470/tag-verification.log) passed 177 tests, the media tests and independent CPU checks. It repeated all four-move branches from all 3,878 histories for both teachers. Predictions, scores, viewer, figure and video matched byte for byte.
 
 ## Next
 
