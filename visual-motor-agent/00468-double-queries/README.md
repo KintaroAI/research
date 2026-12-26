@@ -1,6 +1,6 @@
 # 00468 · Does doubling simulated exploration protect wall predictions?
 
-**Complete, pending tag · 2026-12-26.** [Plan](../tasks/00483-double-queries.md) · [Reproduce](Makefile)
+**Complete · 2026-12-26.** Source `exp/vm-00468` · [Plan](../tasks/00483-double-queries.md) · [Reproduce](Makefile)
 
 **Doubling the query rate helped the student late in training.** At 60k, the student predicted 306 of 387 internal wall outcomes correctly with 10% queries, up from 267 with 5%. The student’s gap to live exploration narrowed from 44 correct predictions to five. The teacher improved by nine cases to 298. Neither reached the retention threshold of 356. Live target clicks were nearly unchanged at 3,051 versus 3,059 with 5% queries.
 
@@ -131,6 +131,8 @@ The [CPU verifier](../dev/boardqueries_verify.py) independently recovered the sc
 Each condition is one continuation from one pair. The tests compare retained skills after different trajectories. A wall in a real trajectory can influence future observations and several training targets. A query teaches one immediate board. Counting attempts alone cannot equate the training signals. These are simulator answers on real histories, so the results leave open whether the model could learn from its own imagined outcomes.
 
 Run `make test run OUT=/tmp/vm468-copy` in this directory with the vm451, vm452, vm453 and vm463 through vm467 archives available. [Query scheduler](../dev/boardqueries.py) · [Training loop](../dev/longmentor.py) · [Student update](../dev/mazementor.py) · [Scoring](../dev/boardqueries_scores.py) · [Viewer and video](../dev/boardqueries_media.py) · [Settings](/home/user/data/research/visual-motor-agent/exp_00468/config.json) · [Archive hashes](/home/user/data/research/visual-motor-agent/exp_00468/SHA256RESULT)
+
+A [clean copy of the tag](/home/user/data/research/visual-motor-agent/exp_00468/tag-verification.log) passed 181 tests, the media tests and independent CPU checks. It regenerated the 48,000-decision continuation with 4,800 one-step simulator queries, replayed the first and last 500 new updates, and repeated all eight new frozen evaluations. Trajectories, weights, scores, replay page, figure and video matched byte for byte.
 
 ## Next
 
