@@ -273,3 +273,11 @@ Use the vm458 Makefile with a fresh `OUT`. `wandiscs.py` builds 45 clips from ea
 The one-veto rule rescued one maze, raising successful clicks from 285 to 286 of 288. Shortest solutions fell from 236 to 233. Internal collisions fell from 100 to 61, but the substitute still often failed to move.
 
 Use the vm459 Makefile and `mazeplan.py --experiment 459` with vm453 and vm451. `mazeplan_verify.py` checks simulator trajectories, rankings and sampled neural forecasts. `mazeplan_cases.py` reads saved timeouts and `mazeplan_media.py` displays branches. Greedy takes the brightest of the five command squares. The veto rule tests that command once. If it is a direction and the forecast shows the cursor staying put, it takes the second brightest command instead. Clicks and unreadable cursor forecasts pass through. The replacement is executed even if its own forecast predicts a stall. Ties use Up, Down, Left, Right, Click order.
+
+## vm-00460 · What if we check every command?
+
+[Report](../00460-maze-five/README.md) · [Inspect](/home/user/data/research/visual-motor-agent/exp_00460/comparison.html) · [Video](/home/user/data/research/visual-motor-agent/exp_00460/videos/forecast.mp4)
+
+Checking five outcomes eliminated blocked moves and missed clicks. The agent solved 285 of 288 mazes, one fewer than with a single veto. It finished 227 by a shortest route, down from 233. Three trials kept moving until time ran out.
+
+Use the vm460 Makefile and `mazeplan.py --experiment 460` with vm453 and vm451. `mazeplan_verify.py` checks simulator trajectories, rankings and sampled neural forecasts. `mazeplan_cases.py` reads saved timeouts and `mazeplan_media.py` displays branches. The [single veto](../00459-maze-veto/README.md) replaces a predicted standstill with the second brightest command. The five-way rule predicts an outcome for every first command. It favors a click when the visible cursor overlaps the goal. Then it prefers a direction with predicted movement, an unreadable direction, and finally a predicted stall or a click away from the goal, in that order. Brightness and then command order break ties.
