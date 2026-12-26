@@ -1,0 +1,429 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eight moves ahead · Frozen play · VM 00447</title>
+<style>
+:root{color-scheme:dark;--bg:#0e151c;--panel:#17222c;--text:#f3f7fb;--soft:#afc3d3;--line:#344654;--mint:#63e4bd;--blue:#91baff;--amber:#efb777}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.44 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1400px;margin:auto;padding:24px clamp(10px,2vw,32px) 60px}
+h1,h2,p{margin:0}h1{font-size:clamp(26px,3vw,37px);line-height:1.18;letter-spacing:-.035em;margin:5px 0}
+h2{font-size:18px;line-height:1.2}p,small,.muted{color:var(--soft)}small{font-size:13px}
+.eyebrow{font-weight:740;letter-spacing:.13em;font-size:12px;color:var(--mint)}
+.blue{color:var(--blue)}.mint{color:var(--mint)}.amber{color:var(--amber)}.bright{color:var(--text)}
+.row,.spread{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.spread{justify-content:space-between}
+button,select{font:600 14px/1.25 system-ui,sans-serif;color:inherit;background:#131d27;cursor:pointer;border:1px solid #455968;border-radius:8px;padding:8px 11px;min-height:37px;max-width:100%}
+button:hover,select:hover{border-color:var(--mint)}button:disabled{opacity:.5;cursor:default}
+button[aria-pressed=true]{background:var(--mint);color:#11211e;border-color:var(--mint)}
+button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--mint);outline-offset:3px}
+nav{display:flex;align-items:center;gap:10px}nav a{text-decoration:none;font-weight:680;color:var(--soft);padding:8px 10px;border-bottom:3px solid transparent}
+nav a[aria-current=page]{border-color:var(--mint);color:var(--mint)}
+#description{margin-top:6px}
+#examples,#routes{margin:12px 0}
+#arms{margin:15px 0 0}#arms button[aria-pressed=true]{background:var(--blue);border-color:var(--blue)}
+#examples button{font-size:13px;min-height:31px;padding:6px 10px}
+#matrix button>span{width:100%;min-width:0}
+#routes label{display:flex;align-items:center;gap:7px;min-width:0;flex-wrap:wrap}
+#routes select{min-width:0}
+#where{font-size:17px;white-space:nowrap;font-weight:700}
+#transport{background:var(--panel);border-radius:12px;padding:11px 15px}
+#play{min-width:82px;color:var(--mint);border-color:#56877d}
+#play[aria-pressed=true]{color:#0b201a}
+#slider{flex:1 1 210px;height:24px;min-width:0;max-width:100%;accent-color:var(--mint);cursor:pointer}
+#prev,#next{font-size:18px;line-height:1}
+#event{font-weight:690}
+#strap{margin:15px 0 10px}
+#keys{gap:16px;font-size:14px;font-weight:640}
+#matrix{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px}
+#matrix button{padding:6px 4px 9px;min-width:0;display:grid;justify-items:center;gap:5px;background:var(--panel);border-color:transparent;color:var(--text)}
+#matrix button:first-child{background:#183430}
+#matrix button[aria-pressed=true],#matrix button:hover{border-color:var(--mint)}
+#matrix button[aria-pressed=true]{box-shadow:inset 0 2px 0 var(--mint)}
+#matrix b{font-size:14px}
+#matrix .label{font-size:13px;font-weight:650}
+#matrix small{display:block;font-size:12px;margin:3px 0 2px;font-weight:500}
+canvas{display:block;image-rendering:pixelated;aspect-ratio:1;width:100%;max-width:100%;height:auto;margin:auto;outline:1px solid #334553}
+#matrix canvas{max-width:128px}
+#matrix .label{display:block;padding-top:4px}
+#caption{font-size:14px;margin:10px 0 15px}
+.box{border:1px solid var(--line);border-radius:12px;padding:15px;background:var(--panel);margin-top:14px}
+#detail{display:grid;gap:14px;grid-template-columns:repeat(3,minmax(0,1fr)) minmax(220px,1.45fr);text-align:center}
+#detail.matched{grid-template-columns:repeat(4,minmax(0,1fr))}
+#detail h2{margin:0 0 10px}#detail canvas{max-width:192px}
+#detail article p{font-size:13px;margin-top:9px}
+#detail aside{text-align:left}
+.level{display:grid;grid-template-columns:42px auto 46px;gap:9px;align-items:center;color:var(--soft);font-size:13px;margin:6px 0}
+.level b{text-align:right}.winner{color:var(--blue)}
+.track{background:#2c4052;border-radius:3px;overflow:hidden}
+.level span{display:block;height:7px;background:#718598}.winner span{background:var(--blue)}
+#compare{font-size:14px;border-top:1px solid var(--line);padding-top:9px;margin-top:10px}
+#history{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+#history>div{text-align:center;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px}
+#history b{font-size:12px;color:var(--soft);grid-column:1/-1;margin:2px 0 5px}
+#history canvas{max-width:64px}
+summary{cursor:pointer;font-weight:660}details p{margin:10px 0 8px;font-size:14px}
+#overview p{margin:6px 0 10px;font-size:14px}
+#intervals{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px}
+#intervals button{position:relative;padding:8px 0;background:#121c25;color:var(--text);border-color:var(--line)}
+#intervals button:is(:hover,[aria-pressed=true]){border-color:var(--mint)}
+#intervals span{display:block;height:48px;margin:6px auto 0;position:relative}
+#intervals i{position:absolute;bottom:0;left:23%;width:54%;background:#4d9387;border-radius:3px 3px 0 0}
+#intervals button[aria-pressed=true] i{background:var(--mint)}
+#intervals small{display:block;margin-top:4px}
+#intervalRead{margin-top:13px;font-size:14px}
+#rollup{margin:15px 0 0;font-size:14px}
+.scroll{overflow:auto}
+table{border-collapse:collapse;font-size:14px;width:100%;min-width:650px}th,td{text-align:right;border-top:1px solid var(--line);padding:7px 8px}
+th:first-child,td:first-child{text-align:left;white-space:nowrap}#curve th:last-child,#curve td:last-child,#rollup tr.current{background:#1d3839}
+#note{max-width:105ch;font-size:14px;margin:16px 0}
+[hidden]{display:none!important}
+@media(max-width:1050px){
+ #matrix{gap:3px}#matrix button{padding:6px 2px}#matrix b,#matrix .label,#matrix small{font-size:12px}
+ #history{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:840px){
+ #matrix{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+ #matrix .label{font-size:13px}
+ #detail{grid-template-columns:repeat(3,minmax(0,1fr))}#detail.matched{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #detail aside{grid-column:1/-1}#detail h2{font-size:15px}#detail canvas{max-width:160px}
+ #intervals{grid-template-columns:repeat(6,minmax(0,1fr))}
+}
+@media(max-width:620px){
+ main{padding-top:16px}body{font-size:14px}#transport{padding:10px}
+ #slider{flex-basis:100%;order:4}#where{order:3;width:100%;font-size:15px}
+ #transport .row{gap:5px}
+ #detail{gap:10px 6px;padding:10px}#detail article p{font-size:12px}#detail h2{font-size:13px}
+ #history{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #examples button{padding:7px;font-size:13px}
+ #matrix{gap:3px}#matrix button{padding:6px 3px}
+ #matrix b,#matrix .label,#matrix small{font-size:11px}
+ #keys{gap:12px;font-size:13px}.box{padding:10px}nav{gap:3px}
+}
+@media(max-width:390px){#matrix .label,#matrix small{font-size:10px}#matrix button{padding:6px 2px}}
+</style>
+<main>
+<div class="spread">
+<header>
+<div class="eyebrow">VM 00447 &nbsp; / &nbsp; CURSOR WORLD</div>
+<h1>Eight moves ahead</h1>
+</header>
+<nav aria-label="Study"><a href="#frozen" id="playLink">Recorded play</a><a href="#matched" id="pairLink">Matched starts</a></nav>
+</div>
+<p id="description"></p>
+<p id="loading" class="amber" role="status">Loading the recorded frames…</p>
+<div id="arms" class="row" aria-label="Select play stream"></div>
+<div id="examples" class="row" aria-label="Selected clips"></div>
+<div id="routes" class="row" hidden>
+<div class="row"><button id="moving">Moving input</button><button id="still">Still input</button></div>
+<label>Show <select id="filter" aria-label="Filter starts"></select></label>
+<label>Start <select id="start" aria-label="Choose a start"></select></label>
+<button id="longest">Longest route</button>
+</div>
+<div class="row" id="transport">
+<div class="row">
+<button id="prev" aria-label="Previous step">←</button>
+<button id="play" aria-pressed="false">Play</button>
+<button id="next" aria-label="Next step">→</button>
+<select id="speed" aria-label="Playback speed"><option value="2000">0.5×</option><option value="1000" selected>1×</option><option value="500">2×</option><option value="250">4×</option></select>
+</div>
+<input type="range" min="0" id="slider">
+<div id="where"></div>
+</div>
+<div id="strap" class="spread">
+<h2 id="event" class="mint"></h2>
+<div id="keys" class="row"></div>
+</div>
+<p id="extra" class="amber" style="margin:6px 0" hidden></p>
+<section id="matrix" aria-label="Eight forecast frames"></section>
+<p id="caption"></p>
+<section id="detail" class="box" aria-label="Selected horizon">
+<article><h2>Latest input</h2><canvas id="last" width="64" height="64"></canvas><p id="origin"></p></article>
+<article id="earlier"><h2 class="amber" id="oldTitle"></h2><canvas id="old" width="64" height="64"></canvas><p id="oldEvent"></p></article>
+<article><h2 class="blue" id="estimate"></h2><canvas id="pred" width="64" height="64"></canvas><p id="prediction"></p></article>
+<article><h2 class="mint" id="result"></h2><canvas id="real" width="64" height="64"></canvas><p id="outcome"></p></article>
+<aside id="brightness"><h2 id="signal">Forecast brightness</h2><div id="levels"></div><small>Each bar shows an 8 × 8 square’s mean brightness, 0–255. Ties go to the first command in this order.</small>
+<p id="compare"></p></aside>
+</section>
+<details class="box" id="past">
+<summary>Inspect all 24 input frames</summary>
+<p id="pastnote"></p><div id="history"></div>
+</details>
+<section class="box" id="overview">
+<h2 id="heading"></h2>
+<p id="explain"></p>
+<div id="intervals"></div>
+<div id="intervalRead" class="spread"></div>
+<div id="curve" class="scroll"></div>
+<div id="rollup" class="scroll"></div>
+</section>
+<p id="note">Each frame records a move above the resulting board. The five squares read Up, Down, Left, Right and Click. The cross is the cursor and the ring is the target. A hit or timeout replaces both the target and the obstacle. A board matches if all 36 cells agree under the game’s sharp image templates. Select a column to enlarge it. Use the arrow keys to step through time.</p>
+</main>
+<script id="payload" type="application/json">__PAYLOAD__</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id), d=JSON.parse($("payload").textContent);
+const fmt=n=>n.toLocaleString("en-US");
+const cell=v=>v<0?["missing","multiple","unclear"][-v-1]:String.fromCharCode(65+v%6)+(1+Math.floor(v/6));
+const winner=sums=>sums.indexOf(Math.max(...sums));
+const on=(btn,val)=>btn.setAttribute("aria-pressed",String(val));
+const armNames=["500k frozen","100k frozen","100k learning"];
+let arm=0;
+const run=()=>d.lives[arm];
+const layout=([a,b,c])=>"Cursor "+cell(a)+" · Ring "+cell(b)+" · Block "+cell(c);
+const distance=([a,b])=>Math.abs(a%6-b%6)+Math.abs(Math.floor(a/6)-Math.floor(b/6));
+const best=d.routes.reduce((i,c,j)=>distance(c.start)>distance(d.routes[i].start)?j:i,0);
+let pair=false, warm=true, route=best, chapter=0, t=0, h=0, timer=null, image=null, current=null;
+const source=()=>pair?d.routes[route]:run().chapters[chapter];
+const point=()=>pair?h:t;
+const end=()=>pair?7:d.length-1;
+const old=()=>warm?2:0;
+const match=(r,row,j)=>r.wrong[row][j]===0&&winner(r.sums[row][j])===r.actions[j];
+const prefix=(r,row)=>distance(r.start)>1&&match(r,row,0)&&match(r,row,1);
+const filters=[
+ ["All starts",()=>true],
+ ["Eight moves before click",r=>distance(r.start)>=8],
+ ["First board gained",(r,k)=>r.wrong[k][0]>0&&r.wrong[k+1][0]===0],
+ ["First board lost",(r,k)=>r.wrong[k][0]===0&&r.wrong[k+1][0]>0],
+ ["Two moves gained",(r,k)=>!prefix(r,k)&&prefix(r,k+1)],
+ ["Two moves lost",(r,k)=>prefix(r,k)&&!prefix(r,k+1)],
+ ["Hit gained",(r,k)=>!r.hits[k]&&r.hits[k+1]],
+ ["Hit lost",(r,k)=>r.hits[k]&&!r.hits[k+1]]
+];
+function draw(el,i){
+ const g=el.getContext("2d");
+ g.imageSmoothingEnabled=false;g.drawImage(image,(i%8)*64,Math.floor(i/8)*64,64,64,0,0,64,64);
+}
+function pause(){
+ clearInterval(timer);timer=null;$("play").textContent="Play";on($("play"),false);
+}
+function seek(i){
+ pause();if(pair)h=i;else t=i;render()
+}
+function play(){
+ pause();if(point()===end())seek(0);
+ $("play").textContent="Pause";on($("play"),true);
+ timer=setInterval(()=>{if(pair)h++;else t++;render();if(point()===end())pause()},Number($("speed").value));
+}
+async function load(){
+ pause();
+ const item=source();current=item;image=null;
+ const img=new Image();img.src="data:image/png;base64,"+(pair?item.images:d.banks[item.images]);
+ try{
+   await img.decode();if(current!==item)return;
+   image=img;$("loading").hidden=true;render();
+ }catch(error){$("loading").hidden=false;$("loading").textContent="Could not load the frames. "+error.message}
+}
+function choose(i,fromChart=false){
+ chapter=i;
+ const event=["First different action","Longest repeat"].includes(source().name);
+ t=fromChart?0:Math.min(d.length-1,Math.max(0,source().focus-(event?0:5)));h=0;
+ if(fromChart)$("transport").scrollIntoView({block:"start"});
+ load()
+}
+function populate(){
+ const filter=$("filter"),menu=$("start"),selected=Number(filter.value);
+ filter.replaceChildren();menu.replaceChildren();
+ const all=filters.map(([name,test],i)=>{
+   const ids=d.routes.flatMap((r,j)=>test(r,old())?[j]:[]);
+   const option=new Option(name+" ("+ids.length+")",i);
+   option.disabled=ids.length===0;filter.add(option);return ids;
+ });
+ const index=all[selected].length?selected:0;filter.value=index;
+ if(!all[index].includes(route))route=all[index][0];
+ for(const i of all[index]){
+   const [c,g,b]=d.routes[i].start;
+   menu.add(new Option((i+1)+" · "+cell(c)+" → "+cell(g)+" · Block "+cell(b),i));
+ }
+ menu.value=route;
+}
+function eventAt(c,i){
+ const [a,b]=c.states.slice(i,i+2), e=c.events[i];
+ let label=e==="Hit"?"Hit at "+cell(a[0]):e==="Blocked"?"Blocked at "+cell(a[2]):e==="Wall"?"At the wall":e==="Miss"?"Missed click":"Cursor "+cell(a[0])+" → "+cell(b[0]);
+ if(c.timeout[i])label+=" · Timeout";
+ if(c.timeout[i]||e==="Hit")label+=" · New target "+cell(b[1]);
+ return label;
+}
+function status(wrong,match,age){
+ if(age==="new")return ["New scene","muted"];
+ if(age==="click")return match?["Click OK","mint"]:["Missed click","amber"];
+ if(!match)return [pair?"Move differs":"Replanned","amber"];
+ return wrong?[wrong+" cell"+(wrong===1?"":"s"),"amber"]:["Match","mint"];
+}
+function stamp(btn,pan,index,a,details){
+ const shell=btn.children[pan+1];
+ draw(shell.children[0],index);
+ shell.children[1].textContent=d.words[a];
+ const hint=shell.children[2];
+ hint.hidden=!details;
+ if(details){hint.textContent=details[0];hint.className=details[1]}
+}
+function history(c){
+ const pad=pair?warm?0:24:Math.max(0,24-c.start-t);
+ $("pastnote").textContent="Oldest first. Each group of four becomes one code."+(pad?" The first "+pad+" slots repeat the initial board with the strip off.":"");
+ $("history").querySelectorAll("canvas").forEach((el,i)=>draw(el,pair?warm?i:64:t+i));
+ draw($("last"),pair?warm?23:64:t+23);
+ $("origin").textContent=layout(pair?c.start:c.states[t]);
+}
+function updateInterval(c){
+ const tick=c.start+t+1;
+ const j=run().intervals.findIndex(v=>v.first<=tick&&v.last>=tick),v=run().intervals[j];
+ Array.from($("intervals").children).forEach((el,i)=>on(el,i===j));
+ const count=key=>v[key][1]?v[key][0]+" / "+v[key][1]:"—";
+ $("intervalRead").innerHTML="<b>Decisions "+fmt(v.first)+" – "+fmt(v.last)+"</b><span class='mint'>"+v.hits+" hits · "+v.timeouts+" timeouts</span><span>Cursor moved · "+count("moving")+"</span><span>Cursor stayed · "+count("still")+"</span>";
+}
+function live(c){
+ $("where").textContent="Decision "+fmt(c.start+t+1);
+ $("event").textContent=d.words[c.actions[t]]+"  ·  "+eventAt(c,t);
+ Array.from($("examples").children).forEach((el,i)=>on(el,i===chapter));
+ const explanation=c.name==="First different action"?"The first 100k action change is at decision "+fmt(c.start+c.focus+1)+". Switch between 100k runs to compare.":c.name==="Longest repeat"?run().repeated+" × "+fmt(run().repeat)+" from decision "+fmt(run().first)+".":"";
+ $("extra").textContent=explanation;$("extra").hidden=!explanation;
+ let reset=false;
+ for(let j=0;j<8;j++){
+   const i=t+j,btn=$("matrix").children[j],a=winner(c.sums[t][j]),b=c.actions[i];
+   on(btn,h===j);reset=reset||c.events[i]==="Hit"||c.timeout[i];
+   stamp(btn,1,56+8*t+j,a,null);
+   stamp(btn,2,24+i,b,status(c.wrong[t][j],a===b,reset?"new":"board"));
+ }
+ const sums=c.sums[t][h],a=winner(sums),i=t+h;
+ $("estimate").textContent="Forecast +"+(h+1);$("result").textContent="Actual +"+(h+1);
+ draw($("pred"),56+8*t+h);draw($("real"),24+i);
+ $("prediction").textContent=layout(c.locations[t][h]);$("outcome").textContent=layout(c.states[i+1]);
+ $("signal").textContent="Brightness at +"+(h+1);
+ for(const [j,v] of sums.entries()){
+   const bar=$("levels").children[j];bar.classList.toggle("winner",a===j);
+   bar.querySelector("b").textContent=(v/64).toFixed(1);bar.querySelector("span").style.width=v*100/(255*64)+"%";
+ }
+ $("compare").textContent=(a===c.actions[i]?d.words[a]+" in both":d.words[a]+" forecast, "+d.words[c.actions[i]]+" executed")+" · "+c.wrong[t][h]+" of 36 cells differ. "+eventAt(c,i)+".";
+ updateInterval(c);
+}
+function matched(c){
+ const k=old(),len=distance(c.start);
+ $("where").textContent="Horizon +"+(h+1);
+ const game=hit=>hit?"hit in "+hit:"no hit";
+ $("event").textContent="Start "+(route+1)+"  ·  "+cell(c.start[0])+" → "+cell(c.start[1]);
+ $("keys").innerHTML="<span class='amber'>100k · "+game(c.hits[k])+"</span><span class='blue'>500k · "+game(c.hits[k+1])+"</span><span class='mint'>Demo</span>";
+ for(let j=0;j<8;j++){
+   const btn=$("matrix").children[j],age=j<len?"board":j===len?"click":"new";
+   on(btn,h===j);
+   for(let r=0;r<2;r++){
+     const a=winner(c.sums[k+r][j]);
+     stamp(btn,r,(4+k+r)*8+j,a,status(c.wrong[k+r][j],a===c.actions[j],age))
+   }
+   stamp(btn,2,24+j,c.actions[j],null);
+ }
+ $("oldTitle").textContent="100k +"+(h+1);$("estimate").textContent="500k +"+(h+1);
+ $("result").textContent="Demo +"+(h+1);
+ draw($("old"),(4+k)*8+h);draw($("pred"),(5+k)*8+h);draw($("real"),24+h);
+ $("oldEvent").textContent=layout(c.locations[k][h]);$("prediction").textContent=layout(c.locations[k+1][h]);
+ $("outcome").textContent=layout(c.states[h]);
+}
+function render(){
+ if(!image||current!==source())return;
+ const c=source();
+ $("slider").value=point();$("prev").disabled=!point();$("next").disabled=point()===end();
+ if(pair)matched(c);else live(c);
+ history(c);
+}
+function stats(){
+ const key=warm?"warm":"reset",num=d.curve[0][key].eligible;
+ $("heading").textContent=(warm?"Moving":"Still")+" inputs · All checkpoints";
+ $("explain").textContent="Hits count successful clicks in 12 decisions. The other rows score a single forecast. Both commands and boards must match for the first two moves.";
+ let table="<table><thead><tr><th>Demo ticks</th>"+d.curve.map(x=>"<th>"+(x.tick/1000)+"k</th>").join("")+"</tr></thead><tbody>";
+ for(const [title,field,total] of [["Hit","hits",180],["First board","first",180],["First two moves","prefix",num]]){
+   table+="<tr><td>"+title+" / "+total+"</td>"+d.curve.map(x=>"<td>"+x[key][field]+"</td>").join("")+"</tr>";
+ }
+ $("curve").innerHTML=table+"</tbody></table>";
+ $("rollup").textContent="Gain and loss filters compare the same eligible starts at 100k and 500k. The longest route is selected by initial distance.";
+}
+function context(isWarm){
+ warm=isWarm;on($("moving"),warm);on($("still"),!warm);
+ if(!filters[Number($("filter").value)][1](d.routes[route],old()))$("filter").value=0;
+ populate();stats();load();
+}
+function mode(){
+ pause();pair=location.hash==="#matched";h=0;t=0;
+ for(const key of ["arms","examples","brightness","intervals","intervalRead"])$(key).hidden=pair;
+ for(const key of ["routes","earlier","curve"])$(key).hidden=!pair;
+ for(const key of ["matrix","detail"])$(key).classList.toggle("matched",pair);
+ $("playLink").setAttribute("aria-current",pair?"false":"page");
+ $("pairLink").setAttribute("aria-current",pair?"page":"false");
+ $("slider").max=end();$("slider").setAttribute("aria-label",pair?"Forecast horizon":"Decision in this clip");
+ $("description").textContent=pair?
+ "The same starting board goes to the 100k and 500k checkpoints. Compare all eight predictions against the next eight demonstrated moves.":
+ "The model sees 24 frames, forecasts eight, executes only +1 and observes the real board. Frozen runs keep their weights fixed.";
+ $("caption").textContent=pair?
+ "Top to bottom · 100k forecast, 500k forecast, demonstration. Cell counts show board differences. A click ends scoring because the new scene is random. Hits come from separate games with real feedback.":
+ "The top row shows one forecast. The bottom row shows actual play after fresh decisions. “Replanned” means a later action changed. Cell counts show board differences. Each clip covers 24 consecutive forecasts.";
+ for(let j=0;j<8;j++){
+   const btn=$("matrix").children[j];
+   btn.firstChild.textContent=pair||j?"+"+(j+1):"+1 · PLAY";
+   btn.children[1].hidden=!pair;
+ }
+ if(pair){$("extra").hidden=true;context(warm)}
+ else{
+   $("keys").innerHTML="<span class='blue'>Forecast</span><span class='mint'>Actual play</span>";
+   $("heading").textContent="Successful clicks per 1,000 decisions";
+   $("explain").textContent="Select a bar to jump to the first 24 forecasts of that interval. The counts below compare exact next boards with all eligible moves, excluding scene changes.";
+   showRun(arm);
+ }
+}
+function showRun(i){
+ const last=run().chapters[chapter];
+ arm=i;
+ const found=run().chapters.findIndex(c=>c.name===last.name);
+ chapter=found<0?0:found;
+ $("examples").replaceChildren();$("intervals").replaceChildren();
+ Array.from($("arms").children).forEach((el,j)=>on(el,j===arm));
+ let table="<table><tr><th>Run</th><th>Hits</th><th>Final 1k</th><th>Timeouts</th><th>Exact · moved</th><th>Exact · stayed</th><th>Longest repeat</th></tr>";
+ d.lives.forEach((stream,j)=>{
+   const sum=f=>stream.intervals.reduce((total,row)=>total+f(row),0);
+   const total=k=>fmt(sum(x=>x[k][0]))+" / "+fmt(sum(x=>x[k][1]));
+   table+='<tr class="'+(j===arm?"current":"")+'"><td>'+armNames[j]+"</td><td>"+fmt(sum(x=>x.hits))+"</td><td>"+stream.intervals.at(-1).hits+"</td><td>"+fmt(sum(x=>x.timeouts))+"</td><td>"+total("moving")+"</td><td>"+total("still")+"</td><td>"+stream.repeated+" × "+fmt(stream.repeat)+"</td></tr>";
+ });
+ $("rollup").innerHTML=table+"</table><p>Each stream starts on the same board with the same simulator seed. The two 100k runs differ in whether the model learns during play. Their subsequent boards may diverge as soon as the choices differ.</p>";
+ for(const [i,c] of run().chapters.slice(0,run().highlights).entries()){
+  const b=document.createElement("button");b.textContent=c.name;b.onclick=()=>choose(i);$("examples").append(b);
+ }
+ const max=Math.max(1,...d.lives.flatMap(x=>x.intervals.map(y=>y.hits)));
+ run().intervals.forEach(c=>{
+   const btn=document.createElement("button");
+   btn.setAttribute("aria-label","Interval ending at "+fmt(c.last)+", "+c.hits+" hits");
+   btn.innerHTML=c.hits+'<span><i style="height:'+100*c.hits/max+'%"></i></span><small>'+(c.last/1000)+'k</small>';
+   btn.onclick=()=>choose(c.chapter,true);$("intervals").append(btn);
+ });
+ if(found>=0&&source().start===last.start)load();else choose(chapter)
+}
+function main(){
+ armNames.forEach((name,i)=>{
+   const b=document.createElement("button");b.textContent=name;b.onclick=()=>showRun(i);$("arms").append(b);
+ });
+ for(let j=0;j<8;j++){
+   const btn=document.createElement("button");
+   btn.innerHTML="<b></b>"+["amber","blue","mint"].map(color=>'<span style="min-width:0"><canvas width="64" height="64"></canvas><span class="label '+color+'"></span><small></small></span>').join("");
+   btn.onclick=()=>{pause();h=j;render()};$("matrix").append(btn);
+ }
+ d.words.forEach(word=>{
+   const bar=document.createElement("div");bar.className="level";bar.innerHTML=word+'<div class="track"><span></span></div><b></b>';$("levels").append(bar)
+ });
+ for(let i=0;i<6;i++){
+   const set=document.createElement("div");set.innerHTML="<b>Group "+(i+1)+"</b>"+'<canvas width="64" height="64"></canvas>'.repeat(4);$("history").append(set)
+ }
+ $("moving").onclick=()=>context(true);$("still").onclick=()=>context(false);
+ $("filter").onchange=()=>{populate();load()};
+ $("start").onchange=()=>{route=Number($("start").value);load()};
+ $("longest").onclick=()=>{$("filter").value=0;route=best;populate();load()};
+ $("prev").onclick=()=>seek(point()-1);$("next").onclick=()=>seek(point()+1);
+ $("slider").oninput=e=>seek(Number(e.target.value));
+ $("speed").onchange=()=>{if(timer)play()};$("play").onclick=()=>timer?pause():play();
+ window.addEventListener("keydown",e=>{
+   if(["INPUT","SELECT"].includes(e.target.tagName))return;
+   if(e.key==="ArrowLeft"||e.key==="ArrowRight"){e.preventDefault();seek(Math.max(0,Math.min(end(),point()+(e.key==="ArrowLeft"?-1:1))))}
+ });
+ document.addEventListener("visibilitychange",()=>{if(document.hidden)pause()});
+ window.addEventListener("hashchange",mode);mode();
+}
+main();
+</script>
+</html>
