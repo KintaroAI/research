@@ -1,6 +1,6 @@
 # vm-00449 · Can temperature improve maze navigation?
 
-**Complete, pending tag · 2026-12-25.** [Plan](../tasks/00464-maze-temperature.md) · [Reproduce](Makefile)
+**Complete · 2026-12-25.** Source `exp/vm-00449` · [Plan](../tasks/00464-maze-temperature.md) · [Reproduce](Makefile)
 
 **At T = 0.05 the frozen 1M Transformer solved 10,038 of 12,000 mazes versus 9,805 for greedy play. On the reserved half it solved 105 more mazes, but completed 290 fewer by a shortest route.** Use T = 0.05 to maximize finishes among the settings tested. Greedy play remains a good choice for predicting optimal moves.
 
@@ -94,6 +94,8 @@ make test run OUT=/tmp/vm449-copy
 ```
 
 [Inputs and sampling](../dev/mazetemp.py) · [Frozen inference](../dev/mazetemp_eval.py) · [Scoring](../dev/mazetemp_scores.py) · [Checks](../dev/mazetemp_verify.py) · [Forward comparison](../dev/mazetemp_forward.py) · [Viewer](../dev/mazetemp_media.py) · [Archive manifest](/home/user/data/research/visual-motor-agent/exp_00449/SHA256RESULT)
+
+A [clean copy of the tag](/home/user/data/research/visual-motor-agent/exp_00449/tag-verification.log) passed 182 tests, the visual audits and CPU checks. It regenerated all 12,000 mazes and the 84,000 frozen trials on the GPU. The archived scores, actions, board states, command brightness totals, viewer and video matched byte for byte.
 
 ## Next
 
