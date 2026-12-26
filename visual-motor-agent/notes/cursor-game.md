@@ -387,3 +387,11 @@ For 11,634 alternative paths the 12k teacher kept 11,147 with 11,100 exact. The 
 ## vm-00476 · Moving target projection
 
 [Report](../00476-moving-target/README.md) · [Task 491](../tasks/00491-moving-target.md). Run `make test run OUT=/tmp/vm476-copy` with vm451, vm465 and vm469. In dev, `navjoint.py` learns the last visual projection at 0.00001 during vm473 dynamics training. Targets follow with EMA 0.005. Freeze the live projection, refit vm474 costs and run vm475 planning. `navjoint_verify.py` checks all EMA steps and both forecast and action results. Intact dreams stayed at 860 of 864 over 32 steps. Four-step solves increased from 83 to 93 with 46 gains and 36 losses. Of 195 timeouts 139 involved a blocked move. One run, static boards, privileged cost labels and automatic clicks. This comparison bundles encoder adaptation with EMA.
+
+## vm-00477 · Original and reversed controls
+
+[Report](../00477-control-switch/README.md) · [Plan](../tasks/00492-control-switch.md) · [Reproduce](../00477-control-switch/Makefile)
+
+Run `make -C 00477-control-switch test run OUT=/tmp/vm477-copy` from the topic with vm451, vm465, vm469 and vm476. Start from the vm476 projection, movement predictor and route estimator. Two lit lamps indicate reversed horizontal controls. Compare adapting just the movement predictor with also updating the final projection and EMA target. Then cross each branch with unchanged or separately adapted distance estimates.
+
+One B-only stream erased A on all 14,032 commands where the correct result differs. Both branches learned 14,031 B outcomes. On 14,016 A trials the model produced the B answer instead. All 7,962 boards reconstructed correctly and vertical accuracy on A remained over 99.9%. Fixed vision could not preserve the original mapping in the shared movement model. These are open probes, one switch and one seed.
