@@ -1,6 +1,6 @@
 # 00459 · Can imagining a standstill stop a wall loop?
 
-**Complete, pending tag · 2026-12-26.** [Plan](../tasks/00474-maze-veto.md) · [Reproduce](Makefile)
+**Complete · 2026-12-26.** Source `exp/vm-00459` · [Plan](../tasks/00474-maze-veto.md) · [Reproduce](Makefile)
 
 **The one-veto rule rescued one maze, raising successful clicks from 285 to 286 of 288. Shortest solutions fell from 236 to 233.** Internal collisions fell from 100 to 61, but the substitute still often failed to move.
 
@@ -47,6 +47,8 @@ The [decision code](../dev/mazeplan.py) rebuilds all 288 vm453 histories, fixes 
 This is one checkpoint on an open test already used in development. Greedy solved 285 of 288, leaving little room to improve. A result on one or two mazes is a lead for investigation. The closed exam stayed sealed.
 
 Run `make test run OUT=/tmp/vm459-copy` with the named parent data and vision archives. Use `../dev/venv/bin/python ../dev/mazeplan_cases.py /tmp/vm459-copy` to identify the remaining timeouts. The [viewer and video](../dev/mazeplan_media.py) show the forecast for the executed command and the real result.
+
+A [clean copy of the tag](/home/user/data/research/visual-motor-agent/exp_00459/tag-verification.log) passed 139 tests, the visual audits and CPU checks. It regenerated the decisions and predictions for all arms on GPU. The trajectories, scores, viewer, figure and video matched byte for byte.
 
 ## Next
 
