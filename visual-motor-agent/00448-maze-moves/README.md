@@ -1,6 +1,6 @@
 # vm-00448 · Predicting eight moves around walls
 
-**Complete, pending tag · 2026-12-25.** [Plan](../tasks/00463-maze-moves.md) · [Reproduce](Makefile)
+**Complete · 2026-12-25.** Source `exp/vm-00448` · [Plan](../tasks/00463-maze-moves.md) · [Reproduce](Makefile)
 
 **After 500k more training ticks on mazes, one Transformer predicted eight consecutive shortest-path moves on 43/288 unseen mazes, compared with 0 before. With real feedback and learning off it clicked 228/288 targets, compared with 1 before maze training.** With no feedback, 119/288 four-move plans were optimal and 0/288 eight-move forecasts also drew every board correctly. It solved 178/180 old clear routes with a moving history, versus 177 before. One seed.
 
@@ -137,6 +137,8 @@ make replay OUT=/tmp/vm448-copy
 ```
 
 [Generator](../dev/mazecursor.py) · [Training](../dev/mazecursor_train.py) · [Model](../dev/eight.py) · [Curriculum](../dev/mazecursor_data.py) · [Evaluation](../dev/mazecursor_eval.py) · [Replanning](../dev/mazecursor_choices.py) · [Independent checks](../dev/mazecursor_verify.py) · [Replay](../dev/mazecursor_replay.py) · [Viewer](../dev/mazecursor_media.py) · [Archive](/home/user/data/research/visual-motor-agent/exp_00448/SHA256RESULT)
+
+A [clean copy of the tag](/home/user/data/research/visual-motor-agent/exp_00448/tag-verification.log) passed 161 tests, the visual audits and CPU checks. It regenerated the full maze stream, test inputs, frozen games, scores, viewer and video byte for byte. GPU replay matched the first and last 500 new updates, including the losses, both endpoint weight vectors, Adam moments and clocks. The intermediate training updates were checked from saved observations, states and sample losses.
 
 ## Next
 
