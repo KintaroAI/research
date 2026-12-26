@@ -1,6 +1,6 @@
 # 00469 · How far can the student and teacher dream as learning continues?
 
-**Complete, pending tag · 2026-12-26.** [Plan](../tasks/00484-dream-reliability.md) · [Reproduce](Makefile)
+**Complete · 2026-12-26.** Source `exp/vm-00469` · [Plan](../tasks/00484-dream-reliability.md) · [Reproduce](Makefile)
 
 **The 60k teacher could imagine its own route to a successful click on all 288 open mazes, with every preceding board correct. Its accuracy on supplied random directions declined.** On identical random commands it drew all 32 boards correctly on 214 mazes at 12k and 132 at 60k. Even the first random move fell from 276 correct boards to 251. The first eight self-chosen moves improved from 285 intact dreams to 288.
 
@@ -119,6 +119,8 @@ An intact dream requires every tile of every board to match its simulated counte
 This is one stream of continued learning and one set of open starts. These snapshots share their training history. A difference between 12k and 60k cannot by itself establish that the extra simulator queries caused it. The model starts each dream at a maze opening. The results say less about starting partway through play or after a mistake. This evaluation does not measure the benefit of learning from dreams.
 
 Run `make test run OUT=/tmp/vm469-copy` here with the vm451, vm454, vm464 and vm468 archives available. [Frozen evaluation](../dev/dreamcurve.py) · [Media](../dev/dreamcurve_media.py) · [Settings](/home/user/data/research/visual-motor-agent/exp_00469/config.json) · [Archive hashes](/home/user/data/research/visual-motor-agent/exp_00469/SHA256RESULT)
+
+A [clean copy of the tag](/home/user/data/research/visual-motor-agent/exp_00469/tag-verification.log) passed 162 tests, the media tests and independent CPU checks. It reproduced all 55 sets of imagined trajectories at 11 frozen snapshots. Predictions, scores, viewer, figure and video matched byte for byte.
 
 ## Next
 
