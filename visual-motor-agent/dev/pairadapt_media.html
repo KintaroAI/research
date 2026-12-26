@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Before and after tuning vision · VM 00451</title>
+<style>
+__STYLE__
+#groups{margin:12px 0}
+#jump{color:var(--rose)}
+#strip{grid-template-columns:repeat(8,minmax(0,1fr))}
+#strip button{grid-template-columns:1fr}
+#strip button[aria-pressed=true]{border-color:var(--blue)}
+#strip span{display:block}
+#strip [data-error]{border-color:#8e5d5e}
+@media(max-width:820px){#strip{grid-template-columns:repeat(4,minmax(0,1fr))}}
+</style>
+<main>
+<div class="eyebrow">VM 00451 &nbsp; / &nbsp; FROZEN AND ADAPTED VISION</div>
+<h1>One command, two frames</h1>
+<p>Both checkpoints reconstruct the same images. The adapted encoder and decoder received 20,000 more batches of paired commands and outcomes. No Transformer is involved.</p>
+<div class="row" id="groups"></div>
+<p id="description"></p>
+<div class="row" id="filters">
+<label>Maze <select id="route"></select></label>
+<button id="another">Next maze ›</button>
+<label><input id="marks" type="checkbox" checked> Outline wrong cells</label>
+<button id="jump">Next adapted error</button>
+</div>
+<div id="branch" class="row"><small>Insert</small></div>
+<p id="loading" role="status">Opening the recorded images…</p>
+<div id="transport" class="spread">
+<div class="row">
+<button id="play">Play</button><button id="prev" aria-label="Previous pair">‹</button><button id="next" aria-label="Next pair">›</button>
+<b id="pair"></b>
+</div>
+<b id="result"></b>
+</div>
+<section id="cards"></section>
+<p id="explain">The light stays on for two frames. The first shows the old board and the next shows the real outcome. A board is exact when all 36 cells agree.</p>
+<div class="spread"><h2 id="section"></h2><div class="row"><span class="mint">Original</span><span class="amber">Frozen</span><span class="blue">Adapted</span></div></div>
+<div id="strip"></div>
+<section class="box">
+<h2>Matched results across all 288 mazes</h2>
+<p>First pairs require both the command and the board in both frames. All five counts starts where every possible command gave an exact first pair. A branch clip covers four pairs.</p>
+<div id="scores" class="scroll"></div>
+<p>Each history covers twelve pairs, including the click that reveals the new maze. A reset pair includes the old and new boards.</p>
+<div id="pastScores" class="scroll"></div>
+</section>
+<footer>The command lights read Up, Down, Left, Right and Click from left to right. The four branch pairs begin with two repetitions of the chosen command, followed by two moves along one shortest route. Use the arrow keys to step through pairs.</footer>
+</main>
+<script id="payload" type="application/json">__PAYLOAD__</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id),d=JSON.parse($("payload").textContent);
+const cell=v=>String.fromCharCode(65+v%6)+(1+Math.floor(v/6)),fmt=n=>n.toLocaleString("en-US");
+const colors=["mint","amber","blue"],codes="UDLRC",modes=["aligned","shifted","history"];
+const offsets=[[0,40,80],[0,120,160],[200,224,248]];
+let [route,mode,branch,pair]=d.examples[0],image=null,loaded=-1,timer=null;
+const row=()=>d.rows[mode],end=()=>mode===2?11:3,slot=(z,k)=>offsets[mode][z]+branch*8+k;
+const errors=[];
+for(const [g,r] of d.rows.entries())for(let i=0;i<d.banks.length;i++){
+ for(const [a,vec] of r.errors[i][2].entries())for(let j=0;j<vec.length;j+=2){
+  if([j,j+1].some(k=>vec[k]||r.commands[i][2][a][k]!==r.commands[i][0][a][k]))errors.push([i,g,a,j/2])
+ }
+}
+function draw(c,k){
+ const g=c.getContext("2d");g.imageSmoothingEnabled=false;
+ g.drawImage(image,k%8*64,Math.floor(k/8)*64,64,64,0,0,64,64)
+}
+function mark(svg,bits){
+ svg.replaceChildren();if(!$("marks").checked)return;
+ for(let i=0;i<36;i++)if(Math.floor(bits/2**i)%2){
+  const r=document.createElementNS("http://www.w3.org/2000/svg","rect");
+  r.setAttribute("x",8.5+8*(i%6));r.setAttribute("y",16.5+8*Math.floor(i/6));
+  r.setAttribute("width",8);r.setAttribute("height",8);r.setAttribute("fill","none");
+  r.setAttribute("stroke","#ff8272");r.setAttribute("stroke-width",".6");svg.append(r)
+ }
+}
+function render(){
+ if(route!==loaded)return;
+ const r=row(),cmd=r.commands[route],wrong=r.errors[route],states=r.states[route][branch],j=2*pair;
+ const a=cmd[0][branch][j],[c,g]=states[j],next=states[j+1][0];
+ const note=a===4?c===g?"Hit and reset":"Missed click":next===c?"Blocked":"Moved";
+ $("branch").hidden=mode===2;
+ $("description").textContent=[
+  "Aligned groups close on a real result. Each group contains two complete pairs.",
+  "Shifted groups close on a command. The first group begins three frames before the inserted command.",
+  "Twelve pairs lead into this maze. The final click replaces the old target and walls."
+ ][mode];
+ $("prev").disabled=!pair;$("next").disabled=pair===end();
+ $("pair").textContent="Pair "+(pair+1)+" / "+(end()+1);
+ $("result").textContent=d.words[a]+" · "+note+" · "+cell(c)+" → "+cell(next);
+ for(const [id,n] of [["groups",mode],["branch",branch]]){
+  $(id).querySelectorAll("button").forEach((b,i)=>b.setAttribute("aria-pressed",String(i===n)))
+ }
+ for(let z=0;z<3;z++)for(let u=0;u<2;u++){
+   const k=j+u,box=$("cards").children[z].querySelector(".tiles").children[u];
+   draw(box.querySelector("canvas"),slot(z,k));
+   mark(box.querySelector("svg"),r.masks[route][z][branch][k]);
+   const word=box.querySelector("strong"),bad=wrong[z][branch][k];
+   word.textContent=d.words[cmd[z][branch][k]];
+   word.className=cmd[z][branch][k]===cmd[0][branch][k]?colors[z]:"rose";
+   const label=box.querySelector("small:last-child");
+   label.textContent=z?bad?bad===1?"1 cell differs":bad+" cells differ":"Exact board":"Cursor "+cell(states[k][0])+" · Ring "+cell(states[k][1]);
+   label.className=bad?"rose":""
+ }
+ const start=8*Math.floor(pair/4);
+ $("section").textContent="Frames "+(start+1)+"–"+(start+8);
+ for(let h=0;h<8;h++){
+   const k=start+h,b=$("strip").children[h];b.setAttribute("aria-pressed",String(Math.floor(k/2)===pair));
+   b.firstChild.textContent=(k+1)+(h%2?" · Result":" · Old");
+   b.onclick=()=>seek(Math.floor(k/2));let bad=false;
+   for(let z=0;z<3;z++){
+    const el=b.children[z+1],err=wrong[z][branch][k];
+    draw(el.children[0],slot(z,k));
+    const mismatch=cmd[z][branch][k]!==cmd[0][branch][k];
+    el.children[1].textContent=z?mismatch?"Light error":err?err+" wrong":"Exact":d.words[cmd[0][branch][k]];
+    el.children[1].className=err||mismatch?"rose":colors[z];
+    if(z===2&&(err||mismatch))bad=true
+   }
+   b.toggleAttribute("data-error",bad)
+ }
+ try{window.history.replaceState(null,"","#"+modes[mode]+"/"+(route+1)+"/"+(mode===2?"C":codes[branch])+"/"+(pair+1))}catch(_){}
+}
+function pause(){clearInterval(timer);timer=null;$("play").textContent="Play";$("play").setAttribute("aria-pressed","false")}
+function seek(q){pause();pair=Math.max(0,Math.min(end(),q));render()}
+function play(){
+ pause();if(pair===end())seek(0);
+ $("play").textContent="Pause";$("play").setAttribute("aria-pressed","true");
+ timer=setInterval(()=>{pair++;render();if(pair===end())pause()},1400)
+}
+async function load(){
+ pause();const i=route;$("route").value=route;
+ if(loaded!==i){
+  const img=new Image();img.src="data:image/png;base64,"+d.banks[i];
+  try{await img.decode()}catch(e){$("loading").textContent=e.message;$("loading").hidden=false;return}
+  if(route!==i)return;image=img;loaded=i
+ }
+ $("loading").hidden=true;render()
+}
+function scores(){
+ const header=(names)=>"<table><tr>"+names.map(s=>"<th>"+s+"</th>").join("")+"</tr>";
+ const line=(g,j,s,keys,den)=>"<tr><td class='"+colors[j+1]+"'>"+g+" "+d.labels[j+1]+"</td>"+keys.map((k,q)=>"<td>"+fmt(s[k])+" / "+fmt(den[q])+"</td>").join("")+"</tr>";
+ let grid=header(["Grouping","First old","First result","First pairs","All five","Clips","Lights","Boards"]);
+ for(let m=0;m<2;m++)for(const [j,s] of d.rows[m].stats.entries()){
+  grid+=line(d.groups[m],j,s,["before","result","first","all_five","clip","command","board"],[1440,1440,1440,288,1440,11520,11520])
+ }
+ $("scores").innerHTML=grid+"</table>";
+ let past=header(["History","Lights","Boards","Pairs","Reset pairs","Clips"]);
+ for(const [j,s] of d.rows[2].stats.entries()){
+  past+=line("",j,s,["command","board","pairs","resets","clip"],[6912,6912,s.pair_total,s.reset_total,288])
+ }
+ $("pastScores").innerHTML=past+"</table>"
+}
+function main(){
+ const [key,n,a,q]=location.hash.slice(1).split("/");
+ if(modes.includes(key))mode=modes.indexOf(key);
+ if(d.banks[Number(n)-1])route=Number(n)-1;
+ if(a&&a.length===1&&codes.includes(a))branch=codes.indexOf(a);
+ if(mode===2){branch=0;pair=11}
+ if(Number.isInteger(Number(q))&&q>0&&q<=end()+1)pair=q-1;
+ for(const [i,s] of d.rows[0].states.entries()){
+  const [c,g]=s[0][0];$("route").add(new Option((i+1)+" · "+cell(c)+" → "+cell(g),i))
+ }
+ for(const [i,name] of d.groups.entries()){
+  const b=document.createElement("button");b.textContent=name;
+  b.onclick=()=>{mode=i;if(mode===2)branch=0;seek(mode===2?11:0)};$("groups").append(b)
+ }
+ for(const [i,name] of d.words.entries()){
+  const b=document.createElement("button");b.textContent=name;b.onclick=()=>{branch=i;seek(0)};$("branch").append(b)
+ }
+ const cap=["Real simulator frames","Moving vision before tuning","After 20,000 extra batches"];
+ for(let z=0;z<3;z++){
+  const a=document.createElement("article");
+  a.innerHTML='<h2 class="'+colors[z]+'">'+d.labels[z]+'</h2><p>'+cap[z]+'</p><div class="tiles">'+
+   ["Old board","Result"].map(label=>'<div><small>'+label+'</small><div class="frame"><canvas width="64" height="64"></canvas><svg viewBox="0 0 64 64"></svg></div><strong></strong><small></small></div>').join("")+"</div>";
+  $("cards").append(a)
+ }
+ for(let j=0;j<8;j++){
+  const b=document.createElement("button");
+  b.innerHTML="<b></b>"+'<span><canvas width="64" height="64"></canvas><small></small></span>'.repeat(3);$("strip").append(b)
+ }
+ $("route").onchange=()=>{route=Number($("route").value);load()};$("marks").onchange=render;
+ $("another").onclick=()=>{route=(route+1)%d.banks.length;load()};
+ $("jump").hidden=!errors.length;
+ $("jump").onclick=()=>{
+  const j=errors.findIndex(([i,g,a,t])=>i===route&&g===mode&&a===branch&&t===pair);
+  [route,mode,branch,pair]=errors[(j+1)%errors.length];load()
+ };
+ $("play").onclick=()=>timer?pause():play();$("prev").onclick=()=>seek(pair-1);$("next").onclick=()=>seek(pair+1);
+ window.addEventListener("keydown",e=>{if(e.target.tagName!=="SELECT"&&["ArrowLeft","ArrowRight"].includes(e.key))seek(pair+(e.key==="ArrowLeft"?-1:1))});
+ document.addEventListener("visibilitychange",()=>{if(document.hidden)pause()});
+ scores();load()
+}
+main();
+</script>
+</html>
