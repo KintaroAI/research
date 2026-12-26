@@ -1,6 +1,6 @@
 # 00477 · Does isolating the movement predictor preserve the old controls?
 
-**Complete, pending tag · 2026-12-26.** [Plan](../tasks/00492-control-switch.md) · [Reproduce](Makefile)
+**Complete · 2026-12-26.** Source `exp/vm-00477` · [Plan](../tasks/00492-control-switch.md) · [Reproduce](Makefile)
 
 **Both models lost the original horizontal rule.** On commands where the two control schemes require different results, accuracy on the original controls fell from 100% to about 0.2% within 100 updates. The reversed controls already exceeded 99% by then. Freezing all vision made no practical difference. By 2,000 updates both versions applied the reversed rule to 14,016 of 14,032 conflicting commands even with the original controls visible.
 
@@ -75,6 +75,8 @@ The starting A plans, search costs, actions and played routes exactly match vm47
 Run `make test run OUT=/tmp/vm477-copy` here with vm451, vm465, vm469 and vm476 available. [Training and evaluation](../dev/navswitch.py) · [Configuration](/home/user/data/research/visual-motor-agent/exp_00477/config.json) · [Archive hashes](/home/user/data/research/visual-motor-agent/exp_00477/SHA256RESULT)
 
 The [CPU verifier](../dev/navswitch_verify.py) checks the splits, mode cues and switch, first training objective, saved weights, sampled codes and movement forecasts, all movement counts, sampled four-step searches and all played routes. Each reported gain or loss applies to this single training stream on the open probes.
+
+A [clean copy of the tag](/home/user/data/research/visual-motor-agent/exp_00477/tag-verification.log) passed 106 tests, the media tests and independent CPU checks. It reproduced the experiment, scores, viewer, chart and video byte for byte.
 
 ## Next
 
