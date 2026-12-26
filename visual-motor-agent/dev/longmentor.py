@@ -72,7 +72,7 @@ def snapshot(out, model, tick):
             save_npy(out/arm/f'demo/weights/{live.BASE+tick}.npy', weights)
 
 
-def run(out, previous, vision, parent, control, first):
+def run(out, previous, vision, parent, control, first, *, forced=None, metadata=None):
     files = manifest(previous, PREVIOUS)
     plan, omitted = extended(first, parent, control)
     old = load(verified(previous, files, 'Student.npz'))
@@ -92,6 +92,9 @@ def run(out, previous, vision, parent, control, first):
                ema=model.teacher.rate, penalty=mentor.MEAN)
     require(cfg == json.loads(verified(previous, files, 'config.json').read_text()), 'vm464 settings')
     cfg.update(previous=PREVIOUS, start=START, n=STOP, resume_age=int(state['steps']), ticks=TICKS)
+    if forced is not None:
+        require((forced[:START] == -1).all(), 'Intervention before handover')
+        cfg.update(metadata)
     (out/'demo/optimizer').mkdir(parents=True)
     for arm in mentor.ARMS:
         (out/arm/'demo/weights').mkdir(parents=True)
@@ -120,7 +123,7 @@ def run(out, previous, vision, parent, control, first):
 
     predict = live.Predictor(model)
     print('Reconstructing vm464 prefix from saved forecasts without updates', flush=True)
-    data = live.play(plan, Resume(old, film, predict), update, count=STOP)
+    data = live.play(plan, Resume(old, film, predict), update, count=STOP, forced=forced)
     require(model.count == STOP-START and predict.calls == 2*model.count, 'Wrong update count')
     require(torch.isfinite(losses).all(), 'Invalid objective')
     check_base(model.codec, original)
@@ -130,6 +133,10 @@ def run(out, previous, vision, parent, control, first):
     terms = losses.cpu().numpy()
     save(out/'learning.npz', dict(losses=terms[:, :2], disagreement=terms[:, 2:], valid=valid,
                                   windows=np.stack(windows), ticks=np.array(AUDIT)))
+    if forced is not None:
+        proposed = live.eight.actions(data['policy'])
+        exact(data['actions'], np.where(forced >= 0, forced, proposed), 'executed directions')
+        save(out/'injections.npz', dict(forced=forced, proposed=proposed))
     save(out/'Student.npz', data)
     print(model.count, 'new updates, unchanged vision, matched vm464 prefix')
 

@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Do random moves preserve wall predictions? · VM 00466</title>
+<style>
+:root{color-scheme:dark;--bg:#10161d;--ink:#f3f7fb;--soft:#afc3d4;--line:#354957;--mint:#63e4bd;--red:#ffada2;--lilac:#d9b4ff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.42 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1330px;margin:auto;padding:24px clamp(10px,2vw,32px)}
+h1,h2,p,figure{margin:0}h1{font-size:clamp(25px,3vw,37px);letter-spacing:-.035em}
+h2{font-size:18px}p,small,label,footer{color:var(--soft)}p{margin:8px 0}small{font-size:13px}
+.row,.spread,nav,label{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.spread{justify-content:space-between}
+strong,.good{color:var(--mint)}.bad{color:var(--red)}
+nav,.box,footer{margin:16px auto}
+button,input,select,a{font:600 14px/1.25 system-ui,sans-serif;cursor:pointer;color:inherit;border:1px solid #445e6e;background:#15222d;border-radius:8px;padding:8px 11px;min-width:0;max-width:100%;min-height:36px}
+button:disabled{opacity:.45;cursor:default}
+a{color:var(--mint);text-decoration:none}
+button:hover,a:hover,button:focus-visible{border-color:var(--mint)}
+button[aria-pressed=true]{background:var(--mint);color:#10202a;border-color:var(--mint)}
+.box,figure{border:1px solid var(--line);background:#16232f;padding:14px;border-radius:12px;min-width:0}
+.grid,#blocks,#powers{display:grid;grid-template-columns:repeat(var(--cols,3),minmax(0,1fr));gap:12px;margin:12px auto}
+#liveFrames{--cols:4}
+#blocks,#powers{--cols:5}
+#blocks button{padding:9px 6px}
+#blocks button[aria-pressed=true]{background:#223d49;color:var(--mint)}
+.bars{display:flex;height:70px;align-items:end;gap:3px;margin:9px 0}
+.bars i{background:var(--mint);flex:1;border-radius:2px}
+#blocks button:first-child i{background:#8ab8d2}
+figure{text-align:center;border-top:3px solid var(--tone,var(--line))}
+figure b{color:var(--tone)}
+canvas{display:block;width:100%;max-width:256px;margin:9px auto 2px;image-rendering:pixelated}
+#paths canvas{image-rendering:auto;max-width:190px}
+#powers{margin:6px 0}
+#powers i{display:block;background:var(--line);height:6px;border-radius:2px}
+#powers i i{background:#8b9fb4}.good i i{background:var(--mint)!important}
+.seq{display:flex;justify-content:center;flex-wrap:wrap;gap:3px;margin:10px auto}
+.seq b{background:#233643;min-width:19px;font-size:14px;padding:3px;color:var(--tone)}
+.seq b.on{background:var(--mint);color:#10202a}
+#seek{width:100%;padding:0;margin:0;accent-color:var(--mint)}
+#play{min-width:66px}
+.scroll{overflow:auto}
+table{border-collapse:collapse;width:100%;font-size:14px;white-space:nowrap}
+th,td{padding:7px 10px;text-align:right;border-bottom:1px solid var(--line)}
+th:first-child,td:first-child{text-align:left}th{color:var(--soft)}
+.md{font-size:13px;letter-spacing:.09em}
+#rooms{display:grid;grid-template-columns:repeat(24,1fr);gap:3px;margin:9px 0}
+#rooms button{padding:3px 1px;font-size:12px;min-height:26px;background:#243746}
+#rooms .gain{background:#285c4e}#rooms .loss{background:#6c3039}#rooms .miss{background:#534664}
+#rooms button[aria-pressed=true]{background:var(--mint)}
+footer{font-size:14px;padding-top:8px;border-top:1px solid var(--line)}
+@media(max-width:870px){
+ #rooms{grid-template-columns:repeat(12,1fr)}
+ #liveFrames{--cols:2}.grid,#blocks,#powers{gap:6px}
+ figure,.box{padding:8px}.bars{gap:1px}
+}
+@media(max-width:640px){
+ body,figure b{font-size:14px}nav,.row,.spread{gap:4px}
+ button,select,a{font-size:13px;padding:6px}#blocks button{font-size:11px;padding:4px 1px}#blocks small{font-size:11px}
+ #rooms{grid-template-columns:repeat(8,1fr)}
+ #paths{--cols:1}figure{padding:5px}
+ #powers,#powers b{font-size:12px}.bars{height:47px}
+}
+[hidden]{display:none!important}
+#blocks i:nth-child(odd){background:#96bbff}
+#blocks i:nth-child(even){background:var(--mint)}
+.bars{gap:1px}
+#blocks small{display:block}
+.gold,.seq b.gold{color:#ffd084}
+.seq b.gold{border-bottom:3px solid #ffd084}
+.seq b.gold.on{color:var(--bg);background:#ffd084}
+.seq b{cursor:pointer}
+#paths .seq b{cursor:default}
+#scores{margin:8px 0}
+#live .box:first-child{margin-top:9px}
+#examples{margin:8px 0}
+#outcomes{margin-top:18px}
+@media(max-width:720px){.bars{gap:0;height:42px}#blocks small{font-size:10px}#blocks button{padding:7px 0}}
+</style>
+<main>
+<header class="spread">
+ <div><strong class="md">VM 00466 &nbsp; / &nbsp; CONTINUAL LEARNING</strong><h1>Do random moves preserve wall predictions?</h1></div>
+ <a href="videos/forecast.mp4">Watch the video ↗</a>
+</header>
+<p>After 12,000 shared decisions, one student kept choosing its own moves. The other had 5% of decisions replaced by random directions. Each continued learning from the simulator and its own slowly updated teacher.</p>
+<nav><button id="wallTab">Wall forecasts</button><button id="testTab">Frozen routes</button><button id="liveTab">Random moves in play</button></nav>
+<section id="live">
+ <div class="box">
+  <div class="spread"><h2>Clicks per 1,000 decisions</h2><b id="total"></b></div>
+  <div id="blocks"></div>
+  <small>Each pair of bars compares <b style="color:#96bbff">0% on the left</b> with <strong>5% on the right</strong>. Choose a 12k block for live examples from the 5% run.</small>
+  <p id="range"></p>
+ </div>
+ <div class="spread"><h2>Selected games</h2><div id="games" class="row"></div></div>
+ <div class="spread" style="margin-top:14px">
+  <div class="row"><button id="play">Play</button><button id="prev" aria-label="Previous move">‹</button><button id="next" aria-label="Next move">›</button>
+   <select id="speed" aria-label="Playback speed"><option value="1300">Slow</option><option value="620" selected>1×</option><option value="300">2×</option><option value="130">5×</option></select>
+   <b id="position"></b>
+  </div><strong id="move"></strong>
+ </div>
+ <input id="seek" type="range" min="1" value="1" aria-label="Move in game">
+ <div id="liveFrames" class="grid"></div>
+ <div id="steps"></div><div id="powers"></div>
+ <p>Numbers sum the 64 raw pixels in each proposed square. Green marks the brightest. <b class="gold">Amber</b> marks a random direction, even when it matches the proposal. Click any letter to revisit that move. Full games can cross a block boundary. The simulator shows the board before any reset.</p>
+ <div class="box"><h2>Live decisions in both runs</h2><div class="scroll" id="stats"></div>
+ <p>Only the student plays live. Each block ends at the same decision count. The players reach different mazes as their routes diverge. The 5% run receives no interventions in the shared first block.</p></div>
+</section>
+<section id="frozen">
+ <div class="box">
+  <div class="spread">
+    <div class="row"><button id="Student">Student</button><button id="Teacher">Teacher</button></div>
+    <div class="row"><small>After training decisions</small><div id="ticks" class="row"></div></div>
+  </div>
+  <div class="scroll" id="scores"></div>
+  <small>Frozen tests use no injections. Shortest includes the click. Wall and legal move count exact boards after a supplied direction. All five requires correct boards after all five opening commands. Red scores miss the retention thresholds.</small>
+ </div>
+ <div class="spread">
+  <div class="row"><button id="back" aria-label="Previous case">‹</button><select id="case" aria-label="Test case"></select><button id="more" aria-label="Next case">›</button><b id="note"></b></div>
+  <button id="switch"></button>
+ </div>
+ <div id="wall">
+  <div id="images" class="grid"></div>
+  <p>Both predictors see the same command into an internal wall. The cursor should stay still. We check all 36 tiles, excluding the lights. This command is independent of the move each predictor would have chosen.</p>
+  <div class="box"><div class="spread"><h2>One wall command across checkpoints</h2><div id="examples" class="row"></div></div>
+  <div class="scroll" id="timeline"></div>
+  <p>Choose an outcome above to jump to the first matching case at this checkpoint. A gain means only the 5% run predicted the correct board. A loss means only the 0% run did.</p></div>
+ </div>
+ <div id="test" hidden>
+  <div id="paths" class="grid"></div>
+  <p>Each line traces real moves from the square to the dot. The white ring is the goal. Each predictor has up to 32 decisions. Blocked moves leave the cursor in place.</p>
+  <div class="box">
+   <h2>All 288 test mazes</h2>
+   <p id="changes"></p><div id="rooms"></div>
+  </div>
+ </div>
+</section>
+<footer>Lights run left to right in the order Up, Down, Left, Right, Click. The cross marks the cursor. Gray tiles are walls. Use ← and → to step through moves or test cases.</footer>
+</main>
+<script id="payload" type="application/json">__PAYLOAD__</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id),d=JSON.parse($("payload").textContent),fmt=n=>n.toLocaleString("en-US");
+const cell=c=>String.fromCharCode(65+c%6)+(1+Math.floor(c/6)),on=(e,ok)=>e.setAttribute("aria-pressed",String(ok));
+const button=(id,text,fn)=>{const b=document.createElement("button");b.textContent=text;b.onclick=fn;$(id).append(b);return b};
+const symbols="UDLRC",table=(titles,rows)=>"<table>"+[titles,...rows].map((row,j)=>"<tr>"+row.map(x=>j?"<td>"+x+"</td>":"<th>"+x+"</th>").join("")+"</tr>").join("")+"</table>";
+const seq=(aa,k,f)=>'<div class="seq">'+aa.map((a,j)=>'<b class="'+(k===j?"on ":"")+(f&&f[j]>=0?"gold":"")+'">'+symbols[a]+'</b>').join("")+"</div>";
+let mode,block=4,game,step=0,clock=null,room=0,wall=0,tick=60000,arm="Student",stamp=0;
+const score=(a,t=tick)=>d.results[a][arm][t];
+const tag=a=>'<b style="color:'+d.colors[a]+'">'+a+'</b>';
+function save(hash){try{history.replaceState(null,"","#"+hash)}catch(_){}}
+function stop(){clearInterval(clock);clock=null;$("play").textContent="Play"}
+function tab(name){
+ stop();mode=name;stamp++;
+ for(const k of ["live","test","wall"]){$(k).hidden=k!==name;on($(k+"Tab"),name===k)}
+ $("frozen").hidden=name==="live"
+}
+function draw(id,src,labels){
+ const token=++stamp,node=$(id);
+ node.innerHTML=labels.map(([name,row,caption])=>'<figure><b>'+name+'</b><canvas width="64" height="64"></canvas><small>'+caption+'</small></figure>').join("");
+ const im=new Image();
+ im.onload=()=>{if(token===stamp)node.querySelectorAll("canvas").forEach((c,j)=>c.getContext("2d").drawImage(im,0,64*labels[j][1],64,64,0,0,64,64))};
+ im.src="data:image/png;base64,"+src
+}
+function live(i){
+ tab("live");
+ const find=k=>d.games.find(g=>g.offset<=k&&g.offset+g.n>k);
+ if(!find(i))i=Object.values(d.chunks[4].picks)[0];
+ game=find(i);step=i-game.offset;block=Math.floor(i/12000);
+ const r=d.chunks[block];
+ $("games").replaceChildren();
+ for(const [label,t] of Object.entries(r.picks))button("games",label,()=>live(t));
+ Array.from($("blocks").children).forEach((e,j)=>on(e,block===j));
+ $("range").textContent=fmt(12000*block+1)+"–"+fmt(12000*block+12000)+" decisions   ·   "+r.forced+" supplied   ·   "+r.changed+" changed the proposal   ·   "+r.forced_wall+" hit internal walls";
+ frame()
+}
+function frame(){
+ const g=game,k=step,a=g.actions[k],p=g.proposed[k],forced=g.forced[k]>=0,start=4*k,end=g.hit[k]||g.timeout[k],ok=g.exact[k];
+ $("seek").max=g.n;$("seek").value=k+1;$("prev").disabled=!k;$("next").disabled=k===g.n-1;
+ $("position").textContent="Maze "+fmt(g.maze)+" · Move "+(k+1)+" / "+g.n;
+ $("move").className=forced?"gold":"";
+ $("move").textContent="Decision "+fmt(g.offset+k+1)+" · "+(forced?"Random ":"Student ")+d.words[a]+" · "+g.kinds[k]+(g.timeout[k]?" · Timeout":"");
+ draw("liveFrames",g.pixels,[["Proposal",start,"Brightest · "+d.words[p]],[(forced?'<span class="gold">Random direction</span>':"Issued command"),start+1,d.words[a]+(forced&&a===p?" · Agreed":" · From "+cell(g.cells[k]))],
+  ["Predicted result",start+2,end?"Unscored at reset":ok?"Board correct":"Board error"],["Real result",start+3,"Cursor "+cell(g.result[k])+" · Goal "+cell(g.goal)]]);
+ $("steps").innerHTML=seq(g.actions,k,g.forced);
+ $("steps").querySelectorAll("b").forEach((e,j)=>{e.onclick=()=>jump(j);e.title="Decision "+fmt(g.offset+j+1)});
+ $("powers").innerHTML=g.powers[k].map((n,j)=>'<div class="'+(j===p?"good":"")+'"><div class="spread">'+d.words[j]+" <b>"+fmt(n)+'</b></div><i><i style="width:'+n/163.2+'%"></i></i></div>').join("");
+ Array.from($("games").children).forEach((e,j)=>on(e,g.offset+k===Object.values(d.chunks[block].picks)[j]));
+ save("live/"+(g.offset+k+1))
+}
+function jump(k){stop();step=Math.max(0,Math.min(k,game.n-1));frame()}
+function play(){
+ stop();if(step===game.n-1)jump(0);$("play").textContent="Pause";
+ clock=setInterval(()=>{step++;frame();if(step===game.n-1)stop()},Number($("speed").value))
+}
+function path(el,r,cells,color){
+ const g=el.getContext("2d"),x=k=>20+(k%6)*40,y=k=>20+Math.floor(k/6)*40;
+ for(let k=0;k<36;k++){g.fillStyle=r.walls.includes(k)?"#657886":"#233643";g.fillRect(x(k)-18,y(k)-18,36,36)}
+ g.strokeStyle=color;g.lineWidth=6;g.lineJoin="round";g.beginPath();
+ for(const k of cells)g.lineTo(x(k),y(k));
+ g.stroke();g.beginPath();g.strokeStyle="#fff";g.lineWidth=4;g.arc(x(r.goal),y(r.goal),16,0,2*Math.PI);g.stroke();
+ g.fillStyle=color;g.fillRect(x(cells[0])-7,y(cells[0])-7,14,14);
+ g.beginPath();g.arc(x(cells.at(-1)),y(cells.at(-1)),10,0,2*Math.PI);g.fill()
+}
+function tests(w){
+ const j=w?wall:room;
+ tab(w?"wall":"test");
+ Array.from($("ticks").children).forEach((e,i)=>on(e,d.ticks[i]===tick));
+ for(const a of d.arms)on($(a),arm===a);
+ $("scores").innerHTML=table([arm,...d.fields.map(x=>x[1])],d.runs.map(a=>[tag(a)+" branch",...d.fields.map(([key,label,n])=>{
+  const v=score(a)[key];return '<span class="'+(v<d.limits[key]?"bad":"")+'">'+v+" / "+n+"</span>"
+ })]));
+ const options=w?d.tests:d.boards;
+ $("case").replaceChildren();
+ options.forEach((r,i)=>$("case").add(new Option(w?"#"+(i+1)+" · Maze "+(r.room+1)+" · "+d.words[r.action]:"Maze "+(i+1),i)));
+ $("case").value=j;$("back").disabled=!j;$("more").disabled=j===options.length-1;
+ if(w)collision();else routes();
+ save(mode+"/"+tick+"/"+(j+1)+"/"+arm)
+}
+function routes(){
+ const q=d.boards[room],id=d.tests.findIndex(v=>v.room===room);
+ $("note").textContent=cell(q.start)+" → "+cell(q.goal)+" · Minimum "+(q.length+1)+" decisions";
+ $("switch").hidden=id===-1;$("switch").textContent="See wall test";$("switch").onclick=()=>{wall=id;tests(true)};
+ $("paths").replaceChildren();
+ for(const a of ["Shared 12k",...d.runs]){
+  const r=(a==="Shared 12k"?score("0%",12000):score(a)).routes[room],el=document.createElement("figure"),tone=d.colors[a]||"#c6d9e8";
+  el.style.setProperty("--tone",tone);
+  el.innerHTML='<div class="spread"><b>'+a+"</b>"+(r.hit?"Clicked in "+r.hit:"Timed out")+'</div><canvas width="240" height="240"></canvas>'+seq(r.actions,-1);
+  $("paths").append(el);path(el.querySelector("canvas"),q,r.cells,tone)
+ }
+ const ids=score("5%").routes.map((r,i)=>score("0%").routes[i].hit?r.hit?"both":"loss":r.hit?"gain":"miss");
+ $("changes").innerHTML=["both","gain","loss","miss"].map((v,i)=>'<span style="color:'+["#afc3d4","#63e4bd","#ffada2","#d9b4ff"][i]+'">'+ids.filter(c=>c===v).length+" "+["both solved","only 5%","only 0%","both timed out"][i]+"</span>").join(" · ");
+ Array.from($("rooms").children).forEach((e,i)=>{on(e,i===room);e.className=ids[i];e.title="Maze "+(i+1)+" · "+ids[i]})
+}
+function groups(){
+ const rows={"Gained":[],"Lost":[],"Both correct":[],"Both wrong":[]};
+ const old=score("0%").correct;
+ score("5%").correct.forEach((v,i)=>rows[old[i]?v?"Both correct":"Lost":v?"Gained":"Both wrong"].push(i));
+ return rows
+}
+function collision(){
+ const r=d.tests[wall],start=d.boards[r.room].start;
+ const status=(a,t)=>score(a,t).correct[wall]?'<b class="good">Correct</b>':'<b class="bad">Error</b>';
+ $("note").textContent="From "+cell(start)+" into wall "+cell(r.blocked);
+ $("switch").hidden=false;$("switch").textContent="See routes";$("switch").onclick=()=>{room=r.room;tests(false)};
+ draw("images",d.pixels[wall],[["Simulator",0,"Cursor stays on "+cell(start)],...d.runs.map(a=>[tag(a)+" branch",score(a).row,status(a,tick)])]);
+ $("timeline").innerHTML=table([arm,...d.ticks.map(fmt)],d.runs.map(a=>[tag(a),...d.ticks.map(t=>status(a,t))]));
+ $("examples").replaceChildren();
+ for(const [label,ids] of Object.entries(groups())){
+  const b=button("examples",label+" · "+ids.length,()=>browse(ids[0]));b.disabled=!ids.length;on(b,ids.includes(wall))
+ }
+}
+function browse(i){
+ if(mode==="live")jump(i);
+ else if(mode==="test"){room=Math.max(0,Math.min(i,d.boards.length-1));tests(false)}
+ else{wall=Math.max(0,Math.min(i,d.tests.length-1));tests(true)}
+}
+function move(n){browse(n+(mode==="live"?step:mode==="test"?room:wall))}
+function link(){
+ const [name,t,j,a]=location.hash.slice(1).split("/"),id=+j-1;
+ if(name==="live"){live(Number.isInteger(+t)?+t-1:undefined);return}
+ arm=d.arms.includes(a)?a:"Student";
+ tick=d.ticks.includes(+t)?+t:60000;
+ mode=name==="test"?name:"wall";
+ browse(Number.isInteger(id)?id:mode==="test"?0:groups().Gained[0]||0)
+}
+const max=Math.max(...[...d.chunks,...d.baseline].flatMap(r=>r.bars));
+d.chunks.forEach((r,i)=>{
+ const old=d.baseline[i],b=button("blocks","",()=>live(Object.values(r.picks)[0]));
+ b.innerHTML=(12*i)+"–"+(12*i+12)+'k<div class="bars">'+r.bars.map((v,j)=>[old.bars[j],v].map((n,k)=>'<i title="'+(12*i+j+1)+'k · '+d.runs[k]+' · '+n+' clicks" style="height:'+100*n/max+'%"></i>').join("")).join("")+'</div><small>'+old.clicks+' / '+r.clicks+'</small>'
+});
+$("total").innerHTML=tag("0%")+" · "+fmt(d.baseline.slice(1).reduce((s,v)=>s+v.clicks,0))+" &nbsp; "+tag("5%")+" · "+fmt(d.chunks.slice(1).reduce((s,v)=>s+v.clicks,0))+" clicks after 12k";
+$("stats").innerHTML=table(["Block","Run","Clicks","Shortest","Timeouts","Wall attempts","Stalls","Injected","Changed","Injected walls"],d.chunks.flatMap((v,i)=>[d.baseline[i],v].map((r,j)=>[12*i+"–"+(12*i+12)+"k",tag(d.runs[j]),r.clicks,r.shortest,r.timeouts,r.wall,r.stalls,r.forced||0,r.changed||0,r.forced_wall||0])));
+d.ticks.forEach(t=>button("ticks",fmt(t),()=>{tick=t;tests(mode==="wall")}));
+d.boards.forEach((r,i)=>button("rooms",i+1,()=>browse(i)));
+for(const a of d.arms)$(a).onclick=()=>{arm=a;tests(mode==="wall")};
+$("play").onclick=()=>clock?stop():play();$("speed").onchange=()=>{if(clock)play()};
+$("seek").oninput=e=>jump(+e.target.value-1);$("case").onchange=e=>browse(+e.target.value);
+$("prev").onclick=$("back").onclick=()=>move(-1);$("next").onclick=$("more").onclick=()=>move(1);
+$("liveTab").onclick=()=>live(game?game.offset+step:undefined);
+$("testTab").onclick=()=>tests(false);$("wallTab").onclick=()=>tests(true);
+window.addEventListener("keydown",e=>{
+ if(["INPUT","SELECT"].includes(e.target.tagName))return;
+ if(["ArrowLeft","ArrowRight"].includes(e.key)){e.preventDefault();move(e.key==="ArrowLeft"?-1:1)}
+});
+document.addEventListener("visibilitychange",()=>{if(document.hidden)stop()});
+window.addEventListener("hashchange",link);link()
+</script>
+</html>

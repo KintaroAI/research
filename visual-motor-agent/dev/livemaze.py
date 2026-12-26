@@ -83,10 +83,12 @@ def transition(state, action, step, replacement):
     return actual, replacement if hit or timeout else actual, hit, timeout
 
 
-def labels(reset):
+def labels(reset, injected=None):
     """Last 17 events. The later target ends at the current command, before its result."""
     require(reset.shape == (17,), 'Expected one new command and 16 complete pairs')
-    return train.valid_targets(np.zeros(17, dtype=bool), reset)[0]
+    if injected is None:
+        injected = np.zeros(17, dtype=bool)
+    return train.valid_targets(injected, reset)[0]
 
 
 class Predictor:
@@ -113,7 +115,13 @@ class Predictor:
         return prediction[0, 0].cpu().numpy()
 
 
-def play(plan, predict, update=None, count=N):
+def play(plan, predict, update=None, count=N, *, forced=None):
+    """An optional precommitted direction replaces the proposal before the result query."""
+    if forced is None:
+        forced = np.full(count, -1, np.int8)
+    require(forced.shape == (count,) and forced.dtype == np.int8
+            and ((forced >= -1) & (forced < 4)).all(), 'Invalid direction schedule')
+    injected = forced >= 0
     starts, lamps = plan['starts'], plan['lights']
     before = np.empty((count, 3), np.int64)
     actual, after = np.empty_like(before), np.empty_like(before)
@@ -133,7 +141,8 @@ def play(plan, predict, update=None, count=N):
         history = film[h:h+24]
         histories.update(history)
         policy[i] = predict(history)
-        a = actions[i] = eight.actions(policy[i])
+        proposal = eight.actions(policy[i])
+        a = actions[i] = forced[i] if injected[i] else proposal
         film[h+24] = maze.frame(state, a, light)
         issued = film[h+1:h+25]
         histories.update(issued)
@@ -150,7 +159,7 @@ def play(plan, predict, update=None, count=N):
         else:
             k += 1
         if update is not None and i >= train.WARM:
-            update(i+1, film[h-8:h+25], labels(reset[i-16:i+1]))
+            update(i+1, film[h-8:h+25], labels(reset[i-16:i+1], injected[i-16:i+1]))
         if (i+1) % 1000 == 0:
             print(i+1, 'games', j, 'clicks', hit.sum(), 'timeouts', timeout.sum(), flush=True)
     return dict(before=before, actual=actual, after=after, game=game, step=step, actions=actions,

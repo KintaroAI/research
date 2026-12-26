@@ -33,10 +33,12 @@ def validate(plan, omitted):
     return d, lengths
 
 
-def reconstruct(plan, data):
-    """Verify the path under the read-out greedy commands, including timeout jumps."""
+def reconstruct(plan, data, forced=None):
+    """Verify executed actions after any interventions, including timeout jumps."""
     actions = test.choose(data['policy'])
-    exact(data['actions'], actions, 'greedy')
+    if forced is not None:
+        actions = np.where(forced >= 0, forced, actions)
+    exact(data['actions'], actions, 'executed commands')
     before = data['before']
     actual, hit, wall = world.step(before, actions)
     exact(data['actual'], actual, 'attempted outcome')

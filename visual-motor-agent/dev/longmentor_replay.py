@@ -16,13 +16,21 @@ from priming_audit import require
 from ratecontrol_check import exact
 
 
-def replay(out, previous, vision):
+def replay(out, previous, vision, interventions=False):
     prior = restore(previous)
     plan = load(out/'mazes.npz')
     data = load(out/'Student.npz')
-    film, _ = reconstruct(plan, data)
+    if interventions:
+        from randommoves import schedule
+        forced = schedule()
+        saved_moves = load(out/'injections.npz')
+        exact(forced, saved_moves['forced'], 'random direction schedule')
+        exact(choose(data['policy']), saved_moves['proposed'], 'unmodified proposals')
+    else:
+        forced = np.full(STOP, -1, np.int8)
+    film, _ = reconstruct(plan, data, forced)
     work = load(out/"learning.npz")
-    labels = readout(np.zeros(STOP, bool), data["hit"] | data["timeout"])
+    labels = readout(forced >= 0, data["hit"] | data["timeout"])
     exact(work["valid"], labels[START-live.train.WARM:], "resumed masks")
     losses = np.column_stack((work['losses'], work['disagreement']))
     folder = out/'demo/optimizer'
@@ -41,7 +49,11 @@ def replay(out, previous, vision):
                 changed += int(np.count_nonzero(error))
                 maximum = max(maximum, int(error.max()))
                 if key == 'policy':
-                    require(choose(prediction) == data['actions'][i], 'Different executed command')
+                    proposal = choose(prediction)
+                    if interventions:
+                        require(proposal == saved_moves['proposed'][i], 'Different proposal')
+                    action = forced[i] if forced[i] >= 0 else proposal
+                    require(action == data['actions'][i], 'Different executed command')
             inputs = torch.from_numpy(film[2*i-8:2*i+25])
             loss = model.pair(inputs, torch.from_numpy(work['valid'][i-START]))
             exact(loss.cpu().numpy(), losses[i-START], 'training objective')
@@ -58,6 +70,7 @@ def replay(out, previous, vision):
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--interventions', action='store_true')
     for name in ('out', 'previous', 'vision'):
         parser.add_argument('--'+name, type=Path, required=True)
     torch.use_deterministic_algorithms(True)
