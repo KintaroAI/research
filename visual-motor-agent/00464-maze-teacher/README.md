@@ -1,6 +1,6 @@
 # 00464 · Can a moving teacher prevent the maze player from forgetting?
 
-**Complete, pending tag · 2026-12-26.** [Plan](../tasks/00479-maze-teacher.md) · [Reproduce](Makefile)
+**Complete · 2026-12-26.** Source `exp/vm-00464` · [Plan](../tasks/00479-maze-teacher.md) · [Reproduce](Makefile)
 
 **The student clicked 746 targets in 12,000 decisions, compared with 172 when it learned alone and 718 with learning off.** The student kept playing through the final block of 1,000 decisions and clicked 63 targets there. Its teacher never chose a move during training.
 
@@ -54,7 +54,7 @@ Both models changed. On the 288 starting histories the student chose a different
 
 Both began with the [vm453](../00453-wall-moves/README.md) million-decision weights. The student resumed the saved Adam moments and 999,984 update clock. Its 2,699,200 weights learned at 0.00003. The teacher had its own copy of the same weights with gradients disabled. They shared frozen vm451 vision.
 
-The student saw 24 actual frames, forecast eight, and chose the brightest command square in its first forecast. We inserted the chosen command on the old board, queried the predictor for the result, and gave the real board back to the student. The first 16 decisions filled the training window. Each subsequent decision supplied one update from two overlapping windows, one predicting a command first and one predicting a result first. Grounded losses used the executed commands and observed boards. Immediate frames had weight four. Targets stopped before random replacements, with only complete four-frame groups used for the latent loss.
+The student saw 24 actual frames, forecast eight, and chose the brightest command square in its first forecast. We inserted the chosen command on the old board, queried the predictor for the result, and gave the real board back to the student. The first 16 decisions filled the training window. Each subsequent decision supplied one update from two overlapping windows, one predicting a command first and one predicting a result first. Grounded losses used the executed commands and observed boards. The first frame of each forecast had four times the weight in the pixel loss. Targets stopped before random replacements, with only complete four-frame groups used for the latent loss.
 
 The teacher saw the same histories. We added 0.571546 times the sum of the mean squared differences in forecast codes and decoded pixels. This covers both complete forecasts, including positions beyond the supervised prefix where there is no known board to copy. After each student update the teacher moved 0.01% toward the new student weights. No replay training, search, sampling, reward adjustment or other actor was used.
 
@@ -67,6 +67,8 @@ The two control runs and their evaluations came from the verified vm463 archive.
 These are open probes on one deterministic stream. The closed exam stayed sealed. We have evidence that the teacher prevented the repeated-action failure over these 12,000 decisions. We do not know how long the protection lasts as the teacher continues to change. The test also leaves open whether a fixed copy would work just as well.
 
 Run `make test run OUT=/tmp/vm464-copy` in this directory with the vm451, vm452, vm453 and vm463 archives available. The run includes the two GPU replay checks. [Training and evaluation](../dev/mazementor.py) · [Scoring](../dev/mazementor_scores.py) · [CPU checks](../dev/mazementor_verify.py) · [GPU replay](../dev/mazementor_replay.py) · [Viewer and video](../dev/mazementor_media.py) · [Settings](/home/user/data/research/visual-motor-agent/exp_00464/config.json) · [Archive hashes](/home/user/data/research/visual-motor-agent/exp_00464/SHA256RESULT)
+
+A [clean copy of the tag](/home/user/data/research/visual-motor-agent/exp_00464/tag-verification.log) passed 126 tests, the media tests and independent CPU checks. It regenerated the 12,000-decision student run, replayed the first and last 500 updates, and repeated all ten frozen evaluations. Trajectories, weights, scores, replay page, figure and video matched byte for byte.
 
 ## Next
 
