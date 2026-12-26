@@ -1,6 +1,6 @@
 # 00471 · Can dreams teach the student to take shorter routes?
 
-**Complete, pending tag · 2026-12-26.** [Plan](../tasks/00486-dream-lessons.md) · [Reproduce](Makefile)
+**Complete · 2026-12-26.** Source `exp/vm-00471` · [Plan](../tasks/00486-dream-lessons.md) · [Reproduce](Makefile)
 
 **Dream lessons produced six more shortest finishes, but the student lost ground on wall prediction.** Both students solved all 288 open mazes. With dreams the student took a shortest route on 248 instead of 242 and stalled six times instead of eleven. It also took 15 more decisions in total and predicted 18 fewer wall contacts correctly. This missed the planned requirement to preserve wall prediction.
 
@@ -69,6 +69,8 @@ We also kept a separate copy of the 12k teacher frozen for imagination. The [mid
 The two live histories can diverge as soon as a learned change affects a command. This is one continuation on a familiar open benchmark. The target detector and lamp objective are specific to this game. This test does not isolate the effects of extra command practice, the search procedure and the reliability of the frozen teacher. The closed exam stayed sealed.
 
 [Independent checks](../dev/dreamlesson_verify.py) reconstructed every live history, dream input, selection and score in the main comparison. All 80 sampled dream forecasts and 142 sampled frozen forecasts matched within one gray level. [Replaying the first and last 500 updates](../dev/dreamlesson_replay.py) reproduced predictions, loss terms, Adam and moving teacher exactly, including 30 and 35 lessons respectively. The gallery shows 128 selected training histories and all 288 mazes. The direct-branch check above reads the student's opening direction on the seven one-move detours in the stored dream pixels.
+
+A [clean copy of the tag](/home/user/data/research/visual-motor-agent/exp_00471/tag-verification.log) passed 173 tests, the media tests and independent CPU checks. It repeated all 12,000 updates and the frozen evaluation. Weights, dreams, actions, scores, viewer, figure and video matched byte for byte.
 
 ## Next
 
