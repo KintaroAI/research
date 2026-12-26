@@ -1,6 +1,6 @@
 # 00465 · Does a moving teacher protect maze skills for 60,000 decisions?
 
-**Complete, pending tag · 2026-12-26.** [Plan](../tasks/00480-long-mentor.md) · [Reproduce](Makefile)
+**Complete · 2026-12-26.** Source `exp/vm-00465` · [Plan](../tasks/00480-long-mentor.md) · [Reproduce](Makefile)
 
 **Both Transformers kept navigating. Both lost much of their ability to predict wall collisions.** With learning off at 60k, the student solved 287 of 288 open mazes and the teacher solved all 288. When we supplied a direction into an internal wall, the student predicted the whole resulting board correctly on 200 of 387 attempts and the teacher on 244. Both started at 363.
 
@@ -68,6 +68,8 @@ The frozen and unassisted controls from vm463 ended at 12,000 decisions. All lat
 The [independent CPU check](../dev/longmentor_verify.py) verified the ordered layout and lamp schedule, excluded demonstration and held layouts, the original 12,000 decisions, all live histories and target masks, sampled losses, and the frozen scores. The [GPU check](../dev/longmentor_replay.py) restored the models before decisions 12,001 and 59,501. Each replay covered 500 updates and checked the teacher update separately from the captured training graph. Commands, forecast pixels, losses, Adam state and both sets of weights matched exactly.
 
 Run `make test run OUT=/tmp/vm465-copy` in this directory with the vm451, vm452, vm453, vm463 and vm464 archives available. [Settings](/home/user/data/research/visual-motor-agent/exp_00465/config.json) · [Continuation](../dev/longmentor.py) · [Learning rule](../dev/mazementor.py) · [Scoring](../dev/longmentor_scores.py) · [Viewer and video](../dev/longmentor_media.py) · [Archive hashes](/home/user/data/research/visual-motor-agent/exp_00465/SHA256RESULT)
+
+A [clean copy of the tag](/home/user/data/research/visual-motor-agent/exp_00465/tag-verification.log) passed 141 tests, the media tests and independent CPU checks. It regenerated the 48,000-decision continuation, replayed the first and last 500 new updates, and repeated all eight new frozen evaluations. Trajectories, weights, scores, replay page, figure and video matched byte for byte.
 
 ## Next
 
