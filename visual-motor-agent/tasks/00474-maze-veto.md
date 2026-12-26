@@ -1,0 +1,5 @@
+# Task 00474 · Can an imagined wall stop a bad move?
+
+Use the exact 288 open vm453 starts, 32 decisions, 1M Transformer and paired vm451 codec. Freeze both. Compare the original greedy policy against one veto. If the brightest command is a direction and its imagined cursor stays at the current location, execute the second brightest command instead. Do this once per decision. Keep a missing or ambiguous prediction distinct from a confident standstill. Never veto a click. Read only the current board pixels and the forecast before choosing. Show the real result to both policies after each decision.
+
+Count clicks, shortest solutions, timeouts, collisions, repeats, forecast accuracy and paired gains and losses. Check mistaken vetoes of legal moves and what replaced rejected commands. Reproduce greedy against vm453. Use the same starts throughout the planning series. These are exploratory comparisons on familiar open tests with a high ceiling. No closed exam. Save trajectories, report and video.

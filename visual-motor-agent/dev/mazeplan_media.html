@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Planning with real feedback</title>
+<style>
+__STYLE__
+main{max-width:1510px}
+#arms,#cases{row-gap:5px}
+#arms label{font-weight:650}
+#left,#right{min-width:130px}
+#cases{margin:14px 0}
+#cases button{font-size:13px}
+#stats{margin-bottom:10px}
+#stats>div{background:#14202b;border-left:3px solid var(--amber);padding:9px}
+#stats>div+div{border-color:var(--blue)}
+#stats b{font-size:16px}
+#bar{margin:12px 0}
+#breakdown{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#breakdown>section{padding:12px 14px;min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:12px}
+#breakdown p{font-size:13px;margin-top:7px}
+#breakdown table{min-width:0;line-height:1.45;font-size:13px}
+#breakdown h2{font-size:15px}
+#breakdown th,#breakdown td{padding:6px 8px}
+#breakdown td:nth-child(3),#breakdown th:nth-child(3){text-align:left;min-width:115px}
+#breakdown th,#breakdown tr.muted{color:var(--soft)}
+#breakdown th,#breakdown td:last-child{white-space:nowrap}
+#breakdown tr.chosen{background:#203b40;font-weight:660}
+#breakdown tr.chosen td:first-child{color:var(--mint)}
+#breakdown tr.suggested td:first-child{font-weight:660;color:var(--amber)}
+#breakdown td span{display:inline-block;white-space:nowrap;margin-right:8px}
+#breakdown small{color:var(--soft);display:block}
+#matrix.live span{font-size:11px}
+#matrix .wall{background:#533731}
+#matrix strong.override{border-bottom:2px solid var(--amber)}
+#matrix strong{border-bottom:2px solid transparent}
+#outcomes{font-size:15px}
+#explain{margin:9px 0}
+#summary table{min-width:920px}
+#summary p{max-width:100ch}
+#summary tr.chosen{background:#1c303e}
+#summary td:first-child{font-weight:650}
+#cards.six article:nth-child(1){border-left:2px solid var(--amber)}
+#cards.six article:nth-child(4){border-left:2px solid var(--blue)}
+#cards.six{margin-top:10px}
+@media(max-width:1100px){
+ #breakdown{grid-template-columns:1fr}
+ #bar button{padding:7px}
+}
+@media(max-width:680px){
+ #left,#right{min-width:0}
+ #stats>div{grid-template-columns:56px 1fr;gap:9px;padding:6px}
+ #stats b{font-size:13px}
+ #cards.six .frame{max-width:122px}
+ #cards.six{gap:4px}
+ #cards.six article{padding:7px 4px}
+ #cards.six h2,#cards.six b{font-size:12px}
+ #breakdown>section{padding:9px}
+ #breakdown table{min-width:370px}
+ #breakdown th,#breakdown td{padding:4px 6px}
+ #legend{font-size:12px}
+}
+</style>
+<main>
+<header class="spread">
+<div><div id="banner" class="eyebrow"></div><h1 id="title"></h1></div>
+<div class="row" id="arms">
+<label class="amber">A <select id="left"></select></label>
+<button id="swap" aria-label="Swap policies">⇄</button>
+<label class="blue">B <select id="right"></select></label>
+</div>
+</header>
+<p id="note">Both policies start in the same maze. Each chooses one command, receives the real board and plans again. Click the ring within 32 decisions.</p>
+<div class="spread">
+<div class="row">
+<label>Show <select id="filter"></select></label><label>Maze <select id="route"></select></label>
+<button id="another">Next maze ›</button></div>
+<small id="gallery"></small>
+</div>
+<div id="cases" class="row"></div>
+<div class="spread">
+<div class="row">
+<label>First image <select id="stage"><option value="chosen">Chosen command</option><option value="policy">Raw proposal</option></select></label>
+<label><input type="checkbox" id="marks" checked> Mark wrong cells</label>
+</div>
+<div class="row"><button id="split">First split</button><button id="override">Next override</button></div>
+</div>
+<div class="spread" id="bar">
+<div id="clock" class="row">
+<button id="play">Play</button><button id="prev" aria-label="Previous decision">‹</button>
+<button id="next" aria-label="Next decision">›</button>
+<select id="speed" aria-label="Time per decision"><option value="1600">Slow</option><option value="900" selected>1×</option><option value="450">2×</option><option value="225">4×</option></select>
+<span id="decision"></span><input id="slider" type="range" min="0" max="31" value="0" aria-label="Decision">
+</div><div id="move"></div>
+</div>
+<p id="loading" role="status">Opening saved frames…</p>
+<div id="cards" class="six"></div>
+<div id="stats"></div>
+<p id="explain"></p>
+<div id="breakdown"><section></section><section></section></div>
+<p id="legend">Light is the sum of the 64 pixels in each command square. Each imagined step shows its move, cursor and target in that order. Red means a predicted stall. A dash means the command was skipped. A question mark indicates an unreadable position. Each row stops at the first predicted hit.</p>
+<section class="box">
+<div class="spread"><h2>Commands actually taken</h2><p>Top row A · Bottom row B</p></div>
+<p><span class="mint">Exact board</span> · <span class="rose">Wrong board</span> · <span class="amber">Successful click</span> · Dark red background for a wall · Underline for an override</p>
+<div id="matrix" class="live"></div>
+</section>
+<details class="box" id="past">
+<summary>Inspect the 24 input frames</summary>
+<div class="row">
+<label>Policy <select id="side"><option value="0">A</option><option value="1">B</option></select></label>
+<label>Before <select id="phase"><option value="proposal">Proposing a command</option><option value="outcome">Predicting its result</option></select></label>
+</div>
+<p id="pastNote"></p><div id="inputs"></div>
+</details>
+<section class="box" id="summary">
+<h2>All 288 matched mazes</h2>
+<p id="outcomes"></p>
+<div id="scores" class="scroll"></div>
+<p>A shortest solution takes the fewest possible moves plus one click. Walls are internal obstacles. Repeats count the same direction immediately after a wall collision. An override changes the brightest command.</p>
+<p>Board accuracy compares all 36 cells after the chosen command. The terminal click has no score because the random replacement board is unknown. Forecast cost includes all computed steps, including any beyond a predicted hit.</p>
+<p id="claims"></p>
+</section>
+<footer>Each command lights one square. From left to right they mean Up, Down, Left, Right and Click. A cross marks the cursor, a ring marks the target and gray tiles mark walls. The maps trace real moves. The final board stays on screen after a successful click. Use the arrow keys to step through the replay.</footer>
+</main>
+<script id="payload" type="application/json">__PAYLOAD__</script>
+<script>
+__VIEWER__
+</script>
+<script>
+let route=0,arms=[d.arms[0],d.arms.at(-1)];
+const pair=()=>arms.join("_"),row=()=>d.rows[route],current=()=>"maze"+route;
+const tracks=(r=row())=>arms.map(name=>r.tracks[name]),end=()=>Math.max(...tracks().map(q=>q.actions.length))-1;
+const tint=j=>j?"blue":"amber",stamp=j=>(j?"B":"A")+" · "+d.names[arms[j]],step=q=>Math.min(t,q.actions.length-1);
+const delta=(a,b)=>a.actions.findIndex((x,k)=>x!==b.actions[k]);
+const overrides=q=>q.actions.flatMap((a,k)=>a===q.proposed[k]?[]:[k]);
+const pos=k=>k<0?"?":cell(k),previous=(q,k)=>k?q.truth[k-1]:row().history.at(-1);
+function populate(){
+ const filters=[["All",()=>true],["Different commands",(a,b)=>delta(a,b)>=0],["B gains a click",(a,b)=>!a.hit&&b.hit],
+  ["B loses a click",(a,b)=>a.hit&&!b.hit],["B faster",(a,b)=>a.hit&&b.hit&&a.hit>b.hit],
+  ["B slower",(a,b)=>a.hit&&b.hit&&a.hit<b.hit],["B overrides",(_,b)=>overrides(b).length],
+  ["B hits a wall",(_,b)=>b.kinds.includes("Wall")],["B times out",(_,b)=>!b.hit],
+  ["B board errors",(_,b)=>b.wrong.some((m,k)=>m&&b.hit!==k+1)],["Both time out",(a,b)=>!a.hit&&!b.hit]];
+ const menu=$("route"),filter=$("filter"),sel=Number(filter.value)||0;
+ filter.replaceChildren();menu.replaceChildren();
+ const ids=filters.map(([label,test],j)=>{
+   const ok=d.rows.flatMap((r,i)=>test(...tracks(r))?[i]:[]),opt=new Option(label+" ("+ok.length+")",j);
+   opt.disabled=!ok.length;filter.add(opt);return ok
+ });
+ filter.value=ids[sel].length?sel:0;const options=ids[Number(filter.value)];
+ if(!options.includes(route))route=options[0];
+ for(const i of options){const r=d.rows[i];menu.add(new Option(r.id+" · "+cell(r.start)+" → "+cell(r.goal)+" · "+r.length+" moves",i))}
+ menu.value=route;$("another").disabled=options.length<2;
+ $("cases").replaceChildren();$("cases").append("Examples for B");
+ const buttons=new Set();
+ for(const [label,[i,k]] of Object.entries(d.examples[pair()])){
+   if(buttons.has(i+":"+k))continue;
+   buttons.add(i+":"+k);button("cases",label,()=>jump(i+1,k))
+ }
+}
+function historyView(){
+ if(!$("past").open||loaded!==current())return;
+ const j=Number($("side").value),q=tracks()[j],k=step(q);
+ const seq=row().history.map(m=>[m]);
+ for(let n=0;n<k;n++)seq.push([previous(q,n),q.truth[n]],[q.truth[n]]);
+ if($("phase").value==="outcome")seq.push([previous(q,k),q.truth[k]]);
+ historyFrames(seq);
+ $("pastNote").textContent=stamp(j)+" · Decision "+(k+1)+" · Oldest first. Four frames per group. Only real feedback enters the next decision."
+}
+function routeWords(plan,old,goal){
+ if(!plan.length)return "—";
+ const words=[];
+ for(const [a,c,g] of plan){
+   const click=a===4&&old>=0&&old===goal,stop=a===4?!click:c>=0&&c===old;
+   const color=click?"mint":stop?"rose":c<0||old<0?"amber":"";
+   const label=click?"Click ✓":codes[a]+" "+pos(c)+" / "+pos(g);
+   words.push('<span class="'+color+'">'+label+'</span>');
+   if(click)break;
+   old=c;goal=g
+ }
+ return words.join("")
+}
+function branches(q,j,k){
+ const view=$("breakdown").children[j],values=q.values,chosen=q.actions[k],proposal=q.proposed[k];
+ const body=q.plans[k].map((plan,a)=>{
+   const key=chosen===a?"chosen":proposal===a?"suggested":plan.length?"":"muted";
+   const suffix=chosen===a?"Taken":proposal===a?"Proposed":"";
+   return '<tr class="'+key+'"><td>'+d.words[a]+'<small>'+suffix+'</small></td><td>'+fmt(q.powers[k][a])+'</td><td>'+
+      routeWords(plan,q.cells[k],row().goal)+'</td>'+(values?'<td>'+values[k][a].toFixed(5)+'</td>':'')+'</tr>'
+ }).join("");
+ view.innerHTML='<h2 class="'+tint(j)+'">'+stamp(j)+' · Decision '+(k+1)+'</h2><p>'+d.descriptions[arms[j]]+
+  '</p><div class="scroll"><table><thead><tr><th>Command</th><th>Light</th><th>Imagined path</th>'+
+  (values?'<th>Value</th>':'')+'</tr></thead><tbody>'+body+'</tbody></table></div>'
+}
+function cards(){
+ const policy=$("stage").value==="policy",r=row();
+ $("cards").replaceChildren();$("stats").replaceChildren();
+ tracks().forEach((q,j)=>{
+   const k=step(q),a=q.actions[k],b=q.proposed[k],hit=q.hit===k+1,bad=hit?-1:q.wrong[k];
+   const truth=q.truth[k],name=j?"B":"A",color=tint(j);
+   if(policy)frame(name+" · Proposal",color,[q.policy[k]],b,"Brightest square");
+   else frame(name+" · Chosen",color,[previous(q,k),truth],a,"Proposed "+d.words[b]);
+   frame("Forecast",color,[q.result[k]],q.read[k],forecast(q.cursor[k],bad),bad);
+   frame("Real result","mint",[truth],a,cursor(q.cells[k+1])+" · "+q.kinds[k]);
+   const event=hit?"Clicked in "+q.hit:k===31?"Timed out":d.words[a]+" · "+q.kinds[k];
+   const n=k+1-Number(hit),exact=q.wrong.slice(0,n).filter(x=>!x).length;
+   const final=q.hit?"finish in "+q.hit:"timeout",score=hit||k===31?"":" · "+final;
+   metric(r,q.cells.slice(0,k+2),stamp(j)+" · "+event,
+     cell(q.cells[k])+" → "+cell(q.cells[k+1])+" · "+exact+" / "+n+" exact"+score,color);
+   branches(q,j,k)
+ });
+ $("move").textContent="Target "+cell(r.goal)+" · Minimum "+(r.length+1)+" decisions";
+ $("explain").textContent=(policy?"The first frame shows the original proposal. The plan may replace its brightest command.":
+   "The chosen square appears on the old board.")+" The forecast always uses the command actually taken. The real result supplies the next observation.";
+ historyView()
+}
+function matrix(){
+ $("matrix").replaceChildren();
+ for(let k=0;k<=end();k++){
+   const b=button("matrix","",()=>seek(k)),labels=[];
+   b.innerHTML="<small>"+(k+1)+"</small>"+tracks().map((q,j)=>{
+    if(k>=q.actions.length)return "<strong>–</strong>";
+    const a=q.actions[k],color=q.hit===k+1?"amber":q.wrong[k]?"rose":"mint";
+    const flags=(q.kinds[k]==="Wall"?" wall":"")+(a!==q.proposed[k]?" override":"");
+    labels.push(stamp(j)+" · "+d.words[a]+" · "+q.kinds[k]+" · "+(q.hit===k+1?"Click unscored":mismatch(q.wrong[k])));
+    return '<strong class="'+color+flags+'">'+arrows[a]+'</strong>'
+   }).join("");
+   b.title="Decision "+(k+1)+" · "+labels.join(" · ");b.setAttribute("aria-label",b.title)
+ }
+}
+function scores(){
+ const q=d.pairs[pair()];
+ $("outcomes").textContent="B compared with A · Clicks gained "+q.gain+" · Clicks lost "+q.loss+". Both solved "+q.both+
+  " mazes and both timed out on "+q.neither+". Among shared solves, B was faster on "+q.faster+" and slower on "+q.slower+
+  ". Commands differed in "+q.different+" mazes.";
+ const cols=[["Solved","solved"],["Shortest","shortest"],["Decisions","decisions"],["Walls","wall"],["Edges","edge"],
+  ["False clicks","miss"],["Repeats","repeats"],["Overrides","overrides"],["Exact boards","exact"],["Forecasts","forecasts"]];
+ $("scores").innerHTML='<table><thead><tr><th>Policy</th>'+cols.map(([s])=>"<th>"+s+"</th>").join("")+'</tr></thead><tbody>'+
+  d.arms.map(a=>{
+   const j=arms.indexOf(a),s=d.scores[a];
+   return '<tr class="'+(j<0?"":"chosen")+'"><td class="'+(j<0?"":tint(j))+'">'+(j<0?"":j?"B · ":"A · ")+d.names[a]+'</td>'+
+    cols.map(([,key])=>"<td>"+fmt(s[key])+(key==="exact"?" / "+fmt(s.scored):"")+"</td>").join("")+"</tr>"
+  }).join("")+"</tbody></table>";
+ const claims=d.arms.map(a=>d.names[a]+" "+fmt(d.scores[a].realized_clicks)+" / "+fmt(d.scores[a].predicted_clicks));
+ $("claims").textContent="Chosen plans predicting a click that succeeded within the planning horizon, including immediate clicks · "+claims.join(" · ")
+}
+function render(){
+ if(loaded!==current())return;
+ cards();clock("play/"+arms[0]+"/"+arms[1]+"/"+row().id+"/"+(t+1))
+}
+async function update(){
+ pause();populate();t=Math.min(end(),Math.max(0,t));
+ $("left").value=arms[0];$("right").value=arms[1];scores();
+ if(!await load(current(),d.banks[route]))return;
+ const split=delta(...tracks()),changes=tracks().flatMap(overrides).sort((a,b)=>a-b);
+ $("split").disabled=split<0;$("split").onclick=()=>seek(split);
+ $("override").disabled=!changes.length;$("override").onclick=()=>seek(changes.find(i=>i>t)??changes[0]);
+ matrix();render()
+}
+function choose(i){route=i;t=0;update()}
+function jump(id,k){
+ const i=d.rows.findIndex(r=>r.id===id);
+ route=i<0?0:i;t=k;$("filter").value=0;update()
+}
+function link(){
+ const [key,x,y,id,n]=location.hash.slice(1).split("/");
+ if(key==="play"&&x!==y&&[x,y].every(a=>d.arms.includes(a))){
+   arms=[x,y];jump(Number(id),Number.isInteger(Number(n))?Number(n)-1:0);return
+ }
+ const [i,k]=Object.values(d.examples[pair()])[0]||[0,0];jump(i+1,k)
+}
+function main(){
+ $("banner").textContent="VM "+String(d.experiment).padStart(5,"0")+"   /   PLANNING WITH REAL FEEDBACK";
+ document.title=$("title").textContent=d.title;
+ $("gallery").textContent=d.rows.length===288?"All 288 starts":"Gallery of "+d.rows.length+" / 288 starts";
+ for(const [j,key] of ["left","right"].entries()){
+   for(const a of d.arms)$(key).add(new Option(d.names[a],a));
+   $(key).onchange=()=>{
+     const a=$(key).value;if(a===arms[1-j])arms.reverse();else arms[j]=a;
+     jump(row().id,t)
+   }
+ }
+ $("swap").onclick=()=>{arms.reverse();jump(row().id,t)};
+ $("stage").onchange=render;$("past").ontoggle=historyView;
+ $("side").onchange=historyView;$("phase").onchange=historyView;
+ controls();link()
+}
+main()
+</script>
+</html>
