@@ -1,0 +1,7 @@
+# Task 00471 · Does scaling the whole board help Wan see the original cursor?
+
+Repeat the main clean vm446 reconstruction on its 180 sequences at 128 × 128 and 256 × 256. The baseline is the archived 64 × 64 Wan reconstruction. Use the original 5-pixel cursor. Replicate every pixel of the entire frame, including the first anchor, by 2 or 4 on each axis. No new detail or smoothing. Keep the same 33-frame time convention, 24 history and eight scored movements, RGB mapping, posterior mean and frozen Wan 2.1 VAE. No learning, predictor, other worlds, closed exam or additional test sets.
+
+Archive each 8-bit grayscale reconstruction at its native size. For the original reader, average each aligned 2 × 2 or 4 × 4 footprint and round to the nearest byte, ties to even. Count all eight complete boards and commands per clip, exact cursor, ring, obstacle and full-board recovery per frame, and the forced-location diagnostic, including the on-ring split. Show paired gains and losses. Compare with the 99% target from vm446 and report the cost in latent values. Present real native crops beside the originals and allow inspection of the 64 × 64 readout. A good reconstruction alone cannot establish prediction quality.
+
+Verify the input and weight hashes, latent shapes, full resampling and counts. Reproduce a sample of complete sequences at both new resolutions from the tag, checking native pixels. Save comparison, video, scores and source in the data archive.

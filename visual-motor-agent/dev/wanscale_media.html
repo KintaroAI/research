@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wan at three board sizes · VM 00456</title>
+<style>
+__STYLE__
+article:nth-child(3){border-color:#537da3;background:#1b3043}
+article:nth-child(4){border-color:#458572;background:#173330}
+#view{margin:10px auto 0}
+#view p{font-size:13px}
+#mode{gap:0}#mode button:first-child{border-radius:8px 0 0 8px}
+#mode button:last-child{border-radius:0 8px 8px 0}
+#gallery{font-size:14px;color:var(--soft)}
+#timeline{grid-template-columns:repeat(8,minmax(0,1fr));gap:6px}
+#timeline button{padding:7px;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}
+#timeline i{grid-column:1/-1}
+#cards .tile{cursor:crosshair}
+#cards .crop{max-width:176px}
+#cards .sample{font-size:13px;color:var(--soft);margin-top:8px}
+#cards.hide .sample{display:none}
+#cards .basis{font-size:13px;color:var(--soft);margin-top:4px}
+#explain{text-align:center}
+#headline{margin-top:10px}
+#scores td:nth-child(3){color:var(--amber)}
+#scores td:nth-child(4){color:var(--blue)}
+#scores td:nth-child(5){color:var(--mint)}
+#cost{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;margin-top:13px}
+#cost div{display:flex;flex-wrap:wrap;align-items:center;gap:7px;min-width:0}
+#cost i{width:100%;height:6px;background:#354956;border-radius:4px;overflow:hidden}
+#cost i span{display:block;height:100%}
+@media(max-width:1050px){
+ #cards .basis,#cards .sample{font-size:12px}
+ #cost div{display:grid;gap:5px}
+}
+@media(max-width:680px){
+ #cards .crop{max-width:108px}
+ #timeline{gap:3px}#timeline button{padding:5px 2px;grid-template-columns:minmax(0,1fr)}
+ #timeline strong,#timeline small{font-size:12px}
+ #mode button{font-size:13px}
+ #cost{font-size:12px}#cost small{font-size:11px}
+ #cards .basis,#cards .sample{font-size:11px}
+}
+</style>
+<main>
+<header class="spread">
+<div><div class="eyebrow">VM 00456 &nbsp; / &nbsp; FROZEN WAN 2.1</div><h1>One board, three input sizes</h1></div>
+<div class="row">
+<label>Clip <select id="clip"></select></label><button id="another">Next clip ›</button>
+<span id="gallery"></span>
+</div>
+</header>
+<p>The original 64 × 64 input is repeated pixel by pixel at 2× and 4×. All three runs use the same encoder and decoder. The last eight frames follow 24 frames of context.</p>
+<div id="examples" class="row"><small>Examples</small></div>
+<div class="spread" id="view">
+<div class="row" id="mode"><button id="native">Native pixels</button><button id="pooled">64 × 64 readout</button></div>
+<p id="note"></p>
+<div class="row"><label><input type="checkbox" id="zoom" checked> Close-ups</label><button id="center">Follow cursor</button></div>
+</div>
+<p class="mint" id="loading" role="status">Opening saved frames…</p>
+<div id="bar" class="box spread">
+<div id="clock" class="row">
+<button id="play">Play</button><button id="prev" aria-label="Previous frame">‹</button><button id="next" aria-label="Next frame">›</button>
+<select id="speed" aria-label="Time per frame"><option value="1600">Slow</option><option value="900" selected>1×</option><option value="450">2×</option><option value="225">4×</option></select>
+<span id="decision"></span><input id="slider" type="range" min="0" max="7" value="0" aria-label="Frame">
+</div>
+<div id="event"></div>
+</div>
+<section id="cards" aria-label="Original frame and autoencoder reconstructions"></section>
+<p id="explain"></p>
+<div id="headline" class="spread"><h2>Cursor accuracy · 64, 128 and 256 from top to bottom</h2><p id="legend"><span class="mint">Correct</span> · <span class="rose">Wrong</span></p></div>
+<div id="timeline"></div>
+<section class="box">
+<div class="spread"><h2>Final eight frames · All 180 clips</h2>
+<div class="row">
+<label>Score <select id="group"><option value="tail">All frames</option><option value="overlap">Cursor on ring</option><option value="separate">Cursor away from ring</option></select></label>
+<label>Change <select id="pair"><option value="64_256">64 → 256</option><option value="64_128">64 → 128</option><option value="128_256">128 → 256</option></select></label>
+</div></div>
+<p>Scores always use the 64 × 64 readout. Gained and lost count matched cases that changed with image size. The strict clip score requires all 36 cells and the command to match on eight consecutive frames.</p>
+<div id="scores" class="scroll"></div>
+<p>A cursor counts only when it appears in exactly one cell and that cell is correct. The separate forced guess attempts to locate a cross even when none is clear. It earns no credit toward the strict score.</p>
+</section>
+<section class="box">
+<h2>Latent values per encoded video</h2>
+<div id="cost"></div>
+<p id="target"></p>
+</section>
+<footer>These images are reconstructions. No future movements are predicted here. The top strip reads Up, Down, Left, Right and Click from left to right. Use the arrow keys to step.</footer>
+</main>
+<script id="payload" type="application/json">__PAYLOAD__</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id),d=JSON.parse($("payload").textContent);
+const cell=v=>String.fromCharCode(65+v%6)+(1+Math.floor(v/6)),fmt=n=>n.toLocaleString("en-US");
+const cursor=k=>k>=0?"Cursor "+cell(k):["No cursor","Multiple cursors","Tied cell"][-k-1];
+const sizes=[64,64,128,256],tint=["","amber","blue","mint"],row=()=>d.rows[clip];
+const command=k=>k>=0?d.words[k]:k===-1?"Tied":"Too dim";
+const count=mask=>{let n=0;while(mask>0){n+=mask%2;mask=Math.floor(mask/2)}return n};
+const byId=id=>d.rows.findIndex(r=>r.id===id),clamp=v=>Math.max(0,Math.min(48,v));
+let clip=0,t=0,loaded=-1,images=[],timer=null,reduced=false,fixed=null;
+function pause(){clearInterval(timer);timer=null;$("play").textContent="Play";$("play").setAttribute("aria-pressed","false")}
+function seek(i){pause();t=Math.min(7,Math.max(0,i));render()}
+function play(){
+ pause();if(loaded!==clip)return;if(t===7)t=0;render();
+ $("play").textContent="Pause";$("play").setAttribute("aria-pressed","true");
+ timer=setInterval(()=>{t++;render();if(t===7)pause()},Number($("speed").value))
+}
+function inspect(){
+ if(loaded!==clip)return;
+ const loc=row().location[t],pos=fixed||[12+8*(loc%6),20+8*Math.floor(loc/6)];
+ const x=clamp(pos[0]-8),y=clamp(pos[1]-8);
+ $("cards").classList.toggle("hide",!$("zoom").checked);
+ $("center").disabled=!fixed;
+ for(const box of $("cards").children){
+  const tile=box.querySelector(".tile"),crop=box.querySelector(".crop"),scale=tile.width/64;
+  const s=16*scale;crop.width=crop.height=s;
+  crop.getContext("2d").drawImage(tile,scale*x,scale*y,s,s,0,0,s,s);
+  box.querySelector(".sample").textContent=s+" × "+s+" source pixels"
+ }
+ $("explain").textContent=($("zoom").checked?(fixed?"Matching close-ups at board pixel ("+pos[0]+", "+pos[1]+").":"Close-ups follow the true cursor.")+" ":"")+
+  "Select any point on a full frame to pin that region across all four views."
+}
+function render(){
+ if(loaded!==clip)return;
+ const r=row(),loc=r.location[t],act=r.actions[t];
+ $("prev").disabled=t===0;$("next").disabled=t===7;$("slider").value=t;
+ $("decision").textContent="Frame "+(t+25)+" / 32";
+ $("event").textContent="Scored "+(t+1)+" / 8 · "+d.words[act]+" · "+cell(loc)+(r.overlap[t]?" · On target":"");
+ $("native").setAttribute("aria-pressed",String(!reduced));$("pooled").setAttribute("aria-pressed",String(reduced));
+ $("note").textContent=reduced?"Each 2 × 2 or 4 × 4 pixel block is averaged and rounded once.":"Every image is shown at the same apparent size. Scores use the 64 × 64 readout.";
+ for(const [j,box] of Array.from($("cards").children).entries()){
+  const tile=box.querySelector(".tile"),source=reduced||j<2?0:j-1,s=reduced?64:sizes[j];
+  tile.width=tile.height=s;
+  const index=source===0?8*j+t:t;
+  tile.getContext("2d").drawImage(images[source],0,index*s,s,s,0,0,s,s);
+  box.querySelector(".basis").textContent=s+" × "+s+(j===0?" original":reduced&&j>1?" pooled":" native");
+  const q=j?r[sizes[j]]:null,k=q?q.cursor[t]:loc,a=q?q.call[t]:act;
+  const b=box.querySelector("b");b.textContent=cursor(k)+" · "+command(a);b.className=k!==loc||a!==act?"rose":tint[j];
+  const note=box.querySelector("small");
+  if(q){
+   const n=count(q.wrong[t]),peak=q.peak[t];
+   note.textContent=(n?n===1?"1 cell differs":n+" cells differ":"Exact board")+" · Guess "+(peak<0?"tied":cell(peak));
+  }else note.textContent="Reference board and command"
+ }
+ inspect();
+ Array.from($("timeline").children).forEach((el,i)=>el.setAttribute("aria-pressed",String(i===t)));
+ try{window.history.replaceState(null,"","#clip/"+row().id+"/"+(t+25)+"/"+(reduced?"pooled":"native"))}catch(_){}
+}
+async function openClip(i,k){
+ pause();clip=i;t=k;fixed=null;$("clip").value=i;
+ if(loaded!==i){
+   const r=row();
+   const stack=[r.pooled,r.native128,r.native256].map(data=>{
+    const img=new Image();img.src="data:image/png;base64,"+data;return img
+   });
+   try{await Promise.all(stack.map(img=>img.decode()))}catch(e){$("loading").hidden=false;$("loading").textContent=e.message;return}
+   if(clip!==i)return;
+   images=stack;loaded=i
+ }
+ $("loading").hidden=true;const el=$("timeline"),r=row();el.replaceChildren();
+ r.actions.forEach((a,j)=>{
+   const b=document.createElement("button");b.onclick=()=>seek(j);
+   const marks=sizes.slice(1).map(k=>r[k].cursor[j]===r.location[j]?"yes":"no");
+   b.innerHTML="<small>"+(j+25)+"</small><strong>"+"UDLRC"[a]+"</strong>"+marks.map(m=>'<i class="'+m+'"></i>').join("");
+   b.title=d.words[a]+" · Correct cursor at 64, 128, 256? "+marks.join(", ");el.append(b)
+ });
+ render()
+}
+function scores(){
+ const fields=d.groups[$("group").value],pair=$("pair").value;
+ $("scores").innerHTML='<table><thead><tr><th>Measure</th><th>Total</th><th class="amber">64</th><th class="blue">128</th><th class="mint">256</th><th>Gained</th><th>Lost</th></tr></thead><tbody>'+
+ fields.map(q=>"<tr><td>"+q.title+"</td>"+[q.count,...sizes.slice(1).map(s=>q.values[s]),...q.pairs[pair]].map(k=>"<td>"+fmt(k)+"</td>").join("")+"</tr>").join("")+"</tbody></table>"
+}
+function link(){
+ const [key,id,step,view]=location.hash.slice(1).split("/");
+ const i=byId(Number(id)),k=Number(step)-25;reduced=view==="pooled";
+ if(key==="clip"&&i>=0&&Number.isInteger(k)&&k>=0&&k<8)openClip(i,k);
+ else openClip(byId(d.examples.Separate[0]+1),d.examples.Separate[1]-24)
+}
+function main(){
+ for(const [j,title] of d.titles.entries()){
+  const box=document.createElement("article");
+  box.innerHTML='<h2></h2><div class="basis"></div><canvas width="64" height="64" class="tile"></canvas><b></b><small></small><canvas width="16" height="16" class="crop"></canvas><div class="sample"></div>';
+  box.firstChild.textContent=title;box.firstChild.className=tint[j];$("cards").append(box);
+  const el=box.querySelector(".tile");
+  el.onclick=e=>{
+   const r=el.getBoundingClientRect(),coord=f=>Math.max(0,Math.min(63,Math.floor(f*64)));
+   fixed=[coord((e.clientX-r.left)/r.width),coord((e.clientY-r.top)/r.height)];$("zoom").checked=true;inspect()
+  }
+ }
+ d.rows.forEach((r,i)=>$("clip").add(new Option(r.id,i)));
+ $("gallery").textContent="Gallery of "+d.rows.length+" / 180 clips";
+ for(const [key,[i,k]] of Object.entries(d.examples)){
+  const b=document.createElement("button");b.textContent=key;b.onclick=()=>openClip(byId(i+1),k-24);$("examples").append(b)
+ }
+ $("clip").onchange=e=>openClip(Number(e.target.value),t);
+ $("another").onclick=()=>openClip((clip+1)%d.rows.length,t);
+ $("group").onchange=scores;$("pair").onchange=scores;$("zoom").onchange=inspect;
+ $("native").onclick=()=>{reduced=false;render()};$("pooled").onclick=()=>{reduced=true;render()};
+ $("center").onclick=()=>{fixed=null;$("zoom").checked=true;inspect()};
+ $("prev").onclick=()=>seek(t-1);$("next").onclick=()=>seek(t+1);$("slider").oninput=e=>seek(Number(e.target.value));
+ $("play").onclick=()=>timer?pause():play();$("speed").onchange=()=>{if(timer)play()};
+ window.addEventListener("keydown",e=>{
+  if(["INPUT","SELECT"].includes(e.target.tagName))return;
+  if(e.key==="ArrowLeft"||e.key==="ArrowRight"){e.preventDefault();seek(t+(e.key==="ArrowLeft"?-1:1))}
+ });
+ const values=d.groups.latent;
+ $("cost").innerHTML=values.map((n,i)=>'<div><b class="'+tint[i+1]+'">'+sizes[i+1]+' px</b><small>'+fmt(n)+' values · '+(n/values[0])+'×</small><i><span style="width:'+100*n/Math.max(...values)+'%;background:var(--'+tint[i+1]+')"></span></i></div>').join("");
+ const scoresBySize=d.groups.tail.at(-1).values;
+ const winners=sizes.slice(1).filter(x=>scoresBySize[x]>=179).map(x=>x+" px");
+ $("target").textContent="The 99% target requires at least 179 of 180 clips to pass all eight frames. "+
+  (winners.length?"Reached at "+winners.join(" and ")+".":"No size reached this target.");
+ document.addEventListener("visibilitychange",()=>{if(document.hidden)pause()});
+ window.addEventListener("hashchange",link);
+ scores();link()
+}
+main()
+</script>
+</html>
