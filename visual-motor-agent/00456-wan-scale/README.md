@@ -1,6 +1,6 @@
 # 00456 · Does scaling the whole board help Wan see the cursor?
 
-**Complete, pending tag · 2026-12-26.** [Plan](../tasks/00471-wan-scale.md) · [Reproduce](Makefile)
+**Complete · 2026-12-26.** Source `exp/vm-00456` · [Plan](../tasks/00471-wan-scale.md) · [Reproduce](Makefile)
 
 **At 256 × 256, frozen Wan 2.1 restored the correct board and command on all 5,760 clean frames. At this size each code held 16 times as many values as at 64 × 64.** The last eight boards and commands were all correct on 0/180 clips at 64, 5/180 at 128 and 180/180 at 256. This was reconstruction of supplied images.
 
@@ -87,6 +87,8 @@ The larger images contain no extra information about the scene. They let Wan all
 The [reconstruction script](../dev/wanscale.py) checks the cached Wan weights and vm446 data. It repeats grayscale across RGB, uses the posterior mean in float32 and converts decoded RGB back to grayscale. The [scorer](../dev/wanscale_scores.py) uses the original cursor shape. The [independent verifier](../dev/wanscale_verify.py) rebuilds the films and hashes of the enlarged inputs, checks both native files, repeats the averaging with integer arithmetic and recomputes the labels and comparisons. The [viewer](../dev/wanscale_media.py) contains the last eight frames of 32 selected clips including examples of changes. All counts use all 180 films.
 
 Use `make test run OUT=/tmp/vm456-copy` with the vm446 archive and cached Wan files, then `make replay OUT=/tmp/vm456-copy`. If the isolated dependencies or weights are missing, use `make setup fetch` with a fresh `EXTRA` path and keep that path for later commands. The 128 and 256 runs used batches of four and one respectively on the RTX 3090. During the first 256 × 256 batch, CUDA logged failed allocation requests. Processing continued at full resolution. [Settings](/home/user/data/research/visual-motor-agent/exp_00456/run.json) · [128 run](/home/user/data/research/visual-motor-agent/exp_00456/run_128.json) · [256 run](/home/user/data/research/visual-motor-agent/exp_00456/run_256.json) · [Log](/home/user/data/research/visual-motor-agent/exp_00456/logs/reconstruct.log) · [Archive hashes](/home/user/data/research/visual-motor-agent/exp_00456/SHA256RESULT)
+
+A [clean copy of the tag](/home/user/data/research/visual-motor-agent/exp_00456/tag-verification.log) passed 124 tests, the visual audits and CPU checks. It regenerated the first and last batches at each new size on GPU, matching all native pixels on eight 128-pixel clips and two 256-pixel clips. It checked the scores on every saved frame. The scores, images, viewer and video matched byte for byte.
 
 ## Next
 
