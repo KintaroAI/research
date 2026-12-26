@@ -1,0 +1,7 @@
+# Task 00489 · Learn the remaining route cost from a frozen code
+
+Use the same disjoint 1,024 vm465 training layouts, open mazes and neutral vm451 codes as tasks 487–488. This is an upper-bound probe of accessible information. Supervise a small network on the true shortest number of movements remaining in each reachable training state. This deliberately uses a solver during training. Expose only the code to the head, never the cursor coordinates, distances or wall bits. Leave the encoder and predictor frozen. One seed 48901, 4,000 AdamW updates, batch 192, cosine schedule from 0.001, terminal weights. Use a categorical prediction over 0–35 moves and take its expectation for ranking.
+
+Repeat the exact neighbor test from task 487, including ties and required detours. Measure open mean absolute error in moves, within-layout Spearman, and optimal choices by group. Include the error of the training mean and grid-distance baselines. A useful readout must improve over both raw code distance and Manhattan on all choices and beat uniform on detours. Count gains and regressions against grid distance, using fractional ties. Confirm the geometry baseline by recomputation. No simulated dreams or policy execution here. True neighbors isolate value estimation. The next study will combine the readout with imagined successors.
+
+Verify the split, labels, outputs, and scores independently, run a clean reproduction and archive examples, video and weights. No final exam or extra training seeds.

@@ -375,3 +375,7 @@ For 11,634 alternative paths the 12k teacher kept 11,147 with 11,100 exact. The 
 ## vm-00473 · Action-conditioned dreams in code space
 
 [Report](../00473-latent-dreams/README.md) · [Task 488](../tasks/00488-latent-dreams.md). Run `make test run OUT=/tmp/vm473-copy` with vm451, vm465 and vm469. In dev, `navlatent.py` fits a residual convolutional model on 1,024 layouts for 4,000 updates through four moves. It takes a neutral board code and direction. Only the predicted code continues. Decode slot 3 for inspection. `navlatent_verify.py` checks the simulation and CPU samples and `navlatent_gallery.py` shows three scripts. The predictor got 31,848 of 31,848 single moves right and kept 286 walks, 287 wall routes and 287 random routes intact through 32 steps out of 288 each. Different predictor, history and data from vm469. Supplied directions only, no clicks or policy.
+
+## vm-00474 · Learned route cost
+
+[Report](../00474-route-value/README.md) · [Task 489](../tasks/00489-route-value.md). Run `make test run OUT=/tmp/vm474-copy` with vm451, vm465 and vm469. In dev, `navvalue.py` predicts 0–35 moves from the frozen visual code. Train 4,000 updates of 192 positions on shortest distances from 1,024 disjoint training layouts. Take expected cost. `navvalue_verify.py` checks the data, head and scores. Open absolute error 1.11 moves including goals. Optimal choices 89.0% overall, 84.2% farther than four, 75.4% on required detours. Legal successors supplied by the simulator. No autonomous planning in this test.
