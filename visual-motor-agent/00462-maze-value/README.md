@@ -1,6 +1,6 @@
 # 00462 · Can click rewards teach the model to rank imagined paths?
 
-**Complete, pending tag · 2026-12-26.** [Plan](../tasks/00477-maze-value.md) · [Reproduce](Makefile)
+**Complete · 2026-12-26.** Source `exp/vm-00462` · [Plan](../tasks/00477-maze-value.md) · [Reproduce](Makefile)
 
 **A learned four-step score solved 286 of 288 mazes, up from 282 with the hand rule. It also made 92 unsuccessful clicks, up from three.** It kept every previous solve and recovered four. Greedy alone solved 285 and had more shortest finishes, 236 versus 225.
 
@@ -70,6 +70,8 @@ This is one checkpoint on an open test already used in development. Greedy solve
 Run `make test run OUT=/tmp/vm462-copy` with the named parent data and vision archives. Use `../dev/venv/bin/python ../dev/mazeplan_cases.py /tmp/vm462-copy` to identify the remaining timeouts. The [viewer and video](../dev/mazeplan_media.py) show the forecast for the executed command and the real result.
 
 The [independent reward check](../dev/mazevalue_verify.py) recomputes all 5,120 simulator returns, the fitted coefficients and all 22,145 deployed values. To repeat the additional [paired comparison with greedy](/home/user/data/research/visual-motor-agent/exp_00462/extra.txt), run `../dev/venv/bin/python ../dev/mazevalue_cases.py --out /tmp/vm462-copy --parent ~/data/research/visual-motor-agent/exp_00453`. The training stage also needs the vm452 archive to exclude prior layouts.
+
+A [clean copy of the tag](/home/user/data/research/visual-motor-agent/exp_00462/tag-verification.log) passed 147 tests, the visual audits and CPU checks. It regenerated the decisions and predictions for all arms on GPU. The trajectories, scores, viewer, figure and video matched byte for byte.
 
 ## Next
 
