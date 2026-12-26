@@ -1,6 +1,6 @@
 # 00466 · Can occasional random moves preserve collision predictions?
 
-**Complete, pending tag · 2026-12-26.** [Plan](../tasks/00481-random-directions.md) · [Reproduce](Makefile)
+**Complete · 2026-12-26.** Source `exp/vm-00466` · [Plan](../tasks/00481-random-directions.md) · [Reproduce](Makefile)
 
 **Random directions on 5% of decisions reduced forgetting of wall collisions.** At 60k the student correctly predicted 311 of 387 wall outcomes, up from 200 without exploration. The teacher improved from 244 to 329. Both stayed below the original retention threshold of 356. During training the student clicked 200 fewer targets over 48,000 decisions.
 
@@ -70,6 +70,8 @@ The [CPU checks](../dev/randommoves_verify.py) reconstructed the simulator histo
 This was one deterministic continuation per condition on the same open tests. The intervention changes which states the agent visits, which commands provide training targets and how often it experiences blocked moves. These runs cannot isolate the contribution of each change.
 
 Run `make test run OUT=/tmp/vm466-copy` here with the vm451, vm452, vm453, vm463, vm464 and vm465 archives available. [Schedule](../dev/randommoves.py) · [Live actions](../dev/livemaze.py) · [Training](../dev/longmentor.py) · [Scoring](../dev/randommoves_scores.py) · [Viewer and video](../dev/randommoves_media.py) · [Settings](/home/user/data/research/visual-motor-agent/exp_00466/config.json) · [Archive hashes](/home/user/data/research/visual-motor-agent/exp_00466/SHA256RESULT)
+
+A [clean copy of the tag](/home/user/data/research/visual-motor-agent/exp_00466/tag-verification.log) passed 154 tests, the media tests and independent CPU checks. It regenerated the 48,000-decision exploration run, replayed the first and last 500 new updates, and repeated all eight new frozen evaluations. Trajectories, weights, scores, replay page, figure and video matched byte for byte.
 
 ## Next
 
