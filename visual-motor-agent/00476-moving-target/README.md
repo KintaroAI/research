@@ -1,6 +1,6 @@
 # 00476 · Does a slowly moving target help the learned representation?
 
-**Complete, pending tag · 2026-12-26.** [Plan](../tasks/00491-moving-target.md) · [Reproduce](Makefile)
+**Complete · 2026-12-26.** Source `exp/vm-00476` · [Plan](../tasks/00491-moving-target.md) · [Reproduce](Makefile)
 
 **Updating the last visual layer with a moving target gained ten solves in one run.** Four-step planning solved 93 of 288 mazes, up from 83 with frozen vision. It gained 46 solves and lost 36 on matched starts. Both pipelines kept 860 of 864 scripted dreams intact through 32 movements. This clears the pilot screen. The large turnover on individual mazes and 195 remaining timeouts call for caution.
 
@@ -36,6 +36,8 @@ Far choices are over four moves away. Claims count the chosen plan at each off-g
 ## Reproduction
 
 Run `make test run OUT=/tmp/vm476-copy` with vm451, vm465 and vm469. The [CPU verification](../dev/navjoint_verify.py) checks the training split, sampled codes, first training loss, every target update, saved trajectories, cost scores and planner counts. [Training](../dev/navjoint.py) · [Configuration](/home/user/data/research/visual-motor-agent/exp_00476/config.json) · [Forecast and value scores](/home/user/data/research/visual-motor-agent/exp_00476/summary.json) · [Planner scores](/home/user/data/research/visual-motor-agent/exp_00476/plan/summary.json) · [Archive hashes](/home/user/data/research/visual-motor-agent/exp_00476/SHA256RESULT)
+
+A [clean copy of the tag](/home/user/data/research/visual-motor-agent/exp_00476/tag-verification.log) passed 100 tests, the media tests and independent CPU checks. It reproduced the experiment, scores, viewer, chart and video byte for byte.
 
 ## Next
 
