@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Moving Discs at four sizes · VM 00458</title>
+<style>
+__STYLE__
+article:nth-child(3){border-color:#537da3;background:#1b3043}
+.violet{color:#d9b4ff}
+#cards{grid-template-columns:repeat(5,minmax(0,1fr))}
+article:nth-child(4){border-color:#8d6ab4;background:#30263c}
+article:nth-child(5){border-color:#458572;background:#173330}
+#view{margin:10px auto 0}
+#view p{font-size:13px}
+#mode{gap:0}#mode button:first-child{border-radius:8px 0 0 8px}
+#mode button:last-child{border-radius:0 8px 8px 0}
+#gallery{font-size:14px;color:var(--soft)}
+#timeline{grid-template-columns:repeat(32,minmax(0,1fr));gap:6px}
+#timeline button{padding:5px;grid-template-columns:minmax(0,1fr);gap:4px}
+#timeline i{grid-column:1/-1}
+#cards .crop{max-width:176px}
+#cards .sample{font-size:13px;color:var(--soft);margin-top:8px}
+#cards.hide .sample{display:none}
+#cards .basis{font-size:13px;color:var(--soft);margin-top:4px}
+#explain{text-align:center}
+#headline{margin-top:10px}
+#cost{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px;margin-top:13px}
+#cost div{display:flex;flex-wrap:wrap;align-items:center;gap:7px;min-width:0}
+#cost i{width:100%;height:6px;background:#354956;border-radius:4px;overflow:hidden}
+#cost i span{display:block;height:100%}
+@media(max-width:1050px){
+ #cards .basis,#cards .sample{font-size:12px}
+ #cost div{display:grid;gap:5px}
+}
+@media(max-width:1100px){
+ #timeline{grid-template-columns:repeat(16,minmax(0,1fr))}
+}
+@media(max-width:970px){
+ #cards{grid-template-columns:repeat(6,minmax(0,1fr))}
+ #cards article{grid-column:span 2}
+ #cards article:nth-child(n+4){grid-column:span 3}
+ #cards .tile{max-width:208px}
+ #cards .crop{max-width:112px}
+}
+@media(max-width:680px){
+ #cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #cards article,#cards article:nth-child(n+4){grid-column:span 1}
+ #cards article:first-child{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:2px}
+ #cards article:first-child .tile{grid-column:1;grid-row:1/6;max-width:128px;margin:3px auto}
+ #cards article:first-child .crop{max-width:70px;margin:3px auto}
+ #cards article:first-child .basis{display:none}
+ #cost{grid-template-columns:repeat(2,1fr)}
+
+ #cards .crop{max-width:108px}
+ #timeline{grid-template-columns:repeat(8,minmax(0,1fr));gap:3px}#timeline button{padding:5px 2px;grid-template-columns:minmax(0,1fr)}
+ #timeline strong,#timeline small{font-size:12px}
+ #mode button{font-size:13px}
+ #cost{font-size:12px}#cost small{font-size:11px}
+ #cards .basis,#cards .sample{font-size:11px}
+}
+#targets{margin:11px 0}
+#targets button{font-size:13px;min-height:33px}
+#timeline button{padding:6px 1px}
+#timeline small{font-size:12px}
+#timeline i.shift{background:var(--amber)}
+#timeline i.gray{background:#5a6c81}
+#timeline i{margin:0 4px;height:4px}
+#timeline button:nth-child(n+25){border-color:#476387;background:#1e3047}
+#timeline button[aria-pressed=true]{border-color:var(--mint)}
+#scores td:nth-child(3){color:var(--soft)}
+#scores td:nth-child(4){color:var(--amber)}
+#scores td:nth-child(5){color:var(--blue)}
+#scores td:nth-child(6){color:#d9b4ff}
+#scores td:nth-child(7){color:var(--mint)}
+#scores table{min-width:850px}
+</style>
+<main>
+<header class="spread">
+<div><div class="eyebrow">VM 00458 &nbsp; / &nbsp; FROZEN WAN 2.1</div><h1>Moving Discs at four input sizes</h1></div>
+<div class="row">
+<label>Clip <select id="clip"></select></label><button id="another">Next clip ›</button>
+<span id="gallery"></span>
+</div>
+</header>
+<p>Each original pixel repeats on both axes at 2×, 3× and 4×. The same encoder and decoder reconstruct each clip. One earlier frame anchors the 32 shown. Blue marks the final eight.</p>
+<div id="examples" class="row"><small>Examples</small></div>
+<div class="spread" id="view">
+<div class="row" id="mode"><button id="native">Native pixels</button><button id="pooled">64 × 64 readout</button></div>
+<p id="note"></p>
+<label><input type="checkbox" id="zoom" checked> Close-ups</label>
+</div>
+<div class="row" id="targets"><small>Track a disc</small></div>
+<p class="mint" id="loading" role="status">Opening saved frames…</p>
+<div id="bar" class="box spread">
+<div id="clock" class="row">
+<button id="play">Play</button><button id="prev" aria-label="Previous frame">‹</button><button id="next" aria-label="Next frame">›</button>
+<select id="speed" aria-label="Time per frame"><option value="1200">Slow</option><option value="400" selected>1×</option><option value="200">2×</option><option value="100">4×</option></select>
+<span id="decision"></span><input id="slider" type="range" min="0" max="31" value="24" aria-label="Frame">
+</div>
+<div id="event"></div>
+</div>
+<section id="cards" aria-label="Original frame and autoencoder reconstructions"></section>
+<p id="explain"></p>
+<div id="headline" class="spread"><h2>Center detection · 64, 128, 192 and 256 from top to bottom</h2><p id="legend">Gray · context &nbsp; <span class="mint">Exact</span> · <span class="amber">Within 2 px</span> · <span class="rose">Outside or missed</span></p></div>
+<div id="timeline"></div>
+<section class="box">
+<div class="spread"><h2 id="scope">Results across all 180 clips</h2>
+<div class="row">
+<label>Frames <select id="group"><option value="tail">Final eight frames</option><option value="all">All 32 frames</option></select></label>
+<label>Recording <select id="seed"><option value="all">All four</option></select></label>
+</div></div>
+<p>All measurements use the 64 × 64 grid. Clean tests the reader on real images. Copy uses the previous real image at each step and predicts zero change.</p>
+<div id="scores" class="scroll"></div>
+<p>Root mean square error (RMSE) measures deviations in gray levels. Edge pairs differ by at least 32 gray levels in the original. Motion compares consecutive frame differences. Contrast measures how much of the original edge remains in the same direction.</p>
+<p>Centers are measured on the final eight frames only. A disc counts as held when found within two pixels, including exact matches. The strict count requires all four centers to match at every scored step.</p>
+</section>
+<section class="box">
+<h2>Latent values per encoded video</h2>
+<div id="cost"></div>
+</section>
+<footer>Food is solid and poison is checkered. Close-ups follow the original center and continue across board boundaries. These are video reconstructions without a predictor. Use the arrow keys to step.</footer>
+</main>
+<script id="payload" type="application/json">__PAYLOAD__</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id),d=JSON.parse($("payload").textContent);
+const fmt=n=>n.toLocaleString("en-US"),f=n=>n.toFixed(2);
+const sizes=[64,64,128,192,256],tint=["","amber","blue","violet","mint"],row=()=>d.rows[clip];
+const byId=id=>d.rows.findIndex(r=>r.id===id);
+let clip=0,t=24,slot=2,loaded=-1,images=[],timer=null,reduced=false;
+function pause(){clearInterval(timer);timer=null;$("play").textContent="Play";$("play").setAttribute("aria-pressed","false")}
+function seek(i){pause();t=Math.min(31,Math.max(0,i));render()}
+function play(){
+ pause();if(loaded!==clip)return;if(t===31)t=0;render();
+ $("play").textContent="Pause";$("play").setAttribute("aria-pressed","true");
+ timer=setInterval(()=>{t++;render();if(t===31)pause()},Number($("speed").value))
+}
+function detection(q,k){
+ if(k<24||!row().eligible[k-24][slot])return ["Not scored","gray"];
+ if(!q.found[k-24][slot])return ["Miss","no"];
+ const [x,y]=q.shifts[k-24][slot];
+ if(!x&&!y)return ["Centered","yes"];
+ const near=x*x+y*y<=4;
+ return [(near?"Within 2 px":"Outside 2 px")+" · ("+x+", "+y+")",near?"shift":"no"]
+}
+function closeup(tile,crop,pos){
+ const s=tile.width,k=s/64,w=24*k;crop.width=crop.height=w;
+ const [x,y]=pos.map(n=>(12-Math.floor(n))*k);
+ const ctx=crop.getContext("2d");
+ for(const u of [x-s,x,x+s])for(const v of [y-s,y,y+s]){
+  if(u<w&&v<w&&u+s>0&&v+s>0)ctx.drawImage(tile,u,v)
+ }
+}
+function render(){
+ if(loaded!==clip)return;
+ const r=row(),pos=r.positions[t][slot];
+ $("prev").disabled=t===0;$("next").disabled=t===31;$("slider").value=t;
+ $("decision").textContent="Frame "+(t+1)+" / 32";
+ $("event").textContent=(t<24?"Context":"Scored "+(t-23)+" / 8")+" · "+d.names[slot]+" · ("+pos.map(x=>x.toFixed(1)).join(", ")+")";
+ $("native").setAttribute("aria-pressed",String(!reduced));$("pooled").setAttribute("aria-pressed",String(reduced));
+ $("note").textContent="Recording "+r.seed+" · Episode "+(r.episode+1)+" · Tick "+(r.origin+t-23);
+ $("cards").classList.toggle("hide",!$("zoom").checked);
+ for(const [j,box] of Array.from($("cards").children).entries()){
+  const tile=box.querySelector(".tile"),source=reduced||j<2?0:j-1,s=reduced?64:sizes[j];
+  tile.width=tile.height=s;
+  tile.getContext("2d").drawImage(images[source],0,(source===0?32*j+t:t)*s,s,s,0,0,s,s);
+  box.querySelector(".basis").textContent=s+" × "+s+(j===0?" original":reduced&&j>1?" pooled":" native");
+  const q=r[d.keys[j]],b=box.querySelector("b"),[result,color]=detection(q,t);
+  b.textContent=t<24?"Context":result;b.className=color==="no"?"rose":color==="shift"?"amber":tint[j];
+  box.querySelector("small").textContent="Edge "+f(q.edge[t])+" · Motion "+(t?f(q.motion[t-1]):"—");
+  const crop=box.querySelector(".crop");
+  closeup(tile,crop,pos);
+  box.querySelector(".sample").textContent=crop.width+" × "+crop.width+" pixels · "+d.names[slot]
+ }
+ $("explain").textContent="Edge and motion errors use the 64 × 64 readout. Displacements are shown as horizontal and vertical shifts from the true center.";
+ Array.from($("timeline").children).forEach((el,i)=>el.setAttribute("aria-pressed",String(i===t)));
+ Array.from($("targets").querySelectorAll("button")).forEach((el,i)=>el.setAttribute("aria-pressed",String(i===slot)));
+ try{window.history.replaceState(null,"","#clip/"+row().id+"/"+(t+1)+"/"+(slot+1)+"/"+(reduced?"pooled":"native"))}catch(_){}
+}
+function timeline(){
+ const el=$("timeline"),r=row();el.replaceChildren();
+ for(let j=0;j<32;j++){
+   const b=document.createElement("button");b.onclick=()=>seek(j);
+   const marks=d.keys.slice(1).map(k=>detection(r[k],j));
+   b.innerHTML="<small>"+(j+1)+"</small>"+marks.map(([z,c])=>'<i class="'+c+'"></i>').join("");
+   b.title="Frame "+(j+1)+" · "+marks.map(([z,c],k)=>d.keys[k+1]+" px "+z).join(" · ");el.append(b)
+ }
+}
+async function openClip(i,k,obj){
+ pause();clip=i;t=k;slot=obj;$("clip").value=i;
+ if(loaded!==i){
+   const r=row();
+   const stack=[r.pooled,r.native128,r.native192,r.native256].map(data=>{
+    const img=new Image();img.src="data:image/png;base64,"+data;return img
+   });
+   try{await Promise.all(stack.map(img=>img.decode()))}catch(e){$("loading").hidden=false;$("loading").textContent=e.message;return}
+   if(clip!==i)return;
+   images=stack;loaded=i
+ }
+ $("loading").hidden=true;timeline();render()
+}
+function scores(){
+ const key=$("group").value,seed=$("seed").value;
+ $("scope").textContent=seed==="all"?"Results across all 180 clips":"Recording "+seed+" · 45 clips";
+ const series=["clean","copy","64","128","192","256"].map(k=>(seed==="all"?d.report[k]:d.report[k].recordings[seed])[key]);
+ const fields=[["Frame RMSE",q=>f(q.rmse)],["Edge RMSE",q=>f(q.edge_rmse)],["Edge contrast",q=>f(q.contrast_pct)+"%"],["Motion RMSE",q=>f(q.motion_rmse)]];
+ if(key==="tail"){
+  for(const [k,title] of [["food","Food"],["poison","Poison"]]){
+   fields.push([title+" centered",q=>fmt(q[k].exact)+" / "+fmt(q[k].n)],[title+" within 2 px",q=>fmt(q[k].hits)+" / "+fmt(q[k].n)],
+    [title+" farther than 2 px",q=>fmt(q[k].far)],[title+" missed",q=>fmt(q[k].misses)])
+  }
+  fields.push(["Clips with all centers within 2 px",q=>fmt(q.all_held)+" / "+(q.frames/8)],
+   ["Clips with all centers exact",q=>fmt(q.all_exact)+" / "+(q.frames/8)])
+ }
+ $("scores").innerHTML='<table><thead><tr><th>Measure</th><th>Clean</th><th>Copy</th><th class="amber">64</th><th class="blue">128</th><th class="violet">192</th><th class="mint">256</th></tr></thead><tbody>'+
+ fields.map(([name,value])=>"<tr><td>"+name+"</td>"+series.map(q=>"<td>"+value(q)+"</td>").join("")+"</tr>").join("")+"</tbody></table>"
+}
+function link(){
+ const [key,id,step,obj,view]=location.hash.slice(1).split("/");
+ const i=byId(Number(id)),k=Number(step)-1,part=Number(obj)-1;reduced=view==="pooled";
+ if(key==="clip"&&i>=0&&Number.isInteger(k)&&k>=0&&k<32)openClip(i,k,Number.isInteger(part)&&part>=0&&part<4?part:2);
+ else openClip(0,24,2)
+}
+function main(){
+ for(const [j,title] of d.titles.entries()){
+  const box=document.createElement("article");
+  box.innerHTML='<h2></h2><div class="basis"></div><canvas width="64" height="64" class="tile"></canvas><b></b><small></small><canvas width="24" height="24" class="crop"></canvas><div class="sample"></div>';
+  box.firstChild.textContent=title;box.firstChild.className=tint[j];$("cards").append(box)
+ }
+ d.rows.forEach((r,i)=>$("clip").add(new Option(r.id+" · "+r.seed,i)));
+ $("gallery").textContent="Gallery of "+d.rows.length+" / 180 clips";
+ for(const [key,[i,k,z]] of Object.entries(d.examples)){
+  const b=document.createElement("button");b.textContent=key;b.onclick=()=>openClip(byId(i+1),k,z);$("examples").append(b)
+ }
+ d.names.forEach((name,j)=>{
+  const b=document.createElement("button");b.textContent=name;b.onclick=()=>{slot=j;timeline();render()};$("targets").append(b)
+ });
+ Object.keys(d.report.clean.recordings).forEach(seed=>$("seed").add(new Option(seed,seed)));
+ $("clip").onchange=e=>openClip(Number(e.target.value),t,slot);
+ $("another").onclick=()=>openClip((clip+1)%d.rows.length,t,slot);
+ $("group").onchange=scores;$("seed").onchange=scores;$("zoom").onchange=render;
+ $("native").onclick=()=>{reduced=false;render()};$("pooled").onclick=()=>{reduced=true;render()};
+ $("prev").onclick=()=>seek(t-1);$("next").onclick=()=>seek(t+1);$("slider").oninput=e=>seek(Number(e.target.value));
+ $("play").onclick=()=>timer?pause():play();$("speed").onchange=()=>{if(timer)play()};
+ window.addEventListener("keydown",e=>{
+  if(["INPUT","SELECT"].includes(e.target.tagName))return;
+  if(e.key==="ArrowLeft"||e.key==="ArrowRight"){e.preventDefault();seek(t+(e.key==="ArrowLeft"?-1:1))}
+ });
+ const values=d.keys.slice(1).map(k=>d.report[k].latent_values);
+ $("cost").innerHTML=values.map((n,i)=>'<div><b class="'+tint[i+1]+'">'+sizes[i+1]+' px</b><small>'+fmt(n)+' values · '+(n/values[0])+'×</small><i><span style="width:'+100*n/Math.max(...values)+'%;background:'+["#efb777","#91baff","#d9b4ff","#63e4bd"][i]+'"></span></i></div>').join("");
+ document.addEventListener("visibilitychange",()=>{if(document.hidden)pause()});
+ window.addEventListener("hashchange",link);
+ scores();link()
+}
+main()
+</script>
+</html>
