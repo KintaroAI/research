@@ -1,6 +1,6 @@
 # vm-00445 · Eight forecasts, one move and real feedback
 
-**Complete, pending tag · 2026-12-25.** [Plan](../tasks/00460-eight-moves.md) · [Reproduce](Makefile)
+**Complete · 2026-12-25.** Source `exp/vm-00445` · [Plan](../tasks/00460-eight-moves.md) · [Reproduce](Makefile)
 
 **After 100k demonstrations, the agent clicked on 145/180 clear routes with a moving history, versus 74/180 on the same boards from a still start.** It picked 157/180 correct first moves with history but reconstructed only 29/180 exact next boards. In autonomous learning its last successful click came at tick 1,602. From tick 1,862 through 12,000 it chose Right every time. That is 10,139 consecutive Right commands.
 
@@ -92,6 +92,8 @@ One predictor started at the [vm431](../00431-cold-teachers/README.md) random in
 ## Reproduction
 
 Use `make test run OUT=/tmp/vm445-copy` in this folder with a fresh output directory and the vm444 archive. Run `make replay OUT=/tmp/vm445-copy` to repeat the first 500 decisions of each phase. [Model and simulator](../dev/eight.py) · [Training](../dev/eight_train.py) · [Frozen tests](../dev/eight_eval.py) · [Live scores](../dev/eight_live.py) · [Independent checks](../dev/eight_verify.py) · [GPU replay](../dev/eight_replay.py) · [Viewer and video](../dev/eight_media.py).
+
+A [clean copy of the tag](/home/user/data/research/visual-motor-agent/exp_00445/tag-verification.log) passed 109 tests, the visual audits and CPU checks. It regenerated all frozen games, scores, comparisons, viewer and video byte for byte. A GPU replay of the first 500 ticks of each phase matched the recorded histories, 493 updates, losses, weights and Adam moments, plus all 4,000 forecast frames issued in those 500 play ticks. The play replay started at the archived demonstration endpoint. Later training was checked from the recorded outputs.
 
 ## Next
 
