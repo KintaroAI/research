@@ -1,0 +1,444 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What happens if the move changes? · VM 00452</title>
+<style>
+:root{color-scheme:dark;--bg:#0e151c;--panel:#17232f;--ink:#f3f7fb;--soft:#b2c6d5;--line:#344654;--mint:#63e4bd;--blue:#91baff;--amber:#efb777;--rose:#ffada2}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1360px;margin:auto;padding:22px clamp(10px,2.5vw,34px) 60px}
+h1,h2,p{margin:0}h1{font-size:clamp(26px,3vw,36px);line-height:1.2;letter-spacing:-.032em;margin:4px 0}
+h2{font-size:18px;line-height:1.25}p,small{color:var(--soft)}small{font-size:13px}
+.eyebrow{font-weight:740;letter-spacing:.12em;font-size:12px;color:var(--mint)}
+.blue{color:var(--blue)}.mint{color:var(--mint)}.amber{color:var(--amber)}.rose{color:var(--rose)}
+.row,.spread,label{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.spread{justify-content:space-between}
+button,select{font:600 14px/1.25 system-ui,sans-serif;color:inherit;background:#131e29;cursor:pointer;border:1px solid #435b6a;border-radius:8px;padding:8px 10px;min-height:37px;max-width:100%}
+button:hover,select:hover{border-color:var(--mint)}button:disabled{opacity:.45;cursor:default}
+button[aria-pressed=true]{background:var(--mint);color:#10202a;border-color:var(--mint)}
+:focus-visible{outline:3px solid var(--mint);outline-offset:3px}
+nav{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+nav button{padding:8px;border-radius:0;border:0;border-bottom:3px solid transparent;background:transparent;color:var(--soft);font-size:15px}
+nav button[aria-pressed=true]{background:none;color:var(--mint);border-color:var(--mint)}
+#description{margin-top:6px}
+#filters{margin-top:13px}
+label{font-size:14px;color:var(--soft)}
+#examples,#settings{margin:10px 0}
+#examples button,#ticks button{font-size:13px;padding:6px 9px;min-height:32px}
+#ticks button[aria-pressed=true]{background:var(--blue);border-color:var(--blue)}
+select{min-width:0}
+#transport,.box,article{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px;min-width:0}
+#transport{margin:15px 0 10px;padding:11px 14px}
+#actions button{min-width:78px}
+#decision,#move{font-size:16px;font-weight:680}#decision{min-width:121px}
+#play{min-width:72px;color:var(--mint);border-color:#588375}#play[aria-pressed=true]{color:#10202a}
+#slider{min-width:0;max-width:100%;flex:1 1 160px;accent-color:var(--mint);cursor:pointer}
+#clock{flex:1 1 480px}
+#cards{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px}
+#cards.prior{grid-template-columns:repeat(3,minmax(0,1fr))}
+article{text-align:center;padding:13px 9px}
+article h2{font-size:16px}
+article b{font-size:15px;display:block}
+article small{display:block;margin-top:3px}
+article[data-key=true]{border-color:#537da3;background:#1b3043}
+canvas{display:block;width:100%;height:auto;image-rendering:pixelated;aspect-ratio:1;margin:auto}
+.frame{position:relative;max-width:192px;margin:10px auto;outline:1px solid var(--line)}
+svg{position:absolute;inset:0;pointer-events:none;width:100%;height:auto}
+#explain{font-size:14px;margin:8px 0 13px}
+#reading{display:grid;grid-template-columns:82px repeat(3,minmax(0,1fr));gap:15px;align-items:center;margin:12px 0 18px}
+#map{image-rendering:auto;max-width:82px}
+#reading p{font-size:14px;margin-top:4px}
+#matrix{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px;margin-top:10px}
+#matrix.dream{grid-template-columns:repeat(4,minmax(0,1fr))}
+#matrix button{min-width:0;padding:8px;display:grid;gap:6px;grid-template-columns:repeat(2,minmax(0,1fr));background:var(--panel);color:var(--ink);border-color:var(--line)}
+#matrix b,#matrix strong{grid-column:1/-1}
+#matrix button:hover,#matrix button[aria-pressed=true]{border-color:var(--mint)}
+#matrix button[aria-pressed=true]{box-shadow:inset 0 2px 0 var(--mint)}
+#matrix span{min-width:0}#matrix canvas{max-width:122px}
+#matrix strong{font-size:13px}
+#matrix.live{grid-template-columns:repeat(16,minmax(0,1fr));gap:4px}
+#matrix.live button{padding:7px 2px;grid-template-columns:minmax(0,1fr)}
+#matrix.live strong{font-size:17px}
+#matrix.live span{grid-column:1/-1;font-size:11px}
+#keys{font-size:14px;gap:16px}
+#keys .order::before{content:"Left · "}#keys .order+span::before{content:"Right · "}
+.box{margin-top:15px}.box p{margin:8px 0 12px;font-size:14px}
+summary{font-weight:680;cursor:pointer}
+#inputs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+#inputs>div{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px}
+#inputs b{grid-column:1/-1;text-align:center;font-size:13px}
+#inputs canvas{max-width:64px}
+.scroll{overflow:auto}
+table{border-collapse:collapse;font-size:14px;width:100%;min-width:765px}
+th,td{text-align:right;border-top:1px solid var(--line);padding:7px 9px}
+th:first-child,td:first-child{text-align:left;white-space:nowrap}
+td.focus,th.focus{background:#1c373b}
+footer{color:var(--soft);font-size:14px;margin-top:15px}
+[hidden]{display:none!important}
+@media(max-width:1080px){
+ article h2{font-size:14px}article{padding:9px 6px}article small{font-size:12px}
+ #cards{gap:5px}
+ #matrix{gap:4px}#matrix button{font-size:13px;padding:6px 4px}
+ #inputs{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:880px){
+ #cards{grid-template-columns:repeat(6,minmax(0,1fr))}
+ #cards:not(.prior) article{grid-column:span 2}#cards:not(.prior) article:nth-child(-n+2){grid-column:span 3}
+ .frame{max-width:146px}#reading{grid-template-columns:72px 1fr;gap:7px}#map{grid-row:1/4}
+ #reading p,#reading b{display:inline;margin-right:5px}
+ #matrix.live{grid-template-columns:repeat(8,minmax(0,1fr))}
+ #matrix:not(.live) button{grid-template-columns:minmax(0,1fr)}
+ #matrix:not(.live) canvas{max-width:104px}
+ #keys .order::before{content:"Top · "}#keys .order+span::before{content:"Bottom · "}
+}
+@media(max-width:600px){
+ main{padding-top:15px}body{font-size:14px}nav{gap:3px}nav button{font-size:13px;padding:7px 5px}
+ .box,#transport{padding:9px}#actions{gap:4px}
+ #actions button{min-width:0;padding:7px 8px;font-size:13px}
+ #clock{gap:4px}#clock button,#clock select{font-size:13px;padding:7px}
+ #slider{flex-basis:100%;order:4}#decision{font-size:14px;min-width:0}#move{font-size:14px}
+ article{padding:9px 4px}article h2,article b{font-size:13px}article small{font-size:11px}
+ .frame{max-width:128px}
+ #matrix{gap:3px}#matrix button{padding:6px 2px;font-size:12px}#matrix strong{font-size:11px}
+ #inputs{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #reading p{font-size:13px}#reading{grid-template-columns:64px 1fr}
+}
+@media(max-width:380px){
+ #matrix button,#matrix strong{font-size:10px}
+ nav button,#actions button{font-size:12px}
+}
+</style>
+<main>
+<header class="spread">
+<div><div class="eyebrow">VM 00452 &nbsp; / &nbsp; CURSOR WORLD</div><h1>What if the move changes?</h1></div>
+<nav aria-label="Experiment view">
+<button id="commandTab">Change a command</button><button id="dreamTab">Imagine four moves</button><button id="playTab">Real play</button>
+</nav>
+</header>
+<p id="description"></p>
+<div class="row" id="filters">
+<label>Show <select id="filter"></select></label>
+<label>Maze <select id="route"></select></label>
+<button id="another">Next maze ›</button>
+<label><input id="marks" type="checkbox" checked> Mark incorrect cells</label>
+</div>
+<div class="row" id="examples"><small>500k examples</small></div>
+<div id="settings" class="spread">
+<div id="ticks" class="row"><small>Training moves</small></div>
+<div id="modes" class="row" hidden></div>
+</div>
+<p id="loading" class="mint" role="status">Opening the saved frames…</p>
+<div id="transport" class="spread">
+<div id="actions" class="row"></div>
+<div id="clock" class="row" hidden>
+<button id="play">Play</button><button id="prev" aria-label="Previous step">‹</button><button id="next" aria-label="Next step">›</button>
+<select id="speed" aria-label="Time per step"><option value="1700">Slow</option><option value="900" selected>1×</option><option value="450">2×</option><option value="225">4×</option></select>
+<span id="decision"></span><input id="slider" type="range" min="0" value="0" aria-label="Movement">
+</div>
+<div id="move"></div>
+</div>
+<section id="cards" aria-label="Matched observations and forecasts"></section>
+<p id="explain"></p>
+<section id="reading">
+<canvas width="240" height="240" id="map" aria-label="Simulator path"></canvas>
+<div id="a"></div><div id="b"></div><div id="c"></div>
+</section>
+<div class="spread"><h2 id="headline"></h2><div class="row" id="keys"></div></div>
+<div id="matrix"></div>
+<details class="box" id="past">
+<summary>Inspect the 24 input frames</summary>
+<div class="row"><p id="pastNote"></p>
+<select id="which" aria-label="Select forecast"><option value="after">After command</option><option value="before">Before command</option></select></div>
+<div id="inputs"></div>
+</details>
+<section class="box">
+<h2>All 288 matched mazes</h2>
+<p>The same five commands were tested separately on each maze. Board accuracy requires all 36 cells to match the simulator. The light is checked separately. The first column uses a random Transformer with trained vision.</p>
+<div id="scores" class="scroll"></div>
+<p>Each dream score counts mazes with four consecutive exact boards. Real play allows 32 decisions. The final click ends the game, so its board prediction is excluded.</p>
+</section>
+<footer>The light strip reads Up, Down, Left, Right and Click from left to right. The brightest square sets the command. A cross marks the cursor, a ring marks the target and gray squares are walls. Each cell is read by its closest template. A faint cross may count as blank. Use the arrow keys to step through the current view.</footer>
+</main>
+<script id="payload" type="application/json">__PAYLOAD__</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id),d=JSON.parse($("payload").textContent);
+const cell=v=>String.fromCharCode(65+v%6)+(1+Math.floor(v/6)),fmt=n=>n.toLocaleString("en-US");
+const codes="UDLRC",arrows=["↑","↓","←","→","●"],names=["command","dream","free","prior","play"];
+const stamps=d.reports.map(x=>x.tick),last=stamps.length-1;
+const ticks=stamps.map(t=>t?t/1000+"k":"Start");
+let mode="command",route=0,cp=last,t=0,timer=null,image=null,loaded=-1;
+const row=()=>d.rows[route],opening=()=>row().openings[cp],trial=()=>mode==="dream"&&cp!==last?row().earlier[cp]:row()[mode];
+const insert=()=>mode==="command",live=()=>mode==="play",dream=()=>!insert()&&!live();
+const available=()=>insert()||mode==="dream"&&row().earlier.length===last;
+const end=()=>insert()?4:trial().actions.length-1;
+const set=(el,val)=>el.setAttribute("aria-pressed",String(val));
+const count=mask=>{let n=0;while(mask){n+=mask%2;mask=Math.floor(mask/2)}return n};
+const mismatch=mask=>!mask?"Exact board":mask===-1?"Unscored":count(mask)===1?"1 cell differs":count(mask)+" cells differ";
+const cursor=k=>k>=0?"Cursor "+cell(k):["No cursor","Multiple cursors","Ambiguous cells"][-k-1];
+const forecast=(k,mask)=>mask<0?mismatch(mask):cursor(k)+" · "+mismatch(mask);
+const instructions={
+ command:"Start from one real history. Insert any command over the old board and compare the model’s new forecast with the simulator.",
+ dream:"The teacher supplies four shortest moves. After each one, the model receives its own predicted board with a clean command strip. The simulator stays outside this loop.",
+ free:"The model chooses each move on its own imagined board. Only the command lights are refreshed between steps. The simulator checks those same moves.",
+ prior:"One forward pass produces four command and outcome pairs. The simulator follows the commands read from that single forecast.",
+ play:"The model chooses a move, predicts its outcome and receives the real result. Only the simulator changes the game. Learning stays off."
+};
+const filters=[
+ ["All mazes",()=>true],
+ ["All five boards exact",r=>r.openings[cp].wrong.every(m=>m===0)],
+ ["Movement error",r=>r.openings[cp].wrong.some((m,a)=>m&&r.openings[cp].next[a]!==r.start)],
+ ["500k · Clicked",r=>!!r.play.hit],
+ ["500k · Timed out",r=>!r.play.hit],
+ ["500k · Four exact teacher steps",r=>r.dream.wrong.every(m=>!m)],
+ ["500k · Dream drift",r=>!r.dream.wrong[0]&&r.dream.wrong.slice(1).some(m=>m)]
+];
+function populate(){
+ const filter=$("filter"),menu=$("route"),selected=Number(filter.value)||0;
+ filter.replaceChildren();menu.replaceChildren();
+ const all=filters.map(([name,predicate],i)=>{
+   const ids=d.rows.flatMap((r,j)=>predicate(r)?[j]:[]);
+   const option=new Option(name+" ("+ids.length+")",i);option.disabled=!ids.length;filter.add(option);return ids
+ });
+ const active=all[selected].length?selected:0;filter.value=active;
+ const ids=all[active];if(!ids.includes(route))route=ids[0];
+ for(const i of ids){const r=d.rows[i];menu.add(new Option((i+1)+" · "+cell(r.start)+" → "+cell(r.goal)+" · "+r.length+" moves",i))}
+ menu.value=route;$("another").disabled=ids.length<2
+}
+function draw(el,board,lights){
+ const g=el.getContext("2d");g.imageSmoothingEnabled=false;
+ g.drawImage(image,0,board*64,64,64,0,0,64,64);
+ if(lights!==undefined)g.drawImage(image,0,lights*64,64,16,0,0,64,16)
+}
+function overlay(el,mask){
+ el.replaceChildren();if(!$("marks").checked||!mask||mask<0)return;
+ for(let i=0;i<36;i++)if(Math.floor(mask/2**i)%2){
+  const r=document.createElementNS("http://www.w3.org/2000/svg","rect");
+  r.setAttribute("x",8.5+8*(i%6));r.setAttribute("y",16.5+8*Math.floor(i/6));
+  r.setAttribute("width",8);r.setAttribute("height",8);r.setAttribute("fill","none");
+  r.setAttribute("stroke","#ff8272");r.setAttribute("stroke-width",".6");el.append(r)
+ }
+}
+function path(cells){
+ const g=$("map").getContext("2d"),x=k=>20+(k%6)*40,y=k=>20+Math.floor(k/6)*40,r=row();
+ g.clearRect(0,0,240,240);
+ for(let k=0;k<36;k++){g.fillStyle=r.walls.includes(k)?"#657886":"#1c2d3a";g.fillRect(x(k)-18,y(k)-18,36,36)}
+ g.strokeStyle="#63e4bd";g.lineWidth=6;g.lineJoin="round";g.beginPath();
+ for(const k of cells)g.lineTo(x(k),y(k));
+ g.stroke();g.beginPath();g.strokeStyle="#fff";g.lineWidth=4;g.arc(x(r.goal),y(r.goal),16,0,2*Math.PI);g.stroke();
+ g.fillStyle="#63e4bd";g.fillRect(x(cells[0])-7,y(cells[0])-7,14,14);
+ g.beginPath();g.arc(x(cells.at(-1)),y(cells.at(-1)),10,0,2*Math.PI);g.fill()
+}
+function previous(k){
+ if(k===0||insert())return [row().history.at(-1)];
+ const tr=trial();
+ return live()?[tr.truth[k-1]]:[tr.result[k-1],tr.truth[k-1]]
+}
+function inputs(){
+ const seq=row().history.map(k=>[k]);
+ const after=mode!=="prior"&&$("which").value==="after";
+ if(mode!=="prior"){
+  if(!insert())for(let k=0;k<t;k++){
+    seq.push([previous(k)[0],trial().truth[k]]);
+    seq.push(previous(k+1))
+  }
+  if(after)seq.push([previous(t)[0],insert()?opening().truth[t]:trial().truth[t]])
+ }
+ $("which").hidden=mode==="prior";
+ $("pastNote").textContent="Oldest first. Four frames become one code."+(after?" The last frame carries the supplied command.":"");
+ $("inputs").querySelectorAll("canvas").forEach((el,k)=>draw(el,...seq.slice(-24)[k]))
+}
+function frame(title,tint,tile,word,label,bad,key=false){
+ const parent=$("cards"),box=document.createElement("article");
+ box.dataset.key=String(key);
+ box.innerHTML='<h2></h2><div class="frame"><canvas width="64" height="64"></canvas><svg viewBox="0 0 64 64"></svg></div><b></b><small></small>';
+ box.firstChild.textContent=title;box.firstChild.className=tint;
+ draw(box.querySelector("canvas"),...tile);overlay(box.querySelector("svg"),bad);
+ const b=box.querySelector("b"),s=box.querySelector("small");
+ b.textContent=d.words[word];b.className=tint;
+ s.textContent=label;s.className=bad>0?"rose":"";
+ parent.append(box)
+}
+function metric(id,title,copy,tint=""){
+ const el=$(id);el.innerHTML="<b></b><p></p>";el.firstChild.textContent=title;el.firstChild.className=tint;el.lastChild.textContent=copy
+}
+function panels(){
+ const r=row(),q=opening();
+ $("cards").replaceChildren();$("cards").classList.toggle("prior",mode==="prior");
+ let a,real,wrong;
+ if(insert()){
+  a=t;real=[r.start,q.next[a]];wrong=q.wrong[a];
+  frame("Model choice","amber",[q.policy],q.first,"Initial command");
+  frame("Original guess","amber",[q.fixed],q.guess,forecast(q.fixedCursor,q.fixedWrong[a]),q.fixedWrong[a]);
+  frame("Supplied","mint",[r.history.at(-1),q.truth[a]],a,"Old board");
+  frame("New forecast","blue",[q.result[a]],q.read[a],forecast(q.cursor[a],wrong),wrong,true);
+  frame("Simulator","",[q.truth[a]],a,cursor(real.at(-1)));
+  $("explain").textContent="The original guess is the second frame predicted before you changed the move. Both outcome forecasts are compared to the real result of your selected command.";
+  metric("a","Model prefers "+d.words[q.first],"Teacher chooses "+d.words[r.teacher]);
+  metric("b",q.wrong.filter(m=>!m).length+" / 5 boards exact","With the command supplied","blue");
+  metric("c",q.fixedWrong.filter(m=>!m).length+" / 5 boards exact","Using the original guess","amber")
+ }else{
+  const tr=trial(),truth=tr.truth[t],p=tr.result[t],hit=tr.hit===t+1;
+  a=tr.actions[t];real=tr.cells.slice(0,t+2);wrong=hit?-1:tr.wrong[t];
+  const lastWord=t?tr.actions[t-1]:4;
+  if(live()||mode==="dream")frame("Last input","",previous(t),lastWord,t?"Previous result":"Initial maze");
+  if(mode!=="dream")frame(mode==="prior"?"Command frame":"Model choice","amber",[tr.policy[t]],a,"Brightest square");
+  if(mode!=="prior")frame("Supplied","mint",[previous(t)[0],truth],a,mode==="dream"?"Teacher command":"Selected command");
+  frame(mode==="prior"?"Outcome frame":"New forecast","blue",[p],tr.read[t],forecast(tr.cursor[t],wrong),wrong,true);
+  if(!live()&&mode!=="prior")frame("Feedback","mint",[p,truth],a,"Clean light restored");
+  frame("Simulator","",[truth],a,hit?"At click":cursor(real.at(-1)));
+  $("explain").textContent=live()?"The selected light appears on the preceding board and its real result. A hit ends the game, so the old target stays visible on that final frame.":
+   mode==="prior"?"No actions were inserted after this forecast. Each outcome frame is checked by executing the corresponding predicted commands.":
+   "Feedback keeps the forecast pixels below the command strip. It restores the supplied light even if the model drew a different one.";
+  const complete=tr.wrong.slice(0,t+1-Number(hit)).filter(k=>!k).length,expected=t+1-Number(hit);
+  metric("a",tr.left[t+1]+" moves to target","Simulator path · "+cell(r.start)+" to "+cell(r.goal));
+  metric("b",complete+" / "+expected+" exact boards","Through this step","blue");
+  metric("c",hit?"Clicked in "+tr.hit:live()&&t===31?"Timed out":wrong?"Prediction differs":"Exact board",
+   hit?"Terminal result unscored":tr.read[t]===a?"Forecast light matches":"Forecast light differs",hit||!wrong?"mint":"rose")
+ }
+ const c=real.at(-2),dest=real.at(-1),event=a===4?c===r.goal?"Hit":"Missed click":c===dest?"Blocked":"Moved";
+ $("move").textContent=d.words[a]+" · "+event+" · "+cell(c)+" → "+cell(dest);
+ path(real);inputs()
+}
+function matrix(){
+ const el=$("matrix"),tr=insert()?opening():trial();
+ el.replaceChildren();el.className=live()?"live":dream()?"dream":"";
+ $("headline").textContent=insert()?"All five commands":live()?"Executed commands":"Four predicted moves";
+ $("keys").innerHTML=live()?"A dot means Click. A dash marks an unscored result.":'<span class="blue order">forecast</span><span>simulator</span>';
+ for(let j=0;j<=end();j++){
+  const b=document.createElement("button"),a=insert()?j:tr.actions[j],skip=live()&&tr.hit===j+1,bad=tr.wrong[j];
+  if(live()){
+   b.innerHTML="<small>"+(j+1)+"</small><strong>"+arrows[a]+"</strong><span></span>";
+   b.lastChild.textContent=skip?"–":bad?count(bad)+" off":"Exact";
+   b.lastChild.className=bad&&!skip?"rose":"mint";b.title=d.words[a]+" · "+(skip?"Click":mismatch(bad))
+  }else{
+   b.innerHTML="<b></b>"+'<span><canvas width="64" height="64"></canvas></span>'.repeat(2)+"<strong></strong>";
+   b.firstChild.textContent=(insert()?"":(j+1)+" · ")+d.words[a];
+   draw(b.children[1].firstChild,tr.result[j]);draw(b.children[2].firstChild,tr.truth[j]);
+   b.lastChild.textContent=bad?count(bad)+" wrong":"Exact";
+   b.lastChild.className=bad?"rose":"mint"
+  }
+  b.onclick=()=>seek(j);el.append(b)
+ }
+}
+function report(){
+ const r=d.reports,moved=r[0].inserted.changed.count;
+ const fields=[
+  ["All five boards exact",288,v=>v.all_five],
+  ["All five boards and lights exact",288,v=>v.joint_five],
+  ["Individual boards",1440,v=>v.inserted.all.exact],
+  ["Cursor at correct cell",1440,v=>v.inserted.all.cursor],
+  ["Target at correct cell",1440,v=>v.inserted.all.goal],
+  ["All walls correct",1440,v=>v.inserted.all.walls],
+  ["Command preserved",1440,v=>v.inserted.all.command],
+  ["Exact after motion",moved,v=>v.inserted.changed.exact],
+  ["Original guess after motion",moved,v=>v.inserted.changed.fixed],
+  ["Copying after motion",moved,v=>v.inserted.changed.copy],
+  ["Optimal first move",288,v=>v.policy.optimal],
+  ["Four exact boards · teacher",288,v=>v.dream.exact_prefix[3]],
+  ["Four exact boards · model",288,v=>v.free.exact_prefix[3]],
+  ["Four exact boards · one forecast",288,v=>v.prior.exact_prefix[3]],
+  ["Clicked in real play",288,v=>v.play.clicks],
+  ["Clicked in minimum time",288,v=>v.play.shortest]
+ ];
+ let table="<table><thead><tr><th>Training moves</th>"+ticks.map(x=>"<th>"+x+"</th>").join("")+"</tr></thead><tbody>";
+ for(const [name,n,value] of fields){
+   table+="<tr><td>"+name+" / "+fmt(n)+"</td>"+r.map(v=>"<td>"+fmt(value(v))+"</td>").join("")+"</tr>"
+ }
+ $("scores").innerHTML=table+"</tbody></table>"
+}
+function render(){
+ if(loaded!==route)return;
+ $("prev").disabled=!t;$("next").disabled=t===end();$("slider").value=t;
+ $("decision").textContent=(live()?"Decision ":"Step ")+(t+1)+" / "+(end()+1);
+ $("actions").querySelectorAll("button").forEach((b,j)=>set(b,t===j));
+ Array.from($("matrix").children).forEach((b,i)=>set(b,i===t));
+ panels();
+ try{window.history.replaceState(null,"","#"+mode+"/"+(route+1)+"/"+(insert()?codes[t]:t+1)+"/"+stamps[cp])}catch(_){}
+}
+function pause(){clearInterval(timer);timer=null;$("play").textContent="Play";set($("play"),false)}
+function seek(i){pause();t=Math.min(end(),Math.max(0,i));render()}
+function play(){
+ pause();if(route!==loaded)return;if(t===end())t=0;render();
+ $("play").textContent="Pause";set($("play"),true);
+ timer=setInterval(()=>{t++;render();if(t===end())pause()},Number($("speed").value))
+}
+async function update(){
+ pause();
+ if(!available())cp=last;
+ populate();t=Math.min(t,end());const i=route;
+ if(i!==loaded){
+  const img=new Image();img.src="data:image/png;base64,"+d.banks[i];
+  try{await img.decode()}catch(e){$("loading").hidden=false;$("loading").textContent="Could not open this trial. "+e.message;return}
+  if(route!==i)return;
+  image=img;loaded=i
+ }
+ $("loading").hidden=true;$("route").value=i;
+ $("description").textContent=instructions[mode];
+ set($("commandTab"),insert());set($("dreamTab"),dream());set($("playTab"),live());
+ $("modes").hidden=!dream();$("actions").hidden=!insert();$("clock").hidden=insert();
+ $("slider").max=end();
+ $("ticks").querySelectorAll("button").forEach((b,k)=>{
+   b.hidden=!available()&&k!==last;set(b,cp===k)
+ });
+ $("modes").querySelectorAll("button").forEach((b,k)=>set(b,mode===names[k+1]));
+ $("scores").querySelectorAll("tr").forEach(tr=>Array.from(tr.children).forEach((v,j)=>v.classList.toggle("focus",j===cp+1)));
+ matrix();render()
+}
+function change(key){
+ mode=key;t=0;$("filter").value=0;update()
+}
+function link(){
+ mode="command";cp=last;t=0;$("filter").value=0;
+ const [view,id,step,tick]=location.hash.slice(1).split("/");
+ if(names.includes(view))mode=view;
+ route=d.rows[Number(id)-1]?Number(id)-1:d.default;
+ if(stamps.includes(Number(tick)))cp=stamps.indexOf(Number(tick));
+ if(insert()&&step&&step.length===1&&codes.includes(step))t=codes.indexOf(step);
+ if(!insert()&&Number.isInteger(Number(step))&&Number(step)>0)t=Number(step)-1;
+ update()
+}
+function main(){
+ $("commandTab").onclick=()=>change("command");$("dreamTab").onclick=()=>change("dream");$("playTab").onclick=()=>change("play");
+ for(const [i,name] of ticks.entries()){
+   const b=document.createElement("button");b.textContent=name;
+   b.onclick=()=>{cp=i;$("filter").value=0;update()};$("ticks").append(b)
+ }
+ for(const [i,name] of ["Teacher commands","Model commands","One forecast"].entries()){
+   const b=document.createElement("button");b.textContent=name;b.onclick=()=>change(names[i+1]);$("modes").append(b)
+ }
+ for(const [i,name] of d.words.entries()){
+   const b=document.createElement("button");b.textContent=arrows[i]+" "+name;
+   b.onclick=()=>seek(i);$("actions").append(b)
+ }
+ for(const [i,name] of d.examples){
+   const b=document.createElement("button");b.textContent=name;
+   b.onclick=()=>{
+    route=i;cp=last;$("filter").value=0;
+    mode=name.startsWith("Longest")?"play":name==="Dream drift"?"dream":"command";
+    const q=opening();
+    t=name==="Movement error"?q.next.findIndex((c,j)=>c!==row().start&&q.wrong[j]):0;
+    update()
+   };$("examples").append(b)
+ }
+ for(let j=0;j<6;j++){
+  const group=document.createElement("div");group.innerHTML="<b>Group "+(j+1)+"</b>"+'<canvas width="64" height="64"></canvas>'.repeat(4);$("inputs").append(group)
+ }
+ $("route").onchange=()=>{route=Number($("route").value);if(!insert())t=0;update()};
+ $("filter").onchange=()=>{if(!insert())t=0;update()};
+ $("another").onclick=()=>{const el=$("route");el.selectedIndex=(el.selectedIndex+1)%el.options.length;el.onchange()};
+ $("which").onchange=inputs;$("marks").onchange=render;
+ $("prev").onclick=()=>seek(t-1);$("next").onclick=()=>seek(t+1);$("slider").oninput=e=>seek(Number(e.target.value));
+ $("play").onclick=()=>timer?pause():play();$("speed").onchange=()=>{if(timer)play()};
+ window.addEventListener("keydown",e=>{
+  if(["INPUT","SELECT"].includes(e.target.tagName))return;
+  if(e.key==="ArrowLeft"||e.key==="ArrowRight"){e.preventDefault();seek(t+(e.key==="ArrowLeft"?-1:1))}
+ });
+ document.addEventListener("visibilitychange",()=>{if(document.hidden)pause()});
+ window.addEventListener("hashchange",link);
+ report();link()
+}
+main();
+</script>
+</html>
