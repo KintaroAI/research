@@ -1,5 +1,6 @@
-"""Task 00471. Exercise byte alignment, input hashes, exact matching and paired counts."""
+"""Tasks 00471–00472. Exercise alignment, input hashes, exact matching and paired counts."""
 import hashlib
+from io import BytesIO
 
 import numpy as np
 import pytest
@@ -24,6 +25,43 @@ def test_ties_to_even_and_near_ties(scale):
     assert result[1, :4].tolist() == [0, 1, 254, 255]
     assert result[-1, -1] == 255
     np.testing.assert_array_equal(result, score.pool(native, scale), strict=True)
+
+
+def test_threefold_footprints_round_after_the_whole_block():
+    blocks = np.zeros((64, 64, 9), np.uint8)
+    blocks[0, 0, :4] = 1
+    blocks[0, 1, :5] = 1
+    blocks[0, 2, :] = 254
+    blocks[0, 2, :4] = 255
+    blocks[0, 3, :] = 255
+    blocks[-1, 0, -1] = 255
+    native = blocks.reshape(64, 64, 3, 3).swapaxes(1, 2).reshape(192, 192)
+    reduced = audit.pool(native, 3)
+    assert reduced[0, :4].tolist() == [0, 1, 254, 255]
+    assert reduced[-1, 0] == 28
+    actual = np.random.default_rng(472).integers(256, size=(2, 3, 192, 192), dtype=np.uint8)
+    mean = actual.reshape(2, 3, 64, 3, 64, 3).mean(axis=(3, 5))
+    np.testing.assert_array_equal(audit.pool(actual, 3), np.rint(mean).astype(np.uint8), strict=True)
+
+
+def test_prior_arrays_include_reused_pooled_values_and_truth():
+    def archive(**arrays):
+        data = BytesIO()
+        np.savez(data, **arrays)
+        data.seek(0)
+        return np.load(data, allow_pickle=False)
+
+    shared = {"truth": np.array([3]), "128_pooled": np.array([123], np.uint8)}
+    with archive(**shared) as old:
+        current = dict(shared, **{"192_pooled": np.array([18], np.uint8)})
+        with archive(**current) as new:
+            audit.reuse(new, old)
+        current["128_pooled"] = np.array([124], np.uint8)
+        with archive(**current) as new, pytest.raises(ValueError, match="vm456 128_pooled"):
+            audit.reuse(new, old)
+        del current["truth"]
+        with archive(**current) as new, pytest.raises(ValueError, match="vm456 fields"):
+            audit.reuse(new, old)
 
 
 @pytest.mark.parametrize("size", [128, 256])

@@ -14,18 +14,19 @@ import wanboard_scores
 from wancursor import WARM
 import wancursor_scores as reader
 
-SIZES = (128, 256)
+SIZES = (128, 192, 256)
+PRIOR_SIZES = (128, 256)
 
 
 def footprints(native, scale):
     """Split both spatial axes at the boundaries of the original pixels."""
     require(native.dtype == np.uint8 and native.shape[-2:] == (64*scale, 64*scale)
-            and scale in (1, 2, 4), "Expected 64, 128 or 256 square byte images")
+            and scale in (1, 2, 3, 4), "Expected 64, 128, 192 or 256 square byte images")
     return native.reshape(*native.shape[:-2], 64, scale, 64, scale)
 
 
 def pool(native, scale):
-    # Sums up to 4,080 and their divisions by 1, 4 or 16 are exact in float32.
+    # Sums are exact. Division by 9 cannot yield a tie and stays at least 1/18 from it.
     # rint does one ties-to-even rounding after averaging the whole footprint.
     cells = footprints(native, scale)
     return np.rint(cells.mean(axis=(-3, -1), dtype=np.float32)).astype(np.uint8)
@@ -55,7 +56,7 @@ def add_native(stats, error, size, actions, overlap):
     for name, part in (("all", error), ("tail", tail), ("refresh", tail[refresh]),
                        ("stable", tail[~refresh]), ("overlap", tail[on]), ("separate", tail[~on])):
         require(stats[name]["frames"] == part.size, "Unequal native and pooled sample counts")
-        stats[name]["native_mae"] = float(part.mean()/(size*size)) if part.size else None
+        stats[name]["native_mae"] = int(part.sum())/(part.size*size*size) if part.size else None
 
 
 def score(clean, actions, images):
@@ -86,14 +87,16 @@ def score(clean, actions, images):
     return arrays, table
 
 
-def summarize(out, parent, size=None):
+def summarize(out, parent, size=None, previous=None):
     with np.load(check(parent/"Warm.npz", WARM), allow_pickle=False) as z:
         clean, actions, baseline = z["target"], z["actions"], z["Wan"]
         np.testing.assert_array_equal(clean, z["source"], strict=True)
     require(actions.shape == (180, 32), "Expected the vm446 primary sequences")
     images = {64: baseline}
-    for width in SIZES if size is None else (size,):
-        images[width] = np.load(out/f"native_{width}.npy", mmap_mode="r", allow_pickle=False)
+    sizes = SIZES if previous is not None else PRIOR_SIZES
+    for width in sizes if size is None else (size,):
+        directory = previous if previous is not None and width in PRIOR_SIZES else out
+        images[width] = np.load(directory/f"native_{width}.npy", mmap_mode="r", allow_pickle=False)
     arrays, table = score(clean, actions, images)
     reference = wanboard_scores.score(baseline, clean, actions)
     for group, values in reference.items():
@@ -112,5 +115,6 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     for key in ("out", "parent"):
         parser.add_argument("--"+key, type=Path, required=True)
+    parser.add_argument("--previous", type=Path)
     parser.add_argument("--size", type=int, choices=SIZES)
     summarize(**vars(parser.parse_args()))

@@ -8,7 +8,7 @@ from wanscale_native import read
 import wancursor_scores as reader
 
 
-@pytest.mark.parametrize('scale', [1, 2, 4])
+@pytest.mark.parametrize('scale', [1, 2, 3, 4])
 def test_native_reference_includes_overlap_and_lights(scale):
     commands = np.tile(np.arange(5), (7, 1))
     frame = np.stack([game.draw(i, i if i % 2 else 35, 24) for i in range(7)])

@@ -13,6 +13,7 @@ import wanboard as wan
 from wancursor import WARM
 
 BATCH = {128: 4, 256: 1}
+ALL_BATCH = {64: 4, 128: 4, 192: 1, 256: 1}
 COUNT = 180
 
 
@@ -25,14 +26,14 @@ def read(parent):
 
 
 def enlarge(frames, size):
-    require(size in BATCH and frames.shape[1:] == (33, 64, 64) and frames.dtype == np.uint8,
+    require(size in ALL_BATCH and frames.shape[1:] == (33, 64, 64) and frames.dtype == np.uint8,
             'Expected a 64-pixel source and one anchor per film')
     scale = size//64
     return frames.repeat(scale, axis=2).repeat(scale, axis=3)
 
 
 def batches(size, replay):
-    b = BATCH[size]
+    b = ALL_BATCH[size]
     require(COUNT % b == 0, 'Expected full batches')
     offsets = (0, COUNT-b) if replay else range(0, COUNT, b)
     return [slice(i, i+b) for i in offsets]
@@ -76,7 +77,7 @@ def run_size(out, clips, model, size, replay):
         y, latent = reconstruct(model, expanded)
         if replay:
             np.testing.assert_array_equal(y, pixels[take], strict=True)
-            require(saved['latent_shape'] == latent and saved['batch'] == BATCH[size], 'Replay settings')
+            require(saved['latent_shape'] == latent and saved['batch'] == ALL_BATCH[size], 'Replay settings')
             print('Matched', size, 'sequences', take.start+1, 'to', take.stop, 'all 32 frames', flush=True)
         else:
             pixels[take] = y
@@ -88,18 +89,18 @@ def run_size(out, clips, model, size, replay):
     pixels.flush()
     del pixels
     temp.rename(path)
-    info = dict(batch=BATCH[size], size=size, count=COUNT, latent_shape=latent, sha256=digest(path),
+    info = dict(batch=ALL_BATCH[size], size=size, count=COUNT, latent_shape=latent, sha256=digest(path),
                 inputs=input_hash.hexdigest(), seconds=time.monotonic()-start,
                 peak_bytes=torch.cuda.max_memory_allocated())
     record.write_text(json.dumps(info, indent=2)+'\n')
 
 
 @torch.inference_mode()
-def run(out, parent, weights, replay=False, size=None):
+def infer(out, clips, weights, sides, source_hash, replay=False):
     import diffusers
     from diffusers import AutoencoderKLWan
     wan.files(weights)
-    clips = read(parent)
+    require(clips.shape == (COUNT, 33, 64, 64) and clips.dtype == np.uint8, "Unexpected input films")
     torch.use_deterministic_algorithms(True)
     torch.backends.cudnn.allow_tf32 = False
     torch.backends.cuda.matmul.allow_tf32 = False
@@ -108,7 +109,7 @@ def run(out, parent, weights, replay=False, size=None):
                                              low_cpu_mem_usage=False).eval().requires_grad_(False).cuda()
     require(not model.training and not any(p.requires_grad for p in model.parameters())
             and all(p.dtype == torch.float32 for p in model.parameters()), 'Expected frozen float32 Wan')
-    info = dict(revision=wan.REVISION, files=wan.FILES, warm=WARM, diffusers=diffusers.__version__,
+    info = dict(revision=wan.REVISION, files=wan.FILES, warm=source_hash, diffusers=diffusers.__version__,
                 torch=str(torch.__version__), cuda=torch.version.cuda, device=torch.cuda.get_device_name(),
                 params=sum(p.numel() for p in model.parameters()), precision='float32',
                 sampling='posterior mean', scaling='integer pixel replication')
@@ -120,8 +121,12 @@ def run(out, parent, weights, replay=False, size=None):
             require(info[k] == saved[k], 'Changed '+k)
     else:
         config.write_text(json.dumps(info, indent=2)+'\n')
-    for side in BATCH if size is None else [size]:
+    for side in sides:
         run_size(out, clips, model, side, replay)
+
+
+def run(out, parent, weights, replay=False, size=None):
+    infer(out, read(parent), weights, BATCH if size is None else [size], WARM, replay)
 
 
 if __name__ == '__main__':
@@ -129,5 +134,5 @@ if __name__ == '__main__':
     for key in ('out', 'parent', 'weights'):
         parser.add_argument('--'+key, type=Path, required=True)
     parser.add_argument('--replay', action='store_true')
-    parser.add_argument('--size', type=int, choices=BATCH)
+    parser.add_argument('--size', type=int, choices=ALL_BATCH)
     run(**vars(parser.parse_args()))

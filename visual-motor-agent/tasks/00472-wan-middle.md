@@ -1,0 +1,3 @@
+# Task 00472 · Is 192 enough for the cursor?
+
+Add 192 × 192 to vm456's frozen Wan reconstruction, replicating each original pixel as a 3 × 3 square. Keep the 180 vm446 films intact, including the same clean anchor and 32 frames. Reuse the original 64, 128 and 256 results. Score the final eight boards and commands together per clip, targeting 99% (179 of 180). Check strict cursor and forced location, target overlap, the full 32 steps, native and averaged readouts, paired changes and latent cost. Keep the same frozen VAE and settings. No learning, new seeds or closed exam. Verify all scores and replay first and last GPU batches from the tag. Provide comparison images and video.

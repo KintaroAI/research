@@ -1,4 +1,4 @@
-"""Task 00471. Rebuild Wan's inputs and independently audit all three readouts on CPU."""
+"""Tasks 00471–00472. Rebuild Wan's inputs and independently audit each readout on CPU."""
 import argparse
 import hashlib
 from itertools import combinations
@@ -15,7 +15,8 @@ import wancursor_verify as prior
 
 
 N, STEPS = 180, 32
-BATCHES = {128: 4, 256: 1}
+BATCHES = {64: 4, 128: 4, 192: 1, 256: 1}
+PREVIOUS = "8354345ab6872e5327959788976b5b697f1bfb0eba5cc2e211774f59648fd97e"
 
 
 def source(parent, out):
@@ -51,7 +52,7 @@ def source(parent, out):
 
 def pool(images, scale):
     """Accumulate each subpixel offset separately and round the integer quotient to even."""
-    require(scale in (1, 2, 4) and images.shape[-2:] == (64*scale, 64*scale)
+    require(scale in (1, 2, 3, 4) and images.shape[-2:] == (64*scale, 64*scale)
             and images.dtype == np.uint8, "Invalid native image")
     sums = np.zeros((*images.shape[:-2], 64, 64), dtype=np.uint16)
     for y in range(scale):
@@ -65,7 +66,7 @@ def pool(images, scale):
 
 def resample(native, frames, side):
     """Hash expanded inputs including anchors. Read outputs and native errors excluding anchors."""
-    require(side in (64, 128, 256), "Unknown scale")
+    require(side in BATCHES, "Unknown scale")
     batch, count = frames.shape[:2]
     array(native, (batch, count-1, side, side), np.uint8, "native reconstruction")
     scale = side//64
@@ -131,18 +132,44 @@ def paired(first, second, use):
     return rows
 
 
-def verify(out, parent):
+def previous_scores(previous, out, saved):
+    """Bind the reused native files, model settings and every old score to vm456."""
+    hashes = manifest(previous, PREVIOUS)
+    old = json.loads(verified(previous, hashes, "run.json").read_text())
+    now = json.loads((out/"run.json").read_text())
+    for field in ("warm", "files", "revision", "params", "precision", "sampling", "scaling"):
+        require(now[field] == old[field], "Changed vm456 "+field)
+    for size in (128, 256):
+        # native_readout recomputes this hash when reading the pixels below.
+        settings = json.loads(verified(previous, hashes, f"run_{size}.json").read_text())
+        require(settings["sha256"] == hashes[f"native_{size}.npy"], f"Bad vm456 native hash {size}")
+    with np.load(verified(previous, hashes, "scores.npz"), allow_pickle=False) as original:
+        reuse(saved, original)
+    return json.loads(verified(previous, hashes, "summary.json").read_text())
+
+
+def reuse(saved, original):
+    expected = {name for name in saved.files if not name.startswith("192_")}
+    require(set(original.files) == expected, "Incorrect vm456 fields")
+    for key in original.files:
+        exact(saved[key], original[key], "vm456 "+key)
+
+
+def verify(out, parent, previous=None):
     frames, actions, truth, original, expected = source(parent, out)
     overlap = (truth == 3).any(-1)
     use = groups(actions, overlap)
     table, masks = {}, {}
     with np.load(out/"scores.npz", allow_pickle=False) as saved:
+        if previous is not None:
+            old = previous_scores(previous, out, saved)
         exact(saved["truth"], truth, "real sprites")
         exact(saved["overlap"], overlap, "cursor on target")
         checked = {"truth", "overlap"}
-        for side in (64, 128, 256):
+        for side in (64, 128, 192, 256) if previous is not None else (64, 128, 256):
             key = str(side)
-            pixels, native = (original, None) if side == 64 else native_readout(out, frames, side)
+            folder = previous if previous is not None and side in (128, 256) else out
+            pixels, native = (original, None) if side == 64 else native_readout(folder, frames, side)
             error = np.abs(pixels.astype(np.int16)-frames[:, 1:]).sum((-1, -2))
             fields = prior.results(pixels, truth, actions, False)
             for k, values in dict(pooled=pixels, **fields).items():
@@ -157,6 +184,11 @@ def verify(out, parent):
         require(set(saved.files) == checked, "Unexpected score fields")
     table["paired"] = {a+"_"+b: paired(masks[a], masks[b], use) for a, b in combinations(masks, 2)}
     require(json.loads((out/"summary.json").read_text()) == table, "Incorrect comparisons or counts")
+    if previous is not None:
+        reused = {k: table[k] for k in ("64", "128", "256")}
+        reused["paired"] = {k: v for k, v in table["paired"].items() if "192" not in k.split("_")}
+        require(old == reused, "Changed vm456 summary or paired counts")
+        print("Matched vm456 archive, all reused arrays and prior comparisons.")
     print("Matched vm446, expanded inputs, native hashes, pooled bytes, cell and command scores, "
           "paired changes, errors and latent dimensions.")
 
@@ -165,4 +197,5 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ("out", "parent"):
         parser.add_argument("--"+name, type=Path, required=True)
+    parser.add_argument("--previous", type=Path, help="vm456 archive for the 192-pixel extension")
     verify(**vars(parser.parse_args()))

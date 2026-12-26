@@ -10,7 +10,7 @@ def replicate(images, scale):
     return images.repeat(scale, axis=-2).repeat(scale, axis=-1)
 
 
-@pytest.mark.parametrize("scale", [1, 2, 4])
+@pytest.mark.parametrize("scale", [1, 2, 3, 4])
 def test_aligned_footprints_include_boundaries_and_last_partial_batch(scale):
     clean = np.random.default_rng(471).integers(256, size=(5, 4, 64, 64), dtype=np.uint8)
     native = replicate(clean, scale)
@@ -105,3 +105,19 @@ def test_threshold_counts_whole_sequences_and_needs_179_of_180():
     trial[1, -1, 4:12, 8:16] = 48
     _, scores_two = scores.score(clean, actions, {64: trial})
     assert not scores_two["64"]["meets_target"]
+
+
+def test_ninths_are_rounded_once():
+    raw = np.full((1, 1, 192, 192), 254, dtype=np.uint8)
+    raw[..., 0, :6] += 1
+    raw[..., 1, [0, 3, 4]] += 1
+    np.testing.assert_array_equal(scores.pool(raw, 3)[0, 0, 0, :2], [254, 255])
+
+
+def test_native_average_divides_the_integer_total_once():
+    errors = np.zeros((3, 8), dtype=np.int64)
+    errors[-1, -1] = 5
+    stats = {k: dict(frames=24) for k in ('all', 'tail', 'stable', 'separate')}
+    stats.update(refresh=dict(frames=0), overlap=dict(frames=0))
+    scores.add_native(stats, errors, 192, np.zeros_like(errors), errors < 0)
+    assert stats['tail']['native_mae'] == 5/(24*192*192)

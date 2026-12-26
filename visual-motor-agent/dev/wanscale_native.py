@@ -12,7 +12,7 @@ from square_world import X
 
 def read(frames, actions, scale):
     """Match replicated templates without reducing the resolution or rounding averages."""
-    require(frames.shape == (*actions.shape, 64*scale, 64*scale) and scale in (1, 2, 4)
+    require(frames.shape == (*actions.shape, 64*scale, 64*scale) and scale in (1, 2, 3, 4)
             and frames.dtype == np.uint8, 'Unexpected native images')
     stamps = templates().reshape(5, 7, 7).repeat(scale, axis=1).repeat(scale, axis=2)
     output = []
@@ -37,16 +37,17 @@ def read(frames, actions, scale):
     return np.concatenate(output), command
 
 
-def run(out, parent):
+def run(out, parent, previous=None):
     with np.load(parent/'Warm.npz', allow_pickle=False) as data:
         actions, base = data['actions'][:, -8:], data['Wan'][:, -8:]
     report = {}
     with np.load(out/'scores.npz', allow_pickle=False) as z:
         truth = z['truth'][:, -8:]
-        for width in (64, 128, 256):
+        for width in ((64, 128, 192, 256) if previous is not None else (64, 128, 256)):
+            directory = previous if previous is not None and width in (128, 256) else out
             key = str(width)
             frames = base if width == 64 else np.load(
-                out/f'native_{width}.npy', mmap_mode='r', allow_pickle=False)[:, -8:]
+                directory/f'native_{width}.npy', mmap_mode='r', allow_pickle=False)[:, -8:]
             labels, command = read(frames, actions, width//64)
             board = (labels == truth).all(-1)
             cursor = (np.isin(labels, [1, 3]) == np.isin(truth, [1, 3])).all(-1) & (labels != 5).all(-1)
@@ -69,4 +70,5 @@ if __name__ == '__main__':
     p = argparse.ArgumentParser(description=__doc__)
     for name in ('out', 'parent'):
         p.add_argument('--'+name, type=Path, required=True)
+    p.add_argument("--previous", type=Path)
     run(**vars(p.parse_args()))
