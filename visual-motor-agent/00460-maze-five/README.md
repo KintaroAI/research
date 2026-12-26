@@ -1,6 +1,6 @@
 # 00460 · What if we check every command?
 
-**Complete, pending tag · 2026-12-26.** [Plan](../tasks/00475-maze-five.md) · [Reproduce](Makefile)
+**Complete · 2026-12-26.** Source `exp/vm-00460` · [Plan](../tasks/00475-maze-five.md) · [Reproduce](Makefile)
 
 **Checking five outcomes eliminated blocked moves and missed clicks. The agent solved 285 of 288 mazes, one fewer than with a single veto.** It finished 227 by a shortest route, down from 233. Three trials kept moving until time ran out.
 
@@ -47,6 +47,8 @@ The [decision code](../dev/mazeplan.py) rebuilds all 288 vm453 histories, fixes 
 This is one checkpoint on an open test already used in development. Greedy solved 285 of 288, leaving little room to improve. A result on one or two mazes is a lead for investigation. The closed exam stayed sealed.
 
 Run `make test run OUT=/tmp/vm460-copy` with the named parent data and vision archives. Use `../dev/venv/bin/python ../dev/mazeplan_cases.py /tmp/vm460-copy` to identify the remaining timeouts. The [viewer and video](../dev/mazeplan_media.py) show the forecast for the executed command and the real result.
+
+A [clean copy of the tag](/home/user/data/research/visual-motor-agent/exp_00460/tag-verification.log) passed 139 tests, the visual audits and CPU checks. It regenerated the decisions and predictions for all arms on GPU. The trajectories, scores, viewer, figure and video matched byte for byte.
 
 ## Next
 
