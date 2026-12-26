@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wan and Moving · Cursor vision · VM 00446</title>
+<style>
+:root{color-scheme:dark;--bg:#0e141c;--card:#141f2b;--ink:#f0f6fa;--soft:#acbfcc;--line:#334455;--mint:#62e3bd;--blue:#9bbfff;--amber:#ffbe74;--radius:12px;font:15px/1.45 system-ui,sans-serif;color:var(--ink);background:var(--bg);font-variant-numeric:tabular-nums}
+*{box-sizing:border-box}
+body{width:min(1170px,96%);margin:0 auto;padding:24px 0 55px}
+header,.row,.bar,.legend,.subhead,.actions,.inline{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+header,.row,.bar,.legend,.subhead{justify-content:space-between}
+header{font:700 12px/1.5 ui-monospace,monospace;color:var(--soft);letter-spacing:.1em}
+header b,.Wan{color:var(--mint)}
+.Moving{color:var(--blue)}
+h1,h2,p{margin:0}
+h1{font-size:clamp(25px,3vw,36px);line-height:1.15;letter-spacing:-.035em;margin:16px 0 8px}
+h2{font-size:19px;line-height:1.3;letter-spacing:-.015em}
+p,small,label,.legend{color:var(--soft)}
+select,button{font:inherit;font-size:14px;font-weight:560;color:var(--ink);background:#1b2937;border:1px solid var(--line);border-radius:7px;cursor:pointer;padding:7px 10px;min-height:36px;max-width:100%}
+button:hover,select:hover{border-color:#7c9cb5;background-color:#213548}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--mint);outline-offset:3px}
+button:disabled{opacity:.5;cursor:default}
+[hidden]{display:none!important}
+.bar{margin-top:19px;border-top:1px solid var(--line);padding-top:14px}
+label{font-size:13px;display:inline-flex;align-items:center;gap:7px}
+#collection,#path{font-weight:600}
+#issue{max-width:min(240px,92vw)}
+#panels{display:grid;gap:12px;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:14px}
+#panels.noisy{grid-template-columns:repeat(4,minmax(0,1fr))}
+article{border:1px solid var(--line);border-radius:var(--radius);padding:12px 14px;background:var(--card);min-width:0}
+.subhead{align-items:baseline;gap:4px}
+canvas{display:block;width:min(100%,320px);height:auto;aspect-ratio:1;margin:10px auto;image-rendering:pixelated}
+#panels.noisy canvas{width:min(100%,256px)}
+.status{flex-wrap:wrap;display:flex;gap:3px 10px;align-items:baseline;justify-content:space-between}
+.status b{font-size:17px}
+.status span,article p{font-size:13px}
+.status span{color:var(--soft)}
+article p{margin:6px 0;min-height:20px}
+.bars{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;font:12px/1.7 ui-monospace,monospace;text-align:center;color:var(--soft)}
+.bars .on{color:var(--ink);font-weight:bold}
+.bars i{background:#364555;display:block;height:4px;position:relative}
+.bars i:after{content:'';position:absolute;left:44.85%;height:8px;top:-2px;border-left:1px solid #acc0c9}
+.bars em{height:4px;display:block;background:#7891a4}
+.bars .on em{background:currentColor}
+.error,.source{color:var(--amber)!important}
+#strip{display:grid;grid-template-columns:repeat(32,minmax(0,1fr));gap:4px;margin-top:13px}
+#strip button{display:flex;flex-direction:column;justify-content:center;padding:5px 0 6px;min-height:51px;align-items:center;border-radius:6px;position:relative}
+#strip button.future{background:#193439;color:#9fefd8}
+#strip button small{font:11px/1.4 ui-monospace,monospace}
+#strip button.failed{box-shadow:inset 0 -3px var(--amber)}
+#strip button[aria-pressed=true]{border-color:var(--mint);background:var(--mint);color:#14212b}
+#strip button[aria-pressed=true] small{color:inherit}
+#strip.short{grid-template-columns:repeat(4,minmax(0,1fr))}
+#strip.short button{flex-direction:row;gap:12px}
+#controls{margin:17px 0 0}
+#play{color:#12242c;background:var(--mint);border-color:var(--mint);width:78px;font-weight:700}
+#now{font-size:18px;font-weight:690}
+#seq{font-size:14px}
+#prev,#next{font-size:18px;line-height:18px;width:40px}
+.legend{font-size:13px;margin:9px 0 18px}
+section.summary{padding-top:18px;border-top:1px solid var(--line)}
+.summary p,footer{font-size:14px;color:var(--soft);margin:8px 0}
+table{width:100%;border-collapse:collapse;font-size:15px;margin:8px 0 16px;table-layout:fixed}
+th,td{text-align:right;padding:9px 0 9px 6px;border-bottom:1px solid #293746}
+th{font-size:13px;color:var(--soft);font-weight:500}
+td:first-child,th:first-child{text-align:left;padding-left:0;font-weight:700}
+footer{max-width:93ch}
+@media(max-width:1000px){
+ #strip{grid-template-columns:repeat(16,minmax(0,1fr))}
+ article{padding:10px}
+ #panels{gap:8px}
+}
+@media(max-width:870px){
+ #panels.noisy{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #panels.noisy canvas{width:min(100%,320px)}
+}
+@media(max-width:680px){
+ body{width:94%;padding-top:14px}
+ #panels{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #panels:not(.noisy) article:first-child{grid-column:1/-1;display:grid;grid-template-columns:46% 1fr;align-items:center;column-gap:12px}
+ #panels:not(.noisy) article:first-child canvas{grid-row:1/5;grid-column:1;width:min(100%,192px);margin:0 auto}
+ #strip{grid-template-columns:repeat(8,minmax(0,1fr))}
+ #issue{width:100%}
+ #panels{gap:6px}
+ article{padding:8px}
+ h2,.status b{font-size:16px}
+ .bars{gap:3px;font-size:10px}
+ #controls{align-items:flex-start}
+ .legend{font-size:12px}
+ th{font-size:11px}
+ td{font-size:13px}
+ .summary p,footer{font-size:13px}
+}
+@media(max-width:420px){
+ body{font-size:14px}
+ header{font-size:10px}
+ .inline,.actions{gap:5px}
+ button,select{padding:6px;font-size:13px}
+ .status span,article p,article small{font-size:12px}
+ #panels:not(.noisy) article:first-child{grid-template-columns:43% 1fr;column-gap:8px}
+ .bars{font-size:10px}
+}
+</style>
+<header><b>VM 00446 &nbsp; / &nbsp; CURSOR VISION</b><span>64 × 64 &nbsp; / &nbsp; FROZEN DECODERS</span></header>
+<h1>Which moves survive compression?</h1>
+<p>Compare two reconstructions of the same game. Every frame shows a command and the board after it.</p>
+<div class="bar">
+ <div class="inline">
+  <select id="collection" aria-label="Collection"><option value="Warm">32 frames · Game</option><option value="Clean">4 frames · Clean</option><option value="Noisy">4 frames · Noise σ 25</option></select>
+  <select id="path" aria-label="Example"></select>
+  <label id="blocklabel" hidden>Blocks <select id="blocks" aria-label="Obstacle count"></select></label>
+ </div>
+ <select id="issue" aria-label="Jump to an error"></select>
+</div>
+<div id="panels"></div>
+<div class="row" id="controls" hidden>
+ <div class="actions">
+  <button id="play">Play</button><button id="prev" title="Previous frame (left arrow)" aria-label="Previous frame">←</button><button id="next" title="Next frame (right arrow)" aria-label="Next frame">→</button>
+  <select id="speed" aria-label="Playback speed"><option value="1000">1×</option><option value="500">2×</option><option value="250">4×</option></select>
+ </div>
+ <div><span id="now"></span> <span id="seq"></span></div>
+ <div class="inline"><button id="jump">Future +1</button><button id="errors">Next error</button></div>
+</div>
+<div id="strip" aria-label="Recorded commands"></div>
+<div class="legend"><span id="legend"></span><span>Amber marks a board or command error in either decoder.</span></div>
+<section class="summary">
+ <h2 id="scope">All test clips</h2>
+ <p>Each count requires success on every frame in the segment. The examples include errors where available.</p>
+ <table>
+  <thead><tr><th>Decoder</th><th>Board</th><th>Brightest square</th><th>Bright &amp; correct</th><th>Board and command</th></tr></thead>
+  <tbody id="scores"></tbody>
+ </table>
+</section>
+<footer>Read the five bars from left to right as Up, Down, Left, Right and Click. A command must be uniquely brightest and reach the mark at 114.375 gray levels out of 255. The board passes when all 36 cells match their original objects. A1 is the top left.<br><br>
+Moving learned the cursor game and processes four frames at a time. Wan 2.1 is a pretrained video encoder and decoder. It also sees one initial board with the lights off, excluded from scoring. The eight future frames are real observations supplied to both models. This tests reconstruction only.</footer>
+<script id="payload" type="application/json">__PAYLOAD__</script>
+<script>
+'use strict';
+const by=id=>document.getElementById(id), d=JSON.parse(by('payload').textContent), models=['Moving','Wan'];
+const letters='UDLRC', coord=i=>i<0?(i===-1?'missing':'multiple'):String.fromCharCode(65+i%6)+(1+Math.floor(i/6));
+let row,t=0,timer=null,serial=0,atlas,panels,errors;
+const cases=()=>by('collection').value;
+const long=()=>cases()==='Warm';
+const opts=(target,entries)=>by(target).replaceChildren(...entries.map(([v,text])=>new Option(text,v)));
+const pause=()=>{clearInterval(timer);timer=null;by('play').textContent='Play'};
+const when=i=>long()?(i<24?'History '+(i+1)+' / 24':'Future +'+(i-23)+' / 8'):'Frame '+(i+1)+' / 4';
+const failed=(k,i)=>row.stats[k].wrong[i]>0||row.stats[k].call[i]!==row.actions[i];
+function advance(i){
+ t=(i+row.actions.length)%row.actions.length;
+ by('now').textContent=when(t);
+ by('seq').textContent=' · '+d.words[row.actions[t]];
+ for(const [k,p] of Object.entries(panels)){
+  const ctx=p.querySelector('canvas').getContext('2d');
+  ctx.drawImage(atlas[k],0,t*64,64,64,0,0,64,64);
+  const names=row.stats[k],s=names.sums[t],peak=Math.max(...s),act=names.call[t],win=names.winner[t];
+  const wrong=names.wrong[t], first=names.first[t],pos=coord(names.cursor[t]);
+  const title=p.querySelector('small'),label=p.querySelector('.status b'),value=p.querySelector('.status span'),note=p.querySelector('p');
+  title.textContent='Cursor '+pos;
+  label.textContent=act===-2?'Dim'+(win>=0?' · '+d.words[win]:''):act===-1?'Tie':d.words[act];
+  label.classList.toggle('error',act!==row.actions[t]);
+  value.textContent='Peak '+(peak/64).toFixed(1);
+  note.textContent=wrong?wrong+' cell'+(wrong>1?'s':'')+' off · '+coord(first)+(wrong>1?' first':''):'Exact board';
+  note.classList.toggle('error',wrong>0);
+  Array.from(p.querySelector('.bars').children).forEach((cell,j)=>{
+   cell.querySelector('em').style.width=String(100*s[j]/(255*64))+'%';
+   cell.title=d.words[j]+' · '+(s[j]/64).toFixed(2);
+   cell.classList.toggle('on',j===win);
+  });
+ }
+ Array.from(by('strip').children).forEach((b,i)=>b.setAttribute('aria-pressed',String(i===t)));
+}
+function select(i){pause();advance(i)}
+async function openClip(frame=0){
+ pause();
+ const id=++serial,k=cases(),num=Number(by('path').value)+(long()?0:Number(by('blocks').value)*72);
+ const selected=d.rows[k][num],images={};
+ await Promise.all(Object.entries(selected.images).map(async([key,pixels])=>{
+   const image=new Image();image.src='data:image/png;base64,'+pixels;await image.decode();images[key]=image;
+ }));
+ if(id!==serial)return;
+ row=selected;atlas=images;panels={};errors=[];
+ for(const name of Object.keys(row.images)){
+  const p=panels[name]=document.createElement('article');
+  p.innerHTML='<div class="subhead"><h2 class="'+name+'">'+d.names[name]+'</h2><small></small></div><canvas width="64" height="64" aria-label="'+d.names[name]+'"></canvas><div class="status"><b></b><span></span></div><p></p><div class="bars">'+[...letters].map(l=>'<span>'+l+'<i><em></em></i></span>').join('')+'</div>';
+ }
+ by('panels').classList.toggle('noisy',k==='Noisy');
+ by('panels').replaceChildren(...Object.values(panels));
+ by('strip').classList.toggle('short',!long());
+ by('strip').replaceChildren(...row.actions.map((a,i)=>{
+  const b=document.createElement('button'),bad=models.some(k=>failed(k,i));
+  b.title=when(i)+' · '+d.words[a]+(bad?' · Error':'');
+  b.innerHTML='<small>'+(i<24?i+1:'+'+(i-23))+'</small>'+letters[a];
+  b.classList.toggle('future',i>=24);
+  if(bad){errors.push(i);b.classList.add('failed')}
+  b.onclick=()=>select(i);return b;
+ }));
+ by('errors').disabled=!errors.length;
+ by('jump').hidden=!long();
+ by('controls').hidden=false;
+ by('legend').textContent=long()?'History 1–24 · Observed future +1 to +8':'Four observed steps';
+ advance(frame);
+}
+function change(){
+ const k=cases(),group=d.rows[k],prev=by('path').value;
+ by('blocklabel').hidden=long();
+ const choices=Object.keys(group).map(Number).filter(i=>long()||i<72);
+ opts('path',choices.map(i=>[i,(long()?'Sequence ':'Path ')+(i+1)]));
+ by('path').value=long()?0:(choices.includes(Number(prev))?prev:15);
+ opts('issue',[[-1,d.issues[k].length?'Jump to first error':'No errors'],...d.issues[k].map(([i,t,label],j)=>[j,label])]);
+ by('issue').disabled=!d.issues[k].length;
+ by('scope').textContent=long()?'All 180 sequences · Eight observed future frames':(k==='Clean'?'Clean input':'Noisy input')+' · All 792 four-frame clips';
+ by('scores').innerHTML=models.map(key=>{
+  const m=d.scores[k][key];
+  return '<tr><td class="'+key+'">'+d.names[key]+'</td>'+['board','winner','call','joint'].map(field=>'<td>'+m[field]+'</td>').join('')+'</tr>';
+ }).join('');
+ openClip();
+}
+opts('blocks',Array.from({length:11},(_,i)=>[i,i]));by('blocks').value=4;
+by('collection').onchange=change;
+by('blocks').onchange=by('path').onchange=()=>openClip();
+by('issue').onchange=()=>{
+ if(by('issue').selectedIndex===0)return;
+ const [i,frame]=d.issues[cases()][Number(by('issue').value)];
+ by('path').value=long()?i:i%72;
+ if(!long())by('blocks').value=Math.floor(i/72);
+ by('issue').selectedIndex=0;openClip(frame);
+};
+by('play').onclick=()=>{
+ if(timer!==null)return pause();
+ by('play').textContent='Pause';
+ timer=setInterval(()=>advance(t+1),Number(by('speed').value));
+};
+by('speed').onchange=()=>{if(timer!==null){pause();by('play').click()}};
+by('prev').onclick=()=>select(t-1);by('next').onclick=()=>select(t+1);
+by('jump').onclick=()=>select(24);
+by('errors').onclick=()=>select(errors.find(i=>i>t)??errors[0]);
+document.addEventListener('keydown',e=>{
+ if(!row||e.target.tagName==='SELECT'||e.altKey||e.ctrlKey||e.metaKey)return;
+ if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();select(t+(e.key==='ArrowRight'?1:-1))}
+ if(e.key===' '&&e.target.tagName!=='BUTTON'){e.preventDefault();by('play').click()}
+});
+change();
+</script>
+</html>

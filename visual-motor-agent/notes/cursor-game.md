@@ -167,3 +167,11 @@ For future prediction, freeze the moving weights and score each of the four hori
 Use eight.py and eight_train.py with frozen Moving from vm444. Each frame combines one executed command and the resulting board. Six visual codes hold 24 observations. Two predicted codes decode to eight full command and board frames. Execute the brightest square of the first frame. At tick eight the first complete target is available. Recompute its forecast with current weights for the gradient, then slide the window one frame each tick. Save original live forecasts before acting. Keep eight_eval.py frozen tests separate from eight_live.py scores of issued forecasts. Run eight_verify.py for CPU verification and eight_replay.py for both GPU prefixes.
 
 After 100k observations, 145/180 warm clear games ended in clicks, versus 74/180 from a still start and 7/144 detours. Only 29/180 next boards were exact with history. With feedback and learning at 0.000003 the last click was at tick 1,602, followed eventually by 10,139 consecutive Right choices through tick 12,000. Warm success dropped to 14/180. Compare unchanged boards and changed ones separately. The next useful control would freeze learning during play.
+
+## vm-00446 · Wan 2.1 video reconstruction
+
+[Report](../00446-wan-vision/README.md) · [View the frames](/home/user/data/research/visual-motor-agent/exp_00446/comparison.html)
+
+Use the Makefile to load the frozen Wan 2.1 video VAE alone. The separate dependency directory avoids changing the project GPU environment. The cached checkpoint lives under `~/data/research/visual-motor-agent/wan-2.1-0fad780a/vae`. Use one clean initial frame and groups of four scored frames. Wan carries context across codes and stores 16 × 8 × 8 values per step. Moving independently encodes each group as 64 × 4 × 4. Keep each predictor with its original codec.
+
+On 180 observed continuations, Wan preserved all 1,440 command signals and the reader found the cursor in the right cell in 106 frames. Moving preserved all 1,440 cursor locations. Whole clips with all eight boards and commands correct were 0/180 and 178/180 respectively. Use Moving for 64 × 64 game observations. Reconstructing supplied sequences does not test forecasting.
