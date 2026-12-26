@@ -72,7 +72,7 @@ def snapshot(out, model, tick):
             save_npy(out/arm/f'demo/weights/{live.BASE+tick}.npy', weights)
 
 
-def run(out, previous, vision, parent, control, first, *, forced=None, metadata=None):
+def run(out, previous, vision, parent, control, first, *, forced=None, metadata=None, queries=None):
     files = manifest(previous, PREVIOUS)
     plan, omitted = extended(first, parent, control)
     old = load(verified(previous, files, 'Student.npz'))
@@ -95,6 +95,9 @@ def run(out, previous, vision, parent, control, first, *, forced=None, metadata=
     if forced is not None:
         require((forced[:START] == -1).all(), 'Intervention before handover')
         cfg.update(metadata)
+    if queries is not None:
+        require(forced is None, 'Expected greedy play for simulator queries')
+        cfg.update(metadata)
     (out/'demo/optimizer').mkdir(parents=True)
     for arm in mentor.ARMS:
         (out/arm/'demo/weights').mkdir(parents=True)
@@ -115,7 +118,11 @@ def run(out, previous, vision, parent, control, first, *, forced=None, metadata=
                   int(old['game'][-1])+1, int(old['step'][-1])+1, flush=True)
         offset = tick-1-START
         valid[offset] = targets
-        losses[offset].copy_(model.pair(torch.from_numpy(frames), torch.from_numpy(targets)))
+        if queries is None:
+            terms = model.pair(torch.from_numpy(frames), torch.from_numpy(targets))
+        else:
+            terms = queries.step(model, tick, frames, targets)
+        losses[offset].copy_(terms)
         if tick in AUDIT:
             windows.append(model.batch.cpu().numpy())
         if tick in TICKS or tick in OPT:
@@ -123,7 +130,8 @@ def run(out, previous, vision, parent, control, first, *, forced=None, metadata=
 
     predict = live.Predictor(model)
     print('Reconstructing vm464 prefix from saved forecasts without updates', flush=True)
-    data = live.play(plan, Resume(old, film, predict), update, count=STOP, forced=forced)
+    data = live.play(plan, Resume(old, film, predict), update, count=STOP, forced=forced,
+                     observe=queries.observe if queries is not None else None)
     require(model.count == STOP-START and predict.calls == 2*model.count, 'Wrong update count')
     require(torch.isfinite(losses).all(), 'Invalid objective')
     check_base(model.codec, original)
@@ -137,6 +145,8 @@ def run(out, previous, vision, parent, control, first, *, forced=None, metadata=
         proposed = live.eight.actions(data['policy'])
         exact(data['actions'], np.where(forced >= 0, forced, proposed), 'executed directions')
         save(out/'injections.npz', dict(forced=forced, proposed=proposed))
+    if queries is not None:
+        queries.finish(out)
     save(out/'Student.npz', data)
     print(model.count, 'new updates, unchanged vision, matched vm464 prefix')
 

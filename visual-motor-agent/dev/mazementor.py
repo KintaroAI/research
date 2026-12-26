@@ -29,14 +29,17 @@ class Student(train.Paired):
         require(self.teacher.weights.data_ptr() != self.opt.weights.data_ptr(), 'Teacher alias')
         require(not any(p.requires_grad for p in self.teacher.net.parameters()), 'Teacher gradients')
 
-    def update(self):
+    def update(self, additional=None):
         clips = torch.stack((self.batch[:32], self.batch[1:]))
         history = self.codec.codes(clips[:, :24])
         prediction = history[:, -1:]+self.net.ahead_block(history)
         code, pixel = train.objective(prediction, clips[:, 24:], self.valid, self.codec)
         # Match vm432 over both complete forecasts. Only real targets depend on the reset mask.
         extra = self.teacher.disagreement(prediction, self.codec.paint(prediction), history, self.codec)
-        (code+pixel+extra).backward()
+        objective = code+pixel+extra
+        if additional is not None:
+            objective = objective+additional
+        objective.backward()
         gradient = torch.cat([p.grad.flatten() for p in self.net.parameters()])
         self.net.zero_grad(set_to_none=True)
         self.opt.advance(gradient, self.dense)

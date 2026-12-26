@@ -16,10 +16,14 @@ from priming_audit import require
 from ratecontrol_check import exact
 
 
-def replay(out, previous, vision, interventions=False):
+def replay(out, previous, vision, interventions=False, queries=False):
     prior = restore(previous)
     plan = load(out/'mazes.npz')
     data = load(out/'Student.npz')
+    if queries:
+        from boardqueries import schedule, simulate, query_step
+        query = load(out/'queries.npz')
+        exact(query['direction'], schedule(), 'query directions')
     if interventions:
         from randommoves import schedule
         forced = schedule()
@@ -54,8 +58,18 @@ def replay(out, previous, vision, interventions=False):
                         require(proposal == saved_moves['proposed'][i], 'Different proposal')
                     action = forced[i] if forced[i] >= 0 else proposal
                     require(action == data['actions'][i], 'Different executed command')
-            inputs = torch.from_numpy(film[2*i-8:2*i+25])
-            loss = model.pair(inputs, torch.from_numpy(work['valid'][i-START]))
+            inputs = film[2*i-8:2*i+25]
+            mask = work['valid'][i-START]
+            if queries and query['direction'][i] >= 0:
+                j = np.searchsorted(query['ticks'], i+1)
+                require(query['ticks'][j] == i+1, 'Missing replayed query')
+                lamp = plan['lights'][data['game'][i], data['step'][i]]
+                _, command, target = simulate(data['before'][i], query['direction'][i], lamp)
+                loss, image, mse, digest = query_step(model, inputs, mask, command, target)
+                exact(image, query['forecast'][j], 'simulated outcome forecast')
+                require(mse == query['mse'][j] and digest == query['input_sha256'][j], 'Query loss or history')
+            else:
+                loss = model.pair(torch.from_numpy(inputs), torch.from_numpy(mask))
             exact(loss.cpu().numpy(), losses[i-START], 'training objective')
             teacher.lerp_(model.opt.weights, .0001)
             require(torch.equal(teacher, model.teacher.weights), 'Different teacher update')
@@ -70,7 +84,9 @@ def replay(out, previous, vision, interventions=False):
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--interventions', action='store_true')
+    group = parser.add_mutually_exclusive_group()
+    group.add_argument('--interventions', action='store_true')
+    group.add_argument('--queries', action='store_true')
     for name in ('out', 'previous', 'vision'):
         parser.add_argument('--'+name, type=Path, required=True)
     torch.use_deterministic_algorithms(True)

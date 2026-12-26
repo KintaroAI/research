@@ -115,7 +115,7 @@ class Predictor:
         return prediction[0, 0].cpu().numpy()
 
 
-def play(plan, predict, update=None, count=N, *, forced=None):
+def play(plan, predict, update=None, count=N, *, forced=None, observe=None):
     """An optional precommitted direction replaces the proposal before the result query."""
     if forced is None:
         forced = np.full(count, -1, np.int8)
@@ -142,6 +142,8 @@ def play(plan, predict, update=None, count=N, *, forced=None):
         histories.update(history)
         policy[i] = predict(history)
         proposal = eight.actions(policy[i])
+        if observe is not None:
+            observe(i+1, tuple(state), light.copy())
         a = actions[i] = forced[i] if injected[i] else proposal
         film[h+24] = maze.frame(state, a, light)
         issued = film[h+1:h+25]
