@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Can Wan preserve a larger cursor? · VM 00455</title>
+<style>
+:root{color-scheme:dark;--bg:#10161d;--panel:#17232f;--ink:#f3f7fb;--soft:#afc3d4;--line:#334757;--mint:#63e4bd;--blue:#91baff;--amber:#efb777;--rose:#ffada2}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1770px;margin:auto;padding:20px clamp(10px,2vw,34px) 50px}
+h1,h2,p{margin:0}h1{font-size:clamp(26px,3vw,36px);line-height:1.2;letter-spacing:-.032em;margin:4px 0}
+h2{font-size:18px;line-height:1.25}p,small{color:var(--soft)}small{font-size:13px}
+.eyebrow{font-weight:750;letter-spacing:.1em;font-size:12px;color:var(--mint)}
+.blue{color:var(--blue)}.mint{color:var(--mint)}.amber{color:var(--amber)}.rose{color:var(--rose)}
+.row,.spread,label{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.spread{justify-content:space-between}label{font-size:14px;color:var(--soft)}
+button,select{font:600 14px/1.25 system-ui,sans-serif;color:inherit;background:#131e29;cursor:pointer;border:1px solid #435b6a;border-radius:8px;padding:8px 11px;min-height:37px;max-width:100%;min-width:0}
+button:hover,select:hover{border-color:var(--mint)}button:disabled{opacity:.45;cursor:default}
+button[aria-pressed=true]{background:var(--mint);color:#10202a;border-color:var(--mint)}
+:focus-visible{outline:3px solid var(--mint);outline-offset:3px}
+#examples{margin:12px 0}
+#examples button{font-size:13px;padding:6px 9px;min-height:33px}
+.box,article{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px;min-width:0}
+#bar{margin:12px 0 10px;padding:10px 13px}
+#decision,#event{font-size:16px;font-weight:680}
+#play{min-width:73px;color:var(--mint);border-color:#588375}#play[aria-pressed=true]{color:#10202a}
+#slider{min-width:0;max-width:100%;flex:1 1 150px;accent-color:var(--mint);cursor:pointer}
+#clock{flex:1 1 460px}
+#cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+article{text-align:center;padding:12px 9px}
+article b{font-size:15px;display:block}
+article small{display:block;margin-top:4px}
+article:nth-child(2){border-color:#7f674a;background:#302b26}
+article:nth-child(4){border-color:#537da3;background:#1b3043}
+canvas{display:block;width:100%;height:auto;image-rendering:pixelated;aspect-ratio:1;margin:10px auto}
+.tile{max-width:384px;outline:1px solid var(--line)}
+.crop{max-width:144px;outline:1px solid var(--line)}
+#cards.hide .crop{display:none}
+#explain{font-size:14px;margin:9px 0 13px}
+#timeline{display:grid;grid-template-columns:repeat(32,minmax(0,1fr));gap:4px;margin:10px auto}
+#timeline button{padding:7px 2px;display:grid;gap:4px;min-width:0;background:var(--panel);color:var(--ink);border-color:var(--line)}
+#timeline button:nth-child(n+25){border-color:#537da3;background:#20344c}
+#timeline button:hover,#timeline button[aria-pressed=true]{border-color:var(--mint)}
+#timeline button[aria-pressed=true]{box-shadow:inset 0 2px 0 var(--mint)}
+#timeline button[aria-pressed=true] small{color:var(--mint)}
+#timeline strong{font-size:15px}
+#timeline i{border-radius:3px;height:5px;margin:1px 3px}
+#timeline i.yes{background:var(--mint)}#timeline i.no{background:var(--rose)}
+#legend{font-size:14px}
+.box{margin-top:15px}.box p{margin:8px 0;font-size:14px}
+.scroll{overflow:auto}
+table{border-collapse:collapse;font-size:14px;width:100%;min-width:710px}
+th,td{text-align:right;border-top:1px solid var(--line);padding:7px 9px}
+th:first-child,td:first-child{text-align:left;white-space:nowrap}
+footer{color:var(--soft);font-size:14px;margin-top:15px}
+[hidden]{display:none!important}
+@media(max-width:1100px){
+ article h2{font-size:16px}article{padding:9px 6px}article small{font-size:12px}
+ #cards{gap:5px}
+ #timeline{grid-template-columns:repeat(16,minmax(0,1fr))}
+}
+@media(max-width:800px){
+ main{padding-top:14px}body{font-size:14px}
+ .box,#bar{padding:9px}
+ #clock{gap:4px}#clock button,#clock select{font-size:13px;padding:7px}
+ #slider{flex-basis:100%;order:4}#decision,#event{font-size:14px}
+ #cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+ article{padding:9px 5px}article h2,article b{font-size:14px}article small{font-size:12px}
+ .crop{max-width:80px}
+}
+@media(max-width:580px){#timeline{grid-template-columns:repeat(8,minmax(0,1fr))}}
+</style>
+<main>
+<header class="spread">
+<div><div class="eyebrow">VM 00455 &nbsp; / &nbsp; FROZEN WAN 2.1</div><h1>Can Wan preserve a larger cursor?</h1></div>
+<div class="row">
+<label>Clip <select id="clip"></select></label><button id="another">Next clip ›</button>
+<label><input type="checkbox" id="zoom" checked> Cursor close-ups</label>
+</div>
+</header>
+<p>The same video runs through the same encoder and decoder twice. The cross grows from 5 to 9 pixels across and its stroke from 1 to 3 pixels. The ring stays on top.</p>
+<div id="examples" class="row"><small>Scored examples</small></div>
+<p class="mint" id="loading" role="status">Opening saved frames…</p>
+<div id="bar" class="box spread">
+<div id="clock" class="row">
+<button id="play">Play</button><button id="prev" aria-label="Previous frame">‹</button><button id="next" aria-label="Next frame">›</button>
+<select id="speed" aria-label="Time per frame"><option value="1600">Slow</option><option value="900" selected>1×</option><option value="450">2×</option><option value="225">4×</option></select>
+<span id="decision"></span><input id="slider" type="range" min="0" max="31" value="24" aria-label="Frame">
+</div>
+<div id="event"></div>
+</div>
+<section id="cards" aria-label="Inputs and decoded frames"></section>
+<p id="explain"></p>
+<div class="spread"><h2>Cursor accuracy · 5 px above, 9 px below</h2><p id="legend"><span class="mint">Correct</span> · <span class="rose">Wrong</span> · Blue tiles mark the last eight frames</p></div>
+<div id="timeline"></div>
+<section class="box">
+<div class="spread"><h2>Final eight frames · 180 matched clips</h2>
+<label>Score <select id="group"><option value="tail">All frames</option><option value="overlap">Cursor on the ring</option><option value="separate">Cursor away from the ring</option></select></label>
+</div>
+<p>Gained and lost count individual cases that changed with the larger cross. The strict clip score requires all 36 cells and the command to match for eight consecutive frames.</p>
+<div id="scores" class="scroll"></div>
+<p>The cursor must appear exactly once in the correct cell. The forced guess always tries to locate a cross even when none is clear. It is a separate diagnostic and earns no credit toward the strict score.</p>
+</section>
+<footer>Each board is a 64 × 64 grayscale frame enlarged with nearest-neighbor scaling. The top strip reads Up, Down, Left, Right and Click from left to right. A command needs a unique brightest square above the brightness threshold. Use the arrow keys to step.</footer>
+</main>
+<script id="payload" type="application/json">__PAYLOAD__</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id),d=JSON.parse($("payload").textContent);
+const cell=v=>String.fromCharCode(65+v%6)+(1+Math.floor(v/6)),fmt=n=>n.toLocaleString("en-US");
+const cursor=k=>k>=0?"Cursor "+cell(k):["No cursor","Multiple cursors","Tied cell"][-k-1];
+const names=[null,"small",null,"large"],tint=["","amber","","blue"],row=()=>d.rows[clip];
+const command=k=>k>=0?d.words[k]:k===-1?"Tied":"Too dim";
+const count=mask=>{let n=0;while(mask>0){n+=mask%2;mask=Math.floor(mask/2)}return n};
+let clip=0,t=24,loaded=-1,image=null,timer=null;
+function pause(){clearInterval(timer);timer=null;$("play").textContent="Play";$("play").setAttribute("aria-pressed","false")}
+function seek(i){pause();t=Math.min(31,Math.max(0,i));render()}
+function play(){
+ pause();if(loaded!==clip)return;if(t===31)t=0;render();
+ $("play").textContent="Pause";$("play").setAttribute("aria-pressed","true");
+ timer=setInterval(()=>{t++;render();if(t===31)pause()},Number($("speed").value))
+}
+function render(){
+ if(loaded!==clip)return;
+ const r=row(),loc=r.location[t],act=r.actions[t];
+ $("prev").disabled=t===0;$("next").disabled=t===31;$("slider").value=t;
+ $("decision").textContent="Frame "+(t+1)+" / 32";
+ $("event").textContent=(t<24?"Context "+(t+1)+" / 24":"Scored "+(t-23)+" / 8")+" · "+d.words[act]+" · "+cell(loc)+(r.overlap[t]?" · On target":"");
+ for(const [j,box] of Array.from($("cards").children).entries()){
+  const el=box.querySelector(".tile"),crop=box.querySelector(".crop");
+  el.getContext("2d").drawImage(image,0,(j*32+t)*64,64,64,0,0,64,64);
+  crop.getContext("2d").drawImage(el,4+8*(loc%6),Math.min(48,12+8*Math.floor(loc/6)),16,16,0,0,16,16);
+  const q=r[names[j]],k=q?q.cursor[t]:loc,a=q?q.call[t]:act;
+  const b=box.querySelector("b");b.textContent=cursor(k)+" · "+command(a);b.className=k!==loc||a!==act?"rose":tint[j];
+  const note=box.querySelector("small");
+  if(q){
+   const n=count(q.wrong[t]),peak=q.peak[t];
+   note.textContent=(n?n===1?"1 cell differs":n+" cells differ":"Exact board")+" · Forced guess "+(peak<0?"tied":cell(peak));
+  }else note.textContent=j===0?"Original · 1 px stroke":"Larger · 3 px stroke"
+ }
+ const a=r.small.cursor[t]===loc,b=r.large.cursor[t]===loc;
+ $("explain").textContent=(b?a?"Both sizes put the cursor in the correct cell.":"Only the larger cursor was read correctly.":
+  a?"Only the smaller cursor was read correctly.":"Neither cursor was read correctly.")+
+  ($("zoom").checked?" The close-ups use the same 16 × 16 crop around the true cursor in every column.":"");
+ Array.from($("timeline").children).forEach((el,i)=>el.setAttribute("aria-pressed",String(i===t)));
+ try{window.history.replaceState(null,"","#clip/"+(clip+1)+"/"+(t+1))}catch(_){}
+}
+async function openClip(i,k){
+ pause();clip=i;t=k;$("clip").value=i;
+ if(loaded!==i){
+   const img=new Image();img.src="data:image/png;base64,"+row().image;
+   try{await img.decode()}catch(e){$("loading").hidden=false;$("loading").textContent=e.message;return}
+   if(clip!==i)return;
+   image=img;loaded=i
+ }
+ $("loading").hidden=true;const el=$("timeline"),r=row();el.replaceChildren();
+ r.actions.forEach((a,j)=>{
+   const b=document.createElement("button");b.onclick=()=>seek(j);
+   const marks=["small","large"].map(key=>r[key].cursor[j]===r.location[j]?"yes":"no");
+   b.innerHTML="<small>"+(j+1)+"</small><strong>"+"UDLRC"[a]+"</strong>"+marks.map(m=>'<i class="'+m+'"></i>').join("");
+   b.title=d.words[a]+" · 5 px correct? "+marks[0]+" · 9 px correct? "+marks[1];el.append(b)
+ });
+ render()
+}
+function scores(){
+ const fields=d.groups[$("group").value];
+ $("scores").innerHTML='<table><thead><tr><th>Measure</th><th>Total</th><th class="amber">5 px</th><th class="blue">9 px</th><th>Gained</th><th>Lost</th></tr></thead><tbody>'+
+ fields.map(q=>"<tr><td>"+q.title+"</td>"+[q.count,q.small,q.large,q.gained,q.lost].map(k=>"<td>"+fmt(k)+"</td>").join("")+"</tr>").join("")+"</tbody></table>"
+}
+function link(){
+ const [key,id,step]=location.hash.slice(1).split("/");
+ const i=Number(id)-1,k=Number(step)-1;
+ if(key==="clip"&&d.rows[i]&&Number.isInteger(k)&&k>=0&&k<32)openClip(i,k);
+ else openClip(...(d.examples["Cursor gained"]||d.examples.Separate))
+}
+function main(){
+ for(const [j,title] of d.titles.entries()){
+  const box=document.createElement("article");
+  box.innerHTML='<h2></h2><canvas width="64" height="64" class="tile"></canvas><b></b><small></small><canvas width="16" height="16" class="crop"></canvas>';
+  box.firstChild.textContent=title;box.firstChild.className=tint[j];$("cards").append(box)
+ }
+ d.rows.forEach((r,i)=>$("clip").add(new Option((i+1)+" / "+d.rows.length,i)));
+ for(const [key,[i,k]] of Object.entries(d.examples)){
+  const b=document.createElement("button");b.textContent=key;b.onclick=()=>openClip(i,k);$("examples").append(b)
+ }
+ $("clip").onchange=e=>openClip(Number(e.target.value),t);
+ $("another").onclick=()=>openClip((clip+1)%d.rows.length,t);
+ $("group").onchange=scores;$("zoom").onchange=()=>{$("cards").classList.toggle("hide",!$("zoom").checked);render()};
+ $("prev").onclick=()=>seek(t-1);$("next").onclick=()=>seek(t+1);$("slider").oninput=e=>seek(Number(e.target.value));
+ $("play").onclick=()=>timer?pause():play();$("speed").onchange=()=>{if(timer)play()};
+ window.addEventListener("keydown",e=>{
+  if(["INPUT","SELECT"].includes(e.target.tagName))return;
+  if(e.key==="ArrowLeft"||e.key==="ArrowRight"){e.preventDefault();seek(t+(e.key==="ArrowLeft"?-1:1))}
+ });
+ document.addEventListener("visibilitychange",()=>{if(document.hidden)pause()});
+ window.addEventListener("hashchange",link);
+ scores();link()
+}
+main()
+</script>
+</html>

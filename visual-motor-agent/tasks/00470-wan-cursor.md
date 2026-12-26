@@ -1,0 +1,5 @@
+# Task 00470 · Does a larger cross survive the frozen Wan video autoencoder?
+
+Repeat the primary vm446 test with only cursor size changed. Use the same 180 clean sequences, 24 plus 8 moves with the original anchor, RGB mapping, mean posterior and 8-bit readout. Keep the target ring on top and gray level 168. Extend the plus from 5 pixels across with a 1-pixel stroke to 9 across with a 3-pixel stroke. Clip at the image boundary. Compare the same Wan 2.1 VAE on these images against its archived vm446 original outputs. No learning or Transformer, no auxiliary noise sweeps, no closed exam.
+
+Read all 36 tiles with nearest clean templates matched to each rendition. Require a single cursor in the right tile. Use the original strict test of all eight boards and commands on the last 1,440 frames, plus per-frame cursor, ring, obstacle, command and full-board scores. Separate overlap with the target and report gains and losses. Add a forced-location diagnostic for faint crosses, with no claim that a forced guess is readable. Verify source data and controls, model hashes and outputs and provide a direct visual comparison.
