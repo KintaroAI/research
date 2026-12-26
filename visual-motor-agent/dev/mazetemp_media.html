@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Temperature in the maze · VM 00449</title>
+<style>
+:root{color-scheme:dark;--bg:#0e151c;--panel:#17232f;--ink:#f3f7fb;--soft:#b2c6d5;--line:#344654;--mint:#63e4bd;--blue:#91baff;--amber:#efb777;--rose:#ffada2}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1340px;margin:auto;padding:22px clamp(10px,2.5vw,34px) 60px}
+h1,h2,p{margin:0}h1{font-size:clamp(26px,3vw,36px);line-height:1.2;letter-spacing:-.032em;margin:4px 0}
+h2{font-size:19px;line-height:1.25}p,small{color:var(--soft)}small{font-size:13px}
+.eyebrow{font-weight:740;letter-spacing:.12em;font-size:12px;color:var(--mint)}
+.blue{color:var(--blue)}.mint{color:var(--mint)}.amber{color:var(--amber)}.rose{color:var(--rose)}
+.row,.spread,label{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.spread{justify-content:space-between}
+button,select,input[type=number]{font:600 14px/1.25 system-ui,sans-serif;color:inherit;background:#131e29;cursor:pointer;border:1px solid #435b6a;border-radius:8px;padding:8px 10px;min-height:37px;max-width:100%}
+button:hover,select:hover{border-color:var(--mint)}button:disabled{opacity:.45;cursor:default}
+button[aria-pressed=true]{background:var(--blue);color:#10202a;border-color:var(--blue)}
+:focus-visible{outline:3px solid var(--mint);outline-offset:3px}
+#temps{margin-top:8px;gap:6px}#temps button{min-height:34px;padding:6px 10px}
+#filters{margin:15px 0 8px}label{font-size:14px;color:var(--soft)}
+#filters input{color:var(--ink);width:95px;cursor:text}
+#examples{margin-bottom:12px}#examples button{font-size:13px;padding:5px 9px;min-height:31px}
+#transport{background:var(--panel);border-radius:10px;padding:10px 14px;margin:11px 0}
+#play{min-width:70px;color:var(--mint);border-color:#528078}#play[aria-pressed=true]{color:#10202a;background:var(--mint)}
+#slider{min-width:0;max-width:100%;flex:1 1 180px;accent-color:var(--mint);cursor:pointer}
+#trial{margin:13px 0 9px}
+#trial b{font-size:16px}
+#decision{font-weight:680;font-size:14px}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+article,.box{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:15px;min-width:0}
+article:first-child{--accent:var(--amber)}article:nth-child(2){--accent:var(--blue)}
+article h2,article b,.lit{color:var(--accent)}
+.images{display:grid;grid-template-columns:1fr 1fr .8fr;gap:10px;margin-top:12px;text-align:center}
+.images small{display:block;margin-bottom:7px}
+.images canvas{display:block;image-rendering:pixelated;width:100%;max-width:192px;height:auto;aspect-ratio:1;margin:auto}
+.images div:last-child canvas{image-rendering:auto}
+.images div{min-width:0}
+article .info{margin:13px 0 10px;font-size:14px;border-bottom:1px solid var(--line);padding-bottom:9px}
+.lights{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px;text-align:center}
+.lights>div{border-radius:6px;padding:6px 3px 5px;background:#0f1923}
+.lights .lit{box-shadow:inset 0 0 0 1px var(--accent)}
+.lights strong,.lights span{display:block;font-size:13px}.lights small{font-size:12px}
+.track{background:#2b3d50;height:5px;margin:6px 3px;border-radius:4px;overflow:hidden}
+.track i{background:#8593a1;display:block;height:100%}.lit i{background:var(--accent)}
+.action{font-size:15px;font-weight:680}
+#explain{margin:10px 0 17px;font-size:14px}
+#timeline{display:grid;grid-template-columns:repeat(16,minmax(0,1fr));gap:4px;margin-top:9px}
+#timeline button{background:#141f2a;color:var(--ink);padding:6px 2px;min-width:0;display:grid;gap:4px;justify-items:center;border-color:var(--line)}
+#timeline button[aria-pressed=true],#timeline button:hover{border-color:var(--mint)}
+#timeline button[aria-pressed=true]{box-shadow:inset 0 2px var(--mint)}
+#timeline span{font-size:18px;line-height:1.18}
+#timeline .changed{border-radius:4px;background:#234940;color:var(--mint);min-width:26px}
+.box{margin-top:15px}.box p{margin-top:8px;font-size:14px}
+.scroll{overflow:auto;margin-top:12px}
+table{border-collapse:collapse;font-size:14px;width:100%;min-width:810px}
+th,td{text-align:right;border-top:1px solid var(--line);padding:7px 9px}
+th:first-child,td:first-child{text-align:left;white-space:nowrap}
+tr.focus{background:#1d3940}td button{min-height:30px;padding:4px 9px}
+footer{margin-top:16px;font-size:14px;color:var(--soft)}
+[hidden]{display:none!important}
+@media(max-width:970px){
+ article,.box{padding:11px}.cards{gap:8px}.images{gap:6px}.images small{font-size:12px}
+ #timeline{grid-template-columns:repeat(8,minmax(0,1fr))}
+}
+@media(max-width:740px){
+ main{padding-top:15px}body{font-size:14px}.cards{grid-template-columns:1fr}
+ #slider{flex-basis:100%;order:4}
+ #transport{padding:8px}#transport button,#transport select{padding:6px 9px}
+ #decision{font-size:13px}article .info{font-size:13px}
+ #timeline{gap:3px}.lights{gap:4px}.lights span{font-size:12px}
+ .lights small{font-size:11px}
+ #temps button{padding:6px 8px;font-size:13px}
+}
+@media(max-width:380px){
+ .lights small{font-size:10px}.lights strong,.lights span{font-size:11px}
+ #timeline .changed{min-width:20px}.images small{font-size:11px}
+}
+</style>
+<main>
+<header class="spread">
+<div>
+<div class="eyebrow">VM 00449 &nbsp; / &nbsp; FROZEN MAZE PLAY</div>
+<h1>Temperature in the maze</h1>
+</div>
+<div id="temps" class="row" aria-label="Select temperature"></div>
+</header>
+<p>Greedy always takes the brightest command. The same model with temperature can sample a different move. Both players see the same starting history and get fresh feedback.</p>
+<p id="loading" class="mint" role="status">Opening the saved trials…</p>
+<section id="viewer" hidden>
+<div id="filters" class="row">
+<label>Outcome <select id="filter"></select></label>
+<label>Length <select id="band"><option value="0">All lengths</option><option value="1">8–11</option><option value="2">12–15</option><option value="3">16–20</option></select></label>
+<label>Half <select id="subset"><option value="0">Both halves</option><option value="1">Selection</option><option value="2">Confirmation</option></select></label>
+<label>Maze <input id="id" type="number" min="1" max="12000" step="1"></label>
+<button id="another">Next maze ›</button>
+</div>
+<div class="row" id="examples"></div>
+<div class="spread" id="trial"><b id="where"></b><span id="outcome"></span></div>
+<div id="transport" class="row">
+<button id="play">Play</button><button id="prev" aria-label="Previous step">‹</button><button id="next" aria-label="Next step">›</button>
+<select id="speed" aria-label="Time per step"><option value="1700">Slow</option><option value="850" selected>1×</option><option value="425">2×</option><option value="210">4×</option></select>
+<span id="decision"></span><input id="slider" type="range" min="0" value="0" aria-label="Decision">
+<button id="split">First difference</button>
+</div>
+<div class="cards" id="cards"></div>
+<p id="explain">The strip in the real image shows the command taken. Bars show predicted square brightness. The number below each bar is the chance of choosing that command. Maps trace the actual cursor path.</p>
+<div class="spread"><h2>Executed commands</h2><small><span class="amber">Greedy</span> above &nbsp; · &nbsp; <span class="blue">Sampling</span> below &nbsp; · &nbsp; <span class="mint">Highlighted</span> when sampling skipped its brightest command</small></div>
+<div id="timeline"></div>
+<section class="box">
+<div class="spread"><h2 id="title"></h2><label>Report <select id="group"><option value="all">All trials</option><option value="8-11">8–11 moves</option><option value="12-15">12–15 moves</option><option value="16-20">16–20 moves</option><option value="selection">Selection</option><option value="confirm">Confirmation</option></select></label></div>
+<div class="scroll" id="score"></div>
+<p id="explainSelection"></p>
+<p>Each trial allows up to 32 decisions. Gains count clicks only sampling achieved. Losses count clicks only greedy achieved. Net change and the 95% paired interval use percentage points. A shortest completion includes the final click.</p>
+</section>
+<footer id="foot"></footer>
+</section>
+</main>
+<script id="payload" type="application/json">__PAYLOAD__</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id),d=JSON.parse($("payload").textContent);
+const fmt=n=>n.toLocaleString("en-US"),percent=n=>(n*100).toFixed(1)+"%";
+const chance=p=>p>0&&p<.0005?"<0.1%":p<1&&p>.9995?">99.9%":percent(p);
+const cell=v=>String.fromCharCode(65+v%6)+(1+Math.floor(v/6));
+const glyph=["↑","↓","←","→","●"],colors=["#efb777","#91baff"];
+const n=d.ids.length,num=d.temperatures.length,slot=(i,j,k)=>(i*num+j)*32+k;
+let arm=d.selected,route=d.ids.indexOf(d.examples[0][0]),t=0,timer=null,traces=[],split=-1,matchList=[];
+let tape,totals,lamps,hits;
+async function unpack(key,Type){
+ const text=atob(d[key]),bytes=new Uint8Array(text.length);
+ for(let i=0;i<text.length;i++)bytes[i]=text.charCodeAt(i);
+ const chunks=new Blob([bytes]).stream().pipeThrough(new DecompressionStream("deflate"));
+ return new Type(await new Response(chunks).arrayBuffer())
+}
+function walls(i,k){return Math.floor(d.starts[i][2]/2**k)%2===1}
+function board(canvas,tr,i){
+ const g=canvas.getContext("2d"),img=g.createImageData(64,64),data=img.data;
+ const s=d.sprites,c=tr.cells[i],goal=d.starts[route][1],a=i===0?4:tr.actions[i-1];
+ function put(x,y,color){
+   const p=(y*64+x)*4;data[p]=data[p+1]=data[p+2]=color;data[p+3]=255
+ }
+ for(let k=0;k<4096;k++)put(k%64,Math.floor(k/64),s.background);
+ for(let k=0;k<36;k++){
+   const tile=s.tiles[walls(route,k)?3:c===k&&goal===k?4:c===k?1:goal===k?2:0];
+   for(let y=0;y<7;y++)for(let x=0;x<7;x++)put(9+8*(k%6)+x,17+8*Math.floor(k/6)+y,tile[y][x])
+ }
+ for(let j=0;j<5;j++)for(let y=0;y<8;y++)for(let x=0;x<8;x++){
+   const lit=j===a&&(lamps[(route*33+i)*8+y]&(128>>x));
+   put(8+j*10+x,4+y,lit?s.on:s.off)
+ }
+ g.putImageData(img,0,0)
+}
+function path(canvas,tr,i,z){
+ const g=canvas.getContext("2d"),x=k=>20+(k%6)*40,y=k=>20+Math.floor(k/6)*40,c=colors[z];
+ g.clearRect(0,0,240,240);
+ for(let k=0;k<36;k++){
+  g.fillStyle=walls(route,k)?"#657886":"#0f1821";g.fillRect(x(k)-18,y(k)-18,36,36)
+ }
+ g.strokeStyle=c;g.lineWidth=6;g.lineJoin="round";g.beginPath();
+ for(const k of tr.cells.slice(0,i+2))g.lineTo(x(k),y(k));
+ g.stroke();g.beginPath();g.strokeStyle="#fff";g.lineWidth=4;
+ const goal=d.starts[route][1];g.arc(x(goal),y(goal),16,0,2*Math.PI);g.stroke();
+ g.fillStyle=c;g.fillRect(x(tr.cells[0])-7,y(tr.cells[0])-7,14,14);
+ g.beginPath();g.arc(x(tr.cells[i+1]),y(tr.cells[i+1]),10,0,2*Math.PI);g.fill()
+}
+function trace(j){
+ const tr={j,cells:[d.starts[route][0]],actions:[],bright:[],values:[],prob:[]};
+ for(let i=0;i<32;i++){
+   const k=slot(route,j,i),v=tape[k];if(v===255)break;
+   tr.cells.push(v%36);tr.actions.push(Math.floor(v/36));
+   const a=Array.from(totals.subarray(k*5,k*5+5),x=>x/(64*255)),high=Math.max(...a),b=a.indexOf(high);
+   const p=a.map((x,q)=>j?Math.exp((x-high)/d.temperatures[j]):Number(q===b)),sum=p.reduce((x,y)=>x+y);
+   tr.bright.push(b);tr.values.push(a);tr.prob.push(p.map(x=>x/sum))
+ }
+ tr.hit=hits[j][route];return tr
+}
+function panel(tr,z){
+ const body=$("cards").children[z],i=Math.min(t,tr.actions.length-1),a=tr.actions[i],b=tr.bright[i];
+ const done=tr.hit===i+1,blocked=a!==4&&tr.cells[i]===tr.cells[i+1];
+ body.querySelector("h2").textContent=d.names[tr.j];
+ body.querySelector(".action").textContent=done?"Clicked in "+(i+1):d.words[a]+(blocked?" · Blocked":a===4?" · Miss":i===31?" · Time up":"");
+ const tiles=body.querySelectorAll("canvas");
+ board(tiles[0],tr,i);board(tiles[1],tr,i+1);path(tiles[2],tr,i,z);
+ body.querySelector(".pos").textContent=cell(tr.cells[i])+" → "+cell(tr.cells[i+1]);
+ body.querySelector(".chosen").textContent=(b===a?"Brightest selected":"Brightest was "+d.words[b])+(done?" · Finished":"");
+ const choices=body.querySelector(".lights");
+ for(let j=0;j<5;j++){
+   const el=choices.children[j];el.classList.toggle("lit",j===a);
+   el.querySelector("i").style.width=100*tr.values[i][j]+"%";
+   el.querySelector("span").textContent=chance(tr.prob[i][j]);
+   el.querySelector("small").textContent=percent(tr.values[i][j]);
+   el.title=d.words[j]+" · Brightness "+percent(tr.values[i][j])+" · Chance "+chance(tr.prob[i][j])
+ }
+}
+function end(){return Math.max(...traces.map(x=>x.actions.length))-1}
+function render(){
+ try{window.history.replaceState(null,"","#"+d.keys[arm]+"/"+d.ids[route]+"/"+(t+1))}catch(_){}
+ $("slider").value=t;$("prev").disabled=t===0;$("next").disabled=t===end();
+ $("decision").textContent="Decision "+(t+1)+" / "+(end()+1);
+ traces.forEach(panel);
+ for(const [i,btn] of Array.from($("timeline").children).entries())btn.setAttribute("aria-pressed",String(i===t))
+}
+function pause(){clearInterval(timer);timer=null;$("play").textContent="Play";$("play").setAttribute("aria-pressed","false")}
+function seek(i){pause();t=Math.min(end(),Math.max(0,i));render()}
+function play(){
+ pause();if(t===end())seek(0);
+ $("play").textContent="Pause";$("play").setAttribute("aria-pressed","true");
+ timer=setInterval(()=>{t++;render();if(t===end())pause()},Number($("speed").value))
+}
+function result(i){return Number(hits[0][i]>0)+2*Number(hits[arm][i]>0)}
+const outcomes=["Neither clicked","Greedy only","Sampling only","Both clicked"];
+function filters(){
+ const band=Number($("band").value),subset=Number($("subset").value);
+ const pick=$("filter"),which=Number(pick.value)||0;
+ const options=[[],[],[],[],[]];
+ for(let i=0;i<n;i++){
+   if(band&&(d.lengths[i]<12?1:d.lengths[i]<16?2:3)!==band)continue;
+   if(subset&&Number(d.confirm[i])+1!==subset)continue;
+   options[0].push(i);options[result(i)+1].push(i)
+ }
+ pick.replaceChildren();
+ ["All outcomes",...outcomes].forEach((label,j)=>{
+   const o=new Option(label+" ("+fmt(options[j].length)+")",j);o.disabled=!options[j].length;pick.add(o)
+ });
+ pick.value=options[which].length?which:0;
+ matchList=options[Number(pick.value)];if(!matchList.includes(route))route=matchList[0];
+ $("another").disabled=matchList.length<2
+}
+function reset(){for(const key of ["filter","subset","band"])$(key).value=0}
+function update(){
+ pause();t=0;filters();traces=[trace(0),trace(arm)];
+ split=traces[0].actions.findIndex((a,k)=>a!==traces[1].actions[k]);
+ $("split").disabled=split<0;$("slider").max=end();
+ $("id").value=d.ids[route];
+ const [c,g]=d.starts[route];
+ $("where").textContent="Maze "+fmt(d.ids[route])+" · "+cell(c)+" → "+cell(g)+" · "+d.lengths[route]+" moves + click";
+ $("outcome").textContent=(d.confirm[route]?"Confirmation":"Selection")+" · "+outcomes[result(route)];
+ $("outcome").className=["","amber","blue","mint"][result(route)];
+ for(const [j,btn] of Array.from($("temps").children).entries())btn.setAttribute("aria-pressed",String(j+1===arm));
+ const strip=$("timeline");strip.replaceChildren();
+ for(let i=0;i<=end();i++){
+   const btn=document.createElement("button");btn.innerHTML="<small>"+(i+1)+"</small>";
+   for(const [z,tr] of traces.entries()){
+     const el=document.createElement("span"),a=tr.actions[i];el.className=z?"blue":"amber";
+     el.textContent=a===undefined?"–":glyph[a];
+     if(a!==undefined){
+       el.title=d.names[tr.j]+" · "+d.words[a];el.setAttribute("aria-label",el.title);
+       el.classList.toggle("changed",a!==tr.bright[i])
+     }
+     btn.append(el)
+   }
+   btn.onclick=()=>seek(i);strip.append(btn)
+ }
+ $("examples").replaceChildren();
+ for(const [title,want] of [["First gain",2],["First loss",1],["Longest gain",2],["Neither clicked",0]]){
+   const ids=d.ids.map((_,i)=>i).filter(i=>result(i)===want);
+   const second=ids.filter(i=>d.confirm[i]);const pool=second.length?second:ids;
+   if(!pool.length)continue;
+   const i=title==="Longest gain"?pool.reduce((a,b)=>d.lengths[a]>=d.lengths[b]?a:b):pool[0];
+   const btn=document.createElement("button");btn.textContent=title;btn.setAttribute("aria-pressed",String(i===route));
+   btn.onclick=()=>{route=i;reset();update()};$("examples").append(btn)
+ }
+
+ report();render()
+}
+function setArm(j){arm=j;reset();update()}
+function report(){
+ const group=$("group").value;
+ const signed=v=>(v>0?"+":"")+v.toFixed(2);
+ $("title").textContent="Results across "+fmt(d.stats[0][group].games)+" matched mazes";
+ let table="<table><thead><tr><th>Policy</th><th>Clicks</th><th>Click rate</th><th>Shortest</th><th>Gained</th><th>Lost</th><th>Net</th><th>95% interval</th></tr></thead><tbody>";
+ for(const [j,item] of d.stats.entries()){
+   const v=item[group],p=v.paired;
+   const fields=[j?"<button>"+d.names[j]+"</button>":"Greedy",fmt(v.clicks),(100*v.clicks/v.games).toFixed(2)+"%",fmt(v.shortest),
+    j?fmt(p.rescued):"—",j?fmt(p.lost):"—",j?signed(p.delta_pp):"—",j?signed(p.low_pp)+" to "+signed(p.high_pp):"—"];
+   table+='<tr class="'+(j===arm?"focus":"")+'">'+fields.map(x=>"<td>"+x+"</td>").join("")+"</tr>"
+ }
+ $("score").innerHTML=table+"</tbody></table>";
+ $("score").querySelectorAll("button").forEach((b,j)=>b.onclick=()=>setArm(j+1));
+ $("explainSelection").textContent=d.names[d.selected]+" had the most clicks among positive temperatures on the first half of each length band. The confirmation half was kept separate."
+}
+function main(){
+ for(let j=1;j<num;j++){
+  const b=document.createElement("button");b.textContent=d.names[j];b.onclick=()=>setArm(j);$("temps").append(b)
+ }
+ for(let z=0;z<2;z++){
+   const body=document.createElement("article");
+   body.innerHTML='<div class="spread"><h2></h2><span class="action"></span></div><div class="images">'+
+    ["Last input","Executed move","Path"].map((s,j)=>'<div><small>'+s+'</small><canvas width="'+(j===2?240:64)+'" height="'+(j===2?240:64)+'"></canvas></div>').join("")+
+    '</div><div class="info spread"><span class="pos"></span><b class="chosen"></b></div><div class="lights">'+
+    d.words.map(s=>'<div><strong>'+s+'</strong><small></small><div class="track"><i></i></div><span></span></div>').join("")+"</div>";
+   $("cards").append(body)
+ }
+ $("filter").onchange=$("band").onchange=$("subset").onchange=update;
+ $("another").onclick=()=>{route=matchList[(matchList.indexOf(route)+1)%matchList.length];update()};
+ $("id").onchange=()=>{const v=Number($("id").value),idx=d.ids.indexOf(v);if(idx<0){$("id").value=d.ids[route];return}
+ route=idx;reset();update()};
+ $("prev").onclick=()=>seek(t-1);$("next").onclick=()=>seek(t+1);$("split").onclick=()=>seek(split);
+ $("slider").oninput=e=>seek(Number(e.target.value));
+ $("speed").onchange=()=>{if(timer)play()};$("play").onclick=()=>timer?pause():play();$("group").onchange=report;
+ window.addEventListener("keydown",e=>{
+  if(["INPUT","SELECT"].includes(e.target.tagName))return;
+  if(e.key==="ArrowLeft"||e.key==="ArrowRight"){e.preventDefault();seek(t+(e.key==="ArrowLeft"?-1:1))}
+ });
+ document.addEventListener("visibilitychange",()=>{if(document.hidden)pause()});
+ const [key,id,step]=location.hash.slice(1).split("/"),j=d.keys.indexOf(key);
+ if(j>0)arm=j;if(d.ids.includes(Number(id)))route=d.ids.indexOf(Number(id));
+ $("foot").textContent="Browse "+fmt(n)+" of "+fmt(d.stats[0].all.games)+" recorded mazes. Example buttons prefer the confirmation half. Arrows show movement, a dot means Click and a dash marks the end of play. Use the left and right arrow keys to step through time.";
+ update();if(Number.isInteger(Number(step)))seek(Number(step)-1);$("loading").hidden=true;$("viewer").hidden=false
+}
+async function start(){
+ [tape,totals,lamps]=await Promise.all([unpack("tape",Uint8Array),unpack("totals",Uint16Array),unpack("lamps",Uint8Array)]);
+ hits=d.names.map((_,j)=>Uint8Array.from(d.ids,(_,i)=>{
+   for(let k=0;k<32;k++){
+    const v=tape[slot(i,j,k)];if(v===255)break;if(v===144+d.starts[i][1])return k+1
+   }
+   return 0
+ }));
+ main()
+}
+start().catch(e=>{$("loading").textContent="This offline viewer needs a browser with DecompressionStream. "+e.message;console.error(e)})
+</script>
+</html>
