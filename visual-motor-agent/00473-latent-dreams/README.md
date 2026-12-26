@@ -1,6 +1,6 @@
 # 00473 · How long can the model dream entirely in code space?
 
-**Complete, pending tag · 2026-12-26.** [Plan](../tasks/00488-latent-dreams.md) · [Reproduce](Makefile)
+**Complete · 2026-12-26.** Source `exp/vm-00473` · [Plan](../tasks/00488-latent-dreams.md) · [Reproduce](Makefile)
 
 **The small action predictor kept 860 of 864 dreams correct for all 32 moves.** It got every board right through eight moves. No board pixels were fed back once a dream began. These are scripted directions on static mazes, with no click, reward, random reset or policy learning.
 
@@ -33,6 +33,8 @@ We tested all four directions from each of 7,962 reachable positions, including 
 We sampled from all reachable positions of the first 1,024 [vm465 layouts](../00465-long-mentor/README.md) with uniform directions. One seed, 4,000 updates of 192 sequences. No training wall layout occurs among the open probes. The decoder's fourth frame, chosen from [vm472](../00472-code-distance/README.md), read all 7,962 true codes correctly. Forecasts are decoded for inspection only. Exact refers to board contents, not identical grayscale values. The closed exam stayed sealed.
 
 [Independent verification](../dev/navlatent_verify.py) checks the split, transitions, ceiling, saved scores, 256 one-step predictions and 48 complete CPU trajectories. The sampled pixels differed by at most one gray level. Run `make test run OUT=/tmp/vm473-copy` with vm451, vm465 and vm469 available. [Settings](/home/user/data/research/visual-motor-agent/exp_00473/config.json) · [Weights](/home/user/data/research/visual-motor-agent/exp_00473/model.pt) · [Archive hashes](/home/user/data/research/visual-motor-agent/exp_00473/SHA256RESULT)
+
+A [clean copy of the tag](/home/user/data/research/visual-motor-agent/exp_00473/tag-verification.log) passed 83 tests, the media tests and independent CPU checks. It reproduced the experiment, scores, viewer, chart and video byte for byte.
 
 ## Next
 
