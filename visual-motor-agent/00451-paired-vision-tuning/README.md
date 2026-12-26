@@ -1,6 +1,6 @@
 # vm-00451 · Can paired training keep the cursor visible?
 
-**Complete, pending tag · 2026-12-25.** [Plan](../tasks/00466-paired-vision-tuning.md) · [Reproduce](Makefile)
+**Complete · 2026-12-25.** Source `exp/vm-00451` · [Plan](../tasks/00466-paired-vision-tuning.md) · [Reproduce](Makefile)
 
 **After 20k vision updates all 1,440 first command and result pairs were readable in both groupings, up from 269 and zero. All five interventions survived on all 288 mazes.** All 288 histories and every eight-frame branch passed the tile and command checks. This clears vision for the action-conditioned Transformer test.
 
@@ -37,6 +37,8 @@ The [training code](../dev/pairadapt.py) continued from the 40k Moving checkpoin
 The codec receives the correct future pixels in this test. Reading the brightest square and matching all 36 cells does not require identical pixels. This result cannot establish command understanding, prediction ability or robustness to repeated imagined frames. We tested one initialization on the same open mazes that revealed the problem. The closed exam stayed sealed.
 
 Run `make test run OUT=/tmp/vm451-copy` with the vm444 and vm450 archives. The [evaluator](../dev/pairadapt_eval.py) checks the hash of the original probe file. The [independent verifier](../dev/pairadapt_verify.py) checks all movements, layouts, frames and clip indices, samples 288 training clips, checks optimizer state and reads every evaluation tile. The largest sampled CPU/GPU reconstruction difference was one gray level. [Verification log](/home/user/data/research/visual-motor-agent/exp_00451/logs/verify.log) · [Viewer code](../dev/pairadapt_media.py) · [Archive manifest](/home/user/data/research/visual-motor-agent/exp_00451/SHA256RESULT)
+
+A [clean copy of the tag](/home/user/data/research/visual-motor-agent/exp_00451/tag-verification.log) passed 119 tests, the visual audits and CPU checks. The complete 20,000-update run reproduced the training inputs, weights, optimizer state, scores, images, viewer and video byte for byte.
 
 ## Next
 
