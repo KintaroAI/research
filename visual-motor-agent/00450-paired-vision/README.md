@@ -1,6 +1,6 @@
 # vm-00450 · Does frozen vision preserve a command and its result?
 
-**Complete, pending tag · 2026-12-25.** [Plan](../tasks/00465-paired-vision.md) · [Reproduce](Makefile)
+**Complete · 2026-12-25.** Source `exp/vm-00450` · [Plan](../tasks/00465-paired-vision.md) · [Reproduce](Makefile)
 
 **Frozen vision preserved both halves of just 269/1,440 command and result pairs in one grouping and 0/1,440 in the other. The cursor was the only object the reader lost.** All 23,040 commands were read correctly across the two groupings. The paired format needs a new vision check before Transformer training.
 
@@ -50,6 +50,8 @@ The earlier codec trained on legal movements and clicks. Alternating command and
 ## Verification and reproduction
 
 Run `make test run OUT=/tmp/vm450-copy` from this directory using the vm444 data archive. The [probe builder](../dev/paired.py) and [reconstruction code](../dev/pairedvision.py) save raw and decoded pixels. The [independent check](../dev/pairedvision_verify.py) regenerates game states and lamp patterns, validates the held histories against hashes from vm448, reads every tile and repeats sample reconstructions on CPU. The largest sampled CPU/GPU difference was one gray level. The [viewer](../dev/pairedvision_media.py) reads the saved images. The negative result is recorded in `summary.json` as `pass: false`. The closed exam stayed sealed.
+
+A [clean copy of the tag](/home/user/data/research/visual-motor-agent/exp_00450/tag-verification.log) passed 147 tests, the visual audits and CPU checks. All decoded frames, scores, figures, viewer and video matched byte for byte.
 
 ## Next
 
