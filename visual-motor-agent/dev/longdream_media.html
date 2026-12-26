@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dreaming 32 moves ahead · VM 00454</title>
+<style>
+__STYLE__
+#gallery{font-size:13px}
+#cards article:nth-child(3){margin-right:3px}
+#cards article:nth-child(4){margin-left:3px}
+#stats>div{padding:7px 9px;border-radius:8px;background:var(--panel)}
+#matrix.live button{gap:3px;text-align:center}
+#matrix.live strong{border-radius:5px;padding:3px 0;font-size:15px}
+#matrix.live strong.mint{background:#1a3d38}#matrix.live strong.rose{background:#492c32}
+#matrix.live strong.amber{background:#473932}
+#matrix.live strong.wall{outline:1px dashed #f0d29b}
+#matrix.live button[aria-pressed=true]{background:#244550}
+#matrix.live button[aria-pressed=true] small{color:var(--mint)}
+#legend{font-size:13px}
+#curve{max-width:1040px;margin:10px auto}#curve svg{position:static;display:block}
+#curve .tip{stroke:#c6cdd2;stroke-width:1;stroke-dasharray:4}
+#curveNote{min-height:23px;text-align:center}
+#horizons{margin-top:18px}
+#settings{gap:15px}
+#hist{margin:10px auto}
+#settings select,#hist select{font-size:13px;padding:6px 8px;min-height:33px}
+@media(max-width:1080px){#cards article:nth-child(n){margin:0}#cards.six{row-gap:12px}}
+@media(max-width:680px){#cards article h2{font-size:12px}#cards.six{gap:4px;row-gap:10px}#settings{gap:7px}#cards article small{font-size:11px}}
+</style>
+<main>
+<header class="spread">
+<div><div class="eyebrow">VM 00454 &nbsp; / &nbsp; CURSOR WORLD</div><h1>Dreaming 32 moves ahead</h1></div>
+<nav aria-label="Source of commands">
+<button id="walkTab">Legal moves</button><button id="wallTab">Eight wall attempts</button><button id="freeTab">Self-selected</button>
+</nav>
+</header>
+<p id="note"></p>
+<div class="row">
+<label>Show <select id="filter"></select></label>
+<label>Maze <select id="route"></select></label>
+<button id="another">Next maze ›</button>
+<p id="gallery">Gallery of 144 starts, 48 per distance band, including selected examples. Scores below use all 288.</p>
+</div>
+<div id="cases" class="row"></div>
+<div id="settings" class="row">
+<label>First panel
+<select id="stage"><option value="command">Supplied move</option><option value="feedback">Next input</option><option id="choice" value="policy">Model choice</option></select></label>
+<label><input id="marks" type="checkbox" checked> Mark incorrect cells</label>
+<button id="first">First 1M error</button>
+<button id="wall">Next wall</button>
+</div>
+<p class="mint" id="loading" role="status">Opening saved frames…</p>
+<div id="bar" class="spread">
+<div id="clock" class="row">
+<button id="play">Play</button><button id="prev" aria-label="Previous step">‹</button><button id="next" aria-label="Next step">›</button>
+<select id="speed" aria-label="Time per step"><option value="1600">Slow</option><option value="900" selected>1×</option><option value="450">2×</option><option value="225">4×</option></select>
+<span id="decision"></span><input id="slider" type="range" min="0" value="0" aria-label="Movement">
+</div>
+<div id="move"></div>
+</div>
+<section class="six" id="cards" aria-label="Paired dreams and simulator results"></section>
+<p id="explain"></p>
+<section id="stats"></section>
+<div class="spread">
+<h2>500k above · 1M below</h2>
+<p id="legend"><span class="mint">Correct</span> · <span class="rose">Wrong</span> · <span class="amber">Hit</span> · Dashed border for a wall · Dot for Click</p>
+</div>
+<div id="matrix" class="live"></div>
+<details class="box" id="past">
+<summary>Inspect the 24 frames that produced this forecast</summary>
+<div id="hist" class="row">
+<label>Checkpoint <select id="checkpoint"><option value="0">500k</option><option value="1" selected>1M</option></select></label>
+<label id="source">Input <select id="phase"><option value="after">After command</option><option value="before">Before command</option></select></label>
+</div>
+<p id="pastNote"></p>
+<div id="inputs"></div>
+</details>
+<section class="box">
+<div class="spread"><h2 id="title"></h2>
+<label>Measure <select id="measure"><option value="prefix">All steps correct so far</option><option value="exact">Correct at this step</option><option value="first_error">First error at this step</option><option value="count">Still eligible</option></select></label>
+</div>
+<p>Counts out of 288 starts. A correct board matches all 36 cells. Lights are checked separately. The simulator checks each step without supplying feedback to either model.</p>
+<div id="curve"></div>
+<p id="curveNote"></p>
+<div id="horizons" class="scroll"></div>
+<p id="numbers"></p>
+</section>
+<footer>The light strip reads Up, Down, Left, Right and Click from left to right. The brightest square wins. A cross marks the cursor, a ring marks the target and gray squares mark walls. Each cell is read by its closest template, so faint crosses can count as blank. Use the arrow keys to step.</footer>
+</main>
+<script id="payload" type="application/json">__PAYLOAD__</script>
+<script>
+__VIEWER__
+</script>
+<script>
+const names={walk:"Legal moves",wall:"Eight wall attempts",free:"Self-selected commands"};
+const captions={
+ walk:"Both checkpoints follow one script of 32 legal moves. It takes a shortest path to the target, then keeps walking without clicking.",
+ wall:"Both checkpoints follow one script of 24 legal moves and eight wall attempts. The simulator stays put on impact. The model only sees its own imagined boards.",
+ free:"Each model chooses on imagined pixels. The simulator executes its commands separately and ends that run on a real hit. The paths can diverge."
+};
+const row=()=>d.rows[route],group=()=>row()[mode],tracks=()=>group().tracks;
+const current=()=>mode+route,end=()=>Math.max(...tracks().map(q=>q.actions.length))-1;
+const free=()=>mode==="free",wall=()=>mode==="wall";
+const short=j=>j?"1M":"500k",tint=j=>j?"blue":"amber";
+let route=0,mode="walk";
+const byId=id=>d.rows.findIndex(r=>r.id===id);
+function filters(){
+ const list=[["All examples",()=>true],["1M · First error by 8",q=>q.first&&q.first<=8],
+ ["1M · First error after 16",q=>q.first>16],["1M · 32 exact steps",q=>!q.first&&!q.hit]];
+ if(wall())list.push(["Contact time shifted",(_,r)=>r.shifted]);
+ if(free())list.push(["1M · Successful click",q=>q.hit],["1M · Timeout",q=>!q.hit],
+   ["1M · Repeated stop",q=>!q.hit&&q.kinds.slice(-8).every(e=>e!=="Moved")]);
+ return list
+}
+function populate(){
+ const filter=$("filter"),menu=$("route"),selected=Number(filter.value)||0;
+ filter.replaceChildren();menu.replaceChildren();
+ const all=filters().map(([name,predicate],i)=>{
+   const ids=d.rows.flatMap((r,j)=>predicate(r[mode].tracks[1],r)?[j]:[]);
+   const option=new Option(name+" ("+ids.length+")",i);option.disabled=!ids.length;filter.add(option);return ids
+ });
+ const sel=all[selected].length?selected:0;filter.value=sel;
+ const ids=all[sel];if(!ids.includes(route))route=ids[0];
+ for(const i of ids){const r=d.rows[i];menu.add(new Option(r.id+" · "+cell(r.start)+" → "+cell(r.goal)+" · "+r.length+" moves",i))}
+ menu.value=route;$("another").disabled=ids.length<2
+}
+function previous(q,k){return k?q.result[k-1]:group().history.at(-1)}
+function historyView(){
+ const j=Number($("checkpoint").value),q=tracks()[j],k=Math.min(t,q.actions.length-1);
+ const seq=group().history.map(i=>[i]);
+ for(let m=0;m<k;m++){
+  seq.push([previous(q,m),q.truth[m]]);
+  seq.push([q.result[m],q.truth[m]])
+ }
+ if(!free()||$("phase").value==="after")seq.push([previous(q,k),q.truth[k]]);
+ historyFrames(seq);
+ $("pastNote").textContent=short(j)+" · Step "+(k+1)+". Oldest first, four frames per code. Only the original history contains real board observations."
+}
+function cards(){
+ const r=row(),stage=$("stage").value;
+ $("cards").replaceChildren();$("stats").replaceChildren();
+ tracks().forEach((q,j)=>{
+   const k=Math.min(t,q.actions.length-1),a=q.actions[k],hit=q.hit===k+1,bad=hit?-1:q.wrong[k];
+   const stamp=short(j),color=tint(j),truth=q.truth[k],result=q.result[k],kind=q.kinds[k];
+   if(stage==="policy")frame(stamp+" choice","",[q.policy[k]],a,"Brightest square");
+   else if(stage==="feedback"&&!hit)frame(stamp+" feedback","",[result,truth],a,k===31?"Final board":"Light restored");
+   else frame(stamp+" input","",[previous(q,k),truth],a,k?"Imagined board":"Real start");
+   frame(stamp+" dream",color,[result],q.read[k],forecast(q.cursor[k],bad),bad);
+   frame("Simulator","mint",[truth],a,cursor(q.cells[k+1])+" · "+kind);
+   const scored=k+1-Number(hit);
+   const exact=q.wrong.slice(0,scored).filter(b=>!b).length;
+   const status=hit?"Clicked in "+q.hit:free()&&t===31?"Timed out":d.words[a]+" · "+kind;
+   const detail=q.first&&q.first<=k+1?"First error "+q.first:"No error so far";
+   metric(r,q.cells.slice(0,k+2),stamp+" · "+status,exact+" / "+scored+" exact · "+detail+" · "+q.kinds.slice(0,scored).filter(v=>v==="Moved").length+" moves",color)
+ });
+ const detail=stage==="command"?"The command replaces the top strip of the previous board.":
+   stage==="policy"?"The brightest square on the choice frame selects the move.":
+   "The feedback frame restores the chosen light. A hit shows the final command instead.";
+ $("explain").textContent=detail+" Only predicted pixels below the strip enter each new step. Maps trace simulator positions."+
+   (free()?" A click on the target ends and freezes that side. The final board is unscored.":"");
+ $("move").textContent=free()?"Target "+cell(r.goal):d.words[tracks()[0].actions[t]]+" · "+tracks()[0].kinds[t]+" · "+cell(tracks()[0].cells[t])+" → "+cell(tracks()[0].cells[t+1]);
+ if($("past").open)historyView()
+}
+function matrix(){
+ $("matrix").replaceChildren();
+ for(let k=0;k<=end();k++){
+  const b=button("matrix","",()=>seek(k));
+  const labels=[];
+  b.innerHTML="<small>"+(k+1)+"</small>"+tracks().map((q,j)=>{
+   if(k>=q.actions.length)return "<strong>–</strong>";
+   const metric=q.hit===k+1?"amber":q.wrong[k]?"rose":"mint",a=q.actions[k];
+   const w=q.kinds[k]==="Wall"?" wall":"";
+   labels.push(short(j)+" "+d.words[a]+" · "+q.kinds[k]+" · "+(q.hit===k+1?"Click unscored":mismatch(q.wrong[k])));
+   return "<strong class='"+metric+w+"'>"+arrows[a]+"</strong>"
+  }).join("");
+  b.title=labels.join(" / ");b.setAttribute("aria-label","Step "+(k+1)+" · "+b.title)
+ }
+}
+function curve(){
+ const measure=$("measure").value,vectors=d.reports.map(q=>q[mode][measure]);
+ const top=Math.max(1,...vectors.flat()),y=v=>187-165*v/top,x=k=>50+(k*930/31);
+ let body="";
+ for(let j=0;j<3;j++){
+  const n=Math.round(top*j/2);
+  body+='<path d="M50 '+y(n)+' H980" stroke="#364a5b"/><text x="40" y="'+(y(n)+5)+'" text-anchor="end">'+n+'</text>'
+ }
+ for(const k of [0,3,7,11,15,19,23,27,31])body+='<text x="'+x(k)+'" y="212" text-anchor="middle">'+(k+1)+'</text>';
+ vectors.forEach((q,j)=>{
+   const points=q.map((v,k)=>x(k)+","+y(v)).join(" ");
+   body+='<polyline fill="none" stroke="var(--'+tint(j)+')" stroke-linejoin="round" stroke-width="3.2" points="'+points+'"/>'
+ });
+ body+='<path id="tip" class="tip"/>';
+ $("curve").innerHTML='<svg viewBox="0 0 1000 222" role="img" fill="var(--soft)" font-size="16" aria-label="Counts by step through 32 moves">'+body+'</svg>';
+ cursorAt(t)
+}
+function cursorAt(k){
+ const key=$("measure").value,x=50+30*k;
+ $("tip").setAttribute("d","M"+x+" 16 V193");
+ $("curveNote").innerHTML="Step "+(k+1)+" &nbsp; · &nbsp; "+d.reports.map((q,j)=>'<b class="'+tint(j)+'">'+short(j)+" &nbsp; "+q[mode][key][k]+"</b>").join(" &nbsp; / &nbsp; ")
+}
+function numbers(){
+ $("title").textContent=names[mode]+" · All 288 starts";
+ let table="<table><thead><tr><th>Through step</th><th>Checkpoint</th><th>Eligible</th><th>All correct</th><th>Step correct</th>"+
+  (free()?"<th>Clicked</th><th>Clean clicks</th><th>No moves¹</th>":"<th>First error here</th>")+"</tr></thead><tbody>";
+ for(const k of [4,8,16,32])d.reports.forEach((v,j)=>{
+  const q=v[mode].horizon[k];
+  const fields=[k,short(j),q.eligible,q.prefix,q.exact,...(free()?[q.finished,q.clean_finishes,q.no_moves]:[v[mode].first_error[k-1]])];
+  table+="<tr>"+fields.map((n,m)=>"<td class='"+(m===1?tint(j):"")+"'>"+n+"</td>").join("")+"</tr>"
+ });
+ $("horizons").innerHTML=table+"</tbody></table>";
+ $("numbers").textContent=free()?"A successful click ends scoring before that step. Eligible runs have that many scored boards. Clean clicks had no prior board error. ¹ Eligible runs in which the cursor never moved. A correct prediction of a stall still counts.":
+   "All correct requires every board from the start through that step. Step correct can include recoveries after earlier errors."+
+   (wall()?" Contacts target steps 4, 8, …, 32. On "+d.reports[0].schedule.shifted_starts+" mazes, at least one had to shift by one decision.":"");
+ curve()
+}
+function render(){
+ if(loaded!==current())return;
+ cards();clock(mode+"/"+row().id+"/"+(t+1));cursorAt(t)
+}
+function contacts(){return tracks()[1].kinds.flatMap((v,k)=>v==="Wall"?[k]:[])}
+async function update(){
+ pause();populate();t=Math.max(0,Math.min(t,end()));
+ if(!await load(current(),d.banks[route][mode]))return;
+ const r=row();
+ $("choice").disabled=!free();$("source").hidden=!free();
+ if(!free()&&$("stage").value==="policy")$("stage").value="command";
+ $("note").textContent=captions[mode]+(wall()&&r.shifted?" This maze shifts at least one wall attempt by a single step.":"");
+ $("first").disabled=!tracks()[1].first;$("wall").hidden=!wall();
+ for(const key of Object.keys(names))set($(key+"Tab"),mode===key);
+ $("cases").replaceChildren();
+ for(const [label,[i,step]] of Object.entries(d.examples[mode]))button("cases",label,()=>select(mode,byId(i+1),step-1));
+ matrix();numbers();render()
+}
+function choose(i){route=i;t=0;update()}
+function select(view,i,k){
+ mode=view;route=i;t=k;$("filter").value=0;update()
+}
+function link(){
+ const [view,id,step]=location.hash.slice(1).split("/");
+ const key=Object.hasOwn(names,view)?view:"walk",i=byId(Number(id));
+ select(key,i>=0?i:0,Number.isInteger(Number(step))&&Number(step)>0?Number(step)-1:0)
+}
+function main(){
+ for(const key of Object.keys(names))$(key+"Tab").onclick=()=>select(key,route,0);
+ $("first").onclick=()=>seek(tracks()[1].first-1);
+ $("wall").onclick=()=>seek(contacts().find(j=>j>t)??contacts()[0]);
+ $("stage").onchange=render;$("past").ontoggle=()=>{if($("past").open)historyView()};
+ $("checkpoint").onchange=historyView;$("phase").onchange=historyView;$("measure").onchange=curve;
+ const position=e=>{
+   const box=$("curve").getBoundingClientRect();
+   return Math.min(31,Math.max(0,Math.round(((e.clientX-box.left)*1000/box.width-50)/30)))
+ };
+ $("curve").onpointermove=e=>cursorAt(position(e));$("curve").onpointerleave=()=>cursorAt(t);
+ $("curve").onclick=e=>seek(position(e));
+ controls();link()
+}
+main();
+</script>
+</html>
