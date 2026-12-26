@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Four imagined moves · VM 00470</title>
+<style>
+__STYLE__
+#stats>div{display:block;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px}
+#stage{padding:4px 0}
+#matrix{--n:4}
+#matrix button{display:block;line-height:1.6}
+#matrix span{display:block;font-size:13px}
+#choices{margin:0}
+#filter{max-width:280px}
+#comparison{display:flex;gap:7px;align-items:center;flex-wrap:wrap}
+#checks h2{margin:12px 0}
+#checks .scroll{margin:7px 0 14px}
+#cards small{min-height:2.5em}
+#cards article{padding-bottom:3px}
+#inputs{margin-top:15px}
+@media(max-width:700px){#cards.six{gap:5px}#cards h2{font-size:12px}#matrix span{font-size:11px}#matrix button{padding:5px 2px}}
+</style>
+<main>
+<header class="spread">
+<div><div class="eyebrow">VM 00470 &nbsp; / &nbsp; CURSOR WORLD</div><h1>Can we trust four imagined moves?</h1></div>
+<a class="mint" href="videos/forecast.mp4">Watch the examples ↗</a>
+</header>
+<p id="note">The frozen teachers at 12k and 60k decisions start from the same live history. Only the command strip is restored. Each teacher then sees its own imagined boards.</p>
+<div class="row">
+<label>Example <select id="filter"></select></label>
+<label>Maze and live decision <select id="route"></select></label>
+<button id="another">Next history ›</button>
+<small id="gallery"></small>
+</div>
+<div class="spread" id="stage">
+<div class="row">First move <div class="row" id="choices"></div><p id="original"></p></div>
+<label><input id="marks" type="checkbox" checked>Mark wrong cells</label>
+</div>
+<p class="mint" id="loading" role="status">Opening saved frames…</p>
+<div id="bar" class="spread">
+<div id="clock" class="row">
+<button id="play">Play</button><button id="prev" aria-label="Previous move">‹</button><button id="next" aria-label="Next move">›</button>
+<select id="speed" aria-label="Time per move"><option value="2400">Slow</option><option value="1500" selected>1×</option><option value="750">2×</option></select>
+<span id="decision"></span><input id="slider" type="range" min="0" value="0" aria-label="Dream step">
+</div>
+<div id="move"></div>
+</div>
+<section class="six" id="cards" aria-label="Simulator, teacher inputs and forecasts"></section>
+<div id="matrix" aria-label="All four steps"></div>
+<section id="stats"></section>
+<p id="explain">The first unreadable cursor or target discards the entire path, including correct steps. All four forecasts remain visible here. A target overlap is an arrival. No one clicks, and the simulator never feeds back into the teachers.</p>
+<details class="box" id="past">
+<summary>Inspect the 24 frames behind the selected forecast</summary>
+<div class="row"><label>Teacher <select id="checkpoint"><option>12k</option><option selected>60k</option></select></label>
+<p>Oldest first. The last frame contains the current command.</p></div><div id="inputs"></div>
+</details>
+<section class="box" id="checks">
+<div class="spread"><h2>All histories</h2>
+<label>First move <select id="group"><option value="alternative">Alternatives to the student</option><option value="same">Same as the student</option><option value="all">All directions</option></select></label></div>
+<p>Every history supplies four directions. Three random moves follow each direction, identical for both teachers. Exact paths match all 36 cells at every step.</p>
+<div id="paths" class="scroll"></div>
+<h2>Which steps does the four-move filter discard?</h2>
+<p>These counts describe individual steps. The filter keeps or discards all four together.</p>
+<div id="steps" class="scroll"></div>
+<h2>Arrivals at the target</h2>
+<p>The first predicted overlap counts as true if the simulator is on target at that step. A missed arrival means the simulator reached the target but no true claim was made. A path can have both a false claim and a miss.</p>
+<div id="arrivals" class="scroll"></div>
+</section>
+<footer>The lights read Up, Down, Left, Right and Click, in that order. The dream labels show the brightest predicted light. A faint cross can read as an empty cell. The cross marks the cursor and the ring marks the target. Gray blocks are walls. The reference before each move includes the supplied command. Only the starting history came from live play. Use the arrow keys to move through a path.</footer>
+</main>
+<script id="payload" type="application/json">__PAYLOAD__</script>
+<script>
+__VIEWER__
+</script>
+<script>
+const ages=["12k","60k"],tones=["amber","blue"];
+let route=0,action=0;
+const row=()=>d.rows[route],branch=()=>row().branches[action],tracks=()=>branch().tracks;
+const current=()=>"maze"+route,end=()=>3;
+const tag=()=>[row().maze,row().step,codes[action],t+1].join("/");
+const prior=(q,k)=>k?q.result[k-1]:row().history.at(-1);
+function historyView(){
+ const q=tracks()[$("checkpoint").selectedIndex],seq=row().history.map(i=>[i]);
+ for(let i=0;i<=t;i++){
+   seq.push([prior(q,i),q.truth[i]]);
+   if(i<t)seq.push([q.result[i],q.truth[i]])
+ }
+ historyFrames(seq)
+}
+function cards(){
+ const r=row(),b=branch(),q=tracks()[0],a=q.actions[t],truth=q.truth[t],c=q.cells;
+ $("cards").replaceChildren();$("stats").replaceChildren();
+ frame("Reference before","",[t?q.truth[t-1]:r.history.at(-1),truth],a,cursor(c[t])+" · Target "+cell(r.goal));
+ tracks().forEach((v,j)=>{
+   const age=ages[j],tone=tones[j],bad=v.wrong[t];
+   frame(age+" input",tone,[prior(v,t),truth],a,t?"Imagined board":"Real board");
+   frame(age+" dream",tone,[v.result[t]],v.read[t],forecast(v.cursor[t],bad),bad);
+   const reject=v.valid.indexOf(false),failure=v.wrong.findIndex(m=>m>0);
+   const verdict=reject>=0?"Discarded at step "+(reject+1):failure>=0?"Kept with errors":"Kept · all four exact";
+   const claim=v.claim?"First arrival "+v.claim+" · "+(v.correct?"Confirmed":"False claim"):"No arrival predicted";
+   const info=document.createElement("div");
+   info.innerHTML='<b class="'+tone+'">'+age+" teacher &nbsp; · &nbsp; "+verdict+"</b><p>"+claim+" &nbsp; · &nbsp; "+(failure<0?"No board errors":"First board error "+(failure+1))+"</p>";
+   $("stats").append(info)
+ });
+ frame("Simulator after","mint",[truth],a,cursor(c[t+1])+" · "+(c[t+1]===r.goal?"On target":b.kinds[t]));
+ $("move").textContent=d.words[a]+" · "+b.kinds[t]+" · "+cell(c[t])+" → "+cell(c[t+1])+" · "+(b.real?"First arrival "+b.real:"No arrival in 4");
+ $("original").textContent="Student chose "+d.words[r.live]+" · "+(r.live===action?"Same first move":"Alternative first move");
+ if($("past").open)historyView()
+}
+function matrix(){
+ $("matrix").replaceChildren();
+ for(let k=0;k<4;k++){
+  const b=button("matrix","",()=>seek(k)),q=tracks()[0];
+  b.innerHTML="<b>"+(k+1)+" · "+arrows[q.actions[k]]+" "+d.words[q.actions[k]]+" · "+branch().kinds[k]+"</b>"+tracks().map((v,j)=>{
+   const error=v.wrong[k],label=!v.valid[k]?"Unreadable":error?"Wrong":"Exact";
+   return '<span class="'+(error?'rose':'mint')+'">'+ages[j]+" · "+label+"</span>"
+  }).join("")
+ }
+}
+function table(id,labels,rows){
+ $(id).innerHTML="<table><thead><tr>"+labels.map(s=>"<th>"+s+"</th>").join("")+"</tr></thead><tbody>"+
+ rows.map(row=>"<tr>"+row.map((val,i)=>'<td class="'+(i===0?tones[ages.indexOf(val)]:"")+'">'+(typeof val==="number"?fmt(val):val)+"</td>").join("")+"</tr>").join("")+"</tbody></table>"
+}
+const pct=(n,total)=>total?(100*n/total).toFixed(1)+"%":"—";
+function numbers(){
+ const paths=[],steps=[],arrivals=[];
+ for(const a of ages){
+  const group=d.models[a][$("group").value];
+  for(let k=1;k<=4;k++){
+    const r=group.horizon[k];
+    paths.push([a,k,r.n,r.kept,pct(r.kept,r.n),r.rejected,r.correct,r.wrong_kept,pct(r.correct,r.kept)])
+  }
+  for(const name of ["wall","edge","legal"]){
+    const x=group.horizon[4].all[name];
+    steps.push([a,name,x.n,x.correct,x.lost,x.wrong_kept,x.filtered_wrong])
+  }
+  for(const name of ["kept","rejected"]){
+    const r=group.arrivals[name];
+    arrivals.push([a,name,r.n,r.actual,r.claimed,r.true,r.false,r.missed,pct(r.true,r.claimed)])
+  }
+ }
+ table("paths",["Teacher","Moves","Paths","Kept","Kept %","Discarded","Kept exact","Kept wrong","Exact % of kept"],paths);
+ table("steps",["Teacher","Attempt","Steps","Exact kept","Exact lost","Wrong kept","Wrong discarded"],steps);
+ table("arrivals",["Teacher","Paths","Total","Reached","Claimed","True","False","Missed","True % of claims"],arrivals)
+}
+function render(){
+ if(loaded!==current())return;
+ cards();clock(tag());active("choices",action)
+}
+async function select(i,a,k){
+ pause();route=i;action=a;t=k;
+ $("route").value=i;
+ const previous=d.cases[$("filter").value];
+ if(!previous||previous[0]!==i||previous[1]!==a||previous[2]!==k+1){
+  const idx=Object.values(d.cases).findIndex(([r,b,g])=>r===i&&b===a&&g===k+1);
+  $("filter").selectedIndex=idx+1;
+ }
+ if(!await load(current(),d.banks[i]))return;
+ matrix();render()
+}
+function update(){
+ const opt=d.cases[$("filter").value];
+ if(opt)select(opt[0],opt[1],opt[2]-1);else select(route,action,0)
+}
+function choose(i){select(i,action,0)}
+function link(){
+ const [m,s,a,k]=location.hash.slice(1).split("/"),idx=d.rows.findIndex(r=>r.maze===+m&&r.step===+s);
+ if(idx<0||!["U","D","L","R"].includes(a)||![1,2,3,4].includes(+k)){
+   $("filter").selectedIndex=1;update()
+ }else select(idx,codes.indexOf(a),+k-1)
+}
+function main(){
+ $("gallery").textContent="Gallery of "+d.rows.length+" selected histories";
+ $("filter").add(new Option("Browse histories",""));
+ for(const label in d.cases)$("filter").add(new Option(label,label));
+ d.rows.forEach((r,i)=>$("route").add(new Option(r.maze+" · Decision "+r.step+" · "+cell(r.start)+" → "+cell(r.goal),i)));
+ for(let j=0;j<4;j++)button("choices",arrows[j]+" "+d.words[j],()=>select(route,j,0));
+ $("past").ontoggle=()=>{if($("past").open)historyView()};
+ $("checkpoint").onchange=historyView;$("group").onchange=numbers;
+ controls();numbers();link()
+}
+main();
+</script>
+</html>
