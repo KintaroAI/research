@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Learning from dreams · VM 00471</title>
+<style>
+__STYLE__
+#choices{margin:0}
+#cards article small{min-height:2.5em}
+#matrix{--n:4}
+#matrix button{display:block;line-height:1.65}
+#matrix span{display:block;font-size:13px}
+#matrix.live button{display:flex;flex-direction:column;gap:0}
+#matrix.live strong{font-size:14px;line-height:1.3}
+#stats.route{grid-template-columns:repeat(3,minmax(0,1fr))}
+#stats>div{background:var(--panel);padding:11px;border-radius:8px}
+#lessonPanel{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+#lessonPanel>div{display:flex;align-items:center;gap:14px;padding:8px 16px;background:var(--panel);border-radius:9px}
+#lessonPanel canvas{width:166px;max-width:47%;aspect-ratio:48/8;margin:2px 0}
+#lessonPanel p{font-size:13px;margin:3px 0}
+#lessonPanel strong{display:block}
+#guide{font-size:14px;margin-top:11px}
+#totals .scroll{margin:10px 0}
+#lessonPanel b{font-size:17px}
+#settings{margin:12px 0}
+@media(max-width:900px){#lessonPanel{grid-template-columns:1fr}#stats.route{grid-template-columns:1fr}#cards.three .frame{width:100%}#stats.route>div{padding:4px 12px}}
+@media(max-width:680px){#matrix span{font-size:11px}#lessonPanel>div{padding:6px 9px}#lessonPanel canvas{max-width:38%}#lessonPanel b{font-size:14px}}
+</style>
+<main>
+<header class="spread">
+<div><div class="eyebrow">VM 00471 &nbsp; / &nbsp; CURSOR WORLD</div><h1>Can an imagined path teach a better move?</h1></div>
+<nav><button id="lessonTab">Training examples</button><button id="testTab">Open mazes</button></nav>
+</header>
+<p id="note"></p>
+<div class="row">
+<label>Example <select id="filter"></select></label>
+<label><span id="which">Decision</span><select id="route"></select></label>
+<button id="another">Next ›</button>
+<small id="gallery"></small>
+</div>
+<div id="lessonPanel">
+<div><canvas width="48" height="8" id="student"></canvas><div><b id="actual" class="blue"></b><p id="played"></p></div></div>
+<div><canvas width="48" height="8" id="target"></canvas><div><b id="advice" class="mint"></b><p id="used"></p></div></div>
+</div>
+<div class="spread" id="settings">
+<div class="row">Inspect a dream <div class="row" id="choices"></div><p id="reason"></p></div>
+<label><input id="marks" type="checkbox" checked>Mark wrong cells</label>
+</div>
+<p class="mint" id="loading" role="status">Opening saved frames…</p>
+<div id="bar" class="spread">
+<div id="clock" class="row">
+<button id="play">Play</button><button id="prev" aria-label="Previous move">‹</button><button id="next" aria-label="Next move">›</button>
+<select id="speed" aria-label="Time per move"><option value="1800">Slow</option><option value="1000" selected>1×</option><option value="500">2×</option></select>
+<span id="decision"></span><input id="slider" type="range" min="0" value="0" aria-label="Movement">
+</div>
+<div id="move"></div>
+</div>
+<section id="cards" aria-label="Saved images"></section>
+<p id="guide"></p>
+<section id="stats"></section>
+<div id="matrix" aria-label="Steps in order"></div>
+<section class="box" id="totals"></section>
+<footer><a href="videos/forecast.mp4" class="mint">Watch the examples ↗</a> &nbsp; · &nbsp; The five command squares read Up, Down, Left, Right and Click. A cross marks the cursor and a ring marks the target. Optimal first moves reduce the minimum remaining distance by one. Use the arrow keys to step.</footer>
+</main>
+<script id="payload" type="application/json">__PAYLOAD__</script>
+<script>
+__VIEWER__
+</script>
+<script>
+let mode="lesson",route=0,action=0;
+const lesson=()=>mode==="lesson",rows=()=>lesson()?d.lessons:d.routes,row=()=>rows()[route];
+const current=()=>mode+route,branch=()=>row().branches[action];
+const end=()=>lesson()?3:Math.max(...row().routes.map(q=>q.actions.length))-1;
+const tone=["","blue","mint"],optimal=x=>x?"Optimal":"Off shortest path";
+const tag=()=>mode+"/"+(lesson()?row().tick+"/"+codes[action]:route+1)+"/"+(t+1);
+function strip(id,idx){
+ const el=$(id),g=el.getContext("2d");
+ g.clearRect(0,0,48,8);el.hidden=idx===undefined;
+ if(idx!==undefined)for(let j=0;j<5;j++)g.drawImage(image,8+10*j,idx*64+4,8,8,10*j,0,8,8)
+}
+function training(){
+ const r=row(),q=branch(),a=q.actions[t],z=r.chosen,chosen=z>=0,prev=t?q.result[t-1]:r.first;
+ const check=q.claim?"Arrival "+q.claim+" · "+(q.true?"Confirmed":"False claim"):q.reason;
+ strip("student",r.scored??r.policy);strip("target",r.target);
+ $("actual").textContent="Student played "+d.words[r.move];
+ $("played").textContent=optimal(r.optimal)+" · "+cell(r.start)+" → "+cell(r.dest);
+ $("advice").textContent=chosen?"Extra target "+d.words[z]+" · "+(r.move===z?"Same":"Different"):"No extra target";
+ $("used").textContent=chosen?optimal(r.branches[z].optimal)+" · Lamp loss "+r.loss.toFixed(6):"No qualifying path";
+ $("move").textContent=d.words[a]+" · "+q.kinds[t]+" · "+cell(q.cells[t])+" → "+cell(q.cells[t+1]);
+ $("reason").textContent=(z===action?"Selected · ":"")+check;
+ active("choices",action);
+ frame("Student proposal","blue",[r.policy],r.move,"Student’s own move");
+ frame("Teacher input","",[prev,q.truth[t]],a,t?"Imagined board":"Real starting board");
+ frame("Teacher dream","amber",[q.result[t]],q.read[t],forecast(q.cursor[t],q.wrong[t]),q.wrong[t]);
+ frame("Offline simulator","mint",[q.truth[t]],a,cursor(q.cells[t+1])+" · Goal "+cell(r.goal));
+ $("guide").textContent="Decision "+fmt(r.tick)+" · Training maze "+fmt(r.game)+" · Move "+r.step+". The simulator checks this branch offline. The winning first direction supplies a target even if it matches the student. Lamp loss is shown before its 4/22 weight.";
+ metric(r,[r.start,r.dest],"Live move · "+d.words[r.move],"The student chose this before the update. Its real outcome was "+cell(r.dest)+".","blue");
+ metric(r,q.cells.slice(0,t+2),"Offline path · "+check,action===z?"The lesson used the opening direction of this path.":"This path supplied no target.",q.claim&&!q.true?"rose":"amber");
+}
+function testing(){
+ const r=row();
+ r.routes.forEach((q,j)=>{
+  const k=Math.min(t,q.actions.length-1),a=q.actions[k],status=q.hit===k+1?"Clicked in "+q.hit:k===31?"Timed out":"Cursor "+cell(q.cells[k+1]);
+  frame(d.titles[j],tone[j],[q.truth[k]],a,status);
+  const verdict=q.hit?q.hit===r.length+1?"Shortest":(q.hit-r.length-1)+" extra":"Timeout";
+  metric(r,q.cells.slice(0,k+2),d.titles[j]+" · "+verdict,q.hit?"Clicked in "+q.hit+" decisions":"No click within 32 decisions",tone[j])
+ });
+ $("move").textContent="Goal "+cell(r.goal)+" · Minimum "+(r.length+1)+" including click";
+ $("guide").textContent="Boards show real outcomes. Finished runs freeze on their click. The three rows below follow the panel order. Dots are clicks."
+}
+function matrix(){
+ $("matrix").replaceChildren();$("matrix").classList.toggle("live",!lesson());
+ for(let k=0;k<=end();k++){
+  const b=button("matrix","",()=>seek(k));
+  if(lesson()){
+   const q=branch();
+   b.innerHTML="<b>"+(k+1)+" · "+d.words[q.actions[k]]+"</b><span class='"+(q.wrong[k]?"rose":"mint")+"'>"+mismatch(q.wrong[k])+"</span><span>"+(q.claim===k+1?"Arrival claimed":q.kinds[k])+"</span>"
+  }else b.innerHTML="<small>"+(k+1)+"</small>"+row().routes.map((q,j)=>"<strong class='"+tone[j]+"'>"+(arrows[q.actions[k]]??"–")+"</strong>").join("")
+ }
+}
+function table(headers,rs){
+ return '<div class="scroll"><table><thead><tr>'+headers.map(h=>"<th>"+h+"</th>").join("")+"</tr></thead><tbody>"+rs.map(r=>"<tr>"+r.map(v=>"<td>"+(typeof v==="number"?fmt(v):v)+"</td>").join("")+"</tr>").join("")+"</tbody></table></div>"
+}
+function numbers(){
+ const a=d.advice;
+ $("totals").innerHTML=lesson()?"<h2>"+fmt(a.lessons)+" extra targets in "+fmt(a.eligible)+" eligible live histories</h2>"+
+ table(["Student vs target","Lessons","Confirmed","False","Only target optimal","Only student optimal","Both optimal","Neither"],["same","different","all"].map(k=>{
+   const x=a[k];return [k,x.n,x.true,x.false,x.better,x.worse,x.both,x.neither]
+ }))+"<p>All four boards must be readable. Through arrival, revisits, stalls and changed layouts disqualify a path. Earliest arrival wins. Ties follow Up, Down, Left, Right. The simulator checks whether the cursor really reaches the target at that step.</p>":
+ "<h2>Frozen students on the same 288 open mazes</h2>"+
+ table(["Checkpoint","Solved","Shortest","Decisions","Stalls","Wall / 387","Exact live boards"],["start","control","lessons"].map((k,j)=>{
+  const x=d.held[k];return [d.titles[j],x.solved,x.shortest,x.decisions,x.stalls,x.wall,fmt(x.play_exact)+" / "+fmt(x.play_scored)]
+ }))+"<p>The wall test supplies a command into an internal wall and checks the full predicted board. These open layouts have been used repeatedly.</p>"
+}
+function render(){
+ if(loaded!==current())return;
+ $("cards").replaceChildren();$("stats").replaceChildren();
+ if(lesson())training();else testing();
+ clock(tag())
+}
+function setup(){
+ set($("lessonTab"),lesson());set($("testTab"),!lesson());
+ $("settings").hidden=$("lessonPanel").hidden=!lesson();
+ $("cards").classList.toggle("three",!lesson());$("stats").classList.toggle("route",!lesson());
+ $("note").textContent=lesson()?"The teacher frozen at 12k explores four paths. Only the five command squares receive an extra loss. The student still plays its own move.":"One shared start and two students after another 12k decisions. Each plays alone with real feedback. Learning and imagination are off.";
+ $("which").textContent=lesson()?"Decision":"Maze";
+ $("gallery").textContent=lesson()?rows().length+" sampled histories":"All 288 test routes";
+ $("filter").replaceChildren(new Option("Browse",""));
+ for(const key in lesson()?d.cases:d.examples)$("filter").add(new Option(key,key));
+ $("route").replaceChildren();
+ rows().forEach((r,i)=>$("route").add(new Option((lesson()?fmt(r.tick):i+1)+" · "+cell(r.start)+" → "+cell(r.goal),i)));
+ numbers()
+}
+async function select(i,a,k){
+ pause();route=i;action=a;t=Math.max(0,Math.min(end(),k));$("route").value=i;
+ if(!await load(current(),(lesson()?d.gallery:d.tests)[i]))return;
+ matrix();render()
+}
+function choose(i){
+ $("filter").selectedIndex=0;select(i,lesson()?Math.max(0,d.lessons[i].chosen):0,0)
+}
+function update(){
+ const label=$("filter").value;
+ if(!label)return choose(route);
+ if(lesson()){
+  const i=d.cases[label],r=d.lessons[i];select(i,Math.max(0,r.chosen),Math.max(0,r.arrival-1))
+ }else{const [i,k]=d.examples[label];select(i,0,k-1)}
+}
+function change(view){
+ mode=view;setup();$("filter").selectedIndex=1;update()
+}
+function link(){
+ const [view,id,a,k]=location.hash.slice(1).split("/");
+ if(view==="test"&&d.routes[Number(id)-1]){mode=view;setup();return select(+id-1,0,Number(a)-1||0)}
+ const idx=d.lessons.findIndex(r=>r.tick===+id);
+ if(view==="lesson"&&idx>=0&&["U","D","L","R"].includes(a)){mode=view;setup();return select(idx,codes.indexOf(a),+k-1||0)}
+ change("lesson")
+}
+function main(){
+ $("lessonTab").onclick=()=>change("lesson");$("testTab").onclick=()=>change("test");
+ for(let j=0;j<4;j++)button("choices",arrows[j]+" "+d.words[j],()=>select(route,j,0));
+ controls();link()
+}
+main()
+</script>
+</html>

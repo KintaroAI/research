@@ -61,11 +61,11 @@ class Resume:
         return self.predict(history)
 
 
-def snapshot(out, model, tick):
+def snapshot(out, model, tick, opt=OPT):
     state = train.state_at(model, live.BASE+tick-train.WARM)
     teacher = model.teacher.weights.cpu().numpy()
     require(np.isfinite(teacher).all(), 'Nonfinite teacher')
-    if tick in OPT:
+    if tick in opt:
         np.savez(out/f'demo/optimizer/{tick}.npz', **state, teacher=teacher)
     if tick in TICKS:
         for arm, weights in zip(mentor.ARMS, (state['weights'], teacher), strict=True):
@@ -73,7 +73,12 @@ def snapshot(out, model, tick):
 
 
 def run(out, previous, vision, parent, control, first, *, forced=None, metadata=None,
-        queries=None, first_check=None):
+        queries=None, first_check=None, stop=STOP):
+    # Preserve the full vm465 layout schedule even for a shorter continuation.
+    require(stop in TICKS, 'End at a scheduled evaluation')
+    ticks = tuple(t for t in TICKS if t <= stop)
+    opt = (START+500, stop-500, stop)
+    audit = sorted((START+1, START+2, START+6, *ticks, *opt[:-1]))
     files = manifest(previous, PREVIOUS)
     plan, omitted = extended(first, parent, control)
     old = load(verified(previous, files, 'Student.npz'))
@@ -92,7 +97,7 @@ def run(out, previous, vision, parent, control, first, *, forced=None, metadata=
                cuda=torch.version.cuda, device=torch.cuda.get_device_name(), control=mentor.CONTROL,
                ema=model.teacher.rate, penalty=mentor.MEAN)
     require(cfg == json.loads(verified(previous, files, 'config.json').read_text()), 'vm464 settings')
-    cfg.update(previous=PREVIOUS, start=START, n=STOP, resume_age=int(state['steps']), ticks=TICKS)
+    cfg.update(previous=PREVIOUS, start=START, n=stop, resume_age=int(state['steps']), ticks=ticks)
     if forced is not None:
         require((forced[:START] == -1).all(), 'Intervention before handover')
         cfg.update(metadata)
@@ -104,7 +109,7 @@ def run(out, previous, vision, parent, control, first, *, forced=None, metadata=
         (out/arm/'demo/weights').mkdir(parents=True)
     (out/'config.json').write_text(json.dumps(cfg, indent=2)+'\n')
     save(out/'mazes.npz', plan)
-    losses = torch.empty((STOP-START, 4), device='cuda')
+    losses = torch.empty((stop-START, 4), device='cuda')
     valid = np.empty((len(losses), 2, 8), bool)
     windows = []
 
@@ -124,18 +129,18 @@ def run(out, previous, vision, parent, control, first, *, forced=None, metadata=
         else:
             terms = queries.step(model, tick, frames, targets)
         losses[offset].copy_(terms)
-        if tick in AUDIT:
+        if tick in audit:
             windows.append(model.batch.cpu().numpy())
-        if tick in TICKS or tick in OPT:
-            snapshot(out, model, tick)
-            if tick == TICKS[0] and first_check is not None:
+        if tick in ticks or tick in opt:
+            snapshot(out, model, tick, opt)
+            if tick == ticks[0] and first_check is not None:
                 first_check()
 
     predict = live.Predictor(model)
     print('Reconstructing vm464 prefix from saved forecasts without updates', flush=True)
-    data = live.play(plan, Resume(old, film, predict), update, count=STOP, forced=forced,
+    data = live.play(plan, Resume(old, film, predict), update, count=stop, forced=forced,
                      observe=queries.observe if queries is not None else None)
-    require(model.count == STOP-START and predict.calls == 2*model.count, 'Wrong update count')
+    require(model.count == stop-START and predict.calls == 2*model.count, 'Wrong update count')
     require(torch.isfinite(losses).all(), 'Invalid objective')
     check_base(model.codec, original)
     for key, value in old.items():
@@ -143,7 +148,7 @@ def run(out, previous, vision, parent, control, first, *, forced=None, metadata=
             exact(data[key][:START], value, 'student prefix '+key)
     terms = losses.cpu().numpy()
     save(out/'learning.npz', dict(losses=terms[:, :2], disagreement=terms[:, 2:], valid=valid,
-                                  windows=np.stack(windows), ticks=np.array(AUDIT)))
+                                  windows=np.stack(windows), ticks=np.array(audit)))
     if forced is not None:
         proposed = live.eight.actions(data['policy'])
         exact(data['actions'], np.where(forced >= 0, forced, proposed), 'executed directions')
