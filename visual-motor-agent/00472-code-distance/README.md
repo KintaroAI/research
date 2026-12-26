@@ -1,6 +1,6 @@
 # 00472 · Does visual distance indicate route progress?
 
-**Complete, pending tag · 2026-12-26.** [Plan](../tasks/00487-code-distance.md) · [Reproduce](Makefile)
+**Complete · 2026-12-26.** Source `exp/vm-00472` · [Plan](../tasks/00487-code-distance.md) · [Reproduce](Makefile)
 
 **Raw code distance is a weak guide to navigation.** Even with perfect knowledge of each legal successor, picking the one closest to the goal code gave 55.7% optimal choices. Simply counting horizontal and vertical squares gave 67.3%. When every shortest route began by moving away from the goal, the encoder score fell below random legal choice.
 
@@ -25,6 +25,8 @@ A choice requires both a shortest step and a worse legal alternative. Tied minim
 All 7,674 off-goal boards reconstructed correctly in the first output frame. On all 288 goal boards that frame lost the cursor. A [supplementary check](/home/user/data/research/visual-motor-agent/exp_00472/slots.json) of the same saved codes showed the first two frames lost it and the last two recovered it in every case. All four were exact off-goal. The distance test uses codes directly. For static-board dynamics use the last output for diagnostic rendering and verify the reconstruction ceiling before scoring forecasts.
 
 [Analysis](../dev/navprobe.py) · [Independent verification](../dev/navprobe_verify.py) · [Configuration](/home/user/data/research/visual-motor-agent/exp_00472/config.json) · [Archive hashes](/home/user/data/research/visual-motor-agent/exp_00472/SHA256RESULT). Run `make test run OUT=/tmp/vm472-copy` with vm451 available. The CPU verifier checks the state set, transitions, scores, first-frame reconstructions and 192 sample encodings. The repeated-board convention isolates the encoder from the usual moving history.
+
+A [clean copy of the tag](/home/user/data/research/visual-motor-agent/exp_00472/tag-verification.log) passed 76 tests, the media tests and independent CPU checks. It reproduced the experiment, scores, viewer, chart and video byte for byte.
 
 ## Next
 
