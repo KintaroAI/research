@@ -281,3 +281,11 @@ Use the vm459 Makefile and `mazeplan.py --experiment 459` with vm453 and vm451. 
 Checking five outcomes eliminated blocked moves and missed clicks. The agent solved 285 of 288 mazes, one fewer than with a single veto. It finished 227 by a shortest route, down from 233. Three trials kept moving until time ran out.
 
 Use the vm460 Makefile and `mazeplan.py --experiment 460` with vm453 and vm451. `mazeplan_verify.py` checks simulator trajectories, rankings and sampled neural forecasts. `mazeplan_cases.py` reads saved timeouts and `mazeplan_media.py` displays branches. The [single veto](../00459-maze-veto/README.md) replaces a predicted standstill with the second brightest command. The five-way rule predicts an outcome for every first command. It favors a click when the visible cursor overlaps the goal. Then it prefers a direction with predicted movement, an unreadable direction, and finally a predicted stall or a click away from the goal, in that order. Brightness and then command order break ties.
+
+## vm-00461 · Does looking farther ahead improve the route?
+
+[Report](../00461-maze-paths/README.md) · [Inspect](/home/user/data/research/visual-motor-agent/exp_00461/comparison.html) · [Video](/home/user/data/research/visual-motor-agent/exp_00461/videos/forecast.mp4)
+
+Looking four and eight moves ahead reduced solves from 285 to 282 and 280 of 288. Shortest finishes fell from 227 to 220 and 213. The eight-step rule recovered all three one-step failures but lost eight other mazes.
+
+Use the vm461 Makefile and `mazeplan.py --experiment 461` with vm453 and vm451. `mazeplan_verify.py` checks simulator trajectories, rankings and sampled neural forecasts. `mazeplan_cases.py` reads saved timeouts and `mazeplan_media.py` displays branches. For each possible first command, we simulate its result. In longer branches the brightest proposal from the imagined history determines each later action. The model gets its own raw output pixels back, with the current lamp texture reused for each new command. No future board or future lamp is available.

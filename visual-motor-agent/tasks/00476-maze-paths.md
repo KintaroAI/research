@@ -1,0 +1,5 @@
+# Task 00476 · Compare one, four and eight imagined movements
+
+Repeat vm460 on the 288 open starts and extend each of the same five first commands with greedy actions on the predicted pixels to a horizon of four or eight. Use only the current lamp texture in a dream. Stop counting a branch at the first imagined successful click recognized on its pre-command board. Otherwise count visible stalls and ambiguous moves along the way. Prefer earlier predicted successes, then fewer stalls, then fewer ambiguous predictions. Break remaining ties with first-command light strength and fixed order. At a horizon of one this gives the vm460 rule. Execute only the first command and then use the real result. All weights frozen. Allow dreams to look beyond the remaining decision budget, without executing beyond 32.
+
+Compare solves, shortest solutions, route efficiency, internal collisions, overrides, forecast cost and matched wins and losses per arm. Check how often an imagined near-term click is achieved under replanning. Keep and check the imagined decision traces. No closed exam. Provide video.
