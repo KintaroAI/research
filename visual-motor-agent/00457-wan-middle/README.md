@@ -1,6 +1,6 @@
 # 00457 · Is 192 × 192 enough to restore the cursor?
 
-**Complete, pending tag · 2026-12-26.** [Plan](../tasks/00472-wan-middle.md) · [Reproduce](Makefile)
+**Complete · 2026-12-26.** Source `exp/vm-00457` · [Plan](../tasks/00472-wan-middle.md) · [Reproduce](Makefile)
 
 **At 192 × 192, frozen Wan restored all eight boards and commands on 121/180 cursor clips. At 256 it restored 180/180.** The 192 version used 43.75% fewer latent values and preserved 1,374/1,440 cursor positions.
 
@@ -89,6 +89,8 @@ At 192, a code has 9,216 values, nine times as many as at 64 and 43.75% fewer th
 The [reconstruction script](../dev/wanscale.py) checks the cached Wan weights and vm446 data. It repeats grayscale across RGB, uses the posterior mean in float32 and converts decoded RGB back to grayscale. The [scorer](../dev/wanscale_scores.py) uses the original cursor shape. The [independent verifier](../dev/wanscale_verify.py) rebuilds the films and hashes of the enlarged inputs, checks the three enlarged files, repeats the averaging with integer arithmetic and recomputes the labels and comparisons. The [viewer](../dev/wanmiddle_media.py) contains 32 selected clips including examples of changes. All counts use all 180 films.
 
 Use `make test run OUT=/tmp/vm457-copy` with the vm446 and vm456 archives and cached Wan files, then `make replay OUT=/tmp/vm457-copy`. If the isolated dependencies or weights are missing, use `make setup fetch` with a fresh `EXTRA` path and keep that path for later commands. [Settings](/home/user/data/research/visual-motor-agent/exp_00457/run.json) · [192 run](/home/user/data/research/visual-motor-agent/exp_00457/run_192.json) · [Log](/home/user/data/research/visual-motor-agent/exp_00457/logs/reconstruct.log) · [Archive hashes](/home/user/data/research/visual-motor-agent/exp_00457/SHA256RESULT)
+
+A [clean copy of the tag](/home/user/data/research/visual-motor-agent/exp_00457/tag-verification.log) passed 139 tests, the visual audits and CPU checks. It regenerated the first and last 192-pixel clips on GPU and matched all 32 native frames in each. It checked the scores on every saved frame. The scores, images, viewer and video matched byte for byte.
 
 ## Next
 
