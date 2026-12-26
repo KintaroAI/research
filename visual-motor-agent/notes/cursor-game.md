@@ -159,3 +159,11 @@ Start from vm222 and use the two-pass denoising recipe selected in vm443. Draw f
 The static model reconstructed zero complete moving clips. The moving model recovered every object and command on 792/792 clips at both noise levels by the 20k checkpoint. The 40k checkpoint reduced pixel error further. With commands lit, 656 clean and 639 noisy clips stayed correct throughout 1,000 reconstructions. A target change between visible frames accounted for most failures. These tests cover 72 paths with 11 obstacle counts and one training seed.
 
 For future prediction, freeze the moving weights and score each of the four horizons separately. Score the decision to click separately from the randomly drawn target that follows it. This experiment only reconstructed observed sequences.
+
+## vm-00445 · Predict eight full frames and execute one move
+
+[Report](../00445-eight-moves/README.md) · [View the rolling forecast](/home/user/data/research/visual-motor-agent/exp_00445/comparison.html)
+
+Use eight.py and eight_train.py with frozen Moving from vm444. Each frame combines one executed command and the resulting board. Six visual codes hold 24 observations. Two predicted codes decode to eight full command and board frames. Execute the brightest square of the first frame. At tick eight the first complete target is available. Recompute its forecast with current weights for the gradient, then slide the window one frame each tick. Save original live forecasts before acting. Keep eight_eval.py frozen tests separate from eight_live.py scores of issued forecasts. Run eight_verify.py for CPU verification and eight_replay.py for both GPU prefixes.
+
+After 100k observations, 145/180 warm clear games ended in clicks, versus 74/180 from a still start and 7/144 detours. Only 29/180 next boards were exact with history. With feedback and learning at 0.000003 the last click was at tick 1,602, followed eventually by 10,139 consecutive Right choices through tick 12,000. Warm success dropped to 14/180. Compare unchanged boards and changed ones separately. The next useful control would freeze learning during play.
