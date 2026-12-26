@@ -1,6 +1,6 @@
 # vm-00452 · Can one Transformer answer “What if I move this way?”
 
-**Complete, pending tag · 2026-12-25.** [Plan](../tasks/00467-paired-moves.md) · [Reproduce](Makefile)
+**Complete · 2026-12-25.** Source `exp/vm-00452` · [Plan](../tasks/00467-paired-moves.md) · [Reproduce](Makefile)
 
 **With its own commands and imagined feedback, one Transformer drew all four outcomes correctly on 219/288 mazes after 500k movements. It solved 243/288 with real feedback, but predicted all five alternative outcomes correctly on only 27/288.** Supplied commands gave 479/562 exact legal moves and 181/590 exact blocked moves. Internal walls were the main weakness.
 
@@ -129,6 +129,8 @@ The [training checks](../dev/paired_check.py) regenerate the stream, check the s
 Run `make test run OUT=/tmp/vm452-copy` in this folder with the vm451 archive, then `make replay OUT=/tmp/vm452-copy`. The latter verifies the first and last 500 updates. A fresh folder is required. [Rendering code](../dev/paired_media.py) · [Training settings](/home/user/data/research/visual-motor-agent/exp_00452/demo/config.json) · [Archive hashes](/home/user/data/research/visual-motor-agent/exp_00452/SHA256RESULT)
 
 One seed, one generator and one fixed set of open mazes limit the conclusion. The first command always follows a scene change. Correct action effects during play and imagined sequences do not establish that the agent used its predictions for planning. The policy always chose directly from the first forecast. The command permutation, first-versus-later, faint-cursor and collision breakdowns were added after reading early outputs.
+
+A [clean copy of the tag](/home/user/data/research/visual-motor-agent/exp_00452/tag-verification.log) passed 150 tests, the visual audits and CPU checks. It reproduced the full training stream, replayed the first and last 500 updates including Adam state, and regenerated every evaluation from the saved weights. The predictions, scores, images, viewer and video matched byte for byte.
 
 ## Next
 
