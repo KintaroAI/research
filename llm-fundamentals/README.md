@@ -234,7 +234,7 @@ pip install torch numpy
 | [00059-packed-branches](./00059-packed-branches/) | Complete | Under the same absolute limit the compact tree cost only 0.00870 extra bits per character. Both neural mixtures passed too. |
 | [00060-transition-alarm](./00060-transition-alarm/) | Complete | Temporary copies detected both original changes but missed 12 of 32 shifted changes. One excerpt could change the outcome. |
 | [00061-all-phases](./00061-all-phases/) | Complete | Starting a copy every update fixed the 12 prior timing misses. One of four new shuffled changes still escaped detection. |
-| [00062-private-transformers](./00062-private-transformers/) | Running | Give each route a complete single-block Transformer. Compare both bank sizes on Shakespeare followed by stories. |
+| [00062-private-transformers](./00062-private-transformers/) | Complete | 20,000 private Transformers beat 200. Shared endings still got worse, and 20,000 small MLPs beat them on both final texts. |
 | [00063-longer-comparison](./00063-longer-comparison/) | Complete | A 32-excerpt comparison detected all 46 shuffled changes. Both texts caused false alarms in document order. |
 | [00064-local-split](./00064-local-split/) | Running | Let the adjacent letters decide when one Transformer should split into two. |
 | [00065-try-the-model](./00065-try-the-model/) | Running | Test the packed tree and Transformers on independent short prompts with a fresh start on every row. |

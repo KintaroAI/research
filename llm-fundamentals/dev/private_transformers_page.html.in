@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>200 or 20,000 tiny Transformers? · F00062</title>
+<style>
+:root{--ink:#102c3a;--blue:#295f9e;--teal:#007264;--clay:#a74727;--apricot:#ffcf96;--mint:#91ead1;--fg:#243d4c;--muted:#465f6d;--paper:#edf2f2;--line:#d5dfdf;--pale:#dff4eb;--card:#fff}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.48 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums;color:var(--fg);background:var(--paper)}
+main{max-width:1210px;margin:auto;padding:24px}
+header,section,.gate{border-radius:16px;min-width:0}
+header{background:var(--ink);padding:24px 28px;color:white}
+h1,h2,h3,p{margin:0}h1{font:normal clamp(32px,4.8vw,52px)/1.08 Georgia,serif;letter-spacing:-.025em;margin:10px 0}
+h2{font-size:20px;letter-spacing:-.02em;color:var(--ink);line-height:1.3;margin-bottom:5px}
+h3{font-size:15px;letter-spacing:-.01em}
+header p{color:#e2eeee;max-width:900px;font-size:16px}
+header b{color:var(--mint)}.eyebrow,.gate small,label,.badge{font-size:11px;letter-spacing:.1em;text-transform:uppercase;font-weight:700}.eyebrow{color:var(--apricot)}
+.gates,.pair,.options{display:grid;gap:14px;margin:14px 0;grid-template-columns:1fr 1fr}
+.gates{grid-template-columns:repeat(3,1fr)}.gate,section{padding:18px 20px;background:var(--card);border:1px solid var(--line)}.gate{padding:13px 17px}
+.gate small,.minor,label,.gate p,footer{color:var(--muted)}
+.gate strong{display:block;letter-spacing:-.025em;font-size:30px;font-weight:650;line-height:1.3;margin:3px 0}
+.badge{display:inline-block;margin-left:10px;vertical-align:middle;background:var(--pale);padding:3px 6px;border-radius:4px}
+.miss .badge{background:#fce6da}.minor,.gate p,footer{font-size:13px}
+.ok{color:var(--teal)}.miss{color:var(--clay)}.note,footer p+p{margin-top:11px}.strong{font-weight:650}
+label{display:block;min-width:0}select{margin-top:5px;display:block;width:100%;background:white;color:var(--ink);padding:10px 7px;font-size:14px;font-family:inherit;font-weight:600;border:1px solid #99b3ba;border-radius:8px}
+:focus-visible{outline:3px solid #b16d0c;outline-offset:2px}
+.legend{display:flex;flex-wrap:wrap;column-gap:13px;row-gap:4px;align-items:center;margin:8px 0;font-size:13px}
+.dot{width:10px;height:10px;border-radius:50%;display:inline-block;margin-right:5px}
+#plot svg{display:block;width:100%;height:auto}
+table{font-size:14px;border-collapse:collapse;white-space:nowrap;width:100%;margin-top:9px}
+.scroll{overflow-x:auto}td,th{text-align:right;border-bottom:1px solid var(--line);padding:8px 5px}
+th{font-size:12px;font-weight:600;color:var(--muted)}td:first-child,th:first-child{text-align:left}tr:last-child td{border:0}
+.hl{background:var(--pale);font-weight:600;color:var(--teal)}.focus{background:#fff3db;font-weight:600}
+.bigdata{display:flex;gap:16px;margin-top:13px;padding:13px 0 2px;border-top:1px solid var(--line);justify-content:space-between}
+.bigdata strong{display:block;color:var(--ink);font-size:21px;font-weight:600}
+.light{background:var(--paper);border-radius:11px;padding:12px;margin-top:11px}
+.routes{width:100%;height:13px;display:flex;gap:1px;overflow:hidden;border-radius:6px;margin:12px 0}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.split article{border-radius:12px;background:#f3f7f7;padding:16px;min-width:0}.when{font-size:17px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;align-items:baseline}
+.pred{display:grid;grid-template-columns:1.5em 1fr 5.8em;align-items:center;gap:9px;margin:6px 0;font-size:14px}.pred span{text-align:right}.track{height:10px;background:#dee8e9;border-radius:4px}.fill{height:100%;background:var(--blue);border-radius:4px}.answer .fill{background:var(--teal)}.answer{color:var(--teal);font-weight:650}.letter{text-align:center;font:600 17px monospace}
+.focusmap{display:grid;grid-template-columns:repeat(8,1fr);gap:5px;margin:10px 0}
+.token{min-width:0;text-align:center;background:white;padding:5px 0;border:1px solid #d8e3e2;border-radius:6px}
+.token .letter{font-size:20px}.token span{font-size:12px;display:block}.spark{height:36px;display:flex;align-items:end;margin:1px 15% 5px}.spark div{width:100%;background:var(--blue);border-radius:2px 2px 0 0}
+.history{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin:11px 0 13px}.history code{background:var(--ink);color:white;border-radius:9px;padding:9px 14px;font-size:20px;letter-spacing:.05em}.history code b{color:var(--apricot)}.history code em{font-style:normal;color:var(--mint)}
+#explain .options{grid-template-columns:1.7fr 1fr}.id{font-weight:650;color:var(--ink)}footer{padding:14px 4px}
+@media(max-width:1040px){.pair{grid-template-columns:1fr}.gate{padding:12px}.gates{gap:8px}}
+@media(max-width:740px){main{padding:12px}header,section{padding:16px}.gates,.split{grid-template-columns:1fr}.gate{display:grid;grid-template-columns:1fr auto;gap:0 9px;align-items:center}.gate strong{font-size:22px}.gate p{grid-column:1/-1}.badge{font-size:10px;margin-left:6px}.options,#explain .options{grid-template-columns:1fr;gap:8px}.split article{padding:13px}.bigdata{flex-wrap:wrap;gap:8px}.bigdata strong{font-size:17px}.token .letter{font-size:17px}.focusmap{gap:3px}.token span{font-size:11px}td,th{padding:7px 3px}table{font-size:13px}}
+@media(max-width:490px){.wide{display:none}.history code{font-size:18px}.minor,footer,.gate p{font-size:12px}td,th{font-size:12px}.token span{font-size:10px}.gate small{font-size:10px}.id{display:block}.gate{border-radius:12px}.bigdata strong{font-size:16px}.legend{font-size:12px}.history{gap:9px}.gate strong{font-size:19px}.badge{font-size:9px}.split article{padding:10px}.pred{font-size:13px}.token span{letter-spacing:-.05em}}
+@media(max-width:375px){.gate{display:block}section{padding:13px}.gate strong{font-size:23px}h2{font-size:18px}.narrow{display:none}.token span{font-size:9px}.focusmap{gap:2px}.history code{padding:8px}td,th{padding:6px 2px}.split article{padding:9px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="eyebrow">F00062 &nbsp; / &nbsp; A complete model for each route</div>
+<h1>200 or 20,000 tiny Transformers?</h1>
+<p id="lead"></p>
+</header>
+<div class="gates" id="gates"></div>
+<div class="pair">
+<section>
+<h2>What changed at the switch?</h2>
+<p class="minor">Held-out loss in bits per character. Lower is better. Points are frozen evaluations, joined to show the trend.</p>
+<div class="options">
+<label>Open test<select id="test"><option value="S">Shakespeare</option><option value="G">Stories</option></select></label>
+<label>Third line<select id="other"><option value="counts">Suffix counts</option><option value="mlp20000">20,000 MLPs</option><option value="mlp200">200 MLPs</option><option value="mlp1">One MLP</option></select></label>
+</div>
+<div class="legend" id="legend"></div>
+<div id="plot"></div>
+<div class="scroll"><table><thead><tr><th>After</th><th>200</th><th>20,000</th><th id="control"></th></tr></thead><tbody id="checkpoints"></tbody></table></div>
+</section>
+<section>
+<h2>Did the new models beat the baselines?</h2>
+<p class="minor">The first two rows are Transformers. S is Shakespeare and G is GPT-4 TinyStories. S loss is the increase on S during G training. Final S and G refer to the same frozen checkpoint.</p>
+<div class="scroll"><table><thead><tr><th>Predictor</th><th class="wide">S before</th><th>Final S</th><th>Final G</th><th>S loss</th></tr></thead><tbody id="compare"></tbody></table></div>
+<p class="minor note">Each Transformer has 3,935 weights and biases. Each feed-forward network (MLP) has 3,931. Counts accumulates next characters for each four-character ending with 0.1 added to every possible answer. MLPs and counts are frozen results from F00042.</p>
+<div id="breakdown" class="light"></div>
+<div class="bigdata minor"><span>Weights in 200<strong>3.00 MiB</strong></span><span>Weights in 20,000<strong>300.22 MiB</strong></span><span>Active per target<strong>1 model</strong></span></div>
+<p class="minor note">Storage covers float32 prediction parameters. Training adds two Adam arrays and one local clock per Transformer.</p>
+</section>
+</div>
+<div class="pair">
+<section>
+<h2>Did unused models protect Shakespeare?</h2>
+<p class="minor">Each S test target is grouped by what the 20,000 routes saw in story training. Both banks use the same groups. Positive loss means the prediction got worse.</p>
+<div class="scroll"><table><thead><tr><th>Story overlap</th><th>Targets</th><th>200</th><th>20,000</th></tr></thead><tbody id="groups"></tbody></table></div>
+<p class="minor note" id="groupnote"></p>
+</section>
+<section>
+<h2>Where did training go?</h2>
+<p class="minor">Each route gets a similar number of possible endings. Actual training traffic varies with frequency. Colors below count models in the larger bank.</p>
+<div class="routes" id="traffic"></div>
+<div class="legend" id="trafficKey"></div>
+<div class="scroll"><table><thead><tr><th>Models</th><th>200</th><th>20,000</th></tr></thead><tbody id="usage"></tbody></table></div>
+<p class="minor note">One batch can activate many different models. Each represented model takes one Adam update on the mean of its own examples. Models absent from the batch keep their weights, moments and clock.</p>
+</section>
+</div>
+<section id="explain">
+<h2>Follow one Shakespeare prediction</h2>
+<p class="minor">The examples are the first two positions in each overlap group. The viewer opens on a spelling difference. Dots mark spaces. The last four symbols, shown in gold, choose the model. The green symbol is the observed answer.</p>
+<div class="options"><label>Eight characters of history<select id="row"></select></label>
+<label>Bank<select id="bank"><option value="20000">20,000 Transformers</option><option value="200">200 Transformers</option></select></label></div>
+<div class="history"><code id="history"></code><span id="route" class="minor"></span></div>
+<p id="answers" class="minor light" style="margin:0 0 13px"></p>
+<div id="snapshots" class="split"></div>
+<p class="minor note">The attention bars show the final query’s share of attention across all eight input positions. Attention alone cannot measure how much a letter affected the answer. Probabilities and attention were recomputed on CPU from the archived weights. Loss values come from the original GPU tests.</p>
+</section>
+<footer>
+<p>Each model has one causal block, one attention head and private embeddings, feed-forward weights, normalizations and output head. There are no shared learned parameters. Fixed assignment uses a seeded shuffled table of all 531,441 four-character endings. Every consecutive 100 route IDs in the large bank share one route in the small bank.</p>
+<p>Each bank saw four passes over 786,425 Shakespeare targets, then four over the same number of story targets. Both open tests contain 65,529 positions. Normalization keeps lowercase letters and space. This single seed compares short-context next-character prediction under different storage and local update budgets. Learned routing and long-form story generation remain open.</p>
+</footer>
+</main>
+<script>
+'use strict';
+const data=/*DATA*/;
+const get=id=>document.getElementById(id), num=x=>x.toLocaleString('en-US'), fmt=x=>x.toFixed(4), sign=x=>(x>0?'+':'')+fmt(x), percent=x=>(100*x).toFixed(2)+'%';
+const alpha='·abcdefghijklmnopqrstuvwxyz', shown=t=>t.replaceAll(' ','·');
+const [small,big]=data.series, decision=data.decision;
+const cell=(x,cls='')=>'<td class="'+cls+'">'+x+'</td>', line=(row,cls='')=>'<tr class="'+cls+'">'+row.map(x=>cell(x)).join('')+'</tr>';
+get('lead').innerHTML='<b>'+(decision.passed?'The larger bank passed all three tests.':'The larger bank missed the growth target.')+'</b> One model predicts each next character. After four passes of Shakespeare and four of stories, the final Shakespeare loss was '+fmt(big.checks.G4.S)+' for 20,000 and '+fmt(small.checks.G4.S)+' for 200. The larger bank used 100 times the parameter storage. Positive gains below favor 20,000.';
+const gates=[['Shakespeare at switch',-decision.acquisition_cost,-.05],['Final stories',-decision.new_cost,-.05],['Final Shakespeare',decision.retained_gain,.05]];
+get('gates').innerHTML=gates.map(([title,value,limit])=>{
+ const pass=value>=limit;
+ return '<div class="gate"><small>'+title+'</small><strong class="'+(pass?'ok':'miss')+'">'+sign(value)+'<span class="badge">'+(pass?'Pass':'Miss')+'</span></strong><p>Gain required ≥ '+limit.toFixed(2)+' bits per character</p></div>';
+}).join('');
+const labels=['200','20,000','1 MLP','200 MLPs','20k MLPs','Counts'];
+get('compare').innerHTML=data.series.map((r,i)=>{
+ const name=labels[i];
+ return '<tr class="'+(i===1?'hl':'')+'">'+cell(name)+cell(fmt(r.checks.S4.S),'wide')+cell(fmt(r.checks.G4.S))+cell(fmt(r.checks.G4.G))+cell(sign(r.damage))+'</tr>';
+}).join('');
+const lead=-decision.acquisition_cost, less=small.damage-big.damage;
+get('breakdown').innerHTML='<h3>Where the final S difference came from</h3><p class="minor note">Positive values favor 20,000. The first term measures the lead at the switch. The second measures how much less loss the larger bank added during stories.</p><p class="strong note">'+fmt(lead)+' + '+fmt(less)+' ≈ '+fmt(decision.retained_gain)+'</p>';
+const stages=['start','S1','S4','G1','G4'], stageNames=['Start','1 S','4 S','1 G','4 G'], colors=['#295f9e','#007264','#a74727'];
+function draw(){
+ const test=get('test').value,ref=data.series.find(x=>x.key===get('other').value);
+ const names=['200','20,000',get('other').selectedOptions[0].text];
+ const values=[small,big,ref].map(r=>stages.map(k=>r.checks[k][test]));
+ get('control').textContent=names[2];
+ get('legend').innerHTML=names.map((name,i)=>'<span><i class="dot" style="background:'+colors[i]+'"></i>'+name+'</span>').join('');
+ get('checkpoints').innerHTML=stageNames.map((name,i)=>line([name,...values.map(v=>fmt(v[i]))],i===2?'focus':i===4?'hl':'')).join('');
+ const top=Math.ceil(Math.max(...values.flat())), x=[39,94,259,314,479],y=v=>215-180*v/top;
+ let svg='<svg viewBox="0 0 510 247" role="img" aria-label="Test loss across eight training passes. Exact values follow in the table."><rect x="39" width="220" y="0" height="215" fill="#f1f5fc"/><rect x="259" width="220" y="0" height="215" fill="#eef7f3"/><g fill="#465f6d" font-family="sans-serif" font-size="15"><text x="149" y="20" text-anchor="middle">Shakespeare</text><text x="369" y="20" text-anchor="middle">Stories</text>';
+ for(let i=0;i<=top;i++)svg+='<path d="M39 '+y(i)+'H479" stroke="#d0ddde"/><text x="27" y="'+(y(i)+5)+'" text-anchor="end">'+i+'</text>';
+ svg+='<path d="M259 0V215" stroke="#7b9699" stroke-dasharray="4 3"/>';
+ stageNames.forEach((label,i)=>svg+='<text x="'+x[i]+'" y="237" text-anchor="middle">'+label+'</text>');
+ for(const i of [2,0,1]){
+  const v=values[i];
+  svg+='<polyline points="'+v.map((d,j)=>x[j]+','+y(d)).join(' ')+'" fill="none" stroke="'+colors[i]+'" stroke-width="2.8" '+(i===2?'stroke-dasharray="6 4"':'')+'/>';
+  v.forEach((d,j)=>svg+='<circle cx="'+x[j]+'" cy="'+y(d)+'" r="4.5" fill="'+colors[i]+'" stroke="#fff" stroke-width="1"><title>'+names[i]+' · '+stageNames[j]+' · '+fmt(d)+'</title></circle>');
+ }
+ get('plot').innerHTML=svg+'</g></svg>';
+}
+const overlap=data.audit.overlap, samples=data.audit.examples;
+const kinds={no_G_update:'No G updates',hash_collision_only:'Route only',same_four_unseen_eight:'Last four only',same_eight_unseen_answer:'Eight, new answer',same_eight_seen_answer:'Eight + answer'};
+get('groups').innerHTML=Object.entries(kinds).map(([key,name])=>{
+ const row=overlap.partition[key];
+ return line([name,num(row.positions),sign(row['200'].damage),sign(row['20000'].damage)],key==='same_eight_unseen_answer'?'focus':'');
+}).join('')+line(['All',num(overlap.all.positions),sign(small.damage),sign(big.damage)],'hl');
+get('groupnote').textContent='The final four characters also occurred in stories for '+percent(overlap.same_four.fraction)+' of S positions. They contributed '+sign(overlap.same_four['20000'].contribution)+' bits of the total change for 20,000. On these shared endings 20,000 lost more ground per target than 200. These groups vary in frequency and difficulty.';
+const traffic=big.usage, both=traffic.overlap;
+const groups=[['Both',both,'#007264'],['S only',traffic.S.used-both,'#295f9e'],['G only',traffic.G.used-both,'#a74727'],['Neither',big.n-traffic.S.used-traffic.G.used+both,'#8798a2']];
+get('traffic').innerHTML=groups.map(([name,n,color])=>'<div title="'+name+'" style="width:'+percent(n/big.n)+';background:'+color+'"></div>').join('');
+get('trafficKey').innerHTML=groups.map(([name,n,color])=>'<span><i class="dot" style="background:'+color+'"></i>'+name+' '+num(n)+'</span>').join('');
+const measures=[['Used on S',r=>r.usage.S.used],['Used on G',r=>r.usage.G.used],['Used on both',r=>r.usage.overlap],['All Adam updates',r=>r.age.G4.total]];
+get('usage').innerHTML=measures.map(([name,f])=>line([name,num(f(small)),num(f(big))])).join('');
+samples.forEach((sample,i)=>get('row').add(new Option(kinds[sample.group]+' · '+shown(sample.history),i)));
+function example(){
+ const q=samples[get('row').selectedIndex], r=q.models[get('bank').value], h=shown(q.history), answer=shown(q.answer);
+ get('history').innerHTML=h.slice(0,4)+'<b>'+h.slice(4)+'</b> → <em>'+answer+'</em>';
+ get('route').innerHTML='<span class="id">Model #'+num(r.id)+' · S target #'+num(q.index)+'</span><br>'+num(r.events.S)+' S and '+num(r.events.G)+' G training positions per pass. IDs start at zero.';
+ const observed=k=>Object.entries(q.targets[k]).map(([letter,n])=>'<b>'+shown(letter)+'</b> × '+num(n)).join(', ')||'never seen';
+ get('answers').innerHTML='Answers after this exact eight-character history per training pass<br>Shakespeare &nbsp; '+observed('S')+'<br>Stories &nbsp; '+observed('G');
+ get('snapshots').innerHTML=['S4','G4'].map((k,i)=>{
+  const b=r[k], observed=alpha.indexOf(answer);
+  const ids=b.probabilities.map((x,j)=>j).sort((a,c)=>b.probabilities[c]-b.probabilities[a]).slice(0,5);
+  if(!ids.includes(observed))ids.push(observed);
+  const prob=b.probabilities[observed], chance=prob<.0001?(100*prob).toPrecision(3)+'%':percent(prob);
+  return '<article><div class="when"><h3>'+(i?'After stories':'After Shakespeare')+'</h3><b>'+fmt(b.loss)+' bits</b></div><p class="minor">'+num(b.steps)+' local updates · '+chance+' on the actual answer</p><h3 class="note">Attention by input position</h3><div class="focusmap">'+b.attention.map((v,j)=>'<div class="token" title="'+percent(v)+'"><div class="spark"><div style="height:'+percent(v)+'"></div></div><div class="letter">'+h[j]+'</div><span>'+Math.round(v*100)+'%</span></div>').join('')+'</div><h3 class="note">Top answers and actual answer</h3>'+ids.map(idx=>{
+   const p=b.probabilities[idx];
+   return '<div class="pred '+(observed===idx?'answer':'')+'"><div class="letter">'+alpha[idx]+'</div><div class="track"><div class="fill" style="width:'+percent(p)+'"></div></div><span>'+(p<.0001?'&lt;0.01%':percent(p))+'</span></div>';
+  }).join('')+'</article>';
+ }).join('');
+}
+for(const id of ['row','bank'])get(id).addEventListener('change',example);
+for(const id of ['test','other'])get(id).addEventListener('change',draw);
+get('row').selectedIndex=7;
+draw();example();
+</script>
+</body>
+</html>
