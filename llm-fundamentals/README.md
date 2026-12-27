@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-27)** · 50 experiments through [00049](00049-cautious-branches/README.md). Complete. Giving shorter predictions more influence let one count tree beat both neural memory systems on all twelve versions of the same two texts.
+**State (2026-12-27)** · 51 experiments through [00050](00050-new-passages/README.md). Running. Freeze the same tree and compare different passages with two neural memories and a joint Transformer.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -222,6 +222,7 @@ pip install torch numpy
 | [00047-unbroken-passages](./00047-unbroken-passages/) | Complete | An old neural bank gained about 0.024 bits per character over count-based routing on long ordered visits. Shuffling nearly erased that lead. |
 | [00048-suffix-tree](./00048-suffix-tree/) | Complete | The eight-character tree missed its first criterion. Extra context hurt Shakespeare before the switch, and counting repeated examples hurt both. |
 | [00049-cautious-branches](./00049-cautious-branches/) | Complete | Giving shorter predictions more influence let one count tree beat both neural memory systems on all twelve versions of the same two texts. |
+| [00050-new-passages](./00050-new-passages/) | Running | Freeze the same tree and compare different passages with two neural memories and a joint Transformer. |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 
