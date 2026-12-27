@@ -110,7 +110,7 @@ def model_state(nets,opts,steps):
     return [dict(model=m.state_dict(),opt=o.state_dict(),step=n) for m,o,n in zip(nets,opts,steps,strict=True)]
 
 
-def run(a,key,seed,ref,control,stream,tests,gate):
+def run(a,key,seed,ref,control,stream,tests,gate,parent_selector=None):
     nets,opts,steps=pair.restore(a.base/(key+'-winner.pt'),ref,seed)
     initial=probes(nets,tests)
     assert initial==control['initial']
@@ -131,7 +131,7 @@ def run(a,key,seed,ref,control,stream,tests,gate):
             margins.append(monitor.observe(min(means)))
             if monitor.first:
                 assert i==gate['delay']==monitor.first-start
-                parent=who
+                parent=who if parent_selector is None else parent_selector(history)
                 prior=probes(nets,tests)
                 clone_from(nets,opts,steps,parent)
                 split=dict(at=i,parent=parent,prior=prior,after=probes(nets,tests),margins=margins,
@@ -171,7 +171,7 @@ def run(a,key,seed,ref,control,stream,tests,gate):
                 passed=i==ROWS and result['pass_scores'] and gap<=.03)
 
 
-def experiment(a):
+def experiment(a,selector=None):
     te.configure()
     if a.action=='run':
         a.out.mkdir(parents=True,exist_ok=True)
@@ -197,7 +197,7 @@ def experiment(a):
         assert data==control['data'] and swapped.check_split(stream,tests,seed)==control['changed']
         for key in ('SG','GS'):
             report['arms'][key]=run(a,key,seed,original['arms'][key]['winner'],
-                    control['arms'][key]['winner'],stream,tests,gate['checks'][key]['altered'])
+                    control['arms'][key]['winner'],stream,tests,gate['checks'][key]['altered'],parent_selector=selector)
     report['passed']=gate['passed'] and all(v['passed'] for v in report['arms'].values())
     if a.action=='run':
         te.save_json(a.out,report)

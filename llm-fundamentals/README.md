@@ -254,7 +254,7 @@ pip install torch numpy
 | [00079-word-boundaries](./00079-word-boundaries/) | Complete | Keeping words intact reversed the benefit of tracking context length. On short visits it cost 0.029–0.030 extra bits per character. |
 | [00080-pair-alarm](./00080-pair-alarm/) | Complete | Both alarms detected swapped vowels by excerpt three. Both also fired once on a familiar Shakespeare return. |
 | [00081-third-branch](./00081-third-branch/) | Complete | Four consecutive warnings detected both spelling conflicts by excerpt six. Only the copy of the story learner preserved both old skills. |
-| [00082-copy-window](./00082-copy-window/) | Planned | Choose the parent by its last four forecasts instead of one and check whether the new branch takes over. |
+| [00082-copy-window](./00082-copy-window/) | Complete | Choosing the parent by four excerpts raised first-block copy updates from 8 to 498 of 512. Both orders retained old skills on these development cases. |
 | [00083-within-text](./00083-within-text/) | Planned | Pair the same incoming passages with earlier text from the same or a different source. |
 | [00084-second-average](./00084-second-average/) | Planned | Check whether a slower average preserves both old skills from different starting weights in the original document order. |
 | [00085-second-window](./00085-second-window/) | Planned | Keep the four-excerpt rule and check both source orders with independently trained pairs and a new permutation of the third text. |
