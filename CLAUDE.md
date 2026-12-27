@@ -15,7 +15,7 @@ There are four topics. Each is a directory with its own `README.md` (overview, c
 | `visual-motor-agent/` | One universal next-token model (pixels, body, moves) living one life and learning online; C++/CUDA model, Python worlds, small PyTorch models beside it | **Active** since 2026-10-23 | vm-00481 (2026-12-26). The adapter learned a second reversal by update 338 and kept the first without replay, reaching 99.87% joint accuracy on 28,118 conflicts. |
 | `thalamus-sorter/` | Topographic maps from temporal correlation; clusters wired to columns, a feedback loop, a forage benchmark | Complete · 2026-12-27 | 32 through ts-00033. Testing against the background rhythm removed all 64 false pairs in that challenge and kept all 64 real pairs. |
 | `column/` | A soft winner-take-all cell with Hebbian learning and no backprop (a cortical minicolumn model) | Complete · 2026-12-27 | 21 through c/00021. One-bit feedback worked with fresh receivers. Old votes made a lossless code finish last in a continuous trial. |
-| `llm-fundamentals/` | GPT-2 training in raw CUDA/C: banded sparsity, grokking, sequential evaluation, fact memorization | Stopped · 2026-12-27 | 33 through F00032. Tripling the rate cleared the first check. At 2,048 updates the small Transformer still trailed rank 11 by 0.186 bits per byte. |
+| `llm-fundamentals/` | GPT-2 training in raw CUDA/C: banded sparsity, grokking, sequential evaluation, fact memorization | Running · 2026-12-27 | 34 through F00033. Can two specialists improve prediction within TinyStories after stripping formatting cues? |
 
 ### Current focus (2026-12-27)
 
