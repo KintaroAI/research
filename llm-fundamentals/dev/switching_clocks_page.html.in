@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How much history should a predictor trust? · F00073</title>
+<style>
+:root{color-scheme:light;--ink:#163141;--muted:#47616b;--bg:#f2f3ec;--paper:#fffefa;
+ --slow:#243e78;--fast:#28aa9a;--equal:#ffc762;--line:#d2ded9;--won:#006650;--lost:#a83e1a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.44 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main,header>div{max-width:1120px;padding:22px clamp(12px,3.2vw,42px);margin:auto}
+header{background:#162f3d;color:#fffefa}
+header>div{padding-block:30px}header p{max-width:84ch;margin:6px 0 0;color:#dae9e9}
+h1,h2{letter-spacing:-.035em;line-height:1.15;margin:0}
+h1{font-size:clamp(29px,4.3vw,50px);margin:9px 0 13px}
+h2{font-size:clamp(22px,2.1vw,29px)}
+.kicker{font-size:13px;font-weight:780;text-transform:uppercase;letter-spacing:.12em;color:#91dcca}
+main{display:grid;gap:18px;grid-template-columns:minmax(0,1fr)}
+p{margin:8px 0;color:var(--muted)}
+label{display:grid;gap:4px;font-size:14px;font-weight:700;min-width:0}
+select{appearance:auto;border:1px solid #8ba09c;padding:9px;border-radius:6px;font:inherit;font-size:16px;font-weight:540;background:var(--paper);width:100%;min-width:0;color:var(--ink)}
+#controls{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:12px}
+section{background:var(--paper);padding:clamp(12px,2vw,25px);border-radius:14px;border:1px solid var(--line);min-width:0}
+#metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.stat{border-top:2px solid #adc1bd;padding:9px 2px 0;display:flex;flex-direction:column;font-size:14px;color:var(--muted)}
+.stat b{font-size:clamp(20px,2.6vw,32px);color:var(--ink);line-height:1.4}
+.stat b.good,.good{color:var(--won)}.stat b.bad,.bad{color:var(--lost)}
+.legend{display:flex;gap:9px 23px;flex-wrap:wrap;margin:17px 0}
+.legend div{display:flex;gap:8px;align-items:center;font-size:14px}
+.legend i{width:13px;height:13px;border-radius:3px}
+#periods,.labels{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));text-align:center;font-size:14px}
+#periods span{padding:5px 0;border-left:1px solid var(--line)}
+#periods span:nth-child(even){background:#edf1ee}
+svg{display:block;width:100%;height:155px;cursor:crosshair;touch-action:pan-y}
+#time{display:block;width:100%;margin:6px 0 0;accent-color:var(--slow)}
+#snapshot{padding:13px 15px;background:#f0f5f2;border-radius:10px;display:grid;align-items:center;gap:8px;grid-template-columns:minmax(0,1.25fr) repeat(4,minmax(0,1fr));margin-top:8px}
+#snapshot span{font-size:13px;color:var(--muted);display:block}
+#snapshot b{font-size:18px}
+#snapshot div:first-child b{font-size:15px}
+.small{font-size:14px;color:var(--muted)}
+.scroll{overflow-x:auto;margin:14px 0 9px}
+table{width:100%;border-collapse:collapse;font-size:14px;text-align:right;white-space:nowrap}
+th,td{padding:8px 12px;border-bottom:1px solid var(--line)}
+th{font-size:13px;text-align:right}
+th:first-child,td:first-child{text-align:left;padding-left:6px;position:sticky;left:0;background:var(--paper);font-weight:670}
+th:last-child,td:last-child{padding-right:8px}
+tbody tr.active td,tbody tr.active th{background:#e3f2eb}
+p strong{color:var(--ink)}header p strong{color:#91dcca}#take{border-left:3px solid var(--fast);padding:4px 0 4px 13px;margin-top:20px}
+summary{font-weight:720;cursor:pointer}details p{max-width:85ch}
+.scrolltip{display:none}
+@media(max-width:760px){.scrolltip{display:block}}
+@media(max-width:680px){
+ #controls{grid-template-columns:1fr}
+ #metrics{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #snapshot{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #snapshot div:first-child{grid-column:1/-1}
+ #periods,.labels{font-size:12px}
+ body{font-size:15px}svg{height:132px}
+ th,td{padding:7px}main{gap:14px}
+}
+</style>
+<header><div>
+<div class="kicker">F00073 · Character prediction</div>
+<h1>How much history should a predictor trust?</h1>
+<p>One snapshot learned Shakespeare. A later one also learned stories. We let past mistakes decide how much each snapshot should contribute to the next character. The predictor never gets told when the text changes.</p>
+<p><strong>On short visits we now beat a 50/50 blend.</strong> Simply giving more weight to recent evidence did most of the work. Learning how quickly to change preference saved less than our 0.005-bit target on every mixed stream.</p>
+</div></header>
+<main>
+<div id="controls">
+<label>Visit lengths in characters
+<select id="mode">
+<option value="long">Mixed · long first</option>
+<option value="short">Mixed · short first</option>
+<option value="256">Fixed · 256</option>
+<option value="32">Fixed · 32</option>
+</select></label>
+<label>Starting text
+<select id="first">
+<option value="S">Shakespeare</option>
+<option value="G">TinyStories</option>
+</select></label>
+</div>
+<div id="metrics"></div>
+<section>
+<h2>Which rule did Adaptive trust?</h2>
+<p>The colored bands show how Adaptive combined three rules <strong>before seeing each answer</strong>. Taller bands mean more weight. The headings show the actual mean visit lengths in each quarter, hidden from the predictor.</p>
+<div class="legend">
+<div><i style="background:var(--slow)"></i><b>Slow</b> carries more history</div>
+<div><i style="background:var(--fast)"></i><b>Fast</b> favors recent results</div>
+<div><i style="background:var(--equal)"></i><b>Equal</b> ignores past errors</div>
+</div>
+<div id="periods"></div>
+<svg id="plot" viewBox="0 0 1024 160" preserveAspectRatio="none" role="img" aria-label="Average weights on Slow, Fast and Equal over the stream"></svg>
+<input id="time" type="range" min="0" max="255" step="1" value="80" aria-label="Select a 512-character interval">
+<div id="snapshot"></div>
+<p class="small">Click the chart or drag the slider to inspect a 512-character interval. The first interval skips eight warm-up characters. Positive savings mean lower loss, in bits per character.</p>
+<p id="take"></p>
+</section>
+<section>
+<h2>Where did the gain come from?</h2>
+<p id="summary"></p><p class="scrolltip small">Scroll tables sideways for all scores.</p>
+<div class="scroll"><table id="scores"></table></div>
+<p>Each score is a loss in bits per character. <strong>Lower is better.</strong> Average always takes one third from each rule. Adaptive changes those shares with each new answer. Fast was the best of the three fixed rules in every quarter.</p>
+<div class="scroll"><table id="quarters"></table></div>
+<p class="small">Percentages give the average weight on each rule. Quarter averages can hide rapid changes. Each row covers 32,768 characters including warm-up in the first quarter.</p>
+</section>
+<section>
+<h2>What happens just after a switch?</h2>
+<p>These are savings against Equal. Red means extra loss. The first eight forecasts after a change still see some of the previous text. We omit the initial visit from this table.</p>
+<div class="scroll"><table id="ages"></table></div>
+<p id="ageNote"></p>
+</section>
+<section>
+<h2>What if the last eight characters are identical?</h2>
+<p id="conflicts"></p>
+<div class="scroll"><table id="matched"></table></div>
+<p class="small">Scores here are savings against Equal. Each history counts once per source, regardless of how often it occurred. The sources count equally. The eligible histories vary across schedules.</p>
+</section>
+<section>
+<details><summary>Protocol, thresholds and limits</summary>
+<p>We use two frozen snapshots of 20,000 private Transformers. Each reads only the eight preceding characters. The last four route to the same model ID in both snapshots. Both score every target, including targets at a switch. Context and all running weights continue across switches.</p>
+<p>The three fixed rules begin with equal weights for the two snapshots. After observing each character they multiply the weights by each snapshot’s forecast probability and normalize. Slow transfers 1/256 of each weight to the other model, Fast transfers 1/32 and Equal transfers half. Adaptive applies a similar probability update to the rules themselves, then replaces 1/1024 of their weights with a uniform prior.</p>
+<p>Each schedule uses the same 65,536 characters per source. Every mixed stretch alternates the two texts, with lengths between half and one and a half times the mean. Only the evaluator sees these lengths. The four mixed runs had to save at least 0.005 over the best single rate in every case and cost no more than 0.01 extra on either source. All four fixed runs had to cost at most 0.005 extra. Short visits had a separate goal of saving at least 0.005 over Equal in both starts.</p>
+<p>The two open texts and one training sequence are reused. The different schedules are dependent. Success would show that the forecasts can be combined without labels, with both snapshots in memory. There was no additional training.</p>
+</details>
+</section>
+</main>
+<script>
+'use strict';
+const report=/*DATA*/;
+const names=report.methods, el=id=>document.getElementById(id), f=x=>x.toFixed(5), pct=x=>(x*100).toFixed(1)+'%', signed=x=>(x>0?'+':'')+f(x), color=x=>x>=0?'good':'bad', count=x=>x.toLocaleString('en-US');
+const delta=x=>'<span class="'+color(x)+'">'+signed(x)+'</span>';
+const save=(s)=>['Slow','Fast','Average','Adaptive'].map(k=>delta(s.Equal-s[k]));
+function table(id,head,rows,highlight=-1){
+ el(id).innerHTML='<thead><tr>'+head.map(k=>'<th scope="col">'+k+'</th>').join('')+'</tr></thead><tbody>'+rows.map((row,i)=>'<tr class="'+(i===highlight?'active':'')+'"><th scope="row">'+row[0]+'</th>'+row.slice(1).map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody>';
+}
+function stat(label,value,c=''){return '<div class="stat">'+label+'<b class="'+c+'">'+value+'</b></div>'}
+function current(){return el('mode').value+'-'+el('first').value}
+function interval(){
+ const i=Number(el('time').value), row=report.cases[current()].timeline[i], saved=row.scores[1]-row.scores[4];
+ el('mark').setAttribute('x1',i*4+2);el('mark').setAttribute('x2',i*4+2);
+ el('snapshot').innerHTML='<div><b>'+count(row.start+1)+'–'+count(row.start+512)+'</b><span>'+row.switches+' switches · '+row.n+' scores</span></div>'+row.clock.map((x,j)=>'<div><span>'+names[j]+' share</span><b>'+pct(x)+'</b></div>').join('')+'<div><span>Saved vs Fast</span><b class="'+color(saved)+'">'+signed(saved)+'</b></div>';
+}
+function draw(){
+ const key=current(), c=report.cases[key], gate=report.decision.cases[key], x=c.groups, all=x.all.scores, h=c.conflict;
+ el('metrics').innerHTML=stat('Source switches',count(c.switches))+stat('Adaptive loss',f(all.Adaptive))+stat('Saved vs Fast',signed(gate.gain),color(gate.gain))+stat('Saved vs Equal',signed(gate.vs_equal),color(gate.vs_equal));
+ el('periods').innerHTML=c.stretches.map(q=>'<span>Mean '+q.mean+'</span>').join('');
+ let svg='<rect width="1024" height="160" fill="var(--equal)"/>';
+ for(const m of [1,0]){
+  let path='M0 160';
+  c.timeline.forEach((row,j)=>{const y=160*(1-row.clock[0]-(m?row.clock[1]:0));path+=' V'+y.toFixed(4)+' H'+(j+1)*4});
+  svg+='<path d="'+path+' V160 Z" fill="var(--'+(m?'fast':'slow')+')"/>';
+ }
+ svg+='<path d="M256 0V160M512 0V160M768 0V160" stroke="white" opacity=".9" stroke-width="3"/><line id="mark" y1="0" y2="160" stroke="#13212c" stroke-width="2.3" vector-effect="non-scaling-stroke"/>';
+ el('plot').innerHTML=svg;
+ interval();
+ el('take').innerHTML=gate.mixed?
+ '<strong>Watch the slow rule.</strong> Its share shrinks during short visits. Adaptive saved '+f(gate.gain)+' against Fast, below the 0.005 target. On Shakespeare it saved '+f(gate.source.S)+'. On stories it cost an extra '+f(-gate.source.G)+'.':
+ key.startsWith('32-')?
+ '<strong>Short visits passed.</strong> Adaptive saved '+f(gate.vs_equal)+' over Equal, above the 0.005 target. Fast alone saved '+f(all.Equal-all.Fast)+'. The simple Average did even better.':
+ '<strong>Long visits passed the cost check.</strong> Adaptive saved '+f(gate.gain)+' over Fast. The fixed slow rule lost ground during the first few forecasts of each visit.';
+ el('summary').textContent='Across '+count(x.all.n)+' scored characters, Adaptive '+(all.Adaptive<=all.Average?'saved ':'cost an extra ')+f(Math.abs(all.Average-all.Adaptive))+' against the constant Average.';
+ table('scores',['Rule','Overall','Shakespeare','Stories','First 8','Later'],names.map(k=>[k,...['all','S','G','early','later'].map(j=>f(x[j].scores[k]))]),4);
+ table('quarters',['Quarter','Visit range','Slow','Fast','Equal','Adaptive loss','Saved vs Fast'],c.stretches.map((q,i)=>[i+1,q.shortest===q.longest?q.shortest:q.shortest+'–'+q.longest,...q.clock.map(pct),f(q.scores.Adaptive),delta(q.scores.Fast-q.scores.Adaptive)]));
+ const ageNames={'0':'First target','1':'2–4','4':'5–8','8':'9–16','16':'17–32','32':'33–64','64':'65–128','128':'129 onward'};
+ table('ages',['Target in visit','Count','Slow','Fast','Average','Adaptive'],Object.keys(ageNames).filter(k=>k in x).map(k=>[ageNames[k],count(x[k].n),...save(x[k].scores)]));
+ el('ageNote').innerHTML='Across the first eight targets, Slow cost '+f(x.early.scores.Slow-x.early.scores.Equal)+' more than Equal. Fast cut that cost to '+f(x.early.scores.Fast-x.early.scores.Equal)+'. On later targets Fast saved '+f(x.later.scores.Equal-x.later.scores.Fast)+' over Equal.';
+ el('conflicts').textContent='We found '+h.histories+' intact histories in both texts whose training answers never overlapped between the two sources. These cover '+h.S.n+' Shakespeare targets and '+h.G.n+' story targets. The same history gives both snapshots the same visible input every time.';
+ table('matched',['Source','Slow','Fast','Average','Adaptive'],[['Shakespeare',...save(h.S.scores)],['TinyStories',...save(h.G.scores)],['Mean',...save(h.mean)]],2);
+}
+for(const k of ['mode','first'])el(k).onchange=draw;
+el('time').oninput=interval;
+el('plot').onclick=event=>{const area=el('plot').getBoundingClientRect();el('time').value=Math.floor((event.clientX-area.left)*256/area.width);interval()};
+draw();
+</script>
+</html>
