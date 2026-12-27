@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-27)** · 81 experiments through [00080](00080-pair-alarm/README.md). Running. Test whether the better of two observed losses warns about a spelling conflict and stays quiet on ordinary stories.
+**State (2026-12-27)** · 82 experiments through [00081](00081-third-branch/README.md). Running. Only grow when neither learner predicts well for several consecutive excerpts. Test useful transfer and conflicting spellings.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -253,6 +253,7 @@ pip install torch numpy
 | [00078-slower-average](./00078-slower-average/) | Planned | Lengthen the opening average from 32 to 128 updates to cover the delay in document order. |
 | [00079-word-boundaries](./00079-word-boundaries/) | Running | Move every switch to a word boundary and test whether the benefit survives without broken words. |
 | [00080-pair-alarm](./00080-pair-alarm/) | Running | Test whether the better of two observed losses warns about a spelling conflict and stays quiet on ordinary stories. |
+| [00081-third-branch](./00081-third-branch/) | Running | Only grow when neither learner predicts well for several consecutive excerpts. Test useful transfer and conflicting spellings. |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 
