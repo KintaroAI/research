@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>F00091 · Learning once per four wins</title>
+<style>
+*{box-sizing:border-box}
+body{max-width:860px;padding:30px 4vw 56px;margin:auto;background:#f6f6ef;color:#173537;font:16px/1.47 system-ui,sans-serif}
+header{font:600 13px ui-monospace,monospace;letter-spacing:.1em}
+h1,h2{font:500 38px/1.08 Georgia,serif;letter-spacing:-.02em;margin:.5em 0}
+h2{font-size:27px;margin:0 0 .45em}
+section{background:white;border:1px solid #cad7d1;border-radius:15px;padding:20px;margin:14px 0}
+nav{display:flex;flex-wrap:wrap;gap:12px}
+label{font-size:.86rem;font-weight:600}
+select{display:block;margin-top:4px;background:white;color:inherit;border:1px solid #879f98;border-radius:7px;padding:9px 12px;font:inherit}
+.r{display:grid;grid-template-columns:95px 1fr 92px;align-items:center;gap:12px;margin:10px 0;font-size:.97rem}
+.r b{font-weight:600}.r span:last-child{text-align:right}
+.pipe{height:16px;background:#eef0e9;border-radius:3px;overflow:hidden}
+.pipe span{display:block;height:100%}
+table{font-size:.94rem;width:100%;border-collapse:collapse}
+td,th{border-bottom:1px solid #d4ded9;padding:7px 3px;text-align:right}
+td:first-child,th:first-child{text-align:left}
+table,.r,.info{font-variant-numeric:tabular-nums}
+th,small{font-size:.86rem;color:#426262}
+.info{background:#e7f0eb;margin:15px 0;padding:12px;border-radius:9px}.bad{color:#a44027}
+#grid{display:grid;grid-template-columns:repeat(8,1fr);gap:6px}
+button{font:600 14px system-ui;color:#193737;min-height:50px;cursor:pointer;border:2px solid transparent;border-radius:5px;background:#eaf0ed}
+button[aria-pressed=true]{border-color:#173537}
+button b{display:block}button:focus-visible,select:focus-visible{outline:2px solid #c15b31;outline-offset:2px}
+@media(max-width:560px){body{padding:20px 3vw}section{padding:12px}th,td{font-size:clamp(11px,3.25vw,14px);padding:7px 1px}#grid{grid-template-columns:repeat(4,1fr)}.r{grid-template-columns:68px 1fr 57px;font-size:13px}h1{font-size:32px}}
+</style>
+<header>F00091 &nbsp; / &nbsp; TRAINING FREQUENCY</header>
+<h1>How often should a returning learner update?</h1>
+<p>A team of three predictors sees ordinary stories and stories with the letters a and e swapped. The parent is the model that was copied to handle the new spelling. What if it trains only on every fourth win? The other two keep all their own wins.</p>
+<nav><label>Starting seed<select id="seed"><option>2701</option><option>2841</option></select></label>
+<label>First text<select id="key"><option value="SG">Shakespeare</option><option value="GS">Stories</option></select></label>
+<label>Score on<select id="what"><option value="overall">Both spellings</option><option value="G">Ordinary</option><option value="X">Swapped</option></select></label></nav>
+<div class="info" id="note"></div>
+<section><h2>Updates spent</h2>
+<div id="spending"></div>
+<p id="wins"></p>
+<h2>What did they predict?</h2>
+<small>Bits per character. Lower is better. Online loss includes each prediction before the learner observes the correct answer. Old cost is the largest increase on any of five separate tests since the return began.</small>
+<table><thead><tr><th>Parent</th><th>Online</th><th>vs All</th><th>Old cost</th></tr></thead><tbody id="loss"></tbody></table>
+<p id="diagnosis"></p></section>
+<section><h2>When did the parent learn?</h2>
+<p>Each visit contains 64 excerpts. G means ordinary text and X means swapped vowels. Each number shows parent updates under the one-in-four rule. Select a visit for details.</p>
+<div id="grid"></div><p class="info" id="detail"></p>
+<small>The count of wins carries between visits. Skipped wins leave the optimizer untouched. Each learner still predicts every target.</small>
+</section>
+<p>The goals are to save a third of updates, cost at most 0.01 extra overall against All, improve by 0.003 or more against None and hold each test within 0.03 of its starting score. Three cases have returning parents. A fourth tests an absent skill. These are update counts. No energy or timing measurements were taken.</p>
+<script>
+const data=__CASES__,el=s=>document.getElementById(s),fmt=x=>x.toFixed(5)
+const labels={live:'All',quarter:'1 in 4',skip:'None'},colors={live:'#5076a3',quarter:'#137666',skip:'#a8562c'}
+const sign=x=>(x>0?'+':'')+fmt(x)
+function draw(){
+ const v=data[el('seed').value+'-'+el('key').value],arms=v.arms,q=arms.quarter,n=q.end,d=q.decision,k=el('what').value
+ el('note').textContent=(v.role==='G'?'The parent knew ordinary stories. Its skill returns.':'The parent knew Shakespeare, which stays absent. This is a separate control.')+' Comparing '+n+' excerpts of 128 targets.'
+ const cases=Object.keys(labels)
+ el('spending').innerHTML=cases.map(m=>{
+   const steps=arms[m].at[n].scores.updates
+   return '<div class="r"><b>'+labels[m]+'</b><div class="pipe"><span style="width:'+100*steps/n+'%;background:'+colors[m]+'"></span></div><span>'+steps+'</span></div>'
+ }).join('')
+ el('wins').textContent='In the middle run the parent won '+q.wins+' times, trained '+q.trained+' times and skipped '+d.saved+' updates ('+(100*d.saved/n).toFixed(1)+'% of all excerpts).'
+ el('loss').innerHTML=cases.map(m=>{
+   const x=arms[m].at[n],cost=x.scores[k],gap=cost-arms.live.at[n].scores[k]
+   return '<tr><td>'+labels[m]+'</td><td>'+fmt(cost)+'</td><td>'+sign(gap)+'</td><td class="'+(x.worst>.03?'bad':'')+'">'+sign(x.worst)+'</td></tr>'
+ }).join('')
+ let missed=Object.keys(d.gates).filter(s=>!d.gates[s])
+ const goals={cost:'cost against All',budget:'update savings',benefit:'gain over None',stability:'test retention'}
+ el('diagnosis').textContent=v.role==='S'?'This case is excluded from the primary decision.':d.passed?'All four goals passed in this case.':'Missed '+missed.map(s=>goals[s]).join(' and ')+'.'
+ const area=el('grid')
+ area.replaceChildren(...q.visits.map((z,i)=>{
+   const b=document.createElement('button')
+   b.innerHTML=z.source+' '+(i+1)+'<b>'+z.updates[v.parent]+'</b>'
+   b.style.background=z.source==='G'?'#e7efe9':'#f6e9de'
+   b.onclick=()=>{
+    Array.from(area.children).forEach((j)=>j.setAttribute('aria-pressed',String(j===b)))
+    el('detail').textContent='Visit '+(i+1)+' · The parent won '+z.leads+' times and got '+z.updates[v.parent]+' updates. The team skipped '+z.skipped+'. '+cases.map(m=>labels[m]+' loss '+fmt(arms[m].visits[i].loss)).join(' · ')
+   }
+   return b
+ }))
+ area.firstChild.click()
+}
+for(const e of document.querySelectorAll('select'))e.onchange=draw
+draw()
+</script></html>

@@ -263,7 +263,7 @@ pip install torch numpy
 | [00088-context-reset](./00088-context-reset/) | Complete | Independent context resets and expert switches saved 0.041 bits per character against coupled decisions at short word boundaries. Most gains over full history were present without switches. |
 | [00089-parent-returns](./00089-parent-returns/) | Complete | Skipping returning parent wins saved 499–510 steps at a cost of 0.01077–0.01393 bits per character. Redirecting damaged the absent Shakespeare skill twice. |
 | [00090-personal-alarm](./00090-personal-alarm/) | Complete | Per-learner thresholds missed both i and o conflicts. The same 2 of 10 damaging changes were caught, with no false alarm in the stress cases. |
-| [00091-quarter-parent](./00091-quarter-parent/) | Planned | Try one update per four parent wins and compare the number of steps, prediction cost and retention against learning or skipping every win. |
+| [00091-quarter-parent](./00091-quarter-parent/) | Complete | All three returning story parents passed. Taking every fourth win saved 377–383 of 1,024 steps at an overall cost of 0.00683–0.00844 bits per character. |
 | [00092-fresh-returns](./00092-fresh-returns/) | Planned | Recheck the cost and benefit of one parent update per four wins using different stories and the same decisions as before. |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
