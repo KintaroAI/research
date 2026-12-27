@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang=en>
+<meta charset=utf-8>
+<meta name=viewport content="width=device-width,initial-scale=1">
+<title>F00057 · Which endings earn their space?</title>
+<style>
+:root{font:16px/1.45 system-ui,sans-serif;font-variant-numeric:tabular-nums;color:#102d37;background:#f5f6f2;--ink:#102d37;--teal:#006c65;--dim:#486570;--line:#d9e2de;--ok:#e1f1e8;--bad:#ffebdc;--warn:#8d4013;--violet:#72629f}
+*{box-sizing:border-box}body{margin:0}main{max-width:1100px;margin:auto;padding:26px 20px 58px}h1{font-size:clamp(28px,4.6vw,47px);line-height:1.06;letter-spacing:-.04em;margin:11px 0}h2{font-size:1.35rem;letter-spacing:-.02em;margin:27px 0 10px}p{margin:8px 0 14px;color:var(--dim);max-width:93ch}
+small{display:block;color:var(--teal);font-weight:700;letter-spacing:.12em}strong{color:var(--ink)}
+.panel{background:white;border:1px solid var(--line);border-radius:15px;padding:16px;margin:11px 0}
+.choices,.hint,.scale,.numbers{display:flex;align-items:center;flex-wrap:wrap;gap:10px}label{display:flex;align-items:center;gap:9px;font-size:.9rem;font-weight:600}
+button,select{font:inherit;font-size:.9rem;color:var(--ink);background:white;border:1px solid #b2c6c3;padding:8px 12px;border-radius:9px;max-width:100%;cursor:pointer}
+button[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:white}button:hover{filter:brightness(.94)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:15px}
+article{padding:14px 15px;border-radius:12px;min-width:0;background:white;border:1px solid var(--line)}article b{display:block;font-size:1.75rem;letter-spacing:-.03em}
+article span{font-size:.87rem;color:var(--dim)}article.good{background:var(--ok);color:var(--teal);border-color:transparent}article.alert{background:var(--bad);color:var(--warn);border-color:transparent}
+.scroll{overflow-x:auto}table{font-size:.94rem;width:100%;border-collapse:collapse;text-align:right;white-space:nowrap;background:white}
+td,th{padding:9px 10px;border-bottom:1px solid var(--line)}th{background:#e6efeb;font-size:.88rem}th:first-child,td:first-child{text-align:left}
+td.hot{background:var(--ok);color:var(--teal);font-weight:700}td.bad{background:var(--bad);color:var(--warn);font-weight:700}tr.main{font-weight:700}tr.chosen{background:#e6f1f6}td.off{color:#77888e}
+.hint{font-size:.9rem;color:var(--dim);margin-top:10px}.hint i{display:inline-block;height:10px;width:10px;border-radius:3px;margin-right:6px;background:var(--violet)}.hint i.value{background:var(--teal)}
+.scale{margin-top:14px;display:grid;grid-template-columns:110px minmax(0,1fr) minmax(120px,155px)}.scale span:last-child{text-align:right}
+.bar{background:#e9ecef;border-radius:5px;overflow:hidden}.bar i{display:block;height:11px;border-radius:4px;background:var(--teal)}
+#example{font:700 clamp(22px,5vw,32px)/1.3 monospace;margin:12px 0;letter-spacing:.08em}#example mark{border-radius:6px;color:var(--teal);background:var(--ok);padding:1px 7px}
+#path td:first-child{font-family:monospace;font-size:1rem}
+#path tr{cursor:pointer}#path tr:hover{background:#edf5f9}#math{margin-top:8px;padding:10px 12px;border-radius:8px;background:#e6f1f6;font-size:.9rem;color:#244958;overflow-wrap:anywhere}
+#where,#notes,.compact{font-size:.9rem}details{margin-top:18px}summary{color:var(--teal);cursor:pointer;font-weight:700}
+@media(max-width:760px){main{padding:20px 12px 50px}.grid{grid-template-columns:1fr}.choices{gap:6px}.panel{padding:12px}article{padding:11px 13px}article b{font-size:1.5rem}.scale{grid-template-columns:86px minmax(0,1fr) 114px;font-size:.85rem}.choices label{flex-wrap:wrap}button,select{font-size:.86rem;padding:8px}}
+</style>
+<main>
+<small>F00057 &nbsp; / &nbsp; BYTE PREDICTION &nbsp; / &nbsp; OPEN PROBES</small>
+<h1>Which endings earn their space?</h1>
+<p>Keep one tenth of the count storage. Frequency keeps common endings. Value favors endings whose forecasts differ from a shorter one, weighted by training use and divided by storage cost.</p>
+<div class=choices id=methods></div>
+<div class=grid id=metrics></div>
+<p id=notes></p>
+<div class=scroll><table>
+<thead><tr><th>Probe</th><th>Full</th><th>Frequency</th><th>Value</th><th>Saved vs frequency</th><th>Cost vs full</th></tr></thead><tbody id=probes></tbody>
+</table></div>
+<p class=compact>Lower loss is better, in bits per character. The mean weights all four probes equally. Green cells pass the planned limit. Orange cells miss it. Each blend uses 75% tree and 25% of the same frozen Transformer pair.</p>
+<h2>Follow one prediction</h2>
+<section class=panel>
+<div class=choices>
+<label>Probe<select id=probe></select></label>
+<label>Example<select id=pick></select></label>
+</div>
+<div class=numbers><div id=example></div><span id=where></span></div>
+<div id=explain></div>
+<p class=compact>The final character in green is the observed answer. A dot marks a space. Click a row for its calculation. Each column shows the probability of the answer after using that ending. A skipped ending leaves the previous probability unchanged.</p>
+<div class=scroll><table>
+<thead><tr><th>Ending</th><th>Count</th><th>Bytes</th><th>Value score</th><th>Full</th><th>Frequency</th><th>Value</th></tr></thead><tbody id=path></tbody>
+</table></div>
+<div id=math></div>
+<p class=compact>The examples use the tree alone. The extremes are the largest individual gains and losses against frequency on this probe. They illustrate the mechanism. Selection was fixed before looking at these outcomes.</p>
+</section>
+<h2>Which histories gained?</h2>
+<p id=condition></p>
+<div class=scroll><table>
+<thead><tr><th>Times seen</th><th>Positions</th><th>Full</th><th>Frequency</th><th>Value</th><th>Saved vs frequency</th><th>Cost vs full</th></tr></thead><tbody id=groups></tbody>
+</table></div>
+<p class=compact>Groups count the exact eight-character history in training before pruning. Repeated test positions count separately. These pooled diagnostics weight positions equally.</p>
+<h2>Same limit, different contents</h2>
+<section class=panel>
+<div class=choices id=units></div>
+<div id=totals></div>
+<p class=compact id=budget></p>
+<div class=scroll><table>
+<thead><tr><th>History length</th><th>Full</th><th>Frequency</th><th>Value</th><th>Missing parent</th></tr></thead><tbody id=levels></tbody>
+</table></div>
+<p class=compact>Missing parent counts retained contexts whose immediate suffix was dropped. They inherit the prediction of the nearest shorter retained context. The root always survives.</p>
+<div class=scroll><table>
+<thead><tr><th>Tree</th><th>Mean depth</th><th>Depth 8 hits</th><th>Shortened</th></tr></thead><tbody id=depth></tbody>
+</table></div>
+</section>
+<details><summary>How the selection and checks work</summary>
+<p>All contexts from one to eight characters compete together. Value is the training count multiplied by the KL divergence in bits from the full context distribution to its immediate parent, divided by packed bytes. The full tree computes both distributions. Each shorter forecast receives weight eight times the number of distinct next characters. Scoring repeats the smoothing with retained contexts only.</p>
+<p>The storage cap covers context IDs, totals, distinct counts, successor IDs and frequencies. The original tree, sorting space, ranking archive, file container and neural weights are outside that byte count. The tests use 121 answers per row with eight observed characters available. Each neural filter sees only preceding evidence and updates from all 128 observed targets per row.</p>
+<p>The quality checks require a mean cost of at most 0.03 and no probe cost over 0.05 against the full tree. The gain checks require 0.02 mean improvement and no regression beyond 0.01 against frequency. Each limit applies separately to all three methods.</p>
+</details>
+</main>
+<script>
+const d=/*DATA*/;
+const $=id=>document.getElementById(id),fmt=x=>x.toFixed(5),percentage=x=>(100*x).toFixed(2)+'%',num=x=>x.toLocaleString('en-US'),signed=x=>(x>0?'+':'')+fmt(x);
+const names={full:'Full',frequency:'Frequency',selected:'Value'};
+const probes={'old-S':'Earlier Shakespeare','old-G':'Earlier TinyStories','end-S':'New Shakespeare','end-G':'New TinyStories'};
+const modes={Tree:'Tree alone',SG:'Blend with SG',GS:'Blend with GS'};
+const buckets={zero:'0',one:'1',two_three:'2 to 3',four_seven:'4 to 7',eight_plus:'8 or more'};
+const units={size:'Packed bytes',contexts:'Contexts',successors:'Successors'};
+let method='Tree',unit='size',level=0;
+function buttons(id,obj,click){
+ for(const [k,v] of Object.entries(obj)){const b=document.createElement('button');b.textContent=v;b.dataset.key=k;b.onclick=()=>click(k);$(id).append(b)}
+}
+function active(id,k){for(const b of $(id).children)b.setAttribute('aria-pressed',String(b.dataset.key===k))}
+function row(id,cells,styles={}){
+ const tr=document.createElement('tr');cells.forEach((x,i)=>{const td=document.createElement('td');td.textContent=x;td.className=styles[i]||'';tr.append(td)});$(id).append(tr);return tr
+}
+function summary(){
+ active('methods',method);
+ const dc=d.decision,g=dc.improvement.gains.mean[method],cost=dc.retention.costs.mean[method];
+ const card=(title,val,note,css)=>'<article class="'+css+'"><strong>'+title+'</strong><b>'+val+'</b><span>'+note+'</span></article>';
+ $('metrics').innerHTML=card('Value tree storage',num(d.selection.spent),'of '+num(d.selection.budget)+' bytes available','')+card('Mean saved vs frequency',signed(g),'Required at least 0.02000',g>=.02?'good':'alert')+card('Mean cost vs full',signed(cost),'Allowed at most 0.03000',cost<=.03?'good':'alert');
+ $('notes').textContent=(dc.passed?'All criteria passed.':'Overall verdict · one or more limits missed.')+' SG trained on Shakespeare first. GS trained on TinyStories first.';
+ $('probes').replaceChildren();
+ for(const tag of ['mean',...Object.keys(probes)]){
+  const mean=tag==='mean',values=Object.keys(names).map(k=>(mean?d.results[k].mean:d.results[k].probes[tag])[method]);
+  const a=values[1]-values[2],b=values[2]-values[0];
+  const tr=row('probes',[mean?'Equal mean':probes[tag],...values.map(fmt),signed(a),signed(b)],{4:a>=(mean?.02:-.01)?'hot':'bad',5:b<=(mean?.03:.05)?'hot':'bad'});
+  if(mean)tr.className='main'
+ }
+ $('condition').textContent=modes[method]+' · All '+num(d.results.full.usage.pooled.n)+' target positions across the four probes.';
+ $('groups').replaceChildren();
+ for(const [tag,name] of Object.entries(buckets)){
+  const b=Object.keys(names).map(k=>d.results[k].usage.pooled.buckets[tag]),v=b.map(x=>x.loss[method]);
+  const tr=row('groups',[name,num(b[0].n),...v.map(fmt),signed(v[1]-v[2]),signed(v[2]-v[0])]);if(tag==='one')tr.className='main'
+ }
+}
+const phrase=x=>x.replaceAll(' ','·'),prob=x=>x<.0001?(100*x).toPrecision(3)+'%':(100*x).toFixed(3)+'%';
+function detail(){
+ const e=d.examples[$('probe').value][$('pick').selectedIndex],history=phrase(e.text.slice(0,8)),answer=phrase(e.text[8]);
+ $('example').innerHTML=history+' → <mark>'+answer+'</mark>';
+ $('where').textContent='Row '+(e.row+1)+' · target '+e.target+' of 128';
+ $('explain').textContent=(e.gain<0?'Value costs ':'Value saves ')+fmt(Math.abs(e.gain))+' bits on this character against frequency.';
+ const levels=e.path;
+ function select(j){
+  const r=levels[j],b=j?levels[j-1].probability.selected:1/27,kinds=(r.bytes-13)/12;
+  [...$('path').children].forEach((tr,i)=>tr.className=i===j?'chosen':'');
+  const message=r.kept?'Kept. ('+r.count+' observations of “'+answer+'” + '+8*kinds+' × '+prob(b)+') / ('+num(r.total)+' + '+8*kinds+') = '+prob(r.probability.selected)+'.':'Skipped. The last retained forecast stays at '+prob(b)+'.';
+  $('math').textContent='Value tree at depth '+r.depth+' · '+message
+ }
+ $('path').replaceChildren();let skipped=-1;
+ levels.forEach((r,i)=>{
+  if(i&&!levels[i-1].kept&&r.kept)skipped=i;
+  const p=r.probability;
+  const tr=row('path',[i?history.slice(-i):'Root',num(r.total),r.bytes,i?r.value.toPrecision(5):'Always',prob(p.full),r.frequency?prob(p.frequency):'Skip',r.kept?prob(p.selected):'Skip'],{5:r.frequency?'':'off',6:r.kept?'hot':'off'});
+  tr.tabIndex=0;tr.onclick=()=>select(i);tr.onkeydown=event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();select(i)}}
+ });
+ select(skipped>=0?skipped:levels.length-1)
+}
+function examples(first){
+ const prior=$('pick').selectedIndex;$('pick').replaceChildren();
+ const list=d.examples[$('probe').value];for(const e of list)$('pick').add(new Option(e.name));
+ $('pick').selectedIndex=first?Math.max(0,list.findIndex(e=>e.name==='First skipped parent')):Math.min(prior,list.length-1);detail()
+}
+function storage(){
+ active('units',unit);
+ $('totals').replaceChildren();$('levels').replaceChildren();$('depth').replaceChildren();
+ for(const [key,name] of Object.entries(names)){
+  const amount=d.sizes[key][unit],u=d.results[key].usage.pooled;
+  const div=document.createElement('div');div.className='scale';div.innerHTML='<span>'+name+'</span><div class=bar><i style="width:'+100*amount/d.sizes.full[unit]+'%;background:'+(key==='frequency'?'var(--violet)':key==='full'?'#789095':'var(--teal)')+'"></i></div><span>'+num(amount)+'</span>';$('totals').append(div);
+  row('depth',[name,u.mean_depth.toFixed(3),num(u.depth[8])+' · '+percentage(u.depth[8]/u.n),num(u.shortened)])
+ }
+ for(let i=0;i<9;i++)row('levels',[i,...Object.keys(names).map(k=>num(d.sizes[k].levels[i][unit])),i?num(d.selection.skipped_parents[i]):'—']);
+ $('budget').textContent='The size limit is '+num(d.selection.budget)+' bytes. Frequency retains counts of '+d.cutoff+' or more. Value has '+d.selection.remaining+' bytes left. The next ranked context costs '+d.selection.next.bytes+' bytes.'
+}
+for(const [k,v] of Object.entries(probes))$('probe').add(new Option(v,k));
+buttons('methods',modes,k=>{method=k;summary()});buttons('units',units,k=>{unit=k;storage()});
+$('probe').onchange=()=>examples(false);$('pick').onchange=detail;
+summary();storage();examples(true);document.body.dataset.ready='yes';
+</script>
+</html>
