@@ -1,0 +1,92 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>When to branch · F00063</title>
+<style>
+*{box-sizing:border-box}body{max-width:1000px;margin:auto;padding:30px 4%;font:16px/1.52 system-ui,sans-serif;color:#193540;background:#f2f6f4}
+header{font:600 13px ui-monospace,monospace;letter-spacing:.05em;color:#156752}h1{font-size:clamp(30px,5vw,46px);letter-spacing:-.04em;line-height:1.1;margin:13px 0}h2{font-size:21px;margin:0}
+p{max-width:80ch;margin:9px 0 15px}section{background:white;border:1px solid #d5e0df;border-radius:15px;padding:20px;margin:15px 0}
+label,select{display:block;max-width:100%;font:600 14px system-ui,sans-serif;color:inherit}
+select{padding:6px;margin-top:4px;border:1px solid #9cb2ba;background:white;border-radius:6px}
+.controls{display:flex;flex-wrap:wrap;gap:14px}input{width:100%;accent-color:#207564}
+canvas{width:100%;height:184px;display:block;background:#f5f8f8;border-radius:5px}
+small{color:#4c636d}table{width:100%;font-size:15px;border-collapse:collapse;font-variant-numeric:tabular-nums}
+td,th{padding:7px;text-align:right;border-bottom:1px solid #dbe4df}td:first-child,th:first-child{text-align:left}tr.on{background:#e0f0e9}
+#finding{padding:12px 14px;background:#eaf3ef;border-radius:6px}b{color:#aa5113}strong{color:#176559}
+@media(max-width:580px){body{padding:15px 3%}section{padding:11px}td,th{padding:6px 2px;font-size:12px}}
+canvas{height:210px}.legend{display:flex;gap:18px;flex-wrap:wrap;font-weight:bold;font-size:14px}.legend span{display:inline-block;background:#f6f8f7;padding:4px 10px;border-radius:5px}
+#bars{display:grid;grid-template-columns:repeat(12,1fr);gap:4px;margin:12px auto}
+button{border:2px solid transparent;border-radius:5px;padding:8px 0;font:600 13px system-ui;cursor:pointer;color:#143842}
+button[aria-pressed=true]{border-color:currentColor}
+@media(max-width:390px){td,th{font-size:10px;padding:5px 1px}button{font-size:11px}section{padding:10px}}
+.tablewrap{max-height:440px;overflow:auto}thead{position:sticky;top:0;background:white}
+button{padding:5px 10px}#age{height:180px}#ageTitle{margin-top:22px}
+@media(max-width:390px){button{padding:4px}}
+</style>
+<header>F00063 &nbsp; / &nbsp; DETECTING A CHANGE</header>
+<h1>Give a new branch more time</h1>
+<p>One small table counts which characters follow which. Every excerpt launches a faster copy. Can it save more than 64 bits by adapting to a new pattern before it expires?</p>
+<div class="controls"><label>Schedule<select id="schedule"></select></label>
+<label>Window<select id="zoom"><option value="change">True change</option><option value="alarm">First alarm</option></select></label></div>
+<section>
+<h2 id="message"></h2><p id="event"></p>
+<div class="legend"><span><b>16 updates</b></span><span><strong>32 updates</strong></span><span>Dashed · 64 bits</span></div>
+<canvas id="time" aria-label="Best savings for copies living 16 or 32 updates"></canvas>
+<small>The shaded region is the new text. Lines show the largest savings so far among the copies still active at each update. Scores are rounded for display. Decisions use full precision.</small>
+<label style="margin-top:12px">Inspect an update<input type="range" id="inspect"></label>
+<p id="finding"></p><h2 id="ageTitle">Which copy saw the change?</h2>
+<canvas id="age" aria-label="Savings of each copy from age one to thirty-two"></canvas>
+<small>Each bar shows one copy’s total savings since birth. Bars 17 through 32 are available only in the longer test. Unused ages show zero.</small>
+</section>
+<section><h2>Test the limits</h2><p>Choose any row to inspect it. Each column shows the delay in excerpts. S is Shakespeare, G and H are two collections of TinyStories. The last number is the number of excerpts cut from the initial text. Early means the alarm sounded before the change.</p>
+<div class="tablewrap"><table><thead><tr><th>Order</th><th>16</th><th>32</th><th>Winning age</th></tr></thead><tbody id="list"></tbody></table></div></section>
+<section><h2>What happened in document order?</h2><p id="limit"></p>
+<p>These are overlapping schedules on open text. Detecting change says little by itself about how well the next branch will learn or which memories deserve protection.</p></section>
+<script>
+const cases=__DATA__,el=k=>document.getElementById(k), names=Object.keys(cases)
+const delay=m=>m.first===null?'Miss':m.delay<=0?'Early':String(m.delay)
+let r,windowData
+function chart(id,ys,age,t){
+ const canvas=el(id),w=canvas.clientWidth,h=canvas.clientHeight
+ canvas.width=2*w;canvas.height=2*h
+ const p=canvas.getContext('2d');p.scale(2,2)
+ const min=Math.floor(Math.min(0,...ys.flat())/20)*20,max=Math.ceil(Math.max(80,...ys.flat())/20)*20
+ const n=ys[0].length, x=j=>44+(w-62)*(j+(age ? .5 : 0))/(age?n:n-1),y=v=>14+(h-45)*(max-v)/(max-min)
+ p.font='11px system-ui'
+ if(!age){p.fillStyle='#e2eee9';const left=Math.max(x(0),x(r.current.boundary+1-windowData.start));if(left<x(n-1))p.fillRect(left,10,x(n-1)-left,h-39)}
+ for(let j=0;j<=4;j++){let v=min+j*(max-min)/4;p.fillStyle='#d6e0df';p.fillRect(44,y(v),w-62,1);p.fillStyle='#33555c';p.fillText(v,4,y(v)+3)}
+ p.fillStyle='#415b64';p.fillRect(44,y(0),w-62,1)
+ p.strokeStyle='#384448';p.setLineDash([4,3]);p.beginPath();p.moveTo(44,y(64));p.lineTo(w-18,y(64));p.stroke();p.setLineDash([])
+ if(age){
+  const a=(w-62)/32
+  ys[0].forEach((v,i)=>{p.fillStyle=i<16?'#aa5113':'#176559';p.fillRect(x(i)-.42*a,y(v),.84*a,y(0)-y(v))})
+  p.fillStyle='#293d47';for(let j of [0,7,15,23,31])p.fillText(j+1,x(j)-5,h-9)
+ }else{
+  p.fillRect(x(t-windowData.start),11,1,h-40)
+  for(let j of [0,Math.floor(n/2),n-1])p.fillText(j+windowData.start,x(j)-12,h-9)
+  ys.forEach((v,i)=>{p.strokeStyle=i?'#aa5113':'#176559';p.lineWidth=i?1.6:3.8;p.beginPath();v.forEach((k,j)=>p.lineTo(x(j),y(k)));p.stroke()})
+ }
+}
+function inspect(){
+ const t=+el('inspect').value,rows=windowData.values,v=rows[t-windowData.start]
+ const small=d=>Math.max(...d.slice(0,16)),full=d=>Math.max(...d)
+ chart('time',[rows.map(full),rows.map(small)],false,t)
+ chart('age',[v],true,t)
+ el('finding').textContent='Update '+t+' · Best savings with the shorter lifetime were '+small(v).toFixed(2)+' bits. With more time they were '+full(v).toFixed(2)+' bits.'
+}
+function choose(){
+ r=cases[el('schedule').value]
+ const m=r.current
+ windowData=r.scenes[el('zoom').value]||r.scenes.change
+ el('zoom').disabled=!m.first
+ el('inspect').min=windowData.start;el('inspect').max=windowData.end
+ el('inspect').value=m.first&&m.first>=windowData.start&&m.first<=windowData.end?m.first:m.boundary+1
+ el('message').textContent=m.first===null?'No alarm within 32 updates':m.delay<=0?'Early alarm at update '+m.first:'Detected after '+m.delay+' updates'
+ el('event').textContent='The change follows update '+m.boundary+'. Highest savings before it were '+m.highest_before.toFixed(2)+' bits. A copy living at most 16 updates '+(r.short.first===null?'missed the signal.':'first crossed at update '+r.short.first+'.')
+ inspect()
+}
+el('schedule').innerHTML=names.map(k=>'<option>'+k+'</option>').join('')
+el('list').innerHTML=names.map(k=>'<tr><td><button>'+k+'</button></td><td>'+delay(cases[k].short)+'</td><td>'+delay(cases[k].current)+'</td><td>'+(cases[k].current.age??'—')+'</td></tr>').join('')
+el('list').querySelectorAll('button').forEach(b=>b.onclick=()=>{el('schedule').value=b.textContent;el('zoom').value='change';choose();window.scrollTo(0,0)})
+el('schedule').value='confirm2791-GS-0'
+el('limit').textContent='Try ordered-SG-0 and zoom to the first alarm. In normal reading order, each text produced a false alarm near the beginning. The useful result applies to shuffled excerpts.'
+el('schedule').onchange=choose;el('zoom').onchange=choose;el('inspect').oninput=inspect;window.onresize=inspect;choose()
+</script>

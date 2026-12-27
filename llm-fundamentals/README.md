@@ -235,7 +235,7 @@ pip install torch numpy
 | [00060-transition-alarm](./00060-transition-alarm/) | Complete | Temporary copies detected both original changes but missed 12 of 32 shifted changes. One excerpt could change the outcome. |
 | [00061-all-phases](./00061-all-phases/) | Complete | Starting a copy every update fixed the 12 prior timing misses. One of four new shuffled changes still escaped detection. |
 | [00062-private-transformers](./00062-private-transformers/) | Running | Give each route a complete single-block Transformer. Compare both bank sizes on Shakespeare followed by stories. |
-| [00063-longer-comparison](./00063-longer-comparison/) | Running | Measure changes across 32 excerpts per temporary predictor and challenge the detector with new orders. |
+| [00063-longer-comparison](./00063-longer-comparison/) | Complete | A 32-excerpt comparison detected all 46 shuffled changes. Both texts caused false alarms in document order. |
 | [00064-local-split](./00064-local-split/) | Running | Let the adjacent letters decide when one Transformer should split into two. |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
