@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-27)** · 57 experiments through [00056](00056-prune-counts/README.md). Running. Can rare branches be removed to keep only a tenth of the array storage without much loss?
+**State (2026-12-27)** · 58 experiments through [00057](00057-branch-value/README.md). Running. At a tenth of the original memory, compare storing frequent contexts with storing those that most change the prediction.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -229,6 +229,7 @@ pip install torch numpy
 | [00054-tree-after-learning](./00054-tree-after-learning/) | Complete | Giving both systems the same count tree narrowed the advantage of two Transformers by about 82%. The pair still helped on all eight comparisons. |
 | [00055-cold-start](./00055-cold-start/) | Running | Can a random learner discover a second branch in a single pass through each text? |
 | [00056-prune-counts](./00056-prune-counts/) | Running | Can rare branches be removed to keep only a tenth of the array storage without much loss? |
+| [00057-branch-value](./00057-branch-value/) | Running | At a tenth of the original memory, compare storing frequent contexts with storing those that most change the prediction. |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 
