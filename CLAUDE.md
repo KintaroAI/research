@@ -15,7 +15,7 @@ There are four topics. Each is a directory with its own `README.md` (overview, c
 | `visual-motor-agent/` | One universal next-token model (pixels, body, moves) living one life and learning online; C++/CUDA model, Python worlds, small PyTorch models beside it | **Active** since 2026-10-23 | vm-00482 (2026-12-27). Test the same frozen predictor with visual weights from before and after cursor training. |
 | `thalamus-sorter/` | Topographic maps from temporal correlation; clusters wired to columns, a feedback loop, a forage benchmark | Complete · 2026-12-27 | 32 through ts-00033. Testing against the background rhythm removed all 64 false pairs in that challenge and kept all 64 real pairs. |
 | `column/` | A soft winner-take-all cell with Hebbian learning and no backprop (a cortical minicolumn model) | Complete · 2026-12-27 | 21 through c/00021. One-bit feedback worked with fresh receivers. Old votes made a lossless code finish last in a continuous trial. |
-| `llm-fundamentals/` | GPT-2 training in raw CUDA/C: banded sparsity, grokking, sequential evaluation, fact memorization | Complete · 2026-12-27 | 34 through F00033. Joint training beat separate specialists in both long-visit tests after removing formatting cues. |
+| `llm-fundamentals/` | GPT-2 training in raw CUDA/C: banded sparsity, grokking, sequential evaluation, fact memorization | Running · 2026-12-27 | 35 through F00034. When do long blocks of training justify keeping a second snapshot? |
 
 ### Current focus (2026-12-27)
 

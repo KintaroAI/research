@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-27)** · 34 experiments through [00033](00033-matched-writing/README.md). Complete. Joint training beat separate specialists in both long-visit tests after removing formatting cues.
+**State (2026-12-27)** · 35 experiments through [00034](00034-blocks/README.md). Running. When do long blocks of training justify keeping a second snapshot?
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -206,6 +206,7 @@ pip install torch numpy
 | [00031-small-specialist](./00031-small-specialist/) | Stopped | The 99,392-weight specialist missed the 3.0 story check at 512 updates by 0.0475 bits per byte. |
 | [00032-small-rate](./00032-small-rate/) | Stopped | Tripling the rate cleared the first check. At 2,048 updates the small Transformer still trailed rank 11 by 0.186 bits per byte. |
 | [00033-matched-writing](./00033-matched-writing/) | Complete | Joint training beat separate specialists in both long-visit tests after removing formatting cues. |
+| [00034-blocks](./00034-blocks/) | Running | When do long blocks of training justify keeping a second snapshot? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 
