@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-27)** · 96 experiments through [00095](00095-dream-order/README.md). Complete. Generated passages caught all eight large losses in both draws. Shuffling the same letters and spaces missed all eight. Smaller losses remain hard to classify.
+**State (2026-12-27)** · 98 experiments through [00097](00097-branch-size/README.md). Testing early branching decisions and private capacity in parallel.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -268,8 +268,8 @@ pip install torch numpy
 | [00093-accumulated-error](./00093-accumulated-error/) | Complete | Accumulating errors caught one i and o exchange at eight. Familiar text had already triggered the other order. No fixed cutoff separated the ordered control and that early hit. |
 | [00094-dream-check](./00094-dream-check/) | Complete | Self-generated passages caught all eight large losses in two draws, with one and three false alarms. At the smaller limit they flagged every path. |
 | [00095-dream-order](./00095-dream-order/) | Complete | Generated passages caught all eight large losses in both draws. Shuffling the same letters and spaces missed all eight. Smaller losses remain hard to classify. |
-| [00096-early-branch](./00096-early-branch/) | Planned | Early generated exams, scheduled and surprise-triggered branches, and the first real return. |
-| [00097-branch-size](./00097-branch-size/) | Planned | Compare a symbol map, private vectors, one layer and a full copy on three story streams. |
+| [00096-early-branch](./00096-early-branch/) | Running | Early generated exams, scheduled and surprise-triggered branches, and the first real return. |
+| [00097-branch-size](./00097-branch-size/) | Running | Compare a symbol map, private vectors, one layer and a full copy on three story streams. |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 
