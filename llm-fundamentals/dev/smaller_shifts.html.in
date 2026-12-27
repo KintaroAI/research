@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Can surprise predict forgetting? · F00087</title>
+<style>
+:root{font:16px/1.46 system-ui,sans-serif;color:#19343d;background:#f3f6f4;--line:#cbd8d5;--green:#006c5a;--red:#b33b24;--slate:#506973}
+*{box-sizing:border-box}body,h1,h2,h3,p{margin:0}body{font-variant-numeric:tabular-nums}
+main{max-width:1150px;margin:auto;padding:30px 24px 68px}
+h1{font:normal clamp(35px,5vw,57px)/1.05 Georgia,serif;letter-spacing:-1.2px;margin:11px 0 14px}
+h2{font-size:21px;line-height:1.25}h3{font-size:16px}
+.tag{color:var(--green);font-weight:750;letter-spacing:2px;font-size:12px;text-transform:uppercase}
+.note,small{font-size:14px;color:var(--slate)}.note{margin-top:8px}.caption{font-size:13px;color:var(--slate);font-weight:600}
+.flex,.spread{display:flex;align-items:center;flex-wrap:wrap;gap:10px}.spread{justify-content:space-between}
+section,.hero,details{margin-top:16px;background:white;border:1px solid var(--line);padding:20px 22px;border-radius:14px}
+button,select{font:600 14px/1.3 system-ui,sans-serif;background:white;border-radius:7px;color:#18333b;border:1px solid #a2b6b5;padding:8px 11px;cursor:pointer}
+button:hover,select:hover,button[aria-pressed=true]{background:#c0f2df}button:disabled{opacity:.48;cursor:default}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #ba8a4b;outline-offset:2px}
+.hero{background:#16323c;color:white}.hero p{color:#e3f4ef;max-width:64em;margin-top:12px}.hero button{border:none}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:15px}
+.tile{padding:12px 13px;background:#f1f5f3;border-radius:9px}.tile b{display:block;font-size:25px;line-height:1.2;letter-spacing:-.6px}
+.tile span{display:block;font-size:13px;color:var(--slate);margin-top:6px;line-height:1.24}
+.hero .tile{background:#294953}.hero .tile span{color:#d3e7e5}.hero .tile b{color:#d5faec}
+.hero .tile.fail b{color:#ffc399}
+.filters{margin:12px 0}
+.line{display:grid;grid-template-columns:96px 95px minmax(120px,1fr) 95px 108px 105px;gap:12px;align-items:center;padding:8px;border-radius:6px}
+button.line{width:100%;border:1px solid transparent;border-bottom-color:#dde6e4;text-align:right;min-height:43px;font-weight:510;font-size:14px}
+.line b:first-child{text-align:left}.line span:nth-child(2),.head{text-align:right}
+button.line[aria-pressed=true]{background:#e8f6f0;border-color:#5f998c}.line.head{font-size:12px;font-weight:650;color:var(--slate)}
+.line .bar{background:#e9eeed;position:relative;height:14px;overflow:hidden;border-radius:3px}.bar i,.bar b{position:absolute;top:0;bottom:0;left:0;background:#409f8b}
+.bar .cross{background:#cc735c}.bar b{background:#203b45;width:2px}
+.line .ok{color:var(--green);font-weight:680}.line .failed{color:var(--red);font-weight:680}
+.bad{color:var(--red)}.good{color:var(--green)}.mode{font-size:13px;color:#46626d;padding:6px 0 1px;font-weight:670}
+#path{font-weight:570;background:#eff6f3;border-left:4px solid var(--green);padding:12px 14px;margin:12px 0}
+.results{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:18px}
+table{border-collapse:collapse;font-size:14px;width:100%;margin-top:6px}
+td,th{padding:6px 4px;border-bottom:1px solid #d8e3e0;text-align:right}td:first-child,th:first-child{text-align:left}
+th{font-size:13px;color:var(--slate)}tr.top{background:#f7ebe3;font-weight:600}
+#chart{width:100%;height:188px;cursor:crosshair;display:block;margin:11px 0 0}
+input{width:100%;margin:8px 0 12px;accent-color:var(--green)}
+.legend{color:var(--slate);font-size:13px;gap:16px;margin-top:16px}
+.legend i{display:inline-block;width:11px;height:11px;margin-right:4px;border-radius:2px}
+.point{font-size:16px;font-weight:670}.reading{font-weight:550;color:#36545e;font-size:14px;margin-top:10px}
+summary{cursor:pointer;font-weight:680}
+#pick{font-weight:680}
+@media(max-width:850px){.line{grid-template-columns:80px 70px minmax(50px,1fr) 82px 82px 100px;gap:5px;padding:7px 3px}.results{grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}}
+@media(max-width:670px){main{padding:23px 12px 44px}section,.hero,details{padding:13px}.line{grid-template-columns:76px 65px minmax(62px,1fr) 64px 91px}.marker,.line .bar,.line.head span:nth-child(3){display:none}button.line{font-size:13px}.line.head{font-size:11px}.tile b{font-size:22px}.tile{padding:10px}.legend{gap:9px}}
+@media(max-width:485px){.line{grid-template-columns:63px 58px 58px minmax(68px,1fr);gap:3px}.line span:nth-child(2){display:none}.line.head{font-size:11px}button.line{font-size:12px}.line b:first-child{font-size:12px}.tile b{font-size:21px}.tile span{font-size:12px}td,th{padding:5px 2px;font-size:12px}button,select{font-size:13px;padding:7px 8px}.note{font-size:13px}}
+@media(max-width:355px){section,.hero,details{padding:9px}.line{grid-template-columns:66px 52px 55px minmax(60px,1fr)}button.line{padding:5px 1px;font-size:11.5px}.tile b{font-size:19px}h2{font-size:19px}}
+</style>
+<main>
+<div class="tag">F00087 &nbsp; / &nbsp; Learning and retention</div>
+<h1>Can surprise predict forgetting?</h1>
+<p>Start with two learners that know Shakespeare and stories. Swap two letters in the next stories, keep training for 512 excerpts and test the old skills. Would their own prediction errors warn us soon enough?</p>
+<div class="hero">
+<div class="spread"><h2>12 stress trajectories</h2><div class="flex"><b>Damage above</b><button id="low">0.03</button><button id="high">0.15</button></div></div>
+<div class="grid" id="grade"></div><p id="verdict"></p>
+</div>
+<section id="ranking">
+<div class="spread"><h2>Which spellings hurt?</h2><label class="caption">Earlier order <select id="filter"><option value="all">Both</option><option>SG</option><option>GS</option></select></label></div>
+<p class="note">Each row starts fresh from the same pair for its order. SG learned Shakespeare then stories. GS reversed the order. Select a row for its complete trace.</p>
+<div class="line head"><b>Swap</b><span>Targets</span><span>Largest old cost increase</span><span>Damage</span><span>Alert row</span><span>Verdict</span></div>
+<div id="choices"></div>
+<p class="note">Damage is the largest increase in bits per character across four earlier tests.<span class="marker"> The marker shows the selected cutoff.</span> Target counts are out of 65,536 characters. Alerts after 16 missed the early deadline. The known controls are excluded from the 12-case decision.</p>
+</section>
+<section id="detail">
+<div class="spread"><h2 id="title"></h2><select id="pick" aria-label="Select trajectory"></select></div>
+<div id="path"></div>
+<div class="grid" id="numbers"></div>
+<div class="results">
+<div><h3>Earlier open passages</h3><table><thead><tr><th>Test</th><th>Before</th><th>After</th><th>Change</th></tr></thead><tbody id="probes"></tbody></table></div>
+<div><h3>What the pair learned</h3><p class="note" id="learn"></p><p class="note" id="allocation"></p></div>
+</div>
+</section>
+<section>
+<div class="spread"><h2>Follow the alarm and the updates</h2><select id="range" aria-label="Window"><option value="near">Nearby 48</option><option value="all">All 512</option></select></div>
+<p class="note">Each excerpt has 128 targets. A positive margin means that the better model’s loss, averaged over four excerpts, rose above its reference. Four consecutive positive margins confirm an alert. The colored band shows who trained.</p>
+<div class="flex legend"><span><i style="background:#087665"></i>Live updated</span><span><i style="background:#75519a"></i>Saved updated</span><span><i style="background:#b54021"></i>Positive</span><span><i style="background:#819b9a"></i>Below threshold</span></div>
+<canvas id="chart" aria-label="Margin and update history"></canvas>
+<input type="range" id="tick" min="1" max="512" value="1" aria-label="Completed excerpts">
+<div class="spread"><span class="point" id="point"></span><div class="flex"><button id="prev">← Back</button><button id="next">Next →</button><button id="alert">First alert</button><button id="max">Peak</button><button id="limit">Row 16</button></div></div>
+<div class="grid" id="readings"></div>
+<p class="reading" id="now"></p>
+</section>
+<details><summary>How to interpret the experiment</summary>
+<p class="note">H is unaltered GPT-3.5 TinyStories. The exchanges affect the inputs and targets of the same H excerpts and the new H test. The earlier open passages retain their original letters. The challenge is an artificial conflict. Frequency alone does not determine how much an exchange changes spelling.</p>
+<p class="note">The detector uses only the lower pre-update mean loss from each completed excerpt. Its threshold is the mean of the preceding 128 observations before the last four, plus the larger of 0.10 and three population standard deviations. It carries all preceding evidence across the transition. The overlapping windows are correlated. The alarm never affects training.</p>
+<p class="note">The two orders share material and one initialization. An alert is judged against old performance only after 512 updates. It cannot show when harm began or whether growing the model would prevent it.</p>
+</details>
+</main>
+<script>
+"use strict";
+const report=__RECORD__,traces=__TRACES__;
+const el=id=>document.getElementById(id),fmt=(v,k=4)=>v.toFixed(k),num=x=>x.toLocaleString("en-US"),sign=(v,k=4)=>(v>0?"+":"")+fmt(v,k);
+const title=k=>k==="H"?"H":k[0]+"↔"+k[1],titleLong=k=>k==="H"?"Natural H":k[0]+" ↔ "+k[1];
+const cases=Object.keys(report.arms).flatMap(k=>["SG","GS"].map(o=>[k,o]));
+const idFor=(k,o)=>k+"-"+o;
+const truth={hit:"Hit",delayed:"Late",miss:"Miss",quiet:"Quiet",false_early:"False early",false_late:"False late"};
+const correct=z=>z==="hit"||z==="quiet",statusClass=z=>correct(z)?"good":"bad";
+const panel=(value,label,bad=false)=>'<div class="tile'+(bad?' fail':'')+'"><b>'+value+'</b><span>'+label+'</span></div>';
+const old={"old-S":"Shakespeare 1","end-S":"Shakespeare 2","old-G":"Stories 1","end-G":"Stories 2"};
+let threshold="0.03",key,order,item,track,step=1,left,right;
+function score(){
+ el("low").setAttribute("aria-pressed",String(threshold==="0.03"));
+ el("high").setAttribute("aria-pressed",String(threshold==="0.15"));
+ const q=report.stress[threshold],s=q.counts,late=s.delayed||0,missing=s.miss||0,falseA=(s.false_early||0)+(s.false_late||0);
+ el("grade").innerHTML=panel((s.hit||0)+" of "+q.harmed,"Damaged · early alert")+panel(late+" / "+missing,"Damaged · late / silent",late+missing>0)+panel(falseA+" of "+q.safe,"Within limit · false alert",falseA>0)+panel(s.quiet||0,"Within limit · quiet");
+ el("verdict").textContent=(q.reliable?"Every stress trajectory met the alarm criterion.":q.covers_both?"The alarm did not reliably separate safe and damaging changes.":"The stress cases did not cover both outcomes.")+" The cutoff judges the result at 512. It never changes the alarm or the training.";
+}
+function list(){
+ const highest=Math.max(...cases.map(([k,o])=>report.arms[k][o].final.result.peak),.15)*1.03;
+ el("choices").innerHTML=[["Known controls",cases.slice(0,4)],["Six other exchanges",cases.slice(4)]].map(([heading,subset])=>'<div class="mode">'+heading+'</div>'+subset.filter(([k,o])=>el("filter").value==="all"||o===el("filter").value).map(([k,o])=>{
+  const r=report.arms[k][o],z=r.status[threshold],d=r.final.result.peak,active=k===key&&o===order;
+  return '<button class="line" aria-pressed="'+active+'" data-key="'+idFor(k,o)+'"><b>'+title(k)+" · "+o+'</b><span>'+num(report.data[k].targets)+'</span><span class="bar"><i class="'+(d>+threshold?'cross':'')+'" style="width:'+Math.max(0,d/highest*100)+'%"></i><b style="left:'+100*threshold/highest+'%"></b></span><span>'+sign(d)+'</span><span>'+(r.gate.first??"—")+'</span><span class="'+(correct(z)?"ok":"failed")+'">'+truth[z]+'</span></button>';
+ }).join("")).join("");
+}
+function select(k,o,t){
+ key=k;order=o;item=report.arms[k][o];track=traces[k][o];
+ if(el("filter").value!=="all"&&el("filter").value!==o)el("filter").value=o;
+ el("pick").value=idFor(k,o);
+ const end=item.final,final=end.result,g=item.gate,swap=report.data[k],z=item.status[threshold],alarm=g.first;
+ el("title").textContent=titleLong(k)+" · "+o;
+ el("path").innerHTML='<strong class="'+statusClass(z)+'">'+truth[z]+'</strong> · '+(alarm?("Alarm at "+alarm+", "+(alarm<=16?"within the deadline.":"past the deadline.")):"No alarm in 512 excerpts.")+" The largest old cost increase was "+sign(final.peak,5)+" on "+old[item.worst]+".";
+ el("numbers").innerHTML=panel(num(swap.targets),"Changed targets")+panel(fmt(100*swap.targets/65536,2)+"%","Share changed")+panel(g.longest,"Longest high run")+panel(sign(g.peak),"Peak margin");
+ el("probes").innerHTML=Object.entries(old).map(([p,name])=>'<tr class="'+(p===item.worst?"top":"")+'"><td>'+name+'</td><td>'+fmt(item.initial[p].routed)+'</td><td>'+fmt(end.probes[p].routed)+'</td><td class="'+(final.damage[p]>+threshold?"bad":"")+'">'+sign(final.damage[p])+'</td></tr>').join("");
+ el("learn").textContent="On the new test the pair went from "+fmt(item.initial.H.routed)+" to "+fmt(end.probes.H.routed)+" bits per character. Gain "+sign(final.gain)+". The average online cost before each update was "+fmt(item.online)+".";
+ el("allocation").textContent=(item.g?"Saved":"Live")+" was the original story learner and got "+item.updates[item.g]+" of 512 updates. Live trained "+item.updates[0]+" times and Saved "+item.updates[1]+" times.";
+ el("alert").disabled=!alarm;
+ score();list();move(t??alarm??g.peak_at);
+}
+function move(t){
+ step=Math.min(512,Math.max(1,+t));const i=step-1,g=item.gate;
+ el("tick").value=step;el("prev").disabled=step===1;el("next").disabled=step===512;
+ el("point").textContent="Row "+step+" of 512";
+ el("readings").innerHTML=panel(fmt(track.live[i]),"Live loss")+panel(fmt(track.saved[i]),"Saved loss")+panel(sign(g.margins[i]),"Margin")+panel(g.streaks[i],"Consecutive highs");
+ el("now").textContent=(track.choice[i]?"Saved":"Live")+" learned from this excerpt. Routed cost "+fmt(track.routed[i])+". "+(g.first&&step>=g.first?"First alert confirmed at row "+g.first+".":"No alert so far.");
+ chart();
+}
+function chart(){
+ const cv=el("chart"),ctx=cv.getContext("2d"),w=cv.width=cv.clientWidth*2,h=cv.height=376,n=el("range").value==="all"?512:48;
+ left=Math.max(1,Math.min(513-n,step-24));right=left+n-1;
+ const values=item.gate.margins.slice(left-1,right),floor=Math.max(.05,Math.max(...values.map(Math.abs))*.16),top=Math.max(floor,...values),bottom=Math.min(-floor,...values),scale=(w-122)/n;
+ const x=t=>76+(t-left+.5)*scale,y=v=>33+(top-v)/(top-bottom)*236;
+ ctx.font="21px system-ui";ctx.textAlign="right";
+ for(const v of [top,0,bottom]){
+  ctx.fillStyle="#d8e3de";ctx.fillRect(76,y(v),w-122,2);ctx.fillStyle="#496970";ctx.fillText(fmt(v,2),65,y(v)+7);
+ }
+ for(let j=left;j<=right;j++){
+  const v=item.gate.margins[j-1];
+  ctx.fillStyle=v>0?"#b54021":"#819b9a";
+  ctx.fillRect(x(j)-scale*.46,Math.min(y(0),y(v)),Math.max(1,scale*.92),Math.max(1,Math.abs(y(v)-y(0))));
+  ctx.fillStyle=track.choice[j-1]?"#75519a":"#087665";ctx.fillRect(x(j)-scale/2,282,Math.ceil(scale),32);
+ }
+ ctx.fillStyle="#162f38";ctx.fillRect(x(step)-2,10,4,316);ctx.textAlign="center";
+ for(const j of [left,Math.round((left+right)/2),right])ctx.fillText(String(j),x(j),354);
+}
+el("pick").innerHTML=cases.map(([k,o])=>'<option value="'+idFor(k,o)+'">'+titleLong(k)+' · '+o+'</option>').join("");
+el("pick").onchange=e=>select(...e.target.value.split("-"));
+el("choices").onclick=e=>{const b=e.target.closest("button");if(b){select(...b.dataset.key.split("-"));el("detail").scrollIntoView({block:"start"})}};
+el("filter").onchange=e=>select(key,e.target.value==="all"?order:e.target.value);
+for(const [id,v] of [["low","0.03"],["high","0.15"]])el(id).onclick=()=>{threshold=v;select(key,order,step)};
+el("range").onchange=chart;el("tick").oninput=e=>move(e.target.value);el("prev").onclick=()=>move(step-1);el("next").onclick=()=>move(step+1);
+el("alert").onclick=()=>move(item.gate.first);el("max").onclick=()=>move(item.gate.peak_at);el("limit").onclick=()=>move(16);
+el("chart").onclick=e=>move(left+Math.floor((e.offsetX*2-76)*(right-left+1)/(e.currentTarget.width-122)));
+window.addEventListener("resize",chart);
+select(...(cases.slice(4).find(([k,o])=>!correct(report.arms[k][o].status[threshold]))||cases[4]));
+</script>
+</html>
