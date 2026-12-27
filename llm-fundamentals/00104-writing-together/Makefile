@@ -23,3 +23,6 @@ verify:
 	$(PYTHON) -Bu ../dev/duet_verify.py "$(SRC)" "$(OUT)"
 page:
 	$(PYTHON) -Bu ../dev/duet_page.py "$(OUT)"
+.PHONY: history
+history:
+	$(PYTHON) -Bu ../dev/duet_history.py "$(SRC)" "$(OUT)"

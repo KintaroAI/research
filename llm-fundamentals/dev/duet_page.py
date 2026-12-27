@@ -24,7 +24,8 @@ def page(folder):
             assert k in stats
         if grades:
             assert len(grades['by_prompt'][k]) == len(prompts)
-    data = dict(prompts=prompts, samples=samples, stats=stats, metrics=metrics,
+    probe = load('history') if (folder / 'history.json').exists() else {}
+    data = dict(probe=probe, prompts=prompts, samples=samples, stats=stats, metrics=metrics,
                 loss_deltas=summary.get('contrasts', {}), ratings=grades.get('arms', {}), marks=grades.get('by_prompt', {}),
                 contrasts=grades.get('contrasts', {}))
     payload = json.dumps(data, separators=(',', ':'), allow_nan=False).replace('<', r'\u003c')
@@ -149,7 +150,7 @@ footer{margin-top:18px;border-top:1px solid var(--line);padding-top:8px}
 <footer class="note">One training seed · 100 shared prompts · 128 new characters each. Competitive assignment uses the earlier winners recorded in F103. Random assignment preserves the number of training passages per writer in each batch.</footer>
 </main>
 <script>
-const {prompts,samples,stats,metrics,ratings,marks,contrasts,loss_deltas}=@@PAYLOAD@@;
+const {probe,prompts,samples,stats,metrics,ratings,marks,contrasts,loss_deltas}=@@PAYLOAD@@;
 const $=id=>document.getElementById(id),ready=Boolean(marks.real);
 const names={
  solo:'Single',calibrated:'Single · calibrated',
@@ -238,7 +239,7 @@ function show(){
 let tab='Prediction';
 const paired=!!loss_deltas['compete.raw']?.['solo.calibrated'];
 const hasEarly=!!stats.solo.early;
-const tabs=['Prediction',...(paired?['Paired differences']:[]),'Parent link','Individual writers',
+const tabs=['Prediction',...(paired?['Paired differences']:[]),'Parent link',...(Object.keys(probe).length?['Parent history']:[]),'Individual writers',
  ...(hasEarly?['Training']:[]),'Writing',...(ready?['Blind ratings']:[])];
 for(const name of tabs){
  const b=make('button',$('tabs'),name);
@@ -300,6 +301,12 @@ function table(){
    const s=stats[id],family=id.split('_')[0];
    line(id,[val(s.raw),sign(s.raw-stats[family].raw,5),val(s.muted),val(s.wrong),
      id.endsWith('_parent')?sign(s.raw-stats[family+'_self'].raw,5):'—'],[1,4]);
+  }
+ }else if(tab==='Parent history'){
+  const n=[0,1,4,8,16,32,64,96,128];
+  header('How much of the parent’s history must match? Each column gives the number of recent characters that match the real passage. Replace earlier characters for the parent only. Lower bits per character are better. Most of the penalty disappeared by eight matching characters.',n.map(String));
+  for(const id of ['compete_parent','random_parent']){
+   line(id,n.map(k=>val(probe[id][k].bpc)));
   }
  }else if(tab==='Individual writers'){
   header('Compare the equal mixture with each child predicting alone on the same real characters. A negative difference favors the mixture. Lower bits per character are better.', ['Child 1','Child 2','Average forecast','Minus better child']);

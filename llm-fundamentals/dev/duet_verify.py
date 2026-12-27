@@ -350,6 +350,29 @@ def decomposition(src,out,curves):
     check(replay['mean_abs_target_prob_change'],np.abs(np.exp2(-bpc)-p).mean(),atol=1.e-6)
 
 
+
+def history_check(out,rows,parent):
+    report = read(out/'history.json')
+    x = rolling_contexts(rows['writing'])
+    other = rolling_contexts(rows['writing'],(I-1)%100)
+    target = rows['writing'][I,128+T]
+    for arm in ['compete_parent','random_parent']:
+        children = checkpoint(out/f'{arm}-10000.pt')
+        with np.load(out/f'{arm}-history.npz') as history:
+            for num in [0,1,4,8,16,32,64,96,128]:
+                ctx = np.where(np.arange(128)<128-num,other,x)
+                z = forward(children,parent,x,other=ctx)[:,:,-1].transpose(0,1).numpy()
+                raw = history[str(num)]
+                check(score(z,target),raw[I,T],atol=5e-5)
+                item = report[arm][str(num)]
+                check(raw.mean(),item['bpc'])
+                check((raw-history['128']).mean(),item['extra'])
+            with np.load(out/f'{arm}-10000-scores.npz') as a:
+                for k,mode in [('0','wrong'),('128','rolling')]:
+                    check(history[k],score(a[mode+'_logits'],a['rolling_ids']),atol=1e-5)
+    print('Checked parent history interventions')
+
+
 def audit(src,out,rows,alpha,parent):
     scores = read(out/'summary.json')
     writing = read(out/'writing.json')
@@ -379,6 +402,8 @@ def audit(src,out,rows,alpha,parent):
     decomposition(src,out,curves)
     surface(out,writing)
     blind(out,writing)
+    if (out/'history.json').exists():
+        history_check(out,rows,parent)
 
 
 @torch.inference_mode()
