@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-27)** · 59 experiments through [00058](00058-fast-opening/README.md). Running. Start fast and slow both learners only when prediction errors signal a change.
+**State (2026-12-27)** · 60 experiments through [00059](00059-packed-branches/README.md). Running. Keep the same ranking and spend the saved storage on additional contexts.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -231,6 +231,7 @@ pip install torch numpy
 | [00056-prune-counts](./00056-prune-counts/) | Complete | Keeping contexts seen at least 29 times fit the budget. Dropping the rest cost 0.141 bits per character and missed the target. |
 | [00057-branch-value](./00057-branch-value/) | Running | At a tenth of the original memory, compare storing frequent contexts with storing those that most change the prediction. |
 | [00058-fast-opening](./00058-fast-opening/) | Running | Start fast and slow both learners only when prediction errors signal a change. |
+| [00059-packed-branches](./00059-packed-branches/) | Running | Keep the same ranking and spend the saved storage on additional contexts. |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 
