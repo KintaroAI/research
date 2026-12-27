@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Which cue opens the right branch? · Column 23</title>
+<style>
+*{box-sizing:border-box}
+:root{--navy:#142d42;--soft:#496377;--line:#c9d8e1;--cyan:#006b68;--mint:#e0f5ee;--blue:#385bad;--blue50:#eaf0ff;--orange:#984724;--clay:#fff1e0}
+body{margin:0;color:var(--navy);background:#f1f5f7;font:15px/1.48 system-ui,sans-serif}
+main{max-width:1030px;margin:auto;padding:24px 22px 40px}
+header,.flex,.controls,.markers{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header,.between{justify-content:space-between}
+header span,.eyebrow{color:var(--cyan);font:650 12px/1.4 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.08em}
+h1,h2,h3{letter-spacing:-.035em;line-height:1.15;margin:8px 0}
+h1{font-size:clamp(30px,4.35vw,44px)}h2{font-size:clamp(20px,3vw,27px)}h3{font-size:18px}
+p{margin:9px 0;max-width:90ch}.note,small,footer{color:var(--soft);font-size:14px}
+section,.card{background:white;border:1px solid var(--line);border-radius:15px}
+section{padding:22px;margin:17px 0}
+.controls{margin:18px 0;gap:15px;background:#e3ebf0;border-radius:12px;padding:12px}
+label{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+button,select{font:inherit;cursor:pointer;background:white;border:1px solid #a4bac8;border-radius:8px;color:var(--navy);min-height:37px;padding:5px 10px;max-width:100%}
+button:hover,select:hover{border-color:var(--blue)}button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #f49853;outline-offset:3px}
+.highlight{background:var(--navy);color:white;border-color:var(--navy);margin-left:auto}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:12px 0}
+.card{padding:15px;min-width:0}
+.markers{justify-content:space-between;gap:3px;flex-wrap:nowrap;margin:14px 0 10px}
+.markers button{font:650 22px/1.2 ui-monospace,monospace;flex:0 0 11%;min-height:48px;padding:4px}
+.gap{flex:auto;position:relative;text-align:center;color:#5a6e7c;font-size:11px}
+.gap::after{content:"";display:block;border-top:2px dotted #b7c7d2;margin-bottom:10px}
+.markers .elected{border-color:var(--blue);background:var(--blue50);color:var(--blue)}
+.markers .decoy{border-color:#d59261;background:var(--clay);color:var(--orange)}
+.markers button[aria-pressed=true]{background:var(--navy);color:white}
+.bits{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;margin-top:14px}
+.bits button{font-weight:650;font-size:21px;min-height:59px;padding:4px;line-height:1.4}
+.bits small{display:block;font-size:12px;font-weight:500}
+.bits button[aria-pressed=true]{background:var(--navy);color:white}
+.bits button[aria-pressed=true] small{color:#d0dce7}
+.bits .watched{outline:2px solid #5881d8;outline-offset:2px}
+.bits .watched:focus-visible{outline-color:#ed8d41}
+.bits .hidden{border:2px dashed #a76128}.bits button:disabled{opacity:.32;cursor:default}
+.slab{background:var(--blue50);padding:12px 15px;border-radius:10px;margin:12px 0}
+.hit{background:var(--mint);border-color:#bde0d5}.miss{background:var(--clay);border-color:#edcaaa}
+.score{font:650 27px/1.3 ui-monospace,monospace;letter-spacing:-.05em}
+.green{color:var(--cyan)}.orange{color:var(--orange)}.blue{color:var(--blue)}
+.ranks{display:grid;gap:4px;margin:10px 0}
+.rank{display:grid;grid-template-columns:28px 1fr 34px;gap:10px;align-items:center;text-align:left;width:100%;padding:3px 7px;border:1px solid transparent;min-height:25px;font:14px/1.3 ui-monospace,monospace}
+.rank .track{height:9px;background:#edf2f6;overflow:hidden;border-radius:6px}
+.track i{height:100%;display:block;background:#89a4b8;border-radius:6px}
+.rank.lead i{background:var(--blue)}.rank.shortcut i{background:#c3773e}
+.rank[aria-pressed=true]{background:var(--blue50);border-color:#c3d5f6}
+.rank span:last-child{text-align:right}
+table{border-collapse:collapse;width:100%;font-size:14px;table-layout:fixed;font-variant-numeric:tabular-nums}
+td,th{text-align:right;padding:8px 4px;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+th{font-weight:500;color:var(--soft)}td:first-child,th:first-child{text-align:left}
+tr.selected{background:var(--blue50)}.summary th:first-child{width:23%}
+details{margin-top:14px}summary{color:var(--blue);font-weight:650;cursor:pointer}
+.mini{margin-top:10px;border-top:1px solid var(--line);padding-top:11px}
+@media(max-width:740px){
+ main{padding:18px 12px}section{padding:15px 12px}.card{padding:12px}.two{grid-template-columns:1fr;gap:9px}
+ .controls{gap:8px;padding:9px}.highlight{margin-left:0}body{font-size:14px}
+ button,select,.note,small,footer{font-size:13px}
+ button,select{padding:5px 8px}td,th{font-size:12px;padding:7px 3px}
+ .gap{font-size:10px}.bits{gap:6px}.bits button{font-size:19px;padding:3px;min-height:50px}.bits small{font-size:11px}
+ .markers button{font-size:19px;min-height:40px}.slab{padding:11px}.eyebrow,header span{font-size:11px}
+ .flex{gap:7px}
+}
+</style>
+</head>
+<body>
+<main>
+<header><span>KintaroAI · Column 23 · 27 Dec 2026</span><button id="reset">Reset</button></header>
+<h1>Which cue opens the right branch?</h1>
+<p>Every scene contains the same six letters. A and B set the rule. E and F usually follow their order during training. The learner tried all 15 comparisons and chose <b>A versus B</b> in all four runs, using one outcome at a time.</p>
+<div class="controls">
+<label>Second input <select id="mode"><option value="visible">Visible</option><option value="hidden">Hidden</option></select></label>
+<label>Seed <select id="seed"><option selected>1</option><option>0</option></select></label>
+<button class="highlight" id="example">Try the misleading pair</button>
+</div>
+<section>
+<div class="eyebrow">01 · Frozen test</div>
+<h2>Change the order, keep the inputs</h2>
+<div class="two">
+<div>
+<h3>Earlier markers</h3>
+<div class="markers" id="markers"></div>
+<div class="flex"><button id="swap">Exchange A and B</button><button id="decoy">Exchange E and F</button></div>
+<p class="note">Choose any two letters to exchange them. Numbers show the blanks between markers. The blue pair won. The orange pair came second.</p>
+</div>
+<div>
+<h3>Neighboring cells</h3>
+<div class="bits" id="bits"></div>
+<p class="note">Click a bit to flip it. Blue outlines show the two inputs proposed for this order. In the hidden test, H supplies the missing input to the world. The learner sees cells 1–6 only.</p>
+</div>
+</div>
+<div id="trace" class="slab" aria-live="polite"></div>
+<div id="predictions" class="two"></div>
+<p id="tip" class="note"></p>
+</section>
+<section>
+<div class="eyebrow">02 · How the branch won</div>
+<h2>Which orders predicted the outcome?</h2>
+<p>Both directions of each marker pair have their own 15 candidate connections. Each direction nominates the two cells whose receiver earned the most correct answers. The sum across both directions determines the winning order.</p>
+<div class="two">
+<div class="card">
+<h3>Correct out of 256</h3>
+<p class="note">Choose a row to inspect its candidates.</p>
+<div class="ranks" id="rank"></div>
+</div>
+<div class="card">
+<h3 id="focus"></h3>
+<p id="contest"></p>
+<div id="spatial"></div>
+<details><summary>Every two-cell candidate</summary>
+<table><thead id="head"></thead><tbody id="pairs"></tbody></table>
+</details>
+<div class="mini" id="next"></div>
+</div>
+</div>
+<h3>Validation on 512 fresh scenes</h3>
+<p id="validation"></p>
+<table><thead><tr><th>Rule</th><th>Pair</th><th>First alone</th><th>Second alone</th><th>Net wins</th><th>Keep?</th></tr></thead><tbody id="guards"></tbody></table>
+<p class="note">Only the winning marker pair enters validation. The split must earn four more correct answers than a model without cues. The extra check keeps a direction’s pair only if it earns four more than each of its one-input alternatives there. Refusal uses that direction’s most frequent training answer.</p>
+</section>
+<section>
+<div class="eyebrow">03 · All 720 marker orders</div>
+<h2>What changed when a cell was hidden?</h2>
+<table class="summary"><thead><tr><th>Inputs / seed</th><th>A first</th><th>B first</th><th>Swaps, split only</th><th>Swaps, both checks</th></tr></thead><tbody id="tests"></tbody></table>
+<p class="note">The first two scores give accuracy with both checks. Swaps require both predictions to be correct when exchanging adjacent A and B changes the answer. There are 4,800 such pairs in the visible test and 9,600 in the hidden test.</p>
+<p class="slab">For hidden seed 1, refusing the extra input helped on swaps where the answer changes. It hurt just as often on swaps where the answer stays the same. Both versions scored 75% when A came first. The check removed an irrelevant dependency.</p>
+<details><summary>What was supplied to the learner?</summary>
+<p>Each trial starts with six markers in a new order and six independent bits. The 15 order comparisons, candidate neighborhoods and private tables are supplied. No one identifies the correct direction or pair for the learner. Each prediction gets one correctness bit. The receiver can infer the answer from its guess and that bit.</p>
+<p>Each run fits on 1,024 scenes, ranks on 256 and validates on a new 512. Including controls, this takes 770,048 messages and the same number of correctness bits. At test one comparison selects a private branch that can send one two-bit symbol or use a constant. The final test crosses all 64 visible rows with all marker orders, including both values of H in the hidden condition.</p>
+</details>
+</section>
+<footer>Frozen tables and ratings from four recorded runs · works offline</footer>
+</main>
+<script>
+"use strict";
+const data=__RESULTS__;
+const el=id=>document.getElementById(id);
+const attr=id=>el(id).value;
+const rev=s=>s[1]+s[0];
+const pct=(n,d)=>Number((100*n/d).toFixed(2))+"%";
+const digits=p=>p.map(i=>i+1).join(" + ");
+const signed=n=>(n>0?"+":"")+n;
+const pairs=[];
+for(let i=0;i<6;i++)for(let j=i+1;j<6;j++)pairs.push([i,j]);
+let marks=[],x=[],pending=-1,focus="AB";
+const chars=[],buttons=[];
+for(let i=0;i<6;i++){
+ if(i){const span=document.createElement("span");span.className="gap";span.textContent=[9,15,21,27,33][i-1];el("markers").append(span)}
+ const b=document.createElement("button");
+ b.onclick=()=>{if(pending<0)pending=i;else exchange(pending,i);paint()};
+ el("markers").append(b);chars.push(b);
+}
+for(let i=0;i<7;i++){
+ const b=document.createElement("button");buttons.push(b);
+ b.onclick=()=>{x[i]^=1;paint()};el("bits").append(b);
+}
+function exchange(i,j){[marks[i],marks[j]]=[marks[j],marks[i]];pending=-1}
+const flip=(a,b)=>()=>{exchange(marks.indexOf(a),marks.indexOf(b));paint()};
+el("swap").onclick=flip("A","B");el("decoy").onclick=flip("E","F");
+function describe(m){
+ const [a,b]=m.axes.map(i=>i+1);
+ const pattern=m.symbols.map(k=>m.table[k]).join("");
+ if(pattern==="0001")return "Both "+a+" and "+b+" must be on.";
+ if(pattern==="1110")return "At least one of "+a+" and "+b+" must be off.";
+ if(pattern==="0010")return a+" must be on and "+b+" must be off.";
+ if(pattern==="0000"||pattern==="1111")return "Always predict "+pattern[0]+".";
+ return "For inputs 00, 01, 10, 11 it predicts "+pattern.split("").join(", ")+".";
+}
+function contest(p){
+ const keys=Object.keys(p.banks).sort();
+ const ranking=keys.map((k,i)=>({key:k,n:p.scores[i]})).sort((a,b)=>b.n-a.n);
+ el("rank").innerHTML=ranking.map(a=>'<button class="rank '+(a.key===p.cue?"lead":a.key==="EF"?"shortcut":"")+'" data-cue="'+a.key+'" aria-pressed="'+(a.key===focus)+'"><b>'+a.key+'</b><span class="track"><i style="width:'+100*a.n/256+'%"></i></span><span>'+a.n+'</span></button>').join("");
+ el("rank").querySelectorAll("button").forEach(b=>b.onclick=()=>{focus=b.dataset.cue;contest(p);el("rank").querySelector('[data-cue="'+focus+'"]').focus({preventScroll:true})});
+ const banks=p.banks[focus],n=p.scores[keys.indexOf(focus)],winner=focus===p.cue;
+ el("focus").textContent=focus+" and "+rev(focus)+" · "+n+"/256";
+ el("contest").textContent=winner?"Won by "+(n-ranking[1].n)+" answers over "+ranking[1].key+".":"Finished "+(ranking[0].n-n)+" answers behind the winner.";
+ el("spatial").innerHTML=banks.map((s,i)=>'<div class="mini"><b>'+(i?rev(focus):focus)+' · cells '+digits(s.winner.axes)+'</b><p>'+Math.max(...s.scores)+' of '+s.trials+' correct. '+describe(s.winner)+'</p><p class="note">'+(s.tied.length===1?"Sole winner.":s.tied.length+" pairs tied. First by cell number wins.")+'</p></div>').join("");
+ el("head").innerHTML="<tr><th>Cells</th><th>"+focus+"</th><th>"+rev(focus)+"</th></tr>";
+ el("pairs").innerHTML=pairs.map((q,k)=>"<tr><td>"+digits(q)+"</td>"+banks.map(s=>'<td class="'+(s.tied.includes(k)?"green":"")+'">'+(s.tied[0]===k?"✓ ":"")+s.scores[k]+"</td>").join("")+"</tr>").join("");
+ el("next").innerHTML='<b>Without cues</b><p>Cells '+digits(p.pooled.winner.axes)+' won with '+Math.max(...p.pooled.scores)+'/256.</p><p class="note">This panel inspects the competition. The example above always uses the winner.</p>';
+}
+function paint(){
+ const hidden=attr("mode")==="hidden",seed=Number(attr("seed"));
+ const row=data.runs.find(t=>t.seed===seed&&t.hidden===hidden),p=row.proposal,gate=row.gate;
+ const side=Number(marks.indexOf(p.cue[0])>marks.indexOf(p.cue[1]));
+ const m=p.banks[p.cue][side].winner;
+ const aFirst=marks.indexOf("A")<marks.indexOf("B");
+ const y=aFirst?x[0]*x[hidden?6:1]:1-x[2]*x[3];
+ const task=aFirst?"Both 1 and "+(hidden?"H":"2")+" must be on.":"At least one of 3 and 4 must be off.";
+ chars.forEach((b,i)=>{
+   b.textContent=marks[i];b.className=p.cue.includes(marks[i])?"elected":"EF".includes(marks[i])?"decoy":"";
+   b.setAttribute("aria-pressed",pending===i);b.setAttribute("aria-label","Position "+(i+1)+" marker "+marks[i]);
+ });
+ buttons.forEach((b,i)=>{
+   const label=i===6?"H":i+1;
+   b.disabled=i===6&&!hidden;
+   b.innerHTML="<small>"+label+"</small>"+(b.disabled?"–":x[i]);
+   b.className=i===6?"hidden":m.axes.includes(i)?"watched":"";
+   b.setAttribute("aria-label","Cell "+label+(b.disabled?" unused":" is "+(x[i]?"on":"off")));
+   b.setAttribute("aria-pressed",x[i]===1&&!b.disabled);
+ });
+ const patch=m.axes.map(i=>x[i]),message=m.symbols[2*patch[0]+patch[1]],raw=m.table[message];
+ const keep=gate.branches[side].complete;
+ el("trace").innerHTML="<b>"+(side?rev(p.cue):p.cue)+"</b> opens this branch. "+task+" The true answer is <b>"+y+"</b>. Proposed cells <b>"+digits(m.axes)+"</b> read "+patch.join("")+".";
+ el("predictions").innerHTML=[true,keep].map((send,i)=>{
+   const z=send?raw:m.fallback;
+   return '<div class="card '+(z===y?"hit":"miss")+'"><b>'+(i?"Also test one input":"Check the split only")+'</b><h3><span class="score">'+z+'</span> &nbsp;'+(z===y?"Correct":"Miss")+'</h3>'+(send?"Use symbol "+message+". "+describe(m):"Decline the pair. Use the constant "+z+".")+'</div>';
+ }).join("");
+ el("tip").textContent=hidden&&seed===1&&aFirst?"Try flipping cell 6. When cell 1 is on, the left answer changes even though the target uses only 1 and H.":"Swap the orange markers. The branch and its answer stay the same. Swap A and B to open the other branch.";
+ contest(p);
+ const total=k=>gate.branches.reduce((v,t)=>v+t[k],0);
+ el("validation").innerHTML="The "+p.cue+" split earned <b>"+total("pair")+"/512</b> against <b>"+total("pooled")+"/512</b> for the pooled model. That is "+gate.gain+" extra correct answers.";
+ el("guards").innerHTML=gate.branches.map((b,i)=>'<tr class="'+(side===i?"selected":"")+'"><td>'+(i?rev(p.cue):p.cue)+'</td><td>'+b.pair+'/'+b.n+'</td><td>'+b.left+'</td><td>'+b.right+'</td><td>'+signed(b.pair-Math.max(b.left,b.right))+'</td><td>'+(b.complete?"Yes":"No")+'</td></tr>').join("");
+ el("tests").innerHTML=data.runs.map(t=>{
+   const a=t.results.both,b=t.results.split;
+   return '<tr class="'+(row===t?"selected":"")+'"><td>'+(t.hidden?"Hidden":"Visible")+' / '+t.seed+'</td><td>'+pct(a.counts[0],a.n)+'</td><td>'+pct(a.counts[1],a.n)+'</td><td>'+pct(b.joint,b.different)+'</td><td>'+pct(a.joint,a.different)+'</td></tr>';
+ }).join("");
+}
+function reset(hidden){
+ marks=[..."ABCDEF"];x=[1,1,1,1,0,0,0];focus="AB";pending=-1;
+ el("mode").value=hidden?"hidden":"visible";el("seed").value="1";paint();
+}
+el("reset").onclick=()=>reset(false);el("example").onclick=()=>reset(true);
+el("mode").onchange=el("seed").onchange=()=>{pending=-1;paint()};
+reset(false);
+</script>
+</body>
+</html>

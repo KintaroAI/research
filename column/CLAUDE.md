@@ -1,6 +1,6 @@
 # Column
 
-Latest check (2026-12-27) · c/00023 · Running. Test which marker order selects two private local rules, with one parent hidden in a control.
+Latest check (2026-12-27) · c/00023 · Complete. A/B won all four searches over 15 cue pairs. The visible rules were perfect. Hiding one input triggered refusal and left the other rule intact.
 Self-organizing competitive categorization cell — a cortical minicolumn model.
 
 ## Repository Structure
