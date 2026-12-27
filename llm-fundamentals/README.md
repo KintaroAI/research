@@ -243,7 +243,7 @@ pip install torch numpy
 | [00068-third-text](./00068-third-text/) | Complete | The story specialist took 6,144 and 6,104 of 6,144 updates on new stories. Both old skills held. Random allocation stopped early for damage. |
 | [00069-broad-change](./00069-broad-change/) | Complete | Both measures gave false alarms on ordered text. These lasted at most 15 excerpts, while true changes lasted at least 77. |
 | [00070-identical-endings](./00070-identical-endings/) | Complete | On 256-character visits, past errors helped the large bank choose between two spellings. On short visits an equal mix won. |
-| [00071-persistent-change](./00071-persistent-change/) | Running | Require 32 consecutive crossings before recruiting a learner. Test ordered and shuffled contexts with same-source controls. |
+| [00071-persistent-change](./00071-persistent-change/) | Complete | Requiring 32 consecutive high readings detected all 14 changes within 53–92 excerpts and left 14 controls quiet. One near miss needs attention. |
 | [00072-ordered-split](./00072-ordered-split/) | Planned | Test whether a learner can preserve the first text until a persistent change in letter transitions confirms a switch. |
 | [00073-switching-clocks](./00073-switching-clocks/) | Running | Combine three forecasting clocks on familiar and new sequences with unknown visit lengths. |
 

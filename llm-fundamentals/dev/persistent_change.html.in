@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang=en>
+<meta charset=utf-8>
+<meta name=viewport content="width=device-width,initial-scale=1">
+<title>F00071 · Which changes lasted?</title>
+<style>
+:root{--ink:#192f41;--muted:#4c6374;--line:#d8e2eb;--teal:#00695d;--orange:#a64917;--purple:#67499a;--soft:#e7f4f1;font:16px/1.45 system-ui,sans-serif;color:var(--ink);background:#f2f5f7;font-variant-numeric:tabular-nums}
+*{box-sizing:border-box}body{margin:0}main{max-width:1100px;padding:25px 20px 45px;margin:auto}
+h1,h2{letter-spacing:-.03em;line-height:1.16}h1{font-size:clamp(27px,4vw,44px);margin:10px 0}h2{font-size:1.26rem;letter-spacing:-.014em;margin:0}
+small{color:var(--teal);letter-spacing:.11em;font-weight:720}p{max-width:96ch;color:var(--muted);margin:9px 0 13px}
+section{background:white;border-radius:15px;border:1px solid var(--line);margin:16px 0;padding:18px}button,input,select{font:inherit;font-size:.86rem;font-weight:600;padding:7px 10px;cursor:pointer;max-width:100%;background:white;color:var(--ink);border-radius:8px;border:1px solid #b9c9d5}
+button:hover{background:var(--soft)}button.on,button.selected{background:var(--ink);color:white;border-color:var(--ink)}
+button:disabled{opacity:.45;cursor:default}input[type=number]{width:80px}input[type=range]{accent-color:var(--teal);width:100%;padding:6px 0;margin:2px 0}
+.row,label{display:flex;flex-wrap:wrap;align-items:center;gap:8px}label{font-size:.9rem;font-weight:600}
+.end{margin-left:auto}.intro{color:#14493f;background:#dceee8;border-radius:10px;max-width:none;padding:11px 14px}
+.note{font-size:.88rem;color:var(--muted)}canvas{width:100%;height:263px;display:block;cursor:crosshair}
+.legend{display:flex;gap:12px;flex-wrap:wrap;margin:8px 0 0;color:var(--muted);font-size:.85rem}
+#progress{margin:10px 0 15px;display:grid;grid-template-columns:repeat(32,minmax(0,1fr));gap:3px}
+#progress i{display:block;height:17px;background:#e7eef1;border-radius:3px}
+#progress i.hit{background:var(--purple)}#progress.done i.hit{background:var(--teal)}
+#position{color:var(--muted);font-size:.9rem;padding:8px 0}
+#decision{font-size:1.05rem;font-weight:650}.good{color:var(--teal)}.warn{color:var(--orange)}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+article{padding:10px 12px;background:#f5f8fa;border-radius:10px;min-width:0}
+article b{display:block;font-size:1.55rem;color:var(--purple)}article:last-child b{color:var(--teal)}
+article span{font-size:.86rem;color:var(--muted)}
+table{width:100%;border-collapse:collapse;white-space:nowrap;text-align:right;font-size:.9rem}
+th,td{padding:7px 9px;border-bottom:1px solid var(--line)}th{background:#ecf2f5;font-size:.83rem}
+td:first-child,th:first-child{text-align:left}td button{color:var(--teal);border-color:#c8dadb;min-width:80px;padding:5px 7px}
+td button.false{color:var(--orange)}td button.selected{color:white}.scroll{overflow:auto}
+summary{font-weight:650;color:var(--teal);cursor:pointer}
+@media(max-width:740px){
+ main{padding:16px 12px 40px}section{padding:12px}.row{gap:6px}button,input,select{font-size:.82rem;padding:7px}
+ .end{margin:0}h2{font-size:1.1rem}.cards{gap:6px;grid-template-columns:1fr}article{padding:8px 10px;display:grid;grid-template-columns:1fr auto}
+ article b{font-size:1.08rem}article span{grid-column:1/-1}.legend{gap:6px;font-size:.8rem}
+ .scroll:before{content:"Swipe or scroll for all columns";display:block;font-size:.78rem;color:var(--muted);padding:4px 0}
+}
+</style>
+<main>
+<small>F00071 &nbsp; / &nbsp; INPUT CHANGE DETECTION</small>
+<h1>Which changes lasted?</h1>
+<p>Every excerpt updates the last 64 rows of character transitions. Compare them with the older text. A single crossing can be brief. The new rule waits for 32 consecutive crossings, starting over whenever the score falls to the threshold or below.</p>
+<p class=intro><strong>Both scores caught all 14 switches and stayed quiet on all 14 controls.</strong> The first four cases helped design the rule. Six additional orders supplied the other 24 cases.</p>
+<div class=row>
+ <label>Order<select id=order></select></label>
+ <label>Text<select id=direction><option value=SG>Shakespeare → TinyStories</option><option value=GS>TinyStories → Shakespeare</option><option value=SS>Shakespeare only</option><option value=GG>TinyStories only</option></select></label>
+ <label>Score<select id=rule><option>All</option><option>Broad</option></select></label>
+</div>
+<section>
+ <div class=row><h2>When could the detector act?</h2>
+ <label class=end>View<select id=zoom><option>Whole stream</option><option>Near this row</option><option>Last 256 rows</option></select></label></div>
+ <div class=cards id=summary></div>
+ <div class=legend><b style="color:var(--teal)">━ Score ÷ threshold</b><b style="color:var(--purple)">━ Consecutive crossings</b><span>Orange · decision levels</span><span>Dashed · jump</span></div>
+ <canvas id=trend aria-label="Relative score above, current streak below"></canvas>
+ <div class=row><button id=instant>Single crossing</button><button id=long>Longest false run</button><button id=jump>Final 128 start</button><button id=start>Winning run starts</button><button id=alarm>Confirmation</button><button id=end>End</button></div>
+ <p class=note>Click a chart or use the controls. Rows 1–512 accumulate counts. Rows 513–1,024 calibrate the threshold and cannot trigger an alarm. Their shaded scores use the final threshold for display only. The lower chart caps the count at 32.</p>
+</section>
+<section>
+ <div class=row><h2>Observe one excerpt at a time</h2><label class=end>Row<input id=pick type=number min=513></label><button id=prev>Previous</button><button id=next>Next</button></div>
+ <input type=range min=513 id=slide aria-label="Current row">
+ <div id=position></div><div id=decision></div>
+ <div id=progress></div>
+ <div id=detail class=note></div>
+</section>
+<section>
+ <div class=row><h2>Seven orders and four streams each</h2><label class=end>Compare<select id=mode><option>32 consecutive</option><option>Single crossing</option></select></label></div>
+ <p class=note id=caption></p>
+ <div class=scroll><table>
+ <thead><tr><th>Order</th><th>S → G</th><th>G → S</th><th>S only</th><th>G only</th><th>Longest false run</th></tr></thead>
+ <tbody id=table></tbody></table></div>
+ <p class=note>S denotes Shakespeare and G denotes GPT-4 TinyStories. Switch cells count excerpts already observed on the new source. Choose a cell to inspect its clock. The right column gives the longest run during any familiar portion or control in that order.</p>
+</section>
+<details><summary>What do the scores and controls mean?</summary>
+<p>Each excerpt contains 128 character transitions. For each preceding character compare the two empirical successor distributions by equal-weight Jensen–Shannon divergence J in base two. Weight J by 4 n m / (n + m) for counts n and m in the latest 64 excerpts and the older history. Missing contexts score zero. All adds 27 contributions. Broad drops the four largest first. The threshold is 1.5 times that score’s own calibration peak.</p>
+<p>Each switch comes after 6,144 rows. The confirmation must include 32 consecutive scores entirely after the change and finish within 128 new rows. Neither the source nor the change time enters the detector. A later model could first use the decision on the next excerpt.</p>
+<p>Document order and shuffled controls relocate an internal block of 128 rows to the end. Shifted order starts 1,024 excerpts later and uses fresh continuations. Its controls continue normally. Much of the text overlaps, and consecutive windows share 63 rows. Detecting a switch says little by itself about the value of a new model.</p>
+</details>
+</main>
+<script>
+const data=/*DATA*/;
+const $=id=>document.getElementById(id),num=x=>x.toLocaleString('en-US'),fmt=x=>x.toFixed(2),label=k=>k==='ordered'?'Document order':k==='shifted'?'Shifted order':'Shuffle '+data[k].seed;
+let stage,key,rule,c,r,t,lo,hi,trace,counts,ratioMax,longestAt,ruleIndex;
+const score=u=>trace[2*(u-1)+ruleIndex],ratio=u=>score(u)/r.limit;
+function graph(){
+ const canvas=$('trend'),ctx=canvas.getContext('2d'),w=canvas.clientWidth,h=canvas.clientHeight,dpr=window.devicePixelRatio||1;
+ canvas.width=Math.floor(w*dpr);canvas.height=Math.floor(h*dpr);ctx.scale(dpr,dpr);
+ const a=43,b=w-13,top=15,mid=153,base=h-28;
+ const x=u=>a+(b-a)*(u-lo)/(hi-lo),y=v=>mid-(mid-top)*v/ratioMax,z=v=>base-53*Math.min(32,v)/32;
+ const line=(x1,y1,x2,y2,color,wt=1)=>{ctx.beginPath();ctx.lineWidth=wt;ctx.strokeStyle=color;ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke()};
+ const shade=(u,v,tint)=>{ctx.fillStyle=tint;const start=x(Math.max(lo,u)),end=x(Math.min(hi,v));if(end>start)ctx.fillRect(start,top,end-start,base-top)};
+ shade(1,1024.5,'#edf1f5');shade(c.split+.5,c.rows,c.control?'#f2eef7':'#e7f5f0');
+ ctx.font='12px system-ui';ctx.textBaseline='middle';ctx.textAlign='right';
+ for(const [v,q,limit] of [['0×',y(0),false],['1×',y(1),true],[ratioMax+'×',y(ratioMax),false],['0',z(0),false],['32',z(32),true]]){
+  line(a,q,b,q,limit?'#c46733':'#cfdee5');ctx.fillStyle=limit?'#ad511b':'#526c79';ctx.fillText(v,a-5,q)
+ }
+ for(const u of [lo,Math.round(.5*(lo+hi)),hi]){ctx.textAlign=u===lo?'left':u===hi?'right':'center';ctx.fillStyle='#476371';ctx.fillText(num(u),x(u),base+16)}
+ const jumps=c.control?(stage==='shifted'?[]:[3008.5,6016.5]):[6144.5];
+ for(const jump of jumps)if(jump>=lo&&jump<=hi){ctx.setLineDash([4,3]);line(x(jump),top,x(jump),base,'#4b6472',1.5);ctx.setLineDash([])}
+ line(x(t),top,x(t),base,'#162d40');
+ for(const [first,color,fn] of [[513,'#00695d',u=>y(ratio(u))],[1025,'#67499a',u=>z(counts[u])]]){
+  ctx.beginPath();ctx.strokeStyle=color;ctx.lineWidth=1.65;
+  for(let u=Math.max(first,lo);u<=hi;u++)ctx.lineTo(x(u),fn(u));
+  ctx.stroke();
+  if(t>=first){ctx.beginPath();ctx.fillStyle=color;ctx.arc(x(t),fn(t),3.7,0,Math.PI*2);ctx.fill()}
+ }
+ if(r.first&&r.first>=lo&&r.first<=hi){ctx.beginPath();ctx.arc(x(r.first),z(32),5.5,0,2*Math.PI);ctx.strokeStyle='#162d40';ctx.lineWidth=1.5;ctx.stroke()}
+ canvas.onclick=e=>show(Math.round(lo+(hi-lo)*(e.clientX-canvas.getBoundingClientRect().left-a)/(b-a)))
+}
+function show(row,reset=false){
+ t=Math.min(c.rows,Math.max(513,Math.round(row)));$('pick').value=t;$('slide').value=t;
+ $('prev').disabled=t===513;$('next').disabled=t===c.rows;
+ if($('zoom').selectedIndex===2&&t<c.rows-255)$('zoom').selectedIndex=1;
+ if($('zoom').selectedIndex===0){lo=1;hi=c.rows}
+ else if($('zoom').selectedIndex===2){lo=c.rows-255;hi=c.rows}
+ else if(reset||t<lo||t>hi||hi-lo!==255){lo=Math.min(c.rows-255,Math.max(513,t-128));hi=lo+255}
+ const clock=t<=1024?'Calibration':t<=c.split?(c.control?'Same source':'Initial source'):(c.control?(stage==='shifted'?'Continuation row ':'Relocated row '):'New row ')+(t-c.split);
+ $('position').textContent=clock+' · '+rule+' score '+fmt(score(t))+' · '+(t<=1024?'eventual threshold ':'threshold ')+fmt(r.limit)+' · '+(100*ratio(t)).toFixed(1)+'%';
+ const latched=r.first&&t>=r.first;
+ $('decision').className=latched?'good':'';
+ $('decision').textContent=(latched?(t===r.first?'Alarm confirmed':'Alarm already confirmed'):(t<=1024?'Not yet eligible':counts[t]?'Waiting for confirmation':'No alarm'))+' · '+counts[t]+' consecutive '+(counts[t]===1?'row':'rows');
+ $('progress').className=counts[t]>=32?'done':'';
+ for(const [i,el] of [...$('progress').children].entries())el.className=i<counts[t]?'hit':'';
+ $('detail').textContent='Recent rows '+num(t-63)+'–'+num(t)+' · earlier rows 1–'+num(t-64)+'. '+(latched?'The first confirmation followed row '+num(r.first)+'. Row '+num(r.first+1)+' was the first chance to change the next prediction.':t<=1024?'Monitoring starts at 1,025.':counts[t]?'A further '+(32-counts[t])+' uninterrupted crossing'+(counts[t]===31?' is':'s are')+' needed.':'The next crossing starts a fresh run.');
+ graph()
+}
+function card(title,number,description){
+ const el=document.createElement('article');
+ for(const [tag,value] of [['strong',title],['b',number],['span',description]]){const q=document.createElement(tag);q.textContent=value;el.append(q)}
+ $('summary').append(el)
+}
+function table(){
+ const instant=$('mode').selectedIndex===1;
+ $('table').replaceChildren();
+ let hits=0;
+ for(const [name,stageData] of Object.entries(data)){
+  const tr=document.createElement('tr');
+  const title=document.createElement('td');title.textContent=label(name);tr.append(title);
+  let high=0;
+  for(const id of ['SG','GS','SS','GG']){
+   const v=stageData.cases[id][rule],cmp=instant?v.instant:v;
+   high=Math.max(high,v.longest_before);hits+=Number(cmp.passed);
+   const td=document.createElement('td'),b=document.createElement('button');
+   b.textContent=cmp.passed?(cmp.first?String(cmp.delay):'Quiet'):(cmp.first?'Early '+num(cmp.first):'Miss');
+   if(!cmp.passed)b.className='false';if(stage===name&&id===key)b.classList.add('selected');
+   b.onclick=()=>{$('order').value=name;$('direction').value=id;select();if(cmp.first)show(cmp.first,true);$('trend').scrollIntoView({block:'center'})};
+   td.append(b);tr.append(td)
+  }
+  const last=document.createElement('td');last.textContent=high;tr.append(last);$('table').append(tr)
+ }
+ $('caption').textContent=rule+' passed '+hits+' of 28 cases with '+(instant?'a single crossing. Early alarms show the absolute row.':'32 uninterrupted crossings. Absolute time includes the whole wait.')
+}
+function select(){
+ stage=$('order').value;key=$('direction').value;rule=$('rule').value;
+ c=data[stage].cases[key];r=c[rule];ruleIndex=$('rule').selectedIndex;
+ const raw=atob(c.trace),array=new DataView(new ArrayBuffer(raw.length));
+ for(let i=0;i<raw.length;i++)array.setUint8(i,raw.charCodeAt(i));
+ trace=Float64Array.from({length:raw.length/8},(_,j)=>array.getFloat64(j*8,true));
+ counts=new Int32Array(c.rows+1);ratioMax=2;longestAt=null;
+ for(let u=513;u<=c.rows;u++){
+  ratioMax=Math.max(ratioMax,Math.ceil(ratio(u)));
+  if(u>1024&&score(u)>r.limit)counts[u]=counts[u-1]+1;
+  if((c.control||u<=c.split)&&counts[u]>0&&(!longestAt||counts[u]>counts[longestAt]))longestAt=u
+ }
+ $('summary').replaceChildren();
+ card('Single crossing',r.instant.first?num(r.instant.first):'None',r.instant.passed?(c.control?'Stayed quiet':'New row '+r.instant.delay):'Early alarm');
+ card('Longest false run',r.longest_before+' / 32',longestAt?'Through row '+num(longestAt):'No false crossing');
+ card('First confirmation',r.first?num(r.first):'None',c.control?'Control stayed quiet':'New row '+r.delay);
+ $('slide').max=c.rows;$('pick').max=c.rows;
+ for(const [id,u] of [['instant',r.instant.first],['long',longestAt],['jump',c.split+1],['start',r.start],['alarm',r.first],['end',c.rows]]){
+  $(id).disabled=!u;$(id).onclick=()=>show(u,true)
+ }
+ table();show(r.first||longestAt||c.split+1,true)
+}
+for(const name of Object.keys(data))$('order').add(new Option(label(name),name));
+for(let i=1;i<=32;i++)$('progress').append(document.createElement('i'));
+for(const id of ['order','direction','rule'])$(id).onchange=select;
+$('prev').onclick=()=>show(t-1);$('next').onclick=()=>show(t+1);
+$('slide').oninput=()=>show(+$('slide').value);$('pick').onchange=()=>show(+$('pick').value);
+$('zoom').onchange=()=>show($('zoom').selectedIndex===2?c.split+1:t,true);$('mode').onchange=table;
+$('order').value='shifted';$('direction').value='GS';$('zoom').selectedIndex=1;
+window.onresize=graph;select();document.body.dataset.ready='yes'
+</script>
+</html>
