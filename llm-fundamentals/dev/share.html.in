@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>F00052 · Sharing a prediction</title>
+<style>
+:root{--ink:#16283a;--blue:#105797;--orange:#9c441a;--muted:#506173;--line:#d7dcdd;--mint:#e2f4ec;--sand:#ffead5;--paper:#fbfbf8}
+*{box-sizing:border-box}
+body{margin:0;background:#edf0f0;color:var(--ink);font:16px/1.45 system-ui,sans-serif}
+main{margin:auto;max-width:1120px;padding:28px 18px}
+h1{font:normal clamp(2.15rem,5vw,3.5rem)/1.05 Georgia,serif;letter-spacing:-.03em}
+h1,h2,p{margin:0 0 .55rem}
+h2{font-size:1.2rem}
+small,.sub,footer{font-size:.88rem;color:var(--muted)}
+.tag{font-weight:750;color:var(--blue);font-size:.77rem;letter-spacing:.12em;text-transform:uppercase}
+nav,.row{display:flex;flex-wrap:wrap;align-items:center;gap:7px 12px}
+nav label{font-size:.87em;color:var(--muted);display:flex;flex-direction:column;gap:4px}
+select,button{max-width:100%;font:inherit;color:var(--ink);cursor:pointer;border:1px solid #b9c3ca;border-radius:7px;padding:7px 10px;background:white}
+button:hover,select:hover{border-color:var(--blue)}
+section{background:var(--paper);border-radius:14px;border:1px solid var(--line);padding:18px;margin-top:14px;min-width:0}
+.big{font-size:1.9rem;font-weight:630;font-variant-numeric:tabular-nums}
+.blue{color:var(--blue)}.orange{color:var(--orange)}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.bar{display:grid;grid-template-columns:6.8em auto 4.4em;gap:.4em;align-items:center;font-size:.91rem;font-variant-numeric:tabular-nums;margin:.38em 0}
+.track{height:14px;background:#e7ebee}.fill{height:100%;background:#64788d}.r{text-align:right}
+.scroll{overflow:auto}
+table{font-size:.88rem;margin:.35rem 0;border-collapse:collapse;text-align:right;width:100%;white-space:nowrap;font-variant-numeric:tabular-nums}
+td,th{border-bottom:1px solid var(--line);padding:6px 8px}
+th:first-child,td:first-child{text-align:left;padding-left:0}
+.hi{background:#e5f0fa;font-weight:620}
+.sample{min-width:0;margin-top:1em}
+.strip{display:grid;grid-template-columns:repeat(24,minmax(0,1fr));margin:.25em 0}
+.strip span{font:normal clamp(11px,2vw,19px) ui-monospace,monospace;text-align:center;padding:.25em 0;cursor:pointer;border-bottom:3px solid transparent}
+.s{background:var(--mint)}.g{background:var(--sand)}
+.strip .focus{background:var(--ink);color:white}
+.strip .switch{box-shadow:inset 2px 0 var(--orange)}
+.strip .start{border-bottom-color:var(--blue)}
+input{width:100%;accent-color:var(--blue);margin:.55em 0}
+code{font:1.12rem ui-monospace,monospace;white-space:pre}
+mark{background:var(--ink);padding:2px 4px;color:white}
+#detail{line-height:1.65}
+footer{margin:1rem 0}
+@media(max-width:720px){.duo{grid-template-columns:100%;gap:0}main{padding:17px 9px}section{padding:12px}body{font-size:15px}button,select{padding:6px 8px}.bar{font-size:.85rem;grid-template-columns:6em auto 4.5em}td,th{padding:5px 7px}.strip span{font-size:clamp(11px,3vw,17px)}}
+</style>
+<main>
+<p class="tag">F00052 · Frozen language prediction</p>
+<h1>Sharing a prediction</h1>
+<p>Does a Transformer help a suffix tree when the writing changes? Compare the original cuts with switches moved to spaces. The forecast gives <b>75% to the tree and 25% to the Transformer</b> for every character.</p>
+<nav>
+<label>Passages<select id="set"><option value="primary">Primary</option><option value="tail">Confirmation</option></select></label>
+<label>Visit scale<select id="scale"><option>512</option><option>64</option></select></label>
+<label>Starts on<select id="first"><option value="S">Shakespeare</option><option value="G">TinyStories</option></select></label>
+<label>Compare scores on<select id="part"><option value="all">Whole stream</option><option value="first8">First eight after changes</option><option value="later">Later after changes</option><option value="S">Shakespeare only</option><option value="G">TinyStories only</option></select></label>
+</nav>
+<div class="duo" id="cards"></div>
+<small>Lower bits per character are better. Both charts use the same scale. Savings are relative to the tree alone. The filter adjusts both weights from earlier errors.</small>
+<section>
+<h2>Follow the same switch in both streams</h2>
+<div class="row">
+<button id="prev" aria-label="Previous switch">←</button>
+<select id="index" aria-label="Switch"></select>
+<button id="next" aria-label="Next switch">→</button>
+<button id="last">Final switch</button>
+<span id="movement" class="sub"></span>
+</div>
+<div id="examples" class="duo"></div>
+<input id="tick" type="range" min="0" max="23" value="8" aria-label="Position relative to switch">
+<div id="detail" aria-live="polite"></div>
+<small>Green shows Shakespeare and peach shows TinyStories. The line marks the change and the blue underline marks its first eight characters. Select a character or move the slider. Dots show spaces. Each displayed prediction includes the last eight inputs and the observed answer.</small>
+</section>
+<section>
+<h2>Where did the difference come from?</h2>
+<div class="scroll" id="groups"></div>
+<p class="sub">Each number is the tree's mean loss minus the 75/25 mixture's loss in that group. Positive numbers favor sharing. Later includes every target at least eight characters after the most recent change. The initial visit stays in the overall and source scores.</p>
+<div id="geometry"></div>
+</section>
+<section>
+<h2>Decision across all paired schedules</h2>
+<div class="scroll" id="results"></div>
+<p id="rule"></p>
+<small>The same texts appeared in both orders. The confirmation passages also appeared in F00050. These schedules test a change to the placement of cuts on existing open data.</small>
+</section>
+<footer>Every model sees only past characters. Each tree prediction combines counts from endings of zero to eight characters. Joint uses 8–128 characters and restricts its predictions to letters and space. The source labels are used for analysis only. No predictor learns or resets at switches.</footer>
+</main>
+<script>
+const data=/*REPORT*/, $=id=>document.getElementById(id);
+const stages=Object.keys(data.cases),names={original:'Original cuts',words:'Word boundaries'};
+const arms=['Tree','Joint27','Quarter','Half','Filter'],titles=['Tree','Joint','75/25','50/50','Filter'];
+const fmt=(n,k=5)=>n.toFixed(k), sign=n=>(n>0?'+':'')+fmt(n), count=n=>n.toLocaleString('en-US');
+const source=['Shakespeare','TinyStories'];
+let key,rows;
+function table(head,values,focus=-1){
+ return '<table><thead><tr>'+head.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+
+ values.map((row,i)=>'<tr class="'+(i===focus?'hi':'')+'">'+row.map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
+}
+function cards(){
+ const part=$('part').value,max=Math.ceil(Math.max(...rows.flatMap(r=>arms.map(k=>r[part][k]))));
+ $('cards').innerHTML=rows.map((row,i)=>{
+ const r=row[part],color=r.gain<0?'orange':'blue';
+ const bars=arms.map((k,j)=>'<div class="bar"><span>'+titles[j]+'</span><div class="track"><div class="fill" style="width:'+100*r[k]/max+'%;background:'+(j===2?'var(--blue)':'#718496')+'"></div></div><div class="r">'+fmt(r[k],4)+'</div></div>').join('');
+ return '<section><h2>'+names[stages[i]]+'</h2><div class="big '+color+'">'+fmt(Math.abs(r.gain))+(r.gain>=0?' saved':' extra')+'</div><small>'+count(r.n)+' targets · '+row.cuts.after_space+' of '+row.cuts.changes+' changes after spaces</small>'+bars+'</section>';
+ }).join('');
+}
+function select(){
+ key=[$('set').value,$('scale').value,$('first').value].join('-');
+ rows=stages.map(s=>data.cases[s][key]);
+ cards();
+ $('index').innerHTML=rows[0].events.map((e,i)=>'<option value="'+i+'">Switch '+(i+1)+' of '+rows[0].events.length+'</option>').join('');
+ $('tick').value=8;
+ inspect();
+ $('groups').innerHTML=table(['Schedule','Overall','First eight','Later','Shakespeare','TinyStories'],rows.map((r,i)=>[names[stages[i]],...['all','first8','later','S','G'].map(x=>sign(r[x].gain))]));
+ if(rows.length===2){
+ const a=rows[0].cuts,b=rows[1].cuts;
+ $('geometry').textContent='The two streams preserve all '+a.visits+' visits and '+a.changes+' changes. '+b.moved+' of '+b.movable+' internal endpoints moved. The average absolute shift over all internal endpoints was '+fmt(b.mean,2)+' characters. The original had '+a.double+' doubled spaces at changes. The new stream has none. The last change stays between letters because one source has ended.';
+ }
+ const all=data.cases.words||data.cases.original;
+ const keys=Object.keys(all).filter(k=>all[k].cuts);
+ $('results').innerHTML=table(['Set · scale · start','Original gain','New gain','New S','New G'],keys.map(k=>{
+ const r=all[k],o=data.cases.original[k];
+ return [k.replace('primary','Primary').replace('tail','Confirmation').replaceAll('-',' · '),sign(o.all.gain),...['all','S','G'].map(x=>data.cases.words?sign(r[x].gain):'Skipped')];
+ }),keys.indexOf(key));
+ $('rule').textContent=data.decision.stopped?'Stopped before moving any boundaries.':(data.decision.passed?'Passed. ':'Failed. ')+'On new schedules, sharing must save 0.02 in each long stream. The allowed cost on each short stream and each individual source is 0.02.';
+}
+function inspect(){
+ const idx=Number($('index').value),pos=Number($('tick').value);
+ const items=rows.map(r=>r.events[idx]);
+ const shift=items.length===2?items[1].at-items[0].at:0;
+ const move=shift?Math.abs(shift)+' character'+(Math.abs(shift)===1?'':'s')+(shift<0?' earlier':' later'):'same position';
+ $('movement').textContent=source[1-items[0].next]+' → '+source[items[0].next]+(items.length===2?' · '+move:'');
+ $('examples').innerHTML=items.map((e,i)=>{
+ const text=e.text.replaceAll(' ','·'),c=x=>x?'g':'s';
+ const strip=[...text.slice(8)].map((v,j)=>'<span data-pos="'+j+'" class="'+c(j<8?1-e.next:e.next)+(j===pos?' focus':'')+(j===8?' switch':'')+(j>=8&&j<16?' start':'')+'">'+v+'</span>').join('');
+ const sample=text.slice(pos,pos+8)+'<mark>'+text[pos+8]+'</mark>';
+ return '<div class="sample"><b>'+names[stages[i]]+'</b><small> · starts at '+count(e.at)+'</small><div class="strip">'+strip+'</div><code>'+sample+'</code></div>';
+ }).join('');
+ const v=items.map((e,i)=>[names[stages[i]],...e.scores[pos].slice(0,5).map(x=>fmt(x,3)),fmt(100*e.scores[pos][5],1)+'%']);
+ $('detail').innerHTML='<div class="scroll">'+table(['Bits for answer',...titles,'Filter weight on Joint'],v)+'</div>';
+}
+for(const id of ['set','scale','first'])$(id).onchange=select;
+$('part').onchange=cards;
+$('index').onchange=inspect;
+$('tick').oninput=inspect;
+$('examples').onclick=e=>{if(e.target.dataset.pos!==undefined){$('tick').value=e.target.dataset.pos;inspect()}};
+for(const [k,n] of [['prev',-1],['next',1]])$(k).onclick=()=>{
+ const m=rows[0].events.length;$('index').value=(Number($('index').value)+n+m)%m;inspect();
+};
+$('last').onclick=()=>{$('index').value=rows[0].events.length-1;inspect()};
+select();
+</script>
+</html>
