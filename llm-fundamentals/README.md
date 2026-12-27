@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-27)** · 98 experiments through [00097](00097-branch-size/README.md). The 729-weight letter map matched the full copy within 0.03 bits per character in one spelling swap and missed on reversal of the training order. F96 protected four spelling conflicts with early scheduled copies but retained extra capacity on plain text.
+**State (2026-12-27)** · 99 completed experiments, latest [00099](00099-lock-map/README.md). A locked translation with 3,072 private values met the acquisition limits on all four spelling swaps, with an access cost on short returns. F98 is testing 32-update backup decisions.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -271,7 +271,7 @@ pip install torch numpy
 | [00096-early-branch](./00096-early-branch/) | Complete | Seed 2701, both orders and 512 excerpts. Forking at excerpt 16 held old costs below 0.007 on all four spelling changes. At 80 all four missed 0.03. The temporary policy also kept excess capacity on ordinary stories. |
 | [00097-branch-size](./00097-branch-size/) | Complete | Seed 2701, both orders, 512 excerpts each. The 729-weight map trailed the full copy on i/o by 0.02539 and 0.07298 bits per character. Only full passed both orders on all three streams. |
 | [00098-rolling-backup](./00098-rolling-backup/) | Running | Judge backups after 32 updates on fresh returns and measure discarded learning. |
-| [00099-lock-map](./00099-lock-map/) | Running | Lock the learned letter translation and separate it from adaptation to new stories. |
+| [00099-lock-map](./00099-lock-map/) | Complete | Seed 2701, 512 excerpts. The 27-index lock with 3,072 private values met both acquisition limits on all four spelling swaps. Only Full passed on plain text. Both options exceeded the 0.03 short-return cost on every swap. |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 

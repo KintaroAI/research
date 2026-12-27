@@ -22,15 +22,16 @@ stay out of every decision. [Protocol](REUSABLE_PREDICTORS.md#1-temporary-branch
 
 ## Which conflicts need more than a change of interface?
 
-**Second priority.** [F97](llm-fundamentals/00097-branch-size/README.md) found the exact i/o
-permutation in both learned maps by 128. At 512 only one order passed the quality margin
-with the continuous map. Even the supplied permutation missed by 0.00170 in the other order.
-Reversing each word left a much larger gap. Assignment was supplied and both originals frozen.
+**Second priority.** [F97](llm-fundamentals/00097-branch-size/README.md) found an exact i/o
+exchange in the trained map. [F99](llm-fundamentals/00099-lock-map/README.md) answered the
+projection question on 27 December. Locking the stable permutation improved all four swaps.
+Adding private biases and normalization values met the full copy’s quality limits on swaps,
+but missed on plain stories. The held-out gain from adding vectors cleared 0.03 in one order.
 
-Can a cheap interface lock in its discovered translation and adapt to remaining domain drift?
-Choose when to project the learned map from its training history, test on new stories against
-the continuous map and the unchanged model, then try learned assignments. Use several short
-returns because the long retention tests in F97 could not fail.
+How much of the short-return penalty comes from the probability carried into a new visit?
+Compare the same frozen forecasts with the carried prior and an equal-family diagnostic reset.
+A deployable alternative must also pay for its mistakes on uninterrupted text and receive
+no boundary signal. Measure assignment separately from capacity.
 [Branch size comparison](REUSABLE_PREDICTORS.md#2-smallest-necessary-branch)
 
 ## Can learned neighbors improve predictions after a shortcut fails?

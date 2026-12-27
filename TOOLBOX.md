@@ -1337,7 +1337,14 @@ learned the i/o exchange by the 128-update check in both orders. At 512, its gap
 Reversing each word left even the best smaller branch at least 0.6785 behind. Both originals stayed
 frozen and the training assignment was supplied. The long retention tests were too easy to
 distinguish the branches. Measure the first real return separately.
-[F99] is testing a lock on the learned translation with and without private vectors.
+
+**Lock a stable translation, then adapt the predictor** [F99]. When the largest entry in
+each row gave the same permutation at 128, 144 and 160 updates, storing 27 indices cut
+held-out loss by 0.0540–0.0569 bits per character versus continued map training on four
+swaps. Adding 3,072 private biases and normalization values met the full copy’s quality
+limits on all four. Only Full passed on plain stories. The router still paid 0.0354–0.0424
+extra on the first 128 characters back in ordinary spelling with the small adapted branch.
+Use a short return to measure access even with frozen originals.
 
 ### Starting a second learner from a moving average
 
@@ -1674,7 +1681,7 @@ The [reusable predictors plan](REUSABLE_PREDICTORS.md) sets the order and descri
    with [self-generated examinations](#self-generated-retention-tests). Compare the parent's generated exam
    with the copy's recent advantage on fresh returns [F82] [F85] [F87] [F94] [F95] [F96].
 2. [Smallest necessary branch](REUSABLE_PREDICTORS.md#2-smallest-necessary-branch) compares an interface,
-   private vectors, a layer and a whole predictor on the same conflicts [V481] [V295] [F27] [F97].
+   private vectors, a layer and a whole predictor on the same conflicts [V481] [V295] [F27] [F97] [F99].
 3. [Learned connections](REUSABLE_PREDICTORS.md#3-learned-connections) combine the [rotating challenger](#slow-votes-and-fast-warnings)
    and [background comparison](#rejecting-links-explained-by-shared-activity). Test prediction against fixed
    and shuffled wiring at equal cost [C31] [S33].

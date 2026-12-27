@@ -12,20 +12,14 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-[F96](llm-fundamentals/00096-early-branch/README.md) protected all four spelling conflicts when
-the backup started after 16 excerpts. Starting at 80 missed the 0.03 limit in all four.
-The 128-update rule kept unnecessary copies on plain text. A retrospective check using the
-copy’s incoming advantage alone at 32 identified 10/10 useful backups with 0/8 false alarms.
-Those forks share one returning passage. [F97](llm-fundamentals/00097-branch-size/README.md)
-learned the i/o permutation by 128, yet its small map met the 512-update target in just one order.
+[F99](llm-fundamentals/00099-lock-map/README.md) learned both letter exchanges in both
+orders. A 27-index translation plus 3,072 private values met the full model’s acquisition
+limits on all four swaps. The cost on short returns still exceeded 0.03 bits per character.
 
-**Running** · [F98](llm-fundamentals/00098-rolling-backup/README.md) on the RTX 3090
-and [F99](llm-fundamentals/00099-lock-map/README.md) on the RTX 4090. Audit both before drawing
-conclusions. F98 stages the raw scores in `/tmp/f98-run`. Compare the incoming-only decision at 32 against the generated exam
-and a stored checkpoint on fresh returns. Vary change timing relative to the save schedule.
-Include a shift that is easy to learn without forgetting. Track what early release sacrifices.
-For the parallel capacity follow-up, test discrete translation separately from domain adaptation.
-Use `./research tool temporary-branching` and `./research tool "symbol map"`.
+**Running** · [F98](llm-fundamentals/00098-rolling-backup/README.md) tests 32-update backup
+decisions on the RTX 3090. Audit the 12 cases in `/tmp/f98-run` with `make verify` after
+`summary.json` appears. Check missed backups, discarded updates and the cost of returning
+to an old skill before selecting the next comparison.
 
 ## Research priorities
 
@@ -124,7 +118,11 @@ language path meeting both quality limits added 28.5% more weights. These were d
 [F97](llm-fundamentals/00097-branch-size/README.md) held the assignment fixed. The map led at 128
 on i/o, then trailed full by 0.02539 and 0.07298 bits per character at 512. Reversing words
 left the best smaller option at least 0.6785 behind. Frozen originals guaranteed that the old
-probe losses stayed within the margin. Test access on short visits and use fresh text.
+probe losses stayed within the margin.
+[F99](llm-fundamentals/00099-lock-map/README.md) tested new stories. Storing 27 indices
+and 3,072 private values met both learning limits on i/o and r/s in both orders. Only Full
+passed on plain stories. Both Full and the small branch still lost over 0.03 on the average
+first return after each swap. Compare access with identical weights and different priors.
 
 Hold the conflict, starting checkpoint, examples and fork time fixed. First isolate capacity by giving each
 candidate the same routing decisions. Then let the network choose. Compare routing alone, a learned input

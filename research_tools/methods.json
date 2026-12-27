@@ -154,29 +154,37 @@
       "private weights",
       "cheap specialist",
       "symbol map",
-      "letter translation"
+      "letter translation",
+      "lock a letter map",
+      "stable permutation"
     ],
-    "inputs": "A parent Transformer, update rank and matched incoming text. Rank zero in fork selects the full trainable copy.",
-    "outputs": "A branch with trainable low-rank corrections or a full copy, plus a count of additional parameters.",
-    "evidence": "F27 found one of three low-rank paths met both quality limits. It required 28.5% extra weights. F97 learned an i/o exchange with 729 weights in both orders but met both acquisition tolerances in just one.",
-    "limits": "The implementation deep-copies the parent even for frozen layers. Count runtime memory separately from additional trainable parameters.",
+    "inputs": "A parent Transformer, a supplied training assignment and matched incoming text. For letter translation use space and a–z with a tied embedding. Record maps at 128, 144 and 160 and recent pre-update losses.",
+    "outputs": "A branch with low-rank corrections or a full copy, plus storage cost. A stable spelling map can become 27 indices with optional private biases and normalization values.",
+    "evidence": "F27 needed 28.5% extra weights for the one passing low-rank path. F97 learned i/o but passed one order. F99 locked all six maps correctly. The lock with 3,072 private parameters met both acquisition margins on four swaps.",
+    "limits": "F99 used one seed, frozen originals, a supplied assignment and 512 updates. Count the initial map, rate trials and full working copies separately from final private storage.",
     "code": [
       "llm-fundamentals/dev/private_path.py:fork",
       "llm-fundamentals/dev/private_path.py:additional",
       "llm-fundamentals/dev/branch_size.py:Branch",
       "llm-fundamentals/dev/branch_size.py:train",
-      "llm-fundamentals/dev/inspect_symbol_map.py:inspect"
+      "llm-fundamentals/dev/inspect_symbol_map.py:inspect",
+      "llm-fundamentals/dev/lock_map.py:choose_lock",
+      "llm-fundamentals/dev/lock_map.py:translated",
+      "llm-fundamentals/dev/lock_map.py:project",
+      "llm-fundamentals/dev/lock_map.py:first_returns"
     ],
     "negative": {
       "F27": "No tested private path met both quality limits inside the 10% weight budget.",
-      "F97": "Only full matched the targets on reversed words. Frozen originals guaranteed the four long retention checks."
+      "F97": "Only full matched the targets on reversed words. Frozen originals guaranteed the four long retention checks.",
+      "F99": "Only Full passed on plain text. With private vectors the mean cost on the first ordinary story exceeded 0.03 on all four swaps. Full also missed that access limit."
     },
     "related": {
       "private-parameter-vectors-and-a-limited-optimizer-cache": "Compare private vectors with low-rank corrections.",
       "context-dependent-command-adapter": "Test a change to the interface before growing the predictor.",
-      "copying-a-learner-under-conflict": "Measure the acquisition and retention gap to a full copy."
+      "copying-a-learner-under-conflict": "Measure the acquisition and retention gap to a full copy.",
+      "frozen-returns-and-relearning-curves": "Compare brief returns with long probes when both original predictors stay available."
     },
-    "next": "Test projection of a learned letter map onto discrete symbols. Separate the remaining domain shift from spelling."
+    "next": "Measure access before relearning. Can a causal router recover ordinary spelling faster without spending the improvement on unchanged text?"
   },
   "private-parameter-vectors-and-a-limited-optimizer-cache": {
     "aliases": [

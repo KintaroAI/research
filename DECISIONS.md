@@ -78,3 +78,13 @@ damage. Test a rolling backup against a live spare, charging both for storage. R
 extra cost of generated examinations if they distinguish benign learning from interference
 on fresh material better than the simpler incoming signal. A single returning passage and
 two fixed phases cannot settle either comparison.
+
+## Separate the cost of a spelling change from access to the old spelling
+
+**27 December 2026.** Use the locked map with private biases and normalization as a small
+baseline for letter swaps. [F99](llm-fundamentals/00099-lock-map/README.md) met the
+acquisition and long-probe limits in both orders on two exchanges. Keep the full branch
+as a control for changes in the text itself. It alone passed on plain stories. Require a
+short return check before adopting either path for continual learning. Both exceeded
+the 0.03 mean first-return margin on every swap. Revisit the small baseline when the
+assignment is learned or the spelling rule varies with context.
