@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Can changing vision break a frozen predictor? · vm-00482</title>
+<style>
+:root{--ink:#183440;--muted:#47616b;--teal:#006854;--rust:#963d18;--line:#cedcdb;--mono:ui-monospace,"Liberation Mono",monospace}
+*{box-sizing:border-box}body{margin:0;background:#eff3f4;font:15px/1.5 system-ui,sans-serif;color:var(--ink)}
+main{max-width:1100px;padding:30px 22px;margin:auto}
+section{background:white;border-radius:16px;border:1px solid var(--line);padding:20px 22px;margin:16px 0}
+h1,h2{line-height:1.13;letter-spacing:-.025em;margin:9px 0}
+h1{font-size:clamp(29px,4vw,42px)}h2{font-size:clamp(21px,3vw,26px)}
+.label{color:var(--teal);font:600 12px/1.4 var(--mono);text-transform:uppercase;letter-spacing:.08em}
+p{margin:10px 0;max-width:95ch}small,footer,.note{color:var(--muted);font-size:14px}
+.controls,.choices,.bar,.slider{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.controls,.bar{justify-content:space-between}.controls{margin:16px 0}
+button,select{color:inherit;font:inherit;cursor:pointer;border:1px solid #8ca2aa;background:white;border-radius:8px;padding:7px 10px;min-height:37px}
+button:hover,select:hover{border-color:var(--teal)}
+button[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:white}
+:focus-visible{outline:3px solid #d47532;outline-offset:1px}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}
+article{background:#eaf6f2;color:var(--teal);padding:14px 18px;border-radius:11px}article:first-child{background:#fff2e8;color:var(--rust)}
+strong{display:block;font:600 clamp(20px,3vw,29px)/1.25 var(--mono);margin:5px 0}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:14px 0}
+figure{margin:0;background:#f1f5f6;border-radius:10px;padding:11px 13px}
+figcaption{font-weight:600;margin-bottom:8px;line-height:1.2}
+canvas{width:100%;image-rendering:pixelated;display:block;aspect-ratio:1}
+.slider{margin-top:14px}input{flex:1;accent-color:var(--teal)}
+output{min-width:60px;font:600 16px var(--mono)}
+table{width:100%;text-align:right;font-variant-numeric:tabular-nums;border-collapse:collapse;font-size:14px}
+th,td{padding:8px 5px;border-bottom:1px solid var(--line)}th{color:var(--muted);font-weight:600}
+th:first-child,td:first-child{text-align:left}tr.now{background:#edf8f3}
+#rows button{padding:4px 7px;min-height:33px}.rust{color:var(--rust)}.teal{color:var(--teal)}
+details{border-top:1px solid var(--line);padding-top:14px;margin-top:14px}summary{cursor:pointer;font-weight:600;color:var(--teal)}
+@media(max-width:830px){main{padding:20px 14px}section{padding:16px}.extra{display:none}th,td{font-size:13px;padding:7px 4px}figure{padding:9px}article{padding:12px}figcaption{font-size:14px}.tiles{gap:8px}}
+@media(max-width:640px){main{padding:14px 9px}section{padding:14px 10px}body{font-size:14px}button,select{font-size:13px;padding:6px 7px}.note,small,footer{font-size:13px}
+.controls,.choices,.bar{gap:6px}.tiles{grid-template-columns:repeat(2,1fr);gap:6px}figure{padding:7px}figcaption{font-size:12px;min-height:2.4em;margin-bottom:4px}.cards{grid-template-columns:1fr;gap:6px}article{padding:10px}
+th,td{font-size:12px;padding:7px 3px}#rows button{font-size:12px;padding:4px 3px}
+.wide{display:none}strong{font-size:20px}
+}
+@media(max-width:370px){th,td,#rows button{font-size:11px}.label{font-size:11px}}
+</style></head>
+<body><main>
+<div class="label">Visual–motor agent &nbsp; / &nbsp; vm-00482</div>
+<h1>Can changing vision break a frozen predictor?</h1>
+<p>One Transformer learned letter shifts and moving discs. Its weights stay fixed. We swap in an encoder, decoder or both after they trained on cursor boards. Watch the same forecast change as the visual interface changes.</p>
+<div class="controls"><div class="choices">
+<button data-world="Discs">Moving discs</button><button data-world="A">Letter shifts</button></div>
+<label>Cursor updates <select id="step"><option value="500">500</option><option value="3000">3,000</option><option value="20000">20,000</option></select></label></div>
+<section>
+<div class="label">01 &nbsp; / &nbsp; All open cases</div>
+<h2 id="title"></h2>
+<div class="choices"><button data-kind="Both">Both changed</button><button data-kind="Encoder">Encoder only</button><button data-kind="Decoder">Decoder only</button></div>
+<div id="scores" class="cards" aria-live="polite"></div>
+<p id="explain" class="note"></p>
+<table><thead><tr><th>Change</th><th>Updates</th><th>Forecast</th><th>True input<br>restored</th><th class="wide">Still<br>image</th><th class="extra">Lost</th><th class="extra">Gained</th></tr></thead>
+<tbody id="rows"></tbody></table>
+<p class="note">Forecasts use the preceding 24 frames. Reconstructions receive the correct future. Still repeats the last repainted observation. Lost and gained count individual targets against the original forecast. All percentages in this section use the entire probe.</p>
+</section>
+<section>
+<div class="label">02 &nbsp; / &nbsp; One example</div>
+<div class="bar"><h2 id="example"></h2><label>Open recording <select id="seed"><option>1001</option><option>3001</option><option>3002</option><option>3003</option></select></label></div>
+<div class="slider"><label for="time">Future frame</label><input id="time" type="range" min="1" max="8" value="8"><output id="h"></output><button id="reset">Scored frame</button></div>
+<p class="note" id="case"></p>
+<div class="tiles" id="tiles"></div>
+<details><summary>Which frames and weights are shown?</summary>
+<p>The original vision weights came from 80,000 updates on a balanced mix of Breakout, Discs and text. The new weights came from a clean cursor-board continuation. This also changed the training objective and optimizer. The Transformer checkpoint at tick 960,000 stays fixed throughout.</p>
+<p>Each recording contributes one illustration, always the first case. All panels at the selected future time refer to the same target. Scores above stay at +7 for A and +8 for Discs. Reconstruction checks what survives when vision alone receives the true answer.</p>
+</details>
+</section>
+<footer>Four open recordings · Frozen inference · No new training · All images and measurements embedded for offline use</footer>
+</main>
+<script>
+'use strict';
+const data=__RESULTS__;
+const frames=__FRAMES__;
+const el=k=>document.getElementById(k);
+let world='Discs',kind='Both',rev=0;
+const horizon=()=>world==='A'?7:8;
+const card=(label,old,now)=>'<article><b>'+label+' · Original → selected</b><strong>'+pct(old)+' → '+pct(now)+'</strong><small>'+now.paired.both.toLocaleString('en-US')+' retained · '+now.paired.lost.toLocaleString('en-US')+' lost · '+now.paired.gained.toLocaleString('en-US')+' gained</small></article>';
+const pct=row=>(100*row.hits/row.n).toFixed(2)+'%';
+const name=()=>kind+el('step').value;
+function draw(){
+ const token=++rev;
+ const h=+el('time').value;
+ const rec=el('seed').selectedIndex;
+ el('h').textContent='+'+h+' / 8';
+ const variant={Both:'Both changed',Encoder:'Encoder changed',Decoder:'Decoder changed'}[kind];
+ el('example').textContent=variant+' · '+Number(el('step').value).toLocaleString('en-US')+' updates';
+ el('case').textContent=(world==='A'?'The first grid at age zero. It changes at +7. This is the hardest age for the original predictor.':'The first Discs history, ending at tick 200.')+' The table above stays at +'+horizon()+'.';
+ const sources=[['Last observation','history'],['Truth','truth'],['Original forecast','Originalforecast'],['Selected forecast',name()+'forecast'],['Original reconstruction','Originaloptical'],['Selected reconstruction',name()+'optical']];
+ el('tiles').replaceChildren();
+ for(const [label,key] of sources){
+   const fig=document.createElement('figure');
+   const caption=document.createElement('figcaption');
+   caption.textContent=label;if(key===name()+'forecast')caption.className='rust';if(key===name()+'optical')caption.className='teal';
+   const cv=document.createElement('canvas');cv.width=64;cv.height=64;cv.setAttribute('aria-label',label);
+   fig.append(caption,cv);el('tiles').append(fig);
+   const image=new Image();
+   image.onload=()=>{if(token===rev){cv.getContext('2d').drawImage(image,64*(key==='history'?23:h-1),64*rec,64,64,0,0,64,64);cv.dataset.ready='1'}};
+   image.src=frames[world][key];
+ }
+}
+function render(){
+ const rows=data[world].arms,prior=rows.Original,current=rows[name()];
+ for(const b of document.querySelectorAll('[data-world]'))b.setAttribute('aria-pressed',String(b.dataset.world===world));
+ for(const b of document.querySelectorAll('[data-kind]'))b.setAttribute('aria-pressed',String(b.dataset.kind===kind));
+ el('title').textContent=world==='A'?'Correct letters at +7 · 14,336 cells':'Food centers within two pixels at +8 · 2,048 discs';
+ el('scores').innerHTML=card('Forecast',prior.forecast,current.forecast)+card('Reconstruction',prior.optical,current.optical);
+ const f=current.forecast;
+ const extra=world==='A'?f.clear+' clear and correct letters. '+f.pages+' fully correct pages out of 896.':f.missing+' food discs without a positive match in the search area. '+f.centre+' food hits by the alternate center rule.';
+ el('explain').textContent='Selected forecast · '+f.hits.toLocaleString('en-US')+' hits. '+extra;
+ el('rows').innerHTML=Object.entries(rows).map(([k,r])=>{
+   const key=k.replace(/[0-9]/g,''),step=k.slice(key.length),a=r.forecast;
+   const label=step?'<button data-arm="'+key+'" data-t="'+step+'" aria-label="'+key+' at '+step+'" aria-pressed="'+(name()===k)+'">'+key+'</button>':'Original';
+   return '<tr class="'+(name()===k?'now':'')+'"><td>'+label+'</td><td>'+(step?Number(step).toLocaleString('en-US'):'0')+'</td><td>'+pct(a)+'</td><td>'+pct(r.optical)+'</td><td class="wide">'+pct(r.still)+'</td><td class="extra">'+a.paired.lost+'</td><td class="extra">'+a.paired.gained+'</td></tr>';
+ }).join('');
+ for(const b of el('rows').querySelectorAll('button'))b.onclick=()=>{kind=b.dataset.arm;el('step').value=b.dataset.t;render();el('rows').querySelector('[aria-pressed=true]').focus({preventScroll:true})};
+ draw();
+}
+for(const b of document.querySelectorAll('[data-world]'))b.onclick=()=>{world=b.dataset.world;el('time').value=horizon();render()};
+for(const b of document.querySelectorAll('[data-kind]'))b.onclick=()=>{kind=b.dataset.kind;render()};
+el('seed').onchange=draw;el('time').oninput=draw;el('step').onchange=render;
+el('reset').onclick=()=>{el('time').value=horizon();draw()};
+render();
+</script></body></html>
