@@ -6,7 +6,7 @@ Topographic map formation via temporal correlation — neurons that fire togethe
 
 - **`dev/`** — Active development (work here)
 - **`NNNNN-experiment-name/`** — Archived experiment snapshots with README documenting results
-- Experiments use `ts-NNNNN` naming. Latest · ts-00032 · Complete. Receivers rejected 126/128 false links on the original tasks. A shared rhythm fooled all 64 in a separate test.
+- Experiments use `ts-NNNNN` naming. Latest · ts-00033 · Running. Do candidate links help beyond what overall activity predicts?
 
 ## Setup & Run
 
