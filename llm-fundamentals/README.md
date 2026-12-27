@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-27)** · 90 experiments through [00089](00089-parent-returns/README.md). Planned. Compare a returning parent with a frozen snapshot that skips or redirects updates on fresh stories and conflicting spelling.
+**State (2026-12-27)** · 91 experiments through [00090](00090-personal-alarm/README.md). Planned. Compare sustained warnings against each winner’s previous errors on familiar text, ordinary stories and conflicting spelling.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -262,6 +262,7 @@ pip install torch numpy
 | [00087-smaller-shifts](./00087-smaller-shifts/) | Complete | Only two of ten damaging runs triggered the warning. Swapping i and o damaged both pairs without a single alarm. |
 | [00088-context-reset](./00088-context-reset/) | Planned | Separate context resets from switching experts and check intact words, uninterrupted text and abrupt jumps. |
 | [00089-parent-returns](./00089-parent-returns/) | Planned | Compare a returning parent with a frozen snapshot that skips or redirects updates on fresh stories and conflicting spelling. |
+| [00090-personal-alarm](./00090-personal-alarm/) | Planned | Compare sustained warnings against each winner’s previous errors on familiar text, ordinary stories and conflicting spelling. |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 
