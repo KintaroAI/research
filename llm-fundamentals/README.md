@@ -228,7 +228,7 @@ pip install torch numpy
 | [00053-long-absence](./00053-long-absence/) | Complete | After 6,656 updates away, the pair kept the first skill in both orders. Learning on the better branch helped most on the new skill when the first returned. |
 | [00054-tree-after-learning](./00054-tree-after-learning/) | Complete | Giving both systems the same count tree narrowed the advantage of two Transformers by about 82%. The pair still helped on all eight comparisons. |
 | [00055-cold-start](./00055-cold-start/) | Running | Can a random learner discover a second branch in a single pass through each text? |
-| [00056-prune-counts](./00056-prune-counts/) | Running | Can rare branches be removed to keep only a tenth of the array storage without much loss? |
+| [00056-prune-counts](./00056-prune-counts/) | Complete | Keeping contexts seen at least 29 times fit the budget. Dropping the rest cost 0.141 bits per character and missed the target. |
 | [00057-branch-value](./00057-branch-value/) | Running | At a tenth of the original memory, compare storing frequent contexts with storing those that most change the prediction. |
 
 ## Improvement Ideas: Encouraging Delayed Generalization

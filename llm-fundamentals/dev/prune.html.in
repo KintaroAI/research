@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How much can the count tree forget? · F00056</title>
+<style>
+:root{--ink:#112e34;--fg:#164143;--muted:#4a6568;--aqua:#0c7971;--paper:#f3f1ea;--card:#fffefa;--line:#d8e0db;--pale:#e8f4f0;--loss:#ab3925;--ochre:#ffd68c}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink);font-variant-numeric:tabular-nums}
+main{max-width:1180px;margin:auto;padding:24px 26px}header,.card{border-radius:16px}header{padding:24px 27px;background:var(--ink);color:white}.kicker,label,.tag,.cap{font-size:11px;letter-spacing:.1em;text-transform:uppercase;font-weight:700}
+header .kicker{color:var(--ochre)}h1,h2,h3,p{margin:0}h1{font:normal clamp(31px,4vw,48px)/1.09 Georgia,serif;letter-spacing:-.025em;margin:10px 0}header p{max-width:830px;color:#dceae6;font-size:16px}header b{color:var(--ochre)}
+.controls,.stats,.two{display:grid;gap:14px}.controls{grid-template-columns:1fr 1fr 1fr;margin:18px 0 14px}label{color:var(--muted);min-width:0}select{display:block;width:100%;margin-top:5px;line-height:1.3;font-family:inherit;font-size:15px;font-weight:600;padding:11px 9px;color:var(--fg);background:var(--card);border:1px solid #9db3b0;border-radius:9px}
+:focus-visible{outline:3px solid #bc6e00;outline-offset:2px}.stats{grid-template-columns:1fr 1fr 1fr;margin:12px 0}.card{background:var(--card);border:1px solid var(--line);padding:17px 19px;min-width:0}.minor,footer{font-size:13px;color:var(--muted)}.stats .card{padding:12px 18px}.cap{color:var(--muted);display:block}.stat{font-size:clamp(22px,2.5vw,30px);font-weight:650;display:block;margin:2px 0;letter-spacing:-.04em}.bad{color:var(--loss)}.good{color:var(--aqua)}
+.two{grid-template-columns:1.08fr 1fr;margin-bottom:14px}h2{font-size:19px;letter-spacing:-.02em;margin:0 0 4px}h3{font-size:15px}table{border-collapse:collapse;font-size:14px;white-space:nowrap;width:100%;margin-top:6px}th,td{text-align:right;border-bottom:1px solid var(--line);padding:8px 6px}th{font-size:12px;color:var(--muted);font-weight:600}th:first-child,td:first-child{text-align:left}tr:last-child td{border:0}.chosen{background:var(--pale)}.chosen td:first-child{box-shadow:inset 3px 0 var(--aqua);font-weight:650}.scroll{overflow-x:auto}.note{margin:10px 0 0}.special td:first-child{font-weight:700}.special{background:#fff2d8}.key{display:inline-block;vertical-align:middle;width:10px;height:10px;border-radius:2px;margin:0 4px 2px}.base,.bar.before{background:#89a3ad}.cut,.bar.after{background:var(--aqua)}
+.tracks{margin-top:13px}.track{display:grid;grid-template-columns:1.3em auto 4.4em 4.4em;align-items:center;gap:7px;font-size:13px;margin-bottom:4px}.track span:not(:first-child){text-align:right}.bar{display:block;height:7px;min-width:0;border-radius:0 2px 2px 0}.bar.after{margin-top:1px}.line{background:#eef1ee}.bar.before{opacity:.85}.rule{border-top:1px solid var(--line);margin:10px 0;padding-top:10px}.details{display:flex;justify-content:space-between;gap:12px}.details b{font-size:17px;color:var(--fg)}.details .minor:first-child{flex:1}.u{font-weight:600}footer{padding:8px 4px 18px}footer p+p{margin-top:8px}
+@media(max-width:970px){.two{grid-template-columns:1fr}.stats .card{padding:11px 13px}.controls,.stats{gap:9px}}
+@media(max-width:700px){main{padding:12px}header,.card{padding:15px}.controls,.stats{grid-template-columns:1fr}.stats .card{display:grid;grid-template-columns:1fr auto;align-items:center;gap:2px 12px}.stats .minor{grid-column:1/-1}.stat{font-size:22px}table{font-size:13px}td,th{padding:8px 4px}.track{gap:4px}.details{flex-wrap:wrap}.card{border-radius:12px}}
+@media(max-width:420px){
+ .compare tr>:nth-child(3){display:none}
+ .stats .card:nth-child(2){display:block}
+ table,th{font-size:12px}td,th{padding:8px 3px}
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="kicker">F00056 &nbsp; / &nbsp; Frozen text predictions</div>
+<h1>How much can the count tree forget?</h1>
+<p id="headline"></p>
+</header>
+<div class="controls">
+<label>Predictor<select id="arm"><option value="Tree">Tree only</option><option value="SG">Tree + pair · Shakespeare first</option><option value="GS">Tree + pair · Stories first</option></select></label>
+<label>Open test<select id="probe"><option value="pooled">All four tests</option><option value="old-S">Original Shakespeare</option><option value="old-G">Original stories</option><option value="end-S">Later Shakespeare</option><option value="end-G">Later stories</option></select></label>
+<label>Compare with full tree<select id="kind"><option value="selected">≥29 · budget choice</option><option value="short">Depth 4 · size control</option><option value="min2">≥2 · diagnostic</option><option value="min4">≥4 · diagnostic</option><option value="min8">≥8 · diagnostic</option></select></label>
+</div>
+<div class="stats" aria-live="polite">
+<div class="card"><span class="cap">Count storage</span><span class="stat" id="memory"></span><span class="minor" id="bytes"></span></div>
+<div class="card"><span class="cap">Bits per character</span><span class="stat" id="scores"></span><span class="minor" id="which"></span></div>
+<div class="card"><span class="cap">Change in loss</span><span class="stat" id="diff"></span><span class="minor" id="limit"></span></div>
+</div>
+<div class="two">
+<section class="card">
+<h2>The price of smaller tables</h2>
+<p class="minor">Each cutoff counts observations of a whole ending in training. Lower loss is better.</p>
+<div class="scroll"><table class="compare"><thead><tr><th>Kept endings</th><th>MiB</th><th>Retained</th><th>Loss</th><th>Change</th></tr></thead><tbody id="methods"></tbody></table></div>
+<p class="minor note" id="choice"></p>
+</section>
+<section class="card">
+<h2>Which endings suffer most?</h2>
+<p class="minor">How often did the exact eight characters before the answer appear in training?</p>
+<div class="scroll"><table><thead><tr><th>Seen</th><th>Targets</th><th>Full</th><th>Reduced</th><th>Change</th></tr></thead><tbody id="rare"></tbody></table></div>
+<p class="minor note" id="raretext"></p>
+</section>
+<section class="card">
+<h2>How far back can the tree look?</h2>
+<p class="minor">Share of targets by longest matching ending in characters. <span class="key base"></span>Full <span class="key cut"></span>Reduced</p>
+<div class="tracks" id="depth"></div>
+<div class="details rule" id="used"></div>
+</section>
+<section class="card">
+<h2>Where the bytes go</h2>
+<p class="minor">Each retained ending costs 13 bytes plus 12 per distinct next character. Zero characters denotes the root.</p>
+<div class="scroll"><table><thead><tr><th>Length</th><th>Endings</th><th>Successors</th><th>Bytes</th></tr></thead><tbody id="levels"></tbody></table></div>
+</section>
+</div>
+<footer>
+<p><b>Frozen forecasts.</b> The tree counted Tiny Shakespeare and GPT-4 TinyStories once. It combines up to eight characters of history with shorter endings, giving the shorter prediction weight eight times the number of distinct answers. A pair adds two frozen Transformers trained in the indicated order. Their predictions are weighted by past answers and together supply 25% of the final probability. The tree supplies 75%.</p>
+<p><b>Reading the panels.</b> The all-test loss gives each test equal weight. The frequency and depth panels count each target once, so original tests contribute twice as much as later tests. Every test scores the final 121 targets in each row of 129 characters. Only letters and space are possible answers.</p>
+<p><b>Storage.</b> The budget covers packed count arrays only. Add 4.29 MiB of neural weights for either pair. The original tree still had to be built in full. No training or timing measurements took place here. All four tests are familiar open passages.</p>
+</footer>
+</main>
+<script>
+'use strict';
+const data=/*DATA*/;
+const $=id=>document.getElementById(id), integer=v=>v.toLocaleString('en-US'), pct=v=>(v*100).toFixed(2)+'%', mib=v=>(v/1048576).toFixed(2);
+const delta=v=>(v>0?'+':'')+v.toFixed(5);
+const names={full:'Full',min2:'≥2',min4:'≥4',min8:'≥8',selected:'≥29 · chosen',short:'Depth 4'};
+const groups={zero:'Never',one:'Once',two_three:'2–3',four_seven:'4–7',eight_plus:'≥8'};
+const pick=data.selection;
+$('headline').innerHTML='Keeping endings seen at least '+pick.cutoff+' times cut storage from <b>'+mib(pick.full)+' to '+mib(pick.selected_bytes)+' MiB</b>. The smaller tree missed '+data.decision.failures.length+' of 15 quality limits, even with help from two Transformers.';
+$('choice').textContent='The '+integer(pick.budget)+' byte cap required ≥'+pick.cutoff+' observations. At ≥'+(pick.cutoff-1)+' the tree still used '+integer(pick.previous_bytes)+' bytes. Depth '+pick.depth+' is the deepest complete tree that fits. The other cutoffs are diagnostics. Keeping endings seen four times or more fit the quality limits at 36.38% of the original size.';
+function draw(){
+ const k=$('kind').value,a=$('arm').value,t=$('probe').value,all=t==='pooled';
+ const score=r=>all?r.mean[a]:r.probes[t][a], base=data.results.full, alt=data.results[k];
+ const sizes=data.sizes[k], u=base.usage[t], v=alt.usage[t];
+ const cost=score(alt)-score(base), lim=all ? 0.03 : 0.05;
+ $('memory').textContent=mib(sizes.size)+' MiB';
+ $('bytes').textContent=integer(sizes.size)+' bytes · '+pct(sizes.size/pick.full)+' kept';
+ $('scores').textContent=score(base).toFixed(5)+' → '+score(alt).toFixed(5);
+ $('which').textContent=all?'Equal weight on each test':integer(v.n)+' scored targets';
+ $('diff').textContent=delta(cost);
+ $('diff').className='stat '+(cost>lim?'bad':'good');
+ $('limit').textContent=k==='selected'?(cost>lim?'Exceeds':'Within')+' the '+lim.toFixed(2)+(all?' mean limit':' individual limit'):'Reference only · outside decision';
+ $('methods').innerHTML=Object.entries(names).map(([key,name])=>{
+  const bytes=data.sizes[key].size, loss=score(data.results[key]);
+  return '<tr'+(k===key?' class="chosen"':'')+'><td>'+name+'</td><td>'+mib(bytes)+'</td><td>'+pct(bytes/pick.full)+'</td><td>'+loss.toFixed(5)+'</td><td>'+(key==='full'?'—':delta(loss-score(base)))+'</td></tr>';
+ }).join('');
+ $('rare').innerHTML=Object.entries(groups).map(([key,name])=>{
+  const b=u.buckets[key],c=v.buckets[key];
+  return '<tr'+(key==='one'?' class="special"':'')+'><td>'+name+'</td><td>'+integer(b.n)+'</td><td>'+b.loss[a].toFixed(5)+'</td><td>'+c.loss[a].toFixed(5)+'</td><td>'+delta(c.loss[a]-b.loss[a])+'</td></tr>';
+ }).join('');
+ const once=v.buckets.one;
+ $('raretext').textContent='The highlighted group was chosen in advance. Its longest match fell from eight characters to '+once.mean_depth.toFixed(2)+' on average. With no eight-character match, shorter endings can still be lost.';
+ $('depth').innerHTML=v.depth.map((x,i)=>{
+  const l=u.depth[i]/u.n,r=x/v.n;
+  return '<div class="track"><span>'+i+'</span><div class="line"><div class="bar before" style="width:'+pct(l)+'"></div><div class="bar after" style="width:'+pct(r)+'"></div></div><span title="'+integer(u.depth[i])+'">'+pct(l)+'</span><span class="u" title="'+integer(x)+'">'+pct(r)+'</span></div>';
+ }).join('');
+ $('used').innerHTML='<span class="minor">Shorter match on<br><b>'+integer(v.shortened)+' / '+integer(v.n)+'</b></span><span class="minor">Mean length<br><b>'+u.mean_depth.toFixed(2)+' → '+v.mean_depth.toFixed(2)+'</b></span>';
+ $('levels').innerHTML=sizes.levels.map(row=>'<tr><td>'+row.depth+'</td><td>'+integer(row.contexts)+'</td><td>'+integer(row.successors)+'</td><td>'+integer(row.size)+'</td></tr>').join('')+'<tr class="chosen"><td>Total</td><td>'+integer(sizes.contexts)+'</td><td>'+integer(sizes.successors)+'</td><td>'+integer(sizes.size)+'</td></tr>';
+}
+document.querySelectorAll('select').forEach(el=>el.addEventListener('change',draw));draw();
+</script>
+</body>
+</html>
