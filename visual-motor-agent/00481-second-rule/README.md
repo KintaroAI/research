@@ -1,6 +1,6 @@
 # 00481 · Can the adapter learn a vertical reversal while retaining the horizontal one?
 
-**Complete, pending tag · 2026-12-26.** [Plan](../tasks/00496-second-rule.md) · [Reproduce](Makefile)
+**Complete · 2026-12-26.** Source `exp/vm-00481` · [Plan](../tasks/00496-second-rule.md) · [Reproduce](Makefile)
 
 **The adapter learned A's vertical reversal by update 338 and kept B's horizontal reversal for all 2,000 updates without replay.** It predicted 28,082 of 28,118 conflicting commands correctly under both rules, matching the frozen model with correct commands supplied. The older rule showed interference in its scores. Its horizontal winning margins shrank by roughly 80%.
 
@@ -69,6 +69,8 @@ A gained 45 solves and lost none. B gained and lost none. Every saved final plan
 ## Reproduction
 
 Run `make test run OUT=/tmp/vm481-copy` here with vm451, vm465, vm469, vm476 and vm480 available. The first process evaluates the supplied and starting mappings under the new controls. A second process trains the adapter and measures the result. The separate processes keep the planner's precision settings out of training. [Experiment code](../dev/navsecond.py) · [Adapter](../dev/navadapter.py) · [Independent CPU checks](../dev/navsecond_verify.py) · [Configuration](/home/user/data/research/visual-motor-agent/exp_00481/config.json) · [All weights and scores](/home/user/data/research/visual-motor-agent/exp_00481/training.npz) · [Baseline](/home/user/data/research/visual-motor-agent/exp_00481/baseline/summary.json) · [Hashes](/home/user/data/research/visual-motor-agent/exp_00481/SHA256RESULT)
+
+A [clean copy of the tag](/home/user/data/research/visual-motor-agent/exp_00481/tag-verification.log) passed 139 tests, the media tests and independent CPU checks. It reproduced the experiment, scores, viewer, chart and video byte for byte.
 
 ## Next
 
