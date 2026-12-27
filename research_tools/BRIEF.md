@@ -21,7 +21,7 @@ F = language, S = sorting, C = columns, V = visual motor. Each finding holds in 
 - **Preserving skills in shared weights** Match random update density. Random 10% beat salience on letters with full inference (V403).
 - **Specialist selection** Score all frozen candidates on recent history. Letter accuracy rose from 5% to 75% with different routing (V391).
 - **Allocating training** Separate who predicts from who learns. Over 98% correct assignment still lost to freezing (F40).
-- **Capacity and growth** Compare scheduled copies against surprise. The alarm missed damaging spelling changes in both orders (F87).
+- **Capacity and growth** Save before damage. Scheduled forks at 16 protected four spelling changes, forks at 80 missed all four (F96).
 - **Learning during play** Measure acquisition and retention separately. A moving teacher reduced initial wins but preserved more (V431).
 - **Actions and consequences** Test imposed and chosen commands. Perfect self-chosen routes hid worse random-action forecasts (V469).
 - **Planning with imagined outcomes** Check false arrivals and repeated states. Every timeout revisited a state (V475).

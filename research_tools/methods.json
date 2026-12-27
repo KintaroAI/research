@@ -11,25 +11,29 @@
     ],
     "inputs": "Two predictors, their optimizer states and update counts, forecast weights and four completed excerpts of pre-update losses.",
     "outputs": "A third independent learner with its parent's optimizer history and a share of the parent's forecast weight.",
-    "evidence": "F82 raised the copy's share from 8 to 498 of 512 updates in one failed order. In F85 the copy took 6,136 of 6,144 updates in both orders.",
-    "limits": "These were permanent copies. Update share alone cannot show that keeping the parent improves routing. third_branch.tick can still update the parent. Exclude it from updates for a frozen trial.",
+    "evidence": "F82 raised the copy's share from 8 to 498 of 512 updates in one failed order. In F85 the copy took 6,136 of 6,144 updates in both orders. F96 scheduled backups at 16 held old cost below 0.007 in four spelling conflicts.",
+    "limits": "F96 covered one seed, two schedule phases and one returning story excerpt. Only the 128-update decision ran online. Use early_branch.train_copy to exclude the parent from training.",
     "code": [
       "llm-fundamentals/dev/copy_window.py:recent",
       "llm-fundamentals/dev/third_branch.py:clone_from",
       "llm-fundamentals/dev/third_branch.py:split_prior",
       "llm-fundamentals/dev/third_branch.py:three",
-      "llm-fundamentals/dev/third_branch.py:tick"
+      "llm-fundamentals/dev/third_branch.py:tick",
+      "llm-fundamentals/dev/early_branch.py:forked",
+      "llm-fundamentals/dev/early_branch.py:train_copy",
+      "llm-fundamentals/dev/return_access.py:first_return"
     ],
     "negative": {
       "F81": "Copying the most recent winner left the new learner nearly idle in the reverse order.",
-      "F85": "The two parent selection rules agreed on the second start, leaving their relative value unresolved."
+      "F85": "The two parent selection rules agreed on the second start, leaving their relative value unresolved.",
+      "F96": "Forks at excerpt 80 preserved already damaged parents. Phase 0 kept an extra learner on ordinary text."
     },
     "related": {
       "checking-whether-sharing-is-harmful": "Compare surprise-triggered trials with periodic trials on the missed i/o swap.",
       "self-generated-retention-tests": "Test whether removing the parent hurts on fixed samples from before the fork.",
       "pricing-a-private-path": "Compare with a cheaper branch at the same fork time."
     },
-    "next": "At 16, 32, 64 and 128 updates score both together, parent removed and copy removed. Check the first real return before relearning."
+    "next": "Vary the time of the change relative to the backup schedule. Charge for active copies and compare with an inactive rolling checkpoint."
   },
   "self-generated-retention-tests": {
     "aliases": [
@@ -46,22 +50,26 @@
     "inputs": "The old learner pair, the adapted pair and a fixed draw of 64 passages of 128 targets per old learner.",
     "outputs": "Largest increase in routed bits per character across the two generators. Samples are used only for scoring.",
     "evidence": "F94 caught all eight increases above 0.15 bits per character in both draws at 512 updates. F95 found none after shuffling each passage.",
-    "limits": "Both draws reused the same 18 histories. raw_losses fixes two generators and two predictors. For three predictors adapt the shape and router, converting raw losses from nats to bits before third_branch.three.",
+    "limits": "The F94 draws share 18 histories. raw_losses expects two predictors. F96 uses three with losses in bits and equal family weights on the generated examples.",
     "code": [
       "llm-fundamentals/dev/dream_check.py:sample",
       "llm-fundamentals/dev/dream_check.py:raw_losses",
       "llm-fundamentals/dev/dream_check.py:assess",
-      "llm-fundamentals/dev/dream_order.py:shuffle"
+      "llm-fundamentals/dev/dream_order.py:shuffle",
+      "llm-fundamentals/dev/early_branch.py:review",
+      "llm-fundamentals/dev/early_branch.py:decision",
+      "llm-fundamentals/dev/return_access.py:compare"
     ],
     "negative": {
       "F94": "The two draws gave one and three false alarms at 0.15. At 0.03 every case triggered.",
-      "F95": "Shuffled characters preserved counts but missed all eight severe losses."
+      "F95": "Shuffled characters preserved counts but missed all eight severe losses.",
+      "F96": "The exam missed all useful backups at 16 updates. Longer trials could keep extra copies on plain stories."
     },
     "related": {
       "copying-a-learner-under-conflict": "Use the same passages before and after removing a parent.",
       "frozen-returns-and-relearning-curves": "Validate early warnings against performance before any return practice."
     },
-    "next": "Check zero drift on an unchanged system. Test early warnings against later real losses while keeping the open probes out of the decision."
+    "next": "Compare decisions using generated evidence and incoming advantage alone across several fresh real returns."
   },
   "checking-whether-sharing-is-harmful": {
     "aliases": [

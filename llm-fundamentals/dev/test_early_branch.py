@@ -1,3 +1,4 @@
+import os
 import unittest
 
 import numpy as np
@@ -29,13 +30,38 @@ class EarlyTest(unittest.TestCase):
         self.assertEqual(eb.decision([scores(.03, 0)], scores(0,.4)), 'replace')
         self.assertEqual(eb.decision([scores(.01, 0),scores(.04, 0)], scores(0,.4)), 'keep')
 
+    def test_parent_mass(self):
+        for parent in (0, 1):
+            prior = eb.fork.split_prior(.17, parent)
+            weights = eb.merged(np.array(prior), parent)
+            np.testing.assert_array_equal(weights, [.83,.17])
+
+    def test_threshold_and_control(self):
+        generated = [dict(all=0., without_parent=.15, replace_parent=.2)]
+        incoming = dict(all=0., without_copy=.1, replace_copy=.02)
+        self.assertEqual(eb.decision(generated, incoming), 'keep')
+        self.assertEqual(eb.decision(generated, incoming, cutoff=.15), 'replace')
+        self.assertEqual(eb.decision(generated, incoming, fixed=True), 'release')
+
+    def test_reversal_criterion(self):
+        origin = {k:2.1 for k in (*eb.shifts.OLD, 'H')}
+        harmed = dict(origin, **{'old-S':3.})
+        item = dict(deployed=dict(probes=harmed), points={'32':dict(action='keep')},
+                    final={'return':dict(without_parent=3., all=2.)})
+        case = dict(forks=dict(p0=item), initial=origin, shared=dict(probes=harmed))
+        self.assertTrue(eb.primary(case))
+        item['points']['32']['action'] = 'release'
+        self.assertFalse(eb.primary(case))
+        item['deployed']['probes'] = origin
+        self.assertTrue(eb.primary(case))
+
     def test_guard(self):
         if not eb.torch.cuda.is_available():
             self.skipTest('needs CUDA')
         eb.te.configure()
-        state = eb.torch.load(
-                              eb.Path.home()/'data/research/llm-fundamentals/exp_00064/SG-winner.pt',
-                              map_location='cpu', weights_only=True)
+        default = eb.Path.home()/'data/research/llm-fundamentals/exp_00064'
+        path = eb.Path(os.environ.get('F96_BASE', default))/'SG-winner.pt'
+        state = eb.torch.load(path, map_location='cpu', weights_only=True)
         row = eb.torch.arange(129,device='cuda')
         for parent in (0,1):
             trial = eb.forked(state, parent)

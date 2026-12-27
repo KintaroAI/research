@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest (2026-12-27) · F00097 · The 729-weight letter map matched the full copy within 0.03 bits per character in one spelling swap and missed on reversal of the training order. F96 is testing when to preserve a parent. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest (2026-12-27) · F00097 · The 729-weight letter map matched the full copy within 0.03 bits per character in one spelling swap and missed on reversal of the training order. F96 protected four spelling conflicts with early scheduled copies but retained extra capacity on plain text. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 

@@ -9,14 +9,16 @@ questions with the date and answer. Record any change of direction in the decisi
 
 ## Can a generated examination identify a useful parent early?
 
-**First priority.** [F94](llm-fundamentals/00094-dream-check/README.md) caught all eight large losses
-at 512 updates. It flagged every case at the smaller cutoff. Can the same evidence predict the benefit
-of **keeping** the parent at 16, 32, 64 or 128 updates?
+**First priority.** [F96](llm-fundamentals/00096-early-branch/README.md) identified 0, 4, 9 and 10
+of ten backups that helped on the first returning story at 16, 32, 64 and 128 updates. At 128
+it kept two additional copies with little benefit on that passage. When the fork itself was
+late, even the saved parent had already drifted.
 
-At each checkpoint, remove the parent, then the copy, from the same routed system in separate evaluations.
-Compare gains on fixed generated passages with gains on the first real return before any relearning.
-Use real earlier examples only for independent evaluation. A parent that scores well alone yet fails to help
-the network points to a routing problem. [Temporary branching protocol](REUSABLE_PREDICTORS.md#1-temporary-branching)
+Can a stored checkpoint and the copy’s recent prediction gains match the exam at lower cost?
+The incoming-only check at 32 matched all 18 labels retrospectively. Test it prospectively
+on several disjoint passages per skill. Vary switch offsets and include benign changes
+with large incoming gains. Measure new learning after releasing a copy. The old open probes
+stay out of every decision. [Protocol](REUSABLE_PREDICTORS.md#1-temporary-branching)
 
 ## Which conflicts need more than a change of interface?
 

@@ -68,3 +68,13 @@ Both delay and unfamiliar layouts can affect apparent retention.
 After the [four priorities](REUSABLE_PREDICTORS.md#how-to-keep-the-goal-in-view), revisit the
 [extra teacher](MASKED_PREDICTION.md#does-the-extra-teacher-help-the-student) if a learned skill
 reliably degrades with time away and the existing teacher cannot preserve it in the student.
+
+## Preserve a pre-change checkpoint in the next comparison
+
+**27 December 2026.** Keep the [scheduled control](#test-temporary-branches-on-a-schedule-as-well-as-on-surprise).
+In [F96](llm-fundamentals/00096-early-branch/README.md) the alarm missed i/o twice. Saving after
+16 excerpts protected both spelling conflicts in both orders. At 80 the parent already showed
+damage. Test a rolling backup against a live spare, charging both for storage. Revisit the
+extra cost of generated examinations if they distinguish benign learning from interference
+on fresh material better than the simpler incoming signal. A single returning passage and
+two fixed phases cannot settle either comparison.

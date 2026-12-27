@@ -502,8 +502,11 @@ the real increase was 0.232. The generated estimates were 0.282 and 0.290. Shuff
 −0.116 [F95]. [Inspect the two versions](/home/user/data/research/2026-12-27/F00095.html).
 
 Both draws used the same 18 histories, mostly artificial spelling conflicts. Only two ordinary continuations
-had the needed checkpoints. No weights learned from the samples. Whether this detects damage early enough
-to intervene or helps as [replay](#synthetic-replay-from-image-patches) remains open.
+had the needed checkpoints. No weights learned from the samples. In a temporary branch, ask how
+much generated loss rises without the parent. At 16 updates this missed every useful backup
+on the first returning story excerpt [F96]. Check again after more learning and compare with a
+cheaper signal from incoming forecasts. Training by [replay](#synthetic-replay-from-image-patches)
+would test a different mechanism.
 
 ### Fact exposure, forgetting and savings
 
@@ -1385,7 +1388,12 @@ This cost 50% more parameters and forecasts. The second start did not distinguis
 rules. The alarm carried its history, while forecast weights started evenly on entry to the third stream.
 [Watch the same decisions side by side](/home/user/data/research/branch-playback-v1.html).
 
-[F96] is testing temporary branches against this permanent backup and a fixed schedule.
+**Save early, decide later** [F96]. Starting a temporary backup after 16 excerpts held old costs
+below 0.007 across four spelling conflicts. Starting after 80 left costs of 0.04661–0.15536.
+At the later fork the parent itself had already drifted. The surprise gate caught both a/e changes
+and missed both i/o changes. The decision at 128 kept excess capacity on plain stories.
+Compare against a decision using the copy's recent incoming advantage alone. Score before
+return practice and check that changing the number of router slots does not decide the outcome.
 
 ### Refusing poor matches and reserving a spare
 
@@ -1661,8 +1669,8 @@ replay [V481]. The older rule’s margins shrank after this one switch.
 The [reusable predictors plan](REUSABLE_PREDICTORS.md) sets the order and describes how to judge each test.
 
 1. [Temporary branching](REUSABLE_PREDICTORS.md#1-temporary-branching) combines [copying](#copying-a-learner-under-conflict)
-   with [self-generated examinations](#self-generated-retention-tests). Compare periodic trials with surprise
-   triggers and measure the parent's contribution at 16, 32, 64 and 128 updates [F82] [F85] [F87] [F94] [F95].
+   with [self-generated examinations](#self-generated-retention-tests). Compare the parent's generated exam
+   with the copy's recent advantage on fresh returns [F82] [F85] [F87] [F94] [F95] [F96].
 2. [Smallest necessary branch](REUSABLE_PREDICTORS.md#2-smallest-necessary-branch) compares an interface,
    private vectors, a layer and a whole predictor on the same conflicts [V481] [V295] [F27] [F97].
 3. [Learned connections](REUSABLE_PREDICTORS.md#3-learned-connections) combine the [rotating challenger](#slow-votes-and-fast-warnings)

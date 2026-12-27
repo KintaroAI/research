@@ -42,7 +42,8 @@ shuffle the cue order at fixed brightness. This combination is a proposal.
 
 1. Start with `./research tool temporary-branching`. The alias identifies **Copying a learner under
    conflict**. [F85](../llm-fundamentals/00085-second-window/README.md) tried a permanent copy. The
-   [temporary trial](../REUSABLE_PREDICTORS.md#1-temporary-branching) is still a proposal.
+   [temporary trial](../llm-fundamentals/00096-early-branch/README.md) protected skills with early
+   scheduled forks, but the rule at 128 kept excess capacity on ordinary stories.
 2. Use `./research find "catastrophic forgetting" --negative`. Read
    [F87](../llm-fundamentals/00087-smaller-shifts/README.md) for the missed change and
    [F94](../llm-fundamentals/00094-dream-check/README.md) for the false alarms. These findings motivate
@@ -51,11 +52,12 @@ shuffle the cue order at fixed brightness. This combination is a proposal.
    [the two-predictor scorer](../llm-fundamentals/dev/dream_check.py) and
    [the three-predictor router](../llm-fundamentals/dev/third_branch.py) before reusing them.
    The first checks a fixed array shape. The latter expects losses in bits. Check the conversion once
-   and compare identical predictions before measuring the effect of removing a parent. The existing
-   training function `tick` still allows the parent to win updates. Verify it stays frozen during a trial.
+   and compare identical predictions before measuring the effect of removing a parent. F96 uses
+   [train_copy](../llm-fundamentals/dev/early_branch.py) to exclude the frozen original from updates.
+   The earlier three-way `tick` can still update it.
 4. Follow the [open question](../OPEN_QUESTIONS.md#can-a-generated-examination-identify-a-useful-parent-early)
    into the [design skill](../.agents/skills/experiment-design/SKILL.md). Keep real old examples for
-   independent evaluation. The search results establish prior evidence and leave the new test open.
+   independent evaluation. Check on new passages before changing the decision clock.
 
 ## Reading the results
 

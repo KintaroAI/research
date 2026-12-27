@@ -12,16 +12,18 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-[F97](llm-fundamentals/00097-branch-size/README.md) learned the exact i/o permutation in the largest
-map coefficients by update 128 in both orders. The continuous 729-weight map met the full-copy
-tolerances at 512 in one order only. A promising follow-up is to test a discrete mapping on fresh
-excerpts, separating spelling from adaptation to new stories.
+[F96](llm-fundamentals/00096-early-branch/README.md) protected all four spelling conflicts when
+the backup started after 16 excerpts. Starting at 80 missed the 0.03 limit in all four.
+The 128-update rule kept unnecessary copies on plain text. A retrospective check using the
+copy’s incoming advantage alone at 32 identified 10/10 useful backups with 0/8 false alarms.
+Those forks share one returning passage. [F97](llm-fundamentals/00097-branch-size/README.md)
+learned the i/o permutation by 128, yet its small map met the 512-update target in just one order.
 
-[F96](llm-fundamentals/00096-early-branch/README.md) is running the
-[early branching trial](llm-fundamentals/tasks/00084-early-branch.md) on the 3090.
-The SG traces are in `/tmp/early96` and copied to `~/data/research/llm-fundamentals/exp_00096`.
-Monitor `/tmp/early96.log` for the GS confirmation. Verify both orders and update the first priority
-before starting a new experiment.
+**Next proposed test** · Compare the incoming-only decision at 32 against the generated exam
+and a stored checkpoint on fresh returns. Vary change timing relative to the save schedule.
+Include a shift that is easy to learn without forgetting. Track what early release sacrifices.
+For the parallel capacity follow-up, test discrete translation separately from domain adaptation.
+Use `./research tool temporary-branching` and `./research tool "symbol map"`.
 
 ## Research priorities
 
@@ -64,9 +66,12 @@ swapping **i** and **o** damaged old story predictions in both training orders w
 in 512 updates. [F94](llm-fundamentals/00094-dream-check/README.md) caught all eight large losses with
 generated passages at 512 updates, but flagged every case at the smaller cutoff.
 [F95](llm-fundamentals/00095-dream-order/README.md) missed all eight after shuffling the same letters.
-We still need an early test.
+[F96](llm-fundamentals/00096-early-branch/README.md) tested the first four
+clocks below and acted at 128. The decision at 64 identified nine of ten useful parents with
+no false alarms. Starting a backup in time was critical. The simpler copy-only signal needs a
+prospective comparison on several independent returns.
 
-### First comparison
+### First comparison and replication controls
 
 Use the same pretrained pairs and incoming excerpts across conditions. Include a familiar Shakespeare return,
 ordinary new stories, the previously detected **a/e** exchange and the missed **i/o** exchange. Start small

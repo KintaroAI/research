@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-27)** · 98 experiments through [00097](00097-branch-size/README.md). The 729-weight letter map matched the full copy within 0.03 bits per character in one spelling swap and missed on reversal of the training order. F96 is testing when to preserve a parent.
+**State (2026-12-27)** · 98 experiments through [00097](00097-branch-size/README.md). The 729-weight letter map matched the full copy within 0.03 bits per character in one spelling swap and missed on reversal of the training order. F96 protected four spelling conflicts with early scheduled copies but retained extra capacity on plain text.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -268,7 +268,7 @@ pip install torch numpy
 | [00093-accumulated-error](./00093-accumulated-error/) | Complete | Accumulating errors caught one i and o exchange at eight. Familiar text had already triggered the other order. No fixed cutoff separated the ordered control and that early hit. |
 | [00094-dream-check](./00094-dream-check/) | Complete | Self-generated passages caught all eight large losses in two draws, with one and three false alarms. At the smaller limit they flagged every path. |
 | [00095-dream-order](./00095-dream-order/) | Complete | Generated passages caught all eight large losses in both draws. Shuffling the same letters and spaces missed all eight. Smaller losses remain hard to classify. |
-| [00096-early-branch](./00096-early-branch/) | Running | Early generated exams, scheduled and surprise-triggered branches, and the first real return. |
+| [00096-early-branch](./00096-early-branch/) | Complete | Seed 2701, both orders and 512 excerpts. Forking at excerpt 16 held old costs below 0.007 on all four spelling changes. At 80 all four missed 0.03. The temporary policy also kept excess capacity on ordinary stories. |
 | [00097-branch-size](./00097-branch-size/) | Complete | Seed 2701, both orders, 512 excerpts each. The 729-weight map trailed the full copy on i/o by 0.02539 and 0.07298 bits per character. Only full passed both orders on all three streams. |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
