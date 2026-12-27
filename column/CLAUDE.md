@@ -1,6 +1,6 @@
 # Column
 
-Latest check (2026-12-27) · c/00029 · Complete. Recovery sped up to 4–12 scenes on all eight shifts. One noisy run still made 94 extra errors overall.
+Latest check (2026-12-27) · c/00030 · Running. Give a new receiver the same protection against its first error as a mature receiver. Keep the later rule unchanged.
 Self-organizing competitive categorization cell — a cortical minicolumn model.
 
 ## Repository Structure
