@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest (2026-12-27) · F00103 · Reconsidering the writer on every character changed the winner 3,134 times in 12,700 opportunities. Averaging two predictions beat choosing one on real Shakespeare. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest (2026-12-27) · F00104 · A frozen parent helped two writers predict real Shakespeare by 0.00986 bits per character. Masked readers found no improvement in writing. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 

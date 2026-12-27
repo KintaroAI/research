@@ -136,3 +136,13 @@ when a smaller collaboration improves both prediction and writing against
 continued single and averaging controls. Separate the value of averaging from
 competitive training first. Keep one output per prompt per reader when judging
 context to prevent repeated sampling patterns giving away the prompt.
+
+## Separate use of a message from its training benefit
+
+**27 December 2026.** In [F104](llm-fundamentals/00104-writing-together/README.md)
+muting a trained parent link cost 0.11448 bits per character. Adding that
+link over training without it saved only 0.00986. Both planned comparisons
+missed their prediction margins and neither improved writing. Keep a trained
+no-link control alongside the muted intervention. Continue to defer more tree
+levels until the connection demonstrates useful information transfer and
+a writing gain. The one-seed result leaves other ways to communicate open.

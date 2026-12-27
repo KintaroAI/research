@@ -67,8 +67,11 @@ similar average quality. [F103](llm-fundamentals/00103-writing-tree/README.md)
 then grew much smaller writers on one source. All four wrote, but only one
 child per pair beat its sibling on the continuations it won. Reconsidering
 every character gave only three understandable thoughts in 100 samples.
-Compare averaging with a calibrated single before another split. The
-two-source learning test from F102 remains open.
+[F104](llm-fundamentals/00104-writing-together/README.md)
+found that calibration recovered most of the averaging advantage. Passing
+the frozen parent's final hidden state to each child improved prediction
+mainly inside words. Test whether the parent can carry an earlier cue
+unavailable to the child. The two-source learning test from F102 remains open.
 
 Allow a new connection to start as a candidate before retiring an old one. Two alternatives
 that take turns may rarely fire together, so also compare their predictions on the same inputs.

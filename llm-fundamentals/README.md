@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-27)** · 104 experiments through [00103](00103-writing-tree/README.md). Reconsidering the writer on every character changed the winner 3,134 times in 12,700 opportunities. Averaging two predictions beat choosing one on real Shakespeare.
+**State (2026-12-27)** · 105 experiments through [00104](00104-writing-together/README.md). A frozen parent helped two writers predict real Shakespeare by 0.00986 bits per character. Masked readers found no improvement in writing.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -276,7 +276,7 @@ pip install torch numpy
 | [00101-frozen-tree](./00101-frozen-tree/) | Complete | F64 seed 2701, two orders, 4,096 updates each for Tree, Twins, Flat and Pair. All eight shifted children beat their siblings on unseen continuations. Flat saved 0.03559 and 0.04843 bits per character over Pair and beat Tree in both orders. No deeper split. |
 | [00102-flexible-routing](./00102-flexible-routing/) | Complete | Frozen F101 seed 2701, two orders, 2,048 fresh tests and 512 old probes each. Table 25 opened both pairs on 529 and 535 new tests, beat matched random checks by 0.01105 and 0.01060 bits per character and saved 17–20% of batch time. |
 | [00103-writing-tree](./00103-writing-tree/) | Complete | Seed 2701, five sizes at 16M characters. Grew one 69k writer to two and four at 32M. Reconsidering every character gave 3,134 changes and 3/100 samples with a coherent thought. Averaging both children reached 2.84469 bits per character against 2.88497 for the four-way tree choosing one. |
-| [00104-writing-together](./00104-writing-together/) | Running | Compare averaging under two training assignments and giving children the frozen parent’s hidden state. |
+| [00104-writing-together](./00104-writing-together/) | Complete | F103 seed 2701, six pairs through 32M training characters. Calibration closed most of the averaging gain. A frozen parent helped by 0.00986 bits per character against no link. One of 100 samples had an understandable thought. |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 

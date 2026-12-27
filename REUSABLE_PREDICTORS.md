@@ -12,16 +12,18 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-[F103](llm-fundamentals/00103-writing-tree/README.md) grew one small Shakespeare
-writer into two and four. Rechecking every character produced 3,134 changes,
-but the tree lost to the original on real text. Averaging both first-generation
-writers scored 2.84469 bits per character against 2.85791 for the continued
-single. The writing gain remains unproven. Stop at four leaves.
+[F104](llm-fundamentals/00104-writing-together/README.md) compared six pairs
+of small Shakespeare writers. The frozen parent helped prediction by 0.00986
+bits per character over no link. Most of the gain was inside words. Matching
+only the parent's last eight characters nearly recovered its full benefit.
+There was no writing gain. Keep the [F103](llm-fundamentals/00103-writing-tree/README.md)
+depth limit.
 
-**Next proposed test** · Compare that average with a single calibrated on
-development text and two writers trained on random assignments with the same
-counts. Test free writing with one version per prompt per reader. Start with
-`./research tool "writing together"`. The [F102](llm-fundamentals/00102-flexible-routing/README.md)
+**Next proposal** · Test whether a parent can supply a fact hidden from its
+children. Keep the last 32 characters identical across different earlier cues.
+Vary only that cue and check the predicted answer against a child alone,
+swapped messages and a full-context single. Hold out combinations. Start with
+`./research tool "parent messages"`. The [F102](llm-fundamentals/00102-flexible-routing/README.md)
 live two-source routing control, [F100](llm-fundamentals/00100-backup-access/README.md)
 backup deactivation and [pruning or sharing](BRANCHING.md#when-can-we-remove-or-share-a-predictor)
 remain open.

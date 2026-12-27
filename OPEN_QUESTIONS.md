@@ -7,16 +7,19 @@ also holds ideas that have yet to enter the plan.
 When a result changes an answer, link the report here and narrow the remaining question. Mark resolved
 questions with the date and answer. Record any change of direction in the decision history.
 
-## Does competitive training help writers cooperate?
+## Can a parent pass a missing fact to its children?
 
-[F103](llm-fundamentals/00103-writing-tree/README.md) found that the two-child
-average scored 2.84469 bits per character on actual Shakespeare. Choosing
-one of the two each character cost 2.86862. A single continued writer cost
-2.85791. Test the two-child average against a single tuned for confidence on
-development text and a count-matched random division of the same training rows.
-Does the benefit survive in masked writing judgments? Matching prompts needs
-fresh readers who see only one version of each prompt. Repeated versions let
-a simple positional comparison identify the right prompt without reading it.
+[F104](llm-fundamentals/00104-writing-together/README.md) followed the
+[F103](llm-fundamentals/00103-writing-tree/README.md) averaging result.
+Competition gained just 0.00312 bits per character over assigning rows
+at random. A frozen parent helped inside words. A child with the same
+history may learn to use the parent for spelling and ignore earlier context.
+
+**Proposed test** · Hide an earlier name or object from the child. Use matched
+suffixes of 32 characters and make that earlier cue determine the answer.
+Check whether swapping the parent cue switches the answer in both directions.
+Use a child alone and a full-context single. Withhold combinations to measure
+reuse. Keep one version per prompt per reader for any writing comparison.
 
 ## Can a cheap first choice preserve the four children's predictions?
 
