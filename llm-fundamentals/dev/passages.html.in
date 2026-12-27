@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>F00050 · How much can a rare ending tell us?</title>
+<style>
+:root{--ink:#202c38;--gray:#495e72;--soft:#eef1f4;--line:#d5dae0;--teal:#006e62;--copper:#934620;--paper:#fffefa}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font:16px/1.45 system-ui,sans-serif;background:#eeefed}
+main{max-width:1060px;margin:auto;padding:26px 16px}
+h1,h2,p{margin:0 0 .65rem}
+h1{font:normal clamp(2.1rem,5.5vw,3.4rem)/1.07 Georgia,serif;letter-spacing:-.04em}
+h2{font-size:1.18rem}
+.tag{font-size:.76em;letter-spacing:.13em;text-transform:uppercase;color:var(--teal);font-weight:700}
+small,.sub,footer{font-size:.89rem;color:var(--gray)}
+section{min-width:0;padding:18px;border-radius:14px;border:1px solid var(--line);background:var(--paper);margin-top:14px}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+nav,.steps{display:flex;align-items:center;flex-wrap:wrap;gap:8px 14px}
+button,select{max-width:100%;background:white;color:var(--ink);padding:8px 12px;border:1px solid #b1bec9;border-radius:8px;font:inherit;cursor:pointer}
+nav label{display:flex;flex-direction:column;font-size:.85em;color:var(--gray);gap:4px}
+button:hover,select:hover{border-color:var(--teal)}
+.stat{font:650 1.9rem/1.3 system-ui;font-variant-numeric:tabular-nums;color:var(--teal)}
+.bars{margin-top:.8rem}
+.bar{display:grid;grid-template-columns:7.2em auto 4.8em;align-items:center;gap:.5em;font-size:.91rem;margin:.44rem 0;font-variant-numeric:tabular-nums}
+.track{background:var(--soft);height:15px}
+.fill{background:#718395;height:100%}
+.r{text-align:right}
+.teal{color:var(--teal)}
+.copper{color:var(--copper)}
+input{width:100%;accent-color:var(--teal)}
+.strip{display:grid;grid-template-columns:repeat(32,minmax(0,1fr));margin-top:16px}
+.strip span{font:normal clamp(12px,2.05vw,20px) ui-monospace,monospace;text-align:center;padding:4px 0;cursor:pointer}
+.s{background:#e0efe8}.g{background:#f8e4d1}
+.strip .focus{background:var(--ink);color:white}
+.strip .change{box-shadow:inset 2px 0 #923e17}
+.example{display:flex;gap:.7em 1.5em;align-items:center;flex-wrap:wrap;background:var(--soft);border-radius:8px;padding:12px;margin:.6em 0}
+code{font:1.25rem ui-monospace,monospace}mark{background:var(--ink);color:white;padding:2px 5px;border-radius:3px}
+.scroll{overflow:auto}
+table{width:100%;border-collapse:collapse;text-align:right;font-size:.90rem;white-space:nowrap;font-variant-numeric:tabular-nums}
+td,th{padding:7px 10px;border-bottom:1px solid var(--line)}
+td:first-child,th:first-child{text-align:left;padding-left:0}
+td:last-child,th:last-child{padding-right:0}
+tr.selected{background:#e3f3ee}
+#branches td:first-child{font-family:ui-monospace,monospace}
+tfoot{font-weight:bold}
+summary{cursor:pointer;font-weight:650;margin:.6rem 0}
+footer{margin-top:1em}
+@media(max-width:760px){
+.duo{grid-template-columns:100%;gap:0}
+main{padding:16px 9px}section{padding:12px}
+body{font-size:15px}select,button{padding:7px}
+.bar{grid-template-columns:6.8em auto 4.4em;gap:.25em;font-size:.84rem}
+td,th{padding:5px 7px}
+}
+</style>
+<main>
+<p class="tag">F00050 · Frozen prediction on other passages</p>
+<h1>How much can a rare ending tell us?</h1>
+<p>Two trees count the same letters. Both can read the last eight characters. The cautious tree trusts shorter endings more when the longer ending has little evidence.</p>
+<nav>
+<label>Test passages<select id="stage"><option value="primary">Primary · 32,768 per source</option><option value="tail">Confirmation · 12,288 per source</option></select></label>
+<label>Visit scale<select id="scale"><option>512</option><option>64</option></select></label>
+<label>First source<select id="first"><option value="S">Shakespeare</option><option value="G">TinyStories</option></select></label>
+</nav>
+<div class="duo">
+<section>
+<h2>Whole stream</h2>
+<div class="stat" id="gain"></div>
+<div id="lead" class="sub"></div>
+<div class="bars" id="full"></div>
+</section>
+<section>
+<h2>First eight after each switch</h2>
+<div id="cost" class="stat copper"></div>
+<div id="events" class="sub"></div>
+<div class="bars" id="early"></div>
+</section>
+</div>
+<small>Mean bits per character. Shorter bars indicate better predictions. Both charts use the same scale. The Transformer is a separate reference.</small>
+<section>
+<h2>Follow a single prediction</h2>
+<p id="model">At each depth, <b>D</b> counts the different next characters seen after this ending. The ordinary tree gives its shorter prediction weight D. The cautious tree uses <b>8D, eight times that number</b>. Both trees stop at eight characters.</p>
+<div class="steps"><button id="prev" aria-label="Previous switch">←</button><b id="sample"></b><button id="next" aria-label="Next switch">→</button><span class="sub" id="where"></span></div>
+<div class="strip" id="sequence"></div>
+<input id="cursor" type="range" min="0" max="31" value="8" aria-label="Character to inspect">
+<small>Use the slider or select a letter. Green marks Shakespeare and peach marks TinyStories. Dots are spaces. The line at position nine marks the selected change. Only the first eight complete switch windows are shown.</small>
+<div class="example" id="point" aria-live="polite"></div>
+<div class="scroll" id="branches"></div>
+<p id="check" class="sub"></p>
+<details><summary>How to read the counts</summary>
+<p>The first row uses every training target. For each longer ending, add the count of the highlighted answer to the shorter prediction's probability times its weight. Divide by the sum of observations and that weight. With no observations, keep the shorter prediction unchanged.</p>
+<p>The tree starts with equal chances for 27 characters. The highlighted answer is used here to read its predicted probability after the forecast. The two trees share all counts. Neither learns during this test.</p>
+</details>
+</section>
+<section>
+<h2>Scores by passage and source</h2>
+<div id="table" class="scroll"></div>
+<p class="sub" id="rule"></p>
+<details><summary>What the reference systems can see</summary>
+<p>Pair keeps the 20,000-network bank after Shakespeare and again after TinyStories. Hybrid replaces the earlier copy with pooled counts for four-character endings. Each mixes probabilities using earlier errors. All predictors trained on the same two source texts.</p>
+<p>Joint is a Transformer trained with alternating batches. Its context ranges from 8 to 128 characters. Joint 256 uses the original output probabilities. Joint 27 restricts those same logits to lowercase letters and spaces.</p>
+<p>Each tree uses 37.04 MiB of packed counts. The neural pair uses 603.88 MiB, Hybrid 360.73 MiB and Joint 2.14 MiB. Training passes differ. The same positions appear in both mirrored arrangements, so the orders share evidence.</p>
+</details>
+</section>
+<footer>Open development material · No model updates · Each stream begins with eight unscored characters · Source labels are used for reporting only. The abrupt joins can split words. This test measures prediction of the next character in two familiar kinds of writing.</footer>
+</main>
+<script>
+const report=/*REPORT*/, $=id=>document.getElementById(id);
+const arms=['8D','D','Pair','Hybrid','Joint256','Joint27'];
+const names=['Cautious 8D','Ordinary D','Pair','Hybrid','Joint 256','Joint 27'];
+const dataset=['Shakespeare','TinyStories'];
+const fmt=(n,d=4)=>n.toFixed(d), count=n=>n.toLocaleString('en-US'), pct=p=>p<.0001?(100*p).toPrecision(3)+'%':(100*p).toFixed(2)+'%';
+let current,example=0;
+if(!report.cases.tail)$('stage').lastElementChild.remove();
+function bars(id,row){
+ const ceiling=Math.ceil(Math.max(...arms.map(k=>Math.max(current.all[k],current.early[k]))));
+ $(id).innerHTML=arms.map((a,j)=>{
+ const color=j===0?'#006e62':j===5?'#934620':'#718395';
+ return '<div class="bar"><span>'+names[j]+'</span><div class="track"><div class="fill" style="background:'+color+';width:'+(row[a]/ceiling*100)+'%"></div></div><div class="r">'+fmt(row[a])+'</div></div>';
+ }).join('');
+}
+function choose(){
+ const test=$('stage').value, data=report.cases[test], key=$('scale').value+'-'+$('first').value;
+ current=data[key];
+ $('gain').textContent=fmt(Math.abs(current.gain),5)+(current.gain>0?' saved':' extra');
+ $('lead').textContent='Cautious tree versus the better of Pair and Hybrid across '+count(current.all.n)+' targets.';
+ const e=current.early, gap=e['8D']-e.Joint27;
+ $('cost').textContent=fmt(Math.abs(gap),5)+(gap>0?' extra':' saved');
+ $('events').textContent='Cautious tree versus Joint 27 across '+count(e.n)+' targets at '+count(current.switches)+' switches.';
+ bars('full',current.all);bars('early',e);
+ const rows=Object.entries(data).map(([k,v])=>[k,v.all,k===key]);
+ rows.push(['Selected · S only',current.S],['Selected · G only',current.G]);
+ $('table').innerHTML='<table><thead><tr><th>Condition</th><th>Targets</th>'+names.map(a=>'<th>'+a+'</th>').join('')+'</tr></thead><tbody>'+
+ rows.map(([k,v,hi])=>'<tr class="'+(hi?'selected':'')+'"><td>'+k+'</td><td>'+count(v.n)+'</td>'+arms.map(a=>'<td>'+fmt(v[a],5)+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
+ $('rule').textContent='S means Shakespeare and G means TinyStories. The first two rows use uninterrupted text. Mixed rows show the visit scale and first source. '+
+ (test==='primary'?'For the primary test the tree must save 0.02 versus the better memory in both long streams and finish within 0.02 or ahead in both short streams.':'These shorter passages check if both long margins stay positive. They do not enter the primary decision.');
+ example=0; selectSample(0);
+}
+function selectSample(delta){
+ const n=current.samples.length;example=(example+delta+n)%n;
+ const d=current.samples[example];
+ $('sample').textContent='Switch '+(example+1)+' of '+n;
+ $('where').textContent=dataset[d.source[7]]+' → '+dataset[d.source[8]]+' · character '+count(d.position);
+ $('cursor').value=8;
+ inspect();
+}
+function inspect(){
+ const i=Number($('cursor').value), d=current.samples[example], text=d.text.replaceAll(' ','·');
+ $('sequence').innerHTML=[...text.slice(8)].map((c,j)=>'<span data-at="'+j+'" class="'+(d.source[j]?'g':'s')+(j===8?' change':'')+(j===i?' focus':'')+'">'+c+'</span>').join('');
+ const x=text.slice(i,i+8), y=text[i+8];
+ $('point').innerHTML='<div><b>'+dataset[d.source[i]]+' · '+count(d.position+i-8)+'</b><br><code>'+x+'<mark>'+y+'</mark></code></div><div>Ordinary D<br><b>'+pct(2**(-d.D[i]))+'</b></div><div class="teal">Cautious 8D<br><b>'+pct(2**(-d['8D'][i]))+'</b></div><div class="copper">Joint 27 · '+d.history[i]+' inputs<br><b>'+pct(2**(-d.Joint27[i]))+'</b></div>';
+ let p=1/27,q=p;
+ const body=d.terms[i].map(([total,distinct,hits],j)=>{
+ if(total){p=(hits+distinct*p)/(total+distinct);q=(hits+8*distinct*q)/(total+8*distinct)}
+ return '<tr class="'+(j===8?'selected':'')+'"><td>'+(j?x.slice(-j):'Root')+'</td><td>'+count(total)+'</td><td>'+distinct+'</td><td>'+count(hits)+'</td><td>'+pct(p)+'</td><td class="teal">'+pct(q)+'</td></tr>';
+ }).join('');
+ $('branches').innerHTML='<table><thead><tr><th>Ending</th><th>Observations</th><th>Different answers D</th><th>Answer “'+y+'”</th><th>Ordinary D</th><th>Cautious 8D</th></tr></thead><tbody>'+body+'</tbody></table>';
+ if(Math.abs(-Math.log2(q)-d['8D'][i])>1e-9||Math.abs(-Math.log2(p)-d.D[i])>1e-9)throw Error('Branch mismatch');
+ $('check').textContent='Bits spent on this answer · '+arms.map((a,j)=>names[j]+' '+fmt(d[a][i],3)).join(' · ');
+}
+for(const k of ['stage','scale','first'])$(k).onchange=choose;
+$('cursor').oninput=inspect;
+$('sequence').onclick=e=>{if(e.target.dataset.at!==undefined){$('cursor').value=e.target.dataset.at;inspect()}};
+$('prev').onclick=()=>selectSample(-1);
+$('next').onclick=()=>selectSample(1);
+choose();
+</script>
+</html>
