@@ -250,7 +250,7 @@ pip install torch numpy
 | [00075-transfer-alarm](./00075-transfer-alarm/) | Complete | Every vowel swap was detected. Eight unwanted alarms occurred later, including one when two related sources benefited from sharing. |
 | [00076-split-trees](./00076-split-trees/) | Complete | Under the same 3.88 MB limit, a detected split beat pooled counts by 0.048–0.053 bits per character. Equal voting still won short visits. |
 | [00077-hidden-context](./00077-hidden-context/) | Complete | Tracking possible switch times saved 0.219–0.223 bits per character on short visits. Most of the gain came immediately after a switch. |
-| [00078-slower-average](./00078-slower-average/) | Planned | Lengthen the opening average from 32 to 128 updates to cover the delay in document order. |
+| [00078-slower-average](./00078-slower-average/) | Complete | With a 128-update half-life both pairs beat the earlier Live on every old test before returning. Winner saved 0.084–0.091 over Single on returns. |
 | [00079-word-boundaries](./00079-word-boundaries/) | Complete | Keeping words intact reversed the benefit of tracking context length. On short visits it cost 0.029–0.030 extra bits per character. |
 | [00080-pair-alarm](./00080-pair-alarm/) | Complete | Both alarms detected swapped vowels by excerpt three. Both also fired once on a familiar Shakespeare return. |
 | [00081-third-branch](./00081-third-branch/) | Complete | Four consecutive warnings detected both spelling conflicts by excerpt six. Only the copy of the story learner preserved both old skills. |
