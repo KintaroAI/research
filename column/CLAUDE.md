@@ -1,6 +1,6 @@
 # Column
 
-Latest check (2026-12-27) · c/00032 · Complete. After the shortcut broke, six learned links made 130 errors in 8,192 predictions versus 2,165 with shuffled links. Raw scores matched final accuracy.
+Latest check (2026-12-27) · c/00033 · Complete. Frozen skills solved 1,536/1,536 trials on unfamiliar orders. The selector received symbol boundaries and two candidate groups.
 Self-organizing competitive categorization cell — a cortical minicolumn model.
 
 ## Repository Structure

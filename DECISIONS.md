@@ -47,7 +47,7 @@ with visible inputs at equal coverage and cost. Otherwise keep the fallback as a
 [C6](column/00006-composition/README.md). Choosing the operation by hand helped in
 [C7](column/00007-composition-wiring/README.md). First check whether a supplied route works. If it fails,
 inspect the interfaces. Require the network to select a valid route for unseen combinations before
-claiming independent reuse. [Composition tests](REUSABLE_PREDICTORS.md#4-recursive-composition)
+claiming independent reuse. [Composition tests](REUSABLE_PREDICTORS.md#4-recursive-composition) · [Result](#separate-using-a-group-from-discovering-it)
 
 ## Defer larger expert banks
 
@@ -173,3 +173,11 @@ a learned shortlist for recovery under a two-pair limit. Keep raw association
 as the simpler control. Removing rhythm decoys tied its final accuracy. Revisit
 the correction when useful senders are lost to decoys. Retain wide early search
 as the lifetime control when extra calls are available.
+
+## Separate using a group from discovering it
+
+**27 December 2026.** [C33](column/00033-frozen-tiles/README.md) supports reuse
+with a supplied grammar. Keep the intermediate swap test. Both seeds rewarded
+the first pair, and three target transformations were unavailable to whole-string
+retrieval. Require a balanced choice with distinct answers before attributing
+success to learning which group to call. Automatic grouping remains open.

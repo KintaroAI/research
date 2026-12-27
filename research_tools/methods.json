@@ -349,24 +349,33 @@
       "reusable predictors",
       "learned interfaces",
       "local computation",
-      "compositional logic"
+      "compositional logic",
+      "frozen tiles",
+      "skill reuse",
+      "intermediate swap"
     ],
-    "inputs": "Two local category distributions and a proposed operation for combining them.",
-    "outputs": "A representation for the next cell, evaluated against the target relation and a single-cell baseline.",
-    "evidence": "C7 reported mean normalized mutual information of 0.377 for circular convolution on modular addition versus 0.237 for one cell.",
-    "limits": "The wiring itself supplied a task-specific operation. This result leaves independent route discovery and recursive reuse open.",
+    "inputs": "Two local category distributions and a proposed operation for combining them. C33 uses 6×6 grids, a mark, three anonymous symbols plus a later pair symbol, supplied boundaries and a success bit.",
+    "outputs": "A representation for the next cell, evaluated against the target relation and a single-cell baseline. C33 returns a full tile between calls and a one-hot button grid at the end.",
+    "evidence": "C7 reported mean normalized mutual information of 0.377 for circular convolution on modular addition versus 0.237 for one cell. C33 solved 1,536/1,536 trials on four unfamiliar orders. All 1,536 intermediate interventions followed the donor across two seeds.",
+    "limits": "C7 supplied the operation. C33 supplied one call per symbol and two candidate pairs. The correct pair came first on both seeds. Three transformations were missing from the direct dictionary. Predictions match primitive calls only.",
     "code": [
       "column/dev/benchmark_composition.py:combine_outputs",
-      "column/dev/benchmark_composition.py:run_pipeline"
+      "column/dev/benchmark_composition.py:run_pipeline",
+      "column/dev/frozen_tiles.py:fit",
+      "column/dev/frozen_tiles.py:execute",
+      "column/dev/frozen_tiles.py:compete",
+      "column/dev/frozen_tiles.py:measure",
+      "column/dev/frozen_tiles.py:stage_run"
     ],
     "negative": {
-      "C6": "The prototype learner scored zero normalized mutual information on modular addition with perfect input codes and an outer product."
+      "C6": "The prototype learner scored zero normalized mutual information on modular addition with perfect input codes and an outer product.",
+      "C33": "Retrieval by whole string missed even MAC, where a correct familiar map lost the vote. The design cannot distinguish learning the pair from always picking the first."
     },
     "related": {
       "routing-by-cue-order": "Learn the sequence of operations separately from the skills.",
       "testing-a-shared-symbol": "Intervene on intermediate messages to check that later predictions actually depend on them."
     },
-    "next": "Freeze independently learned rotation, reflection and marker location. Verify a supplied route, then test learned routing on held-out orders and repeated operations."
+    "next": "Balance the answer across candidate positions, use distinct transformations and hold the final layouts fixed. Compare against a constant first choice."
   },
   "routing-by-cue-order": {
     "aliases": [

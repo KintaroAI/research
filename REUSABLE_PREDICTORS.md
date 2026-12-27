@@ -12,16 +12,21 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-[F105](llm-fundamentals/00105-backup-patience/README.md) reduced backup
-interruptions from 226 to 32. Only 2/12 cases met both quality and cost limits.
+Three comparisons are complete. [C32](column/00032-learned-neighbors/README.md)
+learned useful connections under a two-pair limit. Removing decoys tied raw
+ranking on final accuracy. Wide search won over the full stream at higher cost.
+[C33](column/00033-frozen-tiles/README.md) reused frozen operations on all
+1,536 unseen-order trials. We supplied the grammar and candidate groups.
+[F105](llm-fundamentals/00105-backup-patience/README.md) cut interruptions
+from 226 to 32 but passed both limits in only 2/12 cases.
 [Shakespeare parent messages](DECISIONS.md#pause-shakespeare-parent-messages)
 remain paused.
 
-[C32](column/00032-learned-neighbors/README.md) learned useful connections under
-a two-pair limit. Raw scores tied the final accuracy and wider search won on
-lifetime errors at greater cost. Next finish reviewing
-[frozen tiles](column/00033-frozen-tiles/README.md). Run `make test verify` in
-that folder against `~/data/research/column/exp_00033/001_tiles`.
+**Next proposal** · Counterbalance which group wins in C33. Change the order
+of the candidates independently of which one the symbol means. Use distinct
+transformations and compare to always choosing first. Start with
+`./research tool "frozen tiles"`. The parallel wiring question is whether
+a four-sender limit makes a decoy displace a useful input in C32.
 
 ## Research priorities
 
@@ -178,6 +183,11 @@ time, false refusals, fallback accuracy and hidden-input performance separately.
 refusal, record that capability and keep the connection-learning question open.
 
 ## 4. Recursive composition
+
+[C33](column/00033-frozen-tiles/README.md) tested the sequence below. The learned
+symbol assignment worked and every intermediate swap redirected the answer.
+The extension supplied two pairs with the first always correct. Test the choice
+itself before removing the supplied grouping.
 
 Start with asymmetric tiles. Independently learn **A** to rotate a tile a quarter turn, **B** to reflect it
 and **C** to locate a marked feature. Freeze all three. Choose examples on which order changes the answer.

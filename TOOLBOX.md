@@ -288,7 +288,13 @@ squares [V209]. More consistent assignments did not guarantee better forecasts [
 First test the desired operation with perfect local codes. On modular addition, an outer product still left the
 next prototype learner at zero normalized mutual information [C6]. Fixed operations tailored to the relation
 helped [C7]. Record which part of the solution the wiring supplies.
-The frozen tile comparison [C33] is under review.
+
+**Reuse a learned operation** [C33]. Fit rotation, reflection and locating a mark independently.
+Freeze them, learn the assignment of anonymous symbols from final success, then test reversal,
+repetition and use of a pair inside longer sequences. All 1,536 answers were correct and all
+1,536 substitutions followed the donor. Shuffled wiring and whole-string retrieval scored zero.
+Three of four needed maps were absent from the retrieval dictionary. The grammar, boundaries
+and available pairs were supplied. A fixed first choice would have picked the right pair too.
 
 Compare against one cell with enough outputs. Local receptive fields helped on a wider conjunction task [C16].
 A recurrent ring failed to beat single cells on either tested task [C15]. On 16 clusters a single 16-output
@@ -1773,7 +1779,8 @@ The [reusable predictors plan](REUSABLE_PREDICTORS.md) sets the order and descri
    and [background comparison](#rejecting-links-explained-by-shared-activity). Test a smaller shortlist when the originals
    compete with copies for limited space [C31] [S33] [C32].
 4. [Recursive composition](REUSABLE_PREDICTORS.md#4-recursive-composition) tests whether learned operations
-   can solve unfamiliar combinations while their weights stay frozen [C6] [C7].
+   can solve unfamiliar combinations while their weights stay frozen [C6] [C7] [C33]. Vary which
+   pair is useful before testing automatic grouping.
 
 ### Other open questions
 

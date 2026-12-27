@@ -81,12 +81,13 @@ Measure lost pairs before the break and errors after it.
 
 ## Can a learned route become a reusable operation?
 
-**Fourth priority.** [Task-specific wiring](column/00007-composition-wiring/README.md) helped on simple
-relations. Can a selector assemble familiar operations in an unfamiliar order without further training?
-
-Use asymmetric tiles where rotation then reflection differs from reflection then rotation. Freeze the
-skills, hold out one order and swap intermediate outputs to test whether the answer follows the substituted
-state. Then freeze a learned pair and test it inside a longer route. [Recursive composition protocol](REUSABLE_PREDICTORS.md#4-recursive-composition)
+**Partly answered on 27 December.** [C33](column/00033-frozen-tiles/README.md)
+solved 1,536 trials across four new orders. All 1,536 swaps followed the donor. Symbols
+identified the steps. The selector chose between supplied groups and the first
+group was always correct. Can it bind different symbols to either group when
+we change their order and keep the cue format identical? Require correct
+choices against a constant selector before asking it to discover groups.
+[Recursive composition protocol](REUSABLE_PREDICTORS.md#4-recursive-composition)
 
 ## Which predictors can be removed or shared?
 

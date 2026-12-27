@@ -35,3 +35,5 @@ Count eligible examples before setting a threshold. Verify claims in the reports
 
 C32 combined a background comparison with local competition. It removed decoys but ordinary ranking
 kept all useful pairs too. A tighter limit could reveal when the extra work pays off.
+For composition, swap intermediate outputs and vary which group is useful. C33 passed the swap but
+a fixed first choice could also select the pair.
