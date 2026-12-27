@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-27)** · 85 experiments through [00084](00084-second-average/README.md). Planned. Check whether a slower average preserves both old skills from different starting weights in the original document order.
+**State (2026-12-27)** · 86 experiments through [00085](00085-second-window/README.md). Planned. Keep the four-excerpt rule and check both source orders with independently trained pairs and a new permutation of the third text.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -257,6 +257,7 @@ pip install torch numpy
 | [00082-copy-window](./00082-copy-window/) | Planned | Choose the parent by its last four forecasts instead of one and check whether the new branch takes over. |
 | [00083-within-text](./00083-within-text/) | Planned | Pair the same incoming passages with earlier text from the same or a different source. |
 | [00084-second-average](./00084-second-average/) | Planned | Check whether a slower average preserves both old skills from different starting weights in the original document order. |
+| [00085-second-window](./00085-second-window/) | Planned | Keep the four-excerpt rule and check both source orders with independently trained pairs and a new permutation of the third text. |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 
