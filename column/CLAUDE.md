@@ -1,6 +1,6 @@
 # Column
 
-Latest check (2026-12-27) · c/00026 · Complete. Short contests helped select the cue. Two clean runs missed the 64-scene recovery limit because the right cue still chose the wrong inputs.
+Latest check (2026-12-27) · c/00027 · Running. Rank input pairs by repeated agreement on four patches. Keep the same sparse budget for challengers.
 Self-organizing competitive categorization cell — a cortical minicolumn model.
 
 ## Repository Structure
