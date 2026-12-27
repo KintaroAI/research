@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-27)** · 80 experiments through [00079](00079-word-boundaries/README.md). Running. Move every switch to a word boundary and test whether the benefit survives without broken words.
+**State (2026-12-27)** · 81 experiments through [00080](00080-pair-alarm/README.md). Running. Test whether the better of two observed losses warns about a spelling conflict and stays quiet on ordinary stories.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -252,6 +252,7 @@ pip install torch numpy
 | [00077-hidden-context](./00077-hidden-context/) | Running | Keep several lengths of recent history in play when a change is possible, using only the 64 bytes left in the two-tree budget. |
 | [00078-slower-average](./00078-slower-average/) | Planned | Lengthen the opening average from 32 to 128 updates to cover the delay in document order. |
 | [00079-word-boundaries](./00079-word-boundaries/) | Running | Move every switch to a word boundary and test whether the benefit survives without broken words. |
+| [00080-pair-alarm](./00080-pair-alarm/) | Running | Test whether the better of two observed losses warns about a spelling conflict and stays quiet on ordinary stories. |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 
