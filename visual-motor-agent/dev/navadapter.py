@@ -54,9 +54,11 @@ def continuous(model, z, buttons):
     return (z+model.layers(torch.cat((3*z, channels), 1))).clamp(-1, 1)
 
 
-def learn(net, layer, x, cues, table, factor, steps=prior.UPDATES):
+def learn(net, layer, x, cues, table, factor, steps=prior.UPDATES, *, initial_state=None):
     require(not any(p.requires_grad for p in net.parameters()), 'Movement predictor must be frozen')
     adapter = Adapter().to(x.device)
+    if initial_state is not None:
+        adapter.load_state_dict(initial_state)
     opt = torch.optim.AdamW(adapter.parameters(), lr=RATE)
     cosine = torch.optim.lr_scheduler.CosineAnnealingLR(opt, T_max=steps)
     weights = [adapter.weight.detach().clone()]
@@ -145,7 +147,7 @@ class Routed(nn.Module):
 
 
 @torch.no_grad()
-def play(out, held, codes, model, cost, mapping):
+def play(out, held, codes, model, cost, mapping, *, controls=prior.controls):
     torch.backends.cudnn.conv.fp32_precision = 'ieee'
     torch.backends.cuda.matmul.fp32_precision = 'ieee'
     folder = out/'plans'
@@ -153,7 +155,7 @@ def play(out, held, codes, model, cost, mapping):
     plans = {}
     for mode, actions in zip(MODES, mapping, strict=True):
         directed = Routed(model, torch.from_numpy(actions).cuda())
-        world = dict(held, next=prior.controls(held, mode), codes=codes[mode])
+        world = dict(held, next=controls(held, mode), codes=codes[mode])
         row, results, _ = planner.assess(directed, cost, world, 4)
         row['values'] = navvalue.predict(cost, torch.from_numpy(codes[mode]).cuda())
         save(folder/(mode+'.npz'), row)

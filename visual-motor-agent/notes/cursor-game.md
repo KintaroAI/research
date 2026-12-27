@@ -419,3 +419,11 @@ Both patterns switched together at updates 329 and 335. The adapter reached zero
 Run `make -C 00480-centered-lamps test run OUT=/tmp/vm480-copy` with vm451, vm465, vm469, vm476 and vm479 available. Subtract the mean across all five lamp inputs to the adapter separately on each board. Keep the frozen vision input and all other settings the same as vm479. Reference forecasts and routes matched byte for byte.
 
 With one seed and 2,000 B-only updates the centered adapter kept the A command mapping and learned B by update 486. It reached 14,005/14,032 paired correct forecasts and recovered all 45 original solves while keeping 34 in B. The two patterns use disjoint bright pairs. The score change from identity on A was minus two thirds of the change on B up to rounding, protecting the default rule. Retention of a learned rule while learning a second one remains open.
+
+## vm-00481 · Two learned reversals
+
+[Report](../00481-second-rule/README.md) · [Plan](../tasks/00496-second-rule.md) · [Reproduce](../00481-second-rule/Makefile)
+
+Run `make -C 00481-second-rule test run OUT=/tmp/vm481-copy` with vm451, vm465, vm469, vm476 and vm480 available. The 80 weights from vm480 start a new AdamW schedule. A now reverses Up and Down, B still reverses Left and Right. Only A supplies gradients. The simulator uses the real controls for every checkpoint, so the initial A scores must be recomputed. The conflict set now contains 14,086 vertical and 14,032 horizontal cases.
+
+Both mappings worked from update 338 through 2,000. Joint movement accuracy was 28,082/28,118, matching the correct-mapping reference. B never switched directions, although its Left and Right margins shrank from 0.893 and 0.895 to 0.197 and 0.180. After accounting for optimizer weight decay, A updates shifted the scores in B in the opposite direction at two thirds the size. One seed, one switch, disjoint lamp pairs and different reversal axes. The planner gained 45 A solves and retained all 34 in B.
