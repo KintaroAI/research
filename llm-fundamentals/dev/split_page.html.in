@@ -1,0 +1,117 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Which learner gets the update? · __EXP__</title>
+<style>
+*{box-sizing:border-box}body{max-width:1000px;margin:auto;padding:30px 4%;font:16px/1.52 system-ui,sans-serif;color:#193540;background:#f2f6f4}
+header{font:600 13px ui-monospace,monospace;letter-spacing:.05em;color:#156752}h1{font-size:clamp(30px,5vw,46px);letter-spacing:-.04em;line-height:1.1;margin:13px 0}h2{font-size:21px;margin:0}
+p{max-width:80ch;margin:9px 0 15px}section{background:white;border:1px solid #d5e0df;border-radius:15px;padding:20px;margin:15px 0}
+label,select{display:block;max-width:100%;font:600 14px system-ui,sans-serif;color:inherit}
+select{padding:6px;margin-top:4px;border:1px solid #9cb2ba;background:white;border-radius:6px}
+.controls{display:flex;flex-wrap:wrap;gap:14px}input{width:100%;accent-color:#207564}
+canvas{width:100%;height:184px;display:block;background:#f5f8f8;border-radius:5px}
+small{color:#4c636d}table{width:100%;font-size:15px;border-collapse:collapse;font-variant-numeric:tabular-nums}
+td,th{padding:7px;text-align:right;border-bottom:1px solid #dbe4df}td:first-child,th:first-child{text-align:left}tr.on{background:#e0f0e9}
+#finding{padding:12px 14px;background:#eaf3ef;border-radius:6px}b{color:#aa5113}strong{color:#176559}
+@media(max-width:580px){body{padding:15px 3%}section{padding:11px}td,th{padding:6px 2px;font-size:12px}}
+canvas{height:210px}.legend{display:flex;gap:18px;flex-wrap:wrap;font-weight:bold;font-size:14px}.legend span{display:inline-block;background:#f6f8f7;padding:4px 10px;border-radius:5px}
+#bars{display:grid;grid-template-columns:repeat(12,1fr);gap:4px;margin:12px auto}
+button{border:2px solid transparent;border-radius:5px;padding:8px 0;font:600 13px system-ui;cursor:pointer;color:#143842}
+button[aria-pressed=true]{border-color:currentColor}
+@media(max-width:390px){td,th{font-size:10px;padding:5px 1px}button{font-size:11px}section{padding:10px}}
+#returns{display:grid;grid-template-columns:repeat(8,1fr);gap:4px}
+#returns button{font-size:14px}
+#bars button{padding:4px 0;height:29px}
+#bars,#returns{margin:10px auto 15px}
+.swap{padding:7px 11px;border-radius:6px;background:#d7e5eb}
+#detail{font-variant-numeric:tabular-nums}
+h3{font-size:16px;margin:18px 0 10px}
+@media(max-width:580px){#returns{grid-template-columns:repeat(4,1fr)}#bars{grid-template-columns:repeat(8,1fr)}}
+</style>
+<header>__EXP__ &nbsp; / &nbsp; CONTINUAL LEARNING</header>
+<h1>Which learner gets the update?</h1>
+<p id="intro">A Transformer learns one text from scratch. A change in how letters follow one another can turn its moving average into a second, separate learner. Either one can specialize in either text.</p>
+<div class="controls">
+<label>First text<select id="key"><option value="SG">Shakespeare</option><option value="GS">TinyStories</option></select></label>
+<label>Who learns?<select id="mode"></select></label>
+<label>Held-out text<select id="probe"><option value="old-">Original passages</option><option value="end-">Later passages</option></select></label>
+</div>
+<section>
+<h2>The first alarm</h2><p id="signal"></p>
+<small>After each 128-target excerpt, temporary letter predictors compare their accumulated loss with a slow table. One must save more than 64 bits to trigger the alarm. No model receives the text name or a switch flag.</small>
+</section>
+<section>
+<h2>Who remembers what?</h2>
+<p>Live began as the original learner. Saved started from its running average. The pair combines forecasts using earlier prediction errors. Lower bits per byte are better.</p>
+<div id="scores"></div><p id="finding"></p>
+</section>
+<section id="usage">
+<h2>Who kept learning?</h2>
+<p>Each tile covers 64 consecutive updates. The number shows how many went to Saved. Choose a tile to see which branch actually predicted better.</p>
+<div class="legend"><span style="background:#c7e5d9">Mostly Live</span><span style="background:#f9c287">Mostly Saved</span></div>
+<h3 id="heading"></h3><div id="bars"></div>
+<h3 id="alternate">32 visits to both texts</h3><div id="returns"></div>
+<p id="detail"></p><p id="totals"></p></section>
+<section id="endpoints">
+<h2>Forecasting return visits</h2>
+<p>Fixed trains Live on each excerpt. Single uses that same learner alone. Winner trains whichever predicted the completed excerpt better. All predictions precede updates.</p>
+<table id="final"></table>
+<p id="margin"></p>
+</section>
+<script>
+const data=__DATA__,el=k=>document.getElementById(k),fmt=v=>v==null?'—':v.toFixed(4)
+const name=k=>k==='S'?'Shakespeare':'TinyStories'
+let key,m,first,arm
+function table(head,rows){
+ return '<tr>'+head.map(h=>'<th>'+h+'</th>').join('')+'</tr>'+rows.map(r=>'<tr class="'+(r[0]==='6,144'?'on':'')+'">'+r.map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('')
+}
+function tests(){
+ const old=first.probes['6144']
+ el('scores').innerHTML=[...key].map(k=>{
+  const p=el('probe').value+k
+  const rows=[['Before',fmt(old?.[p]?.live),'—','—']]
+  function add(label,r){rows.push([label,fmt(r[p].live),fmt(r[p].saved),fmt(r[p].routed)])}
+  if(first.autonomous)add('At alarm',first.at_split)
+  for(const [t,r] of Object.entries(arm?.probes||{}))add(t==='8192'?'After visits':Number(t).toLocaleString('en-US'),r)
+  return '<h3>'+name(k)+(k===key[0]?' · familiar':' · new')+'</h3><table>'+table(['Updates','Live','Saved','Pair'],rows)+'</table>'
+ }).join('')
+ el('finding').textContent='Time counts updates on the new text. At 6,144 the old skill has yet to return. Tests never train the models.'
+}
+function visit(j){
+ const v=arm.blocks[j],now=j>=96?key[j%2]:key[1]
+ el('detail').textContent='Updates '+v.start+'–'+v.stop+' · '+name(now)+'. Saved predicted '+v.leads+' of '+v.rows+' joint trials better and received '+v.saved+' updates. Deployed cost '+fmt(v.loss)+' bits per byte.'+(v.rows<64?' The first '+(64-v.rows)+' updates used Live alone.':'')
+ ;[...document.querySelectorAll('#bars button,#returns button')].forEach((b,i)=>b.setAttribute('aria-pressed',j===i))
+}
+function show(){
+ m=el('mode').value
+ arm=data.arms[key][m]
+ tests()
+ el('usage').hidden=!arm
+ el('endpoints').hidden=!data.arms[key].winner?.visits
+ if(!arm)return
+ el('heading').textContent=name(key[1])+' only'
+ el('alternate').hidden=!arm.visits
+ function tile(b,i,ret){
+  return '<button aria-label="Updates '+b.start+' through '+b.stop+', Saved '+b.saved+'" style="background:'+(b.saved>b.rows/2?'#f9c287':'#c7e5d9')+'">'+(ret?key[i%2]+' · ':'')+b.saved+'</button>'
+ }
+ el('bars').innerHTML=arm.blocks.slice(0,96).map((b,i)=>tile(b,i,false)).join('')
+ el('returns').innerHTML=arm.blocks.slice(96).map((b,i)=>tile(b,i,true)).join('')
+ ;[...document.querySelectorAll('#bars button,#returns button')].forEach((b,i)=>b.onclick=()=>visit(i))
+ visit(arm.visits?96:0)
+ const a=data.allocation[key][m]
+ el('totals').textContent='Saved got '+arm.second.saved_updates+' of '+arm.second.length+' updates on the new text after the alarm.'+(arm.visits?' During returns, Saved learned on '+a.S.saved+' of 1,024 Shakespeare excerpts and '+a.G.saved+' of 1,024 story excerpts.':'')
+ if(el('endpoints').hidden)return
+ const fixed=data.arms[key].fixed,winner=data.arms[key].winner
+ const scores=(v,i,k)=>fmt(v.visits.filter((_,j)=>j%2===i).reduce((sum,r)=>sum+r[k],0)/16)
+ const rows=[...key].map((n,i)=>[name(n),scores(fixed,i,'live'),scores(fixed,i,'routed'),scores(winner,i,'routed')])
+ rows.push(['Both',fmt(fixed.returns.live),fmt(fixed.returns.routed),fmt(winner.returns.routed)])
+ el('final').innerHTML=table(['Text','Single','Fixed','Winner'],rows)
+ const d=data.decisions[key]
+ el('margin').textContent=(d.passed?'This order passed. ':'This order missed at least one criterion. ')+'Winner saved '+fmt(d.single_gain)+' bits per byte versus Single and '+fmt(d.paired_gain)+' versus Fixed on returns.'
+}
+function order(){
+ key=el('key').value;first=data.starts[key]
+ el('signal').textContent='Seed '+data.seed+'. The largest saving before the change was '+first.before_peak.toFixed(2)+' bits. '+(first.autonomous?'On excerpt '+first.delay+' of '+name(key[1])+' a copy saved '+first.alarm.actual.toFixed(2)+' bits. Both learners then ran at one tenth of the starting rate.':'The detector missed its timing limit.')
+ el('mode').innerHTML=Object.keys(data.arms[key]).reverse().map(k=>'<option value="'+k+'">'+(k==='winner'?'Winner':'Fixed')+'</option>').join('')
+ show()
+}
+el('key').onchange=order;el('mode').onchange=show;el('probe').onchange=tests;order()
+</script>
