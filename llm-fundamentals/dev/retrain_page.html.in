@@ -1,0 +1,67 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Second training seed · F00051</title>
+<style>
+*{box-sizing:border-box}body{max-width:1000px;margin:auto;padding:30px 4%;font:16px/1.52 system-ui,sans-serif;color:#193540;background:#f2f6f4}
+header{font:600 13px ui-monospace,monospace;letter-spacing:.05em;color:#156752}h1{font-size:clamp(30px,5vw,46px);letter-spacing:-.04em;line-height:1.1;margin:13px 0}h2{font-size:21px;margin:0}
+p{max-width:80ch;margin:9px 0 15px}section{background:white;border:1px solid #d5e0df;border-radius:15px;padding:20px;margin:15px 0}
+label,select{display:block;max-width:100%;font:600 14px system-ui,sans-serif;color:inherit}
+select{padding:6px;margin-top:4px;border:1px solid #9cb2ba;background:white;border-radius:6px}
+.controls{display:flex;flex-wrap:wrap;gap:14px}input{width:100%;accent-color:#207564}
+canvas{width:100%;height:184px;display:block;background:#f5f8f8;border-radius:5px}
+small{color:#4c636d}table{width:100%;font-size:15px;border-collapse:collapse;font-variant-numeric:tabular-nums}
+td,th{padding:7px;text-align:right;border-bottom:1px solid #dbe4df}td:first-child,th:first-child{text-align:left}tr.on{background:#e0f0e9}
+#finding{padding:12px 14px;background:#eaf3ef;border-radius:6px}b{color:#aa5113}strong{color:#176559}
+@media(max-width:580px){body{padding:15px 3%}section{padding:11px}td,th{padding:6px 2px;font-size:12px}}
+canvas{height:210px}.legend{display:flex;gap:18px;flex-wrap:wrap;font-weight:bold;font-size:14px}.legend span{display:inline-block;background:#f6f8f7;padding:4px 10px;border-radius:5px}
+#matrix{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;margin-top:8px}
+button{border:2px solid transparent;padding:8px 0;font:600 14px system-ui;background:#e7eff9;border-radius:5px;color:#192948;cursor:pointer}
+button.g{background:#fce1bf}button[aria-pressed=true]{border-color:currentColor}
+@media(max-width:370px){td,th{font-size:10px;padding:5px 1px}section{padding:9px}}
+</style><header>F00051 &nbsp; / &nbsp; SECOND TRAINING SEED</header>
+<h1>Will the branches separate again?</h1>
+<p>Start over with new random weights and another presentation order. Give each learner 4,096 training updates. Two blocks present one text after the other. The joint control alternates between them throughout.</p>
+<section><h2>From one learner to two</h2>
+<p>A moving average of the original blocked learner stops changing when an alarm detects unusual prediction errors. The live model gets its full second block before the pair starts working together.</p>
+<table id="start"></table>
+<p id="gates"></p></section>
+<div id="success">
+<label>First text for blocked pretraining<select id="order"></select></label>
+<section><h2>Five ways to handle returns</h2>
+<p>Both branches predict with a running mixture. Frozen learns nothing. Random gives one branch an update at random. Winner trains only the branch that predicted the completed excerpt better. Blocked and Joint are single learners. All trainable models use a peak step size of 0.0001.</p>
+<table id="summary"></table><p id="finding"></p>
+<small>Bits per byte before the update. Lower is better. S is Shakespeare, G is TinyStories. The first eight updates are averaged over all visits.</small></section>
+<section><h2>Which branch learned?</h2>
+<div id="matrix"></div>
+<p id="choice"></p>
+<table id="visit"></table><p>Each visit has 64 updates with 128 targets each. The two columns on the right count assignments. For Frozen they show which branch would have won. The saved model started with the earlier skill.</p></section>
+<section><h2>Test both skills with learning off</h2>
+<label>When<select id="at"><option value="before">Before return visits</option><option value="after" selected>After return visits</option></select></label>
+<table id="probes"></table>
+<p>The original and later tests use different passages. Across experiments the same open material returns.</p></section>
+</div>
+<script>
+const d=__DATA__,el=k=>document.getElementById(k),fmt=v=>v==null?'—':v.toFixed(4)
+let key,arms,i=0
+const names={frozen:'Frozen',winner:'Winner',random:'Random',blocked:'Blocked',joint:'Joint'}
+function table(id,headers,rows){el(id).innerHTML='<tr>'+headers.map(h=>'<th>'+h+'</th>').join('')+'</tr>'+rows.map(r=>'<tr class="'+(r[0]==='Winner'?'on':'')+'">'+r.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')}
+function show(){
+ const b=el('matrix').children
+ for(let j=0;j<32;j++) b[j].setAttribute('aria-pressed',i===j)
+ el('choice').textContent='Visit '+(i+1)+' · '+(key[i%2]==='S'?'Shakespeare':'TinyStories')+' · '+(i%2?'second':'first')+' skill in blocked training.'
+ table('visit',['Approach','Loss','Saved','Live'],Object.entries(arms).map(([k,r])=>[names[k],fmt(r.visits[i]),r.writes?.[i]??'—',r.writes?.[i]==null?'—':64-r.writes[i]]))
+}
+function tests(){table('probes',['Test','Old S','Old G','Later S','Later G'],Object.entries(arms).map(([k,r])=>[names[k],...['old-S','old-G','end-S','end-G'].map(v=>fmt(r[el('at').value][v].routed))]))}
+function update(){
+ key=el('order').value;arms=d.arms[key]
+ const verdict=d.decisions[key]
+ table('summary',['Approach','S','G','First 8','All'],Object.entries(arms).map(([k,r])=>[names[k],...['S','G','early','total'].map(t=>fmt(r.scores[t]))]))
+ el('finding').textContent=(verdict.primary.passed?'Winner cleared':'Winner missed')+' the comparison with Frozen and Random. '+['blocked','joint'].map(k=>names[k]+' comparison '+(verdict.singles[k].passed?'passed.':'failed.')).join(' ')
+ el('matrix').innerHTML=Array.from({length:32},(_,j)=>'<button class="'+key[j%2].toLowerCase()+'">'+key[j%2]+(j+1)+'</button>').join('')
+ ;[...el('matrix').children].forEach((b,j)=>b.onclick=()=>{i=j;show()})
+ show();tests()
+}
+table('start',['Order','Alarm','Final old S','Final old G'],Object.entries(d.pretrain).map(([k,r])=>[k,r.alarm?.step??'—',fmt(r.milestones['4096']['old-S'].routed),fmt(r.milestones['4096']['old-G'].routed)]))
+el('gates').textContent='The second block starts at update 2,049. Both blocked models had to detect the change during its first eight updates. '+Object.keys(d.arms).length+' of two orders advanced.'
+el('order').innerHTML=Object.keys(d.arms).map(k=>'<option value="'+k+'">'+(k==='SG'?'Shakespeare':'TinyStories')+'</option>').join('')
+if(Object.keys(d.arms).length){el('order').onchange=update;el('at').onchange=tests;update()}else el('success').hidden=true
+</script>

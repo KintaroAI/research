@@ -223,7 +223,7 @@ pip install torch numpy
 | [00048-suffix-tree](./00048-suffix-tree/) | Complete | The eight-character tree missed its first criterion. Extra context hurt Shakespeare before the switch, and counting repeated examples hurt both. |
 | [00049-cautious-branches](./00049-cautious-branches/) | Complete | Giving shorter predictions more influence let one count tree beat both neural memory systems on all twelve versions of the same two texts. |
 | [00050-new-passages](./00050-new-passages/) | Complete | The count tree won overall on both additional text sets. A joint Transformer did better on the first eight characters after switches. |
-| [00051-retrain-experts](./00051-retrain-experts/) | Running | Retrain two blocked models and an alternating control. Test slow updates on both sides of each split. |
+| [00051-retrain-experts](./00051-retrain-experts/) | Complete | A second initialization repeated the win over random, frozen and sequential controls. A single alternating learner again did better on Shakespeare in one order. |
 | [00052-share-predictions](./00052-share-predictions/) | Complete | The 75% tree and 25% Transformer forecast led on all 16 streams. Cutting between words removed much of the Transformer advantage after switches. |
 | [00053-long-absence](./00053-long-absence/) | Running | Keep the familiar source away for 6,656 updates after an autonomous split. Compare updating the winner with training Live alone. |
 
