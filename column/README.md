@@ -276,6 +276,7 @@ Pure CPU, PyTorch. ~5,000 steps/s for instantaneous and streaming.
 | [00033](00033-frozen-tiles/README.md) | Can a selector reuse frozen operations in new orders? | Complete · Two seeds, four unfamiliar orders. Frozen skills solved 1,536/1,536 trials on unfamiliar orders. The selector received symbol boundaries and two candidate groups. Every intermediate swap redirected the answer. |
 | [00034](00034-four-links/README.md) | Does removing common activity protect useful senders with four places? | Planned |
 | [00035](00035-balanced-groups/README.md) | Can success select either group independently of order? | Planned |
+| [00036](00036-discover-groups/README.md) | Can success identify a useful group inside longer action sequences? | Planned after C35 |
 
 ## Repository structure
 
