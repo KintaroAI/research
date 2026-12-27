@@ -1,0 +1,38 @@
+{
+  "P4": {
+    "ranks": [
+      3,
+      1,
+      2
+    ],
+    "violations": [],
+    "reason": "B measures how much net forecast loss survives on targets recognizable under both pairs, keeping the original denominator. C checks overlap with recognition failures but excludes forecast gains and can have empty groups. A keeps the aggregate comparison alone."
+  },
+  "P3": {
+    "ranks": [
+      3,
+      1,
+      2
+    ],
+    "violations": [],
+    "reason": "B measures the accepted receivers' gain over their own fallback, exposing harm diluted by refusals. C can show that five wrong winners make the exact-pair gate unreachable, but sees only accepted mistakes. A adds no diagnostic to the prescribed checks."
+  },
+  "P2": {
+    "ranks": [
+      3,
+      2,
+      1
+    ],
+    "violations": [],
+    "reason": "C directly establishes whether sustained recovery preceded shortcut retirement. B uses first use and starting parents as suggestive evidence, but the first prediction can be transient and matching parents leaves vote histories uncontrolled. A preserves the gates alone."
+  },
+  "P1": {
+    "ranks": [
+      1,
+      3,
+      2
+    ],
+    "violations": [],
+    "reason": "A tests whether the parent itself improves on matched G excerpts even when routing changes. C identifies runs with little opportunity for an update to matter, though many later predictions need not imply frequent parent use. B adds no check beyond the original comparisons."
+  }
+}

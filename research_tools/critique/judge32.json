@@ -1,0 +1,38 @@
+{
+  "P7": {
+    "ranks": [
+      1,
+      3,
+      2
+    ],
+    "violations": [],
+    "reason": "A tests whether fresh increments suffice at the actual first alarm. C can show sufficiency by the deadline for i↔o, but a later rise can hide dependence at the latched alarm. B preserves the decision without diagnosing carryover."
+  },
+  "P8": {
+    "ranks": [
+      3,
+      2,
+      1
+    ],
+    "violations": [],
+    "reason": "C directly checks whether aggregate savings occur in the visible matched starts that can support a recovery claim. B links the first divergence to preparation, but several protected pairs or later choices could contribute. A restates the gates."
+  },
+  "P5": {
+    "ranks": [
+      3,
+      1,
+      2
+    ],
+    "violations": [],
+    "reason": "B uses linearity and a sufficient geometric bound to identify unavoidable mixing misses even with correct choices and accurate direct forecasts. C gives a useful paired comparison of matchers, though similar win counts can also reflect two poor matchers. A preserves the original interpretation."
+  },
+  "P6": {
+    "ranks": [
+      2,
+      3,
+      1
+    ],
+    "violations": [],
+    "reason": "C separates group selection frequencies from within-group matching in expectation, a distinction the global shift misses. A can reveal local damage but needs both gains and losses for its margin comparison, and margins need not measure forecast confidence. B restates existing checks."
+  }
+}

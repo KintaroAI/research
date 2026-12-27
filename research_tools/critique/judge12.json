@@ -1,0 +1,38 @@
+{
+  "P5": {
+    "ranks": [
+      1,
+      2,
+      3
+    ],
+    "violations": [],
+    "reason": "A uses linearity to prove when residual weight alone forces a miss despite correct choices and accurate direct forecasts. B isolates projection wins on solvable placements, but its both-swap criterion discards asymmetric gains and a small win excess is weak evidence. C preserves the decision without diagnosing it."
+  },
+  "P6": {
+    "ranks": [
+      3,
+      1,
+      2
+    ],
+    "violations": [],
+    "reason": "B directly tests how much of a pass group selection rates can explain by computing within-group expected scores on the gate metrics. C can expose recording-level damage, though raw reconstruction margins have no established confidence calibration. A restates the safeguards."
+  },
+  "P7": {
+    "ranks": [
+      3,
+      2,
+      1
+    ],
+    "violations": [],
+    "reason": "C checks whether fresh increments suffice at each actual latched alarm and avoids counting harm thresholds as independent detections. B's running minimum correctly tests sufficiency by the deadline for i↔o, but later readings can mask dependence at the actual alarm time. A adds no carryover check."
+  },
+  "P8": {
+    "ranks": [
+      2,
+      1,
+      3
+    ],
+    "violations": [],
+    "reason": "B separates savings on matched starts from those elsewhere within each admitted block and dose, directly checking whether recovery and error benefits coincide. A examines early protection usefully, though multiple readiness differences can precede the first choice divergence and weaken single-pair attribution. C recaps the gates."
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "P8": {
+    "ranks": [
+      2,
+      3,
+      1
+    ],
+    "violations": [],
+    "reason": "C connects the first changed choice to the early contradiction, pair identity and readiness at the shift, directly testing the proposed mechanism. A usefully separates matched savings from the rest but leaves their origin open. B only restates the protocol."
+  },
+  "P7": {
+    "ranks": [
+      2,
+      1,
+      3
+    ],
+    "violations": [],
+    "reason": "B tests whether fresh evidence sufficed at the actual first alarm. A tests sufficiency by the deadline, which may depend on readings after the alarm and cannot rule out carryover affecting its timing. C adds no diagnostic."
+  },
+  "P6": {
+    "ranks": [
+      1,
+      2,
+      3
+    ],
+    "violations": [],
+    "reason": "A tests whether group selection rates alone suffice in expectation, addressing a confound the global shift leaves open. B identifies local forecast damage but a reconstruction margin is only a proxy for confidence. C repeats the checks."
+  },
+  "P5": {
+    "ranks": [
+      2,
+      3,
+      1
+    ],
+    "violations": [],
+    "reason": "C uses the linear mixture to identify misses forced by residual weight on a distant forecast even with correct choices and accurate direct predictions. A adds a useful conditional comparison against fixed matching, though win counts alone say little about absolute adequacy. B restates the existing decision."
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "P3": {
+    "ranks": [
+      1,
+      2,
+      3
+    ],
+    "violations": [],
+    "reason": "A isolates the accepted subset's net advantage over its own fallback, revealing harm that low coverage can hide. B gives a valid but one-sided test of whether the fixed ranking precludes 28 exact pairs. C preserves the gates without either diagnosis."
+  },
+  "P4": {
+    "ranks": [
+      1,
+      2,
+      3
+    ],
+    "violations": [],
+    "reason": "A tests whether jointly recognized targets alone account for ten points of net forecast loss on the original denominator. B detects disproportionate recognition losses among forecast failures but omits forecast gains and needs nonempty comparison groups. C leaves the overlap unresolved."
+  },
+  "P1": {
+    "ranks": [
+      3,
+      2,
+      1
+    ],
+    "violations": [],
+    "reason": "C directly checks the parent's own G predictions on matched excerpts, separating evidence for improvement from a deployed gain alone. B usefully flags little opportunity for divergence, though a long interval can follow a single skipped update. A adds no comparable interpretation."
+  },
+  "P2": {
+    "ranks": [
+      2,
+      1,
+      3
+    ],
+    "violations": [],
+    "reason": "B directly establishes whether stable correct selection preceded shortcut retirement. A helps distinguish earlier use from better starting parents, but first use can be transient. C retains the recovery criteria without resolving the timing relative to retirement."
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "P1": {
+    "ranks": [
+      2,
+      1,
+      3
+    ],
+    "violations": [],
+    "reason": "B uses matched parent losses to distinguish improved G prediction from a mixture gain. A checks opportunity for an effect after divergence, though many subsequent predictions need not give the parent much influence. C retains the decision without either diagnostic."
+  },
+  "P2": {
+    "ranks": [
+      1,
+      3,
+      2
+    ],
+    "violations": [],
+    "reason": "A directly checks whether stable selection preceded shortcut retirement. C uses starting parents and first use to interpret recovery, but first use can be transient and matching parents leaves other state differences. B preserves the gates without separating those mechanisms."
+  },
+  "P3": {
+    "ranks": [
+      2,
+      3,
+      1
+    ],
+    "violations": [],
+    "reason": "C isolates the accepted receivers’ net change against their own fallback, revealing damage masked by low coverage. A gives a valid sufficient bound on ranking failure but cannot resolve smaller counts. B restates the gates without either distinction."
+  },
+  "P4": {
+    "ranks": [
+      2,
+      3,
+      1
+    ],
+    "violations": [],
+    "reason": "C tests whether the full ten-point net loss persists on consistently recognizable targets using the original denominator. A checks overlap of losses but omits forecast gains and cannot quantify that net contribution. B keeps the aggregate gates without linking recognition and forecast outcomes."
+  }
+}

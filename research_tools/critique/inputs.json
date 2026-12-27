@@ -1,0 +1,47 @@
+{
+  "F89": {
+    "llm-fundamentals/exp_00089/2701-GS-live.npz": "06cd0ca60a50c4186c4d7764c06c49e657b2166ecec29bbb3f14eda69a481814",
+    "llm-fundamentals/exp_00089/2701-GS-redirect.npz": "d4147bf1d519c23ecfd4d6e5dcbb8a3d5d0333b9b2eb1bb38f42865507ba1492",
+    "llm-fundamentals/exp_00089/2701-GS-skip.npz": "9252d8ca976c9136b4d06495e0e933b51069f4d0207fd5e581fd23c073a43d46",
+    "llm-fundamentals/exp_00089/2701-SG-live.npz": "c6cec6d3dfa95735e7e1e84c62b6d11349e4fca0476ec6f8a136bec46a2ad1fe",
+    "llm-fundamentals/exp_00089/2701-SG-redirect.npz": "bc4ab4e7ce9536201d9394f80ebae8169b2343152cd1c2b39c9f21662be44b24",
+    "llm-fundamentals/exp_00089/2701-SG-skip.npz": "a0786fcb281774d7e4ab2ed9ad2df6812c3501449ca96b8793e0a865a7927b2c",
+    "llm-fundamentals/exp_00089/2841-GS-live.npz": "b6eb9802230112d187b07f76e76a968c979928af4b6ed77d08162bdc65951294",
+    "llm-fundamentals/exp_00089/2841-GS-redirect.npz": "0e3420f53f753b1e4e21f86a7ec494388dec3a52394d93ad778f766bff4943b2",
+    "llm-fundamentals/exp_00089/2841-GS-skip.npz": "78cdbf668e40525a9e2d24fd5b3bb96a65e6d227745381bc8a9ce14a4034a932",
+    "llm-fundamentals/exp_00089/2841-SG-live.npz": "1c3ef2195a84fa040c4ed2bc1ea1155f9a9bf3e16258658bd218f9ef5da6a6ce",
+    "llm-fundamentals/exp_00089/2841-SG-redirect.npz": "7781115b5f3d03637df22d39debde04e4e567886c74b63e9484a51a8d473a781",
+    "llm-fundamentals/exp_00089/2841-SG-skip.npz": "1d4c7a78376fedcdd6fe5975bd1d7b4940563be774c8e61be2c6f855361877a3",
+    "llm-fundamentals/exp_00089/summary.json": "e39f08d824f35f7dfea3197095a725cc42a10762aac0f2cc437cfd09e4702e11"
+  },
+  "C26": {
+    "column/exp_00026/001_duels/summary.json": "4ee9f38772eb5bc43dd9fb6ada8a7bbda4dabf01d30efa84e9648e039ce7a0ce",
+    "column/exp_00026/001_duels/evidence.json": "142dc960c15bc60dff6e6259677ab066e035677913e4d9ff78e9d91dadd7c595"
+  },
+  "S32": {
+    "thalamus-sorter/exp_00032/001_refuse_links/summary.json": "48460b7747bc51152c8f3b0b5085e260ab5a2fbb1c1a0244d2040f3cc31ee52a",
+    "thalamus-sorter/exp_00032/001_refuse_links/evidence.json": "f71c40d550240d9c5ddb97c8e12f969b029209cf31fbca9c7017e0abdbc90b4d"
+  },
+  "V482": {
+    "visual-motor-agent/exp_00482/outcomes.npz": "17b69f5ff76e7bd9a4507b50c2ad65e4c7b0b878913f8d7e1315b188f8231426",
+    "visual-motor-agent/exp_00482/summary.json": "eb707557acf9cec459a8f882e274a6893273a925e49eecc48065da3dcbbf72c4"
+  },
+  "S34": {
+    "thalamus-sorter/exp_00034/001_cue_motion/summary.json": "45e4b76a01d382510e71a387c1fb36b2fef0bcf2ccbac2f5dad24aa18cf8101f",
+    "thalamus-sorter/exp_00034/001_cue_motion/evidence.npz": "be6e44e3e3c5496955d16cf8266b6cb74f952f056f015fa6452e897b562377f4"
+  },
+  "V484": {
+    "visual-motor-agent/exp_00484/observed.npz": "74ab1eb687bd5ccd7cfffe732e9d328461c62bb13af3cbaa5a58525d43118bba",
+    "visual-motor-agent/exp_00484/outcomes.npz": "2c6055b964fdae781524a8a121fb2cac8d72ce1fe686a331b8039aff3416383d",
+    "visual-motor-agent/exp_00484/routing.npz": "9f802169389bd601afadcc8ff68798ddb87d99aedc0dcd678d3d61532b8eb796",
+    "visual-motor-agent/exp_00484/summary.json": "32d529b31b4be71698c022f0b078c7c3efa5c26054cb6590e8d2edddd4617797"
+  },
+  "F93": {
+    "llm-fundamentals/exp_00093/summary.json": "70dae8e0445777e7f50f4fc67750eb6314a27ca0ee0f9f26de9a4beafb2eb477",
+    "llm-fundamentals/exp_00093/traces.npz": "dcecd0d9e71dc0dc141c611abd35d0280ab88e6b489f3d1d45dd427fd17c8747"
+  },
+  "C30": {
+    "column/exp_00030/001_full/summary.json": "fe3d974bcfbfe7ad1d86c0af6d9ed393fbcded7013a1d57d7976dc5331d7e77e",
+    "column/exp_00030/001_full/evidence.json": "b163b4851ad9e008379cbd2e8b4b08da413b55f200151f73e89fb910cc2328d0"
+  }
+}
