@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-27)** · 64 experiments through [00063](00063-longer-comparison/README.md). Running. Measure changes across 32 excerpts per temporary predictor and challenge the detector with new orders.
+**State (2026-12-27)** · 65 experiments through [00064](00064-local-split/README.md). Running. Let the adjacent letters decide when one Transformer should split into two.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -236,6 +236,7 @@ pip install torch numpy
 | [00061-all-phases](./00061-all-phases/) | Complete | Starting a copy every update fixed the 12 prior timing misses. One of four new shuffled changes still escaped detection. |
 | [00062-private-transformers](./00062-private-transformers/) | Running | Give each route a complete single-block Transformer. Compare both bank sizes on Shakespeare followed by stories. |
 | [00063-longer-comparison](./00063-longer-comparison/) | Running | Measure changes across 32 excerpts per temporary predictor and challenge the detector with new orders. |
+| [00064-local-split](./00064-local-split/) | Running | Let the adjacent letters decide when one Transformer should split into two. |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 
