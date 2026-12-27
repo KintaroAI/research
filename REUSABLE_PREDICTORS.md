@@ -12,18 +12,18 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-[F101](llm-fundamentals/00101-frozen-tree/README.md) tested the first generation
-under two frozen specialists. Each child earned its place on unseen continuations.
-Exact copies specialized too. Direct four-way competition beat the tree by 0.01771
-and 0.01208 bits per character. Removing the parents at test time brought the same
-children within 0.0025 of Flat. Hold further growth.
+[F102](llm-fundamentals/00102-flexible-routing/README.md) used a character table
+to pick one pair of frozen F101 children. Inviting the other pair on close calls
+saved 37% of prefix forecasts and 17–20% of batch time. Both old skills passed.
+Mean loss stayed within 0.0013 bits per character of always asking all four.
 
-**In progress** · [F102](llm-fundamentals/tasks/00090-flexible-routing.md) keeps the four learners frozen. Use a cheap predictor of
-parent choice on each 32-character prefix. Run two children on clear inputs, all four
-on uncertain ones. Set the cutoff from training prefixes. Compare with Flat and
-random extra checks at the same cost on fresh passages. Start with
-`./research tool "sibling competition"`. The [F100](llm-fundamentals/00100-backup-access/README.md)
-test of requiring two losses before a backup sleeps remains open.
+**Next proposed test** · Continue two copies of the same F101 Tree checkpoints
+on fresh passages. Keep the Table 25 selector fixed in one copy and let all four
+compete in the other. Update only the winner. Evaluate each with both routes
+to separate access from lasting interference. Start with
+`./research tool "flexible routing"`. Keep [bypassing and sharing nodes](BRANCHING.md#when-can-we-remove-or-share-a-predictor)
+for later. The [F100](llm-fundamentals/00100-backup-access/README.md) backup
+deactivation question remains open.
 
 ## Research priorities
 
@@ -81,6 +81,9 @@ in first activation from time spent asleep after it has joined.
 detectors for finer competition. All four sibling pairs beat both shuffled routes
 and each parent's best single child. The tree lost to direct competition. Separate
 the value of the new predictors from the value of restricting access to them.
+[F102](llm-fundamentals/00102-flexible-routing/README.md) recovered access with
+a cheap selector and extra competition on uncertain inputs. Check the same
+decision during learning before growing a third generation.
 
 ### First comparison and replication controls
 
@@ -188,6 +191,13 @@ chooses the right route on unseen combinations.
 This extends the [neighboring-cell example](BRANCHING.md#start-with-two-neighbors). As in dynamic programming,
 the aim is to solve small problems once and reuse their solutions. Computations can share inputs, branch,
 merge and send feedback. A strict tree would prevent some of that reuse.
+
+### Simplify a learned network
+
+[Two later tests](BRANCHING.md#when-can-we-remove-or-share-a-predictor) follow growth.
+Bypass a parent left with one child after pruning. Try one shared Transformer where
+two branches often fire together. In both cases compare rare returns and continued
+learning before retiring the original nodes.
 
 ## How to keep the goal in view
 

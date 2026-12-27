@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-27)** · 102 experiments through [00101](00101-frozen-tree/README.md). Four children specialized even from identical sibling copies. Direct competition beat routing through frozen parents by 0.01771 and 0.01208 bits per character.
+**State (2026-12-27)** · 103 experiments through [00102](00102-flexible-routing/README.md). Opening both branches on close calls saved 37% of prefix forecasts. Batch time fell 17–20% with mean loss within 0.0013 bits per character of all four children.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -274,7 +274,7 @@ pip install torch numpy
 | [00099-lock-map](./00099-lock-map/) | Complete | Seed 2701, 512 excerpts. The 27-index lock with 3,072 private values met both acquisition limits on all four spelling swaps. Only Full passed on plain text. Both options exceeded the 0.03 short-return cost on every swap. |
 | [00100-backup-access](./00100-backup-access/) | Complete | Replayed F98 and F99 from seed 2701. Periodic checks and the fixed clock passed 8/12 each. Gradual adjustment passed 4/8 spelling comparisons versus 8/8 for a diagnostic reset that knew the switch. |
 | [00101-frozen-tree](./00101-frozen-tree/) | Complete | F64 seed 2701, two orders, 4,096 updates each for Tree, Twins, Flat and Pair. All eight shifted children beat their siblings on unseen continuations. Flat saved 0.03559 and 0.04843 bits per character over Pair and beat Tree in both orders. No deeper split. |
-| [00102-flexible-routing](./00102-flexible-routing/) | Running | Compare conditional routing with random extra checks and direct competition on fresh text with F101 weights frozen. |
+| [00102-flexible-routing](./00102-flexible-routing/) | Complete | Frozen F101 seed 2701, two orders, 2,048 fresh tests and 512 old probes each. Table 25 opened both pairs on 529 and 535 new tests, beat matched random checks by 0.01105 and 0.01060 bits per character and saved 17–20% of batch time. |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 

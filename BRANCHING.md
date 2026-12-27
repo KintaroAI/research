@@ -60,8 +60,10 @@ learn which earlier winners prepare each successor.
 leaves against a flat four-way choice. Start from two specialists. Freeze them as
 detectors and give each two copies that compete for updates. In the spelling test
 even identical siblings specialized. Letting all four compete directly won both
-orders and stored two fewer models. The next question is whether a cheaper detector
-can select a pair while letting the other children challenge uncertain choices.
+orders and stored two fewer models. [F102](llm-fundamentals/00102-flexible-routing/README.md)
+then replaced the parent Transformers at inference with a character table.
+Opening both pairs on uncertain inputs saved 37% of prefix forecasts with
+similar average quality. The next test would let the winner learn too.
 
 Allow a new connection to start as a candidate before retiring an old one. Two alternatives
 that take turns may rarely fire together, so also compare their predictions on the same inputs.
@@ -82,6 +84,52 @@ Three observations motivate this design.
 sparse activation. Their continual learning test used context prototypes. Our harder question is whether
 local transitions can supply context. [Human development and pruning](BRAIN.md#when-connections-mature)
 motivate varying plasticity with experience. They give no specific update schedule.
+
+## When can we remove or share a predictor?
+
+**Proposed 27 December 2026.** A growing network needs a way to simplify itself.
+Try each change on a temporary copy. Start from the same stream position and
+preserve the old weights, routes and optimizer states until the change survives
+both frozen tests and further learning. Score the whole network on the same
+future observations, including rare situations where the candidate used to win.
+
+### Bypass a node after pruning
+
+Suppose a weak sibling is removed. The remaining path runs from A through B to C,
+where C splits again. Compare the original tree, the pruned tree with B in place
+and the same pruned tree with a direct A to C connection. This separates the cost
+of losing the sibling from the value of B. A rarely selected sibling might be the
+only one that remembers a rare case. First mask it and check those returns.
+
+With one destination B cannot choose between children, but it might still reject
+a poor match, change a message, carry history or decide whether C may learn.
+Record its output, downstream routes, rejected inputs, forecast error and updates.
+Test an exact bypass first if B only forwards the input. Otherwise try retaining
+just its decision or state. If bypass hurts only after learning resumes, B may
+be protecting C from the wrong updates. Charge for memory, computation and time.
+
+### Share one Transformer between branches
+
+Two nodes reached together often could be doing the same work, or complementary
+work. Log eligibility, actual participation, inputs, predictions and updates
+separately. Check both conditional coactivation rates and compare with shuffled
+timings preserving frequency and common upstream gates. A hard choice between
+siblings makes simultaneous wins impossible. Probe both on the same prefixes
+and include cases where only one would normally participate.
+
+First replace both calls with one existing frozen Transformer, trying each direction.
+Keep the routing decisions fixed for that check. Then let routes change. Compare
+with the two original predictors and an equally frequent unrelated pair. If
+neither substitution works, test whether one smaller shared predictor can learn
+both outputs, with separate context per path if needed. A shared Transformer
+saves parameter memory. It saves a forward pass only when both calls can reuse
+the same result on matching inputs and state.
+
+Finally alternate updates arriving from each branch. Measure old and rare skills
+after learning through the other branch. Check for conflicting gradients, duplicate
+updates and cycles in the graph. Prefer one shared node only if both branches keep
+their skills within the declared quality margin and measurable costs fall. Keep a
+way to split the node again if interference appears.
 
 ## How slow is a year?
 

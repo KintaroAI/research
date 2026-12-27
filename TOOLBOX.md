@@ -1269,6 +1269,15 @@ separately.** Four directly competing children beat the tree by 0.01771 and 0.01
 bits per character at four candidates each. Removing the parent decision at test
 time brought the same Tree children within 0.0025 of Flat. The split time was given.
 
+**Invite the other pair on close calls** [F102]. Learn two small character
+transition tables from earlier parent choices. Use the lowest quarter of score
+gaps on separate calibration prefixes to set a cutoff. Below it let all four
+children compete. Otherwise score just the proposed pair. This saved 37% of
+prefix forecasts and 17–20% of batch time, keeping loss within 0.0013 bits
+per character of always using four. It beat random openings at the same cost.
+Full parent detectors took more forecasts than direct competition. The children
+were frozen. Test the effect of selective updates separately.
+
 ### Skipping wins by an established learner
 
 When a copied learner's parent starts winning again, compare updating it, skipping that step and sending the
@@ -1715,7 +1724,8 @@ The [reusable predictors plan](REUSABLE_PREDICTORS.md) sets the order and descri
    with [self-generated examinations](#self-generated-retention-tests). Test how long a backup should keep
    voting after it joins [F82] [F85] [F87] [F94] [F95] [F96] [F98] [F100].
    For [competing descendants](#competing-children-under-frozen-parents), measure what
-   restricting access costs before growing deeper [F101].
+   restricting access costs before growing deeper [F101]. Test conditional
+   competition during learning after the frozen inference comparison [F102].
 2. [Smallest necessary branch](REUSABLE_PREDICTORS.md#2-smallest-necessary-branch) compares an interface,
    private vectors, a layer and a whole predictor on the same conflicts [V481] [V295] [F27] [F97] [F99].
 3. [Learned connections](REUSABLE_PREDICTORS.md#3-learned-connections) combine the [rotating challenger](#slow-votes-and-fast-warnings)
@@ -1753,7 +1763,7 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-27 the toolbox links all **651 numbered reports**. The 106 recent records include replications,
+As of 2026-12-27 the toolbox links all **652 numbered reports**. The 107 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
@@ -1761,7 +1771,7 @@ used open tests and left the closed exam sealed.
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
 | Columns | 31 | [C17]–[C31] | Includes the earlier [C1]–[C16] baselines |
-| LLM fundamentals | 102 | [F22]–[F101] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
+| LLM fundamentals | 103 | [F22]–[F102] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 484 | [V482]–[V485] | Skips 00048 |
 
 A link under *Related* points to a variant, baseline, diagnostic or implementation in the same family. Some earlier
@@ -1939,6 +1949,7 @@ Run `./research check` after editing.
 [F99]: llm-fundamentals/00099-lock-map/README.md
 [F100]: llm-fundamentals/00100-backup-access/README.md
 [F101]: llm-fundamentals/00101-frozen-tree/README.md
+[F102]: llm-fundamentals/00102-flexible-routing/README.md
 
 [V1]: visual-motor-agent/00001-pixel-agent-and-babbling/README.md
 [V2]: visual-motor-agent/00002-acting-without-reward/README.md

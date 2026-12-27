@@ -9,16 +9,15 @@ questions with the date and answer. Record any change of direction in the decisi
 
 ## Can a cheap first choice preserve the four children's predictions?
 
-**Next comparison.** [F101](llm-fundamentals/00101-frozen-tree/README.md) established
-specialization on a spelling rule on 27 December. Frozen parents made 103 and 91
-source errors in 1,024 tests. The closest quarter of parent decisions accounted
-for 83 and 69 errors. Full parents cost as many candidates as direct competition.
+**Answered for frozen inference on 27 December.** [F101](llm-fundamentals/00101-frozen-tree/README.md)
+found source errors concentrated in close decisions. In [F102](llm-fundamentals/00102-flexible-routing/README.md),
+Table 25 beat random extra checks in both orders and used 37% fewer prefix forecasts
+than all four children. The old skills passed. We used one seed and a spelling change.
 
-Can a small selector trained from the original training prefixes narrow the choice
-to two children and request all four when uncertain? Calibrate on training data.
-Freeze the four models. Measure total scoring cost, old skills and suffix loss
-against direct competition and random extra checks on fresh passages. Natural
-subtopics and unsupervised split timing remain open.
+**Next comparison.** Does this rule still work when the winner learns and the
+selector stays fixed? Compare Table 25 with all four on the same fresh stream.
+Cross the training and evaluation routes to measure lasting changes separately
+from access. Natural subtopics and automatic split timing remain open.
 
 ## Can a generated examination identify a useful parent early?
 
@@ -70,6 +69,17 @@ relations. Can a selector assemble familiar operations in an unfamiliar order wi
 Use asymmetric tiles where rotation then reflection differs from reflection then rotation. Freeze the
 skills, hold out one order and swap intermediate outputs to test whether the answer follows the substituted
 state. Then freeze a learned pair and test it inside a longer route. [Recursive composition protocol](REUSABLE_PREDICTORS.md#4-recursive-composition)
+
+## Which predictors can be removed or shared?
+
+**Proposed for later.** After pruning an underperforming sibling, does its parent
+still help when it has only one child? Compare keeping and [bypassing the intermediate
+node](BRANCHING.md#bypass-a-node-after-pruning) on exactly the same returns. Check
+both routing and protection from harmful updates.
+
+When two nodes usually fire together, can [one Transformer serve both paths](BRANCHING.md#share-one-transformer-between-branches)?
+Try each substitution before merging. Test rare disagreements, different contexts
+and subsequent learning through each branch. Measure storage and actual calls separately.
 
 ## Which parent updates can we skip safely?
 

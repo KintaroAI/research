@@ -446,12 +446,17 @@
       "specializing children",
       "hierarchical experts",
       "flat competition",
-      "exact twins"
+      "exact twins",
+      "flexible routing",
+      "uncertain routing",
+      "conditional competition",
+      "selective inference",
+      "cheap selector"
     ],
-    "inputs": "F64 Winner checkpoints, two 562,176-weight Transformers with independent optimizer histories. Each row has one initial character and 128 targets. Raw losses are in nats.",
-    "outputs": "Two sibling pairs. Use only the first 32 losses to choose a parent and a child. Compare the remaining 96 in bits per character before updating the winner on the entire excerpt.",
-    "evidence": "F101 found all eight shifted children beat their siblings on their own unseen continuations. Permuting assignments within a parent cost 0.17661 to 0.28251 bits per character. Exact twins specialized too.",
-    "limits": "The split time and excerpt boundaries are supplied. One seed, two orders, interleaved practice and an artificial spelling rule. Tree stores six models, Flat four. Both score four candidates per decision.",
+    "inputs": "F64 Winner checkpoints, two 562,176-weight Transformers with independent optimizer histories. Each row has one initial character and 128 targets. Raw losses are in nats. F102 uses the final F101 Tree children and earlier parent choices on 32-character training prefixes.",
+    "outputs": "Two sibling pairs. Use only the first 32 losses to choose a parent and a child. Compare the remaining 96 in bits per character before updating the winner on the entire excerpt. In F102 the selector returns two or four candidates and all weights remain frozen.",
+    "evidence": "F101 found all eight shifted children beat their siblings on their own unseen continuations. Permuting assignments within a parent cost 0.17661 to 0.28251 bits per character. Exact twins specialized too. F102 Table 25 saved 37% of prefix forecasts and 17–20% of batch time. Mean loss stayed within 0.0013 of all four.",
+    "limits": "The split time and excerpt boundaries are supplied. One seed, two orders, interleaved practice and an artificial spelling rule. Tree stores six models, Flat four. Both score four candidates per decision. F102 measured batches of frozen predictors. It gives no training or single-stream speedup estimate.",
     "code": [
       "llm-fundamentals/dev/tree_text.py:prepare",
       "llm-fundamentals/dev/frozen_tree.py:competitors",
@@ -460,16 +465,25 @@
       "llm-fundamentals/dev/tree_score.py:against_sibling",
       "llm-fundamentals/dev/tree_score.py:evaluate",
       "llm-fundamentals/dev/tree_score.py:gates",
-      "llm-fundamentals/dev/verify_tree.py:verify"
+      "llm-fundamentals/dev/verify_tree.py:verify",
+      "llm-fundamentals/dev/flexible_text.py:prepare",
+      "llm-fundamentals/dev/flexible_routing.py:fit_table",
+      "llm-fundamentals/dev/flexible_routing.py:calibrate",
+      "llm-fundamentals/dev/flexible_routing.py:allowed",
+      "llm-fundamentals/dev/flexible_routing.py:deploy",
+      "llm-fundamentals/dev/flexible_score.py:random_cost",
+      "llm-fundamentals/dev/flexible_score.py:passes",
+      "llm-fundamentals/dev/verify_flexible.py:verify"
     ],
     "negative": {
-      "F101": "The frozen hierarchy cost 0.01771 and 0.01208 over Flat. The gain over continuing two learners missed 0.03 in SG. The deeper split was withheld."
+      "F101": "The frozen hierarchy cost 0.01771 and 0.01208 over Flat. The gain over continuing two learners missed 0.03 in SG. The deeper split was withheld.",
+      "F102": "Always taking the first pair missed the old story limit in SG. Full Transformer parents plus occasional openings cost more prefix forecasts than running all four children."
     },
     "related": {
       "copying-a-learner-under-conflict": "Decide when preserving the original is useful.",
       "training-the-best-predictor": "Compare the prefix winner with assignment after observing the entire excerpt.",
       "weighting-forecasts-by-past-errors": "Compare a fixed route with updating the forecast probabilities as each character arrives."
     },
-    "next": "Try a cheap first selector and allow all four to compete on uncertain prefixes. Charge for the selector and compare with random extra checks and Flat."
+    "next": "Compare selective and all-four competition during learning. Cross the training and evaluation routes to measure interference separately from access."
   }
 }

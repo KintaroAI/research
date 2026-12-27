@@ -115,3 +115,13 @@ Use Flat as the control. Do not add another level under the same exclusive gate.
 Revisit depth if the parent decision earns the planned quality margin, or if a
 separate cost comparison shows similar quality at a lower total cost. The scheduled
 [F100 backup test](#keep-continuous-voting-as-the-access-control) remains open.
+
+## Keep a cheap first choice and allow challenges
+
+**27 December 2026.** [F102](llm-fundamentals/00102-flexible-routing/README.md) passed
+both frozen comparisons with Table 25 and Table 50. Use Table 25 as the cheaper
+baseline. Inviting all four on close calls saved 17–20% of batch time versus
+running all four every time. Keeping the full parent detectors used more forecasts
+than direct competition. Retain the [depth decision](#separate-specialization-from-the-choice-to-grow-deeper)
+until continued learning confirms that selective updates preserve skills. Revisit
+the selector if ordinary returns deteriorate or the savings disappear on a live stream.

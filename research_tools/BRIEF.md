@@ -20,7 +20,7 @@ F = language, S = sorting, C = columns, V = visual motor. Each finding holds in 
 - **Choosing actions** Fix candidates to isolate ranking. Repeating moves improved ranking but hurt returns (V118).
 - **Preserving skills in shared weights** Match random update density. Random 10% beat salience on letters with full inference (V403).
 - **Specialist selection** Check when a backup stops voting. Later interruptions cost nearly as much as waiting for its first vote on spelling returns (F100).
-- **Allocating training** Score each winner on the continuation. Siblings specialized. Direct competition beat frozen parent routing (F101).
+- **Allocating training** On close calls, let all four compete. A cheap selector saved 37% of prefix forecasts with frozen children (F101 F102).
 - **Capacity and growth** Lock stable letter swaps before adapting biases and normalization. This matched full-copy limits on four swaps, missing plain stories (F99).
 - **Learning during play** Measure acquisition and retention separately. A moving teacher reduced initial wins but preserved more (V431).
 - **Actions and consequences** Test imposed and chosen commands. Perfect self-chosen routes hid worse random-action forecasts (V469).
