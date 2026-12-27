@@ -4,7 +4,7 @@ Prototype implementations of **thalamic topographic map formation** — the firs
 
 ## Current state (2026-12-27)
 
-[ts-00030](00030-unknown-timing/README.md) · Complete. Counting coincident changes passed 15/16 checks versus 10/16 for fixed 32-row windows. Fair independent XOR remained difficult.
+[ts-00031](00031-slow-decoys/README.md) · Running. Do unrelated slow channels win just by staying quiet?
 
 The sections from "What this is" on describe the first prototypes (`variance/`, `simulated_annealing/`, `greedy/`, `mst/`, `spatial_coherence/`). The work since then is in `dev/` and the numbered experiments below. The design history is in [`SORTER.md`](SORTER.md), the signal design in [`MODALITIES.md`](MODALITIES.md), working notes in [`CLAUDE.md`](CLAUDE.md), `dev/DESIGN.md` and `dev/METRICS.md`.
 
@@ -51,6 +51,7 @@ One row per experiment directory; the status is the one stated in its README. Th
 | [00028](00028-codes-on-the-plane/README.md) | Bottleneck codes on the plane | 2026-11-14 | Complete |
 | [00029](00029-hidden-neighbors/README.md) | Finding the neighbors of an XOR cell | 2026-12-27 | Complete |
 | [00030](00030-unknown-timing/README.md) | Hidden neighbors without a known change time | 2026-12-27 | Complete |
+| [00031](00031-slow-decoys/README.md) | Slow decoys | 2026-12-27 | Running |
 
 ## What this is
 
