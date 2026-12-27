@@ -215,7 +215,7 @@ pip install torch numpy
 | [00040-short-returns](./00040-short-returns/) | Complete | The better predictor took over 98% of its own updates. Error routing beat random updates but both lost to freezing. |
 | [00041-small-steps](./00041-small-steps/) | Complete | Both models at 0.0001 passed on 32 visits in both orders, saving 0.128 and 0.133 bits per byte over the frozen pair. |
 | [00042-small-networks](./00042-small-networks/) | Complete | 20,000 private predictors beat 200 on final Shakespeare and stories. Simple suffix counts protected Shakespeare better. |
-| [00043-one-or-two](./00043-one-or-two/) | Running | Compare the learning pair against one low-rate learner from blocked or alternating pretraining. |
+| [00043-one-or-two](./00043-one-or-two/) | Complete | Two learners beat a continued sequential model. Against alternating pretraining they met the margin in one direction and missed in the other. |
 | [00044-route-and-order](./00044-route-and-order/) | Running | Check whether the independent network result holds with reversed texts and different routing partitions. |
 | [00045-recruit-on-surprise](./00045-recruit-on-surprise/) | Running | Use a prediction alarm to form a second branch and start routing updates without waiting for new skill training. |
 

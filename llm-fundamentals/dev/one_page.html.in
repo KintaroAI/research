@@ -1,0 +1,59 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Is a second model worth it? · F00043</title>
+<style>
+*{box-sizing:border-box}body{max-width:1000px;margin:auto;padding:30px 4%;font:16px/1.52 system-ui,sans-serif;color:#193540;background:#f2f6f4}
+header{font:600 13px ui-monospace,monospace;letter-spacing:.05em;color:#156752}h1{font-size:clamp(30px,5vw,46px);letter-spacing:-.04em;line-height:1.1;margin:13px 0}h2{font-size:21px;margin:0}
+p{max-width:80ch;margin:9px 0 15px}section{background:white;border:1px solid #d5e0df;border-radius:15px;padding:20px;margin:15px 0}
+label,select{display:block;max-width:100%;font:600 14px system-ui,sans-serif;color:inherit}
+select{padding:6px;margin-top:4px;border:1px solid #9cb2ba;background:white;border-radius:6px}
+.controls{display:flex;flex-wrap:wrap;gap:14px}input{width:100%;accent-color:#207564}
+canvas{width:100%;height:184px;display:block;background:#f5f8f8;border-radius:5px}
+small{color:#4c636d}table{width:100%;font-size:15px;border-collapse:collapse;font-variant-numeric:tabular-nums}
+td,th{padding:7px;text-align:right;border-bottom:1px solid #dbe4df}td:first-child,th:first-child{text-align:left}tr.on{background:#e0f0e9}
+#finding{padding:12px 14px;background:#eaf3ef;border-radius:6px}b{color:#aa5113}strong{color:#176559}
+@media(max-width:580px){body{padding:15px 3%}section{padding:11px}td,th{padding:6px 2px;font-size:12px}}
+canvas{height:210px}.legend{display:flex;gap:18px;flex-wrap:wrap;font-weight:bold;font-size:14px}.legend span{display:inline-block;background:#f6f8f7;padding:4px 10px;border-radius:5px}
+</style><header>F00043 &nbsp; / &nbsp; LEARNING COST</header>
+<h1>Is a second model worth it?</h1>
+<p>Each system reads the same passages in the same order. Each gets one small update after predicting a 128-character excerpt. Two systems rely on one network. The third keeps a pair and trains the one that predicted the completed excerpt better.</p>
+<div class="controls"><label>Order of visits<select id="order"><option value="SG">Shakespeare first</option><option value="GS">Stories first</option></select></label></div>
+<section><h2>Prediction on the stream</h2>
+<p>Lower bits per byte are better. The three systems have the same training budget in updates. The pair uses two prediction passes and two sets of weights.</p>
+<table id="summary"></table><p id="finding"></p></section>
+<section><h2>When is the extra model useful?</h2>
+<div class="legend"><span style="color:#a25414">Blocked</span><span style="color:#68549e">Joint</span><span style="color:#096a55">Pair</span></div>
+<p id="visit"></p><input type="range" id="index" min="1" max="32" value="1" aria-label="Visit number">
+<canvas id="plot" width="1480" height="420" role="img" aria-label="Average loss in the first several excerpts of one visit"></canvas>
+<small>Each point averages the visit so far, starting with a single excerpt at the left and all 64 at the right. Earlier visits can influence every prediction.</small>
+<table id="spot"></table></section>
+<section><h2>Uninterrupted tests</h2>
+<label>When<select id="pause"><option value="before">Before 32 visits</option><option value="after" selected>After 32 visits</option></select></label>
+<p>Old tests come from earlier experiments. New tests use additional passages held out from online learning. Each test uses a single source without training.</p><table id="probe"></table></section>
+<section><h2>Three starting points</h2><p><b>Blocked</b> studied each text in one long block. <strong>Pair</strong> starts from the same model plus the older model saved by an error alarm. <span style="color:#68549e;font-weight:bold">Joint</span> had access to both sources together and alternated them every update in its initial training. All see a new source every 64 updates here.</p></section>
+<script>
+const d=__DATA__,el=x=>document.getElementById(x),names={blocked:'Blocked',joint:'Joint',winner:'Pair'},keys=Object.keys(names),colors=['#a25414','#68549e','#096a55'];
+let arms,key;
+function table(id,cols,fn){el(id).innerHTML='<thead><tr><th>Model</th>'+cols.map(c=>'<th>'+c+'</th>').join('')+'</tr></thead><tbody>'+keys.map(k=>'<tr><td>'+names[k]+'</td>'+fn(arms[k]).map(x=>'<td>'+(x===undefined?'—':x.toFixed(4))+'</td>').join('')+'</tr>').join('')+'</tbody>'}
+function visit(){
+ const i=+el('index').value-1,src=key[i%2];
+ el('visit').textContent='Visit '+(i+1)+' · '+(src==='S'?'Shakespeare':'TinyStories');
+ const lines=keys.map(k=>{let total=0;return (arms[k].cost[i]||[]).map((v,j)=>(total+=v)/(j+1))});
+ const lo=Math.min(...lines.flat())-.02,hi=Math.max(...lines.flat())+.02,ctx=el('plot').getContext('2d');
+ ctx.clearRect(0,0,1480,420);ctx.font='28px system-ui';ctx.textAlign='center';
+ const x=i=>120+i*21,y=v=>350-(v-lo)/(hi-lo)*304;
+ for(let j=0;j<=4;j++){const v=lo+j*(hi-lo)/4;ctx.fillStyle='#52616b';ctx.fillText(v.toFixed(2),55,y(v)+8);ctx.fillStyle='#c2d1d1';ctx.fillRect(120,y(v),1323,1)}
+ for(const i of [1,8,16,32,48,64]){ctx.fillStyle='#52616b';ctx.fillText(String(i),x(i-1),401)}
+ lines.forEach((a,j)=>{ctx.strokeStyle=colors[j];ctx.lineWidth=5;ctx.beginPath();a.forEach((v,i)=>i?ctx.lineTo(x(i),y(v)):ctx.moveTo(x(0),y(v)));ctx.stroke()});
+ table('spot',['First','First 8','First 32','Visit'],r=>[1,8,32,64].map(j=>r.cost[i]?r.cost[i].slice(0,j).reduce((x,y)=>x+y)/j:undefined));
+}
+function probe(){
+ table('probe',['Old S','Old G','New S','New G'],r=>['old-S','old-G','end-S','end-G'].map(k=>r[el('pause').value][k].routed));
+}
+function update(){
+ key=el('order').value;arms=d.arms[key];const verdict=d.decisions[key];
+ table('summary',['S','G','First 8','All'],r=>[r.scores.S,r.scores.G,r.scores.early,r.scores.total]);
+ el('finding').textContent=['blocked','joint'].map(k=>{const v=verdict[k];return names[k]+(v.stopped?' stopped early.':(v.passed?' comparison passed. ':' comparison missed a requirement. ')+'Pair gain '+v.gain.toFixed(4)+' bits per byte.')}).join(' ');
+ probe();visit();
+}
+el('order').onchange=update;el('index').oninput=visit;el('pause').onchange=probe;update();
+</script></html>
