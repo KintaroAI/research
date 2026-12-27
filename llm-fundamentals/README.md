@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-27)** · 36 experiments through [00035](00035-memory-alarm/README.md). Running. Can prediction errors trigger a timely snapshot without a supplied boundary?
+**State (2026-12-27)** · 36 experiments through [00035](00035-memory-alarm/README.md). Complete. Both alarms caught the two Shakespeare switches in one to three updates. The periodic copy missed the quality limit by 0.0054 bits per byte.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -207,7 +207,7 @@ pip install torch numpy
 | [00032-small-rate](./00032-small-rate/) | Stopped | Tripling the rate cleared the first check. At 2,048 updates the small Transformer still trailed rank 11 by 0.186 bits per byte. |
 | [00033-matched-writing](./00033-matched-writing/) | Complete | Joint training beat separate specialists in both long-visit tests after removing formatting cues. |
 | [00034-blocks](./00034-blocks/) | Complete | In long training blocks the older skill deteriorated by 0.68–0.71 BPB for Shakespeare and stories. A saved snapshot helped in both directions. |
-| [00035-memory-alarm](./00035-memory-alarm/) | Running | Can prediction errors trigger a timely snapshot without a supplied boundary? |
+| [00035-memory-alarm](./00035-memory-alarm/) | Complete | Both alarms caught the two Shakespeare switches in one to three updates. The periodic copy missed the quality limit by 0.0054 bits per byte. |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 

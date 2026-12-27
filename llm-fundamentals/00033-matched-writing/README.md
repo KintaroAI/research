@@ -83,3 +83,6 @@ The archive includes all 20 model checkpoints, routing inputs and summary. These
 open development probes from a single seed. No previous experiment is reevaluated
 on new labels. The next comparison should preserve the total examples while placing
 all updates on one source before the other.
+
+If rebuilding this archive as input to F00034, run `make manifest OUT=/tmp/writing33`
+after rendering the page. The supplied archive already has its SHA256SUMS file.

@@ -15,7 +15,7 @@ There are four topics. Each is a directory with its own `README.md` (overview, c
 | `visual-motor-agent/` | One universal next-token model (pixels, body, moves) living one life and learning online; C++/CUDA model, Python worlds, small PyTorch models beside it | **Active** since 2026-10-23 | vm-00482 (2026-12-27). With the Transformer fixed, 500 cursor updates to vision cut food forecasting from 55.91% to 1.61%. Correct-future reconstruction still located 96.97%. |
 | `thalamus-sorter/` | Topographic maps from temporal correlation; clusters wired to columns, a feedback loop, a forage benchmark | Complete · 2026-12-27 | 32 through ts-00033. Testing against the background rhythm removed all 64 false pairs in that challenge and kept all 64 real pairs. |
 | `column/` | A soft winner-take-all cell with Hebbian learning and no backprop (a cortical minicolumn model) | Complete · 2026-12-27 | 21 through c/00021. One-bit feedback worked with fresh receivers. Old votes made a lossless code finish last in a continuous trial. |
-| `llm-fundamentals/` | GPT-2 training in raw CUDA/C: banded sparsity, grokking, sequential evaluation, fact memorization | Running · 2026-12-27 | 36 through F00035. Can prediction errors trigger a timely snapshot without a supplied boundary? |
+| `llm-fundamentals/` | GPT-2 training in raw CUDA/C: banded sparsity, grokking, sequential evaluation, fact memorization | Complete · 2026-12-27 | 36 through F00035. Both alarms caught the two Shakespeare switches in one to three updates. The periodic copy missed the quality limit by 0.0054 bits per byte. |
 
 ### Current focus (2026-12-27)
 

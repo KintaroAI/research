@@ -1,0 +1,68 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>When to save a memory · F00035</title>
+<style>
+*{box-sizing:border-box}body{max-width:1000px;margin:auto;padding:30px 4%;font:16px/1.52 system-ui,sans-serif;color:#193540;background:#f2f6f4}
+header{font:600 13px ui-monospace,monospace;letter-spacing:.05em;color:#156752}h1{font-size:clamp(30px,5vw,46px);letter-spacing:-.04em;line-height:1.1;margin:13px 0}h2{font-size:21px;margin:0}
+p{max-width:80ch;margin:9px 0 15px}section{background:white;border:1px solid #d5e0df;border-radius:15px;padding:20px;margin:15px 0}
+label,select{display:block;max-width:100%;font:600 14px system-ui,sans-serif;color:inherit}
+select{padding:6px;margin-top:4px;border:1px solid #9cb2ba;background:white;border-radius:6px}
+.controls{display:flex;flex-wrap:wrap;gap:14px}input{width:100%;accent-color:#207564}
+canvas{width:100%;height:184px;display:block;background:#f5f8f8;border-radius:5px}
+small{color:#4c636d}table{width:100%;font-size:15px;border-collapse:collapse;font-variant-numeric:tabular-nums}
+td,th{padding:7px;text-align:right;border-bottom:1px solid #dbe4df}td:first-child,th:first-child{text-align:left}tr.on{background:#e0f0e9}
+#finding{padding:12px 14px;background:#eaf3ef;border-radius:6px}b{color:#aa5113}strong{color:#176559}
+@media(max-width:580px){body{padding:15px 3%}section{padding:11px}td,th{padding:6px 2px;font-size:12px}}
+</style><header>F00035 &nbsp; / &nbsp; MEMORY</header>
+<h1>When to save a memory</h1>
+<p>Watch one Transformer learning a stream of writing. It keeps the two latest snapshots taken every 16 updates. An unusual rise in prediction errors can tell it to save a recent copy for future use. No one supplies the switch time.</p>
+<div class="controls">
+<label>Training stream<select id="order"></select></label>
+<label>Evidence<select id="rule"><option value="raw">Prediction error</option><option value="excess">Error minus expected uncertainty</option></select></label></div>
+<section><h2>Look for the first crossing</h2>
+<p id="finding"></p>
+<canvas id="chart" width="1600" height="370" role="img" aria-label="Error relative to the alarm threshold through training"></canvas>
+<small>The green trace shows the excess over the threshold. A crossing above the horizontal line can trigger an alarm. The gray vertical line marks the actual change if there was one. Only the first crossing counts.</small>
+<div class="controls"><label>Zoom<select id="width"><option value="96">Around the change</option><option value="4096">Full training</option><option value="48">Around first alarm</option></select></label></div>
+<label id="number" for="tick"></label><input id="tick" type="range" min="132" max="4096" value="2050">
+<p id="gap"></p></section>
+<section><h2>All streams</h2>
+<p>First alarm by update number. The first new-source examples arrive at update 2,049 in the four changing streams. The three controls stay on one source throughout.</p>
+<table><thead><tr><th>Order</th><th>Error</th><th>Adjusted</th></tr></thead><tbody id="rows"></tbody></table>
+<p id="verdict"></p>
+<small>One update covers 2,048 next-byte targets. The learner compares the last four updates with the preceding 128. It requires a rise of more than three standard deviations or 0.10 bits per byte, whichever is larger.</small>
+</section>
+<script>
+const d=__DATA__,by=x=>document.getElementById(x),names={S:'Shakespeare',G:'GPT-4 stories',H:'GPT-3.5 stories'};
+const order=['SG','GS','GH','HG','SS','GG','HH'],title=k=>k[0]===k[1]?names[k[0]]+' only':names[k[0]]+' → '+names[k[1]];
+by('order').innerHTML=order.map(k=>'<option value="'+k+'">'+title(k)+'</option>').join('');
+let start,end,arm,pair;
+function plot(){
+ const c=by('chart'),ctx=c.getContext('2d'),tick=+by('tick').value;
+ const x=i=>18+(i-start)/(end-start)*(c.width-36);
+ const visible=arm.trace.slice(start-132,end-131),hi=Math.max(.03,...visible),lo=Math.min(-.03,...visible);
+ const y=v=>20+(hi-v)/(hi-lo)*(c.height-40);
+ ctx.clearRect(0,0,c.width,c.height);
+ function line(a,b,u,v,col,w=3){ctx.lineWidth=w;ctx.strokeStyle=col;ctx.beginPath();ctx.moveTo(a,b);ctx.lineTo(u,v);ctx.stroke()}
+ line(0,y(0),c.width,y(0),'#37454c');
+ if(pair[0]!==pair[1])line(x(2049),0,x(2049),c.height,'#92a7b3',5);
+ ctx.lineWidth=3;ctx.strokeStyle='#197463';ctx.beginPath();
+ visible.forEach((val,i)=>i?ctx.lineTo(x(i+start),y(val)):ctx.moveTo(x(start),y(val)));ctx.stroke();
+ const v=arm.trace[tick-132];
+ line(x(tick),0,x(tick),c.height,'#ba5c21',3);
+ ctx.beginPath();ctx.arc(x(tick),y(v),8,0,7);ctx.fillStyle='#ad4f19';ctx.fill();
+ by('number').textContent='Update '+tick.toLocaleString()+' · '+(v>=0?'+':'')+v.toFixed(4)+' bits per byte relative to threshold';
+}
+function update(){
+ pair=by('order').value;const mode=by('rule').value;arm=d.arms[pair][mode];const event=arm.alarm;
+ by('finding').innerHTML=event?'<b>Triggered at '+event.step.toLocaleString()+'.</b> Saved the weights from update '+event.saved.toLocaleString()+'.':'<strong>No alarm in 4,096 updates.</strong> No extra model retained.';
+ const w=+by('width').value, center=w===48&&event?event.step:2049;
+ start=w===4096?132:Math.max(132,Math.min(4096-w,center-w/2));end=Math.min(4096,start+w);
+ const t=by('tick');t.min=start;t.max=end;t.value=event&&event.step>=start&&event.step<=end?event.step:center;
+ by('gap').textContent=arm.mixed?'The largest penalty relative to saving exactly on time was '+arm.worst_cost.toFixed(4)+' bits per byte across both sources and both 512-byte starting orders.':'This is an uninterrupted training control.';
+ by('rows').innerHTML=order.map(k=>'<tr class="'+(k===pair?'on':'')+'"><td>'+title(k)+'</td>'+['raw','excess'].map(s=>'<td>'+(d.arms[k][s].alarm?.step.toLocaleString()||'—')+'</td>').join('')+'</tr>').join('');
+ const result=d.decisions[mode];
+ by('verdict').textContent='This rule '+(result.passed?'passed':'missed')+' the three checks. Controls quiet · '+(result.quiet?'yes':'no')+'. Both Shakespeare switches caught by the eighth update · '+(result.timely?'yes':'no')+'. Both predictions within the limit · '+(result.accurate?'yes':'no')+'.';
+ plot()
+}
+document.querySelectorAll('select').forEach(s=>s.onchange=update);by('tick').oninput=plot;update()
+</script></html>
