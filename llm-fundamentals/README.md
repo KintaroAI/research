@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-27)** · 28 experiments through [00027](00027-private-path/README.md). Running. How few new weights can learn stories while preserving Shakespeare?
+**State (2026-12-27)** · 29 experiments through [00028](00028-private-embedding/README.md). Running. Should stories get their own byte vectors or more weights inside the Transformer?
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -200,6 +200,7 @@ pip install torch numpy
 | [00025-two-paths](./00025-two-paths/) | Complete | At 512-byte visits, two probabilities came within 0.007 bits per byte of source selection on both texts. |
 | [00026-second-seed](./00026-second-seed/) | Complete | The retention gain from growing the bank failed to repeat. Singles learned stories better but forgot more in all four comparisons. |
 | [00027-private-path](./00027-private-path/) | Running | How few new weights can learn stories while preserving Shakespeare? |
+| [00028-private-embedding](./00028-private-embedding/) | Running | Should stories get their own byte vectors or more weights inside the Transformer? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 
