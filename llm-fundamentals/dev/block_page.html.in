@@ -1,0 +1,65 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>When should we keep the old model? · F00034</title>
+<style>
+*{box-sizing:border-box}body{max-width:926px;margin:auto;padding:32px 4%;font:16px/1.52 system-ui,sans-serif;color:#183640;background:#f4f6f3}
+header{font:600 13px ui-monospace,monospace;color:#126952;letter-spacing:.03em}h1{font-size:clamp(28px,5vw,46px);line-height:1.14;letter-spacing:-.04em;margin:14px 0}h2{font-size:21px;margin:0}p{margin:8px 0 15px;max-width:76ch}
+section{border-radius:14px;border:1px solid #d2dfda;background:white;padding:20px;margin:16px 0}
+label,select{display:block;max-width:100%;font:600 14px system-ui,sans-serif;color:inherit}
+select{padding:6px 8px;margin:5px 0 10px;border:1px solid #84a0ac;background:white;border-radius:7px}input{width:100%;accent-color:#146550}
+.controls{display:flex;flex-wrap:wrap;gap:12px}
+table{width:100%;font-size:15px;font-variant-numeric:tabular-nums;border-collapse:collapse;margin:10px 0}
+th,td{text-align:right;border-bottom:1px solid #dbe6e2;padding:7px}th:first-child,td:first-child{text-align:left}
+tr.now{background:#e1f1ea}small{color:#425f69}b{color:#22639c}strong{color:#994818}
+.bar{display:grid;grid-template-columns:minmax(80px,24%) 1fr 52px;font-variant-numeric:tabular-nums;font-size:14px;align-items:center;gap:7px}
+.track{position:relative;height:18px;border-radius:3px;background:#edf2f1}
+.fill{display:block;height:100%;border-radius:3px}
+.mark{position:absolute;height:24px;top:-3px;width:2px;background:#142e38}
+#info{background:#e8f1ed;border-radius:8px;padding:11px 14px}
+@media(max-width:560px){body{padding:16px 3%}section{padding:11px}th,td{font-size:12px;padding:6px 2px}.bar{font-size:12px}}
+</style>
+<header>F00034 &nbsp; / &nbsp; CONTINUAL LEARNING</header>
+<h1>When should we keep the old model?</h1>
+<p>Each network sees exactly the same training examples. One alternates sources every update. Another sees all of the first source, then all of the second.</p>
+<label>Training order<select id="pair"><option value="SG">Shakespeare → GPT-4 stories</option><option value="GS">GPT-4 stories → Shakespeare</option><option value="GH">GPT-4 stories → GPT-3.5 stories</option><option value="HG">GPT-3.5 stories → GPT-4 stories</option></select></label>
+<section>
+<h2>What changes during the second block?</h2><p id="legend"></p>
+<label id="pos" for="slider"></label><input id="slider" type="range" min="0" max="7" value="7">
+<div id="bars"></div>
+<small>Shorter is better. Each vertical line marks the corresponding score before the second block.</small>
+<p id="history"></p>
+</section>
+<section id="test">
+<h2>Which system predicts a changing stream?</h2>
+<div class="controls">
+<label>Typical visit<select id="size"><option>512</option><option>64</option></select></label>
+<label>Test starts with<select id="first"><option value="1">Older source</option><option value="0">Newer source</option></select></label></div>
+<table><thead><tr><th>Readout</th><th>Older</th><th>Newer</th><th>Overall</th></tr></thead><tbody id="table"></tbody></table>
+<p id="info"></p><small>Every visit counts. Only the source-label diagnostic knows which source is active. Pairs use both models for every byte. Fixed halves use the old and final snapshots equally. The independent pair trained each specialist from random weights.</small>
+</section>
+<script>
+const data=__DATA__, by=id=>document.getElementById(id),fmt=n=>n.toFixed(4);
+const names={S:'Shakespeare',G:'GPT-4 stories',H:'GPT-3.5 stories'};
+let arm;
+function historyView(){
+ const p=arm.direction,r=arm.records[+by('slider').value],first=arm.records[0];
+ by('pos').textContent=r.step.toLocaleString()+' updates into the new block · bits per byte';
+ by('bars').innerHTML=[...p].map((k,i)=>'<div class="bar"><span>'+names[k]+'</span><div class="track"><span class="fill" style="background:'+(i?'#cb7136':'#22639c')+';width:'+20*r.bpb[k]+'%"></span><span class="mark" style="left:'+20*first.bpb[k]+'%"></span></div><span>'+fmt(r.bpb[k])+'</span></div>').join('');
+ const sign=x=>x>0?'+'+fmt(x):fmt(x);
+ by('history').textContent='Change since the switch · '+sign(r.bpb[p[0]]-first.bpb[p[0]])+' on the older source and '+sign(r.bpb[p[1]]-first.bpb[p[1]])+' on the newer one.';
+}
+function score(){
+ if(arm.status!=='complete')return;
+ const first=arm.direction[1-(+by('first').value)];
+ const s=arm.mixed[by('size').value+'-'+arm.pair.indexOf(first)].scores;
+ const titles={joint:'Alternating training',final:'Final alone',original:'Old alone',halves:'Fixed halves',filter:'Old + final, filtered',label:'Source label',independent:'Independent, filtered'};
+ by('table').innerHTML=Object.entries(titles).map(([k,title])=>'<tr class="'+(k==='filter'?'now':'')+'"><td>'+title+'</td>'+['old','new','all'].map(x=>'<td>'+fmt(s[k][x])+'</td>').join('')+'</tr>').join('');
+ const gap=s.final.all-s.filter.all;
+ by('info').textContent='Using the old snapshot '+(gap>0?'saved ':'cost an extra ')+fmt(Math.abs(gap))+' bits per byte overall here. This training order '+(arm.decision.passed?'passed':'missed')+' the criteria at 512 bytes across both test orders.';
+}
+function update(){
+ arm=data[by('pair').value];by('slider').max=arm.records.length-1;by('slider').value=by('slider').max;
+ by('legend').innerHTML='<b>Older · '+names[arm.direction[0]]+'</b> &nbsp; <strong>Newer · '+names[arm.direction[1]]+'</strong>';
+ by('test').hidden=arm.status!=='complete';historyView();score()
+}
+by('slider').oninput=historyView;by('pair').onchange=update;by('size').onchange=score;by('first').onchange=score;update();
+</script></html>
