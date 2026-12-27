@@ -1,6 +1,6 @@
 # Column
 
-Latest check (2026-12-27) · c/00019 · Complete. One counterexample per block helped select a stable order relation. Without exceptions, paired accuracy fell from 72/72 to 24/72.
+Latest check (2026-12-27) · c/00020 · Running. Can local cells learn to communicate the state of two hidden squares in one symbol?
 Self-organizing competitive categorization cell — a cortical minicolumn model.
 
 ## Repository Structure
