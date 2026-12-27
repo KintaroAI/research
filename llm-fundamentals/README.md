@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-27)** · 26 experiments through [00025](00025-two-paths/README.md). Running. Can past errors select the right snapshot as the source changes?
+**State (2026-12-27)** · 27 experiments through [00026](00026-second-seed/README.md). Running. Does the small gain from growing the expert bank repeat on a second seed?
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -198,6 +198,7 @@ pip install torch numpy
 | [00023-wide-bank](./00023-wide-bank/) | Complete | 20,000 individual units reached 1.470 bits per byte on stories, but lost 1.944 on Shakespeare. |
 | [00024-module-cross](./00024-module-cross/) | Running | Can an old expert bank restore Shakespeare without the rest of the old model? |
 | [00025-two-paths](./00025-two-paths/) | Running | Can past errors select the right snapshot as the source changes? |
+| [00026-second-seed](./00026-second-seed/) | Running | Does the small gain from growing the expert bank repeat on a second seed? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 
