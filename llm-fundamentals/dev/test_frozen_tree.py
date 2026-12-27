@@ -53,3 +53,26 @@ class TestTree(unittest.TestCase):
         losses = ft.inspect(nets, rows)
         np.testing.assert_array_equal(losses[0,:32], losses[1,:32])
         self.assertFalse(np.array_equal(losses[0,32:], losses[1,32:]))
+
+
+class TestScore(unittest.TestCase):
+    def test_shuffle(self):
+        from itertools import permutations
+        from tree_score import against_sibling
+        scores = np.array([[1., 3.], [4., 1.], [2., 3.]])
+        routes = np.array([0,1,0])
+        got = against_sibling(scores, routes, [20,10], 0)
+        def mean(x):
+            return scores[np.arange(3), x].mean()
+        self.assertAlmostEqual(got['shuffle_gain'],
+                               np.mean([mean(x) for x in permutations(routes)]) - mean(routes))
+        self.assertAlmostEqual(got['single_gain'], 1.)
+        self.assertEqual(got['own_gain'], [1.5,3.])
+        self.assertTrue(got['distinct'])
+
+    def test_idle(self):
+        from tree_score import against_sibling
+        got = against_sibling(np.ones((4,4)), np.full(4,2), [0,0,4,0], 1)
+        self.assertIsNone(got['own_gain'][1])
+        self.assertFalse(got['distinct'])
+        self.assertEqual(got['shuffle_gain'], 0.)

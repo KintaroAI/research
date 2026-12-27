@@ -19,7 +19,7 @@ data: $(BOOK)
 run: SG GS
 SG GS: data
 	CUDA_VISIBLE_DEVICES=$($@_GPU) $(PYTHON) -Bu ../dev/frozen_tree.py --base "$(BASE)" --order $@ --out "$(OUT)"
-score: run
+score:
 	$(PYTHON) -Bu ../dev/tree_score.py "$(OUT)"
 verify:
 	$(PYTHON) -Bu ../dev/verify_tree.py "$(OUT)"
