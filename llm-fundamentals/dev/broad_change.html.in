@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang=en>
+<meta charset=utf-8>
+<meta name=viewport content="width=device-width, initial-scale=1">
+<title>F00069 · Did many contexts change?</title>
+<style>
+:root{--ink:#162e40;--muted:#486173;--line:#d9e3e8;--a:#6749ae;--b:#00685c;--hot:#ae4c18;font:16px/1.45 system-ui,sans-serif;font-variant-numeric:tabular-nums;color:var(--ink);background:#f3f6f8}
+*{box-sizing:border-box}body{margin:0}main{margin:auto;max-width:1110px;padding:28px 20px 50px}
+h1{font-size:clamp(26px,4vw,44px);line-height:1.1;letter-spacing:-.035em;margin:7px 0}
+h2{font-size:1.19rem;line-height:1.2;letter-spacing:-.012em;margin:0}strong,th{font-weight:650}
+p{color:var(--muted);margin:10px 0;max-width:96ch}small{font-weight:700;color:var(--b);letter-spacing:.13em}
+section{background:white;border:1px solid var(--line);border-radius:14px;padding:17px 19px;margin:15px 0}
+.menu,label,.legend{display:flex;flex-wrap:wrap;align-items:center;gap:9px}label{font-size:.89rem;font-weight:600}
+button,select,input{font:inherit;font-size:.86rem;font-weight:600;border-radius:8px;border:1px solid #b9cbd6;color:var(--ink);background:white;padding:7px 10px;cursor:pointer;max-width:100%}
+button:hover{background:#f1f6f9}button:disabled{opacity:.45}button.on{background:var(--ink);color:white;border-color:var(--ink)}
+input[type=range]{width:100%;accent-color:var(--b);margin:7px 0;padding:5px 0}input[type=number]{width:90px}
+.banner{color:#703412;background:#ffebdc;padding:11px 14px;border-radius:10px;max-width:none}
+.legend,.note{font-size:.86rem;color:var(--muted)}.legend{gap:12px;margin:9px 0}
+.a{color:var(--a)}.b{color:var(--b)}.end{margin-left:auto}canvas{width:100%;height:232px;display:block;cursor:crosshair;touch-action:pan-y}
+#focus{background:#eaf4f3;color:#234c4b;max-width:none;border-radius:9px;padding:9px 11px;margin:8px 0}
+.measures{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:11px 0 17px}
+article{padding:12px;border:1px solid var(--line);min-width:0;border-radius:10px}article strong{font-size:1.25rem;display:block}
+article span{font-size:.9rem;color:var(--muted)}
+#plot{display:grid;grid-template-columns:repeat(27,minmax(0,1fr));gap:4px;margin:14px 0 4px}
+#plot button{display:flex;flex-direction:column;gap:4px;align-items:center;justify-content:flex-end;padding:0 0 3px;background:transparent;border:0;border-radius:0}
+#plot button span{background:var(--b);width:82%;border-radius:4px 4px 0 0}
+#plot button.off span{background:var(--a)}#plot button[aria-pressed=true]{box-shadow:0 2px var(--ink);background:#edf2f5}
+#plot button:hover{background:#edf2f5}#context{margin-top:5px;min-height:26px}
+.scroll{overflow:auto}table{width:100%;border-collapse:collapse;text-align:right;font-size:.9rem;white-space:nowrap;margin:12px 0}
+th,td{border-bottom:1px solid var(--line);padding:7px 10px}th{background:#eaf1f4;font-size:.85rem}td:first-child,th:first-child{text-align:left}
+td.ok{color:var(--b)}td.fail{color:var(--hot)}td.ok,td.fail{font-weight:650}td button{font-size:.85rem;padding:4px 8px}
+#runs{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin:14px 0 2px}#runs div{min-width:0}
+#runs button{font-weight:500;font-size:.84rem;padding:6px;margin:4px 4px 0 0}#runs .actual{background:#e5f3f0;border-color:#9abfba}
+#runs p{font-size:.88rem;margin:4px 0}
+details{margin:19px 0}summary{cursor:pointer;font-weight:650;color:var(--b)}
+@media(max-width:740px){
+ main{padding:18px 12px 35px}section{padding:12px}button,select,input{font-size:.8rem;padding:7px 8px}
+ .end{margin-left:0}.menu,.legend{gap:6px}h2{font-size:1.08rem}
+ .measures,#runs{grid-template-columns:1fr;gap:7px}article{padding:8px 10px}article strong{font-size:1.08rem}
+ #plot{gap:2px;grid-template-columns:repeat(9,minmax(0,1fr))}#plot button{min-height:72px}
+ .scroll:before{content:"Swipe or scroll for all columns";font-size:.78rem;color:var(--muted)}
+}
+</style>
+<main>
+<small>F00069 &nbsp; / &nbsp; ORDERED TEXT</small>
+<h1>Did many character contexts change?</h1>
+<p>Compare the last 64 excerpts against all earlier ones. Each preceding character gets a score for how much its successors changed. <b class=a>All</b> keeps every score. <b class=b>Broad</b> drops the four largest on each row.</p>
+<p class=banner>Ordered tests failed. Broad alarmed early on both documents. The shuffled follow-up stayed closed.</p>
+<div class=menu>
+ <label>Order<select id=order></select></label>
+ <label>Text<select id=direction><option value=SG>Shakespeare → TinyStories</option><option value=GS>TinyStories → Shakespeare</option><option value=SS>Shakespeare only</option><option value=GG>TinyStories only</option></select></label>
+</div>
+<section>
+ <div class=menu><h2>Score relative to each rule’s threshold</h2>
+ <label class=end>View<select id=zoom><option>Whole stream</option><option>Near this row</option><option>Last 256 rows</option></select></label></div>
+ <div class=legend><b class=a>━ All</b><b class=b>━ Broad</b><span>Orange line · threshold</span><span>Dashed line · source or order jump</span></div>
+ <canvas id=trend aria-label="Two scores relative to their thresholds"></canvas>
+ <p class=note>First 512 rows accumulate counts. Rows 513–1,024 set each threshold to 1.5 times its own peak. Shaded warmup scores use the final threshold for display only. The first possible alarm is row 1,025.</p>
+ <div class=menu><button id=cal>Calibration peak</button><button id=all>First All alarm</button><button id=broad>First Broad alarm</button><button id=old>Earlier Broad peak</button><button id=jump>Last jump</button><button id=tail>Final Broad peak</button></div>
+ <div id=runs></div>
+ <p class=note>Each button shows one continuous run above the threshold and its length. Green runs begin after a true source change. Only the first crossing of the entire stream counts.</p>
+</section>
+<section>
+ <div class=menu><h2>Follow an excerpt</h2><label class=end>Row<input id=pick type=number min=513></label><button id=prev>Previous</button><button id=next>Next</button></div>
+ <input id=slide type=range min=513 aria-label="Select excerpt">
+ <p id=focus></p>
+ <div class=measures>
+  <article id=left class=a></article><article id=right class=b></article>
+ </div>
+ <h2>How much each preceding character contributes</h2>
+ <div id=plot></div>
+ <p class=note>Sorted from largest to smallest. Purple bars are the four that Broad drops. The dot denotes a space. Select a bar for its score.</p>
+ <p id=context></p>
+</section>
+<section>
+ <h2>What counted in this order</h2>
+ <div class=scroll><table>
+ <thead><tr><th>Source</th><th>Rule</th><th>Threshold</th><th>Earlier peak</th><th>Last 128 peak</th><th>First alarm</th><th>Outcome</th></tr></thead>
+ <tbody id=outcomes></tbody></table></div>
+ <p class=note>S denotes Shakespeare and G denotes GPT-4 TinyStories. A switch requires silence through 6,144 rows and detection in the next 128. In each single-source control we moved rows 3,009–3,136 to the end. Both jumps must stay quiet, as must all other eligible rows.</p>
+</section>
+<details><summary>How the scores work</summary>
+<p>Each input has 128 transitions between neighboring characters. For each preceding character let n and m be its number of occurrences in the recent and earlier windows. Compare the two empirical distributions of the next character by Jensen–Shannon divergence J in base two, with equal mixture weights. Its contribution is 4 n m J / (n + m), or zero when either count is zero.</p>
+<p>The scores measure a difference between distributions. No predictive model was trained. The detector sees only current and earlier inputs, without timing hints or labels. The controls reuse much of the same text. Consecutive checks have overlapping windows.</p>
+</details>
+</main>
+<script>
+const data=/*DATA*/;
+const $=id=>document.getElementById(id),num=x=>x.toLocaleString('en-US'),fmt=x=>x.toFixed(2),alphabet='·abcdefghijklmnopqrstuvwxyz';
+const labels={SG:'S → G',GS:'G → S',SS:'S only',GG:'G only'};
+const rules=['All','Broad'];
+let key,cases,c,trace,t,lo,hi,selected=0;
+const score=(u,i)=>trace[(u-1)*29+i],frac=(u,i)=>score(u,i)/c[rules[i]].limit;
+function runs(i){
+ const spans=[];
+ for(let j=1025;j<=c.rows;j++){
+  if(score(j,i)<=c[rules[i]].limit)continue;
+  const last=spans.at(-1);if(last&&last[1]+1===j)last[1]=j;else spans.push([j,j])
+ }
+ return spans
+}
+function graph(){
+ const canvas=$('trend'),ctx=canvas.getContext('2d'),w=canvas.clientWidth,h=canvas.clientHeight,ratio=window.devicePixelRatio||1;
+ canvas.width=Math.floor(w*ratio);canvas.height=Math.floor(h*ratio);ctx.scale(ratio,ratio);
+ const a=43,b=w-13,up=16,down=h-26;
+ const x=u=>a+(b-a)*(u-lo)/(hi-lo),y=v=>down-(down-up)*v/2;
+ const line=(x1,y1,x2,y2,color,wt=1)=>{ctx.beginPath();ctx.lineWidth=wt;ctx.strokeStyle=color;ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke()};
+ const shade=(u,v,tint)=>{ctx.fillStyle=tint;const start=x(Math.max(lo,u)),end=x(Math.min(hi,v));if(end>start)ctx.fillRect(start,up,end-start,down-up)};
+ shade(1,1024.5,'#eaf0f3');shade(c.split+.5,c.rows,c.control?'#f1edf7':'#e3f4ed');
+ ctx.font='12px system-ui';ctx.textBaseline='middle';ctx.textAlign='right';
+ for(const yval of [0,.5,1,1.5,2]){const color=yval===1?'#b85821':'#d6e1e6';line(a,y(yval),b,y(yval),color);
+ ctx.fillStyle=yval===1?'#a5471c':'#4b6873';ctx.fillText(yval+'×',a-4,y(yval))}
+ for(const u of [lo,Math.round(.5*(lo+hi)),hi]){ctx.textAlign=u===lo?'left':u===hi?'right':'center';ctx.fillStyle='#476371';ctx.fillText(num(u),x(u),down+16)}
+ for(const jump of c.control?[3008.5,6016.5]:[6144.5])if(jump>=lo&&jump<=hi){ctx.setLineDash([4,3]);line(x(jump),up,x(jump),down,'#4b6472',1.5);ctx.setLineDash([])}
+ for(let i=0;i<2;i++){
+  const color=['#6749ae','#00685c'][i];
+  ctx.beginPath();ctx.strokeStyle=color;ctx.lineWidth=1.6;
+  for(let u=Math.max(513,lo);u<=hi;u++)ctx.lineTo(x(u),y(frac(u,i)));
+  ctx.stroke();
+  const alarm=c[rules[i]].first;
+  if(alarm&&alarm>=lo&&alarm<=hi){ctx.beginPath();ctx.arc(x(alarm),y(frac(alarm,i)),5.6,0,2*Math.PI);ctx.strokeStyle=color;ctx.lineWidth=1.6;ctx.stroke()}
+ }
+ line(x(t),up,x(t),down,'#142d3e');
+ for(let i=0;i<2;i++){ctx.beginPath();ctx.fillStyle=['#6749ae','#00685c'][i];ctx.arc(x(t),y(frac(t,i)),3.6,0,Math.PI*2);ctx.fill()}
+ canvas.onclick=e=>focusRow(Math.round(lo+(hi-lo)*(e.clientX-canvas.getBoundingClientRect().left-a)/(b-a)))
+}
+function bars(){
+ const values=Array.from({length:27},(_,i)=>[score(t,2+i),i]).sort((a,b)=>b[0]-a[0]);
+ $('plot').replaceChildren();
+ for(const [rank,[value,id]] of values.entries()){
+  const b=document.createElement('button'),v=document.createElement('span');
+  b.setAttribute('aria-pressed',String(selected===rank));if(rank<4)b.className='off';
+  v.style.height=Math.max(1,Math.round((window.innerWidth>740?110:50)*value/values[0][0]))+'px';
+  b.append(v,alphabet[id]);b.title=fmt(value);
+  b.onclick=()=>{selected=rank;bars()};$('plot').append(b)
+ }
+ const [v,i]=values[selected];
+ $('context').textContent='Rank '+(selected+1)+' · '+(alphabet[i]==='·'?'space':alphabet[i])+' · '+fmt(v)+' points · '+(100*v/score(t,0)).toFixed(1)+'% of All · '+(selected<4?'removed by Broad':'retained by Broad');
+}
+function focusRow(row,reset=false){
+ t=Math.min(c.rows,Math.max(513,Math.round(row)));$('pick').value=t;$('slide').value=t;
+ $('prev').disabled=t===513;$('next').disabled=t===c.rows;
+ if($('zoom').selectedIndex===2&&t<c.rows-255)$('zoom').selectedIndex=1;
+ if($('zoom').selectedIndex===0){lo=1;hi=c.rows}
+ else if($('zoom').selectedIndex===2){lo=c.rows-255;hi=c.rows}
+ else if(reset||t<lo||t>hi||hi-lo!==255){lo=Math.min(c.rows-255,Math.max(513,t-128));hi=lo+255}
+ $('focus').textContent='Recent rows '+num(t-63)+'–'+num(t)+' · reference 1–'+num(t-64)+' · '+(t<=1024?'calibration only':t<=c.split?(c.control?'same source':'initial source'):(c.control?'relocated row ':'new source row ')+(t-c.split));
+ for(let i=0;i<2;i++){
+  const title=rules[i],r=c[title],v=score(t,i);
+  let detail=t<=1024?'Calibration only':t===r.first?'First alarm':v>r.limit?'Above after earlier alarm':'Below threshold';
+  $(['left','right'][i]).innerHTML='<strong>'+title+' &nbsp; '+fmt(v)+' / '+fmt(r.limit)+'</strong><span>'+detail+' · '+(100*frac(t,i)).toFixed(1)+'% of threshold</span>'
+ }
+ graph();bars()
+}
+function select(){
+ cases=data[$('order').value].cases;key=$('direction').value;c=cases[key];
+ const bytes=atob(c.trace),array=new DataView(new ArrayBuffer(bytes.length));
+ for(let i=0;i<bytes.length;i++)array.setUint8(i,bytes.charCodeAt(i));
+ trace=Float64Array.from({length:bytes.length/8},(_,j)=>array.getFloat64(j*8,true));
+ $('slide').max=c.rows;$('pick').max=c.rows;selected=0;$('zoom').selectedIndex=0;
+ $('outcomes').replaceChildren();
+ for(const [k,entry] of Object.entries(cases))for(const title of rules){
+   const r=entry[title],tr=document.createElement('tr'),td=document.createElement('td'),b=document.createElement('button');
+   b.textContent=labels[k];if(k===key)b.className='on';
+   b.onclick=()=>{$('direction').value=k;select();focusRow(r.first||r.tail.row);$('trend').scrollIntoView({block:'center'})};td.append(b);tr.append(td);
+   const reason={quiet:'Quiet',false:'False alarm',premature:'Early',missed:'Missed',detected:'New row '+r.delay}[r.reason];
+   for(const v of [title,fmt(r.limit),fmt(r.before.value),fmt(r.tail.value),r.first?num(r.first):'—',reason]){
+    const e=document.createElement('td');e.textContent=v;tr.append(e)
+   }
+   tr.lastElementChild.className=r.passed?'ok':'fail';$('outcomes').append(tr)
+ }
+ $('runs').replaceChildren();
+ for(let i=0;i<2;i++){
+  const box=document.createElement('div'),name=document.createElement('strong');name.className=['a','b'][i];name.textContent=rules[i];box.append(name);
+  const group=document.createElement('p');box.append(group);const spans=runs(i);
+  if(!spans.length)group.textContent='No crossings';
+  for(const [u,v] of spans){
+   const b=document.createElement('button');b.textContent=num(u)+(v>u?'–'+num(v):'')+' · '+(v-u+1)+(u===v?' row':' rows');
+   if(!c.control&&u>c.split)b.className='actual';
+   b.onclick=()=>{$('zoom').selectedIndex=1;focusRow(u,true)};group.append(b)
+  }
+  $('runs').append(box)
+ }
+ for(const [id,u] of [['cal',c.Broad.calibration.row],['all',c.All.first],['broad',c.Broad.first],['old',c.Broad.before.row],['jump',c.split+1],['tail',c.Broad.tail.row]]){
+  $(id).disabled=!u;$(id).onclick=()=>focusRow(u,true)
+ }
+ focusRow(c.Broad.first||c.Broad.before.row,true)
+}
+for(const [name,obj] of Object.entries(data))$('order').add(new Option(obj.seed?'Shuffle '+obj.seed:'Document order',name));
+$('order').disabled=$('order').length===1;$('order').onchange=select;$('direction').onchange=select;
+$('prev').onclick=()=>focusRow(t-1);$('next').onclick=()=>focusRow(t+1);
+$('slide').oninput=()=>focusRow(+$('slide').value);$('pick').onchange=()=>focusRow(+$('pick').value);
+$('zoom').onchange=()=>focusRow($('zoom').selectedIndex===2?c.split+1:t,true);
+window.onresize=()=>{graph();bars()};select();document.body.dataset.ready='yes'
+</script>
+</html>
