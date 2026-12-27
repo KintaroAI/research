@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How many times did it happen? · Column 18</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#163237;--quiet:#4b6666;--line:#d3dfdb;--teal:#006450;--pale:#e9f6f1;--purple:#5c4780;--lilac:#f4effa;--amber:#994109}
+body{background:#f5f6f2;margin:0;color:var(--ink);font:15px/1.52 system-ui,sans-serif}
+main{max-width:1010px;margin:auto;padding:30px 24px}
+h1,h2,h3{letter-spacing:-.035em;line-height:1.15;margin:5px 0 11px}
+h1{font-size:clamp(30px,4vw,45px)}h2{font-size:clamp(21px,3vw,27px)}h3{font-size:18px}
+p{margin:8px 0;max-width:86ch}header,.line,.opts,.group{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+header,.line{justify-content:space-between}
+.eyebrow{font:600 12px/1.5 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.065em;color:var(--teal)}
+small,.note,footer{font-size:14px;color:var(--quiet)}
+section{background:white;border:1px solid var(--line);border-radius:16px;padding:22px;margin:18px 0}
+button,select{font:inherit;background:white;color:var(--ink);padding:7px 11px;border:1px solid #93aaa6;border-radius:8px;cursor:pointer;min-height:38px}
+button[aria-pressed=true]{background:var(--teal);color:white;border-color:var(--teal)}
+button:hover,select:hover{border-color:var(--teal)}
+:focus-visible{outline:3px solid #ce6619;outline-offset:2px}
+input{accent-color:var(--teal);cursor:pointer;width:100%;margin:8px 0}
+.opts{margin:14px 0}
+.twin{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin:12px 0}
+.card{padding:15px;border-radius:10px;background:var(--pale);border-top:3px solid var(--teal)}
+.card.counts{background:var(--lilac);border-color:var(--purple)}
+.card.counts h3{color:var(--purple)}.card.presence h3{color:var(--teal)}
+.ruler{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;align-items:end;padding-top:4px}
+.ruler button{border-color:transparent;padding:4px 0;display:flex;flex-direction:column;align-items:center;min-width:0;background:transparent}
+.ruler button[aria-pressed=true]{background:#ffffffd9;color:var(--ink);border-color:currentColor}
+.ruler .bar{height:59px;width:57%;display:flex;align-items:end;background:#ffffff91;border-bottom:1px solid #c4cfcb}
+.ruler .bar span{display:block;width:100%;background:var(--teal);border-radius:3px 3px 0 0}
+.counts .bar span{background:var(--purple)}
+.ruler b{font:600 13px/1.5 ui-monospace,monospace;letter-spacing:-.04em}
+.ruler .label{font-size:12px}
+.measure{display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap;margin:8px 0 0;font-size:14px}
+.status{font-weight:650;margin-top:12px}
+table{border-collapse:collapse;width:100%;font-size:14px;table-layout:fixed}
+td,th{text-align:right;border-bottom:1px solid var(--line);padding:7px 5px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+td:first-child,th:first-child{text-align:left}th{font-weight:500;color:var(--quiet)}
+.gaps th:first-child{width:24%}
+.dark{color:var(--ink);font-weight:600}
+.surprise{color:var(--amber);font-weight:600}
+.case{display:grid;gap:4px;grid-template-columns:repeat(var(--columns),minmax(0,1fr));max-width:100%;margin:9px 0 15px}
+.case span{background:#edf2f1;border-radius:4px;height:34px;display:grid;place-items:center;font:600 17px/1 ui-monospace,monospace}
+.case .A{color:white;background:#355681}.case .B{color:white;background:#97500f}
+.code{font:600 14px ui-monospace,monospace}
+.fold{border-top:1px solid var(--line);padding-top:12px;margin-top:15px}
+summary{color:var(--teal);font-weight:600;cursor:pointer}
+#detail{margin-bottom:15px}
+#detail tr.informative{background:var(--pale)}
+#detail th:first-child{width:12%}
+@media(max-width:765px){
+main{padding:18px 11px}.twin{grid-template-columns:1fr;gap:10px}section{padding:15px 12px}
+button,select{padding:7px;font-size:14px}.case{gap:2px}.case span{font-size:14px}
+th,td{padding:7px 3px;font-size:13px}.opts{gap:8px}
+}
+@media(max-width:460px){.card{padding:10px}.ruler b{font-size:11px}.ruler{gap:0}
+body{font-size:14px}.case{gap:1px}.case span{font-size:12px}.case.long{grid-template-columns:repeat(var(--half),1fr)}.gaps th:first-child{width:19%}
+th,td,.code{font-size:12px}#detail th:first-child{width:13%}.measure{font-size:13px}.eyebrow{font-size:11px}}
+</style>
+</head>
+<body><main>
+<header><div class="eyebrow">KintaroAI · Column 18 · 27 Dec 2026</div><button id="reset">Reset</button></header>
+<h1>How many times did it happen?</h1>
+<p>Two learners choose between opposite answers. Each counts every earlier and later tile pair, including neutral tiles. One keeps every count. The other gives each distinct pair at most one vote per opening.</p>
+<section>
+<div class="eyebrow">01 · Learning across a switch</div>
+<h2>Can both rules stay accessible?</h2>
+<div class="opts" id="tasks">
+<button data-case="early">New cues early</button>
+<button data-case="late">New cues late</button>
+<button data-case="repetition">Repetition matters</button>
+<label>First rule <select id="first"><option>XOR</option><option>XNOR</option></select></label>
+</div>
+<p id="scenario"></p>
+<p class="note">Each learner gets five lessons of the first rule and then five of the second. Select a lesson below. Lesson 0 is just before the switch. A point requires the correct answer under both rules at the same cue timing.</p>
+<div class="twin">
+<div class="card counts"><h3>Count every occurrence</h3><div class="ruler" id="counts"></div><div class="measure" id="countStats"></div></div>
+<div class="card presence"><h3>One vote per distinct pair</h3><div class="ruler" id="presence"></div><div class="measure" id="presenceStats"></div></div>
+</div>
+<h3 id="heading"></h3>
+<table class="gaps"><thead><tr><th>Neutral tiles between cues</th><th>Timings</th><th>Every occurrence</th><th>One vote</th></tr></thead>
+<tbody id="groups"></tbody></table>
+<p class="note">Worst accuracy covers lessons 1–5. Each timing was checked on all 256 input rows. Once a table knows the rule, every row at that timing gives the same routing verdict.</p>
+</section>
+<section>
+<div class="eyebrow">02 · One decision</div>
+<h2>Which table wins this opening?</h2>
+<div class="opts"><label>Length <select id="length"><option value="8"></option><option value="16"></option><option value="32"></option></select></label>
+<label>Actual rule <select id="rule"><option>XOR</option><option>XNOR</option></select></label></div>
+<div class="twin">
+<div><label for="gap" class="line">Neutral tiles between cues <output id="ngap"></output></label><input id="gap" type="range" min="0" max="4" value="2"></div>
+<div><label for="offset" class="line">Neutral tiles before first cue <output id="start"></output></label><input id="offset" type="range" min="1" max="5" value="1"></div>
+</div>
+<div id="tiles" class="case"></div>
+<p id="legend" class="note"></p>
+<div class="twin">
+<div class="card counts"><h3>Count every occurrence</h3><div id="rawPick"></div></div>
+<div class="card presence"><h3>One vote per distinct pair</h3><div id="bitPick"></div></div>
+</div>
+<p class="note">Each table remembers the mean over its own lessons. The smaller squared distance wins. Equal distances favor the older table. The two controls below follow the same opening.</p>
+<div class="opts"><button data-mode="counts">Inspect counts</button><button data-mode="presence">Inspect one vote</button></div>
+<table id="detail"><thead><tr><th>Pair</th><th>Times seen</th><th>Kept</th><th>Old mean</th><th>New mean</th></tr></thead><tbody id="features"></tbody></table>
+<p id="clue"></p>
+<details class="fold"><summary>What this example measures</summary>
+<p>Each complete local table predicts all seven outcomes for every eight-tile input. The same inputs require opposite outputs under XOR and XNOR. Choosing the wrong table misses all seven. Every lesson covers all four pairs of neighboring input tiles. The opening is a separate cue stream.</p>
+<p>Training never supplies a rule label. The first forecast error by the only available table opens the second table. Later, only the table consistent with each observed result updates its own prototype. No earlier episodes are replayed.</p>
+<p>This viewer reads saved comparisons. Changing the controls selects another recorded result. The feature table explains that result using the recorded pair counts and prototype sums. Green rows distinguish the two learned means.</p>
+</details>
+</section>
+<footer>Deterministic synthetic test. Repeated neutral tiles are exact copies and both opening boundaries are known. These assumptions make one-vote routing particularly easy to inspect.</footer>
+</main>
+<script>
+'use strict';
+const data=__RESULTS__;
+const el=id=>document.getElementById(id);
+const names=['XOR','XNOR'];
+const pct=(x,n)=>x===0?'0%':x===n?'100%':(100*x/n).toFixed(1)+'%';
+const num=x=>Number.isInteger(x)?String(x):x.toFixed(2);
+let step=5,task='early',mode='counts';
+function controls(run,key){
+ for(const [k,b] of Array.from(el(key).children).entries()){
+  const m=run.checks[k].total;
+  b.setAttribute('aria-pressed',String(step===k));
+  b.innerHTML='<b>'+pct(m.both,m.placements)+'</b><span class="bar"><span style="height:'+100*m.both/m.placements+'%"></span></span><span class="label">'+k+'</span>';
+ }
+ el(key==='counts'?'countStats':'presenceStats').innerHTML='<span>Worst <b>'+pct(run.worst,data.cases.length)+'</b></span><span>Final <b>'+pct(run.final,data.cases.length)+'</b></span>';
+}
+function inspect(runs,repeat){
+ const n=+el('length').value;
+ for(const option of el('length').children)option.textContent=(Number(option.value)+(repeat?4:0))+' tiles';
+ el('gap').max=n-4;
+ const gap=+el('gap').value;
+ el('offset').max=n-gap-3;
+ const i=+el('offset').value, j=i+gap+1;
+ const index=data.cases.findIndex(([l,a,b])=>l===n&&a===i&&b===j);
+ el('ngap').textContent=gap;el('start').textContent=i;
+ const truth=names.indexOf(el('rule').value),first=names.indexOf(el('first').value);
+ const signal=data.openings[repeat?'repetition':'timing'][index][truth];
+ const cells=el('tiles');
+ cells.style.setProperty('--columns',signal.tiles.length);
+ cells.style.setProperty('--half',signal.tiles.length/2);
+ cells.classList.toggle('long',signal.tiles.length>20);
+ cells.innerHTML=Array.from(signal.tiles,c=>'<span class="'+c+'">'+(c==='.'?'·':c)+'</span>').join('');
+ el('legend').textContent=(repeat?'XOR places three As before the first B and one after the second. XNOR reverses those counts. The gap lies between the two Bs.':'A before B signals XOR. B before A signals XNOR.')+' Each dot is a neutral observation.';
+ for(const key of ['counts','presence']){
+  const c=runs[key].checks[step], winner=+c.routes[index][first^truth];
+  const values=signal.counts.map(x=>key==='counts'?x:Math.min(1,x));
+  const means=c.branches.map(b=>b.total.map(x=>x/b.lessons));
+  const ds=means.map(mean=>mean.reduce((v,x,k)=>v+(x-values[k])**2,0));
+  const correct=winner===(first^truth), tie=step&&Math.abs(ds[0]-ds[1])<1e-8;
+  const status=(winner?'New':'Old')+' table wins · '+names[first^winner]+' · '+(correct?'correct':'wrong');
+  el(key==='counts'?'rawPick':'bitPick').innerHTML='<div class="measure"><span>Old distance² <b>'+num(ds[0])+'</b></span><span>New <b>'+(step?num(ds[1]):'absent')+'</b></span></div><div class="status '+(correct?'dark':'surprise')+'">'+status+(tie?' (tie)':'')+'</div>';
+  if(key===mode){
+    el('features').innerHTML=data.pairs.map((name,k)=>'<tr class="'+(step&&means[0][k]!==means[1][k]?'informative':'')+'"><td class="code">'+name.replaceAll('.','·')+'</td><td>'+signal.counts[k]+'</td><td>'+values[k]+'</td><td>'+num(means[0][k])+'</td><td>'+(step?num(means[1][k]):'—')+'</td></tr>').join('');
+    el('clue').textContent=!step?'Only the old table exists at this checkpoint.':repeat?(key==='counts'?'Compare AB with BA. The more frequent direction reverses with the rule.':'Both AB and BA occurred in both rules. The single votes erase the difference in repetition.'):(key==='counts'?'Counts involving dots vary with cue placement. Inspect their old and new means.':'The dots precede and follow both cues. AB and BA are the only pairs whose presence tells the rules apart.');
+  }
+ }
+}
+function render(){
+ const repeat=task==='repetition', runs=data.runs[task][el('first').value];
+ for(const b of document.querySelectorAll('[data-case]'))b.setAttribute('aria-pressed',String(b.dataset.case===task));
+ for(const b of document.querySelectorAll('[data-mode]'))b.setAttribute('aria-pressed',String(b.dataset.mode===mode));
+ const before=runs.counts.training.map(t=>t.cues.search(/[AB]/));
+ el('scenario').textContent=(repeat?'Both rules contain the same cues. Only their repetition pattern differs. ':'The same two cues appear in opposite orders. ')+'In successive old lessons, the number of leading neutral tiles was '+before.slice(0,5).join(', ')+'. In new lessons it was '+before.slice(5).join(', ')+'.';
+ for(const key of ['counts','presence'])controls(runs[key],key);
+ el('heading').textContent='Joint accuracy after '+step+(step===1?' new lesson':' new lessons');
+ const bins=[[0,0],[1,4],[5,12],[13,28],[0,28]];
+ el('groups').innerHTML=bins.map(([a,b],i)=>{
+   const totals=['counts','presence'].map(key=>runs[key].checks[step].by_gap.slice(a,b+1).reduce((s,r)=>[s[0]+r.both,s[1]+r.placements],[0,0]));
+   return '<tr class="'+(i===4?'dark':'')+'"><td>'+(i===4?'All':a===b?'0':a+'–'+b)+'</td><td>'+totals[0][1]+'</td>'+totals.map(pair=>'<td>'+pct(...pair)+'</td>').join('')+'</tr>';
+ }).join('');
+ inspect(runs,repeat);
+}
+for(const key of ['counts','presence'])for(let i=0;i<6;i++){
+ const b=document.createElement('button');b.onclick=()=>{step=i;render()};b.setAttribute('aria-label','Lesson '+i);el(key).appendChild(b);
+}
+document.querySelectorAll('[data-case]').forEach(b=>b.onclick=()=>{task=b.dataset.case;render()});
+document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{mode=b.dataset.mode;render()});
+document.querySelectorAll('select,input').forEach(e=>e.addEventListener('input',render));
+el('reset').onclick=()=>{
+ step=5;task='early';mode='counts';
+ for(const [key,v] of Object.entries({first:'XOR',rule:'XOR',length:'8',gap:'2',offset:'1'}))el(key).value=v;
+ render();
+};
+el('reset').click();
+</script></body></html>
