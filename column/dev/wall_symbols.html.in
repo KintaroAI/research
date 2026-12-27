@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>One symbol, two walls · Column 20</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#192f3b;--quiet:#4b6670;--line:#d6e1df;--blue:#184988;--teal:#00604c;--mint:#e3f5eb;--bad:#914020;--peach:#ffefe5}
+body{margin:0;background:#f3f6f4;color:var(--ink);font:15px/1.5 system-ui,sans-serif}
+main{max-width:1010px;padding:28px 20px;margin:auto}
+section{margin:18px 0;border:1px solid var(--line);background:white;border-radius:16px;padding:22px}
+h1,h2,h3{line-height:1.15;letter-spacing:-.035em;margin:8px 0}
+h1{font-size:clamp(30px,4vw,44px)}h2{font-size:clamp(21px,3vw,26px)}h3{font-size:18px}
+p{margin:9px 0;max-width:89ch}
+header,.flex{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+header{justify-content:space-between}
+.eyebrow{font:600 12px/1.5 ui-monospace,monospace;color:var(--teal);letter-spacing:.07em;text-transform:uppercase}
+small,.note,footer{color:var(--quiet);font-size:14px}.note{margin:14px 0}
+button,select{font:inherit;background:white;color:var(--ink);min-height:37px;border-radius:8px;border:1px solid #9aada8;padding:5px 10px;cursor:pointer}
+button:hover,select:hover{border-color:var(--teal)}button[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:white}
+:focus-visible{outline:3px solid #d6641b;outline-offset:3px}
+.flex{margin:14px 0}.arm{padding:11px 14px;border-radius:12px;background:#f0f4f4;gap:14px}
+label{display:flex;align-items:center;gap:6px}
+.stats,.flow{display:grid;gap:10px;margin:16px 0}
+.stats{grid-template-columns:repeat(4,minmax(0,1fr))}
+.stat{border:1px solid var(--line);border-radius:10px;padding:12px}
+.stat strong{display:block;font-size:26px;line-height:1.3;color:var(--blue);font-weight:650}
+.flow{grid-template-columns:repeat(3,1fr)}
+.stage{padding:14px 8px;background:#f1f5f4;border-radius:12px;text-align:center}
+.stage b{display:block}
+.board{width:min(100%,159px);display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin:12px auto;aspect-ratio:1}
+.board span{background:#e1e8e7;border-radius:6px;color:#556970;font:600 17px/1 system-ui;display:grid;place-items:center}
+.board .wall{background:#c0cdcd}
+.board .wall.seen{background:#304e60;color:white}
+.board .seen{background:white;border:1px solid #92a4b1;color:var(--ink)}
+.board .cursor{background:#20659a;color:white;font-size:23px}
+.board .wrong{background:var(--peach);color:var(--bad);border:2px solid #ae582e}
+.callout{padding:13px 15px;border-radius:10px;color:var(--teal);background:var(--mint);margin:14px 0}
+.callout.bad{color:var(--bad);background:var(--peach)}
+table{table-layout:fixed;width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:8px 5px;text-align:right;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+th{color:var(--quiet);font-weight:500}td:first-child,th:first-child{text-align:left}
+tr.on{background:var(--mint)}.wide th:first-child{width:23%}
+footer{padding-bottom:15px}
+summary{color:var(--teal);font-weight:600;cursor:pointer}details{margin:15px 0 4px}
+@media(max-width:740px){
+ main{padding:19px 12px}section{padding:15px}
+ .stats{grid-template-columns:1fr 1fr}.arm{gap:8px}button,select{padding:6px 7px;font-size:14px}
+ th,td{font-size:13px;padding:7px 3px}
+}
+@media(max-width:530px){
+ body{font-size:14px}.eyebrow{font-size:11px}.flow{gap:4px}.stage{font-size:12px;padding:10px 3px}
+ .board{gap:2px}.board span{font-size:13px;border-radius:3px}.board .cursor{font-size:16px}
+ .stat{padding:9px}.stat strong{font-size:23px}small,.note,footer{font-size:13px}
+ section{padding:14px 10px}.arm{padding:10px}.stage small{font-size:12px}
+ th,td{font-size:12px;padding:7px 2px}
+}
+</style></head>
+<body><main>
+<header><div class="eyebrow">KintaroAI · Column 20 · 27 Dec 2026</div><button id="reset">Reset</button></header>
+<h1>One symbol, two walls</h1>
+<p>The sender sees the squares to either side of the cursor. It sends one ID before anyone tells the receiver which way to move. Can the receiver recover both hidden squares and predict whether the cursor moves?</p>
+<section>
+<div class="eyebrow">01 · Frozen learners</div>
+<h2>How much of the message is useful?</h2>
+<div class="flex arm">
+<label>Sender <select id="view"><option value="0">Two neighbors</option><option value="1">Plus top tile</option></select></label>
+<label>IDs <select id="capacity"><option>2</option><option selected>4</option></select></label>
+<label>Seed <select id="seed"><option>0</option><option>1</option></select></label>
+<label>Sweeps <select id="step"><option>1</option><option>4</option><option selected>16</option></select></label>
+</div>
+<div id="stats" class="stats"></div>
+<p id="summary" class="note"></p>
+<details><summary>Where the limits come from</summary>
+<p>At any fixed layout there are four possible pairs of hidden squares. Two IDs allow only two different pairs of answers. Each remaining pair costs at least one mistake across its Left and Right commands. That allows six correct moves out of eight. A four-ID sender can preserve everything. A silent receiver gets half the moves right by balance.</p>
+<p>The sender recruits one prototype for each new patch until the channel fills. Only the nearest prototype updates thereafter. The receiver learns what each ID usually means from clean simulator targets. Its move estimates and wall estimates have separate counters. Every sweep has 64 training episodes. Sweep number counts completed sweeps. The frozen test uses the other eight board layouts.</p>
+</details>
+</section>
+<section>
+<div class="eyebrow">02 · Change the message</div>
+<h2>Hold the real board and command fixed</h2>
+<div class="flex">
+<label>Left <select id="left"><option value="0">Open</option><option value="1" selected>Wall</option></select></label>
+<label>Right <select id="right"><option value="0">Open</option><option value="1">Wall</option></select></label>
+<label>Layout <select id="layout"></select></label>
+<label>Command <select id="side"><option value="0">Left</option><option value="1" selected>Right</option></select></label>
+</div>
+<div class="flex">
+<button data-key="clean">Original</button><button data-key="requested">Flip requested tile</button><button data-key="other">Flip other tile</button><button data-key="silence">Silence</button><button data-key="hidden">Hide both</button>
+</div>
+<div class="flow" id="flow"></div>
+<p id="verdict" class="callout" aria-live="polite"></p>
+<p class="note">■ is a wall. A dot marks an open square. The blue cursor stays centered in the preview. The middle board shows the sender’s input. Question marks hide every tile outside the crop. The receiver gets the ID alone and predicts both squares before the command. Other cells are unknown. Hiding both squares replaces them with open tiles at the sender.</p>
+<h3>Code on this layout</h3>
+<table><thead><tr><th>Walls L / R</th><th>ID</th><th>Restored</th><th>Left</th><th>Right</th></tr></thead><tbody id="codes"></tbody></table>
+<p class="note">A highlighted row shows which board supplied the ID. Change the layout with the wider sender to see whether the top tile affects the code.</p>
+<h3>All eight held-out layouts</h3>
+<table class="wide"><thead><tr><th>Message</th><th>Moves</th><th>Exact pair</th><th>Move flips</th><th>Only asked tile flips</th><th>Only other tile flips</th></tr></thead><tbody id="scores"></tbody></table>
+<p class="note">Accuracy uses the original board. Flips compare the receiver’s predictions with the original message. The random donor average tries all four wall pairs independently on the same layout, including the original.</p>
+</section>
+<section>
+<div class="eyebrow">03 · Every run at this sweep</div>
+<h2>Which side did the receiver learn?</h2>
+<table class="wide"><thead><tr><th>Input</th><th>IDs</th><th>Seed</th><th>Left</th><th>Right</th><th>Pair</th><th>Moves</th></tr></thead><tbody id="all"></tbody></table>
+<p class="note">Each side has 32 balanced commands. Pair accuracy counts all 32 boards twice, once per command. The two seeds change the order in which examples arrive. ID numbers have no assigned meaning.</p>
+</section>
+<footer>The new layouts change the background. Every local patch has appeared during training. These cells test communication under a known input crop, with clean supervision and no visual search.</footer>
+</main>
+<script>
+'use strict';
+const data=__RESULTS__;
+const el=x=>document.getElementById(x),val=x=>Number(el(x).value);
+const pct=(x,n=64)=>Number((100*x/n).toFixed(1))+'%';
+const action=x=>x?'Move':'Stay', tiles=w=>w.map(t=>t?'■':'·').join(' / ');
+const row=(cells,on)=>'<tr'+(on?' class="on"':'')+'>'+cells.map(c=>'<td>'+c+'</td>').join('')+'</tr>';
+const words={clean:'Original',requested:'Requested',other:'Other',silence:'Silence',hidden:'Hidden',shuffle:'Random donor'};
+let selected='clean';
+function grid(layout,pair,mode,wide,truth){
+ const tiles=[...layout.slice(0,3),pair[0],null,pair[1],0,layout[3],0];
+ return '<div class="board">'+tiles.map((v,i)=>{
+  if(v===null)return '<span class="cursor">+</span>';
+  const local=i===3||i===5;
+  const seen=mode==='real'||local||mode==='send'&&i===1&&wide;
+  const wrong=mode==='recv'&&local&&v!==truth[(i-3)/2];
+  return '<span class="'+(seen?'seen ':'')+(v&&seen?'wall ':'')+(wrong?'wrong':'')+'">'+(!seen?'?':v?'■':'·')+'</span>';
+ }).join('')+'</div>';
+}
+function render(){
+ const k=val('capacity'),wide=Boolean(val('view')),seed=val('seed'),sweep=val('step');
+ const run=data.runs.find(r=>r.seed===seed&&r.wider===wide&&r.capacity===k);
+ const current=r=>r.checks.find(c=>c.sweep===sweep);
+ const check=current(run),s=check.scores.clean;
+ const trace=run.traces[sweep-1],live=trace.filter(x=>x[2]==='1').length;
+ el('stats').innerHTML=[['Move accuracy',pct(s.moves),'Limit '+pct(4+k,8)],['Exact walls',pct(s.pair),'Limit '+pct(k,4)],['Left moves',pct(s.left,32),s.left+' of 32'],['Right moves',pct(s.right,32),s.right+' of 32']].map(([title,value,caption])=>'<div class="stat">'+title+'<strong>'+value+'</strong><small>'+caption+'</small></div>').join('');
+ el('summary').textContent='On the live training stream during sweep '+sweep+', the receiver predicted '+live+' of 64 moves correctly. The scores above use frozen predictions on new layouts.';
+ const i=2*val('left')+val('right'),side=val('side'),j=val('layout'),layout=data.held[j];
+ const held=check.rows.slice(4*j,4*j+4),walls=data.walls[i];
+ const donor={clean:i,requested:i^(2-side),other:i^(1+side),silence:-1,hidden:0}[selected];
+ const silent=donor<0,source=silent?null:held[donor];
+ const code=silent?'Silent':'ID '+source.symbol;
+ const predicted=silent?check.receiver.pooled.slice(0,2).map(x=>Number(x>0)):source.restored;
+ const move=silent?Number(check.receiver.pooled[side+2]>=0):source.moves[side];
+ const actual=1-walls[side],changed=held[i].moves[side]!==move;
+ const stage=(name,body,label)=>'<div class="stage"><b>'+name+'</b>'+body+'<small>'+label+'</small></div>';
+ el('flow').innerHTML=stage('Real board',grid(layout,walls,'real',wide,walls),(side?'Right':'Left')+' → '+action(actual))
+   +stage('Sender',grid(layout,silent?walls:data.walls[donor],'send',wide,walls),code)
+   +stage('Receiver',grid(layout,predicted,'recv',wide,walls),action(move));
+ el('verdict').className='callout'+(move===actual?'':' bad');
+ el('verdict').textContent=(move===actual?'Correct move. ':'Wrong move. ')+(changed?'The prediction flipped. ':'The move prediction stayed the same. ')+(tiles(walls)===tiles(predicted)?'Both walls were restored correctly.':'The reconstruction differs from the real board.');
+ el('codes').innerHTML=held.map((r,index)=>row([tiles(data.walls[index]),r.symbol,tiles(r.restored),...r.moves.map(action)],donor===index)).join('');
+ el('scores').innerHTML=Object.entries(words).map(([key,label])=>{
+  const t=check.scores[key];
+  return row([label,...['moves','pair','flips','changed_requested_only','changed_other_only'].map(m=>pct(t[m],t.n))],selected===key);
+ }).join('');
+ el('all').innerHTML=data.runs.map(r=>{
+  const t=current(r).scores.clean;
+  return row([r.wider?'Plus top':'Local',r.capacity,r.seed,pct(t.left,32),pct(t.right,32),pct(t.pair),pct(t.moves)],r===run);
+ }).join('');
+ document.querySelectorAll('[data-key]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.key===selected)));
+}
+data.held.forEach((_,i)=>el('layout').appendChild(new Option(i+1,i)));
+document.querySelectorAll('[data-key]').forEach(b=>b.onclick=()=>{selected=b.dataset.key;render()});
+document.querySelectorAll('select').forEach(e=>e.addEventListener('input',render));
+el('reset').onclick=()=>{
+ for(const [name,value] of Object.entries({capacity:4,view:0,seed:0,step:16,left:1,right:0,side:1,layout:0}))el(name).value=String(value);
+ selected='clean';render();
+};
+el('reset').click();
+</script></body></html>

@@ -1,6 +1,6 @@
 # column
 
-**Current · 2026-12-27** · [c/00020](00020-wall-symbols/README.md) · Running. Can local cells learn to communicate the state of two hidden squares in one symbol?
+**Current · 2026-12-27** · [c/00020](00020-wall-symbols/README.md) · Complete. Four symbols let two cells communicate both hidden walls. One irrelevant bit cut accuracy from 100% to 75%.
 Self-organizing competitive categorization cell — a cortical minicolumn model.
 
 ## What
@@ -260,7 +260,7 @@ Pure CPU, PyTorch. ~5,000 steps/s for instantaneous and streaming.
 | [00017](00017-order-branches/README.md) | Order-selected branches | Complete · Both rules stayed intact while timing bias drove joint accuracy to zero. Balanced cue timings restored 100% on all 106 timings. |
 | [00018](00018-trace-saturation/README.md) | Saturating an order trace | Complete · Counting pair presence passed 541/541 biased timings. It failed when repetition itself signaled the rule. |
 | [00019](00019-stable-directions/README.md) | Stable pair directions | Complete · One counterexample per block helped select a stable order relation. Without exceptions, paired accuracy fell from 72/72 to 24/72. |
-| [00020](00020-wall-symbols/README.md) | A wall in one symbol | Running · Can local cells learn to communicate the state of two hidden squares in one symbol? |
+| [00020](00020-wall-symbols/README.md) | A wall in one symbol | Complete · Four symbols let two cells communicate both hidden walls. One irrelevant bit cut accuracy from 100% to 75%. |
 
 ## Repository structure
 
