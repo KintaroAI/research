@@ -1,6 +1,6 @@
 # vm-00482 · Can changing vision break a frozen predictor?
 
-**Complete, pending tag · 2026-12-27** · [Plan](../tasks/00497-vision-drift.md) · [Inference](../dev/vision_drift.py) · [Scores](../dev/vision_drift_score.py) · [Audit](../dev/vision_drift_verify.py) · [Reproduce](Makefile)
+**Complete · 2026-12-27** · Source `exp/vm-00482` · [Plan](../tasks/00497-vision-drift.md) · [Inference](../dev/vision_drift.py) · [Scores](../dev/vision_drift_score.py) · [Audit](../dev/vision_drift_verify.py) · [Reproduce](Makefile)
 
 **Yes. With the same Transformer, food prediction fell from 55.91% to 1.61% after just
 500 cursor updates to vision.** When given the correct future, that new encoder and
