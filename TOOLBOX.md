@@ -1745,8 +1745,8 @@ The [reusable predictors plan](REUSABLE_PREDICTORS.md) sets the order and descri
    voting after it joins [F82] [F85] [F87] [F94] [F95] [F96] [F98] [F100].
    For [competing descendants](#competing-children-under-frozen-parents), measure what
    restricting access costs before growing deeper [F101]. Test conditional
-   competition on the two-source stream from [F102]. On Shakespeare
-   check if a parent can carry a missing fact before adding depth [F103] [F104].
+   competition on the two-source stream from [F102]. The Shakespeare
+   [parent message test is paused](DECISIONS.md#pause-shakespeare-parent-messages) [F103] [F104].
 2. [Smallest necessary branch](REUSABLE_PREDICTORS.md#2-smallest-necessary-branch) compares an interface,
    private vectors, a layer and a whole predictor on the same conflicts [V481] [V295] [F27] [F97] [F99].
 3. [Learned connections](REUSABLE_PREDICTORS.md#3-learned-connections) combine the [rotating challenger](#slow-votes-and-fast-warnings)

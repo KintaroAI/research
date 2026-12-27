@@ -512,6 +512,6 @@
       "training-the-best-predictor": "Compare the prefix winner with assignment after observing the entire excerpt.",
       "weighting-forecasts-by-past-errors": "Compare a fixed route with updating the forecast probabilities as each character arrives."
     },
-    "next": "Use identical child inputs and change an earlier parent-only cue. Does the predicted answer change correctly for unfamiliar combinations?"
+    "next": "Shakespeare parent messages are paused. On F102's two-source stream, compare selective and unrestricted competition during learning. Test each trained group under both routing rules."
   }
 }

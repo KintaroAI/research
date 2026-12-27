@@ -146,3 +146,13 @@ missed their prediction margins and neither improved writing. Keep a trained
 no-link control alongside the muted intervention. Continue to defer more tree
 levels until the connection demonstrates useful information transfer and
 a writing gain. The one-seed result leaves other ways to communicate open.
+The [follow-up is paused](#pause-shakespeare-parent-messages).
+
+## Pause Shakespeare parent messages
+
+**27 December 2026.** Matching only the last eight characters of the parent's
+history in [F104](llm-fundamentals/00104-writing-together/README.md) came
+within 0.00152 bits per character of the full history. Local word completion
+could explain much of the benefit. Set this line aside. If we return to it,
+use the [missing fact test](OPEN_QUESTIONS.md#can-a-parent-pass-a-missing-fact-to-its-children)
+where the same local context requires different answers.

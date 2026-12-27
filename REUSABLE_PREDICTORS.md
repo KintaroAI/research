@@ -19,14 +19,13 @@ only the parent's last eight characters nearly recovered its full benefit.
 There was no writing gain. Keep the [F103](llm-fundamentals/00103-writing-tree/README.md)
 depth limit.
 
-**Next proposal** · Test whether a parent can supply a fact hidden from its
-children. Keep the last 32 characters identical across different earlier cues.
-Vary only that cue and check the predicted answer against a child alone,
-swapped messages and a full-context single. Hold out combinations. Start with
-`./research tool "parent messages"`. The [F102](llm-fundamentals/00102-flexible-routing/README.md)
-live two-source routing control, [F100](llm-fundamentals/00100-backup-access/README.md)
-backup deactivation and [pruning or sharing](BRANCHING.md#when-can-we-remove-or-share-a-predictor)
-remain open.
+**Paused** · [Shakespeare parent messages](DECISIONS.md#pause-shakespeare-parent-messages).
+The next experiment is open for selection. The leading proposal is to
+[test learned connections](#3-learned-connections) by breaking a shortcut
+while keeping a shared rhythm. Start with `./research related C31` and
+compare visible-input errors at equal coverage and cost. Alternatives include
+[recombining frozen skills](#4-recursive-composition) and testing when to
+stop using a backup on [F100's saved forecasts](llm-fundamentals/00100-backup-access/README.md).
 
 ## Research priorities
 

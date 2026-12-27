@@ -15,7 +15,8 @@ Competition gained just 0.00312 bits per character over assigning rows
 at random. A frozen parent helped inside words. A child with the same
 history may learn to use the parent for spelling and ignore earlier context.
 
-**Proposed test** · Hide an earlier name or object from the child. Use matched
+**[Paused on 27 December](DECISIONS.md#pause-shakespeare-parent-messages).**
+If resumed, hide an earlier name or object from the child. Use matched
 suffixes of 32 characters and make that earlier cue determine the answer.
 Check whether swapping the parent cue switches the answer in both directions.
 Use a child alone and a full-context single. Withhold combinations to measure
