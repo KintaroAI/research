@@ -6,7 +6,7 @@ Topographic map formation via temporal correlation — neurons that fire togethe
 
 - **`dev/`** — Active development (work here)
 - **`NNNNN-experiment-name/`** — Archived experiment snapshots with README documenting results
-- Experiments use `ts-NNNNN` naming. Latest · ts-00033 · Complete. Testing against the background rhythm removed all 64 false pairs in that challenge and kept all 64 real pairs.
+- Experiments use `ts-NNNNN` naming. Latest · ts-00034 · Running. Test two different motion cues on an identical scene, then swap only the inferred attention weights.
 
 ## Setup & Run
 
