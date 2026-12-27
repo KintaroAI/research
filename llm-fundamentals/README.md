@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-27)** · 71 experiments through [00070](00070-identical-endings/README.md). Running. Use the errors from earlier characters to choose a spelling when two sources disagree after the same eight characters.
+**State (2026-12-27)** · 72 experiments through [00071](00071-persistent-change/README.md). Running. Require 32 consecutive crossings before recruiting a learner. Test ordered and shuffled contexts with same-source controls.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -243,6 +243,7 @@ pip install torch numpy
 | [00068-third-text](./00068-third-text/) | Running | Test whether the two specialists can absorb new stories and still predict both original texts. |
 | [00069-broad-change](./00069-broad-change/) | Complete | Both measures gave false alarms on ordered text. These lasted at most 15 excerpts, while true changes lasted at least 77. |
 | [00070-identical-endings](./00070-identical-endings/) | Running | Use the errors from earlier characters to choose a spelling when two sources disagree after the same eight characters. |
+| [00071-persistent-change](./00071-persistent-change/) | Running | Require 32 consecutive crossings before recruiting a learner. Test ordered and shuffled contexts with same-source controls. |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 
