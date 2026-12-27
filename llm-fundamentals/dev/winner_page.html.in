@@ -1,0 +1,71 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Learning paths · F00038</title>
+<style>
+*{box-sizing:border-box}body{max-width:1000px;margin:auto;padding:30px 4%;font:16px/1.52 system-ui,sans-serif;color:#193540;background:#f2f6f4}
+header{font:600 13px ui-monospace,monospace;letter-spacing:.05em;color:#156752}h1{font-size:clamp(30px,5vw,46px);letter-spacing:-.04em;line-height:1.1;margin:13px 0}h2{font-size:21px;margin:0}
+p{max-width:80ch;margin:9px 0 15px}section{background:white;border:1px solid #d5e0df;border-radius:15px;padding:20px;margin:15px 0}
+label,select{display:block;max-width:100%;font:600 14px system-ui,sans-serif;color:inherit}
+select{padding:6px;margin-top:4px;border:1px solid #9cb2ba;background:white;border-radius:6px}
+.controls{display:flex;flex-wrap:wrap;gap:14px}input{width:100%;accent-color:#207564}
+canvas{width:100%;height:184px;display:block;background:#f5f8f8;border-radius:5px}
+small{color:#4c636d}table{width:100%;font-size:15px;border-collapse:collapse;font-variant-numeric:tabular-nums}
+td,th{padding:7px;text-align:right;border-bottom:1px solid #dbe4df}td:first-child,th:first-child{text-align:left}tr.on{background:#e0f0e9}
+#finding{padding:12px 14px;background:#eaf3ef;border-radius:6px}b{color:#aa5113}strong{color:#176559}
+@media(max-width:580px){body{padding:15px 3%}section{padding:11px}td,th{padding:6px 2px;font-size:12px}}
+#bar{height:16px;background:#dde9e6;border-radius:4px;overflow:hidden}#bar div{height:100%;background:#156752}
+canvas{height:250px}span.dot{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:.4em}.legend{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px}
+@media(max-width:420px){td,th{font-size:11px}select{font-size:13px}}
+</style><header>F00038 &nbsp; / &nbsp; MEMORY</header>
+<h1>Who gets the next update?</h1>
+<p>Two models predict each next byte. The one with the better total prediction on a completed batch learns from it. See whether that protects both skills when the training source changes twice.</p>
+<div class="controls"><label>First two training blocks<select id="order"><option value="SG">Shakespeare → stories</option><option value="GS">Stories → Shakespeare</option></select></label>
+<label>Continuation<select id="arm"><option value="return">Both return in turn</option><option value="control">Stay on the second</option></select></label></div>
+<section><h2>Live predictions</h2><p id="finding"></p>
+<div id="legend" class="legend"></div>
+<canvas id="plot" width="1600" height="500" role="img" aria-label="Live bits per byte for all prediction policies"></canvas>
+<small>Lower is better. Each line averages up to eight recent batches. The strip above the lines shows which model learned. Blue marks the original live model, purple the saved one. The readout below uses the selected batch alone. Each batch has 2,048 targets.</small>
+<label for="tick" id="tickLabel"></label><input type="range" id="tick" min="1" max="747" value="175">
+<table id="now"></table></section>
+<section><h2>When a skill returns</h2>
+<p>Each column shows bits per byte. First 8 and next 8 cover the first eight updates of the two visits. Both covers every update of both visits.</p>
+<table id="summary"></table>
+<p>For the held-out check, pause learning and test each source separately. S is Shakespeare. G is a subset of TinyStories. Each probe gets a fresh, neutral starting probability.</p>
+<label>Pause after step<select id="step"></select></label>
+<table id="probes"></table></section>
+<section><h2>What the lines mean</h2>
+<p><strong>Routed</strong> uses the two models shown in blue and purple. Both predict. The model making better recent predictions gets more say. After all 2,048 targets have been seen, only the better predictor on that batch learns. It has its own optimizer.</p>
+<p><strong>Keep</strong> uses the previous experiment’s two-model comparison. It holds the saved model fixed and always updates the original live one. The two systems start with identical weights, stream and prediction rule.</p></section>
+<script>
+const data=__DATA__,el=id=>document.getElementById(id),names={S:'Shakespeare',G:'stories'},pal={live:['Live','#176ba0'],saved:['Saved','#80359e'],keep:['Keep','#b05616'],routed:['Routed','#017851']},arms=Object.keys(pal);
+let row,order,changing,spans;
+const title=k=>'<span class="dot" style="background:'+pal[k][1]+'"></span>'+pal[k][0];
+el('legend').innerHTML=arms.map(k=>'<span>'+title(k)+'</span>').join('');
+function table(id,header,cols){
+ el(id).innerHTML='<thead><tr><th>Policy</th>'+header.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+arms.map(k=>'<tr><td>'+title(k)+'</td>'+cols.map(x=>'<td>'+x[k].toFixed(4)+'</td>').join('')+'</tr>').join('')+'</tbody>';
+}
+function probe(){const d=row.probes[el('step').value]; table('probes',['S','G'],[d.S,d.G]);}
+function plot(){
+ const n=+el('tick').value,ctx=el('plot').getContext('2d');
+ const lines=arms.map(k=>row.trace[k].map((_,i,a)=>a.slice(Math.max(0,i-7),i+1).reduce((x,y)=>x+y)/Math.min(8,i+1)));
+ const lo=Math.floor(10*Math.min(...lines.flat()))/10-.02,hi=Math.ceil(10*Math.max(...lines.flat()))/10+.02;
+ const x=i=>100+1470*(i-1)/746,y=z=>426-340*(z-lo)/(hi-lo);
+ ctx.clearRect(0,0,1600,500);ctx.font='28px system-ui';ctx.textAlign='center';
+ for(const [a,b,k] of spans){ctx.fillStyle=k==='S'?'#e6eeeb':'#e6f0f9';ctx.fillRect(x(a),12,x(b)-x(a)+2,416);ctx.fillStyle='#334955';ctx.fillText(names[k],(x(a)+x(b))/2,54)}
+ function line(a,b,c,d,s,w){ctx.beginPath();ctx.strokeStyle=s;ctx.lineWidth=w;ctx.moveTo(a,b);ctx.lineTo(c,d);ctx.stroke()}
+ for(let i=0;i<=4;i++){const t=lo+(hi-lo)*i/4;ctx.fillText(t.toFixed(2),46,y(t)+10);line(100,y(t),1570,y(t),'#bcc9cb',1)}
+ for(const n of [1,173,430,747])ctx.fillText(n,x(n),474);
+ row.winner.forEach((w,i)=>line(x(i+1),68,x(i+2),68,w?pal.saved[1]:pal.live[1],12));
+ arms.forEach((k,j)=>{ctx.beginPath();lines[j].forEach((v,i)=>i?ctx.lineTo(x(i+1),y(v)):ctx.moveTo(x(1),y(v)));ctx.lineWidth=4;ctx.strokeStyle=pal[k][1];ctx.stroke()});
+ line(x(n),70,x(n),440,'#1d3340',3);
+ el('tickLabel').textContent='Update '+n+' · '+names[spans.find(s=>n>=s[0]&&n<=s[1])[2]]+' · '+(row.winner[n-1]?'saved':'live')+' model learns';
+ table('now',['This update'],[Object.fromEntries(arms.map(k=>[k,row.trace[k][n-1]]))]);
+}
+function refresh(){
+ order=el('order').value; changing=el('arm').value==='return'; row=data.arms[order][el('arm').value];
+ spans=changing?[[1,173,order[1]],[174,430,order[0]],[431,747,order[1]]]:[[1,747,order[1]]];
+ el('finding').textContent=(changing?'The source changes at 174 and 431. ':'The source stays the same. ')+'The saved model learned on '+row.traffic.all.saved+' of 747 batches. Learning changed hands '+row.traffic.all.switches+' times.';
+ el('step').innerHTML=Object.keys(row.probes).map(k=>'<option>'+k+'</option>').join('');el('step').value=747;
+ table('summary',['First 8','Next 8','Both'],[row.first8,row.second8,row.both]); probe();plot();
+}
+el('step').onchange=probe;el('tick').oninput=plot;el('order').onchange=refresh;el('arm').onchange=refresh;refresh();
+</script></html>
