@@ -275,6 +275,7 @@ pip install torch numpy
 | [00100-backup-access](./00100-backup-access/) | Complete | Replayed F98 and F99 from seed 2701. Periodic checks and the fixed clock passed 8/12 each. Gradual adjustment passed 4/8 spelling comparisons versus 8/8 for a diagnostic reset that knew the switch. |
 | [00101-frozen-tree](./00101-frozen-tree/) | Complete | F64 seed 2701, two orders, 4,096 updates each for Tree, Twins, Flat and Pair. All eight shifted children beat their siblings on unseen continuations. Flat saved 0.03559 and 0.04843 bits per character over Pair and beat Tree in both orders. No deeper split. |
 | [00102-flexible-routing](./00102-flexible-routing/) | Complete | Frozen F101 seed 2701, two orders, 2,048 fresh tests and 512 old probes each. Table 25 opened both pairs on 529 and 535 new tests, beat matched random checks by 0.01105 and 0.01060 bits per character and saved 17–20% of batch time. |
+| [00103-writing-tree](./00103-writing-tree/) | Running | Can small Transformers write together when they compete again on each character? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 
