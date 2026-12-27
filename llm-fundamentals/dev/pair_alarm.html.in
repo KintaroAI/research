@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The familiar return · F00080</title>
+<style>
+:root{font:16px/1.45 system-ui,sans-serif;color:#142f37;background:#f4f6f5;--teal:#006f62;--rust:#af4425;--soft:#536c72;--line:#cbd9da}
+*{box-sizing:border-box}body,p,h1,h2,h3{margin:0}body{font-variant-numeric:tabular-nums}
+main{max-width:1130px;padding:32px 26px 60px;margin:auto}
+h1{font:normal clamp(36px,5.4vw,59px)/1.1 Georgia,serif;letter-spacing:-1.6px;margin:12px 0}
+h2{font-size:21px}h3{font-size:16px}
+.tag{text-transform:uppercase;letter-spacing:2px;color:var(--teal);font-size:12px;font-weight:760}
+.sub{max-width:65em}section,details,.hero{background:white;margin-top:16px;padding:20px 22px;border:1px solid var(--line);border-radius:14px}
+.hero{background:#17343d;color:white}.hero p{margin-bottom:14px;color:#e0f2ef}
+.flex,.spread{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.spread{justify-content:space-between}
+button,select{font:600 14px system-ui,sans-serif;padding:8px 11px;background:white;border:1px solid #aabdbc;color:#18383f;border-radius:7px;cursor:pointer}
+button:hover,select:hover,button[aria-pressed=true]{background:#c1f4e5}button:disabled{opacity:.5}
+label{font-size:13px;font-weight:650;color:var(--soft);display:flex;flex-direction:column;gap:4px}
+small,.note{font-size:14px;color:var(--soft)}.note{margin-top:8px}.filters{margin:18px 0 8px}
+#context{font-weight:570;border-left:4px solid var(--teal);background:#ecf5f2;margin:13px 0;padding:11px 15px}
+#numbers,.strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:16px 0}
+article{background:#f1f5f4;padding:13px;border-radius:9px}
+.big{font-size:26px;letter-spacing:-.5px;font-weight:660;display:block}.green{color:var(--teal)}.red{color:var(--rust)}
+.label{font-size:13px;color:var(--soft);font-weight:600;display:block}
+.legend{margin-top:18px;font-size:13px;color:var(--soft);gap:18px}.legend i{display:inline-block;width:11px;height:11px;margin-right:6px;border-radius:2px}
+#plot{width:100%;display:block;height:203px;cursor:crosshair;margin:6px 0}
+input[type=range]{width:100%;margin:4px 0 10px;accent-color:var(--teal)}
+#row{font-size:18px;font-weight:700}.strip{margin-bottom:8px}.strip article{border-top:4px solid #a8c5c0}
+.strip b{display:block;margin:4px 0;font-size:19px}.strip .fresh{border-color:var(--teal)}
+.strip span{display:block;font-size:13px;color:var(--soft)}.strip em{font-style:normal;font-weight:650;color:var(--teal)}
+#ref{font-size:14px;background:#f2f5f4;border-radius:8px;padding:12px;margin-top:14px}
+summary{font-weight:650;cursor:pointer}table{width:100%;border-collapse:collapse;font-size:14px;margin-top:14px}
+th,td{text-align:right;border-bottom:1px solid var(--line);padding:6px 4px}th:first-child,td:first-child{text-align:left}th{color:var(--soft)}
+td button{font-size:13px;padding:6px 8px}.scroll{overflow:auto}.current td{background:#e3f3ee}
+@media(max-width:750px){main{padding:22px 12px 44px}section,details,.hero{padding:14px}#numbers,.strip{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.big{font-size:23px}.legend{gap:9px}.filters label{flex:1 1 36%}#plot{height:172px}article{padding:10px}}
+@media(max-width:389px){section,details,.hero{padding:10px}article{padding:8px}.strip b{font-size:16px}.strip span,.label{font-size:12px}.big{font-size:21px}button,select{font-size:13px;padding:7px 8px}.filters label{min-width:0}.filters select{max-width:100%}.note{font-size:13px}}
+</style>
+<main>
+<div class="tag">F00080 &nbsp; / &nbsp; Prediction error</div>
+<h1>A familiar return set off the alarm</h1>
+<p class="sub">Two language models learned Shakespeare and stories, then revisited both. Can a rise in their prediction errors signal when they need help with another text?</p>
+<div class="hero"><p>Both reference lengths crossed once when Shakespeare returned. Both also crossed three excerpts into the vowel swap and stayed below threshold throughout ordinary new stories. That first false alarm disqualified both settings.</p>
+<div class="flex"><button id="falseAlarm">A familiar return</button><button id="swap">The spelling change</button><button id="quiet">Closest call on stories</button><button id="reverse">Reverse the order</button></div></div>
+<div class="filters flex">
+<label>Initial order<select id="order"><option>SG</option><option>GS</option></select></label>
+<label>Reference<select id="width"><option>128</option><option>512</option></select></label>
+<label>Explore<select id="part"><option value="opening">Second skill</option><option value="returns" selected>32 visits</option><option value="H">H · new stories</option><option value="X">X · swapped a/e</option></select></label>
+<label>View<select id="zoom"><option value="near">Nearby rows</option><option value="all">Entire segment</option></select></label>
+</div>
+<section>
+<div class="spread"><h2 id="heading"></h2><strong id="decision"></strong></div>
+<p id="context"></p>
+<div id="numbers"></div>
+<div class="legend flex"><span><i style="background:#006f62"></i>Last four mean</span><span><i style="background:#8c6b3b"></i>Threshold</span><span><i style="background:#af4425"></i>Above threshold</span><span>Bits per character</span></div>
+<canvas id="plot" aria-label="Last four excerpts against the prior reference"></canvas>
+<input id="slider" type="range" min="1" max="2048" value="4" aria-label="Excerpt in segment">
+<div class="spread"><b id="row"></b><div class="flex"><button id="prev">← Back</button><button id="next">Next →</button><button id="peak">Peak margin</button><button id="first">First crossing</button></div></div>
+<p class="note" id="latch"></p>
+</section>
+<section>
+<h2>Which model made the better forecast?</h2>
+<p class="note">Each card is one completed excerpt, with 128 character targets. The lower of the two whole-excerpt losses enters the alarm. The recent average can still include earlier material during the first three rows after a boundary. A decision can affect only later forecasts.</p>
+<div class="strip" id="recent"></div>
+<div id="ref"></div>
+<p class="note">The threshold is the reference mean plus the larger of 0.10 and three population standard deviations. Only a strictly higher recent mean triggers the alarm. The detector sees no text or source labels. The chart continues after a first alarm to show later crossings.</p>
+</section>
+<details><summary>Inspect every segment and decision</summary>
+<div class="scroll"><table><thead><tr><th>Explore peak</th><th>Length</th><th>Crossings</th><th>First</th><th>Peak margin</th></tr></thead><tbody id="table"></tbody></table></div>
+<p class="note">Rows count from one within each segment. Both continuations inherit exactly the same history from the end of the 32 visits. They never follow each other. Neither setting qualified for the further stress tests.</p></details>
+<details><summary>What the alarm can establish</summary>
+<p class="note">SG learned Shakespeare then GPT-4 TinyStories. GS learned in reverse. H is GPT-3.5 TinyStories. X exchanges a and e in H. Each visit has 64 excerpts. Earlier experiments showed safe transfer on H and damage on X before this test was designed. The two histories share one model seed. This page replays archived scores only. No data were routed differently and no branch was created.</p></details>
+</main>
+<script>
+"use strict";
+const report=__RESULTS__;
+const raw=__LOSSES__;
+const el=id=>document.getElementById(id),fmt=(v,n=4)=>v==null?"—":v.toFixed(n),num=v=>v.toLocaleString("en-US");
+const margin=(v,n=4)=>v==null?"—":(v>0?"+":"")+fmt(v,n),names={opening:"Second skill",returns:"Return visits",H:"Natural stories",X:"Swapped stories"};
+const controls=["order","width","part"];
+let width,order,part,section,history,base,vals,current,rec,lo,hi;
+const cache=new Map();
+function read(o,w,p){
+ const ext=p==="H"?"68":p==="X"?"74":"", k=o+w+ext;
+ if(cache.has(k))return cache.get(k);
+ const first=raw["64"+o],second=ext?raw[ext+o]:[[],[]],a=first[0].concat(second[0]),b=first[1].concat(second[1]);
+ const v=a.map((x,i)=>Math.min(x,b[i]));
+ const rows=v.map((v0,i)=>{
+  if(i+1<w+4)return {a:a[i],b:b[i],value:v0};
+  let m=0,s=0,avg=0;
+  for(let j=i-w-3;j<=i-4;j++)m+=v[j];
+  m/=w;
+  for(let j=i-w-3;j<=i-4;j++)s+=(v[j]-m)**2;
+  s=Math.sqrt(s/w);
+  for(let j=i-3;j<=i;j++)avg+=v[j]/4;
+  const cut=m+Math.max(.1,3*s);
+  return {a:a[i],b:b[i],value:v0,avg,cut,m,s,gap:avg-cut};
+ });
+ cache.set(k,rows);return rows;
+}
+function source(i){
+ if(i<6128)return order[1]+" · "+num(i+1);
+ if(i<8176)return order[Math.floor((i-6128)/64)%2]+" · visit "+(1+Math.floor((i-6128)/64));
+ return part+" · "+num(i-8175);
+}
+function select(o,w,p,t){
+ order=o;width=+w;part=p;
+ [o,w,p].forEach((v,j)=>el(controls[j]).value=v);
+ section=report.clocks[w].main[o].segments[p];base=section.offset;
+ history=read(o,width,p);
+ vals=history.slice(base,base+section.n);
+ rec=history.findIndex(r=>r.gap>0);
+ el("slider").max=section.n;
+ el("heading").textContent=names[part]+" · "+order+" · "+width+" earlier excerpts";
+ el("first").disabled=!section.first;
+ const intro=part==="opening"?"Both forecasts first become available after the split. Only completed pairs of forecasts enter the comparison.":part==="returns"?(order==="SG"?"The pair just spent 6,128 excerpts mostly learning stories. The first four returning Shakespeare excerpts are harder, even for the model that remembers Shakespeare.":"Here the first returning text is stories. It follows a long run of Shakespeare. The average error stays below threshold across all 32 visits."):part==="H"?"The learners can share their story skill with natural H. Even the closest four-excerpt average stays below its threshold.":"Swapping a and e makes both branches less accurate. The first crossing uses three swapped excerpts and the final excerpt of the preceding visit.";
+ el("context").textContent=intro;
+ document.querySelectorAll("#table tr").forEach(tr=>tr.classList.toggle("current",tr.dataset.k===o+w+p));
+ move(t??section.first?.row??section.peak.row);
+}
+function metric(n,s,cls=""){return '<article><span class="label">'+s+'</span><span class="big '+cls+'">'+n+'</span></article>'}
+function move(t){
+ current=Math.max(1,Math.min(section.n,+t));el("slider").value=current;
+ const i=base+current-1,r=history[i],cross=r.gap>0,warm=r.gap==null;
+ el("row").textContent="Row "+num(current)+" of "+num(section.n)+" · "+source(i);
+ el("decision").textContent=warm?"Gathering history":cross?"Above threshold":"Below threshold";
+ el("decision").className=cross?"red":"green";
+ el("numbers").innerHTML=metric(fmt(r.avg),"Last four mean")+metric(fmt(r.cut),"Threshold")+metric(margin(r.gap),"Margin",cross?"red":"green")+metric(num(section.crossings),"Crossings in segment");
+ el("prev").disabled=current===1;el("next").disabled=current===section.n;
+ const live=rec>=0&&rec<=i;
+ el("latch").textContent="Paired excerpt "+num(i+1)+". "+(live?"The first alarm is latched at paired excerpt "+num(rec+1)+" ("+source(rec)+").":"No alarm through this excerpt.")+(part==="X"&&order==="SG"?" The earlier false alarm rules out a new decision on X.":"");
+ el("recent").innerHTML=history.slice(Math.max(i-3,0),i+1).map((e,j,arr)=>{
+  const z=i-arr.length+j+1;
+  return '<article class="'+(z>=base?'fresh':'')+'"><span>'+source(z)+'</span><b>'+fmt(e.value)+'</b><span>Live '+fmt(e.a)+'</span><span>Saved '+fmt(e.b)+'</span><em>'+(e.a<=e.b?"Live":"Saved")+' lower</em></article>';
+ }).join("");
+ el("ref").textContent=warm?"The first complete window ends at paired excerpt "+num(width+4)+".":"Paired excerpts "+num(i-width-2)+"–"+num(i-3)+" form the reference. Mean "+fmt(r.m)+", standard deviation "+fmt(r.s)+". The last four use excerpts "+num(i-2)+"–"+num(i+1)+".";
+ plot();
+}
+function plot(){
+ const cv=el("plot"),w=cv.width=cv.clientWidth*2,h=cv.height=cv.clientHeight*2,c=cv.getContext("2d");
+ const count=el("zoom").value==="all"?section.n:Math.min(64,section.n);
+ lo=Math.max(1,Math.min(section.n-count+1,current-32));hi=lo+count-1;
+ const shown=vals.slice(lo-1,hi).filter(q=>q.avg!=null),ymax=Math.max(2,...shown.map(v=>Math.max(v.avg,v.cut)))+.10,ymin=Math.min(ymax-.6,...shown.map(v=>Math.min(v.avg,v.cut)))-.10;
+ const x=t=>65+(w-106)*(t-lo)/(hi-lo),y=a=>15+(h-65)*(ymax-a)/(ymax-ymin);
+ c.font="23px system-ui";c.fillStyle="#546971";c.textAlign="right";
+ for(let j=0;j<=3;j++){
+  const a=ymin+(ymax-ymin)*j/3;
+  c.fillText(fmt(a,1),51,y(a)+8);c.fillStyle="#deebe8";c.fillRect(x(lo),y(a),x(hi)-x(lo),2);c.fillStyle="#546971";
+ }
+ c.textAlign="center";for(const t of [lo,Math.round((lo+hi)/2),hi])c.fillText(String(t),x(t),h-10);
+ for(const [field,color] of [["avg","#006f62"],["cut","#93682f"]]){
+  c.beginPath();c.strokeStyle=color;c.lineWidth=4;
+  for(let t=lo;t<=hi;t++)if(vals[t-1][field]!=null)c.lineTo(x(t),y(vals[t-1][field]));
+  c.stroke()
+ }
+ c.fillStyle="#ad4520";
+ for(let t=lo;t<=hi;t++){const v=vals[t-1];if(v.gap>0){c.beginPath();c.arc(x(t),y(v.avg),7,0,Math.PI*2);c.fill()}}
+ c.fillStyle="#18383f";c.fillRect(x(current)-1,0,3,h-38);
+}
+for(const id of controls)el(id).onchange=()=>select(el("order").value,el("width").value,el("part").value,id==="width"?current:null);
+el("slider").oninput=e=>move(e.target.value);el("zoom").onchange=plot;
+el("prev").onclick=()=>move(current-1);el("next").onclick=()=>move(current+1);
+el("peak").onclick=()=>move(section.peak.row);el("first").onclick=()=>move(section.first.row);
+el("falseAlarm").onclick=()=>select("SG",width,"returns",4);el("reverse").onclick=()=>select("GS",width,"returns",4);
+el("swap").onclick=()=>select(order,width,"X",3);el("quiet").onclick=()=>select(order,width,"H",null);
+el("plot").onclick=e=>move(Math.round(lo+(hi-lo)*(e.offsetX*2-65)/(e.currentTarget.width-106)));
+for(const w of [128,512])for(const o of ["SG","GS"])for(const [p,segment] of Object.entries(report.clocks[w].main[o].segments)){
+ const tr=document.createElement("tr");tr.dataset.k=o+w+p;
+ tr.innerHTML='<td><button>'+w+' · '+o+' · '+names[p]+'</button></td><td>'+num(segment.n)+'</td><td>'+segment.crossings+'</td><td>'+(segment.first?.row??"—")+'</td><td>'+margin(segment.peak.margin)+'</td>';
+ tr.querySelector("button").onclick=()=>{select(o,w,p,segment.peak.row);el("heading").scrollIntoView({block:"center"})};el("table").append(tr);
+}
+window.addEventListener("resize",plot);select("SG",128,"returns",4);
+</script>
+</html>
