@@ -1,0 +1,103 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Does the parent need to learn again? · F00089</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;max-width:900px;padding:32px 4%;color:#183841;background:#f4f7f3;font:16px/1.53 system-ui,sans-serif}
+header{color:#466969;font-weight:700;font-size:13px;letter-spacing:.1em}h1{font-size:clamp(30px,5vw,52px);line-height:1.04;letter-spacing:-.046em;margin:16px 0}
+h2{font-size:22px;line-height:1.15;margin:4px 0 16px}p{margin:9px 0 14px;max-width:75ch}
+section{padding:22px;margin-top:17px;background:white;border:1px solid #d3e0dd;border-radius:16px}
+label,select{display:block;max-width:100%;color:inherit;font:600 15px system-ui}
+select{padding:7px 5px;margin-top:6px;background:white;border:1px solid #9ab6ab;border-radius:7px}
+nav{display:flex;gap:12px;flex-wrap:wrap}table{font-variant-numeric:tabular-nums;border-collapse:collapse;width:100%;font-size:15px}
+td,th{padding:8px 3px;text-align:right;white-space:nowrap}td:first-child,th:first-child{text-align:left}td{border-top:1px solid #d5dfdb}
+.em{background:#ebf5f0}small{color:#405963;font-size:14px;display:block}.green{color:#0d705a}.rose{color:#a5382b}
+strong{font-weight:700}.story{display:flex;align-items:center;justify-content:space-between;gap:10px;font-weight:600}
+#note,#detail{background:#edf4f1;padding:12px;margin-bottom:6px;border-radius:7px;font-variant-numeric:tabular-nums}
+#timeline{display:grid;grid-template-columns:repeat(12,1fr);gap:4px;margin:13px 0}
+button{border:2px solid transparent;border-radius:5px;font:600 13px system-ui;color:#122f39;cursor:pointer;min-height:32px;padding:2px 0}
+button[aria-pressed=true]{border-color:currentColor}#scale{display:flex;overflow:hidden;border-radius:5px;height:24px;background:#f7c59d}
+#amount{background:#6dc9b5}#caption{margin:11px 0}#title{margin-top:21px}#scale.neutral{background:#e5ebe8}
+@media(max-width:560px){body{padding:22px 3%}section{padding:12px}td,th{font-size:13px;padding:7px 2px}#timeline{grid-template-columns:repeat(8,1fr)}}
+@media(max-width:375px){td,th{font-size:11px}button{font-size:12px}#timeline{gap:3px}}
+#timeline{grid-template-columns:repeat(8,1fr);gap:7px}
+#timeline button{display:flex;align-items:center;justify-content:center;flex-direction:column;padding:9px 1px;gap:5px}
+#timeline .bar{width:90%;display:flex;height:9px;border-radius:3px;overflow:hidden}
+aside{display:flex;gap:12px;flex-wrap:wrap;font-size:14px}
+aside b{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:5px}
+.g{background:#a85323}.s{background:#765494}.x{background:#087664}.skip{background:#aabac4}
+button[aria-pressed=true]{outline:1px solid currentColor}
+@media(max-width:620px){#timeline{grid-template-columns:repeat(4,1fr)}}
+</style>
+<header>F00089 &nbsp; / &nbsp; CONTINUAL LEARNING</header>
+<h1>Does the parent need to learn again?</h1>
+<p>The third learner copied an existing model, then took over training on stories with <b>a</b> and <b>e</b> exchanged. We now bring back ordinary stories. Each visit lasts 64 excerpts. The three learners have to keep predicting without being told when the spelling changes.</p>
+<nav>
+<label>Starting weights<select id="seed"><option>2701</option><option>2841</option></select></label>
+<label>First training text<select id="key"><option value="SG">Shakespeare</option><option value="GS">Stories</option></select></label>
+<label>Parent policy<select id="mode"><option value="live">Let it learn</option><option value="redirect">Redirect its updates</option><option value="skip">Skip its updates</option></select></label>
+</nav>
+<p id="note"></p>
+<section><h2>When the parent wins</h2>
+<p>The best forecast earns the update. <b>Learn</b> allows the parent to update. <b>Redirect</b> trains the runner-up instead. <b>Skip</b> spends no update on that excerpt. Every learner still predicts.</p>
+<table><thead><tr><th>Policy</th><th>Ordinary</th><th>Swapped</th><th>Overall</th><th>Updates</th></tr></thead><tbody id="overall"></tbody></table>
+<small id="common"></small><p id="gap"></p></section>
+<section><h2>Which learner got the updates?</h2>
+<small>G means ordinary stories and X means swapped vowels. Select a visit to see what happened. Colors identify each model by its original skill. The copy has its own color.</small>
+<div id="timeline"></div>
+<aside><span><b class="s"></b>Plays</span><span><b class="g"></b>Stories</span><span><b class="x"></b>Copy</span><span><b class="skip"></b>Skipped</span></aside>
+<p id="detail" aria-live="polite"></p>
+<table><thead><tr><th>Policy</th><th>Visit loss</th><th>Parent wins</th><th>Skipped</th></tr></thead><tbody id="visittable"></tbody></table></section>
+<section><h2>Did any earlier skill suffer?</h2>
+<p id="before"></p>
+<table><thead><tr><th>Test</th><th>Start</th><th>Learn</th><th>Redirect</th><th>Skip</th></tr></thead><tbody id="tests"></tbody></table>
+<small>The first column of scores gives starting loss. The other three show changes from that point. A positive change is damage. Costs above 0.03 are highlighted. Each open test starts with an even vote.</small></section>
+<p>One excerpt is 128 targets. All scores are bits per character. Lower is better. The online mixture carries its previous votes across all visits, beginning with the actual probabilities after 512 excerpts of the new spelling. Shakespeare stays absent. Templates, starting pairs and test passages are reused across comparisons.</p>
+<script>
+const cases=__CASES__,el=n=>document.getElementById(n),fmt=x=>x.toFixed(4),signed=x=>(x>0?'+':'')+fmt(x)
+const names={live:'Learn',redirect:'Redirect',skip:'Skip'},probes={'old-S':'Plays','end-S':'Later plays','old-G':'Stories','end-G':'Later stories',H:'Swapped'}
+let v,m
+function visit(i){
+ const x=v.arms[m].visits[i],t=el('timeline')
+ Array.from(t.children).forEach((node,j)=>node.setAttribute('aria-pressed',String(i===j)))
+ const p=x.updates[v.parent]
+ el('detail').textContent='Visit '+(i+1)+' · '+(x.source==='G'?'Ordinary stories':'Swapped vowels')+'. The parent won '+x.leads+' times, received '+p+' updates and the copy received '+x.updates[2]+'. '+x.skipped+' updates were skipped.'
+ el('visittable').innerHTML=Object.entries(names).map(([k,n])=>{
+  const row=v.arms[k].visits[i]
+  return '<tr class="'+(m===k?'em':'')+'"><td>'+n+'</td>'+(row?'<td>'+fmt(row.loss)+'</td><td>'+row.leads+'</td><td>'+row.skipped+'</td>':'<td colspan="3">Stopped earlier</td>')+'</tr>'
+ }).join('')
+}
+function draw(){
+ v=cases[el('seed').value+'-'+el('key').value]
+ m=el('mode').value
+ const d=v.decision,n=d.common,all=v.arms
+ const g=v.role==='G'?v.parent:1-v.parent
+ el('note').textContent='The copied parent knew '+(v.role==='G'?'stories. Its original skill comes back.':'Shakespeare. Its original skill stays absent. This is a separate control.')
+ el('overall').innerHTML=Object.entries(names).map(([k,name])=>{
+   let s=all[k].at[n].scores
+   return '<tr class="'+(m===k?'em':'')+'"><td>'+name+'</td><td>'+fmt(s.G)+'</td><td>'+fmt(s.X)+'</td><td>'+fmt(s.overall)+'</td><td>'+s.updates+'</td></tr>'
+ }).join('')
+ el('common').textContent='Predictions made before each update over the first '+n+' return excerpts. '+(d.complete?'All three policies finished.':'A policy stopped early, so scores use their common interval.')
+ el('gap').textContent='Savings from allowing the parent to learn · '+signed(d.gains.redirect.overall)+' versus Redirect and '+signed(d.gains.skip.overall)+' versus Skip. Skipping saved '+d.skipped+' updates.'
+ el('before').textContent='Changes after '+n+' return excerpts, measured against the same three learners just before the first return.'
+ el('tests').innerHTML=Object.entries(probes).map(([k,name])=>{
+   const cells=Object.keys(names).map(id=>{
+    const change=all[id].at[n].change[k]
+    return '<td class="'+(change>.03?'rose':change<0?'green':'')+'">'+signed(change)+'</td>'
+   }).join('')
+   return '<tr><td>'+name+'</td><td>'+fmt(v.initial[k].routed)+'</td>'+cells+'</tr>'
+ }).join('')
+ const host=el('timeline')
+ host.replaceChildren()
+ all[m].visits.forEach((item,j)=>{
+   const button=document.createElement('button')
+   const parts=[item.updates[1-g],item.updates[g],item.updates[2],item.skipped]
+   const stripe=parts.map((num,i)=>'<span style="width:'+num*100/64+'%" class="'+['s','g','x','skip'][i]+'"></span>').join('')
+   button.innerHTML='<span>'+item.source+' '+(j+1)+'</span><span class="bar">'+stripe+'</span>'
+   button.style.background=item.source==='G'?'#f5ebe1':'#e0efe9'
+   button.onclick=()=>visit(j)
+   host.append(button)
+ })
+ visit(0)
+}
+for(const e of document.querySelectorAll('select'))e.onchange=draw
+draw()
+</script></html>
