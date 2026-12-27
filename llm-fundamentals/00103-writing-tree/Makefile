@@ -16,6 +16,7 @@ grow:
 write:
 	$(RUN) write
 score:
+	$(PYTHON) -Bu ../dev/verse_summary.py "$(OUT)"
 	$(PYTHON) -Bu ../dev/verse_metrics.py "$(OUT)"
 ratings:
 	$(PYTHON) -Bu ../dev/verse_metrics.py "$(OUT)" --ratings
