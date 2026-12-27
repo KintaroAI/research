@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>F00094 · A memory check written by the learners</title>
+<style>
+:root{font:16px/1.5 system-ui,sans-serif;--ink:#192d38;--muted:#49636b;--sea:#006a5d;--gold:#ad4a1e;--line:#d8e2e1;color:var(--ink);background:#f3f6f2}
+*{box-sizing:border-box}body,h1,h2,h3,p{margin:0}body{font-variant-numeric:tabular-nums}
+main{max-width:1130px;margin:auto;padding:32px 24px 68px}header{max-width:1080px}header p{max-width:910px}
+.tag{font:660 13px ui-monospace,monospace;letter-spacing:1.7px;color:var(--sea)}
+h1{font:normal clamp(35px,5vw,54px)/1.06 Georgia,serif;text-wrap:balance;letter-spacing:-1px;margin:13px 0}
+h2{font-size:21px;line-height:1.28}h3{font-size:17px}
+.note{font-size:14px;color:var(--muted);margin-top:9px}
+button,select{font:610 14px/1.25 system-ui,sans-serif;color:var(--ink);border:1px solid #a4b9b7;border-radius:8px;padding:9px 12px;background:white;max-width:100%;cursor:pointer}
+label,summary{font-size:14px;font-weight:630}summary{cursor:pointer}
+button:hover{background:#e5f1ef}button:disabled{opacity:.55;cursor:default}
+button[aria-pressed=true]{background:#c9eee3;border-color:#327a70;color:#124e47}
+button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #eb895c;outline-offset:2px}
+section,details{background:white;border:1px solid var(--line);margin-top:16px;padding:20px 22px;border-radius:14px}
+.flex,.spread{display:flex;flex-wrap:wrap;gap:9px;align-items:center}.spread{justify-content:space-between}
+.hero{color:white;background:#15313c;border-color:#15313c}.hero button{border-color:transparent}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:15px}
+.stat{background:#26444f;border-radius:9px;padding:12px 14px}
+.stat strong,.stat span{display:block}.stat span{font-size:13px;color:#ecf5f3}
+.stat strong{color:#b9eee2;font-size:24px;margin:2px 0}
+.hero p{margin:13px 0 0;color:#e7f3ef}.hero p+p{margin-top:6px;font-size:14px}
+.legend{font-size:13px;color:var(--muted);margin:12px 0 6px;gap:17px}
+.legend i{display:inline-block;height:9px;width:9px;border-radius:2px;margin-right:5px}
+.earlier{background:#475b6e}.first{background:#078470}.second{background:#8964b5}
+.line{display:grid;grid-template-columns:110px minmax(100px,1fr) 82px 82px 82px 95px 95px;gap:7px;align-items:center;font-size:14px;padding:6px 7px}
+.head{font-size:12px;color:var(--muted);font-weight:640}
+button.line{font-weight:480;background:white;width:100%;border:none;border-bottom:1px solid var(--line);border-radius:0;text-align:left}
+.line>:nth-child(n+3){text-align:right}button.line:hover{background:#f0f6f4}
+button.line[aria-pressed=true]{background:#e6f5f0;box-shadow:inset 3px 0 var(--sea);color:var(--ink)}
+.group{background:#f3f6f5;color:var(--muted);font-weight:650;font-size:13px;padding:6px 7px;margin-top:4px}
+.track{display:block;position:relative;background:#f1f4f4;overflow:hidden;border-radius:3px;height:24px}
+.track i{position:absolute;left:0;height:5px;border-radius:1px;display:block;min-width:1px}
+.track i:nth-child(1){top:3px}.track i:nth-child(2){top:10px}.track i:nth-child(3){top:17px}
+.track .mark{position:absolute;top:0;bottom:0;width:2px;background:#192d38}
+.good{color:var(--sea)}.bad{color:var(--gold)}.result{font-weight:650}
+#detail{scroll-margin-top:12px}
+#judgment{background:#f1f6f4;border-left:4px solid var(--sea);padding:12px 14px;margin:13px 0 15px;font-weight:570}
+#judgment.error{background:#fbf1eb;border-color:var(--gold)}
+table{border-collapse:collapse;width:100%;text-align:right;font-size:14px}td,th{padding:8px 9px;border-bottom:1px solid var(--line)}th{font-size:13px;color:var(--muted)}
+td:first-child,th:first-child{text-align:left}.selected{font-weight:660;color:var(--sea);background:#f1f7f5}
+.reader{margin-top:17px;padding:16px;background:#f2f5f6;border-radius:10px}
+#text{font:17px/1.65 ui-monospace,monospace;letter-spacing:.25px;overflow-wrap:anywhere;white-space:pre-wrap;background:white;border:1px solid var(--line);padding:13px 15px;border-radius:8px;margin:12px 0;min-height:85px}
+input{accent-color:var(--sea);width:100%;margin:10px 0 0}#position{font-size:14px;font-weight:660}
+@media(max-width:860px){.line{grid-template-columns:96px minmax(76px,1fr) 68px 68px 68px 86px 86px;gap:6px;font-size:13px}.head{font-size:11px}.stat{padding:11px}.stat strong{font-size:21px}section,details{padding:16px}main{padding:24px 14px 54px}}
+@media(max-width:710px){.line{grid-template-columns:minmax(90px,1.2fr) 1fr 1fr 1fr 1fr 1fr;gap:4px}.track,.line>:nth-child(2),.legend{display:none}.stats{gap:7px}.stat strong{font-size:19px}.stat span,.note{font-size:13px}button,select{font-size:13px;padding:8px}th,td{padding:6px 4px}.reader{padding:12px}#text{font-size:15px}}
+@media(max-width:560px){.line{grid-template-columns:minmax(90px,1.4fr) repeat(3,minmax(46px,1fr));gap:5px;padding:8px 5px;font-size:12px}.line>:nth-child(6){grid-column:2/4}.line>:nth-child(7){grid-column:4}.line.head{font-size:11px}.line.head>:nth-child(n+6){display:none}.line .result{font-size:11px;white-space:nowrap}.line .result:before{color:var(--muted);font-weight:500}.line>:nth-child(6):before{content:"A · "}.line>:nth-child(7):before{content:"B · "}.stat{padding:9px 10px}.stats{grid-template-columns:1fr 1fr}.stat:last-child{grid-column:1/-1}.stat:last-child strong{display:inline-block;margin-right:6px}.stat:last-child span:last-child{display:inline}.stat strong{font-size:18px}.hero p,.hero p+p{font-size:14px}main{padding:22px 10px}section,details{padding:12px}h2{font-size:19px}.flex,.spread{gap:7px}#judgment{font-size:14px;padding:10px}.reader{padding:9px}#text{padding:8px;font-size:14px}td,th{font-size:12px}select{padding-right:5px}}
+@media(max-width:390px){.line{grid-template-columns:77px repeat(3,minmax(46px,1fr));font-size:11px;gap:4px}.line b{font-size:11px}button,select{font-size:12px;padding:7px}.stat{padding:8px}.stat strong{font-size:16px}.stat span{font-size:12px}section,details{padding:10px}th,td{font-size:11px;padding:6px 2px}label{font-size:13px}}
+</style>
+</head><body>
+<main>
+<header>
+<div class="tag">F00094 &nbsp; / &nbsp; LEARNING AND RETENTION</div>
+<h1>Can learners write their own memory test?</h1>
+<p>Each Transformer wrote short passages using its earlier weights. We scored the same passages with the pair before and after 512 updates. Did a higher cost on generated text reveal forgetting on real text?</p>
+</header>
+<section class="hero">
+<div class="spread"><h2>18 comparisons · two draws</h2><div class="flex"><label>Damage above</label><button id="low">0.03</button><button id="high">0.15</button></div></div>
+<div id="stats" class="stats"></div>
+<p id="decision"></p>
+<p id="narrow"></p>
+</section>
+<section>
+<div class="spread"><h2>Generated versus real passages</h2><label>Earlier order <select id="filter"><option value="both">Both</option><option>SG</option><option>GS</option></select></label></div>
+<p class="note">SG learned Shakespeare then GPT-4 stories. GS reversed the order. Each continuation uses GPT-3.5 stories with ordinary spelling or one letter exchange. Select a row to read samples and inspect its scores.</p>
+<p class="note">Damage is the largest increase in prediction cost, in bits per character. Larger means more forgetting. The real score uses four earlier open tests. Each draw uses two sets of generated passages.</p>
+<div class="flex legend"><span><i class="earlier"></i>Real</span><span><i class="first"></i>Draw A · 2915</span><span><i class="second"></i>Draw B · 2916</span><span>Dark marker · selected cutoff</span></div>
+<div class="line head"><b>Spelling</b><span>Change in cost</span><span>Real</span><span>Draw A</span><span>Draw B</span><span>Verdict A</span><span>Verdict B</span></div>
+<div id="outcomes"></div>
+<p class="note">A hit means both measures exceed the cutoff. A miss means only the real test does. A false alarm means only the generated test does. Quiet means neither does. Decisions use unrounded scores.</p>
+</section>
+<section id="detail">
+<div class="spread"><h2>Inspect one memory check</h2><div class="flex"><select id="path" aria-label="Path"></select><select id="seed" aria-label="Sample draw"><option value="2915">A · 2915</option><option value="2916">B · 2916</option></select></div></div>
+<div id="judgment"></div>
+<h3>Pair cost by passage author</h3>
+<table>
+<thead><tr><th>Author</th><th>Before</th><th>After 512</th><th>Increase</th></tr></thead>
+<tbody id="scores"></tbody>
+</table>
+<p class="note">Each line summarizes the pair's predictions on 64 passages from one earlier learner. The larger change supplies the generated score. The archived real test enters only when judging the result.</p>
+<div class="reader">
+<div class="spread"><h3>Read an earlier sample</h3><label>Author <select id="learner"><option value="0">Live</option><option value="1">Saved</option></select></label></div>
+<div id="text"></div>
+<div class="spread"><span id="position"></span><div class="flex"><button id="prev">← Back</button><button id="next">Next →</button></div></div>
+<input id="sample" type="range" min="1" max="64" value="1" aria-label="Generated passage">
+<p class="note" id="origin"></p>
+</div>
+</section>
+<details>
+<summary>How the check works and where it stops</summary>
+<p class="note">Each earlier learner starts from a space and samples 128 characters at temperature one from lowercase letters and space. The initial space is context only. Scoring uses the full 256-way probabilities. The pair starts each set with equal forecast weights, then carries the filter across rows using earlier observations.</p>
+<p class="note">The two draws use seeds 2915 and 2916. Conditions share the same random draws and earlier checkpoints. Reusing a start also reuses the generated passages. The check performed no training. Only F85 saved the ordinary 512-update checkpoints, so there are just two ordinary controls.</p>
+<p class="note">A reliable replacement needs all 18 paths correct in both draws at the chosen cutoff. The narrower check always uses 0.15. It requires all i↔o and n↔t paths flagged and both ordinary paths quiet in both draws. These known conflicts are measured after 512 updates. They cannot establish when damage began, whether acting on the result helps or how a new task would behave.</p>
+</details>
+</main>
+<script>
+"use strict";
+const summary=__SUMMARY__;
+const samples=__SAMPLES__;
+const cases=summary.cases,seeds=["2915","2916"],el=id=>document.getElementById(id);
+const paths=["ae","io","nt","bp","mw","ck","qz","85H","85ae"].flatMap(key=>["SG","GS"].map(o=>key+"-"+o));
+const labels={hit:"Hit",miss:"Miss",false:"False",quiet:"Quiet"},correct=g=>g==="hit"||g==="quiet";
+const fmt=(v,p=4)=>v.toFixed(p),change=(v,p=4)=>(v>0?"+":"")+fmt(v,p);
+const caption=k=>{const [a,b]=k.split("-"),key=a.replace("85","");return (key==="H"?"Plain":key[0]+"↔"+key[1])+" · "+b};
+const description=k=>(k.startsWith("85")?"F85":"F87")+" · "+caption(k);
+const series=k=>[cases[k].damage,...seeds.map(s=>cases[k].draws[s].peak)];
+const largest=Math.max(.15,...paths.flatMap(series))*1.025;
+const xpos=v=>100*v/largest;
+let selected,cut="0.15";
+function overview(){
+ el("low").setAttribute("aria-pressed",String(cut==="0.03"));
+ el("high").setAttribute("aria-pressed",String(cut==="0.15"));
+ const grade=(p,s)=>cases[p].draws[s].grades[cut];
+ const totals=seeds.map(s=>{
+  const outcomes=paths.map(p=>grade(p,s));
+  return {right:outcomes.filter(correct).length,miss:outcomes.filter(x=>x==="miss").length,false:outcomes.filter(x=>x==="false").length};
+ });
+ const agree=paths.filter(p=>grade(p,seeds[0])===grade(p,seeds[1])).length;
+ const both=paths.filter(p=>seeds.every(s=>correct(grade(p,s)))).length;
+ el("stats").innerHTML=totals.map((d,i)=>'<div class="stat"><span>Draw '+(i?"B":"A")+' · '+seeds[i]+'</span><strong>'+d.right+' / 18 correct</strong><span>'+d.miss+' missed · '+d.false+' false</span></div>').join("")+'<div class="stat"><span>Both draws agreed</span><strong>'+agree+' / 18</strong><span>'+both+' correct in both</span></div>';
+ const harmed=paths.filter(p=>cases[p].damage>+cut).length;
+ const flagged=seeds.map(s=>paths.filter(p=>cases[p].draws[s].peak>+cut).length);
+ const foundBoth=paths.filter(p=>seeds.every(s=>grade(p,s)==="hit")).length;
+ const positive=(foundBoth===harmed?"Both draws caught all "+harmed:"Both draws caught "+foundBoth+" of "+harmed)+" cases above "+cut+". ";
+ el("decision").textContent=positive+(flagged.every(n=>n===18)?"They also flagged every other case.":"Draw A raised "+totals[0].false+" false alarm and draw B raised "+totals[1].false+".")+" "+(both===18?"Both matched every real test.":"Neither matched every real test.");
+ const hits=paths.filter(p=>/^(io|nt)-/.test(p)&&seeds.every(s=>cases[p].draws[s].peak>.15)).length;
+ const quiet=paths.filter(p=>/^85H-/.test(p)&&seeds.every(s=>cases[p].draws[s].peak<=.15)).length;
+ el("narrow").textContent="The narrower 0.15 check "+(hits===4&&quiet===2?"passed":"failed")+". Both draws flagged "+hits+" of 4 i↔o and n↔t paths and stayed quiet on "+quiet+" of 2 ordinary paths.";
+}
+function list(){
+ const filter=el("filter").value;
+ el("outcomes").innerHTML=["F87 · Seven letter exchanges","F85 · Second starting pair and shuffle"].map((label,g)=>{
+  const choices=paths.filter(p=>Number(p.startsWith("85"))===g&&(filter==="both"||p.endsWith(filter)));
+  return '<div class="group">'+label+'</div>'+choices.map(p=>{
+   const scores=series(p),grades=seeds.map(s=>cases[p].draws[s].grades[cut]);
+   const bars=scores.map((v,i)=>'<i class="'+["earlier","first","second"][i]+'" style="width:'+xpos(v)+'%"></i>').join("");
+   return '<button class="line" data-path="'+p+'" aria-pressed="'+(p===selected)+'"><b>'+caption(p)+'</b><span class="track">'+bars+'<span class="mark" style="left:'+xpos(+cut)+'%"></span></span>'+scores.map(v=>'<span>'+change(v)+'</span>').join("")+grades.map(a=>'<span class="result '+(correct(a)?"good":"bad")+'">'+labels[a]+'</span>').join("")+'</button>';
+  }).join("");
+ }).join("");
+}
+function read(){
+ const index=+el("sample").value,which=+el("learner").value,seed=el("seed").value,author=which?"Saved":"Live";
+ const start=cases[selected].start,text=samples[seed+"-"+start][which][index-1];
+ el("text").textContent=text;
+ el("position").textContent="Passage "+index+" of 64";
+ el("prev").disabled=index===1;el("next").disabled=index===64;
+ el("origin").textContent=author+" at F"+start+" wrote this before the continuation. The leading space starts the passage. Changing the row only changes this example.";
+}
+function detail(){
+ const seed=el("seed").value,arm=cases[selected],draw=arm.draws[seed],grade=draw.grades[cut];
+ const message={hit:"Both tests flagged damage.",quiet:"Both tests stayed within the limit.",miss:"Only the real test flagged damage.",false:"Only the generated test flagged damage."};
+ el("judgment").className=correct(grade)?"":"error";
+ el("judgment").textContent=message[grade]+" The generated estimate was "+change(draw.peak,5)+" and the real change was "+change(arm.damage,5)+" at a cutoff of "+cut+".";
+ el("scores").innerHTML=["Live","Saved"].map((name,i)=>'<tr class="'+(draw.delta[i]===draw.peak?"selected":"")+'"><td>'+name+'</td><td>'+fmt(draw.before[i],5)+'</td><td>'+fmt(draw.after[i],5)+'</td><td>'+change(draw.delta[i],5)+'</td></tr>').join("");
+ read();
+}
+function choose(p){
+ selected=p;el("path").value=p;
+ if(el("filter").value!=="both")el("filter").value=p.slice(-2);
+ list();detail();
+}
+el("path").innerHTML=paths.map(p=>'<option value="'+p+'">'+description(p)+'</option>').join("");
+el("path").onchange=e=>choose(e.target.value);
+el("filter").onchange=e=>{if(e.target.value==="both")list();else choose(selected.slice(0,-2)+e.target.value)};
+el("seed").onchange=detail;el("learner").onchange=read;el("sample").oninput=read;
+el("prev").onclick=()=>{el("sample").stepDown();read()};
+el("next").onclick=()=>{el("sample").stepUp();read()};
+el("outcomes").onclick=e=>{
+ const button=e.target.closest("button");if(!button)return;
+ const p=button.dataset.path;
+ el("seed").value=seeds.find(s=>!correct(cases[p].draws[s].grades[cut]))||el("seed").value;
+ choose(p);el("detail").scrollIntoView({block:"start"});
+};
+for(const [id,v] of [["low","0.03"],["high","0.15"]])el(id).onclick=()=>{cut=v;overview();list();detail()};
+const example=paths.find(p=>seeds.some(s=>!correct(cases[p].draws[s].grades[cut])))||"io-SG";
+el("seed").value=seeds.find(s=>!correct(cases[example].draws[s].grades[cut]))||seeds[0];
+overview();choose(example);
+</script>
+</body></html>
