@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-27)** · 42 experiments through [00041](00041-small-steps/README.md). Running. Can a lower rate for the live model support short visits to new passages?
+**State (2026-12-27)** · 43 experiments through [00042](00042-small-networks/README.md). Running. Test one, 200 and 20,000 separate small neural language models, with one active per character.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -214,6 +214,7 @@ pip install torch numpy
 | [00039-slow-return](./00039-slow-return/) | Complete | Reducing the saved model rate tenfold preserved both skills over two long returns. The pair beat always updating the live model by 0.037 bits per byte in both orders. |
 | [00040-short-returns](./00040-short-returns/) | Complete | The better predictor took over 98% of its own updates. Error routing beat random updates but both lost to freezing. |
 | [00041-small-steps](./00041-small-steps/) | Running | Can a lower rate for the live model support short visits to new passages? |
+| [00042-small-networks](./00042-small-networks/) | Running | Test one, 200 and 20,000 separate small neural language models, with one active per character. |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 
