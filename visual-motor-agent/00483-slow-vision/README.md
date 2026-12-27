@@ -1,6 +1,6 @@
 # vm-00483 · Can slower vision updates protect old forecasts?
 
-**Complete, pending tag · 2026-12-27** · [Plan](../tasks/00498-slow-vision.md) · [Training](../dev/slow_vision.py) · [Scoring](../dev/slow_vision_score.py) · [Check](../dev/slow_vision_verify.py) · [Reproduce](Makefile)
+**Complete · 2026-12-27** · Source `exp/vm-00483` · [Plan](../tasks/00498-slow-vision.md) · [Training](../dev/slow_vision.py) · [Scoring](../dev/slow_vision_score.py) · [Check](../dev/slow_vision_verify.py) · [Reproduce](Makefile)
 
 **Neither slower rate preserved both old forecasts while learning to reconstruct the
 cursor board.** At one hundredth of the usual rate, 500 updates left letter prediction
