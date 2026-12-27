@@ -14,6 +14,7 @@ train:
 score:
 	$(RUN) score
 	$(PYTHON) -Bu ../dev/duet_audit.py "$(SRC)" "$(OUT)"
+	$(PYTHON) -Bu ../dev/duet_context.py "$(OUT)"
 packets:
 	$(PYTHON) -Bu ../dev/duet_read.py "$(OUT)"
 grades:

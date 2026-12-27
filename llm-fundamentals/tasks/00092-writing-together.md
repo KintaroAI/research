@@ -60,3 +60,16 @@ Use raw pair forecasts for these decisions. Check sensitivity to calibration.
 Require a positive paired interval for understandable thoughts over the
 relevant controls before claiming a writing gain. Report inconclusive or
 negative findings. No deeper tree, automatic growth or extra seeds here.
+
+## Exploratory follow-up after scoring
+
+Most of the competitive pair's gain over Plain was on consecutive letters.
+Test how far back the message needs matching text. No new training or
+sampling. Keep each child's true 128-character history and replace the
+parent's earlier context with the previous prompt's history at the same
+step, preserving only its last 0, 1, 4, 8, 16, 32, 64, 96 or 128 characters.
+Recompute all parent states on this hybrid sequence. The endpoints must
+match Wrong and Parent. Measure the extra bits per character as agreement
+grows, relative to Parent, on the same real 100 × 128 positions. This is
+sensitivity to a mismatched input. An artificial join and distribution
+shift prevent inferring a precise semantic memory length.
