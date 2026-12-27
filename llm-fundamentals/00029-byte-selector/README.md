@@ -36,7 +36,8 @@ The source diagnostic alone uses labels to choose. It can lose to a mixture.
 ## Results by visit length
 
 Each mixed stream contains the same 32,768 targets per corpus. A starts with Shakespeare,
-B with stories. Durations range from half to 1.5 times the stated scale in paired visits.
+B with stories. Paired visits draw between half and 1.5 times the stated scale.
+The last pair can be shorter to use the remaining targets.
 All entries are BPB, lower is better. Exact hard and exact mix need both Transformers'
 likelihoods on every target. Half averages both predicted distributions equally.
 

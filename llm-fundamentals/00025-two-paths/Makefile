@@ -8,3 +8,7 @@ test:
 	cd ../dev && $(abspath $(PYTHON)) -B -m unittest -v test_two_paths
 run verify page:
 	$(PYTHON) -B ../dev/two_paths.py $@ --source "$(SOURCE)" --out "$(OUT)"
+
+.PHONY: manifest
+manifest:
+	$(PYTHON) -B ../dev/write_checksums.py "$(OUT)"

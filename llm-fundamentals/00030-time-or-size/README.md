@@ -14,7 +14,9 @@ Continue the best small branch from [F00028](../00028-private-embedding/README.m
 story BPB. It has 100,320 trainable parameters on top of 1,022,976 fixed ones. The
 [F00027 full copy](../00027-private-path/README.md) updates all 1,022,976 weights. Restore their
 optimizer moments and learning rates. Give both the same next story batches, preserving the
-permutation from step 1. No training block repeated. Both branches can still read the unchanged
+permutation from step 1. Every target block offset was unique. The 131,072 blocks contained
+131,071 distinct target strings. The same 128-byte passage appeared naturally at different
+positions in updates 2,194 and 2,962 for both models. Both branches can still read the unchanged
 Shakespeare path, which alone scores 2.4344 BPB on the original Shakespeare probe.
 
 ## The cost of the smaller branch
@@ -30,9 +32,7 @@ mixture using the full copy. Both include the cost of switching.
 | 4,096 | 1.3777 | 1.7024 | 0.3247 | 4.1652 | 3.5814 | 0.2971 |
 | 8,192 | 1.2644 | 1.6307 | 0.3663 | 4.2515 | 3.8099 | 0.3424 |
 
-At 8,192, rank 11 finally beat the 2,048-step full copy's story score plus 0.15 BPB.
-That comparison gives the small branch four times as many examples. At equal budgets the
-gap grew by another 0.0416 BPB in the last doubling. We required a decrease of at least
+At equal budgets the gap grew by another 0.0416 BPB in the last doubling. We required a decrease of at least
 0.02 while above 0.15, starting with this check. We skipped 16,384 and 32,768.
 
 In the two final 512-byte mixtures the rank-11 pair scored 2.6093 and 2.6116 BPB on Shakespeare.

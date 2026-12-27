@@ -80,3 +80,8 @@ accuracies, choices and route interventions were reproduced from checkpoints.
 The [tests](../dev/test_tiny_experts.py) cover future masking, selection, gradients and sampling.
 
 Next, grow the candidate bank tenfold while keeping 200 active units and identical inputs.
+
+When rebuilding the source archive for later experiments, run
+`make manifest OUT=/path/to/your/rebuilt/folder` after generating the page. The later
+readers check SHA256SUMS before loading weights or prediction scores. The published
+archive already contains this file.

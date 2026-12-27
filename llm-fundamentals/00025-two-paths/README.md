@@ -46,9 +46,9 @@ Hard takes the model with larger prior probability. Ties select the earlier snap
 | Individuals | 128 · A | 517 | 2.3846 | 2.2948 | 2.2617 | 2.2032 | 2.1796 |
 | Individuals | 128 · B | 517 | 2.3845 | 2.2968 | 2.2652 | 2.2064 | 2.1825 |
 | Individuals | 512 · A | 133 | 2.2980 | 2.1261 | 2.1121 | 2.0761 | 2.0708 |
-| Individuals | 512 · B | 133 | 2.2999 | 2.1284 | 2.1144 | 2.0768 | 2.0707 |
+| Individuals | 512 · B | 133 | 2.2985 | 2.1284 | 2.1144 | 2.0768 | 2.0707 |
 
-At 512 bytes the individual pair improved over the equal mixture by 0.222 and 0.223.
+At 512 bytes the individual pair improved over the equal mixture by 0.222 in both orders.
 The differences from label selection were +0.0047 and +0.0059 for Shakespeare,
 +0.0059 and +0.0062 for stories. The planned limits were a gain of 0.05 overall and
 a cost of at most 0.15 on each source. The individual pair scored 2.5771 on uninterrupted
@@ -80,3 +80,8 @@ positions. Excluding every affected target from the averages removed 905 of 32,7
 bytes. The individual-unit mixture retained gains of 0.2180 and 0.2175 BPB over fixed halves,
 and the largest per-corpus gap to the source rule was 0.0061 at typical length 512.
 All original pass decisions held. The main table keeps the original all-byte results.
+
+When rebuilding the source archive for later experiments, run
+`make manifest OUT=/path/to/your/rebuilt/folder` after generating the page. The later
+readers check SHA256SUMS before loading weights or prediction scores. The published
+archive already contains this file.

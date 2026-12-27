@@ -9,3 +9,7 @@ verify:
 	$(PYTHON) -B ../dev/tiny_experts.py verify --suite small --out "$(OUT)"
 page:
 	$(PYTHON) -B ../dev/tiny_experts.py page --suite small --out "$(OUT)"
+
+.PHONY: manifest
+manifest:
+	$(PYTHON) -B ../dev/write_checksums.py "$(OUT)"

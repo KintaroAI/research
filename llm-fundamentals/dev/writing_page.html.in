@@ -1,0 +1,60 @@
+<!doctype html><html lang="en"><meta name="viewport" content="width=device-width,initial-scale=1"><meta charset="utf-8"><title>Do two stories need two specialists? · F00033</title>
+<style>
+*{box-sizing:border-box}body{max-width:960px;margin:auto;padding:30px 4%;font:16px/1.52 system-ui,sans-serif;color:#1b3542;background:#f4f6f3}header{color:#116553;font:600 13px ui-monospace,monospace;letter-spacing:.04em}h1{font-size:clamp(28px,5vw,46px);letter-spacing:-.04em;line-height:1.15;margin:14px 0}h2{font-size:21px;margin:0}p{max-width:79ch;margin:8px 0 14px}section{padding:20px;border:1px solid #d7e3de;background:white;border-radius:14px;margin:16px 0}
+.controls{display:flex;gap:14px;flex-wrap:wrap;align-items:end}select,label{max-width:100%;font:bold 14px system-ui,sans-serif;color:inherit}select{display:block;background:white;border:1px solid #92aeb3;border-radius:6px;padding:7px 5px;margin:4px 0}
+table{width:100%;font-variant-numeric:tabular-nums;border-collapse:collapse;font-size:15px}
+td,th{border-bottom:1px solid #dbe5e0;padding:7px;text-align:right}td:first-child,th:first-child{text-align:left}tr.chosen{background:#def0e9;font-weight:600}b{color:#215f93}strong{color:#a34b19}
+input{width:100%;accent-color:#176c57}canvas{width:100%;display:block;border-radius:3px}
+small{display:block;margin:6px 0;color:#495f6b}#info{padding:12px 14px;background:#edf5f1;border-radius:7px}
+@media(max-width:580px){body{padding:17px 3%}section{padding:11px}th,td{font-size:12px;padding:6px 2px}.controls{gap:7px}}
+</style><header>F00033 &nbsp; / &nbsp; CHOOSING A LANGUAGE MODEL</header>
+<h1>Do two stories need two specialists?</h1>
+<p>All the writing is lowercase. The only separator is a single space. Compare two models trained separately with one model trained on exactly the same examples from both sources.</p>
+<div class="controls">
+<label>Sources<select id="pair"><option value="SG">Shakespeare and GPT-4 stories</option><option value="GH">GPT-4 and GPT-3.5 stories</option></select></label>
+<label>Visit length<select id="size"><option>512</option><option>64</option></select></label>
+<label>Starts on<select id="first"><option value="0">Blue</option><option value="1">Orange</option></select></label></div>
+<section><h2>How good is the next prediction?</h2>
+<p id="legend"></p><p>Lower bits per byte is better. The joint model uses half the stored parameters of the two specialists combined.</p>
+<table><thead><tr><th>Readout</th><th>Blue</th><th>Orange</th><th>All</th></tr></thead><tbody id="rows"></tbody></table>
+<p id="info"></p><small>Prior errors shift the weight on each model. The hard choice uses only the larger weight. The byte-pair selector estimates that weight from adjacent letters and spaces. The source label is available only as a diagnostic.</small>
+</section>
+<section><h2>Inspect a splice</h2>
+<p id="stats"></p>
+<label>Kind of cut<select id="kind"><option value="1">Change source</option><option value="0">Stay in the same source</option></select></label>
+<label id="count" for="view"></label><input type="range" id="view" min="0" max="23" value="0">
+<small>Actual source. The line marks the cut.</small><canvas id="truth" width="1280" height="30"></canvas>
+<small>Weights from the two Transformers</small><canvas id="prior" width="1280" height="142"></canvas>
+<small>Weights from the two byte tables</small><canvas id="cheap" width="1280" height="142"></canvas>
+<p id="cuts"></p><small>The graph shows 32 bytes before a cut and 96 after. Adjacent visits may come from different places in the same source. Neither selector knows when a cut is coming.</small>
+</section>
+<script>
+const data=__DATA__,by=id=>document.getElementById(id),pct=x=>(100*x).toFixed(1)+'%',fmt=x=>x.toFixed(4);
+const arms={joint:'Joint training',half:'Fixed halves',mixture:'Two probabilities',hard:'Hard choice',bigram:'Byte pairs',source:'Source label'};
+const name={S:'Shakespeare',G:'GPT-4 stories',H:'GPT-3.5 stories'};
+let row;
+function draw(){
+ const changed=by('kind').value==='1',ex=row.examples.filter(x=>x.switch===changed);
+ by('view').max=ex.length-1;
+ const v=ex[+by('view').value];
+ by('count').textContent='Cut '+(+by('view').value+1)+' of '+ex.length+' shown · byte '+(v.at+1).toLocaleString();
+ for(const key of ['truth','prior','cheap']){
+  let c=by(key),ctx=c.getContext('2d');ctx.fillStyle='#2266a0';ctx.fillRect(0,0,c.width,c.height);
+  ctx.fillStyle='#ce6a2c';v[key].forEach((n,i)=>ctx.fillRect(i*10,0,10,Math.round(n*c.height)));
+  ctx.fillStyle='#111d';ctx.fillRect(318,0,4,c.height)
+ }
+ const k=changed?'after_switch':'after_same';
+ by('cuts').textContent='Across all cuts of this kind in the first 16 bytes, the hard choice between Transformers matched the source '+pct(row.hard[k].match)+' of the time. The byte tables matched it '+pct(row.bigram[k].match)+' of the time.';
+}
+function update(){
+ const p=by('pair').value;
+ row=data[p].rows[by('size').value+'-'+by('first').value];const s=row.scores;
+ by('legend').innerHTML='<b>Blue · '+name[p[0]]+'</b> &nbsp; <strong>Orange · '+name[p[1]]+'</strong>';
+ by('rows').innerHTML=Object.entries(arms).map(([k,n])=>'<tr class="'+(k==='mixture'?'chosen':'')+'"><td>'+n+'</td>'+s[k].map(x=>'<td>'+fmt(x)+'</td>').join('')+'</tr>').join('');
+ const delta=s.joint[2]-s.mixture[2];
+ by('info').textContent='The two-probability mixture costs '+fmt(Math.abs(delta))+' bits per byte '+(delta>=0?'less':'more')+' than the joint model here. '+(data[p].passed?'This pair passed':'This pair missed')+' the planned criteria across both starting orders at 512 bytes.';
+ by('stats').textContent=row.changes+' real changes and '+row.same+' same-source cuts. The larger Transformer weight picked the matching source on '+pct(row.hard.match)+' of all bytes.';
+ by('view').value=0;draw();
+}
+document.querySelectorAll('select').forEach(s=>s.onchange=update);by('view').oninput=draw;update()
+</script></html>
