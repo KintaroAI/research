@@ -280,6 +280,7 @@ Pure CPU, PyTorch. ~5,000 steps/s for instantaneous and streaming.
 | [00037](00037-uneven-exploration/README.md) | Does group discovery survive random coverage? | Complete · Pooled found 8/8 at 256 and transferred 3,072/3,072 at 1,280. Separate tied by 640, then lost one group. Both seeds covered 63/64 paths by 256. |
 | [00038](00038-limited-memory/README.md) | Can four candidates compete for a place as a reusable operation? | Complete · Replacing the lowest correlation matched 22 slots at 3,072/3,072, against 384 cyclically and 768 fixed. At trial 256 four slots found 4/8 groups versus 8/8. |
 | [00039](00039-recursive-actions/README.md) | Can learned groups themselves become new actions? | Complete · Two seeds, three effects at two lengths. Recursive solved all 4,608 transfers, Flat 2,688, Shuffled zero. Only the half turn was new to both action sets. All hidden spans aligned with learned calls. |
+| [00040](00040-group-boundaries/README.md) | Do learned boundaries help at equal sequence length? | Planned |
 
 ## Repository structure
 
