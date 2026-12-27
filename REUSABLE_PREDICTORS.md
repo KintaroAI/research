@@ -14,15 +14,14 @@ do this without task names, announced switches or a human specifying how to divi
 
 [F94](llm-fundamentals/00094-dream-check/README.md) detected all eight severe losses at 512 updates.
 [F95](llm-fundamentals/00095-dream-order/README.md) missed all eight after shuffling the generated letters.
+The [prospective review and CPU check](llm-fundamentals/tasks/00083-return-access.md) found that
+even an identical copy changes routing after one target. The fixed-router control passed.
 The [early test](OPEN_QUESTIONS.md#can-a-generated-examination-identify-a-useful-parent-early)
-is still open. Prepare the [temporary branching comparison](#1-temporary-branching) at 16, 32, 64 and 128 updates.
-Include the [periodic control](DECISIONS.md#test-temporary-branches-on-a-schedule-as-well-as-on-surprise).
-Start with `./research tool temporary-branching` and `./research code "self-generated retention"`.
-Check the two- and three-predictor scoring paths before training.
-Measure each branch on both skills before return practice. All six [blind forecasts](research_tools/reasoning/README.md#what-the-averages-hide)
-got the roles of the two learners backwards in [F58](llm-fundamentals/00058-fast-opening/README.md).
-Before running, check that the logs can match each branch's loss to the routed loss on the same
-examples. The [review pilot](research_tools/critique/README.md) found a failure hidden by separate totals.
+is still open. Next, specify trial timing, decision margins and stopping rules for the
+[temporary comparison](#1-temporary-branching) at 16, 32, 64 and 128 updates, including the
+[periodic control](DECISIONS.md#test-temporary-branches-on-a-schedule-as-well-as-on-surprise).
+Guard the frozen parent against updates and log matched losses before return practice.
+Use `./research tool temporary-branching` and `./research code "self-generated retention"`.
 
 ## Research priorities
 
@@ -92,6 +91,9 @@ switches. Report actual trials, missed changes and delay from each change as wel
    before learning from it. Use the same generated passages and identical starting conditions for the router.
    For each old skill, subtract loss with both present from loss without the parent. A positive difference
    measures the benefit of keeping the parent. Record the parent's standalone score separately.
+   Follow [the matched routing check](llm-fundamentals/tasks/00083-return-access.md#records-and-controls)
+   on the same ordered targets. Measure both branches on both skills. [F58](llm-fundamentals/00058-fast-opening/README.md)
+   showed why their roles cannot be assumed.
 3. Try a three-way decision. Release a copy that adds no predictive value. Replace the parent when the copy
    improves incoming predictions and preserves earlier ones. Keep both when the copy helps on new input and
    removing the parent hurts on the examination. Set margins before the comparison and record uncertain cases.

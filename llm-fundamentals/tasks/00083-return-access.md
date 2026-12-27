@@ -76,3 +76,44 @@ Before an implementation run, verify both paths against a direct calculation on 
 losses. Duplicate either predictor and require agreement to 1e−12 bits per target with
 fixed routing. Stop on failed shape, ordering, unit, probability, alignment or parity checks.
 No closed exam access. The full training protocol and admission criteria remain to be specified.
+
+## CPU check on archived losses
+
+**27 December 2026 · Passed.** [Scorer](../dev/return_access.py) · [Checks](../dev/test_return_access.py)
+
+Used the hash-checked open F94 draw 2915 from starting pair 64-SG, with 8,192 ordered targets
+per generator. F94 stores natural-log losses as generator × row × predictor × target. For each
+generator, move predictors to the last axis before flattening the ordered targets. Convert to
+float64 bits once for the three-way filter. Check both filters against a direct probability
+calculation. Copy each old learner's losses exactly and split its starting probability in half.
+
+| Generator | Duplicated learner | Two minus three, bits per character |
+|---|---|---:|
+| 0 | 0 | +0.002626714 |
+| 0 | 1 | −0.000221309 |
+| 1 | 0 | −0.000147362 |
+| 1 | 1 | +0.002675185 |
+
+All four first predictions agreed. All four second predictions differed. With three learners,
+a member of the duplicated pair switches to the unrelated learner with probability h/2.
+In the original two-way router that probability is h. This changes the total probability
+assigned to the duplicated pair. The shift is small on these averages but can masquerade
+as value from a copy. Keeping the router fixed and replacing either sibling with the other
+gave exactly zero difference on every target as required. The two-way route after merging
+the priors reproduced the original pair within 1e−12 bits per target.
+
+A constructed 128-target return confirms the access test is reachable. With initial parent
+weight 0.01, give the first actual target 32 times more probability under the parent than under
+either alternative. Give all three identical losses on the remaining targets. A = 5/128 and
+B = log2(1.31)/128. Both controls flag limited access. Uniform starting weights prevent the flag.
+These are scoring checks. No early returns or trained temporary branches were evaluated.
+
+From the repository root, with the topic environment and the open F94 loss archive available, run
+
+```sh
+cd llm-fundamentals/dev
+CUDA_VISIBLE_DEVICES='' OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 \
+  venv/bin/python -B -m unittest -v test_return_access test_third_branch test_dream_check
+```
+
+All 14 checks passed. A skip of the archive test means only the synthetic checks ran.
