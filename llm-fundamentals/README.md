@@ -202,7 +202,7 @@ pip install torch numpy
 | [00027-private-path](./00027-private-path/) | Complete | Keeping a fixed parent and a rank-32 change met quality limits at 28.5% extra weights. Smaller paths missed on stories. |
 | [00028-private-embedding](./00028-private-embedding/) | Complete | A separate embedding helped by 0.065 bits per byte. More rank did slightly better. Both missed on stories. |
 | [00029-byte-selector](./00029-byte-selector/) | Complete | With letter identity hidden, layout alone identified the right snapshot over 92% of the time at 512 bytes. Short visits were hard. |
-| [00030-time-or-size](./00030-time-or-size/) | Running | Can longer matched training close the story gap within 10% extra weights? |
+| [00030-time-or-size](./00030-time-or-size/) | Stopped | At 8,192 updates the smaller branch trailed by 0.366 bits per byte. Extra time widened the gap. |
 | [00031-small-specialist](./00031-small-specialist/) | Running | What if the same private weight budget trains a complete small Transformer? |
 | [00032-small-rate](./00032-small-rate/) | Running | Can a higher learning rate help a small independent Transformer catch up? |
 

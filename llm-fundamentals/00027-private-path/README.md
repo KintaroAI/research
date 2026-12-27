@@ -68,3 +68,9 @@ With the F00022 archive and corpus files available, run
 We verified the starting predictions and frozen weights, restored only the extra tensors
 over a clean parent, and recomputed both endpoints and all eight mixed or pure streams per arm.
 The tests cover causal prediction, branch isolation, gradients and exact model reconstruction.
+
+### Follow-up check
+
+[The F00030 audit](../00030-time-or-size/README.md#duplicate-passages) removed targets
+within passages of at least 128 bytes also present in the training shards. All branch
+quality and cost decisions held. The main tables above keep the original scores.

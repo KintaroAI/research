@@ -1,0 +1,45 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Can the smaller branch catch up? · F00030</title>
+<style>
+*{box-sizing:border-box}body{max-width:950px;margin:0 auto;padding:30px 4%;color:#193341;background:#f5f6f2;font:16px/1.55 system-ui,sans-serif}
+small,header{font:600 13px ui-monospace,monospace;color:#136958}
+h1{font-size:clamp(29px,5vw,46px);line-height:1.1;letter-spacing:-.04em;margin:14px 0}h2{font-size:21px;margin:0}
+p{max-width:75ch;margin:8px 0 15px}section{padding:20px;border:1px solid #d8e0dd;border-radius:14px;background:white;margin:18px 0}
+.plot{display:grid;grid-template-columns:66px 1fr 62px;align-items:center;column-gap:8px;font-size:14px;margin:8px auto;font-variant-numeric:tabular-nums}
+.track{background:#eff2f1;height:30px;position:relative;border-radius:3px}.track span{display:block;height:100%;background:#ce7430;border-radius:3px}.track:after{content:"";position:absolute;height:38px;top:-4px;left:var(--limit);background:#0a4e45;width:3px}
+.controls{display:flex;flex-wrap:wrap;gap:12px;margin-top:12px}label{font-size:14px;font-weight:bold}select{border:1px solid #99b1b6;border-radius:6px;font:inherit;display:block;color:inherit;background:white;padding:5px}
+table{width:100%;border-collapse:collapse;margin:15px 0;font-size:15px;font-variant-numeric:tabular-nums}
+td,th{text-align:right;border-bottom:1px solid #d8e0dd;padding:7px}td:first-child,th:first-child{text-align:left}
+@media(max-width:560px){body{padding:16px 3%}section{padding:11px}td,th{font-size:12px;padding:6px 2px}.plot{grid-template-columns:48px 1fr 52px;font-size:13px}}
+</style>
+<header>F00030 &nbsp; / &nbsp; MATCHED TRAINING</header>
+<h1>Can the smaller branch catch up?</h1>
+<p>Both versions read the same new stories in the same order. A full copy updates 1,022,976 weights. The smaller branch updates 100,320. Both can still use the original Shakespeare model.</p>
+<section><h2>How far behind on stories?</h2>
+<p>The bars show extra bits per byte when the small branch predicts alone. Shorter is better. The green line marks the 0.15 limit.</p>
+<div id="plot"></div><p id="verdict"></p></section>
+<section><h2>Compare each doubling</h2>
+<div class="controls">
+<label>Evaluation<select id="kind"><option value="solo">New path alone</option><option value="filter">Both paths by past errors</option><option value="source">Given the true source</option></select></label>
+<label>Corpus<select id="which"><option value="B">TinyStories</option><option value="A">Shakespeare</option></select></label>
+<label>Visit length<select id="size"><option>512</option><option>128</option><option>32</option></select></label>
+<label>First source<select id="start"><option value="A">Shakespeare</option><option value="B">Stories</option></select></label></div>
+<table><thead><tr><th>Updates</th><th>Full</th><th>Small</th><th>Small − full</th></tr></thead><tbody id="score"></tbody></table>
+<p id="info"></p>
+<small>Lower bits per byte means better prediction. The branches know the start of story training.</small></section>
+<script>
+const by=id=>document.getElementById(id),data=__DATA__,gaps=data.map(r=>r.arms[1].B-r.arms[0].B),max=Math.max(.4,...gaps);
+by('plot').style.setProperty('--limit',(15/max)+'%');
+by('plot').innerHTML=data.map((r,i)=>'<div class="plot"><b>'+r.step.toLocaleString()+'</b><div class="track"><span style="width:'+(100*Math.max(0,gaps[i])/max)+'%"></span></div><b>'+gaps[i].toFixed(4)+'</b></div>').join('');
+by('verdict').textContent='The gap '+(gaps.at(-1)>gaps[0]?'grew':'shrank')+' by '+Math.abs(gaps.at(-1)-gaps[0]).toFixed(4)+' bits per byte through '+data.at(-1).step.toLocaleString()+' updates. From 8,192 onward a gap over 0.15 must shrink by at least 0.02 per doubling to continue.';
+function draw(){
+ const kind=by('kind').value,which=by('which').value,solo=kind==='solo';
+ by('size').disabled=by('start').disabled=solo;
+ by('info').textContent=solo?'This table uses the original 65,536 held-out targets per corpus. The unchanged old path by itself still scores 2.4344 on Shakespeare.':'Both branches use a different probe of mixed writing. The two probabilities change after each observed byte. Choosing by the true source is a separate diagnostic.';
+ by('score').innerHTML=data.map(r=>{
+  const [f,s]=r.arms.map(a=>solo?a[which]:a.mixed[by('size').value+'-'+by('start').value][kind][which]);
+  return '<tr><td>'+r.step.toLocaleString()+'</td><td>'+f.toFixed(4)+'</td><td>'+s.toFixed(4)+'</td><td>'+(s-f).toFixed(4)+'</td></tr>'
+ }).join('')
+}
+document.querySelectorAll('select').forEach(s=>s.onchange=draw);draw()
+</script></html>

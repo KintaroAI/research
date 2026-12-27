@@ -60,3 +60,9 @@ the recorded block losses and reproduced the mixed forecasts and decisions.
 
 Next, continue rank 11 and the full copy at identical update counts with their optimizer
 state intact. Stop if the story gap stops closing.
+
+### Follow-up check
+
+[The F00030 audit](../00030-time-or-size/README.md#duplicate-passages) removed targets
+within passages of at least 128 bytes also present in the training shards. All branch
+quality and cost decisions held. The main tables above keep the original scores.
