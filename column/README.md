@@ -1,6 +1,6 @@
 # column
 
-**Current · 2026-12-27** · [c/00022](00022-cue-branches/README.md) · Complete. Using the other seven cells rejected four misleading proposals, raised hidden-rule accuracy from 62.5% to 75% and kept visible rules perfect.
+**Current · 2026-12-27** · [c/00023](00023-find-the-cue/README.md) · Running. Test which marker order selects two private local rules, with one parent hidden in a control.
 Self-organizing competitive categorization cell — a cortical minicolumn model.
 
 ## What
@@ -263,6 +263,7 @@ Pure CPU, PyTorch. ~5,000 steps/s for instantaneous and streaming.
 | [00020](00020-wall-symbols/README.md) | A wall in one symbol | Complete · Four symbols let two cells communicate both hidden walls. One irrelevant bit cut accuracy from 100% to 75%. |
 | [00021](00021-wall-credit/README.md) | Credit for a one-symbol message | Complete · One-bit feedback worked with fresh receivers. Old votes made a lossless code finish last in a continuous trial. |
 | [00022](00022-cue-branches/README.md) | Cue order and an activity baseline | Complete · Using the other seven cells rejected four misleading proposals, raised hidden-rule accuracy from 62.5% to 75% and kept visible rules perfect. |
+| [00023](00023-find-the-cue/README.md) | Discover which cue to follow | Running · Test which marker order selects two private local rules, with one parent hidden in a control. |
 
 ## Repository structure
 

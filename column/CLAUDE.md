@@ -1,6 +1,6 @@
 # Column
 
-Latest check (2026-12-27) · c/00022 · Complete. Using the other seven cells rejected four misleading proposals, raised hidden-rule accuracy from 62.5% to 75% and kept visible rules perfect.
+Latest check (2026-12-27) · c/00023 · Running. Test which marker order selects two private local rules, with one parent hidden in a control.
 Self-organizing competitive categorization cell — a cortical minicolumn model.
 
 ## Repository Structure
