@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Same eight characters, different predictions · F00070</title>
+<style>
+:root{--navy:#102c3a;--ink:#243d4c;--muted:#485e6a;--canvas:#edf2f2;--line:#d5dfdf;--blue:#295f9e;--green:#007264;--mint:#91ead1;--rust:#a74727;--amber:#ffcf96;--pale:#dff4eb;--warm:#fcf1d9}
+*{box-sizing:border-box}body{margin:0;background:var(--canvas);font:15px/1.47 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink);font-variant-numeric:tabular-nums}
+main{max-width:1180px;margin:auto;padding:24px 26px}
+header,section,.stat{border-radius:16px;min-width:0}header{background:var(--navy);padding:24px 27px;color:white}h1,h2,h3,p{margin:0}h1{font:normal clamp(33px,4.6vw,50px)/1.07 Georgia,serif;letter-spacing:-.025em;margin:9px 0}
+header p{font-size:16px;color:#e2eeee;max-width:890px}header b{color:var(--mint)}
+.eyebrow,label,.stat small,.cap{font-size:11px;font-weight:700;letter-spacing:.095em;text-transform:uppercase}.eyebrow{color:var(--amber)}
+h2{font-size:20px;line-height:1.3;letter-spacing:-.02em;color:var(--navy);margin-bottom:5px}h3{font-size:15px;letter-spacing:-.01em}
+.grid,.controls,.stats,.compare{display:grid;gap:14px;margin:14px 0}.controls,.stats{grid-template-columns:repeat(3,1fr)}.grid,.compare{grid-template-columns:1fr 1fr}
+section,.stat{background:white;border:1px solid var(--line);padding:18px 20px}
+.stat{padding:13px 17px}.stat strong{display:block;font-size:30px;line-height:1.3;letter-spacing:-.025em;font-weight:650;color:var(--green);margin:3px 0}
+label,.minor,.stat small,footer{color:var(--muted)}.minor,footer{font-size:13px}
+select,button{font:600 14px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--navy);background:white;border:1px solid #9bb1b8;border-radius:8px;padding:9px 8px}
+button{cursor:pointer}button:hover{background:var(--pale)}.accent{background:var(--navy);color:white}.accent:hover{background:#184753}label{min-width:0;display:block}select{display:block;width:100%;margin-top:5px}
+:focus-visible{outline:3px solid #a86500;outline-offset:2px}
+a{color:var(--green)}.ok{color:var(--green)}.bad,.stat strong.bad{color:var(--rust)}.highlight{color:var(--green);background:var(--pale);font-weight:650}
+table{width:100%;font-size:14px;border-collapse:collapse;white-space:nowrap;margin-top:8px}th,td{text-align:right;border-bottom:1px solid var(--line);padding:7px 6px}
+th{color:var(--muted);font-size:12px}th:first-child,td:first-child{text-align:left}tr:last-child td{border:0}.scroll{overflow-x:auto}
+.note,footer p+p{margin-top:11px}.smallgap{margin-top:6px}.dash{border-top:1px solid var(--line);padding-top:10px;margin-top:12px}
+.legend,.between{display:flex;align-items:center;gap:5px 16px;flex-wrap:wrap}.between{justify-content:space-between}.legend{margin:9px 0;font-size:13px}.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px}.blue{background:var(--blue)}.green{background:var(--green)}
+.agerow{display:grid;grid-template-columns:4.4em 1fr 4.2em 4.2em;align-items:center;text-align:right;gap:9px;padding:4px 0;font-size:13px}.agerow span:first-child{text-align:left}
+.track{background:#edf2f2;border-radius:3px;overflow:hidden}.bar{height:6px}.bar+.bar{margin-top:1px}
+#examples .controls{display:flex;align-items:end;flex-wrap:wrap}.controls label{flex:1 1 17em}.compare>div,.sandbox{background:#f2f6f6;border-radius:11px;padding:14px;min-width:0}.compare>div.missing{background:var(--warm)}
+#title{font:600 19px/1.3 ui-monospace,monospace;color:var(--green)}
+#actual{margin:8px 0 0}code.history{display:block;overflow-wrap:anywhere;font-size:16px;background:var(--navy);color:white;padding:11px;border-radius:8px;margin:10px 0 6px;letter-spacing:.03em}
+code.history b{color:var(--amber)}code.history em{font-style:normal;color:var(--mint)}
+.evidence{display:flex;gap:2px;height:36px;align-items:end;margin:8px 0 5px;background:white;border-radius:3px}
+.evidence i{flex:1;background:var(--green);border-radius:2px 2px 0 0}
+.call{color:var(--navy);font-size:20px;font-weight:650}
+#examples .compare{margin-bottom:0}.sandbox input{width:100%;margin:13px 0 2px;accent-color:var(--green);cursor:pointer}.sandbox .between b{font-size:15px}
+#sliderTitle{line-height:1.25;font-size:18px;letter-spacing:-.01em;text-transform:none;color:var(--ink)}
+#choices{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0}#choices button{padding:5px 10px;font-size:13px}#top b{color:var(--green)}.chosen{font-weight:650;background:var(--warm)}
+footer{padding:5px 2px 14px}
+@media(max-width:1000px){.grid{grid-template-columns:1fr}.stat{padding:12px}.controls,.stats{gap:8px}.agerow{font-size:14px}}
+@media(max-width:730px){main{padding:12px}header,section{padding:15px}.controls,.compare,.stats{grid-template-columns:1fr}.stat{display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:center}.stat p{grid-column:1/-1}.stat strong{font-size:22px;margin:0}.compare>div,.sandbox{padding:12px}td,th{padding:7px 3px;font-size:13px}.agerow{font-size:13px}.compare{gap:9px}code.history{font-size:15px}.controls label{flex-basis:100%}}
+@media(max-width:425px){td,th{font-size:12px;padding:7px 2px}.agerow{font-size:12px;gap:5px}.minor,footer{font-size:12px}.stat small{font-size:10px}h2{font-size:18px}.legend{font-size:12px}.stat strong{font-size:20px}.call{font-size:18px}.wide{display:none}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="eyebrow">F00070 &nbsp; / &nbsp; Two frozen snapshots</div>
+<h1>Same eight characters, different predictions</h1>
+<p>The models see the same short history. Their past errors can change which one gets more say. With 20,000 Transformers and <b>256 characters per visit</b>, this helped on conflicting endings. At <b>32 characters</b>, equal weights were better.</p>
+</header>
+<div class="controls">
+<label>Models per snapshot<select id="bank"><option value="20000">20,000 Transformers</option><option value="200">200 Transformers</option></select></label>
+<label>Characters per visit<select id="width"><option value="256">256 · long</option><option value="32">32 · short</option></select></label>
+<label>First source<select id="first"><option value="S">Shakespeare</option><option value="G">Stories</option></select></label>
+</div>
+<div class="stats" aria-live="polite">
+<div class="stat"><small>Vs best single model bank</small><strong id="single"></strong><p class="minor">Bits per character saved overall</p></div>
+<div class="stat"><small>Vs equal weights</small><strong id="equal"></strong><p class="minor">Bits per character saved overall</p></div>
+<div class="stat"><small>On conflicting histories</small><strong id="matched"></strong><p class="minor" id="matchedNote"></p></div>
+</div>
+<div class="grid">
+<section>
+<h2>How well does each forecast do?</h2>
+<p class="minor">Lower loss is better. The last two columns compare the same eight-character inputs in both texts. The training answers either had no overlap or were identical sets.</p>
+<div class="scroll"><table><thead><tr><th>Forecast</th><th>All</th><th>Conflict</th><th>Identical</th></tr></thead><tbody id="methods"></tbody></table></div>
+<p class="minor note">S4 learned Shakespeare. G4 continued on stories. Both are frozen. Hard chooses one by past errors. Filter mixes their probabilities using those same errors. Labeled selects S4 for Shakespeare and G4 for stories using extra information.</p>
+<p class="minor note" id="rule"></p>
+</section>
+<section>
+<h2>How long does switching take?</h2>
+<p class="minor">Average weight on G4 before each answer, grouped by the number of characters already seen after a real source change.</p>
+<div class="legend"><span><i class="blue"></i>Now Shakespeare</span><span><i class="green"></i>Now stories</span></div>
+<div id="age"></div>
+<p class="minor dash" id="penalty"></p>
+</section>
+</div>
+<section id="examples">
+<h2>Replay a prediction</h2>
+<p class="minor">The first four conflicts and two controls are chosen in stream order. The separate spelling example comes from F00062. Dots mark spaces. For each source the viewer shows the first intact occurrence.</p>
+<div class="controls">
+<label>Eight-character history<select id="example"></select></label>
+<button id="conflict">First conflict</button>
+<button id="spelling" class="accent">Try neighbour / neighbor</button>
+</div>
+<div class="between"><span id="title"></span><b id="model"></b></div>
+<p id="training" class="minor note"></p>
+<div id="actual" class="compare"></div>
+<div class="compare">
+<div class="sandbox">
+<label id="sliderTitle" for="mix">Try a different weight</label>
+<p class="minor smallgap">Move the slider to combine the two frozen forecasts for the displayed history. This is a what-if calculation. The measured results stay fixed.</p>
+<input id="mix" type="range" min="0" max="1" step="any" value=".5">
+<div class="between"><b id="left"></b><b id="right"></b></div>
+<div id="choices"></div>
+<p id="top"></p>
+</div>
+<div>
+<h3>Next-character probabilities</h3>
+<p class="minor smallgap">The leading candidates from each snapshot and any observed answers. Gold marks the most likely answer at your slider setting.</p>
+<div class="scroll"><table><thead><tr><th>Symbol</th><th>S4</th><th>G4</th><th>Slider</th></tr></thead><tbody id="letters"></tbody></table></div>
+</div>
+</div>
+</section>
+<div class="grid">
+<section>
+<h2>Does the filter favor one source?</h2>
+<p class="minor">Equal weights and the causal mixture compared separately for each source. A positive saving favors the filter.</p>
+<div class="scroll"><table><thead><tr><th>Targets</th><th>Equal</th><th>Filter</th><th>Saved</th></tr></thead><tbody id="sources"></tbody></table></div>
+<p class="minor note" id="coverage"></p>
+</section>
+<section>
+<h2>What the filter knows</h2>
+<p class="minor">Both snapshots start with equal weight. Each predicts without seeing the next answer. After the real answer arrives, multiply each weight by the probability it assigned to that answer and normalize. Allow a 1/256 chance of changing snapshots before the next prediction.</p>
+<p class="minor note">The filter sees no source, switch marker or clock. The first eight characters start the stream. At later switches the models still see the previous source until eight new characters have arrived. The filter keeps all earlier evidence through its running weight.</p>
+<p class="minor note" id="storage"></p>
+</section>
+</div>
+<footer>Each condition scores 131,064 targets. The two starts interleave the same texts. Both model sizes use the same fixed mapping from four-character endings, with consecutive groups of 100 IDs merged for 200. These are familiar open tests. There was no training.</footer>
+</main>
+<script>
+'use strict';
+const data=/*DATA*/;
+const $=id=>document.getElementById(id),num=v=>v.toLocaleString('en-US'),fmt=v=>v.toFixed(5),sign=v=>(v>0?'+':'')+fmt(v),pct=v=>(v*100).toFixed(2)+'%',show=t=>t.replaceAll(' ','·');
+const alpha='·abcdefghijklmnopqrstuvwxyz', symbol=i=>i===0?'space':alpha[i];
+const source={S:'Shakespeare',G:'Stories'},labels={conflict:'Conflict',compatible:'Identical answers',spelling:'Spelling'};
+const cell=x=>'<td>'+x+'</td>',row=(values,css='')=>'<tr class="'+css+'">'+values.map(cell).join('')+'</tr>';
+const best=p=>p.indexOf(Math.max(...p));
+const current=()=>data.arms[$('bank').value][$('width').value+'-'+$('first').value], active=()=>current().examples[$('example').selectedIndex];
+function stat(id,x){
+ $(id).textContent=sign(x);$(id).className=x<0?'bad':'';
+}
+function draw(){
+ const saved=$('example').selectedIndex;
+ const v=current(),o=v.overall,a=o.all,c=v.conflict,b=v.compatible;
+ stat('single',Math.min(a.S4,a.G4)-a.Filter);stat('equal',a.Equal-a.Filter);stat('matched',c.mean.Equal-c.mean.Filter);
+ $('matchedNote').textContent='Saved vs equal on '+c.histories+' histories';
+ const methods={S4:'S4 alone',G4:'G4 alone',Equal:'Equal',Hard:'Hard',Filter:'Filter',Labeled:'Labeled'};
+ $('methods').innerHTML=Object.entries(methods).map(([k,name])=>row([name,fmt(a[k]),fmt(c.mean[k]),fmt(b.mean[k])],k==='Filter'?'highlight':'')).join('');
+ $('rule').textContent=$('width').value==='256' && $('bank').value==='20000'?'Primary condition. Both starts cleared the required savings of 0.02 overall against each baseline and 0.05 against equal weights on conflicts.':'Diagnostic condition. The primary test uses 20,000 models and 256 characters per visit.';
+ const bins=[[0,'0'],[1,'1–3'],[4,'4–7'],[8,'8–15'],[16,'16–31'],[32,'32–63'],[64,'64–127'],[128,'128–255']];
+ $('age').innerHTML=bins.filter(([i])=>o['S-'+i]).map(([i,name])=>{
+  const p=o['S-'+i].prior,q=o['G-'+i].prior;
+  return '<div class="agerow"><span>'+name+'</span><div class="track"><div class="bar blue" style="width:'+pct(p)+'"></div><div class="bar green" style="width:'+pct(q)+'"></div></div><span>'+pct(p)+'</span><span>'+pct(q)+'</span></div>';
+ }).join('');
+ $('penalty').textContent='Across '+num(v.switches)+' switches, the first eight targets cost '+fmt(o.early.Filter-o.early.Equal)+' extra bits per character against equal weights. Later targets saved '+fmt(o.later.Equal-o.later.Filter)+'.';
+ $('sources').innerHTML=[['All S',o.S],['All G',o.G],['Conflict S',c.S],['Conflict G',c.G]].map(([label,x])=>row([label,fmt(x.Equal),fmt(x.Filter),sign(x.Equal-x.Filter)])).join('');
+ $('coverage').textContent='S is Shakespeare and G is stories. Conflicts cover '+num(c.S.n)+' S and '+num(c.G.n)+' G targets. The matched tables weight the two sources equally within each history, then each history equally. The control has '+b.histories+' histories.';
+ $('storage').textContent='The selected pair uses '+(data.bytes[$('bank').value].pair/1048576).toFixed(2)+' MiB of float32 weights plus one shared '+(data.bytes[$('bank').value].dispatch/1048576).toFixed(2)+' MiB routing table. Two Transformers run per prediction, even for hard choice.';
+ $('example').replaceChildren();v.examples.forEach((r,i)=>$('example').add(new Option(labels[r.group]+' · '+show(r.history),i)));
+ $('example').selectedIndex=Math.max(0,saved);inspect();
+}
+function inspect(){
+ const e=active();
+ $('title').textContent=show(e.history);
+ $('model').textContent='Model #'+num(e.model)+' in both snapshots';
+ const counts=k=>Object.entries(e.training[k]).map(([letter,n])=>'<b>'+show(letter)+'</b> × '+num(n)).join(', ');
+ $('training').innerHTML='Answers in each training pass &nbsp; Shakespeare &nbsp; '+counts('S')+' &nbsp; / &nbsp; Stories &nbsp; '+counts('G');
+ $('actual').innerHTML=['S','G'].map(k=>{
+  const r=e.observations[k];
+  if(!r)return '<div class="missing"><h3>'+source[k]+'</h3><p class="note">This exact eight-character history did not occur intact in this open test. There is no measured prediction for this side.</p><p class="minor note">This spelling example sits outside the matched comparison. Use the slider to see how the two snapshots differ.</p></div>';
+  const observed=show(r.answer),i=alpha.indexOf(observed);
+  return '<div><div class="between"><h3>'+source[k]+'</h3><span class="minor">'+num(r.visit_age)+' characters into visit</span></div><code class="history">'+show(r.prefix.slice(0,-8))+'<b>'+show(e.history)+'</b> → <em>'+observed+'</em></code><p class="minor">Gold is the exact input. Green is the observed answer.</p><div class="evidence">'+r.trace.map((v,i)=>'<i title="'+pct(v)+' G4" style="height:'+pct(v)+'"></i>').join('')+'</div><p class="minor">G4 weight through the preceding characters</p><p class="call smallgap">'+pct(r.prior)+' on G4 at prediction</p><p class="minor">Probability of <b>'+symbol(i)+'</b> was '+pct(r.distribution[i])+'. Equal weights would give '+pct((e.banks[0][i]+e.banks[1][i])/2)+'.</p></div>';
+ }).join('');
+ $('choices').replaceChildren();
+ for(const [name,value] of [['Equal',.5],...Object.entries(e.observations).map(([k,r])=>[source[k]+' visit',r.prior])]){
+  const button=document.createElement('button');button.textContent=name;button.addEventListener('click',()=>{$('mix').value=value;blend()});$('choices').appendChild(button);
+ }
+ $('mix').value=e.observations.S.prior;blend();
+}
+function blend(){
+ const e=active(), w=Number($('mix').value), [left,right]=e.banks;
+ $('left').textContent='S4 · '+pct(1-w);$('right').textContent='G4 · '+pct(w);
+ const mixture=left.map((p,i)=>p*(1-w)+right[i]*w),at=best(mixture);
+ const leading=values=>values.map((_,i)=>i).sort((i,j)=>values[j]-values[i]).slice(0,3);
+ const chars=new Set([...leading(left),...leading(right),at,...Object.values(e.observations).map(o=>alpha.indexOf(show(o.answer)))]);
+ $('letters').innerHTML=[...chars].sort((i,j)=>mixture[j]-mixture[i]).map(i=>row([symbol(i),pct(left[i]),pct(right[i]),pct(mixture[i])],at===i?'chosen':'')).join('');
+ $('top').innerHTML='Most likely next symbol &nbsp; <b>'+symbol(at)+' · '+pct(mixture[at])+'</b>';
+}
+for(const id of ['bank','width','first'])$(id).addEventListener('change',draw);
+$('example').addEventListener('change',inspect);
+$('mix').addEventListener('input',blend);
+$('conflict').addEventListener('click',()=>{$('example').selectedIndex=0;inspect()});
+$('spelling').addEventListener('click',()=>{$('example').selectedIndex=current().examples.findIndex(e=>e.group==='spelling');inspect()});
+draw();
+</script>
+</body>
+</html>

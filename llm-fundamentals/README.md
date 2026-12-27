@@ -242,7 +242,7 @@ pip install torch numpy
 | [00067-second-opening](./00067-second-opening/) | Running | Challenge recruitment with fresh weights and the longest delay from the shuffled text tests. |
 | [00068-third-text](./00068-third-text/) | Complete | The story specialist took 6,144 and 6,104 of 6,144 updates on new stories. Both old skills held. Random allocation stopped early for damage. |
 | [00069-broad-change](./00069-broad-change/) | Complete | Both measures gave false alarms on ordered text. These lasted at most 15 excerpts, while true changes lasted at least 77. |
-| [00070-identical-endings](./00070-identical-endings/) | Running | Use the errors from earlier characters to choose a spelling when two sources disagree after the same eight characters. |
+| [00070-identical-endings](./00070-identical-endings/) | Complete | On 256-character visits, past errors helped the large bank choose between two spellings. On short visits an equal mix won. |
 | [00071-persistent-change](./00071-persistent-change/) | Running | Require 32 consecutive crossings before recruiting a learner. Test ordered and shuffled contexts with same-source controls. |
 | [00072-ordered-split](./00072-ordered-split/) | Planned | Test whether a learner can preserve the first text until a persistent change in letter transitions confirms a switch. |
 
