@@ -1,0 +1,100 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>F00093 · When surprise builds up</title>
+<style>
+*{box-sizing:border-box}body{background:#faf7ef;color:#182d36;font:16px/1.52 system-ui,sans-serif;max-width:1020px;padding:28px 4% 54px;margin:auto}
+p{max-width:75ch;margin:9px 0 15px}h1{font:500 clamp(38px,6vw,65px)/1.03 Georgia,serif;letter-spacing:-.04em;margin:18px 0}
+header,small,.tag{font:bold 13px/1.45 ui-monospace,monospace;color:#376562}header{border-bottom:1px solid #b5c5be;padding-bottom:12px}
+h2{font-size:21px;line-height:1.3;margin:12px 0 4px}article{padding:20px;background:white;border:1px solid #d3dfd7;border-radius:15px;margin:16px 0}
+button,select{border:1px solid #aec8c1;background:white;color:#123d41;font:600 14px/1.25 system-ui;padding:9px 11px;border-radius:8px;cursor:pointer;max-width:100%}
+button:hover,button[aria-pressed=true]{background:#115552;color:white}label{display:block;font-size:14px;font-weight:bold;min-width:0}select{margin-top:4px;display:block}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:7px}label:first-child{flex:1 1 240px}.warn{border-left:4px solid #ac4e31;padding:10px 14px;background:#fceade}
+#readout{background:#e4f3ed;padding:12px 14px;border-radius:10px;font-variant-numeric:tabular-nums;margin-top:14px;min-height:82px}
+canvas{width:100%;height:198px;display:block;cursor:crosshair;touch-action:pan-y}input[type=range]{width:100%;accent-color:#176c63;margin:12px 0}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;text-align:right}th,td{padding:7px 4px;border-bottom:1px solid #dbe5e2}
+th:first-child,td:first-child{text-align:left}th{font-size:14px;line-height:1.27}td button{padding:5px 9px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:15px 0}
+.grid div{border-top:2px solid #7f9f95;padding-top:5px}.grid strong{display:block;font-size:clamp(17px,3vw,25px);overflow-wrap:anywhere}
+@media(max-width:510px){article{padding:13px}th,td{font-size:13px;padding:7px 2px}td button{font-size:13px;padding:5px 6px}small,.tag{font-size:11px}.row{gap:5px}}
+</style>
+<header>F00093 &nbsp; / &nbsp; TWO PREDICTORS &nbsp; / &nbsp; 27 DEC 2026</header>
+<h1>When surprise builds up</h1>
+<p>Can several mildly surprising excerpts warn us in time to save an older skill? The counter crossed 16 on the eighth excerpt after exchanging i and o in one training order. In the other order it had already fired on familiar Shakespeare.</p>
+<div class="row"><button id="familiar">Familiar return</button><button id="success">Caught i ↔ o</button><button id="late">Already fired</button><button id="ordinary">Ordered text</button></div>
+<article>
+<div class="row"><label>Recording<select id="record"></select></label><label>First source<select id="order"><option value="SG">Shakespeare</option><option value="GS">TinyStories</option></select></label></div>
+<div class="grid"><div><small>FIRST ALARM</small><strong id="first"></strong></div><div><small>OLD LOSS</small><strong id="damage"></strong></div><div><small>PEAK</small><strong id="peak"></strong></div></div>
+<p id="status"></p>
+<div class="row"><button id="focus">Nearby</button><button id="all">Whole segment</button><button id="crossing">First crossing</button><button id="top">Peak</button></div>
+<canvas id="plot" aria-label="Counter by excerpt. Use the slider and buttons to inspect values."></canvas>
+<div class="tag" id="axis"></div>
+<input type="range" id="position" aria-label="Excerpt" min="1" step="1">
+<div class="row"><button id="back">← Previous</button><button id="forward">Next →</button><button id="start">Start</button><button id="end">End</button></div>
+<div id="readout" aria-live="polite"></div>
+<p id="explain"></p>
+<small>The green line follows the counter. The dashed line marks 16. Each reading uses only the winning error after predicting 128 characters. The slider covers the entire selected recording. Crossing and peak refer to this segment only.</small>
+</article>
+<h2>Did the alarm arrive before the damage?</h2>
+<p>Choose a row to inspect the selected training order. The target is an alarm by 16 when earlier test loss will rise by more than 0.03 bits per character after 512 updates. The higher cutoff of 0.15 counts only larger losses. F90 required four consecutive high readings.</p>
+<table><thead><tr><th>Letters</th><th>Old<br>loss</th><th>F90<br>first</th><th>New<br>first</th><th>Here<br>only</th></tr></thead><tbody id="table"></tbody></table>
+<p><b>Prior</b> means the alarm had already fired. The last column is the first local crossing, even after an earlier false alarm. These later crossings cannot count as successes.</p>
+<p class="warn"><b>Why raising the threshold cannot fix this.</b> The ordered Shakespeare-first recording reaches 38.80 on familiar training. The i ↔ o test after stories first only gets to 31.18 by the deadline. Any threshold high enough to silence the former misses the latter.</p>
+<h2>What the counter sees</h2>
+<p>Compare the newest winning error with its learner’s previous 128 winning errors, excluding the most recent four excerpts. Until the learner has enough wins, use the pooled winners instead. Express the difference in standard deviations, limit it to ±4, then subtract 0.5 and add the result to the counter. It can fall to zero. The first alarm stays recorded.</p>
+<p>These are archived predictions. No new training or changes to the models. The two orders share text. Exchanging letters is an artificial conflict. Results describe a warning system. Its effect on learning is untested.</p>
+<script>
+const report=__SUMMARY__, series=__CHART__, el=id=>document.getElementById(id)
+const labels={'64':'Shuffled training · first start','67':'Shuffled training · second start','72':'Document order','68':'Ordinary stories · long','85H':'Ordinary stories · second start','H':'Ordinary stories · first 512','85ae':'a ↔ e · second start',ae:'a ↔ e · first start',io:'i ↔ o',nt:'n ↔ t',bp:'b ↔ p',mw:'m ↔ w',ck:'c ↔ k',qz:'q ↔ z'}
+const exchanges=['H','ae','io','nt','bp','mw','ck','qz']
+for(let [key,name] of Object.entries(labels))el('record').add(new Option(name,key))
+let key,obs,meta,i,lo,hi,full=false
+function stamp(x){return x==null?'—':x<=0?'Prior':String(x)}
+function choose(id,order){
+ el('record').value=id;el('order').value=order
+ key=id+'-'+order;meta=report.cases[key];obs=series[key]
+ el('position').max=obs.length
+ const prior=meta.timing==='preempted'
+ el('first').textContent=stamp(meta.first)
+ el('damage').textContent=meta.damage===null?'—':(meta.damage>=0?'+':'')+meta.damage.toFixed(3)
+ el('peak').textContent=meta.peak.toFixed(2)
+ el('crossing').disabled=meta.evidence===null
+ el('status').textContent=(prior?'The first alarm came '+(-meta.first)+' excerpts before this segment. ':meta.first===null?'No alarm on this path. ':'First alarm at excerpt '+meta.first+'. ')+(meta.expected===false?'Failed a control.':meta.expected===true?'Control passed.':'At 0.03 the result was '+meta.grades['0.03']+'.')
+ el('table').replaceChildren()
+ for(let k of exchanges){
+  const row=report.cases[k+'-'+order],tr=el('table').insertRow(),b=document.createElement('button')
+  b.textContent=k==='H'?'Plain':labels[k].split(' ·')[0];b.onclick=()=>choose(k,order)
+  b.setAttribute('aria-pressed',id===k);tr.insertCell().append(b)
+  for(let v of [row.damage.toFixed(3),stamp(row.old_first),stamp(row.first),stamp(row.evidence)])tr.insertCell().textContent=v
+ }
+ show(meta.evidence??meta.at)
+}
+function show(at){
+ i=Math.min(obs.length,Math.max(1,at));el('position').value=i
+ const [m,sd,z,c,w,p]=obs[i-1]
+ el('readout').textContent='Excerpt '+i+' of '+obs.length+'  ·  Counter '+c.toFixed(2)+(sd?'  ·  '+(w?'Saved':'Live')+' won  ·  '+(p?'pooled reference':'own history'):'  ·  warming up')
+ el('explain').textContent=sd?'Reference '+m.toFixed(3)+' ± '+sd.toFixed(3)+' bits per character. After clipping, surprise measured '+z.toFixed(2)+' standard deviations. The counter adds '+(z-.5).toFixed(2)+' before the floor.':'The first 131 observations build a reference. The first score is computed at 132.'
+ el('back').disabled=i===1;el('forward').disabled=i===obs.length;draw()
+}
+function draw(){
+ el('all').setAttribute('aria-pressed',full);el('focus').setAttribute('aria-pressed',!full)
+ const canvas=el('plot'),ctx=canvas.getContext('2d'),w=canvas.clientWidth,h=canvas.clientHeight,d=devicePixelRatio||1
+ canvas.width=Math.round(w*d);canvas.height=Math.round(h*d);ctx.scale(d,d)
+ lo=full?1:Math.max(1,Math.min(i-32,obs.length-64));hi=full?obs.length:lo+64
+ const maximum=Math.max(20,...obs.slice(lo-1,hi).map(x=>x[3]))*1.08
+ const x=j=>6+(w-12)*(j-lo)/(hi-lo),y=v=>h-18-(h-32)*v/maximum
+ ctx.strokeStyle='#bd623b';ctx.setLineDash([5,4]);ctx.beginPath();ctx.moveTo(6,y(16));ctx.lineTo(w-6,y(16));ctx.stroke();ctx.setLineDash([])
+ ctx.fillStyle='#943f20';ctx.font='bold 13px system-ui';ctx.fillText('16',7,y(16)-6)
+ ctx.beginPath();ctx.strokeStyle='#0b6d61';ctx.lineWidth=1.7
+ for(let j=lo;j<=hi;j++)ctx.lineTo(x(j),y(obs[j-1][3]))
+ ctx.stroke();ctx.strokeStyle='#243b44';ctx.beginPath();ctx.moveTo(x(i),9);ctx.lineTo(x(i),h-12);ctx.stroke()
+ ctx.fillStyle='#142f3d';ctx.beginPath();ctx.arc(x(i),y(obs[i-1][3]),5,0,2*Math.PI);ctx.fill()
+ el('axis').textContent='EXCERPTS '+lo+' – '+hi+'   ·   SCALE 0 – '+maximum.toFixed(1)
+}
+el('plot').onclick=e=>show(Math.round(lo+(hi-lo)*Math.min(1,Math.max(0,(e.offsetX-6)/(el('plot').clientWidth-12)))))
+el('record').onchange=el('order').onchange=()=>choose(el('record').value,el('order').value)
+el('position').oninput=e=>show(+e.target.value)
+for(let [id,k,o] of [['familiar','64','SG'],['success','io','GS'],['late','io','SG'],['ordinary','72','SG']])el(id).onclick=()=>choose(k,o)
+el('all').onclick=()=>{full=true;draw()};el('focus').onclick=()=>{full=false;draw()}
+el('top').onclick=()=>show(meta.at);el('crossing').onclick=()=>show(meta.evidence)
+el('start').onclick=()=>show(1);el('end').onclick=()=>show(obs.length)
+el('forward').onclick=()=>show(i+1);el('back').onclick=()=>show(i-1)
+choose('64','SG');window.addEventListener('resize',draw)
+</script></html>
