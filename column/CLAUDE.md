@@ -1,6 +1,6 @@
 # Column
 
-Latest check (2026-12-27) · c/00040 · Complete. Original boundaries helped earlier. Shuffling the six lengths still solved 4,608/4,608 transfers with 37.8% of hidden spans intact.
+Latest check (2026-12-27) · c/00041 · Complete. Moving all five cuts by one step reduced transfer to 384/4,608. The same actions scored 2,688 ungrouped and 4,608 with the original cuts.
 Self-organizing competitive categorization cell — a cortical minicolumn model.
 
 ## Repository Structure
@@ -19,7 +19,7 @@ make test               # legacy import smoke test only, see below
 ```
 
 The legacy `dev/Makefile` flattens its Python assertions into a comment.
-For C32 through C40 run `make test verify` in the experiment directory. The
+For C32 through C41 run `make test verify` in the experiment directory. The
 dedicated tests and archive checks run independently of the legacy recipe.
 
 ## Conventions

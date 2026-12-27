@@ -102,9 +102,12 @@ seven of twelve across seeds. The task always aligned credit to the learned
 calls. [C40](column/00040-group-boundaries/README.md) shuffled
 the six lengths. Recovery lagged at 256 trials and matched at 640. The
 37.8% of trials that retained the hidden span and call count supplied
-almost all the final winning correlation. Can the learner still recover
-the effects with all five interior cuts displaced? If that fails, can it
-learn where to move cuts from a success bit?
+almost all the final winning correlation. [C41](column/00041-shifted-cuts/README.md)
+moved every interior cut one step. Only one of twelve cue cases passed
+and transfer fell below individual moves. Can a learner infer useful
+boundaries from recurring pieces in raw action strings? Compare uniform
+and learned scores before feedback with the same segmentation search.
+Check whether transfer improves even without exact cut recovery.
 
 [Recursive composition protocol](REUSABLE_PREDICTORS.md#4-recursive-composition)
 

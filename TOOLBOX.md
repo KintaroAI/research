@@ -333,6 +333,14 @@ of hidden spans with both endpoints and call count intact. Those trials supplied
 all the winning correlation. Verify the overlap before concluding that shorter sequences
 alone suffice. Track vocabulary changes and single-call shortcuts.
 
+**Remove every shared interior cut** [C41]. For pieces of at least two moves, shift all
+interior cuts together one move left or right. This kept six groups and 21 windows while
+eliminating all 12,800 original interior cuts. Shifted solved 384/4,608 transfers versus
+2,688 ungrouped and 4,608 with either C40 grouping. It solved the same single cue case at
+all four checkpoints. Different windows still gave the target effect on 403/2,070 successes
+at the original group indices. Count matching effects separately from exact cuts. End lengths
+and token inventories changed, so this test cannot isolate a minimum overlap.
+
 Compare against one cell with enough outputs. Local receptive fields helped on a wider conjunction task [C16].
 A recurrent ring failed to beat single cells on either tested task [C15]. On 16 clusters a single 16-output
 cell scored 0.952 versus 0.452 for three residual cells with four outputs each [C13].
@@ -1823,8 +1831,8 @@ The [reusable predictors plan](REUSABLE_PREDICTORS.md) sets the order and descri
 4. [Recursive composition](REUSABLE_PREDICTORS.md#4-recursive-composition) tests whether learned operations
    can solve unfamiliar combinations while their weights stay frozen [C6] [C7] [C33]. Selection passed with either
    candidate first [C35]. Discovery passed under balanced and random sampling [C36] [C37].
-   Separate late admission [C38] from poor retention. Test zero overlap after partial
-   alignment survived shuffling [C39] [C40].
+   Separate late admission [C38] from poor retention. After the grouping controls [C39] [C40] [C41],
+   infer boundaries from raw actions while withholding the original spellings.
 
 ### Other open questions
 
@@ -1855,14 +1863,14 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-27 the toolbox links all **664 numbered reports**. The 119 recent records include replications,
+As of 2026-12-27 the toolbox links all **665 numbered reports**. The 120 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
 | Series | Reports | December 27 additions | Numbering |
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
-| Columns | 40 | [C17]–[C40] | Includes the earlier [C1]–[C16] baselines |
+| Columns | 41 | [C17]–[C41] | Includes the earlier [C1]–[C16] baselines |
 | LLM fundamentals | 106 | [F22]–[F105] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 484 | [V482]–[V485] | Skips 00048 |
 
@@ -1947,6 +1955,7 @@ Run `./research check` after editing.
 [C38]: column/00038-limited-memory/README.md
 [C39]: column/00039-recursive-actions/README.md
 [C40]: column/00040-group-boundaries/README.md
+[C41]: column/00041-shifted-cuts/README.md
 
 [F1]: llm-fundamentals/00001-karpathy-gpt-local/README.md
 [F2]: llm-fundamentals/00002-llama2c-shakespeare/README.md

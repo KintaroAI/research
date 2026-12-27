@@ -12,19 +12,19 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-[C40](column/00040-group-boundaries/README.md) replayed the same moves and
-bits as [C39](column/00039-recursive-actions/README.md). Original versus
-shuffled lengths solved 12/12 versus 7/12 cue cases by 256 trials. Both
-finished at 4,608/4,608 versus 2,688 ungrouped. The shuffle left 37.8%
-of spans with both endpoints and call count intact. Those trials supplied
-almost all the winning correlation.
+[C41](column/00041-shifted-cuts/README.md) moved every interior cut
+one step. Shifted solved just 1/12 cue cases throughout, giving 384/4,608
+transfers versus 2,688 ungrouped and 4,608 under both earlier groupings.
+[C40](column/00040-group-boundaries/README.md) had left 37.8% of spans
+intact after shuffling. Six calls and 21 windows alone were insufficient.
 
-**Next proposal** · Shift all five interior cuts one primitive step
-together, choosing left or right independently of reward. Verify zero
-shared interior cuts. Keep six groups, 21 windows, C39's actions, bits
-and tests. Check end lengths, single-call shortcuts, early recovery and
-half turns. Start with `./research tool "group boundaries"` and
-`~/data/research/column/exp_00039/001_recursive/`. [Earlier admission
+**Next proposal** · Infer six groups of two or three moves from the raw
+actions. Compare learned piece frequencies with uniform scores under
+the same dynamic programming search. Choose cuts before each outcome.
+Withhold the original prefix-free dictionary and all cut positions.
+Measure cut recovery, early learning and transfer against the same controls.
+Start with `./research tool "action segmentation"` and the open histories
+in `~/data/research/column/exp_00041/001_shifted/`. [Earlier admission
 with four slots](column/00038-limited-memory/README.md) and the
 [weaker-signal test](#3-learned-connections) remain open.
 [Shakespeare parent messages](DECISIONS.md#pause-shakespeare-parent-messages)
@@ -201,7 +201,9 @@ winners for a second round of discovery. Both seeds recovered all three
 effects at both lengths. [C40](column/00040-group-boundaries/README.md)
 held group count fixed. Shuffled lengths slowed discovery but preserved
 enough alignment to leave the final advantage of original boundaries
-unresolved. Test displaced cuts before adding a third round.
+unresolved. [C41](column/00041-shifted-cuts/README.md) displaced all five
+cuts. The result fell below individual moves. Test learned segmentation
+before adding a third round.
 
 Start with asymmetric tiles. Independently learn **A** to rotate a tile a quarter turn, **B** to reflect it
 and **C** to locate a marked feature. Freeze all three. Choose examples on which order changes the answer.

@@ -242,3 +242,14 @@ the right token count. Nearly all the observed correlation came from
 that subset. Keep the original and flat controls. Test zero shared
 interior cuts before treating arbitrary grouping as sufficient. Track
 changes to end pieces, token counts and available one-call shortcuts.
+
+## Test learned boundaries with the spellings withheld
+
+**27 December 2026.** [C41](column/00041-shifted-cuts/README.md) moved
+every interior cut. Transfer fell to 384/4,608 against 2,688 ungrouped
+and 4,608 under both earlier groupings. Keep individual moves as a control.
+Try inferring boundaries before adding another level. Withhold the four
+original spellings in a discovery test because none is a prefix of another.
+Knowing that dictionary would make the original split directly readable.
+Measure boundary recovery and transfer separately before attributing a
+gain to discovered operations.
