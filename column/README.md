@@ -1,6 +1,6 @@
 # column
 
-**Current · 2026-12-27** · [c/00024](00024-sparse-discovery/README.md) · Running. Query up to eight of 225 local pairs per scene. Test whether a challenger can prevent early lock-in.
+**Current · 2026-12-27** · [c/00024](00024-sparse-discovery/README.md) · Complete. A challenger let the correct rule take over in 1–4 observations when an early shortcut broke. Greedy needed 35–296.
 Self-organizing competitive categorization cell — a cortical minicolumn model.
 
 ## What
@@ -264,7 +264,7 @@ Pure CPU, PyTorch. ~5,000 steps/s for instantaneous and streaming.
 | [00021](00021-wall-credit/README.md) | Credit for a one-symbol message | Complete · One-bit feedback worked with fresh receivers. Old votes made a lossless code finish last in a continuous trial. |
 | [00022](00022-cue-branches/README.md) | Cue order and an activity baseline | Complete · Using the other seven cells rejected four misleading proposals, raised hidden-rule accuracy from 62.5% to 75% and kept visible rules perfect. |
 | [00023](00023-find-the-cue/README.md) | Which cue selects the branch? | Complete · A/B won all four searches over 15 cue pairs. The visible rules were perfect. Hiding one input triggered refusal and left the other rule intact. |
-| [00024](00024-sparse-discovery/README.md) | Can sparse competition find the right branch? | Running · Query up to eight of 225 local pairs per scene. Test whether a challenger can prevent early lock-in. |
+| [00024](00024-sparse-discovery/README.md) | Can sparse competition find the right branch? | Complete · A challenger let the correct rule take over in 1–4 observations when an early shortcut broke. Greedy needed 35–296. |
 
 ## Repository structure
 

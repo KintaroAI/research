@@ -1,6 +1,6 @@
 # Column
 
-Latest check (2026-12-27) · c/00024 · Running. Query up to eight of 225 local pairs per scene. Test whether a challenger can prevent early lock-in.
+Latest check (2026-12-27) · c/00024 · Complete. A challenger let the correct rule take over in 1–4 observations when an early shortcut broke. Greedy needed 35–296.
 Self-organizing competitive categorization cell — a cortical minicolumn model.
 
 ## Repository Structure
