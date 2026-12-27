@@ -244,7 +244,7 @@ pip install torch numpy
 | [00069-broad-change](./00069-broad-change/) | Complete | Both measures gave false alarms on ordered text. These lasted at most 15 excerpts, while true changes lasted at least 77. |
 | [00070-identical-endings](./00070-identical-endings/) | Complete | On 256-character visits, past errors helped the large bank choose between two spellings. On short visits an equal mix won. |
 | [00071-persistent-change](./00071-persistent-change/) | Complete | Requiring 32 consecutive high readings detected all 14 changes within 53–92 excerpts and left 14 controls quiet. One near miss needs attention. |
-| [00072-ordered-split](./00072-ordered-split/) | Planned | Test whether a learner can preserve the first text until a persistent change in letter transitions confirms a switch. |
+| [00072-ordered-split](./00072-ordered-split/) | Complete | Both models specialized, but one old story test lost 0.03395 against a limit of 0.03. Training on returns hid that earlier loss. |
 | [00073-switching-clocks](./00073-switching-clocks/) | Complete | A faster clock repaired the 32-character failure. The adaptive blend missed its target in all four mixed streams. |
 | [00074-swapped-vowels](./00074-swapped-vowels/) | Complete | With a and e exchanged, learning still went to the story specialist. Both pairs lost ground on the original stories by the first check. |
 | [00075-transfer-alarm](./00075-transfer-alarm/) | Complete | Every vowel swap was detected. Eight unwanted alarms occurred later, including one when two related sources benefited from sharing. |

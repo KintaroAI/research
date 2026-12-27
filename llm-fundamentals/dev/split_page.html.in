@@ -36,7 +36,7 @@ h3{font-size:16px;margin:18px 0 10px}
 </div>
 <section>
 <h2>The first alarm</h2><p id="signal"></p>
-<small>After each 128-target excerpt, temporary letter predictors compare their accumulated loss with a slow table. One must save more than 64 bits to trigger the alarm. No model receives the text name or a switch flag.</small>
+<small>__DETAIL__</small>
 </section>
 <section>
 <h2>Who remembers what?</h2>
@@ -109,7 +109,7 @@ function show(){
 }
 function order(){
  key=el('key').value;first=data.starts[key]
- el('signal').textContent='Seed '+data.seed+'. The largest saving before the change was '+first.before_peak.toFixed(2)+' bits. '+(first.autonomous?'On excerpt '+first.delay+' of '+name(key[1])+' a copy saved '+first.alarm.actual.toFixed(2)+' bits. Both learners then ran at one tenth of the starting rate.':'The detector missed its timing limit.')
+__SIGNAL__
  el('mode').innerHTML=Object.keys(data.arms[key]).reverse().map(k=>'<option value="'+k+'">'+(k==='winner'?'Winner':'Fixed')+'</option>').join('')
  show()
 }
