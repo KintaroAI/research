@@ -1,6 +1,6 @@
 # Column
 
-Latest check (2026-12-27) · c/00031 · Running. Protect only local pairs that saw all four patterns twice before their first contradiction.
+Latest check (2026-12-27) · c/00031 · Complete. Both fast warnings recovered in 2–10 updates on fresh seeds versus 46–151 for Votes. Selective protection added 116 acquisition errors.
 Self-organizing competitive categorization cell — a cortical minicolumn model.
 
 ## Repository Structure
