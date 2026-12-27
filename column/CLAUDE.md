@@ -1,6 +1,6 @@
 # Column
 
-Latest check (2026-12-27) · c/00033 · Complete. Frozen skills solved 1,536/1,536 trials on unfamiliar orders. The selector received symbol boundaries and two candidate groups.
+Latest check (2026-12-27) · c/00034 · Complete. Four links gave the same 105/8,192 recovery errors under both rankings. One receiver explained the final advantage over six.
 Self-organizing competitive categorization cell — a cortical minicolumn model.
 
 ## Repository Structure

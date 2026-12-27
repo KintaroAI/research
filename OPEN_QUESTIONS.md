@@ -73,9 +73,11 @@ Training assignments remain supplied in this comparison.
 **Partly answered on 27 December.** [C32](column/00032-learned-neighbors/README.md)
 beat fixed, shuffled and unrestricted competition at two pair checks, with no fallback
 on the visible recovery test. Wide search won over the full stream with 3.6 times
-the calls. Both raw and adjusted ranking kept all useful pairs. Does discounting
-shared activity help when four slots must fit two originals and two exact copies?
-Measure lost pairs before the break and errors after it.
+the calls. Both raw and adjusted ranking kept all useful pairs. [C34](column/00034-four-links/README.md)
+kept both originals and both copies on all 32 visible lists even at four slots.
+Both rankings made the same 105 recovery errors. If one true signal and its copy
+share observation noise while the target stays clean, can a decoy displace it?
+Test whether the background correction rescues both the signal and predictions.
 
 [Learned connections protocol](REUSABLE_PREDICTORS.md#3-learned-connections)
 

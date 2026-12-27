@@ -12,21 +12,12 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-Three comparisons are complete. [C32](column/00032-learned-neighbors/README.md)
-learned useful connections under a two-pair limit. Removing decoys tied raw
-ranking on final accuracy. Wide search won over the full stream at higher cost.
-[C33](column/00033-frozen-tiles/README.md) reused frozen operations on all
-1,536 unseen-order trials. We supplied the grammar and candidate groups.
-[F105](llm-fundamentals/00105-backup-patience/README.md) cut interruptions
-from 226 to 32 but passed both limits in only 2/12 cases.
-[Shakespeare parent messages](DECISIONS.md#pause-shakespeare-parent-messages)
-remain paused.
-
-**Next proposal** · Counterbalance which group wins in C33. Change the order
-of the candidates independently of which one the symbol means. Use distinct
-transformations and compare to always choosing first. Start with
-`./research tool "frozen tiles"`. The parallel wiring question is whether
-a four-sender limit makes a decoy displace a useful input in C32.
+[C34](column/00034-four-links/README.md) kept both originals and both copies
+even at four slots. Both rankings made the same 105/8,192 recovery errors.
+Finish the [balanced choice](column/00035-balanced-groups/README.md) and
+[discovery](column/00036-discover-groups/README.md) reviews with `make test verify`
+in each experiment folder. Archives are under `~/data/research/column/exp_00035/001_balanced`
+and `exp_00036/001_discovery`. Shakespeare parent messages remain paused.
 
 ## Research priorities
 
@@ -165,8 +156,9 @@ have learned the alphabet. Eventually test whether the learner can escalate to a
 
 [C32](column/00032-learned-neighbors/README.md) tested the design below on two seeds.
 The shortlist beat fixed and shuffled links without relying on refusal. Raw and
-adjusted scores kept all 32 useful pairs and tied on fresh fair scenes. Try a
-four-sender limit next, keeping the wider search control and counting early mistakes.
+adjusted scores kept all 32 useful pairs and tied on fresh fair scenes. [C34](column/00034-four-links/README.md)
+reduced the list to four. Both rankings still kept all useful inputs. Test
+weaker observed signals before assigning value to background correction.
 
 Use the simpler **Reserve** rule from [C31](column/00031-repeated-patches/README.md). A leader and a
 rotating challenger preserve slow votes but react quickly to contradictions. Add the background comparison

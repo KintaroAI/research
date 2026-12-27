@@ -183,7 +183,8 @@ guess. To distinguish a useful link from a safe refusal, hide or flip one input 
 
 [C32] instead ranked individual senders against the reported target within low and high activity.
 This kept one rhythm decoy in 192 selected links versus 64 with raw scores. Both kept all 32 useful
-pairs and tied on all four final fair tests. Check whether decoys actually displace useful inputs.
+pairs and tied on all four final fair tests. With four slots both rankings excluded every decoy
+on visible inputs [C34]. Verify that decoys actually displace useful inputs before crediting correction.
 
 ### Map quality and drift checks
 
@@ -296,6 +297,8 @@ repetition and use of a pair inside longer sequences. All 1,536 answers were cor
 Three of four needed maps were absent from the retrieval dictionary. The grammar, boundaries
 and available pairs were supplied. A fixed first choice would have picked the right pair too.
 
+The balanced selection [C35] and discovery [C36] comparisons are under review.
+
 Compare against one cell with enough outputs. Local receptive fields helped on a wider conjunction task [C16].
 A recurrent ring failed to beat single cells on either tested task [C15]. On 16 clusters a single 16-output
 cell scored 0.952 versus 0.452 for three residual cells with four outputs each [C13].
@@ -339,6 +342,11 @@ visible mistakes against 1,796 fixed, 2,165 shuffled and 1,867 unrestricted at t
 No fallback was needed. Raw ranking made 136. Giving unrestricted competition 3.6 times as
 many pair calls won on lifetime errors (962 versus 1,227), with three final ties. Include the
 acquisition period and charge for sorting. The test used a fixed AND rule and two seeds.
+
+**Check which signals fit** [C34]. Four positions kept both originals and both copies on all
+32 visible lists. A six-pair search then made 105/8,192 recovery mistakes with either ranking.
+A single receiver accounted for all 66 final errors avoided relative to six positions. The wider
+early search still won on total mistakes. A cutoff within identical copies can select by index.
 
 Measure time to find the cue, time to find its inputs and errors while searching separately [C26] [C27].
 Giving the most accurate challengers extra turns increased visible errors from 628 to 900 [C28].
@@ -1776,8 +1784,8 @@ The [reusable predictors plan](REUSABLE_PREDICTORS.md) sets the order and descri
 2. [Smallest necessary branch](REUSABLE_PREDICTORS.md#2-smallest-necessary-branch) compares an interface,
    private vectors, a layer and a whole predictor on the same conflicts [V481] [V295] [F27] [F97] [F99].
 3. [Learned connections](REUSABLE_PREDICTORS.md#3-learned-connections) combine the [rotating challenger](#slow-votes-and-fast-warnings)
-   and [background comparison](#rejecting-links-explained-by-shared-activity). Test a smaller shortlist when the originals
-   compete with copies for limited space [C31] [S33] [C32].
+   and [background comparison](#rejecting-links-explained-by-shared-activity). Weaken one useful observation before
+   testing whether a decoy takes its place [C31] [S33] [C32] [C34].
 4. [Recursive composition](REUSABLE_PREDICTORS.md#4-recursive-composition) tests whether learned operations
    can solve unfamiliar combinations while their weights stay frozen [C6] [C7] [C33]. Vary which
    pair is useful before testing automatic grouping.
@@ -1811,14 +1819,14 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-27 the toolbox links all **657 numbered reports**. The 112 recent records include replications,
+As of 2026-12-27 the toolbox links all **660 numbered reports**. The 115 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
 | Series | Reports | December 27 additions | Numbering |
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
-| Columns | 33 | [C17]–[C33] | Includes the earlier [C1]–[C16] baselines |
+| Columns | 36 | [C17]–[C36] | Includes the earlier [C1]–[C16] baselines |
 | LLM fundamentals | 106 | [F22]–[F105] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 484 | [V482]–[V485] | Skips 00048 |
 
@@ -1896,6 +1904,9 @@ Run `./research check` after editing.
 [C31]: column/00031-repeated-patches/README.md
 [C32]: column/00032-learned-neighbors/README.md
 [C33]: column/00033-frozen-tiles/README.md
+[C34]: column/00034-four-links/README.md
+[C35]: column/00035-balanced-groups/README.md
+[C36]: column/00036-discover-groups/README.md
 
 [F1]: llm-fundamentals/00001-karpathy-gpt-local/README.md
 [F2]: llm-fundamentals/00002-llama2c-shakespeare/README.md

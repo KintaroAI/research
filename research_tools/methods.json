@@ -296,24 +296,27 @@
     ],
     "inputs": "Candidate sender pairs, a receiver target and population activity on separate fitting and validation rows. In C32 use one sender at a time and the receiver’s binary report.",
     "outputs": "Keep a proposed link only if it also beats a predictor based on activity outside the candidate pair. C32 ranks by conditional covariance without refusal.",
-    "evidence": "S33 discarded all 64 shared-rhythm decoys and kept all 64 real pairs under that rhythm. C32 kept 1/192 rhythm decoys versus 64/192 with raw scores.",
+    "evidence": "S33 discarded all 64 shared-rhythm decoys and kept all 64 real pairs under that rhythm. C32 kept 1/192 rhythm decoys versus 64/192 with raw scores. C34 kept all useful pairs and both copies on all 32 visible lists with four places.",
     "limits": "add_check can only reject already accepted links. Its background predictor excludes the candidate pair. Refused links use the original constant guess. C32 conditions on population activity excluding the sender. All true pairs fit with either ranking.",
     "code": [
       "thalamus-sorter/dev/discount_activity.py:add_check",
       "thalamus-sorter/dev/discount_activity.py:others",
       "column/dev/learned_neighbors.py:weigh",
-      "column/dev/learned_neighbors.py:shortlist"
+      "column/dev/learned_neighbors.py:shortlist",
+      "column/dev/four_links.py:select",
+      "column/dev/four_links.py:diagnose"
     ],
     "negative": {
       "S32": "The original check accepted every shared-rhythm decoy.",
       "S33": "After the rhythm stopped, all hidden-input accuracy gains came from the constant fallback.",
-      "C32": "Both rankings missed 66/8,192 final fair predictions. The live advantage reversed with noisy feedback on one seed."
+      "C32": "Both rankings missed 66/8,192 final fair predictions. The live advantage reversed with noisy feedback on one seed.",
+      "C34": "Raw and adjusted picked identical visible lists. Smaller lists risk separating exact ties by sender ID."
     },
     "related": {
       "slow-votes-and-fast-warnings": "Give the leader and its rotating challenger a background comparison.",
       "finding-neighbors-when-correlations-reverse": "Generate candidates from change indicators before testing them on later rows."
     },
-    "next": "Check whether removing decoys helps when the list barely fits the originals and duplicates."
+    "next": "Weaken one observed input and its copy together. Check whether decoys displace the input while the target stays clean."
   },
   "slow-votes-and-fast-warnings": {
     "aliases": [
@@ -325,23 +328,26 @@
     ],
     "inputs": "A leader, a rotating challenger, four candidate pairs per active direction, and binary correctness feedback. C32 ranks 24 senders per receiver using 128 reports, then keeps six.",
     "outputs": "A local prediction and an updated pair priority. Keep accumulated votes while demoting contradicted pairs quickly.",
-    "evidence": "C31 found Reserve recovered in 2–10 updates on fresh streams after a perfect shortcut broke. Votes needed 46–151. C32 made 130/8,192 visible errors after copies diverged, versus 2,165 shuffled or 1,867 unrestricted at two calls. No fallback contributed.",
+    "evidence": "C31 found Reserve recovered in 2–10 updates on fresh streams after a perfect shortcut broke. Votes needed 46–151. C32 made 130/8,192 visible errors after copies diverged, versus 2,165 shuffled or 1,867 unrestricted at two calls. No fallback contributed. C34 kept four senders, with 105/8,192 recovery mistakes under both rankings. All 66 avoided endpoint errors came from one receiver.",
     "limits": "Select learner('reserve') for the simpler rule. Pair checks alone exclude ranking costs. The shortcut test supplied a useful alternative. C32 demotes pairs and uses a supervised ranking. Wide had 3.6 times as many pair checks. Costs were not matched in CPU seconds.",
     "code": [
       "column/dev/repeated_patches.py:learner",
       "column/dev/repeated_patches.py:train",
       "column/dev/learned_neighbors.py:learn",
-      "column/dev/learned_neighbors.py:links"
+      "column/dev/learned_neighbors.py:links",
+      "column/dev/four_links.py:train",
+      "column/dev/four_links.py:match"
     ],
     "negative": {
       "C31": "Supported incurred 116 more acquisition errors than Reserve without improving recovery on either held-out test.",
-      "C32": "Wide tied the final fair score three times and won on lifetime errors, 962 against 1,227."
+      "C32": "Wide tied the final fair score three times and won on lifetime errors, 962 against 1,227.",
+      "C34": "Wide still won on lifetime errors, 962 against 1,154 at 3.6 times the calls."
     },
     "related": {
       "rejecting-links-explained-by-shared-activity": "Reject pairs that merely follow common activity before relying on them.",
       "routing-by-cue-order": "Test timing shortcuts with identical current inputs."
     },
-    "next": "Reduce the shortlist from six to four. Check retained pairs, acquisition and recovery under the same budgets."
+    "next": "Measure the longest interruption as well as final recovery after a corrupt report."
   },
   "choosing-what-to-pass-between-cells": {
     "aliases": [

@@ -173,6 +173,7 @@ a learned shortlist for recovery under a two-pair limit. Keep raw association
 as the simpler control. Removing rhythm decoys tied its final accuracy. Revisit
 the correction when useful senders are lost to decoys. Retain wide early search
 as the lifetime control when extra calls are available.
+[Four-link result](#keep-ties-out-of-the-wiring-comparison)
 
 ## Separate using a group from discovering it
 
@@ -181,3 +182,10 @@ with a supplied grammar. Keep the intermediate swap test. Both seeds rewarded
 the first pair, and three target transformations were unavailable to whole-string
 retrieval. Require a balanced choice with distinct answers before attributing
 success to learning which group to call. Automatic grouping remains open.
+
+## Keep ties out of the wiring comparison
+
+**27 December 2026.** [C34](column/00034-four-links/README.md) found that
+the fourth sender always outranked the fifth on visible inputs. Cutting below
+four could separate originals from indistinguishable copies by identifier.
+Keep four as a control. Test correction when raw scores genuinely lose a useful input.

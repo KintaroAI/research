@@ -33,7 +33,7 @@ Choose a signal, a decision it can drive and a control that breaks the proposed 
 Check shape, units, timing and cost. Score before updates. Keep labels and future evidence out of routing.
 Count eligible examples before setting a threshold. Verify claims in the reports.
 
-C32 combined a background comparison with local competition. It removed decoys but ordinary ranking
-kept all useful pairs too. A tighter limit could reveal when the extra work pays off.
+Check what gets displaced. Limiting each receiver to four senders in C34 removed every visible decoy
+even with raw ranking. Going below four risks breaking ties between exact copies by sender ID.
 For composition, swap intermediate outputs and vary which group is useful. C33 passed the swap but
 a fixed first choice could also select the pair.
