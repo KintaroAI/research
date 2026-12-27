@@ -362,7 +362,7 @@ def verify(out,suite):
                     assert len(saved[k])==EVAL//T
                     assert saved[k].double().mean().item()==snap[k]['bpb']
                     if g:
-                        assert traffic(saved['counts_'+k.lower()])==snap[k]['traffic']
+                        assert traffic(saved['counts_'+k.lower()].cuda())==snap[k]['traffic']
             state=torch.load(out/(name+'-'+phase+'.pt'),map_location='cuda',weights_only=True)
             net.load_state_dict(state['model'])
             assert state['step']==points[-1]['step']+(1536 if phase=='B' and name!='Fresh' else 0)
