@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-27)** · 35 experiments through [00034](00034-blocks/README.md). Running. When do long blocks of training justify keeping a second snapshot?
+**State (2026-12-27)** · 36 experiments through [00035](00035-memory-alarm/README.md). Running. Can prediction errors trigger a timely snapshot without a supplied boundary?
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -207,6 +207,7 @@ pip install torch numpy
 | [00032-small-rate](./00032-small-rate/) | Stopped | Tripling the rate cleared the first check. At 2,048 updates the small Transformer still trailed rank 11 by 0.186 bits per byte. |
 | [00033-matched-writing](./00033-matched-writing/) | Complete | Joint training beat separate specialists in both long-visit tests after removing formatting cues. |
 | [00034-blocks](./00034-blocks/) | Running | When do long blocks of training justify keeping a second snapshot? |
+| [00035-memory-alarm](./00035-memory-alarm/) | Running | Can prediction errors trigger a timely snapshot without a supplied boundary? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 
