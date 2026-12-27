@@ -18,7 +18,7 @@ Exact copies specialized too. Direct four-way competition beat the tree by 0.017
 and 0.01208 bits per character. Removing the parents at test time brought the same
 children within 0.0025 of Flat. Hold further growth.
 
-**Next proposed test** · Keep the four learners frozen. Use a cheap predictor of
+**In progress** · [F102](llm-fundamentals/tasks/00090-flexible-routing.md) keeps the four learners frozen. Use a cheap predictor of
 parent choice on each 32-character prefix. Run two children on clear inputs, all four
 on uncertain ones. Set the cutoff from training prefixes. Compare with Flat and
 random extra checks at the same cost on fresh passages. Start with
