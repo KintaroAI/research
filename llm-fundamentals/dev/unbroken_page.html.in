@@ -1,0 +1,66 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cuts and memory · F00047</title>
+<style>
+*{box-sizing:border-box}body{max-width:1000px;margin:auto;padding:30px 4%;font:16px/1.52 system-ui,sans-serif;color:#193540;background:#f2f6f4}
+header{font:600 13px ui-monospace,monospace;letter-spacing:.05em;color:#156752}h1{font-size:clamp(30px,5vw,46px);letter-spacing:-.04em;line-height:1.1;margin:13px 0}h2{font-size:21px;margin:0}
+p{max-width:80ch;margin:9px 0 15px}section{background:white;border:1px solid #d5e0df;border-radius:15px;padding:20px;margin:15px 0}
+label,select{display:block;max-width:100%;font:600 14px system-ui,sans-serif;color:inherit}
+select{padding:6px;margin-top:4px;border:1px solid #9cb2ba;background:white;border-radius:6px}
+.controls{display:flex;flex-wrap:wrap;gap:14px}input{width:100%;accent-color:#207564}
+canvas{width:100%;height:184px;display:block;background:#f5f8f8;border-radius:5px}
+small{color:#4c636d}table{width:100%;font-size:15px;border-collapse:collapse;font-variant-numeric:tabular-nums}
+td,th{padding:7px;text-align:right;border-bottom:1px solid #dbe4df}td:first-child,th:first-child{text-align:left}tr.on{background:#e0f0e9}
+#finding{padding:12px 14px;background:#eaf3ef;border-radius:6px}b{color:#aa5113}strong{color:#176559}
+@media(max-width:580px){body{padding:15px 3%}section{padding:11px}td,th{padding:6px 2px;font-size:12px}}
+canvas{height:210px}.legend{display:flex;gap:18px;flex-wrap:wrap;font-weight:bold;font-size:14px}.legend span{display:inline-block;background:#f6f8f7;padding:4px 10px;border-radius:5px}
+#strip{display:grid;grid-template-columns:repeat(64,1fr);gap:1px;margin:10px 0 8px}
+#strip div{height:7px;border-radius:1px}#strip div.on{outline:2px solid #172c41;z-index:2}
+.plus{color:#086558}.minus{color:#a34e13}
+</style><header>F00047 &nbsp; / &nbsp; READING IN ORDER</header>
+<h1>Can a cut change which memory wins?</h1>
+<p>Two systems predict the next character. Both keep a bank of tiny neural predictors after learning Shakespeare and stories. <strong>Pair</strong> also keeps the earlier bank. <b>Hybrid</b> uses inexpensive counts in its place. Each combines predictions using earlier errors.</p>
+<div class="controls">
+<label>First text<select id="first"><option value="S">Shakespeare</option><option value="G">TinyStories</option></select></label>
+<label>Visit scale<select id="scale"></select></label></div>
+<section><h2>Same text lengths, same switches</h2>
+<p>Remove two kinds of cuts. First keep each source's visits in order. Then stop shuffling 128-character chunks. Real changes of source stay at the same times. Lower bits per character are better. The margin is Hybrid loss minus Pair loss.</p>
+<table id="main"></table><p id="finding"></p>
+<small>Each condition includes all 131,064 targets, even those spanning a cut. The long-visit criterion was a margin of 0.02 or more in both orders with an increase of at least 0.015 over the original test.</small>
+</section>
+<section><h2>Where are the interruptions?</h2>
+<p>Read across from top left. Each square is one character in the first 2,048 scored targets. A dark mark means the next-character prediction had to look across a cut in its eight-character history.</p>
+<label>How is each source fed?<select id="v"><option value="both">Two artificial cuts</option><option value="chunks">Chunk cuts only</option><option value="ordered">In order</option></select></label>
+<div id="strip" aria-label="Cut positions in the first 2048 target characters"></div>
+<div class="legend"><span style="color:#106256">Shakespeare</span><span style="color:#90400d">TinyStories</span><span>Across cut</span></div>
+<input id="step" type="range" min="1" max="2048" value="121" aria-label="Scored character">
+<p id="where"></p>
+<h2>What did the cuts cost?</h2>
+<p>All targets in this condition. The contribution is each group's margin multiplied by its share of positions. The two contributions add up to the overall margin.</p>
+<table id="part"></table>
+</section>
+<small>One seed, two mirrored schedules. This follow-up uses the same open tests as the original observation. The neural snapshot was taken at a known change. The test keeps the two banks frozen throughout.</small>
+<script>
+const d=__DATA__,get=x=>document.getElementById(x),fmt=x=>x.toFixed(5),labels={both:'Both cuts',chunks:'Chunks',ordered:'Ordered'},pct=x=>(100*x).toFixed(2)+'%'
+const gap=x=>'<span class="'+(x>0?'plus':'minus')+'">'+(x>0?'+':'')+fmt(x)+'</span>'
+let data,visible
+function table(head,rows){return '<tr>'+head.map(x=>'<th>'+x+'</th>').join('')+'</tr>'+rows.map(row=>'<tr class="'+(row[0]===labels[get('v').value]?'on':'')+'">'+row.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')}
+function focusStep(){
+ const i=get('step').value-1
+ const active=document.querySelector('#strip .on');if(active)active.className=''
+ get('strip').children[i].className='on'
+ get('where').textContent='Target '+(i+1)+' · '+(visible.source[i]?'TinyStories':'Shakespeare')+' · '+(visible.cut[i]?'across a cut':'intact history')+' · '+(visible.gap[i]>=0?'Pair':'Hybrid')+' saved '+Math.abs(visible.gap[i]).toFixed(4)+' bits.'
+}
+function render(){
+ const scale=get('scale').value,first=get('first').value,v=get('v').value
+ data=d.cases[scale][first];visible=d.example[scale][first][v]
+ get('main').innerHTML=table(['Input','Cut share','Pair','Hybrid','Margin'],Object.entries(data).map(([k,t])=>[labels[k],pct(t.cut.fraction),fmt(t.all.loss.Pair),fmt(t.all.loss.Hybrid),gap(t.all.margin)]))
+ const result=d.decisions[scale]
+ get('finding').innerHTML='Removing artificial cuts shifted the margin by '+gap(result.orders[first].change)+' bits per character. '+(scale==='512'?(result.passed?'Both orders passed.':'The long-visit test failed.'):'The short visits are a stress test.')
+ get('strip').innerHTML=visible.cut.map((c,i)=>'<div style="background:'+(c?'#1c3242':visible.source[i]?'#efbd89':'#8ad1b7')+'"></div>').join('')
+ get('strip').onclick=e=>{const i=[...get('strip').children].indexOf(e.target);if(i>=0){get('step').value=i+1;focusStep()}}
+ get('part').innerHTML=table(['Group','Targets','Margin','Contribution'],['intact','cut','all'].map(k=>{const a=data[v][k];return [k,a.n.toLocaleString('en-US'),gap(a.margin),gap(a.contribution)]}))
+ focusStep()
+}
+get('scale').innerHTML=Object.keys(d.cases).reverse().map(k=>'<option value="'+k+'">'+k+' characters</option>').join('')
+get('scale').onchange=get('first').onchange=get('v').onchange=render;get('step').oninput=focusStep;render()
+</script>

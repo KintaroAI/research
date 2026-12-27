@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-27)** · 48 experiments through [00047](00047-unbroken-passages/README.md). Running. Remove artificial cuts in two stages while holding real switches and each source sequence length fixed.
+**State (2026-12-27)** · 48 experiments through [00047](00047-unbroken-passages/README.md). Complete. An old neural bank gained about 0.024 bits per character over count-based routing on long ordered visits. Shuffling nearly erased that lead.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -219,7 +219,7 @@ pip install torch numpy
 | [00044-route-and-order](./00044-route-and-order/) | Running | Check whether the independent network result holds with reversed texts and different routing partitions. |
 | [00045-recruit-on-surprise](./00045-recruit-on-surprise/) | Running | Use a prediction alarm to form a second branch and start routing updates without waiting for new skill training. |
 | [00046-endings-in-context](./00046-endings-in-context/) | Complete | A stored bank recovered most of the loss on conflicting endings. Counts came close overall on long visits and won on short ones. |
-| [00047-unbroken-passages](./00047-unbroken-passages/) | Running | Remove artificial cuts in two stages while holding real switches and each source sequence length fixed. |
+| [00047-unbroken-passages](./00047-unbroken-passages/) | Complete | An old neural bank gained about 0.024 bits per character over count-based routing on long ordered visits. Shuffling nearly erased that lead. |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 
