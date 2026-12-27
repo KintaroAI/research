@@ -1,6 +1,6 @@
 # F00102 · When should both branches compete?
 
-**Complete · 27 December 2026** · [Plan](../tasks/00090-flexible-routing.md) · [Router](../dev/flexible_routing.py) · [Scorer](../dev/flexible_score.py) · [Reproduce](Makefile)
+**Complete · 27 December 2026** · Source `exp/00102` (`4eac0a48`) · [Plan](../tasks/00090-flexible-routing.md) · [Router](../dev/flexible_routing.py) · [Scorer](../dev/flexible_score.py) · [Reproduce](Makefile)
 
 **A small table can usually choose two children and invite the other two on
 close decisions.** On 2,048 fresh tests per order, opening both branches about
