@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-27)** · 25 experiments through [00024](00024-module-cross/README.md). Running. Can an old expert bank restore Shakespeare without the rest of the old model?
+**State (2026-12-27)** · 26 experiments through [00025](00025-two-paths/README.md). Running. Can past errors select the right snapshot as the source changes?
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -197,6 +197,7 @@ pip install torch numpy
 | [00022-tiny-experts](./00022-tiny-experts/) | Complete | Single units learned Shakespeare best at first. Groups of 100 finished 0.0995 bits per byte better on it after TinyStories. |
 | [00023-wide-bank](./00023-wide-bank/) | Complete | 20,000 individual units reached 1.470 bits per byte on stories, but lost 1.944 on Shakespeare. |
 | [00024-module-cross](./00024-module-cross/) | Running | Can an old expert bank restore Shakespeare without the rest of the old model? |
+| [00025-two-paths](./00025-two-paths/) | Running | Can past errors select the right snapshot as the source changes? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 
