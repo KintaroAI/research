@@ -403,3 +403,11 @@ One B-only stream erased A on all 14,032 commands where the correct result diffe
 Run `make -C 00478-command-adapter test run OUT=/tmp/vm478-copy` with vm451, vm465, vm469, vm476 and vm477. The adapter adds a linear function of five raw lamp intensities to a 4 × 4 identity. Training uses continuous rows and four latent steps. Planning takes the largest entry in each row and remaps only the predictor input. Keep projections in batches of 192 during optimization to match the vm477 initial objective. Caching all projected codes together changed GPU rounding enough to trip the first-loss comparison.
 
 With the same 2,000 B-only updates as vm477 the adapter kept every original prediction and reached 14,015/14,032 correct in both modes. The B mapping settled by update 335. A never switched. The learned horizontal score differences weight all lamp positions almost equally, so total brightness explains this result. One switch and one seed. A solves stayed at 93. B reached 34 with the original cost head versus 54 after training the full predictor.
+
+## vm-00479 · Equally bright control patterns
+
+[Report](../00479-equal-lamps/README.md) · [Plan](../tasks/00494-equal-lamps.md) · [Reproduce](../00479-equal-lamps/Makefile)
+
+Run `make -C 00479-equal-lamps test run OUT=/tmp/vm479-copy` with vm451, vm465, vm469, vm476 and vm478. Mode A now lights Up and Down. B keeps Left and Right lit. A separate direction input supplies the attempted button. The reference process checks the frozen model and planner under the correct mappings before a fresh process repeats vm478's unchanged B-only training stream. All 2,000 losses and all adapter weights matched exactly.
+
+Both patterns switched together at updates 329 and 335. The adapter reached zero paired correct forecasts on 14,032 conflicts versus 14,005 when supplied the correct command mapping. This supports the brightness explanation of vm478. The new A lamps by themselves lowered reference solves from 93 to 45. The learned mapping lost the other 45. B still solved 34 of 288. This tests transfer to a previously unseen cue after training with B alone.
