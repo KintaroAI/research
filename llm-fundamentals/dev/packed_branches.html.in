@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>90,535 more endings · F00059</title>
+<style>
+:root{--ink:#142e37;--paper:#f0f4f3;--card:#fefefd;--green:#006354;--teal:#018370;--mint:#bcf0db;--pale:#e3f4ed;--ochre:#ffd59c;--rule:#d8e1df;--muted:#46616a;--silver:#96aeb3}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--paper);font:15px/1.48 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1180px;margin:auto;padding:24px}header,section,.stat{border-radius:15px}header{padding:25px 26px;background:var(--ink);color:white}h1,h2,h3,p{margin:0}h1{font:normal clamp(33px,4.3vw,50px)/1.09 Georgia,serif;margin:8px 0;letter-spacing:-.025em}h2{font-size:20px;letter-spacing:-.023em;margin-bottom:5px}h3{font-size:15px}header p{max-width:890px;color:#e3edeb;font-size:16px}header b{color:var(--mint)}
+.eyebrow,.stat small,label{font-weight:700;letter-spacing:.09em;text-transform:uppercase;font-size:11px}.eyebrow{color:var(--ochre)}
+.grid,.stats,.controls{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:14px 0}.stats{grid-template-columns:1fr 1fr 1fr}
+label{display:block;min-width:0;color:var(--muted)}select{display:block;width:100%;font-family:inherit;font-size:15px;font-weight:600;color:var(--ink);margin-top:5px;padding:11px 8px;background:var(--card);border:1px solid #9fb3b6;border-radius:8px}
+:focus-visible{outline:3px solid #ac6700;outline-offset:2px}section,.stat{background:var(--card);border:1px solid var(--rule);padding:18px 20px;min-width:0}
+.stat{padding:14px 18px}.stat strong{display:block;font-size:clamp(25px,2.8vw,32px);font-weight:650;letter-spacing:-.03em;color:var(--green);line-height:1.25;margin:4px 0}
+.stat small,.muted,footer{color:var(--muted)}.muted,footer{font-size:13px}
+.note,footer p+p{margin-top:11px}.ink{color:var(--ink)}table{width:100%;border-collapse:collapse;margin-top:9px;font-size:14px;white-space:nowrap}td,th{border-bottom:1px solid var(--rule);text-align:right;padding:8px 5px}th{font-size:12px;color:var(--muted)}th:first-child,td:first-child{text-align:left}tr:last-child td{border:0}.scroll{overflow-x:auto}.mark{background:var(--pale);color:var(--green);font-weight:600}.active{background:#fff2d8}.gain{color:var(--green)}.active td:first-child,.gain{font-weight:650}
+.storage{margin-top:13px}.barset{display:grid;grid-template-columns:1fr 6em;align-items:center;gap:3px 8px;font-size:13px;text-align:right}.barset b{text-align:left;grid-column:1/-1;margin-top:8px}.track{height:9px;background:#edf2f1;border-radius:3px}.markbar,.legacy{display:block;height:100%;border-radius:3px}.markbar{background:var(--teal)}.legacy{background:var(--silver)}.swatch{display:inline-block;width:10px;height:10px;border-radius:2px;margin:0 4px 0 0}.legend{display:flex;gap:16px;color:var(--muted);font-size:13px}
+.code{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:13px}.code>div{min-width:0}#bits{font:600 clamp(12px,1.6vw,19px)/1.4 monospace;letter-spacing:.025em;white-space:nowrap;padding:16px 6px;text-align:center;background:var(--ink);border-radius:8px;color:var(--mint);margin-top:12px}#bits b{color:var(--ochre)}
+.code p{margin-top:8px}.mono{font-family:ui-monospace,monospace}.bigtext{font:600 20px/1.3 ui-monospace,monospace;color:var(--green);overflow-wrap:anywhere}.inline{display:flex;justify-content:space-between;align-items:baseline;gap:10px}.inline span{min-width:0}
+footer{padding:2px 4px 15px}.footnote{font-size:13px;color:var(--muted);border-top:1px solid var(--rule);padding-top:12px;margin-top:12px}
+@media(max-width:979px){.grid,.code{grid-template-columns:1fr}.stats{gap:8px}.stat{padding:10px 12px}}
+@media(max-width:680px){main{padding:12px}header,section{padding:15px}.controls,.stats{grid-template-columns:1fr;gap:9px}.stat{display:grid;grid-template-columns:1fr auto;align-items:center;gap:3px 10px}.stat strong{font-size:22px;margin:0}.stat p{grid-column:1/-1}table{font-size:13px}td,th{padding:7px 4px}}
+@media(max-width:440px){table,th{font-size:12px}td,th{padding:7px 3px}.extra{display:none}.short{font-size:11px}.inline{display:block}.inline span{display:block}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="eyebrow">F00059 &nbsp; / &nbsp; Frozen text prediction</div>
+<h1>90,535 more endings in the same budget</h1>
+<p>Repacking the original tree kept its predictions identical. With the space saved, we kept more endings from the same ranking. The larger set <b>passed all 15 quality checks</b> at 3,883,640 bytes, or <b>17.53% of the full tree in the new format.</b></p>
+</header>
+<div class="controls">
+<label>Predictor<select id="arm"><option value="Tree">Tree alone</option><option value="SG">Tree + pair · Shakespeare first</option><option value="GS">Tree + pair · Stories first</option></select></label>
+<label>Open test<select id="probe"><option value="mean">All four tests</option><option value="old-S">Original Shakespeare</option><option value="old-G">Original stories</option><option value="end-S">Later Shakespeare</option><option value="end-G">Later stories</option></select></label>
+</div>
+<div class="stats" aria-live="polite">
+<div class="stat"><small>Extended set</small><strong id="loss"></strong><p class="muted" id="targets"></p></div>
+<div class="stat"><small>Cost against full</small><strong id="cost"></strong><p class="muted" id="limit"></p></div>
+<div class="stat"><small>Saved vs F00057</small><strong id="saved"></strong><p class="muted">Bits per character saved by extending</p></div>
+</div>
+<div class="grid">
+<section>
+<h2>Which tests improved?</h2>
+<p class="muted">Loss in bits per character. Lower is better. Gold marks the chosen row. Each test counts equally in the mean.</p>
+<div class="scroll"><table><thead><tr><th>Test</th><th>Full</th><th>F00057</th><th>Extended</th><th class="extra">Saved</th></tr></thead><tbody id="tests"></tbody></table></div>
+<p class="muted note">S is Tiny Shakespeare and G is GPT-4 TinyStories. F00057 kept the first 72,573 ranked endings. The extended set keeps the first 163,108. Both also keep the root.</p>
+</section>
+<section>
+<h2>How much space did packing save?</h2>
+<div class="legend"><span><i class="legacy swatch"></i>Original bytes</span><span><i class="markbar swatch"></i>Compact bytes</span></div>
+<div id="sizes" class="storage"></div>
+<p class="muted note">The cap came from the original full tree. The compact full tree is 5.70 times the size of the extended set. The next ending costs another 20 bytes.</p>
+</section>
+<section>
+<h2>What happened to rare endings?</h2>
+<p class="muted">Loss grouped by how often the preceding eight characters appeared in training. Gold marks endings seen once.</p>
+<div class="scroll"><table><thead><tr><th>Seen</th><th>Targets</th><th>Full</th><th>F00057</th><th>Extended</th></tr></thead><tbody id="rare"></tbody></table></div>
+<p class="muted note" id="rareInfo"></p>
+</section>
+<section>
+<h2>How far back did each prediction reach?</h2>
+<p class="muted">Share of targets by longest matching ending, in characters. The average length appears in the last row.</p>
+<div class="scroll"><table><thead><tr><th>Length</th><th>Full</th><th>F00057</th><th>Extended</th></tr></thead><tbody id="depths"></tbody></table></div>
+</section>
+</div>
+<section>
+<h2>Read an actual packed record</h2>
+<p class="muted">A context key stores an ending once. Two adjacent offsets locate all its observed answers. Each answer takes four bytes. A dot represents a space.</p>
+<div class="code">
+<div>
+<label>Training record<select id="record"></select></label>
+<p class="inline"><span class="bigtext" id="text"></span><span class="muted" id="bounds"></span></p>
+<p class="muted" id="recordInfo"></p>
+</div>
+<div>
+<label>Observed answer<select id="word"></select></label>
+<div id="bits"></div>
+<p id="decode" class="muted"></p>
+</div>
+</div>
+<p class="footnote">Every ending has an eight-byte key and a four-byte start offset. We also counted the 40-byte header and all nine end offsets, including the root level. Total frequency and the number of distinct answers come directly from the packed records.</p>
+</section>
+<footer class="note">
+<p><b>How the tree predicts.</b> At each matching length, combine the observed counts with the shorter forecast, giving that forecast weight eight times the number of distinct answers. Missing lengths leave the forecast unchanged. The order comes from F00057’s original estimate of how much a longer ending changes the forecast per byte. All counts and rankings came from training data.</p>
+<p><b>What was tested.</b> The fixed mixtures use 75% tree probability and 25% from a pair of Transformers. The pair’s weights depend on past answers. We restrict probabilities to lowercase letters and space. Tests score targets 8 through 128 within each 129-character row. Frequency and length tables pool individual targets, so the larger original tests carry twice the weight of the later tests.</p>
+<p><b>Scope.</b> Count storage excludes the additional 4.29 MiB of neural weights for a pair, working memory and the cost of building and ranking the original tree. No models were trained here. These are familiar open tests.</p>
+</footer>
+</main>
+<script>
+'use strict';
+const data=/*DATA*/;
+const get=id=>document.getElementById(id), num=v=>v.toLocaleString('en-US'), pct=v=>(100*v).toFixed(2)+'%', fixed=v=>v.toFixed(5), change=v=>(v>0?'+':'')+fixed(v);
+const s=data.selection, methods=['full','original','selected'], names=['Full tree','F00057 set','Extended set'];
+const pNames={'old-S':'Original S','old-G':'Original G','end-S':'Later S','end-G':'Later G',mean:'Mean'};
+const groups={zero:'Never',one:'Once',two_three:'2–3',four_seven:'4–7',eight_plus:'≥8'};
+const cell=value=>'<td>'+value+'</td>';
+get('sizes').innerHTML=methods.map((k,i)=>{
+ const x=s.sizes[k];
+ let html='<div class="barset"><b>'+names[i]+' · '+num(x.contexts)+' contexts</b>';
+ for(const [tag,key] of [['legacy','legacy_bytes'],['markbar','size']]){
+  html+='<div class="track"><i class="'+tag+'" style="width:'+pct(x[key]/s.sizes.full.legacy_bytes)+'"></i></div><span>'+num(x[key])+'</span>';
+ }
+ return html+'</div>';
+}).join('');
+function draw(){
+ const a=get('arm').value,p=get('probe').value, group=p==='mean'?'pooled':p;
+ const usage=methods.map(k=>data.results[k].usage[group]);
+ const scores=t=>methods.map(k=>(t==='mean'?data.results[k].mean:data.results[k].probes[t])[a]);
+ get('loss').textContent=fixed(scores(p)[2]);
+ get('targets').textContent=p==='mean'?'Mean bits per character':num(usage[0].n)+' targets · bits per character';
+ get('cost').textContent=change(data.decision.costs[p][a]);
+ get('saved').textContent=fixed(data.decision.gains[p][a]);
+ get('limit').textContent=p==='mean'?'Allowed mean increase of 0.03':'Allowed test increase of 0.05';
+ get('tests').innerHTML=Object.entries(pNames).map(([t,name])=>{
+  const row=scores(t);
+  return '<tr class="'+(p===t?'active':'')+'">'+cell(name)+row.map(x=>cell(fixed(x))).join('')+'<td class="extra gain">'+fixed(row[1]-row[2])+'</td></tr>';
+ }).join('');
+ get('rare').innerHTML=Object.entries(groups).map(([key,label])=>{
+  const b=usage.map(x=>x.buckets[key]);
+  return '<tr class="'+(key==='one'?'active':'')+'">'+cell(label)+cell(num(b[0].n))+b.map(x=>cell(fixed(x.loss[a]))).join('')+'</tr>';
+ }).join('');
+ const once=usage.map(x=>x.buckets.one.loss[a]);
+ get('rareInfo').textContent='On endings seen once, the change against the full tree was '+change(once[1]-once[0])+' for F00057 and '+change(once[2]-once[0])+' for the extended set. The quality limits apply to entire tests.';
+ get('depths').innerHTML=usage[0].depth.map((_,i)=>'<tr>'+cell(i)+usage.map(u=>cell(pct(u.depth[i]/u.n))).join('')+'</tr>').join('')+'<tr class="mark">'+cell('Mean')+usage.map(u=>cell(u.mean_depth.toFixed(2))).join('')+'</tr>';
+}
+const records=s.examples, alphabet='·abcdefghijklmnopqrstuvwxyz';
+const show=t=>t.replaceAll(' ','·');
+const labels=['First ranked','Last in F00057','First added','Middle of extension','Last added'];
+records.forEach((r,i)=>get('record').add(new Option(labels[i]+' · #'+num(r.rank),i)));
+function decode(){
+ const r=records[get('record').selectedIndex], w=r.words[get('word').selectedIndex];
+ const bits=w.toString(2).padStart(32,'0');
+ get('bits').innerHTML='<span>'+bits.slice(0,27)+'</span><b>'+bits.slice(27)+'</b>';
+ get('decode').textContent='The first 27 bits in green give the count of '+num(w>>>5)+'. The final five bits in gold give symbol '+(w&31)+' ('+alphabet[w&31]+').';
+}
+function inspect(){
+ const r=records[get('record').selectedIndex];
+ get('text').textContent=show(r.text);
+ get('bounds').textContent='Key '+num(r.key)+' · '+r.cost+' bytes';
+ get('recordInfo').textContent='Offsets '+num(r.start)+' to '+num(r.end)+' (exclusive) give '+r.words.length+' distinct '+(r.words.length===1?'answer':'answers')+' in '+num(r.words.reduce((total,w)=>total+(w>>>5),0))+' observations.';
+ get('word').replaceChildren();
+ r.words.forEach((w,i)=>get('word').add(new Option(alphabet[w&31]+' · packed value '+num(w),i)));
+ decode();
+}
+get('arm').addEventListener('change',draw);
+get('probe').addEventListener('change',draw);
+get('record').addEventListener('change',inspect);
+get('word').addEventListener('change',decode);
+get('record').selectedIndex=2;inspect();draw();
+</script>
+</body>
+</html>
