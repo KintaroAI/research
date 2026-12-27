@@ -272,6 +272,7 @@ pip install torch numpy
 | [00097-branch-size](./00097-branch-size/) | Complete | Seed 2701, both orders, 512 excerpts each. The 729-weight map trailed the full copy on i/o by 0.02539 and 0.07298 bits per character. Only full passed both orders on all three streams. |
 | [00098-rolling-backup](./00098-rolling-backup/) | Complete | Seed 2701, 12 paired streams and 512 new excerpts each. Incoming passed 9/12 deployment cases versus 7/12 with a generated exam. A dormant backup protected every stream and retained excess capacity on six. |
 | [00099-lock-map](./00099-lock-map/) | Complete | Seed 2701, 512 excerpts. The 27-index lock with 3,072 private values met both acquisition limits on all four spelling swaps. Only Full passed on plain text. Both options exceeded the 0.03 short-return cost on every swap. |
+| [00100-backup-access](./00100-backup-access/) | Running | Reuse F98 and F99 to test activating stored predictors without retraining. |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 
