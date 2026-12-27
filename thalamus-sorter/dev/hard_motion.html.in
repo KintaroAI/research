@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang=en>
+<meta charset=utf-8>
+<meta name=viewport content="width=device-width,initial-scale=1">
+<title>TS 00035 · One forecast or two?</title>
+<style>
+:root{font:16px/1.45 system-ui,sans-serif;color:#142836;background:#eef3f4;--teal:#006c67;--muted:#526775;--amber:#964517;--line:#d6e1e5;font-variant-numeric:tabular-nums}
+*{box-sizing:border-box}body{margin:0}main{max-width:1170px;padding:26px 20px 60px;margin:auto}
+p{color:var(--muted);max-width:92ch}h1{font-size:clamp(27px,4.2vw,46px);margin:8px 0;line-height:1.1;letter-spacing:-.035em}h2{font-size:1.3rem;letter-spacing:-.015em;margin:25px 0 12px}h3{margin:0;font-size:1rem}
+small{display:block;font-weight:bold;color:var(--teal);letter-spacing:.1em}
+section,article{background:white;border-radius:15px;border:1px solid var(--line);padding:15px;min-width:0}
+.controls,.steps,.legend,.summary,header{display:flex;gap:9px;align-items:end;flex-wrap:wrap}
+label{display:grid;gap:3px;font-size:.86rem;font-weight:600}
+button,select,input{font:inherit;color:inherit;background:white;border:1px solid #b0c3cd;border-radius:8px;cursor:pointer;padding:8px 10px;max-width:100%}
+input{width:83px}button{font-size:.9rem;font-weight:600}button:hover{filter:brightness(.94)}
+button.active,button.primary{background:var(--teal);color:white;border-color:var(--teal)}
+.steps{margin-top:16px;align-items:center}.steps span{font-size:.85rem;font-weight:600;margin-right:5px}.steps button{min-width:60px;flex:1 0 auto}
+.scene{display:grid;grid-template-columns:1fr 2fr 1.5fr;gap:14px;margin:14px 0 0;align-items:stretch}
+.block,.stats{min-width:0}.block{display:grid;gap:6px;align-content:start}.block div,.stats div,.legend,article p,#profileNote,#summarytext{font-size:.9rem}
+.stats{align-self:center;display:grid;gap:7px;color:var(--muted)}.stats b{color:#163545}
+.track{height:11px;background:#94a8dc;border-radius:7px;overflow:hidden}.track i{display:block;height:100%;background:var(--teal)}
+canvas{display:block;width:100%;border-radius:9px;image-rendering:pixelated}
+.legend{gap:16px;color:var(--muted);margin:11px 0 4px}.legend i{display:inline-block;width:13px;height:13px;vertical-align:middle;margin-right:6px;border:2px solid #007c6b;border-radius:50%}.legend .nearest{border-color:#577aca;border-style:dashed}.legend .pred{border-radius:2px;transform:rotate(45deg);border-color:#be611f}
+#explain{margin:0 0 11px;max-width:none;padding:12px 16px;border-radius:10px;background:#d6ebe6;color:#154f47}#explain.warn{color:#733515;background:#ffe4cd}
+#cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:14px 0}
+article header{justify-content:space-between;align-items:center;margin-bottom:10px}article p{margin:7px 0 0}
+output{font-size:.85rem;background:#d9ede8;color:#00594d;padding:3px 8px;border-radius:7px;font-weight:600}output.miss{background:#ffeadc;color:var(--amber)}output.gray{background:#e7ebf6;color:#324367}
+.scroll{overflow:auto}table{font-size:.93rem;border-collapse:collapse;background:white;white-space:nowrap;text-align:right;width:100%}
+td,th{border-bottom:1px solid var(--line);padding:9px 11px}th{background:#e0ebed}th:first-child,td:first-child{text-align:left}
+tr.now{background:#d7ede7}.em{font-weight:700;color:var(--teal)}tr[tabindex]{cursor:pointer}tr[tabindex]:hover{background:#e4edee}
+details{margin-top:23px}summary{cursor:pointer;color:var(--teal);font-weight:bold}
+@media(max-width:885px){.scene{grid-template-columns:1fr 2fr}.stats{grid-column:1/-1;grid-template-columns:1fr 1fr}.stats .wide{grid-column:1/-1}.steps{gap:6px}article header{gap:6px}}
+@media(max-width:760px){main{padding:18px 12px 50px}#cards{grid-template-columns:1fr}.scene{gap:6px}section,article{padding:12px}}
+@media(max-width:450px){.steps span{width:100%}.stats div,.legend,.block div{font-size:.8rem}.controls{gap:7px}.controls label{font-size:.81rem}.legend{gap:7px}button,input,select{padding:7px 8px}}
+[hidden]{display:none!important}
+</style>
+<main>
+<small>TS 00035 &nbsp; / &nbsp; FROZEN PREDICTOR &nbsp; / &nbsp; ONE SEED</small>
+<h1>Which disc should the forecast follow?</h1>
+<p>Keep the same two discs and change only the earlier frame of a motion example. Positive turns move it toward the midpoint and can take it past the other side. The original request stays fixed.</p>
+<p id=explain></p>
+<section>
+<div class=controls>
+<label>Motion gap<select id=gap><option>15</option><option>30</option><option>60</option><option>120</option></select></label>
+<label>Scene of 384<input id=sample type=number min=1 max=384 step=1 value=1></label><button id=next>Next scene</button>
+<label>Layout<select id=order><option>As drawn</option><option>Exchange halves</option></select></label>
+<label>Request<select id=query><option>First</option><option>Second</option></select></label>
+<label>Show<select id=time><option>Earlier frame</option><option selected>Latest frame</option><option>Next frame</option></select></label>
+<button id=play class=primary>Play</button>
+</div>
+<div class=steps id=steps><span>Turn the cue</span></div>
+<div class=scene>
+<div class=block><h3 id=cueTitle>Example</h3><canvas id=cue width=240 height=240></canvas><div id=cueInfo></div></div>
+<div class=block><h3 id=sceneTitle>Both discs</h3><canvas id=scene width=480 height=240></canvas><div id=sceneInfo></div></div>
+<div class=stats>
+<div><b id=left></b></div><div><b id=right></b></div><div class="wide track"><i id=bar></i></div>
+<div class=wide id=margin></div><div id=want></div><div id=visible></div><div class=wide id=why></div>
+</div>
+</div>
+</section>
+<div class=legend><span><i></i>Original next center</span><span><i class=nearest></i>Closest motion’s next center</span><span><i class=pred></i>Forecast</span></div>
+<div id=cards></div>
+<p id=summarytext>Each forecast uses both observations. The cue has two frames. Trails show observed displacements. The separate midpoint example has no correct side.</p>
+<h2 id=profileTitle></h2>
+<div class=scroll><table><thead><tr><th>Turn</th><th>Soft pair</th><th>Hard pair</th><th>Hard visible pair</th><th>Covered</th><th>Accepted pair</th><th>Wrong choices</th><th>Hits if accepted</th></tr></thead><tbody id=profile></tbody></table></div>
+<p id=profileNote>Select a row to change the cue. Each pair requires both requests to hit within one pixel on the same scene. Visible uses the closest physical direction after the turn. Other columns score the original request. Covered and the last three columns apply the 4° refusal rule. Refusing either request loses the pair. Counts use 768 scenes and 1,536 requests per turn.</p>
+<h2>Exactly between the two motions</h2>
+<div class=scroll><table><thead><tr><th>Gap</th><th>Left as drawn</th><th>Left after exchange</th><th>Forced side changed</th><th>Refused</th><th>Mean soft imbalance</th></tr></thead><tbody id=ambiguity></tbody></table></div>
+<p>Each gap has 384 scenes before exchanging the windows. Refusal and imbalance include both layouts. Soft imbalance is the absolute difference between the two weights, averaged over the scenes.</p>
+<details><summary>Rules, controls and limitations</summary>
+<p>All three rules share the frozen local motion predictor from ts-00034, fixed windows and the same two observed frames. The soft blend applies a two-way softmax with multiplier 12 to the cosine scores. Hard chooses the higher score, with ties going left. The final rule declines when the inferred angular distances to the example differ by at most 4°. The labels never enter these rules.</p>
+<p id=controls></p>
+<p id=checks></p>
+<p>Repeated queries and exchanged layouts share pixels. This test uses one seed and simple constant velocities. The controlled turns do not sample a natural distribution of noise.</p>
+</details>
+</main>
+<script>
+const score=__RESULTS__,data=__DATA__,$=id=>document.getElementById(id);
+const K=score.offsets.length*2+1,side=x=>x?'right':'left',num=x=>x.toFixed(2),pct=x=>x===null?'—':(x*100).toFixed(1)+'%',deg=x=>num(x)+'°',turn=x=>x===null?'Midpoint':x===0?'Clean':(x>0?'+':'')+x+'°';
+let selected=0,clock=null;
+function decode(s,T){return new T(Uint8Array.from(atob(s),c=>c.charCodeAt(0)).buffer)}
+for(const key of ['left','soft','hard','reverse','direct','margin'])data[key]=decode(data[key],Float64Array);
+for(const key of ['keep','target','visible'])data[key]=decode(data[key],Uint8Array);
+for(const r of [data.cues,data.patches]){r.data=decode(r.data,Uint8Array);r.edges=decode(r.edges,Uint32Array)}
+function blank(canvas){const c=canvas.getContext('2d');c.fillStyle='#0b1725';c.fillRect(0,0,canvas.width,240);return c}
+function shape(c,r,index,off=0){
+ let x=0,y=0,z=0;
+ for(let i=r.edges[index]*3;i<r.edges[index+1]*3;i+=3){
+  const u=r.data[i],v=r.data[i+1],a=r.data[i+2];x+=a*(u+.5);y+=a*(v+.5);z+=a;
+  if(c){c.fillStyle='rgb('+a+','+a+','+a+')';c.fillRect(off+u*10,v*10,10,10)}
+ }
+ return [off+x/z*10,y/z*10]
+}
+function trail(c,r,index,off=0){
+ const a=shape(null,r,index,off),b=shape(null,r,index+1,off);
+ const angle=Math.atan2(b[1]-a[1],b[0]-a[0]);
+ c.save();c.strokeStyle='#549af5';c.lineWidth=4;c.beginPath();c.moveTo(...a);c.lineTo(...b);
+ for(const k of [-.6,.6]){c.moveTo(...b);c.lineTo(b[0]-9*Math.cos(angle+k),b[1]-9*Math.sin(angle+k))}
+ c.stroke();c.restore()
+}
+function ring(c,center,kind){
+ c.save();c.lineWidth=4;c.strokeStyle=kind?'#95b5ff':'#3ef6bd';if(kind)c.setLineDash([7,6]);
+ c.beginPath();c.arc(center[0]*10,center[1]*10,kind?33:25,0,Math.PI*2);c.stroke();c.restore()
+}
+function diamond(c,x,y){
+ x*=10;y*=10;c.lineWidth=5;c.strokeStyle='#ff9b43';c.beginPath();c.moveTo(x,y-12);c.lineTo(x+12,y);c.lineTo(x,y+12);c.lineTo(x-12,y);c.closePath();c.stroke()
+}
+function board(id,j,order,t,trails){
+ const c=blank($(id));c.fillStyle='#385168';c.fillRect(239,0,2,240);
+ for(let k=0;k<2;k++){const index=j*6+(k^order)*3;shape(c,data.patches,index+t,k*240);if(t===1&&trails)trail(c,data.patches,index,k*240)}
+ return c
+}
+function row(el,cells,focus,click){
+ const tr=document.createElement('tr');if(focus)tr.className='now';
+ for(let i=0;i<cells.length;i++){const td=document.createElement('td');if(i===2)td.className='em';td.textContent=cells[i];tr.append(td)}
+ tr.tabIndex=0;tr.onclick=click;tr.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();click()}};el.append(tr)
+}
+function draw(){
+ const gap=+$('gap').value,j=$('gap').selectedIndex*384+Math.min(383,Math.max(0,Math.floor(+$('sample').value)-1));
+ const order=$('order').selectedIndex,i=j*2+order,t=$('time').selectedIndex,mid=selected===null;
+ const q=$('query').selectedIndex,a=score.offsets.indexOf(selected),k=mid?2:(a===0?q:1+2*a+q),index=i*K+k;
+ const target=data.target[2*i+q],visible=mid?null:data.visible[(i*score.offsets.length+a)*2+q],left=data.left[index],accepted=data.keep[index]===1;
+ const angle=data.angles[j],truth=data.actual[i],first=(j*K+k)*2;
+ $('query').disabled=mid;
+ for(const b of $('steps').querySelectorAll('button')){const active=b.dataset.turn===String(selected);b.classList.toggle('active',active);b.setAttribute('aria-pressed',String(active))}
+ const cue=blank($('cue'));shape(cue,data.cues,first+Math.min(t,1));if(t>0)trail(cue,data.cues,first);
+ board('scene',j,order,t,true);
+ $('cueTitle').textContent='Cue '+deg(data.headings[j][k]);
+ $('cueInfo').textContent=mid?'Separate equal-angle cue':t===2?'Cue held at frame 2':'Earlier frame rotates';
+ $('sceneTitle').textContent=t===2?'Actual next frame':'Observed scene · '+(t+1)+' of 2';
+ $('sceneInfo').textContent='Left '+deg(angle[order])+' · Right '+deg(angle[1-order])+' clockwise from right';
+ $('left').textContent='Left '+pct(left);$('right').textContent='Right '+pct(1-left);$('bar').style.width=(100*left)+'%';
+ $('margin').textContent='Inferred angular margin '+deg(data.margin[index])+' · '+(accepted?'above':'at or below')+' 4°';
+ $('want').textContent=mid?'Intent undefined':'Intended '+side(target);
+ $('visible').textContent=mid?'Equally close':'Closest '+side(visible);
+ $('why').textContent=mid?'The forced rule still chooses a side.':target===visible?'The cue still points toward the intended motion.':'Past the midpoint. The cue now favors the other motion.';
+ for(const key of ['soft','hard','refuse']){
+  const canvas=board(key,j,order,t,false),xy=data[key==='refuse'?'hard':key].subarray(index*2,index*2+2);
+  const output=$('result'+key),text=$('text'+key);
+  if(!mid){ring(canvas,truth[target],false);ring(canvas,truth[visible],true)}
+  if(key==='refuse'&&!accepted){output.textContent='Declined';output.className='gray';text.textContent='No prediction. The margin is too small.';continue}
+  diamond(canvas,...xy);
+  const hit=d=>Math.hypot(xy[0]-truth[d][0],xy[1]-truth[d][1])<=1;
+  output.className=mid?'gray':hit(target)?'':'miss';
+  output.textContent=mid?'Unscored':hit(target)?'Intent hit':'Intent miss';
+  text.textContent='('+num(xy[0])+', '+num(xy[1])+') · '+(mid?'No unique answer':hit(visible)?'Closest hit':'Closest miss');
+ }
+ $('profileTitle').textContent='All placements at '+gap+'° separation';$('profile').replaceChildren();
+ for(const n of [...score.offsets].sort((a,b)=>a-b)){
+  const r=score.rows[n][gap],f=r.refuse;
+  row($('profile'),[turn(n),r.soft.intended.paired,r.hard.intended.paired,r.hard.visible.paired,pct(f.coverage),f.intended.paired,r.accepted_wrong,pct(f.intended.conditional)],n===selected,()=>set(n))
+ }
+ $('ambiguity').replaceChildren();
+ for(const [d,r] of Object.entries(score.midpoint)){
+  row($('ambiguity'),[d+'°',r.left_as_drawn,r.left_exchanged,r.swapped,r.refused+' / '+r.requests,pct(r.mean_soft_imbalance)],+d===gap,()=>{$('gap').value=d;set(null)})
+ }
+ if(!mid){
+  const controls=score.rows[selected][gap],point=(v,k)=>'('+num(v[2*k])+', '+num(v[2*k+1])+')';
+  $('controls').textContent='At this setting, reversing the hard gains gives '+point(data.reverse,index)+' and hits the original request on '+controls.reverse.intended.hits+' of 1,536 forecasts. Giving the predictor the intended window produces '+point(data.direct,2*i+q)+' and '+controls.direct.intended.hits+' hits across the same requests.'
+ }else $('controls').textContent='There is no uniquely correct window on midpoint examples.';
+ const checks=score.checks[gap],missed=Object.keys(checks).filter(k=>!checks[k]);
+ $('checks').textContent='The frozen reference reproduced exactly. '+(missed.length?'Failed at '+gap+'° · '+missed.join(', '):'All planned checks passed at '+gap+'°.')+(score.larger_released?'':' Larger changes were skipped by the clean gate.')
+}
+function stop(){clearInterval(clock);clock=null;$('play').textContent='Play'}
+function set(n){stop();selected=n;draw()}
+$('explain').textContent=score.passed?'Hard selection and the refusal checks passed. Try +7° at 15° separation, then the midpoint, to see when the model loses the original request.':'One or more checks failed. See the results and control details below.';
+$('explain').className=score.passed?'':'warn';
+for(const key of ['soft','hard','refuse']){
+ const card=document.createElement('article'),title={soft:'Soft blend',hard:'Pick one',refuse:'Pick or decline'}[key];
+ card.innerHTML='<header><h3>'+title+'</h3><output id=result'+key+'></output></header><canvas id='+key+' width=480 height=240></canvas><p id=text'+key+'></p>';$('cards').append(card)
+}
+for(const n of [...score.offsets].sort((a,b)=>a-b).concat(null)){
+ const b=document.createElement('button');b.dataset.turn=String(n);b.textContent=turn(n);b.onclick=()=>set(n);$('steps').append(b)
+}
+for(const id of ['gap','sample','order','query','time'])$(id).oninput=()=>set(selected);
+$('next').onclick=()=>{$('sample').value=(+$('sample').value%384)+1;set(selected)};
+$('play').onclick=()=>{
+ if(clock)return stop();$('play').textContent='Pause';$('time').selectedIndex=0;draw();
+ clock=setInterval(()=>{$('time').selectedIndex++;draw();if($('time').selectedIndex===2)stop()},750)
+};
+draw();document.body.dataset.ready='yes';
+</script>
+</html>

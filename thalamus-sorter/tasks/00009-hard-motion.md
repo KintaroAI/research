@@ -2,7 +2,7 @@
 
 **Date** 2026-12-27
 
-**Status** Planned. [Report](../00035-hard-motion/README.md)
+**Status** Complete. [Results](../00035-hard-motion/README.md)
 
 ## Question
 

@@ -4,7 +4,7 @@ Prototype implementations of **thalamic topographic map formation** — the firs
 
 ## Current state (2026-12-27)
 
-[ts-00035](00035-hard-motion/README.md) · Running. Test selecting a single disc and declining close matches under controlled cue jitter.
+[ts-00035](00035-hard-motion/README.md) · Complete. Selecting the stronger match solved all clean trials. Refusal stopped 38 visible errors but declined 1,178 valid forecasts.
 
 The sections from "What this is" on describe the first prototypes (`variance/`, `simulated_annealing/`, `greedy/`, `mst/`, `spatial_coherence/`). The work since then is in `dev/` and the numbered experiments below. The design history is in [`SORTER.md`](SORTER.md), the signal design in [`MODALITIES.md`](MODALITIES.md), working notes in [`CLAUDE.md`](CLAUDE.md), `dev/DESIGN.md` and `dev/METRICS.md`.
 
@@ -55,7 +55,7 @@ One row per experiment directory; the status is the one stated in its README. Th
 | [00032](00032-refuse-links/README.md) | Refuse unhelpful links | 2026-12-27 | Complete |
 | [00033](00033-discount-activity/README.md) | Discount common activity | 2026-12-27 | Complete |
 | [00034](00034-cue-motion/README.md) | Can a motion example steer a prediction? | 2026-12-27 | Complete |
-| [00035](00035-hard-motion/README.md) | Should one motion signal win outright? | 2026-12-27 | Running |
+| [00035](00035-hard-motion/README.md) | Should one motion signal win outright? | 2026-12-27 | Complete |
 
 ## What this is
 
