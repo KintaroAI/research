@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-27)** · 77 experiments through [00076](00076-split-trees/README.md). Running. Try delayed separation and causal mixing of letter counts versus one pooled tree within the same 3.88 MB.
+**State (2026-12-27)** · 78 experiments through [00077](00077-hidden-context/README.md). Running. Keep several lengths of recent history in play when a change is possible, using only the 64 bytes left in the two-tree budget.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -249,6 +249,7 @@ pip install torch numpy
 | [00074-swapped-vowels](./00074-swapped-vowels/) | Planned | Repeat the third source test with two common vowels exchanged. Check whether an existing branch can still share. |
 | [00075-transfer-alarm](./00075-transfer-alarm/) | Complete | Every vowel swap was detected. Eight unwanted alarms occurred later, including one when two related sources benefited from sharing. |
 | [00076-split-trees](./00076-split-trees/) | Complete | Under the same 3.88 MB limit, a detected split beat pooled counts by 0.048–0.053 bits per character. Equal voting still won short visits. |
+| [00077-hidden-context](./00077-hidden-context/) | Running | Keep several lengths of recent history in play when a change is possible, using only the 64 bytes left in the two-tree budget. |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 
