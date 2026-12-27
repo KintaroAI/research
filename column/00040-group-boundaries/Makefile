@@ -12,3 +12,4 @@ page:
 	$(PYTHON) -B ../dev/boundary_view.py "$(OUT)"
 verify:
 	$(PYTHON) -B ../dev/verify_group_boundaries.py --source "$(SOURCE)" --out "$(OUT)"
+	$(PYTHON) -B ../dev/boundary_credit.py "$(OUT)"
