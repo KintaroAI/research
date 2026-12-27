@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang=en>
+<meta charset=utf-8>
+<meta name=viewport content="width=device-width,initial-scale=1">
+<title>F00061 · A fresh predictor on every excerpt</title>
+<style>
+:root{font:16px/1.45 system-ui,sans-serif;font-variant-numeric:tabular-nums;color:#142f3d;background:#f2f6f6;--teal:#006d65;--dim:#496676;--purple:#756099;--edge:#d4e1e4;--warn:#92400d}
+*{box-sizing:border-box}body{margin:0}main{max-width:1150px;padding:25px 20px 46px;margin:auto}h1{line-height:1.12;font-size:clamp(27px,4.8vw,46px);letter-spacing:-.035em;margin:9px 0}
+h2{font-size:1.32rem;margin:23px 0 7px}small{font-weight:700;letter-spacing:.12em;color:var(--teal)}p{color:var(--dim);margin:9px 0;max-width:96ch}
+section,.summary>div{background:white;border-radius:14px;padding:15px;border:1px solid var(--edge);min-width:0}
+section{margin-top:15px}.summary{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+.summary>div b{font-size:1.65rem;display:block;color:var(--teal)}
+.summary>div.fail{background:#ffe9d6;border-color:#ffddc0}.summary .fail b{color:var(--warn)}.summary span{font-size:.9rem;color:var(--dim)}
+.menu,.legend,header{display:flex;align-items:center;flex-wrap:wrap;gap:10px}.legend{font-size:.88rem;color:var(--dim);gap:16px}.legend i{background:var(--teal);display:inline-block;vertical-align:middle;width:20px;height:4px;margin-right:6px;border-radius:5px}
+.legend i.two{background:var(--purple)}.legend i.line{background:#b24f20;height:2px}
+label{display:grid;gap:4px;font-size:.87rem;font-weight:600}.menu{align-items:end}
+select,button{padding:8px 11px;font:inherit;font-size:.89rem;font-weight:600;color:inherit;border:1px solid #b3c7cd;background:white;border-radius:8px;cursor:pointer}
+button:hover,select:hover{background:#f4faf8}button:disabled{opacity:.4;cursor:default}
+.menu button.hot{background:var(--teal);border-color:var(--teal);color:white}
+#sentence{padding:11px 15px;border-radius:8px;background:#e5f3ee;color:#0b5048;max-width:none;margin-top:13px}#sentence.missed{background:#ffeddf;color:var(--warn)}
+canvas{display:block;width:100%;height:255px;cursor:crosshair;touch-action:pan-y}
+#time{display:block;width:100%;accent-color:var(--teal);cursor:pointer}.facts{font-size:.91rem;margin-top:12px}
+#bars{display:grid;grid-template-columns:repeat(16,minmax(0,1fr));gap:5px;margin-top:11px}
+#bars div{text-align:center;font-size:.85rem}#bars span{display:block;color:var(--dim)}#bars .rail{height:72px;background:#f2f5f6;position:relative;overflow:hidden;border-radius:5px}
+#bars .rail:after{position:absolute;content:"";width:100%;height:1px;background:#a6bcc5;top:50%;left:0}
+#bars i{position:absolute;background:var(--teal);left:22%;width:56%;border-radius:3px;bottom:50%}#bars .loss{background:#ce9872;bottom:auto;top:50%}
+#bars .old b{color:var(--purple)}#bars .top{background:#ddf0ed;border-radius:7px}
+#bars b{display:block;font-size:.84rem}.scroll{overflow:auto}table{text-align:right;border-collapse:collapse;width:100%;font-size:.93rem;white-space:nowrap;background:white}
+th,td{padding:9px 10px;border-bottom:1px solid var(--edge)}th{background:#e1edee}
+th:first-child,td:first-child{text-align:left}.passed{color:var(--teal);font-weight:bold}.miss{color:var(--warn);font-weight:bold}
+tbody tr{cursor:pointer}tbody tr:hover,tr.current{background:#dcf2ed}
+#phase button{padding:8px 5px;min-width:2.55em;border-color:transparent;background:#d4ece6;color:#005749;border-radius:6px}
+#phase button.miss{background:#ffe4ce;color:#944313}#phase button.active{outline:2px solid var(--teal)}
+#phase td{padding:4px 2px}#phase td:first-child{text-align:left;padding-left:7px;font-weight:600}#phase th{padding:7px 8px}
+details{margin:15px 0}summary{font-weight:600;color:var(--teal);cursor:pointer}.note{font-size:.89rem}
+[hidden]{display:none!important}
+@media(max-width:850px){#bars{grid-template-columns:repeat(8,minmax(0,1fr))}section{padding:13px}#bars .rail{height:55px}main{padding:18px 12px 40px}canvas{height:238px}}
+@media(max-width:620px){.summary{grid-template-columns:1fr}.summary>div{display:flex;justify-content:space-between;align-items:center;gap:5px;padding:10px 12px}.summary span{font-size:.78rem;text-align:right}.summary b{font-size:1.25rem!important}.menu{gap:6px}select,button{padding:7px 8px;font-size:.84rem}.legend{gap:7px}#bars b,#bars div{font-size:.72rem}#bars{gap:2px}section{padding:11px}}
+</style>
+<main>
+<small>F00061 &nbsp; / &nbsp; LOCAL TRANSITIONS &nbsp; / &nbsp; ONLINE TEST</small>
+<h1>Can a short memory spot a change?</h1>
+<p>Each new copy starts with the stable predictor’s probabilities. It has 16 excerpts to save more than 64 bits. Compare two possible start times per cycle with all 16, on exactly the same text.</p>
+<div id=summary class=summary></div>
+<section>
+<div class=menu>
+<label>Text order<select id=stage></select></label>
+<label>Direction<select id=direction></select></label>
+<label>Rows cut<select id=cut></select></label>
+<label>View<select id=window><option>Near change</option><option>Whole stream</option></select></label>
+<button id=before>Familiar high</button><button id=after>New high</button><button id=fire class=hot>First alarm</button>
+</div>
+<p id=sentence></p>
+<div class=legend><span><i></i>Best of 16</span><span><i class=two></i>Best of 2</span><span><i class=line></i>64-bit threshold</span><span>Shaded area · new text</span></div>
+<canvas id=chart></canvas>
+<input type=range min=1 id=time aria-label="Observed excerpt">
+<div class=facts id=facts></div>
+<div id=bars></div>
+<p class=note>Each column shows a copy’s current gain in bits. The top number is its start phase, and the bottom number is its age in excerpts. Purple phase numbers identify the two original copies. The vertical scale follows the largest absolute gain in this row. A dash means the copy has yet to start.</p>
+</section>
+<h2>What if the change moves by a few excerpts?</h2>
+<div id=cuts>
+<div class=scroll><table id=phase></table></div>
+<p class=note>Cells show the delay to the first alarm. Select one to load that timing. Each cut removes familiar excerpts at the end of the same shuffle. All cuts see the same 32 new excerpts in each direction.</p>
+</div>
+<h2>Original and confirmation orders</h2>
+<div class=scroll><table><thead><tr><th>Shuffle</th><th>Direction</th><th>2-copy delay</th><th>16-copy delay</th><th>Familiar peak</th><th>New peak</th></tr></thead><tbody id=cases></tbody></table></div>
+<p>S means normalized Shakespeare. G means GPT-4 TinyStories. The seed shown is for S. G uses the next integer. The peaks refer to all 16 copies. For confirmation, the two-copy comparison comes from phases 0 and 8 of the same run.</p>
+<p id=status></p>
+<details><summary>What information did the detector have?</summary>
+<p>Within each excerpt, count the 128 adjacent character pairs in 129 lowercase letters and spaces. The stable predictor sees all previous excerpts and starts with half a count per pair. After 128 rows, a fresh copy begins each row with 512 virtual observations matching the current stable proportions. All tables predict a complete excerpt before updating. A copy’s score adds up its own savings since birth. Only the first alarm counts. There is no reset at the change.</p>
+<p>The chart uses every observed row. Select a point or move the slider. The actual change is marked for evaluation only. This tests a detector on shuffled, familiar text. Whether to allocate another model is a separate question.</p>
+</details>
+</main>
+<script>
+const data=/*DATA*/;
+const $=id=>document.getElementById(id),num=x=>x.toLocaleString('en-US'),fmt=x=>x.toFixed(2),signed=x=>x>0?'+'+x:String(x);
+const title={original:'Original · 2701',shifted:'Cuts · 2751',confirm2781:'Confirm · 2781',confirm2791:'Confirm · 2791',ordered:'Document order',stories:'Two story sources'};
+const delay=r=>r.reason==='premature'?'Early':r.reason==='missed'?'Miss':String(r.delay);
+function add(parent,text,key){$(parent).add(new Option(text,key))}
+function cases(k){return Object.values(data.stages[k]?.cases||{})}
+function summary(){
+ const items=[['Original',cases('original')],['Shifted',cases('shifted')],['Confirmation',cases('confirm2781').concat(cases('confirm2791'))]];
+ for(const [name,list] of items){
+  const n=list.filter(r=>r.current.passed).length,prior=list.filter(r=>r.two.passed).length;
+  const d=document.createElement('div');d.className=n===list.length?'':'fail';
+  d.innerHTML='<strong>'+name+'</strong><b>'+n+' / '+list.length+'</b><span>Timely · two copies got '+prior+'</span>';$('summary').append(d)
+ }
+ $('status').textContent=data.passed?'All shuffled schedules passed. The remaining checks are diagnostics.':'One or more required schedules failed. Document-order and story-to-story tests were skipped under the stopping rule.'
+}
+const cache={};
+function trace(name){
+ if(!cache[name])cache[name]=new Float64Array(Uint8Array.from(atob(data.scores[name]),c=>c.charCodeAt(0)).buffer);
+ return cache[name]
+}
+let tag,record,base,tail,bound,end,lo,hi,anchor,edge;
+function score(t,j){return t<=bound?base[(t-1)*17+j]:tail[(t-bound-1)*17+j]}
+const best=t=>score(t,16),old=t=>Math.max(score(t,0),score(t,8));
+function high(a,b){let at=a;for(let i=a+1;i<=b;i++)if(best(i)>best(at))at=i;return at}
+function chart(){
+ const canvas=$('chart'),w=canvas.clientWidth,h=canvas.clientHeight,dpr=window.devicePixelRatio||1;
+ canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);
+ const ctx=canvas.getContext('2d');ctx.scale(dpr,dpr);
+ const a=40,z=w-13,b=h-32,top=19;
+ const maximum=Math.ceil(Math.max(80,record.current.highest_after,record.current.highest_before)/20)*20;
+ let min=-5;for(let t=lo;t<=hi;t++)min=Math.min(min,old(t)-2);
+ min=Math.floor(min/10)*10;
+ const x=t=>a+(t-lo)*(z-a)/(hi-lo),y=v=>b-(v-min)*(b-top)/(maximum-min);
+ anchor=a;edge=z;
+ function stroke(x0,y0,x1,y1,color,wide){ctx.beginPath();ctx.strokeStyle=color;ctx.lineWidth=wide;ctx.moveTo(x0,y0);ctx.lineTo(x1,y1);ctx.stroke()}
+ ctx.fillStyle='#e5f1f8';ctx.fillRect(x(bound+.5),top,z-x(bound+.5),b-top);
+ ctx.textAlign='right';ctx.textBaseline='middle';ctx.font='12px system-ui';
+ for(const v of [min,0,32,64,maximum]){
+  if(v===0&&Math.abs(y(v)-y(min))<15)continue;
+  const tint=v===64?'#b24f20':'#607684';stroke(a,y(v),z,y(v),v===64?tint:'#d8e5e6',v===64?1.5:1);
+  ctx.fillStyle=tint;ctx.fillText(String(v),a-6,y(v))
+ }
+ const labels=lo===1?[lo,Math.floor(hi/2),hi]:w>500?[lo,bound-16,bound,bound+16,hi]:[lo,bound,hi];
+ for(const t of labels){ctx.fillStyle='#456271';ctx.textAlign=t===lo?'left':t===hi?'right':'center';ctx.fillText(lo===1?num(t):signed(t-bound),x(t),b+18)}
+ for(const [f,color,width] of [[best,'#006d65',2.5],[old,'#756099',1.7]]){
+  ctx.strokeStyle=color;ctx.lineWidth=width;ctx.beginPath();
+  for(let t=lo;t<=hi;t++){if(t===lo)ctx.moveTo(x(t),y(f(t)));else ctx.lineTo(x(t),y(f(t)))}
+  ctx.stroke()
+ }
+ const t=+$('time').value;stroke(x(t),top,x(t),b,'#1d3e4d',1);
+ ctx.fillStyle='#006d65';ctx.beginPath();ctx.arc(x(t),y(best(t)),4.5,0,Math.PI*2);ctx.fill();
+}
+function draw(){
+ const t=+$('time').value,active=Math.max(0,Math.min(t-128,16));
+ chart();
+ const values=Array.from({length:16},(_,j)=>score(t,j)),peak=Math.max(1,...values.map(Math.abs));
+ let lead=values.slice(0,active).indexOf(best(t));
+ $('facts').textContent='Update '+num(t)+' · '+(t<=bound?'familiar':'new row '+(t-bound))+' · best of 16 '+fmt(best(t))+' bits · best of 2 '+fmt(old(t))+' bits'+(lead>=0?' · phase '+lead+' leads':' · warmup');
+ $('bars').replaceChildren();
+ values.forEach((v,j)=>{
+  const col=document.createElement('div'),isActive=j<active;
+  const age=(t-129-j)%16+1;col.className=(j===0||j===8?'old ':'')+(j===lead?'top':'');
+  col.innerHTML='<b>'+j+'</b><div class=rail><i class="'+(v<0?'loss':'')+'" style="height:'+Math.abs(v)*50/peak+'%"></i></div><b>'+(isActive?(Math.abs(v)<.05?0:v).toFixed(1):'—')+'</b><span>'+(isActive?age:'—')+'</span>';
+  col.title=isActive?'Phase '+j+' · started on row '+(t-age+1)+' · '+v.toFixed(5)+' bits':'No copy yet';
+  $('bars').append(col)
+ });
+}
+function focus(t){
+ if(t<bound-31)$('window').selectedIndex=1;
+ lo=$('window').selectedIndex?1:bound-31;hi=end;
+ $('time').min=lo;$('time').max=hi;$('time').value=Math.max(lo,Math.min(hi,t));draw()
+}
+function load(){
+ const stage=$('stage').value,key=$('direction').value,cut=$('cut').value;
+ tag=stage+'-'+key+'-'+cut;record=data.stages[stage].cases[tag];
+ base=trace(stage+'-'+key+'-prefix');tail=trace(tag);const r=record.current;bound=r.boundary;end=bound+32;
+ $('sentence').className=r.passed?'':'missed';
+ const hit=r.passed?'First alarm after '+r.delay+' new rows, at '+fmt(r.crossing)+' bits. Phase '+r.slot+' started on update '+num(r.birth)+' and scored '+r.age+' excerpts.':r.first?'Premature alarm at update '+r.first+'.':'Missed. Best gain '+fmt(r.highest_after)+' bits in the first 32 new rows.';
+ $('sentence').textContent=key+' · '+num(bound)+' familiar rows. '+hit+' Two-copy delay · '+delay(record.two)+'.';
+ $('fire').disabled=!r.first;
+ for(const b of document.querySelectorAll('#phase button'))b.classList.toggle('active',b.dataset.tag===tag);
+ for(const tr of $('cases').children)tr.classList.toggle('current',tr.dataset.tag===tag);
+ $('window').selectedIndex=0;
+ focus(r.first||high(bound+1,end))
+}
+function options(direction,cut=0){
+ const ids=Object.keys(data.stages[$('stage').value].cases),keys=[...new Set(ids.map(id=>id.split('-')[1]))];
+ $('direction').replaceChildren();for(const k of keys)add('direction',k,k);
+ if(keys.includes(direction))$('direction').value=direction;
+ $('cut').replaceChildren();const n=ids.length/keys.length;
+ for(let i=0;i<n;i++)add('cut',String(i),String(i));
+ $('cut').disabled=n===1;$('cut').value=String(Math.min(+cut,n-1));load()
+}
+function select(name,key,cut){$('stage').value=name;options(key,cut)}
+function tables(){
+ if(!data.stages.shifted){$('cuts').hidden=true;return}
+ const tr=document.createElement('tr');
+ for(const s of ['Cut',...Array.from({length:16},(_,i)=>i)]){const h=document.createElement('th');h.textContent=s;tr.append(h)}
+ $('phase').append(tr);
+ for(const key of ['SG','GS'])for(const [field,title] of [['two','2'],['current','16']]){
+  const r=document.createElement('tr');r.innerHTML='<td>'+key+' · '+title+'</td>';
+  for(let cut=0;cut<16;cut++){
+   const id='shifted-'+key+'-'+cut,s=data.stages.shifted.cases[id][field],cell=document.createElement('td'),b=document.createElement('button');
+   b.dataset.tag=id;b.textContent=delay(s);if(!s.passed)b.className='miss';
+   b.onclick=()=>select('shifted',key,cut);cell.append(b);r.append(cell)
+  }
+  $('phase').append(r)
+ }
+ for(const [name,stage] of Object.entries(data.stages))if(name!=='shifted'){
+  for(const [id,q] of Object.entries(stage.cases)){
+   const key=id.split('-')[1],tr=document.createElement('tr');tr.dataset.tag=id;
+   let i=0;for(const s of [title[name],key,delay(q.two),delay(q.current),fmt(q.current.highest_before),fmt(q.current.highest_after)]){
+    const cell=document.createElement('td');cell.textContent=s;
+    if(i===2||i===3)cell.className=(i===2?q.two:q.current).passed?'passed':'miss';
+    tr.append(cell);i++;
+   }
+   tr.tabIndex=0;tr.onclick=()=>select(name,key,0);tr.onkeydown=e=>{if(e.key==='Enter')tr.click()};$('cases').append(tr)
+  }
+ }
+}
+for(const k of Object.keys(data.stages))add('stage',title[k],k);
+$('stage').onchange=()=>options($('direction').value);$('direction').onchange=load;$('cut').onchange=load;
+$('time').oninput=draw;$('window').onchange=()=>{focus($('window').selectedIndex?+$('time').value:Math.max(bound-31,+$('time').value))};
+$('before').onclick=()=>focus(high(1,bound));$('after').onclick=()=>{$('window').selectedIndex=0;focus(high(bound+1,end))};
+$('fire').onclick=()=>{$('window').selectedIndex=0;focus(record.current.first)};
+$('chart').onpointerdown=e=>{const x=e.clientX-$('chart').getBoundingClientRect().left;$('time').value=Math.round(lo+(hi-lo)*(x-anchor)/(edge-anchor));draw()};
+window.onresize=draw;summary();tables();
+if(data.stages.confirm2791)select('confirm2791','GS',0);else options('GS');
+document.body.dataset.ready='yes';
+</script>
+</html>
