@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Which inputs deserve the channel? · Column 21</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#14313b;--light:#4e666e;--line:#ccdcd8;--teal:#00614d;--mint:#e3f5ed;--blue:#204f89;--orange:#94461c}
+body{background:#f3f5f1;color:var(--ink);font:15px/1.5 system-ui,sans-serif;margin:0}
+main{max-width:1010px;padding:28px 20px;margin:auto}
+header,.flex{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header{justify-content:space-between}
+.eyebrow{font:600 12px/1.5 ui-monospace,monospace;color:var(--teal);text-transform:uppercase;letter-spacing:.08em}
+section{margin:17px 0;background:white;border:1px solid var(--line);border-radius:16px;padding:22px}
+h1,h2,h3{line-height:1.14;letter-spacing:-.035em;margin:9px 0}
+h1{font-size:clamp(30px,4vw,44px)}h2{font-size:clamp(21px,3vw,27px)}h3{font-size:19px;margin-top:17px}
+p{margin:9px 0;max-width:88ch}small,.note,footer{font-size:14px;color:var(--light)}
+label{display:flex;gap:7px;align-items:center}button,select{font:inherit;cursor:pointer;color:var(--ink);background:white;min-height:37px;padding:5px 9px;border-radius:8px;border:1px solid #9baea9}
+button:hover,select:hover{border-color:var(--teal)}button[aria-pressed=true]{background:var(--teal);color:white;border-color:var(--teal)}
+:focus-visible{outline:3px solid #c06618;outline-offset:3px}
+.flex{margin:16px 0}.arm{padding:10px 13px;border-radius:10px;background:#f1f5f5}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:14px 0}
+.stage{border:1px solid var(--line);border-radius:11px;padding:15px}
+.stage strong{display:block;font-size:21px;margin:3px 0 8px}
+.stage span{display:block;font-size:13px;margin:4px 0}
+.stage.on{border-color:var(--teal)}.stage.on b{color:var(--teal)}
+.bar{height:9px;border-radius:5px;background:#e0e7e7;overflow:hidden;margin:4px 0 9px}
+.bar i{display:block;background:var(--blue);height:100%}.bar.credit i{background:var(--teal)}
+.on{background:var(--mint)}.callout{padding:13px 15px;background:#edf3f9;border-radius:9px;margin:16px 0}
+.deep{color:var(--teal);font-weight:600}.warning{color:var(--orange);font-weight:600}
+table{border-collapse:collapse;table-layout:fixed;width:100%;font-size:14px}
+th,td{padding:8px 5px;text-align:right;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+th{font-weight:500;color:var(--light)}th:first-child,td:first-child{text-align:left}
+.wide th:first-child{width:24%}
+summary{cursor:pointer;color:var(--teal);font-weight:600}details{margin:17px 0 3px}
+@media(max-width:730px){
+ main{padding:19px 12px}section{padding:14px}.grid{gap:7px}.stage{padding:9px}
+ button,select{font-size:14px;padding:5px 7px}.stage strong{font-size:17px}
+ th,td{font-size:13px;padding:7px 3px}.arm{padding:9px}
+}
+@media(max-width:520px){
+ body{font-size:14px}.eyebrow{font-size:11px}.grid{grid-template-columns:1fr}
+ .stage{display:grid;grid-template-columns:1fr 1fr;gap:4px 8px}.stage>b,.stage>strong{font-size:15px;margin:0}
+ .stage span{font-size:12px}.bar{margin:3px 0 5px}.flex{gap:7px}.note,small,footer{font-size:13px}
+ section{padding:14px 10px}th,td{font-size:12px;padding:7px 2px}
+}
+</style></head>
+<body><main>
+<header><div class="eyebrow">KintaroAI · Column 21 · 27 Dec 2026</div><button id="reset">Reset</button></header>
+<h1>Which inputs deserve the channel?</h1>
+<p>The sender sees three tiles. Left and right can block movement. Top is unrelated. Only one symbol can travel before the command. The sender tries three ways of choosing what to encode and receives a single bit for each correct or incorrect move prediction.</p>
+<section>
+<div class="eyebrow">01 · The first 192 messages</div>
+<h2>Where should the credit go?</h2>
+<div class="flex arm">
+<label>Receiver <select id="mode"><option value="1">Fresh each time</option><option value="0">Continuous</option></select></label>
+<label>IDs <select id="capacity"><option>2</option><option selected>4</option></select></label>
+<label>Seed <select id="seed"><option>0</option><option>1</option></select></label>
+</div>
+<p>Each gate gets 64 trials. Blue shows the actual number of correct moves. Green shows the credit received. Reassign those same scores to different gates to test whether knowing which gate earned each score matters.</p>
+<div class="flex"><label>Credit order <select id="credit"></select></label><button id="next">Next assignment</button></div>
+<div id="gates" class="grid"></div>
+<div id="winner" class="callout" aria-live="polite"></div>
+<details><summary>What each learner knows</summary>
+<p>Each gate sees one input for two symbols or two inputs for four symbols. It learns prototypes in the order it discovers them. A symbol names a prototype. No shared dictionary assigns meanings.</p>
+<p>The receiver restores both walls from the symbol, gets the command and predicts Move or Stay. The simulator then reveals its targets to the receiver. Only movement correctness returns to the sender. After three sweeps the gate with the highest credited score keeps sending for 13 more sweeps. Ties go to the earliest trial.</p>
+<p>The fresh receiver clears its counts on each new trial and after gate selection. The continuous receiver keeps all counts. Both see the same number of episodes. Neither is told which gate sends a message.</p>
+</details>
+</section>
+<section>
+<div class="eyebrow">02 · The next 832 messages</div>
+<h2>Which predictions change for the wrong reason?</h2>
+<div class="flex"><span>Freeze after sweep</span><button data-sweep="4">4</button><button data-sweep="8">8</button><button data-sweep="16">16</button></div>
+<table class="wide"><thead><tr><th>Credit</th><th>Moves</th><th>Pairs</th><th>Asked flip</th><th>Other flip</th><th>Top flip</th></tr></thead><tbody id="scores"></tbody></table>
+<p class="note">Moves and pairs are accuracies over 64 commands. For each flip column, change only the named sender input and count how often the predicted move changes. Asked means the neighbor on the commanded side. Both other and top should stay at zero. The mean equally weights all six assignments, including the real one. Unfiltered uses all three tiles without a gate or feedback.</p>
+<p id="contrast" class="callout"></p>
+<h3>Inspect the selected gate</h3>
+<div class="flex">
+<label>Left <select id="left"><option value="0">Open</option><option value="1" selected>Wall</option></select></label>
+<label>Right <select id="right"><option value="0">Open</option><option value="1">Wall</option></select></label>
+<label>Top <select id="top"><option value="0">Open</option><option value="1">Wall</option></select></label>
+<label>Command <select id="side"><option value="0">Left</option><option value="1" selected>Right</option></select></label>
+</div>
+<table class="wide"><thead><tr><th>Substitute</th><th>Sent ID</th><th>Left read</th><th>Right read</th><th>Move vote</th><th>Answer</th></tr></thead><tbody id="changes"></tbody></table>
+<p class="note">The original board and command stay fixed. Only the message changes. Move vote is the number of past moves minus stays for that ID and command. A tie predicts Move. Orange indicates an answer that changed after replacing the message.</p>
+</section>
+<section>
+<div class="eyebrow">03 · All runs after 16 sweeps</div>
+<h2>Does the same receiver keep working?</h2>
+<table class="wide"><thead><tr><th>Receiver</th><th>IDs</th><th>Seed</th><th>Real</th><th>Mean</th><th>Other flip</th><th>Top flip</th></tr></thead><tbody id="all"></tbody></table>
+<p class="note">Real and mean show move accuracy with the real credit assignment and with a random one. Flip columns use real credit. Each run gets 1,024 messages. Feedback ends after the first 192.</p>
+</section>
+<footer>These tiny cells try every subset of the prescribed size. Every local input appears in training. Eight full layouts are held out. The experiment tests credit for allocating a channel with clean feedback.</footer>
+</main>
+<script>
+'use strict';
+const data=__RESULTS__;
+const el=x=>document.getElementById(x),val=x=>Number(el(x).value);
+const pct=x=>Number((100*x/64).toFixed(1))+'%';
+const gate=t=>t.axes.map(i=>['Left','Right','Top'][i]).join(' + ');
+const row=(cells,on=false)=>'<tr'+(on?' class="on"':'')+'>'+cells.map(c=>'<td>'+c+'</td>').join('')+'</tr>';
+const metric=c=>[c.scores.clean.moves,c.scores.clean.pair,...['requested','other','top'].map(k=>c.scores[k].flips)];
+const average=arr=>arr[0].map((_,i)=>arr.reduce((sum,v)=>sum+v[i],0)/arr.length);
+const check=(run,idx,time)=>run.arms[run.credits[idx].winner].checks.find(c=>c.sweep===time);
+const mean=(r,t)=>average(r.credits.map((_,i)=>metric(check(r,i,t))));
+const bar=(text,n,kind)=>'<div><span>'+text+' '+n+'/64</span><div class="bar '+kind+'"><i style="width:'+n*100/64+'%"></i></div></div>';
+let sweep=16;
+function render(){
+ const k=val('capacity'),seed=val('seed'),reset=Boolean(val('mode')),assignment=val('credit');
+ const run=data.runs.find(r=>r.reset===reset&&r.capacity===k&&r.seed===seed);
+ const baseline=data.baseline.find(r=>r.capacity===k&&r.seed===seed).checks.find(c=>c.sweep===sweep);
+ const credit=run.credits[assignment],trials=run.trials;
+ const scores=credit.order.map(i=>trials[i].correct);
+ const winner=gate(trials[credit.winner]),tie=scores.filter(x=>x===Math.max(...scores)).length>1;
+ el('gates').innerHTML=trials.map((t,i)=>'<div class="stage '+(i===credit.winner?'on':'')+'"><b>Gate '+(i+1)+(i===credit.winner?' · Chosen':'')+'</b><strong>'+gate(t)+'</strong>'+bar('Actual',t.correct,'')+bar('Credit',scores[i],'credit')+'</div>').join('');
+ el('winner').textContent=winner+' wins with '+scores[credit.winner]+' credited successes.'+(tie?' The earliest gate wins the tie.':'')+' The receiver '+(reset?'clears its votes before deployment.':'keeps its votes from all three trials.');
+ document.querySelectorAll('[data-sweep]').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.sweep)===sweep)));
+ const frozen=check(run,assignment,sweep),real=metric(check(run,0,sweep)),avg=mean(run,sweep);
+ el('scores').innerHTML=[['Selected',metric(frozen)],['Real',real],['Mean',avg],['Unfiltered',metric(baseline)]].map(([label,items],i)=>row([label,...items.map(pct)],!i)).join('');
+ el('contrast').textContent='With real credit, '+gate(trials[run.credits[0].winner])+' gives '+real[0]+'/64 correct moves at sweep '+sweep+'. Uniformly reassigning those same three scores gives '+pct(avg[0])+' on average. The move ceiling here is '+pct(32+8*k)+'.';
+ const a=val('left'),b=val('right'),top=val('top'),side=val('side');
+ const record=(w,u)=>frozen.rows[data.held.findIndex(x=>x[1]===u)*4+w];
+ const w=2*a+b,original=record(w,top),wall=t=>t?'Wall':'Open';
+ el('changes').innerHTML=[['Original',original],['Asked',record(w^(2-side),top)],['Other',record(w^(1+side),top)],['Top',record(w,1-top)]].map(([label,r],i)=>{
+  const delta=frozen.receiver.votes[r.symbol][2+side],move=r.moves[side];
+  return row([label,r.symbol,...r.restored.map(wall),(delta>0?'+':'')+delta,'<span class="'+(move!==original.moves[side]?'warning':'')+'">'+(move?'Move':'Stay')+'</span>'],i===0);
+ }).join('');
+ el('all').innerHTML=data.runs.map(r=>{
+  const values=metric(check(r,0,16));
+  return row([r.reset?'Fresh':'Continuous',r.capacity,r.seed,pct(values[0]),pct(mean(r,16)[0]),pct(values[3]),pct(values[4])],r===run);
+ }).join('');
+}
+data.runs[0].credits.forEach(({order},i)=>el('credit').appendChild(new Option(order.map(x=>x+1).join(' · ')+(!i?' (real)':''),i)));
+el('next').onclick=()=>{el('credit').value=(val('credit')+1)%6;render()};
+document.querySelectorAll('[data-sweep]').forEach(b=>b.onclick=()=>{sweep=Number(b.dataset.sweep);render()});
+document.querySelectorAll('select').forEach(e=>e.addEventListener('input',render));
+el('reset').onclick=()=>{
+ for(const [name,v] of Object.entries({mode:1,capacity:4,seed:0,credit:0,left:1,right:0,top:0,side:1}))el(name).value=v;
+ sweep=16;render();
+};
+el('reset').click();
+</script></body></html>
