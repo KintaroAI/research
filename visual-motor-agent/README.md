@@ -9,7 +9,9 @@ Plan: [`../visual_motor_learning_plan.md`](../visual_motor_learning_plan.md) · 
 [`ARCHITECTURE.md`](ARCHITECTURE.md) · The model as built: [`ARCHITECTURE_REVIEW.md`](ARCHITECTURE_REVIEW.md) ·
 How to work here: [`CLAUDE.md`](CLAUDE.md) · Options, tools and pitfalls by line of work: [`notes/`](notes/)
 
-## Current state (2026-12-26)
+## Current state (2026-12-27)
+
+[vm-00482](00482-vision-drift/README.md) · Running. Test the same frozen predictor with visual weights from before and after cursor training.
 
 [vm-00481](00481-second-rule/README.md) continues the centered adapter from vm480, teaching A a vertical reversal after B learned the horizontal one. The adapter learned a second reversal by update 338 and kept the first without replay, reaching 99.87% joint accuracy on 28,118 conflicts. Across 2,000 A-only updates, B kept all 34 solves while its horizontal score margins fell by 78–80%. A gained 45 solves. [Inspect decisions](/home/user/data/research/visual-motor-agent/exp_00481/comparison.html) · [Watch the loop](/home/user/data/research/visual-motor-agent/exp_00481/videos/forecast.mp4).
 
@@ -1392,3 +1394,4 @@ takes up first, after the measures.
 | [00479](00479-equal-lamps/README.md) | Can the adapter distinguish equally bright control patterns? (task 00494). | Complete (2026-12-26, `exp/vm-00479`) | With equally bright lamp patterns the adapter applied reversed controls in both modes. Joint accuracy fell from 99.88% to zero on 14,032 conflicts. Every weight matched vm478 over 2,000 B-only updates. Supplying the correct mappings gave 99.81% joint accuracy. |
 | [00480](00480-centered-lamps/README.md) | Does subtracting mean lamp brightness preserve both command mappings? (task 00495). | Complete (2026-12-26, `exp/vm-00480`) | Subtracting mean lamp brightness raised joint movement accuracy from zero to 99.81% on 14,032 conflicts and restored all 45 original maze solves. In 2,000 B-only updates it kept A unchanged at the command level and learned the B reversal by update 486. Both planners matched their correct-mapping references. |
 | [00481](00481-second-rule/README.md) | Can the adapter learn a vertical reversal while retaining the horizontal one? (task 00496). | Complete (2026-12-26, `exp/vm-00481`) | The adapter learned a second reversal by update 338 and kept the first without replay, reaching 99.87% joint accuracy on 28,118 conflicts. Across 2,000 A-only updates, B kept all 34 solves while its horizontal score margins fell by 78–80%. A gained 45 solves. |
+| [00482](00482-vision-drift/README.md) | Can changing vision alone break a frozen predictor? (task 00497). | Running (2026-12-27) | Test the same frozen predictor with visual weights from before and after cursor training. |
