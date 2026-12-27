@@ -1,0 +1,50 @@
+{
+  "P1": {
+    "id": "F89",
+    "plan": "llm-fundamentals/tasks/00076-parent-returns.md",
+    "revision": "d69a412c31aceca2ad232bb01218d4a1065665be",
+    "report": "llm-fundamentals/00089-parent-returns/README.md"
+  },
+  "P2": {
+    "id": "C26",
+    "plan": "column/tasks/00017-short-duels.md",
+    "revision": "b6e19e119c66ca51c77ec9bf6c3c9221be49104d",
+    "report": "column/00026-short-duels/README.md"
+  },
+  "P3": {
+    "id": "S32",
+    "plan": "thalamus-sorter/tasks/00006-refuse-links.md",
+    "revision": "dd874fbe4cd5ec59a79fd2f62cdc5fe0cd411b7a",
+    "report": "thalamus-sorter/00032-refuse-links/README.md"
+  },
+  "P4": {
+    "id": "V482",
+    "plan": "visual-motor-agent/tasks/00497-vision-drift.md",
+    "revision": "37378d48f9a90c98b87e31e2ca56c3e3d7149f2c",
+    "report": "visual-motor-agent/00482-vision-drift/README.md"
+  },
+  "P5": {
+    "id": "S34",
+    "plan": "thalamus-sorter/tasks/00008-cue-motion.md",
+    "revision": "8550ff0a05f99e3f4f0976b240474910ddd31ace",
+    "report": "thalamus-sorter/00034-cue-motion/README.md"
+  },
+  "P6": {
+    "id": "V484",
+    "plan": "visual-motor-agent/tasks/00499-visual-choice.md",
+    "revision": "8575096d9523952d9801c30fd4dc1be32b706b29",
+    "report": "visual-motor-agent/00484-visual-choice/README.md"
+  },
+  "P7": {
+    "id": "F93",
+    "plan": "llm-fundamentals/tasks/00080-accumulated-error.md",
+    "revision": "ecc51a43f822138f7834227b3e35a6bf5f8bc5aa",
+    "report": "llm-fundamentals/00093-accumulated-error/README.md"
+  },
+  "P8": {
+    "id": "C30",
+    "plan": "column/tasks/00021-first-conflict.md",
+    "revision": "6c2cb1f6167d7717e7603ced6e2927cc781b5720",
+    "report": "column/00030-first-conflict/README.md"
+  }
+}
