@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Which cells answer? · Column 27</title>
+<style>
+:root{color-scheme:light;--ink:#132e39;--slate:#506871;--line:#cfdbd9;--teal:#007464;--red:#ad3b24;--sand:#b77b1e}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:#f3f6f4;font:16px/1.45 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1080px;margin:auto;padding:32px 22px 64px}h1,h2,h3,p{margin:0}h1{font:normal clamp(34px,5vw,56px)/1.1 Georgia,serif;letter-spacing:-1.6px;margin:8px 0 14px}
+h2{font-size:21px;line-height:1.25}h3{font-size:17px}.tag{letter-spacing:2px;text-transform:uppercase;font-weight:800;color:var(--teal);font-size:12px}
+small,.note{font-size:14px;color:var(--slate)}.note{margin-top:9px}section,details{padding:20px;border-radius:14px;border:1px solid var(--line);background:white;margin-top:16px}
+.flex,.pick,.legend,.between{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.between{justify-content:space-between}.pick{margin-top:22px}
+label{display:flex;flex-direction:column;color:var(--slate);font-size:13px;font-weight:650;gap:3px}
+select,button{background:white;color:var(--ink);border-radius:7px;font:600 14px/1.3 system-ui,sans-serif;padding:8px 11px;border:1px solid #a5b9b7;cursor:pointer}
+button:hover,select:hover{background:#e8f4f0}select:focus,button:focus-visible,input:focus{outline:2px solid var(--teal);outline-offset:2px}
+.good{color:var(--teal)}.bad{color:var(--red)}.legend{gap:14px;margin:15px 0 10px;color:var(--slate);font-size:13px}.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:16px}
+article{background:#f4f7f6;border-radius:9px;padding:15px}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px}.metrics b{font-size:27px;display:block;line-height:1.2;letter-spacing:-.8px}
+.metrics span{font-size:13px;color:var(--slate);line-height:1.28;display:block;margin-top:4px}
+.metrics div{border-left:2px solid #cbdbd6;padding-left:10px}canvas{display:block;width:100%;height:45px;margin:8px 0;cursor:crosshair}
+.track{display:grid;grid-template-columns:98px minmax(0,1fr);align-items:center;font-size:14px}input[type=range]{margin:0;width:100%;accent-color:var(--teal)}
+#point{font-weight:750;font-size:17px}.read{font-size:14px;margin-top:12px;border-top:1px solid var(--line);padding-top:10px}
+#jumps{margin-top:14px;gap:6px}#jumps button{font-size:13px;padding:7px 10px}
+table{border-collapse:collapse;font-size:14px;width:100%;margin-top:10px}th,td{text-align:right;padding:6px 4px;border-bottom:1px solid var(--line)}th{font-size:13px;color:var(--slate)}th:first-child,td:first-child{text-align:left}
+tr.lead td{background:#d8eee7;font-weight:700}td .truth{color:var(--teal);margin-left:4px}summary{cursor:pointer;font-weight:700}.scroll{overflow:auto;max-width:100%}
+@media(max-width:780px){.cards{grid-template-columns:minmax(0,1fr)}main{padding:22px 12px 38px}section,details{padding:14px}article{padding:12px}.track{display:block}canvas{margin:4px 0 9px}.legend{gap:8px}.metrics b{font-size:23px}}
+@media(max-width:445px){.metrics{gap:5px}.metrics div{padding-left:6px}th,td{padding:5px 2px;font-size:12px}.pick label{flex:1 1 40%}.pick select{width:100%;padding:7px}section,details{padding:10px}article{padding:9px}}
+</style>
+<main>
+<div class="tag">Column 27 &nbsp; / &nbsp; Sparse local learning</div>
+<h1>The right cells can still wait.</h1>
+<p>When A comes first, cells 1 and 2 supply an AND. When B comes first, cells 3 and 4 supply a NAND. The order of E and F mimics the useful cue until scene 1,280. Can a preference for repeated agreement help when that shortcut ends?</p>
+<p class="note" id="verdict"></p>
+<div class="pick">
+<label>Early shortcut<select id="scenario"></select></label>
+<label>Seed<select id="seed"><option>0</option><option>1</option></select></label>
+<label>Input 2<select id="hidden"><option value="0">Visible</option><option value="1">Replaced by hidden bit</option></select></label>
+<label>Bad feedback<select id="dose"></select></label>
+</div>
+<section>
+<div class="between"><h2>Did the right cue take over?</h2><strong id="status"></strong></div>
+<p class="note" id="condition"></p>
+<div class="cards" id="totals"></div>
+<p class="note">First counts scenes from the end of the shortcut to the next prediction through A/B. Stable counts updates from that boundary until the right cue and tables stay selected. Stability can precede the first prediction by one. A zero means the network was ready by the boundary.</p>
+</section>
+<section>
+<div class="between"><h2>Follow the switch</h2><select id="zoom" aria-label="Timeline interval"><option value="1281">Final 512</option><option value="1">All 1,792</option></select></div>
+<div class="legend"><span><i style="background:#007464"></i>A/B</span><span><i style="background:#b77b1e"></i>E/F</span><span><i style="background:#9baab0"></i>Other cue</span><span><i style="background:#ad3b24"></i>Mistake</span></div>
+<div class="track"><b>Duel</b><canvas id="cv0" aria-label="Duel cue and mistakes"></canvas><b>Agreement</b><canvas id="cv1" aria-label="Agreement cue and mistakes"></canvas><span></span><input type="range" id="range" aria-label="Scene" min="1281" max="1792" value="1393"></div>
+<div class="between" style="margin-top:12px"><div id="point"></div><div class="flex"><button id="prev">← Previous</button><button id="next">Next →</button></div></div>
+<div class="flex" id="jumps"></div>
+<div class="cards" id="details"></div>
+<p class="note">The upper band shows which cue actually answered. The A/B pairs below it show who would answer under A/B, even while a different cue leads. Read all three choices before the scene's feedback. Each method gets the same flipped bits.</p>
+</section>
+<section>
+<div class="between"><h2>Which local pair looks best?</h2><select id="snapshot" aria-label="Patch evidence time"><option value="shift">After 1,280 updates</option><option value="first">Before first A/B after shift</option></select></div>
+<p class="note" id="scope"></p>
+<p class="note">For each patch, read <b>zero votes / one votes</b>. The highlighted row leads. The star marks the true pair. Compare the tables to see how an earlier choice changes who collects evidence.</p>
+<div class="cards" id="votes"></div>
+<p class="note">Duel favors more patches with a clear majority, then more observations. Agreement first tries the ten rules using both bits. Each patch earns (matching votes + 1) / (total votes + 2). The score is the best average over four equally likely patches, shown here for both methods. Only Agreement uses it. A missing patch earns 50%. Prediction still uses the observed majority or the direction's overall vote.</p>
+</section>
+<details>
+<summary>Communication, mistakes and active banks</summary>
+<div id="costs"></div>
+<p class="note">A/B errors in pair choice count the selected direction only when A/B predicts. A hidden direction should be empty. Incomplete includes missing or tied entries and rules that ignore an input. These counts can overlap. Agreement recomputes a score after each surviving receiver update, with ten candidate rules per score. Each method uses at most eight two-bit pair messages and one external feedback bit per scene.</p>
+</details>
+</main>
+<script>
+"use strict";
+const data=__RESULTS__;
+const el=id=>document.getElementById(id),num=n=>n==null?'—':n.toLocaleString('en-US'),pair=p=>!p||p==='..'?'empty':p[0]+'+'+p[1];
+const options=(id,values)=>el(id).innerHTML=values.map(([key,text])=>'<option value="'+key+'">'+text+'</option>').join('');
+options('scenario',[['alias','Perfect'],['original','7 in 8']].filter(([k])=>data.runs.some(r=>r.case===k)));
+options('dose',[...new Set(data.runs.map(r=>r.dose))].map(d=>[d,d?d+' flips':'Clean']));
+const titles=['Duel','Agreement'],g=data.gates;
+el('verdict').textContent=['original','shortcut','confirm'].map((k,i)=>['7 in 8','Perfect shortcut','36 flips'][i]+' '+(g[k]?(g[k].passed?'passed':'failed'):'skipped')).join('   ·   ');
+let rows,trial,scene;
+function metric(n,label){return '<div><b>'+num(n)+'</b><span>'+label+'</span></div>'}
+function change(){
+ const idx=data.runs.findIndex(r=>r.case===el('scenario').value&&r.seed===+el('seed').value&&+r.hidden===+el('hidden').value&&r.dose===+el('dose').value);
+ rows=data.runs.slice(idx,idx+2);trial=data.pairs[idx/2];
+ const r=rows[1], label=el('status');
+ label.textContent=trial.passed?'Pair passed':'Pair failed';
+ label.className=trial.passed?'good':'bad';
+ el('condition').textContent=(trial.deadline?'Deadline +'+trial.deadline+' updates. ':'No timing cutoff. ')+(r.hidden?'The A-first answer uses one fresh hidden bit. Its clean accuracy ceiling is 75%. ':'Both answers can be predicted perfectly. ')+(trial.faster===null?'No matched E/F start. ':'Both started the shift on E/F. ')+(trial.deadline&&r.dose<36?'The full stage also requires fewer final errors across all four cases at each feedback level.':'');
+ el('totals').innerHTML=rows.map((r,j)=>'<article><h3>'+titles[j]+'</h3><div class="metrics">'+metric(r.first_ab===null?null:r.first_ab-1280,'First A/B')+metric(r.recovery,'Stable')+metric(r.tail,'Errors in 512')+'</div><p class="read">At the shift, '+r.at_shift+' leads. A/B uses '+r.parents.map(b=>pair(b.pair)).join(' and ')+'.</p></article>').join('');
+ const actions=[['Start of shift',1281],['Duel first A/B',rows[0].first_ab],['Agreement first A/B',r.first_ab],['Agreement stable',r.stable]];
+ el('jumps').innerHTML='';
+ for(const [title,t] of actions)if(t!==null){
+  const b=document.createElement('button');b.textContent=title;b.onclick=()=>{if(t<1281)el('zoom').value='1';move(t)};el('jumps').append(b);
+ }
+ const stats=[['Total mistakes',r=>r.errors],['First stable update',r=>r.stable],['A/B sole cue at',r=>r.unique],['E/F retired at',r=>r.retired],['Duel promotions',r=>r.promotions],['Other cue promoted',r=>r.wrong_promotions],['A/B predictions',r=>r.spatial.predictions],['Wrong pair',r=>r.spatial.wrong],['Incomplete',r=>r.spatial.incomplete],['Pair messages',r=>r.costs.pairs],['Extra scores',r=>r.spatial.evaluations]];
+ el('costs').innerHTML='<table><thead><tr><th>All scenes</th><th>Duel</th><th>Agreement</th></tr></thead><tbody>'+stats.map(([k,f])=>'<tr><td>'+k+'</td>'+rows.map(r=>'<td>'+num(f(r))+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
+ showVotes();move(r.first_ab||1281);
+}
+function renderTrack(r,j){
+ const start=+el('zoom').value,cv=el('cv'+j),w=cv.width=2*cv.clientWidth,h=cv.height=90,ctx=cv.getContext('2d'),dx=w/(1793-start);
+ for(let t=start;t<=1792;t++){
+  const x=(t-start)*dx,c=r.history.leader.slice(2*t-2,2*t);
+  ctx.fillStyle=c==='AB'?'#007464':c==='EF'?'#b77b1e':'#9baab0';ctx.fillRect(x,10,Math.ceil(dx),42);
+  if(r.history.hits[t-1]==='0'){ctx.fillStyle='#ad3b24';ctx.fillRect(x,60,Math.ceil(dx),21)}
+ }
+ const x=(scene-start+.5)*dx;ctx.fillStyle='#fff';ctx.fillRect(x-4,0,8,h);ctx.fillStyle='#132e39';ctx.fillRect(x-2,0,4,h);
+}
+function move(t){
+ const start=+el('zoom').value;
+ scene=Math.min(1792,Math.max(start,+t));el('range').min=start;el('range').value=scene;
+ el('point').textContent='Scene '+num(scene)+(scene>1280?'  (+'+(scene-1280)+')':'');
+ el('details').innerHTML=rows.map((r,j)=>{
+  const i=scene-1,h=r.history,c=h.leader.slice(2*i,2*i+2),ab=i?h.ab.slice(4*i-4,4*i):'5656',other=h.secondary.slice(2*i,2*i+2);
+  const answer=h.hits[i]==='1'?'correct':'error',flipped=h.feedback[i]!==h.hits[i];
+  const msg={p:other+' took over after its second win.',w:other+' earned a win.',l:other+' lost a disagreement.',r:'Rank decided the next cue.',h:'The incumbent held.'}[h.events[i]];
+  return '<article><h3>'+titles[j]+'</h3><p class="read" id="info'+j+'">'+c+' · '+answer+' · A first '+pair(ab.slice(0,2))+' · B first '+pair(ab.slice(2))+'</p><p class="note">'+(flipped?'Feedback flipped. ':'')+msg+' '+h.traffic[i]+' pair messages.</p></article>';
+ }).join('');
+ rows.forEach(renderTrack);
+}
+const rules=Array.from({length:16},(_,i)=>i.toString(2).padStart(4,'0')).filter(f=>(f[0]!==f[1]||f[2]!==f[3])&&(f[0]!==f[2]||f[1]!==f[3]));
+function score(c){return Math.max(...rules.map(f=>c.reduce((s,v,i)=>s+(1+v[+f[i]])/(2+v[0]+v[1]),0)/4))}
+function showVotes(){
+ const k=el('snapshot').value;
+ el('scope').textContent=rows[0].hidden?'Showing the visible B-first direction. Cells 3 and 4 are correct.':'Showing the A-first direction. Cells 1 and 2 are correct.';
+ el('votes').innerHTML=rows.map((r,j)=>{
+  const q=r.spatial.snapshots[k],t=k==='first'?r.first_ab-1:1280;
+  if(!q)return '<article>No A/B prediction after the shift</article>';
+  const entries=Object.entries(q.counts).sort(([a,c],[b,d])=>score(d)-score(c)||b.localeCompare(a));
+  return '<article><h3>'+titles[j]+'</h3><small>After '+num(t)+' updates</small><div class="scroll"><table><thead><tr><th>Pair</th><th>00</th><th>01</th><th>10</th><th>11</th><th>Score</th></tr></thead><tbody>'+entries.map(([p,c])=>'<tr class="'+(q.lead===p?'lead':'')+'"><td>'+pair(p)+(q.truth===p?'<span class="truth">★</span>':'')+'</td>'+c.map(z=>'<td>'+z.join('/')+'</td>').join('')+'<td>'+(100*score(c)).toFixed(1)+'%</td></tr>').join('')+'</tbody></table></div></article>';
+ }).join('');
+}
+for(const id of ['scenario','seed','hidden','dose'])el(id).onchange=change;
+el('range').oninput=e=>move(e.target.value);
+el('prev').onclick=()=>move(scene-1);el('next').onclick=()=>move(scene+1);
+el('zoom').onchange=()=>move(scene);el('snapshot').onchange=showVotes;
+for(const j of [0,1])el('cv'+j).onclick=e=>{const m=+el('zoom').value;move(m+Math.floor((1793-m)*e.offsetX/e.currentTarget.clientWidth))};
+window.addEventListener('resize',()=>rows.forEach(renderTrack));change();
+</script>
+</html>

@@ -1,6 +1,6 @@
 # column
 
-**Current · 2026-12-27** · [c/00027](00027-local-agreement/README.md) · Running. Rank input pairs by repeated agreement on four patches. Keep the same sparse budget for challengers.
+**Current · 2026-12-27** · [c/00027](00027-local-agreement/README.md) · Complete. The right inputs were available sooner but the wrong cue still won. Both clean shortcut runs missed the deadline.
 Self-organizing competitive categorization cell — a cortical minicolumn model.
 
 ## What
@@ -267,7 +267,7 @@ Pure CPU, PyTorch. ~5,000 steps/s for instantaneous and streaming.
 | [00024](00024-sparse-discovery/README.md) | Can sparse competition find the right branch? | Complete · A challenger let the correct rule take over in 1–4 observations when an early shortcut broke. Greedy needed 35–296. |
 | [00025](00025-noisy-feedback/README.md) | Can a receiver survive bad feedback? | Complete · After 18 false bits, immediate rejection destroyed every receiver. Local votes survived at the cost of slower recovery. |
 | [00026](00026-short-duels/README.md) | Can a prediction change before retiring a connection? | Complete · Short contests helped select the cue. Two clean runs missed the 64-scene recovery limit because the right cue still chose the wrong inputs. |
-| [00027](00027-local-agreement/README.md) | Which local inputs earned the right to predict? | Running · Rank input pairs by repeated agreement on four patches. Keep the same sparse budget for challengers. |
+| [00027](00027-local-agreement/README.md) | Can repeated agreement reveal the right cells sooner? | Complete · The right inputs were available sooner but the wrong cue still won. Both clean shortcut runs missed the deadline. |
 
 ## Repository structure
 

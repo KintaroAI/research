@@ -1,6 +1,6 @@
 # Column
 
-Latest check (2026-12-27) · c/00027 · Running. Rank input pairs by repeated agreement on four patches. Keep the same sparse budget for challengers.
+Latest check (2026-12-27) · c/00027 · Complete. The right inputs were available sooner but the wrong cue still won. Both clean shortcut runs missed the deadline.
 Self-organizing competitive categorization cell — a cortical minicolumn model.
 
 ## Repository Structure
