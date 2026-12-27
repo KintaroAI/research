@@ -2,6 +2,8 @@
 
 **Date** 2026-12-27
 
+**Status** Complete. See the [results](../00032-refuse-links/README.md).
+
 **Experiment** [ts-00032](../00032-refuse-links/README.md)
 
 ## Question

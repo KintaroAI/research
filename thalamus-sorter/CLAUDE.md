@@ -6,7 +6,7 @@ Topographic map formation via temporal correlation — neurons that fire togethe
 
 - **`dev/`** — Active development (work here)
 - **`NNNNN-experiment-name/`** — Archived experiment snapshots with README documenting results
-- Experiments use `ts-NNNNN` naming. Latest · ts-00032 · Running. Can a receiver refuse to connect when no sender predicts its outcome?
+- Experiments use `ts-NNNNN` naming. Latest · ts-00032 · Complete. Receivers rejected 126/128 false links on the original tasks. A shared rhythm fooled all 64 in a separate test.
 
 ## Setup & Run
 

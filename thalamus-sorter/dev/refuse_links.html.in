@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Should this receiver connect? · ts-00032</title>
+<style>
+:root{--ink:#173337;--accent:#006b61;--sea:#dcefe9;--rust:#963d18;--sand:#fce6d8;--light:#eef2f3;--line:#d5dfe2;--muted:#455f67;--mono:ui-monospace,'Liberation Mono',monospace}
+*{box-sizing:border-box}body{margin:0;background:#f2f5f6;font:15px/1.5 system-ui,sans-serif;color:var(--ink)}
+main{max-width:1090px;padding:32px 22px;margin:auto}header,.bar,.actions,.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}header,.bar{justify-content:space-between}
+h1,h2,h3{line-height:1.12;letter-spacing:-.023em;margin:9px 0}h1{font-size:clamp(28px,4vw,44px)}h2{font-size:clamp(21px,3vw,28px)}h3{font-size:18px}
+p{max-width:96ch;margin:11px 0}section{padding:22px;background:white;border:1px solid var(--line);border-radius:16px;margin:18px 0}
+.note,footer,small{color:var(--muted);font-size:14px}
+.eyebrow{color:var(--accent);font:600 12px/1.4 var(--mono);letter-spacing:.1em;text-transform:uppercase}
+button,select{font:inherit;color:inherit;background:white;border:1px solid #91a4a8;padding:7px 11px;min-height:37px;border-radius:8px;cursor:pointer}
+button:hover,select:hover{border-color:var(--accent)}button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:white}
+:focus-visible{outline:3px solid #bc691a;outline-offset:2px}
+table{width:100%;text-align:right;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
+th,td{padding:9px 6px;border-bottom:1px solid var(--line)}
+th{font-weight:600;color:var(--muted)}th:first-child,td:first-child{text-align:left}
+#all button{margin:0;text-align:left;min-height:32px;padding:4px 7px}
+tr.current{background:#eef7f5}.pass{color:var(--accent)}.fail{color:var(--rust)}
+#gate{background:var(--light);padding:10px 14px;border-radius:8px;margin-top:13px}
+#grid{display:grid;grid-template-columns:repeat(16,1fr);gap:6px;margin:12px 0}
+#grid button{font:600 14px var(--mono);padding:0;min-height:40px;border:2px solid transparent}
+#grid button[data-keep=true]{background:var(--sea);color:var(--accent)}
+#grid button[data-keep=false]{background:var(--light);color:var(--muted)}
+#grid button[aria-pressed=true],#grid button:hover{border-color:var(--ink)}
+#grid button[data-keep=true]::after{content:'+';margin-left:1px}
+#grid button[data-keep=false]::after{content:'·';margin-left:1px}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+article{border:1px solid var(--line);padding:14px 16px;border-radius:10px;min-width:0}
+strong.stat{margin:6px 0;display:block;font:600 25px/1.2 var(--mono)}
+#votes{display:grid;grid-template-columns:repeat(16,1fr);gap:3px;margin:15px 0}
+#votes span{font:600 14px/1.2 var(--mono);background:var(--light);color:#5f7076;text-align:center;border-radius:2px}
+#votes .win{background:var(--sea);color:var(--accent)}#votes .loss{background:var(--sand);color:var(--rust)}
+.band{background:var(--light);border-radius:5px;height:14px;margin:4px 0 10px;overflow:hidden}
+.band div{height:100%;background:var(--accent)}.band .base{background:#728590}
+.row{justify-content:space-between}footer{margin:12px 4px}
+@media(max-width:830px){
+ main{padding:20px 14px}section{padding:16px}.wide{display:none}#grid{grid-template-columns:repeat(8,1fr)}
+ td,th{font-size:13px;padding:7px 4px}#all button{padding:4px}article{padding:12px}
+}
+@media(max-width:650px){
+ main{padding:16px 9px}section{padding:14px 10px}body{font-size:14px}.split{grid-template-columns:1fr;gap:8px}
+ .extra{display:none}th,td{font-size:12px;padding:7px 2px}.actions{gap:6px}#all button{font-size:12px;padding:4px 3px}#grid{gap:4px}
+ #grid button{font-size:13px;min-height:35px}button,select{padding:6px 8px;font-size:13px}
+ .note,small,footer{font-size:13px}#gate{padding:8px 10px}
+}
+@media(max-width:385px){th,td,#all button{font-size:11px}.eyebrow{font-size:11px}#grid button{font-size:12px}#grid{gap:3px}}
+</style>
+</head>
+<body><main>
+<header><div class="eyebrow">Thalamus sorter &nbsp; / &nbsp; ts-00032</div><label>Seed <select id="seed"></select></label></header>
+<h1>Should this receiver connect?</h1>
+<p>Each receiver learns a two-input rule and a constant guess in 512 observations. On 128 more training examples, the pair must make at least four more correct predictions to keep its connections. Otherwise the receiver uses its own constant guess.</p>
+<section>
+<div class="eyebrow">01 &nbsp; / &nbsp; Every receiver counts</div>
+<h2>What happens on fresh inputs?</h2>
+<p class="note">Choose a task to inspect its 32 decisions. <b>Forced</b> keeps every proposed pair. <b>Gated</b> includes the guesses of receivers that refused. <b>Kept only</b> reports accuracy among those that accepted.</p>
+<table>
+<thead><tr><th>Task</th><th>Parents</th><th>Kept<br>out of 32</th><th class="extra">Correct<br>pairs kept</th><th class="wide">Constant</th><th>Forced</th><th>Gated</th><th class="wide">Kept<br>only</th><th class="extra">Gate<br>checks</th></tr></thead>
+<tbody id="all"></tbody>
+</table>
+<div id="gate"></div>
+</section>
+<section>
+<div class="eyebrow">02 &nbsp; / &nbsp; Decisions by receiver</div>
+<h2 id="headline"></h2>
+<p id="context"></p>
+<p class="note" id="coverage"></p>
+<div id="grid" aria-label="Select receiver"></div>
+<div class="bar"><span class="note">Green + kept the pair &nbsp; · &nbsp; Gray dot chose the constant</span>
+<div class="actions"><button id="first">First kept</button><button id="miss">First refusal</button></div></div>
+<h3 id="cell"></h3><p class="note" id="local"></p>
+<div class="split" aria-live="polite">
+<article>
+<div class="eyebrow">Before the decision</div>
+<strong class="stat" id="gain"></strong>
+<div id="votes" role="img"></div>
+<p id="decision"></p>
+<small>Each square shows one validation row, in time order. A plus means the pair won. A minus means the constant won. Dots indicate the same guess.</small>
+</article>
+<article>
+<div class="eyebrow">After the decision</div>
+<strong class="stat" id="score"></strong>
+<p class="note">On 1,024 new rows each input has an independent 50% chance of lighting.</p>
+<div class="row"><span>Proposed pair</span><b id="pairHits"></b></div>
+<div class="band"><div id="pairBar"></div></div>
+<div class="row"><span>Constant</span><b id="constantHits"></b></div>
+<div class="band"><div id="constantBar" class="base"></div></div>
+<p id="effect"></p>
+</article>
+</div>
+</section>
+<footer>Two random wirings · 64 observed senders · Eight candidates and 28 pair trials per receiver · All observations used to decide precede the test. Everything on this page works offline.</footer>
+</main>
+<script>
+'use strict';
+const summary=__SCORES__;
+const details=__EVIDENCE__;
+const el=k=>document.getElementById(k);
+const names={and:'Sparse AND',xor:'Changing XOR',common:'Shared AND'};
+const sources={visible:'Visible',hidden:'Hidden'};
+const total=summary.test*summary.receivers;
+const pct=x=>(100*x).toFixed(2)+'%';
+const sign=x=>(x>0?'+':'')+x;
+const diff=x=>sign((100*x/total).toFixed(2))+' points';
+const kept=d=>d.accepted?pct(d.accepted_hits/(summary.test*d.accepted)):'—';
+let task='and',source='visible',index=0;
+for(const k of Object.keys(details))el('seed').add(new Option(k,k));
+function view(){return details[el('seed').value].models[task][source]}
+function inspect(i){
+ index=i;
+ const r=view()[i];
+ const parents=details[el('seed').value].parents[i];
+ const pair=xs=>xs.map(x=>x+1).join(' and ');
+ const win=r.trace.split('+').length-1,loss=r.trace.split('-').length-1;
+ el('grid').querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));
+ el('cell').textContent='Receiver '+(i+1)+' · '+(r.keep?'Pair kept':'Pair refused');
+ el('local').textContent='Proposed senders '+pair(r.pair)+'. '+(source==='visible'?'The true parents are '+pair(parents)+'.':'Both true parents are hidden.')+' The majority guess is '+r.constant+'.';
+ el('gain').textContent=sign(r.gain)+' net wins';
+ el('votes').innerHTML=Array.from(r.trace,(v,j)=>'<span class="'+(v==='+'?'win':v==='-'?'loss':'')+'" title="Observation '+(j+1)+'">'+(v==='.'?'·':v)+'</span>').join('');
+ el('votes').setAttribute('aria-label',win+' wins, '+loss+' losses, '+(summary.validation-win-loss)+' ties');
+ el('decision').textContent=win+(win===1?' win, ':' wins, ')+loss+(loss===1?' loss. ':' losses. ')+(r.keep?'This meets':'This falls short of')+' the four-win threshold.';
+ el('score').textContent=pct((r.keep?r.hits:r.baseline)/summary.test)+' correct';
+ el('pairHits').textContent=r.hits+' / '+summary.test;
+ el('constantHits').textContent=r.baseline+' / '+summary.test;
+ el('pairBar').style.width=pct(r.hits/summary.test);
+ el('constantBar').style.width=pct(r.baseline/summary.test);
+ const gain=r.hits-r.baseline;
+ el('effect').textContent='The pair made '+(gain?Math.abs(gain)+(gain>0?' more':' fewer')+' correct predictions than the constant.':'as many correct predictions as the constant.')+' The receiver used '+(r.keep?'the pair.':'the constant.');
+}
+function render(){
+ const seed=el('seed').value,run=summary.runs[seed];
+ const rows=[];
+ for(const [k,g] of Object.entries(run.counts)){
+  for(const [src,d] of Object.entries(g)){
+   const selected=(k===task&&src===source);
+   const q=run.checks[k],ok=src==='visible'?q.exact&&q.cost&&q.accuracy:q.refusals&&q.fallback;
+   rows.push('<tr class="'+(selected?'current':'')+'"><td><button aria-pressed="'+selected+'" aria-label="'+names[k]+', parents '+sources[src]+'" data-task="'+k+'" data-src="'+src+'">'+names[k]+'</button></td><td>'+sources[src]+'</td><td>'+d.accepted+'</td><td class="extra">'+(d.kept_exact??'—')+'</td><td class="wide">'+pct(d.constant/total)+'</td><td>'+pct(d.forced/total)+'</td><td><b>'+pct(d.deployed/total)+'</b></td><td class="wide">'+kept(d)+'</td><td class="extra '+(ok?'pass':'fail')+'">'+(ok?'Pass':'Fail')+'</td></tr>');
+  }
+ }
+ el('all').innerHTML=rows.join('');
+ for(const b of el('all').querySelectorAll('button'))b.onclick=()=>{task=b.dataset.task;source=b.dataset.src;index=0;render();el('all').querySelector('[aria-pressed=true]').focus({preventScroll:true})};
+ el('headline').textContent=names[task]+' · '+sources[source].toLowerCase()+' parents';
+ const d=run.counts[task][source],visible=source==='visible';
+ const desc={and:'Before slowing unrelated channels, every input lit with probability 25%. Both true parents must be on.',xor:'Input rates alternate between 25% and 75%. The receiver lights when its two parents differ. Half the observed channels are slow decoys.',common:'All inputs share a rhythm, switching between 12.5% and 87.5% every 16 observations. Both true parents must be on.'};
+ el('context').textContent=desc[task]+' '+(visible?'Both parents are observable.':'An independent hidden ring supplies both parents under the same schedule.');
+ el('coverage').textContent=d.accepted+' of 32 kept · '+pct(d.constant/total)+' constant · '+(d.accepted?kept(d)+' kept only':'No accepted pairs')+' · '+diff(d.delta)+' versus forced.';
+ const q=run.checks[task],ok=visible?q.exact&&q.cost&&q.accuracy:q.refusals&&q.fallback;
+ el('gate').textContent=(ok?'Passed':'Failed')+' for '+names[task]+' with '+sources[source].toLowerCase()+' parents. '+(visible?'Keep at least 28 correct pairs, reach '+(task==='xor'?'90%':'95%')+' accuracy and lose at most four percentage points versus forced.':'Refuse at least 28 pairs and finish within two percentage points of the constant.');
+ el('grid').replaceChildren();
+ view().forEach((r,i)=>{
+  const b=document.createElement('button');
+  b.textContent=i+1;b.dataset.keep=r.keep;
+  b.setAttribute('aria-label','Receiver '+(i+1)+(r.keep?', kept':', refused'));
+  b.onclick=()=>inspect(i);el('grid').append(b);
+ });
+ for(const [id,flag] of [['first',true],['miss',false]]){
+  const b=el(id),i=view().findIndex(v=>v.keep===flag);
+  b.disabled=i<0;b.hidden=i<0;b.onclick=()=>inspect(i);
+ }
+ inspect(index);
+}
+el('seed').onchange=render;
+render();
+</script></body></html>
