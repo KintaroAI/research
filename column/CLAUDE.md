@@ -1,6 +1,6 @@
 # Column
 
-Latest check (2026-12-27) · c/00028 · Complete. Giving more turns to low-error rivals increased visible errors from 628 to 900. Stopped before harder tests.
+Latest check (2026-12-27) · c/00029 · Running. Compare fast switching on recent errors with long-lived evidence for each local rule under noisy feedback.
 Self-organizing competitive categorization cell — a cortical minicolumn model.
 
 ## Repository Structure
