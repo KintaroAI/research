@@ -2,7 +2,7 @@
 
 **Date** 2026-12-27
 
-**Status** Planned. [Experiment ts-00034](../00034-cue-motion/README.md)
+**Status** Complete. [Results](../00034-cue-motion/README.md)
 
 ## Question
 

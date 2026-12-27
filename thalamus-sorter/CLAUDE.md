@@ -6,7 +6,7 @@ Topographic map formation via temporal correlation — neurons that fire togethe
 
 - **`dev/`** — Active development (work here)
 - **`NNNNN-experiment-name/`** — Archived experiment snapshots with README documenting results
-- Experiments use `ts-NNNNN` naming. Latest · ts-00034 · Running. Test two different motion cues on an identical scene, then swap only the inferred attention weights.
+- Experiments use `ts-NNNNN` naming. Latest · ts-00034 · Complete. The requested disc got more weight on all 6,144 queries. At 15 and 30 degrees every blended forecast missed.
 
 ## Setup & Run
 

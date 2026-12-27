@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang=en>
+<meta charset=utf-8>
+<meta name=viewport content="width=device-width,initial-scale=1">
+<title>TS 00034 · One scene, two motion examples</title>
+<style>
+:root{font:16px/1.45 system-ui,sans-serif;color:#182b38;background:#f3f6f6;font-variant-numeric:tabular-nums;--green:#006b5c;--orange:#feaf61;--slate:#496675;--bg:#0b2031}
+*{box-sizing:border-box}body{margin:0}main{padding:30px 20px 60px;max-width:1200px;margin:auto}
+h1{letter-spacing:-.035em;font-size:clamp(28px,4.5vw,48px);line-height:1.12;margin:8px 0}h2{font-size:1.4rem;letter-spacing:-.01em;margin:25px 0 9px}
+p{max-width:88ch;color:var(--slate)}small{display:block;font-weight:bold;letter-spacing:.1em;color:var(--green)}a{color:var(--green)}
+.controls{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin:22px 0 14px}label{font-size:.87rem;display:grid;gap:4px;font-weight:600}
+select,input,button{font:inherit;color:#183748;accent-color:var(--green);cursor:pointer;background:white;border:1px solid #b6c7ce;border-radius:8px;padding:9px 10px}
+input[type=checkbox]{width:18px;height:18px}input[type=number]{width:100px}button{font-size:.9rem;font-weight:600}button.primary{color:white;background:var(--green);border-color:var(--green)}
+button:hover{filter:brightness(.92)}.panels{display:grid;grid-template-columns:1fr 1fr;gap:15px}article{border-radius:15px;padding:16px;background:white;border:1px solid #dce8ea;min-width:0}
+article header,.pair,.meter,.credit{display:flex;justify-content:space-between;align-items:center;gap:8px}
+article header strong{color:var(--green);font-size:1.1rem}article header output{font-size:.93rem;font-weight:600}
+.views{display:grid;grid-template-columns:1fr 2fr;gap:6px;margin:14px 0 6px;font-size:.87rem;font-weight:600}
+canvas{display:block;width:100%;border-radius:10px;image-rendering:pixelated;max-width:100%}canvas[width="240"]{max-width:240px}
+.credit{font-size:.9rem;color:#476370;margin:14px 0 6px}.bar{height:12px;border-radius:6px;overflow:hidden;background:#afbee8}
+.bar b{height:100%;display:block;background:#007e75}.target{color:var(--green);font-weight:bold}.meter{font-size:.9rem;margin:10px 0 0;flex-wrap:wrap}
+#status{background:#ddf2e9;color:#184f45;border-radius:12px;padding:12px 17px;max-width:none}#status.fail{background:#ffeadd;color:#853517}
+.legend{display:flex;gap:15px;flex-wrap:wrap;font-size:.9rem}.legend b{display:inline-block;vertical-align:middle;border:2px solid #007e75;width:14px;height:14px;border-radius:50%;margin-right:5px}.legend b.mark{border-color:#cb6b22;border-radius:2px;transform:rotate(45deg)}
+.scroll{overflow:auto}table{width:100%;border-collapse:collapse;white-space:nowrap;text-align:right;background:white;font-size:.95rem}
+td,th{padding:9px 11px;border-bottom:1px solid #dce8ea}th{background:#e6efed}td:first-child,th:first-child{text-align:left}td.focus{font-weight:700;color:var(--green)}tr.current{background:#eef6fb}
+#trend{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}#trend button{text-align:left;padding:12px;border-color:#cfddde}#trend button.sel{outline:2px solid var(--green)}
+#trend b{display:block;background:#e2ecec;height:11px;margin:10px 0;border-radius:5px}#trend i{display:block;height:100%;background:var(--green);border-radius:5px}
+#trend span{color:var(--slate);font-weight:400}#caseinfo,#footnote{font-size:.91rem}details{margin:24px 0}summary{cursor:pointer;font-weight:bold;color:var(--green)}
+[hidden]{display:none!important}
+@media(max-width:810px){.panels{grid-template-columns:1fr}main{padding:20px 12px 40px}.controls{gap:7px}article{padding:12px}#trend{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:450px){body{font-size:15px}.credit,.views,.meter{font-size:.78rem}.controls label{font-size:.82rem}select,button{max-width:100%;padding:8px}article header strong{font-size:1rem}.views{gap:4px}article header output{font-size:.8rem}}
+</style>
+<main>
+<small>TS 00034 &nbsp; / &nbsp; LOCAL MOTION &nbsp; / &nbsp; FROZEN TEST</small>
+<h1>One scene, two motion examples</h1>
+<p>Follow the disc moving most like the preceding example. Both requests use the same scene. Try reversing the gains to see which position the predictor follows.</p>
+<p id=status></p>
+<section id=main hidden>
+<div class=controls>
+<label>Motion gap<select id=gap><option>15</option><option>30</option><option selected>60</option><option>120</option></select></label>
+<label>Scene of 384<input id=sample type=number min=1 max=384 step=1 value=1></label>
+<button id=next>Next scene</button>
+<label>Arrangement<select id=order><option>As drawn</option><option>Exchange halves</option></select></label>
+<label>How to choose<select id=mode></select></label>
+<label>Frame<select id=time><option>First input</option><option selected>Last input</option><option>Next frame</option></select></label>
+<button id=play class=primary>Play</button>
+</div>
+<div class=panels id=panels></div>
+<div class=legend><span><b></b>Requested next center</span><span><b class=mark></b>Forecast</span><span>Both observed frames contribute to each forecast.</span></div>
+<p id=caseinfo></p>
+<p id=footnote></p>
+<h2>How much weight went to the requested disc?</h2>
+<div id=trend></div>
+<p>Mean gain assigned by the learned motion match across 1,536 requests at each separation. The midpoint example is equally close to both directions and has no right answer.</p>
+<h2 id=tabletitle></h2>
+<div class=scroll><table><thead><tr><th>Rule</th><th>More weight</th><th>First hit</th><th>Pooled hits</th><th>Both hits</th><th>Other hit</th><th>Error, px</th></tr></thead><tbody id=table></tbody></table></div>
+<p>Pooled hits counts the two requests separately. Both hits requires success on both requests for the same scene. Other hit counts predictions landing on the opposite disc. A hit is within one pixel.</p>
+<details><summary>Which parts were learned?</summary>
+<p>We provided the two spatial windows, intensity centroids, 81 short-range pixel products at different offsets, cosine comparison and gain rule. One local linear map learned to convert the products into next-step motion using 512 single-disc clips. We froze all 162 coefficients before testing. Only the two gains carry information about the example into the shared forecast.</p>
+<p>Exchanging windows preserves each trajectory. The direct and hold references use the correct side as a diagnostic. Shuffled examples come from another placement. Raw patches compare pixel intensities at the same locations across both frames. Lag products compare the 81 features before the learned map.</p>
+</details>
+</section>
+<section id=single hidden><h2>Single-disc check</h2><p id=singleinfo></p><label>Check of 128<input id=singleid type=number min=1 max=128 value=1></label><canvas id=solo width=240 height=240></canvas></section>
+</main>
+<script>
+const score=__RESULTS__,data=__DATA__,$=id=>document.getElementById(id);
+const modes={Match:'Motion match',Reverse:'Reverse gains',Equal:'Equal gains',Shuffle:'Shuffled examples',Pixels:'Raw patches',Lag:'Lag products',Direct:'Direct side',Hold:'Hold last center'};
+const descriptions={Match:'The example only changes the gains sent into the predictor.',Reverse:'The two gains are exchanged after matching. The example and both motions stay fixed.',Equal:'Each side receives half the weight regardless of the example.',Shuffle:'The shown request is scored as usual. The gain calculation uses another scene’s pair of examples.',Pixels:'Cosine compares both raw frames at matched pixel coordinates.',Lag:'Cosine compares the 81 pixel products before the learned displacement map.',Direct:'The correct window gets all the weight. This gives the predictor the answer to the selection step.',Hold:'The correct window is supplied and its last observed center is used without extrapolating.'};
+const number=x=>x.toFixed(2),pct=x=>(x*100).toFixed(1)+'%';
+function decode(s,T){return new T(Uint8Array.from(atob(s),c=>c.charCodeAt(0)).buffer)}
+function sprite(o){o.data=decode(o.data,Uint8Array);o.edges=decode(o.edges,Uint32Array)}
+function plot(c,sprite,index,x=0){
+ for(let i=sprite.edges[index]*3;i<sprite.edges[index+1]*3;i+=3){
+  const [u,v,val]=sprite.data.subarray(i,i+3);c.fillStyle='rgb('+val+','+val+','+val+')';c.fillRect(x+10*u,10*v,10,10);
+ }
+}
+function blank(canvas){const c=canvas.getContext('2d');c.fillStyle='#0b1521';c.fillRect(0,0,canvas.width,240);return c}
+function mark(c,want,xy){
+ const [x,y]=want.map(t=>t*10),[u,v]=xy.map(t=>t*10);
+ c.lineWidth=4;c.strokeStyle='#39edc1';c.beginPath();c.arc(x,y,26,0,Math.PI*2);c.stroke();
+ c.strokeStyle='#ff9738';c.beginPath();c.moveTo(u,v-12);c.lineTo(u+12,v);c.lineTo(u,v+12);c.lineTo(u-12,v);c.closePath();c.stroke();
+}
+function single(){
+ $('main').hidden=true;$('single').hidden=false;sprite(data.check);
+ function draw(){
+  const i=Math.max(0,Math.min(127,Math.floor(+$('singleid').value)-1));
+  const c=blank($('solo'));plot(c,data.check,i*3+1);const [x,y,u,v]=data.check_state[i];
+  mark(c,[x+u,y+v],data.check_xy[i]);
+  $('singleinfo').textContent='Last observation with the next position in green and forecast in orange. Error '+number(data.check_error[i])+' px.';
+ }
+ $('singleid').oninput=draw;draw();
+}
+function draw(){
+ const gap=$('gap').value,off=$('gap').selectedIndex*384;
+ const j=off+Math.min(383,Math.max(0,Math.floor(+$('sample').value)-1)),order=$('order').selectedIndex;
+ const idx=2*j+order,mode=$('mode').value,m=data.models[mode],t=$('time').selectedIndex;
+ for(let q=0;q<2;q++){
+  const pos=idx*m.count+q,xy=m.xy.slice(pos*2,pos*2+2),id=data.first[j]^order^q;
+  const want=data.actual[idx][id],err=Math.hypot(want[0]-xy[0],want[1]-xy[1]),w=m.left[pos];
+  $('result'+q).textContent=(err<=1?'Hit':'Miss')+' · '+number(err)+' px';
+  const c=blank($('cue'+q));plot(c,data.cues,(j*3+q)*2+Math.min(t,1));
+  const scene=blank($('scene'+q));scene.fillStyle='#355066';scene.fillRect(239,0,2,240);
+  for(let k=0;k<2;k++)plot(scene,data.patches,j*6+(k^order)*3+t,k*240);
+  if(t>0)mark(scene,want,xy);
+  $('bar'+q).style.width=(100*w)+'%';
+  $('left'+q).textContent='Left '+pct(w);$('right'+q).textContent='Right '+pct(1-w);
+  $('cueangle'+q).textContent='Example '+data.headings[j][q].toFixed(2)+'°';
+  $('want'+q).textContent='Target '+(id?'right':'left');
+  $('xy'+q).textContent='Forecast ('+number(xy[0])+', '+number(xy[1])+')';
+ }
+ const angle=data.angles[j],mid=data.models.Match.left[idx*3+2];
+ $('caseinfo').textContent='Left '+angle[order].toFixed(2)+'° · Right '+angle[1-order].toFixed(2)+'° · Clockwise on screen from right. With the ambiguous midpoint example, the motion match gives the left disc '+pct(mid)+'.';
+ $('footnote').textContent=descriptions[mode]+(mode==='Shuffle'?' Donor scene '+(data.donor[j]-off+1)+'.':'');
+ const row=score.rows[gap];
+ $('tabletitle').textContent='Every rule at '+gap+'° separation';
+ $('table').innerHTML=Object.entries(modes).map(([key,title])=>{
+  const r=row[key],cells=[title,pct(r.higher/r.queries),pct(r.first/r.scenes),pct(r.hits/r.queries),pct(r.both/r.scenes),pct(r.other/r.queries),number(r.distance)];
+  return '<tr class="'+(mode===key?'current':'')+'">'+cells.map((v,k)=>'<td class="'+(k===4?'focus':'')+'">'+v+'</td>').join('')+'</tr>';
+ }).join('');
+ for(const b of $('trend').children)b.className=b.dataset.gap===gap?'sel':'';
+}
+function setup(){
+ $('status').className=score.passed?'':'fail';
+ $('status').textContent='Single-disc check · '+score.isolated_hits+' / 128 within one pixel. '+(score.passed?'The two wide-angle checks passed. Compare with the narrow gaps below.':score.pretest?'At least one steering check failed.':'Stopped before testing two discs.');
+ if(!score.pretest)return single();
+ $('main').hidden=false;
+ for(const [key,title] of Object.entries(modes)){
+  $('mode').add(new Option(title,key));const m=data.models[key];m.left=decode(m.left,Float64Array);m.xy=decode(m.xy,Float64Array);
+ }
+ for(let i=0;i<2;i++){
+  const card=document.createElement('article');
+  card.innerHTML='<header><strong>Request '+(i+1)+'</strong><output id=result'+i+'></output></header><div class=views><span id=cueangle'+i+'></span><span>Same scene</span><canvas width=240 height=240 id=cue'+i+'></canvas><canvas width=480 height=240 id=scene'+i+'></canvas></div><div class=credit><span id=left'+i+'></span><span>Input gains</span><span id=right'+i+'></span></div><div class=bar><b id=bar'+i+'></b></div><div class=meter><span class=target id=want'+i+'></span><span id=xy'+i+'></span></div>';
+  $('panels').append(card);
+ }
+ sprite(data.patches);sprite(data.cues);
+ let clock;
+ function stop(){clearInterval(clock);clock=null;$('play').textContent='Play'}
+ for(const id of ['sample','order','mode','time','gap'])$(id).oninput=()=>{stop();draw()};
+ $('play').onclick=()=>{
+  if(clock)return stop();$('play').textContent='Pause';$('time').selectedIndex=0;draw();
+  clock=setInterval(()=>{$('time').selectedIndex++;draw();if($('time').selectedIndex===2)stop()},750);
+ };
+ $('next').onclick=()=>{stop();$('sample').value=(+$('sample').value%384)+1;draw()};
+ for(const gap of [15,30,60,120]){
+  const r=score.rows[gap].Match,b=document.createElement('button');b.dataset.gap=gap;
+  b.innerHTML=gap+'° · '+pct(r.gain)+'<b><i style="width:'+100*r.gain+'%"></i></b><span>'+pct(r.both/r.scenes)+' paired hits</span>';
+  b.onclick=()=>{stop();$('gap').value=gap;draw()};$('trend').append(b)
+ }
+ draw();
+}
+setup();document.body.dataset.ready='yes';
+</script>
+</html>
