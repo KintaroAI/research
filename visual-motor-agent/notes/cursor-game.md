@@ -411,3 +411,11 @@ With the same 2,000 B-only updates as vm477 the adapter kept every original pred
 Run `make -C 00479-equal-lamps test run OUT=/tmp/vm479-copy` with vm451, vm465, vm469, vm476 and vm478. Mode A now lights Up and Down. B keeps Left and Right lit. A separate direction input supplies the attempted button. The reference process checks the frozen model and planner under the correct mappings before a fresh process repeats vm478's unchanged B-only training stream. All 2,000 losses and all adapter weights matched exactly.
 
 Both patterns switched together at updates 329 and 335. The adapter reached zero paired correct forecasts on 14,032 conflicts versus 14,005 when supplied the correct command mapping. This supports the brightness explanation of vm478. The new A lamps by themselves lowered reference solves from 93 to 45. The learned mapping lost the other 45. B still solved 34 of 288. This tests transfer to a previously unseen cue after training with B alone.
+
+## vm-00480 · Centering the five lamp readings
+
+[Report](../00480-centered-lamps/README.md) · [Plan](../tasks/00495-centered-lamps.md) · [Reproduce](../00480-centered-lamps/Makefile)
+
+Run `make -C 00480-centered-lamps test run OUT=/tmp/vm480-copy` with vm451, vm465, vm469, vm476 and vm479 available. Subtract the mean across all five lamp inputs to the adapter separately on each board. Keep the frozen vision input and all other settings the same as vm479. Reference forecasts and routes matched byte for byte.
+
+With one seed and 2,000 B-only updates the centered adapter kept the A command mapping and learned B by update 486. It reached 14,005/14,032 paired correct forecasts and recovered all 45 original solves while keeping 34 in B. The two patterns use disjoint bright pairs. The score change from identity on A was minus two thirds of the change on B up to rounding, protecting the default rule. Retention of a learned rule while learning a second one remains open.
