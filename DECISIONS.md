@@ -197,3 +197,11 @@ Keep four as a control. Test correction when raw scores genuinely lose a useful 
 balanced criterion. Fixed choices scored half and the learned bindings were
 exact in all eight conditions. Proceed to discovery. Keep the balanced
 choice as a control when comparing cues with known alternatives.
+[Discovery result](#test-action-discovery-without-exhaustive-coverage)
+
+## Test action discovery without exhaustive coverage
+
+**27 December 2026.** [C36](column/00036-discover-groups/README.md) recovered
+every target group. Under exact balance the per-path reward rate is proportional
+to the count of matching windows. Keep separate scores as a control and withhold
+a preference for pooling until the earlier advantage survives uneven exploration.

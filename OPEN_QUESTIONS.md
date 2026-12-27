@@ -88,7 +88,11 @@ solved 1,536 trials across four new orders. All 1,536 swaps followed the donor. 
 identified the steps. The selector chose between supplied groups and the first
 group was always correct. [C35](column/00035-balanced-groups/README.md)
 varied meaning and order independently. The selector solved all 6,144 longer
-forecasts. Can the learner discover useful groups without a supplied list?
+forecasts. [C36](column/00036-discover-groups/README.md)
+removed the list, lengths and start positions. Both methods recovered all four
+groups on each seed with balanced six-action exploration. Does pooling still
+recover groups earlier if paths and positions are sampled with replacement?
+Score correct effects separately from exact lengths.
 
 [Recursive composition protocol](REUSABLE_PREDICTORS.md#4-recursive-composition)
 

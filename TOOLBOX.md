@@ -302,7 +302,13 @@ cue assignments. Give the selected candidate one bit of credit after the final g
 384 reused tiles, this solved 6,144/6,144 longer commands against 50% with a fixed assignment
 and zero with reversed credit. The two supplied groups disagreed on every training example.
 
-The discovery comparison [C36] is under review.
+**Extract reusable operations from success** [C36]. Count contiguous sequences and correlate
+their occurrences with the final success bit. Pool strings of equal length when their learned
+permutations move every pixel identically. At 256 trials per cue this recovered 8/8 effects
+and lengths versus 6/8 with separate counts. At 1,280 both solved all 3,072 transfer trials.
+Only the three-turn cue drove the earlier difference. Testing every six-action sequence at
+every placement makes the correct pooled feature optimal by construction. Check performance
+under uneven exploration before extending to approximate skills.
 
 Compare against one cell with enough outputs. Local receptive fields helped on a wider conjunction task [C16].
 A recurrent ring failed to beat single cells on either tested task [C15]. On 16 clusters a single 16-output
@@ -1793,7 +1799,7 @@ The [reusable predictors plan](REUSABLE_PREDICTORS.md) sets the order and descri
    testing whether a decoy takes its place [C31] [S33] [C32] [C34].
 4. [Recursive composition](REUSABLE_PREDICTORS.md#4-recursive-composition) tests whether learned operations
    can solve unfamiliar combinations while their weights stay frozen [C6] [C7] [C33]. Selection passed with either
-   candidate first [C35]. Test discovery without a supplied list.
+   candidate first [C35]. Test discovery under uneven exploration [C36].
 
 ### Other open questions
 

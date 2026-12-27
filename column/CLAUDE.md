@@ -1,6 +1,6 @@
 # Column
 
-Latest check (2026-12-27) · c/00035 · Complete. The selector scored 6,144/6,144 when the order and meaning of two supplied groups varied. Fixed choices scored half.
+Latest check (2026-12-27) · c/00036 · Complete. Both methods recovered all four hidden operations on two seeds. Pooling equivalent actions helped earlier under balanced exploration.
 Self-organizing competitive categorization cell — a cortical minicolumn model.
 
 ## Repository Structure

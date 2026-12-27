@@ -359,12 +359,15 @@
       "frozen tiles",
       "skill reuse",
       "intermediate swap",
-      "balanced group selection"
+      "balanced group selection",
+      "discover action groups",
+      "action sequence discovery",
+      "equivalent operations"
     ],
-    "inputs": "Two local category distributions and a proposed operation for combining them. C33 uses 6×6 grids, a mark, three anonymous symbols plus a later pair symbol, supplied boundaries and a success bit.",
-    "outputs": "A representation for the next cell, evaluated against the target relation and a single-cell baseline. C33 returns a full tile between calls and a one-hot button grid at the end.",
-    "evidence": "C7 reported mean normalized mutual information of 0.377 for circular convolution on modular addition versus 0.237 for one cell. C33 solved 1,536/1,536 trials on four unfamiliar orders. All 1,536 intermediate interventions followed the donor across two seeds. C35 crossed group order with cue assignment. The selector solved all 6,144 longer commands across 384 tiles against half for fixed choices.",
-    "limits": "C7 supplied the operation. C33 supplied one call per symbol and two candidate pairs. The correct pair came first on both seeds. Three transformations were missing from the direct dictionary. Predictions match primitive calls only. C35 supplied two groups that disagreed on every lesson.",
+    "inputs": "Two local category distributions and a proposed operation for combining them. C33 uses 6×6 grids, a mark, three anonymous symbols plus a later pair symbol, supplied boundaries and a success bit. C36 takes a cue, a six-action sequence of frozen board permutations and a final success bit.",
+    "outputs": "A representation for the next cell, evaluated against the target relation and a single-cell baseline. C33 returns a full tile between calls and a one-hot button grid at the end. C36 selects one compiled 36-link map per cue.",
+    "evidence": "C7 reported mean normalized mutual information of 0.377 for circular convolution on modular addition versus 0.237 for one cell. C33 solved 1,536/1,536 trials on four unfamiliar orders. All 1,536 intermediate interventions followed the donor across two seeds. C35 crossed group order with cue assignment. The selector solved all 6,144 longer commands across 384 tiles against half for fixed choices. C36 identified 8/8 groups versus 6/8 at 256 trials per cue by pooling equivalent actions. Both solved 3,072/3,072 transfer trials at 1,280.",
+    "limits": "C7 supplied the operation. C33 supplied one call per symbol and two candidate pairs. The correct pair came first on both seeds. Three transformations were missing from the direct dictionary. Predictions match primitive calls only. C35 supplied two groups that disagreed on every lesson. C36 balances all 64 sequences at every placement. The target feature maximizes final correlation by construction. Four cues reuse the same tiles.",
     "code": [
       "column/dev/benchmark_composition.py:combine_outputs",
       "column/dev/benchmark_composition.py:run_pipeline",
@@ -375,18 +378,23 @@
       "column/dev/frozen_tiles.py:stage_run",
       "column/dev/balanced_groups.py:train",
       "column/dev/balanced_groups.py:bind",
-      "column/dev/balanced_groups.py:evaluate"
+      "column/dev/balanced_groups.py:evaluate",
+      "column/dev/discover_groups.py:compile_links",
+      "column/dev/discover_groups.py:fit",
+      "column/dev/discover_groups.py:evaluate",
+      "column/dev/discover_groups.py:score"
     ],
     "negative": {
       "C6": "The prototype learner scored zero normalized mutual information on modular addition with perfect input codes and an outer product.",
       "C33": "Retrieval by whole string missed even MAC, where a correct familiar map lost the vote. The design cannot distinguish learning the pair from always picking the first.",
-      "C35": "Reversing credit gave zero correct predictions. Two longer commands repeated familiar geometry."
+      "C35": "Reversing credit gave zero correct predictions. Two longer commands repeated familiar geometry.",
+      "C36": "No final advantage for pooling. The earlier advantage at 256 and 640 came from just the three-turn cue."
     },
     "related": {
       "routing-by-cue-order": "Learn the sequence of operations separately from the skills.",
       "testing-a-shared-symbol": "Intervene on intermediate messages to check that later predictions actually depend on them."
     },
-    "next": "Test whether feedback can identify a useful action group when the position and length are hidden."
+    "next": "Replace the balanced schedule with independent draws of sequences and placements. Keep checkpoints and equal budgets."
   },
   "routing-by-cue-order": {
     "aliases": [

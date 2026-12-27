@@ -1,6 +1,6 @@
 # column
 
-**Current · 2026-12-27** · [c/00035](00035-balanced-groups/README.md) · Complete. The selector scored 6,144/6,144 when the order and meaning of two supplied groups varied. Fixed choices scored half.
+**Current · 2026-12-27** · [c/00036](00036-discover-groups/README.md) · Complete. Both methods recovered all four hidden operations on two seeds. Pooling equivalent actions helped earlier under balanced exploration.
 Self-organizing competitive categorization cell — a cortical minicolumn model.
 
 ## What
@@ -276,7 +276,7 @@ Pure CPU, PyTorch. ~5,000 steps/s for instantaneous and streaming.
 | [00033](00033-frozen-tiles/README.md) | Can a selector reuse frozen operations in new orders? | Complete · Two seeds, four unfamiliar orders. Frozen skills solved 1,536/1,536 trials on unfamiliar orders. The selector received symbol boundaries and two candidate groups. Every intermediate swap redirected the answer. |
 | [00034](00034-four-links/README.md) | Does removing common activity protect useful senders with four places? | Complete · Two C32 seeds and both noise levels. Four links cut recovery errors to 105/8,192 from 130 adjusted or 136 raw. Both kept every original and copy. Wide still won on lifetime errors. |
 | [00035](00035-balanced-groups/README.md) | Can success select either group independently of order? | Complete · Two seeds and eight balanced conditions. Final success selected both supplied groups on 6,144/6,144 longer forecasts across 384 tiles. First choice alone scored 50%. |
-| [00036](00036-discover-groups/README.md) | Can success identify a useful group inside longer action sequences? | Planned after C35 |
+| [00036](00036-discover-groups/README.md) | Can success identify a useful group inside longer action sequences? | Complete · Two seeds, 1,280 trials per cue. At 256 trials per cue, pooling found 8/8 groups versus 6/8 separately. Both scored 3,072/3,072 on final transfer under exhaustive exploration. |
 
 ## Repository structure
 

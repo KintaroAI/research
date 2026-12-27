@@ -37,3 +37,5 @@ Check what gets displaced. Limiting each receiver to four senders in C34 removed
 even with raw ranking. Going below four risks breaking ties between exact copies by sender ID.
 For composition, vary which group is useful and change the order independently. A fixed first
 choice passed the supplied pair test in C33 but scored half in C35.
+For group discovery, inspect early choices. C36 pooled equivalent operations and recovered one cue
+earlier on both seeds. Exhaustive coverage made final recovery easy for both methods.

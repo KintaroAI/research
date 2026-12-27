@@ -12,12 +12,21 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-[C34](column/00034-four-links/README.md) kept both originals and both copies
-even at four slots. Both rankings made the same 105/8,192 recovery errors.
-[C35](column/00035-balanced-groups/README.md) passed the balanced choice test
-with 6,144/6,144 transfer predictions. Finish the [discovery](column/00036-discover-groups/README.md)
-review with `make test verify` in its experiment folder against
-`~/data/research/column/exp_00036/001_discovery`. Shakespeare parent messages remain paused.
+[C36](column/00036-discover-groups/README.md) recovered all four hidden
+operations on both seeds from six actions and a success bit. Pooling equivalent
+actions identified 8/8 groups at 256 trials per cue versus 6/8 separately.
+Both finished at 3,072/3,072. Exhaustive exploration favors exact recovery.
+[C35](column/00035-balanced-groups/README.md) ruled out a fixed first choice
+for supplied groups. [C34](column/00034-four-links/README.md) kept both originals
+and copies with four links. Neither ranking lost a useful input.
+
+**Next proposal** · Replace exact coverage in C36 with independent draws of
+paths and placements at the same budget. Check 64, 256, 640 and 1,280 trials
+per cue, distinguishing correct effects from correct lengths. Start with
+`./research tool "discover action groups"`. For wiring, try weakening one
+observed sender and its copy together while keeping four slots and clean
+targets. [Shakespeare parent messages](DECISIONS.md#pause-shakespeare-parent-messages)
+remain paused. No runs are active.
 
 ## Research priorities
 
@@ -179,8 +188,9 @@ refusal, record that capability and keep the connection-learning question open.
 [C33](column/00033-frozen-tiles/README.md) tested the sequence below. The learned
 symbol assignment worked and every intermediate swap redirected the answer.
 The extension supplied two pairs with the first always correct. [C35](column/00035-balanced-groups/README.md)
-varied both the assignment and the order. Both seeds passed. Proceed to
-discovery without a supplied list.
+varied both the assignment and the order. Both seeds passed. [C36](column/00036-discover-groups/README.md)
+then recovered groups without a list. The balanced schedule makes recovery
+easy to explain. Test uneven exploration before extending to larger tasks.
 
 Start with asymmetric tiles. Independently learn **A** to rotate a tile a quarter turn, **B** to reflect it
 and **C** to locate a marked feature. Freeze all three. Choose examples on which order changes the answer.
