@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-27)** · 103 experiments through [00102](00102-flexible-routing/README.md). Opening both branches on close calls saved 37% of prefix forecasts. Batch time fell 17–20% with mean loss within 0.0013 bits per character of all four children.
+**State (2026-12-27)** · 104 experiments through [00103](00103-writing-tree/README.md). Reconsidering the writer on every character changed the winner 3,134 times in 12,700 opportunities. Averaging two predictions beat choosing one on real Shakespeare.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -275,7 +275,7 @@ pip install torch numpy
 | [00100-backup-access](./00100-backup-access/) | Complete | Replayed F98 and F99 from seed 2701. Periodic checks and the fixed clock passed 8/12 each. Gradual adjustment passed 4/8 spelling comparisons versus 8/8 for a diagnostic reset that knew the switch. |
 | [00101-frozen-tree](./00101-frozen-tree/) | Complete | F64 seed 2701, two orders, 4,096 updates each for Tree, Twins, Flat and Pair. All eight shifted children beat their siblings on unseen continuations. Flat saved 0.03559 and 0.04843 bits per character over Pair and beat Tree in both orders. No deeper split. |
 | [00102-flexible-routing](./00102-flexible-routing/) | Complete | Frozen F101 seed 2701, two orders, 2,048 fresh tests and 512 old probes each. Table 25 opened both pairs on 529 and 535 new tests, beat matched random checks by 0.01105 and 0.01060 bits per character and saved 17–20% of batch time. |
-| [00103-writing-tree](./00103-writing-tree/) | Running | Can small Transformers write together when they compete again on each character? |
+| [00103-writing-tree](./00103-writing-tree/) | Complete | Seed 2701, five sizes at 16M characters. Grew one 69k writer to two and four at 32M. Reconsidering every character gave 3,134 changes and 3/100 samples with a coherent thought. Averaging both children reached 2.84469 bits per character against 2.88497 for the four-way tree choosing one. |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 

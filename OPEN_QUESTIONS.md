@@ -7,6 +7,17 @@ also holds ideas that have yet to enter the plan.
 When a result changes an answer, link the report here and narrow the remaining question. Mark resolved
 questions with the date and answer. Record any change of direction in the decision history.
 
+## Does competitive training help writers cooperate?
+
+[F103](llm-fundamentals/00103-writing-tree/README.md) found that the two-child
+average scored 2.84469 bits per character on actual Shakespeare. Choosing
+one of the two each character cost 2.86862. A single continued writer cost
+2.85791. Test the two-child average against a single tuned for confidence on
+development text and a count-matched random division of the same training rows.
+Does the benefit survive in masked writing judgments? Matching prompts needs
+fresh readers who see only one version of each prompt. Repeated versions let
+a simple positional comparison identify the right prompt without reading it.
+
 ## Can a cheap first choice preserve the four children's predictions?
 
 **Answered for frozen inference on 27 December.** [F101](llm-fundamentals/00101-frozen-tree/README.md)

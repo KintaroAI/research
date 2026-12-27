@@ -63,7 +63,12 @@ even identical siblings specialized. Letting all four compete directly won both
 orders and stored two fewer models. [F102](llm-fundamentals/00102-flexible-routing/README.md)
 then replaced the parent Transformers at inference with a character table.
 Opening both pairs on uncertain inputs saved 37% of prefix forecasts with
-similar average quality. The next test would let the winner learn too.
+similar average quality. [F103](llm-fundamentals/00103-writing-tree/README.md)
+then grew much smaller writers on one source. All four wrote, but only one
+child per pair beat its sibling on the continuations it won. Reconsidering
+every character gave only three understandable thoughts in 100 samples.
+Compare averaging with a calibrated single before another split. The
+two-source learning test from F102 remains open.
 
 Allow a new connection to start as a candidate before retiring an old one. Two alternatives
 that take turns may rarely fire together, so also compare their predictions on the same inputs.

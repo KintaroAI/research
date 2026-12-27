@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest (2026-12-27) · F00102 · Opening both branches on close calls saved 37% of prefix forecasts. Batch time fell 17–20% with mean loss within 0.0013 bits per character of all four children. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest (2026-12-27) · F00103 · Reconsidering the writer on every character changed the winner 3,134 times in 12,700 opportunities. Averaging two predictions beat choosing one on real Shakespeare. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 

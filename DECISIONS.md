@@ -125,3 +125,14 @@ running all four every time. Keeping the full parent detectors used more forecas
 than direct competition. Retain the [depth decision](#separate-specialization-from-the-choice-to-grow-deeper)
 until continued learning confirms that selective updates preserve skills. Revisit
 the selector if ordinary returns deteriorate or the savings disappear on a live stream.
+
+## Stop the Shakespeare tree at four leaves
+
+**27 December 2026.** [F103](llm-fundamentals/00103-writing-tree/README.md)
+missed the 0.03 improvement over continuing either a single writer or the pair.
+Neither sibling pair showed a two-way advantage on its own continuations. The
+more frequent switches did not yield more meaningful passages. Reopen growth
+when a smaller collaboration improves both prediction and writing against
+continued single and averaging controls. Separate the value of averaging from
+competitive training first. Keep one output per prompt per reader when judging
+context to prevent repeated sampling patterns giving away the prompt.

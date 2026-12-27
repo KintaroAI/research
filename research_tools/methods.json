@@ -451,12 +451,17 @@
       "uncertain routing",
       "conditional competition",
       "selective inference",
-      "cheap selector"
+      "cheap selector",
+      "writing together",
+      "per-character routing",
+      "Shakespeare generation",
+      "switching writers",
+      "blind writing evaluation"
     ],
-    "inputs": "F64 Winner checkpoints, two 562,176-weight Transformers with independent optimizer histories. Each row has one initial character and 128 targets. Raw losses are in nats. F102 uses the final F101 Tree children and earlier parent choices on 32-character training prefixes.",
-    "outputs": "Two sibling pairs. Use only the first 32 losses to choose a parent and a child. Compare the remaining 96 in bits per character before updating the winner on the entire excerpt. In F102 the selector returns two or four candidates and all weights remain frozen.",
-    "evidence": "F101 found all eight shifted children beat their siblings on their own unseen continuations. Permuting assignments within a parent cost 0.17661 to 0.28251 bits per character. Exact twins specialized too. F102 Table 25 saved 37% of prefix forecasts and 17–20% of batch time. Mean loss stayed within 0.0013 of all four.",
-    "limits": "The split time and excerpt boundaries are supplied. One seed, two orders, interleaved practice and an artificial spelling rule. Tree stores six models, Flat four. Both score four candidates per decision. F102 measured batches of frozen predictors. It gives no training or single-stream speedup estimate.",
+    "inputs": "F64 Winner checkpoints, two 562,176-weight Transformers with independent optimizer histories. Each row has one initial character and 128 targets. Raw losses are in nats. F102 uses the final F101 Tree children and earlier parent choices on 32-character training prefixes. F103 uses 65 symbols, 128-character contexts and 68,801-parameter writers. Its vocabulary and checkpoints differ from F102.",
+    "outputs": "Two sibling pairs. Use only the first 32 losses to choose a parent and a child. Compare the remaining 96 in bits per character before updating the winner on the entire excerpt. In F102 the selector returns two or four candidates and all weights remain frozen. F103 records each writer choice, text, actual next-character probabilities and masked judgments.",
+    "evidence": "F101 found all eight shifted children beat their siblings on their own unseen continuations. Permuting assignments within a parent cost 0.17661 to 0.28251 bits per character. Exact twins specialized too. F102 Table 25 saved 37% of prefix forecasts and 17–20% of batch time. Mean loss stayed within 0.0013 of all four. F103 averaged two children at 2.84469 bits per character on real continuations. The four-child tree choosing one every character scored 2.88497.",
+    "limits": "Split times and excerpt boundaries are supplied. F101 used one seed, two orders, interleaved practice and an artificial spelling rule. Its Tree stores six models, Flat four. Both score four candidates per decision. F102 measured batches of frozen predictors. It gives no training or single-stream speedup estimate. F103 uses one seed, seven nodes including three frozen ancestors and AI readers. Repeated versions compromised the initial prompt choice. Use the separate single-exposure matching task.",
     "code": [
       "llm-fundamentals/dev/tree_text.py:prepare",
       "llm-fundamentals/dev/frozen_tree.py:competitors",
@@ -473,17 +478,26 @@
       "llm-fundamentals/dev/flexible_routing.py:deploy",
       "llm-fundamentals/dev/flexible_score.py:random_cost",
       "llm-fundamentals/dev/flexible_score.py:passes",
-      "llm-fundamentals/dev/verify_flexible.py:verify"
+      "llm-fundamentals/dev/verify_flexible.py:verify",
+      "llm-fundamentals/dev/verse_model.py:fork",
+      "llm-fundamentals/dev/verse_model.py:tick",
+      "llm-fundamentals/dev/verse_growth.py:fit_selector",
+      "llm-fundamentals/dev/verse_write.py:produce",
+      "llm-fundamentals/dev/verse_metrics.py:switching",
+      "llm-fundamentals/dev/verse_summary.py:changed_decisions",
+      "llm-fundamentals/dev/verse_match.py:paired",
+      "llm-fundamentals/dev/verse_verify.py:match_checks"
     ],
     "negative": {
       "F101": "The frozen hierarchy cost 0.01771 and 0.01208 over Flat. The gain over continuing two learners missed 0.03 in SG. The deeper split was withheld.",
-      "F102": "Always taking the first pair missed the old story limit in SG. Full Transformer parents plus occasional openings cost more prefix forecasts than running all four children."
+      "F102": "Always taking the first pair missed the old story limit in SG. Full Transformer parents plus occasional openings cost more prefix forecasts than running all four children.",
+      "F103": "All four children participated. Neither pair showed reciprocal specialization and the tree lost to continuing one small writer. Dense routing tables alone exceeded the large model in bytes."
     },
     "related": {
       "copying-a-learner-under-conflict": "Decide when preserving the original is useful.",
       "training-the-best-predictor": "Compare the prefix winner with assignment after observing the entire excerpt.",
       "weighting-forecasts-by-past-errors": "Compare a fixed route with updating the forecast probabilities as each character arrives."
     },
-    "next": "Compare selective and all-four competition during learning. Cross the training and evaluation routes to measure interference separately from access."
+    "next": "Compare the two-writer average against calibrated solo and random training assignment. Keep the F102 two-source live learning comparison separate."
   }
 }

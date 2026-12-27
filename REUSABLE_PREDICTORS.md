@@ -12,18 +12,19 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-[F102](llm-fundamentals/00102-flexible-routing/README.md) used a character table
-to pick one pair of frozen F101 children. Inviting the other pair on close calls
-saved 37% of prefix forecasts and 17–20% of batch time. Both old skills passed.
-Mean loss stayed within 0.0013 bits per character of always asking all four.
+[F103](llm-fundamentals/00103-writing-tree/README.md) grew one small Shakespeare
+writer into two and four. Rechecking every character produced 3,134 changes,
+but the tree lost to the original on real text. Averaging both first-generation
+writers scored 2.84469 bits per character against 2.85791 for the continued
+single. The writing gain remains unproven. Stop at four leaves.
 
-**Next proposed test** · Continue two copies of the same F101 Tree checkpoints
-on fresh passages. Keep the Table 25 selector fixed in one copy and let all four
-compete in the other. Update only the winner. Evaluate each with both routes
-to separate access from lasting interference. Start with
-`./research tool "flexible routing"`. Keep [bypassing and sharing nodes](BRANCHING.md#when-can-we-remove-or-share-a-predictor)
-for later. The [F100](llm-fundamentals/00100-backup-access/README.md) backup
-deactivation question remains open.
+**Next proposed test** · Compare that average with a single calibrated on
+development text and two writers trained on random assignments with the same
+counts. Test free writing with one version per prompt per reader. Start with
+`./research tool "writing together"`. The [F102](llm-fundamentals/00102-flexible-routing/README.md)
+live two-source routing control, [F100](llm-fundamentals/00100-backup-access/README.md)
+backup deactivation and [pruning or sharing](BRANCHING.md#when-can-we-remove-or-share-a-predictor)
+remain open.
 
 ## Research priorities
 

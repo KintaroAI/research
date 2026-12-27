@@ -1278,6 +1278,17 @@ per character of always using four. It beat random openings at the same cost.
 Full parent detectors took more forecasts than direct competition. The children
 were frozen. Test the effect of selective updates separately.
 
+**Reconsider the writer without forcing a switch** [F103]. Score the last
+32 observed characters for each eligible writer, then use the winner's longer
+context for the next character. Compare a fixed choice, checks every 16 or
+every character, shuffled schedules and an average of two forecasts. In free
+writing all 100 prompts switched at least nine times. On real continuations
+averaging the leading two beat choosing one by 0.03608 bits per character.
+The simpler two-child average did at least as well on this sample. Only
+three of 100 samples from the primary tree contained an understandable
+thought. Give each masked reader one version per prompt. Matched draws across
+versions can expose the correct prompt even with its contents hidden.
+
 ### Skipping wins by an established learner
 
 When a copied learner's parent starts winning again, compare updating it, skipping that step and sending the
@@ -1725,7 +1736,8 @@ The [reusable predictors plan](REUSABLE_PREDICTORS.md) sets the order and descri
    voting after it joins [F82] [F85] [F87] [F94] [F95] [F96] [F98] [F100].
    For [competing descendants](#competing-children-under-frozen-parents), measure what
    restricting access costs before growing deeper [F101]. Test conditional
-   competition during learning after the frozen inference comparison [F102].
+   competition on the two-source stream from [F102]. On natural Shakespeare check
+   the simpler two-writer average before adding depth [F103].
 2. [Smallest necessary branch](REUSABLE_PREDICTORS.md#2-smallest-necessary-branch) compares an interface,
    private vectors, a layer and a whole predictor on the same conflicts [V481] [V295] [F27] [F97] [F99].
 3. [Learned connections](REUSABLE_PREDICTORS.md#3-learned-connections) combine the [rotating challenger](#slow-votes-and-fast-warnings)
@@ -1763,7 +1775,7 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-27 the toolbox links all **652 numbered reports**. The 107 recent records include replications,
+As of 2026-12-27 the toolbox links all **653 numbered reports**. The 108 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
@@ -1771,7 +1783,7 @@ used open tests and left the closed exam sealed.
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
 | Columns | 31 | [C17]–[C31] | Includes the earlier [C1]–[C16] baselines |
-| LLM fundamentals | 103 | [F22]–[F102] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
+| LLM fundamentals | 104 | [F22]–[F103] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 484 | [V482]–[V485] | Skips 00048 |
 
 A link under *Related* points to a variant, baseline, diagnostic or implementation in the same family. Some earlier
@@ -1950,6 +1962,7 @@ Run `./research check` after editing.
 [F100]: llm-fundamentals/00100-backup-access/README.md
 [F101]: llm-fundamentals/00101-frozen-tree/README.md
 [F102]: llm-fundamentals/00102-flexible-routing/README.md
+[F103]: llm-fundamentals/00103-writing-tree/README.md
 
 [V1]: visual-motor-agent/00001-pixel-agent-and-babbling/README.md
 [V2]: visual-motor-agent/00002-acting-without-reward/README.md
