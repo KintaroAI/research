@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-27)** · 89 experiments through [00088](00088-context-reset/README.md). Planned. Separate context resets from switching experts and check intact words, uninterrupted text and abrupt jumps.
+**State (2026-12-27)** · 90 experiments through [00089](00089-parent-returns/README.md). Planned. Compare a returning parent with a frozen snapshot that skips or redirects updates on fresh stories and conflicting spelling.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -261,6 +261,7 @@ pip install torch numpy
 | [00086-average-drift](./00086-average-drift/) | Planned | Measure the change in each saved branch from its own starting score while the detector waits. |
 | [00087-smaller-shifts](./00087-smaller-shifts/) | Planned | Measure which of six new spelling conflicts threaten old skills and which trigger sustained warnings before adding any capacity. |
 | [00088-context-reset](./00088-context-reset/) | Planned | Separate context resets from switching experts and check intact words, uninterrupted text and abrupt jumps. |
+| [00089-parent-returns](./00089-parent-returns/) | Planned | Compare a returning parent with a frozen snapshot that skips or redirects updates on fresh stories and conflicting spelling. |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 
