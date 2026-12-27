@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Does a larger bank preserve Shakespeare? · F00026</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#142f38;--muted:#506570;--line:#d9e1e1;--green:#076858;--orange:#994712;--small:#256699;--wide:#00826f;--dense:#af5c27;--fresh:#7a5da0;--mono:ui-monospace,'Liberation Mono',monospace}
+body{margin:0;background:#f4f6f4;color:var(--ink);font:15px/1.48 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1140px;margin:auto;padding:24px 24px 42px}
+header,.row,.legend,.options{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.tag{font:600 12px/1.5 var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--green)}
+h1,h2,h3,p{margin:0}h1,h2,h3{line-height:1.2;letter-spacing:-.035em}
+h1{font-size:clamp(28px,4.4vw,45px);margin:12px 0 8px}
+h2{font-size:clamp(20px,3vw,25px);margin-bottom:6px}h3{font-size:17px;margin:0 0 5px}
+p{max-width:95ch}header{margin-bottom:8px}a{color:var(--green)}
+.card{border:1px solid var(--line);border-radius:14px;background:#fff;padding:19px 22px;margin:16px 0}
+.note,footer{font-size:14px;color:var(--muted)}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:23px;margin:15px 0 9px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:right;border-bottom:1px solid #e3e9e8;padding:6px 8px}
+th:first-child,td:first-child{text-align:left}
+thead th{font-weight:550;color:var(--muted);background:#f4f7f7;line-height:1.35;font-size:13px}
+td{font:14px var(--mono)}tbody th{font-weight:510;white-space:nowrap}
+.yes{color:var(--green);background:#ebf7f3}.no{color:var(--orange);background:#fdf3eb}
+.yes,.no{text-align:center;font-weight:600}
+#decision thead th:not(:first-child){text-align:center}
+#decision th small{display:block;font:13px/1.4 var(--mono);margin-top:2px}
+#decision td small{margin-right:4px}
+#decision h3 span{font-size:14px;color:var(--muted);font-weight:500;letter-spacing:0}
+.options{justify-content:flex-start;margin:9px 0}
+select,button{background:white;color:var(--ink);font:550 14px system-ui,sans-serif;padding:7px 10px;border:1px solid #a3b8bd;border-radius:7px;cursor:pointer}
+select{padding-right:9px;margin-left:5px}
+button[aria-pressed=true]{color:white;background:var(--green);border-color:var(--green)}
+button:hover,select:hover{border-color:var(--green)}
+:focus-visible{outline:3px solid #ca7131;outline-offset:2px}
+.legend{justify-content:flex-start;gap:8px 20px;font-size:14px;color:var(--muted)}
+.legend b{display:inline-block;vertical-align:middle;width:19px;border-top:3px solid;margin-right:6px}
+#curves{margin:16px 0 2px}
+svg{display:block;width:100%;font:13px system-ui,sans-serif;overflow:visible}
+svg text{fill:var(--muted)}
+#readout td,#readout th{padding:5px 6px}
+#readout tr.picked{background:#ebf6f2}
+#readout tr.divide>*{border-top:2px solid #cfdbd9}
+#readout h3{font-size:16px}
+#effects{margin-top:16px}
+#effects td{font-weight:550}
+#effects p{margin-top:7px}
+#effects .note{font-size:13px}
+#conclusion{border-left:3px solid var(--green);padding-left:11px;margin-top:14px}
+footer{padding:2px 3px}
+@media(max-width:960px){
+ main{padding:18px 14px 32px}.card{padding:16px 14px}.pair{gap:12px}
+ td,.yes,.no,#readout td{font-size:13px}
+ th,td,#readout td,#readout th{padding:5px 3px}
+}
+@media(max-width:840px){
+ .pair{grid-template-columns:1fr;gap:19px}
+ main{max-width:670px}
+ td,.yes,.no,#readout td{font-size:14px}
+ th,td,#readout td,#readout th{padding:6px 7px}
+ .row{gap:0}.options{gap:5px}.legend{font-size:13px;gap:5px 13px}
+}
+@media(max-width:480px){
+ main{padding:14px 9px 24px}.card{padding:14px 10px}
+ table,thead th,#decision th small,td,.yes,.no,#readout td{font-size:12px}
+ th,td,#readout td,#readout th{padding:6px 3px}
+ button,select{font-size:13px;padding:7px}
+ .options{gap:4px}.tag{font-size:11px}#decision td small{margin-right:1px}
+ #readout h3{font-size:15px}
+}
+@media(max-width:375px){
+ table,thead th,#decision th small,td,.yes,.no,#readout td{font-size:11px}
+ th,td,#readout td,#readout th{padding:6px 2px}
+ button,select{font-size:12px;padding:6px}
+ .legend{font-size:12px}
+}
+</style>
+</head>
+<body>
+<main>
+<header><span class="tag">LLM fundamentals · F00026</span><a href="summary.json" download>Download scores</a></header>
+<h1>Does a larger bank preserve Shakespeare?</h1>
+<p id="finding"></p>
+<section class="card">
+<h2>What changed with 10× more candidates?</h2>
+<p class="note">Each row compares 20,000 with 2,000 hidden units at the same group width. Both activate 200 units per byte. A result must pass all three thresholds for the same width on both seeds.</p>
+<div class="pair" id="decision"></div>
+<p class="note">Scores are in bits per byte (BPB). Positive gains mean a better final Shakespeare score or less forgetting. Positive cost means worse TinyStories prediction. Checks use the full precision of each score.</p>
+</section>
+<section class="card">
+<h2>Follow the switch to TinyStories</h2>
+<p class="note">Lower is better. At step 0 the sequential models have had 1,536 Shakespeare updates. The fresh control starts here. Both charts use the same scale and equally spaced checkpoints.</p>
+<div class="row">
+ <div id="metrics" class="options" role="group" aria-label="Chart metric">
+  <button data-key="shakespeare" aria-pressed="true">Shakespeare</button>
+  <button data-key="increase" aria-pressed="false">Forgetting</button>
+  <button data-key="stories" aria-pressed="false">TinyStories</button>
+ </div>
+ <label>Group width<select id="width"><option value="Groups100">100 units</option><option value="Groups10">10 units</option><option value="Singles">1 unit</option></select></label>
+</div>
+<div id="legend" class="legend"></div>
+<div id="curves" class="pair"></div>
+<div class="row">
+ <span class="note">TinyStories updates</span>
+ <div id="steps" class="options" role="group" aria-label="TinyStories updates"></div>
+</div>
+<div id="readout" class="pair" aria-live="polite"></div>
+<p class="note">The model column lists total units and group width. Before and after refer to Shakespeare at the switch and at the selected step. Their difference is forgetting. Dense uses all 200 units. Fresh uses the same dense initialization and learns only stories, so it has no old skill to lose. Both controls use the small run for each seed.</p>
+</section>
+<section class="card">
+<h2>Individual units or groups of 100?</h2>
+<p class="note">Each number subtracts the group-of-100 result from the individual-unit result at 2,048 story updates. Negative values favor individual units. Positive values favor groups of 100.</p>
+<div id="effects" class="pair"></div>
+<p id="conclusion"></p>
+</section>
+<footer>Each held-out probe contains 65,536 next-byte predictions. The training order and initialization change together between seeds. The data and probes stay fixed. All scores use ordinary routing with no training replay. Two seeds can reveal a reversal but cannot establish significance.</footer>
+</main>
+<script id="report" type="application/json">__REPORT__</script>
+<script>
+const data = JSON.parse(document.getElementById('report').textContent);
+const $ = id => document.getElementById(id);
+const pair = fn => data.seeds.map(seed => '<div>'+fn(data.results[seed],seed)+'</div>').join('');
+const signed = (x,n=5) => (x>0?'+':'')+x.toFixed(n);
+const absScore = x => x===null?'—':x.toFixed(4);
+const table = (cols,body) => '<table><thead><tr>'+cols.map(c=>'<th scope="col">'+c+'</th>').join('')+'</tr></thead><tbody>'+body+'</tbody></table>';
+const widths = names => names.map(n=>data.groups[n]).join(', ');
+const win = data.repeatable;
+$('finding').innerHTML = win.length
+ ? '<b>Growth passed on both seeds.</b> The qualifying group widths were '+widths(win)+'.'
+ : '<b>No group width passed on both seeds.</b> A larger bank did not consistently protect old text prediction while learning new text.';
+$('decision').innerHTML = pair((r,seed)=>{
+ const names=Object.keys(data.groups);
+ const passes=names.filter(name=>r.growth[name].passes_all);
+ const header=['Width','Final gain','Less lost','Story cost'];
+ const keys=Object.keys(data.limits);
+ keys.forEach((k,i)=>header[i+1]+='<small>'+(k==='story_cost'?'≤ ':'≥ ')+data.limits[k].toFixed(2)+'</small>');
+ const body=names.map(name=>{
+  const g=r.growth[name];
+  return '<tr><th scope="row">'+data.groups[name]+'</th>'+keys.map(k=>{
+   const ok=g.passed[k];
+   return '<td class="'+(ok?'yes':'no')+'"><small>'+(ok?'✓':'✕')+'</small>'+signed(g[k])+'</td>';
+  }).join('')+'</tr>';
+ }).join('');
+ return '<h3>Seed '+seed+' <span> · '+(passes.length?'Passed at width '+widths(passes):'No pass')+'</span></h3>'+table(header,body);
+});
+$('effects').innerHTML=pair((r,seed)=>{
+ const body=Object.entries(r.singles_minus_groups100).map(([bank,delta])=>
+  '<tr><th scope="row">'+(bank==='small'?'2,000':'20,000')+'</th>'+
+   ['shakespeare','increase','stories'].map(key=>'<td>'+signed(delta[key])+'</td>').join('')+'</tr>').join('');
+ return '<h3>Seed '+seed+'</h3>'+table(['Bank','Shakespeare','Forgetting','Stories'],body);
+});
+const contrasts=data.seeds.flatMap(seed=>Object.values(data.results[seed].singles_minus_groups100));
+const count=key=>contrasts.filter(d=>d[key]<0).length;
+$('conclusion').textContent='Across the four bank and seed combinations, individual units finished with lower loss in '+count('stories')+' of 4 comparisons on TinyStories and '+count('shakespeare')+' of 4 on Shakespeare. They forgot more in '+contrasts.filter(d=>d.increase>0).length+' of 4.';
+let metric='shakespeare', index=data.steps.length-1;
+const series=[
+ ['small','2,000','var(--small)'],['wide','20,000','var(--wide)'],
+ ['Dense','Dense','var(--dense)'],['Fresh','Fresh','var(--fresh)']
+];
+const byName=(r,key)=>key==='small'||key==='wide'?r.banks[key][$('width').value]:r.banks.small[key];
+const vals=(r,key)=>byName(r,key).points.map(p=>p[metric]);
+function render(){
+ const active=series.filter(([key])=>key!=='Fresh'||metric==='stories');
+ $('legend').innerHTML=active.map(([,name,c])=>'<span><b style="border-color:'+c+'"></b>'+name+'</span>').join('');
+ const all=data.seeds.flatMap(seed=>active.flatMap(([key])=>vals(data.results[seed],key)));
+ const low=Math.floor(Math.min(...all)*4)/4, high=Math.ceil(Math.max(...all)*4)/4;
+ const x=i=>48+i*66, y=v=>13+147*(high-v)/(high-low);
+ $('curves').innerHTML=pair((r,seed)=>{
+  let chart='';
+  for(let i=0;i<5;i++){
+   const v=high-i*(high-low)/4;
+   chart+='<line x1="43" x2="450" y1="'+y(v)+'" y2="'+y(v)+'" stroke="#dae3e3"/><text x="36" y="'+(y(v)+4)+'" text-anchor="end">'+v.toFixed(2)+'</text>';
+  }
+  chart+='<line x1="'+x(index)+'" x2="'+x(index)+'" y1="8" y2="166" stroke="#72888e" stroke-dasharray="3 3"/>';
+  data.steps.forEach((step,i)=>{
+   chart+='<text x="'+x(i)+'" y="183" text-anchor="middle" font-weight="'+(i===index?'700':'400')+'">'+step+'</text>';
+  });
+  for(const [key,label,c] of [...active].reverse()){
+   const line=vals(r,key);
+   chart+='<polyline points="'+line.map((v,i)=>x(i)+','+y(v)).join(' ')+'" fill="none" stroke="'+c+'" stroke-width="2.5"/>';
+   line.forEach((v,i)=>{
+    chart+='<circle cx="'+x(i)+'" cy="'+y(v)+'" r="'+(i===index?4.8:3)+'" fill="'+c+'" stroke="white" stroke-width="1"><title>'+label+' at '+data.steps[i]+' updates · '+v.toFixed(5)+' BPB</title></circle>';
+   });
+  }
+  const label=$('metrics').querySelector('[aria-pressed=true]').innerText;
+  return '<h3>Seed '+seed+' · '+label+' BPB</h3><svg role="img" aria-label="'+label+' over story updates for seed '+seed+'" viewBox="0 0 472 192">'+chart+'</svg>';
+ });
+ $('readout').innerHTML=pair((r,seed)=>{
+  const row=(a,label,picked,divider)=>{
+   const p=a.points[index];
+   return '<tr class="'+(picked?'picked ':'')+(divider?'divide':'')+'"><th scope="row">'+label+'</th><td>'+absScore(a.before)+'</td><td>'+absScore(p.shakespeare)+'</td><td>'+(p.increase===null?'—':signed(p.increase,4))+'</td><td>'+absScore(p.stories)+'</td></tr>';
+  };
+  let rows='';
+  for(const [bank,n] of [['small','2k'],['wide','20k']]){
+   for(const [name,w] of Object.entries(data.groups)){
+    rows+=row(r.banks[bank][name],n+' / '+w,name===$('width').value,w===100);
+   }
+  }
+  rows+=row(r.banks.small.Dense,'Dense',false,true)+row(r.banks.small.Fresh,'Fresh');
+  return '<h3>Seed '+seed+' · '+data.steps[index]+' story updates</h3>'+table(['Model','Before','After','Increase','Stories'],rows);
+ });
+}
+function select(id,fn){
+ $(id).querySelectorAll('button').forEach(btn=>btn.onclick=()=>{
+  $(id).querySelectorAll('button').forEach(el=>el.setAttribute('aria-pressed',el===btn));
+  fn(btn.dataset.key);
+  render();
+ });
+}
+$('steps').innerHTML=data.steps.map((step,i)=>'<button data-key="'+i+'" aria-pressed="'+(i===index)+'">'+step+'</button>').join('');
+select('metrics',key=>metric=key);
+select('steps',key=>index=Number(key));
+$('width').onchange=render;
+render();
+</script>
+</body>
+</html>

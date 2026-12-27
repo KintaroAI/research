@@ -198,7 +198,7 @@ pip install torch numpy
 | [00023-wide-bank](./00023-wide-bank/) | Complete | 20,000 individual units reached 1.470 bits per byte on stories, but lost 1.944 on Shakespeare. |
 | [00024-module-cross](./00024-module-cross/) | Complete | None of 24 swaps recovered 80% of the lost Shakespeare skill within the story budget. |
 | [00025-two-paths](./00025-two-paths/) | Complete | At 512-byte visits, two probabilities came within 0.007 bits per byte of source selection on both texts. |
-| [00026-second-seed](./00026-second-seed/) | Running | Does the small gain from growing the expert bank repeat on a second seed? |
+| [00026-second-seed](./00026-second-seed/) | Complete | The retention gain from growing the bank failed to repeat. Singles learned stories better but forgot more in all four comparisons. |
 | [00027-private-path](./00027-private-path/) | Running | How few new weights can learn stories while preserving Shakespeare? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
