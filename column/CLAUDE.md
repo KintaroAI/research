@@ -1,6 +1,6 @@
 # Column
 
-Latest check (2026-12-27) · c/00026 · Running. Try a two-win rule for choosing a leader while keeping cautious retirement of each local pair.
+Latest check (2026-12-27) · c/00026 · Complete. Short contests helped select the cue. Two clean runs missed the 64-scene recovery limit because the right cue still chose the wrong inputs.
 Self-organizing competitive categorization cell — a cortical minicolumn model.
 
 ## Repository Structure

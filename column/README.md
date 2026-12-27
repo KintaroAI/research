@@ -1,6 +1,6 @@
 # column
 
-**Current · 2026-12-27** · [c/00026](00026-short-duels/README.md) · Running. Try a two-win rule for choosing a leader while keeping cautious retirement of each local pair.
+**Current · 2026-12-27** · [c/00026](00026-short-duels/README.md) · Complete. Short contests helped select the cue. Two clean runs missed the 64-scene recovery limit because the right cue still chose the wrong inputs.
 Self-organizing competitive categorization cell — a cortical minicolumn model.
 
 ## What
@@ -266,7 +266,7 @@ Pure CPU, PyTorch. ~5,000 steps/s for instantaneous and streaming.
 | [00023](00023-find-the-cue/README.md) | Which cue selects the branch? | Complete · A/B won all four searches over 15 cue pairs. The visible rules were perfect. Hiding one input triggered refusal and left the other rule intact. |
 | [00024](00024-sparse-discovery/README.md) | Can sparse competition find the right branch? | Complete · A challenger let the correct rule take over in 1–4 observations when an early shortcut broke. Greedy needed 35–296. |
 | [00025](00025-noisy-feedback/README.md) | Can a receiver survive bad feedback? | Complete · After 18 false bits, immediate rejection destroyed every receiver. Local votes survived at the cost of slower recovery. |
-| [00026](00026-short-duels/README.md) | Can the prediction switch before a connection retires? | Running · Try a two-win rule for choosing a leader while keeping cautious retirement of each local pair. |
+| [00026](00026-short-duels/README.md) | Can a prediction change before retiring a connection? | Complete · Short contests helped select the cue. Two clean runs missed the 64-scene recovery limit because the right cue still chose the wrong inputs. |
 
 ## Repository structure
 

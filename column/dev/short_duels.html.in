@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Two wins to switch · Column 26</title>
+<style>
+:root{--blue:#253e53;--teal:#006f68;--red:#a2352c;--text:#405866;--line:#d3e0df}
+*{box-sizing:border-box}
+body{background:#f3f6f4;color:var(--blue);max-width:1030px;margin:auto;padding:30px 18px 48px;font:16px/1.45 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+section{background:white;border:1px solid var(--line);padding:20px 23px;margin-top:16px;border-radius:14px}
+h1,h2,h3,p{margin:0}
+h1{font:normal clamp(36px,5vw,53px)/1.15 Georgia,serif;letter-spacing:-.025em;margin:7px 0}
+h2{font-size:20px}h3{font-size:16px}
+p{margin:6px 0;color:var(--text);max-width:87ch}
+.tag{text-transform:uppercase;letter-spacing:.12em;color:var(--teal);font-size:12px;font-weight:750}
+.row,.controls,.legend,.between{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.between{justify-content:space-between}
+.controls{margin-top:13px}
+.small,.legend,summary,footer,small{font-size:13px;color:var(--text)}
+.ok{color:var(--teal)}.bad{color:var(--red)}
+.legend i{display:inline-block;width:11px;height:11px;background:var(--sw);margin-right:4px;border-radius:2px}
+label{display:grid;gap:4px;min-width:0;color:var(--text);font-weight:620;font-size:13px}
+button,select{cursor:pointer;background:white;color:var(--blue);font:600 14px system-ui,sans-serif;border-radius:6px;border:1px solid #b6c7cb;padding:8px 10px;max-width:100%}
+button:hover{background:#ecf5f5}
+button:disabled{opacity:.5;cursor:default}
+input[type=range]{accent-color:var(--teal);width:100%;cursor:pointer;margin:3px 0}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #80aed8;outline-offset:2px}
+.row span{font-size:14px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin:14px 0}
+.card{border-radius:9px;background:#f2f5fb;padding:14px 16px;min-width:0}
+.card:nth-child(even){background:#edf7f4}
+.stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:5px;font-size:13px;color:var(--text);margin:7px 0}
+.stats b{display:block;font-size:21px;line-height:1.2;color:var(--blue)}
+.track{position:relative;margin:5px 0}
+canvas{display:block;width:100%;height:42px;cursor:crosshair}
+.cursor{position:absolute;top:0;bottom:0;width:2px;background:#1c2632;pointer-events:none}
+.stripe{margin-top:15px;font-size:14px}
+#point{font-weight:700;font-size:15px}
+.box{padding:12px 15px;border-left:3px solid var(--teal);background:#f2f7f7;margin:15px 0 8px}
+.box p{margin:0}
+details{margin-top:10px}details p{font-size:14px}summary{cursor:pointer;font-weight:700}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px;text-align:right;margin:10px 0}
+th,td{padding:7px 5px;border-bottom:1px solid var(--line);white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+th{font-weight:600;color:var(--text)}
+tr.current{background:#edf7f4}td button{padding:4px 7px;font-size:13px}
+footer{margin-top:15px}
+@media(max-width:680px){
+ body{padding:20px 10px;font-size:15px}section{padding:16px 12px}
+ .pair{grid-template-columns:1fr;gap:8px;margin:10px 0}.card{padding:12px}
+ button,select{font-size:13px;padding:7px}table{font-size:13px}
+}
+</style>
+<header>
+<div class="tag">Column 26 · Online discovery</div>
+<h1>Two wins to switch</h1>
+<p>A learner can follow the right cue and still look at the wrong cells. Watch when A/B takes over from the misleading E/F shortcut and when its connections catch up.</p>
+<div class="controls">
+<label>Shortcut through scene 1,280<select id="case"><option value="alias">Perfect match</option><option value="original">7/8 chance of a match</option></select></label>
+<label>First rule<select id="hidden"><option value="0">Visible inputs</option><option value="1">One hidden input</option></select></label>
+<label>Feedback<select id="dose"><option value="0">Clean</option><option value="18">18 wrong bits</option><option value="36">36 wrong bits</option></select></label>
+<label>Seed<select id="seed"><option>0</option><option>1</option></select></label>
+</div>
+</header>
+<section>
+<div class="between"><h2>Prediction after the shortcut weakens</h2><span class="small">Last 512 scenes · uniform orders</span></div>
+<div id="stats" class="pair"></div>
+<p class="small">First A/B counts scenes until a prediction uses A/B. Stable counts completed updates until the correct cue and tables stay selected. A win on scene 3 can first affect the prediction on scene 4.</p>
+<div class="between controls">
+ <div class="legend">
+  <span><i style="--sw:#08776d"></i>A/B</span><span><i style="--sw:#d18927"></i>E/F</span><span><i style="--sw:#9aabbd"></i>Other cue</span>
+  <span><i style="--sw:#3c65ac"></i>Right A-first cells</span><span><i style="--sw:#aa3936"></i>Error</span>
+ </div>
+ <select id="zoom" aria-label="Chart range"><option value="1281">Last 512 scenes</option><option value="1">All scenes</option></select>
+</div>
+<div id="plots"></div>
+<input type="range" id="slider" aria-label="Inspect scene" min="1281" max="1792" value="1333">
+<div class="small between"><span id="lo"></span><span>1,792</span></div>
+<div class="between controls">
+ <div class="row"><button id="prev" aria-label="Previous scene">−</button><output id="point"></output><button id="next" aria-label="Next scene">+</button></div>
+ <div class="row"><button id="promote">Next promotion</button><button id="first">Duel first A/B</button><button id="stable">Duel stable</button></div>
+</div>
+<div id="event" class="box"></div>
+<p class="small" id="goal"></p>
+<details><summary>What competes in a duel?</summary>
+<p>Both methods use long-term vote counts to retire unreliable connections. Votes resolves tied cue ranks in a fixed order, favoring E/F. Duel keeps the incumbent. A tied challenger wins a mark if it disagrees and feedback favors it. Two wins within 64 scenes switch the next prediction. A lost disagreement, dropping out of the top rank or a change of incumbent clears the mark.</p>
+<p>A/B means to compare the order of A and B. If A is first the answer is AND of cells 1 and 2. In the hidden test an invisible bit replaces 2. B first calls for NAND of cells 3 and 4. Each learner queries at most eight pairs. Changing the leader can change subsequent observations at each receiver.</p>
+</details>
+</section>
+<section>
+<h2>Did the new policy pass?</h2>
+<p id="verdict"></p>
+<p class="small">Select a row to inspect the run. Recovery and errors refer to the final 512 scenes. Starts show the leaders after 1,280 updates. Compare recovery speeds only when both started on E/F.</p>
+<div class="scroll"><table><thead><tr><th>Seed · input · flips</th><th>Starts</th><th>Votes stable</th><th>Duel stable</th><th>Votes errors</th><th>Duel errors</th><th>Case</th></tr></thead>
+<tbody id="rows"></tbody></table></div>
+<p class="small" id="gates"></p>
+</section>
+<footer>Two seeds · Recorded training decisions · The page runs entirely offline</footer>
+<script>
+"use strict";
+const data=__RESULTS__,el=id=>document.getElementById(id),fmt=x=>x.toLocaleString("en-US");
+const nameOf=r=>r.method==="votes"?"Votes":"Duel";
+const cue=(stream,t)=>stream.slice(2*t-2,2*t);
+const parents=(r,t)=>r.history.ab.slice(4*t-4,4*t);
+const show=p=>p===".."?"none":p[0]+"+"+p[1];
+const stat=(v,k)=>'<div><b>'+v+'</b>'+k+'</div>';
+let runs,match;
+function table(){
+ const checks=data.gates;
+ el("gates").textContent="Gates in order · "+["original","shortcut","confirm"].map((g,i)=>["Original","Perfect shortcut","36 wrong bits"][i]+" "+(!checks[g]?"skipped":checks[g].passed?"passed":"failed")).join(" · ");
+ const timing=match.deadline?" The limit is "+match.deadline+" updates after the shift.":" This stream has no recovery deadline.";
+ el("verdict").textContent="Selected case "+(match.passed?"passed.":"failed.")+timing+" Duel made "+Math.abs(match.extra)+(match.extra>0?" more":" fewer")+" total errors than Votes. The allowance is 53 extra errors.";
+ let html="";
+ data.pairs.forEach((p,i)=>{
+  const a=data.runs[2*i],b=data.runs[2*i+1];
+  if(a.case!==runs[0].case||(a.dose===36)!==(runs[0].dose===36))return;
+  html+='<tr class="'+(match===p?"current":"")+'"><td><button data-i="'+i+'">'+a.seed+" · "+(a.hidden?"hidden":"visible")+" · "+a.dose+'</button></td><td>'+a.at_shift+" / "+b.at_shift+'</td><td>'+a.recovery+'</td><td>'+b.recovery+'</td><td>'+a.tail+'</td><td>'+b.tail+'</td><td class="'+(p.passed?"ok":"bad")+'">'+(p.passed?"Pass":"Fail")+'</td></tr>';
+ });
+ el("rows").innerHTML=html;
+ for(const btn of el("rows").querySelectorAll("button"))btn.onclick=()=>{
+  const r=data.runs[2*Number(btn.dataset.i)];el("seed").value=r.seed;el("hidden").value=Number(r.hidden);el("dose").value=r.dose;
+  change();el("stats").scrollIntoView({block:"center"});
+ };
+}
+function plot(){
+ const lo=+el("zoom").value,w=1793-lo;
+ el("slider").min=lo;el("lo").textContent=fmt(lo);
+ el("plots").innerHTML=runs.map((r,i)=>'<div class="between stripe"><b>'+nameOf(r)+'</b><span id="info'+i+'"></span></div><div class="track"><canvas id="cv'+i+'" width="'+w+'" height="42" aria-label="Cue, A-first parents and true errors for '+nameOf(r)+'"></canvas><div class="cursor"></div></div>').join("");
+ runs.forEach((r,i)=>{
+  const cv=el("cv"+i),ctx=cv.getContext("2d");
+  for(let t=lo;t<=1792;t++){
+   const c=cue(r.history.leader,t),p=parents(r,t).slice(0,2);
+   ctx.fillStyle=c==="AB"?"#08776d":c==="EF"?"#d18927":"#9aabbd";ctx.fillRect(t-lo,0,1,19);
+   ctx.fillStyle=p===(r.hidden?"..":"12")?"#3c65ac":"#e6ecf1";ctx.fillRect(t-lo,21,1,10);
+   if(r.history.hits[t-1]==="0"){ctx.fillStyle="#aa3936";ctx.fillRect(t-lo,33,lo===1?2:1,9)}
+  }
+  cv.onclick=e=>move(lo+Math.floor(e.offsetX*w/cv.clientWidth));
+ });
+}
+function move(t){
+ const lo=+el("zoom").value;
+ t=Math.max(lo,Math.min(1792,t));el("slider").value=t;el("point").textContent="Scene "+fmt(t);
+ for(const marker of document.querySelectorAll(".cursor"))marker.style.left=(100*(t-lo)/(1793-lo))+"%";
+ runs.forEach((r,i)=>{
+  const p=parents(r,t),correct=r.history.hits[t-1]==="1";
+  el("info"+i).innerHTML="<b>"+cue(r.history.leader,t)+'</b> · <span class="'+(correct?"ok":"bad")+'">'+(correct?"correct":"error")+"</span> · A first "+show(p.slice(0,2))+" · B first "+show(p.slice(2));
+ });
+ const r=runs[1],h=r.history,k=cue(h.secondary,t),c=cue(h.leader,t);
+ const verdict={p:"won again and takes over next scene",w:"earned a mark",l:"lost a disagreement",h:"did not change the leader",r:"resolved by rank"};
+ const action=h.events[t-1],feedback=h.hits[t-1]===h.feedback[t-1]?"accurate":"flipped";
+ let line=k===".."?"No challenger remained.":action==="r"?"The next leader was chosen by rank.":k+" "+verdict[action]+".";
+ el("event").innerHTML="<p><b>Duel</b> · "+c+" predicted. "+line+" Feedback was "+feedback+".</p>";
+}
+function jump(t){
+ if(t<+el("zoom").value){el("zoom").value="1";plot()}
+ move(t);
+}
+function change(){
+ runs=data.runs.filter(r=>r.case===el("case").value&&r.hidden===Boolean(+el("hidden").value)&&r.seed===+el("seed").value&&r.dose===+el("dose").value);
+ match=data.pairs[data.runs.indexOf(runs[0])/2];
+ el("stats").innerHTML=runs.map(r=>'<div class="card"><div class="between"><h3>'+nameOf(r)+'</h3><small>Started on '+r.at_shift+'</small></div><div class="stats">'+
+  stat(r.first_ab-1280,"First A/B")+stat(r.recovery,"Stable")+stat(r.tail,"Errors")+'</div><p class="small">E/F retired at scene '+fmt(r.retired)+' · '+fmt(r.costs.pairs)+' messages in all</p></div>').join("");
+ el("goal").textContent="Each strip shows the predicting cue before feedback, the A-first pair in A/B after learning, then true mistakes. Blue marks "+(runs[0].hidden?"a correctly empty A-first bank.":"cells 1 and 2.")+" The B-first pair should be 3+4.";
+ el("promote").disabled=!runs[1].promotions;
+ plot();move(runs[1].first_ab);table();
+}
+if(!data.gates.confirm)el("dose").options[2].remove();
+if(!data.gates.shortcut)el("case").options[0].remove();
+for(const key of ["dose","case","hidden","seed"])el(key).onchange=change;
+el("slider").oninput=e=>move(+e.target.value);el("prev").onclick=()=>move(+el("slider").value-1);el("next").onclick=()=>move(+el("slider").value+1);
+el("zoom").onchange=()=>{const t=+el("slider").value;plot();move(t)};
+el("promote").onclick=()=>{const ev=runs[1].history.events,j=ev.indexOf("p",+el("slider").value);jump(1+(j<0?ev.indexOf("p"):j))};
+el("first").onclick=()=>jump(runs[1].first_ab);el("stable").onclick=()=>jump(runs[1].stable);
+change();
+</script>
+</html>
