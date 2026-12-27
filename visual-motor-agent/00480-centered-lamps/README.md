@@ -1,6 +1,6 @@
 # 00480 · Does subtracting mean lamp brightness preserve both command mappings?
 
-**Complete, pending tag · 2026-12-26.** [Plan](../tasks/00495-centered-lamps.md) · [Reproduce](Makefile)
+**Complete · 2026-12-26.** Source `exp/vm-00480` · [Plan](../tasks/00495-centered-lamps.md) · [Reproduce](Makefile)
 
 **Centering the five lamp inputs raised joint movement accuracy from zero to 99.81%.** The adapter learned the reversed controls by update 486 and kept the original command mapping throughout training. Both modes reproduced every route taken with the correct commands supplied. Navigation still solved only 45 of 288 original mazes and 34 reversed mazes.
 
@@ -68,6 +68,8 @@ The centered adapter matched the supplied-mapping reference exactly on plans, sc
 ## Reproduction
 
 Run `make test run OUT=/tmp/vm480-copy` in this directory with vm451, vm465, vm469, vm476 and vm479 available. The Makefile runs the reference checks in a separate process to keep planner precision settings out of training. [Training and evaluation](../dev/navcenter.py) · [Independent CPU verifier](../dev/navcenter_verify.py) · [Settings](/home/user/data/research/visual-motor-agent/exp_00480/config.json) · [All weights and scores](/home/user/data/research/visual-motor-agent/exp_00480/training.npz) · [Reference scores](/home/user/data/research/visual-motor-agent/exp_00480/baseline/summary.json) · [Archive hashes](/home/user/data/research/visual-motor-agent/exp_00480/SHA256RESULT)
+
+A [clean copy of the tag](/home/user/data/research/visual-motor-agent/exp_00480/tag-verification.log) passed 132 tests, the media tests and independent CPU checks. It reproduced the experiment, scores, viewer, chart and video byte for byte.
 
 ## Next
 
