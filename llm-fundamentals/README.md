@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-27)** · 60 experiments through [00059](00059-packed-branches/README.md). Running. Keep the same ranking and spend the saved storage on additional contexts.
+**State (2026-12-27)** · 61 experiments through [00060](00060-transition-alarm/README.md). Running. Use local changes in predictions of character pairs to detect a new text.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -232,6 +232,7 @@ pip install torch numpy
 | [00057-branch-value](./00057-branch-value/) | Complete | Ranking branches by predictive value recovered 75% of the loss from frequency pruning and still missed the quality limit. |
 | [00058-fast-opening](./00058-fast-opening/) | Running | Start fast and slow both learners only when prediction errors signal a change. |
 | [00059-packed-branches](./00059-packed-branches/) | Running | Keep the same ranking and spend the saved storage on additional contexts. |
+| [00060-transition-alarm](./00060-transition-alarm/) | Running | Use local changes in predictions of character pairs to detect a new text. |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 
