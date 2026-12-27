@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-27)** · 30 experiments through [00029](00029-byte-selector/README.md). Running. How much switching can byte pairs explain without scoring both full models?
+**State (2026-12-27)** · 31 experiments through [00030](00030-time-or-size/README.md). Running. Can longer matched training close the story gap within 10% extra weights?
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -202,6 +202,7 @@ pip install torch numpy
 | [00027-private-path](./00027-private-path/) | Complete | Keeping a fixed parent and a rank-32 change met quality limits at 28.5% extra weights. Smaller paths missed on stories. |
 | [00028-private-embedding](./00028-private-embedding/) | Running | Should stories get their own byte vectors or more weights inside the Transformer? |
 | [00029-byte-selector](./00029-byte-selector/) | Running | How much switching can byte pairs explain without scoring both full models? |
+| [00030-time-or-size](./00030-time-or-size/) | Running | Can longer matched training close the story gap within 10% extra weights? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 

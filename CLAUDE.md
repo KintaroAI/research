@@ -15,7 +15,7 @@ There are four topics. Each is a directory with its own `README.md` (overview, c
 | `visual-motor-agent/` | One universal next-token model (pixels, body, moves) living one life and learning online; C++/CUDA model, Python worlds, small PyTorch models beside it | **Active** since 2026-10-23 | vm-00481 (2026-12-26). The adapter learned a second reversal by update 338 and kept the first without replay, reaching 99.87% joint accuracy on 28,118 conflicts. |
 | `thalamus-sorter/` | Topographic maps from temporal correlation; clusters wired to columns, a feedback loop, a forage benchmark | Running · 2026-12-27 | 31 through ts-00032. Can a receiver refuse to connect when no sender predicts its outcome? |
 | `column/` | A soft winner-take-all cell with Hebbian learning and no backprop (a cortical minicolumn model) | Running · 2026-12-27 | 20 through c/00020. Can local cells learn to communicate the state of two hidden squares in one symbol? |
-| `llm-fundamentals/` | GPT-2 training in raw CUDA/C: banded sparsity, grokking, sequential evaluation, fact memorization | Running · 2026-12-27 | 30 through F00029. How much switching can byte pairs explain without scoring both full models? |
+| `llm-fundamentals/` | GPT-2 training in raw CUDA/C: banded sparsity, grokking, sequential evaluation, fact memorization | Running · 2026-12-27 | 31 through F00030. Can longer matched training close the story gap within 10% extra weights? |
 
 ### Current focus (2026-12-27)
 
