@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-27)** · 82 experiments through [00081](00081-third-branch/README.md). Running. Only grow when neither learner predicts well for several consecutive excerpts. Test useful transfer and conflicting spellings.
+**State (2026-12-27)** · 83 experiments through [00082](00082-copy-window/README.md). Planned. Choose the parent by its last four forecasts instead of one and check whether the new branch takes over.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -254,6 +254,7 @@ pip install torch numpy
 | [00079-word-boundaries](./00079-word-boundaries/) | Running | Move every switch to a word boundary and test whether the benefit survives without broken words. |
 | [00080-pair-alarm](./00080-pair-alarm/) | Running | Test whether the better of two observed losses warns about a spelling conflict and stays quiet on ordinary stories. |
 | [00081-third-branch](./00081-third-branch/) | Running | Only grow when neither learner predicts well for several consecutive excerpts. Test useful transfer and conflicting spellings. |
+| [00082-copy-window](./00082-copy-window/) | Planned | Choose the parent by its last four forecasts instead of one and check whether the new branch takes over. |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 
