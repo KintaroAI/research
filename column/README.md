@@ -283,6 +283,7 @@ Pure CPU, PyTorch. ~5,000 steps/s for instantaneous and streaming.
 | [00040](00040-group-boundaries/README.md) | Do learned boundaries help at equal sequence length? | Complete · Two C39 streams. Original versus recut found 12/12 versus 7/12 at trial 256. Both solved 4,608/4,608 final transfers versus 2,688 ungrouped. Partial alignment survived. |
 | [00041](00041-shifted-cuts/README.md) | Can groups still transfer without any original interior cuts? | Complete · Reused two C40 streams and shifted every interior cut for 1,280 trials per cue. Shifted solved 1/12 cue cases at all checkpoints, giving 384/4,608 transfers. Aligned and Recut each solved 4,608, Flat 2,688. |
 | [00042](00042-learned-cuts/README.md) | Can recurring pieces reveal where to split the raw moves? | Complete · Reused two C41 streams. Learned all five cuts on 2,141/2,147 first-seen ambiguous paths versus 187 for Uniform. At 256 trials per cue the learners recovered 12/12 versus 7/12 effects. Both solved 4,608/4,608 transfers. |
+| [00043](00043-unknown-count/README.md) | Can the parser infer both count and boundaries from the raw moves? | Planned · Compare learned and uniform spelling probabilities on both C42 histories. |
 
 ## Repository structure
 
