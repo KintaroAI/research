@@ -1,0 +1,118 @@
+<!DOCTYPE html><html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Four links · Column 34</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;padding:32px 16px 60px;max-width:1020px;background:#f1f4f2;color:#163643;font:16px/1.46 system-ui;font-variant-numeric:tabular-nums}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(30px,5vw,50px);line-height:1.08;letter-spacing:-.044em;margin:.2em 0}
+h2{font-size:1.15em}h3{font-size:1em}header p{max-width:760px}
+small,.dim{color:#536873;font-size:.88em}.caps{font-size:12px;letter-spacing:.1em;font-weight:750;text-transform:uppercase;color:#06685d}
+label{display:grid;gap:5px;font-size:14px;font-weight:600}select,button{font:inherit;color:inherit;border-radius:7px;border:1px solid #aec0c4;background:white;padding:.48em .75em;cursor:pointer;min-width:0}
+button:hover{background:#eaf1ef}.row,nav{display:flex;align-items:center;flex-wrap:wrap;gap:8px 15px}
+nav{margin-top:18px}section{background:white;border:1px solid #d4dddd;margin-top:14px;padding:clamp(12px,2.8vw,24px);border-radius:14px}
+section>p{margin:6px 0 12px}.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+h3{padding-bottom:6px}.rank{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:3px}
+.item{text-align:center;background:#eef1f5;color:#465664;border-radius:6px;padding:5px 0 3px;font-size:13px}
+.src{background:#11675b;color:white}.copy{background:#d4e5fa;color:#144773}.rhythm{background:#f5dbaf;color:#6d4816}
+.item b,.item span{display:block}.item b{font-size:18px}.item span{font-size:12px;letter-spacing:-.025em}
+.brackets{display:grid;grid-template-columns:2fr 1fr;gap:4px;color:#536873;font-size:12px;text-align:center;margin:6px 0}.brackets div{border-top:2px solid #b4c7c9;padding-top:4px}
+.key{display:inline-block;height:11px;width:11px;border-radius:3px;margin-right:4px}
+#slider{width:100%;margin:12px 0;accent-color:#106b63}
+.track{display:grid;grid-template-columns:repeat(128,1fr);gap:1px;margin:4px 0}.track i{display:block;height:12px;background:#c5e6dd}
+.track i.bad{background:#c44227}.track i.here{outline:2px solid #243a4a;z-index:2}
+.readout{font-size:14px;font-weight:600}.fault{color:#a9341c}.correct{color:#166557}
+#lines{display:grid;gap:12px;margin:13px 0}.tag{border-radius:5px;background:#eef3f5;padding:5px 9px;font-size:14px;font-weight:650}
+#details{font-size:15px;color:#384f5a;margin-top:12px}
+table{width:100%;text-align:right;border-collapse:collapse}td,th{padding:7px 4px;border-bottom:1px solid #dce4e4}
+th:first-child{text-align:left}td:nth-child(2),td:nth-child(4){font-weight:750;color:#076557}
+@media(max-width:720px){.cols{grid-template-columns:1fr;gap:10px}.item{font-size:12px}.item span{font-size:11px}.track{grid-template-columns:repeat(64,1fr)}}
+@media(max-width:450px){body{padding:18px 8px;font-size:15px}section{padding:10px}.item{font-size:10px}.item span{font-size:10px}.item b{font-size:16px}table{font-size:12px}td,th{padding:6px 1px}button{font-size:13px;padding:.45em}.row{gap:6px}}
+</style>
+<header><div class="caps">Local learning · C34 compared with C32</div>
+<h1>Which four inputs survive?</h1>
+<p>Each receiver predicts whether two signals are both on. Two copies are perfect until scene 384.
+The receiver has already chosen its neighbors. Now it has to find which signals still work.</p></header>
+<nav><label>Stream<select id="trial"></select></label><label>Receiver<select id="receiver"></select></label>
+<button id="example">Show the late switch</button></nav>
+<section>
+<h2>1 &nbsp; Rank senders after 128 observations</h2>
+<p id="rule"></p>
+<div class="cols" id="scores"></div>
+<div class="row dim"><span><i class="key src"></i>True input</span><span><i class="key copy"></i>Its copy</span>
+<span><i class="key rhythm"></i>Rhythm decoy</span><span><i class="key" style="background:#eef1f5"></i>Other</span></div>
+<p id="ranknote" class="dim"></p></section>
+<section>
+<h2>2 &nbsp; Follow the competition after the copies diverge</h2>
+<p>Each strip shows 256 live predictions. Red marks errors. The outline marks the current scene. The chosen pair can change after every answer.</p>
+<div class="row"><strong id="scene"></strong><button id="back">Previous</button><button id="next">Next</button><button id="different">Next disagreement</button></div>
+<input id="slider" type="range" min="385" max="640" value="609" aria-label="Scene">
+<div class="row" id="target"></div>
+<div id="lines"></div><div class="dim" id="difference" aria-live="polite"></div>
+<div id="details"></div>
+</section>
+<section>
+<h2>3 &nbsp; Compare all eight receivers on this stream</h2>
+<p>Errors out of 2,048 predictions in each column. The final test freezes the learned pairs and removes the rhythm on fresh inputs. Open and Wide always keep all senders.</p>
+<table><thead><tr><th>Wiring</th><th>Live<br>4 slots</th><th>Live<br>6 slots</th><th>Final<br>4 slots</th><th>Final<br>6 slots</th></tr></thead><tbody id="totals"></tbody></table>
+<p class="dim">Adjusted measures association within high and low activity. Raw pools the observations. The streams and feedback errors match across both experiments. Each receiver checks two pairs per scene, except Wide checks 28 in the first 128 scenes.</p>
+</section>
+<script>
+const trials=__TRIALS__, pairs=__PAIRS__;
+const $=id=>document.getElementById(id);
+const stream=$('trial'), cell=$('receiver'), slider=$('slider');
+const arms=['Adjusted4','Adjusted6','Raw4','Raw6'];
+for(const key of Object.keys(trials))stream.add(new Option(key.replaceAll('-',' · '),key));
+for(let i=0;i<8;i++)cell.add(new Option(i+1,i));
+let results={};
+function render(){
+ const d=trials[stream.value], j=+cell.value, hidden=stream.value.includes('hidden'), loc=[j,(j+1)%8];
+ const orig=loc.map(i=>d.layout[i]), twin=loc.map(i=>d.layout[i+8]);
+ $('rule').textContent=hidden?'Both true senders are hidden. The rhythm still changes the chance that the target is on.':
+   'The true inputs are #'+(orig[0]+1)+' and #'+(orig[1]+1)+'. Their copies are #'+(twin[0]+1)+' and #'+(twin[1]+1)+'.';
+ $('scores').innerHTML=['Adjusted','Raw'].map(arm=>{
+   const v=d.ranks[j][arm];
+   const rank=v.map((_,i)=>i).sort((a,b)=>v[b]-v[a]||a-b).slice(0,6);
+   const cards=rank.map(i=>{
+     const kind=(!hidden&&orig.includes(i))?'src':(!hidden&&twin.includes(i))?'copy':d.layout.indexOf(i)>=16?'rhythm':'';
+     const label={src:'True',copy:'Copy',rhythm:'Decoy','':'Other'}[kind];
+     return '<div class="item '+kind+'">'+label+'<b>#'+(i+1)+'</b><span>'+v[i].toFixed(2)+'</span></div>';
+   });
+   return '<div><h3>'+arm+'</h3><div class="rank">'+cards.join('')+'</div><div class="brackets"><div>Kept in both</div><div>Only six</div></div></div>';
+ }).join('');
+ $('ranknote').textContent='Each card gives the sender number and its association score. Only the order within each method matters. Lower sender numbers break ties.';
+ const rows=d.rows;
+ results=Object.fromEntries(arms.map(a=>[a,d.tracks[a][j].map(([pair,table],t)=>{
+  const row=rows[t], [x,y]=pairs[pair], obs=table[(+row[x])*2+(+row[y])], guess=+(obs==='1');
+  return {x,y,guess,wrong:guess!==+row[24+j],obs,table};
+ })]));
+ $('totals').innerHTML=Object.entries(d.table).map(([a,nums])=>'<tr><th>'+a+'</th>'+nums.map(n=>'<td>'+n+'</td>').join('')+'</tr>').join('');
+ $('difference').textContent='';
+ update();
+}
+function update(){
+ const d=trials[stream.value], j=+cell.value, t=+slider.value-385, row=d.rows[t];
+ const feedback=d.flips[j].includes(384+t);
+ $('scene').textContent='Scene '+slider.value;
+ $('target').innerHTML='<span class="tag">Target '+row[24+j]+'</span><span class="tag '+(feedback?'fault':'')+'">'+(feedback?'Feedback flipped':'Feedback correct')+' after prediction</span>';
+ $('lines').innerHTML=arms.map(a=>{
+   const trace=results[a], v=trace[t];
+   const blocks=trace.map((r,i)=>'<i title="Scene '+(385+i)+'" class="'+(r.wrong?'bad ':'')+(i===t?'here':'')+'"></i>').join('');
+   return '<div><div class="readout row"><span>'+a.slice(0,-1)+' · '+a.slice(-1)+' slots</span><span>#'+(1+v.x)+' ('+row[v.x]+') & #'+(1+v.y)+' ('+row[v.y]+') → '+v.guess+' <b class="'+(v.wrong?'fault':'correct')+'">'+(v.wrong?'Miss':'Hit')+'</b></span><span class="dim">'+trace.filter(r=>r.wrong).length+' errors</span></div><div class="track">'+blocks+'</div></div>';
+ }).join('');
+ $('details').textContent=(stream.value==='3201-visible-flips'&&j===2)?
+ 'Watch scenes 608–609. After incorrect feedback, both six-slot receivers switch away from the true pair. The four-slot receivers keep it throughout. At scene 625 the copy disagrees and changes the six-slot answer.':
+ 'Only two senders produce each answer. An unseen or tied entry gives zero. A corrupted report changes what is learned after the decision. Use the slider to compare both budgets on exactly the same scene.';
+}
+function example(){stream.value='3201-visible-flips';cell.value='2';slider.value=625;render()}
+function jump(t){slider.value=t;$('difference').textContent='';update()}
+$('example').onclick=example;
+$('next').onclick=()=>jump(+slider.value+1);
+$('back').onclick=()=>jump(+slider.value-1);
+$('different').onclick=()=>{
+ for(let i=1;i<=256;i++){
+   const t=(+slider.value-385+i)%256;
+   if(new Set(arms.map(a=>results[a][t].guess)).size>1)return jump(t+385);
+ }
+ $('difference').textContent='The four histories agree on every live prediction for this receiver.';
+};
+stream.onchange=cell.onchange=render;slider.oninput=()=>jump(+slider.value);example();
+</script></html>

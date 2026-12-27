@@ -8,3 +8,6 @@ run:
 	$(PYTHON) -B ../dev/four_links.py --base "$(BASE)" --out "$(OUT)"
 verify:
 	$(PYTHON) -B ../dev/check_four_links.py --base "$(BASE)" --out "$(OUT)"
+.PHONY: page
+page:
+	$(PYTHON) -B ../dev/four_links_view.py --base "$(BASE)" --out "$(OUT)"
