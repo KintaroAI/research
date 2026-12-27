@@ -1,6 +1,6 @@
 # F00103 · Can several weak writers produce a meaningful continuation?
 
-**Complete · 27 December 2026** · [Plan](../tasks/00091-writing-tree.md) · [Reproduce](Makefile)
+**Complete · 27 December 2026** · Source `exp/00103` (`fa3b3621`) · [Plan](../tasks/00091-writing-tree.md) · [Reproduce](Makefile)
 
 **The tree changed writers often. Those changes did little for prediction.**
 Reconsidering the winner every character produced 3,134 switches on 100
