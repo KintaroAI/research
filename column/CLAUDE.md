@@ -1,6 +1,6 @@
 # Column
 
-Latest check (2026-12-27) · c/00023 · Complete. A/B won all four searches over 15 cue pairs. The visible rules were perfect. Hiding one input triggered refusal and left the other rule intact.
+Latest check (2026-12-27) · c/00024 · Running. Query up to eight of 225 local pairs per scene. Test whether a challenger can prevent early lock-in.
 Self-organizing competitive categorization cell — a cortical minicolumn model.
 
 ## Repository Structure
