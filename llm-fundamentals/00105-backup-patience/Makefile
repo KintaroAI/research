@@ -10,3 +10,8 @@ test:
 	cd ../dev && $(abspath $(PYTHON)) -B -m unittest -v test_access_backup test_backup_patience
 run: test
 	$(PYTHON) -Bu ../dev/backup_patience.py --source "$(SOURCE)" --control "$(CONTROL)" --out "$(OUT)"
+.PHONY: verify page
+verify:
+	$(PYTHON) -Bu ../dev/verify_patience.py --source "$(SOURCE)" --control "$(CONTROL)" --out "$(OUT)"
+page:
+	$(PYTHON) -Bu ../dev/patience_page.py "$(OUT)"
