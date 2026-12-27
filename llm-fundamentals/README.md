@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-27)** · 38 experiments through [00037](00037-second-visit/README.md). Running. Can an alarm decide which skill to keep when the source returns?
+**State (2026-12-27)** · 38 experiments through [00037](00037-second-visit/README.md). Complete. Replacing a memory helped the second return but discarded the first returning skill. Both training orders failed the combined check.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -209,7 +209,7 @@ pip install torch numpy
 | [00034-blocks](./00034-blocks/) | Complete | In long training blocks the older skill deteriorated by 0.68–0.71 BPB for Shakespeare and stories. A saved snapshot helped in both directions. |
 | [00035-memory-alarm](./00035-memory-alarm/) | Complete | Both alarms caught the two Shakespeare switches in one to three updates. The periodic copy missed the quality limit by 0.0054 bits per byte. |
 | [00036-average-on-alarm](./00036-average-on-alarm/) | Complete | A 32-update moving average beat an exact switch snapshot on both Shakespeare changes. Repeat visits remain untested. |
-| [00037-second-visit](./00037-second-visit/) | Running | Can an alarm decide which skill to keep when the source returns? |
+| [00037-second-visit](./00037-second-visit/) | Complete | Replacing a memory helped the second return but discarded the first returning skill. Both training orders failed the combined check. |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 
