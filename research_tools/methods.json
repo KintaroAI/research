@@ -44,7 +44,8 @@
       "checking-whether-sharing-is-harmful": "Compare surprise-triggered trials with periodic trials on the missed i/o swap.",
       "self-generated-retention-tests": "Test whether removing the parent hurts on fixed samples from before the fork.",
       "pricing-a-private-path": "Compare with a cheaper branch at the same fork time.",
-      "weighting-forecasts-by-past-errors": "Test access separately with every predictor available."
+      "weighting-forecasts-by-past-errors": "Test access separately with every predictor available.",
+      "competing-children-under-frozen-parents": "Compare a preserved predictor that votes with one that restricts which copies may answer."
     },
     "next": "Require two consecutive losses before sleeping. Hold first activation fixed and charge for every probe and vote."
   },
@@ -436,5 +437,39 @@
       "pricing-a-private-path": "Compare the adapted letter map with the full private branch."
     },
     "next": "Test a cue derived from past forecasts against unchanged text. Compare with both carried and fixed starting probabilities."
+  },
+  "competing-children-under-frozen-parents": {
+    "aliases": [
+      "sibling competition",
+      "frozen parent routing",
+      "recursive branching",
+      "specializing children",
+      "hierarchical experts",
+      "flat competition",
+      "exact twins"
+    ],
+    "inputs": "F64 Winner checkpoints, two 562,176-weight Transformers with independent optimizer histories. Each row has one initial character and 128 targets. Raw losses are in nats.",
+    "outputs": "Two sibling pairs. Use only the first 32 losses to choose a parent and a child. Compare the remaining 96 in bits per character before updating the winner on the entire excerpt.",
+    "evidence": "F101 found all eight shifted children beat their siblings on their own unseen continuations. Permuting assignments within a parent cost 0.17661 to 0.28251 bits per character. Exact twins specialized too.",
+    "limits": "The split time and excerpt boundaries are supplied. One seed, two orders, interleaved practice and an artificial spelling rule. Tree stores six models, Flat four. Both score four candidates per decision.",
+    "code": [
+      "llm-fundamentals/dev/tree_text.py:prepare",
+      "llm-fundamentals/dev/frozen_tree.py:competitors",
+      "llm-fundamentals/dev/frozen_tree.py:select",
+      "llm-fundamentals/dev/frozen_tree.py:tick",
+      "llm-fundamentals/dev/tree_score.py:against_sibling",
+      "llm-fundamentals/dev/tree_score.py:evaluate",
+      "llm-fundamentals/dev/tree_score.py:gates",
+      "llm-fundamentals/dev/verify_tree.py:verify"
+    ],
+    "negative": {
+      "F101": "The frozen hierarchy cost 0.01771 and 0.01208 over Flat. The gain over continuing two learners missed 0.03 in SG. The deeper split was withheld."
+    },
+    "related": {
+      "copying-a-learner-under-conflict": "Decide when preserving the original is useful.",
+      "training-the-best-predictor": "Compare the prefix winner with assignment after observing the entire excerpt.",
+      "weighting-forecasts-by-past-errors": "Compare a fixed route with updating the forecast probabilities as each character arrives."
+    },
+    "next": "Try a cheap first selector and allow all four to compete on uncertain prefixes. Charge for the selector and compare with random extra checks and Flat."
   }
 }

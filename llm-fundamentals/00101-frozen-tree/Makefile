@@ -25,3 +25,7 @@ verify:
 	$(PYTHON) -Bu ../dev/verify_tree.py "$(OUT)"
 page:
 	$(PYTHON) -Bu ../dev/tree_page.py "$(OUT)"
+.PHONY: confirm
+confirm:
+	CUDA_VISIBLE_DEVICES=$(SG_GPU) $(PYTHON) -Bu ../dev/check_tree_gpu.py "$(OUT)" SG
+	CUDA_VISIBLE_DEVICES=$(GS_GPU) $(PYTHON) -Bu ../dev/check_tree_gpu.py "$(OUT)" GS

@@ -105,3 +105,13 @@ sparse voting schedules for general use. Periodic checks saved 58.47% of backup 
 on the incoming stream but missed all four i/o return margins. Test the deactivation rule
 separately. Reconsider sparse voting if it clears the same 0.03 loss margin within half
 the backup forecast budget in every case. Keep the boundary-aware reset diagnostic only.
+
+## Separate specialization from the choice to grow deeper
+
+**27 December 2026.** [F101](llm-fundamentals/00101-frozen-tree/README.md) found that
+every child beat its sibling on its own new continuations. Direct competition among
+four also protected the old skills and beat the frozen hierarchy in both orders.
+Use Flat as the control. Do not add another level under the same exclusive gate.
+Revisit depth if the parent decision earns the planned quality margin, or if a
+separate cost comparison shows similar quality at a lower total cost. The scheduled
+[F100 backup test](#keep-continuous-voting-as-the-access-control) remains open.

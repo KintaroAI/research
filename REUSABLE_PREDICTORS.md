@@ -12,16 +12,18 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-[F100](llm-fundamentals/00100-backup-access/README.md) tested access without retraining.
-Periodic checks passed 8/12, missing all four i/o conflicts. On those returns, waiting
-for the first vote cost 0.02878 bits per character and later inactive stretches cost
-0.02809. With every model active, resetting probabilities at a known boundary passed
-8/8 spelling comparisons. Gradual adjustment without that cue passed 4/8.
+[F101](llm-fundamentals/00101-frozen-tree/README.md) tested the first generation
+under two frozen specialists. Each child earned its place on unseen continuations.
+Exact copies specialized too. Direct four-way competition beat the tree by 0.01771
+and 0.01208 bits per character. Removing the parents at test time brought the same
+children within 0.0025 of Flat. Hold further growth.
 
-**In progress** · [F101](llm-fundamentals/tasks/00089-frozen-tree.md) takes priority over
-testing two losses before sleeping. Start from F64's specialists and test one split into
-two competing children each. Check held-out suffix gains against flat competition before
-growing deeper. Both orders will be stored in `~/data/research/llm-fundamentals/exp_00101`.
+**Next proposed test** · Keep the four learners frozen. Use a cheap predictor of
+parent choice on each 32-character prefix. Run two children on clear inputs, all four
+on uncertain ones. Set the cutoff from training prefixes. Compare with Flat and
+random extra checks at the same cost on fresh passages. Start with
+`./research tool "sibling competition"`. The [F100](llm-fundamentals/00100-backup-access/README.md)
+test of requiring two losses before a backup sleeps remains open.
 
 ## Research priorities
 
@@ -74,6 +76,11 @@ both swaps in one order. Preserve the early checkpoint when testing later decisi
 [F100](llm-fundamentals/00100-backup-access/README.md) found that the backup voted
 on 499 of 512 i/o returns across phases and later stopped voting on 226. Separate delay
 in first activation from time spent asleep after it has joined.
+
+[F101](llm-fundamentals/00101-frozen-tree/README.md) used preserved parents as
+detectors for finer competition. All four sibling pairs beat both shuffled routes
+and each parent's best single child. The tree lost to direct competition. Separate
+the value of the new predictors from the value of restricting access to them.
 
 ### First comparison and replication controls
 

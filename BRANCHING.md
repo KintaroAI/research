@@ -56,8 +56,14 @@ learn which earlier winners prepare each successor.
 | Many visits | Keep connections that repeatedly improve a local forecast. Let groups with similar inputs or consequences become neighbors. | Shuffle the neighbors while preserving degree and compute. Measure loss of useful behavior. |
 | A branch's lifetime | New branches adapt quickly. Reliable ones change more slowly. Pause private optimizer state, decay and averaging while idle. | Test the original path alone, then with the current router and shared visual system. |
 
-Compare a two-level competition with four leaves against a flat four-way choice with the same leaf
-capacity. Allow a new connection to start as a candidate before retiring an old one. Two alternatives
+[F101](llm-fundamentals/00101-frozen-tree/README.md) compared two levels with four
+leaves against a flat four-way choice. Start from two specialists. Freeze them as
+detectors and give each two copies that compete for updates. In the spelling test
+even identical siblings specialized. Letting all four compete directly won both
+orders and stored two fewer models. The next question is whether a cheaper detector
+can select a pair while letting the other children challenge uncertain choices.
+
+Allow a new connection to start as a candidate before retiring an old one. Two alternatives
 that take turns may rarely fire together, so also compare their predictions on the same inputs.
 Record the change in the old skill after each switch and the time to acquire the new skill.
 

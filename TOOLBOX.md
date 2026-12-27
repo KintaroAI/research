@@ -21,7 +21,7 @@ The [report index](/home/user/data/research/2026-12-27/reports.html) covers all 
 
 ## Find a tool
 
-139 entries in 20 categories. Short links open the original reports. **S** means [sorting](thalamus-sorter/README.md),
+140 entries in 20 categories. Short links open the original reports. **S** means [sorting](thalamus-sorter/README.md),
 **C** means [columns](column/README.md), **F** means [LLM fundamentals](llm-fundamentals/README.md)
 and **V** means [visual motor](visual-motor-agent/README.md).
 For example, [V100] opens experiment `vm-00100`.
@@ -1255,6 +1255,20 @@ rate tenfold helped [F39]. On shorter visits the winner matched the source on 98
 updates yet lost to freezing [F40]. Reducing the original model's peak rate too, so both used 0.0001,
 saved 0.128 and 0.133 bits per byte over freezing [F41]. Check each skill's loss alongside the assignments.
 
+### Competing children under frozen parents
+
+Start with two specialists [F64]. Give each two independent children with copied
+optimizer states. Choose the parent and then the child by prediction error on
+the same prefix. Score the child on the untouched continuation. Only the winner
+learns after the passage. Test exact copies against opposite small shifts [F101].
+
+Check both children against each other on their own wins, against shuffled choices
+with the same counts and against always using the better single child. In both orders
+the children learned different spellings even from exact copies. **Check access
+separately.** Four directly competing children beat the tree by 0.01771 and 0.01208
+bits per character at four candidates each. Removing the parent decision at test
+time brought the same Tree children within 0.0025 of Flat. The split time was given.
+
 ### Skipping wins by an established learner
 
 When a copied learner's parent starts winning again, compare updating it, skipping that step and sending the
@@ -1700,6 +1714,8 @@ The [reusable predictors plan](REUSABLE_PREDICTORS.md) sets the order and descri
 1. [Temporary branching](REUSABLE_PREDICTORS.md#1-temporary-branching) combines [copying](#copying-a-learner-under-conflict)
    with [self-generated examinations](#self-generated-retention-tests). Test how long a backup should keep
    voting after it joins [F82] [F85] [F87] [F94] [F95] [F96] [F98] [F100].
+   For [competing descendants](#competing-children-under-frozen-parents), measure what
+   restricting access costs before growing deeper [F101].
 2. [Smallest necessary branch](REUSABLE_PREDICTORS.md#2-smallest-necessary-branch) compares an interface,
    private vectors, a layer and a whole predictor on the same conflicts [V481] [V295] [F27] [F97] [F99].
 3. [Learned connections](REUSABLE_PREDICTORS.md#3-learned-connections) combine the [rotating challenger](#slow-votes-and-fast-warnings)
@@ -1737,7 +1753,7 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-27 the toolbox links all **650 numbered reports**. The 105 recent records include replications,
+As of 2026-12-27 the toolbox links all **651 numbered reports**. The 106 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
@@ -1745,7 +1761,7 @@ used open tests and left the closed exam sealed.
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
 | Columns | 31 | [C17]–[C31] | Includes the earlier [C1]–[C16] baselines |
-| LLM fundamentals | 101 | [F22]–[F100] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
+| LLM fundamentals | 102 | [F22]–[F101] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 484 | [V482]–[V485] | Skips 00048 |
 
 A link under *Related* points to a variant, baseline, diagnostic or implementation in the same family. Some earlier
@@ -1922,6 +1938,7 @@ Run `./research check` after editing.
 [F98]: llm-fundamentals/00098-rolling-backup/README.md
 [F99]: llm-fundamentals/00099-lock-map/README.md
 [F100]: llm-fundamentals/00100-backup-access/README.md
+[F101]: llm-fundamentals/00101-frozen-tree/README.md
 
 [V1]: visual-motor-agent/00001-pixel-agent-and-babbling/README.md
 [V2]: visual-motor-agent/00002-acting-without-reward/README.md

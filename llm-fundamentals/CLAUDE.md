@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest (2026-12-27) · F00100 · Periodic checks used 41.53% of backup forecasts but missed the return target on all four i/o cases. Gradual adjustment of routing probabilities passed four of eight spelling comparisons. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest (2026-12-27) · F00101 · Four children specialized even from identical sibling copies. Direct competition beat routing through frozen parents by 0.01771 and 0.01208 bits per character. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 

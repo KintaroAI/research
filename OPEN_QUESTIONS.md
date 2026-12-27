@@ -7,6 +7,19 @@ also holds ideas that have yet to enter the plan.
 When a result changes an answer, link the report here and narrow the remaining question. Mark resolved
 questions with the date and answer. Record any change of direction in the decision history.
 
+## Can a cheap first choice preserve the four children's predictions?
+
+**Next comparison.** [F101](llm-fundamentals/00101-frozen-tree/README.md) established
+specialization on a spelling rule on 27 December. Frozen parents made 103 and 91
+source errors in 1,024 tests. The closest quarter of parent decisions accounted
+for 83 and 69 errors. Full parents cost as many candidates as direct competition.
+
+Can a small selector trained from the original training prefixes narrow the choice
+to two children and request all four when uncertain? Calibrate on training data.
+Freeze the four models. Measure total scoring cost, old skills and suffix loss
+against direct competition and random extra checks on fresh passages. Natural
+subtopics and unsupervised split timing remain open.
+
 ## Can a generated examination identify a useful parent early?
 
 **First priority.** [F96](llm-fundamentals/00096-early-branch/README.md) retrospectively
