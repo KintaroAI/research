@@ -94,8 +94,15 @@ groups on each seed with balanced six-action exploration. [C37](column/00037-une
 sampled with replacement. Pooled found all groups by 256 trials, Separate
 matched at 640 and lost one by 1,280. [C38](column/00038-limited-memory/README.md)
 retained every correct candidate it admitted in four slots. Can it find
-them sooner by changing the admission schedule at fixed capacity? Can a
-full bank use its learned actions for a second discovery pass?
+them sooner by changing the admission schedule at fixed capacity?
+
+[C39](column/00039-recursive-actions/README.md) reused the four C37 maps
+as actions. Both seeds solved all six new cues while raw histories solved
+seven of twelve across seeds. The task always aligned credit to the learned
+calls. Can equally short histories with misplaced boundaries also succeed?
+Compare on identical evidence, separating half turns from the two familiar
+effects. If alignment matters, can the learner revise boundaries when
+the new task cuts through an old action?
 
 [Recursive composition protocol](REUSABLE_PREDICTORS.md#4-recursive-composition)
 

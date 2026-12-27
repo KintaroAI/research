@@ -367,12 +367,15 @@
       "path coverage",
       "candidate replacement",
       "limited candidate memory",
-      "four slots"
+      "four slots",
+      "recursive actions",
+      "group boundaries",
+      "hierarchical action discovery"
     ],
-    "inputs": "Two local category distributions and a proposed operation for combining them. C33 uses 6×6 grids, a mark, three anonymous symbols plus a later pair symbol, supplied boundaries and a success bit. C36 takes a cue, a six-action sequence of frozen board permutations and a final success bit. C38 takes the same stream with four slots per cue, one offer every 32 trials and no saved scores for evicted windows.",
-    "outputs": "A representation for the next cell, evaluated against the target relation and a single-cell baseline. C33 returns a full tile between calls and a one-hot button grid at the end. C36 selects one compiled 36-link map per cue. C38 stores 188 packed bytes per cue plus shared frozen links and scratch.",
-    "evidence": "C7 reported mean normalized mutual information of 0.377 for circular convolution on modular addition versus 0.237 for one cell. C33 solved 1,536/1,536 trials on four unfamiliar orders. All 1,536 intermediate interventions followed the donor across two seeds. C35 crossed group order with cue assignment. The selector solved all 6,144 longer commands across 384 tiles against half for fixed choices. C36 identified 8/8 groups versus 6/8 at 256 trials per cue by pooling equivalent actions. Both solved 3,072/3,072 transfer trials at 1,280. C37 sampled with replacement. Pooled solved 3,072/3,072 versus 2,688 separately at the end. C38 evicted the weakest of four candidates. This matched the full bank at 3,072/3,072 versus 384 cyclically and 768 fixed.",
-    "limits": "C7 supplied the operation. C33 supplied one call per symbol and two candidate pairs. The correct pair came first on both seeds. Three transformations were missing from the direct dictionary. Predictions match primitive calls only. C35 supplied two groups that disagreed on every lesson. C36 balances all 64 sequences at every placement. The target feature maximizes final correlation by construction. Four cues reuse the same tiles. C37 repeats C36 tiles. Both seeds covered 63/64 paths by 256. Uniform random placements still favor pooled counts in expectation. C38 reused the stationary C37 evidence. The slot reduction measures packed records only.",
+    "inputs": "C7 combines two local category distributions. C33 uses marked 6×6 tiles and anonymous calls. C36–C38 take a cue, six frozen board operations and a success bit. C38 keeps four candidates per cue and offers one every 32 trials. C39 compares six C37 calls with their expansion into 12–18 primitive actions.",
+    "outputs": "C7 supplies a representation for the next cell. C33 returns intermediate tiles and a one-hot button grid. C36–C39 compile one 36-link map per cue. C38 carries 188 packed bytes of candidates per cue. C39 can call a learned map inside another.",
+    "evidence": "C7 mean normalized mutual information on modular addition was 0.377 with circular convolution versus 0.237 for one cell. C33 solved 1,536/1,536 trials across four unfamiliar orders and every swap followed the donor. C35 solved 6,144/6,144 versus half for a fixed choice. C36 pooled equivalent actions to find 8/8 groups versus 6/8 after 256 trials per cue. C37 pooled scores solved 3,072/3,072 after random practice versus 2,688 separately. C38 evicting the weakest of four candidates matched 22 slots at 3,072/3,072 versus 384 cyclically and 768 fixed. C39 retained boundaries and solved 4,608/4,608 transfers versus 2,688 expanded and zero with shuffled feedback.",
+    "limits": "C7 supplied the operation. C33 and C35 supplied the groups. C36 balances every placement, making the pooled target feature optimal. C37 reuses C36 tiles and covers 63/64 paths by trial 256 on both seeds. Uniform placement still favors pooling. C38 reuses C37 and measures packed storage only. C39 has different discovery costs, exact frozen maps, two seeds, three effects and 384 reused test tiles. The simulator always respects group boundaries.",
     "code": [
       "column/dev/benchmark_composition.py:combine_outputs",
       "column/dev/benchmark_composition.py:run_pipeline",
@@ -394,7 +397,12 @@
       "column/dev/limited_memory.py:offer",
       "column/dev/limited_memory.py:update",
       "column/dev/limited_memory.py:learn",
-      "column/dev/limited_memory.py:evaluate_history"
+      "column/dev/limited_memory.py:evaluate_history",
+      "column/dev/recursive_actions.py:promote",
+      "column/dev/recursive_actions.py:expand",
+      "column/dev/recursive_actions.py:fit",
+      "column/dev/recursive_actions.py:test_group",
+      "column/dev/recursive_actions.py:assess"
     ],
     "negative": {
       "C6": "The prototype learner scored zero normalized mutual information on modular addition with perfect input codes and an outer product.",
@@ -402,14 +410,15 @@
       "C35": "Reversing credit gave zero correct predictions. Two longer commands repeated familiar geometry.",
       "C36": "No final advantage for pooling. The earlier advantage at 256 and 640 came from just the three-turn cue.",
       "C37": "Neither planned lead held on both seeds. Separate caught up by 640 and later lost only one cue on one seed.",
-      "C38": "Only 4/8 by trial 256 versus 8/8 with all 22 slots. One useful candidate first appeared on trial 1 and entered on trial 1,025."
+      "C38": "Only 4/8 by trial 256 versus 8/8 with all 22 slots. One useful candidate first appeared on trial 1 and entered on trial 1,025.",
+      "C39": "Flat missed both two-call half turns. Only the half turn was absent from both action sets. All effects already fit within three primitive steps."
     },
     "related": {
       "routing-by-cue-order": "Learn the sequence of operations separately from the skills.",
       "testing-a-shared-symbol": "Intervene on intermediate messages to check that later predictions actually depend on them.",
       "slow-votes-and-fast-warnings": "Compare reserving space for a rotating challenger with removing the weakest resident. Track admission and displacement separately."
     },
-    "next": "Check a second round of discovery with boundaries retained or removed. Separately test earlier admission under the same four-slot budget."
+    "next": "Keep C39 primitive paths and success bits fixed. Compare true boundaries, shuffled group lengths and no boundaries. Track actual alignment, half turns and window counts. For C38 test earlier admission at fixed capacity."
   },
   "routing-by-cue-order": {
     "aliases": [

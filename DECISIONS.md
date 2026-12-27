@@ -221,3 +221,13 @@ Check strongly biased or incomplete exploration before preferring them generally
 the groups. Its weakest-first rule never evicted a correct operation.
 Track first sighting, first admission, first win and eviction when testing
 competition. Keep the unrestricted control until the delay is resolved.
+
+## Check alignment before adding a third level
+
+**27 December 2026.** [C39](column/00039-recursive-actions/README.md)
+solved 4,608/4,608 when inherited boundaries matched the simulator, versus
+2,688 for the same actions without boundaries. The half turn accounted
+for the only target absent from both action lists. Keep the primitive
+actions and feedback fixed and vary segmentation at equal group count.
+Revisit a deeper hierarchy after separating the benefit of short histories
+from knowing which steps belong together.

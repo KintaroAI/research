@@ -319,7 +319,12 @@ answers against 384 for cyclic replacement and 768 for fixed slots. Merit never 
 correct candidate, but only found 4/8 by trial 256. One useful candidate waited from trial 1
 to 1,025 to enter. Measure time to admission separately from time to win.
 
-The second round of discovery [C39] is under review.
+**Use learned groups as actions** [C39]. Freeze the four maps discovered by C37 and
+run the same discovery rule on six calls. Retaining the boundaries yielded 4,608/4,608
+correct transfers versus 2,688 after expanding the same histories into individual steps.
+Shuffled feedback scored zero. Only the half turn was absent from both sets of actions.
+It scored 1,536/1,536 versus 768. Every hidden span consisted of whole calls. Test
+misplaced boundaries before attributing the gain to hierarchy alone.
 
 Compare against one cell with enough outputs. Local receptive fields helped on a wider conjunction task [C16].
 A recurrent ring failed to beat single cells on either tested task [C15]. On 16 clusters a single 16-output
@@ -1811,6 +1816,7 @@ The [reusable predictors plan](REUSABLE_PREDICTORS.md) sets the order and descri
 4. [Recursive composition](REUSABLE_PREDICTORS.md#4-recursive-composition) tests whether learned operations
    can solve unfamiliar combinations while their weights stay frozen [C6] [C7] [C33]. Selection passed with either
    candidate first [C35]. Discovery passed under balanced and random sampling [C36] [C37].
+   Separate late admission [C38] from poor retention. Vary boundary alignment in the next round [C39].
 
 ### Other open questions
 

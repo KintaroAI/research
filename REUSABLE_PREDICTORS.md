@@ -12,15 +12,21 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-[C38](column/00038-limited-memory/README.md) recovered all four operations
-on both [C37](column/00037-uneven-exploration/README.md) streams using
-four slots per cue. It matched 22 slots at 3,072/3,072 but only found
-4/8 by trial 256. A useful sequence waited 1,024 trials for admission.
-[Recursive discovery](column/00039-recursive-actions/README.md) used
-the unrestricted C37 results to isolate the effect of grouping. Its
-archive is in `~/data/research/column/exp_00039/001_recursive`.
-Review the half-turn comparison and the hidden span assumptions before
-publishing. [Shakespeare parent messages](DECISIONS.md#pause-shakespeare-parent-messages)
+[C39](column/00039-recursive-actions/README.md) reused four operations
+from [C37](column/00037-uneven-exploration/README.md) to discover a second
+set. Keeping boundaries solved 4,608/4,608 transfers versus 2,688 without
+them. Only the half turn was new to both action sets. Every rewarded span
+followed a learned boundary. Separately, [C38](column/00038-limited-memory/README.md)
+matched 22 slots with four, but one useful action waited 1,024 trials to enter.
+
+**Next proposal** · Replay C39's open primitive paths and bits with the
+original boundaries, shuffled group lengths within each path and no boundaries.
+Measure how many boundaries actually moved. Keep the six-group window budget
+matched between the first two conditions. Report half turns separately.
+Start with `./research tool "group boundaries"` and the original evidence in
+`~/data/research/column/exp_00039/001_recursive/`. For wiring, the
+[weaker-signal test](#3-learned-connections) remains open.
+[Shakespeare parent messages](DECISIONS.md#pause-shakespeare-parent-messages)
 remain paused. No runs are active.
 
 ## Research priorities
@@ -189,6 +195,10 @@ easy to explain. [C37](column/00037-uneven-exploration/README.md)
 retained exact recovery with random sampling but missed the planned early lead.
 [C38](column/00038-limited-memory/README.md) matched full memory at the end
 with four slots but took longer to admit useful operations.
+[C39](column/00039-recursive-actions/README.md) used the unrestricted C37
+winners for a second round of discovery. Both seeds recovered all three
+effects at both lengths. Separate alignment from sequence length before
+adding a third round.
 
 Start with asymmetric tiles. Independently learn **A** to rotate a tile a quarter turn, **B** to reflect it
 and **C** to locate a marked feature. Freeze all three. Choose examples on which order changes the answer.

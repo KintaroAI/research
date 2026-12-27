@@ -1,6 +1,6 @@
 # Column
 
-Latest check (2026-12-27) · c/00038 · Complete. Four slots per cue matched the full bank on final transfer. Late admission slowed discovery.
+Latest check (2026-12-27) · c/00039 · Complete. Reusing discovered actions solved 4,608/4,608 transfers against 2,688 with boundaries removed. The simulator used the learned boundaries.
 Self-organizing competitive categorization cell — a cortical minicolumn model.
 
 ## Repository Structure
