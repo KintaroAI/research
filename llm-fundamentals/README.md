@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-27)** · 24 experiments through [00023](00023-wide-bank/README.md). Running. Does a tenfold increase in the bank protect the old language?
+**State (2026-12-27)** · 25 experiments through [00024](00024-module-cross/README.md). Running. Can an old expert bank restore Shakespeare without the rest of the old model?
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -196,6 +196,7 @@ pip install torch numpy
 | [00021-fact-retention](./00021-fact-retention/) | Complete | What keeps a fact (sizes L and G, two seeds): spacing does not help under Adam (8 showings massed in one step are kept longest, 10 steps apart worst); a lower or decaying learning rate slows forgetting, and only the decaying rate in G holds more facts at the end (3,006 against 1,874); four training wordings give no recall in a new one |
 | [00022-tiny-experts](./00022-tiny-experts/) | Complete | Single units learned Shakespeare best at first. Groups of 100 finished 0.0995 bits per byte better on it after TinyStories. |
 | [00023-wide-bank](./00023-wide-bank/) | Running | Does a tenfold increase in the bank protect the old language? |
+| [00024-module-cross](./00024-module-cross/) | Running | Can an old expert bank restore Shakespeare without the rest of the old model? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 
