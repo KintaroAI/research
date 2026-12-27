@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-27)** · 99 completed experiments, latest [00099](00099-lock-map/README.md). A locked translation with 3,072 private values met the acquisition limits on all four spelling swaps, with an access cost on short returns. F98 is testing 32-update backup decisions.
+**State (2026-12-27)** · 100 experiments through [00099](00099-lock-map/README.md). A locked translation with 3,072 private values met the acquisition limits on all four spelling swaps, with an access cost on short returns. F98 passed 9/12 cases with the copy’s recent advantage and 7/12 with an added generated exam.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -270,7 +270,7 @@ pip install torch numpy
 | [00095-dream-order](./00095-dream-order/) | Complete | Generated passages caught all eight large losses in both draws. Shuffling the same letters and spaces missed all eight. Smaller losses remain hard to classify. |
 | [00096-early-branch](./00096-early-branch/) | Complete | Seed 2701, both orders and 512 excerpts. Forking at excerpt 16 held old costs below 0.007 on all four spelling changes. At 80 all four missed 0.03. The temporary policy also kept excess capacity on ordinary stories. |
 | [00097-branch-size](./00097-branch-size/) | Complete | Seed 2701, both orders, 512 excerpts each. The 729-weight map trailed the full copy on i/o by 0.02539 and 0.07298 bits per character. Only full passed both orders on all three streams. |
-| [00098-rolling-backup](./00098-rolling-backup/) | Running | Judge backups after 32 updates on fresh returns and measure discarded learning. |
+| [00098-rolling-backup](./00098-rolling-backup/) | Complete | Seed 2701, 12 paired streams and 512 new excerpts each. Incoming passed 9/12 deployment cases versus 7/12 with a generated exam. A dormant backup protected every stream and retained excess capacity on six. |
 | [00099-lock-map](./00099-lock-map/) | Complete | Seed 2701, 512 excerpts. The 27-index lock with 3,072 private values met both acquisition limits on all four spelling swaps. Only Full passed on plain text. Both options exceeded the 0.03 short-return cost on every swap. |
 
 ## Improvement Ideas: Encouraging Delayed Generalization

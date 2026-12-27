@@ -11,7 +11,7 @@ F = language, S = sorting, C = columns, V = visual motor. Each finding holds in 
 - **Learning with neighboring cells** Keep slow votes, demote contradicted pairs quickly. Extra protection raised acquisition errors (C31).
 - **Transformer fundamentals** Swap old modules into the new model. All 24 mixtures missed the joint goal (F24).
 - **Predicting text with limited memory** Separate shared from unseen endings. More experts hurt retention on overlapping endings (F62).
-- **Memory and generalization tests** Probe before practice. Generated passages caught severe damage at 512 updates, shuffled letters missed it (F94 F95).
+- **Memory and generalization tests** Check decision timing. Generated exams caught severe damage at 512 but missed all four useful i/o backups at 32 (F94 F98).
 - **Representing observations** Blank one sense beyond context. Meaningful words helped avoid poison compared with shuffled words (V70).
 - **Vision and compression** Freeze the predictor and reconstruct true futures. All food centers survived while forecasts worsened (V483).
 - **Forecasting motion** Train short forecasts before feeding predictions back. Staging helped at frame 16 on Discs (V165).

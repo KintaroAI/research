@@ -9,16 +9,18 @@ questions with the date and answer. Record any change of direction in the decisi
 
 ## Can a generated examination identify a useful parent early?
 
-**First priority.** [F96](llm-fundamentals/00096-early-branch/README.md) identified 0, 4, 9 and 10
-of ten backups that helped on the first returning story at 16, 32, 64 and 128 updates. At 128
-it kept two additional copies with little benefit on that passage. When the fork itself was
-late, even the saved parent had already drifted.
+**First priority.** [F96](llm-fundamentals/00096-early-branch/README.md) retrospectively
+separated all 18 labels by the copy’s recent advantage. On 27 December
+[F98](llm-fundamentals/00098-rolling-backup/README.md) tested that signal prospectively.
+It identified 2/4 useful parents with 4/8 false alarms at the first decision. The generated
+exam identified none. Repeated decisions passed 9/12 and 7/12 deployment cases respectively.
 
-Can a stored checkpoint and the copy’s recent prediction gains match the exam at lower cost?
-The incoming-only check at 32 matched all 18 labels retrospectively. Test it prospectively
-on several disjoint passages per skill. Vary switch offsets and include benign changes
-with large incoming gains. Measure new learning after releasing a copy. The old open probes
-stay out of every decision. [Protocol](REUSABLE_PREDICTORS.md#1-temporary-branching)
+When should a dormant backup start voting? Keep its original weights while learning
+continues. Compare continuous voting against periodic checks on the same stream.
+Measure new learning, short returns, extra forecasts and storage separately. The
+always-stored backup spent capacity on all six benign cases. A later decision to
+delete a backup needs its own evidence.
+[Protocol](REUSABLE_PREDICTORS.md#1-temporary-branching)
 
 ## Which conflicts need more than a change of interface?
 

@@ -44,6 +44,8 @@ shuffle the cue order at fixed brightness. This combination is a proposal.
    conflict**. [F85](../llm-fundamentals/00085-second-window/README.md) tried a permanent copy. The
    [temporary trial](../llm-fundamentals/00096-early-branch/README.md) protected skills with early
    scheduled forks, but the rule at 128 kept excess capacity on ordinary stories.
+   [F98](../llm-fundamentals/00098-rolling-backup/README.md) found that the first 32-update
+   decision missed two i/o backups with Incoming. Its next trial recovered both.
 2. Use `./research find "catastrophic forgetting" --negative`. Read
    [F87](../llm-fundamentals/00087-smaller-shifts/README.md) for the missed change and
    [F94](../llm-fundamentals/00094-dream-check/README.md) for the false alarms. These findings motivate

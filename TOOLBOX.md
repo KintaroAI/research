@@ -65,7 +65,8 @@ updates won gave little warning. Here is how to separate the decisions.
 | Is the old skill at risk? | [Test earlier predictions](#self-generated-retention-tests) on the same passages before and after adaptation. | Generated passages flagged all the small-change controls at the stricter cutoff [F94]. |
 | Should the old model stay available? | [Compare sharing with a copy](#copying-a-learner-under-conflict) on new and earlier skills. | The benefit can be invisible on the incoming text [F82] [F85]. |
 
-The last step still needs a decision rule. A [temporary copy](#research-priorities) is a proposed way to test it.
+Test the last step with a [temporary copy](#copying-a-learner-under-conflict). In [F98],
+deciding from recent improvement passed 9 of 12 cases. Adding a generated exam passed seven.
 
 ### A familiar task suddenly fails
 
@@ -504,9 +505,10 @@ the real increase was 0.232. The generated estimates were 0.282 and 0.290. Shuff
 Both draws used the same 18 histories, mostly artificial spelling conflicts. Only two ordinary continuations
 had the needed checkpoints. No weights learned from the samples. In a temporary branch, ask how
 much generated loss rises without the parent. At 16 updates this missed every useful backup
-on the first returning story excerpt [F96]. Check again after more learning and compare with a
-cheaper signal from incoming forecasts. Training by [replay](#synthetic-replay-from-image-patches)
-would test a different mechanism.
+on the first returning story excerpt [F96]. In [F98] the first 32-update exam missed
+all four valuable i/o backups. Later trials recovered two, both in the same training order.
+Removing the old parent early can leave the next exam testing an already changed model.
+Training by [replay](#synthetic-replay-from-image-patches) would test a different mechanism.
 
 ### Fact exposure, forgetting and savings
 
@@ -1400,9 +1402,13 @@ rules. The alarm carried its history, while forecast weights started evenly on e
 below 0.007 across four spelling conflicts. Starting after 80 left costs of 0.04661–0.15536.
 At the later fork the parent itself had already drifted. The surprise gate caught both a/e changes
 and missed both i/o changes. The decision at 128 kept excess capacity on plain stories.
-Compare against a decision using the copy's recent incoming advantage alone. Score before
-return practice and check that changing the number of router slots does not decide the outcome.
-[F98] is testing this decision against a dormant checkpoint on fresh returns.
+
+**Separate deciding from discarding** [F98]. At 32 updates the copy’s recent advantage
+recognized both i/o conflicts with 28 changed excerpts and missed both with eight. Another
+trial recovered both misses. Adding a generated exam lost both conflicts in the reverse order.
+A dormant backup that started voting at 112 protected all four without losing updates. It
+used extra storage even on plain stories. Measure short returns separately from long tests
+and compare removing the backup with filling its slot with the moving copy.
 
 ### Refusing poor matches and reserving a spare
 
@@ -1678,8 +1684,8 @@ replay [V481]. The older rule’s margins shrank after this one switch.
 The [reusable predictors plan](REUSABLE_PREDICTORS.md) sets the order and describes how to judge each test.
 
 1. [Temporary branching](REUSABLE_PREDICTORS.md#1-temporary-branching) combines [copying](#copying-a-learner-under-conflict)
-   with [self-generated examinations](#self-generated-retention-tests). Compare the parent's generated exam
-   with the copy's recent advantage on fresh returns [F82] [F85] [F87] [F94] [F95] [F96].
+   with [self-generated examinations](#self-generated-retention-tests). Test when to activate a dormant backup
+   while the moving copy keeps learning [F82] [F85] [F87] [F94] [F95] [F96] [F98].
 2. [Smallest necessary branch](REUSABLE_PREDICTORS.md#2-smallest-necessary-branch) compares an interface,
    private vectors, a layer and a whole predictor on the same conflicts [V481] [V295] [F27] [F97] [F99].
 3. [Learned connections](REUSABLE_PREDICTORS.md#3-learned-connections) combine the [rotating challenger](#slow-votes-and-fast-warnings)

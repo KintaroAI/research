@@ -88,3 +88,12 @@ as a control for changes in the text itself. It alone passed on plain stories. R
 short return check before adopting either path for continual learning. Both exceeded
 the 0.03 mean first-return margin on every swap. Revisit the small baseline when the
 assignment is learned or the spelling rule varies with context.
+
+## Keep the first backup while testing when it should vote
+
+**27 December 2026.** In [F98](llm-fundamentals/00098-rolling-backup/README.md) the
+generated check missed all four valuable i/o backups at the first decision. Subsequent
+trials recovered two. Its 35 exams added 573,440 generated targets and 1,720,320 scores.
+Use the simpler incoming rule and the dormant backup as controls. Separate activating
+a stored predictor from deciding to erase it. Reconsider the exam for deletion if a
+later check retains protection with fewer idle backups at a measured total cost.

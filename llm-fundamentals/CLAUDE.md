@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest (2026-12-27) · F00099 · A locked translation with 3,072 private values met the acquisition limits on all four spelling swaps, with an access cost on short returns. F98 is testing 32-update backup decisions. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest (2026-12-27) · F00098 and F00099 · A locked translation with 3,072 private values met the acquisition limits on all four spelling swaps, with an access cost on short returns. F98 passed 9/12 cases with the copy’s recent advantage and 7/12 with an added generated exam. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 

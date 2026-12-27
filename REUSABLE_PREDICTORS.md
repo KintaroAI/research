@@ -12,14 +12,19 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-[F99](llm-fundamentals/00099-lock-map/README.md) learned both letter exchanges in both
-orders. A 27-index translation plus 3,072 private values met the full model’s acquisition
-limits on all four swaps. The cost on short returns still exceeded 0.03 bits per character.
+[F98](llm-fundamentals/00098-rolling-backup/README.md) protected all four i/o changes
+with repeated decisions from recent improvement. It passed 9/12 cases overall versus
+7/12 with a generated exam. A dormant backup protected every stream while keeping
+extra capacity on all six benign changes. [F99](llm-fundamentals/00099-lock-map/README.md)
+matched the full model’s acquisition limits on four swaps with 27 indices and 3,072
+private values. Both small and full branches missed the short-return margin.
 
-**Running** · [F98](llm-fundamentals/00098-rolling-backup/README.md) tests 32-update backup
-decisions on the RTX 3090. Audit the 12 cases in `/tmp/f98-run` with `make verify` after
-`summary.json` appears. Check missed backups, discarded updates and the cost of returning
-to an old skill before selecting the next comparison.
+**Next proposed test** · Isolate access with the weights fixed. Use F98’s saved
+per-target losses to compare continuous voting with periodically checking an inactive
+backup. Count excess forecasts and wrong activations on uninterrupted text. On F99
+compare carried probabilities with an equal-family reset as a diagnostic. Keep
+true switch times hidden from any deployed rule. No new training is needed for this
+comparison. Start with `./research tool "rolling backup"` and `./research tool "symbol map"`.
 
 ## Research priorities
 
@@ -64,8 +69,11 @@ generated passages at 512 updates, but flagged every case at the smaller cutoff.
 [F95](llm-fundamentals/00095-dream-order/README.md) missed all eight after shuffling the same letters.
 [F96](llm-fundamentals/00096-early-branch/README.md) tested the first four
 clocks below and acted at 128. The decision at 64 identified nine of ten useful parents with
-no false alarms. Starting a backup in time was critical. The simpler copy-only signal needs a
-prospective comparison on several independent returns.
+no false alarms. Starting a backup in time was critical.
+[F98](llm-fundamentals/00098-rolling-backup/README.md) tested the simpler signal
+on 32 returns per skill. At the first decision it missed two useful parents and kept
+four others. Repeating the trial protected both missed swaps. The generated exam lost
+both swaps in one order. Preserve the early checkpoint when testing later decisions.
 
 ### First comparison and replication controls
 
