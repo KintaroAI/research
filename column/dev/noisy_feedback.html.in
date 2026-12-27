@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>One wrong bit · Column 25</title>
+<style>
+:root{--ink:#18343b;--muted:#455e65;--line:#d9e1df;--green:#006c64;--red:#aa3131;--purple:#6f4ca5}
+*{box-sizing:border-box}
+body{max-width:1040px;margin:auto;padding:32px 19px 60px;background:#f4f6f3;color:var(--ink);font:16px/1.45 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+h1,h2,h3,p{margin:0}h1{font:normal clamp(35px,5vw,52px)/1.12 Georgia,serif;letter-spacing:-.02em;margin:7px 0}
+h2{font-size:20px}h3{font-size:16px}p{color:var(--muted);max-width:85ch;margin:5px 0}
+main{display:grid;gap:15px}
+main>*{min-width:0}
+header{padding:5px 0}
+section{padding:20px 24px;background:white;border:1px solid var(--line);border-radius:14px}
+small,.small,.legend,.scale,footer{font-size:13px;color:var(--muted)}
+.tag{font-size:12px;color:var(--green);letter-spacing:.13em;font-weight:750;text-transform:uppercase}
+select,button{font:600 14px system-ui,sans-serif;background:#fff;color:var(--ink);border:1px solid #b9cbcb;border-radius:6px;padding:9px;cursor:pointer;max-width:100%}
+select:focus-visible,input:focus-visible,button:focus-visible{outline:3px solid #88b7eb;outline-offset:1px}
+button:hover{background:#f1f5ff}
+button:disabled{opacity:.5;cursor:default}input{cursor:pointer;accent-color:var(--green)}
+label{display:grid;gap:3px;font-size:13px;color:var(--muted);font-weight:650;min-width:0}
+.row,.between,.legend,.options{display:flex;align-items:center;flex-wrap:wrap;gap:9px}
+.between{justify-content:space-between}.options{margin-top:15px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:14px 0}
+.card{background:#f2f5fa;border-radius:10px;padding:15px;min-width:0}
+.card:nth-child(even){background:#eef7f4}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:6px}
+.stats div{font-size:13px;color:var(--muted)}
+.stats b{font-size:22px;display:block;color:var(--ink)}
+.good{color:var(--green)}.bad{color:var(--red)}
+strong{font-weight:700}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px}
+.line{display:flex;align-items:center;justify-content:space-between;gap:5px;margin:7px 0 4px;font-size:14px;flex-wrap:wrap}
+.track{position:relative}
+canvas{display:block;width:100%;height:34px;cursor:crosshair}
+.needle{position:absolute;top:0;bottom:0;pointer-events:none;width:2px;background:#0e2033}
+input[type=range]{margin:3px 0 0;width:100%;display:block}
+.scale{position:relative;display:flex;justify-content:space-between}
+.scale span:nth-child(2){position:absolute;left:71.43%;transform:translateX(-50%)}
+.controls{margin-top:10px}
+#scene{font-weight:700}
+#event{background:#f2f5fa;margin:12px 0 0;padding:10px 12px;border-radius:6px;font-size:14px;max-width:none}
+table{border-collapse:collapse;width:100%;font-size:14px;text-align:right;margin:9px 0}
+th,td{padding:6px 5px;border-bottom:1px solid #d4dedf}
+th:first-child,td:first-child{text-align:left}
+th{font-weight:600;color:var(--muted)}
+tr.active{background:#ffebbe}
+details{font-size:14px;color:var(--muted);margin-top:12px}summary{font-weight:650;cursor:pointer}
+.sample{display:inline-block;border:1px solid #cbdbd9;border-radius:5px;padding:3px 7px;color:var(--ink);font-weight:650;font-size:13px}
+@media(max-width:680px){
+ body{padding:18px 10px 40px;font-size:15px}
+ section{padding:14px 12px}
+ .pair{grid-template-columns:1fr;gap:9px;margin:10px 0}
+ .card{padding:12px}
+ .scale{font-size:11px}
+ .stats b{font-size:19px}
+ .options,.row,.between{gap:6px}
+ button,select{padding:8px 6px;font-size:13px}
+ table{font-size:13px}
+ th,td{padding:5px 3px}
+ .line{font-size:13px}
+}
+</style>
+<main>
+<header>
+<div class="tag">Column 25 · Feedback reliability</div>
+<h1>One wrong bit</h1>
+<p>The Immediate learner retires a connection on its first contradiction. Votes waits for several.
+Follow the same puzzle through 1,792 scenes and see what happens to each learner's memory.</p>
+<div class="options">
+<label>Feedback<select id="noise"><option value="1">18 flipped bits</option><option value="0">All correct</option></select></label>
+<label>Shortcut through scene 1,280<select id="case"><option value="original">7/8 chance of agreement</option><option value="alias">Perfect agreement</option></select></label>
+<label>First rule<select id="hidden"><option value="0">Visible inputs</option><option value="1">One hidden input</option></select></label>
+<label>Seed<select id="seed"><option>0</option><option>1</option></select></label>
+</div>
+</header>
+<section>
+<h2>Did the right connections survive?</h2>
+<p class="small">Both methods consult at most two cues and eight pairs per scene. A/B is the true cue. E/F is the misleading shortcut. After scene 1,280 all marker orders are equally likely.</p>
+<div id="stats" class="pair"></div>
+<div class="legend"><span><i style="background:#167769"></i>A/B leads</span>
+<span><i style="background:#ce8420"></i>E/F leads</span><span><i style="background:#8e9daf"></i>Other</span>
+<span><i style="background:#422d48"></i>No pair left</span><span><i style="background:#aa3131"></i>Wrong answer</span>
+<span><i style="background:#7241af"></i>Bad feedback</span></div>
+<div id="plots"></div>
+<input id="slider" type="range" min="1" max="1792" value="853" aria-label="Inspect a training scene">
+<div class="scale"><span>1</span><span>1,280 · shift</span><span>1,792</span></div>
+<div class="between controls">
+ <div class="row"><button id="prev" aria-label="Previous scene">−</button><output id="scene"></output><button id="next" aria-label="Next scene">+</button></div>
+ <div class="row"><button id="death">Jump to retirement</button><button id="flip">Next bad bit</button><button id="shift">Shortcut ends</button><button id="end">Last scene</button></div>
+</div>
+<p id="event"></p>
+</section>
+<section>
+<div class="between"><h2>Inside one receiver</h2><label>True input pair<select id="pair"><option value="34">B first · cells 3 and 4</option><option value="12">A first · cells 1 and 2</option></select></label></div>
+<p id="guide" class="small"></p>
+<div id="tables" class="pair"></div>
+<p class="small">Each row shows all inferred answers the selected receiver got through the chosen scene. Gold marks its current observation. Immediate stores only the first answer for each patch. The table reconstructs the counts for comparison.</p>
+<details><summary>Why does Votes wait?</summary>
+<p>Ten possible rules use both inputs. Votes counts how many received answers each rule would get wrong. The smallest count must reach 3 + floor(observations / 32) before retirement. This tolerance was chosen knowing that roughly 1% of the feedback would be wrong. Votes fills a patch by majority. Unseen or tied patches use the majority of the whole direction.</p>
+<p>The methods share an exploration schedule. As different pairs retire, their active receivers can differ. A bad bit affects only the receivers active on that particular scene.</p>
+</details>
+</section>
+<section>
+<h2>What do they remember on clean tests?</h2>
+<p id="rules" class="small"></p>
+<table><thead><tr><th>After scene</th><th>Immediate</th><th>Votes</th></tr></thead><tbody id="probes"></tbody></table>
+<p class="small">Each score covers every marker order and visible row, including both hidden values if used. Tests are read-only. Discovery also requires eliminating alternative cues and pairs. A brief period with one viable cue can still end in total collapse.</p>
+</section>
+<footer>CPU study · Two seeds · The controls explore the archived predictions offline</footer>
+</main>
+<script>
+"use strict";
+const result=__RESULTS__;
+const samples=__SAMPLES__;
+const el=id=>document.getElementById(id),num=x=>x.toLocaleString("en-US");
+const nameOf=r=>r.method==="votes"?"Votes":"Immediate";
+const stat=(x,key)=>"<div><b>"+x+"</b>"+key+"</div>";
+const pct=s=>Number((50*(s.hits[0]+s.hits[1])/s.per_direction).toFixed(2))+"%";
+const rules=["0001","0010","0100","0110","0111","1000","1001","1011","1101","1110"];
+let runs=[],pair;
+function draw(){
+ const hidden=Boolean(+el("hidden").value);
+ el("pair").options[1].disabled=hidden;
+ if(hidden)el("pair").value="34";
+ pair=el("pair").value;
+ runs=result.runs.filter(r=>r.seed===+el("seed").value&&r.case===el("case").value&&r.hidden===hidden&&r.noisy===Boolean(+el("noise").value));
+ el("stats").innerHTML=runs.map(r=>'<div class="card"><div class="between"><h3>'+nameOf(r)+'</h3><strong class="'+(r.success?"good":"bad")+'">'+(r.success?"Passed":"Failed")+'</strong></div><div class="stats">'+
+  stat(pct(r.checkpoints[6]),"Final test")+stat(r.errors,"True errors")+stat(num(r.costs.pairs),"Messages")+
+  '</div><p class="small">'+(r.collapse?"No receivers left after scene "+num(r.collapse):"Correct selection held from scene "+(r.stable?num(r.stable):"—"))+'</p></div>').join("");
+ el("plots").innerHTML=runs.map((r,i)=>'<div class="line"><strong>'+nameOf(r)+'</strong><span id="info'+i+'"></span></div><div class="track"><canvas id="plot'+i+'" width="1792" height="34" aria-label="Cue and errors for '+nameOf(r)+'"></canvas><div class="needle"></div></div>').join("");
+ runs.forEach((r,i)=>{
+  const cv=el("plot"+i),ctx=cv.getContext("2d");
+  for(let j=0;j<1792;j++){
+   const cue=r.history.leader.slice(2*j,2*j+2);
+   ctx.fillStyle=r.collapse&&j>=r.collapse?"#422d48":cue==="AB"?"#167769":cue==="EF"?"#ce8420":"#8e9daf";
+   ctx.fillRect(j,9,1,16);
+   if(r.history.hits[j]==="0"){ctx.fillStyle="#aa3131";ctx.fillRect(j,27,2,7)}
+  }
+  ctx.fillStyle="#7241af";for(const t of r.flips)ctx.fillRect(t-2,0,4,7);
+  cv.onclick=e=>move(1+Math.floor(e.offsetX/cv.clientWidth*1792));
+ });
+ el("probes").innerHTML=runs[0].checkpoints.map((s,i)=>'<tr><td>'+num(s.step)+'</td>'+runs.map(r=>{
+  const q=r.checkpoints[i];return '<td>'+pct(q)+' · '+(q.possible.length?q.cue:"empty")+'</td>';
+ }).join("")+'</tr>').join("");
+ el("rules").textContent=hidden?"A first uses cell 1 and an invisible bit. Its 75% ceiling and 100% for B first give 87.5% together.":"A first uses AND of cells 1 and 2. B first uses NAND of cells 3 and 4. Both can reach 100%.";
+ el("guide").textContent=pair==="34"?"When B precedes A, only the patch 11 should give a zero.":"When A precedes B, only the patch 11 should give a one.";
+ el("death").disabled=!runs[0].lost[pair];el("flip").disabled=!runs[0].noisy;
+ move(runs[0].lost[pair]||1281);
+}
+function receiver(r,t){
+ const tape=samples[result.runs.indexOf(r)][pair],counts=[[0,0],[0,0],[0,0],[0,0]];
+ let n=0;
+ for(const obs of tape.slice(0,t))if(obs!=="."){counts[obs>>1][obs&1]++;n++}
+ const fresh=tape[t-1],lost=r.lost[pair],dead=lost&&t>=lost;
+ const minimum=Math.min(...rules.map(f=>counts.reduce((m,row,j)=>m+row[1-f[j]],0)));
+ let html='<div class="card"><div class="between"><h3>'+nameOf(r)+'</h3><span class="sample">'+(dead?"Retired at "+num(lost):"Available")+'</span></div>';
+ html+='<table><thead><tr><th>Patch</th><th>Zeros</th><th>Ones</th></tr></thead><tbody>';
+ html+=counts.map((c,i)=>'<tr class="'+(fresh!=="."&&(fresh>>1)===i?"active":"")+'"><td>'+i.toString(2).padStart(2,"0")+'</td><td>'+c[0]+'</td><td>'+c[1]+'</td></tr>').join("");
+ const received=fresh==="."?"No message":"Received "+(fresh&1);
+ html+='</tbody></table><p>'+received+' · '+n+(n===1?' observation':' observations')+'</p><p class="small">'+(r.method==="votes"?
+  minimum+(minimum===1?" disagreement":" disagreements")+" with the best rule · retire at "+(3+Math.floor(n/32)):
+  dead?"Conflicting answers ended learning for this pair.":"A single contradiction retires this pair.")+"</p></div>";
+ return html;
+}
+function move(t){
+ t=Math.max(1,Math.min(1792,t));el("slider").value=t;el("scene").textContent="Scene "+num(t);
+ for(const line of document.querySelectorAll(".needle"))line.style.left=((t-1)*100/1792)+"%";
+ const bad=runs[0].flips.includes(t);
+ runs.forEach((r,i)=>{
+  const h=r.history,truth=h.hits[t-1]==="1",cue=h.leader.slice(2*t-2,2*t),received=h.feedback[t-1]==="1";
+  el("info"+i).innerHTML=(r.collapse&&r.collapse<t?"Fallback":cue)+" · "+'<b class="'+(truth?"good":"bad")+'">'+(truth?"Correct":"Error")+'</b> · Feedback says '+(received?"correct":"wrong");
+ });
+ el("event").textContent=(bad?"Feedback was flipped. ":"Feedback was accurate. ")+
+  (runs[0].lost[pair]===t?"Immediate discards this true pair now. ":"")+
+  "Cues still viable after this scene · Immediate "+parseInt(runs[0].history.possible[t-1],16)+" · Votes "+parseInt(runs[1].history.possible[t-1],16);
+ el("tables").innerHTML=runs.map(r=>receiver(r,t)).join("");
+}
+if(!result.gates.original)el("case").options[1].remove();
+for(const id of ["case","seed","noise","hidden","pair"])el(id).onchange=draw;
+el("prev").onclick=()=>move(+el("slider").value-1);el("next").onclick=()=>move(+el("slider").value+1);
+el("slider").oninput=e=>move(+e.target.value);el("death").onclick=()=>move(runs[0].lost[pair]);
+el("shift").onclick=()=>move(1281);el("end").onclick=()=>move(1792);
+el("flip").onclick=()=>move(runs[0].flips.find(t=>t>+el("slider").value)||runs[0].flips[0]);
+draw();
+</script>
+</html>

@@ -1,6 +1,6 @@
 # Column
 
-Latest check (2026-12-27) · c/00025 · Running. Compare permanent rejection with a local tolerance for occasional bad feedback under the same sparse competition.
+Latest check (2026-12-27) · c/00025 · Complete. After 18 false bits, immediate rejection destroyed every receiver. Local votes survived at the cost of slower recovery.
 Self-organizing competitive categorization cell — a cortical minicolumn model.
 
 ## Repository Structure
