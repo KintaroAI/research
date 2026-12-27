@@ -274,7 +274,7 @@ pip install torch numpy
 | [00099-lock-map](./00099-lock-map/) | Complete | Seed 2701, 512 excerpts. The 27-index lock with 3,072 private values met both acquisition limits on all four spelling swaps. Only Full passed on plain text. Both options exceeded the 0.03 short-return cost on every swap. |
 | [00100-backup-access](./00100-backup-access/) | Complete | Replayed F98 and F99 from seed 2701. Periodic checks and the fixed clock passed 8/12 each. Gradual adjustment passed 4/8 spelling comparisons versus 8/8 for a diagnostic reset that knew the switch. |
 | [00101-frozen-tree](./00101-frozen-tree/) | Complete | F64 seed 2701, two orders, 4,096 updates each for Tree, Twins, Flat and Pair. All eight shifted children beat their siblings on unseen continuations. Flat saved 0.03559 and 0.04843 bits per character over Pair and beat Tree in both orders. No deeper split. |
-| [00102-flexible-routing](./00102-flexible-routing/) | Planned | Compare conditional routing with random extra checks and direct competition on fresh text with F101 weights frozen. |
+| [00102-flexible-routing](./00102-flexible-routing/) | Running | Compare conditional routing with random extra checks and direct competition on fresh text with F101 weights frozen. |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 
