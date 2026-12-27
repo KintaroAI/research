@@ -1,0 +1,77 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>When to branch · F00045</title>
+<style>
+*{box-sizing:border-box}body{max-width:1000px;margin:auto;padding:30px 4%;font:16px/1.52 system-ui,sans-serif;color:#193540;background:#f2f6f4}
+header{font:600 13px ui-monospace,monospace;letter-spacing:.05em;color:#156752}h1{font-size:clamp(30px,5vw,46px);letter-spacing:-.04em;line-height:1.1;margin:13px 0}h2{font-size:21px;margin:0}
+p{max-width:80ch;margin:9px 0 15px}section{background:white;border:1px solid #d5e0df;border-radius:15px;padding:20px;margin:15px 0}
+label,select{display:block;max-width:100%;font:600 14px system-ui,sans-serif;color:inherit}
+select{padding:6px;margin-top:4px;border:1px solid #9cb2ba;background:white;border-radius:6px}
+.controls{display:flex;flex-wrap:wrap;gap:14px}input{width:100%;accent-color:#207564}
+canvas{width:100%;height:184px;display:block;background:#f5f8f8;border-radius:5px}
+small{color:#4c636d}table{width:100%;font-size:15px;border-collapse:collapse;font-variant-numeric:tabular-nums}
+td,th{padding:7px;text-align:right;border-bottom:1px solid #dbe4df}td:first-child,th:first-child{text-align:left}tr.on{background:#e0f0e9}
+#finding{padding:12px 14px;background:#eaf3ef;border-radius:6px}b{color:#aa5113}strong{color:#176559}
+@media(max-width:580px){body{padding:15px 3%}section{padding:11px}td,th{padding:6px 2px;font-size:12px}}
+canvas{height:210px}.legend{display:flex;gap:18px;flex-wrap:wrap;font-weight:bold;font-size:14px}.legend span{display:inline-block;background:#f6f8f7;padding:4px 10px;border-radius:5px}
+#strip{display:grid;grid-template-columns:repeat(64,1fr);gap:1px;margin:8px 0}#strip div{height:13px}
+#strip div.active{outline:2px solid #102721;z-index:2}
+</style><header>F00045 &nbsp; / &nbsp; CONTINUAL LEARNING</header>
+<h1>Can one learner form two specialists?</h1>
+<p>Start with a Transformer that knows one kind of text. Keep a moving average of its weights. If prediction errors rise sharply, give that average its own predictions and let the two branches compete immediately.</p>
+<div class="controls">
+<label>What was familiar?<select id="order"><option value="SG">Shakespeare</option><option value="GS">TinyStories</option></select></label>
+<label>Who learns?<select id="mode"><option value="winner">Better prediction</option><option value="fixed">Always live</option><option value="labeled">Informed by source</option></select></label>
+</div>
+<section><h2>Did the alarm work?</h2>
+<p id="check"></p><p id="finding"></p>
+<small>The alarm compares the last four excerpts with 128 earlier ones. It subtracts predicted uncertainty from the actual loss. We also run 1,024 familiar excerpts with no switch to check for false alarms.</small>
+</section>
+<section><h2>Follow every update</h2><p>Each square is one excerpt of 128 targets. Read across, 64 updates per row. The first eight rows are new text. The next eight alternate between familiar and new.</p>
+<div class="legend"><span style="color:#156b59">Live learner</span><span style="color:#b25d18">Saved average</span><span style="color:#536679">Before split</span></div>
+<div id="strip"></div>
+<input type="range" id="step" min="1" max="1024" value="513" aria-label="Excerpt after the change">
+<p id="detail"></p>
+<small>The pair mixes probabilities using errors on earlier characters. After all 128 predictions, one branch gets the update. The informed control knows the correct source only when assigning that update. The slider shows who learned.</small>
+</section>
+<section><h2>Which skill survived?</h2><p>Held-out bits per byte, lower is better. The original and later tests use different passages. The starting column is the familiar learner at the end of 256 fresh excerpts.</p>
+<label>Checkpoint<select id="at"></select></label>
+<table id="probes"></table>
+<h2 style="margin-top:20px">Predictions before learning</h2>
+<table id="summary"></table><p id="verdict"></p>
+<small>One seed and repeated open tests. The two directions share material. Missing values mean a branch did not yet exist or training ended early.</small></section>
+<script>
+const d=__DATA__, get=x=>document.getElementById(x), fmt=v=>v==null?'—':v.toFixed(4)
+const source={S:'Shakespeare',G:'TinyStories'}, names={winner:'Winner',fixed:'Always live',labeled:'Informed'}
+const who=x=>x<0?'single model':x?'saved average':'live learner'
+let current, old, mode, key, decision
+function table(head,rows) {
+ return '<tr>'+head.map(x=>'<th>'+x+'</th>').join('')+'</tr>'+rows.map(row=>'<tr>'+row.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')
+}
+function probes(){
+ const check=current.probes[get('at').value], base=d.controls[old].before
+ get('probes').innerHTML=table(['Test','Start','Live','Saved','Pair'],Object.entries(check).map(([k,p])=>[k.replace('old','Original').replace('end','Later').replace('-',' '),fmt(base[k].live),fmt(p.live),fmt(p.saved),fmt('saved' in p?p.routed:null)]))
+}
+function step(){
+ const i=get('step').value-1, boxes=get('strip').children
+ for (let j=0;j<boxes.length;j++) boxes[j].className=i===j?'active':''
+ const outcome=current.best[i]<0?'One predictor was available.':'The '+who(current.best[i])+' predicted this excerpt better or won a tie.'
+ get('detail').textContent='Excerpt '+(i+1)+' · '+source[current.sequence[i]]+' · '+fmt(current.curve[i])+' bits per byte. The '+who(current.choice[i])+' learned. '+outcome
+}
+function render(){
+ key=get('order').value; old=key[0];mode=get('mode').value;current=d.arms[key][mode];decision=d.decisions[key]
+ const det=d.detections[key], control=d.controls[old].first
+ const timing=det.first?'First crossing at update '+det.first.step+' on the changing stream.':'No crossing through 32 new excerpts.'
+ get('check').textContent='The new text starts at update 257. '+timing+(control?' The control also fired at '+control.step+'.':' The control stayed quiet.')
+ get('finding').textContent=det.autonomous?'The model branched by itself after '+det.delay+' new excerpts.':'Detection failed. All results below use a diagnostic split at the known change.'
+ get('strip').innerHTML=current.choice.map((v,i)=>'<div title="Excerpt '+(i+1)+' · '+who(v)+'" style="background:'+['#9baabb','#156b59','#cf7629'][v+1]+'"></div>').join('')
+ ;[...get('strip').children].forEach((e,i)=>e.onclick=()=>{get('step').value=i+1;step()})
+ get('step').max=current.choice.length
+ const times=Object.keys(current.probes)
+ get('at').innerHTML=times.map(t=>'<option value="'+t+'">'+t+' updates after change</option>').join('')
+ get('at').value=times.at(-1)
+ get('summary').innerHTML=table(['Update','First 512','Returns','Overall'],Object.entries(d.arms[key]).map(([k,r])=>[names[k],fmt(r.novel),fmt(r.returns),fmt(r.overall)]))
+ get('verdict').textContent=decision.stopped?'At least one method stopped early. The acquisition threshold was missed.':(decision.passed?'All conditions passed for this order. ':'At least one condition failed. ')+'Winner saved '+fmt(decision.returns_gain)+' on returns versus always updating the live learner. The required gain was 0.03. Each familiar test also had a 0.03 loss limit, as did each new test against informed allocation.'
+ step();probes()
+}
+get('order').onchange=get('mode').onchange=render;get('step').oninput=step;get('at').onchange=probes;render()
+</script>
