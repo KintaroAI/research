@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-27)** · 61 experiments through [00060](00060-transition-alarm/README.md). Running. Use local changes in predictions of character pairs to detect a new text.
+**State (2026-12-27)** · 62 experiments through [00061](00061-all-phases/README.md). Running. Launch a new local predictor every excerpt to test whether gaps in coverage caused missed switches.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -233,6 +233,7 @@ pip install torch numpy
 | [00058-fast-opening](./00058-fast-opening/) | Running | Start fast and slow both learners only when prediction errors signal a change. |
 | [00059-packed-branches](./00059-packed-branches/) | Running | Keep the same ranking and spend the saved storage on additional contexts. |
 | [00060-transition-alarm](./00060-transition-alarm/) | Running | Use local changes in predictions of character pairs to detect a new text. |
+| [00061-all-phases](./00061-all-phases/) | Running | Launch a new local predictor every excerpt to test whether gaps in coverage caused missed switches. |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 
