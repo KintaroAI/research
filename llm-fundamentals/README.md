@@ -247,7 +247,7 @@ pip install torch numpy
 | [00072-ordered-split](./00072-ordered-split/) | Planned | Test whether a learner can preserve the first text until a persistent change in letter transitions confirms a switch. |
 | [00073-switching-clocks](./00073-switching-clocks/) | Complete | A faster clock repaired the 32-character failure. The adaptive blend missed its target in all four mixed streams. |
 | [00074-swapped-vowels](./00074-swapped-vowels/) | Planned | Repeat the third source test with two common vowels exchanged. Check whether an existing branch can still share. |
-| [00075-transfer-alarm](./00075-transfer-alarm/) | Running | Check whether the same detector can tell compatible stories from the same text with conflicting spelling. |
+| [00075-transfer-alarm](./00075-transfer-alarm/) | Complete | Every vowel swap was detected. Eight unwanted alarms occurred later, including one when two related sources benefited from sharing. |
 | [00076-split-trees](./00076-split-trees/) | Running | Try delayed separation and causal mixing of letter counts versus one pooled tree within the same 3.88 MB. |
 
 ## Improvement Ideas: Encouraging Delayed Generalization

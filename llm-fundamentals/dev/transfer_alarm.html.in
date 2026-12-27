@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang=en>
+<meta charset=utf-8>
+<meta name=viewport content="width=device-width,initial-scale=1">
+<title>F00075 · Stories, spelling and a false alarm</title>
+<style>
+:root{--ink:#183242;--muted:#4d6374;--line:#d8e2eb;--teal:#00695d;--orange:#a64917;--purple:#67499a;--soft:#e7f4f1;font:16px/1.45 system-ui,sans-serif;color:var(--ink);background:#f2f5f7;font-variant-numeric:tabular-nums}
+*{box-sizing:border-box}body{margin:0}main{max-width:1100px;padding:25px 20px 45px;margin:auto}
+h1,h2{letter-spacing:-.03em;line-height:1.16}h1{font-size:clamp(27px,4vw,44px);margin:10px 0}h2{font-size:1.24rem;letter-spacing:-.014em;margin:0}
+small{color:var(--teal);letter-spacing:.11em;font-weight:720}p{max-width:96ch;color:var(--muted);margin:9px 0 13px}
+section{background:white;border-radius:15px;border:1px solid var(--line);margin:16px 0;padding:18px}button,input,select{font:inherit;font-size:.86rem;font-weight:600;padding:7px 10px;cursor:pointer;max-width:100%;background:white;color:var(--ink);border-radius:8px;border:1px solid #b9c9d5}
+button:hover{background:var(--soft)}button.selected{background:var(--ink);color:white;border-color:var(--ink)}
+button:disabled{opacity:.45;cursor:default}input[type=number]{width:90px}input[type=range]{accent-color:var(--teal);width:100%;padding:6px 0;margin:4px 0}
+.row,label{display:flex;flex-wrap:wrap;align-items:center;gap:8px}label{font-size:.9rem;font-weight:600}
+.end{margin-left:auto}.intro{color:#733411;background:#ffecdc;border-radius:10px;max-width:none;padding:11px 14px}
+.note{font-size:.88rem;color:var(--muted)}canvas{width:100%;height:307px;display:block;cursor:crosshair}
+.legend{display:flex;gap:12px;flex-wrap:wrap;margin:8px 0 0;color:var(--muted);font-size:.85rem}
+.streak{margin:7px 0;display:grid;grid-template-columns:repeat(32,minmax(0,1fr));gap:2px}
+.streak i{display:block;height:16px;background:#dfe7ed;border-radius:2px}
+.streak i.hit{background:var(--purple)}article:first-child .streak i.hit{background:var(--teal)}
+#position{color:var(--muted);font-size:.9rem;padding:5px 0}
+.good{color:var(--teal)}.warn{color:var(--orange)}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:8px}
+article{padding:11px 13px;background:#f5f8fa;border-radius:10px;min-width:0}
+article strong{display:block;font-size:1rem;color:var(--purple)}article:first-child strong{color:var(--teal)}
+article span{display:block;font-size:.88rem;color:var(--muted)}article b{display:block;margin-top:5px;font-size:.96rem}
+table{width:100%;border-collapse:collapse;white-space:nowrap;text-align:right;font-size:.9rem}
+th,td{padding:7px 9px;border-bottom:1px solid var(--line)}th{background:#ecf2f5;font-size:.85rem}
+td:first-child,th:first-child{text-align:left}td button{min-width:95px;padding:5px 7px;font-weight:600}
+td button.good{background:#e9f6f2;border-color:#cce1de}td button.warn{background:#ffeddf;border-color:#ebd5c2}
+td button.pick{outline:2px solid var(--ink);outline-offset:1px}.scroll{overflow:auto}
+summary{font-weight:650;color:var(--teal);cursor:pointer}#numbers{font-size:.98rem;font-weight:600}
+@media(max-width:740px){
+ main{padding:16px 12px 40px}section{padding:12px}.row{gap:6px}button,input,select{font-size:.82rem;padding:7px}
+ .end{margin:0}h2{font-size:1.1rem}.cards{gap:6px;grid-template-columns:1fr}article{padding:8px 10px}
+ .legend{gap:6px;font-size:.8rem}.scroll:before{content:"Swipe or scroll for all columns";display:block;font-size:.78rem;color:var(--muted);padding:4px 0}
+}
+</style>
+<main>
+<small>F00075 &nbsp; / &nbsp; INPUT CHANGE DETECTION</small>
+<h1>Stories, spelling and a false alarm</h1>
+<p><b>G</b> is GPT-4 TinyStories. <b>H</b> is GPT-3.5 TinyStories. <b>X</b> uses the same H passages with every lowercase a and e exchanged. The detector compares recent and earlier character transitions. It waits for 32 uninterrupted scores above threshold.</p>
+<p class=intro><strong>The first 128 excerpts gave the expected result in all 24 cases.</strong> Eight unwanted alarms followed. On the shuffle where sharing worked in F00068, the detector raised an alarm on ordinary H at excerpt 154.</p>
+<div class=row>
+ <label>Prefix order<select id=order><option value=ordered>Document order</option><option value=original selected>Shuffles 2702 and 2703</option><option value=fresh>Shuffles 3002 and 3003</option></select></label>
+ <label>Compare<select id=pair><option>G to H vs G to X</option><option>H to later H vs later X</option><option>G continuation vs drift</option><option>H continuation vs drift</option><option>H to G vs G to H</option></select></label>
+</div>
+<section>
+ <div class=row><h2>How long did the score stay high?</h2>
+ <label class=end>View<select id=zoom><option>Whole stream</option><option selected>First 256 new rows</option><option>Near this row</option></select></label></div>
+ <div class=legend><b id=legendA style="color:var(--teal)"></b><b id=legendB style="color:var(--purple)"></b><span>Orange line · threshold</span><span>Ring · first confirmation</span></div>
+ <canvas id=trend aria-label="Two scores normalized to their thresholds. Separate vertical scales."></canvas>
+ <div class=row><button id=early>New row 128</button><button id=alarmA>First alarm A</button><button id=alarmB>First alarm B</button><button id=peakA>Peak A</button><button id=peakB>Peak B</button><button id=end>End</button></div>
+ <p class=note>Click either chart to inspect a row. The charts have separate vertical scales. The blue shade covers the first 128 following rows. The dashed line marks the boundary after 6,144 initial excerpts. The detector has no access to this marker.</p>
+</section>
+<section>
+ <div class=row><h2>What happened at this row</h2><label class=end>Row<input id=pick type=number min=513></label><button id=prev>Previous</button><button id=next>Next</button></div>
+ <input type=range min=513 max=12288 id=slide aria-label="Current row">
+ <div id=position></div>
+ <div class=cards><article id=boxA></article><article id=boxB></article></div>
+ <p class=note>Each filled square marks a consecutive score above the threshold. A tie or lower value resets the count. Confirmation latches after 32, even if the count later resets. Only future excerpts can be affected.</p>
+</section>
+<section>
+ <div class=row><h2>First confirmation in each case</h2><label class=end>After the prefix<select id=duration><option>First 128</option><option selected>All 6,144</option></select></label></div>
+ <p id=numbers></p>
+ <div class=scroll><table>
+ <thead><tr><th>Route</th><th>Target</th><th>Document</th><th>2702 / 2703</th><th>3002 / 3003</th></tr></thead>
+ <tbody id=table></tbody></table></div>
+ <p class=note>Numbers count excerpts observed since the boundary. Select a cell to inspect the full trace. Orange cells are failures. For X the entire confirming run had to follow the boundary and finish within 128 rows. Every other case required silence across the full stream.</p>
+</section>
+<details><summary>Read the controls and limitations</summary>
+<p>Each case starts with one familiar text, followed by a second sequence. Ordinary G to H uses the corresponding excerpts of the neural transfer study in shuffle 2703. The detector starts with G alone. It does not inherit the earlier neural training history.</p>
+<p>Fresh continuations come from later passages of the same story source, excluding repeated 128-character spans. Drift varies only the order of those continuing passages. Document prefixes receive shuffled continuations. Shuffled prefixes receive continuations in document order.</p>
+<p>The score compares successor distributions over the latest 64 excerpts and all earlier excerpts. It sums weighted Jensen–Shannon distances over 27 preceding characters. The first 512 rows accumulate counts. Rows 513–1,024 calibrate the threshold at 1.5 times their maximum. Scores in this interval are divided by the final threshold only for display. Consecutive windows overlap.</p>
+<p>No model trains in this test. Confirming a change in spelling alone cannot show whether a new model will preserve an old skill.</p>
+</details>
+</main>
+<script>
+const data=/*DATA*/;
+const $=id=>document.getElementById(id),num=x=>x.toLocaleString('en-US'),fmt=x=>x.toFixed(2);
+const labels={GH:'G → H',GX:'G → X',HG:'H → G',GG:'G → later G',HH:'H → later H',HX:'H → later X','GG-drift':'G with order drift','HH-drift':'H with order drift'};
+const pairs=[['GH','GX'],['HH','HX'],['GG','GG-drift'],['HH','HH-drift'],['HG','GH']];
+const palette=['#00695d','#67499a'],names=['A','B'];
+let stage,keys,lanes,lo,hi,t;
+function values(tag){
+ const text=atob(data.values[tag]),raw=new DataView(new ArrayBuffer(text.length));
+ for(let i=0;i<text.length;i++)raw.setUint8(i,text.charCodeAt(i));
+ return Float64Array.from({length:6144},(_,j)=>raw.getFloat64(j*8,true))
+}
+function load(id){
+ const c=data.stages[stage].cases[id],v=new Float64Array(12289),counts=new Int32Array(12289);
+ v.set(values(stage+'-'+id[0]+'-prefix'),1);v.set(values(stage+'-'+id+'-tail'),6145);
+ let max=2;
+ for(let u=513;u<=12288;u++){
+  max=Math.max(max,Math.ceil(v[u]/c.limit));
+  if(u>1024&&v[u]>c.limit)counts[u]=counts[u-1]+1
+ }
+ return {id,c,v,counts,max}
+}
+function graph(){
+ const canvas=$('trend'),ctx=canvas.getContext('2d'),w=canvas.clientWidth,h=canvas.clientHeight,dpr=window.devicePixelRatio||1;
+ canvas.width=Math.floor(w*dpr);canvas.height=Math.floor(h*dpr);ctx.scale(dpr,dpr);
+ const a=38,b=w-13,x=u=>a+(b-a)*(u-lo)/(hi-lo);
+ const line=(x1,y1,x2,y2,color,wt=1)=>{ctx.beginPath();ctx.lineWidth=wt;ctx.strokeStyle=color;ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke()};
+ ctx.font='12px system-ui';ctx.textBaseline='middle';
+ for(const [i,{v,c,max}] of lanes.entries()){
+  const top=16+143*i,base=129+143*i,y=q=>base-(base-top)*q/max;
+  const shade=(u,q,tint)=>{ctx.fillStyle=tint;const start=x(Math.max(lo,u)),end=x(Math.min(hi,q));if(end>start)ctx.fillRect(start,top,end-start,base-top)};
+  shade(1,1024.5,'#edf1f5');shade(6144.5,6272.5,'#e5f0fa');
+  ctx.textAlign='right';
+  for(const val of [0,1,max]){
+   line(a,y(val),b,y(val),val===1?'#c46733':'#cfdee5');
+   ctx.fillStyle=val===1?'#ad511b':'#526c79';ctx.fillText(val+'×',a-4,y(val))
+  }
+  if(lo<=6144&&hi>=6145){ctx.setLineDash([4,3]);line(x(6144.5),top,x(6144.5),base,'#4b6472',1.5);ctx.setLineDash([])}
+  line(x(t),top,x(t),base,'#162d40');
+  ctx.beginPath();ctx.strokeStyle=palette[i];ctx.lineWidth=1.7;
+  for(let u=Math.max(513,lo);u<=hi;u++)ctx.lineTo(x(u),y(v[u]/c.limit));
+  ctx.stroke();ctx.beginPath();ctx.fillStyle=palette[i];ctx.arc(x(t),y(v[t]/c.limit),3.6,0,2*Math.PI);ctx.fill();
+  if(c.first&&c.first>=lo&&c.first<=hi){ctx.beginPath();ctx.arc(x(c.first),y(v[c.first]/c.limit),6,0,Math.PI*2);ctx.strokeStyle='#162d40';ctx.lineWidth=1.5;ctx.stroke()}
+ }
+ for(const u of [lo,Math.round(.5*(lo+hi)),hi]){ctx.textAlign=u===lo?'left':u===hi?'right':'center';ctx.fillStyle='#476371';ctx.fillText(num(u),x(u),h-16)}
+ canvas.onclick=e=>show(Math.round(lo+(hi-lo)*(e.clientX-canvas.getBoundingClientRect().left-a)/(b-a)))
+}
+function detail({v,c,id,counts},i){
+ const el=$('box'+names[i]);el.replaceChildren();
+ function say(tag,value,theme=''){const node=document.createElement(tag);node.textContent=value;node.className=theme;el.append(node)}
+ say('strong',names[i]+' · '+labels[id]);
+ say('span','Score '+fmt(v[t])+' / '+fmt(c.limit)+' · '+(100*v[t]/c.limit).toFixed(1)+'%');
+ const bars=document.createElement('div');bars.className='streak';
+ for(let j=0;j<32;j++){const bit=document.createElement('i');if(j<counts[t])bit.className='hit';bars.append(bit)}
+ el.append(bars);
+ say('span',t<=1024?'Calibration only':counts[t]+' consecutive / 32 required');
+ const latched=c.first&&t>=c.first;
+ say('b',latched?'Alarm on new row '+num(c.delay):'No alarm yet',latched?(c.passed?'good':'warn'):'');
+ if(latched)say('span',num(c.remaining)+' rows remained after this alarm.')
+}
+function show(row,reset=false){
+ t=Math.min(12288,Math.max(513,Math.round(row)));$('pick').value=t;$('slide').value=t;
+ $('prev').disabled=t===513;$('next').disabled=t===12288;
+ if($('zoom').selectedIndex===1&&(t<6081||t>6400))$('zoom').selectedIndex=2;
+ if($('zoom').selectedIndex===0){lo=1;hi=12288}
+ else if($('zoom').selectedIndex===1){lo=6081;hi=6400}
+ else if(reset||t<lo||t>hi||hi-lo!==319){lo=Math.min(11969,Math.max(513,t-160));hi=lo+319}
+ $('position').textContent=(t<=6144?'Initial text':'New row '+num(t-6144))+' · recent '+num(t-63)+'–'+num(t)+' · earlier 1–'+num(t-64);
+ lanes.forEach(detail);graph()
+}
+function table(){
+ const early=$('duration').selectedIndex===0;
+ $('table').replaceChildren();
+ let regular=0,stress=0;
+ for(const id of ['GH','GX','HG','GG','HH','HX','GG-drift','HH-drift']){
+  const tr=document.createElement('tr'),title=document.createElement('td'),goal=document.createElement('td');
+  title.textContent=labels[id];goal.textContent=id.endsWith('X')?'Detect':'Quiet';tr.append(title,goal);
+  for(const [name,s] of Object.entries(data.stages)){
+   const c=s.cases[id],td=document.createElement('td'),b=document.createElement('button');
+   const ok=['detected','quiet'].includes(early?c.through128:c.reason);
+   if(ok){if(c.drift)stress++;else regular++}
+   b.textContent=c.first&&(!early||c.delay<=128)?num(c.delay):'Quiet';
+   b.className=(ok?'good':'warn')+(name===stage&&keys.includes(id)?' pick':'');
+   b.onclick=()=>{
+     $('order').value=name;$('pair').selectedIndex=pairs.findIndex(p=>p.includes(id));
+     const jump=early?6272:c.first||c.blocks[2].peak_row;
+     $('zoom').selectedIndex=jump>6400?2:1;select(jump);$('trend').scrollIntoView({block:'center'})
+   };
+   td.append(b);tr.append(td)
+  }
+  $('table').append(tr)
+ }
+ $('numbers').textContent='Matched '+regular+'/18 · Order drift '+stress+'/6 · Total '+(stress+regular)+'/24';
+}
+function select(focus=6272){
+ stage=$('order').value;keys=pairs[$('pair').selectedIndex];lanes=keys.map(load);
+ for(const [i,name] of names.entries()){
+  const c=lanes[i].c;
+  $('legend'+name).textContent=name+' · '+labels[keys[i]];
+  $('alarm'+name).disabled=!c.first;$('alarm'+name).onclick=()=>show(c.first,true);
+  const peak=c.blocks.slice(1).sort((a,b)=>b.margin-a.margin)[0].peak_row;
+  $('peak'+name).onclick=()=>show(peak,true)
+ }
+ table();show(focus,true)
+}
+$('order').onchange=()=>select();$('pair').onchange=()=>select();$('duration').onchange=table;
+$('prev').onclick=()=>show(t-1);$('next').onclick=()=>show(t+1);
+$('slide').oninput=()=>show(+$('slide').value);$('pick').onchange=()=>show(+$('pick').value);
+$('early').onclick=()=>show(6272,true);$('end').onclick=()=>show(12288,true);
+$('zoom').onchange=()=>show($('zoom').selectedIndex===1?6272:t,true);
+window.onresize=graph;select();document.body.dataset.ready='yes'
+</script>
+</html>
