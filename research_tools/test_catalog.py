@@ -1,11 +1,13 @@
 """Read-only integration tests using the working research catalog."""
 
 import json
+import sqlite3
 import subprocess
 import unittest
 from unittest.mock import patch
 
 from research_tools.catalog import Catalog, ROOT, SERIES, no_duplicates, validate_records
+from research_tools.evaluate import grade
 
 
 class CatalogTest(unittest.TestCase):
@@ -83,6 +85,30 @@ class CatalogTest(unittest.TestCase):
         result = list(self.c.report_passages("The alarm stayed silent for all 512 updates"))
         match = next(hit for hit in result if hit["key"] == "F87")
         self.assertIn("README.md:", match["location"])
+
+    def test_partial_search_only_after_a_miss(self):
+        db = sqlite3.connect(":memory:")
+        try:
+            if not db.execute("SELECT sqlite_compileoption_used('ENABLE_FTS5')").fetchone()[0]:
+                self.skipTest("SQLite lacks FTS5")
+        finally:
+            db.close()
+        query = "Can a model test its memory without saving old examples?"
+        self.assertEqual(self.c.find(query, strict=True), [])
+        hits = self.c.find(query)
+        self.assertTrue(all(h.get("partial") and h["matched_terms"] for h in hits))
+        self.assertIn(grade(self.c, "F94", hits[:3]), ("method", "report"))
+        self.assertEqual(self.c.find(query, negative=True), [])
+        self.assertEqual(list(self.c.code(query)), [])
+        self.assertFalse(self.c.find("How do local cells rank qqqunknownxyz?"))
+        self.assertEqual(self.c.find("self-generated retention"),
+                         self.c.find("self-generated retention", strict=True))
+
+    def test_workflow_handoff_and_scoring(self):
+        self.assertIn("REUSABLE_PREDICTORS.md#where-to-resume", self.c.notes)
+        locations = " ".join(h["location"] for h in self.c.code("matched cues and centering"))
+        for function in ("movement", "measure", "play"):
+            self.assertIn(f"({function})", locations)
 
     def test_stale_metadata(self):
         bad = dict(code=["llm-fundamentals/dev/dream_check.py:wrong_symbol"],

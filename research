@@ -31,6 +31,8 @@ def arguments():
                                help="Only manually reviewed limitations and negative findings.")
             scope.add_argument("--full-text", action="store_true",
                                help="Find a literal phrase anywhere in the numbered reports.")
+            scope.add_argument("--strict", action="store_true",
+                               help="Skip partial suggestions when no record matches all words.")
         if action in ("find", "code"):
             cmd.add_argument("--limit", type=int, default=8, help="Maximum hits (default 8).")
         cmd.add_argument("--json", action="store_true", help="Return machine-readable results.")
@@ -65,7 +67,7 @@ def lookup(c, args):
         return list(islice(c.code(query), args.limit))
     if args.full_text:
         return list(islice(c.report_passages(query), args.limit))
-    return c.find(query, args.negative)[:args.limit]
+    return c.find(query, args.negative, strict=args.strict)[:args.limit]
 
 
 def render(cmd, result):
@@ -80,7 +82,10 @@ def render(cmd, result):
             print("\n".join(result["errors"]) or "Catalog checks passed.")
     elif cmd == "find":
         for hit in result:
-            print(f"[{hit['kind']}] {hit['key']}  {hit['title']}  ({hit['location']})")
+            label = "partial " if hit.get("partial") else ""
+            print(f"[{label}{hit['kind']}] {hit['key']}  {hit['title']}  ({hit['location']})")
+            if hit.get("partial"):
+                print("  Matched words • " + ", ".join(hit["matched_terms"]))
             print("  " + hit["text"])
     elif cmd == "code":
         printed = set()

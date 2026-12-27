@@ -2,11 +2,13 @@
 
 import ast
 from collections import defaultdict
+from contextlib import closing
 from functools import lru_cache
 import json
 import os
 from pathlib import Path
 import re
+import sqlite3
 from urllib.parse import unquote
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -25,6 +27,61 @@ def slug(title):
 
 def words(text):
     return " ".join(re.findall(r"\w+", text.lower().replace("_", " ")))
+
+
+# Use only for partial matches. Keep identifiers and literal searches intact.
+QUESTION_WORDS = set("""a an and are after at be been by before can did do does for from has have how i
+if in into is it its more new of on or our should than that the these this to us was we what when where
+which who why will with would just while already one out all so also only both get even still some them
+much their""".split())
+
+
+def search_hit(kind, key, item):
+    summary = item.get("evidence") or item.get("excerpt") or item.get("text", "")
+    return dict(kind=kind, key=key, title=item["title"], location=item["location"], text=excerpt(summary))
+
+
+def suggestions(root, term, candidates):
+    """Offer a few leads from full reports only after the normal lookup has failed."""
+    terms = list(dict.fromkeys(w for w in term.split() if w not in QUESTION_WORDS and len(w) > 1))
+    if len(terms) < 3:
+        return []
+    with closing(sqlite3.connect(":memory:")) as db:
+        if not db.execute("SELECT sqlite_compileoption_used('ENABLE_FTS5')").fetchone()[0]:
+            return []
+        db.execute("CREATE VIRTUAL TABLE docs USING fts5(title, body, tokenize='porter unicode61')")
+        for kind, _, item, names, body in candidates:
+            if kind == "report":
+                body = (root / item["location"]).read_text()
+            db.execute("INSERT INTO docs VALUES (?,?)", (" ".join(names), body))
+
+        # Abstain if a significant word is unknown. Never interpret user input as FTS syntax.
+        matched = defaultdict(list)
+        phrases = [f'"{w}"' for w in terms]
+        for word, phrase in zip(terms, phrases):
+            rows = db.execute("SELECT rowid FROM docs WHERE docs MATCH ?", (phrase,)).fetchall()
+            if not rows:
+                return []
+            for (row,) in rows:
+                matched[row].append(word)
+
+        ranked = []
+        query = """SELECT rowid FROM docs WHERE docs MATCH ?
+                   ORDER BY bm25(docs, 4, 1), rowid"""
+        for (row,) in db.execute(query, (" OR ".join(phrases),)):
+            if len(matched[row]) < max(2, 0.35 * len(terms)):
+                continue
+            kind, key, item, _, _ = candidates[row - 1]
+            hit = search_hit(kind, key, item)
+            hit.update(partial=True, matched_terms=matched[row])
+            ranked.append(hit)
+    # Preserve the best two leads and include a method alongside individual reports.
+    if not any(h["kind"] == "tool" for h in ranked[:3]):
+        for i, hit in enumerate(ranked[3:], 3):
+            if hit["kind"] == "tool":
+                ranked.insert(2, ranked.pop(i))
+                break
+    return ranked
 
 
 def report_id(value):
@@ -292,13 +349,14 @@ class Catalog:
                 yield dict(kind="passage", key=label, title=report["title"],
                            location=f"{path}:{line}", text=excerpt(snippet, len(phrase)+200))
 
-    def find(self, query, negative=False):
+    def find(self, query, negative=False, *, strict=False):
         """Rank exact names and aliases above all-word matches. Keep weak evidence labeled."""
         term = words(query)
         if not term and (query or not negative):
             raise ValueError("Enter a search term.")
         label = self.require_report(query) if report_id(query) else None
         hits = []
+        candidates = []
         for kind, records in (("tool", self.tools), ("report", self.reports), ("note", self.notes)):
             if negative and kind != "tool":
                 continue
@@ -317,6 +375,8 @@ class Catalog:
                 else:
                     body = words(description)
                     if not set(term.split()).issubset((" ".join(names) + " " + body).split()):
+                        if not strict and not negative:
+                            candidates.append((kind, key, item, names, body))
                         continue
                     score = 50 if term in body else 25
                 if not score:
@@ -328,9 +388,10 @@ class Catalog:
                             hits.append((score, dict(kind="caveat", key=ref, title=item["title"],
                                                      method=key, location=self.reports[ref]["location"], text=caveat)))
                 else:
-                    summary = item.get("evidence") or item.get("excerpt") or item.get("text", "")
-                    hits.append((score, dict(kind=kind, key=key, title=item["title"],
-                                             location=item["location"], text=excerpt(summary))))
+                    hits.append((score, search_hit(kind, key, item)))
+        # A single hyphenated slug or filename should never turn into a question.
+        if not hits and candidates and len(query.split()) >= 3:
+            return suggestions(self.root, term, candidates)
         return [hit for _, hit in sorted(hits, key=lambda row: -row[0])]
 
     def related(self, name):
@@ -359,7 +420,7 @@ class Catalog:
         elif words(query) in self.aliases:
             hits = [dict(kind="tool", key=key) for key in sorted(self.aliases[words(query)])]
         else:
-            hits = self.find(query)
+            hits = self.find(query, strict=True)
         for hit in hits:
             kind, key = hit["kind"], hit["key"]
             if kind == "note":

@@ -10,12 +10,16 @@ useful computations, keep them available and combine them to solve unfamiliar pr
 when sharing causes damage and release capacity when the extra computation stops helping. Ultimately it should
 do this without task names, announced switches or a human specifying how to divide up the problem.
 
-**Where to resume.** [F94](llm-fundamentals/00094-dream-check/README.md) detected severe damage at 512
+## Where to resume
+
+[F94](llm-fundamentals/00094-dream-check/README.md) detected severe damage at 512
 updates. The [early test](OPEN_QUESTIONS.md#can-a-generated-examination-identify-a-useful-parent-early)
 is still open. Prepare the [temporary branching comparison](#1-temporary-branching) at 16, 32, 64 and 128 updates.
 Include the [periodic control](DECISIONS.md#test-temporary-branches-on-a-schedule-as-well-as-on-surprise).
 Start with `./research tool temporary-branching` and `./research code "self-generated retention"`.
 Check the two- and three-predictor scoring paths before training.
+
+## Research priorities
 
 | In order | Decision to learn | What would count as progress |
 |---|---|---|

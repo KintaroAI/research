@@ -1,7 +1,7 @@
 # Research continuity
 
 At the start of every session, read [REUSABLE_PREDICTORS.md](REUSABLE_PREDICTORS.md).
-Start with **Where to resume** and check the latest linked evidence before continuing the research.
+Start with [Where to resume](REUSABLE_PREDICTORS.md#where-to-resume) and check the latest linked evidence before continuing the research.
 
 Keep **Where to resume** current. Update it in the same change whenever a result, decision, blocker
 or change in priorities affects what comes next. Before ending a research session, verify that it

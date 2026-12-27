@@ -1,0 +1,224 @@
+{
+  "keywords": [
+    [
+      "F94",
+      "self-generated retention"
+    ],
+    [
+      "F87",
+      "surprise detector"
+    ],
+    [
+      "S33",
+      "background activity"
+    ],
+    [
+      "C31",
+      "shortcut recovery"
+    ],
+    [
+      "V480",
+      "matched cues and centering"
+    ],
+    [
+      "V295",
+      "private parameter vectors"
+    ],
+    [
+      "F62",
+      "20,000 Transformers"
+    ],
+    [
+      "V483",
+      "visual drift"
+    ]
+  ],
+  "development": [
+    [
+      "F94",
+      "Can a model test its memory without saving old examples?"
+    ],
+    [
+      "F87",
+      "Does surprise warn us before the model forgets?"
+    ],
+    [
+      "S33",
+      "How can we reject false neighbors caused by a shared rhythm?"
+    ],
+    [
+      "C31",
+      "How fast can cells recover when a perfect shortcut stops working?"
+    ],
+    [
+      "V480",
+      "Do good movement predictions mean the agent solves mazes?"
+    ],
+    [
+      "V295",
+      "Can we reuse shared weights and keep a small private vector per skill?"
+    ],
+    [
+      "F62",
+      "Did more tiny transformers help preserve Shakespeare after stories?"
+    ],
+    [
+      "V483",
+      "Does slower vision learning preserve food prediction?"
+    ],
+    [
+      "F9",
+      "Which part of the GPT-2 MLP gave the lowest validation loss when we restricted weights to a band of width 256?"
+    ],
+    [
+      "F79",
+      "Did shortening the prediction history still help when we switched between Shakespeare and TinyStories only at spaces?"
+    ],
+    [
+      "S8",
+      "How much faster did the sorter train over 1,000 ticks when UMAP rendering ran in the background?"
+    ],
+    [
+      "S13",
+      "When we fed the sorter RGB and grayscale together, did it group signals by pixel location or by color channel?"
+    ],
+    [
+      "C18",
+      "When did giving each ordered cue pair just one vote make it impossible to tell XOR from XNOR?"
+    ],
+    [
+      "C20",
+      "How did showing the sender an irrelevant tile above the cursor affect move accuracy with four message IDs?"
+    ],
+    [
+      "V105",
+      "Did the foraging agent fill in a blind spot more accurately if it had lived with the gap during training?"
+    ],
+    [
+      "V169",
+      "How much did knowing the planned camera movements help the model locate food discs eight ticks ahead compared with using images alone?"
+    ],
+    [
+      "F21",
+      "Did the language model remember made-up facts longer if we spread out the repetitions instead of showing them all at once?"
+    ],
+    [
+      "F29",
+      "Could we tell whether to use the Shakespeare model or the story model from punctuation and spacing even if we hid which letters were which?"
+    ],
+    [
+      "V36",
+      "Did keeping the cursor in the middle of the screen and moving the scene around it help the agent collect food and avoid poison?"
+    ],
+    [
+      "V174",
+      "In Breakout, could the model still predict where the ball would go if we taught it to reconstruct frames first and then froze the image encoder and decoder?"
+    ],
+    [
+      "C10",
+      "What happened to the categories a cell had already learned when we plugged in extra input channels or removed one?"
+    ],
+    [
+      "C14",
+      "When fast changes were mixed with slow trends, did pairing a fast cell with a slow one work better than tuning a single cell?"
+    ],
+    [
+      "S11",
+      "How did we stop the sorter from picking two silent neurons as neighbors just because their signals matched?"
+    ],
+    [
+      "S15",
+      "In the long runs on color images of the garden, did the nearest neighbor lists ever stop changing completely?"
+    ]
+  ],
+  "development controls": [
+    [
+      null,
+      "How much did adding weather forecasts improve next-day electricity demand prediction on the Texas grid?"
+    ],
+    [
+      null,
+      "Did the speech model forget regional accents after training on a second audiobook collection?"
+    ],
+    [
+      null,
+      "Which routing rule cut average delivery time the most when roads closed during rush hour?"
+    ],
+    [
+      null,
+      "How did the size of the replay buffer affect learning to bid in online ad auctions?"
+    ]
+  ],
+  "independent": [
+    [
+      "F10",
+      "Did the model learn to add modulo 97 without weight decay when only the answer counted toward loss?"
+    ],
+    [
+      "F24",
+      "How much Shakespeare performance came back when we put the old feedforward weights into the model trained on TinyStories?"
+    ],
+    [
+      "F56",
+      "What was the minimum frequency cutoff for squeezing the character count tree into a tenth of its original space, and how much did that cost in bits per character?"
+    ],
+    [
+      "C9",
+      "Why did two loud noise channels hurt the cell's clustering more than eight quiet ones?"
+    ],
+    [
+      "C12",
+      "With 64 inputs and only ten samples per trace, does training longer let the full covariance method catch up with streaming?"
+    ],
+    [
+      "C25",
+      "If a receiver gets the wrong feedback about one percent of the time, does voting keep it alive and how long does it take to drop a broken shortcut?"
+    ],
+    [
+      "S10",
+      "Could the sorter figure out which pixels were neighbors from random crops of a single photograph?"
+    ],
+    [
+      "S25",
+      "In the sorter, could the four outputs of a patch look balanced across the whole image even if each patch almost always picked the same winner?"
+    ],
+    [
+      "S31",
+      "Why did unrelated inputs that rarely change crowd the real inputs off the shortlist for sparse AND, and what fixed it?"
+    ],
+    [
+      "V2",
+      "Why did the hunger planner keep clicking just outside the circle even with a longer planning horizon?"
+    ],
+    [
+      "V129",
+      "Could the agent track both the paddle and the ball if it saw just 5% of the pixels and filled in the rest from its own predictions?"
+    ],
+    [
+      "V390",
+      "When choosing among five video predictors, did cutting the feedback delay by eight ticks help more for a switch in the observed frames or a switch in the forecast?"
+    ]
+  ],
+  "independent controls": [
+    [
+      null,
+      "Did we benchmark sorting database columns by timestamp to speed up range queries?"
+    ],
+    [
+      null,
+      "Does a moving average of wind speed beat a Transformer at predicting how much power a wind farm produces tomorrow?"
+    ],
+    [
+      null,
+      "Have we tried routing delivery drivers around traffic using feedback from earlier trips?"
+    ],
+    [
+      null,
+      "What retention period did we test for old backups before restoring a failed database replica?"
+    ],
+    [
+      null,
+      "Can the image model detect wildfire smoke in noisy satellite frames before a fire alarm goes off?"
+    ]
+  ]
+}

@@ -224,9 +224,12 @@
     "inputs": "Matched boards with equally bright cue patterns and the five individual intensity readings for each board.",
     "outputs": "Five centered lamp values for the command adapter. The vision model still receives the original pixels.",
     "evidence": "V480 reached 99.81% joint movement accuracy. V481 kept both learned reversals on 28,082 of 28,118 conflicts without replay.",
-    "limits": "These tests address movement predictions. Report control margins and the fraction of mazes solved independently.",
+    "limits": "V481 scores predicted states with navsecond.movement. Maze solves use navplan.measure after executing actions, independently checked by navplan_verify.play. Correct translation alone cannot guarantee navigation.",
     "code": [
       "visual-motor-agent/dev/navcenter.py:center",
+      "visual-motor-agent/dev/navsecond.py:movement",
+      "visual-motor-agent/dev/navplan.py:measure",
+      "visual-motor-agent/dev/navplan_verify.py:play",
       "visual-motor-agent/dev/navsecond.py:check_b"
     ],
     "negative": {

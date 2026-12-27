@@ -10,6 +10,8 @@ Makefile, imports model code or reads checkpoints. No database setup or refresh 
 |---|---|
 | See the topics and coverage | `./research index` |
 | Find techniques, reports, open questions and prior decisions | `./research find "catastrophic forgetting"` |
+| Try a question in plain English | `./research find "Can a model test its memory without saving old examples?"` |
+| Require the original all-word lookup | `./research find "self-generated retention" --strict` |
 | See reviewed failures or caveats | `./research find "local competition" --negative` |
 | Search inside every numbered report for a phrase | `./research find "the alarm stayed silent" --full-text` |
 | Read the conditions for applying a technique | `./research tool temporary-branching` |
@@ -51,6 +53,13 @@ Use `--limit 3` with `find` or `code` to restrict the output. The default is eig
   beside a completed report. The file and line identify which is which.
 - **Search** ranks exact names and aliases first, then phrases and matches containing all search words.
   Default search uses method descriptions, metadata, report titles and openings, and the research notes.
+  If that fails, ordinary `find` can suggest partial matches in the complete reports and catalog. This
+  uses an in-memory SQLite index when Python's SQLite includes FTS5. It weights titles more heavily,
+  preserves the best two matches and makes room for a related method in the top three. A word absent
+  from the entire index can suppress suggestions. Try a shorter question if needed.
+  Partial matches list the overlapping words and include `partial: true` in JSON. Treat these as leads
+  and verify the actual claim in the report. Use `--strict` to suppress suggestions. Code lookups,
+  negative findings and literal searches always skip the fallback.
   Full-text search returns the first literal hit per report, ignoring case and wrapped whitespace.
   The negative filter lists hand-checked caveats for matching methods. A missing result means the catalog
   has no matching entry. Try a full-text query before concluding that a test has never failed.
@@ -76,3 +85,24 @@ Use `--limit 3` with `find` or `code` to restrict the output. The default is eig
 4. Run `./research check` for coverage and stale references, then
    `python3 -m unittest discover -s research_tools` for behavior. Check the affected lookup and review
    the evidence manually. A valid symbol name cannot establish compatibility.
+
+## Testing research usefulness
+
+Run `python3 -m research_tools.evaluate` from the root. It compares strict and default search on
+[fixed cases](search_cases.json). A hit means the target report or a technique citing it appeared in
+the first three results. The score counts direct reports separately. Questions with no expected report
+test whether the search returns unrelated leads. No model training or historical data files are needed.
+
+On 27 December 2026, both modes found all eight keyword targets. Default search found 21 of 24
+development questions and 9 of 12 independently written questions. Seven of those nine led directly
+to the report. Strict search missed all 12. Default search also offered unrelated leads on two of
+five independent controls. These small sets measure retrieval. They cannot establish the correctness of
+an agent's answer. Treat all published cases as regression tests for future changes. Reserve fresh
+questions and off-topic controls before tuning again.
+
+For an end-to-end check, give two fresh sessions the same unfamiliar question and the same reading
+budget. One uses ordinary repository search and one uses the discovery workflow. Require a primary
+report, the actual measurement and denominator, a competing explanation, the function computing
+the metric and a limit on the claim. Score answers against the report and code before comparing time.
+Use separate questions to check handoff, experiment design and review. Keep training disabled during
+these checks.
