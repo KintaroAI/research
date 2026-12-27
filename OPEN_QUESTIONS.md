@@ -70,12 +70,13 @@ Training assignments remain supplied in this comparison.
 
 ## Can learned neighbors improve predictions after a shortcut fails?
 
-**Third priority.** Combine [local competition](column/00031-repeated-patches/README.md) with a
-[check for shared background activity](thalamus-sorter/00033-discount-activity/README.md). Break the
-shortcut independently of the shared rhythm. Does the receiver find a useful connection?
+**Partly answered on 27 December.** [C32](column/00032-learned-neighbors/README.md)
+beat fixed, shuffled and unrestricted competition at two pair checks, with no fallback
+on the visible recovery test. Wide search won over the full stream with 3.6 times
+the calls. Both raw and adjusted ranking kept all useful pairs. Does discounting
+shared activity help when four slots must fit two originals and two exact copies?
+Measure lost pairs before the break and errors after it.
 
-Require lower error on visible inputs at matched coverage and compute against fixed links, shuffled
-links of the same degree and competition alone. Count refusals and fallback wins separately.
 [Learned connections protocol](REUSABLE_PREDICTORS.md#3-learned-connections)
 
 ## Can a learned route become a reusable operation?

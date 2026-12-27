@@ -17,10 +17,11 @@ interruptions from 226 to 32. Only 2/12 cases met both quality and cost limits.
 [Shakespeare parent messages](DECISIONS.md#pause-shakespeare-parent-messages)
 remain paused.
 
-The next step is to finish reviewing [learned neighbors](column/00032-learned-neighbors/README.md)
-and [frozen tiles](column/00033-frozen-tiles/README.md). Outputs are in
-`~/data/research/column/exp_00032/001_connections` and `exp_00033/001_tiles`.
-Verify from the saved evidence with each folder's `make verify` before publishing.
+[C32](column/00032-learned-neighbors/README.md) learned useful connections under
+a two-pair limit. Raw scores tied the final accuracy and wider search won on
+lifetime errors at greater cost. Next finish reviewing
+[frozen tiles](column/00033-frozen-tiles/README.md). Run `make test verify` in
+that folder against `~/data/research/column/exp_00033/001_tiles`.
 
 ## Research priorities
 
@@ -156,6 +157,11 @@ change of underlying rule alongside a symbol remapping. A cheap solution to a sp
 have learned the alphabet. Eventually test whether the learner can escalate to a larger branch on its own.
 
 ## 3. Learned connections
+
+[C32](column/00032-learned-neighbors/README.md) tested the design below on two seeds.
+The shortlist beat fixed and shuffled links without relying on refusal. Raw and
+adjusted scores kept all 32 useful pairs and tied on fresh fair scenes. Try a
+four-sender limit next, keeping the wider search control and counting early mistakes.
 
 Use the simpler **Reserve** rule from [C31](column/00031-repeated-patches/README.md). A leader and a
 rotating challenger preserve slow votes but react quickly to contradictions. Add the background comparison

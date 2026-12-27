@@ -294,23 +294,26 @@
       "false connections",
       "local competition"
     ],
-    "inputs": "Candidate sender pairs, a receiver target and population activity on separate fitting and validation rows.",
-    "outputs": "Keep a proposed link only if it also beats a predictor based on activity outside the candidate pair.",
-    "evidence": "S33 discarded all 64 shared-rhythm decoys and kept all 64 real pairs under that rhythm.",
-    "limits": "add_check can only reject already accepted links. Its background predictor excludes the candidate pair. Refused links use the original constant guess.",
+    "inputs": "Candidate sender pairs, a receiver target and population activity on separate fitting and validation rows. In C32 use one sender at a time and the receiver’s binary report.",
+    "outputs": "Keep a proposed link only if it also beats a predictor based on activity outside the candidate pair. C32 ranks by conditional covariance without refusal.",
+    "evidence": "S33 discarded all 64 shared-rhythm decoys and kept all 64 real pairs under that rhythm. C32 kept 1/192 rhythm decoys versus 64/192 with raw scores.",
+    "limits": "add_check can only reject already accepted links. Its background predictor excludes the candidate pair. Refused links use the original constant guess. C32 conditions on population activity excluding the sender. All true pairs fit with either ranking.",
     "code": [
       "thalamus-sorter/dev/discount_activity.py:add_check",
-      "thalamus-sorter/dev/discount_activity.py:others"
+      "thalamus-sorter/dev/discount_activity.py:others",
+      "column/dev/learned_neighbors.py:weigh",
+      "column/dev/learned_neighbors.py:shortlist"
     ],
     "negative": {
       "S32": "The original check accepted every shared-rhythm decoy.",
-      "S33": "After the rhythm stopped, all hidden-input accuracy gains came from the constant fallback."
+      "S33": "After the rhythm stopped, all hidden-input accuracy gains came from the constant fallback.",
+      "C32": "Both rankings missed 66/8,192 final fair predictions. The live advantage reversed with noisy feedback on one seed."
     },
     "related": {
       "slow-votes-and-fast-warnings": "Give the leader and its rotating challenger a background comparison.",
       "finding-neighbors-when-correlations-reverse": "Generate candidates from change indicators before testing them on later rows."
     },
-    "next": "At matched cost and coverage compare visible-input errors with fixed and degree-preserving shuffled wiring. Report refusals and fallback gains separately."
+    "next": "Check whether removing decoys helps when the list barely fits the originals and duplicates."
   },
   "slow-votes-and-fast-warnings": {
     "aliases": [
@@ -320,22 +323,25 @@
       "reserve",
       "learned connections"
     ],
-    "inputs": "A leader, a rotating challenger, four candidate pairs per active direction, and binary correctness feedback.",
+    "inputs": "A leader, a rotating challenger, four candidate pairs per active direction, and binary correctness feedback. C32 ranks 24 senders per receiver using 128 reports, then keeps six.",
     "outputs": "A local prediction and an updated pair priority. Keep accumulated votes while demoting contradicted pairs quickly.",
-    "evidence": "C31 found Reserve recovered in 2–10 updates on fresh streams after a perfect shortcut broke. Votes needed 46–151.",
-    "limits": "Select learner('reserve') for the simpler rule. Pair checks alone exclude ranking costs. The shortcut test supplied a useful alternative.",
+    "evidence": "C31 found Reserve recovered in 2–10 updates on fresh streams after a perfect shortcut broke. Votes needed 46–151. C32 made 130/8,192 visible errors after copies diverged, versus 2,165 shuffled or 1,867 unrestricted at two calls. No fallback contributed.",
+    "limits": "Select learner('reserve') for the simpler rule. Pair checks alone exclude ranking costs. The shortcut test supplied a useful alternative. C32 demotes pairs and uses a supervised ranking. Wide had 3.6 times as many pair checks. Costs were not matched in CPU seconds.",
     "code": [
       "column/dev/repeated_patches.py:learner",
-      "column/dev/repeated_patches.py:train"
+      "column/dev/repeated_patches.py:train",
+      "column/dev/learned_neighbors.py:learn",
+      "column/dev/learned_neighbors.py:links"
     ],
     "negative": {
-      "C31": "Supported incurred 116 more acquisition errors than Reserve without improving recovery on either held-out test."
+      "C31": "Supported incurred 116 more acquisition errors than Reserve without improving recovery on either held-out test.",
+      "C32": "Wide tied the final fair score three times and won on lifetime errors, 962 against 1,227."
     },
     "related": {
       "rejecting-links-explained-by-shared-activity": "Reject pairs that merely follow common activity before relying on them.",
       "routing-by-cue-order": "Test timing shortcuts with identical current inputs."
     },
-    "next": "Break the shortcut and remove the shared rhythm independently. Vary feedback noise and compare recovery with Reserve alone at equal total cost."
+    "next": "Reduce the shortlist from six to four. Check retained pairs, acquisition and recovery under the same budgets."
   },
   "choosing-what-to-pass-between-cells": {
     "aliases": [

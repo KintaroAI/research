@@ -1,6 +1,6 @@
 # column
 
-**Current · 2026-12-27** · [c/00031](00031-repeated-patches/README.md) · Complete. Both fast warnings recovered in 2–10 updates on fresh seeds versus 46–151 for Votes. Selective protection added 116 acquisition errors.
+**Current · 2026-12-27** · [c/00032](00032-learned-neighbors/README.md) · Complete. After the shortcut broke, six learned links made 130 errors in 8,192 predictions versus 2,165 with shuffled links. Raw scores matched final accuracy.
 Self-organizing competitive categorization cell — a cortical minicolumn model.
 
 ## What
@@ -272,7 +272,7 @@ Pure CPU, PyTorch. ~5,000 steps/s for instantaneous and streaming.
 | [00029](00029-error-reserve/README.md) | Can a short error record protect an old rule? | Complete · Recovery sped up to 4–12 scenes on all eight shifts. One noisy run still made 94 extra errors overall. |
 | [00030](00030-first-conflict/README.md) | Should the first contradiction displace a local connection? | Complete · Protection reduced the excess in one case to 49 but increased errors in 15 other comparisons. Only five of eight shortcuts passed. |
 | [00031](00031-repeated-patches/README.md) | Should protection wait for repeated evidence? | Complete · Both fast warnings recovered in 2–10 updates on fresh seeds versus 46–151 for Votes. Selective protection added 116 acquisition errors. |
-| [00032](00032-learned-neighbors/README.md) | Can learned links beat fixed and shuffled links after a shortcut breaks? | Planned |
+| [00032](00032-learned-neighbors/README.md) | Can learned links beat fixed and shuffled links after a shortcut breaks? | Complete · Two seeds with clean and noisy feedback. After the shortcut broke, six learned links made 130 errors in 8,192 predictions versus 2,165 with shuffled links. Raw scores matched final accuracy. Wide won over the full stream with 3.6 times as many pair calls. |
 | [00033](00033-frozen-tiles/README.md) | Can a selector reuse frozen operations in new orders? | Planned |
 
 ## Repository structure

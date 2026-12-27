@@ -1,0 +1,71 @@
+<!doctype html><html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Column 32 · Diverging signals</title>
+<style>
+*{box-sizing:border-box}body{background:#f6f5ee;color:#112b33;max-width:1030px;margin:0 auto;padding:26px 4%;font:16px/1.45 system-ui}
+h1{font-size:clamp(27px,4vw,44px);line-height:1.1;letter-spacing:-.035em;margin:.35em 0}
+h2{font-size:1.2em;margin:0}small,.dim{color:#4c6266}header p{max-width:760px}
+label{display:flex;gap:4px;flex-direction:column;font-size:14px;font-weight:600}
+nav,.line{display:flex;align-items:center;gap:12px;flex-wrap:wrap}button,select{color:inherit;background:white;border:1px solid #91a8a6;border-radius:6px;padding:.49em;font:inherit;cursor:pointer;max-width:100%}button:hover{background:#e1f0ed}
+section{background:white;padding:clamp(10px,3vw,22px);border:1px solid #d6dedc;border-radius:12px;margin:1em 0}
+input{width:100%;accent-color:#116e63}table{border-collapse:collapse;width:100%;text-align:right;font-variant-numeric:tabular-nums}th,td{padding:8px 4px;border-bottom:1px solid #e4e8e5}th:first-child,td:first-child{text-align:left}th{font-size:.83em}tr.focus{background:#e0f2ef}
+.cards{display:grid;grid-template-columns:repeat(8,1fr);gap:5px;margin:6px auto}.card{font-size:14px;text-align:center;border:2px solid transparent;padding:3px 0;border-radius:6px;background:#eee;color:#6b7777}
+.lit{background:#d9eae8;color:#2f5351}.chosen{border-color:#164d62;background:#164d62;color:white}.true{border-color:#b56803}.card b{font-size:1.25em;display:block}
+.good{color:#126641}.bad{color:#af341b}.headline{font-size:1.12em;margin:1em 0 .3em;font-weight:600}#scene{font-size:1.16em}
+#strip{display:grid;grid-template-columns:repeat(66,1fr);gap:2px;margin:1em auto}#strip i{height:12px;background:#c1ded7}#strip .miss{background:#bd422a}#strip .here{outline:2px solid #0c2832}
+@media(max-width:590px){table,.card{font-size:12px}th,td{padding:5px 2px}.cards{gap:2px}#strip{grid-template-columns:repeat(33,1fr)}}
+</style>
+<header><small>LOCAL LEARNING &nbsp; / &nbsp; COLUMN 32</small><h1>When identical inputs diverge</h1>
+<p>Eight receivers predict whether both of two neighboring sources are on. Each source has a perfect copy through scene 384. When copies start varying independently, can the receiver find the original pair?</p></header>
+<nav>
+<label>Experiment<select id="trial"></select></label>
+<label>Receiver<select id="cell"></select></label>
+<label>Wiring<select id="arm"></select></label>
+</nav>
+<section><div class="line"><strong id="scene"></strong><button id="prev">Previous</button><button id="next">Next</button><button id="reset">First split</button><button id="miss">Next error</button></div>
+<input type="range" min="0" max="263" value="8" aria-label="Scene" id="slider">
+<div id="strip"></div><small>Scenes 377–640 · Green means correct, red means mistaken. The outline marks the current scene.</small>
+<div id="report" class="headline"></div><div id="target"></div><p class="dim">Each tile shows sender number and current bit. Pale green inputs can compete. Dark inputs made this prediction. Gold borders mark the two true sources when visible. The grouping is for inspection only.</p>
+<div id="cards"></div>
+<p class="dim" id="note"></p></section>
+<section><h2>After the split</h2><p>Errors across eight receivers per 2,048 predictions. Last two columns use frozen predictors on new inputs after training.</p>
+<table><thead><tr><th>Wiring</th><th>Scene<br>guess</th><th>Live<br>errors</th><th>Fair<br>errors</th><th>Return<br>errors</th></tr></thead><tbody id="score"></tbody></table>
+<p class="dim">Adjusted ranks senders within low and high activity. Raw ignores activity. Fixed uses random neighbors. Shuffled gives each receiver another one's adjusted set. Open allows all pairs. Wide also checks additional pairs during the first 128 scenes.</p>
+<small>Fair removes the common rhythm while copies stay independent. Return restores the rhythm and exact copies. Each live answer uses only prior feedback.</small></section>
+<script>
+const examples=__EXAMPLES__, summary=__SUMMARY__, pairs=__PAIRS__;
+const $=id=>document.getElementById(id);
+const trial=$("trial"), cell=$("cell"), arm=$("arm"), slide=$("slider");
+for(const key of Object.keys(examples))trial.add(new Option(key.replaceAll("-"," · "),key));
+for(let i=0;i<8;i++)cell.add(new Option(i+1,i));
+for(const a of Object.keys(examples[trial.value].arms))arm.add(new Option(a,a));
+function at(k,a=arm.value){
+ const t=examples[trial.value], j=+cell.value, [pair,table,demoted]=t.arms[a].trace[j][k], row=t.rows[k], [x,y]=pairs[pair];
+ const vote=table[+row[x]*2 + +row[y]],guess=+(vote==="1"),target=+row[24+j];
+ return {t,j,table,row,x,y,guess,target,tied:vote===".",miss:guess!==target,demoted};
+}
+function update(){
+ const k=+slide.value,{t,j,table,row,x,y,guess,target,tied,miss,demoted}=at(k);
+ const hidden=trial.value.includes("hidden"), positions=[j,(j+1)%8];
+ $("scene").textContent="Scene "+(k+377)+" · "+(k<8?"Copies aligned":"Copies independent");
+ $("strip").innerHTML=t.rows.map((_,i)=>'<i class="'+(at(i).miss?"miss ":"")+(i===k?"here":"")+'"></i>').join("");
+ $("report").innerHTML='<span class="'+(miss?"bad":"good")+'">'+(miss?"Error":"Correct")+"</span> · Senders "+(x+1)+" and "+(y+1)+" gave "+row[x]+row[y]+" → guess "+guess;
+ $("target").textContent=hidden?"Both true inputs are hidden. Target "+target+".":"Target "+target+" from senders "+positions.map(p=>(t.layout[p]+1)+" ("+row[t.layout[p]]+")").join(" and ")+".";
+ $("cards").innerHTML=["Original inputs","Copies","Rhythm decoys"].map((label,n)=>'<small>'+label+'</small><div class="cards">'+t.layout.slice(n*8,n*8+8).map((i,p)=>{
+ const chosen=[x,y].includes(i),correct=!hidden&&!n&&positions.includes(p);
+ return '<div class="card '+(t.arms[arm.value].links[j].includes(i)?'lit ':'')+(chosen?'chosen ':'')+(correct?'true':'')+'">#'+(i+1)+'<b>'+row[i]+'</b></div>';
+ }).join("")+"</div>").join("");
+ $("note").textContent="Leader's table for 00, 01, 10, 11 is "+table.split("").join(" · ")+". A dot means tied or unseen and gives zero."+(tied?" This entry is tied or unseen.":"")+(demoted?" This receiver has no pair below its conflict threshold.":"");
+ $("score").innerHTML=Object.entries(summary.cases[trial.value].stats).map(([a,s])=>{
+ const live=at(k,a);
+ return '<tr class="'+(arm.value===a?"focus":"")+'"><td>'+a+'</td><td class="'+(live.miss?"bad":"good")+'">'+live.guess+'</td><td>'+s.broken.errors+"</td><td>"+s.probes.after.broken_fair.errors+"</td><td>"+s.probes.after.aligned_rhythm.errors+"</td></tr>";
+ }).join("");
+}
+for(const el of [trial,cell,arm,slide])el.oninput=update;
+function jump(k){slide.value=k;update()}
+$("prev").onclick=()=>jump(+slide.value-1);
+$("next").onclick=()=>jump(+slide.value+1);
+$("reset").onclick=()=>jump(8);
+$("miss").onclick=()=>{for(let i=1;i<=264;i++){const k=(+slide.value+i)%264;if(at(k).miss)return jump(k)}};
+update();
+</script></html>

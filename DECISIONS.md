@@ -39,7 +39,7 @@ the full copy's learning and retention with the same routing and remains useful 
 In [S33](thalamus-sorter/00033-discount-activity/README.md), the gain after the shared rhythm ended came
 entirely from a constant fallback. Credit learned wiring only if it also improves the predictions made
 with visible inputs at equal coverage and cost. Otherwise keep the fallback as a separate tool.
-[Connection controls](REUSABLE_PREDICTORS.md#3-learned-connections)
+[Connection controls](REUSABLE_PREDICTORS.md#3-learned-connections) · [Result](#count-acquisition-when-learning-neighbors)
 
 ## Test composition with frozen skills
 
@@ -165,3 +165,11 @@ waiting through one failed check improved all four spelling returns. Only
 two met both limits. The other eight streams overspent. Keep continuous voting
 as the control. Reconsider sparse access if an earlier signal reduces the
 initial delay and fits both limits across every stream.
+
+## Count acquisition when learning neighbors
+
+**27 December 2026.** [C32](column/00032-learned-neighbors/README.md) supports
+a learned shortlist for recovery under a two-pair limit. Keep raw association
+as the simpler control. Removing rhythm decoys tied its final accuracy. Revisit
+the correction when useful senders are lost to decoys. Retain wide early search
+as the lifetime control when extra calls are available.

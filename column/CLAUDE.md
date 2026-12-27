@@ -1,6 +1,6 @@
 # Column
 
-Latest check (2026-12-27) · c/00031 · Complete. Both fast warnings recovered in 2–10 updates on fresh seeds versus 46–151 for Votes. Selective protection added 116 acquisition errors.
+Latest check (2026-12-27) · c/00032 · Complete. After the shortcut broke, six learned links made 130 errors in 8,192 predictions versus 2,165 with shuffled links. Raw scores matched final accuracy.
 Self-organizing competitive categorization cell — a cortical minicolumn model.
 
 ## Repository Structure
@@ -15,8 +15,12 @@ Self-organizing competitive categorization cell — a cortical minicolumn model.
 cd dev/
 make setup              # venv + deps
 source venv/bin/activate
-make test               # verify imports and basic functionality
+make test               # legacy import smoke test only, see below
 ```
+
+The legacy `dev/Makefile` flattens its Python assertions into a comment.
+For C32 and C33 run `make test verify` in the experiment directory. The
+dedicated tests and archive checks run independently of the legacy recipe.
 
 ## Conventions
 

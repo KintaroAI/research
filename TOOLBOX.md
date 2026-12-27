@@ -181,6 +181,10 @@ survive the original test [S32]. The background comparison rejected all 64 and k
 the same rhythm [S33]. When the rhythm ended, the hidden-input gain came from falling back to the constant
 guess. To distinguish a useful link from a safe refusal, hide or flip one input at a time [C22] [C23].
 
+[C32] instead ranked individual senders against the reported target within low and high activity.
+This kept one rhythm decoy in 192 selected links versus 64 with raw scores. Both kept all 32 useful
+pairs and tied on all four final fair tests. Check whether decoys actually displace useful inputs.
+
 ### Map quality and drift checks
 
 Track how many nearest neighbors survive between snapshots. Separately test position, channel and color
@@ -322,7 +326,13 @@ After 1,280 misleading scenes, both fast rules recovered in 2–10 updates on fr
 with votes alone. Forgiving the first contradiction on well-practiced inputs added 116 acquisition errors
 without improving recovery [C30] [C31]. Start with the simpler warning. Test new noise levels before reusing
 its thresholds. The task supplied binary feedback, and the message budget excludes ranking costs.
-The learned connection comparison [C32] is under review.
+
+**Learn a shortlist** [C32]. Use 128 correctness reports to rank 24 senders per receiver.
+Keep six and let their 15 pairs compete. After identical copies diverged, this made 130/8,192
+visible mistakes against 1,796 fixed, 2,165 shuffled and 1,867 unrestricted at two calls per step.
+No fallback was needed. Raw ranking made 136. Giving unrestricted competition 3.6 times as
+many pair calls won on lifetime errors (962 versus 1,227), with three final ties. Include the
+acquisition period and charge for sorting. The test used a fixed AND rule and two seeds.
 
 Measure time to find the cue, time to find its inputs and errors while searching separately [C26] [C27].
 Giving the most accurate challengers extra turns increased visible errors from 628 to 900 [C28].
@@ -1760,8 +1770,8 @@ The [reusable predictors plan](REUSABLE_PREDICTORS.md) sets the order and descri
 2. [Smallest necessary branch](REUSABLE_PREDICTORS.md#2-smallest-necessary-branch) compares an interface,
    private vectors, a layer and a whole predictor on the same conflicts [V481] [V295] [F27] [F97] [F99].
 3. [Learned connections](REUSABLE_PREDICTORS.md#3-learned-connections) combine the [rotating challenger](#slow-votes-and-fast-warnings)
-   and [background comparison](#rejecting-links-explained-by-shared-activity). Test prediction against fixed
-   and shuffled wiring at equal cost [C31] [S33].
+   and [background comparison](#rejecting-links-explained-by-shared-activity). Test a smaller shortlist when the originals
+   compete with copies for limited space [C31] [S33] [C32].
 4. [Recursive composition](REUSABLE_PREDICTORS.md#4-recursive-composition) tests whether learned operations
    can solve unfamiliar combinations while their weights stay frozen [C6] [C7].
 

@@ -8,7 +8,7 @@ F = language, S = sorting, C = columns, V = visual motor. Each finding holds in 
 
 - **Sorting signals** Compare changes above shared activity. A constant fallback explained the gain on hidden inputs (S33).
 - **Clustering and local competition** Penalize frequent winners. Measure task performance separately from turnover (S27).
-- **Learning with neighboring cells** Keep slow votes, demote contradicted pairs quickly. Extra protection raised acquisition errors (C31).
+- **Learning with neighboring cells** Shortlist senders when pair checks are scarce. Wide early search won on lifetime errors at 3.6 times the calls (C32).
 - **Transformer fundamentals** Swap old modules into the new model. All 24 mixtures missed the joint goal (F24).
 - **Predicting text with limited memory** Separate shared from unseen endings. More experts hurt retention on overlapping endings (F62).
 - **Memory and generalization tests** Check decision timing. Generated exams caught severe damage at 512 but missed all four useful i/o backups at 32 (F94 F98).
@@ -33,5 +33,5 @@ Choose a signal, a decision it can drive and a control that breaks the proposed 
 Check shape, units, timing and cost. Score before updates. Keep labels and future evidence out of routing.
 Count eligible examples before setting a threshold. Verify claims in the reports.
 
-One hypothesis is to use S33 to shortlist neighbors for C31. Compare visible prediction with equal-degree
-shuffled links at matched coverage and cost. Count fallback wins separately.
+C32 combined a background comparison with local competition. It removed decoys but ordinary ranking
+kept all useful pairs too. A tighter limit could reveal when the extra work pays off.
