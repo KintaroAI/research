@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-27)** · 74 experiments through [00073](00073-switching-clocks/README.md). Running. Combine three forecasting clocks on familiar and new sequences with unknown visit lengths.
+**State (2026-12-27)** · 75 experiments through [00074](00074-swapped-vowels/README.md). Planned. Repeat the third source test with two common vowels exchanged. Check whether an existing branch can still share.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -246,6 +246,7 @@ pip install torch numpy
 | [00071-persistent-change](./00071-persistent-change/) | Complete | Requiring 32 consecutive high readings detected all 14 changes within 53–92 excerpts and left 14 controls quiet. One near miss needs attention. |
 | [00072-ordered-split](./00072-ordered-split/) | Planned | Test whether a learner can preserve the first text until a persistent change in letter transitions confirms a switch. |
 | [00073-switching-clocks](./00073-switching-clocks/) | Running | Combine three forecasting clocks on familiar and new sequences with unknown visit lengths. |
+| [00074-swapped-vowels](./00074-swapped-vowels/) | Planned | Repeat the third source test with two common vowels exchanged. Check whether an existing branch can still share. |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 
