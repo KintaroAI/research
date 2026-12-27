@@ -1,6 +1,6 @@
 # Column
 
-Latest check (2026-12-27) · c/00025 · Complete. After 18 false bits, immediate rejection destroyed every receiver. Local votes survived at the cost of slower recovery.
+Latest check (2026-12-27) · c/00026 · Running. Try a two-win rule for choosing a leader while keeping cautious retirement of each local pair.
 Self-organizing competitive categorization cell — a cortical minicolumn model.
 
 ## Repository Structure
