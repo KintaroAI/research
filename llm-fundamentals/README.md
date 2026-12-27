@@ -237,7 +237,7 @@ pip install torch numpy
 | [00062-private-transformers](./00062-private-transformers/) | Complete | 20,000 private Transformers beat 200. Shared endings still got worse, and 20,000 small MLPs beat them on both final texts. |
 | [00063-longer-comparison](./00063-longer-comparison/) | Complete | A 32-excerpt comparison detected all 46 shuffled changes. Both texts caused false alarms in document order. |
 | [00064-local-split](./00064-local-split/) | Complete | In both orders, a split after 16 new excerpts preserved both texts. During returns the pair saved 0.086 and 0.102 bits per byte over a single learner. |
-| [00065-try-the-model](./00065-try-the-model/) | Running | Test the packed tree and Transformers on independent short prompts with a fresh start on every row. |
+| [00065-try-the-model](./00065-try-the-model/) | Complete | Type a prompt and compare next letters from two trained Transformers and a tree. Run the models offline and explore where they disagree. |
 | [00066-delayed-check](./00066-delayed-check/) | Complete | Waiting rejected 4,388 of 4,432 early candidates. Both ordered tests failed. A repeated name triggered Shakespeare. |
 | [00067-second-opening](./00067-second-opening/) | Running | Challenge recruitment with fresh weights and the longest delay from the shuffled text tests. |
 | [00068-third-text](./00068-third-text/) | Running | Test whether the two specialists can absorb new stories and still predict both original texts. |

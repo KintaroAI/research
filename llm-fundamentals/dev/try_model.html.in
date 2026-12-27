@@ -1,0 +1,590 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>What comes next? · F00065</title>
+<style>
+:root{color-scheme:light;--ink:#102f3c;--muted:#50656c;--border:#d7e0dc;--pale:#eff4ef;--paper:#fafaf5;
+ --tree:#087868;--live:#315dae;--saved:#a23d65;--lightTree:#6fdaba;--lightLive:#94baff;--lightSaved:#ffa7c7;--gold:#ffda84}
+*{box-sizing:border-box}html{scroll-padding:20px}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.45 system-ui,-apple-system,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1190px;margin:auto;padding:25px 26px 52px}h1,h2,h3,p{margin:0}h1{font:normal clamp(37px,5vw,62px)/1.05 Georgia,serif;letter-spacing:-.052em}
+h2{font-size:21px;line-height:1.22;letter-spacing:-.026em}h3{font-size:16px;line-height:1.35}
+button,textarea,select,input{font:inherit;color:inherit}button,select{background:white;border:1px solid #b8c8c5;cursor:pointer;border-radius:9px;font-size:14px;line-height:1.25;font-weight:640;padding:9px 13px}
+button:hover:enabled,select:hover{background:#e0f1ea}button:active:enabled{transform:translateY(1px)}
+button:disabled{opacity:.49;cursor:default}button:focus-visible,summary:focus-visible,select:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px solid #bc6a12;outline-offset:3px}
+button.primary{background:var(--tree);border-color:var(--tree);color:white}button.primary:hover:enabled{background:#035748}
+select{max-width:100%;min-width:0;font-weight:650;padding:7px 9px}summary{font-weight:670;cursor:pointer}
+[hidden]{display:none!important}.flex,.between,.mast,.tag,.legend{display:flex;align-items:center;flex-wrap:wrap;gap:9px}
+.between,.mast{justify-content:space-between}.mast{font-size:13px;color:var(--muted);padding-bottom:14px;border-bottom:1px solid var(--border)}
+.tag,.cap{font-size:11px;font-weight:780;color:var(--tree);letter-spacing:.12em;text-transform:uppercase}
+.mark{display:inline-grid;grid-template-columns:repeat(3,6px);gap:3px;align-items:end;height:22px}.mark i{height:20px;border-radius:2px}
+.mark i:nth-child(1){background:var(--tree)}.mark i:nth-child(2){background:var(--live);height:13px}.mark i:nth-child(3){background:var(--saved);height:16px}
+.intro{padding:20px 0;display:flex;align-items:center;gap:20px;justify-content:space-between}.intro p{font-size:16px;color:var(--muted);max-width:470px;line-height:1.42}
+.hint,small{font-size:13px;line-height:1.5;color:var(--muted)}p.hint{margin-top:10px}
+.grid,.hero,.analysis{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.hero{background:var(--ink);color:white;border-radius:21px;padding:24px;gap:28px;grid-template-columns:1.16fr 1fr}
+.hero>div{min-width:0}.hero .hint,.hero small{color:#cfdee0}.hero .cap{color:#adcfc8}
+.hero button{background:#1d4351;color:#f6fbf8;border-color:#4a6770}
+.hero button:hover:enabled{background:#2b5563}.hero button:focus-visible,.hero textarea:focus-visible{outline-color:var(--gold)}
+.hero .examples{gap:6px}.hero .examples button{padding:6px 10px;border-radius:16px;font-size:13px}
+.hero button[aria-pressed=true]{border-color:var(--lightTree);background:#29555a;color:#c5ffef}
+.editor{display:flex;flex-direction:column;justify-content:space-between;gap:12px}
+.editor label{padding-right:6px}.box{background:#fffefa;color:#152b35;padding:13px 15px 9px;border-radius:12px}
+textarea{display:block;border:0;padding:2px 0;margin:0;width:100%;min-height:80px;max-height:12em;background:transparent;caret-color:var(--tree);font:23px/1.3 Georgia,serif;overflow-wrap:anywhere;resize:vertical}
+.box .between{margin-top:6px;padding-top:8px;border-top:1px solid var(--border);gap:3px}.box small{color:var(--muted)}
+.hero .box button{background:none;padding:4px 6px;color:var(--ink);font-size:13px;border-color:transparent}
+.hero .box button:hover:enabled{background:var(--pale)}.box .flex,.actions{gap:5px}
+.actions button{flex:1 1 auto;font-size:14px;padding:10px 9px}
+.hero button.action{background:var(--gold);border-color:var(--gold);color:#242845}
+.hero button.action:hover:enabled{background:#ffe7ae}
+#note{margin:0;min-height:20px;overflow-wrap:anywhere}#note.warning{color:#ffcf9f}
+.hero .forecast{display:flex;flex-direction:column;gap:11px}
+#forecastTitle{font-size:20px;color:white}.line-link{font-size:13px;font-weight:700;text-decoration:underline;text-underline-offset:3px;color:#c6e9e3}
+.ranking{display:grid;gap:7px}.hero button.choice{display:grid;grid-template-columns:66px minmax(0,1fr) 66px;align-items:center;
+gap:10px;padding:4px 7px;background:transparent;border-color:transparent;border-radius:7px;font-weight:650;min-height:34px}
+.choice .char{font-family:ui-monospace,monospace;text-align:center;font-size:17px;letter-spacing:-.02em}
+.choice .percent{text-align:right;font-size:15px}.hero button.choice[aria-pressed=true]{border-color:#749a9b;background:#204451;color:white}
+.bar,.strip{display:flex;height:13px;overflow:hidden;border-radius:4px;background:#2b4b59}
+.bar i,.strip i{height:100%;display:block}.bar i:nth-child(1){background:var(--lightTree)}.bar i:nth-child(2){background:var(--lightLive)}.bar i:nth-child(3){background:var(--lightSaved)}
+.legend{font-size:13px;gap:8px 16px}.legend span,.dot{display:inline-flex;align-items:center;gap:6px}
+.dot::before,.legend span::before{content:"";display:inline-block;border-radius:3px;background:currentColor;width:10px;height:10px;flex:none}
+.legend span:nth-child(1){color:var(--lightTree)}.legend span:nth-child(2){color:var(--lightLive)}.legend span:nth-child(3){color:var(--lightSaved)}
+.hero .legend{margin-top:auto}.hero .forecast .hint{margin-top:-3px}.nothing{margin:auto 0;padding:20px;border:1px dashed #5a767c;border-radius:10px;color:#c6d9d9}
+.grid{margin-top:16px}.card,details.sheet{min-width:0;background:#fff;border:1px solid var(--border);padding:20px;border-radius:16px}
+.card .between+h2{margin-top:6px}.card .cap{margin-bottom:8px}
+.card label{font-size:14px;font-weight:650}.tree{color:var(--tree)}.live{color:var(--live)}.saved{color:var(--saved)}
+.candidate{display:flex;align-items:center;justify-content:space-between;margin:13px 0 6px;gap:10px}.candidate b{font-size:30px;letter-spacing:-.035em}
+.strip{background:#edf0f0;height:15px;border-radius:5px}.strip i:nth-child(1){background:var(--tree)}.strip i:nth-child(2){background:var(--live)}.strip i:nth-child(3){background:var(--saved)}
+.scroll{overflow:auto;max-width:100%}table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.34;margin:12px 0 0}
+th,td{text-align:right;padding:8px 5px;vertical-align:middle;border-bottom:1px solid var(--border)}
+th{font-size:12px;color:var(--muted);font-weight:680}th:first-child,td:first-child{text-align:left;padding-left:0}
+th:last-child,td:last-child{padding-right:0}td .dot{font-weight:660}tr.em td{background:#ecf5f1;font-weight:670}
+.why{margin-top:11px;background:var(--pale);border-radius:9px;padding:11px;font-size:14px;overflow-wrap:anywhere}
+#timeline{position:relative;display:block;width:100%;height:94px;cursor:crosshair;border-radius:7px;overflow:hidden;margin-top:4px}
+#timeline svg{display:block;width:100%;height:100%}#scrub{display:block;width:100%;accent-color:var(--ink);margin:3px 0}
+.shares{font-weight:680;font-size:14px;margin-top:11px}.traceInfo{margin:6px 0 10px}.traceInfo button{font-size:13px;padding:5px 8px}
+#where{font:650 14px ui-monospace,monospace;letter-spacing:-.03em}.prefix{overflow-wrap:anywhere;letter-spacing:.01em;font:16px/1.4 ui-monospace,monospace}
+#pathText{display:block;min-height:25px;font:14px/1.6 ui-monospace,monospace;overflow-wrap:anywhere}
+#pathText mark{background:#ffdf92;color:var(--ink);font-weight:800;border-radius:3px;padding:2px}
+#jumpControls{gap:6px;margin-top:8px}#jumpControls button{font-size:12px;padding:6px 8px}
+#cut{padding:8px 11px;background:#fff3cd;border:1px solid #eed898;border-radius:9px;margin:12px 0 0}
+#cut .prefix{margin-left:6px}#cut button{font-size:13px}
+details.sheet,.block{margin-top:16px}details.sheet summary{font-size:17px}
+.analysis{grid-template-columns:1.32fr 1fr;gap:20px;margin-top:10px}
+.analysis aside{align-self:start;min-width:0}code{font:14px/1.32 ui-monospace,monospace;color:inherit;white-space:pre-wrap;overflow-wrap:anywhere}
+#paths button{font-family:ui-monospace,monospace;font-size:14px;letter-spacing:.025em;line-height:1.15;padding:5px 7px;background:white;border:1px solid #bbc9c6;border-radius:6px}
+#paths button:hover{background:#dbf2e9}#paths button.chosen{color:white;background:var(--tree);border-color:var(--tree)}
+#paths td{padding-top:5px;padding-bottom:5px}#paths tr.skip{color:var(--muted)}#suffixInfo{margin:0}
+#counts{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+#counts button{border-radius:7px;font-size:14px;padding:5px 8px}#counts button[aria-pressed=true]{background:#d0eae0;border-color:#559389}
+#counts button span{color:var(--muted);font-weight:500;margin-left:6px;font-size:13px}
+#alphabet table button{padding:4px 8px;min-width:50px;font-family:ui-monospace,monospace}
+#alphabet td{padding-top:6px;padding-bottom:6px}#alphabet td:last-child{font-weight:680}
+.results{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:18px;align-items:start}
+.results p{margin-top:12px}.results b{font-size:16px}
+footer{margin:22px 0;font-size:13px;color:var(--muted);line-height:1.6}
+@media(max-width:940px){
+ .hero{grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);padding:18px;gap:18px}
+ .intro{align-items:flex-start;flex-direction:column;gap:7px}.intro p{max-width:none}
+ main{padding:18px}.card,details.sheet{padding:15px}.grid{gap:12px}.card .between{gap:6px}
+ .hero button.choice{grid-template-columns:53px minmax(0,1fr) 59px;gap:6px;padding:4px 5px}
+ th,td{font-size:13px;padding:7px 3px}th{font-size:12px}
+}
+@media(max-width:790px){
+ .hero,.grid,.analysis,.results{grid-template-columns:minmax(0,1fr)}
+ .intro{padding:17px 0}.hero{padding:20px}.editor{gap:11px}
+ .hero button.choice{grid-template-columns:64px minmax(0,1fr) 62px}
+ .hero .forecast{border-top:1px solid #3f5e69;padding-top:12px;gap:7px}
+ .ranking{gap:3px}.analysis{gap:14px}.results{gap:6px}
+ textarea{font-size:21px;min-height:58px}.mast{padding-bottom:10px}.intro p{font-size:15px}
+}
+@media(max-width:500px){
+ main{padding:13px 11px 30px}.hero{padding:15px;gap:14px;border-radius:15px}.card,details.sheet{padding:14px}
+ .mast{font-size:12px;gap:6px}.tag,.cap{font-size:10px}.tag{gap:6px}.mark{transform:scale(.9)}
+ .editor{gap:8px}textarea{font-size:20px;min-height:77px}.box{padding:9px 10px 6px}
+ button,select{font-size:14px;padding:8px 10px}.hero .examples{gap:5px}
+ .hero .examples button{font-size:12px;padding:7px 9px}
+ .actions{gap:5px}.actions button{padding:9px 6px;font-size:13px}
+ .hero button.choice{min-height:30px;grid-template-columns:50px minmax(0,1fr) 55px}
+ .choice .char{font-size:15px}.choice .percent{font-size:14px}
+ .legend{font-size:12px;gap:5px 11px}.hint,small{font-size:12.5px}
+ h2,#forecastTitle{font-size:19px}.candidate b{font-size:27px}.why{font-size:13px}
+ th,td{font-size:12px;padding:7px 3px}th{font-size:11px}.sheet .scroll{max-height:55vh}
+ .sheet th{position:sticky;top:0;background:white}
+}
+@media(max-width:370px){
+ main{padding:10px 8px 28px}.hero,.card,details.sheet{padding:11px}.actions button{font-size:12px}
+ .box{padding:8px}.box .flex{gap:1px}.hero .box button{font-size:12px;padding:4px}
+ .hero .examples button{padding:6px 8px}.legend{gap:5px 10px}
+ th,td{padding:6px 2px;font-size:11px}th{font-size:11px}
+ .dot{gap:3px}.dot::before{width:7px;height:7px}#paths button{font-size:12px;padding:5px}
+ #alphabet table button{font-size:11px;padding:4px 6px;min-width:40px}
+}
+</style>
+</head>
+<body>
+<main>
+<header class="mast">
+ <div class="tag"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span> F00065 · Character lab</div>
+ <span>Local inference · Learning off</span>
+</header>
+<div class="intro">
+ <h1>What comes next?</h1>
+ <p>Type a few words. Two tiny Transformers and a tree of familiar endings will predict the next character on this device.</p>
+</div>
+<section class="hero" aria-label="Prompt and forecasts">
+ <div class="editor">
+  <div class="between">
+   <label for="prompt" class="cap">Try a prompt</label>
+   <div class="flex examples" id="examples">
+    <button type="button" data-example="story">Story</button>
+    <button type="button" data-example="play">Shakespeare</button>
+    <button type="button" data-example="mixed">Mixed</button>
+   </div>
+  </div>
+  <div class="box">
+   <textarea id="prompt" rows="3" aria-describedby="note" placeholder="once upon a time " spellcheck="false" autocomplete="off" autocapitalize="none" autocorrect="off"></textarea>
+   <div class="between">
+    <small id="length">0 / 128</small>
+    <div class="flex"><button id="undo" disabled>Undo</button><button id="copy" disabled>Copy</button><button id="clear">Clear</button></div>
+   </div>
+  </div>
+  <div class="flex actions">
+   <button id="greedy" class="action" disabled>Top +1</button>
+   <button id="sample" disabled>Sample +1</button>
+   <button id="more" disabled>Sample +12</button>
+  </div>
+  <p id="note" class="hint" aria-live="polite">Loading the frozen models…</p>
+ </div>
+ <div class="forecast">
+  <div class="between"><h2 id="forecastTitle">Next character</h2><a class="line-link" id="allLink" href="#alphabet">All 27 ↓</a></div>
+  <div class="nothing" id="empty">Start with a letter or space.</div>
+  <div class="ranking" id="ranking" hidden></div>
+  <div class="legend"><span>Count tree</span><span>Live</span><span>Saved</span></div>
+  <p class="hint">Select a character to inspect its votes. Bars scale to the top choice.</p>
+ </div>
+</section>
+<noscript>Open this page in a browser with JavaScript enabled to run the models.</noscript>
+<div class="between" id="cut" hidden>
+ <span>Inspecting the prefix <span id="context" class="prefix"></span></span>
+ <div class="flex"><button id="usePrefix">Keep this prefix</button><button id="end">Back to end</button></div>
+</div>
+<div id="answer" hidden>
+ <div class="grid">
+  <section class="card" id="explain">
+   <div class="cap">01 · One character</div>
+   <div class="between">
+    <h2>How the votes add up</h2>
+    <select id="choice" aria-label="Character to inspect"></select>
+   </div>
+   <div class="candidate"><b id="total"></b><button class="primary" id="append">Add it</button></div>
+   <div class="strip" id="contribution"></div>
+   <p class="hint">Each color shows its share of this character’s probability.</p>
+   <table aria-label="Votes for the selected character">
+    <thead><tr><th>Model</th><th>Weight</th><th id="voteLabel">Chance</th><th>Added</th></tr></thead>
+    <tbody id="votes"></tbody>
+   </table>
+   <p id="breakdown" class="why"></p>
+   <p class="hint">The tree always gets 75%. Live and Saved split the other 25% according to their recent predictions. Each added amount is the model’s weight times its chance of this character.</p>
+  </section>
+  <section class="card" id="history">
+   <div class="cap">02 · Earlier characters</div>
+   <h2>Who leads the neural pair?</h2>
+   <div class="between shares"><span class="live dot" id="liveShare"></span><span class="saved dot" id="savedShare"></span></div>
+   <div id="timeline" role="img" aria-label="Live and Saved shares over the prompt"></div>
+   <input id="scrub" min="1" max="1" type="range" value="1" aria-label="Prefix length to inspect">
+   <div class="between traceInfo">
+    <b id="where"></b>
+    <div class="flex"><button id="back" aria-label="One character earlier">←</button><button id="forward" aria-label="One character later">→</button><button id="latest">End</button></div>
+   </div>
+   <div id="pathText"></div>
+   <div class="flex" id="jumpControls"><button id="switch">Next lead change</button><button id="strongest">Biggest shift</button><small id="leadCount"></small></div>
+   <p class="hint">Move the marker to inspect a prefix. Keep that prefix to try another continuation. The dashed line marks a tie. The strip below shows who leads. Both branches always run.</p>
+   <div class="why" id="evidence"></div>
+  </section>
+ </div>
+ <section class="block card">
+  <div class="cap">03 · Count tree</div>
+  <div class="between"><h2>Which endings matched?</h2><span id="depth" class="hint"></span></div>
+  <div class="analysis">
+   <div class="scroll">
+    <table aria-label="Suffix evidence">
+     <thead><tr><th>Ending</th><th>Seen</th><th>Choices</th><th id="treeLabel">Chance</th></tr></thead>
+     <tbody id="paths"></tbody>
+    </table>
+   </div>
+   <aside>
+    <div id="suffixInfo" class="why"></div>
+    <div id="counts"></div>
+    <p class="hint">Pick a matched ending to inspect its observed successors. Choose one to see how all three models voted. A dot · marks a space.</p>
+    <p class="hint">Starting from equal chances, each match adds its counts to the shorter forecast, weighted as eight observations per distinct successor. A missing length leaves that forecast unchanged. The search continues up to eight characters.</p>
+   </aside>
+  </div>
+ </section>
+ <details class="sheet" id="alphabet">
+  <summary>All 27 next-character probabilities</summary>
+  <p class="hint">Sorted by the mixture. Choose any character to see its breakdown. Each model column is its own probability before weighting.</p>
+  <div class="scroll">
+   <table><thead><tr><th>Pick</th><th>Tree</th><th>Live</th><th>Saved</th><th>Pair</th><th>Mix</th></tr></thead><tbody id="allRows"></tbody></table>
+  </div>
+ </details>
+</div>
+<details class="sheet" id="study">
+ <summary>How well did the mixture predict held-out text?</summary>
+ <div class="results">
+  <div>
+   <p id="finding"></p>
+   <p class="hint">Bits per character measure surprise. Lower is better. The mean gives equal weight to each of four open tests. Every row starts with equal neural weights. Scores use targets 8 through 128 in each 129-character row.</p>
+   <p class="hint">The browser also predicts from shorter histories using only the endings available. The first forecast uses one character with no padding or evidence from a previous prompt.</p>
+  </div>
+  <div class="scroll"><table><thead><tr><th>Probe</th><th>Tree</th><th>Pair</th><th>Mix</th></tr></thead><tbody id="scoreRows"></tbody></table></div>
+ </div>
+</details>
+<details class="sheet" id="about">
+ <summary>What runs here, and what are its limits?</summary>
+ <p class="hint">Live and Saved are the final F00053 Winner Transformers trained with Shakespeare first, then TinyStories and later visits to both. Each has 562,176 parameters. Saved began as an average of an earlier model. The names describe their histories. Both are frozen here. Neither receives a label identifying the source.</p>
+ <p class="hint">The F00059 tree stores counts from both training texts, including 163,109 retained endings with the root. It can miss a rare phrase. The neural models share no state across prompts. For each prompt their mixture starts evenly, reweights after each observed answer, then allows a 1 in 256 chance of switching. Reusing a matching prefix gives the same result as starting fresh.</p>
+ <p class="hint">The story and mixed prompts are illustrations. The Shakespeare prompt uses a line from Romeo and Juliet in the test alphabet. Top +1 takes the most probable character. Sampling draws from the displayed probabilities. Each added character becomes fresh evidence, even if the continuation makes little sense. These small character predictors often lose the thread or invent spelling. They cannot answer questions reliably.</p>
+ <p class="hint">Only lowercase letters and spaces are allowed, up to 128 characters including additions. All computation stays in this page. Copy writes only the visible prompt to your clipboard when requested. Nothing is sent or saved by the page.</p>
+</details>
+<footer>F00065 · Frozen language models · 27 possible answers · 128 input characters · One prompt at a time</footer>
+</main>
+<script type="application/json" id="weights">__DATA__</script>
+<script type="application/json" id="scores">__RESULTS__</script>
+<script id="inference">__ENGINE__</script>
+<script>
+"use strict";
+(() => {
+  const el = id => document.getElementById(id);
+  const box = el("prompt");
+  const text = TryModel.alphabet;
+  const examples = {
+    story: "once upon a time a little rabbit found a red ball under the ",
+    play: "what light through yonder window breaks it is the east and juliet is the ",
+    mixed: "my lord said the little bear i have lost my silver crown will you help me find "
+  };
+  const names = ["Tree", "Live", "Saved"], models = ["tree", "live", "saved"];
+  const fmt = (n, k=2) => (n > 0 && n*100 < .01 ? (100*n).toExponential(1) : (100*n).toFixed(k))+"%";
+  const label = i => i === 0 ? "space" : text[i];
+  const quote = i => i === 0 ? "space" : "“"+label(i)+"”";
+  const ended = str => str.replaceAll(" ", "·");
+  const order = a => Array.from(a.keys()).sort((i,j) => a[j]-a[i] || i-j);
+  const nfmt = n => n.toLocaleString("en-US");
+  const top = p => p.indexOf(Math.max(...p));
+  const note = (message, warning=false) => {
+    el("note").textContent = message;
+    el("note").classList.toggle("warning", warning);
+  };
+  const promptHint = () => {
+    if (!box.value.length) return "Type lowercase letters and spaces, or try an example.";
+    if (box.value.length === 128) return "At 128 characters. Shorten the prompt to continue.";
+    return box.value.endsWith(" ") ? "The last character is a space. Sampling draws from the mix." :
+      "Lowercase letters and spaces only. Sampling draws from the mix.";
+  };
+
+  function results() {
+    const scores = JSON.parse(el("scores").textContent);
+    const d = scores.decision;
+    el("finding").innerHTML = "<b>"+(d.mean_pass ? "The mixture won on average." : "The mixture missed the mean target.")+
+      "</b> "+(d.every_probe_pass ? "It beat both alternatives on every test." :
+      "The tree alone did better on both story tests. The mixture did better on both Shakespeare tests.");
+    const tags = [["old-S","Shakespeare"],["old-G","Stories"],["end-S","Later Shakespeare"],["end-G","Later stories"],["mean","Mean"]];
+    el("scoreRows").innerHTML = tags.map(([tag, title]) => {
+      const v = tag === "mean" ? d.mean : scores.probes[tag].mean;
+      const best = Math.min(v.Tree,v.Pair,v.Mix);
+      return '<tr class="'+(tag==="mean"?"em":"")+'"><td>'+title+'</td>'+
+        [v.Tree,v.Pair,v.Mix].map(x => "<td>"+(x===best ? "<b>"+x.toFixed(4)+"</b>" : x.toFixed(4))+"</td>").join("")+"</tr>";
+    }).join("");
+  }
+
+  let session, pos=0, pick=0, depth=0, busy=false, revision=0, sampling=false, switches=[], strongest=1;
+  const undo = [];
+  const frame = () => session.frames[pos-1];
+  const weights = f => [.75, .25*(1-f.prior), .25*f.prior];
+  const contributions = (f,i) => weights(f).map((w,k) => w*f[models[k]][i]);
+  const segments = (xs,scale) => xs.map(v => '<i style="width:'+v*100/scale+'%"></i>').join("");
+  const choiceButton = (i,p) => '<button class="choice" data-i="'+i+'" aria-pressed="'+(pick===i)+'">'+
+      '<span class="char">'+label(i)+'</span><span aria-hidden="true" class="bar">'+
+      segments(contributions(frame(), i), p)+'</span><span class="percent">'+fmt(frame().mix[i],1)+'</span></button>';
+  const pathName = step => step.suffix ? ended(step.suffix) : "root";
+  function fitText() {
+    box.style.height = "auto";
+    box.style.height = (box.scrollHeight + 3)+"px";
+  }
+
+  function counter() {
+    el("length").textContent = box.value.length+" / 128";
+    for (const b of el("examples").querySelectorAll("button")) {
+      b.setAttribute("aria-pressed", examples[b.dataset.example] === box.value);
+    }
+    el("clear").disabled = !box.value.length;
+    el("copy").disabled = !box.value.length;
+    el("undo").disabled = undo.length === 0;
+    fitText();
+  }
+  function controls() {
+    const inactive = busy || !pos || pos !== box.value.length || pos >= 128;
+    for (const name of ["greedy","sample","append"]) el(name).disabled = inactive || sampling;
+    el("more").disabled = inactive && !sampling;
+    const room=128-pos;
+    el("more").textContent = sampling ? "Stop" : room ? "Sample +"+Math.min(12,room) : "At limit";
+    el("more").classList.toggle("action", sampling);
+    el("allLink").hidden = !pos || busy;
+    el("scrub").disabled = sampling || session.frames.length < 2;
+    el("back").disabled = sampling || pos < 2;
+    el("forward").disabled = el("latest").disabled = sampling || pos === session.frames.length;
+    el("strongest").disabled = sampling || session.frames.length < 2;
+    el("switch").disabled = sampling || !switches.length;
+    el("cut").hidden = busy || !pos || pos === session.frames.length;
+    if (!el("cut").hidden) el("context").textContent = ended(session.text.slice(0, pos));
+  }
+
+  function renderChoice() {
+    const f=frame(), ranked=order(f.mix), w=weights(f), parts=contributions(f,pick);
+    el("choice").value = String(pick);
+    el("total").textContent = fmt(f.mix[pick]);
+    el("append").textContent = "Add "+quote(pick);
+    el("ranking").innerHTML = ranked.slice(0,5).map(i => choiceButton(i, f.mix[ranked[0]])).join("");
+    el("contribution").innerHTML = segments(parts, f.mix[pick]);
+    el("voteLabel").textContent = "For "+quote(pick);
+    el("votes").innerHTML = models.map((key,k) =>
+      '<tr><td><span class="dot '+key+'">'+names[k]+'</span></td><td>'+fmt(w[k])+'</td><td>'+
+      fmt(f[key][pick])+'</td><td>'+fmt(parts[k])+'</td></tr>').join("");
+    const favorites = models.map((key,k) => names[k]+" "+quote(top(f[key])));
+    el("breakdown").textContent = "Each model’s top choice · "+favorites.join(" · ")+
+      ". Within the neural pair, "+quote(pick)+" has a "+fmt(f.pair[pick])+" chance.";
+    el("treeLabel").textContent = "For "+quote(pick);
+    el("paths").innerHTML = f.steps.map((s,j) => {
+      const item=s.hit;
+      const title=item ? '<button data-depth="'+j+'" aria-pressed="'+(j===depth)+'" class="'+(j===depth?"chosen":"")+'">'+pathName(s)+'</button>' :
+        '<code>'+pathName(s)+'</code>';
+      return '<tr class="'+(!item?"skip":j===depth?"em":"")+'"><td>'+title+'</td><td>'+
+        (item?nfmt(item.total):"missing")+'</td><td>'+(item?item.distinct:"—")+'</td><td>'+fmt(s.p[pick])+'</td></tr>';
+    }).join("");
+    const step=f.steps[depth], hit=step.hit;
+    el("suffixInfo").innerHTML = '<b>'+(depth ? "After <code>"+pathName(step)+"</code>" : "Across the whole tree")+
+      '</b><br>'+nfmt(hit.counts[pick])+' of '+nfmt(hit.total)+' observations led to '+quote(pick)+
+      '. The shorter forecast contributes the equivalent of '+8*hit.distinct+' observations'+(depth?".":" from a uniform start.");
+    el("counts").innerHTML = order(hit.counts).filter(i => hit.counts[i]).map(i =>
+      '<button data-i="'+i+'" aria-pressed="'+(pick===i)+'">'+label(i)+'<span>'+nfmt(hit.counts[i])+'</span></button>').join("");
+    el("allRows").innerHTML = ranked.map(i => '<tr class="'+(i===pick?"em":"")+'"><td><button data-i="'+i+'">'+
+      label(i)+'</button></td>'+["tree","live","saved","pair","mix"].map(k => "<td>"+fmt(f[k][i])+"</td>").join("")+"</tr>").join("");
+  }
+
+  function history() {
+    const fs=session.frames, n=fs.length, f=frame(), letter=text.indexOf(session.text[pos-1]);
+    el("liveShare").textContent = "Live "+fmt(1-f.prior,1);
+    el("savedShare").textContent = "Saved "+fmt(f.prior,1);
+    const STEP=640/n;
+    let bars="", y=0, line="", lead="", change=0;
+    switches=[];
+    strongest=1;
+    fs.forEach((row,j) => {
+      const h=90*(1-row.prior);
+      if(j===pos-1)y=h;
+      if (j) {
+        if ((row.prior-.5)*(fs[j-1].prior-.5) < 0) switches.push(j+1);
+        const moved=Math.abs(row.prior-fs[j-1].prior);
+        if(moved>change){change=moved;strongest=j+1;}
+      }
+      line+=(j?" V":"M0 ")+h+" H"+(j+1)*STEP;
+      lead+='<rect x="'+(j*STEP)+'" y="95" width="'+(STEP+.05)+'" height="7" fill="'+
+        (row.prior===.5?"#728083":row.prior>.5?"#a23d65":"#315dae")+'"/>';
+    });
+    const x=(pos-.5)*STEP;
+    bars='<svg viewBox="0 0 640 102" width="640" height="102" aria-hidden="true" preserveAspectRatio="none">'+
+      '<rect width="640" height="90" fill="#d6e5fc"/><path d="'+line+' V90 H0 Z" fill="#f9d5e4"/>'+
+      '<path d="'+line+'" stroke="#465e72" stroke-width="1.5" fill="none"/>'+
+      '<path d="M0 45 H640" stroke="#4d5d6f" stroke-width="1" stroke-dasharray="6 7"/>'+lead+
+      '<rect x="'+pos*STEP+'" y="0" width="'+Math.max(0,640-pos*STEP)+'" height="102" fill="white" opacity=".6"/>'+
+      '<path d="M'+x+' 0 V102" stroke="#fff" stroke-width="6"/><path d="M'+x+' 0 V102" stroke="#102f3c" stroke-width="2"/>'+
+      '<circle cx="'+x+'" cy="'+y+'" r="5" fill="#102f3c" stroke="#fff" stroke-width="2"/></svg>';
+    el("timeline").innerHTML = bars;
+    el("scrub").max = n;
+    el("scrub").value = pos;
+    el("scrub").setAttribute("aria-valuetext","After character "+pos+" of "+n+", "+quote(letter));
+    el("where").textContent = pos+" / "+n+" · "+quote(letter);
+    const tail=session.text.slice(Math.max(0,pos-25),pos-1);
+    el("pathText").innerHTML=(pos>25?"…":"")+ended(tail)+"<mark>"+ended(text[letter])+"</mark>";
+    el("leadCount").textContent=switches.length+(switches.length===1?" change":" changes");
+    if (pos===1) {
+      el("evidence").textContent = "Both begin at 50%. The first character provides context. Evidence starts when the next character is observed.";
+    } else {
+      const prev=fs[pos-2];
+      el("evidence").innerHTML = "For "+quote(letter)+", <b class=\"live\">Live gave "+fmt(prev.live[letter])+
+        "</b> and <b class=\"saved\">Saved gave "+fmt(prev.saved[letter])+"</b>. Saved’s share went from "+
+        fmt(prev.prior)+" to "+fmt(f.posterior)+". After allowing a 1 in 256 chance of switching, its next share is <b>"+fmt(f.prior)+"</b>.";
+    }
+  }
+
+  function show(k) {
+    pos = Math.max(1, Math.min(k, session.frames.length));
+    const f=frame();
+    pick = top(f.mix);
+    depth = f.steps.length-1;
+    while (!f.steps[depth].hit) depth--;
+    el("depth").textContent = "Longest match · "+depth+" of "+(f.steps.length-1)+" characters";
+    el("forecastTitle").textContent = pos === session.frames.length ? "Next character" : "After character "+pos;
+    el("empty").hidden = true;
+    el("ranking").hidden = el("answer").hidden = false;
+    renderChoice();
+    history();
+    controls();
+    if (!sampling) note(pos < session.frames.length ?
+        "Inspecting an earlier prefix. Keep it or return to the end to continue." : promptHint());
+  }
+
+  function pause(reason) {
+    pos=0;
+    el("empty").textContent=reason;
+    el("empty").hidden=false;
+    el("forecastTitle").textContent="Next character";
+    el("ranking").hidden=el("answer").hidden=true;
+    controls();
+  }
+
+  function cancel() {
+    revision++;
+    sampling=false;
+    busy=false;
+  }
+
+  // Build only missing positions, yielding between short chunks for edits and mobile browsers.
+  function load(value, remember=false) {
+    cancel();
+    if (remember && value!==box.value) undo.push(box.value);
+    box.value=value;
+    counter();
+    try { session.truncate(value); }
+    catch (error) {
+      session.set("");
+      pause("Waiting for a valid prompt.");
+      note(error.message,true);
+      return;
+    }
+    if (!value) {pause("Start with a letter or space.");note(promptHint());return;}
+    busy=true;
+    const ticket=revision;
+    function process() {
+      if (ticket!==revision) return;
+      const start=performance.now();
+      while(session.frames.length<value.length) {
+        session.push(value[session.frames.length]);
+        if (performance.now()-start>14 && session.frames.length<value.length) {
+          pause("Reading "+session.frames.length+" of "+value.length+" characters…");
+          note("Updating the predictions…");
+          requestAnimationFrame(process);
+          return;
+        }
+      }
+      busy=false;
+      show(value.length);
+    }
+    process();
+  }
+
+  function extend(howMany, fixed=null) {
+    if (busy || sampling || !pos || pos!==session.text.length || pos>=128) return;
+    undo.push(session.text);
+    const ticket=++revision, start=session.text.length;
+    howMany=Math.min(howMany,128-start);
+    sampling=true;
+    function tick(){
+      if (ticket!==revision) return;
+      const character=fixed===null ? TryModel.sample(frame().mix,Math.random()) : fixed;
+      session.push(text[character]);
+      box.value=session.text;
+      counter();
+      box.scrollTop=box.scrollHeight;
+      sampling=session.frames.length < start+howMany;
+      show(session.frames.length);
+      note((sampling?"Sampling · ":"Added · ")+ended(session.text.slice(start))+
+           (pos===128?" · 128 character limit":""));
+      if (sampling) setTimeout(tick,75);
+    }
+    tick();
+  }
+
+  function inspect(k) {
+    if (!busy && !sampling && pos) show(k);
+  }
+
+  async function copy() {
+    const value=box.value;
+    if (!value) return;
+    try {
+      await navigator.clipboard.writeText(value);
+      if (box.value===value) note("Copied the visible prompt.");
+    } catch {
+      if (box.value!==value) return;
+      box.focus();box.select();
+      let copied=false;
+      try {copied=document.execCommand("copy");} catch {}
+      note(copied?"Copied the visible prompt.":"Prompt selected. Use your usual Copy shortcut.");
+    }
+  }
+
+  function start() {
+    session=TryModel.open(JSON.parse(el("weights").textContent));
+    results();
+    el("choice").innerHTML = Array.from(text, (c,i) => '<option value="'+i+'">'+label(i)+'</option>').join("");
+    window.addEventListener("resize",fitText);
+    box.addEventListener("input", () => {undo.length=0;load(box.value);});
+    el("examples").addEventListener("click", e=>{
+      const key=e.target.closest("button")?.dataset.example;
+      if(key) load(examples[key],true);
+    });
+    el("clear").onclick=()=>{load("",true);box.focus();};
+    el("copy").onclick=copy;
+    el("undo").onclick=()=>{if(undo.length)load(undo.pop());};
+    el("greedy").onclick=()=>extend(1,top(frame().mix));
+    el("sample").onclick=()=>extend(1);
+    el("more").onclick=()=>{
+      if(sampling){cancel();controls();note("Sampling stopped. Undo restores the prompt.");}
+      else extend(12);
+    };
+    el("append").onclick=()=>extend(1,pick);
+    el("choice").onchange=e=>{pick=+e.target.value;renderChoice();};
+    for(const name of ["ranking","counts","allRows"])el(name).addEventListener("click",e=>{
+      const b=e.target.closest("button");
+      if(!b || sampling)return;
+      pick=+b.dataset.i;
+      renderChoice();
+      if(name!=="ranking" || window.innerWidth<790)el("explain").scrollIntoView({block:"nearest"});
+      else el("ranking").querySelector('[data-i="'+pick+'"]')?.focus({preventScroll:true});
+    });
+    el("paths").addEventListener("click",e=>{
+      const b=e.target.closest("button");
+      if(b){depth=+b.dataset.depth;renderChoice();el("paths").querySelector(".chosen")?.focus({preventScroll:true});}
+    });
+    el("timeline").onclick=e=>{
+      const rect=el("timeline").getBoundingClientRect();
+      inspect(1+Math.floor((e.clientX-rect.left)*session.frames.length/rect.width));
+    };
+    el("scrub").oninput=e=>inspect(+e.target.value);
+    el("strongest").onclick=()=>inspect(strongest);
+    el("switch").onclick=()=>inspect(switches.find(p=>p>pos)||switches[0]);
+    el("back").onclick=()=>inspect(pos-1);
+    el("forward").onclick=()=>inspect(pos+1);
+    el("latest").onclick=el("end").onclick=()=>inspect(session.frames.length);
+    el("usePrefix").onclick=()=>load(session.text.slice(0,pos),true);
+    el("allLink").onclick=e=>{
+      e.preventDefault();
+      el("alphabet").open=true;
+      el("alphabet").scrollIntoView({block:"start"});
+    };
+    load(examples.mixed);
+  }
+
+  try { start(); }
+  catch(error) {
+    console.error(error);
+    note("Unable to open the embedded model. Use the complete HTML file in a recent browser.",true);
+    el("empty").textContent="The local model could not start.";
+  }
+})();
+</script>
+</body>
+</html>

@@ -16,3 +16,6 @@ test:
 	$(NODE) ../dev/test_try_model.js
 run page verify:
 	$(PYTHON) -B ../dev/try_model.py $@ --learners "$(LEARNERS)" --probes "$(PROBES)" --tree "$(TREE)" --out "$(OUT)" --node "$(NODE)"
+.PHONY: browser
+browser:
+	$(NODE) ../dev/test_try_model_browser.js "$(OUT)/comparison.html"
