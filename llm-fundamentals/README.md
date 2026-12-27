@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-27)** · 23 experiments through [00022](00022-tiny-experts/README.md). Complete. Single units learned Shakespeare best at first. Groups of 100 finished 0.0995 bits per byte better on it after TinyStories.
+**State (2026-12-27)** · 24 experiments through [00023](00023-wide-bank/README.md). Running. Does a tenfold increase in the bank protect the old language?
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -195,6 +195,7 @@ pip install torch numpy
 | [00020-fact-memorization](./00020-fact-memorization/) | Complete | Invented facts in a TinyStories stream, five sizes (0.4M to 85M non-embedding params), two seeds: showings needed fall from a median of 21 to 2 (GPT-2 small); every size forgets within a few thousand steps; relearning takes about half the showings of a fresh fact; recall only in the trained wording, never in reverse |
 | [00021-fact-retention](./00021-fact-retention/) | Complete | What keeps a fact (sizes L and G, two seeds): spacing does not help under Adam (8 showings massed in one step are kept longest, 10 steps apart worst); a lower or decaying learning rate slows forgetting, and only the decaying rate in G holds more facts at the end (3,006 against 1,874); four training wordings give no recall in a new one |
 | [00022-tiny-experts](./00022-tiny-experts/) | Complete | Single units learned Shakespeare best at first. Groups of 100 finished 0.0995 bits per byte better on it after TinyStories. |
+| [00023-wide-bank](./00023-wide-bank/) | Running | Does a tenfold increase in the bank protect the old language? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 
