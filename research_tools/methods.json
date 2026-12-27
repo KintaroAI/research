@@ -9,12 +9,14 @@
       "no replay",
       "copy a specialist",
       "rolling backup",
-      "dormant checkpoint"
+      "dormant checkpoint",
+      "backup activation",
+      "periodic voting"
     ],
     "inputs": "Two predictors, their optimizer states and update counts, forecast weights and four completed excerpts of pre-update losses.",
     "outputs": "A third independent learner with its parent's optimizer history and a share of the parent's forecast weight.",
-    "evidence": "F85 routed 6,136 of 6,144 updates to a copy in both orders. F96 saved four spelling conflicts by starting at 16. In F98, repeating the incoming-only decision protected all four i/o cases, including two initial misses.",
-    "limits": "Use early_branch.train_copy to keep the parent frozen. F98 used one seed, two offsets and 32 alternative returns per skill. Its first decision and final deployment answer different questions.",
+    "evidence": "F85 routed 6,136 of 6,144 updates to a copy in both orders. F96 saved four spelling conflicts by starting at 16. In F98, repeating the incoming-only decision protected all four i/o cases, including two initial misses. F100 checked every 32 characters, using 41.53% of backup forecasts during the new stream.",
+    "limits": "Use early_branch.train_copy to keep the parent frozen. F98 used one seed, two offsets and 32 alternative returns per skill. Its first decision and final deployment answer different questions. F100 counts target scores including checks. Cache costs and speed are unmeasured.",
     "code": [
       "llm-fundamentals/dev/copy_window.py:recent",
       "llm-fundamentals/dev/third_branch.py:clone_from",
@@ -26,20 +28,25 @@
       "llm-fundamentals/dev/return_access.py:first_return",
       "llm-fundamentals/dev/rolling_backup.py:baseline",
       "llm-fundamentals/dev/rolling_backup.py:policy",
-      "llm-fundamentals/dev/rolling_backup.py:assess"
+      "llm-fundamentals/dev/rolling_backup.py:assess",
+      "llm-fundamentals/dev/access_backup.py:schedule",
+      "llm-fundamentals/dev/access_backup.py:play",
+      "llm-fundamentals/dev/access_backup.py:aggregate"
     ],
     "negative": {
       "F81": "Copying the most recent winner left the new learner nearly idle in the reverse order.",
       "F85": "The two parent selection rules agreed on the second start, leaving their relative value unresolved.",
       "F96": "Forks at excerpt 80 preserved already damaged parents. Phase 0 kept an extra learner on ordinary text.",
-      "F98": "The incoming rule released the copy on both late i/o switches after only eight changed excerpts. On one plain stream both rules discarded 96 updates and missed the short-return margin."
+      "F98": "The incoming rule released the copy on both late i/o switches after only eight changed excerpts. On one plain stream both rules discarded 96 updates and missed the short-return margin.",
+      "F100": "Both sparse schedules missed all four spelling conflicts. Later silent periods cost nearly as much as the first delay."
     },
     "related": {
       "checking-whether-sharing-is-harmful": "Compare surprise-triggered trials with periodic trials on the missed i/o swap.",
       "self-generated-retention-tests": "Test whether removing the parent hurts on fixed samples from before the fork.",
-      "pricing-a-private-path": "Compare with a cheaper branch at the same fork time."
+      "pricing-a-private-path": "Compare with a cheaper branch at the same fork time.",
+      "weighting-forecasts-by-past-errors": "Test access separately with every predictor available."
     },
-    "next": "Keep the earliest backup dormant while the moving copy learns. Test when it needs to vote, charging for activation, storage and discarded updates."
+    "next": "Require two consecutive losses before sleeping. Hold first activation fixed and charge for every probe and vote."
   },
   "self-generated-retention-tests": {
     "aliases": [
@@ -191,9 +198,10 @@
       "private-parameter-vectors-and-a-limited-optimizer-cache": "Compare private vectors with low-rank corrections.",
       "context-dependent-command-adapter": "Test a change to the interface before growing the predictor.",
       "copying-a-learner-under-conflict": "Measure the acquisition and retention gap to a full copy.",
-      "frozen-returns-and-relearning-curves": "Compare brief returns with long probes when both original predictors stay available."
+      "frozen-returns-and-relearning-curves": "Compare brief returns with long probes when both original predictors stay available.",
+      "weighting-forecasts-by-past-errors": "Measure the short-return cost of carried probabilities."
     },
-    "next": "Measure access before relearning. Can a causal router recover ordinary spelling faster without spending the improvement on unchanged text?"
+    "next": "After isolating access in F100, test a local trigger for restoring probability with the branch fixed."
   },
   "private-parameter-vectors-and-a-limited-optimizer-cache": {
     "aliases": [
@@ -403,5 +411,30 @@
       "routing-by-cue-order": "Separate information in the message from information in its timing."
     },
     "next": "Compare fresh and continuing receivers on the same candidate order. Swap symbols between otherwise identical trials and include silence as a control."
+  },
+  "weighting-forecasts-by-past-errors": {
+    "aliases": [
+      "routing prior",
+      "probability reset",
+      "frozen access",
+      "probability diffusion"
+    ],
+    "inputs": "For F100, per-target losses in bits for the old story specialist, the other original and the branch. Carry the distribution from the entire preceding history.",
+    "outputs": "Causal mixture loss and probabilities for the next target. The diagnostic reset uses an evaluator-only boundary.",
+    "evidence": "F100 reset starting probabilities on fixed predictions and passed 8/8 spelling comparisons. Gradual adjustment without the cue passed 4/8.",
+    "limits": "The 1/32 mixture pays for all three forecasts. One seed, two training orders, supplied assignments and 32 shared first returns.",
+    "code": [
+      "llm-fundamentals/dev/access_prior.py:route",
+      "llm-fundamentals/dev/access_prior.py:compare",
+      "llm-fundamentals/dev/access_prior.py:forecasts"
+    ],
+    "negative": {
+      "F100": "Gradual adjustment cost 0.01676–0.02940 bits per character when the new spelling continued. It missed all four SG comparisons."
+    },
+    "related": {
+      "copying-a-learner-under-conflict": "Distinguish a small vote from an unavailable specialist.",
+      "pricing-a-private-path": "Compare the adapted letter map with the full private branch."
+    },
+    "next": "Test a cue derived from past forecasts against unchanged text. Compare with both carried and fixed starting probabilities."
   }
 }

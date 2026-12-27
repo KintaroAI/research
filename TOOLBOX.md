@@ -1123,6 +1123,13 @@ with conflicting answers during 256-character visits. They hurt on 32-character 
 weights and several fixed switch rates. Learning which rate to trust missed the improvement target on all
 four mixed schedules [F73].
 
+**Isolate access with identical predictions** [F100]. Hold all three predictors fixed
+on return. Compare carrying their vote probabilities with a diagnostic reset and a
+rule that mixes in 1/32 of the starting probabilities after every target. The reset
+knew the switch and passed all eight spelling comparisons. Gradual adjustment passed
+four and raised continuation loss by 0.01676–0.02940 bits per character. Compare
+unchanged text and measure access before doing any more training.
+
 ### Resetting context separately from switching experts
 
 A strange next letter may mean the recent word no longer applies. With frozen count trees, track the joint
@@ -1410,6 +1417,13 @@ A dormant backup that started voting at 112 protected all four without losing up
 used extra storage even on plain stories. Measure short returns separately from long tests
 and compare removing the backup with filling its slot with the moving copy.
 
+**Track later interruptions** [F100]. Check the dormant backup on eight characters
+out of 32. Let it vote for the next 32 if it beat the moving pair by more than 0.03
+bits per character. This used 41.53% of backup forecasts on the incoming stream.
+It beat fixed 50% voting on i/o returns but both missed all four return margins.
+On those matched passages, 0.02878 of the 0.06014 gap to continuous voting accumulated
+before activation and 0.02809 while inactive again. [Inspect the votes](/home/user/data/research/llm-fundamentals/exp_00100/comparison.html).
+
 ### Refusing poor matches and reserving a spare
 
 When no stored pattern fits, predict but skip training. Send persistent unfamiliar examples to a spare and leave
@@ -1684,8 +1698,8 @@ replay [V481]. The older rule’s margins shrank after this one switch.
 The [reusable predictors plan](REUSABLE_PREDICTORS.md) sets the order and describes how to judge each test.
 
 1. [Temporary branching](REUSABLE_PREDICTORS.md#1-temporary-branching) combines [copying](#copying-a-learner-under-conflict)
-   with [self-generated examinations](#self-generated-retention-tests). Test when to activate a dormant backup
-   while the moving copy keeps learning [F82] [F85] [F87] [F94] [F95] [F96] [F98].
+   with [self-generated examinations](#self-generated-retention-tests). Test how long a backup should keep
+   voting after it joins [F82] [F85] [F87] [F94] [F95] [F96] [F98] [F100].
 2. [Smallest necessary branch](REUSABLE_PREDICTORS.md#2-smallest-necessary-branch) compares an interface,
    private vectors, a layer and a whole predictor on the same conflicts [V481] [V295] [F27] [F97] [F99].
 3. [Learned connections](REUSABLE_PREDICTORS.md#3-learned-connections) combine the [rotating challenger](#slow-votes-and-fast-warnings)
@@ -1723,7 +1737,7 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-27 the toolbox links all **649 numbered reports**. The 104 recent records include replications,
+As of 2026-12-27 the toolbox links all **650 numbered reports**. The 105 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
@@ -1731,7 +1745,7 @@ used open tests and left the closed exam sealed.
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
 | Columns | 31 | [C17]–[C31] | Includes the earlier [C1]–[C16] baselines |
-| LLM fundamentals | 100 | [F22]–[F99] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
+| LLM fundamentals | 101 | [F22]–[F100] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 484 | [V482]–[V485] | Skips 00048 |
 
 A link under *Related* points to a variant, baseline, diagnostic or implementation in the same family. Some earlier
@@ -1907,6 +1921,7 @@ Run `./research check` after editing.
 [F97]: llm-fundamentals/00097-branch-size/README.md
 [F98]: llm-fundamentals/00098-rolling-backup/README.md
 [F99]: llm-fundamentals/00099-lock-map/README.md
+[F100]: llm-fundamentals/00100-backup-access/README.md
 
 [V1]: visual-motor-agent/00001-pixel-agent-and-babbling/README.md
 [V2]: visual-motor-agent/00002-acting-without-reward/README.md

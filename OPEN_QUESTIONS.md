@@ -15,11 +15,12 @@ separated all 18 labels by the copy’s recent advantage. On 27 December
 It identified 2/4 useful parents with 4/8 false alarms at the first decision. The generated
 exam identified none. Repeated decisions passed 9/12 and 7/12 deployment cases respectively.
 
-When should a dormant backup start voting? Keep its original weights while learning
-continues. Compare continuous voting against periodic checks on the same stream.
-Measure new learning, short returns, extra forecasts and storage separately. The
-always-stored backup spent capacity on all six benign cases. A later decision to
-delete a backup needs its own evidence.
+[F100](llm-fundamentals/00100-backup-access/README.md) tested periodic activation
+on 27 December. A check every 32 characters saved forecasts but missed the G return
+margin after all four i/o changes. Almost as much extra loss accumulated while sleeping
+again as before the first vote. Would requiring two losses before sleeping help at the
+same 50% forecast ceiling? Keep the first activation rule fixed. Deletion remains open.
+
 [Protocol](REUSABLE_PREDICTORS.md#1-temporary-branching)
 
 ## Which conflicts need more than a change of interface?
@@ -30,10 +31,12 @@ projection question on 27 December. Locking the stable permutation improved all 
 Adding private biases and normalization values met the full copy’s quality limits on swaps,
 but missed on plain stories. The held-out gain from adding vectors cleared 0.03 in one order.
 
-How much of the short-return penalty comes from the probability carried into a new visit?
-Compare the same frozen forecasts with the carried prior and an equal-family diagnostic reset.
-A deployable alternative must also pay for its mistakes on uninterrupted text and receive
-no boundary signal. Measure assignment separately from capacity.
+[F100](llm-fundamentals/00100-backup-access/README.md) isolated the probability
+carried into a visit. A known-boundary reset passed all eight exchange comparisons
+while gradual adjustment passed four. Can local evidence trigger the adjustment
+without a boundary label and avoid the 0.01676–0.02940 cost on unchanged H?
+Training assignments remain supplied in this comparison.
+
 [Branch size comparison](REUSABLE_PREDICTORS.md#2-smallest-necessary-branch)
 
 ## Can learned neighbors improve predictions after a shortcut fails?

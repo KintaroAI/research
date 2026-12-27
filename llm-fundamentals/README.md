@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-27)** · 100 experiments through [00099](00099-lock-map/README.md). A locked translation with 3,072 private values met the acquisition limits on all four spelling swaps, with an access cost on short returns. F98 passed 9/12 cases with the copy’s recent advantage and 7/12 with an added generated exam.
+**State (2026-12-27)** · 101 experiments through [00100](00100-backup-access/README.md). Periodic checks used 41.53% of backup forecasts but missed the return target on all four i/o cases. Gradual adjustment of routing probabilities passed four of eight spelling comparisons.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -272,7 +272,7 @@ pip install torch numpy
 | [00097-branch-size](./00097-branch-size/) | Complete | Seed 2701, both orders, 512 excerpts each. The 729-weight map trailed the full copy on i/o by 0.02539 and 0.07298 bits per character. Only full passed both orders on all three streams. |
 | [00098-rolling-backup](./00098-rolling-backup/) | Complete | Seed 2701, 12 paired streams and 512 new excerpts each. Incoming passed 9/12 deployment cases versus 7/12 with a generated exam. A dormant backup protected every stream and retained excess capacity on six. |
 | [00099-lock-map](./00099-lock-map/) | Complete | Seed 2701, 512 excerpts. The 27-index lock with 3,072 private values met both acquisition limits on all four spelling swaps. Only Full passed on plain text. Both options exceeded the 0.03 short-return cost on every swap. |
-| [00100-backup-access](./00100-backup-access/) | Running | Reuse F98 and F99 to test activating stored predictors without retraining. |
+| [00100-backup-access](./00100-backup-access/) | Complete | Replayed F98 and F99 from seed 2701. Periodic checks and the fixed clock passed 8/12 each. Gradual adjustment passed 4/8 spelling comparisons versus 8/8 for a diagnostic reset that knew the switch. |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 

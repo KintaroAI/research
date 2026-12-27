@@ -97,3 +97,11 @@ trials recovered two. Its 35 exams added 573,440 generated targets and 1,720,320
 Use the simpler incoming rule and the dormant backup as controls. Separate activating
 a stored predictor from deciding to erase it. Reconsider the exam for deletion if a
 later check retains protection with fewer idle backups at a measured total cost.
+
+## Keep continuous voting as the access control
+
+**27 December 2026.** [F100](llm-fundamentals/00100-backup-access/README.md) rejected both
+sparse voting schedules for general use. Periodic checks saved 58.47% of backup forecasts
+on the incoming stream but missed all four i/o return margins. Test the deactivation rule
+separately. Reconsider sparse voting if it clears the same 0.03 loss margin within half
+the backup forecast budget in every case. Keep the boundary-aware reset diagnostic only.

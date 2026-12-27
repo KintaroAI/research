@@ -12,19 +12,17 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-[F98](llm-fundamentals/00098-rolling-backup/README.md) protected all four i/o changes
-with repeated decisions from recent improvement. It passed 9/12 cases overall versus
-7/12 with a generated exam. A dormant backup protected every stream while keeping
-extra capacity on all six benign changes. [F99](llm-fundamentals/00099-lock-map/README.md)
-matched the full model’s acquisition limits on four swaps with 27 indices and 3,072
-private values. Both small and full branches missed the short-return margin.
+[F100](llm-fundamentals/00100-backup-access/README.md) tested access without retraining.
+Periodic checks passed 8/12, missing all four i/o conflicts. On those returns, waiting
+for the first vote cost 0.02878 bits per character and later inactive stretches cost
+0.02809. With every model active, resetting probabilities at a known boundary passed
+8/8 spelling comparisons. Gradual adjustment without that cue passed 4/8.
 
-**Next proposed test** · Isolate access with the weights fixed. Use F98’s saved
-per-target losses to compare continuous voting with periodically checking an inactive
-backup. Count excess forecasts and wrong activations on uninterrupted text. On F99
-compare carried probabilities with an equal-family reset as a diagnostic. Keep
-true switch times hidden from any deployed rule. No new training is needed for this
-comparison. Start with `./research tool "rolling backup"` and `./research tool "symbol map"`.
+**Next proposed test** · Keep the eight-character probe and 32-character interval.
+Require two consecutive losses to put an active backup to sleep. Compare to F100 on
+the same F98 forecasts at the 50% stream budget and 0.03 quality margin. Check whether
+the saved interruptions cover the extra forecasting cost. Start with
+`./research tool "backup activation"`. No training or switch labels needed.
 
 ## Research priorities
 
@@ -74,6 +72,9 @@ no false alarms. Starting a backup in time was critical.
 on 32 returns per skill. At the first decision it missed two useful parents and kept
 four others. Repeating the trial protected both missed swaps. The generated exam lost
 both swaps in one order. Preserve the early checkpoint when testing later decisions.
+[F100](llm-fundamentals/00100-backup-access/README.md) found that the backup voted
+on 499 of 512 i/o returns across phases and later stopped voting on 226. Separate delay
+in first activation from time spent asleep after it has joined.
 
 ### First comparison and replication controls
 
@@ -130,7 +131,9 @@ probe losses stayed within the margin.
 [F99](llm-fundamentals/00099-lock-map/README.md) tested new stories. Storing 27 indices
 and 3,072 private values met both learning limits on i/o and r/s in both orders. Only Full
 passed on plain stories. Both Full and the small branch still lost over 0.03 on the average
-first return after each swap. Compare access with identical weights and different priors.
+first return after each swap. [F100](llm-fundamentals/00100-backup-access/README.md)
+lowered the gap on all eight comparisons by adjusting the priors. With the switch
+hidden, both learned branches still missed both exchanges in SG.
 
 Hold the conflict, starting checkpoint, examples and fork time fixed. First isolate capacity by giving each
 candidate the same routing decisions. Then let the network choose. Compare routing alone, a learned input
