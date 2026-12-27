@@ -1,0 +1,74 @@
+{
+  "K12": {
+    "estimate": 76.56,
+    "probability": 63,
+    "reason": "The wall on the unobserved side may be hard to predict even when the sender picks a useful tile.",
+    "plan": "Use the same episode order for each feedback condition within seeds 0 and 1. Give each tile 64 trials with two symbols and record the score and the tile selected. Cross real and permuted credit with clearing receiver votes at each block boundary or retaining them throughout. Continue each selected input for 832 episodes and freeze after sweep 16. Test both commands on the same 32 unseen boards per seed. Report accuracy separately for each command and selected tile. Compare how often credit changes the choice of tile and whether retaining votes changes accuracy when the selected tile stays the same."
+  },
+  "K11": {
+    "estimate": 92.78,
+    "probability": 19,
+    "reason": "Averaging may leave enough errors along the edges of three-pixel blocks to spoil several otherwise correct films.",
+    "plan": "Encode the same 180 clean films at 192 × 192 with the frozen Wan 2.1 autoencoder, supplying the start and all 32 movements. Decode once and read each original pixel both by averaging its three by three block and by sampling the central pixel. Score all 36 tiles and the command separately on each of the last eight frames. Count films with every item correct throughout those frames under each readout. For films passing only one readout, record the first disagreement and whether it involves the command or board. Compare the paired counts to assess whether the readout limits reconstruction at this size."
+  },
+  "K10": {
+    "estimate": 31.25,
+    "probability": 10,
+    "reason": "The amount of regime imbalance left within each window determines how often both true parents outrank unrelated senders.",
+    "plan": "Generate the 512 ordered rows for seeds 30001 and 30002 with equal regime shares, jittered runs and the odd phase offset. Keep rows intact and create a shuffled copy of each recording. Rank senders by mean absolute Pearson correlation in consecutive windows of 16 and 32 rows on both copies, with pooled correlation as a control. Use the same majority table search among eight shortlisted senders throughout. For each receiver record both true parent ranks, whether both reach the shortlist and whether the chosen pair is exact. Compare paired changes across seeds to separate losses from cancellation inside windows from errors in pair selection."
+  },
+  "K09": {
+    "estimate": 87.5,
+    "probability": 68,
+    "reason": "The alarm may arrive after enough Shakespeare updates to weaken the saved average on stories.",
+    "plan": "Train first on TinyStories then on Shakespeare from seed 2701 at initial rates of 0.001 and 0.0001, using the same adjusted error alarm for each. Save the average with a 32-update half-life at the alarm and continue at 0.0001 with competitive assignment. Use identical excerpt orders through the two 6,144-excerpt streams and the alternating returns. Before each return update, record the prediction errors of both branches and which one trains. Report the saved average’s share of story updates separately for the first story visit and each subsequent visit. Compare alarm positions and initial error gaps to test whether early assignments persist across repeated returns."
+  },
+  "K08": {
+    "estimate": 84.03,
+    "probability": 80,
+    "reason": "A blocked move may repeatedly look best when the imagined paths have similar estimated remaining distances.",
+    "plan": "Run the frozen four-step planner from all 288 starts with and without filtering moves that leave the real board unchanged on the first step. Keep all later imagined moves unrestricted. Give both runs the same preference for earliest arrival, distance estimator and limit of 32 decisions including the supplied click. Execute one move before replanning on the real board. Record success, decisions taken, repeated boards and blocked first moves. For each start solved under only one condition, inspect the first differing decision and compare its predicted and observed next board. Count how often removing blocked choices resolves a repeated failure without changing either model."
+  },
+  "K07": {
+    "estimate": 100,
+    "probability": 90,
+    "reason": "Launching on every excerpt could expose a premature alarm at a position skipped by the earlier schedule.",
+    "plan": "Run the detector once on the shared story stream after 128 warmup excerpts and save its state at each of the sixteen cuts. Launch a copy every excerpt with 512 virtual transitions and record the launch and alarm times of every copy that saves over 64 bits within 16 excerpts. Append the same 32 Shakespeare excerpts at each cut. Recover each possible eighth excerpt schedule by retaining only launches in its phase. Compare first alarms before and after each switch with those from all launches. Record whether additional timely alarms come from copies launched before the switch or during the new stream."
+  },
+  "K06": {
+    "estimate": 94.44,
+    "probability": 65,
+    "reason": "An ordinary change of story source could sustain elevated scores long enough to trigger a false alarm.",
+    "plan": "Use document order and both shuffle pairs to generate the six matched streams per order. Pair each spelling change with the identical continuation containing the original letters. For each initial stream freeze the threshold at 1.5 times the maximum score on rows 513 through 1,024. Track the score of each recent window of 64 excerpts and the first run of 32 consecutive exceedances. Require silence throughout unchanged spelling streams and confirmation entirely within the first 128 new excerpts for exchanged letters. Report matched outcomes by order and direction alongside the longest run of exceedances in each unchanged stream to identify near misses."
+  },
+  "K05": {
+    "estimate": 76.56,
+    "probability": 46,
+    "reason": "Small systematic direction errors in the frozen map could push many midpoint requests outside the angular margin.",
+    "plan": "Use the frozen motion map from seed 34001 on both observed frames per patch. For each of the 384 placements separated by 120 degrees, present the midpoint request and a request for each observed direction. Repeat with the two windows exchanged. Save both angular distances and the higher cosine choice before applying the angular margin of four degrees. Count midpoint refusals and measure both refusal and correct selection on requests with a matching direction. Pair the two arrangements by placement and track whether a confident midpoint choice follows the disc or stays with the window. This distinguishes directional bias from sensitivity to window order."
+  },
+  "K04": {
+    "estimate": 52.22,
+    "probability": 35,
+    "reason": "The intervening games may have preserved useful features while disrupting the connection between cursor position and clicking.",
+    "plan": "Resume the model after both intervening games and train two copies on the same 6,000 cursor demonstrations from seed 42203. Preserve the optimizer state in one copy and reset it in the other. At 500, 3,000 and 6,000 demonstrations freeze both copies and test the same 180 reserved starts with real board feedback. Allow 12 decisions per start and record whether the cursor reaches the first target and whether the controller clicks it in time. Compare paired outcomes at each check and use first exposure at 6,000 demonstrations as a reference. Separate failures to reach the target from failures to click after arrival."
+  },
+  "K03": {
+    "estimate": 67.44,
+    "probability": 76,
+    "reason": "The random commands may provide too few internal wall contacts to offset the decline during greedy play.",
+    "plan": "Resume the student and moving teacher at 12,000 decisions and compare continued greedy play with four blocks of 12,000 decisions containing 600 uniformly random directions each. Fix the imposed positions using seed 48101 and exclude those commands from supervised targets while retaining observations. Count actual internal wall contacts separately for imposed and chosen moves in every block. After each block freeze the student for evaluation, disable exploration and test all five commands on each of the 288 starting boards. Track exact board predictions on the same 387 internal wall attempts. Compare retained correct predictions with newly corrected attempts to distinguish prevention of forgetting from relearning."
+  },
+  "K02": {
+    "estimate": 91.56,
+    "probability": 73,
+    "reason": "An early apparent advantage for a rival could persist after marker orders become uniform.",
+    "plan": "Replay identical scenes for rotation and recent error ranking within each combination of seed and feedback condition. Keep the eight pair messages and one feedback bit fixed and apply the rival advantage rule of at least 1/16 only on even turns. Record deployed answers before updating and compare them with the true target even when the feedback bit flips. Split mistakes between the first 1,280 scenes and the final 512. Within each period report errors separately when the two marker orders agree and disagree. Count which rivals replace the rotating challenger and compare paired mistakes after the change to see whether prioritization helps when the earlier association disappears."
+  },
+  "K01": {
+    "estimate": 53,
+    "probability": 55,
+    "reason": "Repeated long contexts may cover many test positions even if they occupy only a small fraction of the tree.",
+    "plan": "Train the pooled suffix tree once and measure packed bytes for each candidate frequency cutoff until the smallest one meeting a cap of one tenth of full storage is identified. Keep all successors for retained contexts. Construct the deepest complete tree fitting the same cap. For every scored position in all four tests record the longest matching context in each tree and the bits assigned to the observed character. Count repeated positions separately. Group results by full tree match length and training frequency, reporting the fraction shortened, mean length lost and change in bits per character. Compare the two capped trees separately on original and later tests."
+  }
+}

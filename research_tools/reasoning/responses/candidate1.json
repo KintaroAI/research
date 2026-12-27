@@ -1,0 +1,74 @@
+{
+  "K01": {
+    "estimate": 47,
+    "probability": 43,
+    "reason": "Rare contexts dominate storage, but their share of repeated test positions is uncertain.",
+    "plan": "Decide whether to spend the tenth of packed storage on frequent contexts or complete shallow histories. The full tree’s 1.84785 bits per character leaves the cost of losing depth unknown. Train once on both sources. Derive the smallest fitting frequency cutoff retaining every successor and the deepest fitting complete tree from training counts alone. Freeze both and the full reference. Score each target before revealing it across positions 8 through 128 on four open tests. After 185,856 targets, favor pruning if it saves bits and shortens fewer histories against the reference than shallow storage does. Reverse for two losses. Treat disagreement or ties as inconclusive."
+  },
+  "K02": {
+    "estimate": 91.4,
+    "probability": 81,
+    "reason": "Prioritizing recent winners could prolong reliance on E/F when orders become uniform.",
+    "plan": "Decide whether to replace rotation with prioritizing a rival ahead by at least 1/16 on even turns. Rotation’s 628 mistakes might mostly reflect early learning, hiding failures after the order change. Pair identical initial learners and scenes for seeds 0 and 1 under clean feedback and 18 flips. Give each policy six markers, six bits, eight pair messages and one subsequent correctness bit per scene. Score deployed answers against hidden truth before updates. Split errors after 1,280 scenes for evaluation only. Stop after 512 uniform scenes per run. Adopt priority below 628 total errors with fewer uniform errors than rotation. Reverse for both increases, otherwise defer."
+  },
+  "K03": {
+    "estimate": 71,
+    "probability": 85,
+    "reason": "The imposed directions may yield few contacts with the internal walls where greedy training lost accuracy.",
+    "plan": "Decide whether to keep random directions to prevent collision forgetting. The decline from 342 to 200 correct contacts could reflect supervision on greedy commands. Restore identical teacher, student and optimizer states at decision 12,000. At 600 positions per 12,000 decisions selected with seed 48101, execute uniform directions or greedy commands, masking command supervision in both arms. Learn from resulting observations. Log internal contacts for evaluation only. After four blocks freeze exploration and learning. Score entire boards before revealing transitions for all five commands on 288 starts. Keep random directions above 200 of 387 wall successes and above control. Reject if control matches or beats them. Otherwise defer."
+  },
+  "K04": {
+    "estimate": 64,
+    "probability": 39,
+    "reason": "Zero successes after 500 demonstrations cannot distinguish dormant cursor skills from extensive overwriting.",
+    "plan": "Decide whether earlier cursor practice saves demonstrations after transfer. The first course reached 17 successes at 6,000 demonstrations, but the returning controller’s zero at 500 could reflect optimizer carryover. Replay seed 42203 from the same returning weights with intact or cleared optimizer state. Show identical fresh demonstrations and score actions before training updates. Freeze both at 500 and 6,000 demonstrations. Give each 12 decisions with real board feedback on the same 180 reserved starts, withholding scores from training. Stop there to split the 12,000 demonstration budget. Accept recovery independent of optimizer history if both exceed 17 first clicks, reject if neither does, otherwise defer."
+  },
+  "K05": {
+    "estimate": 59,
+    "probability": 34,
+    "reason": "Preferring a requested disc does not establish angular precision within two degrees at the midpoint.",
+    "plan": "Decide whether to add abstention to higher cosine selection. Earlier blending misses leave open whether a small angular gap signals ambiguity or poor direction estimates everywhere. Freeze the seed 34001 motion map. Supply two frames per patch with directions 120° apart and requests either midway or matching one disc. Reuse both cosine scores for forced selection and refusal at gaps of at most 4°. Keep answers hidden. Score both window arrangements across 384 placements then stop. Adopt refusal if midpoint refusal exceeds half and correct acceptance exceeds half on clear requests in both arrangements. Reject if either fails in both arrangements. Treat inconsistent results as inconclusive."
+  },
+  "K06": {
+    "estimate": 94.4,
+    "probability": 69,
+    "reason": "A long ordinary run may exceed the calibration maximum despite successful transfer between story sources.",
+    "plan": "Decide whether to use successor drift to flag spelling changes. Successful ordinary transfer leaves uncertainty about false alarms from source changes. After 6,144 G or H excerpts compare ordinary continuations with matched H continuations exchanging a and e. Compare the last 64 excerpts with older history before incorporating each excerpt into older counts. Calibrate on rows 513 through 1,024, requiring 32 consecutive scores above 1.5 times their maximum. Hide switches and spelling labels. Stop each stream at 12,288 excerpts. Require silence on ordinary streams and confirmation wholly within 128 new excerpts on swapped streams. Adopt on all 18 passes, reject repeated failures across orders, otherwise defer."
+  },
+  "K07": {
+    "estimate": 93.75,
+    "probability": 73,
+    "reason": "Dense launches should cover favorable offsets unless an extra early copy triggers a premature alarm across shared prefixes.",
+    "plan": "Decide whether to launch predictors every excerpt. Four wins in sixteen schedules may reflect lucky alignment. After 128 warmup excerpts launch each copy with 512 virtual transitions proportional to the stable table. Score both predictors before updates and expire copies after 16 excerpts. Reuse predictions to reconstruct every eighth launch and all launches, charging each schedule its active copies and predictions. Hide switches. Across sixteen cuts of the same shuffled stories append identical Shakespeare excerpts and stop after 32. Count only first alarms occurring after the switch at over 64 cumulative bits saved. Adopt dense launches above four timely alarms without additional premature alarms. Reject fewer timely alarms, otherwise defer."
+  },
+  "K08": {
+    "estimate": 88.2,
+    "probability": 83,
+    "reason": "Repeated choices among blocked or misranked imagined moves could trap an otherwise accurate planner.",
+    "plan": "Decide whether four imagined moves justify extra predictions over one. Scripted paths and legal neighbor accuracy leave blocked moves untested. Freeze identical movement and distance models. Share prefixes across 256 sequences per board and charge all extra predictions to deep planning. Compare first moves selected by earliest arrival then lowest expected distance at either horizon. Replan from real observations without legality information. Record repeated boards to expose loops. Stop each of 288 open starts at a successful supplied click or 32 decisions. Prefer depth if it solves more starts and leaves fewer looping failures. Reverse for both losses and defer on mixed evidence or ties."
+  },
+  "K09": {
+    "estimate": 90,
+    "probability": 78,
+    "reason": "An alarm delayed into Shakespeare could shift the saved average enough to lose the first returning stories.",
+    "plan": "Decide whether faster initial learning preserves familiar routing. The earlier 975 familiar wins used a forced split, confounding rate with alarm timing. Train seed 2701 at 0.001 through its adjusted-error alarm, then replay from identical initialization at 0.0001 through that same split. Save each 32-update half-life average. Thereafter score both branches before each update at 0.0001, updating only the winner and freezing inactive optimizer state. Hide source labels. After 6,144 excerpts per source score sixteen alternating story visits and stop after 32 visits. Favor faster training above 512 familiar wins and matched control with fewer than 512 Shakespeare wins. Reject below both familiar benchmarks, otherwise defer."
+  },
+  "K10": {
+    "estimate": 11.7,
+    "probability": 5,
+    "reason": "Windows spanning both regimes can cancel parent correlations, with the degree of cancellation set by timing jitter.",
+    "plan": "Decide whether fixed windows recover neighbors without regime timing. Earlier aligned windows may owe their advantage to avoiding cancellation. For seeds 30001 and 30002 record 512 balanced jittered rows with odd offset. Compare ordered recordings with shuffled copies preserving every sender and XOR outcome. Hide regimes and parent identities. Rank senders by mean absolute Pearson correlation in consecutive 32-row windows. Fit majority tables for all pairs among eight finalists and select by fewest errors. After 64 receivers per seed score exact pairs and both-parent shortlist inclusion. Keep ordered windows if both measures beat shuffled controls on both seeds. Reject consistent losses and defer otherwise."
+  },
+  "K11": {
+    "estimate": 95.6,
+    "probability": 34,
+    "reason": "A single residual command or tile error can spoil an entire film between the two tested resolutions.",
+    "plan": "Decide whether 192 pixels can replace 256 for complete sequence reconstruction. Five passes at 128 and 180 at 256 leave open whether decoding or block averaging loses detail. Freeze Wan 2.1 and encode each starting image and 32 movement frames with threefold pixel replication. Share decoded frames between block averaging and reading each center pixel. Withhold clean answers until scoring. After 180 films count perfect final eight frames requiring all 36 tiles and commands. Adopt averaging if it matches 180 passes. Reject this resolution if both readouts fall short. If only centers match, defer replacement and localize averaging errors by tile and command."
+  },
+  "K12": {
+    "estimate": 75,
+    "probability": 58,
+    "reason": "Even a useful side tile may leave the opposite command unpredictable on unseen boards.",
+    "plan": "Decide whether to use correctness feedback to choose a tile. Earlier top tile selection could reflect receiver carryover. Pair real and permuted credit with identical initial states and streams for seeds 0 and 1. Clear receiver votes before each 64-episode tile trial and after selection. Send one of two symbols before direction is known. Score movement before updates and return only one correctness bit to the sender, permuting trial credit for control. Keep the winner for 832 episodes. Freeze after sweep 16 and score both commands on 32 unseen boards per seed. Prefer real credit for higher accuracy on both seeds, reject consistent losses, otherwise defer."
+  }
+}

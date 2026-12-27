@@ -4,6 +4,8 @@ import argparse
 import json
 from pathlib import Path
 from random import Random
+import re
+import subprocess
 
 HERE = Path(__file__).resolve().parent
 CONDITIONS = ("plain", "current", "candidate")
@@ -87,23 +89,35 @@ def mapping(case, panel):
     return dict(zip(LABELS, plans, strict=True))
 
 
+def full_plan(case):
+    """Fetch the first archived version, dropping metadata and link destinations."""
+    path = case["plan"]
+    revision = load("plan_revisions.json")[case["id"]]
+    text = subprocess.check_output(["git", "show", f"{revision}:{path}"], cwd=HERE, text=True)
+    text = re.sub(r"^\*\*(Status|Date|Experiment)\*\*.*$", "", text, flags=re.M)
+    text = re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", text)
+    return text.split("\n", 1)[1]
+
+
 def review(cases, panel, half):
     answers = {author: load(f"responses/{author}.json") for author in AUTHORS}
     keys = list(cases)[half::2]
-    if panel == 2:
+    if panel in (2, 4):
         keys.reverse()
     packet = RUBRIC
     for key in keys:
         packet += f"\n{key}\n{blind(cases[key])}\n"
         for label, name in mapping(key, panel).items():
             plan = cases[key]["original"] if name == "original" else answers[name][key]["plan"]
+            if name == "original" and panel in (3, 4):
+                plan = full_plan(cases[key])
             packet += f"\n{label}. {' '.join(plan.split())}\n"
     return packet
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("stage", choices=["design", "review"])
+    parser.add_argument("stage", choices=["design", "review", "full"])
     parser.add_argument("out", type=Path)
     args = parser.parse_args()
     args.out.mkdir(parents=True, exist_ok=True)
@@ -112,6 +126,6 @@ if __name__ == "__main__":
         for n, name in enumerate(AUTHORS, 1):
             (args.out / f"task{n}.txt").write_text(design(cases, name))
     else:
-        for p in (1, 2):
+        for p in ((1, 2) if args.stage == "review" else (3, 4)):
             for half in (0, 1):
                 (args.out / f"panel{p}{half}.txt").write_text(review(cases, p, half))

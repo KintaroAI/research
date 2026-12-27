@@ -12,12 +12,15 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-[F94](llm-fundamentals/00094-dream-check/README.md) detected severe damage at 512
-updates. The [early test](OPEN_QUESTIONS.md#can-a-generated-examination-identify-a-useful-parent-early)
+[F94](llm-fundamentals/00094-dream-check/README.md) detected all eight severe losses at 512 updates.
+[F95](llm-fundamentals/00095-dream-order/README.md) missed all eight after shuffling the generated letters.
+The [early test](OPEN_QUESTIONS.md#can-a-generated-examination-identify-a-useful-parent-early)
 is still open. Prepare the [temporary branching comparison](#1-temporary-branching) at 16, 32, 64 and 128 updates.
 Include the [periodic control](DECISIONS.md#test-temporary-branches-on-a-schedule-as-well-as-on-surprise).
 Start with `./research tool temporary-branching` and `./research code "self-generated retention"`.
 Check the two- and three-predictor scoring paths before training.
+Measure each branch on both skills before return practice. All six [blind forecasts](research_tools/reasoning/README.md#what-the-averages-hide)
+got the roles of the two learners backwards in [F58](llm-fundamentals/00058-fast-opening/README.md).
 
 ## Research priorities
 

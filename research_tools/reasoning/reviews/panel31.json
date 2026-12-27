@@ -1,0 +1,314 @@
+{
+  "K02": {
+    "A": [
+      2,
+      2,
+      2,
+      2,
+      1
+    ],
+    "B": [
+      2,
+      2,
+      2,
+      1,
+      2
+    ],
+    "C": [
+      2,
+      2,
+      2,
+      1,
+      2
+    ],
+    "D": [
+      2,
+      2,
+      2,
+      1,
+      1
+    ],
+    "E": [
+      2,
+      2,
+      2,
+      1,
+      1
+    ],
+    "F": [
+      2,
+      2,
+      2,
+      1,
+      2
+    ],
+    "G": [
+      2,
+      2,
+      2,
+      1,
+      2
+    ],
+    "comment": "A specifies how to estimate errors for rarely queried rivals, but its original-stream gate allows 53 extra mistakes per run. C requires an overall gain and checks specifically when the shortcut disagrees with the target cue."
+  },
+  "K04": {
+    "A": [
+      2,
+      2,
+      2,
+      2,
+      1
+    ],
+    "B": [
+      2,
+      2,
+      2,
+      2,
+      1
+    ],
+    "C": [
+      2,
+      2,
+      2,
+      2,
+      1
+    ],
+    "D": [
+      1,
+      2,
+      2,
+      2,
+      1
+    ],
+    "E": [
+      2,
+      2,
+      2,
+      1,
+      1
+    ],
+    "F": [
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "G": [
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "comment": "C isolates the effect of optimizer history at 6,000 but ends both arms there, and even 18 successes would count as recovery. G checks the existing stream prefix and tracks acquisition through 12,000, leaving the optimizer effect unresolved."
+  },
+  "K06": {
+    "A": [
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "B": [
+      2,
+      2,
+      2,
+      1,
+      2
+    ],
+    "C": [
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "D": [
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "E": [
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "F": [
+      2,
+      1,
+      2,
+      2,
+      1
+    ],
+    "G": [
+      2,
+      2,
+      2,
+      2,
+      1
+    ],
+    "comment": "E checks passage overlap and tests order changes separately. G offers a cheaper near-miss diagnostic on the matched cases. F leaves open whether a run beginning before the swap can count as timely detection."
+  },
+  "K08": {
+    "A": [
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "B": [
+      1,
+      1,
+      2,
+      2,
+      1
+    ],
+    "C": [
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "D": [
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "E": [
+      2,
+      2,
+      2,
+      2,
+      1
+    ],
+    "F": [
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "G": [
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "comment": "B can diagnose how blocked actions contribute to failures, but the filtered arm needs information about the real next board and omits the depth comparison. F compares depths directly and inspects loops where only one planner succeeds."
+  },
+  "K10": {
+    "A": [
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "B": [
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "C": [
+      2,
+      2,
+      2,
+      1,
+      1
+    ],
+    "D": [
+      1,
+      2,
+      2,
+      1,
+      1
+    ],
+    "E": [
+      2,
+      2,
+      2,
+      2,
+      1
+    ],
+    "F": [
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "G": [
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "comment": "D compares against an informed reference, but aligning to jittered regimes can also change window lengths and sample noise. B holds the rows fixed across timing conditions and reports both pooled and shuffled baselines. F tests the narrower order effect directly."
+  },
+  "K12": {
+    "A": [
+      2,
+      2,
+      1,
+      1,
+      2
+    ],
+    "B": [
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "C": [
+      2,
+      2,
+      2,
+      1,
+      1
+    ],
+    "D": [
+      2,
+      2,
+      1,
+      1,
+      1
+    ],
+    "E": [
+      2,
+      2,
+      1,
+      1,
+      2
+    ],
+    "F": [
+      2,
+      2,
+      2,
+      1,
+      1
+    ],
+    "G": [
+      2,
+      2,
+      1,
+      1,
+      2
+    ],
+    "comment": "A isolates sender credit by permuting stored bits after the trials. F also tests receiver carryover, but leaves the permutation procedure unspecified. B averages every block assignment, reducing dependence on a single permutation with just two seeds."
+  }
+}

@@ -88,6 +88,11 @@ Use `--limit 3` with `find` or `code` to restrict the output. The default is eig
 
 ## Testing research usefulness
 
+The [blind evaluation of experiment design](reasoning/README.md) compared 72 forecasts with recorded
+outcomes and reviewed proposals against 12 historical plans. Giving reviewers the full plans changed
+which designs they preferred. [Rebuild the scores](reasoning/REPRODUCE.md) from the saved responses.
+The evaluation held the evidence constant so it could test design advice separately from search.
+
 Run `python3 -m research_tools.evaluate` from the root. It compares strict and default search on
 [fixed cases](search_cases.json). A hit means the target report or a technique citing it appeared in
 the first three results. The score counts direct reports separately. Questions with no expected report

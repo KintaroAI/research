@@ -1,0 +1,314 @@
+{
+  "K11": {
+    "A": [
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "B": [
+      2,
+      2,
+      2,
+      2,
+      1
+    ],
+    "C": [
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "D": [
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "E": [
+      2,
+      2,
+      2,
+      2,
+      1
+    ],
+    "F": [
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "G": [
+      2,
+      2,
+      2,
+      2,
+      1
+    ],
+    "comment": "D uses the 179-film cutoff implied by 99%. G locates averaging errors when only centers succeed, but its perfect-score rule can reject a passing 179-film result. C diagnoses disagreements in either direction."
+  },
+  "K09": {
+    "A": [
+      2,
+      2,
+      2,
+      2,
+      1
+    ],
+    "B": [
+      1,
+      0,
+      2,
+      1,
+      0
+    ],
+    "C": [
+      1,
+      2,
+      2,
+      2,
+      2
+    ],
+    "D": [
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "E": [
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "F": [
+      1,
+      1,
+      1,
+      2,
+      0
+    ],
+    "G": [
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "comment": "C measures the requested share and compares original-only losses, but lacks a slower run with matched split timing. D isolates rate at a common split and E also checks whether the saved branch wins indiscriminately on Shakespeare. F decides on loss, which can improve even with few saved-branch assignments."
+  },
+  "K07": {
+    "A": [
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "B": [
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "C": [
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "D": [
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "E": [
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "F": [
+      2,
+      1,
+      2,
+      1,
+      1
+    ],
+    "G": [
+      2,
+      2,
+      2,
+      2,
+      1
+    ],
+    "comment": "B and D test whether the apparent gain survives a different sparse launch phase. G checks reproduction of the original four but could accept more timely detections alongside more premature alarms. F's staged stopping could leave the requested sixteen cuts incomplete."
+  },
+  "K05": {
+    "A": [
+      2,
+      2,
+      2,
+      2,
+      1
+    ],
+    "B": [
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "C": [
+      2,
+      2,
+      2,
+      2,
+      1
+    ],
+    "D": [
+      2,
+      2,
+      2,
+      2,
+      1
+    ],
+    "E": [
+      2,
+      2,
+      2,
+      1,
+      2
+    ],
+    "F": [
+      2,
+      2,
+      2,
+      2,
+      1
+    ],
+    "G": [
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "comment": "B separates recognition from blending errors on clear requests. G tracks whether midpoint choices follow window placement. D could adopt at 51% midpoint refusal, well below 80%. E uses 80% but leaves the four tested separations unspecified."
+  },
+  "K03": {
+    "A": [
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "B": [
+      1,
+      1,
+      2,
+      1,
+      1
+    ],
+    "C": [
+      1,
+      2,
+      2,
+      2,
+      2
+    ],
+    "D": [
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "E": [
+      1,
+      2,
+      2,
+      2,
+      2
+    ],
+    "F": [
+      1,
+      2,
+      2,
+      2,
+      2
+    ],
+    "G": [
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "comment": "G and D control for lost command supervision by masking the same positions in both arms. F leaves that confound but checks whether simply copying unchanged boards hurts moving commands. C and E can separate retained predictions from recovered ones."
+  },
+  "K01": {
+    "A": [
+      2,
+      1,
+      2,
+      1,
+      1
+    ],
+    "B": [
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "C": [
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "D": [
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "E": [
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "F": [
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "G": [
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "comment": "E explicitly distinguishes pruning from histories already absent in the full tree and counts repeats. F also quantifies the loss in predictive accuracy at each match length. A checks cutoff minimality but leaves the pooled strict-shortening count implicit and adds neural comparisons requiring extra model state."
+  }
+}

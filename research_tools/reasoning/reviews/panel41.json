@@ -1,0 +1,314 @@
+{
+  "K12": {
+    "A": [
+      2,
+      2,
+      1,
+      1,
+      2
+    ],
+    "B": [
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "C": [
+      2,
+      2,
+      2,
+      1,
+      1
+    ],
+    "D": [
+      2,
+      2,
+      2,
+      1,
+      1
+    ],
+    "E": [
+      1,
+      2,
+      1,
+      1,
+      1
+    ],
+    "F": [
+      2,
+      2,
+      1,
+      1,
+      2
+    ],
+    "G": [
+      2,
+      2,
+      1,
+      1,
+      2
+    ],
+    "comment": "A isolates credit by preserving receiver updates. D also checks continuous votes, but leaves the permutation and handling of mixed outcomes open. B averages all stream assignments and tests whether predictions depend on the requested wall."
+  },
+  "K10": {
+    "A": [
+      1,
+      2,
+      2,
+      1,
+      1
+    ],
+    "B": [
+      2,
+      2,
+      2,
+      1,
+      2
+    ],
+    "C": [
+      2,
+      2,
+      2,
+      1,
+      2
+    ],
+    "D": [
+      2,
+      2,
+      2,
+      1,
+      1
+    ],
+    "E": [
+      2,
+      2,
+      2,
+      1,
+      2
+    ],
+    "F": [
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "G": [
+      2,
+      2,
+      2,
+      1,
+      1
+    ],
+    "comment": "A benchmarks against known boundaries, but variable aligned lengths also change correlation noise. C isolates ordering with a joint shuffle. F adds pooled and persistence comparisons and specifies how to handle constant windows."
+  },
+  "K08": {
+    "A": [
+      1,
+      2,
+      2,
+      1,
+      1
+    ],
+    "B": [
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "C": [
+      2,
+      2,
+      2,
+      1,
+      2
+    ],
+    "D": [
+      2,
+      2,
+      2,
+      1,
+      2
+    ],
+    "E": [
+      2,
+      2,
+      2,
+      1,
+      1
+    ],
+    "F": [
+      2,
+      2,
+      2,
+      1,
+      2
+    ],
+    "G": [
+      2,
+      2,
+      2,
+      1,
+      2
+    ],
+    "comment": "A tests whether a first-move legality filter prevents stalls but omits the horizon comparison. G compares paired solves and cycles directly. B also fixes arrival and tie rules and checks impossible arrival predictions far from the goal."
+  },
+  "K06": {
+    "A": [
+      2,
+      2,
+      2,
+      1,
+      2
+    ],
+    "B": [
+      2,
+      2,
+      2,
+      1,
+      2
+    ],
+    "C": [
+      2,
+      2,
+      2,
+      1,
+      2
+    ],
+    "D": [
+      2,
+      1,
+      2,
+      1,
+      2
+    ],
+    "E": [
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "F": [
+      2,
+      2,
+      2,
+      1,
+      2
+    ],
+    "G": [
+      2,
+      2,
+      2,
+      1,
+      2
+    ],
+    "comment": "C retains matched traces that distinguish late detections from false alarms. D leaves runs crossing the switch ambiguous. E identifies the exact detector, checks passage overlap and tests order changes separately from the 18 cases."
+  },
+  "K04": {
+    "A": [
+      2,
+      2,
+      2,
+      2,
+      1
+    ],
+    "B": [
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "C": [
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "D": [
+      2,
+      2,
+      2,
+      2,
+      1
+    ],
+    "E": [
+      1,
+      2,
+      2,
+      2,
+      1
+    ],
+    "F": [
+      1,
+      2,
+      2,
+      2,
+      1
+    ],
+    "G": [
+      1,
+      2,
+      2,
+      1,
+      1
+    ],
+    "comment": "D isolates optimizer effects and distinguishes arrival from click failures at 6,000. C preserves the full return trajectory and limits claims to observed threshold crossings. F cannot attribute a small gain over 17 to prior cursor practice from optimizer controls alone."
+  },
+  "K02": {
+    "A": [
+      2,
+      2,
+      2,
+      1,
+      1
+    ],
+    "B": [
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "C": [
+      2,
+      2,
+      2,
+      1,
+      1
+    ],
+    "D": [
+      2,
+      2,
+      2,
+      1,
+      2
+    ],
+    "E": [
+      2,
+      2,
+      2,
+      1,
+      2
+    ],
+    "F": [
+      2,
+      2,
+      2,
+      1,
+      2
+    ],
+    "G": [
+      2,
+      2,
+      2,
+      1,
+      2
+    ],
+    "comment": "E tests shortcut reliance directly on conflicting orders, while G checks robustness to feedback noise. B specifies the error estimator and rotation cursor behavior needed to reproduce which challengers receive trials."
+  }
+}

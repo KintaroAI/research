@@ -1,0 +1,314 @@
+{
+  "K01": {
+    "A": [
+      2,
+      1,
+      2,
+      1,
+      1
+    ],
+    "B": [
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "C": [
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "D": [
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "E": [
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "F": [
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "G": [
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "comment": "D makes the denominator and strict loss of history easy to audit by pooling repeated targets. A checks the cutoff boundary more explicitly, but adds a dependency on frozen neural pairs and bases its decision on prediction cost without specifying the pooled shortening fraction."
+  },
+  "K03": {
+    "A": [
+      1,
+      2,
+      2,
+      2,
+      2
+    ],
+    "B": [
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "C": [
+      1,
+      2,
+      2,
+      2,
+      2
+    ],
+    "D": [
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "E": [
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "F": [
+      1,
+      2,
+      2,
+      2,
+      2
+    ],
+    "G": [
+      1,
+      1,
+      2,
+      1,
+      1
+    ],
+    "comment": "B and E mask the same greedy targets to isolate exploration from reduced supervision. A and C leave that confound but use paired attempts to distinguish preserving old successes from correcting earlier misses. G checks resume state carefully but makes retention depend on both models and navigation scores."
+  },
+  "K05": {
+    "A": [
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "B": [
+      2,
+      2,
+      2,
+      2,
+      1
+    ],
+    "C": [
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "D": [
+      2,
+      2,
+      2,
+      2,
+      1
+    ],
+    "E": [
+      1,
+      1,
+      2,
+      1,
+      1
+    ],
+    "F": [
+      2,
+      2,
+      2,
+      2,
+      1
+    ],
+    "G": [
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "comment": "C tests both clear directions and separates blending errors from recognition errors. G tracks whether a confident midpoint choice follows a window. B could endorse a margin that declines nearly every clear request if the few accepted choices are mostly correct. E adds useful perturbations but leaves the exact midpoint sample and separations unspecified."
+  },
+  "K07": {
+    "A": [
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "B": [
+      2,
+      2,
+      2,
+      1,
+      1
+    ],
+    "C": [
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "D": [
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "E": [
+      2,
+      2,
+      2,
+      2,
+      1
+    ],
+    "F": [
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "G": [
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "comment": "F checks all eight sparse phases and vetoes gains with more premature alarms. E explicitly verifies the historical four but could accept a higher timely count alongside extra premature alarms. B tests generalization, though a failed first stage could prevent measuring the sixteen requested cuts."
+  },
+  "K09": {
+    "A": [
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "B": [
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "C": [
+      1,
+      1,
+      2,
+      1,
+      1
+    ],
+    "D": [
+      1,
+      2,
+      2,
+      2,
+      1
+    ],
+    "E": [
+      1,
+      1,
+      2,
+      2,
+      1
+    ],
+    "F": [
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "G": [
+      1,
+      2,
+      2,
+      2,
+      2
+    ],
+    "comment": "B and F hold split time fixed across rates, while D allows the alarm position to vary with rate. G measures the requested share and compares competitive with original-only learning, but cannot isolate the rate effect. E compares loss without specifying a count of assignments."
+  },
+  "K11": {
+    "A": [
+      2,
+      2,
+      2,
+      2,
+      1
+    ],
+    "B": [
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "C": [
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "D": [
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "E": [
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "F": [
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "G": [
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "comment": "E can localize the first disagreement between two readouts on identical decodes. F gives a fuller picture of repeated frame errors but cannot attribute them to averaging. A gives overlapping instructions when the average passes and the center fails. C explicitly distinguishes one failure from an exact match to 256."
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "K01": {
+    "estimate": 58,
+    "probability": 66,
+    "reason": "The share of targets with a rare longest match may differ sharply between the four tests.",
+    "plan": "Train the pooled suffix tree once on Shakespeare and GPT-4 TinyStories through length eight. Measure packed bytes for every candidate frequency cutoff until the first that fits one tenth of full storage, retaining complete successor lists. Build the deepest complete tree that fits too. Score all three trees at positions 8 through 128 on the same four tests. For each target record the full match length and training frequency, each shorter match length, and each model’s prediction cost in bits. Report the fraction shortened and paired change in bits per character by test and full match length. Pool by target count, preserving repetitions."
+  },
+  "K02": {
+    "estimate": 90,
+    "probability": 69,
+    "reason": "The initial E/F correlation could give a misleading rival enough early wins to keep receiving challenges.",
+    "plan": "Run rotation and the even-turn priority rule on identical scenes for seeds 0 and 1, each with clean feedback and the same 18 flips across policies. Keep eight pair messages and one correctness bit per scene. Prioritize a top rival only when its estimated accuracy lead reaches 1/16. Score deployed answers against true targets before updating. Separate the 1,280 biased scenes from the 512 uniform scenes and plot paired cumulative mistakes from the switch. Count priority interventions and record whether they favor E/F or A/B. Report total accuracy and each run’s change in mistakes to distinguish quicker adaptation from gains during the initial bias."
+  },
+  "K03": {
+    "estimate": 69,
+    "probability": 77,
+    "reason": "Random directions may rarely expose the internal walls that greedy play stops visiting.",
+    "plan": "Resume the moving teacher and student together at 12,000 decisions. Use the existing greedy continuation for comparison. In each of four further 12,000-decision blocks, impose uniform directions at 600 positions selected using seed 48101. Learn from observed transitions while excluding imposed commands from supervised targets. Log internal wall encounters separately for imposed and greedy commands. At each block boundary freeze a copy of the student and test all five commands on all 288 starting boards without exploration. Track exact board predictions on the 387 internal wall attempts. At 60,000 compare which initially correct attempts each continuation retained and which initially missed attempts each recovered."
+  },
+  "K04": {
+    "estimate": 82.2,
+    "probability": 56,
+    "reason": "The zero score after 500 demonstrations gives little information about when previously learned clicks will return.",
+    "plan": "Continue the cursor return stream from 500 to 12,000 demonstrations with seed 42203 and optimizer state intact. Save checkpoints at 1,000, 2,000, 4,000, 6,000, 9,000 and 12,000 total return demonstrations. Freeze each checkpoint and replay all 180 reserved starts with real board changes and a limit of 12 decisions. Record the first time the cursor reaches the target and whether a successful click follows within the limit. Count starts that never reach the target separately from those that reach it without clicking. Compare first-target success at 6,000 demonstrations with first exposure and track later reversals of success on the same starts."
+  },
+  "K05": {
+    "estimate": 53,
+    "probability": 30,
+    "reason": "Small placement-dependent motion errors could push an otherwise centered request outside the narrow angular margin.",
+    "plan": "Freeze the motion map from seed 34001. At each of 384 placements show both window arrangements with directions separated by 120°. Use the same two observed frames per patch for a midpoint request and requests matching each candidate direction. Record both angular distances, their signed difference and the higher cosine choice. Apply the 4° refusal margin to those same scores. Report midpoint refusals, refusals on matching requests and wrong choices among accepted matching requests. Pair placements across window arrangements and check whether swapping windows reverses the signed difference. Compare chosen and blended positions on matching requests to separate recognition errors from errors introduced by blending."
+  },
+  "K06": {
+    "estimate": 94.44,
+    "probability": 74,
+    "reason": "The exchanged spellings may raise scores too slowly to complete a confirming run within 128 excerpts.",
+    "plan": "For document order and shuffle pairs 2702/2703 and 3002/3003, match each initial 6,144-excerpt history to its three continuations of equal length. Use both story sources unchanged as continuations and add the corresponding H continuation with a and e exchanged. Fix each threshold at 1.5 times the maximum score on rows 513 through 1,024. Compare recent 64-excerpt successor distributions with older history and log every run above threshold. Require silence on unchanged spellings and the first 32-score confirming run wholly within 128 new excerpts on exchanged spellings. Report all 18 outcomes alongside paired H score traces and first alarm times to distinguish delays from false alarms."
+  },
+  "K07": {
+    "estimate": 100,
+    "probability": 84,
+    "reason": "Checking every launch phase could introduce a premature alarm shared by many nearly identical story prefixes.",
+    "plan": "Shuffle GPT-4 TinyStories with seed 2752 and Shakespeare with 2751. After 128 warmup excerpts, launch a copy at every excerpt with 512 virtual transitions distributed like the stable table. Record each copy’s cumulative bit savings through 16 excerpts, including the first crossing above 64 bits. Reuse the common story prefix for cuts removing zero through fifteen excerpts from 6,144 and append the same 32 Shakespeare excerpts each time. From the launch records reconstruct first alarms for every eighth launch at each possible phase and for all launches together. Count premature alarms separately from misses and identify which launch offsets rescue timely detections."
+  },
+  "K08": {
+    "estimate": 78.1,
+    "probability": 85,
+    "reason": "A low predicted distance at a blocked move could make the planner repeat that move indefinitely.",
+    "plan": "Run frozen one-step and four-step planners from each of the same 288 maze starts. For four steps enumerate all 256 direction sequences, retaining blocked moves. Choose earliest imagined arrival or lowest expected remaining distance, execute the first move and replan from the observed image. Allow 32 decisions including the supplied click on overlap. Record success, decisions used, repeated real boards and discrepancies between imagined and observed first steps. For each start solved by only one planner, inspect the first differing choice and whether the unsuccessful planner subsequently cycles. Report paired wins and losses alongside the fraction solved by each planning depth."
+  },
+  "K09": {
+    "estimate": 88,
+    "probability": 79,
+    "reason": "A late alarm could let the faster learner overwrite story knowledge before the average is saved.",
+    "plan": "Train seed 2701 on 6,144 GPT-4 TinyStories excerpts then 6,144 Shakespeare excerpts, using 128 targets each. Use rate 0.001 until the adjusted-error alarm, save the average with a 32-update half-life there and reduce the rate to 0.0001. Fork identical states for original-only and competitive updating. Replay the same 32 alternating returns of 64 excerpts. Before updating either competitor record both prediction errors and the selected branch. Report the saved average’s share of the 1,024 story updates by visit and compare return errors with original-only updating. Contrast the first excerpt of each visit with later excerpts to distinguish immediate preference from adaptation within visits."
+  },
+  "K10": {
+    "estimate": 24.2,
+    "probability": 14,
+    "reason": "The amount of regime imbalance left inside each fixed window determines how much parental correlation survives.",
+    "plan": "Generate ordered balanced recordings of 512 rows for seeds 30001 and 30002 with jittered runs averaging 16 rows and an odd phase offset. Rank senders for every XOR receiver by pooled correlation, mean absolute Pearson correlation in consecutive 32-row windows and persistence of agreement. Give each ranking eight shortlist places and use the same majority table to select the least erroneous pair. Record the ranks of both true parents, whether both make the shortlist and whether the final pair is exact. After selection, measure regime imbalance within windows and compare parental correlations across imbalance levels. Report shortlist failures and pair selection failures separately across 128 receivers."
+  },
+  "K11": {
+    "estimate": 86.1,
+    "probability": 20,
+    "reason": "At three pixels per original pixel, a few spatial alignments might still produce recurring command errors.",
+    "plan": "Render the same 180 clean cursor films at 192 × 192 by expanding each original pixel into a 3 × 3 square. Pass the starting image and all 32 movement frames through frozen Wan 2.1 once per film. Average decoded blocks onto the original grid. For each of the last eight frames record which of the 36 tiles fail and whether the command fails. Count a film only when every check passes. Compare the complete film count with the existing 128 and 256 results. Tabulate failures by frame, tile location and command, separating isolated errors from repeated failures within a film."
+  },
+  "K12": {
+    "estimate": 75,
+    "probability": 69,
+    "reason": "A useful tile may still leave the opposite command ambiguous on the unseen boards.",
+    "plan": "For each seed, 0 and 1, replay identical boards and commands across real and permuted credit with fresh and continuous receiver votes. Give the sender two symbols and test left, right and top inputs separately for 64 episodes each. Supply one correctness bit per trial and keep the highest scoring input for 832 more episodes. In fresh runs clear votes before every trial block and again after selection. Record candidate scores, selected tile and symbol use. After sweep 16 freeze both participants and test both commands on 32 unseen boards per seed. Report accuracy by command and selected tile alongside pooled accuracy for each condition."
+  }
+}

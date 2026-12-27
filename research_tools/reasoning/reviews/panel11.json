@@ -1,0 +1,314 @@
+{
+  "K02": {
+    "A": [
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "B": [
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "C": [
+      2,
+      2,
+      2,
+      2,
+      1
+    ],
+    "D": [
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "E": [
+      2,
+      2,
+      2,
+      2,
+      1
+    ],
+    "F": [
+      1,
+      1,
+      2,
+      1,
+      0
+    ],
+    "G": [
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "comment": "A tests the shortcut directly on conflicting uniform orders. D instead requires gains under both feedback conditions, so it could accept early gains that vanish after the switch. F allows extra mistakes even though the forecast hinges on beating rotation."
+  },
+  "K04": {
+    "A": [
+      2,
+      2,
+      2,
+      1,
+      1
+    ],
+    "B": [
+      2,
+      2,
+      2,
+      1,
+      2
+    ],
+    "C": [
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "D": [
+      2,
+      2,
+      2,
+      1,
+      1
+    ],
+    "E": [
+      2,
+      2,
+      2,
+      1,
+      1
+    ],
+    "F": [
+      2,
+      2,
+      2,
+      1,
+      1
+    ],
+    "G": [
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "comment": "G preserves the full return trajectory and distinguishes reaching from clicking. B adds a matched optimizer reset but ends both arms at 6,000. E keeps the later check at the cost of another full training run. A and D would count even one more success than 17 as robust savings."
+  },
+  "K06": {
+    "A": [
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "B": [
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "C": [
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "D": [
+      2,
+      1,
+      2,
+      2,
+      2
+    ],
+    "E": [
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "F": [
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "G": [
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "comment": "E records paired traces and explicitly requires the first confirming run to lie wholly inside the new rows. D hides the switch well but leaves boundary-spanning runs ambiguous. C checks presentation order separately, which helps qualify generalization beyond the 18 scored cases."
+  },
+  "K08": {
+    "A": [
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "B": [
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "C": [
+      1,
+      2,
+      2,
+      2,
+      2
+    ],
+    "D": [
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "E": [
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "F": [
+      2,
+      2,
+      2,
+      2,
+      1
+    ],
+    "G": [
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "comment": "G compares horizons and traces disagreements to cycles. C directly tests the effect of blocked moves with a privileged control but cannot estimate the gain from depth. F could miss an improvement made entirely through longer successful routes."
+  },
+  "K10": {
+    "A": [
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "B": [
+      1,
+      2,
+      2,
+      1,
+      1
+    ],
+    "C": [
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "D": [
+      2,
+      2,
+      2,
+      1,
+      1
+    ],
+    "E": [
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "F": [
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "G": [
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "comment": "F holds selection fixed across all three requested rankings and measures regime mixing after fitting. C sacrifices the persistence comparison for a joint shuffle and a second window length. B leaves aligned window lengths unclear, so sample size could explain differences from the oracle."
+  },
+  "K12": {
+    "A": [
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "B": [
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "C": [
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "D": [
+      2,
+      1,
+      2,
+      1,
+      1
+    ],
+    "E": [
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "F": [
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "G": [
+      2,
+      2,
+      1,
+      2,
+      1
+    ],
+    "comment": "F isolates selection by permuting stored credit while preserving receiver updates. C also tests continuous votes and compares outcomes when tile choice stays fixed. G infers receiver learning from equal selection counts, which can conceal different tile choices on individual seeds."
+  }
+}

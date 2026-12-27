@@ -1,0 +1,74 @@
+{
+  "K12": {
+    "estimate": 78.125,
+    "probability": 68,
+    "reason": "A left or right tile may say little about the outcome of the opposite command.",
+    "plan": "Decide whether to use movement feedback to select a tile when the top tile can displace wall information. Compare real credit with the same bits permuted across all three trial blocks to control for differences in tile usefulness alone. For seeds 0 and 1, match initial weights, boards, commands and symbol budgets. Clear receiver votes before each block of 64 episodes and again before the selected tile receives 832 episodes. Score before revealing correctness and withhold commands from the sender. Stop after sweep 16. Require higher frozen accuracy on both seeds across both commands on 32 unseen boards each. Treat ties or conflicting seed results as inconclusive."
+  },
+  "K11": {
+    "estimate": 96.67,
+    "probability": 44,
+    "reason": "Small decoding errors at the intermediate scale could invalidate many films under the joint criterion.",
+    "plan": "Decide whether 192 pixels can replace 256 for complete sequence reconstruction given the steep improvement above 128. Run the frozen autoencoder once on each of the same 180 clean films, supplying the initial image and all 32 movement frames at triple pixel scale. Compare averaged blocks with center pixels from identical decodes to check whether spatial averaging conceals errors. Reserve tile and command truth for evaluation. Stop after all films and require the averaged readout to match the previous 180 perfect films across the final eight frames. Treat one failure as inconclusive for practical equivalence and more failures as grounds to retain 256."
+  },
+  "K10": {
+    "estimate": 32.03,
+    "probability": 13,
+    "reason": "The unspecified jitter controls how often a window retains enough density imbalance to reveal both parents.",
+    "plan": "Decide whether fixed windows recover neighbors without observing the density changes used in earlier work. Compare mean absolute correlations in consecutive 32-row windows against the same procedure after jointly shuffling sender and receiver rows to control for chance correlations in short samples. Use identical 512-row recordings for both arms on seeds 30001 and 30002. Conceal regime boundaries and wiring. Shortlist eight senders and fit the same majority tables to rank pairs by error in both arms. Freeze rankings before revealing wiring. Stop after 64 receivers per seed. Require more exact pairs on both seeds for evidence of temporal information. Treat split results as inconclusive."
+  },
+  "K09": {
+    "estimate": 91.41,
+    "probability": 79,
+    "reason": "A faster initial rate may leave the average better or worse than the original when competition starts.",
+    "plan": "Decide whether faster initial training changes familiar branch assignment independently of the earlier forced split. Compare rates 0.001 and 0.0001 from identical seed 2701 weights on the same stories then Shakespeare stream. Use the faster run’s adjusted-error alarm to trigger both splits simultaneously without giving learners source labels. Save each 32-update average with identical optimizer initialization rules and continue at 0.0001. Score both branches before every update, training only the winner and freezing inactive optimizer state. Stop after 32 alternating visits. Compare saved branch shares across 1,024 story returns. Require a difference exceeding one 64-excerpt visit to infer a directional effect. Call smaller differences inconclusive."
+  },
+  "K08": {
+    "estimate": 84.03,
+    "probability": 89,
+    "reason": "Repeatedly choosing the same blocked move could strand the planner despite accurate simulated boards.",
+    "plan": "Decide whether four imagined steps improve navigation when the earlier distance test excluded blocked moves. Compare one and four steps from identical frozen weights on all 288 open starts. Allow every direction and use identical tie resolution, arrival priority and distance scoring. Reuse shared prefixes among the 256 sequences and record model calls separately to quantify extra computation. Execute the first choice on the real board and replan. Supply the click on overlap. Log repeated blocked choices to check whether apparent gains simply avoid stalls. Stop each start at success or 32 decisions. Require a positive lower 95% confidence bound on paired solve gains, otherwise report uncertainty."
+  },
+  "K07": {
+    "estimate": 100,
+    "probability": 84,
+    "reason": "Denser launches cover every switch phase but also give more predictors opportunities to alarm prematurely.",
+    "plan": "Decide whether launch frequency explains why only four shifted switches were detected. Run the dense detector once per cut and separately track alarms from every eighth launch within it, sharing the stable table and scoring work. Use shuffled streams with seeds 2752 and 2751 and all sixteen cuts, keeping switches hidden. After 128 warmup excerpts initialize each copy with 512 virtual transitions, score before updating, and retire it after 16 excerpts. Record first alarms above 64 cumulative bits including premature alarms. Stop after 32 new excerpts. Require more than four timely schedules with the sparse control reproducing four. Treat control mismatch as inconclusive."
+  },
+  "K06": {
+    "estimate": 100,
+    "probability": 71,
+    "reason": "Natural shifts in successor frequencies may sustain a false alarm even if the spelling changes stand out.",
+    "plan": "Decide whether the detector can signal spelling changes without interrupting ordinary story transfer. Pair each swapped continuation with its unchanged counterpart to isolate spelling from source and order effects. Replay all six streams in document order and both shuffle pairs, sharing identical prefix states. Expose only successive excerpts to the detector. Compare the recent 64 excerpts with older history and fix the threshold at 1.5 times the calibration maximum on rows 513 through 1,024. Require 32 consecutive exceedances. Stop after 12,288 excerpts. Count cases meeting silence or timely detection within 128 new excerpts. Require all 18 successes for adoption and treat order-dependent outcomes as inconclusive."
+  },
+  "K05": {
+    "estimate": 66.67,
+    "probability": 36,
+    "reason": "Small direction errors can push a true midpoint outside the narrow angular margin.",
+    "plan": "Decide whether a four-degree margin identifies ambiguous motion without simply suppressing difficult choices. Compare midpoint requests with requests matching one observed direction on identical pairs separated by 120 degrees. Reuse the frozen seed 34001 map and the same two frames per patch across 384 placements and both window arrangements. Share cosine calculations between forced choice and refusal scoring. Show each motion example and withhold its ambiguity label until decisions are recorded. Stop after both arrangements. Require more refusals on midpoints than on matched directions in each arrangement while retaining more correct than incorrect choices on matched requests. Treat disagreement between arrangements as inconclusive evidence."
+  },
+  "K04": {
+    "estimate": 46.11,
+    "probability": 30,
+    "reason": "Zero successes after 500 demonstrations give little indication of how much earlier cursor learning survived.",
+    "plan": "Decide whether previous cursor training accelerates recovery after the two intervening games. Test whether retained optimizer state explains any advantage by comparing intact and reset optimizers from the same returning weights. Feed both the identical seed 42203 demonstration sequence from the start of return, scoring actions before updates. Split the 12,000 demonstration budget equally. Freeze each model after 500 and 6,000 demonstrations and evaluate the same 180 reserved starts with real board feedback and a 12-decision limit. Stop there. Require both arms to exceed the original 17 first clicks at 6,000 for recovery robust to optimizer choice. Treat a split result as inconclusive about retained skills."
+  },
+  "K03": {
+    "estimate": 65.12,
+    "probability": 73,
+    "reason": "The random commands may produce too few internal wall contacts to offset continued greedy training.",
+    "plan": "Decide whether occasional uniform commands prevent the loss of collision prediction seen during continued greedy play. Resume identical student and teacher weights and optimizer states at 12,000 decisions. At the same 600 positions per block from seed 48101, execute random directions in one arm and greedy directions in the other. Exclude those positions from command supervision in both arms to isolate exploration from reduced supervision. Learn from resulting observations only after predictions. Stop after four more blocks. Freeze students and test all five commands on 288 starts. Require more exact internal wall predictions than both the matched control and the earlier 200 of 387. Treat ties as inconclusive."
+  },
+  "K02": {
+    "estimate": 91.95,
+    "probability": 83,
+    "reason": "Noisy feedback could keep an initially favored rival in contention after the order bias disappears.",
+    "plan": "Decide whether error-based priority improves on rotation when marker order becomes less informative. Compare the two policies on identical initial states and scenes for seeds 0 and 1 with clean feedback and the same 18 flip locations. Change only even-turn selection when the leading rival has at least a 1/16 advantage. Preserve eight pair messages per scene. Record each deployed answer against hidden truth before returning one correctness bit. Withhold the schedule change from learners. Count mistakes after 1,280 and 1,792 scenes to expose dependence on early order bias. Require fewer than rotation’s 628 total mistakes with improvement under both feedback conditions. Treat conflicting directions as inconclusive."
+  },
+  "K01": {
+    "estimate": 47.5,
+    "probability": 43,
+    "reason": "The byte savings may come mostly from rare contexts that seldom recur in the four tests.",
+    "plan": "Decide whether frequency pruning preserves more usable history than a uniform depth limit at equal storage. Build both alternatives from one pooled training tree, selecting the smallest fitting integer cutoff and deepest fitting complete depth using packed bytes alone. Keep all successors for surviving contexts. Freeze all three trees and supply identical preceding characters before scoring each target. Use full-tree matches as the reference to separate pruning losses from unseen histories. Count strict shortenings at positions 8 through 128, including repeats. Stop after 185,856 targets. Prefer pruning if it shortens fewer matches on both original and later test groups. Treat disagreement as inconclusive."
+  }
+}

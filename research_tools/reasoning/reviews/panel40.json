@@ -1,0 +1,314 @@
+{
+  "K11": {
+    "A": [
+      2,
+      2,
+      2,
+      2,
+      1
+    ],
+    "B": [
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "C": [
+      2,
+      2,
+      2,
+      2,
+      1
+    ],
+    "D": [
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "E": [
+      2,
+      2,
+      1,
+      2,
+      2
+    ],
+    "F": [
+      2,
+      2,
+      2,
+      2,
+      1
+    ],
+    "G": [
+      2,
+      2,
+      2,
+      2,
+      1
+    ],
+    "comment": "D uses the one-failure allowance and a paired center-pixel check. C can reject 179 passes even though that clears 99%. E localizes repeated errors but cannot tell whether changing the readout would rescue them."
+  },
+  "K09": {
+    "A": [
+      2,
+      2,
+      2,
+      1,
+      2
+    ],
+    "B": [
+      1,
+      2,
+      2,
+      2,
+      1
+    ],
+    "C": [
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "D": [
+      1,
+      1,
+      1,
+      2,
+      1
+    ],
+    "E": [
+      2,
+      2,
+      2,
+      2,
+      1
+    ],
+    "F": [
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "G": [
+      1,
+      2,
+      2,
+      1,
+      1
+    ],
+    "comment": "C holds split time fixed to isolate the rate effect. F directly compares both requested update rules and separates immediate routing from adaptation, though it lacks C’s slow-rate control. D substitutes best loss for assignment share. B’s stops could leave the return share unobserved."
+  },
+  "K07": {
+    "A": [
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "B": [
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "C": [
+      2,
+      2,
+      2,
+      2,
+      1
+    ],
+    "D": [
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "E": [
+      2,
+      2,
+      2,
+      2,
+      1
+    ],
+    "F": [
+      2,
+      1,
+      2,
+      1,
+      1
+    ],
+    "G": [
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "comment": "B tests all sparse alignments and explicitly checks for added premature alarms. C verifies the four-hit baseline but could accept extra early alarms. E checks the implementation independently, yet an earlier failed stage could skip the requested cuts."
+  },
+  "K05": {
+    "A": [
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "B": [
+      1,
+      2,
+      2,
+      2,
+      1
+    ],
+    "C": [
+      1,
+      2,
+      2,
+      2,
+      1
+    ],
+    "D": [
+      2,
+      2,
+      2,
+      2,
+      1
+    ],
+    "E": [
+      1,
+      2,
+      2,
+      1,
+      1
+    ],
+    "F": [
+      1,
+      2,
+      2,
+      2,
+      1
+    ],
+    "G": [
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "comment": "A checks 80% midpoint refusal alongside clean coverage and replays blending. G separates blend errors from choice errors with paired swaps. B’s majority rule could endorse refusal well below 80%, and C could pass despite very few accepted clear requests."
+  },
+  "K03": {
+    "A": [
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "B": [
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "C": [
+      1,
+      2,
+      2,
+      2,
+      2
+    ],
+    "D": [
+      1,
+      2,
+      2,
+      2,
+      1
+    ],
+    "E": [
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "F": [
+      1,
+      2,
+      2,
+      2,
+      1
+    ],
+    "G": [
+      1,
+      2,
+      2,
+      2,
+      2
+    ],
+    "comment": "B and E match the supervision mask to isolate random action exposure. G checks the executed commands and navigation costs more thoroughly, but its archived greedy comparator leaves masking as an alternative explanation. D and F separate retained from recovered cases."
+  },
+  "K01": {
+    "A": [
+      2,
+      2,
+      2,
+      2,
+      1
+    ],
+    "B": [
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "C": [
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "D": [
+      2,
+      2,
+      2,
+      2,
+      1
+    ],
+    "E": [
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "F": [
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "G": [
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "comment": "F directly distinguishes lost matches from unseen histories. G also specifies how to decide when context retention and prediction loss disagree. A counts shorter histories but bases its decision solely on bits. E makes the pooled denominator especially clear."
+  }
+}

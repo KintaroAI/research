@@ -1,0 +1,314 @@
+{
+  "K12": {
+    "A": [
+      2,
+      1,
+      2,
+      1,
+      1
+    ],
+    "B": [
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "C": [
+      1,
+      1,
+      2,
+      1,
+      1
+    ],
+    "D": [
+      2,
+      1,
+      2,
+      2,
+      1
+    ],
+    "E": [
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "F": [
+      2,
+      1,
+      2,
+      2,
+      2
+    ],
+    "G": [
+      2,
+      1,
+      2,
+      2,
+      1
+    ],
+    "comment": "B explicitly hides the command and shuffles credit across blocks. G also measures the effect of carrying votes forward, but leaves command visibility and how to weigh conflicting results unclear."
+  },
+  "K10": {
+    "A": [
+      2,
+      2,
+      2,
+      1,
+      2
+    ],
+    "B": [
+      2,
+      2,
+      2,
+      2,
+      1
+    ],
+    "C": [
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "D": [
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "E": [
+      2,
+      2,
+      2,
+      2,
+      1
+    ],
+    "F": [
+      2,
+      2,
+      2,
+      2,
+      1
+    ],
+    "G": [
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "comment": "E compares all three rankings and diagnoses cancellation by window imbalance. C directly tests whether order helps by shuffling intact rows and specifies how to interpret a split across seeds. B could accept two equally poor recovery rates."
+  },
+  "K08": {
+    "A": [
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "B": [
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "C": [
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "D": [
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "E": [
+      2,
+      2,
+      2,
+      2,
+      1
+    ],
+    "F": [
+      2,
+      2,
+      2,
+      1,
+      1
+    ],
+    "G": [
+      1,
+      2,
+      2,
+      2,
+      1
+    ],
+    "comment": "B pairs the two horizons and inspects cycles on discordant starts. G directly tests whether blocked first moves cause failures but cannot estimate the gain from extra depth. F could reject improved completion solely because longer routes were needed."
+  },
+  "K06": {
+    "A": [
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "B": [
+      2,
+      1,
+      2,
+      2,
+      2
+    ],
+    "C": [
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "D": [
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "E": [
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "F": [
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "G": [
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "comment": "F separates delayed confirmations from false alarms using paired traces and explicit first-run timing. B has a clear adoption rule but leaves open whether a run straddling the switch qualifies. E also exposes near misses on unchanged text."
+  },
+  "K04": {
+    "A": [
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "B": [
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "C": [
+      2,
+      2,
+      2,
+      1,
+      2
+    ],
+    "D": [
+      2,
+      2,
+      2,
+      1,
+      2
+    ],
+    "E": [
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "F": [
+      2,
+      2,
+      2,
+      2,
+      1
+    ],
+    "G": [
+      2,
+      2,
+      2,
+      2,
+      1
+    ],
+    "comment": "A preserves the full return trajectory and distinguishes reaching from clicking. E sacrifices later checks to isolate optimizer carryover at 6,000. C obtains both comparisons at roughly twice the training cost. G gives no reason why the first-exposure total should define a meaningful gap between optimizers."
+  },
+  "K02": {
+    "A": [
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "B": [
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "C": [
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "D": [
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "E": [
+      2,
+      2,
+      2,
+      2,
+      1
+    ],
+    "F": [
+      2,
+      2,
+      2,
+      2,
+      1
+    ],
+    "G": [
+      1,
+      1,
+      2,
+      1,
+      1
+    ],
+    "comment": "C asks whether gains survive noisy feedback. D tests shortcut reliance specifically on contradictory uniform scenes. F provides finer diagnostics across both periods but leaves the decision open if aggregate and contradiction errors move in opposite directions."
+  }
+}
