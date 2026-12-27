@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>F00054 · Is a second Transformer worth keeping?</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#172c3d;--gray:#4c6273;--line:#d5dfe4;--teal:#036653;--blue:#155896;--rose:#933d28;--wash:#eff5f6}
+body{background:#eff1ef;color:var(--ink);margin:0;font:16px/1.46 system-ui,sans-serif}
+main{max-width:1080px;margin:auto;padding:26px 16px}
+h1{font:normal clamp(2.1rem,5.3vw,3.4rem)/1.04 Georgia,serif;letter-spacing:-.04em}
+h1,h2,p{margin:0 0 .55rem}
+h2{font-size:1.2rem}
+.tag{font-size:.78rem;letter-spacing:.13em;font-weight:750;text-transform:uppercase;color:var(--teal)}
+small,footer,.sub{font-size:.88rem;color:var(--gray)}
+section{background:white;border:1px solid var(--line);border-radius:14px;padding:18px;margin-top:14px;min-width:0}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.row{display:flex;align-items:center;gap:.55em 1em;flex-wrap:wrap}
+select,button{background:white;color:var(--ink);padding:8px 12px;border:1px solid #b3c1ca;font:inherit;max-width:100%;border-radius:8px;cursor:pointer}
+button[aria-pressed=true]{color:white;background:var(--ink)}
+nav{display:flex;gap:.5rem 1.5rem;flex-wrap:wrap;margin-bottom:1em}
+nav label{display:flex;flex-direction:column;gap:3px;color:var(--gray);font-size:.86rem}
+.value{font-size:1.9rem;font-weight:650;font-variant-numeric:tabular-nums}
+.teal{color:var(--teal)}.blue{color:var(--blue)}.red{color:var(--rose)}
+table{border-collapse:collapse;width:100%;font-size:.9rem;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.scroll{overflow:auto}
+td,th{padding:6px 10px;border-bottom:1px solid var(--line)}
+th:first-child,td:first-child{text-align:left;padding-left:0}
+th:last-child,td:last-child{padding-right:0}
+tr.focus{background:var(--wash);font-weight:650}
+summary{cursor:pointer;font-weight:620;margin:.6rem 0}
+#chart{display:block;cursor:crosshair;width:100%;margin:.5em 0}
+input{width:100%;accent-color:var(--teal)}
+#truth{padding:10px 12px;background:var(--wash);border-radius:8px}
+code{font-size:1.15rem;white-space:pre}
+mark{background:var(--ink);color:white;padding:2px 4px;border-radius:3px}
+.bar{display:grid;align-items:center;grid-template-columns:7em auto 6em;gap:.5rem;font-size:.91rem;margin:.3em 0;font-variant-numeric:tabular-nums}
+.track{height:14px;background:#e7eded}.fill{height:100%;background:#6d8496}.r{text-align:right}
+footer{margin:1rem 0}
+@media(max-width:720px){.duo{grid-template-columns:100%;gap:0}main{padding:16px 9px}section{padding:12px}body{font-size:15px}td,th{padding:5px 8px}.bar{font-size:.84rem;grid-template-columns:6.8em auto 5.6em}.row{gap:.4em .55em}button,select{padding:7px 9px}}
+</style>
+<main>
+<p class="tag">F00054 · Frozen readout after continued learning</p>
+<h1>Is a second Transformer worth keeping?</h1>
+<p>Compare one Transformer with two after a long absence from the first text. Then give both systems the same memory of earlier character sequences. The tree supplies 75% of each combined forecast.</p>
+<p id="verdict"></p>
+<div class="duo" id="cards"></div>
+<section>
+<h2>How each skill held up</h2>
+<nav>
+<label>Learning order<select id="order"><option value="SG">Shakespeare then TinyStories</option><option value="GS">TinyStories then Shakespeare</option></select></label>
+<label>Inspect a test<select id="probe"><option value="old-S">Original Shakespeare</option><option value="end-S">Later Shakespeare</option><option value="old-G">Original TinyStories</option><option value="end-G">Later TinyStories</option></select></label>
+</nav>
+<div class="scroll" id="table"></div>
+<small>S is Shakespeare. G is GPT-4 TinyStories. Lower bits per character are better. Pair savings equal single loss minus pair loss after adding the tree. Each test gets one vote in the mean, regardless of length.</small>
+<p class="sub" id="criteria"></p>
+<details><summary>Check the alphabet and the first seven targets</summary>
+<p id="mask"></p>
+<div id="native" class="scroll"></div>
+<small>The 256-way probabilities reproduce the original byte task. The 27-way scores restrict each predictor to lowercase letters and space. Pair weights update from the corresponding probabilities after each answer. They start equal on each test and continue between rows.</small>
+</details>
+</section>
+<section>
+<h2>Does the pair help consistently?</h2>
+<p class="sub">Each row contains 121 scored characters. Lines show how much the pair saved over the single predictor, averaged over the latest 16 rows or all available rows at the start. Above zero favors the pair. No learning happens during this test.</p>
+<div class="row"><b class="blue">Before adding the tree</b><b class="teal">With the tree</b></div>
+<svg id="chart" viewBox="0 0 900 170" role="img" aria-label="Rolling mean of pair savings before and after adding the tree"></svg>
+<input id="row" type="range" min="0" max="511" value="0" aria-label="Inspect a test row">
+<p id="rowInfo" aria-live="polite"></p>
+</section>
+<section>
+<h2>Inspect the probability of one answer</h2>
+<div class="row"><button id="first">First row</button><button id="last">Last row</button><span class="sub" id="at"></span></div>
+<p id="truth" class="row"></p>
+<input id="pos" type="range" min="0" max="120" value="0" aria-label="Inspect a character in this row">
+<div id="probabilities"></div>
+<small>Dots represent spaces. The highlighted character is the observed answer. The tree sees the preceding eight characters. Transformers can use the full prefix within the same row. Every bar shows a probability on a 0–100% scale.</small>
+</section>
+<section>
+<h2>What does each forecast cost?</h2>
+<div class="scroll" id="costs"></div>
+<small>Storage includes inference weights and packed counts. Each tree prediction visits endings of length zero through eight. The two neural systems had different training histories. Winner chose a branch to update after each example. Fixed always updated the live branch. These frozen comparisons measure their usefulness with shared counts.</small>
+</section>
+<footer>F00053 final checkpoints · F00049 smoothing on the original F00048 count table · Open tests · No training on the tests. Each order uses the same passages. The tree carries information from both original training texts.</footer>
+</main>
+<script>
+const data=/*DATA*/, $=id=>document.getElementById(id), keys=['Tree','Single','Pair','TreeSingle','TreePair'];
+const names=['Tree','Single','Pair','Tree + single','Tree + pair'];
+const pretty={'old-S':'Original S','end-S':'Later S','old-G':'Original G','end-G':'Later G'};
+const fmt=(x,n=5)=>x.toFixed(n),sign=x=>(x>0?'+':'')+fmt(x),pct=x=>x<.0001?(x*100).toPrecision(3)+'%':(x*100).toFixed(2)+'%',num=n=>n.toLocaleString('en-US');
+let order,probe,means,excerpt=0;
+function table(head,rows,hi=-1){
+ return '<table><thead><tr>'+head.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+rows.map((r,i)=>'<tr class="'+(i===hi?'focus':'')+'">'+r.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
+}
+function draw(){
+ const i=Number($('row').value), max=Math.max(.00001,...means.flat().map(Math.abs)), y=x=>85-74*x/max, x=i=>8+884*i/(means.length-1);
+ let body='<rect width="900" height="170" fill="#f3f5f5"/><path d="M0 85H900" stroke="#7f8e97"/>';
+ for(const [idx,c] of [[0,'#155896'],[1,'#036653']]){
+ const path=means.map((v,t)=>x(t)+','+y(v[idx])).join(' ');
+ body+='<polyline fill="none" stroke="'+c+'" stroke-width="2.5" points="'+path+'"/><circle cx="'+x(i)+'" cy="'+y(means[i][idx])+'" r="5" fill="'+c+'"/>';
+ }
+ $('chart').innerHTML=body+'<path d="M'+x(i)+' 0V170" stroke="#28303b"/>';
+ $('rowInfo').textContent='Rows '+Math.max(1,i-14)+'–'+(i+1)+' of '+means.length+' · Before '+sign(means[i][0])+' · With tree '+sign(means[i][1])+' bits per character. Plot range ±'+fmt(max,3)+'.';
+}
+function sample(j){
+ excerpt=j;
+ $('first').setAttribute('aria-pressed',String(j===0));$('last').setAttribute('aria-pressed',String(j===1));
+ const i=Number($('pos').value), q=probe.samples[j][i], text=probe.text[j].replaceAll(' ','·');
+ $('at').textContent='Answer '+(i+8)+' of 128 · '+(i+8)+' preceding characters';
+ $('truth').innerHTML='<code>'+text.slice(i,i+8)+'<mark>'+text[i+8]+'</mark></code><span>Pair gives its saved branch '+pct(q[7])+' weight.</span>';
+ $('probabilities').innerHTML=names.map((name,k)=>{
+ const p=2**(-q[k]), color=k<3?'#728694':k===3?'#155896':'#036653';
+ return '<div class="bar"><span>'+name+'</span><div class="track"><div class="fill" style="background:'+color+';width:'+p*100+'%"></div></div><div class="r">'+pct(p)+'</div></div>';
+ }).join('');
+}
+function choose(){
+ order=data.orders[$('order').value];probe=order.probes[$('probe').value];
+ const list=Object.keys(pretty);
+ const row=(name,s)=>[name,...keys.map(k=>fmt(s[k])),sign(s.TreeSingle-s.TreePair)];
+ $('table').innerHTML=table(['Test',...names,'Pair savings'],[...list.map(tag=>row(pretty[tag],order.probes[tag].matched)),row('Mean',order.mean)],list.indexOf($('probe').value));
+ $('criteria').textContent='The pair must save at least 0.01 with the tree in each order. Each combined system needs a 0.02 gain over the tree alone to be recommended. All three tests allow a maximum cost of 0.02 per probe.';
+ $('mask').textContent=num(probe.full_targets)+' targets in full rows. '+num(probe.targets)+' have at least eight preceding characters in their own row. All tree comparisons use the latter set.';
+ $('native').innerHTML=table(['Targets','Single 256','Pair 256','Single 27','Pair 27'],[['Full',probe.native,probe.restricted],['Matched',probe.native_matched,probe.matched]].map(([n,a,b])=>[n,fmt(a.Single,7),fmt(a.Pair,7),fmt(b.Single,7),fmt(b.Pair,7)]));
+ means=probe.rows.map((r,i,all)=>{
+ const range=all.slice(Math.max(0,i-15),i+1);
+ return [1,3].map(k=>range.reduce((s,t)=>s+t[k]-t[k+1],0)/range.length);
+ });
+ $('row').max=means.length-1;$('row').value=means.length-1;
+ draw();sample(excerpt);
+}
+const decision=data.decision;
+$('verdict').textContent='The extra predictor '+(decision.extra.passed?'passed':'missed')+' the planned test. Against the tree alone, Tree + single '+(decision.one.passed?'passed':'fell short')+' and Tree + pair '+(decision.two.passed?'passed':'fell short')+'.';
+$('cards').innerHTML=Object.entries(data.orders).map(([k,o])=>'<section><div class="tag">'+(k==='SG'?'Shakespeare first':'TinyStories first')+'</div><div class="value '+(o.gap_after<0?'red':'teal')+'">'+fmt(Math.abs(o.gap_after))+(o.gap_after<0?' extra':' saved')+'</div><p>Tree + pair versus Tree + single, in bits per character.</p><small>Pair savings before adding the tree '+sign(o.gap_before)+'.</small></section>').join('');
+const tree=data.tree_bytes, single=data.orders.SG.models.Single.bytes;
+$('costs').innerHTML=table(['Method','Transformers per target','Tree predictions','MiB'],names.map((n,i)=>[n,[0,1,2,1,2][i],[1,0,0,1,1][i],fmt([tree,single,2*single,tree+single,tree+2*single][i]/1048576,2)]));
+$('order').onchange=choose;$('probe').onchange=choose;$('row').oninput=draw;
+$('chart').onclick=e=>{const r=$('chart').getBoundingClientRect();$('row').value=Math.round((e.clientX-r.left)/r.width*(means.length-1));draw()};
+$('first').onclick=()=>sample(0);$('last').onclick=()=>sample(1);$('pos').oninput=()=>sample(excerpt);
+choose();
+</script>
+</html>

@@ -226,7 +226,7 @@ pip install torch numpy
 | [00051-retrain-experts](./00051-retrain-experts/) | Complete | A second initialization repeated the win over random, frozen and sequential controls. A single alternating learner again did better on Shakespeare in one order. |
 | [00052-share-predictions](./00052-share-predictions/) | Complete | The 75% tree and 25% Transformer forecast led on all 16 streams. Cutting between words removed much of the Transformer advantage after switches. |
 | [00053-long-absence](./00053-long-absence/) | Complete | After 6,656 updates away, the pair kept the first skill in both orders. Learning on the better branch helped most on the new skill when the first returned. |
-| [00054-tree-after-learning](./00054-tree-after-learning/) | Running | Does a second Transformer help when both systems consult the same count tree? |
+| [00054-tree-after-learning](./00054-tree-after-learning/) | Complete | Giving both systems the same count tree narrowed the advantage of two Transformers by about 82%. The pair still helped on all eight comparisons. |
 | [00055-cold-start](./00055-cold-start/) | Running | Can a random learner discover a second branch in a single pass through each text? |
 | [00056-prune-counts](./00056-prune-counts/) | Running | Can rare branches be removed to keep only a tenth of the array storage without much loss? |
 
