@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-27)** · 93 experiments through [00092](00092-fresh-returns/README.md). Planned. Recheck the cost and benefit of one parent update per four wins using different stories and the same decisions as before.
+**State (2026-12-27)** · 94 experiments through [00093](00093-accumulated-error/README.md). Planned. Check if accumulating moderate surprises catches the spelling conflicts missed by consecutive crossings.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -265,6 +265,7 @@ pip install torch numpy
 | [00090-personal-alarm](./00090-personal-alarm/) | Complete | Per-learner thresholds missed both i and o conflicts. The same 2 of 10 damaging changes were caught, with no false alarm in the stress cases. |
 | [00091-quarter-parent](./00091-quarter-parent/) | Complete | All three returning story parents passed. Taking every fourth win saved 377–383 of 1,024 steps at an overall cost of 0.00683–0.00844 bits per character. |
 | [00092-fresh-returns](./00092-fresh-returns/) | Planned | Recheck the cost and benefit of one parent update per four wins using different stories and the same decisions as before. |
+| [00093-accumulated-error](./00093-accumulated-error/) | Planned | Check if accumulating moderate surprises catches the spelling conflicts missed by consecutive crossings. |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 
