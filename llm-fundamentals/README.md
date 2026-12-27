@@ -253,7 +253,7 @@ pip install torch numpy
 | [00078-slower-average](./00078-slower-average/) | Planned | Lengthen the opening average from 32 to 128 updates to cover the delay in document order. |
 | [00079-word-boundaries](./00079-word-boundaries/) | Complete | Keeping words intact reversed the benefit of tracking context length. On short visits it cost 0.029–0.030 extra bits per character. |
 | [00080-pair-alarm](./00080-pair-alarm/) | Complete | Both alarms detected swapped vowels by excerpt three. Both also fired once on a familiar Shakespeare return. |
-| [00081-third-branch](./00081-third-branch/) | Running | Only grow when neither learner predicts well for several consecutive excerpts. Test useful transfer and conflicting spellings. |
+| [00081-third-branch](./00081-third-branch/) | Complete | Four consecutive warnings detected both spelling conflicts by excerpt six. Only the copy of the story learner preserved both old skills. |
 | [00082-copy-window](./00082-copy-window/) | Planned | Choose the parent by its last four forecasts instead of one and check whether the new branch takes over. |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
