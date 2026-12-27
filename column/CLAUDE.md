@@ -1,6 +1,6 @@
 # Column
 
-Latest check (2026-12-27) · c/00039 · Complete. Reusing discovered actions solved 4,608/4,608 transfers against 2,688 with boundaries removed. The simulator used the learned boundaries.
+Latest check (2026-12-27) · c/00040 · Complete. Original boundaries helped earlier. Shuffling the six lengths still solved 4,608/4,608 transfers with 37.8% of hidden spans intact.
 Self-organizing competitive categorization cell — a cortical minicolumn model.
 
 ## Repository Structure
@@ -19,7 +19,7 @@ make test               # legacy import smoke test only, see below
 ```
 
 The legacy `dev/Makefile` flattens its Python assertions into a comment.
-For C32 through C39 run `make test verify` in the experiment directory. The
+For C32 through C40 run `make test verify` in the experiment directory. The
 dedicated tests and archive checks run independently of the legacy recipe.
 
 ## Conventions

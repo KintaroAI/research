@@ -323,8 +323,15 @@ to 1,025 to enter. Measure time to admission separately from time to win.
 run the same discovery rule on six calls. Retaining the boundaries yielded 4,608/4,608
 correct transfers versus 2,688 after expanding the same histories into individual steps.
 Shuffled feedback scored zero. Only the half turn was absent from both sets of actions.
-It scored 1,536/1,536 versus 768. Every hidden span consisted of whole calls. Test
-misplaced boundaries before attributing the gain to hierarchy alone.
+It scored 1,536/1,536 versus 768. Every hidden span consisted of whole calls.
+
+**Check which boundaries survive a shuffle** [C40]. Replay identical moves and feedback
+with the six group lengths randomly rearranged. Both grouped streams score 21 windows per
+trial. Original boundaries recovered 12/12 cue cases by 256 trials versus 7/12 recut.
+Both reached 12/12 at 640 and 4,608/4,608 transfers at the end. The shuffle left 37.8%
+of hidden spans with both endpoints and call count intact. Those trials supplied almost
+all the winning correlation. Verify the overlap before concluding that shorter sequences
+alone suffice. Track vocabulary changes and single-call shortcuts.
 
 Compare against one cell with enough outputs. Local receptive fields helped on a wider conjunction task [C16].
 A recurrent ring failed to beat single cells on either tested task [C15]. On 16 clusters a single 16-output
@@ -1816,7 +1823,8 @@ The [reusable predictors plan](REUSABLE_PREDICTORS.md) sets the order and descri
 4. [Recursive composition](REUSABLE_PREDICTORS.md#4-recursive-composition) tests whether learned operations
    can solve unfamiliar combinations while their weights stay frozen [C6] [C7] [C33]. Selection passed with either
    candidate first [C35]. Discovery passed under balanced and random sampling [C36] [C37].
-   Separate late admission [C38] from poor retention. Vary boundary alignment in the next round [C39].
+   Separate late admission [C38] from poor retention. Test zero overlap after partial
+   alignment survived shuffling [C39] [C40].
 
 ### Other open questions
 
@@ -1847,14 +1855,14 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-27 the toolbox links all **663 numbered reports**. The 118 recent records include replications,
+As of 2026-12-27 the toolbox links all **664 numbered reports**. The 119 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
 | Series | Reports | December 27 additions | Numbering |
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
-| Columns | 39 | [C17]–[C39] | Includes the earlier [C1]–[C16] baselines |
+| Columns | 40 | [C17]–[C40] | Includes the earlier [C1]–[C16] baselines |
 | LLM fundamentals | 106 | [F22]–[F105] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 484 | [V482]–[V485] | Skips 00048 |
 
@@ -1938,6 +1946,7 @@ Run `./research check` after editing.
 [C37]: column/00037-uneven-exploration/README.md
 [C38]: column/00038-limited-memory/README.md
 [C39]: column/00039-recursive-actions/README.md
+[C40]: column/00040-group-boundaries/README.md
 
 [F1]: llm-fundamentals/00001-karpathy-gpt-local/README.md
 [F2]: llm-fundamentals/00002-llama2c-shakespeare/README.md

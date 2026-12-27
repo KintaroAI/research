@@ -99,10 +99,12 @@ them sooner by changing the admission schedule at fixed capacity?
 [C39](column/00039-recursive-actions/README.md) reused the four C37 maps
 as actions. Both seeds solved all six new cues while raw histories solved
 seven of twelve across seeds. The task always aligned credit to the learned
-calls. Can equally short histories with misplaced boundaries also succeed?
-Compare on identical evidence, separating half turns from the two familiar
-effects. If alignment matters, can the learner revise boundaries when
-the new task cuts through an old action?
+calls. [C40](column/00040-group-boundaries/README.md) shuffled
+the six lengths. Recovery lagged at 256 trials and matched at 640. The
+37.8% of trials that retained the hidden span and call count supplied
+almost all the final winning correlation. Can the learner still recover
+the effects with all five interior cuts displaced? If that fails, can it
+learn where to move cuts from a success bit?
 
 [Recursive composition protocol](REUSABLE_PREDICTORS.md#4-recursive-composition)
 

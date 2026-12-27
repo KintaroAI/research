@@ -37,4 +37,5 @@ Check displacement. Four senders excluded every visible decoy even with raw rank
 Vary order and cue meaning independently. A fixed choice passed C33 and scored half in C35.
 Measure coverage. C36's early pooling lead faded in C37 with 63/64 paths seen by trial 256.
 Track first sighting, admission and win. In C38 one operation took 1,024 trials to enter.
-Keep the raw history fixed when testing learned groups. C39 rewarded whole calls by design.
+Check surviving spans. C40 shuffled C39 group lengths but kept 37.8% of hidden spans intact.
+That subset supplied almost all the winning correlation.

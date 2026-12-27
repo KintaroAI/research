@@ -12,20 +12,21 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-[C39](column/00039-recursive-actions/README.md) reused four operations
-from [C37](column/00037-uneven-exploration/README.md) to discover a second
-set. Keeping boundaries solved 4,608/4,608 transfers versus 2,688 without
-them. Only the half turn was new to both action sets. Every rewarded span
-followed a learned boundary. Separately, [C38](column/00038-limited-memory/README.md)
-matched 22 slots with four, but one useful action waited 1,024 trials to enter.
+[C40](column/00040-group-boundaries/README.md) replayed the same moves and
+bits as [C39](column/00039-recursive-actions/README.md). Original versus
+shuffled lengths solved 12/12 versus 7/12 cue cases by 256 trials. Both
+finished at 4,608/4,608 versus 2,688 ungrouped. The shuffle left 37.8%
+of spans with both endpoints and call count intact. Those trials supplied
+almost all the winning correlation.
 
-**Next proposal** · Replay C39's open primitive paths and bits with the
-original boundaries, shuffled group lengths within each path and no boundaries.
-Measure how many boundaries actually moved. Keep the six-group window budget
-matched between the first two conditions. Report half turns separately.
-Start with `./research tool "group boundaries"` and the original evidence in
-`~/data/research/column/exp_00039/001_recursive/`. For wiring, the
-[weaker-signal test](#3-learned-connections) remains open.
+**Next proposal** · Shift all five interior cuts one primitive step
+together, choosing left or right independently of reward. Verify zero
+shared interior cuts. Keep six groups, 21 windows, C39's actions, bits
+and tests. Check end lengths, single-call shortcuts, early recovery and
+half turns. Start with `./research tool "group boundaries"` and
+`~/data/research/column/exp_00039/001_recursive/`. [Earlier admission
+with four slots](column/00038-limited-memory/README.md) and the
+[weaker-signal test](#3-learned-connections) remain open.
 [Shakespeare parent messages](DECISIONS.md#pause-shakespeare-parent-messages)
 remain paused. No runs are active.
 
@@ -197,8 +198,10 @@ retained exact recovery with random sampling but missed the planned early lead.
 with four slots but took longer to admit useful operations.
 [C39](column/00039-recursive-actions/README.md) used the unrestricted C37
 winners for a second round of discovery. Both seeds recovered all three
-effects at both lengths. Separate alignment from sequence length before
-adding a third round.
+effects at both lengths. [C40](column/00040-group-boundaries/README.md)
+held group count fixed. Shuffled lengths slowed discovery but preserved
+enough alignment to leave the final advantage of original boundaries
+unresolved. Test displaced cuts before adding a third round.
 
 Start with asymmetric tiles. Independently learn **A** to rotate a tile a quarter turn, **B** to reflect it
 and **C** to locate a marked feature. Freeze all three. Choose examples on which order changes the answer.

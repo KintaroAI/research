@@ -1,6 +1,6 @@
 # column
 
-**Current · 2026-12-27** · [c/00039](00039-recursive-actions/README.md) · Complete. Reusing discovered actions solved 4,608/4,608 transfers against 2,688 with boundaries removed. The simulator used the learned boundaries.
+**Current · 2026-12-27** · [c/00040](00040-group-boundaries/README.md) · Complete. Original boundaries helped earlier. Shuffling the six lengths still solved 4,608/4,608 transfers with 37.8% of hidden spans intact.
 Self-organizing competitive categorization cell — a cortical minicolumn model.
 
 ## What
@@ -280,7 +280,7 @@ Pure CPU, PyTorch. ~5,000 steps/s for instantaneous and streaming.
 | [00037](00037-uneven-exploration/README.md) | Does group discovery survive random coverage? | Complete · Pooled found 8/8 at 256 and transferred 3,072/3,072 at 1,280. Separate tied by 640, then lost one group. Both seeds covered 63/64 paths by 256. |
 | [00038](00038-limited-memory/README.md) | Can four candidates compete for a place as a reusable operation? | Complete · Replacing the lowest correlation matched 22 slots at 3,072/3,072, against 384 cyclically and 768 fixed. At trial 256 four slots found 4/8 groups versus 8/8. |
 | [00039](00039-recursive-actions/README.md) | Can learned groups themselves become new actions? | Complete · Two seeds, three effects at two lengths. Recursive solved all 4,608 transfers, Flat 2,688, Shuffled zero. Only the half turn was new to both action sets. All hidden spans aligned with learned calls. |
-| [00040](00040-group-boundaries/README.md) | Do learned boundaries help at equal sequence length? | Planned |
+| [00040](00040-group-boundaries/README.md) | Do learned boundaries help at equal sequence length? | Complete · Two C39 streams. Original versus recut found 12/12 versus 7/12 at trial 256. Both solved 4,608/4,608 final transfers versus 2,688 ungrouped. Partial alignment survived. |
 
 ## Repository structure
 

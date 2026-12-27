@@ -231,3 +231,14 @@ for the only target absent from both action lists. Keep the primitive
 actions and feedback fixed and vary segmentation at equal group count.
 Revisit a deeper hierarchy after separating the benefit of short histories
 from knowing which steps belong together.
+
+## Measure residual alignment in grouping controls
+
+**27 December 2026.** [C40](column/00040-group-boundaries/README.md)
+matched six calls and 21 windows per trial when shuffling lengths. The
+original cuts helped at 256 but both grouped histories finished with
+perfect transfer. Shuffling preserved 5,807 of 15,360 hidden spans at
+the right token count. Nearly all the observed correlation came from
+that subset. Keep the original and flat controls. Test zero shared
+interior cuts before treating arbitrary grouping as sufficient. Track
+changes to end pieces, token counts and available one-call shortcuts.
