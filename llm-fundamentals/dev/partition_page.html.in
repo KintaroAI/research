@@ -1,0 +1,49 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Order and partition · F00044</title>
+<style>
+*{box-sizing:border-box}body{max-width:1000px;margin:auto;padding:30px 4%;font:16px/1.52 system-ui,sans-serif;color:#193540;background:#f2f6f4}
+header{font:600 13px ui-monospace,monospace;letter-spacing:.05em;color:#156752}h1{font-size:clamp(30px,5vw,46px);letter-spacing:-.04em;line-height:1.1;margin:13px 0}h2{font-size:21px;margin:0}
+p{max-width:80ch;margin:9px 0 15px}section{background:white;border:1px solid #d5e0df;border-radius:15px;padding:20px;margin:15px 0}
+label,select{display:block;max-width:100%;font:600 14px system-ui,sans-serif;color:inherit}
+select{padding:6px;margin-top:4px;border:1px solid #9cb2ba;background:white;border-radius:6px}
+.controls{display:flex;flex-wrap:wrap;gap:14px}input{width:100%;accent-color:#207564}
+canvas{width:100%;height:184px;display:block;background:#f5f8f8;border-radius:5px}
+small{color:#4c636d}table{width:100%;font-size:15px;border-collapse:collapse;font-variant-numeric:tabular-nums}
+td,th{padding:7px;text-align:right;border-bottom:1px solid #dbe4df}td:first-child,th:first-child{text-align:left}tr.on{background:#e0f0e9}
+#finding{padding:12px 14px;background:#eaf3ef;border-radius:6px}b{color:#aa5113}strong{color:#176559}
+@media(max-width:580px){body{padding:15px 3%}section{padding:11px}td,th{padding:6px 2px;font-size:12px}}
+.bar{display:block;width:100%;height:9px;background:#edf3ef;border-radius:5px;margin-top:4px}.bar i{display:block;height:100%;border-radius:5px;background:#227561}td{font-variant-numeric:tabular-nums;padding-block:12px}
+@media(max-width:520px){td,th{font-size:11px}td,th{padding-inline:2px}}
+</style><header>F00044 &nbsp; / &nbsp; PRIVATE PREDICTORS</header>
+<h1>Does it matter which text comes first?</h1>
+<p>One small network predicts each character. The last four letters or spaces select the network. Changing the partition changes which endings go to the same network. The initial weights and each text’s sequence of examples stay fixed.</p>
+<section><h2>Two orders and two partitions</h2>
+<p>The table shows the gain from 20,000 over 200 networks in bits per character. Positive is better for the larger bank. First measures the first skill at the switch. Retained and New measure both texts at the end.</p>
+<table><thead><tr><th>Order</th><th>First</th><th>Retained</th><th>New</th><th>Pass</th></tr></thead><tbody id="rows"></tbody></table>
+<p id="finding"></p><small>S is Shakespeare and G is the GPT-4 subset of TinyStories. The retention gain must reach 0.05. Neither acquisition cost may exceed 0.05.</small></section>
+<section><h2>Inspect a comparison</h2>
+<label>Tested order and grouping<select id="order"></select></label>
+<p id="about"></p>
+<table><thead><tr><th>Predictors</th><th>First</th><th>Retained</th><th>New</th></tr></thead><tbody id="scores"></tbody></table>
+<p>Shorter bars mean fewer bits per character. Counts is a four-character frequency table with additive smoothing. Each neural model has 3,931 parameters.</p>
+<p id="change"></p></section>
+<section><h2>Where the examples went</h2>
+<p id="traffic"></p>
+<small>All endings receive a route even if they never appear. The same network can handle many different endings. Partition numbers are identifiers for the seeded assignments. The number of examples and active weights per character are matched. Total storage and local optimizer steps vary.</small></section>
+<script>
+const d=__DATA__,el=id=>document.getElementById(id),name={G:'TinyStories',S:'Shakespeare'},fmt=x=>x===undefined?'—':x.toFixed(4),change=x=>(x>=0?'+':'')+fmt(x),tag=r=>r.order.split('').join('→')+' · '+r.partition;
+el('order').innerHTML=d.cells.map((r,i)=>'<option value="'+i+'">'+tag(r)+'</option>').join('');
+el('rows').innerHTML=d.cells.map((r,i)=>{
+ const v=r.decision;return '<tr id="s'+i+'"><td>'+tag(r)+'</td>'+(v.stopped?'<td colspan="3">Training halted</td>':'<td>'+change(-v.acquisition_cost)+'</td><td>'+change(v.retained_gain)+'</td><td>'+change(-v.new_cost)+'</td>')+'<td>'+(v.passed?'Yes':'No')+'</td></tr>'
+}).join('');
+el('finding').textContent=d.passed?'The larger bank passed all four checks.':'The combined check failed. '+d.cells.length+' of the four planned comparisons were reached.';
+function update(){
+ const j=+el('order').value,c=d.cells[j],u=c.models['20000'],v=c.models['200'];
+ d.cells.forEach((_,i)=>el('s'+i).className=j===i?'on':'');
+ el('about').textContent='First and retained refer to '+name[c.order[0]]+'. New refers to '+name[c.order[1]]+'.';
+ el('scores').innerHTML=[['200',v],['20,000',u],['Counts',c.suffix]].map(([n,r])=>'<tr><td>'+n+'</td>'+['first','retained','new'].map(k=>'<td>'+fmt(r[k])+'<span class="bar"><i style="width:'+Math.max(0,Math.min(100,(r[k]||0)*17))+'%"></i></span></td>').join('')+'</tr>').join('');
+ el('change').textContent=v.complete&&u.complete?'After the switch, the first skill changed by '+change(v.damage)+' with 200 models and '+change(u.damage)+' with 20,000. Positive changes indicate forgetting.':'A neural run stopped after the first-pass check.';
+ el('traffic').textContent=u.used_first.toLocaleString()+' of the 20,000 models saw the first text. '+u.used_last.toLocaleString()+' saw the second and '+u.both.toLocaleString()+' saw both. The busiest one percent handled '+(u.top_first*100).toFixed(1)+'% of first-text positions and '+(u.top_last*100).toFixed(1)+'% of second-text positions.';
+}
+el('order').onchange=update;update();
+</script></html>

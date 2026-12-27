@@ -216,7 +216,7 @@ pip install torch numpy
 | [00041-small-steps](./00041-small-steps/) | Complete | Both models at 0.0001 passed on 32 visits in both orders, saving 0.128 and 0.133 bits per byte over the frozen pair. |
 | [00042-small-networks](./00042-small-networks/) | Complete | 20,000 private predictors beat 200 on final Shakespeare and stories. Simple suffix counts protected Shakespeare better. |
 | [00043-one-or-two](./00043-one-or-two/) | Complete | Two learners beat a continued sequential model. Against alternating pretraining they met the margin in one direction and missed in the other. |
-| [00044-route-and-order](./00044-route-and-order/) | Running | Check whether the independent network result holds with reversed texts and different routing partitions. |
+| [00044-route-and-order](./00044-route-and-order/) | Complete | 20,000 beat 200 private predictors in both orders and both partitions. Pooled counts still won on the final two-text mean. |
 | [00045-recruit-on-surprise](./00045-recruit-on-surprise/) | Complete | The alarm triggered a split in 3 or 7 excerpts. Each pair specialized. One order missed the 0.03 gain on returns by 0.00125. |
 | [00046-endings-in-context](./00046-endings-in-context/) | Complete | A stored bank recovered most of the loss on conflicting endings. Counts came close overall on long visits and won on short ones. |
 | [00047-unbroken-passages](./00047-unbroken-passages/) | Complete | An old neural bank gained about 0.024 bits per character over count-based routing on long ordered visits. Shuffling nearly erased that lead. |
