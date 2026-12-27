@@ -18,9 +18,16 @@ write:
 score:
 	$(PYTHON) -Bu ../dev/verse_summary.py "$(OUT)"
 	$(PYTHON) -Bu ../dev/verse_metrics.py "$(OUT)"
+	$(PYTHON) -Bu ../dev/verse_audit.py "$(OUT)"
+	cp rubric.md "$(OUT)/blind/rubric.md"
 ratings:
 	$(PYTHON) -Bu ../dev/verse_metrics.py "$(OUT)" --ratings
 verify:
 	$(PYTHON) -Bu ../dev/verse_verify.py "$(OUT)"
 page:
 	$(PYTHON) -Bu ../dev/verse_page.py "$(OUT)"
+.PHONY: match match_scores
+match:
+	$(PYTHON) -Bu ../dev/verse_match.py "$(OUT)"
+match_scores:
+	$(PYTHON) -Bu ../dev/verse_match.py "$(OUT)" --grade

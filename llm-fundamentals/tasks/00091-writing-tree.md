@@ -63,3 +63,16 @@ cost advantage over Flat to credit hierarchy. A failing large control limits
 our conclusion. Confirm a positive candidate on another seed before scaling.
 Stop for leakage, nonfinite losses or failed verification. Latent communication
 between levels is a separate future test.
+
+## Correction after the first masked readings
+
+The original forced prompt choice is compromised. A post hoc comparison of
+character positions across outputs without the meanings of the prompts
+scored 96% for the primary policy. Keep all original grades visible. For a
+separate diagnostic of prompt matching, each fresh reader sees every prompt
+once. Use 50 pairs of prompts with the same boundary character. Show both
+continuations in random order and ask the reader to match them to the prompts.
+Rotate real, Tree every character and the large single over three new readers
+so each assesses a mixture and each pair is tested on all three conditions.
+The unit is one pair, chance 50%. No new forecasts. Above-chance answers can
+reflect local syntax. They cannot demonstrate semantic continuity on their own.
