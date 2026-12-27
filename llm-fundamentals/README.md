@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-27)** · 68 experiments through [00067](00067-second-opening/README.md). Running. Challenge recruitment with fresh weights and the longest delay from the shuffled text tests.
+**State (2026-12-27)** · 69 experiments through [00068](00068-third-text/README.md). Running. Test whether the two specialists can absorb new stories and still predict both original texts.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -240,6 +240,7 @@ pip install torch numpy
 | [00065-try-the-model](./00065-try-the-model/) | Running | Test the packed tree and Transformers on independent short prompts with a fresh start on every row. |
 | [00066-delayed-check](./00066-delayed-check/) | Running | Require a second win on later excerpts before committing to a change in document order. |
 | [00067-second-opening](./00067-second-opening/) | Running | Challenge recruitment with fresh weights and the longest delay from the shuffled text tests. |
+| [00068-third-text](./00068-third-text/) | Running | Test whether the two specialists can absorb new stories and still predict both original texts. |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 
