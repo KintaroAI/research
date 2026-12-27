@@ -1,6 +1,6 @@
 # F00099 · Can a learned spelling change be fixed in place?
 
-**Complete · 27 December 2026** · [Plan](../tasks/00087-lock-map.md) · [Training](../dev/lock_map.py) · [Reproduce](Makefile)
+**Complete · 27 December 2026** · Source `exp/00099` (`9a375d0d`) · [Plan](../tasks/00087-lock-map.md) · [Training](../dev/lock_map.py) · [Reproduce](Makefile)
 
 **The map locked the correct spelling in all six cases.** Replacing the continuous map
 with 27 indices saved 0.05402–0.05691 bits per character on the four exchanged-letter
