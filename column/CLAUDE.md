@@ -1,6 +1,6 @@
 # Column
 
-Latest check (2026-12-27) · c/00029 · Running. Compare fast switching on recent errors with long-lived evidence for each local rule under noisy feedback.
+Latest check (2026-12-27) · c/00029 · Complete. Recovery sped up to 4–12 scenes on all eight shifts. One noisy run still made 94 extra errors overall.
 Self-organizing competitive categorization cell — a cortical minicolumn model.
 
 ## Repository Structure
