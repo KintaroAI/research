@@ -395,3 +395,11 @@ For 11,634 alternative paths the 12k teacher kept 11,147 with 11,100 exact. The 
 Run `make -C 00477-control-switch test run OUT=/tmp/vm477-copy` from the topic with vm451, vm465, vm469 and vm476. Start from the vm476 projection, movement predictor and route estimator. Two lit lamps indicate reversed horizontal controls. Compare adapting just the movement predictor with also updating the final projection and EMA target. Then cross each branch with unchanged or separately adapted distance estimates.
 
 One B-only stream erased A on all 14,032 commands where the correct result differs. Both branches learned 14,031 B outcomes. On 14,016 A trials the model produced the B answer instead. All 7,962 boards reconstructed correctly and vertical accuracy on A remained over 99.9%. Fixed vision could not preserve the original mapping in the shared movement model. These are open probes, one switch and one seed.
+
+## vm-00478 · A small adapter in front of the movement model
+
+[Report](../00478-command-adapter/README.md) · [Plan](../tasks/00493-command-adapter.md) · [Reproduce](../00478-command-adapter/Makefile)
+
+Run `make -C 00478-command-adapter test run OUT=/tmp/vm478-copy` with vm451, vm465, vm469, vm476 and vm477. The adapter adds a linear function of five raw lamp intensities to a 4 × 4 identity. Training uses continuous rows and four latent steps. Planning takes the largest entry in each row and remaps only the predictor input. Keep projections in batches of 192 during optimization to match the vm477 initial objective. Caching all projected codes together changed GPU rounding enough to trip the first-loss comparison.
+
+With the same 2,000 B-only updates as vm477 the adapter kept every original prediction and reached 14,015/14,032 correct in both modes. The B mapping settled by update 335. A never switched. The learned horizontal score differences weight all lamp positions almost equally, so total brightness explains this result. One switch and one seed. A solves stayed at 93. B reached 34 with the original cost head versus 54 after training the full predictor.
