@@ -227,7 +227,7 @@ pip install torch numpy
 | [00052-share-predictions](./00052-share-predictions/) | Complete | The 75% tree and 25% Transformer forecast led on all 16 streams. Cutting between words removed much of the Transformer advantage after switches. |
 | [00053-long-absence](./00053-long-absence/) | Complete | After 6,656 updates away, the pair kept the first skill in both orders. Learning on the better branch helped most on the new skill when the first returned. |
 | [00054-tree-after-learning](./00054-tree-after-learning/) | Complete | Giving both systems the same count tree narrowed the advantage of two Transformers by about 82%. The pair still helped on all eight comparisons. |
-| [00055-cold-start](./00055-cold-start/) | Running | Can a random learner discover a second branch in a single pass through each text? |
+| [00055-cold-start](./00055-cold-start/) | Complete | Both change alarms failed. Even with the true switch supplied, one branch dominated both texts and the single model predicted returns better. |
 | [00056-prune-counts](./00056-prune-counts/) | Complete | Keeping contexts seen at least 29 times fit the budget. Dropping the rest cost 0.141 bits per character and missed the target. |
 | [00057-branch-value](./00057-branch-value/) | Complete | Ranking branches by predictive value recovered 75% of the loss from frequency pruning and still missed the quality limit. |
 | [00058-fast-opening](./00058-fast-opening/) | Running | Start fast and slow both learners only when prediction errors signal a change. |
