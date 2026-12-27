@@ -1,0 +1,47 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Room for a second skill · F00027</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;padding:32px 4%;max-width:1000px;background:#f3f7f6;color:#163144;font:16px/1.5 system-ui,sans-serif}
+label{font-size:14px;font-weight:600}header{font:bold 13px ui-monospace,monospace;color:#196754;letter-spacing:.06em}
+h1{font-size:clamp(30px,5vw,46px);letter-spacing:-.03em;margin:.1em 0}h2{font-size:21px;margin:0 0 .4em}p{max-width:78ch;margin:6px 0 16px}
+section{background:white;border:1px solid #d6dfdd;padding:20px;border-radius:14px;margin:16px 0}
+input{width:100%;accent-color:#076a56}select{display:block;background:white;border:1px solid #98b3bb;border-radius:6px;padding:6px;font:inherit;color:inherit}
+.controls{display:flex;flex-wrap:wrap;gap:15px;margin-bottom:12px}strong{color:#046553}small{color:#47646d}table{width:100%;font-variant-numeric:tabular-nums;font-size:15px;border-collapse:collapse}
+td,th{text-align:right;padding:7px;border-bottom:1px solid #e1e8e5}tr.chosen{background:#e0f5e9}td:first-child,th:first-child{text-align:left}
+.bar{width:100%;height:7px;border-radius:2px;background:#e6eaea;margin:4px 0 2px}.bar span{display:block;height:7px;background:#287a87}
+@media(max-width:560px){body{padding:16px 3%}section{padding:11px}td,th{padding:6px 2px;font-size:12px}}
+</style>
+<header>F00027 &nbsp; / &nbsp; CONTINUAL LEARNING</header>
+<h1>Room for a second skill</h1>
+<p>A Transformer trained on Shakespeare gets a new set of adjustable weights for stories. The original weights stay fixed. How small can the addition be?</p>
+<section><h2>Training the new path</h2><p id="baseline"></p>
+<label id="stepLabel" for="step"></label><input type="range" min="0" max="6" value="6" id="step">
+<table><thead><tr><th>Path</th><th>Extra weights</th><th>Shakesp.</th><th>Stories</th></tr></thead><tbody id="learn"></tbody></table>
+<p>These scores use the new path alone. The unchanged old path remains available. Lower bits per byte means better predictions.</p>
+<small>Full updates an entire second copy. Rank sets the size of each pair of extra matrices. The same story examples reach each learner. The bars show extra weights relative to one full model.</small></section>
+<section><h2>What happens when the source changes?</h2>
+<div class="controls">
+<label>Typical visit<select id="size"><option>512</option><option>128</option><option>32</option></select></label>
+<label>First source<select id="first"><option value="A">Shakespeare</option><option value="B">TinyStories</option></select></label>
+<label>Readout<select id="read"><option value="filter">Two probabilities</option><option value="hard">Larger weight</option><option value="half">Fixed halves</option><option value="final">New path only</option><option value="old">Old path only</option><option value="source">Source label</option></select></label></div>
+<table><thead><tr><th>Path</th><th>Shakesp.</th><th>Stories</th><th>All bytes</th></tr></thead><tbody id="mix"></tbody></table>
+<p id="decision"></p>
+<small>The table uses the final models on held-out mixed writing. Two probabilities use the past forecasts of both paths to weight the next prediction. True source labels are only supplied in the last diagnostic. The start of story training was supplied.</small>
+</section>
+<script>
+const d=__DATA__,by=id=>document.getElementById(id),fmt=v=>v.toFixed(4);
+const line=(a,row)=>'<tr class="'+(a.name===d.selected?'chosen':'')+'"><th>'+a.name.replace('Rank','Rank ')+'</th>'+row.map(v=>'<td>'+v+'</td>').join('')+'</tr>';
+const a=d.arms[0].records;
+by('baseline').textContent='Original path · '+d.parent_n.toLocaleString()+' weights · '+fmt(a[0].A)+' on Shakespeare and '+fmt(a[0].B)+' on stories.';
+function train(){
+ const i=+by('step').value;by('stepLabel').textContent='Story updates · '+a[i].step.toLocaleString();
+ by('learn').innerHTML=d.arms.map(r=>{const x=r.records[i],cost=r.private/d.parent_n*100;
+ return line(r,[r.private.toLocaleString()+' ('+cost.toFixed(1)+'%)<div class="bar"><span style="width:'+cost+'%"></span></div>',x?fmt(x.A):'Stopped',x?fmt(x.B):'Stopped'])}).join('');
+}
+function mix(){
+ let key=by('size').value+'-'+by('first').value;
+ by('mix').innerHTML=d.arms.filter(a=>a.mixed).map(a=>{const s=a.mixed[key].scores[by('read').value];return line(a,[fmt(s.A),fmt(s.B),fmt(s.all)])}).join('');
+}
+by('decision').innerHTML=(d.selected?'<strong>'+d.selected.replace('Rank','Rank ')+' met the limits with the fewest extra weights.</strong>':'<strong>No candidate met all limits.</strong>')+' The planned test used two probabilities at 512 bytes in both orders. It allowed 10% more weights, 0.03 extra bits per byte on Shakespeare and 0.15 on stories. The new branch had to stay within 0.15 on stories on its own too.';
+by('step').oninput=train;document.querySelectorAll('select').forEach(s=>s.onchange=mix);train();mix()
+</script></html>
