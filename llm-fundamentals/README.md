@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-27)** · 48 experiments through [00047](00047-unbroken-passages/README.md). Complete. An old neural bank gained about 0.024 bits per character over count-based routing on long ordered visits. Shuffling nearly erased that lead.
+**State (2026-12-27)** · 49 experiments through [00048](00048-suffix-tree/README.md). Running. Use one tree of character counts. Let rare endings inherit the predictions of their shorter parents.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -220,6 +220,7 @@ pip install torch numpy
 | [00045-recruit-on-surprise](./00045-recruit-on-surprise/) | Running | Use a prediction alarm to form a second branch and start routing updates without waiting for new skill training. |
 | [00046-endings-in-context](./00046-endings-in-context/) | Complete | A stored bank recovered most of the loss on conflicting endings. Counts came close overall on long visits and won on short ones. |
 | [00047-unbroken-passages](./00047-unbroken-passages/) | Complete | An old neural bank gained about 0.024 bits per character over count-based routing on long ordered visits. Shuffling nearly erased that lead. |
+| [00048-suffix-tree](./00048-suffix-tree/) | Running | Use one tree of character counts. Let rare endings inherit the predictions of their shorter parents. |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 
