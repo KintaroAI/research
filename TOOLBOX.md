@@ -350,6 +350,15 @@ The downstream learner found 12/12 effects versus 7/12 by 256 trials per cue. Bo
 solved all 4,608 transfers. Random splits preserved 755/2,070 successful spans. Count
 these separately from exact paths. The generator used four prefix-free spellings.
 
+**Infer how many pieces to use** [C43]. Normalize spelling frequencies within each
+length. Average over length patterns for each count, then take the best split within
+the most probable count. Against uniform counts and random cuts, this got 1,756
+versus 753 counts and 1,369 versus 77 exact splits on 2,205 first appearances. It
+kept 1,621/2,070 successful spans and solved 4,608/4,608 transfers versus 1,536.
+Exact recovery varied from 43.08% to 80.94% by seed. Track local spans even when
+the full split fails. Every example still had six pieces, so a constant count would
+be perfect on count alone.
+
 Compare against one cell with enough outputs. Local receptive fields helped on a wider conjunction task [C16].
 A recurrent ring failed to beat single cells on either tested task [C15]. On 16 clusters a single 16-output
 cell scored 0.952 versus 0.452 for three residual cells with four outputs each [C13].
@@ -1841,7 +1850,8 @@ The [reusable predictors plan](REUSABLE_PREDICTORS.md) sets the order and descri
    can solve unfamiliar combinations while their weights stay frozen [C6] [C7] [C33]. Selection passed with either
    candidate first [C35]. Discovery passed under balanced and random sampling [C36] [C37].
    Separate late admission [C38] from poor retention. The grouping controls [C39] [C40] [C41]
-   led to faster discovery with learned cuts [C42]. Try hiding the number of pieces per trial.
+   led to faster discovery with learned cuts [C42]. After hiding the fixed count [C43], vary
+   the true count within each length so counting requires evidence from the moves.
 
 ### Other open questions
 
@@ -1872,14 +1882,14 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-27 the toolbox links all **666 numbered reports**. The 121 recent records include replications,
+As of 2026-12-27 the toolbox links all **667 numbered reports**. The 122 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
 | Series | Reports | December 27 additions | Numbering |
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
-| Columns | 42 | [C17]–[C42] | Includes the earlier [C1]–[C16] baselines |
+| Columns | 43 | [C17]–[C43] | Includes the earlier [C1]–[C16] baselines |
 | LLM fundamentals | 106 | [F22]–[F105] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 484 | [V482]–[V485] | Skips 00048 |
 
@@ -1966,6 +1976,7 @@ Run `./research check` after editing.
 [C40]: column/00040-group-boundaries/README.md
 [C41]: column/00041-shifted-cuts/README.md
 [C42]: column/00042-learned-cuts/README.md
+[C43]: column/00043-unknown-count/README.md
 
 [F1]: llm-fundamentals/00001-karpathy-gpt-local/README.md
 [F2]: llm-fundamentals/00002-llama2c-shakespeare/README.md

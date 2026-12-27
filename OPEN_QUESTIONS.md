@@ -108,12 +108,17 @@ and transfer fell below individual moves. [C42](column/00042-learned-cuts/README
 learned the cuts on 99.72% of first-seen ambiguous paths with the piece
 count known. It led random cuts on early discovery and tied on transfer.
 
-Can the same parser infer how many pieces make a trial? Keep trial edges
-and piece lengths of two or three. Use the same prior over possible
-counts for both arms and normalize piece frequencies. Compare count
-errors, exact splits on new paths, work, early effects and transfer.
-The archived generator always used six pieces. Testing variable true
-counts or overlapping spellings would require separate comparisons.
+[C43](column/00043-unknown-count/README.md) hid the fixed count. On
+first appearances it inferred the correct count 79.64% of the time and
+all boundaries 62.09% of the time. It solved every transfer. Always
+guessing six would get every count right on these streams.
+
+Can it distinguish five, six and seven groups within strings of identical
+length? Balance all three counts separately at lengths 14 and 15. Test
+the unchanged parser against uniform and supplied counts. Report count
+accuracy by length and true count, first-seen exact splits, preserved
+spans and transfer. Separate the cases with forced cuts given the count.
+Overlapping original spellings remain a separate question.
 
 [Recursive composition protocol](REUSABLE_PREDICTORS.md#4-recursive-composition)
 

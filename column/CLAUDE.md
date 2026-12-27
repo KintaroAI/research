@@ -1,6 +1,6 @@
 # Column
 
-Latest check (2026-12-27) · c/00042 · Complete. With six pieces of two or three moves, learned cuts recovered 99.72% of first-seen ambiguous splits. At 64 trials they yielded 12/12 correct cue cases versus 2/12 with random cuts. Both finished at 4,608/4,608.
+Latest check (2026-12-27) · c/00043 · Complete. With the count hidden, the parser recovered 62.09% of first-seen splits and solved 4,608/4,608 transfers versus 3.49% and 1,536 with random grouping. The true count stayed six.
 Self-organizing competitive categorization cell — a cortical minicolumn model.
 
 ## Repository Structure
@@ -19,7 +19,7 @@ make test               # legacy import smoke test only, see below
 ```
 
 The legacy `dev/Makefile` flattens its Python assertions into a comment.
-For C32 through C42 run `make test verify` in the experiment directory. The
+For C32 through C43 run `make test verify` in the experiment directory. The
 dedicated tests and archive checks run independently of the legacy recipe.
 
 ## Conventions

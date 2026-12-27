@@ -264,3 +264,16 @@ perfectly. Keep random grouping as a control because it preserved 755
 of 2,070 successful spans. Revisit how much of the early lead survives
 once the parser must infer the piece count. A claim about final gains
 needs a test where the control has room to improve.
+[C43 removed the hint](#separate-inferred-counts-from-useful-local-spans).
+
+## Separate inferred counts from useful local spans
+
+**27 December 2026.** [C43](column/00043-unknown-count/README.md) hid
+the count. The learner inferred 1,756/2,205 first-seen counts and 1,369
+exact splits, preserving 1,621/2,070 successful spans across all trials.
+It solved all 4,608 transfers versus 1,536 with uniform counts and cuts.
+Keep measuring local span recovery alongside exact splits. On the weaker
+seed, incorrect splits with the relevant span intact contributed 0.1503
+to a mean winning correlation of 0.3324. A constant count of six would
+be perfect on the current data. Revisit content-based counting when
+different true counts are equally likely at each raw length.

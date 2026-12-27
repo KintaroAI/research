@@ -1,6 +1,6 @@
 # column
 
-**Current · 2026-12-27** · [c/00042](00042-learned-cuts/README.md) · Complete. With six pieces of two or three moves, learned cuts recovered 99.72% of first-seen ambiguous splits. At 64 trials they yielded 12/12 correct cue cases versus 2/12 with random cuts. Both finished at 4,608/4,608.
+**Current · 2026-12-27** · [c/00043](00043-unknown-count/README.md) · Complete. With the count hidden, the parser recovered 62.09% of first-seen splits and solved 4,608/4,608 transfers versus 3.49% and 1,536 with random grouping. The true count stayed six.
 Self-organizing competitive categorization cell — a cortical minicolumn model.
 
 ## What
@@ -283,7 +283,7 @@ Pure CPU, PyTorch. ~5,000 steps/s for instantaneous and streaming.
 | [00040](00040-group-boundaries/README.md) | Do learned boundaries help at equal sequence length? | Complete · Two C39 streams. Original versus recut found 12/12 versus 7/12 at trial 256. Both solved 4,608/4,608 final transfers versus 2,688 ungrouped. Partial alignment survived. |
 | [00041](00041-shifted-cuts/README.md) | Can groups still transfer without any original interior cuts? | Complete · Reused two C40 streams and shifted every interior cut for 1,280 trials per cue. Shifted solved 1/12 cue cases at all checkpoints, giving 384/4,608 transfers. Aligned and Recut each solved 4,608, Flat 2,688. |
 | [00042](00042-learned-cuts/README.md) | Can recurring pieces reveal where to split the raw moves? | Complete · Reused two C41 streams. Learned all five cuts on 2,141/2,147 first-seen ambiguous paths versus 187 for Uniform. At 256 trials per cue the learners recovered 12/12 versus 7/12 effects. Both solved 4,608/4,608 transfers. |
-| [00043](00043-unknown-count/README.md) | Can the parser infer both count and boundaries from the raw moves? | Planned · Compare learned and uniform spelling probabilities on both C42 histories. |
+| [00043](00043-unknown-count/README.md) | Can the parser infer both count and boundaries from the raw moves? | Complete · Two C42 streams, 1,280 trials per cue. Infer got 1,756/2,205 fresh counts and 1,369 exact splits versus 753 and 77 for Blind. Infer solved 12/12 effects at 256, 11 at 640 and 12 at the end. Transfers were 4,608 versus 1,536. |
 
 ## Repository structure
 

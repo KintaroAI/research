@@ -38,4 +38,5 @@ Vary order and cue meaning independently. A fixed choice passed C33 and scored h
 Measure coverage. C36's early pooling lead faded in C37 with 63/64 paths seen by trial 256.
 Track first sighting, admission and win. In C38 one operation took 1,024 trials to enter.
 Count surviving spans (C40). Moving every cut hurt more than ungrouping (C41).
-With six pieces, learned cuts beat random cuts at 256 trials, then tied on transfer (C42).
+Learned cuts sped up discovery (C42). Hiding the fixed count gave 62% exact fresh
+splits and perfect transfer (C43). Vary true counts within each length.

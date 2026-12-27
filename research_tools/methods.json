@@ -379,12 +379,16 @@
       "action segmentation",
       "learned cuts",
       "unigram segmentation",
-      "dynamic programming segmentation"
+      "dynamic programming segmentation",
+      "unknown count",
+      "group count",
+      "variable length segmentation",
+      "count inference"
     ],
-    "inputs": "C7 combines two local category distributions. C33 uses marked 6×6 tiles and anonymous calls. C36–C38 take a cue, six frozen board operations and a success bit. C38 keeps four candidates per cue and offers one every 32 trials. C39 compares six C37 calls with their expansion into 12–18 primitive actions. C40 shuffles the six lengths. C41 moves all five cuts one step together on the same moves and bits. C42 takes each complete A/B path once, six slots and lengths two or three. Only the downstream learner sees cues and success bits.",
-    "outputs": "C7 supplies a representation for the next cell. C33 returns intermediate tiles and a one-hot button grid. C36–C42 compile one 36-link map per cue. C38 carries 188 packed bytes of candidates per cue. C39 can call a learned map inside another. C40 measures surviving offsets, span widths and score contributions. C41 checks surviving effects at displaced positions. C42 chooses cuts from earlier counts and then accumulates expected piece counts over all legal splits.",
-    "evidence": "C7 mean normalized mutual information on modular addition was 0.377 with circular convolution versus 0.237 for one cell. C33 solved 1,536/1,536 trials across four unfamiliar orders and every swap followed the donor. C35 solved 6,144/6,144 versus half for a fixed choice. C36 pooled equivalent actions to find 8/8 groups versus 6/8 after 256 trials per cue. C37 pooled scores solved 3,072/3,072 after random practice versus 2,688 separately. C38 evicting the weakest of four candidates matched 22 slots at 3,072/3,072 versus 384 cyclically and 768 fixed. C39 retained boundaries and solved 4,608/4,608 transfers versus 2,688 expanded and zero with shuffled feedback. C40 solved 12/12 cue cases with original boundaries versus 7/12 recut at 256 trials. Both reached 12/12 by 640 and 4,608/4,608 on final transfer. C41 shifted cuts solved 384/4,608 against 2,688 ungrouped and 4,608 in either grouped control. C42 recovered 2,141/2,147 first-seen ambiguous paths versus 187 with uniform random cuts under matched search. At 256 trials per cue it found 12/12 effects versus 7/12.",
-    "limits": "C7 supplied the operation. C33 and C35 supplied the groups. C36 balances every placement, making the pooled target feature optimal. C37 reuses C36 tiles and covers 63/64 paths by trial 256 on both seeds. Uniform placement still favors pooling. C38 reuses C37 and measures packed storage only. C39 has different discovery costs, exact frozen maps, two seeds, three effects and 384 reused test tiles. The simulator always respects group boundaries. C40 matches 21 windows per trial but changes the vocabulary. 5,807/15,360 hidden spans retained both ends and call count. Score decomposition is post hoc. C41 lost all original interior cuts but kept the correct effect at the same group indices on 403/2,070 successes. End lengths and vocabulary changed. C42 reuses both C41 streams. The four hidden spellings are prefix-free. Trial boundaries, piece count and allowed lengths were supplied. Work counts match between new arms but storage can differ.",
+    "inputs": "C7 combines two local category distributions. C33 uses marked 6×6 tiles and anonymous calls. C36–C38 take a cue, six frozen board operations and a success bit. C38 keeps four candidates per cue and offers one every 32 trials. C39 compares six C37 calls with their expansion into 12–18 primitive actions. C40 shuffles the six lengths. C41 moves all five cuts one step together on the same moves and bits. C42 takes each complete A/B path once, six slots and lengths two or three. Only the downstream learner sees cues and success bits. C43 removes the count hint. It keeps the same trial edges and lengths of two or three.",
+    "outputs": "C7 supplies a representation for the next cell. C33 returns intermediate tiles and a one-hot button grid. C36–C43 compile one 36-link map per cue. C38 carries 188 packed bytes of candidates per cue. C39 can call a learned map inside another. C40 measures surviving offsets, span widths and score contributions. C41 checks surviving effects at displaced positions. C42 chooses cuts from earlier counts and then accumulates expected piece counts over all legal splits. C43 estimates counts by averaging over possible length patterns and chooses cuts within the winning count.",
+    "evidence": "C7 mean normalized mutual information on modular addition was 0.377 with circular convolution versus 0.237 for one cell. C33 solved 1,536/1,536 trials across four unfamiliar orders and every swap followed the donor. C35 solved 6,144/6,144 versus half for a fixed choice. C36 pooled equivalent actions to find 8/8 groups versus 6/8 after 256 trials per cue. C37 pooled scores solved 3,072/3,072 after random practice versus 2,688 separately. C38 evicting the weakest of four candidates matched 22 slots at 3,072/3,072 versus 384 cyclically and 768 fixed. C39 retained boundaries and solved 4,608/4,608 transfers versus 2,688 expanded and zero with shuffled feedback. C40 solved 12/12 cue cases with original boundaries versus 7/12 recut at 256 trials. Both reached 12/12 by 640 and 4,608/4,608 on final transfer. C41 shifted cuts solved 384/4,608 against 2,688 ungrouped and 4,608 in either grouped control. C42 recovered 2,141/2,147 first-seen ambiguous paths versus 187 with uniform random cuts under matched search. At 256 trials per cue it found 12/12 effects versus 7/12. C43 got 1,756/2,205 counts and 1,369 exact splits on first appearances versus 753 and 77 for uniform counts and cuts. Transfer was 4,608/4,608 versus 1,536.",
+    "limits": "C7 supplied the operation. C33 and C35 supplied the groups. C36 balances every placement, making the pooled target feature optimal. C37 reuses C36 tiles and covers 63/64 paths by trial 256 on both seeds. Uniform placement still favors pooling. C38 reuses C37 and measures packed storage only. C39 has different discovery costs, exact frozen maps, two seeds, three effects and 384 reused test tiles. The simulator always respects group boundaries. C40 matches 21 windows per trial but changes the vocabulary. 5,807/15,360 hidden spans retained both ends and call count. Score decomposition is post hoc. C41 lost all original interior cuts but kept the correct effect at the same group indices on 403/2,070 successes. End lengths and vocabulary changed. C42 reuses both C41 streams. The four hidden spellings are prefix-free. Trial boundaries, piece count and allowed lengths were supplied. Work counts match between new arms but storage can differ. C43 reuses the fixed six-piece data. A constant count of six is perfect on count alone. The two new arms match graph and padded work but score different numbers of real windows.",
     "code": [
       "column/dev/benchmark_composition.py:combine_outputs",
       "column/dev/benchmark_composition.py:run_pipeline",
@@ -428,7 +432,14 @@
       "column/dev/piece_parser.py:segment",
       "column/dev/learned_cuts.py:fit_pooled",
       "column/dev/learned_cuts.py:replay",
-      "column/dev/learned_cuts.py:recovery"
+      "column/dev/learned_cuts.py:recovery",
+      "column/dev/count_parser.py:alternatives",
+      "column/dev/count_parser.py:marginal",
+      "column/dev/count_parser.py:choose",
+      "column/dev/count_parser.py:segment",
+      "column/dev/unknown_count.py:replay",
+      "column/dev/unknown_count.py:recovery",
+      "column/dev/verify_unknown_count.py:diagnose"
     ],
     "negative": {
       "C6": "The prototype learner scored zero normalized mutual information on modular addition with perfect input codes and an outer product.",
@@ -440,14 +451,15 @@
       "C39": "Flat missed both two-call half turns. Only the half turn was absent from both action sets. All effects already fit within three primitive steps.",
       "C40": "No final advantage for the original cuts. The surviving spans contributed +0.1943 to the mean winning correlation and the rest −0.0051. Arbitrary compression remains untested.",
       "C41": "One of 12 cue cases passed at all checkpoints despite 21 windows as in Aligned and Recut. Shifted tied Flat on half turns on seed 1.",
-      "C42": "Both reached 12/12 by 640 trials and 4,608/4,608 transfers at the end. Uniform retained 755/2,070 successful spans despite 8.71% exact splits on first-seen ambiguous paths."
+      "C42": "Both reached 12/12 by 640 trials and 4,608/4,608 transfers at the end. Uniform retained 755/2,070 successful spans despite 8.71% exact splits on first-seen ambiguous paths.",
+      "C43": "Exact splits fell from 2,141 to 1,311 on C42’s 2,147 fresh ambiguous paths. Correct effects fell from 12/12 at 256 to 11 at 640 and returned to 12 at 1,280."
     },
     "related": {
       "routing-by-cue-order": "Learn the sequence of operations separately from the skills.",
       "testing-a-shared-symbol": "Intervene on intermediate messages to check that later predictions actually depend on them.",
       "slow-votes-and-fast-warnings": "Compare reserving space for a rotating challenger with removing the weakest resident. Track admission and displacement separately."
     },
-    "next": "Hide the piece count. Keep trial edges and lengths two and three. Normalize frequencies and match the count prior. Score counts, exact fresh splits, work, early discovery and transfer separately."
+    "next": "Vary true counts five through seven equally within lengths 14 and 15. Compare with random and supplied counts. Score per count and length, separating cases with forced cuts."
   },
   "routing-by-cue-order": {
     "aliases": [

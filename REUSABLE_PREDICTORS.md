@@ -12,19 +12,20 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-[C42](column/00042-learned-cuts/README.md) learned where to split
-raw actions without the original spellings or feedback. Given six
-pieces of two or three moves, it recovered 2,141/2,147 first-seen
-ambiguous paths versus 187 with random cuts. At 256 trials per cue
-the learner had 12/12 effects versus 7/12. Both reached 12/12 by
-640 and scored 4,608/4,608 on transfer.
+[C43](column/00043-unknown-count/README.md) hid the number of pieces.
+On 2,205 first appearances the parser got 79.64% of counts and 62.09%
+of whole splits right. It preserved 1,621/2,070 successful spans
+overall and solved 4,608/4,608 transfers versus 1,536 for uniform
+grouping. The true count stayed six. Always guessing six would be
+perfect on count alone.
 
-**Next proposal** · Hide only the piece count. Keep trial boundaries
-and lengths two and three. Compare normalized learned and uniform
-scores with the same prior over counts. Track count errors, fresh
-splits, cost and early discovery. The data still have six true pieces.
-Start with `./research tool "action segmentation"`, [the parser](column/dev/piece_parser.py)
-and `~/data/research/column/exp_00042/001_learned/`. [Earlier admission
+**Next proposal** · Vary the true count among five, six and seven
+equally within both 14- and 15-move trials. Compare the unchanged
+[parser](column/dev/count_parser.py) with random and supplied counts.
+Score counts, first-seen splits, intact spans and transfer by count
+and length. Start with `./research tool "action segmentation"` and
+[the C43 viewer](/home/user/data/research/column/exp_00043/001_count/comparison.html).
+[Earlier admission
 with four slots](column/00038-limited-memory/README.md) and the
 [weaker-signal test](#3-learned-connections) remain open.
 [Shakespeare parent messages](DECISIONS.md#pause-shakespeare-parent-messages)
@@ -204,7 +205,9 @@ enough alignment to leave the final advantage of original boundaries
 unresolved. [C41](column/00041-shifted-cuts/README.md) displaced all five
 cuts. The result fell below individual moves. [C42](column/00042-learned-cuts/README.md)
 inferred cuts from recurring pieces and sped up discovery at fixed
-piece count. Test unknown count before adding a third round.
+piece count. [C43](column/00043-unknown-count/README.md) retained
+perfect transfer after hiding that count despite many split errors.
+Test variable true counts before adding a third round.
 
 Start with asymmetric tiles. Independently learn **A** to rotate a tile a quarter turn, **B** to reflect it
 and **C** to locate a marked feature. Freeze all three. Choose examples on which order changes the answer.
