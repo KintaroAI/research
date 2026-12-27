@@ -15,7 +15,7 @@ There are four topics. Each is a directory with its own `README.md` (overview, c
 | `visual-motor-agent/` | One universal next-token model (pixels, body, moves) living one life and learning online; C++/CUDA model, Python worlds, small PyTorch models beside it | **Active** since 2026-10-23 | vm-00485 (2026-12-27). Failed precision checks on the rescaled observations. In diagnostics both devices chose Original on every cursor clip, losing all exact layouts. |
 | `thalamus-sorter/` | Topographic maps from temporal correlation; clusters wired to columns, a feedback loop, a forage benchmark | Complete · 2026-12-27 | 34 through ts-00035. Selecting the stronger match solved all clean trials. Refusal stopped 38 visible errors but declined 1,178 valid forecasts. |
 | `column/` | A soft winner-take-all cell with Hebbian learning and no backprop (a cortical minicolumn model) | Running · 2026-12-27 | 31 through c/00031. Protect only local pairs that saw all four patterns twice before their first contradiction. |
-| `llm-fundamentals/` | GPT-2 training in raw CUDA/C: banded sparsity, grokking, sequential evaluation, fact memorization | Running · 2026-12-27 | 78 through F00077. Keep several lengths of recent history in play when a change is possible, using only the 64 bytes left in the two-tree budget. |
+| `llm-fundamentals/` | GPT-2 training in raw CUDA/C: banded sparsity, grokking, sequential evaluation, fact memorization | Planned · 2026-12-27 | 79 through F00078. Lengthen the opening average from 32 to 128 updates to cover the delay in document order. |
 
 ### Current focus (2026-12-27)
 

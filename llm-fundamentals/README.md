@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-27)** · 78 experiments through [00077](00077-hidden-context/README.md). Running. Keep several lengths of recent history in play when a change is possible, using only the 64 bytes left in the two-tree budget.
+**State (2026-12-27)** · 79 experiments through [00078](00078-slower-average/README.md). Planned. Lengthen the opening average from 32 to 128 updates to cover the delay in document order.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -250,6 +250,7 @@ pip install torch numpy
 | [00075-transfer-alarm](./00075-transfer-alarm/) | Complete | Every vowel swap was detected. Eight unwanted alarms occurred later, including one when two related sources benefited from sharing. |
 | [00076-split-trees](./00076-split-trees/) | Complete | Under the same 3.88 MB limit, a detected split beat pooled counts by 0.048–0.053 bits per character. Equal voting still won short visits. |
 | [00077-hidden-context](./00077-hidden-context/) | Running | Keep several lengths of recent history in play when a change is possible, using only the 64 bytes left in the two-tree budget. |
+| [00078-slower-average](./00078-slower-average/) | Planned | Lengthen the opening average from 32 to 128 updates to cover the delay in document order. |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 
