@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang=en><meta charset="utf-8"><meta name=viewport content="width=device-width, initial-scale=1">
+<title>VM 00483 · Vision learning rates</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6f6;color:#153541;font:16px/1.45 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1220px;padding:28px 24px 48px;margin:auto}h1{font-size:clamp(1.7rem,4.2vw,2.9rem);line-height:1.1;margin:.3em 0}
+h2{font-size:1.25rem;margin:25px 0 10px}p{max-width:85ch;color:#425d67}small{color:#006854;font-weight:bold;letter-spacing:.07em}
+.controls{display:flex;align-items:end;gap:12px;flex-wrap:wrap;padding:12px 0}label{display:grid;gap:4px;font-size:.9rem;font-weight:600}
+button,select,input{cursor:pointer;accent-color:#006854}button,select{font:inherit;color:#153541;border:1px solid #a2b5b9;border-radius:7px;padding:8px;background:white}
+button{background:#006854;color:white;font-weight:bold;padding:7px 18px}button:hover{background:#044b41}input{height:30px;width:150px}
+.grid{display:grid;grid-template-columns:9rem repeat(5,minmax(0,1fr));align-items:center;gap:8px}.scene{background:#fff;border:1px solid #dce4e4;border-radius:12px;padding:8px;margin-bottom:8px}.heads{padding:8px;font-size:.95rem;font-weight:700;text-align:center}
+.info{font-size:.93rem;padding:5px}.info b{display:block;color:#006854;font-size:1.2rem}.cell{display:grid;justify-items:center;align-self:stretch;align-content:center;gap:3px;min-width:0;text-align:center}
+canvas{width:100%;aspect-ratio:1;display:block;border-radius:3px;image-rendering:pixelated}.missing{color:#9f3e18}.cell span{font-weight:600;font-size:.95rem}
+.scroll{overflow:auto}table{border-spacing:0;border-collapse:collapse;width:100%;font-size:.96rem;background:white}td,th{border-bottom:1px solid #dce4e4;text-align:right;padding:9px 10px;white-space:nowrap}
+th{background:#e4efec;text-align:right}td:first-child,th:first-child{text-align:left}td.pass{color:#006854;font-weight:bold}td.fail{color:#963d18;font-weight:bold}
+@media(max-width:850px){main{padding:18px 10px}.grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}.info{grid-column:1/-1}.info b{display:inline;margin-right:12px}.heads span:first-child{display:none}
+.heads,.cell span{font-size:clamp(10px,2.6vw,14px)}.controls{gap:6px}.scene{padding:6px}.cell{overflow-wrap:anywhere}}
+</style>
+<main>
+<small>VM 00483 &nbsp; / &nbsp; OPEN PROBES &nbsp; / &nbsp; ONE SCHEDULE</small>
+<h1>How slowly should vision change?</h1>
+<p>The Transformer stays frozen while its encoder and decoder learn to draw cursor boards. Compare the same inputs at different learning rates. Original uses the old vision weights. The standard rate is 0.0003.</p>
+<div class=controls>
+<label>Updates<select id=step><option value=500>500</option><option value=3000>3,000</option></select></label>
+<label>Open recording<select id=rec><option>1001</option><option>3001</option><option>3002</option><option>3003</option></select></label>
+<label>Old worlds<select id=mode><option value=forecast>Forecast</option><option value=optical>Reconstruct truth</option></select></label>
+<label>Cursor clip<select id=clip><option>792 · Blocked, lit</option><option>1152 · Overlap, lit</option><option>180 · Blocked, unlit</option><option>612 · Clear, lit</option></select></label>
+<label><output id=timer>Scored frames</output><input type=range min=0 max=8 value=8 id=frame aria-label="Frame or endpoints"></label>
+<button id=play>Play</button>
+</div>
+<div class="grid heads"><span></span><span>Truth</span><span>Original</span><span>1×</span><span>0.1×</span><span>0.01×</span></div>
+<div id=images></div>
+<p id=note></p>
+<p>Each row shows one example. The numbers pool every test case at the stated endpoint, even during playback. Letters show the first page at age zero. A and Discs predictions use 24 observed frames. The cursor row uses an independent four-frame clip shown at half speed.</p>
+<h2>Both requirements at this update count</h2>
+<div class=scroll><table><thead><tr><th>Rate</th><th>A loss, pp</th><th>Food loss, pp</th><th>Exact clips</th><th>Edge gain</th><th>Tile gain</th><th>Retain</th><th>Acquire</th></tr></thead><tbody id=gates></tbody></table></div>
+<p>Retention allows less than ten percentage points lost on each forecast. Acquisition requires 95% exact cursor clips and at least 75% of the standard rate’s improvement on each of two errors. Edge error measures contrast on sharp board edges. Tile error covers occupied cells. Gains compare with Original.</p>
+<h2>Motion and reconstruction checks</h2>
+<div class=scroll><table><thead><tr><th>Rate</th><th>A reconstructed</th><th>Food reconstructed</th><th>Food forecast</th><th>Center check</th><th>Missing</th><th>Area ratio</th></tr></thead><tbody id=motion></tbody></table></div>
+<p>The alternate center check averages near-best matches and can score higher or lower than the best match. Missing means no positive local match. Area is the ratio of detected to actual disc pixels near the true center. The two reconstruction columns use the actual future. Other columns measure the forecast.</p>
+<p id=stopped></p>
+</main>
+<script>
+const report=__SCORES__,sprites=__FRAMES__,arms=report.arms;
+const $=id=>document.getElementById(id), worlds=['A','Discs','Cursor'], titles=['Letters','Discs','Cursor'];
+const px=new Map(), tasks=[];
+for(const [world,records] of Object.entries(sprites)) for(const [name,uri] of Object.entries(records)){
+ const im=new Image();im.src=uri;px.set(world+name,im);tasks.push(im.decode());
+}
+const names=()=>['Truth','Original',...['Both','Tenth','Hundredth'].map(k=>k+$('step').value)];
+const percent=value=>(100*value).toFixed(2)+'%', score=row=>percent(row.hits/row.n);
+const mark=v=>'<td class="'+(v?'pass':'fail')+'">'+(v?'Yes':'No')+'</td>';
+const row=cells=>cells.map(v=>'<td>'+v+'</td>').join('');
+function update(){
+ const i=$('rec').selectedIndex,j=$('clip').selectedIndex, h=+$('frame').value, mode=$('mode').value;
+ const labels=['Original','1×','0.1×','0.01×'],tick=h===8?[6,7,3]:[h,h,Math.floor(h/2)];
+ $('timer').textContent=h===8?'Scored frames':'Future +'+(h+1)+' / board '+(tick[2]+1);
+ $('images').replaceChildren();
+ worlds.forEach((world,index)=>{
+   const line=document.createElement('div');line.className='grid scene';$('images').append(line);
+   line.innerHTML='<div class=info><b>'+titles[index]+'</b>'+['A glyphs at +7','Food at +8','Exact clips'][index]+'</div>';
+   names().forEach((name,col)=>{
+     const cell=document.createElement('div');line.append(cell);cell.className='cell';
+     const a=arms[name];
+     if(col&&!a){cell.classList.add('missing');cell.textContent='Stopped at 500';return;}
+     const key=world+name+(col&&index<2?mode:'');
+     const tile=document.createElement('canvas');tile.height=tile.width=64;cell.append(tile);
+     tile.setAttribute('aria-label',titles[index]+' '+name+' frame '+(tick[index]+1));
+     tile.getContext('2d').drawImage(px.get(key),tick[index]*64,(index===2?j:i)*64,64,64,0,0,64,64);
+     const caption=document.createElement('span');cell.append(caption);
+     caption.textContent=!col?'Reference':index===2?a.cursor.exact_clips+'/1224':score(a[world][mode]);
+   });
+ });
+ $('note').textContent=mode==='forecast'?'Forecasts come from history alone.':'Reconstruction gives the encoder the actual eight future frames and bypasses the Transformer.';
+ let gates='',motion='';
+ names().slice(1).forEach((name,k)=>{
+   const a=arms[name],title=labels[k];
+   if(!a){gates+='<tr><td>'+title+'</td><td colspan=7>Stopped at 500</td></tr>';return;}
+   const d=a.Discs.forecast,x=a.assessment;
+   motion+='<tr>'+row([title,score(a.A.optical),score(a.Discs.optical),score(d),percent(d.centre/d.n),percent(d.missing/d.n),d.area_mean.toFixed(2)])+'</tr>';
+   if(x) gates+='<tr>'+row([title,(100*x.lost.A/a.A.forecast.n).toFixed(2),(100*x.lost.Discs/d.n).toFixed(2),percent(a.cursor.exact_clips/a.cursor.clips),percent(x.improvement_fraction.edge_mae),percent(x.improvement_fraction.object_mae)])+mark(x.retained)+mark(x.acquired)+'</tr>';
+ });
+ $('motion').innerHTML=motion;$('gates').innerHTML=gates;
+ $('stopped').textContent=Object.entries(report.decisions).filter(([k,v])=>Object.values(v.stop).some(Boolean)).map(([k])=>(k==='Tenth'?'0.1×':'0.01×')+' stopped at 500 after a forecast lost at least 30 points overall and at least 20 in every recording.').join(' ');
+}
+let clock=null;
+function stop(){clearInterval(clock);clock=null;$('play').textContent='Play';}
+Promise.all(tasks).then(()=>{
+ for(const id of ['rec','step','clip','mode','frame']) $(id).oninput=()=>{stop();update()};
+ $('play').onclick=()=>{if(clock)return stop();$('play').textContent='Pause';$('frame').value=0;update();
+ clock=setInterval(()=>{$('frame').value=+$('frame').value+1;update();if(+$('frame').value===8)stop();},470)};
+ update();document.body.dataset.ready='yes';
+});
+</script>
+</html>
