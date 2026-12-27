@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-27)** · 66 experiments through [00065](00065-try-the-model/README.md). Running. Test the packed tree and Transformers on independent short prompts with a fresh start on every row.
+**State (2026-12-27)** · 67 experiments through [00066](00066-delayed-check/README.md). Running. Require a second win on later excerpts before committing to a change in document order.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -238,6 +238,7 @@ pip install torch numpy
 | [00063-longer-comparison](./00063-longer-comparison/) | Complete | A 32-excerpt comparison detected all 46 shuffled changes. Both texts caused false alarms in document order. |
 | [00064-local-split](./00064-local-split/) | Running | Let the adjacent letters decide when one Transformer should split into two. |
 | [00065-try-the-model](./00065-try-the-model/) | Running | Test the packed tree and Transformers on independent short prompts with a fresh start on every row. |
+| [00066-delayed-check](./00066-delayed-check/) | Running | Require a second win on later excerpts before committing to a change in document order. |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 
