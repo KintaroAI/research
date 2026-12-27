@@ -4,7 +4,7 @@ Prototype implementations of **thalamic topographic map formation** — the firs
 
 ## Current state (2026-12-27)
 
-[ts-00031](00031-slow-decoys/README.md) · Complete. Adjusting for how often each channel changed recovered all 32 pairs when raw matches found zero on sparse AND.
+[ts-00032](00032-refuse-links/README.md) · Running. Can a receiver refuse to connect when no sender predicts its outcome?
 
 The sections from "What this is" on describe the first prototypes (`variance/`, `simulated_annealing/`, `greedy/`, `mst/`, `spatial_coherence/`). The work since then is in `dev/` and the numbered experiments below. The design history is in [`SORTER.md`](SORTER.md), the signal design in [`MODALITIES.md`](MODALITIES.md), working notes in [`CLAUDE.md`](CLAUDE.md), `dev/DESIGN.md` and `dev/METRICS.md`.
 
@@ -52,6 +52,7 @@ One row per experiment directory; the status is the one stated in its README. Th
 | [00029](00029-hidden-neighbors/README.md) | Finding the neighbors of an XOR cell | 2026-12-27 | Complete |
 | [00030](00030-unknown-timing/README.md) | Hidden neighbors without a known change time | 2026-12-27 | Complete |
 | [00031](00031-slow-decoys/README.md) | Slow decoys | 2026-12-27 | Complete |
+| [00032](00032-refuse-links/README.md) | Refuse unhelpful links | 2026-12-27 | Running |
 
 ## What this is
 
