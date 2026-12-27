@@ -256,7 +256,7 @@ pip install torch numpy
 | [00081-third-branch](./00081-third-branch/) | Complete | Four consecutive warnings detected both spelling conflicts by excerpt six. Only the copy of the story learner preserved both old skills. |
 | [00082-copy-window](./00082-copy-window/) | Complete | Choosing the parent by four excerpts raised first-block copy updates from 8 to 498 of 512. Both orders retained old skills on these development cases. |
 | [00083-within-text](./00083-within-text/) | Complete | Jumps within one text reproduced half the short-visit benefit of tracking context length. Keeping words intact left about 0.001 bits per character. |
-| [00084-second-average](./00084-second-average/) | Planned | Check whether a slower average preserves both old skills from different starting weights in the original document order. |
+| [00084-second-average](./00084-second-average/) | Complete | Both orders kept the earlier skill. During 32 return visits competition saved 0.088–0.093 bits per character over Single and 0.054–0.057 over Fixed. |
 | [00085-second-window](./00085-second-window/) | Complete | Each copy got 6,136 of 6,144 updates. Through 512, both evolving learners exactly matched the two-model control. The parent served as a backup. |
 | [00086-average-drift](./00086-average-drift/) | Complete | Against its own initial score the slower average lost at most 0.01517 at detection, versus 0.12231 for the faster average. Waiting to 128 broke the limit. |
 | [00087-smaller-shifts](./00087-smaller-shifts/) | Complete | Only two of ten damaging runs triggered the warning. Swapping i and o damaged both pairs without a single alarm. |
