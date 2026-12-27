@@ -14,6 +14,7 @@ def arguments():
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="action", required=True)
     for action, description, arg in [
+        ("brief", "Load the toolbox names, findings and rules of thumb for a fresh session.", None),
         ("index", "Show categories and counts. Use --json for the full index.", None),
         ("find", "Search methods, report titles and openings, questions and decisions.", "query"),
         ("tool", "Show a method by title, slug or alias, e.g. temporary-branching.", "name"),
@@ -25,6 +26,8 @@ def arguments():
         cmd = commands.add_parser(action, help=description, description=description)
         if arg:
             cmd.add_argument("query", nargs="*" if action == "find" else "+", metavar=arg)
+        if action == "brief":
+            cmd.add_argument("--short", action="store_true", help="Omit the method lists.")
         if action == "find":
             scope = cmd.add_mutually_exclusive_group()
             scope.add_argument("--negative", action="store_true",
@@ -45,6 +48,8 @@ def arguments():
 def lookup(c, args):
     cmd = args.action
     query = " ".join(getattr(args, "query", []))
+    if cmd == "brief":
+        return c.brief(short=args.short)
     if cmd in {"index", "check"}:
         counts = Counter(t["category"] for t in c.tools.values())
         result = dict(methods=len(c.tools), reports=len(c.reports), categories=dict(counts),
@@ -71,7 +76,14 @@ def lookup(c, args):
 
 
 def render(cmd, result):
-    if cmd in {"index", "check"}:
+    if cmd == "brief":
+        print(result["intro"] + "\n")
+        for category, item in result["categories"].items():
+            print(f"- **{category}** {item['rule']} ({' '.join(item['reports'])}).")
+            if item.get("methods"):
+                print("  " + " · ".join(item["methods"]))
+        print("\n" + result["combine"])
+    elif cmd in {"index", "check"}:
         print(f"{result['methods']} methods in {len(result['categories'])} categories, "
               f"{result['reports']} reports, {result['curated']} curated methods, "
               f"{result['notes']} plan, question and decision sections.")

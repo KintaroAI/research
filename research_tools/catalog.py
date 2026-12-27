@@ -19,6 +19,7 @@ CODE = {".py", ".c", ".h", ".cu", ".cuh", ".cpp", ".sh", ".js", ".rs", ".cc"}
 SOURCE_NAME = re.compile(r"(?<![\w./-])([\w-]+(?:/[\w-]+)*\.(?:py|cu|cpp|sh|rs))\b")
 MEMORY = ("REUSABLE_PREDICTORS.md", "OPEN_QUESTIONS.md", "DECISIONS.md")
 TOOLBOX = "TOOLBOX.md"
+BRIEF = "research_tools/BRIEF.md"
 
 
 def slug(title):
@@ -268,9 +269,43 @@ class Catalog:
             raise ValueError(f"Missing symbol: {code}")
         return f"{file}:{line} ({symbol})"
 
+    def brief(self, short=False):
+        """Combine one reviewed lesson per category with the live toolbox headings."""
+        methods = defaultdict(list)
+        evidence = defaultdict(set)
+        for tool in self.tools.values():
+            category = tool["category"]
+            methods[category].append(tool["title"])
+            evidence[category].update(tool["reports"])
+        source = (self.root / BRIEF).read_text()
+        intro, body = source.split("\n- **", 1)
+        body, end = body.split("\n\n## ", 1)
+        rows = {}
+        for line in ("- **" + body).splitlines():
+            match = re.fullmatch(r"- \*\*(.+?)\*\* (.+) \(([^()]+)\)\.", line)
+            if not match:
+                raise ValueError(f"Malformed brief entry: {line}")
+            category, rule, labels = match.groups()
+            if category not in methods or category in rows:
+                raise ValueError(f"Unknown or repeated brief category: {category}")
+            for label in labels.split():
+                if label not in evidence[category] or label not in self.reports:
+                    raise ValueError(f"{category} has no evidence for {label}")
+            rows[category] = dict(rule=rule, reports=labels.split())
+            if not short:
+                rows[category]["methods"] = methods[category]
+        missing = methods.keys() - rows.keys()
+        if missing:
+            raise ValueError("Missing brief categories: " + ", ".join(sorted(missing)))
+        return dict(intro=intro.rstrip(), categories=rows, combine="## " + end.rstrip())
+
     def check(self):
         errors = list(self.issues)
         errors.extend(self._guide_errors())
+        try:
+            self.brief()
+        except (OSError, ValueError) as exc:
+            errors.append(f"{BRIEF}: {exc}")
         for label, report in self.reports.items():
             if not report["tools"]:
                 errors.append(f"No toolbox method cites {label}")

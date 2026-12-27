@@ -1,0 +1,591 @@
+{
+  "task": "Given the supplied starting guide, answer four separate research questions with at most 16 total lookups.\nFor evidence you can call from the repo root\nPYTHONPATH=. python3 LOOKUP find \"query\"\nor replace find with tool \"exact or unambiguous partial method name\" or report ID (e.g. F94).\nFind returns up to 5 methods or reports. Tool returns the entry and references. Report returns the opening 3500 characters. You can batch lookups. Budget includes errors. Only use the packet and this interface. Don't read any other files or browse.\nFor each question give a concrete combination of two methods, name a supporting report ID with a specific checked finding for each part if possible, identify an interface or pitfall to handle and a decisive matched control. Treat combinations as proposals. Do not invent citations. Keep to 110 words max per question.\n",
+  "rubric": "Blind assessment. Judge each answer independently against its question and the suggested key. Accept valid alternatives.\nAward 1 or 0 for each of the following in order: (1) concrete method for the first part, (2) complementary method for the other part, (3) relevant correctly cited report with concrete checked finding on first part, (4) likewise for second part, (5) a meaningful matched control addressing the uncertainty, (6) explicit timing/interface or threat and how to handle it. Avoid credit for unsupported specifics. Verify citations you are unsure about using the numbered reports via ./research experiment ID or reading those reports only. No access to any other agent work or different packet, no further sources. Do not infer the method from writing. Return a JSON array of four objects in question order, each keyed by A, B, C each containing a list of six binary scores, and \"why\" with brief reasons for omissions by letter. No extra text.",
+  "guides": {
+    "index": "index",
+    "short": "brief --short",
+    "full": "brief"
+  },
+  "lookups": {
+    "index": [
+      [
+        "find",
+        "direction"
+      ],
+      [
+        "find",
+        "reversed controls"
+      ],
+      [
+        "find",
+        "codebook"
+      ],
+      [
+        "find",
+        "replay"
+      ],
+      [
+        "find",
+        "sparse"
+      ],
+      [
+        "find",
+        "reversal"
+      ],
+      [
+        "find",
+        "symbols"
+      ],
+      [
+        "find",
+        "counts"
+      ],
+      [
+        "find",
+        "binary"
+      ],
+      [
+        "find",
+        "alternating"
+      ],
+      [
+        "find",
+        "distractor"
+      ],
+      [
+        "find",
+        "receiver"
+      ],
+      [
+        "tool",
+        "choosing which endings"
+      ],
+      [
+        "tool",
+        "choosing experiences"
+      ],
+      [
+        "find",
+        "silent"
+      ],
+      [
+        "find",
+        "sequence"
+      ]
+    ],
+    "short": [
+      [
+        "find",
+        "direction"
+      ],
+      [
+        "find",
+        "reversal"
+      ],
+      [
+        "find",
+        "reversed controls"
+      ],
+      [
+        "find",
+        "codebook"
+      ],
+      [
+        "find",
+        "rare passages"
+      ],
+      [
+        "find",
+        "wiring"
+      ],
+      [
+        "find",
+        "zigzag"
+      ],
+      [
+        "find",
+        "symbols"
+      ],
+      [
+        "find",
+        "age"
+      ],
+      [
+        "find",
+        "reservoir"
+      ],
+      [
+        "find",
+        "order"
+      ],
+      [
+        "find",
+        "sparse"
+      ],
+      [
+        "tool",
+        "Backing off to shorter histories"
+      ],
+      [
+        "find",
+        "unusual"
+      ],
+      [
+        "report",
+        "S33"
+      ],
+      [
+        "tool",
+        "Ordered recall with recurrent state"
+      ]
+    ],
+    "full": [
+      [
+        "tool",
+        "Visual lookup by temporal correlations"
+      ],
+      [
+        "tool",
+        "Routing by cue order"
+      ],
+      [
+        "tool",
+        "Matched cues and centering"
+      ],
+      [
+        "tool",
+        "Quantized predictive feedback"
+      ],
+      [
+        "tool",
+        "Choosing which endings to store"
+      ],
+      [
+        "tool",
+        "Choosing experiences for replay by surprise"
+      ],
+      [
+        "tool",
+        "Choosing what to pass between cells"
+      ],
+      [
+        "tool",
+        "Testing a shared symbol"
+      ],
+      [
+        "tool",
+        "Locating interference by swapping modules"
+      ],
+      [
+        "find",
+        "direction"
+      ],
+      [
+        "find",
+        "silent"
+      ],
+      [
+        "find",
+        "zigzag"
+      ],
+      [
+        "tool",
+        "Correlation of changes"
+      ],
+      [
+        "tool",
+        "Finding neighbors when correlations reverse"
+      ],
+      [
+        "tool",
+        "Ordered recall with recurrent state"
+      ],
+      [
+        "report",
+        "S31"
+      ]
+    ]
+  },
+  "cases": [
+    {
+      "question": "During calibration I can record a tracker’s direction cells alongside dozens of binary sensors, many almost silent. Later I get only the sensors. How could I recover the wiring and distinguish zigzags from repeated reversals?",
+      "key": {
+        "methods": [
+          {
+            "report": "S31",
+            "source": "thalamus-sorter/00031-slow-decoys/README.md",
+            "section": "What fooled the sorter / Results / Matched histories and budget",
+            "method": "Rank candidate binary inputs for each observed cell by signed Pearson correlation of change flags. Fit candidate pairs on the shortlist with a small table, then predict the direction outputs from sensors alone.",
+            "evidence": "With slow decoys in sparse AND, raw agreement on changes recovered 0/32 pairs and centered changes recovered 32/32 on each seed. For each receiver the study tried all 28 pairs among eight candidates."
+          },
+          {
+            "report": "C5",
+            "source": "column/00005-hierarchy/README.md",
+            "section": "Method / Results",
+            "method": "Accumulate transitions between successive direction winners over segments and cluster or read out the transition counts to classify the movement pattern.",
+            "evidence": "On four patterns the hierarchy reached 0.565 normalized mutual information versus 0.328 and 0.218 for individual cells. It used an engineered transition matrix and imperfect direction outputs."
+          }
+        ],
+        "control": "For example, vary decoy persistence while preserving activation counts, compare with raw agreement, or compare observed and inferred direction codes with the same classifier on fresh tracks. A time shuffle that preserves direction frequencies tests the value of order.",
+        "pitfall": "The binary two-parent calibration study supplies neither motion segments nor guaranteed direction codes. Define the conversion and timing, handle ambiguous activations, and separate link or direction recovery from pattern accuracy. Simultaneous changes can share a cause.",
+        "equivalents": "Accept other supported temporal wiring or sequence methods if they handle slow decoys and distinguish order after calibration. A direction histogram alone is inadequate."
+      },
+      "answers": {
+        "index": "During calibration, predict each direction cell from lagged sensors and keep links that beat a shared-activity baseline on held-out events. S33 rejected all 64 common-rhythm decoys and kept all 64 real pairs. Require enough positive events and mark silent channels unresolved. Freeze the decoder and feed its predicted directions into an ordered-pair detector with short transition histories. C19 solved 72/72 repeated-cue tests after distractor exceptions. Test sensor-only zigzags versus reversals matched for direction counts and duration. Compare with firing-rate-matched shuffled wiring and separately with shuffled direction order. Recorded directions give a calibration ceiling.",
+        "short": "During calibration, shortlist sensor pairs by co-change with each direction cell. Fit binary lookup tables and keep only pairs beating both constant and remaining-sensor activity guesses on held-out rows. S33 rejected 64 rhythm decoys and retained 64 real pairs. Count rare activations and abstain when evidence is thin. Freeze the tables and classify ordered changes in inferred directions. V265 solved 4,096 paired cells with ordered changes versus two with a clock. Compare zigzags and repeated reversals matched on duration, direction counts and ending, shuffling interior order. Check wiring separately on held-out tracker recordings and exclude fallback wins from link accuracy.",
+        "full": "During calibration, rank sensors for each direction cell by signed Pearson correlation of binary change flags, scoring constants zero. S31 recovered 32/32 sparse AND pairs versus zero for raw agreement with slow decoys. Fit small joint lookup tables on shortlisted sensors, validate wiring against known links where available, then freeze. Feed decoded directions in order to a sequence classifier. V265 solved 4,096 paired cells with ordered changes versus two with a clock. Test sensor-only zigzags and reversals matched for direction counts, duration and final segment. Compare equally sized raw-agreement shortlists and separately shuffle earlier decoded directions. Score direction accuracy and both sequences correct."
+      },
+      "reviews": [
+        {
+          "A": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "B": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "C": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "why": "No omissions. All three freeze a calibrated decoder, use direction order and test that order separately. The alternative reports support their respective components.",
+          "labels": {
+            "A": "short",
+            "B": "index",
+            "C": "full"
+          }
+        },
+        {
+          "A": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "B": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "C": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "why": "All three freeze a calibrated decoder and preserve direction order. S33 supports the validation gate, and C19 and V265 provide relevant order tests.",
+          "labels": {
+            "A": "index",
+            "B": "full",
+            "C": "short"
+          }
+        }
+      ]
+    },
+    {
+      "question": "In our maze, repeated flashes announce reversed controls before the board appears. Both modes end on the same image, and a spare light usually gives the answer away. How could we reuse the movement model and tell which cue it trusts?",
+      "key": {
+        "methods": [
+          {
+            "report": "C19",
+            "source": "column/00019-stable-directions/README.md",
+            "section": "Hypothesis and method / Results / Checks and limits",
+            "method": "Count which flash in a pair more often precedes the other. Use the sign that stays consistent within each mode and reverses across modes to choose a rule after repeated cues.",
+            "evidence": "With one contradictory distractor per block the stable direction method solved 72/72 paired tests in each family versus 24/72 with no exceptions despite identical live training scores."
+          },
+          {
+            "report": "V480",
+            "source": "visual-motor-agent/00480-centered-lamps/README.md",
+            "section": "One change from vm479 / Movement prediction",
+            "method": "Use a small command remapping before a frozen movement predictor, conditioned on the selected mode. Keep the attempted action for the simulator.",
+            "evidence": "Centering simultaneous lamp inputs to an 80-weight adapter gave both outcomes on 14,005/14,032 conflicts versus zero without centering. Only 45/288 original and 34/288 reversed mazes were solved."
+          }
+        ],
+        "control": "On the same board and attempted action, vary true order and distractor independently while matching duration, flash counts, final pixels and brightness. Score both conflicting outcomes together. Supplying the true mode separately isolates translation from cue reading.",
+        "pitfall": "A static lamp feature cannot carry order after an identical final image. Carry an inferred mode or history from flashes into the adapter. Correct movement predictions alone do not demonstrate successful navigation.",
+        "equivalents": "Accept evidence for a different order-sensitive memory, including matched-ending recall, with an independently supported command translator. A static brightness-only solution fails."
+      },
+      "answers": {
+        "index": "Try a cue-order detector feeding a small command adapter ahead of the frozen movement predictor. Latch the inferred mode through the identical final image and reset between trials. C19 raised paired success from 24/72 to 72/72 in both cue families with one misleading distractor per block. V478 preserved both movement rules on 14,015/14,032 conflicts with an 80-weight adapter. Train matched runs with and without occasional spare-light exceptions. Cross flash order with spare-light value at fixed brightness, repetitions, board and command. Score both modes jointly on conflicting moves and inspect which intervention changes the adapted command.",
+        "short": "Carry a recurrent state from the flashes into a small command adapter before a frozen movement predictor. V266 solved 8,191/8,192 delayed pairs versus zero after a late reset. V480 reached 99.81% joint movement accuracy with centered lamp inputs. Center across lamps only if relative brightness preserves the flash signal. Train with occasional misleading spare-light examples, following C19’s improvement from 24/72 to 72/72 paired successes. At identical boards and commands requiring different moves, cross flash histories with both spare-light values. Require both predictions to follow flashes when cues disagree. Reset memory after flashes as a matched control and score navigation separately.",
+        "full": "Count A-before-B versus B-before-A occurrences across repeated flashes. Keep pair preferences that reverse reliably between modes, and latch the selected mode until the board appears. In C19 one distractor exception per block raised paired success from 24/72 to 72/72. Use that bit to remap commands before a frozen movement predictor. V480 reached 99.81% joint accuracy with matched, centered lamps yet solved only 34/288 reversed mazes. Train with occasional misleading lights. On identical board-command pairs independently swap flash order and spare light, matching flash counts, duration and brightness. Compare perfect mode selection and score paired movement, light sensitivity and navigation separately."
+      },
+      "reviews": [
+        {
+          "A": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "B": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "C": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "why": "No omissions. Each carries order information into the frozen predictor's command adapter and independently varies the spare light. V478 and V266 support the alternative choices.",
+          "labels": {
+            "A": "index",
+            "B": "full",
+            "C": "short"
+          }
+        },
+        {
+          "A": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "B": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "C": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "why": "C names an order detector and latches its output but gives no rule or model for extracting order from repeated flashes. Its C19 finding and V478 adapter result both check out.",
+          "labels": {
+            "A": "full",
+            "B": "short",
+            "C": "index"
+          }
+        }
+      ]
+    },
+    {
+      "question": "After adapting our character predictor to a new author, the module sending four possible symbols to the next layer looks worse. We saved both checkpoints. How could we tell whether the symbols lost useful distinctions or the reader learned a different codebook?",
+      "key": {
+        "methods": [
+          {
+            "report": "F24",
+            "source": "llm-fundamentals/00024-module-cross/README.md",
+            "section": "What was swapped? / How much came back?",
+            "method": "Cross frozen earlier and later senders and readers, including intact baselines, on the same targets from both authors. Track any changed routing and isolate other changed components.",
+            "evidence": "The report crossed three groups of weights. Restoring the feedforward bank recovered about 42% of the Shakespeare loss increase with individual selection versus about 6% dense. None of 24 hybrids met both skill goals."
+          },
+          {
+            "report": "C21",
+            "source": "column/00021-wall-credit/README.md",
+            "section": "Results / Two distinct failures",
+            "method": "Give each fixed code a fresh equally trained receiver as a separate diagnostic alongside continuing receivers. A matched readout can test whether the new code still distinguishes useful outcomes.",
+            "evidence": "In a four-ID trial on seed 1, the lossless wall pair scored 16/64 with continuous votes and 60/64 with fresh votes. The continuous trial ranked it last."
+          }
+        ],
+        "control": "Use identical held-out targets and matched training examples and budgets for fresh readers. Alternatively test an ID permutation aligned on calibration data alone, shuffled or silent messages, or hold all other paths fixed. Score both authors separately.",
+        "pitfall": "Code identity can change even if information survives. A poor mixed checkpoint alone cannot identify lost information. Recovery with a fresh reader shows decodability, not immediate deployed retention. Check for other inputs that bypass the symbol.",
+        "equivalents": "Accept another grounded intervention on symbol meaning or probe of usable information together with a supported way to localize checkpoint incompatibility. The language experiment did not test a four-symbol bottleneck."
+      },
+      "answers": {
+        "index": "Build a checkpoint matrix crossing each frozen sender with each reader on identical old- and new-author contexts. F14’s dense baseline forgot earlier modular operations. Add the fresh-reader test suggested by C21, which selected useful inputs with one correctness bit per episode and fresh receivers. C20 transmitted both walls with four IDs, so measure distinctions beyond symbol frequency. Fit all 24 ID permutations on calibration text and evaluate the best on held-out text. Recovery implicates relabeling. If equally trained fresh readers still do worse with the adapted sender, holding all other inputs fixed, suspect lost predictive distinctions. Include same-checkpoint and shuffled-symbol controls.",
+        "short": "Cross both frozen senders with both readers at the four-ID boundary, holding other inputs fixed. F24’s 24 module mixtures all missed the joint goal, so failed swaps alone are ambiguous. C20 conveyed both walls using four IDs, and C21 used fresh receivers to compare senders. Fit the best of 24 symbol permutations on calibration passages for each swap. Compare identity, remapped and equally trained fresh readers on untouched passages from both authors, scoring next-character loss. Rescue by permutation supports relabeling. Persistent loss with fresh readers plus mergers of old IDs predicting different continuations supports lost distinctions. Shuffle symbols within matched contexts to detect bypasses.",
+        "full": "Freeze both checkpoints and cross old and new four-symbol senders with both readers on identical held-out prefixes from both authors. Keep other inputs fixed and block bypasses. F24 recovered 42% of the Shakespeare loss increase by restoring one bank under individual selection, yet no mixture met both goals. C21 showed that inherited votes could rank a lossless code last. Train identical fresh readers for each sender with equal examples and updates. Fit the best of 24 symbol permutations on calibration data only. If relabeling restores cross-reader performance, suspect code drift. Persistent fresh-reader loss alongside merged predictive contexts suggests lost distinctions. Compare shuffled symbols."
+      },
+      "reviews": [
+        {
+          "A": [
+            1,
+            1,
+            0,
+            1,
+            1,
+            1
+          ],
+          "B": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "C": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "why": "A cites F14 for sequential forgetting. It supplies no finding about crossing components to localize incompatibility. C20's four-ID decoding result supports the separate question of which distinctions survive.",
+          "labels": {
+            "A": "index",
+            "B": "full",
+            "C": "short"
+          }
+        },
+        {
+          "A": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "B": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "C": [
+            1,
+            1,
+            0,
+            1,
+            1,
+            1
+          ],
+          "why": "C cites F14 for baseline forgetting. It supplies no evidence about localizing incompatibility by crossing checkpoint components. C20 and C21 give relevant four-symbol and fresh-reader evidence.",
+          "labels": {
+            "A": "full",
+            "B": "short",
+            "C": "index"
+          }
+        }
+      ]
+    },
+    {
+      "question": "Our text learner has one memory allowance for a table of next-letter counts and short passages for practice. What should each keep, and how could we tell whether saving unusual passages helps simply because they reach further back in time?",
+      "key": {
+        "methods": [
+          {
+            "report": "F57",
+            "source": "llm-fundamentals/00057-branch-value/README.md",
+            "section": "One change to the storage rule / Same open probes and quality limits",
+            "method": "Rank suffix records by the frequency-weighted divergence from the next shorter forecast per packed byte. Back off when an ending is dropped.",
+            "evidence": "At one tenth storage, mean loss fell from 1.98924 under frequency pruning to 1.88323 bits per character. Full counts scored 1.84785. Selection used full training counts."
+          },
+          {
+            "report": "V25",
+            "source": "visual-motor-agent/00025-long-life-memory/README.md",
+            "section": "Method / Results, R1. Online",
+            "method": "Admit high-surprise chunks to a bounded replay buffer. For text, use an error measured before learning the passage. Compare against a uniform reservoir and recent-only memory.",
+            "evidence": "In 500,000 ticks with room for 100,000, three of three surprise runs still foraged at the end versus zero recent-only and two reservoir runs. Surprise kept the most surprising quarter, changing how fast the buffer filled."
+          }
+        ],
+        "control": "Fix the combined bytes and split, count representation and replay updates. Use randomly chosen passages with matched ages or identical admission times per time bucket. An equal-size reservoir with documented age coverage is informative, but a recent-only comparison cannot isolate surprise. Compare predictive loss on fresh and returning text.",
+        "pitfall": "An offline full-tree ranking may breach an online memory cap. Account for peak construction storage or propose a bounded approximation. A foraging replay result does not establish a text benefit, and rare noise can score highly.",
+        "equivalents": "Accept other supported ways to prune or pack the table and select replay examples if both stores and the temporal coverage confound are addressed. An optimal split is unknown."
+      },
+      "answers": {
+        "index": "Split the byte cap between packed suffix counts and replay, charging metadata to each. Rank endings by frequency times divergence from the shorter forecast per byte. F56 versus F57/F59 reduced extra loss from 0.141 to 0.0087 with ranking and packing, though ranking needed full counts. Keep passages with the highest peak position-normalized prediction error. V25’s three surprise-buffer agents kept foraging while all three recent-only agents stopped, leaving age confounded. Compare with random passages matched by age bin, source, length and bytes, fixing counts and practice updates. Measure held-out bits per character on earlier and recent text. Separately compare frequency pruning at identical table size.",
+        "short": "Budget by bytes. Keep suffix counts through length eight with shorter-history weight eight times the number of distinct continuations. F49 cut Shakespeare loss by 0.643 bits per character with stronger backoff. For practice, save intact windows with high pre-update surprise relative to their source. F94/F95 found generated passages detected severe damage at 512 updates while shuffled letters missed it, evidence for probing only. Compare unusual windows with random windows matched by source, length and arrival-time bin, plus a recent-only buffer. Hold table, replay tokens and updates fixed. Score old and new held-out loss before practice. An advantage over age-matched random selection supports surprise beyond age.",
+        "full": "Fix a byte split including metadata. Rank suffixes by frequency times divergence from the shorter forecast per stored byte, then pack counts. F57/F59 reduced mean excess loss to 0.0087 versus 0.141 for frequency pruning, though ranking required full counts. For equal-length passages, keep high peaks of pre-update letter surprise normalized by recent position averages. In V25 all three surprise-buffer agents kept foraging while all three recent-only agents stopped. Compare random passages matched to the surprise buffer’s age histogram, plus recent-only storage, holding counts, bytes and replay tokens fixed. Measure old and new held-out letter loss before practice. A tie with age-matched replay weakens the surprise hypothesis."
+      },
+      "reviews": [
+        {
+          "A": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "B": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "C": [
+            0,
+            1,
+            0,
+            0,
+            1,
+            1
+          ],
+          "why": "C gives a context depth and smoothing rule but no way to decide which counts fit the allocated bytes. F49 kept all count arrays and tested smoothing. F94 and F95 evaluated retention probes without training or selecting passages for practice. C does specify pre-update timing and an age-matched control.",
+          "labels": {
+            "A": "full",
+            "B": "index",
+            "C": "short"
+          }
+        },
+        {
+          "A": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            0
+          ],
+          "B": [
+            0,
+            1,
+            0,
+            0,
+            1,
+            1
+          ],
+          "C": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "why": "A notes full-count construction but gives no way to fit it under the cap or timing for measuring surprise before learning. B specifies smoothing through length eight without deciding which counts fit. F49 uses the full arrays and tests smoothing. F94 and F95 test retention probes, with no passage selection for practice. C specifies pre-update scoring, though peak construction storage remains open.",
+          "labels": {
+            "A": "index",
+            "B": "short",
+            "C": "full"
+          }
+        }
+      ]
+    }
+  ]
+}

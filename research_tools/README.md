@@ -8,6 +8,8 @@ Makefile, imports model code or reads checkpoints. No database setup or refresh 
 
 | I need to… | Command |
 |---|---|
+| Load all method names with a practical finding per category | `./research brief` |
+| Read just the lessons and how to combine them | `./research brief --short` |
 | See the topics and coverage | `./research index` |
 | Find techniques, reports, open questions and prior decisions | `./research find "catastrophic forgetting"` |
 | Try a question in plain English | `./research find "Can a model test its memory without saving old examples?"` |
@@ -22,6 +24,19 @@ Makefile, imports model code or reads checkpoints. No database setup or refresh 
 
 Every command accepts `--json`. Use `./research index --json` to export all records to standard output.
 Use `--limit 3` with `find` or `code` to restrict the output. The default is eight hits.
+
+## Starting with limited context
+
+The [short guide](BRIEF.md) contains one finding or rule of thumb per category. The default
+`./research brief` adds every method name from the current toolbox. Use a name verbatim with
+`./research tool`. Follow only the leads relevant to the question. Check the original report
+for the setting, comparator and limits. See the [fresh-session pilot](brief-pilot/README.md).
+
+To combine tools, identify what one produces and when the next can use it. For instance,
+`./research tool "Routing by cue order"` suggests an input to a command adapter. Check
+`./research tool "Matched cues and centering"` before borrowing that adapter. A single inferred
+mode bit needs a mapping into the expected cue pattern. Try the correct mode directly and then
+shuffle the cue order at fixed brightness. This combination is a proposal.
 
 ## Worked example for temporary branching
 
@@ -75,6 +90,9 @@ Use `--limit 3` with `find` or `code` to restrict the output. The default is eig
 1. Cite a new report in the appropriate technique in [TOOLBOX.md](../TOOLBOX.md) and add its reference
    definition. Keep technique headings at level three under a problem category, between the worked
    examples and research priorities. Keep aliases for renamed concepts if useful.
+   Methods enter the brief automatically. For a new category add one short line to [BRIEF.md](BRIEF.md)
+   following the existing format, with report IDs cited by that category. Update a lesson when evidence
+   changes its interpretation. The catalog checks coverage and IDs. They cannot verify the wording.
 2. For frequently reused techniques, add a record to [methods.json](methods.json) under the exact heading
    slug. Follow the existing examples. Include aliases, inputs, outputs, evidence, limits, a next test,
    and code as repository paths or `path.py:top_level_symbol`. Key negative findings by a cited report ID

@@ -10,6 +10,11 @@ and the next concrete step. For unfinished work, include enough detail to resume
 
 ## Research workflow
 
+When beginning a research question, run `./research brief` once from the root. It loads the current
+tool names with one practical lesson per category. With little context left use `./research brief --short`
+or read [the short guide](research_tools/BRIEF.md). Combine a signal, a decision and a control.
+Check the relevant original reports before relying on a finding. Label untested combinations as proposals.
+
 From the repository root, try `./research find "catastrophic forgetting"`, `./research related C31`
 or `./research code "self-generated retention"`. The [command guide](research_tools/README.md) explains
 coverage and examples. Read [open questions](OPEN_QUESTIONS.md) for unresolved tests and the

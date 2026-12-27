@@ -29,6 +29,38 @@ class CatalogTest(unittest.TestCase):
             line = int(method["location"].split(":")[1])
             self.assertEqual(lines[line-1], "### " + method["title"])
 
+    def test_brief_lists_every_method_once(self):
+        rows = self.c.brief()["categories"]
+        titles = [t for row in rows.values() for t in row["methods"]]
+        self.assertCountEqual(titles, [t["title"] for t in self.c.tools.values()])
+        for category, row in rows.items():
+            self.assertTrue(row["reports"])
+            for title in row["methods"]:
+                self.assertEqual(self.c.tools[self.c.tool_key(title)]["category"], category)
+
+    def test_brief_rejects_stale_evidence_and_missing_categories(self):
+        source = (ROOT / "research_tools/BRIEF.md").read_text()
+        for bad in (source.replace("(S33).", "(F40)."),
+                    source.replace("- **Sorting signals**", "- **Unknown**"),
+                    "\n".join(s for s in source.splitlines() if "**Sorting signals**" not in s)):
+            with patch("pathlib.Path.read_text", return_value=bad):
+                with self.assertRaises(ValueError):
+                    self.c.brief()
+
+    def test_brief_pilot_totals(self):
+        pilot = json.loads((ROOT / "research_tools/brief-pilot/pilot.json").read_text())
+        totals = {name: [0, 0] for name in pilot["guides"]}
+        for name in totals:
+            self.assertEqual(len(pilot["lookups"][name]), 16)
+        for case in pilot["cases"]:
+            for i, review in enumerate(case["reviews"]):
+                self.assertCountEqual(review["labels"].values(), totals)
+                for letter, name in review["labels"].items():
+                    self.assertEqual(len(review[letter]), 6)
+                    self.assertLessEqual(len(case["answers"][name].split()), 110)
+                    totals[name][i] += sum(review[letter])
+        self.assertEqual(totals, {"index": [23, 21], "short": [21, 21], "full": [24, 24]})
+
     def test_report_ids(self):
         for value, key in [("vm-00481", "V481"), ("ts-00033", "S33"), ("C/00031", "C31"),
                            ("f00094", "F94"), ("F5-GPU", "F5-GPU"), ("F5-CUDA", "F5-CUDA")]:
@@ -137,6 +169,18 @@ class CommandTest(unittest.TestCase):
         self.assertEqual(run.returncode, 0, run.stderr)
         self.assertEqual(len(json.loads(run.stdout)), 2)
         self.assertEqual(run.stderr, "")
+
+    def test_compact_text_and_json(self):
+        short = self.run_search("brief", "--short")
+        self.assertEqual(short.returncode, 0, short.stderr)
+        self.assertEqual(short.stdout, (ROOT / "research_tools/BRIEF.md").read_text())
+        brief = self.run_search("brief")
+        self.assertEqual(brief.returncode, 0, brief.stderr)
+        self.assertIn("Self-generated retention tests", brief.stdout)
+        self.assertLess(len(brief.stdout), 10_000)
+        self.assertLess(len(short.stdout), 4_000)
+        data = json.loads(self.run_search("brief", "--json").stdout)
+        self.assertIn("S33", data["categories"]["Sorting signals"]["reports"])
 
     def test_invalid_and_empty_queries(self):
         run = self.run_search("experiment", "F5")

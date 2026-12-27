@@ -6,6 +6,7 @@ training budget and evaluation. Many later comparisons used one seed.
 
 [Research plan](REUSABLE_PREDICTORS.md) · [Worked examples](#how-the-tools-fit-together) · [Brain mechanisms](BRAIN.md) · [Research priorities](#research-priorities) · [Coverage](#coverage)
 
+[Load the compact guide](research_tools/BRIEF.md) and all current method names with `./research brief`.
 [Search from the terminal](research_tools/README.md) with `./research find "local competition" --negative`.
 Use `./research experiment F94` to locate a report or `./research code "self-generated retention"` for code.
 [Open questions](OPEN_QUESTIONS.md) and [decisions](DECISIONS.md) explain what still needs testing and why.
