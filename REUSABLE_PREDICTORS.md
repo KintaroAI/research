@@ -12,20 +12,15 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-[F104](llm-fundamentals/00104-writing-together/README.md) compared six pairs
-of small Shakespeare writers. The frozen parent helped prediction by 0.00986
-bits per character over no link. Most of the gain was inside words. Matching
-only the parent's last eight characters nearly recovered its full benefit.
-There was no writing gain. Keep the [F103](llm-fundamentals/00103-writing-tree/README.md)
-depth limit.
+[F105](llm-fundamentals/00105-backup-patience/README.md) reduced backup
+interruptions from 226 to 32. Only 2/12 cases met both quality and cost limits.
+[Shakespeare parent messages](DECISIONS.md#pause-shakespeare-parent-messages)
+remain paused.
 
-**Paused** · [Shakespeare parent messages](DECISIONS.md#pause-shakespeare-parent-messages).
-The next experiment is open for selection. The leading proposal is to
-[test learned connections](#3-learned-connections) by breaking a shortcut
-while keeping a shared rhythm. Start with `./research related C31` and
-compare visible-input errors at equal coverage and cost. Alternatives include
-[recombining frozen skills](#4-recursive-composition) and testing when to
-stop using a backup on [F100's saved forecasts](llm-fundamentals/00100-backup-access/README.md).
+The next step is to finish reviewing [learned neighbors](column/00032-learned-neighbors/README.md)
+and [frozen tiles](column/00033-frozen-tiles/README.md). Outputs are in
+`~/data/research/column/exp_00032/001_connections` and `exp_00033/001_tiles`.
+Verify from the saved evidence with each folder's `make verify` before publishing.
 
 ## Research priorities
 
@@ -78,6 +73,9 @@ both swaps in one order. Preserve the early checkpoint when testing later decisi
 [F100](llm-fundamentals/00100-backup-access/README.md) found that the backup voted
 on 499 of 512 i/o returns across phases and later stopped voting on 226. Separate delay
 in first activation from time spent asleep after it has joined.
+[F105](llm-fundamentals/00105-backup-patience/README.md) reduced the second
+cost to 0.00354 by waiting for two failures. The first still cost 0.02878.
+The additional votes broke the budget on eight streams.
 
 [F101](llm-fundamentals/00101-frozen-tree/README.md) used preserved parents as
 detectors for finer competition. All four sibling pairs beat both shuffled routes

@@ -105,6 +105,7 @@ sparse voting schedules for general use. Periodic checks saved 58.47% of backup 
 on the incoming stream but missed all four i/o return margins. Test the deactivation rule
 separately. Reconsider sparse voting if it clears the same 0.03 loss margin within half
 the backup forecast budget in every case. Keep the boundary-aware reset diagnostic only.
+[Follow-up](#keep-the-backup-budget-on-ordinary-streams)
 
 ## Separate specialization from the choice to grow deeper
 
@@ -113,8 +114,8 @@ every child beat its sibling on its own new continuations. Direct competition am
 four also protected the old skills and beat the frozen hierarchy in both orders.
 Use Flat as the control. Do not add another level under the same exclusive gate.
 Revisit depth if the parent decision earns the planned quality margin, or if a
-separate cost comparison shows similar quality at a lower total cost. The scheduled
-[F100 backup test](#keep-continuous-voting-as-the-access-control) remains open.
+separate cost comparison shows similar quality at a lower total cost. See the separate
+[backup timing result](#keep-the-backup-budget-on-ordinary-streams).
 
 ## Keep a cheap first choice and allow challenges
 
@@ -156,3 +157,11 @@ within 0.00152 bits per character of the full history. Local word completion
 could explain much of the benefit. Set this line aside. If we return to it,
 use the [missing fact test](OPEN_QUESTIONS.md#can-a-parent-pass-a-missing-fact-to-its-children)
 where the same local context requires different answers.
+
+## Keep the backup budget on ordinary streams
+
+**27 December 2026.** In [F105](llm-fundamentals/00105-backup-patience/README.md)
+waiting through one failed check improved all four spelling returns. Only
+two met both limits. The other eight streams overspent. Keep continuous voting
+as the control. Reconsider sparse access if an earlier signal reduces the
+initial delay and fits both limits across every stream.

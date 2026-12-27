@@ -45,8 +45,10 @@ exam identified none. Repeated decisions passed 9/12 and 7/12 deployment cases r
 [F100](llm-fundamentals/00100-backup-access/README.md) tested periodic activation
 on 27 December. A check every 32 characters saved forecasts but missed the G return
 margin after all four i/o changes. Almost as much extra loss accumulated while sleeping
-again as before the first vote. Would requiring two losses before sleeping help at the
-same 50% forecast ceiling? Keep the first activation rule fixed. Deletion remains open.
+again as before the first vote. [F105](llm-fundamentals/00105-backup-patience/README.md)
+answered the two-failure question on 27 December. Interruptions fell from
+226 to 32, but eight streams exceeded the 50% ceiling. Can the active pair's
+errors move checks earlier at the same budget? Deletion remains open.
 
 [Protocol](REUSABLE_PREDICTORS.md#1-temporary-branching)
 
