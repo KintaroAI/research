@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>When is the old context misleading? · F00077</title>
+<style>
+:root{--ink:#192f35;--s:#54459a;--g:#0d7b63;--amber:#f4c86d;--muted:#455d64;--border:#cbdad9;--bg:#eff3f0;--paper:#fff;--win:#006148;--lose:#a12d24}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--bg);font:16px/1.45 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main,header>div{max-width:1120px;margin:auto;padding:22px clamp(12px,3.6vw,42px)}
+header{background:#173039;color:white}
+header>div{padding-block:28px}
+h1,h2,h3{line-height:1.14;letter-spacing:-.033em;margin:0}
+h1{font-size:clamp(30px,4.5vw,52px);margin:9px 0 13px}
+h2{font-size:clamp(22px,2.4vw,31px)}
+h3{font-size:19px}
+p{margin:8px 0;color:var(--muted)}
+p strong{color:var(--ink)}
+header p{color:#d7eae8;max-width:86ch}header p strong{color:#ffdb8d}
+.eyebrow{color:#96dac5;font-weight:800;letter-spacing:.12em;text-transform:uppercase;font-size:13px}
+main{display:grid;gap:18px;grid-template-columns:minmax(0,1fr)}
+section{min-width:0;border:1px solid var(--border);border-radius:14px;padding:clamp(12px,2.3vw,25px);background:var(--paper)}
+.controls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+label{font-size:14px;font-weight:720;display:block}
+select,button{background:white;border:1px solid #9daeb0;border-radius:6px;color:var(--ink);font:inherit;cursor:pointer}
+select{width:100%;min-width:0;font-size:16px;font-weight:500;padding:8px;margin-top:5px}
+button{padding:4px 10px;font-weight:660;font-size:15px}
+button:disabled{cursor:default;opacity:.4}
+button:hover:enabled{background:#e1ebe6}
+#totals{display:grid;gap:12px;grid-template-columns:repeat(4,minmax(0,1fr))}
+.metric{border-top:2px solid #a6bbb9;padding-top:7px;font-size:14px;color:var(--muted)}
+.metric b{display:block;color:var(--ink);font-size:clamp(21px,2.7vw,32px);line-height:1.35}
+.metric b.up,.up{color:var(--win)}.metric b.down,.down{color:var(--lose)}
+.row{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.row label{min-width:min(210px,100%);max-width:100%}
+.note{font-size:14px;color:var(--muted)}
+.scrub{display:grid;align-items:center;grid-template-columns:auto 1fr auto;gap:12px;margin:14px 0}
+input{min-width:0;width:100%;margin:0;accent-color:var(--ink)}
+#strip{display:grid;grid-template-columns:repeat(32,minmax(0,1fr));gap:2px;user-select:none;margin-top:10px}
+#strip button{padding:6px 0;border:0;min-width:0;border-radius:4px;font:700 clamp(13px,1.9vw,21px) monospace}
+#strip button:nth-child(9){box-shadow:-3px 0 var(--ink)}
+#strip button.g{background:#dbf0e9;color:var(--g)}
+#strip button.s{background:#e6e3f4;color:var(--s)}
+#strip button[aria-pressed=true]{outline:2px solid var(--ink);outline-offset:0;background:var(--amber);color:var(--ink);z-index:1}
+#striptext{font-size:13px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+#striptext>b{color:var(--ink)}
+.s{color:var(--s)}.g{color:var(--g)}
+.heading{color:var(--muted);text-transform:uppercase;letter-spacing:.07em;font-size:12px;font-weight:760;margin:0 0 9px}
+.replay{display:grid;grid-template-columns:1.35fr 1fr;gap:18px;margin:16px 0}
+.replay>div{min-width:0;background:#f5f7f5;padding:15px 16px;border-radius:10px}
+#prefix,#answer{font:700 clamp(23px,3.1vw,34px)/1.1 monospace;letter-spacing:.08em}
+#answer{background:var(--amber);display:inline-block;border-radius:5px;padding:0 5px 1px;letter-spacing:0;margin-right:7px}
+#target{display:flex;align-items:center}
+#target span{font-size:14px;font-weight:700}
+.heat{display:grid;gap:3px;grid-template-columns:7ch repeat(9,1fr);align-items:center;margin:4px 0;font-size:13px;font-weight:700;text-align:center}
+.heat b:first-child{text-align:left}
+.heat i{display:block;height:25px;border-radius:3px}
+#picks,#outcome{display:grid;gap:5px;margin-top:13px}
+.pair{display:flex;justify-content:space-between;gap:10px;font-size:14px;align-items:baseline}
+.pair b{font-size:16px}
+#story{border-left:3px solid var(--amber);padding:3px 0 3px 12px;margin:13px 0 0}
+.scroll{overflow-x:auto;margin:14px 0 7px}
+table{width:100%;border-collapse:collapse;font-size:14px;white-space:nowrap}
+th,td{padding:7px 12px;border-bottom:1px solid var(--border);text-align:right}
+th{font-size:13px}
+tr>:first-child{position:sticky;left:0;background:white;font-weight:680;text-align:left;padding-left:6px}
+tr>:last-child{padding-right:6px}
+tr.sel>*{background:#e2f1eb}
+.scrolltip{display:none}
+#levels{display:grid;grid-template-columns:repeat(16,minmax(0,1fr));gap:4px;margin:23px 0 7px}
+#levels>div{text-align:center;font-size:13px;font-weight:650}
+#levels .bar{height:125px;display:flex;align-items:flex-end;border-radius:4px 4px 0 0;background:#e9eeed;overflow:hidden}
+#levels i{display:block;width:100%;background:#30556a;border-radius:4px 4px 0 0}
+#levels .old i{background:var(--g)}
+#levels b{font-size:12px;line-height:1.8}
+#levels .n{color:var(--muted)}
+details p{max-width:83ch}
+summary{font-weight:720;cursor:pointer}
+@media(max-width:780px){
+ .scrolltip{display:block}
+ .replay{grid-template-columns:minmax(0,1fr);gap:10px}
+ #levels b{font-size:11px}
+}
+@media(max-width:600px){
+ main{gap:13px}
+ .controls{grid-template-columns:1fr 1fr;gap:8px}
+ .controls label:last-child{grid-column:1/-1}
+ #totals{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .controls select{font-size:14px;padding:7px 3px}
+ .replay>div{padding:12px 10px}
+ #strip{gap:2px;grid-template-columns:repeat(16,minmax(0,1fr))}
+ #strip button{font-size:clamp(14px,3.2vw,17px);border-radius:2px}
+ #levels{gap:2px;grid-template-columns:repeat(8,minmax(0,1fr))}
+ #levels .bar{height:80px}
+ .pair{font-size:13px}
+ .pair b{font-size:15px}
+ body{font-size:15px}
+ .heat{gap:2px;font-size:12px}
+ th,td{padding:7px}
+}
+</style>
+<header>
+<div>
+<div class="eyebrow">F00077 · Two trees · 3.88&nbsp;MB</div>
+<h1>When is the old context misleading?</h1>
+<p>The text switches between Shakespeare and stories without warning. <strong>Carry</strong> always looks back eight characters. <strong>Age</strong> also considers that the text may have changed recently and combines predictions from shorter histories.</p>
+<p>At 32 characters per visit the primary filter saved <strong>0.219–0.223 bits per character</strong> over Carry. Most of that gain came from the first eight letters and spaces after a change.</p>
+</div>
+</header>
+<main>
+<div class="controls">
+<label>Visit length
+<select id="width"><option value="256">256 characters</option><option value="32">32 characters</option></select>
+</label>
+<label>First text
+<select id="first"><option value="S">Shakespeare</option><option value="G">TinyStories</option></select>
+</label>
+<label>Assumed chance of a switch
+<select id="rate"><option value="256">1 in 256 · primary</option><option value="32">1 in 32 · diagnostic</option></select>
+</label>
+</div>
+<div id="totals"></div>
+<section>
+<div class="row"><h2>Replay a source change</h2><label>Example<select id="example"><option value="0">First switch</option><option value="1">Second switch</option></select></label></div>
+<p>Select a character. Tree 1 learned mostly Shakespeare and tree 2 learned stories. Only the evaluator sees the source colors and switch line.</p>
+<div id="strip" aria-label="Choose a target character"></div>
+<div class="scrub"><button id="prev" aria-label="Previous character">←</button><input id="step" type="range" min="0" max="31" step="1" value="8" aria-label="Target character in the example"><button id="next" aria-label="Next character">→</button></div>
+<div id="striptext" class="note"></div>
+<div class="replay">
+<div>
+<div class="heading">Before the answer · input</div>
+<div id="prefix"></div>
+<div id="picks"></div>
+<p class="note">Each cell shows how much weight a tree and history length received before the answer. Darker cells have more weight. Hover for the exact probability.</p>
+<div id="matrix"></div>
+</div>
+<div>
+<div class="heading">After the answer · scoring</div>
+<div id="target"><b id="answer"></b><span id="answer-label"></span></div>
+<div id="outcome"></div>
+<p class="note">These scores use the probabilities each method assigned before the answer. The updated belief about a switch affects the next forecast.</p>
+</div>
+</div>
+<p id="story"></p>
+</section>
+<section>
+<h2>How quickly does the model respond?</h2>
+<p id="bars-note"></p>
+<div id="levels" aria-label="Probability of using less than eight characters before each target"></div>
+<p class="note">Position within the new visit. Green marks the first eight targets. Each percentage is the total pre-answer weight on ages zero through seven, averaged over all real switches.</p>
+<div class="scroll"><table id="age-table"></table></div>
+<p class="note scrolltip">Scroll tables sideways for more columns.</p>
+<p class="note">Savings are Carry minus Age, in bits per character. The posterior column is the estimated chance that this target begins a new visit, updated after seeing it.</p>
+</section>
+<section>
+<h2>Do shorter histories help both texts?</h2>
+<p id="results-note"></p>
+<div class="scroll"><table id="results"></table></div>
+<p class="note">Lower loss is better. Equal mixes both full-context trees 50/50 at every target. Pooled is a single tree built with the same storage limit from all the training text.</p>
+<p id="switches"></p>
+</section>
+<section>
+<h2>Could the joins give it away?</h2>
+<p>Both texts contain single spaces. Joining arbitrary pieces can produce a double space or splice words together. In this exploratory check we regrouped the same forecasts by the two characters touching the join.</p>
+<div class="scroll"><table id="seams"></table></div>
+<p class="note">Savings over Carry on the first eight targets. Even a join with no double space may still be unusual. These are artificial changes between familiar texts.</p>
+</section>
+<section>
+<details>
+<summary>How it works and what was tested</summary>
+<p>We reuse F00076’s two stored count trees. The first learned Shakespeare plus 10,617 early story targets while the detector confirmed the change. The second learned the remaining story targets. Each estimates the next letter or space from the end of the visible text.</p>
+<p>Two trees times nine context lengths give 18 possible states. Start with equal probability on both full histories. Multiply each state’s probability by its likelihood for the answer and normalize. If the source stays the same, the context length increases by one up to eight. If it switches, change trees and use the root distribution at age zero. Every forecast mixes all states. These are hypotheses about the recent text. Their weights can be wrong.</p>
+<p>The two tree files occupy 3,883,576 bytes. The filter keeps 16 float32 values for the age-one through age-eight paths conditional on staying. A switch has the same probability for all paths, so the two age-zero values can be reconstructed. This totals 3,883,640 bytes of stored prediction data. Input context, code, temporary calculations and offline traces are separate.</p>
+<p>Each of the four schedules uses the same open 65,536 characters per source, with just eight initial warm-up characters. The models receive no source, duration, boundary cue or resets. Both rates run on every schedule. No model was trained. The 1-in-256 filter passed the planned loss and first-eight checks for both starting orders. The 1-in-32 filter is a separate diagnostic.</p>
+</details>
+</section>
+</main>
+<script>
+'use strict';
+const report=/*DATA*/;
+const el=id=>document.getElementById(id), f=x=>x.toFixed(5), pct=x=>(100*x).toFixed(1)+'%', count=x=>x.toLocaleString('en-US'), sign=x=>(x>0?'+':'')+f(x), tone=x=>x>=0?'up':'down';
+const display=x=>x.replaceAll(' ','·'), source=k=>k==='S'?'Shakespeare':'TinyStories';
+const precise=x=>(100*x).toPrecision(4)+'%';
+const sum=a=>a.reduce((x,y)=>x+y,0);
+const delta=x=>'<strong class="'+tone(x)+'">'+sign(x)+'</strong>';
+function active(){return report.cases[el('width').value+'-'+el('first').value].rates[el('rate').value]}
+function metric(title,value,cls=''){return '<div class="metric">'+title+'<b class="'+cls+'">'+value+'</b></div>'}
+function pair(k,v){return '<div class="pair"><span>'+k+'</span><b>'+v+'</b></div>'}
+function table(id,head,rows,hi=-1){
+ el(id).innerHTML='<thead><tr>'+head.map(x=>'<th scope="col">'+x+'</th>').join('')+'</tr></thead><tbody>'+rows.map((row,i)=>'<tr class="'+(i===hi?'sel':'')+'"><th scope="row">'+row[0]+'</th>'+row.slice(1).map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody>';
+}
+function setStep(i){el('step').value=i;show()}
+function show(){
+ const snip=active().snippets[Number(el('example').value)], i=Number(el('step').value), pt=snip.items[i];
+ el('prev').disabled=i===0;el('next').disabled=i===31;
+ [...el('strip').children].forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));
+ const pos=i<8?(8-i)+' before switch':'Target '+(i-7)+' of new visit';
+ el('striptext').innerHTML='<b>'+pos+' · character '+count(pt.position+1)+'</b><span><b class="s">Shakespeare</b> &nbsp; <b class="g">TinyStories</b> · dots mark spaces</span>';
+ el('prefix').textContent=display(pt.context);el('answer').textContent=display(pt.answer);
+ el('answer-label').textContent=source(pt.source)+(pt.answer===' '?' · space':'');
+ const short=sum(pt.state.map(v=>sum(v.slice(0,8)))), story=sum(pt.state[1]);
+ el('picks').innerHTML=pair('Age · shorter than eight',pct(short))+pair('Age · second tree',pct(story))+pair('Carry · second tree',pct(pt.prior));
+ let text='<div class="heat"><b>Length</b>'+Array.from({length:9},(_,j)=>'<b>'+j+'</b>').join('')+'</div>';
+ pt.state.forEach((a,j)=>{
+  text+='<div class="heat"><b class="'+(j?'g':'s')+'">Tree '+(j+1)+'</b>';
+  a.forEach((v,k)=>{
+   const label='Tree '+(j+1)+', '+k+' characters, '+precise(v);
+   text+='<i style="background:rgba('+(j?'13,123,99':'84,69,154')+','+(.04+.96*Math.sqrt(v))+')" role="img" aria-label="'+label+'" title="'+label+'"></i>';
+  });
+  text+='</div>';
+ });
+ el('matrix').innerHTML=text;
+ const z=pt.scores;
+ el('outcome').innerHTML=pair('Carry · answer probability',precise(2**(-z.Carry)))+pair('Age · answer probability',precise(2**(-z.Age)))+pair('Saved in bits',delta(z.Carry-z.Age))+pair('Switch belief after answer',pct(pt.posterior));
+ const previous=i<8?'The source has yet to change in this example.':i===8?'This is the first target from the new source.':'The visible history contains '+Math.min(8,i-8)+' characters of the new visit.';
+ el('story').innerHTML=previous+' Age began this prediction with <strong>'+precise(1/Number(el('rate').value))+'</strong> on a switch at this exact character. '+(i<31?'After seeing it, Age assigned <strong>'+pct(sum(snip.items[i+1].state.map(v=>sum(v.slice(0,8)))))+'</strong> to using less than eight characters for the next prediction.':'');
+}
+function snippet(){
+ const s=active().snippets[Number(el('example').value)];
+ el('strip').innerHTML=s.items.map((r,j)=>'<button class="'+r.source.toLowerCase()+'" aria-label="Character '+(r.position+1)+', '+(r.answer===' '?'space':r.answer)+'" type="button">'+display(r.answer)+'</button>').join('');
+ [...el('strip').children].forEach((b,j)=>b.onclick=()=>setStep(j));show();
+}
+function draw(){
+ const c=active(), d=c.decision, g=c.groups;
+ el('totals').innerHTML=metric('Age loss · bits/char',f(g.all.scores.Age))+metric('Saved vs Carry',sign(d.vs_carry),tone(d.vs_carry))+metric('Saved vs Equal',sign(d.vs_equal),tone(d.vs_equal))+metric('Saved vs Pooled',sign(d.vs_pool),tone(d.vs_pool));
+ snippet();
+ el('bars-note').textContent='Before the first target from the new source, Age put '+pct(c.ages[0].short)+' on shorter histories. One answer later this rose to '+pct(c.ages[1].short)+'. After eight answers it was '+pct(c.ages[8].short)+'.';
+ el('levels').innerHTML=c.ages.map((v,i)=>'<div class="'+(i<8?'old':'')+'"><b>'+Math.round(v.short*100)+'%</b><div class="bar"><i style="height:'+v.short*100+'%"></i></div><span class="n">'+(i+1)+'</span></div>').join('');
+ table('age-table',['Target','Shorter history','Carry loss','Age loss','Saved','Switch posterior'],c.ages.slice(0,9).map((x,i)=>[i+1,pct(x.short),f(x.scores.Carry),f(x.scores.Age),delta(x.scores.Carry-x.scores.Age),pct(x.posterior)]));
+ el('results-note').textContent='This stream has '+count(g.all.n)+' targets and '+count(c.switches)+' switches. The first eight and later rows omit the initial visit. Savings compare Age with Carry at the same rate.';
+ table('results',['Targets','Count','Pooled','Equal','Carry','Age','Saved'],['all','S','G','first8','later'].map((k,j)=>{
+  const s=g[k].scores;
+  return [['All','Shakespeare','TinyStories','First eight','Later'][j],count(g[k].n),f(s.Pooled),f(s.Equal),f(s.Carry),f(s.Age),delta(s.Carry-s.Age)];
+ }),0);
+ el('switches').textContent='The tree with more than half the weight changed '+count(c.flips.Age)+' times for Age and '+count(c.flips.Carry)+' for Carry, counting ties for the first tree. Both methods still mixed predictions. The preferred tree can change without a real switch.';
+ table('seams',['Join','Changes','Saved per character'],['both','one','neither','excluding_double'].map((k,i)=>[['Two spaces','One space','No spaces','Excluding double spaces'][i],count(c.joins[k].joins),delta(c.joins[k].saved)]),3);
+}
+el('example').onchange=snippet;
+el('step').oninput=show;
+el('prev').onclick=()=>setStep(Number(el('step').value)-1);
+el('next').onclick=()=>setStep(Number(el('step').value)+1);
+for(const id of ['first','width','rate'])el(id).onchange=draw;
+draw();
+</script>
+</html>
