@@ -8,5 +8,6 @@ test:
 	cd ../dev && $(PYTHON) -B -m unittest -v test_discover_groups
 run: test
 	$(PYTHON) -B ../dev/discover_groups.py --tiles "$(C33)" --balanced "$(C35)" --out "$(OUT)"
+	$(PYTHON) -B ../dev/discover_groups_view.py "$(OUT)"
 verify:
 	$(PYTHON) -B ../dev/verify_discover_groups.py --tiles "$(C33)" --balanced "$(C35)" --out "$(OUT)"

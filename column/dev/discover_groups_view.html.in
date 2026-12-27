@@ -1,0 +1,79 @@
+<!doctype html><html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>C36 · Finding an operation inside a sequence</title>
+<style>
+*{box-sizing:border-box}body{background:#eff3f3;color:#173341;font:16px/1.45 system-ui;margin:0 auto;padding:30px 16px;max-width:930px}
+h1{font:600 clamp(1.85rem,4vw,2.7rem)/1.1 Georgia;margin:10px 0}h2{font-size:1.21rem;margin:0 0 10px}
+header,section{margin-bottom:15px}section{padding:clamp(14px,3vw,24px);border:1px solid #d1dddc;border-radius:14px;background:white}
+small,footer{color:#48626b}p{margin:8px 0 14px;max-width:74ch}strong,b{color:#096759}
+label{display:inline-block;margin:0 12px 6px 0}button,select{border:1px solid #99b0b8;border-radius:6px;cursor:pointer;background:white;color:inherit;font:inherit;padding:5px}
+button:hover{background:#e7f8f3}.actions,.boards{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:14px 0}
+.actions span{font:bold 1.35rem monospace;border-radius:5px;text-align:center;line-height:1.8;background:#dee6eb;width:clamp(28px,8vw,54px)}
+.actions .inside{background:#fcd797;color:#653e08}.actions b{padding-left:10px}
+table{border-collapse:collapse;text-align:right;font-variant-numeric:tabular-nums;width:100%;white-space:nowrap}td,th{padding:6px;border-bottom:1px solid #e5e9ed}th:first-child{text-align:left}td{font-family:monospace;font-size:1rem}
+td.ok{background:#ddf6ec;color:#064b39}.boards{gap:20px}.grid{display:grid;grid-template-columns:repeat(6,1fr);gap:2px;padding:4px;background:#ffffff;border-radius:6px;width:116px;margin-top:4px}
+.grid i{border-radius:2px;aspect-ratio:1}.s0{background:#e4eaed}.s1{background:#648195}.s2{background:#fbad28;box-shadow:inset 0 0 0 2px #a96006}
+#response{background:#f4f7f9;padding:10px;border-radius:6px}a{color:#006351}
+</style>
+<header><small>LOCAL COMPUTATION &nbsp; / &nbsp; C36</small>
+<h1>Finding an operation inside six actions</h1>
+<p><b>A</b> rotates a tile clockwise. <b>B</b> mirrors it left to right. Each cue asks for a hidden combination.
+The learner sees the six actions it tried and one bit telling it whether its final button was correct.</p>
+<label>Seed <select id="seed"><option>0</option><option>1</option></select></label>
+<label>Cue <select id="cue"><option>u</option><option>v</option><option>w</option><option>q</option></select></label>
+</header>
+<section><h2>1 · Where did the feedback come from?</h2>
+<button id="next">Next attempt</button> <button id="alias">Find equivalent sequence</button>
+<label><input id="show" type="checkbox" checked> Reveal hidden window</label>
+<div class="actions" id="strip"></div><div id="info"></div>
+<p><small>Only the simulator sees the gold window. It compares the answer with the one obtained by inserting the intended operation there. Each six-action sequence is tried 20 times with different placements.</small></p></section>
+<section><h2>2 · Which sequence wins?</h2>
+<p>Each method counts subsequences and measures their correlation with success. Pooled combines sequences of equal length when they move every pixel the same way. Green means the learned effect and length match the goal.</p>
+<div style="overflow:auto"><table><thead><tr><th>Trials per cue</th><th>64</th><th>256</th><th>640</th><th>1,280</th></tr></thead>
+<tbody id="history"></tbody></table></div>
+<p id="aside"></p><small>Separate keeps a score per string. Pairs checks only length two. Shuffled breaks the link to the reward by reordering it offline.</small></section>
+<section><h2>3 · Test a new position</h2>
+<label>Method <select id="method"><option>Pooled</option><option>Separate</option><option>Pairs</option><option>Shuffled</option><option>Constant</option><option>Given</option></select></label>
+<label>Order <select id="ctx"><option value="gAC">Group → A → read</option><option value="BgC">B → group → read</option><option value="gC">Group → read</option></select></label>
+<button id="more">Next tile</button> <label><input id="swap" type="checkbox"> Replace group output</label>
+<div class="boards" id="grids"></div>
+<div id="response"></div>
+<small>The reader maps the gold mark to one of 36 buttons. Replacement inserts the next tile’s group output, leaving the starting tile unchanged.</small></section>
+<footer>Both frozen models saw the same 64 action strings at all possible placements. This balanced schedule favors exact recovery. <a href="summary.json">Open scores</a></footer>
+<script>
+const data=DATA_ROWS, $=k=>document.getElementById(k);
+let t=0,i=0;
+function grid(name,x){
+ return '<div>'+name+'<div class="grid">'+[...x].map(c=>'<i class="s'+c+'"></i>').join('')+'</div></div>';
+}
+function render(){
+ const r=data[+$('seed').value], c=r.cues[$('cue').value], m=c.target.length;
+ const path=r.trials[t][0],start=c.starts[t], end=start+m, visible=$('show').checked;
+ $('strip').innerHTML=[...path].map((letter,k)=>'<span class="'+(visible&&start<=k&&k<end?'inside':'')+'">'+letter+'</span>').join('')+'<b>'+(c.hits[t]?'1 · Correct':'0 · Miss')+'</b>';
+ $('info').textContent='Trial '+(t+1)+(visible?' · The goal is '+c.target+'. The window contains '+path.slice(start,end)+'.':'');
+ $('alias').disabled=!c.hits.some((v,n)=>v&&r.trials[n][0].slice(c.starts[n],c.starts[n]+m)!==c.target);
+ const key=s=>[...s].reduce((p,k)=>r.skills[k].map(j=>p[j]),Array.from({length:36},(_,i)=>i)).join(',');
+ $('history').innerHTML=['Pooled','Separate','Pairs','Shuffled'].map(k=>'<tr><th>'+k+'</th>'+Object.values(c.snapshots).map(a=>{
+  const w=a[k].winner, ok=w.length===m&&key(w)===key(c.target);
+  return '<td class="'+(ok?'ok':'')+'">'+w+'</td>';
+ }).join('')+'</tr>').join('');
+ const a=c.snapshots['1280'].Pooled;
+ $('aside').textContent='Final pooled choice '+a.winner+' · Correlation '+a.score.toFixed(3)+' over '+a.candidates+' candidates. Runner-up '+a.runners[0][0]+' scored '+a.runners[0][1].toFixed(3)+'.';
+ const method=c.tests[$('method').value], ctx=$('ctx').value, swap=$('swap').checked;
+ const j=(i+Number(swap))%r.tiles.length, board=method[ctx][j][0], got=method[ctx][i][swap?2:1]+1, wanted=c.tests.Given[ctx][j][1]+1;
+ $('grids').innerHTML=grid('Input '+(i+1),r.tiles[i])+grid(swap?'Replacement':'After '+method.winner,board)+grid('Expected',c.tests.Given[ctx][j][0]);
+ $('response').textContent='Group '+method.winner+' · Button '+got+' · Expected '+wanted+' for '+(swap?'the donor':'the input')+' · '+(got===wanted?'Correct':'Miss');
+}
+document.querySelectorAll('select,input').forEach(el=>el.onchange=render);
+$('next').onclick=()=>{t=(t+1)%1280;render()};
+$('more').onclick=()=>{i=(i+1)%192;render()};
+$('alias').onclick=()=>{
+ const r=data[+$('seed').value], c=r.cues[$('cue').value];
+ for(let n=0;n<1280;n++){
+  t=(t+1)%1280;
+  if(c.hits[t]&&r.trials[t][0].slice(c.starts[t],c.starts[t]+c.target.length)!==c.target)break;
+ }
+ $('show').checked=true;render();
+};
+render();$('alias').click();
+</script></html>
