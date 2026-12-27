@@ -277,6 +277,7 @@ pip install torch numpy
 | [00102-flexible-routing](./00102-flexible-routing/) | Complete | Frozen F101 seed 2701, two orders, 2,048 fresh tests and 512 old probes each. Table 25 opened both pairs on 529 and 535 new tests, beat matched random checks by 0.01105 and 0.01060 bits per character and saved 17–20% of batch time. |
 | [00103-writing-tree](./00103-writing-tree/) | Complete | Seed 2701, five sizes at 16M characters. Grew one 69k writer to two and four at 32M. Reconsidering every character gave 3,134 changes and 3/100 samples with a coherent thought. Averaging both children reached 2.84469 bits per character against 2.88497 for the four-way tree choosing one. |
 | [00104-writing-together](./00104-writing-together/) | Complete | F103 seed 2701, six pairs through 32M training characters. Calibration closed most of the averaging gain. A frozen parent helped by 0.00986 bits per character against no link. One of 100 samples had an understandable thought. |
+| [00105-backup-patience](./00105-backup-patience/) | Planned | Replay F100 with two failed checks before sleep. |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 
