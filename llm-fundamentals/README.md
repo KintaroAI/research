@@ -257,7 +257,7 @@ pip install torch numpy
 | [00082-copy-window](./00082-copy-window/) | Complete | Choosing the parent by four excerpts raised first-block copy updates from 8 to 498 of 512. Both orders retained old skills on these development cases. |
 | [00083-within-text](./00083-within-text/) | Complete | Jumps within one text reproduced half the short-visit benefit of tracking context length. Keeping words intact left about 0.001 bits per character. |
 | [00084-second-average](./00084-second-average/) | Planned | Check whether a slower average preserves both old skills from different starting weights in the original document order. |
-| [00085-second-window](./00085-second-window/) | Planned | Keep the four-excerpt rule and check both source orders with independently trained pairs and a new permutation of the third text. |
+| [00085-second-window](./00085-second-window/) | Complete | Each copy got 6,136 of 6,144 updates. Through 512, both evolving learners exactly matched the two-model control. The parent served as a backup. |
 | [00086-average-drift](./00086-average-drift/) | Planned | Measure the change in each saved branch from its own starting score while the detector waits. |
 | [00087-smaller-shifts](./00087-smaller-shifts/) | Complete | Only two of ten damaging runs triggered the warning. Swapping i and o damaged both pairs without a single alarm. |
 | [00088-context-reset](./00088-context-reset/) | Planned | Separate context resets from switching experts and check intact words, uninterrupted text and abrupt jumps. |

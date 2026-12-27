@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The third learner · 512 decisions</title>
+<style>
+:root{--ink:#172c33;--slate:#516573;--paper:#f3f2ec;--s:#765494;--g:#ad5228;--c:#087664;--edge:#d3dad8}
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font:16px/1.45 system-ui,-apple-system,sans-serif;margin:0;padding:28px 3vw 48px}
+main{max-width:1130px;margin:auto}
+header,footer,nav,.line,.label,.heading,.drive,.input,.stamp,.totals{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px 16px}
+header,footer{font:600 .8rem/1.4 ui-monospace,monospace;color:var(--slate);letter-spacing:.085em}
+header{border-bottom:1px solid #9fadaa;padding-bottom:13px}header b{color:var(--c)}
+h1,h2,h3,p{margin:0}
+h1,h2{font-family:Georgia,serif;font-weight:500;letter-spacing:-.04em;line-height:1.1}
+h1{font-size:clamp(2.2rem,5.6vw,4.1rem);margin:22px 0 10px}
+h2{font-size:clamp(1.7rem,3.3vw,2.3rem)}
+h3{font-size:1.05rem;letter-spacing:-.02em;line-height:1.22}
+.intro{max-width:74ch;font-size:1.07rem}
+nav{justify-content:start;gap:14px 20px;margin:18px 0}
+select,button,input{accent-color:var(--c);font:inherit;color:inherit;cursor:pointer}
+button,select{border-radius:8px;border:1px solid #b6c4c4;background:white;padding:9px 12px;font-size:.94rem;font-weight:600;min-height:40px;max-width:100%}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #dfa552;outline-offset:3px}
+button:hover,select:hover{background:#e8f1ed}
+button:disabled{cursor:default;opacity:.5}
+nav label{font-size:.88rem;font-weight:600;max-width:100%}select{margin-left:6px}
+#play{background:var(--c);color:white;border-color:var(--c);min-width:83px}
+.stage{background:#fff;border-radius:16px;border:1px solid var(--edge);padding:16px 19px}
+.input,.label{font-size:.83rem;color:var(--slate)}
+.stamp,.tags{font:600 .79rem/1.4 ui-monospace,monospace;color:var(--slate);text-transform:uppercase;letter-spacing:.04em}
+#excerpt{font:1.04rem/1.6 ui-monospace,monospace;padding:10px 0;min-height:73px;overflow-wrap:anywhere;white-space:pre-wrap}
+mark{background:#fae0a6;border-radius:3px;color:#412910}
+#slide{width:100%;margin:9px 0}
+.line{font-size:.86rem;color:var(--slate);gap:6px}.line strong{color:var(--ink)}
+.drive{justify-content:flex-start;gap:6px;margin-top:10px}
+.drive label{margin-left:auto}
+.drive select{padding:6px;font-size:.88rem}
+#moment{background:#e2ebe8;color:#124d45;padding:10px 14px;border-radius:7px;margin-top:13px;font-size:.97rem}
+.tall{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));gap:14px;margin:16px 0}
+article{background:white;border:1px solid var(--edge);border-radius:16px;padding:18px;min-width:0}
+.small,small,td,th,.note{font-size:.88rem}.small,small{color:var(--slate)}
+.heading{align-items:baseline;gap:6px;margin:4px 0 10px}
+.heading b{font:500 .78rem ui-monospace,monospace;color:var(--slate)}
+.note{min-height:46px}
+.row{display:grid;grid-template-columns:1.6fr 1fr .82fr;align-items:center;gap:6px;text-align:right;font-variant-numeric:tabular-nums;font-size:.92rem;min-height:37px;border-top:1px solid #e1e4df;padding:0 7px}
+.row span:first-child{text-align:left}
+.row.top{font-size:.76rem;color:var(--slate);border-top:none;min-height:32px}
+.row.win{font-weight:700;background:#f4f3ed;border-radius:5px}
+.row.dormant{color:#79807e}
+.dot{display:inline-block;vertical-align:baseline;height:.75em;width:.75em;margin-right:6px;border-radius:3px}
+.s{background:var(--s)}.g{background:var(--g)}.c{background:var(--c)}
+.segments{height:11px;display:flex;overflow:hidden;margin:12px 0;border-radius:4px}
+.tape{display:grid;grid-template-columns:repeat(32,1fr);gap:3px;margin-top:9px}
+.tape i{height:9px;border-radius:1px}
+.tape .blank{background:#edf0ec}
+.tape .here{outline:2px solid var(--ink);outline-offset:1px}
+.totals{font-size:.87rem;margin:10px 0 5px;font-variant-numeric:tabular-nums}
+#why{max-width:80ch;line-height:1.52}section{margin:24px 0 0}
+section p{max-width:85ch;margin:10px 0}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+td,th{text-align:right;padding:9px 7px;border-bottom:1px solid #ccd5d1}
+th:first-child,td:first-child{text-align:left;padding-left:2px}
+th{vertical-align:bottom;font-size:.82rem;font-weight:600;color:var(--slate)}
+.rise{color:#a03723;font-weight:700}.ok{color:var(--c);font-weight:650}
+details{border-top:1px solid #a9bab4;padding-top:10px;margin-top:18px}summary{font-weight:650;cursor:pointer}
+footer{margin-top:24px;font-size:.72rem}
+@media(max-width:700px){body{padding:16px 4vw 36px}nav label{display:block;width:100%}select{display:block;width:100%;margin:4px 0 0}.drive label{margin-left:0}
+.drive select{margin:0}button,select{padding:8px 9px}.stage,article{padding:12px}
+#excerpt{font-size:.9rem;line-height:1.42;min-height:146px}.note{min-height:0}
+th,td{font-size:clamp(11px,3.15vw,14px);padding:8px 3px}header,footer{font-size:.71rem}
+.tape{gap:2px}.tape i{height:7px}}
+body.compact header,body.compact h1,body.compact .intro,body.compact .input,body.compact #excerpt{display:none}
+body.compact{padding-top:8px}body.compact nav{margin:0 0 10px}body.compact .stage{padding:12px 16px}
+body.compact article{padding:14px}body.compact .tape i{height:6px}
+#focus[aria-pressed=true]{background:#edf2e9;border-color:var(--c)}
+</style>
+<main>
+<header><b>RESEARCH PLAYBACK &nbsp; / &nbsp; 01</b><span>27 DEC 2026 &nbsp; · &nbsp; F00074–85</span></header>
+<h1>Who learns the new spelling?</h1>
+<p class="intro">Two Transformers know Shakespeare and short stories. A new set of stories swaps <b>a</b> and <b>e</b>. Step through 512 real training decisions. See what happens when one learner gets a copy and only the best prediction earns an update.</p>
+<nav>
+<label>Starting pair<select id="start"><option value="first">First run · seed 2701</option><option value="repeat">New weights and shuffle · 2841</option></select></label>
+<label>Earlier training order<select id="order"><option value="SG">Shakespeare → Stories</option><option value="GS">Stories → Shakespeare</option></select></label>
+</nav>
+<div class="stage">
+<div class="input"><span id="row" class="stamp"></span><label><input type="checkbox" id="plain"> Read original spelling</label></div>
+<div id="excerpt"></div>
+<div class="line"><span>1</span><strong id="event"></strong><span>512</span></div>
+<input id="slide" type="range" min="1" max="512" step="1" value="6" aria-label="Excerpt">
+<div class="drive">
+<button id="focus" aria-pressed="false">Compact</button><button id="play">Play</button><button id="prev" aria-label="Previous excerpt">−1</button><button id="next" aria-label="Next excerpt">+1</button>
+<button id="split">At split</button><button id="first">First win for the four-excerpt copy</button><button id="end">At 512</button>
+<label><select id="speed" aria-label="Playback speed"><option value="1000">1 per second</option><option value="250" selected>4 per second</option><option value="50">20 per second</option></select></label>
+</div>
+<div id="moment"></div>
+</div>
+<div class="tall" id="panels"></div>
+<p id="why"></p>
+<p style="margin-top:12px;max-width:80ch"><b>Watch the original parent.</b> In all six copy runs it received no more updates after the split. If you count updates to the copy as updates to the parent, every choice matches the two-learner control. At 512, the two evolving models even have identical weights across the two conditions. The third model preserved a snapshot for prediction.</p>
+<section>
+<h2>What survived after 512 updates?</h2>
+<p>These tests were measured at the end of this playback. Use the table to compare predictions on the same passages before and after learning the new spelling. A positive change means more errors. A cost above 0.03 on any old test misses the retention target.</p>
+<table><thead><tr><th>Rule</th><th>Old plays<br>change</th><th>Old stories<br>change</th><th>New spelling<br>change</th><th>Copy<br>updates</th></tr></thead><tbody id="results"></tbody></table>
+<p class="small">The first two columns take the worse change of two tests for each source. Scores are bits per character. The new spelling uses one separate test. No test updates the models.</p>
+<details><summary>What am I seeing?</summary>
+<p>Each excerpt supplies one context character and 128 targets. Highlighted letters are the ones exchanged. Reading the original spelling changes only what is displayed. The original excerpts were shuffled, so successive pieces need not make a continuous story.</p>
+<p>All active models predict a character before seeing it. A mixture gives more weight to learners with lower recent errors. After each excerpt, the learner with the smallest total loss gets one update. The marked row shows who got it. The copy wins exact ties. Each square in a panel is an update, left to right in rows of 32.</p>
+<p>“Plays” and “Stories” name the learners by their stronger original test. Neither the text name nor the spelling rule is provided to them. The copy duplicates its parent’s weights and optimizer after the warning. It cannot learn until the next excerpt. The warning requires four consecutive unusually high four-excerpt averages of the better learner’s error. The reference uses the preceding 128 excerpts.</p>
+<p>F00074 kept two learners. F00081 copied the final winner at the warning. F00082 picked the best over the recent four excerpts. F00085 repeated the two-learner and four-excerpt rules with a second pair and a different shuffle. There is no measured last-excerpt run for that pair. Only measured cases are offered.</p>
+<p>At the split the bank grows from 1,124,352 to 1,686,528 parameters. This playback stops at the first common test. The longer experiments continued to 6,144 excerpts when they met the early checks.</p>
+</details>
+</section>
+<footer><span>FROZEN RECORDINGS &nbsp; / &nbsp; NO NETWORK CONNECTION</span><span>128 TARGETS PER EXCERPT</span></footer>
+</main>
+<script>
+'use strict'
+const traces=__TRACES__,el=id=>document.getElementById(id),number=x=>x.toFixed(4)
+const keyNames={pair:'Keep two',last:'Copy last winner',window:'Copy four-excerpt winner'}
+const signed=x=>(x>0?'+':'')+number(x)
+const role=(a,k)=>k===2?'Copy':k===a.story?'Stories':'Plays'
+const color=(a,k)=>k===2?'c':k===a.story?'g':'s'
+let timer=null,arms,cut,book
+function pause(){
+ clearInterval(timer);timer=null;el('play').textContent='Play'
+}
+function play(){
+ if(timer){pause();return}
+ if(+el('slide').value===512)el('slide').value=1
+ el('play').textContent='Pause'
+ draw()
+ timer=setInterval(()=>{
+  const t=+el('slide').value
+  if(t<512){el('slide').value=t+1;draw()}
+  if(t>=511)pause()
+ },+el('speed').value)
+}
+function jump(n){pause();el('slide').value=n;draw()}
+function reading(){
+ const current=book.text[+el('slide').value-1]
+ el('excerpt').innerHTML=current.replace(/[ae]/g,x=>'<mark>'+(el('plain').checked?x:x==='a'?'e':'a')+'</mark>')
+}
+function score(a,k){return a.after[k]-a.before[k]}
+function comparison(){
+ const cell=(x,old)=>'<td class="'+(old&&x>.03?'rise':x<=.03?'ok':'')+'">'+signed(x)+'</td>'
+ const data=Object.entries(arms).map(([k,a])=>{
+  const older=id=>Math.max(score(a,'old-'+id),score(a,'end-'+id))
+  return '<tr><td>'+keyNames[k]+'</td>'+cell(older('S'),true)+cell(older('G'),true)+cell(score(a,'H'),false)+'<td>'+(a.parent===null?'—':a.choice.filter(j=>j===2).length)+'</td></tr>'
+ })
+ el('results').innerHTML=data.join('')
+}
+function panel(id,a,t){
+ const active=a.parent!==null&&t>cut
+ const counts=[0,0,0],loss=[a.live[t-1],a.saved[t-1],active?a.clone[t-cut-1]:null],recipient=a.choice[t-1]
+ const prefix=a.choice.slice(0,t)
+ prefix.forEach(i=>counts[i]++)
+ const copy=a.parent===null?'Both original learners compete throughout.':t<cut?'Waiting for the warning.':(t===cut?'Copy created after this update from ':'Copied ')+role(a,a.parent)+' at '+cut+'.'
+ const order=[1-a.story,a.story,2]
+ const lines=order.map(i=>{
+  const name=i===2&&!active?'—':'<i class="dot '+color(a,i)+'"></i>'+role(a,i)
+  return '<div class="row '+(loss[i]===null?'dormant':i===recipient?'win':'')+'"><span>'+name+'</span><span>'+(loss[i]===null?'—':number(loss[i]))+'</span><span>'+(loss[i]===null?'—':counts[i])+'</span></div>'
+ }).join('')
+ const stripe=order.map(i=>'<i class="'+color(a,i)+'" style="width:'+100*counts[i]/t+'%"></i>').join('')
+ const tape=prefix.map((i,j)=>'<i class="'+color(a,i)+(j===t-1?' here':'')+'" title="Excerpt '+(j+1)+' · '+role(a,i)+'"></i>').join('')+'<i class="blank"></i>'.repeat(512-t)
+ const mark='<span class="tags">F000'+a.source+'</span>'
+ const share=active?'Copy vote '+(a.share[t-cut-1]*100).toFixed(1)+'%':'Two votes'
+ const win='<span><i class="dot '+color(a,recipient)+'"></i>'+role(a,recipient)+' updated</span>'
+ return '<article><div class="heading"><h3>'+keyNames[id]+'</h3>'+mark+'</div><p class="note">'+copy+'</p><div class="row top"><span>Learner</span><span>Error now</span><span>Updates</span></div>'+lines+
+ '<div class="segments">'+stripe+'</div><div class="totals">'+win+'<span>'+share+'</span></div><div class="label">Update history · '+t+' / 512</div><div class="tape" aria-hidden="true">'+tape+'</div><div class="totals"><span>Mixture error now</span><b>'+number(a.routed[t-1])+'</b></div></article>'
+}
+function draw(){
+ const t=+el('slide').value,a=arms.window
+ el('row').textContent='EXCERPT '+t+' / 512'
+ reading()
+ el('prev').disabled=t===1;el('next').disabled=t===512
+ el('event').textContent=t<cut?'Before the alarm':t===cut?'Alarm at excerpt '+cut:'After the alarm at '+cut
+ const recent=[a.live,a.saved].map(s=>s.slice(cut-4,cut).reduce((u,v)=>u+v,0)/4)
+ let moment='All runs start with the same two learners. Their errors on the next few excerpts will determine who gets copied.'
+ if(t>=cut){
+   const last=a.choice[cut-1]
+   moment='At the alarm, '+role(a,last)+' won the last excerpt. Over the last four, '+role(a,a.parent)+' won by '+number(Math.abs(recent[0]-recent[1]))+' bits per character.'
+   if(t===cut)moment+=' The copy can first compete on excerpt '+(cut+1)+'.'
+   if(t===cut+1)moment+=' Parent and copy are identical at first. If they tie for best, the copy learns.'
+ }
+ el('moment').textContent=moment
+ el('panels').innerHTML=Object.entries(arms).map(([k,arm])=>panel(k,arm,t)).join('')
+}
+function reset(){
+ pause()
+ book=traces[el('start').value]
+ arms=book[el('order').value]
+ cut=arms.window.cut
+ const changed=arms.last&&arms.last.parent!==arms.window.parent
+ el('why').textContent='Each square marks one update. The highlighted row has the lowest prediction error on the current excerpt. Copy vote is the copy’s average share in the mixture before each character was observed. '+(changed?'The two copy rules picked different parents. Check where their timelines diverge.':arms.last?'The two copy rules picked the same parent. Their measurements match exactly.':'This is a new starting pair and a new order of excerpts. Only the two measured options appear.')
+ el('first').disabled=arms.window.choice.indexOf(2)<0
+ comparison();jump(cut)
+}
+el('focus').onclick=()=>{
+ const on=document.body.classList.toggle('compact')
+ el('focus').textContent=on?'Show text':'Compact'
+ el('focus').setAttribute('aria-pressed',String(on))
+}
+el('play').onclick=play
+el('prev').onclick=()=>jump(+el('slide').value-1)
+el('next').onclick=()=>jump(+el('slide').value+1)
+el('split').onclick=()=>jump(cut)
+el('first').onclick=()=>jump(arms.window.choice.indexOf(2)+1)
+el('end').onclick=()=>jump(512)
+el('speed').onchange=()=>{if(timer){pause();play()}}
+el('slide').oninput=()=>jump(+el('slide').value)
+el('start').onchange=el('order').onchange=reset
+el('plain').onchange=reading
+document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()})
+reset()
+</script></html>
