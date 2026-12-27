@@ -34,6 +34,33 @@ def gains(out):
     return dict(arms=results,tree_minus={k:interval(fixed['tree']-r,rng) for k,r in fixed.items()})
 
 
+def changed_decisions(out):
+    """For each real handover, ask how the previous writer scored that same next character."""
+    with np.load(out/'tree.1-real.npz') as a:
+        choices = a['routes']
+        cost = a['cost']
+        target = a['ids']
+    losses = []
+    for j in range(4):
+        with np.load(out/f'tree.leaf{j}-real.npz') as a:
+            np.testing.assert_array_equal(target,a['ids'])
+            p = np.take_along_axis(a['probs'],target[...,None],axis=2)
+            losses.append(-np.log2(p[:,:,0].astype(float)))
+    losses = np.stack(losses,axis=-1)
+    row,t = np.where(choices[:,1:]!=choices[:,:-1])
+    old = choices[row,t]
+    new = choices[row,t+1]
+    delta = losses[row,t+1,old]-losses[row,t+1,new]
+    kicked = ~np.isfinite(cost[row,t+1,old])
+    summary = {}
+    for title,mask in [('all',old!=new),('old_eligible',~kicked),('old_excluded',kicked),
+                       ('between_pairs',old//2!=new//2),('within_pair',old//2==new//2)]:
+        gain = delta[mask]
+        summary[title] = dict(n=len(gain),helped=int((gain>0).sum()),
+                              mean=gain.mean() if len(gain) else None)
+    return summary
+
+
 def rolling(out):
     writing = json.loads((out/'writing.json').read_text())
     rng = np.random.default_rng(2940)
@@ -60,6 +87,6 @@ def rolling(out):
 
 if __name__=='__main__':
     root = Path(sys.argv[1])
-    report = dict(fixed=gains(root),rolling=rolling(root))
+    report = dict(fixed=gains(root),rolling=rolling(root),changes=changed_decisions(root))
     (root/'summary.json').write_text(json.dumps(report,indent=2,allow_nan=False)+'\n')
     print(json.dumps(report['fixed'],indent=2))
