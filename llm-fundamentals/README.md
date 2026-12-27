@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-27)** · 32 experiments through [00031](00031-small-specialist/README.md). Running. What if the same private weight budget trains a complete small Transformer?
+**State (2026-12-27)** · 33 experiments through [00032](00032-small-rate/README.md). Running. Can a higher learning rate help a small independent Transformer catch up?
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -204,6 +204,7 @@ pip install torch numpy
 | [00029-byte-selector](./00029-byte-selector/) | Running | How much switching can byte pairs explain without scoring both full models? |
 | [00030-time-or-size](./00030-time-or-size/) | Running | Can longer matched training close the story gap within 10% extra weights? |
 | [00031-small-specialist](./00031-small-specialist/) | Running | What if the same private weight budget trains a complete small Transformer? |
+| [00032-small-rate](./00032-small-rate/) | Running | Can a higher learning rate help a small independent Transformer catch up? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 
