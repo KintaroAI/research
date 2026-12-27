@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-27)** · 69 experiments through [00068](00068-third-text/README.md). Running. Test whether the two specialists can absorb new stories and still predict both original texts.
+**State (2026-12-27)** · 70 experiments through [00069](00069-broad-change/README.md). Running. Test a broad change in letter transitions as a cue for switching on text in document order.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -241,6 +241,7 @@ pip install torch numpy
 | [00066-delayed-check](./00066-delayed-check/) | Complete | Waiting rejected 4,388 of 4,432 early candidates. Both ordered tests failed. A repeated name triggered Shakespeare. |
 | [00067-second-opening](./00067-second-opening/) | Running | Challenge recruitment with fresh weights and the longest delay from the shuffled text tests. |
 | [00068-third-text](./00068-third-text/) | Running | Test whether the two specialists can absorb new stories and still predict both original texts. |
+| [00069-broad-change](./00069-broad-change/) | Running | Test a broad change in letter transitions as a cue for switching on text in document order. |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 
