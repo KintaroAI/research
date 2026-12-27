@@ -1,6 +1,6 @@
 # Column
 
-Latest check (2026-12-27) · c/00030 · Complete. Protection reduced the excess in one case to 49 but increased errors in 15 other comparisons. Only five of eight shortcuts passed.
+Latest check (2026-12-27) · c/00031 · Running. Protect only local pairs that saw all four patterns twice before their first contradiction.
 Self-organizing competitive categorization cell — a cortical minicolumn model.
 
 ## Repository Structure
