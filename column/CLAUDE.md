@@ -1,6 +1,6 @@
 # Column
 
-Latest check (2026-12-27) · c/00028 · Running. Try giving extra turns to cue pairs that predict well, while still testing the others.
+Latest check (2026-12-27) · c/00028 · Complete. Giving more turns to low-error rivals increased visible errors from 628 to 900. Stopped before harder tests.
 Self-organizing competitive categorization cell — a cortical minicolumn model.
 
 ## Repository Structure

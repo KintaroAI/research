@@ -1,6 +1,6 @@
 # column
 
-**Current · 2026-12-27** · [c/00028](00028-prioritize-challengers/README.md) · Running. Try giving extra turns to cue pairs that predict well, while still testing the others.
+**Current · 2026-12-27** · [c/00028](00028-prioritize-challengers/README.md) · Complete. Giving more turns to low-error rivals increased visible errors from 628 to 900. Stopped before harder tests.
 Self-organizing competitive categorization cell — a cortical minicolumn model.
 
 ## What
@@ -268,7 +268,7 @@ Pure CPU, PyTorch. ~5,000 steps/s for instantaneous and streaming.
 | [00025](00025-noisy-feedback/README.md) | Can a receiver survive bad feedback? | Complete · After 18 false bits, immediate rejection destroyed every receiver. Local votes survived at the cost of slower recovery. |
 | [00026](00026-short-duels/README.md) | Can a prediction change before retiring a connection? | Complete · Short contests helped select the cue. Two clean runs missed the 64-scene recovery limit because the right cue still chose the wrong inputs. |
 | [00027](00027-local-agreement/README.md) | Can repeated agreement reveal the right cells sooner? | Complete · The right inputs were available sooner but the wrong cue still won. Both clean shortcut runs missed the deadline. |
-| [00028](00028-prioritize-challengers/README.md) | Should good predictions earn a challenger more turns? | Running · Try giving extra turns to cue pairs that predict well, while still testing the others. |
+| [00028](00028-prioritize-challengers/README.md) | Should good predictions earn a challenger more turns? | Complete · Giving more turns to low-error rivals increased visible errors from 628 to 900. Stopped before harder tests. |
 
 ## Repository structure
 

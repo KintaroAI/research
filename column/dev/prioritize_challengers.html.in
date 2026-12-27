@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Who gets another try? · Column 28</title>
+<style>
+:root{color-scheme:light;--ink:#132e39;--slate:#506871;--line:#cfdbd9;--teal:#007464;--red:#ad3b24;--sand:#b77b1e}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:#f3f6f4;font:16px/1.45 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1080px;margin:auto;padding:32px 22px 64px}h1,h2,h3,p{margin:0}h1{font:normal clamp(34px,5vw,56px)/1.1 Georgia,serif;letter-spacing:-1.6px;margin:8px 0 14px}
+h2{font-size:21px;line-height:1.25}h3{font-size:17px}.tag{letter-spacing:2px;text-transform:uppercase;font-weight:800;color:var(--teal);font-size:12px}
+small,.note{font-size:14px;color:var(--slate)}.note{margin-top:9px}section,details{padding:20px;border-radius:14px;border:1px solid var(--line);background:white;margin-top:16px}
+.flex,.pick,.legend,.between{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.between{justify-content:space-between}.pick{margin-top:22px}
+label{display:flex;flex-direction:column;color:var(--slate);font-size:13px;font-weight:650;gap:3px}
+select,button{background:white;color:var(--ink);border-radius:7px;font:600 14px/1.3 system-ui,sans-serif;padding:8px 11px;border:1px solid #a5b9b7;cursor:pointer}
+button:hover,select:hover{background:#e8f4f0}select:focus,button:focus-visible,input:focus{outline:2px solid var(--teal);outline-offset:2px}
+.good{color:var(--teal)}.bad{color:var(--red)}.legend{gap:14px;margin:15px 0 10px;color:var(--slate);font-size:13px}.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:16px}
+article{background:#f4f7f6;border-radius:9px;padding:15px}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px}.metrics b{font-size:25px;display:block;line-height:1.2;letter-spacing:-.8px}
+.metrics span{font-size:13px;color:var(--slate);line-height:1.28;display:block;margin-top:4px}
+.metrics div{border-left:2px solid #cbdbd6;padding-left:10px}canvas{display:block;width:100%;height:58px;margin:8px 0;cursor:crosshair}
+.track{display:grid;grid-template-columns:100px minmax(0,1fr);align-items:center;font-size:14px}input[type=range]{margin:0;width:100%;accent-color:var(--teal)}
+#point{font-weight:750;font-size:17px}.read{font-size:14px;margin-top:12px;border-top:1px solid var(--line);padding-top:10px}
+#jumps{margin-top:14px;gap:6px}#jumps button{font-size:13px;padding:7px 10px}
+table{border-collapse:collapse;font-size:14px;width:100%;margin-top:10px}th,td{text-align:right;padding:6px 4px;border-bottom:1px solid var(--line)}th{font-size:13px;color:var(--slate)}th:first-child,td:first-child{text-align:left}
+tr.lead td{background:#d8eee7;font-weight:700}td .truth{color:var(--teal);margin-left:4px}summary{cursor:pointer;font-weight:700}.scroll{overflow:auto;max-width:100%}
+@media(max-width:780px){.cards{grid-template-columns:minmax(0,1fr)}main{padding:22px 12px 38px}section,details{padding:14px}article{padding:12px}.track{display:block}canvas{margin:4px 0 9px}.legend{gap:8px}.metrics b{font-size:23px}}
+@media(max-width:445px){.metrics{gap:5px}.metrics div{padding-left:6px}th,td{padding:5px 2px;font-size:12px}.pick label{flex:1 1 40%}.pick select{width:100%;padding:7px}section,details{padding:10px}article{padding:9px}}
+.purple{color:#6d4995}.box{border-left:4px solid #74509a;padding:8px 12px;background:#f6f1fa;margin-top:16px}
+#jumps button{background:#f3f6f4}#jumps button:hover{background:#e9e1f1}
+@media(max-width:375px){.pick label{flex:1 1 44%}.pick select{max-width:130px}#point{font-size:15px}.metrics b{font-size:21px}}
+</style>
+<main>
+<div class="tag">Column 28 &nbsp; / &nbsp; Sparse local learning</div>
+<h1>Who gets another try?</h1>
+<p>A leader predicts. One other cue gets a chance to compete. Should a rival that made fewer recent mistakes get another turn early? Compare rotation with a rule that favors a promising rival on even scenes.</p>
+<p class="box" id="verdict"></p>
+<div class="pick">
+<label>Seed<select id="seed"></select></label>
+<label>Input 2<select id="hidden"><option value="0">Visible</option><option value="1">Hidden bit</option></select></label>
+<label>Feedback<select id="dose"><option value="0">Clean</option><option value="18">18 flips</option></select></label>
+<label>Early shortcut<select id="scenario"></select></label>
+</div>
+<section>
+<div class="between"><h2>Learning the right cue</h2><strong id="status"></strong></div>
+<p class="note">The order of A and B selects a rule on a pair of bits. A first calls for AND of 1 and 2. B first calls for NAND of 3 and 4. E/F usually agrees with A/B for 1,280 scenes. The last 512 orders are uniform.</p>
+<div class="cards" id="totals"></div>
+<p class="note" id="condition"></p>
+</section>
+<section>
+<div class="between"><h2>See which challenger gets a turn</h2><select id="zoom" aria-label="Interval">
+<option value="early">Scenes 1–128</option><option value="middle">Scenes 129–512</option>
+<option value="late">Scenes 513–1,280</option><option value="tail">Scenes 1,281–1,792</option>
+<option value="all">All 1,792 scenes</option></select></div>
+<div class="legend"><span><i style="background:#007464"></i>A/B leads</span><span><i style="background:#b77b1e"></i>E/F leads</span><span><i style="background:#9baab0"></i>Other leader</span><span><i style="background:#744996"></i>Priority turn</span><span><i style="background:#ad3b24"></i>Mistake</span></div>
+<div class="track"><b>Agreement</b><canvas id="cv0" aria-label="Agreement choices and mistakes"></canvas><b>Priority</b><canvas id="cv1" aria-label="Priority choices and mistakes"></canvas><span></span><input type="range" id="range" aria-label="Scene" min="1" max="128" value="4"></div>
+<div class="between" style="margin-top:12px"><div id="point"></div><div class="flex"><button id="prev">← Previous</button><button id="next">Next →</button></div></div>
+<div class="flex" id="jumps"><button id="prior">Next priority turn</button><button id="promote">Next promotion</button><button id="win">A/B takes over</button><button id="stable">Stable selection</button></div>
+<div class="cards" id="details"></div>
+<p class="note">Each table shows estimates before the prediction and how often each cue has already predicted in either seat. Every cue has an estimate per direction. An observed direction keeps 7/8 of its old estimate and adds 1/8 of the new reported error. The mean of both directions ranks eligible cues. Unused directions stay unchanged. Values shown here round down to 0.01%.</p>
+<p class="note">Both cues have to predict before receiving the same one-bit feedback. Two disagreement wins against the same incumbent within 64 scenes can promote a tied rival. A loss or change of leader can clear a win. These scores alone never select the leader.</p>
+</section>
+<section>
+<h2>Which cues benefit from priority?</h2>
+<p class="note">Each row covers the selected run. Read the number of priority turns awarded to A/B alongside how often it actually led. These roles compete for different seats.</p>
+<div id="phases"></div>
+</section>
+<details>
+<summary>Communication and endpoint checks</summary>
+<div id="costs"></div>
+<p class="note">The budget is two cues with at most four pair messages each, out of 225 possible cue and pair combinations. The local agreement scores use counts for four patches. Priority keeps 30 additional directional estimates. The control tracks them only to explain the comparisons here.</p>
+</details>
+</main>
+<script>
+"use strict";
+const data=__RESULTS__;
+const el=id=>document.getElementById(id),num=n=>n==null?'—':n.toLocaleString('en-US'),loss=x=>x==null?'—':(x/100).toFixed(2)+'%';
+const titles=['Agreement','Priority'],ranges={early:[1,128],middle:[129,512],late:[513,1280],tail:[1281,1792],all:[1,1792]};
+const options=(id,values)=>el(id).innerHTML=values.map(([k,v])=>'<option value="'+k+'">'+v+'</option>').join('');
+options('seed',[...new Set(data.runs.map(r=>r.seed))].map(k=>[k,k]));
+options('scenario',[['original','7 in 8'],['alias','Perfect']].filter(([k])=>data.runs.some(r=>r.case===k)));
+const g=data.gates;
+el('verdict').textContent=g.original.passed?'Original gate passed. Check the results at each feedback dose.':
+ 'Stopped after the first stage. '+data.pairs.filter(p=>!p.passed).length+' of 8 comparisons failed. The perfect shortcut and unseen seeds were skipped.';
+el('scenario').disabled=el('scenario').options.length===1;
+let rows,trial,scene;
+const code=(s,i)=>s.slice(2*i,2*i+2);
+const seats=(r,c,a,b)=>{let n=0;for(let i=a-1;i<b;i++)n+=+(code(r,i)===c);return n};
+function metric(n,label){return '<div><b>'+num(n)+'</b><span>'+label+'</span></div>'}
+function change(){
+ const idx=data.runs.findIndex(r=>r.seed===+el('seed').value&&+r.hidden===+el('hidden').value&&r.dose===+el('dose').value&&r.case===el('scenario').value);
+ rows=data.runs.slice(idx,idx+2);trial=data.pairs[idx/2];
+ const r=rows[1],label=el('status');
+ label.textContent=(trial.extra>=0?'+':'')+trial.extra+' errors · '+(trial.passed?'pass':'fail');label.className=trial.passed?'good':'bad';
+ el('condition').textContent='Stable is the update after which A/B keeps leading with the right tables. A run fails if Priority makes more than 53 additional errors.'+(r.hidden?' Here a fresh hidden bit replaces cell 2 in the target. A first has an accuracy ceiling of 75%.':'');
+ el('totals').innerHTML=rows.map((r,j)=>'<article><h3>'+titles[j]+'</h3><div class="metrics">'+metric(r.errors,'Total errors')+metric(r.stable,'Stable')+metric(r.wrong_promotions,'Other cues promoted')+'</div><p class="read">A/B led on '+seats(r.history.leader,'AB',1,512)+' of the first 512 scenes.</p></article>').join('');
+ const stats=[['Errors in final 512',r=>r.tail],['Cue switches',r=>r.switches],['Promotions',r=>r.promotions],['A/B sole cue at',r=>r.unique],['E/F retired at',r=>r.retired],['A/B predictions',r=>r.spatial.predictions],['Priority turns',r=>r.schedule.extra],['Awarded to A/B',r=>r.schedule.ab],['Pair messages',r=>r.costs.pairs],['Agreement scores',r=>r.spatial.evaluations],['Feedback bits',r=>r.costs.returns],['Final clean check',r=>r.passed?'pass':'fail']];
+ el('costs').innerHTML='<table><thead><tr><th>All scenes</th><th>Agreement</th><th>Priority</th></tr></thead><tbody>'+stats.map(([k,f])=>'<tr><td>'+k+'</td>'+rows.map(r=>'<td>'+num(f(r))+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
+ const intervals=['early','middle','late','tail'];
+ el('phases').innerHTML='<div class="scroll"><table><thead><tr><th>Scenes</th><th>Priority<br>turns</th><th>Of these<br>for A/B</th><th>A/B led<br>Agreement</th><th>A/B led<br>Priority</th></tr></thead><tbody>'+intervals.map(k=>{
+  const [a,b]=ranges[k];let n=0,m=0;
+  for(let i=a-1;i<b;i++)if(r.schedule.turns[i]==='p'){n++;m+=+(code(r.history.secondary,i)==='AB')}
+  return '<tr><td>'+a+'–'+b+'</td><td>'+n+'</td><td>'+m+'</td>'+rows.map(row=>'<td>'+seats(row.history.leader,'AB',a,b)+'</td>').join('')+'</tr>';
+ }).join('')+'</tbody></table></div>';
+ jump(r.schedule.turns.indexOf('p')+1||1);
+}
+function renderTrack(r,j){
+ const [start,end]=ranges[el('zoom').value],cv=el('cv'+j),w=cv.width=2*cv.clientWidth,h=cv.height=116,ctx=cv.getContext('2d'),dx=w/(1+end-start);
+ for(let t=start;t<=end;t++){
+  const x=(t-start)*dx,c=code(r.history.leader,t-1);
+  ctx.fillStyle=c==='AB'?'#007464':c==='EF'?'#b77b1e':'#9baab0';ctx.fillRect(x,9,Math.ceil(dx),46);
+  if(r.schedule.turns[t-1]==='p'){ctx.fillStyle='#744996';ctx.fillRect(x,62,Math.ceil(dx),19)}
+  if(r.history.hits[t-1]==='0'){ctx.fillStyle='#ad3b24';ctx.fillRect(x,89,Math.ceil(dx),19)}
+ }
+ const x=(scene-start+.5)*dx;ctx.fillStyle='#fff';ctx.fillRect(x-4,0,8,h);ctx.fillStyle='#132e39';ctx.fillRect(x-2,0,4,h);
+}
+function move(t){
+ const [start,end]=ranges[el('zoom').value];
+ scene=Math.min(end,Math.max(start,+t));el('range').min=start;el('range').max=end;el('range').value=scene;
+ el('point').textContent='Scene '+num(scene);
+ el('details').innerHTML=rows.map((r,j)=>{
+  const i=scene-1,h=r.history,s=r.schedule,c=code(h.leader,i),other=code(h.secondary,i),fav=code(s.best,i),rates=s.rates[i];
+  const answer=h.hits[i]==='1'?'correct':'error',flipped=h.feedback[i]!==h.hits[i];
+  const msg={p:other+' won again and takes over next scene.',w:other+' earned a win.',l:other+' lost a disagreement.',r:'Rank decided the next leader.',h:'The incumbent held.'}[h.events[i]];
+  const how={p:'Priority turn',r:'Rotation','.':'No challenger'}[s.turns[i]];
+  const tag=s.turns[i]==='p'?'purple':'';
+  let explain=!j?'This run always rotates when a rival is available.':s.turns[i]==='p'?fav+' has an estimated advantage of at least 6.25 points.':other==='..'?'Only one cue remains.':scene%2?'Odd scenes always rotate.':fav==='..'?'No rival tied at the top.':'The estimated lead fell short of 6.25 points.';
+  const line=(label,q,k)=>'<tr><td>'+label+'</td><td>'+(q==='..'?'—':q)+'</td><td>'+loss(rates[k])+'</td><td>'+(q==='..'?'—':num(seats(h.leader,q,1,i)+seats(h.secondary,q,1,i)))+'</td></tr>';
+  return '<article><div class="between"><h3>'+titles[j]+'</h3><strong class="'+tag+'" id="turn'+j+'">'+how+'</strong></div><p class="read" id="info'+j+'">'+c+' · '+answer+' · challenger '+(other==='..'?'none':other)+'</p><p class="note">'+(flipped?'Feedback flipped. ':'')+msg+'</p><table><thead><tr><th>Before</th><th>Cue</th><th>Error</th><th>Trials</th></tr></thead><tbody>'+line('Leader',c,0)+line('Challenger',other,1)+line('Best tied rival',fav,2)+line('True cue','AB',3)+'</tbody></table><p class="note">'+explain+'</p></article>';
+ }).join('');
+ rows.forEach(renderTrack);
+}
+function jump(t){
+ const [a,b]=ranges[el('zoom').value];
+ if(t<a||t>b)el('zoom').value=Object.keys(ranges).find(k=>t>=ranges[k][0]&&t<=ranges[k][1])||'all';
+ move(t);
+}
+function findNext(s){const i=s.indexOf('p',scene);jump((i<0?s.indexOf('p'):i)+1||1)}
+el('prior').onclick=()=>findNext(rows[1].schedule.turns);
+el('promote').onclick=()=>findNext(rows[1].history.events);
+el('stable').onclick=()=>jump(rows[1].stable||1792);
+el('win').onclick=()=>{const s=rows[1].history.leader;for(let i=0;i<1792;i++)if(code(s,i)==='AB'){jump(i+1);break}};
+for(const id of ['scenario','seed','hidden','dose'])el(id).onchange=change;
+el('range').oninput=e=>move(e.target.value);
+el('prev').onclick=()=>jump(Math.max(1,scene-1));el('next').onclick=()=>jump(Math.min(1792,scene+1));
+el('zoom').onchange=()=>move(ranges[el('zoom').value][0]);
+for(const j of [0,1])el('cv'+j).onclick=e=>{const [a,b]=ranges[el('zoom').value];move(a+Math.floor((1+b-a)*e.offsetX/e.currentTarget.clientWidth))};
+window.addEventListener('resize',()=>rows.forEach(renderTrack));change();
+</script>
+</html>
