@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-27)** · 65 experiments through [00064](00064-local-split/README.md). Running. Let the adjacent letters decide when one Transformer should split into two.
+**State (2026-12-27)** · 66 experiments through [00065](00065-try-the-model/README.md). Running. Test the packed tree and Transformers on independent short prompts with a fresh start on every row.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -237,6 +237,7 @@ pip install torch numpy
 | [00062-private-transformers](./00062-private-transformers/) | Running | Give each route a complete single-block Transformer. Compare both bank sizes on Shakespeare followed by stories. |
 | [00063-longer-comparison](./00063-longer-comparison/) | Complete | A 32-excerpt comparison detected all 46 shuffled changes. Both texts caused false alarms in document order. |
 | [00064-local-split](./00064-local-split/) | Running | Let the adjacent letters decide when one Transformer should split into two. |
+| [00065-try-the-model](./00065-try-the-model/) | Running | Test the packed tree and Transformers on independent short prompts with a fresh start on every row. |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 
