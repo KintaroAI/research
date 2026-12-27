@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-27)** · 92 experiments through [00091](00091-quarter-parent/README.md). Planned. Try one update per four parent wins and compare the number of steps, prediction cost and retention against learning or skipping every win.
+**State (2026-12-27)** · 93 experiments through [00092](00092-fresh-returns/README.md). Planned. Recheck the cost and benefit of one parent update per four wins using different stories and the same decisions as before.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -264,6 +264,7 @@ pip install torch numpy
 | [00089-parent-returns](./00089-parent-returns/) | Complete | Skipping returning parent wins saved 499–510 steps at a cost of 0.01077–0.01393 bits per character. Redirecting damaged the absent Shakespeare skill twice. |
 | [00090-personal-alarm](./00090-personal-alarm/) | Complete | Per-learner thresholds missed both i and o conflicts. The same 2 of 10 damaging changes were caught, with no false alarm in the stress cases. |
 | [00091-quarter-parent](./00091-quarter-parent/) | Planned | Try one update per four parent wins and compare the number of steps, prediction cost and retention against learning or skipping every win. |
+| [00092-fresh-returns](./00092-fresh-returns/) | Planned | Recheck the cost and benefit of one parent update per four wins using different stories and the same decisions as before. |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 

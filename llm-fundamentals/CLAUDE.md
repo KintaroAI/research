@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest (2026-12-27) · F00091 · Planned. Try one update per four parent wins and compare the number of steps, prediction cost and retention against learning or skipping every win. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest (2026-12-27) · F00092 · Planned. Recheck the cost and benefit of one parent update per four wins using different stories and the same decisions as before. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 
