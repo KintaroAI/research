@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang=en><meta charset="utf-8"><meta name=viewport content="width=device-width, initial-scale=1">
+<title>VM 00485 · Intensity range</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6f6;color:#153541;font:16px/1.45 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1220px;padding:28px 24px 48px;margin:auto}h1{font-size:clamp(1.7rem,4.2vw,2.9rem);line-height:1.1;margin:.3em 0}
+h2{font-size:1.25rem;margin:25px 0 10px}p{max-width:85ch;color:#425d67}small{color:#006854;font-weight:bold;letter-spacing:.07em}
+.controls{display:flex;align-items:end;gap:12px;flex-wrap:wrap;padding:12px 0}label{display:grid;gap:4px;font-size:.9rem;font-weight:600}
+button,select,input{cursor:pointer;accent-color:#006854}button,select{font:inherit;color:#153541;border:1px solid #a2b5b9;border-radius:7px;padding:8px;background:white}
+button{background:#006854;color:white;font-weight:bold;padding:7px 18px}button:hover{background:#044b41}input{height:30px;width:150px}
+.grid{display:grid;grid-template-columns:9rem repeat(5,minmax(0,1fr));align-items:center;gap:8px}.scene{background:#fff;border:1px solid #dce4e4;border-radius:12px;padding:8px;margin-bottom:8px}.heads{padding:8px;font-size:.95rem;font-weight:700;text-align:center}
+.info{font-size:.93rem;padding:5px}.info b{display:block;color:#006854;font-size:1.2rem}.cell{display:grid;justify-items:center;align-self:stretch;align-content:center;gap:3px;min-width:0;text-align:center}
+canvas{width:100%;aspect-ratio:1;display:block;border-radius:3px;image-rendering:pixelated}.missing{color:#9f3e18}.cell span{font-weight:600;font-size:.95rem}
+.scroll{overflow:auto}table{border-spacing:0;border-collapse:collapse;width:100%;font-size:.96rem;background:white}td,th{border-bottom:1px solid #dce4e4;text-align:right;padding:9px 10px;white-space:nowrap}
+th{background:#e4efec;text-align:right}td:first-child,th:first-child{text-align:left}td.pass{color:#006854;font-weight:bold}td.fail{color:#963d18;font-weight:bold}
+@media(max-width:850px){main{padding:18px 10px}.grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}.info{grid-column:1/-1}.info b{display:inline;margin-right:12px}.heads span:first-child{display:none}
+.heads,.cell span{font-size:clamp(10px,2.6vw,14px)}.controls{gap:6px}.scene{padding:6px}.cell{overflow-wrap:anywhere}}
+</style>
+<style>
+.selected{color:#006854;background:#e9f5ef;border-radius:5px}
+.info em{display:block;font-size:.9em;font-style:normal;color:#5e6970}
+.strip{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.histogram{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid #acc1c5;background:white;height:64px}
+.histogram div{grid-column:1/3;grid-row:1;height:8px;align-self:center;background:#006854;border-radius:9px;z-index:2}
+.histogram:before{content:"";grid-column:2;grid-row:1;border-left:2px solid #4d6269}
+.strip article{padding:12px;background:white;border:1px solid #dce4e4;border-radius:12px;min-width:0}.strip b{font-size:1.15rem}.scale{display:flex;justify-content:space-between;font-size:.87rem;gap:4px}
+@media(max-width:820px){.strip{grid-template-columns:1fr}.histogram{height:38px}.info em{display:inline;margin-left:5px}.selected{font-size:12px}}
+</style>
+<main>
+<small>VM 00485 &nbsp; / &nbsp; FOUR OBSERVED FRAMES &nbsp; / &nbsp; FROZEN WEIGHTS</small>
+<h1>Does vision choice survive rescaling?</h1>
+<div id=warning hidden style="background:#ffeadc;color:#762c11;padding:16px;border-left:5px solid #983d19"></div>
+<p>For the choice alone, the darkest pixel across four frames becomes zero and the brightest becomes 255. Both frozen pairs try to reconstruct these rescaled frames. The lower error wins. Forecasts and cursor reconstruction then use the original raw inputs.</p>
+<div class=controls>
+<label>Open recording<select id=rec><option>1001</option><option>3001</option><option>3002</option><option>3003</option></select></label>
+<label>Old worlds<select id=mode><option value=forecast>Forecast</option><option value=optical>Reconstruct truth</option></select></label>
+<label>Cursor clip<select id=clip><option>792 · Blocked, lit</option><option>1152 · Overlap, lit</option><option>180 · Blocked, unlit</option><option>612 · Clear, lit</option></select></label>
+<label><output id=timer>Scored frames</output><input type=range min=-4 max=8 value=-1 id=frame aria-label="Observed or future frame"></label>
+<button id=play>Play</button><button id=go>Scores</button>
+</div>
+<div class="grid heads" id=heads></div>
+<div id=images></div><p id=note></p>
+<p>The first four steps show the evidence for the choice. Original is shared vision. Standard learned on cursor boards for 3,000 updates. The following eight show future frames for A and Discs, alongside an independent four-frame cursor reconstruction at half speed. The shuffled control gives each clip the preceding clip’s choice in a fixed random order. The Raw row below is vm484’s choice using the original intensity range. Chosen uses rescaled observations to decide, and returns to the original range for the task.</p>
+<h2>Did the two reconstruction errors overlap?</h2>
+<p>Each bar spans the observed range of Original error minus Standard error on a shared scale. Left of zero favors Original. Right of zero favors Standard. A tie would use Original.</p>
+<div id=range class=strip></div>
+<h2 id=performance>Retention and board fidelity</h2>
+<div class=scroll><table><thead><tr><th>Choice</th><th>A at +7</th><th>Food at +8</th><th>Exact clips</th><th>Edge error</th><th>Tile error</th><th>Task criteria</th></tr></thead><tbody id=summary></tbody></table></div>
+<p>Passing requires losing less than ten percentage points per old forecast, at least 95% exact cursor layouts and at least 75% of Standard’s improvement over Original on both error measures. Labeled uses the known source to pick Original for letters and Discs, Standard for cursor boards.</p>
+<h2>Which visible cues remain?</h2>
+<p>The ranges below come from the rescaled input clips after all decisions were locked. A “Yes” means that the cursor interval does not overlap either of the old worlds for that measurement. The selector does not directly read any of these statistics.</p>
+<div class=scroll><table><thead><tr><th>Clip statistic</th><th>Letters</th><th>Discs</th><th>Cursor</th><th>Separated</th></tr></thead><tbody id=cues></tbody></table></div>
+<p>Contrast is the population standard deviation. Peak share counts pixels that reach each clip’s maximum. Step is the mean absolute change across neighboring frames.</p>
+</main>
+<script>
+const report=__SCORES__, examples=__EVIDENCE__, sprites=__FRAMES__, arms=report.arms;
+const $=id=>document.getElementById(id), worlds=['A','Discs','Cursor'], titles=['Letters','Discs','Cursor'];
+const px=new Map(),tasks=[];
+for(const [world,records] of Object.entries(sprites))for(const [name,uri] of Object.entries(records)){
+ const im=new Image();im.src=uri;px.set(world+name,im);tasks.push(im.decode());
+}
+const percent=v=>(v*100).toFixed(2)+'%', rate=m=>percent(m.hits/m.n), fmt=v=>v.toFixed(2);
+function update(){
+ const h=+$('frame').value, obs=h<0;
+ const tick=obs?[h+4,h+4,h+4]:h===8?[6,7,3]:[h,h,Math.floor(h/2)];
+ $('timer').textContent=obs?'Input '+(h+5)+' / 4':h===8?'Scored frames':'Future +'+(h+1)+' / board '+(tick[2]+1);
+ const names=obs?['Raw','Rescaled','Original','Standard','Chosen']:['Truth','Original','Standard','Chosen','Shuffled'];
+ $('heads').innerHTML='<span></span>'+names.map(n=>'<span>'+n+'</span>').join('');$('images').replaceChildren();
+ worlds.forEach((w,i)=>{
+   const idx=$(i===2?'clip':'rec').selectedIndex, info=examples[w];
+   const line=document.createElement('div');line.className='grid scene';$('images').append(line);
+   const picks=names.map((n,k)=>n!=='Chosen'&&n!=='Shuffled'?n:info[n.toLowerCase()][idx]?'Standard':'Original');
+   line.innerHTML='<div class=info><b>'+titles[i]+'</b>'+(obs?'Input error':['A glyphs at +7','Food at +8','Exact clips'][i])+'<em>Uses '+picks[names.indexOf('Chosen')]+'</em></div>';
+   names.forEach((name,col)=>{
+      const cell=document.createElement('div');line.append(cell);cell.className='cell'+(name==='Chosen'?' selected':'');
+      const source=picks[col], view=obs?'observed':(!col||i===2)?'forecast':$('mode').value;
+      const tile=document.createElement('canvas');tile.height=tile.width=64;cell.append(tile);
+      tile.setAttribute('aria-label',titles[i]+' '+name+' '+source+' '+view+' frame '+(tick[i]+1));
+      tile.getContext('2d').drawImage(px.get(w+source+view),tick[i]*64,idx*64,64,64,0,0,64,64);
+      const cap=document.createElement('span');cell.append(cap);
+      cap.textContent=obs?(col<2?['Raw input','0–255'][col]:fmt(info.error[idx][Number(source==='Standard')]/16384)):!col?'Reference':i===2?
+         arms[name].cursor.exact_clips+'/1224':rate(arms[name][w][view]);
+   });
+ });
+ $('note').textContent=obs?'The first two columns show the raw and rescaled inputs. The remaining numbers show reconstruction error over the four rescaled frames, in gray levels per pixel.':
+ ($('mode').value==='forecast'?'Forecasts use 24 observed frames with a single fixed pair.':'Reconstruction encodes the real future separately and bypasses the Transformer.')+
+ ' Scores use all open cases at the endpoints, including during playback.';
+}
+function details(){
+ if(report.diagnostic_only){
+   const q=report.precision.candidates;
+   $('warning').hidden=false;
+   $('warning').innerHTML='<b>Failed pixel check · Diagnostic only</b><br>CPU and GPU chose the same pair on all 3,144 inputs. Reconstructed pixels differed by up to '+q.Original.all.maximum+' gray levels with Original and '+q.Both3000.all.maximum+' with Standard. The limit was three. Both pairs also missed the requirement for 99.99% of pixels to agree within one level.';
+   $('performance').textContent='Diagnostic task scores after the failed check';
+ }
+ const limit=Math.ceil(Math.max(...Object.values(report.margins).map(m=>Math.max(-m.min,m.max))));
+ worlds.forEach((w,i)=>{
+  const r=report.margins[w],p=arms.Chosen.standard[w],a=document.createElement('article');
+  a.innerHTML='<b>'+titles[i]+'</b><br>'+p+' / '+r.n+' chose Standard<div class=histogram><div style="margin-left:'+(50+50*r.min/limit)+'%;width:'+(50*(r.max-r.min)/limit)+'%"></div></div><div class=scale><span>−'+limit+'</span><span>0</span><span>+'+limit+'</span></div><div>Range '+fmt(r.min)+' to '+fmt(r.max)+'</div>';
+  $('range').append(a)
+ });
+ const cueLabels={mean:'Mean intensity',sd:'Contrast',peak_fraction:'Peak share',levels:'Distinct levels',step:'Step'};
+ for(const [field,v] of Object.entries(report.cues.ranges)){
+  const values=worlds.map(w=>v[w].map(field==='peak_fraction'?percent:fmt).join(' – '));
+  $('cues').innerHTML+='<tr><td>'+cueLabels[field]+'</td>'+values.map(x=>'<td>'+x+'</td>').join('')+'<td>'+(v.separate?'Yes':'No')+'</td></tr>';
+ }
+ for(const [k,v] of Object.entries(arms)){
+  const values=[k,rate(v.A.forecast),rate(v.Discs.forecast),percent(v.cursor.exact_clips/v.cursor.clips),fmt(v.cursor.edge_mae),fmt(v.cursor.object_mae)];
+  const pass=v.assessment.passed;
+  $('summary').innerHTML+='<tr>'+values.map(s=>'<td>'+s+'</td>').join('')+'<td class="'+(pass?'pass':'fail')+'">'+(pass?'Yes':'No')+'</td></tr>';
+ }
+}
+let clock=null;
+function stop(){clearInterval(clock);clock=null;$('play').textContent='Play'}
+Promise.all(tasks).then(()=>{
+ for(const id of ['rec','clip','mode','frame'])$(id).oninput=()=>{stop();update()};
+ $('go').onclick=()=>{stop();$('frame').value=8;update()};
+ $('play').onclick=()=>{if(clock)return stop();$('play').textContent='Pause';$('frame').value=-4;update();
+ clock=setInterval(()=>{$('frame').value=+$('frame').value+1;update();if(+$('frame').value===8)stop()},420)};
+ update();details();document.body.dataset.ready='yes';
+});
+</script>
+</html>

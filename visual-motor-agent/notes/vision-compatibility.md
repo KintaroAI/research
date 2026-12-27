@@ -67,3 +67,21 @@ quantization. `visual_choice_verify.py` confirms decisions and chosen outputs.
 The additional CPU comparison on both alternatives found 30 pixels differing
 by two gray levels on rejected Standard outputs. No selected output or displayed
 example exceeded the original one-level tolerance.
+
+## vm-00485 · Does the visual selector tolerate a new intensity range?
+
+[Report](../00485-visual-range/README.md) · [Plan](../tasks/00500-visual-range.md) · [Commands](../00485-visual-range/Makefile)
+
+**Failed the preset CPU and GPU pixel agreement checks.** The diagnostic scores
+do not qualify as a passing run. `visual_range.py` maps the minimum and maximum
+of each observed clip to 0 and 255 solely for the choice of visual pair. Raw
+images still feed the downstream task. `visual_range_audit.py` checks transformed
+bytes, pixel differences, error sums, decisions and the unchanged raw controls.
+`visual_range_verify.py` recounts the diagnostic measurements.
+
+On the transformed clips the maximum pixel differences were 28 and 32, above
+the limit of three. Both devices made the same 3,144 choices. Only one used
+Standard, on a Discs clip. The resulting rule recovered no cursor layout
+exactly. This intervention changed the whole intensity distribution and the
+reconstruction quality. It cannot isolate the role of peak brightness in vm484.
+Keep the failure visible when citing the result.

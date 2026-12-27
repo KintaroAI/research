@@ -11,7 +11,7 @@ How to work here: [`CLAUDE.md`](CLAUDE.md) · Options, tools and pitfalls by lin
 
 ## Current state (2026-12-27)
 
-[vm-00485](00485-visual-range/README.md) · Running. Remove the brightness range from the four observed frames used to choose a visual pair.
+[vm-00485](00485-visual-range/README.md) · Complete, pending tag. Failed precision checks on the rescaled observations. In diagnostics both devices chose Original on every cursor clip, losing all exact layouts.
 
 [vm-00484](00484-visual-choice/README.md) · Complete. Lower reconstruction error on four observed frames matched the labeled reference on 3,144 inputs. Brightness also separated these worlds.
 
@@ -1403,4 +1403,4 @@ takes up first, after the measures.
 | [00482](00482-vision-drift/README.md) | Can changing vision alone break a frozen predictor? (task 00497). | Complete (2026-12-27, `exp/vm-00482`) | With the Transformer fixed, 500 cursor updates to vision cut food forecasting from 55.91% to 1.61%. Correct-future reconstruction still located 96.97%. |
 | [00483](00483-slow-vision/README.md) | Can a slower visual learning rate protect existing forecasts? (task 00498). | Complete (2026-12-27, `exp/vm-00483`) | Neither rate met both goals. At 0.01× after 3,000 updates Discs forecasts fell from 55.91% to 11.38% and only 194 of 1,224 cursor clips reconstructed exactly. |
 | [00484](00484-visual-choice/README.md) | Can the last four frames choose compatible vision? (task 00499). | Complete (2026-12-27, `exp/vm-00484`) | Lower reconstruction error on four observed frames matched the labeled reference on 3,144 inputs. Brightness also separated these worlds. |
-| [00485](00485-visual-range/README.md) | Can reconstruction still select vision after rescaling to one range? (task 00500). | Running (2026-12-27) | Remove the brightness range from the four observed frames used to choose a visual pair. |
+| [00485](00485-visual-range/README.md) | Can reconstruction still select vision after rescaling to one range? (task 00500). | Complete, pending tag (2026-12-27) | Failed precision checks on the rescaled observations. In diagnostics both devices chose Original on every cursor clip, losing all exact layouts. |
