@@ -1,6 +1,6 @@
 # F00104 · Can two writers use a frozen parent's hidden state?
 
-**Complete · 27 December 2026** · [Plan](../tasks/00092-writing-together.md) · [Reproduce](Makefile)
+**Complete · 27 December 2026** · Source `exp/00104` (`fc3b9d25`) · [Plan](../tasks/00092-writing-together.md) · [Reproduce](Makefile)
 
 **The children used the message. It helped most inside words.** The best
 pair scored 2.83446 bits per character on real Shakespeare. Against the
