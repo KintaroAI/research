@@ -2,6 +2,8 @@
 
 **Date** 2026-12-27
 
+**Status** Complete. See the [results](../00033-discount-activity/README.md).
+
 **Experiment** [ts-00033](../00033-discount-activity/README.md)
 
 ## Question

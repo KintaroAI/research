@@ -4,7 +4,7 @@ Prototype implementations of **thalamic topographic map formation** — the firs
 
 ## Current state (2026-12-27)
 
-[ts-00033](00033-discount-activity/README.md) · Running. Do candidate links help beyond what overall activity predicts?
+[ts-00033](00033-discount-activity/README.md) · Complete. Testing against the background rhythm removed all 64 false pairs in that challenge and kept all 64 real pairs.
 
 The sections from "What this is" on describe the first prototypes (`variance/`, `simulated_annealing/`, `greedy/`, `mst/`, `spatial_coherence/`). The work since then is in `dev/` and the numbered experiments below. The design history is in [`SORTER.md`](SORTER.md), the signal design in [`MODALITIES.md`](MODALITIES.md), working notes in [`CLAUDE.md`](CLAUDE.md), `dev/DESIGN.md` and `dev/METRICS.md`.
 
@@ -53,7 +53,7 @@ One row per experiment directory; the status is the one stated in its README. Th
 | [00030](00030-unknown-timing/README.md) | Hidden neighbors without a known change time | 2026-12-27 | Complete |
 | [00031](00031-slow-decoys/README.md) | Slow decoys | 2026-12-27 | Complete |
 | [00032](00032-refuse-links/README.md) | Refuse unhelpful links | 2026-12-27 | Complete |
-| [00033](00033-discount-activity/README.md) | Discount common activity | 2026-12-27 | Running |
+| [00033](00033-discount-activity/README.md) | Discount common activity | 2026-12-27 | Complete |
 
 ## What this is
 
