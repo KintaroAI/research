@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-27)** · 72 experiments through [00071](00071-persistent-change/README.md). Running. Require 32 consecutive crossings before recruiting a learner. Test ordered and shuffled contexts with same-source controls.
+**State (2026-12-27)** · 73 experiments through [00072](00072-ordered-split/README.md). Planned. Test whether a learner can preserve the first text until a persistent change in letter transitions confirms a switch.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -244,6 +244,7 @@ pip install torch numpy
 | [00069-broad-change](./00069-broad-change/) | Complete | Both measures gave false alarms on ordered text. These lasted at most 15 excerpts, while true changes lasted at least 77. |
 | [00070-identical-endings](./00070-identical-endings/) | Running | Use the errors from earlier characters to choose a spelling when two sources disagree after the same eight characters. |
 | [00071-persistent-change](./00071-persistent-change/) | Running | Require 32 consecutive crossings before recruiting a learner. Test ordered and shuffled contexts with same-source controls. |
+| [00072-ordered-split](./00072-ordered-split/) | Planned | Test whether a learner can preserve the first text until a persistent change in letter transitions confirms a switch. |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 
