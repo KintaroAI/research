@@ -262,7 +262,7 @@ pip install torch numpy
 | [00087-smaller-shifts](./00087-smaller-shifts/) | Complete | Only two of ten damaging runs triggered the warning. Swapping i and o damaged both pairs without a single alarm. |
 | [00088-context-reset](./00088-context-reset/) | Complete | Independent context resets and expert switches saved 0.041 bits per character against coupled decisions at short word boundaries. Most gains over full history were present without switches. |
 | [00089-parent-returns](./00089-parent-returns/) | Planned | Compare a returning parent with a frozen snapshot that skips or redirects updates on fresh stories and conflicting spelling. |
-| [00090-personal-alarm](./00090-personal-alarm/) | Planned | Compare sustained warnings against each winner’s previous errors on familiar text, ordinary stories and conflicting spelling. |
+| [00090-personal-alarm](./00090-personal-alarm/) | Complete | Per-learner thresholds missed both i and o conflicts. The same 2 of 10 damaging changes were caught, with no false alarm in the stress cases. |
 | [00091-quarter-parent](./00091-quarter-parent/) | Planned | Try one update per four parent wins and compare the number of steps, prediction cost and retention against learning or skipping every win. |
 
 ## Improvement Ideas: Encouraging Delayed Generalization

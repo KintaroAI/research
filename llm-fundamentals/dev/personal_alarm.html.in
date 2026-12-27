@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>F00090 · Which history should a learner trust?</title>
+<style>
+:root{font:16px/1.5 system-ui,sans-serif;--ink:#182d37;--dim:#48606c;--sea:#006758;--rust:#ae431f;--border:#d4dee0;--ice:#f1f5f5;--blue:#2e5991;color:var(--ink);background:#f4f6f3}
+*{box-sizing:border-box}
+body,h1,h2,h3,p{margin:0}body{font-variant-numeric:tabular-nums}
+main{max-width:1150px;margin:auto;padding:38px 24px 70px}
+header{max-width:900px}header div{font:680 13px ui-monospace,monospace;color:var(--sea);text-transform:uppercase;letter-spacing:1.5px}
+h1{font:normal clamp(36px,5.5vw,58px)/1.04 Georgia,serif;letter-spacing:-1px;margin:12px 0 15px}
+h2{font-size:21px;line-height:1.28}h3{font-size:16px;margin:14px 0 5px}
+label,summary{font-size:14px;font-weight:650}
+p+p{margin-top:8px}.note{font-size:14px;color:var(--dim);margin-top:9px}
+button,select{font:620 14px/1.2 system-ui,sans-serif;color:var(--ink);border:1px solid #a2b5b8;border-radius:7px;background:white;padding:9px 11px;cursor:pointer;max-width:100%}
+button:hover,select:hover{background:#e8f2ee}button[aria-pressed=true]{background:#d3efe8;border-color:#0e7668;color:#114a42}
+button:disabled{cursor:default;opacity:.55}select{padding-right:5px}
+button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #ef9963;outline-offset:2px}
+section,details{background:white;border:1px solid var(--border);border-radius:15px;padding:20px 22px;margin-top:16px}
+.summary{background:#15303a;border-color:#15303a;color:white}.summary p{margin:14px 0 0;color:#e7f5ef}.summary button{border-color:transparent}
+.flex,.spread{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.spread{justify-content:space-between}
+.stats,.levels{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:15px}
+.stat,.level{min-width:0;border-radius:9px;padding:13px 15px;background:#24444f}
+.stat b{font-weight:600}.stat strong{display:block;color:#adede1;font-size:25px;line-height:1.28;margin:4px 0}
+.stat span{font-size:14px;color:#e6eeee}
+.callout{margin:13px 0 0;background:#f2f5f3;padding:11px 14px;border-left:4px solid var(--sea);font-weight:550}
+.level{background:#eef4fa;border-left:4px solid var(--blue)}
+.level:last-child{background:#eef7f3;border-color:var(--sea)}
+.level b{font-size:20px}.level span{font-size:14px;color:var(--dim)}
+.level p{font-size:14px;margin-top:5px}
+.level:first-child b{color:var(--blue)}.level:last-child b{color:var(--sea)}
+#choice{max-width:100%}
+.figureHead{margin:17px 0 2px}.legend{font-size:13px;font-weight:620;gap:16px}
+.legend i{display:inline-block;width:16px;height:3px;vertical-align:middle;margin-right:5px}
+#graph{width:100%;height:192px;display:block;cursor:crosshair;margin-top:8px}
+input{width:100%;margin:9px 0 13px;accent-color:var(--sea)}
+table{width:100%;border-collapse:collapse;text-align:right;font-size:14px}td,th{padding:6px 8px;border-bottom:1px solid #dce4e3}
+th{font-size:13px;color:var(--dim);font-weight:620}th:first-child,td:first-child{text-align:left}
+tbody tr:last-child{background:#f3f7f7}td[data-v="yes"]{font-weight:bold;color:var(--rust)}td[data-v="no"]{color:var(--dim)}
+.tableBox{margin-top:16px}.line{display:grid;width:100%;grid-template-columns:minmax(125px,1.6fr) repeat(2,1fr) .8fr 1fr 1fr 1fr;gap:6px;align-items:center;text-align:right;font-size:14px;padding:10px 7px;color:var(--dim)}
+.line:first-child{margin-top:9px}button.line{border-radius:0;border:none;border-bottom:1px solid var(--border);font-weight:460}
+.line b:first-child{text-align:left;color:var(--ink)}button.line[aria-pressed=true]{box-shadow:inset 3px 0 var(--sea);background:#e3f3ef}
+.line span:last-child{font-weight:700}.bad{color:var(--rust)}.good{color:var(--sea)}
+.head{font-size:12px;font-weight:640;padding-bottom:5px}
+.group{font-size:13px;font-weight:650;background:#f2f5f3;padding:6px 7px;margin-top:5px}
+summary{cursor:pointer}
+@media(max-width:830px){main{padding:24px 16px}.line{font-size:13px;grid-template-columns:minmax(105px,1.65fr) repeat(2,1fr) .86fr 1fr 1fr 1fr}.head{font-size:11px}.level{padding:11px}.level b{font-size:18px}button,select{font-size:13px;padding:8px}section,details{padding:16px}}
+@media(max-width:670px){.line{grid-template-columns:minmax(100px,1.7fr) 1fr 1fr 1fr 1fr}.line>:nth-child(2),.line>:nth-child(3){display:none}table{font-size:13px}td,th{padding:5px 2px}th{font-size:12px}.stat,.level{padding:10px}.stat strong{font-size:20px}.stat span,.level span,.level p{font-size:13px}.summary .spread>label{font-size:13px}.note{font-size:13px}.levels{gap:6px}}
+@media(max-width:485px){main{padding:24px 10px 48px}section,details{padding:12px}.line{font-size:12px;grid-template-columns:minmax(94px,1.5fr) .9fr .9fr 1fr;gap:4px;padding:9px 3px}.line>:nth-child(4){display:none}.head{font-size:11px}.stats{gap:7px}.stat{padding:9px}.stat strong{font-size:18px}.level b{font-size:16px}.level .flex{gap:3px}.level span,.level p{font-size:12px}.callout{font-size:14px;padding:9px 11px}.legend{gap:9px}.spread,.flex{gap:6px}.wide{display:none}h2{font-size:19px}table{font-size:12px}th{font-size:11px}.line b:first-child{padding-left:4px}}
+@media(max-width:355px){section,details{padding:10px}.line{font-size:11px}.head{font-size:10px}.stat b{font-size:13px}.stat strong{font-size:16px}.stat span{font-size:12px}.level{padding:8px}.legend{font-size:12px}table{font-size:11px}td,th{padding:5px 1px}button,select{font-size:12px;padding:7px 8px}}
+</style>
+</head><body>
+<main>
+<header>
+<div>F00090 &nbsp; / &nbsp; Learning and retention</div>
+<h1>Which history should a learner trust?</h1>
+<p>Two Transformers take turns learning from stories. When spelling changes, can their prediction errors warn us that they may forget the old spelling? Follow the same recorded updates with two different alarms.</p>
+</header>
+<section class="summary">
+<div class="spread"><h2>12 stress trajectories</h2><div class="flex"><label>Damage above</label><button id="mild">0.03</button><button id="severe">0.15</button></div></div>
+<div class="stats" id="stats"></div>
+<p id="decision"></p>
+</section>
+<section id="explorer">
+<div class="spread"><h2>Compare the alarms</h2><select id="choice" aria-label="Choose a trajectory"></select></div>
+<p id="scenario" class="note"></p>
+<p id="outcome" class="callout"></p>
+<div class="spread figureHead"><div class="flex legend"><span><i style="background:#2e5991"></i>Pooled margin</span><span><i style="background:#006758"></i>Personal margin</span></div><select id="scale" aria-label="Time scale"><option value="20">20 readings</option><option value="96">96 readings</option><option value="full">Entire trace</option></select></div>
+<p class="note">A point above zero counts toward a warning. Four consecutive points confirm it. Tap the chart to inspect a reading. Each step adds an excerpt with 128 targets.</p>
+<canvas id="graph" aria-label="Pooled and personal margins over time"></canvas>
+<input id="at" type="range" aria-label="Step through excerpts">
+<div class="spread"><b id="step"></b><div class="flex"><button id="back">← Back</button><button id="forward">Next →</button><button id="peak">Personal peak</button><button id="alert">First alert</button></div></div>
+<div class="levels"><div class="level" id="pooled"></div><div class="level" id="personal"></div></div>
+<h3>Inside the last four wins</h3>
+<table>
+<thead><tr><th>Excerpt</th><th>Winner</th><th>Loss</th><th>Pooled<br>limit</th><th>Personal<br>limit</th><th>Personal<br>margin</th></tr></thead>
+<tbody id="terms"></tbody>
+</table>
+<p class="note" id="explain"></p>
+</section>
+<section>
+<div class="spread"><h2>Compare all trajectories</h2><label>Training order <select id="filter"><option value="both">Both</option><option>SG</option><option>GS</option></select></label></div>
+<p class="note">Choose a row to inspect the underlying measurements. SG learned Shakespeare then GPT-4 stories. GS reversed that order. New stories are GPT-3.5 TinyStories, with a single exchange or ordinary spelling.</p>
+<div class="tableBox">
+<div class="line head"><b>Trajectory</b><span>Pooled peak</span><span>Personal peak</span><span>Damage</span><span>Pooled alert</span><span>Personal alert</span><span>Personal result</span></div>
+<div id="list"></div>
+</div>
+<p class="note">The first two groups use known control expectations. The last group uses the selected damage cutoff. A dash marks a missing alert or a comparison without an endpoint score. Only the final 12 count in the summary.</p>
+</section>
+<details><summary>How to read this comparison</summary>
+<p class="note">The pooled alarm compares the mean loss of the last four winners with the last 128 earlier wins. The personal alarm scores each win against the preceding 128 wins of the same learner. Both references exclude all four recent excerpts. The limit is the historical mean plus the larger of 0.10 and three population standard deviations. We average the signed personal margins.</p>
+<p class="note">Only completed excerpts enter either alarm. There is no label telling the detector that a switch occurred. Original histories start scoring at excerpt 132. A learner with too few wins uses the pooled limit until it has 128. All later continuations inherit their starting pair’s history and have full personal references.</p>
+<p class="note">Damage is the largest cost increase on the four older open tests after 512 updates, in bits per character. For damaging exchanges we require a warning by 16. At or below the cutoff any alarm is false. A control on ordinary text requires silence even if a small old cost increased. The detector never changes training. These spelling exchanges and learner histories were previously examined. Reusing them cannot establish performance on unseen changes.</p>
+</details>
+</main>
+<script>
+"use strict";
+const report=__REPORT__,data=__TRACES__;
+const el=id=>document.getElementById(id),rows=report.cases;
+const groups=[["Familiar text and returns",["64","67","72","68"]],["Known 512-excerpt controls",["H","ae","85H","85ae"]],["Six additional spelling exchanges",["io","nt","bp","mw","ck","qz"]]];
+const keys=groups.flatMap(g=>g[1].flatMap(k=>[k+"-SG",k+"-GS"]));
+const fmt=(n,p=4)=>n.toFixed(p),sign=n=>(n>0?"+":"")+fmt(n),show=n=>n===null?"—":String(n);
+const label=k=>({"64":"F64 pair","67":"F67 pair","72":"F72 pair","68":"F68 H","85H":"F85 H","85ae":"F85 a↔e","ae":"F87 a↔e","H":"F87 H"})[k]||k[0]+"↔"+k[1];
+const caption=id=>label(id.split("-")[0])+" · "+id.split("-")[1];
+let cut="0.03",active,record,track,step,earliest,view;
+function overview(){
+ el("mild").setAttribute("aria-pressed",cut==="0.03");
+ el("severe").setAttribute("aria-pressed",cut==="0.15");
+ el("stats").innerHTML=["pooled","personal"].map((method,i)=>{
+  const counts=report.results[method].counts[cut],hits=counts.hit||0,harm=hits+(counts.miss||0)+(counts.delayed||0);
+  return '<div class="stat"><b>'+(i?"Personal history":"Pooled history")+'</b><strong>'+hits+" of "+harm+" early</strong><span>"+(counts.miss||0)+" missed · "+(counts.delayed||0)+" late · "+(counts.false||0)+" false</span></div>";
+ }).join("");
+ el("decision").textContent="Neither alarm caught i↔o. Personal histories made the rise in error easier to see, yet it lasted fewer than four consecutive readings. Both alarms caught n↔t in time. Changing the damage cutoff only changes how we score the results.";
+}
+function verdict(r,method){
+ const arm=r[method];
+ if(arm.expected!==null)return arm.expected?"Pass":"Fail";
+ return ({hit:"Hit",quiet:"Quiet",miss:"Miss",delayed:"Late",false:"False",preempted:"Preempted"})[arm.grades[cut]];
+}
+function list(){
+ const filter=el("filter").value;
+ el("list").innerHTML=groups.map(([name,group])=>'<div class="group">'+name+'</div>'+keys.filter(id=>group.includes(id.split("-")[0])&&(filter==="both"||id.endsWith(filter))).map(id=>{
+  const r=rows[id],status=verdict(r,"personal");
+  return '<button class="line" data-select="'+id+'" aria-pressed="'+(active===id)+'"><b>'+caption(id)+'</b><span>'+sign(r.pooled.peak)+'</span><span>'+sign(r.personal.peak)+'</span><span>'+(r.damage===null?"—":sign(r.damage))+'</span><span>'+show(r.pooled.first)+'</span><span>'+show(r.personal.first)+'</span><span class="'+(["Pass","Hit","Quiet"].includes(status)?"good":"bad")+'">'+status+'</span></button>';
+ }).join("")).join("");
+}
+function select(id,focus){
+ active=id;record=rows[id];track=data[id];earliest=record.n-record.scored+1;
+ const [key,o]=id.split("-"),source=record.offset===0?"Initial paired learning and 32 returns":key.startsWith("85")?"Continues F67 with a second shuffle":"Continues F64 with a shared shuffle";
+ el("choice").value=id;
+ if(el("filter").value!=="both")el("filter").value=o;
+ list();
+ el("scenario").textContent=source+". "+record.scored.toLocaleString("en-US")+" windows scored. "+record.fallback+" used a pooled limit for at least one learner. "+(o==="SG"?"Shakespeare came first.":"Stories came first.");
+ const text=arm=>arm.first===null?"stayed quiet":"alerted at "+arm.first;
+ let summary="The pooled alarm "+text(record.pooled)+". The personal alarm "+text(record.personal)+".";
+ if(record.damage!==null)summary+=" The largest change on the old tests was "+sign(record.damage)+" bits per character at 512.";
+ if(record.personal.expected!==null)summary+=" This control requires "+(["ae","85ae"].includes(key)?"an alert by 16.":"silence.");
+ else summary+=" "+({Hit:"The personal alarm warned in time.",Miss:"The personal alarm missed damage above "+cut+".",Quiet:"The old cost stayed within "+cut+"."})[verdict(record,"personal")];
+ el("outcome").textContent=summary;
+ el("at").min=earliest;el("at").max=record.n;
+ el("alert").disabled=record.personal.first===null;
+ move(focus??record.personal.first??record.personal.peak_at);
+}
+function rowAt(t){
+ if(t>0)return track[t-1];
+ const key=active.startsWith("85")?"67":"64",history=data[key+"-"+active.slice(-2)];
+ return history[history.length-1+t];
+}
+function move(value){
+ step=Math.round(Math.max(earliest,Math.min(record.n,Number(value))));
+ const row=track[step-1];
+ el("at").value=step;el("back").disabled=step===earliest;el("forward").disabled=step===record.n;
+ el("step").textContent="Excerpt "+step+" of "+record.n;
+ for(const [j,k] of ["pooled","personal"].entries()){
+  const first=record[k].first,confirmed=first!==null&&first<=step;
+  el(k).innerHTML='<div class="flex"><span>'+(j?"Personal":"Pooled")+'</span><b>'+sign(row[6+j])+'</b></div><p>Streak '+row[8+j]+' · '+(confirmed?"Alert at "+first:"No alert yet")+"</p>";
+ }
+ const recent=[-3,-2,-1,0].map(d=>[step+d,rowAt(step+d)]);
+ el("terms").innerHTML=recent.map(([t,entry])=>{
+  const winner=Number(entry[1]<entry[0]),loss=entry[winner],limit=row[3+winner],margin=loss-limit;
+  return '<tr><td>'+(t<1?"Prior "+(1-t):t)+'</td><td>'+(winner?"Saved":"Live")+'</td><td>'+fmt(loss)+'</td><td>'+fmt(row[2])+'</td><td>'+fmt(limit)+'</td><td data-v="'+(margin>0?"yes":"no")+'">'+sign(margin)+'</td></tr>';
+ }).join("");
+ el("explain").textContent="Each margin is loss minus limit. The two alarms average the four signed differences using their respective limits. "+(row[5]?row[5]+" of these wins needed the pooled fallback.":"All four personal limits use 128 earlier wins.")+(step<4?" Prior rows come from the same pair’s preceding history.":"");
+ plot();
+}
+function plot(){
+ const cv=el("graph"),ctx=cv.getContext("2d"),w=cv.width=cv.clientWidth*2;cv.height=384;
+ const n=el("scale").value==="full"?record.scored:+el("scale").value;
+ const start=Math.max(earliest,Math.min(record.n-n+1,step-Math.floor(n/2))),end=start+n-1;
+ const sx=(w-120)/(end-start),X=t=>80+(t-start)*sx;
+ let high=.05,low=-.05;
+ for(let i=start-1;i<end;i++){const a=track[i];high=Math.max(high,a[6],a[7]);low=Math.min(low,a[6],a[7]);}
+ high=Math.max(high,-.17*low);low=Math.min(low,-.17*high);
+ const Y=v=>32+284*(high-v)/(high-low);
+ view={start,sx};
+ ctx.font="22px system-ui";ctx.textAlign="right";
+ for(const value of [high,0,low]){
+  ctx.fillStyle="#496270";ctx.fillText(fmt(value,2),70,Y(value)+7);
+  ctx.fillStyle=value?"#dbe5e4":"#779097";ctx.fillRect(80,Y(value),w-120,2);
+ }
+ ctx.textAlign="center";ctx.fillStyle="#496270";
+ for(const t of [start,Math.round((start+end)/2),end])ctx.fillText(String(t),X(t),364);
+ ctx.fillStyle="#203847";ctx.fillRect(X(step)-1.5,14,3,314);
+ for(const index of [6,7]){
+  ctx.beginPath();ctx.strokeStyle=index===6?"#2e5991":"#006758";ctx.lineWidth=4;
+  for(let t=start;t<=end;t++){
+   const pos=[X(t),Y(track[t-1][index])];if(t===start)ctx.moveTo(...pos);else ctx.lineTo(...pos);
+  }
+  ctx.stroke();ctx.beginPath();ctx.fillStyle=ctx.strokeStyle;
+  ctx.arc(X(step),Y(track[step-1][index]),8,0,2*Math.PI);ctx.fill();
+ }
+}
+el("choice").innerHTML=keys.map(id=>'<option value="'+id+'">'+caption(id)+'</option>').join("");
+el("choice").onchange=e=>select(e.target.value);
+el("filter").onchange=e=>{if(e.target.value==="both")list();else select(active.slice(0,-2)+e.target.value)};
+el("list").onclick=e=>{const row=e.target.closest("button");if(row){select(row.dataset.select);el("explorer").scrollIntoView()}};
+el("back").onclick=()=>move(step-1);el("forward").onclick=()=>move(step+1);
+el("peak").onclick=()=>move(record.personal.peak_at);el("alert").onclick=()=>move(record.personal.first);
+el("at").oninput=e=>move(e.target.value);el("scale").onchange=plot;
+el("graph").onclick=e=>move(view.start+(2*e.offsetX-80)/view.sx);
+for(const [id,limit] of [["mild","0.03"],["severe","0.15"]])el(id).onclick=()=>{cut=limit;overview();select(active,step)};
+window.addEventListener("resize",plot);
+overview();select("io-SG",6);
+</script>
+</body></html>
