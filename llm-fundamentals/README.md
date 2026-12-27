@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-27)** · 41 experiments through [00040](00040-short-returns/README.md). Complete. The better predictor took over 98% of its own updates. Error routing beat random updates but both lost to freezing.
+**State (2026-12-27)** · 42 experiments through [00041](00041-small-steps/README.md). Running. Can a lower rate for the live model support short visits to new passages?
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -213,6 +213,7 @@ pip install torch numpy
 | [00038-learn-where-right](./00038-learn-where-right/) | Complete | The winner learned on exactly its own batches. Updating the saved average on its own source still hurt held-out prediction. |
 | [00039-slow-return](./00039-slow-return/) | Complete | Reducing the saved model rate tenfold preserved both skills over two long returns. The pair beat always updating the live model by 0.037 bits per byte in both orders. |
 | [00040-short-returns](./00040-short-returns/) | Complete | The better predictor took over 98% of its own updates. Error routing beat random updates but both lost to freezing. |
+| [00041-small-steps](./00041-small-steps/) | Running | Can a lower rate for the live model support short visits to new passages? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 
