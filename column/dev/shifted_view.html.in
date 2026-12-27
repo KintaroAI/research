@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>C41 · Move every cut by one step</title>
+<style>
+*{box-sizing:border-box}
+body{background:#eff3f6;color:#162e46;font:16px/1.48 system-ui;margin:26px auto 42px;padding:0 12px;max-width:980px}
+h1{font:600 clamp(31px,5vw,48px)/1.12 Georgia;margin:8px 0}
+h2{font-size:1.18rem;line-height:1.3;margin:0 0 14px}
+p{max-width:83ch;margin:8px 0}
+header>small:first-child{letter-spacing:.1em;font-weight:650}
+small,footer{color:#455f76;font-size:.89rem}
+section{background:white;border:1px solid #d5dfe8;border-radius:15px;padding:clamp(12px,3vw,24px);margin:14px 0}
+a,b{color:#116558}
+select,button,input{font:inherit;color:inherit;max-width:100%;accent-color:#146456}
+select,button{border:1px solid #a8b8ca;border-radius:7px;background:white;padding:5px 9px;cursor:pointer}
+button:hover{background:#e9f0f5}
+.controls{display:flex;align-items:center;flex-wrap:wrap;gap:7px 12px;margin:12px 0}
+label{max-width:100%}
+#trial{flex:auto;min-width:96px}
+#totals{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:13px 0 5px}
+#totals div{background:#163850;color:white;border-radius:10px;padding:11px clamp(6px,2.5vw,18px)}
+#totals strong{display:block;font-size:clamp(20px,4vw,32px)}
+#totals small{color:#d8e8f2;display:block;font-size:clamp(11px,2.5vw,14px)}
+.track{display:grid;font:600 clamp(12px,2.4vw,18px)/1.9 monospace;text-align:center;border-radius:6px;overflow:hidden}
+.track span{background:#e7eef6}
+.track .token{background:#405e7d;color:white;font-size:.87em;font-weight:400}
+.track .cut{box-shadow:inset 2px 0 white}
+.track .shift{box-shadow:inset 3px 0 #d74416}
+.track .inside,mark{background:#ffdc8c;color:#492d0d}
+.track .offset{font:normal clamp(10px,1.7vw,14px)/1.8 monospace;color:#54657b}
+.strip{margin-top:10px}
+.strip>strong{font-size:.88rem;display:block;margin-bottom:3px}
+.report{background:#eef4f8;padding:10px;border-radius:7px;margin:12px 0}
+.shiftKey{border-left:3px solid #d74416;padding-left:5px}
+table{width:100%;table-layout:fixed;border-collapse:collapse;font-size:clamp(13px,2.4vw,16px);text-align:center}
+td,th{padding:8px 3px;border:3px solid white}
+td{overflow-wrap:anywhere;vertical-align:top}
+td code{display:block;line-height:1.4}
+td small{color:inherit;font-size:.85em}
+th:first-child{width:17%;text-align:left}
+.right{background:#dcf3e9;color:#095746}
+.wrong{background:#fae8e0;color:#85301c}
+#grids{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(115px,100%),1fr));gap:18px 10px;margin:18px 0}
+#grids>div{max-width:158px}
+.grid{display:grid;grid-template-columns:repeat(6,1fr);gap:2px;margin:8px 0}
+.grid i{aspect-ratio:1;border-radius:12%}
+.p0{background:#e6edf3}
+.p1{background:#7893ac}
+.p2{background:#ffc459;box-shadow:inset 0 0 0 2px #956014}
+@media(max-width:560px){
+ body{font-size:15px}
+ #totals{gap:4px;grid-template-columns:repeat(2,1fr)}
+ .controls{gap:8px}
+ td,th{padding:7px 1px;border-width:2px}
+ #trial{width:100%}
+}
+.track .window{border-bottom:4px solid #008678}
+#totals div:nth-child(3){background:#116558}
+.windowKey{border-bottom:3px solid #008678}
+
+@media(max-width:480px){
+  table{font-size:12px}
+  th:first-child{width:15%}
+  td code{font-size:12px}
+  .track{line-height:2.1}
+}
+</style>
+<header>
+<small>LOCAL COMPUTATION &nbsp; / &nbsp; C41</small>
+<h1>Move every cut by one step</h1>
+<p>The same moves and feedback, grouped four ways. Aligned keeps the learned groups.
+Recut shuffles their lengths. Shifted moves every interior cut one step left or right. Flat sees individual moves.</p>
+<div id="totals"></div>
+<small>Correct transfers across both seeds and two longer sequences. Half turns are a subset. The same 384 tiles recur across cues.</small>
+</header>
+<section>
+<h2>1 · Follow one trial</h2>
+<div class="controls">
+<label>Seed <select id="seed"><option>0</option><option>1</option></select></label>
+<label>Cue <select id="cue"></select></label>
+<b id="target"></b>
+</div>
+<p>A turns a tile 90° clockwise. B reflects it left to right. Each symbol on a dark strip names the moves underneath it.</p>
+<div class="controls">
+<button id="prev">Previous</button><button id="next">Next trial</button>
+<button id="example">Next success</button>
+<label><input type="checkbox" id="reveal" checked> Show hidden span</label>
+</div>
+<div class="controls"><label for="trial" id="index"></label><input type="range" id="trial" min="1" max="1280" value="1"><b id="bit"></b></div>
+<div id="tracks"></div>
+<p><small><span class="shiftKey">Red lines</span> mark new cuts. Gold marks the <mark>hidden moves</mark>.
+The <span class="windowKey">green underline</span> shows the same group numbers after shifting.
+The simulator replaced the hidden moves with the target and checked whether the same button lit up.
+Only the final bit supplied feedback.</small></p>
+<div class="report" id="detail" aria-live="polite"></div>
+<small id="alignment"></small>
+<p id="effect"></p>
+<button id="match">Next success with a matching shifted effect</button>
+</section>
+<section>
+<h2>2 · Which sequence won for this cue?</h2>
+<p>Each entry shows one spelling of the winner. All sequences with the same effect and number of calls share one score.
+A check means the entire tile transforms correctly, even when the number of groups differs.</p>
+<table><thead><tr><th>Trials</th><th>Aligned</th><th>Recut</th><th>Shifted</th><th>Flat</th></tr></thead><tbody id="choices"></tbody></table>
+<small id="cost"></small>
+</section>
+<section>
+<h2>3 · Test the final choices</h2>
+<div class="controls">
+<label>Order <select id="context"><option value="guC">New action → u → read</option><option value="wgC">w → new action → read</option><option value="gC">New action → read</option></select></label>
+<button id="tile">Next tile</button>
+<label><input type="checkbox" id="swap"> Replace the first step</label>
+</div>
+<div id="grids"></div>
+<p id="donor"></p>
+<small>Compare the tile immediately after the new action and the button at the end.
+The gold pixel is the mark. The frozen reader assigns each position its own button.</small>
+</section>
+<footer>All three grouped histories examine 21 windows per trial. Shifting changes the lengths of the first and last pieces, the set of available actions and storage needs. <a href="summary.json">Full results</a></footer>
+<script>
+const data=DATA_ROWS, $=id=>document.getElementById(id);
+const arms=['Aligned','Recut','Shifted','Flat'], fmt=n=>n.toLocaleString('en-US');
+const sum=(key,arm)=>data.reduce((n,r)=>n+r.metrics[key][arm],0);
+$('totals').innerHTML=arms.map(arm=>`<div>${arm}
+  <strong>${(sum('transfer',arm)/4608*100).toFixed(1)}%</strong>
+  <small>${fmt(sum('transfer',arm))} / 4,608</small>
+  <small>Half turns<br>${fmt(sum('half',arm))} / 1,536</small></div>`).join('');
+for(const k of Object.keys(data[0].cues)) $('cue').add(new Option(k,k));
+$('cue').value='5';
+let tile=0;
+const row=()=>data[$('seed').value], cue=()=>row().cues[$('cue').value];
+const expand=path=>[...path].map(k=>row().expansions[k]||k);
+function offsets(parts){
+  const lengths=[0];
+  for(const part of parts) lengths.push(lengths.at(-1)+part.length);
+  return lengths;
+}
+function span(i){
+  const r=row(), c=cue(), path=r.trials[i], recut=r.recut[i], shifted=r.shifted[i];
+  const a=offsets(expand(path)), b=offsets(expand(recut)), s=offsets(expand(shifted));
+  const j=c.starts[i], k=j+c.width;
+  return {path,recut,shifted,a,b,s,start:a[j],end:a[k],left:s[j],right:s[k],j,k};
+}
+function example(same=false){
+  const n=row().trials.length;
+  for(let d=1;d<=n;d++){
+    const i=(+$('trial').value-1+d)%n;
+    if(!cue().hits[i]) continue;
+    const {shifted,j,k}=span(i);
+    if(same&&apply(shifted.slice(j,k),identity)!==apply(cue().target,identity)) continue;
+    $('trial').value=i+1;
+    break;
+  }
+  drawTrial();
+}
+function drawTrial(){
+  const i=+$('trial').value-1, r=row(), c=cue(), reveal=$('reveal').checked;
+  const {path,recut,shifted,a,b,s,start,end,left,right,j,k}=span(i), raw=expand(path).join('');
+  $('index').textContent='Trial '+(i+1)+' / '+fmt(r.trials.length);
+  $('bit').textContent=c.hits[i]?'Success · 1':'Miss · 0';
+  function strip(title,groups,cuts,show=false){
+    const line=x=>x&&cuts.includes(x)?a.includes(x)?'cut':'shift':'';
+    const tokens=[...groups].map((k,j)=>
+      `<span class="token ${line(cuts[j])}" style="grid-column:span ${cuts[j+1]-cuts[j]}">${k}</span>`).join('');
+    const moves=[...raw].map((k,x)=>
+      `<span class="${line(x)} ${reveal&&x>=start&&x<end?'inside':''} ${show&&reveal&&x>=left&&x<right?'window':''}">${k}</span>`).join('');
+    const indices=groups?'':[...raw].map((_,x)=>`<i class="offset">${x+1}</i>`).join('');
+    return `<div class="strip"><strong>${title}</strong><div class="track" style="grid-template-columns:repeat(${raw.length},1fr)">${tokens+moves+indices}</div></div>`;
+  }
+  const direction=r.directions[i]===1?'right →':'left ←';
+  $('tracks').innerHTML=strip('Aligned',path,a)+strip('Recut',recut,b)+
+      strip('Shifted · one step '+direction,shifted,s,true)+strip('Flat','',[]);
+  const retained=cuts=>cuts.slice(1,-1).filter(x=>a.includes(x)).length;
+  const report=`Of the five interior cuts, Recut kept ${retained(b)} and Shifted kept ${retained(s)}.`;
+  const correct=apply(shifted.slice(j,k),identity)===apply(c.target,identity);
+  const comparison=` Groups ${j+1}–${k} cover moves ${start+1}–${end} originally and ${left+1}–${right} after shifting. The shifted moves ${correct?'match':'miss'} the target effect.`;
+  $('detail').textContent=report+(reveal?comparison:'');
+  const stats=key=>r.metrics[key].cues[$('cue').value].successes;
+  const base=stats('alignment'), shiftedHits=stats('shift_alignment');
+  $('alignment').textContent=`Of ${base.all} successes for this cue on seed ${r.seed}, Recut kept both ends and the group count in ${base.width} trials. Shifted did so in ${shiftedHits.width}.`;
+}
+const identity='abcdefghijklmnopqrstuvwxyz0123456789';
+function apply(path,grid){
+  for(const k of path) grid=row().skills[k].map(p=>grid[p]).join('');
+  return grid;
+}
+function choices(){
+  const c=cue();
+  const names={A:'Quarter turn',B:'Reflection',AA:'Half turn'};
+  $('target').textContent=names[c.target]+' · '+c.width+' original groups';
+  const stats=row().metrics.diagnostics.cues[$('cue').value];
+  $('effect').textContent=`Even when the cuts move, the effect can survive. For this cue the shifted groups at the original positions match the target in ${stats.same_on_hits} of ${stats.hits} successes and ${stats.same_on_misses} of ${fmt(row().trials.length-stats.hits)} misses.`;
+  $('match').hidden=!stats.same_on_hits;
+  $('choices').innerHTML=Object.entries(c.snapshots).map(([n,snapshot])=>{
+    const cells=arms.map(arm=>{
+      const s=snapshot[arm].winner, correct=apply(s,identity)===apply(c.target,identity);
+      const raw=arm==='Flat'?'':'<small>'+expand(s).join(' · ')+'</small>';
+      return `<td class="${correct?'right':'wrong'}"><code>${correct?'✓':'×'} ${s}</code>${raw}</td>`;
+    });
+    return `<tr><th>${fmt(+n)}</th>${cells.join('')}</tr>`;
+  }).join('');
+  const end=c.snapshots['1280'];
+  $('cost').textContent=`For this cue Aligned, Recut and Shifted each scored ${fmt(end.Aligned.windows)} windows. Flat scored ${fmt(end.Flat.windows)}. Final counts of distinct strings were ${arms.map(arm=>fmt(end[arm].strings)).join(', ')} respectively.`;
+}
+function board(label,grid,caption){
+  return '<div><strong>'+label+'</strong><div class="grid">'+
+    [...grid].map(k=>'<i class="p'+k+'"></i>').join('')+'</div>'+caption+'</div>';
+}
+function boards(){
+  const r=row(), c=cue(), ctx=$('context').value, swap=$('swap').checked;
+  const j=(tile+Number(swap))%r.tiles.length;
+  const [prefix,suffix]=ctx.slice(0,-1).split('g');
+  const target=apply(prefix+c.target,r.tiles[j]), answer=r.buttons[apply(suffix,target).indexOf('2')]+1;
+  const results=arms.map(arm=>{
+    const test=c.tests[arm][ctx], grid=test[j][0], button=test[tile][swap?2:1];
+    const ok=button===answer&&grid===target;
+    return board(arm,grid,`<span class="${ok?'right':'wrong'}">${ok?'✓':'×'} Button ${button}</span>`);
+  });
+  $('grids').innerHTML=board('Start',r.tiles[tile],'Tile '+(tile+1))+board('Expected',target,'Button '+answer)+results.join('');
+  $('donor').textContent=(swap?`Tile ${j+1} supplied the output of the first step inside each new action. The expected answer follows this donor. `:'')+
+      `The inherited calls u and w expand to ${expand('u')} and ${expand('w')}.`;
+}
+function render(){drawTrial();choices();boards()}
+for(const id of ['seed','cue']) $(id).onchange=render;
+$('reveal').onchange=$('trial').oninput=drawTrial;
+$('context').onchange=$('swap').onchange=boards;
+$('example').onclick=()=>example();
+$('match').onclick=()=>{$('reveal').checked=true;example(true)};
+function step(d){
+  const n=row().trials.length;
+  $('trial').value=(+$('trial').value-1+d+n)%n+1;
+  drawTrial();
+}
+$('prev').onclick=()=>step(-1);
+$('next').onclick=()=>step(1);
+$('tile').onclick=()=>{tile=(tile+1)%row().tiles.length;boards()};
+example();choices();boards();
+</script></html>

@@ -99,9 +99,9 @@ def span_alignment(left, right, recut):
     return None
 
 
-def alignment(row):
+def alignment(row, field='recut'):
     offsets = [(cuts(s, row['expansions']), cuts(r, row['expansions']))
-               for (s, _), r in zip(row['trials'], row['recut'], strict=True)]
+               for (s, _), r in zip(row['trials'], row[field], strict=True)]
     lost = Counter(len(set(a) - set(b)) for a, b in offsets)
     total = Counter(all=0, both=0, width=0)
     successes = total.copy()
@@ -141,7 +141,7 @@ def score_group(row, cue, test):
     return scores
 
 
-def assess(row):
+def assess(row, extra_streams=None):
     links = row['skills']
     transfer, half = Counter(), Counter()
     progression = {str(n): Counter() for n in CUTS}
@@ -149,6 +149,9 @@ def assess(row):
     paths = [p for p, _ in row['trials']]
     raw = [expand(p, row['expansions']) for p in paths]
     streams = {'Aligned': paths, 'Recut': row['recut'], 'Flat': raw}
+    if extra_streams:
+        assert streams.keys().isdisjoint(extra_streams)
+        streams.update(extra_streams)
     inventory = {arm: Counter(''.join(seq)) for arm, seq in streams.items()}
     cues = {}
     for name, c in row['cues'].items():
