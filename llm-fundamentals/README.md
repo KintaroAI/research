@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-27)** · 41 experiments through [00040](00040-short-returns/README.md). Running. Can training on short returns outperform keeping both models fixed?
+**State (2026-12-27)** · 41 experiments through [00040](00040-short-returns/README.md). Complete. The better predictor took over 98% of its own updates. Error routing beat random updates but both lost to freezing.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -212,7 +212,7 @@ pip install torch numpy
 | [00037-second-visit](./00037-second-visit/) | Complete | Replacing a memory helped the second return but discarded the first returning skill. Both training orders failed the combined check. |
 | [00038-learn-where-right](./00038-learn-where-right/) | Complete | The winner learned on exactly its own batches. Updating the saved average on its own source still hurt held-out prediction. |
 | [00039-slow-return](./00039-slow-return/) | Complete | Reducing the saved model rate tenfold preserved both skills over two long returns. The pair beat always updating the live model by 0.037 bits per byte in both orders. |
-| [00040-short-returns](./00040-short-returns/) | Running | Can training on short returns outperform keeping both models fixed? |
+| [00040-short-returns](./00040-short-returns/) | Complete | The better predictor took over 98% of its own updates. Error routing beat random updates but both lost to freezing. |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 

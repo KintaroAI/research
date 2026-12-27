@@ -1,0 +1,83 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>__TITLE__ · __CODE__</title>
+<style>
+*{box-sizing:border-box}body{max-width:1000px;margin:auto;padding:30px 4%;font:16px/1.52 system-ui,sans-serif;color:#193540;background:#f2f6f4}
+header{font:600 13px ui-monospace,monospace;letter-spacing:.05em;color:#156752}h1{font-size:clamp(30px,5vw,46px);letter-spacing:-.04em;line-height:1.1;margin:13px 0}h2{font-size:21px;margin:0}
+p{max-width:80ch;margin:9px 0 15px}section{background:white;border:1px solid #d5e0df;border-radius:15px;padding:20px;margin:15px 0}
+label,select{display:block;max-width:100%;font:600 14px system-ui,sans-serif;color:inherit}
+select{padding:6px;margin-top:4px;border:1px solid #9cb2ba;background:white;border-radius:6px}
+.controls{display:flex;flex-wrap:wrap;gap:14px}input{width:100%;accent-color:#207564}
+canvas{width:100%;height:184px;display:block;background:#f5f8f8;border-radius:5px}
+small{color:#4c636d}table{width:100%;font-size:15px;border-collapse:collapse;font-variant-numeric:tabular-nums}
+td,th{padding:7px;text-align:right;border-bottom:1px solid #dbe4df}td:first-child,th:first-child{text-align:left}tr.on{background:#e0f0e9}
+#finding{padding:12px 14px;background:#eaf3ef;border-radius:6px}b{color:#aa5113}strong{color:#176559}
+@media(max-width:580px){body{padding:15px 3%}section{padding:11px}td,th{padding:6px 2px;font-size:12px}}
+#raster{height:auto;background:none;aspect-ratio:3.7}
+#segments{display:grid;grid-template-columns:repeat(16,1fr);gap:3px;margin:12px 0}
+button{font:inherit;color:inherit;border:1px solid transparent;border-radius:6px;background:#e4ebf2;cursor:pointer;padding:7px 0}
+button.story{background:#fcebd8}button[aria-pressed=true]{border-color:currentColor;border-width:2px;font-weight:700}
+span.dot{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:.4em}
+@media(max-width:640px){#segments{grid-template-columns:repeat(8,1fr)}td,th{font-size:11px}}
+</style><header>__CODE__ &nbsp; / &nbsp; MEMORY</header>
+<h1>__TITLE__</h1><p id="intro">Both models read a fresh excerpt of 128 next-byte targets. They combine probabilities based on past errors. No model sees the source name. After that prediction, one model can learn. Does learning pay for itself?</p>
+<div class="controls"><label>Saved first, live second<select id="order"><option value="SG">Shakespeare · stories</option><option value="GS">Stories · Shakespeare</option></select></label></div>
+<section><h2>How much did learning help?</h2>
+<p>Bits per byte across 32 visits. Lower is better. Each visit lasts 64 updates. S is Shakespeare, G is a subset of TinyStories. First 8 averages each visit’s first eight updates.</p>
+<table id="totals"></table><p id="finding"></p><small id="rules">Frozen keeps both models fixed. Random updates one according to an independent balanced schedule. Winner trains the one that assigned higher probability to the completed excerpt.</small>
+</section>
+<section><h2>Which model learned?</h2>
+<label>Update rule<select id="policy"></select></label>
+<p id="counts"></p><div id="segments"></div>
+<canvas id="raster" width="1560" height="420" role="img" aria-label="One square per excerpt showing which model received the update on the selected visit"></canvas>
+<small>Choose a visit above. The background shows the true text. Squares show where the update went. Blue is Shakespeare, amber is stories. A black border marks a mismatch. For Frozen the squares show which model would have won.</small>
+<label for="tick" id="number"></label><input id="tick" type="range" min="1" max="64" value="1">
+<p id="detail"></p>
+</section>
+<section><h2>After training</h2>
+<p>Probe each source with learning off. Compare familiar held-out tests with new passages from the same books and story collections. The frozen pair provides the starting scores.</p>
+<table id="tests"></table></section>
+<script>
+const data=__DATA__,el=id=>document.getElementById(id),names={frozen:'Frozen',random:'Random',winner:'Winner',slow:'Slower',stable:'Stable',both:'Both slow',delayed:'Delayed',fixed:'Fixed',scaled:'Scaled',balanced:'Balanced',...data.names};
+let v=0,key,arms,which;
+const fmt=x=>x===undefined?'—':x.toFixed(4),color=k=>k==='S'?'#4a81ae':'#dd9949';
+function table(id,heads,fn){
+ el(id).innerHTML='<thead><tr><th>Rule</th>'+heads.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+Object.keys(arms).map(k=>'<tr><td>'+(names[k]||k)+'</td>'+fn(arms[k]).map(x=>'<td>'+fmt(x)+'</td>').join('')+'</tr>').join('')+'</tbody>';
+}
+function draw(){
+ const a=arms[which],z=a.log,index=v*64+(+el('tick').value)-1,source=key[v%2],w=which==='frozen'?z.best:z.choice;
+ const first=v*64,c=el('raster'),ctx=c.getContext('2d');
+ for(let j=0;j<32;j++)el('v'+j).setAttribute('aria-pressed',j===v);
+ ctx.clearRect(0,0,c.width,c.height);
+ if(first>=w.length){el('detail').textContent='Stopped earlier.';el('number').textContent='Unavailable';return}
+ ctx.fillStyle=color(source);ctx.globalAlpha=.16;ctx.fillRect(0,0,1560,420);ctx.globalAlpha=1;
+ for(let j=0;j<64;j++){
+  const i=j+first,x=30+94*(j%16),y=27+97*Math.floor(j/16),branch=key[1-w[i]];
+  ctx.fillStyle=color(branch);ctx.fillRect(x,y,78,76);
+  if(branch!==source){ctx.strokeStyle='#101c25';ctx.lineWidth=6;ctx.strokeRect(x,y,78,76)}
+  if(i===index){ctx.strokeStyle='white';ctx.lineWidth=7;ctx.strokeRect(x+9,y+9,60,58)}
+ }
+ const p=z.routed.slice(first,first+64),b=key[1-w[index]];
+ el('number').textContent='Visit '+(v+1)+' · '+source+' · excerpt '+(index+1)+' · visit mean '+fmt(p.reduce((x,y)=>x+y)/p.length);
+ el('detail').textContent='Pair '+fmt(z.routed[index])+' · live '+fmt(z.live[index])+' · saved '+fmt(z.saved[index])+' bits per byte. '+(which==='frozen'?'Better prediction from ':'Update to ')+b+'.';
+}
+function pick(){
+ which=el('policy').value;
+ const m=arms[which].scores,r=m.choice||m.best;
+ el('counts').textContent=r.wrong+' mismatches in '+m.updates.toLocaleString()+' excerpts. '+r.at_boundary+' changes at the '+(m.visits-1)+' boundaries and '+r.within+' inside visits.';
+ draw();
+}
+function change(){
+ key=el('order').value;arms=data.arms[key];const sc=data.decisions[key];
+ if(data.intro)el('intro').textContent=data.intro;
+ if(data.rules)el('rules').textContent=data.rules;
+ el('policy').innerHTML=Object.keys(arms).map(k=>'<option value="'+k+'">'+(names[k]||k)+'</option>').join('');
+ el('policy').value=Object.keys(arms).at(-1);
+ el('segments').innerHTML=Array.from({length:32},(_,j)=>'<button id="v'+j+'" class="'+(key[j%2]==='G'?'story':'')+'" aria-label="Visit '+(j+1)+' '+key[j%2]+'">'+(j+1)+'</button>').join('');
+ for(let j=0;j<32;j++)el('v'+j).onclick=()=>{v=j;draw()};
+ table('totals',['S','G','First 8','All'],r=>[r.scores.S,r.scores.G,r.scores.early,r.scores.total]);
+ table('tests',['Old S','Old G','New S','New G'],r=>['old-S','old-G','end-S','end-G'].map(k=>r.after[k].routed));
+ el('finding').textContent=sc.message||(sc.early_stop?'At least one arm stopped early. Read scores only over completed visits.':(sc.passed?'Passed. ':'Missed a requirement. ')+'Compared with freezing, the winner rule '+(sc.frozen_gain>0?'saved ':'cost ')+fmt(Math.abs(sc.frozen_gain))+' bits per byte across both sources.');
+ pick();
+}
+el('order').onchange=change;el('policy').onchange=pick;el('tick').oninput=draw;change();
+</script></html>
