@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-27)** · 52 experiments through [00051](00051-retrain-experts/README.md). Running. Retrain two blocked models and an alternating control. Test slow updates on both sides of each split.
+**State (2026-12-27)** · 53 experiments through [00052](00052-share-predictions/README.md). Running. Combine a count tree with a frozen Transformer. Move switches to word boundaries and test who helps.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -224,6 +224,7 @@ pip install torch numpy
 | [00049-cautious-branches](./00049-cautious-branches/) | Complete | Giving shorter predictions more influence let one count tree beat both neural memory systems on all twelve versions of the same two texts. |
 | [00050-new-passages](./00050-new-passages/) | Complete | The count tree won overall on both additional text sets. A joint Transformer did better on the first eight characters after switches. |
 | [00051-retrain-experts](./00051-retrain-experts/) | Running | Retrain two blocked models and an alternating control. Test slow updates on both sides of each split. |
+| [00052-share-predictions](./00052-share-predictions/) | Running | Combine a count tree with a frozen Transformer. Move switches to word boundaries and test who helps. |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 
