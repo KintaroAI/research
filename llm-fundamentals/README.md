@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-27)** · 47 experiments through [00046](00046-endings-in-context/README.md). Running. Compare a saved neural bank and simple counts with the same causal rule for combining predictions.
+**State (2026-12-27)** · 48 experiments through [00047](00047-unbroken-passages/README.md). Running. Remove artificial cuts in two stages while holding real switches and each source sequence length fixed.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -219,6 +219,7 @@ pip install torch numpy
 | [00044-route-and-order](./00044-route-and-order/) | Running | Check whether the independent network result holds with reversed texts and different routing partitions. |
 | [00045-recruit-on-surprise](./00045-recruit-on-surprise/) | Running | Use a prediction alarm to form a second branch and start routing updates without waiting for new skill training. |
 | [00046-endings-in-context](./00046-endings-in-context/) | Running | Compare a saved neural bank and simple counts with the same causal rule for combining predictions. |
+| [00047-unbroken-passages](./00047-unbroken-passages/) | Running | Remove artificial cuts in two stages while holding real switches and each source sequence length fixed. |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 
