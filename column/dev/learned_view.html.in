@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>C42 · Learning where to split a stream of moves</title>
+<style>
+*{box-sizing:border-box}
+body{margin:26px auto 40px;padding:0 12px;max-width:950px;background:#eff3f6;color:#162e46;font:16px/1.45 system-ui}
+h1{font:600 clamp(30px,5vw,46px)/1.08 Georgia;margin:10px 0}
+h2{font-size:1.18rem;line-height:1.3;margin:0 0 12px}
+p{max-width:80ch;margin:10px 0}
+header>small:first-child{letter-spacing:.1em;font-weight:650}
+small,footer{color:#455f76;font-size:.9rem}
+section{background:white;border:1px solid #d5dfe8;border-radius:15px;padding:clamp(12px,3vw,23px);margin:14px 0}
+a,b{color:#116558}
+select,button,input{font:inherit;color:inherit;max-width:100%;accent-color:#146456}
+select,button{border:1px solid #a8b8ca;border-radius:7px;background:white;padding:5px 9px;cursor:pointer}
+button:hover{background:#e9f0f5}
+.controls{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px;margin:12px 0}
+label{max-width:100%}
+#trial{flex:auto;min-width:96px}
+#totals{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0 6px}
+#totals article{background:#163850;color:white;border-radius:10px;padding:12px clamp(9px,2.5vw,18px)}
+#totals article:first-child{background:#086556}
+#totals strong{font-size:clamp(22px,4vw,32px);line-height:1.3;display:block}
+#totals small{color:#edf7f9;display:block;font-size:clamp(12px,2.3vw,15px)}
+.track{display:grid;font:600 clamp(12px,2.4vw,18px)/1.9 monospace;text-align:center;border-radius:6px;overflow:hidden}
+.track span{background:#e7eef6}
+.track .token{background:#405e7d;color:white;font-size:.87em;font-weight:400}
+.track .cut{box-shadow:inset 2px 0 white}
+.track .shift{box-shadow:inset 3px 0 #d74416}
+.track .inside,mark{background:#ffdc8c;color:#492d0d}
+.strip{margin-top:10px}
+.strip>strong{font-size:.9rem;display:block;margin-bottom:3px}
+.report{background:#eef4f8;padding:10px;border-radius:7px;margin:12px 0}
+.shiftKey{border-left:3px solid #d74416;padding-left:5px}
+table{width:100%;table-layout:fixed;border-collapse:collapse;font-size:clamp(13px,2.4vw,16px);text-align:center}
+td,th{padding:7px 3px;border:3px solid white}
+td{overflow-wrap:anywhere;vertical-align:top;background:#eef4f8}
+td code{display:block;line-height:1.4}
+td small{color:inherit;font-size:.85em}
+th:first-child{width:18%;text-align:left}
+.right{background:#dcf3e9;color:#095746}
+.wrong{background:#fae8e0;color:#85301c}
+#pieces{display:grid;grid-template-columns:1fr 1fr;gap:7px 26px;margin:14px 0}
+.piece{display:grid;grid-template-columns:3ch 1fr 5ch;align-items:center;gap:8px;font:15px monospace}
+.piece i{display:block;background:#ecf1f6;height:11px;border-radius:3px;overflow:hidden}
+.piece em{display:block;height:100%;background:#66829a}
+.original em{background:#116558}
+.original{color:#116558;font-weight:700}
+.piece span{text-align:right}
+#grids{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(120px,100%),1fr));gap:18px 10px;margin:18px 0}
+#grids>div{max-width:158px}
+.grid{display:grid;grid-template-columns:repeat(6,1fr);gap:2px;margin:8px 0}
+.grid i{aspect-ratio:1;border-radius:12%}
+.p0{background:#e6edf3}
+.p1{background:#7893ac}
+.p2{background:#ffc459;box-shadow:inset 0 0 0 2px #956014}
+@media(max-width:580px){
+ body{font-size:15px}
+ .controls{gap:8px}
+ table{font-size:12px}
+ th:first-child{width:24%}
+ td,th{padding:7px 1px;border-width:2px}
+ .seg th{font-size:11px}
+ .narrow{display:block}
+ #trial{width:100%}
+ #pieces{grid-template-columns:1fr;gap:5px}
+}
+</style>
+<header>
+<small>LOCAL COMPUTATION &nbsp; / &nbsp; C42</small>
+<h1>Can the learner find its own groups?</h1>
+<p>Both searches see only the moves. They must form six groups of two or three moves each.
+Learned favors familiar pieces. Uniform chooses randomly among all legal splits.</p>
+<div id="totals"></div>
+<small>These scores combine both seeds. Exact splits count first appearances with more than one legal grouping.
+Transfer counts correct final buttons in two longer sequences using the same 384 tiles across cues.</small>
+</header>
+<section>
+<h2>1 · See where each search cut the stream</h2>
+<div class="controls">
+<label>Seed <select id="seed"><option>0</option><option>1</option></select></label>
+<label>Cue <select id="cue"></select></label>
+<b id="target"></b>
+</div>
+<p>A turns a tile 90° clockwise. B mirrors it left to right. Both searches picked their cuts before the success bit arrived. The cue affects the task after grouping.</p>
+<div class="controls">
+<button id="prev">Previous</button><button id="next">Next trial</button>
+<button id="different">Next disagreement</button><button id="error">Next Learned error</button>
+<label><input type="checkbox" id="reveal" checked> Show hidden span</label>
+</div>
+<div class="controls"><label for="trial" id="index"></label><input type="range" id="trial" min="1" max="1280" value="1"><b id="bit"></b></div>
+<div id="tracks"></div>
+<p><small><span class="shiftKey">Red lines</span> show cuts outside the original five. Gold marks the <mark>hidden moves</mark> the simulator replaced to determine success. Original groups are shown for scoring only.</small></p>
+<div class="report" id="detail" aria-live="polite"></div>
+</section>
+<section>
+<h2>2 · Which pieces became familiar?</h2>
+<div class="controls">
+<label>After <select id="stage"><option>64</option><option>256</option><option>640</option><option selected>1280</option></select> trials on this seed</label>
+</div>
+<div id="pieces"></div>
+<small>The bars show Learned’s share of total counts for each piece, including one initial count per piece.
+Each trial contributes six expected uses across all possible splits. <b>Green</b> identifies the four original pieces for inspection. Uniform ignores counts.</small>
+<table class="seg"><thead><tr><th>Search</th><th>New paths</th><th>All paths</th><th>Correct cuts</th><th>Intact spans</th></tr></thead><tbody id="accuracy"></tbody></table>
+<small id="sample"></small>
+</section>
+<section>
+<h2>3 · What did the success bits teach?</h2>
+<p>For the selected cue, each entry shows one winning sequence in primitive moves. A check means the entire board transforms correctly. The count below is the number of cues solved on this seed.</p>
+<table><thead><tr><th>Trials</th><th>Learned</th><th>Uniform</th><th>Flat</th></tr></thead><tbody id="choices"></tbody></table>
+<small>Flat uses individual moves. Learned and Uniform each scored 21 windows per trial. All sequences with the same effect and number of calls share a score.</small>
+</section>
+<section>
+<h2>4 · Test the final choices on a new tile</h2>
+<div class="controls">
+<label>Order <select id="context"><option value="guC">New action → u → read</option><option value="wgC">w → new action → read</option><option value="gC">New action → read</option></select></label>
+<button id="tile">Next tile</button>
+<label><input type="checkbox" id="swap"> Replace the first step</label>
+</div>
+<div id="grids"></div>
+<p id="donor"></p>
+<small>Compare the tile immediately after the new action and the button at the end.
+The gold pixel is the mark. The frozen reader assigns each position its own button.</small>
+</section>
+<footer>Both searches know the number and allowed lengths of groups. They receive neither the original dictionary nor the original cuts. <a href="summary.json">Full results</a></footer>
+<script>
+const data=DATA_ROWS, $=id=>document.getElementById(id);
+const searches=['Learned','Uniform'], arms=[...searches,'Flat'], fmt=n=>n.toLocaleString('en-US');
+const pct=(m,n)=>n?(100*m/n).toFixed(1)+'%':'—';
+$('totals').innerHTML=searches.map(arm=>{
+  const sum=k=>data.reduce((t,r)=>t+r.metrics.segmentation[arm]['1280'][k],0);
+  const fresh=sum('fresh'), exact=sum('fresh_exact');
+  const correct=data.reduce((t,r)=>t+r.metrics.transfer[arm],0);
+  return `<article>${arm}<strong>${pct(exact,fresh)}</strong><small>${fmt(exact)} / ${fmt(fresh)} exact splits</small><small>Transfer <span class="narrow">${fmt(correct)} / 4,608</span></small></article>`;
+}).join('');
+for(const k of Object.keys(data[0].cues)) $('cue').add(new Option(k,k));
+let tile=0;
+const row=()=>data[$('seed').value], cue=()=>row().cues[$('cue').value];
+const expand=path=>[...path].map(k=>row().expansions[k]||k);
+function offsets(parts){
+  const lengths=[0];
+  for(const part of parts) lengths.push(lengths.at(-1)+part.length);
+  return lengths;
+}
+function findTrial(predicate){
+  const r=row(), n=r.trials.length;
+  for(let d=1;d<=n;d++){
+    const i=(+$('trial').value-1+d)%n;
+    if(predicate(i,r)){$('trial').value=i+1;drawTrial();return}
+  }
+}
+function wrong(i,r){
+  return expand(r.trials[i]).join('.')!==expand(r.learned[i]).join('.');
+}
+function different(i,r){return r.learned[i]!==r.uniform[i]}
+function drawTrial(){
+  const i=+$('trial').value-1, r=row(), c=cue(), reveal=$('reveal').checked;
+  const truth=expand(r.trials[i]), a=offsets(truth), raw=truth.join('');
+  const start=a[c.starts[i]], end=a[c.starts[i]+c.width];
+  $('index').textContent='Trial '+(i+1)+' / '+fmt(r.trials.length);
+  $('bit').textContent=c.hits[i]?'Success · 1':'Miss · 0';
+  function strip(title,groups){
+    const cuts=offsets(groups), matched=cuts.slice(1,-1).filter(x=>a.includes(x)).length;
+    const line=x=>x&&cuts.includes(x)?a.includes(x)?'cut':'shift':'';
+    const tokens=groups.map((k,j)=>
+      `<span class="token ${line(cuts[j])}" style="grid-column:span ${k.length}">${k}</span>`).join('');
+    const moves=[...raw].map((k,x)=>
+      `<span class="${line(x)} ${reveal&&x>=start&&x<end?'inside':''}">${k}</span>`).join('');
+    const score=searches.includes(title)?' · '+matched+'/5 cuts':'';
+    return `<div class="strip"><strong>${title+score}</strong><div class="track" style="grid-template-columns:repeat(${raw.length},1fr)">${tokens+moves}</div></div>`;
+  }
+  $('tracks').innerHTML=strip('Raw moves',[])+strip('Original',truth)+
+    strip('Learned',expand(r.learned[i]))+strip('Uniform',expand(r.uniform[i]));
+  const n=r.parses.Uniform.ties[i], ties=r.parses.Learned.ties[i];
+  const repeated=r.trials.indexOf(r.trials[i])!==i;
+  const kind=n===1?'The path length forces this split.':repeated?'This path has appeared before.':'First appearance with multiple legal splits.';
+  $('detail').textContent=kind+' '+(n===1?'':`${ties===1?'Learned found one best split':ties+' splits tied for first with Learned'} out of ${n} possibilities. Uniform gave every split the same score.`);
+}
+function counts(){
+  const n=+$('stage').value, r=row(), w=r.parses.Learned.weights[n];
+  const total=Object.values(w).reduce((a,b)=>a+b,0), known=expand('uvwq');
+  $('pieces').innerHTML=Object.entries(w).map(([code,x])=>{
+    const word=r.expansions[code];
+    return `<div class="piece ${known.includes(word)?'original':''}">${word}<i><em style="width:${100*x/total}%"></em></i><span>${x/total<0.001?'&lt;0.1%':pct(x,total)}</span></div>`;
+  }).join('');
+  const stats=r.metrics.segmentation;
+  $('accuracy').innerHTML=searches.map(arm=>{
+    const s=stats[arm][n];
+    return `<tr><th>${arm}</th><td>${pct(s.fresh_exact,s.fresh)}</td><td>${pct(s.exact,n)}</td><td>${pct(s.cuts,5*n)}</td><td>${pct(s.spans,6*n)}</td></tr>`;
+  }).join('');
+  const s=stats.Learned[n];
+  $('sample').textContent=`Through trial ${fmt(n)}, ${fmt(s.fresh)} paths were new and allowed multiple splits. ${fmt(s.forced)} had only one legal grouping. New and all path scores require five correct cuts. The cut score counts individual boundaries. Intact spans keep both endpoints and the same number of groups.`;
+}
+const identity='abcdefghijklmnopqrstuvwxyz0123456789';
+function apply(path,grid){
+  for(const k of path) grid=row().skills[k].map(p=>grid[p]).join('');
+  return grid;
+}
+function choices(){
+  const c=cue();
+  const names={A:'Quarter turn',B:'Reflection',AA:'Half turn'};
+  $('target').textContent=names[c.target]+' · '+c.width+' original groups';
+  $('choices').innerHTML=Object.entries(c.snapshots).map(([n,snapshot])=>{
+    const cells=arms.map(arm=>{
+      const s=snapshot[arm].winner, correct=apply(s,identity)===apply(c.target,identity);
+      const raw=arm==='Flat'?s:expand(s).join(' · ');
+      return `<td class="${correct?'right':'wrong'}"><code>${correct?'✓':'×'} ${raw}</code><small>${row().metrics.progression[n][arm]} / 6 cues</small></td>`;
+    });
+    return `<tr><th>${fmt(+n)}</th>${cells.join('')}</tr>`;
+  }).join('');
+}
+function board(label,grid,caption){
+  return '<div><strong>'+label+'</strong><div class="grid">'+
+    [...grid].map(k=>'<i class="p'+k+'"></i>').join('')+'</div>'+caption+'</div>';
+}
+function boards(){
+  const r=row(), c=cue(), ctx=$('context').value, swap=$('swap').checked;
+  const j=(tile+Number(swap))%r.tiles.length;
+  const [prefix,suffix]=ctx.slice(0,-1).split('g');
+  const target=apply(prefix+c.target,r.tiles[j]), answer=r.buttons[apply(suffix,target).indexOf('2')]+1;
+  const results=arms.map(arm=>{
+    const test=c.tests[arm][ctx], grid=test[j][0], button=test[tile][swap?2:1];
+    const ok=button===answer&&grid===target;
+    return board(arm,grid,`<span class="${ok?'right':'wrong'}">${ok?'✓':'×'} Button ${button}</span>`);
+  });
+  $('grids').innerHTML=board('Start',r.tiles[tile],'Tile '+(tile+1))+board('Expected',target,'Button '+answer)+results.join('');
+  $('donor').textContent=(swap?`Tile ${j+1} supplied the output of the first step inside each new action. The expected answer follows this donor. `:'')+
+      `The inherited calls u and w expand to ${expand('u')} and ${expand('w')}.`;
+}
+function render(){
+  $('different').disabled=!row().trials.some((_,i)=>different(i,row()));
+  $('error').disabled=!row().trials.some((_,i)=>wrong(i,row()));
+  drawTrial();counts();choices();boards();
+}
+for(const id of ['seed','cue']) $(id).onchange=render;
+$('reveal').onchange=$('trial').oninput=drawTrial;
+$('stage').onchange=counts;
+$('context').onchange=$('swap').onchange=boards;
+$('different').onclick=()=>findTrial(different);
+$('error').onclick=()=>findTrial(wrong);
+function step(d){
+  const n=row().trials.length;
+  $('trial').value=(+$('trial').value-1+d+n)%n+1;
+  drawTrial();
+}
+$('prev').onclick=()=>step(-1);
+$('next').onclick=()=>step(1);
+$('tile').onclick=()=>{tile=(tile+1)%row().tiles.length;boards()};
+findTrial((i,r)=>different(i,r)&&!wrong(i,r));
+render();
+</script></html>
