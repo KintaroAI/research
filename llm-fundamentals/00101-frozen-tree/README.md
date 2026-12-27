@@ -1,6 +1,6 @@
 # F00101 · Can a frozen specialist raise two more precise predictors?
 
-**Complete · 27 December 2026** · [Plan](../tasks/00089-frozen-tree.md) · [Training](../dev/frozen_tree.py) · [Scoring](../dev/tree_score.py) · [Reproduce](Makefile)
+**Complete · 27 December 2026** · Source `exp/00101` (`d56ef64f`) · [Plan](../tasks/00089-frozen-tree.md) · [Training](../dev/frozen_tree.py) · [Scoring](../dev/tree_score.py) · [Reproduce](Makefile)
 
 **The children specialized. Giving the frozen parents exclusive control over access
 hurt prediction.** Changing just the spelling of a passage switched the child in
