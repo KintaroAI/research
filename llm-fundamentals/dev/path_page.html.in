@@ -1,0 +1,76 @@
+<!doctype html><html lang="en"><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Which voice comes next? · F00025</title>
+<style>
+*{box-sizing:border-box}body{max-width:1000px;margin:0 auto;padding:32px 4%;color:#182e3a;background:#f4f6f4;font:16px/1.5 system-ui,sans-serif}
+h1{font-size:clamp(27px,5vw,48px);letter-spacing:-.035em;margin:.2em 0}h2{font-size:21px;margin:0 0 8px}p{margin:6px 0 16px;max-width:76ch}
+small,summary{color:#4b626b}header{font:600 13px monospace;color:#176654}
+section{padding:20px;border-radius:16px;background:white;margin:15px 0;border:1px solid #dae1df}
+label{font-size:14px;font-weight:bold}select{display:block;border:1px solid #98b1b8;border-radius:6px;padding:7px;font:inherit;color:inherit;background:white}
+.controls{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end}input{width:100%;accent-color:#27635d}svg{width:100%;background:#f8fafb;display:block;border-radius:4px}
+table{width:100%;border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums}
+td,th{text-align:right;padding:7px;border-top:1px solid #e2e9eb}td:first-child,th:first-child{text-align:left}tr.best{background:#e0f5ec;font-weight:bold}b.a{color:#155897}b.b{color:#9a4514}
+.measure{font-variant-numeric:tabular-nums}#trace{position:relative}#trace div{font-size:13px}#trace canvas{width:100%;display:block;border-radius:4px}
+@media(max-width:560px){body{padding:16px 3%}section{padding:11px}td,th{padding:5px 2px;font-size:12px}}
+</style>
+<header>F00025 &nbsp; / &nbsp; LANGUAGE · FROZEN MODELS</header>
+<h1>Which voice comes next?</h1>
+<p>Two saved versions of one Transformer predict the next byte together. Every byte that arrives changes their influence on the <em>next</em> forecast. No one tells them when the source changes.</p>
+<div class="controls">
+<label>Middle layer<select id="family"><option value="Singles">2,000 individual units</option><option>Dense</option></select></label>
+<label>Typical visit<select id="scale"><option>512</option><option>128</option><option>32</option><option value="0">No switches</option></select></label>
+<label>First source<select id="order"><option value="A">Shakespeare</option><option value="B">TinyStories</option></select></label></div>
+<section>
+<h2>Follow a switch</h2>
+<p><b class="a">Blue · Shakespeare</b> &nbsp; <b class="b">Orange · TinyStories</b></p>
+<label id="slideLabel" for="slide"></label><input type="range" id="slide" min="0" max="1" value="0">
+<div id="trace"><div>Actual source, shown only for evaluation</div><canvas id="truth" width="1536" height="22"></canvas>
+<div>Weight on each snapshot before the forecast</div><canvas id="route" width="1536" height="154"></canvas>
+<div>Winner over the last 16 observed bytes</div><canvas id="last" width="1536" height="22"></canvas>
+</div>
+<small id="scope"></small><p id="readout" class="measure"></p>
+<small>The shape uses the actual prediction weights, rounded to 256 levels for display. Each panel spans 256 bytes. Move the slider to inspect another stretch.</small>
+</section>
+<section>
+<h2>Cost across the full stream</h2><p id="desc"></p>
+<table><thead><tr><th>Prediction</th><th>Shakesp.</th><th>Stories</th><th>All</th></tr></thead><tbody id="score"></tbody></table>
+<p id="results"></p>
+<details><summary>How the two probabilities work</summary><p>Start at half each. Multiply each weight by the probability its model gave to the observed byte. Normalize, then transfer 1/256 of each weight to the other. Use the new weights to combine the two distributions. The larger weight alone gives the hard choice. Both policies still evaluate both networks. Reading the source label is a separate diagnostic.</p></details>
+</section>
+<script>
+const data=__DATA__, by=id=>document.getElementById(id);
+const names={old:'Old snapshot',final:'Final snapshot',half:'Fixed halves',window:'Last 16 winner',hard:'Larger weight',filter:'Two probabilities',source:'Source label'};
+let row,tr,rec,offset;
+const fmt=v=>v==null?'—':v.toFixed(4);
+function plot(id,values){
+ const c=by(id),ctx=c.getContext('2d');ctx.fillStyle='#2266a0';ctx.fillRect(0,0,c.width,c.height);ctx.fillStyle='#cf692d';
+ values.forEach((v,i)=>ctx.fillRect(6*i,0,6,Math.round(v*c.height)));
+ if(row.switches){ctx.fillStyle='#111b';ctx.fillRect(offset*6-2,0,4,c.height)}
+}
+function draw(){
+ const i=+by('slide').value, center=row.switches?row.starts[i+1]:i*256;
+ const from=Math.max(0,Math.min(center-64,row.n-256));offset=center-from;
+ const b0=by('order').value==='B'?1:0, start=row.starts;
+ by('slideLabel').textContent=row.switches?'Switch '+(i+1)+' of '+row.switches+' · byte '+(center+1):'View near byte '+(center+1);
+ let index=0;while(index+1<start.length && start[index+1]<=from)index++;
+ const truth=[],prior=[],recent=[];
+ for(let j=from;j<from+256;j++){
+  if(start[index+1]===j)index++;
+  truth.push(b0^(index%2));prior.push(tr.charCodeAt(j)/255);
+  recent.push((rec.charCodeAt(j>>3)>>(7-(j%8)))&1)
+ }
+ plot('truth',truth);plot('route',prior);plot('last',recent);
+ by('scope').textContent='Bytes '+(from+1)+'–'+(from+256)+(row.switches?' · line marks the selected switch.':'');
+ by('readout').textContent=row.switches?'The incoming source had '+(100*(truth[offset]?prior[offset]:1-prior[offset])).toFixed(1)+'% of the weight at the first changed byte.':'Even uninterrupted writing can briefly favor the other model.';
+}
+function update(){
+ row=data[by('family').value].rows[by('scale').value+'-'+by('order').value];
+ tr=atob(row.trace);rec=atob(row.recent);
+ by('slide').max=(row.switches || row.n/256)-1;by('slide').value=0;
+ by('desc').textContent=row.n.toLocaleString()+' next bytes · '+row.switches+' switches. Lower bits per byte means a better prediction.';
+ by('score').innerHTML=Object.entries(names).map(([key,n])=>'<tr class="'+(key==='filter'?'best':'')+'"><td>'+n+'</td>'+['A','B','all'].map(k=>'<td>'+fmt(row.scores[key][k])+'</td>').join('')+'</tr>').join('');
+ const t=row.traffic.hard;
+ by('results').textContent='The larger weight picked the source’s snapshot '+(100*t.match).toFixed(1)+'% of the time. It changed sides '+t.within.toLocaleString()+' times inside visits.';
+ draw();
+}
+document.querySelectorAll('select').forEach(e=>e.onchange=update);by('slide').oninput=draw;update()
+</script></html>
