@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-27)** · 76 experiments through [00075](00075-transfer-alarm/README.md). Running. Check whether the same detector can tell compatible stories from the same text with conflicting spelling.
+**State (2026-12-27)** · 77 experiments through [00076](00076-split-trees/README.md). Running. Try delayed separation and causal mixing of letter counts versus one pooled tree within the same 3.88 MB.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -248,6 +248,7 @@ pip install torch numpy
 | [00073-switching-clocks](./00073-switching-clocks/) | Running | Combine three forecasting clocks on familiar and new sequences with unknown visit lengths. |
 | [00074-swapped-vowels](./00074-swapped-vowels/) | Planned | Repeat the third source test with two common vowels exchanged. Check whether an existing branch can still share. |
 | [00075-transfer-alarm](./00075-transfer-alarm/) | Running | Check whether the same detector can tell compatible stories from the same text with conflicting spelling. |
+| [00076-split-trees](./00076-split-trees/) | Running | Try delayed separation and causal mixing of letter counts versus one pooled tree within the same 3.88 MB. |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 
