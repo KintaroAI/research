@@ -295,6 +295,8 @@ def fit(name, bank, group, train, probe, order, out, seed):
 
 
 def configs(suite):
+    if suite=='wide':
+        return [('Groups100',20000,100),('Groups10',20000,10),('Singles',20000,1)]
     assert suite=='small'
     return [('Dense',200,0),('Groups100',2000,100),('Groups10',2000,10),('Singles',2000,1),
             ('Fresh',200,0)]
@@ -320,7 +322,8 @@ def run(out,suite,seed=SEED):
     train,probe,meta=read_data('cuda')
     order=streams(train,seed)
     out.mkdir(exist_ok=True,parents=True)
-    report=dict(title='Shakespeare to TinyStories · 2,000 candidate units',suite=suite,seed=seed,
+    label='20,000' if suite=='wide' else '2,000'
+    report=dict(title='Shakespeare to TinyStories · '+label+' candidate units',suite=suite,seed=seed,
                 gpu=torch.cuda.get_device_name(),torch=str(torch.__version__),data=meta,
                 order={k:digest(t.cpu().numpy().tobytes()) for k,t in order.items()},
                 source=digest(Path(__file__).read_bytes()),arms=[])

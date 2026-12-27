@@ -1,6 +1,6 @@
 # Column
 
-Latest check (2026-12-27) · c/00017 · Running. Can a short cue sequence select between two contradictory local rules without replay?
+Latest check (2026-12-27) · c/00018 · Running. Does counting a cue pair only once protect the selector against timing bias?
 Self-organizing competitive categorization cell — a cortical minicolumn model.
 
 ## Repository Structure

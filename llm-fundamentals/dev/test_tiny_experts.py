@@ -33,6 +33,25 @@ class TestGrouping(unittest.TestCase):
             self.assertEqual(set((~inactive).nonzero().flatten().tolist()),set(best.tolist()))
             self.assertTrue(torch.equal(ff.activate(x,route)[0],h))
 
+    def test_wide(self):
+        starts=[]
+        for _,bank,width in te.configs('wide'):
+            m=te.Model(bank,width)
+            starts.append(te.model_hash(m))
+            x=torch.randn(1,1,te.D)
+            a,route=m.mid.ff.activate(x)
+            self.assertEqual(int((a!=0).sum()),200)
+            self.assertEqual(route.numel()*width,200)
+            a.sum().backward()
+            grad=m.mid.ff.down.weight.grad
+            self.assertIsNone(grad)
+            self.assertEqual(int((m.mid.ff.up.weight.grad.abs().sum(dim=1)>0).sum()),200)
+            ids=torch.arange(16).view(1,-1)
+            r1=m(ids)[0]
+            ids[:,10:]+=20
+            self.assertTrue(torch.equal(r1[:,:10],m(ids)[0][:,:10]))
+        self.assertEqual(len(set(starts)),1)
+
     def test_no_lookahead(self):
         m=te.Model(2000,10)
         x=torch.arange(48).view(1,-1)
