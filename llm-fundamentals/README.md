@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-27)** · 79 experiments through [00078](00078-slower-average/README.md). Planned. Lengthen the opening average from 32 to 128 updates to cover the delay in document order.
+**State (2026-12-27)** · 80 experiments through [00079](00079-word-boundaries/README.md). Running. Move every switch to a word boundary and test whether the benefit survives without broken words.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -251,6 +251,7 @@ pip install torch numpy
 | [00076-split-trees](./00076-split-trees/) | Complete | Under the same 3.88 MB limit, a detected split beat pooled counts by 0.048–0.053 bits per character. Equal voting still won short visits. |
 | [00077-hidden-context](./00077-hidden-context/) | Running | Keep several lengths of recent history in play when a change is possible, using only the 64 bytes left in the two-tree budget. |
 | [00078-slower-average](./00078-slower-average/) | Planned | Lengthen the opening average from 32 to 128 updates to cover the delay in document order. |
+| [00079-word-boundaries](./00079-word-boundaries/) | Running | Move every switch to a word boundary and test whether the benefit survives without broken words. |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 
