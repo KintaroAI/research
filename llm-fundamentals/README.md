@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-27)** · 73 experiments through [00072](00072-ordered-split/README.md). Planned. Test whether a learner can preserve the first text until a persistent change in letter transitions confirms a switch.
+**State (2026-12-27)** · 74 experiments through [00073](00073-switching-clocks/README.md). Running. Combine three forecasting clocks on familiar and new sequences with unknown visit lengths.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -245,6 +245,7 @@ pip install torch numpy
 | [00070-identical-endings](./00070-identical-endings/) | Complete | On 256-character visits, past errors helped the large bank choose between two spellings. On short visits an equal mix won. |
 | [00071-persistent-change](./00071-persistent-change/) | Running | Require 32 consecutive crossings before recruiting a learner. Test ordered and shuffled contexts with same-source controls. |
 | [00072-ordered-split](./00072-ordered-split/) | Planned | Test whether a learner can preserve the first text until a persistent change in letter transitions confirms a switch. |
+| [00073-switching-clocks](./00073-switching-clocks/) | Running | Combine three forecasting clocks on familiar and new sequences with unknown visit lengths. |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 
