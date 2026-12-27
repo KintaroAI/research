@@ -1,6 +1,6 @@
 # Column
 
-Latest check (2026-12-27) · c/00018 · Complete. Counting pair presence passed 541/541 biased timings. It failed when repetition itself signaled the rule.
+Latest check (2026-12-27) · c/00019 · Running. Which cue directions remain reliable when timing and repetition change together?
 Self-organizing competitive categorization cell — a cortical minicolumn model.
 
 ## Repository Structure
