@@ -1,6 +1,6 @@
 # vm-00485 · Does visual choice survive rescaling four frames?
 
-**Complete, pending tag · 2026-12-27** · [Plan](../tasks/00500-visual-range.md) · [Selection](../dev/visual_range.py) · [Precision](../dev/visual_range_audit.py) · [Scores](../dev/visual_range_score.py) · [Recount](../dev/visual_range_verify.py) · [Reproduce](Makefile)
+**Complete · 2026-12-27** · Source `exp/vm-00485` · [Plan](../tasks/00500-visual-range.md) · [Selection](../dev/visual_range.py) · [Precision](../dev/visual_range_audit.py) · [Scores](../dev/visual_range_score.py) · [Recount](../dev/visual_range_verify.py) · [Reproduce](Makefile)
 
 **Failed the pixel agreement check. All downstream scores are diagnostic only.**
 CPU and GPU chose the same pair on all 3,144 clips. Their reconstructions of
