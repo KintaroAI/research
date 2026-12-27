@@ -6,7 +6,7 @@ Topographic map formation via temporal correlation — neurons that fire togethe
 
 - **`dev/`** — Active development (work here)
 - **`NNNNN-experiment-name/`** — Archived experiment snapshots with README documenting results
-- Experiments use `ts-NNNNN` naming. Latest · ts-00034 · Complete. The requested disc got more weight on all 6,144 queries. At 15 and 30 degrees every blended forecast missed.
+- Experiments use `ts-NNNNN` naming. Latest · ts-00035 · Running. Test selecting a single disc and declining close matches under controlled cue jitter.
 
 ## Setup & Run
 

@@ -4,7 +4,7 @@ Prototype implementations of **thalamic topographic map formation** — the firs
 
 ## Current state (2026-12-27)
 
-[ts-00034](00034-cue-motion/README.md) · Complete. The requested disc got more weight on all 6,144 queries. At 15 and 30 degrees every blended forecast missed.
+[ts-00035](00035-hard-motion/README.md) · Running. Test selecting a single disc and declining close matches under controlled cue jitter.
 
 The sections from "What this is" on describe the first prototypes (`variance/`, `simulated_annealing/`, `greedy/`, `mst/`, `spatial_coherence/`). The work since then is in `dev/` and the numbered experiments below. The design history is in [`SORTER.md`](SORTER.md), the signal design in [`MODALITIES.md`](MODALITIES.md), working notes in [`CLAUDE.md`](CLAUDE.md), `dev/DESIGN.md` and `dev/METRICS.md`.
 
@@ -55,6 +55,7 @@ One row per experiment directory; the status is the one stated in its README. Th
 | [00032](00032-refuse-links/README.md) | Refuse unhelpful links | 2026-12-27 | Complete |
 | [00033](00033-discount-activity/README.md) | Discount common activity | 2026-12-27 | Complete |
 | [00034](00034-cue-motion/README.md) | Can a motion example steer a prediction? | 2026-12-27 | Complete |
+| [00035](00035-hard-motion/README.md) | Should one motion signal win outright? | 2026-12-27 | Running |
 
 ## What this is
 
