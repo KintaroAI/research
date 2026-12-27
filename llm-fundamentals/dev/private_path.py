@@ -29,11 +29,13 @@ class Extra(nn.Module):
         return self.base(x) + self.right(self.left(x))
 
 
-def fork(parent, rank, seed=2727):
+def fork(parent, rank, seed=2727, private_embed=False):
     branch = copy.deepcopy(parent).cpu()
     if not rank:
         return branch.requires_grad_(True)
     branch.requires_grad_(False)
+    if private_embed:
+        branch.embed.requires_grad_(True)
     with torch.random.fork_rng(devices=[]):
         torch.random.default_generator.manual_seed(seed)
         for key, layer in list(branch.named_modules()):
@@ -47,14 +49,15 @@ def additional(net):
     return {key:v for key,v in net.named_parameters() if v.requires_grad}
 
 
-def check_parent(net, parent):
+def check_parent(net, parent, private_embed=False):
     frozen = {key.replace('.base.', '.'):v for key,v in net.named_parameters() if not v.requires_grad}
-    assert list(frozen) == list(dict(parent.named_parameters()))
-    assert all(torch.equal(v, frozen[k]) for k,v in parent.named_parameters())
+    expected = {k:v for k,v in parent.named_parameters() if not (private_embed and k == 'embed.weight')}
+    assert list(frozen) == list(expected)
+    assert all(torch.equal(v, frozen[k]) for k,v in expected.items())
 
 
-def restore(parent, rank, saved):
-    branch = fork(parent, rank)
+def restore(parent, rank, saved, private_embed=False):
+    branch = fork(parent, rank, private_embed=private_embed)
     assert saved.keys() == additional(branch).keys()
     result = branch.load_state_dict(saved, strict=False)
     assert set(result.missing_keys) == {k for k,v in branch.named_parameters() if not v.requires_grad}
@@ -94,9 +97,9 @@ def original_scores(parent):
             for k, (raw, labels) in paths.streams(paths.fresh_texts())}
 
 
-def train_one(name, parent, order, data, probe, out):
-    rank = RANKS[name]
-    net = fork(parent, rank).cuda()
+def train_one(name, parent, order, data, probe, out, rank=None, private_embed=False):
+    rank = RANKS[name] if rank is None else rank
+    net = fork(parent, rank, private_embed=private_embed).cuda()
     n = sum(p.numel() for p in additional(net).values())
     arm = dict(name=name, rank=rank, group=1, private=n, records=[], status='complete')
     opt = torch.optim.AdamW(additional(net).values(), lr=.001, betas=(.9,.99), weight_decay=0, fused=True)
@@ -110,7 +113,7 @@ def train_one(name, parent, order, data, probe, out):
         if step in te.CHECKS['B']:
             assert math.isfinite(float(loss))
             if rank:
-                check_parent(net, parent)
+                check_parent(net, parent, private_embed)
             snap = te.make_record(net, probe, 'B', step, out, arm)
             if step == 512 and snap['B']['bpb'] > 3.0:
                 arm['status'] = 'failed acquisition'
@@ -162,6 +165,9 @@ def run(source, out, verify):
     out.mkdir(exist_ok=True, parents=True)
     if (out/'summary.json').exists():
         report = json.loads((out/'summary.json').read_text())
+        # F00027 archives predate the optional private embedding argument.
+        if verify and report['script'] == 'd54ec551893eafd17c5988ac3f83826379898fe4070324e7917262b5b18fd423':
+            prefix['script'] = report['script']
         assert all(report[k] == v for k,v in prefix.items())
     else:
         assert not verify

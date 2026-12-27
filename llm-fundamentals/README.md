@@ -200,7 +200,7 @@ pip install torch numpy
 | [00025-two-paths](./00025-two-paths/) | Complete | At 512-byte visits, two probabilities came within 0.007 bits per byte of source selection on both texts. |
 | [00026-second-seed](./00026-second-seed/) | Complete | The retention gain from growing the bank failed to repeat. Singles learned stories better but forgot more in all four comparisons. |
 | [00027-private-path](./00027-private-path/) | Complete | Keeping a fixed parent and a rank-32 change met quality limits at 28.5% extra weights. Smaller paths missed on stories. |
-| [00028-private-embedding](./00028-private-embedding/) | Running | Should stories get their own byte vectors or more weights inside the Transformer? |
+| [00028-private-embedding](./00028-private-embedding/) | Complete | A separate embedding helped by 0.065 bits per byte. More rank did slightly better. Both missed on stories. |
 | [00029-byte-selector](./00029-byte-selector/) | Running | How much switching can byte pairs explain without scoring both full models? |
 | [00030-time-or-size](./00030-time-or-size/) | Running | Can longer matched training close the story gap within 10% extra weights? |
 
