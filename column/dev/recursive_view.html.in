@@ -1,0 +1,87 @@
+<!doctype html><html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>C39 · Learning with actions learned earlier</title>
+<style>
+*{box-sizing:border-box}body{background:#edf1f5;color:#162b43;font:16px/1.45 system-ui;max-width:950px;margin:26px auto;padding:0 14px}
+h1{font:600 clamp(30px,5vw,47px)/1.13 Georgia;margin:10px 0}h2{margin:0 0 10px;font-size:1.16rem}
+section{border:1px solid #d3dce4;background:white;border-radius:14px;margin:12px 0;padding:clamp(12px,3vw,23px)}
+small,footer{color:#495a75}p{max-width:76ch;margin:8px 0 16px}b,a{color:#11695c}
+select,button{font:inherit;color:inherit;padding:4px 8px;border:1px solid #abbacc;background:white;border-radius:7px;cursor:pointer;max-width:100%}
+button:hover{background:#f3f4f9}label{display:inline-block;margin:3px 8px 4px 0}
+.strip{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;max-width:560px;margin:10px 0}
+.strip span{text-align:center;padding:6px 0;border-radius:5px;background:#e5ecf3;font-weight:700}
+.strip .inside{background:#ffd993;color:#684000}code{font-size:1rem;word-break:break-all}
+.strip code{display:block;font:normal clamp(12px,2vw,15px) monospace}
+table{text-align:left;border-collapse:collapse;width:100%;white-space:nowrap}td,th{border-bottom:1px solid #e2e9ee;padding:7px}
+td{font-family:monospace;font-size:1rem}.right{background:#daf4ea;color:#0b6350}
+.grids{display:flex;gap:22px;flex-wrap:wrap;margin-top:12px}
+.grid{display:grid;grid-template-columns:repeat(6,1fr);gap:2px;width:clamp(96px,17vw,138px);margin:8px 0}
+.grid i{border-radius:3px;aspect-ratio:1}.p0{background:#e9eef3}.p1{background:#648199}.p2{background:#ffc459;box-shadow:inset 0 0 0 2px #9b5b04}
+.miss{color:#ab4119} #feedback{padding:0 10px}footer{margin-top:18px} .line{padding:10px 0}
+</style>
+<header><small>LOCAL COMPUTATION &nbsp; / &nbsp; C39</small><h1>Can a learned sequence become one action?</h1>
+<p>Each small letter stands for a group discovered earlier. A turns a tile 90° clockwise and B reflects it left to right. Both learners get the same final success bit. Only one keeps the group boundaries.</p>
+<label>Seed <select id="seed"><option>0</option><option>1</option></select></label>
+<label>Cue <select id="cue"></select></label>
+<b id="target"></b></header>
+<section><h2>1 · Same exploration, two views</h2>
+<button id="attempt">Next trial</button> <label><input type="checkbox" checked id="reveal"> Reveal hidden span</label>
+<div id="strip" class="strip"></div><div>Flat sees <code id="raw"></code></div>
+<div class="line"><span id="index"></span><b id="feedback"></b></div>
+<small>The gold span is visible only to the simulator. It replaces those actions by the target to decide whether the predicted button is correct. Each action inside the span is a whole group.</small></section>
+<section><h2>2 · Which new action does each learner select?</h2><p>Green means the sequence has the intended effect, even if its length differs.</p>
+<div style="overflow:auto"><table><thead><tr><th>History</th><th>64</th><th>256</th><th>640</th><th>1,280</th></tr></thead>
+<tbody id="stages"></tbody></table></div><p id="result"></p>
+<small>Shuffled uses the same groups with the success bits randomly reassigned. The intended effect can have several valid sequences.</small></section>
+<section><h2>3 · Reuse the selected action in a new sequence</h2>
+<label>Order <select id="context"><option value="guC">New action → u → read</option><option value="wgC">w → new action → read</option><option value="gC">New action → read</option></select></label>
+<button id="next">Next tile</button> <label><input id="swap" type="checkbox"> Replace the first step</label>
+<div class="grids" id="grids"></div>
+<p id="detail"></p>
+<small>Compare the board just after the new action and the final button. Replacement swaps the first internal step's output for the next tile's. The expected answer then follows that tile.</small></section>
+<footer>The shared exploration schedule groups the original actions in exactly the way the simulator uses them. This favors the recursive learner. <a href="summary.json">All results</a></footer>
+<script>
+const data=DATA_ROWS, $=id=>document.getElementById(id);
+let trial=0,tile=0;
+for(const k of Object.keys(data[0].cues)) $('cue').add(new Option(k,k));
+$('cue').value='5';
+function board(name,values,description){
+  return '<div><strong>'+name+'</strong><div class="grid">'+
+     [...values].map(k=>'<i class="p'+k+'"></i>').join('')+'</div>'+description+'</div>';
+}
+function render(){
+  const row=data[$('seed').value], cue=row.cues[$('cue').value], path=row.trials[trial];
+  const start=cue.starts[trial], reveal=$('reveal').checked;
+  const expand=s=>[...s].map(k=>row.expansions[k]||k).join('');
+  const effect=s=>[...s].reduce((p,k)=>row.skills[k].map(j=>p[j]),Array.from({length:36},(_,i)=>i)).join(',');
+  const correct=s=>effect(s)===effect(cue.target);
+  const label={A:'Quarter turn',B:'Reflection',AA:'Half turn'};
+  $('target').textContent=label[cue.target]+' · '+cue.width+' calls';
+  $('strip').innerHTML=[...path].map((k,i)=>'<span class="'+
+    (reveal&&i>=start&&i<start+cue.width?'inside':'')+'">'+k+'<code>'+expand(k)+'</code></span>').join('');
+  $('raw').textContent=expand(path);
+  $('index').textContent='Trial '+(trial+1)+' of '+row.trials.length;
+  $('feedback').textContent=cue.hits[trial]?'Success · 1':'Miss · 0';
+  $('stages').innerHTML=['Recursive','Flat','Shuffled'].map(arm=>'<tr><th>'+arm+'</th>'+
+    Object.values(cue.snapshots).map(snap=>{
+      const s=snap[arm].winner;
+      return '<td class="'+(correct(s)?'right':'')+'" title="'+expand(s)+'">'+s+'</td>';
+    }).join('')+'</tr>').join('');
+  const rec=cue.tests.Recursive.winner, flat=cue.tests.Flat.winner;
+  $('result').textContent='Recursive chose '+rec+' ('+expand(rec)+'). Flat chose '+flat+'. '+
+     (correct(flat)?'Both act the same way.':'They have different effects on the tile.');
+  const ctx=$('context').value, swap=$('swap').checked;
+  const j=(tile+Number(swap))%row.tiles.length;
+  const button=arm=>cue.tests[arm][ctx][tile][swap?2:1];
+  $('grids').innerHTML=board('Start',row.tiles[tile],'Tile '+(tile+1))+
+    ['Recursive','Flat','Given'].map(arm=>board(arm,cue.tests[arm][ctx][j][0],
+      '<span class="'+(button(arm)===button('Given')?'right':'miss')+'">Button '+button(arm)+'</span>')).join('');
+  $('detail').textContent=(swap?'Donor tile '+(j+1)+' supplied the first result. ':'')+
+    'Given uses a correct sequence. '+(button('Flat')===button('Given')?
+      'Both learners match it.':'Only Recursive matches it.');
+}
+for(const id of ['seed','cue','reveal','swap','context']) $(id).onchange=render;
+$('next').onclick=()=>{tile=(tile+1)%data[0].tiles.length;render()};
+$('attempt').onclick=()=>{trial=(trial+1)%data[0].trials.length;render()};
+render();
+</script></html>

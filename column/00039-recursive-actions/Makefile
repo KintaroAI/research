@@ -7,5 +7,6 @@ test:
 	cd ../dev && $(PYTHON) -B -m unittest -v test_recursive_actions
 run: test
 	$(PYTHON) -B ../dev/recursive_actions.py --source "$(SOURCE)" --root "$(ROOT)" --out "$(OUT)"
+	$(PYTHON) -B ../dev/recursive_view.py "$(OUT)"
 verify:
 	$(PYTHON) -B ../dev/verify_recursive_actions.py --source "$(SOURCE)" --root "$(ROOT)" --out "$(OUT)"
