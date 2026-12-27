@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest (2026-12-27) · F00061 · Running. Launch a new local predictor every excerpt to test whether gaps in coverage caused missed switches. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest (2026-12-27) · F00062 · Running. Give each route a complete single-block Transformer. Compare both bank sizes on Shakespeare followed by stories. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 

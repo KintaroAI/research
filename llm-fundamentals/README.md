@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-27)** · 62 experiments through [00061](00061-all-phases/README.md). Running. Launch a new local predictor every excerpt to test whether gaps in coverage caused missed switches.
+**State (2026-12-27)** · 63 experiments through [00062](00062-private-transformers/README.md). Running. Give each route a complete single-block Transformer. Compare both bank sizes on Shakespeare followed by stories.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -234,6 +234,7 @@ pip install torch numpy
 | [00059-packed-branches](./00059-packed-branches/) | Complete | Under the same absolute limit the compact tree cost only 0.00870 extra bits per character. Both neural mixtures passed too. |
 | [00060-transition-alarm](./00060-transition-alarm/) | Complete | Temporary copies detected both original changes but missed 12 of 32 shifted changes. One excerpt could change the outcome. |
 | [00061-all-phases](./00061-all-phases/) | Running | Launch a new local predictor every excerpt to test whether gaps in coverage caused missed switches. |
+| [00062-private-transformers](./00062-private-transformers/) | Running | Give each route a complete single-block Transformer. Compare both bank sizes on Shakespeare followed by stories. |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 
