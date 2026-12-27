@@ -1,0 +1,63 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Independent language models · F00042</title>
+<style>
+*{box-sizing:border-box}body{max-width:1000px;margin:auto;padding:30px 4%;font:16px/1.52 system-ui,sans-serif;color:#193540;background:#f2f6f4}
+header{font:600 13px ui-monospace,monospace;letter-spacing:.05em;color:#156752}h1{font-size:clamp(30px,5vw,46px);letter-spacing:-.04em;line-height:1.1;margin:13px 0}h2{font-size:21px;margin:0}
+p{max-width:80ch;margin:9px 0 15px}section{background:white;border:1px solid #d5e0df;border-radius:15px;padding:20px;margin:15px 0}
+label,select{display:block;max-width:100%;font:600 14px system-ui,sans-serif;color:inherit}
+select{padding:6px;margin-top:4px;border:1px solid #9cb2ba;background:white;border-radius:6px}
+.controls{display:flex;flex-wrap:wrap;gap:14px}input{width:100%;accent-color:#207564}
+canvas{width:100%;height:184px;display:block;background:#f5f8f8;border-radius:5px}
+small{color:#4c636d}table{width:100%;font-size:15px;border-collapse:collapse;font-variant-numeric:tabular-nums}
+td,th{padding:7px;text-align:right;border-bottom:1px solid #dbe4df}td:first-child,th:first-child{text-align:left}tr.on{background:#e0f0e9}
+#finding{padding:12px 14px;background:#eaf3ef;border-radius:6px}b{color:#aa5113}strong{color:#176559}
+@media(max-width:580px){body{padding:15px 3%}section{padding:11px}td,th{padding:6px 2px;font-size:12px}}
+.tile{background:#e7f2ed;border-radius:10px;padding:12px;margin:12px 0}#suffix{font:700 24px ui-monospace,monospace;width:150px;border:1px solid #96aca7;padding:8px 13px;border-radius:6px;letter-spacing:.35em;color:#164638}canvas{height:210px}
+.bars{display:grid;gap:6px;grid-template-columns:100px 1fr 65px;font-size:14px;align-items:center}.bars div{border-radius:2px;height:14px;background:#e3e9ea}.bars span{display:block;height:100%;border-radius:2px;background:#16735e}.bars i{text-align:right;font-style:normal}
+@media(max-width:520px){td,th{font-size:11px}.bars{grid-template-columns:85px 1fr 56px}}
+</style><header>F00042 &nbsp; / &nbsp; INDEPENDENT PREDICTORS</header>
+<h1>How many examples does a tiny model get?</h1>
+<p>A small neural network predicts one character from the preceding eight. Try one network, 200 or 20,000. Only one predicts any given character. Each has 3,931 weights and biases and its own optimizer.</p>
+<section><h2>Find your predictor</h2>
+<p>Type four letters or spaces. Their order chooses the model. The 200-model setting groups each hundred smaller routes together. Every model sees the full eight characters when predicting.</p>
+<div class="controls">
+<label>Last four characters<br><input id="suffix" type="text" value="the " maxlength="4" autocomplete="off" autocapitalize="none" spellcheck="false"></label>
+<label>Models<select id="bank"><option value="1">1</option><option value="200">200</option><option value="20000" selected>20,000</option></select></label>
+</div><div class="tile" id="chosen" aria-live="polite"></div>
+<small id="near"></small></section>
+<section><h2>How much practice?</h2>
+<div class="controls"><label>Text<select id="source"><option value="S">Shakespeare</option><option value="G">TinyStories</option></select></label></div>
+<p id="about"></p><div class="bars" id="bands"></div><p id="overlap"></p>
+<small>These are positions routed to each network in one pass, including repeated words. Unused models are counted. Traffic describes the dispatch even for an arm that stopped early.</small></section>
+<section><h2>Does the first skill survive?</h2>
+<p>Compare held-out bits per character. Lower means better prediction. The training switches from Shakespeare (S) to TinyStories (G) after four passes.</p>
+<table><thead><tr><th>Models</th><th>First S</th><th>Final S</th><th>S loss</th><th>Final G</th></tr></thead><tbody id="results"></tbody></table>
+<p id="finding"></p>
+<div class="controls"><label>Checkpoint<select id="phase"><option value="start">Start</option><option value="S1">First pass on S</option><option value="S4" selected>Four passes on S</option><option value="G1">First pass on G</option><option value="G4">Four passes on G</option></select></label></div>
+<p id="state"></p><small>The count table predicts from the last four characters using cumulative counts with additive smoothing. The number of active neural weights is the same across all three neural runs. Total capacity and the number of optimizer steps per network differ.</small>
+</section>
+<script>
+const d=__DATA__,el=id=>document.getElementById(id),fmt=n=>n.toLocaleString('en-US'),num=x=>x===undefined?'—':x.toFixed(4),map=atob(d.map);
+function inspect(){
+ const s=el('suffix').value.toLowerCase(), n=+el('bank').value, bank=d.arms[n],t=el('phase').value, state=bank.checks[t];
+ if(!/^[ a-z]{4}$/.test(s)){el('chosen').textContent='Use exactly four English letters or spaces.';el('near').textContent=''}
+ else{
+  let idx=0;for(const ch of s)idx=idx*27+' abcdefghijklmnopqrstuvwxyz'.indexOf(ch);
+  const fine=map.charCodeAt(idx*2)+256*map.charCodeAt(idx*2+1), j=Math.floor(fine/(20000/n));
+  el('chosen').textContent='“'+s.replaceAll(' ','·')+'” → model '+fmt(j+1)+' of '+fmt(n)+'. Each pass sends it '+fmt(bank.traffic.S[j])+' Shakespeare and '+fmt(bank.traffic.G[j])+' story examples.';
+  el('near').textContent='The dot stands for a space. IDs start at one. These counts include all endings assigned to the same model.'+(bank.calls[t]?' This model has taken '+fmt(bank.calls[t][j])+' optimizer steps at the selected checkpoint.':'');
+ }
+ const k=el('source').value,a=bank.usage[k], bounds=[0,1,9,39,99,999,Infinity],labels=['None','1','2–9','10–39','40–99','100–999','1,000+'];
+ el('about').textContent=fmt(n)+' models · '+fmt(bank.params)+' total parameters. The median model gets '+fmt(a.median)+' examples here. The busiest gets '+fmt(a.max)+'.';
+ el('bands').innerHTML=bounds.map((v,j)=>{const count=bank.traffic[k].filter(x=>x<=v&&x>(bounds[j-1]??-1)).length;
+  return '<label>'+labels[j]+'</label><div><span style="width:'+100*count/n+'%"></span></div><i>'+fmt(count)+'</i>'}).join('');
+ el('overlap').textContent=fmt(bank.usage.overlap)+' models get at least one example from both sources.';
+ el('state').textContent=state?fmt(n)+' models at this point · S '+num(state.S)+' · G '+num(state.G):'This model bank stopped before this checkpoint.';
+}
+el('results').innerHTML=[...Object.keys(d.arms),'Counts'].map(n=>{
+ const r=n==='Counts'?d.counts:d.arms[n],a=r.checks.S4?.S,b=r.checks.G4?.S,c=r.checks.G4?.G;
+ return '<tr><td>'+(n==='Counts'?n:fmt(+n))+'</td>'+[a,b,b!==undefined?b-a:undefined,c].map(x=>'<td>'+num(x)+'</td>').join('')+'</tr>'
+}).join('');
+el('finding').textContent=(d.decision.passed?'Passed. ':d.decision.stopped?'Stopped early. ':'Missed a requirement. ')+'The larger bank must finish at least 0.05 better on Shakespeare while staying within 0.05 on both acquisition checks.';
+el('suffix').oninput=inspect;for(const x of ['bank','source','phase'])el(x).onchange=inspect;inspect();
+</script></html>

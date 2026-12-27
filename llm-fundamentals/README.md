@@ -214,7 +214,7 @@ pip install torch numpy
 | [00039-slow-return](./00039-slow-return/) | Complete | Reducing the saved model rate tenfold preserved both skills over two long returns. The pair beat always updating the live model by 0.037 bits per byte in both orders. |
 | [00040-short-returns](./00040-short-returns/) | Complete | The better predictor took over 98% of its own updates. Error routing beat random updates but both lost to freezing. |
 | [00041-small-steps](./00041-small-steps/) | Complete | Both models at 0.0001 passed on 32 visits in both orders, saving 0.128 and 0.133 bits per byte over the frozen pair. |
-| [00042-small-networks](./00042-small-networks/) | Running | Test one, 200 and 20,000 separate small neural language models, with one active per character. |
+| [00042-small-networks](./00042-small-networks/) | Complete | 20,000 private predictors beat 200 on final Shakespeare and stories. Simple suffix counts protected Shakespeare better. |
 | [00043-one-or-two](./00043-one-or-two/) | Running | Compare the learning pair against one low-rate learner from blocked or alternating pretraining. |
 | [00044-route-and-order](./00044-route-and-order/) | Running | Check whether the independent network result holds with reversed texts and different routing partitions. |
 | [00045-recruit-on-surprise](./00045-recruit-on-surprise/) | Running | Use a prediction alarm to form a second branch and start routing updates without waiting for new skill training. |
