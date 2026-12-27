@@ -46,6 +46,10 @@ Experiments follow the naming convention `NNNNN-short-descriptive-name` (5-digit
 
 ## Keeping the docs current
 
+Before completing or tagging each iteration, follow the shared
+[completion checklist](AGENTS.md#complete-a-research-iteration). It covers the toolbox,
+research tools, compact lessons and evidence checks for every topic and outcome.
+
 The READMEs, the notes and the CLAUDE.md files are part of the work. On 2026-11-25 the `visual-motor-agent` table was 45 experiments behind and this file described one topic of four. Update them in the same change as the work, without being asked:
 
 1. **A new experiment directory** (planned or running): add its row to the topic README's Progress table, with the status Planned or Running and what is being run.

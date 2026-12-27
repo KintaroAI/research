@@ -210,6 +210,7 @@ Each of these changed a report's headline at least once. The experiment named ha
   3. Its entry in the notes file of its line of work: options, tools, the result in short, pitfalls.
   4. A line in this file only if every session needs it.
   5. The root tables.
+  6. Before completion or tagging, follow the [completion checklist](../AGENTS.md#complete-a-research-iteration).
 
   Check that no row is missing: `ls -d [0-9]*/ | wc -l` and `grep -c '^| \[\?0' README.md` must be equal.
 - **After each experiment finishes:** commit the report, task, Makefile, figures, model and evaluation code, tests

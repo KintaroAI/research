@@ -18,7 +18,9 @@ Keep proposals for extra arms, seeds or changed criteria separate from the agree
 3. Keep logs, videos and checkpoints under `~/data/research/<topic>/` and small temporary files on
    local disk. Track progress against planned checkpoints and stop conditions. Check exit status,
    expected artifacts and independent scoring before declaring completion.
-4. Apply the topic review and write-up procedure. For visual motor, arrange independent code and
+4. Apply the topic review and write-up procedure. Before marking a result complete or tagging it,
+   follow the [shared checklist](../../../AGENTS.md#complete-a-research-iteration) and
+   [synthesis workflow](../research-synthesis/SKILL.md) for that iteration. For visual motor, arrange independent code and
    report readings and include the world-model video as applicable. The repository's standing
    commit, tag and push authorization covers finished experiments only. Verify the tagged model,
    evaluation and reproduction code against the run and check remote references after publishing.

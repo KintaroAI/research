@@ -5,6 +5,9 @@ description: Consolidate verified findings across KintaroAI reports, update the 
 
 # Preserve what the evidence changes
 
+At the end of every research iteration follow the [completion checklist](../../../AGENTS.md#complete-a-research-iteration)
+before the completion commit and tag, including for negative and inconclusive results.
+
 Start from the original experiment reports and any independent review. Separate evidence by task,
 training budget, test conditions and seed. Track when several reports reuse the same checkpoints.
 Keep planned work and in-progress readings distinct from completed results.

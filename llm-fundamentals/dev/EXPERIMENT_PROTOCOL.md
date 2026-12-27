@@ -53,6 +53,10 @@ Step-by-step workflow for running a reproducible experiment.
 
 ## Phase 3 — Finalize (after training)
 
+Before marking the result complete or tagging it, apply the shared
+[completion checklist](../../AGENTS.md#complete-a-research-iteration) to the verified write-up.
+Commit the toolbox and research tool updates with that result.
+
 11. **Finish the README.** Fill in Results, Analysis, and Conclusions. Set Status = Complete.
 
 12. **Verify the Makefile** reproduces the experiment end-to-end.

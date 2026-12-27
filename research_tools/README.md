@@ -89,6 +89,10 @@ shuffle the cue order at fixed brightness. This combination is a proposal.
 
 ## Maintaining the index
 
+Use the [completion checklist](../AGENTS.md#complete-a-research-iteration) for every finished iteration.
+A pre-existing reference can pass validation while its description still says the run is underway.
+Compare the lookup results and guidance with the final report before tagging.
+
 1. Cite a new report in the appropriate technique in [TOOLBOX.md](../TOOLBOX.md) and add its reference
    definition. Keep technique headings at level three under a problem category, between the worked
    examples and research priorities. Keep aliases for renamed concepts if useful.

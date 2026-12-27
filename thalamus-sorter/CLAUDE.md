@@ -7,6 +7,7 @@ Topographic map formation via temporal correlation — neurons that fire togethe
 - **`dev/`** — Active development (work here)
 - **`NNNNN-experiment-name/`** — Archived experiment snapshots with README documenting results
 - Experiments use `ts-NNNNN` naming. Latest · ts-00035 · Complete. Selecting the stronger match solved all clean trials. Refusal stopped 38 visible errors but declined 1,178 valid forecasts.
+- Before completing or tagging each iteration follow the [completion checklist](../AGENTS.md#complete-a-research-iteration).
 
 ## Setup & Run
 

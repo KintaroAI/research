@@ -32,6 +32,29 @@ instructions directly. The skills describe workflows and grant no additional per
 | Check a claim, experimental design or implementation | [research-review](.agents/skills/research-review/SKILL.md) |
 | Consolidate findings and update research memory | [research-synthesis](.agents/skills/research-synthesis/SKILL.md) |
 
+## Complete a research iteration
+
+Before marking **each** iteration complete or tagging it, follow the
+[research-synthesis skill](.agents/skills/research-synthesis/SKILL.md). Include negative,
+inconclusive, stopped and replication results. Apply these steps per report even in a parallel batch.
+Keep active work clearly provisional. Include the updates in the same change as the finished result.
+
+1. Link the report from the relevant method in [TOOLBOX.md](TOOLBOX.md), add its reference definition
+   and update coverage. Replace provisional text with the verified result, its strongest control
+   and its limit. For unnumbered investigations link the evidence where it changes the guidance.
+2. Review the affected [curated methods](research_tools/methods.json). Update reusable code,
+   compatibility, evidence, caveats, relationships and next tests where applicable. Check the
+   [compact lessons](research_tools/BRIEF.md) for changed advice or a new category. Keep one short
+   lesson per category. The [index guide](research_tools/README.md#maintaining-the-index) covers the formats.
+3. Update [open questions](OPEN_QUESTIONS.md), [decisions](DECISIONS.md) and
+   [Where to resume](REUSABLE_PREDICTORS.md#where-to-resume) as the findings warrant.
+4. From the root run `./research check` and `python3 -m unittest discover -s research_tools`.
+   Inspect `./research experiment ID`, `./research tool "method"`, `./research code ID` and
+   `./research brief --short` with the actual report ID and method. For unnumbered work use the
+   relevant method or search instead. Compare the returned advice and every mention of the new ID
+   in the guides to the report. Check for stale pending claims even when validation passes.
+   Resolve issues affecting the iteration before the final commit and tag.
+
 ## Find context as needed
 
 Use the [toolbox index](TOOLBOX.md#find-a-tool) to find methods, controls, negative results and original
