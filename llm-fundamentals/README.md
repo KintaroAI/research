@@ -238,7 +238,7 @@ pip install torch numpy
 | [00063-longer-comparison](./00063-longer-comparison/) | Complete | A 32-excerpt comparison detected all 46 shuffled changes. Both texts caused false alarms in document order. |
 | [00064-local-split](./00064-local-split/) | Running | Let the adjacent letters decide when one Transformer should split into two. |
 | [00065-try-the-model](./00065-try-the-model/) | Running | Test the packed tree and Transformers on independent short prompts with a fresh start on every row. |
-| [00066-delayed-check](./00066-delayed-check/) | Running | Require a second win on later excerpts before committing to a change in document order. |
+| [00066-delayed-check](./00066-delayed-check/) | Complete | Waiting rejected 4,388 of 4,432 early candidates. Both ordered tests failed. A repeated name triggered Shakespeare. |
 | [00067-second-opening](./00067-second-opening/) | Running | Challenge recruitment with fresh weights and the longest delay from the shuffled text tests. |
 | [00068-third-text](./00068-third-text/) | Running | Test whether the two specialists can absorb new stories and still predict both original texts. |
 

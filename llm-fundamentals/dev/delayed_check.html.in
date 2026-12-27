@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang=en>
+<meta charset=utf-8>
+<meta name=viewport content="width=device-width,initial-scale=1">
+<title>F00066 · Which winners lasted?</title>
+<style>
+:root{font:16px/1.44 system-ui,sans-serif;color:#152e3a;background:#f1f5f4;font-variant-numeric:tabular-nums;--gray:#4b6873;--teal:#006c64;--orange:#9a4619;--purple:#70619f;--line:#d9e4e3}
+*{box-sizing:border-box}body{margin:0}main{max-width:1120px;padding:25px 20px 50px;margin:auto}
+h1{font-size:clamp(27px,4vw,46px);letter-spacing:-.035em;line-height:1.12;margin:8px 0}
+h2{font-size:1.26rem;letter-spacing:-.01em;margin:24px 0 8px}p{color:var(--gray);margin:10px 0;max-width:95ch}small{color:var(--teal);letter-spacing:.1em;font-weight:bold}
+section,article{border-radius:14px;padding:15px;border:1px solid var(--line);background:white;min-width:0}
+section{margin:16px 0}label{display:flex;gap:8px;align-items:center;font-weight:600;font-size:.88rem}
+select,input,button{font:inherit;font-size:.88rem;font-weight:600;color:inherit;background:white;border:1px solid #b8c9ce;cursor:pointer;border-radius:8px;max-width:100%;padding:8px 10px}
+input[type=number]{width:84px}button:hover{background:#eef7f6}button.main{background:var(--teal);color:white;border-color:var(--teal)}
+button:disabled{opacity:.5}input[type=range]{width:100%;border:0;accent-color:var(--teal);padding:5px 0}
+.menu,.legend{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.legend{color:var(--gray);font-size:.88rem;gap:14px}.legend i{width:10px;height:10px;display:inline-block;border-radius:50%;margin-right:6px;background:var(--teal)}
+.legend i.s{background:#a1b0b7}.legend i.o{background:#bd642b}.legend i.p{background:var(--purple)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+article span,.note{font-size:.9rem;color:var(--gray)}article b{font-size:1.68rem;display:block;color:var(--teal)}
+#verdict{color:#7e3611;background:#ffecdb;border-radius:10px;padding:11px 14px;max-width:none}#where{background:#e2f0ef;padding:10px;border-radius:9px;max-width:none}
+canvas{width:100%;display:block;height:205px}#scatter{cursor:crosshair}
+#each{height:230px}.phases{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:15px 12px 4px 47px;gap:4px;font-size:.9rem;text-align:center}
+.phases div{background:#e5f4ee;padding:7px 4px;border-radius:7px;font-weight:600}.phases div:nth-child(2){background:#edf1f3}.phases div:nth-child(3){background:#f0ebfb}
+.phases span{display:block;font-weight:400}.scroll{overflow:auto}table{width:100%;text-align:right;background:white;border-collapse:collapse;white-space:nowrap;font-size:.93rem}
+td,th{padding:9px 11px;border-bottom:1px solid var(--line)}th{background:#e6edec;font-size:.87rem}
+td:first-child,th:first-child{text-align:left}td.em{color:var(--teal);font-weight:bold}td.bad{color:var(--orange);font-weight:bold}
+details{margin:18px 0}summary{font-weight:700;cursor:pointer;color:var(--teal)}.sub{margin-left:auto}.sub select{padding:6px}
+@media(max-width:720px){main{padding:17px 12px 48px}.grid{grid-template-columns:1fr;gap:6px}article{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 11px}article b{font-size:1.2rem}article span{font-size:.8rem;text-align:right}.sub{margin:0}.phases{font-size:.78rem;margin-left:38px;margin-right:6px}section{padding:11px}.menu{gap:6px}.legend{font-size:.8rem;gap:8px}button,label,select{font-size:.82rem}}
+@media(max-width:400px){article{display:grid;grid-template-columns:1fr 1fr}article b{text-align:right}article span{grid-column:1/-1;text-align:left}}
+@media(max-width:660px){.scroll:before{content:"Swipe or scroll to see all columns";display:block;font-size:.78rem;color:var(--gray);padding:4px 0}}
+[hidden]{display:none!important}
+</style>
+<main>
+<small>F00066 &nbsp; / &nbsp; EARLY ALARMS &nbsp; / &nbsp; ORDERED TEXT</small>
+<h1>Which winning predictions lasted?</h1>
+<p>A copy can beat the stable predictor by learning a short passage. Freeze both after 32 excerpts, skip 32, then compare them on 32 unseen excerpts. A second win by more than 64 bits confirms the alarm.</p>
+<div class=menu><label>Direction<select id=order></select></label></div>
+<p id=verdict></p>
+<div id=totals class=grid></div>
+<section>
+<div class=menu><strong>Each qualifying copy</strong><label class=sub>Show<select id=zoom><option>Whole stream</option><option>Close to the change</option></select></label></div>
+<canvas id=scatter></canvas>
+<div class=legend><span><i class=s></i>Rejected</span><span><i class=o></i>Confirmed before change</span><span><i class=p></i>Started before, confirmed after</span><span><i></i>Started after change</span></div>
+<p class=note>Each dot is a completed 32-row check. The horizontal axis is the copy’s first row. The vertical axis is bits saved in that check. Click a dot to inspect it. The source changes after 6,144 rows. Pending checks appear in the selector below.</p>
+</section>
+<h2>Follow one copy</h2>
+<section>
+<div class=menu>
+<button id=initial>Original alarm</button><button id=fired>First confirmation</button><button id=peak>Best early check</button><button id=late>First late alarm</button><button id=fresh>First new copy</button><button id=pending>Last candidate</button>
+</div>
+<div class=menu style="margin-top:12px"><label>Candidate<input type=number id=index min=1></label><span id=amount></span><button id=prev>Previous</button><button id=next>Next</button></div>
+<input type=range id=slide min=1 aria-label="Candidate by birth order">
+<div id=where></div>
+<div id=phases class=phases></div>
+<canvas id=each></canvas>
+<div class=legend><span><i></i>Learning gain</span><span><i class=p></i>Frozen gain from zero</span><span>Horizontal line · 64 bits</span><span>Vertical line · change, if visible</span></div>
+<p class=note id=detail></p>
+<div id=attribution>
+<div class=scroll><table><thead><tr><th>Transition</th><th>Occurrences</th><th>Slow probability</th><th>Copy probability</th><th>Bits saved</th></tr></thead><tbody id=parts></tbody></table></div>
+<p class=note>The largest positive and negative contributions to the frozen score so far. Each transition counts once per occurrence in the check. A dot marks a space.</p>
+</div>
+</section>
+<h2>When did the qualifying copies start?</h2>
+<div class=scroll><table><thead><tr><th>Group</th><th>Qualified</th><th>Rejected</th><th>Confirmed</th><th>Pending</th></tr></thead><tbody id=table></tbody></table></div>
+<p>Each copy counts once even if it crossed 64 bits more than once. The first two rows follow the same early copies at two times. Mixed copies started on familiar text but first crossed after the change. New copies started after the change. Only 33 new start positions can complete a full check by the end.</p>
+<details><summary>How the test works</summary>
+<p>The base detector from F00063 keeps one stable table and up to 32 fast copies. Each learns adjacent character transitions in 129-character excerpts. No table receives a text label. The two frozen tables are snapshots taken after the last learning row for that copy. The live predictor and other copies keep learning during the gap and the check.</p>
+<p>The decision uses the first confirmation only. It must come after the change from a copy born on the new text. Later checks are shown for diagnosis. The ordered stage failed, so no shuffled follow-up ran. These overlapping windows share much of their evidence.</p>
+</details>
+</main>
+<script>
+const data=/*DATA*/;
+const $=id=>document.getElementById(id),fmt=x=>x.toFixed(2),num=x=>x.toLocaleString('en-US'),pct=x=>(x*100).toFixed(2)+'%';
+const labels={SG:'Shakespeare → TinyStories',GS:'TinyStories → Shakespeare'},boundary=6144;
+let result,list,current,spots=[];
+function card(name,n,text){return '<article><strong>'+name+'</strong><b>'+num(n)+'</b><span>'+text+'</span></article>'}
+function cells(id,values,em=-1,ok=true){
+ const tr=document.createElement('tr');
+ values.forEach((v,i)=>{const td=document.createElement('td');td.textContent=v;if(i===em)td.className=ok?'em':'bad';tr.append(td)});
+ $(id).append(tr)
+}
+function axes(id,xmin,xmax,ymin,ymax){
+ const c=$(id),w=c.clientWidth,h=c.clientHeight,dpr=window.devicePixelRatio||1;c.width=Math.round(w*dpr);c.height=Math.round(h*dpr);
+ const ctx=c.getContext('2d');ctx.scale(dpr,dpr);
+ const z=45,e=w-13,top=16,b=h-28;
+ const low=Math.floor(Math.min(ymin,-10)/50)*50,high=Math.ceil(Math.max(100,ymax)/50)*50;
+ const x=v=>z+(e-z)*(v-xmin)/(xmax-xmin),y=v=>b-(v-low)*(b-top)/(high-low);
+ function line(x1,y1,x2,y2,tint,width=1){ctx.strokeStyle=tint;ctx.lineWidth=width;ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke()}
+ function dot(u,v,r,tint){ctx.fillStyle=tint;ctx.beginPath();ctx.arc(u,v,r,0,Math.PI*2);ctx.fill()}
+ ctx.font='12px system-ui';ctx.textBaseline='middle';ctx.textAlign='right';
+ for(const val of [low,0,64,high]){
+  line(z,y(val),e,y(val),val===64?'#b25023':'#cadae0');
+  const near64=val!==64&&Math.abs(y(64)-y(val))<13;
+  if(!near64&&(val!==0||Math.abs(y(0)-y(low))>=13)){ctx.fillStyle=val===64?'#964519':'#506573';ctx.fillText(String(val),z-5,y(val))}
+ }
+ for(const point of [xmin,Math.floor((xmin+xmax)/2),xmax]){
+  ctx.textAlign=point===xmin?'left':point===xmax?'right':'center';ctx.fillStyle='#506573';ctx.fillText(num(point),x(point),b+16)
+ }
+ if(xmin<=boundary&&xmax>boundary){ctx.setLineDash([4,4]);line(x(boundary+.5),top,x(boundary+.5),b,'#3b5267',1.5);ctx.setLineDash([])}
+ return {ctx,x,y,line,dot,top,b}
+}
+function scatter(){
+ const start=$('zoom').selectedIndex?6020:129;
+ const pairs=list.map((r,i)=>[r,i]).filter(([r])=>r.transfer!==null&&r.birth>=start),values=pairs.map(([q])=>q.transfer);
+ const {x,y,dot,ctx}=axes('scatter',start,6272,Math.min(0,...values),Math.max(80,...values));
+ spots=[];
+ for(const [q,i] of pairs){
+  const u=x(q.birth),v=y(q.transfer),color=q.status==='rejected'?'#9aabb3':q.deadline<=boundary?'#c26524':q.birth<=boundary?'#7657a7':'#006d65';
+  dot(u,v,q.status==='rejected'?1.65:3,color);spots.push([u,v,i])
+ }
+ const c=list[current];if(c&&c.birth>=start&&c.transfer!==null){ctx.beginPath();ctx.arc(x(c.birth),y(c.transfer),6,0,Math.PI*2);ctx.lineWidth=2;ctx.strokeStyle='#0e2b3c';ctx.stroke()}
+}
+function graph(r){
+ const v=r.learn.concat(r.test),{x,y,dot,line,ctx,top,b}=axes('each',r.birth,r.deadline,Math.min(...v),Math.max(...v));
+ ctx.fillStyle='rgba(136,157,167,.12)';ctx.fillRect(x(r.freeze+.5),top,x(r.test_start-.5)-x(r.freeze+.5),b-top);
+ for(const [series,start,color] of [[r.learn,r.birth,'#006d65'],[r.test,r.test_start,'#70619f']]){
+  series.forEach((v,i)=>{if(i)line(x(start+i-1),y(series[i-1]),x(start+i),y(v),color,2.4);dot(x(start+i),y(v),1.9,color)});
+ }
+ dot(x(r.crossing),y(r.learn[r.age_at_crossing-1]),4,'#be5f20');
+ if(r.transfer!==null)dot(x(r.deadline),y(r.transfer),4,r.status==='confirmed'?'#006d65':'#be5f20')
+}
+function draw(){
+ const c=list[current];$('index').value=current+1;$('slide').value=current+1;
+ for(const button of document.querySelectorAll('[data-copy]'))button.classList.toggle('main',+button.dataset.copy===current);
+ $('prev').disabled=current===0;$('next').disabled=current===list.length-1;
+ $('where').textContent='Born on '+num(c.birth)+' · crossed on '+num(c.crossing)+' · '+(c.status==='pending'?'Pending when the stream ends at 6,272':c.status==='confirmed'?'Confirmed on '+num(c.deadline)+' with '+fmt(c.transfer)+' bits':'Rejected on '+num(c.deadline)+' with '+fmt(c.transfer)+' bits');
+ $('phases').innerHTML=[['Learn',c.birth,c.freeze],['Gap',c.freeze+1,c.test_start-1],['Check',c.test_start,c.deadline]].map(([s,u,v])=>'<div>'+s+'<span>'+num(u)+'–'+num(v)+'</span></div>').join('');
+ $('detail').textContent='First gain above 64 at age '+c.age_at_crossing+'. Learning peak '+fmt(c.peak)+' bits. '+(c.last===null?'Still learning at the end. ':'At freeze '+fmt(c.last)+' bits. ')+(c.length?'Checked '+c.length+' of 32 unseen excerpts.':'No check rows observed yet.');
+ $('attribution').hidden=!c.parts;$('parts').replaceChildren();
+ for(const q of c.parts||[])cells('parts',[q.pair.replaceAll(' ','·').split('').join(' → '),q.count,pct(q.slow),pct(q.fast),fmt(q.bits)],4,q.bits>0);
+ graph(c);scatter()
+}
+function show(i){
+ current=Math.max(0,Math.min(list.length-1,Math.floor(i)));
+ $('zoom').selectedIndex=list[current].birth>=6020?1:0;draw()
+}
+function choose(){
+ result=data.cases[$('order').value];list=result.candidates;
+ const early=result.early_at_boundary;
+ $('index').max=list.length;$('slide').max=list.length;$('amount').textContent='of '+num(list.length);
+ $('totals').innerHTML=card('Early candidates',early.crossed,'Crossed during the first text')+card('Rejected by change',early.rejected,num(early.pending)+' pending at the change')+card('Early confirmations',early.confirmed,'The required count was zero');
+ const first=list.find(q=>q.deadline===result.first);
+ $('verdict').textContent=result.reason==='premature'?'False alarm on row '+result.first+'. The copy still beat the slow table after a gap, inside the same source.':result.reason==='late_false'?'First alarm on new row '+result.delay+'. Timing alone passed. The copy began '+(6145-first.birth)+' rows before the change, so it failed the origin check.':'No qualifying confirmation.';
+ $('table').replaceChildren();
+ for(const [name,x] of [['Early · at change',early],['Early · at end',result.early_at_end],['Mixed · at end',result.mixed],['New · at end',result.new]]){
+  cells('table',[name,...['crossed','rejected','confirmed','pending'].map(k=>num(x[k]))]);
+ }
+ const original=list.filter(q=>q.crossing===result.instant).sort((x,y)=>y.learn[y.age_at_crossing-1]-x.learn[x.age_at_crossing-1])[0];
+ const best=list.filter(q=>q.deadline<=6144).sort((x,y)=>y.transfer-x.transfer)[0];
+ for(const [key,c] of [['initial',original],['fired',first],['peak',best],['late',list.find(q=>q.deadline===result.first_late_false)],['fresh',list.find(q=>q.birth>6144)],['pending',list.at(-1)]]){
+  $(key).disabled=!c;$(key).dataset.copy=list.indexOf(c);$(key).onclick=()=>show(list.indexOf(c));
+ }
+ show(Math.max(0,list.indexOf(first)))
+}
+for(const tag of Object.keys(data.cases))$('order').add(new Option(labels[tag.split('-')[1]],tag));
+$('order').onchange=choose;$('zoom').onchange=scatter;
+$('slide').oninput=()=>show(+$('slide').value-1);$('index').onchange=()=>show(+$('index').value-1);
+$('prev').onclick=()=>show(current-1);$('next').onclick=()=>show(current+1);
+$('scatter').onclick=event=>{
+ const bounds=$('scatter').getBoundingClientRect(),x=event.clientX-bounds.left,y=event.clientY-bounds.top;
+ let winning=-1,best=Infinity;for(const [u,v,i] of spots){const cost=(x-u)**2+(y-v)**2;if(cost<best){best=cost;winning=i}}
+ if(winning>=0){current=winning;draw()}
+};
+choose();window.onresize=draw;document.body.dataset.ready='yes';
+</script>
+</html>
