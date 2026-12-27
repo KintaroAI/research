@@ -1,5 +1,6 @@
 # column
 
+**Current · 2026-12-27** · [c/00018](00018-trace-saturation/README.md) · Running. Does counting a cue pair only once protect the selector against timing bias?
 Self-organizing competitive categorization cell — a cortical minicolumn model.
 
 ## What
@@ -257,6 +258,7 @@ Pure CPU, PyTorch. ~5,000 steps/s for instantaneous and streaming.
 | 00015 | Recurrent ring | Negative result: feedback loop amplifies errors, single cell wins |
 | 00016 | Receptive fields | RF 8×4→4 gets 0.993 vs single 0.500 on 32D conjunctions; fragile configs |
 | [00017](00017-order-branches/README.md) | Order-selected branches | Complete · Both rules stayed intact while timing bias drove joint accuracy to zero. Balanced cue timings restored 100% on all 106 timings. |
+| [00018](00018-trace-saturation/README.md) | Saturating the trace | Running · Does counting a cue pair only once protect the selector against timing bias? |
 
 ## Repository structure
 
