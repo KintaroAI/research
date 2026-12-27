@@ -256,6 +256,7 @@ Pure CPU, PyTorch. ~5,000 steps/s for instantaneous and streaming.
 | 00014 | Multi-scale temporal | Two decay rates (0.3 + 0.98) give 2.4x NMI over best single scale |
 | 00015 | Recurrent ring | Negative result: feedback loop amplifies errors, single cell wins |
 | 00016 | Receptive fields | RF 8×4→4 gets 0.993 vs single 0.500 on 32D conjunctions; fragile configs |
+| [00017](00017-order-branches/README.md) | Order-selected branches | Running · Can a short cue sequence select between two contradictory local rules without replay? |
 
 ## Repository structure
 

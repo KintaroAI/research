@@ -1,5 +1,6 @@
 # Column
 
+Latest check (2026-12-27) · c/00017 · Running. Can a short cue sequence select between two contradictory local rules without replay?
 Self-organizing competitive categorization cell — a cortical minicolumn model.
 
 ## Repository Structure
