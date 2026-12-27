@@ -251,7 +251,7 @@ pip install torch numpy
 | [00076-split-trees](./00076-split-trees/) | Complete | Under the same 3.88 MB limit, a detected split beat pooled counts by 0.048–0.053 bits per character. Equal voting still won short visits. |
 | [00077-hidden-context](./00077-hidden-context/) | Complete | Tracking possible switch times saved 0.219–0.223 bits per character on short visits. Most of the gain came immediately after a switch. |
 | [00078-slower-average](./00078-slower-average/) | Planned | Lengthen the opening average from 32 to 128 updates to cover the delay in document order. |
-| [00079-word-boundaries](./00079-word-boundaries/) | Running | Move every switch to a word boundary and test whether the benefit survives without broken words. |
+| [00079-word-boundaries](./00079-word-boundaries/) | Complete | Keeping words intact reversed the benefit of tracking context length. On short visits it cost 0.029–0.030 extra bits per character. |
 | [00080-pair-alarm](./00080-pair-alarm/) | Complete | Both alarms detected swapped vowels by excerpt three. Both also fired once on a familiar Shakespeare return. |
 | [00081-third-branch](./00081-third-branch/) | Running | Only grow when neither learner predicts well for several consecutive excerpts. Test useful transfer and conflicting spellings. |
 | [00082-copy-window](./00082-copy-window/) | Planned | Choose the parent by its last four forecasts instead of one and check whether the new branch takes over. |
