@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-27)** · 45 experiments through [00044](00044-route-and-order/README.md). Running. Check whether the independent network result holds with reversed texts and different routing partitions.
+**State (2026-12-27)** · 46 experiments through [00045](00045-recruit-on-surprise/README.md). Running. Use a prediction alarm to form a second branch and start routing updates without waiting for new skill training.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -217,6 +217,7 @@ pip install torch numpy
 | [00042-small-networks](./00042-small-networks/) | Running | Test one, 200 and 20,000 separate small neural language models, with one active per character. |
 | [00043-one-or-two](./00043-one-or-two/) | Running | Compare the learning pair against one low-rate learner from blocked or alternating pretraining. |
 | [00044-route-and-order](./00044-route-and-order/) | Running | Check whether the independent network result holds with reversed texts and different routing partitions. |
+| [00045-recruit-on-surprise](./00045-recruit-on-surprise/) | Running | Use a prediction alarm to form a second branch and start routing updates without waiting for new skill training. |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 
