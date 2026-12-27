@@ -270,8 +270,8 @@ pip install torch numpy
 | [00095-dream-order](./00095-dream-order/) | Complete | Generated passages caught all eight large losses in both draws. Shuffling the same letters and spaces missed all eight. Smaller losses remain hard to classify. |
 | [00096-early-branch](./00096-early-branch/) | Complete | Seed 2701, both orders and 512 excerpts. Forking at excerpt 16 held old costs below 0.007 on all four spelling changes. At 80 all four missed 0.03. The temporary policy also kept excess capacity on ordinary stories. |
 | [00097-branch-size](./00097-branch-size/) | Complete | Seed 2701, both orders, 512 excerpts each. The 729-weight map trailed the full copy on i/o by 0.02539 and 0.07298 bits per character. Only full passed both orders on all three streams. |
-| [00098-rolling-backup](./00098-rolling-backup/) | Planned | Judge backups after 32 updates on fresh returns and measure discarded learning. |
-| [00099-lock-map](./00099-lock-map/) | Planned | Lock the learned letter translation and separate it from adaptation to new stories. |
+| [00098-rolling-backup](./00098-rolling-backup/) | Running | Judge backups after 32 updates on fresh returns and measure discarded learning. |
+| [00099-lock-map](./00099-lock-map/) | Running | Lock the learned letter translation and separate it from adaptation to new stories. |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 

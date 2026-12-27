@@ -1337,6 +1337,7 @@ learned the i/o exchange by the 128-update check in both orders. At 512, its gap
 Reversing each word left even the best smaller branch at least 0.6785 behind. Both originals stayed
 frozen and the training assignment was supplied. The long retention tests were too easy to
 distinguish the branches. Measure the first real return separately.
+[F99] is testing a lock on the learned translation with and without private vectors.
 
 ### Starting a second learner from a moving average
 
@@ -1394,6 +1395,7 @@ At the later fork the parent itself had already drifted. The surprise gate caugh
 and missed both i/o changes. The decision at 128 kept excess capacity on plain stories.
 Compare against a decision using the copy's recent incoming advantage alone. Score before
 return practice and check that changing the number of router slots does not decide the outcome.
+[F98] is testing this decision against a dormant checkpoint on fresh returns.
 
 ### Refusing poor matches and reserving a spare
 
@@ -1708,7 +1710,7 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-27 the toolbox links all **647 numbered reports**. The 102 recent records include replications,
+As of 2026-12-27 the toolbox links all **649 numbered reports**. The 104 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
@@ -1716,7 +1718,7 @@ used open tests and left the closed exam sealed.
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
 | Columns | 31 | [C17]–[C31] | Includes the earlier [C1]–[C16] baselines |
-| LLM fundamentals | 98 | [F22]–[F97] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
+| LLM fundamentals | 100 | [F22]–[F99] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 484 | [V482]–[V485] | Skips 00048 |
 
 A link under *Related* points to a variant, baseline, diagnostic or implementation in the same family. Some earlier
@@ -1890,6 +1892,8 @@ Run `./research check` after editing.
 [F95]: llm-fundamentals/00095-dream-order/README.md
 [F96]: llm-fundamentals/00096-early-branch/README.md
 [F97]: llm-fundamentals/00097-branch-size/README.md
+[F98]: llm-fundamentals/00098-rolling-backup/README.md
+[F99]: llm-fundamentals/00099-lock-map/README.md
 
 [V1]: visual-motor-agent/00001-pixel-agent-and-babbling/README.md
 [V2]: visual-motor-agent/00002-acting-without-reward/README.md

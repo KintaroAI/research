@@ -19,7 +19,9 @@ copy’s incoming advantage alone at 32 identified 10/10 useful backups with 0/8
 Those forks share one returning passage. [F97](llm-fundamentals/00097-branch-size/README.md)
 learned the i/o permutation by 128, yet its small map met the 512-update target in just one order.
 
-**Next proposed test** · Compare the incoming-only decision at 32 against the generated exam
+**Running** · [F98](llm-fundamentals/00098-rolling-backup/README.md) on the RTX 3090
+and [F99](llm-fundamentals/00099-lock-map/README.md) on the RTX 4090. Audit both before drawing
+conclusions. F98 stages the raw scores in `/tmp/f98-run`. Compare the incoming-only decision at 32 against the generated exam
 and a stored checkpoint on fresh returns. Vary change timing relative to the save schedule.
 Include a shift that is easy to learn without forgetting. Track what early release sacrifices.
 For the parallel capacity follow-up, test discrete translation separately from domain adaptation.
