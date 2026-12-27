@@ -58,7 +58,7 @@ The story-only cases were diagnostics outside the pass decision.
 
 ## What this establishes
 
-A detector needs several thousand bytes here. Three updates mean 6,144 targets.
+Alarms triggered after 2,048 to 6,144 new targets at this batch size.
 The detector saw homogeneous batches, abrupt changes and one seed. In particular the
 switch happened at a multiple of the snapshot interval. No experiment yet shows similar
 protection during gradual drift, frequent returns or smaller groups of observations.

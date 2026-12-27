@@ -1,0 +1,47 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A slow copy · F00036</title>
+<style>
+*{box-sizing:border-box}body{max-width:1000px;margin:auto;padding:30px 4%;font:16px/1.52 system-ui,sans-serif;color:#193540;background:#f2f6f4}
+header{font:600 13px ui-monospace,monospace;letter-spacing:.05em;color:#156752}h1{font-size:clamp(30px,5vw,46px);letter-spacing:-.04em;line-height:1.1;margin:13px 0}h2{font-size:21px;margin:0}
+p{max-width:80ch;margin:9px 0 15px}section{background:white;border:1px solid #d5e0df;border-radius:15px;padding:20px;margin:15px 0}
+label,select{display:block;max-width:100%;font:600 14px system-ui,sans-serif;color:inherit}
+select{padding:6px;margin-top:4px;border:1px solid #9cb2ba;background:white;border-radius:6px}
+.controls{display:flex;flex-wrap:wrap;gap:14px}input{width:100%;accent-color:#207564}
+canvas{width:100%;height:184px;display:block;background:#f5f8f8;border-radius:5px}
+small{color:#4c636d}table{width:100%;font-size:15px;border-collapse:collapse;font-variant-numeric:tabular-nums}
+td,th{padding:7px;text-align:right;border-bottom:1px solid #dbe4df}td:first-child,th:first-child{text-align:left}tr.on{background:#e0f0e9}
+#finding{padding:12px 14px;background:#eaf3ef;border-radius:6px}b{color:#aa5113}strong{color:#176559}
+@media(max-width:580px){body{padding:15px 3%}section{padding:11px}td,th{padding:6px 2px;font-size:12px}}
+#bar{height:16px;background:#dde9e6;border-radius:4px;overflow:hidden}#bar div{height:100%;background:#156752}
+</style><header>F00036 &nbsp; / &nbsp; MEMORY</header>
+<h1>How quickly should a memory change?</h1>
+<p>One model learns from each new batch. A second follows slowly, then freezes when prediction errors rise. During testing, both predict. The better each has done on recent bytes, the more its prediction counts.</p>
+<section><h2>What is in the slow copy?</h2>
+<p>The copy moves 2.14% toward the current model every update. After 32 updates, half the weight comes from the more recent models.</p>
+<label for="age" id="caption"></label>
+<input type="range" min="0" max="256" value="3" id="age"><div id="bar"><div id="previous"></div></div>
+<p id="portion"></p><small>This is the mixing fraction in parameter space. Predictive accuracy can change at a different rate.</small></section>
+<section><h2>Did a skill survive?</h2>
+<p>Compare with a second model saved at the exact change. The table gives the biggest extra cost on either source across both test orders. A negative cost means improvement. Lower is better.</p>
+<label>Alarm<select id="which"><option value="raw">Prediction error</option><option value="excess">Error minus expected uncertainty</option></select></label>
+<table><thead><tr><th>Order</th><th>Delay</th><th>Periodic</th><th>Slow copy</th></tr></thead><tbody id="rows"></tbody></table>
+<p id="finding"></p>
+<small>S is Shakespeare. G and H are GPT-4 and GPT-3.5 stories. A dash means no alarm, so only the final model could be used. The first two rows count for the decision. Their limit is 0.03 bits per byte. Story-only switches are diagnostic.</small></section>
+<script>
+const data=__DATA__, el=id=>document.getElementById(id);
+function fraction(){
+ const age=+el('age').value,old=100*Math.pow(1-data.rate,age);
+ el('caption').textContent=age+' updates after a switch';
+ el('previous').style.width=old+'%';
+ el('portion').textContent=old.toFixed(2)+'% from the average just before the switch · '+(100-old).toFixed(2)+'% from the new updates.';
+}
+function update(){
+ const name=el('which').value,r=data.decisions[name];
+ el('rows').innerHTML=['SG','GS','GH','HG'].map((k,i)=>{
+  const a=data.arms[k][name];
+  return '<tr class="'+(i<2?'on':'')+'"><td>'+k.split('').join(' → ')+'</td><td>'+(a.step?a.step-2048:'—')+'</td><td>'+a.periodic.toFixed(5)+'</td><td>'+a.worst_cost.toFixed(5)+'</td></tr>'
+ }).join('');
+ el('finding').textContent=(r.passed?'Passed. ':'Missed the limit. ')+(r.quiet?'All three uninterrupted streams stayed quiet. ':'At least one false alarm. ')+(r.timely?'Both changes involving Shakespeare were detected within eight updates.':'A Shakespeare change was late or missed.');
+}
+el('age').oninput=fraction; el('which').onchange=update; fraction();update();
+</script></html>

@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-27)** · 37 experiments through [00036](00036-average-on-alarm/README.md). Running. Can a moving average preserve better predictions when the input changes?
+**State (2026-12-27)** · 37 experiments through [00036](00036-average-on-alarm/README.md). Complete. A 32-update moving average beat an exact switch snapshot on both Shakespeare changes. Repeat visits remain untested.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -208,7 +208,7 @@ pip install torch numpy
 | [00033-matched-writing](./00033-matched-writing/) | Complete | Joint training beat separate specialists in both long-visit tests after removing formatting cues. |
 | [00034-blocks](./00034-blocks/) | Complete | In long training blocks the older skill deteriorated by 0.68–0.71 BPB for Shakespeare and stories. A saved snapshot helped in both directions. |
 | [00035-memory-alarm](./00035-memory-alarm/) | Complete | Both alarms caught the two Shakespeare switches in one to three updates. The periodic copy missed the quality limit by 0.0054 bits per byte. |
-| [00036-average-on-alarm](./00036-average-on-alarm/) | Running | Can a moving average preserve better predictions when the input changes? |
+| [00036-average-on-alarm](./00036-average-on-alarm/) | Complete | A 32-update moving average beat an exact switch snapshot on both Shakespeare changes. Repeat visits remain untested. |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 
