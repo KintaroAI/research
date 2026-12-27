@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>F00046 · When eight letters disagree</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#132634;--blue:#125b9e;--gold:#a5481e;--light:#e4e8e9;--muted:#526777}
+body{margin:0;background:#f4f4ef;color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+main{margin:30px auto;max-width:1080px;padding:0 20px}
+h1,h2,p{margin:0 0 .65rem}
+h1{font:normal clamp(2.1rem,6vw,3.5rem)/1.05 Georgia,serif;letter-spacing:-.04em}
+h2{font-size:1.25rem;line-height:1.3}
+small,.muted{font-size:.88rem;color:var(--muted)}
+.eyebrow{font-size:.76rem;letter-spacing:.15em;font-weight:750;color:var(--blue);text-transform:uppercase}
+section{background:white;border:1px solid #d9ddde;border-radius:14px;padding:19px;margin-top:14px;min-width:0}
+button,select{font:inherit;padding:8px 12px;border-radius:8px;border:1px solid #c0cbd0;background:white;cursor:pointer;color:var(--ink);max-width:100%}
+button[aria-pressed=true]{color:white;background:var(--ink);border-color:var(--ink)}
+nav,.choose,.legend{display:flex;flex-wrap:wrap;align-items:center;gap:.45rem .7rem}
+nav{margin:1em 0 .5em}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.value{font:600 2rem/1.3 system-ui;font-variant-numeric:tabular-nums}
+.pair{color:var(--blue)}
+.hybrid{color:var(--gold)}
+.legend{font-size:.92em;margin-top:.75rem}
+.legend b:before{content:'';display:inline-block;width:18px;height:3px;margin-right:5px;background:currentColor;vertical-align:middle}
+#plot{width:100%;display:block;cursor:crosshair;touch-action:pan-y}
+input{width:100%;margin:0;accent-color:var(--blue)}
+.read{background:#f1f5f7;margin:.6rem 0 0;border-radius:8px;padding:.75em;display:flex;gap:1em;align-items:center;flex-wrap:wrap}
+code{font-size:1.25rem;white-space:pre;color:var(--ink)}
+mark{color:#fff;background:var(--ink);padding:2px 4px;border-radius:2px}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:.88rem;font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+td,th{border-bottom:1px solid var(--light);padding:7px 9px}
+th:first-child,td:first-child{text-align:left;padding-left:0}
+.hi{background:#e9f3f7}
+.adv{display:grid;grid-template-columns:6.5em auto 5em;gap:6px;font-size:.87em;align-items:center;font-variant-numeric:tabular-nums;margin:.4rem 0}
+.track{background:linear-gradient(to right,#eef2f3 49.8%,#556a78 49.8%,#556a78 50.2%,#eef2f3 50.2%);height:18px;position:relative}
+.bar{position:absolute;height:100%}
+footer{margin:1rem 0}
+@media(max-width:700px){.grid{grid-template-columns:100%;gap:0}main{padding:0 10px;margin:16px auto}section{padding:12px}body{font-size:15px}button,select{padding:7px 8px}nav{display:grid;grid-template-columns:1fr 1fr}.read{gap:.3em}.adv{grid-template-columns:5.7em auto 4.5em}}
+</style>
+<main>
+<p class="eyebrow">F00046 · Frozen models · Open probes</p>
+<h1>When eight letters disagree</h1>
+<p>After learning Shakespeare, a bank of 20,000 tiny predictors learned TinyStories. Can earlier mistakes tell it when to use the old predictions?</p>
+<small>Choose the visit scale in characters and which source comes first. Actual visit lengths vary.</small>
+<nav id="choices" aria-label="Visit scale and first source"></nav>
+<div class="grid">
+<section>
+<div class="eyebrow">Conflict test · Intact Shakespeare</div>
+<div id="recover" class="value pair"></div>
+<p id="context"></p>
+<small>Here, story training contained the same eight characters but never this next character. The goal was to recover half the loss in both long streams.</small>
+</section>
+<section>
+<div class="eyebrow">Storage decision · Entire stream</div>
+<div id="lead" class="value"></div>
+<p id="compare"></p>
+<small>Pair keeps an older neural copy. Hybrid replaces it with counts, saving 243 MiB. Pair needed a 0.02 advantage in each long stream. It missed both.</small>
+</section>
+</div>
+<section>
+<h2>Watch the weight on the final model</h2>
+<p class="muted">Both systems use past errors to weight G4 before seeing each answer. At 100% they trust G4. At 0% Pair trusts the Shakespeare snapshot and Hybrid trusts counts.</p>
+<div class="choose"><select id="kind" aria-label="Type of event"><option value="change">Source switch</option><option value="repeat">Same-source splice</option><option value="conflict">Conflicting ending</option></select>
+<button id="prev" aria-label="Previous example">←</button><span id="number"></span><button id="next" aria-label="Next example">→</button></div>
+<div class="legend"><b class="pair">Pair</b><b class="hybrid">Hybrid</b><span class="muted" id="where"></span></div>
+<svg id="plot" viewBox="0 0 768 166" role="img" aria-label="G4 probability before each prediction. Dashed line marks the selected event."></svg>
+<input id="tick" type="range" min="0" max="47" value="16" aria-label="Inspect position in sample">
+<div id="detail" class="read" aria-live="polite"></div>
+<small>The chart goes from 0% at the bottom to 100% at the top. The dashed line marks the event. The strip shows Shakespeare in green and TinyStories in gold for analysis only.</small>
+<p class="muted">Move the slider to inspect eight inputs and the highlighted answer. A dot represents a space. Each category shows the first eight non-overlapping 48-character windows.</p>
+</section>
+<section>
+<h2>Which memory helps?</h2>
+<p>Lower bits per character are better. S4 is the old bank. G4 is the same bank after story training. Static mixes them equally. Counts pools both texts using the last four characters.</p>
+<div id="scores" class="scroll"></div>
+<small id="note"></small>
+</section>
+<section>
+<h2>What happened on intact Shakespeare text?</h2>
+<div id="groups" class="scroll"></div>
+<small>Each row describes the overlap with TinyStories training. Only windows inside a single visit and a single shuffled block qualify. The observed answer defines the last two groups after prediction.</small>
+</section>
+<section>
+<h2>Where the advantage goes</h2>
+<p>After the test, we split both sources by whether the eight inputs and answer cross a visit or shuffled 128-character block boundary. Each bar is the contribution to the full-stream gap, weighted by the number of targets.</p>
+<div id="bars"></div>
+<div class="legend"><b class="hybrid">Left favors Hybrid</b><b class="pair">Right favors Pair</b></div>
+<p id="seams" class="muted"></p>
+</section>
+<footer class="muted">All four conditions use the same normalized texts and one training seed. Each continuous stream scores 131,064 targets after eight initial characters. No learning, source hints or reset at switches. This measures access to saved weights. The original snapshot was taken at a known change.</footer>
+</main>
+<script>
+const cases=/*CASES*/, el=id=>document.getElementById(id), fmt=(x,n=4)=>x.toFixed(n), pct=x=>fmt(100*x,1)+'%', count=x=>x.toLocaleString('en-US');
+const source=['Shakespeare','TinyStories'], groups=['No story updates','Network only','Same four, different eight','Same eight, answer absent','Same eight, answer seen'];
+let key=Object.keys(cases)[0], index=0, windowData;
+function table(id,rows){
+ const cols=['G4','Counts','S4','Static','Hybrid','Pair'];
+ el(id).innerHTML='<table><thead><tr><th>Targets</th><th>Count</th>'+cols.map(a=>'<th>'+a+'</th>').join('')+'</tr></thead><tbody>'+rows.map(([label,r,hi])=>'<tr class="'+(hi?'hi':'')+'"><td>'+label+'</td><td>'+count(r.n)+'</td>'+cols.map(a=>'<td>'+fmt(r[a])+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
+}
+function trace(delta=0){
+ const choices=cases[key].samples[el('kind').value];
+ index=(index+delta+choices.length)%choices.length;
+ windowData=choices[index];
+ el('number').textContent=(index+1)+' of '+choices.length;
+ el('tick').value=16;
+ const d=windowData;
+ el('where').textContent='Character '+count(d.at)+' · '+source[d.label[15]]+' → '+source[d.label[16]];
+ inspect();
+}
+function inspect(){
+ const d=windowData, i=Number(el('tick').value), x=t=>8+16*t, y=p=>144-132*p;
+ let svg='<rect width="768" height="152" fill="#f6f8f9"/>';
+ for(let t=0;t<48;t++)svg+='<rect x="'+16*t+'" y="153" width="16" height="9" fill="'+(d.label[t]?'#c49e52':'#376851')+'"/>';
+ for(const p of [0,.5,1])svg+='<path d="M0 '+y(p)+'H768" stroke="#ced8df"/>';
+ svg+='<path d="M264 0V152" stroke="#36465f" stroke-dasharray="4 4"/>';
+ for(const [a,c] of [['Pair_prior','#125b9e'],['Hybrid_prior','#a5481e']]){
+ const pts=d[a].map((v,t)=>x(t)+','+y(v)).join(' ');
+ svg+='<polyline points="'+pts+'" fill="none" stroke="'+c+'" stroke-width="2.6"/><circle cx="'+x(i)+'" cy="'+y(d[a][i])+'" r="5.5" fill="'+c+'" stroke="white"/>';
+ }
+ el('plot').innerHTML=svg+'<path d="M'+x(i)+' 0V166" stroke="#152b39" opacity=".65"/>';
+ const text=d.raw.replaceAll(' ','·');
+ el('detail').innerHTML='<div><strong>'+source[d.label[i]]+' · '+count(d.at+i-16)+'</strong><br><code>'+text.slice(i,i+8)+'<mark>'+text[i+8]+'</mark></code></div>'+
+ ['Pair','Hybrid'].map(a=>'<div class="'+a.toLowerCase()+'"><b>'+a+' · '+pct(d[a+'_prior'][i])+' G4</b><br>'+fmt(d[a][i],3)+' bits</div>').join('')+
+ '<small>'+(d.group[i]?groups[d.group[i]-1]:d.intact[i]?'Intact window':'Crosses a seam')+'<br>G4 '+fmt(d.G4[i],2)+' · S4 '+fmt(d.S4[i],2)+' · Counts '+fmt(d.Counts[i],2)+'</small>';
+}
+function choose(k){
+ key=k; index=0;
+ document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-pressed',String(key===b.dataset.key)));
+ const d=cases[k], a=d.rows, g=d.groups.conflict, s=d.seams;
+ el('recover').textContent=pct(d.recovery)+' recovered';
+ el('context').textContent='Across '+count(g.n)+' conflicts the old bank scored '+fmt(g.S4,3)+', the final bank '+fmt(g.G4,3)+' and Pair '+fmt(g.Pair,3)+' bits per character.';
+ const leader=d.vs_hybrid>0?'Pair':'Hybrid';
+ el('lead').textContent=leader+' by '+fmt(Math.abs(d.vs_hybrid),5);
+ el('lead').className='value '+leader.toLowerCase();
+ el('compare').textContent='Pair scored '+fmt(a.all.Pair,5)+' bits per character. Hybrid scored '+fmt(a.all.Hybrid,5)+'.';
+ table('scores',[['All targets',a.all,true],['Shakespeare',a.S],['TinyStories',a.G],['First 8 after change',a.early],['Later after change',a.later],['First 8 after same-source splice',a.same]]);
+ el('note').textContent=d.switches+' source changes and '+d.repeats+' same-source splices. Later includes all positions at least eight characters after the latest change. The last row is a separate diagnostic.';
+ table('groups',Object.values(d.groups).map((r,i)=>[groups[i],r,i===3]));
+ const bars=[['Intact',s.intact.contribution],['Seam',s.seam.contribution],['Net',d.vs_hybrid]];
+ el('bars').innerHTML=bars.map(([n,v])=>'<div class="adv"><b>'+n+'</b><div class="track"><div class="bar" style="left:'+(50+Math.min(v,0)*700)+'%;width:'+Math.abs(v)*700+'%;background:var('+(v>0?'--blue':'--gold')+')"></div></div><span>'+(v>0?'+':'')+fmt(v,5)+'</span></div>').join('');
+ el('seams').textContent=count(s.seam.n)+' windows ('+pct(s.seam.n/a.all.n)+') cross a boundary. In those windows Hybrid saves '+fmt(s.seam.Pair-s.seam.Hybrid,3)+' bits per target. In the rest Pair saves '+fmt(s.intact.Hybrid-s.intact.Pair,3)+'. These groups were examined after scoring.';
+ trace();
+}
+Object.keys(cases).forEach(k=>{
+ const b=document.createElement('button'); b.dataset.key=k;
+ b.textContent=k.split('-')[0]+' · '+source[Number(k.endsWith('G'))]+' first';
+ b.onclick=()=>choose(k); el('choices').appendChild(b);
+});
+el('tick').oninput=inspect;
+el('plot').addEventListener('click',ev=>{
+ const r=el('plot').getBoundingClientRect();
+ el('tick').value=Math.floor((ev.clientX-r.left)/r.width*48); inspect();
+});
+el('prev').onclick=()=>trace(-1); el('next').onclick=()=>trace(1);
+el('kind').onchange=()=>{index=0;trace()};
+choose(key);
+</script>
+</html>

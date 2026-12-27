@@ -218,7 +218,7 @@ pip install torch numpy
 | [00043-one-or-two](./00043-one-or-two/) | Complete | Two learners beat a continued sequential model. Against alternating pretraining they met the margin in one direction and missed in the other. |
 | [00044-route-and-order](./00044-route-and-order/) | Running | Check whether the independent network result holds with reversed texts and different routing partitions. |
 | [00045-recruit-on-surprise](./00045-recruit-on-surprise/) | Running | Use a prediction alarm to form a second branch and start routing updates without waiting for new skill training. |
-| [00046-endings-in-context](./00046-endings-in-context/) | Running | Compare a saved neural bank and simple counts with the same causal rule for combining predictions. |
+| [00046-endings-in-context](./00046-endings-in-context/) | Complete | A stored bank recovered most of the loss on conflicting endings. Counts came close overall on long visits and won on short ones. |
 | [00047-unbroken-passages](./00047-unbroken-passages/) | Running | Remove artificial cuts in two stages while holding real switches and each source sequence length fixed. |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
