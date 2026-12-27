@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in raw CUDA/C: banded sparsity, grokking, sequential evaluation, fact memorization. Parked since 2026-11-12 (latest experiment 00021). The topic's overview and progress table are in `README.md`; the workflow (plan, run, write up, tag `exp/NNNNN`) is `dev/EXPERIMENT_PROTOCOL.md`; the conventions common to all topics are in the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest (2026-12-27) · F00022 · Running. Does selecting individual hidden units retain more Shakespeare when learning TinyStories? See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 
