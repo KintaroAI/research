@@ -273,6 +273,7 @@ pip install torch numpy
 | [00098-rolling-backup](./00098-rolling-backup/) | Complete | Seed 2701, 12 paired streams and 512 new excerpts each. Incoming passed 9/12 deployment cases versus 7/12 with a generated exam. A dormant backup protected every stream and retained excess capacity on six. |
 | [00099-lock-map](./00099-lock-map/) | Complete | Seed 2701, 512 excerpts. The 27-index lock with 3,072 private values met both acquisition limits on all four spelling swaps. Only Full passed on plain text. Both options exceeded the 0.03 short-return cost on every swap. |
 | [00100-backup-access](./00100-backup-access/) | Complete | Replayed F98 and F99 from seed 2701. Periodic checks and the fixed clock passed 8/12 each. Gradual adjustment passed 4/8 spelling comparisons versus 8/8 for a diagnostic reset that knew the switch. |
+| [00101-frozen-tree](./00101-frozen-tree/) | Planned | Test finer specialization below frozen F64 parents against four flat competitors, identical twins and two continued learners. |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 

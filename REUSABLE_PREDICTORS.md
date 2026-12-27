@@ -18,11 +18,10 @@ for the first vote cost 0.02878 bits per character and later inactive stretches 
 0.02809. With every model active, resetting probabilities at a known boundary passed
 8/8 spelling comparisons. Gradual adjustment without that cue passed 4/8.
 
-**Next proposed test** · Keep the eight-character probe and 32-character interval.
-Require two consecutive losses to put an active backup to sleep. Compare to F100 on
-the same F98 forecasts at the 50% stream budget and 0.03 quality margin. Check whether
-the saved interruptions cover the extra forecasting cost. Start with
-`./research tool "backup activation"`. No training or switch labels needed.
+**In progress** · [F101](llm-fundamentals/tasks/00089-frozen-tree.md) takes priority over
+testing two losses before sleeping. Start from F64's specialists and test one split into
+two competing children each. Check held-out suffix gains against flat competition before
+growing deeper. Both orders will be stored in `~/data/research/llm-fundamentals/exp_00101`.
 
 ## Research priorities
 
