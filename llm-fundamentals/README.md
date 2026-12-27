@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-27)** · 43 experiments through [00042](00042-small-networks/README.md). Running. Test one, 200 and 20,000 separate small neural language models, with one active per character.
+**State (2026-12-27)** · 44 experiments through [00043](00043-one-or-two/README.md). Running. Compare the learning pair against one low-rate learner from blocked or alternating pretraining.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -215,6 +215,7 @@ pip install torch numpy
 | [00040-short-returns](./00040-short-returns/) | Complete | The better predictor took over 98% of its own updates. Error routing beat random updates but both lost to freezing. |
 | [00041-small-steps](./00041-small-steps/) | Complete | Both models at 0.0001 passed on 32 visits in both orders, saving 0.128 and 0.133 bits per byte over the frozen pair. |
 | [00042-small-networks](./00042-small-networks/) | Running | Test one, 200 and 20,000 separate small neural language models, with one active per character. |
+| [00043-one-or-two](./00043-one-or-two/) | Running | Compare the learning pair against one low-rate learner from blocked or alternating pretraining. |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 
