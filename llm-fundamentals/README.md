@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-27)** · 70 experiments through [00069](00069-broad-change/README.md). Running. Test a broad change in letter transitions as a cue for switching on text in document order.
+**State (2026-12-27)** · 71 experiments through [00070](00070-identical-endings/README.md). Running. Use the errors from earlier characters to choose a spelling when two sources disagree after the same eight characters.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -242,6 +242,7 @@ pip install torch numpy
 | [00067-second-opening](./00067-second-opening/) | Running | Challenge recruitment with fresh weights and the longest delay from the shuffled text tests. |
 | [00068-third-text](./00068-third-text/) | Running | Test whether the two specialists can absorb new stories and still predict both original texts. |
 | [00069-broad-change](./00069-broad-change/) | Running | Test a broad change in letter transitions as a cue for switching on text in document order. |
+| [00070-identical-endings](./00070-identical-endings/) | Running | Use the errors from earlier characters to choose a spelling when two sources disagree after the same eight characters. |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 
