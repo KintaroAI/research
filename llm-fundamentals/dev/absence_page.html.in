@@ -1,0 +1,67 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A long absence · F00053</title>
+<style>
+*{box-sizing:border-box}body{max-width:1000px;margin:auto;padding:30px 4%;font:16px/1.52 system-ui,sans-serif;color:#193540;background:#f2f6f4}
+header{font:600 13px ui-monospace,monospace;letter-spacing:.05em;color:#156752}h1{font-size:clamp(30px,5vw,46px);letter-spacing:-.04em;line-height:1.1;margin:13px 0}h2{font-size:21px;margin:0}
+p{max-width:80ch;margin:9px 0 15px}section{background:white;border:1px solid #d5e0df;border-radius:15px;padding:20px;margin:15px 0}
+label,select{display:block;max-width:100%;font:600 14px system-ui,sans-serif;color:inherit}
+select{padding:6px;margin-top:4px;border:1px solid #9cb2ba;background:white;border-radius:6px}
+.controls{display:flex;flex-wrap:wrap;gap:14px}input{width:100%;accent-color:#207564}
+canvas{width:100%;height:184px;display:block;background:#f5f8f8;border-radius:5px}
+small{color:#4c636d}table{width:100%;font-size:15px;border-collapse:collapse;font-variant-numeric:tabular-nums}
+td,th{padding:7px;text-align:right;border-bottom:1px solid #dbe4df}td:first-child,th:first-child{text-align:left}tr.on{background:#e0f0e9}
+#finding{padding:12px 14px;background:#eaf3ef;border-radius:6px}b{color:#aa5113}strong{color:#176559}
+@media(max-width:580px){body{padding:15px 3%}section{padding:11px}td,th{padding:6px 2px;font-size:12px}}
+canvas{height:210px}.legend{display:flex;gap:18px;flex-wrap:wrap;font-weight:bold;font-size:14px}.legend span{display:inline-block;background:#f6f8f7;padding:4px 10px;border-radius:5px}
+#bars{display:grid;grid-template-columns:repeat(12,1fr);gap:4px;margin:12px auto}
+button{border:2px solid transparent;border-radius:5px;padding:8px 0;font:600 13px system-ui;cursor:pointer;color:#143842}
+button[aria-pressed=true]{border-color:currentColor}
+@media(max-width:390px){td,th{font-size:10px;padding:5px 1px}button{font-size:11px}section{padding:10px}}
+</style><header>F00053 &nbsp; / &nbsp; CONTINUAL LEARNING</header>
+<h1>What survives a long absence?</h1>
+<p>A single learner detected a new style after a few excerpts. It kept a moving average as a second predictor. Now the familiar style disappears for 6,656 updates. How much can the returning learner still predict before it sees another example?</p>
+<div class="controls"><label>First skill<select id="key"><option value="SG">Shakespeare</option><option value="GS">TinyStories</option></select></label>
+<label>Who learns?<select id="kind"></select></label></div>
+<section><h2>Can each branch still read both texts?</h2>
+<p>Original and later tests contain different passages. Lower bits per byte are better. Predictions combine both models using earlier errors. The held-out tests never train them.</p>
+<label>Passages<select id="probe"><option value="old-">Original</option><option value="end-">Later</option></select></label>
+<div id="tables"></div>
+<p>Time is measured from the first change. At 6,656 the earlier text is still absent. At 7,168 both sources have returned for four visits each.</p></section>
+<section><h2>Who took the extra updates?</h2><p>Each square represents 64 successive excerpts from the extra novel text. The number counts updates on the saved average. Select a square to inspect it.</p>
+<div id="bars"></div><p id="detail"></p><p id="stat"></p></section>
+<section><h2>First visits back</h2><p>Each row shows 64 new excerpts, predicted before learning. The final column counts updates assigned to Saved.</p>
+<table id="returns"></table><p id="finding"></p><small>Fixed trains only Live. The Live column of Fixed is the cost of using one learner. Winner trains whichever branch predicted the completed excerpt better. Neither gets the source name.</small></section>
+<script>
+const data=__DATA__,el=k=>document.getElementById(k),fmt=n=>n==null?'—':n.toFixed(4)
+let key,arm,j=0
+const name=x=>x==='S'?'Shakespeare':'TinyStories'
+function table(head,rows){return '<tr>'+head.map(x=>'<th>'+x+'</th>').join('')+'</tr>'+rows.map(row=>'<tr class="'+(row[0]==='6,656'?'on':'')+'">'+row.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')}
+function tests(){
+ el('tables').innerHTML=[key[0],key[1]].map(k=>{
+  const n=el('probe').value+k,p=data.before[key[0]].before[n].live
+  const rows=[['Before',fmt(p),'—','—'],...Object.entries(arm.probes).map(([step,values])=>[Number(step).toLocaleString('en-US'),fmt(values[n].live),fmt(values[n].saved),fmt(values[n].routed)])]
+  return '<h3>'+name(k)+(k===key[0]?' · familiar':' · new')+'</h3><table>'+table(['Updates','Live','Saved','Pair'],rows)+'</table>'
+ }).join('')
+}
+function blocks(){
+ const block=arm.blocks[j]
+ el('detail').textContent='Updates '+(513+64*j)+'–'+(576+64*j)+' · Saved was the better predictor on '+block.best+' of 64 and received '+block.saved+' updates. Combined loss was '+fmt(block.loss)+'.'
+ ;[...el('bars').children].forEach((b,i)=>b.setAttribute('aria-pressed',j===i))
+}
+function show(){
+ arm=data.arms[key][el('kind').value];j=0;tests()
+ el('bars').innerHTML=arm.blocks.map((b,i)=>'<button aria-label="Group '+(i+1)+'" style="background:'+(b.saved?'#f9c287':'#c7e5d9')+'">'+b.saved+'</button>').join('')
+ ;[...el('bars').children].forEach((b,i)=>b.onclick=()=>{j=i;blocks()})
+ blocks()
+ el('stat').textContent='Saved received '+arm.added.saved_updates+' of '+arm.added.length.toLocaleString('en-US')+' additional updates.'
+ el('returns').innerHTML=table(['Visit','Live','Saved','Pair','Updates'],(arm.visits||[]).map((v,i)=>[(i+1)+' · '+key[i%2],fmt(v.live),fmt(v.saved),fmt(v.routed),v.saved_updates]))
+ const result=data.decisions[key]
+ el('finding').textContent=result.stopped?'The experiment stopped early.':(result.passed?'This order passed. ':'This order missed a criterion. ')+'Winner saved '+fmt(result.single_gain)+' over a single learner and '+fmt(result.paired_gain)+' over Fixed as a pair. Both gains are mean bits per byte on returns.'
+}
+function order(){
+ key=el('key').value
+ el('kind').innerHTML=Object.keys(data.arms[key]).reverse().map(n=>'<option value="'+n+'">'+(n==='fixed'?'Always Live':'Better predictor')+'</option>').join('')
+ show()
+}
+el('key').onchange=order;el('kind').onchange=show;el('probe').onchange=tests;order()
+</script>
