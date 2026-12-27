@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-27)** · 86 experiments through [00085](00085-second-window/README.md). Planned. Keep the four-excerpt rule and check both source orders with independently trained pairs and a new permutation of the third text.
+**State (2026-12-27)** · 87 experiments through [00086](00086-average-drift/README.md). Planned. Measure the change in each saved branch from its own starting score while the detector waits.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -258,6 +258,7 @@ pip install torch numpy
 | [00083-within-text](./00083-within-text/) | Planned | Pair the same incoming passages with earlier text from the same or a different source. |
 | [00084-second-average](./00084-second-average/) | Planned | Check whether a slower average preserves both old skills from different starting weights in the original document order. |
 | [00085-second-window](./00085-second-window/) | Planned | Keep the four-excerpt rule and check both source orders with independently trained pairs and a new permutation of the third text. |
+| [00086-average-drift](./00086-average-drift/) | Planned | Measure the change in each saved branch from its own starting score while the detector waits. |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 
