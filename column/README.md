@@ -1,6 +1,6 @@
 # column
 
-**Current · 2026-12-27** · [c/00021](00021-wall-credit/README.md) · Complete. One-bit feedback worked with fresh receivers. Old votes made a lossless code finish last in a continuous trial.
+**Current · 2026-12-27** · [c/00022](00022-cue-branches/README.md) · Running. Test whether local branches keep useful neighbors and reject a shared rhythm.
 Self-organizing competitive categorization cell — a cortical minicolumn model.
 
 ## What
@@ -262,6 +262,7 @@ Pure CPU, PyTorch. ~5,000 steps/s for instantaneous and streaming.
 | [00019](00019-stable-directions/README.md) | Stable pair directions | Complete · One counterexample per block helped select a stable order relation. Without exceptions, paired accuracy fell from 72/72 to 24/72. |
 | [00020](00020-wall-symbols/README.md) | A wall in one symbol | Complete · Four symbols let two cells communicate both hidden walls. One irrelevant bit cut accuracy from 100% to 75%. |
 | [00021](00021-wall-credit/README.md) | Credit for a one-symbol message | Complete · One-bit feedback worked with fresh receivers. Old votes made a lossless code finish last in a continuous trial. |
+| [00022](00022-cue-branches/README.md) | Routing a message by cue order | Running · Test whether local branches keep useful neighbors and reject a shared rhythm. |
 
 ## Repository structure
 

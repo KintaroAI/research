@@ -1,6 +1,6 @@
 # Column
 
-Latest check (2026-12-27) · c/00021 · Complete. One-bit feedback worked with fresh receivers. Old votes made a lossless code finish last in a continuous trial.
+Latest check (2026-12-27) · c/00022 · Running. Test whether local branches keep useful neighbors and reject a shared rhythm.
 Self-organizing competitive categorization cell — a cortical minicolumn model.
 
 ## Repository Structure
