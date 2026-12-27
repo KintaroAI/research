@@ -282,6 +282,7 @@ Pure CPU, PyTorch. ~5,000 steps/s for instantaneous and streaming.
 | [00039](00039-recursive-actions/README.md) | Can learned groups themselves become new actions? | Complete · Two seeds, three effects at two lengths. Recursive solved all 4,608 transfers, Flat 2,688, Shuffled zero. Only the half turn was new to both action sets. All hidden spans aligned with learned calls. |
 | [00040](00040-group-boundaries/README.md) | Do learned boundaries help at equal sequence length? | Complete · Two C39 streams. Original versus recut found 12/12 versus 7/12 at trial 256. Both solved 4,608/4,608 final transfers versus 2,688 ungrouped. Partial alignment survived. |
 | [00041](00041-shifted-cuts/README.md) | Can groups still transfer without any original interior cuts? | Complete · Reused two C40 streams and shifted every interior cut for 1,280 trials per cue. Shifted solved 1/12 cue cases at all checkpoints, giving 384/4,608 transfers. Aligned and Recut each solved 4,608, Flat 2,688. |
+| [00042](00042-learned-cuts/README.md) | Can recurring pieces reveal where to split the raw moves? | Planned |
 
 ## Repository structure
 
