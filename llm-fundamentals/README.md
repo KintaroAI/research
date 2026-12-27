@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-27)** · 44 experiments through [00043](00043-one-or-two/README.md). Running. Compare the learning pair against one low-rate learner from blocked or alternating pretraining.
+**State (2026-12-27)** · 45 experiments through [00044](00044-route-and-order/README.md). Running. Check whether the independent network result holds with reversed texts and different routing partitions.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -216,6 +216,7 @@ pip install torch numpy
 | [00041-small-steps](./00041-small-steps/) | Complete | Both models at 0.0001 passed on 32 visits in both orders, saving 0.128 and 0.133 bits per byte over the frozen pair. |
 | [00042-small-networks](./00042-small-networks/) | Running | Test one, 200 and 20,000 separate small neural language models, with one active per character. |
 | [00043-one-or-two](./00043-one-or-two/) | Running | Compare the learning pair against one low-rate learner from blocked or alternating pretraining. |
+| [00044-route-and-order](./00044-route-and-order/) | Running | Check whether the independent network result holds with reversed texts and different routing partitions. |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 
