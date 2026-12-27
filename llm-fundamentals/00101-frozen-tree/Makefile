@@ -10,7 +10,7 @@ export OPENBLAS_NUM_THREADS := 1
 export OMP_NUM_THREADS := 1
 .PHONY: test data run SG GS score verify page
 test:
-	cd ../dev && CUDA_VISIBLE_DEVICES=$(SG_GPU) $(abspath $(PYTHON)) -B -m unittest -v test_frozen_tree
+	cd ../dev && F64_BASE="$(abspath $(BASE))" CUDA_VISIBLE_DEVICES=$(SG_GPU) $(abspath $(PYTHON)) -B -m unittest -v test_frozen_tree
 $(BOOK):
 	mkdir -p "$(@D)"
 	curl -fsSL https://www.gutenberg.org/cache/epub/100/pg100.txt -o "$@"
