@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How much trust should a new pair get? · Column 30</title>
+<style>
+:root{color-scheme:light;--ink:#132e39;--slate:#506871;--line:#cfdbd9;--teal:#007464;--red:#ad3b24;--sand:#b77b1e}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:#f3f6f4;font:16px/1.45 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1210px;margin:auto;padding:32px 22px 64px}h1,h2,h3,p{margin:0}h1{font:normal clamp(34px,5vw,56px)/1.1 Georgia,serif;letter-spacing:-1.6px;margin:8px 0 14px}
+h2{font-size:21px;line-height:1.25}h3{font-size:17px}.tag{letter-spacing:2px;text-transform:uppercase;font-weight:800;color:var(--teal);font-size:12px}
+small,.note{font-size:14px;color:var(--slate)}.note{margin-top:9px}section,details{padding:20px;border-radius:14px;border:1px solid var(--line);background:white;margin-top:16px}
+.flex,.pick,.legend,.between{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.between{justify-content:space-between}.pick{margin-top:22px}
+label{display:flex;flex-direction:column;color:var(--slate);font-size:13px;font-weight:650;gap:3px}
+select,button{background:white;color:var(--ink);border-radius:7px;font:600 14px/1.3 system-ui,sans-serif;padding:8px 11px;border:1px solid #a5b9b7;cursor:pointer}
+button:hover,select:hover{background:#e8f4f0}select:focus,button:focus-visible,input:focus{outline:2px solid var(--teal);outline-offset:2px}
+.good{color:var(--teal)}.bad{color:var(--red)}.legend{gap:14px;margin:15px 0 10px;color:var(--slate);font-size:13px}.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:16px}
+article{background:#f4f7f6;border-radius:9px;padding:15px}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px}.metrics b{font-size:25px;display:block;line-height:1.2;letter-spacing:-.8px}
+.metrics span{font-size:13px;color:var(--slate);line-height:1.28;display:block;margin-top:4px}
+.metrics div{border-left:2px solid #cbdbd6;padding-left:10px}canvas{display:block;width:100%;height:88px;margin:8px 0;cursor:crosshair}
+.track{display:grid;grid-template-columns:100px minmax(0,1fr);align-items:center;font-size:14px}input[type=range]{margin:0;width:100%;accent-color:var(--teal)}
+#point{font-weight:750;font-size:17px}.read{font-size:14px;margin-top:12px;border-top:1px solid var(--line);padding-top:10px}
+#jumps{margin-top:14px;gap:6px}#jumps button{font-size:13px;padding:7px 10px}
+table{border-collapse:collapse;font-size:14px;width:100%;margin-top:10px}th,td{text-align:right;padding:6px 4px;border-bottom:1px solid var(--line)}th{font-size:13px;color:var(--slate)}th:first-child,td:first-child{text-align:left}
+tr.lead td{background:#d8eee7;font-weight:700}td .truth{color:var(--teal);margin-left:4px}summary{cursor:pointer;font-weight:700}.scroll{overflow:auto;max-width:100%}
+@media(max-width:990px){.cards{grid-template-columns:minmax(0,1fr)}main{padding:22px 12px 38px}section,details{padding:14px}article{padding:12px}.track{display:block}canvas{margin:4px 0 9px}.legend{gap:8px}.metrics b{font-size:23px}}
+@media(max-width:445px){.metrics{gap:5px}.metrics div{padding-left:6px}th,td{padding:5px 2px;font-size:12px}.pick label{flex:1 1 40%}.pick select{width:100%;padding:7px}section,details{padding:10px}article{padding:9px}}
+.purple{color:#6d4995}.box{border-left:4px solid #74509a;padding:8px 12px;background:#f6f1fa;margin-top:16px}
+#jumps button{background:#f3f6f4}#jumps button:hover{background:#e9e1f1}
+@media(max-width:375px){.pick label{flex:1 1 44%}.pick select{max-width:130px}#point{font-size:15px}.metrics b{font-size:21px}}
+.hero{background:var(--ink);color:white;border-radius:16px;padding:20px 22px;margin-top:16px}
+.hero p{color:#e0f5f0;margin-bottom:14px}.hero button{border:0}.hero button:first-child{background:#aef2d9}
+.hero button:hover{background:#ffdc93}.hero button:first-child:hover{background:#81d6c0}
+#cases button{padding:5px 8px;color:var(--teal);background:#fff}.meter{position:relative;height:22px;border-radius:5px;background:linear-gradient(to right,#f4d2c8 0 50%,#caede2 50%);margin:10px 4px 3px}
+.meter i{position:absolute;top:0;height:100%;width:2px;background:#879495;left:50%}
+.meter b{position:absolute;top:-2px;height:26px;border-radius:4px;width:6px;background:var(--ink);transform:translateX(-50%);box-shadow:0 0 0 1px #fff}
+.number{font-size:28px;font-weight:680;letter-spacing:-.04em}#box .cards{margin-top:8px}.caption{font-weight:650}
+#state .read{font-size:15px}.tick{font-size:13px;padding-top:10px}
+#tracker .note{max-width:58em}#point{font-variant-numeric:tabular-nums}
+@media(max-width:445px){.hero{padding:14px 13px}.hero button{padding:7px 8px}.number{font-size:23px}.metrics b{font-size:20px}}
+
+#story{background:#eaf4ef;border-left:4px solid #007464;padding:10px 14px;margin:16px 0 0;border-radius:5px}
+.track b{font-size:15px}.meter{margin-bottom:6px}
+#divergence button{font-size:13px;border-radius:20px;padding:6px 12px}
+#divergence{margin:16px 0 0}
+.stamp{display:inline-block;color:var(--slate);font-size:12px;text-transform:uppercase;letter-spacing:1px;font-weight:700}
+.meta{display:flex;justify-content:space-between;gap:5px;align-items:baseline}
+.hero button[aria-pressed=true]{outline:3px solid #fabf79;outline-offset:1px}
+#receiverTitle{font-family:Georgia,serif;font-weight:400;font-size:26px}
+.hero p{max-width:65em}
+#box .read{min-height:4.5em}
+@media(max-width:990px) and (min-width:630px){.cards{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.metrics{display:block}.metrics div{margin:6px 0}th,td{font-size:11px;padding:6px 1px}article{padding:8px}.metrics b,.number{font-size:21px}}
+@media(max-width:629px){.cards{grid-template-columns:minmax(0,1fr);gap:10px}#box .read{min-height:0}}
+</style>
+<main>
+<div class="tag">Column 30 &nbsp; / &nbsp; Sparse learning</div>
+<h1>How much trust should a new pair get?</h1>
+<p>An early mistake can silence a useful pair of cells. Full gives every pair enough starting balance to absorb one contradiction. Explore which pairs keep control, what they learn and how long they take to let go.</p>
+<div class="hero">
+ <p id="finding"></p>
+ <div class="flex"><button id="cold">A bad bit at 43</button><button id="weak">A weak pair stays</button><button id="back">A shortcut returns</button><button id="late">The late challenger</button></div>
+</div>
+<div class="pick">
+ <label>Early shortcut<select id="scenario"></select></label>
+ <label>Seed<select id="seed"></select></label>
+ <label>Input 2<select id="hidden"><option value="0">Visible</option><option value="1">Hidden bit</option></select></label>
+ <label>Feedback<select id="dose"><option value="0">Clean</option><option value="1">18 flips</option></select></label>
+</div>
+<section>
+<div class="between"><h2>Three starting points</h2><strong id="status"></strong></div>
+<p class="note" id="condition"></p>
+<div class="cards" id="summary"></div>
+<p class="note">Stable is the first update after which the true cue and complete visible rules stay selected, with an empty bank for a hidden direction. Unique is when no competing cue survives. Each learner receives one correctness bit after each prediction. Only Full is judged against Votes for the decision.</p>
+</section>
+<section id="tracker">
+<div class="between"><h2>Follow a local pair</h2><select id="zoom" aria-label="Shown scenes">
+<option value="shift">Near the shift · 1,217–1,408</option><option value="start">Opening · 1–192</option>
+<option value="all">All 1,792 scenes</option><option value="tail">Final 512</option></select></div>
+<p class="note">A before B calls for AND of cells 1 and 2. Otherwise the answer is NAND of 3 and 4. A hidden version replaces input 2 in the target with an unseen bit. The pair chosen below is the same one in all learners, even when another cue answers.</p>
+<div class="pick">
+ <label>Cue<select id="cue"></select></label>
+ <label>Direction<select id="side"></select></label>
+ <label>Cells<select id="pair"></select></label>
+</div>
+<p id="story"></p>
+<div class="legend"><span><i style="background:#007464"></i>A/B leads</span><span><i style="background:#b77b1e"></i>E/F leads</span><span><i style="background:#9baab0"></i>Other cue</span><span><i style="background:#ad3b24"></i>Mistake</span><span><i style="background:#744996"></i>Flipped feedback</span></div>
+<div class="track"><b>Votes</b><canvas id="cv0" aria-label="Votes cue and pair history"></canvas><b>Reserve</b><canvas id="cv1" aria-label="Reserve cue and pair history"></canvas><b>Full</b><canvas id="cv2" aria-label="Full cue and pair history"></canvas><span></span><input type="range" id="scene" aria-label="Scene" min="1" max="1792" value="1284"></div>
+<p class="note">The top band tracks the leader. The line below tracks this pair’s balance. Dots mark its observations. A drop below zero lowers its priority in both Reserve and Full. Votes ignores this line. A flat line with no dots means no new local evidence.</p>
+<div class="between" style="margin-top:14px"><div id="point"></div><div class="flex"><button id="prev">← Previous</button><button id="next">Next →</button></div></div>
+<div class="flex" id="jumps">
+ <select id="guide" aria-label="Choose a learner to step through"><option value="2">Full</option><option value="1">Reserve</option><option value="0">Votes</option></select> <button id="priorQuery">← Pair update</button><button id="nextQuery">Pair update →</button>
+ <button id="conflict">First contradiction</button><button id="warning">First warning after shift</button><button id="stabilize">Stable</button><button id="deadline">At +32</button>
+</div>
+<p class="note">Pair updates and jumps use the selected learner. The first contradiction concerns this pair. The first warning after the shift follows the pair then answering. The marker shows the prediction on that scene followed by the new balance and the choice for the next scene.</p>
+<div class="cards" id="state"></div>
+<div class="flex" id="divergence"></div>
+</section>
+<section>
+<div class="between"><h2 id="receiverTitle"></h2><small>After this update</small></div>
+<div class="cards" id="box"></div>
+<p class="note">Full starts at +16. Reserve starts at zero. Votes ignores the balance. Each pair stores four sets of votes. Its contradiction count is the minimum number of reports that disagree with any Boolean rule using both inputs. Each new contradiction subtracts 16. Otherwise a local observation adds one, capped at 16. The balance stops at −16. At full balance one contradiction is tolerable. The pair can still learn with a negative balance. Permanent retirement uses the same lifetime threshold in all three learners.</p>
+</section>
+<details><summary>See every comparison</summary>
+<div class="scroll"><table><thead><tr><th>Select</th><th>Input</th><th>Flips</th><th>Total errors</th><th>Stable</th><th>Decision</th></tr></thead><tbody id="cases"></tbody></table></div>
+<p class="note">Values are Votes / Reserve / Full. Stability times in the perfect shortcut rows count updates since the shift at 1,280. Decisions refer to the individual comparisons. The full gate also checks error savings and matched escapes at each feedback level.</p>
+</details>
+<details><summary>What the learner can use</summary>
+<p class="note">A leading cue and one rotating challenger each ask up to four pairs for their two-bit patch. Only those pairs learn. No prior scene is replayed. Votes ranks cues by the number of surviving directions and then complete directions. Reserve and Full first count directions that still have a ready pair and then those that have a ready complete table. A negative balance never makes a living receiver disappear from the evaluation.</p>
+<div id="costs"></div>
+</details>
+</main>
+<script>
+"use strict";
+const data=__RESULTS__;
+const logs=__LEDGERS__;
+const el=id=>document.getElementById(id),num=n=>n==null?"—":n.toLocaleString("en-US"),code=(s,t,n)=>s.slice((t-1)*n,t*n);
+const titles=["Votes","Reserve","Full"],regions={shift:[1217,1408],start:[1,192],tail:[1281,1792],all:[1,1792]};
+const pairs=letters=>[...letters].flatMap((c,i)=>[...letters].slice(i+1).map(d=>c+d));
+const pair=p=>!p||p===".."?"empty":p[0]+"+"+p[1],cue=c=>c[0]+"/"+c[1];
+const cell=k=>cue(k)+" · "+k[+k[2]]+" first · "+pair(k.slice(3));
+const options=(id,arr)=>el(id).innerHTML=arr.map(([value,name])=>'<option value="'+value+'">'+name+'</option>').join('');
+const offset=t=>t==null?"—":t<1280?num(t):"+"+(t-1280);
+const duration=r=>r.case==="alias"?r.recovery:r.stable;
+const alias=data.gates.perfect;
+const unique=items=>[...new Set(items)];
+options("scenario",[["alias","Perfect"],["original","7 in 8"]].filter(([x])=>data.runs.some(r=>r.case===x)));
+options("cue",pairs("ABCDEF").map(c=>[c,cue(c)]));
+options("pair",pairs("123456").map(p=>[p,pair(p)]));
+let rows,index,key,events,tick;
+const examples={
+ cold:[13,"EF134",43,"start","A flipped report on 3+4 sends Reserve to −4. Full holds at zero. Step to the next pair update in each learner to see when the same pair gets evidence again."],
+ weak:[13,"EF156",6,"start","A genuine contradiction on 5+6. Reserve lowers its priority, Full leaves it ready. Go to the next scene to see which choice works."],
+ back:[13,"EF012",1227,"shift","The E/F shortcut is still valid. Full’s 1+2 pair returns to zero, giving E/F the same rank as A/B. The tie favors E/F on scene 1,228. No mistakes occur in these last 64 scenes before the shift."],
+ late:[12,"BD112",1355,"shift","The B/D challenger gets a turn. Its 1+2 pair regains priority after 16 consistent observations. B/D ties A/B and takes the lead for 12 scenes. This delays stable recovery to +87."]
+};
+el("finding").textContent=alias?
+ "Full cut the earlier 155 errors to 110. It met the total-error cap but missed three other checks. Two switches cost no errors. A late challenger delayed stable recovery to 87 updates. The new seeds stayed closed.":
+ "The ordinary gate failed. The perfect shortcut was skipped.";
+for(const id of Object.keys(examples))el(id).hidden=!alias;
+const start=j=>j===2?16:0;
+const guide=()=>+el("guide").value;
+function story(){
+ const match=Object.entries(examples).find(([id,[i,k,t]])=>i*3===index&&k===key&&tick===t);
+ for(const id of Object.keys(examples))el(id).setAttribute("aria-pressed",String(id===match?.[0]));
+ const text=match?.[1]?.[4]||rows.map((r,j)=>{
+  const event=r.first[key];
+  return titles[j]+(event?" first met a contradiction at "+num(event[0])+" after "+num(event[1])+" earlier observations.":" never met a contradiction on this pair.");
+ }).join(" ");
+ el("story").textContent=text;
+}
+function metric(n,label){return '<div><b>'+num(n)+'</b><span>'+label+'</span></div>'}
+function direction(){
+ const c=el("cue").value,d=el("side").value;
+ options("side",[[0,c[0]+" first"],[1,c[1]+" first"]]);el("side").value=d||"0";
+}
+function readKey(){
+ key=el("cue").value+el("side").value+el("pair").value;
+ events=rows.map((r,j)=>logs[index+j][key]||[]);
+ el("receiverTitle").textContent=cell(key);
+}
+function costs(){
+ const fields=[["Messages",r=>r.costs.pairs],["Peak per scene",r=>r.costs.peak],["External bits",r=>r.costs.returns],
+ ["Cue switches",r=>r.switches],["Warnings",r=>r.method!=="votes"?r.warnings:"—"],["Restorations",r=>r.method!=="votes"?r.restored:"—"],
+ ["First conflicts before 16 prior observations",r=>Object.values(r.first).filter(a=>a[1]<16).length],
+ ["Of those, on the correct A/B pairs",r=>Object.values(r.first).filter(a=>a[1]<16&&a[2]).length],
+ ["Switches in final 64 before shift",r=>r.pre_switches],["Pairs retired",r=>r.costs.votes],["Final clean test",r=>r.passed?"pass":"fail"]];
+ el("costs").innerHTML='<table><thead><tr><th>All scenes</th><th>Votes</th><th>Reserve</th><th>Full</th></tr></thead><tbody>'+fields.map(([k,f])=>'<tr><td>'+k+'</td>'+rows.map(r=>'<td>'+num(f(r))+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
+}
+function seeds(){
+ const old=el("seed").value;
+ options("seed",unique(data.runs.filter(r=>r.case===el("scenario").value).map(r=>r.seed)).map(x=>[x,x]));
+ if([...el("seed").options].some(o=>o.value===old))el("seed").value=old;
+}
+function change(){
+ seeds();
+ index=data.runs.findIndex(r=>r.case===el("scenario").value&&r.seed===+el("seed").value&&+r.hidden===+el("hidden").value&&+r.noisy===+el("dose").value);
+ rows=data.runs.slice(index,index+3);
+ const r=rows[2],trial=data.comparisons[index/3],shift=r.case==="alias",label=el("status");
+ const status={total:"error limit",early:"early switch",deadline:"slow recovery",structure:"final rules",tail:"tail error"};
+ label.textContent="Full vs Votes "+(trial.extra>=0?"+":"")+trial.extra+" errors · "+(trial.passed?"pass":trial.failures.map(f=>status[f]).join(" & "));
+ label.className=trial.passed?"good":"bad";
+ el("condition").textContent=(shift?"E/F always agrees with A/B for 1,280 scenes. Require stable selection within 32 updates of the shift and no early switch in the final 64 visible scenes before it. ":"E/F agrees with A/B with probability 7/8 for 1,280 scenes. Require zero final errors when both inputs are visible. ")+"Orders are then uniform. A case fails above 53 additional true errors.";
+ el("summary").innerHTML=rows.map((r,j)=>'<article><div class="meta"><h3>'+titles[j]+'</h3><span class="stamp">'+["No balance","Starts at 0","Starts at +16"][j]+'</span></div><div class="metrics">'+metric(duration(r),shift?"Stable after shift":"Stable update")+metric(r.tail,"Errors in last 512")+metric(r.errors,"Total errors")+'</div><p class="read">At the shift, '+cue(r.at_shift)+' leads. A/B first answers at '+offset(r.first_ab)+'. Unique at '+num(r.unique)+'.</p></article>').join("");
+ el("divergence").innerHTML="<strong>Reserve and Full first differ</strong>"+Object.entries(trial.first).map(([k,t])=>'<button data-t="'+t+'" '+(t?"":"disabled")+'>'+({pair:"Answering pair",query:"Query",cue:"Cue",guess:"Prediction"})[k]+" · "+num(t)+"</button>").join("");
+ readKey();costs();move(tick||1284);
+}
+function selectCase(i){
+ const r=data.runs[3*i];
+ el("scenario").value=r.case;seeds();
+ for (const [name,value] of [["scenario",r.case],["seed",r.seed],["hidden",+r.hidden],["dose",+r.noisy]])el(name).value=value;
+ change();
+}
+function focus(i,k,t,region){
+ el("cue").value=k.slice(0,2);direction();el("side").value=k[2];el("pair").value=k.slice(3);
+ el("zoom").value=region;tick=t;selectCase(i);
+}
+function chart(j){
+ const [lo,hi]=regions[el("zoom").value],cv=el("cv"+j),w=cv.width=2*cv.clientWidth,h=cv.height=176,ctx=cv.getContext("2d"),dx=w/(hi-lo+1);
+ const r=rows[j],hoy=r.history,track=events[j];
+ const x=t=>dx*(t-lo+.5),y=n=>111-3*n;
+ ctx.fillStyle="#e5f2ec";ctx.fillRect(0,y(16),w,48);
+ ctx.fillStyle="#fbe6df";ctx.fillRect(0,y(0),w,48);
+ for(let t=lo;t<=hi;t++){
+  const c=code(hoy.leader,t,2),a=(t-lo)*dx;
+  ctx.fillStyle=c==="AB"?"#007464":c==="EF"?"#b77b1e":"#9baab0";
+  ctx.fillRect(a,6,Math.ceil(dx),26);
+  if(hoy.hits[t-1]==="0"){ctx.fillStyle="#ad3b24";ctx.fillRect(a,35,Math.ceil(dx),10)}
+  if(hoy.hits[t-1]!==hoy.feedback[t-1]){ctx.fillStyle="#744996";ctx.fillRect(a,47,Math.ceil(dx),12)}
+ }
+ const past=track.filter(e=>e[0]<lo).at(-1);
+ let current=past?past[2]:start(j),live=!past||!past[4];
+ ctx.beginPath();ctx.moveTo(0,y(current));
+ for(const [t,z,v,m,ret] of track){
+  if(t<lo||t>hi)continue;
+  ctx.lineTo(x(t),y(current));ctx.lineTo(x(t),y(v));current=v;live=!ret;
+ }
+ if(live)ctx.lineTo(w,y(current));
+ ctx.lineWidth=2.5;ctx.strokeStyle=j?"#164552":"#6c8186";ctx.stroke();
+ for(const [t,z,v] of track)if(t>=lo&&t<=hi){
+  ctx.beginPath();ctx.arc(x(t),y(v),Math.min(4,Math.max(dx*.26,1.3)),0,Math.PI*2);ctx.fillStyle=v<0?"#a13a21":"#006355";ctx.fill()
+ }
+ ctx.fillStyle="#fff";ctx.fillRect(x(tick)-4,0,8,h);ctx.fillStyle="#132e39";ctx.fillRect(x(tick)-2,0,4,h);
+}
+function card(j){
+ const r=rows[j],used=code(r.selected,tick,5),hit=r.history.hits[tick-1]==="1",after=tick<1792?code(r.history.leader,tick+1,2):null;
+ let a=code(r.ab,tick,8),e=code(r.ef,tick,8);
+ const detail=(c,q)=>'<tr><td>'+c+'</td><td>'+pair(q.slice(0,2))+'</td><td>'+pair(q.slice(2,4))+'</td><td>'+q[4]+' / '+q[6]+'</td></tr>';
+ return '<article><h3>'+titles[j]+'</h3><p class="read caption" id="call'+j+'">'+cell(used)+' · '+(hit?"correct":"error")+'</p><p class="note">'+(after?"Next leader "+cue(after):"Last scene")+' · '+r.history.traffic[tick-1]+' messages</p><table><thead><tr><th>After</th><th>First</th><th>Reverse</th><th>Ready / live</th></tr></thead><tbody>'+detail("A/B",a)+detail("E/F",e)+'</tbody></table><p class="note">The last column counts directions. '+(j?'Readiness comes first in ranking.':'Readiness is shown for comparison only.')+'</p></article>';
+}
+function local(j){
+ const seen=events[j].filter(e=>e[0]<=tick),latest=seen.at(-1)||[null,0,start(j),0,0],previous=seen.at(-2)||[null,0,start(j),0,0];
+ const [t,z,v,m,ret]=latest, counts=[[0,0],[0,0],[0,0],[0,0]];
+ for(const [,obs] of seen)counts[obs>>1][obs%2]++;
+ const status=ret?"retired":!j?"ignored":v<0?"lower priority":"ready";
+ const table=counts.map(([a,b])=>a===b?".":String(+(b>a))).join("");
+ const signed=v=>v>0?"+"+v:v;
+ const action=t!==tick?(t?"Last queried at "+num(t)+", "+num(tick-t)+" scenes ago.":"No query yet."):
+   "Patch "+(z>>1).toString(2).padStart(2,"0")+" received "+(z%2)+". "+(m>previous[3]?"A new contradiction. ":"No new contradiction. ")+"Balance "+signed(previous[2])+" → "+signed(v)+".";
+ return '<article><div class="between"><h3>'+titles[j]+'</h3><b class="number '+(v<0&&j?"bad":"good")+'" id="value'+j+'">'+signed(v)+'</b></div><div class="meter"><i></i><b style="left:'+100*(v+16)/32+'%"></b></div><div class="between note"><span>−16</span><b>'+status+'</b><span>+16</span></div><p class="read" id="action'+j+'">'+action+'</p><div class="metrics">'+metric(seen.length,"Local trials")+metric(m,"Contradictions")+metric(3+Math.floor(seen.length/32),"Retire at")+'</div><table><thead><tr><th>Patch</th><th>00</th><th>01</th><th>10</th><th>11</th></tr></thead><tbody>'+[0,1].map(y=>'<tr><td>Votes '+y+'</td>'+counts.map(q=>'<td>'+q[y]+'</td>').join("")+'</tr>').join("")+'<tr><th>Table</th>'+[...table].map(x=>'<td>'+x+'</td>').join("")+'</tr></tbody></table></article>';
+}
+function move(t){
+ const [lo,hi]=regions[el("zoom").value];
+ tick=Math.min(hi,Math.max(lo,+t));el("scene").min=lo;el("scene").max=hi;el("scene").value=tick;
+ el("point").textContent="Scene "+num(tick)+(tick>1280?" (+"+(tick-1280)+")":"")+(rows[2].flips.includes(tick)?" · feedback flipped":"");
+ el("state").innerHTML=card(0)+card(1)+card(2);el("box").innerHTML=local(0)+local(1)+local(2);
+ const j=guide();
+ el("priorQuery").disabled=!events[j].some(e=>e[0]<tick);el("nextQuery").disabled=!events[j].some(e=>e[0]>tick);
+ el("warning").disabled=!j||!rows[j].first_warning;el("stabilize").disabled=!rows[j].stable;
+ el("conflict").disabled=!rows[j].first[key];
+ story();chart(0);chart(1);chart(2);
+}
+function jump(t){
+ const [lo,hi]=regions[el("zoom").value];
+ if(t<lo||t>hi)el("zoom").value=t<=192?"start":t>=1217&&t<=1344?"shift":t>1280?"tail":"all";
+ move(t);
+}
+function watch(id){
+ const t=rows[guide()][id],sel=code(rows[guide()].selected,t,5);
+ if(sel.slice(3)!==".."){el("cue").value=sel.slice(0,2);direction();el("side").value=sel[2];el("pair").value=sel.slice(3);readKey()}
+ jump(t);
+}
+for(const [id,info] of Object.entries(examples))el(id).onclick=()=>{el("guide").value="2";focus(...info)};
+el("divergence").onclick=e=>{const b=e.target.closest("button");if(b&&b.dataset.t)jump(+b.dataset.t)};
+el("guide").onchange=()=>move(tick);
+el("conflict").onclick=()=>jump(rows[guide()].first[key][0]);
+for(const id of ["seed","scenario","hidden","dose"])el(id).onchange=change;
+for(const id of ["cue","side","pair"])el(id).onchange=()=>{direction();readKey();move(tick)};
+el("warning").onclick=()=>watch("first_warning");el("stabilize").onclick=()=>jump(rows[guide()].stable);
+el("priorQuery").onclick=()=>jump(events[guide()].filter(e=>e[0]<tick).at(-1)[0]);el("nextQuery").onclick=()=>jump(events[guide()].find(e=>e[0]>tick)[0]);
+el("prev").onclick=()=>jump(Math.max(1,tick-1));el("next").onclick=()=>jump(Math.min(1792,tick+1));
+el("scene").oninput=e=>move(e.target.value);el("deadline").onclick=()=>jump(1312);
+el("zoom").onchange=()=>move(tick);
+for(const j of [0,1,2])el("cv"+j).onclick=e=>{const [a,b]=regions[el("zoom").value];move(a+Math.floor(e.offsetX*(1+b-a)/e.currentTarget.clientWidth))};
+el("cases").innerHTML=data.comparisons.map((p,i)=>{
+ const [a,b,r]=data.runs.slice(i*3,i*3+3);
+ return '<tr><td><button data-i="'+i+'">'+(a.case==="alias"?"Perfect":"7 in 8")+' · '+a.seed+'</button></td><td>'+(a.hidden?"Hidden":"Visible")+'</td><td>'+(a.noisy?18:0)+'</td><td>'+a.errors+' / '+b.errors+' / '+r.errors+'</td><td>'+duration(a)+' / '+duration(b)+' / '+duration(r)+'</td><td>'+(p.passed?"pass":"fail")+'</td></tr>';
+}).join("");
+el("cases").onclick=e=>{const b=e.target.closest("button");if(b){selectCase(+b.dataset.i);el("scenario").scrollIntoView({block:"center"})}};
+window.addEventListener("resize",()=>{chart(0);chart(1);chart(2)});
+if(alias)focus(...examples.cold);else focus(0,"EF134",1,"start");
+</script>
+</html>

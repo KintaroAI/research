@@ -1,6 +1,6 @@
 # Column
 
-Latest check (2026-12-27) · c/00030 · Running. Give a new receiver the same protection against its first error as a mature receiver. Keep the later rule unchanged.
+Latest check (2026-12-27) · c/00030 · Complete. Protection reduced the excess in one case to 49 but increased errors in 15 other comparisons. Only five of eight shortcuts passed.
 Self-organizing competitive categorization cell — a cortical minicolumn model.
 
 ## Repository Structure
