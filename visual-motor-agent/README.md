@@ -11,6 +11,8 @@ How to work here: [`CLAUDE.md`](CLAUDE.md) · Options, tools and pitfalls by lin
 
 ## Current state (2026-12-27)
 
+[vm-00483](00483-slow-vision/README.md) · Running. Test slower updates to vision against old forecasts and acquisition on cursor boards.
+
 [vm-00482](00482-vision-drift/README.md) · Complete. With the Transformer fixed, 500 cursor updates to vision cut food forecasting from 55.91% to 1.61%. Correct-future reconstruction still located 96.97%.
 
 [vm-00481](00481-second-rule/README.md) continues the centered adapter from vm480, teaching A a vertical reversal after B learned the horizontal one. The adapter learned a second reversal by update 338 and kept the first without replay, reaching 99.87% joint accuracy on 28,118 conflicts. Across 2,000 A-only updates, B kept all 34 solves while its horizontal score margins fell by 78–80%. A gained 45 solves. [Inspect decisions](/home/user/data/research/visual-motor-agent/exp_00481/comparison.html) · [Watch the loop](/home/user/data/research/visual-motor-agent/exp_00481/videos/forecast.mp4).
@@ -1395,3 +1397,4 @@ takes up first, after the measures.
 | [00480](00480-centered-lamps/README.md) | Does subtracting mean lamp brightness preserve both command mappings? (task 00495). | Complete (2026-12-26, `exp/vm-00480`) | Subtracting mean lamp brightness raised joint movement accuracy from zero to 99.81% on 14,032 conflicts and restored all 45 original maze solves. In 2,000 B-only updates it kept A unchanged at the command level and learned the B reversal by update 486. Both planners matched their correct-mapping references. |
 | [00481](00481-second-rule/README.md) | Can the adapter learn a vertical reversal while retaining the horizontal one? (task 00496). | Complete (2026-12-26, `exp/vm-00481`) | The adapter learned a second reversal by update 338 and kept the first without replay, reaching 99.87% joint accuracy on 28,118 conflicts. Across 2,000 A-only updates, B kept all 34 solves while its horizontal score margins fell by 78–80%. A gained 45 solves. |
 | [00482](00482-vision-drift/README.md) | Can changing vision alone break a frozen predictor? (task 00497). | Complete (2026-12-27, `exp/vm-00482`) | With the Transformer fixed, 500 cursor updates to vision cut food forecasting from 55.91% to 1.61%. Correct-future reconstruction still located 96.97%. |
+| [00483](00483-slow-vision/README.md) | Can a slower visual learning rate protect existing forecasts? (task 00498). | Running (2026-12-27) | Test slower updates to vision against old forecasts and acquisition on cursor boards. |
