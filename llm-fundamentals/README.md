@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-27)** · 83 experiments through [00082](00082-copy-window/README.md). Planned. Choose the parent by its last four forecasts instead of one and check whether the new branch takes over.
+**State (2026-12-27)** · 84 experiments through [00083](00083-within-text/README.md). Planned. Pair the same incoming passages with earlier text from the same or a different source.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -255,6 +255,7 @@ pip install torch numpy
 | [00080-pair-alarm](./00080-pair-alarm/) | Complete | Both alarms detected swapped vowels by excerpt three. Both also fired once on a familiar Shakespeare return. |
 | [00081-third-branch](./00081-third-branch/) | Complete | Four consecutive warnings detected both spelling conflicts by excerpt six. Only the copy of the story learner preserved both old skills. |
 | [00082-copy-window](./00082-copy-window/) | Planned | Choose the parent by its last four forecasts instead of one and check whether the new branch takes over. |
+| [00083-within-text](./00083-within-text/) | Planned | Pair the same incoming passages with earlier text from the same or a different source. |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 
