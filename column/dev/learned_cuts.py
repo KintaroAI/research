@@ -16,36 +16,43 @@ ARCHIVE = {
 ARMS = ('Learned', 'Uniform')
 
 
-def fit_pooled(primitives, paths, outcomes):
-    """C40 ranking with fixed work. Share the 21 window maps across six cues."""
+def fit_pooled(primitives, paths, outcomes, budgets=None):
+    """Share window maps across cues. Optionally pad work to a per-trial limit."""
     maps = {k: compile_links(primitives, word) for k, word in PIECES.items()}
     grids = [compile_links(primitives, word) for word in SYMMETRIES]
-    keys = [(size, grid) for size in range(1, 7) for grid in grids]
-    assert len(set(keys)) == 48
-    tally = {cue: dict.fromkeys(keys, (0, 0, 0)) for cue in outcomes}
+    assert len(set(grids)) == 8
+    identity = tuple(range(36))
+    tally = {cue: {} for cue in outcomes}
     wins, names, strings = Counter(), {}, set()
     stages = {cue: {} for cue in outcomes}
-    compositions = updates = 0
+    compositions = padded = updates = 0
     for n, path in enumerate(paths, 1):
+        limit = 6 if budgets is None else budgets[n-1]
+        assert 0 < len(path) <= limit and (budgets is not None or len(path) == limit)
+        keys = [(size, grid) for size in range(1, limit+1) for grid in grids]
         counts = Counter()
-        for i in range(6):
-            grid = tuple(range(36))
-            for j in range(i, 6):
-                grid = tuple(grid[p] for p in maps[path[j]])
+        for i in range(limit):
+            grid = identity
+            for j in range(i, limit):
+                step = maps[path[j]] if j < len(path) else identity
+                grid = tuple(grid[p] for p in step)
+                padded += 1
+                if j >= len(path):
+                    continue
                 compositions += 1
                 word = path[i:j+1]
                 key = (len(word), grid)
                 counts[key] += 1
                 names[key] = min(word, names.get(key, word))
                 strings.add(word)  # Audit only, never used for lookup.
-        assert sum(counts.values()) == 21
+        assert sum(counts.values()) == len(path)*(len(path)+1)//2
         for cue, bits in outcomes.items():
             bit = bits[n-1]
             wins[cue] += bit
             table = tally[cue]
             for key in keys:
                 k = counts[key]
-                x, xx, xy = table[key]
+                x, xx, xy = table.get(key, (0, 0, 0))
                 table[key] = x+k, xx+k*k, xy+k*bit
                 updates += 1
             if n in CUTS:
@@ -54,7 +61,10 @@ def fit_pooled(primitives, paths, outcomes):
                 bank.names = names
                 bank.counts = {k: table[k] for k in names}
                 stages[cue][str(n)] = dict(bank.selection(), strings=len(strings))
-    return stages, dict(windows=compositions, updates=updates)
+    cost = dict(windows=compositions, updates=updates)
+    if budgets is not None:
+        cost['padded'] = padded
+    return stages, cost
 
 
 def replay(old):

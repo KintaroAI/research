@@ -12,14 +12,14 @@ PIECES = dict(zip('DEFGHIJKLMNO', (''.join(p) for n in (2, 3)
 CODES = {word: k for k, word in PIECES.items()}
 
 
-def lattice(raw):
+def lattice(raw, slots=SLOTS):
     """A vertex is (pieces used, primitive offset). Exclude all dead ends."""
     n = len(raw)
-    if not 12 <= n <= 18 or not set(raw) <= {'A', 'B'}:
-        raise ValueError('Expected 12 to 18 A/B moves')
+    if slots < 1 or not 2*slots <= n <= 3*slots or not set(raw) <= {'A', 'B'}:
+        raise ValueError('Expected two or three A/B moves per slot')
     layers = []
-    for t in range(SLOTS):
-        after = SLOTS - t - 1
+    for t in range(slots):
+        after = slots - t - 1
         layer = {}
         for start in range(2*t, 3*t+1):
             choices = [(j, CODES[raw[start:j]]) for j in (start+2, start+3)
@@ -30,7 +30,7 @@ def lattice(raw):
     return layers
 
 
-def best_path(layers, weights, draw):
+def best_path(layers, weights, draw, draw_range=DRAW):
     """Viterbi plus counts of tied suffixes. Unrank in lexical length order."""
     suffix = {j: (1, 1) for choices in layers[-1].values() for j, _ in choices}
     routes = []
@@ -44,7 +44,7 @@ def best_path(layers, weights, draw):
         routes.append(links)
         suffix = values
     ties = suffix[0][1]
-    assert DRAW % ties == 0
+    assert draw_range % ties == 0
     rank = draw % ties
     path, i = [], 0
     for links in reversed(routes):
@@ -54,12 +54,12 @@ def best_path(layers, weights, draw):
                 i = j
                 break
             rank -= ways
-    assert len(path) == SLOTS and rank == 0
+    assert len(path) == len(layers) and rank == 0
     return ''.join(path), ties
 
 
-def update(layers, weights):
-    """Expected piece counts under the previous model, summed before rounding."""
+def statistics(layers, weights):
+    """Return total path mass and unnormalized expected occurrences."""
     forward = [{0: 1}]
     for layer in layers:
         totals = Counter()
@@ -79,7 +79,13 @@ def update(layers, weights):
                 totals[i] += suffix
                 occurrences[k] += forward[t][i]*suffix
         backward = totals
-    assert backward[0] == mass and sum(occurrences.values()) == SLOTS*mass
+    assert backward[0] == mass and sum(occurrences.values()) == len(layers)*mass
+    return mass, occurrences
+
+
+def update(layers, weights):
+    """Expected piece counts under the previous model, summed before rounding."""
+    mass, occurrences = statistics(layers, weights)
     return {k: w + (2*SCALE*occurrences[k]+mass)//(2*mass) for k,w in weights.items()}
 
 

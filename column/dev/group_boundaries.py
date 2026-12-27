@@ -163,7 +163,7 @@ def assess(row, extra_streams=None):
                 progression[n][arm] += int(ok)
                 if arm != 'Flat':
                     identified[n][arm] += int(ok and len(winner) == c['width'])
-                    assert snap['windows'] == 21 * int(n)
+                    assert snap['windows'] == sum(len(s)*(len(s)+1)//2 for s in streams[arm][:int(n)])
         scores = {}
         single = {}
         for arm, test in c['tests'].items():
