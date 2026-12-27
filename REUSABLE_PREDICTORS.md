@@ -21,6 +21,8 @@ Start with `./research tool temporary-branching` and `./research code "self-gene
 Check the two- and three-predictor scoring paths before training.
 Measure each branch on both skills before return practice. All six [blind forecasts](research_tools/reasoning/README.md#what-the-averages-hide)
 got the roles of the two learners backwards in [F58](llm-fundamentals/00058-fast-opening/README.md).
+Before running, check that the logs can match each branch's loss to the routed loss on the same
+examples. The [review pilot](research_tools/critique/README.md) found a failure hidden by separate totals.
 
 ## Research priorities
 

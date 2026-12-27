@@ -1,0 +1,42 @@
+{
+  "P1": {
+    "X": "confirms",
+    "Y": "confirms",
+    "why": "The parent itself improves on G in all three G starts. Even the S-parent null has 960 later excerpts, supporting the reported schedule-specific finding despite only two skips."
+  },
+  "P2": {
+    "X": "covered",
+    "Y": "covered",
+    "why": "The stability and retirement columns already give all seven positive gaps. The report also gives identical starting pairs and earlier first A/B use on the matched starts."
+  },
+  "P3": {
+    "X": "covered",
+    "Y": "covered",
+    "why": "Shared AND accepted everyone, so accepted harm equals the reported overall deficit. Sparse hidden AND had no acceptances. The report explicitly says every visible proposal was exact."
+  },
+  "P4": {
+    "X": "unresolved",
+    "Y": "qualifies",
+    "why": "Only two forecasts survived per world, both losing recognition, so X has little basis for a rate comparison. Y isolates a 30.03-point net food loss on targets both pairs recognized versus only 0.50 points for letters. This separates a substantial food failure from recognition losses even though both aggregate preservation gates fail."
+  },
+  "P5": {
+    "X": "confirms",
+    "Y": "confirms",
+    "why": "The bound confirms the spacing explanation on every narrow miss. The three wide misses are inconclusive under that bound. Grouping swaps confirms the reported projection advantage, much larger at 60 degrees."
+  },
+  "P6": {
+    "X": "covered",
+    "Y": "unresolved",
+    "why": "Every decision already matched the source choice, so weighting by group reproduces the labeled scores exactly. No old history chose Standard for the proposed margin comparison."
+  },
+  "P7": {
+    "X": "confirms",
+    "Y": "confirms",
+    "why": "Every timely first alarm had zero entry carry. Both local i/o rises clear 16, supporting fresh evidence, but SG had already fired and its rise cannot count as a hit."
+  },
+  "P8": {
+    "X": "covered",
+    "Y": "confirms",
+    "why": "The report assigns all seven extra tail errors to clean visible starts. Equal exhaustive scores add support to the reported scene-7 protection of an accidental E/F pair and unchanged or worse A/B preparation."
+  }
+}

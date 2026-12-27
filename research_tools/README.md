@@ -88,6 +88,11 @@ Use `--limit 3` with `find` or `code` to restrict the output. The default is eig
 
 ## Testing research usefulness
 
+The [independent critic test](critique/README.md) kept the full plans and applied 16 proposed
+checks to saved observations. The solo editor won six of eight comparisons. One check uncovered
+a new distinction between recognition and forecasting. When requesting a check, ask which conclusion
+it could change and how many observations can actually contribute to it.
+
 The [blind evaluation of experiment design](reasoning/README.md) compared 72 forecasts with recorded
 outcomes and reviewed proposals against 12 historical plans. Giving reviewers the full plans changed
 which designs they preferred. [Rebuild the scores](reasoning/REPRODUCE.md) from the saved responses.

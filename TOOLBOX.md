@@ -655,6 +655,11 @@ the usual rate [V482]. At one hundredth of that rate, vision located all 2,048 t
 within two pixels, yet prediction fell to 44.58%. At 3,000 updates it reached 11.38% and only 194/1,224
 cursor clips passed the layout check [V483]. [Watch the comparison](/home/user/data/research/2026-12-27/videos/vm-00483.mp4).
 
+Match each target across both forecasts and both reconstructions. Among targets both vision pairs still
+recognized, count lost forecast hits minus new hits and divide by all targets. In a [recount of V482](research_tools/critique/README.md)
+after 20,000 updates, this accounted for 615 net lost food hits out of 2,048. Only 71 of 14,336 letters
+remained readable under both pairs, too few to test for a ten-point loss this way.
+
 ### Selecting vision by reconstruction error
 
 Reconstruct the last four observed frames with two frozen encoder and decoder pairs. Select the pair with
