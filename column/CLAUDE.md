@@ -1,6 +1,6 @@
 # Column
 
-Latest check (2026-12-27) · c/00019 · Running. Which cue directions remain reliable when timing and repetition change together?
+Latest check (2026-12-27) · c/00019 · Complete. One counterexample per block helped select a stable order relation. Without exceptions, paired accuracy fell from 72/72 to 24/72.
 Self-organizing competitive categorization cell — a cortical minicolumn model.
 
 ## Repository Structure

@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Which signals deserve a vote? · Column 19</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#153139;--quiet:#50676a;--line:#d9e1dd;--teal:#006552;--pale:#e8f6f0;--slate:#375580;--rust:#924512}
+body{background:#f4f5f1;color:var(--ink);font:15px/1.5 system-ui,sans-serif;margin:0}
+main{max-width:1000px;padding:32px 24px;margin:auto}header,.flex,.line,.buttons{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+header,.line{justify-content:space-between}
+.eyebrow{font:600 12px/1.5 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.07em;color:var(--teal)}
+h1,h2,h3{line-height:1.16;letter-spacing:-.035em;margin:5px 0 11px}
+h1{font-size:clamp(29px,4vw,44px);margin-top:10px}h2{font-size:clamp(21px,3vw,27px)}h3{font-size:18px}
+p{margin:8px 0;max-width:85ch}section{background:white;border:1px solid var(--line);border-radius:16px;padding:22px;margin:17px 0}
+small,.note,footer{color:var(--quiet);font-size:14px}
+button,select{cursor:pointer;min-height:37px;font:inherit;background:white;color:var(--ink);border:1px solid #9cb0a9;border-radius:8px;padding:6px 10px}
+button:hover,select:hover{border-color:var(--teal)}button[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:white}
+:focus-visible{outline:3px solid #c0650b;outline-offset:3px}input{cursor:pointer;width:100%;accent-color:var(--teal);margin:10px 0 5px}
+summary{cursor:pointer;color:var(--teal);font-weight:600}.buttons{margin:14px 0}
+.why{padding:14px 15px;border-radius:10px;background:#f3f6f4;margin:16px 0}.why p{margin:0}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:15px 0}
+.step{padding:10px;border:1px solid var(--line);border-radius:10px}.step.here{border-color:var(--teal);background:var(--pale)}
+.step .label{font-weight:600;font-size:14px}
+.step .seq{display:flex;gap:4px;margin-top:8px}.seq span{font:600 13px/1.5 ui-monospace,monospace;color:var(--slate)}
+.seq span.alt{color:var(--rust)}
+table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:14px}
+th,td{padding:8px 4px;text-align:right;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+th{font-weight:500;color:var(--quiet)}th:first-child,td:first-child{text-align:left}
+#results th:first-child{width:25%}
+td.full{color:var(--teal);font-weight:600}tr.on{background:var(--pale)}
+.tiles{display:grid;grid-template-columns:repeat(var(--width),1fr);gap:3px;margin:16px 0}
+.tiles span{display:grid;place-items:center;min-height:35px;background:#edf1f0;border-radius:4px;font:600 16px/1 ui-monospace,monospace}
+.tiles .cue{color:white;background:var(--slate)}.tiles .decoy{background:#f9e6d8;color:var(--rust)}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:12px}
+.pick{background:#f2f6f4;border-radius:10px;padding:11px 13px}.pick.good{background:var(--pale)}.pick.bad{background:#fcf0e8}
+.pick b{display:block;font-size:19px;line-height:1.3}.good b{color:var(--teal)}.bad b{color:var(--rust)}
+.mt{margin-top:18px}
+#pairs td:first-child{font:600 15px ui-monospace,monospace}.foot{padding-top:15px;border-top:1px solid var(--line);margin-top:14px}
+@media(max-width:760px){
+main{padding:18px 12px}section{padding:15px 12px}.grid,.steps{grid-template-columns:1fr 1fr}
+button,select{padding:6px 7px;font-size:14px}.tiles.long{grid-template-columns:repeat(var(--half),1fr)}th,td{font-size:13px;padding:7px 4px}.buttons{gap:7px}
+}
+@media(max-width:510px){
+body{font-size:14px}th,td{font-size:12px;padding:7px 2px}.eyebrow{font-size:11px}.tiles{gap:2px}.tiles span{font-size:13px}
+.tiles.medium{grid-template-columns:repeat(var(--half),1fr)}.step .label{font-size:13px}.step .seq{gap:3px}.step .seq span{font-size:12px}.grid,.steps{gap:6px}.pick{padding:9px}
+}
+</style></head>
+<body><main>
+<header><div class="eyebrow">KintaroAI · Column 19 · 27 Dec 2026</div><button id="reset">Reset</button></header>
+<h1>Which signals deserve a vote?</h1>
+<p>One learner must use both short cues and repeated cues to select between two opposite answers. A second sequence often accompanies the correct answer. How can the learner tell which sequence to trust?</p>
+<section>
+<div class="eyebrow">01 · A shortcut during learning</div>
+<h2>Change what the learner experienced</h2>
+<div class="buttons">
+<button data-task="exception">One exception per block</button><button data-task="perfect">No exceptions</button>
+<label>First rule <select id="first"><option>XOR</option><option>XNOR</option></select></label>
+</div>
+<p>The four lesson blocks below show the distractor sequence in each example. The actual cues are AB or AAABBA for XOR and BA or ABBAAA for XNOR. The selector sees six types of tiles with no labels for their roles.</p>
+<div class="steps" id="stages"></div>
+<label for="step" class="line"><b>Completed lessons</b><output id="age"></output></label>
+<input id="step" type="range" min="5" max="20" value="10">
+<div class="flex">
+<button data-step="6">First new rule</button><button data-step="10">Before repetition</button><button data-step="20">Final</button>
+</div>
+<p class="note">Each score counts how often both rules work on the same timing and distractor pattern. Each test has 72 choices of timing, position and distractor order. The last two columns show the lowest scores across lessons 6–20.</p>
+<table id="results">
+<thead><tr><th>Learner</th><th>Short now</th><th>Repeated now</th><th>Worst short</th><th>Worst repeated</th></tr></thead>
+<tbody id="totals"></tbody></table>
+<div class="why"><p id="highlight" aria-live="polite"></p></div>
+<details><summary>How the four learners work</summary>
+<p>Every learner counts pairs of visible tiles over the opening and selects a table before seeing its output. Counts use all occurrences. Presence keeps one vote for each ordered pair. Direction compares how often the two possible orders occurred, keeping the sign of the difference. These three learners pick the closest branch average.</p>
+<p>Stable direction keeps a vote only for pairs that have always pointed one way in the first branch and the opposite way in the second. The majority of eligible votes determines the answer. All learners favor the first table on a tie.</p>
+<p>Once a consequence arrives, the matching table updates its own opening statistics. The first conflict recruits the spare. Both tables learn the four possible neighbor outcomes in one lesson. No previous lessons are replayed.</p>
+</details>
+</section>
+<section>
+<div class="eyebrow">02 · A frozen decision</div>
+<h2>Move the distractor and inspect every vote</h2>
+<p>Try changing DEF to FED, then switch between training with and without exceptions above. Blue marks the cues and orange marks the distractor. Dots are neutral observations.</p>
+<div class="buttons">
+<label>Cues <select id="family"><option value="short">Short</option><option value="repeat" selected>Repeated</option></select></label>
+<label>Rule <select id="rule"><option>XOR</option><option>XNOR</option></select></label>
+<label>Distractor <select id="decoy"></select></label>
+<label>Placement <select id="site"><option value="start">Start</option><option value="middle">Middle</option><option value="end">End</option></select></label>
+<label>Neutral tiles <select id="time"></select></label>
+</div>
+<div class="tiles" id="signal"></div>
+<p class="note">The three timing numbers count neutral tiles before, within and after the cue pattern. Each prediction covers all eight-tile input rows, whose seven resulting tiles depend on the selected rule.</p>
+<div class="grid" id="picks"></div>
+<h3 class="mt" id="eligible"></h3>
+<p>Each line compares the two possible orders of a pair. For example, AB means A came before B more often than B came before A. Green rows carry a stable vote. A dash means that neither direction has unanimous support or there is no vote.</p>
+<div class="flex"><button data-show="chosen">Voting pairs</button><button data-show="all">All 15 pairs</button></div>
+<table><thead><tr><th>Pair</th><th>Counts here</th><th>First branch</th><th>Second branch</th><th>Vote</th></tr></thead><tbody id="pairs"></tbody></table>
+<p id="why" class="note"></p>
+<details class="foot"><summary>What the controls replay</summary>
+<p>Each selection and every prototype sum comes from a frozen evaluation. This page explains those selections with the saved counts. Learning never sees the test results. The same timing and distractor position are used for opposite targets. Giving both targets the identical opening is an impossible control.</p>
+</details>
+</section>
+<footer>Deterministic CPU test. A and B deliberately share a majority direction across the short and repeated patterns. The task tests whether the learner identifies that relation among competitors. This is a controlled case with clean observations and known episode boundaries.</footer>
+</main><script>
+'use strict';
+const data=__RESULTS__;
+const el=x=>document.getElementById(x);
+const labels={counts:'Counts',presence:'Presence',direction:'Direction',stable:'Stable direction'};
+const names=['XOR','XNOR'];
+const fmt=x=>x===72?'100%':x===0?'0%':(100*x/72).toFixed(1)+'%';
+const seq=(p,v)=>v===0?'—':(v<0?p[1]+p[0]:p).replaceAll('.','·');
+let condition='exception',show='chosen';
+function inspect(runs,t,first){
+ const family=el('family').value,actual=names.indexOf(el('rule').value);
+ const index=data.cases.findIndex(c=>c.timing.join(' / ')===el('time').value&&c.site===el('site').value&&c.decoy===el('decoy').value);
+ const record=data.cases[index][family][names[actual]],str=record.text;
+ const strip=el('signal');strip.style.setProperty('--width',str.length);
+ strip.style.setProperty('--half',Math.ceil(str.length/2));
+ strip.className='tiles'+(str.length>25?' long':str.length>13?' medium':'');
+ strip.innerHTML=Array.from(str,x=>'<span class="'+('DEF'.includes(x)?'decoy':'AB'.includes(x)?'cue':'')+'">'+(x==='.'?'·':x)+'</span>').join('');
+ const selectors={};
+ el('picks').innerHTML=Object.keys(labels).map(key=>{
+   const pick=first^(+runs[key].checks[t][family].routes[index][first^actual]);
+   selectors[key]=pick;
+   return '<div class="pick '+(pick===actual?'good':'bad')+'">'+labels[key]+'<b>'+names[pick]+'</b>'+(pick===actual?'Correct':'Wrong')+'</div>';
+ }).join('');
+ const c=runs.stable.checks[t];
+ let net=0,active=0;
+ el('pairs').innerHTML=data.pairs.map((p,i)=>{
+   const a=c.sums[0][i],b=t?c.sums[1][i]:0;
+   const left=Math.abs(a)===c.visits[0]?Math.sign(a):0;
+   const right=t&&Math.abs(b)===c.visits[1]?Math.sign(b):0;
+   const eligible=left*right===-1;
+   const [x,y]=record.counts[i];
+   const vote=eligible?left*Math.sign(x-y):0;
+   net+=vote;active+=Number(eligible);
+   if(!eligible&&show==='chosen')return '';
+   return '<tr class="'+(eligible?'on':'')+'"><td>'+p.replaceAll('.','·')+'</td><td>'+x+' vs '+y+'</td><td>'+seq(p,left)+'</td><td>'+seq(p,right)+'</td><td>'+(vote?names[first^Number(vote<0)]:'—')+'</td></tr>';
+ }).join('')||'<tr><td colspan="5">No opposing stable directions.</td></tr>';
+ el('eligible').textContent=active+' of 15 pairs eligible';
+ if((first^Number(net<0))!==selectors.stable)throw Error('Vote mismatch');
+ el('why').textContent=(net===0?'Tie. The first table wins.':'The winning margin is '+Math.abs(net)+' vote'+(Math.abs(net)===1?'':'s')+'.')+' The stable selector chose '+names[selectors.stable]+'.';
+}
+function render(){
+ const lesson=+el('step').value,t=lesson-5,first=names.indexOf(el('first').value);
+ const runs=data.runs[condition][names[first]];
+ el('age').textContent=lesson+' / 20';
+ document.querySelectorAll('[data-task]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.task===condition)));
+ document.querySelectorAll('[data-show]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.show===show)));
+ document.querySelectorAll('[data-step]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.step===lesson)));
+ el('stages').innerHTML=[0,1,2,3].map(j=>{
+  const examples=runs.stable.training.slice(j*5,j*5+5);
+  return '<div class="step '+(Math.floor((lesson-1)/5)===j?'here':'')+'"><div class="label">'+(j>=2?'Repeated':'Short')+' · '+names[first^(j%2)]+'</div><small>Lessons '+(j*5+1)+'–'+(j*5+5)+'</small><div class="seq">'+examples.map((x,k)=>{
+    const d=x.opening.slice(1,4);
+    return '<span class="'+(d==='FED'?'alt':'')+'" style="opacity:'+(k+5*j<lesson?1:.48)+'">'+d+'</span>';
+  }).join('')+'</div></div>';
+ }).join('');
+ el('totals').innerHTML=Object.keys(labels).map(key=>{
+   const run=runs[key],c=run.checks[t];
+   return '<tr><td>'+labels[key]+'</td>'+[c.short.both,c.repeat.both,run.worst.short,run.worst.repeat].map(x=>'<td class="'+(x===72?'full':'')+'">'+fmt(x)+'</td>').join('')+'</tr>';
+ }).join('');
+ const snap=runs.stable.checks[t];
+ el('highlight').textContent='Stable direction at lesson '+lesson+' solved both rules on '+snap.short.both+'/72 short and '+snap.repeat.both+'/72 repeated cases. '+(lesson<6?'Only the first table exists.':lesson<=10?'It has never trained on repeated cues.':'Both cue families now contribute to its memory.');
+ inspect(runs,t,first);
+}
+for(const [id,items] of [['time',data.cases.map(x=>x.timing.join(' / '))],['decoy',data.cases.map(x=>x.decoy)]]){
+ for(const value of new Set(items))el(id).appendChild(new Option(value,value));
+}
+document.querySelectorAll('[data-task]').forEach(b=>b.onclick=()=>{condition=b.dataset.task;render()});
+document.querySelectorAll('[data-show]').forEach(b=>b.onclick=()=>{show=b.dataset.show;render()});
+document.querySelectorAll('[data-step]').forEach(b=>b.onclick=()=>{el('step').value=b.dataset.step;render()});
+document.querySelectorAll('select,input').forEach(e=>e.addEventListener('input',render));
+el('reset').onclick=()=>{
+ condition='exception';show='chosen';el('time').selectedIndex=1;
+ for(const [key,val] of Object.entries({first:'XOR',step:'10',rule:'XOR',family:'repeat',site:'start',decoy:'FED'}))el(key).value=val;
+ render();
+};
+el('reset').click();
+</script></body></html>

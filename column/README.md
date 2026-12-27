@@ -1,6 +1,6 @@
 # column
 
-**Current · 2026-12-27** · [c/00019](00019-stable-directions/README.md) · Running. Which cue directions remain reliable when timing and repetition change together?
+**Current · 2026-12-27** · [c/00019](00019-stable-directions/README.md) · Complete. One counterexample per block helped select a stable order relation. Without exceptions, paired accuracy fell from 72/72 to 24/72.
 Self-organizing competitive categorization cell — a cortical minicolumn model.
 
 ## What
@@ -259,7 +259,7 @@ Pure CPU, PyTorch. ~5,000 steps/s for instantaneous and streaming.
 | 00016 | Receptive fields | RF 8×4→4 gets 0.993 vs single 0.500 on 32D conjunctions; fragile configs |
 | [00017](00017-order-branches/README.md) | Order-selected branches | Complete · Both rules stayed intact while timing bias drove joint accuracy to zero. Balanced cue timings restored 100% on all 106 timings. |
 | [00018](00018-trace-saturation/README.md) | Saturating an order trace | Complete · Counting pair presence passed 541/541 biased timings. It failed when repetition itself signaled the rule. |
-| [00019](00019-stable-directions/README.md) | Stable pair directions | Running · Which cue directions remain reliable when timing and repetition change together? |
+| [00019](00019-stable-directions/README.md) | Stable pair directions | Complete · One counterexample per block helped select a stable order relation. Without exceptions, paired accuracy fell from 72/72 to 24/72. |
 
 ## Repository structure
 
