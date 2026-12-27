@@ -1,6 +1,6 @@
 # Column
 
-Latest check (2026-12-27) · c/00024 · Complete. A challenger let the correct rule take over in 1–4 observations when an early shortcut broke. Greedy needed 35–296.
+Latest check (2026-12-27) · c/00025 · Running. Compare permanent rejection with a local tolerance for occasional bad feedback under the same sparse competition.
 Self-organizing competitive categorization cell — a cortical minicolumn model.
 
 ## Repository Structure

@@ -1,6 +1,6 @@
 # column
 
-**Current · 2026-12-27** · [c/00024](00024-sparse-discovery/README.md) · Complete. A challenger let the correct rule take over in 1–4 observations when an early shortcut broke. Greedy needed 35–296.
+**Current · 2026-12-27** · [c/00025](00025-noisy-feedback/README.md) · Running. Compare permanent rejection with a local tolerance for occasional bad feedback under the same sparse competition.
 Self-organizing competitive categorization cell — a cortical minicolumn model.
 
 ## What
@@ -265,6 +265,7 @@ Pure CPU, PyTorch. ~5,000 steps/s for instantaneous and streaming.
 | [00022](00022-cue-branches/README.md) | Cue order and an activity baseline | Complete · Using the other seven cells rejected four misleading proposals, raised hidden-rule accuracy from 62.5% to 75% and kept visible rules perfect. |
 | [00023](00023-find-the-cue/README.md) | Which cue selects the branch? | Complete · A/B won all four searches over 15 cue pairs. The visible rules were perfect. Hiding one input triggered refusal and left the other rule intact. |
 | [00024](00024-sparse-discovery/README.md) | Can sparse competition find the right branch? | Complete · A challenger let the correct rule take over in 1–4 observations when an early shortcut broke. Greedy needed 35–296. |
+| [00025](00025-noisy-feedback/README.md) | What if one reward in a hundred is wrong? | Running · Compare permanent rejection with a local tolerance for occasional bad feedback under the same sparse competition. |
 
 ## Repository structure
 
