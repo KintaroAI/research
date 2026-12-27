@@ -37,7 +37,7 @@ Scores on the training stream include repeated passages.
 | Return order | Period | Keep | Routed |
 |---|---|---:|---:|
 | S then G | First eight S | 2.1393 | 2.1392 |
-| S then G | All S | 2.1121 | 2.1769 |
+| S then G | All S | 2.1121 | 2.1768 |
 | S then G | First eight G | 2.0368 | 1.5009 |
 | S then G | All G | 1.5508 | 1.4906 |
 | S then G | Both | 1.8021 | 1.7979 |
