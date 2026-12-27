@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-27)** · 87 experiments through [00086](00086-average-drift/README.md). Planned. Measure the change in each saved branch from its own starting score while the detector waits.
+**State (2026-12-27)** · 88 experiments through [00087](00087-smaller-shifts/README.md). Planned. Measure which of six new spelling conflicts threaten old skills and which trigger sustained warnings before adding any capacity.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -259,6 +259,7 @@ pip install torch numpy
 | [00084-second-average](./00084-second-average/) | Planned | Check whether a slower average preserves both old skills from different starting weights in the original document order. |
 | [00085-second-window](./00085-second-window/) | Planned | Keep the four-excerpt rule and check both source orders with independently trained pairs and a new permutation of the third text. |
 | [00086-average-drift](./00086-average-drift/) | Planned | Measure the change in each saved branch from its own starting score while the detector waits. |
+| [00087-smaller-shifts](./00087-smaller-shifts/) | Planned | Measure which of six new spelling conflicts threaten old skills and which trigger sustained warnings before adding any capacity. |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 
