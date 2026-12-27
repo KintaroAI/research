@@ -8,18 +8,18 @@ Research repository for AGI development (KintaroAI): small hands-on experiments 
 
 There are four topics. Each is a directory with its own `README.md` (overview, current state, progress table), its own `CLAUDE.md` (how to work in it: read it before working there), numbered experiments, `tasks/` and `dev/`.
 
-### Topics and state (2026-12-26)
+### Topics and state (2026-12-27)
 
 | Topic | What it is | State | Latest experiment |
 |---|---|---|---|
 | `visual-motor-agent/` | One universal next-token model (pixels, body, moves) living one life and learning online; C++/CUDA model, Python worlds, small PyTorch models beside it | **Active** since 2026-10-23 | vm-00481 (2026-12-26). The adapter learned a second reversal by update 338 and kept the first without replay, reaching 99.87% joint accuracy on 28,118 conflicts. |
-| `thalamus-sorter/` | Topographic maps from temporal correlation; clusters wired to columns, a feedback loop, a forage benchmark | Parked | ts-00028 (2026-11-14); before it ts-00027 (April) |
+| `thalamus-sorter/` | Topographic maps from temporal correlation; clusters wired to columns, a feedback loop, a forage benchmark | Running · 2026-12-27 | 28 through ts-00029. Can time-local correlations find a shortlist of candidate input pairs for a learned rule? |
 | `column/` | A soft winner-take-all cell with Hebbian learning and no backprop (a cortical minicolumn model) | Parked since 2026-03-18 | 00016 |
 | `llm-fundamentals/` | GPT-2 training in raw CUDA/C: banded sparsity, grokking, sequential evaluation, fact memorization | Parked since 2026-11-12 | 00021 |
 
-### Current focus (2026-12-26)
+### Current focus (2026-12-27)
 
-All current work is in `visual-motor-agent/`. Its `CLAUDE.md` has the owner's standing decisions, where things are, and the rules for running, reading and reporting.
+The visual experiments are in `visual-motor-agent/`. Its `CLAUDE.md` has the owner's standing decisions, where things are, and the rules for running, reading and reporting.
 
 - **The world model first, and watching first** (the owner, 2026-11-26). Prediction, dream and memory are improved before anything else, for now without the model's own moves or decisions: it watches worlds that move by themselves (moving discs; the Breakout court played by a script). Two models are compared by measures that do not depend on their parts, never by the loss (`visual-motor-agent/dev/wm_measures.py`; `visual-motor-agent/ARCHITECTURE.md` section 15).
 - **The plan being followed** is `visual-motor-agent/ARCHITECTURE.md` section 16. The carried state was first tried in vm-00152 and revisited with video clips in vm-00168 and vm-00178.

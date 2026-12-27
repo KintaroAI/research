@@ -6,7 +6,7 @@ Topographic map formation via temporal correlation — neurons that fire togethe
 
 - **`dev/`** — Active development (work here)
 - **`NNNNN-experiment-name/`** — Archived experiment snapshots with README documenting results
-- Experiments use `ts-NNNNN` naming. Latest: ts-00028 (bottleneck codes on the plane)
+- Experiments use `ts-NNNNN` naming. Latest · ts-00029 · Running. Can time-local correlations find a shortlist of candidate input pairs for a learned rule?
 
 ## Setup & Run
 
