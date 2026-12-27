@@ -1,6 +1,6 @@
 # Column
 
-Latest check (2026-12-27) · c/00022 · Running. Test whether local branches keep useful neighbors and reject a shared rhythm.
+Latest check (2026-12-27) · c/00022 · Complete. Using the other seven cells rejected four misleading proposals, raised hidden-rule accuracy from 62.5% to 75% and kept visible rules perfect.
 Self-organizing competitive categorization cell — a cortical minicolumn model.
 
 ## Repository Structure

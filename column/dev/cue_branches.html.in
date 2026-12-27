@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>When should a branch refuse a signal? · Column 22</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#102e3c;--soft:#516774;--paper:#f2f5f6;--line:#cddade;--blue:#2756a1;--wash:#e8f0fe;--mint:#dff3e9;--teal:#076350;--amber:#8d4316;--clay:#fff0e2}
+body{background:var(--paper);color:var(--ink);margin:0;font:15px/1.52 system-ui,sans-serif}
+main{max-width:1050px;margin:auto;padding:30px 20px 46px}
+header,.row,.controls,.timeline{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header{justify-content:space-between}
+.eyebrow{font:650 12px/1.5 ui-monospace,monospace;color:var(--teal);text-transform:uppercase;letter-spacing:.08em}
+h1,h2,h3{letter-spacing:-.035em;line-height:1.13;margin:10px 0}
+h1{font-size:clamp(30px,4.2vw,44px)}h2{font-size:clamp(22px,3.2vw,27px)}h3{font-size:19px}
+p{margin:9px 0;max-width:90ch}
+section,.panel{border-radius:15px;border:1px solid var(--line);background:#fff}
+section{padding:22px;margin:18px 0}
+.panel{padding:15px;min-width:0}
+button,select,input{font:inherit;cursor:pointer;accent-color:var(--blue);color:inherit;max-width:100%}
+button,select{min-height:37px;padding:5px 11px;background:white;border:1px solid #a5b9c2;border-radius:8px}
+button:hover,select:hover{border-color:var(--blue)}
+:focus-visible{outline:3px solid #e78731;outline-offset:3px}
+.controls{gap:12px;padding:12px 14px;background:#e2eaed;border-radius:11px;margin:17px 0}
+label{font-size:14px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+label input[type=checkbox]{width:18px;height:18px}
+.timeline{font:600 16px/1.5 ui-monospace,monospace;color:var(--blue);gap:3px;margin:12px 0}
+.timeline span{width:5px;height:5px;background:#abc0d2;border-radius:50%}
+.timeline b{margin:0 2px;padding:2px 7px;background:var(--wash);border-radius:6px}
+.bits{display:grid;grid-template-columns:repeat(9,minmax(0,1fr)) .2fr repeat(2,minmax(0,1fr));gap:7px;margin:14px 0 6px}
+.bits button{width:100%;padding:6px 1px;font-size:21px;font-weight:600;line-height:1.4;min-height:59px}
+.bits small{display:block;font-size:12px;color:var(--soft);font-weight:500}
+.bits button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:white}
+.bits button[aria-pressed=true] small{color:#cfdee7}
+.bits button.chosen{outline:3px solid #5081d4;outline-offset:1px}
+.bits button.chosen:focus-visible{outline-color:#e78731}
+.bits button.secret{border:2px dashed #ab6942}
+.note,small{font-size:14px;color:var(--soft)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin:14px 0}
+.valid{background:var(--mint);border-color:#b1ddc9}
+.invalid{background:var(--clay);border-color:#eec8a9}
+.positive{color:var(--teal);font-weight:650}.negative{color:var(--amber);font-weight:650}
+.value{font:650 27px/1.2 ui-monospace,monospace;letter-spacing:-.05em}
+.callout{background:var(--wash);padding:13px 16px;border-radius:9px;margin:14px 0}
+.bar{height:11px;background:#e4edf1;border-radius:8px;margin:6px 0 12px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--blue);border-radius:8px}
+.bar.gray i{background:#718997}.bar.green i{background:var(--teal)}
+.between{justify-content:space-between}
+table{font-size:14px;border-collapse:collapse;table-layout:fixed;width:100%;font-variant-numeric:tabular-nums}
+th,td{overflow-wrap:anywhere;text-align:right;padding:8px 6px;border-bottom:1px solid var(--line)}
+th{font-weight:550;color:var(--soft)}th:first-child,td:first-child{text-align:left}
+tr.current{background:var(--wash)}
+details{margin:13px 0 2px}summary{font-weight:600;color:var(--blue);cursor:pointer}
+.tip{border:0;background:var(--ink);color:white;border-radius:8px;min-height:33px}
+@media(max-width:660px){
+ main{padding:18px 12px}section{padding:14px 11px}.panel{padding:11px}
+ .grid{grid-template-columns:1fr;gap:9px}.controls{padding:10px;gap:9px}
+ body{font-size:14px}.row{gap:7px}
+ label,select,button,.note,small{font-size:13px}button,select{padding:4px 7px}
+ td,th{font-size:12px;padding:7px 3px}
+ .bits{grid-template-columns:repeat(9,minmax(0,1fr)) .12fr repeat(2,minmax(0,1fr));gap:4px}
+ .bits button{min-height:46px;font-size:17px;border-radius:5px}.bits small{font-size:10px}
+ .bits button.chosen{outline-width:2px;outline-offset:0}
+ .timeline{gap:2px}.timeline span{width:4px;height:4px}.eyebrow{font-size:11px}
+ h3{font-size:17px}.callout{padding:10px 12px}
+}
+</style>
+</head>
+<body>
+<main>
+<header><div class="eyebrow">KintaroAI · Column 22 · 27 Dec 2026</div><button id="reset">Reset</button></header>
+<h1>When should a branch refuse a signal?</h1>
+<p>During training, nearby cells tended to light together. That made unrelated pairs look useful. When the shared rhythm ended, rejecting four misleading pairs raised accuracy on the hidden rule from <strong>62.5% to 75%</strong>. The visible rules stayed at 100%.</p>
+<div class="controls">
+<label>BA inputs <select id="parents"><option value="hidden">Hidden</option><option value="visible">Visible</option></select></label>
+<label>First taught <select id="first"><option>AB</option><option>BA</option></select></label>
+<label>Seed <select id="seed"><option>0</option><option>1</option></select></label>
+<label>Credit <select id="credit"><option value="real">Correct</option><option value="shuffled">Shuffled</option></select></label>
+</div>
+<section>
+<div class="eyebrow">01 · Frozen test</div>
+<h2>Try one scene</h2>
+<p>AB asks whether cells 2 and 5 are both on. BA gives the opposite answer for a different pair, either 4 and 8 or the hidden H1 and H2. Click any cell to flip it.</p>
+<div class="row">
+<label>Task <select id="task"><option>BA</option><option>AB</option></select></label>
+<label>Gap <input id="gap" type="range" min="9" max="32" value="12"><output id="delay" for="gap">12</output></label>
+<label><input type="checkbox" id="swap">Swap cues only</label>
+</div>
+<div id="timeline" class="timeline"></div>
+<div class="bits" id="bits"></div>
+<p class="note">The blue outline marks the proposed pair. The two cells with dashed borders are hidden from both learners. Swapping cues keeps the scene and required answer fixed.</p>
+<div class="callout" id="readout" aria-live="polite"></div>
+<div id="predictions" class="grid"></div>
+<div class="row"><button class="tip" id="example">Show a misleading pair</button><button id="partial">Show a partial solution</button></div>
+<p class="note">The two gates use the same fitted pair. A refusal predicts the more common training answer without sending any symbol.</p>
+</section>
+<section>
+<div class="eyebrow">02 · Before the rhythm ended</div>
+<h2>Was the pair useful on its own?</h2>
+<div class="grid">
+<div class="panel">
+<h3>Rank on 128 fresh scenes</h3>
+<div id="ranking"></div>
+</div>
+<div class="panel">
+<h3>Validate on 128 more</h3>
+<div id="validation"></div>
+</div>
+</div>
+<div id="verdict" class="callout"></div>
+<p>The first gate requires at least four more correct answers than the constant. The second also requires four more than a forecast based on the majority of the other seven cells. Only the proposed pair or the constant can answer at test.</p>
+<details><summary>Inspect all 36 candidates and ties</summary>
+<p class="note">Ranks use correctness bits from the pair itself or a shuffled donor. The first tied pair in numerical order wins. Validation always uses the winner’s own responses.</p>
+<table><thead><tr><th>Pair</th><th>Correct</th><th>Credit from</th><th>Credited</th></tr></thead><tbody id="candidates"></tbody></table>
+</details>
+<details><summary>How local are these predictions?</summary>
+<p>Before seeing the neighborhood, a two-marker key activates a private set of senders and receivers. Each sender sees only its two bits. It names each new pattern with the next available symbol. Its receiver learns one majority answer per symbol on 512 scenes. Only correctness returns to the sender. The activity check needs an additional training signal from seven cells.</p>
+<p>There are 36 candidates per branch. Each trial path sends 23,168 symbols, returns as many correctness bits and computes 18,560 extra activity bits. A deployed branch sends at most one symbol. This test supplies cue parsing and all candidate connections.</p>
+</details>
+</section>
+<section>
+<div class="eyebrow">03 · Every scene after training</div>
+<h2>Does the first branch still work?</h2>
+<table><thead><tr><th>Gate</th><th>First alone</th><th>First later</th><th>Second</th><th>Cues swapped</th></tr></thead><tbody id="retention"></tbody></table>
+<p id="retentionNote" class="note"></p>
+<h3>All eight curricula</h3>
+<table><thead><tr><th>Seed / first</th><th>BA pair</th><th>AB</th><th>BA, constant gate</th><th>BA, both checks</th></tr></thead><tbody id="all"></tbody></table>
+<p class="note">Each percentage tests 512 visible rows crossed with four hidden pairs. Both gates give the same AB accuracy with correctly assigned rewards. Shuffled credit can change it. The AB column uses both checks. Rows reuse the same scenes for each seed and block position.</p>
+</section>
+<footer class="note">Two seeds · all calculations use the archived choices · no network connection required</footer>
+</main>
+<script>
+"use strict";
+const data=__RESULTS__;
+const el=id=>document.getElementById(id);
+const get=id=>el(id).value;
+const percent=n=>Number((100*n/2048).toFixed(2))+"%";
+const pair=p=>p.map(i=>i+1).join(" + ");
+const pairs=[];
+for(let i=0;i<9;i++) for(let j=i+1;j<9;j++) pairs.push([i,j]);
+const flip=s=>s==="AB"?"BA":"AB";
+const signed=n=>(n>0?"+":"")+n;
+const buttons=[];
+let bits=[];
+for(let i=0;i<11;i++){
+ if(i===9)el("bits").append(document.createElement("span"));
+ const b=document.createElement("button");
+ el("bits").append(b);
+ b.onclick=()=>{bits[i]^=1; draw()};
+ buttons.push(b);
+}
+function draw(){
+ const credit=get("credit"), task=get("task"), other=el("swap").checked;
+ const hidden=get("parents")==="hidden", gap=Number(get("gap"));
+ const r=data.runs.find(t=>t.first===get("first")&&t.hidden===hidden&&t.seed===Number(get("seed")));
+ const input=other?flip(task):task;
+ const cues="."+input[0]+".".repeat(gap)+input[1]+"....";
+ const route=cues.replaceAll(".","");
+ const branch=r.branches[route], choice=branch.selected[credit], m=choice.model, w=choice.wins;
+ const truth=task==="AB"?bits[1]*bits[4]:1-(hidden?bits[9]*bits[10]:bits[3]*bits[7]);
+ el("delay").textContent=gap;
+ el("timeline").setAttribute("aria-label",input+" with "+gap+" blanks");
+ el("timeline").innerHTML=[...cues].map(c=>c==="."?"<span></span>":"<b>"+c+"</b>").join("");
+ buttons.forEach((b,i)=>{
+   const label=i>8?"H"+(i-8):i+1;
+   b.className=i>8?"secret":m.pair.includes(i)?"chosen":"";
+   b.innerHTML="<small>"+label+"</small>"+bits[i];
+   b.setAttribute("aria-pressed",Boolean(bits[i]));
+   b.setAttribute("aria-label","Cell "+label+" is "+(bits[i]?"on":"off"));
+ });
+ const index=bits[m.pair[0]]*2+bits[m.pair[1]], symbol=m.symbols[index], proposed=m.table[symbol];
+ el("readout").innerHTML="Task <b>"+task+"</b> requires <b>"+truth+"</b>. The cues activate <b>"+route+"</b>. Its proposed pair <b>"+pair(m.pair)+"</b> reads "+m.pair.map(i=>bits[i]).join("")+" and would send symbol "+symbol+".";
+ const gates=["constant","activity"];
+ const labels={constant:"Check the constant",activity:"Also check the neighbors"};
+ const scores=r.branches[task][other?"swap":"after"][credit];
+ el("predictions").innerHTML=gates.map(g=>{
+   const keep=choice.keep[g], y=keep?proposed:m.fallback, correct=y===truth;
+   return '<div class="panel '+(correct?"valid":"invalid")+'"><b>'+labels[g]+'</b><h3><span class="value">'+y+'</span> &nbsp;'+(correct?"Correct":"Miss")+'</h3><div>'+(keep?"Use symbol "+symbol:"Refuse the pair. Use the constant.")+'</div><small>All scenes · '+percent(scores[g])+' correct</small></div>';
+ }).join("");
+ const rank=choice.tied[0], order=pairs.map((_,i)=>credit==="real"?i:branch.shuffled[i]);
+ el("ranking").innerHTML='<div class="value">'+pair(m.pair)+'</div><p>Pair chosen for '+route+'. It earned <b>'+branch.scores[rank]+'</b> correct answers and received <b>'+choice.credit+'</b> credits'+(credit==="shuffled"?" from "+pair(pairs[order[rank]]):"")+'.</p><p class="note">'+(choice.tied.length===1?"Sole leader.":"Leaders · "+choice.tied.map(n=>pair(pairs[n])).join(", "))+'</p>';
+ el("validation").innerHTML=[["pair","Proposed pair",""],["constant","Constant","gray"],["activity","Other seven cells","green"]].map(([k,name,style])=>'<div class="row between"><span>'+name+'</span><b>'+w[k]+'/128</b></div><div class="bar '+style+'"><i style="width:'+100*w[k]/128+'%"></i></div>').join("");
+ const partial=credit==="shuffled"&&route==="AB"&&r.first==="BA"&&r.seed===0;
+ el("verdict").innerHTML="Net wins over the constant <b>"+signed(w.pair-w.constant)+"</b>. Net wins over the other seven cells <b>"+signed(w.pair-w.activity)+"</b>. "+(partial?"The selected pair includes cell 5. Its table copies that one input. It clears both checks and still misses a quarter of independent scenes.":choice.keep.activity?"Both gates keep the pair.":choice.keep.constant?"Only the check against the other cells blocks this pair.":"Both gates refuse this pair.");
+ el("candidates").innerHTML=pairs.map((p,i)=>'<tr class="'+(rank===i?"current":"")+'"><td>'+pair(p)+'</td><td>'+branch.scores[i]+'</td><td>'+pair(pairs[order[i]])+'</td><td>'+branch.scores[order[i]]+'</td></tr>').join("");
+ const first=r.branches[r.first],second=r.branches[flip(r.first)];
+ el("retention").innerHTML=gates.map(g=>"<tr><td>"+(g==="constant"?"Constant":"Both")+"</td>"+[r.before,first.after,second.after,first.swap].map(q=>"<td>"+percent(q[credit][g])+"</td>").join("")+"</tr>").join("");
+ el("retentionNote").textContent="First taught "+r.first+", then "+flip(r.first)+". The last column tests "+r.first+" with the other opening. Only the cue order changes. Every first-branch answer survived the second lesson.";
+ el("all").innerHTML=data.runs.map(t=>{
+   const a=t.branches.AB.after[credit],b=t.branches.BA.after[credit];
+   return '<tr class="'+(t===r?"current":"")+'"><td>'+t.seed+" / "+t.first+"</td><td>"+(t.hidden?"Hidden":"Visible")+"</td><td>"+percent(a.activity)+"</td><td>"+percent(b.constant)+"</td><td>"+percent(b.activity)+"</td></tr>";
+ }).join("");
+}
+function example(partial){
+ el("seed").value="0";el("first").value=partial?"BA":"AB";
+ el("credit").value=partial?"shuffled":"real";
+ el("parents").value=partial?"visible":"hidden";
+ el("task").value=partial?"AB":"BA";el("swap").checked=false;
+ el("gap").value="12";bits=[0,0,1,0,1,0,1,0,0,0,1];draw();
+}
+el("example").onclick=el("reset").onclick=()=>example(false);
+el("partial").onclick=()=>example(true);
+document.querySelectorAll("select,input").forEach(n=>n.oninput=draw);
+example(false);
+</script>
+</body>
+</html>
