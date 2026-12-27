@@ -22,7 +22,7 @@ only. All test text comes from pre-change checkpoints. No reading
 of training texts or open probe text. Keep the closed exam sealed.
 
 On each learner's generated rows measure the deployed pair's cost
-before and after the first 512 updates of each F00087 control and
+before and after the first 512 updates of each available F00087 control and
 exchange and the F00085 two-model controls. Use the existing
 forecast filter, uniform at the beginning of each generated set
 and carried between rows. Compare the larger of the two cost
@@ -34,9 +34,9 @@ step. Do not use sampled passages as training data.
 ## Decide before scoring
 
 At 0.03 and 0.15 separately use a strict greater-than cutoff for
-both scores. Require all 20 paths correct in both draws for a
+both scores. Require all 18 available paths correct in both draws for a
 reliable replacement at that cutoff. For a narrower test, require
-both i↔o paths and both n↔t paths flagged at 0.15, with all four
+both i↔o paths and both n↔t paths flagged at 0.15, with the two available
 plain paths quiet at that limit in both draws. Show all false
 positives and misses, all outcomes at 0.03, and agreement between
 draws. Stop on any input hash, finiteness, causal scoring or
@@ -45,3 +45,11 @@ reproduction failure. Check scores independently. No retuning.
 These are endpoints with known earlier failures. A positive result
 could justify checking earlier in a trial branch. It cannot establish
 early detection, training benefit or generalization to other conflicts.
+
+**Availability amendment before implementation and scoring.** F00087
+stored the first 512 ordinary forecast errors from F00068 and the
+measured test results. It did not archive those two sets of intermediate
+weights. F00068 saved the final winner weights after 6,144 updates.
+Omit the two unavailable ordinary 2701 cases, keeping both ordinary
+2841 cases. This leaves 18 paths. Do not regenerate missing checkpoints
+by training. The smaller number of ordinary controls limits this test.
