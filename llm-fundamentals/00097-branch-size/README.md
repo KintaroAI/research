@@ -1,6 +1,6 @@
 # F00097 · How much of a story learner needs to change?
 
-**2026-12-27 · Small map passed once and missed on confirmation** · [Plan](../tasks/00085-branch-size.md) · [Code](../dev/branch_size.py) · [Reproduce](Makefile)
+**2026-12-27 · Small map passed once and missed on confirmation** · Source `exp/00097` (`466e2060`) · [Plan](../tasks/00085-branch-size.md) · [Code](../dev/branch_size.py) · [Reproduce](Makefile)
 
 **The 729-weight letter map learned an i/o swap quickly in both training orders.** Compared with
 the full copy, it cost 0.02539 extra bits per character on held-out stories in the first order and
