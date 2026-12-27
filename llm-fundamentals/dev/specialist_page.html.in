@@ -6,7 +6,7 @@ header{font:600 13px ui-monospace,monospace;letter-spacing:.05em;color:#196450}h
 h2{font-size:21px;margin:0}p{max-width:78ch;margin:8px 0 15px}section{padding:20px;border-radius:14px;background:white;border:1px solid #d8e1dd;margin:16px auto}
 table{width:100%;border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums}td,th{text-align:right;border-bottom:1px solid #dbe4e0;padding:8px}
 th:first-child,td:first-child{text-align:left}tr.now{background:#e0f1ea}
-select{font:inherit;color:inherit;background:white;border:1px solid #98b7bd;border-radius:6px;padding:6px;margin:8px 0}
+select{max-width:100%;font:inherit;color:inherit;background:white;border:1px solid #98b7bd;border-radius:6px;padding:6px;margin:8px 0}
 input{width:100%;accent-color:#0d6c62}label{font-weight:600}small{color:#455e67}
 @media(max-width:560px){body{padding:17px 3%}section{padding:11px}td,th{font-size:12px;padding:6px 2px}}
 </style><header>__NUMBER__ &nbsp; / &nbsp; LANGUAGE</header>

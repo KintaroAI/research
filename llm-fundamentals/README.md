@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-27)** · 33 experiments through [00032](00032-small-rate/README.md). Running. Can a higher learning rate help a small independent Transformer catch up?
+**State (2026-12-27)** · 33 experiments through [00032](00032-small-rate/README.md). Stopped. Tripling the rate cleared the first check. At 2,048 updates the small Transformer still trailed rank 11 by 0.186 bits per byte.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -204,7 +204,7 @@ pip install torch numpy
 | [00029-byte-selector](./00029-byte-selector/) | Complete | With letter identity hidden, layout alone identified the right snapshot over 92% of the time at 512 bytes. Short visits were hard. |
 | [00030-time-or-size](./00030-time-or-size/) | Stopped | At 8,192 updates the smaller branch trailed by 0.366 bits per byte. Extra time widened the gap. |
 | [00031-small-specialist](./00031-small-specialist/) | Stopped | The 99,392-weight specialist missed the 3.0 story check at 512 updates by 0.0475 bits per byte. |
-| [00032-small-rate](./00032-small-rate/) | Running | Can a higher learning rate help a small independent Transformer catch up? |
+| [00032-small-rate](./00032-small-rate/) | Stopped | Tripling the rate cleared the first check. At 2,048 updates the small Transformer still trailed rank 11 by 0.186 bits per byte. |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 

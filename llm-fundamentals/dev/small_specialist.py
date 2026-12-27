@@ -76,7 +76,7 @@ def compare(rows, small):
                 quality_and_size=bool(qualified), end=gap>.10)
 
 
-def run(a):
+def run(a, lr=.001, base=None):
     te.configure()
     verify = a.action == 'verify'
     parent = pp.load_parent(a.source,'cuda')
@@ -97,13 +97,19 @@ def run(a):
     regular = {k:(probe[k],probe[k][:,1:].byte().cpu().numpy().tobytes()) for k in 'AB'}
     visits = {k:v for k,v in original.items() if k.startswith('512-')}
     net = Tiny().cuda()
-    opt = te.optimizer(net)
+    opt = te.optimizer(net, lr)
     private = sum(p.numel() for p in net.parameters())
     assert private <= 100320
     report = dict(model='Tiny', private=private, seed=te.SEED, records=[], points=[],
                   parent=long['parent'], initial=te.model_hash(net), data=hashes,
                   order=te.digest(order.numpy().tobytes()), script=te.digest(Path(__file__).read_bytes()),
                   device=torch.cuda.get_device_name(), torch=str(torch.__version__))
+    if base is not None:
+        prior = json.loads((base/'summary.json').read_text())
+        for k in ('model','private','initial','order','seed','parent','data'):
+            assert report[k] == prior[k]
+        report['peak_lr'] = lr
+        report['paired'] = prior['records']
     a.out.mkdir(exist_ok=True, parents=True)
     if not verify and (a.out/'summary.json').exists():
         raise FileExistsError('Use a clean output directory')
@@ -119,7 +125,7 @@ def run(a):
         else:
             for i, idx in enumerate(order[previous:step].unbind(),previous+1):
                 seq = data['B'][idx[:,None]+offsets].long()
-                loss = te.train_step(net,opt,seq,i)
+                loss = te.train_step(net,opt,seq,i,lr)
                 if i % 256 == 0:
                     assert torch.isfinite(loss)
             torch.save(dict(model=net.state_dict(), optimizer=opt.state_dict(),step=step),path)
@@ -153,7 +159,11 @@ def run(a):
     report.setdefault('stop','limit')
     assert te.model_hash(parent) == report['parent']
     if verify:
-        assert report == json.loads((a.out/'summary.json').read_text())
+        saved = json.loads((a.out/'summary.json').read_text())
+        if base is None and saved['script'] == "895d6a2da774f8cbea5b9c2f84c8a2feb37748d27292d072ee13cbcdeaa4d81a":
+            # The archived default-rate run predates the optional rate argument.
+            report['script'] = saved['script']
+        assert report == saved
     else:
         te.save_json(a.out,report)
 
