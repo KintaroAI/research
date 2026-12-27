@@ -396,6 +396,35 @@ def blind_checks(out, writing):
     print('Checked blind packets and', len(ratings.get('arms',{}))*100, 'judgments')
 
 
+
+def match_checks(out,writing):
+    """Recover prompts and sides from the two texts without reading the scoring key."""
+    rows = {s[-80:]:i for i,s in enumerate(writing['prompts'])}
+    arms = {'real':writing['real'], **{k:writing['arms'][k]['text'] for k in ['solo136','tree.1']}}
+    correct = dict.fromkeys(arms,0)
+    coverage = {arm:set() for arm in arms}
+    for reader in range(3):
+        path = out/'match'/f'reader{reader}.txt'
+        answers = ''.join(path.with_suffix('.ratings').read_text().split())
+        items = path.read_text().splitlines()
+        seen = set()
+        for item,answer in zip(items,answers,strict=True):
+            _,left,right,x,y = item.replace(r'\n','\n').split('|')
+            i,j = rows[left],rows[right]
+            require(left[-1]==right[-1] and i!=j and answer in 'AB','pair')
+            seen.update((i,j))
+            options = [(arm,'A' if a==i else 'B') for arm,t in arms.items()
+                       for a,b in ((i,j),(j,i)) if t[a]==x and t[b]==y]
+            require(len(options)==1,'ambiguous pair')
+            arm,side = options[0]
+            correct[arm] += int(answer==side)
+            coverage[arm].add((i,j))
+        require(len(items)==50 and len(seen)==100,'prompt reuse')
+    require(all(len(v)==50 and v==coverage['real'] for v in coverage.values()),'unbalanced pairs')
+    require(correct==read(out/'match.json')['correct'],'matching scores')
+    print('Recovered masked matches',correct)
+
+
 @torch.inference_mode()
 def main(out):
     torch.set_num_threads(1)
@@ -421,6 +450,8 @@ def main(out):
     changes(out)
     surface_checks(out,writing)
     blind_checks(out,writing)
+    if (out/'match.json').exists():
+        match_checks(out,writing)
     print('F103 CPU audit passed')
 
 

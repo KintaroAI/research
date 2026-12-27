@@ -12,6 +12,7 @@ def page(folder):
     metrics = load('metrics')['arms']
     sizes = load('size')
     ratings = load('ratings')['arms'] if (folder / 'ratings.json').exists() else {}
+    matched = load('match')['correct'] if (folder / 'match.json').exists() else {}
     prompts = writing['prompts']
     assert len(prompts) == len(writing['real']) == 100
     assert all(len(s) == 128 for s in prompts + writing['real'])
@@ -28,7 +29,7 @@ def page(folder):
         assert switches == metrics[key]['switches'], key
 
     # No external fonts, network requests, or fetch() calls from file:// URLs.
-    data = dict(**writing, sizes=sizes, metrics=metrics, ratings=ratings)
+    data = dict(**writing, sizes=sizes, metrics=metrics, ratings=ratings, matched=matched)
     encoded = json.dumps(data, separators=(',', ':'), allow_nan=False).replace('<', r'\u003c')
     (folder / 'comparison.html').write_text(HTML.replace('@@DATA@@', encoded))
 
@@ -155,7 +156,7 @@ th button{border:0;border-bottom:1px dotted currentColor;background:none;border-
 </main>
 <script>
 const data=@@DATA@@;
-const {prompts,real,arms,sizes,metrics,ratings}=data;
+const {prompts,real,arms,sizes,metrics,ratings,matched}=data;
 const $=id=>document.getElementById(id), pct=x=>x==null?'—':(100*x).toFixed(1)+'%',
  num=x=>x==null?'—':x.toLocaleString('en-US'), bpc=x=>x==null?'—':x.toFixed(4);
 function node(tag,parent,text,cl){
@@ -346,11 +347,11 @@ function table(){
    line(k,[bpc(arms[k]?.rolling_bpc),pct(m.known_rate),pct(m.repeat_rate),pct(m.copy_rate),num(m.longest_copy)]);
   }
  }else if(tab==='Blind ratings'){
-  columns('Exploratory model judgments with system names hidden. A reader chose between two possible prompts. Relevance requires a correct prompt choice. The real endings provide a reference.',
-   ['Passages','Grammar','Meaning','Relevance','Continuity','Prompt correct']);
+  columns('Exploratory model judgments with system names hidden. Meaning requires one understandable thought. Repeated prompts compromised the original matching question. The last column shows a separate check with fresh readers who saw each prompt once. They paired two endings with two prompts in 50 trials per system. Chance is 25 correct.',
+   ['Passages','Grammar','Meaning','Relevance','Continuity','Fresh matches / 50']);
   for(const k of keys){
    const m=ratings[k];if(!m)continue;
-   line(k,[m.n,...['grammar','meaning','relevance','continuity','prompt'].map(x=>pct(m[x]))]);
+   line(k,[m.n,...['grammar','meaning','relevance','continuity'].map(x=>pct(m[x])),matched[k]??'—']);
   }
  }else{
   columns('Single models at four training budgets. Lower test loss in bits per character is better. Select a model to read its 16M sample.',
