@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Two neighbors, one prediction · KintaroAI</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#142f36;--green:#006855;--line:#d2ded8;--light:#f1f6f3;--muted:#475e65;--amber:#9d4709}
+body{margin:0;background:#f5f6f3;color:var(--ink);font:15px/1.5 system-ui,sans-serif}
+main{max-width:1050px;margin:auto;padding:32px 22px}p{max-width:86ch;margin:8px 0}
+h1,h2{line-height:1.17;letter-spacing:-.03em;margin:6px 0 12px}
+h1{font-size:clamp(28px,4vw,42px)}h2{font-size:clamp(21px,3vw,28px)}
+section{padding:22px;margin:16px auto;border:1px solid var(--line);border-radius:16px;background:white}
+.tag{font:600 12px/1.5 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.07em;color:var(--green)}
+.controls,.pairs,.facts{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-top:16px}
+button,select{border:1px solid #95aaa6;border-radius:8px;background:white;color:var(--ink);font:inherit;cursor:pointer;min-height:37px;padding:6px 11px}
+button[aria-pressed=true]{color:white;background:var(--green);border-color:var(--green)}
+:focus-visible{outline:3px solid #bb650f;outline-offset:3px}
+.facts{background:var(--light);border-radius:10px;padding:12px 15px;gap:22px;align-items:baseline}
+.facts strong{font:600 22px ui-monospace,monospace;color:var(--green)}
+.pairs>div{display:flex;gap:6px;align-items:center;padding:10px;border:1px solid var(--line);border-radius:9px}
+.tile{display:inline-grid;grid-template-columns:1fr 1fr;aspect-ratio:1;gap:1px;background:#fff;vertical-align:middle;overflow:hidden;border-radius:3px;height:auto}
+.tile i{background:#d9e7e5}.tile i.lit{background:var(--green)}
+.pairs .tile{width:26px}.row{display:flex;align-items:center;justify-content:center;width:100%}
+.row>span,.row>button{display:flex;justify-content:center;align-items:center;width:calc(100% / var(--n));aspect-ratio:1;min-height:0;min-width:0;padding:0;border:0;background:none}
+.row .tile{width:86%}.row .missing{display:grid;place-items:center;background:#f5f6f6;color:#667e83;border:1px dashed #9eb0ac;font-family:monospace}
+.row .unsure{background:#fff0de;color:var(--amber);font-weight:bold;border:1px solid #f2d0a9}
+.row .chosen{outline:2px solid #d77f24;outline-offset:-1px}
+.row button:hover{background:#e7f3ed}
+.two{display:grid;grid-template-columns:1fr 1.15fr;align-items:center;gap:22px}
+.note,small,footer{font-size:14px;color:var(--muted)}
+.center{max-width:275px;margin:10px auto}.roll{width:100%;max-width:385px;margin:12px auto 0}
+.frame{max-width:590px;margin:auto}.label{margin:12px 0 5px;color:var(--muted);font-size:14px}
+#description{min-height:2.8em}
+summary{color:var(--green);cursor:pointer;font-weight:600}details{border-top:1px solid var(--line);padding-top:14px;margin-top:14px}
+@media(max-width:730px){.two{grid-template-columns:1fr;gap:4px}.pairs{justify-content:center}.roll{max-width:335px}main{padding:20px 12px}section{padding:16px}.facts{gap:10px}.facts strong{font-size:18px}}
+@media(max-width:460px){body{font-size:14px}.pairs .tile{width:21px}.pairs>div{padding:7px}.row .tile{gap:0}.controls{gap:6px}button,select{padding:5px 8px}.facts{padding:10px}.row .missing{font-size:12px}}
+</style></head>
+<body><main>
+<div class="tag">KintaroAI &nbsp; / &nbsp; Local cells</div>
+<h1>Two neighbors, one prediction</h1>
+<p>A competitive cell learns recurring textures. A shared table records what appears beneath each pair. Reuse those two operations across the image, then run messages in both directions to fill holes.</p>
+<div class="controls"><b>Example world</b><div id="worlds" class="controls" style="margin:0"></div></div>
+<section>
+<div class="tag">01 &nbsp; / &nbsp; Observe</div><h2>One strip contains every pair</h2>
+<div class="two"><div><div class="center" id="lesson"></div></div>
+<div><p>Each tile has four pixels. The nearest prototype wins and moves toward the input. A distant pattern recruits a new prototype. On this strip, two codes emerge.</p>
+<p class="note">The learner receives two rows of pixels. The simulator alone knows the chosen logic rule.</p></div></div>
+<div class="pairs" id="pairs"></div>
+</section>
+<section>
+<div class="tag">02 &nbsp; / &nbsp; Predict</div><h2>What happens on a longer strip?</h2>
+<div class="two"><div class="roll" id="triangle"></div><div>
+<p>Start with 12 tiles. Each new tile uses only the two immediately above it. The same four local associations predict every following row down to the tip.</p>
+<div class="facts"><div><strong id="ntiles"></strong> predicted tiles</div><div><strong id="errors"></strong> errors</div></div>
+<p class="note">The starting row uses 48 binary pixels or 12 one-bit codes once both sides share the texture dictionary. The other 66 tiles follow from the rule. Dictionary and rule storage cost extra.</p>
+<p class="note">These are exact checks on a synthetic pattern. Every local pair appeared in the example. The new challenge is composing them over a longer distance.</p>
+</div></div>
+</section>
+<section>
+<div class="tag">03 &nbsp; / &nbsp; Restore</div><h2>How much evidence is enough?</h2>
+<p>Hide the starting row and keep its first consequence. Select a square in the top row to reveal it. Change the evidence to see which other tiles become certain.</p>
+<div class="controls" id="modes"></div>
+<div class="frame"><div class="label">Starting row · select a clue</div><div id="top"></div>
+<div class="label">Observed consequence</div><div id="bottom"></div>
+<div class="label">Restored row · ? means unknown, ! means inconsistent</div><div id="solution"></div></div>
+<div class="facts" aria-live="polite"><div><strong id="count"></strong> compatible rows</div><div><strong id="sure"></strong> positions determined</div></div>
+<p id="description"></p>
+<details><summary>Where dynamic programming enters</summary>
+<p>Brute force could try all 4,096 possible starting rows. Instead, each tile passes two counts to its neighbor. They count the ways to reach that position ending in each code. A visible tile removes one of the possibilities. A visible result between two tiles rules out pairs.</p>
+<p>A second pass from the other end counts suffixes. For a fixed tile and code, each compatible prefix can join any compatible suffix. Multiply the counts. If both codes still have support, the tile stays unknown. If neither does, there is a contradiction.</p>
+<p>This page displays precomputed outputs from the Python example. Only the visible clues and consequences enter restoration. The simulator keeps the true row for checks and for revealing a new clue.</p>
+</details>
+</section>
+<footer>The competitive prototypes and local association table come from observations. The neighborhood, distance threshold, message passing and deterministic world are supplied by design.</footer>
+</main>
+<script>
+const examples=__EXAMPLES__;
+const el=id=>document.getElementById(id);
+let world='XOR', mode='one', anchor=0;
+const choices={one:'One clue',none:'No clue',gap:'Missing link',conflict:'Contradiction'};
+function tile(code){
+ if(code===null)return '<span class="tile missing">·</span>';
+ if(code==='?'||code==='!')return '<span class="tile missing unsure">'+code+'</span>';
+ return '<span class="tile" role="img" aria-label="Texture '+code+'">'+examples[world].tiles[code].map(x=>'<i class="'+(x?'lit':'')+'"></i>').join('')+'</span>';
+}
+function row(values,n,clickable=false){
+ return '<div class="row" style="--n:'+n+'">'+values.map((x,i)=>clickable?
+ '<button aria-label="Reveal tile '+(i+1)+'" data-clue="'+i+'" class="'+(x===null?'':'chosen')+'">'+tile(x)+'</button>':'<span>'+tile(x)+'</span>').join('')+'</div>';
+}
+function controls(id,items,action){
+ for(const [key,label] of Object.entries(items)){
+  const button=document.createElement('button');button.textContent=label;button.dataset.key=key;
+  button.onclick=()=>{action(key);render()};el(id).appendChild(button);
+ }
+}
+function render(){
+ const d=examples[world], n=d.rows[0].length;
+ for(const id of ['worlds','modes'])for(const b of el(id).children)b.setAttribute('aria-pressed',String(b.dataset.key===(id==='worlds'?world:mode)));
+ el('lesson').innerHTML=d.lesson.map(v=>row(v,5)).join('');
+ el('pairs').innerHTML=d.rules.map(([a,b,c])=>'<div>'+tile(a)+tile(b)+' → '+tile(c)+'</div>').join('');
+ el('triangle').innerHTML=d.rows.map(v=>row(v,n)).join('');
+ el('ntiles').textContent=d.rows.slice(1).reduce((s,r)=>s+r.length,0);
+ el('errors').textContent=d.errors;
+ const r=['one','gap'].includes(mode)?d[mode][anchor]:d[mode];
+ el('top').innerHTML=row(r.known,n,true);
+ el('bottom').innerHTML=row(r.below,n);
+ const restored=r.marginals.map(([a,b])=>!r.count?'!':a&&b?'?':a?0:1);
+ el('solution').innerHTML=row(restored,n);
+ el('count').textContent=r.count.toLocaleString('en-US');
+ el('sure').textContent=restored.filter(Number.isInteger).length+' / '+n;
+ const context=mode==='gap'?'The middle result is hidden. ':mode==='conflict'?'The first result was flipped while both parents stayed visible. ':'';
+ el('description').textContent=context+(!r.count?'No starting row can produce this evidence.':r.count===1?'All starting tiles are uniquely determined.':r.count===2&&mode==='none'&&world.startsWith('X')?'Inverting every starting tile produces exactly the same result. One visible tile breaks the tie.':'Several rows give this same observation. Only the tiles shared by every solution are shown.');
+}
+controls('worlds',Object.fromEntries(Object.keys(examples).map(k=>[k,k])),k=>world=k);
+controls('modes',choices,k=>mode=k);
+el('top').onclick=e=>{
+ const b=e.target.closest('button');if(!b)return;
+ anchor=+b.dataset.clue;if(mode!=='gap')mode='one';render();el('top').querySelectorAll('button')[anchor].focus({preventScroll:true});
+};
+render();
+</script></body></html>

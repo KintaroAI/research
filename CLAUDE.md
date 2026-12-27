@@ -14,7 +14,7 @@ There are four topics. Each is a directory with its own `README.md` (overview, c
 |---|---|---|---|
 | `visual-motor-agent/` | One universal next-token model (pixels, body, moves) living one life and learning online; C++/CUDA model, Python worlds, small PyTorch models beside it | **Active** since 2026-10-23 | vm-00481 (2026-12-26). The adapter learned a second reversal by update 338 and kept the first without replay, reaching 99.87% joint accuracy on 28,118 conflicts. |
 | `thalamus-sorter/` | Topographic maps from temporal correlation; clusters wired to columns, a feedback loop, a forage benchmark | Complete · 2026-12-27 | 28 through ts-00029. Two correlation windows found 64/64 hidden input pairs with changing activity versus 1/64 when pooled. Fair XOR remained at 1/64. |
-| `column/` | A soft winner-take-all cell with Hebbian learning and no backprop (a cortical minicolumn model) | Running · 2026-12-27 | 17 through c/00017. Can a short cue sequence select between two contradictory local rules without replay? |
+| `column/` | A soft winner-take-all cell with Hebbian learning and no backprop (a cortical minicolumn model) | Complete · 2026-12-27 | 17 through c/00017. Both rules stayed intact while timing bias drove joint accuracy to zero. Balanced cue timings restored 100% on all 106 timings. |
 | `llm-fundamentals/` | GPT-2 training in raw CUDA/C: banded sparsity, grokking, sequential evaluation, fact memorization | Running · 2026-12-27 | 23 through F00022. Does selecting individual hidden units retain more Shakespeare when learning TinyStories? |
 
 ### Current focus (2026-12-27)

@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One row, two rules · Column 17</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#132e3a;--quiet:#52646c;--green:#006551;--line:#d7e1dc;--pale:#edf6f1;--warm:#a8460e}
+body{background:#f4f5f2;color:var(--ink);font:15px/1.48 system-ui,sans-serif;margin:0}
+main{max-width:1020px;margin:auto;padding:32px 24px}
+header,.flex,.bars,.ctrl{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header,.between{justify-content:space-between}
+h1,h2,h3,p{margin:0 0 10px}p{max-width:87ch}
+h1,h2{letter-spacing:-.035em;line-height:1.17}h1{font-size:clamp(30px,5vw,46px);margin-top:12px}
+h2{font-size:clamp(21px,3.7vw,27px);margin:5px 0 12px}
+h3{font-size:16px;line-height:1.2}
+section{background:white;border:1px solid var(--line);border-radius:16px;padding:22px;margin:18px 0}
+.tag{color:var(--green);font:600 12px/1.45 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.06em}
+button,select{border:1px solid #98aaa5;border-radius:8px;background:white;padding:7px 11px;cursor:pointer;font:inherit;color:var(--ink);min-height:38px;max-width:100%}
+button.selected{color:white;background:var(--green);border-color:var(--green)}
+button:hover,select:hover{border-color:var(--green)}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #e5a252;outline-offset:2px}
+input{accent-color:var(--green);cursor:pointer}
+.setup,.view{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin:16px 0}
+.setup label{display:flex;align-items:center;justify-content:space-between;gap:7px;flex-wrap:wrap}
+.slider{width:100%;margin:6px 0}
+strong,output,td{font-variant-numeric:tabular-nums}
+small,.note,footer{color:var(--quiet);font-size:14px}
+table{border-collapse:collapse;width:100%;table-layout:fixed;font-size:14px}
+td,th{text-align:right;padding:9px 5px;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+td:first-child,th:first-child{text-align:left;width:32%}th{color:var(--quiet);font-weight:500}
+td:first-child{font-weight:600}tr.here{background:var(--pale)}td.good{color:var(--green);font-weight:650}
+.numbers{background:var(--pale);border-radius:10px;padding:12px 15px;display:grid;gap:10px;grid-template-columns:repeat(3,1fr);margin:15px 0}
+.numbers b{display:block;font:600 23px/1.3 ui-monospace,monospace;color:var(--green);margin:2px 0}
+.stages{display:grid;gap:6px;grid-template-columns:repeat(6,minmax(0,1fr));margin:10px 0 16px}
+.stages button{padding:6px 4px;line-height:1.5;font-size:13px}button b{display:block;font-size:15px}
+.sectionline{border-top:1px solid var(--line);margin-top:16px;padding-top:14px}
+.row{display:flex;width:100%;justify-content:center;gap:3px;margin:5px auto 10px}
+.row span{display:grid;place-items:center;font:600 17px/1 ui-monospace,monospace;color:var(--ink);width:calc(12.5% - 3px);aspect-ratio:1.22;border-radius:5px;background:#e6eeeb}
+.row span.bit1{background:#1e6f61;color:white}
+.row span.wrong{background:#fae7d9;color:var(--warm);outline:1px solid #c55725}
+.row span.cue{width:calc(6.25% - 3px);aspect-ratio:1;max-width:37px}
+.row span.A{background:#255080;color:white}.row span.B{background:#845531;color:white}
+.branch{padding:14px;background:#f5f7f6;border-radius:12px}
+.note{margin:9px 0 0}.rowlabel{font-size:14px;color:var(--quiet)}
+#feedback{font-weight:600;color:var(--green);margin-top:12px}#feedback.error{color:var(--warm)}
+summary{cursor:pointer;font-weight:600;color:var(--green)}details p{margin:10px 0 0}
+@media(max-width:710px){
+main{padding:16px 10px}section{padding:15px 11px}.setup,.view{grid-template-columns:1fr;gap:12px}
+td,th{font-size:13px;padding:8px 4px}button,select{padding:6px 8px;font-size:14px}
+.numbers{gap:7px;padding:10px}.numbers b{font-size:18px}
+.row span.cue{font-size:13px}.stages{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:410px){.numbers{grid-template-columns:1fr 1fr}.numbers div:last-child{grid-column:span 2}td,th{font-size:12px}.row{gap:2px}.row span.cue{font-size:11px}}
+</style>
+</head>
+<body><main>
+<header><span class="tag">KintaroAI · Column 17 · 27 Dec 2026</span><button id="reset">Reset</button></header>
+<h1>One row, two rules</h1>
+<p>Two cues appear among neutral tiles. A before B means that different neighbors produce a 1. B before A reverses every answer. The learner sees textures and their consequences. Only the reader of this page gets the rule names.</p>
+<section>
+<div class="tag">01 · Learning without replay</div>
+<h2>Can both rules survive?</h2>
+<p>Five lessons of the first rule, then five of the second. In every lesson the cues were adjacent. Each lesson covered all four neighboring pairs. Move through the frozen checkpoints to inspect what changed.</p>
+<div class="setup">
+<label>First rule <select id="first"><option>XOR</option><option>XNOR</option></select></label>
+<label>Selected learner <select id="mode">
+<option value="shared">Shared table</option><option value="counts">Cue counts</option>
+<option value="adjacent">Adjacent pairs</option><option value="trace" selected>All ordered pairs</option>
+</select></label>
+</div>
+<div class="flex between"><b>Lessons of the second rule</b><small>Each button shows joint accuracy across all timings.</small></div>
+<div class="stages" id="steps"></div>
+<table aria-label="Joint accuracy under both rules">
+<thead><tr><th>Context</th><th>Familiar timing</th><th>New gaps</th><th>Longer openings</th></tr></thead>
+<tbody id="scores"></tbody>
+</table>
+<p class="note">A pair counts only when all seven predicted tiles are right under both rules. The same 256 input rows were tested on 5 familiar timings, 10 new gaps and 91 longer openings. Test inputs were eight tiles wide, demonstrations five.</p>
+<div class="numbers" id="numbers" aria-live="polite"></div>
+<p id="story"></p>
+<details class="sectionline"><summary>What each learner could use</summary>
+<p>The shared table replaces earlier answers when it sees a conflict. The other learners have two slots. Once a result arrives, the table that predicted it learns the opening. If neither table fits, the learner recruits a spare.</p>
+<p>At test time the result is unavailable. Each table has the mean of earlier cue features. The closest mean wins, with ties favoring the older table. Cue counts ignore order. Adjacent pairs capture immediate transitions. All ordered pairs count each possible earlier and later cue combination, including neutral tiles, by keeping running counts of past activations. The counts reset at every opening.</p>
+</details>
+</section>
+<section>
+<div class="tag">02 · Inspect the selected learner</div>
+<h2>Change the history, keep the row</h2>
+<p>Use the same eight-tile row with a different cue order. Try adjacent pairs with one neutral tile between the cues, then switch to all ordered pairs.</p>
+<div class="ctrl">
+<label>Opening <select id="size"><option value="8">8 tiles</option><option value="16">16 tiles</option></select></label>
+<label>World <select id="order"><option value="0">A → B · XOR</option><option value="1">B → A · XNOR</option></select></label>
+<label class="flex"><input type="checkbox" id="swap">Swap only the routing cue</label>
+</div>
+<div class="setup">
+<div><label for="gap" class="flex between">Neutral tiles between cues <output id="ngap"></output></label><input class="slider" id="gap" type="range" min="0" max="4" value="2"></div>
+<div><label for="offset" class="flex between">First cue position <output id="noffset"></output></label><input class="slider" id="offset" type="range" min="1" max="5" value="1"></div>
+</div>
+<div class="rowlabel">Opening reaching the selector</div><div id="opening" class="row"></div>
+<p id="route"></p>
+<div class="flex between sectionline"><label for="which">Input row <output id="nrow"></output></label><input id="which" type="range" min="0" max="255" value="197"></div>
+<div class="view">
+<div class="branch"><h3>Forecast before the outcome</h3>
+<div class="rowlabel">Visible starting tiles</div><div id="input" class="row"></div>
+<div class="rowlabel">Predicted next tiles</div><div id="predicted" class="row"></div>
+<div class="rowlabel">Actual next tiles</div><div id="target" class="row"></div>
+</div>
+<div class="branch"><h3>Restore after the outcome</h3>
+<div class="rowlabel">Only the first input tile is known</div><div id="masked" class="row"></div>
+<div class="rowlabel">Actual next tiles supplied to the table</div><div id="given" class="row"></div>
+<div class="rowlabel">Unique input row inferred by the table</div><div id="restored" class="row"></div>
+</div>
+</div>
+<p id="feedback" aria-live="polite"></p>
+<p class="note">Each 0 or 1 represents one learned four-pixel texture. Orange marks errors. The interactive view uses recorded selections and the learner’s actual forecasts and reconstructions. No weights change as you explore.</p>
+</section>
+<footer>Deterministic test on a synthetic world. Both rules, episode boundaries and the available branch capacity are fixed by design. The learner has no rule labels or stored examples of the absent rule.</footer>
+</main>
+<script>
+'use strict';
+const data=__RESULTS__;
+const el=id=>document.getElementById(id);
+const names={shared:'Shared table',counts:'Cue counts',adjacent:'Adjacent pairs',trace:'All ordered pairs'};
+let step=5;
+const pct=(x,n)=>x===n?'100%':x===0?'0%':(100*x/n).toFixed(1)+'%';
+const total=(check,k)=>Object.values(check.groups).reduce((sum,m)=>sum+m[k],0);
+function row(id,bits,actual=''){
+ el(id).innerHTML=Array.from(bits,(b,i)=>'<span class="bit'+b+(actual&&actual[i]!==b?' wrong':'')+'">'+b+'</span>').join('');
+}
+function drawCase(check){
+ const n=+el('size').value, rule=+el('order').value, swap=el('swap').checked;
+ el('gap').max=n-4;
+ const gap=+el('gap').value;
+ el('offset').max=n-gap-3;
+ const i=+el('offset').value,j=i+gap+1;
+ const trial=data.cases.findIndex(([m,a,b])=>m===n&&a===i&&b===j);
+ const inspected=swap?1-rule:rule, slot=check.routes[trial][inspected], table=check.tables[slot];
+ const seq=Array(n).fill('·');seq[i]=inspected?'B':'A';seq[j]=inspected?'A':'B';
+ el('ngap').textContent=gap;el('noffset').textContent=i+1;
+ el('opening').innerHTML=seq.map(x=>'<span class="cue '+x+'">'+x+'</span>').join('');
+ el('route').textContent='Table '+(slot+1)+' wins. Its learned outputs for 00, 01, 10 and 11 are '+table.split('').join(', ')+'.';
+ const k=+el('which').value, upper=k.toString(2).padStart(8,'0');
+ const [prediction,...inverse]=data.examples[table][k];
+ const target=Array.from(upper.slice(1),(b,i)=>String(Number(upper[i]!==b)^rule)).join('');
+ const recovered=inverse[rule];
+ el('nrow').textContent=(k+1)+' / 256';
+ row('input',upper);row('predicted',prediction,target);row('target',target);
+ row('masked',upper[0]+'·······');row('given',target);row('restored',recovered,upper);
+ const correct=prediction===target;
+ el('feedback').classList.toggle('error',!correct);
+ el('feedback').textContent=correct?'All seven forecasts and all eight reconstructed tiles are correct.':'All seven forecasts are wrong. The reconstruction fits the observed outcome perfectly under the selected table, yet four starting tiles are wrong.';
+}
+function render(){
+ const mode=el('mode').value, runs=data.runs[el('first').value], checks=runs[mode].checks, check=checks[step];
+ const denominator=total(check,'pairs');
+ for(const [i,button] of [...el('steps').children].entries()){
+   button.innerHTML='Lesson '+i+'<b>'+pct(total(checks[i],'joint'),denominator)+'</b>';
+   button.classList.toggle('selected',i===step);button.setAttribute('aria-pressed',String(i===step));
+ }
+ el('scores').innerHTML=data.modes.map(m=>{
+  const groups=runs[m].checks[step].groups;
+  return '<tr class="'+(mode===m?'here':'')+'"><td>'+names[m]+'</td>'+Object.values(groups).map(g=>'<td class="'+(g.joint===g.pairs?'good':'')+'">'+pct(g.joint,g.pairs)+'</td>').join('')+'</tr>';
+ }).join('');
+ el('numbers').innerHTML=[['Old rule',pct(total(check,'old'),denominator)],['New rule',pct(total(check,'new'),denominator)],['Force table 1 on old rule',pct(check.old_forced,data.rows)]].map(([name,value])=>'<div>'+name+'<b>'+value+'</b></div>').join('');
+ el('story').textContent=names[mode]+' got both rules right on '+total(check,'joint').toLocaleString('en-US')+' of '+denominator.toLocaleString('en-US')+' pairs. '+(step===0?'This checkpoint precedes the first example of the new rule.':check.unchanged?'The first table and its context average stayed unchanged.':'The first table changed.');
+ drawCase(check);
+}
+for(let i=0;i<6;i++){const b=document.createElement('button');b.onclick=()=>{step=i;render()};el('steps').appendChild(b)}
+document.querySelectorAll('select,input').forEach(e=>e.addEventListener('input',render));
+el('reset').onclick=()=>{
+ step=5;
+ for(const [key,v] of Object.entries({first:'XOR',mode:'trace',size:'8',order:'1',gap:'2',offset:'1',which:'197'}))el(key).value=v;
+ el('swap').checked=false;render();
+};
+el('reset').click();
+</script></body></html>
