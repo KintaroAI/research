@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang=en>
+<meta charset=utf-8>
+<meta name=viewport content="width=device-width,initial-scale=1">
+<title>F00083 · The same letters, two histories</title>
+<style>
+:root{--ink:#142840;--muted:#466072;--line:#d6e2e9;--teal:#00675f;--orange:#974217;--blue:#185884;--violet:#604584;--mist:#eef4f6;color:var(--ink);background:var(--mist);font:16px/1.45 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+*{box-sizing:border-box}body{margin:0}main{max-width:1120px;margin:auto;padding:25px 20px 46px}
+h1,h2,h3{line-height:1.17;letter-spacing:-.025em;margin:0}h1{font-size:clamp(28px,4vw,46px);margin:9px 0}h2{font-size:1.25rem}h3{font-size:1.05rem;letter-spacing:0}
+small{font-weight:750;color:var(--teal);letter-spacing:.12em}
+p{color:var(--muted);margin:9px 0 12px;max-width:102ch}
+.lead{background:#dbefeb;color:#14433b;padding:13px 16px;border-radius:10px;max-width:none}
+section{background:white;border:1px solid var(--line);border-radius:16px;padding:19px;margin:15px 0}
+.row,label{display:flex;flex-wrap:wrap;align-items:center;gap:9px}label{font-weight:600;font-size:.91rem}.end{margin-left:auto}
+input,button,select{font:inherit;font-size:.87rem;font-weight:600;color:var(--ink);background:white;padding:7px 10px;max-width:100%;border:1px solid #adbfcb;border-radius:8px;cursor:pointer}
+button:hover{background:#def3ed}button[aria-pressed=true]{color:white;background:var(--ink);border-color:var(--ink)}
+button:disabled{opacity:.45;cursor:default}input[type=number]{width:81px}input[type=range]{width:100%;padding:5px 0;accent-color:var(--teal);margin:4px 0}
+.note,td{font-size:.88rem}.note{color:var(--muted)}.good{color:var(--teal)}.bad{color:var(--orange)}.ink{color:var(--ink)}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}
+article{background:#f5f8fa;border-radius:11px;padding:13px;min-width:0}
+.within{color:var(--violet)}.across{color:var(--blue)}
+.bar{display:grid;grid-template-columns:5em 1fr 6em;align-items:center;gap:9px;margin-top:7px;font-size:.95rem}
+.bar b{text-align:right}.bar i{background:#e7eef2;display:block;position:relative;height:13px;border-radius:4px}
+.bar i:after{content:"";position:absolute;top:-2px;bottom:-2px;left:20%;border-left:1px solid #597083}
+.bar em{display:block;height:100%;position:absolute;border-radius:2px}
+#meaning{margin-bottom:0}.stats{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px;margin:12px 0}
+.stats button{background:#f1f5f8;padding:8px 2px;border-color:transparent;font-size:.91rem}
+.stats button[aria-pressed=true]{color:var(--ink);border-color:var(--ink);background:#e7eff2}
+.stats span,.stats b{display:block}.stats span{font-size:.8rem;color:var(--muted)}
+.stats b{padding-top:3px}.stats i{height:5px;width:70%;border-radius:6px;display:block;margin:4px auto}
+.sample{display:flex;align-items:center;justify-content:center;gap:1px;margin:11px 0 5px;font:600 clamp(1rem,2vw,1.34rem) ui-monospace,monospace}
+.sample span{padding:7px 4px;background:#e7e2f3;color:#513778;border-radius:6px}
+#across .sample span:first-child{background:#deedf9;color:#144e78}
+.sample span:last-child{background:#dcf0e8;color:#144e45}.sample i{background:#db6619;width:3px;height:39px;margin:0 4px}
+.sample mark{background:#132e43;color:white;border-radius:3px}
+.scores{font-size:.92rem;margin-top:8px}.tokens{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:4px;margin:10px 0}
+.tokens button{padding:6px 0;font:600 1rem ui-monospace,monospace}
+table{width:100%;white-space:nowrap;border-collapse:collapse;text-align:right}.scroll{overflow:auto;margin:12px 0}
+th,td{padding:7px 9px;border-bottom:1px solid var(--line)}th{background:#e9f0f4;font-size:.82rem}
+td:first-child,th:first-child{text-align:left}summary{cursor:pointer;color:var(--teal);font-weight:650}
+hr{border:none;border-top:1px solid var(--line);margin:16px 0}
+@media(max-width:850px){.pair{grid-template-columns:1fr}.end{margin-left:0}.stats{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:670px){main{padding:17px 12px 36px}section{padding:12px}.row,label{gap:6px}button,input,select{padding:7px;font-size:.82rem}h2{font-size:1.12rem}article{padding:10px}.bar{font-size:.86rem;gap:4px}.stats{gap:4px}.stats button{font-size:.8rem}.scroll:before{display:block;content:"Scroll for all columns";color:var(--muted);font-size:.79rem;margin:4px 0}}
+</style>
+<main>
+<small>F00083 &nbsp; / &nbsp; FROZEN LANGUAGE TREES</small>
+<h1>The same letters, two histories</h1>
+<p>What happens if we jump between distant parts of the <b>same</b> text? <b>Carry</b> always supplies the last eight characters. <b>Age</b> considers shorter histories when a change seems plausible. Neither sees where we splice the texts.</p>
+<p class=lead><strong>A jump within a source reproduced half the advantage.</strong> For Shakespeare and GPT-4 stories at about 32 characters per visit, Age saved 0.110–0.113 bits per character within sources and 0.219–0.225 across them. Moving the cuts to spaces nearly erased the first gain and reversed the second.</p>
+<div class=row>
+<label>Compare Shakespeare with <select id=pair><option value=SG>G · GPT-4 stories</option><option value=SH>H · GPT-3.5 stories</option></select></label>
+<label>Visit length <select id=width><option value=32>About 32</option><option value=256>About 256</option></select></label>
+<label>Start with <select id=start><option value=0>First half</option><option value=1>Second half</option></select></label>
+</div>
+<section>
+<div class=row>
+<h2>Where did Age save bits?</h2>
+<label class=end>Targets <select id=group><option value=all>Full streams</option><option value=first8>First eight after joins</option><option value=later>Later in each visit</option><option value=first>First after each join</option></select></label>
+</div>
+<p class=note>Within alternates two halves of the same text. Across swaps one half between the texts. The two conditions predict the same target positions. Fixed cuts at regular intervals. Words moves each cut to the closest space.</p>
+<div class=pair id=bars></div>
+<p class=note id=meaning></p>
+</section>
+<section>
+<div class=row><h2>What happens after a join?</h2><label class=end>Cut rule <select id=rule><option>Fixed</option><option>Words</option></select></label></div>
+<div id=profile class=stats></div>
+<p class=note>Each column shows bits saved on that character, averaged over both streams. <b class=within>Within</b> is above <b class=across>Across</b>. Choose a column or a letter to inspect that forecast below.</p>
+<p id=shift class=note></p>
+<hr>
+<div class=row>
+<h2>Follow the same incoming text</h2>
+<label class=end>Incoming <select id=incoming><option value=T>TinyStories</option><option value=S>Shakespeare</option></select></label>
+</div>
+<p class=note>The incoming characters in green are identical. A dot represents a space. The orange line marks the join for you alone. Choose a different join or change the cut rule above.</p>
+<div class=row><button id=prev>Previous</button><button id=next>Next</button><label>Join <input id=pick type=number min=1></label><span class=note id=total></span></div>
+<input id=slide type=range min=1 aria-label="Choose a join">
+<div class=pair><article id=within></article><article id=across></article></div>
+<p class=note id=where></p>
+</section>
+<section>
+<h2>Scores for this comparison</h2>
+<div class=scroll><table>
+<thead><tr><th>Pairing</th><th>Cut rule</th><th>Carry cost</th><th>Age cost</th><th>Equal cost</th><th>Age saving</th><th>First eight</th><th>Later</th><th>Split joins</th></tr></thead><tbody id=score></tbody>
+</table></div>
+<p class=note>Costs are bits per character. Positive savings favor Age. Equal always averages both full-history forecasts. A split join cuts inside at least one original word. First eight and later exclude the initial visit.</p>
+<div id=individual class=scroll><table>
+<thead><tr><th>Halves</th><th>Rule</th><th>Targets</th><th>Visit lengths</th><th>Age saving</th><th>First eight</th><th>Later</th><th>Short before #2</th></tr></thead><tbody id=each></tbody></table></div>
+<p class=note>0 marks the first half, 1 the second. S means Shakespeare, G means GPT-4 stories and H means GPT-3.5 stories. Short is the probability of using fewer than eight characters, just before the second forecast after a join.</p>
+<details><summary>Controls and limits</summary>
+<div class=scroll><table><thead><tr><th>Uninterrupted</th><th>Targets</th><th>Carry</th><th>Age</th><th>Equal</th><th>Age saving</th></tr></thead><tbody id=solo></tbody></table></div>
+<p>These are frozen count trees predicting a letter or a space. Carry and Age start with equal weights at full history. Each uses a 1 in 256 chance of switching trees at each step. Age supplies no old characters under a switch and averages over all 18 possibilities for tree and recent history length. Eight characters at the very beginning of each stream are warmup.</p>
+<p>Each text keeps the same characters in both conditions. Cuts can change visit lengths. Even whole words can be unrelated, and different halves of a source can contain different topics. H never trained these trees. Its result is a diagnostic and reuses the same Shakespeare halves.</p>
+</details>
+</section>
+</main>
+<script>
+const data=/*DATA*/;
+const $=id=>document.getElementById(id),num=n=>n.toLocaleString('en-US'),fmt=x=>x.toFixed(5),sign=(x,k=5)=>(x>=0?'+':'')+x.toFixed(k),pct=x=>(100*x).toFixed(2)+'%',style=x=>x>=0?'good':'bad';
+const rules=['Fixed','Words'],arms=['Within','Across'],names={S:'Shakespeare',G:'GPT-4 stories',H:'GPT-3.5 stories'};
+let pair,width,first,rule,group,incoming,summary,traces,count,index=0,position=0;
+function read(key){
+ const item=data.examples[key],bytes=atob(item.values),view=new DataView(new ArrayBuffer(bytes.length));
+ for(let j=0;j<bytes.length;j++)view.setUint8(j,bytes.charCodeAt(j));
+ return {...item,v:Float64Array.from({length:bytes.length/8},(_,i)=>view.getFloat64(8*i,true))};
+}
+function text(k){return k[first]+first+' ↔ '+k[1-first]+(1-first)}
+function row(table,values,high=[]){
+ const r=document.createElement('tr');
+ values.forEach((x,i)=>{const c=document.createElement('td');
+ if(high.includes(i)){c.textContent=sign(x);c.className=style(x)}else c.textContent=x;
+ r.append(c)});$(table).append(r)
+}
+function key(k,t=rule){return [k,width,first,t].join('-')}
+function bars(){
+ group=$('group').value;$('bars').replaceChildren();
+ const v=summary.map(a=>arms.map(k=>a[k].groups[group].carry));
+ const scale=Math.max(.00001,...v.flat().map(x=>x>=0?x:-4*x));
+ rules.forEach((kind,i)=>{
+  const b=document.createElement('article');
+  b.innerHTML='<h3>'+(i===0?'Fixed character cuts':'Whole words')+'</h3>';
+  arms.forEach((name,j)=>{
+    const x=v[i][j],start=20+Math.min(0,x/scale*80);
+    const e=document.createElement('div');e.className='bar';
+    e.innerHTML='<strong class="'+name.toLowerCase()+'">'+name+'</strong><i><em style="left:'+start+'%;width:'+Math.abs(x/scale*80)+'%;background:var(--'+(j?'blue':'violet')+')"></em></i><b class="'+style(x)+'">'+sign(x)+'</b>';b.append(e)
+  });$('bars').append(b)
+ });
+ const report=summary[0].Within;
+ $('meaning').textContent='Savings against Carry per predicted character. Right of zero favors Age. Each bar uses '+num(report.groups[group].n)+' forecasts. Each pairing has '+num(report.joins)+' jumps across two streams, or '+report.rate.toFixed(2)+' per thousand forecasts.';
+}
+function tables(){
+ for(const id of ['score','each','solo'])$(id).replaceChildren();
+ rules.forEach((t,i)=>{
+  for(const k of arms){
+   const v=summary[i][k],g=v.groups,a=g.all,s=a.scores;
+   row('score',[k,t,fmt(s.Carry),fmt(s.Age),fmt(s.Equal),a.carry,g.first8.carry,g.later.carry,num(v.split.joins)+' / '+num(v.joins)],[5,6,7])
+  }
+  for(const k of ['SS',pair[1].repeat(2),pair,pair[1]+'S']){
+   const v=data.report.cases[key(k,t)],g=v.groups;
+   row('each',[text(k),t,num(v.rows),v.shortest+'–'+v.longest,g.all.carry,g.first8.carry,g.later.carry,pct(g.second.short)],[4,5,6])
+  }
+ });
+ for(const k of 'SGH'){
+  const v=data.report.cases['Solo-'+k],a=v.groups.all,s=a.scores;
+  row('solo',[names[k],num(a.n),fmt(s.Carry),fmt(s.Age),fmt(s.Equal),a.carry],[5])
+ }
+}
+function profile(){
+ const vals=[['SS',pair[1].repeat(2)],[pair,pair[1]+'S']].map(([a,b])=>{
+  const u=data.examples[key(a)].curve,v=data.examples[key(b)].curve;
+  return u.map((x,i)=>(x+v[i])/2)
+ });
+ const max=Math.max(.00001,...vals.flat().map(Math.abs));
+ $('profile').replaceChildren();
+ for(let t=0;t<8;t++){
+  const b=document.createElement('button');b.setAttribute('aria-pressed',t===position);
+  b.innerHTML='<span>#'+(t+1)+'</span>';
+  vals.forEach((v,j)=>{
+    b.innerHTML+='<b class="'+arms[j].toLowerCase()+'">'+sign(v[t],3)+'</b><i style="width:'+(80*Math.abs(v[t])/max)+'%;background:var(--'+(j?'blue':'violet')+')"></i>'
+  });
+  b.onclick=()=>{position=t;show(index)};$('profile').append(b);
+ }
+ const cuts=summary[rules.indexOf(rule)];
+ $('shift').textContent='Before character 2, Age put '+pct(cuts.Within.groups.second.short)+' on short histories within a source, and '+pct(cuts.Across.groups.second.short)+' across sources. Bar lengths show the size of the saving or loss.';
+}
+function sample(id,e){
+ const s=e.contexts.slice(index*16,index*16+16).replaceAll(' ','·'),before=s.slice(0,8),after=s.slice(8);
+ const box=$(id),t=index*24+3*position,u=e.v;
+ let total=0;
+ for(let i=0;i<8;i++){const j=index*24+3*i;total+=u[j]-u[j+1]}
+ const label=id==='within'?'Within':'Across';
+ const src=id==='within'?incoming:pair.replace(incoming,'');
+ box.innerHTML='<div class=row><h3 class="'+id+'">'+label+'</h3><span class=note>'+src+(1-lane())+' → '+incoming+lane()+' · '+(e.split[index]?'Word split':'No split inside a word')+'</span></div>'+
+ '<div class=sample><span>'+before+'</span><i></i><span>'+after.slice(0,position)+'<mark>'+after[position]+'</mark>'+after.slice(position+1)+'</span></div>';
+ const buttons=document.createElement('div');buttons.className='tokens';
+ for(let i=0;i<8;i++){
+  const b=document.createElement('button');b.textContent=after[i];b.setAttribute('aria-pressed',position===i);
+  b.setAttribute('aria-label','Character '+(i+1)+' of 8');b.onclick=()=>{position=i;show(index)};buttons.append(b)
+ }
+ box.append(buttons);
+ const a=document.createElement('div');a.className='scores';
+ a.innerHTML='Character '+(position+1)+' · <b class="'+style(u[t]-u[t+1])+'">'+sign(u[t]-u[t+1],3)+' bits saved</b><br>Carry '+u[t].toFixed(3)+' · Age '+u[t+1].toFixed(3)+' · Short '+pct(u[t+2])+'<br><span class=note>First eight mean '+sign(total/8)+' bits per character</span>';
+ box.append(a)
+}
+function lane(){return (first+index+1)%2}
+function show(n){
+ index=Math.max(0,Math.min(count-1,Math.round(n)||0));
+ for(const id of ['pick','slide']){$(id).value=index+1;$(id).max=count}
+ $('total').textContent='of '+num(count)+' into this text';
+ $('prev').disabled=index===0;$('next').disabled=index===count-1;
+ const x=traces[0],y=traces[lane()+1],p=x.offsets[index];
+ if(p!==y.offsets[index])throw Error('mismatched source position');
+ profile();sample('within',x);sample('across',y);
+ $('where').textContent='Both incoming visits begin at character '+num((p%65536)+1)+' of '+names[incoming]+'. Changing the cut rule can move that position. The weights reflect earlier joins. Each tree can read up to eight preceding characters.';
+}
+function select(){
+ pair=$('pair').value;width=+$('width').value;first=+$('start').value;rule=$('rule').value;
+ incoming=$('incoming').value==='T'?pair[1]:'S';
+ const other=pair.replace(incoming,'');
+ traces=[incoming.repeat(2),incoming+other,other+incoming].map(k=>read(key(k)));
+ count=traces[0].offsets.length;
+ summary=rules.map(t=>data.report.pools[key(pair,t)]);
+ bars();tables();show(index)
+}
+for(const id of ['pair','width','start','rule','incoming'])$(id).onchange=select;
+$('group').onchange=bars;
+$('prev').onclick=()=>show(index-1);$('next').onclick=()=>show(index+1);
+$('pick').onchange=e=>show(+e.target.value-1);$('slide').oninput=e=>show(+e.target.value-1);
+select();document.body.dataset.ready='yes';
+</script>
+</html>
