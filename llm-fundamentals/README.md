@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-27)** · 91 experiments through [00090](00090-personal-alarm/README.md). Planned. Compare sustained warnings against each winner’s previous errors on familiar text, ordinary stories and conflicting spelling.
+**State (2026-12-27)** · 92 experiments through [00091](00091-quarter-parent/README.md). Planned. Try one update per four parent wins and compare the number of steps, prediction cost and retention against learning or skipping every win.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -263,6 +263,7 @@ pip install torch numpy
 | [00088-context-reset](./00088-context-reset/) | Planned | Separate context resets from switching experts and check intact words, uninterrupted text and abrupt jumps. |
 | [00089-parent-returns](./00089-parent-returns/) | Planned | Compare a returning parent with a frozen snapshot that skips or redirects updates on fresh stories and conflicting spelling. |
 | [00090-personal-alarm](./00090-personal-alarm/) | Planned | Compare sustained warnings against each winner’s previous errors on familiar text, ordinary stories and conflicting spelling. |
+| [00091-quarter-parent](./00091-quarter-parent/) | Planned | Try one update per four parent wins and compare the number of steps, prediction cost and retention against learning or skipping every win. |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 
