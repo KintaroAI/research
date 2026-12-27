@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-27)** · 56 experiments through [00055](00055-cold-start/README.md). Running. Can a random learner discover a second branch in a single pass through each text?
+**State (2026-12-27)** · 57 experiments through [00056](00056-prune-counts/README.md). Running. Can rare branches be removed to keep only a tenth of the array storage without much loss?
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -228,6 +228,7 @@ pip install torch numpy
 | [00053-long-absence](./00053-long-absence/) | Running | Keep the familiar source away for 6,656 updates after an autonomous split. Compare updating the winner with training Live alone. |
 | [00054-tree-after-learning](./00054-tree-after-learning/) | Running | Does a second Transformer help when both systems consult the same count tree? |
 | [00055-cold-start](./00055-cold-start/) | Running | Can a random learner discover a second branch in a single pass through each text? |
+| [00056-prune-counts](./00056-prune-counts/) | Running | Can rare branches be removed to keep only a tenth of the array storage without much loss? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 
