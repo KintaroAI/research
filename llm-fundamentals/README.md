@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-27)** · 38 experiments through [00037](00037-second-visit/README.md). Complete. Replacing a memory helped the second return but discarded the first returning skill. Both training orders failed the combined check.
+**State (2026-12-27)** · 39 experiments through [00038](00038-learn-where-right/README.md). Running. Use observed errors to route each update while keeping both prediction paths.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -210,6 +210,7 @@ pip install torch numpy
 | [00035-memory-alarm](./00035-memory-alarm/) | Complete | Both alarms caught the two Shakespeare switches in one to three updates. The periodic copy missed the quality limit by 0.0054 bits per byte. |
 | [00036-average-on-alarm](./00036-average-on-alarm/) | Complete | A 32-update moving average beat an exact switch snapshot on both Shakespeare changes. Repeat visits remain untested. |
 | [00037-second-visit](./00037-second-visit/) | Complete | Replacing a memory helped the second return but discarded the first returning skill. Both training orders failed the combined check. |
+| [00038-learn-where-right](./00038-learn-where-right/) | Running | Use observed errors to route each update while keeping both prediction paths. |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 
