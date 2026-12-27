@@ -38,3 +38,23 @@ class TestFlexible(unittest.TestCase):
                             np.array([[1,1,0,0],[1,1,1,1],[1,1,0,0]],bool))
         self.assertEqual([x.visits for x in nets],[3,3,1,1])
         self.assertEqual(np.isfinite(scores).sum(),8)
+
+
+class TestCost(unittest.TestCase):
+    def test_matched_expectation(self):
+        from itertools import combinations
+        from flexible_score import random_cost
+        hard = np.array([2., 1., 1., 4., 7.])
+        free = np.array([1., 2., 4., 2., 3.])
+        openings = np.array([True,False,False,True,False])
+        scores = [np.where(np.isin(np.arange(5),ids), free, hard).mean()
+                  for ids in combinations(range(5),2)]
+        self.assertAlmostEqual(random_cost(hard,free,openings), np.mean(scores))
+
+    def test_old_skill_veto(self):
+        from flexible_score import passes
+        m = {k:dict(loss=2., by_class=[2.]*6) for k in ['cheap','free','flat','frozen']}
+        m['policy'] = dict(loss=1.99, by_class=[1.99]*6, random=2., candidates=2.5, changed=2)
+        self.assertTrue(passes(m,'policy'))
+        m['policy']['by_class'][-1] = 2.031
+        self.assertFalse(passes(m,'policy'))
