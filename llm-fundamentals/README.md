@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-27)** · 49 experiments through [00048](00048-suffix-tree/README.md). Complete. The eight-character tree missed its first criterion. Extra context hurt Shakespeare before the switch, and counting repeated examples hurt both.
+**State (2026-12-27)** · 50 experiments through [00049](00049-cautious-branches/README.md). Running. Keep more of the shorter prediction at each depth. Compare the same tree on Shakespeare and stories.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -221,6 +221,7 @@ pip install torch numpy
 | [00046-endings-in-context](./00046-endings-in-context/) | Complete | A stored bank recovered most of the loss on conflicting endings. Counts came close overall on long visits and won on short ones. |
 | [00047-unbroken-passages](./00047-unbroken-passages/) | Complete | An old neural bank gained about 0.024 bits per character over count-based routing on long ordered visits. Shuffling nearly erased that lead. |
 | [00048-suffix-tree](./00048-suffix-tree/) | Complete | The eight-character tree missed its first criterion. Extra context hurt Shakespeare before the switch, and counting repeated examples hurt both. |
+| [00049-cautious-branches](./00049-cautious-branches/) | Running | Keep more of the shorter prediction at each depth. Compare the same tree on Shakespeare and stories. |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 
