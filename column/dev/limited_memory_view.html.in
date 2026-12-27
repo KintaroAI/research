@@ -1,0 +1,87 @@
+<!doctype html><html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>C38 · Four places to remember an operation</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;padding:32px 15px 48px;max-width:972px;background:#f2f4f0;color:#1c3441;font:16px/1.45 system-ui}
+section{background:white;padding:clamp(13px,3vw,25px);border-radius:14px;border:1px solid #d7e1e0;margin:16px 0}h1{font:600 clamp(30px,4vw,45px)/1.1 Georgia;margin:10px 0}
+h2{font-size:1.2rem;margin:0 0 8px}p{max-width:77ch;margin:9px 0}small{color:#4b6671}
+label,button,select{font:inherit}label{margin-right:14px;display:inline-block;margin-bottom:5px}
+button,select{padding:5px 9px;border-radius:6px;background:white;border:1px solid #bac9ce;cursor:pointer;color:inherit}
+button:hover,select:hover{border-color:#177568}b,a{color:#11675e}
+.row{margin:12px 0;display:grid;grid-template-columns:78px minmax(0,1fr);align-items:center;gap:10px}
+.cells{display:grid;grid-template-columns:repeat(40,minmax(0,1fr));gap:3px}
+.cells button{border:0;border-radius:3px;padding:0;height:31px;background:#dbe3e8}
+.cells .correct,.correct{background:#13756c}.cells .stored,.stored{background:#efa93c}
+.cells .alias,.alias{background:#9476bb}.cells button.active{outline:2px solid #132c38;outline-offset:1px}
+.cells button:hover{box-shadow:inset 0 0 0 2px #132c38}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:.89rem}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin-right:6px}
+.seek{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:18px}
+input{accent-color:#11675e;min-width:90px;flex:1}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right;font-size:.94rem}
+th,td{padding:7px;border-bottom:1px solid #e0e5eb}th:first-child,td:first-child{text-align:left}
+tr.top{background:#e2f3ee}td:nth-child(2){font:1rem monospace}.note{padding:12px;background:#f2f6f8;font-size:.91rem;border-radius:8px;margin:10px 0}
+@media(max-width:710px){.cells{gap:2px}.row{grid-template-columns:minmax(0,1fr);gap:4px}.cells button{height:26px}.legend{gap:6px}td,th{padding:5px}}
+</style>
+<small>LOCAL COMPUTATION &nbsp; / &nbsp; C38</small>
+<h1>Four places to remember an operation</h1>
+<p>Each cue stands for a hidden sequence of rotations (A) and reflections (B). The learner
+tries six actions and gets one success bit. Which combinations should it keep scoring?</p>
+<section><h2>Watch the winning operation change</h2>
+<label>Seed <select id="seed"><option>0</option><option>1</option></select></label>
+<label>Cue <select id="cue"><option>u</option><option selected>v</option><option>w</option><option>q</option></select></label>
+<span id="target"></span>
+<p>Each block ends after 32 more trials. Select a block to inspect that method's memory.
+The colors use the answer key only after scoring.</p>
+<div class="legend"><span><i class="correct"></i>Correct winner</span>
+<span><i class="stored"></i>Correct candidate present</span><span><i class="alias"></i>Right effect, different length</span>
+<span><i style="background:#dbe3e8"></i>Missing</span></div>
+<div id="lines"></div>
+<div class="seek"><button id="prev">Earlier</button><input id="block" aria-label="Block index" type="range" min="1" max="40" value="32">
+<button id="next">Later</button><b id="progress"></b></div>
+<div class="note">Try <b>Seed 0 · v</b> at trial 1,024. Advance one block to see a late discovery.
+Then try <b>Seed 0 · u</b> around trial 256 to see what cyclic eviction gives up.</div>
+</section>
+<section><h2 id="detail"></h2><label>Policy <select id="policy"><option>Merit</option><option>Clock</option><option>Fixed</option><option>Full</option></select></label>
+<p id="desc"></p><p id="events" class="note"></p>
+<div style="overflow:auto"><table><thead><tr><th>Slot</th><th>Sequence</th><th>Trials</th><th>Successes</th><th>Occurrences</th><th>Score</th><th>Role</th></tr></thead><tbody id="slots"></tbody></table></div>
+<p><small>Score is correlation between occurrence count and success. It starts over when a sequence
+is readmitted. Full includes earlier absences. Equal-length sequences with the same transformation
+share a score. The displayed representative may change as equivalent strings appear.</small></p></section>
+<footer><b>3,072 / 3,072</b> transfers with both Merit and Full. Merit used 188 packed bytes per cue,
+Full 1,034. Both scanned 21 windows per trial. <a href="summary.json">Scores and costs</a></footer>
+<script>
+const data=HISTORIES, $=k=>document.getElementById(k);
+const rules={Merit:'The lowest score gives up its place every 32 trials.',Clock:'Slots give up their places in cyclic order.',Fixed:'Keep the first four candidates.',Full:'Keep every candidate seen so far.'};
+function color(b){
+ const flag=b.slots[b.best][7];
+ if(flag===2)return 'correct';
+ if(flag===1)return 'alias';
+ return b.slots.some(s=>s[7]===2)?'stored':'';
+}
+function display(){
+ const runs=data[+$('seed').value][$('cue').value], name=$('policy').value;
+ const idx=+$('block').value-1, end=32*(idx+1), selected=runs[name], b=selected.blocks[idx];
+ $('target').innerHTML='Desired operation <b>'+selected.target+'</b>';
+ $('progress').textContent='Trial '+end;
+ $('lines').innerHTML=Object.entries(runs).map(([rule,arm])=>'<div class="row"><b>'+rule+'</b><div class="cells">'+arm.blocks.map((row,j)=>{
+  const label=rule+' at '+(j+1)*32+' • '+row.winner;
+  return '<button class="'+color(row)+(j===idx?' active':'')+'" data-rule="'+rule+'" data-index="'+(j+1)+'" title="'+label+'" aria-label="'+label+'"></button>';
+ }).join('')+'</div></div>').join('');
+ $('detail').textContent=name+' at '+end+' trials · '+b.winner+' wins';
+ $('desc').textContent=rules[name]+' '+b.slots.length+' slots occupied.';
+ const past=a=>a.filter(t=>t<=end).join(', ');
+ const arrivals=past(selected.admitted), departures=past(selected.evicted);
+ $('events').textContent=arrivals?'The target entered at '+arrivals+(departures?' and left at '+departures:'. It has stayed in memory since then.'):'The target has yet to enter memory.';
+ $('slots').innerHTML=b.slots.map(([word,n,y,x,xx,xy,score,flag],j)=>{
+  const marks=[j===b.best?'Winner':'',flag===2?'Target':flag===1?'Same effect':''].filter(Boolean);
+  return '<tr class="'+(j===b.best?'top':'')+'"><td>'+(j+1)+'</td><td>'+word+'</td><td>'+n+'</td><td>'+y+'</td><td>'+x+'</td><td>'+score.toFixed(3)+'</td><td>'+marks.join(' · ')+'</td></tr>';
+ }).join('');
+}
+$('lines').onclick=e=>{if(!e.target.dataset.rule)return;$('policy').value=e.target.dataset.rule;$('block').value=e.target.dataset.index;display()};
+$('prev').onclick=()=>{$('block').stepDown();display()};
+$('next').onclick=()=>{$('block').stepUp();display()};
+$('block').oninput=display;
+document.querySelectorAll('select').forEach(e=>e.onchange=display);
+display();
+</script></html>
