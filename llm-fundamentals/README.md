@@ -213,7 +213,7 @@ pip install torch numpy
 | [00038-learn-where-right](./00038-learn-where-right/) | Complete | The winner learned on exactly its own batches. Updating the saved average on its own source still hurt held-out prediction. |
 | [00039-slow-return](./00039-slow-return/) | Complete | Reducing the saved model rate tenfold preserved both skills over two long returns. The pair beat always updating the live model by 0.037 bits per byte in both orders. |
 | [00040-short-returns](./00040-short-returns/) | Complete | The better predictor took over 98% of its own updates. Error routing beat random updates but both lost to freezing. |
-| [00041-small-steps](./00041-small-steps/) | Running | Can a lower rate for the live model support short visits to new passages? |
+| [00041-small-steps](./00041-small-steps/) | Complete | Both models at 0.0001 passed on 32 visits in both orders, saving 0.128 and 0.133 bits per byte over the frozen pair. |
 | [00042-small-networks](./00042-small-networks/) | Running | Test one, 200 and 20,000 separate small neural language models, with one active per character. |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
