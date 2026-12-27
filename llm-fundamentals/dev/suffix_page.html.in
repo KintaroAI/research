@@ -1,0 +1,44 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>One tree · F00048</title>
+<style>
+*{box-sizing:border-box}body{max-width:1000px;margin:auto;padding:30px 4%;font:16px/1.52 system-ui,sans-serif;color:#193540;background:#f2f6f4}
+header{font:600 13px ui-monospace,monospace;letter-spacing:.05em;color:#156752}h1{font-size:clamp(30px,5vw,46px);letter-spacing:-.04em;line-height:1.1;margin:13px 0}h2{font-size:21px;margin:0}
+p{max-width:80ch;margin:9px 0 15px}section{background:white;border:1px solid #d5e0df;border-radius:15px;padding:20px;margin:15px 0}
+label,select{display:block;max-width:100%;font:600 14px system-ui,sans-serif;color:inherit}
+select{padding:6px;margin-top:4px;border:1px solid #9cb2ba;background:white;border-radius:6px}
+.controls{display:flex;flex-wrap:wrap;gap:14px}input{width:100%;accent-color:#207564}
+canvas{width:100%;height:184px;display:block;background:#f5f8f8;border-radius:5px}
+small{color:#4c636d}table{width:100%;font-size:15px;border-collapse:collapse;font-variant-numeric:tabular-nums}
+td,th{padding:7px;text-align:right;border-bottom:1px solid #dbe4df}td:first-child,th:first-child{text-align:left}tr.on{background:#e0f0e9}
+#finding{padding:12px 14px;background:#eaf3ef;border-radius:6px}b{color:#aa5113}strong{color:#176559}
+@media(max-width:580px){body{padding:15px 3%}section{padding:11px}td,th{padding:6px 2px;font-size:12px}}
+canvas{height:210px}.legend{display:flex;gap:18px;flex-wrap:wrap;font-weight:bold;font-size:14px}.legend span{display:inline-block;background:#f6f8f7;padding:4px 10px;border-radius:5px}
+code{white-space:pre;font-family:ui-monospace,monospace;font-size:1.04em}#sample{font-size:19px}button{border:1px solid #bcc8c5;background:#f6fbfa;padding:7px 12px;color:inherit;border-radius:5px;cursor:pointer}
+@media(max-width:370px){td,th{font-size:10px;padding:5px 1px}section{padding:9px}}
+</style><header>F00048 &nbsp; / &nbsp; LOCAL PREDICTION</header>
+<h1>Can more context hurt?</h1>
+<p>Each ending gets a small table of next-character counts. When you follow a branch, its prediction mixes what it has seen with what the shorter ending predicts. This one model read Shakespeare once, then TinyStories once.</p>
+<label>Which test?<select id="test"><option value="S">Shakespeare</option><option value="G">TinyStories</option></select></label>
+<section><h2>Follow one prediction</h2>
+<p>Choose a real example. The table grows from the last letter to all eight. A dot represents a space. <strong>Hits</strong> counts how often the actual next character followed this ending. Compare the predicted probability after one pass with counting each example four times.</p>
+<div class="controls"><button id="loser">Biggest loss</button><button id="winner">Biggest gain</button><button id="next">Next random example</button></div>
+<p id="sample"></p><table id="trace"></table><p id="finding"></p>
+<small>The extremes compare eight characters with four. The other 100 examples use a fixed random sample. A missing ending passes its parent’s prediction through unchanged.</small></section>
+<section><h2>All 65,529 positions</h2>
+<p>Lower bits per character are better. Missing answer counts positions where training included this ending but never with this continuation. Missing ending means the entire ending was new.</p>
+<table id="summary"></table>
+<p>After eight levels the average across both texts was 2.3076. The early stop was 2.2419. The mixed-stream comparison was skipped.</p></section>
+<script>
+const data=__DATA__,get=x=>document.getElementById(x),word=s=>s.replaceAll(' ','·'),percent=p=>(100*p).toPrecision(3)+'%'
+let index=0
+function table(head,body){return '<tr>'+head.map(x=>'<th>'+x+'</th>').join('')+'</tr>'+body.map((r,j)=>'<tr class="'+([4,8].includes(j)?'on':'')+'">'+r.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')}
+function render(){
+ const group=data.view[get('test').value],e=group.examples[index],cost=Math.log2(e.numbers[4][3]/e.numbers[8][3])
+ get('sample').innerHTML='<code>'+word(e.context)+' → <strong>'+word(e.answer)+'</strong></code> &nbsp; · &nbsp; target '+(e.index+1).toLocaleString('en-US')
+ get('trace').innerHTML=table(['Ending','Seen','Hits','Once','4×'],e.numbers.map(([t,d,c,p,q],i)=>['<code>'+(i?word(e.context.slice(-i)):'all')+'</code>',t,c,percent(p),percent(q)]))
+ get('finding').textContent='Using eight characters '+(cost>0?'cost ':'saved ')+Math.abs(cost).toFixed(3)+' bits on this target compared with four.'
+ get('summary').innerHTML=table(['Length','Missing<br>ending','Missing<br>answer','Once','4×'],group.levels.map(r=>[r.depth,65529-r.seen,r.new_answer,r.loss.toFixed(4),r.repeat.toFixed(4)]))
+}
+get('test').onchange=render;get('loser').onclick=()=>{index=0;render()};get('winner').onclick=()=>{index=1;render()}
+get('next').onclick=()=>{index=index<2||index===101?2:index+1;render()};render()
+</script>
