@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Which parts bring Shakespeare back? · F00024</title>
+<style>
+* {box-sizing:border-box}
+:root {--ink:#142f38;--muted:#506570;--dim:#647781;--line:#d9e1e1;--paper:#fff;--bg:#f4f6f4;--green:#016758;--blue:#266390;--sand:#ad521c;--mist:#ecf6f3;--cool:#eef4fa;--mono:ui-monospace,'Liberation Mono',monospace}
+body {margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main {margin:auto;max-width:1120px;padding:24px 26px 42px}
+header,.row {display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+header {margin-bottom:12px}
+.tag {color:var(--green);font:600 12px/1.5 var(--mono);text-transform:uppercase;letter-spacing:.075em}
+h1,h2,h3,p {margin:0}h1,h2,h3 {letter-spacing:-.035em;line-height:1.17}
+h1 {font-size:clamp(28px,4vw,43px);margin:4px 0 9px}h2{font-size:clamp(20px,3vw,25px);margin-bottom:5px}h3{font-size:18px}
+p {max-width:87ch;margin-bottom:12px}
+a,button{background:white;color:var(--ink);font:inherit;text-decoration:none;padding:8px 12px;border:1px solid #a3b8bd;border-radius:7px;font-weight:550;cursor:pointer}
+a:hover,button:hover{border-color:var(--green)}a{font-size:14px}:focus-visible{outline:3px solid #ce721e;outline-offset:2px}
+button[aria-pressed=true]{color:white;background:var(--green);border-color:var(--green)}
+.card {border:1px solid var(--line);border-radius:14px;background:var(--paper);padding:21px 23px;margin:15px 0;box-shadow:0 2px 8px #17354305}
+.note,footer {font-size:14px;color:var(--muted);max-width:97ch}
+#arms {display:flex;flex-wrap:wrap;gap:7px;margin:19px 0 4px}
+#arms button{font-size:14px;padding:9px 15px}
+.controls {display:grid;grid-template-columns:1.15fr 1fr;gap:26px;margin-top:14px;align-items:center}
+#parts {display:flex;flex-direction:column;gap:7px}
+.part {display:flex;justify-content:space-between;align-items:center;gap:8px;border:1px solid var(--line);border-radius:10px;padding:11px 13px}
+.part .switches {display:flex;flex-shrink:0;gap:4px}
+.part small {color:var(--muted);font-size:13px;display:block;margin-top:2px}
+.part button {font-size:13px;padding:5px 9px;border-radius:5px}
+.part button[data-age=final][aria-pressed=true]{background:var(--blue);border-color:var(--blue)}
+.part b {font-weight:610}
+#numbers {background:#f4f7f5;border-radius:11px;padding:12px 16px;display:grid;gap:10px}
+.stat {display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.big {font:600 clamp(22px,3vw,33px) var(--mono);letter-spacing:-.055em;color:var(--green)}
+.new {color:var(--sand)}
+#numbers small {font-size:13px;line-height:1.4;color:var(--muted)}
+#status {border-top:1px solid var(--line);padding-top:10px;font-size:14px}
+#status b {color:var(--green)}
+#crossLabel {font-size:14px;color:var(--green);font-weight:550}
+table{border-collapse:collapse;width:100%;margin:11px 0 9px}
+th,td{text-align:right;border-bottom:1px solid #e2e8e8;padding:7px 10px;font-size:14px}
+th{font-weight:550;color:var(--muted);background:#f4f7f7;line-height:1.35}
+td:first-child,th:first-child{text-align:left}
+#grid tbody tr{cursor:pointer}#grid tbody tr:hover{background:#f5f9f7}
+#grid tr.picked{background:var(--mist);box-shadow:inset 3px 0 var(--green)}
+#grid td button{font-size:14px;border:0;background:none;color:var(--ink);padding:0 3px;text-align:left}
+#grid td button[aria-pressed=true]{color:var(--green)}
+.cell {display:flex;align-items:center;gap:8px;justify-content:flex-end}
+.cell b{min-width:65px;font:550 14px var(--mono)}
+.track {display:block;position:relative;text-align:left;flex:1;background:#e2ebea;border-radius:3px;height:11px}
+.track span {display:block;height:100%;border-radius:3px;background:var(--green)}
+.cost .track span {background:#ce7544}
+.track i {position:absolute;top:-3px;border-left:2px solid #1f343b;height:17px}
+.measure {width:28%}
+#legend {display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;color:var(--muted);font-size:13px}
+#legend span::before{content:"";display:inline-block;background:var(--green);width:11px;height:11px;border-radius:2px;vertical-align:-1px;margin-right:6px}
+#legend span:nth-child(2)::before{background:#ce7544}
+#legend span:nth-child(3)::before{background:#172f37;width:2px;height:13px}
+.highlight {font-weight:620;color:var(--green)}
+.callout {padding-left:13px;border-left:3px solid #b96532;margin-bottom:0}
+details {margin-top:14px;color:var(--muted);font-size:14px}
+summary {cursor:pointer;color:var(--green);font-weight:570;margin-bottom:7px}
+footer {padding:4px 1px}
+@media(max-width:840px){
+ .controls {grid-template-columns:1fr;gap:11px}
+ main{padding:20px 16px 36px}
+ .card{padding:14px 16px}
+ th,td{padding:8px 6px}
+ .measure{width:25%}
+ #arms button{padding:8px 9px}
+}
+@media(max-width:680px){
+ #grid thead{position:absolute;height:1px;overflow:hidden;clip-path:inset(50%)}
+ #grid table,#grid tbody{display:block}
+ #grid tr{display:grid;grid-template-columns:1fr 1fr;gap:3px 7px;padding:8px 9px;border-bottom:1px solid var(--line)}
+ #grid td{border:0;padding:0;text-align:left;width:100%;font-size:13px}
+ #grid td:before{content:attr(data-label);font-size:12px;color:var(--muted);display:block}
+ #grid td:first-child,#grid td.measure{grid-column:1/-1}
+ #grid td:first-child:before{display:none}
+ #grid td:first-child button{padding:2px 0}
+ #grid td.measure{display:grid;grid-template-columns:86px 1fr;align-items:center}
+ .cell b{text-align:right}
+ body{font-size:14px}.part{flex-wrap:wrap}.part b,.part small{font-size:13px}
+ a{font-size:13px}#armName{font-size:14px}#numbers{padding:11px}
+ #diagnosis th,#diagnosis td{font-size:12px;padding:8px 4px}
+}
+@media(max-width:440px){
+ .card{padding:13px 11px}main{padding:15px 9px 30px}
+ .part{padding:9px}.part button{padding:6px 8px}
+ #arms{display:grid;grid-template-columns:1fr 1fr}
+ #arms button{font-size:13px}#numbers small{font-size:12px}
+}
+</style></head>
+<body><main>
+<header><div class="tag">F00024 &nbsp; / &nbsp; Frozen language models</div><a id="download" download="summary.json">Save measurements ↓</a></header>
+<h1>Which parts bring Shakespeare back?</h1>
+<p>Four models learned Shakespeare, then switched to TinyStories. Swap parts between the two checkpoints of the same model. Each combination was tested on the same 65,536 target bytes of each corpus, with learning off.</p>
+<nav id="arms" aria-label="Model"></nav>
+<section class="card">
+<div class="row"><h2>Build a combination</h2><span class="tag" id="key"></span></div>
+<p class="note">Old means just before training on stories. Final means after 2,048 story updates. The highlighted settings determine which weights each part uses.</p>
+<div class="controls">
+<div id="parts"></div>
+<div id="numbers" aria-live="polite">
+<div class="stat">
+<div><small>Shakespeare gap closed</small><div id="gain" class="big"></div><small id="old"></small></div>
+<div><small>TinyStories cost</small><div id="cost" class="big new"></div><small id="current"></small></div>
+</div><div id="status"></div></div>
+</div>
+</section>
+<section class="card">
+<div class="row"><h2>All eight combinations</h2><span id="crossLabel"></span></div>
+<p class="note">Select any row. Lower bits per byte (BPB) means better prediction. Each bar compares the row with the final model. The goal for a mixture was to recover at least 80% of the lost Shakespeare score while spending at most 0.10 extra BPB on stories.</p>
+<div id="grid"></div>
+<div id="legend"><span>More recovered is better</span><span>Less cost is better</span><span>Target</span></div>
+<details><summary>How are these numbers computed?</summary>
+<p>Shakespeare recovery is the reduction in BPB from the final checkpoint divided by the full difference between final and old Shakespeare BPB. Story cost is the increase over final TinyStories BPB. Costs use a 0 to 2 BPB scale. All rows use the choices made by their own weights.</p>
+<p>The embedding contributes to both reading and predicting a byte. The bank contains both middle feedforward projections. The remainder includes all attention, all normalization and the other two feedforward blocks.</p></details>
+</section>
+<section class="card">
+<h2>Can the old expert choices help?</h2>
+<div id="diagnosis"></div>
+</section>
+<footer>One training seed. These are compatibility checks with fixed weights on previously used open probes. A successful swap would show a way to recover a behavior. It would leave open which other parts helped encode it.</footer>
+</main>
+<script id="payload" type="application/json">__REPORT__</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const data=JSON.parse($('payload').textContent);
+const labels={Dense:'Dense',Groups100:'20 groups of 100',Groups10:'200 groups of 10',Singles:'2,000 individual units'};
+const names={E:'E · Token and position embeddings',F:'F · Middle feedforward bank',R:'R · Rest of the Transformer'};
+const fmt=x=>x.toFixed(4),pct=x=>(100*x).toFixed(2)+'%',signed=x=>(x>0?'+':'')+fmt(x);
+const parts=Object.keys(names);
+let model='Singles', selection='F';
+$('download').href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));
+for(const [key,label] of Object.entries(labels)){
+ const b=document.createElement('button');
+ b.textContent=label;b.dataset.key=key;b.onclick=()=>{model=key;render()};$('arms').appendChild(b);
+}
+for(const [p,label] of Object.entries(names)){
+ const div=document.createElement('div');div.className='part';
+ div.innerHTML='<div><b>'+label+'</b><small id="size'+p+'"></small></div>';
+ const choices=document.createElement('div');choices.className='switches';
+ for(const age of ['old','final']){
+  const b=document.createElement('button');b.textContent=age==='old'?'Old':'Final';
+  b.dataset.age=age;b.setAttribute('aria-label',label+' '+age);
+  b.onclick=()=>{selection=parts.filter(k=>k===p?age==='old':selection.includes(k)).join('')||'final';render()};
+  choices.appendChild(b);
+ }
+ div.appendChild(choices);$('parts').appendChild(div);
+}
+function bars(v,ratio,limit,kind){
+ return '<div class="cell '+kind+'"><span class="track"><span style="width:'+100*ratio+'%"></span><i style="left:'+100*limit+'%"></i></span><b>'+v+'</b></div>';
+}
+function render(){
+ const run=data.models[model],rows=run.rows,r=rows[selection];
+ const labelsForRow={final:'All final',E:'E',F:'F',R:'R',EF:'E + F',ER:'E + R',FR:'F + R',EFR:'All old'};
+ for(const b of $('arms').children)b.setAttribute('aria-pressed',String(b.dataset.key===model));
+ parts.forEach((p,i)=>{
+  $('size'+p).textContent=data.parameters[model][p].toLocaleString('en-US')+' weights';
+  for(const b of $('parts').children[i].querySelectorAll('button')){
+   b.setAttribute('aria-pressed',String(selection.includes(p)===(b.dataset.age==='old')));
+  }
+ });
+ $('key').textContent=selection==='final'?'All final':selection==='EFR'?'All old':'Old parts · '+labelsForRow[selection];
+ $('gain').textContent=pct(r.fraction);$('cost').textContent=signed(r.cost);
+ $('old').textContent=fmt(r.A.bpb)+' BPB · '+pct(r.A.acc)+' correct';
+ $('current').textContent=fmt(r.B.bpb)+' BPB · '+pct(r.B.acc)+' correct';
+ $('status').textContent=selection==='final'?'This is the model after training on TinyStories. All gains and costs are measured from here.':
+  selection==='EFR'?'This is the intact Shakespeare model before it learned from stories.':
+  'On Shakespeare the swap saves '+fmt(r.gain)+' bits per byte. '+(r.fraction>=.8?'It clears the recovery target. ':'It misses the recovery target. ')+(r.cost<=.1?'It meets the story budget.':'It exceeds the story budget.');
+ $('crossLabel').textContent=data.screen.follow_up.length+' of 24 mixtures reached both targets';
+ $('grid').innerHTML='<table><thead><tr><th>Old parts</th><th>Shakespeare</th><th>TinyStories</th><th class="measure">Gap closed</th><th class="measure">Story cost</th></tr></thead><tbody>'+
+  Object.entries(rows).map(([k,s])=>'<tr data-choice="'+k+'" class="'+(k===selection?'picked':'')+'"><td><button aria-pressed="'+(k===selection)+'">'+labelsForRow[k]+'</button></td>'+
+   '<td data-label="Shakespeare">'+fmt(s.A.bpb)+'</td><td data-label="TinyStories">'+fmt(s.B.bpb)+'</td>'+
+   '<td class="measure" data-label="Gap closed">'+bars(pct(s.fraction),s.fraction,.8,'')+'</td>'+
+   '<td class="measure" data-label="Story cost">'+bars(signed(s.cost),s.cost/2,.05,'cost')+'</td></tr>').join('')+'</tbody></table>';
+ for(const tr of $('grid').querySelectorAll('tr[data-choice]'))tr.onclick=()=>{
+  selection=tr.dataset.choice;render();$('grid').querySelector('[data-choice="'+selection+'"] button').focus({preventScroll:true});
+ };
+ if(model==='Dense'){
+  $('diagnosis').innerHTML='<p class="note">Every hidden unit of the dense control is used on every byte. Choose one of the other three models to see what happened when we forced earlier selections.</p>';return;
+ }
+ const saved=run.old_routes;
+ $('diagnosis').innerHTML='<p class="note">Separate check on the first 8,192 Shakespeare targets. The model uses its own choices or reuses exactly the winning indices it selected before training on stories. The weights stay fixed across these two evaluations.</p>'+
+  '<table><thead><tr><th>Weights</th><th>Natural BPB</th><th>Old choices BPB</th><th>Gain</th></tr></thead><tbody>'+
+  Object.entries(saved).map(([k,s])=>'<tr><td>'+(k==='final'?'All final':'Old bank only')+'</td><td>'+fmt(s.natural)+'</td><td>'+fmt(s.forced)+'</td><td class="'+(s.gain>0?'highlight':'new')+'">'+signed(s.gain)+'</td></tr>').join('')+'</tbody></table>'+
+  '<p class="note callout">Positive means the old choices improved prediction. Compare the two rows to see whether restoring the bank changes how useful those choices are.</p>';
+}
+render();
+</script></body></html>
