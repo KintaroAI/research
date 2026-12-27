@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-27)** · 27 experiments through [00026](00026-second-seed/README.md). Running. Does the small gain from growing the expert bank repeat on a second seed?
+**State (2026-12-27)** · 28 experiments through [00027](00027-private-path/README.md). Running. How few new weights can learn stories while preserving Shakespeare?
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -199,6 +199,7 @@ pip install torch numpy
 | [00024-module-cross](./00024-module-cross/) | Complete | None of 24 swaps recovered 80% of the lost Shakespeare skill within the story budget. |
 | [00025-two-paths](./00025-two-paths/) | Complete | At 512-byte visits, two probabilities came within 0.007 bits per byte of source selection on both texts. |
 | [00026-second-seed](./00026-second-seed/) | Running | Does the small gain from growing the expert bank repeat on a second seed? |
+| [00027-private-path](./00027-private-path/) | Running | How few new weights can learn stories while preserving Shakespeare? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 
