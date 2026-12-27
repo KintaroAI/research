@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-27)** · 96 experiments through [00095](00095-dream-order/README.md). Planned. Compare the same generated passages in original and shuffled order as a measure of forgetting.
+**State (2026-12-27)** · 96 experiments through [00095](00095-dream-order/README.md). Complete. Generated passages caught all eight large losses in both draws. Shuffling the same letters and spaces missed all eight. Smaller losses remain hard to classify.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -267,7 +267,7 @@ pip install torch numpy
 | [00092-fresh-returns](./00092-fresh-returns/) | Complete | New text broke the cost limit in two of three starts. Updating the parent every fourth win saved 370–383 of 1,024 steps and still beat skipping. |
 | [00093-accumulated-error](./00093-accumulated-error/) | Complete | Accumulating errors caught one i and o exchange at eight. Familiar text had already triggered the other order. No fixed cutoff separated the ordered control and that early hit. |
 | [00094-dream-check](./00094-dream-check/) | Complete | Self-generated passages caught all eight large losses in two draws, with one and three false alarms. At the smaller limit they flagged every path. |
-| [00095-dream-order](./00095-dream-order/) | Planned | Compare the same generated passages in original and shuffled order as a measure of forgetting. |
+| [00095-dream-order](./00095-dream-order/) | Complete | Generated passages caught all eight large losses in both draws. Shuffling the same letters and spaces missed all eight. Smaller losses remain hard to classify. |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 

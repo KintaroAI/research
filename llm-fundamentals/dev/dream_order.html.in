@@ -1,0 +1,71 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>F00095 · Same letters, different order</title>
+<style>
+*{box-sizing:border-box}body{font:16px/1.5 system-ui,sans-serif;margin:auto;max-width:950px;padding:28px 4%;background:#f7f6f1;color:#19343d}
+header,small{color:#286457;font:600 13px/1.5 monospace;display:block}header{border-bottom:1px solid #aec3ba;padding-bottom:10px}
+h1{font:normal clamp(40px,6vw,67px)/1.04 Georgia,serif;letter-spacing:-.04em;margin:20px 0}p{max-width:72ch}
+article{background:#fff;border:1px solid #d0dad6;padding:19px;border-radius:15px;margin:15px 0}h2{font-size:21px;margin:10px 0}
+.row{display:flex;gap:10px;align-items:end;flex-wrap:wrap}label{font-weight:600;font-size:14px;min-width:0}
+select,button{font:600 15px system-ui;color:#174c46;border:1px solid #95aba4;padding:8px 10px;background:white;border-radius:7px;cursor:pointer;max-width:100%;display:block}
+button:hover{background:#e2f3ed}select{margin-top:4px}.pair{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#eef5ef;padding:13px;color:#163836;font:16px/1.55 ui-monospace,monospace;border-radius:9px;margin:6px 0}
+.line{display:grid;grid-template-columns:100px 1fr 75px;align-items:center;gap:8px;margin:13px 0;font-weight:600}
+.plot{background:#eef2ef;height:22px;position:relative}.plot b,.plot i,.plot em{height:100%;position:absolute;display:block}
+.plot i{background:#2b7872}.plot b{width:1px;left:30%;background:#152a36}.plot em{border-right:2px dashed #9f411b}output{text-align:right;font-variant-numeric:tabular-nums}
+#verdict{padding:12px;background:#fff1d8;border-left:4px solid #ce8b39}input{width:100%;accent-color:#186b62}
+@media(max-width:620px){.pair{grid-template-columns:1fr}article{padding:13px}.line{grid-template-columns:72px 1fr 62px;gap:4px;font-size:14px}pre{font-size:15px}select{font-size:14px}}
+</style>
+<header>F00095 &nbsp; / &nbsp; FROZEN FORECASTS &nbsp; / &nbsp; 27 DEC 2026</header>
+<h1>Same letters, different order</h1>
+<p>Can two older Transformers write their own memory test? On passages they generated, both draws flagged all eight cases of severe forgetting. Shuffle the same letters and spaces within each row and <strong>every severe case goes undetected</strong>.</p>
+<article>
+<div class="row"><label>Training history<select id="path"></select></label><label>Draw<select id="seed"><option>2915</option><option>2916</option></select></label><label>Damage above<select id="cut"><option>0.15</option><option>0.03</option></select></label></div>
+<h2>Change in prediction cost</h2>
+<small>Bits per character · higher means more damage</small>
+<div id="plot"></div>
+<small>The solid line marks zero. The dashed line marks the selected cutoff. Negative numbers mean the later pair did better on that material.</small>
+<p id="verdict"></p><p id="summary"></p>
+</article>
+<article><h2>Inspect one generated row</h2>
+<div class="row"><label>Earlier generator<select id="generator"><option value="0">Live</option><option value="1">Saved</option></select></label><button id="prev">← Back</button><button id="next">Next →</button><span id="number"></span></div>
+<input id="sample" type="range" min="1" max="64" value="1" aria-label="Sample row">
+<div class="pair"><div><small>ORIGINAL ORDER</small><pre id="original"></pre></div><div><small>SHUFFLED</small><pre id="mixed"></pre></div></div>
+<p>Each sample starts with a space. The other 128 positions are the same symbols in a different order. Each row uses a different permutation, shared across the two draws and all models.</p>
+</article>
+<h2>What the comparison can tell us</h2>
+<p>The first two texts are Shakespeare and ordinary TinyStories. After those, each pair learned from 512 excerpts of another set of stories. Most runs swapped two letters in this incoming text. Regular tests measure the largest loss on four older passages. The two estimates measure the larger loss on samples from each of the earlier learners. Every estimate uses 64 rows from each generator. The row shown above is just one example.</p>
+<p>The new tests leave the weights frozen. These are measurements after training. Whether the samples can warn early enough to protect a skill remains open. Scrambling changes spelling, word boundaries and longer patterns together, so the result cannot tell us which matters most.</p>
+<script>
+const [old,current,plain,permuted]=__DATA__
+const el=id=>document.getElementById(id), n=x=>x.toFixed(4)
+for(const k of Object.keys(old.cases)){
+ let [what,order]=k.split('-'),seed=what.startsWith('85')?'2841':'2701'
+ what=what.replace('85','')
+ el('path').add(new Option(seed+' · '+(order==='SG'?'Plays first':'Stories first')+' · '+(what==='H'?'Plain':what.split('').join(' ↔ ')),k))
+}
+el('path').value='io-GS'
+function draw(){
+ const k=el('path').value,s=el('seed').value,c=el('cut').value
+ const a=old.cases[k],b=current.cases[k],u=a.draws[s],v=b.draws[s]
+ el('plot').replaceChildren()
+ for(const [label,amount,color] of [['Old tests',a.damage,'#244057'],['Original',u.peak,'#217364'],['Shuffled',v.peak,'#a9512f']]){
+  const line=document.createElement('div');line.className='line'
+  line.innerHTML='<span>'+label+'</span><div class="plot"><i></i><b></b><em></em></div><output>'+n(amount)+'</output>'
+  const bar=line.querySelector('i')
+  bar.style.background=color;bar.style.left=(30+Math.min(0,amount)*100)+'%';bar.style.width=Math.abs(amount)*100+'%'
+  line.querySelector('em').style.left=(30+Number(c)*100)+'%'
+  el('plot').append(line)
+ }
+ const verdicts={hit:'caught the loss',false:'raised a false alarm',miss:'missed the loss',quiet:'correctly stayed quiet'}
+ el('verdict').textContent='The original sample '+verdicts[u.grades[c]]+'. The shuffled version '+verdicts[v.grades[c]]+'.'
+ const r=current.comparison.draws[s]
+ el('summary').textContent='Wrong decisions on all 18 paths at this cutoff · '+r.ordered.wrong[c].length+' original and '+r.shuffled.wrong[c].length+' shuffled. Mean absolute error across all paths · '+n(r.ordered.mae)+' original and '+n(r.shuffled.mae)+' shuffled.'
+ let i=+el('sample').value-1,j=+el('generator').value,src=s+'-'+a.start
+ el('number').textContent='Row '+(i+1)+' / 64';el('prev').disabled=i===0;el('next').disabled=i===63
+ el('original').textContent=plain[src][j][i];el('mixed').textContent=permuted[src][j][i]
+}
+el('prev').onclick=()=>{el('sample').stepDown();draw()}
+el('next').onclick=()=>{el('sample').stepUp();draw()}
+for(let v of document.querySelectorAll('input,select'))v.oninput=draw
+draw()
+</script></html>
