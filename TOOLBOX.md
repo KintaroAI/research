@@ -297,7 +297,12 @@ repetition and use of a pair inside longer sequences. All 1,536 answers were cor
 Three of four needed maps were absent from the retrieval dictionary. The grammar, boundaries
 and available pairs were supplied. A fixed first choice would have picked the right pair too.
 
-The balanced selection [C35] and discovery [C36] comparisons are under review.
+**Vary order and meaning independently** [C35]. Cross both orders of AB and BA with both
+cue assignments. Give the selected candidate one bit of credit after the final guess. Across
+384 reused tiles, this solved 6,144/6,144 longer commands against 50% with a fixed assignment
+and zero with reversed credit. The two supplied groups disagreed on every training example.
+
+The discovery comparison [C36] is under review.
 
 Compare against one cell with enough outputs. Local receptive fields helped on a wider conjunction task [C16].
 A recurrent ring failed to beat single cells on either tested task [C15]. On 16 clusters a single 16-output
@@ -1787,8 +1792,8 @@ The [reusable predictors plan](REUSABLE_PREDICTORS.md) sets the order and descri
    and [background comparison](#rejecting-links-explained-by-shared-activity). Weaken one useful observation before
    testing whether a decoy takes its place [C31] [S33] [C32] [C34].
 4. [Recursive composition](REUSABLE_PREDICTORS.md#4-recursive-composition) tests whether learned operations
-   can solve unfamiliar combinations while their weights stay frozen [C6] [C7] [C33]. Vary which
-   pair is useful before testing automatic grouping.
+   can solve unfamiliar combinations while their weights stay frozen [C6] [C7] [C33]. Selection passed with either
+   candidate first [C35]. Test discovery without a supplied list.
 
 ### Other open questions
 

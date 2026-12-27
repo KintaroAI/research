@@ -1,6 +1,6 @@
 # Column
 
-Latest check (2026-12-27) · c/00034 · Complete. Four links gave the same 105/8,192 recovery errors under both rankings. One receiver explained the final advantage over six.
+Latest check (2026-12-27) · c/00035 · Complete. The selector scored 6,144/6,144 when the order and meaning of two supplied groups varied. Fixed choices scored half.
 Self-organizing competitive categorization cell — a cortical minicolumn model.
 
 ## Repository Structure

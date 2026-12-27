@@ -182,6 +182,7 @@ with a supplied grammar. Keep the intermediate swap test. Both seeds rewarded
 the first pair, and three target transformations were unavailable to whole-string
 retrieval. Require a balanced choice with distinct answers before attributing
 success to learning which group to call. Automatic grouping remains open.
+[Balanced result](#require-balanced-choices-before-discovery)
 
 ## Keep ties out of the wiring comparison
 
@@ -189,3 +190,10 @@ success to learning which group to call. Automatic grouping remains open.
 the fourth sender always outranked the fifth on visible inputs. Cutting below
 four could separate originals from indistinguishable copies by identifier.
 Keep four as a control. Test correction when raw scores genuinely lose a useful input.
+
+## Require balanced choices before discovery
+
+**27 December 2026.** [C35](column/00035-balanced-groups/README.md) met the
+balanced criterion. Fixed choices scored half and the learned bindings were
+exact in all eight conditions. Proceed to discovery. Keep the balanced
+choice as a control when comparing cues with known alternatives.

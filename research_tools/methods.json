@@ -358,12 +358,13 @@
       "compositional logic",
       "frozen tiles",
       "skill reuse",
-      "intermediate swap"
+      "intermediate swap",
+      "balanced group selection"
     ],
     "inputs": "Two local category distributions and a proposed operation for combining them. C33 uses 6×6 grids, a mark, three anonymous symbols plus a later pair symbol, supplied boundaries and a success bit.",
     "outputs": "A representation for the next cell, evaluated against the target relation and a single-cell baseline. C33 returns a full tile between calls and a one-hot button grid at the end.",
-    "evidence": "C7 reported mean normalized mutual information of 0.377 for circular convolution on modular addition versus 0.237 for one cell. C33 solved 1,536/1,536 trials on four unfamiliar orders. All 1,536 intermediate interventions followed the donor across two seeds.",
-    "limits": "C7 supplied the operation. C33 supplied one call per symbol and two candidate pairs. The correct pair came first on both seeds. Three transformations were missing from the direct dictionary. Predictions match primitive calls only.",
+    "evidence": "C7 reported mean normalized mutual information of 0.377 for circular convolution on modular addition versus 0.237 for one cell. C33 solved 1,536/1,536 trials on four unfamiliar orders. All 1,536 intermediate interventions followed the donor across two seeds. C35 crossed group order with cue assignment. The selector solved all 6,144 longer commands across 384 tiles against half for fixed choices.",
+    "limits": "C7 supplied the operation. C33 supplied one call per symbol and two candidate pairs. The correct pair came first on both seeds. Three transformations were missing from the direct dictionary. Predictions match primitive calls only. C35 supplied two groups that disagreed on every lesson.",
     "code": [
       "column/dev/benchmark_composition.py:combine_outputs",
       "column/dev/benchmark_composition.py:run_pipeline",
@@ -371,17 +372,21 @@
       "column/dev/frozen_tiles.py:execute",
       "column/dev/frozen_tiles.py:compete",
       "column/dev/frozen_tiles.py:measure",
-      "column/dev/frozen_tiles.py:stage_run"
+      "column/dev/frozen_tiles.py:stage_run",
+      "column/dev/balanced_groups.py:train",
+      "column/dev/balanced_groups.py:bind",
+      "column/dev/balanced_groups.py:evaluate"
     ],
     "negative": {
       "C6": "The prototype learner scored zero normalized mutual information on modular addition with perfect input codes and an outer product.",
-      "C33": "Retrieval by whole string missed even MAC, where a correct familiar map lost the vote. The design cannot distinguish learning the pair from always picking the first."
+      "C33": "Retrieval by whole string missed even MAC, where a correct familiar map lost the vote. The design cannot distinguish learning the pair from always picking the first.",
+      "C35": "Reversing credit gave zero correct predictions. Two longer commands repeated familiar geometry."
     },
     "related": {
       "routing-by-cue-order": "Learn the sequence of operations separately from the skills.",
       "testing-a-shared-symbol": "Intervene on intermediate messages to check that later predictions actually depend on them."
     },
-    "next": "Balance the answer across candidate positions, use distinct transformations and hold the final layouts fixed. Compare against a constant first choice."
+    "next": "Test whether feedback can identify a useful action group when the position and length are hidden."
   },
   "routing-by-cue-order": {
     "aliases": [

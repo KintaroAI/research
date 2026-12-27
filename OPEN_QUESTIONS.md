@@ -86,9 +86,10 @@ Test whether the background correction rescues both the signal and predictions.
 **Partly answered on 27 December.** [C33](column/00033-frozen-tiles/README.md)
 solved 1,536 trials across four new orders. All 1,536 swaps followed the donor. Symbols
 identified the steps. The selector chose between supplied groups and the first
-group was always correct. Can it bind different symbols to either group when
-we change their order and keep the cue format identical? Require correct
-choices against a constant selector before asking it to discover groups.
+group was always correct. [C35](column/00035-balanced-groups/README.md)
+varied meaning and order independently. The selector solved all 6,144 longer
+forecasts. Can the learner discover useful groups without a supplied list?
+
 [Recursive composition protocol](REUSABLE_PREDICTORS.md#4-recursive-composition)
 
 ## Which predictors can be removed or shared?

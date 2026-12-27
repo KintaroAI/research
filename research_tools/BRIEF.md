@@ -35,5 +35,5 @@ Count eligible examples before setting a threshold. Verify claims in the reports
 
 Check what gets displaced. Limiting each receiver to four senders in C34 removed every visible decoy
 even with raw ranking. Going below four risks breaking ties between exact copies by sender ID.
-For composition, swap intermediate outputs and vary which group is useful. C33 passed the swap but
-a fixed first choice could also select the pair.
+For composition, vary which group is useful and change the order independently. A fixed first
+choice passed the supplied pair test in C33 but scored half in C35.

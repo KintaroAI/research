@@ -14,10 +14,10 @@ do this without task names, announced switches or a human specifying how to divi
 
 [C34](column/00034-four-links/README.md) kept both originals and both copies
 even at four slots. Both rankings made the same 105/8,192 recovery errors.
-Finish the [balanced choice](column/00035-balanced-groups/README.md) and
-[discovery](column/00036-discover-groups/README.md) reviews with `make test verify`
-in each experiment folder. Archives are under `~/data/research/column/exp_00035/001_balanced`
-and `exp_00036/001_discovery`. Shakespeare parent messages remain paused.
+[C35](column/00035-balanced-groups/README.md) passed the balanced choice test
+with 6,144/6,144 transfer predictions. Finish the [discovery](column/00036-discover-groups/README.md)
+review with `make test verify` in its experiment folder against
+`~/data/research/column/exp_00036/001_discovery`. Shakespeare parent messages remain paused.
 
 ## Research priorities
 
@@ -178,8 +178,9 @@ refusal, record that capability and keep the connection-learning question open.
 
 [C33](column/00033-frozen-tiles/README.md) tested the sequence below. The learned
 symbol assignment worked and every intermediate swap redirected the answer.
-The extension supplied two pairs with the first always correct. Test the choice
-itself before removing the supplied grouping.
+The extension supplied two pairs with the first always correct. [C35](column/00035-balanced-groups/README.md)
+varied both the assignment and the order. Both seeds passed. Proceed to
+discovery without a supplied list.
 
 Start with asymmetric tiles. Independently learn **A** to rotate a tile a quarter turn, **B** to reflect it
 and **C** to locate a marked feature. Freeze all three. Choose examples on which order changes the answer.
