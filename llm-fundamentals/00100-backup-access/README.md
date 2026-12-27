@@ -1,6 +1,6 @@
 # F00100 · When should a saved predictor vote?
 
-**Complete · 27 December 2026** · [Plan](../tasks/00088-backup-access.md) · [Backup schedule](../dev/access_backup.py) · [Routing probabilities](../dev/access_prior.py) · [Reproduce](Makefile)
+**Complete · 27 December 2026** · Source `exp/00100` (`c1d0f2aa`) · [Plan](../tasks/00088-backup-access.md) · [Backup schedule](../dev/access_backup.py) · [Routing probabilities](../dev/access_prior.py) · [Reproduce](Makefile)
 
 **Getting a stored skill to vote once was insufficient.** After the spelling changed
 back, the backup voted on 499 of 512 returns across timing conditions. It went quiet
