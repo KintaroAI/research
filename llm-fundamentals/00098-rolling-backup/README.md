@@ -1,6 +1,6 @@
 # F00098 · Can the recent advantage of a copy tell us to keep its parent?
 
-**Complete · 27 December 2026** · [Plan](../tasks/00086-rolling-backup.md) · [Training](../dev/rolling_backup.py) · [Reproduce](Makefile)
+**Complete · 27 December 2026** · Source `exp/00098` (`8531cf30`) · [Plan](../tasks/00086-rolling-backup.md) · [Training](../dev/rolling_backup.py) · [Reproduce](Makefile)
 
 **The simple rule passed 9 of 12 deployment cases. Adding the generated examination
 passed 7 of 12. Neither met the full goal.** At the first decision the simple rule
