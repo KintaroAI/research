@@ -18,7 +18,7 @@ score:
 verify:
 	cd "$(DEV)" && $(CPU) visual_choice_verify.py $(BASE)
 media:
-	cd "$(DEV)" && $(CPU) visual_choice_media.py --out "$(abspath $(OUT))"
+	cd "$(DEV)" && $(CPU) visual_choice_media.py $(BASE)
 run:
 	$(MAKE) route
 	$(MAKE) score

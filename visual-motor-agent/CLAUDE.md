@@ -84,7 +84,7 @@ entry (`grep -n 'vm-00150\|--move_img' notes/*.md`, or the Contents list at each
 | `notes/masks-movement-state.md` | vm-00146 to vm-00152: `model.attn_tube`, `latent_wm.py --move`, `both_ways.py`, `dream_cnn.py --move_img`, `x_net.py`, `state_net.py`, `twins.py` |
 | `notes/blocks.md` | vm-00154 on: `latent_wm.py --block` (a block of future frames in one pass), `--wide`, `--noise` and `score --passes`, `--echo`; a model's own zero (the repainted last frame); vm-00155: the block against SD at equal time, the cost of a tick alone and with the card full |
 | [Forecasts on Discs and Breakout](notes/forecast-worlds.md) | Matched comparisons of forecast models in vm-00161 through vm-00179, including the runs trained on both worlds |
-| [Vision compatibility](notes/vision-compatibility.md) | Frozen predictor, updated encoder or decoder, and paired reconstruction controls from vm-00482 and vm-00483 |
+| [Vision compatibility](notes/vision-compatibility.md) | Frozen predictor, updated encoder or decoder, and paired reconstruction controls and vision selection from vm-00482 through vm-00484 |
 | [Cortical competition and routing](notes/cortical-routing.md) | Evidence, local signatures, sparse feedforward experts and learning in a changing world (vm-00206) |
 | [Ordered context and feedback](notes/ordered-context.md) | Evidence, recurrent state, competing readouts, interrupted streams and switching under misleading feedback from vm-00264 through vm-00417 |
 | [Cursor game](notes/cursor-game.md) | Long training at different widths and learning from predicted moves, from vm-00418 onward |

@@ -43,3 +43,27 @@ For the two rates, `slow_vision_score.py` evaluates joint preservation and acqui
 Use `slow_vision_verify.py` to check the schedule, optimizer, pixels, scores and decisions.
 Compare old forecast performance separately from reconstruction of the known future
 and from reconstruction on the new domain.
+
+## vm-00484 · Select between two existing visual pairs
+
+[Report](../00484-visual-choice/README.md) · [Plan](../tasks/00499-visual-choice.md) · [Commands](../00484-visual-choice/Makefile)
+
+`visual_choice.py` receives a permuted stack of four-frame observations only.
+Run the intact Original and Standard (Clean 3k) visual pairs, compare sums of
+absolute reconstruction errors in byte values, and keep Original on ties.
+The choice stays fixed across the downstream history and decoder. In
+`visual_choice_score.py`, score only after the decision log is locked. The
+universal predictor stays frozen. The downstream task itself is still supplied.
+
+This matched the source-based choice on all 3,144 inputs. Original kept its
+88.09% letter and 55.91% food forecasting, Standard recovered all 1,224 static
+cursor clips. Peak brightness also separates the sources. There are only 512
+distinct four-frame inputs among the 896 letter histories. These results do not
+establish that the same rule can learn skills, identify the task or distinguish
+worlds with similar visual statistics.
+
+Use the native batch shapes for exact archive checks. Batch size changes
+quantization. `visual_choice_verify.py` confirms decisions and chosen outputs.
+The additional CPU comparison on both alternatives found 30 pixels differing
+by two gray levels on rejected Standard outputs. No selected output or displayed
+example exceeded the original one-level tolerance.
