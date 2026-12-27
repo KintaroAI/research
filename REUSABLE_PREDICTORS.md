@@ -12,16 +12,16 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-[F94](llm-fundamentals/00094-dream-check/README.md) detected all eight severe losses at 512 updates.
-[F95](llm-fundamentals/00095-dream-order/README.md) missed all eight after shuffling the generated letters.
-The [prospective review and CPU check](llm-fundamentals/tasks/00083-return-access.md) found that
-even an identical copy changes routing after one target. The fixed-router control passed.
-The [early test](OPEN_QUESTIONS.md#can-a-generated-examination-identify-a-useful-parent-early)
-is still open. Next, specify trial timing, decision margins and stopping rules for the
-[temporary comparison](#1-temporary-branching) at 16, 32, 64 and 128 updates, including the
-[periodic control](DECISIONS.md#test-temporary-branches-on-a-schedule-as-well-as-on-surprise).
-Guard the frozen parent against updates and log matched losses before return practice.
-Use `./research tool temporary-branching` and `./research code "self-generated retention"`.
+[F97](llm-fundamentals/00097-branch-size/README.md) learned the exact i/o permutation in the largest
+map coefficients by update 128 in both orders. The continuous 729-weight map met the full-copy
+tolerances at 512 in one order only. A promising follow-up is to test a discrete mapping on fresh
+excerpts, separating spelling from adaptation to new stories.
+
+[F96](llm-fundamentals/00096-early-branch/README.md) is running the
+[early branching trial](llm-fundamentals/tasks/00084-early-branch.md) on the 3090.
+The SG traces are in `/tmp/early96` and copied to `~/data/research/llm-fundamentals/exp_00096`.
+Monitor `/tmp/early96.log` for the GS confirmation. Verify both orders and update the first priority
+before starting a new experiment.
 
 ## Research priorities
 
@@ -113,6 +113,11 @@ An [80-weight command adapter](visual-motor-agent/00481-second-rule/README.md) p
 [Private vectors](visual-motor-agent/00295-packed/README.md) came close to three full predictors, yet one
 misrouted episode caused severe damage. In [F27](llm-fundamentals/00027-private-path/README.md) the only
 language path meeting both quality limits added 28.5% more weights. These were different tasks.
+
+[F97](llm-fundamentals/00097-branch-size/README.md) held the assignment fixed. The map led at 128
+on i/o, then trailed full by 0.02539 and 0.07298 bits per character at 512. Reversing words
+left the best smaller option at least 0.6785 behind. Frozen originals guaranteed that the old
+probe losses stayed within the margin. Test access on short visits and use fresh text.
 
 Hold the conflict, starting checkpoint, examples and fork time fixed. First isolate capacity by giving each
 candidate the same routing decisions. Then let the network choose. Compare routing alone, a learned input

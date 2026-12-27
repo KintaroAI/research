@@ -144,25 +144,31 @@
       "smallest necessary branch",
       "low rank adapter",
       "private weights",
-      "cheap specialist"
+      "cheap specialist",
+      "symbol map",
+      "letter translation"
     ],
     "inputs": "A parent Transformer, update rank and matched incoming text. Rank zero in fork selects the full trainable copy.",
     "outputs": "A branch with trainable low-rank corrections or a full copy, plus a count of additional parameters.",
-    "evidence": "F27 found one of three low-rank paths met both quality limits. It required 28.5% extra weights.",
+    "evidence": "F27 found one of three low-rank paths met both quality limits. It required 28.5% extra weights. F97 learned an i/o exchange with 729 weights in both orders but met both acquisition tolerances in just one.",
     "limits": "The implementation deep-copies the parent even for frozen layers. Count runtime memory separately from additional trainable parameters.",
     "code": [
       "llm-fundamentals/dev/private_path.py:fork",
-      "llm-fundamentals/dev/private_path.py:additional"
+      "llm-fundamentals/dev/private_path.py:additional",
+      "llm-fundamentals/dev/branch_size.py:Branch",
+      "llm-fundamentals/dev/branch_size.py:train",
+      "llm-fundamentals/dev/inspect_symbol_map.py:inspect"
     ],
     "negative": {
-      "F27": "No tested private path met both quality limits inside the 10% weight budget."
+      "F27": "No tested private path met both quality limits inside the 10% weight budget.",
+      "F97": "Only full matched the targets on reversed words. Frozen originals guaranteed the four long retention checks."
     },
     "related": {
       "private-parameter-vectors-and-a-limited-optimizer-cache": "Compare private vectors with low-rank corrections.",
       "context-dependent-command-adapter": "Test a change to the interface before growing the predictor.",
       "copying-a-learner-under-conflict": "Measure the acquisition and retention gap to a full copy."
     },
-    "next": "Fix the fork time and routing choices. Compare alternatives on the same conflicts at matched exposure and tuning budgets."
+    "next": "Test projection of a learned letter map onto discrete symbols. Separate the remaining domain shift from spelling."
   },
   "private-parameter-vectors-and-a-limited-optimizer-cache": {
     "aliases": [

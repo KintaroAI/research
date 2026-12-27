@@ -20,12 +20,16 @@ the network points to a routing problem. [Temporary branching protocol](REUSABLE
 
 ## Which conflicts need more than a change of interface?
 
-**Second priority.** An [80-weight adapter](visual-motor-agent/00481-second-rule/README.md) handled two
-command reversals. Can a small branch also acquire a different rule when the symbols keep their meaning?
+**Second priority.** [F97](llm-fundamentals/00097-branch-size/README.md) found the exact i/o
+permutation in both learned maps by 128. At 512 only one order passed the quality margin
+with the continuous map. Even the supplied permutation missed by 0.00170 in the other order.
+Reversing each word left a much larger gap. Assignment was supplied and both originals frozen.
 
-Compare an interface, private vectors, a layer and a full copy on both kinds of conflict. Hold routing
-fixed first. Look for the smallest option matching the full copy on acquisition and immediate retention,
-then repeat with learned routing. [Branch size comparison](REUSABLE_PREDICTORS.md#2-smallest-necessary-branch)
+Can a cheap interface lock in its discovered translation and adapt to remaining domain drift?
+Choose when to project the learned map from its training history, test on new stories against
+the continuous map and the unchanged model, then try learned assignments. Use several short
+returns because the long retention tests in F97 could not fail.
+[Branch size comparison](REUSABLE_PREDICTORS.md#2-smallest-necessary-branch)
 
 ## Can learned neighbors improve predictions after a shortcut fails?
 

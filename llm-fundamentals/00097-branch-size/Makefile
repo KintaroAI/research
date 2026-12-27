@@ -16,3 +16,6 @@ run page:
 	$(PYTHON) -B ../dev/branch_size.py $@ $(INPUTS)
 verify:
 	$(PYTHON) -B ../dev/verify_branch_size.py $(INPUTS)
+.PHONY: inspect
+inspect:
+	CUDA_VISIBLE_DEVICES= $(PYTHON) -B ../dev/inspect_symbol_map.py "$(OUT)"

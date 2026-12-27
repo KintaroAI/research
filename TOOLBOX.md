@@ -1328,6 +1328,13 @@ Changing the embedding missed the story target [F28]. Longer practice widened th
 full copy [F30]. The small standalone model stopped early even after a faster rate cleared its first check
 [F31] [F32]. These are acquisition limits at the tested budgets.
 
+When spelling changes, try a tied map of the input and output symbols [F97]. A 729-weight map
+learned the i/o exchange by the 128-update check in both orders. At 512, its gap to a full
+562,176-weight copy was 0.02539 and 0.07298 bits per character. Only the first cleared 0.03.
+Reversing each word left even the best smaller branch at least 0.6785 behind. Both originals stayed
+frozen and the training assignment was supplied. The long retention tests were too easy to
+distinguish the branches. Measure the first real return separately.
+
 ### Starting a second learner from a moving average
 
 While one model learns, keep an exponential average of its weights. At the first confirmed input change,
@@ -1377,6 +1384,8 @@ two-model assignments and evolving weights at 512. The original remained availab
 This cost 50% more parameters and forecasts. The second start did not distinguish the two parent selection
 rules. The alarm carried its history, while forecast weights started evenly on entry to the third stream.
 [Watch the same decisions side by side](/home/user/data/research/branch-playback-v1.html).
+
+[F96] is testing temporary branches against this permanent backup and a fixed schedule.
 
 ### Refusing poor matches and reserving a spare
 
@@ -1655,7 +1664,7 @@ The [reusable predictors plan](REUSABLE_PREDICTORS.md) sets the order and descri
    with [self-generated examinations](#self-generated-retention-tests). Compare periodic trials with surprise
    triggers and measure the parent's contribution at 16, 32, 64 and 128 updates [F82] [F85] [F87] [F94] [F95].
 2. [Smallest necessary branch](REUSABLE_PREDICTORS.md#2-smallest-necessary-branch) compares an interface,
-   private vectors, a layer and a whole predictor on the same conflicts [V481] [V295] [F27].
+   private vectors, a layer and a whole predictor on the same conflicts [V481] [V295] [F27] [F97].
 3. [Learned connections](REUSABLE_PREDICTORS.md#3-learned-connections) combine the [rotating challenger](#slow-votes-and-fast-warnings)
    and [background comparison](#rejecting-links-explained-by-shared-activity). Test prediction against fixed
    and shuffled wiring at equal cost [C31] [S33].
@@ -1691,7 +1700,7 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-27 the toolbox links all **645 numbered reports**. The 100 recent records include replications,
+As of 2026-12-27 the toolbox links all **647 numbered reports**. The 102 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
@@ -1699,7 +1708,7 @@ used open tests and left the closed exam sealed.
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
 | Columns | 31 | [C17]–[C31] | Includes the earlier [C1]–[C16] baselines |
-| LLM fundamentals | 96 | [F22]–[F95] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
+| LLM fundamentals | 98 | [F22]–[F97] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 484 | [V482]–[V485] | Skips 00048 |
 
 A link under *Related* points to a variant, baseline, diagnostic or implementation in the same family. Some earlier
@@ -1871,6 +1880,8 @@ Run `./research check` after editing.
 [F93]: llm-fundamentals/00093-accumulated-error/README.md
 [F94]: llm-fundamentals/00094-dream-check/README.md
 [F95]: llm-fundamentals/00095-dream-order/README.md
+[F96]: llm-fundamentals/00096-early-branch/README.md
+[F97]: llm-fundamentals/00097-branch-size/README.md
 
 [V1]: visual-motor-agent/00001-pixel-agent-and-babbling/README.md
 [V2]: visual-motor-agent/00002-acting-without-reward/README.md
