@@ -40,3 +40,17 @@ class PairedTest(unittest.TestCase):
         self.assertFalse(len(self.group[1][1].state))
         self.assertTrue(self.group[0][2].weight.any())
         self.assertFalse(self.group[1][2].weight.any())
+
+
+class TestForecast(unittest.TestCase):
+    def test_mix_before_scoring(self):
+        import duet_score as s
+        logits = torch.tensor([[[[.9,.1],[.1,.9]]]]).log()
+        bpc = s.surprise(logits,torch.tensor([[0]]))
+        self.assertAlmostEqual(bpc.item(),1.,6)
+        self.assertEqual(bpc.shape,(1,1))
+
+    def test_temperature(self):
+        import duet_score as s
+        x = torch.tensor([.8,.2],dtype=torch.double).log().view(1,1,1,2).repeat(1,5,1,1)
+        self.assertEqual(s.calibrate(x,torch.tensor([[0,0,0,0,1]])),1.)
