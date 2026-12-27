@@ -279,6 +279,7 @@ Pure CPU, PyTorch. ~5,000 steps/s for instantaneous and streaming.
 | [00036](00036-discover-groups/README.md) | Can success identify a useful group inside longer action sequences? | Complete · Two seeds, 1,280 trials per cue. At 256 trials per cue, pooling found 8/8 groups versus 6/8 separately. Both scored 3,072/3,072 on final transfer under exhaustive exploration. |
 | [00037](00037-uneven-exploration/README.md) | Does group discovery survive random coverage? | Planned |
 | [00038](00038-limited-memory/README.md) | Can four candidates compete for a place as a reusable operation? | Planned |
+| [00039](00039-recursive-actions/README.md) | Can learned groups themselves become new actions? | Planned |
 
 ## Repository structure
 
