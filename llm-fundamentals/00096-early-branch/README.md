@@ -1,6 +1,6 @@
 # F00096 · When should a temporary branch survive?
 
-**Complete · 27 December 2026** · [Plan](../tasks/00084-early-branch.md) · [Access check](../tasks/00083-return-access.md) · [Training](../dev/early_branch.py) · [Reproduce](Makefile)
+**Complete · 27 December 2026** · Source `exp/00096` (`dc04d049`) · [Plan](../tasks/00084-early-branch.md) · [Access check](../tasks/00083-return-access.md) · [Training](../dev/early_branch.py) · [Reproduce](Makefile)
 
 **A backup saved after 16 excerpts protected all four spelling conflicts. One saved after 80
 missed the 0.03 limit on all four.** The early schedule kept the worst increase below 0.007
