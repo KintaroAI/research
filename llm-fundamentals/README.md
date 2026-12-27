@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-27)** · 31 experiments through [00030](00030-time-or-size/README.md). Running. Can longer matched training close the story gap within 10% extra weights?
+**State (2026-12-27)** · 32 experiments through [00031](00031-small-specialist/README.md). Running. What if the same private weight budget trains a complete small Transformer?
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -203,6 +203,7 @@ pip install torch numpy
 | [00028-private-embedding](./00028-private-embedding/) | Complete | A separate embedding helped by 0.065 bits per byte. More rank did slightly better. Both missed on stories. |
 | [00029-byte-selector](./00029-byte-selector/) | Running | How much switching can byte pairs explain without scoring both full models? |
 | [00030-time-or-size](./00030-time-or-size/) | Running | Can longer matched training close the story gap within 10% extra weights? |
+| [00031-small-specialist](./00031-small-specialist/) | Running | What if the same private weight budget trains a complete small Transformer? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 
