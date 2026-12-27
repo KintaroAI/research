@@ -1,0 +1,98 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Two trees on one budget · F00076</title>
+<style>
+*{box-sizing:border-box}body{color:#192f3b;background:#f4f6f2;font:16px/1.52 system-ui,sans-serif;max-width:930px;margin:auto;padding:26px 4%}
+header{font:bold 13px/1.4 monospace;color:#166459;letter-spacing:.07em}
+h1{margin:14px 0;font-size:clamp(32px,6vw,56px);letter-spacing:-.05em;line-height:1.07}h2{font-size:21px;margin:0 0 12px;line-height:1.2}
+p{margin:9px 0 12px;max-width:75ch}section{background:white;padding:22px;border:1px solid #d4dfda;border-radius:16px;margin-top:16px}
+.meter{display:flex;justify-content:center;gap:2px;height:31px;line-height:31px;width:100%;font-size:14px;font-weight:650;text-align:center}
+.meter div{flex:1;border-radius:5px;background:#dfe6e5}.meter div.a{background:#9fdbcc}.meter div.b{background:#fac28f}
+small{color:#486067;font-size:14px}nav{display:flex;flex-wrap:wrap;gap:12px}label,select{display:block;max-width:100%;font:600 14px system-ui;color:inherit}
+select{border:1px solid #95b6ac;background:white;padding:6px 8px;border-radius:6px;margin-top:5px}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:15px;margin:10px 0}
+td,th{border-bottom:1px solid #e0e5e3;text-align:right;padding:7px 4px}td:first-child,th:first-child{text-align:left}
+th{font-size:14px;vertical-align:bottom;line-height:1.2}tr.main{background:#e2f2ed}
+#slots{display:grid;grid-template-columns:repeat(24,1fr);gap:2px;margin:12px 0}
+button{cursor:pointer;font:600 15px monospace;border-radius:4px;color:#19363b;border:2px solid transparent;min-height:36px;padding:0;min-width:0}
+button[aria-pressed=true]{border-color:#19363b}button.switch{box-shadow:0 -4px #822e27}
+#callout,#target{padding:11px 13px;border-radius:8px;background:#eef4ef}
+#prefix{font:22px monospace;letter-spacing:.09em;background:#f0f4f4;padding:9px;border-radius:6px}
+#prefix b{padding:4px;background:#143c40;color:white}#choice{margin:16px 0 0}#choice div{border-radius:0;font-size:12px}
+@media(max-width:630px){#slots{grid-template-columns:repeat(12,1fr);row-gap:6px}section{padding:13px}body{padding:24px 3%}td,th{font-size:12px;padding:6px 2px}.meter{font-size:12px}}
+@media(max-width:360px){td,th{font-size:11px}#choice div{font-size:10px}}
+</style>
+<header>F00076 &nbsp; / &nbsp; MEMORY AND CONTEXT</header>
+<h1>Two trees on one budget</h1>
+<p>A count tree looks at the last eight letters, using shorter endings when evidence is scarce. Could two smaller trees spend the same memory better?</p>
+<section><h2>One pass through Shakespeare and then stories</h2>
+<div class="meter"><div>Pooled · 3,883,640 bytes</div></div>
+<p>Every observed letter counts toward one tree.</p>
+<div class="meter"><div class="a">First · 1,941,808</div><div class="b">Second · 1,941,768</div></div>
+<p>The input detector took 83 story excerpts to confirm the change. Those first 10,617 eligible story targets stayed with Shakespeare. Later ones went into the second tree.</p>
+<small>Including eight bytes for a running probability, the pair used 3,883,584 bytes. The budget covers saved records and their headers. Both methods need more space to build the trees.</small></section>
+<section>
+<h2>Freeze both trees and switch between texts</h2>
+<nav>
+<label>Visit length<select id="width"><option value="256">256 characters</option><option value="32">32 characters</option></select></label>
+<label>First visit<select id="start"><option value="S">Shakespeare</option><option value="G">TinyStories</option></select></label>
+</nav>
+<p id="callout"></p>
+<table><thead><tr><th>Test</th><th>Pooled</th><th>Equal</th><th>Detected</th><th>Exact</th></tr></thead><tbody id="scores"></tbody></table>
+<small>Lower bits per character are better. Equal gives the two trees the same vote throughout. Detected lets earlier errors shift their weights. Exact knows the correct training split and uses the same error filter during testing. No predictor receives the source name at test time.</small>
+<p id="conflicts"></p>
+</section>
+<section><h2>What happens right after a switch?</h2>
+<label>Inspect a switch<select id="visit"></select></label>
+<p id="target"></p>
+<small>Select any letter. A red mark identifies the first target after the switch. Teal means the first tree had more say before the letter was revealed. Orange means the second tree did. Dots are spaces.</small>
+<div id="slots"></div>
+<span id="prefix"></span>
+<div class="meter" id="choice"><div class="a"></div><div class="b"></div></div>
+<p id="split"></p>
+<table><thead><tr><th>Predictor</th><th>Chance of letter</th><th>Bits</th></tr></thead><tbody id="chances"></tbody></table>
+<small>The filter starts at 50% for each tree. After observing each letter it updates the odds and allows a 1 in 256 chance of switching. It carries its belief across all visits, including the shorter ones.</small>
+</section>
+<script>
+const data=__RESULTS__,el=id=>document.getElementById(id),fmt=x=>x.toFixed(4),pct=x=>(100*x).toFixed(2)+'%',name=k=>k==='S'?'Shakespeare':'TinyStories',dot=x=>x.replaceAll(' ','·')
+let info,caseRow,active=16
+function inspect(j){
+ active=j
+ const v=caseRow,w=v.DetectedPrior[j], pos=v.offset-16+j
+ const letters=dot(v.excerpt.slice(j,j+9))
+ el('prefix').innerHTML=letters.slice(0,8)+' → <b>'+letters[8]+'</b>'
+ const [a,b]=el('choice').children
+ a.style.flex=1-w;b.style.flex=w
+ el('split').textContent='Before character '+(pos+1)+', the first tree had '+pct(1-w)+' of the vote and the second had '+pct(w)+'.'
+ el('chances').innerHTML=Object.entries({Detected1:'First tree',Detected2:'Second tree',Pooled:'Pooled',DetectedEqual:'Equal',Detected:'Detected'}).map(([k,title])=>'<tr class="'+(k==='Detected'?'main':'')+'"><td>'+title+'</td><td>'+pct(2**(-v[k][j]))+'</td><td>'+fmt(v[k][j])+'</td></tr>').join('')
+ Array.from(el('slots').children).forEach((b,i)=>b.setAttribute('aria-pressed',i===j))
+}
+function switchto(){
+ const v=info.examples[+el('visit').value]
+ caseRow=v
+ el('target').textContent='At character '+(v.offset+1)+' the text changes to '+name(v.after)+'. The predictors see no marker.'
+ el('slots').replaceChildren()
+ v.DetectedPrior.forEach((w,i)=>{
+  const b=document.createElement('button')
+  b.textContent=dot(v.excerpt[i+8])
+  if(i===16)b.className='switch'
+  b.style.background=w>.5?'#fac28f':'#9fdbcc'
+  b.setAttribute('aria-label','Character '+(v.offset-15+i)+', '+b.textContent)
+  b.onclick=()=>inspect(i)
+  el('slots').appendChild(b)
+ })
+ inspect(active)
+}
+function update(){
+ info=data.cases[el('width').value+'-'+el('start').value]
+ const g=info.groups
+ el('callout').textContent='Detected saved '+fmt(g.all.Pooled-g.all.Detected)+' bits per character over Pooled. '+(g.all.Detected<g.all.DetectedEqual?'Shifting the votes helped.':'An equal vote worked better at this speed.')
+ el('scores').innerHTML=Object.entries({all:'All',S:'Shakespeare',G:'Stories',first8:'First eight',later:'Later',conflict:'Conflicts'}).map(([k,title])=>{
+  const v=k==='conflict'?info.conflicts.mean:g[k]
+  return '<tr class="'+(k==='all'?'main':'')+'"><td>'+title+'</td>'+['Pooled','DetectedEqual','Detected','Exact'].map(col=>'<td>'+fmt(v[col])+'</td>').join('')+'</tr>'
+ }).join('')
+ el('conflicts').textContent='The conflicts row gives equal weight to '+info.count+' identical eight-letter histories with disjoint training answers. The first eight and later rows exclude the first visit.'
+ el('visit').innerHTML=info.examples.map((v,i)=>'<option value="'+i+'">'+(i+1)+' · to '+name(v.after)+'</option>').join('')
+ switchto()
+}
+el('width').onchange=el('start').onchange=update;el('visit').onchange=switchto;update()
+</script></html>
