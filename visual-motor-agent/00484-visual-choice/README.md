@@ -1,6 +1,6 @@
 # vm-00484 · Can four observed frames choose compatible vision?
 
-**Complete, pending tag · 2026-12-27** · [Plan](../tasks/00499-visual-choice.md) · [Decision](../dev/visual_choice.py) · [Scores](../dev/visual_choice_score.py) · [Check](../dev/visual_choice_verify.py) · [Reproduce](Makefile)
+**Complete · 2026-12-27** · Source `exp/vm-00484` · [Plan](../tasks/00499-visual-choice.md) · [Decision](../dev/visual_choice.py) · [Scores](../dev/visual_choice_score.py) · [Check](../dev/visual_choice_verify.py) · [Reproduce](Makefile)
 
 **Yes on these inputs.** The pair with the lower reconstruction error matched
 the source-labeled choice on all 3,144 examples. This preserved the original
