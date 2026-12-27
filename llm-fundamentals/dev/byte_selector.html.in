@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Choosing a language memory with byte pairs · F00029</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#122e37;--slate:#4f626c;--rule:#d7e0de;--mint:#eaf5ef;--green:#006451;--purple:#72529c;--amber:#ad521c;--mono:ui-monospace,'Liberation Mono',monospace}
+body{margin:0;background:#f4f6f4;color:var(--ink);font:15px/1.48 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1120px;margin:auto;padding:23px 24px 38px}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{line-height:1.18;letter-spacing:-.035em}
+h1{font-size:clamp(28px,4.5vw,45px);margin:14px 0 9px}
+h2{font-size:clamp(20px,3vw,25px);margin-bottom:6px}h3{font-size:18px;margin-bottom:6px}
+p{max-width:97ch}
+header,.row,#controls,.keys{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:9px 16px}
+header span{color:var(--green);font:650 12px/1.5 var(--mono);text-transform:uppercase;letter-spacing:.07em}
+a{color:var(--green)}
+.card{background:white;border:1px solid var(--rule);border-radius:14px;padding:19px 22px;margin:15px 0}
+.note,footer,details{font-size:14px;color:var(--slate)}
+footer{padding:4px 2px}
+#controls{margin:18px 0 8px;justify-content:flex-start}
+#controls label{font-size:14px;display:flex;align-items:center;gap:7px}
+button,select{background:white;color:var(--ink);font:550 14px system-ui,sans-serif;padding:7px 10px;border:1px solid #a1b8bc;border-radius:7px;cursor:pointer}
+button:hover,select:hover{border-color:var(--green)}:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:3px solid #cb7132;outline-offset:2px}
+input{accent-color:var(--green);cursor:pointer}
+input[type=checkbox]{width:17px;height:17px}
+#tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0}
+.tile{background:#f4f7f5;border:1px solid #dce8e6;border-radius:9px;padding:12px 14px}
+.tile strong{font:600 clamp(21px,2.5vw,28px) var(--mono);letter-spacing:-.04em}
+.tile p{font-size:14px;color:var(--slate);margin-top:4px}
+.good{color:var(--green)}.miss{color:var(--amber)}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:14px}
+th,td{text-align:right;border-bottom:1px solid #e1e7e7;padding:6px 9px}
+th:first-child,td:first-child{text-align:left}
+thead th{font-size:13px;color:var(--slate);background:#f3f6f5;font-weight:600;line-height:1.35}
+tbody th{font-weight:530;white-space:nowrap}
+td{font-family:var(--mono)}
+tr.proxy{background:#eef7f4}
+tr.divide>*{border-top:2px solid #cfdddb}
+#scores th:last-child{width:27%}
+.work{display:flex;align-items:center;gap:9px;justify-content:flex-end}
+.track{display:block;height:9px;background:#e3ebe9;flex:auto;border-radius:3px;position:relative}
+.track span{display:block;height:100%;background:#6a848c;border-radius:3px}
+.proxy .track span{background:var(--green)}
+.track i{position:absolute;top:-3px;height:15px;border-left:2px solid #273a43}
+summary{font-weight:580;color:var(--green);cursor:pointer}
+details{margin-top:11px}
+details p{margin-top:6px}
+.keys{justify-content:flex-start;font-size:14px;color:var(--slate);margin:12px 0}
+.keys b{display:inline-block;width:12px;height:12px;border-radius:2px;vertical-align:-1px;margin-right:5px}
+#nav{display:flex;justify-content:space-between;gap:12px;align-items:center}
+#nav input{flex:1;min-width:64px}
+#jump{font:600 14px var(--mono);color:var(--green)}
+#traces{margin:12px 0 9px}
+.strip{display:grid;grid-template-columns:92px minmax(0,1fr);align-items:center;gap:8px;margin:5px 0}
+.strip strong{font-size:14px;font-weight:550}
+.strip svg{display:block;width:100%;height:25px}
+.axis{position:relative;height:20px;color:var(--slate);font:12px var(--mono)}
+.axis span{position:absolute;transform:translateX(-50%)}
+#traffic{margin-top:18px;border-top:1px solid var(--rule);padding-top:17px}
+#explain{border-left:3px solid var(--green);padding:1px 0 1px 11px;margin-top:12px}
+[hidden]{display:none!important}
+@media(max-width:860px){
+ main{padding:16px 14px 32px}
+ .card{padding:16px 14px}.tile{padding:10px 9px}
+ th,td{font-size:13px;padding:6px 5px}
+ thead th{font-size:12px}
+ #scores th:last-child{width:22%}
+ .tile p{font-size:13px}
+}
+@media(max-width:710px){
+ #tiles{grid-template-columns:1fr;gap:6px}
+ .tile{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;align-items:center}
+ .tile strong{font-size:18px;text-align:right}.tile h3{font-size:16px;margin:0}
+ .tile p{grid-column:1/-1;margin:0}
+ #scores thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ #scores table,#scores tbody{display:block}
+ #scores tbody tr{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;border-bottom:1px solid var(--rule);padding:9px}
+ #scores tbody th,#scores tbody td{border:0;padding:0;text-align:left}
+ #scores tbody th{grid-column:1/-1;font-size:14px;font-weight:600}
+ #scores tbody td::before{content:attr(data-label);display:block;font:12px system-ui,sans-serif;color:var(--slate)}
+ #scores td:last-child{grid-column:2/-1}
+ #scores td:last-child::before{margin-bottom:3px}
+ #traffic td,#traffic th{font-size:12px;padding:6px 4px}
+ #traffic table{table-layout:fixed}
+ #traffic th:first-child{width:94px}
+ #controls{gap:7px 11px}
+ .strip{grid-template-columns:74px 1fr}.strip strong{font-size:13px}
+}
+@media(max-width:505px){
+ main{padding:12px 9px 25px}.card{padding:14px 10px}
+ #traffic td,#traffic th{font-size:11px;padding:6px 2px}
+ #traffic th:first-child{width:65px}
+ #traffic tbody th{white-space:normal}
+ #controls label{font-size:13px}
+ button,select{font-size:13px;padding:7px}
+ .keys{font-size:12px;gap:8px}
+ #nav{gap:7px}
+ .axis{font-size:11px}
+}
+@media(max-width:390px){
+ #traffic td,#traffic th{font-size:10px}
+ #traffic th:first-child{width:52px}
+ #traffic tbody th{font-size:11px}
+ #scores tbody tr{padding:7px}
+ #scores td{font-size:12px}
+ #scores tbody td::before{font-size:11px}
+ .tile strong{font-size:16px}
+}
+</style>
+</head>
+<body>
+<main>
+<header><span>LLM fundamentals · F00029</span><a href="summary.json" download>Download scores</a></header>
+<h1>Can byte pairs choose a language memory?</h1>
+<p>After each byte, two frequency tables update the odds of Shakespeare versus TinyStories. The next byte gets one Transformer forecast. A good choice also has to last long enough to justify rebuilding the model’s context.</p>
+<div id="controls">
+ <label>Pair<select id="family"><option value="Singles">Individual units</option><option value="Dense">Dense</option></select></label>
+ <label>Visit<select id="scale"><option value="512">512 bytes</option><option value="128">128 bytes</option><option value="32">32 bytes</option><option value="0">Uninterrupted</option></select></label>
+ <label>First<select id="first"><option value="A">Shakespeare</option><option value="B">TinyStories</option></select></label>
+ <label><input type="checkbox" id="exclude">Exclude repeated targets</label>
+</div>
+<section class="card">
+<h2>Prediction quality and context work</h2>
+<p class="note" id="condition"></p>
+<div id="tiles" aria-live="polite"></div>
+<div id="scores"></div>
+<p class="note">Lower bits per byte (BPB) means better prediction. Positions count the selected model’s new input plus any prefix rebuilt when switching with a single live cache. The vertical mark shows the cost of keeping both models current. These are token counts, without runtime measurements.</p>
+<details>
+<summary>How to read the rules</summary>
+<p><b>Full</b> keeps all 256 bytes. <b>Letters</b> sees only adjacent ASCII letters, ignoring case. <b>Layout</b> keeps case and punctuation but gives all letters of the same case one symbol. Only the tables see these restrictions. The Transformers always get the original bytes.</p>
+<p>All tables count the same sampled training pairs with one added to each possible successor count. The selector starts at half. After each observation it updates both probabilities and transfers 1/256 of each to the other side. A tie goes to Shakespeare.</p>
+<p><b>Exact hard</b> uses the two networks’ true likelihoods to choose. <b>Exact mix</b> blends both forecasts using the same prior. <b>Recent</b> uses the lower loss over the last 16 completed forecasts. <b>Half mix</b> averages the probabilities equally. All four need both forecasts. <b>Source</b> reads a hidden label and is available only for comparison. The last two rows always choose the same model.</p>
+</details>
+</section>
+<section class="card">
+<h2 id="watch">Follow a source switch</h2>
+<p class="note" id="traceNote"></p>
+<div class="keys"><span><b style="background:#067361"></b>Shakespeare</span><span><b style="background:#7955a1"></b>TinyStories</span><span><b style="background:#d87823;width:3px"></b>Selected byte</span></div>
+<div class="row"><span id="jump"></span><span id="offset" class="note"></span></div>
+<div id="nav"><button id="prev">Previous</button><input type="range" id="event" aria-label="Switch or block"><button id="next">Next</button></div>
+<div id="traces"></div>
+<p class="note" id="changes"></p>
+<div id="traffic">
+ <h3>How fast does each rule catch up?</h3>
+ <p class="note">Percentage of choices matching the new source by bytes since the switch. The first visit is excluded. Later columns include only visits long enough to reach them.</p>
+ <div id="age"></div>
+</div>
+</section>
+<section class="card">
+<h2>Which rules passed?</h2>
+<p class="note">Both starting orders at 512 bytes must improve over the half mix by at least 0.05 BPB overall and cost at most 0.15 more than source choice on each text. The separate closeness test allows 0.03 above exact hard overall in both orders.</p>
+<div id="gates"></div>
+<p id="explain"></p>
+<details>
+<summary>Where the repeated targets came from</summary>
+<p>Training and evaluation use different source positions. Some story openings repeat. A search for all training passages of at least 128 consecutive bytes found <span id="repeat"></span>. Excluding those targets changes only the reported means. Each model still observes every byte and makes the same choices.</p>
+</details>
+</section>
+<footer>These are development streams with one training seed. The comparison uses frozen model scores from F00025. A successful layout rule shows that easy cues suffice here. The features used inside the Transformers remain unknown.</footer>
+</main>
+<script id="report" type="application/json">__REPORT__</script>
+<script>
+const data=JSON.parse(document.getElementById('report').textContent);
+const $=id=>document.getElementById(id);
+const rules=['full','layout','letters','hard'];
+const names={full:'Full',layout:'Layout',letters:'Letters',hard:'Exact hard',filter:'Exact mix',window:'Recent',half:'Half mix',source:'Source',old:'Shakespeare only',final:'Stories only'};
+const bank=()=>data.families[$('family').value];
+const key=()=>$('scale').value+'-'+$('first').value;
+const row=()=>bank().rows[key()];
+const source=()=>data.streams[key()];
+const number=x=>x===null?'—':x.toFixed(4);
+const fmt=x=>x.toLocaleString('en-US');
+const pct=(x,n=1)=>x===null?'—':(100*x).toFixed(n)+'%';
+const signed=x=>(x>=0?'+':'')+x.toFixed(4);
+const table=(cols,body)=>'<table><thead><tr>'+cols.map(c=>'<th scope="col">'+c+'</th>').join('')+'</tr></thead><tbody>'+body+'</tbody></table>';
+let strips,points;
+function renderScores(){
+ const r=row(), audit=$('exclude').checked;
+ const view=audit?r.sensitivity:r;
+ const s=view.scores;
+ $('condition').textContent=fmt(view.n)+' scored targets · '+fmt(r.switches)+' source changes · '+(audit?'Repeated passages removed from means only.':'Every forecast counted, including the first after each switch.');
+ $('tiles').innerHTML=rules.slice(0,3).map(k=>{
+  const d=s[k].all-s.hard.all;
+  return '<div class="tile"><h3>'+names[k]+'</h3><strong>'+number(s[k].all)+' BPB</strong><p>'+signed(d)+' vs exact hard · '+pct(r.traffic[k].match)+' source match</p></div>';
+ }).join('');
+ const columns=['Rule','All','Shakespeare','Stories','Forecasts','Positions / byte'];
+ $('scores').innerHTML=table(columns,Object.keys(names).map(k=>{
+  const v=s[k], w=r.work[k], x=w.positions_per_byte;
+  const bar='<div class="work"><span class="track"><span style="width:'+25*x+'%"></span><i style="left:50%"></i></span>'+x.toFixed(3)+'</div>';
+  const values=[number(v.all),number(v.A),number(v.B),w.requested,bar];
+  const style=rules.slice(0,3).includes(k)?'proxy':['hard','source'].includes(k)?'divide':'';
+  return '<tr class="'+style+'" data-rule="'+k+'"><th scope="row">'+names[k]+'</th>'+values.map((v,i)=>'<td data-label="'+columns[i+1]+'">'+v+'</td>').join('')+'</tr>';
+ }).join(''));
+ const results=bank()[audit?'sensitivity_gates':'gates'];
+ const outcome=b=>'<td class="'+(b?'good':'miss')+'">'+(b?'Pass':'Miss')+'</td>';
+ $('gates').innerHTML=table(['Rule','Quality','Close to hard'],rules.slice(0,3).map(k=>'<tr><th scope="row">'+names[k]+'</th>'+outcome(results[k].quality)+outcome(results[k].close_to_hard)+'</tr>').join(''));
+ const unchanged=Object.values(data.families).every(d=>JSON.stringify(d.gates)===JSON.stringify(d.sensitivity_gates));
+ $('explain').textContent=unchanged?'Removing repeated story targets leaves the overall quality and closeness decisions unchanged for both model pairs.':'Some decisions change when repeated story targets are removed.';
+}
+function unpack(text){
+ const binary=atob(text);
+ return i=>(binary.charCodeAt(i>>3)>>(7-(i&7)))&1;
+}
+function draw(){
+ const idx=Number($('event').value), center=points[idx], r=row();
+ $('prev').disabled=idx===0;
+ $('next').disabled=idx===points.length-1;
+ $('jump').textContent=(r.switches?'Switch ':'Block ')+fmt(idx+1)+' of '+fmt(points.length);
+ $('offset').textContent='Target '+fmt(center+1)+' of '+fmt(r.n);
+ const left=center-24, width=128;
+ const colors=['#067361','#7955a1'];
+ let html='';
+ for(const [name,read] of strips){
+  const pieces=[];
+  let j=0;
+  while(j<width){
+   const v=read(left+j);
+   let end=j+1;
+   while(end<width && read(left+end)===v)end++;
+   if(v!==null)pieces.push('<rect x="'+j+'" y="0" width="'+(end-j)+'" height="10" fill="'+colors[v]+'"/>');
+   j=end;
+  }
+  html+='<div class="strip"><strong>'+name+'</strong><svg role="img" aria-label="'+name+' choices" viewBox="0 0 128 10" preserveAspectRatio="none"><rect width="128" height="10" fill="#edf2f1"/>'+pieces.join('')+'<rect x="24" width="0.7" height="10" fill="#ed8e2c"/></svg></div>';
+ }
+ const ticks=[-16,0,16,32,48,64,80,96];
+ $('traces').innerHTML=html+'<div class="strip"><span></span><div class="axis">'+ticks.map(t=>'<span style="left:'+100*(t+24)/128+'%">'+t+'</span>').join('')+'</div></div>';
+}
+function change(){
+ const r=row(), src=source();
+ renderScores();
+ const labels=new Uint8Array(r.n);
+ src.starts.forEach((start,i)=>labels.fill((src.first+i)%2,start,src.starts[i+1]??r.n));
+ strips=[['Source',i=>labels[i]],...rules.map(k=>[names[k],unpack(k==='hard'?r.exact_trace:src.trace[k])])].map(([name,read])=>[name,i=>i<0||i>=r.n?null:read(i)]);
+ points=r.switches?src.starts.slice(1):Array.from({length:r.n/128},(_,j)=>128*j);
+ $('watch').textContent=r.switches?'Follow a source switch':'Follow a continuous stream';
+ $('traceNote').textContent='The top row shows the actual source. Each other row shows the model chosen before seeing that target. Zero marks the '+(r.switches?'first target after a switch.':'first target of the selected 128-byte block.');
+ $('event').min=0;$('event').max=points.length-1;$('event').value=0;
+ $('traffic').hidden=!r.switches;
+ $('changes').textContent='Changes inside visits across the whole stream · '+rules.map(k=>names[k]+' '+fmt(r.traffic[k].within)).join(' · ');
+ const rows=rules.map(k=>'<tr><th scope="row">'+names[k]+'</th>'+r.traffic[k].by_age.map(e=>'<td>'+pct(e.correct,0)+'</td>').join('')+'</tr>').join('');
+ $('age').innerHTML=table(['Rule','0','1–3','4–7','8–15','16–31','32+'],rows);
+ draw();
+}
+$('repeat').textContent=data.repeat_audit.matches.length+' matches covering '+data.repeat_audit.excluded.B.reduce((n,[a,b])=>n+b-a,0)+' unique story bytes and no Shakespeare bytes';
+for(const id of ['scale','family','first'])$(id).onchange=change;
+$('exclude').onchange=renderScores;
+$('prev').onclick=()=>{$('event').stepDown();draw()};
+$('next').onclick=()=>{$('event').stepUp();draw()};
+$('event').oninput=draw;
+change();
+</script>
+</body>
+</html>

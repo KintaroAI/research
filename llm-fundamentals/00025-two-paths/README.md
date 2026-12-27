@@ -72,3 +72,11 @@ Verification regenerated 1,835,008 per-model byte losses and compared them exact
 checked all summaries. The tests check prefix causality, the 16-byte window, stream order
 and the exact likelihood against enumeration of all paths on a short sequence. Only scores
 and source positions appear in the page. The frozen snapshots come from one training seed.
+
+### Follow-up check of repeated story text
+
+[F00029](../00029-byte-selector/README.md) found repeated passages across distinct corpus
+positions. Excluding every affected target from the averages removed 905 of 32,768 story
+bytes. The individual-unit mixture retained gains of 0.2180 and 0.2175 BPB over fixed halves,
+and the largest per-corpus gap to the source rule was 0.0061 at typical length 512.
+All original pass decisions held. The main table keeps the original all-byte results.
