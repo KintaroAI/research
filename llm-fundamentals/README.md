@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-27)** · 39 experiments through [00038](00038-learn-where-right/README.md). Complete. The winner learned on exactly its own batches. Updating the saved average on its own source still hurt held-out prediction.
+**State (2026-12-27)** · 40 experiments through [00039](00039-slow-return/README.md). Running. Test a tenfold smaller learning rate on the returning model with the same winner rule.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -211,6 +211,7 @@ pip install torch numpy
 | [00036-average-on-alarm](./00036-average-on-alarm/) | Complete | A 32-update moving average beat an exact switch snapshot on both Shakespeare changes. Repeat visits remain untested. |
 | [00037-second-visit](./00037-second-visit/) | Complete | Replacing a memory helped the second return but discarded the first returning skill. Both training orders failed the combined check. |
 | [00038-learn-where-right](./00038-learn-where-right/) | Complete | The winner learned on exactly its own batches. Updating the saved average on its own source still hurt held-out prediction. |
+| [00039-slow-return](./00039-slow-return/) | Running | Test a tenfold smaller learning rate on the returning model with the same winner rule. |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 
