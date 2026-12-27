@@ -53,3 +53,51 @@ class GateTest(unittest.TestCase):
         gate.limit = 0.
         self.assertEqual(gate(x).tolist(),[[True,True,False,False],[False,False,True,True]])
         self.assertTrue(gate(torch.full((1,33),2)).all())
+
+
+class WritingTest(unittest.TestCase):
+    def test_free_to_stay_or_change(self):
+        from verse_write import produce
+
+        class Constant(torch.nn.Module):
+            def __init__(self, letter):
+                super().__init__()
+                self.letter = letter
+
+            def forward(self,x):
+                result = torch.zeros(*x.shape,65)
+                result[:,:,self.letter] = 9
+                return result
+
+        nets = [Constant(0),Constant(1)]
+        x = torch.zeros((2,128),dtype=torch.long)
+        truth = torch.ones_like(x)
+        truth[0] = 0
+        draw = torch.rand((2,40))
+        args = (nets,x,draw)
+        once = produce(*args,0,actual=truth)
+        self.assertFalse(once['routes'].any())
+        every = produce(*args,1,actual=truth)
+        self.assertFalse(every['routes'][0].any())
+        self.assertFalse(every['routes'][1,:16].any())
+        self.assertTrue(every['routes'][1,17:].all())
+        chunk = produce(*args,16,actual=truth)
+        self.assertFalse(chunk['routes'][1,:32].any())
+        self.assertTrue(chunk['routes'][1,32:].all())
+        mixed = produce(*args,1,actual=truth,mix=True)
+        self.assertTrue((mixed['probs'][:,:,:2]>.45).all())
+        alone = produce(nets[:1],x,draw*0,0)
+        self.assertFalse(alone['ids'].any())
+
+    def test_future_characters_hidden(self):
+        from verse_write import produce
+        torch.manual_seed(67)
+        nets = [Writer(32),Writer(32)]
+        x = torch.randint(65,(4,128))
+        draw = torch.rand((4,10))
+        y = torch.randint(65,(4,10))
+        a = produce(nets,x,draw,1,actual=y)
+        y[:,5:] = 0
+        b = produce(nets,x,draw,1,actual=y)
+        for key in ('cost','routes','probs'):
+            self.assertTrue((a[key][:,:6]==b[key][:,:6]).all())
