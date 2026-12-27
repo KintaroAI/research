@@ -1,0 +1,90 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How much did the average itself forget? · F00086</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;max-width:900px;padding:32px 4%;color:#183841;background:#f4f7f3;font:16px/1.53 system-ui,sans-serif}
+header{color:#466969;font-weight:700;font-size:13px;letter-spacing:.1em}h1{font-size:clamp(30px,5vw,52px);line-height:1.04;letter-spacing:-.046em;margin:16px 0}
+h2{font-size:22px;line-height:1.15;margin:4px 0 16px}p{margin:9px 0 14px;max-width:75ch}
+section{padding:22px;margin-top:17px;background:white;border:1px solid #d3e0dd;border-radius:16px}
+label,select{display:block;max-width:100%;color:inherit;font:600 15px system-ui}
+select{padding:7px 5px;margin-top:6px;background:white;border:1px solid #9ab6ab;border-radius:7px}
+nav{display:flex;gap:12px;flex-wrap:wrap}table{font-variant-numeric:tabular-nums;border-collapse:collapse;width:100%;font-size:15px}
+td,th{padding:8px 3px;text-align:right;white-space:nowrap}td:first-child,th:first-child{text-align:left}td{border-top:1px solid #d5dfdb}
+.em{background:#ebf5f0}small{color:#405963;font-size:14px;display:block}.green{color:#0d705a}.rose{color:#a5382b}
+strong{font-weight:700}.story{display:flex;align-items:center;justify-content:space-between;gap:10px;font-weight:600}
+#note,#detail{background:#edf4f1;padding:12px;margin-bottom:6px;border-radius:7px;font-variant-numeric:tabular-nums}
+#timeline{display:grid;grid-template-columns:repeat(12,1fr);gap:4px;margin:13px 0}
+button{border:2px solid transparent;border-radius:5px;font:600 13px system-ui;color:#122f39;cursor:pointer;min-height:32px;padding:2px 0}
+button[aria-pressed=true]{border-color:currentColor}#scale{display:flex;overflow:hidden;border-radius:5px;height:24px;background:#f7c59d}
+#amount{background:#6dc9b5}#caption{margin:11px 0}#title{margin-top:21px}#scale.neutral{background:#e5ebe8}
+@media(max-width:560px){body{padding:22px 3%}section{padding:12px}td,th{font-size:13px;padding:7px 2px}#timeline{grid-template-columns:repeat(8,1fr)}}
+@media(max-width:375px){td,th{font-size:11px}button{font-size:12px}#timeline{gap:3px}}
+#marks{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-top:10px}
+#marks button{background:#deebe7;border-radius:8px;font-size:15px}
+#marks button[aria-pressed=true]{background:#155343;color:white;border-color:#155343}
+.track{height:12px;position:relative;background:#ebede3;border-radius:4px;flex:1;margin:0 10px}
+.track i{position:absolute;height:100%;border-radius:3px;background:#2e7c72}
+.track b{position:absolute;width:1px;background:#162f38;top:-4px;bottom:-4px;z-index:1;left:50%}
+#chart>div{display:flex;align-items:center;margin:14px 0;font-variant-numeric:tabular-nums}
+.kind{width:94px;font-size:.9em}.val{min-width:62px;text-align:right}
+#equation{background:#f6f4e8;padding:10px;border-radius:8px}
+@media(max-width:520px){#marks{grid-template-columns:repeat(3,1fr)}.kind{width:70px}}
+</style>
+<header>F00086 &nbsp; / &nbsp; WEIGHT AVERAGES</header>
+<h1>How much did the average itself forget?</h1>
+<p>One Transformer learns two texts in order. Two copies track its weights with different half-lives. Change the reference below to distinguish a better starting point from slower forgetting.</p>
+<nav>
+<label>Text order<select id="key"><option value="SG">Shakespeare first</option><option value="GS">Stories first</option></select></label>
+<label>Test passage<select id="passage"></select></label>
+<label>Before the change<select id="base"><option value="own">Use each model’s score</option><option value="live">Use Live for all three</option></select></label></nav>
+<section><h2 id="title"></h2>
+<small>Choose how many 128-character excerpts have passed in the second text. The alarm marks the actual split. We also tested waiting until 128.</small>
+<div id="marks"></div>
+<p id="note"></p>
+<div id="chart"></div>
+<small>Changes in bits per character. Teal to the left means improvement. Rust to the right means higher error. Bar lengths share a scale within the selected test.</small>
+<p id="detail"></p></section>
+<section><h2>See the underlying scores</h2>
+<small>Lower is better. The 32 and 128 columns give the half-life of each average in updates.</small>
+<table><thead><tr><th>Seen</th><th>Live</th><th>32</th><th>128</th></tr></thead><tbody id="table"></tbody></table>
+<h3>How the difference arose</h3>
+<div id="equation"></div>
+<p>Positive values here favor the 128-update average. Its lead equals its initial advantage plus how much less its error increased.</p></section>
+<p>The learner sees no switch signal. Separate test passages never update the models. We reproduced the actual weights at the alarm, then continued the original training rule to 128 as a diagnostic. A single initialization on two texts cannot establish a general time scale for memory.</p>
+<script>
+const data=__DATA__,by=n=>document.getElementById(n),fmt=x=>x.toFixed(5),sgn=x=>(x>0?'+':'')+fmt(x)
+const name={live:'Live',fast:'32',slow:'128'},text={S:'Shakespeare',G:'Stories'}
+let index=0
+function draw(){
+ const k=by('key').value,v=data.arms[k],id=by('passage').value,own=by('base').value==='own'
+ const ticks=Object.keys(v.scores),tick=ticks[index]
+ const x=v.scores[tick][id],start=v.scores[0][id]
+ const diff=(j,n)=>v.scores[j][id][n]-start[own?n:'live']
+ const models=Object.keys(name)
+ const span=Math.max(.05,...ticks.flatMap(j=>models.map(n=>Math.abs(diff(j,n)))))
+ by('title').textContent=(id.endsWith(k[0])?'First skill · ':'Second skill · ')+text[id.at(-1)]
+ by('marks').replaceChildren(...ticks.map((j,i)=>{
+  const b=document.createElement('button')
+  b.textContent=j==v.delay?'Alarm '+j:j
+  b.setAttribute('aria-pressed',String(i===index))
+  b.onclick=()=>{index=i;draw();by('marks').children[i].focus({preventScroll:true})}
+  return b
+ }))
+ by('note').textContent=(tick==0?'At the original switch. ':tick==128?'Hypothetical wait to excerpt 128. ':tick==v.delay?'At the actual alarm. ':'While waiting for confirmation. ')+(own?'Each model is compared with itself before training on the second text.':'Each model is compared with Live before training on the second text.')
+ by('chart').innerHTML=models.map(n=>{
+   let d=diff(tick,n),point=50*d/span
+   return '<div><span class="kind">'+name[n]+'</span><div class="track"><b></b><i style="left:'+(50+Math.min(point,0))+'%;width:'+Math.abs(point)+'%;background:'+(d>0?'#ae5437':'#2e7c72')+'"></i></div><span class="val">'+sgn(d)+'</span></div>'
+ }).join('')
+ const drift=x.slow-start.slow
+ by('detail').textContent='The slower average changed by '+sgn(drift)+' against its own starting score.'+(id.endsWith(k[0])?(drift>.03?' That exceeds the 0.03 limit for old skills.':' That is within the 0.03 limit for old skills.'):' This is a new skill, so the old-skill limit does not apply.')
+ by('table').innerHTML=ticks.map(t=>'<tr class="'+(t==tick?'em':'')+'"><td>'+(t==v.delay?'Alarm '+t:t)+'</td>'+models.map(n=>'<td>'+fmt(v.scores[t][id][n])+'</td>').join('')+'</tr>').join('')
+ const before=start.fast-start.slow,now=x.fast-x.slow
+ by('equation').textContent='Starting advantage '+sgn(before)+' · Difference in drift '+sgn(now-before)+' · Current lead '+sgn(now)
+}
+function change(){
+ const k=by('key').value
+ by('passage').replaceChildren(...Array.from(k).flatMap(m=>[new Option('Original '+text[m],'old-'+m),new Option('Later '+text[m],'end-'+m)]))
+ index=4
+ draw()
+}
+by('key').onchange=change;by('passage').onchange=draw;by('base').onchange=draw;change()
+</script></html>
