@@ -312,7 +312,14 @@ and recovered all four operations on both seeds by 256. Separate counts caught u
 and lost one group by the end. The planned lead at both checkpoints failed. Check actual
 coverage before claiming sparse discovery. Each seed had already seen 63/64 paths by 256.
 
-The four-slot comparison [C38] and the second round of discovery [C39] are under review.
+**Keep candidates that predict success** [C38]. On the same C37 trials, keep four slots
+per cue and admit a new candidate every 32 trials, before feedback. Evict the weakest
+correlation and restart counts on admission. This matched 22 slots on 3,072/3,072 transfer
+answers against 384 for cyclic replacement and 768 for fixed slots. Merit never evicted a
+correct candidate, but only found 4/8 by trial 256. One useful candidate waited from trial 1
+to 1,025 to enter. Measure time to admission separately from time to win.
+
+The second round of discovery [C39] is under review.
 
 Compare against one cell with enough outputs. Local receptive fields helped on a wider conjunction task [C16].
 A recurrent ring failed to beat single cells on either tested task [C15]. On 16 clusters a single 16-output

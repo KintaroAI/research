@@ -33,9 +33,7 @@ Choose a signal, a decision it can drive and a control that breaks the proposed 
 Check shape, units, timing and cost. Score before updates. Keep labels and future evidence out of routing.
 Count eligible examples before setting a threshold. Verify claims in the reports.
 
-Check what gets displaced. Limiting each receiver to four senders in C34 removed every visible decoy
-even with raw ranking. Going below four risks breaking ties between exact copies by sender ID.
-For composition, vary which group is useful and change the order independently. A fixed first
-choice passed the supplied pair test in C33 but scored half in C35.
-For discovery, measure coverage. Pooling equivalent actions led early in C36. With random sampling
-both C37 seeds saw 63/64 paths by trial 256 and separate counts caught up by 640.
+Check displacement. Four senders excluded every visible decoy even with raw ranking (C34).
+Vary order and cue meaning independently. A fixed choice passed C33 and scored half in C35.
+Measure coverage. C36's early pooling lead faded in C37 with 63/64 paths seen by trial 256.
+Track first sighting, admission and win. In C38 one operation took 1,024 trials to enter.

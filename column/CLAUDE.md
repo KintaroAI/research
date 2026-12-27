@@ -1,6 +1,6 @@
 # Column
 
-Latest check (2026-12-27) · c/00037 · Complete. Random exploration recovered four groups on both seeds. Pooling missed the planned advantage over separate counts.
+Latest check (2026-12-27) · c/00038 · Complete. Four slots per cue matched the full bank on final transfer. Late admission slowed discovery.
 Self-organizing competitive categorization cell — a cortical minicolumn model.
 
 ## Repository Structure

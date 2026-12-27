@@ -213,3 +213,11 @@ all four operations on both seeds with pooled evidence. The early advantage
 over separate scores in C36 failed to repeat at both planned checkpoints.
 Use pooled maps for the subsequent tests because they recovered every cue.
 Check strongly biased or incomplete exploration before preferring them generally.
+
+## Separate admission from retention
+
+**27 December 2026.** [C38](column/00038-limited-memory/README.md) matched
+22 slots with four at the end, yet at 256 trials it had found only half
+the groups. Its weakest-first rule never evicted a correct operation.
+Track first sighting, first admission, first win and eviction when testing
+competition. Keep the unrestricted control until the delay is resolved.

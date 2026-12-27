@@ -12,15 +12,15 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-[C37](column/00037-uneven-exploration/README.md) recovered four operations
-on both seeds from randomly drawn paths. Pooling missed its planned early
-lead over separate scores. Each seed had seen 63/64 paths by 256 trials.
-The [four-slot test](column/00038-limited-memory/README.md) and
-[recursive discovery](column/00039-recursive-actions/README.md) have
-finished running. Review their transfer, memory and alignment controls,
-then publish each separately. Archives are in `~/data/research/column/`
-under `exp_00038/001_limited` and `exp_00039/001_recursive`.
-[Shakespeare parent messages](DECISIONS.md#pause-shakespeare-parent-messages)
+[C38](column/00038-limited-memory/README.md) recovered all four operations
+on both [C37](column/00037-uneven-exploration/README.md) streams using
+four slots per cue. It matched 22 slots at 3,072/3,072 but only found
+4/8 by trial 256. A useful sequence waited 1,024 trials for admission.
+[Recursive discovery](column/00039-recursive-actions/README.md) used
+the unrestricted C37 results to isolate the effect of grouping. Its
+archive is in `~/data/research/column/exp_00039/001_recursive`.
+Review the half-turn comparison and the hidden span assumptions before
+publishing. [Shakespeare parent messages](DECISIONS.md#pause-shakespeare-parent-messages)
 remain paused. No runs are active.
 
 ## Research priorities
@@ -187,6 +187,8 @@ varied both the assignment and the order. Both seeds passed. [C36](column/00036-
 then recovered groups without a list. The balanced schedule makes recovery
 easy to explain. [C37](column/00037-uneven-exploration/README.md)
 retained exact recovery with random sampling but missed the planned early lead.
+[C38](column/00038-limited-memory/README.md) matched full memory at the end
+with four slots but took longer to admit useful operations.
 
 Start with asymmetric tiles. Independently learn **A** to rotate a tile a quarter turn, **B** to reflect it
 and **C** to locate a marked feature. Freeze all three. Choose examples on which order changes the answer.

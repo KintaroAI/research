@@ -92,8 +92,10 @@ forecasts. [C36](column/00036-discover-groups/README.md)
 removed the list, lengths and start positions. Both methods recovered all four
 groups on each seed with balanced six-action exploration. [C37](column/00037-uneven-exploration/README.md)
 sampled with replacement. Pooled found all groups by 256 trials, Separate
-matched at 640 and lost one by 1,280. Can four slots per cue keep the right
-operations? Can those operations become actions for a second discovery pass?
+matched at 640 and lost one by 1,280. [C38](column/00038-limited-memory/README.md)
+retained every correct candidate it admitted in four slots. Can it find
+them sooner by changing the admission schedule at fixed capacity? Can a
+full bank use its learned actions for a second discovery pass?
 
 [Recursive composition protocol](REUSABLE_PREDICTORS.md#4-recursive-composition)
 
