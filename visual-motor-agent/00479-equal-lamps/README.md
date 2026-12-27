@@ -1,6 +1,6 @@
 # 00479 · Can the adapter distinguish equally bright control patterns?
 
-**Complete, pending tag · 2026-12-26.** [Plan](../tasks/00494-equal-lamps.md) · [Reproduce](Makefile)
+**Complete · 2026-12-26.** Source `exp/vm-00479` · [Plan](../tasks/00494-equal-lamps.md) · [Reproduce](Makefile)
 
 **The adapter sent the same commands under both equally bright lamp patterns.** After 2,000 updates on reversed controls it applied the reversed rule in both modes. Joint accuracy on conflicting commands fell from 99.88% in vm478 to zero. Supplying the correct mapping directly gave 99.81% on the very same boards. All 2,000 training losses and the entire weight trajectory matched vm478 exactly.
 
@@ -65,6 +65,8 @@ The new A cue itself affected navigation. With the intended command mapping, sol
 ## Reproduction
 
 Run `make test run OUT=/tmp/vm479-copy` here with vm451, vm465, vm469, vm476 and vm478. The Makefile separates the supplied-mapping reference from training so that the planner's IEEE float32 setting stays local to planning. [Code](../dev/navequal.py) · [CPU verifier](../dev/navequal_verify.py) · [Settings](/home/user/data/research/visual-motor-agent/exp_00479/config.json) · [References](/home/user/data/research/visual-motor-agent/exp_00479/baseline/summary.json) · [All command scores and weights](/home/user/data/research/visual-motor-agent/exp_00479/training.npz) · [Archive hashes](/home/user/data/research/visual-motor-agent/exp_00479/SHA256RESULT)
+
+A [clean copy of the tag](/home/user/data/research/visual-motor-agent/exp_00479/tag-verification.log) passed 123 tests, the media tests and independent CPU checks. It reproduced the experiment, scores, viewer, chart and video byte for byte.
 
 ## Next
 
