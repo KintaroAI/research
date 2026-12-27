@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-27)** · 75 experiments through [00074](00074-swapped-vowels/README.md). Planned. Repeat the third source test with two common vowels exchanged. Check whether an existing branch can still share.
+**State (2026-12-27)** · 76 experiments through [00075](00075-transfer-alarm/README.md). Running. Check whether the same detector can tell compatible stories from the same text with conflicting spelling.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -247,6 +247,7 @@ pip install torch numpy
 | [00072-ordered-split](./00072-ordered-split/) | Planned | Test whether a learner can preserve the first text until a persistent change in letter transitions confirms a switch. |
 | [00073-switching-clocks](./00073-switching-clocks/) | Running | Combine three forecasting clocks on familiar and new sequences with unknown visit lengths. |
 | [00074-swapped-vowels](./00074-swapped-vowels/) | Planned | Repeat the third source test with two common vowels exchanged. Check whether an existing branch can still share. |
+| [00075-transfer-alarm](./00075-transfer-alarm/) | Running | Check whether the same detector can tell compatible stories from the same text with conflicting spelling. |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 
