@@ -1,0 +1,2352 @@
+# Research toolbox
+
+Start with a problem below. Each entry describes **when to use a technique**, **how to apply it** and **what happened
+when we tried it**. The linked experiments include controls, failures and variants. A result describes its own task,
+training budget and evaluation. Many later comparisons used one seed.
+
+[Research plan](REUSABLE_PREDICTORS.md) · [Worked examples](#how-the-tools-fit-together) · [Brain mechanisms](BRAIN.md) · [Research priorities](#research-priorities) · [Coverage](#coverage)
+
+[Search from the terminal](research_tools/README.md) with `./research find "local competition" --negative`.
+Use `./research experiment F94` to locate a report or `./research code "self-generated retention"` for code.
+[Open questions](OPEN_QUESTIONS.md) and [decisions](DECISIONS.md) explain what still needs testing and why.
+
+**27 December 2026** · [Test memory without old examples](#self-generated-retention-tests) · [Choose when to branch](#copying-a-learner-under-conflict) · [Recover from a shortcut](#slow-votes-and-fast-warnings) · [Check visual drift](#visual-drift-with-a-frozen-predictor)
+
+On the research machine, open `~/data/00-START-HERE.html` for the interactive collection.
+[Branch playback](/home/user/data/research/branch-playback-v1.html) follows 512 recorded updates.
+[Local cells](/home/user/data/research/neighbor-cells-v1.html) illustrates how neighboring cells constrain a solution.
+The [December 27 summary](/home/user/data/research/2026-12-27/morning.html) walks through the findings.
+The [report index](/home/user/data/research/2026-12-27/reports.html) covers all 100 recent records.
+
+## Find a tool
+
+139 entries in 20 categories. Short links open the original reports. **S** means [sorting](thalamus-sorter/README.md),
+**C** means [columns](column/README.md), **F** means [LLM fundamentals](llm-fundamentals/README.md)
+and **V** means [visual motor](visual-motor-agent/README.md).
+For example, [V100] opens experiment `vm-00100`.
+
+| Problem | Tools |
+|---|---|
+| Which sensors belong together when their coordinates are unknown? | [Sorting signals](#sorting-signals) |
+| How do neighborhoods become stable groups with useful outputs? | [Clustering and local competition](#clustering-and-local-competition) |
+| How can small cells learn different rules, exchange information and abandon a shortcut? | [Learning with neighboring cells](#learning-with-neighboring-cells) |
+| What changes if I restrict connections, mix tokens or change the loss? | [Transformer fundamentals](#transformer-fundamentals) |
+| How much language memory do counts, tiny experts and shared representations buy? | [Predicting text with limited memory](#predicting-text-with-limited-memory) |
+| Did the model ever learn the skill, retain it or just relearn it faster? | [Memory and generalization tests](#memory-and-generalization-tests) |
+| How can one predictor handle words, pixels, actions and missing inputs? | [Representing observations](#representing-observations) |
+| Did the encoder or decoder already lose the information? | [Vision and compression](#vision-and-compression) |
+| How do I keep moving objects accurate farther into the future? | [Forecasting motion](#forecasting-motion) |
+| What can recover order, missing frames or information outside the window? | [Time and hidden state](#time-and-hidden-state) |
+| Which experiences should be kept and which target should be learned? | [Reward and replay targets](#reward-and-replay-targets) |
+| How can the agent choose, imitate or improve a move? | [Choosing actions](#choosing-actions) |
+| What can I try with a single model, with or without stored examples? | [Preserving skills in shared weights](#preserving-skills-in-shared-weights) |
+| Which predictor should answer, and how do I test whether selection helps? | [Specialist selection](#specialist-selection) |
+| Which weights may change, and when should a winner sit out? | [Allocating training](#allocating-training) |
+| What if no specialist fits, memory is full or a model seems too small? | [Capacity and growth](#capacity-and-growth) |
+| How do I keep an agent from reinforcing a loop or losing its old game? | [Learning during play](#learning-during-play) |
+| Can I give a model a different move and trust the predicted result? | [Actions and consequences](#actions-and-consequences) |
+| Does an accurate dream actually improve the chosen route? | [Planning with imagined outcomes](#planning-with-imagined-outcomes) |
+| Can a new command mapping coexist with an old one? | [Changing the controls](#changing-the-controls) |
+
+## How the tools fit together
+
+### A learner meets a new source
+
+The same story specialist won almost all the updates on two new streams. Ordinary stories improved its
+forecasts [F68]. Exchanging **a** and **e** in those stories damaged its earlier skill [F74]. The fraction of
+updates won gave little warning. Here is how to separate the decisions.
+
+| Decision | Evidence to use | What can go wrong |
+|---|---|---|
+| Has the input changed? | [Compare recent letter transitions with older ones](#detecting-a-change-in-the-input). | Compatible stories also triggered a warning [F75]. |
+| Who predicts next? | [Mix probabilities using earlier errors](#weighting-forecasts-by-past-errors). | A broken word can require a shorter history while the expert remains right [F88]. |
+| Who learns now? | [Compare errors after the excerpt ends](#training-the-best-predictor). | Even the right winner can be damaged by a large update [F40] [F41]. |
+| Is the old skill at risk? | [Test earlier predictions](#self-generated-retention-tests) on the same passages before and after adaptation. | Generated passages flagged all the small-change controls at the stricter cutoff [F94]. |
+| Should the old model stay available? | [Compare sharing with a copy](#copying-a-learner-under-conflict) on new and earlier skills. | The benefit can be invisible on the incoming text [F82] [F85]. |
+
+The last step still needs a decision rule. A [temporary copy](#research-priorities) is a proposed way to test it.
+
+### A familiar task suddenly fails
+
+1. **Check the input.** Give [vision the correct answer](#temporal-alignment-tests). In the paired command and result
+   format the cursor disappeared even when the encoder received the real frames [V450].
+2. **Check access to the skill.** [Test each specialist](#competition-with-a-random-challenger) on the same histories.
+   The final active pair scored 5.48% on letters. A separate frozen test that ran all ten models and picked one by
+   recent error recovered 75.08% without training [V391].
+3. **Check retention before practice.** [Freeze and probe](#readout-probes-and-balanced-scoring), then compare
+   [relearning curves](#savings-in-relearning). Faster recovery with a poor first score is evidence of savings [F20] [V242] [V409].
+4. **Choose an intervention.** If another predictor already knows the answer, test [routing](#specialist-selection).
+   If the task still works until an update crosses a boundary, test [pausing updates](#pausing-updates-after-a-switch).
+   If the old rule needs practice, compare [stored episodes](#spaced-replay-of-stored-episodes) with
+   [synthetic practice](#synthetic-replay-from-image-patches).
+
+### A good forecast produces a bad move
+
+The maze studies tested three components in sequence. [Dynamics](#action-conditioned-latent-dynamics) predicts the
+effect of a supplied move [V473]. [Cost to go](#learned-cost-to-go) ranks true legal successors [V474].
+[Search](#receding-horizon-search) combines them on imagined states [V475]. The first kept 860/864 scripted paths exact
+for 32 moves. The second chose optimally 89% of the time. Together they solved just 83/288 mazes with four-move search
+and a supplied Click.
+
+What changed? Search had to consider blocked moves too. All 7,675 executed first movements had correct board
+forecasts, yet a separate audit found 240 false arrivals among 1,355 claimed by four-step search [V475].
+Every timeout involved a repeated state. A useful next check is to log the first repeated state and compare
+the scores of the available moves there.
+
+### A new input needs a specialist
+
+Three different decisions arise. [Sorting](#sorting-signals) finds channels that vary together.
+[A routing signature](#sparse-visual-signatures) can select a predictor for a region.
+[Allocation](#refusing-poor-matches-and-reserving-a-spare) decides whether any existing weights should change.
+These operations were tested separately. Combining the sorter's learned neighborhoods with the visual router remains
+an open question. A fixed tile grid would give a direct control for that combination.
+
+### Reading the measurements
+
+- **Text** in the recent fundamentals studies means predicting the next character. Lower loss is better.
+  On lowercase ASCII letters and spaces, bits per byte and bits per character coincide. Most later runs use
+  excerpts with one context character and 128 targets. A visit contains many excerpts unless specified otherwise.
+  Score incoming text before updating, and score old skills before any return practice.
+- **Letters** are often a visual rule task. In A, letters shift right in reading order. In D, each changes in place.
+  Joint accuracy requires both answers on a cell where the two histories demand different outcomes [V260].
+- **Discs and Breakout** often score whether food discs or balls appear within two pixels of their true centers.
+  A frame offset is the forecast horizon. Return rate in a played game is a separate measure [V119].
+- **A dream** feeds predictions back without new observations. A frozen player can still receive real observations.
+  In a maze, an exact board has the right cursor, target and walls [V473]. Track command accuracy, successful clicks
+  and shortest finishes separately [V448].
+- **A specialist** may be a masked half of one network [V199], private vectors on a shared Transformer [V295]
+  or a full independent Transformer [V391]. A router is the rule that chooses among them.
+
+## Sorting signals
+
+[Sorter design](thalamus-sorter/SORTER.md) · [Metrics](thalamus-sorter/dev/METRICS.md)
+
+The [thalamus hypothesis](THALAMUS.md) asks whether the same sorting rule could organize both sensory
+signals and the features that cortical columns send back. It distinguishes co-firing from firing in sequence.
+
+### Neighbor swaps and continuous drift
+
+Recover an unknown arrangement when a neighbor list is available. Store the closest K neighbors of each unit,
+then swap grid positions toward their center or move continuous coordinates toward it.
+
+Keeping only those lists let [S1] handle a 320 × 320 grid. Two- and three-dimensional maps collapsed toward lines
+in [S2], while 16 dimensions stayed stable for ten million ticks. Normalizing each dimension also kept the
+coordinates spread out [S3].
+
+### Temporal sampling and skip-gram embeddings
+
+Find neighbors without coordinates. Sample pairs of channels, treat correlated activity as positive examples and
+train separate input and context vectors against random negatives.
+
+One random peer per tick sufficed with known-coordinate similarity. Noisy short histories failed [S4].
+Normalizing the dot-product embeddings produced binary clusters [S5]. A sliding context also teaches pairs among
+neighbors [S7]. *Related* [S9]
+
+### Moving crops and a rolling signal buffer
+
+When one image tells you too little, move the crop and compare short histories by mean squared difference. Reject
+windows where almost everyone matches.
+
+On the 80 × 80 grayscale task, 97–98% of the ten nearest embedding neighbors lay within five pixels [S10]. At 160
+× 160, sampling 800 peers instead of 200 restored coverage [S12].
+
+### Correlation of changes
+
+When inactive sensors all look alike, score a pair by the average product of successive changes. A constant
+channel contributes zero.
+
+This filter reduced false matches but supplied fewer pairs [S11]. Check the motion regime first. Changes
+worked with large jumps and struggled in several drift tests. Under smooth drift, absolute Pearson correlation
+on the original signals put 98.8% of pixel neighbors within three pixels [S28].
+[Motion checks with settings and durations](thalamus-sorter/tasks/00002-fsq-codes-on-the-plane.md)
+
+### Finding neighbors when correlations reverse
+
+When a link changes sign across regimes, take the magnitude of each window's correlation before averaging.
+This recovered 64/64 hidden pairs versus 1/64 after pooling, but both found only one in a constant-density
+control [S29]. If the boundaries are unknown, compare when each signal changes. Shuffle the rows together
+to preserve simultaneous values while breaking their timing [S30].
+
+Slow decoys can win just by staying quiet. Rank candidates by the Pearson correlation of their binary change
+indicators. On sparse AND that adjustment recovered 32/32 pairs from zero on both seeds [S31]. With independent
+fair bits, neither XOR input alone predicts the answer. Test combinations directly on a small case.
+
+### Rejecting links explained by shared activity
+
+Validate a proposed pair on later observations. Compare its prediction with a constant guess, each input
+alone and a predictor using activity among the remaining senders. A shared rhythm let all 64 decoy pairs
+survive the original test [S32]. The background comparison rejected all 64 and kept the 64 real pairs under
+the same rhythm [S33]. When the rhythm ended, the hidden-input gain came from falling back to the constant
+guess. To distinguish a useful link from a safe refusal, hide or flip one input at a time [C22] [C23].
+
+### Map quality and drift checks
+
+Track how many nearest neighbors survive between snapshots. Separately test position, channel and color
+agreement. To spot projection artifacts, color by known axes and align successive views before rendering.
+
+Color can explain physically distant matches [S13] [S14]. Spatial accuracy plateaued while some neighbors still
+changed [S15]. Asynchronous rendering sped up training by showing fewer frames [S8]. *Related* [S6]
+
+[Back to the problem list](#find-a-tool)
+
+## Clustering and local competition
+
+For a small CPU example, [learn two texture codes and their local rule](column/dev/README.md#neighboring-cells-and-dynamic-programming).
+The dynamic program passes counts of possible completions between neighbors. The [cue-order experiments](#routing-by-cue-order)
+test whether earlier signals can select conflicting rules on the same inputs.
+
+### Competitive prototypes and changing inputs
+
+When examples arrive one at a time, compare the input with normalized prototypes. Move the winner toward the
+input and recruit a dormant unit on a poor match. Measure separation, confidence and usage independently
+[C1] [C3]. Extend trained prototypes with zero weights for new channels [C10]. Vary the amplitude of distractors
+as well as their number [C9].
+
+Check retention with learning off. After a task switch, normalized mutual information between assignments and
+the original labels fell from 0.857 to 0.289. Recovery took 500 frames after an initial 5,000 [C8]. Rapid
+relearning can coexist with substantial forgetting.
+
+### Streaming and multiscale comparisons
+
+When snapshots look identical across categories, compare covariance over traces [C2] [C4]. For many inputs,
+time the update separately from inference [C11]. Maintaining running projection statistics avoids a full
+covariance matrix. With 64 inputs and ten observations per trace the streaming method reached 0.99 normalized
+mutual information versus about 0.60 for covariance [C12].
+
+Use parallel decay rates for fast and slow patterns [C14]. When two patterns differ in which direction follows
+which, feed a matrix of transitions between the first cell's outputs to the second [C5].
+
+[Cluster hierarchy](thalamus-sorter/dev/KNN_HIERARCHY.md) · [Routing designs](visual-motor-agent/notes/cortical-routing.md)
+
+### Streaming clusters with short membership histories
+
+Compress a neighborhood graph into groups. Update centers online, let each unit remember recent groups and count
+first entries separately from returns.
+
+With two saved memberships, entries into unfamiliar clusters fell from 930k to 369k over 300k ticks. Total
+changes of the primary cluster barely moved [S18]. Rendering the signals by cluster checks what the grouping
+preserves [S19]. *Related* [S16] · [S17]
+
+### Local competition and feedback
+
+Wire one competing group of outputs to each cluster. Feed the previous outputs back as new input channels on the
+next tick. Add lateral connections when a feature depends on two clusters.
+
+Wiring alone produced weak winners [S20]. Lateral connections improved XOR detection [S22]. A later test found a
+correlation of 0.67 even with random clusters and no learning versus 0.64 trained [S23]. Always include that
+control. *Related* [S21]
+
+### Winner fatigue and homeostasis
+
+See [Cortical columns, competition and recovery](CORTICAL_COLUMNS.md) for the proposed connection between
+temporary fatigue, stable recognition and survival.
+
+When the same units always win, track recent use and temporarily disadvantage frequent winners. Measure both
+output diversity and what the resulting actions achieve.
+
+Larger patches could make one output dominate [S25]. In forage, Transformer hybrids lagged simpler competition
+[S26]. Frequent changes and relatively stable movement both collected food [S27]. Check the strategy as well as
+the score.
+
+### Quantized predictive feedback
+
+Give each window a small predictor, quantize its hidden values and feed them back one tick later. Map each code
+to the patch that activates it.
+
+Trainable predictors formed layers of bright and dark spot detectors. With frozen random encoders, 42% of codes
+stayed silent. Fewer values per window sharpened the fields at the cost of fewer detectors [S28].
+
+### Sparse visual signatures
+
+For a cheap routing cue, project each image tile into groups of competing responses. Keep one winner per group,
+pool over a region, then learn a readout that chooses a specialist.
+
+Given the split and specialists trained with world labels, the readout routed both halves correctly in 99.76%
+of cases versus 76.58% for a dense control. Forcing sparsity inside an already trained predictor cut ball accuracy
+from 88.69% to 25% [V206].
+
+### Persistent local assignments
+
+When an object crosses a tile boundary, keep its winning experts active briefly or encourage nearby tiles to
+agree. Compare the assignments for different objects as well as different parts of one object.
+
+Neighbor cooperation raised agreement across parts of a square from 23.01% to 80.56%, yet also grouped different
+squares [V209]. More consistent assignments did not guarantee better forecasts [V208]. *Related* [V207]
+
+[Back to the problem list](#find-a-tool)
+
+## Learning with neighboring cells
+
+### Choosing what to pass between cells
+
+First test the desired operation with perfect local codes. On modular addition, an outer product still left the
+next prototype learner at zero normalized mutual information [C6]. Fixed operations tailored to the relation
+helped [C7]. Record which part of the solution the wiring supplies.
+
+Compare against one cell with enough outputs. Local receptive fields helped on a wider conjunction task [C16].
+A recurrent ring failed to beat single cells on either tested task [C15]. On 16 clusters a single 16-output
+cell scored 0.952 versus 0.452 for three residual cells with four outputs each [C13].
+
+### Routing by cue order
+
+When identical inputs require opposite rules, keep separate answer tables and test the selector independently.
+In the XOR and XNOR task, both tables were correct while every paired test failed. Matching cue timings
+recovered the distinction [C17]. Recording each ordered pair once handled all 541 biased timings but erased
+information when repetitions carried the answer [C18].
+
+For repeated cues, compare how often A preceded B with how often B preceded A. Keep directions stable within
+a branch and opposite across branches. One exception per training block exposed a distractor, raising paired
+success from 24/72 to 72/72 in each cue family despite identical training accuracy [C19].
+
+### Testing a shared symbol
+
+Let a sender see two walls and emit one symbol before the receiver learns which way to move. Swap symbols,
+change the irrelevant wall, and compare with silence. Four symbols conveyed both walls. An irrelevant tile
+cut move accuracy from 100% to 75% [C20].
+
+When comparing codes by downstream success, try both fresh and continuing receivers. With fresh counts a
+correctness bit helped the sender choose useful inputs. Reusing old votes could rank a lossless code last [C21].
+This tests one-way communication. Two-way questions remain open.
+
+### Slow votes and fast warnings
+
+When the best cue may be a shortcut, let the leader and one rotating challenger each check four input pairs.
+Keep long-lived votes for the four binary input combinations. Lower a pair's priority quickly when evidence
+contradicts it. Use a separate, slower rule to retire it. A single bad feedback bit can otherwise destroy
+the last working connection [C24] [C25] [C29].
+
+After 1,280 misleading scenes, both fast rules recovered in 2–10 updates on fresh streams versus 46–151
+with votes alone. Forgiving the first contradiction on well-practiced inputs added 116 acquisition errors
+without improving recovery [C30] [C31]. Start with the simpler warning. Test new noise levels before reusing
+its thresholds. The task supplied binary feedback, and the message budget excludes ranking costs.
+
+Measure time to find the cue, time to find its inputs and errors while searching separately [C26] [C27].
+Giving the most accurate challengers extra turns increased visible errors from 628 to 900 [C28].
+
+[Back to the problem list](#find-a-tool)
+
+## Transformer fundamentals
+
+[Trainer](llm-fundamentals/dev/README.md) · [Evaluation](llm-fundamentals/dev/EVAL.md)
+
+### Reference training and checkpoint tests
+
+Before changing a model, reproduce a tiny language task, compare forward and backward calculations against a
+reference, then save, reload and generate.
+
+Separate inference [F2], training [F3] and device checks [F4]. The first small GPU run lacked checkpoint saving
+[F5-GPU]. The self-contained trainer adds it [F6]. Treat its example losses as expectations. *Related* [F1] ·
+[F5-CUDA]
+
+### Banded feedforward weights
+
+Test locality by allowing connections within a diagonal band. Mask gradients and reapply the mask after the
+optimizer step. Try the expansion and contraction separately.
+
+Masking the expansion hurt in [F8]. With bandwidth 256 on the contraction alone, validation loss was 2.3269
+versus 2.3852 dense [F9]. Mask density alone tells us little about runtime. *Related* [F7]
+
+### Local token mixing
+
+Blend nearby positions in the residual stream by correlation, learn a position kernel at the embedding, or pull
+co-occurring token embeddings together directly.
+
+The residual blend helped on the larger data but did not rescue banded sparsity [F11]. The embedding blend’s
+advantage depended on the learning rate schedule. With warmup and decay, the 355M model’s validation loss was
+1.084 dense, 1.094 with blending and 1.254 with Hebbian pull [F19]. *Related* [F17] · [F18]
+
+### Answer masking and delayed generalization
+
+To tell memorization from rule learning, split equations into seen and unseen examples. Compare loss on answer
+tokens with loss on the full sequence and plot both splits over time.
+
+The proposed delayed drop in held-out loss [F10] did not appear cleanly in the mod-97 sweep [F12]. Some settings
+generalized immediately. Others memorized. The log wrapper in [F13] records curves without modifying the trainer.
+
+### Local losses between modules
+
+To test whether a lower module needs gradients from the upper one, stop them at the boundary. Compare a local
+prediction loss, a learned inverse and predicted gradients against frozen and end-to-end controls.
+
+On letters the direct local loss recovered about 40% of the gain from end-to-end training over frozen random
+features [V38]. Each module still used backpropagation internally. [Local learning at a connection](LOCAL_LEARNING.md)
+asks how far a rule using only available activity and feedback could go.
+
+[Back to the problem list](#find-a-tool)
+
+### Locating interference by swapping modules
+
+When a shared model forgets, freeze snapshots before and after the switch. Cross the embeddings, middle
+feedforward bank and remaining layers, measuring both skills for every combination. Replacing the bank
+can also change which units win. Track routing as well as loss.
+
+Restoring the old bank recovered 42% of the Shakespeare loss increase with individual unit selection and
+about 6% in the dense control. None of 24 combinations met both quality goals [F24]. Use this to locate
+where interference shows up. A working repair still has to preserve the new skill.
+
+[Back to the problem list](#find-a-tool)
+
+## Predicting text with limited memory
+
+### Comparing small experts at a fixed active width
+
+For a **shared** Transformer, hold the number of active feedforward units constant. Compare individual
+units with groups of units in the same bank [F22]. With 20,000 feedforward units, selecting 200 single units learned
+TinyStories best and lost the most Shakespeare [F23]. The retention gain from grouping failed to repeat
+on a second seed [F26]. Count the cost of ranking candidates as well as the units that win.
+
+For **independent** models, fix the mapping from the last four characters to a predictor that reads eight.
+Count unused models and separate endings shared between sources from those unique to the earlier text.
+The larger feedforward bank beat 200 networks even with a different mapping or training order [F42] [F44].
+
+The scores below are held-out bits per character. Lower is better [F62].
+
+| Predictor after four passes each on Shakespeare then TinyStories | Final Shakespeare | Final stories | Mean |
+|---|---:|---:|---:|
+| 200 Transformers | 3.498 | 1.741 | 2.619 |
+| 20,000 Transformers | 3.260 | 1.528 | 2.394 |
+| 20,000 feedforward networks | 3.122 | 1.478 | 2.300 |
+| Four-character counts | 2.572 | 1.712 | 2.142 |
+
+Each Transformer had 3,935 parameters. Only one predicted each character. The larger bank used 100 times
+the storage for weights and 6,385 models never trained. Its overall Shakespeare advantage included a better
+starting score. On shared endings it **lost more ground**, 0.783 versus 0.708 bits per character. The reduction
+in forgetting came from the 11.84% of positions with endings absent from stories [F62]. This comparison used
+one seed and fixed routing.
+
+### Backing off to shorter histories
+
+Before adding a neural specialist, try a tree of next-character counts for suffixes of length zero to eight.
+For an ending seen T times with D distinct answers, give its shorter parent's prediction p a weight of 8D.
+An answer seen C times gets probability `(C + 8D × p) / (T + 8D)`. For an unseen suffix, use p directly.
+
+Longer histories initially hurt because several levels could reinforce the same rare observation [F48].
+The stronger contribution from the shorter history cut Shakespeare loss by 0.643 and story loss by 0.204
+bits per character [F49]. The advantage over two neural memory systems persisted on fresh passages [F50].
+
+### Choosing which endings to store
+
+At a fixed size, rank each ending by how much it changes the shorter forecast, weighted by its frequency
+and divided by its storage cost. Pack the counts and use the freed bytes for more endings. Compare with
+keeping the most frequent endings and with repacking the same set without adding any.
+
+At a budget of 3,883,640 bytes, mean extra loss over the full tree fell from 0.141 with frequency pruning
+[F56] to 0.0087 with ranking and packing [F57] [F59]. Building the ranking still required full counts.
+Two smaller trees beat pooled counts on all four mixed streams under that same limit [F76].
+
+### Combining counts with a neural forecast
+
+Mix next-character probabilities and score the result separately on each source and just after switches.
+First compare replacing a neural snapshot with counts. That saved 243 MiB for a small loss on long visits
+[F46]. Keeping passages intact increased the value of the old snapshot [F47].
+
+A fixed 75% tree and 25% neural blend won the whole-stream comparison on 16 mixed streams [F52].
+Adding the same tree to both a single Transformer and a pair cut the pair's lead by about 82% [F54].
+The tree alone still won both story tests in [F65]. [Try a prompt offline](/home/user/data/research/2026-12-27/F00065.html).
+
+[Back to the problem list](#find-a-tool)
+
+## Memory and generalization tests
+
+[Fact experiments](llm-fundamentals/dev/facts/) · [Visual probes](visual-motor-agent/dev/wm_measures.py)
+
+### Sequential task matrix
+
+Carry one checkpoint through a sequence. After each phase, freeze it and score every task so far. First verify
+that each task can be learned in isolation.
+
+The dense baseline forgot earlier modular operations [F14]. Copy, reverse and majority were usable controls.
+Eight-bit parity failed even on its own at the tested settings [F15].
+
+### Held-out domain perplexity
+
+Test whether a language model transfers beyond its training corpus. Keep the tokenizer and checkpoint fixed,
+disable learning and evaluate each domain separately.
+
+The TinyStories checkpoint showed a clear domain gap [F16]. This tests generalization across text sources.
+Measuring forgetting also requires a score from before the intervening training.
+
+### Matching exposure and varying order
+
+Normalize the alphabet and layout, hold training batches fixed and compare alternating batches with long
+blocks in both orders. Include two related sources. In the mixed curriculum one shared network beat even
+separate predictors given the correct source [F33]. With long blocks, training on the second source raised
+the first source's loss by 0.6825–0.7087 bits per byte for Shakespeare and stories. Switching between two
+TinyStories generators actually improved the earlier score at the end [F34].
+
+Use alternating practice as a control when both sources are available. A pair beat sequential training
+consistently over two starts, but a single learner with access to alternating practice remained competitive
+[F43] [F51]. Report which examples each method could revisit.
+
+### Self-generated retention tests
+
+When earlier examples are unavailable but the old models are accessible, ask them to supply test material.
+This measures how much their predictions changed. Calibrate it against real earlier tests before using it
+to decide whether to keep a branch.
+
+1. Freeze the old pair. From each member sample 64 passages of 128 characters, starting with a space at
+   temperature one. Keep the same passages for both evaluations.
+2. Score them with the deployed pair before and after adaptation. For each generator compute the increase
+   in bits per character. Use the larger increase. Score an unchanged pair to check for zero drift.
+3. Compare with the largest increase on four earlier open tests. Repeat with fresh samples. Shuffle the
+   128 targets within each row, including spaces, to preserve letter counts while disrupting order.
+
+| Cutoff for increased loss after 512 updates | Real cases above cutoff | Generated passages, two draws | Same characters shuffled |
+|---|---:|---|---|
+| 0.15 bits per character | 8 of 18 | 8/8 found both times, 1 and 3 false alarms | 0/8 found both times |
+| 0.03 bits per character | 15 of 18 | All 18 flagged both times | 0/18 flagged in either draw |
+
+Generated passages overestimated damage in every case [F94]. With **i** and **o** exchanged in one run,
+the real increase was 0.232. The generated estimates were 0.282 and 0.290. Shuffling gave −0.104 and
+−0.116 [F95]. [Inspect the two versions](/home/user/data/research/2026-12-27/F00095.html).
+
+Both draws used the same 18 histories, mostly artificial spelling conflicts. Only two ordinary continuations
+had the needed checkpoints. No weights learned from the samples. Whether this detects damage early enough
+to intervene or helps as [replay](#synthetic-replay-from-image-patches) remains open.
+
+### Fact exposure, forgetting and savings
+
+Inject identifiable facts into a stream. Count showings to criterion, probe without updating, then measure how
+many showings relearning takes. Change wording and query direction separately. Compare each answer with its score
+after unrelated names. A recently seen city can be likely after any name [F20].
+
+Median showings fell from 21 to two as size increased, yet every size forgot within a few thousand steps.
+Relearning took about half as many showings [F20]. Several training wordings still gave poor recall on an unseen
+wording [F21].
+
+### Spacing and rate schedules for facts
+
+To compare reminders fairly, hold the number of showings fixed. Measure recall from the last showing and report
+both the fraction retained and total facts available at the end.
+
+Under the tested Adam settings, facts shown together lasted longer than facts spaced ten steps apart. A decaying
+rate left the larger model with 3,006 facts versus 1,874 [F21].
+
+### Conflicting rules on matched inputs
+
+Vary the history while keeping the final image identical. Restrict scoring to cells where two rules disagree.
+Count a success only if the model gets the cell right under both histories.
+
+Learning the reverse shift drove the original shift from 80.93% to 0.26% [V228]. With long mixed preparation, a
+substitution rule survived 240k ticks of shifts [V240]. Record prior exposure and test both orders.
+
+### Savings in relearning
+
+Measure retention before any new practice. Then reset the optimizer and compare progress on identical examples
+with two controls, an equally trained model new to this task and a fresh model.
+
+After 240,000 ticks away, the old model found 8.59% of food discs. After 2,000 ticks back it reached 48.97%
+versus 1.46% and 1.07% for the controls [V242]. The advantage took longer to appear after a million ticks away
+[V248]. Restoring one layer without retraining tests where part of the skill remains accessible [V245]. *Related*
+[V232] · [V233] · [V241] · [V243]
+
+### Frozen returns and relearning curves
+
+When a skill disappears, test it before any refresher. Switch with and without the previous frame history, then
+compare return practice against the original learning curve.
+
+Both histories lost readable first commands by 16 Discs updates [V408]. After 6,000 fresh demonstrations the
+returning model clicked 175/180 first targets versus 17 the first time [V409]. A 500-example return test missed
+these savings [V407].
+
+### Readout probes and balanced scoring
+
+If behavior fails, freeze the model. Compare its original output, a fixed linear reader and a newly fitted reader
+on separate boards. Score each direction equally.
+
+After 10k Discs updates an ordinary learner clicked only 2/180 targets, yet a fresh reader recovered 147 first
+moves [V412]. On the lower-rate model, a centered reader scored 80% overall and 48% balanced, missing every
+vertical move [V413].
+
+[Back to the problem list](#find-a-tool)
+
+## Representing observations
+
+[Universal model](visual-motor-agent/notes/universal-model.md) · [Frame codes](visual-motor-agent/notes/codes-cnn-slow.md)
+
+### Shared tokens and missing senses
+
+When several senses describe one scene, predict patches, words, actions and body signals in a common sequence.
+Blank each sense for longer than the context and test what the other one supplies.
+
+A unified predictor retained cursor and target information [V19]. Across all ticks with vision absent,
+poison contacts averaged 3.5 per 1,000 with meaningful words and 14.1 with shuffled words [V70].
+The [imagery note](IMAGERY.md#what-the-models-already-show) separates the effect on action from how
+well the model reconstructed the named object.
+*Related* [V20] · [V66]
+
+[Communication between Transformers](COMMUNICATION.md) proposes separate tests for learning to use
+speech and for inventing a code when two models have different information.
+
+### Interpolated bin embeddings
+
+When a linear input map treats distinct symbols too similarly, place each value between two neighboring bins.
+Give the nearer embedding more weight and use the same bins for prediction.
+
+Best validation error fell from 1.796–1.804 to 1.718–1.745 nats per letter across three seeds [V30]. Changing
+both the input and output in an earlier control obscured the effect [V29]. *Related* [V26] · [V27] · [V28]
+
+### Multiscale local attention
+
+For large spatial inputs, keep detailed nearby patches and read a small neighborhood of summaries at each coarser
+scale. Preserve the order in which information becomes available.
+
+On one GPU, expanding the view from 64 to 128 pixels per side multiplied time per tick by 5.2 versus 10.5 with
+all summaries [V73]. That benchmark measured speed. On text, a spatial window cut off preceding letters and
+raised validation error from 1.703 to 1.895 nats per letter in one run [V50]. *Related* [V37] · [V39] · [V40] ·
+[V41] · [V42] · [V43] · [V44] · [V45] · [V46] · [V47] · [V49] · [V54] · [V146]
+
+The [proposed activation plane](TRANSFORMER_PLANE.md#a-plane-of-intermediate-results) adds a second
+choice alongside spatial range. Which earlier layers or parallel branches can a reader inspect?
+
+### Denoising and motion-based targets
+
+Train on damaged inputs paired with clean targets. For a permanent blind spot, use known camera motion during
+training to fill missing target pixels with the last visible values at those world coordinates.
+
+At 60,000 ticks, mean blind-spot error was 27.03 gray levels with black targets, 3.67 with motion-based targets
+and 1.56 with complete targets [V106]. Models trained at high noise levels could perform worse on clean images
+[V77]. *Related* [V74] · [V75] · [V76] · [V105]
+
+### Frame differences against a moving average
+
+To retain slow movement in two images, give the model the current frame and its difference from an exponentially
+weighted average of previous frames. Recompute that difference from predicted frames as the forecast advances.
+
+At eight steps, the model located 61–64% of slow discs within two pixels versus 25–31% using consecutive
+differences and 67–73% using eight frames [V150]. These ranges cover two seeds and one repeat. Measure forecast
+distance in world time when changing the frame rate. *Related* [V141] · [V142] · [V143] · [V144] · [V145] ·
+[V151]
+
+### Quantized frame codes
+
+To keep generated shapes sharp, encode each frame as a grid, round each feature to a small set of levels and
+predict probabilities for the next levels. Feed the predicted codes back directly.
+
+In one court run per setting, at least half the balls stayed within two pixels for 22 steps with binary codes
+versus 14 with continuous codes trained without a pixel loss [V135]. On moving discs, quantization reduced
+next-frame accuracy and small tracking differences varied across repeats [V136]. Compare with a continuous code
+trained under the same image supervision. *Related* [V134] · [V147] · [V148]
+
+[Back to the problem list](#find-a-tool)
+
+## Vision and compression
+
+[Shared vision](visual-motor-agent/dev/shared_vision.py) · [Cursor vision](visual-motor-agent/notes/cursor-game.md)
+
+### Reconstruction and prediction controls
+
+When forecasts fail, reconstruct the true future to check what the visual system preserves. Compare prediction
+with copying and a frequent answer, then try a deterministic rule that copying cannot solve.
+
+Holding a page for seven ticks raised character reconstruction from 21.30% to 89.79% while next-page accuracy
+fell from 4.99% to 3.56% [V225]. A predictable shift yielded 80.93% on unseen boards [V226]. This supplied a
+skill whose later loss could be measured. Establish acquisition before diagnosing forgetting [V220]. *Related*
+[V219] · [V221] · [V222] · [V223] · [V224] · [V227]
+
+### Visual drift with a frozen predictor
+
+If a familiar task fails after training vision elsewhere, hold the Transformer fixed. On the same old clips
+compare forecasts with reconstructions of the real future. Score objects as well as pixels, and check
+acquisition on the new task. A visually readable reconstruction can hide a change in the code the predictor uses.
+
+After 500 cursor-game updates to vision, food localization eight frames ahead fell from 55.91% to 1.61% at
+the usual rate [V482]. At one hundredth of that rate, vision located all 2,048 true future food centers
+within two pixels, yet prediction fell to 44.58%. At 3,000 updates it reached 11.38% and only 194/1,224
+cursor clips passed the layout check [V483]. [Watch the comparison](/home/user/data/research/2026-12-27/videos/vm-00483.mp4).
+
+### Selecting vision by reconstruction error
+
+Reconstruct the last four observed frames with two frozen encoder and decoder pairs. Select the pair with
+lower error. Compare with source labels, shuffled decisions and a brightness-only rule.
+
+Selection agreed with the labeled choice on all 3,144 clips, but maximum brightness also separated the
+worlds [V484]. After rescaling, CPU and GPU outputs differed by up to 32 gray levels against a limit of
+three [V485]. The resulting zero exact cursor layouts is diagnostic only. A test with overlapping brightness
+and two competent visual pairs remains open.
+
+### Spatial and temporal compression
+
+Group nearby frames into grids to save memory. Check whether the smallest object survives spatial compression and
+whether a grid spans a sudden change.
+
+At fixed code size, shrinking a 4 × 4 grid to 2 × 2 cut 16-frame ball accuracy from 56.0% to 19.0% [V176]. One
+future frame per grid instead of four raised seven-frame letter accuracy from 86.28% to 95.36% [V392] but cut
+eight-frame ball accuracy from 24.46% to 8.67% [V394]. Eight frames per grid saved 57% of peak tensor memory over
+one in a separate comparison [V158]. *Related* [V157] · [V159] · [V166]
+
+### Denoising and repeated reconstruction
+
+Before predicting anything, give the encoder and decoder the correct board. Add varying noise, train against the
+clean board, then feed reconstructions back for 1,000 passes. Read each object and command separately.
+
+One good pass hid obstacles turning into cursors [V437] [V438]. Averaging command squares on every pass helped
+[V441]. Two training passes with fresh noise on the second kept 782/792 boards correct throughout versus 414 with
+ten passes [V443]. *Related* [V439] · [V440] · [V442]
+
+The [missing-region proposal](MASKED_PREDICTION.md#where-to-remove-information) compares damage to
+pixels before encoding with erasing a group of tokens after attention has shared information.
+
+### Temporal alignment tests
+
+Whenever the observation format changes, round-trip actual moving clips, repeated states and every grouping the
+temporal encoder can see. Check the cursor as well as the command.
+
+Training on motion raised the number of clips reconstructed correctly on the first pass from 0 to 792/792 [V444].
+Pairing commands with results caused the cursor to disappear [V450]. Fine-tuning on both alignments restored
+all 1,440 first pairs in each [V451].
+
+### Resolution sweep for pretrained video encoders
+
+To decide whether to reuse a video model, vary resolution and object size independently. Compare exact object
+positions, complete sequences and the number of latent values needed.
+
+Widening the cursor alone left zero complete sequences [V455]. Wan 2.1 restored 0/180 at 64 pixels per side and
+180/180 at 256, with 16× the code size [V446] [V456]. Discs already had exact centers at 192 [V458]. *Related*
+[V457]
+
+### Decoding adjacent intensity bins
+
+When a small object vanishes in an average over possible pixel intensities, combine the most probable bin with
+its stronger neighbor. Compare decoders on identical model weights.
+
+In Breakout the ball stayed within two pixels in at least half the forecasts for 9.1 ticks versus 1.0 with the
+full mean [V119]. Sampling peaks can restore a missing serve but introduce stray pixels [V125].
+
+[Back to the problem list](#find-a-tool)
+
+## Forecasting motion
+
+[Block prediction](visual-motor-agent/notes/blocks.md) · [Forecast comparisons](visual-motor-agent/notes/forecast-worlds.md)
+
+### Object tracking against simple baselines
+
+When a forecast looks plausible, compare it with a frozen frame and a straight line fitted to recent
+observations. Score the share of objects within a fixed radius at each step and count missing objects separately.
+
+In the court, forecasts beat both the last and mean frame on pixel error for 22.7 steps, yet fewer than half the
+balls stayed within two pixels after about nine steps [V119]. In straight flight, models still drew 93.5–100% of
+food discs at step eight but placed only 22.4–56.5% accurately [V137]. *Related* [V120]
+
+### Joint training of vision and prediction
+
+When reconstruction preserves a moving target but forecasts lose it, train the encoder and decoder on prediction
+errors as well as reconstruction errors.
+
+Food disc accuracy eight frames ahead rose from 44.6% to 58.1% [V156]. Freezing vision after reconstruction
+training gave zero hits on the Breakout ball at that horizon, versus 72.9% for joint training [V174]. A second
+decoder trained on frame differences gave inconsistent gains [V163] [V173]. *Related* [V164]
+
+### Direct block forecasting
+
+To reduce serial computation, predict several future frames together and feed back only at block boundaries.
+Compare with a stepwise model trained on the same future horizons, matching both experience and elapsed time.
+
+At equal training ticks, the eight-frame block tracked fewer food discs than the stepwise model at step eight
+[V154]. In two-seed timing comparisons, the block led at equal time when running alone on a GPU, but the lead
+depended on hardware and horizon when the GPU was full [V155].
+
+### Feeding forecast blocks back into history
+
+For long forecasts, predict several frames in parallel, append their codes to the history and repeat. Train on a
+single block first, then introduce feedback gradually if needed.
+
+Two eight-frame calls placed 56.0% of balls correctly at frame 16 versus 8.5% with one long call, despite similar
+pixel errors [V171]. Gradual feedback beat immediate feedback at eight frames in both worlds, with no clear lead
+over single-block training [V175]. *Related* [V160] · [V161] · [V165] · [V183]
+
+### Self-forcing and multistep prediction loss
+
+When errors compound, feed predictions back during training and score later steps against real observations.
+Compare with stopping the gradient through the feedback path.
+
+Up to three steps of self-forcing extended ball tracking from 10.8 to 16.2 steps across six seeds but did little
+for unfamiliar discs [V121]. Training on steps two through eight extended food disc tracking from 5–6 to 9 steps
+with continuous codes [V138]. A patch model failed to reproduce the gain [V139]. *Related* [V32] · [V33] · [V34]
+· [V102] · [V122] · [V123] · [V124]
+
+### Iterative refinement
+
+When a forecast needs correction, keep the observations fixed and have the same model revise its draft. Train on
+each draft and check how early inference can stop.
+
+At 32 frames, four-pass training produced 73.8% ball accuracy on the first draft and 73.3% on the fourth.
+Single-pass training reached 66.8% and four-pass training took about 2.7 times as long [V181]. Results on Discs
+were inconclusive [V162]. *Related* [V172] · [V184]
+
+### Random masking of observations
+
+For missing inputs or limited training time, randomly zero some observed tokens during training. Leave targets
+clean and test both clean and damaged inputs.
+
+Masking each token with probability 1/16 raised clean 16-frame accuracy from 19.9% to 24.6% for food [V167] and
+56.0% to 72.1% for balls [V177]. Both leads were uncertain with four times the training budget [V180]. *Related*
+[V186]
+
+### Multiple hypotheses
+
+For ambiguous futures, generate alternatives and give most training weight to the closest one. Learn to choose a
+branch from the history and score both coverage and the actual choice.
+
+At eight frames, at least one of three predictions located the ball 91.13% of the time and the chosen one
+succeeded 80.76% of the time. The advantage over equal training weights at 32 frames reversed across seeds
+[V189].
+
+[Back to the problem list](#find-a-tool)
+
+## Time and hidden state
+
+[Ordered context](visual-motor-agent/notes/ordered-context.md) · [State and motion](visual-motor-agent/notes/masks-movement-state.md)
+
+### Matched histories and state swaps
+
+To test whether state carries hidden information, construct opposite histories that end in the same image. Swap
+the states between trials and score direction and position separately.
+
+With a band hiding discs for eight ticks, a recurrent model distinguished opposite histories in over 99% of cases
+but located only 42–43% of food discs within two pixels. A window fed its own forecasts reached 73–81% [V152].
+*Related* [V56] · [V57] · [V80] · [V82] · [V92] · [V93]
+
+### Ordered recall with recurrent state
+
+When histories end identically, save the earlier changes in order or carry a small recurrent state at each
+position. Test by swapping two early cues and requiring both answers to be correct.
+
+With a common 16-frame ending, ordered changes solved 4,096 paired cells and a clock alone solved two [V265].
+Across 24–64 distracting frames, recurrent memory solved 8,191 of 8,192 pairs and resetting it at the last 24
+frames solved zero [V266]. Learning a reversed rule still erased the old skill. *Related* [V264]
+
+### Learned initial state for a new rule
+
+When a new opening signals a different use for familiar cues, freeze the shared memory. Let the opening select a
+separate output branch and learn its initial memory state from forecast errors.
+
+Training a spare branch alone reached 1.36% across both orders and rules [V267]. Learning 512 initial values
+reached 100% after 6,000 windows and held through 24,000, when fixed zeros scored 66% [V269]. Distinct openings
+enabled immediate selection on all 18 returns [V270]. Identical openings require evidence from earlier outcomes.
+*Related* [V268]
+
+The [branching proposal](BRANCHING.md#what-a-branch-needs) takes this one step further. Each winner
+would prepare a short list of candidates for the next decision.
+
+### Prediction at event boundaries
+
+For images held between changes, estimate the interval and show the model distinct images at its training speed.
+Place each prediction on the observed clock and feed it back when a second change is due.
+
+On five-frame displays, feeding the first prediction back solved all 3,810 two-change conflicts versus zero when
+holding the first prediction [V286]. Using the latest interval gave perfect letter accuracy on four regular
+schedules. With alternating durations it scored 53.125% versus 64.96% unmodified [V288]. Use the same timing
+convention when comparing visual histories. *Related* [V283] · [V284]
+
+### State correction by prediction error
+
+To track a changing scene, update a temporary state by taking a gradient step on the error between the predicted
+and observed frame. Freeze the weights to test what the state carries, then stop corrections to test forecasting.
+
+With corrections, a convolutional network located food discs within two pixels in over 99% of late observations
+across two seeds [V140]. With no corrections throughout training it painted the background. Starting from a
+corrected state and forecasting freely, it tracked only 50–58% by step eight. *Related* [V126] · [V127] · [V128]
+· [V129] · [V131] · [V132] · [V133] · [V149]
+
+### Decaying fast weights as short memory
+
+Add a temporary weight change based on the newest window to the ordinary weights and decay it each tick. To test
+what the updates alone carry, replace the visual inputs with black frames or the model’s own predictions while
+still supplying training targets.
+
+Fast weights helped inside the visible context but failed to recover the location of food that left it [V94]. In
+the blind test they could restore a paddle without reliably restoring the ball [V130].
+
+### Bridging gaps in observations
+
+When observations stop, feed predictions back to bridge the gap. Hold the target fixed, then test resetting
+memory and replacing predictions with missing values separately.
+
+After 32 missing frames and eight more forecast frames, the recurrent model found 30.4% of balls with memory
+intact, 0.7% after a reset and 1.1% with missing values [V185]. An earlier model without recurrence reached 39.8%
+[V178]. A reset tests reliance on memory. To measure drift, end observations earlier for the same target [V182].
+*Related* [V168] · [V188]
+
+[Back to the problem list](#find-a-tool)
+
+## Reward and replay targets
+
+[Learning and acting](visual-motor-agent/notes/agent.md)
+
+### Costs before clipping
+
+When penalties disappear at a limit, log the uncapped change and include it in the learning target. Count how
+often the event still changes the signal.
+
+Slowing hunger made 82% of hazard contacts visible at initialization, up from 28% [V15]. Charging the full poison
+cost prevented starvation in all 12 runs with inertia versus four failures before, but food stayed low [V99].
+Refresh stale targets separately. *Related* [V13] · [V17] · [V18] · [V53]
+
+### Temporal-difference learning with fresh replay targets
+
+For delayed outcomes, store transitions and recompute their targets on replay. Give a meal value 1 and otherwise
+use 0.95 times the current estimate for the next action taken, minus the immediate poison cost.
+
+With inertia, refreshing this target raised food from 9.8 to 55.5 per 1,000 ticks across 12 seeds [V100]. An
+earlier four-step bootstrap helped when the world exceeded the view [V91], with no clear food advantage in the
+small world [V88]. Check predictions against realized returns grouped by distance to the next event. *Related*
+[V71] · [V72] · [V85] · [V86] · [V87] · [V90] · [V97] · [V98]
+
+### Intermediate rewards and delayed credit
+
+When the final outcome is far away, give feedback for a useful intermediate action and score both goals
+separately. Measure how far back the predicted value reflects the real outcome.
+
+Rewarding paddle hits raised the advantage in returns over random play from 8.2 to 21.9 percentage points in the
+size-weighted brick game [V107]. A single run reached 95% returns after one million ticks without preferring
+better bricks [V109]. Increasing the discount factor to 0.997 also failed to establish a preference [V111].
+*Related* [V103] · [V104]
+
+### Choosing experiences for replay by surprise
+
+When replay storage is limited, divide each token’s prediction error by its recent average for that position.
+Score each short sequence by its largest ratio and keep the most surprising quarter.
+
+With space for 100,000 of 500,000 ticks, all three agents kept foraging while all three retaining only recent
+history stopped eating [V25]. When the full history fit, keeping it still yielded more cautious behavior [V24].
+Use an equal-size random buffer to isolate which experiences matter. *Related* [V5] · [V7] · [V22] · [V31]
+
+### Reward timing and eligibility traces
+
+Give earlier actions credit by tracking a decaying sum of gradients from moves that displaced the cursor. On
+success add half their weighted mean to the click gradient. Clear the trace at success or timeout.
+
+Raising or lowering the rate around a click both hurt [V424] [V428]. A trace raised live success from 65.6% to
+72.4%. The unassisted obstacle improvement fell short of the target [V425].
+
+### Curriculum learning and transfer
+
+When a difficult setting prevents useful early experience, first teach the skill under easier conditions and then
+introduce the difficulty. Test the old task again after switching.
+
+Showing food for the first 20,000 ticks before restricting visibility raised later intake from 20.5 to 34.2 per
+1,000 ticks, without evidence of remembering its hidden location [V83]. Prior foraging helped Breakout, but
+training in reverse hurt foraging and old skills faded within 10,000 ticks [V117]. *Related* [V16] · [V81] ·
+[V95] · [V153]
+
+[Back to the problem list](#find-a-tool)
+
+## Choosing actions
+
+[Agent configuration](visual-motor-agent/dev/configs/U_agent.json)
+
+### Inverse dynamics from random actions
+
+Before rewards are available, predict the outcome of an action and infer the action from successive visual
+features. Test by comparing the predicted frame against outcomes of alternative moves.
+
+At one million steps, adding inverse dynamics raised nine-way action retrieval from 26.9% to 91.4% [V1]. Check
+performance where objects overlap as well as on open background. *Related* [V3]
+
+### Agent-centered coordinates
+
+When steering depends on relative position, keep the agent at the center and move the scene around it. Check that
+the camera shows what the agent can touch.
+
+In frozen tests after 100k ticks with four-step lookahead, centering the view raised food contacts from 19.7 to
+43.7 per 1,000 ticks and lowered poison contacts from 3.0 to 2.6 [V36]. A forward-only car could find boxes but
+showed little preference for food [V62]. *Related* [V11] · [V12] · [V59] · [V60] · [V61]
+
+### Model predictive control with the cross-entropy method
+
+When successful moves are rare, learn to predict their effects from random actions. Sample short sequences, refit
+the sampler to the best predicted outcomes, take one step and plan again.
+
+Ranking by predicted hunger gave an 89% hit rate versus 23% with random costs [V2]. Retraining on the planner’s
+near misses improved aim [V4]. With inertia, simulating each push for four ticks raised food from 18.2 to 26.7
+per 1,000 ticks [V96]. Compare imagined lookahead with actually repeating the move. *Related* [V23] · [V35] ·
+[V114]
+
+### Ensemble scoring of whole moves
+
+When several local models control one body, let each propose a whole move. Have every model score every proposal
+and choose the lowest mean cost.
+
+Over eight seeds, poison contacts fell from 3.90 to 1.30 per 1,000 ticks compared with taking the most optimistic
+proposal, with similar food intake [V63]. Expanding from 16 to 64 models cost about four times as much per tick
+with no clear food gain [V65]. Compare with choosing a model at random to measure the value of the vote.
+*Related* [V51] · [V52] · [V55] · [V64] · [V67] · [V69] · [V78] · [V79]
+
+### Candidate sampling and action ranking
+
+If proposals repeat, keep one ordinary policy sample and draw the rest at higher temperature. Check distinct
+moves, how well their scores rank them, and how often a better move clears the threshold for changing course.
+
+With inertia, sampling 15 of 16 moves at temperature 2 raised food from 55.5 to 71.6 per 1,000 ticks [V101]. In
+Breakout with higher replay, more variety gave no clear improvement in returns [V113]. Repeating each move for
+four ticks improved ranking but cut returns by 6.5 percentage points [V118]. Use a fixed grid of moves to test
+the scorer independently of the sampler. *Related* [V21] · [V58] · [V84] · [V89] · [V110] · [V116]
+
+### Policy distillation with a separate gradient
+
+To replace repeated search, train a small policy to imitate the moves the planner actually took. Stop the
+imitation gradient at the shared features and clip the policy gradients separately.
+
+The isolated linear policy hit 80% and 91% of targets alone after 30,000 steps and left the world model unchanged
+[V9]. Imitating the agent’s own unguided actions failed to teach aiming in eight runs [V6]. Check that the policy
+can read target direction from its inputs. *Related* [V8] · [V10] · [V14] · [V68]
+
+### Actor training in imagination
+
+Train an actor on trajectories generated by a learned world model. Compare with ranking candidate moves and with
+an actor trained directly in the environment. Report real interactions and compute separately.
+
+In the final 10k of 60k ticks, DreamerV3 returned 99.2% of balls versus 65.2% for candidate ranking and 20.2% for
+PPO. In foraging it hit poison 23.1 times per 1,000 ticks versus 7.9 for ranking [V108].
+
+### Policy gradients and actor checks
+
+When replacing search with an actor, track action diversity, replay effects and task success. Check whether the
+critic sees a hazard before blaming its planning horizon.
+
+The Dreamer comparison still ate poison with a shorter horizon despite a detectable cost [V112]. A separate
+policy-gradient actor narrowed to a nearly fixed move within 20k ticks in the six-seed test [V115].
+
+[Back to the problem list](#find-a-tool)
+
+## Preserving skills in shared weights
+
+One open question is whether connections can [learn resistance to change](TRANSFORMER_PLANE.md#how-a-connection-might-lock)
+from their own history. A second is whether a skill remains intact but [the reader stops using it](TRANSFORMER_PLANE.md#did-the-model-forget-or-did-it-stop-reading-the-right-place).
+
+### Interleaved practice and weight averaging
+
+When tasks recur, shorten visits at equal total exposure. Maintain an exponential moving average of the weights
+for prediction and evaluate each skill just after practicing the other.
+
+With a 4,000-update half-life, shortening visits from 2,000 to 250 ticks raised retained 16-frame ball accuracy
+from 54.21% to 90.59% [V196]. With 20,000-tick visits every tested average scored zero on balls after Discs
+[V193]. Frequent alternation also sped early learning of opposite letter shifts [V231]. *Related* [V170] · [V229]
+· [V230] · [V234] · [V235] · [V236] · [V238]
+
+### Fast and slow weights versus a smaller learning rate
+
+To limit drift during familiar practice, compare a reduced learning rate with a slow copy that absorbs part of
+each change while fast changes decay. Test acquisition of new skills separately.
+
+After 240,000 letter ticks, food accuracy was 54.35% at a quarter of the usual AdamW rate, 54.25% with fast and
+slow weights and 8.64% at the original AdamW rate [V249]. All three methods lost the old shift when learning
+letter substitutions [V250]. *Related* [V190] · [V237] · [V239] · [V247] · [V252] · [V255]
+
+To set a [branch's averaging rate](BRANCHING.md#how-slow-is-a-year), count the updates that actually
+reach its slow weights. Check [visual compatibility](BRANCHING.md#when-the-shared-visual-code-moves)
+by testing old and new encoders, predictors and decoders in every combination.
+
+### Weight salience versus random updates
+
+Rank weights by the absolute value of weight times loss gradient. Update the top fraction and compare with a
+fresh random fraction. Test full inference and masked inference separately.
+
+The random 10% retained 87.26% on rule A, the top 10% retained 77.64% and ordinary training retained 49.55% at
+the last three Breakout exits. Using only the latest 10% for inference put both masks below 0.5% [V403].
+
+### Random partial updates
+
+When a shared model changes too quickly, predict with all weights and draw a fresh random subset to update each
+step. Pause the remaining weights and their optimizer states.
+
+After 200,000 ticks away from letters, updating 10% kept 87.53% letter accuracy but reached just 2.69% on the new
+ball task. Updating 30% gave 62.56% on letters and 17.31% on balls [V406]. Compare with a lower learning rate on
+all weights [V404] [V405].
+
+### Spaced replay of stored episodes
+
+Periodically train on old episodes. Measure the minimum accuracy before each reminder, then check immediately
+afterward for damage to either skill. Count extra updates.
+
+At a quarter of the usual learning rate, replaying 1,000 old Discs ticks every 40,000 letter ticks raised food
+accuracy after a million ticks from 28.37% to 59.52% [V258]. Halving the replay gave 57.42% [V259]. With fast and
+slow weights, a reminder sometimes hurt [V257]. *Related* [V187] · [V244] · [V246] · [V251] · [V254] · [V256]
+
+### Rehearsal frequency for conflicting rules
+
+If old and new answers conflict, interleave an old-rule update every few new ones. Compare at equal new-task
+exposure and follow joint accuracy throughout acquisition.
+
+After 24,000 ticks of substitutions, one shift update per 16, 8 or 4 new updates gave 8.37%, 37.00% and
+61.56% joint accuracy [V260] [V261]. Even the last schedule gave only 7.81% halfway through [V261]. *Related*
+[V253]
+
+### Synthetic replay from image patches
+
+When old recordings are unavailable but objects, layout and timing recur, use a frozen predictor to infer where
+familiar patches move. Rearrange current patches to generate practice sequences.
+
+After 24,000 ticks on one letter stream, the model solved both rules on 86.16% of conflicts with patch replay and
+61.56% with real replay [V263]. Rehearsing raw predicted codes reached 0.67% [V262].
+
+[Back to the problem list](#find-a-tool)
+
+## Specialist selection
+
+For a forecast, [compare the last observed frames](#separate-thresholds-for-forecasting-and-training) or
+[look up a visual key](#visual-lookup-by-temporal-correlations). Separately decide
+[whether the winner should learn](#allocating-training).
+
+### Checkpoint selection by recent error
+
+When a familiar task returns without a label, let a frozen checkpoint and the continuing model predict the last
+observed block. Use the lower pixel error to choose which model forecasts next.
+
+The selector chose the expected model in all 40,960 decisions on repeated histories wholly inside one of two
+visually distinct worlds [V192]. Storing the earlier weights in eight bits used 26.56% of the extra space and
+lost at most 0.79 percentage points at 16 frames [V195]. Restoring selected modules alone recovered little after
+20,000 ticks [V194]. *Related* [V191]
+
+### Weighting forecasts by past errors
+
+When both experts can predict each symbol, start with equal weights. Mix their probabilities before seeing
+the answer. Multiply each weight by the probability its expert gave the observed answer, normalize and
+allow a small chance of switching before the next prediction. Both experts still run [F25]. Test a selector
+that sees only layout. Even with letter identity hidden, layout alone identified over 92% of targets on long
+visits to the original texts [F29].
+
+With a switch chance of 1/256 per character, earlier errors helped on identical eight-character histories
+with conflicting answers during 256-character visits. They hurt on 32-character visits [F70]. Include equal
+weights and several fixed switch rates. Learning which rate to trust missed the improvement target on all
+four mixed schedules [F73].
+
+### Resetting context separately from switching experts
+
+A strange next letter may mean the recent word no longer applies. With frozen count trees, track the joint
+probability of each expert and each usable history length from zero to eight characters. Allow context to
+reset independently of a change of expert.
+
+Resetting at switches saved 0.219–0.223 bits per character on short visits that could break words [F77].
+Moving the cuts to word boundaries reversed the advantage [F79]. Jumps within one text reproduced about
+half the original gain [F83]. The independent rule saved about 0.041 over coupled resets on short whole-word
+visits, but lost on rapid cross-source cuts through words [F88]. Compare against uninterrupted passages too.
+
+### Selecting one of two distinct outcomes
+
+When a cue asks for one moving object, rank the candidates by similarity to its motion. Compare selecting
+one position with averaging both positions. Swap only the cue on the same scene and score both requests.
+
+The right disc ranked first on all 3,072 narrow-angle requests, yet the blended forecast missed every one
+[S34]. Selecting the higher score solved every clean request [S35]. A corrupted cue could confidently send
+the forecast to the wrong disc. The windows already isolated the objects, so discovery remains a separate task.
+
+### Detecting a change in the input
+
+Compare the frequencies of next letters given each preceding symbol over the last 64 excerpts and the
+disjoint earlier history. Calibrate a threshold on familiar input. Wait for 32 consecutive high scores
+before acting. Record time from the real switch, including the wait.
+
+Short comparisons were sensitive to where a switch fell [F60] [F61]. A longer comparison caught all 46
+shuffled changes and fired early on both texts in document order [F63]. Delaying confirmation or ignoring
+the largest changes still left false alarms [F66] [F69].
+
+With 1,024 excerpts of warmup, persistence caught 14/14 changes after 53–92 new excerpts and kept all 14
+same-source controls quiet [F71]. These include development cases. The same rule triggered on compatible
+stories at excerpt 154 [F75]. Use a change to start checking whether sharing is harmful.
+
+### Switching after consecutive wins
+
+When the same input can require opposite answers, compare forecasts with the observed outcome. Wait for a streak
+of lower errors before switching, balancing false alarms against delay.
+
+With bursts of two or three misleading outcomes, requiring four wins instead of two cut errors from 5,554 to 706
+letters out of 520,128. Real switches then took 128–208 frames [V273]. When brief reversals changed the board,
+one win minimized errors among policies without advance information in all six settings [V282]. A tentative
+switch can undo a short false alarm quickly [V278]. *Related*
+[V271] · [V272] · [V274] · [V275] · [V276] · [V277]
+
+### Separate thresholds for forecasting and training
+
+Ask each predictor to forecast the last eight visible frames from the preceding 16. Use the lowest error to
+choose a forecast, but require a clear improvement before handing a whole training episode to another predictor.
+
+The comparison picked the right specialist on all 1,792 letter histories [V279]. Requiring over 25% less error
+raised mean paired letter accuracy at visit ends from 47.04% to 81.45% [V285]. With another task order, switches
+fell from 66 to seven without an accuracy gain [V302]. Check each skill during absences as well as on return.
+*Related* [V280] · [V281] · [V291]
+
+### Visual lookup by temporal correlations
+
+To avoid running every predictor, summarize correlations between adjacent clips and compare them with each
+specialist’s average. Adjust for how widely its examples vary and wait for consistent requests before saving a
+new center.
+
+After 24 examples, lookup matched 2,809 of 2,816 decisions from running three predictors [V289]. Accounting for
+spread removed 265 errors on new films with established centers [V298]. Starting empty, a 32-request wait gave
+seven errors per 42,693 single-world windows [V309]. Accurate selection still left the new rule below its 80%
+target [V310]. *Related* [V290] · [V292] · [V306] · [V307] · [V308]
+
+The [attention hypothesis](THALAMUS.md#attention-by-similarity) asks whether a similar comparison can
+select a signal within a scene when the same predictor handles every cue.
+
+### Calibrated novelty detection
+
+When a familiar pattern might obey a new rule, check a frozen predictor’s error against familiar examples with
+the same history length. Vote over overlapping windows and align both recognition and stored visual features to
+the training speed.
+
+On the original schedule, seven votes raised the lowest paired accuracy from 0.43% to 86.20% [V303]. At two
+changed speeds the majority flagged every familiar shift as novel [V305]. On one variable-speed recording with
+frozen models, alignment cut errors from 13,305 to seven in 42,693 single-world windows [V313]. Use observed
+outcomes to decide what to train after forecasting. *Related* [V293] · [V299] · [V300] · [V301] · [V311] · [V312]
+
+### Feedback timing
+
+When a selector works on isolated histories but fails live, include transitions in the score. Reuse identical
+predictions and vary how recently the selector received feedback.
+
+World changes touched about 11% of forecasts and accounted for 35% of squared pixel error [V389]. On one recording,
+using the latest available feedback instead of feedback eight ticks older cut pixel error by 12.49% with greedy
+choice and 12.07% with a switching margin [V390]. *Related* [V388]
+
+### Shuffled assignments
+
+To test whether expert selection matters, shuffle the assigned locations or draw random pairs at regular
+intervals. Also remove expert corrections to measure their net benefit.
+
+Experts raised square accuracy at 16 frames from 15.80% to 17.63%, yet shuffling them dropped it to 5.35% [V211].
+For whole scenes a random pair every 16 ticks nearly matched the learned router at 15.28% versus 15.09% late in
+training [V217]. *Related* [V210] · [V212] · [V213] · [V214] · [V215] · [V216] · [V218]
+
+### Competition with a random challenger
+
+Train two active Transformers every tick. Every 16 ticks, let one idle model forecast without training. Once the
+next eight frames arrive, [keep the two with lowest errors](visual-motor-agent/dev/tencontest.py) among the three.
+
+In a million ticks from scratch, four of ten models took 95.93% of updates over the last 180k ticks. Averaging
+the final pair's predictions scored 5.48% on letters. In a separate frozen test, all ten predicted observed
+frames 17–24 from frames 1–16. Choosing the lowest-error model to predict the future scored 75.08% [V391].
+
+Could [reconstructing a patch in the observed history](MASKED_PREDICTION.md#choosing-a-transformer-by-reconstruction-error)
+also identify the best predictor? Compare the two selection rules using the same frozen candidates.
+
+[Back to the problem list](#find-a-tool)
+
+## Allocating training
+
+### Training the best predictor
+
+Let both models [contribute to each forecast](#weighting-forecasts-by-past-errors). Once an excerpt is
+complete, update the model with lower total prediction loss. Keep optimizer histories and step counters
+separate. Compare with freezing both, always updating the original and assigning updates at random.
+
+Even perfect switching between two returning skills could worsen the saved model [F38]. Reducing its
+rate tenfold helped [F39]. On shorter visits the winner matched the source on 98.73% and 99.71% of
+updates yet lost to freezing [F40]. Reducing the original model's peak rate too, so both used 0.0001,
+saved 0.128 and 0.133 bits per byte over freezing [F41]. Check each skill's loss alongside the assignments.
+
+### Skipping wins by an established learner
+
+When a copied learner's parent starts winning again, compare updating it, skipping that step and sending the
+update to the runner-up. Keep the prediction rule fixed. In two runs, redirecting updates raised the absent
+Shakespeare skill's loss by 0.255 and 0.275. Updating the parent beat freezing it in all three story returns,
+though the planned advantage over both controls failed once [F89].
+
+Taking every fourth parent win, counted across visits, saved 377–383 of 1,024 optimizer steps in the first
+three cases [F91]. On fresh passages it saved 370–383, but two of three exceeded the allowed 0.01 extra bits
+per character. The cost on returning stories alone was 0.0189–0.0229 [F92]. All three learners still made
+predictions. Measure runtime separately. An absent parent rarely won and offered almost no savings.
+
+### Disjoint subnetworks
+
+Split the weights into fixed halves. Vary which half learns and which contributes to inference independently.
+First use known labels, then let completed prediction errors choose a half.
+
+With labels, using the same half for both operations retained 79.35% ball accuracy after Discs versus zero when
+only updates were split [V199]. With trained halves, automatic routing chose correctly on 97.26% of eligible
+observations [V200]. *Related* [V197] · [V198]
+
+### Joint warmup and guaranteed practice
+
+When the first winner takes every update, train both halves briefly before competition. Alternatively,
+disadvantage frequent winners and guarantee practice for an idle half.
+
+Immediate competition starved one half [V201]. Fatigue alone failed and a joint start separated the roles before
+forecasts were reliable [V202]. With 500 shared batches and longer practice, error routing passed all eight
+comparisons with labeled routing in a two-seed pilot [V203].
+
+### Local loss weighting
+
+When models excel in different regions, give each model more training weight on patches where it predicts best.
+Keep the forecast selector fixed and shuffle the weights across patches as a control.
+
+Giving winning tiles three times the weight raised eight-frame ball accuracy to 25.64% versus 23.45% shuffled and
+22.85% uniform [V397]. Training only on winning tiles raised it to 29.80% but cut food accuracy from 20.65% to
+5.44% [V398]. Combining forecasts patch by patch gave no reliable gain on its own [V393] [V395]. *Related* [V396]
+· [V399]
+
+### Sparse updates after competition
+
+When video windows overlap, let predictors compete on completed forecasts. Update the winner once per decision
+and require a clear error reduction before switching who learns.
+
+A group of five pretrained models passed retention and acquisition tests on three recordings by updating every 16
+ticks and switching only for an error reduction over 25%. Updating every tick with that margin failed on all
+three [V387]. Random assignment of the sparse examples failed on the one recording tested [V384]. Another option
+is skipping the next seven overlapping updates after a large training error [V376] [V380]. *Related* [V372] ·
+[V373] · [V375] · [V377] · [V378] · [V379] · [V381] · [V382] · [V383] · [V385]
+
+### Pausing updates after a switch
+
+When training windows overlap a change, keep predicting. Resume training after one specialist has won for a full
+window, resetting the count whenever the choice changes.
+
+After 48,000 ticks, substitution accuracy reached 88.05% with a 31-tick pause, 80.56% with the same number of
+random skips and 77.69% with all updates [V315]. During a 240,000-tick absence, the pause held accuracy at 88.05%
+while continuous updates left 0.98% [V317]. The pause slowed early learning [V316]. A delayed switch can still
+expose the departing specialist. *Related* [V296] · [V297] · [V304] · [V314]
+
+### Delayed confirmation and rollback
+
+When a switch can go unnoticed, train a working copy and save a snapshot every 32 updates. Confirm it only after
+another uninterrupted block, reverting weights, optimizer state and visual keys on a break.
+
+After 19 updates across a switch, delaying confirmation raised substitution accuracy at tick 6,000 from 32.32% to
+89.01% [V328]. Delaying key updates also excluded mixed observations on two recordings [V343]. Saving four
+updates on each of five 96-tick visits changed mean return accuracy by −0.028 percentage points [V366]. Score
+both the working copy and the saved copy. *Related* [V327] · [V333] · [V335] · [V338] · [V344] · [V354] · [V357]
+
+[Back to the problem list](#find-a-tool)
+
+## Capacity and growth
+
+### Pricing a private path
+
+Freeze the original network. Add low-rank updates to its projections and compare with a full copy, a private
+embedding and a smaller independent model. Match exposure and compare both initial acquisition and final cost.
+
+Only one tested path met both quality limits. It added 28.5% more weights against a 10% budget [F27].
+Changing the embedding missed the story target [F28]. Longer practice widened the small path's gap to the
+full copy [F30]. The small standalone model stopped early even after a faster rate cleared its first check
+[F31] [F32]. These are acquisition limits at the tested budgets.
+
+### Starting a second learner from a moving average
+
+While one model learns, keep an exponential average of its weights. At the first confirmed input change,
+give that average its own optimizer. Keep the original optimizer, slow both learners and let them
+[compete for updates](#training-the-best-predictor). Compare the average with its own earlier score as well
+as with the live model. It can already be better before the switch.
+
+- **Pretrained start.** Early detection still left a damaged snapshot [F35]. A 32-update half-life protected
+  it [F36]. Replacing the spare at every change discarded a needed skill [F37]. The pair could specialize
+  [F45] and kept the first skill through 6,656 updates away [F53].
+- **Random start.** The original slow schedule failed even with the switch supplied [F55]. Learning faster
+  initially helped one order [F58]. With a letter-transition detector, a 0.001 opening rate and 0.0001
+  after splitting, competition saved 0.077–0.102 bits per character over one learner on returns across two
+  shuffled starts and both orders [F64] [F67].
+- **Document order.** The detector took 75 or 83 new excerpts. Increasing the half-life from 32 to 128
+  updates reduced the worst drift of the average itself from 0.12231 to 0.01517 bits per character by then.
+  Waiting until 128 excerpts left three of four slower-average tests above 0.03 [F86]. Retention before
+  the first return improved [F72] [F78] and held with new initial weights on the same documents [F84].
+
+### Checking whether sharing is harmful
+
+Compare a related new source with a conflicting version of the same material. After learning Shakespeare
+and GPT-4 TinyStories, two learners absorbed 6,144 GPT-3.5 story excerpts with at most 0.0075 extra bits
+per character on earlier tests in the first two runs [F68]. Exchanging **a** and **e** sent nearly all
+updates to the same story specialist, yet older story loss rose by 0.496 and 0.400 within 512 excerpts [F74].
+
+A single spike in the best predictor's error also occurred on familiar Shakespeare [F80]. Four consecutive
+high readings caught the a/e change, but only 2/10 other damaging changes at the 0.03 cutoff [F87].
+Per-learner thresholds still missed both i/o cases [F90]. Accumulating smaller surprises caught one at
+eight excerpts. The other order had already triggered on a familiar return [F93]. Keep the full detector
+history when testing false alarms. Check older skills directly or try a [generated test](#self-generated-retention-tests).
+
+### Copying a learner under conflict
+
+At a warning, copy the learner with the lowest total error on the last four excerpts, including its optimizer
+state. Split its forecast weight between parent and copy. Let all three predict and give exact ties to the
+copy during training. In one development case, choosing by four excerpts instead of the last changed the
+copy's share from 8 to 498 of 512 updates [F81] [F82].
+
+| After 512 excerpts with a/e exchanged, four starts | Worst increase on four old tests, bits per character | Updates to the new copy |
+|---|---:|---:|
+| Keep two learners | 0.336–0.496 | — |
+| Copy after five or six excerpts | 0.0013–0.0043 | 498–505 |
+
+The copy took the parent's place along the learning trajectory. Counting them together reproduced the
+two-model assignments and evolving weights at 512. The original remained available to forecast [F85].
+This cost 50% more parameters and forecasts. The second start did not distinguish the two parent selection
+rules. The alarm carried its history, while forecast weights started evenly on entry to the third stream.
+[Watch the same decisions side by side](/home/user/data/research/branch-playback-v1.html).
+
+### Refusing poor matches and reserving a spare
+
+When no stored pattern fits, predict but skip training. Send persistent unfamiliar examples to a spare and leave
+room for variation beyond the first overlapping windows.
+
+Refusal preserved 88.05% letter accuracy but left paddle localization at 1.86% [V320]. Adding a spare preserved
+the letter score and reached 73.34% on the paddle, with zero hits on 1,005 ball forecasts [V321]. A threshold set
+by overlapping examples stopped another spare after 32 updates [V324], and a small tolerance restored learning
+[V325]. *Related* [V318] · [V319] · [V322] · [V323]
+
+### Consistency checks before allocating capacity
+
+Reserve the last slot until 32 rejected inputs cluster at least as tightly as a familiar group, measured by
+averaging unit vectors and taking the length of the result. For motion, compare the largest one-frame jump with
+the average eight-frame change over two consecutive blocks.
+
+After 4,096 shuffled ticks and 6,000 on a new rule, checking agreement raised paired letter accuracy from 5.92%
+to 85.94% [V350]. The letter test blocked all 187 chances to allocate a motion specialist [V352]. The two-block
+check rejected shuffled frames and clips [V359], though even a relaxed version waited 683 ticks after a shuffled
+movie [V362]. *Related* [V347] · [V348] · [V351] · [V353] · [V355] · [V356] · [V358] · [V360] · [V361]
+
+### Recruiting spare predictors
+
+When a new task appears, track who actually gets updates and test each model alone. For pretrained spares, try
+redirecting unusually high errors and lowering the switching threshold for a model with no assignments.
+
+With known episode starts, pretrained spares handled all 480 motion episodes while letter specialists kept 87.06%
+and 88.32% accuracy on one stream [V386]. A randomly initialized newcomer in a separate competition stayed at
+0.60% on balls after a million ticks [V402]. *Related* [V204] · [V205] · [V367] · [V368] · [V369] · [V370] ·
+[V371] · [V374] · [V400] · [V401]
+
+### Separate visual keys for shared weights
+
+When two familiar tasks can use the same weights, keep a separate visual center for each and map both to one
+predictor. If a specialist matches poorly at prediction time, fall back to the familiar predictor.
+
+Separate centers restored motion training on all 12 visits [V329]. With weights unchanged, fallback gained 3.44
+to 7.36 percentage points in mean paired letter accuracy across three schedules [V334]. Moving both skills to a
+frozen reference freed a trainable slot but stopped further learning for those skills [V337]. Synthetic rehearsal
+partly protected motion when its updates were blocked [V331]. *Related* [V326] · [V330] · [V332] · [V336]
+
+### Private parameter vectors and a limited optimizer cache
+
+When full model copies are too costly, share the Transformer matrices and train a private set of one-dimensional
+parameters per specialist. Keep the learned vectors when evicting optimizer histories, and spend the saved space
+on new specialists.
+
+With guarded assignments, 15,808 private values per specialist and ten times the learning rate, mean paired
+accuracy was 86.42% versus 86.43% for three full models. Without the guard, one misrouted episode cut D accuracy
+from 89.66% to 8.64% [V295]. Trading one AdamW history for a new specialist raised paired accuracy on two
+related rules from 5.32% to 88.24% at 6,000 ticks [V363]. With one saved history the seven-world model passed all
+130 checks [V364]. Retune the learning rate when changing the writable subset [V294]. *Related* [V287] · [V339] ·
+[V340] · [V341]
+
+### Learning rate and optimizer state on restart
+
+When copying a related specialist or resuming one without its optimizer history, test its step counter, moving
+averages and learning rate separately. Compare storage policies with the same rate schedule.
+
+Copying weights and the AdamW step counter with zeroed averages scored 80.80% on paired letters at tick 250
+versus 26.41% for weights alone, but all four variants tied by tick 6,000 [V346]. Across 12 visits, using a
+quarter of the usual rate more often raised mean paddle accuracy at exit by 3.46 points. At matched rates, saving
+five histories versus one changed it by −0.29 points [V365]. *Related* [V342] · [V345] · [V349]
+
+### Identity blocks and separate learning rates
+
+To add capacity without changing the starting function, insert residual blocks with zero output projections.
+Verify identical forecasts, then vary the rate on inherited weights and include a small model at the same reduced
+rate.
+
+With or without doubled depth, both models passed 80% at update 12 and first tested below it at update 16 [V414].
+Slowing the inherited weights helped [V415].
+The smaller slow control also kept cursor play and learned Discs, yet missed every Breakout ball [V416].
+
+### Width and practice sweeps
+
+To find a minimum useful size, hold board, vision and teaching stream fixed. Test several widths beyond the first
+point where a small model seems unable to learn.
+
+Width 24 went from zero first clicks at 100k demonstrations to 179/180 at one million [V417] [V418]. More
+capacity and practice on routes without detours still left a larger student unable to take tested straight-line
+detours [V435].
+
+[Back to the problem list](#find-a-tool)
+
+## Learning during play
+
+[Cursor game](visual-motor-agent/notes/cursor-game.md)
+
+### Action rendering and confirmation
+
+Make commands easy to read. Replace letters with five command squares, execute the brightest and compare learning
+from the raw prediction with learning from a redrawn confirmation on a real board.
+
+Squares delayed failure after a world switch [V410] [V411]. During self-play, redrawing delayed collapse [V419].
+A tenfold rate reduction from a still-working checkpoint preserved empty-board play for another 100k decisions
+[V420] [V421].
+
+### Frozen player versus live learner
+
+To detect collapse during self-play, compare the same starting checkpoint with updates on and off. Track distinct
+actions, performance on fixed boards and prediction error on the boards actually encountered.
+
+In 12,000 decisions the frozen maze player clicked 718 targets. The learner clicked 172 and chose Up for the last
+9,067 decisions [V463]. A moving teacher brought live clicks to 746 [V464].
+
+### Visit penalties and controlled obstacles
+
+When an agent repeats a failed move, penalize known destinations by a decaying count of visits. Remove the help
+for evaluation. Include harmless obstacles in demonstrations to test distraction separately from detour learning.
+
+With help, success rose from 0.23% to 34.2% of resolved attempts, yet the explorer solved only 1/360 obstacle
+tests alone [V422]. With visible obstacles in demonstrations, the later explorer solved 114/360 alone [V423].
+
+### Temperature and repeat-triggered exploration
+
+When greedy actions trap the agent, sample among command scores. Compare sampling continuously, on repeated
+boards and during evaluation alone. Track both finishes and shortest routes.
+
+Early gains faded in continued learning [V426] [V427]. On 12,000 matched frozen maze trials, temperature 0.05
+finished 10,038 versus 9,805 greedy, but lost shortest finishes on the reserved half [V449]. *Related* [V434]
+
+### Moving teacher for continual learning
+
+Keep a second copy that slowly follows the student’s weights. Penalize disagreement on current observations while
+letting the student choose every move. Compare with a fixed teacher and with no teacher [V429].
+
+After 500k demonstrations and 500k decisions, the student with a gradually introduced penalty retained 176/180
+two-target games versus 3 without a teacher [V432]. It solved all 72 horizontal detours and zero vertical ones.
+Moving a wall one cell changed the result sharply [V433]. *Related* [V430] · [V431]
+
+The proposed [third, slower copy](MASKED_PREDICTION.md#a-student-and-two-teachers) tests whether
+information lost by the first teacher can still reach the student.
+
+### Live exploration versus simulator queries
+
+When successful play rarely encounters failures, try random directions in the live game or request their true
+outcomes on a copy. Keep a fixed test of actions the current policy avoids.
+
+Both student and teacher kept navigating while losing collision accuracy [V465]. At 60k, the student predicted
+200/387 wall outcomes with greedy play, 311 with 5% random moves and 306 with 10% queries on copies [V466]
+[V468]. *Related* [V467]
+
+[Back to the problem list](#find-a-tool)
+
+## Actions and consequences
+
+### Command conditioning
+
+When future camera movements are known, add the ordered motion commands to each corresponding block of video
+tokens. Test opposite plans on identical histories and score each object.
+
+With scripted movements, commands raised food accuracy eight frames ahead from 8.4% to 38.9% [V169]. On Breakout
+the model with commands reached 92.2% on paddles and just 2.63% on balls [V179].
+
+### Moving histories and feedback horizons
+
+Forecast actions from a moving history and compare with the same board held still. Score the first move, whole
+board, command sequence and game played with fresh observations separately.
+
+With history the 100k player clicked 145/180 clear routes versus 74 from still starts [V445]. After maze
+practice, 43/288 eight-move forecasts stayed optimal, while 228/288 games ended in a click with feedback [V448].
+*Related* [V436] · [V447]
+
+### Command and result pairs
+
+To ask what a different action would do, show the command over the old board, then the same command over the
+result. Insert each possible command at the same point. For random wall attempts, supervise the result and
+exclude the command from imitation.
+
+With its own choices the player imagined four correct outcomes on 219/288 mazes, but only 27/288 starts passed
+all five interventions [V452]. More practice raised correct internal wall predictions from 49 to 363 of 387. The
+player could still push repeatedly into a known wall [V453].
+
+### Scripted versus self-chosen paths
+
+To measure how far a dream stays reliable, give models the same scripted actions and count entire paths that stay
+exact. Repeat with their own actions. Include blocked as well as legal moves.
+
+One teacher could reach the goal in imagination on all 288 open mazes. On identical random directions, exact
+32-step runs fell from 214 at 12k decisions to 132 at 60k [V469]. *Related* [V454]
+
+[Back to the problem list](#find-a-tool)
+
+## Planning with imagined outcomes
+
+[Dynamics](visual-motor-agent/dev/navlatent.py) · [Cost model](visual-motor-agent/dev/navvalue.py) · [Search](visual-motor-agent/dev/navplan.py)
+
+### Vetoes and branch scoring
+
+To filter unsafe proposals, simulate the preferred move, all alternatives or several steps from each. Rank by
+predicted movement or a learned score. Count stalls, unsuccessful clicks and shortest finishes alongside solves.
+
+Checking all five removed blocked actions yet left three timeouts [V460]. Longer hand-scored branches lost solves
+[V461]. A learned four-step score restored four solves but made 92 unsuccessful clicks [V462]. *Related* [V459]
+
+### Dream reliability and lessons
+
+Before using imagined paths as labels, test the teacher on its preferred routes and on supplied alternatives from
+mid-game histories. Screen paths for readable states. Teach the first move and audit whether it improves on the
+student.
+
+Five accepted arrivals were false in [V470]. In [V471], all 714 selected lessons reached the target, yet the
+student already chose an optimal first move on 712. It gained six shortest finishes and lost 18 correct wall
+forecasts.
+
+### Action-conditioned latent dynamics
+
+For longer imagination, encode the board once. A residual convolutional model takes the current code and a
+direction and predicts a change in the code. Feed the next code back directly.
+
+The model kept 860/864 scripted 32-move paths exact [V473]. Walls stayed fixed and the test omitted clicks,
+resets and choosing actions.
+
+### Moving targets for latent prediction
+
+To adapt the representation to movement, train the encoder's last projection with the dynamics model. Use a
+second projection to encode future states without gradients. After each update, move it 0.5% toward the live
+weights. This is the JEPA-inspired variant tested in [V476].
+
+The same number of scripted paths stayed exact. After fitting a new cost head, search gained ten solves overall.
+The comparison changed both the trainable projection and how the targets were generated, so it cannot isolate
+the effect of averaging the weights [V476].
+
+For spatial masking, compare [pixel and feature targets](MASKED_PREDICTION.md#pixels-representations-and-sorting).
+Check separately whether similar patches end up near each other in the learned representation.
+
+### Learned cost to go
+
+To rank partial paths, train a head on shortest remaining distances supplied by a solver. Test it first on real
+legal successors so transition errors cannot explain bad rankings.
+
+Optimal choices rose from 55.7% with visual code distance and 67.3% with Manhattan distance [V472] to 89.0% with
+the learned score [V474]. This comparison supplied correct next states and legal moves.
+
+### Receding-horizon search
+
+Score all 256 four-move sequences. Prefer an early predicted arrival, otherwise minimize estimated remaining
+cost. Execute one move and replan from the real board. Audit predicted arrivals afterward in the simulator.
+
+With Click supplied, four moves solved 83/288 versus 66 for one. Every timeout repeated a state [V475]. Updating
+the last visual projection and refitting the cost head raised solves to 93 in one run, gaining 46 and losing 36
+on matched starts [V476].
+
+[Back to the problem list](#find-a-tool)
+
+## Changing the controls
+
+### Context-dependent command adapter
+
+When the controls change but movement physics stays fixed, keep the movement predictor frozen. Let five lamps
+adjust a four-by-four identity mapping from attempted directions to effects. Train only the 80 adjustment
+weights.
+
+Training the whole movement predictor erased the old horizontal mapping even with frozen vision [V477]. The
+adapter kept both mappings on 14,015/14,032 conflicts with the original lamp design [V478]. Equal brightness
+exposed a shortcut [V479].
+
+### Matched cues and centering
+
+To check whether the model uses the lamp pattern, match total brightness across modes. Subtract each board’s mean
+lamp level in the adapter only. Test both conflicting rules on the same board and track winning margins.
+
+Joint accuracy rose from zero [V479] to 99.81% [V480], yet navigation solved just 45/288 original and 34/288
+reversed mazes. After a second reversal the adapter got both outcomes right on 28,082/28,118 conflicts without
+replay [V481]. The older rule’s margins shrank after this one switch.
+
+[Back to the problem list](#find-a-tool)
+
+## Research priorities
+
+The [reusable predictors plan](REUSABLE_PREDICTORS.md) sets the order and describes how to judge each test.
+
+1. [Temporary branching](REUSABLE_PREDICTORS.md#1-temporary-branching) combines [copying](#copying-a-learner-under-conflict)
+   with [self-generated examinations](#self-generated-retention-tests). Compare periodic trials with surprise
+   triggers and measure the parent's contribution at 16, 32, 64 and 128 updates [F82] [F85] [F87] [F94] [F95].
+2. [Smallest necessary branch](REUSABLE_PREDICTORS.md#2-smallest-necessary-branch) compares an interface,
+   private vectors, a layer and a whole predictor on the same conflicts [V481] [V295] [F27].
+3. [Learned connections](REUSABLE_PREDICTORS.md#3-learned-connections) combine the [rotating challenger](#slow-votes-and-fast-warnings)
+   and [background comparison](#rejecting-links-explained-by-shared-activity). Test prediction against fixed
+   and shuffled wiring at equal cost [C31] [S33].
+4. [Recursive composition](REUSABLE_PREDICTORS.md#4-recursive-composition) tests whether learned operations
+   can solve unfamiliar combinations while their weights stay frozen [C6] [C7].
+
+### Other open questions
+
+**Which parent updates can we skip?** Spend the [one-in-four budget](#skipping-wins-by-an-established-learner)
+on wins where the parent's error is unusually high for that learner [F89] [F91] [F92]. Compare with periodic
+and random timing. Measure elapsed time, loss before each update by source and the absent skill before it
+returns. Reject savings that come at the expense of the returning skill.
+
+Use this space for ideas before choosing an experiment. A useful proposal names a failure, links the tools to combine
+and identifies the smallest comparison that would change our minds.
+
+| Problem or observation | Tools to combine or missing capability | Simplest control | What result would change the decision? |
+|---|---|---|---|
+| [Can a learned fingerprint survive a change of winners?](CORTICAL_COLUMNS.md#the-missing-test) | Local competition, recovery after use and a readout of the group | Hold input and learned weights fixed. Compare with fatigue disabled. | Rested alternatives take over without losing accuracy, and the original winners return more often after rest. |
+| [Does timing teach the sorter which inputs belong together?](THALAMUS.md#swap-the-partners) | Activity histories, learned neighborhoods and delayed feedback | Change which channels fire together while preserving firing rates. Compare with an unchanged pairing. | New partners become neighbors, untouched pairs stay stable and the change persists when inputs are probed separately. |
+| [Can an expectation help with weak evidence and yield to strong evidence?](IMAGERY.md#one-scene-with-different-expectations) | Separate word and vision inputs, a learned state and a visual readout | Hold the image fixed. Change the cue and interrupt feedback to vision. | A matching cue helps with obscured objects, a clear contradiction overrides it, and the effect can be traced to a specific pathway. |
+| [What does reward add to local competition?](LOCAL_LEARNING.md#same-inputs-opposite-rewards) | Local competition, recent activity at each connection and delayed food signals | Give two copies the same cues and actions with opposite rewarded choices. Shuffle the reward timing in a control. | The two copies learn opposite choices on new examples and lose that advantage when rewards are shuffled. |
+| [Can three models teach one another to hear, speak and answer?](COMMUNICATION.md#three-transformers-and-a-spoken-answer) | Parallel training, a small spoken vocabulary and peer distillation | Give the same examples and updates without peer teaching. Test with unfamiliar voices and an independent listener. | Each model improves when tested alone, and the spoken answer survives a change of listener. |
+| [Can two models invent useful questions and answers?](COMMUNICATION.md#two-transformers-and-two-symbols) | Extend the one-way symbol test [C20] [C21] with a return message and private inputs. | Replace each message independently while keeping the rest of the trial fixed. | Performance exceeds the one-way limit and changing either message changes the choice as predicted. |
+| [Can connections earn protection?](TRANSFORMER_PLANE.md#first-test-of-protection) | Past sensitivity and smaller updates to selected weights | Shuffle protection within each matrix and match overall update size with a uniform slowdown. | Preserve more A at equal D accuracy without losing Discs. |
+| [Can a reader recover an old skill from earlier layers?](TRANSFORMER_PLANE.md#did-the-model-forget-or-did-it-stop-reading-the-right-place) | Frozen predictor, parallel branches and attention across depth | Compare with reading only the last layer. Swap earlier activations between histories. | Joint accuracy improves and the answer follows the swapped history on conflicts. |
+| [Can one Transformer restore another's missing information?](MASKED_PREDICTION.md#restoring-a-missing-region-from-another-models-tokens) | Private views, a discrete message and masked prediction | Swap messages between otherwise identical boards. | The predicted move changes only when the hidden square in the requested direction changes. |
+| [Does a second teacher preserve rare skills?](MASKED_PREDICTION.md#does-the-extra-teacher-help-the-student) | Two rates of weight averaging and prediction targets | Give the student one slower teacher at equal total penalty. | The student alone retains more wall stops while learning a new rule equally quickly. |
+| [Can restoring a patch select a specialist?](MASKED_PREDICTION.md#choosing-a-transformer-by-reconstruction-error) | First verify both visual models with overlapping brightness and consistent CPU and GPU outputs [V484] [V485]. | Compare masked reconstruction with selection by recent forecast error and by brightness alone. | Better forecasts immediately after switches when brightness gives no clue. |
+| [Can the same cells still use two conflicting rules under noisy timing?](BRANCHING.md#start-with-two-neighbors) | Extend the cue-order test [C17] [C18] [C19] to unfamiliar timings and misleading cues. | Swap the cue trace between histories with identical endings. | Predictions reverse correctly and the first rule survives learning the second. |
+| [Can an older branch remain useful?](BRANCHING.md#how-slow-is-a-year) | Slow transfer as a branch gains experience [F86]. | Match cumulative averaging with a fixed half-life across several delays. | Older skills survive longer while new branches acquire unfamiliar skills just as quickly. |
+| [Can a longer context protect endings shared by two sources?](BRANCHING.md#from-200-experts-to-20000) | Route by earlier context when the last four characters collide [F42] [F62]. | Keep the same experts and compare with fixed routing in both training orders. | Lower Shakespeare loss on shared endings at matched TinyStories performance and routing cost. |
+
+## Coverage
+
+As of 2026-12-27 the toolbox links all **645 numbered reports**. The 100 recent records include replications,
+diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
+used open tests and left the closed exam sealed.
+
+| Series | Reports | December 27 additions | Numbering |
+|---|---:|---|---|
+| Sorting | 34 | [S29]–[S35] | Skips 00024 |
+| Columns | 31 | [C17]–[C31] | Includes the earlier [C1]–[C16] baselines |
+| LLM fundamentals | 96 | [F22]–[F95] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
+| Visual motor | 484 | [V482]–[V485] | Skips 00048 |
+
+A link under *Related* points to a variant, baseline, diagnostic or implementation in the same family. Some earlier
+reports describe setup or partial results. Follow the report for status, exact comparisons and reproduction instructions.
+To extend the catalog, update the relevant technique, cite the report in that entry and add its reference
+at the end of this file. For frequently reused methods, [record verified code and constraints](research_tools/README.md#maintaining-the-index).
+Run `./research check` after editing.
+
+[S1]: thalamus-sorter/00001-greedy-drift-gpu-grid-search/README.md
+[S2]: thalamus-sorter/00002-continuous-position-drift/README.md
+[S3]: thalamus-sorter/00003-layernorm-embeddings/README.md
+[S4]: thalamus-sorter/00004-temporal-correlation/README.md
+[S5]: thalamus-sorter/00005-word2vec-drift/README.md
+[S6]: thalamus-sorter/00006-3d-reconstruction/README.md
+[S7]: thalamus-sorter/00007-skipgram-reference/README.md
+[S8]: thalamus-sorter/00008-async-display/README.md
+[S9]: thalamus-sorter/00009-correlation-sampling/README.md
+[S10]: thalamus-sorter/00010-image-saccades/README.md
+[S11]: thalamus-sorter/00011-variance-weighting/README.md
+[S12]: thalamus-sorter/00012-scale-160/README.md
+[S13]: thalamus-sorter/00013-rgb-grayscale/README.md
+[S14]: thalamus-sorter/00014-knn-convergence/README.md
+[S15]: thalamus-sorter/00015-knn-stability/README.md
+[S16]: thalamus-sorter/00016-knn-hierarchy/README.md
+[S17]: thalamus-sorter/00017-live-clustering/README.md
+[S18]: thalamus-sorter/00018-cluster-neuron-stability/README.md
+[S19]: thalamus-sorter/00019-cluster-signal-rendering/README.md
+[S20]: thalamus-sorter/00020-column-wiring/README.md
+[S21]: thalamus-sorter/00021-closing-the-loop/README.md
+[S22]: thalamus-sorter/00022-lateral-connections/README.md
+[S23]: thalamus-sorter/00023-hierarchy/README.md
+[S25]: thalamus-sorter/00025-patch-column-diagnostic/README.md
+[S26]: thalamus-sorter/00026-transformer-columns/README.md
+[S27]: thalamus-sorter/00027-homeostatic-fatigue-column/README.md
+[S28]: thalamus-sorter/00028-codes-on-the-plane/README.md
+[S29]: thalamus-sorter/00029-hidden-neighbors/README.md
+[S30]: thalamus-sorter/00030-unknown-timing/README.md
+[S31]: thalamus-sorter/00031-slow-decoys/README.md
+[S32]: thalamus-sorter/00032-refuse-links/README.md
+[S33]: thalamus-sorter/00033-discount-activity/README.md
+[S34]: thalamus-sorter/00034-cue-motion/README.md
+[S35]: thalamus-sorter/00035-hard-motion/README.md
+
+[C1]: column/00001-soft-wta-cell/README.md
+[C2]: column/00002-temporal-context/README.md
+[C3]: column/00003-sqm-benchmark/README.md
+[C4]: column/00004-3d-movement/README.md
+[C5]: column/00005-hierarchy/README.md
+[C6]: column/00006-composition/README.md
+[C7]: column/00007-composition-wiring/README.md
+[C8]: column/00008-catastrophic-forgetting/README.md
+[C9]: column/00009-noise-robustness/README.md
+[C10]: column/00010-dynamic-inputs/README.md
+[C11]: column/00011-performance/README.md
+[C12]: column/00012-streaming-mode/README.md
+[C13]: column/00013-residual-stacking/README.md
+[C14]: column/00014-multiscale-temporal/README.md
+[C15]: column/00015-recurrent-ring/README.md
+[C16]: column/00016-receptive-fields/README.md
+[C17]: column/00017-order-branches/README.md
+[C18]: column/00018-trace-saturation/README.md
+[C19]: column/00019-stable-directions/README.md
+[C20]: column/00020-wall-symbols/README.md
+[C21]: column/00021-wall-credit/README.md
+[C22]: column/00022-cue-branches/README.md
+[C23]: column/00023-find-the-cue/README.md
+[C24]: column/00024-sparse-discovery/README.md
+[C25]: column/00025-noisy-feedback/README.md
+[C26]: column/00026-short-duels/README.md
+[C27]: column/00027-local-agreement/README.md
+[C28]: column/00028-prioritize-challengers/README.md
+[C29]: column/00029-error-reserve/README.md
+[C30]: column/00030-first-conflict/README.md
+[C31]: column/00031-repeated-patches/README.md
+
+[F1]: llm-fundamentals/00001-karpathy-gpt-local/README.md
+[F2]: llm-fundamentals/00002-llama2c-shakespeare/README.md
+[F3]: llm-fundamentals/00003-llmc-full-c/README.md
+[F4]: llm-fundamentals/00004-cuda-probe/README.md
+[F5-CUDA]: llm-fundamentals/00005-from-scratch-cuda/README.md
+[F5-GPU]: llm-fundamentals/00005-small-model-gpu/README.md
+[F6]: llm-fundamentals/00006-tinystories-e2e/README.md
+[F7]: llm-fundamentals/00007-banded-sparsity/README.md
+[F8]: llm-fundamentals/00008-banded-tinystories/README.md
+[F9]: llm-fundamentals/00009-banded-fc-comparison/README.md
+[F10]: llm-fundamentals/00010-delayed-generalization/README.md
+[F11]: llm-fundamentals/00011-sort-layer/README.md
+[F12]: llm-fundamentals/00012-grokking-conditions/README.md
+[F13]: llm-fundamentals/00013-wandb-integration/README.md
+[F14]: llm-fundamentals/00014-sequential-modular-eval/README.md
+[F15]: llm-fundamentals/00015-formal-language-tasks/README.md
+[F16]: llm-fundamentals/00016-held-out-domain-perplexity/README.md
+[F17]: llm-fundamentals/00017-embedding-blend-layer/README.md
+[F18]: llm-fundamentals/00018-hebbian-embedding-pull/README.md
+[F19]: llm-fundamentals/00019-three-way-comparison/README.md
+[F20]: llm-fundamentals/00020-fact-memorization/README.md
+[F21]: llm-fundamentals/00021-fact-retention/README.md
+[F22]: llm-fundamentals/00022-tiny-experts/README.md
+[F23]: llm-fundamentals/00023-wide-bank/README.md
+[F24]: llm-fundamentals/00024-module-cross/README.md
+[F25]: llm-fundamentals/00025-two-paths/README.md
+[F26]: llm-fundamentals/00026-second-seed/README.md
+[F27]: llm-fundamentals/00027-private-path/README.md
+[F28]: llm-fundamentals/00028-private-embedding/README.md
+[F29]: llm-fundamentals/00029-byte-selector/README.md
+[F30]: llm-fundamentals/00030-time-or-size/README.md
+[F31]: llm-fundamentals/00031-small-specialist/README.md
+[F32]: llm-fundamentals/00032-small-rate/README.md
+[F33]: llm-fundamentals/00033-matched-writing/README.md
+[F34]: llm-fundamentals/00034-blocks/README.md
+[F35]: llm-fundamentals/00035-memory-alarm/README.md
+[F36]: llm-fundamentals/00036-average-on-alarm/README.md
+[F37]: llm-fundamentals/00037-second-visit/README.md
+[F38]: llm-fundamentals/00038-learn-where-right/README.md
+[F39]: llm-fundamentals/00039-slow-return/README.md
+[F40]: llm-fundamentals/00040-short-returns/README.md
+[F41]: llm-fundamentals/00041-small-steps/README.md
+[F42]: llm-fundamentals/00042-small-networks/README.md
+[F43]: llm-fundamentals/00043-one-or-two/README.md
+[F44]: llm-fundamentals/00044-route-and-order/README.md
+[F45]: llm-fundamentals/00045-recruit-on-surprise/README.md
+[F46]: llm-fundamentals/00046-endings-in-context/README.md
+[F47]: llm-fundamentals/00047-unbroken-passages/README.md
+[F48]: llm-fundamentals/00048-suffix-tree/README.md
+[F49]: llm-fundamentals/00049-cautious-branches/README.md
+[F50]: llm-fundamentals/00050-new-passages/README.md
+[F51]: llm-fundamentals/00051-retrain-experts/README.md
+[F52]: llm-fundamentals/00052-share-predictions/README.md
+[F53]: llm-fundamentals/00053-long-absence/README.md
+[F54]: llm-fundamentals/00054-tree-after-learning/README.md
+[F55]: llm-fundamentals/00055-cold-start/README.md
+[F56]: llm-fundamentals/00056-prune-counts/README.md
+[F57]: llm-fundamentals/00057-branch-value/README.md
+[F58]: llm-fundamentals/00058-fast-opening/README.md
+[F59]: llm-fundamentals/00059-packed-branches/README.md
+[F60]: llm-fundamentals/00060-transition-alarm/README.md
+[F61]: llm-fundamentals/00061-all-phases/README.md
+[F62]: llm-fundamentals/00062-private-transformers/README.md
+[F63]: llm-fundamentals/00063-longer-comparison/README.md
+[F64]: llm-fundamentals/00064-local-split/README.md
+[F65]: llm-fundamentals/00065-try-the-model/README.md
+[F66]: llm-fundamentals/00066-delayed-check/README.md
+[F67]: llm-fundamentals/00067-second-opening/README.md
+[F68]: llm-fundamentals/00068-third-text/README.md
+[F69]: llm-fundamentals/00069-broad-change/README.md
+[F70]: llm-fundamentals/00070-identical-endings/README.md
+[F71]: llm-fundamentals/00071-persistent-change/README.md
+[F72]: llm-fundamentals/00072-ordered-split/README.md
+[F73]: llm-fundamentals/00073-switching-clocks/README.md
+[F74]: llm-fundamentals/00074-swapped-vowels/README.md
+[F75]: llm-fundamentals/00075-transfer-alarm/README.md
+[F76]: llm-fundamentals/00076-split-trees/README.md
+[F77]: llm-fundamentals/00077-hidden-context/README.md
+[F78]: llm-fundamentals/00078-slower-average/README.md
+[F79]: llm-fundamentals/00079-word-boundaries/README.md
+[F80]: llm-fundamentals/00080-pair-alarm/README.md
+[F81]: llm-fundamentals/00081-third-branch/README.md
+[F82]: llm-fundamentals/00082-copy-window/README.md
+[F83]: llm-fundamentals/00083-within-text/README.md
+[F84]: llm-fundamentals/00084-second-average/README.md
+[F85]: llm-fundamentals/00085-second-window/README.md
+[F86]: llm-fundamentals/00086-average-drift/README.md
+[F87]: llm-fundamentals/00087-smaller-shifts/README.md
+[F88]: llm-fundamentals/00088-context-reset/README.md
+[F89]: llm-fundamentals/00089-parent-returns/README.md
+[F90]: llm-fundamentals/00090-personal-alarm/README.md
+[F91]: llm-fundamentals/00091-quarter-parent/README.md
+[F92]: llm-fundamentals/00092-fresh-returns/README.md
+[F93]: llm-fundamentals/00093-accumulated-error/README.md
+[F94]: llm-fundamentals/00094-dream-check/README.md
+[F95]: llm-fundamentals/00095-dream-order/README.md
+
+[V1]: visual-motor-agent/00001-pixel-agent-and-babbling/README.md
+[V2]: visual-motor-agent/00002-acting-without-reward/README.md
+[V3]: visual-motor-agent/00003-small-targets-drives-coordconv/README.md
+[V4]: visual-motor-agent/00004-learning-from-own-plans/README.md
+[V5]: visual-motor-agent/00005-one-lifetime-online-learning/README.md
+[V6]: visual-motor-agent/00006-basic-next-state-predictor/README.md
+[V7]: visual-motor-agent/00007-salience-gated-memory/README.md
+[V8]: visual-motor-agent/00008-detached-policy-head/README.md
+[V9]: visual-motor-agent/00009-planner-as-teacher/README.md
+[V10]: visual-motor-agent/00010-patch-tokens-and-distractors/README.md
+[V11]: visual-motor-agent/00011-continual-world/README.md
+[V12]: visual-motor-agent/00012-planner-continual-world/README.md
+[V13]: visual-motor-agent/00013-drive-changed-weight/README.md
+[V14]: visual-motor-agent/00014-unified-patch-transformer/README.md
+[V15]: visual-motor-agent/00015-slow-hunger/README.md
+[V16]: visual-motor-agent/00016-target-architecture/README.md
+[V17]: visual-motor-agent/00017-poison-click/README.md
+[V18]: visual-motor-agent/00018-additive-poison-bodies/README.md
+[V19]: visual-motor-agent/00019-universal-model/README.md
+[V20]: visual-motor-agent/00020-gray-texture-dots/README.md
+[V21]: visual-motor-agent/00021-longer-lifetime/README.md
+[V22]: visual-motor-agent/00022-surprise-gated-memory/README.md
+[V23]: visual-motor-agent/00023-instinct-lookahead/README.md
+[V24]: visual-motor-agent/00024-gated-memory-equal-size/README.md
+[V25]: visual-motor-agent/00025-long-life-memory/README.md
+[V26]: visual-motor-agent/00026-text-world/README.md
+[V27]: visual-motor-agent/00027-one-hot-control/README.md
+[V28]: visual-motor-agent/00028-text-data-test/README.md
+[V29]: visual-motor-agent/00029-ablation-ladder/README.md
+[V30]: visual-motor-agent/00030-bin-embedding-input/README.md
+[V31]: visual-motor-agent/00031-long-life-bin-input/README.md
+[V32]: visual-motor-agent/00032-self-forcing/README.md
+[V33]: visual-motor-agent/00033-text-dream/README.md
+[V34]: visual-motor-agent/00034-text-self-forcing/README.md
+[V35]: visual-motor-agent/00035-touch-world/README.md
+[V36]: visual-motor-agent/00036-touch-world-egocentric/README.md
+[V37]: visual-motor-agent/00037-attention-regions/README.md
+[V38]: visual-motor-agent/00038-local-learning-stack/README.md
+[V39]: visual-motor-agent/00039-checker-attention/README.md
+[V40]: visual-motor-agent/00040-hierarchical-attention/README.md
+[V41]: visual-motor-agent/00041-pyramid-attention/README.md
+[V42]: visual-motor-agent/00042-summary-thumbnails/README.md
+[V43]: visual-motor-agent/00043-square-poison/README.md
+[V44]: visual-motor-agent/00044-checker-cells/README.md
+[V45]: visual-motor-agent/00045-slot-positions/README.md
+[V46]: visual-motor-agent/00046-summary-only-text/README.md
+[V47]: visual-motor-agent/00047-pyramid-halves/README.md
+[V49]: visual-motor-agent/00049-separate-halves/README.md
+[V50]: visual-motor-agent/00050-summary-windows/README.md
+[V51]: visual-motor-agent/00051-pieces-one-body/README.md
+[V52]: visual-motor-agent/00052-no-overlap-council/README.md
+[V53]: visual-motor-agent/00053-turn-cost/README.md
+[V54]: visual-motor-agent/00054-age-key-ring/README.md
+[V55]: visual-motor-agent/00055-more-seeds/README.md
+[V56]: visual-motor-agent/00056-thought-world/README.md
+[V57]: visual-motor-agent/00057-delayed-cue/README.md
+[V58]: visual-motor-agent/00058-model-size/README.md
+[V59]: visual-motor-agent/00059-mujoco-car/README.md
+[V60]: visual-motor-agent/00060-dense-car/README.md
+[V61]: visual-motor-agent/00061-slow-tick-car/README.md
+[V62]: visual-motor-agent/00062-forward-car/README.md
+[V63]: visual-motor-agent/00063-selection-rules/README.md
+[V64]: visual-motor-agent/00064-sixteen-pieces/README.md
+[V65]: visual-motor-agent/00065-sixty-four-pieces/README.md
+[V66]: visual-motor-agent/00066-value-channels/README.md
+[V67]: visual-motor-agent/00067-shared-tables/README.md
+[V68]: visual-motor-agent/00068-mimic-text/README.md
+[V69]: visual-motor-agent/00069-long-life-pieces/README.md
+[V70]: visual-motor-agent/00070-two-senses/README.md
+[V71]: visual-motor-agent/00071-hunger-ahead/README.md
+[V72]: visual-motor-agent/00072-big-world/README.md
+[V73]: visual-motor-agent/00073-log-summaries/README.md
+[V74]: visual-motor-agent/00074-clogged-channels/README.md
+[V75]: visual-motor-agent/00075-clogged-acting/README.md
+[V76]: visual-motor-agent/00076-white-noise/README.md
+[V77]: visual-motor-agent/00077-input-noise/README.md
+[V78]: visual-motor-agent/00078-outage/README.md
+[V79]: visual-motor-agent/00079-outage-four/README.md
+[V80]: visual-motor-agent/00080-delayed-copies/README.md
+[V81]: visual-motor-agent/00081-hidden-food/README.md
+[V82]: visual-motor-agent/00082-context-length/README.md
+[V83]: visual-motor-agent/00083-food-hides-gradually/README.md
+[V84]: visual-motor-agent/00084-model-size/README.md
+[V85]: visual-motor-agent/00085-value-bootstrap/README.md
+[V86]: visual-motor-agent/00086-value-depth/README.md
+[V87]: visual-motor-agent/00087-value-refresh/README.md
+[V88]: visual-motor-agent/00088-value-refresh-depth/README.md
+[V89]: visual-motor-agent/00089-value-scale/README.md
+[V90]: visual-motor-agent/00090-big-world-depth/README.md
+[V91]: visual-motor-agent/00091-world-larger-than-view/README.md
+[V92]: visual-motor-agent/00092-context-in-the-window/README.md
+[V93]: visual-motor-agent/00093-state-across-windows/README.md
+[V94]: visual-motor-agent/00094-flexible-layer/README.md
+[V95]: visual-motor-agent/00095-inertia-world/README.md
+[V96]: visual-motor-agent/00096-instinct-horizon/README.md
+[V97]: visual-motor-agent/00097-meal-label/README.md
+[V98]: visual-motor-agent/00098-stored-label/README.md
+[V99]: visual-motor-agent/00099-full-dose/README.md
+[V100]: visual-motor-agent/00100-relabeled-label/README.md
+[V101]: visual-motor-agent/00101-candidate-temperature/README.md
+[V102]: visual-motor-agent/00102-forecast-panels/README.md
+[V103]: visual-motor-agent/00103-breakout/README.md
+[V104]: visual-motor-agent/00104-breakout-bricks/README.md
+[V105]: visual-motor-agent/00105-blind-spot/README.md
+[V106]: visual-motor-agent/00106-blind-spot-teacher/README.md
+[V107]: visual-motor-agent/00107-breakout-paddle-food/README.md
+[V108]: visual-motor-agent/00108-learned-baselines/README.md
+[V109]: visual-motor-agent/00109-breakout-long-life/README.md
+[V110]: visual-motor-agent/00110-replay-ratio/README.md
+[V111]: visual-motor-agent/00111-long-horizon-bricks/README.md
+[V112]: visual-motor-agent/00112-dreamer-short-horizon/README.md
+[V113]: visual-motor-agent/00113-replay-ratio-temp/README.md
+[V114]: visual-motor-agent/00114-dream-lookahead/README.md
+[V115]: visual-motor-agent/00115-policy-gradient-actor/README.md
+[V116]: visual-motor-agent/00116-why-it-misses/README.md
+[V117]: visual-motor-agent/00117-two-worlds/README.md
+[V118]: visual-motor-agent/00118-action-repeat/README.md
+[V119]: visual-motor-agent/00119-watching-worlds/README.md
+[V120]: visual-motor-agent/00120-one-transformer/README.md
+[V121]: visual-motor-agent/00121-self-forcing-watching/README.md
+[V122]: visual-motor-agent/00122-long-lives/README.md
+[V123]: visual-motor-agent/00123-mixed-frames/README.md
+[V124]: visual-motor-agent/00124-mix-shares/README.md
+[V125]: visual-motor-agent/00125-dream-dice/README.md
+[V126]: visual-motor-agent/00126-never-sees/README.md
+[V127]: visual-motor-agent/00127-clock-input/README.md
+[V128]: visual-motor-agent/00128-only-dreams/README.md
+[V129]: visual-motor-agent/00129-few-real-pixels/README.md
+[V130]: visual-motor-agent/00130-fast-weights-blind/README.md
+[V131]: visual-motor-agent/00131-learnable-tokens/README.md
+[V132]: visual-motor-agent/00132-tokens-corrected-once/README.md
+[V133]: visual-motor-agent/00133-predicted-corrections/README.md
+[V134]: visual-motor-agent/00134-frame-codes/README.md
+[V135]: visual-motor-agent/00135-discrete-frame-codes/README.md
+[V136]: visual-motor-agent/00136-rounded-codes-picture-error/README.md
+[V137]: visual-motor-agent/00137-disc-course-precision/README.md
+[V138]: visual-motor-agent/00138-loss-on-dreamed-ticks/README.md
+[V139]: visual-motor-agent/00139-dreamed-ticks-universal/README.md
+[V140]: visual-motor-agent/00140-dream-cnn/README.md
+[V141]: visual-motor-agent/00141-slow-world/README.md
+[V142]: visual-motor-agent/00142-slow-longer-life/README.md
+[V143]: visual-motor-agent/00143-slow-which-window/README.md
+[V144]: visual-motor-agent/00144-slow-transformer-plateau/README.md
+[V145]: visual-motor-agent/00145-slow-transformer-longer/README.md
+[V146]: visual-motor-agent/00146-attention-tube/README.md
+[V147]: visual-motor-agent/00147-movement-tokens/README.md
+[V148]: visual-motor-agent/00148-movement-code-full-speed/README.md
+[V149]: visual-motor-agent/00149-one-net-both-ways/README.md
+[V150]: visual-motor-agent/00150-movement-image/README.md
+[V151]: visual-motor-agent/00151-x-net/README.md
+[V152]: visual-motor-agent/00152-carried-state/README.md
+[V153]: visual-motor-agent/00153-variety-of-discs/README.md
+[V154]: visual-motor-agent/00154-frames-at-once/README.md
+[V155]: visual-motor-agent/00155-block-at-equal-time/README.md
+[V156]: visual-motor-agent/00156-video-prediction/README.md
+[V157]: visual-motor-agent/00157-one-frame-joint/README.md
+[V158]: visual-motor-agent/00158-eight-frame-joint/README.md
+[V159]: visual-motor-agent/00159-long-clips/README.md
+[V160]: visual-motor-agent/00160-two-blocks/README.md
+[V161]: visual-motor-agent/00161-forecast-length/README.md
+[V162]: visual-motor-agent/00162-iterative-refinement/README.md
+[V163]: visual-motor-agent/00163-second-decoder/README.md
+[V164]: visual-motor-agent/00164-pretrain/README.md
+[V165]: visual-motor-agent/00165-progressive/README.md
+[V166]: visual-motor-agent/00166-spatial-compression/README.md
+[V167]: visual-motor-agent/00167-input-regularization/README.md
+[V168]: visual-motor-agent/00168-persistent-tokens/README.md
+[V169]: visual-motor-agent/00169-camera-input/README.md
+[V170]: visual-motor-agent/00170-two-worlds/README.md
+[V171]: visual-motor-agent/00171-court-length/README.md
+[V172]: visual-motor-agent/00172-court-refinement/README.md
+[V173]: visual-motor-agent/00173-court-decoder/README.md
+[V174]: visual-motor-agent/00174-court-pretrain/README.md
+[V175]: visual-motor-agent/00175-court-feedback/README.md
+[V176]: visual-motor-agent/00176-court-grid/README.md
+[V177]: visual-motor-agent/00177-court-regularization/README.md
+[V178]: visual-motor-agent/00178-court-memory/README.md
+[V179]: visual-motor-agent/00179-court-camera/README.md
+[V180]: visual-motor-agent/00180-long-mask/README.md
+[V181]: visual-motor-agent/00181-mask-refine/README.md
+[V182]: visual-motor-agent/00182-drift/README.md
+[V183]: visual-motor-agent/00183-consistency/README.md
+[V184]: visual-motor-agent/00184-dual-rate/README.md
+[V185]: visual-motor-agent/00185-memory-roll/README.md
+[V186]: visual-motor-agent/00186-shared-mask/README.md
+[V187]: visual-motor-agent/00187-rehearsal/README.md
+[V188]: visual-motor-agent/00188-history/README.md
+[V189]: visual-motor-agent/00189-futures/README.md
+[V190]: visual-motor-agent/00190-fast-consolidation/README.md
+[V191]: visual-motor-agent/00191-gate/README.md
+[V192]: visual-motor-agent/00192-switch-gate/README.md
+[V193]: visual-motor-agent/00193-cadence/README.md
+[V194]: visual-motor-agent/00194-parts/README.md
+[V195]: visual-motor-agent/00195-compressed/README.md
+[V196]: visual-motor-agent/00196-returns/README.md
+[V197]: visual-motor-agent/00197-fixed-mask/README.md
+[V198]: visual-motor-agent/00198-alternating-mask/README.md
+[V199]: visual-motor-agent/00199-routed-mask/README.md
+[V200]: visual-motor-agent/00200-automatic-mask/README.md
+[V201]: visual-motor-agent/00201-learning-mask/README.md
+[V202]: visual-motor-agent/00202-energy/README.md
+[V203]: visual-motor-agent/00203-joint-long/README.md
+[V204]: visual-motor-agent/00204-recruit/README.md
+[V205]: visual-motor-agent/00205-spare/README.md
+[V206]: visual-motor-agent/00206-sparse-routing/README.md
+[V207]: visual-motor-agent/00207-composite/README.md
+[V208]: visual-motor-agent/00208-motion/README.md
+[V209]: visual-motor-agent/00209-cooperation/README.md
+[V210]: visual-motor-agent/00210-shuffle/README.md
+[V211]: visual-motor-agent/00211-correction/README.md
+[V212]: visual-motor-agent/00212-latest/README.md
+[V213]: visual-motor-agent/00213-slow/README.md
+[V214]: visual-motor-agent/00214-twenty/README.md
+[V215]: visual-motor-agent/00215-random/README.md
+[V216]: visual-motor-agent/00216-long-bank/README.md
+[V217]: visual-motor-agent/00217-clock/README.md
+[V218]: visual-motor-agent/00218-challenge/README.md
+[V219]: visual-motor-agent/00219-print/README.md
+[V220]: visual-motor-agent/00220-pages/README.md
+[V221]: visual-motor-agent/00221-width/README.md
+[V222]: visual-motor-agent/00222-duration/README.md
+[V223]: visual-motor-agent/00223-four/README.md
+[V224]: visual-motor-agent/00224-folio/README.md
+[V225]: visual-motor-agent/00225-hold/README.md
+[V226]: visual-motor-agent/00226-shift/README.md
+[V227]: visual-motor-agent/00227-symbols/README.md
+[V228]: visual-motor-agent/00228-reverse/README.md
+[V229]: visual-motor-agent/00229-alternate/README.md
+[V230]: visual-motor-agent/00230-long-alternation/README.md
+[V231]: visual-motor-agent/00231-interleave/README.md
+[V232]: visual-motor-agent/00232-gap-480k/README.md
+[V233]: visual-motor-agent/00233-gap-192k/README.md
+[V234]: visual-motor-agent/00234-visits-4000/README.md
+[V235]: visual-motor-agent/00235-visits-24000/README.md
+[V236]: visual-motor-agent/00236-irregular/README.md
+[V237]: visual-motor-agent/00237-memory/README.md
+[V238]: visual-motor-agent/00238-extended-ordinary/README.md
+[V239]: visual-motor-agent/00239-extended-consolidating/README.md
+[V240]: visual-motor-agent/00240-substitution/README.md
+[V241]: visual-motor-agent/00241-discs/README.md
+[V242]: visual-motor-agent/00242-recall/README.md
+[V243]: visual-motor-agent/00243-reverse-gap/README.md
+[V244]: visual-motor-agent/00244-reminders/README.md
+[V245]: visual-motor-agent/00245-restore/README.md
+[V246]: visual-motor-agent/00246-replay/README.md
+[V247]: visual-motor-agent/00247-consolidate/README.md
+[V248]: visual-motor-agent/00248-long-gap/README.md
+[V249]: visual-motor-agent/00249-quarter/README.md
+[V250]: visual-motor-agent/00250-third-rule/README.md
+[V251]: visual-motor-agent/00251-dual-replay/README.md
+[V252]: visual-motor-agent/00252-long-dual/README.md
+[V253]: visual-motor-agent/00253-rehearse/README.md
+[V254]: visual-motor-agent/00254-quarter-replay/README.md
+[V255]: visual-motor-agent/00255-adaptive/README.md
+[V256]: visual-motor-agent/00256-long-replay/README.md
+[V257]: visual-motor-agent/00257-recovery/README.md
+[V258]: visual-motor-agent/00258-no-replay/README.md
+[V259]: visual-motor-agent/00259-half-replay/README.md
+[V260]: visual-motor-agent/00260-eighth/README.md
+[V261]: visual-motor-agent/00261-fourth/README.md
+[V262]: visual-motor-agent/00262-dream/README.md
+[V263]: visual-motor-agent/00263-fragments/README.md
+[V264]: visual-motor-agent/00264-routing/README.md
+[V265]: visual-motor-agent/00265-priming/README.md
+[V266]: visual-motor-agent/00266-loop/README.md
+[V267]: visual-motor-agent/00267-reserve/README.md
+[V268]: visual-motor-agent/00268-reset/README.md
+[V269]: visual-motor-agent/00269-start/README.md
+[V270]: visual-motor-agent/00270-stream/README.md
+[V271]: visual-motor-agent/00271-hidden/README.md
+[V272]: visual-motor-agent/00272-confirm/README.md
+[V273]: visual-motor-agent/00273-bursts/README.md
+[V274]: visual-motor-agent/00274-band/README.md
+[V275]: visual-motor-agent/00275-three/README.md
+[V276]: visual-motor-agent/00276-draws/README.md
+[V277]: visual-motor-agent/00277-persistence/README.md
+[V278]: visual-motor-agent/00278-provisional/README.md
+[V279]: visual-motor-agent/00279-suffix/README.md
+[V280]: visual-motor-agent/00280-assignment/README.md
+[V281]: visual-motor-agent/00281-third-copy/README.md
+[V282]: visual-motor-agent/00282-crossing/README.md
+[V283]: visual-motor-agent/00283-alignment/README.md
+[V284]: visual-motor-agent/00284-midpoint/README.md
+[V285]: visual-motor-agent/00285-margin/README.md
+[V286]: visual-motor-agent/00286-events/README.md
+[V287]: visual-motor-agent/00287-vectors/README.md
+[V288]: visual-motor-agent/00288-interval/README.md
+[V289]: visual-motor-agent/00289-keys/README.md
+[V290]: visual-motor-agent/00290-spread/README.md
+[V291]: visual-motor-agent/00291-writers/README.md
+[V292]: visual-motor-agent/00292-centering/README.md
+[V293]: visual-motor-agent/00293-surprise/README.md
+[V294]: visual-motor-agent/00294-rates/README.md
+[V295]: visual-motor-agent/00295-packed/README.md
+[V296]: visual-motor-agent/00296-handoffs/README.md
+[V297]: visual-motor-agent/00297-transitions/README.md
+[V298]: visual-motor-agent/00298-radius/README.md
+[V299]: visual-motor-agent/00299-familiarity/README.md
+[V300]: visual-motor-agent/00300-envelope/README.md
+[V301]: visual-motor-agent/00301-window/README.md
+[V302]: visual-motor-agent/00302-reorder/README.md
+[V303]: visual-motor-agent/00303-consensus/README.md
+[V304]: visual-motor-agent/00304-reassign/README.md
+[V305]: visual-motor-agent/00305-tempo/README.md
+[V306]: visual-motor-agent/00306-unbroken/README.md
+[V307]: visual-motor-agent/00307-patience/README.md
+[V308]: visual-motor-agent/00308-probation/README.md
+[V309]: visual-motor-agent/00309-entry/README.md
+[V310]: visual-motor-agent/00310-ongoing/README.md
+[V311]: visual-motor-agent/00311-retime/README.md
+[V312]: visual-motor-agent/00312-aligned/README.md
+[V313]: visual-motor-agent/00313-drift/README.md
+[V314]: visual-motor-agent/00314-selective/README.md
+[V315]: visual-motor-agent/00315-steady/README.md
+[V316]: visual-motor-agent/00316-second-stream/README.md
+[V317]: visual-motor-agent/00317-absence/README.md
+[V318]: visual-motor-agent/00318-competition/README.md
+[V319]: visual-motor-agent/00319-breakout/README.md
+[V320]: visual-motor-agent/00320-veto/README.md
+[V321]: visual-motor-agent/00321-vacant/README.md
+[V322]: visual-motor-agent/00322-synapse/README.md
+[V323]: visual-motor-agent/00323-bound/README.md
+[V324]: visual-motor-agent/00324-reserve/README.md
+[V325]: visual-motor-agent/00325-tolerance/README.md
+[V326]: visual-motor-agent/00326-retire/README.md
+[V327]: visual-motor-agent/00327-return/README.md
+[V328]: visual-motor-agent/00328-buffer/README.md
+[V329]: visual-motor-agent/00329-twokeys/README.md
+[V330]: visual-motor-agent/00330-contest/README.md
+[V331]: visual-motor-agent/00331-distill/README.md
+[V332]: visual-motor-agent/00332-fresh/README.md
+[V333]: visual-motor-agent/00333-interleave/README.md
+[V334]: visual-motor-agent/00334-radiusread/README.md
+[V335]: visual-motor-agent/00335-offset/README.md
+[V336]: visual-motor-agent/00336-cede/README.md
+[V337]: visual-motor-agent/00337-relative/README.md
+[V338]: visual-motor-agent/00338-circuit/README.md
+[V339]: visual-motor-agent/00339-nearby/README.md
+[V340]: visual-motor-agent/00340-repack/README.md
+[V341]: visual-motor-agent/00341-resident/README.md
+[V342]: visual-motor-agent/00342-inherit/README.md
+[V343]: visual-motor-agent/00343-guard/README.md
+[V344]: visual-motor-agent/00344-intact/README.md
+[V345]: visual-motor-agent/00345-temper/README.md
+[V346]: visual-motor-agent/00346-moments/README.md
+[V347]: visual-motor-agent/00347-decoy/README.md
+[V348]: visual-motor-agent/00348-cohere/README.md
+[V349]: visual-motor-agent/00349-uneven/README.md
+[V350]: visual-motor-agent/00350-shuffles/README.md
+[V351]: visual-motor-agent/00351-journey/README.md
+[V352]: visual-motor-agent/00352-motiongate/README.md
+[V353]: visual-motor-agent/00353-isolate/README.md
+[V354]: visual-motor-agent/00354-shortstay/README.md
+[V355]: visual-motor-agent/00355-scramble/README.md
+[V356]: visual-motor-agent/00356-smooth/README.md
+[V357]: visual-motor-agent/00357-presplit/README.md
+[V358]: visual-motor-agent/00358-peak/README.md
+[V359]: visual-motor-agent/00359-twice/README.md
+[V360]: visual-motor-agent/00360-recover/README.md
+[V361]: visual-motor-agent/00361-arrivals/README.md
+[V362]: visual-motor-agent/00362-sooner/README.md
+[V363]: visual-motor-agent/00363-seventh/README.md
+[V364]: visual-motor-agent/00364-sevenback/README.md
+[V365]: visual-motor-agent/00365-ratepair/README.md
+[V366]: visual-motor-agent/00366-firstfour/README.md
+[V367]: visual-motor-agent/00367-five/README.md
+[V368]: visual-motor-agent/00368-dstart/README.md
+[V369]: visual-motor-agent/00369-threeskills/README.md
+[V370]: visual-motor-agent/00370-fivegap/README.md
+[V371]: visual-motor-agent/00371-distinctfive/README.md
+[V372]: visual-motor-agent/00372-livefive/README.md
+[V373]: visual-motor-agent/00373-liveagain/README.md
+[V374]: visual-motor-agent/00374-alarmgap/README.md
+[V375]: visual-motor-agent/00375-livepause/README.md
+[V376]: visual-motor-agent/00376-livecool/README.md
+[V377]: visual-motor-agent/00377-liveonce/README.md
+[V378]: visual-motor-agent/00378-blindfive/README.md
+[V379]: visual-motor-agent/00379-coolagain/README.md
+[V380]: visual-motor-agent/00380-freshfive/README.md
+[V381]: visual-motor-agent/00381-onceagain/README.md
+[V382]: visual-motor-agent/00382-lateonce/README.md
+[V383]: visual-motor-agent/00383-oncefresh/README.md
+[V384]: visual-motor-agent/00384-blindonce/README.md
+[V385]: visual-motor-agent/00385-strideeight/README.md
+[V386]: visual-motor-agent/00386-sparegap/README.md
+[V387]: visual-motor-agent/00387-fiveatlas/README.md
+[V388]: visual-motor-agent/00388-readfive/README.md
+[V389]: visual-motor-agent/00389-livecost/README.md
+[V390]: visual-motor-agent/00390-lagfive/README.md
+[V391]: visual-motor-agent/00391-tencontest/README.md
+[V392]: visual-motor-agent/00392-cliptime/README.md
+[V393]: visual-motor-agent/00393-patchvote/README.md
+[V394]: visual-motor-agent/00394-motiontime/README.md
+[V395]: visual-motor-agent/00395-driftmap/README.md
+[V396]: visual-motor-agent/00396-patchlearn/README.md
+[V397]: visual-motor-agent/00397-tilemix/README.md
+[V398]: visual-motor-agent/00398-tileratio/README.md
+[V399]: visual-motor-agent/00399-tilelife/README.md
+[V400]: visual-motor-agent/00400-newcomer/README.md
+[V401]: visual-motor-agent/00401-thirdworld/README.md
+[V402]: visual-motor-agent/00402-longthird/README.md
+[V403]: visual-motor-agent/00403-salience/README.md
+[V404]: visual-motor-agent/00404-ratecontrol/README.md
+[V405]: visual-motor-agent/00405-writebudget/README.md
+[V406]: visual-motor-agent/00406-longabsence/README.md
+[V407]: visual-motor-agent/00407-cursor/README.md
+[V408]: visual-motor-agent/00408-cursor-switch/README.md
+[V409]: visual-motor-agent/00409-cursor-return/README.md
+[V410]: visual-motor-agent/00410-cursor-rates/README.md
+[V411]: visual-motor-agent/00411-cursor-squares/README.md
+[V412]: visual-motor-agent/00412-direction-probe/README.md
+[V413]: visual-motor-agent/00413-direction-center/README.md
+[V414]: visual-motor-agent/00414-double-depth/README.md
+[V415]: visual-motor-agent/00415-growth-rates/README.md
+[V416]: visual-motor-agent/00416-grow-again/README.md
+[V417]: visual-motor-agent/00417-cursor-width/README.md
+[V418]: visual-motor-agent/00418-cursor-million/README.md
+[V419]: visual-motor-agent/00419-self-play/README.md
+[V420]: visual-motor-agent/00420-cursor-loops/README.md
+[V421]: visual-motor-agent/00421-cursor-familiarity/README.md
+[V422]: visual-motor-agent/00422-cursor-obstacles/README.md
+[V423]: visual-motor-agent/00423-visible-practice/README.md
+[V424]: visual-motor-agent/00424-click-boost/README.md
+[V425]: visual-motor-agent/00425-eligibility/README.md
+[V426]: visual-motor-agent/00426-temperature/README.md
+[V427]: visual-motor-agent/00427-on-repeat/README.md
+[V428]: visual-motor-agent/00428-click-dip/README.md
+[V429]: visual-motor-agent/00429-teachers/README.md
+[V430]: visual-motor-agent/00430-mean-penalty/README.md
+[V431]: visual-motor-agent/00431-cold-teachers/README.md
+[V432]: visual-motor-agent/00432-long-teachers/README.md
+[V433]: visual-motor-agent/00433-detour-context/README.md
+[V434]: visual-motor-agent/00434-soft-ramp/README.md
+[V435]: visual-motor-agent/00435-grown-practice/README.md
+[V436]: visual-motor-agent/00436-dream-horizon/README.md
+[V437]: visual-motor-agent/00437-board-vision/README.md
+[V438]: visual-motor-agent/00438-vision-loop/README.md
+[V439]: visual-motor-agent/00439-many-obstacles/README.md
+[V440]: visual-motor-agent/00440-command-texture/README.md
+[V441]: visual-motor-agent/00441-flat-feedback/README.md
+[V442]: visual-motor-agent/00442-two-pass-vision/README.md
+[V443]: visual-motor-agent/00443-pass-depth/README.md
+[V444]: visual-motor-agent/00444-moving-board/README.md
+[V445]: visual-motor-agent/00445-eight-moves/README.md
+[V446]: visual-motor-agent/00446-wan-vision/README.md
+[V447]: visual-motor-agent/00447-frozen-eight/README.md
+[V448]: visual-motor-agent/00448-maze-moves/README.md
+[V449]: visual-motor-agent/00449-maze-temperature/README.md
+[V450]: visual-motor-agent/00450-paired-vision/README.md
+[V451]: visual-motor-agent/00451-paired-vision-tuning/README.md
+[V452]: visual-motor-agent/00452-paired-moves/README.md
+[V453]: visual-motor-agent/00453-wall-moves/README.md
+[V454]: visual-motor-agent/00454-long-dreams/README.md
+[V455]: visual-motor-agent/00455-wan-cursor/README.md
+[V456]: visual-motor-agent/00456-wan-scale/README.md
+[V457]: visual-motor-agent/00457-wan-middle/README.md
+[V458]: visual-motor-agent/00458-wan-discs/README.md
+[V459]: visual-motor-agent/00459-maze-veto/README.md
+[V460]: visual-motor-agent/00460-maze-five/README.md
+[V461]: visual-motor-agent/00461-maze-paths/README.md
+[V462]: visual-motor-agent/00462-maze-value/README.md
+[V463]: visual-motor-agent/00463-live-maze/README.md
+[V464]: visual-motor-agent/00464-maze-teacher/README.md
+[V465]: visual-motor-agent/00465-long-mentor/README.md
+[V466]: visual-motor-agent/00466-random-directions/README.md
+[V467]: visual-motor-agent/00467-board-queries/README.md
+[V468]: visual-motor-agent/00468-double-queries/README.md
+[V469]: visual-motor-agent/00469-dream-reliability/README.md
+[V470]: visual-motor-agent/00470-midgame-dreams/README.md
+[V471]: visual-motor-agent/00471-dream-lessons/README.md
+[V472]: visual-motor-agent/00472-code-distance/README.md
+[V473]: visual-motor-agent/00473-latent-dreams/README.md
+[V474]: visual-motor-agent/00474-route-value/README.md
+[V475]: visual-motor-agent/00475-dream-planner/README.md
+[V476]: visual-motor-agent/00476-moving-target/README.md
+[V477]: visual-motor-agent/00477-control-switch/README.md
+[V478]: visual-motor-agent/00478-command-adapter/README.md
+[V479]: visual-motor-agent/00479-equal-lamps/README.md
+[V480]: visual-motor-agent/00480-centered-lamps/README.md
+[V481]: visual-motor-agent/00481-second-rule/README.md
+[V482]: visual-motor-agent/00482-vision-drift/README.md
+[V483]: visual-motor-agent/00483-slow-vision/README.md
+[V484]: visual-motor-agent/00484-visual-choice/README.md
+[V485]: visual-motor-agent/00485-visual-range/README.md

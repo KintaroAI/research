@@ -2,6 +2,26 @@
 
 Experimental research artifacts for AGI development.
 
+**Current research plan · [A network of reusable predictors](REUSABLE_PREDICTORS.md)**
+
+Can predictors decide when to participate, learn, protect a skill or connect to another predictor? Start with [temporary branching](REUSABLE_PREDICTORS.md#1-temporary-branching), then test smaller branches, learned connections and recursive composition.
+
+The [research toolbox](TOOLBOX.md) groups methods from sorting, columns, LLM fundamentals and visual motor by the problems they solve. Each entry links to experiments and explains where the method helped or failed.
+
+[Search the research](research_tools/README.md) with `./research find "catastrophic forgetting"` or jump to `./research tool temporary-branching`. See the [open questions](OPEN_QUESTIONS.md), [decision history](DECISIONS.md) and [research skills](AGENTS.md#research-workflow).
+
+The [brain map](BRAIN.md) connects research on attention, memory, action and learning to the toolbox. It separates neuroscience findings from model analogies and open questions.
+
+Our working hypotheses explore how [cortical columns](CORTICAL_COLUMNS.md) might compete, how [the thalamus](THALAMUS.md) might group and select signals, and how [imagery and inner speech](IMAGERY.md) could emerge as different systems learn to predict one another. [Local learning](LOCAL_LEARNING.md) asks what information each connection would need to make this work.
+
+[Communication between Transformers](COMMUNICATION.md) proposes two ways to test what models can teach each other, through spoken questions and answers or through tokens whose meanings they learn together.
+
+[Protecting weights and sharing Transformer layers](TRANSFORMER_PLANE.md) asks whether connections can learn to resist change and how parallel branches could read different parts of a common plane of activations.
+
+[Learning from missing information and slower teachers](MASKED_PREDICTION.md) connects masked prediction, communication between models, memory over different timescales and competition by prediction error.
+
+[Branching, local prediction and long memory](BRANCHING.md) connects a [small working example of dynamic programming](column/dev/README.md#neighboring-cells-and-dynamic-programming) with the motivation for [testing 20,000 tiny language experts](TOOLBOX.md#comparing-small-experts-at-a-fixed-active-width).
+
 ## ⚠️ Security Warning
 
 **DO NOT commit API keys, credentials, tokens, or sensitive data to this repository.**
@@ -21,13 +41,30 @@ State as of 2026-12-27. Each topic's README has its own progress table, one row 
 | [column](column/README.md) | Can a small cell learn categories online with local Hebbian rules and no backprop (a cortical minicolumn model)? | 31 (through c/00031) | [c/00031](column/00031-repeated-patches/README.md) · Complete · Both fast warnings recovered in 2–10 updates on fresh seeds versus 46–151 for Votes. Selective protection added 116 acquisition errors. |
 | [llm-fundamentals](llm-fundamentals/README.md) | How do transformer language models work, learned by implementing GPT-2 training in raw CUDA/C? | 96 (through F00095) | [F00095](llm-fundamentals/00095-dream-order/README.md) · Complete · Generated passages caught all eight large losses in both draws. Shuffling the same letters and spaces missed all eight. Smaller losses remain hard to classify. |
 
-Plans: [`RESEARCH_PLAN.md`](RESEARCH_PLAN.md) is the routed-prediction plan of March 2026; its phases have not been run as written. The plan being followed in `visual-motor-agent` is section 13 of its [`ARCHITECTURE.md`](visual-motor-agent/ARCHITECTURE.md); since 2026-11-26 its section 15 comes first: the world model, its dream and its memory, measured by numbers that do not depend on the model's parts; since 2026-12-12 its section 16 is the plan inside that: a state carried between ticks first, then many small predictors (the routed-prediction plan's questions in another order).
+The [reusable predictors plan](REUSABLE_PREDICTORS.md) connects the four topics. The [March 2026 routed prediction plan](RESEARCH_PLAN.md) records the original questions. Its phases have not been run as written. The [visual-motor architecture](visual-motor-agent/ARCHITECTURE.md) keeps its own plan in sections 13, 15 and 16, prioritizing world prediction and memory, then a state carried between ticks and many small predictors.
 
 ## Repository Structure
 
 ```
 research/
 ├── README.md                          # This file
+├── REUSABLE_PREDICTORS.md             # Current research goal, four priorities and where to resume
+├── OPEN_QUESTIONS.md                  # Unresolved tests and proposed controls
+├── DECISIONS.md                       # Evidence behind research choices and when to revisit them
+├── AGENTS.md                          # Getting started and choosing a research skill
+├── .agents/skills/                    # Research workflows
+├── research                           # Read-only search command
+├── research_tools/                    # Index builder, curated method details and checks
+├── TOOLBOX.md                         # Techniques, evidence and open questions by problem
+├── BRAIN.md                           # Brain circuits, learning mechanisms and model analogies
+├── CORTICAL_COLUMNS.md                # Working hypothesis about competition, fatigue and recovery
+├── THALAMUS.md                        # Working hypothesis about correlated activity and cortical feedback
+├── IMAGERY.md                         # Working hypothesis about perception, imagery and inner speech
+├── LOCAL_LEARNING.md                  # Working hypothesis about local plasticity, competition and reward
+├── COMMUNICATION.md                   # Proposed tests of speech and learned messages between Transformers
+├── TRANSFORMER_PLANE.md               # Weight protection and attention across layers and branches
+├── MASKED_PREDICTION.md               # Missing tokens, slower teachers and competition by reconstruction error
+├── BRANCHING.md                       # Neighboring cells, branch lifetimes and tiny language experts
 ├── CLAUDE.md                          # Guidance for Claude Code: state of the repository, conventions, doc upkeep
 ├── RESEARCH_PLAN.md                   # The routed-prediction plan (March 2026)
 ├── visual_motor_learning_*.md         # The starting plans of visual-motor-agent

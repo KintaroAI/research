@@ -1,0 +1,164 @@
+# A network of reusable predictors
+
+**Research plan · 27 December 2026** · [Toolbox](TOOLBOX.md) · [Branching](BRANCHING.md) · [Earlier routed prediction plan](RESEARCH_PLAN.md)
+
+> Can a network of predictors learn continuously if each predictor can decide when to participate,
+> when to learn, when to preserve an existing computation and which other predictors to connect to?
+
+**The goal is cumulative learning.** Given a continuous stream of experience, the network should discover
+useful computations, keep them available and combine them to solve unfamiliar problems. It should add capacity
+when sharing causes damage and release capacity when the extra computation stops helping. Ultimately it should
+do this without task names, announced switches or a human specifying how to divide up the problem.
+
+**Where to resume.** [F94](llm-fundamentals/00094-dream-check/README.md) detected severe damage at 512
+updates. The [early test](OPEN_QUESTIONS.md#can-a-generated-examination-identify-a-useful-parent-early)
+is still open. Prepare the [temporary branching comparison](#1-temporary-branching) at 16, 32, 64 and 128 updates.
+Include the [periodic control](DECISIONS.md#test-temporary-branches-on-a-schedule-as-well-as-on-surprise).
+Start with `./research tool temporary-branching` and `./research code "self-generated retention"`.
+Check the two- and three-predictor scoring paths before training.
+
+| In order | Decision to learn | What would count as progress |
+|---|---|---|
+| [1. Temporary branching](#1-temporary-branching) | When is a skill worth protecting? | Keep useful parents, learn the new stream and release unnecessary copies. |
+| [2. Smallest necessary branch](#2-smallest-necessary-branch) | How much has to change? | Match a full copy's acquisition and retention with fewer private parameters. |
+| [3. Learned connections](#3-learned-connections) | Who should exchange information? | Improve downstream predictions over fixed and shuffled wiring at equal cost. |
+| [4. Recursive composition](#4-recursive-composition) | Can a learned combination become a reusable skill? | Solve unfamiliar combinations while the constituent skills stay frozen. |
+
+## Independent decisions inside a predictor
+
+A predictor might be a local cell, a layer, a whole Transformer or a group of predictors with a common
+interface. Start with the smallest unit on which a question can be answered. A predictor should be able to
+give a good answer without changing its weights. An idle predictor should occasionally get to try a forecast
+without having to win a training update first.
+
+| Decision | Question for the predictor | Evidence to try |
+|---|---|---|
+| Activation | Is this input relevant to me? | Similarity, cue order, recent activity in neighbors |
+| Prediction | What do I expect next? | Local history and messages from active neighbors |
+| Competition | Does my answer help the group? | Error with and without my contribution, compared with a cheap fallback |
+| Plasticity | Should I learn from this observation? | Whether an update improves predictions on later observations |
+| Protection | Would that update damage a useful computation? | A short trial and a self-generated examination |
+| Branching | Can a small variation handle the conflict? | Gain from a private change compared with continued sharing |
+| Connectivity | Whose information helps me predict? | Improvement beyond common background activity |
+| Resources | Am I still worth keeping active or in memory? | Benefit on returns, redundant predictions, bytes and time |
+
+For example, a familiar input can activate a confident predictor that learns very little. During a conflict
+the same predictor could keep answering while a copy learns. A neighbor might learn from those answers while
+the source stays fixed. Measure who predicted, who influenced the answer and who changed on each trial.
+Start with explicit controls for these choices. Then test which choices predictors can make from local
+evidence under a shared resource budget.
+
+## 1. Temporary branching
+
+[F85](llm-fundamentals/00085-second-window/README.md) found that a copy could follow the original learning
+trajectory while a parent remained available. In [F87](llm-fundamentals/00087-smaller-shifts/README.md)
+swapping **i** and **o** damaged old story predictions in both training orders without triggering the alarm
+in 512 updates. [F94](llm-fundamentals/00094-dream-check/README.md) caught all eight large losses with
+generated passages at 512 updates, but flagged every case at the smaller cutoff.
+[F95](llm-fundamentals/00095-dream-order/README.md) missed all eight after shuffling the same letters.
+We still need an early test.
+
+### First comparison
+
+Use the same pretrained pairs and incoming excerpts across conditions. Include a familiar Shakespeare return,
+ordinary new stories, the previously detected **a/e** exchange and the missed **i/o** exchange. Start small
+and repeat promising comparisons in the reverse training order and on fresh documents by another author.
+
+| Condition | What it tells us |
+|---|---|
+| Continue sharing | How much damage and acquisition occur without extra capacity? |
+| Keep a permanent copy at the alarm | What does keeping every proposed branch cost? |
+| Try a temporary copy at the alarm | Can an examination reject unnecessary branches? |
+| Try a temporary copy periodically | How much does requiring surprise cause us to miss? |
+
+Give temporary policies the same allowance for trial starts and one spare at a time. Set the periodic schedule
+in advance, vary its phase and keep it independent of source changes. Carry routing and alarm history across
+switches. Report actual trials, missed changes and delay from each change as well as time since the fork.
+
+1. At a fork, select the parent by recent prediction error as in [F82](llm-fundamentals/00082-copy-window/README.md).
+   Preserve the parent and copy its weights and optimizer state. Have the pre-fork learners generate a fixed
+   examination following F94. Use these passages only for scoring. Keep real earlier examples out of the decision.
+2. At **16, 32, 64 and 128 updates** after the fork, compare the same system with both available, with the parent
+   removed and with the copy removed. Keep the other learners fixed for each comparison. Score incoming text
+   before learning from it. Use the same generated passages and identical starting conditions for the router.
+   For each old skill, subtract loss with both present from loss without the parent. A positive difference
+   measures the benefit of keeping the parent. Record the parent's standalone score separately.
+3. Try a three-way decision. Release a copy that adds no predictive value. Replace the parent when the copy
+   improves incoming predictions and preserves earlier ones. Keep both when the copy helps on new input and
+   removing the parent hurts on the examination. Set margins before the comparison and record uncertain cases.
+4. First score all four decision times on identical trajectories. Then run the chosen rule online so its
+   decisions affect later learning. Independently evaluate the worst increase in bits per character on the
+   earlier open probes at each checkpoint and at 512 updates. Measure the first real return **before relearning**.
+
+**What would change the plan?** A parent earns its place if removing it hurts actual routed predictions at
+comparable new learning. Compare with simply storing a frozen backup. If the parent scores well alone but
+the deployed network still fails, investigate access to the skill. If periodic copies catch damage the alarm
+misses, keep periodic trials in contention. If the exam repeatedly keeps copies on familiar material or misses
+severe damage, fix the decision rule before scaling.
+
+## 2. Smallest necessary branch
+
+An [80-weight command adapter](visual-motor-agent/00481-second-rule/README.md) preserved two reversals.
+[Private vectors](visual-motor-agent/00295-packed/README.md) came close to three full predictors, yet one
+misrouted episode caused severe damage. In [F27](llm-fundamentals/00027-private-path/README.md) the only
+language path meeting both quality limits added 28.5% more weights. These were different tasks.
+
+Hold the conflict, starting checkpoint, examples and fork time fixed. First isolate capacity by giving each
+candidate the same routing decisions. Then let the network choose. Compare routing alone, a learned input
+or output mapping, private parameter vectors, a private attention or feedforward block, one duplicated layer
+and a full copy. Freeze the shared computation during this comparison. Give each option the same small budget
+for learning-rate selection.
+
+Measure acquisition speed, immediate retention, first-return performance, extra weights, optimizer memory
+and runtime. Choose the smallest option that meets both quality limits set against the full copy. Try a
+change of underlying rule alongside a symbol remapping. A cheap solution to a spelling change may only
+have learned the alphabet. Eventually test whether the learner can escalate to a larger branch on its own.
+
+## 3. Learned connections
+
+Use the simpler **Reserve** rule from [C31](column/00031-repeated-patches/README.md). A leader and a
+rotating challenger preserve slow votes but react quickly to contradictions. Add the background comparison
+from [S33](thalamus-sorter/00033-discount-activity/README.md). It rejected shared-rhythm decoys, yet its
+measured prediction gain came entirely from falling back to a constant guess.
+
+Give receivers a useful pair, a shared rhythm and a perfect shortcut that later breaks. Vary feedback noise,
+hide inputs and test the original rule again before relearning. Compare learned wiring with fixed wiring,
+shuffled learned links of the same degree and competition alone. Match pair checks and messages, charge for
+sorting and background estimation, and repeat at equal total compute.
+
+Require better predictions on visible inputs at matched coverage. Report errors during acquisition, recovery
+time, false refusals, fallback accuracy and hidden-input performance separately. If the only gain is safer
+refusal, record that capability and keep the connection-learning question open.
+
+## 4. Recursive composition
+
+Start with asymmetric tiles. Independently learn **A** to rotate a tile a quarter turn, **B** to reflect it
+and **C** to locate a marked feature. Freeze all three. Choose examples on which order changes the answer.
+
+| Test | What may learn | What it establishes |
+|---|---|---|
+| Supply the route A → B → C | Nothing | The learned interfaces work together. |
+| Learn to select routes from cues on familiar combinations | Connections and selector only | Existing computations can support new behavior. |
+| Hold out B → A → C and A → A → C | Nothing during evaluation | The selector can recombine known operations and reuse a step. |
+| Expose A → B as one callable predictor and use it in a longer unseen route | Freeze the group and its internal routing | A learned combination can itself serve as a building block. |
+
+Use new tiles and compare with shuffled connections and a direct predictor at matched cost. Swap intermediate
+outputs between examples and check whether the answer follows the substituted state. Check the skills in
+isolation afterwards. A supplied route tests compatibility. Claim independent composition only when the network
+chooses the right route on unseen combinations.
+
+This extends the [neighboring-cell example](BRANCHING.md#start-with-two-neighbors). As in dynamic programming,
+the aim is to solve small problems once and reuse their solutions. Computations can share inputs, branch,
+merge and send feedback. A strict tree would prevent some of that reuse.
+
+## How to keep the goal in view
+
+- Run small comparisons, change one mechanism at a time and set success and stopping criteria before training.
+  Use open probes for development. Keep the closed exam sealed.
+- After each decisive result, update **Where to resume** and link the report beside the question it answers.
+  Put reusable methods and negative results in the [toolbox](TOOLBOX.md).
+- Defer larger expert banks and additional teacher timescales until these four questions are clearer.
+  Revisit scale when a measured capacity limit justifies it.
+- The eventual test is one continuous stream where old skills return in unfamiliar combinations. Measure
+  what the network can do immediately, how quickly it learns what is missing and how its memory and compute
+  grow. A useful system should need progressively less new learning for problems built from familiar parts.

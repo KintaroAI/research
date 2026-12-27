@@ -1,0 +1,373 @@
+{
+  "copying-a-learner-under-conflict": {
+    "aliases": [
+      "temporary branching",
+      "catastrophic forgetting",
+      "protect the parent",
+      "without stored examples",
+      "frozen parent",
+      "no replay",
+      "copy a specialist"
+    ],
+    "inputs": "Two predictors, their optimizer states and update counts, forecast weights and four completed excerpts of pre-update losses.",
+    "outputs": "A third independent learner with its parent's optimizer history and a share of the parent's forecast weight.",
+    "evidence": "F82 raised the copy's share from 8 to 498 of 512 updates in one failed order. In F85 the copy took 6,136 of 6,144 updates in both orders.",
+    "limits": "These were permanent copies. Update share alone cannot show that keeping the parent improves routing. third_branch.tick can still update the parent. Exclude it from updates for a frozen trial.",
+    "code": [
+      "llm-fundamentals/dev/copy_window.py:recent",
+      "llm-fundamentals/dev/third_branch.py:clone_from",
+      "llm-fundamentals/dev/third_branch.py:split_prior",
+      "llm-fundamentals/dev/third_branch.py:three",
+      "llm-fundamentals/dev/third_branch.py:tick"
+    ],
+    "negative": {
+      "F81": "Copying the most recent winner left the new learner nearly idle in the reverse order.",
+      "F85": "The two parent selection rules agreed on the second start, leaving their relative value unresolved."
+    },
+    "related": {
+      "checking-whether-sharing-is-harmful": "Compare surprise-triggered trials with periodic trials on the missed i/o swap.",
+      "self-generated-retention-tests": "Test whether removing the parent hurts on fixed samples from before the fork.",
+      "pricing-a-private-path": "Compare with a cheaper branch at the same fork time."
+    },
+    "next": "At 16, 32, 64 and 128 updates score both together, parent removed and copy removed. Check the first real return before relearning."
+  },
+  "self-generated-retention-tests": {
+    "aliases": [
+      "self-generated retention",
+      "self-generated examinations",
+      "catastrophic forgetting",
+      "memory without old examples",
+      "no historical examples",
+      "without stored examples",
+      "without replay",
+      "no replay",
+      "dream check"
+    ],
+    "inputs": "The old learner pair, the adapted pair and a fixed draw of 64 passages of 128 targets per old learner.",
+    "outputs": "Largest increase in routed bits per character across the two generators. Samples are used only for scoring.",
+    "evidence": "F94 caught all eight increases above 0.15 bits per character in both draws at 512 updates. F95 found none after shuffling each passage.",
+    "limits": "Both draws reused the same 18 histories. raw_losses fixes two generators and two predictors. For three predictors adapt the shape and router, converting raw losses from nats to bits before third_branch.three.",
+    "code": [
+      "llm-fundamentals/dev/dream_check.py:sample",
+      "llm-fundamentals/dev/dream_check.py:raw_losses",
+      "llm-fundamentals/dev/dream_check.py:assess",
+      "llm-fundamentals/dev/dream_order.py:shuffle"
+    ],
+    "negative": {
+      "F94": "The two draws gave one and three false alarms at 0.15. At 0.03 every case triggered.",
+      "F95": "Shuffled characters preserved counts but missed all eight severe losses."
+    },
+    "related": {
+      "copying-a-learner-under-conflict": "Use the same passages before and after removing a parent.",
+      "frozen-returns-and-relearning-curves": "Validate early warnings against performance before any return practice."
+    },
+    "next": "Check zero drift on an unchanged system. Test early warnings against later real losses while keeping the open probes out of the decision."
+  },
+  "checking-whether-sharing-is-harmful": {
+    "aliases": [
+      "surprise detector",
+      "early warning",
+      "harmful transfer",
+      "i/o swap",
+      "catastrophic forgetting",
+      "when to branch"
+    ],
+    "inputs": "The best pre-update loss from each excerpt in a continuous stream, including familiar returns.",
+    "outputs": "First sustained rise in the best available learner's loss and its delay relative to the evaluation switch.",
+    "evidence": "F87 caught n/t at excerpt six but missed i/o for 512 updates in both orders. Old story loss rose by 0.269 and 0.232 bits per character.",
+    "limits": "Gate compares the latest four losses with the preceding 128 and requires four consecutive crossings. Resetting history at a known switch changes the test.",
+    "code": [
+      "llm-fundamentals/dev/branch_gate.py:Gate",
+      "llm-fundamentals/dev/smaller_shifts.py:monitor"
+    ],
+    "negative": {
+      "F87": "A silent alarm failed to rule out severe forgetting.",
+      "F90": "Separate thresholds per learner still missed both i/o changes.",
+      "F93": "Accumulated surprise caught one i/o change but already fired on familiar Shakespeare in the other order."
+    },
+    "related": {
+      "detecting-a-change-in-the-input": "Separate changes in the input statistics from changes in prediction error.",
+      "self-generated-retention-tests": "Test for damage to previous skills when incoming losses look harmless."
+    },
+    "next": "Give periodic and surprise-triggered temporary copies the same trial allowance. Include familiar Shakespeare, ordinary stories, a/e and i/o."
+  },
+  "detecting-a-change-in-the-input": {
+    "aliases": [
+      "change detection",
+      "distribution shift",
+      "letter transitions",
+      "novelty alarm"
+    ],
+    "inputs": "Next-letter counts from 64 recent excerpts and disjoint older history, with a threshold calibrated on familiar input.",
+    "outputs": "A candidate change after 32 uninterrupted threshold crossings.",
+    "evidence": "F71 detected 14 of 14 changes in 53–92 excerpts and stayed quiet on 14 same-source controls, including development cases.",
+    "limits": "The score measures changed statistics. Compatible material can move the score, and only subsequent excerpts can benefit.",
+    "code": [
+      "llm-fundamentals/dev/persistent_change.py:Alarm",
+      "llm-fundamentals/dev/persistent_change.py:detect"
+    ],
+    "negative": {
+      "F75": "An ordinary story continuation triggered at excerpt 154 despite successful sharing. A 128-excerpt evaluation missed this."
+    },
+    "related": {
+      "checking-whether-sharing-is-harmful": "Check whether the new material actually challenges the existing learners.",
+      "starting-a-second-learner-from-a-moving-average": "Measure how much an average drifts during detection."
+    },
+    "next": "Continue familiar and compatible controls past the first 154 excerpts and record unnecessary allocations."
+  },
+  "starting-a-second-learner-from-a-moving-average": {
+    "aliases": [
+      "slow teacher",
+      "exponential moving average",
+      "EMA backup",
+      "protect weights during detection"
+    ],
+    "inputs": "A live learner, an average of its weights, an averaging half-life in updates and a delayed change signal.",
+    "outputs": "A second learner initialized from the average, with an independent optimizer.",
+    "evidence": "F86 measured worst old-test drift at detection of 0.01517 bits per character for a 128-update half-life versus 0.12231 for 32 updates.",
+    "limits": "The average may already outperform the live learner before a change. Measure each against its own pre-change loss.",
+    "code": [
+      "llm-fundamentals/dev/slower_average.py:average_rate",
+      "llm-fundamentals/dev/average_drift.py:difference"
+    ],
+    "negative": {
+      "F86": "By 128 new excerpts without a split, three of the slower average's four tests exceeded 0.03 extra bits per character."
+    },
+    "related": {
+      "detecting-a-change-in-the-input": "Include detection delay in the exposure to conflicting data.",
+      "copying-a-learner-under-conflict": "Compare a moving backup with keeping a fixed parent available."
+    },
+    "next": "Compare a frozen backup and an average at matched delays, recording the new skill and old skill before any return practice."
+  },
+  "pricing-a-private-path": {
+    "aliases": [
+      "smallest necessary branch",
+      "low rank adapter",
+      "private weights",
+      "cheap specialist"
+    ],
+    "inputs": "A parent Transformer, update rank and matched incoming text. Rank zero in fork selects the full trainable copy.",
+    "outputs": "A branch with trainable low-rank corrections or a full copy, plus a count of additional parameters.",
+    "evidence": "F27 found one of three low-rank paths met both quality limits. It required 28.5% extra weights.",
+    "limits": "The implementation deep-copies the parent even for frozen layers. Count runtime memory separately from additional trainable parameters.",
+    "code": [
+      "llm-fundamentals/dev/private_path.py:fork",
+      "llm-fundamentals/dev/private_path.py:additional"
+    ],
+    "negative": {
+      "F27": "No tested private path met both quality limits inside the 10% weight budget."
+    },
+    "related": {
+      "private-parameter-vectors-and-a-limited-optimizer-cache": "Compare private vectors with low-rank corrections.",
+      "context-dependent-command-adapter": "Test a change to the interface before growing the predictor.",
+      "copying-a-learner-under-conflict": "Measure the acquisition and retention gap to a full copy."
+    },
+    "next": "Fix the fork time and routing choices. Compare alternatives on the same conflicts at matched exposure and tuning budgets."
+  },
+  "private-parameter-vectors-and-a-limited-optimizer-cache": {
+    "aliases": [
+      "smallest necessary branch",
+      "private parameter vector",
+      "shared Transformer",
+      "optimizer cache"
+    ],
+    "inputs": "Shared prediction matrices, context assignments and private one-dimensional parameters with optimizer state.",
+    "outputs": "A context-specific predictor loaded into one working buffer.",
+    "evidence": "V295 averaged 86.42% joint accuracy at four visit ends with 15,808 private values per context versus 86.43% for three full predictors.",
+    "limits": "Contexts saves moments and update counts alongside private values. Account separately for those bytes and retune the private learning rate.",
+    "code": [
+      "visual-motor-agent/dev/packed_train.py:Contexts",
+      "visual-motor-agent/dev/packed_train.py:preferred"
+    ],
+    "negative": {
+      "V295": "One misplaced A episode cut D from 89.66% to 8.64%. Recovery after one D episode hid the damage at the end."
+    },
+    "related": {
+      "pricing-a-private-path": "Compare writable subsets on one common stream.",
+      "separate-thresholds-for-forecasting-and-training": "Measure the cost of sending an update to a mistaken winner."
+    },
+    "next": "Hold assignments fixed first. Then deliberately misroute a single update episode and probe the absent skill before it returns."
+  },
+  "context-dependent-command-adapter": {
+    "aliases": [
+      "smallest necessary branch",
+      "interface change",
+      "command remapping",
+      "reversed controls",
+      "no replay"
+    ],
+    "inputs": "Five cue lamp intensities, an attempted direction and a frozen movement predictor.",
+    "outputs": "An 80-weight adjustment to the four-direction command mapping before predicting the next board.",
+    "evidence": "V478 preserved the original and reversed movement outcomes on 14,015 of 14,032 conflicts. V477 lost the old horizontal rule when updating the full predictor.",
+    "limits": "The control mapping can change while board physics stays fixed. Pair movement accuracy with maze completion.",
+    "code": [
+      "visual-motor-agent/dev/navadapter.py:Adapter",
+      "visual-motor-agent/dev/navadapter.py:learn"
+    ],
+    "negative": {
+      "V479": "Equalizing total lamp brightness collapsed joint accuracy to zero despite identical training losses."
+    },
+    "related": {
+      "matched-cues-and-centering": "Remove brightness as a cue before deciding the adapter preserved both mappings.",
+      "pricing-a-private-path": "Compare an interface change with additional trainable parameters inside the predictor."
+    },
+    "next": "Keep boards and actuator commands matched. Test the same adapter on a change in the outcome rule beyond a command permutation."
+  },
+  "matched-cues-and-centering": {
+    "aliases": [
+      "brightness shortcut",
+      "equal lamps",
+      "cue normalization",
+      "conflicting commands",
+      "context adapter"
+    ],
+    "inputs": "Matched boards with equally bright cue patterns and the five individual intensity readings for each board.",
+    "outputs": "Five centered lamp values for the command adapter. The vision model still receives the original pixels.",
+    "evidence": "V480 reached 99.81% joint movement accuracy. V481 kept both learned reversals on 28,082 of 28,118 conflicts without replay.",
+    "limits": "These tests address movement predictions. Report control margins and the fraction of mazes solved independently.",
+    "code": [
+      "visual-motor-agent/dev/navcenter.py:center",
+      "visual-motor-agent/dev/navsecond.py:check_b"
+    ],
+    "negative": {
+      "V480": "Only 45 of 288 original and 34 of 288 reversed mazes were solved.",
+      "V481": "Older horizontal winning margins shrank by roughly 80% after one switch."
+    },
+    "related": {
+      "context-dependent-command-adapter": "Apply centering only at the adapter input.",
+      "routing-by-cue-order": "Compare matched patterns with histories where order conveys the rule."
+    },
+    "next": "Track margins and joint outcomes through more reversals, then measure first-return performance with learning disabled."
+  },
+  "rejecting-links-explained-by-shared-activity": {
+    "aliases": [
+      "shared rhythm",
+      "background activity",
+      "discover neighbors",
+      "learned wiring",
+      "false connections",
+      "local competition"
+    ],
+    "inputs": "Candidate sender pairs, a receiver target and population activity on separate fitting and validation rows.",
+    "outputs": "Keep a proposed link only if it also beats a predictor based on activity outside the candidate pair.",
+    "evidence": "S33 discarded all 64 shared-rhythm decoys and kept all 64 real pairs under that rhythm.",
+    "limits": "add_check can only reject already accepted links. Its background predictor excludes the candidate pair. Refused links use the original constant guess.",
+    "code": [
+      "thalamus-sorter/dev/discount_activity.py:add_check",
+      "thalamus-sorter/dev/discount_activity.py:others"
+    ],
+    "negative": {
+      "S32": "The original check accepted every shared-rhythm decoy.",
+      "S33": "After the rhythm stopped, all hidden-input accuracy gains came from the constant fallback."
+    },
+    "related": {
+      "slow-votes-and-fast-warnings": "Give the leader and its rotating challenger a background comparison.",
+      "finding-neighbors-when-correlations-reverse": "Generate candidates from change indicators before testing them on later rows."
+    },
+    "next": "At matched cost and coverage compare visible-input errors with fixed and degree-preserving shuffled wiring. Report refusals and fallback gains separately."
+  },
+  "slow-votes-and-fast-warnings": {
+    "aliases": [
+      "local competition",
+      "shortcut recovery",
+      "rotating challenger",
+      "reserve",
+      "learned connections"
+    ],
+    "inputs": "A leader, a rotating challenger, four candidate pairs per active direction, and binary correctness feedback.",
+    "outputs": "A local prediction and an updated pair priority. Keep accumulated votes while demoting contradicted pairs quickly.",
+    "evidence": "C31 found Reserve recovered in 2–10 updates on fresh streams after a perfect shortcut broke. Votes needed 46–151.",
+    "limits": "Select learner('reserve') for the simpler rule. Pair checks alone exclude ranking costs. The shortcut test supplied a useful alternative.",
+    "code": [
+      "column/dev/repeated_patches.py:learner",
+      "column/dev/repeated_patches.py:train"
+    ],
+    "negative": {
+      "C31": "Supported incurred 116 more acquisition errors than Reserve without improving recovery on either held-out test."
+    },
+    "related": {
+      "rejecting-links-explained-by-shared-activity": "Reject pairs that merely follow common activity before relying on them.",
+      "routing-by-cue-order": "Test timing shortcuts with identical current inputs."
+    },
+    "next": "Break the shortcut and remove the shared rhythm independently. Vary feedback noise and compare recovery with Reserve alone at equal total cost."
+  },
+  "choosing-what-to-pass-between-cells": {
+    "aliases": [
+      "recursive composition",
+      "reusable predictors",
+      "learned interfaces",
+      "local computation",
+      "compositional logic"
+    ],
+    "inputs": "Two local category distributions and a proposed operation for combining them.",
+    "outputs": "A representation for the next cell, evaluated against the target relation and a single-cell baseline.",
+    "evidence": "C7 reported mean normalized mutual information of 0.377 for circular convolution on modular addition versus 0.237 for one cell.",
+    "limits": "The wiring itself supplied a task-specific operation. This result leaves independent route discovery and recursive reuse open.",
+    "code": [
+      "column/dev/benchmark_composition.py:combine_outputs",
+      "column/dev/benchmark_composition.py:run_pipeline"
+    ],
+    "negative": {
+      "C6": "The prototype learner scored zero normalized mutual information on modular addition with perfect input codes and an outer product."
+    },
+    "related": {
+      "routing-by-cue-order": "Learn the sequence of operations separately from the skills.",
+      "testing-a-shared-symbol": "Intervene on intermediate messages to check that later predictions actually depend on them."
+    },
+    "next": "Freeze independently learned rotation, reflection and marker location. Verify a supplied route, then test learned routing on held-out orders and repeated operations."
+  },
+  "routing-by-cue-order": {
+    "aliases": [
+      "temporal context",
+      "sequence routing",
+      "ordered cues",
+      "recursive composition",
+      "XOR XNOR",
+      "timing shortcut"
+    ],
+    "inputs": "Cue sequences, candidate ordered pairs and separate learned answer tables for conflicting rules.",
+    "outputs": "A selected branch and paired predictions on identical current inputs after different histories.",
+    "evidence": "C19 increased paired success from 24/72 to 72/72 in each cue family by including one distractor exception per block. Training scores were identical.",
+    "limits": "A correct answer table can remain inaccessible. Independently check the table, selected branch and final prediction.",
+    "code": [
+      "column/dev/order_branches.py:test_table",
+      "column/dev/stable_directions.py:DirectionSelector"
+    ],
+    "negative": {
+      "C17": "With both tables correct, biased cue timing still produced failure on every paired test after two lessons of the second rule.",
+      "C18": "Counting each ordered pair once erased useful repetition information."
+    },
+    "related": {
+      "choosing-what-to-pass-between-cells": "Extend the selector to choose a sequence of frozen operations.",
+      "slow-votes-and-fast-warnings": "Expose a previously perfect distractor and measure the time to recover."
+    },
+    "next": "Swap only the cue order at unseen timings. Compare against a known route with the same frozen skills."
+  },
+  "testing-a-shared-symbol": {
+    "aliases": [
+      "shared tokens",
+      "sender receiver",
+      "message intervention",
+      "one-way communication",
+      "recursive composition"
+    ],
+    "inputs": "A private view of two walls, a bounded symbol vocabulary and a direction seen by the receiver after transmission.",
+    "outputs": "A symbol and predicted movement outcome. Change the message or irrelevant tile to measure causal use.",
+    "evidence": "C20 transmitted both walls with four symbols. In C21 one correctness bit per episode helped select useful inputs with a fresh receiver per candidate.",
+    "limits": "The test used one-way communication. Reusing receiver state across candidates changes which symbol mappings can win.",
+    "code": [
+      "column/dev/wall_symbols.py:Sender",
+      "column/dev/wall_symbols.py:Receiver",
+      "column/dev/wall_credit.py:continue_with"
+    ],
+    "negative": {
+      "C20": "An irrelevant tile reduced both four-symbol runs to 75% move accuracy.",
+      "C21": "A continuing receiver ranked the only lossless candidate last in one case."
+    },
+    "related": {
+      "choosing-what-to-pass-between-cells": "Check whether frozen compositions read the claimed intermediate state.",
+      "routing-by-cue-order": "Separate information in the message from information in its timing."
+    },
+    "next": "Compare fresh and continuing receivers on the same candidate order. Swap symbols between otherwise identical trials and include silence as a control."
+  }
+}

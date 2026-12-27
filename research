@@ -1,0 +1,146 @@
+#!/usr/bin/env python3
+"""Explore the KintaroAI research catalog without running experiments."""
+
+import argparse
+from collections import Counter
+from itertools import islice
+import json
+import sys
+
+from research_tools.catalog import Catalog
+
+
+def arguments():
+    parser = argparse.ArgumentParser(description=__doc__)
+    commands = parser.add_subparsers(dest="action", required=True)
+    for action, description, arg in [
+        ("index", "Show categories and counts. Use --json for the full index.", None),
+        ("find", "Search methods, report titles and openings, questions and decisions.", "query"),
+        ("tool", "Show a method by title, slug or alias, e.g. temporary-branching.", "name"),
+        ("experiment", "Resolve a report, e.g. F94 or vm-00481.", "id"),
+        ("related", "Find related methods and reports from a method or report ID.", "name"),
+        ("code", "Locate curated symbols or files linked by matching reports.", "query"),
+        ("check", "Validate coverage, references, relationships and curated code.", None),
+    ]:
+        cmd = commands.add_parser(action, help=description, description=description)
+        if arg:
+            cmd.add_argument("query", nargs="*" if action == "find" else "+", metavar=arg)
+        if action == "find":
+            scope = cmd.add_mutually_exclusive_group()
+            scope.add_argument("--negative", action="store_true",
+                               help="Only manually reviewed limitations and negative findings.")
+            scope.add_argument("--full-text", action="store_true",
+                               help="Find a literal phrase anywhere in the numbered reports.")
+        if action in ("find", "code"):
+            cmd.add_argument("--limit", type=int, default=8, help="Maximum hits (default 8).")
+        cmd.add_argument("--json", action="store_true", help="Return machine-readable results.")
+    args = parser.parse_args()
+    if getattr(args, "limit", 1) <= 0:
+        parser.error("--limit must be positive")
+    return args
+
+
+def lookup(c, args):
+    cmd = args.action
+    query = " ".join(getattr(args, "query", []))
+    if cmd in {"index", "check"}:
+        counts = Counter(t["category"] for t in c.tools.values())
+        result = dict(methods=len(c.tools), reports=len(c.reports), categories=dict(counts),
+                      curated=len(c.metadata), notes=len(c.notes))
+        if cmd == "check":
+            result["errors"] = c.check()
+        elif args.json:
+            result.update(tools=c.tools, experiments=c.reports, sections=c.notes)
+        return result
+    if cmd == "tool":
+        key = c.tool_key(query)
+        tool = c.tools[key]
+        return dict(key=key, **tool, entrypoints=[c.entrypoint(v) for v in tool.get("code", [])])
+    if cmd == "experiment":
+        label = c.require_report(query)
+        return dict(key=label, **c.reports[label])
+    if cmd == "related":
+        return c.related(query)
+    if cmd == "code":
+        return list(islice(c.code(query), args.limit))
+    if args.full_text:
+        return list(islice(c.report_passages(query), args.limit))
+    return c.find(query, args.negative)[:args.limit]
+
+
+def render(cmd, result):
+    if cmd in {"index", "check"}:
+        print(f"{result['methods']} methods in {len(result['categories'])} categories, "
+              f"{result['reports']} reports, {result['curated']} curated methods, "
+              f"{result['notes']} plan, question and decision sections.")
+        if cmd == "index":
+            for category, count in result["categories"].items():
+                print(f"  {count:3}  {category}")
+        else:
+            print("\n".join(result["errors"]) or "Catalog checks passed.")
+    elif cmd == "find":
+        for hit in result:
+            print(f"[{hit['kind']}] {hit['key']}  {hit['title']}  ({hit['location']})")
+            print("  " + hit["text"])
+    elif cmd == "code":
+        printed = set()
+        for hit in result:
+            print(f"[{hit['kind']}] {hit['location']}  ({hit['source']})")
+            if hit.get("limits") and hit["source"] not in printed:
+                print("  Limits • " + hit["limits"])
+                printed.add(hit["source"])
+    elif cmd == "related":
+        print("Methods • " + ", ".join(result["methods"]))
+        for key, item in result["related"].items():
+            print(f"  {key} ({', '.join(item['reports'])}) — {item['reason']}")
+        for field, desc in [("cites", "Report links"), ("same_method", "Same method"),
+                            ("notes", "Related plan and notes")]:
+            if result[field]:
+                print(desc + " • " + ", ".join(result[field]))
+    elif cmd == "experiment":
+        print(f"{result['key']}  {result['title']}\n{result['location']}")
+        if result["excerpt"]:
+            print("\n" + result["excerpt"])
+        for field in ("tools", "plans", "code", "mentions", "cites"):
+            if result[field]:
+                print(field.capitalize() + " • " + ", ".join(result[field]))
+        if result["makefile"]:
+            print("Reproduction • " + result["makefile"])
+    else:
+        print(f"{result['title']}  ({result['location']})\n{result['category']}  /  {result['key']}")
+        print("Reports • " + ", ".join(result["reports"]))
+        if not result.get("evidence"):
+            print("\n" + result["text"])
+        for field in ("inputs", "outputs", "evidence", "limits", "next"):
+            if result.get(field):
+                print(field.capitalize() + " • " + result[field])
+        for label, caveat in result.get("negative", {}).items():
+            print(f"  {label} — {caveat}")
+        for code in result["entrypoints"]:
+            print("  " + code)
+        for key, why in result.get("related", {}).items():
+            print(f"  {key} — {why}")
+
+
+def main():
+    args = arguments()
+    try:
+        result = lookup(Catalog(), args)
+    except (OSError, ValueError, KeyError, SyntaxError) as exc:
+        print(f"research: {exc}", file=sys.stderr)
+        return 2
+    if args.json:
+        print(json.dumps(result, ensure_ascii=False, indent=2))
+    elif result:
+        render(args.action, result)
+    else:
+        print("No matching curated caveats." if getattr(args, "negative", False)
+              else "No matches. Try a shorter query or a report ID.")
+    return int(args.action == "check" and bool(result["errors"]))
+
+
+if __name__ == "__main__":
+    try:
+        sys.exit(main())
+    except BrokenPipeError:
+        sys.exit(0)

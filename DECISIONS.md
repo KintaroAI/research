@@ -1,0 +1,70 @@
+# Research decisions
+
+These choices come from the [reusable predictors plan](REUSABLE_PREDICTORS.md) of 27 December 2026.
+The linked experiments explain the rationale. Conditions for revisiting each choice are proposals.
+See [open questions](OPEN_QUESTIONS.md) for the unresolved tests.
+
+When a decision changes, append a dated entry with its evidence and the condition for revisiting it.
+Link the previous entry to its replacement so a later reader can trace the change.
+
+## Test temporary branches on a schedule as well as on surprise
+
+**27 December 2026 · First comparison.** A copy absorbed nearly all updates in
+[F85](llm-fundamentals/00085-second-window/README.md). In
+[F87](llm-fundamentals/00087-smaller-shifts/README.md), exchanging **i** and **o** hurt earlier stories
+in both training orders while the alarm stayed silent for 512 updates. A test that starts every trial
+at an alarm would exclude those failures.
+
+Give periodic and surprise-triggered trials equal opportunities to start. Keep the schedule independent
+of source changes. Use generated passages only for scoring. Shuffling the same letters destroyed the
+signal in [F95](llm-fundamentals/00095-dream-order/README.md). Reconsider periodic trials if the alarm
+catches the same damage as early with fewer unnecessary copies.
+[Full comparison](REUSABLE_PREDICTORS.md#1-temporary-branching)
+
+## Compare branch sizes on the same conflict
+
+**27 December 2026 · Second priority.** [V295](visual-motor-agent/00295-packed/README.md) came close to
+full predictors with private vectors, yet one wrong assignment erased much of a skill until its return.
+The only private language path meeting both targets in [F27](llm-fundamentals/00027-private-path/README.md)
+needed 28.5% extra weights. Results across tasks cannot settle which branch to use.
+
+Separate the effects of capacity and routing. Prefer a smaller option for a given conflict if it matches
+the full copy's learning and retention with the same routing and remains useful under learned routing.
+[Comparison design](REUSABLE_PREDICTORS.md#2-smallest-necessary-branch)
+
+## Separate better connections from safer refusal
+
+**27 December 2026 · Third priority.** Start from Reserve. It matched Supported's recovery speed with
+116 fewer acquisition errors across the held-out tests in [C31](column/00031-repeated-patches/README.md).
+In [S33](thalamus-sorter/00033-discount-activity/README.md), the gain after the shared rhythm ended came
+entirely from a constant fallback. Credit learned wiring only if it also improves the predictions made
+with visible inputs at equal coverage and cost. Otherwise keep the fallback as a separate tool.
+[Connection controls](REUSABLE_PREDICTORS.md#3-learned-connections)
+
+## Test composition with frozen skills
+
+**27 December 2026 · Fourth priority.** A downstream cell struggled even with perfect input codes in
+[C6](column/00006-composition/README.md). Choosing the operation by hand helped in
+[C7](column/00007-composition-wiring/README.md). First check whether a supplied route works. If it fails,
+inspect the interfaces. Require the network to select a valid route for unseen combinations before
+claiming independent reuse. [Composition tests](REUSABLE_PREDICTORS.md#4-recursive-composition)
+
+## Defer larger expert banks
+
+**27 December 2026 · Deferred.** [F62](llm-fundamentals/00062-private-transformers/README.md) found
+better overall results with 20,000 Transformers than with 200. The reduction in forgetting came from
+endings absent from the second source, and 6,385 models never trained. Revisit growth after the
+[four priorities](REUSABLE_PREDICTORS.md#how-to-keep-the-goal-in-view) clarify whether a measured capacity
+limit remains when useful predictors are reachable and correctly assigned.
+
+## Defer additional teacher timescales
+
+**27 December 2026 · Deferred.** A slower average bought time before a split in
+[F86](llm-fundamentals/00086-average-drift/README.md), yet three of four tests crossed the damage
+threshold after 128 excerpts without a split. In the cursor game, shifting a wall one cell changed
+the frozen student's performance sharply in [V433](visual-motor-agent/00433-detour-context/README.md).
+Both delay and unfamiliar layouts can affect apparent retention.
+
+After the [four priorities](REUSABLE_PREDICTORS.md#how-to-keep-the-goal-in-view), revisit the
+[extra teacher](MASKED_PREDICTION.md#does-the-extra-teacher-help-the-student) if a learned skill
+reliably degrades with time away and the existing teacher cannot preserve it in the student.
