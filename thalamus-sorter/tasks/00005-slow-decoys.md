@@ -2,6 +2,8 @@
 
 **Date** 2026-12-27
 
+**Status** Complete. See the [results](../00031-slow-decoys/README.md).
+
 **Experiment** [ts-00031](../00031-slow-decoys/README.md)
 
 ## Question

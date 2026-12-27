@@ -6,7 +6,7 @@ Topographic map formation via temporal correlation — neurons that fire togethe
 
 - **`dev/`** — Active development (work here)
 - **`NNNNN-experiment-name/`** — Archived experiment snapshots with README documenting results
-- Experiments use `ts-NNNNN` naming. Latest · ts-00031 · Running. Do unrelated slow channels win just by staying quiet?
+- Experiments use `ts-NNNNN` naming. Latest · ts-00031 · Complete. Adjusting for how often each channel changed recovered all 32 pairs when raw matches found zero on sparse AND.
 
 ## Setup & Run
 

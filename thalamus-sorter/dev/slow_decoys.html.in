@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>When silence looks like a link · ts-00031</title>
+<style>
+:root{--paper:#f4f6f2;--ink:#183739;--teal:#006956;--amber:#9f450d;--line:#d3dedb;--muted:#4a6360;--mono:ui-monospace,'Liberation Mono',monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 system-ui,sans-serif}
+main{max-width:1090px;margin:auto;padding:34px 24px}
+h1,h2,h3{line-height:1.15;letter-spacing:-.025em;margin:8px 0}
+h1{font-size:clamp(29px,4vw,42px)}h2{font-size:clamp(21px,3vw,27px)}h3{font-size:17px}
+p{margin:9px 0;max-width:91ch}
+section{background:white;border-radius:16px;border:1px solid var(--line);margin:18px 0;padding:22px}
+.eyebrow{font:600 12px/1.4 var(--mono);letter-spacing:.09em;color:var(--teal);text-transform:uppercase}
+.note,footer,details,small{color:var(--muted);font-size:14px}
+header,.flex,.controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+header,.controls{justify-content:space-between}.controls{margin:15px 0}
+button,select{cursor:pointer;font:inherit;color:inherit;background:white;border:1px solid #96aba4;min-height:38px;padding:7px 10px;border-radius:8px}
+button:hover,select:hover{border-color:var(--teal)}
+button[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:white}
+:focus-visible{outline:3px solid #c67819;outline-offset:2px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:15px 0}
+.card{padding:13px 15px;background:#f1f7f4;border-left:3px solid #8db4a7;border-radius:0 10px 10px 0}
+.big{font:600 clamp(20px,2.8vw,28px)/1.2 var(--mono);margin:7px 0;color:var(--teal);display:block}
+table{border-collapse:collapse;width:100%;text-align:right;font-variant-numeric:tabular-nums;font-size:14px;margin:16px 0}
+td,th{border-bottom:1px solid var(--line);padding:8px}
+th{color:var(--muted);font-weight:600}
+th:first-child,td:first-child{text-align:left}
+tr.shade{background:#f0f6f3}
+tr.hot{background:#fff4e7}
+table .amber{color:var(--amber)}
+#signals{margin:18px 0}
+.strip{display:grid;grid-template-columns:165px minmax(180px,1fr) 165px;gap:10px;align-items:center;padding:7px 0}
+.strip span:last-child{font-family:var(--mono);text-align:right;font-size:13px}
+svg{display:block;width:100%;height:26px}
+summary{font-weight:600;color:var(--teal);cursor:pointer}
+details{border-top:1px solid var(--line);margin-top:18px;padding-top:14px}
+.guide{background:#eef6f3;border-radius:11px;padding:12px 15px;margin:10px 0}
+@media(max-width:765px){
+ section{padding:16px}
+ .cards{gap:7px}.card{padding:11px}
+ td,th{font-size:13px;padding:8px 4px}.strip{grid-template-columns:145px minmax(140px,1fr) 165px;gap:6px}
+ button,select{font-size:14px;padding:6px 9px}
+}
+@media(max-width:595px){
+ main{padding:17px 10px}section{padding:13px 10px}body{font-size:14px}.card{padding:10px 8px}.cards{grid-template-columns:1fr}
+ .card{display:grid;grid-template-columns:1fr 1.5fr;align-items:center;gap:3px 6px}
+ .card strong{font-size:clamp(15px,4.8vw,20px);grid-row:1/3;grid-column:2;text-align:right}
+ .card small{font-size:11px}
+ td,th{font-size:12px;padding:8px 3px}
+ .strip{grid-template-columns:1fr auto}.strip svg{grid-area:2/1/3/3}
+ .extra{display:none}button,select{font-size:13px;padding:6px}
+ .flex{gap:6px}#pairs th:nth-child(2),#pairs td:nth-child(2){text-align:left}
+}
+@media(max-width:375px){td,th{font-size:11px;padding:7px 2px}.big{font-size:17px}.strip span:last-child{font-size:12px}.card{grid-template-columns:1fr 1.4fr}.card strong{font-size:15px}}
+</style></head>
+<body><main>
+<header><div class="eyebrow">Thalamus sorter &nbsp; / &nbsp; ts-00031</div><button id="reset">Reset</button></header>
+<h1>When silence looks like a link</h1>
+<p>Which two of 64 senders drive each receiver? Half the channels are decoys. Slow down those decoys by moving their existing flashes together. Keep the genuine senders, outcomes and test rows identical.</p>
+<div class="controls"><div class="flex"><button data-rule="and">Sparse AND</button><button data-rule="xor">Changing XOR</button></div>
+<label>Inputs &nbsp;<select id="source"><option value="visible">Real parents visible</option><option value="hidden">All parents hidden</option></select></label>
+<label>Seed &nbsp;<select id="seed"></select></label></div>
+<section>
+<div class="eyebrow">01 &nbsp; / &nbsp; Find the parents</div>
+<h2 id="heading"></h2>
+<p id="world"></p>
+<div class="cards" id="cards" aria-live="polite"></div>
+<p class="note">Each cell scores all 64 senders, keeps eight and tries all 28 pairs. Decoy slots count marked distractors across the 256 shortlist places. Test accuracy covers 32,768 predictions on new fair inputs.</p>
+<table id="pairs"><thead><tr><th>Score</th><th>Decoys</th><th>Decoy<br>slots</th><th class="extra">True pairs<br>offered</th><th>Exact<br>pairs</th><th class="extra">Train<br>accuracy</th><th>Test<br>accuracy</th></tr></thead>
+<tbody id="scores"></tbody></table>
+<p class="note">The Levels score uses absolute Pearson correlation on the original bits. Raw counts when both channels flip or both stay put. Centered uses signed Pearson correlation on their flip flags.</p>
+</section>
+<section>
+<div class="eyebrow">02 &nbsp; / &nbsp; Inspect the observations</div>
+<div class="controls"><h2>One receiver, one decoy</h2><div class="flex">
+<label>Receiver <select id="receiver"></select></label><label>Decoy <select id="decoy"></select></label>
+<button id="best">Strongest raw decoy</button></div></div>
+<p id="story"></p>
+<div id="signals"></div>
+<p class="note">Colored bars show when a channel was on. The two orange rows are the very same decoy. Its total time on is exactly preserved within each density regime.</p>
+<table><thead><tr><th>Sender</th><th class="extra">Levels</th><th>Raw<br>matches</th><th>Expected<br>matches</th><th>Centered<br>score</th></tr></thead><tbody id="local"></tbody></table>
+<div id="explain" class="guide" aria-live="polite"></div>
+<details><summary>How does centering work?</summary>
+<p>For every consecutive pair of observations, give each channel a flag of 1 if it changed and 0 if it stayed put. Raw agreement is the fraction of equal flags. If two independent channels change at rates p and q, the expected fraction of matches is pq + (1 − p)(1 − q).</p>
+<p>Subtract that expectation from the raw fraction. Divide by twice the product of the two flags' standard deviations. This gives their signed Pearson correlation. A constant flag gets zero. The screen still sees all channels and can mistake a shared cause for a direct link.</p>
+</details>
+</section>
+<footer>Two wirings · 512 training observations per fit · Shared fair tests · All results embedded for offline use</footer>
+</main><script>
+'use strict';
+const summary=__SCORES__;
+const records=__HISTORIES__;
+const el=k=>document.getElementById(k);
+const names={level:'Levels',raw:'Raw',centered:'Centered'};
+const pct=x=>(100*x).toFixed(1)+'%';
+const signed=x=>(x>0?'+':'')+x.toFixed(3);
+let rule='and';
+for(const key of Object.keys(records))el('seed').add(new Option(key,key));
+for(let i=0;i<summary.cells;i++)el('receiver').add(new Option(i+1,i));
+function flips(s){return s.split('').slice(1).map((v,i)=>Number(s[i]!==v))}
+function mean(x){return x.reduce((s,v)=>s+Number(v),0)/x.length}
+function pearson(x,y){
+ const a=mean(x),b=mean(y),sd=Math.sqrt(a*(1-a)*b*(1-b));
+ return sd?x.reduce((s,v,i)=>s+(v-a)*(y[i]-b),0)/x.length/sd:0;
+}
+function stats(x,y){
+ const dx=flips(x),dy=flips(y),p=mean(dx),q=mean(dy);
+ const same=dx.reduce((s,v,i)=>s+Number(v===dy[i]),0);
+ return {level:Math.abs(pearson(x.split(''),y.split(''))),same,raw:same/dx.length,expected:p*q+(1-p)*(1-q),centered:pearson(dx,dy)};
+}
+function strip(label,bits,decoy=false){
+ let path='';for(let i=0;i<bits.length;i++)if(bits[i]==='1')path+='M'+i+' 0h1v20h-1z';
+ const on=bits.split('1').length-1;
+ const changes=flips(bits).reduce((s,x)=>s+x,0);
+ return '<div class="strip"><span>'+label+'</span><svg viewBox="0 0 512 20" preserveAspectRatio="none" role="img" aria-label="'+label+' observations"><rect width="512" height="20" fill="'+(decoy?'#fbebde':'#e4eeea')+'"/><path d="'+path+'" fill="'+(decoy?'#a7500f':'#006956')+'"/></svg><span>'+on+' on · '+changes+' flips</span></div>';
+}
+function inspect(best=false){
+ const rec=records[el('seed').value],d=rec.signals[rule],src=el('source').value,idx=+el('receiver').value;
+ const y=d.results[src][idx],real=src==='visible'?rec.parents[idx]:[];
+ if(best){
+  const top=rec.decoys.map(j=>({j,hits:stats(d.inputs.slow[j],y).same})).sort((a,b)=>b.hits-a.hits||a.j-b.j)[0];
+  el('decoy').value=top.j;
+ }
+ const chosen=+el('decoy').value;
+ const lines=real.map(j=>['Parent '+(j+1),d.inputs.ordinary[j],false]);
+ lines.push(['Ordinary '+(chosen+1),d.inputs.ordinary[chosen],true],['Slowed '+(chosen+1),d.inputs.slow[chosen],true]);
+ el('story').textContent='The raw shortlist kept '+d.models[src].slow.raw[idx].offered.filter(i=>rec.decoys.includes(i)).length+' marked decoys out of eight. Centering kept '+d.models[src].slow.centered[idx].offered.filter(i=>rec.decoys.includes(i)).length+'. '+(real.length?'The sender IDs of the true parents are shown for scoring.':'None of the real parents is visible. All channels lack a direct link.');
+ el('signals').innerHTML=strip('Receiver '+(idx+1),y)+lines.map(([name,x,flag])=>strip(name,x,flag)).join('');
+ el('local').innerHTML=lines.map(([name,x,flag])=>{
+  const a=stats(x,y);
+  return '<tr class="'+(flag?'hot':'shade')+'"><td>'+name+'</td><td class="extra">'+a.level.toFixed(3)+'</td><td>'+pct(a.raw)+'</td><td>'+pct(a.expected)+'</td><td>'+signed(a.centered)+'</td></tr>';
+ }).join('');
+ const v=stats(d.inputs.slow[chosen],y);
+ el('explain').textContent='Decoy '+(chosen+1)+' matches the receiver’s change status on '+v.same+' of 511 transitions. Their individual flip rates alone predict about '+(511*v.expected).toFixed(1)+' matches under independence.';
+}
+function render(){
+ const seed=el('seed').value,src=el('source').value,visible=src==='visible';
+ const counts=summary.runs[seed].counts[rule][src];
+ document.querySelectorAll('[data-rule]').forEach(b=>b.setAttribute('aria-pressed',String(rule===b.dataset.rule)));
+ el('decoy').replaceChildren();for(const j of records[seed].decoys)el('decoy').add(new Option(j+1,j));
+ el('heading').textContent=visible?'Ordinary → slow decoys · exact pairs out of 32':'Hidden parents · prediction on unseen rows';
+ el('world').textContent=(rule==='and'?'Each sender originally lights up with probability 25%. The receiver needs both parents on.':'A shared input rate moves between 25% and 75%. The receiver lights up when its parents differ.')+(visible?'':' An independent, unseen ring produces the outcomes. The visible channels share its density schedule. The constant-zero test baseline is '+(rule==='and'?'75%.':'50%.'));
+ const fmt=d=>visible?d.exact:pct(d.hits/32768);
+ el('cards').innerHTML=Object.entries(names).map(([m,name])=>'<div class="card"><b>'+name+'</b><strong class="big">'+fmt(counts.ordinary[m])+' → '+fmt(counts.slow[m])+'</strong><small>Ordinary → slow</small></div>').join('');
+ el('scores').innerHTML=Object.entries(names).map(([m,name])=>['ordinary','slow'].map(k=>{
+  const v=counts[k][m];
+  return '<tr class="'+(k==='slow'?'shade':'')+'"><td>'+name+'</td><td>'+k+'</td><td>'+v.decoy_slots+'</td><td class="extra">'+(v.covered??'—')+'</td><td>'+(v.exact??'—')+'</td><td class="extra">'+pct(1-v.train_errors/16384)+'</td><td>'+pct(v.hits/32768)+'</td></tr>';
+ }).join('')).join('');
+ inspect(true);
+}
+document.querySelectorAll('[data-rule]').forEach(b=>b.onclick=()=>{rule=b.dataset.rule;render()});
+el('seed').onchange=render;el('source').onchange=render;el('receiver').onchange=()=>inspect(true);
+el('decoy').onchange=()=>inspect(false);el('best').onclick=()=>inspect(true);
+el('reset').onclick=()=>{rule='and';for(const id of ['seed','source','receiver'])el(id).selectedIndex=0;render()};
+render();
+</script></body></html>

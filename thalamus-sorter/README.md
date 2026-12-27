@@ -4,7 +4,7 @@ Prototype implementations of **thalamic topographic map formation** — the firs
 
 ## Current state (2026-12-27)
 
-[ts-00031](00031-slow-decoys/README.md) · Running. Do unrelated slow channels win just by staying quiet?
+[ts-00031](00031-slow-decoys/README.md) · Complete. Adjusting for how often each channel changed recovered all 32 pairs when raw matches found zero on sparse AND.
 
 The sections from "What this is" on describe the first prototypes (`variance/`, `simulated_annealing/`, `greedy/`, `mst/`, `spatial_coherence/`). The work since then is in `dev/` and the numbered experiments below. The design history is in [`SORTER.md`](SORTER.md), the signal design in [`MODALITIES.md`](MODALITIES.md), working notes in [`CLAUDE.md`](CLAUDE.md), `dev/DESIGN.md` and `dev/METRICS.md`.
 
@@ -51,7 +51,7 @@ One row per experiment directory; the status is the one stated in its README. Th
 | [00028](00028-codes-on-the-plane/README.md) | Bottleneck codes on the plane | 2026-11-14 | Complete |
 | [00029](00029-hidden-neighbors/README.md) | Finding the neighbors of an XOR cell | 2026-12-27 | Complete |
 | [00030](00030-unknown-timing/README.md) | Hidden neighbors without a known change time | 2026-12-27 | Complete |
-| [00031](00031-slow-decoys/README.md) | Slow decoys | 2026-12-27 | Running |
+| [00031](00031-slow-decoys/README.md) | Slow decoys | 2026-12-27 | Complete |
 
 ## What this is
 
