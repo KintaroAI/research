@@ -1,0 +1,37 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A 99,392-weight specialist · __NUMBER__</title>
+<style>
+*{box-sizing:border-box}body{max-width:896px;margin:auto;background:#f4f7f3;padding:34px 4%;color:#1d3640;font:16px/1.5 system-ui,sans-serif}
+header{font:600 13px ui-monospace,monospace;letter-spacing:.05em;color:#196450}h1{font-size:clamp(28px,5vw,44px);line-height:1.12;letter-spacing:-.04em;margin:.4em 0}
+h2{font-size:21px;margin:0}p{max-width:78ch;margin:8px 0 15px}section{padding:20px;border-radius:14px;background:white;border:1px solid #d8e1dd;margin:16px auto}
+table{width:100%;border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums}td,th{text-align:right;border-bottom:1px solid #dbe4e0;padding:8px}
+th:first-child,td:first-child{text-align:left}tr.now{background:#e0f1ea}
+select{font:inherit;color:inherit;background:white;border:1px solid #98b7bd;border-radius:6px;padding:6px;margin:8px 0}
+input{width:100%;accent-color:#0d6c62}label{font-weight:600}small{color:#455e67}
+@media(max-width:560px){body{padding:17px 3%}section{padding:11px}td,th{font-size:12px;padding:6px 2px}}
+</style><header>__NUMBER__ &nbsp; / &nbsp; LANGUAGE</header>
+<h1>A 99,392-weight specialist</h1><p id="intro"></p>
+<section><h2>How quickly did it learn?</h2><p>Lower bits per byte is better. The first check requires a TinyStories score of 3.0 or less after 512 training updates.</p>
+<label for="slider" id="now"></label><input type="range" id="slider" min="0" step="1">
+<table><thead id="heads"></thead><tbody id="curve"></tbody></table>
+<p id="decision"></p><small>One seed with a fresh small Transformer. A missing score means that path already stopped.</small></section>
+<section id="long" hidden><h2>At equal training time in updates</h2>
+<label>Readout <select id="pick"><option value="solo">Story model alone</option><option value="512-A">Two probabilities, Shakespeare first</option><option value="512-B">Two probabilities, stories first</option></select></label>
+<table><thead><tr><th>Updates</th><th>Full copy</th><th>Rank 11</th><th>Small</th></tr></thead><tbody id="pairs"></tbody></table>
+<p>Story score at each shared checkpoint. Both mixed streams have typical visits of 512 bytes and always keep the unmodified Shakespeare model available.</p></section>
+<script>
+const d=__DATA__,base=__BASE__,by=id=>document.getElementById(id),fmt=v=>v==null?'—':v.toFixed(4);
+by('intro').textContent='Spend slightly less than the rank-11 branch on a whole two-layer Transformer. It starts its own training from scratch. '+(base?'This run triples the peak learning rate, keeping initialization, examples and checks fixed.':'The peak learning rate is 0.001, with 64 warmup steps.');
+const slide=by('slider');slide.max=d.records.length-1;slide.value=slide.max;
+by('heads').innerHTML=base?'<tr><th>Updates</th><th>Stories, 0.001</th><th>Stories, 0.003</th></tr>':'<tr><th>Updates</th><th>Shakespeare</th><th>Stories</th></tr>';
+function draw(){
+ const item=d.records[+slide.value];by('now').textContent='After '+item.step.toLocaleString()+' updates · '+fmt(item.B.bpb)+' on stories';
+ by('curve').innerHTML=d.records.map((r,i)=>'<tr class="'+(i===+slide.value?'now':'')+'"><td>'+r.step.toLocaleString()+'</td><td>'+fmt(base?base.records[i]?.B.bpb:r.A.bpb)+'</td><td>'+fmt(r.B.bpb)+'</td></tr>').join('');
+}
+function compare(){
+ const key=by('pick').value;
+ by('pairs').innerHTML=d.points.map(p=>'<tr><td>'+p.step.toLocaleString()+'</td>'+[...p.comparisons,p.small].map(a=>'<td>'+fmt(key==='solo'?a.records[0].B.bpb:a.mixed[key].scores.filter.B)+'</td>').join('')+'</tr>');
+}
+by('decision').textContent=d.stop==='failed to learn'?'The run missed the first limit by '+(d.records.at(-1).B.bpb-3).toFixed(4)+' bits per byte. It stopped before testing competition with the old model.':d.stop==='fell behind'?'The small model trailed rank 11 by more than 0.10, ending the run.':'The model reached the final planned checkpoint.';
+by('long').hidden=!d.points.length;by('pick').onchange=compare;slide.oninput=draw;draw();compare();
+</script></html>
