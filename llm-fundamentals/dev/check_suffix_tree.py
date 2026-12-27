@@ -41,7 +41,7 @@ def _tallies(train, contexts):
     return tables
 
 
-def _expected(ctx, tables):
+def _expected(ctx, tables, factor=1):
     # Use mixtures of empirical distributions and their parents to avoid
     # copying a single-answer implementation of the interpolation formula.
     result = {}
@@ -51,7 +51,7 @@ def _expected(ctx, tables):
             counts = table[ctx[8-depth:]]
             freq = np.array([counts[c] for c in ALPHABET], dtype=np.float64) * passes
             total = freq.sum()
-            distinct = len(counts)
+            distinct = factor * len(counts)
             if distinct:
                 empirical = freq/total
                 prior = (total/(total+distinct))*empirical + (distinct/(total+distinct))*prior
@@ -70,7 +70,7 @@ def _expected(ctx, tables):
     return result
 
 
-def audit(train, probes, score):
+def audit(train, probes, score, factor=1):
     """Check every answer for up to 128 probe positions per source, with no updates."""
     positions = {name: _positions(probes[name], SEED+i) for i, name in enumerate('SG')}
     histories = {name: [probes[name][i-8:i] for i in positions[name]] for name in 'SG'}
@@ -83,7 +83,7 @@ def audit(train, probes, score):
         rows = np.repeat(np.asarray(inputs, dtype=np.int64), 27, axis=0)
         targets = np.tile(np.arange(27, dtype=np.int64), len(inputs))
         observed = score(np.column_stack((rows, targets)))
-        expected = [_expected(ctx, tables) for ctx in contexts]
+        expected = [_expected(ctx, tables, factor) for ctx in contexts]
         checks = {}
         for arm in ARMS:
             bits = observed[arm]

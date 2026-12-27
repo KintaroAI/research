@@ -1,0 +1,61 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Trusting rare endings · F00049</title>
+<style>
+*{box-sizing:border-box}body{max-width:1000px;margin:auto;padding:30px 4%;font:16px/1.52 system-ui,sans-serif;color:#193540;background:#f2f6f4}
+header{font:600 13px ui-monospace,monospace;letter-spacing:.05em;color:#156752}h1{font-size:clamp(30px,5vw,46px);letter-spacing:-.04em;line-height:1.1;margin:13px 0}h2{font-size:21px;margin:0}
+p{max-width:80ch;margin:9px 0 15px}section{background:white;border:1px solid #d5e0df;border-radius:15px;padding:20px;margin:15px 0}
+label,select{display:block;max-width:100%;font:600 14px system-ui,sans-serif;color:inherit}
+select{padding:6px;margin-top:4px;border:1px solid #9cb2ba;background:white;border-radius:6px}
+.controls{display:flex;flex-wrap:wrap;gap:14px}input{width:100%;accent-color:#207564}
+canvas{width:100%;height:184px;display:block;background:#f5f8f8;border-radius:5px}
+small{color:#4c636d}table{width:100%;font-size:15px;border-collapse:collapse;font-variant-numeric:tabular-nums}
+td,th{padding:7px;text-align:right;border-bottom:1px solid #dbe4df}td:first-child,th:first-child{text-align:left}tr.on{background:#e0f0e9}
+#finding{padding:12px 14px;background:#eaf3ef;border-radius:6px}b{color:#aa5113}strong{color:#176559}
+@media(max-width:580px){body{padding:15px 3%}section{padding:11px}td,th{padding:6px 2px;font-size:12px}}
+canvas{height:210px}.legend{display:flex;gap:18px;flex-wrap:wrap;font-weight:bold;font-size:14px}.legend span{display:inline-block;background:#f6f8f7;padding:4px 10px;border-radius:5px}
+code{white-space:pre;font-family:ui-monospace,monospace;font-size:1.04em}#sample{font-size:19px}button{border:1px solid #bcc8c5;background:#f6fbfa;padding:7px 12px;color:inherit;border-radius:5px;cursor:pointer}
+@media(max-width:370px){td,th{font-size:10px;padding:5px 1px}section{padding:9px}}
+</style><header>F00049 &nbsp; / &nbsp; LOCAL PREDICTION</header>
+<h1>How much should one example count?</h1>
+<p>The same local tables predict the next letter. A short ending sees many examples. A longer ending may have only one. Change how much the short prediction can influence the long one.</p>
+<section><h2>Follow the same letter down the tree</h2>
+<p>Each step includes one more letter of history. The dot is a space. The two columns on the right show the probability of the actual next letter. The two tested settings were 1 and 8.</p>
+<div class="controls">
+<label>Test<select id="test"><option value="S">Shakespeare</option><option value="G">TinyStories</option></select></label>
+<button id="a">Large loss at 1</button><button id="b">Large gain at 1</button><button id="n">Next random</button></div>
+<p id="sample"></p>
+<label id="strengthText" for="f">Weight on shorter prediction</label>
+<input type="range" id="f" min="1" max="16" value="8" step="1">
+<table id="trace"></table><p id="finding"></p>
+<small>The two extreme examples compare eight versus four characters with the original rule. Other examples come from a fixed random sample. Intermediate slider results are illustrations on one example.</small></section>
+<section><h2>All held-out examples</h2>
+<p>Lower bits per character are better. Both trees have identical counts. The first column in each pair is the original tree. S means Shakespeare and G means TinyStories.</p>
+<table id="pure"></table><p>Adding stories still hurt Shakespeare slightly. These results measure short-context prediction on development passages.</p></section>
+<section><h2>One tree against two memories</h2>
+<p>Both competing systems use the final 20,000 networks. Pair also keeps the old networks. Hybrid uses four-character counts in their place. The tree uses only its pooled counts.</p>
+<label>How is each source presented?<select id="condition"><option value="ordered">In order</option><option value="chunks">Shuffled chunks</option><option value="both">Shuffled chunks and visits</option></select></label>
+<table id="mixed"></table>
+<small>Scale gives the typical visit length. Each row scores every target after the initial eight characters. Saving is the gain over the stronger of Pair and Hybrid on that row. All rows reuse the same two texts.</small></section>
+<script>
+const data=__DATA__,get=id=>document.getElementById(id),fmt=x=>x.toFixed(4),pct=p=>(p*100).toPrecision(3)+'%',word=x=>x.replaceAll(' ','·')
+let idx=0
+function table(labels,rows){return '<tr>'+labels.map(v=>'<th>'+v+'</th>').join('')+'</tr>'+rows.map((r,i)=>'<tr class="'+(i===8?'on':'')+'">'+r.map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('')}
+function example(){
+ const f=+get('f').value,ex=data.examples[get('test').value][idx]
+ get('sample').innerHTML='<code>'+word(ex.context)+' → <strong>'+word(ex.answer)+'</strong></code> &nbsp; target '+(ex.index+1).toLocaleString('en-US')
+ get('strengthText').textContent='Parent weight ×'+f+' · a singleton keeps '+(100*f/(f+1)).toFixed(1)+'% of the parent prediction'
+ let p=1/27
+ get('trace').innerHTML=table(['Ending','Seen','Hits','×1','×'+f],ex.numbers.map(([t,d,c,old],i)=>{
+ if(t)p=(c+f*d*p)/(t+f*d)
+ return ['<code>'+(i?word(ex.context.slice(-i)):'all')+'</code>',t,c,pct(old),pct(p)]
+ }))
+ const delta=Math.log2(p/ex.numbers[8][3])
+ get('finding').textContent='This setting '+(delta>=0?'saved ':'cost ')+Math.abs(delta).toFixed(3)+' bits on this letter relative to the original rule.'
+}
+function mixed(){
+ const v=get('condition').value
+ get('mixed').innerHTML=table(['Scale · first','Tree','Pair','Hybrid','Saving'],['512-S','512-G','64-S','64-G'].map(k=>{const r=data.cases[k+'-'+v];return [k.replace('-',' · '),fmt(r.tree8),fmt(r.pair),fmt(r.hybrid),fmt(r.gain)]}))
+}
+get('pure').innerHTML=table(['Training','S ×1','S ×8','G ×1','G ×8'],['S','G'].map(phase=>[phase==='S'?'S':'S then G',...['S','G'].flatMap(k=>[fmt(data.prior[phase][k].tree8),fmt(data.pure[phase][k].tree8)])]))
+get('f').oninput=get('test').onchange=example;get('a').onclick=()=>{idx=0;example()};get('b').onclick=()=>{idx=1;example()};get('n').onclick=()=>{idx=idx<2||idx===101?2:idx+1;example()};get('condition').onchange=mixed;example();mixed()
+</script>
