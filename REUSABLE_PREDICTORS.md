@@ -12,19 +12,19 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-[C41](column/00041-shifted-cuts/README.md) moved every interior cut
-one step. Shifted solved just 1/12 cue cases throughout, giving 384/4,608
-transfers versus 2,688 ungrouped and 4,608 under both earlier groupings.
-[C40](column/00040-group-boundaries/README.md) had left 37.8% of spans
-intact after shuffling. Six calls and 21 windows alone were insufficient.
+[C42](column/00042-learned-cuts/README.md) learned where to split
+raw actions without the original spellings or feedback. Given six
+pieces of two or three moves, it recovered 2,141/2,147 first-seen
+ambiguous paths versus 187 with random cuts. At 256 trials per cue
+the learner had 12/12 effects versus 7/12. Both reached 12/12 by
+640 and scored 4,608/4,608 on transfer.
 
-**Next proposal** · Infer six groups of two or three moves from the raw
-actions. Compare learned piece frequencies with uniform scores under
-the same dynamic programming search. Choose cuts before each outcome.
-Withhold the original prefix-free dictionary and all cut positions.
-Measure cut recovery, early learning and transfer against the same controls.
-Start with `./research tool "action segmentation"` and the open histories
-in `~/data/research/column/exp_00041/001_shifted/`. [Earlier admission
+**Next proposal** · Hide only the piece count. Keep trial boundaries
+and lengths two and three. Compare normalized learned and uniform
+scores with the same prior over counts. Track count errors, fresh
+splits, cost and early discovery. The data still have six true pieces.
+Start with `./research tool "action segmentation"`, [the parser](column/dev/piece_parser.py)
+and `~/data/research/column/exp_00042/001_learned/`. [Earlier admission
 with four slots](column/00038-limited-memory/README.md) and the
 [weaker-signal test](#3-learned-connections) remain open.
 [Shakespeare parent messages](DECISIONS.md#pause-shakespeare-parent-messages)
@@ -202,8 +202,9 @@ effects at both lengths. [C40](column/00040-group-boundaries/README.md)
 held group count fixed. Shuffled lengths slowed discovery but preserved
 enough alignment to leave the final advantage of original boundaries
 unresolved. [C41](column/00041-shifted-cuts/README.md) displaced all five
-cuts. The result fell below individual moves. Test learned segmentation
-before adding a third round.
+cuts. The result fell below individual moves. [C42](column/00042-learned-cuts/README.md)
+inferred cuts from recurring pieces and sped up discovery at fixed
+piece count. Test unknown count before adding a third round.
 
 Start with asymmetric tiles. Independently learn **A** to rotate a tile a quarter turn, **B** to reflect it
 and **C** to locate a marked feature. Freeze all three. Choose examples on which order changes the answer.

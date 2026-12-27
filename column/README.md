@@ -1,6 +1,6 @@
 # column
 
-**Current · 2026-12-27** · [c/00041](00041-shifted-cuts/README.md) · Complete. Moving all five cuts by one step reduced transfer to 384/4,608. The same actions scored 2,688 ungrouped and 4,608 with the original cuts.
+**Current · 2026-12-27** · [c/00042](00042-learned-cuts/README.md) · Complete. With six pieces of two or three moves, learned cuts recovered 99.72% of first-seen ambiguous splits. At 64 trials they yielded 12/12 correct cue cases versus 2/12 with random cuts. Both finished at 4,608/4,608.
 Self-organizing competitive categorization cell — a cortical minicolumn model.
 
 ## What
@@ -282,7 +282,7 @@ Pure CPU, PyTorch. ~5,000 steps/s for instantaneous and streaming.
 | [00039](00039-recursive-actions/README.md) | Can learned groups themselves become new actions? | Complete · Two seeds, three effects at two lengths. Recursive solved all 4,608 transfers, Flat 2,688, Shuffled zero. Only the half turn was new to both action sets. All hidden spans aligned with learned calls. |
 | [00040](00040-group-boundaries/README.md) | Do learned boundaries help at equal sequence length? | Complete · Two C39 streams. Original versus recut found 12/12 versus 7/12 at trial 256. Both solved 4,608/4,608 final transfers versus 2,688 ungrouped. Partial alignment survived. |
 | [00041](00041-shifted-cuts/README.md) | Can groups still transfer without any original interior cuts? | Complete · Reused two C40 streams and shifted every interior cut for 1,280 trials per cue. Shifted solved 1/12 cue cases at all checkpoints, giving 384/4,608 transfers. Aligned and Recut each solved 4,608, Flat 2,688. |
-| [00042](00042-learned-cuts/README.md) | Can recurring pieces reveal where to split the raw moves? | Planned |
+| [00042](00042-learned-cuts/README.md) | Can recurring pieces reveal where to split the raw moves? | Complete · Reused two C41 streams. Learned all five cuts on 2,141/2,147 first-seen ambiguous paths versus 187 for Uniform. At 256 trials per cue the learners recovered 12/12 versus 7/12 effects. Both solved 4,608/4,608 transfers. |
 
 ## Repository structure
 

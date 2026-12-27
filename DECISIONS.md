@@ -252,4 +252,15 @@ Try inferring boundaries before adding another level. Withhold the four
 original spellings in a discovery test because none is a prefix of another.
 Knowing that dictionary would make the original split directly readable.
 Measure boundary recovery and transfer separately before attributing a
-gain to discovered operations.
+gain to discovered operations. [C42 tested this proposal](#measure-learning-speed-with-inferred-boundaries).
+
+## Measure learning speed with inferred boundaries
+
+**27 December 2026.** [C42](column/00042-learned-cuts/README.md)
+recovered every cut on 2,141/2,147 first-seen ambiguous paths versus
+187 with uniform random cuts. Keep the early checkpoints. The 12/12
+versus 7/12 gap at 256 trials disappeared at 640, and both transferred
+perfectly. Keep random grouping as a control because it preserved 755
+of 2,070 successful spans. Revisit how much of the early lead survives
+once the parser must infer the piece count. A claim about final gains
+needs a test where the control has room to improve.

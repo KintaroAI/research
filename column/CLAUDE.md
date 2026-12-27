@@ -1,6 +1,6 @@
 # Column
 
-Latest check (2026-12-27) · c/00041 · Complete. Moving all five cuts by one step reduced transfer to 384/4,608. The same actions scored 2,688 ungrouped and 4,608 with the original cuts.
+Latest check (2026-12-27) · c/00042 · Complete. With six pieces of two or three moves, learned cuts recovered 99.72% of first-seen ambiguous splits. At 64 trials they yielded 12/12 correct cue cases versus 2/12 with random cuts. Both finished at 4,608/4,608.
 Self-organizing competitive categorization cell — a cortical minicolumn model.
 
 ## Repository Structure
@@ -19,7 +19,7 @@ make test               # legacy import smoke test only, see below
 ```
 
 The legacy `dev/Makefile` flattens its Python assertions into a comment.
-For C32 through C41 run `make test verify` in the experiment directory. The
+For C32 through C42 run `make test verify` in the experiment directory. The
 dedicated tests and archive checks run independently of the legacy recipe.
 
 ## Conventions

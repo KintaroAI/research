@@ -104,10 +104,16 @@ the six lengths. Recovery lagged at 256 trials and matched at 640. The
 37.8% of trials that retained the hidden span and call count supplied
 almost all the final winning correlation. [C41](column/00041-shifted-cuts/README.md)
 moved every interior cut one step. Only one of twelve cue cases passed
-and transfer fell below individual moves. Can a learner infer useful
-boundaries from recurring pieces in raw action strings? Compare uniform
-and learned scores before feedback with the same segmentation search.
-Check whether transfer improves even without exact cut recovery.
+and transfer fell below individual moves. [C42](column/00042-learned-cuts/README.md)
+learned the cuts on 99.72% of first-seen ambiguous paths with the piece
+count known. It led random cuts on early discovery and tied on transfer.
+
+Can the same parser infer how many pieces make a trial? Keep trial edges
+and piece lengths of two or three. Use the same prior over possible
+counts for both arms and normalize piece frequencies. Compare count
+errors, exact splits on new paths, work, early effects and transfer.
+The archived generator always used six pieces. Testing variable true
+counts or overlapping spellings would require separate comparisons.
 
 [Recursive composition protocol](REUSABLE_PREDICTORS.md#4-recursive-composition)
 
