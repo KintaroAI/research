@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-27)** · 63 experiments through [00062](00062-private-transformers/README.md). Running. Give each route a complete single-block Transformer. Compare both bank sizes on Shakespeare followed by stories.
+**State (2026-12-27)** · 64 experiments through [00063](00063-longer-comparison/README.md). Running. Measure changes across 32 excerpts per temporary predictor and challenge the detector with new orders.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -235,6 +235,7 @@ pip install torch numpy
 | [00060-transition-alarm](./00060-transition-alarm/) | Complete | Temporary copies detected both original changes but missed 12 of 32 shifted changes. One excerpt could change the outcome. |
 | [00061-all-phases](./00061-all-phases/) | Running | Launch a new local predictor every excerpt to test whether gaps in coverage caused missed switches. |
 | [00062-private-transformers](./00062-private-transformers/) | Running | Give each route a complete single-block Transformer. Compare both bank sizes on Shakespeare followed by stories. |
+| [00063-longer-comparison](./00063-longer-comparison/) | Running | Measure changes across 32 excerpts per temporary predictor and challenge the detector with new orders. |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 
