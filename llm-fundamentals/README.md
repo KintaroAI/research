@@ -246,7 +246,7 @@ pip install torch numpy
 | [00071-persistent-change](./00071-persistent-change/) | Complete | Requiring 32 consecutive high readings detected all 14 changes within 53–92 excerpts and left 14 controls quiet. One near miss needs attention. |
 | [00072-ordered-split](./00072-ordered-split/) | Planned | Test whether a learner can preserve the first text until a persistent change in letter transitions confirms a switch. |
 | [00073-switching-clocks](./00073-switching-clocks/) | Complete | A faster clock repaired the 32-character failure. The adaptive blend missed its target in all four mixed streams. |
-| [00074-swapped-vowels](./00074-swapped-vowels/) | Planned | Repeat the third source test with two common vowels exchanged. Check whether an existing branch can still share. |
+| [00074-swapped-vowels](./00074-swapped-vowels/) | Complete | With a and e exchanged, learning still went to the story specialist. Both pairs lost ground on the original stories by the first check. |
 | [00075-transfer-alarm](./00075-transfer-alarm/) | Complete | Every vowel swap was detected. Eight unwanted alarms occurred later, including one when two related sources benefited from sharing. |
 | [00076-split-trees](./00076-split-trees/) | Complete | Under the same 3.88 MB limit, a detected split beat pooled counts by 0.048–0.053 bits per character. Equal voting still won short visits. |
 | [00077-hidden-context](./00077-hidden-context/) | Complete | Tracking possible switch times saved 0.219–0.223 bits per character on short visits. Most of the gain came immediately after a switch. |

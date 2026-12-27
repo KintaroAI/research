@@ -1,5 +1,5 @@
 <!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>A third text with two learners · F00068</title>
+<title>__HEADING__ · __EXP__</title>
 <style>
 *{box-sizing:border-box}body{margin:0 auto;max-width:900px;padding:32px 4%;color:#183841;background:#f4f7f3;font:16px/1.53 system-ui,sans-serif}
 header{color:#466969;font-weight:700;font-size:13px;letter-spacing:.1em}h1{font-size:clamp(30px,5vw,52px);line-height:1.04;letter-spacing:-.046em;margin:16px 0}
@@ -19,9 +19,9 @@ button[aria-pressed=true]{border-color:currentColor}#scale{display:flex;overflow
 @media(max-width:560px){body{padding:22px 3%}section{padding:12px}td,th{font-size:13px;padding:7px 2px}#timeline{grid-template-columns:repeat(8,1fr)}}
 @media(max-width:375px){td,th{font-size:11px}button{font-size:12px}#timeline{gap:3px}}
 </style>
-<header>F00068 &nbsp; / &nbsp; CONTINUAL LEARNING</header>
-<h1>A third text with two learners</h1>
-<p>The pair has already learned Shakespeare and GPT-4 TinyStories. Both now predict a new set of stories, written by GPT-3.5. Does training on them cost either old skill?</p>
+<header>__EXP__ &nbsp; / &nbsp; CONTINUAL LEARNING</header>
+<h1>__HEADING__</h1>
+<p>The pair has already learned Shakespeare and GPT-4 TinyStories. Both now predict a new set of stories, written by GPT-3.5.__EXTRA__ Does training on them cost either old skill?</p>
 <nav><label>Earlier training order<select id="order"><option value="SG">Shakespeare first</option><option value="GS">Stories first</option></select></label>
 <label>Who learns now?<select id="mode"><option value="winner">Better predictor</option><option value="random">Random learner</option><option value="frozen">Neither</option></select></label>
 <label>New excerpts<select id="tick"></select></label></nav>
@@ -29,7 +29,7 @@ button[aria-pressed=true]{border-color:currentColor}#scale{display:flex;overflow
 <h2>What changed in the pair?</h2>
 <small>Loss in bits per character on separate passages. Lower is better. A positive saving means the forecast improved.</small>
 <table><thead><tr><th>Test</th><th>Before</th><th>Now</th><th>Saved</th></tr></thead><tbody id="tests"></tbody></table>
-<p id="note"></p><small>The target is to save at least 0.03 on new stories while losing at most 0.03 on each of the four older tests.</small>
+<p id="note"></p>__COMPARE__<small>The target is to save at least 0.03 on new stories while losing at most 0.03 on each of the four older tests.</small>
 </section>
 <section><h2>Where did the updates go?</h2>
 <div id="role"></div><div id="caption"></div>
@@ -63,7 +63,7 @@ function update(){
   return '<tr class="'+(k==='H'?'em':'')+'"><td>'+n+'</td><td>'+fmt(x)+'</td><td>'+fmt(y)+'</td><td>'+delta(x-y)+'</td></tr>'
  }).join('')
  el('note').textContent=(d.pass_scores?'Both targets reached at this point. ':d.peak>.03?'An old test exceeds the cost limit. ':'New stories have yet to clear the target. ')+(d.stop&&t<6144?'Training stopped here. ':'')+'The largest increase on an old test was '+fmt(d.peak)+'.'
- const count=a.blocks.slice(0,t/64).reduce((sum,x)=>sum+x.got,0)
+__COMPARE_JS__ const count=a.blocks.slice(0,t/64).reduce((sum,x)=>sum+x.got,0)
  el('role').textContent='Before the new stories, '+(a.g?'Saved':'Live')+' was better at the original story test. This identifies the story specialist here. The learners receive no source labels.'
  el('caption').textContent=mode==='frozen'?'Neither learner received updates.':count+' story updates (teal) and '+(t-count)+' other updates (orange).'
  el('amount').style.width=100*count/t+'%'
