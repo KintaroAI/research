@@ -232,7 +232,7 @@ pip install torch numpy
 | [00057-branch-value](./00057-branch-value/) | Complete | Ranking branches by predictive value recovered 75% of the loss from frequency pruning and still missed the quality limit. |
 | [00058-fast-opening](./00058-fast-opening/) | Running | Start fast and slow both learners only when prediction errors signal a change. |
 | [00059-packed-branches](./00059-packed-branches/) | Complete | Under the same absolute limit the compact tree cost only 0.00870 extra bits per character. Both neural mixtures passed too. |
-| [00060-transition-alarm](./00060-transition-alarm/) | Running | Use local changes in predictions of character pairs to detect a new text. |
+| [00060-transition-alarm](./00060-transition-alarm/) | Complete | Temporary copies detected both original changes but missed 12 of 32 shifted changes. One excerpt could change the outcome. |
 | [00061-all-phases](./00061-all-phases/) | Running | Launch a new local predictor every excerpt to test whether gaps in coverage caused missed switches. |
 
 ## Improvement Ideas: Encouraging Delayed Generalization

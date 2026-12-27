@@ -1,0 +1,83 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Detecting a new text · __EXP__</title>
+<style>
+*{box-sizing:border-box}body{max-width:1000px;margin:auto;padding:30px 4%;font:16px/1.52 system-ui,sans-serif;color:#193540;background:#f2f6f4}
+header{font:600 13px ui-monospace,monospace;letter-spacing:.05em;color:#156752}h1{font-size:clamp(30px,5vw,46px);letter-spacing:-.04em;line-height:1.1;margin:13px 0}h2{font-size:21px;margin:0}
+p{max-width:80ch;margin:9px 0 15px}section{background:white;border:1px solid #d5e0df;border-radius:15px;padding:20px;margin:15px 0}
+label,select{display:block;max-width:100%;font:600 14px system-ui,sans-serif;color:inherit}
+select{padding:6px;margin-top:4px;border:1px solid #9cb2ba;background:white;border-radius:6px}
+.controls{display:flex;flex-wrap:wrap;gap:14px}input{width:100%;accent-color:#207564}
+canvas{width:100%;height:184px;display:block;background:#f5f8f8;border-radius:5px}
+small{color:#4c636d}table{width:100%;font-size:15px;border-collapse:collapse;font-variant-numeric:tabular-nums}
+td,th{padding:7px;text-align:right;border-bottom:1px solid #dbe4df}td:first-child,th:first-child{text-align:left}tr.on{background:#e0f0e9}
+#finding{padding:12px 14px;background:#eaf3ef;border-radius:6px}b{color:#aa5113}strong{color:#176559}
+@media(max-width:580px){body{padding:15px 3%}section{padding:11px}td,th{padding:6px 2px;font-size:12px}}
+canvas{height:210px}.legend{display:flex;gap:18px;flex-wrap:wrap;font-weight:bold;font-size:14px}.legend span{display:inline-block;background:#f6f8f7;padding:4px 10px;border-radius:5px}
+#bars{display:grid;grid-template-columns:repeat(12,1fr);gap:4px;margin:12px auto}
+button{border:2px solid transparent;border-radius:5px;padding:8px 0;font:600 13px system-ui;cursor:pointer;color:#143842}
+button[aria-pressed=true]{border-color:currentColor}
+@media(max-width:390px){td,th{font-size:10px;padding:5px 1px}button{font-size:11px}section{padding:10px}}
+#plot{height:270px}#row{margin-top:12px}
+table button{background:#eef4f4;padding:4px 8px}
+</style>
+<header>__EXP__ &nbsp; / &nbsp; LOCAL CHANGE DETECTION</header>
+<h1>When does a new text announce itself?</h1>
+<p>Each letter predicts its next neighbor. A large table keeps counts from the start. Two smaller copies get chances to prove that the pattern has changed by predicting the next letters better.</p>
+<div class="controls"><label>Test<select id="case"></select></label>
+<label>Zoom to<select id="where"><option value="switch">Actual change</option><option value="cross">First alarm</option></select></label></div>
+<section>
+<h2 id="verdict"></h2>
+<p id="why"></p>
+<div class="legend"><span><strong>Copy A</strong></span><span><b>Copy B</b></span><span>Dashed · alarm threshold</span></div>
+<canvas id="plot" aria-label="Cumulative bits saved over the stable model in each temporary copy"></canvas>
+<small>The vertical line marks the first excerpt of the new text. The curves show bits saved over the slow table since each copy started. Negative means a worse prediction.</small>
+<label id="row">Inspect an update<input type="range" id="inspect"></label>
+<p id="finding"></p></section>
+<section><h2>Other timings</h2><p>Choose an order and timing. S means Shakespeare, G and H are two types of TinyStories. The number after the order is the number of excerpts cut from the first text. The tests share material.</p>
+<table><thead><tr><th>Test</th><th>Change after</th><th>Alarm</th><th>Delay</th></tr></thead><tbody id="scores"></tbody></table></section>
+<section><h2>What the alarm can tell us</h2><p id="conclusion"></p><p>The copies use probabilities from earlier rows only. Each new row supplies 128 actual transitions after its forecast. The 64-bit requirement is a design choice. Alarm timing by itself tells us little about whether a second Transformer can improve prediction.</p></section>
+<script>
+const data=__DATA__, cases=data.cases, el=k=>document.getElementById(k),list=Object.entries(cases)
+let cur,lo,hi
+function inspect(){
+ const t=+el('inspect').value, v=cur.trace[t]
+ el('finding').textContent='Update '+t+' · '+(t>cur.boundary?'New text, excerpt '+(t-cur.boundary):'First text')+'. Slow cost '+v[0].toFixed(1)+' bits. Copy A saved '+v[1].toFixed(2)+' now and '+v[3].toFixed(2)+' in total. Copy B saved '+v[2].toFixed(2)+' now and '+v[4].toFixed(2)+' in total.'
+ const c=el('plot'),w=c.clientWidth,h=c.clientHeight,p=c.getContext('2d')
+ c.width=2*w;c.height=2*h;p.scale(2,2)
+ const domain=Array.from({length:hi-lo+1},(_,i)=>i+lo)
+ const values=domain.flatMap(i=>cur.trace[i].slice(3))
+ const mn=Math.floor(Math.min(0,...values)/20)*20, mx=Math.ceil(Math.max(80,...values)/20)*20
+ const x=i=>44+(w-62)*(i-lo)/(hi-lo),y=a=>12+(h-40)*(mx-a)/(mx-mn)
+ p.font='12px system-ui'
+ for(let i=0;i<=4;i++){
+  const a=mn+i*(mx-mn)/4
+  p.fillStyle='#dbe6e6';p.fillRect(x(lo),y(a),w-62,1)
+  p.fillStyle='#3a5861';p.fillText(a,5,y(a)+4)
+ }
+ for(let a of [lo,Math.floor((hi+lo)/2),hi])p.fillText(a,x(a)-14,h-5)
+ p.setLineDash([5,3]);p.strokeStyle='#607282';p.beginPath();p.moveTo(x(lo),y(64));p.lineTo(x(hi),y(64));p.stroke();p.setLineDash([])
+ p.fillStyle='#93aaa7';p.fillRect(x(cur.boundary+1),10,2,h-38)
+ p.fillStyle='#283044';p.fillRect(x(t),11,1,h-39)
+ for(let j=3;j<=4;j++){
+  p.strokeStyle=p.fillStyle=j===3?'#176559':'#aa5113';p.lineWidth=2
+  p.beginPath();domain.forEach(i=>p.lineTo(x(i),y(cur.trace[i][j])));p.stroke()
+  p.beginPath();p.arc(x(t),y(v[j]),4,0,Math.PI*2);p.fill()
+ }
+}
+function choose(){
+ cur=cases[el('case').value]
+ const at=el('where').value==='cross'&&cur.first?cur.first:cur.boundary
+ lo=Math.max(1,at-47);hi=Math.min(cur.boundary+32,at+32)
+ el('inspect').min=lo;el('inspect').max=hi
+ el('inspect').value=cur.first&&cur.first>=lo&&cur.first<=hi?cur.first:cur.boundary+1
+ el('verdict').textContent=cur.reason==='premature'?'False alarm at '+cur.first:cur.first?'Detected in '+cur.delay+' updates':'No alarm within 32 updates'
+ el('why').textContent='The highest savings before the change were '+cur.highest_before.toFixed(2)+' bits. After the change they reached '+cur.highest_after.toFixed(2)+' bits. A copy must earn over 64.'
+ el('where').disabled=cur.first===null
+ inspect()
+}
+el('case').innerHTML=list.map(([k])=>'<option>'+k+'</option>').join('')
+el('scores').innerHTML=list.map(([k,r])=>'<tr><td><button>'+k+'</button></td><td>'+r.boundary+'</td><td>'+(r.first??'—')+'</td><td>'+(r.delay??'—')+'</td></tr>').join('')
+el('scores').querySelectorAll('button').forEach(b=>b.onclick=()=>{el('case').value=b.textContent;choose();el('case').focus();window.scrollTo(0,0)})
+el('conclusion').textContent=data.passed?'The original and shifted tests passed.':'The detector missed at least one required change. Later stress tests were skipped.'
+el('case').onchange=choose;el('where').onchange=choose;el('inspect').oninput=inspect;window.onresize=inspect;choose()
+</script>
