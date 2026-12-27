@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-27)** · 55 experiments through [00054](00054-tree-after-learning/README.md). Running. Does a second Transformer help when both systems consult the same count tree?
+**State (2026-12-27)** · 56 experiments through [00055](00055-cold-start/README.md). Running. Can a random learner discover a second branch in a single pass through each text?
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -227,6 +227,7 @@ pip install torch numpy
 | [00052-share-predictions](./00052-share-predictions/) | Complete | The 75% tree and 25% Transformer forecast led on all 16 streams. Cutting between words removed much of the Transformer advantage after switches. |
 | [00053-long-absence](./00053-long-absence/) | Running | Keep the familiar source away for 6,656 updates after an autonomous split. Compare updating the winner with training Live alone. |
 | [00054-tree-after-learning](./00054-tree-after-learning/) | Running | Does a second Transformer help when both systems consult the same count tree? |
+| [00055-cold-start](./00055-cold-start/) | Running | Can a random learner discover a second branch in a single pass through each text? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 
