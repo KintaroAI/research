@@ -1,6 +1,6 @@
 # 00478 · Can a small command adapter preserve both control rules?
 
-**Complete, pending tag · 2026-12-26.** [Plan](../tasks/00493-command-adapter.md) · [Reproduce](Makefile)
+**Complete · 2026-12-26.** Source `exp/vm-00478` · [Plan](../tasks/00493-command-adapter.md) · [Reproduce](Makefile)
 
 **An 80-weight command adapter preserved all original moves and learned reversed controls without replay.** It predicted the right board in both modes on 14,015 of 14,032 conflicts. Training the full movement predictor in vm477 left zero correct in both. The adapter also preserved every original maze solution, but solved fewer reversed mazes than the retrained model. The lamp brightness difference made this switch particularly easy to separate.
 
@@ -67,6 +67,8 @@ The adapter preserved all original A plans and played trajectories exactly. It m
 Run `make test run OUT=/tmp/vm478-copy` here with vm451, vm465, vm469, vm476 and vm477 available. [Code](../dev/navadapter.py) · [CPU verification](../dev/navadapter_verify.py) · [Configuration](/home/user/data/research/visual-motor-agent/exp_00478/config.json) · [Weights and command scores at every update](/home/user/data/research/visual-motor-agent/exp_00478/training.npz) · [Archive hashes](/home/user/data/research/visual-motor-agent/exp_00478/SHA256RESULT)
 
 An initial implementation cached all projected boards together. It failed the first-loss check against vm477. Recomputing both ways reproduced the discrepancy, 1.058899 for the whole table and 1.058931 for minibatches. Continuous and discrete identity inputs agreed exactly in both calculations. We restored vm477's minibatch projection and repeated the same seed without changing the checks.
+
+A [clean copy of the tag](/home/user/data/research/visual-motor-agent/exp_00478/tag-verification.log) passed 114 tests, the media tests and independent CPU checks. It reproduced the experiment, scores, viewer, chart and video byte for byte.
 
 ## Next
 
