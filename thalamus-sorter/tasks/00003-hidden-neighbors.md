@@ -2,6 +2,8 @@
 
 **Date** 2026-12-27
 
+**Status** Complete. See the [results](../00029-hidden-neighbors/README.md).
+
 **Experiment** [ts-00029](../00029-hidden-neighbors/README.md)
 
 ## Question

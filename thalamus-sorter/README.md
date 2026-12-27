@@ -4,7 +4,7 @@ Prototype implementations of **thalamic topographic map formation** — the firs
 
 ## Current state (2026-12-27)
 
-[ts-00029](00029-hidden-neighbors/README.md) · Running. Can time-local correlations find a shortlist of candidate input pairs for a learned rule?
+[ts-00029](00029-hidden-neighbors/README.md) · Complete. Two correlation windows found 64/64 hidden input pairs with changing activity versus 1/64 when pooled. Fair XOR remained at 1/64.
 
 The sections from "What this is" on describe the first prototypes (`variance/`, `simulated_annealing/`, `greedy/`, `mst/`, `spatial_coherence/`). The work since then is in `dev/` and the numbered experiments below. The design history is in [`SORTER.md`](SORTER.md), the signal design in [`MODALITIES.md`](MODALITIES.md), working notes in [`CLAUDE.md`](CLAUDE.md), `dev/DESIGN.md` and `dev/METRICS.md`.
 
@@ -49,7 +49,7 @@ One row per experiment directory; the status is the one stated in its README. Th
 | [00026](00026-transformer-columns/README.md) | Transformer columns | 2026-03-29 to 2026-04-05 | Complete |
 | [00027](00027-homeostatic-fatigue-column/README.md) | Homeostatic-fatigue column | 2026-04-05 | In progress |
 | [00028](00028-codes-on-the-plane/README.md) | Bottleneck codes on the plane | 2026-11-14 | Complete |
-| [00029](00029-hidden-neighbors/README.md) | Hidden neighbors | 2026-12-27 | Running |
+| [00029](00029-hidden-neighbors/README.md) | Finding the neighbors of an XOR cell | 2026-12-27 | Complete |
 
 ## What this is
 
