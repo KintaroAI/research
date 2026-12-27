@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hidden neighbors under changing conditions · ts-00030</title>
+<style>
+:root{--ink:#173738;--teal:#006b59;--line:#d3dfda;--grey:#496663;--paper:#f5f6f2;--light:#e3f3eb;--amber:#a7500f;--mono:ui-monospace,'Liberation Mono',monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 system-ui,sans-serif}
+main{max-width:1100px;margin:auto;padding:30px 24px}
+h1,h2,h3{line-height:1.2;letter-spacing:-.025em;margin:8px 0}h1{font-size:clamp(29px,3.8vw,41px)}h2{font-size:clamp(22px,2.8vw,27px)}
+p{max-width:92ch;margin:10px 0}
+section{margin:18px auto;padding:22px;background:white;border-radius:16px;border:1px solid var(--line)}
+header,.flex,.controls,.legend{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+header,.controls{justify-content:space-between;gap:12px}
+.controls{margin:16px 0}
+.eyebrow{font:600 12px var(--mono);text-transform:uppercase;color:var(--teal);letter-spacing:.08em}
+.note,small,footer,details{font-size:14px;color:var(--grey)}
+button,select{font:inherit;color:inherit;border:1px solid #9cb1a9;cursor:pointer;background:white;border-radius:8px;padding:7px 10px;min-height:38px}
+button[aria-pressed=true]{color:white;background:var(--teal);border-color:var(--teal)}
+button:hover,select:hover{border-color:var(--teal)}
+:focus-visible{outline:3px solid #d27214;outline-offset:2px}
+table{width:100%;border-collapse:collapse;font-size:14px;text-align:right;font-variant-numeric:tabular-nums}
+td,th{padding:10px 9px;border-bottom:1px solid var(--line);vertical-align:middle}
+th{font-weight:600;color:var(--grey)}
+th:first-child,td:first-child{text-align:left}
+td button{min-height:30px;padding:4px 8px}
+tr.selected{background:#eef7f3}
+tr td.spot{background:#d5eee2}
+tr td.spot strong{color:var(--teal)}
+td strong{font:600 18px var(--mono)}td span.rate{font:13px var(--mono);color:var(--grey);margin-left:6px}
+.bar{height:6px;background:#edf1ef;border-radius:5px;overflow:hidden;margin-top:5px}
+.bar div{height:100%;background:#288875}
+#timings{display:grid;gap:14px;margin:18px 0}
+.time-row{display:grid;grid-template-columns:160px minmax(120px,1fr) 95px;align-items:center;gap:12px}
+.time-row span:last-child{text-align:right;font:600 16px var(--mono)}
+svg{display:block;width:100%;height:37px}
+.legend{font-size:13px;color:var(--grey);gap:15px}
+.legend span:before{content:'';display:inline-block;width:13px;height:13px;border-radius:3px;vertical-align:middle;margin-right:6px}
+.legend .lo:before{background:#a4d0c4}.legend .hi:before{background:#085649}.legend .cut:before{width:3px;background:#d16408}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0}
+.metrics>div{background:#f1f7f4;padding:14px 16px;border-left:3px solid #95beb0;border-radius:0 9px 9px 0}
+.big{display:block;font:600 clamp(19px,2.3vw,26px) var(--mono);margin-bottom:7px;color:var(--teal)}
+details{border-top:1px solid var(--line);padding-top:14px;margin-top:20px}
+summary{font-weight:600;color:var(--teal);cursor:pointer}
+#scorecard{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}
+.card{background:#f1f7f4;border-radius:11px;padding:16px;font-size:14px}
+.card p{margin:4px 0;line-height:1.4}
+.card.fail{background:#fbf3e9}.fail .eyebrow{color:var(--amber)}
+@media(max-width:850px){
+ td,th{padding:8px 5px}td span.rate{display:block;margin:3px 0 0}section{padding:16px}
+ .time-row{grid-template-columns:144px 1fr 93px;gap:7px}
+ .metrics{gap:7px}.metrics>div{padding:10px 11px}
+}
+@media(max-width:590px){
+ main{padding:17px 10px}body{font-size:14px}section{padding:14px 10px}
+ h2{font-size:21px}button,select{font-size:13px;padding:6px}
+ td,th{font-size:12px;padding:8px 2px}td span.rate{font:11px var(--mono)}td strong{font-size:14px}
+ td button{font-size:12px;padding:6px 4px;min-height:27px}
+ .metrics{grid-template-columns:1fr 1fr}.metrics>div:last-child{grid-column:1/-1}
+ .flex{gap:6px}.metrics>div{font-size:13px}
+ #grid{table-layout:fixed}#grid th:first-child{width:24%}
+ .time-row{grid-template-columns:1fr auto;gap:4px}.time-row svg{grid-area:2/1/3/3}
+ #scorecard{grid-template-columns:1fr}.legend{gap:8px}.legend span{font-size:12px}
+ #baseline td,#baseline th{padding:8px 3px}
+}
+@media(max-width:385px){
+ td button{padding:5px 2px;font-size:11px}td,th{font-size:11px}td span.rate{font-size:10px}
+ #grid td,#grid th{padding:8px 1px}
+}
+</style>
+</head>
+<body>
+<main>
+<header><div class="eyebrow">KintaroAI &nbsp; / &nbsp; Thalamus sorter &nbsp; / &nbsp; ts-00030</div><button id="reset">Reset</button></header>
+<h1>Can brief agreement reveal a connection?</h1>
+<p>Each receiver lights up when its two hidden inputs differ. A change in how often inputs light up can reverse which signals agree. Try changing the timing while keeping the exact same observations.</p>
+<div class="controls">
+<div class="flex" id="duty"><b>Time in dense state</b><button data-duty="50">50%</button><button data-duty="75">75%</button></div>
+<label>Seed &nbsp;<select id="seed"></select></label>
+</div>
+<section>
+<div class="eyebrow">01 &nbsp; / &nbsp; Timing test</div>
+<h2>Keep eight candidates, test every pair</h2>
+<p>All methods score 64 individual senders and try 28 pairs per receiver. Select a method and a mean run length. Each box gives <b>exact pairs out of 64</b> and the percentage of correct predictions on 1,024 unseen rows of fair inputs.</p>
+<div class="controls"><div class="flex" id="length"><b>Mean run length</b></div></div>
+<table id="grid">
+<thead><tr><th>Method</th><th>4</th><th>16</th><th>64</th><th>128</th><th>Shuffle</th></tr></thead>
+<tbody id="results"></tbody>
+</table>
+<p id="methodNote" class="note"></p>
+</section>
+<section>
+<div class="eyebrow">02 &nbsp; / &nbsp; Same rows, different order</div>
+<h2 id="detail"></h2>
+<div id="timings"></div>
+<div class="legend"><span class="lo">Sparse · 25% on</span><span class="hi">Dense · 75% on</span><span class="cut" id="cut">Window edge</span></div>
+<p class="note">Each strip shows the hidden conditions for 512 observations. Inputs and outputs were shuffled together. The learner never receives the condition labels. Each detector receives the complete sender and receiver histories during training.</p>
+<div class="metrics" aria-live="polite">
+<div><span class="big" id="change"></span>Exact pairs gained over shuffle</div>
+<div><span class="big" id="acc"></span>Prediction on fair rows</div>
+<div><span class="big" id="cost"></span><span id="unit"></span></div>
+</div>
+<p id="explain"></p>
+<h3>Controls in this seed</h3>
+<table id="baseline">
+<thead><tr><th>World</th><th>Exact pairs</th><th>Training</th><th>Test</th><th>Test after<br>shuffle</th></tr></thead><tbody id="controls"></tbody>
+</table>
+<p class="note">Each control uses the selected method. Independent outputs have no parents. In fair XOR, knowing either input alone gives no information about the result.</p>
+</section>
+<section>
+<div class="eyebrow">03 &nbsp; / &nbsp; Predeclared checks</div>
+<h2>Does the method work across speeds?</h2>
+<div id="scorecard"></div>
+<p class="note">Each count is how many of the four mean lengths passed. A method needs at least three at each density share on each seed. Both methods were selected before seeing test results.</p>
+<details><summary>What earns a pass?</summary>
+<p>At least 48 exact pairs out of 64 and at least 85% correct predictions. At 50% dense, the method must also gain 32 pairs over both pooling and its own shuffled control. At 75% dense, it must stay within eight pairs of pooling or do better. A lasting density bias can make even the shuffled rows informative.</p>
+<p>Individual durations vary. We rotated the recording so that no change coincides with any window boundary. Each training set contains unique observations, and each grouped comparison uses the very same rows across speeds. The four ordered conditions share a single shuffled control. The methods see no world identifier or physical positions.</p>
+</details>
+</section>
+<footer>Exploratory CPU comparison · 64 receivers per seed · One fixed wiring per seed · Values embedded for offline use</footer>
+</main>
+<script>
+'use strict';
+const data=__SUMMARY__;
+const names={pool:'Pooled',w8:'Window 8',w32:'Window 32',w128:'Window 128',persist:'One step'};
+const speeds=[4,16,64,128];
+const el=id=>document.getElementById(id);
+const rate=x=>(100*x).toFixed(1)+'%';
+const acc=d=>d.hits/(data.held_out*data.receivers);
+let duty=50,method='persist',lengthChoice=16;
+for(const seed of Object.keys(data.runs))el('seed').add(new Option(seed,seed));
+for(const b of document.querySelectorAll('[data-duty]'))b.onclick=()=>{duty=+b.dataset.duty;render()};
+for(const n of speeds){
+ const b=document.createElement('button');b.textContent=n;b.dataset.len=n;
+ b.onclick=()=>{lengthChoice=n;render()};el('length').appendChild(b);
+}
+function stripe(label,r,key,width){
+ const states=r.regimes[key];
+ let path='';
+ for(let i=0;i<states.length;i++)if(states[i]==='1')path+='M '+i+' 0 h1 v30 h-1 z ';
+ let overlay='';
+ if(width)for(let i=width;i<states.length;i+=width)overlay+='<path d="M '+i+' 0 v30" stroke="#d16408" stroke-width="1.3" vector-effect="non-scaling-stroke"/>';
+ return '<div class="time-row"><span>'+label+' · '+r.switches[key]+' shifts</span><svg preserveAspectRatio="none" viewBox="0 0 512 30" role="img" aria-label="'+label+' density regime across training rows"><rect width="512" height="30" fill="#a4d0c4"/><path d="'+path+'" fill="#085649"/>'+overlay+'</svg><span>'+r.counts[key][method].exact+' / 64</span></div>';
+}
+function render(){
+ const run=data.runs[el('seed').value],key=duty+'-'+lengthChoice,shuffle=duty+'-shuffle';
+ const rows=run.counts,primary=rows[key][method],other=rows[shuffle][method];
+ document.querySelectorAll('[data-duty]').forEach(b=>b.setAttribute('aria-pressed',String(duty===+b.dataset.duty)));
+ document.querySelectorAll('[data-len]').forEach(b=>b.setAttribute('aria-pressed',String(lengthChoice===+b.dataset.len)));
+ el('results').replaceChildren();
+ for(const m of data.methods){
+  const tr=document.createElement('tr'),head=document.createElement('td'),button=document.createElement('button');
+  button.textContent=names[m];button.dataset.method=m;button.setAttribute('aria-pressed',String(method===m));
+  button.onclick=()=>{method=m;render();document.querySelector('[data-method="'+m+'"]').focus({preventScroll:true})};
+  head.appendChild(button);tr.appendChild(head);tr.className=method===m?'selected':'';
+  for(const n of [...speeds,'shuffle']){
+   const d=rows[duty+'-'+n][m],cell=document.createElement('td');
+   if(m===method&&n===lengthChoice)cell.className='spot';
+   cell.innerHTML='<strong>'+d.exact+'</strong><span class="rate">'+rate(acc(d))+'</span><div class="bar"><div style="width:'+(100*d.exact/64)+'%"></div></div>';
+   tr.appendChild(cell);
+  }
+  el('results').appendChild(tr);
+ }
+ const streaming=method==='persist',pool=method==='pool',width=method.startsWith('w')?+method.slice(1):0;
+ el('methodNote').textContent=streaming?'Record whether sender and receiver agree. At the next observation, reward the edge if their agreement status stayed the same. Each edge needs one previous bit and a counter.':
+ pool?'Take the absolute Pearson correlation over the whole history. Reordering the same paired observations leaves this score unchanged.':
+ 'Divide the recording into fixed windows of '+width+' rows. Measure absolute correlation in each window, then average the magnitudes. No window edge lines up with a density change.';
+ el('detail').textContent=names[method]+' · '+lengthChoice+' rows per run on average';
+ el('timings').innerHTML=stripe('Ordered',run,key,width)+stripe('Shuffled',run,shuffle,width);
+ el('cut').hidden=!width;
+ el('change').textContent=(primary.exact>other.exact?'+':'')+(primary.exact-other.exact);
+ el('acc').textContent=rate(acc(primary));
+ el('cost').textContent=streaming?'511':String(width?512/width:1);
+ el('unit').textContent=streaming?'Adjacent comparisons per edge':'Correlations per edge';
+ el('explain').textContent='For a real input, agreement with the XOR result means the other input was off. When the input density persists, this relationship often lasts for another observation. '+(duty===75?'With unequal durations the whole recording also contains a useful bias.':'With equal durations the two regimes can cancel each other in a pooled score.');
+ const title={and:'Fair AND',fair:'Fair XOR',noise:'Independent'};
+ el('controls').innerHTML=Object.entries(title).map(([t,name])=>{
+  const d=rows[t][method];return '<tr><td>'+name+'</td><td>'+(d.exact===null?'—':d.exact+' / 64')+'</td><td>'+rate(1-d.train_errors/32768)+'</td><td>'+rate(acc(d))+'</td><td>'+rate(acc(rows[t+'-shuffle'][method]))+'</td></tr>';
+ }).join('');
+}
+for(const m of ['persist','w32']){
+ const card=document.createElement('div');card.className='card'+(data.passed[m]?'':' fail');
+ card.innerHTML='<div class="eyebrow">'+(data.passed[m]?'Passed':'Missed')+' · '+names[m]+'</div>'+
+ Object.entries(data.runs).map(([seed,r])=>'<p>Seed '+seed+' &nbsp;·&nbsp; 50% dense <b>'+r.passing['50'][m].length+'/4</b> &nbsp;·&nbsp; 75% dense <b>'+r.passing['75'][m].length+'/4</b></p>').join('');
+ el('scorecard').appendChild(card);
+}
+el('reset').onclick=()=>{duty=50;method='persist';lengthChoice=16;el('seed').selectedIndex=0;render()};
+el('seed').onchange=render;render();
+</script>
+</body></html>

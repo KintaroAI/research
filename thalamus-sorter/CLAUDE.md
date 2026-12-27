@@ -6,7 +6,7 @@ Topographic map formation via temporal correlation — neurons that fire togethe
 
 - **`dev/`** — Active development (work here)
 - **`NNNNN-experiment-name/`** — Archived experiment snapshots with README documenting results
-- Experiments use `ts-NNNNN` naming. Latest · ts-00030 · Running. Can local evidence reveal neighbors with unknown changes in cue timing?
+- Experiments use `ts-NNNNN` naming. Latest · ts-00030 · Complete. Counting coincident changes passed 15/16 checks versus 10/16 for fixed 32-row windows. Fair independent XOR remained difficult.
 
 ## Setup & Run
 

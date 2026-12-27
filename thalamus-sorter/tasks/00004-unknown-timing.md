@@ -2,6 +2,8 @@
 
 **Date** 2026-12-27
 
+**Status** Complete. See the [results](../00030-unknown-timing/README.md).
+
 **Experiment** [ts-00030](../00030-unknown-timing/README.md)
 
 ## Question
