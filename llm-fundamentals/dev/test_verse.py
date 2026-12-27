@@ -43,3 +43,13 @@ class WriterTest(unittest.TestCase):
                     for name, value in opt.state[p].items():
                         self.assertTrue(torch.equal(value,old.state[q][name]))
                 self.assertNotEqual(opt.state[p]['exp_avg'].data_ptr(),old.state[q]['exp_avg'].data_ptr())
+
+
+class GateTest(unittest.TestCase):
+    def test_both_pairs_and_near_tie(self):
+        from verse_growth import fit_selector
+        x = torch.tensor([[0]*33,[1]*33])
+        gate = fit_selector(x,torch.tensor([0,1]),x)
+        gate.limit = 0.
+        self.assertEqual(gate(x).tolist(),[[True,True,False,False],[False,False,True,True]])
+        self.assertTrue(gate(torch.full((1,33),2)).all())
