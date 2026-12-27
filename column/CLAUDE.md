@@ -1,6 +1,6 @@
 # Column
 
-Latest check (2026-12-27) · c/00036 · Complete. Both methods recovered all four hidden operations on two seeds. Pooling equivalent actions helped earlier under balanced exploration.
+Latest check (2026-12-27) · c/00037 · Complete. Random exploration recovered four groups on both seeds. Pooling missed the planned advantage over separate counts.
 Self-organizing competitive categorization cell — a cortical minicolumn model.
 
 ## Repository Structure
@@ -19,7 +19,7 @@ make test               # legacy import smoke test only, see below
 ```
 
 The legacy `dev/Makefile` flattens its Python assertions into a comment.
-For C32 and C33 run `make test verify` in the experiment directory. The
+For C32 through C39 run `make test verify` in the experiment directory. The
 dedicated tests and archive checks run independently of the legacy recipe.
 
 ## Conventions

@@ -307,8 +307,12 @@ their occurrences with the final success bit. Pool strings of equal length when 
 permutations move every pixel identically. At 256 trials per cue this recovered 8/8 effects
 and lengths versus 6/8 with separate counts. At 1,280 both solved all 3,072 transfer trials.
 Only the three-turn cue drove the earlier difference. Testing every six-action sequence at
-every placement makes the correct pooled feature optimal by construction. Check performance
-under uneven exploration before extending to approximate skills.
+every placement makes the correct pooled feature optimal by construction. [C37] sampled with replacement
+and recovered all four operations on both seeds by 256. Separate counts caught up by 640
+and lost one group by the end. The planned lead at both checkpoints failed. Check actual
+coverage before claiming sparse discovery. Each seed had already seen 63/64 paths by 256.
+
+The four-slot comparison [C38] and the second round of discovery [C39] are under review.
 
 Compare against one cell with enough outputs. Local receptive fields helped on a wider conjunction task [C16].
 A recurrent ring failed to beat single cells on either tested task [C15]. On 16 clusters a single 16-output
@@ -1799,7 +1803,7 @@ The [reusable predictors plan](REUSABLE_PREDICTORS.md) sets the order and descri
    testing whether a decoy takes its place [C31] [S33] [C32] [C34].
 4. [Recursive composition](REUSABLE_PREDICTORS.md#4-recursive-composition) tests whether learned operations
    can solve unfamiliar combinations while their weights stay frozen [C6] [C7] [C33]. Selection passed with either
-   candidate first [C35]. Test discovery under uneven exploration [C36].
+   candidate first [C35]. Discovery passed under balanced and random sampling [C36] [C37].
 
 ### Other open questions
 
@@ -1830,14 +1834,14 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-27 the toolbox links all **660 numbered reports**. The 115 recent records include replications,
+As of 2026-12-27 the toolbox links all **663 numbered reports**. The 118 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
 | Series | Reports | December 27 additions | Numbering |
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
-| Columns | 36 | [C17]–[C36] | Includes the earlier [C1]–[C16] baselines |
+| Columns | 39 | [C17]–[C39] | Includes the earlier [C1]–[C16] baselines |
 | LLM fundamentals | 106 | [F22]–[F105] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 484 | [V482]–[V485] | Skips 00048 |
 
@@ -1918,6 +1922,9 @@ Run `./research check` after editing.
 [C34]: column/00034-four-links/README.md
 [C35]: column/00035-balanced-groups/README.md
 [C36]: column/00036-discover-groups/README.md
+[C37]: column/00037-uneven-exploration/README.md
+[C38]: column/00038-limited-memory/README.md
+[C39]: column/00039-recursive-actions/README.md
 
 [F1]: llm-fundamentals/00001-karpathy-gpt-local/README.md
 [F2]: llm-fundamentals/00002-llama2c-shakespeare/README.md

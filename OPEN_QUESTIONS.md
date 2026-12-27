@@ -90,9 +90,10 @@ group was always correct. [C35](column/00035-balanced-groups/README.md)
 varied meaning and order independently. The selector solved all 6,144 longer
 forecasts. [C36](column/00036-discover-groups/README.md)
 removed the list, lengths and start positions. Both methods recovered all four
-groups on each seed with balanced six-action exploration. Does pooling still
-recover groups earlier if paths and positions are sampled with replacement?
-Score correct effects separately from exact lengths.
+groups on each seed with balanced six-action exploration. [C37](column/00037-uneven-exploration/README.md)
+sampled with replacement. Pooled found all groups by 256 trials, Separate
+matched at 640 and lost one by 1,280. Can four slots per cue keep the right
+operations? Can those operations become actions for a second discovery pass?
 
 [Recursive composition protocol](REUSABLE_PREDICTORS.md#4-recursive-composition)
 

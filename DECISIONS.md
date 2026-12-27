@@ -205,3 +205,11 @@ choice as a control when comparing cues with known alternatives.
 every target group. Under exact balance the per-path reward rate is proportional
 to the count of matching windows. Keep separate scores as a control and withhold
 a preference for pooling until the earlier advantage survives uneven exploration.
+
+## Keep the separate-count control
+
+**27 December 2026.** [C37](column/00037-uneven-exploration/README.md) found
+all four operations on both seeds with pooled evidence. The early advantage
+over separate scores in C36 failed to repeat at both planned checkpoints.
+Use pooled maps for the subsequent tests because they recovered every cue.
+Check strongly biased or incomplete exploration before preferring them generally.
