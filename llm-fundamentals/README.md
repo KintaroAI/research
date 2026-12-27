@@ -260,7 +260,7 @@ pip install torch numpy
 | [00085-second-window](./00085-second-window/) | Complete | Each copy got 6,136 of 6,144 updates. Through 512, both evolving learners exactly matched the two-model control. The parent served as a backup. |
 | [00086-average-drift](./00086-average-drift/) | Complete | Against its own initial score the slower average lost at most 0.01517 at detection, versus 0.12231 for the faster average. Waiting to 128 broke the limit. |
 | [00087-smaller-shifts](./00087-smaller-shifts/) | Complete | Only two of ten damaging runs triggered the warning. Swapping i and o damaged both pairs without a single alarm. |
-| [00088-context-reset](./00088-context-reset/) | Planned | Separate context resets from switching experts and check intact words, uninterrupted text and abrupt jumps. |
+| [00088-context-reset](./00088-context-reset/) | Complete | Independent context resets and expert switches saved 0.041 bits per character against coupled decisions at short word boundaries. Most gains over full history were present without switches. |
 | [00089-parent-returns](./00089-parent-returns/) | Planned | Compare a returning parent with a frozen snapshot that skips or redirects updates on fresh stories and conflicting spelling. |
 | [00090-personal-alarm](./00090-personal-alarm/) | Planned | Compare sustained warnings against each winner’s previous errors on familiar text, ordinary stories and conflicting spelling. |
 | [00091-quarter-parent](./00091-quarter-parent/) | Planned | Try one update per four parent wins and compare the number of steps, prediction cost and retention against learning or skipping every win. |

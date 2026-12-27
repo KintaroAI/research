@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang=en>
+<meta charset=utf-8>
+<meta name=viewport content="width=device-width,initial-scale=1">
+<title>F00088 · Forget the letters, keep the expert?</title>
+<style>
+:root{--ink:#173049;--muted:#4e6173;--teal:#006c60;--red:#a24318;--purple:#604287;--blue:#205f97;--mist:#f2f6f8;--line:#d1dfe7;font:16px/1.46 system-ui,sans-serif;color:var(--ink);font-variant-numeric:tabular-nums;background:var(--mist)}
+*{box-sizing:border-box}body{margin:0}main{max-width:1140px;padding:24px 22px 44px;margin:auto}
+h1,h2,h3{letter-spacing:-.025em;line-height:1.18;margin:0}h1{font-size:clamp(27px,4vw,44px);margin:8px 0}h2{font-size:1.2rem}h3{font-size:1rem;letter-spacing:0}
+small{color:var(--teal);font-weight:740;letter-spacing:.095em}
+p{color:var(--muted);max-width:105ch;margin:8px 0 10px}
+.note{font-size:.88rem;color:var(--muted)}.good{color:var(--teal)}.bad{color:var(--red)}.age{color:var(--purple)}.sep{color:var(--teal)}
+.intro{background:#dbeee9;color:#14453c;padding:12px 15px;margin:13px 0;max-width:none;border-radius:10px}
+section{background:white;border-radius:15px;border:1px solid var(--line);padding:19px;margin:15px 0}
+.row,label{display:flex;align-items:center;flex-wrap:wrap;gap:9px}label{font-weight:610;font-size:.9rem}.end{margin-left:auto}
+input,button,select{cursor:pointer;font:inherit;font-size:.87rem;font-weight:600;color:var(--ink);background:white;padding:7px 9px;border:1px solid #b0c2cd;border-radius:7px;max-width:100%}
+input[type=range]{width:100%;padding:4px 0;margin:0;accent-color:var(--teal)}input[type=number]{width:82px}
+button:hover{background:#d6e8f5}button[aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink)}
+button:disabled{opacity:.5;cursor:default}
+summary{cursor:pointer;font-weight:680;color:var(--teal)}
+.cards,.methods{display:grid;gap:10px;margin:11px 0;grid-template-columns:repeat(3,minmax(0,1fr))}
+article{background:var(--mist);border-radius:10px;padding:13px;min-width:0}
+article h3{margin-bottom:6px}article p{margin-top:6px}
+.cards article:last-child{background:#e2f2ed}
+.cards strong{font-size:1.56rem;line-height:1.2;display:block;letter-spacing:-.02em}
+.brief{background:#f7f3eb;color:#644812;padding:8px 12px;border-radius:9px;max-width:none}
+.scroll{overflow:auto;margin:11px 0}
+table{width:100%;font-size:.89rem;border-collapse:collapse;text-align:right;white-space:nowrap}
+th,td{padding:7px 9px;border-bottom:1px solid var(--line)}th{background:#ecf2f6;font-size:.82rem}
+td:first-child,th:first-child{text-align:left}
+.sample{display:flex;justify-content:center;align-items:center;gap:6px;margin:9px 0;font:600 clamp(1.08rem,2vw,1.5rem) ui-monospace,monospace}
+.sample span{background:#e9e1f5;color:#533984;padding:7px 8px;border-radius:7px}
+.sample span:last-child{color:#155346;background:#dbefe8}
+.sample i{width:3px;height:39px;background:#d7752d}
+.sample mark{color:white;background:var(--ink);border-radius:3px}
+.tokens{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:4px;margin:9px auto 12px;max-width:470px}
+.tokens button{padding:6px 0;font:600 1.05rem ui-monospace,monospace}
+.profile{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px;margin:12px 0}
+.profile button{padding:8px 3px;border-color:transparent;font-size:.91rem;background:#f1f5f9}
+.profile button[aria-pressed=true]{color:var(--ink);border-color:var(--ink);background:#e8eff4}
+.profile b,.profile span{display:block}.profile span{font-size:.8rem;color:var(--muted)}.profile b{padding-top:3px}
+.profile i{display:block;height:5px;margin:3px auto;border-radius:3px}
+.controls{border-top:1px solid var(--line);margin:15px 0 3px;padding:14px 0 5px}
+.indicators{display:grid;grid-template-columns:1.45fr 1.2fr .8fr;gap:5px;align-items:center;font-size:.86rem;margin:8px 0}
+.indicators i{background:#dfe8ed;display:block;height:9px;border-radius:3px}.indicators em{display:block;height:100%;border-radius:3px}
+.indicators b{text-align:right}
+.price{font-size:1.24rem;letter-spacing:-.02em;line-height:1.3}
+#where{text-align:center;font-size:.9rem}#meaning{margin:7px 0}
+@media(max-width:930px){.methods{grid-template-columns:1fr}.indicators{grid-template-columns:130px 1fr 74px}.end{margin-left:0}}
+@media(max-width:820px){.profile{grid-template-columns:repeat(4,minmax(0,1fr))}.cards{grid-template-columns:1fr}.cards article{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.cards h3{margin:0}.cards strong{font-size:1.2rem;margin-left:auto}.cards .note{width:100%}}
+@media(max-width:680px){main{padding:15px 12px 36px}section{padding:12px}.row,label{gap:6px}button,input,select{font-size:.83rem;padding:7px}article{padding:10px}h2{font-size:1.12rem}.indicators{grid-template-columns:111px 1fr 65px;font-size:.8rem}.scroll:before{content:"Scroll for all columns";display:block;color:var(--muted);font-size:.78rem;margin-bottom:4px}.profile{gap:4px}.profile button{font-size:.8rem}}
+</style>
+<main>
+<small>F00088 &nbsp; / &nbsp; FROZEN LANGUAGE TREES</small>
+<h1>Forget the letters, keep the expert?</h1>
+<p>Two experts predict the next letter or space. <b>Carry</b> always supplies the last eight characters. <b class=age>Age</b> forgets those characters whenever the expert changes. <b class=sep>Separate</b> allows either decision on its own. All three blend forecasts before seeing the answer.</p>
+<p class=intro><b>Separating the decisions helped on whole words.</b> On short jumps between Shakespeare and GPT-4 stories, it saved about 0.041 bits per character over Age and 0.011 over Carry. Almost all the gain over Carry was also present in uninterrupted text. On short fixed cuts across sources, Separate lost to Age.</p>
+<div class=row>
+<label>Pair <select id=pair><option value=SG>S + G</option><option value=SH>S + H</option></select></label>
+<label>Jump <select id=arm><option>Across</option><option>Within</option></select></label>
+<label>Cuts <select id=rule><option>Words</option><option>Fixed</option></select></label>
+<label>Visit <select id=width><option value=32>About 32</option><option value=256>About 256</option></select></label>
+<label>Start <select id=start><option value=0>First half</option><option value=1>Second half</option></select></label>
+</div>
+<p class=note>S means Shakespeare. G and H are GPT-4 and GPT-3.5 stories. Within alternates halves of the same source. Across trades the other half with the partner text. Fixed cuts at regular offsets. Words moves each cut to the nearest space. The predictors see no cut markers.</p>
+<section>
+<h2>Does a separate reset help?</h2>
+<div id=cards class=cards></div>
+<p class=note id=meaning></p>
+<div class=scroll><table><thead><tr><th>Policy</th><th>Average cost</th><th>First after jump</th><th>First eight</th><th>Later</th><th>Tree changes / 1,000</th></tr></thead><tbody id=costs></tbody></table></div>
+<p class=note>Lower costs are better. The initial visit contributes only to the average. A tree change counts when the higher prior weight moves to the other expert. Both stay in the blend. Equal always mixes full histories 50/50.</p>
+<h2>Was it specific to switching?</h2>
+<div class=scroll><table><thead><tr><th>Against</th><th>Common targets</th><th>With jumps</th><th>Uninterrupted</th><th>Difference</th><th>First eight difference</th><th>Later difference</th></tr></thead><tbody id=match></tbody></table></div>
+<p id=explain class="note brief"></p>
+<p class=note>This extra check pairs the same target letters and spaces by their original offsets, dropping only positions missing from either score after warmup. It compares Separate’s savings in the two orders of presentation. The difference is descriptive. All histories and filter weights can change after a jump.</p>
+</section>
+<section>
+<h2>Savings at each position after a jump</h2>
+<div id=profile class=profile></div>
+<p class=note>The upper value compares Separate with <b>Carry</b>, the lower with <b class=age>Age</b>. These are average savings over all jumps. Sizes show the absolute difference. Choose a position to inspect the corresponding prediction.</p>
+<div class="row controls"><h2>Follow one prediction</h2><label class=end>Incoming <select id=incoming><option value=T>TinyStories</option><option value=S>Shakespeare</option></select></label></div>
+<div class=row><button id=prev>Previous</button><button id=next>Next</button><label>Jump <input type=number id=pick min=1></label><span class=note id=total></span></div>
+<input type=range min=1 id=slide aria-label="Jump number">
+<div class=sample id=sample></div>
+<div id=tokens class=tokens></div>
+<p id=where></p>
+<div id=methods class=methods></div>
+<p class=note>Each panel shows weights before the highlighted character, then the cost of observing it. Short means a history of fewer than eight characters. Even a tree given eight can fall back to a shorter suffix. Tree 2 learned later GPT-4 stories. Dots represent spaces.</p>
+</section>
+<section>
+<h2>Both streams and the uninterrupted controls</h2>
+<div class=scroll><table>
+<thead><tr><th>Text</th><th>Targets</th><th>Carry</th><th>Age</th><th>Equal</th><th>Separate</th><th>vs Carry</th><th>vs Age</th></tr></thead><tbody id=parts></tbody>
+</table></div>
+<p class=note>0 identifies the first half, 1 the second. The last two columns are reference cost minus Separate cost. H did not train the experts and is a transfer diagnostic. These are reused open passages.</p>
+<details><summary>Which probabilities changed?</summary>
+<div class=scroll><table><thead><tr><th>Transition</th><th>Carry</th><th>Age</th><th>Separate</th></tr></thead><tbody id=rates></tbody></table></div>
+<p>Each policy allows a tree switch with probability 1 in 256. Age and Separate reset history with the same probability. Separate makes these choices independently, increasing the chance of at least one event and reducing the chance of both. Predictions average all possibilities. Each expert and its stored counts stayed frozen.</p>
+</details>
+</section>
+</main>
+<script>
+const data=/*DATA*/;
+const $=id=>document.getElementById(id),num=n=>n.toLocaleString('en-US'),fmt=x=>x.toFixed(5),sign=(x,k=5)=>(x>=0?'+':'')+x.toFixed(k),pct=x=>(100*x).toFixed(2)+'%',style=x=>x>=0?'good':'bad';
+const methods=['Carry','Age','Separate'],pal=['#235b85','#65468e','#006e61'],sources={S:'Shakespeare',G:'GPT-4 stories',H:'GPT-3.5 stories'};
+let pair,arm,rule,width,first,src,pool,parts,view,examples,index=0,position=0,count;
+function row(table,values,hi=[]){
+ const tr=document.createElement('tr');
+ values.forEach((v,i)=>{const c=document.createElement('td');if(hi.includes(i)){c.className=style(v);c.textContent=sign(v)}else c.textContent=v;tr.append(c)});$(table).append(tr)
+}
+function read(k){
+ const item=data.examples[k],s=atob(item.values),bytes=new DataView(new ArrayBuffer(s.length));
+ for(let i=0;i<s.length;i++)bytes.setUint8(i,s.charCodeAt(i));
+ return {...item,v:Float64Array.from({length:s.length/8},(_,i)=>bytes.getFloat64(8*i,true))}
+}
+function key(p){return [p,width,first,rule].join('-')}
+function card(title,value,note,score){
+ const box=document.createElement('article');
+ box.innerHTML='<h3>'+title+'</h3><strong class="'+(score?style(value):'')+'">'+(score?sign(value):fmt(value))+'</strong><div class=note>'+note+'</div>';
+ $('cards').append(box)
+}
+function summary(){
+ for(const id of ['cards','costs','parts','match'])$(id).replaceChildren();
+ const g=pool.groups,s=g.all;
+ card('Separate cost',s.scores.Separate,'Bits per character',false);
+ card('Saved over Carry',s.saved.Carry,'Carry keeps the full history',true);
+ card('Saved over Age',s.saved.Age,'Age links the tree and reset',true);
+ $('meaning').textContent='Savings are reference cost minus Separate cost. Positive favors Separate. Both streams together contain '+num(pool.rows)+' forecasts and '+num(pool.joins)+' jumps.';
+ for(const k of ['Carry','Age','Equal','Separate']){
+  row('costs',[k,...['all','first','first8','later'].map(t=>fmt(g[t].scores[k])),k==='Equal'?'—':(1000*pool.flips[k]/pool.rows).toFixed(2)])
+ }
+ const m=data.diagnostic[key(pair)][arm];
+ for(const k of ['Carry','Age']){
+  row('match',[k,num(m.shared),m.interleaved[k],m.solo[k],m.difference[k],m.first8[k],m.later[k]],[2,3,4,5,6])
+ }
+ function result(k){const x=m.by_source[k].saved.Carry;return (x>=0?'saved ':'cost ')+fmt(Math.abs(x))+(x>=0?'':' extra')+' bits per character on '+sources[k]}
+ $('explain').textContent='On the full interleaved streams, Separate '+result('S')+' and '+result(pair[1])+' compared with Carry.';
+ for(const [k,name] of [...parts.map(p=>[key(p),p[first]+first+' ↔ '+p[1-first]+(1-first)]),...Array.from('SGH',q=>['Solo-'+q,sources[q]])]){
+  const u=data.report.cases[k],a=u.groups.all;
+  row('parts',[name,num(u.rows),...['Carry','Age','Equal','Separate'].map(label=>fmt(a.scores[label])),a.saved.Carry,a.saved.Age],[6,7])
+ }
+}
+function profile(){
+ const curve=parts.map(p=>data.examples[key(p)].curve);
+ const values=curve[0].map((v,i)=>[0,1].map(j=>(v[j]-v[2]+curve[1][i][j]-curve[1][i][2])/2));
+ const scale=Math.max(.000001,...values.flat().map(Math.abs));
+ $('profile').replaceChildren();
+ values.forEach((v,i)=>{
+  const b=document.createElement('button');b.setAttribute('aria-pressed',i===position);b.innerHTML='<span>#'+(i+1)+'</span>';
+  v.forEach((d,j)=>{b.innerHTML+='<b style="color:'+pal[j]+'">'+sign(d,3)+'</b><i style="background:'+pal[j]+';width:'+(80*Math.abs(d)/scale)+'%"></i>'});
+  b.onclick=()=>{position=i;show(index)};$('profile').append(b)
+ })
+}
+function draw(t){
+ const color=pal[t],title=methods[t],box=document.createElement('article'),v=view.v;
+ const cursor=64*index+8*position;
+ let bits=0;
+ for(let j=0;j<8;j++)bits+=v[64*index+8*j+t];
+ box.innerHTML='<h3 style="color:'+color+'">'+title+'</h3>';
+ for(const [name,p] of [['Tree 2 weight',v[cursor+3+t]],['Short history',t===0?0:v[cursor+5+t]]]){
+  const line=document.createElement('div');line.className='indicators';line.innerHTML='<span>'+name+'</span><i><em style="background:'+color+';width:'+(p*100)+'%"></em></i><b>'+pct(p)+'</b>';box.append(line)
+ }
+ const stats=document.createElement('div');stats.innerHTML='<b class=price>'+v[cursor+t].toFixed(4)+' bits</b> for #'+(position+1)+'<br><span class=note>First eight mean '+fmt(bits/8)+'</span>';box.append(stats);
+ $('methods').append(box)
+}
+function show(n){
+ index=Math.max(0,Math.min(count-1,Math.round(n)||0));
+ const lane=(index+first+1)%2;
+ const p=parts.find(k=>k[lane]===src);
+ view=examples[p];
+ const text=view.contexts.slice(16*index,16*index+16).replaceAll(' ','·'),a=text.slice(0,8),b=text.slice(8);
+ for(const id of ['pick','slide']){$(id).max=count;$(id).value=index+1}
+ $('prev').disabled=index===0;$('next').disabled=index===count-1;
+ $('total').textContent='of '+num(count)+' into this text';
+ $('where').textContent=p[1-lane]+(1-lane)+' → '+src+lane+' · Incoming character '+num(1+view.offsets[index]%65536)+' of '+sources[src]+' · '+(view.split[index]?'A word was split':'No cut inside a word');
+ $('sample').innerHTML='<span>'+a+'</span><i></i><span>'+b.slice(0,position)+'<mark>'+b[position]+'</mark>'+b.slice(position+1)+'</span>';
+ $('tokens').replaceChildren();$('methods').replaceChildren();profile();
+ for(let i=0;i<8;i++){
+  const e=document.createElement('button');e.textContent=b[i];e.setAttribute('aria-pressed',position===i);e.setAttribute('aria-label','Character '+(i+1));
+  e.onclick=()=>{position=i;show(index)};$('tokens').append(e)
+ }
+ for(let i=0;i<3;i++)draw(i)
+}
+function select(){
+ pair=$('pair').value;arm=$('arm').value;rule=$('rule').value;width=+$('width').value;first=+$('start').value;
+ src=$('incoming').value==='S'?'S':pair[1];
+ parts=arm==='Across'?[pair,pair[1]+'S']:['SS',pair[1].repeat(2)];
+ examples=Object.fromEntries(parts.map(p=>[p,read(key(p))]));
+ pool=data.report.pools[key(pair)][arm];count=pool.joins/2;
+ summary();show(index)
+}
+for(const id of ['pair','start','width','arm','rule','incoming'])$(id).onchange=select;
+$('prev').onclick=()=>show(index-1);$('next').onclick=()=>show(index+1);
+$('pick').onchange=e=>show(+e.target.value-1);$('slide').oninput=e=>show(+e.target.value-1);
+const h=1/256;
+for(const [label,...v] of [['Keep tree and history',1-h,1-h,(1-h)**2],['Reset history alone',0,0,h*(1-h)],['Switch tree alone',h,0,h*(1-h)],['Switch and reset',0,h,h*h]]){
+ row('rates',[label,...v.map(x=>(100*x).toFixed(5)+'%')])
+}
+select();document.body.dataset.ready='yes';
+</script>
+</html>
