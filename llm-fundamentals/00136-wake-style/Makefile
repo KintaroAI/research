@@ -11,7 +11,7 @@ test:
 run: test
 	$(PYTHON) -B ../dev/wake_style.py "$(PRIOR)" "$(OUT)"
 page:
-	$(PYTHON) -B ../dev/wake_page.py "$(OUT)"
+	$(PYTHON) -B ../dev/wake_style_page.py "$(OUT)"
 verify:
 	$(PYTHON) -B ../dev/verify_wake_style.py "$(PRIOR)" "$(OUT)"
 compare:
