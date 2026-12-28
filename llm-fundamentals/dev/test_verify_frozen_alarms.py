@@ -52,6 +52,26 @@ class Checks(unittest.TestCase):
         with self.assertRaises(AssertionError):
             audit.same({'gate': True}, {'gate': 1})
 
+    def test_precision_and_decision_changes(self):
+        prefix = np.tile([1., 2., 3., 4.], (328, 1))
+        mask = np.ones(prefix.shape, bool)
+        different = prefix.copy()
+        different[2, 2] += .0003
+        audit.check_precision(prefix, mask, prefix, prefix, different)
+        with self.assertRaises(AssertionError):
+            audit.check_precision(prefix, mask, different, prefix, prefix)
+        with self.assertRaises(AssertionError):
+            audit.check_precision(prefix, mask, prefix, different, prefix)
+        different[2, 0] += .0003
+        with self.assertRaises(AssertionError):
+            audit.check_precision(prefix, mask, prefix, prefix, different)
+        flat = np.zeros((3,5), dtype=np.uint8)
+        audit.check_alarms(prefix, prefix, mask, flat)
+        different = prefix.copy()
+        different[-10:, 0] += .000001
+        with self.assertRaises(AssertionError):
+            audit.check_alarms(prefix, different, mask, flat)
+
     def test_compare_detects_dtype(self):
         with tempfile.TemporaryDirectory() as tmp:
             dirs = [Path(tmp)/name for name in ('a', 'b')]

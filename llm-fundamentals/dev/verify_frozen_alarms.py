@@ -128,9 +128,22 @@ def control(up, order, name, rows, mask, prefix, expected):
                 reference=prior.digest(ref))
 
 
+def check_precision(losses, mask, exact, single, double):
+    """Keep the strict double check on every score entering either alarm."""
+    prior.identical(losses, exact, 'single precision replay')
+    fp32 = np.abs(single-losses)*BITS/32
+    fp64 = np.abs(double-losses)*BITS/32
+    assert fp32.max() < .00001 and fp64.max() < .0001
+    for use in (mask, np.ones_like(mask)):
+        winner, _ = select(losses, use)
+        np.testing.assert_array_equal(winner, select(double, use)[0])
+        assert fp64[np.arange(len(winner)), winner].max() < .00001
+    return fp32, fp64
+
+
 @torch.inference_mode()
-def audit_scores(models, rows, losses):
-    """Run full causal 128-position passes in CPU double precision at sampled rows."""
+def audit_scores(models, rows, losses, mask, label):
+    """Replay sampled prefixes and check full causal 128-position forecasts."""
     indices = {0, 287, 288, len(rows)-1}
     for k in ONSET:
         for boundary in (k, k+16384):
@@ -138,18 +151,44 @@ def audit_scores(models, rows, losses):
     indices.update(np.random.default_rng(118).choice(len(rows), 128, replace=False).tolist())
     sample = sorted(indices)
     x = torch.tensor(rows[sample], dtype=torch.long)
-    result = []
-    for net in models:
-        total = []
-        for batch in x.split(32):
-            logits = net(batch[:, :128])[0][:, :32]
-            truth = batch[:, 1:33, None]
-            cost = torch.logsumexp(logits, 2) - torch.take_along_dim(logits, truth, 2).squeeze(2)
-            total.append(cost.sum(1).numpy())
-        result.append(np.concatenate(total))
-    delta = float(np.abs(np.stack(result, axis=1)-losses[sample]).max()*BITS/32)
-    assert delta < .00001, delta
-    return len(sample)*4, delta
+
+    def replay(width, dtype):
+        result = []
+        for net in models:
+            net.to(dtype=dtype)
+            total = []
+            for batch in x.split(128 if width == 32 else 32):
+                logits = net(batch[:, :width])[0][:, :32]
+                truth = batch[:, 1:33, None]
+                if width == 32:
+                    cost = -torch.log_softmax(logits, -1).gather(2, truth).squeeze(2)
+                else:
+                    cost = torch.logsumexp(logits, 2) - torch.take_along_dim(logits, truth, 2).squeeze(2)
+                total.append(cost.sum(1, dtype=torch.float64).numpy())
+            result.append(np.concatenate(total))
+        return np.stack(result, axis=1)
+
+    exact = replay(32, torch.float32)
+    single = replay(128, torch.float32)
+    double = replay(128, torch.float64)
+    fp32, fp64 = check_precision(losses[sample], mask[sample], exact, single, double)
+    print(label, exact.size, 'exact prefix checks, full single/double max bpc difference',
+          float(fp32.max()), float(fp64.max()))
+    for i, j in zip(*np.where(fp64 >= .00001)):
+        print('Double precision warning on losing original', label, 'row', sample[i],
+              'child', j, 'invited', bool(mask[sample[i], j]), 'bpc', float(fp64[i, j]))
+    updated = losses.copy()
+    updated[sample] = double
+    return updated
+
+
+def check_alarms(prefix, adjusted, mask, packed):
+    """Substitute every sampled double precision sum before recomputing alarms."""
+    ids, _ = select(prefix, mask)
+    changed, values = select(adjusted, mask)
+    np.testing.assert_array_equal(changed, ids)
+    flags = alarms(changed, values)[0]
+    np.testing.assert_array_equal(flags, np.unpackbits(packed, axis=1))
 
 
 def origins(base, order, expected):
@@ -253,7 +292,7 @@ def verify(fixed, base, up, out):
         for order in STAMPS:
             models = origins(base, order, record['frozen'][order])
             table = prior.selector(fixed, order)
-            masks, scores = {}, {}
+            masks, scores, adjusted = {}, {}, {}
             with np.load(out/(order+'.npz')) as z:
                 assert set(z.files) == {k+'_'+f for k in rows for f in ('prefix', 'mask')}
                 for name, x in rows.items():
@@ -262,8 +301,7 @@ def verify(fixed, base, up, out):
                     score = scores[name] = z[name+'_prefix']
                     assert score.dtype == np.float64 and score.shape == (33056, 4)
                     assert (score > 0).all() and np.isfinite(score).all()
-                    n, delta = audit_scores(models, x, score)
-                    print(order, name, n, 'double precision prefix checks, max bpc difference', delta)
+                    adjusted[name] = audit_scores(models, x, score, mask, order+'/'+name)
             references = {}
             for style, text in rows.items():
                 for offset in ([0] if style == 'Plain' else ONSET):
@@ -273,13 +311,14 @@ def verify(fixed, base, up, out):
                         return np.concatenate((values['Plain'][:lo], values[style][lo:hi],
                                                values['Plain'][hi:]))
 
-                    stream, prefix, mask = map(splice, (rows, scores, masks))
+                    stream, prefix, mask, doubles = map(splice, (rows, scores, masks, adjusted))
                     counts = np.count_nonzero(stream != rows['Plain'], axis=0)
                     edits = list(map(int, (counts[0], counts[1:33].sum(), counts[1:].sum())))
                     for mode in ('Free', 'Table'):
                         use = mask if mode == 'Table' else np.full((33056, 4), True)
                         key = f'{order}-{style}-{offset}-{mode}'
                         expected = audit_case(prefix, use, edits, offset, archive[key])
+                        check_alarms(prefix, doubles, use, archive[key])
                         same(record['cases'][key], expected, key)
                         audited[key] = expected['rules']
                     if not offset or (style == 'io' and offset in [276, 308]):
@@ -296,7 +335,7 @@ def verify(fixed, base, up, out):
         gates[mode] = {label: not any(not case[label]['passed'] for case in subset)
                        for label in LABELS}
     same(record['passed'], gates)
-    print('All', 196*32768*3, 'crossing decisions verified', gates)
+    print('All', 196*32768*3, 'crossing decisions verified before and after sampled double substitutions', gates)
 
 
 if __name__ == '__main__':
