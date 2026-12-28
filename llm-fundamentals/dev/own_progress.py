@@ -175,7 +175,10 @@ def main(fixed, base, single, up, out, order):
     (out/(order+'.json')).write_text(json.dumps(control,indent=2)+'\n')
     for name in CASES:
         for kind in KINDS:
-            tests = np.vstack((shared[5][:3072],data[kind][2*N:]))
+            ids = shift_text.held_indices()
+            tests = np.vstack((shared[5][:2560], data['Plain'][2*N:][ids],
+                               data[kind][2*N:][ids]))
+            assert tests.shape == (3572,129)
             run(single,out/kind,order,name,kind,passages(data,kind,name),tests,shared)
 
 

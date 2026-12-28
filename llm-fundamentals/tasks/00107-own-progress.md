@@ -100,3 +100,14 @@ The two offsets largely share stories and the orders share one seed.
 Stop for nonfinite scores, overlap, mismatched histories, clocks,
 states or failed verification. Repeat from the reproduced F109,
 F111 and F113 data. Rebuild decisions, losses and costs on CPU.
+
+### Preflight amendment before forecasts
+
+F118's source check found eleven shared 48-byte windows after
+word reversal. Reversing a complete word can bring letters from
+outside the original 129-byte slice into a match. Omit affected
+H probe indices 61, 164, 214, 238, 344 and 374 (zero-based) for
+every rendering and both orders. Use the same 506 H pairs in each
+case. Keep the training streams untouched. Verify all remaining
+probes against original and transformed practice. This amendment
+precedes F119 training and evaluation.

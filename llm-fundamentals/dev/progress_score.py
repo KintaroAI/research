@@ -8,7 +8,7 @@ from own_progress import eligible, read, N, HISTORY, DURATION, CLOCK, OFFSETS, C
 from wake_score import mixture, original, OLD, SIZE, LOG, intervals
 from absence_score import RANGES
 
-PROBES = dict(RANGES,changed=slice(3072,3584))
+PROBES = dict(RANGES,H=slice(2560,3066),changed=slice(3066,3572))
 
 
 def serve(old, moving, saved, present, slices):
