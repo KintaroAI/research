@@ -297,6 +297,7 @@ Pure CPU, PyTorch. ~5,000 steps/s for instantaneous and streaming.
 | [00054](00054-cell-curiosity/README.md) | Can disagreement guide practice in a network of learning cells? | Complete · Eight learning cells, 64 steps, two seeds. At 64, random joint Brier was 0.55298 and 0.38773 versus 0.71168 and 0.50944 with shared selection. Spacing eight private choices had mixed effects. |
 | [00055](00055-random-exploration/README.md) | Is early or recurring random exploration more useful? | Complete · Both schedules rescued a pattern missed in C54. Periodic beat Warmup on Brier and beat Random on accuracy on both seeds. Random still led on Brier. Warmup lost 607 correct cases on a different pattern. |
 | [00056](00056-prototype-swaps/README.md) | What changed when a correct prediction was lost? | Complete · Crossed two sets of C55 votes and locations on two seeds and four policies. Votes alone broke 515 of 607 focal decisions and locations alone broke 51. The intact final model led on Brier in all eight comparisons. |
+| [00057](00057-practice-frequency/README.md) | Can correcting for uneven practice save a learned pattern? | Planned · Reweight C55 votes using local exposure, with intact and shuffled controls. |
 
 ## Repository structure
 
