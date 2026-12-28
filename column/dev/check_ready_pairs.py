@@ -300,7 +300,7 @@ def verify(base, out):
     snapshot = (out/'summary.json').read_text().rstrip()
     template = Path(__file__).with_name('ready_pairs.html.in').read_text()
     assert template.count('@DATA@') == 1
-    assert template.replace('@DATA@', snapshot) == (out/'comparison.html').read_text().rstrip()
+    assert template.replace('@DATA@', snapshot)+'\n' == (out/'comparison.html').read_text()
     summary = json.loads(snapshot)
     evidence, cpu = (json.loads((out/k).read_text()) for k in ['evidence.json', 'resources.json'])
     assert set(summary) == {'groups', 'layouts', 'timings', 'overlaps', 'decision'}
