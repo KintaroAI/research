@@ -24,7 +24,7 @@ SAMPLE = 16
 
 def fresh(base, seed):
     """C37 sampling with a new path and hidden start stream on the same open tiles."""
-    assert seed in (2, 3) and base['seed'] == seed-2
+    assert seed >= 2 and base['seed'] == seed % 2
     skills, buttons, tiles = base['skills'], base['buttons'], base['tiles']
     paths = explore(seed, CUTS[-1])
     trials = [(p, x) for p, (_, x) in zip(paths, base['trials'], strict=True)]
