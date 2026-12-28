@@ -342,6 +342,7 @@ Pure CPU, PyTorch. ~5,000 steps/s for instantaneous and streaming.
 | [00099](00099-borrowed-pair/README.md) | Can a contradiction tell a reader when to borrow a message? | Complete · Borrow changed no forecast on 944 representable tasks. On 208 missing tasks it beat random borrowing but trailed early access. The supplied wiring used a parity prior. |
 | [00100](00100-rule-return/README.md) | Can a cell recognize its old rule after another silent change? | Complete · Median release fell from 386.5 to 8.5 scenes on returns. Only one of four tests on new replacements passed. Asking on demand preserved the earlier alarms. |
 | [00101](00101-unique-rule/README.md) | When should a sender start serving its readers? | Complete · Releasing on evidence beat all seven rotations of the same waits. It beat locally starting Direct on frozen tests only at scene 640. One deadline forced a tie. |
+| [00104](00104-fixed-start/README.md) | Did the starting inputs or the start time change relearning? | Planned · Cross the saved and deployed pairs with early and late practice on the C100 walks and a fresh continuation. |
 
 ## Repository structure
 
