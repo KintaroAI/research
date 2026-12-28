@@ -307,6 +307,7 @@ Pure CPU, PyTorch. ~5,000 steps/s for instantaneous and streaming.
 | [00064](00064-waiting-pairs/README.md) | Can the longest-waiting challenger restore a lost leader? | Complete · In long noise Wait revisited all 38 displaced true pairs within five scenes. It helped on average but hurt three seeds. One immediate check alone repaired none of the three C63 losses. |
 | [00065](00065-parity-links/README.md) | Can a shared rhythm reveal the inputs to XOR when pooled association cancels? | Complete · On rhythmic XOR, current and lagged groups kept 16/16 pairs with 0 final errors versus 1,618 for Raw per 4,096 answers. On fair training Lag kept none. Current kept ten, below the per-seed target. |
 | [00066](00066-single-partner/README.md) | Can a single partner vote reveal XOR among independent fair senders? | Complete · Adjusted beat Raw on four seeds but missed six useful pairs per seed on every draw. Open made 528 final errors versus 2,788 for Adjusted per 8,192, storing 276 pairs instead of six. |
+| [00068](00068-reopen-links/README.md) | Can reopening four sender positions recover XOR pairs missed during discovery? | Planned · Revise every 128 scenes, retain surviving ballots and reset entrants. Compare permanent and unrestricted competition at equal calls. |
 
 ## Repository structure
 
