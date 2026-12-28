@@ -282,7 +282,7 @@ pip install torch numpy
 | [00109-long-absence](./00109-long-absence/) | Planned | Compare Table 25 with Free across a 65,536-excerpt absence from earlier sources. |
 | [00111-one-learner](./00111-one-learner/) | Planned | Preserve four originals and compare two choices of a single learner over the remaining 65,472 stories. |
 | [00112-guarded-access](./00112-guarded-access/) | Under review | A two-bit preference reduced F111 Most’s worst old loss increases to 0.03865 and 0.04312 on fresh passages, above the 0.03 limit. Updating two mixture weights after each character passed in both orders for all three challengers at 53% more forecasts. |
-| [00114-early-commitment](./00114-early-commitment/) | Planned | Stop the two-predictor mixture after an eight-bit lead. Test old skill retention, loss against full Adaptive and saved work against fixed and random durations on new passages. |
+| [00114-early-commitment](./00114-early-commitment/) | Under review | An eight-bit lead cut estimated cached work by 27% and beat two schedules at similar cost. Loss still rose by 0.09441 and 0.08781 over Adaptive on new G i/o. Most costly copy choices contradicted the prefix. |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 
