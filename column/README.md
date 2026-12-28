@@ -289,6 +289,7 @@ Pure CPU, PyTorch. ~5,000 steps/s for instantaneous and streaming.
 | [00046](00046-split-effects/README.md) | When do alternate groupings change the result? | Complete · C44 frozen, two seeds. Best solved all 32,859 fresh edits per seed. Mean solved 32,859 and 31,937, including 26 shifted intervals with equivalent effects on seed 1. Improvement on both seeds remains unconfirmed. |
 | [00047](00047-ambiguous-context/README.md) | Can a preceding cue resolve identical moves with two legal readings? | Complete · Two seeds. A ten-weight selector learned from 429 edit outcomes and chose between two readings of 839 longer inputs. On conflicting edits it scored 67.99% versus 50% with hidden or independent cues. It switched on all 389 strings where the cue was uninformative. |
 | [00048](00048-cue-reliability/README.md) | Can the learner estimate cue reliability on unfamiliar word counts? | Complete · Two C47 streams with 429 practice strings and 839 longer test strings each. Holding out seven families in turn gave Brier scores of 0.22016 and 0.22960 versus 0.22208 for fixed 75%. Adoption remains inconclusive. |
+| [00049](00049-practice-selection/README.md) | Can selecting disagreements save feedback? | Planned · Compare chosen and random practice at four budgets on two C47 streams. |
 
 ## Repository structure
 
