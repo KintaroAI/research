@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>C46 · When do different groupings matter?</title>
+<style>
+*{box-sizing:border-box}
+body{margin:26px auto 40px;padding:0 12px;max-width:1000px;background:#eff3f6;color:#162e46;font:16px/1.45 system-ui}
+h1{font:600 clamp(30px,5vw,46px)/1.08 Georgia;margin:10px 0}
+h2{font-size:1.18rem;line-height:1.3;margin:0 0 12px}
+p{max-width:80ch;margin:10px 0}
+header>small:first-child{letter-spacing:.1em;font-weight:650}
+small,footer{color:#455f76;font-size:.9rem}
+section{background:white;border:1px solid #d5dfe8;border-radius:15px;padding:clamp(12px,3vw,23px);margin:14px 0}
+a,b{color:#116558}
+select,button,input{font:inherit;color:inherit;max-width:100%;accent-color:#146456}
+select,button{border:1px solid #a8b8ca;border-radius:7px;background:white;padding:5px 9px;cursor:pointer}
+button:hover{background:#e9f0f5}
+.controls{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px;margin:12px 0}
+label{max-width:100%}
+code,mark{font-family:ui-monospace,monospace;letter-spacing:.03em;overflow-wrap:anywhere}
+button:disabled{opacity:.5;cursor:auto}
+#headline,.spread{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+#headline>div{background:#163850;color:white;border-radius:11px;padding:10px 16px}
+#headline>div:first-child{background:#086556}
+#headline strong,#headline small{display:block}
+#headline strong{font-size:clamp(21px,3.5vw,30px)}
+#headline small{color:#e8f3f9}
+.note{padding:9px 12px;border-radius:8px;background:#eef4f8;margin:12px 0}
+.gridrow{display:grid;grid-template-columns:7rem 1fr;align-items:center;gap:8px;margin-top:7px;font-size:.95rem}
+.strip{display:grid;overflow:hidden;font:600 clamp(12px,2.5vw,17px)/2 monospace;text-align:center;border-radius:6px}
+.strip span{background:#395b7c;color:white;border-left:2px solid white}
+.strip span:first-child{border-left:0}
+.strip .inside{background:#ffda82;color:#493000}
+.strip .plain{background:#e7eef6;color:#173451;border-left:0}
+.right,mark{color:#07584d;background:#d4f3e9}
+.wrong,.board .wrong{color:#8e3319;background:#ffddce}
+.spread{margin:14px 0;text-align:center}
+.spread>article{border:1px solid #d9e4ed;border-radius:10px;min-width:0;padding:10px}
+h3{font-size:1rem;margin:0}
+.board{max-width:195px;aspect-ratio:1;margin:8px auto;display:grid;grid-template-columns:repeat(6,1fr);gap:2px;font-size:clamp(12px,2vw,15px);font-variant-numeric:tabular-nums}
+.board span{display:grid;place-items:center;background:#e6eff6;border-radius:3px}
+.empty{background:#f3f5f7;display:grid;place-items:center;grid-template-columns:1fr}
+.spread code{display:block;font-size:clamp(12px,1.8vw,16px);margin:7px 0}
+.spread strong{display:block;border-radius:6px;padding:4px;font-size:.9rem}
+table{width:100%;border-collapse:collapse;font-size:clamp(13px,2.4vw,16px);text-align:center;font-variant-numeric:tabular-nums}
+th,td{border:3px solid white;padding:6px 3px}
+td{background:#eef4f8}
+th:first-child{text-align:left}
+#scores td{background:linear-gradient(90deg,#cfdfed var(--p),#edf3f8 var(--p))}
+#scores .selected{background:linear-gradient(90deg,#bcead8 var(--p),#e0f6ef var(--p));color:#095746;box-shadow:inset 0 0 0 2px #086556;font-weight:700}
+#scores{table-layout:fixed}
+#scores th:first-child{width:25%}
+#details td small{display:block;font-size:.9em}
+.scroll{overflow-x:auto}
+@media(max-width:720px){
+ body{font-size:15px}
+ .spread{gap:6px}
+ .spread>article{padding:6px}
+ #headline{grid-template-columns:1fr;gap:6px}
+ #headline>div{padding:8px 12px}
+ #headline strong{float:right;font-size:20px}
+ #headline small{clear:both}
+ .gridrow{grid-template-columns:1fr;gap:2px;margin-top:10px}
+ th,td{padding:5px 2px;border-width:2px}
+}
+@media(max-width:580px){
+ .spread{grid-template-columns:1fr}
+ .spread code{font-size:15px}
+ .board{font-size:14px}
+ #scores{font-size:12px}
+ #details{font-size:11px}
+}
+</style>
+<header>
+<small>LOCAL COMPUTATION &nbsp; / &nbsp; C46</small>
+<h1>When do different groupings matter?</h1>
+<p><code>BA BA AB</code> and <code>BAB AAB</code> move the board in exactly the same way.
+But if you replace the first two groups, the first reading removes four moves and the second removes six.</p>
+<div id="headline"></div>
+<p id="decision"></p>
+</header>
+<section>
+<h2>1 · Read the same moves three ways</h2>
+<p>Each frozen parser sees a complete sequence. For every possible group count, Mean averages the scores of all splits and Best takes the highest score. Each then keeps its strongest split for the winning count.</p>
+<div class="controls">
+<label>Seed <select id="seed"></select></label>
+<label>Examples <select id="bucket"></select></label>
+<label>String <select id="example"></select></label>
+<button id="next">Next string</button>
+<button id="reset">Report example</button>
+</div>
+<small>These shortcuts cycle through both seeds and include the earlier examples.</small>
+<div class="controls">
+<button id="split">Next disagreement</button>
+<button id="equal">Next shifted but equivalent edit</button>
+<button id="different">Next changed effect</button>
+<button id="missing">Next missing interval</button>
+</div>
+<div id="info" class="note" aria-live="polite"></div>
+<div id="before"></div>
+<p><small>Each block is a group. A rotates the board 90° clockwise. B flips it left to right. Gold marks the groups requested below. The generator’s boundaries are hidden during the choice.</small></p>
+<h2>2 · Replace the highlighted groups</h2>
+<p id="hint">In the report example, cue 2 (B) gives the same board despite the different groups. Switch to cue 5 (A) at the same start to see those readings give different boards.</p>
+<div class="controls">
+<label>Cue <select id="cue"></select></label>
+<label>Starting group <select id="start"></select></label>
+</div>
+<div id="request" class="note" aria-live="polite"></div>
+<div id="after" class="spread"></div>
+<p><small>The original board is numbered 1–36 in rows from the top left. Each grid shows where its cells end up after the edit. Orange cells differ from the generator’s result. Green text shows the inserted moves. A learned sequence may have the same effect as a shorter replacement.</small></p>
+<div id="exampleSummary"></div>
+</section>
+<section>
+<h2>3 · Why did each parser choose that split?</h2>
+<table id="scores"><thead><tr><th>Score</th><th>5 groups</th><th>6 groups</th><th>7 groups</th></tr></thead><tbody></tbody></table>
+<p><small>Each split’s score multiplies the learned frequencies of its pieces, normalized within piece length. Each row shows relative scores scaled to sum to 100%. The highlighted cell gives the chosen count. The Best row compares maxima and does not estimate probabilities.</small></p>
+</section>
+<section>
+<h2>4 · Compare all edits</h2>
+<div class="controls"><label>Show <select id="metric"></select></label></div>
+<div class="scroll"><table id="details"></table></div>
+<p id="explain"></p>
+<small>The primary test uses strings absent from both seeds’ training and all C44 and C45 probes.
+Each seed uses a frozen C44 snapshot after 1,278 trials. In this census each string counts once per seed.
+The generator has four pieces, the parser can use twelve and every edit supplies its position and width after parsing.
+Missing intervals count as failures. Group numbers start at one.</small>
+</section>
+<footer>Frozen open evaluation · <a href="summary.json">Scores and coverage</a> · <a href="evidence.json">Recorded decisions</a></footer>
+<script>
+'use strict';
+const data=DATA_ROWS;
+const $=id=>document.getElementById(id);
+const fmt=x=>x.toLocaleString('en-US');
+const pct=p=>p===1?'100%':p<.0001?'&lt;0.01%':p>.9999?'&gt;99.99%':(100*p).toFixed(2)+'%';
+const option=(v,t)=>'<option value="'+v+'">'+t+'</option>';
+const arms=['Mean','Best'];
+const pools={Fresh:'Fresh',Other:'Other seed only',C45:'C45',Probe:'C44 probe',Train:'Training only'};
+const codes={S:'Same interval',E:'Different interval, same effect',D:'Different effect',M:'Missing interval'};
+const row=()=>data[+$('seed').value], spell=path=>[...path].map(k=>row().expansions[k]);
+const keys=()=>Object.keys(row().cues).sort((a,b)=>a-b);
+let choices=[];
+const record=()=>choices[+$('example').value];
+const allWords=x=>({Generator:spell(x.original),Mean:spell(x.Mean.path),Best:spell(x.Best.path)});
+function requests(x){
+  return keys().flatMap(id=>Array.from({length:x.original.length-row().cues[id].width+1},(_,start)=>[id,start]));
+}
+function transform(raw){
+  const result=[];
+  for(let i=0;i<36;i++){
+    let r=Math.floor(i/6), c=i%6;
+    for(const move of raw)[r,c]=move==='A'?[c,5-r]:[r,5-c];
+    result[r*6+c]=i+1;
+  }
+  return result;
+}
+function strip(name,words,start,width){
+  const raw=name==='Moves',valid=start+width<=words.length;
+  const spans=words.map((w,i)=>{
+    const style=raw?'plain':valid&&i>=start&&i<start+width?'inside':'';
+    return '<span class="'+style+'" style="grid-column:span '+w.length+'">'+w+'</span>';
+  });
+  return '<div class="gridrow"><strong>'+name+(raw?'':' · '+words.length)+'</strong>'+
+      '<div class="strip" style="grid-template-columns:repeat('+words.join('').length+',1fr)">'+spans.join('')+'</div></div>';
+}
+function outcome(words,left,right,insert){
+  if(right>words.length)return null;
+  const prefix=words.slice(0,left).join(''),suffix=words.slice(right).join('');
+  return {moves:prefix+'<mark>'+insert+'</mark>'+suffix,map:transform(prefix+insert+suffix),left:prefix.length,right:words.join('').length-suffix.length};
+}
+function board(name,out,truth,status){
+  const title='<article><h3>'+name+'</h3>';
+  if(!out)return title+'<code>Too few groups</code><div class="board empty">No edit</div><strong class="wrong">'+codes.M+'</strong></article>';
+  const cells=out.map.map((n,i)=>'<span class="'+(n===truth.map[i]?'':'wrong')+'">'+n+'</span>').join('');
+  const label=status?codes[status]:'Requested effect';
+  return title+'<code>'+out.moves+'</code><div class="board">'+cells+'</div>'+
+    '<strong class="'+(status==='D'?'wrong':'right')+'">'+label+'</strong>'+
+    '<small>Removed moves '+(out.left+1)+'–'+out.right+'</small></article>';
+}
+function draw(){
+  const x=record(), cue=row().cues[$('cue').value],left=+$('start').value,right=left+cue.width;
+  $('hint').hidden=x!==example||left!==3;
+  const i=requests(x).findIndex(([id,j])=>id===$('cue').value&&j===left);
+  const words=allWords(x),truth=outcome(words.Generator,left,right,cue.target),insert=spell(cue.winner).join('');
+  $('before').innerHTML=strip('Moves',[...x.raw],left,cue.width)+
+    Object.entries(words).map(([name,w])=>strip(name,w,left,cue.width)).join('');
+  $('request').textContent='Replace groups '+(left+1)+'–'+right+' with '+cue.target+'. Both parsers learned the equivalent move sequence '+insert+'.';
+  $('after').innerHTML=board('Generator',truth,truth)+arms.map(a=>
+    board(a,outcome(words[a],left,right,insert),truth,x[a].effects[i])).join('');
+}
+function starts(position){
+  const count=record().original.length-row().cues[$('cue').value].width+1;
+  $('start').innerHTML=Array.from({length:count},(_,i)=>option(i,i+1)).join('');
+  $('start').value=Math.min(position,count-1);
+  draw();
+}
+function drawChoice(position){
+  const x=record();
+  $('info').textContent=(x.pool==='Fresh'?'Primary test':'Diagnostic')+' · '+pools[x.pool]+' · '+x.raw.length+
+     ' moves. '+(x.Mean.path===x.Best.path?'Both rules choose the same split.':'The rules choose different splits.')+' All three readings give the same board before editing.';
+  $('scores').tBodies[0].innerHTML=arms.map(a=>{
+    const v=x[a],total=v.scores.reduce((s,n)=>s+n,0);
+    return '<tr><th>'+a+'</th>'+v.scores.map((n,i)=>'<td class="'+(v.path.length===i+5?'selected':'')+
+      '" style="--p:'+100*n/total+'%">'+pct(n/total)+'</td>').join('')+'</tr>';
+  }).join('');
+  $('exampleSummary').textContent='All possible edits on this string · '+arms.map(a=>{
+    const s=x[a].effects;
+    return a+' matches '+[...s].filter(c=>'SE'.includes(c)).length+' of '+s.length;
+  }).join(' · ');
+  if(position===undefined){starts(+$('start').value);return}
+  const [id,j]=requests(x)[position];
+  $('cue').value=id;
+  starts(j);
+}
+function selectExample(x,position){
+  const pool=x?x.pool:$('bucket').value;
+  $('bucket').value=pool;
+  choices=row().records.filter(v=>v.pool===pool);
+  $('example').innerHTML=choices.map((v,i)=>option(i,fmt(i+1)+' of '+fmt(choices.length))).join('');
+  if(x)$('example').value=choices.indexOf(x);
+  drawChoice(position);
+}
+function setSeed(x,position){
+  $('cue').innerHTML=keys().map(id=>{
+    const q=row().cues[id];
+    return option(id,id+' · '+q.width+' groups → '+q.target);
+  }).join('');
+  selectExample(x,position);
+  details();
+}
+function switchSeed(){
+  const prior=data.find(r=>r.records.includes(record())),cue=prior.cues[$('cue').value];
+  const x=row().records.find(v=>v.raw===record().raw);
+  const j=requests(x).findIndex(([id,start])=>start===+$('start').value&&
+    row().cues[id].width===cue.width&&row().cues[id].target===cue.target);
+  setSeed(x,j);
+}
+const metrics={ok:'Same board after editing',perfect:'All edits on a string match',exact:'Generator split recovered',count:'Generator count recovered',S:codes.S,E:codes.E,D:codes.D,M:codes.M,paired:'Gains and losses for Best'};
+const cases=['14/5','14/6','14/7','15/5','15/6','15/7'];
+const sum=(list,fn)=>list.reduce((s,x)=>s+fn(x),0);
+function fraction(list,arm,metric){
+  const numerator=sum(list,s=>metric==='ok'?s[arm].S+s[arm].E:s[arm][metric]);
+  const perString=['count','exact','perfect'].includes(metric);
+  const base=sum(list,s=>s[arm][perString?'strings':'requests']);
+  if(!base)return '—';
+  return pct(numerator/base)+'<small>'+fmt(numerator)+' / '+fmt(base)+'</small>';
+}
+function details(){
+  const metric=$('metric').value,paired=metric==='paired';
+  const listRow=(label,list)=>'<tr><th>'+label+'</th><td>'+fmt(sum(list,s=>s.Mean.strings))+'</td>'+
+    (paired?['gains','losses'].map(k=>'<td>'+(list.length?fmt(sum(list,s=>s[k])):'—')+'</td>'):
+      arms.map(a=>'<td>'+fraction(list,a,metric)+'</td>')).join('')+'</tr>';
+  const cells=row().cells;
+  $('details').innerHTML='<thead><tr><th>Seed '+row().seed+'</th><th>Strings</th>'+
+    (paired?'<th>Gains</th><th>Losses</th>':'<th>Mean</th><th>Best</th>')+'</tr></thead><tbody>'+
+    Object.entries(pools).map(([k,label])=>listRow(label,Object.values(cells[k]))).join('')+
+    '<tr><th colspan="4">Fresh only · moves / original groups</th></tr>'+
+    cases.map(k=>listRow(k,cells.Fresh[k]?[cells.Fresh[k]]:[])).join('')+'</tbody>';
+  $('explain').textContent=(paired?'A gain means only Best reproduced the full board. A loss means only Mean did. ':
+    'The same board earns credit even if the parser changed a different interval. ')+
+    'Dashes indicate no eligible strings. Other seed only covers examples seen exclusively by the other seed. C44 probes can overlap training.';
+}
+function headline(){
+  const fresh=data.flatMap(r=>Object.values(r.cells.Fresh));
+  const card=(title,v,detail)=>'<div>'+title+'<strong>'+v+'</strong><small>'+detail+'</small></div>';
+  $('headline').innerHTML=card('Primary test',fmt(sum(fresh,s=>s.Mean.strings)/data.length),'Fresh strings per seed')+
+    arms.map(a=>card(a+' · all fresh edits',fraction(fresh,a,'ok').split('<')[0],
+      fmt(sum(fresh,s=>s[a].M+s[a].D))+' misses across two seeds')).join('');
+  const changes=data.map(r=>{
+    const cells=Object.values(r.cells.Fresh);
+    return [sum(cells,s=>s.gains),sum(cells,s=>s.losses)];
+  });
+  $('decision').textContent='Best compared with Mean on fresh edits · '+changes.map(([g,l],i)=>
+    'seed '+i+' gained '+fmt(g)+' and lost '+fmt(l)).join(' · ')+'. '+(changes.every(([g,l])=>g&&!l)?'Best passed.':
+    changes.every(([g,l])=>l&&!g)?'Mean passed.':'Neither rule improved results on both seeds without losses.');
+}
+const jumps={split:[],equal:[],different:[],missing:[]};
+for(const r of data)for(const x of r.records){
+  if(x.Mean.path!==x.Best.path)jumps.split.push([r.seed,x]);
+  for(const [id,code] of [['equal','E'],['different','D'],['missing','M']]){
+    for(let i=0;i<x.Mean.effects.length;i++)
+      if(arms.some(a=>x[a].effects[i]===code))jumps[id].push([r.seed,x,i]);
+  }
+}
+function go(seed,x,position){
+  $('seed').value=seed;
+  setSeed(x,position);
+}
+for(const [id,list] of Object.entries(jumps)){
+  const button=$(id);
+  button.disabled=!list.length;
+  button.textContent+=' ('+fmt(list.length)+')';
+  let i=0;
+  button.onclick=()=>go(...list[i++%list.length]);
+}
+$('seed').innerHTML=data.map(r=>option(r.seed,r.seed)).join('');
+$('bucket').innerHTML=Object.entries(pools).map(([k,t])=>option(k,t)).join('');
+$('metric').innerHTML=Object.entries(metrics).map(([k,t])=>option(k,t)).join('');
+$('seed').onchange=switchSeed;
+$('bucket').onchange=()=>selectExample();
+$('example').onchange=()=>drawChoice();
+$('cue').onchange=()=>starts(+$('start').value);
+$('start').onchange=draw;
+$('metric').onchange=details;
+$('next').onclick=()=>{$('example').value=(+$('example').value+1)%choices.length;drawChoice()};
+headline();
+const example=data[1].records.find(x=>x.raw==='BABAABAABAAAAAB');
+$('reset').onclick=()=>{
+  $('seed').value=1;
+  setSeed(example,requests(example).findIndex(([id,start])=>id==='2'&&start===3));
+};
+$('reset').click();
+</script>
+</html>
