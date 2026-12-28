@@ -12,20 +12,16 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-[C58](column/00058-live-practice/README.md) extended practice
-to 4,096 steps on two fresh seeds. Periodic beat Random on correct
-pairs at 64. Random led on Brier and accuracy at 4,096. Letting
-adjusted votes guide selection hurt early prediction.
+[C59](column/00059-practice-timing/README.md) found
+a temporary accuracy lead after 64 steps of guidance. Random
+caught up and most initial wins turned into shared successes.
+Keep Random for long stationary practice. [Explore the matched
+outcomes](/home/user/data/research/column/exp_00059/001_timing/comparison.html).
 
-**Next cell test** · Try Periodic through 64 then Random. Move
-the same 48 guided questions to the end as a timing control.
-Start with `./research tool "live practice"`, [the training
-code](column/dev/live_practice.py) and
-[the comparison](/home/user/data/research/column/exp_00058/001_live/comparison.html).
-
-[Earlier admission
-with four slots](column/00038-limited-memory/README.md) and the
-[weaker-signal test](#3-learned-connections) remain open.
+**Next cell test** · Move the same number of admissions earlier
+with [four slots](column/00038-limited-memory/README.md). Track
+first entry, subsequent eviction and transfer separately. The
+[weaker-signal test](#3-learned-connections) remains open.
 [Shakespeare parent messages](DECISIONS.md#pause-shakespeare-parent-messages)
 remain paused.
 
@@ -240,6 +236,9 @@ found that disagreement among competitive cells could miss common
 patterns. [C55](column/00055-random-exploration/README.md)
 recovered the missed pattern with random exploration. Keep measuring
 previously learned patterns because some later predictions regressed.
+[C59](column/00059-practice-timing/README.md) showed why
+tracking individual examples matters. Random recovered most
+of the cases that only guided practice got right initially.
 
 Start with asymmetric tiles. Independently learn **A** to rotate a tile a quarter turn, **B** to reflect it
 and **C** to locate a marked feature. Freeze all three. Choose examples on which order changes the answer.

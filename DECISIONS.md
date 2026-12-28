@@ -470,3 +470,12 @@ Clock cost 0.02123 less than acting on recent errors. Keep Clock as an
 equal-cost comparator and Always as the quality reference. Revisit early
 checks if using the paid slots better also meets the +0.03 limit on each
 stream and return in all twelve cases.
+
+## Evaluate short practice schedules by time to competence
+
+**28 December 2026.** [C59](column/00059-practice-timing/README.md)
+found that a 64-step dose of guidance improved accuracy at 256,
+then trailed fully random practice by three and four pairs at
+4,096. Most early successes survived. Retain Random for long
+stationary streams. Revisit guidance for short budgets or a
+changing distribution, tracking both calibration and lost wins.

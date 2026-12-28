@@ -1,6 +1,6 @@
 # Column
 
-Latest check (2026-12-28) · c/00058 · Complete. Adjusted votes hurt early practice selection on two fresh seeds. Periodic led Random on correct pairs at 64 steps. Random led both accuracy and Brier at 4,096.
+Latest check (2026-12-28) · c/00059 · Complete. Random caught up after the first 64 steps of guided practice. At 4,096 steps Early trailed by three and four pairs.
 Self-organizing competitive categorization cell — a cortical minicolumn model.
 
 ## Repository Structure
@@ -19,7 +19,7 @@ make test               # legacy import smoke test only, see below
 ```
 
 The legacy `dev/Makefile` flattens its Python assertions into a comment.
-For C32 through C58 run `make test verify` in the experiment directory. The
+For C32 through C59 run `make test verify` in the experiment directory. The
 dedicated tests and archive checks run independently of the legacy recipe.
 
 ## Conventions

@@ -477,8 +477,16 @@ each learned state. Selecting with corrected scores hurt Brier
 at 64 on two fresh seeds. With original votes, one random choice
 in four beat random practice on correct pairs at 64 on all four
 seeds across [C55] and [C58]. At 4,096 on the fresh seeds, Random
-led on both metrics with either readout. Test early and late
-benefits separately on a changing stream.
+led on both metrics with either readout.
+
+**Follow the same examples** [C59]. Switch from Periodic to
+Random after 64 steps. On the same two streams Early led by
+660 and four pairs at 256. Random caught up and led by three
+and four at 4,096. Most early wins became shared successes.
+Moving the 48 guided opportunities to the end reduced accuracy
+on both seeds, with mixed effects on Brier. Match individual
+successes over time before interpreting a shrinking lead as
+forgetting.
 
 Compare against one cell with enough outputs. Local receptive fields helped on a wider conjunction task [C16].
 A recurrent ring failed to beat single cells on either tested task [C15]. On 16 clusters a single 16-output
@@ -2068,7 +2076,8 @@ The [reusable predictors plan](REUSABLE_PREDICTORS.md) sets the order and descri
    losses on one pattern [C56]. A frequency correction helped
    Brier but sometimes cost correct choices [C57]. Using it to
    guide selection hurt early Brier on fresh streams [C58].
-   Test whether an early period of selective practice suffices.
+   Random caught up even after turning guidance off [C59].
+   Keep Random as the long stationary reference.
 
 ### Other open questions
 
@@ -2099,14 +2108,14 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-28 the toolbox links all **683 numbered reports**. The 138 recent records include replications,
+As of 2026-12-28 the toolbox links all **684 numbered reports**. The 139 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
 | Series | Reports | December 27–28 additions | Numbering |
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
-| Columns | 58 | [C17]–[C58] | Includes the earlier [C1]–[C16] baselines |
+| Columns | 59 | [C17]–[C59] | Includes the earlier [C1]–[C16] baselines |
 | LLM fundamentals | 107 | [F22]–[F106] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 484 | [V482]–[V485] | Skips 00048 |
 
@@ -2209,6 +2218,7 @@ Run `./research check` after editing.
 [C56]: column/00056-prototype-swaps/README.md
 [C57]: column/00057-practice-frequency/README.md
 [C58]: column/00058-live-practice/README.md
+[C59]: column/00059-practice-timing/README.md
 
 [F1]: llm-fundamentals/00001-karpathy-gpt-local/README.md
 [F2]: llm-fundamentals/00002-llama2c-shakespeare/README.md

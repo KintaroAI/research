@@ -192,9 +192,11 @@ Only Shared passed the combined quality checks on both seeds.
 
 **Tested on 28 December.** [C58](column/00058-live-practice/README.md)
 used adjusted votes to guide practice and lost to Shared on early
-joint Brier. Does replacing Periodic with Random after 64 steps
-keep the early gain and match Random later? Include a control
-with the same number of guided choices at the end.
+joint Brier. [C59](column/00059-practice-timing/README.md)
+tested Periodic through 64 then Random. Most initial advantages
+became shared successes by 4,096. What caused Random to lose
+recognition of right label 3 temporarily on seed 44 despite
+more examples? Compare votes and locations as in C56.
 
 Transfer to new combinations of signs in word-count differences
 remains open.
