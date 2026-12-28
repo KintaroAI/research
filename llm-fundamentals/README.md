@@ -287,6 +287,7 @@ pip install torch numpy
 | [00112-guarded-access](./00112-guarded-access/) | Complete | A two-bit preference reduced F111 Most’s worst old loss increases to 0.03865 and 0.04312 on fresh passages, above the 0.03 limit. Updating two mixture weights after each character passed in both orders for all three challengers at 53% more forecasts. |
 | [00113-protect-return](./00113-protect-return/) | Complete | Changes in frozen winners caught each exchange within 24–27 passages. A saved copy protected ordinary stories but the changed spelling lost 0.53198–0.59906 on return. Two of four streams missed the older retention limit. |
 | [00114-early-commitment](./00114-early-commitment/) | Complete | An eight-bit lead cut estimated cached work by 27% and beat two schedules at similar cost. Loss still rose by 0.09441 and 0.08781 over Adaptive on new G i/o. Most costly copy choices contradicted the prefix. |
+| [00118-frozen-alarms](./00118-frozen-alarms/) | Planned | Can changes in the winning original or the best prefix loss detect r/s and reversed words without false alarms? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 
