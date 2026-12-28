@@ -337,6 +337,7 @@ Pure CPU, PyTorch. ~5,000 steps/s for instantaneous and streaming.
 | [00094](00094-asking-once/README.md) | Which ninth report is worth asking for? | Complete · One question cut error to 0.64% on representable tasks against 3.53% at random. It hurt when no route fit. Voting changed little overall. |
 | [00095](00095-second-check/README.md) | Who should get the second check? | Complete · Target repaired all seven remaining errors and froze 224/224 rules. With equal practice it led 223 to 183 and 163. Five layouts made more live errors. |
 | [00096](00096-unfamiliar-messages/README.md) | Can the signals tell us which connections to add? | Complete · Novel signals recovered the supplied wiring on 560/560 independent streams, with 11.40% transfer error versus 13.64% at random. One-bit walks missed the primary test at 404/560. |
+| [00101](00101-unique-rule/README.md) | When should a sender start serving its readers? | Planned · Compare individual release once a rule is unique with fixed waits, reassigned waits, a common release and Direct. |
 
 ## Repository structure
 
