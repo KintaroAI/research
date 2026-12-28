@@ -294,7 +294,7 @@ pip install torch numpy
 | [00119-own-progress](./00119-own-progress/) | In progress | Test a temporary copy against learning progress on unfamiliar changes without using original readers for decisions. |
 | [00120-map-residual](./00120-map-residual/) | Complete | Checking remaining loss accepted all 48 exact swaps and rejected all 16 partial repairs, which were still worth 1.06 bits per character. A fixed threshold tied. |
 | [00121-teach-residual](./00121-teach-residual/) | Planned | Target remaining surprises or practice with the winner after a partial repair. |
-| [00122-natural-practice](./00122-natural-practice/) | Planned | When Shakespeare interrupts ordinary stories, does either assignment rule protect both? |
+| [00122-natural-practice](./00122-natural-practice/) | Under review | Winner assigned 2,046/2,048 Shakespeare passages to one specialist per order, with opposite identities. Loss rose at most 0.00019 on return vs 0.276–0.299 with one learner. Hard also passed. |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 
