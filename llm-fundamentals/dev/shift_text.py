@@ -57,11 +57,16 @@ def render(base: Path):
     return rows
 
 
+def held_indices():
+    """506 paired H probe indices after the F118 preflight exclusions."""
+    return np.delete(np.arange(HELD), [61, 164, 214, 238, 344, 374])
+
+
 def check_overlap(rendered, old_tests):
     """Exclude every open-probe 48-byte window from all H practice renderings."""
     assert old_tests.shape == (2560, WIDTH) and old_tests.dtype == np.uint8
     assert set(rendered) == {'Plain', 'io', 'rs', 'Reverse'}
-    probes = np.vstack([old_tests] + [x[TRAIN:] for x in rendered.values()])
+    probes = np.vstack([old_tests] + [x[TRAIN+held_indices()] for x in rendered.values()])
     banned = {row[j:j+48] for row in map(bytes, probes) for j in range(WIDTH-47)}
     for style, rows in rendered.items():
         assert rows.shape == (TRAIN+HELD, WIDTH) and rows.dtype == np.uint8
