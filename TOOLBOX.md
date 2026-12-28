@@ -2740,6 +2740,18 @@ Stories cost up to 0.01537 extra. The order was used to
 select the detector on other models. Two starts, one order.
 [Follow the first encounter](/home/user/data/research/llm-fundamentals/exp_00132/001_first_gradual/comparison.html).
 
+**Vary spacing and ordinary material together** [F133].
+Use disjoint sets of 16,384 stories. Replace 2,048 with
+Shakespeare at increasingly frequent random positions
+in a paired stream. Twice caught eight of twelve by 128
+and all by the seventh Shakespeare example. None of the
+twelve ordinary streams fired. Rolling missed every deadline
+and alerted on one control. One trial had just one arrival by
+128. In another, an ordinary passage and a Shakespeare one
+combined to trigger. Failed the timing criterion. Two starts,
+a shared literary corpus and no actual promotion here.
+[Inspect the twelve trials](/home/user/data/research/llm-fundamentals/exp_00133/001_quiet/comparison.html).
+
 **Track later interruptions** [F100]. Check the dormant backup on eight characters
 out of 32. Let it vote for the next 32 if it beat the moving pair by more than 0.03
 bits per character. This used 41.53% of backup forecasts on the incoming stream.
@@ -3113,7 +3125,7 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-28 the toolbox links all **762 numbered reports**. The 217 recent records include replications,
+As of 2026-12-28 the toolbox links all **763 numbered reports**. The 218 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
@@ -3121,7 +3133,7 @@ used open tests and left the closed exam sealed.
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
 | Columns | 111 | [C17]–[C111] | Includes the earlier [C1]–[C16] baselines |
-| LLM fundamentals | 133 | [F22]–[F132] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
+| LLM fundamentals | 134 | [F22]–[F133] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 484 | [V482]–[V485] | Skips 00048 |
 
 A link under *Related* points to a variant, baseline, diagnostic or implementation in the same family. Some earlier
@@ -3410,6 +3422,7 @@ Run `./research check` after editing.
 [F130]: llm-fundamentals/00130-rare-passages/README.md
 [F131]: llm-fundamentals/00131-twice/README.md
 [F132]: llm-fundamentals/00132-first-gradual/README.md
+[F133]: llm-fundamentals/00133-quiet-stories/README.md
 
 [V1]: visual-motor-agent/00001-pixel-agent-and-babbling/README.md
 [V2]: visual-motor-agent/00002-acting-without-reward/README.md

@@ -1136,3 +1136,12 @@ passed on first exposure. The backup inherited only one
 Shakespeare update and went on to learn the new material.
 Keep the arrival schedule as a possible confound. Check
 new timing and different ordinary texts together.
+
+## Keep elapsed time and exposure as distinct checks
+
+**28 December 2026.** [F133](llm-fundamentals/00133-quiet-stories/README.md)
+detected eight of twelve gradual streams by 128 passages and
+all twelve by the seventh new example. None of the twelve
+matched controls fired. Keep the four timing failures and
+test actual learning on every schedule before recommending
+a new deadline.

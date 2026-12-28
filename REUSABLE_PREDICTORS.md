@@ -12,12 +12,14 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-[F132](llm-fundamentals/00132-first-gradual/README.md) acquired gradual
-Shakespeare from two story-only starts using [F131](llm-fundamentals/00131-twice/README.md)'s
-two-passage alarm. Loss rose at most 0.01846 through return
-versus over 0.40 alone. Test fresh stories and new timing
-before trusting the single shared schedule.
-[Follow the first encounter](/home/user/data/research/llm-fundamentals/exp_00132/001_first_gradual/comparison.html).
+[F132](llm-fundamentals/00132-first-gradual/README.md)
+confirmed gradual acquisition on two story-only starts.
+[F133](llm-fundamentals/00133-quiet-stories/README.md) caught eight of twelve
+new gradual schedules by 128 and all by the seventh
+Shakespeare passage. All twelve ordinary controls stayed
+quiet. Measure live retention on all twelve including
+the four late decisions.
+[Inspect individual alarms](/home/user/data/research/llm-fundamentals/exp_00133/001_quiet/comparison.html).
 
 [F129](llm-fundamentals/00129-compact-split/README.md) joined
 [F126](llm-fundamentals/00126-choose-style/README.md)'s private groups

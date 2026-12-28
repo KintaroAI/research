@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-28)** · 133 experiments through [00132](00132-first-gradual/README.md). Both story-only learners acquired gradual Shakespeare with the two-passage trigger. Return loss rose at most 0.01846 versus over 0.40 alone. Same texts and timing. F119 is running.
+**State (2026-12-28)** · 134 experiments through [00133](00133-quiet-stories/README.md). Twice stayed quiet on twelve disjoint story streams but missed four gradual deadlines. All twelve arrivals were detected by the seventh Shakespeare passage. Rolling flagged one control. Timing only. F119 is running.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -305,6 +305,7 @@ pip install torch numpy
 | [00130-rare-passages](./00130-rare-passages/) | Complete | Two unusually difficult passages in 128 caught all eight changes, including both gradual arrivals at 32. Six story streams stayed quiet. Timing only. |
 | [00131-twice](./00131-twice/) | Complete | Ten live splits passed. Both gradual backups were four updates old when activated. Each learned over 2,000 Shakespeare passages. Two starts had no earlier Shakespeare training. |
 | [00132-first-gradual](./00132-first-gradual/) | Complete | Twice detected a gradual first Shakespeare encounter after two examples in both seeds. It beat Single by 0.493 and 0.514 bits per character after return and saved 12.5% of Permanent’s live forecasts. |
+| [00133-quiet-stories](./00133-quiet-stories/) | Complete | Twice stayed quiet on twelve plain streams. It caught all twelve changes by their seventh Shakespeare passage but only eight by the 128-passage deadline. Rolling missed all twelve deadlines and signaled on one control. |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 

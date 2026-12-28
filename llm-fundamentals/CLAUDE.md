@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest (2026-12-28) · F00132 · Both story-only learners acquired gradual Shakespeare with the two-passage trigger. Return loss rose at most 0.01846 versus over 0.40 alone. Same texts and timing. F119 is running. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest (2026-12-28) · F00133 · Twice stayed quiet on twelve disjoint story streams but missed four gradual deadlines. All twelve arrivals were detected by the seventh Shakespeare passage. Rolling flagged one control. Timing only. F119 is running. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 

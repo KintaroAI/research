@@ -119,6 +119,11 @@ frozen bank. Neither signaled the return from r/s. Does comparing
 practice with a temporary copy suffice to learn and retain each
 new spelling without any frozen bank?
 
+[F133](llm-fundamentals/00133-quiet-stories/README.md) found four late
+arrivals among twelve disjoint ordinary streams with
+varying timing. Does missing 128 matter for retention if
+the alarm still comes by the seventh new example?
+
 ## Can a generated examination identify a useful parent early?
 
 **First priority.** [F96](llm-fundamentals/00096-early-branch/README.md) retrospectively
