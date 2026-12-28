@@ -304,7 +304,7 @@ pip install torch numpy
 | [00130-rare-passages](./00130-rare-passages/) | Planned | Compare alarm timing on rare arrivals without changing the learners. |
 | [00131-twice](./00131-twice/) | Planned | Train on gradual and abrupt changes after two unusually hard passages. |
 | [00133-quiet-stories](./00133-quiet-stories/) | Planned | Compare alarms in twelve new paired story streams. |
-| [00135-live-arrivals](./00135-live-arrivals/) | Planned | Compare live branches across twelve arrival schedules. |
+| [00135-live-arrivals](./00135-live-arrivals/) | Under review | All twelve passed the learning comparisons. Four split late. After 4,124 stories Shakespeare loss rose by 0.00854 on average versus 0.39958 alone. The specialist won only 5–15 returning updates. |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 
