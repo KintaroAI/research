@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-28)** · 131 experiments through [00130](00130-rare-passages/README.md). Two unusually difficult passages within 128 identified all eight changes, including both gradual arrivals at 32. Six ordinary streams stayed quiet. Timing only. F119 is running.
+**State (2026-12-28)** · 132 experiments through [00131](00131-twice/README.md). Activating a backup after two unusual passages passed all ten checks. On gradual arrivals, snapshots four updates old became the new specialists. Return loss rose at most 0.00072 versus about 0.40 with Single. F119 is running.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -303,6 +303,7 @@ pip install torch numpy
 | [00128-first-shakespeare](./00128-first-shakespeare/) | Complete | After story-only pretraining from two seeds, Rolling caught first Shakespeare exposure at 18. Return losses changed by +0.01252 and −0.00280 versus +0.31448 and +0.31505 alone. |
 | [00129-compact-split](./00129-compact-split/) | Complete | Both partial backups passed all six abrupt changes. Interface saved 17.6% while waiting and 29.4% after splitting. Its worst penalty was 0.02899 bits per character on live Shakespeare. |
 | [00130-rare-passages](./00130-rare-passages/) | Complete | Two unusually difficult passages in 128 caught all eight changes, including both gradual arrivals at 32. Six story streams stayed quiet. Timing only. |
+| [00131-twice](./00131-twice/) | Complete | Ten live splits passed. Both gradual backups were four updates old when activated. Each learned over 2,000 Shakespeare passages. Two starts had no earlier Shakespeare training. |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 

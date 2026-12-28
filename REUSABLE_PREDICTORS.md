@@ -12,25 +12,17 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-[F122](llm-fundamentals/00122-natural-practice/README.md) trained
-the better predictor on each completed passage. One copy
-won 2,046/2,048 Shakespeare examples in each order. The
-specialist changed sides. After 4,096 stories Shakespeare
-loss rose at most 0.00019 versus 0.276–0.299 for one learner.
-Stories cost about 0.011 extra and forecasts doubled.
-[F125](llm-fundamentals/00125-rolling-loss/README.md) caught all
-six abrupt mixtures in 17–23 passages and kept Shakespeare
-loss within +0.00137 during return. Checking only every 64
-missed twice in [F123](llm-fundamentals/00123-notice-style/README.md).
-[F127](llm-fundamentals/00127-gradual-style/README.md) missed both gradual
-arrivals with the same texts. The reference rose too. Loss
-rose 0.398–0.400 versus at most 0.00332 with Permanent.
-[F128](llm-fundamentals/00128-first-shakespeare/README.md) passed on two
-new story-only starts with abrupt first exposure. [F130](llm-fundamentals/00130-rare-passages/README.md) detected
-all eight arrivals in 5–32 passages by requiring both
-parts of two passages in 128 to be unusually difficult.
-Check live promotion and false alarms on fresh material.
-[Inspect the first alerts](/home/user/data/research/llm-fundamentals/exp_00130/001_rare/comparison.html).
+[F131](llm-fundamentals/00131-twice/README.md) promoted
+a snapshot after two rare losses on both parts of a passage
+within 128 observations. Both gradual arrivals, six abrupt
+mixtures and two new starts passed. A backup only four
+updates old became the Shakespeare specialist. Through
+return the pair lost at most 0.00072 on gradual arrivals
+versus about 0.40 with [the rolling mean](llm-fundamentals/00127-gradual-style/README.md).
+[F130](llm-fundamentals/00130-rare-passages/README.md) used
+the first eight to choose the rule. Test first exposure,
+fresh ordinary streams and varied arrival times.
+[Replay the assignments](/home/user/data/research/llm-fundamentals/exp_00131/001_twice/comparison.html).
 
 [F129](llm-fundamentals/00129-compact-split/README.md) joined
 [F126](llm-fundamentals/00126-choose-style/README.md)'s private groups

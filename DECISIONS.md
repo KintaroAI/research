@@ -1120,3 +1120,11 @@ experience for tasks with no perfect candidate. Starting
 the next reader empty instead cost 6,298 errors. Test
 shorter memories before treating these rare switches
 as cheap. Only three fresh layouts triggered.
+
+## Let either copy become the new specialist
+
+**28 December 2026.** [F131](llm-fundamentals/00131-twice/README.md)
+confirmed live learning after the second difficult passage.
+The backup took the new style on both gradual arrivals.
+Keep identity free and treat the ten successes as evidence
+on shared materials. Vary both order and ordinary texts.

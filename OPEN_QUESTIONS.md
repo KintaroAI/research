@@ -107,6 +107,9 @@ How does first exposure interact with gradual arrival?
 [F130](llm-fundamentals/00130-rare-passages/README.md) found one rule with
 eight timely signals and six quiet controls. Will the resulting
 copies diverge enough to protect Shakespeare?
+[F131](llm-fundamentals/00131-twice/README.md) kept the gradual skill
+with only four updates separating the weights. Does this
+transfer to new starts and different spacing?
 
 **Detecting an unfamiliar change.** [F118](llm-fundamentals/00118-frozen-alarms/README.md)
 detected all 96 change positions with two signals from one
