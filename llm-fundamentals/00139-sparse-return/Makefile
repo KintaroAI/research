@@ -12,7 +12,7 @@ export MKL_NUM_THREADS := 1
 export OPENBLAS_NUM_THREADS := 1
 .PHONY: test data run score page verify compare
 test:
-	cd ../dev && $(abspath $(PYTHON)) -B -m unittest -v test_return_text test_sparse_return test_rouse test_invite_release test_live_arrivals test_prefix_agreement
+	cd ../dev && $(abspath $(PYTHON)) -B -m unittest -v test_return_text test_sparse_return test_return_score test_rouse test_invite_release test_live_arrivals test_prefix_agreement
 data: test
 	$(PYTHON) -Bu ../dev/return_text.py "$(TREE)" "$(PRIOR)" "$(PAIRS)" "$(OUT)"
 run: data
