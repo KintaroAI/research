@@ -70,6 +70,12 @@ learned the swap and beat two learners on final H and Hio.
 The underlying model still forgot. Can a learner recognize
 when a map suffices and when a separate body is necessary?
 
+**Detecting an unfamiliar change.** [F118](llm-fundamentals/00118-frozen-alarms/README.md)
+detected all 96 change positions with two signals from one
+frozen bank. Neither signaled the return from r/s. Does comparing
+practice with a temporary copy suffice to learn and retain each
+new spelling without any frozen bank?
+
 ## Can a generated examination identify a useful parent early?
 
 **First priority.** [F96](llm-fundamentals/00096-early-branch/README.md) retrospectively

@@ -19,29 +19,6 @@ at equal cost. Walks reached 404/560 at 32 observations. Try
 novel distractors among the input messages.
 [Inspect the choices](/home/user/data/research/column/exp_00096/001_unfamiliar_messages/comparison.html).
 
-[C62](column/00062-vote-age/README.md) reduced
-reversals by delaying eligibility. Transfer fell on both fresh
-streams and seven of eight first wins came later. Keep ordinary
-voting. Pause the admission and voting comparisons. [Inspect the
-delays](/home/user/data/research/column/exp_00062/001_votes/comparison.html).
-
-[C67](column/00067-demoted-pairs/README.md) showed that
-switching when all pairs lose priority did not track lost leaders.
-Keep Count as reference and pause this comparison.
-[Compare schedules](/home/user/data/research/column/exp_00067/001_demoted_pairs/comparison.html).
-
-[C69](column/00069-supported-pairs/README.md) protected 63/64
-stationary XOR rules but learned only 17/64 changed rules by 640.
-[C70](column/00070-rule-reset/README.md) recovered
-55 with three more revisions and 59 after clearing sender counts.
-Erasing votes alone helped no additional receivers.
-[C77](column/00077-remembered-guesses/README.md) separated
-stored guesses from observations. It kept all 337 early corrections
-on intact returns. On 26 accepted partial returns mistakes fell from
-467 to 99. Only one such case was fresh. Keep this for clean feedback.
-Test first-report errors before using it under noise.
-[Inspect the first correction](/home/user/data/research/column/exp_00077/001_remembered_guesses/comparison.html).
-
 [C95](column/00095-second-check/README.md) sent one of two checks
 to a strong candidate short of evidence. With trained upper
 XOR readers, all 224 lower rules froze correctly. Fresh upper
@@ -56,32 +33,11 @@ of inputs. Five readers missed an output example. Direct still
 led 191 to 187. Test releasing senders when their rule is unique.
 [Inspect the waits](/home/user/data/research/column/exp_00093/001_ready_pairs/comparison.html).
 
-[C86](column/00086-shared-pairs/README.md) learned both
-layers from scratch on one-bit walks. All 48 readers and every
-control were exact. Two different groupings achieved the same
-minimum eight senders on layout 8602. [C88](column/00088-transfer-pairs/README.md)
-selected between these solutions after eight reports and
-reduced error on unseen combinations from 24.12% to 17.76%.
-[C91](column/00091-crossed-pairs/README.md)
-composed the third grouping for every eligible reader, reducing
-error to 11.40%. We supplied the wiring. [C94](column/00094-asking-once/README.md)
-then chose one extra question by disagreement and cut error
-to 7.50% versus 9.40% at random. Where no route could express
-the answer, it hurt. Test requesting another input when all
-routes conflict.
-[Compare the choices](/home/user/data/research/column/exp_00094/001_asking_once/comparison.html).
-
-[C76](column/00076-held-messages/README.md) held out
-half the vectors. Unique pairs passed 16,384/16,384. With two
-valid explanations every cell learned both but half chose the
-one that failed on new inputs.
-[C78](column/00078-first-disagreement/README.md) repaired all
-16 wrong choices with one distinguishing report. A false report
-there displaced every correct route. Confirm when this is costly.
-[Inspect both routes](/home/user/data/research/column/exp_00078/003_routes/comparison.html).
-
-[Shakespeare parent messages](DECISIONS.md#pause-shakespeare-parent-messages)
-remain paused.
+[C94](column/00094-asking-once/README.md) chose an extra
+question by disagreement. Error fell to 7.50% versus 9.40%
+at random. Where no route could express the answer, it hurt.
+Test asking for a missing input when every route conflicts.
+[Compare questions](/home/user/data/research/column/exp_00094/001_asking_once/comparison.html).
 
 [F117](llm-fundamentals/00117-shared-spelling/README.md) learned
 a 27-index i/o exchange after a [change alarm](llm-fundamentals/00113-protect-return/README.md).
@@ -92,11 +48,16 @@ shortcut missed twice with three readers. Test whether a
 temporary copy can choose when a map suffices.
 [See the readings trade places](/home/user/data/research/llm-fundamentals/exp_00117/001_spelling/comparison.html).
 
-[F108](llm-fundamentals/00108-every-vote/README.md) kept the
-same half of backup calls and let every call vote. Old stories
-improved at the expense of new ones. Periodic votes still led
-on spelling returns. If revisiting access, compare four calls
-per 64 targets with two per 32.
+[F118](llm-fundamentals/00118-frozen-alarms/README.md) detected all
+96 changes within 32 passages with two alarms. Winner identity
+missed every r/s swap. Rising loss missed every i/o swap.
+Neither detected the r/s return. Test the temporary copy's own
+loss against moving practice on r/s and word reversal.
+[Inspect delays](/home/user/data/research/llm-fundamentals/exp_00118/001_frozen/comparison.html).
+
+The [decision history](DECISIONS.md) records paused tests,
+including [Shakespeare parent messages](DECISIONS.md#pause-shakespeare-parent-messages).
+Keep the closed exam sealed.
 
 ## Research priorities
 

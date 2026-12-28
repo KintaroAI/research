@@ -889,3 +889,11 @@ and improved both final spellings against two learning bodies.
 Keep full mixing. Faster commitment exceeded 0.01 twice.
 Test unfamiliar changes before treating this as a general
 choice of how much capacity to preserve.
+
+## Check the winning loss even when the winner stays the same
+
+**28 December 2026.** [F118](llm-fundamentals/00118-frozen-alarms/README.md)
+found opposite failures of winning identity and winning loss
+on two exchanges. Test either alarm when the original forecasts
+are already available. Use a separate measure of retention. All
+onsets used overlapping stories and both signals missed a return.

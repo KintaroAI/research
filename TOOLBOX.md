@@ -2374,6 +2374,18 @@ on the changed spelling. Test whether a smaller private change
 preserves shared learning.
 [Inspect the training choices](/home/user/data/research/llm-fundamentals/exp_00115/001_wake/comparison.html).
 
+**Check both identity and loss of the winner** [F118]. With
+the same frozen forecasts, compare mean winning prefix loss on
+the latest 32 passages with the preceding 256. A rise exceeding
+0.9375 times the earlier sample standard deviation caught all
+32 unfamiliar r/s exchanges. The change in who won missed all.
+On familiar i/o exchanges those results reversed. Accepting
+either signal detected 96/96 changes including word reversals
+within 32 passages. Both unchanged streams stayed quiet. These
+are overlapping positions on one stream. The r/s return gave
+neither signal. No learner or retention test was involved.
+[Inspect all crossing windows](/home/user/data/research/llm-fundamentals/exp_00118/001_frozen/comparison.html).
+
 **Track later interruptions** [F100]. Check the dormant backup on eight characters
 out of 32. Let it vote for the next 32 if it beat the moving pair by more than 0.03
 bits per character. This used 41.53% of backup forecasts on the incoming stream.
@@ -2747,7 +2759,7 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-28 the toolbox links all **732 numbered reports**. The 187 recent records include replications,
+As of 2026-12-28 the toolbox links all **733 numbered reports**. The 188 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
@@ -2755,7 +2767,7 @@ used open tests and left the closed exam sealed.
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
 | Columns | 96 | [C17]–[C96] | Includes the earlier [C1]–[C16] baselines |
-| LLM fundamentals | 118 | [F22]–[F117] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
+| LLM fundamentals | 119 | [F22]–[F118] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 484 | [V482]–[V485] | Skips 00048 |
 
 A link under *Related* points to a variant, baseline, diagnostic or implementation in the same family. Some earlier
@@ -3014,6 +3026,7 @@ Run `./research check` after editing.
 [F115]: llm-fundamentals/00115-wake-parent/README.md
 [F116]: llm-fundamentals/00116-prefix-agreement/README.md
 [F117]: llm-fundamentals/00117-shared-spelling/README.md
+[F118]: llm-fundamentals/00118-frozen-alarms/README.md
 
 [V1]: visual-motor-agent/00001-pixel-agent-and-babbling/README.md
 [V2]: visual-motor-agent/00002-acting-without-reward/README.md

@@ -19,11 +19,13 @@
       "frozen winner alarm",
       "protect return",
       "wake parent",
-      "resume saved practice"
+      "resume saved practice",
+      "frozen alarms",
+      "winner and loss"
     ],
-    "inputs": "Two predictors, their optimizer states and update counts, forecast weights and four completed excerpts of pre-update losses. For access tests, use F98 pre-update target losses, the saved parent identity and the carried router probabilities. F108 reuses F106 schedules on archived F98 forecasts. Keep the answer-aware search separate from the causal replay. F113 monitors 288 recent original winners. A rare original taking at least 24 of 32 prefixes can activate a snapshot from the last 64-update boundary. F115 keeps independent moments and clocks. Use the completed passage to assign the update while mixing suffix probabilities causally.",
-    "outputs": "A third independent learner with its parent's optimizer history and a share of the parent's forecast weight. F106 records paid slots, checks, vote eligibility, participation and routed loss. F108 bounds the best timing for a common mask and for individual visits under one probability filter. F113 measures acquisition, both directions of retention, benefit over immediate saving and the cost of a temporary copy. F115 compares training the winner with skipping the saved wins and training only moving.",
-    "evidence": "F85 routed 6,136 of 6,144 updates to a copy in both orders. F96 saved four spelling conflicts by starting at 16. In F98, repeating the incoming-only decision protected all four i/o cases, including two initial misses. F100 checked every 32 characters, using 41.53% of backup forecasts during the new stream. F105 cut interruptions from 226 to 32 with two failures before sleep. The initial delay still cost 0.02878 bits per character. At half access on both stream and visits, F106 moved the first vote from 24.80 to 20.81 targets. G loss after i/o rose by 0.00131 versus fixed checks. F108 found a 0.10169 gap for the best shared mask in hindsight versus 0.02277 choosing per visit. All causal policies passed 8/12. F113 detected all four changes within 24–27 observations and stayed silent on Plain. The saved learner reduced ordinary H loss by 0.41709–0.46273 against None at the middle test. F115 assigned all but one ordinary return update to saved. The changed spelling lost at most 0.00027. Winner beat skipping on all four returns.",
+    "inputs": "Two predictors, their optimizer states and update counts, forecast weights and four completed excerpts of pre-update losses. For access tests, use F98 pre-update target losses, the saved parent identity and the carried router probabilities. F108 reuses F106 schedules on archived F98 forecasts. Keep the answer-aware search separate from the causal replay. F113 monitors 288 recent original winners. A rare original taking at least 24 of 32 prefixes can activate a snapshot from the last 64-update boundary. F115 keeps independent moments and clocks. Use the completed passage to assign the update while mixing suffix probabilities causally. F118 compares mean best prefix loss over 32 and 256 passages as well as winning identity.",
+    "outputs": "A third independent learner with its parent's optimizer history and a share of the parent's forecast weight. F106 records paid slots, checks, vote eligibility, participation and routed loss. F108 bounds the best timing for a common mask and for individual visits under one probability filter. F113 measures acquisition, both directions of retention, benefit over immediate saving and the cost of a temporary copy. F115 compares training the winner with skipping the saved wins and training only moving. F118 gives first delays and all threshold crossings with or without invitation filtering.",
+    "evidence": "F85 routed 6,136 of 6,144 updates to a copy in both orders. F96 saved four spelling conflicts by starting at 16. In F98, repeating the incoming-only decision protected all four i/o cases, including two initial misses. F100 checked every 32 characters, using 41.53% of backup forecasts during the new stream. F105 cut interruptions from 226 to 32 with two failures before sleep. The initial delay still cost 0.02878 bits per character. At half access on both stream and visits, F106 moved the first vote from 24.80 to 20.81 targets. G loss after i/o rose by 0.00131 versus fixed checks. F108 found a 0.10169 gap for the best shared mask in hindsight versus 0.02277 choosing per visit. All causal policies passed 8/12. F113 detected all four changes within 24–27 observations and stayed silent on Plain. The saved learner reduced ordinary H loss by 0.41709–0.46273 against None at the middle test. F115 assigned all but one ordinary return update to saved. The changed spelling lost at most 0.00027. Winner beat skipping on all four returns. F118 detected 96/96 overlapping changes within 32 passages when either alarm could fire. Both unchanged controls stayed quiet.",
     "limits": "Use early_branch.train_copy to keep the parent frozen. F98 used one seed, two offsets and 32 alternative returns per skill. Its first decision and final deployment answer different questions. F100 counts target scores including checks. Cache costs and speed are unmeasured. F105 reuses the F98 seed and F100 trajectories. Carry pending failures across boundaries. F106 uses two paid eight-target blocks per 32. It reuses 32 passages across histories and offsets. F105 permitted more return forecasts. F113 uses one already familiar type of spelling change and two nearby offsets on the same text. Monitoring starts from a supplied checkpoint.",
     "code": [
       "llm-fundamentals/dev/copy_window.py:recent",
@@ -60,7 +62,10 @@
       "llm-fundamentals/dev/wake_parent.py:learn",
       "llm-fundamentals/dev/wake_score.py:mixture",
       "llm-fundamentals/dev/wake_score.py:serving",
-      "llm-fundamentals/dev/wake_score.py:gates"
+      "llm-fundamentals/dev/wake_score.py:gates",
+      "llm-fundamentals/dev/frozen_alarms.py:signals",
+      "llm-fundamentals/dev/frozen_alarms.py:describe",
+      "llm-fundamentals/dev/frozen_alarms.py:review"
     ],
     "negative": {
       "F81": "Copying the most recent winner left the new learner nearly idle in the reverse order.",
@@ -72,7 +77,8 @@
       "F106": "All schedules missed all four spelling returns. Clock beat Recent by 0.02123 bits per character at the same forecast cost.",
       "F108": "Recent still lost to Clock with every paid vote. The per-visit search saw future answers.",
       "F113": "The periodic comparison kept the same copies. Earlier saving beat Now by less than 0.03. Two streams missed old tests, and Hio lost 0.53198–0.59906 when ordinary H returned.",
-      "F115": "Final H trailed Always by 0.03127–0.03919 and live return by 0.03006–0.03741. Every altered stream missed both limits. The mixture protects older probes by construction."
+      "F115": "Final H trailed Always by 0.03127–0.03919 and live return by 0.03006–0.03741. Every altered stream missed both limits. The mixture protects older probes by construction.",
+      "F118": "Rising loss missed every i/o change. Winner identity missed every r/s change. Neither caught the return from r/s. Detection alone gives no protection."
     },
     "related": {
       "checking-whether-sharing-is-harmful": "Compare surprise-triggered trials with periodic trials on the missed i/o swap.",
@@ -81,7 +87,7 @@
       "weighting-forecasts-by-past-errors": "Compare voting on every paid block with requiring a recent win on the same blocks.",
       "competing-children-under-frozen-parents": "Compare a preserved predictor that votes with one that restricts which copies may answer."
     },
-    "next": "Can a temporary checkpoint pick between a letter map and a full learner on changes the bank has never seen?"
+    "next": "Test if practice against the latest temporary checkpoint can detect unfamiliar changes without a separate bank of frozen models."
   },
   "self-generated-retention-tests": {
     "aliases": [
