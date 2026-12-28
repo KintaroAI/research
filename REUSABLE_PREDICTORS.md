@@ -35,19 +35,12 @@ on intact returns. On 26 accepted partial returns mistakes fell from
 Test first-report errors before using it under noise.
 [Inspect the first correction](/home/user/data/research/column/exp_00077/001_remembered_guesses/comparison.html).
 
-[C87](column/00087-agreeing-readers/README.md) used
-previously trained upper readers and no lower labels. With
-four bits changing, skipping disagreements between the two
-readers recovered 47/48 lower rules against 18 with all reports
-and four with matched random withholding.
-[C89](column/00089-margin-stop/README.md) then
-checked leads over both rival inputs and rival functions.
-All 188 early stops were correct. [C92](column/00092-ranked-stop/README.md)
-replaced six wrong leaders, but only one final result changed.
-Both missed 524 test answers on fresh four-flip layouts. Test
-directing the second check to a promising pair with little
-evidence.
-[Inspect the replacements](/home/user/data/research/column/exp_00092/001_ranked_stop/comparison.html).
+[C95](column/00095-second-check/README.md) sent one of two checks
+to a strong candidate short of evidence. With trained upper
+XOR readers, all 224 lower rules froze correctly. Fresh upper
+test errors fell from 1,532 to zero, a gain on three layouts.
+Test reopening practice when a hidden connection changes.
+[Compare checks](/home/user/data/research/column/exp_00095/001_second_check/comparison.html).
 
 [C90](column/00090-hidden-logic/README.md) made grouping
 matter with nonlinear hidden rules. [C93](column/00093-ready-pairs/README.md)

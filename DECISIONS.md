@@ -862,3 +862,11 @@ used agreement to pick one more observation. On representable
 tasks error fell from 3.53% at random to 0.64%. When every
 available route lacked information, it rose from 36.04% to
 38.64%. Try requesting another signal if all routes conflict.
+
+## Direct the second check toward an overlooked pair
+
+**28 December 2026.** [C95](column/00095-second-check/README.md)
+froze 224/224 correct rules. Keep testing the leader too.
+The gain over the old schedule persisted at equal cost.
+Three new layouts supplied the fresh transfer gain. Test
+whether these rules can reopen locally when inputs change.

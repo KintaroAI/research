@@ -994,6 +994,19 @@ lost 29 where errors had canceled. Check whether a strong
 alternative receives enough lessons to qualify.
 [Inspect the six decisions](/home/user/data/research/column/exp_00092/001_ranked_stop/comparison.html).
 
+**Spend a spare check on a promising but overlooked pair** [C95].
+Keep testing the leader. If the second input ranks four counts
+ahead of the third but the leading pair of inputs needs more
+evidence, reserve the other check for it for 128 scenes. Keep
+the ordinary rival when that pair already leads. On four-bit
+walks all 224 rules froze correctly. At equal work 223 were
+right against 183 with the least observed rival and 163 with
+a random reservation. On 16 fresh layouts upper test mistakes
+fell from 1,532 to zero. Three layouts supplied that gain.
+Five of 28 had more live mistakes. Four trained upper XOR
+networks provided the reports.
+[Trace each check](/home/user/data/research/column/exp_00095/001_second_check/comparison.html).
+
 ### Sharing computations by counting requests
 
 **Ask which pairs other readers could reuse** [C86]. Start both
@@ -2702,14 +2715,14 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-28 the toolbox links all **729 numbered reports**. The 184 recent records include replications,
+As of 2026-12-28 the toolbox links all **730 numbered reports**. The 185 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
 | Series | Reports | December 27–28 additions | Numbering |
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
-| Columns | 94 | [C17]–[C94] | Includes the earlier [C1]–[C16] baselines |
+| Columns | 95 | [C17]–[C95] | Includes the earlier [C1]–[C16] baselines |
 | LLM fundamentals | 117 | [F22]–[F116] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 484 | [V482]–[V485] | Skips 00048 |
 
@@ -2848,6 +2861,7 @@ Run `./research check` after editing.
 [C92]: column/00092-ranked-stop/README.md
 [C93]: column/00093-ready-pairs/README.md
 [C94]: column/00094-asking-once/README.md
+[C95]: column/00095-second-check/README.md
 
 [F1]: llm-fundamentals/00001-karpathy-gpt-local/README.md
 [F2]: llm-fundamentals/00002-llama2c-shakespeare/README.md

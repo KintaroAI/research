@@ -1,6 +1,6 @@
 # column
 
-**Current · 2026-12-28** · [c/00094](00094-asking-once/README.md) · Complete. Ask where the best remaining explanations disagree. Held error fell from 9.40% random to 7.50% overall. When no route could express the answer it rose from 36.04% to 38.64%.
+**Current · 2026-12-28** · [c/00095](00095-second-check/README.md) · Complete. Giving one of two checks to a strong pair short of evidence froze 224/224 rules correctly. On 16 fresh layouts upper errors fell from 1,532 to zero. Three layouts supplied the fresh gain.
 Self-organizing competitive categorization cell — a cortical minicolumn model.
 
 ## What
@@ -335,6 +335,7 @@ Pure CPU, PyTorch. ~5,000 steps/s for instantaneous and streaming.
 | [00092](00092-ranked-stop/README.md) | Can a supported input pair replace the current leader? | Complete · All six replacements were correct and one saved 506 final errors. The others helped only during training. No test improvement on four new layouts. |
 | [00093](00093-ready-pairs/README.md) | Should readers wait for four informative positions? | Complete · Matching discovery to the stream cut frozen errors from 1,827 to 113. All sender rules were correct. Missing output examples prevented five readers from passing. |
 | [00094](00094-asking-once/README.md) | Which ninth report is worth asking for? | Complete · One question cut error to 0.64% on representable tasks against 3.53% at random. It hurt when no route fit. Voting changed little overall. |
+| [00095](00095-second-check/README.md) | Who should get the second check? | Complete · Target repaired all seven remaining errors and froze 224/224 rules. With equal practice it led 223 to 183 and 163. Five layouts made more live errors. |
 
 ## Repository structure
 

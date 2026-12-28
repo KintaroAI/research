@@ -1,6 +1,6 @@
 # Column
 
-Latest check (2026-12-28) · c/00094 · Complete. Ask where the best remaining explanations disagree. Held error fell from 9.40% random to 7.50% overall. When no route could express the answer it rose from 36.04% to 38.64%.
+Latest check (2026-12-28) · c/00095 · Complete. Giving one of two checks to a strong pair short of evidence froze 224/224 rules correctly. On 16 fresh layouts upper errors fell from 1,532 to zero. Three layouts supplied the fresh gain.
 Self-organizing competitive categorization cell — a cortical minicolumn model.
 
 ## Repository Structure
@@ -19,7 +19,7 @@ make test               # legacy import smoke test only, see below
 ```
 
 The legacy `dev/Makefile` flattens its Python assertions into a comment.
-For C32 through C94 run `make test verify` in the experiment directory. The
+For C32 through C95 run `make test verify` in the experiment directory. The
 dedicated tests and archive checks run independently of the legacy recipe.
 
 ## Conventions

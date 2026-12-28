@@ -203,6 +203,10 @@ two highest-ranked inputs safely replace that leader?
 such leaders. Only one gain lasted. Fresh test results tied.
 Can directing the second check toward a strong candidate
 improve transfer without depriving alternatives of practice?
+[C95](column/00095-second-check/README.md) repaired all seven
+remaining errors. One wrong assignment cost 35 lessons. Can
+upper errors locate a changed lower rule and reopen just its
+practice after all rules have frozen?
 
 [Learned connections protocol](REUSABLE_PREDICTORS.md#3-learned-connections)
 
