@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-28)** · 132 experiments through [00131](00131-twice/README.md). Activating a backup after two unusual passages passed all ten checks. On gradual arrivals, snapshots four updates old became the new specialists. Return loss rose at most 0.00072 versus about 0.40 with Single. F119 is running.
+**State (2026-12-28)** · 133 experiments through [00132](00132-first-gradual/README.md). Both story-only learners acquired gradual Shakespeare with the two-passage trigger. Return loss rose at most 0.01846 versus over 0.40 alone. Same texts and timing. F119 is running.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -304,6 +304,7 @@ pip install torch numpy
 | [00129-compact-split](./00129-compact-split/) | Complete | Both partial backups passed all six abrupt changes. Interface saved 17.6% while waiting and 29.4% after splitting. Its worst penalty was 0.02899 bits per character on live Shakespeare. |
 | [00130-rare-passages](./00130-rare-passages/) | Complete | Two unusually difficult passages in 128 caught all eight changes, including both gradual arrivals at 32. Six story streams stayed quiet. Timing only. |
 | [00131-twice](./00131-twice/) | Complete | Ten live splits passed. Both gradual backups were four updates old when activated. Each learned over 2,000 Shakespeare passages. Two starts had no earlier Shakespeare training. |
+| [00132-first-gradual](./00132-first-gradual/) | Complete | Twice detected a gradual first Shakespeare encounter after two examples in both seeds. It beat Single by 0.493 and 0.514 bits per character after return and saved 12.5% of Permanent’s live forecasts. |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 

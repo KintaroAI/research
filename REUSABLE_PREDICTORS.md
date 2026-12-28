@@ -12,17 +12,12 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-[F131](llm-fundamentals/00131-twice/README.md) promoted
-a snapshot after two rare losses on both parts of a passage
-within 128 observations. Both gradual arrivals, six abrupt
-mixtures and two new starts passed. A backup only four
-updates old became the Shakespeare specialist. Through
-return the pair lost at most 0.00072 on gradual arrivals
-versus about 0.40 with [the rolling mean](llm-fundamentals/00127-gradual-style/README.md).
-[F130](llm-fundamentals/00130-rare-passages/README.md) used
-the first eight to choose the rule. Test first exposure,
-fresh ordinary streams and varied arrival times.
-[Replay the assignments](/home/user/data/research/llm-fundamentals/exp_00131/001_twice/comparison.html).
+[F132](llm-fundamentals/00132-first-gradual/README.md) acquired gradual
+Shakespeare from two story-only starts using [F131](llm-fundamentals/00131-twice/README.md)'s
+two-passage alarm. Loss rose at most 0.01846 through return
+versus over 0.40 alone. Test fresh stories and new timing
+before trusting the single shared schedule.
+[Follow the first encounter](/home/user/data/research/llm-fundamentals/exp_00132/001_first_gradual/comparison.html).
 
 [F129](llm-fundamentals/00129-compact-split/README.md) joined
 [F126](llm-fundamentals/00126-choose-style/README.md)'s private groups

@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest (2026-12-28) · F00131 · Activating a backup after two unusual passages passed all ten checks. On gradual arrivals, snapshots four updates old became the new specialists. Return loss rose at most 0.00072 versus about 0.40 with Single. F119 is running. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest (2026-12-28) · F00132 · Both story-only learners acquired gradual Shakespeare with the two-passage trigger. Return loss rose at most 0.01846 versus over 0.40 alone. Same texts and timing. F119 is running. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 

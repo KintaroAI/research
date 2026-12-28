@@ -1128,3 +1128,11 @@ confirmed live learning after the second difficult passage.
 The backup took the new style on both gradual arrivals.
 Keep identity free and treat the ten successes as evidence
 on shared materials. Vary both order and ordinary texts.
+
+## Separate acquisition from recalling previous training
+
+**28 December 2026.** [F132](llm-fundamentals/00132-first-gradual/README.md)
+passed on first exposure. The backup inherited only one
+Shakespeare update and went on to learn the new material.
+Keep the arrival schedule as a possible confound. Check
+new timing and different ordinary texts together.

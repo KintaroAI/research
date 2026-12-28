@@ -2729,6 +2729,17 @@ starts used the same abrupt texts. Two sets of weights and
 moments still needed. The split was permanent.
 [Follow the winner](/home/user/data/research/llm-fundamentals/exp_00131/001_twice/comparison.html).
 
+**Check whether the backup can acquire a new skill** [F132].
+Start with only story experience. Both learners activated a
+backup on the 32nd passage of the gradual mixture. Each backup
+had encountered Shakespeare just once. It received 1,998 or
+2,021 of the 2,048 Shakespeare updates and only 8 or 11 of
+4,124 updates on return to stories. Shakespeare loss rose
+at most 0.01846 bits per character versus over 0.40 alone.
+Stories cost up to 0.01537 extra. The order was used to
+select the detector on other models. Two starts, one order.
+[Follow the first encounter](/home/user/data/research/llm-fundamentals/exp_00132/001_first_gradual/comparison.html).
+
 **Track later interruptions** [F100]. Check the dormant backup on eight characters
 out of 32. Let it vote for the next 32 if it beat the moving pair by more than 0.03
 bits per character. This used 41.53% of backup forecasts on the incoming stream.
@@ -3102,7 +3113,7 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-28 the toolbox links all **761 numbered reports**. The 216 recent records include replications,
+As of 2026-12-28 the toolbox links all **762 numbered reports**. The 217 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
@@ -3110,7 +3121,7 @@ used open tests and left the closed exam sealed.
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
 | Columns | 111 | [C17]–[C111] | Includes the earlier [C1]–[C16] baselines |
-| LLM fundamentals | 132 | [F22]–[F131] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
+| LLM fundamentals | 133 | [F22]–[F132] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 484 | [V482]–[V485] | Skips 00048 |
 
 A link under *Related* points to a variant, baseline, diagnostic or implementation in the same family. Some earlier
@@ -3398,6 +3409,7 @@ Run `./research check` after editing.
 [F129]: llm-fundamentals/00129-compact-split/README.md
 [F130]: llm-fundamentals/00130-rare-passages/README.md
 [F131]: llm-fundamentals/00131-twice/README.md
+[F132]: llm-fundamentals/00132-first-gradual/README.md
 
 [V1]: visual-motor-agent/00001-pixel-agent-and-babbling/README.md
 [V2]: visual-motor-agent/00002-acting-without-reward/README.md

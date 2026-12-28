@@ -110,6 +110,8 @@ copies diverge enough to protect Shakespeare?
 [F131](llm-fundamentals/00131-twice/README.md) kept the gradual skill
 with only four updates separating the weights. Does this
 transfer to new starts and different spacing?
+[F132](llm-fundamentals/00132-first-gradual/README.md) passed the first
+encounter on both story-only starts with unchanged spacing.
 
 **Detecting an unfamiliar change.** [F118](llm-fundamentals/00118-frozen-alarms/README.md)
 detected all 96 change positions with two signals from one
