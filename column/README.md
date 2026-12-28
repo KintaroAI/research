@@ -330,6 +330,7 @@ Pure CPU, PyTorch. ~5,000 steps/s for instantaneous and streaming.
 | [00088](00088-transfer-pairs/README.md) | Which equally accurate grouping transfers? | Under review |
 | [00091](00091-crossed-pairs/README.md) | Can old readers compute the missing pair messages? | Under review |
 | [00094](00094-asking-once/README.md) | Which ninth report is worth asking for? | Under review |
+| [00099](00099-borrowed-pair/README.md) | Can a contradiction tell a reader when to borrow a message? | Planned · Compare a neighbor request after conflicting reports with random, redundant and early requests. |
 
 ## Repository structure
 
