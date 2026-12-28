@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>F117 · One learner, two spellings</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#172f41;--quiet:#465d70;--rule:#d3dedf;--teal:#07665b;--mint:#d9f1e9;--rust:#a1371c;--sand:#ffe7dc}
+body{max-width:1100px;margin:auto;padding:30px 22px 54px;background:#fbfbf7;color:var(--ink);font:16px/1.48 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+h1,h2,p{margin:0}
+h1{font:600 clamp(1.9rem,4.5vw,2.8rem)/1.12 Georgia,serif;letter-spacing:-.02em;margin:8px 0 10px}
+h2{font-size:1.19rem;line-height:1.3}
+header small{color:var(--teal);font-weight:bold;letter-spacing:.09em}
+p{max-width:96ch;color:var(--quiet);margin:5px 0}
+section{margin-top:26px}
+form,.line,#overall,#credits{display:flex;gap:8px 20px;align-items:center;flex-wrap:wrap}
+form{margin-top:17px;border-block:1px solid var(--rule);padding:12px 0}
+.line{justify-content:space-between;margin-bottom:6px}
+label{font-size:.87rem;font-weight:650}
+select{background:white;padding:6px 8px;border:1px solid #9dafb9;border-radius:5px;color:var(--ink);font:500 .94rem system-ui;cursor:pointer;margin-left:7px;max-width:100%}
+:focus-visible{outline:3px solid #9e6917;outline-offset:1px}
+.good,.bad{font-weight:670}
+.good{color:var(--teal)}
+.bad{color:var(--rust)}
+#overall,#credits,.note,details p{font-size:.91rem}
+#overall{margin-top:9px}
+#overall strong{font-weight:650}
+#credits{margin:8px 0;gap:4px 18px}
+#grids{display:grid;grid-template-columns:calc(88px + (100% - 114px)*14/27) 1fr;gap:2px;margin:11px 0}
+.grid{display:grid;grid-template-columns:60px repeat(14,minmax(0,1fr));gap:2px}
+.grid+.grid{grid-template-columns:repeat(13,minmax(0,1fr))}
+.grid .tick{font-size:.8rem;color:var(--quiet);font-weight:650;padding:2px 0}
+.grid+.grid .tick{display:none}
+.grid b{font:500 .94rem/1.6 ui-monospace,monospace;text-align:center;background:#eaf0f3;border-radius:2px}
+.grid .symbol{background:#dee7ee;font-weight:700}
+.grid .swap{color:#fff;background:var(--teal);font-weight:700}
+.grid .miss{color:var(--rust);background:var(--sand);font-weight:700}
+#metrics{display:grid;grid-template-columns:repeat(3,1fr);border-block:1px solid var(--rule);padding:10px 0;gap:8px 21px;margin-top:8px}
+#metrics[hidden]{display:none}
+.metric{font-size:.91rem;display:flex;justify-content:space-between;gap:4px}
+.scroll{overflow:auto;max-width:100%;border:1px solid var(--rule);border-radius:6px;background:white;margin:9px 0}
+table{width:100%;border-spacing:0;font-size:.89rem;white-space:nowrap;text-align:right}
+td,th{padding:.44rem .52rem;border-bottom:1px solid #e4e9eb}
+th{background:#edf2f5;font-weight:610}
+td:first-child,th:first-child{position:sticky;left:0;text-align:left}
+td:first-child{background:white;font-weight:590}
+tr:last-child td{border-bottom:none}
+tr.split td{border-top:1px solid #b3c5c9}
+td.best{color:var(--teal);background:#eaf7f1;font-weight:640}
+td.focus{font-weight:650;background:#eef4fb}
+td.limit{color:var(--rust);background:var(--sand)}
+td.pass{color:var(--teal)}
+td.center{text-align:center}
+td.center>span{display:inline-block;vertical-align:middle}
+.scale{position:relative;width:118px;height:14px;background:#edf2f3;margin-right:6px}
+.scale:before{content:"";position:absolute;left:50%;top:0;bottom:0;border-left:1px solid #617d86}
+.scale i{height:10px;top:2px;position:absolute;background:var(--teal)}
+.scale i.cost{background:#bd613f}
+.diff{text-align:right;min-width:64px}
+.smallProbe{display:none}
+#savings{margin-top:9px}
+details{border-top:1px solid var(--rule);margin-top:20px;padding:12px 0}
+summary{cursor:pointer;font-weight:630}
+@media(max-width:840px){
+ body{padding:20px 14px 42px}
+ #metrics{grid-template-columns:repeat(2,1fr)}
+ #grids{display:block}
+ .grid,.grid+.grid{grid-template-columns:52px repeat(14,minmax(0,1fr));margin-top:8px}
+ .grid+.grid .tick{display:block;grid-column:1}
+}
+@media(max-width:610px){
+ #metrics{grid-template-columns:1fr}
+ form{gap:10px;align-items:flex-start}
+ form label{display:grid;gap:5px}
+ form select{margin:0}
+ form #verdict{flex-basis:100%}
+ #credits{display:grid}
+ #views td:nth-child(2),#viewTable th:nth-child(2){display:none}
+ .smallProbe{display:block;font-size:.85em;color:var(--quiet)}
+ td,th{padding:.36rem}
+ .scale{width:72px}
+}
+@media(max-width:360px){
+ form label{width:100%}
+ .line label{display:grid;gap:5px}
+ select{margin:0}
+}
+</style>
+<header>
+<small>F117 &nbsp; / &nbsp; SHARED WEIGHTS</small>
+<h1>One learner, two spellings</h1>
+<p>Can one changing Transformer keep reading both ordinary and respelled stories? Shared tries two readings of the same weights. Winner keeps two separate learners after the alarm.</p>
+<div id="overall"></div>
+</header>
+<form aria-label="Stream">
+<label>Prior order<select id="order"><option value="SG">S then G</option><option value="GS">G then S</option></select></label>
+<label>Spelling change<select id="condition"><option>Early</option><option>Late</option><option value="Plain">Plain control</option></select></label>
+<span id="verdict" aria-live="polite"></span>
+</form>
+<main>
+<section>
+<div class="line"><h2 id="mapTitle">What did the map learn?</h2><span id="identity"></span></div>
+<p id="story" class="note"></p>
+<div id="grids" aria-label="Input symbols and learned replacements at three readings"></div>
+<p class="note" id="discovery"></p>
+</section>
+<section>
+<div class="line"><h2>What remains in the weights?</h2><label>Inspect<select id="reading"><option>Shared</option><option>Duplicate</option><option>Frozen</option></select></label></div>
+<p id="viewNote" class="note"></p>
+<div class="scroll" tabindex="0" role="region" aria-label="Ordinary and exchanged stories by checkpoint">
+<table id="viewTable"><thead><tr><th>Checkpoint</th><th>Probe</th><th>Direct</th><th id="other">Mapped</th><th style="text-align:center" id="delta">Mapped minus direct</th><th>Pair</th><th id="withOld">Shared</th><th>Winner</th></tr></thead><tbody id="views"></tbody></table>
+</div>
+<p class="note">H uses ordinary GPT-3.5 stories. H i/o exchanges i and o on the same probes. Bars to the left show savings from the second reading. Pair mixes the two readings alone. The full rule also includes the best eligible original.</p>
+<p id="symmetry" class="note"></p>
+<div id="credits"></div>
+</section>
+<section>
+<div class="line"><h2>Acquisition and return</h2><label>Compare<select id="period"><option value="live">Live predictions</option><option value="0">Opening probes</option><option value="1">Middle probes</option><option value="2">Final probes</option></select></label></div>
+<p class="note" id="testNote"></p>
+<div id="metrics"></div>
+<div class="scroll" tabindex="0" role="region" aria-label="Scores by serving rule">
+<table><thead id="columns"></thead><tbody id="scores"></tbody></table>
+</div>
+<p class="note" id="scoreNote"></p>
+</section>
+<section>
+<h2>What did each rule cost?</h2>
+<div class="scroll" tabindex="0" role="region" aria-label="Forecasts, training and storage">
+<table><thead><tr><th>Rule</th><th>Live targets</th><th>Updates</th><th>Map targets</th><th>Map updates</th><th>Weights MB</th><th>Moments MB</th><th>Map bytes</th></tr></thead><tbody id="costs"></tbody></table>
+</div>
+<p class="note" id="storage"></p>
+<p id="savings" class="note"></p>
+</section>
+<details>
+<summary>Controls and decision margins</summary>
+<p>S uses Shakespeare, G uses GPT-4 stories and H uses GPT-3.5 stories. The spelling change lasts 16,384 passages between the opening and middle checkpoints. The final checkpoint follows 32,768 passages in total. For each passage we score 96 targets after a 32-character prefix, using the actual history.</p>
+<p>Duplicate reads moving weights twice unchanged. Frozen keeps two readings of the saved snapshot. Always keeps the moving and saved models. Winner can update either model. Each rule starts the continuation at equal weights over the eligible original and the available readings, then reweights them after every observed character.</p>
+<p>For the main test require the exact map and at least 0.03 gain on H i/o at middle. Allow at most +0.03 cost on ordinary H at middle and final versus opening, on final H i/o versus middle, and on each older test versus the original. Shared must stay within +0.03 of Winner on H and H i/o at both endpoints and on three live periods.</p>
+<p>Credit the map if Shared saves at least 0.03 versus Duplicate on middle H and final H i/o. Credit continued training if it saves at least 0.03 versus Frozen on middle H i/o and final H. For early release require every middle and final probe within +0.01 of full Shared and at least 10% fewer cached targets at both checkpoints.</p>
+</details>
+</main>
+<script id="data" type="application/json">F117_JSON</script>
+<script>
+const by=id=>document.getElementById(id)
+const report=JSON.parse(by('data').textContent)
+const arms=['Shared','Duplicate','Frozen','Always','Winner']
+const old=['S','Sio','G','Gio','end-S','end-G']
+const groups=['H','Hio',...old]
+const live=['first','change','last','return','back','tail','all']
+const fmt=n=>n==null?'–':n.toFixed(5)
+const sign=n=>(n>0?'+':'')+fmt(n)
+const count=n=>n.toLocaleString('en-US')
+const flag=(ok,text)=>'<span class="'+(ok?'good':'bad')+'">'+(ok?'Pass':'Miss')+' · '+text+'</span>'
+const title=k=>({Sio:'S i/o',Gio:'G i/o',Hio:'H i/o','end-S':'End S','end-G':'End G'}[k]||k)
+const steps=c=>Object.keys(c.arms.Shared.probes).sort((a,b)=>a-b)
+const active=()=>report.cases[by('order').value+'/'+by('condition').value]
+const get=(c,arm,i)=>c.arms[arm].probes[steps(c)[i]]
+const loss=(c,arm,i,k)=>get(c,arm,i)[k].adaptive
+const sym=i=>i===0?'␣':String.fromCharCode(96+i)
+const head=cells=>'<tr><th>'+cells.join('</th><th>')+'</th></tr>'
+const row=cells=>'<tr><td>'+cells.join('</td><td>')+'</td></tr>'
+const issue=(ok,text)=>'<span class="'+(ok?'good':'bad')+'">'+(ok?'✓ ':'× ')+text+'</span>'
+by('overall').innerHTML='<strong>Across streams</strong>'+[['passed','Primary test'],['benefit','Map benefit'],['practice','Practice benefit'],['cheap','Early release']].map(([k,v])=>issue(report[k],v)).join('')
+
+function mapping(c){
+ const clean=c.name==='Plain', lock=c.lock, when=steps(c)
+ const alarm=c.alarm==null?'No alarm.':'Alarm at '+count(c.alarm)+'. Snapshot at '+count(c.snapshot)+'.'
+ by('verdict').innerHTML=flag(c.gates.passed,clean?'Plain control':'Shared in this stream')
+ by('story').textContent=(clean?'The spelling stays ordinary throughout. ':'Exchange after '+count(c.offset)+' passages. Ordinary spelling returns after '+count(Number(when[1]))+'. ')+alarm
+ by('grids').innerHTML=''
+ if(!lock){
+  by('mapTitle').textContent='No map was learned'
+  by('identity').textContent=''
+  by('discovery').textContent=clean?'With no spelling change the learner should remain silent and match the ordinary control.':'No second reading was activated.'
+  return
+ }
+ const input=Array.from({length:27},(_,i)=>i)
+ const actual=lock.accepted?lock.permutation:input
+ const changed=input.filter(i=>actual[i]!==i)
+ const moves=changed.map(i=>sym(i)+' → '+sym(actual[i])).join(', ')
+ by('mapTitle').textContent=lock.accepted?(moves?'Stored map · '+moves:'Stored map · identity'):'Map rejected · identity fallback'
+ by('identity').innerHTML=flag(c.gates.identified,'Exact exchange')
+ const records=[['Input',input],...lock.readings.map((x,i)=>['+'+[128,144,160][i],x])]
+ if(!lock.accepted)records.push(['Used',actual])
+ for(const [lo,hi] of [[0,14],[14,27]]){
+  const grid=document.createElement('div')
+  grid.className='grid'
+  for(const [name,map] of records){
+   const tag=document.createElement('span')
+   tag.className='tick'
+   tag.textContent=name
+   grid.append(tag)
+   for(let i=lo;i<hi;i++){
+    const cell=document.createElement('b'),dest=map[i]
+    cell.className=name==='Input'?'symbol':dest===i?'same':(i===9&&dest===15||i===15&&dest===9)?'swap':'miss'
+    cell.textContent=sym(dest)
+    cell.title=name+' · '+(i?sym(i):'space')+' → '+(dest?sym(dest):'space')
+    grid.append(cell)
+   }
+  }
+  by('grids').append(grid)
+ }
+ by('discovery').textContent='The three readings show preferred replacements at 128, 144 and 160 passages after the alarm. ␣ is space. The continuous map’s gain over the frozen snapshot was '+sign(lock.gain)+' bits per character on the last 64 discovery passages. The new rule starts after '+count(c.alarm+160)+' passages.'
+}
+
+function readings(c){
+ const arm=by('reading').value,pts=steps(c)
+ const labels=['Opening','Middle','Final']
+ const brief={Shared:'Shared reads the moving weights directly and through the map.',Duplicate:'Duplicate reads the moving weights twice unchanged.',Frozen:'Frozen reads the saved snapshot directly and through the map.'}
+ const other=arm==='Duplicate'?'Copy':'Mapped'
+ by('other').textContent=other
+ by('delta').textContent=other+' minus direct'
+ by('withOld').textContent=arm
+ by('viewNote').textContent=(c.lock?'After discovery, '+brief[arm]:'One ordinary reading is available.')+' Lower loss in bits per character is better.'
+ const values=pts.flatMap((t,i)=>['H','Hio'].map(k=>({i,k,v:get(c,arm,i)[k]})))
+ const max=Math.max(.00001,...values.map(({v})=>v.second==null?0:Math.abs(v.second-v.first)))
+ by('views').innerHTML=values.map(({i,k,v})=>{
+  const d=v.second==null?null:v.second-v.first
+  const w=50*Math.abs(d)/max
+  const bar=d==null?'–':'<span class="scale"><i class="'+(d>0?'cost':'')+'" style="left:'+(d>0?50:50-w)+'%;width:'+w+'%"></i></span><span class="diff">'+sign(d)+'</span>'
+  return '<tr class="'+(i&&k==='H'?'split':'')+'"><td>'+labels[i]+'<span class="smallProbe">'+title(k)+'</span></td><td>'+title(k)+'</td><td class="'+(d>0?'best':'')+'">'+fmt(v.first)+'</td><td class="'+(d<0?'best':'')+'">'+fmt(v.second)+'</td><td class="center">'+bar+'</td><td>'+fmt(v.pair)+'</td><td class="focus">'+fmt(v.adaptive)+'</td><td>'+fmt(loss(c,'Winner',i,k))+'</td></tr>'
+ }).join('')
+ by('symmetry').textContent=arm!=='Duplicate'&&c.gates.identified?'An exact exchange reverses the two readings between H and H i/o. Their equal mixture has the same loss by construction. The original predictor can differ.':''
+ const gain=(other,i,k)=>sign(loss(c,other,i,k)-loss(c,'Shared',i,k))
+ by('credits').innerHTML=c.name==='Plain'?'':flag(c.gates.benefit,'Shared savings vs Duplicate')+'<span>Middle H '+gain('Duplicate',1,'H')+' · Final H i/o '+gain('Duplicate',2,'Hio')+'</span><span style="flex-basis:100%;height:0"></span>'+flag(c.gates.practice,'Shared savings vs Frozen')+'<span>Middle H i/o '+gain('Frozen',1,'Hio')+' · Final H '+gain('Frozen',2,'H')+'</span>'
+}
+
+function tests(c){
+ const clean=c.name==='Plain',gate=c.gates
+ by('metrics').hidden=clean
+ by('testNote').textContent=clean?'The comparison uses the same windows as Early, with ordinary text in every period.':'Shared must gain at least 0.03 on H i/o. The other five checks allow up to +0.03 extra loss each.'
+ if(clean)return
+ const sh=(i,k)=>loss(c,'Shared',i,k)
+ const metrics=[
+  ['learned','Middle H i/o gain',sh(0,'Hio')-sh(1,'Hio')],
+  ['retain','Worst H vs opening',Math.max(sh(1,'H'),sh(2,'H'))-sh(0,'H')],
+  ['both','Final H i/o vs middle',sh(2,'Hio')-sh(1,'Hio')],
+  ['older','Worst older vs original',Math.max(...[1,2].flatMap(i=>old.map(k=>sh(i,k)-get(c,'Shared',i)[k].original)))],
+  ['endpoints','Worst H or H i/o vs Winner',Math.max(...[1,2].flatMap(i=>['H','Hio'].map(k=>sh(i,k)-loss(c,'Winner',i,k))))],
+  ['live','Worst live vs Winner',Math.max(...['change','return','back'].map(k=>c.arms.Shared.online[k].adaptive-c.arms.Winner.online[k].adaptive))]
+ ]
+ by('metrics').innerHTML=metrics.map(([k,label,n])=>'<div class="metric"><span>'+label+'</span>'+issue(gate[k],sign(n))+'</div>').join('')
+}
+
+function scores(c){
+ const p=by('period').value,isLive=p==='live',plain=c.name==='Plain'
+ const labels={first:'First 64',change:plain?'Middle window':'Full exchange',last:'Last 64 in window',return:'First 64 back',back:'Whole return',tail:'Final 64',all:'Entire stream'}
+ by('columns').innerHTML=head([isLive?'Live period':'Probe',...arms,'Δ Winner',...isLive?[]:['Original','Early exit']])
+ by('scores').innerHTML=(isLive?live:groups).map(k=>{
+  const fetch=name=>isLive?c.arms[name].online[k]:get(c,name,Number(p))[k]
+  const r=fetch('Shared'),diff=r.adaptive-fetch('Winner').adaptive
+  const checked=!plain&&(isLive?['change','return','back'].includes(k):p!=='0'&&['H','Hio'].includes(k))
+  const fields=arms.map(key=>'<td class="'+(key==='Shared'?'focus':'')+'">'+fmt(fetch(key).adaptive)+'</td>').join('')
+  const extra=isLive?'':'<td>'+fmt(r.original)+'</td><td>'+fmt(r.agree)+'</td>'
+  return '<tr><td>'+(isLive?labels[k]:title(k))+'</td>'+fields+'<td class="'+(checked?(diff>.03?'limit':'pass'):'')+'">'+sign(diff)+'</td>'+extra+'</tr>'
+ }).join('')
+ by('scoreNote').textContent='Δ Winner is Shared minus Winner. '+(isLive?(plain?'':'The exchange includes discovery. ')+'The 64-passage windows overlap the longer periods.':'Original uses the eligible original alone. Early exit uses Shared with prefix agreement and an eight-bit lead over each rival.')
+}
+
+function costs(c){
+ by('costs').innerHTML=arms.map(k=>{
+  const v=c.arms[k].cost
+  return row([k,...[v.targets,v.updates,v.map_targets,v.map_updates].map(count),(v.weights/1e6).toFixed(2),(v.moments/1e6).toFixed(2),count(v.map_bytes)])
+ }).join('')
+ by('storage').textContent='Targets count neural predictions. Map training is listed separately. Bytes cover persistent storage, including the originals.'+(c.lock?' Discovery temporarily uses a saved snapshot, an extra working copy and a 27 × 27 map.':'')
+ if(c.name==='Plain'){
+  by('savings').textContent='The Plain control has no map or early release test.'
+  return
+ }
+ const reportAt=i=>{
+  const groups=Object.values(get(c,'Shared',i))
+  const total=k=>groups.reduce((s,r)=>s+r[k],0)
+  const max=Math.max(...groups.map(r=>r.agree-r.adaptive))
+  return (i===1?'Middle':'Final')+' saved '+(100*(1-total('fast')/total('targets'))).toFixed(2)+'% with worst loss change '+sign(max)+'.'
+ }
+ by('savings').innerHTML=flag(c.gates.cheap,'Shared early release')+' &nbsp; '+reportAt(1)+' '+reportAt(2)+' These are cached probe forecasts only.'
+}
+
+function render(){
+ const c=active()
+ mapping(c)
+ readings(c)
+ tests(c)
+ scores(c)
+ costs(c)
+}
+for(const id of ['order','condition','reading','period'])by(id).addEventListener('change',render)
+render()
+</script>
+</html>
