@@ -81,7 +81,7 @@
       "weighting-forecasts-by-past-errors": "Compare voting on every paid block with requiring a recent win on the same blocks.",
       "competing-children-under-frozen-parents": "Compare a preserved predictor that votes with one that restricts which copies may answer."
     },
-    "next": "Compare two spellings of one moving model with maintaining two learning bodies. Test a periodic check on unfamiliar changes."
+    "next": "Can a temporary checkpoint pick between a letter map and a full learner on changes the bank has never seen?"
   },
   "self-generated-retention-tests": {
     "aliases": [
@@ -207,12 +207,14 @@
       "symbol map",
       "letter translation",
       "lock a letter map",
-      "stable permutation"
+      "stable permutation",
+      "shared spelling",
+      "two readings"
     ],
-    "inputs": "A parent Transformer, a supplied training assignment and matched incoming text. For letter translation use space and a–z with a tied embedding. Record maps at 128, 144 and 160 and recent pre-update losses.",
-    "outputs": "A branch with low-rank corrections or a full copy, plus storage cost. A stable spelling map can become 27 indices with optional private biases and normalization values.",
-    "evidence": "F27 needed 28.5% extra weights for the one passing low-rank path. F97 learned i/o but passed one order. F99 locked all six maps correctly. The lock with 3,072 private parameters met both acquisition margins on four swaps.",
-    "limits": "F99 used one seed, frozen originals, a supplied assignment and 512 updates. Count the initial map, rate trials and full working copies separately from final private storage.",
+    "inputs": "A parent Transformer, a supplied training assignment and matched incoming text. For letter translation use space and a–z with a tied embedding. Record maps at 128, 144 and 160 and recent pre-update losses. F117 fits the F99 map on a temporary copy after the F113 alarm, while ordinary updates continue.",
+    "outputs": "A branch with low-rank corrections or a full copy, plus storage cost. A stable spelling map can become 27 indices with optional private biases and normalization values. F117 replaces the temporary copy by a second reading of the moving model after 160 passages.",
+    "evidence": "F27 needed 28.5% extra weights for the one passing low-rank path. F97 learned i/o but passed one order. F99 locked all six maps correctly. The lock with 3,072 private parameters met both acquisition margins on four swaps. F117 learned all four i/o maps. Final H improved 0.02331–0.03406 and Hio 0.04148–0.05815 bits per character versus two learners. The duplicate without a map lost over 0.55 on final Hio.",
+    "limits": "F99 used one seed, frozen originals, a supplied assignment and 512 updates. Count the initial map, rate trials and full working copies separately from final private storage. F117 still predicts twice, with four frozen originals available and a temporary body and map during discovery.",
     "code": [
       "llm-fundamentals/dev/private_path.py:fork",
       "llm-fundamentals/dev/private_path.py:additional",
@@ -222,12 +224,17 @@
       "llm-fundamentals/dev/lock_map.py:choose_lock",
       "llm-fundamentals/dev/lock_map.py:translated",
       "llm-fundamentals/dev/lock_map.py:project",
-      "llm-fundamentals/dev/lock_map.py:first_returns"
+      "llm-fundamentals/dev/lock_map.py:first_returns",
+      "llm-fundamentals/dev/shared_spelling.py:discover",
+      "llm-fundamentals/dev/shared_spelling.py:translate",
+      "llm-fundamentals/dev/shared_spelling.py:run",
+      "llm-fundamentals/dev/spelling_score.py:scores"
     ],
     "negative": {
       "F27": "No tested private path met both quality limits inside the 10% weight budget.",
       "F97": "Only full matched the targets on reversed words. Frozen originals guaranteed the four long retention checks.",
-      "F99": "Only Full passed on plain text. With private vectors the mean cost on the first ordinary story exceeded 0.03 on all four swaps. Full also missed that access limit."
+      "F99": "Only Full passed on plain text. With private vectors the mean cost on the first ordinary story exceeded 0.03 on all four swaps. Full also missed that access limit.",
+      "F117": "One middle Hio gain over Frozen was 0.02670, below 0.03. Frozen won during exchange. Raw weights still forgot. The pair is invariant to a learned swap by construction."
     },
     "related": {
       "private-parameter-vectors-and-a-limited-optimizer-cache": "Compare private vectors with low-rank corrections.",
@@ -236,7 +243,7 @@
       "frozen-returns-and-relearning-curves": "Compare brief returns with long probes when both original predictors stay available.",
       "weighting-forecasts-by-past-errors": "Measure the short-return cost of carried probabilities."
     },
-    "next": "After isolating access in F100, test a local trigger for restoring probability with the branch fixed."
+    "next": "Can a temporary checkpoint pick between a letter map and a full learner on changes the bank has never seen?"
   },
   "private-parameter-vectors-and-a-limited-optimizer-cache": {
     "aliases": [
@@ -863,7 +870,7 @@
     ],
     "inputs": "For F100, per-target losses in bits for the old story specialist, the other original and the branch. Carry the distribution from the entire preceding history. F106 uses the two moving forecasts and the frozen backup on paid blocks. F112 starts each 96-character suffix with equal mass on the best eligible original selected by prefix and the challenger. F114 starts over at the suffix and keeps both predictors until an eight-bit advantage or the end. F116 requires an eight-bit suffix lead by the prefix winner.",
     "outputs": "Causal mixture loss and probabilities for the next target. The diagnostic reset uses an evaluator-only boundary. F106 separates initial silence from later silence while ready or asleep. F112 measures old and new losses, paired intervals and extra forecasts for adaptive weighting. F114 records early exits, advantage reversals and estimated cached computation. F116 records early exits, cached work and measured one-thread CPU times.",
-    "evidence": "F100 reset starting probabilities on fixed predictions and passed 8/8 spelling comparisons. Gradual adjustment without the cue passed 4/8. F106 at half access found 2.16236 bits per character with periodic votes and 2.18228 requiring a recent win on the same slots after i/o. F108 allowed every paid forecast to influence the vote. This improved G on all 36 schedule and history pairs at equal access. F112 Adaptive passed both orders and both test sets for all three challengers. With Most it gained 0.53000 and 0.53735 on fresh H. The suffix costs at most one bit more than either expert. F114 stopped earlier than the matched clock on new data and did better, saving over 26% against full cached mixing. F116 saved 24.30% and 24.63% of cached predictions with worst fresh excess over full mixing below 0.005 bits per character. A small warm CPU sample saved over 42% in both runs.",
+    "evidence": "F100 reset starting probabilities on fixed predictions and passed 8/8 spelling comparisons. Gradual adjustment without the cue passed 4/8. F106 at half access found 2.16236 bits per character with periodic votes and 2.18228 requiring a recent win on the same slots after i/o. F108 allowed every paid forecast to influence the vote. This improved G on all 36 schedule and history pairs at equal access. F112 Adaptive passed both orders and both test sets for all three challengers. With Most it gained 0.53000 and 0.53735 on fresh H. The suffix costs at most one bit more than either expert. F114 stopped earlier than the matched clock on new data and did better, saving over 26% against full cached mixing. F116 saved 24.30% and 24.63% of cached predictions with worst fresh excess over full mixing below 0.005 bits per character. A small warm CPU sample saved over 42% in both runs. F117 required the prefix winner to lead both rivals by eight bits, saving 29–30% of cached predictions.",
     "limits": "The 1/32 mixture pays for all three forecasts. One seed, two training orders, supplied assignments and 32 shared first returns. F106 replays F98, separate from the F99 probability reset task. Logical counts leave cache cost open. F112 measures fixed weights with true preceding characters. The bound requires both participants throughout the suffix.",
     "code": [
       "llm-fundamentals/dev/access_prior.py:route",
@@ -883,7 +890,8 @@
       "llm-fundamentals/dev/commitment_score.py:commit",
       "llm-fundamentals/dev/commitment_score.py:cost",
       "llm-fundamentals/dev/prefix_agreement.py:agreement",
-      "llm-fundamentals/dev/agreement_stream.py:stream"
+      "llm-fundamentals/dev/agreement_stream.py:stream",
+      "llm-fundamentals/dev/spelling_score.py:agree"
     ],
     "negative": {
       "F100": "Gradual adjustment cost 0.01676–0.02940 bits per character when the new spelling continued. It missed all four SG comparisons.",
@@ -891,14 +899,15 @@
       "F108": "Every paid vote hurt Shakespeare and new stories versus checked votes on the same slots in all 36 comparisons. These reuse the same 12 histories.",
       "F112": "Two bits still lost 0.03865 and 0.04312 on fresh old probes with Most. Equal weights every character failed. Adaptive used about 53% more forecasts with prefix rereads.",
       "F114": "Odds lost 0.10396 and 0.09762 on new G i/o probes. The dropped original would have won the rest in 107/107 and 102/104 early exits to the copy.",
-      "F116": "All eleven initial early releases to the new copy on fresh G i/o lost on the remainder. The worst penalty still stayed below 0.005 averaged per probe."
+      "F116": "All eleven initial early releases to the new copy on fresh G i/o lost on the remainder. The worst penalty still stayed below 0.005 averaged per probe.",
+      "F117": "Three-way early release missed the 0.01 excess limit on both GS streams. Worst was 0.01059 on end-G."
     },
     "related": {
       "copying-a-learner-under-conflict": "Distinguish a small vote from an unavailable specialist.",
       "pricing-a-private-path": "Compare the adapted letter map with the full private branch.",
       "competing-children-under-frozen-parents": "Keep an eligible original available after a child specializes."
     },
-    "next": "Test releasing two rivals when one reader has an eight-bit lead over each and also won the prefix."
+    "next": "Keep full mixing for three readers until a safer rule passes on fresh tests."
   },
   "competing-children-under-frozen-parents": {
     "aliases": [
@@ -1007,7 +1016,7 @@
       "training-the-best-predictor": "Compare the prefix winner with assignment after observing the entire excerpt. F107 retains the first 32 targets for competition and tests which predictors receive an update.",
       "weighting-forecasts-by-past-errors": "F112 Adaptive protects a fixed original with an extra forward pass."
     },
-    "next": "Compare two spellings of one moving model with maintaining two learning bodies. Test a periodic check on unfamiliar changes."
+    "next": "Can a temporary checkpoint pick between a letter map and a full learner on changes the bank has never seen?"
   },
   "restoring-a-saved-pair": {
     "aliases": [

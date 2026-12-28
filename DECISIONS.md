@@ -879,3 +879,13 @@ discovered the C91 wiring from unlabeled signals alone. At
 lacked enough information. Compare by distinct observations
 as well as elapsed time. Introduce novel distractors before
 assuming novelty alone is useful.
+
+## Share practice through two readings when a reversible map is available
+
+**28 December 2026.** [F117](llm-fundamentals/00117-shared-spelling/README.md)
+recovered the exchange in all four streams. Despite raw
+forgetting, the mapped and unmapped readings exchanged roles
+and improved both final spellings against two learning bodies.
+Keep full mixing. Faster commitment exceeded 0.01 twice.
+Test unfamiliar changes before treating this as a general
+choice of how much capacity to preserve.

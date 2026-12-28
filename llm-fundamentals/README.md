@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-28)** · 117 experiments through [00116](00116-prefix-agreement/README.md). Require the prefix winner to lead by eight bits in the continuation. This saved 24.30% and 24.63% of cached predictions, with worst fresh excess below 0.005 bits per character.
+**State (2026-12-28)** · 118 experiments through [00117](00117-shared-spelling/README.md). All four runs learned a 27-index map. One learner read both ways beat two learners by 0.02331–0.03406 bits per character on final H and 0.04148–0.05815 on Hio. Two runs missed the early release limit.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -289,6 +289,7 @@ pip install torch numpy
 | [00114-early-commitment](./00114-early-commitment/) | Complete | An eight-bit lead cut estimated cached work by 27% and beat two schedules at similar cost. Loss still rose by 0.09441 and 0.08781 over Adaptive on new G i/o. Most costly copy choices contradicted the prefix. |
 | [00115-wake-parent](./00115-wake-parent/) | Complete | Winner protected both spellings but missed the ordinary return limit in four cases. Skipping saved wins lost more on return. |
 | [00116-prefix-agreement](./00116-prefix-agreement/) | Complete | Waiting for the prefix and an eight-bit continuation lead to agree passed all gates. On new passages this saved 24.30% and 24.63% of cached work with worst excess of 0.00395 and 0.00458 over Adaptive. Single-passage CPU times fell 42.60–43.86% in two runs. |
+| [00117-shared-spelling](./00117-shared-spelling/) | Complete | A 27-index letter map let one learner beat two on both final spellings across all four streams. The raw learner still forgot. Early release missed the limit twice. |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 

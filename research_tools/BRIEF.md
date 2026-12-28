@@ -21,7 +21,7 @@ F = language, S = sorting, C = columns, V = visual motor. Each finding holds in 
 - **Preserving skills in shared weights** Match random update density. Random 10% beat salience on letters with full inference (V403).
 - **Specialist selection** Mix for a bound (F112). Prefix agreement saved 24% of forecasts without the bound (F116).
 - **Allocating training** Update the winner after observing the passage. Splitting protected spelling but cost practice on returns (F115).
-- **Capacity and growth** Lock stable letter swaps before adapting biases and normalization. This matched full-copy limits on four swaps, missing plain stories (F99).
+- **Capacity and growth** Try two readings of one learner. A 27-index map beat two learners on a reversible swap despite raw forgetting (F117).
 - **Learning during play** Measure acquisition and retention separately. A moving teacher reduced initial wins but preserved more (V431).
 - **Actions and consequences** Test imposed and chosen commands. Perfect self-chosen routes hid worse random-action forecasts (V469).
 - **Planning with imagined outcomes** Check false arrivals and repeated states. Every timeout revisited a state (V475).

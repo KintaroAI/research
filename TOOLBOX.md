@@ -1953,6 +1953,11 @@ single-thread CPU sample of 80 presentations per order saved
 can both point the wrong way. This forfeits the mixture bound.
 [Inspect all early decisions](/home/user/data/research/llm-fundamentals/exp_00116/comparison.html).
 
+**Check again with three forecasts** [F117]. Requiring the
+prefix winner to lead both rivals by eight bits saved 29–30%
+of cached forecasts but missed the 0.01 loss limit in two of
+four cases. Keep mixing when this limit matters.
+
 ### Resetting context separately from switching experts
 
 A strange next letter may mean the recent word no longer applies. With frozen count trees, track the joint
@@ -2267,6 +2272,19 @@ swaps. Adding 3,072 private biases and normalization values met the full copy’
 limits on all four. Only Full passed on plain stories. The router still paid 0.0354–0.0424
 extra on the first 128 characters back in ordinary spelling with the small adapted branch.
 Use a short return to measure access even with frozen originals.
+
+**Try sharing practice across two readings** [F117].
+Learn the map on a temporary copy, lock at 160 passages and
+read moving with and without the map. Continue ordinary updates.
+All four related streams recovered i/o. Final loss improved
+against F115's two learners by 0.02331–0.03406 on ordinary H and
+0.04148–0.05815 on Hio. Duplicating moving without the map cost
+0.55345–0.61023 more on final Hio. Raw weights still forgot.
+The two readings exchange places on swapped inputs by construction.
+Keep two forecasts and budget for the temporary copy and map.
+Frozen won during exchange. One run missed the middle gain over
+Frozen. No evidence yet for changes beyond a reversible swap.
+[See the readings trade places](/home/user/data/research/llm-fundamentals/exp_00117/001_spelling/comparison.html).
 
 ### Starting a second learner from a moving average
 
@@ -2729,7 +2747,7 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-28 the toolbox links all **731 numbered reports**. The 186 recent records include replications,
+As of 2026-12-28 the toolbox links all **732 numbered reports**. The 187 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
@@ -2737,7 +2755,7 @@ used open tests and left the closed exam sealed.
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
 | Columns | 96 | [C17]–[C96] | Includes the earlier [C1]–[C16] baselines |
-| LLM fundamentals | 117 | [F22]–[F116] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
+| LLM fundamentals | 118 | [F22]–[F117] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 484 | [V482]–[V485] | Skips 00048 |
 
 A link under *Related* points to a variant, baseline, diagnostic or implementation in the same family. Some earlier
@@ -2995,6 +3013,7 @@ Run `./research check` after editing.
 [F114]: llm-fundamentals/00114-early-commitment/README.md
 [F115]: llm-fundamentals/00115-wake-parent/README.md
 [F116]: llm-fundamentals/00116-prefix-agreement/README.md
+[F117]: llm-fundamentals/00117-shared-spelling/README.md
 
 [V1]: visual-motor-agent/00001-pixel-agent-and-babbling/README.md
 [V2]: visual-motor-agent/00002-acting-without-reward/README.md

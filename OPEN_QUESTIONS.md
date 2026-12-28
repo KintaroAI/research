@@ -50,7 +50,9 @@ saved over 26% of cached work with early commitment. The lead
 often reversed and both orders missed retention on fresh passages.
 [F116](llm-fundamentals/00116-prefix-agreement/README.md)
 saved 24% of cached predictions with all old losses within
-the limit. Does agreement still work with three participants?
+the limit. [F117](llm-fundamentals/00117-shared-spelling/README.md)
+extended agreement to three participants. It saved 29–30%
+but missed the 0.01 limit on both GS streams. Keep full mixing.
 
 Can high loss on the invited pair catch missed story specialists at equal
 cost? Natural subtopics and automatic split timing remain open.
@@ -63,6 +65,10 @@ let the saved predictor resume learning on wins. It beat skipping
 and preserved the second spelling. It still trailed the continuing
 learner by more than 0.03 on return. Can two readings of the
 same model retain both and share progress?
+[F117](llm-fundamentals/00117-shared-spelling/README.md)
+learned the swap and beat two learners on final H and Hio.
+The underlying model still forgot. Can a learner recognize
+when a map suffices and when a separate body is necessary?
 
 ## Can a generated examination identify a useful parent early?
 

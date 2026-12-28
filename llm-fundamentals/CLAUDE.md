@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest (2026-12-28) · F00116 · Require the prefix winner to lead by eight bits in the continuation. This saved 24.30% and 24.63% of cached predictions, with worst fresh excess below 0.005 bits per character. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest (2026-12-28) · F00117 · All four runs learned a 27-index map. One learner read both ways beat two learners by 0.02331–0.03406 bits per character on final H and 0.04148–0.05815 on Hio. Two runs missed the early release limit. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 

@@ -83,21 +83,14 @@ there displaced every correct route. Confirm when this is costly.
 [Shakespeare parent messages](DECISIONS.md#pause-shakespeare-parent-messages)
 remain paused.
 
-[F116](llm-fundamentals/00116-prefix-agreement/README.md) kept both
-predictors until the reader that won on the prefix led by
-eight bits in the suffix. This saved 24% of cached predictions
-with worst loss under 0.005 against full mixing on new text.
-Test the same rule with three forecasts.
-[Compare early release](/home/user/data/research/llm-fundamentals/exp_00116/comparison.html).
-
-[F113](llm-fundamentals/00113-protect-return/README.md) detected each
-exchange within 24–27 passages and protected ordinary stories.
-[F115](llm-fundamentals/00115-wake-parent/README.md) trained the
-better copy on each completed passage. Only one return update
-went to moving. The changed spelling lost at most 0.00027, but
-final ordinary loss trailed Always by 0.03127–0.03919. Compare
-two readings of the same learner and test unfamiliar changes.
-[Inspect the split](/home/user/data/research/llm-fundamentals/exp_00115/001_wake/comparison.html).
+[F117](llm-fundamentals/00117-shared-spelling/README.md) learned
+a 27-index i/o exchange after a [change alarm](llm-fundamentals/00113-protect-return/README.md).
+Reading one learner both ways beat [two learners](llm-fundamentals/00115-wake-parent/README.md)
+on both final spellings in four related streams. Raw weights
+still forgot. Keep full mixing. The [F116](llm-fundamentals/00116-prefix-agreement/README.md)
+shortcut missed twice with three readers. Test whether a
+temporary copy can choose when a map suffices.
+[See the readings trade places](/home/user/data/research/llm-fundamentals/exp_00117/001_spelling/comparison.html).
 
 [F108](llm-fundamentals/00108-every-vote/README.md) kept the
 same half of backup calls and let every call vote. Old stories
