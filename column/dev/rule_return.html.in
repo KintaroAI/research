@@ -198,7 +198,7 @@ function render(){
    return row([name,h.costs.checking,h.costs.active,h.costs.queries,...['first8','first32','live','late','test'].map(key=>total(h,key)),
       h.outside+h.test.collateral,h.test.paths],name===a?'mark':'')
  }).join('')
- el('impact').textContent=a+' restored '+restored(m).length+' saved rules. '+falseCount(m)+' were wrong. '+(m.costs.checking-m.costs.accepted)+' checks were withheld.'
+ el('impact').textContent=a+' · Saved rules restored '+restored(m).length+' · Wrong restorations '+falseCount(m)+' · Checks withheld '+(m.costs.checking-m.costs.accepted)
  el('timing').innerHTML=order.map(j=>{
    const c=m.cells[j],e=c.events
    const list=fn=>e.map(fn).join(', ')||'—'
