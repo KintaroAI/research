@@ -312,6 +312,7 @@ Pure CPU, PyTorch. ~5,000 steps/s for instantaneous and streaming.
 | [00070](00070-rule-reset/README.md) | Which local history delays recovery after an XOR rule changes? | Planned · Reset sender counts, pair votes or both after local contradiction. Compare with longer practice alone. |
 | [00072](00072-six-from-start/README.md) | Can six pair histories suffice from the first scene? | Under review · Six histories with all sender counts and revised lists cut sampled peak storage by over 94%. Both starts solved 128/128 stationary XORs and 118/128 changed XORs with resets. |
 | [00074](00074-frozen-messages/README.md) | Can learned answers become inputs to another layer? | Under review · Two supervised layers solved 16/16 four-bit rules on two layouts. All 4,048 disagreements followed swapped messages. Training covered every valid message vector. |
+| [00076](00076-held-messages/README.md) | Can the upper layer use unseen message vectors? | Planned · Balance two half-vector tests with a unique or ambiguous pair during upper training. |
 
 ## Repository structure
 
