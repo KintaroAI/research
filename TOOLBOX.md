@@ -883,6 +883,26 @@ the full run. Early answers also increased total live mistakes.
 Use only for stationary tasks with reliable local reports.
 [Inspect each stop](/home/user/data/research/column/exp_00080/001_local_readiness/comparison.html).
 
+### Learning from two readers
+
+**Return correctness reports along the learned connections**
+[C81]. After [C80], keep the two upper XOR readers of each
+message frozen. Remove direct feedback to the lower layer.
+If both readers miss on the same scene, wake that sender
+and infer that its guess was wrong. Apply this rule on every
+later update. With one hidden input replaced, all 80 runs
+matched direct feedback through every update. Delaying the
+inferred answer by one scene recovered zero rules. All 80
+recovered by 640 updates, with 19,674 errors in 194,510 affected
+live answers and zero in 81,920 final ones.
+
+The argument requires reliable readers, separate partners and
+at most one wrong sender per cycle. In a four-cell cycle three
+errors look like one on the remaining sender. Flipping the only
+correct message restores every upper answer while making every
+message wrong. Score both levels.
+[Try changing the messages](/home/user/data/research/column/exp_00081/003_reader_feedback/comparison.html).
+
 [Back to the problem list](#find-a-tool)
 
 ## Transformer fundamentals
@@ -2455,14 +2475,14 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-28 the toolbox links all **711 numbered reports**. The 166 recent records include replications,
+As of 2026-12-28 the toolbox links all **712 numbered reports**. The 167 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
 | Series | Reports | December 27–28 additions | Numbering |
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
-| Columns | 80 | [C17]–[C80] | Includes the earlier [C1]–[C16] baselines |
+| Columns | 81 | [C17]–[C81] | Includes the earlier [C1]–[C16] baselines |
 | LLM fundamentals | 113 | [F22]–[F112] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 484 | [V482]–[V485] | Skips 00048 |
 
@@ -2587,6 +2607,7 @@ Run `./research check` after editing.
 [C78]: column/00078-first-disagreement/README.md
 [C79]: column/00079-concurrent-messages/README.md
 [C80]: column/00080-local-readiness/README.md
+[C81]: column/00081-reader-feedback/README.md
 
 [F1]: llm-fundamentals/00001-karpathy-gpt-local/README.md
 [F2]: llm-fundamentals/00002-llama2c-shakespeare/README.md

@@ -35,13 +35,13 @@ on intact returns. On 26 accepted partial returns mistakes fell from
 Test first-report errors before using it under noise.
 [Inspect the first correction](/home/user/data/research/column/exp_00077/001_remembered_guesses/comparison.html).
 
-[C80](column/00080-local-readiness/README.md) let each
-lower cell with a reliable rule free its training budget for an
-upper cell. All 64 stopped correctly. At equal updates late errors
-fell from 410 to nine, with 11.7% more pair evaluations. Test
-whether mistakes above can identify a changed lower rule after
-direct lower feedback stops.
-[Inspect the handovers](/home/user/data/research/column/exp_00080/001_local_readiness/comparison.html).
+[C80](column/00080-local-readiness/README.md) froze all
+64 lower cells correctly on local evidence. [C81](column/00081-reader-feedback/README.md)
+then removed their direct labels. Reports from two XOR readers
+matched direct supervision on all 80 isolated changes, but three
+errors could mimic one. Test simultaneous changes and refuse
+ambiguous corrections. Score both levels.
+[Try the fault patterns](/home/user/data/research/column/exp_00081/003_reader_feedback/comparison.html).
 
 [C76](column/00076-held-messages/README.md) held out
 half the vectors. Unique pairs passed 16,384/16,384. With two

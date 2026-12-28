@@ -1073,8 +1073,33 @@
     },
     "related": {
       "slow-votes-and-fast-warnings": "Reuse the six-pair learner for both levels.",
-      "choosing-what-to-pass-between-cells": "Distinguish information a trained receiver uses from information it could have learned to use."
+      "choosing-what-to-pass-between-cells": "Distinguish information a trained receiver uses from information it could have learned to use.",
+      "learning-from-two-readers": "Once trained, two independent checks on a lower guess can provide its missing error report."
     },
-    "next": "After a change, can downstream mistakes identify which lower rule needs new training without supplying direct lower labels?"
+    "next": "Test learning when only some lower senders receive initial labels. Preserve separate tests on both layers."
+  },
+  "learning-from-two-readers": {
+    "aliases": [
+      "reader feedback",
+      "local credit assignment",
+      "indirect error reports"
+    ],
+    "inputs": "C80 learned pairs and tables, clean upper correctness bits on each current prediction, two distinct XOR readers per sender. Each receiver sees only the reports on its learned connections.",
+    "outputs": "Wake a lower learner and infer its current correctness on every update. Compare lower identities with upper accuracy.",
+    "evidence": "C81 recovered all 80 single substitutions by 640 updates. The training history matched direct feedback. Delaying the inferred target by one scene recovered none.",
+    "limits": "Both layers had initial supervision. The correction assumes reliable fixed readers and one wrong sender per cycle.",
+    "code": [
+      "column/dev/reader_feedback.py:routes",
+      "column/dev/reader_feedback.py:local_errors",
+      "column/dev/reader_feedback.py:train",
+      "column/dev/reader_feedback.py:diagnose"
+    ],
+    "negative": {
+      "C81": "Three errors implicate the only correct sender. Changing that answer fixes the reader outputs with every message wrong."
+    },
+    "related": {
+      "composing-learned-binary-messages": "Use a verified pair of learned readers before removing direct supervision."
+    },
+    "next": "Test two simultaneous substitutions. Can a second exchange among neighbors identify ambiguous cases to skip?"
   }
 }

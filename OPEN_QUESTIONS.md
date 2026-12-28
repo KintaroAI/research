@@ -166,8 +166,11 @@ supplied training transition. It took twice the updates to match
 the staged solution at 2,048 scenes. [C80](column/00080-local-readiness/README.md)
 used consistency on all four input patterns. Each of the 64
 cells stopped correctly. Upper learners started sooner, with
-more frozen reads. Can errors in upper predictions identify
-which lower rules to reopen without further lower supervision?
+more frozen reads. [C81](column/00081-reader-feedback/README.md)
+used two readers to replace lower feedback. Direct and inferred
+supervision agreed on all 80 isolated changes. Can a second
+local exchange identify which simultaneous mistakes are safe
+to learn from?
 
 [Learned connections protocol](REUSABLE_PREDICTORS.md#3-learned-connections)
 

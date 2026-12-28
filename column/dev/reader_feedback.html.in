@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>C81 · Learning from two readers</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f5f4ef;color:#1c3a39;font:15px/1.4 system-ui,sans-serif}
+main{max-width:1050px;margin:auto;padding:22px}
+header{padding:8px 2px 16px}
+small,label,th{font-size:12px;font-weight:650;color:#485f63}
+header small{letter-spacing:2px;color:#1d6a60}
+h1{font:normal clamp(31px,5vw,47px)/1.15 Georgia,serif;letter-spacing:-.023em;margin:8px 0}
+h2{font-size:19px;margin:0 0 8px}
+p{color:#425c60;font-size:14px;max-width:95ch;margin:6px 0}
+section,article{min-width:0;border-radius:12px;background:#fff;border:1px solid #d9e0dc;padding:16px}
+section,.grid{margin-bottom:14px}
+.grid,.controls,.split{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.controls{grid-template-columns:1fr 1fr 2fr;align-items:end;margin-bottom:12px}
+select,button{font:inherit;color:inherit;cursor:pointer;background:#fff;border-radius:6px;border:1px solid #b0c7c2;padding:6px}
+select{display:block;font-size:15px;width:100%;margin-top:3px}
+button{font-size:14px;padding:6px 10px}
+button[aria-pressed=true]{background:#135d54;color:white}
+button:hover{box-shadow:0 0 0 1px #135d54}
+.big{font:normal 29px Georgia,serif}
+.scroll{overflow:auto}.muted{font-size:13px;color:#506365}
+table{width:100%;border-collapse:collapse;margin:10px 0 6px}
+td,th{border-top:1px solid #dde4e1;padding:7px 8px;white-space:nowrap;text-align:right}
+td:first-child,th:first-child{text-align:left;padding-left:0}
+table,button{font-variant-numeric:tabular-nums}
+#paths{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px}
+#paths span{display:block;text-align:center;font-size:12px;border-radius:6px;padding:7px 3px;color:#314543;background:#f1f2ef}
+#paths b,#paths code{display:block;font-size:14px;margin-top:4px}
+#paths span.yes,.yes{color:#095443;background:#d6f1e6}
+#paths span.no,.no{color:#933809;background:#fce8d6}
+#paths:empty{display:none}
+#ring{width:100%;text-align:center;max-width:360px;margin:auto;min-width:0}
+svg{width:100%;display:block;margin:auto;font:600 14px system-ui,sans-serif}
+#presets,#toggle{display:flex;flex-wrap:wrap;gap:5px;margin:9px 0}
+#checks{align-self:center;min-width:0}
+#result{font-size:17px;margin:10px 0}
+@media(max-width:820px){main{padding:10px}section,article{padding:11px}.controls,.split{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.controls label:last-child{grid-column:1/-1}#paths{grid-template-columns:repeat(4,minmax(0,1fr))}td,th{padding:5px}}
+@media(max-width:625px){.grid,.split{grid-template-columns:1fr}#ring{max-width:285px}#toggle button{padding:6px}#paths b,#paths code{font-size:12px}#paths{gap:4px}}
+</style>
+<main>
+<header><small>C81 · LOCAL LEARNING</small>
+<h1>Learning from two readers</h1>
+<p>Each upper cell reads two lower predictions. A lower cell starts over the first time both its readers fail. Can those two reports teach it a new input pair?</p></header>
+<section>
+<div class="controls">
+<label>Layout<select id="seed"></select></label>
+<label>Changed cell<select id="focus"></select></label>
+<label>Training method<select id="arm"><option>Readers</option><option>Direct</option><option>Lag</option><option>Frozen</option></select></label>
+</div>
+<p id="heading" class="big"></p>
+<p id="explain"></p>
+<div id="analysis">
+<div class="scroll"><table>
+<thead><tr><th>Method</th><th>Wake scene</th><th>Upper errors</th><th>Last 256</th><th>Probe</th><th>Right rule</th><th>Reads</th></tr></thead>
+<tbody id="totals"></tbody>
+</table></div>
+<p class="muted" id="denominator"></p>
+</div>
+</section>
+<section id="timeline">
+<h2 id="when"></h2>
+<p id="detail"></p>
+<div id="paths"></div>
+<p class="muted" id="hint"></p>
+</section>
+<section id="ambiguity">
+<h2>What if more than one sender is wrong?</h2>
+<p>This frozen check flips the selected lower messages once. The learned readers stay fixed. Try opposite faults, then all four.</p>
+<div class="split">
+<div id="ring"><svg viewBox="0 0 290 264" role="img" aria-label="Four senders and their readers"></svg></div>
+<div id="checks">
+<small>Toggle a wrong message</small>
+<div id="toggle"></div>
+<div id="presets"></div>
+<div id="result"></div>
+<p id="why"></p>
+<p class="muted">A marked sender has two failing readers. Repair flips all marked messages once. Entirely reversing one cycle leaves all reader answers unchanged.</p>
+</div>
+</div>
+</section>
+<p class="muted">All cells and inputs are numbered from one. The full archive uses zero-based indices. The mask check covers every 8-bit message vector. A change during practice replaces one argument of one lower XOR. No upper learner is retrained.</p>
+</main>
+<script>
+const DATA=@DATA@;
+const el=k=>document.getElementById(k);
+const layouts=DATA.layouts;
+const opts=(id,choices)=>{el(id).replaceChildren(...choices.map(([key,label])=>new Option(label,key)))};
+opts('seed',Object.keys(layouts).map(k=>[k,k]));
+opts('focus',Array.from({length:8},(_,i)=>[i,'L'+(i+1)]).concat([['static','Stationary']]));
+const pair=q=>'S'+(q[0]+1)+' + S'+(q[1]+1);
+const names=(text,prefix)=>[...text].flatMap((b,i)=>b==='1'?[prefix+(i+1)]:[]).join(', ')||'none';
+const yes=v=>v==null?'—':v?'Yes':'No';
+let bits=[];
+function mask(){
+ const r=layouts[el('seed').value];
+ const j=Number(el('focus').value)||0;
+ const group=[0,2,4,6].map(v=>v+j%2);
+ const row=r.cycles.find(q=>q.errors===bits.join(''));
+ const points=[[49,40],[241,40],[241,224],[49,224]];
+ const button=(name,picked,fn)=>{
+   const b=document.createElement('button');b.textContent=name;
+   if(picked!=null)b.setAttribute('aria-pressed',String(picked));
+   b.onclick=fn;return b
+ };
+ el('toggle').replaceChildren(...group.map(k=>button('L'+(k+1),!!bits[k],()=>{bits[k]^=1;mask()})));
+ el('presets').replaceChildren(...[['One',[0]],['Adjacent',[0,1]],['Opposite',[0,2]],['Four',[0,1,2,3]]].map(([name,ids])=>{
+   const indexes=ids.map(h=>group[(group.indexOf(j)+h)%4]);
+   return button(name,indexes.length===bits.reduce((a,b)=>a+b,0)&&indexes.every(k=>bits[k]),()=>{
+     bits=Array.from({length:8},(_,k)=>Number(indexes.includes(k)));mask()
+   });
+ }));
+ const ink=v=>v?'#9e3c0d':'#086556',bg=v=>v?'#fce8d6':'#d6f1e6';
+ let edges='',nodes='';
+ group.forEach((k,i)=>{
+  const [x,y]=points[i],[u,v]=points[(i+1)%4];
+  const a=(x+u)/2,b=(y+v)/2,failed=+row.misses[k],bad=bits[k],warn=+row.flags[k];
+  edges+='<line x1="'+x+'" x2="'+u+'" y1="'+y+'" y2="'+v+'" stroke="'+ink(failed)+'" stroke-width="3"/>';
+  edges+='<rect x="'+(a-38)+'" y="'+(b-15)+'" width="76" height="30" rx="5" fill="'+bg(failed)+'"/>';
+  edges+='<text x="'+a+'" y="'+(b+5)+'" fill="'+ink(failed)+'">U'+(k+1)+(failed?' fails':' OK')+'</text>';
+  nodes+='<circle cx="'+x+'" cy="'+y+'" r="37" fill="'+bg(bad)+'" stroke="'+(warn?'#143e40':'white')+'" stroke-width="3"/>';
+  nodes+='<text x="'+x+'" y="'+(y-3)+'" fill="'+ink(bad)+'">L'+(k+1)+'</text>';
+  nodes+='<text x="'+x+'" y="'+(y+15)+'" fill="'+ink(bad)+'">'+(bad?'wrong':'right')+'</text>';
+ });
+ document.querySelector('svg').innerHTML='<g text-anchor="middle">'+edges+nodes+'<text x="145" y="126" fill="#415d5d">Ringed cells</text><text x="145" y="146" fill="#415d5d">are marked</text></g>';
+ el('result').textContent='Exact blame · '+yes(row.exact)+'    /    Readers fixed · '+yes(row.restored);
+ el('why').textContent='Failed readers · '+names(row.misses,'U')+'. Marked senders · '+names(row.flags,'L')+'.';
+}
+function render(reset){
+ const r=layouts[el('seed').value],name=el('focus').value,arm=el('arm').value;
+ const c=r.cases[name],j=Number(name);
+ ['analysis','timeline','ambiguity'].forEach(id=>el(id).hidden=!c);
+ if(!c){el('heading').textContent='Incomplete starting network';el('explain').textContent='Skipped because some C80 paths were missing.';return}
+ const q=c.change,a=c.stats[arm];
+ el('heading').textContent=q?'L'+(j+1)+' · '+pair(r.pairs[j])+' → '+pair(q.pair):'Stationary · all eight rules retained as targets';
+ el('explain').textContent=q?'At scene '+(q.after+1)+' the lower target changes. Its learned readers are '+r.readers[j].map(k=>'U'+(k+1)).join(' and ')+'.':'No lower target changes. Any wake is a false alarm.';
+ el('totals').innerHTML=Object.entries(c.stats).map(([k,v])=>{
+  const cells=[k,v.wakes.filter(t=>t).join(', ')||'—',q?v.live:v.before,q?v.late:'—',q?v.test:v.other,yes(v.exact),v.costs.frozen+v.costs.train];
+  return '<tr'+(k===arm?' class="yes"':'')+'>'+cells.map(x=>'<td>'+x+'</td>').join('')+'</tr>'
+ }).join('');
+ el('denominator').textContent=q?'Errors on both affected readers since the change out of '+(2*(1280-q.after))+', then the last 512 answers and 1,024 probe answers. Reads include every trained and frozen pair.':'All eight readers across 10,240 live and 4,096 test answers. Reads include every frozen pair.';
+ el('when').textContent=arm+' · '+(a.stable?'right rule sustained from update '+a.stable:a.blocks.length?'no sustained recovery':'no training');
+ el('detail').textContent={Readers:'Infer an error when both readers fail on the current prediction.',Direct:'After the same wake, use a direct lower correctness report.',Lag:'Use the previous scene’s inferred target with the current input.',Frozen:'Keep the original pair and votes unchanged.'}[arm];
+ el('paths').innerHTML=a.blocks.map((v,i)=>'<span class="'+(v.exact?'yes':'no')+'">'+128*(i+1)+'<b>'+v.pair.map(k=>k+1).join(' + ')+'</b><code>'+v.votes+'</code></span>').join('');
+ el('hint').textContent=a.blocks.length?'At each update count, inspect the leader before revising inputs. Green requires both new addresses and votes 0110. A dot means no majority.':'';
+ if(reset){bits=Array(8).fill(0);bits[j||0]=1}
+ mask();
+}
+for(const id of ['seed','focus','arm'])el(id).oninput=()=>render(id!=='arm');
+render(true);
+</script>
+</html>

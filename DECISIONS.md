@@ -710,3 +710,11 @@ bounds regret against the chosen original by one bit per
 excerpt. This protected both orders and all challengers.
 Test earlier commitment with measured costs on fresh passages.
 The bound concerns serving and says nothing about training.
+
+## Measure the internal messages when teaching from output errors
+
+**28 December 2026.** [C81](column/00081-reader-feedback/README.md)
+matched direct supervision through every update on one changed
+sender with reliable learned readers. Three errors can mimic
+one and leave every output correct after the wrong repair. Score
+both levels and test abstention under simultaneous changes.
