@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>F134 · A smaller backup at first contact</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f5ed;color:#142d39;font:16px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1030px;margin:auto;padding:38px 24px 56px}h1,h2{font:normal 42px/1.15 Georgia,serif;margin:9px 0 13px}h2{font-size:28px}
+p{margin:8px 0 16px;max-width:80ch}small{font-weight:bold;color:#0e6d69;letter-spacing:2px}section{background:white;border:1px solid #d8dfdc;border-radius:12px;padding:20px;margin:16px 0}
+label{display:flex;flex-direction:column;gap:5px;font-size:14px;font-weight:bold}select{padding:9px;min-width:0;font:inherit;background:white;border:1px solid #889e9a;color:#142d39;border-radius:6px}
+nav,#facts{display:grid;gap:15px;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));margin:22px 0}
+#facts{gap:1px;background:#ccd5d0;border:1px solid #ccd5d0;border-radius:10px;overflow:hidden}#facts div{padding:14px;background:#edf5f1;color:#345564;font-size:14px}
+#facts strong{display:block;font-size:24px;line-height:1.25;color:#146b64}#facts strong.bad,#verdict.bad{color:#a74222}
+.hint{font-size:14px;color:#51646e}.wrap{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14px;white-space:nowrap;text-align:right}
+th,td{padding:9px 8px;border-bottom:1px solid #d9e3df}th{color:#334f5e}td:first-child,th:first-child{text-align:left;position:sticky;left:0;background:white}
+tr.sel td{background:#e2f1eb;font-weight:bold}tr.full td{background:#edf1f8}caption{text-align:left;font-weight:bold;padding:12px 0;color:#146b64}
+.diff{display:grid;grid-template-columns:minmax(115px,23%) 1fr 82px;align-items:center;gap:9px;font-size:14px;padding:4px 0}.diff span:last-child{text-align:right}
+.track{position:relative;height:18px;background:#f0f3f1;border-radius:3px}.track i,.track b{position:absolute;height:100%}.track b{width:1px;background:#688078}.track em{position:absolute;height:100%;width:2px;background:#a74222}
+#verdict{font-weight:600;color:#146b64}#check{width:min(280px,100%)}
+@media(max-width:600px){main{padding:18px 10px}h1{font-size:34px}h2{font-size:24px}section{padding:12px}.diff{font-size:12px;gap:4px;grid-template-columns:102px 1fr 66px}#facts{grid-template-columns:1fr 1fr}#facts div{padding:10px}#facts strong{font-size:20px}}
+</style>
+<main>
+<small>F134 &nbsp; / &nbsp; FIRST CONTACT</small>
+<h1>How much of a backup does a new style need?</h1>
+<p>Two readers trained on stories encounter Shakespeare for the first time. In each successive block of 1,024 passages, the number of Shakespeare passages rises from 32 to 480. After that, only stories return.</p>
+<nav>
+<label>Stories-only initialization<select id="seed"><option value="02/Gradual">Seed 2702</option><option value="03/Gradual">Seed 2703</option></select></label>
+<label>Private weights<select id="arm"><option>Interface</option><option>Late</option></select></label>
+</nav>
+<p id="alarm"></p>
+<div id="facts" aria-live="polite"></div>
+<section>
+<h2>What changed against full Twice?</h2>
+<p class="hint">Each bar shows the partial pair’s loss minus the full pair’s loss, in bits per character. Left is better. The red line marks the limit of +0.03. Live measurements score before each update. Held tests freeze both paths.</p>
+<div id="gaps"></div>
+<p id="verdict"></p>
+</section>
+<section>
+<h2>Which path knows each style?</h2>
+<label>Frozen checkpoint<select id="check"><option value="0">Before this stream</option><option value="4068">Before mixing</option><option value="4324">256 mixed passages</option><option value="6116">2,048 mixed passages</option><option value="12260">End of mixing</option><option value="16384" selected>After return</option></select></label>
+<p class="hint">Lower loss is better. Each style uses 506 held passages. The pair starts each suffix with equal shares, then adjusts them as the text arrives. Dashes indicate no second path.</p>
+<div class="wrap"><table><thead><tr><th>Reader</th><th colspan="3">Stories</th><th colspan="3">Shakespeare</th></tr>
+<tr><th></th><th>First</th><th>Second</th><th>Served</th><th>First</th><th>Second</th><th>Served</th></tr></thead><tbody id="held"></tbody></table></div>
+</section>
+<section>
+<h2>Who got the practice?</h2>
+<p id="roles"></p>
+<div class="wrap"><table><caption>Updates to the second path and total switches</caption><thead><tr><th>Reader</th><th>Before</th><th>Stories in mix</th><th>Shakespeare</th><th>Return</th><th>All</th><th>Switches</th></tr></thead><tbody id="writes"></tbody></table></div>
+<div class="wrap"><table><caption>Live loss in bits per character</caption><thead><tr><th>Reader</th><th>Stories</th><th>Whole mix</th><th>Return</th><th>Shakespeare</th><th>First 256 plays</th><th>Last 256 plays</th></tr></thead><tbody id="live"></tbody></table></div>
+</section>
+<section>
+<h2>What stayed in memory?</h2>
+<p class="hint">Initial and final training storage cover resident weights and optimizer moments in MiB. These figures exclude temporary work, clocks and detector history. Inference counts distinct weights. Forecast counts cover live targets and tests separately.</p>
+<div class="wrap"><table><thead><tr><th>Reader</th><th>Initial MiB</th><th>Final MiB</th><th>Inference</th><th>Live targets</th><th>Test targets</th><th>Checks</th><th>Snapshots</th></tr></thead><tbody id="cost"></tbody></table></div>
+<p class="hint">Single trains one reader throughout. Permanent starts with two. Rolling waits for an unusually costly group of 32 suffixes. Twice waits for two individually hard passages in 128. Both partial pairs use the Twice rule and freeze shared weights when the backup joins.</p>
+</section>
+<p id="all"></p>
+</main>
+<script>
+'use strict'
+const src=@DATA@
+const el=k=>document.getElementById(k), fmt=x=>x.toLocaleString('en-US'), bpc=x=>x===null?'—':x.toFixed(5)
+const metrics={story:'Live stories',play:'Live Shakespeare',mix:'Live mix',return:'Live return',story12260:'Stories at mix end',play12260:'Plays at mix end',story16384:'Final stories',play16384:'Final plays'}
+const tests={timely:'detection',acquire:'learning',retain:'retention',story:'story stability',single:'Single',permanent:'Permanent',rolling:'Rolling',saved:'forecast savings',storage:'storage',targets:'matched calls',same_alarm:'matched timing',twice:'Twice'}
+function draw(){
+ const c=src.cases[el('seed').value], k=el('arm').value, a=c.arms[k], g=c.gates[k], ref=c.arms.Twice, t=el('check').value
+ const save=field=>(100*(1-a.cost[field]/ref.cost[field])).toFixed(1)+'%'
+ const specific=k==='Interface'?'embeddings and final normalization':'last-block attention'
+ el('alarm').textContent='Hard passages at '+fmt(c.evidence.previous)+' and '+fmt(a.trigger)+' activated a backup from '+fmt(c.evidence.backup)+'. It had seen '+c.evidence.saved+' of the '+c.evidence.plays+' Shakespeare passages. '+k+' keeps the feedforward layers plus '+specific+' private.'
+ const fact=(number,label,bad=false)=>'<div><strong class="'+(bad?'bad':'')+'">'+number+'</strong>'+label+'</div>'
+ el('facts').innerHTML=fact(g.tests.passed?'Pass':'Miss','All criteria on this seed',!g.tests.passed)+fact(bpc(g.worst),'Largest excess loss',!g.tests.twice)+fact(save('workspace_bytes'),'Saved while waiting')+fact(save('served_bytes'),'Saved after split')
+ const range=Math.max(.04,...Object.values(g.gaps).map(x=>Math.abs(x)*1.08))
+ el('gaps').innerHTML=Object.entries(metrics).map(([name,label])=>{
+  const x=g.gaps[name], pct=50*x/range, shade=x>.03?'#a74222':x>0?'#667f9c':'#137468'
+  return '<div class="diff"><span>'+label+'</span><span class="track"><i style="left:'+(50+Math.min(0,pct))+'%;width:'+Math.abs(pct)+'%;background:'+shade+'"></i><b style="left:50%"></b><em style="left:'+(50+1.5/range)+'%"></em></span><span>'+(x>0?'+':'')+bpc(x)+'</span></div>'
+ }).join('')
+ const misses=Object.keys(tests).filter(x=>!g.tests[x]).map(x=>tests[x])
+ el('verdict').className=misses.length?'bad':''
+ el('verdict').textContent=misses.length?'Missed '+misses.join(', ')+'.':'Cleared every loss, timing and storage check.'
+ el('roles').textContent=k+' sent '+fmt(a.online.play.writes)+' of 2,048 Shakespeare updates to the backup. Full Twice sent '+fmt(ref.online.play.writes)+'. Their choices differed on '+fmt(g.changed)+' of '+fmt(16384-a.trigger)+' decisions after the alarm.'
+ const table=(name,fn)=>{
+  el(name).innerHTML=Object.entries(c.arms).map(([key,arm])=>'<tr class="'+(k===key?'sel':key==='Twice'?'full':'')+'"><td>'+key+'</td>'+fn(arm).map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')
+ }
+ table('held',x=>['story','play'].flatMap(m=>['first','second','pair'].map(y=>bpc(x.probes[t][m][y]))))
+ table('writes',x=>[...['before','story','play','return','all'].map(m=>fmt(x.online[m].writes)),fmt(x.cost.switches)])
+ table('live',x=>['story','mix','return','play','first','last'].map(m=>bpc(x.online[m].pair)))
+ table('cost',x=>[...['workspace_bytes','served_bytes'].map(m=>(x.cost[m]/1048576).toFixed(2)),...['weights','targets','probes','checks','snapshots'].map(m=>fmt(x.cost[m]))])
+ el('all').textContent=(src.passing.length?'Passed on both seeds · '+src.passing.join(' and '):'Neither subset passed both seeds')+'. Both seeds saw the same arriving passages in the same order.'
+}
+for(const key of ['seed','arm','check'])el(key).addEventListener('change',draw)
+draw()
+</script>
+</html>
