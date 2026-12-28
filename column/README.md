@@ -298,6 +298,7 @@ Pure CPU, PyTorch. ~5,000 steps/s for instantaneous and streaming.
 | [00055](00055-random-exploration/README.md) | Is early or recurring random exploration more useful? | Complete · Both schedules rescued a pattern missed in C54. Periodic beat Warmup on Brier and beat Random on accuracy on both seeds. Random still led on Brier. Warmup lost 607 correct cases on a different pattern. |
 | [00056](00056-prototype-swaps/README.md) | What changed when a correct prediction was lost? | Complete · Crossed two sets of C55 votes and locations on two seeds and four policies. Votes alone broke 515 of 607 focal decisions and locations alone broke 51. The intact final model led on Brier in all eight comparisons. |
 | [00057](00057-practice-frequency/README.md) | Can correcting for uneven practice save a learned pattern? | Complete · A local correction restored 339 of 607 lost answers and kept 1,574 of 1,652 new pair successes in seed 42 Warmup. Seed 43 Warmup lost five correct pairs. Only Shared passed all network criteria. |
+| [00058](00058-live-practice/README.md) | Do better votes help the cells choose practice? | Planned · Cross live selection with both readouts on fresh streams through 4,096 steps. |
 
 ## Repository structure
 
