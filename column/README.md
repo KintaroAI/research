@@ -308,6 +308,7 @@ Pure CPU, PyTorch. ~5,000 steps/s for instantaneous and streaming.
 | [00065](00065-parity-links/README.md) | Can a shared rhythm reveal the inputs to XOR when pooled association cancels? | Complete · On rhythmic XOR, current and lagged groups kept 16/16 pairs with 0 final errors versus 1,618 for Raw per 4,096 answers. On fair training Lag kept none. Current kept ten, below the per-seed target. |
 | [00066](00066-single-partner/README.md) | Can a single partner vote reveal XOR among independent fair senders? | Complete · Adjusted beat Raw on four seeds but missed six useful pairs per seed on every draw. Open made 528 final errors versus 2,788 for Adjusted per 8,192, storing 276 pairs instead of six. |
 | [00068](00068-reopen-links/README.md) | Can reopening four sender positions recover XOR pairs missed during discovery? | Planned · Revise every 128 scenes, retain surviving ballots and reset entrants. Compare permanent and unrestricted competition at equal calls. |
+| [00069](00069-supported-pairs/README.md) | Can local votes prevent the loss of a solved XOR pair? | Planned · Reserve the leading pair if fully supported. Compare unconditional protection, cumulative rank and Open with and without a change of targets. |
 
 ## Repository structure
 
