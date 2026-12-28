@@ -344,6 +344,7 @@ Pure CPU, PyTorch. ~5,000 steps/s for instantaneous and streaming.
 | [00109](00109-recombine-detectors/README.md) | Can a new reader find two useful frozen detectors? | Under review |
 | [00110](00110-request-examples/README.md) | Can a few chosen examples resolve hidden wiring ties? | Under review |
 | [00111](00111-request-input/README.md) | When should a reader ask for raw inputs? | Under review |
+| [00112](00112-recent-history/README.md) | How much raw history must survive a delayed request? | Planned · Compare fixed buffer sizes with identical and adaptive questions. |
 
 ## Repository structure
 
