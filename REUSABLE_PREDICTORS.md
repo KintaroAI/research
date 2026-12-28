@@ -12,19 +12,18 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-[C43](column/00043-unknown-count/README.md) hid the number of pieces.
-On 2,205 first appearances the parser got 79.64% of counts and 62.09%
-of whole splits right. It preserved 1,621/2,070 successful spans
-overall and solved 4,608/4,608 transfers versus 1,536 for uniform
-grouping. The true count stayed six. Always guessing six would be
-perfect on count alone.
+[C44](column/00044-variable-count/README.md) balanced five, six and
+seven groups at each length. Infer got 96.17% of counts right and
+solved 2,294/2,304 frozen substitutions versus 349 for random grouping.
+Both missed splits turned `BA BA AB` into `BAB AAB`. Letter totals
+alone could explain up to 338/384 frozen counts. Infer got 382.
 
-**Next proposal** · Vary the true count among five, six and seven
-equally within both 14- and 15-move trials. Compare the unchanged
-[parser](column/dev/count_parser.py) with random and supplied counts.
-Score counts, first-seen splits, intact spans and transfer by count
-and length. Start with `./research tool "action segmentation"` and
-[the C43 viewer](/home/user/data/research/column/exp_00043/001_count/comparison.html).
+**Next proposal** · Freeze C44 and pair unseen strings with identical
+A and B totals but different counts. Check coverage for five versus
+six groups at length 14 and six versus seven at length 15. Score both
+members, cuts and substitutions. Start with `./research tool "action segmentation"`,
+[the code](column/dev/variable_count.py) and
+[the C44 viewer](/home/user/data/research/column/exp_00044/001_variable/comparison.html).
 [Earlier admission
 with four slots](column/00038-limited-memory/README.md) and the
 [weaker-signal test](#3-learned-connections) remain open.
@@ -207,7 +206,9 @@ cuts. The result fell below individual moves. [C42](column/00042-learned-cuts/RE
 inferred cuts from recurring pieces and sped up discovery at fixed
 piece count. [C43](column/00043-unknown-count/README.md) retained
 perfect transfer after hiding that count despite many split errors.
-Test variable true counts before adding a third round.
+[C44](column/00044-variable-count/README.md) varied true counts and
+exposed residual errors when applying an operation within a parsed
+sequence. Match primitive move totals before adding a third round.
 
 Start with asymmetric tiles. Independently learn **A** to rotate a tile a quarter turn, **B** to reflect it
 and **C** to locate a marked feature. Freeze all three. Choose examples on which order changes the answer.

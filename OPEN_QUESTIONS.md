@@ -113,12 +113,14 @@ first appearances it inferred the correct count 79.64% of the time and
 all boundaries 62.09% of the time. It solved every transfer. Always
 guessing six would get every count right on these streams.
 
-Can it distinguish five, six and seven groups within strings of identical
-length? Balance all three counts separately at lengths 14 and 15. Test
-the unchanged parser against uniform and supplied counts. Report count
-accuracy by length and true count, first-seen exact splits, preserved
-spans and transfer. Separate the cases with forced cuts given the count.
-Overlapping original spellings remain a separate question.
+[C44](column/00044-variable-count/README.md) balanced five, six and seven
+groups within each raw length. Its frozen parser got 382/384 counts
+versus at most 338 using letter totals alone, even with hindsight.
+Both errors involved the same local split. Can the model distinguish
+unseen strings that match in both length and letter totals? Count
+eligible pairs before scoring. Test five versus six groups at length
+14 and six versus seven at length 15. Score both members, cuts and
+substitutions. Overlapping original spellings remain a separate question.
 
 [Recursive composition protocol](REUSABLE_PREDICTORS.md#4-recursive-composition)
 

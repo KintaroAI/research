@@ -277,3 +277,15 @@ seed, incorrect splits with the relevant span intact contributed 0.1503
 to a mean winning correlation of 0.3324. A constant count of six would
 be perfect on the current data. Revisit content-based counting when
 different true counts are equally likely at each raw length.
+[C44 balanced those counts](#test-the-parser-during-transfer).
+
+## Test the parser during transfer
+
+**27 December 2026.** [C44](column/00044-variable-count/README.md)
+solved 4,608/4,608 longer tests once the operation had been selected.
+Using that operation at a given index in the parser's own split exposed
+ten errors across 2,304 substitutions. Keep both tests. The frozen
+parser got 382/384 counts right versus a retrospective ceiling of 338
+for rules using only the totals of A and B. Revisit how much order helps
+on unfamiliar strings matched for both letter totals. The current
+substitution test still supplies the replacement position and width.

@@ -1,6 +1,6 @@
 # Column
 
-Latest check (2026-12-27) · c/00043 · Complete. With the count hidden, the parser recovered 62.09% of first-seen splits and solved 4,608/4,608 transfers versus 3.49% and 1,536 with random grouping. The true count stayed six.
+Latest check (2026-12-27) · c/00044 · Complete. With five to seven groups equally common at each length, the parser got 96.17% of counts right versus 33.14% for random grouping. It solved 2,294/2,304 frozen substitutions versus 349 for random grouping and 2,304 with supplied counts.
 Self-organizing competitive categorization cell — a cortical minicolumn model.
 
 ## Repository Structure
@@ -19,7 +19,7 @@ make test               # legacy import smoke test only, see below
 ```
 
 The legacy `dev/Makefile` flattens its Python assertions into a comment.
-For C32 through C43 run `make test verify` in the experiment directory. The
+For C32 through C44 run `make test verify` in the experiment directory. The
 dedicated tests and archive checks run independently of the legacy recipe.
 
 ## Conventions
