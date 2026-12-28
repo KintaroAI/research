@@ -515,3 +515,12 @@ senders. Every predictor answered and errors fell at equal checks.
 Keep Raw for comparison. It won live with hidden targets and with
 complete signal loss. Test longer observation noise before extending
 this choice to settings without a clean practice interval.
+
+## Keep ordinary voting in the four-slot discovery task
+
+**28 December 2026.** [C62](column/00062-vote-age/README.md)
+repaired the temporary errors that motivated a 64-trial waiting
+period. Credited transfer rose on all four previous histories,
+then fell on both fresh ones. The cost came from late first wins.
+Pause this direction until a task justifies paying for fewer
+reversals at the expense of early discovery.

@@ -112,8 +112,11 @@ retained every correct candidate it admitted in four slots.
 **Partly answered on 28 December.** [C60](column/00060-early-admission/README.md)
 halved the interval at fixed replacement count. The wait fell to
 121 trials from 232. At 640 every target had a slot but two lost
-to short histories. Would requiring 64 observations before a new
-candidate can win improve transfer without delaying useful wins?
+to short histories. [C62](column/00062-vote-age/README.md)
+tried requiring 64 observations before a candidate can win.
+It reduced reversals but delayed seven of eight first wins on
+fresh streams and hurt transfer on both. Pause this test until
+we can justify different costs for those two failures.
 
 [C39](column/00039-recursive-actions/README.md) reused the four C37 maps
 as actions. Both seeds solved all six new cues while raw histories solved

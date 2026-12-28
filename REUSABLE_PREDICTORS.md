@@ -12,17 +12,11 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-[C59](column/00059-practice-timing/README.md) found
-a temporary accuracy lead after 64 steps of guidance. Random
-caught up and most initial wins turned into shared successes.
-Keep Random for long stationary practice. [Explore the matched
-outcomes](/home/user/data/research/column/exp_00059/001_timing/comparison.html).
-
-[C60](column/00060-early-admission/README.md) cut the wait for
-a slot from 232 to 121 trials. All targets had slots at 640 but
-two lost to newer competitors. **Next cell test** · Require
-64 observations before a candidate can win and count missed
-early opportunities. [Inspect the slot histories](/home/user/data/research/column/exp_00060/001_admission/comparison.html).
+[C62](column/00062-vote-age/README.md) reduced
+reversals by delaying eligibility. Transfer fell on both fresh
+streams and seven of eight first wins came later. Keep ordinary
+voting. Pause the admission and voting comparisons. [Inspect the
+delays](/home/user/data/research/column/exp_00062/001_votes/comparison.html).
 
 [C61](column/00061-noisy-links/README.md) protected a
 weak input by ranking within inferred activity groups. At 25%
@@ -228,6 +222,8 @@ retained exact recovery with random sampling but missed the planned early lead.
 with four slots but took longer to admit useful operations.
 [C60](column/00060-early-admission/README.md) accelerated
 admission, with a gain at 256 on just one of four streams.
+[C62](column/00062-vote-age/README.md) reduced reversals
+but delayed first wins with a 64-trial minimum age.
 [C39](column/00039-recursive-actions/README.md) used the unrestricted C37
 winners for a second round of discovery. Both seeds recovered all three
 effects at both lengths. [C40](column/00040-group-boundaries/README.md)

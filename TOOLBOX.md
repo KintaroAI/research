@@ -339,6 +339,15 @@ Two short histories outscored established candidates on seed 0.
 Only one stream improved on Merit at 256. Both reached 6,144/6,144
 final transfers. Keep the 32-trial interval as the reference.
 
+**Count delayed first wins** [C62]. With the same four slots
+and admissions, require 64 observations for a candidate to win.
+It beat the mean of equal-sized random masks. On all four Early
+histories from C60 it improved transfer requiring the intended
+program. On two fresh draws reversals fell from eight to one,
+but seven of eight first wins came later. Both streams lost
+transfer answers even counting equivalent programs. The last
+checkpoint alone concealed this. Keep ordinary voting.
+
 **Use learned groups as actions** [C39]. Freeze the four maps discovered by C37 and
 run the same discovery rule on six calls. Retaining the boundaries yielded 4,608/4,608
 correct transfers versus 2,688 after expanding the same histories into individual steps.
@@ -2115,7 +2124,8 @@ The [reusable predictors plan](REUSABLE_PREDICTORS.md) sets the order and descri
 4. [Recursive composition](REUSABLE_PREDICTORS.md#4-recursive-composition) tests whether learned operations
    can solve unfamiliar combinations while their weights stay frozen [C6] [C7] [C33]. Selection passed with either
    candidate first [C35]. Discovery passed under balanced and random sampling [C36] [C37].
-   Separate late admission [C38] from losing the vote while still stored [C60]. The grouping controls [C39] [C40] [C41]
+   Separate late admission [C38] from losing the vote while still stored [C60].
+   Waiting to become eligible delayed useful discoveries [C62]. The grouping controls [C39] [C40] [C41]
    led to faster discovery with learned cuts [C42]. Hiding the fixed count [C43] and
    varying it at matched lengths [C44] preserved standard transfer. Matching move totals
    [C45] confirmed sensitivity to order. Groupings can differ and still produce the same
@@ -2163,14 +2173,14 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-28 the toolbox links all **688 numbered reports**. The 143 recent records include replications,
+As of 2026-12-28 the toolbox links all **689 numbered reports**. The 144 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
 | Series | Reports | December 27–28 additions | Numbering |
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
-| Columns | 61 | [C17]–[C61] | Includes the earlier [C1]–[C16] baselines |
+| Columns | 62 | [C17]–[C62] | Includes the earlier [C1]–[C16] baselines |
 | LLM fundamentals | 109 | [F22]–[F108] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 484 | [V482]–[V485] | Skips 00048 |
 
@@ -2276,6 +2286,7 @@ Run `./research check` after editing.
 [C59]: column/00059-practice-timing/README.md
 [C60]: column/00060-early-admission/README.md
 [C61]: column/00061-noisy-links/README.md
+[C62]: column/00062-vote-age/README.md
 
 [F1]: llm-fundamentals/00001-karpathy-gpt-local/README.md
 [F2]: llm-fundamentals/00002-llama2c-shakespeare/README.md
