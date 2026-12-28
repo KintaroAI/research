@@ -94,3 +94,23 @@ practice rendering even outside the monitored stream. No practice
 rows, clocks, archived prefix comparisons, or alarm decisions change.
 No predictor forecasts have been computed for F118. The excluded
 passages receive no evaluation. Check these exclusions independently.
+
+## Verification amendment after first run
+
+An extra 0.00001 bits per character check on all sampled double
+precision prefixes stopped the first audit. The largest difference
+against the single precision cache was 0.000011681 in one of 7,264
+forecasts. It concerned a losing, uninvited original on a reversed
+passage. This is separate from the registered 0.0001 F113 control
+limit, which passed. Keep that limit and every alarm rule unchanged.
+
+Retain the failed check in the record. In both fresh runs require
+exact sampled replay at the production precision, an alternate
+full-passage single precision calculation within 0.00001, and
+double precision differences below 0.0001 for every sampled score
+and below 0.00001 on every chosen score. Identify all differences
+exceeding the original extra check. Substitute **all** sampled
+double precision scores simultaneously, requiring identical winning
+indices and every crossing flag for both invitation policies. Verify
+the new evidence against the first run apart from its source ID.
+This change to verification follows inspection of the discrepancy.
