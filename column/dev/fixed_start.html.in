@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>C104 · When practice restarts</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f3f2ec;color:#183934;font:15px/1.45 system-ui,sans-serif}
+main{max-width:1100px;margin:auto;padding:24px}
+header{padding:8px 0 16px}
+small,label,th{font-size:12px;font-weight:650;color:#455e5a}
+header small{color:#216657;letter-spacing:2px}
+h1{font:normal clamp(30px,5vw,48px)/1.1 Georgia,serif;letter-spacing:-.025em;margin:7px 0 12px}
+h2{font-size:19px;margin:0 0 7px}
+p{font-size:14px;color:#385550;max-width:96ch;margin:6px 0}
+section{border-radius:12px;border:1px solid #d9e2dc;background:white;padding:18px;margin:0 0 14px}
+.controls,.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:0 0 14px}
+select{display:block;background:white;color:inherit;width:100%;border:1px solid #abc2b8;border-radius:7px;margin:3px 0 0;padding:7px;font:500 14px system-ui;cursor:pointer}
+select:disabled{background:#f5f5f4;color:#5a6966;cursor:default}
+.cards{margin:12px 0}
+.cards div{padding:12px;border-radius:8px;background:#edf2f0}
+.cards b{font:500 31px/1.25 Georgia,serif;display:block;font-variant-numeric:lining-nums}
+.cards small{display:block}
+.cards .pos,.pos{background:#fbe6dc;color:#862d14}
+.cards .neg,.neg{background:#def2ea;color:#114f41}
+.scroll{overflow:auto}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;margin:12px 0 7px}
+td,th{padding:7px;text-align:right;white-space:nowrap;border-bottom:1px solid #dfe5e1}
+td:first-child,th:first-child{padding-left:2px;text-align:left;font-weight:600}
+td:last-child,th:last-child{padding-right:3px}
+#open tr:nth-child(2) td,#open tr:nth-child(4) td{border-top:2px solid #bacdc4}
+#open td:nth-child(2),#open th:nth-child(2){text-align:left}
+.hint{font-size:13px;color:#526660}
+#layouts{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-top:12px}
+button{font:inherit;cursor:pointer;color:inherit;background:#f0f4f2;border:1px solid #d0deda;border-radius:7px}
+#layouts button{padding:7px 0;font-size:13px}
+#layouts b{display:block;font-size:17px;font-weight:650}
+button[aria-pressed=true],button:hover{outline:2px solid #145c4d;outline-offset:-2px}
+#scene{width:100%;accent-color:#1e6a57;cursor:pointer}
+#buttons{display:flex;gap:6px;flex-wrap:wrap}
+#buttons button{padding:5px 9px;font-size:13px}
+#track{display:grid;grid-template-columns:72px minmax(0,1fr);align-items:center;gap:5px;margin-top:10px}
+#track b{font-size:13px}
+#track svg{width:100%;height:28px;display:block;border-radius:4px;overflow:hidden}
+.keys{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;margin:12px 0}
+.keys i{display:inline-block;height:10px;width:10px;border-radius:2px;margin-right:5px}
+#moment,#gap,#case{font-weight:650;color:#21544c}
+@media(max-width:760px){main{padding:11px}section{padding:12px}.controls,.cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}td,th{padding:5px}#layouts{grid-template-columns:repeat(4,minmax(0,1fr))}.cards div{padding:9px}}
+@media(max-width:400px){select{font-size:13px;padding:6px 2px}.cards b{font-size:26px}}
+</style>
+<main>
+<header><small>C104 · CONTINUAL LEARNING</small>
+<h1>What changes when practice restarts?</h1>
+<p>A sender can refuse a saved rule A and learn immediately, or restore A and wait for the next alarm. It can begin either way with A’s inputs or with the inputs of the rule B it just replaced. Check which difference costs more mistakes.</p>
+</header>
+<section>
+<div class="controls">
+<label>Challenge<select id="task"><option>Mixed</option><option>Fresh</option><option>Novel</option></select></label>
+<label>Change policy for<select id="scope"><option value="joint">Both senders</option><option value="single">One sender</option></select></label>
+<label>Layout<select id="seed"></select></label>
+<label>New rule at<select id="sender"></select></label>
+</div>
+<h2>Two ways to account for the gap</h2>
+<p id="case"></p>
+<p id="gap"></p>
+<div class="cards" id="effects"></div>
+<p class="hint" id="formula"></p>
+<p class="hint">Each value counts affected upper mistakes on that sender. A positive input effect favors A over B. A positive timing effect favors restoring first. On Novel, changing both senders may move their opening times. Select one sender for the matched input comparison.</p>
+</section>
+<section>
+<h2 id="who"></h2>
+<p id="context"></p>
+<div class="scroll"><table>
+<thead><tr><th>Method</th><th>Seed pair</th><th>Alarm</th><th>Decision</th><th>Open</th><th>Steps</th><th>Before</th><th>First 128</th><th>Rest</th><th>Live</th><th>Test</th></tr></thead>
+<tbody id="open"></tbody>
+</table></div>
+<p class="hint">CheckA and CheckB reject on any mismatch during four usable checks. Blind and BlindB always restore. Blind starts practice on A. Original Recall uses the pair deployed when practice opens. Steps count paid practice scenes. Errors cover waiting through opening, the first 128 attempts, then all remaining scenes. Decisions take effect next scene.</p>
+<div id="track"></div>
+<div class="keys"><span><i style="background:#eadcb7"></i>Checking</span><span><i style="background:#b2d9cb"></i>Practice</span><span><i style="background:#be4d21"></i>Upper miss</span><span><i style="background:#163d35"></i>Selected scene</span></div>
+<div id="buttons"><button id="change">Change</button><button id="choice">Recall decision</button><button id="later">Blind opening</button><button id="last">End</button></div>
+<label for="scene"><p id="moment"></p></label>
+<input type="range" id="scene" min="1" max="1280" step="1">
+</section>
+<section>
+<h2>Across layouts</h2>
+<p id="caption"></p>
+<div id="layouts"></div>
+<div class="scroll"><table>
+<thead><tr><th>Group</th><th>Senders</th><th>Recall</th><th>CheckA</th><th>CheckB</th><th>Blind</th><th>BlindB</th></tr></thead>
+<tbody id="groups"></tbody></table></div>
+<p class="hint">Totals include false matches. The table below uses only new rules that Recall rejected. On these rules Recall and CheckB agree in Mixed and Fresh. Add either input and timing path to obtain the original gap.</p>
+<div class="scroll"><table>
+<thead><tr><th>Walk</th><th>Group</th><th>Rejected</th><th>Gap</th><th>Inputs now</th><th>Timing at A</th><th>Timing at B</th><th>Inputs later</th></tr></thead>
+<tbody id="paths"></tbody></table></div>
+<p id="verdict"></p>
+</section>
+</main>
+<script>
+const DATA=@DATA@;
+const REPORTS=@REPORTS@;
+const el=id=>document.getElementById(id),ids=Object.keys(DATA.layouts)
+const arms=['Recall','CheckA','CheckB','Blind','BlindB'],keys=['early','atA','atB','late']
+const row=vals=>'<tr>'+vals.map(v=>'<td>'+v+'</td>').join('')+'</tr>'
+const sign=n=>n>0?'+'+n:String(n),tone=n=>n>0?'pos':n<0?'neg':''
+const pair=arr=>arr.map(i=>i+1).join(' + ')
+const desc={Mixed:'One old rule returns. The other is new.',Fresh:'Same changes and onset as Mixed on an independent walk.',Novel:'Both replacements are new.'}
+const labels=['Inputs now','Timing at A','Timing at B','Inputs later']
+function method(a,j){
+ return el('scope').value==='single'&&a!=='Blind'&&a!=='Recall'?a+'@'+j:a
+}
+function setup(){
+ const s=el('seed').value,k=el('task').value,d=DATA.layouts[s],j=+el('sender').value
+ const c=arms.map(a=>d.metrics[k][method(a,j)].cells[j])
+ return {s,k,d,j,c}
+}
+function moment(){
+ const {s,k,d,j,c}=setup()
+ const n=+el('scene').value,left=(j+6)%8
+ const misses=arms.map(a=>REPORTS[s][k][method(a,j)])
+ const loss=(t,i)=>Number(t[8*i+j]==='0')+Number(t[8*i+left]==='0')
+ el('moment').textContent='Scene '+n+' · Upper misses · '+arms.map((a,i)=>a+' '+loss(misses[i],n-1)).join(' · ')
+ el('track').innerHTML=arms.map((a,i)=>{
+   const h=c[i],e=h.events[0],p=h.phase
+   const rect=(x,w,fill,y=0,height=28)=>'<rect x="'+x+'" width="'+w+'" y="'+y+'" height="'+height+'" fill="'+fill+'"/>'
+   let svg=rect(0,1280,'#f0f2ee')+rect(e.wake,e.paid,'#eadcb7')+rect(p.opened,(p.stop||1280)-p.opened,'#b2d9cb')
+   for(let v=d.switch-1;v<1280;v++){const bad=loss(misses[i],v);if(bad)svg+=rect(v,1,'#be4d21',28-10*bad,10*bad)}
+   svg+=rect(n-1,2,'#163d35')
+   return '<b>'+a+'</b><svg viewBox="0 0 1280 28" preserveAspectRatio="none" role="img" aria-label="'+a+' errors over 1280 scenes">'+svg+'</svg>'
+ }).join('')
+}
+function render(){
+ const k=el('task').value,d=DATA.layouts[el('seed').value],jSaved=+el('sender').value
+ el('scope').disabled=k!=='Novel'
+ if(k!=='Novel')el('scope').value='joint'
+ const q=d.cases[k]
+ el('sender').innerHTML=q.novel.map(j=>'<option value="'+j+'">L'+(j+1)+'</option>').join('')
+ if(q.novel.includes(jSaved))el('sender').value=jSaved
+ const {s,j,c}=setup(),[original,ca,cb,blind,bb]=c
+ const gap=original.live-blind.live,seedGap=cb.live-original.live
+ const effects=[cb.live-ca.live,ca.live-blind.live,cb.live-bb.live,bb.live-blind.live]
+ el('case').textContent=desc[k]+' The evaluator changes the rules at scene '+d.switch+'.'
+ el('gap').textContent='Original Recall minus Blind · '+sign(gap)+' errors. CheckB minus Blind · '+sign(gap+seedGap)+'.'
+ el('effects').innerHTML=effects.map((value,i)=>'<div class="'+tone(value)+'"><small>'+labels[i]+'</small><b>'+sign(value)+'</b></div>').join('')
+ el('formula').textContent='Through CheckA · '+sign(effects[0])+' plus '+sign(effects[1])+' = '+sign(gap+seedGap)+'. Through BlindB · '+sign(effects[2])+' plus '+sign(effects[3])+' = '+sign(gap+seedGap)+'.'
+ el('who').textContent='Layout '+s+' · L'+(j+1)+' needs inputs '+pair(q.pairs[j])
+ const event=original.events[0]
+ el('context').textContent='Recall '+(event.restore?'restored the wrong rule':'rejected the saved rule')+' after '+event.matches+' of 4 matches. It waited '+event.paid+' scenes for usable checks.'
+ el('open').innerHTML=arms.map((a,i)=>{
+    const z=c[i],p=z.phase,e=z.events[0]
+    return row([a,pair(p.origin),e.wake,e.decision,p.opened,z.active,p.before,p.early,p.rest+p.after,z.live,z.test])
+ }).join('')
+ for(const [id,t] of [['change',d.switch],['choice',event.decision],['later',blind.phase.opened],['last',1280]]){
+    el(id).onclick=()=>{el('scene').value=t;moment()}
+ }
+ el('scene').value=event.decision
+ moment()
+ el('caption').textContent='Select a layout. Each button shows Recall minus Blind on all new rules in '+k+'.'
+ const sums=ids.map(id=>{
+    const item=DATA.layouts[id],cells=item.cases[k].novel
+    return arms.map(a=>cells.reduce((n,v)=>n+item.metrics[k][method(a,v)].cells[v].live,0))
+ })
+ el('layouts').innerHTML=ids.map((id,i)=>{
+   const diff=sums[i][0]-sums[i][3]
+   return '<button type="button" data-id="'+id+'" aria-pressed="'+(id===s)+'" class="'+tone(diff)+'">'+id+'<b>'+sign(diff)+'</b></button>'
+ }).join('')
+ el('groups').innerHTML=[['Earlier',sums.slice(0,12)],['Later',sums.slice(12)],['All',sums]].map(([g,values])=>
+   row([g,values.length*q.novel.length,...arms.map((_,i)=>values.reduce((t,r)=>t+r[i],0))])).join('')
+}
+el('seed').innerHTML=ids.map(s=>'<option>'+s+'</option>').join('')
+el('paths').innerHTML=['Mixed','Fresh'].map(k=>['earlier','later'].map(g=>{
+ const z=DATA.decision[k][g]
+ return row([k,g,z.n,sign(z.gap),...keys.map(key=>sign(z.contrasts[key][0]))])
+}).join('')).join('')
+el('verdict').textContent='Dominant contribution on Mixed · '+DATA.decision.dominant+'. Consistent choice of inputs · '+DATA.decision.inputs+'. Consistent choice of timing · '+DATA.decision.timing+'.'
+el('layouts').onclick=e=>{
+ const b=e.target.closest('button')
+ if(b){el('seed').value=b.dataset.id;render();el('layouts').querySelector('[aria-pressed=true]').focus()}
+}
+for(const select of document.querySelectorAll('select'))select.addEventListener('change',render)
+el('scene').addEventListener('input',moment)
+render()
+</script>
+</html>

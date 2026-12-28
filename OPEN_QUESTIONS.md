@@ -237,6 +237,10 @@ happens when a new rule first resembles an old one?
 On new rules, rejecting more wrong memories seldom beat
 blind restoration. Can we isolate the effect of when practice
 begins by keeping its initial pair fixed after false recall?
+[C104](column/00104-fixed-start/README.md) found a large effect at
+both fixed pairs, reversing direction on a fresh walk. Does
+releasing after enough distinct evidence reduce sensitivity
+to the starting scene?
 
 [Learned connections protocol](REUSABLE_PREDICTORS.md#3-learned-connections)
 

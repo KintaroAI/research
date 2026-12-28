@@ -1,6 +1,6 @@
 # Column
 
-Latest check (2026-12-28) · c/00103 · Complete. Waiting resolved a known forced tie. On 192 fresh layouts only one sender needed extra time and its guess was right. The lead over local Direct at 640 failed to repeat.
+Latest check (2026-12-28) · c/00104 · Complete. Relearning earlier cost 1,012–1,504 additional errors with the starting inputs fixed. Repeating on a fresh walk saved 1,048–1,716. Neither timing policy generalized.
 Self-organizing competitive categorization cell — a cortical minicolumn model.
 
 ## Repository Structure
@@ -19,7 +19,7 @@ make test               # legacy import smoke test only, see below
 ```
 
 The legacy `dev/Makefile` flattens its Python assertions into a comment.
-For C32 through C103 run `make test verify` in the experiment directory. The
+For C32 through C104 run `make test verify` in the experiment directory. The
 dedicated tests and archive checks run independently of the legacy recipe.
 
 ## Conventions

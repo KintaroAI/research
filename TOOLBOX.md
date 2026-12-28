@@ -1033,6 +1033,16 @@ queries cost 24,720 edge transmissions versus 1,146,880
 for always forwarding.
 [Check each choice](/home/user/data/research/column/exp_00100/001_rule_return/comparison.html).
 
+**Cross initial inputs with the start of practice** [C104].
+For C100’s mixed changes, keeping the same initial pair still
+left 1,012 or 1,504 extra mistakes when a rejected memory
+opened practice sooner. A fresh walk through those layouts
+reversed the result. Earlier practice saved 1,716 or 1,048.
+The decision also changes which reference and later examples
+the learner sees. Changing both neighbors together can change
+the feedback. Do not choose a timing policy on one walk.
+[Compare the error histories](/home/user/data/research/column/exp_00104/001_fixed_start/comparison.html).
+
 ### Sharing computations by counting requests
 
 **Ask which pairs other readers could reuse** [C86]. Start both
@@ -2875,14 +2885,14 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-28 the toolbox links all **743 numbered reports**. The 198 recent records include replications,
+As of 2026-12-28 the toolbox links all **744 numbered reports**. The 199 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
 | Series | Reports | December 27–28 additions | Numbering |
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
-| Columns | 103 | [C17]–[C103] | Includes the earlier [C1]–[C16] baselines |
+| Columns | 104 | [C17]–[C104] | Includes the earlier [C1]–[C16] baselines |
 | LLM fundamentals | 122 | [F22]–[F121] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 484 | [V482]–[V485] | Skips 00048 |
 
@@ -3030,6 +3040,7 @@ Run `./research check` after editing.
 [C101]: column/00101-unique-rule/README.md
 [C102]: column/00102-rival-messages/README.md
 [C103]: column/00103-wait-for-evidence/README.md
+[C104]: column/00104-fixed-start/README.md
 
 [F1]: llm-fundamentals/00001-karpathy-gpt-local/README.md
 [F2]: llm-fundamentals/00002-llama2c-shakespeare/README.md

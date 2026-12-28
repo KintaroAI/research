@@ -1,6 +1,6 @@
 # column
 
-**Current · 2026-12-28** · [c/00103](00103-wait-for-evidence/README.md) · Complete. Waiting resolved a known forced tie. On 192 fresh layouts only one sender needed extra time and its guess was right. The lead over local Direct at 640 failed to repeat.
+**Current · 2026-12-28** · [c/00104](00104-fixed-start/README.md) · Complete. Relearning earlier cost 1,012–1,504 additional errors with the starting inputs fixed. Repeating on a fresh walk saved 1,048–1,716. Neither timing policy generalized.
 Self-organizing competitive categorization cell — a cortical minicolumn model.
 
 ## What
@@ -344,6 +344,7 @@ Pure CPU, PyTorch. ~5,000 steps/s for instantaneous and streaming.
 | [00101](00101-unique-rule/README.md) | When should a sender start serving its readers? | Complete · Releasing on evidence beat all seven rotations of the same waits. It beat locally starting Direct on frozen tests only at scene 640. One deadline forced a tie. |
 | [00102](00102-rival-messages/README.md) | Can the old answer identify whose messages are useful? | Complete · The joint check recovered 960/960 at equal search cost. Across all readers refusing ambiguity prevented 256 wrong additions but increased error from 11.25% to 11.40%. |
 | [00103](00103-wait-for-evidence/README.md) | Should a tied sender keep learning? | Complete · At 768 and 896 scenes both fresh groups favored Wait on frozen tests. Local made fewer live errors on all 192. Extra time cost 45 live errors with no final benefit on fresh cases. |
+| [00104](00104-fixed-start/README.md) | Did the starting inputs or the start time change relearning? | Complete · The effect of when practice began reversed on a fresh walk. Changing decisions for both senders also altered their feedback. No recommendation on practice timing. |
 
 ## Repository structure
 

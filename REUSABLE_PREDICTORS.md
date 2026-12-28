@@ -28,13 +28,13 @@ wrong additions. Check four distinct signal histories on
 fresh walks and measure both accuracy and recovery.
 [Inspect the rivals](/home/user/data/research/column/exp_00102/001_rival_messages/comparison.html).
 
-[C98](column/00098-reopen-practice/README.md) localized all
-140 hidden rule changes. [C100](column/00100-rule-return/README.md)
-restored 56/56 returns, cutting live errors from 14,422 to
-466. Avoiding 23 wrong recalls cost 1,148 extra errors on
-new rules in mixed changes. Test keeping the starting pair
-for practice fixed after false recall.
-[Inspect remembered rules](/home/user/data/research/column/exp_00100/001_rule_return/comparison.html).
+[C100](column/00100-rule-return/README.md) restored 56/56
+returns. On new replacements, rejecting a wrong memory
+sometimes cost errors. [C104](column/00104-fixed-start/README.md)
+isolated practice timing. Its effect reversed on a fresh walk.
+Keep the memory and compare release on distinct evidence
+across walks before choosing a delay.
+[Compare practice histories](/home/user/data/research/column/exp_00104/001_fixed_start/comparison.html).
 
 [C103](column/00103-wait-for-evidence/README.md) removed
 [C101's forced tie](column/00101-unique-rule/README.md).

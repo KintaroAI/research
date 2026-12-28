@@ -973,3 +973,11 @@ ordinary updates to a reversal specialist, enough for losses
 of 0.119–0.155 bits per character. Winner sent none. Keep
 competition as the first control on real writing styles.
 This result supplied the split and used a sharp exception.
+
+## Keep practice timing open on returning rules
+
+**28 December 2026.** [C104](column/00104-fixed-start/README.md)
+retained most of C100's observed timing penalty at either
+starting pair. The sign reversed on a fresh walk with the
+same layouts. Do not choose a fixed delay from this result.
+Retest timing decisions on independent walks.
