@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>C67 · When does the receiver switch?</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.5 system-ui,sans-serif;color:#142f45;background:#f1f5f3}
+main{max-width:1024px;margin:auto;padding:28px 3%}
+h1,h2,p{margin:0 0 .5em}
+h1{font:600 clamp(2rem,5vw,3.1rem)/1.1 Georgia,serif;letter-spacing:-.035em}
+h2{font-size:1.24rem;margin-top:1.2em}
+p{max-width:83ch}
+.small,footer,label,th{font-size:14px;color:#415b6c}
+.kicker{letter-spacing:.13em;text-transform:uppercase;font-weight:700;font-size:13px;color:#155f51}
+.filters,.pair{display:grid;gap:12px;grid-template-columns:repeat(6,minmax(0,1fr));margin:1em 0}
+.pair{grid-template-columns:1fr 1fr}
+select,button{display:block;font:inherit;font-size:15px;color:#142f45;background:#fff;border:1px solid #769792;
+border-radius:6px;padding:.5em;cursor:pointer}
+select{width:100%;margin-top:.3em}
+section{background:white;border:1px solid #d5dbdc;border-radius:12px;padding:16px;min-width:0}
+canvas{width:100%;height:36px;display:block;image-rendering:pixelated;border-radius:4px}
+.legend{display:flex;gap:16px;align-items:center;flex-wrap:wrap;font-size:14px}
+.key{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:5px}
+.accent{padding:.55em .75em;border-left:4px solid #136a59;background:#def1eb}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{text-align:right;padding:.5em;border-bottom:1px solid #d4dedd}
+th:first-child,td:first-child{text-align:left}
+tr:last-child td{border:0}
+button{padding:.25em .5em;font-weight:600;border-color:#aec2c8}
+tr.selected{background:#e6f4ef}
+footer{margin:1.2em 0}
+@media(max-width:820px){.filters{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:700px){
+.filters{grid-template-columns:1fr 1fr}
+.pair{grid-template-columns:1fr}
+section{padding:9px}
+table,th,button{font-size:12px}
+td,th{padding:.5em .14em}
+button{padding:.25em}
+}
+</style>
+<main>
+<p class="kicker">Column 67 &nbsp; / &nbsp; One challenger</p>
+<h1>When does the receiver switch?</h1>
+<p>Count checks the least used challenger. Wait checks the one that has waited longest.
+Local uses Wait only when every pair is demoted for accumulated contradictions.
+All three keep the same connections and check two pairs per scene after wiring.</p>
+<div class="filters">
+<label>Seed<select id="seed"></select></label>
+<label>Practice<select id="span"><option>Long</option><option>Short</option></select></label>
+<label>Inputs<select id="mode"><option value="visible">Visible</option><option value="hidden">Hidden</option></select></label>
+<label>Reports<select id="feedback"><option value="flips">Six flips</option><option value="clean">Clean</option></select></label>
+<label>Method<select id="arm"></select></label>
+<label>Receiver<select id="receiver"></select></label>
+</div>
+<p class="small">Observation errors continue through 384 in Long and through 128 in Short. Copies separate at 385.
+Seeds 6701–6704 are fresh.</p>
+<h2>Local on the selected receiver</h2>
+<section>
+<div class="legend"><span><i class="key" style="background:#ae5415"></i>Count</span><span><i class="key" style="background:#0b705e"></i>Wait</span><span>Dark means the rules proposed different pairs.</span></div>
+<div class="pair">
+<div><p><b>Practice · 129–384</b></p><canvas id="practice" width="512" height="24"></canvas><p id="pstat" class="small"></p></div>
+<div><p><b>Live · 385–640</b></p><canvas id="live" width="512" height="24"></canvas><p id="lstat" class="small"></p></div>
+</div>
+<p id="note" aria-live="polite" class="accent"></p>
+<p class="small">One stripe per scene, in time order. The light shades mean both rules would have checked the same pair
+given Local’s history. Only the chosen challenger receives feedback.</p>
+</section>
+<h2>Errors and transitions for this receiver</h2>
+<p class="small">Practice, live and the final fair test each cover 256 answers. Exits count losses of an exact original AND leader.
+Returns count those followed by another exact lead before or at the end.</p>
+<section>
+<table><thead><tr><th>Schedule</th><th>Practice</th><th>Live</th><th>Fair</th><th>Exits</th><th>Returns</th></tr></thead>
+<tbody id="individual"></tbody></table>
+</section>
+<h2>All eight receivers</h2>
+<p class="small">Errors in Count / Wait / Local order. Live and final fair cover 2,048 answers.
+Lifetime covers 5,120 training answers. Select a method to inspect it above.</p>
+<section><table><thead><tr><th>Method</th><th>Live</th><th>Fair</th><th>Lifetime</th></tr></thead>
+<tbody id="all"></tbody></table></section>
+<footer>Adjusted scores association within high and low activity. Raw pools both groups. Fixed samples four inputs.
+Shuffled borrows another receiver’s Adjusted list. Open and Wide keep all pairs. Wide uses extra checks through 128.
+The fair test uses fresh independent inputs with copies separate and no background rhythm.</footer>
+</main>
+<script>
+const report = __SUMMARY__
+const el = id => document.getElementById(id)
+const arms = ['Adjusted','Raw','Fixed','Shuffled','Open','Wide']
+const schedules = ['Count','Wait','Local']
+const colors={C:'#ae5415',c:'#f5ccaf',W:'#0b705e',w:'#95d4c4'}
+for(const seed of new Set(Object.keys(report.cases).map(k=>k.split('-')[0]))) el('seed').add(new Option(seed,seed))
+for(const arm of arms) el('arm').add(new Option(arm,arm))
+for(let j=0;j<8;j++) el('receiver').add(new Option(j+1,j))
+function strip(id,target,code){
+ const ctx=el(id).getContext('2d')
+ for(let i=0;i<code.length;i++){
+   ctx.fillStyle=colors[code[i]]
+   ctx.fillRect(i*2,0,2,24)
+ }
+ const wait=(code.match(/[wW]/g)||[]).length, distinct=(code.match(/W/g)||[]).length
+ const max=Math.max(0,...(code.match(/[Ww]+/g)||[]).map(s=>s.length))
+ el(target).textContent='Wait on '+wait+' of 256 · changed the Count choice on '+distinct+' · longest Wait run here '+max
+}
+function render(){
+ const key=['seed','mode','feedback'].map(x=>el(x).value).join('-')+'-2'
+ const item=report.cases[key][el('span').value]
+ const arm=el('arm').value, j=Number(el('receiver').value)
+ const d=item.Local.details[arm][j]
+ strip('practice','pstat',d.branches.slice(0,256))
+ strip('live','lstat',d.branches.slice(256))
+ el('note').textContent=['Count','Wait'].map(a=>d['first_'+a]===null?
+   'Local matched '+a+' throughout.':'Local first differed from '+a+' at scene '+d['first_'+a]+'.').join(' ')
+ el('individual').innerHTML=schedules.map(m=>{
+   const v=item[m].details[arm][j], r=item[m].summary
+   const data=[m,v.errors.slice(0,8).reduce((a,b)=>a+b,0),r.stats[arm].receivers[j].errors,r.fair[arm][j],
+      v.exits?v.exits.length:'—',v.exits?v.exits.filter(e=>e.back!==null).length:'—']
+   return '<tr>'+data.map(val=>'<td>'+val+'</td>').join('')+'</tr>'
+ }).join('')
+ el('all').innerHTML=arms.map(a=>{
+   const data=schedules.map(m=>item[m].summary.stats[a])
+   const fields=[x=>x.broken.errors,x=>x.probes.after.broken_fair.errors,
+      x=>x.calibration.errors+x.acquire.errors+x.broken.errors]
+   return '<tr class="'+(a===arm?'selected':'')+'"><td><button>'+a+'</button></td>'+
+     fields.map(f=>'<td>'+data.map(f).join(' / ')+'</td>').join('')+'</tr>'
+ }).join('')
+ el('all').querySelectorAll('button').forEach(b=>b.onclick=()=>{el('arm').value=b.textContent;render()})
+}
+el('seed').value='3202'
+el('receiver').value='7'
+document.querySelectorAll('select').forEach(s=>s.addEventListener('change',render))
+render()
+</script>
+</html>
