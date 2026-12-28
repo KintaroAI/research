@@ -26,12 +26,13 @@ alone admitted 1,167 wrong connections. Try giving distractors
 their own second grouping. Walks still missed coverage.
 [Inspect distractors](/home/user/data/research/column/exp_00097/001_distracting_wires/comparison.html).
 
-[C95](column/00095-second-check/README.md) froze all 224
-lower rules correctly under trained upper readers. [C98](column/00098-reopen-practice/README.md)
-asked neighboring readers to locate errors. All 140 changes
-recovered while 756 unaffected cells stayed frozen. Test
-remembering a displaced rule and restoring it on return.
-[Inspect the alarms](/home/user/data/research/column/exp_00098/001_reopen_practice/comparison.html).
+[C98](column/00098-reopen-practice/README.md) localized all
+140 hidden rule changes. [C100](column/00100-rule-return/README.md)
+restored 56/56 returns, cutting live errors from 14,422 to
+466. Avoiding 23 wrong recalls cost 1,148 extra errors on
+new rules in mixed changes. Test keeping the starting pair
+for practice fixed after false recall.
+[Inspect remembered rules](/home/user/data/research/column/exp_00100/001_rule_return/comparison.html).
 
 [C90](column/00090-hidden-logic/README.md) made grouping
 matter with nonlinear hidden rules. [C93](column/00093-ready-pairs/README.md)

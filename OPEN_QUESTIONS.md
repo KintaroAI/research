@@ -228,6 +228,10 @@ practice after all rules have frozen?
 change in 140 opportunities while preserving all unaffected
 cells. Can a previous rule return without relearning? What
 happens when a new rule first resembles an old one?
+[C100](column/00100-rule-return/README.md) restored 56/56 returns.
+On new rules, rejecting more wrong memories seldom beat
+blind restoration. Can we isolate the effect of when practice
+begins by keeping its initial pair fixed after false recall?
 
 [Learned connections protocol](REUSABLE_PREDICTORS.md#3-learned-connections)
 

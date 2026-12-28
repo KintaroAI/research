@@ -929,3 +929,12 @@ borrowed one bit after all routes contradicted practice. Early
 access was stronger. Random borrowing and a redundant bit also
 helped, but less. Keep both controls. A useful next step is
 learning to identify crossing signals without supplied addresses.
+
+## Keep one local memory for returns and score the next practice
+
+**28 December 2026.** [C100](column/00100-rule-return/README.md)
+cut live errors from 14,422 to 466 on returns. Queries on
+demand preserved C98's alarms at far lower communication cost
+with synchronous replies. On fresh rules only one comparison
+of four passed. Evaluate future checks on subsequent live
+errors as well as incorrect restorations.

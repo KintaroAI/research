@@ -1,6 +1,6 @@
 # Column
 
-Latest check (2026-12-28) · c/00099 · Complete. Borrowing a neighboring bit when every route conflicted reduced error from 35.02% to 24.46% on missing groupings. Random borrowing reached 29.49%. Asking from the start reached 8.85%.
+Latest check (2026-12-28) · c/00100 · Complete. A local saved rule restored all 56 returns and cut live errors from 14,422 to 466. Rejecting 51 of 56 wrong restorations did not reliably help on fresh rules.
 Self-organizing competitive categorization cell — a cortical minicolumn model.
 
 ## Repository Structure
@@ -19,7 +19,7 @@ make test               # legacy import smoke test only, see below
 ```
 
 The legacy `dev/Makefile` flattens its Python assertions into a comment.
-For C32 through C99 run `make test verify` in the experiment directory. The
+For C32 through C100 run `make test verify` in the experiment directory. The
 dedicated tests and archive checks run independently of the legacy recipe.
 
 ## Conventions

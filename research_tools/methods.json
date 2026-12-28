@@ -1189,11 +1189,13 @@
       "second check",
       "targeting a rival",
       "reopen practice",
-      "localize changes"
+      "localize changes",
+      "rule return",
+      "recall by four checks"
     ],
-    "inputs": "Frozen learned XOR readers on four-cell cycles, a dense correctness report on each upper answer, and a walk with one changing raw bit. Reset all lower learners. C85 also permits two or four simultaneous flips. Keep the previous input and initial pattern. C87 withholds the vote when just one reader changes. Continue updating the preceding pattern and paying for both checks. C89 requires two local leads of at least four, one over the competing rule and one between the second and third inputs. In C92 allow an already retained pair to qualify even when another leads. C95 reserves one of two checks for an under-tested pair with sufficient input margin. C98 uses both subscribed XOR reader errors and two neighboring reader reports around learned four-cycles.",
-    "outputs": "A local relative rule with a freely chosen sign. Exchange signs using the first reader answers and check each edge. Accept either common orientation per component. Score five functions up to sign against local changes. Read their minimizing consensus and align signs immediately. Freeze a qualified table and release practice, tracking wrong stops and continuing read costs. Keep testing the leader as well, then reassess the reservation after 128 scenes. Reopen when both direct readers err and both others succeed. Anchor the new table to the complement of the just-sent bit.",
-    "evidence": "C84 Change learned all 32 relative rules by scene 384 versus 23 by 1,024 for ordinary ranking. Two rounds of sign exchange reduced errors from 8,192 to zero on 16,384 upper tests. C85 two flips reduced frozen errors from 8,208 to 2,266 with direct fits. A cumulative fit on one-flip walks learned faster. C87 Agree recovered 48/48 rules at two flips and 47/48 at four. At four flips All recovered 18 and matched random withholding four. C89 saved 19–23% of all pair evaluations. All 188 early freezes were correct versus 26 errors after shuffling the same times. C92 corrected six wrong leaders immediately. One saved 506 upper errors on replays. At four flips it saved 1,024 active scenes across twelve layouts. C95 froze 224/224 correctly. At equal work 223 rules were correct versus 183 with ordinary checks and 163 with random reservation. Fresh upper errors fell from 1,532 to zero. C98 recovered all 140 changes and left 756 unaffected cells frozen. With opposite changes it prevented 153 false starts and 9,214 test errors against direct reports alone.",
+    "inputs": "Frozen learned XOR readers on four-cell cycles, a dense correctness report on each upper answer, and a walk with one changing raw bit. Reset all lower learners. C85 also permits two or four simultaneous flips. Keep the previous input and initial pattern. C87 withholds the vote when just one reader changes. Continue updating the preceding pattern and paying for both checks. C89 requires two local leads of at least four, one over the competing rule and one between the second and third inputs. In C92 allow an already retained pair to qualify even when another leads. C95 reserves one of two checks for an under-tested pair with sufficient input margin. C98 uses both subscribed XOR reader errors and two neighboring reader reports around learned four-cycles. C100 stores the departing pair, table and sign. Ask for the two additional reader outcomes only on two direct failures.",
+    "outputs": "A local relative rule with a freely chosen sign. Exchange signs using the first reader answers and check each edge. Accept either common orientation per component. Score five functions up to sign against local changes. Read their minimizing consensus and align signs immediately. Freeze a qualified table and release practice, tracking wrong stops and continuing read costs. Keep testing the leader as well, then reassess the reservation after 128 scenes. Reopen when both direct readers err and both others succeed. Anchor the new table to the complement of the just-sent bit. Restore a candidate after four accepted matches. Consume the slot on restoration.",
+    "evidence": "C84 Change learned all 32 relative rules by scene 384 versus 23 by 1,024 for ordinary ranking. Two rounds of sign exchange reduced errors from 8,192 to zero on 16,384 upper tests. C85 two flips reduced frozen errors from 8,208 to 2,266 with direct fits. A cumulative fit on one-flip walks learned faster. C87 Agree recovered 48/48 rules at two flips and 47/48 at four. At four flips All recovered 18 and matched random withholding four. C89 saved 19–23% of all pair evaluations. All 188 early freezes were correct versus 26 errors after shuffling the same times. C92 corrected six wrong leaders immediately. One saved 506 upper errors on replays. At four flips it saved 1,024 active scenes across twelve layouts. C95 froze 224/224 correctly. At equal work 223 rules were correct versus 183 with ordinary checks and 163 with random reservation. Fresh upper errors fell from 1,532 to zero. C98 recovered all 140 changes and left 756 unaffected cells frozen. With opposite changes it prevented 153 false starts and 9,214 test errors against direct reports alone. C100 restored all 56 returns. Median release took 8.5 scenes versus 386.5 relearning. Blind tied there. Queries saved 98% of extra transmissions on the C98 replay.",
     "limits": "Only the new lower assignments have no direct labels. The initial upper interface is given. A single wrong toggle can corrupt later signs.",
     "code": [
       "column/dev/relative_messages.py:train",
@@ -1222,7 +1224,11 @@
       "column/dev/reopen_practice.py:alarm",
       "column/dev/reopen_practice.py:train",
       "column/dev/reopen_practice.py:carry",
-      "column/dev/reopen_practice.py:score"
+      "column/dev/reopen_practice.py:score",
+      "column/dev/rule_return.py:feedback",
+      "column/dev/rule_return.py:train",
+      "column/dev/rule_return.py:replay",
+      "column/dev/rule_return.py:score"
     ],
     "negative": {
       "C84": "Shuffling scenes gave zero learned rules. Practice cost 32,768 upper correctness reports and 16,358 live errors before agreement.",
@@ -1231,13 +1237,14 @@
       "C89": "Four unfinished cells retained the right table for the top two inputs but a different pair won. Neither new four-flip layout passed absolute transfer.",
       "C92": "Five leaders recovered anyway. No transfer gain on new layouts. The four remaining failures ranked the right pair first. Three got one accepted check between them on that pair in the final 256 scenes.",
       "C95": "Only three new layouts supplied the fresh test gain. Five of 28 had more live errors. Tests reused four trained XOR networks.",
-      "C98": "Direct reports sufficed with one change per cycle. Three errors can mimic one. Monitoring cost 16 extra bits every scene. Frozen upper XOR readers and one change time per stream."
+      "C98": "Direct reports sufficed with one change per cycle. Three errors can mimic one. Monitoring cost 16 extra bits every scene. Frozen upper XOR readers and one change time per stream.",
+      "C100": "Rejecting 51/56 new rules did not reliably beat blind restoration. On mixed changes, 23 fewer false recalls cost 1,148 extra live errors on the new rules. Synchronous queries on four-cycles."
     },
     "related": {
       "learning-from-two-readers": "Contrast supervision by a reliable neighbor with evidence from synchronized changes.",
       "sharing-computations-by-counting-requests": "Discover both layers from scratch when upper connections are unavailable."
     },
-    "next": "Can a saved old rule win back its place on an unannounced return? Ask neighbors only on demand."
+    "next": "When a false recall reopens practice, keep the pre-recall starting inputs. Does the benefit from checking memories survive timing changes?"
   },
   "sharing-computations-by-counting-requests": {
     "aliases": [

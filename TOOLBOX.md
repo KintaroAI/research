@@ -1019,6 +1019,20 @@ errors can implicate an innocent sender. Monitoring cost 16
 extra bits per scene, including when nothing changed.
 [See why all four readers can fail](/home/user/data/research/column/exp_00098/001_reopen_practice/comparison.html).
 
+**Save the departing pair, table and sign** [C100]. Ask the
+two neighbors for evidence on demand. Check the old function
+against four usable bits before restoring it. All 56 returning
+cells restored correctly on first use. Median release took
+8.5 scenes against 386.5 for relearning. Blind restoration
+tied on returns. Four checks rejected 51/56 new replacements
+yet only one of four novelty comparisons passed. In mixed
+changes, avoiding 23 false recalls cost 1,148 extra errors on
+the new rules. A new starting pair and different practice
+times both matter. On C98's opposite changes, synchronous
+queries cost 24,720 edge transmissions versus 1,146,880
+for always forwarding.
+[Check each choice](/home/user/data/research/column/exp_00100/001_rule_return/comparison.html).
+
 ### Sharing computations by counting requests
 
 **Ask which pairs other readers could reuse** [C86]. Start both
@@ -2810,14 +2824,14 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-28 the toolbox links all **738 numbered reports**. The 193 recent records include replications,
+As of 2026-12-28 the toolbox links all **739 numbered reports**. The 194 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
 | Series | Reports | December 27–28 additions | Numbering |
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
-| Columns | 99 | [C17]–[C99] | Includes the earlier [C1]–[C16] baselines |
+| Columns | 100 | [C17]–[C100] | Includes the earlier [C1]–[C16] baselines |
 | LLM fundamentals | 121 | [F22]–[F120] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 484 | [V482]–[V485] | Skips 00048 |
 
@@ -2961,6 +2975,7 @@ Run `./research check` after editing.
 [C97]: column/00097-distracting-wires/README.md
 [C98]: column/00098-reopen-practice/README.md
 [C99]: column/00099-borrowed-pair/README.md
+[C100]: column/00100-rule-return/README.md
 
 [F1]: llm-fundamentals/00001-karpathy-gpt-local/README.md
 [F2]: llm-fundamentals/00002-llama2c-shakespeare/README.md

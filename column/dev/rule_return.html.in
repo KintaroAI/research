@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>C100 · Recognizing a saved rule</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f5f4ef;color:#173a3a;font:15px/1.45 system-ui,sans-serif}
+main{max-width:1100px;margin:auto;padding:20px}
+header{padding:8px 2px 16px}
+small,label,th{font-size:12px;font-weight:650;color:#435d62}
+header small{letter-spacing:2px;color:#1d6a60}
+h1{font:normal clamp(30px,5vw,47px)/1.15 Georgia,serif;letter-spacing:-.023em;margin:8px 0}
+h2{font-size:19px;margin:0 0 8px}
+p{color:#425c60;font-size:14px;max-width:96ch;margin:6px 0}
+section{min-width:0;border-radius:12px;background:#fff;border:1px solid #d9e0dc;padding:16px;margin-bottom:14px}
+.controls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:end;margin-bottom:12px}
+select{display:block;font:inherit;font-size:15px;color:inherit;cursor:pointer;background:white;border-radius:6px;border:1px solid #b0c7c2;padding:6px;width:100%;margin-top:3px}
+.scroll{overflow:auto}.muted{font-size:13px;color:#506365}
+table{width:100%;border-collapse:collapse;margin:8px 0 6px;font-variant-numeric:tabular-nums}
+td,th{border-top:1px solid #dde4e1;padding:7px;white-space:nowrap;text-align:right}
+td:first-child,th:first-child{text-align:left;padding-left:3px}
+.mark,.ready{color:#095443;background:#d6f1e6}
+.bad{color:#933809;background:#fce0d6}
+.wait{color:#68757a;background:#f3f3f0}
+.key span{display:inline-block;padding:3px 8px;margin:2px;border-radius:5px;font-size:13px}
+#scene{font-size:16px;font-weight:600}
+@media(max-width:840px){main{padding:10px}section{padding:11px}.controls{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}td,th{padding:5px}}
+#history{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px;margin:10px 0}
+#history button{font-size:13px;cursor:pointer;color:inherit;border:0;background:#e8eeea;border-radius:6px;padding:7px 4px}
+#history button[aria-pressed=true]{background:#145e55;color:white}
+#history b{display:block;font-size:22px;font-weight:550}
+#headline{font:normal 26px/1.2 Georgia,serif;margin:10px 0}
+#leaders tr:nth-child(5) td,#timing tr:nth-child(5) td{border-top:4px solid #dde4e1}
+@media(max-width:620px){#history{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.buttonLabel{font-size:12px;font-weight:600}
+#history button span{display:block;font-size:12px}
+#history button:hover{outline:2px solid #3a7971}
+#totals .mark td:nth-child(2),#timing .selected{font-weight:700}
+
+#legend{font-size:13px}
+
+#leaders td:nth-child(2),#leaders th:nth-child(2){text-align:left}
+
+.frozen{background:#e2ebf5;color:#1b4673}
+#leaders .bad,#timing .bad{background:#fce0d6;color:#933809}
+#history button[aria-pressed=true] small{color:#deedea}
+#signal{font-size:15px}
+
+#timing td:nth-child(2){font-weight:600}
+
+#groups tr:nth-child(4n+5) td{border-top:3px solid #d9e0dc}
+#groups td:nth-child(2),#groups th:nth-child(2){text-align:left}
+#impact,#verdict{font-weight:600;color:#174c44}
+#layouts{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+#layouts button{padding:9px;border:1px solid #cbdcd7;border-radius:8px;background:#f8faf9;color:#214741;cursor:pointer}
+#layouts .gain{background:#d6f1e6}
+#layouts .loss{background:#fce0d6}
+#layouts button[aria-pressed=true]{outline:2px solid #156962;outline-offset:-2px}
+#layouts b{display:block;margin-top:2px;font-size:18px}
+@media(max-width:740px){#layouts{grid-template-columns:repeat(4,minmax(0,1fr))}}
+
+#history{grid-template-columns:repeat(10,minmax(0,1fr))}
+#scene{width:100%;accent-color:#17615b}
+#when{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+#when button{cursor:pointer;background:#e6f0ee;color:#184c47;padding:8px;border:1px solid #bfd2d0;border-radius:6px}
+#answer{display:flex;gap:6px;width:100%;margin:14px 0;font-size:13px}
+#answer span{border-radius:5px;flex:1;text-align:center;padding:5px 1px}
+#answer b{display:block;margin-bottom:2px}
+#when button:hover{background:#c6e8df}
+@media(max-width:720px){#history{grid-template-columns:repeat(5,minmax(0,1fr))}#answer{font-size:11px;gap:3px}}
+#leaders td:first-child{font-weight:700}
+#leaders td:nth-child(5),#leaders td:nth-child(6){font-weight:600}
+#leaders td:nth-child(7){text-align:left}
+#layouts button{padding:7px 1px}
+#layouts b{font-size:16px}
+#history button:hover,#layouts button:hover{outline:2px solid #3a7971}
+#when {margin:12px 0}
+</style>
+<main>
+<header><small>C100 · CONTINUAL LEARNING</small>
+<h1>Has this rule come back?</h1>
+<p>Two senders have learned new rules. Each can save one old rule. A second hidden change can bring back both, one or neither. Watch the senders decide using only feedback from learned upper readers.</p>
+</header>
+<section>
+<div class="controls">
+<label>Hidden change<select id="task"><option>Stay</option><option>Return</option><option>Novel</option><option selected>Mixed</option></select></label>
+<label>Watch<select id="arm"><option>Relearn</option><option>Probe</option><option>Blind</option><option selected>Recall</option></select></label>
+<label>Layout<select id="seed"></select></label>
+</div>
+<h2 id="detail"></h2>
+<p id="signal"></p>
+<div id="when"><button id="switch">Change</button><button id="start">Wake</button><button id="decision">First decision</button><button id="next">First use</button><button id="end">Last scene</button></div>
+<label for="scene"><p id="moment"></p></label>
+<input id="scene" type="range" min="1" max="1280" step="1">
+<div id="answer"></div>
+<div class="scroll"><table>
+<thead><tr><th>Cell</th><th>Readers</th><th>Both fail</th><th>Replies</th><th>Old bit</th><th>Evidence</th><th>Action</th><th>Needed pair</th></tr></thead>
+<tbody id="leaders"></tbody></table></div>
+<p class="key"><span class="mark">Returning</span><span class="wait">New replacement</span><span class="bad">Wrong recall</span><span class="frozen">Unchanged</span></p>
+<p class="muted">Replies from both neighbors must indicate success to confirm a failure. The second read checks an old bit against evidence inferred from reader reports. A dash means no check. The learner sees no change time or target pair. Each button shows a block’s final scene and its upper error count.</p>
+<div id="history"></div>
+</section>
+<section>
+<h2>What came back?</h2>
+<p id="impact"></p>
+<div class="scroll"><table>
+<thead><tr><th>Cell</th><th>Truth</th><th>Wake</th><th>Decision</th><th>Matches</th><th>Restored</th><th>First use</th><th>Practice</th><th>Delay</th><th>Sign</th></tr></thead>
+<tbody id="timing"></tbody></table></div>
+<p class="muted">Practice counts training scenes. Delay runs from the change through the final correct release. The end sign is relative to the inherited orientation. A reversal shared by a cycle preserves every upper path.</p>
+<div class="scroll"><table>
+<thead><tr><th>Method</th><th>Checks</th><th>Practice</th><th>Queries</th><th>First 8</th><th>First 32</th><th>Live</th><th>Late</th><th>Test</th><th>Other</th><th>Paths</th></tr></thead><tbody id="totals"></tbody>
+</table></div>
+<p class="muted">Checks include the withheld scenes. One query costs two requests and two replies. Mistakes count affected upper answers after the change. Late covers the last 256 scenes. Test covers 512 fresh scenes. Other counts collateral mistakes live and on test.</p>
+<p id="caption"></p><div id="layouts"></div>
+</section>
+<section>
+<h2>Does checking before a switch help?</h2>
+<p>Relearn trains immediately. Three other methods wait for four usable checks. Probe always trains after checking. Blind always restores. Recall restores only if all four match.</p>
+<div class="scroll"><table>
+<thead><tr><th>Case</th><th>Method</th><th>Restored</th><th>False</th><th>Checks</th><th>Practice</th><th>First 32</th><th>Live</th><th>Late</th><th>Test</th></tr></thead>
+<tbody id="groups"></tbody></table></div>
+<p class="muted">Totals across all layouts. False counts incorrect restored functions, even when the first use happened to be right. Mixed uses the same substitutions and walks as the other cases.</p>
+</section>
+</main>
+<script>
+const DATA=@DATA@;
+const REPORTS=@REPORTS@;
+const el=id=>document.getElementById(id),arms=['Relearn','Probe','Blind','Recall']
+const cases=['Stay','Return','Novel','Mixed'],ids=Object.keys(DATA.layouts)
+const sum=a=>a.reduce((x,y)=>x+y,0),pair=p=>p.map(n=>n+1).join(' + ')
+const row=(values,cls='')=>'<tr class="'+cls+'">'+values.map(v=>'<td>'+v+'</td>').join('')+'</tr>'
+el('seed').innerHTML=ids.map(k=>'<option>'+k+'</option>').join('')
+const yes=x=>x?'Yes':'No',order=[0,2,4,6,1,3,5,7]
+const events=m=>m.cells.flatMap(c=>c.events)
+const total=(m,key)=>sum(m.cells.map(c=>c[key]))
+const restored=m=>events(m).filter(e=>e.restore)
+const falseCount=m=>restored(m).filter(e=>e.result!==0).length
+const kind=(q,j)=>q.returning.includes(j)?'Return':q.novel.includes(j)?'New':'Same'
+const tint=(q,j)=>q.returning.includes(j)?'mark':q.novel.includes(j)?'wait':'frozen'
+function setup(){
+ const seed=el('seed').value,k=el('task').value,a=el('arm').value
+ const d=DATA.layouts[seed],caseData=d.cases[k],m=d.metrics[k][a],text=REPORTS[seed][k][a]
+ return {d,k,a,m,seed,caseData,text}
+}
+function scene(){
+ const {d,k,a,m,seed,caseData:q,text}=setup()
+ const n=+el('scene').value,report=text.slice(8*n-8,8*n)
+ const now=n>=d.switch?q:d.cases.Stay
+ el('moment').textContent='Scene '+n+' · '+[...report].filter(v=>v==='0').length+' upper errors'
+ el('answer').innerHTML=[...report].map((v,i)=>'<span class="'+(v==='0'?'bad':'mark')+'"><b>U'+(i+1)+'</b>'+(v==='0'?'Miss':'Hit')+'</span>').join('')
+ el('leaders').innerHTML=order.map(j=>{
+    const left=(j+6)%8,other=(j+4)%8,right=(j+2)%8
+    const c=m.cells[j],lost=report[j]+report[left]==='00',yesOther=report[other]+report[right]==='11'
+    const lesson=c.lessons.find(h=>h.wake<n&&(!h.stop||h.stop>=n))
+    const e=c.events.find(v=>v.wake<=n&&(!v.decision||v.decision>=n))
+    const checking=e&&e.wake<n,offer=checking?e.samples[n-e.wake-1]:[]
+    const action=lesson?(lesson.stop===n?'Freeze':'Training'):!e?'Frozen':
+      e.decision===n?(e.restore?'Restore':'Open practice'):checking?'Checking':'Wake'
+    const cls=action==='Restore'&&e.result!==0?'bad':tint(now,j)
+    const reply=lost&&!lesson?(yesOther?'Pass':'Blocked'):'—'
+    return row(['L'+(j+1),'U'+(j+1)+' + U'+(left+1),yes(lost),reply,offer[0]??'—',
+      checking?(offer[1]??'Skip'):'—',action,pair(now.pairs[j])],cls)
+ }).join('')
+ el('history').innerHTML=Array.from({length:10},(_,i)=>{
+   const v=text.slice(i*1024,(i+1)*1024).split('0').length-1
+   return '<button aria-pressed="'+(Math.floor((n-1)/128)===i)+'" type="button" data-id="'+i+'">'+128*(i+1)+'<b>'+v+'</b></button>'
+ }).join('')
+}
+function render(){
+ const {d,k,a,m,seed,caseData:q}=setup()
+ el('groups').innerHTML=cases.map(c=>arms.map(arm=>{
+   const all=ids.map(i=>DATA.layouts[i].metrics[c][arm])
+   return row([c,arm,sum(all.map(h=>restored(h).length)),sum(all.map(falseCount)),
+     ...['checking','active','first32','live','late','test'].map(key=>sum(all.map(h=>total(h,key))))],
+     c===k&&arm===a?'mark':'')
+ }).join('')).join('')
+ el('caption').textContent='Select a layout. Each number counts wrong recalls under '+a+' in '+k+'.'
+ el('layouts').innerHTML=ids.map(id=>{
+   const count=falseCount(DATA.layouts[id].metrics[k][a])
+   return '<button aria-pressed="'+(id===seed)+'" type="button" class="'+(count?'loss':'')+'" data-seed="'+id+'">'+id+'<b>'+count+'</b></button>'
+ }).join('')
+ el('detail').textContent='Layout '+seed+' · '+a
+ el('signal').textContent=q.changed.length?'At scene '+d.switch+' the evaluator changes '+q.changed.map(j=>'L'+(j+1)+' ('+kind(q,j).toLowerCase()+')').join(' and ')+'.':'All rules stay fixed.'
+ const move=(id,value)=>{
+   el(id).disabled=!(value&&value<=1280)
+   el(id).onclick=()=>{el('scene').value=value;scene()}
+ }
+ const first=(list,key)=>Math.min(...list.map(e=>e[key]).filter(Boolean))
+ const decision=first(events(m),'decision')
+ move('switch',q.changed.length?d.switch:null)
+ move('start',first(events(m),'wake'))
+ move('decision',decision)
+ move('next',first(restored(m),'decision')+1)
+ move('end',1280)
+ el('totals').innerHTML=arms.map(name=>{
+   const h=d.metrics[k][name]
+   return row([name,h.costs.checking,h.costs.active,h.costs.queries,...['first8','first32','live','late','test'].map(key=>total(h,key)),
+      h.outside+h.test.collateral,h.test.paths],name===a?'mark':'')
+ }).join('')
+ el('impact').textContent=a+' · Saved rules restored '+restored(m).length+' · Wrong restorations '+falseCount(m)+' · Checks withheld '+(m.costs.checking-m.costs.accepted)
+ el('timing').innerHTML=order.map(j=>{
+   const c=m.cells[j],e=c.events
+   const list=fn=>e.map(fn).join(', ')||'—'
+   return row(['L'+(j+1),kind(q,j),list(x=>x.wake),list(x=>x.decision??'Open'),
+       list(x=>x.paid?x.matches+'/'+x.accepted:'—'),list(x=>x.restore===null?'Pending':yes(x.restore)),
+       list(x=>x.correct_use===null?'—':(x.correct_use?'Hit':'Miss')),c.active,c.released??'—',
+       ['Unknown','Aligned','Reversed'][m.test.status[j]+1]],
+       e.some(x=>x.restore&&x.result!==0)?'bad':tint(q,j))
+ }).join('')
+ el('scene').value=decision<=1280?decision:1
+ scene()
+}
+el('history').addEventListener('click',e=>{
+ const b=e.target.closest('button')
+ if(b){el('scene').value=128*(+b.dataset.id+1);scene();el('history').querySelector('[aria-pressed=true]').focus()}
+})
+el('layouts').addEventListener('click',e=>{
+ const b=e.target.closest('button')
+ if(b){el('seed').value=b.dataset.seed;render();el('layouts').querySelector('[aria-pressed=true]').focus()}
+})
+el('scene').addEventListener('input',scene)
+for(const node of document.querySelectorAll('select'))node.addEventListener('input',render)
+render()
+</script>
+</html>
