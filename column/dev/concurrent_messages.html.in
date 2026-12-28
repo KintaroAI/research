@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>C79 · Learning both layers at once</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f3eb;color:#153837;font:15px/1.45 system-ui,sans-serif}
+main{max-width:1080px;margin:auto;padding:20px}header{padding:10px 0 16px}
+header small{letter-spacing:2px;color:#166753}small,label,th{font-size:12px;font-weight:650;color:#45605f}
+h1{font:normal clamp(32px,5vw,46px)/1.12 Georgia,serif;letter-spacing:-.025em;margin:8px 0 10px}
+h2{font-size:19px;margin:0 0 8px}p{color:#405a60;font-size:14px;max-width:100ch;margin:6px 0}
+section,article{min-width:0;background:white;border:1px solid #d4dfda;border-radius:12px;padding:16px}
+section,.grid{margin-bottom:14px}
+.grid,.controls{display:grid;gap:12px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.controls{grid-template-columns:1fr 1fr 2fr}
+select{display:block;width:100%;border:1px solid #bdd1ca;border-radius:6px;background:#fff;color:inherit;font-size:15px;padding:8px 5px}
+button{background:#e4eeea;border-radius:6px;border:0;font-size:14px;color:inherit;cursor:pointer;padding:6px}
+.chip{display:inline-block;background:#e5ebe8;margin:3px 2px;padding:3px 7px;border-radius:4px}
+.good,.picked{color:#0c5f4c;background:#d8f2e7}.bad{color:#94330a;background:#fde6d7}
+.chip,table,button{font-variant-numeric:tabular-nums}.scroll{overflow:auto}
+table{width:100%;border-collapse:collapse}td,th{padding:6px 7px;text-align:right;white-space:nowrap;border-top:1px solid #dce5e1}
+td:first-child,th:first-child{text-align:left}
+.hint{font-size:13px}#blocks{display:grid;grid-template-columns:repeat(16,minmax(0,1fr));gap:5px;margin:10px 0}
+#blocks button{height:102px;display:flex;flex-direction:column;gap:3px;align-items:center;justify-content:flex-end}
+#blocks button[aria-pressed=true]{background:#135d54;color:white}
+.bar{background:#dc9164;width:64%;min-height:2px;border-radius:2px;display:block}
+.big{font:normal 30px Georgia,serif}.label{font-size:13px;font-weight:600;display:block;margin-top:10px}
+@media(max-width:880px){#blocks{grid-template-columns:repeat(8,minmax(0,1fr))}main{padding:10px}section,article{padding:11px}.grid{grid-template-columns:1fr}
+.controls{grid-template-columns:repeat(2,minmax(0,1fr));align-items:end}label:last-child{grid-column:1/-1}td,th{padding:6px 4px}button{padding:3px;font-size:12px}}
+@media(max-width:390px){#blocks{gap:2px}#blocks button{font-size:11px}}
+</style>
+<main>
+<header><small>C79 · LEARNED CONNECTIONS</small>
+<h1>Learning both layers at once</h1>
+<p>Each lower cell reports whether two raw bits differ. The upper cell needs the parity of four bits. Can it learn where to listen while those messages are still changing?</p></header>
+<section>
+<div class="controls">
+<label>Layout<select id="seed"></select></label>
+<label>Upper receiver<select id="receiver"></select></label>
+<label>Scenes completed<select id="scene"></select></label>
+</div>
+<p id="task"></p>
+<strong>Concurrent errors on each 512-scene test</strong>
+<div id="blocks"></div>
+<p class="hint">Select a bar to inspect the learner just before its next revision. First 1,024 scenes train only the lower layer in Staged. At 1,024, Concurrent has used the same pair updates as Staged at 2,048.</p>
+</section>
+<div class="grid" id="cards"></div>
+<section>
+<h2>All eight upper receivers</h2>
+<div class="scroll"><table><thead><tr><th>Method</th><th>Scenes</th><th>Updates per layer</th><th>Last 512</th><th>Test</th><th>Exact</th><th>Successful swaps</th><th>Noise flips</th></tr></thead>
+<tbody id="totals"></tbody></table></div>
+<p class="hint">Last 512 and Test count errors out of 4,096. Exact requires the right pair and table, including both lower rules for learned paths. Swaps count disagreement cases with both recipient and donor answers correct. Noise flips count changed answers when only the distractors are exchanged.</p>
+</section>
+<p class="hint">Every intended slot pair needs table 0110 in pattern order 00, 01, 10, 11. A dot predicts zero. Wrong reports count checked patterns whose true target differs from the XOR of the messages seen. This history disappears on eviction. The upper test freezes all active layers. Oracle gets the truthful lower answers directly. IDs start at one.</p>
+</main>
+<script>
+const DATA=@DATA@;
+const el=id=>document.getElementById(id)
+const pairs=[]
+for(let i=0;i<24;i++)for(let j=i+1;j<24;j++)pairs.push([i,j])
+for(const seed of Object.keys(DATA))el('seed').add(new Option(seed))
+for(let j=1;j<=8;j++)el('receiver').add(new Option(j))
+for(let t=128;t<=2048;t+=128)el('scene').add(new Option(t))
+el('scene').value=1024
+const chip=(text,cls='')=>'<span class="chip '+cls+'">'+text+'</span>'
+const slots=p=>p.map(i=>'S'+(i+1)).join(' + ')
+const cells=values=>values.map(z=>'<td>'+z+'</td>').join('')
+function update(){
+ const seed=el('seed').value,j=+el('receiver').value-1,t=+el('scene').value,n=t/128-1
+ const d=DATA[seed],r=d.report,p=r.profiles
+ const target=[j,(j+2)%8]
+ el('task').innerHTML=target.map(i=>'Raw '+[i,(i+1)%8].map(h=>d.layout[h]+1).join(' and ')+' → '+chip('slot '+(d.mapping[i]+1))).join(' &nbsp; + &nbsp; ')+' → upper receiver '+(j+1)
+ const timeline=el('blocks')
+ timeline.replaceChildren()
+ p.Concurrent.receivers[j].blocks.forEach((u,i)=>{
+   const b=document.createElement('button')
+   b.setAttribute('aria-pressed',String(i===n))
+   b.setAttribute('aria-label',u.test+' errors at scene '+(i+1)*128)
+   b.innerHTML='<b>'+u.test+'</b><span class="bar" style="height:'+u.test/512*52+'px"></span><span>'+(i+1)*128+'</span>'
+   b.onclick=()=>{el('scene').value=(i+1)*128;update()}
+   timeline.appendChild(b)
+ })
+ const detail=(name,layer,step,low,m)=>{
+   let html='<article><h2>'+name+'</h2>'
+   if(low){
+     html+='<span class="label">Lower test errors out of 512</span>'
+     html+=target.map(i=>chip('S'+(d.mapping[i]+1)+' · '+p[low].receivers[i].blocks[m].test)).join('')
+   }else html+='<p>True lower answers supplied</p>'
+   if(step<0)return html+'<p>Upper learning starts at scene 1,025.</p></article>'
+   const q=p[layer].receivers[j],u=q.blocks[step],v=u.votes
+   html+='<span class="label">Upper test errors</span><span class="big">'+u.test+'</span> / 512'
+   html+='<p>Last 128 live · '+u.errors+' errors</p><p>Wrong message parity · '+u.bad+' / 128</p>'
+   html+='<span class="label">Leading slots</span>'+chip(slots(pairs[u.leader])+' · '+u.table,u.exact?'good':'bad')
+   html+='<span class="label">Intended slots · '+slots(q.pair)+'</span>'
+   html+=v?chip(v.table)+(v.demoted?' demoted':'')+'<p>Wrong reports · '+v.wrong+' / '+v.age+'</p>':chip('Unavailable')
+   return html+'</article>'
+ }
+ el('cards').innerHTML=detail('Concurrent','Concurrent',n,'Lower',n)+detail('Staged','Learned',n-8,'Bottom',Math.min(n,7))+detail('Oracle','Oracle',n,null,null)
+ let total=''
+ for(const [key,method,date,updates] of [['Concurrent1024','Concurrent',1024,'1,024 each'],['Staged','Staged',2048,'1,024 each'],['Concurrent2048','Concurrent',2048,'2,048 each'],['Oracle1024','Oracle',1024,'1,024 upper'],['Oracle2048','Oracle',2048,'2,048 upper']]){
+  const q=r.endpoints[key],v=q.swaps
+  total+='<tr class="'+(date===t?'picked':'')+'">'+cells([method,date,updates,q.late.errors,q.final.errors,q.paths.filter(Boolean).length,v.joint+' / '+v.conflicts,v.noise_flips])+'</tr>'
+ }
+ el('totals').innerHTML=total
+}
+for(const id of ['receiver','seed','scene'])el(id).oninput=update
+update()
+</script></html>
