@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>C112 · A shorter history</title>
+<style>
+:root{color-scheme:light;--ink:#102f39;--muted:#456372;--line:#cddfdb;--accent:#224b9d;--paper:#f2f5f7;--error:#993610}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.48 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1160px;margin:auto;padding:30px 24px}
+h1,h2{font-family:Georgia,serif;font-weight:400;line-height:1.12;margin:8px 0 14px}
+h1{font-size:clamp(34px,6vw,52px)}h2{font-size:27px}h3{font-size:16px;margin:14px 0 7px}
+header{max-width:816px;margin:0 0 24px}
+header strong{font-size:12px;font-weight:750;letter-spacing:.11em;text-transform:uppercase;color:var(--accent)}
+p{margin:9px 0;color:var(--muted)}
+article{background:white;padding:21px;border:1px solid var(--line);border-radius:14px;min-width:0}
+article>:first-child{margin-top:0}article>:last-child{margin-bottom:0}
+.grid{display:grid;grid-template-columns:1.65fr 1fr;gap:16px;margin-bottom:16px}
+.controls{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin:9px 0 12px}
+label{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:640;min-width:0}
+select,button{font:inherit;font-size:14px;border:1px solid #9db8b4;padding:7px 10px;border-radius:7px;color:var(--ink);background:white;cursor:pointer}
+button{color:var(--accent);font-weight:650}button:hover,button[aria-pressed=true]{color:white;background:var(--accent)}
+button:disabled{color:var(--muted);opacity:.5;pointer-events:none}
+.scroll{overflow:auto}table{border-collapse:collapse;width:100%;text-align:right;font-size:14px;white-space:nowrap}
+td,th{padding:7px 8px;border-bottom:1px solid #dce7e6}
+th{color:var(--muted);font-size:12px;font-weight:650}th:first-child,td:first-child{text-align:left}
+tr.mark{background:#e6efff;font-weight:680}.bad,.bad td{background:#fff2e9;color:var(--error)}
+.note{background:#f3f5f9;border-radius:8px;padding:12px;margin-top:14px}
+.counts{font:36px Georgia,serif;color:var(--accent);margin-top:10px}
+.states{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin:9px 0}
+.state{border-radius:7px;padding:10px 0;text-align:center;background:#e9edee;font-size:12px}
+.state b{font-size:19px;display:block}.open{background:#f6edcb}.seen{background:#e6efff;color:var(--accent)}
+.small{font-size:13px}.buttons{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0}
+.track{max-height:460px;overflow:auto}thead th{position:sticky;top:0;background:white}
+.output{font-family:ui-monospace,monospace;letter-spacing:.065em}
+#trace{scroll-margin-top:14px}
+@media(max-width:940px){.grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:570px){main{padding:18px 10px}article{padding:14px}td,th{padding:6px}button{font-size:13px}}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:15px 0}
+.slot{border-radius:8px;background:var(--paper);padding:13px}
+.slot b{color:var(--accent)}
+.slot small{display:block;color:var(--muted);margin-top:6px}
+.slot strong{display:block;font-size:20px;margin:3px 0;font-weight:650}
+@media(max-width:730px){.cards{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:400px){.slot{padding:8px}.slot strong{font-size:16px}}
+:root{--accent:#125b60;--ink:#16313d;--paper:#f2f6f6}
+tr.mark{background:#e3f6f1}
+article+article{margin-top:16px}
+:root{--accent:#1d508a;--ink:#192f41;--paper:#f3f6f9}
+label,select{max-width:100%}
+[hidden]{display:none!important}
+tr.mark{background:#e4edff}
+:root{--accent:#214f90;--green:#08725f}
+.chart{min-width:620px;width:100%;height:auto;display:block}
+.gridline{stroke:#d7e0ec;stroke-width:1}
+svg text{font-size:13px;fill:#365168}
+#curves{margin:10px 0}
+.recent{color:var(--accent)}.first{color:var(--green)}
+input[type=range]{width:min(360px,75vw);max-width:100%;cursor:pointer;accent-color:var(--accent)}
+.choose{margin:0 0 8px}
+.visit{display:grid;gap:2px;grid-template-columns:repeat(36,minmax(0,1fr));margin:8px 0}
+.visit span{background:#edf1f6;border-radius:2px;padding:5px 0;font-size:11px;text-align:center;color:#405368}
+.visit .retained{background:var(--accent);color:white}
+.visit.second .retained{background:var(--green)}
+.visit span.blank{visibility:hidden}
+@media(max-width:845px){.visit{grid-template-columns:repeat(12,minmax(0,1fr))}}
+@media(max-width:400px){.visit{grid-template-columns:repeat(9,minmax(0,1fr))}}
+.legend{font-weight:640;display:flex;gap:16px;flex-wrap:wrap;font-size:14px}
+</style></head><body><main>
+<header><strong>C112 · Replaying earlier observations</strong>
+<h1>How much history should survive?</h1>
+<p>Once every frozen rule contradicts practice, a reader can ask for earlier raw observations. Keep the same switch times and vary how much the senders remember.</p>
+</header>
+<article>
+<h2>Shorten the record</h2>
+<div class="controls">
+<label>Layouts<select id="group"><option value="earlier">Earlier C111 walks</option><option value="later">Later C111 walks</option><option selected value="fresh">Fresh C111 walks</option></select></label>
+<label>Questions after switching<select id="mode"><option value="Fixed">Full teacher · fixed</option><option value="Empty">Empty teacher · fixed</option><option value="Adaptive">Own questions</option></select></label>
+<label>Plot<select id="metric"><option value="0">Exact tasks</option><option value="1">Held errors</option><option value="3">Live errors</option></select></label>
+</div>
+<p id="context"></p>
+<label class="choose"><span id="current"></span><input type="range" id="slots" min="0" max="36" step="1" value="16"></label>
+<div class="legend"><span class="recent">● Most recent</span><span class="first">● First saved</span><span>– – Full C111 replay</span></div>
+<div class="scroll" id="curves"><svg id="plot" class="chart" viewBox="0 0 900 228" role="img" aria-label="Score at each number of stored observations"></svg></div>
+<div class="scroll"><table><thead><tr><th>Policy</th><th>Exact tasks</th><th>Held errors</th><th>Unseen errors</th><th>Live errors</th><th>Lost full solves</th><th>Records sent</th><th>Records written</th></tr></thead>
+<tbody id="totals"></tbody></table></div>
+<p class="small">Scores cover only the tasks that requested raw inputs. Exact means all 256 answers right. Held errors use 192 rows outside practice and the offer. Unseen excludes every target pattern in practice or the offer. Live errors count actual guesses before paid reports. Writes count records across all tasks, including those that never requested them.</p>
+<div id="limits" class="note"></div>
+</article>
+<article>
+<h2>Inspect one request</h2>
+<div class="controls"><label>Layout<select id="seed"></select></label><label>Pair and true gate<select id="task"></select></label>
+<button id="loss">Next lost solve</button><button id="gain">Next recovered solve</button></div>
+<p id="notice" role="status"></p>
+<p id="detail"></p>
+<b class="recent">Most recent</b>
+<div id="Recent" class="visit"></div>
+<b class="first">First saved</b>
+<div id="First" class="visit second"></div>
+<p class="small">Each number marks a paid observation before the request. Colored records go to the new reader. Gray records are unavailable. Offer numbers below start at zero. A plus sign means the prediction was right.</p>
+<div class="scroll"><table><thead><tr><th>History and questions</th><th>Offers and reports</th><th>Final candidates</th><th>Held errors</th><th>Errors on all 256</th><th>Live errors</th></tr></thead>
+<tbody id="paths"></tbody></table></div>
+<div class="note" id="guide"></div>
+</article></main><script>
+'use strict';
+const data=@SUMMARY@;
+const el=x=>document.getElementById(x),val=x=>el(x).value,num=x=>x.toLocaleString('en-US'),n=()=>+val('slots');
+const keys=['Recent','First'],range=n=>Array.from({length:n},(_,i)=>i);
+const gates=['1000','0111','0100','1011','0010','1101','0001','1110'];
+const methods={Fixed:'Full teacher',Empty:'Empty teacher',Adaptive:'Own questions'};
+const info={
+ Fixed:'The original C111 reader with all records selected the same offers for both buffers. The choices may carry information about forgotten observations.',
+ Empty:'A separate reader starting with no history selected the offers. Both buffers receive the same questions.',
+ Adaptive:'Each reader selects its next question by disagreement among the leading candidates. Question counts are equal. The rows may differ.'
+};
+const groups=()=>data.groups[val('group')];
+const member=(r,group)=>group==='fresh'?+r.seed>=11101:group==='later'?+r.seed>=10701&&+r.seed<11101:+r.seed<10701;
+const selected=()=>data.tasks[+val('task')];
+function choose(id,options){el(id).replaceChildren(...options.map(([key,text])=>new Option(text,key)))}
+function table(id,rows){
+ el(id).innerHTML=rows.map(([name,mark,...cells])=>'<tr class="'+(mark?'mark':'')+'"><th scope="row">'+name+'</th>'+cells.map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('');
+}
+function chart(){
+ const g=groups(),j=+val('metric'),ref=g.refs.full[['exact','errors','novel','live'][j]];
+ const a=keys.map(k=>g.curves[val('mode')+k].map(row=>row[j]));
+ const top=Math.max(1,ref,...a[0],...a[1]),x=i=>69+i*22.25,y=v=>192-164*v/top;
+ let content='';
+ for(const u of [0,.25,.5,.75,1]){
+  const z=Math.round(u*top);
+  content+='<line class="gridline" x1="69" x2="870" y1="'+y(z)+'" y2="'+y(z)+'"/><text x="61" y="'+(y(z)+4)+'" text-anchor="end">'+num(z)+'</text>';
+ }
+ for(let i=0;i<=36;i+=4)content+='<text x="'+x(i)+'" y="217" text-anchor="middle">'+i+'</text>';
+ content+='<line x1="69" x2="870" y1="'+y(ref)+'" y2="'+y(ref)+'" stroke="#6d7586" stroke-dasharray="4 4"/>';
+ content+='<line x1="'+x(n())+'" x2="'+x(n())+'" y1="10" y2="195" stroke="#8493ad"/>';
+ a.forEach((series,i)=>{
+  const color=['#214f90','#08725f'][i];
+  content+='<polyline stroke="'+color+'" stroke-width="2.6" points="'+series.map((v,j)=>x(j)+','+y(v)).join(' ')+'" fill="none"/>';
+  content+='<circle cx="'+x(n())+'" cy="'+y(series[n()])+'" r="'+(i?4:6)+'" fill="'+color+'" stroke="white" stroke-width="1.2"/>';
+ });
+ el('plot').innerHTML=content;
+}
+function aggregate(){
+ const g=groups(),k=n(),mode=val('mode'),cap=g.costs[k];
+ el('context').textContent=num(g.n)+' requests · '+num(g.n*192)+' held answers · '+num(g.unseen)+' unseen answers · '+num(g.unchanged.tasks)+' unchanged tasks';
+ el('current').textContent='Capacity of '+k+' observations · '+(17*k)+' bits per task';
+ const rows=keys.map((style,j)=>{
+  const v=g.curves[mode+style][k];
+  return [j?'First saved':'Most recent',false,...[0,1,2,3,5].map(i=>num(v[i])),num(cap[0]),num(cap[j?1:2])];
+ });
+ for(const [name,key] of [['C111 full','full'],['C111 empty','empty'],['Stay','stay']]){
+  const ref=g.refs[key],paid=key==='full';
+  rows.push([name,false,num(ref.exact),num(ref.errors),num(ref.novel),num(ref.live),'—',paid?num(g.costs[36][0]):0,paid?num(g.costs[36][2]):0]);
+ }
+ table('totals',rows);
+ const show=key=>data.limits[mode+key].map(x=>x===null?'none':x).join(' / ');
+ el('limits').textContent=info[mode]+' Across all three groups, minimum stable capacities for 90% recovery and full retention are '+show('Recent')+' for recent and '+show('First')+' for first. The thresholds must hold at every larger capacity too.';
+ chart();
+}
+function detail(){
+ el('notice').textContent='';
+ const task=selected(),age=32+task.switch,k=n(),mode=val('mode');
+ el('detail').textContent='Requested after '+age+' reports. Full C111 replay gave '+task.full[3]+' held errors. Keeping frozen signals gave '+task.stay[3]+'.';
+ for(const style of keys){
+  el(style).innerHTML=range(36).map(i=>'<span class="'+(i>=age?'blank':(style==='First'?i<k:i>=age-k)?'retained':'')+'">'+(i+1)+'</span>').join('');
+ }
+ table('paths',data.arms.map(arm=>{
+  const style=arm.endsWith('First')?'First':'Recent',kind=arm.slice(0,-style.length),v=task.curves[arm][k];
+  const paid=v[6].map((i,j)=>i+(v[8][j]==='1'?'+':'−')).join(' · ');
+  return [style+' · '+methods[kind],mode===kind,paid||'None',num(v[1]),v[2],v[4],v[5]];
+ }));
+ const p=task.curves[mode+'Recent'][k],q=task.curves[mode+'First'][k];
+ el('guide').textContent='Recent misses '+p[4]+' of 256 assignments, first misses '+q[4]+'. An empty reader following its own questions missed '+task.empty[5]+'.';
+}
+function tasks(){
+ choose('task',data.tasks.flatMap((t,i)=>t.seed===val('seed')?[[i,t.pair.join(' and ')+' · '+gates[t.gate]]]:[]));detail();
+}
+function seeds(){
+ const list=[...new Set(data.tasks.filter(t=>member(t,val('group'))).map(t=>t.seed))];
+ choose('seed',list.map(k=>[k,k]));tasks();
+}
+function find(won){
+ const key=val('mode')+'Recent',current=+val('task');
+ for(let j=1;j<=data.tasks.length;j++){
+  const i=(current+j)%data.tasks.length,t=data.tasks[i];
+  if(!member(t,val('group')))continue;
+  const v=t.curves[key][n()];
+  if(won?(v[4]===0&&t.stay[5]>0):(v[4]>0&&t.full[5]===0)){
+   el('seed').value=t.seed;tasks();el('task').value=i;detail();return;
+  }
+ }
+ el('notice').textContent='No matching task for the recent buffer at this capacity.';
+}
+el('group').oninput=()=>{aggregate();seeds()};
+el('mode').oninput=el('slots').oninput=()=>{aggregate();detail()};
+el('metric').oninput=chart;
+el('seed').oninput=tasks;el('task').oninput=detail;
+el('loss').onclick=()=>find(false);el('gain').onclick=()=>find(true);
+aggregate();seeds();
+</script></body></html>
