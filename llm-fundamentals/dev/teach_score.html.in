@@ -1,0 +1,75 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>F121 · Who gets the practice?</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f8f6f0;color:#182a27;font:16px/1.48 system-ui,sans-serif}
+main{max-width:1040px;margin:auto;padding:36px 18px}h1,h2{font-family:Georgia,serif;font-weight:normal;line-height:1.12;margin:6px 0 12px}h1{font-size:clamp(33px,6vw,64px)}h2{font-size:clamp(24px,4vw,32px)}section{background:white;border:1px solid #d8d9d3;padding:23px;border-radius:14px;margin:19px 0}
+p{max-width:770px;margin:12px 0}label,small,button,select{font:600 14px/1.4 system-ui;color:#34504a}
+small{color:#216253;letter-spacing:2px}button,select{display:block;padding:7px 11px;border:1px solid #94a69e;background:white;border-radius:7px;cursor:pointer}select{margin-top:6px}
+button:hover,select:hover{background:#e3f3eb}button:disabled{opacity:.4;cursor:default}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:14px}input{accent-color:#245e52;flex:1;min-width:80px}canvas{max-width:100%;width:100%;height:98px;display:block}#signals{display:grid;grid-template-columns:max-content 1fr;align-items:center;gap:8px;font-size:14px;margin:18px 0}
+#labels{display:grid;grid-template-rows:repeat(4,24.5px);align-items:center}#key{font-size:14px}.key{display:inline-block;height:11px;width:11px;margin-left:10px}
+#track{display:flex;min-width:0;align-items:center;gap:12px}#examples{font-variant-numeric:tabular-nums}
+.hint,figcaption{font-size:14px;color:#536464}.banner{background:#eef4ec;border-left:3px solid #147959;padding:10px 14px;margin:12px 0}.cost{display:grid;grid-template-columns:max-content 1fr max-content;align-items:center;gap:9px;font-size:14px}.bar{height:18px;background:#f1f0ed;overflow:hidden;border-radius:4px}.bar i{height:100%;display:block;background:#197663}.bar .alt{background:#ac5839}.bar .third{background:#3b617d}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:20px}.sheet{overflow:auto}table{width:100%;border-collapse:collapse;font-size:14px;text-align:right;font-variant-numeric:tabular-nums}td,th{border-bottom:1px solid #dededb;padding:8px 4px;white-space:nowrap}th:first-child,td:first-child{text-align:left}tr.sel{background:#f0f5ee}h3{font-size:16px}
+@media(max-width:680px){main{padding:24px 10px}section{padding:14px}.row{gap:10px}.cols{grid-template-columns:1fr;gap:6px}input{max-width:100%}.cost{font-size:13px}#track{gap:6px}button{font-size:12px;padding:7px}}
+</style>
+<main><small>F121 &nbsp; / &nbsp; REAL PASSAGES</small><h1>Who gets the practice?</h1>
+<p>Both learners begin with exactly the same weights and optimizer. A learned letter map handles the r/s exchange. For 8,192 passages one quarter of stories also have their words reversed. Then only the letter exchange remains for another 4,096. The learner sees no labels or switch announcement.</p>
+<div class="row">
+<label>Prior training<select id="order"><option value="SG">Shakespeare first</option><option value="GS">Stories first</option></select></label>
+<label>Practice rule<select id="arm"><option>Hard</option><option>Winner</option><option>Lag</option><option>Single</option></select></label>
+</div>
+<p class="banner" id="method"></p>
+<section><h2>Which learner updated?</h2>
+<div id="key"><i class="key" style="background:#197663"></i> Second <i class="key" style="background:#d6dfdc"></i> First <i class="key" style="background:#ac5839"></i> Reversed words</div>
+<div id="signals"><div id="labels"><b>Text</b><b>Hard</b><b>Winner</b><b>Lag</b></div><canvas width="1024" height="112" id="grid" aria-label="128 consecutive passages and which copy trained on each"></canvas></div>
+<div id="track"><button id="back">Previous</button><input type="range" id="block" aria-label="Block of 128 passages" min="0" max="95" value="0"><button id="next">Next</button></div>
+<p id="examples"></p><div class="row"><button id="first">Start</button><button id="mixed">End of mix</button><button id="again">First return</button><button id="last">End</button></div>
+<p class="hint">One column per passage. All predictions come before the update. Only the evaluator knows which words were reversed. Single always updates the first learner.</p>
+<div class="sheet"><table><thead><tr><th>Updates to second</th><th>Regular in mix</th><th>Reversed in mix</th><th>Return</th></tr></thead><tbody id="counts"></tbody></table></div>
+</section>
+<section><h2>What did each learner remember?</h2>
+<label>Checkpoint<select id="point"><option value="0">Before practice</option><option>256</option><option>2048</option><option>8192</option><option selected>12288</option></select></label>
+<div class="cols"><div><h3>Regular after mapping</h3><div class="cost" id="ordinary"></div></div><div><h3>Reversed after mapping</h3><div class="cost" id="reversed"></div></div></div>
+<p class="hint">Bits per character on 506 paired passages. Lower is better. The mixture starts with equal weights and reweights the learners after each observed character. Both charts use the same scale.</p>
+<div class="sheet"><table><thead><tr><th>Test loss</th><th>Regular</th><th>Reversed</th><th>Reversal lost since 8,192</th></tr></thead><tbody id="held"></tbody></table></div>
+</section>
+<section><h2>While learning</h2><div class="sheet"><table><thead><tr><th>Live loss</th><th>Regular in mix</th><th>Reversed in mix</th><th>Whole mix</th><th>Return</th></tr></thead><tbody id="live"></tbody></table></div>
+<p class="hint">Each step forecasts the final 96 characters given the real prefix. Two learners cost twice as many predictions as one. All schedules train once per passage. Lag is an offline control that depends on the separate Hard run.</p></section>
+</main>
+<script>
+'use strict'
+const src=@DATA@, el=k=>document.getElementById(k), val=k=>el(k).value
+const fmt=x=>x.toLocaleString('en-US'), num=x=>x.toFixed(4), methods=['Hard','Winner','Lag','Single']
+function draw(){
+ const o=val('order'),a=val('arm'),start=128*Number(val('block')),t=val('point'),runs=src.result[o].arms
+ el('method').textContent={Hard:'Give practice to the second copy if the first struggles more than usual on this passage.',Winner:'Let the copy that predicted all 128 targets with lower loss train. The first wins ties.',Lag:'Repeat the Hard assignments one passage later, starting with the first learner.',Single:'One learner gets every update and supplies every prediction.'}[a]
+ const ctx=el('grid').getContext('2d')
+ ctx.clearRect(0,0,1024,112)
+ const strip=row=>row.slice(start,start+128)
+ const line=[strip(src.kinds),...methods.slice(0,3).map(k=>strip(src.choices[o][k]))]
+ line.forEach((s,r)=>[...s].forEach((b,c)=>{
+  ctx.fillStyle=+b?(r?'#197663':'#ac5839'):(r?'#d6dfdc':'#f1ebe3')
+  ctx.fillRect(c*8,r*28+2,7,24)
+ }))
+ el('back').disabled=start===0;el('next').disabled=start===12160
+ const z=strip(src.choices[o][a])
+ const total=[...line[0]].filter(v=>+v).length,selected=[...z].filter(v=>+v).length,caught=[...z].filter((v,i)=>+v&&+line[0][i]).length
+ el('examples').textContent='Passages '+fmt(start+1)+'–'+fmt(start+128)+'. '+a+' assigned '+selected+' to the second copy, including '+caught+' of '+total+' reversed passages.'
+ const table=(id,cells)=>{el(id).innerHTML=methods.map(k=>'<tr class="'+(k===a?'sel':'')+'"><td>'+k+'</td>'+cells(runs[k]).map(s=>'<td>'+s+'</td>').join('')+'</tr>').join('')}
+ table('counts',x=>['ordinary','reversed','return'].map(k=>fmt(x.online[k].second)+' / '+fmt(x.online[k].n)))
+ table('live',x=>['ordinary','reversed','mix','return'].map(k=>num(x.online[k].pair)))
+ table('held',x=>[num(x.probes[t].ordinary.pair),num(x.probes[t].reversed.pair),+t<8192?'—':num(x.probes[t].reversed.pair-x.probes[8192].reversed.pair)])
+ const prob=runs[a].probes[t]
+ const high=Math.max(...['ordinary','reversed'].flatMap(k=>['core','extra','pair'].map(c=>prob[k][c]||0)))
+ for(const group of ['ordinary','reversed']){
+  const cells=[['First','core','alt'],['Second','extra','third'],['Deployed','pair','']]
+  el(group).innerHTML=cells.filter(x=>prob[group][x[1]]!==null).map(([k,c,cls])=>'<span>'+k+'</span><div class="bar"><i class="'+cls+'" style="width:'+100*prob[group][c]/high+'%"></i></div><b>'+num(prob[group][c])+'</b>').join('')
+ }
+}
+for(const id of ['arm','order','point'])el(id).onchange=draw
+el('block').oninput=draw
+for(const [id,pos] of Object.entries({first:0,mixed:63,again:64,last:95}))el(id).onclick=()=>{el('block').value=pos;draw()}
+el('next').onclick=()=>{el('block').stepUp();draw()};el('back').onclick=()=>{el('block').stepDown();draw()}
+draw()
+</script></html>
