@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>C61 · Four places for 24 signals</title>
+<style>
+*{box-sizing:border-box}
+body{font:16px/1.5 system-ui,sans-serif;color:#112e3a;background:#f2f6f3;margin:0}
+main{max-width:1040px;margin:auto;padding:28px 3% 48px}
+h1,h2,h3,p{margin:0 0 .5em}
+h1{font:600 clamp(1.9rem,5vw,3.2rem)/1.1 Georgia,serif;letter-spacing:-.03em}
+h2{font-size:1.2rem;margin-top:1.3em}
+h3{font-size:1.1rem}
+p{max-width:80ch}
+.kicker,label,th{font-size:13px;color:#48636a;font-weight:600}
+.kicker{text-transform:uppercase;letter-spacing:.13em;color:#096254}
+.filters,.panels{display:grid;gap:14px;grid-template-columns:repeat(5,minmax(0,1fr));margin:1em 0}
+.panels{grid-template-columns:1fr 1fr}
+select,button{display:block;font:inherit;font-size:15px;border-radius:6px;background:white;color:#112e3a;
+border:1px solid #8caaa5;padding:.5em;cursor:pointer}
+select{margin-top:.3em;width:100%}
+article,.results{padding:16px;border:1px solid #cad9d6;background:white;border-radius:12px;min-width:0}
+#explain{border-left:4px solid #087465;padding:.35em .8em;background:#e0efe8}
+.legend,footer,.subtitle{font-size:14px;color:#48636a}
+.rank{display:grid;grid-template-columns:1.5em 2em minmax(6em,1.35fr) 1fr 4em;align-items:center;
+font-variant-numeric:tabular-nums;gap:4px;padding:.25em 0;font-size:14px}
+.rank i{background:linear-gradient(to right,var(--color) var(--size),#edf1f1 var(--size));display:block;height:.75em;border-radius:2px}
+.rank span:last-child{text-align:right}
+.rank b{color:var(--color)}
+.r4{border-bottom:2px solid #172c31}
+.cut{color:#48636a;font-size:12px;margin:.35em 0}
+button{font-weight:600;color:white;background:#126859;border:none}
+.results{padding-top:8px}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{text-align:right;border-bottom:1px solid #d4dedd;padding:.4em .3em}
+th:first-child,td:first-child{text-align:left;font-weight:600}
+tr:last-child td{border:0}
+footer{margin-top:1.3em}
+@media(max-width:720px){
+.filters{grid-template-columns:1fr 1fr}
+.panels{grid-template-columns:1fr}
+article,.results{padding:10px}
+.rank{font-size:13px}
+table,th{font-size:12px}
+th,td{padding:.45em .12em}
+}
+</style>
+<main>
+<p class="kicker">Column 61 &nbsp; / &nbsp; Discovery under noise</p>
+<h1>Four places for 24 signals</h1>
+<p>Which senders survive the cut after 128 scenes? Each visible receiver needs two original inputs.
+One may be noisy during discovery. Its copy shares every flip. Targets stay clean.</p>
+<section class="filters" aria-label="Choose a trial">
+<label>Observation flips<select id="dose"><option value="0">0%</option><option value="1">12.5%</option>
+<option value="2" selected>25% · primary</option><option value="4">50%</option></select></label>
+<label>Seed<select id="seed"><option>3201</option><option>3202</option><option>6101</option><option>6102</option></select></label>
+<label>Reports<select id="feedback"><option value="clean">Clean</option><option value="flips">Six flips</option></select></label>
+<label>Inputs<select id="visibility"><option value="visible">Visible</option><option value="hidden">Hidden</option></select></label>
+<label>Receiver<select id="receiver"></select></label>
+</section>
+<p id="explain" aria-live="polite"></p>
+<h2>Sender ranks</h2>
+<p class="legend">Each bar shows association relative to the highest score in that ranking.
+The four places above the line stay connected. Sender numbers break exact ties. Scores are rounded.</p>
+<section class="panels" id="ranks"></section>
+<button id="toggle">Show all 24 ranks</button>
+<h2>Errors for this receiver</h2>
+<p class="legend">Live covers 256 scenes after copies start varying separately at scene 385. Fair uses 256 new scenes after training with independent copies and no rhythm. Pairs counts all checks by this receiver through 640.</p>
+<section class="results">
+<table><thead><tr><th>Method</th><th>Both<br>inputs</th><th>Live</th><th>Fair</th><th>Pairs</th></tr></thead><tbody id="receiverTable"></tbody></table>
+</section>
+<h2>All eight receivers</h2>
+<p class="legend">The same two tests have 2,048 answers each. Lifetime counts all 5,120 training answers, including discovery. Every method always predicts.</p>
+<section class="results">
+<table><thead><tr><th>Method</th><th>Both<br>inputs</th><th>Live</th><th>Fair</th><th>Lifetime</th></tr></thead><tbody id="allTable"></tbody></table>
+</section>
+<footer>Adjusted scores association within low and high background activity, excluding the sender. Raw pools both groups. Fixed samples four senders. Shuffled borrows another receiver’s Adjusted list. Open and Wide keep all 24 senders. Wide spends extra checks early. Only the evaluator knows the sender roles.</footer>
+</main>
+<script>
+const report = __SUMMARY__
+const links = __LINKS__
+const byId = id => document.getElementById(id)
+let expanded = false
+for (let j=0;j<8;j++) byId('receiver').add(new Option(j+1,j))
+function render(){
+  const key = ['seed','visibility','feedback','dose'].map(k=>byId(k).value).join('-')
+  const {layout,scores} = links[key], {stats,fair,rescued} = report.cases[key]
+  const j = Number(byId('receiver').value)
+  const hidden = !rescued, weak = j%2 ? (j+1)%8 : j, strong = j%2 ? j : j+1
+  const label = byId('dose').value==='0' ? 'Input A' : 'Weak'
+  function role(id){
+    const logical = layout.indexOf(id)
+    if(logical>=16) return ['Rhythm','#ae471b']
+    const copy = logical>=8
+    if(!hidden && logical%8===weak) return [label+(copy?' copy':''),'#205cb7']
+    if(!hidden && logical%8===strong) return [(label==='Weak'?'Strong':'Input B')+(copy?' copy':''),'#00715d']
+    return [copy?'Other copy':'Other','#596870']
+  }
+  byId('explain').textContent = hidden ? 'The target uses two inaccessible signals. No sender can supply either directly.' :
+    (rescued[j] ? 'Clear rescue. Raw gives two places to rhythm decoys that outrank the weaker signal. Adjusted keeps both inputs and copies.' :
+    'Both originals are '+(stats.Adjusted.receivers[j].retained?'available':'missing as a pair')+' under Adjusted and '+
+      (stats.Raw.receivers[j].retained?'available':'missing as a pair')+' under Raw.')+
+    ' This trial has '+rescued.filter(Boolean).length+' clear rescues in eight lists.'
+  const cards = ['Adjusted','Raw'].map(arm=>{
+    const s = scores[j][arm]
+    const order = Array.from(s.keys()).sort((a,b)=>s[b]-s[a] || a-b)
+    let html = '<h3>'+arm+'</h3><div class="rank subtitle"><span>#</span><span>ID</span><span>Role</span><span></span><span>Score</span></div>'
+    for (const [rank,id] of order.entries()){
+      if(!expanded && rank>=5 && (hidden || layout.indexOf(id)%8!==weak || layout.indexOf(id)>=16)) continue
+      const [name,color] = role(id)
+      html+='<div class="rank item r'+(rank+1)+'" style="--color:'+color+';--size:'+(100*s[id]/(s[order[0]]||1))+'%">'+
+        '<span>'+(rank+1)+'</span><span>'+(id+1)+'</span><b>'+name+'</b><i></i><span>'+s[id].toFixed(3)+'</span></div>'
+      if(rank===3)html+='<div class="cut">'+(s[id]===s[order[4]]?'Tie at the cut':'Strict gap after fourth')+'</div>'
+    }
+    return '<article>'+html+'</article>'
+  })
+  byId('ranks').innerHTML = cards.join('')
+  byId('toggle').textContent = expanded?'Show top five and weak inputs':'Show all 24 ranks'
+  for (const group of ['receiverTable','allTable']){
+    byId(group).innerHTML = Object.entries(stats).map(([a,r])=>{
+      const who = r.receivers[j]
+      const cells = group==='receiverTable'
+        ? [a,hidden?'—':(who.retained?'Yes':'No'),who.errors,fair[a][j],r.messages/8]
+        : [a,hidden?'—':r.receivers.filter(x=>x.retained).length+'/8',r.broken.errors,
+           r.probes.after.broken_fair.errors,r.broken.errors+r.acquire.errors+r.calibration.errors]
+      return '<tr>'+cells.map(v=>'<td>'+v+'</td>').join('')+'</tr>'
+    }).join('')
+  }
+}
+document.querySelectorAll('select').forEach(select=>select.addEventListener('change',render))
+byId('toggle').onclick=()=>{expanded=!expanded;render()}
+render()
+</script>
+</html>
