@@ -35,17 +35,14 @@ on intact returns. On 26 accepted partial returns mistakes fell from
 Test first-report errors before using it under noise.
 [Inspect the first correction](/home/user/data/research/column/exp_00077/001_remembered_guesses/comparison.html).
 
-[C80](column/00080-local-readiness/README.md) froze all
-64 lower cells correctly on local evidence. [C81](column/00081-reader-feedback/README.md)
-then removed their direct labels. Reports from two XOR readers
-matched direct supervision on all 80 isolated changes, but three
-errors could mimic one.
-[C82](column/00082-ambiguous-feedback/README.md) refused
-ambiguous reports after a second exchange. It recovered all
-192 changed rules under paired substitutions. Both layers had
-initial supervision. Test learning missing lower computations
-with fewer initial labels and keep both levels visible.
-[Inspect simultaneous changes](/home/user/data/research/column/exp_00082/001_ambiguous_feedback/comparison.html).
+[C82](column/00082-ambiguous-feedback/README.md) passed errors
+back through learned XOR readers and recovered 192/192 rules in 96 paired
+changes. [C83](column/00083-learning-from-anchors/README.md)
+reset all lower cells. One directly taught anchor in each cycle
+recovered 32/32 new rules twice. Total feedback rose 5–7%.
+Use temporal changes to try withholding all direct lower feedback.
+Count orientations equivalent on every output.
+[Trace the anchors](/home/user/data/research/column/exp_00083/001_learning_from_anchors/comparison.html).
 
 [C76](column/00076-held-messages/README.md) held out
 half the vectors. Unique pairs passed 16,384/16,384. With two

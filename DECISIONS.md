@@ -727,3 +727,11 @@ reports. Blind withholding at matched counts failed on adjacent
 senders but matched Relay on opposite ones after the same restart
 rule. Keep these controls separate. This relies on exact initial
 readers, reliable reports and at most two faults on a four-cycle.
+
+## Count every source of supervision
+
+**28 December 2026.** [C83](column/00083-learning-from-anchors/README.md)
+learned all lower rules using one direct anchor per component
+of a pretrained reader graph. Moving the same anchors together
+left half the network idle. Use this where direct lower feedback
+is scarce. Counting all reports and live errors favors Direct.

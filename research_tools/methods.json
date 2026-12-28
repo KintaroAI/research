@@ -1084,12 +1084,14 @@
       "local credit assignment",
       "indirect error reports",
       "ambiguous reader feedback",
-      "abstaining on errors"
+      "abstaining on errors",
+      "learning from anchors",
+      "sparse lower labels"
     ],
-    "inputs": "C80 learned pairs and tables, clean upper correctness bits on each current prediction, two distinct XOR readers per sender. Each receiver sees only the reports on its learned connections. C82 passes a neighboring report across each learned reader. Accept all correct or exactly two adjoining failures.",
-    "outputs": "Wake a lower learner and infer its current correctness on every update. Compare lower identities with upper accuracy. C82 separates safe restarts from selective updates under simultaneous changes.",
-    "evidence": "C81 recovered all 80 single substitutions by 640 updates. The training history matched direct feedback. Delaying the inferred target by one scene recovered none. C82 Relay recovered 192/192 with zero final mistakes. For adjacent changes it solved 64/64 versus 34/64 with Readers and 18/64 with blind withholding.",
-    "limits": "Both layers had initial supervision. The first correction assumes reliable fixed readers and one wrong sender per cycle. Relay handles at most two wrong senders per learned four-cycle and doubles deliveries.",
+    "inputs": "C80 learned pairs and tables, clean upper correctness bits on each current prediction, two distinct XOR readers per sender. Each receiver sees only the reports on its learned connections. C82 passes a neighboring report across each learned reader. Accept all correct or exactly two adjoining failures. C83 resets all lower cells. One externally chosen anchor in each learned cycle has direct labels. Use a reader shared with a reliable neighbor to train the others.",
+    "outputs": "Wake a lower learner and infer its current correctness on every update. Compare lower identities with upper accuracy. C82 separates safe restarts from selective updates under simultaneous changes. C83 counts reliable arrivals, lower and total reports and live errors while waiting.",
+    "evidence": "C81 recovered all 80 single substitutions by 640 updates. The training history matched direct feedback. Delaying the inferred target by one scene recovered none. C82 Relay recovered 192/192 with zero final mistakes. For adjacent changes it solved 64/64 versus 34/64 with Readers and 18/64 with blind withholding. C83 split anchors recovered 32/32 lower rules twice, 24 via upper feedback alone. Clustering anchors in one cycle recovered 16/32.",
+    "limits": "Both layers had initial supervision. The first correction assumes reliable fixed readers and one wrong sender per cycle. Relay handles at most two wrong senders per learned four-cycle and doubles deliveries. C83 retains the pretrained upper XOR readers and the meaning of the slots. Placement used global connectivity.",
     "code": [
       "column/dev/reader_feedback.py:routes",
       "column/dev/reader_feedback.py:local_errors",
@@ -1098,15 +1100,21 @@
       "column/dev/ambiguous_feedback.py:wiring",
       "column/dev/ambiguous_feedback.py:compatible",
       "column/dev/ambiguous_feedback.py:train",
-      "column/dev/ambiguous_feedback.py:decide"
+      "column/dev/ambiguous_feedback.py:decide",
+      "column/dev/learning_from_anchors.py:graph",
+      "column/dev/learning_from_anchors.py:placements",
+      "column/dev/learning_from_anchors.py:source",
+      "column/dev/learning_from_anchors.py:train",
+      "column/dev/learning_from_anchors.py:judge"
     ],
     "negative": {
       "C81": "Three errors implicate the only correct sender. Changing that answer fixes the reader outputs with every message wrong.",
-      "C82": "Relay made 59,220 live errors versus 50,764 for Direct. On opposite changes, a safe restart was enough for blind withholding to match final recovery."
+      "C82": "Relay made 59,220 live errors versus 50,764 for Direct. On opposite changes, a safe restart was enough for blind withholding to match final recovery.",
+      "C83": "Direct lower feedback fell 71–76% but total feedback rose 5–7%. Waiting for a reliable neighbor beat starting immediately on final accuracy only once."
     },
     "related": {
       "composing-learned-binary-messages": "Use a verified pair of learned readers before removing direct supervision."
     },
-    "next": "Remove some initial lower supervision. How many trusted messages suffice to learn the rest, and which mistakes remain invisible?"
+    "next": "Can sparse temporal changes teach all lower computations through the learned readers with no lower labels? Count equivalent orientations."
   }
 }

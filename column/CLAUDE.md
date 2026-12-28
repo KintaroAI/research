@@ -1,6 +1,6 @@
 # Column
 
-Latest check (2026-12-28) · c/00082 · Complete. One extra exchange among adjacent cells recovered 192/192 simultaneous substitutions. With two adjacent changes, withholding the same number of updates at unrelated times recovered 18/64.
+Latest check (2026-12-28) · c/00083 · Complete. One directly taught cell per learned cycle was enough to recover 32/32 fresh lower rules twice. Lower reports fell by 71–76%, total reports rose by 5–7%.
 Self-organizing competitive categorization cell — a cortical minicolumn model.
 
 ## Repository Structure
@@ -19,7 +19,7 @@ make test               # legacy import smoke test only, see below
 ```
 
 The legacy `dev/Makefile` flattens its Python assertions into a comment.
-For C32 through C82 run `make test verify` in the experiment directory. The
+For C32 through C83 run `make test verify` in the experiment directory. The
 dedicated tests and archive checks run independently of the legacy recipe.
 
 ## Conventions

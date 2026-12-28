@@ -918,6 +918,18 @@ versus 50,764 with direct supervision. Only clean four-cycles
 with at most two wrong senders.
 [Inspect ambiguous cases](/home/user/data/research/column/exp_00082/001_ambiguous_feedback/comparison.html).
 
+**Start one directly taught cell per connected component**
+[C83]. Keep the learned XOR readers and reset all lower cells
+on a new raw layout. Once a neighbor is reliable, their shared
+reader's correctness tells a cell whether it was right. This
+recovered 32/32 rules twice, including 24 learned solely from
+upper reports per placement. Placing both anchors in one cycle
+left 16/32 idle. The experimenter chose anchors using the graph.
+Lower reports fell 71–76%, total reports rose 5–7% and live
+errors more than doubled. Starting early with unreliable neighbors
+matched the final result once.
+[Trace the spread of supervision](/home/user/data/research/column/exp_00083/001_learning_from_anchors/comparison.html).
+
 [Back to the problem list](#find-a-tool)
 
 ## Transformer fundamentals
@@ -2490,14 +2502,14 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-28 the toolbox links all **713 numbered reports**. The 168 recent records include replications,
+As of 2026-12-28 the toolbox links all **714 numbered reports**. The 169 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
 | Series | Reports | December 27–28 additions | Numbering |
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
-| Columns | 82 | [C17]–[C82] | Includes the earlier [C1]–[C16] baselines |
+| Columns | 83 | [C17]–[C83] | Includes the earlier [C1]–[C16] baselines |
 | LLM fundamentals | 113 | [F22]–[F112] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 484 | [V482]–[V485] | Skips 00048 |
 
@@ -2624,6 +2636,7 @@ Run `./research check` after editing.
 [C80]: column/00080-local-readiness/README.md
 [C81]: column/00081-reader-feedback/README.md
 [C82]: column/00082-ambiguous-feedback/README.md
+[C83]: column/00083-learning-from-anchors/README.md
 
 [F1]: llm-fundamentals/00001-karpathy-gpt-local/README.md
 [F2]: llm-fundamentals/00002-llama2c-shakespeare/README.md

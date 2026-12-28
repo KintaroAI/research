@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>C83 · How teaching spreads through learned readers</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f5f4ef;color:#173a3a;font:15px/1.45 system-ui,sans-serif}
+main{max-width:1100px;margin:auto;padding:20px}
+header{padding:8px 2px 16px}
+small,label,th{font-size:12px;font-weight:650;color:#435d62}
+header small{letter-spacing:2px;color:#1d6a60}
+h1{font:normal clamp(30px,5vw,47px)/1.15 Georgia,serif;letter-spacing:-.023em;margin:8px 0}
+h2{font-size:19px;margin:0 0 8px}
+p{color:#425c60;font-size:14px;max-width:96ch;margin:6px 0}
+section{min-width:0;border-radius:12px;background:#fff;border:1px solid #d9e0dc;padding:16px;margin-bottom:14px}
+.controls{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;align-items:end;margin-bottom:12px}
+select{display:block;font:inherit;font-size:15px;color:inherit;cursor:pointer;background:white;border-radius:6px;border:1px solid #b0c7c2;padding:6px;width:100%;margin-top:3px}
+.scroll{overflow:auto}.muted{font-size:13px;color:#506365}
+table{width:100%;border-collapse:collapse;margin:8px 0 6px;font-variant-numeric:tabular-nums}
+td,th{border-top:1px solid #dde4e1;padding:7px;white-space:nowrap;text-align:right}
+td:first-child,th:first-child{text-align:left;padding-left:3px}
+.mark,.ready{color:#095443;background:#d6f1e6}
+#blocks{table-layout:fixed;border-collapse:separate;border-spacing:3px;min-width:655px}
+#blocks td,#blocks th{text-align:center;padding:4px 1px;border-top:none;border-radius:4px;font-size:13px}
+#blocks th:first-child,#blocks td:first-child{font-weight:650}
+#blocks tr:nth-child(5) td{border-top:8px solid white}
+#blocks td.selected{box-shadow:inset 0 0 0 2px #123b38}
+#blocks .selected{color:#173a3a;font-weight:700}
+#blocks button{width:100%;font:inherit;cursor:pointer;color:inherit;background:#f4f6f4;border:0;border-radius:4px;padding:4px 0}
+#blocks button[aria-pressed=true]{background:#135d54;color:white}
+.anchor{color:#30377f;background:#e7e8ff}
+.taught{color:#674414;background:#fbeac9}
+.bad{color:#933809;background:#fce0d6}
+.wait{color:#68757a;background:#f3f3f0}
+.key span{display:inline-block;padding:3px 8px;margin:2px;border-radius:5px;font-size:13px}
+#scene{font-size:16px;font-weight:600}
+@media(max-width:840px){main{padding:10px}section{padding:11px}.controls{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}td,th{padding:5px}}
+</style>
+<main>
+<header><small>C83 · LOCAL TEACHING</small>
+<h1>How teaching spreads through learned readers</h1>
+<p>Eight lower cells start empty. Their upper readers keep their old input slots and XOR tables. When a lower cell becomes reliable, a shared reader can teach its other input.</p></header>
+<section>
+<div class="controls">
+<label>New layout<select id="seed"></select></label>
+<label>Placement<select id="placement"><option value="1">First</option><option value="2">Second</option></select></label>
+<label>Label policy<select id="arm"><option>Split</option><option>Together</option><option>Early</option><option>Direct</option></select></label>
+<label>Block<select id="block"></select></label>
+</div>
+<h2 id="heading"></h2>
+<p id="explain"></p>
+<div class="scroll"><table id="blocks"><thead><tr id="top"></tr></thead><tbody id="timeline"></tbody></table></div>
+<div class="key"><span class="wait">· Waiting</span><span class="anchor">D Direct</span><span class="taught">U Reader</span><span class="ready">✓ Frozen</span><span class="bad">! Wrong freeze</span></div>
+<p id="scene"></p>
+<p id="teaching"></p>
+<p class="muted">Each row is a lower cell. The two groups of four form separate learned cycles. Select a 128-scene block to inspect which readers taught their neighbors. Waiting cells send zero. A frozen cell keeps forecasting.</p>
+</section>
+<section>
+<h2>Training and final tests</h2>
+<div class="scroll"><table><thead><tr><th>Lower</th><th>Slot</th><th>First update</th><th>Ready at</th><th>Updates</th><th>Bad labels</th><th>Needed</th><th>Learned</th><th>Votes</th><th>Errors</th></tr></thead>
+<tbody id="cells"></tbody></table></div>
+<p id="diagnosis"></p>
+<p class="muted">The needed and learned columns show raw input positions. A dot is a tied vote. A correct rule needs the exact pair and 0110. Errors are out of 512 new inputs per lower cell.</p>
+</section>
+<section>
+<h2>Same upper network and raw stream</h2>
+<div class="scroll"><table><thead><tr><th>Policy</th><th>Direct</th><th>Upper</th><th>All labels</th><th>Updates</th><th>Reads</th><th>Exact</th><th>Paths</th><th>Live</th><th>Late</th><th>Probe</th></tr></thead>
+<tbody id="totals"></tbody></table></div>
+<p class="muted">The two label columns count external reports. An upper report may teach both ends. Reads count pair evaluations in both layers. Upper mistakes cover 16,384 live predictions including any waiting, 4,096 late predictions and 4,096 frozen predictions. The Direct run is shared between placements.</p>
+<p id="swaps"></p>
+</section>
+<p class="muted">An experimenter picked the anchors from the learned connections. The learners received correctness reports. The new input permutation and evaluation scores stayed hidden. All indices here start at one.</p>
+</main>
+<script>
+const DATA=@DATA@;
+const el=id=>document.getElementById(id);
+const opts=(id,items)=>el(id).replaceChildren(...items.map(([k,label])=>new Option(label,k)));
+opts('seed',Object.keys(DATA.layouts).map(s=>[s,s]));
+opts('block',Array.from({length:16},(_,b)=>[b,b*128+1+'–'+(b+1)*128]));
+el('block').value='4';
+const names=ids=>ids.map(i=>'L'+(i+1)).join(' and ');
+const pair=a=>a?a.map(n=>n+1).join(' + '):'—';
+const row=(cells,style='')=>'<tr class="'+style+'">'+cells.map(v=>'<td>'+v+'</td>').join('')+'</tr>';
+const infos={Split:'Provide one direct anchor per cycle. Everyone else waits for a ready neighbor.',Together:'Put both anchors in one cycle. The other cycle has no direct teaching.',Early:'Keep the Split anchors and start early, even without a ready neighbor.',Direct:'Give all eight cells direct correctness feedback until each freezes.'};
+function render(){
+ const s=DATA.layouts[el('seed').value],arm=el('arm').value,n=el('placement').value,b=+el('block').value;
+ const key=name=>name==='Direct'?name:name+n;
+ const method=key(arm),q=s.stats[method],lo=b*128;
+ el('heading').textContent='Inherited C80 network '+s.base+' · '+(arm==='Direct'?'all cells labeled':names(s.plans[method])+' labeled');
+ el('explain').textContent=infos[arm];
+ const blocks=Array.from({length:16},(_,i)=>i);
+ el('top').innerHTML='<th>Cell</th>'+blocks.map(i=>'<th><button aria-pressed="'+(i===b)+'">'+(i+1)+'</button></th>').join('');
+ el('top').querySelectorAll('button').forEach((a,i)=>a.onclick=()=>{el('block').value=i;render()});
+ const teaching=[],order=s.components.flat();
+ el('timeline').innerHTML=order.map(k=>{
+  const u=q.cells[k];
+  return '<tr><td>L'+(k+1)+'</td>'+blocks.map(i=>{
+   let style='wait',text='·',t=i*128;
+   if(u.stop&&u.stop<=t){style=u.false?'bad':'ready';text=u.false?'!':'✓'}
+   else if(u.start!==null&&u.start<=t){
+    const e=u.sequence[i-u.start/128];
+    if(e==='d'){style='anchor';text='D'}
+    else{
+     style='taught';text='U'+(+e+1);
+     const other=+e===k?(k+2)%8:+e;
+     const ready=s.stats[method].cells[other].stop;
+     if(i===b)teaching.push('L'+(k+1)+' via '+text+' with L'+(other+1)+(ready&&ready<=lo?' ready':' still learning'))
+    }
+   }
+   return '<td class="'+style+(i===b?' selected':'')+'">'+text+'</td>'
+  }).join('')+'</tr>'
+ }).join('');
+ el('scene').textContent='Scenes '+(lo+1)+'–'+(lo+128)+' · '+q.blocks[b]+' upper errors in 1,024 guesses';
+ el('teaching').textContent=teaching.length?teaching.join(' · '):'No cells learned through an upper reader during this block.';
+ el('cells').innerHTML=order.map(k=>{
+  const u=q.cells[k],needed=[s.layout[k],s.layout[(k+1)%8]].sort((a,b)=>a-b);
+  return row(['L'+(k+1),s.mapping[k]+1,u.start===null?'—':u.start+1,u.stop??'—',u.paid,u.wrong,pair(needed),pair(u.pair),u.table,u.test],u.anchor?'anchor':u.exact?'':'bad')
+ }).join('');
+ el('diagnosis').textContent=q.ready+' cells reported ready, '+q.false+' incorrectly. Unlabeled cells received '+q.costs.deliveries+' reports and learned '+q.indirect+' exact rules.';
+ el('totals').innerHTML=['Split','Together','Early','Direct'].map(name=>{
+  const r=s.stats[key(name)],c=r.costs;
+  return row([name,c.direct,c.queried,c.external,c.active,c.checks+c.frozen+c.upper,r.exact,r.paths.filter(Boolean).length,r.live,r.late,r.test],name===arm?'mark':'')
+ }).join('');
+ el('swaps').textContent='Swap all eight messages · '+q.swaps.joint+' of '+q.swaps.conflicts+' disagreements answered correctly before and after. Changing only distractors flipped '+q.swaps.noise_flips+' answers.';
+}
+for(const name of ['seed','arm','placement','block'])el(name).oninput=render;
+render();
+</script>
+</html>

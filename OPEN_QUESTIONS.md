@@ -172,8 +172,11 @@ supervision agreed on all 80 isolated changes. [C82](column/00082-ambiguous-feed
 recovered all 192 simultaneous changes with one extra exchange.
 Adjacent changes needed selective teaching. Opposite changes
 needed safe restarts. Both experiments assumed a working stack
-at the outset. Can partial supervision build the missing lower
-computations from the beginning?
+at the outset. [C83](column/00083-learning-from-anchors/README.md)
+learned all lower rules on fresh wiring with direct feedback
+for one anchor per cycle. Lower supervision fell but total
+reports rose. Can changes between consecutive scenes replace
+those remaining direct labels?
 
 [Learned connections protocol](REUSABLE_PREDICTORS.md#3-learned-connections)
 
