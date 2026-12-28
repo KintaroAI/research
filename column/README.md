@@ -1,6 +1,6 @@
 # column
 
-**Current · 2026-12-28** · [c/00063](00063-noisy-practice/README.md) · Complete. Without clean practice before copies separated, Adjusted still beat Raw. Live errors rose from 802 to 1,620 versus 5,192 for Raw per 24,576 answers.
+**Current · 2026-12-28** · [c/00064](00064-waiting-pairs/README.md) · Complete. Checking the longest waiting challenger cut live errors from 2,683 to 2,256 over 40,960 answers with long noise, but hurt three seeds.
 Self-organizing competitive categorization cell — a cortical minicolumn model.
 
 ## What
@@ -304,6 +304,7 @@ Pure CPU, PyTorch. ~5,000 steps/s for instantaneous and streaming.
 | [00061](00061-noisy-links/README.md) | Does background correction protect weak inputs when rhythm decoys compete for four places? | Complete · Rank senders within activity groups. After noise ended and copies diverged, 348 live and 204 final fair errors versus 3,552 and 5,435 for pooled association per 16,384 answers. Raw won live when the target was hidden. |
 | [00062](00062-vote-age/README.md) | Should a candidate need 64 observations before it can win? | Complete · Requiring 64 trials improved credited transfer on all four earlier histories and hurt both fresh histories. Seven of eight first wins came later despite fewer reversals. Keep ordinary voting. |
 | [00063](00063-noisy-practice/README.md) | Do protected links help without clean practice before copies separate? | Complete · Extend observation noise through 384. Adjusted won against Raw on all six seeds. Three correct pairs lost the lead after corrupted reports and received no further checks for 83 to 136 scenes. |
+| [00064](00064-waiting-pairs/README.md) | Can the longest-waiting challenger restore a lost leader? | Complete · In long noise Wait revisited all 38 displaced true pairs within five scenes. It helped on average but hurt three seeds. One immediate check alone repaired none of the three C63 losses. |
 
 ## Repository structure
 

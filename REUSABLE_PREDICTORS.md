@@ -18,13 +18,12 @@ streams and seven of eight first wins came later. Keep ordinary
 voting. Pause the admission and voting comparisons. [Inspect the
 delays](/home/user/data/research/column/exp_00062/001_votes/comparison.html).
 
-[C63](column/00063-noisy-practice/README.md) kept the
-[C61](column/00061-noisy-links/README.md) advantage with 25%
-observation noise until separation. Adjusted made 1,620 live
-errors versus 5,192 for Raw per 24,576. Three displaced leaders
-never got another check. **Next wiring test** · Compare longest
-wait and fewest lifetime checks at the same cost. [Inspect the
-three losses](/home/user/data/research/column/exp_00063/003_noisy_practice/comparison.html).
+[C64](column/00064-waiting-pairs/README.md) rechecked
+all 38 displaced original pairs within five scenes under long
+noise. Three seeds worsened even as average error fell. Keep
+Count as the reference. Test using Wait when all candidates
+are demoted. [Compare the replays](/home/user/data/research/column/exp_00064/003_waiting_pairs/comparison.html).
+
 [Shakespeare parent messages](DECISIONS.md#pause-shakespeare-parent-messages)
 remain paused.
 
@@ -196,8 +195,9 @@ and its copy together during discovery. At 25% Adjusted cut live
 errors from 3,552 to 348 with equal pair checks. Raw won live with
 hidden inputs. [C63](column/00063-noisy-practice/README.md)
 removed clean practice before separation. Adjusted retained its
-visible advantage on all six seeds. Check how long a displaced
-leader has to wait for another chance.
+visible advantage on all six seeds. [C64](column/00064-waiting-pairs/README.md)
+improved average errors with faster rechecks but missed the
+per-seed target. Distinguish additional exits from faster returns.
 
 Use the simpler **Reserve** rule from [C31](column/00031-repeated-patches/README.md). A leader and a
 rotating challenger preserve slow votes but react quickly to contradictions. Add the background comparison

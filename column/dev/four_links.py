@@ -44,9 +44,9 @@ def select(arm, cfg, scores):
                           reverse=True)[:LIMIT]) for j in order]
 
 
-def train(arm, cfg, rows, noisy):
+def train(arm, cfg, rows, noisy, *, contest=base.Contest):
     """Use C32 ballots and sorter. Restrict the competition only once."""
-    nets = [base.Contest() for _ in range(base.N)]
+    nets = [contest() for _ in range(base.N)]
     sorters = [base.Sorter() for _ in nets] if arm != "Wide" else []
     traces = [[] for _ in nets]
     snapshots = {}

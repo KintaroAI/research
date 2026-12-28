@@ -659,6 +659,17 @@ Choosing the least used pair can exclude a former leader for
 a long time. Compare time since last check at the same cost.
 [Inspect the traces](/home/user/data/research/column/exp_00063/003_noisy_practice/comparison.html).
 
+**Compare recent and lifetime access** [C64]. At two checks per
+scene, try the challenger waiting longest instead of the least
+used. With noise until separation Wait rechecked all 38 displaced
+true pairs within five scenes and 36 returned. Count saw 21 exits
+and rechecked 14. Live errors fell from 2,683 to 2,256 per 40,960
+and final fair errors from 1,667 to 1,020. Three seeds worsened
+live, missing the adoption rule. Replaying the three C63 losses
+from the same states, one immediate check repaired none. Switching
+permanently after the loss repaired two. Wait adds 96 bytes of
+timestamps across eight restricted receivers plus their clocks.
+
 Measure time to find the cue, time to find its inputs and errors while searching separately [C26] [C27].
 Giving the most accurate challengers extra turns increased visible errors from 628 to 900 [C28].
 
@@ -2136,7 +2147,8 @@ The [reusable predictors plan](REUSABLE_PREDICTORS.md) sets the order and descri
 3. [Learned connections](REUSABLE_PREDICTORS.md#3-learned-connections) combine the [rotating challenger](#slow-votes-and-fast-warnings)
    and [background comparison](#rejecting-links-explained-by-shared-activity). At 25% discovery noise
    this rescued useful inputs and improved prediction [C31] [S33] [C32] [C34] [C61].
-   The gain persisted without clean practice [C63]. Test rechecking displaced leaders.
+   The gain persisted without clean practice [C63]. Rechecking displaced leaders
+   helped on average but caused more exits [C64].
 4. [Recursive composition](REUSABLE_PREDICTORS.md#4-recursive-composition) tests whether learned operations
    can solve unfamiliar combinations while their weights stay frozen [C6] [C7] [C33]. Selection passed with either
    candidate first [C35]. Discovery passed under balanced and random sampling [C36] [C37].
@@ -2189,14 +2201,14 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-28 the toolbox links all **690 numbered reports**. The 145 recent records include replications,
+As of 2026-12-28 the toolbox links all **691 numbered reports**. The 146 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
 | Series | Reports | December 27–28 additions | Numbering |
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
-| Columns | 63 | [C17]–[C63] | Includes the earlier [C1]–[C16] baselines |
+| Columns | 64 | [C17]–[C64] | Includes the earlier [C1]–[C16] baselines |
 | LLM fundamentals | 109 | [F22]–[F108] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 484 | [V482]–[V485] | Skips 00048 |
 
@@ -2304,6 +2316,7 @@ Run `./research check` after editing.
 [C61]: column/00061-noisy-links/README.md
 [C62]: column/00062-vote-age/README.md
 [C63]: column/00063-noisy-practice/README.md
+[C64]: column/00064-waiting-pairs/README.md
 
 [F1]: llm-fundamentals/00001-karpathy-gpt-local/README.md
 [F2]: llm-fundamentals/00002-llama2c-shakespeare/README.md

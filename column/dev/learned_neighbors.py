@@ -128,12 +128,15 @@ class Contest:
         c = self.cells[self.lead]
         return [self.lead, c.entries(), bool(c.retired), int(self.vote > 0)]
 
+    def choose(self, width):
+        order = sorted(self.cells, key=lambda i: self.cells[i].seen)
+        order.remove(self.lead)
+        return [self.lead, *order[:width-1]]
+
     def predict(self, x, width):
         if self.pending is not None:
             raise ValueError("Feedback is outstanding")
-        order = sorted(self.cells, key=lambda i: self.cells[i].seen)
-        order.remove(self.lead)
-        active = [self.lead, *order[:width-1]]
+        active = self.choose(width)
         assert len(active) == width
         signals = [(i, patch(x, i)) for i in active]
         leader = self.cells[self.lead]

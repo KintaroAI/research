@@ -92,9 +92,11 @@ discovery noise. Visible live errors fell from 3,552 to 348.
 Raw won when targets were hidden or flips reached 50%. [C63](column/00063-noisy-practice/README.md)
 removed clean practice before separation. The advantage over Raw
 survived on four earlier and two fresh seeds. Three correct pairs
-lost the lead after bad reports and never got another check. Can
-prioritizing time since the last check restore access and improve
-predictions compared with choosing by lifetime count?
+lost the lead after bad reports and never got another check.
+[C64](column/00064-waiting-pairs/README.md) prioritized time
+since each check. Rechecks took at most five scenes but there were
+more exits and three seeds had more live errors. Can a local rule
+switch to waiting time only if all candidates are demoted?
 
 [Learned connections protocol](REUSABLE_PREDICTORS.md#3-learned-connections)
 

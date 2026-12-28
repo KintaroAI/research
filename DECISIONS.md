@@ -533,3 +533,12 @@ still beat Raw in every visible setting on live and final tests.
 Keep measuring the hidden control because shared activity carries
 useful information there. Investigate whether the pair check policy
 can recover displaced leaders before spending more checks.
+
+## Keep counting prior checks as the reference
+
+**28 December 2026.** [C64](column/00064-waiting-pairs/README.md)
+found lower aggregate errors when challenging by time since the
+last check, including on fresh seeds. Three individual seeds had
+more live errors and displaced leaders were more common. Keep
+both schedules for comparison. A single extra check repaired
+none of the three earlier losses from C63.

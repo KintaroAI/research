@@ -1,6 +1,6 @@
 # Column
 
-Latest check (2026-12-28) · c/00063 · Complete. Without clean practice before copies separated, Adjusted still beat Raw. Live errors rose from 802 to 1,620 versus 5,192 for Raw per 24,576 answers.
+Latest check (2026-12-28) · c/00064 · Complete. Checking the longest waiting challenger cut live errors from 2,683 to 2,256 over 40,960 answers with long noise, but hurt three seeds.
 Self-organizing competitive categorization cell — a cortical minicolumn model.
 
 ## Repository Structure
@@ -19,7 +19,7 @@ make test               # legacy import smoke test only, see below
 ```
 
 The legacy `dev/Makefile` flattens its Python assertions into a comment.
-For C32 through C63 run `make test verify` in the experiment directory. The
+For C32 through C64 run `make test verify` in the experiment directory. The
 dedicated tests and archive checks run independently of the legacy recipe.
 
 ## Conventions

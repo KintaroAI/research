@@ -339,7 +339,7 @@
       "slow-votes-and-fast-warnings": "Give the leader and its rotating challenger a background comparison.",
       "finding-neighbors-when-correlations-reverse": "Generate candidates from change indicators before testing them on later rows."
     },
-    "next": "Check whether waiting time in local competition lets previously successful pairs recover after bad reports."
+    "next": "Keep both challenge schedules when interpreting C64. Check if the benefit extends to a different Boolean rule."
   },
   "slow-votes-and-fast-warnings": {
     "aliases": [
@@ -347,11 +347,13 @@
       "shortcut recovery",
       "rotating challenger",
       "reserve",
-      "learned connections"
+      "learned connections",
+      "waiting pairs",
+      "challenger timing"
     ],
-    "inputs": "A leader, a rotating challenger, four candidate pairs per active direction, and binary correctness feedback. C32 ranks 24 senders per receiver using 128 reports, then keeps six.",
-    "outputs": "A local prediction and an updated pair priority. Keep accumulated votes while demoting contradicted pairs quickly.",
-    "evidence": "C31 found Reserve recovered in 2–10 updates on fresh streams after a perfect shortcut broke. Votes needed 46–151. C32 made 130/8,192 visible errors after copies diverged, versus 2,165 shuffled or 1,867 unrestricted at two calls. No fallback contributed. C34 kept four senders, with 105/8,192 recovery mistakes under both rankings. All 66 avoided endpoint errors came from one receiver. In C61 adjusted wiring plus competition made 204 final fair errors versus 5,092 with shuffled lists on 16,384 predictions after 25% discovery noise. C63 saw every accessible original pair lead after separation with extended noise. Three lost the lead and received zero further checks over 83–136 scenes.",
+    "inputs": "A leader, a rotating challenger, four candidate pairs per active direction, and binary correctness feedback. C32 ranks 24 senders per receiver using 128 reports, then keeps six. C64 uses one timestamp per retained pair to check the longest waiting challenger at the same two calls.",
+    "outputs": "A local prediction and an updated pair priority. Keep accumulated votes while demoting contradicted pairs quickly. C64 separates replay from the same loss state from full online runs with different preceding decisions.",
+    "evidence": "C31 found Reserve recovered in 2–10 updates on fresh streams after a perfect shortcut broke. Votes needed 46–151. C32 made 130/8,192 visible errors after copies diverged, versus 2,165 shuffled or 1,867 unrestricted at two calls. No fallback contributed. C34 kept four senders, with 105/8,192 recovery mistakes under both rankings. All 66 avoided endpoint errors came from one receiver. In C61 adjusted wiring plus competition made 204 final fair errors versus 5,092 with shuffled lists on 16,384 predictions after 25% discovery noise. C63 saw every accessible original pair lead after separation with extended noise. Three lost the lead and received zero further checks over 83–136 scenes. C64 Wait rechecked all 38 displaced correct leaders within five scenes under long noise. Final fair errors fell from 1,667 to 1,020 per 40,960.",
     "limits": "Select learner('reserve') for the simpler rule. Pair checks alone exclude ranking costs. The shortcut test supplied a useful alternative. C32 demotes pairs and uses a supervised ranking. Wide had 3.6 times as many pair checks. Costs were not matched in CPU seconds.",
     "code": [
       "column/dev/repeated_patches.py:learner",
@@ -361,20 +363,24 @@
       "column/dev/four_links.py:train",
       "column/dev/four_links.py:match",
       "column/dev/noisy_links.py:trial",
-      "column/dev/noisy_practice.py:receiver_data"
+      "column/dev/noisy_practice.py:receiver_data",
+      "column/dev/waiting_pairs.py:exits",
+      "column/dev/waiting_pairs.py:direct",
+      "column/dev/waiting_pairs.py:diagnostics"
     ],
     "negative": {
       "C31": "Supported incurred 116 more acquisition errors than Reserve without improving recovery on either held-out test.",
       "C32": "Wide tied the final fair score three times and won on lifetime errors, 962 against 1,227.",
       "C34": "Wide still won on lifetime errors, 962 against 1,154 at 3.6 times the calls.",
       "C61": "All 204 final fair mistakes at 25% came from the three lists missing the useful pair.",
-      "C63": "Refusing demoted or uncertain votes and using historical majority would have raised visible live errors from 1,620 to 6,222."
+      "C63": "Refusing demoted or uncertain votes and using historical majority would have raised visible live errors from 1,620 to 6,222.",
+      "C64": "Wait saw 38 exits versus 21 and worsened live errors on three seeds. Only repeated access helped in two of the three matched C63 replays."
     },
     "related": {
       "rejecting-links-explained-by-shared-activity": "Reject pairs that merely follow common activity before relying on them. C61 tests this when measurement errors allow decoys to displace useful inputs.",
       "routing-by-cue-order": "Test timing shortcuts with identical current inputs."
     },
-    "next": "Compare the longest waiting pair to the least checked pair at the same two calls. Track recovery and regressions together."
+    "next": "Use Wait only when every pair is demoted. Measure both late recovery and additional exits relative to Count and Wait."
   },
   "choosing-what-to-pass-between-cells": {
     "aliases": [

@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>C64 · Who gets the next check?</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.5 system-ui,sans-serif;color:#193547;background:#f6f5ee}
+main{max-width:1024px;margin:auto;padding:30px 3%}
+h1,h2,h3,p{margin:0 0 .5em}
+h1{font:600 clamp(2rem,5vw,3.1rem)/1.1 Georgia,serif;letter-spacing:-.035em}
+h2{font-size:1.25rem;margin-top:1.3em}
+h3{font-size:1.1rem}
+p{max-width:82ch}
+.note,footer,label,th{font-size:14px;color:#455b6d}
+.kicker{letter-spacing:.13em;text-transform:uppercase;font-weight:700;font-size:13px;color:#175d51}
+strong{color:#195455}
+.filters,.cards{display:grid;gap:12px;grid-template-columns:repeat(6,minmax(0,1fr));margin:1em 0}
+.cards{grid-template-columns:1fr 1fr}
+select,button{display:block;font:inherit;font-size:15px;color:#193547;background:#fff;border:1px solid #82979e;
+border-radius:6px;padding:.5em;cursor:pointer}
+select{width:100%;margin-top:.3em}
+#chosen{max-width:320px}
+#access,#warning{background:#dfeee8;border-left:4px solid #227668;padding:.5em .8em;margin:.8em 0}
+#warning{background:#fbecd6;border-color:#aa570b}
+section,article{background:#fff;border:1px solid #d5dbdc;border-radius:12px;padding:14px;min-width:0}
+article p{margin:0}
+.chart{display:grid;grid-template-columns:repeat(8,1fr);gap:3px;height:70px;margin:.7em 0}
+.cell{display:flex;align-items:start;justify-content:center;font-variant-numeric:tabular-nums;
+padding-top:3px;border-radius:4px;font-size:14px;font-weight:600;color:#163242;
+background:linear-gradient(to top,var(--ink) var(--pct),#edf2f3 var(--pct))}
+.cell span{padding:0 3px;background:#f0f4f5e6;border-radius:3px}
+.Count{--ink:#cc8037}.Wait{--ink:#238172}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{text-align:right;padding:.5em;border-bottom:1px solid #d4dedd}
+th:first-child,td:first-child{text-align:left}
+tr:last-child td{border:0}
+button{padding:.25em .5em;font-weight:600;border-color:#aec2c8}
+tr.selected{background:#e6f4ef}
+footer{margin:1.2em 0}
+@media(max-width:820px){.filters{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:700px){
+.filters{grid-template-columns:1fr 1fr}
+.cards{grid-template-columns:1fr}
+article,section{padding:9px}
+table,th,button{font-size:12px}
+td,th{padding:.5em .14em}
+button{padding:.25em}
+}
+</style>
+<main>
+<p class="kicker">Column 64 &nbsp; / &nbsp; Two pair checks</p>
+<h1>Who gets the next check?</h1>
+<p>After wiring, the leader makes the forecast and one challenger gets feedback alongside it.
+<strong>Count</strong> picks the pair with the fewest previous checks. <strong>Wait</strong> picks the pair that has waited longest.
+Both schedules keep the same connections.</p>
+<div class="filters">
+<label>Seed<select id="seed"></select></label>
+<label>Practice<select id="span"><option>Long</option><option>Short</option></select></label>
+<label>Inputs<select id="mode"><option value="visible">Visible</option><option value="hidden">Hidden</option></select></label>
+<label>Reports<select id="feedback"><option value="flips">Six flips</option><option value="clean">Clean</option></select></label>
+<label>Method<select id="method"></select></label>
+<label>Receiver<select id="receiver"></select></label>
+</div>
+<p class="note">Observation errors continue through 384 in Long and 128 in Short. Copies separate at 385. Both runs then see reliable inputs.</p>
+<p id="access" aria-live="polite"></p>
+<h2>One receiver after separation</h2>
+<p class="note">Each bar counts mistakes in 32 consecutive scenes from 385 to 640.
+The fair test freezes the final leader for 256 new independent inputs without the rhythm.</p>
+<div class="cards" id="cards"></div>
+<h2>All eight receivers</h2>
+<p class="note">Each cell gives Count / Wait errors. Live and fair each cover 2,048 forecasts.
+Lifetime covers all 5,120 training answers. Choose any method to inspect its receiver above.</p>
+<section><table>
+<thead><tr><th>Method</th><th>Practice</th><th>Live</th><th>Fair</th><th>Lifetime</th></tr></thead><tbody id="all"></tbody>
+</table></section>
+<h2>Replay a recorded loss</h2>
+<p class="note">This separate diagnostic uses three known Long Adjusted failures with flipped reports.
+Once gives the displaced leader the next check, then resumes Count.
+Switch uses Wait after the loss, keeping all previous votes and last check times.
+The table shows scene numbers. First exact is the first update at or after the recorded loss
+with the original AND leading. Stays from requires it to keep the lead through 640.</p>
+<label>Recorded loss<select id="chosen"></select></label>
+<p id="warning"></p>
+<section><table>
+<thead><tr><th>Schedule</th><th>Next<br>check</th><th>First<br>exact</th><th>Stays<br>from</th><th>Live</th><th>Fair</th></tr></thead>
+<tbody id="replay"></tbody>
+</table></section>
+<p class="note">A dash means the event never occurred by 640. Live covers only the remaining scenes.
+The replay selection stays independent of the online comparison above.</p>
+<footer>Adjusted discounts shared background activity. Raw pools activity. Fixed samples four senders.
+Shuffled borrows another receiver’s Adjusted list. Open and Wide keep all pairs. Wide checks 28 pairs
+through 128. The five standard methods check two throughout.</footer>
+</main>
+<script>
+const report = __SUMMARY__
+const el = id => document.getElementById(id)
+const arms = ['Adjusted','Raw','Fixed','Shuffled','Open','Wide']
+const methods = ['Count','Wait']
+const bySeed = key => key.split('-')[0]
+for(const seed of new Set(Object.keys(report.cases).map(bySeed)))el('seed').add(new Option(seed,seed))
+for(const arm of arms)el('method').add(new Option(arm,arm))
+for(let j=0;j<8;j++)el('receiver').add(new Option(j+1,j))
+for(const [key,d] of Object.entries(report.diagnostics)){
+ el('chosen').add(new Option(bySeed(key)+' · Receiver '+d.receiver+' · Scene '+d.stop,key))
+}
+function render(){
+ const key=['seed','mode','feedback'].map(f=>el(f).value).join('-')+'-2'
+ const arm=el('method').value, j=Number(el('receiver').value)
+ const item=report.cases[key][el('span').value]
+ const retained=item.Count.summary.stats[arm].receivers[j].retained
+ el('access').textContent=retained===null?'Both runs use an inaccessible target ring.':
+   retained?'Both schedules retain the two original inputs for this receiver.':'This receiver lacks the original pair under both schedules.'
+ el('cards').innerHTML=methods.map(m=>{
+   const d=item[m].details[arm][j], s=item[m].summary
+   const tile=x=>'<div class="cell" style="--pct:'+(100*x/32)+'%"><span>'+x+'</span></div>'
+   const errors=d.errors.slice(8).map(tile).join('')
+   const label={copy:'copy AND',original:'original AND',other:'other',null:'hidden target'}
+   const events=(d.exits||[]).map(x=>'<p class="note">Lost at '+x.scene+' · next check '+(x.checked===null?'never':x.scene+x.checked)+
+     ' · returns after update '+(x.back===null?'—':x.scene+x.back)+'</p>').join('')
+   return '<article class="'+m+'"><h3>'+m+'</h3><p>Live '+s.stats[arm].receivers[j].errors+' · Fair '+s.fair[arm][j]+
+     '</p><div class="chart">'+errors+'</div><p>Final leader · '+label[d.end]+'</p>'+
+     (retained?(events||'<p class="note">No recorded loss of an original AND leader.</p>'):'')+'</article>'
+ }).join('')
+ el('all').innerHTML=arms.map(a=>{
+   const s=methods.map(m=>item[m].summary.stats[a])
+   const fields=[v=>v.acquire.errors,v=>v.broken.errors,v=>v.probes.after.broken_fair.errors,
+                 v=>v.broken.errors+v.acquire.errors+v.calibration.errors]
+   return '<tr class="'+(a===arm?'selected':'')+'"><td><button>'+a+'</button></td>'+
+     fields.map(f=>'<td>'+s.map(f).join(' / ')+'</td>').join('')+'</tr>'
+ }).join('')
+ el('all').querySelectorAll('button').forEach(b=>b.onclick=()=>{el('method').value=b.textContent; render()})
+}
+function replay(){
+ const d=report.diagnostics[el('chosen').value], first=d.scores.Wait.first_change
+ el('warning').textContent='Count, Once and Switch share the history through scene '+d.stop+
+  '. Online Wait first changed a check at '+first+'. '+
+  (d.scores.Wait.same_exit?'It also lost the correct pair at the recorded scene, following a different history.':
+    'It avoided that loss. Its first exact scene here marks an existing lead.')
+ el('replay').innerHTML=['Count','Once','Switch','Wait'].map(name=>{
+   const s=d.scores[name]
+   return '<tr>'+[name,s.next_check,s.exact_after,s.stable_after,s.live,s.fair].map(v=>'<td>'+(v??'—')+'</td>').join('')+'</tr>'
+ }).join('')
+}
+el('seed').value='3202'
+el('receiver').value='7'
+document.querySelectorAll('.filters select').forEach(s=>s.addEventListener('change',render))
+el('chosen').addEventListener('change',replay)
+render()
+replay()
+</script>
+</html>
