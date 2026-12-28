@@ -328,6 +328,7 @@ Pure CPU, PyTorch. ~5,000 steps/s for instantaneous and streaming.
 | [00085](00085-transition-votes/README.md) | Can a lower cell learn from unreliable changes without accumulating mistakes? | Complete · At two flips frozen errors fell from 8,208 to 2,266 with direct transition fits. At four flips they fell from 8,476 to 6,134. Only one layout passed frozen transfer under multiple flips. |
 | [00086](00086-shared-pairs/README.md) | Can readers build a shared layer from scratch? | Complete · All 48 readers learned from scratch. Demand used eight shared senders in every layout. A different grouping tied on one. Direct used fewer calls and twice as many table entries. |
 | [00087](00087-agreeing-readers/README.md) | Should a cell skip a lesson when only one reader changes? | Complete · With four inputs changing, agreement reduced frozen errors from 9,754 to 502. At two flips all 48 rules recovered. Late readiness flagged none in either case. |
+| [00090](00090-hidden-logic/README.md) | Can readers organize nonlinear senders from scratch? | Planned |
 
 ## Repository structure
 
