@@ -160,8 +160,10 @@ def forecasts(base,single,order,rows,pools,out,info,hashes):
         for child in state:
             net = va.te.Model(200,0,2701)
             net.load_state_dict(child['model'])
-            va.cpu_sample(net.eval(),rows[sample],raw[sample,:,len(ids)])
-            ids.append(va.te.model_hash(net))
+            stamp = va.te.model_hash(net)
+            # Match F111's higher precision reference, with the original tolerances.
+            va.cpu_sample(net.eval().double(),rows[sample],raw[sample,:,len(ids)])
+            ids.append(stamp)
     assert ids==info['weights']
     print(order,'Checked selectors, 10 frozen states, all saved development forecasts and',
           len(ids)*len(sample)*128,'sampled CPU forecasts')
