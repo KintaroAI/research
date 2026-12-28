@@ -329,6 +329,7 @@ Pure CPU, PyTorch. ~5,000 steps/s for instantaneous and streaming.
 | [00089](00089-margin-stop/README.md) | Can a cell safely stop when its lessons contain mistakes? | Planned · Compare a local vote and input margin with continued practice and matched stop times. |
 | [00092](00092-ranked-stop/README.md) | Can a supported input pair replace the current leader? | Planned · Freeze the top two senders when their retained table meets the same margin tests. Count harmful and useful replacements. |
 | [00095](00095-second-check/README.md) | Who should get the second check? | Planned · Direct practice to a strongly ranked pair short of evidence. Compare ordinary and random assignment at two checks. |
+| [00098](00098-reopen-practice/README.md) | Can a frozen learner reopen only where a hidden rule changed? | Planned · Compare direct reader errors and a neighbor check after zero, one or two changes. Measure false starts, preserved paths and signs. |
 
 ## Repository structure
 
