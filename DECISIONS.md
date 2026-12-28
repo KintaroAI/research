@@ -391,3 +391,16 @@ The two lists shared 78.75% of their questions under common
 tie-breaking. Reconsider separate selection if a joint sequence
 preserves forecast quality for both learners while reducing the
 number of distinct questions requested.
+[C53 tested joint selection](#separate-question-cost-from-answer-cost).
+
+## Separate question cost from answer cost
+
+**27 December 2026.** [C53](column/00053-shared-questions/README.md)
+reused C52's 32 pairs. With full access, sharing 56 choices saved
+10.2% of distinct requests while both learners still supplied
+64 answers each and performed slightly more variance calculations.
+The mean Brier increase was 0.000608. Its interval crossed our
+0.0005 tolerance and 31 of 64 learners exceeded it. Keep independent
+choice as the baseline. Revisit sharing when acquiring new inputs
+is costly and test whether earlier private choices preserve quality.
+Report both individual losses and distinct requests.

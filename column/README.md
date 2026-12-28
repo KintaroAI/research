@@ -1,6 +1,6 @@
 # column
 
-**Current · 2026-12-27** · [c/00052](00052-fresh-pairs/README.md) · Complete. At 64 questions, 31 of 32 fresh pairs had lower mean forecast error when each learner chose its own questions. Ten of 64 learners did better borrowing. The gain shrank when practice excluded each test family.
+**Current · 2026-12-27** · [c/00053](00053-shared-questions/README.md) · Complete. With 64 answers per learner, independent selection gave the lowest full-pool error. Sharing 56 choices saved 10.2% of distinct requests but raised mean Brier by 0.000608, with the interval crossing the 0.0005 tolerance.
 Self-organizing competitive categorization cell — a cortical minicolumn model.
 
 ## What
@@ -293,7 +293,7 @@ Pure CPU, PyTorch. ~5,000 steps/s for instantaneous and streaming.
 | [00050](00050-family-balance/README.md) | Can balancing families explain the gain from selecting disagreements? | Complete · Two C47 logs with 32 paired shuffles each. At 64 bits, Brier for Random, Novelty and Disagreement was 0.21320, 0.21240 and 0.20996 on seed 0 and 0.22015, 0.21739 and 0.21461 on seed 1. Novelty covered all seven practice families in seven queries. |
 | [00051](00051-borrowed-curiosity/README.md) | Does a predictor benefit from choosing its own questions? | Complete · Two logged streams paired with independent outcomes, 32 shuffles each. At 64 questions pair Brier was 0.21212 and 0.22012 with own questions versus 0.21559 and 0.22213 after swapping. The schedules shared 83–84% of questions. |
 | [00052](00052-fresh-pairs/README.md) | How often does choosing one’s own questions help on fresh experience? | Complete · With 32 independent pairs and 32 shuffles each, mean Brier favored own questions at 32 and 64. At 64 it fell from 0.213915 to 0.211950. Excluding test families reduced the gain to 0.000619 and 19 of 64 learners benefited from borrowing. |
-| [00053](00053-shared-questions/README.md) | How much practice can two predictors choose together? | Planned · Compare independent, shared and 56 plus eight choices at 64 answers on C52’s 32 pairs. |
+| [00053](00053-shared-questions/README.md) | How much practice can two predictors choose together? | Complete · C52’s 32 pairs, 64 answers per learner. Mean Brier was 0.211950 independently, 0.212712 sharing all choices and 0.212557 sharing the first 56. Both ways of sharing met the tolerance only in the transfer test. |
 
 ## Repository structure
 

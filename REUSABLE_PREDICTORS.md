@@ -12,19 +12,19 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-[C52](column/00052-fresh-pairs/README.md) repeated the question
-swap with 32 fresh pairs. At 64, own questions lowered mean Brier
-from 0.213915 to 0.211950. They helped 31 pairs on average and 54
-of 64 learners. Excluding test families cut the mean gain to 0.000619.
-The two full schedules shared 78.75% of their questions.
+[C53](column/00053-shared-questions/README.md) compared three
+selectors on C52's 32 pairs. Independent choice had the lowest
+full-pool Brier. Sharing the first 56 of 64 choices saved 10.2%
+of distinct requests but raised mean Brier by 0.000608. The interval
+crossed the 0.0005 tolerance. Both shared policies met the average
+tolerance when test families were excluded.
 
-**Next proposal** · Compare independent choice with a common
-sequence selected by mean disagreement and a third option with
-56 common questions followed by eight private choices each. Give
-each learner 64 private answers. Measure distinct requests, mean
-forecast error and individual losses. Start with
-`./research tool "fresh pairs"`, [the replication](column/dev/fresh_pairs.py)
-and [the C52 viewer](/home/user/data/research/column/exp_00052/001_pairs/comparison.html).
+**Next proposal** · Test one private choice every eighth step
+against eight at the end. Resume joint choices from items neither
+learner has used. At 64 private answers each, compare mean and
+individual error, remaining options and distinct requests. Start
+with `./research tool "shared questions"`, [the selectors](column/dev/shared_questions.py)
+and [the C53 viewer](/home/user/data/research/column/exp_00053/001_shared/comparison.html).
 
 [Earlier admission
 with four slots](column/00038-limited-memory/README.md) and the
@@ -225,8 +225,9 @@ families recovered part of the gain.
 average benefit of matching questions to a learner's own feedback
 with full access. [C52](column/00052-fresh-pairs/README.md)
 replicated the average gain on fresh pairs, with a smaller gain
-on excluded families. Test how many choices can be shared before
-adding a third round.
+on excluded families. [C53](column/00053-shared-questions/README.md)
+reduced distinct requests by sharing choices, at some cost to
+full-pool forecasts. Test private choices earlier in practice.
 
 Start with asymmetric tiles. Independently learn **A** to rotate a tile a quarter turn, **B** to reflect it
 and **C** to locate a marked feature. Freeze all three. Choose examples on which order changes the answer.

@@ -424,6 +424,14 @@ across pairs. With full access this happened once. Count distinct
 questions and individual answers separately. At 64 answers per
 learner, the pair requested 77.60 distinct questions on average.
 
+**Share the question while keeping answers private** [C53]. Average
+two learners' disagreement scores to pick an example for both.
+Sharing the first 56 choices reduced distinct requests from 77.60
+to 69.66 per pair on C52's full pools. Both learners still needed
+64 answers and scored all candidates. The final eight private choices
+changed just 2.98 questions per learner on average versus sharing
+all 64. Check costs per learner before claiming any compute saving.
+
 Compare against one cell with enough outputs. Local receptive fields helped on a wider conjunction task [C16].
 A recurrent ring failed to beat single cells on either tested task [C15]. On 16 clusters a single 16-output
 cell scored 0.952 versus 0.452 for three residual cells with four outputs each [C13].
@@ -484,6 +492,14 @@ for 31 of 32 pairs, yet 10 of 64 individuals did better borrowing.
 With each test family excluded the mean gain shrank from 0.001965
 to 0.000619 and 19 learners did better borrowing. These estimates
 describe fresh answers under the same cue rule.
+
+**Check individual losses under joint selection** [C53]. Replaying
+C52's independent paths exactly gave full-pool Brier 0.211950,
+compared with 0.212712 sharing all 64 choices and 0.212557 sharing
+the first 56. Both increases had intervals crossing the 0.0005
+tolerance. With test families excluded both shared policies met
+the average tolerance. Six of 64 learners exceeded it with eight
+private choices and 13 did with none.
 
 ### Testing a shared symbol
 
@@ -1969,8 +1985,9 @@ The [reusable predictors plan](REUSABLE_PREDICTORS.md) sets the order and descri
    helped at fixed feedback [C49] and beat balanced practice with full
    access [C50]. Swapping questions raised mean error for both pairs
    on the full pool [C51]. The average advantage held across fresh
-   pairs [C52]. Test sharing 56 questions before eight individual
-   choices against sharing all 64 and choosing independently.
+   pairs [C52]. Sharing 56 choices saved requests but raised mean
+   full-pool error [C53]. Test one private choice every eight steps
+   against keeping all eight until the end.
 
 ### Other open questions
 
@@ -2001,14 +2018,14 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-27 the toolbox links all **676 numbered reports**. The 131 recent records include replications,
+As of 2026-12-27 the toolbox links all **677 numbered reports**. The 132 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
 | Series | Reports | December 27 additions | Numbering |
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
-| Columns | 52 | [C17]–[C52] | Includes the earlier [C1]–[C16] baselines |
+| Columns | 53 | [C17]–[C53] | Includes the earlier [C1]–[C16] baselines |
 | LLM fundamentals | 106 | [F22]–[F105] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 484 | [V482]–[V485] | Skips 00048 |
 
@@ -2105,6 +2122,7 @@ Run `./research check` after editing.
 [C50]: column/00050-family-balance/README.md
 [C51]: column/00051-borrowed-curiosity/README.md
 [C52]: column/00052-fresh-pairs/README.md
+[C53]: column/00053-shared-questions/README.md
 
 [F1]: llm-fundamentals/00001-karpathy-gpt-local/README.md
 [F2]: llm-fundamentals/00002-llama2c-shakespeare/README.md

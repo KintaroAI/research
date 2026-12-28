@@ -153,11 +153,17 @@ mixed results.
 and 54 of 64 learners. The gain shrank by about two thirds when
 each test family was excluded.
 
-How many question choices need to be private? Compare independent
-selection to one sequence chosen by averaging disagreement across
-learners, and to 56 common questions followed by eight private
-choices each. Keep the 64 answers per learner private. Count
-distinct questions, mean forecast error and individual losses.
+[C53](column/00053-shared-questions/README.md) found that sharing
+56 choices cut distinct requests by 10.2% with full access. The
+increase in mean Brier was 0.000608 and its interval crossed the
+0.0005 tolerance. With each test family excluded, both ways of
+sharing met the average tolerance.
+
+Can earlier private choices guide later joint questions? Test one
+private choice every eight steps against eight at the end. Choose
+jointly from items neither has used. Count distinct requests and
+individual losses at 64 answers per learner.
+
 Transfer to new combinations of signs in word-count differences
 remains open.
 
