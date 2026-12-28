@@ -187,8 +187,11 @@ reports rose. [C84](column/00084-relative-messages/README.md)
 replaced every direct lower label using simultaneous changes
 and dense upper reports. [C85](column/00085-transition-votes/README.md)
 fit differences directly. It recovered 27/32 rules at two flips
-and 15 at four. Can withholding disagreements improve transfer
-beyond withholding an equal number of random votes?
+and 15 at four. [C87](column/00087-agreeing-readers/README.md)
+withheld disagreements. With four flips it recovered 47/48
+rules, against four with matched random withholding. None
+passed the final readiness test. Can comparisons between
+competing rules replace a zero-error stopping criterion?
 
 [Learned connections protocol](REUSABLE_PREDICTORS.md#3-learned-connections)
 

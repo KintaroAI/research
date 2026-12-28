@@ -777,3 +777,12 @@ senders per layout. A different solution on 8602 used just as
 few. Both were correct everywhere. Credit both and compare
 transfer to new combinations. Keep a direct four-input control
 because it made fewer live errors at half the total lookups.
+
+## Withhold ambiguous changes but keep checking
+
+**28 December 2026.** [C87](column/00087-agreeing-readers/README.md)
+improved performance on every multi-flip layout during practice.
+At two flips, errors raising every candidate's cost equally
+prevented readiness despite exact recovery. Keep agreement
+when several inputs change. Measure a rule against alternatives
+before freezing and count false stops separately.

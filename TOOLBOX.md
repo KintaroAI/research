@@ -959,6 +959,18 @@ finished perfectly. Accumulating with immediate sign agreement
 made 2,042 live errors versus 4,502 for direct fitting.
 [Compare signal errors with the resulting tables](/home/user/data/research/column/exp_00085/001_transition_votes/comparison.html).
 
+**Withhold ambiguous changes** [C87]. When only one of the two
+learned readers changes its answer, advance the input history
+and pay for both checks but cast no vote. At four flips Agree
+learned 47/48 lower rules versus 18 using all reports and four
+with matched random withholding. The two new layouts made zero
+upper errors. At two flips all 48 rules worked. Every accepted
+false toggle there left the correct input pattern unchanged,
+adding the same cost to all functions. By the end no learner
+passed the old zero-contradiction check under either noisy
+condition. One correct table lost to a more experienced rival.
+[Inspect the surviving evidence](/home/user/data/research/column/exp_00087/001_agreeing_readers/comparison.html).
+
 ### Sharing computations by counting requests
 
 **Ask which pairs other readers could reuse** [C86]. Start both
@@ -2573,14 +2585,14 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-28 the toolbox links all **719 numbered reports**. The 174 recent records include replications,
+As of 2026-12-28 the toolbox links all **720 numbered reports**. The 175 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
 | Series | Reports | December 27–28 additions | Numbering |
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
-| Columns | 86 | [C17]–[C86] | Includes the earlier [C1]–[C16] baselines |
+| Columns | 87 | [C17]–[C87] | Includes the earlier [C1]–[C16] baselines |
 | LLM fundamentals | 115 | [F22]–[F114] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 484 | [V482]–[V485] | Skips 00048 |
 
@@ -2711,6 +2723,7 @@ Run `./research check` after editing.
 [C84]: column/00084-relative-messages/README.md
 [C85]: column/00085-transition-votes/README.md
 [C86]: column/00086-shared-pairs/README.md
+[C87]: column/00087-agreeing-readers/README.md
 
 [F1]: llm-fundamentals/00001-karpathy-gpt-local/README.md
 [F2]: llm-fundamentals/00002-llama2c-shakespeare/README.md

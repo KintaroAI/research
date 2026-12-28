@@ -1,6 +1,6 @@
 # Column
 
-Latest check (2026-12-28) · c/00086 · Complete. All 48 readers built working two-layer rules without prior training. Every control also passed. One different grouping tied the minimum eight shared calls.
+Latest check (2026-12-28) · c/00087 · Complete. Skipping lessons when the two readers disagreed recovered 48/48 rules with two flips and 47/48 with four. With four flips matched random withholding got four. The old stopping rule recognized none at the end.
 Self-organizing competitive categorization cell — a cortical minicolumn model.
 
 ## Repository Structure
@@ -19,7 +19,7 @@ make test               # legacy import smoke test only, see below
 ```
 
 The legacy `dev/Makefile` flattens its Python assertions into a comment.
-For C32 through C86 run `make test verify` in the experiment directory. The
+For C32 through C87 run `make test verify` in the experiment directory. The
 dedicated tests and archive checks run independently of the legacy recipe.
 
 ## Conventions

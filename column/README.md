@@ -1,6 +1,6 @@
 # column
 
-**Current · 2026-12-28** · [c/00086](00086-shared-pairs/README.md) · Complete. All 48 readers built working two-layer rules without prior training. Every control also passed. One different grouping tied the minimum eight shared calls.
+**Current · 2026-12-28** · [c/00087](00087-agreeing-readers/README.md) · Complete. Skipping lessons when the two readers disagreed recovered 48/48 rules with two flips and 47/48 with four. With four flips matched random withholding got four. The old stopping rule recognized none at the end.
 Self-organizing competitive categorization cell — a cortical minicolumn model.
 
 ## What
@@ -327,6 +327,7 @@ Pure CPU, PyTorch. ~5,000 steps/s for instantaneous and streaming.
 | [00084](00084-relative-messages/README.md) | Can temporal changes replace every lower label? | Complete · On a single-bit walk Change learned 32/32 relative rules with no direct lower feedback. Ordinary got 23, shuffled zero. A final sign exchange eliminated 8,192 upper errors. |
 | [00085](00085-transition-votes/README.md) | Can a lower cell learn from unreliable changes without accumulating mistakes? | Complete · At two flips frozen errors fell from 8,208 to 2,266 with direct transition fits. At four flips they fell from 8,476 to 6,134. Only one layout passed frozen transfer under multiple flips. |
 | [00086](00086-shared-pairs/README.md) | Can readers build a shared layer from scratch? | Complete · All 48 readers learned from scratch. Demand used eight shared senders in every layout. A different grouping tied on one. Direct used fewer calls and twice as many table entries. |
+| [00087](00087-agreeing-readers/README.md) | Should a cell skip a lesson when only one reader changes? | Complete · With four inputs changing, agreement reduced frozen errors from 9,754 to 502. At two flips all 48 rules recovered. Late readiness flagged none in either case. |
 
 ## Repository structure
 

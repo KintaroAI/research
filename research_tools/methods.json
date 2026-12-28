@@ -1141,11 +1141,13 @@
       "complementary orientations",
       "label changes",
       "transition votes",
-      "learning differences"
+      "learning differences",
+      "agreeing readers",
+      "withhold ambiguous changes"
     ],
-    "inputs": "Frozen learned XOR readers on four-cell cycles, a dense correctness report on each upper answer, and a walk with one changing raw bit. Reset all lower learners. C85 also permits two or four simultaneous flips. Keep the previous input and initial pattern.",
+    "inputs": "Frozen learned XOR readers on four-cell cycles, a dense correctness report on each upper answer, and a walk with one changing raw bit. Reset all lower learners. C85 also permits two or four simultaneous flips. Keep the previous input and initial pattern. C87 withholds the vote when just one reader changes. Continue updating the preceding pattern and paying for both checks.",
     "outputs": "A local relative rule with a freely chosen sign. Exchange signs using the first reader answers and check each edge. Accept either common orientation per component. Score five functions up to sign against local changes. Read their minimizing consensus and align signs immediately.",
-    "evidence": "C84 Change learned all 32 relative rules by scene 384 versus 23 by 1,024 for ordinary ranking. Two rounds of sign exchange reduced errors from 8,192 to zero on 16,384 upper tests. C85 two flips reduced frozen errors from 8,208 to 2,266 with direct fits. A cumulative fit on one-flip walks learned faster.",
+    "evidence": "C84 Change learned all 32 relative rules by scene 384 versus 23 by 1,024 for ordinary ranking. Two rounds of sign exchange reduced errors from 8,192 to zero on 16,384 upper tests. C85 two flips reduced frozen errors from 8,208 to 2,266 with direct fits. A cumulative fit on one-flip walks learned faster. C87 Agree recovered 48/48 rules at two flips and 47/48 at four. At four flips All recovered 18 and matched random withholding four.",
     "limits": "Only the new lower assignments have no direct labels. The initial upper interface is given. A single wrong toggle can corrupt later signs.",
     "code": [
       "column/dev/relative_messages.py:train",
@@ -1155,17 +1157,21 @@
       "column/dev/transition_votes.py:Differences",
       "column/dev/transition_votes.py:TransitionNode",
       "column/dev/transition_votes.py:train",
-      "column/dev/transition_votes.py:same_contacts"
+      "column/dev/transition_votes.py:same_contacts",
+      "column/dev/agreeing_readers.py:learn",
+      "column/dev/agreeing_readers.py:train",
+      "column/dev/agreeing_readers.py:refit"
     ],
     "negative": {
       "C84": "Shuffling scenes gave zero learned rules. Practice cost 32,768 upper correctness reports and 16,358 live errors before agreement.",
-      "C85": "At four flips direct fitting learned 15/32 rules. No layout passed both late and frozen criteria at two or four flips. Clean walks gave one false readiness declaration."
+      "C85": "At four flips direct fitting learned 15/32 rules. No layout passed both late and frozen criteria at two or four flips. Clean walks gave one false readiness declaration.",
+      "C87": "At two flips a fresh tie prevented strict superiority. At four, one correct table lost to an experienced opponent. Neither noisy condition retained a single ready learner by the end."
     },
     "related": {
       "learning-from-two-readers": "Contrast supervision by a reliable neighbor with evidence from synchronized changes.",
       "sharing-computations-by-counting-requests": "Discover both layers from scratch when upper connections are unavailable."
     },
-    "next": "Test withholding a vote when only one reader changes. Match the number of votes by thinning indiscriminately."
+    "next": "Compare the evidence margin of each function with its rivals before stopping. A mismatch shared by every candidate cannot help distinguish them."
   },
   "sharing-computations-by-counting-requests": {
     "aliases": [

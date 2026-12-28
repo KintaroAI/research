@@ -35,17 +35,14 @@ on intact returns. On 26 accepted partial returns mistakes fell from
 Test first-report errors before using it under noise.
 [Inspect the first correction](/home/user/data/research/column/exp_00077/001_remembered_guesses/comparison.html).
 
-[C84](column/00084-relative-messages/README.md) used
-previously learned upper readers with dense feedback to recover
-32/32 new lower rules with no direct lower feedback. Single-bit
-changes supplied the signal. Exchanging signs after training
-cut 8,192 errors to zero. Half the cycles used equally valid
-reversed signs. [C85](column/00085-transition-votes/README.md)
-aligned signs at the start. With two changing inputs, fitting
-differences directly recovered 27/32 rules versus one by
-accumulating reports. At four flips it recovered 15. Try
-withholding disagreements.
-[Inspect transition fits](/home/user/data/research/column/exp_00085/001_transition_votes/comparison.html).
+[C87](column/00087-agreeing-readers/README.md) used
+previously trained upper readers and no lower labels. With
+four bits changing, skipping disagreements between the two
+readers recovered 47/48 lower rules against 18 with all reports
+and four with matched random withholding. The old stopping rule
+identified none. Compare against the closest competing rule
+before freezing.
+[Inspect the lessons](/home/user/data/research/column/exp_00087/001_agreeing_readers/comparison.html).
 
 [C86](column/00086-shared-pairs/README.md) learned both
 layers from scratch on one-bit walks. All 48 readers and every
