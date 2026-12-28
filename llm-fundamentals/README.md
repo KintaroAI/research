@@ -303,7 +303,7 @@ pip install torch numpy
 | [00129-compact-split](./00129-compact-split/) | Planned | Can a temporary subset of weights become a second specialist after an alarm? |
 | [00130-rare-passages](./00130-rare-passages/) | Planned | Compare alarm timing on rare arrivals without changing the learners. |
 | [00131-twice](./00131-twice/) | Planned | Train on gradual and abrupt changes after two unusually hard passages. |
-| [00132-first-gradual](./00132-first-gradual/) | Planned | Test Twice on a gradual first encounter with Shakespeare from two stories-only starts. |
+| [00132-first-gradual](./00132-first-gradual/) | Under review | Twice detected a gradual first Shakespeare encounter after two examples in both seeds. It beat Single by 0.493 and 0.514 bits per character after return and saved 12.5% of Permanent’s live forecasts. |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 
