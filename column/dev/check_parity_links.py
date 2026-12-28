@@ -103,7 +103,8 @@ def receiver(rec, info, rows, j, cfg, task, flipped, width, fresh, probes):
         law = '0001' if task=='AND' else '0110'
         truth = tuple(sorted((order[a],order[b])))
         key = audit.PAIRS.index(truth)
-        roles = {order.index(h)%8 for h in audit.PAIRS[first[0]]}
+        # Decoys occupy positions 16..23 and have no original role.
+        roles = {order.index(h)%8 for h in audit.PAIRS[first[0]] if order.index(h)<16}
         elapsed = None
         for t in range(384,641):
             if t == 640:
