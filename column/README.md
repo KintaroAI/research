@@ -305,6 +305,7 @@ Pure CPU, PyTorch. ~5,000 steps/s for instantaneous and streaming.
 | [00062](00062-vote-age/README.md) | Should a candidate need 64 observations before it can win? | Complete · Requiring 64 trials improved credited transfer on all four earlier histories and hurt both fresh histories. Seven of eight first wins came later despite fewer reversals. Keep ordinary voting. |
 | [00063](00063-noisy-practice/README.md) | Do protected links help without clean practice before copies separate? | Complete · Extend observation noise through 384. Adjusted won against Raw on all six seeds. Three correct pairs lost the lead after corrupted reports and received no further checks for 83 to 136 scenes. |
 | [00065](00065-parity-links/README.md) | Can a shared rhythm reveal the inputs to XOR when pooled association cancels? | Planned · Compare current and previous activity groups with pooled ranking, random links and wide search. Include fair training and a hidden control. |
+| [00066](00066-single-partner/README.md) | Can a single partner vote reveal XOR among independent fair senders? | Planned · Compare independent and copied senders on C65 draws and two fresh seeds. Measure retained pairs and actual forecasts. |
 
 ## Repository structure
 
