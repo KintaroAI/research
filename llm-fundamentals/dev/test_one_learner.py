@@ -35,3 +35,29 @@ class Branch(unittest.TestCase):
         for trial in [other,arms['Most']]:
             lr.update(trial,0,row)
         self.assertEqual(eb.fingerprints(other),eb.fingerprints(arms['Most']))
+
+class Competition(unittest.TestCase):
+    def test_parent_and_ties(self):
+        from single_score import contest
+        old=np.ones((2,128,4))
+        old[:,:,1:]=2
+        copy=np.ones((2,128))
+        copy[:,32:]=9
+        mask=np.array([[True,True,False,False],[False,False,True,True]])
+        r=contest(old,old,copy,mask,0)
+        np.testing.assert_array_equal(r['Add'][0],[0,4])
+        np.testing.assert_array_equal(r['Replace'][0],[4,4])
+        np.testing.assert_array_equal(r['Replace'][2],[2,3])
+        np.testing.assert_array_equal(r['Add'][2],[3,3])
+        self.assertGreater(r['Replace'][1][0],r['Add'][1][0])
+        copy[:,32:]=0
+        np.testing.assert_array_equal(contest(old,old,copy,mask,0)['Add'][0],r['Add'][0])
+
+    def test_acquisition_requires_new_skill(self):
+        from single_score import contest, summarize
+        old=np.ones((3072,128,4))
+        r=contest(old,old,old[:,:,0],np.ones((len(old),4),bool),1)
+        status=summarize(r)['Add']
+        self.assertTrue(status['checks']['retain'])
+        self.assertFalse(status['checks']['acquire'])
+        self.assertFalse(status['passed'])
