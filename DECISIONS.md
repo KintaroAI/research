@@ -1201,3 +1201,13 @@ started the second reader on high prefix loss alone.
 All twelve pairs passed. Blind invitation at the same cost
 lost about 0.31 bits per character on Shakespeare. Compare
 early release on the same inputs before choosing a rule.
+
+## Keep the two-prefix decision as the cost baseline
+
+**28 December 2026.** [F138](llm-fundamentals/00138-invite-release/README.md)
+tested selective invitation followed by agreement on all
+twelve final pairs. It saved 38.60% of cached forecasts.
+Both prefixes and immediate choice also passed at 37.50%.
+The cheaper combination lost too much on two Shakespeare
+tests. Measure time on a stream with unannounced returns
+before choosing between the passing rules.

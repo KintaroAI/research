@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-28)** · 138 experiments through [00137](00137-rouse/README.md). One reader called its partner on 97.2% of Shakespeare and 14.1% of stories. All twelve frozen pairs passed at 22.16% fewer forecasts on average. Blind calls lost about 0.31 on Shakespeare.
+**State (2026-12-28)** · 139 experiments through [00138](00138-invite-release/README.md). Invitation followed by agreement saved 38.60% on twelve frozen pairs. Choosing by both prefixes alone passed at 37.50%. Invitation plus immediate choice saved 43.04% but missed two Shakespeare limits.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -310,6 +310,7 @@ pip install torch numpy
 | [00135-live-arrivals](./00135-live-arrivals/) | Complete | All twelve passed the learning comparisons. Four split late. After 4,124 stories Shakespeare loss rose by 0.00854 on average versus 0.39958 alone. The specialist won only 5–15 returning updates. |
 | [00136-wake-style](./00136-wake-style/) | Complete | On two frozen F132 pairs, choosing after 32 saved 37.50% with worst loss +0.01797. Agreement cut the worst gap to +0.00204 and saved about 30%. Leaving the idle reader off cost 0.699 and 0.723 on Shakespeare. |
 | [00137-rouse](./00137-rouse/) | Complete | One prefix saved 22.16% of balanced forecasts on 12/12 frozen pairs. The worst Shakespeare gap was +0.02337. Skipping hurt on 167 of 168 skipped Shakespeare passages. |
+| [00138-invite-release](./00138-invite-release/) | Complete | Rouse + Agree saved 38.60% of forecasts across twelve frozen F135 pairs. Prefix alone also passed all twelve and saved 37.50%. Rouse + Prefix saved 43.04% but missed on Shakespeare twice. |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 

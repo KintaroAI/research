@@ -2180,6 +2180,18 @@ Shakespeare cost. Calibration followed a long story run. The same
 open tests and two starts recur. No measured speedup.
 [See the invitation threshold](/home/user/data/research/llm-fundamentals/exp_00137/001_rouse/comparison.html).
 
+**Combine selective invitation with early release** [F138].
+Use [F137] to start the second reader, then [F136] to
+release one on agreement. Across the same twelve frozen
+pairs this saved 38.60% on average and met every 0.03
+style margin. Starting both and choosing after 32 targets
+also passed, saving 37.50%. Combining invitation with
+immediate choice saved 43.04% but missed Shakespeare
+twice. Forecast counts assume cached state. A delayed
+start may cost time when the other prefix has to catch up.
+Both readers remain stored. No online training here.
+[Inspect the cost and quality of each decision](/home/user/data/research/llm-fundamentals/exp_00138/001_release/comparison.html).
+
 **Check again with three forecasts** [F117]. Requiring the
 prefix winner to lead both rivals by eight bits saved 29–30%
 of cached forecasts but missed the 0.01 loss limit in two of
@@ -3206,7 +3218,7 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-28 the toolbox links all **768 numbered reports**. The 223 recent records include replications,
+As of 2026-12-28 the toolbox links all **769 numbered reports**. The 224 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
@@ -3214,7 +3226,7 @@ used open tests and left the closed exam sealed.
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
 | Columns | 112 | [C17]–[C112] | Includes the earlier [C1]–[C16] baselines |
-| LLM fundamentals | 138 | [F22]–[F137] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
+| LLM fundamentals | 139 | [F22]–[F138] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 484 | [V482]–[V485] | Skips 00048 |
 
 A link under *Related* points to a variant, baseline, diagnostic or implementation in the same family. Some earlier
@@ -3509,6 +3521,7 @@ Run `./research check` after editing.
 [F135]: llm-fundamentals/00135-live-arrivals/README.md
 [F136]: llm-fundamentals/00136-wake-style/README.md
 [F137]: llm-fundamentals/00137-rouse/README.md
+[F138]: llm-fundamentals/00138-invite-release/README.md
 
 [V1]: visual-motor-agent/00001-pixel-agent-and-babbling/README.md
 [V2]: visual-motor-agent/00002-acting-without-reward/README.md

@@ -12,23 +12,33 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-[F135](llm-fundamentals/00135-live-arrivals/README.md) split a
-story-trained Transformer after two unusually difficult
-passages. All twelve gradual Shakespeare arrivals passed
-learning and cost checks. Eight met the deadline. After
-4,124 more stories Shakespeare loss rose by 0.00854 bits
-per character on average versus 0.39958 with one learner.
-The specialist took just 5–15 updates on return. Dropping
-its final vote would cost 0.669–0.724 on Shakespeare.
-[F136](llm-fundamentals/00136-wake-style/README.md) saved about
-30% of cached forecasts using both readers on the prefix,
-then releasing one when both parts agreed on the winner.
-Immediate choice after 32 also passed. [F137](llm-fundamentals/00137-rouse/README.md)
-started with just the recently busier reader. It called the
-other on 97.23% of Shakespeare and 14.13% of stories, saving
-22.16% of balanced forecasts. Check whether the two cost
-reductions combine on these same frozen pairs.
+**Keep the quiet reader available.** [F135](llm-fundamentals/00135-live-arrivals/README.md)
+split a story-trained Transformer after two unusually difficult
+passages. All twelve gradual Shakespeare mixtures passed the
+learning and cost tests. Eight met the deadline. After 4,124
+more stories the mean Shakespeare loss rose by 0.00854 bits
+per character versus 0.39958 with one learner. The specialist
+received just 5–15 updates during that return.
 [Compare all twelve trials](/home/user/data/research/llm-fundamentals/exp_00135/001_arrivals/comparison.html).
+
+[F138](llm-fundamentals/00138-invite-release/README.md) combined
+[selective invitation](llm-fundamentals/00137-rouse/README.md)
+and [early release](llm-fundamentals/00136-wake-style/README.md).
+It saved 38.60% of cached forecasts on average and passed all
+twelve frozen tests. Choosing after both 32-character prefixes
+also passed at 37.50%. Both readers remain stored. The trials
+share two starts and open tests. The closed exam stayed sealed.
+[See the tradeoff](/home/user/data/research/llm-fundamentals/exp_00138/001_release/comparison.html).
+
+**Next test.** Start from the same F135 pairs. After identical
+story histories, randomly continue the stories or reintroduce
+Shakespeare sparsely without warning. Compare always mixing,
+both prefixes, and invitation with agreement. Score the first
+returning passage before any update, recovery and story cost.
+Time actual forecasts, including catch-up, and charge dormant
+storage. Then test the cheaper private weights below.
+
+## Other leads from December 28
 
 [F134](llm-fundamentals/00134-partial-twice/README.md) shared the
 attention layers and let two private copies compete on
