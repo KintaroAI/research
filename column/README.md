@@ -1,6 +1,6 @@
 # column
 
-**Current · 2026-12-28** · [c/00097](00097-distracting-wires/README.md) · Complete. Using two disjoint ways to make a signal recovered 1,120/1,120 eligible pairs on independent scenes and 802 on walks. All 1,167 wrong additions by the old-answer check still reproduced the old answer.
+**Current · 2026-12-28** · [c/00098](00098-reopen-practice/README.md) · Complete. Two additional neighbor reports localized all 140 changed rules, leaving 756 unchanged cells frozen. With opposite changes direct reports made 153 false starts and 9,214 test errors.
 Self-organizing competitive categorization cell — a cortical minicolumn model.
 
 ## What
@@ -338,6 +338,7 @@ Pure CPU, PyTorch. ~5,000 steps/s for instantaneous and streaming.
 | [00095](00095-second-check/README.md) | Who should get the second check? | Complete · Target repaired all seven remaining errors and froze 224/224 rules. With equal practice it led 223 to 183 and 163. Five layouts made more live errors. |
 | [00096](00096-unfamiliar-messages/README.md) | Can the signals tell us which connections to add? | Complete · Novel signals recovered the supplied wiring on 560/560 independent streams, with 11.40% transfer error versus 13.64% at random. One-bit walks missed the primary test at 404/560. |
 | [00097](00097-distracting-wires/README.md) | Can a reader find useful connections among distracting wires? | Complete · Disjoint derivations matched supplied wiring at 11.40% error against 15.46% with matched old-answer validation and 17.16% at random. Walks missed the 90% target. |
+| [00098](00098-reopen-practice/README.md) | Can a frozen learner reopen only where a hidden rule changed? | Complete · All 140 changed cells recovered. All 756 unaffected cells stayed frozen. The gain required opposite changes. Three simultaneous errors could still implicate an innocent cell. |
 
 ## Repository structure
 

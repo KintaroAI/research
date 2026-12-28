@@ -224,6 +224,10 @@ improve transfer without depriving alternatives of practice?
 remaining errors. One wrong assignment cost 35 lessons. Can
 upper errors locate a changed lower rule and reopen just its
 practice after all rules have frozen?
+[C98](column/00098-reopen-practice/README.md) recovered every
+change in 140 opportunities while preserving all unaffected
+cells. Can a previous rule return without relearning? What
+happens when a new rule first resembles an old one?
 
 [Learned connections protocol](REUSABLE_PREDICTORS.md#3-learned-connections)
 

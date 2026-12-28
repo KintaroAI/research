@@ -913,3 +913,11 @@ showed that a distractor could cancel in the old answer yet
 change the next task. Requiring a second derivation recovered
 every eligible pair on independent scenes. Try a distracting
 task that has two valid derivations of its own.
+
+## Ask neighbors before reopening when two readers fail
+
+**28 December 2026.** [C98](column/00098-reopen-practice/README.md)
+found no benefit for one change per cycle. With two opposite
+changes, checking two other reports prevented 153 false starts.
+Test whether a saved rule can return on evidence, and charge
+for the reports. Three simultaneous errors remain ambiguous.

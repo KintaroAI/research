@@ -26,12 +26,12 @@ alone admitted 1,167 wrong connections. Try giving distractors
 their own second grouping. Walks still missed coverage.
 [Inspect distractors](/home/user/data/research/column/exp_00097/001_distracting_wires/comparison.html).
 
-[C95](column/00095-second-check/README.md) sent one of two checks
-to a strong candidate short of evidence. With trained upper
-XOR readers, all 224 lower rules froze correctly. Fresh upper
-test errors fell from 1,532 to zero, a gain on three layouts.
-Test reopening practice when a hidden connection changes.
-[Compare checks](/home/user/data/research/column/exp_00095/001_second_check/comparison.html).
+[C95](column/00095-second-check/README.md) froze all 224
+lower rules correctly under trained upper readers. [C98](column/00098-reopen-practice/README.md)
+asked neighboring readers to locate errors. All 140 changes
+recovered while 756 unaffected cells stayed frozen. Test
+remembering a displaced rule and restoring it on return.
+[Inspect the alarms](/home/user/data/research/column/exp_00098/001_reopen_practice/comparison.html).
 
 [C90](column/00090-hidden-logic/README.md) made grouping
 matter with nonlinear hidden rules. [C93](column/00093-ready-pairs/README.md)

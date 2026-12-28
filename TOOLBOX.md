@@ -1007,6 +1007,18 @@ Five of 28 had more live mistakes. Four trained upper XOR
 networks provided the reports.
 [Trace each check](/home/user/data/research/column/exp_00095/001_second_check/comparison.html).
 
+**Localize the problem before reopening practice** [C98].
+On four-sender XOR cycles, reopen a cell when both its readers
+err and the two other readers succeed. Orient the new rule to
+the opposite of the just-sent message. This repaired all 140
+changes and left 756 unaffected cells untouched. With two
+opposite changes, using only the direct reports caused 153
+false starts and 9,214 upper errors against zero. With at most
+one change per cycle the methods tied. Three simultaneous
+errors can implicate an innocent sender. Monitoring cost 16
+extra bits per scene, including when nothing changed.
+[See why all four readers can fail](/home/user/data/research/column/exp_00098/001_reopen_practice/comparison.html).
+
 ### Sharing computations by counting requests
 
 **Ask which pairs other readers could reuse** [C86]. Start both
@@ -2786,14 +2798,14 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-28 the toolbox links all **736 numbered reports**. The 191 recent records include replications,
+As of 2026-12-28 the toolbox links all **737 numbered reports**. The 192 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
 | Series | Reports | December 27–28 additions | Numbering |
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
-| Columns | 97 | [C17]–[C97] | Includes the earlier [C1]–[C16] baselines |
+| Columns | 98 | [C17]–[C98] | Includes the earlier [C1]–[C16] baselines |
 | LLM fundamentals | 121 | [F22]–[F120] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 484 | [V482]–[V485] | Skips 00048 |
 
@@ -2935,6 +2947,7 @@ Run `./research check` after editing.
 [C95]: column/00095-second-check/README.md
 [C96]: column/00096-unfamiliar-messages/README.md
 [C97]: column/00097-distracting-wires/README.md
+[C98]: column/00098-reopen-practice/README.md
 
 [F1]: llm-fundamentals/00001-karpathy-gpt-local/README.md
 [F2]: llm-fundamentals/00002-llama2c-shakespeare/README.md

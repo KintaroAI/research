@@ -1,6 +1,6 @@
 # Column
 
-Latest check (2026-12-28) · c/00097 · Complete. Using two disjoint ways to make a signal recovered 1,120/1,120 eligible pairs on independent scenes and 802 on walks. All 1,167 wrong additions by the old-answer check still reproduced the old answer.
+Latest check (2026-12-28) · c/00098 · Complete. Two additional neighbor reports localized all 140 changed rules, leaving 756 unchanged cells frozen. With opposite changes direct reports made 153 false starts and 9,214 test errors.
 Self-organizing competitive categorization cell — a cortical minicolumn model.
 
 ## Repository Structure
@@ -19,7 +19,7 @@ make test               # legacy import smoke test only, see below
 ```
 
 The legacy `dev/Makefile` flattens its Python assertions into a comment.
-For C32 through C97 run `make test verify` in the experiment directory. The
+For C32 through C98 run `make test verify` in the experiment directory. The
 dedicated tests and archive checks run independently of the legacy recipe.
 
 ## Conventions
