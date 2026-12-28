@@ -387,6 +387,14 @@ with no losses versus averaging. Of 972 edits on the 36 disagreements,
 was perfect with both rules. The original words have a unique decoding,
 and the evaluator supplies the edit address.
 
+**Give identical moves two valid readings** [C47]. Only request edits
+available in both. Of 22,089 paired edits, 9,404 worked either way.
+On the 12,685 conflicts an answer from moves alone can satisfy half
+the equally likely histories. A preceding order raised accuracy there
+to 67.99% versus 50% with independent cues. The selector knew the
+five-word dictionary. Just three of 839 longer inputs had new
+differences between the readings' word counts.
+
 Compare against one cell with enough outputs. Local receptive fields helped on a wider conjunction task [C16].
 A recurrent ring failed to beat single cells on either tested task [C15]. On 16 clusters a single 16-output
 cell scored 0.952 versus 0.452 for three residual cells with four outputs each [C13].
@@ -401,6 +409,12 @@ information when repetitions carried the answer [C18].
 For repeated cues, compare how often A preceded B with how often B preceded A. Keep directions stable within
 a branch and opposite across branches. One exception per training block exposed a distractor, raising paired
 success from 24/72 to 72/72 in each cue family despite identical training accuracy [C19].
+
+When order is noisy, test it hidden, independent of the answer and reversed
+[C47]. After 429 binary outcomes the selector reached 67.99% on conflicting
+edits versus 50%, 50% and 32.01% respectively. The ceiling was 68.08%.
+Check where the cue has no information. The choice still flipped on all
+389 such strings. The two-event order was supplied directly.
 
 ### Testing a shared symbol
 
@@ -1881,7 +1895,8 @@ The [reusable predictors plan](REUSABLE_PREDICTORS.md) sets the order and descri
    led to faster discovery with learned cuts [C42]. Hiding the fixed count [C43] and
    varying it at matched lengths [C44] preserved standard transfer. Matching move totals
    [C45] confirmed sensitivity to order. Groupings can differ and still produce the same
-   effect [C46]. Test identical strings with two valid original readings next.
+   effect [C46]. When two readings are legal, order can help [C47]. Test whether
+   the learner can estimate when the order is informative.
 
 ### Other open questions
 
@@ -1912,14 +1927,14 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-27 the toolbox links all **670 numbered reports**. The 125 recent records include replications,
+As of 2026-12-27 the toolbox links all **671 numbered reports**. The 126 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
 | Series | Reports | December 27 additions | Numbering |
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
-| Columns | 46 | [C17]–[C46] | Includes the earlier [C1]–[C16] baselines |
+| Columns | 47 | [C17]–[C47] | Includes the earlier [C1]–[C16] baselines |
 | LLM fundamentals | 106 | [F22]–[F105] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 484 | [V482]–[V485] | Skips 00048 |
 
@@ -2010,6 +2025,7 @@ Run `./research check` after editing.
 [C44]: column/00044-variable-count/README.md
 [C45]: column/00045-matched-moves/README.md
 [C46]: column/00046-split-effects/README.md
+[C47]: column/00047-ambiguous-context/README.md
 
 [F1]: llm-fundamentals/00001-karpathy-gpt-local/README.md
 [F2]: llm-fundamentals/00002-llama2c-shakespeare/README.md

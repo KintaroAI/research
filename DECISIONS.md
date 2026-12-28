@@ -316,3 +316,16 @@ losses on seed 1. Seed 0 was already perfect. Retain averaging as
 the baseline and keep the strongest split as a comparison. Revisit
 the choice when both rules have room to improve, and distinguish
 uncertainty about an unseen dictionary from genuine ambiguity.
+[C47 allowed both readings](#measure-when-context-helps).
+
+## Measure when context helps
+
+**27 December 2026.** [C47](column/00047-ambiguous-context/README.md)
+allowed two readings of identical moves and scored the same edit on
+both. Keep conflicting effects separate from the 9,404 of 22,089
+requests that work either way. The order of earlier events raised
+conflict accuracy from 50% to 67.99% on both seeds, yet changed the
+answer on every uninformative string too. Check probability estimates
+on neutral cues before relying on a switch as evidence of useful
+context. Revisit generalization with unfamiliar differences in word
+counts and with candidate rank balanced against cue meaning.

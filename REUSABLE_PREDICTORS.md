@@ -12,18 +12,18 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-[C46](column/00046-split-effects/README.md) compared the strongest
-split with averaging on 1,161 strings unseen by either frozen C44
-learner. Both readings preserved every unedited board. Best fixed
-922 edits on seed 1 without losses and tied a perfect seed 0. Keep
-both rules for now. Score equivalent effects together.
+[C47](column/00047-ambiguous-context/README.md) allowed two readings
+of the same moves. A noisy earlier order raised accuracy on conflicting
+edits from 50% to 67.99% on both seeds. The selector also switched
+on all 389 strings where the order gave no information. Only three
+of 839 test strings used new differences in word counts.
 
-**Next proposal** · Add `BAB` to the generator so `BA BA AB` and
-`BAB AAB` are both legal. Pair identical strings and edits under
-equally likely readings. Count how often their maps differ before
-testing a preceding context cue. Start with
-`./research tool "action segmentation"`, [the scoring code](column/dev/split_effects.py)
-and [the C46 viewer](/home/user/data/research/column/exp_00046/001_effects/comparison.html).
+**Next proposal** · Learn when to trust the cue from edit feedback.
+On conflicts, compare predicted probabilities with fixed 75% and
+even odds. Measure informative and neutral cases separately and hold
+out entire patterns of word-count differences. Start with
+`./research tool "noisy context"`, [the selector](column/dev/ambiguous_context.py)
+and [the C47 viewer](/home/user/data/research/column/exp_00047/001_context/comparison.html).
 [Earlier admission
 with four slots](column/00038-limited-memory/README.md) and the
 [weaker-signal test](#3-learned-connections) remain open.
@@ -211,8 +211,9 @@ exposed residual errors when applying an operation within a parsed
 sequence. [C45](column/00045-matched-moves/README.md) matched primitive
 move totals and confirmed sensitivity to order. [C46](column/00046-split-effects/README.md)
 tested two rules for combining scores. Different cuts sometimes
-preserved even the edited outcome. Allow two valid underlying
-groupings before adding a third round.
+preserved even the edited outcome. [C47](column/00047-ambiguous-context/README.md)
+allowed both groupings and found that preceding context helped on
+conflicts. Test when to trust that context before adding a third round.
 
 Start with asymmetric tiles. Independently learn **A** to rotate a tile a quarter turn, **B** to reflect it
 and **C** to locate a marked feature. Freeze all three. Choose examples on which order changes the answer.

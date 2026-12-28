@@ -124,10 +124,13 @@ split with averaging. It fixed 922 edits on previously unused strings
 on one seed and tied on the other. Both readings always executed the
 same moves. The generator allowed only the first spelling.
 
-What if the generator can use `BAB` too? Pair identical strings with
-two equally likely groupings and ask for the same edit at an address
-valid in both. How often do the answers agree? When they disagree,
-what evidence from earlier context would let the learner choose?
+[C47](column/00047-ambiguous-context/README.md) made both readings legal.
+On edits with conflicting outcomes, a noisy earlier order raised accuracy
+from 50% to 67.99%. It flipped the choice on all 389 strings where it
+carried no information. Can the learner estimate the reliability of the
+order from edit outcomes? Compare probability estimates with 75% and
+even odds on conflicts. Hold out entire differences in word counts.
+Only three C47 test strings had previously unseen differences.
 
 [Recursive composition protocol](REUSABLE_PREDICTORS.md#4-recursive-composition)
 

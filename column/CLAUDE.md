@@ -1,6 +1,6 @@
 # Column
 
-Latest check (2026-12-27) · c/00046 · Complete. Both groupings executed the same moves. On 1,161 untouched strings, the strongest split fixed 922 edits on seed 1 with no losses and tied a perfect seed 0.
+Latest check (2026-12-27) · c/00047 · Complete. With two legal readings of identical moves, a noisy preceding order raised accuracy on conflicting edits from 50% to 67.99% on both seeds. Reversing the cue gave 32.01%.
 Self-organizing competitive categorization cell — a cortical minicolumn model.
 
 ## Repository Structure
@@ -19,7 +19,7 @@ make test               # legacy import smoke test only, see below
 ```
 
 The legacy `dev/Makefile` flattens its Python assertions into a comment.
-For C32 through C46 run `make test verify` in the experiment directory. The
+For C32 through C47 run `make test verify` in the experiment directory. The
 dedicated tests and archive checks run independently of the legacy recipe.
 
 ## Conventions

@@ -1,6 +1,6 @@
 # column
 
-**Current · 2026-12-27** · [c/00046](00046-split-effects/README.md) · Complete. Both groupings executed the same moves. On 1,161 untouched strings, the strongest split fixed 922 edits on seed 1 with no losses and tied a perfect seed 0.
+**Current · 2026-12-27** · [c/00047](00047-ambiguous-context/README.md) · Complete. With two legal readings of identical moves, a noisy preceding order raised accuracy on conflicting edits from 50% to 67.99% on both seeds. Reversing the cue gave 32.01%.
 Self-organizing competitive categorization cell — a cortical minicolumn model.
 
 ## What
@@ -287,7 +287,7 @@ Pure CPU, PyTorch. ~5,000 steps/s for instantaneous and streaming.
 | [00044](00044-variable-count/README.md) | Can the parser distinguish five, six and seven groups at identical lengths? | Complete · Two seeds, 1,278 trials each. Infer recovered 2,458/2,556 counts. Infer and Known both solved all 4,608 standard transfers versus 1,536 for Blind. On frozen substitutions they scored 2,294, 2,304 and 349 respectively out of 2,304. |
 | [00045](00045-matched-moves/README.md) | Can the frozen parser use order when both move totals agree? | Complete · C44 frozen, two seeds. Infer got 1,721/1,724 splits right on 1,197 distinct unseen strings. Balanced substitution accuracy reached 99.77% versus 23.98% with random grouping and the same operations. |
 | [00046](00046-split-effects/README.md) | When do alternate groupings change the result? | Complete · C44 frozen, two seeds. Best solved all 32,859 fresh edits per seed. Mean solved 32,859 and 31,937, including 26 shifted intervals with equivalent effects on seed 1. Improvement on both seeds remains unconfirmed. |
-| [00047](00047-ambiguous-context/README.md) | Can a preceding cue resolve identical moves with two legal readings? | Planned · Measure the limit first, then learn from edit feedback. |
+| [00047](00047-ambiguous-context/README.md) | Can a preceding cue resolve identical moves with two legal readings? | Complete · Two seeds. A ten-weight selector learned from 429 edit outcomes and chose between two readings of 839 longer inputs. On conflicting edits it scored 67.99% versus 50% with hidden or independent cues. It switched on all 389 strings where the cue was uninformative. |
 
 ## Repository structure
 
