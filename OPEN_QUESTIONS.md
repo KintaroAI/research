@@ -156,6 +156,15 @@ loss versus a single invitation. Would calling more often at
 work on earlier training traces, then check actual costs and
 per-seed first loss on fresh material.
 
+**When should a reader rejoin after release?**
+[F141](llm-fundamentals/00141-reopen/README.md) found a gain on
+artificial mid-passage changes. On natural first returns, Error
+reopened 103 times without changing the solo winner. Can
+a 90% initial share for that winner on reentry reduce the
+penalty while keeping the gain in both directions? Separately,
+does predictive entropy add value at an unchanged error
+threshold once the additional work is charged?
+
 ## Can a generated examination identify a useful parent early?
 
 **First priority.** [F96](llm-fundamentals/00096-early-branch/README.md) retrospectively

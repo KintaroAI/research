@@ -1236,3 +1236,15 @@ for judging average loss and time. Its single check avoided
 All four first improvements came on one seed. Reconsider the
 second check if an earlier invitation at the same expected
 budget preserves both seeds with less cost on stories.
+
+## Separate first access from reopening competition
+
+**28 December 2026.** [F141](llm-fundamentals/00141-reopen/README.md)
+kept F140’s Second as the only rule passing both seeds on
+natural passages. Keep continuous Error as the comparison
+for changes inside passages. It reduced loss in both directions
+on joined text, though the story reader stayed inactive on 23
+of 96 reverse changes. Do not adopt the calibrated entropy rule
+based on four early warnings. It delayed 19 first calls.
+Reconsider continuous access if revised starting shares on
+reentry can preserve ordinary first use and recovery together.

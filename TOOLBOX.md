@@ -2224,6 +2224,21 @@ and slightly better on average. Use the second check when
 first use matters. Both readers still train by competition.
 [Inspect the late calls](/home/user/data/research/llm-fundamentals/exp_00140/001_chance/comparison.html#episodes).
 
+**Reopen competition after a commitment** [F141]. Check the
+solo reader’s last 32 errors before every eligible prediction.
+Catch a paused reader up on all missed targets. Wait 16 solo
+predictions after a release. Separate inviting a reader from
+handing it control. On 96 artificial joins in each direction,
+Error used the new specialist on all 96 changes to Shakespeare
+and 73 back to stories. Second [F140] reached 21 and 12.
+On unmodified first returns, 103 reopenings followed a correct
+specialist and none changed the solo winner. Only Second
+passed both seeds. Adding predictive entropy advanced four
+first calls and delayed 19 with the calibration alert rate
+fixed. The loss threshold also changed. Training still used
+both readers.
+[See a reversal](/home/user/data/research/llm-fundamentals/exp_00141/001_reopen/comparison.html?e=08&k=3&m=2&t=81#cases).
+
 **Check again with three forecasts** [F117]. Requiring the
 prefix winner to lead both rivals by eight bits saved 29–30%
 of cached forecasts but missed the 0.01 loss limit in two of
@@ -3188,8 +3203,9 @@ The [reusable predictors plan](REUSABLE_PREDICTORS.md) sets the order and descri
    A rarely updated specialist still knew Shakespeare after 4,124 stories [F135].
    Both rules that passed on frozen probes [F136] [F137] [F138] lost too much
    on the first live return on one seed [F139]. A second check passed on fresh
-   episodes but raised average loss versus one check [F140]. Test spending
-   the same forecast budget on more first calls.
+   episodes but raised average loss versus one check [F140]. Reopening helped
+   mid-passage changes but interrupted correct winners [F141]. Give the
+   current winner a larger initial share only when a reader rejoins.
    Clock led at half access even with all paid votes. Test a longer budget window
    [F82] [F85] [F87] [F94] [F95] [F96] [F98] [F100] [F105] [F106] [F108].
    For [competing descendants](#competing-children-under-frozen-parents), measure what
@@ -3261,7 +3277,7 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-28 the toolbox links all **771 numbered reports**. The 226 recent records include replications,
+As of 2026-12-28 the toolbox links all **772 numbered reports**. The 227 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
@@ -3269,7 +3285,7 @@ used open tests and left the closed exam sealed.
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
 | Columns | 112 | [C17]–[C112] | Includes the earlier [C1]–[C16] baselines |
-| LLM fundamentals | 141 | [F22]–[F140] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
+| LLM fundamentals | 142 | [F22]–[F141] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 484 | [V482]–[V485] | Skips 00048 |
 
 A link under *Related* points to a variant, baseline, diagnostic or implementation in the same family. Some earlier
@@ -3567,6 +3583,7 @@ Run `./research check` after editing.
 [F138]: llm-fundamentals/00138-invite-release/README.md
 [F139]: llm-fundamentals/00139-sparse-return/README.md
 [F140]: llm-fundamentals/00140-second-chance/README.md
+[F141]: llm-fundamentals/00141-reopen/README.md
 
 [V1]: visual-motor-agent/00001-pixel-agent-and-babbling/README.md
 [V2]: visual-motor-agent/00002-acting-without-reward/README.md

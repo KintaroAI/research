@@ -14,27 +14,29 @@ do this without task names, announced switches or a human specifying how to divi
 
 [December 28 interactive guide](/home/user/data/research/2026-12-28/morning.html) · [All 90 reports, plans and demos](/home/user/data/research/2026-12-28/reports.html) · [Offline ZIP](/home/user/data/research/2026-12-28.zip)
 
-**A second chance protected rare returns.** After
-[F139](llm-fundamentals/00139-sparse-return/README.md) missed two
-first returns, [F140](llm-fundamentals/00140-second-chance/README.md)
-tried a second call at character 64 on 96 fresh paired episodes.
-It helped four of five first misses and all 16 later misses.
-First-return excess over always mixing was +0.00554 and
-+0.02456 bits per character, under the +0.03 limit on both seeds.
-Second beat the same number of blind calls on pooled first
-returns and saved 49.82% of mixed CPU forecast time. But it also
-called on 2,976 more ordinary stories. Invite alone remained
-faster with lower whole-stream loss. Both readers still
-predicted every training passage. The closed exam stayed sealed.
-[Inspect the five late first calls](/home/user/data/research/llm-fundamentals/exp_00140/001_chance/comparison.html#episodes).
+**Reopen competition when the input changes.** In
+[F141](llm-fundamentals/00141-reopen/README.md) continuous
+error checks used the incoming specialist on all 96 artificial
+joins to Shakespeare and 73 of 96 back to stories. In 71
+reverse cases the Shakespeare reader was alone at the switch.
+The story reader rejoined 48 times and finished alone eight
+times. On natural first returns, Error reopened 103 times
+after the quiet reader had won. None switched the solo winner.
+Only [F140’s Second](llm-fundamentals/00140-second-chance/README.md)
+passed the per-seed quality and cost tests. Adding entropy
+under matched calibration delayed 19 first calls and advanced
+four. Both readers still scored every training passage.
+[See a complete reversal](/home/user/data/research/llm-fundamentals/exp_00141/001_reopen/comparison.html?e=08&k=3&m=2&t=81#cases).
 
-**In progress [F141](llm-fundamentals/tasks/00129-reopen.md).**
-Compare continuous monitoring of recent error with adding predictive
-entropy before the next character arrives. Keep F140 as the reference.
-Check whether competition can reopen after a decision, how fast
-it recovers and what the extra checks cost. Use fresh paired
-streams in exp_00141. Keep the lower first threshold and cheaper
-private weights for later.
+**Next test.** Keep [Error’s routes](llm-fundamentals/dev/reopen_score.py)
+and its first 50/50 mixture fixed. Only when a reader rejoins,
+start the incumbent at 90% instead of half. Keep the release
+test independent of those shares. Replay F141 pre-update traces
+for a cheap check of first-return loss by seed and recovery in
+both directions. Reject the change if it erases the gain on
+transitions. Confirm promising changes on fresh data before
+adoption. Keep the closed exam sealed. The more permissive
+first threshold and smaller private copies remain open.
 
 ## Other leads from December 28
 

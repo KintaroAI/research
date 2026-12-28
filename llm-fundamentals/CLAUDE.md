@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest (2026-12-28) · F00140 · Checking again at character 64 protected first returns on both seeds and saved 49.82% of mixed CPU forecast time. A single check still had lower average loss across the stream. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest (2026-12-28) · F00141 · Continuous error checks reached the specialist on 96/96 story-to-Shakespeare joins. Only F140’s two checks met all targets on natural passages. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 

@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-28)** · 141 experiments through [00140](00140-second-chance/README.md). Checking again at character 64 protected first returns on both seeds and saved 49.82% of mixed CPU forecast time. A single check still had lower average loss across the stream.
+**State (2026-12-28)** · 142 experiments through [00141](00141-reopen/README.md). Continuous error checks reached the specialist on 96/96 story-to-Shakespeare joins. Only F140’s two checks met all targets on natural passages.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -313,7 +313,7 @@ pip install torch numpy
 | [00138-invite-release](./00138-invite-release/) | Complete | Rouse + Agree saved 38.60% of forecasts across twelve frozen F135 pairs. Prefix alone also passed all twelve and saved 37.50%. Rouse + Prefix saved 43.04% but missed on Shakespeare twice. |
 | [00139-sparse-return](./00139-sparse-return/) | Complete | On 96 paired continuations from twelve F135 pairs, the quiet reader won 95 first Shakespeare suffixes. Prefix and Invite saved about 54% and 52% of mixed CPU forecast time. Both missed the first-return margin on seed 2702. Two skipped calls explain Invite’s failure. |
 | [00140-second-chance](./00140-second-chance/) | Complete | On 96 fresh paired episodes from twelve F135 pairs and two seeds, checking again at 64 helped four of five first misses and all 16 later misses. Only Second met every target, saving 49.82% of mixed CPU forecast time. On the whole stream Invite had lower loss because Second made 2,976 extra calls on stories. |
-| [00141-reopen](./00141-reopen/) | Running | Compare F140 with continuous error and entropy-assisted invitations on fresh paired continuations. |
+| [00141-reopen](./00141-reopen/) | Complete | On 96 paired episodes from two seeds, continuous Error and Confidence missed the +0.03 first-return limit on 2703 at +0.03066 and +0.03520. F140’s Second passed. When text changed inside a passage, Error activated the incoming reader on 96/96 joins to Shakespeare and 73/96 back to stories. |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 
