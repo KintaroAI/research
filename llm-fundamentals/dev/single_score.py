@@ -38,7 +38,9 @@ def contest(old, moving, copy, mask, child):
     return out
 
 
-def summarize(result):
+def summarize(result,child):
+    # Versions of the same child share a lineage when counting switches.
+    lineage = np.array([0,1,2,3,child,child,0,1,2,3])
     first,ref,_ = result['Original']
     current = result['Current'][1]
     summary = {}
@@ -49,7 +51,7 @@ def summarize(result):
             group[k] = dict(bpc=float(loss[s].mean()), delta=float(d.mean()),
                           vs_current=float((loss[s]-current[s]).mean()),
                           helped=int((d<0).sum()), hurt=int((d>0).sum()),
-                          changed=int((who[s]!=first[s]).sum()), copy=int(np.isin(who[s],[4,5]).sum()),
+                          changed=int((lineage[who[s]]!=first[s]).sum()), copy=int(np.isin(who[s],[4,5]).sum()),
                           candidates=float(calls[s].mean()))
         worst = max(OLD,key=lambda k:group[k]['delta'])
         checks = dict(acquire=group['H']['delta']<=-MARGIN,retain=group[worst]['delta']<=MARGIN,
@@ -102,7 +104,7 @@ def score(base,out,order):
                 raw=contest(old,moving,copy,mask,j)
                 if n==64:
                     np.testing.assert_array_equal(raw['Add'][1],raw['Retrospective'][1])
-                summary=summarize(raw)
+                summary=summarize(raw,j)
                 for k in RANGES:
                     control=reference[str(n)]['test']['Table'][rules][k]['bpc']
                     assert abs(summary['Current']['groups'][k]['bpc']-control)<1e-10

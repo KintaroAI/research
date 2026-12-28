@@ -57,7 +57,18 @@ class Competition(unittest.TestCase):
         from single_score import contest, summarize
         old=np.ones((3072,128,4))
         r=contest(old,old,old[:,:,0],np.ones((len(old),4),bool),1)
-        status=summarize(r)['Add']
+        status=summarize(r,1)['Add']
         self.assertTrue(status['checks']['retain'])
         self.assertFalse(status['checks']['acquire'])
         self.assertFalse(status['passed'])
+
+    def test_same_child_version(self):
+        from single_score import contest, summarize
+        old=np.ones((3072,128,4))
+        copy=old[:,:,0]*.8
+        r=contest(old,old,copy,np.ones((len(old),4),bool),0)
+        results=summarize(r,0)
+        self.assertEqual(results['Current']['groups']['H']['changed'],0)
+        self.assertEqual(results['Add']['groups']['H']['changed'],0)
+        self.assertEqual(results['Add']['groups']['H']['copy'],512)
+        self.assertEqual(summarize(r,2)['Add']['groups']['H']['changed'],512)
