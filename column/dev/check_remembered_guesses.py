@@ -146,15 +146,15 @@ def assess(rec,stats,tests,live,layout,task,flags,entries,revisions):
         block = [audit.score(state,row,j) for j,state in enumerate(leaders) for row in events]
         audit.check_totals(stats['frozen'][k],block)
         frozen[k] = block
-    for j,v in enumerate(stats['receivers']):
+    for j,recorded in enumerate(stats['receivers']):
         table = rec['trace'][j][1024:]
         laws = [audit.PAIRS.index(tuple(sorted([layout[(j+h)%8],layout[(j+h+1)%8]]))) for h in range(3)]
         signs = ['1001' if x else '0110' for x in flags[j]]
         if entries:
-            v = list(signs[0])
-            v[entries[j]] = str(1-int(v[entries[j]]))
-            signs[0] = ''.join(v)
-            assert tuple(map(int,v)) in audit.RULES
+            bits = list(signs[0])
+            bits[entries[j]] = str(1-int(bits[entries[j]]))
+            signs[0] = ''.join(bits)
+            assert tuple(map(int,bits)) in audit.RULES
         def exact(truth):
             return [i for i,(ids,vote,*_) in enumerate(table) if ids[0]==truth and vote==signs[laws.index(truth)]]
         key = laws[previous.TASKS.index(task)]
@@ -187,7 +187,7 @@ def assess(rec,stats,tests,live,layout,task,flags,entries,revisions):
            frozen={k:sum(x[0] for x in test[256*j:256*j+256]) for k,test in frozen.items()},
            first=min(won,default=None),stable=stable,exact=last,ready=saved==laws[0] and 0 in exact(laws[1]),
            uses_A=len(exact(laws[0])),uses_B=len(exact(laws[1])),reentered=len(after),restored=after.count(signs[0]))
-        assert v==expected
+        assert recorded==expected,(j,recorded,expected)
     def flatten(i,k):
         return [v for h in live for v in h[i:k]]
     audit.check_totals(stats['lifetime'],flatten(0,1536))
