@@ -1,6 +1,6 @@
 # column
 
-**Current · 2026-12-27** · [c/00055](00055-random-exploration/README.md) · Complete. In eight learning cells, a random choice every fourth step beat 16 initial random choices on joint Brier after 64 steps. Random practice throughout gave the best probability forecasts on both seeds.
+**Current · 2026-12-28** · [c/00056](00056-prototype-swaps/README.md) · Complete. Changing only the label votes broke 515 of 607 previously correct cases on one pattern. Restoring old votes across the network kept just 292 of 1,652 newly correct pairs in that run.
 Self-organizing competitive categorization cell — a cortical minicolumn model.
 
 ## What
@@ -296,7 +296,7 @@ Pure CPU, PyTorch. ~5,000 steps/s for instantaneous and streaming.
 | [00053](00053-shared-questions/README.md) | How much practice can two predictors choose together? | Complete · C52’s 32 pairs, 64 answers per learner. Mean Brier was 0.211950 independently, 0.212712 sharing all choices and 0.212557 sharing the first 56. Both ways of sharing met the tolerance only in the transfer test. |
 | [00054](00054-cell-curiosity/README.md) | Can disagreement guide practice in a network of learning cells? | Complete · Eight learning cells, 64 steps, two seeds. At 64, random joint Brier was 0.55298 and 0.38773 versus 0.71168 and 0.50944 with shared selection. Spacing eight private choices had mixed effects. |
 | [00055](00055-random-exploration/README.md) | Is early or recurring random exploration more useful? | Complete · Both schedules rescued a pattern missed in C54. Periodic beat Warmup on Brier and beat Random on accuracy on both seeds. Random still led on Brier. Warmup lost 607 correct cases on a different pattern. |
-| [00056](00056-prototype-swaps/README.md) | What changed when a correct prediction was lost? | Planned · Cross C55 prototype locations and label counts on both seeds. |
+| [00056](00056-prototype-swaps/README.md) | What changed when a correct prediction was lost? | Complete · Crossed two sets of C55 votes and locations on two seeds and four policies. Votes alone broke 515 of 607 focal decisions and locations alone broke 51. The intact final model led on Brier in all eight comparisons. |
 
 ## Repository structure
 

@@ -429,3 +429,13 @@ Use Periodic for selective comparisons and retain Random as the
 forecast baseline. Random had the lowest Brier. Reconsider the
 action policy if Periodic's small accuracy gain holds on fresh seeds.
 Track losses on previously correct examples as well as coverage.
+
+## Check acquisition when repairing lost answers
+
+**28 December 2026.** [C56](column/00056-prototype-swaps/README.md)
+showed that the votes at step 16 recovered much of a lost pattern
+at step 64 while losing most new joint successes on the same run.
+Keep live votes as the control. Before testing a lock, ask whether
+adjusting for practice frequency helps the neglected patterns
+without hurting joint accuracy or forecast quality. The swaps alone
+cannot resolve what would happen under a changed learning rule.

@@ -1,6 +1,6 @@
 # A network of reusable predictors
 
-**Research plan · 27 December 2026** · [Toolbox](TOOLBOX.md) · [Branching](BRANCHING.md) · [Earlier routed prediction plan](RESEARCH_PLAN.md)
+**Research plan · 28 December 2026** · [Toolbox](TOOLBOX.md) · [Branching](BRANCHING.md) · [Earlier routed prediction plan](RESEARCH_PLAN.md)
 
 > Can a network of predictors learn continuously if each predictor can decide when to participate,
 > when to learn, when to preserve an existing computation and which other predictors to connect to?
@@ -12,20 +12,17 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-[C55](column/00055-random-exploration/README.md) recovered the
-pattern C54 missed with either schedule. One random choice every
-four steps beat 16 at the start on final joint Brier on both seeds.
-Random throughout led on Brier. Periodic beat it on accuracy.
-Warmup lost 607 correct cases on seed 42 left pattern 1 between
-steps 16 and 64. In 161 losses all four winning IDs stayed the same.
+[C56](column/00056-prototype-swaps/README.md) crossed C55 prototype
+locations and votes. Changed votes alone broke 515 of 607 lost
+answers on one pattern. A global rollback to the earlier votes
+kept only 292 of 1,652 newly correct pairs in that run. Neither
+isolated change dominated the losses on the second seed.
 
-**Next proposal** · Cross the saved prototype locations at 16 and 64
-with the label counts from both steps. Score all four combinations
-on the same frozen scenes under each policy, checking losses and
-recoveries per pattern against both intact controls. No new training
-is needed. Start with `./research tool "random exploration"`,
-[the matched-scene audit](column/dev/exploration_audit.py) and
-[the C55 viewer](/home/user/data/research/column/exp_00055/001_exploration/comparison.html).
+**Next proposal** · Test a correction for uneven practice in each
+group on the C55 snapshots. Hold total evidence per prototype fixed,
+check losses and gains and compare with Random. Start with
+`./research tool "prototype swaps"`, [the diagnostic](column/dev/prototype_swaps.py)
+and [the comparison](/home/user/data/research/column/exp_00056/001_swaps/comparison.html).
 
 [Earlier admission
 with four slots](column/00038-limited-memory/README.md) and the

@@ -1,7 +1,7 @@
 # Open research questions
 
 The [research plan](REUSABLE_PREDICTORS.md) sets the order of work. The [decision history](DECISIONS.md)
-explains the choices. These are proposed tests as of 27 December 2026. The [toolbox](TOOLBOX.md#other-open-questions)
+explains the choices. These are proposed tests as of 28 December 2026. The [toolbox](TOOLBOX.md#other-open-questions)
 also holds ideas that have yet to enter the plan.
 
 When a result changes an answer, link the report here and narrow the remaining question. Mark resolved
@@ -172,11 +172,15 @@ choice every fourth step. Periodic beat Warmup on final Brier and
 Random beat both on the same two seeds. Periodic made more correct
 top choices than Random. Does this accuracy gain repeat on fresh seeds?
 
-Why did Warmup lose 607 correct cases on seed 42 left pattern 1?
-In 161 losses the same four prototype IDs won at 16 and 64. Try the
-two saved sets of prototype locations crossed with both sets of
-label counts. Track lost and recovered cases for every pattern
-against the intact checkpoints. Swaps may introduce mismatches.
+**Diagnosed on 28 December.** [C56](column/00056-prototype-swaps/README.md)
+crossed prototype locations and votes at 16 and 64. Changing votes
+alone broke 515 of the 607 lost answers on seed 42 left pattern 1.
+On seed 43 neither change alone explained a majority of losses.
+
+Can a local correction for uneven practice restore old answers
+without sacrificing new ones? Compare the corrected and original
+readouts on identical checkpoints, including Random. A global
+rollback kept only 292 of 1,652 gains on seed 42 Warmup.
 
 Transfer to new combinations of signs in word-count differences
 remains open.

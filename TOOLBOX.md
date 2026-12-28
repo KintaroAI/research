@@ -453,6 +453,15 @@ of those 607 losses, all four cells still selected the same prototype
 IDs at both checkpoints. Check the changing votes as well as which
 prototypes win. Random practice throughout still led on Brier.
 
+**Cross the winners and their votes** [C56]. Swap label counts
+and prototype locations independently at matching indices. On the
+607 losses in C55, changed votes alone sufficed in 515 cases and
+locations alone in 51, including 48 in both totals. Reverting votes
+across the network kept only 292 of 1,652 newly correct pairs in
+that run. Each intact final model beat both swaps on joint Brier.
+A frozen swap can expose a source of errors. Locking votes during
+learning could also change which examples the cells ask for.
+
 Compare against one cell with enough outputs. Local receptive fields helped on a wider conjunction task [C16].
 A recurrent ring failed to beat single cells on either tested task [C15]. On 16 clusters a single 16-output
 cell scored 0.952 versus 0.452 for three residual cells with four outputs each [C13].
@@ -2023,8 +2032,9 @@ The [reusable predictors plan](REUSABLE_PREDICTORS.md) sets the order and descri
    pairs [C52]. Sharing 56 choices saved requests but raised mean
    full-pool error [C53]. With learning cells, timing effects were
    mixed and random practice beat disagreement [C54]. Periodic
-   exploration beat warmup [C55]. Cross the saved prototypes and
-   label counts at 16 and 64 to diagnose lost predictions.
+   exploration beat warmup [C55]. Changed votes explained most
+   losses on one pattern [C56]. Test a local correction for
+   uneven practice before locking the votes.
 
 ### Other open questions
 
@@ -2055,14 +2065,14 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-27 the toolbox links all **679 numbered reports**. The 134 recent records include replications,
+As of 2026-12-28 the toolbox links all **680 numbered reports**. The 135 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
-| Series | Reports | December 27 additions | Numbering |
+| Series | Reports | December 27–28 additions | Numbering |
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
-| Columns | 55 | [C17]–[C55] | Includes the earlier [C1]–[C16] baselines |
+| Columns | 56 | [C17]–[C56] | Includes the earlier [C1]–[C16] baselines |
 | LLM fundamentals | 106 | [F22]–[F105] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 484 | [V482]–[V485] | Skips 00048 |
 
@@ -2162,6 +2172,7 @@ Run `./research check` after editing.
 [C53]: column/00053-shared-questions/README.md
 [C54]: column/00054-cell-curiosity/README.md
 [C55]: column/00055-random-exploration/README.md
+[C56]: column/00056-prototype-swaps/README.md
 
 [F1]: llm-fundamentals/00001-karpathy-gpt-local/README.md
 [F2]: llm-fundamentals/00002-llama2c-shakespeare/README.md
