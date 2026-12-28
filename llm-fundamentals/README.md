@@ -300,6 +300,7 @@ pip install torch numpy
 | [00125-rolling-loss](./00125-rolling-loss/) | Planned | Compare continuous loss checks against block boundaries during natural practice. |
 | [00126-choose-style](./00126-choose-style/) | Planned | Compare six private groups when both readers can win each update. |
 | [00128-first-shakespeare](./00128-first-shakespeare/) | Planned | Compare alarm clocks at the first Shakespeare encounter for two story-only seeds. |
+| [00129-compact-split](./00129-compact-split/) | Planned | Can a temporary subset of weights become a second specialist after an alarm? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 
