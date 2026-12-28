@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>C63 · Can a saved connection still help?</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.5 system-ui,sans-serif;color:#163242;background:#f3f6f7}
+main{max-width:1020px;margin:auto;padding:30px 3%}
+h1,h2,h3,p{margin:0 0 .5em}
+h1{font:600 clamp(2rem,5vw,3.1rem)/1.1 Georgia,serif;letter-spacing:-.035em}
+h2{font-size:1.25rem;margin-top:1.4em}
+h3{font-size:1.05rem}
+p{max-width:81ch}
+.note,footer,label,th{font-size:14px;color:#496170}
+.kicker{text-transform:uppercase;letter-spacing:.12em;font-size:13px;font-weight:700;color:#17685f}
+.filters,.cards{display:grid;gap:14px;grid-template-columns:repeat(5,minmax(0,1fr));margin:1em 0}
+.cards{grid-template-columns:1fr 1fr}
+select,button{display:block;font:inherit;font-size:15px;color:#163242;background:#fff;border:1px solid #82979e;
+border-radius:6px;padding:.5em;cursor:pointer}
+select{margin-top:.3em;width:100%}
+#access{background:#dfefe9;border-left:4px solid #227668;padding:.5em .8em}
+section,article{background:#fff;border:1px solid #d3e0e2;border-radius:12px;padding:16px;min-width:0}
+article p{margin:0}
+.timeline{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.chart{display:grid;grid-template-columns:repeat(8,1fr);height:80px;gap:3px}
+.cell{display:flex;align-items:start;justify-content:center;font-variant-numeric:tabular-nums;
+padding-top:2px;border-radius:3px;font-size:13px;font-weight:600;color:#163242;
+background:linear-gradient(to top,var(--ink) var(--pct),#f0f4f5 var(--pct))}
+.cell span{padding:0 2px;background:#f0f4f5e6;border-radius:3px}
+.label{margin-top:12px;font-weight:600;font-size:14px}
+.tint{color:#9a4814}
+.cool{color:#17685f}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{text-align:right;padding:.5em;border-bottom:1px solid #d4dedd}
+th:first-child,td:first-child{text-align:left;padding-left:0}
+tr:last-child td{border:0}
+button{padding:.25em .5em;font-weight:600;border-color:#aec2c8}
+tr.selected{background:#e6f4ef}
+footer{margin:1.2em 0}
+@media(max-width:700px){
+.filters{grid-template-columns:1fr 1fr}
+.timeline,.cards{grid-template-columns:1fr}
+.timeline{gap:0}
+article,section{padding:10px}
+table,th,button{font-size:12px}
+td,th{padding:.5em .15em}
+button{padding:.25em}
+}
+</style>
+<main>
+<p class="kicker">Column 63 &nbsp; / &nbsp; Matched wiring</p>
+<h1>Can a saved connection still help?</h1>
+<p>Both runs see the same 25% sensor noise for 128 scenes and keep the same senders.
+Short then gets 256 clean scenes. Long stays noisy until copies separate at 385.
+Both face identical, reliable inputs from then on.</p>
+<div class="filters">
+<label>Seed<select id="seed"><option>3201</option><option>3202</option><option>6101</option><option>6102</option><option>6301</option><option>6302</option></select></label>
+<label>Inputs<select id="mode"><option value="visible">Visible</option><option value="hidden">Hidden</option></select></label>
+<label>Reports<select id="feedback"><option value="clean">Clean</option><option value="flips">Six flips</option></select></label>
+<label>Method<select id="method"></select></label>
+<label>Receiver<select id="receiver"></select></label>
+</div>
+<p id="access" aria-live="polite"></p>
+<h2>Errors for this receiver</h2>
+<p class="note">Each bar covers 32 scenes. The number is the count of mistakes from 0 to 32.
+The final fair test freezes the leader and uses 256 new independent scenes without the rhythm.</p>
+<section id="lines"></section>
+<div class="cards" id="outcomes"></div>
+<p class="note">A correct original leader implements AND on both true inputs. A copy leader
+implements AND using at least one copy. Stable recovery counts updates after separation until
+the correct original leader stays in place through the end.</p>
+<h2>All eight receivers</h2>
+<p class="note">Select a method to inspect it above. Each cell gives Short / Long errors.
+Practice, live and final fair each cover 2,048 answers. Lifetime covers all 5,120 training answers.</p>
+<section>
+<table><thead><tr><th>Method</th><th>Practice</th><th>Live</th><th>Fair</th><th>Lifetime</th></tr></thead><tbody id="all"></tbody></table>
+</section>
+<footer>Adjusted ranks by association within high and low population activity. Raw pools both groups.
+Fixed samples four signals. Shuffled borrows another receiver’s Adjusted list. Open and Wide keep all pairs.
+Wide checks 28 pairs per receiver through scene 128. All other checks cost two pairs per receiver per scene.
+No learner gets the noise mask, sender roles or advance warning of the switch.</footer>
+</main>
+<script>
+const report = __SUMMARY__
+const el = id => document.getElementById(id)
+const durations = ['Short','Long']
+const arms = ['Adjusted','Raw','Fixed','Shuffled','Open','Wide']
+const sum = xs => xs.reduce((a,b)=>a+b,0)
+for(const arm of arms) el('method').add(new Option(arm,arm))
+for(let j=0;j<8;j++) el('receiver').add(new Option(j+1,j))
+function chart(values,practice){
+ const color = practice?'#cb7845':'#198379'
+ return '<div><div class="label '+(practice?'tint':'cool')+'">'+(practice?'Practice · 129–384':'Live · 385–640')+
+   ' &nbsp; '+sum(values)+' errors</div><div class="chart">'+values.map(x=>
+   '<div class="cell" style="--ink:'+color+';--pct:'+(100*x/32)+'%"><span>'+x+'</span></div>').join('')+'</div></div>'
+}
+function render(){
+ const key=['seed','mode','feedback'].map(f=>el(f).value).join('-')+'-2'
+ const item=report.cases[key], j=Number(el('receiver').value), arm=el('method').value
+ const rec=item.Short.summary.stats[arm].receivers[j]
+ const hidden=rec.retained===null
+ el('access').textContent = hidden ? 'The true inputs are inaccessible. Neither run can connect to them.' :
+    arm+(rec.retained?' retains both true inputs.':' loses access to the true pair.')+
+    (item.Short.summary.rescued[j]?' Here Adjusted keeps all four useful signals while two rhythm decoys displace the weak input and its copy under Raw.':'')
+ const blocks=[], cards=[]
+ for(const span of durations){
+   const {summary,details}=item[span]
+   const d=details[arm][j], r=summary.stats[arm].receivers[j]
+   const lead={original:'original AND',copy:'copy AND',other:'other'}
+   const status=hidden?'No accessible pair':lead[d.start]+' → '+lead[d.end]
+   const delay=hidden?'':('Stable recovery · '+(r.recovery===null?'unreached':r.recovery+' updates')+'<br>')
+   blocks.push('<div class="label">'+span+'</div><div class="timeline">'+chart(d.errors.slice(0,8),true)+chart(d.errors.slice(8),false)+'</div>')
+   cards.push('<article><h3>'+span+' · 384 → 640</h3><p>'+status+'<br>Fair errors · '+d.fair_start+' → '+
+     summary.fair[arm][j]+'<br>'+delay+'Demoted leader · '+d.low_live+' live scenes</p></article>')
+ }
+ el('lines').innerHTML=blocks.join('')
+ el('outcomes').innerHTML=cards.join('')
+ el('all').innerHTML=arms.map(name=>{
+   const pair=durations.map(span=>item[span].summary.stats[name])
+   const measures=[s=>s.acquire.errors,s=>s.broken.errors,s=>s.probes.after.broken_fair.errors,
+                   s=>s.calibration.errors+s.acquire.errors+s.broken.errors]
+   return '<tr class="'+(name===arm?'selected':'')+'"><td><button>'+name+'</button></td>'+
+     measures.map(fn=>'<td>'+pair.map(fn).join(' / ')+'</td>').join('')+'</tr>'
+ }).join('')
+ el('all').querySelectorAll('button').forEach(b=>b.onclick=()=>{el('method').value=b.textContent;render()})
+}
+document.querySelectorAll('select').forEach(s=>s.addEventListener('change',render))
+render()
+</script>
+</html>

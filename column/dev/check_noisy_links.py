@@ -23,12 +23,12 @@ def check_config(seed, cfg):
     assert cfg == dict(layout=layout, fixed=fixed, permutation=order, flips=flips)
 
 
-def check_sensor(seed, layout, hidden, eighths, source):
+def check_sensor(seed, layout, hidden, eighths, source, *, through=128):
     """Undo the independent mask. Require every sender AND every target to match C34."""
     rng = Random("C61-observation-"+seed)
     rows = [list(map(int, r)) for r in source]
     clean = [row[:] for row in rows]
-    for t in range(128):
+    for t in range(through):
         mask = [draw < int(eighths) for draw in (rng.randrange(8) for _ in range(4))]
         for i in range(0, 16, 2):
             clean[t][layout[i]] ^= mask[(i % 8)//2]
@@ -55,14 +55,14 @@ def check_links(cfg, scores, arm, j, rec, report, hidden):
     assert expected == rec["links"][j]
 
 
-def check_case(args):
+def check_case(args, *, through=128):
     key, e, report = args
     seed, visibility, condition, dose = key.split("-")
     hidden = visibility == "hidden"
     cfg = e["config"]
     check_config(seed, cfg)
     layout = cfg["layout"]
-    rows = check_sensor(seed, layout, hidden, dose, e["training"])
+    rows = check_sensor(seed, layout, hidden, dose, e["training"], through=through)
     assert set(e["tests"]) == {"broken_fair", "broken_rhythm", "aligned_fair", "aligned_rhythm"}
     tests = {k: audit.audit_rows(seed, layout, seq, hidden, k) for k, seq in e["tests"].items()}
     noise = cfg["flips"] if condition == "flips" else [[] for _ in range(8)]
