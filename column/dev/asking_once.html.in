@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>C94 · One more question</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#193a40;--paper:#f8f7f2;--line:#dae4e3;--muted:#4d666c;--accent:#00685d;--light:#e1f2eb;--red:#8f360c;--orange:#fce9d9}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.46 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1120px;margin:auto;padding:26px}
+header{margin-bottom:17px}
+small,label,th,.label{font-size:12px;font-weight:650;color:var(--muted)}
+header small{letter-spacing:.13em;color:var(--accent)}
+h1{font:normal clamp(34px,5vw,48px)/1.14 Georgia,serif;letter-spacing:-.025em;margin:6px 0}
+h2{font:normal 26px/1.2 Georgia,serif;margin:0 0 8px}
+h3{font-size:17px;margin:13px 0 4px}
+p{font-size:14px;color:var(--muted);margin:6px 0;max-width:90ch}
+section{background:white;min-width:0;border:1px solid var(--line);padding:18px;border-radius:12px;margin-bottom:14px}
+.controls,.grid,.routes{display:grid;gap:12px}
+.controls{grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:12px}
+.five{grid-template-columns:.9fr .8fr 1.6fr 1fr 1.5fr}
+.grid{grid-template-columns:1.72fr 1fr}
+.routes{grid-template-columns:1fr 1fr;margin:10px 0}
+.routes div{padding:10px;border-radius:6px;background:#f1f3f4;overflow-wrap:anywhere}
+.routes .chosen,.highlight{background:var(--light)}
+.routes strong{font-size:14px}
+select{display:block;width:100%;background:white;padding:7px;font:inherit;font-size:15px;border-radius:6px;color:var(--ink);border:1px solid #afc2be;margin-top:3px;cursor:pointer}
+.scroll{overflow:auto}
+table{border-collapse:collapse;width:100%;margin:10px 0 4px}
+th,td{text-align:right;border-top:1px solid var(--line);padding:7px;white-space:nowrap}
+th:first-child,td:first-child{text-align:left;padding-left:4px}
+th{padding-bottom:5px}
+#compare{font-size:14px}
+.bar{height:5px;border-radius:2px;background:#d4e3e1;margin-top:4px;width:96px;float:right}
+.bar i{display:block;background:var(--accent);border-radius:2px;height:100%}
+#compare td:nth-child(2){min-width:114px}
+.big{font:normal 34px/1.15 Georgia,serif;color:var(--accent);display:block}
+#strict{border-left:3px solid var(--accent);padding-left:12px;margin:15px 0}
+#cases{margin-top:10px;display:grid;grid-template-columns:1fr 1.48fr;gap:17px}
+#cases>div{min-width:0}
+#caseTable{table-layout:fixed;margin-top:0}
+#caseTable td,#caseTable th{font-size:13px;text-align:center;padding:3px 2px}
+#caseTable th{font-size:12px}
+#caseTable td:first-child{font:14px ui-monospace,monospace}
+#caseTable .practice{background:#f1f4f4}
+#caseTable .wrong{background:var(--orange);color:var(--red);font-weight:650}
+code{font-size:14px}
+#result{color:var(--ink);font-size:16px;font-weight:620}
+@media(max-width:1050px){main{padding:15px}.grid{grid-template-columns:minmax(0,1fr);gap:0}#cases{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){
+ main{padding:10px}section{padding:12px}
+ .controls{grid-template-columns:minmax(0,1fr) minmax(0,1.75fr);gap:9px}
+ .five{grid-template-columns:repeat(2,minmax(0,1fr))}.five label:nth-child(3){grid-column:1/-1}
+ .routes{gap:8px}.routes div{padding:8px}
+ #summaryTable td:first-child,#summaryTable th:first-child{position:sticky;left:0;background:#fff;padding-right:10px}
+ #summaryTable .highlight td:first-child{background:var(--light)}
+ #summaryTable::before{content:"Scroll to see all columns.";font-size:12px;color:var(--muted)}
+ #caseTable{min-width:440px}
+ th,td{padding:6px}
+}
+
+#cases{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);align-items:start}
+#caseTable{min-width:470px}
+#caseTable td,#caseTable th{font-size:13px;padding:7px 3px}
+#test td,#test th{text-align:center;padding:7px 5px;font-size:14px}
+#test td:first-child{font-family:ui-monospace,monospace}
+#test .wrong{background:var(--orange);color:var(--red)}
+#caseTable button{cursor:pointer;color:var(--accent);font:inherit;text-decoration:underline;border:0;background:none;padding:4px 1px}
+#caseTable .chosen{background:var(--light)}
+#caseTable .best{color:var(--accent);font-weight:bold}
+#examples label:last-child{min-width:0}
+#examples{grid-template-columns:1fr .8fr 1.38fr .8fr 2fr}
+#explain{padding:9px 12px;background:#f2f5f4;border-radius:8px;overflow-wrap:anywhere}
+#summaryTable td,#summaryTable th{padding:6px}
+#strict .big{font-size:30px}
+@media(max-width:1050px){#cases{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){
+ #examples{grid-template-columns:1fr 1fr}
+ #examples label:nth-child(n+3),#filters label{grid-column:1/-1}
+ #test{min-width:295px}
+ #test td,#test th{font-size:12px;padding:4px}
+}
+</style>
+</head>
+<body>
+<main>
+<header><small>C94 · CHOOSING ONE OBSERVATION</small>
+<h1>One more question</h1>
+<p>After eight reports the learner can ask about one of four patterns. Can disagreement identify the most useful question? The other four patterns stay outside the pool for testing.</p>
+</header>
+<div class="grid">
+<section>
+<h2>Four unseen answers</h2>
+<div id="filters" class="controls">
+<label>Forecast rule<select id="mode"></select></label>
+<label>Task group<select id="group"></select></label>
+</div>
+<p id="coverage"></p>
+<div class="scroll" id="summaryTable">
+<table><thead><tr><th>Question policy</th><th>Held error</th><th>All 16 right</th><th>Query error</th></tr></thead><tbody id="compare"></tbody></table>
+</div>
+<p>Split counts every completion of a tied table. Leaders keeps one forecast per best route. Both prefer the largest minority. Uniform chooses at random. All three average over every pool order.</p>
+<p>First and Last take the first or last raw pattern in sorted order. Their Split counterparts use that same ordering to break ties.</p>
+</section>
+<section>
+<h2>Split against Uniform</h2>
+<div id="strict"></div>
+<p id="effects"></p>
+<p id="ties"></p>
+<h3>Which prediction is scored?</h3>
+<p id="readout"></p>
+<p>Each route can use any of 16 binary tables. Retain all combinations making the fewest mistakes so far. Sometimes no combination is consistent.</p>
+</section>
+</div>
+<section>
+<h2>Explore four possible questions</h2>
+<p>The examples below are independent of the group filter. Choose a raw pattern to compare its effect on the same four test rows. All candidate outcomes are revealed here for inspection only.</p>
+<div id="examples" class="controls five">
+<label>Layout<select id="seed"></select></label>
+<label>Reader<select id="reader"></select></label>
+<label>Target pairs<select id="split"></select></label>
+<label>New rule<select id="rule"></select></label>
+<label>Example<select id="example"></select></label>
+</div>
+<p id="goal"></p>
+<div id="cases">
+<div>
+<h3>Question pool</h3>
+<div class="scroll">
+<table id="caseTable"><thead><tr><th>Raw</th><th>Votes 0</th><th>Votes 1</th><th>Best</th><th>Truth</th><th>Errors</th></tr></thead><tbody id="pool"></tbody></table>
+</div>
+<p>Best marks every highest Split score. Errors count wrong answers on the separate test after that single question.</p>
+<p id="decision"></p>
+<div id="explain">
+ <span class="label">First eight reports · raw input → answer</span>
+ <p id="training"></p>
+ <p id="routes"></p>
+</div>
+</div>
+<div>
+<h3 id="question"></h3>
+<div class="scroll">
+<table id="test"><thead><tr><th>Test row</th><th>Truth</th><th>Before</th><th>After</th></tr></thead><tbody id="held"></tbody></table>
+</div>
+<p id="result"></p>
+<p>Orange marks mistakes. Both prediction rules learn from the same eight reports and the single requested answer. The reverse option changes only which route gets priority in a tie.</p>
+</div>
+</div>
+</section>
+</main>
+<script>
+const summary=@SUMMARY@;
+const evidence=@EVIDENCE@;
+const el=id=>document.getElementById(id), seq=n=>Array.from({length:n},(_,i)=>i);
+const fmt=n=>n.toLocaleString('en-US'),pct=(a,b)=>(100*a/b).toFixed(2)+'%';
+const modes={
+ Priority:'Use the route with fewest conflicting reports. Resolve ties in order of Demand, Shuffled, then the composed pair.',
+ Vote:'Take a majority over all retained route and table combinations. On a tie use the overall observed majority, then zero.',
+ Reverse:'Use the lowest-conflict route with the reverse tie order. Prefer the composed pair when available.'
+};
+const groups={All:'All tasks',Representable:'A route can express the task',Unavailable:'No route can express the task',
+ Demand:'Demand pairing',Shuffled:'Shuffled pairing',NeitherDifferent:'Composed pairing',
+ Both:'Same routes · both fit',Blocked:'Composed pairing · old tie'};
+const examples={Priority_help:'Priority · beats Uniform',Priority_hurt:'Priority · loses to Uniform',Priority_loss:'Priority · worse than no query',
+ Vote_help:'Vote · beats Uniform',Vote_hurt:'Vote · loses to Uniform',Vote_loss:'Vote · worse than no query',tie:'First example'};
+const bit=(word,i)=>(word>>i)&1, raw=i=>i.toString(2).padStart(4,'0');
+const name=p=>p==='None'?'No question':p.replace('SplitFirst','Split, first tie').replace('SplitLast','Split, last tie');
+function options(id,keys,display=v=>v){
+ const box=el(id),value=box.value;
+ box.replaceChildren(...keys.map(k=>new Option(display(k),k)));
+ if(keys.map(String).includes(value))box.value=value;
+}
+options('mode',summary.readouts);
+options('group',Object.keys(groups),k=>groups[k]);
+options('seed',Object.keys(evidence));el('seed').value='8602';
+options('reader',seq(8),j=>'R'+(j+1));
+options('rule',evidence['8602'][0].tasks.slice(0,8).map(t=>t.rule));
+function aggregate(){
+ const g=summary.groups[el('group').value],mode=el('mode').value,n=summary.weight*g.pools;
+ const get=k=>g[mode+'_'+k];
+ el('coverage').textContent=fmt(g.patterns)+' practice sets · '+fmt(g.pools)+' pools · '+fmt(g.held)+' test answers per policy';
+ el('compare').innerHTML=['None','Uniform','Leaders','Split','First','SplitFirst','Last','SplitLast'].map(p=>{
+  const err=pct(get(p+'_held'),n*4);
+  return '<tr class="'+(p==='Split'?'highlight':'')+'"><td>'+name(p)+'</td><td>'+err+'<br><div class="bar"><i style="width:'+err+'"></i></div></td><td>'+pct(get(p+'_exact'),n)+'</td><td>'+(p==='None'?'—':pct(get(p+'_ask'),n))+'</td></tr>';
+ }).join('');
+ const delta=100*(get('Uniform_held')-get('Split_held'))/(n*4);
+ el('strict').innerHTML='<span class="big">'+Math.abs(delta).toFixed(3)+'</span><strong>percentage points '+(delta>0?'lower':delta<0?'higher':'difference')+'</strong> in held error';
+ el('effects').textContent='Expected mistakes decreased on '+fmt(get('better_Uniform'))+' pools and increased on '+fmt(get('worse_Uniform'))+'.';
+ el('ties').textContent='All four Split scores tied on '+pct(g.all_tied,g.pools)+' of pools. No perfect fit on '+pct(g.no_fit,g.patterns)+' of practice sets.';
+ el('readout').textContent=modes[mode];
+}
+function replay(selected){
+ const reader=evidence[el('seed').value][+el('reader').value],s=reader.start,[a,b,c,d]=s.support;
+ const parts=[[[a,b],[c,d]],[[a,c],[b,d]],[[a,d],[b,c]]];
+ options('split',seq(3),i=>parts[i].map(p=>p.map(v=>v+1).join(' + ')).join(' / '));
+ const task=reader.tasks.find(t=>t.split===+el('split').value&&t.rule===el('rule').value);
+ options('example',Object.keys(examples).filter(v=>task.examples[v]),v=>examples[v]);
+ const q=task.examples[el('example').value],mode=el('mode').value,m=summary.readouts.indexOf(mode);
+ const truth=i=>+task.target[i],train=seq(16).filter(i=>bit(q.seen,i)),ask=seq(16).filter(i=>bit(q.pool,i)),held=seq(16).filter(i=>!bit(q.seen|q.pool,i));
+ const scores=q.yes.map(y=>Math.min(y,q.count-y)),max=Math.max(...scores);
+ const chosen=selected??scores.indexOf(max);
+ const errors=word=>held.filter(i=>truth(i)!==bit(word,i)).length;
+ const losses=q.after.map(arr=>errors(arr[m])),avg=xs=>xs.reduce((a,b)=>a+b,0)/xs.length;
+ el('goal').textContent='Raw positions '+s.support.map(j=>j+1).join(', ')+'. '+(groups[task.group]||groups.Unavailable)+'. Rule entries follow 00, 01, 10, 11.';
+ el('pool').innerHTML=ask.map((h,i)=>'<tr class="'+(chosen===i?'chosen':'')+'"><td><button data-ask="'+i+'">'+raw(h)+'</button></td><td>'+(q.count-q.yes[i])+'</td><td>'+q.yes[i]+'</td><td class="best">'+(scores[i]===max?'Yes':'')+'</td><td>'+truth(h)+'</td><td>'+losses[i]+'</td></tr>').join('');
+ el('decision').textContent='Expected errors with '+mode+' · Split '+avg(losses.filter((v,i)=>scores[i]===max)).toFixed(2)+', Uniform '+avg(losses).toFixed(2)+'.';
+ el('training').textContent=train.map(i=>raw(i)+' → '+truth(i)).join(' · ');
+ el('routes').textContent='Conflicts · '+q.conflicts.map((v,j)=>['Demand','Shuffled','Composed'][j]+' '+v).join(', ')+'. '+q.count+' route and table combinations retained.';
+ const query=ask[chosen],before=q.before[m],after=q.after[chosen][m];
+ el('question').textContent='Ask about '+raw(query)+' · '+mode;
+ el('held').innerHTML=held.map(i=>'<tr><td>'+raw(i)+'</td><td>'+truth(i)+'</td>'+[before,after].map(w=>'<td class="'+(bit(w,i)!==truth(i)?'wrong':'')+'">'+bit(w,i)+'</td>').join('')+'</tr>').join('');
+ el('result').textContent='Guess '+bit(before,query)+', answer '+truth(query)+'. Test errors went from '+errors(before)+' to '+errors(after)+'.';
+}
+document.addEventListener('click',e=>{if(e.target.dataset.ask!==undefined)replay(+e.target.dataset.ask)});
+document.addEventListener('input',()=>{aggregate();replay()});
+aggregate();replay();
+</script>
+</body>
+</html>
