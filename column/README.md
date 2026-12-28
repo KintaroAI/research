@@ -340,7 +340,7 @@ Pure CPU, PyTorch. ~5,000 steps/s for instantaneous and streaming.
 | [00097](00097-distracting-wires/README.md) | Can a reader find useful connections among distracting wires? | Complete · Disjoint derivations matched supplied wiring at 11.40% error against 15.46% with matched old-answer validation and 17.16% at random. Walks missed the 90% target. |
 | [00098](00098-reopen-practice/README.md) | Can a frozen learner reopen only where a hidden rule changed? | Complete · All 140 changed cells recovered. All 756 unaffected cells stayed frozen. The gain required opposite changes. Three simultaneous errors could still implicate an innocent cell. |
 | [00099](00099-borrowed-pair/README.md) | Can a contradiction tell a reader when to borrow a message? | Complete · Borrow changed no forecast on 944 representable tasks. On 208 missing tasks it beat random borrowing but trailed early access. The supplied wiring used a parity prior. |
-| [00102](00102-rival-messages/README.md) | Can the old answer identify whose messages are useful? | Planned · Give both families of messages two derivations. |
+| [00102](00102-rival-messages/README.md) | Can the old answer identify whose messages are useful? | Under review · Checking the old answer with two derivations recovered 960/960 pairs when both families had different groupings. Withholding ambiguous choices prevented 256 wrong additions across all readers. Walks still failed. |
 
 ## Repository structure
 
