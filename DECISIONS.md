@@ -551,3 +551,12 @@ Lag kept none without the rhythm. A partner can influence the
 current grouping even when the candidate and its copy abstain.
 Keep that control when testing conditional association. Use
 independent copies to check the effect of duplicate votes.
+
+## Keep unrestricted competition for independent XOR when memory permits
+
+**28 December 2026.** [C66](column/00066-single-partner/README.md)
+recovered pairs faster when both were shortlisted, but 22/32
+lists lacked at least one input. Open used the same number of
+pair checks and made 528 versus 2,788 final errors with greater
+memory and CPU cost. Test reversible selection before relying on
+a hard cutoff for weak signals.

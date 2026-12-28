@@ -102,7 +102,11 @@ switch to waiting time only if all candidates are demoted?
 used a previous scene's activity to reveal both XOR inputs on
 rhythmic data. On fair data only current activity still helped
 against pooled association, missing the planned pair count.
-What happens when the partner has only one vote from the start?
+[C66](column/00066-single-partner/README.md)
+removed all copies at the start. One partner vote still helped,
+but only 10/32 lists kept both inputs. Can the learner reopen
+links to recover the missed pairs at two calls per scene, while
+storing fewer than the unrestricted bank of 276 pairs?
 
 [Learned connections protocol](REUSABLE_PREDICTORS.md#3-learned-connections)
 

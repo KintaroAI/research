@@ -181,7 +181,10 @@ grouping by current activity, with 63 live and zero final fair
 errors versus 1,203 and 1,618 for pooling in 4,096 answers each.
 With fair rates throughout, the previous majority kept no pairs.
 Current activity kept ten. A partner voting on the current scene
-can itself make the input useful within groups.
+can itself make the input useful within groups. With independent
+inputs from the first scene, one partner vote still helped [C66].
+The mean weaker operand scored 4.159 versus 5.431 for the third
+strongest distractor. Irrevocable shortlists often missed it.
 
 ### Rejecting links explained by shared activity
 
@@ -224,6 +227,13 @@ ranking with 735 versus 2,022 final errors. Unrestricted competition
 at the same two checks did better with 359. Excluding an operand's
 copy still leaves its partner in the vote. Remove both operands
 and copies as an evaluator control for induced association.
+
+**Remove duplicate votes** [C66]. With 24 independent inputs
+from the start, grouping on the current majority of the other
+23 kept 10 of 32 XOR pairs versus three for pooling. It missed
+six per seed on all four draws. The expected operand score 5.382
+is close to the observed third strongest distractor's 5.431.
+A useful signal can still be too weak for a permanent cutoff.
 
 ### Map quality and drift checks
 
@@ -683,6 +693,14 @@ Grouping by current or prior activity beat fixed, shuffled and
 unrestricted wiring at two pair checks on live and final tests.
 Wide used 3.6 times the checks and won on lifetime mistakes, 385
 versus 704. It also reached zero final fair errors.
+
+**Measure the price of closing links** [C66]. Without rhythm
+or initial copies, all ten intact shortlists settled on XOR
+within 6–20 updates. The other 22 produced every final mistake.
+Keeping 276 pairs eligible at two calls made 528 final errors
+versus 2,788 with six pairs and 3,740 with pooled ranking per
+8,192 answers. Open needed more CPU and memory. Use it as the
+quality reference for learning which connections to reopen.
 
 **Compare recent and lifetime access** [C64]. At two checks per
 scene, try the challenger waiting longest instead of the least
@@ -2226,14 +2244,14 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-28 the toolbox links all **692 numbered reports**. The 147 recent records include replications,
+As of 2026-12-28 the toolbox links all **693 numbered reports**. The 148 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
 | Series | Reports | December 27–28 additions | Numbering |
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
-| Columns | 65 | [C17]–[C65] | Includes the earlier [C1]–[C16] baselines |
+| Columns | 66 | [C17]–[C66] | Includes the earlier [C1]–[C16] baselines |
 | LLM fundamentals | 109 | [F22]–[F108] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 484 | [V482]–[V485] | Skips 00048 |
 
@@ -2343,6 +2361,7 @@ Run `./research check` after editing.
 [C63]: column/00063-noisy-practice/README.md
 [C64]: column/00064-waiting-pairs/README.md
 [C65]: column/00065-parity-links/README.md
+[C66]: column/00066-single-partner/README.md
 
 [F1]: llm-fundamentals/00001-karpathy-gpt-local/README.md
 [F2]: llm-fundamentals/00002-llama2c-shakespeare/README.md

@@ -1,6 +1,6 @@
 # Column
 
-Latest check (2026-12-28) · c/00065 · Complete. Grouping by current or previous activity found all 16 XOR pairs with alternating rates. Both made 63 live errors versus 1,203 for pooled association. Wide won over the full stream.
+Latest check (2026-12-28) · c/00066 · Complete. With independent inputs, current activity kept 10 of 32 XOR pairs versus three with pooled scores. Open competition made 528 final errors versus 2,788 at the same pair calls.
 Self-organizing competitive categorization cell — a cortical minicolumn model.
 
 ## Repository Structure
@@ -19,7 +19,7 @@ make test               # legacy import smoke test only, see below
 ```
 
 The legacy `dev/Makefile` flattens its Python assertions into a comment.
-For C32 through C65 run `make test verify` in the experiment directory. The
+For C32 through C66 run `make test verify` in the experiment directory. The
 dedicated tests and archive checks run independently of the legacy recipe.
 
 ## Conventions

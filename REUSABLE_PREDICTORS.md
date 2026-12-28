@@ -26,8 +26,12 @@ are demoted. [Compare the replays](/home/user/data/research/column/exp_00064/003
 
 [C65](column/00065-parity-links/README.md) recovered
 all 16 XOR pairs under alternating input rates by grouping on
-the previous scene. Fair training erased that advantage. Test
-whether current grouping still helps without duplicate votes.
+the previous scene. Fair training erased that advantage.
+[C66](column/00066-single-partner/README.md) gave each
+partner one vote. Current grouping beat pooled scores but kept
+only 10/32 input pairs. Open made 528 final errors versus
+2,788 at equal pair calls. Test reopening links while storing
+fewer than 276 pairs.
 [Inspect XOR predictions](/home/user/data/research/column/exp_00065/001_parity/comparison.html).
 
 [Shakespeare parent messages](DECISIONS.md#pause-shakespeare-parent-messages)
@@ -207,7 +211,9 @@ per-seed target. Distinguish additional exits from faster returns.
 
 [C65](column/00065-parity-links/README.md) showed that even
 a previous scene can reveal XOR inputs if the regime persists.
-Use fair streams to check dependence on shared rhythms.
+[C66](column/00066-single-partner/README.md) removed the
+rhythm and all copies. Open won against the permanent shortlist
+at two pair checks, with higher memory and CPU cost.
 
 Use the simpler **Reserve** rule from [C31](column/00031-repeated-patches/README.md). A leader and a
 rotating challenger preserve slow votes but react quickly to contradictions. Add the background comparison

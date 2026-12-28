@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>C66 · One vote for a partner</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f4f0;color:#16373d;font:15px/1.45 system-ui,sans-serif}
+main{max-width:1080px;margin:auto;padding:22px}
+header{padding:15px 0 10px}header small{letter-spacing:2px;color:#116553}
+small,label{font-size:12px;font-weight:650}small{color:#506568}
+h1{font:normal clamp(33px,5vw,50px)/1.15 Georgia,serif;letter-spacing:-.025em;margin:6px 0 8px}
+h2{font-size:19px;margin:0 0 10px}p{color:#415b61;font-size:14px;max-width:84ch;margin:6px 0}
+section,article{background:white;border:1px solid #d4dfda;border-radius:12px;padding:18px}
+section,.paired{margin-bottom:14px}
+.paired,.controls,.chart{display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.controls{grid-template-columns:repeat(3,minmax(0,1fr))}
+select{display:block;width:100%;border:1px solid #b5c9c4;border-radius:6px;background:#fff;color:inherit;font-size:15px;padding:8px 5px}
+.time{display:flex;gap:12px;align-items:center;margin-top:12px}
+.time strong{white-space:nowrap}input{width:100%;accent-color:#0f6c61}
+button{background:#e4eeea;border-radius:6px;border:0;padding:8px 13px;font-size:16px;cursor:pointer}
+.chip{display:inline-block;background:#e5ebe8;margin:3px 2px;padding:3px 7px;border-radius:4px}
+.good,.picked{color:#0c5f4c;background:#d8f2e7}.bad{color:#94330a;background:#fde6d7}
+.mono,.chip,table{font-variant-numeric:tabular-nums}
+.line{display:grid;grid-template-columns:92px 1fr 45px;gap:8px;align-items:center;margin-top:6px;font-size:13px}
+.bar{height:11px;background:#e7efed;border-radius:3px;overflow:hidden}
+.bar b{display:block;height:100%;background:#769699}
+.line:nth-child(3) b{background:#08765d}
+.scroll{overflow:auto}table{width:100%;border-collapse:collapse}td,th{padding:6px 8px;text-align:right;white-space:nowrap;border-top:1px solid #dce5e1}
+th{font-size:12px;color:#45605f}td:first-child,th:first-child{text-align:left}
+.hint{font-size:13px}
+@media(max-width:720px){main{padding:10px}section,article{padding:11px}.paired,.chart{grid-template-columns:1fr}
+.controls{grid-template-columns:1fr 1fr}.controls label:last-child{grid-column:1/-1}.time{gap:5px}td,th{padding:5px 4px}button{padding:6px 9px}}
+</style>
+<main>
+<header><small>C66 · LEARNED CONNECTIONS</small>
+<h1>Can one vote reveal a partner?</h1>
+<p>Each receiver must predict whether two fair bits differ. The target stays the same as eight exact copies are replaced by independent draws. Compare how the learner chooses its inputs and what it can predict afterward.</p></header>
+<section>
+<div class="controls">
+<label>Seed<select id="seed"><option>6601</option><option>6602</option><option>6501</option><option>6502</option></select></label>
+<label>Receiver<select id="receiver"></select></label>
+<label>Method<select id="policy"></select></label>
+</div>
+<div class="time"><strong id="position"></strong><button id="prev" aria-label="Previous scene">−</button><input id="scene" aria-label="Live scene" type="range" min="129" max="640" value="385"><button id="next" aria-label="Next scene">+</button></div>
+<div id="truth"></div>
+</section>
+<div class="paired"><article id="independent"></article><article id="aligned"></article></div>
+<section>
+<h2>How the partner changes the score</h2>
+<p>Independent training only. Adjusted ranks senders by their association with XOR within low and high activity among the other 23 senders. The partner can tip that vote when the remaining 22 senders split evenly.</p>
+<div class="chart" id="detail"></div>
+<p id="cut" class="hint"></p>
+<p class="hint">Only the one-vote score affects Adjusted. The other bars show what would happen on these same 128 scenes if the partner were excluded or replaced one additional sender. The ranking keeps four senders.</p>
+</section>
+<section>
+<h2>Errors across eight receivers</h2>
+<div class="controls"><label>Training stream<select id="task"><option>Independent</option><option>Aligned</option><option>Hidden</option></select></label></div>
+<p id="context"></p>
+<div class="scroll"><table><thead><tr><th>Method</th><th>Pairs kept</th><th>Late live</th><th>Fair 128</th><th>Fair 256</th><th>Fair 384</th><th>Fair 640</th><th>Checks</th></tr></thead><tbody id="overview"></tbody></table></div>
+<p class="hint">Late live covers scenes 385–640. Each fair test freezes the learner at the stated scene and uses the same 256 fresh examples. Every error column covers 2,048 predictions. Checks cover all 640 training scenes.</p>
+</section>
+<p class="hint">Lag groups by previous activity. Raw pools the observations. Fixed uses random links. Shuffled borrows another receiver's Adjusted list. Open and Wide keep all pairs. Wide pays for 28 checks instead of two through scene 128.</p>
+</main>
+<script>
+const data=__DATA__;
+const pairs=__PAIRS__;
+const el=id=>document.getElementById(id)
+const arms=Object.keys(data['6601-Independent'].methods)
+for(const arm of arms)el('policy').add(new Option(arm))
+for(let n=1;n<=8;n++)el('receiver').add(new Option(n))
+const chip=(value,cls='')=>'<span class="chip '+cls+'">'+value+'</span>'
+const sum=values=>values.reduce((a,b)=>a+b,0)
+function update(){
+ const seed=el('seed').value,j=+el('receiver').value-1,arm=el('policy').value
+ const t=+el('scene').value-129,run=k=>data[seed+'-'+k], independent=run('Independent')
+ const truth=[independent.layout[j],independent.layout[(j+1)%8]]
+ const target=+independent.rows[t][24+j]
+ const signal=(r,i)=>chip('S'+(i+1)+' = '+r.rows[t][i],truth.includes(i)?'good':'')
+ el('position').textContent='Scene '+(t+129)
+ el('truth').innerHTML=truth.map(i=>signal(independent,i)).join(' XOR ')+' → '+chip('Answer '+target)
+ function card(name,title){
+   const r=run(name), method=r.methods[arm], [pair,rule]=method.frames[j][t]
+   const [a,b]=pairs[pair], address=2*r.rows[t][a]+Number(r.rows[t][b])
+   const predicted=+(rule[address]==='1'), stats=r.scores.stats[arm].receivers[j]
+   const links=method.links[j], time=r.scores.progress[arm].stable[j]
+   return '<h2>'+title+'</h2><div>'+signal(r,a)+signal(r,b)+' → '+chip('Guess '+predicted,predicted===target?'good':'bad')+'</div>'+
+    '<p>Votes for 00, 01, 10, 11 &nbsp;'+[...rule].map((v,i)=>chip(v==='.'?'·':v,i===address?'good':'')).join('')+'</p>'+
+    '<small>Senders kept after scene 128</small><div>'+(links.length===24?'All 24':links.map(i=>chip('S'+(i+1),truth.includes(i)?'good':'')).join(''))+'</div>'+
+    '<p>'+(time===null?'Never settled on the exact pair and XOR.':'Settled on the exact pair and XOR after '+time+' updates from wiring.')+'</p>'+
+    '<strong>'+stats.errors+' late live errors · '+stats.fair+' final fair errors</strong><p class="hint">Each out of 256. A dot predicts zero.</p>'
+ }
+ el('independent').innerHTML=card('Independent','Independent from the start')
+ el('aligned').innerHTML=card('Aligned','Copies through scene 384')
+ const info=independent.scores.diagnostics[j]
+ const scale=Math.max(10,...info.pair.flatMap(d=>[d.none,d.single,d.double]))
+ el('detail').innerHTML=info.pair.map(d=>'<div><h3>S'+(d.sender+1)+' · rank '+d.rank+'</h3>'+
+   ['none','single','double'].map((k,i)=>'<div class="line"><span>'+['No vote','One vote','Two votes'][i]+'</span><div class="bar"><b style="width:'+100*d[k]/scale+'%"></b></div><span>'+d[k].toFixed(2)+'</span></div>').join('')+
+   '<p class="hint">S'+(d.partner+1)+' decided the majority on '+d.pivotal+' scenes.</p></div>').join('')
+ el('cut').textContent='The third-highest unrelated score was '+info.third_other.toFixed(2)+'. Both true senders must outrank it to survive together. Lower IDs break ties.'
+ const task=el('task').value, trial=run(task)
+ el('context').textContent={Independent:'All 24 inputs are independent throughout.',Aligned:'Eight copies share their originals’ values for the first 384 scenes.',Hidden:'The inputs are independent. An unseen ring supplies the targets.'}[task]
+ el('overview').innerHTML=arms.map(k=>{
+   const stats=trial.scores.stats[k],timeline=trial.scores.progress[k].frozen
+   const cells=[k,task==='Hidden'?'—':stats.receivers.filter(v=>v.retained).length+'/8',stats.broken.errors,...[128,256,384,640].map(n=>sum(timeline[n])),stats.messages]
+   return '<tr class="'+(k===arm?'picked':'')+'">'+cells.map(s=>'<td>'+s+'</td>').join('')+'</tr>'
+ }).join('')
+}
+for(const s of document.querySelectorAll('input,select'))s.oninput=update
+el('prev').onclick=()=>{el('scene').stepDown();update()}
+el('next').onclick=()=>{el('scene').stepUp();update()}
+update()
+</script></html>

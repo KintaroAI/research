@@ -1,6 +1,6 @@
 # column
 
-**Current · 2026-12-28** · [c/00065](00065-parity-links/README.md) · Complete. Grouping by current or previous activity found all 16 XOR pairs with alternating rates. Both made 63 live errors versus 1,203 for pooled association. Wide won over the full stream.
+**Current · 2026-12-28** · [c/00066](00066-single-partner/README.md) · Complete. With independent inputs, current activity kept 10 of 32 XOR pairs versus three with pooled scores. Open competition made 528 final errors versus 2,788 at the same pair calls.
 Self-organizing competitive categorization cell — a cortical minicolumn model.
 
 ## What
@@ -306,6 +306,7 @@ Pure CPU, PyTorch. ~5,000 steps/s for instantaneous and streaming.
 | [00063](00063-noisy-practice/README.md) | Do protected links help without clean practice before copies separate? | Complete · Extend observation noise through 384. Adjusted won against Raw on all six seeds. Three correct pairs lost the lead after corrupted reports and received no further checks for 83 to 136 scenes. |
 | [00064](00064-waiting-pairs/README.md) | Can the longest-waiting challenger restore a lost leader? | Complete · In long noise Wait revisited all 38 displaced true pairs within five scenes. It helped on average but hurt three seeds. One immediate check alone repaired none of the three C63 losses. |
 | [00065](00065-parity-links/README.md) | Can a shared rhythm reveal the inputs to XOR when pooled association cancels? | Complete · On rhythmic XOR, current and lagged groups kept 16/16 pairs with 0 final errors versus 1,618 for Raw per 4,096 answers. On fair training Lag kept none. Current kept ten, below the per-seed target. |
+| [00066](00066-single-partner/README.md) | Can a single partner vote reveal XOR among independent fair senders? | Complete · Adjusted beat Raw on four seeds but missed six useful pairs per seed on every draw. Open made 528 final errors versus 2,788 for Adjusted per 8,192, storing 276 pairs instead of six. |
 
 ## Repository structure
 
