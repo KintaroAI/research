@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>C71 · Recognizing a returning rule</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f3eb;color:#153837;font:15px/1.45 system-ui,sans-serif}
+main{max-width:1080px;margin:auto;padding:20px}header{padding:10px 0 14px}
+header small{letter-spacing:2px;color:#166753}small,label,th{font-size:12px;font-weight:650;color:#45605f}
+h1{font:normal clamp(32px,5vw,46px)/1.12 Georgia,serif;letter-spacing:-.025em;margin:8px 0 10px}
+h2{font-size:19px;margin:0 0 8px}p{color:#405a60;font-size:14px;max-width:94ch;margin:6px 0}
+section,article{min-width:0;background:white;border:1px solid #d4dfda;border-radius:12px;padding:16px}
+section,.grid{margin-bottom:14px}
+.grid,.controls{display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.controls{grid-template-columns:repeat(4,minmax(0,1fr))}
+select{display:block;width:100%;border:1px solid #bdd1ca;border-radius:6px;background:#fff;color:inherit;font-size:15px;padding:8px 5px}
+.time{display:flex;gap:10px;align-items:center;margin:12px 0}
+.time strong{white-space:nowrap}input{width:100%;accent-color:#0f6c61}
+button{background:#e4eeea;border-radius:6px;border:0;padding:7px 12px;font-size:15px;color:inherit;cursor:pointer}
+.chip{display:inline-block;background:#e5ebe8;margin:3px 2px;padding:3px 7px;border-radius:4px}
+.good,.picked{color:#0c5f4c;background:#d8f2e7}.bad{color:#94330a;background:#fde6d7}
+.chip,table,button{font-variant-numeric:tabular-nums}.scroll{overflow:auto}
+table{width:100%;border-collapse:collapse}td,th{padding:6px 7px;text-align:right;white-space:nowrap;border-top:1px solid #dce5e1}
+td:first-child,th:first-child{text-align:left}
+article table{font-size:13px}article td,article th{padding:6px 5px}
+.hint{font-size:13px}#stages{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:13px 0 9px}
+#stages button[aria-pressed=true]{background:#116553;color:white}
+@media(max-width:840px){#stages{grid-template-columns:repeat(2,minmax(0,1fr))}main{padding:10px}section,article{padding:11px}.grid{grid-template-columns:1fr}
+.controls{grid-template-columns:repeat(2,minmax(0,1fr));align-items:end}.time{gap:6px}input{min-width:0}td,th{padding:6px 4px}button{padding:6px}}
+</style>
+<main>
+<header><small>C71 · LEARNED CONNECTIONS</small>
+<h1>Recognizing a returning rule</h1>
+<p>Each receiver can check two pairs. If a trusted prediction fails again, should the receiver spend four challenger checks on a saved pair?</p></header>
+<section>
+<div class="controls">
+<label>After 1,024<select id="task"><option>Return</option><option>Novel</option><option>Stay</option></select></label>
+<label>Seed<select id="seed"></select></label>
+<label>Receiver<select id="receiver"></select></label>
+<label>Compare Recall with<select id="policy"></select></label>
+</div>
+<div id="stages"></div>
+<div class="time"><strong id="position"></strong><button id="prev" aria-label="Previous scene">−</button><input id="scene" aria-label="Live scene" type="range" min="1025" max="1536" value="1033"><button id="next" aria-label="Next scene">+</button></div>
+<div id="truth"></div>
+<p id="context"></p>
+<button id="alarm"></button>
+<div id="checks"></div>
+<p class="hint">The check log shows Recall's full history. Choose a check to see the live prediction. A match compares the frozen pair's guess with the answer. Re-entry can only affect the next scene.</p>
+</section>
+<div class="grid"><article id="left"></article><article id="right"></article></div>
+<section>
+<h2>All eight receivers</h2>
+<div class="scroll">
+<table><thead><tr><th>Method</th><th>Checks</th><th>Restarts</th><th>First 8</th><th>First 32</th><th>All 512</th><th>Final test</th><th>Exact</th></tr></thead>
+<tbody id="totals"></tbody></table></div>
+<p class="hint">Checks count foregone challengers. Restarts count receivers that reinstated saved IDs. Errors start at scene 1,025. Final test counts errors on 2,048 fresh predictions. Exact counts leaders using the current pair with all four XOR votes correct at 1,536.</p>
+</section>
+<p class="hint">Reset clears sender counts on each of two local alarms. Probe also checks one saved pair but ignores the verdict. Addresses reinstates its inputs on four matches and starts an empty table. Recall also restores the votes. All methods use two pair checks per receiver per scene. A dot predicts zero. IDs start at one.</p>
+</main>
+<script>
+const data=__DATA__;
+const pairs=__PAIRS__;
+const el=id=>document.getElementById(id)
+const ranges=[[1025,1032],[1033,1056],[1057,1152],[1153,1536]],arms=['Reset','Probe','Addresses','Recall']
+for(const s of [6501,6502,6601,6602,6801,6802,6901,6902,7101,7102])el('seed').add(new Option(s))
+for(let n=1;n<=8;n++)el('receiver').add(new Option(n))
+el('receiver').value=4
+for(const arm of arms.slice(0,3))el('policy').add(new Option(arm))
+for(const [lo,hi] of ranges){
+ const b=document.createElement('button')
+ b.textContent=lo+'–'+hi
+ b.onclick=()=>{el('scene').value=lo;update()}
+ el('stages').append(b)
+}
+const chip=(text,cls='')=>'<span class="chip '+cls+'">'+text+'</span>'
+const cells=a=>a.map(v=>'<td>'+v+'</td>').join('')
+const label=pair=>pair.map(i=>'S'+(i+1)).join(' + ')
+function update(){
+ const task=el('task').value,seed=el('seed').value,j=+el('receiver').value-1,other=el('policy').value
+ const scene=+el('scene').value,t=scene-1025,w=Math.floor(t/128),r=data[seed+'-'+task]
+ const log=r.methods.Recall.events[j],offset={Return:0,Stay:1,Novel:2}[task]
+ const pair=d=>[r.layout[(j+d)%8],r.layout[(j+d+1)%8]]
+ const target=pair(offset),x=r.rows[t],answer=+x[24+j]
+ const tag=i=>chip('S'+(i+1)+' = '+x[i],target.includes(i)?'good':'')
+ el('position').textContent='Scene '+scene
+ Array.from(el('stages').children).forEach((b,i)=>b.setAttribute('aria-pressed',scene>=ranges[i][0]&&scene<=ranges[i][1]))
+ el('truth').innerHTML='<b>Target</b> '+target.map(tag).join(' XOR ')+' → '+chip(answer)
+ el('context').textContent='Original inputs '+label(pair(0))+'. From scene 385, '+label(pair(1))+'. From 1,025, '+label(target)+'.'
+ el('alarm').textContent=log.second?'Second alarm at '+log.second.scene+' · Show scene':'No second alarm'
+ el('alarm').disabled=!log.second
+ el('alarm').onclick=()=>{el('scene').value=log.second.scene;update()}
+ const checks=el('checks')
+ checks.textContent=log.first?'Saved '+label(pairs[log.first.leader])+' at '+log.first.scene+' ':'No archived pair'
+ for(const [n,v,ok] of log.checks){
+   const b=document.createElement('button')
+   b.textContent=n+(ok?' match':' miss')
+   b.className='chip '+(ok?'good':'bad')
+   b.onclick=()=>{el('scene').value=n;update()}
+   checks.append(b)
+ }
+ function card(arm){
+   const m=r.methods[arm],q=m.stats.receivers[j],event=m.events[j]
+   const n=event.installed?event.checks[3][0]:0
+   const kept=n>1024+w*128&&n<scene?event.installed:m.links[w][j]
+   const [id,votes]=m.frames[j][t],inputs=pairs[id],pred=Number(votes[+x[inputs[0]]*2+Number(x[inputs[1]])]==='1')
+   let html='<h2>'+arm+'</h2><div>Live pair '+inputs.map(tag).join(' ')+chip(votes)+chip('Guess '+pred,pred===answer?'good':'bad')+'</div>'
+   html+='<p>Kept '+kept.map(i=>chip('S'+(i+1),target.includes(i)?'good':'')).join('')+'</p>'
+   html+='<div class="scroll"><table><thead><tr><th>First 8</th><th>32</th><th>128</th><th>512</th><th>Stable</th><th>Test</th></tr></thead><tbody><tr>'+cells([...q.errors,q.stable??'—',q.frozen['1536']])+'</tr>'
+   return html+'</tbody></table></div><p class="hint">Errors over each span from 1,025. Stable counts updates until the correct pair and votes lead through the end. The final test uses 256 answers.</p>'
+ }
+ el('left').innerHTML=card('Recall');el('right').innerHTML=card(other)
+ el('totals').innerHTML=arms.map(arm=>{
+   const m=r.methods[arm],s=m.stats
+   return '<tr>'+cells([arm,m.events.flatMap(z=>z.checks).length,m.events.filter(z=>z.installed).length,
+     s.live['8'].errors,s.live['32'].errors,s.live['512'].errors,s.frozen['1536'].errors,s.receivers.filter(u=>u.exact).length])+'</tr>'
+ }).join('')
+}
+for(const k of ['task','seed','receiver','policy','scene'])el(k).oninput=update
+el('prev').onclick=()=>{el('scene').stepDown();update()}
+el('next').onclick=()=>{el('scene').stepUp();update()}
+update()
+</script></html>
