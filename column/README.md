@@ -326,6 +326,7 @@ Pure CPU, PyTorch. ~5,000 steps/s for instantaneous and streaming.
 | [00084](00084-relative-messages/README.md) | Can temporal changes replace every lower label? | Planned · Relearn lower rules from changes, reconcile signs locally and test ordinary ranking and shuffled order. |
 | [00085](00085-transition-votes/README.md) | Can a lower cell learn from unreliable changes without accumulating mistakes? | Planned · Fit Boolean rules to transitions and compare live and frozen predictions at one, two and four simultaneous input flips. |
 | [00087](00087-agreeing-readers/README.md) | Should a cell skip a lesson when only one reader changes? | Planned · Compare all reports, agreement and matched random withholding on clean and ambiguous walks. |
+| [00089](00089-margin-stop/README.md) | Can a cell safely stop when its lessons contain mistakes? | Planned · Compare a local vote and input margin with continued practice and matched stop times. |
 
 ## Repository structure
 
