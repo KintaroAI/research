@@ -330,6 +330,7 @@ Pure CPU, PyTorch. ~5,000 steps/s for instantaneous and streaming.
 | [00092](00092-ranked-stop/README.md) | Can a supported input pair replace the current leader? | Planned · Freeze the top two senders when their retained table meets the same margin tests. Count harmful and useful replacements. |
 | [00095](00095-second-check/README.md) | Who should get the second check? | Planned · Direct practice to a strongly ranked pair short of evidence. Compare ordinary and random assignment at two checks. |
 | [00098](00098-reopen-practice/README.md) | Can a frozen learner reopen only where a hidden rule changed? | Planned · Compare direct reader errors and a neighbor check after zero, one or two changes. Measure false starts, preserved paths and signs. |
+| [00100](00100-rule-return/README.md) | Can a cell recognize its old rule after another silent change? | Planned · Compare a checked local slot with blind restoration and relearning. Price requests, false recalls and signs. |
 
 ## Repository structure
 
