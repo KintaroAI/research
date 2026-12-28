@@ -137,8 +137,11 @@ when confident memories are wrong?
 **Answered for compact starts.** [C72](column/00072-six-from-start/README.md)
 matched the full bank on stationary and changed tests with six
 histories from the first scene, retaining all sender statistics.
-Can a second layer learn to use those outputs to predict a
-four-input rule?
+
+**Answered with feedback to each layer.** [C74](column/00074-frozen-messages/README.md)
+learned all 16 four-input rules using frozen lower predictions.
+Every conflicting swap followed the donor. Can the network use
+familiar input pairs in never-seen joint message vectors?
 
 [Learned connections protocol](REUSABLE_PREDICTORS.md#3-learned-connections)
 

@@ -635,3 +635,11 @@ learning even when the inputs were right. Relearning from empty
 caught up to the correct ballot by 32 scenes. Keep checking before
 reentry. The evidence against automatic restoration on novel rules
 was concentrated in four cases.
+
+## Use learned messages to test composition
+
+**28 December 2026.** [C74](column/00074-frozen-messages/README.md)
+recovered the intended upper pairs and confirmed their influence by
+changing only the messages. The upper cells practiced every joint
+pattern. Hold out combinations and count alternate valid rules
+before interpreting failures. Charge for both layers.

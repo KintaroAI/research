@@ -37,9 +37,13 @@ Check whether a single vote per pattern preserves the head start.
 [C72](column/00072-six-from-start/README.md) started
 with only six pairs while measuring all 24 senders. Both starts
 solved 128/128 stationary and 118/128 changed XORs with resets.
-Sampled peak storage fell at least 94.36%. Test a second layer
-using frozen learned outputs.
-[Inspect storage](/home/user/data/research/column/exp_00072/001_six/comparison.html).
+Sampled peak storage fell at least 94.36%.
+[C74](column/00074-frozen-messages/README.md) used those
+outputs in a second layer. Both stages had feedback. The upper
+cells solved 16/16 four-input rules and followed every donor on
+4,048 disagreements. All joint patterns appeared in training.
+Hold out half and distinguish identifiable from ambiguous rules.
+[Try message swaps](/home/user/data/research/column/exp_00074/001_messages/comparison.html).
 
 [Shakespeare parent messages](DECISIONS.md#pause-shakespeare-parent-messages)
 remain paused.
@@ -231,7 +235,8 @@ rhythm and all copies. Open won against the permanent shortlist
 at two pair checks, with higher memory and CPU cost.
 [C68](column/00068-reopen-links/README.md) beat both
 by revising the shortlist using all observations. The initial
-peak of 276 pairs remained.
+peak of 276 pairs remained. [C72](column/00072-six-from-start/README.md)
+cut that peak to six by maintaining all individual sender counts.
 
 Use the simpler **Reserve** rule from [C31](column/00031-repeated-patches/README.md). A leader and a
 rotating challenger preserve slow votes but react quickly to contradictions. Add the background comparison
@@ -248,6 +253,11 @@ time, false refusals, fallback accuracy and hidden-input performance separately.
 refusal, record that capability and keep the connection-learning question open.
 
 ## 4. Recursive composition
+
+[C74](column/00074-frozen-messages/README.md) trained two
+layers in sequence using a local correctness bit at each level.
+The top layer discovered disjoint pairs of messages to solve
+four-bit parity. Test unseen combinations before extending depth.
 
 [C33](column/00033-frozen-tiles/README.md) tested the sequence below. The learned
 symbol assignment worked and every intermediate swap redirected the answer.

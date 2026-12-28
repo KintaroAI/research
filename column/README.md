@@ -1,6 +1,6 @@
 # column
 
-**Current · 2026-12-28** · [c/00073](00073-borrowed-votes/README.md) · Complete. Restoring the right rule made 351 early errors on conflicts versus 813 with another rule at equal confidence. Screening prevented four damaging evictions but admitted six false returns.
+**Current · 2026-12-28** · [c/00074](00074-frozen-messages/README.md) · Complete. A second layer using learned binary messages solved 16 four-input parity rules. It made zero mistakes per 8,192 versus 4,024 with resampled messages. Both layers had supervision.
 Self-organizing competitive categorization cell — a cortical minicolumn model.
 
 ## What
@@ -314,6 +314,7 @@ Pure CPU, PyTorch. ~5,000 steps/s for instantaneous and streaming.
 | [00071](00071-pair-recall/README.md) | Can one saved pair recognize a returning rule? | Complete · Restoring a frozen parent cut early return errors to 590 from 1,251. Input IDs alone after matched acceptance reached the same final 76 of 80 exact leaders. Four false recalls on 54 opportunities. |
 | [00072](00072-six-from-start/README.md) | Can six pair histories suffice from the first scene? | Under review · Six histories with all sender counts and revised lists cut sampled peak storage by over 94%. Both starts solved 128/128 stationary XORs and 118/128 changed XORs with resets. | | Complete · Starting at six histories per receiver kept the same final 128/128 fixed and 118/128 changed rules with resets. It cost 299 extra mistakes before the first ranking. Still observe all 24 senders. |
 | [00073](00073-borrowed-votes/README.md) | Does a returning pair need its own votes? | Complete · On conflicting returns the first 32 scenes gave 351 errors with saved votes, 813 borrowed and 475 empty. Testing before restoring saved 409 live errors on novelty versus blind reentry, just three on fresh layouts. |
+| [00074](00074-frozen-messages/README.md) | Can learned answers become inputs to another layer? | Under review · Two supervised layers solved 16/16 four-bit rules on two layouts. All 4,048 disagreements followed swapped messages. Training covered every valid message vector. | | Complete · Learned and ideal messages made zero errors on 8,192 predictions. Resampling made 4,024 and raw inputs 4,143. All 4,048 message swaps on disagreements followed the donor. Both stages supervised. |
 
 ## Repository structure
 

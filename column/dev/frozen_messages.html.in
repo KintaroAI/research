@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Follow a frozen prediction · Column 74</title>
+<style>
+:root{color-scheme:light;--ink:#132e36;--soft:#536a70;--rule:#d7dfdc;--teal:#096655;--donor:#834115;--light:#d6f1e9;--sand:#ffecd7}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font:16px/1.45 system-ui,sans-serif;background:#f5f5ef}
+main{width:min(1010px,96%);margin:auto;padding:25px 0 44px}
+h1,h2,p{margin:0 0 .5em}
+h1{font-size:clamp(27px,4vw,40px);font-weight:670;letter-spacing:-.04em}
+h2{font-size:19px;letter-spacing:-.02em}
+header p{max-width:64ch}
+section{padding:18px;margin-top:14px;border:1px solid var(--rule);border-radius:16px;background:white}
+.kicker,label,small,footer{font-size:13px;font-weight:560;color:var(--soft)}
+.kicker{letter-spacing:.1em;text-transform:uppercase}
+select,button,input{font:inherit;color:inherit;accent-color:var(--teal)}
+button,select{min-height:38px;border-radius:9px;border:1px solid var(--rule);padding:6px 10px;background:#fff;cursor:pointer}
+button:hover,select:hover{border-color:var(--teal)}
+button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.controls,.row,.mode,.scene{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.controls{margin:16px 0 0}
+.controls label{display:grid;gap:4px;flex:1 1 100px}
+select{font-size:16px;color:var(--ink)}
+.scene{margin-top:8px}
+.scene input{flex:1 1 120px}
+.row{justify-content:space-between}
+.mode button{font-size:14px}
+#next{border-color:#89afa2;color:var(--teal)}
+#sources{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:15px 0}
+.source,.slot{border-radius:10px;padding:11px;min-width:0;overflow-wrap:anywhere}
+.home{background:var(--light);color:var(--teal)}
+.away{background:var(--sand);color:var(--donor)}
+.source span{font:600 19px/1.4 ui-monospace,monospace;display:block;letter-spacing:.04em}
+.source b{font-size:14px}
+.deck{display:grid;grid-template-columns:repeat(24,1fr);gap:4px;margin:10px 0 14px}
+.slot{min-width:0;text-align:center;padding:6px 0;font:600 18px/1.25 ui-monospace,monospace}
+.slot span{display:block;font-size:12px;font-weight:500}
+.slot.mark{box-shadow:inset 0 0 0 2px var(--ink)}
+.slot.muted{background:#edf1f0;color:var(--soft)}
+.slot.muted.away{background:#faeadf;color:#895736}
+#readout{font-size:18px;background:#f1f4f3;border-radius:11px;padding:11px}
+#readout b{font-size:22px}
+#note,#intended,#readout,#chosen,#stable{overflow-wrap:anywhere}
+.hit{color:var(--teal)}
+.miss{color:#9d271b}
+.records{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin:12px 0}
+.records button{text-align:left;font-size:14px}
+.records strong{display:block;font-size:24px;font-variant-numeric:tabular-nums}
+.records span{display:block;font-size:13px}
+#blocks{display:grid;grid-template-columns:repeat(8,1fr);gap:6px;margin:8px 0}
+.block{min-width:0;font-size:13px;border-radius:8px;background:#f2f5f4;text-align:center;padding:9px 3px}
+.block strong{display:block;font-size:18px}
+.block.ok{background:var(--light);color:var(--teal)}
+footer{margin:13px 4px}
+@media(max-width:800px){.deck{grid-template-columns:repeat(12,1fr)}.records{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){section{padding:12px}main{width:94%}#sources{grid-template-columns:1fr;gap:7px}.source{padding:8px}.deck{grid-template-columns:repeat(8,1fr)}.mode{gap:4px}.mode button{padding:5px 7px}#blocks{grid-template-columns:repeat(4,1fr)}.records button{padding:7px}.records strong{font-size:21px}.records span{font-size:12px}}
+</style>
+<main>
+<header>
+<div class="kicker">Column 74 · Frozen messages</div>
+<h1>Which answer follows the swap?</h1>
+<p>Two scenes have the same four-bit question. Replace all eight messages while keeping the other 16 inputs fixed. Neither layer learns during this test.</p>
+</header>
+<div class="controls">
+<label>Layout<select id="seed"><option>7401</option><option>7402</option></select></label>
+<label>Upper receiver<select id="unit"></select></label>
+<label>Training inputs<select id="arm"><option>Learned</option><option>Oracle</option><option>Resampled</option><option>Raw</option></select></label>
+</div>
+<section>
+<div class="row"><h2 id="title"></h2><button id="next">Next disagreement →</button></div>
+<div class="scene"><output id="number"></output><input type="range" min="1" max="512" value="1" id="scene" aria-label="Recipient and donor scene number"></div>
+<div id="sources"></div>
+<div class="mode">
+<button data-view="normal">Original</button><button data-view="swap">Swap messages</button><button data-view="noise">Swap distractors</button>
+</div>
+<div class="deck" id="deck"></div>
+<p id="readout" aria-live="polite"></p>
+<p id="chosen"></p><p id="intended"></p><small id="note"></small>
+</section>
+<section>
+<h2>Same receiver across all four runs</h2>
+<p>Choose a method to inspect its frozen prediction. Accuracy uses all 512 original scenes. A successful switch requires two correct answers when the targets differ.</p>
+<div class="records" id="records"></div>
+<h2>Live mistakes in each 128-scene block</h2>
+<div id="blocks"></div>
+<small id="stable"></small>
+</section>
+<footer>Fresh scenes for practiced combinations. The lower layer had its own training first. Only the upper training budgets match. Slots, senders and scenes start at 1.</footer>
+</main>
+<script>
+const DATA=@DATA@
+const $=id=>document.getElementById(id), pairs=[]
+for(let i=0;i<24;i++)for(let j=i+1;j<24;j++)pairs.push([i,j])
+let view='normal'
+const cells=Array.from({length:8},(_,i)=>i)
+$('unit').innerHTML=cells.map(j=>'<option value="'+j+'">'+(j+1)+'</option>').join('')
+const method=()=>$('arm').value, unit=()=>+$('unit').value, data=()=>DATA[$('seed').value]
+function pairInfo(state,row) {
+ const [id,table]=state, [a,b]=pairs[id], key=2*row[a]+row[b]
+ return {a,b,key,table,y:+(table[key]==='1')}
+}
+function question(row) {
+ const layout=data().layout
+ const x=cells.slice(0,4).map(k=>+row[layout[(k+unit())%8]])
+ return {x,y:x.reduce((a,b)=>a^b,0)}
+}
+function next(start) {
+ const d=data()
+ for(let k=0;k<512;k++){
+  const i=(start+k)%512
+  if(question(d.recipient[i]).y!==question(d.donor[i]).y){$('scene').value=i+1;break}
+ }
+ render()
+}
+function scene(source){
+ const d=data(), a=method()
+ const raw=Array.from(source.slice(0,24),Number),other=Array.from(source.slice(24,48),Number)
+ const truth=cells.map(j=>raw[d.layout[j]]^raw[d.layout[(j+1)%8]])
+ const chosen=a==='Resampled'?other:raw
+ const lower=d.frozen.Bottom.map(s=>pairInfo(s,chosen))
+ const msg=a==='Oracle'?truth:lower.map(v=>v.y)
+ const x=raw.slice()
+ if(a!=='Raw')d.mapping.forEach((s,k)=>x[s]=k<8?msg[k]:+source[40+k])
+ return {...question(raw),raw,input:x,lower,msg}
+}
+function render(){
+ const d=data(), a=method(), j=unit(), i=+$('scene').value-1
+ const r=scene(d.recipient[i]), z=scene(d.donor[i]), raw=a==='Raw'
+ const key=raw?d.layout:d.mapping
+ const source=k=>view==='swap'?k<8:view==='noise'&&k>=8
+ const donor=view==='swap', main=donor?z:r
+ const x=r.input.map((v,s)=>source(key.indexOf(s))?z.input[s]:v)
+ const pred=pairInfo(d.frozen[a][j],x)
+ if(pred.y!==+d.swaps[a][view][i][j])throw new Error('Prediction mismatch')
+ $('number').textContent='Scene '+(i+1)+' of 512'
+ $('title').textContent=r.y===z.y?'Same target':'Different targets'
+ $('sources').innerHTML=[r,z].map((t,v)=>'<div class="source '+(v?'away':'home')+'"><b>'+(v?'Donor':'Recipient')+
+ ' · four raw bits</b><span>'+t.x.join(' ⊕ ')+' = '+t.y+'</span></div>').join('')
+ document.querySelectorAll('[data-view]').forEach(b=>b.setAttribute('aria-pressed',view===b.dataset.view))
+ document.querySelector('[data-view="swap"]').textContent=raw?'Swap ring':'Swap messages'
+ $('deck').innerHTML=x.map((v,s)=>{
+  const k=key.indexOf(s), picked=s===pred.a||s===pred.b
+  const label=k>=8?'Distractor':(raw?'Ring bit ':'Message ')+(k+1)
+  return '<div class="slot '+(source(k)?'away':'home')+(picked?' mark':'')+(k>=8?' muted':'')+'" title="'+label+
+  '"><span>'+(s+1)+'</span>'+v+'</div>'
+ }).join('')
+ $('readout').innerHTML='Prediction <b class="'+(pred.y===main.y?'hit':'miss')+'">'+pred.y+'</b> · '+
+ (donor?'donor':'recipient')+' target '+main.y+' · '+(pred.y===main.y?'correct':'mistake')
+ $('chosen').textContent='Outlined slots '+(pred.a+1)+' and '+(pred.b+1)+' read '+x[pred.a]+x[pred.b]+
+ '. The frozen vote table is '+pred.table+' in 00, 01, 10, 11 order.'+(pred.table[pred.key]==='.'?' A tie gives 0.':'')
+ const ids=[j,(j+2)%8]
+ $('intended').textContent=raw?'The target needs four ring bits in slots '+cells.slice(0,4).map(k=>key[(j+k)%8]+1).join(', ')+'.':
+ ids.map(k=>{
+   const s=main.lower[k]
+   return 'Slot '+(key[k]+1)+' gets '+(a==='Oracle'?'the true XOR':('a vote on raw '+(s.a+1)+' and '+(s.b+1)))+' → '+main.msg[k]+'.'
+ }).join(' ')
+ $('note').textContent={Learned:'The lower leaders predict from the raw scene. The upper receiver learned its own pair.',
+ Oracle:'The correct lower answers replace the frozen predictions throughout this run.',
+ Resampled:'Each message vector comes from another independent scene. Both targets still refer to the original raw scenes.',
+ Raw:'This receiver saw the original 24 raw bits with no intermediate messages.'}[a]
+ const stats=d.summary.stats
+ $('records').innerHTML=['Learned','Oracle','Resampled','Raw'].map(k=>{
+  const u=stats[k].receivers[j]
+  return '<button data-arm="'+k+'" aria-pressed="'+(a===k)+'">'+k+'<strong>'+((512-u.test)/5.12).toFixed(1)+
+  '%</strong><span>'+u.test+' errors</span><span>'+u.swaps.joint+'/'+u.swaps.conflicts+' switches</span></button>'
+ }).join('')
+ document.querySelectorAll('[data-arm]').forEach(b=>b.onclick=()=>{$('arm').value=b.dataset.arm;render()})
+ const cell=stats[a].receivers[j]
+ $('blocks').innerHTML=cell.blocks.map((n,t)=>'<div class="block '+(cell.exact?.[t]?'ok':'')+'">'+
+ ((t+1)*128)+'<strong>'+n+'</strong></div>').join('')
+ $('stable').textContent=(cell.exact?'Green means the leader at that endpoint had the intended message pair and exact XOR table before revision.':'There is no aligned message pair in this control.')+
+ (a==='Learned'?(stats.Learned.paths[j]?' Both lower leaders and the upper leader finished exact.':' The full path did not finish exact.'):'')
+}
+$('next').onclick=()=>next(+$('scene').value)
+$('unit').onchange=$('seed').onchange=()=>next(0)
+$('arm').onchange=$('scene').oninput=render
+document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>{view=b.dataset.view;render()})
+next(0)
+</script>
+</html>

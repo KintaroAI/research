@@ -802,6 +802,22 @@ the two histories were identical. Testing before reopening saved
 three on fresh layouts. Six of 67 tests were false acceptances.
 [Inspect the vote swap](/home/user/data/research/column/exp_00073/002_borrowed/comparison.html).
 
+### Composing learned binary messages
+
+Train the six-pair cells [C72] on adjacent XORs. Freeze the leaders.
+Offer eight answers and 16 distractors in shuffled positions to
+another layer [C74]. Each upper cell learns to predict the parity
+of four raw bits using two disjoint lower pairs. Check forecasts
+with actual messages, true answers, independently resampled messages
+and plain inputs. Then replace only the messages on frozen tests.
+
+The learned and true messages gave zero errors per 8,192 predictions.
+Resampling gave 4,024 and raw inputs gave 4,143. On 4,048 disagreements
+the prediction always followed the donor. Both stages got feedback,
+all 128 valid message vectors appeared during upper training and the
+extra layer cost 40,960 versus 16,384 pair evaluations per layout.
+[Swap messages](/home/user/data/research/column/exp_00074/001_messages/comparison.html).
+
 [Back to the problem list](#find-a-tool)
 
 ## Transformer fundamentals
@@ -2348,14 +2364,14 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-28 the toolbox links all **702 numbered reports**. The 157 recent records include replications,
+As of 2026-12-28 the toolbox links all **703 numbered reports**. The 158 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
 | Series | Reports | December 27–28 additions | Numbering |
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
-| Columns | 73 | [C17]–[C73] | Includes the earlier [C1]–[C16] baselines |
+| Columns | 74 | [C17]–[C74] | Includes the earlier [C1]–[C16] baselines |
 | LLM fundamentals | 111 | [F22]–[F110] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 484 | [V482]–[V485] | Skips 00048 |
 
@@ -2473,6 +2489,7 @@ Run `./research check` after editing.
 [C71]: column/00071-pair-recall/README.md
 [C72]: column/00072-six-from-start/README.md
 [C73]: column/00073-borrowed-votes/README.md
+[C74]: column/00074-frozen-messages/README.md
 
 [F1]: llm-fundamentals/00001-karpathy-gpt-local/README.md
 [F2]: llm-fundamentals/00002-llama2c-shakespeare/README.md
