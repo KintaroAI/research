@@ -17,6 +17,7 @@ EPISODES = TRIALS * DRAWS
 START, BLOCKS, BLOCK = 64, 8, 32
 N = START + BLOCKS * BLOCK
 STORIES, PLAYS, SCHEDULE = 1392701, 1392702, 1392800
+STORY_SHARDS = {k: SHARDS[k] for k in (16, 17)}
 
 
 def reserve(used, batch):
@@ -61,11 +62,11 @@ def excerpts(shard, records, rng):
             yield (shard, i, offset), text[offset:offset+WIDTH]
 
 
-def stories(rng):
+def stories(rng, shards=STORY_SHARDS):
     base = mt.FILES['data03'][0].parent
-    for shard in (16, 17):
+    for shard, pin in shards.items():
         blob = (base/f'data{shard}.json').read_bytes()
-        assert mt.digest(blob) == SHARDS[shard]
+        assert mt.digest(blob) == pin
         yield from excerpts(shard, json.loads(blob), rng)
 
 
@@ -84,14 +85,14 @@ def take(sequence, seen, count):
     raise ValueError(f'Only {len(rows)} disjoint excerpts for {count} requested')
 
 
-def paired(ordinary, returns):
+def paired(ordinary, returns, first_schedule=SCHEDULE):
     assert ordinary.shape == (EPISODES, N, WIDTH)
     assert returns.shape == (EPISODES, BLOCKS, WIDTH)
     a, b = ordinary.copy(), ordinary.copy()
     changed = np.zeros(ordinary.shape[:2], bool)
     play_A = np.empty(EPISODES, bool)
     for e in range(EPISODES):
-        rng = np.random.default_rng(SCHEDULE+e)
+        rng = np.random.default_rng(first_schedule+e)
         indices = START + BLOCK*np.arange(BLOCKS) + rng.integers(BLOCK, size=BLOCKS)
         play_A[e] = bool(rng.integers(2))
         changed[e, indices] = True
@@ -101,7 +102,21 @@ def paired(ordinary, returns):
     return dict(A=a, B=b), dict(play_A=play_A, changed=changed)
 
 
-def prepare(tree, prior, pairs, out):
+def reserve_lanes(seen, path, pin):
+    """Exclude both complete continuations, including stories replaced in either lane."""
+    manifest = (path/'data.json').read_bytes()
+    assert mt.digest(manifest) == pin
+    hashes = json.loads(manifest)['sha256']
+    with np.load(path/'data.npz') as data:
+        for lane in 'AB':
+            rows = data[lane]
+            assert rows.shape == (EPISODES, N, WIDTH)
+            assert mt.digest(rows.tobytes()) == hashes[lane]
+            reserve(seen, rows.reshape(-1, WIDTH))
+
+
+def prepare(tree, prior, pairs, out, *, seeds=(STORIES, PLAYS, SCHEDULE),
+            shards=STORY_SHARDS, previous=None):
     if not __debug__:
         raise RuntimeError('Run with assertions enabled')
     if out.exists():
@@ -110,19 +125,24 @@ def prepare(tree, prior, pairs, out):
         assert mt.digest((tree/file).read_bytes()) == F101[file]
     meta = json.loads((tree/'data.json').read_text())
     seen = history(prior, pairs)
+    sources = dict(F128=F128, F133=F133)
+    for name, (path, pin) in (previous or {}).items():
+        reserve_lanes(seen, path, pin)
+        sources[name] = pin
     print('Reserved', len(seen), 'old 48-byte spans')
-    rng = np.random.default_rng(STORIES)
-    rows, positions, skipped_h = take(stories(rng), seen, EPISODES*N)
+    story_seed, play_seed, first_schedule = seeds
+    rng = np.random.default_rng(story_seed)
+    rows, positions, skipped_h = take(stories(rng, shards), seen, EPISODES*N)
     order = rng.permutation(len(rows))
-    sequence = plays(tree, meta, np.random.default_rng(PLAYS))
+    sequence = plays(tree, meta, np.random.default_rng(play_seed))
     play_rows, offsets, skipped_s = take(sequence, seen, EPISODES*BLOCKS)
     data, schedule = paired(rows[order].reshape(EPISODES, N, WIDTH),
-                            play_rows.reshape(EPISODES, BLOCKS, WIDTH))
+                            play_rows.reshape(EPISODES, BLOCKS, WIDTH), first_schedule)
     schedule.update(stories=positions[order].reshape(EPISODES, N, 3),
                     plays=offsets.reshape(EPISODES, BLOCKS))
-    report = dict(seeds=dict(stories=STORIES, plays=PLAYS, first_schedule=SCHEDULE),
-                  sources=dict(F128=F128, F133=F133, book=F101['pg100.txt'], body=meta['S']['body'],
-                               shards={int(k): SHARDS[k] for k in np.unique(positions[:, 0])}),
+    report = dict(seeds=dict(stories=story_seed, plays=play_seed, first_schedule=first_schedule),
+                  sources=dict(sources, book=F101['pg100.txt'], body=meta['S']['body'],
+                               shards={int(k): shards[k] for k in np.unique(positions[:, 0])}),
                   accepted=dict(stories=len(rows), plays=len(offsets)),
                   rejected=dict(stories=skipped_h, plays=skipped_s),
                   sha256={k: mt.digest(v.tobytes()) for k, v in (data | schedule).items()})
