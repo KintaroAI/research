@@ -1,6 +1,6 @@
 # Column
 
-Latest check (2026-12-28) · c/00081 · Complete. Two frozen XOR readers taught one changed lower cell without further direct labels. All 80 substitutions matched direct feedback through every update. Multiple faults can give the same upper answers.
+Latest check (2026-12-28) · c/00082 · Complete. One extra exchange among adjacent cells recovered 192/192 simultaneous substitutions. With two adjacent changes, withholding the same number of updates at unrelated times recovered 18/64.
 Self-organizing competitive categorization cell — a cortical minicolumn model.
 
 ## Repository Structure
@@ -19,7 +19,7 @@ make test               # legacy import smoke test only, see below
 ```
 
 The legacy `dev/Makefile` flattens its Python assertions into a comment.
-For C32 through C81 run `make test verify` in the experiment directory. The
+For C32 through C82 run `make test verify` in the experiment directory. The
 dedicated tests and archive checks run independently of the legacy recipe.
 
 ## Conventions

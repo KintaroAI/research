@@ -718,3 +718,12 @@ matched direct supervision through every update on one changed
 sender with reliable learned readers. Three errors can mimic
 one and leave every output correct after the wrong repair. Score
 both levels and test abstention under simultaneous changes.
+
+## Distinguish restart errors from training errors
+
+**28 December 2026.** [C82](column/00082-ambiguous-feedback/README.md)
+recovered every one of 192 changed senders by skipping ambiguous
+reports. Blind withholding at matched counts failed on adjacent
+senders but matched Relay on opposite ones after the same restart
+rule. Keep these controls separate. This relies on exact initial
+readers, reliable reports and at most two faults on a four-cycle.

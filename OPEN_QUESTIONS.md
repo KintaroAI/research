@@ -168,9 +168,12 @@ used consistency on all four input patterns. Each of the 64
 cells stopped correctly. Upper learners started sooner, with
 more frozen reads. [C81](column/00081-reader-feedback/README.md)
 used two readers to replace lower feedback. Direct and inferred
-supervision agreed on all 80 isolated changes. Can a second
-local exchange identify which simultaneous mistakes are safe
-to learn from?
+supervision agreed on all 80 isolated changes. [C82](column/00082-ambiguous-feedback/README.md)
+recovered all 192 simultaneous changes with one extra exchange.
+Adjacent changes needed selective teaching. Opposite changes
+needed safe restarts. Both experiments assumed a working stack
+at the outset. Can partial supervision build the missing lower
+computations from the beginning?
 
 [Learned connections protocol](REUSABLE_PREDICTORS.md#3-learned-connections)
 

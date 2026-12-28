@@ -1082,24 +1082,31 @@
     "aliases": [
       "reader feedback",
       "local credit assignment",
-      "indirect error reports"
+      "indirect error reports",
+      "ambiguous reader feedback",
+      "abstaining on errors"
     ],
-    "inputs": "C80 learned pairs and tables, clean upper correctness bits on each current prediction, two distinct XOR readers per sender. Each receiver sees only the reports on its learned connections.",
-    "outputs": "Wake a lower learner and infer its current correctness on every update. Compare lower identities with upper accuracy.",
-    "evidence": "C81 recovered all 80 single substitutions by 640 updates. The training history matched direct feedback. Delaying the inferred target by one scene recovered none.",
-    "limits": "Both layers had initial supervision. The correction assumes reliable fixed readers and one wrong sender per cycle.",
+    "inputs": "C80 learned pairs and tables, clean upper correctness bits on each current prediction, two distinct XOR readers per sender. Each receiver sees only the reports on its learned connections. C82 passes a neighboring report across each learned reader. Accept all correct or exactly two adjoining failures.",
+    "outputs": "Wake a lower learner and infer its current correctness on every update. Compare lower identities with upper accuracy. C82 separates safe restarts from selective updates under simultaneous changes.",
+    "evidence": "C81 recovered all 80 single substitutions by 640 updates. The training history matched direct feedback. Delaying the inferred target by one scene recovered none. C82 Relay recovered 192/192 with zero final mistakes. For adjacent changes it solved 64/64 versus 34/64 with Readers and 18/64 with blind withholding.",
+    "limits": "Both layers had initial supervision. The first correction assumes reliable fixed readers and one wrong sender per cycle. Relay handles at most two wrong senders per learned four-cycle and doubles deliveries.",
     "code": [
       "column/dev/reader_feedback.py:routes",
       "column/dev/reader_feedback.py:local_errors",
       "column/dev/reader_feedback.py:train",
-      "column/dev/reader_feedback.py:diagnose"
+      "column/dev/reader_feedback.py:diagnose",
+      "column/dev/ambiguous_feedback.py:wiring",
+      "column/dev/ambiguous_feedback.py:compatible",
+      "column/dev/ambiguous_feedback.py:train",
+      "column/dev/ambiguous_feedback.py:decide"
     ],
     "negative": {
-      "C81": "Three errors implicate the only correct sender. Changing that answer fixes the reader outputs with every message wrong."
+      "C81": "Three errors implicate the only correct sender. Changing that answer fixes the reader outputs with every message wrong.",
+      "C82": "Relay made 59,220 live errors versus 50,764 for Direct. On opposite changes, a safe restart was enough for blind withholding to match final recovery."
     },
     "related": {
       "composing-learned-binary-messages": "Use a verified pair of learned readers before removing direct supervision."
     },
-    "next": "Test two simultaneous substitutions. Can a second exchange among neighbors identify ambiguous cases to skip?"
+    "next": "Remove some initial lower supervision. How many trusted messages suffice to learn the rest, and which mistakes remain invisible?"
   }
 }

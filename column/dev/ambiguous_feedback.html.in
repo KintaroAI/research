@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>C82 · Two senders change together</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f5f4ef;color:#173a3a;font:15px/1.45 system-ui,sans-serif}
+main{max-width:1080px;margin:auto;padding:20px}
+header{padding:8px 2px 16px}
+small,label,th{font-size:12px;font-weight:650;color:#435d62}
+header small{letter-spacing:2px;color:#1d6a60}
+h1{font:normal clamp(30px,5vw,47px)/1.15 Georgia,serif;letter-spacing:-.023em;margin:8px 0}
+h2{font-size:19px;margin:0 0 8px}
+p{color:#425c60;font-size:14px;max-width:95ch;margin:6px 0}
+section,article{min-width:0;border-radius:12px;background:#fff;border:1px solid #d9e0dc;padding:16px}
+section,.grid{margin-bottom:14px}
+.grid,.controls{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.controls{grid-template-columns:repeat(4,minmax(0,1fr));align-items:end;margin-bottom:12px}
+select{display:block;font:inherit;font-size:15px;color:inherit;cursor:pointer;background:white;border-radius:6px;border:1px solid #b0c7c2;padding:6px;width:100%;margin-top:3px}
+.scroll{overflow:auto}.muted{font-size:13px;color:#506365}
+table{width:100%;border-collapse:collapse;margin:10px 0 6px;font-variant-numeric:tabular-nums}
+td,th{border-top:1px solid #dde4e1;padding:7px;white-space:nowrap;text-align:right}
+td:first-child,th:first-child{text-align:left;padding-left:3px}
+.mark{color:#095443;background:#d6f1e6}
+#detail{font-size:15px}
+#paths{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px}
+#paths span,#events span{display:block;text-align:center;font-size:12px;border-radius:6px;padding:6px 2px;color:#314543;background:#f1f2ef}
+#paths b,#paths code,#events b{display:block;font-size:14px;margin-top:3px}
+#paths span.yes,#events span.yes{color:#095443;background:#d6f1e6}
+#paths span.no,#events span.no{color:#933809;background:#fce8d6}
+#events span.wait{color:#583985;background:#eee7f7}
+#events{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin-top:10px}
+#rates h3{font-size:14px;margin:12px 0 6px}
+meter{height:20px;width:100%;accent-color:#166956;display:block}
+@media(max-width:820px){main{padding:10px}section,article{padding:11px}.controls{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+#paths{grid-template-columns:repeat(4,minmax(0,1fr))}td,th{padding:5px}}
+@media(max-width:700px){.grid{grid-template-columns:1fr}#paths b,#paths code,#events b{font-size:12px}#paths{gap:4px}}
+</style>
+<main>
+<header><small>C82 · LOCAL FEEDBACK</small>
+<h1>Two senders change together</h1>
+<p>Each reader sees two lower predictions. One wrong message makes both its readers fail. When two senders change, can sharing one more report prevent a bad correction?</p></header>
+<section>
+<div class="controls">
+<label>Layout<select id="seed"></select></label>
+<label>Connection<select id="task"><option>Adjacent</option><option>Opposite</option><option>Across</option></select></label>
+<label>Changed cells<select id="trial"></select></label>
+<label>Training method<select id="arm"><option>Relay</option><option>Readers</option><option>Direct</option><option>Yoked</option></select></label>
+</div>
+<h2 id="heading"></h2>
+<p id="explain"></p>
+<div class="scroll"><table>
+<thead><tr><th>Method</th><th>Wakes</th><th>False</th><th>Updates</th><th>Bad labels</th><th>Solved</th><th>Live</th><th>Probe</th><th>Other probe</th><th>Reads</th></tr></thead>
+<tbody id="totals"></tbody>
+</table></div>
+<p id="counts" class="muted"></p>
+</section>
+<div id="body">
+<div class="grid">
+<article>
+<h2 id="moment"></h2>
+<p id="output"></p>
+<div id="events"></div>
+<p class="muted" id="eventDetail"></p>
+</article>
+<article>
+<h2>Which guesses get feedback?</h2>
+<p>Updates among paid attempts by the two changed cells only.</p>
+<div id="rates"></div>
+<p id="info" class="muted"></p>
+</article>
+</div>
+<section>
+<h2 id="detail"></h2>
+<div id="paths"></div>
+<p class="muted">Each tile covers 128 paid attempts before revising inputs. It shows the number of updates, the leader’s pair of raw inputs and its votes. A green tile has the right pair and all four correct votes. A dot means no majority.</p>
+</section>
+<section>
+<h2 id="summary"></h2>
+<div class="scroll"><table>
+<thead><tr><th>Method</th><th>Right pairs</th><th>Retained</th><th>Wrong updates</th><th>False wakes</th><th>Live</th><th>Late</th><th>Probe</th></tr></thead>
+<tbody id="group"></tbody>
+</table></div>
+<p id="legend" class="muted"></p>
+</section>
+</div>
+<p class="muted">All cells are numbered from one. The underlying files use zero-based indices. Each layout repeats the starting network. Reversing an opposite pair gives a new substitution and a new stream.</p>
+</main>
+<script>
+const DATA=@DATA@;
+const el=k=>document.getElementById(k);
+const opts=(id,items)=>el(id).replaceChildren(...items.map(([key,label])=>new Option(label,key)));
+opts('seed',Object.keys(DATA.layouts).map(k=>[k,k]));
+const names=(text,prefix)=>[...text].flatMap((b,i)=>b==='1'?[prefix+(i+1)]:[]).join(', ')||'none';
+const ids=arr=>arr.map(k=>'L'+(k+1)).join(' + ');
+const count=(a,key)=>a.reduce((x,v)=>x+Number(v[key]),0);
+const row=(list,mark)=>'<tr class="'+(mark?'mark':'')+'">'+list.map(x=>'<td>'+x+'</td>').join('')+'</tr>';
+const infos={Relay:'Skip waking and training when the four reports cannot be explained by zero or one error.',Readers:'Use the two direct readers alone. Report an error whenever both fail.',Direct:'Use Relay to wake, then teach with true lower correctness on every attempt.',Yoked:'Use Relay to wake. Withhold reports according to a different episode of this cell, and use Readers to teach.'};
+function render(reset){
+ const k=el('seed').value,task=el('task').value,arm=el('arm').value;
+ const cases=DATA.layouts[k].cases[task];
+ el('body').hidden=!cases;
+ if(!cases){el('heading').textContent='Incomplete initial network';el('totals').innerHTML='';el('explain').textContent=el('counts').textContent='';return}
+ if(reset)opts('trial',cases.map((c,i)=>[i,ids(c.spec.changes)]));
+ const c=cases[+el('trial').value],a=c.stats[arm],changed=c.spec.changes,chosen=changed.map(j=>a.cells[j]);
+ el('heading').textContent='Scene '+(c.spec.after+1)+' · '+ids(changed)+' change their inputs';
+ el('explain').textContent=infos[arm];
+ el('totals').innerHTML=Object.entries(c.stats).map(([name,u])=>{
+  const wakes=u.cells.map((v,j)=>v.wake?j:-1).filter(j=>j>=0);
+  return row([name,wakes.length,wakes.filter(j=>!changed.includes(j)).length,u.costs.updates,count(u.cells,'missed')+count(u.cells,'flipped'),count(changed.map(j=>u.cells[j]),'exact')+'/2',u.live,u.test,u.other_test,u.costs.train+u.costs.frozen],name===arm)
+ }).join('');
+ const targets=a.affected.length;
+ el('counts').textContent='Affected readers · '+a.affected.map(j=>'U'+(j+1)).join(', ')+'. Errors out of '+targets*(1280-c.spec.after)+' live and '+targets*512+' test answers. Other probe counts errors on the remaining readers. Reads include both layers.';
+ const t=a.first;
+ el('moment').textContent=t?'First simultaneous errors · scene '+t.scene:'No simultaneous errors';
+ el('output').textContent=t?'Failed readers · '+names(t.upper,'U')+'. Both readers failed for '+names(t.flags,'L')+'.':'';
+ el('events').innerHTML=t?[...t.lower].map((bit,j)=>{
+  const skip=t.allowed[j]=='0',status=skip?'Abstain':t.flags[j]=='1'?'Blamed':'Clear';
+  return '<span class="'+(skip?'wait':t.flags[j]===bit?'yes':'no')+'">L'+(j+1)+(bit==='1'?' wrong':' right')+'<b>'+status+'</b></span>'
+ }).join(''):'';
+ el('eventDetail').textContent='The colors show the local wake decision. Purple means the reports are ambiguous. Orange means an incorrect inference. Active Direct and Yoked updates use their own teaching rules.';
+ const right=count(chosen,'attempts')-count(chosen,'wrong'),wrong=count(chosen,'wrong'),bad=count(chosen,'accepted_wrong'),good=count(chosen,'updates')-bad;
+ el('rates').innerHTML=[['Right',good,right],['Wrong',bad,wrong]].map(([label,n,d])=>'<h3>'+label+' guesses · '+n+' of '+d+(d?' ('+(100*n/d).toFixed(1)+'%)':'')+'</h3><meter min="0" max="'+(d||1)+'" value="'+n+'" aria-label="'+label+' guesses taught"></meter>').join('');
+ el('info').textContent='Woke · '+a.cells.flatMap((x,j)=>x.wake?['L'+(j+1)+' at '+x.wake]:[]).join(', ')+'.';
+ el('detail').textContent=changed.map(j=>'L'+(j+1)+' needs '+c.spec.pairs[j].map(h=>h+1).join(' + ')).join('    /    ');
+ el('paths').innerHTML=chosen.map((u,h)=>Array.from({length:8},(_,i)=>{
+  const b=u.blocks[i];
+  return !b?'<span>—</span>':'<span class="'+(b.exact?'yes':'no')+'">L'+(changed[h]+1)+' · '+b.updates+'<b>'+b.pair.map(h=>h+1).join(' + ')+'</b><code>'+b.table+'</code></span>'
+ }).join('')).join('');
+ const g=+k<8200?'archive':'fresh',r=DATA.decision[g][task];
+ el('summary').textContent=task+' · '+r.n+' episodes on '+(g==='archive'?'archived':'fresh')+' layouts';
+ el('group').innerHTML=Object.entries(r.stats).map(([name,q])=>row([name,q.solved+'/'+r.n*2,q.retained+'/'+r.n*6,q.missed+q.flipped,q.false,q.live,q.late,q.test],name===arm)).join('');
+ el('legend').textContent='Exact rules need the right inputs and votes. Errors on affected readers out of '+r.live+' live answers, '+r.late+' in the last 256 scenes and '+r.test+' on the probe.';
+}
+for(const id of ['seed','task','trial','arm'])el(id).oninput=()=>render(id==='seed'||id==='task');
+render(true);
+</script>
+</html>

@@ -39,9 +39,13 @@ Test first-report errors before using it under noise.
 64 lower cells correctly on local evidence. [C81](column/00081-reader-feedback/README.md)
 then removed their direct labels. Reports from two XOR readers
 matched direct supervision on all 80 isolated changes, but three
-errors could mimic one. Test simultaneous changes and refuse
-ambiguous corrections. Score both levels.
-[Try the fault patterns](/home/user/data/research/column/exp_00081/003_reader_feedback/comparison.html).
+errors could mimic one.
+[C82](column/00082-ambiguous-feedback/README.md) refused
+ambiguous reports after a second exchange. It recovered all
+192 changed rules under paired substitutions. Both layers had
+initial supervision. Test learning missing lower computations
+with fewer initial labels and keep both levels visible.
+[Inspect simultaneous changes](/home/user/data/research/column/exp_00082/001_ambiguous_feedback/comparison.html).
 
 [C76](column/00076-held-messages/README.md) held out
 half the vectors. Unique pairs passed 16,384/16,384. With two

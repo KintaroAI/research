@@ -903,6 +903,21 @@ correct message restores every upper answer while making every
 message wrong. Score both levels.
 [Try changing the messages](/home/user/data/research/column/exp_00081/003_reader_feedback/comparison.html).
 
+**Separate when to restart from which corrections to trust**
+[C82]. Pass each reader’s report across the other learned
+connection. Use the four reports only if all are correct or
+exactly two adjacent readers fail. With two substitutions,
+Relay recovered 192/192 and made zero final errors on 180,224
+affected answers. On adjacent senders the original rule recovered
+34/64. Withholding the same number at unrelated times got 18/64.
+On opposite senders the original rule restarted every unaffected
+neighbor. With the better restart rule, even blind withholding
+got 64/64. Across cycles all methods agreed. The extra exchange
+doubled message deliveries and Relay made 59,220 live errors
+versus 50,764 with direct supervision. Only clean four-cycles
+with at most two wrong senders.
+[Inspect ambiguous cases](/home/user/data/research/column/exp_00082/001_ambiguous_feedback/comparison.html).
+
 [Back to the problem list](#find-a-tool)
 
 ## Transformer fundamentals
@@ -2475,14 +2490,14 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-28 the toolbox links all **712 numbered reports**. The 167 recent records include replications,
+As of 2026-12-28 the toolbox links all **713 numbered reports**. The 168 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
 | Series | Reports | December 27–28 additions | Numbering |
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
-| Columns | 81 | [C17]–[C81] | Includes the earlier [C1]–[C16] baselines |
+| Columns | 82 | [C17]–[C82] | Includes the earlier [C1]–[C16] baselines |
 | LLM fundamentals | 113 | [F22]–[F112] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 484 | [V482]–[V485] | Skips 00048 |
 
@@ -2608,6 +2623,7 @@ Run `./research check` after editing.
 [C79]: column/00079-concurrent-messages/README.md
 [C80]: column/00080-local-readiness/README.md
 [C81]: column/00081-reader-feedback/README.md
+[C82]: column/00082-ambiguous-feedback/README.md
 
 [F1]: llm-fundamentals/00001-karpathy-gpt-local/README.md
 [F2]: llm-fundamentals/00002-llama2c-shakespeare/README.md

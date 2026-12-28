@@ -1,6 +1,6 @@
 # column
 
-**Current · 2026-12-28** · [c/00081](00081-reader-feedback/README.md) · Complete. Two frozen XOR readers taught one changed lower cell without further direct labels. All 80 substitutions matched direct feedback through every update. Multiple faults can give the same upper answers.
+**Current · 2026-12-28** · [c/00082](00082-ambiguous-feedback/README.md) · Complete. One extra exchange among adjacent cells recovered 192/192 simultaneous substitutions. With two adjacent changes, withholding the same number of updates at unrelated times recovered 18/64.
 Self-organizing competitive categorization cell — a cortical minicolumn model.
 
 ## What
@@ -322,6 +322,7 @@ Pure CPU, PyTorch. ~5,000 steps/s for instantaneous and streaming.
 | [00079](00079-concurrent-messages/README.md) | Can both layers learn from the first scene? | Complete · Concurrent solved 19/32 paths at equal updates and 32/32 by equal exposure. Every miss in the first frozen test had a required input outside the shortlist. Both layers receive supervision. |
 | [00080](00080-local-readiness/README.md) | Can a lower cell decide when to stop learning? | Complete · Local readiness reached six stable paths earlier than fixed staging on all eight layouts. Late errors fell from 410 to nine at equal updates. Reusing another layout’s stop times gave 23 incorrect stops. |
 | [00081](00081-reader-feedback/README.md) | Can two readers teach a changed lower cell? | Complete · All 80 substitutions recovered with feedback from two learned readers. A one-scene delay and leaving cells frozen recovered none. Three wrong messages can look like one error in the correct sender. |
+| [00082](00082-ambiguous-feedback/README.md) | Can two senders relearn at the same time? | Complete · Relay recovered 192/192 changed rules, with 59,220 live mistakes versus 50,764 for direct supervision. Adjacent changes needed selective corrections. Opposite changes needed selective restarts. |
 
 ## Repository structure
 
