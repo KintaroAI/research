@@ -1874,6 +1874,17 @@ cost rose to 0.03453 against a limit of 0.03. The least-practiced
 child trailed on H. All four trained in these archives.
 [See who answered](/home/user/data/research/llm-fundamentals/exp_00110/comparison.html).
 
+**Separate who learns from who answers** [F111]. Keep four
+originals. After 64 passages let only the busiest copy predict
+and learn for 65,472 more stories from H. At test, add this copy
+to the eligible originals. H improved by 0.05082 and 0.06862
+bits per character over four-way competition. Worst old losses
+rose by 0.03896 and 0.03975 even though the originals were fixed.
+Every displacement on the worst test hurt in both orders. Choosing
+the busiest helped early. By the end the least busy caught up
+in one order. The start of H was supplied.
+[Compare the learners](/home/user/data/research/llm-fundamentals/exp_00111/001_single/comparison.html).
+
 **Reconsider the writer without forcing a switch** [F103]. Score the last
 32 observed characters for each eligible writer, then use the winner's longer
 context for the next character. Compare a fixed choice, checks every 16 or
@@ -2429,7 +2440,7 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-28 the toolbox links all **709 numbered reports**. The 164 recent records include replications,
+As of 2026-12-28 the toolbox links all **710 numbered reports**. The 165 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
@@ -2437,7 +2448,7 @@ used open tests and left the closed exam sealed.
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
 | Columns | 80 | [C17]–[C80] | Includes the earlier [C1]–[C16] baselines |
-| LLM fundamentals | 111 | [F22]–[F110] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
+| LLM fundamentals | 112 | [F22]–[F111] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 484 | [V482]–[V485] | Skips 00048 |
 
 A link under *Related* points to a variant, baseline, diagnostic or implementation in the same family. Some earlier
@@ -2673,6 +2684,7 @@ Run `./research check` after editing.
 [F108]: llm-fundamentals/00108-every-vote/README.md
 [F109]: llm-fundamentals/00109-long-absence/README.md
 [F110]: llm-fundamentals/00110-one-challenger/README.md
+[F111]: llm-fundamentals/00111-one-learner/README.md
 
 [V1]: visual-motor-agent/00001-pixel-agent-and-babbling/README.md
 [V2]: visual-motor-agent/00002-acting-without-reward/README.md

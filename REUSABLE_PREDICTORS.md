@@ -55,20 +55,13 @@ there displaced every correct route. Confirm when this is costly.
 [Shakespeare parent messages](DECISIONS.md#pause-shakespeare-parent-messages)
 remain paused.
 
-[F107](llm-fundamentals/00107-learning-routes/README.md) saved
-37% of prefix forecasts during mixed practice. Most final cost
-came from limited access during evaluation. Both old skills passed.
-
-[F109](llm-fundamentals/00109-long-absence/README.md) found
-that during a 65,536-passage absence all four runs lost four of
-six old probes despite improving ordinary stories. Holding the
-original choices fixed still lost skills.
-[F110](llm-fundamentals/00110-one-challenger/README.md) recovered
-the gain on new stories with one challenger. Sixteen displacements
-broke the 0.03 limit on respelled stories in one order.
-[Inspect displacements](/home/user/data/research/llm-fundamentals/exp_00110/comparison.html).
-Test one actual learner after 64 and a two-bit margin for changing
-the winner. [Training log](/home/user/data/research/llm-fundamentals/exp_00111/).
+[F111](llm-fundamentals/00111-one-learner/README.md) learned better
+from 65,536 stories by directing practice to one copy after 64.
+Worst old losses rose 0.03896 and 0.03975 despite preserving all
+four originals. Check a two-bit hurdle, equal weighting and adaptive
+weighting on the same models and fresh text. Then test an unannounced
+return with one optional backup.
+[Compare learners](/home/user/data/research/llm-fundamentals/exp_00111/001_single/comparison.html).
 
 [F108](llm-fundamentals/00108-every-vote/README.md) kept the
 same half of backup calls and let every call vote. Old stories
@@ -149,6 +142,9 @@ a cheap selector and extra competition on uncertain inputs.
 mixed practice too. [F109](llm-fundamentals/00109-long-absence/README.md)
 lost four old tests in each order during a long absence. The
 damage persisted even when keeping the old winners.
+[F111](llm-fundamentals/00111-one-learner/README.md) preserved the
+originals and let a single copy learn. Acquisition improved over
+competition. Letting the new copy answer caused the remaining losses.
 
 ### First comparison and replication controls
 

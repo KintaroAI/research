@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-28)** · 111 experiments through [00110](00110-one-challenger/README.md). Keeping the originals and adding the busiest updated child beat four updated children on new stories. Sixteen harmful switches on respelled stories broke one retention limit.
+**State (2026-12-28)** · 112 experiments through [00111](00111-one-learner/README.md). After 64 decisions training one child improved new story loss by 0.05082 and 0.06862 versus four-way competition. Both orders missed the old-test limit via harmful displacements.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -283,6 +283,7 @@ pip install torch numpy
 | [00108-every-vote](./00108-every-vote/) | Complete | Replayed seed 2701 on all 12 F106 histories and four offsets. Voting on every paid block improved G and raised H stream loss in all 36 matched comparisons. All six rules passed 8/12. At the same half budget, choosing blocks separately for each spelling return in hindsight cut the gap to 0.02277. |
 | [00109-long-absence](./00109-long-absence/) | Complete | A 65,536-story absence improved H and ordinary G. Free and Table each failed four of six old probes in both orders. Worst damage rose to 0.529–0.798 bits per character. Holding winners fixed left substantial losses. |
 | [00110-one-challenger](./00110-one-challenger/) | Complete | F109 seed 2701, both orders, CPU replay through 65,536 updates. Adding the busiest child to the original four gained 0.47078 and 0.48172 bits per character on new stories. On SG respelled stories all 16 displacements hurt, raising loss by 0.03453 against a 0.03 limit. |
+| [00111-one-learner](./00111-one-learner/) | Complete | Most learned new stories better than four-way competition by 0.05082 and 0.06862 bits per character. Harmful switches cost up to 0.03896 and 0.03975 on old tests. Least caught up in only one order. |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 

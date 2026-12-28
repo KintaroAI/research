@@ -691,3 +691,12 @@ reached stable paths earlier on every layout. Moving stop times
 to another layout failed even with matching aggregate resources.
 Count the extra reads and mistakes from starting earlier. The next
 test should change a rule and withhold the lower correctness bit.
+
+## Test access before adding another story learner
+
+**28 December 2026.** [F111](llm-fundamentals/00111-one-learner/README.md)
+showed that a single learner after 64 decisions improved the new
+test against continued four-way competition. Most led early but
+lost its advantage over Least in one order. Compare the preselected
+two-bit hurdle on development and new text. Keep the supply of a
+start time explicit.

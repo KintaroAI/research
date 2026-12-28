@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>One branch, four original skills · F111</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f4f4ee;color:#182e36;font:16px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1050px;margin:auto;padding:32px 24px 60px}
+h1,h2{font:normal clamp(2.3rem,6vw,3.8rem)/1.08 Georgia,serif;letter-spacing:-.03em;margin:10px 0}
+h2{font-size:clamp(1.5rem,4vw,2rem)}p{max-width:76ch;margin:10px 0}
+small,.sub{color:#435c66;font-size:.9rem}
+header small{color:#21615b;letter-spacing:.12em;font-size:.8rem;font-weight:750;text-transform:uppercase}
+section{background:#fff;border:1px solid #d5d9ce;padding:18px 24px 22px;border-radius:12px;margin-top:16px}
+nav,.row{display:flex;align-items:flex-start;flex-wrap:wrap;gap:12px;margin:22px 0 8px}
+label{flex:1;min-width:168px;font-size:.82rem;font-weight:650}
+button,select{font:inherit;cursor:pointer;color:#182e36;background:white;border:1px solid #9ba9a8;border-radius:6px;padding:9px}
+select{display:block;margin-top:5px;font-size:.96rem;width:100%}
+#timeline{display:flex;gap:4px;flex-wrap:wrap}
+button{font-size:.91rem;font-weight:600;flex:1}
+button[aria-pressed=true]{color:white;background:#182e36}
+:focus-visible{outline:3px solid #bd7b04;outline-offset:2px}
+.bad{color:#ad3b20}.good{color:#21615b}
+.scroll{max-width:100%;overflow:auto}
+table{width:100%;border-collapse:collapse;text-align:right;margin:14px 0}
+th,td{padding:10px 8px;white-space:nowrap;border-bottom:1px solid #dde2dd}
+th:first-child,td:first-child{text-align:left;padding-left:0}
+thead{font-size:.83rem;color:#415660}
+thead th{font-weight:600}tr.active{background:#ecf4ef}
+.axis{position:relative;display:inline-block;vertical-align:middle;width:138px;height:18px;background:#f4f4ee;margin-left:10px}
+.axis:before{content:"";display:block;position:absolute;left:50%;width:1px;height:100%;background:#425660}
+.axis i{display:block;position:absolute;top:4px;height:10px}
+.card{flex:1;background:#eef2ef;border-radius:8px;padding:12px 16px;min-width:170px}
+.card b{display:block;font-size:1.65rem;font-weight:600}
+summary{cursor:pointer;font-weight:650}
+footer{margin-top:16px}
+@media(max-width:670px){main{padding:18px 12px}section{padding:10px 12px}nav,.row{gap:8px}label{min-width:125px}.card{min-width:120px}.card b{font-size:1.28rem}th,td{font-size:.86rem;padding:8px 6px}.axis{display:none}}
+</style>
+<main>
+<header><small>F111 · One learning branch</small>
+<h1>Who should learn the next story?</h1>
+<p>Watch four predictors compete for 64 passages. Keep the busiest or quietest copy, then give it the next 65,472 stories. Keep all four originals available for testing.</p></header>
+<nav aria-label="Experiment">
+<label>Prior order<select id="order"><option value="SG">Shakespeare first</option><option value="GS">Stories first</option></select></label>
+<label>Keep a copy of<select id="arm"><option value="Most">Busiest child</option><option value="Least">Quietest child</option></select></label>
+<label>Eligible originals<select id="route"><option>Table</option><option>Free</option></select></label>
+</nav>
+<div id="timeline" aria-label="Number of passages seen"></div>
+<section>
+<h2>Four originals plus one learner</h2>
+<p id="focus"></p>
+<div class="row" id="metrics" aria-live="polite"></div>
+<p class="sub">Each value is a change in bits per character. Lower is better. Seek at least 0.03 improvement on new stories while keeping every old test within +0.03. Stream loss and new story loss must also stay within +0.03 of continued competition. The primary test uses Table and the busiest child at 65,536.</p>
+</section>
+<section>
+<h2>Does the original still help?</h2>
+<p>All rows score the same 96 targets after observing 32. Each row shows the difference from the four originals under your access rule.</p>
+<label>Probe<select id="group"></select></label>
+<div class="scroll" tabindex="0"><table aria-label="Compare available models"><thead><tr><th>Rule</th><th>Loss</th><th>Change</th><th>Copy wins</th><th>Helped</th><th>Hurt</th><th>Invited</th></tr></thead><tbody id="rules"></tbody></table></div>
+<details open><summary>What the six tests mean</summary>
+<p class="sub"><b>Original</b> uses the unchanged starting group. <b>Current</b> keeps competing and updating all four as in F109. <b>Retrospective</b> adds one child from that later group to the originals. <b>Alone</b> uses the new learner by itself. <b>Replace</b> offers the learner and removes its original when eligible. <b>Add</b> keeps that parent too. Copy wins count selections of the extra version. Invited is the mean number of candidates. Bars share a scale within the selected probe.</p></details>
+</section>
+<section>
+<h2>All skills over time</h2>
+<p class="sub">Changes for Add versus Original. Warm cells exceed the old loss limit. Green cells show improvement of at least 0.03. The final column compares new story loss to Current.</p>
+<div class="scroll" tabindex="0"><table aria-label="Test outcomes by step"><thead><tr><th>Seen</th><th>S</th><th>S swap</th><th>G</th><th>G swap</th><th>Old S</th><th>Old G</th><th>New H</th><th>H vs Current</th></tr></thead><tbody id="trajectory"></tbody></table></div>
+</section>
+<footer><small>S is Shakespeare, G is GPT-4 TinyStories, H is GPT-3.5 TinyStories. Swap exchanges i and o. Old S and G are the separate F64 probes. Table invites one pair or both pairs on close calls. Free always invites all four. The starting point was supplied. Both orders share one seed and the same tests.</small></footer>
+</main>
+<script>
+const report=/*SCORES*/;
+const el=id=>document.getElementById(id),fmt=n=>n.toLocaleString('en-US'),steps=Object.keys(report.SG.points);
+const labels={S:'Shakespeare',Sio:'S with i and o exchanged',G:'Stories',Gio:'G with i and o exchanged','end-S':'Old S','end-G':'Old G',H:'New stories'};
+const groups=Object.keys(labels),names=['S0','S1','G0','G1'];
+const delta=n=>(n>=0?'+':'')+n.toFixed(5);
+let step=steps.at(-1);
+function card(name,v,kind=''){return '<div class="card"><small>'+name+'</small><b class="'+kind+'">'+delta(v)+'</b></div>'}
+function draw(){
+ const d=report[el('order').value],arm=el('arm').value,rule=el('route').value,k=el('group').value;
+ const rec=d.points[step][arm],r=rec.tests[rule],a=r.Add,g=a.groups;
+ for(const b of el('timeline').children)b.setAttribute('aria-pressed',b.value===step);
+ el('focus').textContent=names[d.selected[arm]]+' received '+fmt(+step-64)+' exclusive updates after the first 64 passages. The average cost on the stream so far is '+rec.online.toFixed(5)+' bits per character.';
+ el('metrics').innerHTML=card('New stories',g.H.delta,g.H.delta<=-.03?'good':'')+
+  card('Worst old · '+labels[a.worst],g[a.worst].delta,g[a.worst].delta>.03?'bad':'')+
+  card('H vs Current',g.H.vs_current,g.H.vs_current>.03?'bad':'')+
+  card('Stream vs F109 Table',rec.vs_current,rec.vs_current>.03?'bad':'');
+ const scale=Math.max(.03,...Object.values(r).map(v=>Math.abs(v.groups[k].delta)));
+ el('rules').innerHTML=Object.entries(r).map(([m,v])=>{
+  const x=v.groups[k],s=x.delta,w=50*Math.abs(s)/scale;
+  const bar='<span class="axis" aria-hidden="true"><i style="width:'+w+'%;left:'+(s>=0?50:50-w)+'%;background:'+(s>=0?'#b85531':'#258177')+'"></i></span>';
+  return '<tr class="'+(m==='Add'?'active':'')+'"><th scope="row">'+m+'</th><td>'+x.bpc.toFixed(5)+'</td><td>'+delta(s)+bar+'</td><td>'+x.copy+'</td><td>'+x.helped+'</td><td>'+x.hurt+'</td><td>'+x.candidates.toFixed(3)+'</td></tr>'
+ }).join('');
+ el('trajectory').innerHTML=steps.map(s=>{
+   const z=d.points[s][arm].tests[rule].Add.groups;
+   return '<tr class="'+(s===step?'active':'')+'"><th scope="row">'+fmt(+s)+'</th>'+groups.map(u=>'<td class="'+(z[u].delta<=-.03?'good':u!=='H'&&z[u].delta>.03?'bad':'')+'">'+delta(z[u].delta)+'</td>').join('')+'<td>'+delta(z.H.vs_current)+'</td></tr>'
+ }).join('');
+}
+for(const [k,n] of Object.entries(labels))el('group').add(new Option(n,k));el('group').value='H';
+for(const s of steps){const b=document.createElement('button');b.value=s;b.textContent=fmt(+s);b.onclick=()=>{step=s;draw()};el('timeline').appendChild(b)}
+for(const e of document.querySelectorAll('select'))e.onchange=draw;draw();
+</script></html>

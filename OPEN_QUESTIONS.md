@@ -37,8 +37,12 @@ left gaps below 0.0022 in magnitude.
 failed four out of six old tests with and without shortlisting.
 Holding the initial winners fixed still lost old skills. [F110](llm-fundamentals/00110-one-challenger/README.md)
 added the busiest updated predictor to the originals. Both orders
-learned H, one lost too much on respelled stories. Can a single
-child do the learning as well?
+learned H, one lost too much on respelled stories.
+
+**Answered with a supplied start on 28 December.** [F111](llm-fundamentals/00111-one-learner/README.md)
+improved new stories by directing learning to one copy. Even with
+frozen originals, harmful displacements cost too much at 65,536.
+Can a two-bit hurdle keep old skills without losing the new gain?
 Can high loss on the invited pair catch missed story specialists at equal
 cost? Natural subtopics and automatic split timing remain open.
 
