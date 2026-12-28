@@ -354,3 +354,15 @@ is cheap and feedback scarce. It needed 429 inspections versus about
 the overall gain hid worse neutral forecasts. Retain the fixed control
 and compare with a policy that simply spreads practice across families
 before attributing the gain to the learner's changing beliefs.
+[C50 tested balanced sampling](#keep-disagreement-as-the-practice-benchmark).
+
+## Keep disagreement as the practice benchmark
+
+**27 December 2026.** [C50](column/00050-family-balance/README.md)
+found that selecting the least sampled family beat Random but lost
+to Disagreement at 32 and 64 observations on both logs with full
+access. Keep Novelty as a control for coverage. Both screened all
+429 candidates. Novelty could determine its schedule in advance.
+The ranking was mixed with whole families unavailable. Revisit
+the value of adapting to the learner's feedback after comparing
+the same selector driven by independent simulated answers.

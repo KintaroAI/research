@@ -408,6 +408,12 @@ in 30/32 and 27/32 orderings of the two logs. Random managed 7/32 on
 each. A test family can still share the signs of its count changes
 with a familiar one.
 
+**Control for broader coverage** [C50]. Ask about the first available
+item in each family, then each second item, preserving shuffle order
+within each round. The schedule uses no feedback. It covered seven
+families in seven queries yet gave worse forecasts than random practice
+at eight. At 32 and 64 it beat random practice on both logs.
+
 Compare against one cell with enough outputs. Local receptive fields helped on a wider conjunction task [C16].
 A recurrent ring failed to beat single cells on either tested task [C15]. On 16 clusters a single 16-output
 cell scored 0.952 versus 0.452 for three residual cells with four outputs each [C13].
@@ -444,6 +450,12 @@ and 0.22015 with random practice to 0.20996 and 0.21461. Selection
 screened 429 candidates versus about 103. Only one log supported
 halving the feedback budget. When the neutral family was withheld,
 neutral forecasts worsened on both logs despite better overall scores.
+
+Give the least sampled family the same screening budget [C50].
+At 64 bits this gave 0.21240 and 0.21739 versus Disagreement's
+0.20996 and 0.21461. Disagreement also won at 32. Its lead was
+inconsistent on excluded families. The policies differ both in
+how often they revisit each family and how they use prior answers.
 
 ### Testing a shared symbol
 
@@ -1926,8 +1938,9 @@ The [reusable predictors plan](REUSABLE_PREDICTORS.md) sets the order and descri
    [C45] confirmed sensitivity to order. Groupings can differ and still produce the same
    effect [C46]. When two readings are legal, order can help [C47]. Estimates
    of cue reliability transferred inconsistently [C48]. Selecting disagreements
-   helped at fixed feedback [C49]. Compare with selecting from the least
-   sampled family to separate adaptive choice from better coverage.
+   helped at fixed feedback [C49] and beat balanced practice with full
+   access [C50]. Test whether the selector benefits specifically from
+   the predictor's own answers by giving it independent feedback.
 
 ### Other open questions
 
@@ -1958,14 +1971,14 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-27 the toolbox links all **673 numbered reports**. The 128 recent records include replications,
+As of 2026-12-27 the toolbox links all **674 numbered reports**. The 129 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
 | Series | Reports | December 27 additions | Numbering |
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
-| Columns | 49 | [C17]–[C49] | Includes the earlier [C1]–[C16] baselines |
+| Columns | 50 | [C17]–[C50] | Includes the earlier [C1]–[C16] baselines |
 | LLM fundamentals | 106 | [F22]–[F105] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 484 | [V482]–[V485] | Skips 00048 |
 
@@ -2059,6 +2072,7 @@ Run `./research check` after editing.
 [C47]: column/00047-ambiguous-context/README.md
 [C48]: column/00048-cue-reliability/README.md
 [C49]: column/00049-practice-selection/README.md
+[C50]: column/00050-family-balance/README.md
 
 [F1]: llm-fundamentals/00001-karpathy-gpt-local/README.md
 [F2]: llm-fundamentals/00002-llama2c-shakespeare/README.md

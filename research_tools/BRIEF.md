@@ -39,4 +39,4 @@ Measure coverage. C36's early pooling lead faded in C37 with 63/64 paths seen by
 Track first sighting, admission and win. In C38 one operation took 1,024 trials to enter.
 Count surviving spans (C40). Moving every cut hurt more than ungrouping (C41).
 Test learned cuts in use (C42 C43 C44). Match move totals and score equivalent effects (C45 C46).
-Test neutral cues (C47 C48). Choosing disagreements helped at ~4× the inspections at 64 bits (C49).
+Test neutral cues (C47 C48). Disagreement beat balancing with full access (C49 C50).

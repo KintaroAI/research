@@ -137,11 +137,17 @@ where plausible explanations disagreed. This beat random practice on
 both logs at 32 and 64 useful bits. It also covered more families and
 screened about four times as many candidates at 64.
 
-Does a simpler coverage rule explain the improvement? At the same
-budgets, pick the least sampled available family from the same pool,
-breaking ties by the same shuffle. Compare with disagreement and
-random practice. Watch neutral forecasts when no neutral examples
-are available. Unseen combinations of count signs remain open.
+[C50](column/00050-family-balance/README.md) visited all seven
+available families in seven questions. It beat random practice at
+32 and 64 on both logs, yet selecting disagreements still did better
+with full access. The comparison was mixed on excluded families.
+
+Does the selector need the predictor's own answers? Compare ordinary
+disagreement with the same selector driven by independent simulated
+answers under the same rule. Train both predictors from their selected
+logged examples and count the extra simulation separately. Keep
+neutral cases separate. Transfer to new combinations of signs in
+word-count differences remains open.
 
 [Recursive composition protocol](REUSABLE_PREDICTORS.md#4-recursive-composition)
 

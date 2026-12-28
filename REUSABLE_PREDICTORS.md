@@ -12,18 +12,19 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-[C49](column/00049-practice-selection/README.md) selected examples
-where plausible explanations disagreed. This beat random practice at
-32 and 64 useful bits on both logs. It also broadened family coverage,
-needed about four times the inspections at 64 and worsened neutral
-forecasts when the neutral family was excluded.
+[C50](column/00050-family-balance/README.md) balanced practice across
+seven families. At 32 and 64 useful observations on both logs, this
+beat random practice but lost to selecting disagreements. With whole
+families excluded the comparison with disagreement was mixed.
 
-**Next proposal** · Test whether coverage alone explains the gain.
-Choose from the least sampled available family, breaking ties by the
-same shuffle. Compare with both C49 policies at 8, 16, 32 and 64 bits.
-Keep the family exclusions and separate neutral scores. Start with
-`./research tool "practice selection"`, [the selector](column/dev/practice_selection.py)
-and [the C49 viewer](/home/user/data/research/column/exp_00049/001_selection/comparison.html).
+**Next proposal** · Check whether a selector benefits from the
+predictor's own answers. Drive a second disagreement selector with
+independent simulated answers under the same rule. Train the predictor
+on the logged answers for the examples it selects. Keep the C50
+budgets and exclusions and count extra simulated answers separately.
+Start with `./research tool "balanced practice"`,
+[the comparison](column/dev/family_balance.py) and
+[the C50 viewer](/home/user/data/research/column/exp_00050/001_balance/comparison.html).
 
 [Earlier admission
 with four slots](column/00038-limited-memory/README.md) and the
@@ -217,8 +218,10 @@ allowed both groupings and found that preceding context helped on
 conflicts. [C48](column/00048-cue-reliability/README.md) found that
 estimates of cue reliability transferred inconsistently.
 [C49](column/00049-practice-selection/README.md) improved forecasts
-by asking where likely explanations disagreed. Compare with sampling
-underrepresented families before adding a third round.
+by asking where likely explanations disagreed.
+[C50](column/00050-family-balance/README.md) found that balancing
+families recovered part of the gain. Test the role of feedback in
+selection before adding a third round.
 
 Start with asymmetric tiles. Independently learn **A** to rotate a tile a quarter turn, **B** to reflect it
 and **C** to locate a marked feature. Freeze all three. Choose examples on which order changes the answer.

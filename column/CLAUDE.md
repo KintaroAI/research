@@ -1,6 +1,6 @@
 # Column
 
-Latest check (2026-12-27) · c/00049 · Complete. Selecting disagreements beat random practice at 32 and 64 useful bits on both logs. At 64 it screened 429 candidates versus about 103 for random practice.
+Latest check (2026-12-27) · c/00050 · Complete. With the full pool, balancing practice beat random selection and lost to selecting disagreements at 32 and 64 observations on both logs. The two selection strategies traded places on some excluded families.
 Self-organizing competitive categorization cell — a cortical minicolumn model.
 
 ## Repository Structure
@@ -19,7 +19,7 @@ make test               # legacy import smoke test only, see below
 ```
 
 The legacy `dev/Makefile` flattens its Python assertions into a comment.
-For C32 through C49 run `make test verify` in the experiment directory. The
+For C32 through C50 run `make test verify` in the experiment directory. The
 dedicated tests and archive checks run independently of the legacy recipe.
 
 ## Conventions
