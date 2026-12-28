@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>F118 · Which alarm hears a change?</title>
+<style>
+:root{--ink:#193335;--muted:#51696c;--border:#d2ded9;--teal:#087369;--red:#a24529;--paper:#f0f4ef}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.46 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1000px;margin:auto;padding:clamp(10px,3vw,30px)}
+header{padding:18px 6px 8px}h1,h2,h3,p{margin:0 0 .55em}
+h1{font-size:clamp(28px,4.8vw,48px);font-weight:740;line-height:1.1;letter-spacing:-.04em}
+h2{font-size:clamp(19px,2.7vw,25px);letter-spacing:-.02em}h3{font-size:16px}
+p{max-width:76ch;color:var(--muted)}.label{font-size:12px;font-weight:750;letter-spacing:.1em;color:var(--teal);text-transform:uppercase}
+section{background:white;border:1px solid var(--border);border-radius:14px;padding:clamp(12px,2vw,22px);margin:12px 0}
+.filters,.graphs{display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.filters{grid-template-columns:repeat(4,minmax(0,1fr));margin:.7em 0}
+label,th{color:var(--muted);font-size:14px;font-weight:650}select{display:block;background:#fafcfa;color:var(--ink);border:1px solid #9fb5af;
+padding:7px 5px;width:100%;font:inherit;min-height:40px;border-radius:7px;margin-top:4px}
+:focus-visible{outline:3px solid #2c817e;outline-offset:3px}table{border-spacing:0;width:100%;text-align:right}
+td,th{padding:9px 6px;border-bottom:1px solid #e3eae6}
+tr:last-child td,tr:last-child th[scope=row]{border-bottom:none}th:first-child,td:first-child{text-align:left}
+.pass,.fail{font-weight:720}.pass{color:var(--teal)}.fail{color:var(--red)}
+#counts td{white-space:nowrap}small,.small{font-size:14px;color:var(--muted)}
+.small{margin:.8em 0 0}.mark{background:#e5f3ee;border-radius:6px;display:inline-block;padding:.22em .55em;color:var(--teal)}
+.rule{margin-top:1em;border-top:1px solid var(--border);padding-top:1em}
+figure{margin:6px 0 0;background:#f5f8f6;padding:12px;border-radius:9px}
+figcaption{display:flex;align-items:baseline;justify-content:space-between;font-weight:680;gap:4px}
+svg{display:block;width:100%;height:132px;overflow:visible}
+svg text{font:13px system-ui;fill:#586d6b}svg line,svg path{vector-effect:non-scaling-stroke}
+input{width:100%;margin:6px 0;accent-color:var(--teal)}
+#instant{display:block;color:var(--teal);font-weight:680}
+details summary{cursor:pointer;font-weight:700}details p{margin:.6em 0}footer{padding:4px 6px 14px}
+@media(max-width:660px){.graphs{grid-template-columns:1fr}.filters{grid-template-columns:repeat(2,minmax(0,1fr))}
+body{font-size:15px}th,td{padding:7px 3px}th,td,small,.small{font-size:13px}#counts,#counts th{font-size:12px}}
+@media(max-width:420px){th,td{font-size:12px;padding:7px 2px}#counts td,#counts th{font-size:11px}label{font-size:13px}}
+</style>
+<main>
+<header>
+<p class="label">F118 · Frozen forecasts</p>
+<h1>Which alarm hears a change?</h1>
+<p>Four predictors read the first 32 targets of each passage. One alarm tracks who wins.
+Another tracks how much even the best predictor loses. Neither sees a change label.</p>
+</header>
+<section>
+<h2>First alarms across both orders</h2>
+<div class="filters">
+<label>Invitations<select id="access"><option value="Table">Table 25</option><option value="Free">All four</option></select></label>
+<label>Spelling<select id="style"><option value="rs">r/s swap</option><option value="io">i/o swap</option><option value="Reverse">Reversed</option><option value="Plain">Plain</option></select></label>
+<label>Training order<select id="order"><option>SG</option><option>GS</option></select></label>
+<label>Start after<select id="offset"></select></label>
+</div>
+<p class="small" id="policy"></p>
+<table id="totals" aria-label="Passing streams by spelling">
+<thead><tr><th>Rule</th><th>Plain</th><th>i/o</th><th>r/s</th><th>Reverse</th><th>Overall</th></tr></thead>
+<tbody></tbody></table>
+<p class="small">Plain must stay quiet. Each change needs its first alarm within 64 altered
+passages. Start positions overlap on the same stories, so the counts measure coverage.</p>
+</section>
+<section>
+<div class="label" id="caseLabel"></div>
+<h2 id="title"></h2>
+<p id="changed"></p>
+<table aria-label="First alarm outcome">
+<thead><tr><th>Rule</th><th>First alarm</th><th id="delay">Delay</th><th>Decision</th></tr></thead>
+<tbody id="decisions"></tbody></table>
+<div id="details">
+<h2 class="rule">First 64 altered passages</h2>
+<p id="observed"></p>
+<div class="graphs">
+<figure>
+<figcaption><span>Eligible wins</span><span id="wins"></span></figcaption>
+<svg id="identity" role="img" aria-label="Highest count in the last 32 for an eligible identity, threshold 24"></svg>
+<small>Winner needs 24 or more of 32 for an identity that won fewer than 64 of the previous 256.</small>
+</figure>
+<figure>
+<figcaption><span>Loss above cutoff</span><span id="margin"></span></figcaption>
+<svg id="difference" role="img" aria-label="Recent average minus baseline and threshold in bits per character"></svg>
+<small>Loss needs a positive margin in bits per character. Each dashed line marks a threshold.</small>
+</figure>
+</div>
+<div class="rule">
+<label for="step" id="readout">Passage</label>
+<input id="step" type="range" min="1" max="64" step="1" value="32">
+<output id="instant" for="step"></output>
+</div>
+<details class="small"><summary>Which original won?</summary>
+<table aria-label="Wins by original"><thead><tr><th>Passages</th><th>#0</th><th>#1</th><th>#2</th><th>#3</th></tr></thead><tbody id="ids"></tbody></table>
+<p>The indices follow the order in the frozen checkpoint. The old 256 here end at the change. The detector itself slides both windows at every observation.</p>
+</details>
+</div>
+<h2 class="rule">Every crossing window</h2>
+<table id="counts" aria-label="Crossing windows and new runs in each phase"></table>
+<p class="small">Each cell gives crossing windows / new runs. A run continues across a phase boundary. Only the first alarm gets to act. Later crossings show whether the signal persists or returns.</p>
+<p class="small" id="cost"></p>
+</section>
+<section>
+<details>
+<summary>Read the experiment</summary>
+<p>The frozen weights came from the same seed in two previous learning orders.
+SG starts with Shakespeare and GS starts with generated stories. The four predictors
+had practice with i/o swaps. No weights changed here.</p>
+<p>Each stream has 288 history passages followed by 32,768 monitored passages.
+An altered interval lasts 16,384 passages. Reversal flips letters within whole
+words before cutting a passage from the story. Plain leaves the stream untouched.</p>
+<p>Table 25 invites two or four predictors from the prefix. All four removes that
+filter. These are estimated invitations. The diagnostic cached all four forecasts
+for both conditions. The smallest loss wins, with ties going to the lower index.</p>
+<p>Loss compares the latest 32 average with the prior 256 average plus 0.9375 times
+the prior sample standard deviation. This scale gives no guaranteed false alarm rate.
+Either uses the earlier signal. No learner, saved copy or retention score is involved.</p>
+</details>
+</section>
+<footer><small id="source"></small></footer>
+</main>
+<script>
+const study=__RESULTS__;
+const el=s=>document.getElementById(s), fmt=n=>n.toLocaleString("en-US");
+const labels=["Winner","Loss","Either"], styles=["Plain","io","rs","Reverse"];
+const names={Plain:"Ordinary stories",io:"i/o exchange",rs:"r/s exchange",Reverse:"Reversed words"};
+const cell=x=>"<td>"+x+"</td>", row=(label,x)=>"<tr><th scope='row'>"+label+"</th>"+x.map(cell).join("")+"</tr>";
+const flag=(state,x)=>"<span class='"+(state?"pass":"fail")+"'>"+x+"</span>";
+const onsets=[...new Set(Object.keys(study.cases).map(k=>Number(k.split("-")[2])).filter(Boolean))].sort((a,b)=>a-b);
+const ranges=onsets.map(t=>'<option value="'+t+'">'+fmt(t)+'</option>').join("");
+let focus=null;
+function chart(id,values,bound,lo,hi,at,color){
+  const node=el(id), width=Math.max(205,node.clientWidth), x=k=>13+(width-28)*k/63, y=v=>10+90*(hi-v)/(hi-lo);
+  node.setAttribute("viewBox","0 0 "+width+" 132");
+  const line=(a,b,c,d,s)=>'<line x1="'+a+'" y1="'+b+'" x2="'+c+'" y2="'+d+'" '+s+'/>';
+  node.innerHTML=line(x(0),y(bound),x(63),y(bound),'stroke="#768d87" stroke-dasharray="4 3"')+
+    line(x(at),5,x(at),101,'stroke="#aabdb9"')+
+    '<path fill="none" stroke="'+color+'" stroke-width="2.3" stroke-linejoin="round" d="'+values.map((v,k)=>(k?"L":"M")+x(k)+" "+y(v)).join("")+'"/>'+
+    '<circle r="4" fill="'+color+'" cx="'+x(at)+'" cy="'+y(values[at])+'"/>'+
+    [0,15,31,47,63].map(k=>'<text text-anchor="middle" x="'+x(k)+'" y="123">'+(k+1)+'</text>').join("");
+}
+function inspect(){
+  if(!focus)return;
+  const at=Number(el("step").value)-1, w=focus.eligible[at], m=focus.excess[at], a=focus.excess;
+  el("readout").textContent="Altered passage "+(at+1)+" of 64";
+  el("wins").textContent=w+" / 32";
+  el("margin").textContent=(m>0?"+":"")+m.toFixed(4);
+  el("instant").textContent=(w>=24?(m>0?"Both alarms cross":"Winner crosses"):(m>0?"Loss crosses":"Neither crosses"))+" at this passage.";
+  chart("identity",focus.eligible,24,0,32,at,"#875022");
+  const span=Math.max(.03,...a.map(Math.abs));
+  chart("difference",a,0,Math.min(-.08*span,...a),Math.max(.08*span,...a),at,"#00786d");
+}
+function draw(){
+  const access=el("access").value, style=el("style").value, order=el("order").value;
+  const offset=el("offset");
+  if(style==="Plain"){offset.disabled=true;offset.innerHTML='<option value="0">No change</option>'}
+  else if(offset.disabled||!offset.options.length){offset.disabled=false;offset.innerHTML=ranges}
+  const t=Number(offset.value), key=[order,style,t,access].join("-"), d=study.cases[key];
+  const rows=Object.entries(study.cases).filter(([k])=>k.endsWith("-"+access));
+  el("policy").textContent=(access==="Table"?"Table 25 · Main comparison":"All four · Diagnostic control")+" · Passing streams out of all starts";
+  document.querySelector("#totals tbody").innerHTML=labels.map(name=>{
+    const totals=styles.map(kind=>{
+      const cases=rows.filter(([k])=>k.split("-")[1]===kind), n=cases.filter(([k,v])=>v.rules[name].passed).length;
+      return flag(n===cases.length,n+"/"+cases.length);
+    });
+    const ok=study.passed[access][name];
+    return row(name,totals.concat(flag(ok,ok?"Pass":"Fail")));
+  }).join("");
+  el("caseLabel").textContent="Selected stream · "+order+" · "+(access==="Free"?"All four":"Table 25");
+  el("title").textContent=names[style]+(t?" after "+fmt(t)+" passages":"");
+  el("changed").textContent=t?"Changed "+(100*d.edits[2]/2097152).toFixed(2)+"% of all targets and "+
+    (100*d.edits[1]/524288).toFixed(2)+"% of prefix targets. Ordinary stories return after passage "+fmt(t+16384)+".":"Every alarm on this stream is a false alarm.";
+  el("decisions").innerHTML=labels.map(name=>{
+    const r=d.rules[name];
+    return row(name,[r.alarm===null?"—":fmt(r.alarm),t&&r.alarm!==null?fmt(r.alarm-t):"—",flag(r.passed,r.status)]);
+  }).join("");
+  focus=d.focus;
+  el("details").hidden=!focus;
+  if(focus){
+    el("observed").textContent="Best invited loss averaged "+focus.prior_bpc.toFixed(3)+" bits per character in the 256 before the change and "+
+      focus.changed_bpc.toFixed(3)+" in the 64 after it.";
+    el("ids").innerHTML=row("Prior 256",focus.prior)+row("First 64",focus.changed);
+    inspect();
+  }
+  const columns=t?["Before","First 64","Later","Return"]:["Whole stream"];
+  el("counts").innerHTML="<thead><tr><th>Rule</th>"+columns.map(x=>"<th>"+x+"</th>").join("")+"</tr></thead><tbody>"+
+    labels.map(name=>{
+      const r=d.rules[name];
+      return row(name,columns.map((x,i)=>fmt(r.windows[i])+" / "+fmt(r.runs[i])));
+    }).join("")+"</tbody>";
+  el("cost").textContent=fmt(d.prefixes)+" monitored prefix calls · "+fmt(d.targets)+" target forecasts. History adds "+fmt(d.history)+
+    " calls. The invitation rule excluded the lowest-loss original on "+fmt(d.excluded)+" monitored passages.";
+  document.body.dataset.key=key;
+}
+for(const id of ["access","order","style","offset"])el(id).addEventListener("change",draw);
+el("step").addEventListener("input",inspect);
+window.addEventListener("resize",inspect);
+el("source").textContent="Source "+study.source.slice(0,10)+" · Standalone comparison · 28 December 2026";
+draw();
+</script>
+</html>
