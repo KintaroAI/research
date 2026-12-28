@@ -296,7 +296,7 @@ pip install torch numpy
 | [00121-teach-residual](./00121-teach-residual/) | Planned | Target remaining surprises or practice with the winner after a partial repair. |
 | [00122-natural-practice](./00122-natural-practice/) | Planned | When Shakespeare interrupts ordinary stories, does either assignment rule protect both? |
 | [00123-notice-style](./00123-notice-style/) | Planned | Test two signals for promoting a temporary copy during natural practice. |
-| [00124-private-style](./00124-private-style/) | Planned | How many private weights support different writing styles at fixed assignments? |
+| [00124-private-style](./00124-private-style/) | Under review | Feedforward alone matched Full in SG but missed by 0.007 on live Shakespeare in GS. All seven retained what they had learned. |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 
