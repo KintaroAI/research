@@ -133,8 +133,10 @@ borrowed the second rule at the original confidence. On conflicting
 returns 13 extra receivers remained unsolved. [C75](column/00075-one-vote/README.md)
 matched full recall with one vote per pattern. Nine corrected
 tables still lost a required input because old contradictions
-blocked protection. Can a restored sign guide early predictions
-without counting as an observed outcome?
+blocked protection. [C77](column/00077-remembered-guesses/README.md)
+separated guesses from observations and kept the early advantage.
+On 26 accepted partial returns mistakes fell from 467 to 99.
+Only one case was fresh. What if the first real report is wrong?
 
 **Answered for compact starts.** [C72](column/00072-six-from-start/README.md)
 matched the full bank on stationary and changed tests with six

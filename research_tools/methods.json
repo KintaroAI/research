@@ -966,11 +966,13 @@
       "recall a rule",
       "borrowed votes",
       "confidence control",
-      "one vote per pattern"
+      "one vote per pattern",
+      "guesses versus evidence",
+      "remembered guesses"
     ],
-    "inputs": "A leader and one challenger, binary feedback and a local alarm on a contradiction after 32 consistent checks and a complete rule. Save one old pair with its votes. Require a different trusted leader to fail before testing it. C73 keeps old addresses and magnitudes while swapping only the learned vote signs. C75 stores four signs and restores one vote per entry with a fresh age and reserve.",
-    "outputs": "Four frozen predictions, a local decision to restore two input IDs with or without their saved vote counts, and the cost of false acceptance on unfamiliar rules. C73 separately checks the value of using the four-check verdict versus reopening blindly. C75 counts when a corrected rule subsequently loses access to one of its inputs.",
-    "evidence": "C71 restored 76 of 80 exact rules versus 67 after ordinary search. First 32 errors fell from 1,251 to 590 per 2,560. Reopening with empty votes after the same acceptance check made 801 and tied the final result. C73 matching signs gave identical histories. On conflicts saved votes made 351 early errors versus 813 borrowed and 475 empty per 1,536. Relearning from empty caught up by 32. C75 one vote matched every full-memory forecast on true returns and saved 304 early errors over relearning.",
+    "inputs": "A leader and one challenger, binary feedback and a local alarm on a contradiction after 32 consistent checks and a complete rule. Save one old pair with its votes. Require a different trusted leader to fail before testing it. C73 keeps old addresses and magnitudes while swapping only the learned vote signs. C75 stores four signs and restores one vote per entry with a fresh age and reserve. C77 uses saved signs until the first report per entry, with empty observed counts and matched initial priority.",
+    "outputs": "Four frozen predictions, a local decision to restore two input IDs with or without their saved vote counts, and the cost of false acceptance on unfamiliar rules. C73 separately checks the value of using the four-check verdict versus reopening blindly. C75 counts when a corrected rule subsequently loses access to one of its inputs. C77 distinguishes loss of protection from demotion after the first real error.",
+    "evidence": "C71 restored 76 of 80 exact rules versus 67 after ordinary search. First 32 errors fell from 1,251 to 590 per 2,560. Reopening with empty votes after the same acceptance check made 801 and tied the final result. C73 matching signs gave identical histories. On conflicts saved votes made 351 early errors versus 813 borrowed and 475 empty per 1,536. Relearning from empty caught up by 32. C75 one vote matched every full-memory forecast on true returns and saved 304 early errors over relearning. C77 kept all 337 early corrections and made 99 mistakes on 26 accepted partial returns versus 467 with one counted vote and 167 empty.",
     "limits": "Two changing pairs, clean feedback and on-demand access to old inputs. Only 54/80 receivers learned both rules in time. Every C71 target used XOR. In C73 different rules disagree on every pattern.",
     "code": [
       "column/dev/pair_recall.py:stream",
@@ -983,18 +985,23 @@
       "column/dev/borrowed_votes.py:evaluate",
       "column/dev/one_vote.py:train",
       "column/dev/one_vote.py:trial",
-      "column/dev/one_vote.py:decide"
+      "column/dev/one_vote.py:decide",
+      "column/dev/remembered_guesses.py:change_rows",
+      "column/dev/remembered_guesses.py:train",
+      "column/dev/remembered_guesses.py:revisions",
+      "column/dev/remembered_guesses.py:decide"
     ],
     "negative": {
       "C71": "Four of 54 checks falsely accepted the parent on a novel rule, including two of nine fresh cases. An empty ballot still used the old rule for acceptance.",
       "C73": "Six of 67 checks accepted another new rule. Four threats to useful pairs explained 354 of 409 errors saved over blind reopening. The fresh margin was three.",
-      "C75": "One wrong vote per entry cost 5,554 extra errors against relearning. All nine extra failures had corrected their tables before they lost access to an input. A fully complemented return failed all 340 checks."
+      "C75": "One wrong vote per entry cost 5,554 extra errors against relearning. All nine extra failures had corrected their tables before they lost access to an input. A fully complemented return failed all 340 checks.",
+      "C77": "Only one partial acceptance was fresh. Both procedures kept all 26 corrected pairs. Only forced opposite signs showed an eviction difference, zero versus 30."
     },
     "related": {
       "slow-votes-and-fast-warnings": "Use the alarm and ordinary pair selection as the no-recall reference.",
       "copying-a-learner-under-conflict": "Test how much of a frozen parent needs to be restored after recognizing a return."
     },
-    "next": "Use the saved signs to predict unseen entries. Require actual observations when checking eligibility for protection. Test a one-entry change."
+    "next": "Keep guesses separate with clean feedback. Test a corrupted first report before generalizing."
   },
   "composing-learned-binary-messages": {
     "aliases": [

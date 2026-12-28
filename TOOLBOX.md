@@ -811,6 +811,17 @@ failures had corrected their tables. The old contradictions
 prevented protection at revision and the inputs were evicted.
 [Trace a corrected vote](/home/user/data/research/column/exp_00075/001_one_vote/comparison.html).
 
+**Use a remembered answer until the first observation** [C77].
+Match initial priority with four filled entries but keep the
+observed counts empty. Use only real reports for consistency
+and protection. This preserved all 337 early corrections on true
+returns. When one entry changed, 26 returns passed verification.
+Those cases cost 99 errors with guesses, 467 with counted votes
+and 167 with empty tables. Both recall rules retained every
+corrected pair here. Only forced opposite signs exposed evictions,
+zero versus 30. Just one partial acceptance was fresh. Feedback
+was clean. [Compare first corrections](/home/user/data/research/column/exp_00077/001_remembered_guesses/comparison.html).
+
 ### Composing learned binary messages
 
 Train the six-pair cells [C72] on adjacent XORs. Freeze the leaders.
@@ -2384,14 +2395,14 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-28 the toolbox links all **705 numbered reports**. The 160 recent records include replications,
+As of 2026-12-28 the toolbox links all **706 numbered reports**. The 161 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
 | Series | Reports | December 27–28 additions | Numbering |
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
-| Columns | 76 | [C17]–[C76] | Includes the earlier [C1]–[C16] baselines |
+| Columns | 77 | [C17]–[C77] | Includes the earlier [C1]–[C16] baselines |
 | LLM fundamentals | 111 | [F22]–[F110] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 484 | [V482]–[V485] | Skips 00048 |
 
@@ -2512,6 +2523,7 @@ Run `./research check` after editing.
 [C74]: column/00074-frozen-messages/README.md
 [C75]: column/00075-one-vote/README.md
 [C76]: column/00076-held-messages/README.md
+[C77]: column/00077-remembered-guesses/README.md
 
 [F1]: llm-fundamentals/00001-karpathy-gpt-local/README.md
 [F2]: llm-fundamentals/00002-llama2c-shakespeare/README.md

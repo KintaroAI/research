@@ -1,6 +1,6 @@
 # column
 
-**Current · 2026-12-28** · [c/00076](00076-held-messages/README.md) · Complete. Unique practice gave 16,384/16,384 correct on new message combinations. With two equally valid routes, all 32 cells learned both and 16 chose the wrong route on every new example.
+**Current · 2026-12-28** · [c/00077](00077-remembered-guesses/README.md) · Complete. Stored guesses replaced by the first observation kept the entire intact-return gain. On 26 partial returns they made 99 mistakes versus 467 when counted as observations.
 Self-organizing competitive categorization cell — a cortical minicolumn model.
 
 ## What
@@ -317,6 +317,7 @@ Pure CPU, PyTorch. ~5,000 steps/s for instantaneous and streaming.
 | [00074](00074-frozen-messages/README.md) | Can learned answers become inputs to another layer? | Complete · Learned and ideal messages made zero errors on 8,192 predictions. Resampling made 4,024 and raw inputs 4,143. All 4,048 message swaps on disagreements followed the donor. Both stages supervised. |
 | [00075](00075-one-vote/README.md) | Is one saved vote per pattern enough? | Complete · One vote matched full recall and saved 304 errors over empty. Borrowing one wrong vote per entry cost 5,554 more live errors than empty. Nine corrected tables lost an input and failed to recover. |
 | [00076](00076-held-messages/README.md) | Can the upper layer use unseen message vectors? | Complete · Holding out half the joint message vectors gave 100% transfer when one pair explained practice. Two explanations tied on every practice example. All cells learned both, and transfer fell to 50%. |
+| [00077](00077-remembered-guesses/README.md) | Should a remembered guess count as evidence? | Complete · Guess kept all 337 early corrections on intact returns. On 26 accepted partial returns Guess made 99 errors, One 467 and relearning 167. Only one such case was fresh. |
 
 ## Repository structure
 

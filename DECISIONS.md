@@ -658,3 +658,11 @@ established that the unseen half could distinguish two routes
 that were equally good on every familiar input. Count both as
 valid on familiar cases. Report transfer separately and check if
 the alternative can be used without retraining.
+
+## Use remembered guesses without counting them as observations
+
+**28 December 2026.** [C77](column/00077-remembered-guesses/README.md)
+preserved the early advantage when the original rule returned.
+Replacing each guess on first observation recovered faster after a
+one-entry change. Reserve this recommendation for clean feedback.
+Only the forced wrong-sign test exposed an eviction difference.

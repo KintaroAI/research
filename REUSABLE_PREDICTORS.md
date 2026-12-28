@@ -28,12 +28,12 @@ stationary XOR rules but learned only 17/64 changed rules by 640.
 [C70](column/00070-rule-reset/README.md) recovered
 55 with three more revisions and 59 after clearing sender counts.
 Erasing votes alone helped no additional receivers.
-[C75](column/00075-one-vote/README.md) matched full
-recall on every true return with one saved vote per pattern. Wrong
-votes prevented protection even after correction. Nine receivers
-then lost an input permanently. Separate guesses from observed
-evidence and check a change to one table entry.
-[Trace a lost rule](/home/user/data/research/column/exp_00075/001_one_vote/comparison.html).
+[C77](column/00077-remembered-guesses/README.md) separated
+stored guesses from observations. It kept all 337 early corrections
+on intact returns. On 26 accepted partial returns mistakes fell from
+467 to 99. Only one such case was fresh. Keep this for clean feedback.
+Test first-report errors before using it under noise.
+[Inspect the first correction](/home/user/data/research/column/exp_00077/001_remembered_guesses/comparison.html).
 
 [C72](column/00072-six-from-start/README.md) started
 with only six pairs while measuring all 24 senders. Both starts

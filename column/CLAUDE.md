@@ -1,6 +1,6 @@
 # Column
 
-Latest check (2026-12-28) · c/00076 · Complete. Unique practice gave 16,384/16,384 correct on new message combinations. With two equally valid routes, all 32 cells learned both and 16 chose the wrong route on every new example.
+Latest check (2026-12-28) · c/00077 · Complete. Stored guesses replaced by the first observation kept the entire intact-return gain. On 26 partial returns they made 99 mistakes versus 467 when counted as observations.
 Self-organizing competitive categorization cell — a cortical minicolumn model.
 
 ## Repository Structure
@@ -19,7 +19,7 @@ make test               # legacy import smoke test only, see below
 ```
 
 The legacy `dev/Makefile` flattens its Python assertions into a comment.
-For C32 through C76 run `make test verify` in the experiment directory. The
+For C32 through C77 run `make test verify` in the experiment directory. The
 dedicated tests and archive checks run independently of the legacy recipe.
 
 ## Conventions
