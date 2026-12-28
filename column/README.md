@@ -301,6 +301,7 @@ Pure CPU, PyTorch. ~5,000 steps/s for instantaneous and streaming.
 | [00058](00058-live-practice/README.md) | Do better votes help the cells choose practice? | Complete · Crossed four practice rules and two readouts on seeds 44 and 45. Periodic got 495 and 104 more pairs right than Random at 64 with original votes. Random led by 30 and 44 at 4,096 and had lower Brier throughout those comparisons. |
 | [00059](00059-practice-timing/README.md) | Does an early lead survive a switch to random practice? | Verified runs · Tested 48 guided choices early or late against Random and Periodic on C58's two streams. Early led Random by 660 and four correct pairs at 256, then trailed by three and four at 4,096. Most early wins became shared successes. |
 | [00060](00060-early-admission/README.md) | Can four slots discover the useful operations sooner? | Planned · Move the same 39 replacements earlier with weakest-first and cyclic controls. Track first admission, eviction, votes and transfer on C38's two streams and two fresh exploration draws. |
+| [00062](00062-vote-age/README.md) | Should a candidate need 64 observations before it can win? | Planned · Score every 16 trials under an age requirement, ordinary voting and matched random masks. Count delays on C60 histories and two fresh streams. |
 
 ## Repository structure
 
