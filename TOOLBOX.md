@@ -2791,6 +2791,21 @@ combined to trigger. Failed the timing criterion. Two starts,
 a shared literary corpus and no actual promotion here.
 [Inspect the twelve trials](/home/user/data/research/llm-fundamentals/exp_00133/001_quiet/comparison.html).
 
+**Measure retention separately from the alarm deadline**
+[F135]. Activate the backup on all twelve [F133] schedules.
+Only eight met the full test. All twelve met all quality
+and cost criteria, including the four late splits. Through
+4,124 stories Shakespeare loss rose by 0.00854 on average
+versus 0.39958 alone and 0.00796 with two from the start.
+The backup took Shakespeare five times, the current reader
+seven. The Shakespeare specialist received just 5–15 story
+updates on return. Leaving it out of the final Shakespeare
+forecast would cost an extra 0.669–0.724 bits per character.
+Count both forecasts after promotion. Final story loss
+rose by 0.01342–0.02701 versus Single. Only two starts,
+one literary corpus and no third style or deletion.
+[Compare all twelve splits](/home/user/data/research/llm-fundamentals/exp_00135/001_arrivals/comparison.html).
+
 **Track later interruptions** [F100]. Check the dormant backup on eight characters
 out of 32. Let it vote for the next 32 if it beat the moving pair by more than 0.03
 bits per character. This used 41.53% of backup forecasts on the incoming stream.
@@ -3164,7 +3179,7 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-28 the toolbox links all **765 numbered reports**. The 220 recent records include replications,
+As of 2026-12-28 the toolbox links all **766 numbered reports**. The 221 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
@@ -3172,7 +3187,7 @@ used open tests and left the closed exam sealed.
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
 | Columns | 112 | [C17]–[C112] | Includes the earlier [C1]–[C16] baselines |
-| LLM fundamentals | 135 | [F22]–[F134] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
+| LLM fundamentals | 136 | [F22]–[F135] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 484 | [V482]–[V485] | Skips 00048 |
 
 A link under *Related* points to a variant, baseline, diagnostic or implementation in the same family. Some earlier
@@ -3464,6 +3479,7 @@ Run `./research check` after editing.
 [F132]: llm-fundamentals/00132-first-gradual/README.md
 [F133]: llm-fundamentals/00133-quiet-stories/README.md
 [F134]: llm-fundamentals/00134-partial-twice/README.md
+[F135]: llm-fundamentals/00135-live-arrivals/README.md
 
 [V1]: visual-motor-agent/00001-pixel-agent-and-babbling/README.md
 [V2]: visual-motor-agent/00002-acting-without-reward/README.md

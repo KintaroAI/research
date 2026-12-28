@@ -1172,3 +1172,14 @@ passed both story-only starts with both partial pairs.
 Interface used less storage and its two copies exchanged
 roles between seeds. Compare it to full copies on identical
 new schedules. Count both forecasts after activation.
+
+## Separate infrequent use from loss of value
+
+**28 December 2026.** [F135](llm-fundamentals/00135-live-arrivals/README.md)
+kept Shakespeare in twelve gradual arrivals, four outside
+the time limit. Neither the identity of the backup nor a
+low recent update share tells us which reader to discard.
+The Shakespeare specialist took just 5–15 of the last 4,124
+updates. Omitting it on the final Shakespeare test would
+have cost 0.669–0.724 bits per character. Measure selective
+access before considering removal.

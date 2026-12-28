@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-28)** · 135 experiments through [00134](00134-partial-twice/README.md). Sharing attention and copying the other weights passed both gradual first encounters. Saving 29.4% of training storage did not reduce forecasts. The copy taking Shakespeare reversed with the starting seed.
+**State (2026-12-28)** · 136 experiments through [00135](00135-live-arrivals/README.md). All twelve gradual mixtures passed performance and cost tests. Four split late. Mean Shakespeare loss rose 0.00854 on return versus 0.39958 alone. The inactive specialist remained useful.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -307,6 +307,7 @@ pip install torch numpy
 | [00132-first-gradual](./00132-first-gradual/) | Complete | Twice detected a gradual first Shakespeare encounter after two examples in both seeds. It beat Single by 0.493 and 0.514 bits per character after return and saved 12.5% of Permanent’s live forecasts. |
 | [00133-quiet-stories](./00133-quiet-stories/) | Complete | Twice stayed quiet on twelve plain streams. It caught all twelve changes by their seventh Shakespeare passage but only eight by the 128-passage deadline. Rolling missed all twelve deadlines and signaled on one control. |
 | [00134-partial-twice](./00134-partial-twice/) | Complete | Both partial backups passed on both seeds. Interface beat full Twice on all 16 comparisons and saved 29.4% of training storage after splitting. Its lead narrowed on return. |
+| [00135-live-arrivals](./00135-live-arrivals/) | Complete | All twelve passed the learning comparisons. Four split late. After 4,124 stories Shakespeare loss rose by 0.00854 on average versus 0.39958 alone. The specialist won only 5–15 returning updates. |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 

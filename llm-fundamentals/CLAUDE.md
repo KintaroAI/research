@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest (2026-12-28) · F00134 · Sharing attention and copying the other weights passed both gradual first encounters. Saving 29.4% of training storage did not reduce forecasts. The copy taking Shakespeare reversed with the starting seed. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest (2026-12-28) · F00135 · All twelve gradual mixtures passed performance and cost tests. Four split late. Mean Shakespeare loss rose 0.00854 on return versus 0.39958 alone. The inactive specialist remained useful. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 

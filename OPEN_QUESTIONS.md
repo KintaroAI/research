@@ -130,6 +130,10 @@ recover the transfer lost by isolating updates?
 arrivals among twelve disjoint ordinary streams with
 varying timing. Does missing 128 matter for retention if
 the alarm still comes by the seventh new example?
+[F135](llm-fundamentals/00135-live-arrivals/README.md) passed every quality
+and cost test in all twelve trials. The deadline still
+failed four times. Can we keep the quiet specialist
+available without paying for both forecasts throughout?
 
 ## Can a generated examination identify a useful parent early?
 

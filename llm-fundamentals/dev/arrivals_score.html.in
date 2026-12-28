@@ -1,0 +1,55 @@
+<!doctype html><html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>F135 · Learning after a surprise</title>
+<style>
+body{margin:auto;background:#f6f5f0;color:#173c41;font:16px/1.5 system-ui;max-width:920px;padding:clamp(12px,4vw,40px)}
+h1,h2{line-height:1.1;letter-spacing:-.04em}h1{font-size:clamp(30px,5vw,52px)}
+small{font-weight:700;letter-spacing:.1em}
+section{border-radius:14px;background:#fff;border:1px solid #ddd9cd;padding:clamp(12px,3vw,26px);margin:18px auto}
+select{padding:6px;font:inherit;max-width:100%;background:white;color:inherit}
+header{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.cell{background:#eaf6f2;padding:10px;border-radius:8px;overflow-wrap:anywhere}
+b{display:block}.name{font-weight:bold;margin:16px 0 5px}
+.row{display:grid;grid-template-columns:2fr 4fr 1fr;align-items:center;gap:6px;font-size:clamp(12px,2vw,15px);margin:4px 0}
+.track{background:#eeeae1;height:13px;border-radius:3px;overflow:hidden}.bar{height:100%;background:#167068}
+#choose{display:flex;gap:5px;flex-wrap:wrap}button{padding:7px 9px;border:1px solid #ccc;background:white;color:inherit;cursor:pointer;border-radius:6px;font:inherit}
+button[aria-pressed=true]{background:#173c41;color:white}.note{font-size:14px;color:#3e6069}
+@media(max-width:520px){.grid{grid-template-columns:1fr}.cell b{display:inline;padding-right:6px}}
+</style>
+<small>LANGUAGE &nbsp; / &nbsp; F135</small>
+<h1>What happens after the split?</h1>
+<p>Each reader knew only stories before Shakespeare gradually appeared. Compare a single learner, a pair trained together from the start, and a reader that activates its latest backup after two unusually difficult passages.</p>
+<section><h2 id="total"></h2><p id="strict"></p>
+<div id="choose"></div><p id="intro"></p><div class="grid" id="facts"></div>
+<p id="result"></p></section>
+<section><header><h2>Loss by stage</h2><label>Test &nbsp;<select id="source"><option value="play">Shakespeare</option><option value="story">Stories</option></select></label></header>
+<p class="note">Lower is better. Each checkpoint tests 506 separate passages without learning. The last stage follows 4,124 more ordinary stories.</p>
+<div id="bars"></div><p id="loss"></p></section>
+<section><h2>Who learned which passages?</h2><p id="role"></p><div id="roles"></div>
+<p class="note">Green shows updates to the second copy. The remaining updates went to the first, including any before promotion. One update per passage throughout.</p></section>
+<script>
+const src=@DATA@
+const el=k=>document.getElementById(k),fmt=n=>n.toLocaleString('en-US')
+function bar(label,n,max,value){return '<div class="row"><span>'+label+'</span><div class="track"><div class="bar" style="width:'+(100*n/max)+'%"></div></div><span>'+value+'</span></div>'}
+let trial='00'
+function show(){
+ const a=src.cases[trial],w=a.arms.Twice,t=w.trigger,s=el('source').value,g=a.gates
+ el('total').textContent=src.performance+' of 12 passed the learning and retention tests.'
+ el('strict').textContent=src.success+' also met the timing, control and forecast budget requirements. Select a trial.'
+ for(const b of el('choose').children)b.setAttribute('aria-pressed',b.textContent===trial)
+ el('intro').textContent='Trial '+trial+' · seed '+a.seed+'. Shakespeare first appeared at passage '+(a.first-a.offset)+' of the mix. The first 128 included '+a.early+' Shakespeare passages.'
+ const facts=[['First alarm',t?t-a.offset:'None'],['Backup age',t?t-a.snapshot:'Unused'],['Control alarm',a.control||'None']]
+ el('facts').innerHTML=facts.map(([k,v])=>'<div class="cell"><b>'+k+'</b>'+v+'</div>').join('')
+ const failed=['timely','acquire','retain','story','single','permanent','cheaper'].filter(k=>!g[k])
+ el('result').textContent=(failed.length?'Missed checks · '+failed.join(', '):'Passed every check')+'. The automatic pair made '+fmt(w.cost.targets)+' target forecasts.'
+ const names={Single:'Single',Permanent:'Permanent',Twice:'Automatic'}
+ el('bars').innerHTML=Object.entries(a.arms).map(([k,m])=>'<div class="name">'+names[k]+'</div>'+[[4068,'Before'],[12260,'Mix end'],[16384,'Return']].map(([i,label])=>{let n=m.probes[i][s].pair;return bar(label,n,4,n.toFixed(5))}).join('')).join('')
+ el('loss').textContent='Change during return in bits per character · '+Object.entries(a.arms).map(([k,m])=>names[k]+' '+(m.probes[16384][s].pair-m.probes[12260][s].pair).toFixed(5)).join(' / ')
+ el('role').textContent='The automatic pair changed the update recipient '+fmt(w.cost.switches)+' times.'
+ el('roles').innerHTML=['Permanent','Twice'].map(k=>'<div class="name">'+names[k]+'</div>'+[['play','Shakespeare'],['story','Stories'],['return','Return']].map(([i,l])=>{let v=a.arms[k].online[i];return bar(l,v.writes,v.n,fmt(v.writes))}).join('')).join('')
+}
+for (let name of Object.keys(src.cases).sort()){let b=document.createElement('button');b.textContent=name;b.onclick=()=>{trial=name;show()};el('choose').appendChild(b)}
+el('source').onchange=show
+show()
+</script></html>

@@ -12,14 +12,16 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-[F132](llm-fundamentals/00132-first-gradual/README.md)
-confirmed gradual acquisition on two story-only starts.
-[F133](llm-fundamentals/00133-quiet-stories/README.md) caught eight of twelve
-new gradual schedules by 128 and all by the seventh
-Shakespeare passage. All twelve ordinary controls stayed
-quiet. Measure live retention on all twelve including
-the four late decisions.
-[Inspect individual alarms](/home/user/data/research/llm-fundamentals/exp_00133/001_quiet/comparison.html).
+[F135](llm-fundamentals/00135-live-arrivals/README.md) split a
+story-trained Transformer after two unusually difficult
+passages. All twelve gradual Shakespeare arrivals passed
+learning and cost checks. Eight met the deadline. After
+4,124 more stories Shakespeare loss rose by 0.00854 bits
+per character on average versus 0.39958 with one learner.
+The specialist took just 5–15 updates on return. Dropping
+its final vote would cost 0.669–0.724 on Shakespeare.
+Test cheaper access before deciding to delete quiet readers.
+[Compare all twelve trials](/home/user/data/research/llm-fundamentals/exp_00135/001_arrivals/comparison.html).
 
 [F134](llm-fundamentals/00134-partial-twice/README.md) shared the
 attention layers and let two private copies compete on
