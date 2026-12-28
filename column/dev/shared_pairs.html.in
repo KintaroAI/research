@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>C86 · Who can share a prediction?</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#173939;--paper:#faf9f5;--line:#dbe3df;--muted:#476363;--accent:#086657;--tint:#d8efe6}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1130px;margin:auto;padding:28px}
+header{padding:0 0 14px}
+small,label,th,.label{font-size:12px;font-weight:650;color:var(--muted)}
+header small{letter-spacing:.13em;color:var(--accent)}
+h1{font:normal clamp(34px,5vw,52px)/1.15 Georgia,serif;letter-spacing:-.028em;margin:6px 0}
+h2{font:normal 25px/1.2 Georgia,serif;margin:0 0 8px}
+p{font-size:14px;color:var(--muted);margin:6px 0;max-width:85ch}
+section{min-width:0;background:#fff;border:1px solid var(--line);border-radius:13px;padding:18px;margin-bottom:14px}
+.controls,.grid,.stats{display:grid;gap:14px}
+.controls{grid-template-columns:repeat(3,minmax(0,1fr));margin:0 0 12px}
+select,button{font:inherit;cursor:pointer;color:inherit}
+select{display:block;width:100%;background:white;padding:7px;font-size:15px;border-radius:7px;border:1px solid #a8bfba;margin-top:3px}
+button{border:0;padding:3px 5px;background:transparent;border-radius:5px;text-decoration:underline;text-underline-offset:3px}
+button:hover{background:var(--tint)}
+.grid{grid-template-columns:1.06fr 1fr}
+.stats{grid-template-columns:repeat(4,minmax(0,1fr));margin:14px 0 0}
+.stats div{border-left:3px solid var(--accent);padding:1px 10px}
+.stats b{display:block;font:normal 28px/1.1 Georgia,serif}
+.scroll{overflow:auto}
+table{border-collapse:collapse;width:100%;margin:12px 0 6px}
+th,td{text-align:right;border-top:1px solid var(--line);padding:7px;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+.selected{background:var(--tint)}
+.selected button{font-weight:700}
+#network{border-collapse:separate;border-spacing:3px}
+#network td,#network th{padding:4px 2px;text-align:center;border:0;font-size:12px;border-radius:4px}
+#network td:first-child,#network th:first-child{text-align:left;padding-right:6px}
+#network .wire{color:white;background:#227e6c}
+#network .unused{color:#718686;background:#f2f5f4}
+#network .active{box-shadow:inset 0 0 0 2px #0d3231}
+#network .bad{background:#fee1c7;color:#78350d}
+.label{margin-top:16px}
+.route{border-left:3px solid #d38b45;padding:6px 12px;margin:10px 0;background:#fcf6ed;overflow-wrap:anywhere}
+.route p{margin:0}
+code{font-size:15px}
+#blocks{display:flex;gap:4px;text-align:center}
+#blocks span{flex:1;background:#edf2f0;padding:7px 0;font-size:12px;border-radius:5px}
+#blocks b{display:block;font-size:15px}
+@media(max-width:930px){.grid{grid-template-columns:minmax(0,1fr);gap:0}main{padding:16px}}
+@media(max-width:610px){main{padding:9px}section{padding:12px}.controls,.stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.controls label:last-child{grid-column:1/-1}th,td{padding:5px}#blocks{display:grid;grid-template-columns:repeat(4,1fr)}}
+@media(max-width:610px){
+ #network{border-spacing:2px}
+ #network td,#network th{padding:4px 1px;font-size:11px}
+ #network td:first-child,#network th:first-child{padding-right:1px}
+ #network button{padding:6px 2px}
+ .methods th:first-child,.methods td:first-child{position:sticky;left:0;background:#fff}
+ .methods .selected td:first-child{background:var(--tint)}
+ .methods::before{content:"Scroll the table to see all measurements.";color:var(--muted);font-size:12px}
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+<small>C86 · LEARNING FROM CHANGES</small>
+<h1>Who can share a prediction?</h1>
+<p>Eight readers each need four of 24 raw bits. After seeing which inputs change with their answers, can they find pairs worth computing together?</p>
+</header>
+<section>
+<div class="controls">
+<label>Walk<select id="seed"></select></label>
+<label>Method<select id="arm"></select></label>
+<label>Reader<select id="reader"></select></label>
+</div>
+<p id="description"></p>
+<div id="metrics" class="stats" aria-live="polite"></div>
+</section>
+<div class="grid">
+<section>
+<h2 id="title"></h2>
+<p id="discovery"></p>
+<div class="scroll" id="partition"></div>
+<p id="reason"></p>
+<div id="detail"></div>
+<div class="label">Live errors per 128 scenes, all eight readers</div>
+<div id="blocks"></div>
+</section>
+<section>
+<h2>Who uses each sender?</h2>
+<p id="legend"></p>
+<div class="scroll" id="matrix"></div>
+<p id="donors"></p>
+</section>
+</div>
+<section>
+<h2>Compare the same walk</h2>
+<p>Choose a method to inspect its network. Counts are per scene for ordinary frozen forecasts. Every method gets 8,192 correctness bits.</p>
+<div class="scroll methods">
+<table><thead><tr><th>Method</th><th>Senders</th><th>All calls</th><th>Table entries</th><th>Live errors</th><th>Test errors</th><th>Exact readers</th><th>Ring paths</th></tr></thead>
+<tbody id="totals"></tbody></table>
+</div>
+<p>Exact readers pass every one of the 16 inputs with complete tables. A ring path also uses the hidden adjacent pairs. Reversing a sender’s sign is harmless if its readers learn the matching table.</p>
+</section>
+</main>
+<script>
+const data=@DATA@;
+const el=id=>document.getElementById(id);
+const seq=n=>Array.from({length:n},(_,i)=>i);
+const sum=xs=>xs.reduce((a,b)=>a+b,0);
+const name=i=>'R'+(i+1), pair=p=>p.map(v=>v+1).join(' + ');
+const opts=(id,values,label)=>el(id).innerHTML=values.map(v=>'<option value="'+v+'">'+label(v)+'</option>').join('');
+opts('seed',Object.keys(data.layouts),s=>s+(s.startsWith('84')?' · C84':' · fresh'));
+opts('arm',data.arms,a=>a);
+opts('reader',seq(8),name);
+const descriptions={
+ Demand:'Each pair returns its number of requests. Readers favor the partition with the strongest support for both pairs. Identical pairs share a sender.',
+ Shuffled:'The same six counts return to each reader in random order. Identical pairs still share a sender.',
+ Private:'Each reader chooses a random partition and keeps two private senders.',
+ Copies:'Each reader uses demand to choose, then keeps its own copies of both senders.',
+ Direct:'Each reader learns one 16-entry table over its raw inputs. Training starts at scene 257 instead of 513.'
+};
+function render(){
+ const d=data.layouts[el('seed').value],method=el('arm').value,r=+el('reader').value;
+ const s=d.stats[method],n=s.net,c=s.costs,p=s.paths[r],direct=method==='Direct';
+ const row=(q,items)=>'<tr class="'+(q?'selected':'')+'">'+items.map(v=>'<td>'+v+'</td>').join('')+'</tr>';
+ const metric=(num,label)=>'<div><b>'+num+'</b><small>'+label+'</small></div>';
+ el('description').textContent=descriptions[method];
+ el('metrics').innerHTML=metric(c.sender_calls,'Sender calls')+metric(c.calls,'All calls')+
+   metric(c.stored_votes,'Table entries')+metric(sum(s.errors)+' / 4096','Test errors');
+ el('title').textContent=name(r)+' chooses its inputs';
+ el('discovery').textContent='After 256 scenes, raw positions '+n.inputs[r].map(k=>k+1).join(', ')+
+   (p.support?' match the needed four.':' miss part of the target.');
+ const [a,b,h,j]=n.inputs[r],choices=[[[a,b],[h,j]],[[a,h],[b,j]],[[a,j],[b,h]]];
+ el('partition').innerHTML=direct?'':'<table><thead><tr><th>Two raw pairs</th><th>Replies</th><th>Choice</th></tr></thead><tbody id="options">'+
+  choices.map(([u,v],k)=>row(n.choices[r]===k,[pair(u)+'  /  '+pair(v),n.replies.length?[n.replies[r][k],n.replies[r][5-k]].join(', '):'—',n.choices[r]===k?'Chosen':''])).join('')+'</tbody></table>';
+ el('reason').textContent=direct?'The reader bypasses the message layer.':
+  method==='Private'?'No requests are sent.':'Compare the lower count in each row. Its maximum wins, with ties settled by the total and then a random order.';
+ el('detail').innerHTML=(direct?'':n.routes[r].map(k=>{
+   const f=s.senders[k],g=n.rules[k];
+   const sign=f.ring===null?'Other pair':f.reversed===null?'Incomplete':f.reversed?'Reversed sign':'Original sign';
+   return '<div class="route"><b>'+pair(f.pair)+'</b> → <code>'+g.table+'</code> · '+sign+
+     '<p>'+name(n.teachers[k])+' taught '+g.events+' changes. Used by '+f.subscribers.map(name).join(', ')+'.</p></div>';
+ }).join(''))+'<div class="label">Reader votes in binary input order</div><code id="table">'+n.tables[r]+'</code>'+
+ '<p id="outcome">'+s.errors[r]+' errors on 512 fresh scenes. '+(p.exact?(p.intended?'Exact ring path.':'Exact function.'):'Incomplete or incorrect function.')+'</p>';
+ el('blocks').innerHTML=s.live.map((count,k)=>'<span>to '+((k+1)*128)+'<b>'+count+'</b></span>').join('');
+ el('legend').textContent=direct?'No sender calls or substitutions. The raw positions below feed the final table directly.':
+ 'Each number counts changed answers when only this sender flips, out of 512 tests. Outlines mark the selected reader. Choose a column to inspect its inputs.';
+ el('matrix').innerHTML=direct?'<table><thead><tr><th>Reader</th><th>Raw positions</th></tr></thead><tbody id="raw">'+
+   n.inputs.map((a,i)=>row(i===r,['<button data-reader="'+i+'">'+name(i)+'</button>',a.map(k=>k+1).join(', ')])).join('')+'</tbody></table>':
+   '<table id="network"><thead><tr><th>Pair</th>'+seq(8).map(i=>'<th><button data-reader="'+i+'">'+name(i)+'</button></th>').join('')+'</tr></thead><tbody id="edges">'+
+   s.senders.map((v,k)=>'<tr><td>'+pair(v.pair)+'</td>'+s.flips[k].map((count,i)=>{
+     const connected=v.subscribers.includes(i),color=count!==(connected?512:0)?'bad':connected?'wire':'unused';
+     return '<td class="'+color+(r===i?' active':'')+'">'+(count||'·')+'</td>';
+   }).join('')+'</tr>').join('')+'</tbody></table>';
+ el('donors').textContent=direct?'':sum(s.joint)+' of '+sum(s.conflicts)+' disagreements answered correctly before and after replacing all messages with a donor’s.';
+ el('totals').innerHTML=data.arms.map(arm=>{
+   const q=d.stats[arm],w=q.costs;
+   return row(arm===method,['<button data-arm="'+arm+'">'+arm+'</button>',w.sender_calls,w.calls,w.stored_votes,sum(q.live),sum(q.errors),
+       q.paths.filter(t=>t.exact).length,arm==='Direct'?'—':q.paths.filter(t=>t.intended).length]);
+ }).join('');
+}
+document.addEventListener('input',render);
+document.addEventListener('click',e=>{
+ for(const key of ['reader','arm'])if(e.target.dataset[key]!==undefined){
+   el(key).value=e.target.dataset[key];render();el(key).focus();
+ }
+});
+render();
+</script>
+</body>
+</html>

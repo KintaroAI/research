@@ -1133,7 +1133,7 @@
       "composing-learned-binary-messages": "Use a verified pair of learned readers before removing direct supervision.",
       "learning-relative-predictions-from-changes": "When direct lower feedback is unavailable, test whether local changes identify the relative target."
     },
-    "next": "Measure what happens when the reader tables and connections are initially unknown."
+    "next": "Test whether independently discovered pairings transfer when the requested combination changes."
   },
   "learning-relative-predictions-from-changes": {
     "aliases": [
@@ -1162,8 +1162,34 @@
       "C85": "At four flips direct fitting learned 15/32 rules. No layout passed both late and frozen criteria at two or four flips. Clean walks gave one false readiness declaration."
     },
     "related": {
-      "learning-from-two-readers": "Contrast supervision by a reliable neighbor with evidence from synchronized changes."
+      "learning-from-two-readers": "Contrast supervision by a reliable neighbor with evidence from synchronized changes.",
+      "sharing-computations-by-counting-requests": "Discover both layers from scratch when upper connections are unavailable."
     },
     "next": "Test withholding a vote when only one reader changes. Match the number of votes by thinning indiscriminately."
+  },
+  "sharing-computations-by-counting-requests": {
+    "aliases": [
+      "shared pairs",
+      "sender demand",
+      "count reader requests"
+    ],
+    "inputs": "Readers can observe 24 raw bits and recover their own binary answers from dense feedback. Single-bit walks isolate four relevant positions per reader. Each reader needs two two-input senders.",
+    "outputs": "Propose pairs, count requests, maximize the weaker of two disjoint pairs, then the total. Merge copies and learn each sender from changes, accepting either sign. Learn upper tables from answers.",
+    "evidence": "C86 built both layers from scratch with 48/48 exact readers and 24,576 correct fresh answers. All controls also passed. Demand used eight senders per scene, half as many as private copies.",
+    "limits": "Arity, observation access and phase lengths are supplied. All eight ring tasks are parity functions. Six layouts, including two new walks.",
+    "code": [
+      "column/dev/shared_pairs.py:connect",
+      "column/dev/shared_pairs.py:Sender",
+      "column/dev/shared_pairs.py:train",
+      "column/dev/shared_pairs.py:structure",
+      "column/dev/shared_pairs.py:score"
+    ],
+    "negative": {
+      "C86": "Shuffled tied the minimum on 8602 with a different decomposition. Direct used eight versus 16 total calls and made fewer live errors, though with twice the table entries."
+    },
+    "related": {
+      "learning-relative-predictions-from-changes": "Train a relative table from changes on the connection that won."
+    },
+    "next": "Freeze alternative solutions and score transfer to new combinations. Include a condition which equally favors each latent grouping."
   }
 }

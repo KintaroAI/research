@@ -44,8 +44,15 @@ reversed signs. [C85](column/00085-transition-votes/README.md)
 aligned signs at the start. With two changing inputs, fitting
 differences directly recovered 27/32 rules versus one by
 accumulating reports. At four flips it recovered 15. Try
-withholding disagreements. Also remove prior upper training.
+withholding disagreements.
 [Inspect transition fits](/home/user/data/research/column/exp_00085/001_transition_votes/comparison.html).
+
+[C86](column/00086-shared-pairs/README.md) learned both
+layers from scratch on one-bit walks. All 48 readers and every
+control were exact. Two different groupings achieved the same
+minimum eight senders on layout 8602. Test transfer to new
+combinations from both frozen solutions.
+[Compare both groupings](/home/user/data/research/column/exp_00086/001_shared_pairs/comparison.html).
 
 [C76](column/00076-held-messages/README.md) held out
 half the vectors. Unique pairs passed 16,384/16,384. With two

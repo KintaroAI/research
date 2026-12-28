@@ -1,6 +1,6 @@
 # Column
 
-Latest check (2026-12-28) · c/00085 · Complete. Scoring differences directly recovered 27/32 rules at two flips against one from a cumulative target, but missed the live transfer standard. Only 15 recovered with four flips.
+Latest check (2026-12-28) · c/00086 · Complete. All 48 readers built working two-layer rules without prior training. Every control also passed. One different grouping tied the minimum eight shared calls.
 Self-organizing competitive categorization cell — a cortical minicolumn model.
 
 ## Repository Structure
@@ -19,7 +19,7 @@ make test               # legacy import smoke test only, see below
 ```
 
 The legacy `dev/Makefile` flattens its Python assertions into a comment.
-For C32 through C85 run `make test verify` in the experiment directory. The
+For C32 through C86 run `make test verify` in the experiment directory. The
 dedicated tests and archive checks run independently of the legacy recipe.
 
 ## Conventions

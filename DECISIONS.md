@@ -768,3 +768,12 @@ accumulated labels. Prefer direct transition evidence when
 multiple changes are likely. Keep early sign agreement and
 accumulation for clean single changes. Test abstaining when
 the two readers disagree.
+
+## Test reuse after a tie in accuracy and cost
+
+**28 December 2026.** [C86](column/00086-shared-pairs/README.md)
+learned all 48 upper rules using request counts to share eight
+senders per layout. A different solution on 8602 used just as
+few. Both were correct everywhere. Credit both and compare
+transfer to new combinations. Keep a direct four-input control
+because it made fewer live errors at half the total lookups.

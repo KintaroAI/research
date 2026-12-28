@@ -194,6 +194,14 @@ beyond withholding an equal number of random votes?
 
 ## Can a learned route become a reusable operation?
 
+**Equally valid groupings.** [C86](column/00086-shared-pairs/README.md)
+learned both layers from only upper reports. On 8602 different
+groupings tied in accuracy and used the same minimum number of
+senders. When the next computation is unknown, do the two
+solutions transfer equally? Compare reuse on new combinations
+favoring each grouping and against a direct learner.
+
+
 **Partly answered on 27 December.** [C33](column/00033-frozen-tiles/README.md)
 solved 1,536 trials across four new orders. All 1,536 swaps followed the donor. Symbols
 identified the steps. The selector chose between supplied groups and the first

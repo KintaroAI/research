@@ -959,6 +959,25 @@ finished perfectly. Accumulating with immediate sign agreement
 made 2,042 live errors versus 4,502 for direct fitting.
 [Compare signal errors with the resulting tables](/home/user/data/research/column/exp_00085/001_transition_votes/comparison.html).
 
+### Sharing computations by counting requests
+
+**Ask which pairs other readers could reuse** [C86]. Start both
+layers empty. Each reader finds its four inputs by simultaneous
+changes on a single-bit walk. Ask each possible pair how many
+readers requested it. Choose two disjoint pairs maximizing the
+smaller count, then the sum. Share identical senders. Fit sender
+tables from changes, then reader tables from correctness reports.
+All 48 readers worked on every input. Sixteen intermediate signs
+were reversed with no effect. All controls were exact too.
+
+Eight shared senders per layout was minimal. Shuffled counts
+used 10–15 on five layouts but also reached eight on the sixth
+with four different paths. Direct four-bit tables cost eight
+total lookups against 16 and made fewer live errors, but used
+128 entries against 64. Measure reuse on new combinations before
+preferring the extra layer.
+[Compare both solutions on 8602](/home/user/data/research/column/exp_00086/001_shared_pairs/comparison.html).
+
 [Back to the problem list](#find-a-tool)
 
 ## Transformer fundamentals
@@ -2554,14 +2573,14 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-28 the toolbox links all **718 numbered reports**. The 173 recent records include replications,
+As of 2026-12-28 the toolbox links all **719 numbered reports**. The 174 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
 | Series | Reports | December 27–28 additions | Numbering |
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
-| Columns | 85 | [C17]–[C85] | Includes the earlier [C1]–[C16] baselines |
+| Columns | 86 | [C17]–[C86] | Includes the earlier [C1]–[C16] baselines |
 | LLM fundamentals | 115 | [F22]–[F114] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 484 | [V482]–[V485] | Skips 00048 |
 
@@ -2691,6 +2710,7 @@ Run `./research check` after editing.
 [C83]: column/00083-learning-from-anchors/README.md
 [C84]: column/00084-relative-messages/README.md
 [C85]: column/00085-transition-votes/README.md
+[C86]: column/00086-shared-pairs/README.md
 
 [F1]: llm-fundamentals/00001-karpathy-gpt-local/README.md
 [F2]: llm-fundamentals/00002-llama2c-shakespeare/README.md
