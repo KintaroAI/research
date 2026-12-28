@@ -201,8 +201,11 @@ competing rules replace a zero-error stopping criterion?
 learned both layers from only upper reports. On 8602 different
 groupings tied in accuracy and used the same minimum number of
 senders. When the next computation is unknown, do the two
-solutions transfer equally? Compare reuse on new combinations
-favoring each grouping and against a direct learner.
+solutions transfer equally? [C88](column/00088-transfer-pairs/README.md)
+found a tie across balanced tasks. Selecting by conflicts
+beat both overall but hurt on every strict selection when
+neither fit after eight reports. Can crossing the two solutions
+supply the missing third grouping?
 
 
 **Partly answered on 27 December.** [C33](column/00033-frozen-tiles/README.md)

@@ -990,6 +990,19 @@ total lookups against 16 and made fewer live errors, but used
 preferring the extra layer.
 [Compare both solutions on 8602](/home/user/data/research/column/exp_00086/001_shared_pairs/comparison.html).
 
+**Keep different solutions for the next task** [C88]. Freeze
+both groupings and teach each a four-entry readout from the same
+reports. Choose the one with fewer contradictory votes. Across
+all eight-of-sixteen practice subsets on 24 new compositions,
+unseen error fell from 24.12% for either grouping to 17.76%.
+Training lookups doubled. A direct table missed 26.92%. If
+neither grouping could solve the task, all 831,040 strict
+preferences hurt on unseen inputs. In 454,720 of those cases
+the chosen route had no conflicts. Both routes missed four of
+the 16 inputs, so each practice error saved cost a test error.
+This exact reversal depends on testing the complementary subset.
+[Force the other choice](/home/user/data/research/column/exp_00088/001_transfer_pairs/comparison.html).
+
 [Back to the problem list](#find-a-tool)
 
 ## Transformer fundamentals
@@ -2585,14 +2598,14 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-28 the toolbox links all **720 numbered reports**. The 175 recent records include replications,
+As of 2026-12-28 the toolbox links all **721 numbered reports**. The 176 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
 | Series | Reports | December 27–28 additions | Numbering |
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
-| Columns | 87 | [C17]–[C87] | Includes the earlier [C1]–[C16] baselines |
+| Columns | 88 | [C17]–[C88] | Includes the earlier [C1]–[C16] baselines |
 | LLM fundamentals | 115 | [F22]–[F114] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 484 | [V482]–[V485] | Skips 00048 |
 
@@ -2724,6 +2737,7 @@ Run `./research check` after editing.
 [C85]: column/00085-transition-votes/README.md
 [C86]: column/00086-shared-pairs/README.md
 [C87]: column/00087-agreeing-readers/README.md
+[C88]: column/00088-transfer-pairs/README.md
 
 [F1]: llm-fundamentals/00001-karpathy-gpt-local/README.md
 [F2]: llm-fundamentals/00002-llama2c-shakespeare/README.md

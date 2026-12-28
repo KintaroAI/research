@@ -786,3 +786,11 @@ At two flips, errors raising every candidate's cost equally
 prevented readiness despite exact recovery. Keep agreement
 when several inputs change. Measure a rule against alternatives
 before freezing and count false stops separately.
+
+## Credit transfer to either grouping and track missing alternatives
+
+**28 December 2026.** [C88](column/00088-transfer-pairs/README.md)
+reduced error on unseen rows from 24.12% to 17.76% after eight
+reports. Protect both solutions when the cost is justified.
+A perfect practice fit can still hide a missing representation.
+Test a third pairing by reusing frozen computations.

@@ -47,9 +47,12 @@ before freezing.
 [C86](column/00086-shared-pairs/README.md) learned both
 layers from scratch on one-bit walks. All 48 readers and every
 control were exact. Two different groupings achieved the same
-minimum eight senders on layout 8602. Test transfer to new
-combinations from both frozen solutions.
-[Compare both groupings](/home/user/data/research/column/exp_00086/001_shared_pairs/comparison.html).
+minimum eight senders on layout 8602. [C88](column/00088-transfer-pairs/README.md)
+selected between these solutions after eight reports and
+reduced error on unseen combinations from 24.12% to 17.76%.
+All strict choices hurt when neither fit. Test composing the
+third grouping from their frozen messages.
+[Inspect a wrong choice](/home/user/data/research/column/exp_00088/001_transfer_pairs/comparison.html).
 
 [C76](column/00076-held-messages/README.md) held out
 half the vectors. Unique pairs passed 16,384/16,384. With two

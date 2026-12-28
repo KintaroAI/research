@@ -1177,25 +1177,32 @@
     "aliases": [
       "shared pairs",
       "sender demand",
-      "count reader requests"
+      "count reader requests",
+      "transfer pairs",
+      "equally valid groupings"
     ],
-    "inputs": "Readers can observe 24 raw bits and recover their own binary answers from dense feedback. Single-bit walks isolate four relevant positions per reader. Each reader needs two two-input senders.",
-    "outputs": "Propose pairs, count requests, maximize the weaker of two disjoint pairs, then the total. Merge copies and learn each sender from changes, accepting either sign. Learn upper tables from answers.",
-    "evidence": "C86 built both layers from scratch with 48/48 exact readers and 24,576 correct fresh answers. All controls also passed. Demand used eight senders per scene, half as many as private copies.",
+    "inputs": "Readers can observe 24 raw bits and recover their own binary answers from dense feedback. Single-bit walks isolate four relevant positions per reader. Each reader needs two two-input senders. Fitting a new nonlinear rule on the same quartet in C88 requires an announced task and a new readout, with both learned groupings frozen.",
+    "outputs": "Propose pairs, count requests, maximize the weaker of two disjoint pairs, then the total. Merge copies and learn each sender from changes, accepting either sign. Learn upper tables from answers. Select the grouping with fewer conflicting votes. Force its alternative on the same held rows to measure the decision.",
+    "evidence": "C86 built both layers from scratch with 48/48 exact readers and 24,576 correct fresh answers. All controls also passed. Demand used eight senders per scene, half as many as private copies. C88 balanced all three possible pairings. After eight reports the two fixed routes tied at 24.12% unseen error. Selecting reached 17.76% and Direct missed 26.92%.",
     "limits": "Arity, observation access and phase lengths are supplied. All eight ring tasks are parity functions. Six layouts, including two new walks.",
     "code": [
       "column/dev/shared_pairs.py:connect",
       "column/dev/shared_pairs.py:Sender",
       "column/dev/shared_pairs.py:train",
       "column/dev/shared_pairs.py:structure",
-      "column/dev/shared_pairs.py:score"
+      "column/dev/shared_pairs.py:score",
+      "column/dev/transfer_pairs.py:retained",
+      "column/dev/transfer_pairs.py:Votes",
+      "column/dev/transfer_pairs.py:measure",
+      "column/dev/transfer_pairs.py:decide"
     ],
     "negative": {
-      "C86": "Shuffled tied the minimum on 8602 with a different decomposition. Direct used eight versus 16 total calls and made fewer live errors, though with twice the table entries."
+      "C86": "Shuffled tied the minimum on 8602 with a different decomposition. Direct used eight versus 16 total calls and made fewer live errors, though with twice the table entries.",
+      "C88": "When neither route could express the task, every strict preference at eight reports hurt. In 454,720 of 831,040 such cases the selected route fit practice perfectly. Training lookups doubled."
     },
     "related": {
       "learning-relative-predictions-from-changes": "Train a relative table from changes on the connection that won."
     },
-    "next": "Freeze alternative solutions and score transfer to new combinations. Include a condition which equally favors each latent grouping."
+    "next": "Can old reader tables operating on crossed pairs of messages create the missing third partition?"
   }
 }

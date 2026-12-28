@@ -1,6 +1,6 @@
 # column
 
-**Current · 2026-12-28** · [c/00087](00087-agreeing-readers/README.md) · Complete. Skipping lessons when the two readers disagreed recovered 48/48 rules with two flips and 47/48 with four. With four flips matched random withholding got four. The old stopping rule recognized none at the end.
+**Current · 2026-12-28** · [c/00088](00088-transfer-pairs/README.md) · Complete. After eight reports choosing between two frozen groupings reduced held error from 24.12% to 17.76%. When neither fit, every strict choice hurt.
 Self-organizing competitive categorization cell — a cortical minicolumn model.
 
 ## What
@@ -328,6 +328,7 @@ Pure CPU, PyTorch. ~5,000 steps/s for instantaneous and streaming.
 | [00085](00085-transition-votes/README.md) | Can a lower cell learn from unreliable changes without accumulating mistakes? | Complete · At two flips frozen errors fell from 8,208 to 2,266 with direct transition fits. At four flips they fell from 8,476 to 6,134. Only one layout passed frozen transfer under multiple flips. |
 | [00086](00086-shared-pairs/README.md) | Can readers build a shared layer from scratch? | Complete · All 48 readers learned from scratch. Demand used eight shared senders in every layout. A different grouping tied on one. Direct used fewer calls and twice as many table entries. |
 | [00087](00087-agreeing-readers/README.md) | Should a cell skip a lesson when only one reader changes? | Complete · With four inputs changing, agreement reduced frozen errors from 9,754 to 502. At two flips all 48 rules recovered. Late readiness flagged none in either case. |
+| [00088](00088-transfer-pairs/README.md) | Which equally accurate grouping transfers? | Complete · The two exact C86 solutions each missed 24.12% of new rows after eight reports. Selecting by fewer conflicts missed 17.76%. All 831,040 strict choices hurt when neither fit. |
 
 ## Repository structure
 
