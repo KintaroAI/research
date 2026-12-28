@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>C93 · When are the readers ready?</title>
+<style>
+*{box-sizing:border-box}
+:root{font:16px/1.45 system-ui,sans-serif;color:#1d343c;background:#f3f5ed;--green:#086b60;--amber:#9d500a;--rule:#d6ddd7;--muted:#4a6269}
+body{margin:0}
+main{max-width:1040px;margin:0 auto;padding:2rem 1.5rem 4rem}
+header{max-width:760px;margin-bottom:1.6rem}
+h1,h2,h3{line-height:1.12;margin:.4rem 0 .8rem;letter-spacing:-.03em}
+h1{font-size:clamp(2.1rem,5vw,3.4rem);font-weight:680}
+h2{font-size:1.55rem;font-weight:650}
+h3{font-size:1.2rem}
+.kicker{font-size:.79rem;font-weight:700;text-transform:uppercase;letter-spacing:.13em;color:var(--green)}
+p{margin:.6rem 0;max-width:78ch}
+small,.note{font-size:.92rem;color:var(--muted)}
+section{background:#fff;border:1px solid var(--rule);border-radius:1rem;padding:1.3rem;margin-top:1.25rem}
+section>*:last-child{margin-bottom:0}
+table{width:100%;font-size:.94rem;border-collapse:collapse;margin:.8rem 0;font-variant-numeric:tabular-nums}
+th,td{text-align:right;border-bottom:1px solid var(--rule);padding:.4rem;line-height:1.35}
+th:first-child,td:first-child{text-align:left;padding-left:.2rem}
+th:last-child,td:last-child{padding-right:.2rem}
+thead{color:var(--muted);font-size:.88rem}
+th{font-weight:650}
+.active{background:#e0f3ea}
+b,.ok{color:var(--green)}.bad{color:var(--amber)}
+label{font-size:.88rem;font-weight:650;color:var(--muted)}
+select{display:block;font:inherit;color:#203841;border:1px solid #a4b4b1;border-radius:.5rem;background:#fff;
+ margin-top:.22rem;padding:.48rem .4rem;width:100%;min-width:0}
+input{accent-color:var(--green)}
+select:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #eca646}
+.grid{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}
+.layout{display:grid;gap:1.2rem;grid-template-columns:1fr 1fr}
+.layout>*{min-width:0}
+.tracks{margin:1.3rem 0}
+.track{height:20px;display:flex;border-radius:4px;overflow:hidden;position:relative;background:#dee4dc}
+.track span{display:block}
+.find{background:#385b70}.teach{background:#be782d}.practice{background:#128172}
+.key{display:inline-block;width:.8rem;height:.8rem;border-radius:3px;margin:0 .2rem 0 .4rem}
+.key:first-child{margin-left:0}
+.track:after{content:"";position:absolute;left:25%;border-left:2px dashed white;height:100%;top:0}
+#outcome{font-weight:650}
+#trace{display:block;width:100%;margin:.45rem 0}
+#step{width:100%;margin:.5rem 0}
+summary{cursor:pointer;font-weight:650;color:var(--green)}
+details{padding:.75rem 0 0}
+.footer{margin-top:1rem;color:var(--muted);font-size:.91rem}
+@media(max-width:750px){.layout{grid-template-columns:1fr}main{padding:1rem .6rem 2.5rem}section{padding:1rem .8rem}.grid{gap:.6rem;grid-template-columns:1fr 1fr}}
+@media(max-width:490px){table,thead{font-size:.78rem}section{padding:.8rem .55rem}th,td{padding:.42rem .12rem}p{font-size:.94rem}td:first-child{overflow-wrap:anywhere} .grid{gap:.45rem}select{padding:.45rem .18rem}label{min-width:0}}
+</style>
+<main>
+<header>
+<div class="kicker">Column 93 · Timing input discovery</div>
+<h1>When are the readers ready?</h1>
+<p>Each scene changes one of 24 bits. If a reader’s answer changes too, the position matters. Waiting until all eight readers find four positions may improve the wiring. Every extra scene spent waiting leaves one less for practice.</p>
+</header>
+<section>
+<h2>Compare stopping rules</h2>
+<div class="grid">
+<label>Architecture<select id="model"><option>Demand</option><option>Direct</option></select></label>
+<label>Layouts<select id="scope"><option value="all">All 24</option><option value="reused">C90 starts</option><option value="fresh">Fresh starts</option><option value="one">Selected layout</option></select></label>
+</div>
+<p class="note" id="explainer"></p>
+<table id="comparison"><thead><tr><th>Rule</th><th>Inputs<br>right</th><th>Solved</th><th>Frozen<br>errors</th><th>Live<br>errors</th></tr></thead><tbody></tbody></table>
+<p id="units" class="note"></p>
+<p>Clock stops after 256 scenes. Ready stops on the last announcement or at 768. Reassigned averages all 11 waits borrowed from other layouts in the same group. Every shift preserves the total wait within each group of 12.</p>
+<details><summary>Inspect the 11 reassignments</summary>
+<table id="shifts"><thead><tr><th>Shift</th><th>Sum of<br>waits</th><th>Solved</th><th>Frozen<br>errors</th><th>Live<br>errors</th></tr></thead><tbody></tbody></table>
+</details>
+<p id="gates"></p>
+</section>
+<section>
+<h2>Follow one layout</h2>
+<div class="grid">
+<label>Layout<select id="seed"></select></label>
+<label>Stopping rule<select id="strategy"></select></label>
+</div>
+<div class="tracks" id="tracks"></div>
+<p class="note"><span class="key find"></span>Discovery <span class="key teach"></span>Sender lessons <span class="key practice"></span>Output practice. The dashed line marks scene 256.</p>
+<p id="trigger"></p>
+<p id="sync" class="note"></p>
+<div class="layout">
+<div>
+<h3>Eight readers</h3>
+<table id="readers"><thead><tr><th>ID</th><th>Ready<br>at</th><th>Filled</th><th>Frozen<br>errors</th><th>Result</th></tr></thead><tbody></tbody></table>
+<p class="note">“Ready at” shows when each reader would announce in the Ready run. Filled counts observed output entries. A solved reader needs the right inputs, all entries filled and every possible answer right.</p>
+</div>
+<div>
+<h3>Frozen errors over time</h3>
+<p id="outcome"></p>
+<svg id="trace" viewBox="0 0 410 175" role="img" aria-label="Frozen errors at measured scenes from 0 to 1024"></svg>
+<label><span id="stepText"></span><input type="range" id="step" min="0" step="1"></label>
+<p id="quality" class="note"></p>
+<p id="live" class="note"></p>
+</div>
+</div>
+<details><summary>Inputs and failure stages</summary>
+<table id="routes"><thead><tr><th>ID</th><th>Needed</th><th>Selected</th><th>Wrong /<br>all</th></tr></thead><tbody></tbody></table>
+<p class="note">Positions start at zero. The last column checks every bit assignment to the union of needed and selected positions. Zero errors with a missing table entry can reflect a correct default.</p>
+<p id="interventions"></p>
+</details>
+<details><summary>Training access and stored tables</summary><p id="cost"></p></details>
+</section>
+<p class="footer">All scores are for clean synthetic one-bit walks. A reader sees its own correctness after each prediction. Demand assumes isolated changes and an XOR of two lower answers. Open probes supply no training signal. All data are local.</p>
+</main>
+<script>
+const study=@DATA@;
+const $=id=>document.getElementById(id), sum=xs=>xs.reduce((a,b)=>a+b,0);
+const fmt=x=>x.toLocaleString("en-US",{maximumFractionDigits:2});
+const seeds=Object.keys(study.layouts), shifts=study.timings.slice(2);
+function options(id,list){$(id).replaceChildren(...list.map(k=>new Option(k,k)))}
+function table(id,rows){
+  const body=$(id).tBodies[0];body.replaceChildren();
+  for(const [values,active] of rows){
+    const row=body.insertRow();
+    if(active)row.className="active";
+    for(const val of values)row.insertCell().textContent=val;
+  }
+}
+options("seed",seeds);options("strategy",study.timings);
+function aggregate(){
+  const arm=$("model").value,scope=$("scope").value;
+  const keys=scope==="all"?seeds:scope==="one"?[$("seed").value]:study.groups[scope];
+  const stats=names=>{
+    const totals=[0,0,0,0,0];
+    for(const k of keys)for(const name of names){
+      const z=study.layouts[k].runs[name],a=z.stats[arm];
+      totals[0]+=z.timing.cut;totals[1]+=a.paths.filter(p=>p.support).length;
+      totals[2]+=a.probes.at(-1).exact;totals[3]+=sum(a.errors);totals[4]+=sum(a.live);
+    }
+    return totals.map(v=>fmt(v/names.length));
+  };
+  $("explainer").textContent=arm==="Demand"?"Demand selects pairs by shared requests. It spends 256 scenes teaching senders before readers learn four-entry tables.":"Direct starts 16-entry reader tables as soon as discovery ends. It shares the same timing and chosen raw inputs.";
+  table("comparison",["Clock","Ready","Reassigned"].map(n=>[[n,...stats(n==="Reassigned"?shifts:[n]).slice(1)],n==="Ready"]));
+  table("shifts",shifts.map(n=>{const s=stats([n]);return [[n.slice(5),s[0],...s.slice(2)],n===$("strategy").value]}));
+  $("units").textContent="Out of "+(8*keys.length)+" readers, "+fmt(4096*keys.length)+" frozen and "+fmt(8192*keys.length)+" live predictions. Fewer errors are better.";
+  const g=study.decision.gates[arm];
+  $("gates").textContent="Timing test across both groups · "+(g.frozen?"passed":"failed")+
+   " for frozen predictions, "+(g.live?"passed":"failed")+" including the live error condition. Ready must solve more readers and make fewer frozen errors than both alternatives in each group. The live test also requires at most Clock’s live errors.";
+}
+function showTick(){
+  const a=study.layouts[$("seed").value].runs[$("strategy").value].stats[$("model").value];
+  const ticks=a.probes,t=ticks[+$("step").value];
+  $("stepText").textContent="After scene "+fmt(t.step)+" of 1,024";
+  $("outcome").textContent=fmt(t.errors)+" / 4,096 frozen errors";
+  $("quality").textContent=t.exact+" solved · "+t.functional+" correct on every assignment · "+t.covered+" fully filled tables";
+  const x=v=>38+356*v/1024,y=v=>145-130*v/4096;
+  let chart='<g font-size="12" fill="#4a6269">';
+  for(const v of [0,2048,4096])chart+='<path d="M38 '+y(v)+'h356" stroke="#d6ddd7"/><text x="34" y="'+(y(v)+4)+'" text-anchor="end">'+fmt(v)+'</text>';
+  for(const v of [0,256,512,768,1024])chart+='<text x="'+x(v)+'" y="165" text-anchor="middle">'+v+'</text>';
+  chart+='</g><polyline points="'+ticks.map(d=>x(d.step)+','+y(d.errors)).join(' ')+'" stroke="#086b60" stroke-width="2" fill="none"/>';
+  for(const d of ticks)chart+='<circle cx="'+x(d.step)+'" cy="'+y(d.errors)+'" r="'+(d===t?6:3)+'" fill="'+(d===t?'#9d500a':'#086b60')+'"/>';
+  $("trace").innerHTML=chart;
+}
+function render(){
+  aggregate();
+  const key=$("seed").value, layout=study.layouts[key], mode=$("strategy").value, arm=$("model").value;
+  const run=layout.runs[mode], score=run.stats[arm],time=run.timing, n=score.costs;
+  document.body.dataset.key=[key,mode,arm].join("/");
+  $("tracks").replaceChildren();
+  for(const name of new Set(["Ready","Clock",mode])){
+    const r=layout.runs[name],cut=r.timing.cut,practice=r.stats[arm].costs.practice;
+    const b=document.createElement("p");b.textContent=name+" · "+cut+" discovery · "+practice+" output practice";
+    const bar=document.createElement("div");bar.className="track";
+    for(const [label,v] of [["find",cut],["teach",1024-cut-practice],["practice",practice]]){
+      const part=document.createElement("span");part.className=label;part.style.width=100*v/1024+"%";bar.append(part);
+    }
+    $("tracks").append(b,bar);
+  }
+  const label=mode==="Ready"?(time.timeout?"Timeout":"All eight announced"):mode==="Clock"?"Fixed boundary":"Time borrowed from layout "+run.source;
+  $("trigger").textContent=label+" at scene "+time.cut+". "+score.probes.at(-1).exact+" solved · "+fmt(sum(score.errors))+" frozen errors · "+fmt(sum(score.live))+" live errors.";
+  const sync=layout.runs.Ready.stats[arm].costs;
+  $("sync").textContent="Ready used "+sync.announce_bits+" announcements, eight go signals and "+fmt(sync.idle)+" reader-scenes of waiting. These account for "+fmt(24*sync.idle)+" raw bit observations within discovery.";
+  const labels={quartet:"Inputs",grouping:"Grouping",tie:"Rule tie",incompatible:"Rule fit",reader:"Vote",evidence:"Gap",solved:"Solved"};
+  table("readers",score.paths.map((p,i)=>[[i,layout.runs.Ready.timing.announced[i]??"—",
+    score.net.seen[i].toString(2).replaceAll("0","").length+" / "+score.net.tables[i].length,score.errors[i],labels[p.reason]],p.exact]));
+  table("routes",score.paths.map((p,i)=>[[i,layout.ref.goals[i].quartet.join(" "),score.net.inputs[i].join(" "),p.errors+" / "+p.domain],p.support]));
+  const swaps=arm==="Demand"?fmt(sum(score.joint))+" / "+fmt(sum(score.conflicts))+" donor conflicts correct before and after a message swap. "+score.lower.right+" / "+score.lower.ring+" selected ring senders correct up to sign.":"Direct has no intermediate messages.";
+  $("interventions").textContent=swaps;
+  $("live").textContent="Live mistakes in successive blocks of 128 scenes · "+score.live.map(fmt).join(" · ");
+  $("cost").textContent=fmt(n.raw_training)+" training bit reads, "+fmt(n.reports)+" correctness reports, "+fmt(n.requests)+" pair requests, "+fmt(n.teacher_bits)+" teaching bits and "+fmt(n.delivered)+" delivered sender outputs. Frozen prediction uses "+n.calls+" table reads, "+n.stored_votes+" table bits and "+n.indices+" connection indices.";
+  $("step").max=score.probes.length-1;$("step").value=$("step").max;showTick();
+}
+for(const name of ["seed","model","strategy"])$(name).addEventListener("change",render);
+$("scope").addEventListener("change",aggregate);
+$("step").addEventListener("input",showTick);
+render();
+</script></html>
