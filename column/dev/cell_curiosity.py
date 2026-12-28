@@ -127,7 +127,9 @@ def experiment(seed, policy, inputs, targets):
             def reveal(side, position):
                 return targets[start+position, side].item()
 
-            steps.append(train_step(groups, inputs[start:start+BATCH], reveal, policy, step))
+            # A schedule can select an existing policy using only the step number.
+            current = policy(step) if callable(policy) else policy
+            steps.append(train_step(groups, inputs[start:start+BATCH], reveal, current, step))
         if step in CHECKS:
             assert all(torch.all(g.counts.sum(dim=(1, 2)) == UNITS*CLASSES+step) for g in groups)
             states[str(step)] = [g.state() for g in groups]
