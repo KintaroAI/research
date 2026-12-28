@@ -329,6 +329,7 @@ Pure CPU, PyTorch. ~5,000 steps/s for instantaneous and streaming.
 | [00086](00086-shared-pairs/README.md) | Can readers build a shared layer from scratch? | Complete · All 48 readers learned from scratch. Demand used eight shared senders in every layout. A different grouping tied on one. Direct used fewer calls and twice as many table entries. |
 | [00088](00088-transfer-pairs/README.md) | Which equally accurate grouping transfers? | Under review |
 | [00091](00091-crossed-pairs/README.md) | Can old readers compute the missing pair messages? | Under review |
+| [00094](00094-asking-once/README.md) | Which ninth report is worth asking for? | Planned · Compare disagreement, fixed and random choices on every disjoint four-row query pool and test. |
 
 ## Repository structure
 
