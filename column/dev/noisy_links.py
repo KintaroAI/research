@@ -20,11 +20,11 @@ REFERENCE = {
 }
 
 
-def observed(seed, layout, hidden, dose):
+def observed(seed, layout, hidden, dose, *, through=base.SORT):
     """The environment draws the target before applying any sensor error."""
     rng = Random(f"C61-observation-{seed}")
     for t, (x, y) in enumerate(base.stream(seed, layout, hidden)):
-        if t < base.SORT:
+        if t < through:
             for i in range(0, base.N, 2):
                 if rng.randrange(8) < dose:
                     x[layout[i]] ^= 1
@@ -55,13 +55,13 @@ def is_rescue(j, adjusted, raw):
             and max(raw["ranks"][strong::2]) <= 4)
 
 
-def trial(args):
+def trial(args, *, through=base.SORT):
     seed, mode, feedback, dose = args
     key = f"{seed}-{mode}-{feedback}-{dose}"
     hidden = mode == "hidden"
     cfg = c34.setup(seed)
     layout = cfg["layout"]
-    rows = list(observed(seed, layout, hidden, dose))
+    rows = list(observed(seed, layout, hidden, dose, through=through))
     arms, costs = {}, {}
     # C34 handles the correctness bit. The loop has no source roles or sensor mask.
     config = {k: cfg[k] for k in ("flips", "fixed", "permutation")}
@@ -99,14 +99,14 @@ def trial(args):
     return key, summary, evidence, costs
 
 
-def decision(cases):
+def decision(cases, *, seeds=SEEDS):
     """Apply the prespecified test only to visible quarter-noise cases."""
     primary = {(seed, f): cases[f"{seed}-visible-{f}-{PRIMARY}"]
-               for seed in SEEDS for f in ("clean", "flips")}
+               for seed in seeds for f in ("clean", "flips")}
     gates = {a: all(case["checks"][a][k] for case in primary.values()
                     for k in ("stream", "strict", "fair")) for a in base.ARMS[1:]}
     diffs = []
-    saved = {str(s): 0 for s in SEEDS}
+    saved = {str(s): 0 for s in seeds}
     live, fair = [0, 0], [0, 0]
     for (seed, _), case in primary.items():
         kept = []

@@ -18,12 +18,13 @@ streams and seven of eight first wins came later. Keep ordinary
 voting. Pause the admission and voting comparisons. [Inspect the
 delays](/home/user/data/research/column/exp_00062/001_votes/comparison.html).
 
-[C61](column/00061-noisy-links/README.md) protected a
-weak input by ranking within inferred activity groups. At 25%
-discovery noise it kept 61/64 useful pairs versus 0/64 for Raw.
-**Next wiring test** · Keep the noise through scene 384. Reuse
-[the exact wiring](/home/user/data/research/column/exp_00061/001_noisy_links/comparison.html)
-and test whether the advantage survives without clean practice.
+[C63](column/00063-noisy-practice/README.md) kept the
+[C61](column/00061-noisy-links/README.md) advantage with 25%
+observation noise until separation. Adjusted made 1,620 live
+errors versus 5,192 for Raw per 24,576. Three displaced leaders
+never got another check. **Next wiring test** · Compare longest
+wait and fewest lifetime checks at the same cost. [Inspect the
+three losses](/home/user/data/research/column/exp_00063/003_noisy_practice/comparison.html).
 [Shakespeare parent messages](DECISIONS.md#pause-shakespeare-parent-messages)
 remain paused.
 
@@ -193,7 +194,10 @@ reduced the list to four. Both rankings still kept all useful inputs.
 [C61](column/00061-noisy-links/README.md) flipped one input
 and its copy together during discovery. At 25% Adjusted cut live
 errors from 3,552 to 348 with equal pair checks. Raw won live with
-hidden inputs. Test longer exposure before generalizing.
+hidden inputs. [C63](column/00063-noisy-practice/README.md)
+removed clean practice before separation. Adjusted retained its
+visible advantage on all six seeds. Check how long a displaced
+leader has to wait for another chance.
 
 Use the simpler **Reserve** rule from [C31](column/00031-repeated-patches/README.md). A leader and a
 rotating challenger preserve slow votes but react quickly to contradictions. Add the background comparison

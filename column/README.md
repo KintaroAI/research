@@ -1,6 +1,6 @@
 # column
 
-**Current · 2026-12-28** · [c/00062](00062-vote-age/README.md) · Complete. Requiring 64 trials before a candidate could win cut reversals from eight to one on fresh streams. Seven of eight first wins came later. Both streams lost transfer answers.
+**Current · 2026-12-28** · [c/00063](00063-noisy-practice/README.md) · Complete. Without clean practice before copies separated, Adjusted still beat Raw. Live errors rose from 802 to 1,620 versus 5,192 for Raw per 24,576 answers.
 Self-organizing competitive categorization cell — a cortical minicolumn model.
 
 ## What
@@ -303,6 +303,7 @@ Pure CPU, PyTorch. ~5,000 steps/s for instantaneous and streaming.
 | [00060](00060-early-admission/README.md) | Can four slots discover the useful operations sooner? | Complete · With the same 39 replacements Early admitted targets sooner. At 640 it held all 16 and selected 14. Only one of four streams gained at 256. Both schedules solved all 6,144 final transfers. |
 | [00061](00061-noisy-links/README.md) | Does background correction protect weak inputs when rhythm decoys compete for four places? | Complete · Rank senders within activity groups. After noise ended and copies diverged, 348 live and 204 final fair errors versus 3,552 and 5,435 for pooled association per 16,384 answers. Raw won live when the target was hidden. |
 | [00062](00062-vote-age/README.md) | Should a candidate need 64 observations before it can win? | Complete · Requiring 64 trials improved credited transfer on all four earlier histories and hurt both fresh histories. Seven of eight first wins came later despite fewer reversals. Keep ordinary voting. |
+| [00063](00063-noisy-practice/README.md) | Do protected links help without clean practice before copies separate? | Complete · Extend observation noise through 384. Adjusted won against Raw on all six seeds. Three correct pairs lost the lead after corrupted reports and received no further checks for 83 to 136 scenes. |
 
 ## Repository structure
 

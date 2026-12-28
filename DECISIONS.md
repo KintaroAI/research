@@ -524,3 +524,12 @@ period. Credited transfer rose on all four previous histories,
 then fell on both fresh ones. The cost came from late first wins.
 Pause this direction until a task justifies paying for fewer
 reversals at the expense of early discovery.
+
+## Keep corrected wiring when noise lasts until separation
+
+**28 December 2026.** [C63](column/00063-noisy-practice/README.md)
+extended noise through 384 without changing the wiring. Adjusted
+still beat Raw in every visible setting on live and final tests.
+Keep measuring the hidden control because shared activity carries
+useful information there. Investigate whether the pair check policy
+can recover displaced leaders before spending more checks.

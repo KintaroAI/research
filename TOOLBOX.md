@@ -198,6 +198,14 @@ out of 16,384 with the same two pair checks and no fallback.
 Raw won live with hidden originals or 50% observation flips.
 [Inspect the competing inputs](/home/user/data/research/column/exp_00061/001_noisy_links/comparison.html).
 
+**Hold wiring fixed while changing practice** [C63]. Keep 25%
+observation noise through scene 384. Remove it as copies separate.
+Adjusted made 1,620 live errors versus 802 with 256 clean scenes
+and 5,192 for Raw under either duration. Raw had discarded every
+affected input. Adjusted still led Raw on final independent tests
+by 794 to 8,071 errors out of 24,576. With hidden targets the
+rhythm itself was useful and Raw won live.
+
 ### Map quality and drift checks
 
 Track how many nearest neighbors survive between snapshots. Separately test position, channel and color
@@ -640,8 +648,16 @@ Open and Wide on live and independent final tests in each of
 four seeds with both report schedules. Final fair errors were
 204 versus 5,435 for Raw and 5,092 for Shuffled out of 16,384.
 All 204 came from the three lists missing the useful pair.
-Wide spent 3.6 times the pair calls. Check whether the gain
-requires clean practice before identical copies diverge.
+Wide spent 3.6 times the pair calls.
+
+**Check whether losers can compete again** [C63]. With observation
+errors until separation, the adjusted list contained both originals
+in 88 of 96 cases. The true pair took the lead in all 88. Three
+lost it after corrupted reports and received no more checks for
+83 to 136 scenes. They account for 190 of 794 final fair errors.
+Choosing the least used pair can exclude a former leader for
+a long time. Compare time since last check at the same cost.
+[Inspect the traces](/home/user/data/research/column/exp_00063/003_noisy_practice/comparison.html).
 
 Measure time to find the cue, time to find its inputs and errors while searching separately [C26] [C27].
 Giving the most accurate challengers extra turns increased visible errors from 628 to 900 [C28].
@@ -2120,7 +2136,7 @@ The [reusable predictors plan](REUSABLE_PREDICTORS.md) sets the order and descri
 3. [Learned connections](REUSABLE_PREDICTORS.md#3-learned-connections) combine the [rotating challenger](#slow-votes-and-fast-warnings)
    and [background comparison](#rejecting-links-explained-by-shared-activity). At 25% discovery noise
    this rescued useful inputs and improved prediction [C31] [S33] [C32] [C34] [C61].
-   Test whether removing the clean practice interval preserves that gain.
+   The gain persisted without clean practice [C63]. Test rechecking displaced leaders.
 4. [Recursive composition](REUSABLE_PREDICTORS.md#4-recursive-composition) tests whether learned operations
    can solve unfamiliar combinations while their weights stay frozen [C6] [C7] [C33]. Selection passed with either
    candidate first [C35]. Discovery passed under balanced and random sampling [C36] [C37].
@@ -2173,14 +2189,14 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-28 the toolbox links all **689 numbered reports**. The 144 recent records include replications,
+As of 2026-12-28 the toolbox links all **690 numbered reports**. The 145 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
 | Series | Reports | December 27–28 additions | Numbering |
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
-| Columns | 62 | [C17]–[C62] | Includes the earlier [C1]–[C16] baselines |
+| Columns | 63 | [C17]–[C63] | Includes the earlier [C1]–[C16] baselines |
 | LLM fundamentals | 109 | [F22]–[F108] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 484 | [V482]–[V485] | Skips 00048 |
 
@@ -2287,6 +2303,7 @@ Run `./research check` after editing.
 [C60]: column/00060-early-admission/README.md
 [C61]: column/00061-noisy-links/README.md
 [C62]: column/00062-vote-age/README.md
+[C63]: column/00063-noisy-practice/README.md
 
 [F1]: llm-fundamentals/00001-karpathy-gpt-local/README.md
 [F2]: llm-fundamentals/00002-llama2c-shakespeare/README.md

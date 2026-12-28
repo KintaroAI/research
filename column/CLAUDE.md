@@ -1,6 +1,6 @@
 # Column
 
-Latest check (2026-12-28) · c/00062 · Complete. Requiring 64 trials before a candidate could win cut reversals from eight to one on fresh streams. Seven of eight first wins came later. Both streams lost transfer answers.
+Latest check (2026-12-28) · c/00063 · Complete. Without clean practice before copies separated, Adjusted still beat Raw. Live errors rose from 802 to 1,620 versus 5,192 for Raw per 24,576 answers.
 Self-organizing competitive categorization cell — a cortical minicolumn model.
 
 ## Repository Structure
@@ -19,7 +19,7 @@ make test               # legacy import smoke test only, see below
 ```
 
 The legacy `dev/Makefile` flattens its Python assertions into a comment.
-For C32 through C62 run `make test verify` in the experiment directory. The
+For C32 through C63 run `make test verify` in the experiment directory. The
 dedicated tests and archive checks run independently of the legacy recipe.
 
 ## Conventions

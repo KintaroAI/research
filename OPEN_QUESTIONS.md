@@ -89,9 +89,12 @@ Both rankings made the same 105 recovery errors.
 **Answered for transient noise on 28 December.** [C61](column/00061-noisy-links/README.md)
 kept both originals on 61/64 lists versus none for Raw at 25%
 discovery noise. Visible live errors fell from 3,552 to 348.
-Raw won when targets were hidden or flips reached 50%. Is the
-256-scene clean interval necessary? Keep the wiring fixed and
-continue the noise until copies diverge.
+Raw won when targets were hidden or flips reached 50%. [C63](column/00063-noisy-practice/README.md)
+removed clean practice before separation. The advantage over Raw
+survived on four earlier and two fresh seeds. Three correct pairs
+lost the lead after bad reports and never got another check. Can
+prioritizing time since the last check restore access and improve
+predictions compared with choosing by lifetime count?
 
 [Learned connections protocol](REUSABLE_PREDICTORS.md#3-learned-connections)
 
