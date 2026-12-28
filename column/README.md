@@ -285,6 +285,7 @@ Pure CPU, PyTorch. ~5,000 steps/s for instantaneous and streaming.
 | [00042](00042-learned-cuts/README.md) | Can recurring pieces reveal where to split the raw moves? | Complete · Reused two C41 streams. Learned all five cuts on 2,141/2,147 first-seen ambiguous paths versus 187 for Uniform. At 256 trials per cue the learners recovered 12/12 versus 7/12 effects. Both solved 4,608/4,608 transfers. |
 | [00043](00043-unknown-count/README.md) | Can the parser infer both count and boundaries from the raw moves? | Complete · Two C42 streams, 1,280 trials per cue. Infer got 1,756/2,205 fresh counts and 1,369 exact splits versus 753 and 77 for Blind. Infer solved 12/12 effects at 256, 11 at 640 and 12 at the end. Transfers were 4,608 versus 1,536. |
 | [00044](00044-variable-count/README.md) | Can the parser distinguish five, six and seven groups at identical lengths? | Complete · Two seeds, 1,278 trials each. Infer recovered 2,458/2,556 counts. Infer and Known both solved all 4,608 standard transfers versus 1,536 for Blind. On frozen substitutions they scored 2,294, 2,304 and 349 respectively out of 2,304. |
+| [00045](00045-matched-moves/README.md) | Can the frozen parser use order when both move totals agree? | Planned · Unseen strings matched by move totals with different true counts. |
 
 ## Repository structure
 
