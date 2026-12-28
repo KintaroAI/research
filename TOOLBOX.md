@@ -2385,6 +2385,20 @@ No j/q map was learned. This test supplied the onset and froze
 the underlying learner.
 [Compare the four checks](/home/user/data/research/llm-fundamentals/exp_00120/001_residual/comparison.html).
 
+**Once two copies exist, give real practice to the better
+predictor** [F121]. After mapping r/s, mix 2,048 reversals
+among 8,192 passages. Score with the same two-copy mixture.
+Update whoever predicted all 128 targets better. Despite
+over 3,000 switches, assignments matched the source after
+passage 88 or 167. Neither reversal specialist received an
+update on 4,096 regular returns. Reversal loss held to five
+decimals. Training the second copy when the first did poorly
+also caught every reversal. It beat lagging those decisions
+but sent 27–28 difficult regular passages to the second copy
+on return, losing 0.119–0.155 bits per character. One copy
+lost 1.18–1.26. The split was supplied and the changes large.
+[See the assignments](/home/user/data/research/llm-fundamentals/exp_00121/001_teach/comparison.html).
+
 ### Starting a second learner from a moving average
 
 While one model learns, keep an exponential average of its weights. At the first confirmed input change,
@@ -2861,7 +2875,7 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-28 the toolbox links all **742 numbered reports**. The 197 recent records include replications,
+As of 2026-12-28 the toolbox links all **743 numbered reports**. The 198 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
@@ -2869,7 +2883,7 @@ used open tests and left the closed exam sealed.
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
 | Columns | 103 | [C17]–[C103] | Includes the earlier [C1]–[C16] baselines |
-| LLM fundamentals | 121 | [F22]–[F120] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
+| LLM fundamentals | 122 | [F22]–[F121] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 484 | [V482]–[V485] | Skips 00048 |
 
 A link under *Related* points to a variant, baseline, diagnostic or implementation in the same family. Some earlier
@@ -3138,6 +3152,7 @@ Run `./research check` after editing.
 [F118]: llm-fundamentals/00118-frozen-alarms/README.md
 [F119]: llm-fundamentals/00119-own-progress/README.md
 [F120]: llm-fundamentals/00120-map-residual/README.md
+[F121]: llm-fundamentals/00121-teach-residual/README.md
 
 [V1]: visual-motor-agent/00001-pixel-agent-and-babbling/README.md
 [V2]: visual-motor-agent/00002-acting-without-reward/README.md

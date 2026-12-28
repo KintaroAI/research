@@ -217,11 +217,13 @@
       "shared spelling",
       "two readings",
       "map residual",
-      "partial repair"
+      "partial repair",
+      "residual practice",
+      "hard passages"
     ],
-    "inputs": "A parent Transformer, a supplied training assignment and matched incoming text. For letter translation use space and a–z with a tied embedding. Record maps at 128, 144 and 160 and recent pre-update losses. F117 fits the F99 map on a temporary copy after the F113 alarm, while ordinary updates continue. F120 uses 256 preceding ordinary losses and 256 fresh confirmation passages after fitting the map.",
-    "outputs": "A branch with low-rank corrections or a full copy, plus storage cost. A stable spelling map can become 27 indices with optional private biases and normalization values. F117 replaces the temporary copy by a second reading of the moving model after 160 passages. Test whether an improved reading brings the remaining loss close to the earlier baseline.",
-    "evidence": "F27 needed 28.5% extra weights for the one passing low-rank path. F97 learned i/o but passed one order. F99 locked all six maps correctly. The lock with 3,072 private parameters met both acquisition margins on four swaps. F117 learned all four i/o maps. Final H improved 0.02331–0.03406 and Hio 0.04148–0.05815 bits per character versus two learners. The duplicate without a map lost over 0.55 on final Hio. F120 accepted all 48 exact swaps and caught all 16 partial changes. Checking gain alone accepted the partial changes. A fixed 0.03 allowance matched adding two standard errors.",
+    "inputs": "A parent Transformer, a supplied training assignment and matched incoming text. For letter translation use space and a–z with a tied embedding. Record maps at 128, 144 and 160 and recent pre-update losses. F117 fits the F99 map on a temporary copy after the F113 alarm, while ordinary updates continue. F120 uses 256 preceding ordinary losses and 256 fresh confirmation passages after fitting the map. F121 keeps a partial map and compares two initially identical readers on each real passage.",
+    "outputs": "A branch with low-rank corrections or a full copy, plus storage cost. A stable spelling map can become 27 indices with optional private biases and normalization values. F117 replaces the temporary copy by a second reading of the moving model after 160 passages. Test whether an improved reading brings the remaining loss close to the earlier baseline. Train the more accurate one after the passage or give the second copy high-loss cases from the first.",
+    "evidence": "F27 needed 28.5% extra weights for the one passing low-rank path. F97 learned i/o but passed one order. F99 locked all six maps correctly. The lock with 3,072 private parameters met both acquisition margins on four swaps. F117 learned all four i/o maps. Final H improved 0.02331–0.03406 and Hio 0.04148–0.05815 bits per character versus two learners. The duplicate without a map lost over 0.55 on final Hio. F120 accepted all 48 exact swaps and caught all 16 partial changes. Checking gain alone accepted the partial changes. A fixed 0.03 allowance matched adding two standard errors. F121 found all 2,048 reversals either way. Winner held reversal loss to five decimals during 4,096 regular returns. Hard beat a delayed control but sent 27–28 further updates to its specialist.",
     "limits": "F99 used one seed, frozen originals, a supplied assignment and 512 updates. Count the initial map, rate trials and full working copies separately from final private storage. F117 still predicts twice, with four frozen originals available and a temporary body and map during discovery.",
     "code": [
       "llm-fundamentals/dev/private_path.py:fork",
@@ -240,14 +242,19 @@
       "llm-fundamentals/dev/map_residual.py:candidate",
       "llm-fundamentals/dev/map_residual.py:decide",
       "llm-fundamentals/dev/map_residual.py:grade",
-      "llm-fundamentals/dev/map_residual.py:trial"
+      "llm-fundamentals/dev/map_residual.py:trial",
+      "llm-fundamentals/dev/teach_residual.py:choose",
+      "llm-fundamentals/dev/teach_residual.py:step",
+      "llm-fundamentals/dev/teach_residual.py:run",
+      "llm-fundamentals/dev/teach_score.py:gates"
     ],
     "negative": {
       "F27": "No tested private path met both quality limits inside the 10% weight budget.",
       "F97": "Only full matched the targets on reversed words. Frozen originals guaranteed the four long retention checks.",
       "F99": "Only Full passed on plain text. With private vectors the mean cost on the first ordinary story exceeded 0.03 on all four swaps. Full also missed that access limit.",
       "F117": "One middle Hio gain over Frozen was 0.02670, below 0.03. Frozen won during exchange. Raw weights still forgot. The pair is invariant to a learned swap by construction.",
-      "F120": "Rejecting partial maps entirely gave up 1.05974 bits per character despite 1.32454 still unexplained. No j/q exchange was learned. F120 supplied the onset, froze the body and tested widely separated costs."
+      "F120": "Rejecting partial maps entirely gave up 1.05974 bits per character despite 1.32454 still unexplained. No j/q exchange was learned. F120 supplied the onset, froze the body and tested widely separated costs.",
+      "F121": "Hard missed the retention limit by losing 0.119–0.155 bits per character. Single lost 1.18–1.26. This was an obvious exception with a supplied branch point."
     },
     "related": {
       "private-parameter-vectors-and-a-limited-optimizer-cache": "Compare private vectors with low-rank corrections.",
@@ -256,7 +263,7 @@
       "frozen-returns-and-relearning-curves": "Compare brief returns with long probes when both original predictors stay available.",
       "weighting-forecasts-by-past-errors": "Measure the short-return cost of carried probabilities."
     },
-    "next": "Keep the useful map and test directing additional practice toward the remaining unpredictable passages."
+    "next": "Can comparing real predictions allocate updates on natural interleaved texts and recognize when a split helps?"
   },
   "private-parameter-vectors-and-a-limited-optimizer-cache": {
     "aliases": [
@@ -1029,7 +1036,7 @@
       "training-the-best-predictor": "Compare the prefix winner with assignment after observing the entire excerpt. F107 retains the first 32 targets for competition and tests which predictors receive an update.",
       "weighting-forecasts-by-past-errors": "F112 Adaptive protects a fixed original with an extra forward pass."
     },
-    "next": "Keep the useful map and test directing additional practice toward the remaining unpredictable passages."
+    "next": "Can comparing real predictions allocate updates on natural interleaved texts and recognize when a split helps?"
   },
   "restoring-a-saved-pair": {
     "aliases": [

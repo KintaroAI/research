@@ -964,3 +964,12 @@ the extension would have guessed right. Local made fewer live
 mistakes everywhere. The frozen advantage at 640 failed to
 repeat. Keep Direct and measure how much time is lost when
 one reader delays the whole group.
+
+## Separate surprise from who should get practice
+
+**28 December 2026.** [F121](llm-fundamentals/00121-teach-residual/README.md)
+found that a fixed surprise threshold sent 27 or 28 further
+ordinary updates to a reversal specialist, enough for losses
+of 0.119–0.155 bits per character. Winner sent none. Keep
+competition as the first control on real writing styles.
+This result supplied the split and used a sharp exception.

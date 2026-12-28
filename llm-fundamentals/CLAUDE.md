@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest (2026-12-28) · F00120 · A residual loss check accepted all 48 clean swaps and rejected all 16 partial repairs as incomplete. A fixed threshold tied. Declining them entirely sacrificed 1.06 bits per character. F119 is running. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest (2026-12-28) · F00121 · Giving the better predictor the update separated 2,048 interleaved reversals exactly after a short start. Chasing high error sent 27–28 difficult normal passages to the specialist on return, costing 0.119–0.155 bits per character. F119 is running. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 

@@ -74,6 +74,11 @@ partial repair on frozen models, but rejecting them entirely
 gave up an improvement of 1.06 bits per character. Can we
 keep the map and specialize another learner on the remaining
 difficulty? Test decisions under less extreme changes too.
+[F121](llm-fundamentals/00121-teach-residual/README.md) found that
+Winner preserved every reversal after 4,096 normal returns.
+High error on one copy also singled out difficult ordinary
+passages and missed the retention limit. Will two copies still
+divide unaltered writing styles without labels?
 
 **Detecting an unfamiliar change.** [F118](llm-fundamentals/00118-frozen-alarms/README.md)
 detected all 96 change positions with two signals from one

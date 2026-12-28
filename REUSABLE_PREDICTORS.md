@@ -12,14 +12,15 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-[F120](llm-fundamentals/00120-map-residual/README.md) found
-all 16 partial repairs and accepted all 48 exact swaps. A
-letter map still helped by 1.06 bits per character on partial
-changes. Test keeping it and teaching a second learner on the
-remaining hard passages. The onset was supplied.
-[Compare the decisions](/home/user/data/research/llm-fundamentals/exp_00120/001_residual/comparison.html).
+[F121](llm-fundamentals/00121-teach-residual/README.md) kept
+[F120's partial spelling repair](llm-fundamentals/00120-map-residual/README.md)
+and trained the better of two copies after each passage.
+Winner separated all 2,048 reversals. On return, assigning
+by high error instead sent 27–28 regular updates to the
+specialist, costing 0.119–0.155 bits per character. Test
+unaltered Shakespeare and stories on the same schedule.
+[Watch the assignments](/home/user/data/research/llm-fundamentals/exp_00121/001_teach/comparison.html).
 
-[C102](column/00102-rival-messages/README.md) challenged
 [C97](column/00097-distracting-wires/README.md) with another
 task providing two valid groupings. Testing our own answer
 raised recovery from 457/960 to 960/960. Walks still made 53
