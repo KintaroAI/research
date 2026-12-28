@@ -11,6 +11,10 @@ import numpy as np
 SUMMARY = '808e2eaf39185682822e864de251bfd0be9c48eb609c9b04dc6c0f525aee8ebd'
 MATERIAL = '8fb243f1e6090cab69cca01cb44f7fcba9c0acc1a181c2cec7f91aecd85a52bf'
 PROBES = '9c4c70cfe9702aa8fe3ac9522ca193ddbf8f4a72d788fb87ac4d4d2b61c533c4'
+# F135's repeat added tests and corrected its audit windows only. Pin both
+# revisions and require identical input, assignment, forecast and summary hashes.
+SOURCES = {'af3386be2b608c54906a0c7a697d44ad34e59fec',
+           'c2856b844f5d13e2e2361cdcd8b372b71b9fdd6d'}
 LOG = math.log(2)
 METHODS = ('Always','Never','Blind','Rouse')
 
@@ -39,7 +43,7 @@ def check(x,y,label):
         assert type(x) is type(y) and x==y,(label,x,y)
 
 
-def read_trial(root, i, old, material):
+def read_trial(root, i, old, material, versions):
     path = root/f'{i:02}'
     with np.load(path/'data.npz') as z:
         train, probes = z['Fresh'],z['tests']
@@ -51,7 +55,8 @@ def read_trial(root, i, old, material):
     ref = case['arms']['Twice']
     folder = path/f'0{case["seed"]-2700}'/'Fresh'/'Twice'
     state = json.loads((folder/'state.json').read_bytes())
-    assert state['source']=='af3386be2b608c54906a0c7a697d44ad34e59fec'
+    assert state['source'] in SOURCES
+    versions.add(state['source'])
     with np.load(folder/'trace.npz') as z:
         raw, decisions = z['online'],z['updates']
     test = np.load(folder/'test_16384.npy')
@@ -124,17 +129,18 @@ def verify(prior,out):
     for key,x in data.items():
         assert x.shape==(12,1012) and x.dtype==(np.bool_ if key=='called' else np.float64)
     material = sha256()
-    cases = {}
+    cases, versions = {}, set()
     for i in range(12):
         name = f'{i:02}'
-        cases[name],series = replay(*read_trial(prior,i,old,material))
+        cases[name],series = replay(*read_trial(prior,i,old,material,versions))
         for k,v in series.items():
             if k=='called':
                 np.testing.assert_array_equal(data[k][i],v)
             else:
                 np.testing.assert_allclose(data[k][i],v,rtol=0,atol=1e-11)
         print(name,'verified 1024 historical wins, threshold, 1012 invitations, scores and costs')
-    assert material.hexdigest()==MATERIAL
+    assert len(versions)==1 and material.hexdigest()==MATERIAL
+    print('Pinned F135 source and arrays',next(iter(versions)),MATERIAL)
     totals = {k:sum(c['gates'][k] for c in cases.values()) for k in ('story','play','cost','passed')}
     actual = json.loads((out/'summary.json').read_bytes())
     check(actual,dict(cases=cases,counts=totals,passed=totals['passed']==12),'summary')
