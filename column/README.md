@@ -287,6 +287,7 @@ Pure CPU, PyTorch. ~5,000 steps/s for instantaneous and streaming.
 | [00044](00044-variable-count/README.md) | Can the parser distinguish five, six and seven groups at identical lengths? | Complete · Two seeds, 1,278 trials each. Infer recovered 2,458/2,556 counts. Infer and Known both solved all 4,608 standard transfers versus 1,536 for Blind. On frozen substitutions they scored 2,294, 2,304 and 349 respectively out of 2,304. |
 | [00045](00045-matched-moves/README.md) | Can the frozen parser use order when both move totals agree? | Complete · C44 frozen, two seeds. Infer got 1,721/1,724 splits right on 1,197 distinct unseen strings. Balanced substitution accuracy reached 99.77% versus 23.98% with random grouping and the same operations. |
 | [00046](00046-split-effects/README.md) | When do alternate groupings change the result? | Complete · C44 frozen, two seeds. Best solved all 32,859 fresh edits per seed. Mean solved 32,859 and 31,937, including 26 shifted intervals with equivalent effects on seed 1. Improvement on both seeds remains unconfirmed. |
+| [00047](00047-ambiguous-context/README.md) | Can a preceding cue resolve identical moves with two legal readings? | Planned · Measure the limit first, then learn from edit feedback. |
 
 ## Repository structure
 
