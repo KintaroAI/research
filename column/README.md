@@ -325,6 +325,7 @@ Pure CPU, PyTorch. ~5,000 steps/s for instantaneous and streaming.
 | [00082](00082-ambiguous-feedback/README.md) | Can two senders relearn at the same time? | Complete · Relay recovered 192/192 changed rules, with 59,220 live mistakes versus 50,764 for direct supervision. Adjacent changes needed selective corrections. Opposite changes needed selective restarts. |
 | [00083](00083-learning-from-anchors/README.md) | Can one labeled cell teach its neighbors? | Complete · Both placements learned 32/32 lower rules with 24 using upper reports alone. Both anchors in one cycle gave 16/32. Direct supervision of all eight was faster and cheaper overall. |
 | [00084](00084-relative-messages/README.md) | Can temporal changes replace every lower label? | Complete · On a single-bit walk Change learned 32/32 relative rules with no direct lower feedback. Ordinary got 23, shuffled zero. A final sign exchange eliminated 8,192 upper errors. |
+| [00086](00086-shared-pairs/README.md) | Can readers build a shared layer from scratch? | Planned · Compare demand, shuffled counts, private predictions and direct tables on four C84 and two fresh walks. |
 
 ## Repository structure
 
