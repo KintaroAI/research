@@ -300,6 +300,7 @@ Pure CPU, PyTorch. ~5,000 steps/s for instantaneous and streaming.
 | [00057](00057-practice-frequency/README.md) | Can correcting for uneven practice save a learned pattern? | Complete · A local correction restored 339 of 607 lost answers and kept 1,574 of 1,652 new pair successes in seed 42 Warmup. Seed 43 Warmup lost five correct pairs. Only Shared passed all network criteria. |
 | [00058](00058-live-practice/README.md) | Do better votes help the cells choose practice? | Complete · Crossed four practice rules and two readouts on seeds 44 and 45. Periodic got 495 and 104 more pairs right than Random at 64 with original votes. Random led by 30 and 44 at 4,096 and had lower Brier throughout those comparisons. |
 | [00059](00059-practice-timing/README.md) | Does an early lead survive a switch to random practice? | Complete · Early led Random by 660 and four correct pairs at 256, trailed by three and four at 4,096. Most early wins became shared successes. Early beat Late on final accuracy. Brier split. |
+| [00061](00061-noisy-links/README.md) | Does background correction protect weak inputs when rhythm decoys compete for four places? | Planned · Test discovery noise shared by each weakened input and its copy. |
 
 ## Repository structure
 
