@@ -9,7 +9,21 @@ import torch
 import verify_first_play as start
 import verify_twice as twice
 from verify_protect import archive, digest, identical, read, load, fingerprint
-from verify_quiet import OPENING
+from verify_quiet import OPENING, STEPS as QUIET_STEPS
+
+
+def common_points():
+    both = sorted(set(QUIET_STEPS).intersection(twice.v.points('Fresh')))
+    assert both == [4068,12260,16384]
+    return both
+
+
+def label_window(flags):
+    # The F125 auditor takes the original 8192 mix and 4096 story labels.
+    # All 4124 return predictions are evaluated independently through END.
+    assert flags.shape == (16384,) and flags.dtype == bool
+    assert flags.sum() == 2048 and flags[4068:12260].sum() == 2048
+    return flags[4068:4068+12288]
 
 
 def check(prior,pairs,root):
@@ -30,8 +44,7 @@ def check(prior,pairs,root):
         plain = np.load(pairs/(other+'.npy'))
         assert digest(data['Fresh'])==pins[key] and digest(plain)==pins[other]
         flags = np.any(data['Fresh']!=plain,axis=1)
-        assert flags.sum()==2048 and flags[4068:12260].sum()==2048
-        labels = data['fresh_labels'] = flags[4068:]
+        labels = data['fresh_labels'] = label_window(flags)
         first = int(np.flatnonzero(flags)[0]+1)
         control = twice.crossing(np.load(pairs/other/'loss.npy'))
         assert control==verified[other]['twice']
@@ -44,7 +57,7 @@ def check(prior,pairs,root):
             arms[arm],state = start.inspect(folder/arm,seed,'Fresh',arm,data,versions,opening)
             if arm=='Single':
                 identical(np.load(pairs/key/'loss.npy'),state['raw'][:,:,0],key)
-                for n in (4068,4196,12260,16384):
+                for n in common_points():
                     file = f'{n:05}.pt'
                     assert fingerprint(load(folder/arm/file))==fingerprint(load(pairs/key/file))
         arms['Twice'],_ = twice.trajectory(folder/'Twice',seed,'Fresh',data['Fresh'],

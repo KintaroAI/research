@@ -4,6 +4,19 @@ from arrivals_score import classify
 
 
 class Cases(unittest.TestCase):
+    def test_audit_windows(self):
+        import numpy as np
+        import verify_arrivals as v
+        self.assertEqual(v.common_points(), [4068,12260,16384])
+        flags = np.zeros(16384, bool)
+        flags[12260-2048:12260] = True
+        q = v.twice.v.periods('Fresh', v.label_window(flags))
+        self.assertEqual(len(q['play']), 2048)
+        self.assertEqual(len(q['return']), 4124)
+        self.assertEqual(q['return'][-1], 16383)
+        flags[-1], flags[12259] = True, False
+        self.assertRaises(AssertionError, v.label_window, flags)
+
     def test_all_pairs(self):
         self.assertEqual([identity(t)[1] for t in range(12)],['02','03']*6)
         self.assertEqual(len({identity(t)[0] for t in range(12)}),12)
