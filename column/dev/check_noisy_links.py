@@ -55,7 +55,7 @@ def check_links(cfg, scores, arm, j, rec, report, hidden):
     assert expected == rec["links"][j]
 
 
-def check_case(args, *, through=128):
+def check_case(args, *, through=128, challenger=None):
     key, e, report = args
     seed, visibility, condition, dose = key.split("-")
     hidden = visibility == "hidden"
@@ -79,7 +79,8 @@ def check_case(args, *, through=128):
         for j in range(8):
             check_links(cfg, scores, arm, j, rec, report, hidden)
             assert len(rec["trace"][j]) == 640
-            result, calls = audit.audit_receiver(rec, stats, rows, j, noise[j], layout, width, hidden)
+            result, calls = audit.audit_receiver(
+                rec, stats, rows, j, noise[j], layout, width, hidden, challenger=challenger)
             votes.append(result)
             messages += calls
         assert messages == stats["messages"] == (36864 if width == 28 else 10240)

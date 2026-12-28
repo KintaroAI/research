@@ -67,7 +67,7 @@ def check_totals(block, samples):
     assert block == dict(n=len(samples), **{k: sum(row[i] for row in samples) for i, k in enumerate(keys)})
 
 
-def audit_receiver(rec, stats, rows, j, noise, order, width, hidden):
+def audit_receiver(rec, stats, rows, j, noise, order, width, hidden, *, challenger=None):
     # Rebuild via signed margins and explicit loss per Boolean function.
     active = list(range(276))
     seen = [0]*276
@@ -102,8 +102,11 @@ def audit_receiver(rec, stats, rows, j, noise, order, width, hidden):
         row = rows[t]
         candidates, *details = rec['trace'][j][t]
         n = width if t < 128 else 2
-        others = [i for i in active if i != leader]
-        assert candidates == [leader] + sorted(others, key=seen.__getitem__)[:n-1]
+        if challenger is not None and t >= 128:
+            assert candidates == [leader, challenger(j, t, active, leader, seen)]
+        else:
+            others = [i for i in active if i != leader]
+            assert candidates == [leader] + sorted(others, key=seen.__getitem__)[:n-1]
         assert details == state[1:]
         outcomes.append(score(state, row, j))
         checks += n

@@ -55,7 +55,7 @@ def is_rescue(j, adjusted, raw):
             and max(raw["ranks"][strong::2]) <= 4)
 
 
-def trial(args, *, through=base.SORT):
+def trial(args, *, through=base.SORT, contest=base.Contest):
     seed, mode, feedback, dose = args
     key = f"{seed}-{mode}-{feedback}-{dose}"
     hidden = mode == "hidden"
@@ -67,7 +67,7 @@ def trial(args, *, through=base.SORT):
     config = {k: cfg[k] for k in ("flips", "fixed", "permutation")}
     for arm in base.ARMS:
         start = process_time()
-        rec = c34.train(arm, config, rows, feedback == "flips")
+        rec = c34.train(arm, config, rows, feedback == "flips", contest=contest)
         costs[arm] = process_time() - start
         arms[arm] = rec
         if arm != "Wide":
