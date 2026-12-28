@@ -999,3 +999,12 @@ accepted only trustworthy silent lessons with four context
 bits per sender. Direct prediction still led on live and
 held errors. Price the last observation per context before
 removing the supplied grouping.
+
+## Check the same signals more frequently before changing thresholds
+
+**28 December 2026.** [F123](llm-fundamentals/00123-notice-style/README.md)
+caught both Early mixtures on rising loss and missed both Late
+ones. The temporary copy comparison missed all four despite
+additional forecasts. Compare checks after every passage while
+keeping backup creation every 64. Include a new permutation
+and unchanged controls.

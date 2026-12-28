@@ -17,8 +17,12 @@ the better predictor on each completed passage. One copy
 won 2,046/2,048 Shakespeare examples in each order. The
 specialist changed sides. After 4,096 stories Shakespeare
 loss rose at most 0.00019 versus 0.276–0.299 for one learner.
-Stories cost about 0.011 extra and forecasts doubled. Test
-when to invite a second learner and how much to keep private.
+Stories cost about 0.011 extra and forecasts doubled.
+[F123](llm-fundamentals/00123-notice-style/README.md) used
+rising loss to invite a second learner, saving 12.5% of
+forecasts on two successes. A 32-passage shift caused two
+misses. Check after each passage and test how much to keep
+private.
 [Watch the copies specialize](/home/user/data/research/llm-fundamentals/exp_00122/001_natural/comparison.html).
 
 [C102](column/00102-rival-messages/README.md) challenged

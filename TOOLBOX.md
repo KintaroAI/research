@@ -2545,6 +2545,18 @@ neither signal. No learner or retention test was involved.
 **In progress** [F119] tests a temporary copy against the
 learner's own progress on r/s and word reversal. Results pending.
 
+**Separate the clock for checking from the clock for copying** [F123].
+A story learner saved a temporary copy every 64 passages.
+Comparing recent loss to earlier loss at those boundaries
+caught both Early mixtures with Shakespeare after 44 passages.
+Both saved 12.5% of live target forecasts versus a permanent
+pair and passed the 0.03 margin. Starting the same mixture
+32 passages later yielded two misses. Comparing against the
+copy's own predictions missed all four and cost 50% more
+forecasts than Single. No false alarm in two plain controls.
+The learner had different practice at the two onsets.
+[Inspect the alarms](/home/user/data/research/llm-fundamentals/exp_00123/001_notice/comparison.html).
+
 **Track later interruptions** [F100]. Check the dormant backup on eight characters
 out of 32. Let it vote for the next 32 if it beat the moving pair by more than 0.03
 bits per character. This used 41.53% of backup forecasts on the incoming stream.
@@ -2918,7 +2930,7 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-28 the toolbox links all **746 numbered reports**. The 201 recent records include replications,
+As of 2026-12-28 the toolbox links all **747 numbered reports**. The 202 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
@@ -2926,7 +2938,7 @@ used open tests and left the closed exam sealed.
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
 | Columns | 105 | [C17]–[C105] | Includes the earlier [C1]–[C16] baselines |
-| LLM fundamentals | 123 | [F22]–[F122] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
+| LLM fundamentals | 124 | [F22]–[F123] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 484 | [V482]–[V485] | Skips 00048 |
 
 A link under *Related* points to a variant, baseline, diagnostic or implementation in the same family. Some earlier
@@ -3199,6 +3211,7 @@ Run `./research check` after editing.
 [F120]: llm-fundamentals/00120-map-residual/README.md
 [F121]: llm-fundamentals/00121-teach-residual/README.md
 [F122]: llm-fundamentals/00122-natural-practice/README.md
+[F123]: llm-fundamentals/00123-notice-style/README.md
 
 [V1]: visual-motor-agent/00001-pixel-agent-and-babbling/README.md
 [V2]: visual-motor-agent/00002-acting-without-reward/README.md

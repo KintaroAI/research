@@ -83,6 +83,9 @@ divide unaltered writing styles without labels?
 Shakespeare passages to one specialist per order. The specialist
 changed sides. How much of a second copy must be private?
 Could the system recognize the need for a split on its own?
+[F123](llm-fundamentals/00123-notice-style/README.md)
+caught two of four natural mixtures at a 64-passage interval.
+Can more frequent checks recover the other two safely?
 
 **Detecting an unfamiliar change.** [F118](llm-fundamentals/00118-frozen-alarms/README.md)
 detected all 96 change positions with two signals from one

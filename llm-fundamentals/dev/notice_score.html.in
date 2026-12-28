@@ -1,0 +1,104 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>F123 · When to split</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f8f6f0;color:#182a27;font:16px/1.48 system-ui,sans-serif}
+main{max-width:1040px;margin:auto;padding:36px 18px}h1,h2{font-family:Georgia,serif;font-weight:normal;line-height:1.12;margin:6px 0 12px}h1{font-size:clamp(33px,6vw,64px)}h2{font-size:clamp(24px,4vw,32px)}section{background:white;border:1px solid #d8d9d3;padding:23px;border-radius:14px;margin:19px 0}
+p{max-width:770px;margin:12px 0}label,small,button,select{font:600 14px/1.4 system-ui;color:#34504a}
+small{color:#216253;letter-spacing:2px}button,select{display:block;padding:7px 11px;border:1px solid #94a69e;background:white;border-radius:7px;cursor:pointer}select{margin-top:6px}
+button:hover,select:hover{background:#e3f3eb}button:disabled{opacity:.4;cursor:default}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:14px}input{accent-color:#245e52;flex:1;min-width:80px}canvas{max-width:100%;width:100%;height:98px;display:block}#signals{display:grid;grid-template-columns:max-content 1fr;align-items:center;gap:8px;font-size:14px;margin:18px 0}
+#labels{display:grid;grid-template-rows:repeat(4,24.5px);align-items:center}#key{font-size:14px}.key{display:inline-block;height:11px;width:11px;margin-left:10px}
+#track{display:flex;min-width:0;align-items:center;gap:12px}#examples{font-variant-numeric:tabular-nums}
+.hint,figcaption{font-size:14px;color:#536464}.banner{background:#eef4ec;border-left:3px solid #147959;padding:10px 14px;margin:12px 0}.cost{display:grid;grid-template-columns:max-content 1fr max-content;align-items:center;gap:9px;font-size:14px}.bar{height:18px;background:#f1f0ed;overflow:hidden;border-radius:4px}.bar i{height:100%;display:block;background:#197663}.bar .alt{background:#ac5839}.bar .third{background:#3b617d}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:20px}.sheet{overflow:auto}table{width:100%;border-collapse:collapse;font-size:14px;text-align:right;font-variant-numeric:tabular-nums}td,th{border-bottom:1px solid #dededb;padding:8px 4px;white-space:nowrap}th:first-child,td:first-child{text-align:left}tr.sel{background:#f0f5ee}h3{font-size:16px}
+@media(max-width:680px){main{padding:24px 10px}section{padding:14px}.row{gap:10px}.cols{grid-template-columns:1fr;gap:6px}input{max-width:100%}.cost{font-size:13px}#track{gap:6px}button{font-size:12px;padding:7px}}
+
+canvas{height:110px}#labels{grid-template-rows:repeat(5,22px)}.summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,175px),1fr));gap:14px;margin:22px 0}
+.summary div{border-top:3px solid #367168;padding-top:9px}.summary b{display:block;font-size:26px}.summary span{font-size:14px;color:#425954}
+td:first-child,th:first-child{text-align:left}td,th{padding:10px 7px}caption{font-size:16px;text-align:left;color:#28524c;margin:18px 0 8px}
+</style>
+<main><small>F123 &nbsp; / &nbsp; NATURAL WRITING STYLES</small>
+<h1>When to split</h1>
+<p>One small Transformer starts out learning stories. Can it tell when Shakespeare joins the stream and put a saved copy to work? Each new passage gives one update. After a split, both predict and the better predictor learns.</p>
+<div class="row">
+<label>Prior order and timing<select id="stream"><option value="SG/Early">Shakespeare first · Early</option><option value="SG/Late">Shakespeare first · Late</option><option value="GS/Early">Stories first · Early</option><option value="GS/Late">Stories first · Late</option></select></label>
+<label>Rule<select id="rule"><option>Loss</option><option>Progress</option><option>Single</option><option>Permanent</option></select></label></div>
+<p class="banner" id="method"></p>
+<div class="summary" id="summary"></div>
+<section><h2>Who learned?</h2>
+<p id="streamInfo"></p>
+<p id="key"><i class="key" style="background:#ac5839"></i> Shakespeare <i class="key" style="background:#d6dfdc"></i> First copy <i class="key" style="background:#197663"></i> Second copy</p>
+<div id="signals"><div id="labels"><b>Text</b><b>Single</b><b>Permanent</b><b>Loss</b><b>Progress</b></div><canvas width="1024" height="140" id="grid" aria-label="128 passages and the copy assigned each training update"></canvas></div>
+<div id="track"><button id="prev">Previous</button><input id="block" type="range" min="0" max="127" value="31" aria-label="128-passage block"><button id="next">Next</button></div>
+<p id="detail"></p>
+<div class="row"><button id="start">Start</button><button id="arrive">First mix</button><button id="alert">Decision</button><button id="back">Return</button><button id="end">End</button></div>
+<p class="hint">One column per passage. Second is the saved copy for Loss and Progress. A role may switch sides. Source labels are used only for scoring.</p>
+<div class="sheet"><table><caption>Updates to the second copy</caption><thead><tr><th>Rule</th><th>Warmup</th><th>Mixed stories</th><th>Shakespeare</th><th>Return</th><th>Switches</th></tr></thead><tbody id="credits"></tbody></table></div>
+</section>
+<section><h2>Did they preserve both styles?</h2>
+<label>Frozen test<select id="when"><option>Start</option><option>Before the mix</option><option>256 mixed</option><option>2,048 mixed</option><option>8,192 mixed</option><option selected>After return</option></select></label>
+<div class="cols"><div><h3>Stories</h3><div class="cost" id="story"></div></div><div><h3>Shakespeare</h3><div class="cost" id="play"></div></div></div>
+<p class="hint">Bits per character on 506 unseen passages per source. Lower is better. After promotion the deployed prediction mixes both copies, adjusting their shares after each character.</p>
+<div class="sheet"><table><caption>Deployed loss at this checkpoint</caption><thead><tr><th>Rule</th><th>Stories</th><th>Shakespeare</th><th>Change from end of mix</th></tr></thead><tbody id="tests"></tbody></table></div>
+<p class="hint">The last column shows how much Shakespeare loss changed since the end of mixed practice. Positive means worse.</p>
+</section>
+<section><h2>Did the split pay for itself?</h2>
+<div class="sheet"><table><caption>Live loss and total characters forecast</caption><thead><tr><th>Rule</th><th>Stories in mix</th><th>Shakespeare</th><th>Mix</th><th>Return</th><th>Monitor</th><th>Total</th></tr></thead><tbody id="live"></tbody></table></div>
+<p class="hint">Each passage contains 128 targets. The score covers the last 96, given the true preceding characters. Total includes prefix and monitor costs. Offline tests are separate.</p>
+<p id="gates"></p>
+<p id="plain"></p>
+</section>
+</main>
+<script>
+'use strict'
+const src=@DATA@, el=k=>document.getElementById(k), val=k=>el(k).value
+const fmt=x=>x.toLocaleString('en-US'), num=x=>x.toFixed(5), names=['Single','Permanent','Loss','Progress']
+const get=()=>src.result.cases[val('stream')]
+const jump=t=>{el('block').value=Math.floor(t/128);draw()}
+const tile=(label,value)=>'<div><span>'+label+'</span><b>'+value+'</b></div>'
+function draw(){
+ const c=get(),o=val('stream'),rule=val('rule'),r=c.arms[rule],off=c.offset,t=r.trigger,cut=off+8192
+ const start=+val('block')*128
+ el('method').textContent={Single:'One learner gets every update.',Permanent:'Both copies can win from the first passage.',Loss:'Keep the latest snapshot when average loss rises sharply on 32 recent passages compared with the preceding 256.',Progress:'Keep the latest snapshot if the practicing learner beats it by over 0.03 bits per character on the last 32 passages of a block.'}[rule]
+ const time=t===null?'Never':t===0?'At start':fmt(t)
+ const delay=t>0?fmt(t-off):'—'
+ const exposed=t>0?fmt(Math.max(0,Math.min(8192,t-64-off))):'—'
+ const saved=100*(1-r.cost.targets/c.arms.Permanent.cost.targets)
+ el('summary').innerHTML=tile('Split after passage',time)+tile('Delay from mix',delay)+tile('Mixed rows in backup',exposed)+tile('Forecasts saved vs Permanent',saved.toFixed(1)+'%')
+ el('streamInfo').textContent=fmt(off)+' ordinary stories, then 2,048 Shakespeare passages mixed with 6,144 stories. The remaining '+fmt(16384-cut)+' passages are all stories.'
+ el('prev').disabled=start===0;el('next').disabled=start===16256;el('alert').disabled=t===null
+ const flags='0'.repeat(off)+src.kinds+'0'.repeat(4096-off)
+ const rows=[flags,...names.map(k=>src.choices[o][k])].map(s=>s.slice(start,start+128))
+ const ctx=el('grid').getContext('2d')
+ ctx.clearRect(0,0,1024,140)
+ rows.forEach((s,r)=>[...s].forEach((b,c)=>{
+  ctx.fillStyle=+b?(r?'#197663':'#ac5839'):(r?'#d6dfdc':'#f1ebe3')
+  ctx.fillRect(c*8,r*28+2,7,24)
+ }))
+ el('detail').textContent='Passages '+fmt(start+1)+'–'+fmt(start+128)+'. '+rule+' sent '+rows[1+names.indexOf(rule)].replaceAll('0','').length+' of these 128 updates to the second copy.'
+ const table=(id,cells)=>{el(id).innerHTML=names.map(k=>'<tr class="'+(k===rule?'sel':'')+'"><td>'+k+'</td>'+cells(c.arms[k]).map(s=>'<td>'+s+'</td>').join('')+'</tr>').join('')}
+ table('credits',a=>[...['before','story','play','return'].map(g=>fmt(a.online[g].writes)+' / '+fmt(a.online[g].n)),fmt(a.cost.switches)])
+ const i=el('when').selectedIndex, point=[0,off,off+256,off+2048,cut,16384][i]
+ table('tests',a=>[num(a.probes[point].story.pair),num(a.probes[point].play.pair),i<4?'—':num(a.probes[point].play.pair-a.probes[cut].play.pair)])
+ table('live',a=>[...['story','play','mix','return'].map(g=>num(a.online[g].pair)),fmt(a.cost.monitor),fmt(a.cost.targets)])
+ const probe=r.probes[point]
+ const high=Math.max(...['story','play'].flatMap(k=>['first','second','pair'].map(v=>probe[k][v]||0)))
+ for(const g of ['story','play']){
+  el(g).innerHTML=[['First','first','alt'],['Second','second','third'],['Deployed','pair','']].filter(x=>probe[g][x[1]]!==null).map(([k,v,cls])=>'<span>'+k+'</span><div class="bar"><i class="'+cls+'" style="width:'+100*probe[g][v]/high+'%"></i></div><b>'+num(probe[g][v])+'</b>').join('')
+ }
+ const labels={timely:'timing',acquire:'learning Shakespeare',retain:'retaining Shakespeare',story:'retaining stories',single:'versus Single',permanent:'versus Permanent'}
+ el('gates').textContent=['Loss','Progress'].map(k=>{
+   const missed=Object.keys(labels).filter(v=>!c.gates[k][v]).map(v=>labels[v])
+   return k+(missed.length?' missed '+missed.join(', '):' passed all criteria')+'.'
+ }).join(' ')
+ const alerts=src.result.plain[o.slice(0,2)].alerts
+ el('plain').textContent='With stories alone, '+['Loss','Progress'].map(k=>k+(alerts[k]?' fired after '+fmt(alerts[k])+' passages':' stayed quiet')).join(' and ')+'.'
+}
+for(const k of ['rule','when','stream'])el(k).onchange=draw
+el('block').oninput=draw
+el('prev').onclick=()=>{el('block').stepDown();draw()};el('next').onclick=()=>{el('block').stepUp();draw()}
+el('start').onclick=()=>jump(0);el('arrive').onclick=()=>jump(get().offset)
+el('alert').onclick=()=>jump(Math.min(16383,get().arms[val('rule')].trigger))
+el('back').onclick=()=>jump(get().offset+8192);el('end').onclick=()=>jump(16383)
+draw()
+</script></html>
