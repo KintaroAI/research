@@ -302,7 +302,7 @@ pip install torch numpy
 | [00128-first-shakespeare](./00128-first-shakespeare/) | Planned | Compare alarm clocks at the first Shakespeare encounter for two story-only seeds. |
 | [00129-compact-split](./00129-compact-split/) | Planned | Can a temporary subset of weights become a second specialist after an alarm? |
 | [00130-rare-passages](./00130-rare-passages/) | Planned | Compare alarm timing on rare arrivals without changing the learners. |
-| [00131-twice](./00131-twice/) | Planned | Train on gradual and abrupt changes after two unusually hard passages. |
+| [00131-twice](./00131-twice/) | Under review | Ten live splits passed. Both gradual backups were four updates old when activated. Each learned over 2,000 Shakespeare passages. Two starts had no earlier Shakespeare training. |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 
