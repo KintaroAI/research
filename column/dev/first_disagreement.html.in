@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The first disagreement · Column 78</title>
+<style>
+:root{font:16px/1.45 system-ui,sans-serif;color:#20293d;background:#f4f5fa;--dark:#293452;--edge:#d9dfed;--teal:#0a6350;--red:#91371b;--muted:#525c72}
+*{box-sizing:border-box}
+main{width:min(1010px,97%);margin:auto;padding:20px 0 40px}
+h1,h2,p{margin:0 0 .45em}
+h1{font-size:clamp(28px,4.5vw,42px);letter-spacing:-.045em}
+h2{font-size:19px;letter-spacing:-.02em}
+p{max-width:75ch}
+label,small,footer,.kicker{font-size:13px;color:var(--muted);font-weight:560}
+.kicker{text-transform:uppercase;letter-spacing:.13em}
+header,nav{display:flex;gap:9px;flex-wrap:wrap;align-items:center}
+header{margin-top:14px}
+label{display:grid;flex:1 1 125px;gap:4px}
+button,select,input{font:inherit;cursor:pointer;accent-color:var(--dark)}
+select,button{font-size:15px;color:var(--dark);padding:7px;border-radius:8px;border:1px solid var(--edge);background:white}
+button:hover,select:hover{border-color:var(--dark)}
+button[aria-pressed=true]{background:var(--dark);color:white}
+section{margin:15px 0;border-radius:14px;background:white;border:1px solid var(--edge);padding:18px}
+#chart{display:grid;grid-template-columns:minmax(78px,1.9fr) repeat(13,1fr);gap:4px;margin:12px 0}
+#chart button{display:grid;align-items:center;padding:7px 0;border-radius:6px;font-size:14px}
+#chart .label{font-size:13px;text-align:center;font-weight:650}
+#chart .label span{font-size:11px;display:block}
+#chart .on{border:2px solid #20293d}
+.good{background:#daf6ec;color:var(--teal)}
+.bad{background:#f9e1d9;color:var(--red)}
+.mid{background:#e8eaf3;color:#3a486a}
+#chart .title{padding:7px}
+#detail{font-size:15px;margin-top:14px}
+input[type=range]{min-width:80px;flex:1}
+nav{margin:13px 0}
+#steps{display:grid;grid-template-columns:repeat(8,1fr);gap:6px}
+#steps button{font-size:14px}
+#steps span{display:block;font-size:12px}
+#snapshot{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
+#snapshot div{border-radius:10px;background:#eff1f9;padding:12px}
+#snapshot b{display:block;font-size:18px}
+#snapshot .good,#snapshot .bad{background:white;border:2px solid currentColor}
+#snapshot span{display:block;font-size:14px}
+#example{font-size:16px}
+#summary{margin-top:12px}
+#methods{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:10px 0}
+#methods button{display:grid;text-align:left}
+#methods button strong{font-size:21px}
+#methods button span{font-size:13px}
+footer{margin:15px 4px}
+@media(max-width:850px){.table{overflow-x:auto}#chart{min-width:790px}#methods{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:620px){#snapshot{grid-template-columns:1fr}#steps{grid-template-columns:repeat(4,1fr)}section{padding:12px}#methods{grid-template-columns:repeat(2,1fr)}#methods button{padding:5px}}
+</style>
+<main>
+<div class="kicker">Column 78 · The first disagreement</div>
+<h1>When does a rival take over?</h1>
+<p>Both routes learned the familiar answers. On a new combination their predictions differ. A switch can affect the next scene only after feedback.</p>
+<header>
+<label>Layout<select id="seed"></select></label>
+<label>Stream<select id="task"><option>Clean</option><option>FalseFirst</option><option>FalseFamiliar</option><option>Quiet</option></select></label>
+<label>Reader rule<select id="policy"></select></label>
+<label>Receiver<select id="cell"></select></label>
+</header>
+<section>
+<h2>Eight receivers on the reserved test</h2>
+<p id="story"></p>
+<div class="table"><div id="chart"></div></div>
+<small>Choose a square. Each number counts correct answers out of 3,584 frozen predictions. E marks an event. G marks the end of a 128-scene gap. The second line gives scenes completed.</small>
+<div id="detail"></div>
+</section>
+<section>
+<h2 id="sceneHead"></h2>
+<div id="steps"></div>
+<nav><button id="prev" aria-label="Previous scene">←</button><input type="range" min="1" max="512" id="scene" aria-label="Live scene"><button id="next" aria-label="Next scene">→</button></nav>
+<div id="snapshot"></div>
+<p id="example"></p><small id="support"></small>
+</section>
+<section>
+<h2>Losses during all 512 live scenes</h2>
+<div id="methods"></div>
+<p id="summary"></p>
+<small>Count updates the leader and least checked rival. Rank updates the leading two. Hold, Switch and Confirm freeze both tables. Confirm waits for the rival to win two disagreements in a row.</small>
+</section>
+<footer>Receiver and slot IDs start at 0. All forecasts cost two pair reads. The comparisons share frozen lower forecasts. Only the evaluator knows event times and false reports. The reserved test contains 56 message vectors absent from continuation and upper practice.</footer>
+</main>
+<script>
+const DATA=@DATA@
+const $=s=>document.getElementById(s), methods=['Hold','Count','Rank','Switch','Confirm']
+const opts=a=>a.map(v=>'<option>'+v+'</option>').join('')
+$('seed').innerHTML=opts(Object.keys(DATA))
+$('cell').innerHTML=opts([0,1,2,3,4,5,6,7])
+$('policy').innerHTML=opts(methods)
+$('policy').value='Switch'
+const sample=()=>DATA[$('seed').value],task=()=>$('task').value,policy=()=>$('policy').value,unit=()=>+$('cell').value
+const pairs=[]
+for(let i=0;i<24;i++)for(let j=i+1;j<24;j++)pairs.push([i,j])
+function show(t,m){
+ $('policy').value=m
+ $('scene').value=t
+ render()
+}
+function restart(){
+ const c=sample()
+ $('cell').value=c.targets.findIndex((k,i)=>k!==c.selected[i][0][0])
+ show(c.dates[0],policy())
+}
+function render(){
+ const c=sample(),u=unit(),t=+$('scene').value,m=policy(),s=task(),timing=c.dates
+ const methodsData=c.trials[s],results=c.summary.streams[s], event=timing.indexOf(t)
+ const active=methodsData[m],r=active.logs[u][t-1],frozen=active.frozen
+ const labels=Object.keys(frozen),dates=[0,timing[0]-1,timing[0],timing[1]-1,timing[1],timing[2]-1,...timing.slice(2),512]
+ const index=dates.findLastIndex(k=>k<=t)
+ const tick=labels[index]
+ const name=k=>k.replace('event','E').replace('gap','G')
+ $('story').textContent={Clean:'Eight distinguishing scenes. Two long gaps precede a burst of six.',FalseFirst:'The first distinguishing report is false. All subsequent reports are clean.',Quiet:'Every scene is familiar. The marked times align with the Clean run.',FalseFamiliar:'Every scene is familiar. The first marked report is false.'}[s]
+ let table='<div></div>'+labels.map((k,q)=>'<div class="label">'+name(k)+'<span>'+dates[q]+'</span></div>').join('')
+ for(const a of methods){
+  table+='<button class="title" data-rule="'+a+'" aria-pressed="'+(a===m)+'">'+a+'</button>'
+  table+=labels.map((k,q)=>{
+    const hits=3584-methodsData[a].frozen[k].held.errors
+    return '<button class="'+(hits===3584?'good':hits===0?'bad':'mid')+(a===m&&q===index?' on':'')+
+     '" data-rule="'+a+'" data-step="'+Math.max(1,dates[q])+'" title="'+a+' after '+dates[q]+' scenes">'+hits+'</button>'
+  }).join('')
+ }
+ $('chart').innerHTML=table
+ for(const b of document.querySelectorAll('[data-rule]'))b.onclick=()=>show(+(b.dataset.step||t),b.dataset.rule)
+ const frame=frozen[tick]
+ $('detail').textContent=m+' after '+dates[index]+' scenes · '+frame.held.errors+' reserved errors and '+frame.seen.errors+
+ ' familiar errors. Receiver '+u+' misses '+frame.held.by_cell[u][0]+' of 448 reserved predictions.'
+ const held=event>=0&&(s==='Clean'||s==='FalseFirst')
+ $('sceneHead').textContent='Receiver '+u+' · scene '+t+' · '+(held?'distinguishing':'familiar')
+ $('steps').innerHTML=timing.map((z,q)=>'<button data-event="'+z+'" aria-pressed="'+(q===event)+'">E'+(q+1)+'<span>'+z+'</span></button>').join('')
+ for(const b of document.querySelectorAll('[data-event]'))b.onclick=()=>show(+b.dataset.event,m)
+ const [a,b,v,w,loss,correct,after,pending,reserve,age]=r
+ const fmt=i=>pairs[i].join(' and '), truth=v^loss, feedback=correct?v:1-v
+ const box=(tag,key,val,cls='')=>'<div class="'+cls+'"><span>'+tag+'</span><b>'+key+'</b>'+val+'</div>'
+ $('snapshot').innerHTML=box('Active · '+fmt(a),'Prediction '+v,'Target '+truth,loss?'bad':'good')+
+  box('Rival · '+fmt(b),'Prediction '+w, v===w?'They agree':'They disagree')+
+  box('Report says '+(correct?'correct':'incorrect'),'Implied answer '+feedback,feedback===truth?'True report':'False report',feedback===truth?'good':'bad')
+ $('example').textContent=(after===a?'Keeps ':'Switches to ')+fmt(after)+'. '+
+  (reserve===null?(pending?'One confirmation pending. ':'Frozen tables. '):'Reserve '+reserve+' after '+age+' checks. ')+
+  (after===c.targets[u]?'This is the intended pair.':after===c.selected[u][0][0]||after===c.selected[u][1][0]?'This is the other familiar solution.':'This pair did not support either familiar solution.')
+ const support=c.selected[u].map(([k])=>fmt(k)+' had '+c.initial[u].find(z=>z[0]===k)[3]+' checks').join('. ')
+ $('support').textContent='At the start, slots '+support+'. The intended pair reads '+fmt(c.targets[u])+'.'
+ $('methods').innerHTML=methods.map(a=>{
+   const q=results[a]
+   return '<button data-method="'+a+'" aria-pressed="'+(a===m)+'">'+a+'<strong>'+q.live+' / 4096</strong><span>'+q.switches+' switches</span><span>'+q.harm+' lost routes</span></button>'
+ }).join('')
+ for(const b of document.querySelectorAll('[data-method]'))b.onclick=()=>show(t,b.dataset.method)
+ $('summary').textContent=m+' made '+results[m].live+' errors across all receivers. '+results[m].cells[u].live+' came from receiver '+u+
+ '. A lost route is a change away from the intended pair.'
+}
+$('policy').onchange=$('cell').onchange=$('task').onchange=$('scene').oninput=render
+$('seed').onchange=restart
+$('prev').onclick=()=>show(Math.max(1,+$('scene').value-1),policy())
+$('next').onclick=()=>show(Math.min(512,+$('scene').value+1),policy())
+restart()
+</script>
+</html>
