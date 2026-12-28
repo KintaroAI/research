@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Provisional wires · C108</title>
+<style>
+:root{color-scheme:light;--bg:#f7f6f1;--ink:#17363b;--sub:#52656a;--line:#cdd9d8;--accent:#006c68;--pass:#ddf2e9;--fail:#912d13;--sand:#fbe9d7}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.48 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(1040px,98%);margin:auto;padding:26px 12px 50px}
+section{margin-top:22px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:clamp(12px,2.4vw,25px)}
+h1,h2,h3{letter-spacing:-.035em;line-height:1.1;margin:.2em 0 .4em}
+h1{font:600 clamp(31px,5.5vw,57px)/1.06 Georgia,serif;max-width:23ch;letter-spacing:-.035em}
+h2{font-size:clamp(22px,3vw,28px)}h3{font-size:18px}
+p{margin:.55em 0;max-width:78ch}
+small,.note,footer{font-size:14px;color:var(--sub)}
+header b,label{color:var(--accent);font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.controls{display:flex;align-items:flex-end;flex-wrap:wrap;gap:9px;margin:15px 0}
+select,button{display:block;color:var(--ink);background:white;font:600 14px/1.3 system-ui,sans-serif;border:1px solid #91aaaa;border-radius:7px;padding:9px;cursor:pointer;max-width:100%;min-height:42px}
+select{margin-top:4px}button:hover,select:hover{background:#edf5f1}
+select:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #4a7c9d}
+button{color:var(--accent);border-color:var(--accent)}
+button[hidden]{display:none}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:15px 0}
+.stats div{background:#e8efed;padding:12px;border-radius:9px}
+.stats strong{display:block;font:600 26px Georgia,serif;letter-spacing:-.5px}
+.flag{font-weight:700;font-size:14px;padding:5px 10px;border-radius:6px;display:inline-block;margin:5px 0}
+.good{background:var(--pass);color:var(--accent)}.bad{background:var(--sand);color:var(--fail)}
+.scroll{overflow-x:auto;margin:12px 0}
+table{width:100%;border-spacing:0;border-collapse:collapse;font-size:14px}
+td,th{vertical-align:top;text-align:right;white-space:nowrap;padding:6px 9px;border-bottom:1px solid #dce4e4}
+th{color:var(--sub);font-size:13px}th:first-child,td:first-child{text-align:left}
+tr.mark{background:#e7f4ed;color:#165d4b;font-weight:700}
+details{margin-top:15px}summary{cursor:pointer;font-weight:700;color:var(--accent)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+#history{display:grid;gap:10px;margin:14px 0}
+.trace{display:grid;grid-template-columns:9em 1fr;gap:8px;align-items:center;font-size:14px}
+.strip{display:flex;gap:1px;min-width:0;height:23px}
+.strip i{flex:1;background:#a3d1c5}
+.strip .badbit{background:#aa4229}
+.strip .draw{background:#486b9a}
+.strip .step{background:#c3cfdf}
+.strip .edge{border-left:2px solid var(--ink)}
+.legend{display:inline-block;width:.85em;height:.85em;background:#a3d1c5;margin:0 3px 0 7px}
+.legend.badbit{background:#aa4229}.legend.step{background:#c3cfdf}.legend.draw{background:#486b9a}
+.fact{font:600 20px/1.35 Georgia,serif}
+#proof{margin:12px 0}
+#proof div{background:#f2f5f4;border-radius:9px;padding:12px;font-size:14px}
+#proof h3{font-size:16px}
+#proof p{margin:.4em 0 0}
+footer{margin-top:18px}
+@media(max-width:620px){
+  main{padding:15px 6px 35px}
+  .grid,.stats{grid-template-columns:1fr}
+  .trace{grid-template-columns:1fr;gap:3px}
+  .trace b{font-size:13px}
+  .stats div{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px}
+  .stats strong{font-size:22px}
+  .stats small{text-align:right}
+  td,th{padding:6px;font-size:13px}
+  .scroll table th:first-child,.scroll table td:first-child{position:sticky;left:0;background:white;box-shadow:1px 0 0 var(--line)}
+  .scroll table tr.mark td:first-child{background:#e7f4ed}
+  .strip{gap:0}
+}
+</style>
+<main>
+<header>
+<b>Column experiment 108 &nbsp; / &nbsp; Decisions under changing evidence</b>
+<h1>Should the first explanation get a second chance?</h1>
+<p>Eight wires can suggest a useful new connection. Give the reader eight more scenes. Should it check the same explanation or start from the evidence now available?</p>
+<div class="controls">
+<label>Hidden order<select id="kind"><option value="Settle">Redraws → one-bit walk</option><option value="Scatter">One-bit walk → redraws</option></select></label>
+<label>Fresh trials<select id="group"><option value="A">A · 112–175</option><option value="B">B · 176–239</option></select></label>
+</div>
+</header>
+<section>
+<h2>Hold the deadline fixed</h2>
+<p><b>Instant</b> takes the first qualifying pair. <b>Fresh</b> observes eight more scenes, then chooses anew using the entire history. <b>Confirm</b> takes the original pair only if both derivations and the old answer still hold and Fresh has a choice.</p>
+<div id="figures" class="stats"></div>
+<div class="scroll"><table id="rules"></table></div>
+<div id="decision"></div>
+<p id="flow"></p>
+<p class="note">3,072 reader streams per group, with a possible recovery in 2,240. Minimum waits until at least 16. Blind randomly keeps as many Fresh choices as Confirm in each layout. Same serves the Fresh choice on Confirm’s openings. Fractional counts are expectations shown rounded.</p>
+<p class="note">Held measures error on unseen rows. Live measures error on the eight practice forecasts. Varies counts held rows with a different forecast for at least one rival input. Use horizontal scrolling on small screens.</p>
+<details><summary>Decision checks and costs</summary>
+<div class="grid"><div id="gates"></div><p id="calls"></p></div>
+<div class="scroll"><table id="bills"></table></div>
+<p class="note">Each scene costs 56 proposals and 784 validation calls. Unused scenes are paid observations ending in a refusal. All discovery rules use 13 teaching lookups per example. The last column shows mean cost if unused work is skipped. Extra use measures how often the new table wins. Supplied uses known addresses. Missing measures held error when the task requires the missing grouping.</p>
+</details>
+<details><summary>Where did the first explanation change?</summary>
+<div class="scroll"><table id="changes"></table></div>
+<p id="summary"></p>
+<div class="scroll"><table id="phases"></table></div>
+<p class="note">Only searches with a first choice enter the second table. Before and After place the trigger and deadline on one side of the change in observations. Across means the change happened in the extra block. The reader never receives this timing information.</p>
+</details>
+</section>
+<section>
+<h2>Inspect a provisional choice</h2>
+<p>The reader sees eight shuffled bits and its two old answers. It seeks two new bits that recover one old answer. Each needs a second derivation on two other wires. The four histories must differ even after ignoring fixed complements.</p>
+<div class="controls" id="examples">
+<button id="loss">Find a lost correction</button>
+<button id="save">Find a prevented mistake</button>
+<button id="survive">Find a surviving mistake</button>
+<button id="agree">Find a confirmed pair</button>
+</div>
+<div class="controls">
+<label>Layout<select id="layout"></select></label>
+<label>Trial<select id="trial"></select></label>
+<label>Reader<select id="reader"></select></label>
+</div>
+<p id="status" class="fact" aria-live="polite"></p>
+<div id="diagram">
+<h3>Did each claim keep the same sign?</h3>
+<p class="note">Each square shows one observation. The line marks the start of the extra block. A derivation may always agree or always disagree. A change in this relationship breaks the claim.</p>
+<div id="history"></div>
+<p class="note"><i class="legend draw"></i>Independent <i class="legend step"></i>Single flip <i class="legend"></i>Same sign <i class="legend badbit"></i>Different sign</p>
+<div id="proof" class="grid"></div>
+</div>
+<div class="scroll"><table id="choices"></table></div>
+<p class="note">Wire numbers identify the shuffled slots. Right means both intended bits agree on all raw settings up to complements and exchange. Outcomes, raw inputs and switch times are used for scoring and inspection only.</p>
+</section>
+<footer>Offline comparison · C108 · All 12,288 reader streams included. Trials vary observations and wire shuffles on the same 48 frozen readers, with shared practice draws and tasks.</footer>
+</main>
+<script>
+'use strict';
+const data=@DATA@;
+const $=id=>document.getElementById(id);
+const value=id=>$(id).value;
+function populate(id,list){
+  const before=value(id);
+  $(id).replaceChildren(...list.map(x=>new Option(x,x)));
+  if(before!==''&&(list.includes(before)||list.includes(+before)))$(id).value=before;
+}
+const range=(n,start=0)=>Array.from({length:n},(_,i)=>i+start);
+const pct=(x,d)=>(100*x/d).toFixed(3)+'%';
+const num=x=>Number.isInteger(x)?String(x):x.toFixed(2);
+const commas=x=>x.toLocaleString('en-US');
+const tag=(ok,text)=>'<span class="flag '+(ok?'good':'bad')+'">'+text+'</span>';
+const label={At16:'Fixed 16',At64:'Fixed 64',Select:'No extra',Cross:'Supplied'};
+const names=['Instant','Fresh','Confirm','Same','Blind','Minimum','At16','At64','Select','Cross'];
+const pairs=range(8).flatMap(x=>range(7-x,x+1).map(y=>[x,y]));
+function table(id,head,lines,mark=[]){
+  const row=(cells,type='td')=>'<tr'+(mark.includes(cells[0])?' class="mark"':'')+'>'+cells.map(c=>'<'+type+'>'+c+'</'+type+'>').join('')+'</tr>';
+  $(id).innerHTML='<thead>'+row(head,'th')+'</thead><tbody>'+lines.map(c=>row(c)).join('')+'</tbody>';
+}
+const outcome=([n,k,ok])=>k===null?'Hold':ok?'Right':'Wrong';
+const verb=([n,k,ok])=>k===null?'declines':ok?'recovers the pair':'adds a wrong pair';
+function overview(){
+  const group=data.results[value('kind')][value('group')];
+  const {methods:m,stats:s,checks:g,transitions,phases}=group;
+  const v=transitions['Fresh-Confirm'],saved=(v['wrong-held']||0)+(v['wrong-right']||0),lost=(v['right-held']||0)+(v['right-wrong']||0);
+  const figures=[[saved,'Fresh mistakes avoided'],[lost,'Fresh recoveries lost'],[m.Confirm.wrong,'wrong confirmations']];
+  $('figures').innerHTML=figures.map(([n,t])=>'<div><strong>'+n+'</strong><small>'+t+'</small></div>').join('');
+  table('rules',['Rule','Right','Wrong','Held','Live','Varies','Scenes'],names.map(k=>{
+    const a=m[k];
+    return [label[k]||k,num(a.correct),num(a.wrong),pct(a.held,group.held),pct(a.live,group.live),pct(a.sensitive,group.live),(a.scenes/s.cases).toFixed(2)];
+  }),['Fresh','Confirm']);
+  $('decision').innerHTML=tag(group.passed,group.passed?'Safety passed':!g.challenge?'Fresh made no mistakes to prevent':'Safety missed')+
+    ' '+tag(group.gain,group.gain?'Predictive gain passed':'Predictive gain missed');
+  $('flow').textContent='On '+commas(s.opened)+' first choices, Fresh declined '+commas(s.fresh_silent)+
+    ' at the deadline. Confirm declined another '+commas(s.veto)+'. Both paid for '+commas(m.Fresh.scenes)+' reader scenes.';
+  const tests={challenge:'Fresh made a mistake',safe:'Zero wrong additions',preserve:'Kept all Fresh recoveries',blind:'Recovered more than Blind',coverage:'At least 90% coverage',supplied:'Within one point of supplied',fresh:'Within 0.25 point of Fresh',minimum:'Within 0.25 point of Minimum',saving:'Saved 20% or more against 64'};
+  $('gates').innerHTML=Object.entries(tests).map(([key,text])=>'<div>'+tag(g[key],g[key]?'Pass':'Miss')+' '+text+'</div>').join('');
+  $('calls').textContent='Confirm paid for '+commas(840*m.Confirm.scenes)+' discovery calls. It stores four pair indices in 20 bits while a proposal is pending and checks three stored relationships per trigger, '+commas(3*s.opened)+' checks in this group. The underlying search keeps 4,424 flags.';
+  table('bills',['Rule','Calls','Unused scenes','Extra use','Missing','Lookups if idle work skipped'],names.map(k=>{
+    const a=m[k];
+    return [label[k]||k,commas(840*a.scenes),num(a.inactive_scenes),pct(a.extra,group.live/8),pct(a.missing,group.missing),(6+7*a.active/s.cases).toFixed(3)];
+  }),['Fresh','Confirm']);
+  table('changes',['Decision','Right kept','Right lost','Wrong fixed','Wrong → hold','Wrong kept'],Object.entries(transitions).map(([k,x])=>[
+    k.replace('-',' → '),x['right-right']||0,(x['right-held']||0)+(x['right-wrong']||0),x['wrong-right']||0,x['wrong-held']||0,x['wrong-wrong']||0]));
+  $('summary').textContent='For '+s.failed+' initial choices a stored claim failed. The first witness failed '+s.left+
+    ' times, the second '+s.right+' times and the old answer '+s.echo+' times. These counts overlap.';
+  table('phases',['Change','Triggers','Instant wrong','Fresh wrong','Confirm wrong','Vetoed right'],['Before','Across','After'].map(k=>{
+    const r=phases[k];return [k,...['cases','instant_wrong','fresh_wrong','confirm_wrong','veto_right'].map(j=>r[j]||0)];
+  }));
+}
+function subset(seed){
+  return data.viewer[seed].episodes.filter(([n,kind])=>kind===value('kind')&&(n<176)===(value('group')==='A'));
+}
+const ids=k=>[Math.floor(k/28),k%28];
+const link=k=>pairs[k].join(' + ');
+function draw(){
+  const seed=value('layout'), j=+value('reader'),sample=subset(seed).find(e=>e[0]===+value('trial'));
+  const [num,kind,length,frames,readers]=sample;
+  const [order,partners,passing,acts]=readers[j];
+  const [instant,fresh,confirm]=acts;
+  const start=instant[0],end=confirm[0],unit=data.viewer[seed].starts[j];
+  $('status').textContent='Source changes after scene '+length+'. '+(instant[1]===null?'No proposal through 64.':
+    'First choice at '+start+'. At '+end+', Fresh '+verb(fresh)+' and Confirm '+verb(confirm)+'.');
+  table('choices',['Rule','Scene','Outcome','First bit','Second bit','Held'],acts.map(([n,k,ok,h],i)=>{
+    const method=data.rules[i];return [label[method]||method,n,outcome(acts[i]),...(k===null?['–','–']:ids(k).map(link)),pct(h,24*12870*8*8)];
+  }),['Fresh','Confirm']);
+  $('diagram').hidden=instant[1]===null;
+  $('history').replaceChildren();$('proof').replaceChildren();
+  if(instant[1]===null)return;
+  const routes=[...unit.start.paths,...unit.rival.paths];
+  const ops=unit.start.paths.map(p=>p.table);
+  const assignment=ids(instant[1]);
+  const apply=(t,a,b)=>Number(t[2*a+b]);
+  const observations=frames.slice(0,end).map(row=>{
+    const unshuffled=routes.flatMap(p=>p.pairs.map(([a,b],i)=>apply(p.tables[i],+row[a],+row[b])));
+    const wires=order.map(x=>unshuffled[x]);
+    const trial=(side,slot)=>apply(ops[side],...pairs[slot].map(i=>wires[i]));
+    const answers=assignment.map((k,i)=>trial(i,k));
+    const bits=partners.map((k,i)=>answers[i]^trial(1-i,k));
+    return bits.concat([apply(ops[0],...answers)^apply(ops[0],...unshuffled.slice(0,2))]);
+  });
+  function strip(title,style){
+    return '<div class="trace"><b>'+title+'</b><div class="strip">'+observations.map((_,i)=>
+      '<i title="Scene '+(i+1)+'" class="'+style(i)+(i===start?' edge':'')+'"></i>').join('')+'</div></div>';
+  }
+  let html=strip('Source',i=>i===0||(i<length)===(kind==='Settle')?'draw':'step');
+  ['First witness','Second witness','Old answer'].forEach((title,b)=>{
+    const bad=observations.findIndex(row=>row[b]!==observations[0][b]);
+    if((bad<0)!==passing[b])throw Error('Mismatch between raw source and retained claims');
+    html+=strip(title,i=>observations[i][b]===observations[0][b]?'':'badbit');
+  });
+  $('history').innerHTML=html;
+  $('proof').innerHTML=partners.map((k,i)=>{
+    const f=observations.findIndex(row=>row[i]!==observations[0][i]);
+    return '<div><h3>Bit '+(i+1)+'</h3>'+tag(passing[i],passing[i]?'Sign held':'Changed at '+(f+1))+
+      '<p>Wires '+link(assignment[i])+' were supported by '+link(k)+'.</p></div>';
+  }).join('');
+}
+function setup(){
+  overview();
+  populate('trial',subset(value('layout')).map(s=>s[0]));
+  const examples={};
+  for(const seed of Object.keys(data.viewer))for(const sample of subset(seed))sample[4].forEach(([,u,p,acts],i)=>{
+    const [instant,fresh,confirm]=acts.map(outcome),point=[seed,sample[0],i];
+    if(fresh==='Right'&&confirm==='Hold')examples.loss||=point;
+    if(fresh==='Wrong'&&confirm!=='Wrong')examples.save||=point;
+    if(confirm==='Wrong')examples.survive||=point;
+    if(confirm==='Right')examples.agree||=point;
+  });
+  const paths=['loss','save','survive','agree'];
+  paths.forEach(name=>{
+    $(name).hidden=!examples[name];
+    $(name).onclick=()=>{
+      if(examples[name]){
+        ['layout','trial','reader'].forEach((k,i)=>$(k).value=examples[name][i]);
+        draw();
+      }
+    };
+  });
+  const selected=paths.find(k=>examples[k]);
+  if(selected)$(selected).click();else draw();
+}
+populate('layout',Object.keys(data.viewer));populate('reader',range(8));
+for(const id of ['kind','group'])$(id).onchange=setup;
+for(const id of ['layout','trial','reader'])$(id).onchange=draw;
+setup();
+</script>
+</html>

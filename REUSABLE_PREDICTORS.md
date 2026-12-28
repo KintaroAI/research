@@ -33,13 +33,12 @@ storage. Test whether those snapshots still work after the
 shared weights have changed during alarm detection.
 [Compare the private groups](/home/user/data/research/llm-fundamentals/exp_00126/001_choose/comparison.html).
 
-[C106](column/00106-distinct-witnesses/README.md) stopped all
-93 false additions after 32 scenes on fresh one-bit walks
-and kept all 1,621 right ones by requiring distinct evidence.
-Held error rose slightly. On independent draws early decisions
-locked in 88 errors. Compare checking the chosen wires again
-with choosing afresh after the same delay on mixed streams.
-[Inspect the coincidences](/home/user/data/research/column/exp_00106/001_distinct_witnesses/comparison.html).
+[C108](column/00108-provisional-wires/README.md) cut mistakes
+from 295 to 43 when redraws changed to walks by choosing
+again eight scenes later. Requiring the first proof prevented
+seven more and lost 304 correct choices. Compare a deadline
+around 32 at equal cost and let changes come later as well.
+[See a proof fail on a good connection](/home/user/data/research/column/exp_00108/001_provisional_wires/comparison.html).
 
 [C100](column/00100-rule-return/README.md) restored 56/56
 returns. On new replacements, rejecting a wrong memory

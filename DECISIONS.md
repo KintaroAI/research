@@ -1053,3 +1053,11 @@ embeddings and final normalization, or plus attention at one
 depth. Try the smallest passing group and the one with the
 smallest worst gap under F125's rolling promotion. Count
 memory before as well as after a split.
+
+## Reconsider the explanation after collecting evidence
+
+**28 December 2026.** [C108](column/00108-provisional-wires/README.md)
+lost 70 right connections even when the exact same wires
+still worked. The first supporting pair could fail while
+others remained. Recompute support before declining. Compare
+with even deadlines and include changes after the deadline.

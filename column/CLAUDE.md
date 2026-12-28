@@ -1,6 +1,6 @@
 # Column
 
-Latest check (2026-12-28) · c/00107 · Complete. Four saved observations per sender cut test errors from 2,152 to 446 versus adjacent comparisons. Full records tied on fresh walks using fewer rule checks. Direct lookup made only 21 mistakes.
+Latest check (2026-12-28) · c/00108 · Complete. Eight more scenes and a fresh decision cut false connections from 295 to 43. Holding the first explanation fixed prevented seven more but discarded 304 correct choices.
 Self-organizing competitive categorization cell — a cortical minicolumn model.
 
 ## Repository Structure
@@ -19,7 +19,7 @@ make test               # legacy import smoke test only, see below
 ```
 
 The legacy `dev/Makefile` flattens its Python assertions into a comment.
-For C32 through C107 run `make test verify` in the experiment directory. The
+For C32 through C108 run `make test verify` in the experiment directory. The
 dedicated tests and archive checks run independently of the legacy recipe.
 
 ## Conventions

@@ -1140,6 +1140,18 @@ on signed parity and one change at a time. On independent
 redraws, early commitment locked in 41 and 47 wrong pairs.
 [See two accidental matches](/home/user/data/research/column/exp_00106/001_distinct_witnesses/comparison.html).
 
+**Reconsider which wires explain a signal** [C108]. Collect
+eight more scenes after the first match. If independent draws
+give way to one-bit changes, choosing again on the full history
+cuts mistakes from 295 to 43. Also requiring the first proof
+to remain valid stops seven more, loses 304 correct choices
+and raises held error by 0.39–0.47 point. In 70 cases the
+original wires worked with a different proof. In reverse order
+choosing again made no wiring errors. Every second decision
+here followed the change. Simply waiting at least 16 scenes
+was competitive in the first order.
+[Watch a witness fail](/home/user/data/research/column/exp_00108/001_provisional_wires/comparison.html).
+
 **Ask where plausible explanations disagree** [C94]. Count
 every minimum-error combination of a route and its four-entry
 readout. Choose the offer with the largest minority among their
@@ -2991,14 +3003,14 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-28 the toolbox links all **752 numbered reports**. The 207 recent records include replications,
+As of 2026-12-28 the toolbox links all **753 numbered reports**. The 208 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
 | Series | Reports | December 27–28 additions | Numbering |
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
-| Columns | 107 | [C17]–[C107] | Includes the earlier [C1]–[C16] baselines |
+| Columns | 108 | [C17]–[C108] | Includes the earlier [C1]–[C16] baselines |
 | LLM fundamentals | 127 | [F22]–[F126] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 484 | [V482]–[V485] | Skips 00048 |
 
@@ -3150,6 +3162,7 @@ Run `./research check` after editing.
 [C105]: column/00105-visible-changes/README.md
 [C106]: column/00106-distinct-witnesses/README.md
 [C107]: column/00107-context-bits/README.md
+[C108]: column/00108-provisional-wires/README.md
 
 [F1]: llm-fundamentals/00001-karpathy-gpt-local/README.md
 [F2]: llm-fundamentals/00002-llama2c-shakespeare/README.md

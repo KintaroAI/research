@@ -282,6 +282,10 @@ prevented all 93 mistakes at 32, yet held error rose slightly.
 On independent redraws it committed to 88 wrong pairs early.
 Can a provisional connection earn confirmation on a fresh
 block more reliably than waiting and choosing afresh?
+[C108](column/00108-provisional-wires/README.md) found the first proof
+too restrictive. Reconsidering at the same deadline rescued
+304 good choices at the cost of seven more errors. Would a
+fixed deadline around 32 work as well on later changes?
 
 **Unique groupings.** [C90](column/00090-hidden-logic/README.md)
 replaced parity senders with nonlinear two-bit functions.

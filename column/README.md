@@ -1,6 +1,6 @@
 # column
 
-**Current · 2026-12-28** · [c/00107](00107-context-bits/README.md) · Complete. Four saved observations per sender cut test errors from 2,152 to 446 versus adjacent comparisons. Full records tied on fresh walks using fewer rule checks. Direct lookup made only 21 mistakes.
+**Current · 2026-12-28** · [c/00108](00108-provisional-wires/README.md) · Complete. Eight more scenes and a fresh decision cut false connections from 295 to 43. Holding the first explanation fixed prevented seven more but discarded 304 correct choices.
 Self-organizing competitive categorization cell — a cortical minicolumn model.
 
 ## What
@@ -348,6 +348,7 @@ Pure CPU, PyTorch. ~5,000 steps/s for instantaneous and streaming.
 | [00105](00105-visible-changes/README.md) | When does silence teach a lower rule? | Complete · Using partner visibility beat trusting every silence and matched random checks. Direct solved 383 readers versus 358. True pairs supplied. Ruling out XOR removed the clear advantage. |
 | [00106](00106-distinct-witnesses/README.md) | Do four different histories make a second derivation credible? | Complete · On walks early commitment matched recovery at 64 with 38–40% fewer calls. Gains over a matched even deadline fell just short of one point. |
 | [00107](00107-context-bits/README.md) | Can a sender learn from the last visit to each context? | Complete · Across 48 fresh walks Last corrected 14 wrong choices without losing any. Three lower rules remained ambiguous even with all first-teacher records. |
+| [00108](00108-provisional-wires/README.md) | Should a reader keep its first explanation for one more block? | Complete · The first witness failed on 70 correct wirings that still had other support. Requiring it raised held error 0.39–0.47 point when redraws changed to walks. |
 
 ## Repository structure
 
