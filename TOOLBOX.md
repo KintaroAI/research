@@ -860,6 +860,16 @@ One false disagreement displaced every correct choice. Requiring
 confirmation prevented these losses, adding 16 mistakes on clean
 reports. [Watch the reversal](/home/user/data/research/column/exp_00078/003_routes/comparison.html).
 
+**Compare updates and scenes separately** [C79]. Training both
+layers together removed the supplied transition. At 32,768 pair
+updates per layout it solved 19/32 paths versus 32 for Staged.
+All 3,329 frozen errors had a required input outside the shortlist.
+At 2,048 scenes, twice the updates for Concurrent, both solved
+all paths and followed every donor on 8,142 disagreements.
+Staged paid for 8,192 additional lower reads per layout. Both
+layers still received their own correctness reports.
+[Follow an input](/home/user/data/research/column/exp_00079/001_concurrent_messages/comparison.html).
+
 [Back to the problem list](#find-a-tool)
 
 ## Transformer fundamentals
@@ -2406,14 +2416,14 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-28 the toolbox links all **707 numbered reports**. The 162 recent records include replications,
+As of 2026-12-28 the toolbox links all **708 numbered reports**. The 163 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
 | Series | Reports | December 27–28 additions | Numbering |
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
-| Columns | 78 | [C17]–[C78] | Includes the earlier [C1]–[C16] baselines |
+| Columns | 79 | [C17]–[C79] | Includes the earlier [C1]–[C16] baselines |
 | LLM fundamentals | 111 | [F22]–[F110] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 484 | [V482]–[V485] | Skips 00048 |
 
@@ -2536,6 +2546,7 @@ Run `./research check` after editing.
 [C76]: column/00076-held-messages/README.md
 [C77]: column/00077-remembered-guesses/README.md
 [C78]: column/00078-first-disagreement/README.md
+[C79]: column/00079-concurrent-messages/README.md
 
 [F1]: llm-fundamentals/00001-karpathy-gpt-local/README.md
 [F2]: llm-fundamentals/00002-llama2c-shakespeare/README.md

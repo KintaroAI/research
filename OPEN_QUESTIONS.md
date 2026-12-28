@@ -152,6 +152,11 @@ repaired all 16 wrong choices on one distinguishing report. With
 that report inverted it displaced every correct choice. When
 does waiting for confirmation pay for the extra clean mistakes?
 
+[C79](column/00079-concurrent-messages/README.md) removed the
+supplied training transition. It took twice the updates to match
+the staged solution at 2,048 scenes. Can individual cells release
+their share of training as soon as their answers are reliable?
+
 [Learned connections protocol](REUSABLE_PREDICTORS.md#3-learned-connections)
 
 ## Can a learned route become a reusable operation?

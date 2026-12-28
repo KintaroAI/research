@@ -675,3 +675,11 @@ two stored readers. Confirm when a single false displacement is
 expensive. Ordinary updates caught up after four disagreements.
 Updating both readers repeatedly let the older one erase the
 choice even though neither changed its predictions.
+
+## Track both observation and update budgets for simultaneous learning
+
+**28 December 2026.** [C79](column/00079-concurrent-messages/README.md)
+solved 32 paths when both layers trained from scene one, but
+only 19 at equal updates. Every error at the earlier frozen
+test came from missing inputs. Keep staged training as a cost
+control and try allocating updates using local readiness.

@@ -35,14 +35,13 @@ on intact returns. On 26 accepted partial returns mistakes fell from
 Test first-report errors before using it under noise.
 [Inspect the first correction](/home/user/data/research/column/exp_00077/001_remembered_guesses/comparison.html).
 
-[C72](column/00072-six-from-start/README.md) started
-with only six pairs while measuring all 24 senders. Both starts
-solved 128/128 stationary and 118/128 changed XORs with resets.
-Sampled peak storage fell at least 94.36%.
-[C74](column/00074-frozen-messages/README.md) used those
-outputs in a second layer. Both stages had feedback. The upper
-cells solved 16/16 four-input rules and followed every donor on
-4,048 disagreements. All joint patterns appeared in training.
+[C79](column/00079-concurrent-messages/README.md) trained both
+layers at once. At equal updates it solved 19/32 paths versus
+32/32 for staged training. It matched that at twice the updates.
+Both layers still received feedback. Test whether lower cells
+can free updates for the upper layer when their answers stabilize.
+[Trace the missing inputs](/home/user/data/research/column/exp_00079/001_concurrent_messages/comparison.html).
+
 [C76](column/00076-held-messages/README.md) held out
 half the vectors. Unique pairs passed 16,384/16,384. With two
 valid explanations every cell learned both but half chose the
