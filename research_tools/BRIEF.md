@@ -6,7 +6,7 @@ F = language, S = sorting, C = columns, V = visual motor. Each finding holds in 
 
 ## What to try and what can fool us
 
-- **Sorting signals** Condition on activity to protect weak inputs (C61 C63). Check for fallback gains on hidden targets (S33).
+- **Sorting signals** Try delayed activity when associations flip (C65). Check for fallback gains on hidden targets (S33).
 - **Clustering and local competition** Penalize frequent winners. Measure task performance separately from turnover (S27).
 - **Learning with neighboring cells** Shortlist senders for scarce checks (C32). Count delayed first wins alongside reversals (C62).
 - **Transformer fundamentals** Swap old modules into the new model. All 24 mixtures missed the joint goal (F24).

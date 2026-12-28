@@ -98,6 +98,12 @@ since each check. Rechecks took at most five scenes but there were
 more exits and three seeds had more live errors. Can a local rule
 switch to waiting time only if all candidates are demoted?
 
+**New question on 28 December.** [C65](column/00065-parity-links/README.md)
+used a previous scene's activity to reveal both XOR inputs on
+rhythmic data. On fair data only current activity still helped
+against pooled association, missing the planned pair count.
+What happens when the partner has only one vote from the start?
+
 [Learned connections protocol](REUSABLE_PREDICTORS.md#3-learned-connections)
 
 ## Can a learned route become a reusable operation?

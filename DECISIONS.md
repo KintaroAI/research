@@ -542,3 +542,12 @@ last check, including on fresh seeds. Three individual seeds had
 more live errors and displaced leaders were more common. Keep
 both schedules for comparison. A single extra check repaired
 none of the three earlier losses from C63.
+
+## Use previous activity as a control for current grouping
+
+**28 December 2026.** [C65](column/00065-parity-links/README.md)
+found all XOR pairs under persistent rhythms with either rule.
+Lag kept none without the rhythm. A partner can influence the
+current grouping even when the candidate and its copy abstain.
+Keep that control when testing conditional association. Use
+independent copies to check the effect of duplicate votes.

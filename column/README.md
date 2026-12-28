@@ -1,6 +1,6 @@
 # column
 
-**Current · 2026-12-28** · [c/00064](00064-waiting-pairs/README.md) · Complete. Checking the longest waiting challenger cut live errors from 2,683 to 2,256 over 40,960 answers with long noise, but hurt three seeds.
+**Current · 2026-12-28** · [c/00065](00065-parity-links/README.md) · Complete. Grouping by current or previous activity found all 16 XOR pairs with alternating rates. Both made 63 live errors versus 1,203 for pooled association. Wide won over the full stream.
 Self-organizing competitive categorization cell — a cortical minicolumn model.
 
 ## What
@@ -305,6 +305,7 @@ Pure CPU, PyTorch. ~5,000 steps/s for instantaneous and streaming.
 | [00062](00062-vote-age/README.md) | Should a candidate need 64 observations before it can win? | Complete · Requiring 64 trials improved credited transfer on all four earlier histories and hurt both fresh histories. Seven of eight first wins came later despite fewer reversals. Keep ordinary voting. |
 | [00063](00063-noisy-practice/README.md) | Do protected links help without clean practice before copies separate? | Complete · Extend observation noise through 384. Adjusted won against Raw on all six seeds. Three correct pairs lost the lead after corrupted reports and received no further checks for 83 to 136 scenes. |
 | [00064](00064-waiting-pairs/README.md) | Can the longest-waiting challenger restore a lost leader? | Complete · In long noise Wait revisited all 38 displaced true pairs within five scenes. It helped on average but hurt three seeds. One immediate check alone repaired none of the three C63 losses. |
+| [00065](00065-parity-links/README.md) | Can a shared rhythm reveal the inputs to XOR when pooled association cancels? | Complete · On rhythmic XOR, current and lagged groups kept 16/16 pairs with 0 final errors versus 1,618 for Raw per 4,096 answers. On fair training Lag kept none. Current kept ten, below the per-seed target. |
 
 ## Repository structure
 

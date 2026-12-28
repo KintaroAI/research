@@ -24,6 +24,12 @@ noise. Three seeds worsened even as average error fell. Keep
 Count as the reference. Test using Wait when all candidates
 are demoted. [Compare the replays](/home/user/data/research/column/exp_00064/003_waiting_pairs/comparison.html).
 
+[C65](column/00065-parity-links/README.md) recovered
+all 16 XOR pairs under alternating input rates by grouping on
+the previous scene. Fair training erased that advantage. Test
+whether current grouping still helps without duplicate votes.
+[Inspect XOR predictions](/home/user/data/research/column/exp_00065/001_parity/comparison.html).
+
 [Shakespeare parent messages](DECISIONS.md#pause-shakespeare-parent-messages)
 remain paused.
 
@@ -198,6 +204,10 @@ removed clean practice before separation. Adjusted retained its
 visible advantage on all six seeds. [C64](column/00064-waiting-pairs/README.md)
 improved average errors with faster rechecks but missed the
 per-seed target. Distinguish additional exits from faster returns.
+
+[C65](column/00065-parity-links/README.md) showed that even
+a previous scene can reveal XOR inputs if the regime persists.
+Use fair streams to check dependence on shared rhythms.
 
 Use the simpler **Reserve** rule from [C31](column/00031-repeated-patches/README.md). A leader and a
 rotating challenger preserve slow votes but react quickly to contradictions. Add the background comparison

@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>C65 · Finding the inputs to XOR</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f1f3ef;color:#183139;font:16px/1.45 system-ui,sans-serif}
+main{max-width:1100px;margin:auto;padding:22px}
+h1,h2,h3,p{margin:0 0 9px}
+h1{font:normal clamp(31px,5vw,52px)/1.15 Georgia,serif;letter-spacing:-.035em}
+h2{font-size:19px}h3{font-size:16px}
+p{max-width:80ch;color:#415860;font-size:14px}
+header{margin:2vh 0 20px}small,label{font-size:12px;font-weight:650;color:#415860}
+header small{letter-spacing:2px;color:#116253}
+section,article{background:#fff;border:1px solid #d4ded8;border-radius:12px;padding:18px}
+section,.grid{margin-bottom:15px}
+.tools,.grid{display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.tools{grid-template-columns:2fr 1fr 1fr 1fr 1fr}
+select{display:block;width:100%;border:1px solid #b8c9c2;background:#fff;border-radius:6px;padding:8px 5px;color:inherit;font:15px system-ui}
+label{display:block}
+input{width:100%;accent-color:#106958;margin:12px 0}
+.timeline{display:flex;align-items:center;gap:12px;font-size:14px;margin-top:8px}
+.timeline strong{white-space:nowrap}
+button{background:#e2ebe6;color:#17453e;padding:6px 12px;border:1px solid transparent;border-radius:6px;cursor:pointer}
+.pair{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:9px;font-size:14px}
+.chip{padding:3px 7px;background:#e5ebe8;border-radius:4px;font-variant-numeric:tabular-nums;display:inline-block}
+.yes,.selected{color:#116554;background:#daf1e7}.no{color:#963205;background:#fbe8d9}
+.rank{display:flex;flex-wrap:wrap;gap:4px;margin:4px 0 10px;font-size:14px}
+.scroll{overflow:auto}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:14px}
+td,th{padding:6px 8px;text-align:right;border-top:1px solid #dfe6e1;white-space:nowrap}
+th{font-size:12px;color:#435c58}td:first-child,th:first-child{text-align:left}
+tbody tr:hover{background:#edf7f2}
+.hint{margin:9px 0 0;font-size:13px}.foot{font-size:12px;color:#51645c}
+@media(max-width:740px){.tools{grid-template-columns:1fr 1fr}.tools label:first-child{grid-column:1/-1}.grid{grid-template-columns:1fr}main{padding:11px}section,article{padding:12px}.timeline{gap:6px}button{padding:7px}th,td{padding:6px 5px}}
+</style>
+<main>
+<header><small>C65 · LEARNED CONNECTIONS</small>
+<h1>Finding the inputs to XOR</h1>
+<p>Each receiver has four places for senders. Can grouping by activity reveal two inputs whose effects cancel when pooled? Compare one live forecast, then check how many mistakes remain on fresh fair inputs.</p>
+</header>
+<section>
+<div class="tools">
+<label>Training stream<select id="task"><option value="Rhythm">XOR · alternating rates</option><option value="Fair">XOR · fair draws</option><option value="AND">AND · alternating rates</option><option value="Hidden">Hidden XOR · alternating rates</option></select></label>
+<label>Seed<select id="seed"><option>6501</option><option>6502</option></select></label>
+<label>Receiver<select id="receiver"></select></label>
+<label>Left method<select id="left"></select></label>
+<label>Right method<select id="right"></select></label>
+</div>
+<div class="timeline"><strong id="position"></strong><button id="prev" aria-label="Previous scene">−</button><input id="scene" aria-label="Live scene" type="range" min="385" max="640" value="385"><button id="next" aria-label="Next scene">+</button></div>
+<div id="truth"></div>
+<p class="hint">Copies matched the originals through scene 384. Now they draw separately. Each guess uses the leading pair's votes before the answer arrives.</p>
+</section>
+<div class="grid"><article id="panelA"></article><article id="panelB"></article></div>
+<section>
+<h2>Where did the association come from?</h2>
+<div id="signals"></div>
+</section>
+<section>
+<h2>Errors across all eight receivers</h2>
+<p id="explain"></p>
+<div class="scroll"><table>
+<thead><tr><th>Method</th><th>Both kept</th><th>Practice</th><th>Live</th><th>Final fair</th><th>Pair checks</th></tr></thead>
+<tbody id="overview"></tbody></table></div>
+<p class="hint">Practice covers scenes 129–384. Live covers 385–640. Final fair uses frozen votes after scene 640 on 256 new, independent scenes with separate copies. Each column of errors covers 2,048 answers.</p>
+</section>
+<p class="foot">Fixed keeps four random senders. Shuffled borrows another receiver's Adjusted list. Open and Wide keep every sender. Wide checks 28 pairs during the first 128 scenes. All other checks use two pairs per receiver per scene.</p>
+</main>
+<script>
+const data=__DATA__;
+const pairs=__PAIRS__;
+const el=id=>document.getElementById(id)
+const methods=Object.keys(data['6501-Rhythm'].traces)
+for(const id of ['left','right'])for(const m of methods)el(id).add(new Option(m,m))
+el('right').value='Raw'
+for(let j=1;j<=8;j++)el('receiver').add(new Option(j,j))
+const chip=(text,c='')=>'<span class="chip '+c+'">'+text+'</span>'
+const sign=x=>(x>0?'+':'')+x.toFixed(2)
+const row=fields=>'<tr>'+fields.map(x=>'<td>'+x+'</td>').join('')+'</tr>'
+function update(){
+ const task=el('task').value, hidden=task==='Hidden', j=+el('receiver').value-1
+ const t=+el('scene').value-385, c=data[el('seed').value+'-'+task]
+ const x=c.rows[t], target=+x[24+j], originals=[c.layout[j],c.layout[(j+1)%8]]
+ const names=originals.map(i=>'S'+(i+1))
+ const signal=i=>chip('S'+(i+1)+' = '+x[i],!hidden&&originals.includes(i)?'selected':'')
+ el('position').textContent='Scene '+(t+385)
+ el('truth').innerHTML='<div class="pair">'+(hidden?'Hidden ring':originals.map(signal).join(task==='AND'?' AND ':' XOR '))+' → '+chip('Answer '+target)+'</div>'
+ function render(arm){
+  const r=c.traces[arm], [index,table,low]=r.frames[j][t], [a,b]=pairs[index]
+  const at=2*x[a]+Number(x[b]), guess=+(table[at]==='1')
+  const votes=Array.from(table,(v,i)=>chip(v==='.'?'·':v,i===at?'selected':'')).join(' ')
+  const info=c.results.stats[arm].receivers[j]
+  const recovered=hidden?'':info.recovery===null?'Never settled on the exact pair and rule.':'Settled on the exact pair and rule after '+info.recovery+' updates.'
+  return '<h2>'+arm+'</h2><div class="pair">'+signal(a)+signal(b)+' → '+chip('Guess '+guess,guess===target?'yes':'no')+'</div>'+
+   '<p>Votes for 00, 01, 10, 11 &nbsp;'+votes+'</p><p>Dots predict zero. '+(low?'Leader demoted.':'')+'</p>'+
+   '<small>Senders kept after scene 128</small><div class="rank">'+(r.links[j].length===24?'All 24':r.links[j].map(i=>chip('S'+(i+1),!hidden&&originals.includes(i)?'selected':'')).join(' '))+'</div>'+
+   '<strong>'+info.errors+' live errors · '+info.fair+' final fair errors</strong><p class="hint">Each out of 256 for this receiver. '+recovered+'</p>'
+ }
+ el('panelA').innerHTML=render(el('left').value)
+ el('panelB').innerHTML=render(el('right').value)
+ if(hidden) el('signals').innerHTML='<p>The target depends on two unseen inputs. No visible sender is a true operand.</p>'
+ else{
+  const agents=c.results.diagnostics[j]
+  const details=Object.entries({Adjusted:'Adjusted',Lag:'Lag',Phase:'True phase',NoTwin:'Exclude twin',Neither:'Exclude all four'})
+  const values=details.map(([k,title])=>row([title,...agents.flatMap(a=>a.signed[k].map(sign))])).join('')
+  el('signals').innerHTML='<p>Signed covariance times group size during scenes 1–128. Large opposite signs can cancel in the pooled score. Adjusted and Lag add the two magnitudes.</p>'+
+  '<div class="scroll"><table><thead><tr><th>Grouping</th>'+names.map(s=>'<th>'+s+' low</th><th>'+s+' high</th>').join('')+'</tr></thead><tbody>'+values+'</tbody></table></div>'+
+  '<p class="hint">Adjusted excludes each sender. Its twin and partner still vote. Lag uses the previous scene. The last three rows are diagnostic only. True phase marks the nominal schedule even on fair draws. The last row removes both inputs and both copies from the vote.</p>'+
+  '<p class="hint">'+['Adjusted','Lag','Raw'].map(k=>k+' ranks '+originals.map(i=>{
+    const s=c.traces[k].scores[j]
+    return 1+s.filter((v,h)=>v>s[i]||v===s[i]&&h<i).length
+  }).join(' and ')).join(' · ')+'</p>'
+ }
+ el('explain').textContent=hidden?'No visible pair contains the true inputs.':'Both kept counts lists containing both originals after sorting.'
+ el('overview').innerHTML=methods.map(k=>{
+   const r=c.results.stats[k]
+   return row([k,hidden?'—':r.receivers.filter(v=>v.retained).length+'/8',r.acquire.errors,r.broken.errors,r.probes.after.broken_fair.errors,r.messages])
+ }).join('')
+}
+for(const s of document.querySelectorAll('select,input'))s.oninput=update
+el('prev').onclick=()=>{el('scene').stepDown();update()}
+el('next').onclick=()=>{el('scene').stepUp();update()}
+update()
+</script></html>

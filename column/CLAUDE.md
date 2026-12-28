@@ -1,6 +1,6 @@
 # Column
 
-Latest check (2026-12-28) · c/00064 · Complete. Checking the longest waiting challenger cut live errors from 2,683 to 2,256 over 40,960 answers with long noise, but hurt three seeds.
+Latest check (2026-12-28) · c/00065 · Complete. Grouping by current or previous activity found all 16 XOR pairs with alternating rates. Both made 63 live errors versus 1,203 for pooled association. Wide won over the full stream.
 Self-organizing competitive categorization cell — a cortical minicolumn model.
 
 ## Repository Structure
@@ -19,7 +19,7 @@ make test               # legacy import smoke test only, see below
 ```
 
 The legacy `dev/Makefile` flattens its Python assertions into a comment.
-For C32 through C64 run `make test verify` in the experiment directory. The
+For C32 through C65 run `make test verify` in the experiment directory. The
 dedicated tests and archive checks run independently of the legacy recipe.
 
 ## Conventions

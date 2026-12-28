@@ -171,7 +171,17 @@ to preserve simultaneous values while breaking their timing [S30].
 
 Slow decoys can win just by staying quiet. Rank candidates by the Pearson correlation of their binary change
 indicators. On sparse AND that adjustment recovered 32/32 pairs from zero on both seeds [S31]. With independent
-fair bits, neither XOR input alone predicts the answer. Test combinations directly on a small case.
+fair bits, neither XOR input alone predicts the answer.
+
+**Try a delayed grouping signal** [C65]. When input rates alternate
+between 1/4 and 3/4, a bit's association with XOR changes sign.
+The previous scene's majority predicts the regime without seeing
+the current operands. It kept all 16 useful pairs and matched
+grouping by current activity, with 63 live and zero final fair
+errors versus 1,203 and 1,618 for pooling in 4,096 answers each.
+With fair rates throughout, the previous majority kept no pairs.
+Current activity kept ten. A partner voting on the current scene
+can itself make the input useful within groups.
 
 ### Rejecting links explained by shared activity
 
@@ -205,6 +215,15 @@ and 5,192 for Raw under either duration. Raw had discarded every
 affected input. Adjusted still led Raw on final independent tests
 by 794 to 8,071 errors out of 24,576. With hidden targets the
 rhythm itself was useful and Raw won live.
+
+**Separate past context from current participants** [C65]. On
+XOR, grouping by previous activity reproduced the benefit with
+persistent rhythms. With fair draws it failed. Grouping by current
+activity missed the required six pairs per seed but beat pooled
+ranking with 735 versus 2,022 final errors. Unrestricted competition
+at the same two checks did better with 359. Excluding an operand's
+copy still leaves its partner in the vote. Remove both operands
+and copies as an evaluator control for induced association.
 
 ### Map quality and drift checks
 
@@ -658,6 +677,12 @@ lost it after corrupted reports and received no more checks for
 Choosing the least used pair can exclude a former leader for
 a long time. Compare time since last check at the same cost.
 [Inspect the traces](/home/user/data/research/column/exp_00063/003_noisy_practice/comparison.html).
+
+[C65] transferred this competition to XOR with alternating rates.
+Grouping by current or prior activity beat fixed, shuffled and
+unrestricted wiring at two pair checks on live and final tests.
+Wide used 3.6 times the checks and won on lifetime mistakes, 385
+versus 704. It also reached zero final fair errors.
 
 **Compare recent and lifetime access** [C64]. At two checks per
 scene, try the challenger waiting longest instead of the least
@@ -2201,14 +2226,14 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-28 the toolbox links all **691 numbered reports**. The 146 recent records include replications,
+As of 2026-12-28 the toolbox links all **692 numbered reports**. The 147 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
 | Series | Reports | December 27–28 additions | Numbering |
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
-| Columns | 64 | [C17]–[C64] | Includes the earlier [C1]–[C16] baselines |
+| Columns | 65 | [C17]–[C65] | Includes the earlier [C1]–[C16] baselines |
 | LLM fundamentals | 109 | [F22]–[F108] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 484 | [V482]–[V485] | Skips 00048 |
 
@@ -2317,6 +2342,7 @@ Run `./research check` after editing.
 [C62]: column/00062-vote-age/README.md
 [C63]: column/00063-noisy-practice/README.md
 [C64]: column/00064-waiting-pairs/README.md
+[C65]: column/00065-parity-links/README.md
 
 [F1]: llm-fundamentals/00001-karpathy-gpt-local/README.md
 [F2]: llm-fundamentals/00002-llama2c-shakespeare/README.md
