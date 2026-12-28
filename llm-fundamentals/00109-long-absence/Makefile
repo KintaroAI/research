@@ -22,7 +22,7 @@ score:
 verify:
 	$(PYTHON) -Bu ../dev/verify_absence.py "$(TREE)" "$(FIXED)" "$(BASE)" "$(OUT)"
 page:
-	$(PYTHON) -Bu ../dev/absence_page.py "$(OUT)"
+	$(PYTHON) -Bu ../dev/story_absence_page.py "$(OUT)"
 compare:
 	test -n "$(REPEAT)"
 	$(PYTHON) -Bu ../dev/verify_absence.py --compare "$(OUT)" "$(REPEAT)"
