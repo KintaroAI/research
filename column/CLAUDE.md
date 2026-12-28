@@ -1,6 +1,6 @@
 # Column
 
-Latest check (2026-12-28) · c/00070 · Complete. Additional revisions recovered 55/64 changed XOR rules. Clearing local sender statistics after a trusted leader failed raised that to 59/64. Clearing votes alone gained none.
+Latest check (2026-12-28) · c/00071 · Complete. Restoring a saved pair reduced mistakes on the first 32 return scenes from 1,251 to 590. Restoring inputs with empty votes made 801. Four of 54 recalls fired on a novel rule.
 Self-organizing competitive categorization cell — a cortical minicolumn model.
 
 ## Repository Structure
@@ -19,7 +19,7 @@ make test               # legacy import smoke test only, see below
 ```
 
 The legacy `dev/Makefile` flattens its Python assertions into a comment.
-For C32 through C70 run `make test verify` in the experiment directory. The
+For C32 through C71 run `make test verify` in the experiment directory. The
 dedicated tests and archive checks run independently of the legacy recipe.
 
 ## Conventions

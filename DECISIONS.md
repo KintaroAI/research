@@ -595,3 +595,11 @@ Resetting sender counts added four solutions. Clearing votes alone
 drove out stale forecasts but also useful answers. Keep Senders as
 the reference for a clean change. Test later returns and the cost
 of accidental alarms separately.
+
+## Preserve the identity of a useful connection
+
+**28 December 2026.** [C71](column/00071-pair-recall/README.md)
+found that restoring a saved pair helped immediately. Restoring
+the addresses with an empty ballot after the same test caught up
+by 32 scenes. Check whether the early lead requires the original
+computation and what happens with a different rule on return.

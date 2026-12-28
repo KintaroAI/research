@@ -762,6 +762,23 @@ Keep Count for reference and stop this schedule comparison.
 Measure time to find the cue, time to find its inputs and errors while searching separately [C26] [C27].
 Giving the most accurate challengers extra turns increased visible errors from 628 to 900 [C28].
 
+### Restoring a saved pair
+
+When a well supported leader first fails, keep its two sender
+IDs and its complete table [C70] [C71]. When a different trusted
+leader fails, spend the next four challenger checks on the frozen
+pair. Restore it only if all four answers agree. Compare restoring
+just the addresses after the same verdict, checking without acting,
+and continuing ordinary search. Charge for the space, for missing
+the usual challengers and for reading inputs outside the list.
+
+After A → B → A, errors on the first 32 scenes fell from 1,251
+to 590 per 2,560. Reopening the inputs with a new table made 801
+and tied the final result, 76 of 80 solved. Only 54 could try the
+test. All passed on return and four also passed by chance on C.
+The empty-table control uses the old table to decide acceptance.
+Each rule was XOR. [Inspect the four checks](/home/user/data/research/column/exp_00071/001_recall/comparison.html).
+
 [Back to the problem list](#find-a-tool)
 
 ## Transformer fundamentals
@@ -2290,14 +2307,14 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-28 the toolbox links all **697 numbered reports**. The 152 recent records include replications,
+As of 2026-12-28 the toolbox links all **698 numbered reports**. The 153 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
 | Series | Reports | December 27–28 additions | Numbering |
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
-| Columns | 70 | [C17]–[C70] | Includes the earlier [C1]–[C16] baselines |
+| Columns | 71 | [C17]–[C71] | Includes the earlier [C1]–[C16] baselines |
 | LLM fundamentals | 109 | [F22]–[F108] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 484 | [V482]–[V485] | Skips 00048 |
 
@@ -2412,6 +2429,7 @@ Run `./research check` after editing.
 [C68]: column/00068-reopen-links/README.md
 [C69]: column/00069-supported-pairs/README.md
 [C70]: column/00070-rule-reset/README.md
+[C71]: column/00071-pair-recall/README.md
 
 [F1]: llm-fundamentals/00001-karpathy-gpt-local/README.md
 [F2]: llm-fundamentals/00002-llama2c-shakespeare/README.md

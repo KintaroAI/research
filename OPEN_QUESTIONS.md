@@ -115,8 +115,13 @@ protected all seven threatened leaders on static tests. Only 17 of
 
 **Answered for a clean change on 28 December.** [C70](column/00070-rule-reset/README.md)
 reached 55 of 64 with longer practice and 59 after clearing sender
-statistics. Clearing votes alone gained none. Can the learner save a
-parent, recognize a return and avoid using it on another new rule?
+statistics. Clearing votes alone gained none.
+
+**Partly answered for clean returns.** [C71](column/00071-pair-recall/README.md)
+restored all 54 eligible parents on return and made four false
+acceptances on a novel rule. Only the first 32 scenes showed an
+advantage from restoring the archived votes after acceptance.
+Does the identity of the rule matter if the inputs are right?
 Can we avoid storing all 276 pairs even at the start?
 
 [Learned connections protocol](REUSABLE_PREDICTORS.md#3-learned-connections)

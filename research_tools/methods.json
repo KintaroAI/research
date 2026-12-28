@@ -420,9 +420,10 @@
     },
     "related": {
       "rejecting-links-explained-by-shared-activity": "Reject pairs that merely follow common activity before relying on them. C61 tests this when measurement errors allow decoys to displace useful inputs.",
-      "routing-by-cue-order": "Test timing shortcuts with identical current inputs."
+      "routing-by-cue-order": "Test timing shortcuts with identical current inputs.",
+      "restoring-a-saved-pair": "Try a previously supported connection in place of a challenger when a second rule fails."
     },
-    "next": "Keep sender resets for clean changes. Preserve a supported parent and test an unannounced return against further novelty."
+    "next": "Keep sender resets for clean changes. Check the cost of a full initial bank and of noisy alarms."
   },
   "choosing-what-to-pass-between-cells": {
     "aliases": [
@@ -933,5 +934,31 @@
       "weighting-forecasts-by-past-errors": "Compare a fixed route with updating the forecast probabilities as each character arrives."
     },
     "next": "Test retention when ordinary practice disappears. Separately check whether high loss for both invited children can restore missed specialists at fixed cost. Shakespeare parent messages remain paused."
+  },
+  "restoring-a-saved-pair": {
+    "aliases": [
+      "parent recall",
+      "restoring addresses",
+      "saved pair",
+      "recall a rule"
+    ],
+    "inputs": "A leader and one challenger, binary feedback and a local alarm on a contradiction after 32 consistent checks and a complete rule. Save one old pair with its votes. Require a different trusted leader to fail before testing it.",
+    "outputs": "Four frozen predictions, a local decision to restore two input IDs with or without their saved vote counts, and the cost of false acceptance on unfamiliar rules.",
+    "evidence": "C71 restored 76 of 80 exact rules versus 67 after ordinary search. First 32 errors fell from 1,251 to 590 per 2,560. Reopening with empty votes after the same acceptance check made 801 and tied the final result.",
+    "limits": "Two changing pairs, clean feedback and on-demand access to old inputs. Only 54/80 receivers learned both rules in time. Every target pair used XOR.",
+    "code": [
+      "column/dev/pair_recall.py:stream",
+      "column/dev/pair_recall.py:train",
+      "column/dev/pair_recall.py:evaluate",
+      "column/dev/pair_recall.py:decide"
+    ],
+    "negative": {
+      "C71": "Four of 54 checks falsely accepted the parent on a novel rule, including two of nine fresh cases. An empty ballot still used the old rule for acceptance."
+    },
+    "related": {
+      "slow-votes-and-fast-warnings": "Use the alarm and ordinary pair selection as the no-recall reference.",
+      "copying-a-learner-under-conflict": "Test how much of a frozen parent needs to be restored after recognizing a return."
+    },
+    "next": "Vary the truth tables. Compare transferred votes on the same old inputs and test blind reinstatement without requiring four matches."
   }
 }
