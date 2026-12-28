@@ -401,6 +401,13 @@ operations. If the resulting boards agree, skip the update. This
 left 273 and 269 useful observations from 429 trials per seed.
 [Routing by cue order](#routing-by-cue-order) covers the confidence test.
 
+**Measure which patterns get practice** [C49]. When explanations
+disagreed, asking about those examples broadened coverage. By bit 32
+the learner had sampled all five families shared by practice and test
+in 30/32 and 27/32 orderings of the two logs. Random managed 7/32 on
+each. A test family can still share the signs of its count changes
+with a familiar one.
+
 Compare against one cell with enough outputs. Local receptive fields helped on a wider conjunction task [C16].
 A recurrent ring failed to beat single cells on either tested task [C15]. On 16 clusters a single 16-output
 cell scored 0.952 versus 0.452 for three residual cells with four outputs each [C13].
@@ -429,6 +436,14 @@ explanations scored 0.22016 and 0.22960 on the two seeds versus
 explanations the remaining evidence can separate. Without the neutral
 family, more `BAB` and fewer `BA` coincided on all 205 usable examples
 per seed. Confidence on neutral cues rose from 50–51% to 58–61%.
+
+**Ask where plausible explanations disagree** [C49]. Rank usable
+examples by the variance of their forecasts weighted by the current
+probability of each explanation. At 64 bits, Brier fell from 0.21320
+and 0.22015 with random practice to 0.20996 and 0.21461. Selection
+screened 429 candidates versus about 103. Only one log supported
+halving the feedback budget. When the neutral family was withheld,
+neutral forecasts worsened on both logs despite better overall scores.
 
 ### Testing a shared symbol
 
@@ -1910,8 +1925,9 @@ The [reusable predictors plan](REUSABLE_PREDICTORS.md) sets the order and descri
    varying it at matched lengths [C44] preserved standard transfer. Matching move totals
    [C45] confirmed sensitivity to order. Groupings can differ and still produce the same
    effect [C46]. When two readings are legal, order can help [C47]. Estimates
-   of cue reliability transferred inconsistently [C48]. Test whether selecting
-   examples where explanations disagree helps at a fixed feedback budget.
+   of cue reliability transferred inconsistently [C48]. Selecting disagreements
+   helped at fixed feedback [C49]. Compare with selecting from the least
+   sampled family to separate adaptive choice from better coverage.
 
 ### Other open questions
 
@@ -1942,14 +1958,14 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-27 the toolbox links all **672 numbered reports**. The 127 recent records include replications,
+As of 2026-12-27 the toolbox links all **673 numbered reports**. The 128 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
 | Series | Reports | December 27 additions | Numbering |
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
-| Columns | 48 | [C17]–[C48] | Includes the earlier [C1]–[C16] baselines |
+| Columns | 49 | [C17]–[C49] | Includes the earlier [C1]–[C16] baselines |
 | LLM fundamentals | 106 | [F22]–[F105] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 484 | [V482]–[V485] | Skips 00048 |
 
@@ -2042,6 +2058,7 @@ Run `./research check` after editing.
 [C46]: column/00046-split-effects/README.md
 [C47]: column/00047-ambiguous-context/README.md
 [C48]: column/00048-cue-reliability/README.md
+[C49]: column/00049-practice-selection/README.md
 
 [F1]: llm-fundamentals/00001-karpathy-gpt-local/README.md
 [F2]: llm-fundamentals/00002-llama2c-shakespeare/README.md

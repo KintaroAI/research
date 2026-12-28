@@ -132,11 +132,16 @@ learned near-even odds there with all practice. On unfamiliar patterns
 only one seed beat fixed 75% confidence. Without the neutral family,
 two rules agreed on every usable practice example.
 
-Can the learner choose examples that distinguish competing rules?
-Give it the same pool as random selection and compare after 8, 16,
-32 and 64 usable feedback bits. Count candidates inspected and track
-which families remain unseen. Keep the fixed 75% control and score
-neutral and informative conflicts separately.
+[C49](column/00049-practice-selection/README.md) chose examples
+where plausible explanations disagreed. This beat random practice on
+both logs at 32 and 64 useful bits. It also covered more families and
+screened about four times as many candidates at 64.
+
+Does a simpler coverage rule explain the improvement? At the same
+budgets, pick the least sampled available family from the same pool,
+breaking ties by the same shuffle. Compare with disagreement and
+random practice. Watch neutral forecasts when no neutral examples
+are available. Unseen combinations of count signs remain open.
 
 [Recursive composition protocol](REUSABLE_PREDICTORS.md#4-recursive-composition)
 

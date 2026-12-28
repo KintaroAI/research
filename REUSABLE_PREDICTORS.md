@@ -12,18 +12,19 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-[C48](column/00048-cue-reliability/README.md) learned when to trust
-a noisy cue from edit feedback. With all practice, confidence on
-neutral cues was 50–51%. On unfamiliar word-count patterns only one
-seed beat fixed 75% confidence. Removing the neutral family left
-two explanations tied on every usable example.
+[C49](column/00049-practice-selection/README.md) selected examples
+where plausible explanations disagreed. This beat random practice at
+32 and 64 useful bits on both logs. It also broadened family coverage,
+needed about four times the inspections at 64 and worsened neutral
+forecasts when the neutral family was excluded.
 
-**Next proposal** · Let the learner choose practice examples where
-likely explanations disagree. Compare with random selection at 8, 16,
-32 and 64 useful feedback bits. Count candidates inspected and measure
-transfer to unseen patterns on the same 839 longer strings. Start with
-`./research tool "cue reliability"`, [the estimator](column/dev/cue_reliability.py)
-and [the C48 viewer](/home/user/data/research/column/exp_00048/001_reliability/comparison.html).
+**Next proposal** · Test whether coverage alone explains the gain.
+Choose from the least sampled available family, breaking ties by the
+same shuffle. Compare with both C49 policies at 8, 16, 32 and 64 bits.
+Keep the family exclusions and separate neutral scores. Start with
+`./research tool "practice selection"`, [the selector](column/dev/practice_selection.py)
+and [the C49 viewer](/home/user/data/research/column/exp_00049/001_selection/comparison.html).
+
 [Earlier admission
 with four slots](column/00038-limited-memory/README.md) and the
 [weaker-signal test](#3-learned-connections) remain open.
@@ -214,8 +215,10 @@ tested two rules for combining scores. Different cuts sometimes
 preserved even the edited outcome. [C47](column/00047-ambiguous-context/README.md)
 allowed both groupings and found that preceding context helped on
 conflicts. [C48](column/00048-cue-reliability/README.md) found that
-estimates of cue reliability transferred inconsistently. Test selecting
-practice examples that separate competing rules before adding a third round.
+estimates of cue reliability transferred inconsistently.
+[C49](column/00049-practice-selection/README.md) improved forecasts
+by asking where likely explanations disagreed. Compare with sampling
+underrepresented families before adding a third round.
 
 Start with asymmetric tiles. Independently learn **A** to rotate a tile a quarter turn, **B** to reflect it
 and **C** to locate a marked feature. Freeze all three. Choose examples on which order changes the answer.

@@ -1,6 +1,6 @@
 # Column
 
-Latest check (2026-12-27) · c/00048 · Complete. On unfamiliar word-count patterns, learned cue reliability beat fixed 75% confidence on one seed and lost on the other. With all practice, confidence on neutral cues was 50.07% and 51.05%.
+Latest check (2026-12-27) · c/00049 · Complete. Selecting disagreements beat random practice at 32 and 64 useful bits on both logs. At 64 it screened 429 candidates versus about 103 for random practice.
 Self-organizing competitive categorization cell — a cortical minicolumn model.
 
 ## Repository Structure
@@ -19,7 +19,7 @@ make test               # legacy import smoke test only, see below
 ```
 
 The legacy `dev/Makefile` flattens its Python assertions into a comment.
-For C32 through C48 run `make test verify` in the experiment directory. The
+For C32 through C49 run `make test verify` in the experiment directory. The
 dedicated tests and archive checks run independently of the legacy recipe.
 
 ## Conventions

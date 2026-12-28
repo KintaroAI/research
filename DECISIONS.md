@@ -341,3 +341,16 @@ and fewer `BA`. Test whether selecting examples that separate likely
 explanations improves forecasts over random practice with the same
 feedback budget. Revisit adoption if the gain holds on both seeds
 and the learner distinguishes neutral from informative cues.
+[C49 tested that choice](#keep-disagreement-as-an-option-when-feedback-is-scarce).
+
+## Keep disagreement as an option when feedback is scarce
+
+**27 December 2026.** [C49](column/00049-practice-selection/README.md)
+beat random practice on both logs at 32 and 64 useful bits. At 64 it
+beat fixed 75% confidence and passed the confidence checks with all
+families available. Use it as a benchmark when candidate screening
+is cheap and feedback scarce. It needed 429 inspections versus about
+103 and only one log supported halving feedback. On excluded families
+the overall gain hid worse neutral forecasts. Retain the fixed control
+and compare with a policy that simply spreads practice across families
+before attributing the gain to the learner's changing beliefs.
