@@ -1,6 +1,6 @@
 # Column
 
-Latest check (2026-12-28) · c/00111 · Complete. Requesting raw history when every candidate had failed fixed all 84 flagged tasks on three fresh layouts. Held errors fell from 4,146 to 1,486. Without replay they rose to 6,298.
+Latest check (2026-12-28) · c/00112 · Complete. With the first 21 records, adaptive questions solved 207 of 228 requests versus 159 with fixed questions. Full memory solved 224. Only ten layouts triggered.
 Self-organizing competitive categorization cell — a cortical minicolumn model.
 
 ## Repository Structure
@@ -19,7 +19,7 @@ make test               # legacy import smoke test only, see below
 ```
 
 The legacy `dev/Makefile` flattens its Python assertions into a comment.
-For C32 through C111 run `make test verify` in the experiment directory. The
+For C32 through C112 run `make test verify` in the experiment directory. The
 dedicated tests and archive checks run independently of the legacy recipe.
 
 ## Conventions

@@ -1289,6 +1289,19 @@ requires reliable feedback and up to 612 bits of experience
 per task. One earlier task regressed.
 [Inspect a contradiction](/home/user/data/research/column/exp_00111/001_request_input/comparison.html).
 
+**Choose questions using the memory you actually kept**
+[C112]. Leave all 228 requests and the remaining answer
+budget fixed. With the first 21 raw examples, choosing
+questions from current disagreements solved 207 tasks
+versus 159 with the full-history reader's fixed questions.
+Full replay solved 224. Recovering 90% of the improvement
+in each group needed 21 initial or 22 recent records with
+adaptive questions, 30 either way with fixed questions.
+Only ten affected layouts. No clear winner between first
+and recent. Matching the full result still needed the first
+30. Pay for the buffer even on tasks that never switch.
+[Try the memory slider](/home/user/data/research/column/exp_00112/001_recent_history/comparison.html).
+
 [Back to the problem list](#find-a-tool)
 
 ## Transformer fundamentals
@@ -3125,14 +3138,14 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-28 the toolbox links all **763 numbered reports**. The 218 recent records include replications,
+As of 2026-12-28 the toolbox links all **764 numbered reports**. The 219 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
 | Series | Reports | December 27–28 additions | Numbering |
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
-| Columns | 111 | [C17]–[C111] | Includes the earlier [C1]–[C16] baselines |
+| Columns | 112 | [C17]–[C112] | Includes the earlier [C1]–[C16] baselines |
 | LLM fundamentals | 134 | [F22]–[F133] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 484 | [V482]–[V485] | Skips 00048 |
 
@@ -3288,6 +3301,7 @@ Run `./research check` after editing.
 [C109]: column/00109-recombine-detectors/README.md
 [C110]: column/00110-request-examples/README.md
 [C111]: column/00111-request-input/README.md
+[C112]: column/00112-recent-history/README.md
 
 [F1]: llm-fundamentals/00001-karpathy-gpt-local/README.md
 [F2]: llm-fundamentals/00002-llama2c-shakespeare/README.md

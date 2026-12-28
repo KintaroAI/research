@@ -51,12 +51,15 @@ versus 6,760 relearned and 424 shuffled. At 64 relearning
 led. [C110](column/00110-request-examples/README.md) asked for
 examples on which leading predictions disagreed. Four
 chosen answers fixed 1,015 wrong ties versus 292 random.
-[C111](column/00111-request-input/README.md) requested raw
-history if all candidates had made mistakes. It solved all
-84 flagged tasks, reducing held errors from 4,146 to 1,486.
-Switching without history raised them to 6,298. Only three
-fresh layouts triggered. Test how short that memory can be.
-[See which tasks needed help](/home/user/data/research/column/exp_00111/001_request_input/comparison.html).
+[C111](column/00111-request-input/README.md) reduced held
+errors from 4,146 to 1,486 by requesting raw history after
+all candidates failed. Switching empty cost 6,298.
+[C112](column/00112-recent-history/README.md) used the first
+21 records and let the reader pick its remaining questions.
+That solved 207 of 228 requests versus 159 with fixed
+questions and 224 with full memory. Test the smaller buffer
+on new layouts with controlled detector failures.
+[Try different memory budgets](/home/user/data/research/column/exp_00112/001_recent_history/comparison.html).
 
 [C94](column/00094-asking-once/README.md) found that asking
 by disagreement hurt when all routes lacked the distinction.

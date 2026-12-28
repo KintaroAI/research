@@ -348,6 +348,10 @@ a request for raw inputs?
 [C111](column/00111-request-input/README.md) solved all 84 flagged
 tasks on fresh layouts. The benefit disappeared without
 experience memory. How far can we shorten that history?
+[C112](column/00112-recent-history/README.md) recovered 90%
+with the first 21 records if the reader chose its own
+questions. Does that small buffer transfer to new layouts
+when more detectors have lost distinctions?
 
 **Equally valid groupings.** [C86](column/00086-shared-pairs/README.md)
 learned both layers from only upper reports. On 8602 different

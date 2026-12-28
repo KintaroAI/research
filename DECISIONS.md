@@ -1145,3 +1145,13 @@ all twelve by the seventh new example. None of the twelve
 matched controls fired. Keep the four timing failures and
 test actual learning on every schedule before recommending
 a new deadline.
+
+## Choose questions using the records still available
+
+**28 December 2026.** [C112](column/00112-recent-history/README.md)
+fixed the request times and number of answers. Given
+the first 21 records, asking questions from its own
+uncertainty solved 207 tasks versus 159 using the
+full reader's questions. Keep adaptive questions in
+the next comparison. No evidence to favor one end of
+the history across both question policies.
