@@ -296,6 +296,7 @@ Pure CPU, PyTorch. ~5,000 steps/s for instantaneous and streaming.
 | [00053](00053-shared-questions/README.md) | How much practice can two predictors choose together? | Complete · C52’s 32 pairs, 64 answers per learner. Mean Brier was 0.211950 independently, 0.212712 sharing all choices and 0.212557 sharing the first 56. Both ways of sharing met the tolerance only in the transfer test. |
 | [00054](00054-cell-curiosity/README.md) | Can disagreement guide practice in a network of learning cells? | Complete · Eight learning cells, 64 steps, two seeds. At 64, random joint Brier was 0.55298 and 0.38773 versus 0.71168 and 0.50944 with shared selection. Spacing eight private choices had mixed effects. |
 | [00055](00055-random-exploration/README.md) | Is early or recurring random exploration more useful? | Complete · Both schedules rescued a pattern missed in C54. Periodic beat Warmup on Brier and beat Random on accuracy on both seeds. Random still led on Brier. Warmup lost 607 correct cases on a different pattern. |
+| [00056](00056-prototype-swaps/README.md) | What changed when a correct prediction was lost? | Planned · Cross C55 prototype locations and label counts on both seeds. |
 
 ## Repository structure
 
