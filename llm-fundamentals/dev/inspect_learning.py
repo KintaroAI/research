@@ -50,6 +50,10 @@ if __name__ == '__main__':
     out = Path(sys.argv[1])
     report = json.loads((out/'summary.json').read_text())
     result = {order:inspect(out/order, report[order]) for order in ('SG','GS')}
-    (out/'diagnostics.json').write_text(json.dumps(result, indent=2, allow_nan=False)+'\n')
+    target = out/'diagnostics.json'
+    if target.exists():
+        assert json.loads(target.read_text()) == result
+    else:
+        target.write_text(json.dumps(result, indent=2, allow_nan=False)+'\n')
     for order, checks in result.items():
         print(order, checks['new'])
