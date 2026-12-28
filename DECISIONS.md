@@ -1070,3 +1070,11 @@ without a correct candidate. Shuffled tables solved only
 424 versus 7,956 intact at equal search cost. Ask for a
 distinguishing example before retraining the lower layer.
 Keep Scratch as a check because it won by 64 reports.
+
+## Test repeated surprises on gradual change
+
+**28 December 2026.** [F127](llm-fundamentals/00127-gradual-style/README.md)
+missed both arrivals when ordinary practice was interleaved
+more gradually. By the time 22 of 32 examples came from
+Shakespeare, 109 of the reference 256 did too. Check
+individual unusual passages before paying for another pair.

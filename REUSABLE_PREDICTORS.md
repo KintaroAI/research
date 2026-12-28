@@ -22,8 +22,11 @@ Stories cost about 0.011 extra and forecasts doubled.
 six abrupt mixtures in 17–23 passages and kept Shakespeare
 loss within +0.00137 during return. Checking only every 64
 missed twice in [F123](llm-fundamentals/00123-notice-style/README.md).
-Test gradual change and first exposure on new initializations.
-[See when each split happens](/home/user/data/research/llm-fundamentals/exp_00125/001_rolling/comparison.html).
+[F127](llm-fundamentals/00127-gradual-style/README.md) missed both gradual
+arrivals with the same texts. The reference rose too. Loss
+rose 0.398–0.400 versus at most 0.00332 with Permanent.
+Check repeated unusual passages and first exposure.
+[See why the detector missed](/home/user/data/research/llm-fundamentals/exp_00127/001_gradual/comparison.html).
 
 [F126](llm-fundamentals/00126-choose-style/README.md) gave each
 pair its own decisions after [F124](llm-fundamentals/00124-private-style/README.md).

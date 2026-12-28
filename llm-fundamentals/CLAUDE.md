@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest (2026-12-28) · F00126 · Three small pairs passed when they chose their own updates. The smallest, private feedforward layers plus embeddings and final normalization, saved 17.6% of weights and 29.4% of training storage. F119 is running. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest (2026-12-28) · F00127 · The rolling mean missed both gradual changes with exactly the same texts. Shakespeare worsened by 0.398–0.400 during return. The permanent pair lost at most 0.00332. F119 is running. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 

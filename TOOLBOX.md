@@ -2644,6 +2644,16 @@ on the four story controls. Overlapping windows, one seed,
 previously familiar styles and one reordered mix.
 [Replay each check](/home/user/data/research/llm-fundamentals/exp_00125/001_rolling/comparison.html).
 
+**Vary spacing at fixed exposure** [F127]. Reorder F125 Fresh
+from 32 to 480 Shakespeare passages per successive 1,024,
+keeping within-source order. Only three arrive by passage
+128. Neither rolling mean ever triggered. At passage 275
+the recent losses already exceeded those that triggered
+Fresh, but the older mean and spread rose too. On return
+Shakespeare loss rose by 0.398–0.400, exactly as with Single.
+The permanent pair lost at most 0.00332. One shared schedule.
+[Inspect the moving reference](/home/user/data/research/llm-fundamentals/exp_00127/001_gradual/comparison.html).
+
 **Track later interruptions** [F100]. Check the dormant backup on eight characters
 out of 32. Let it vote for the next 32 if it beat the moving pair by more than 0.03
 bits per character. This used 41.53% of backup forecasts on the incoming stream.
@@ -3017,7 +3027,7 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-28 the toolbox links all **754 numbered reports**. The 209 recent records include replications,
+As of 2026-12-28 the toolbox links all **755 numbered reports**. The 210 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
@@ -3025,7 +3035,7 @@ used open tests and left the closed exam sealed.
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
 | Columns | 109 | [C17]–[C109] | Includes the earlier [C1]–[C16] baselines |
-| LLM fundamentals | 127 | [F22]–[F126] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
+| LLM fundamentals | 128 | [F22]–[F127] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 484 | [V482]–[V485] | Skips 00048 |
 
 A link under *Related* points to a variant, baseline, diagnostic or implementation in the same family. Some earlier
@@ -3306,6 +3316,7 @@ Run `./research check` after editing.
 [F124]: llm-fundamentals/00124-private-style/README.md
 [F125]: llm-fundamentals/00125-rolling-loss/README.md
 [F126]: llm-fundamentals/00126-choose-style/README.md
+[F127]: llm-fundamentals/00127-gradual-style/README.md
 
 [V1]: visual-motor-agent/00001-pixel-agent-and-babbling/README.md
 [V2]: visual-motor-agent/00002-acting-without-reward/README.md

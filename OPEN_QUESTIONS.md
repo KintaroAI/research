@@ -95,6 +95,9 @@ Can more frequent checks recover the other two safely?
 [F125](llm-fundamentals/00125-rolling-loss/README.md) recovered both misses. All
 six tests passed with four quiet story controls. What if arrivals
 are gradual, Shakespeare is wholly new or the backup is smaller?
+[F127](llm-fundamentals/00127-gradual-style/README.md) lost both splits when
+only timing changed. Can repeated rare losses reveal a
+change while the rolling threshold is still low?
 
 **Detecting an unfamiliar change.** [F118](llm-fundamentals/00118-frozen-alarms/README.md)
 detected all 96 change positions with two signals from one

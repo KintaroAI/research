@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>F127 · A change in pace</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f6f4ed;color:#172e31;font:15px/1.48 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1080px;padding:34px 20px;margin:auto}
+header{padding:4px 2px 15px}
+h1,h2{font:normal clamp(32px,5vw,58px)/1.05 Georgia,serif;margin:9px 0}
+h2{font-size:26px;margin:0 0 10px}
+p{max-width:93ch;margin:8px 0}
+small{font-size:12px;font-weight:700;color:#126357;letter-spacing:1.7px}
+section{background:#fff;border:1px solid #d8dfd9;padding:22px;margin:16px 0;border-radius:14px}
+.flex,.keys{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+.keys{font-size:13px;color:#42585b;margin:10px 0}
+.keys i{display:inline-block;vertical-align:middle;width:16px;height:5px;border-radius:3px;margin-right:4px}
+.controls{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+button,select{border-radius:7px;padding:9px;font:600 14px system-ui;color:#214447;border:1px solid #c0cfc8;background:#fff}
+button:enabled,select{cursor:pointer}
+button:disabled{opacity:.5}
+button:enabled:hover,select:hover{background:#e7f2ed}
+input[type=range]{width:100%;accent-color:#0c7261;margin:6px 0}
+select{width:100%;margin-top:5px}
+label{font-weight:650;font-size:13px}
+.hint{font-size:13px;color:#4b6264}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:16px 0}
+.cards div{background:#edf4ef;border-radius:9px;padding:12px}
+.cards b{display:block;font-size:27px;font-weight:600}
+.cards span{font-size:13px;color:#405e5a}
+#signal{width:100%;display:block;height:200px;cursor:crosshair;touch-action:pan-y}
+#strip{width:100%;display:block;height:63px}
+#chart{background:#fafaf8;border-radius:8px;padding:5px}
+.sheet{overflow:auto;margin-top:12px}
+table{font-size:14px;border-collapse:collapse;width:100%;white-space:nowrap}
+td,th{text-align:right;padding:8px 9px;border-bottom:1px solid #e0e6e1}
+th{font-weight:600;color:#435f60}
+td:first-child,th:first-child{text-align:left}
+tr.sel{background:#e4f2eb}
+caption{text-align:left;font-weight:650;color:#345c58;padding:5px 0}
+#density{display:grid;grid-template-columns:repeat(8,1fr);gap:6px;margin:14px 0 6px}
+#density button{display:grid;align-items:end;grid-template-rows:54px auto;padding:6px;gap:5px}
+#density div{display:flex;align-items:flex-end;gap:4px;height:54px;justify-content:center}
+#density i{display:block;flex:1;max-width:26px;border-radius:3px 3px 0 0}
+#density button[aria-pressed=true]{background:#eef3f0;box-shadow:0 0 0 2px #186659}
+.note{background:#f9f2e4;padding:12px;border-radius:7px;margin:10px 0}
+#readout,#where{font-weight:600;color:#25524f}
+@media(max-width:690px){main{padding:20px 10px}section{padding:14px}.controls{grid-template-columns:1fr}.cards{grid-template-columns:1fr 1fr}.cards b{font-size:clamp(20px,6vw,27px)}
+#density{gap:4px}#density button{padding:4px 2px;font-size:12px}#density div{gap:2px}button{font-size:13px}td,th{padding:7px}}
+</style>
+<main>
+<header><small>F127 &nbsp; / &nbsp; NATURAL WRITING STYLES</small>
+<h1>A change in pace</h1>
+<p>Does the same rise in difficulty stand out when it arrives slowly? Both streams mix 2,048 Shakespeare passages into 6,144 stories. Only their spacing changes. The learner sees no source labels.</p></header>
+<div class="controls">
+<label>Prior learning<select id="order"><option value="SG">Shakespeare first (SG)</option><option value="GS">Stories first (GS)</option></select></label>
+<label>Selected interleaving<select id="mix"><option>Gradual</option><option value="Fresh">Abrupt (F125 Fresh)</option></select></label>
+<label>Practice rule<select id="rule"><option>Rolling</option><option>Permanent</option><option>Single</option></select></label>
+</div>
+<section><h2>When did loss raise the alarm?</h2>
+<p>After 4,068 stories, the mix begins. Rolling checks every passage. A first crossing adds a recent copy starting on the next passage. The deadline is 128 passages into the mix.</p>
+<div id="cards" class="cards"></div>
+<div class="sheet"><table><caption>Rolling in both streams</caption><thead><tr><th>Stream</th><th>First play¹</th><th>In first 128</th><th>Split at¹</th><th>In backup</th><th>By split</th><th>Control</th></tr></thead><tbody id="compare"></tbody></table></div>
+<p class="hint">¹ Passage numbers start at one in the mix. Counts refer to Shakespeare passages. Control replaces them with paired stories. A snapshot is taken every 64 passages until a split.</p>
+<div class="keys"><span><i style="background:#b95b29"></i>Gradual</span><span><i style="background:#426584"></i>Abrupt</span><span>Shakespeare passages in each block of 1,024. Select a block.</span></div>
+<div id="density"></div>
+<p id="where"></p>
+<div class="keys"><span><i style="background:#007565"></i>Last 32</span><span><i style="background:#9a4566"></i>Threshold</span><span><i style="background:#626e83"></i>Previous 256</span><span><i style="background:#bc622e"></i>Shakespeare</span></div>
+<div id="chart"><canvas id="signal" width="1200" height="250" aria-label="Rolling loss and threshold in a window of 128 mixed passages"></canvas></div>
+<input id="cursor" type="range" min="1" max="8192" value="1" aria-label="Passage in mix">
+<p id="readout"></p>
+<div class="flex"><button id="start">First 128</button><button id="peak">Early peak</button><button id="alert">Alarm</button><button id="prev">−128</button><button id="next">+128</button><button id="last">Last 128</button></div>
+<p class="hint">Select a point above or move the slider. Values are bits per character for Single, which matches Rolling through the alarm and continues alone afterward. Threshold is the previous mean plus 15/16 of its sample standard deviation.</p>
+</section>
+<section><h2>Who got the practice?</h2>
+<p id="role"></p>
+<div class="keys"><span><i style="background:#bc622e"></i>Text above</span><span><i style="background:#cedbd5"></i>First reader below</span><span><i style="background:#007565"></i>Second reader below</span></div>
+<canvas id="strip" width="1280" height="60" aria-label="Source and update decisions for the selected 128 passages"></canvas>
+<p id="writes"></p>
+<div class="sheet"><table><caption>Updates to the second reader</caption><thead><tr><th>Rule</th><th>Warmup</th><th>Mixed stories</th><th>Shakespeare</th><th>Return</th><th>Switches</th></tr></thead><tbody id="credit"></tbody></table></div>
+<div class="sheet"><table><caption>Selected rule by block</caption><thead><tr><th>Block</th><th>Stories</th><th>Second writes</th><th>Story loss</th><th>Shakespeare</th><th>Second writes</th><th>Shakespeare loss</th></tr></thead><tbody id="stages"></tbody></table></div>
+</section>
+<section><h2>What survived the return?</h2>
+<label>Frozen test<select id="when"><option value="0">Start</option><option value="4068">Before mixing</option><option value="4324">256 mixed</option><option value="6116">2,048 mixed</option><option value="12260">8,192 mixed</option><option value="16384" selected>After 4,124 more stories</option></select></label>
+<div class="sheet"><table><caption>Deployed loss on 506 open passages per source</caption><thead><tr><th>Rule</th><th>Stories</th><th>Shakespeare</th><th>Change since mix ended</th></tr></thead><tbody id="tests"></tbody></table></div>
+<p id="individual"></p>
+<div class="sheet"><table><caption>Live loss and forecast cost</caption><thead><tr><th>Rule</th><th>Mix</th><th>Stories</th><th>Shakespeare</th><th>Return</th><th>Checks</th><th>Targets</th></tr></thead><tbody id="live"></tbody></table></div>
+<p class="hint">Lower is better. Loss covers the last 96 characters in each passage. Live targets count every character forecast, including all 32 context targets. A pair starts with equal shares and adjusts after each character.</p>
+<p class="note" id="decision"></p>
+</section>
+</main>
+<script>
+'use strict'
+const src=@DATA@, el=id=>document.getElementById(id), val=id=>el(id).value
+const rules=['Single','Permanent','Rolling'], mixes=['Gradual','Fresh']
+const fmt=x=>x===null?'—':x.toLocaleString('en-US'), num=x=>x===null?'—':x.toFixed(5)
+const key=m=>val('order')+'/'+m, selected=()=>src.results[key(val('mix'))]
+const row=(on,cells)=>'<tr class="'+(on?'sel':'')+'">'+cells.map(x=>'<td>'+x+'</td>').join('')+'</tr>'
+const card=(name,value)=>'<div><span>'+name+'</span><b>'+value+'</b></div>'
+const count=str=>str.replaceAll('0','').length
+function jump(j){el('cursor').value=j;focusWindow()}
+function linePlot(data, flags, pos) {
+ const c=el('signal'),ctx=c.getContext('2d'),w=c.width,h=c.height,x=i=>65+i*(w-87)/127
+ ctx.clearRect(0,0,w,h)
+ const low=Math.floor(5*Math.min(...data.flat()))/5, high=Math.ceil(5*Math.max(...data.flat()))/5
+ const y=v=>15+(high-v)*195/(high-low||1)
+ ctx.font='18px system-ui';ctx.fillStyle='#364d50';ctx.strokeStyle='#d3dfda';ctx.lineWidth=1
+ for(let i=0;i<4;i++){
+  const v=low+i*(high-low)/3
+  ctx.fillText(v.toFixed(2),5,y(v)+6);ctx.beginPath();ctx.moveTo(62,y(v));ctx.lineTo(w-10,y(v));ctx.stroke()
+ }
+ ctx.fillStyle='#bc622e'
+ for(let i=0;i<128;i++)if(+flags[i])ctx.fillRect(x(i)-3,222,6,20)
+ ;['#007565','#9a4566','#626e83'].forEach((color,k)=>{
+  ctx.strokeStyle=color;ctx.lineWidth=3;ctx.beginPath()
+  data.forEach((a,i)=>{if(i)ctx.lineTo(x(i),y(a[k]));else ctx.moveTo(x(i),y(a[k]))});ctx.stroke()
+ })
+ ctx.strokeStyle='#182f32';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(x(pos),0);ctx.lineTo(x(pos),250);ctx.stroke()
+}
+function focusWindow(){
+ const m=val('mix'),id=key(m),a=selected(),r=val('rule'),j=+val('cursor')-1,start=j-j%128
+ const flags=src.flags[m].slice(start,start+128),series=src.curves[id].slice(start,start+128),v=series[j-start]
+ const writes=src.choices[id][r].slice(4068+start,4068+start+128)
+ el('where').textContent='Mixed passages '+fmt(start+1)+'–'+fmt(start+128)+' · '+count(flags)+' Shakespeare'
+ el('readout').textContent='At '+fmt(j+1)+', recent loss '+num(v[0])+' vs threshold '+num(v[1])+'. Difference '+num(v[0]-v[1])+'.'
+ linePlot(series,flags,j-start)
+ el('prev').disabled=start===0;el('next').disabled=start===8064
+ const ctx=el('strip').getContext('2d')
+ for(let i=0;i<128;i++){
+  ctx.fillStyle=+flags[i]?'#bc622e':'#f5eee7';ctx.fillRect(i*10,2,9,25)
+  ctx.fillStyle=+writes[i]?'#007565':'#cedbd5';ctx.fillRect(i*10,32,9,25)
+ }
+ el('writes').textContent=r+' gave the second reader '+count(writes)+' of these 128 passages.'
+ const b=Math.floor(j/1024), live=a.arms[r].online
+ el('stages').innerHTML=Array.from({length:8},(_,i)=>{
+  const p=live['play'+i],s=live['story'+i]
+  el('density').children[i].setAttribute('aria-pressed',String(i===b))
+  return row(b===i,[i+1,s.n,s.writes,num(s.pair),p.n,p.writes,num(p.pair)])
+ }).join('')
+}
+function draw(){
+ const m=val('mix'),a=selected(),e=a.exposure,r=val('rule'),p=val('when'),g=a.gates
+ el('cards').innerHTML=card('Delay in passages',fmt(e.delay))+card('Shakespeare by split',fmt(e.seen))+card('First 128 peak gap',num(e.peak))+card('Quality criteria',g.quality?'Passed':'Missed')
+ el('compare').innerHTML=mixes.map(k=>{
+  const c=src.results[key(k)],h=c.exposure
+  return row(k===m,[k==='Fresh'?'Abrupt':k,h.first,h.early,fmt(h.delay),fmt(h.saved_seen),fmt(h.seen),c.control.alerts.Rolling||'Quiet'])
+ }).join('')
+ el('alert').disabled=e.delay===null||e.delay<1||e.delay>8192
+ el('density').innerHTML=Array.from({length:8},(_,i)=>{
+  const values=mixes.map(k=>src.results[key(k)].arms.Single.online['play'+i].n)
+  return '<button title="Block '+(i+1)+' · '+values[0]+' gradual and '+values[1]+' abrupt"><div><i style="background:#b95b29;height:'+values[0]/5+'%"></i><i style="background:#426584;height:'+values[1]/5+'%"></i></div>'+(i+1)+'</button>'
+ }).join('')
+ Array.from(el('density').children).forEach((btn,i)=>btn.onclick=()=>jump(1+1024*i))
+ el('role').textContent={Rolling:'After an alarm, both readers predict. The better one on the 128 targets gets the update.',Permanent:'Two readers compete from the beginning. A tie goes to the first.',Single:'One reader learns from every passage.'}[r]
+ const table=(id,f)=>{el(id).innerHTML=rules.map(k=>row(r===k,[k,...f(a.arms[k])])).join('')}
+ table('credit',h=>[...['before','story','play','return'].map(z=>fmt(h.online[z].writes)+' / '+fmt(h.online[z].n)),fmt(h.cost.switches)])
+ table('live',h=>[...['mix','story','play','return'].map(z=>num(h.online[z].pair)),fmt(h.cost.checks),fmt(h.cost.targets)])
+ table('tests',h=>[num(h.probes[p].story.pair),num(h.probes[p].play.pair),+p<12260?'—':num(h.probes[p].play.pair-h.probes['12260'].play.pair)])
+ const probe=a.arms[r].probes[p]
+ el('individual').textContent=r+' individual losses (stories / Shakespeare) · first '+num(probe.story.first)+' / '+num(probe.play.first)+(probe.play.second===null?' · second inactive':' · second '+num(probe.story.second)+' / '+num(probe.play.second))
+ const labels={timely:'timing',acquire:'learning Shakespeare',retain:'keeping Shakespeare',story:'keeping stories',single:'versus Single',permanent:'versus Permanent'}
+ const missed=Object.keys(labels).filter(k=>!g[k])
+ el('decision').textContent=(missed.length?'Rolling missed '+missed.join(', ')+'.':'Rolling passed every criterion.')+' It made '+fmt(a.arms.Permanent.cost.targets-a.arms.Rolling.cost.targets)+' fewer live forecasts than Permanent.'
+ focusWindow()
+}
+for(const id of ['when','order','mix','rule'])el(id).onchange=draw
+el('cursor').oninput=focusWindow
+el('start').onclick=()=>jump(1);el('peak').onclick=()=>jump(selected().exposure.peak_at)
+el('alert').onclick=()=>jump(selected().exposure.delay);el('last').onclick=()=>jump(8192)
+el('prev').onclick=()=>jump(+val('cursor')-128);el('next').onclick=()=>jump(+val('cursor')+128)
+el('signal').onclick=e=>{
+ const box=el('signal').getBoundingClientRect(),i=Math.round(127*((e.clientX-box.left)/box.width*1200-65)/1113)
+ jump(128*Math.floor((+val('cursor')-1)/128)+1+Math.min(127,Math.max(0,i)))
+}
+draw()
+</script>
+</html>
