@@ -18,9 +18,9 @@ SCORES = 'df60ab114c41a7cbc174fd28462f60c0287561924c8de336c8c72eeeb023c9cd'
 PATHS = ('AA', 'AB', 'BB', 'BA')  # recipient first, selector second
 
 
-def simulate(items, requests, seed, cues, transform):
-    """Simulator only. B shares the candidate pool and addresses but no A outcomes."""
-    rng = Random(51000+seed)
+def simulate(items, requests, seed, cues, transform, *, draw_seed=None):
+    """Keep the cue convention fixed while drawing independent answers."""
+    rng = Random(51000+seed if draw_seed is None else draw_seed)
     log = []
     for r, index in zip(items, requests, strict=True):
         intended, draw, chosen = rng.randrange(2), rng.randrange(4), rng.randrange(2)
@@ -35,10 +35,10 @@ def simulate(items, requests, seed, cues, transform):
     return log
 
 
-def second_stream(items, old, prior):
+def second_stream(items, old, prior, *, draw_seed=None):
     transform, cues = setup(old)
     requests = [r['train']['request'] for r in prior['records'] if len(r['raw']) == 14]
-    log = simulate(items, requests, old['seed'], cues, transform)
+    log = simulate(items, requests, old['seed'], cues, transform, draw_seed=draw_seed)
 
     def reveal(i):
         assert items[i]['usable']
