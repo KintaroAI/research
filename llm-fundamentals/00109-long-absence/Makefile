@@ -11,7 +11,7 @@ export OPENBLAS_NUM_THREADS := 1
 export OMP_NUM_THREADS := 1
 .PHONY: test data run SG GS score verify compare page
 test:
-	cd ../dev && $(abspath $(PYTHON)) -B -m unittest -v test_absence
+	cd ../dev && CUDA_VISIBLE_DEVICES=$(SG_GPU) BASE="$(abspath $(BASE))" TREE="$(abspath $(TREE))" $(abspath $(PYTHON)) -B -m unittest -v test_learning_routes test_absence
 data:
 	$(PYTHON) -Bu ../dev/absence_text.py "$(TREE)" "$(FIXED)" "$(BASE)" "$(OUT)"
 run: SG GS
