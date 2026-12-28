@@ -479,3 +479,11 @@ then trailed fully random practice by three and four pairs at
 4,096. Most early successes survived. Retain Random for long
 stationary streams. Revisit guidance for short budgets or a
 changing distribution, tracking both calibration and lost wins.
+
+## Use conditional competition as a mixed training baseline
+
+**28 December 2026.** [F107](llm-fundamentals/00107-learning-routes/README.md)
+passed the learning comparison on both orders. Keep Table 25 and
+the full four-child control. Both old skills remained in practice.
+Test uninterrupted new material before trusting selective learning
+to preserve unused skills.

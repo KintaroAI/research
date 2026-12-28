@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest (2026-12-28) · F00106 · Recent errors advanced the first vote by about four characters. At half the backup forecasts, periodic votes beat earlier checks on spelling returns and all four schedules passed 8/12 cases. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest (2026-12-28) · F00107 · During mixed practice Table 25 saved 37% of prefix forecasts. Loss rose by 0.00258 and 0.00438 bits per character against free competition on new tests. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 

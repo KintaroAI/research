@@ -25,6 +25,14 @@ first entry, subsequent eviction and transfer separately. The
 [Shakespeare parent messages](DECISIONS.md#pause-shakespeare-parent-messages)
 remain paused.
 
+[F107](llm-fundamentals/00107-learning-routes/README.md) saved
+37% of prefix forecasts during mixed practice. Most final cost
+came from limited access during evaluation. Both old skills passed.
+**Long absence in progress** · Continue both orders with 65,536
+new story passages and no rehearsal. Check old tests before return
+training, with original winners and fresh choices. Logs are in
+[exp_00109](/home/user/data/research/llm-fundamentals/exp_00109/).
+
 [F106](llm-fundamentals/00106-earlier-checks/README.md) shortened the wait
 for a backup vote from 24.80 to 20.81 characters. At 50% access, periodic
 voting beat all three checked schedules on spelling returns. Next, reuse
@@ -96,8 +104,10 @@ detectors for finer competition. All four sibling pairs beat both shuffled route
 and each parent's best single child. The tree lost to direct competition. Separate
 the value of the new predictors from the value of restricting access to them.
 [F102](llm-fundamentals/00102-flexible-routing/README.md) recovered access with
-a cheap selector and extra competition on uncertain inputs. Check the same
-decision during learning before growing a third generation.
+a cheap selector and extra competition on uncertain inputs.
+[F107](llm-fundamentals/00107-learning-routes/README.md) passed during
+mixed practice too. Keep the same four children and test an absence
+before growing another generation.
 
 ### First comparison and replication controls
 

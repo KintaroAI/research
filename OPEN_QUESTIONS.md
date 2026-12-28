@@ -29,10 +29,11 @@ found source errors concentrated in close decisions. In [F102](llm-fundamentals/
 Table 25 beat random extra checks in both orders and used 37% fewer prefix forecasts
 than all four children. The old skills passed. We used one seed and a spelling change.
 
-**Next comparison.** Does this rule still work when the winner learns and the
-selector stays fixed? Compare Table 25 with all four on the same fresh stream.
-Cross the training and evaluation routes to measure lasting changes separately
-from access. Natural subtopics and automatic split timing remain open.
+**Answered for mixed practice on 28 December.** [F107](llm-fundamentals/00107-learning-routes/README.md)
+beat lagged openings at equal cost. Restoring access to all four at test
+left gaps below 0.0022 in magnitude. Do old skills survive a long absence?
+Can high loss on the invited pair catch missed story specialists at equal
+cost? Natural subtopics and automatic split timing remain open.
 
 ## Can a generated examination identify a useful parent early?
 

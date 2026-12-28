@@ -1565,7 +1565,17 @@ children compete. Otherwise score just the proposed pair. This saved 37% of
 prefix forecasts and 17–20% of batch time, keeping loss within 0.0013 bits
 per character of always using four. It beat random openings at the same cost.
 Full parent detectors took more forecasts than direct competition. The children
-were frozen. Test the effect of selective updates separately.
+were frozen.
+
+**Cross learning and test access** [F107]. Let the winner update
+on all 128 targets after scoring the last 96. Over 4,096 mixed
+excerpts, Table 25 saved 37% of prefix forecasts and about 21%
+of measured sequential training time. It beat opening one passage
+late at identical cost by 0.00970 and 0.01129 bits per character
+online. On new tests the gap to Free was +0.00258 and +0.00438.
+Restoring access to all four yielded −0.00219 and +0.00065.
+Both original probes passed while ordinary text stayed in practice.
+Check absence separately. [Inspect both orders](/home/user/data/research/llm-fundamentals/exp_00107/comparison.html).
 
 **Reconsider the writer without forcing a switch** [F103]. Score the last
 32 observed characters for each eligible writer, then use the winner's longer
@@ -2049,8 +2059,8 @@ The [reusable predictors plan](REUSABLE_PREDICTORS.md) sets the order and descri
    with [self-generated examinations](#self-generated-retention-tests). Test voting on every paid
    block with the same schedule [F82] [F85] [F87] [F94] [F95] [F96] [F98] [F100] [F105] [F106].
    For [competing descendants](#competing-children-under-frozen-parents), measure what
-   restricting access costs before growing deeper [F101]. Test conditional
-   competition on the two-source stream from [F102]. The Shakespeare
+   restricting access costs before growing deeper [F101]. Conditional
+   competition passed on mixed practice [F102] [F107]. Test long absences. The Shakespeare
    [parent message test is paused](DECISIONS.md#pause-shakespeare-parent-messages) [F103] [F104].
 2. [Smallest necessary branch](REUSABLE_PREDICTORS.md#2-smallest-necessary-branch) compares an interface,
    private vectors, a layer and a whole predictor on the same conflicts [V481] [V295] [F27] [F97] [F99].
@@ -2108,7 +2118,7 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-28 the toolbox links all **684 numbered reports**. The 139 recent records include replications,
+As of 2026-12-28 the toolbox links all **685 numbered reports**. The 140 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
@@ -2116,7 +2126,7 @@ used open tests and left the closed exam sealed.
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
 | Columns | 59 | [C17]–[C59] | Includes the earlier [C1]–[C16] baselines |
-| LLM fundamentals | 107 | [F22]–[F106] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
+| LLM fundamentals | 108 | [F22]–[F107] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 484 | [V482]–[V485] | Skips 00048 |
 
 A link under *Related* points to a variant, baseline, diagnostic or implementation in the same family. Some earlier
@@ -2327,6 +2337,7 @@ Run `./research check` after editing.
 [F104]: llm-fundamentals/00104-writing-together/README.md
 [F105]: llm-fundamentals/00105-backup-patience/README.md
 [F106]: llm-fundamentals/00106-earlier-checks/README.md
+[F107]: llm-fundamentals/00107-learning-routes/README.md
 
 [V1]: visual-motor-agent/00001-pixel-agent-and-babbling/README.md
 [V2]: visual-motor-agent/00002-acting-without-reward/README.md

@@ -20,7 +20,7 @@ F = language, S = sorting, C = columns, V = visual motor. Each finding holds in 
 - **Choosing actions** Fix candidates to isolate ranking. Repeating moves improved ranking but hurt returns (V118).
 - **Preserving skills in shared weights** Match random update density. Random 10% beat salience on letters with full inference (V403).
 - **Specialist selection** Match return costs too. At half the backup forecasts, periodic voting beat earlier checks on spelling returns (F106).
-- **Allocating training** Check extra candidates on close calls (F102). Compare a trained no-link control with muting. Dependence can dwarf the benefit (F104).
+- **Allocating training** Open close calls. Cross training and test access (F107). Compare muting with a trained no-link control (F104).
 - **Capacity and growth** Lock stable letter swaps before adapting biases and normalization. This matched full-copy limits on four swaps, missing plain stories (F99).
 - **Learning during play** Measure acquisition and retention separately. A moving teacher reduced initial wins but preserved more (V431).
 - **Actions and consequences** Test imposed and chosen commands. Perfect self-chosen routes hid worse random-action forecasts (V469).

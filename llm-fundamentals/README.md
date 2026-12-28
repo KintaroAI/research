@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-28)** · 107 experiments through [00106](00106-earlier-checks/README.md). Recent errors advanced the first vote by about four characters. At half the backup forecasts, periodic votes beat earlier checks on spelling returns and all four schedules passed 8/12 cases.
+**State (2026-12-28)** · 108 experiments through [00107](00107-learning-routes/README.md). During mixed practice Table 25 saved 37% of prefix forecasts. Loss rose by 0.00258 and 0.00438 bits per character against free competition on new tests.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -279,6 +279,7 @@ pip install torch numpy
 | [00104-writing-together](./00104-writing-together/) | Complete | F103 seed 2701, six pairs through 32M training characters. Calibration closed most of the averaging gain. A frozen parent helped by 0.00986 bits per character against no link. One of 100 samples had an understandable thought. |
 | [00105-backup-patience](./00105-backup-patience/) | Complete | F98 forecasts, seed 2701, four offsets and twelve histories. Waiting for two failed checks cut backup interruptions from 226 to 32. Only 2/12 cases met both quality and cost limits. Backup use rose from 41.53% to 53.99%. |
 | [00106-earlier-checks](./00106-earlier-checks/) | Complete | F98 forecasts, seed 2701, twelve histories and four offsets. At 50% access on stream and visits, recent errors cut the wait from 24.80 to 20.81 targets. Spelling return loss was 2.18359 versus 2.18228 with fixed checks, 2.18615 with lagged errors and 2.16236 with periodic votes. Each schedule passed 8/12. |
+| [00107-learning-routes](./00107-learning-routes/) | Complete | F101 seed 2701, two orders, 4,096 updates per arm. Table 25 used 37% fewer prefix forecasts than Free. It beat delayed openings by 0.00970 and 0.01129 bits per character online. With free access after training, new loss changed by −0.00219 and +0.00065. |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 
