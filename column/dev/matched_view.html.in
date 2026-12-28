@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>C45 · Same move totals, different order</title>
+<style>
+*{box-sizing:border-box}
+body{margin:26px auto 40px;padding:0 12px;max-width:950px;background:#eff3f6;color:#162e46;font:16px/1.45 system-ui}
+h1{font:600 clamp(30px,5vw,46px)/1.08 Georgia;margin:10px 0}
+h2{font-size:1.18rem;line-height:1.3;margin:0 0 12px}
+p{max-width:80ch;margin:10px 0}
+header>small:first-child{letter-spacing:.1em;font-weight:650}
+small,footer{color:#455f76;font-size:.9rem}
+section{background:white;border:1px solid #d5dfe8;border-radius:15px;padding:clamp(12px,3vw,23px);margin:14px 0}
+a,b{color:#116558}
+select,button,input{font:inherit;color:inherit;max-width:100%;accent-color:#146456}
+select,button{border:1px solid #a8b8ca;border-radius:7px;background:white;padding:5px 9px;cursor:pointer}
+button:hover{background:#e9f0f5}
+.controls{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px;margin:12px 0}
+label{max-width:100%}
+
+#totals{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0 6px}
+#totals article{background:#163850;color:white;border-radius:10px;padding:12px clamp(9px,2.5vw,18px)}
+#totals article:first-child{background:#086556}
+#totals strong{font-size:clamp(22px,4vw,32px);line-height:1.3;display:block}
+#totals small{color:#edf7f9;display:block;font-size:clamp(12px,2.3vw,15px)}
+.track{display:grid;font:600 clamp(12px,2.4vw,18px)/1.9 monospace;text-align:center;border-radius:6px;overflow:hidden}
+.track span{background:#e7eef6}
+.track .token{background:#405e7d;color:white;font-size:.87em;font-weight:400}
+.track .cut{box-shadow:inset 2px 0 white}
+.track .shift{box-shadow:inset 3px 0 #d74416}
+.track .inside,mark{background:#ffdc8c;color:#492d0d}
+.strip{margin-top:10px}
+.strip>strong{font-size:.9rem;display:block;margin-bottom:3px}
+.posterior{margin:12px 0 8px;font-variant-numeric:tabular-nums}
+.posterior td{vertical-align:middle;background:linear-gradient(90deg,#cfdfed var(--p),#edf3f8 var(--p))}
+.posterior .chosen{background:linear-gradient(90deg,#bcead8 var(--p),#e0f6ef var(--p));box-shadow:inset 0 0 0 2px #086556;color:#095746;font-weight:700}
+.posterior th:first-child{width:19%}
+.posterior small{display:block;font-size:.9em}
+button:disabled{cursor:auto;opacity:.55}
+.report{background:#eef4f8;padding:10px;border-radius:7px;margin:12px 0}
+.shiftKey{border-left:3px solid #d74416;padding-left:5px}
+table{width:100%;table-layout:fixed;border-collapse:collapse;font-size:clamp(13px,2.4vw,16px);text-align:center}
+td,th{padding:7px 3px;border:3px solid white}
+td{overflow-wrap:anywhere;vertical-align:top;background:#eef4f8}
+td code{display:block;line-height:1.4}
+td small{color:inherit;font-size:.85em}
+th:first-child{width:18%;text-align:left}
+.right{background:#dcf3e9;color:#095746}
+.wrong{background:#fae8e0;color:#85301c}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.pair>div{min-width:0}
+.member{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+h3{margin:0;font-weight:600;font-size:1.05rem}
+.track .token.inside{color:#492d0d;background:#ffdc8c}
+.strip small{display:block;margin-top:2px;overflow-wrap:anywhere}
+.posterior{font-size:13px}
+.posterior th:first-child{width:25%}
+.summary small{display:block}
+#coverage th:first-child{width:25%}
+#coverage td{vertical-align:middle}
+@media(max-width:720px){
+ .pair{grid-template-columns:1fr}
+ .pair>div+div{border-top:1px solid #dde4ee;padding-top:14px}
+ body{font-size:15px}
+ table{font-size:13px}
+ th:first-child{width:22%}
+ .controls{gap:8px}
+}
+@media(max-width:500px){
+ #totals{grid-template-columns:1fr}
+ #totals strong{float:right}
+ #totals article{padding:8px 12px}
+ #totals small{clear:both}
+ table,.posterior{font-size:12px}
+ td,th{padding:7px 1px;border-width:2px}
+ #coverage,.summary{font-size:11px}
+}
+</style>
+<header>
+<small>LOCAL COMPUTATION &nbsp; / &nbsp; C45</small>
+<h1>Same move totals, different order</h1>
+<p>Each pair has the same number of As and Bs, but a different number of groups.
+The frozen C44 parser sees each string on its own. With both sides weighted equally, a rule using only the totals can get at most half the individual counts right.</p>
+<div id="totals"></div>
+<small>Balanced count accuracy across both seeds. Infer uses learned piece frequencies.
+Blind chooses a count and then a split uniformly. Known receives the true count and still has to find the cuts.</small>
+</header>
+<section>
+<h2>1 · Match two strings</h2>
+<div class="controls">
+<label>Seed <select id="seed"></select></label>
+<label>Moves <select id="bin"></select></label>
+<button id="next">Next pair</button>
+<button id="adjacent">Match adjacent counts</button>
+<button id="miss">Next Infer split error</button>
+</div>
+<p id="detail" class="report" aria-live="polite"></p>
+<div class="pair" id="members"></div>
+<small>The tables give each group count’s probability. Green boxes show the choices. White lines mark cuts that agree with the original and <span class="shiftKey">red lines</span> mark extra cuts.
+A turns a tile 90° clockwise and B reflects it left to right.</small>
+<p id="neighbor"></p>
+</section>
+<section>
+<h2>2 · Replace a span within the chosen split</h2>
+<p>Each method receives the same starting group and width after parsing.
+Choose one string and see what happens when the method replaces those groups with a learned operation.</p>
+<div class="controls">
+<label>String <select id="side"><option value="0">First</option><option value="1">Second</option></select></label>
+<label>Cue <select id="cue"></select></label>
+<label>Start <select id="start"></select></label>
+<button id="fail">Next Infer button error</button>
+</div>
+<p class="report" id="position" aria-live="polite"></p>
+<div id="substitution"></div>
+<p><small>Gold marks the requested groups. A missing interval counts as a miss.
+Buttons and groups are numbered from one. Blind + Infer uses Blind’s split with Infer’s operation.
+Two different splits can sometimes reach the same button.</small></p>
+</section>
+<section>
+<h2>3 · Which strings qualify?</h2>
+<p id="support"></p>
+<table id="coverage"><thead><tr><th>A / B</th><th>Groups</th><th>Unused</th><th>Pairs</th><th>Disjoint</th></tr></thead><tbody></tbody></table>
+<small>Unused excludes strings from this seed’s C44 training and probes. Pair every unused string on the first side with every one on the second.
+These comparisons reuse strings. Disjoint gives the maximum number of pairs without reuse. A row with no possible match contributes no scores.</small>
+<h2 style="margin-top:22px">4 · Compare scores</h2>
+<div class="controls"><label>Measure <select id="metric">
+<option value="count">Count per string</option><option value="exact">Exact split per string</option>
+<option value="both">Both counts right</option><option value="both_exact">Both splits exact</option>
+<option value="adjacent">Both counts right with adjacent totals matched</option>
+<option value="kept">Retained intervals</option><option value="answers">Correct substitutions</option>
+</select></label></div>
+<table class="summary"><thead><tr><th>A / B</th><th>Infer</th><th>Blind</th><th>Known</th></tr></thead><tbody id="cells"></tbody></table>
+<p id="note" class="report"></p>
+<small>For individual counts, splits and substitutions, the two sides receive equal weight.
+Length averages give equal weight to each supported A/B combination within that length.
+The overall score gives equal weight to both lengths and seeds.</small>
+</section>
+<footer>Frozen open probes · <a href="summary.json">Scores and coverage</a> · <a href="evidence.json">Recorded decisions</a></footer>
+<script>
+'use strict';
+const data=DATA_ROWS;
+const $=id=>document.getElementById(id);
+const arms=['Infer','Blind','Known'],fmt=x=>x.toLocaleString('en-US');
+const pct=x=>x===1?'100%':x===0?'0%':x<.001?'&lt;0.1%':x>.999?'&gt;99.9%':(100*x).toFixed(1)+'%';
+const mean=xs=>xs.reduce((s,x)=>s+x,0)/xs.length;
+const row=()=>data[+$('seed').value];
+const spelling=(path,r=row())=>[...path].map(k=>r.expansions[k]);
+const adjacent=raw=>['AA','AB','BA','BB'].map(t=>[...raw].filter((_,i)=>raw.slice(i,i+2)===t).length).join('/');
+const binKey=c=>c.length+'/'+c.bs;
+const memberKey=x=>x.raw.length+'/'+[...x.raw].filter(c=>c==='B').length;
+const label=c=>(c.length-c.bs)+' / '+c.bs;
+const offset=words=>words.reduce((a,s)=>a.concat(a.at(-1)+s.length),[0]);
+const exact=(x,arm,r=row())=>spelling(x.arms[arm].path,r).join(' ')===spelling(x.original,r).join(' ');
+const cells=()=>row().coverage.filter(c=>c.pairs);
+const cell=()=>cells()[+$('bin').value];
+const options=list=>list.map((t,i)=>'<option value="'+i+'">'+t+'</option>').join('');
+const ids=()=>Object.keys(row().cues).sort((a,b)=>a-b);
+const cue=()=>row().cues[$('cue').value];
+let groups=[], indices=[0,0], failures=[], misses=[], same=[];
+const pair=()=>groups.map((g,i)=>g[indices[i]]);
+const selected=()=>pair()[+$('side').value];
+function strip(title,words,x,start=-1,count=0){
+  const cuts=offset(words), real=offset(spelling(x.original)), n=x.raw.length;
+  const mark=i=>i===0||!cuts.includes(i)?'':real.includes(i)?'cut':'shift';
+  const slots=words.map((w,i)=>'<span class="token '+mark(cuts[i])+(i>=start&&i<start+count?' inside':'')+'" style="grid-column:span '+w.length+'">'+w+'</span>').join('');
+  const letters=start<0?[...x.raw].map((c,i)=>'<span class="'+mark(i)+'">'+c+'</span>').join(''):'';
+  return '<div class="strip"><strong>'+title+'</strong><div class="track" style="grid-template-columns:repeat('+n+',1fr)">'+slots+letters+'</div></div>';
+}
+function drawMembers(){
+  const [x,y]=pair();
+  const c=cell();
+  const pass=[x,y].every(t=>t.arms.Infer.path.length===t.original.length);
+  const cuts=[x,y].every(t=>exact(t,'Infer'));
+  $('detail').textContent=c.length+' moves · '+(c.length-c.bs)+' As and '+c.bs+' Bs in each string. '+
+      (cuts?'Infer recovered both splits.':pass?'Infer got both counts but missed a cut.':'Infer missed at least one count.');
+  $('neighbor').textContent='Overlapping AA / AB / BA / BB counts · '+adjacent(x.raw)+' and '+adjacent(y.raw)+
+    (adjacent(x.raw)===adjacent(y.raw)?'. These also match.':'. These differ.');
+  $('members').innerHTML=[x,y].map((v,i)=>{
+    const header='<div class="member"><h3>'+(i?'Second':'First')+' · '+v.original.length+' groups</h3>'+
+        '<label>String <select id="pick'+i+'">'+options(groups[i].map((_,j)=>fmt(j+1)+' of '+fmt(groups[i].length)))+'</select></label></div>';
+    const lines=arms.map(arm=>{
+      const rec=v.arms[arm];
+      const ok=exact(v,arm), hit=v.original.length===rec.path.length;
+      const result=ok?'exact split':hit?'different cuts':'wrong count';
+      return strip(arm+' · '+rec.path.length+' groups · <span class="'+(ok?'right':'wrong')+'">'+result+'</span>',spelling(rec.path),v);
+    }).join('');
+    const probs=arms.map(arm=>{
+      const rec=v.arms[arm];
+      return '<tr><th>'+arm+'</th>'+rec.posterior.map((p,k)=>'<td class="'+(k+5===rec.path.length?'chosen':'')+'" style="--p:'+100*p+'%">'+pct(p)+'</td>').join('')+'</tr>';
+    }).join('');
+    return '<div>'+header+strip('Original',spelling(v.original),v)+lines+
+      '<table class="posterior"><thead><tr><th>Groups</th><th>5</th><th>6</th><th>7</th></tr></thead><tbody>'+probs+'</tbody></table></div>';
+  }).join('');
+  for(const i of [0,1]){
+    const pick=$('pick'+i);
+    pick.value=indices[i];
+    pick.onchange=()=>{indices[i]=+pick.value;drawPair();$('pick'+i).focus()};
+  }
+}
+function showSub(){
+  const x=selected(), q=cue(), start=+$('start').value;
+  let index=start;
+  for(const id of ids()){
+    if(id===$('cue').value)break;
+    index+=x.original.length-row().cues[id].width+1;
+  }
+  const truth=x.truth[index];
+  $('position').textContent='Tile '+(x.tile+1)+' · Replace groups '+(start+1)+'–'+(start+q.width)+' with '+q.target+'. The correct answer is button '+(truth+1)+'.';
+  $('substitution').innerHTML=strip('Original',spelling(x.original),x,start,q.width)+[...arms,'Blind + Infer'].map(name=>{
+    const shared=name==='Blind + Infer', arm=x.arms[shared?'Blind':name];
+    const answer=(shared?arm.shared:arm.answers)[index], hit=truth===answer;
+    const winner=spelling(q.winners[shared?'Infer':name]).join(' · ');
+    const text=answer===-1?'missing interval':'button '+(answer+1)+(hit?' ✓':' ✗');
+    const valid=arm.path.length>=start+q.width;
+    const split=spelling(arm.path), original=spelling(x.original);
+    const range=w=>w.slice(0,start).join('').length;
+    const sameSpan=valid&&range(split)===range(original)&&split.slice(start,start+q.width).join('')===original.slice(start,start+q.width).join('');
+    return strip(name+' · <span class="'+(hit?'right':'wrong')+'">'+text+'</span>',split,x,start,valid?q.width:0)+
+      '<small>'+(valid?(sameSpan?'Same moves':'Shifted span')+' → '+winner:'The split has too few groups.')+'</small>';
+  }).join('');
+}
+function loadPositions(start=+$('start').value){
+  const count=selected().original.length-cue().width+1;
+  $('start').innerHTML=options(Array.from({length:count},(_,i)=>i+1));
+  $('start').value=Math.min(start,count-1);
+  showSub();
+}
+function drawPair(){drawMembers();loadPositions()}
+function loadBin(){
+  groups=cell().counts.map(k=>row().records.filter(x=>memberKey(x)===binKey(cell())&&x.original.length===k));
+  indices=[0,0];
+  same=[];
+  const right=groups[1].map(x=>adjacent(x.raw));
+  groups[0].forEach((x,i)=>{
+    const key=adjacent(x.raw);
+    right.forEach((other,j)=>{if(key===other)same.push([i,j])});
+  });
+  $('adjacent').disabled=!same.length;
+  $('adjacent').textContent='Match adjacent counts ('+fmt(same.length)+')';
+  drawPair();
+}
+function score(d,m){
+  if(['both','both_exact','adjacent'].includes(m)){
+    const [n,total]=m==='adjacent'?[d.adjacent_both,d.adjacent]:[d[m],d.pairs];
+    return total?pct(n/total)+'<small>'+fmt(n)+'/'+fmt(total)+'</small>':'—';
+  }
+  const nums=d.sides.map(s=>[s[m==='count'?'correct':m],['answers','kept'].includes(m)?s.spans:s.total]);
+  const ratio=mean(nums.map(([n,t])=>n/t));
+  const detail=nums.map(([n,t])=>fmt(n)+'/'+fmt(t)).join(' · ');
+  const shared=m==='answers'&&'shared' in d.sides[0]?'<small>+ Infer '+pct(mean(d.sides.map(s=>s.shared/s.spans)))+'</small>':'';
+  return pct(ratio)+'<small>'+detail+'</small>'+shared;
+}
+function breakdown(){
+  const m=$('metric').value, metrics=row().metrics;
+  const summary=(title,entry)=>'<tr><th>'+title+'</th>'+arms.map(a=>'<td>'+entry(a)+'</td>').join('')+'</tr>';
+  $('cells').innerHTML=cells().map(c=>summary(label(c),a=>score(metrics.cells[binKey(c)][a],m))).join('')+
+    (m==='adjacent'?'':Object.entries(metrics.by_length).map(([n,d])=>summary(n+' moves',a=>
+        '<strong>'+pct(d[a][m])+'</strong>'+(m==='answers'&&a==='Blind'?'<small>+ Infer '+pct(d[a].shared)+'</small>':''))).join(''));
+  $('note').textContent='Seed '+row().seed+' · '+({
+    count:'Correct counts on the first and second sides. A totals-only rule can score at most 50% here.',
+    exact:'Every boundary must match. Fractions show first and second sides separately.',
+    both:'Both counts must be correct on the same pair. A rule always returning the same count for the same totals cannot solve a pair.',
+    both_exact:'Every boundary on both sides must match.',
+    adjacent:'Both counts must be correct. This stricter subset also matches all four overlapping two-move counts.',
+    kept:'The original interval must still span the same number of groups, even if its group index shifted. Fractions show spans on each side.',
+    answers:'Correct buttons across all cues and positions on each side. + Infer reuses Infer’s learned operations with Blind’s splits.'
+  })[m];
+}
+function loadSeed(){
+  $('bin').innerHTML=options(cells().map(c=>(c.length-c.bs)+' A · '+c.bs+' B'));
+  $('cue').innerHTML=ids().map(id=>{
+    const q=row().cues[id];
+    return '<option value="'+id+'">'+id+' · '+q.width+' groups → '+q.target+'</option>';
+  }).join('');
+  $('support').textContent='Seed '+row().seed+' · '+fmt(row().records.length)+' distinct strings scored once each across '+
+    fmt(cells().reduce((n,c)=>n+c.pairs,0))+' possible pairs. Both sides must have at least one unused string.';
+  $('coverage').tBodies[0].innerHTML=row().coverage.map(c=>'<tr><th>'+label(c)+'</th><td>'+c.counts.join(' / ')+'</td><td>'+
+    c.left.join(' / ')+'</td><td class="'+(c.pairs?'':'wrong')+'">'+fmt(c.pairs)+'</td><td>'+c.disjoint+'</td></tr>').join('');
+  breakdown();
+  loadBin();
+}
+function cycle(xs){const v=xs.shift();xs.push(v);return v}
+function goToError(list){
+  const [seed,x,pos]=cycle(list);
+  if(+$('seed').value!==seed){$('seed').value=seed;loadSeed()}
+  $('bin').value=cells().findIndex(c=>binKey(c)===memberKey(x));
+  loadBin();
+  const side=cell().counts.indexOf(x.original.length);
+  indices[side]=groups[side].indexOf(x);
+  $('side').value=side;
+  drawMembers();
+  if(pos===undefined){loadPositions();return}
+  let start=pos;
+  for(const id of ids()){
+    const n=x.original.length-row().cues[id].width+1;
+    if(start<n){$('cue').value=id;loadPositions(start);return}
+    start-=n;
+  }
+}
+data.forEach((r,i)=>r.records.forEach(x=>{
+  if(!exact(x,'Infer',r))misses.push([i,x]);
+  x.truth.forEach((value,j)=>{if(x.arms.Infer.answers[j]!==value)failures.push([i,x,j])});
+}));
+$('totals').innerHTML=arms.map(a=>{
+  const overall=m=>pct(mean(data.map(r=>r.metrics.balanced[a][m])));
+  return '<article>'+a+'<strong>'+overall('count')+'</strong><small>'+overall('both')+' both counts right</small></article>';
+}).join('');
+$('seed').innerHTML=options(data.map(r=>r.seed));
+$('seed').onchange=loadSeed;
+$('bin').onchange=loadBin;
+$('metric').onchange=breakdown;
+$('side').onchange=$('cue').onchange=()=>loadPositions();
+$('start').onchange=showSub;
+$('next').onclick=()=>{
+  if(++indices[1]===groups[1].length){indices[1]=0;indices[0]=(indices[0]+1)%groups[0].length}
+  drawPair();
+};
+$('adjacent').onclick=()=>{indices=cycle(same).slice();drawPair()};
+for(const [id,list] of [['miss',misses],['fail',failures]]){
+  $(id).disabled=!list.length;
+  $(id).textContent+=' ('+fmt(list.length)+' across seeds)';
+  $(id).onclick=()=>goToError(list);
+}
+loadSeed();
+</script>
+</html>
