@@ -322,6 +322,7 @@ Pure CPU, PyTorch. ~5,000 steps/s for instantaneous and streaming.
 | [00080](00080-local-readiness/README.md) | Can a lower cell decide when to stop learning? | Planned · Freeze consistent leaders separately, pass each update budget to a randomly paired upper learner and compare donor timing. |
 | [00081](00081-reader-feedback/README.md) | Can two readers teach a changed lower cell? | Planned · Replace one input after C80, compare reader reports with direct and delayed feedback and check simultaneous errors. |
 | [00082](00082-ambiguous-feedback/README.md) | Can two senders relearn at the same time? | Planned · Relay the other reader’s report, reject ambiguous corrections and compare blind withholding, C81 Readers and Direct. |
+| [00083](00083-learning-from-anchors/README.md) | Can one labeled cell teach its neighbors? | Planned · Keep learned upper readers and start empty lower cells with one direct anchor per cycle, clustered labels, premature teaching or all direct reports. |
 
 ## Repository structure
 
