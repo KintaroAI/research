@@ -34,12 +34,13 @@ new rules in mixed changes. Test keeping the starting pair
 for practice fixed after false recall.
 [Inspect remembered rules](/home/user/data/research/column/exp_00100/001_rule_return/comparison.html).
 
-[C90](column/00090-hidden-logic/README.md) made grouping
-matter with nonlinear hidden rules. [C93](column/00093-ready-pairs/README.md)
-waited for four informative changes, finding 192/192 sets
-of inputs. Five readers missed an output example. Direct still
-led 191 to 187. Test releasing senders when their rule is unique.
-[Inspect the waits](/home/user/data/research/column/exp_00093/001_ready_pairs/comparison.html).
+[C101](column/00101-unique-rule/README.md) released the
+first unique lower rule after discovery, closing all five
+[C93](column/00093-ready-pairs/README.md) gaps. A single
+forced tie caused every remaining test error. Let unresolved
+senders continue. A direct learner starting locally already
+made zero final errors and fewer live mistakes on all layouts.
+[Inspect the deadlines](/home/user/data/research/column/exp_00101/001_unique_rule/comparison.html).
 
 [C94](column/00094-asking-once/README.md) found that asking
 by disagreement hurt when all routes lacked the distinction.

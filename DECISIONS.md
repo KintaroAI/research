@@ -938,3 +938,12 @@ demand preserved C98's alarms at far lower communication cost
 with synchronous replies. On fresh rules only one comparison
 of four passed. Evaluate future checks on subsequent live
 errors as well as incorrect restorations.
+
+## Keep direct readers with independent starts as a control
+
+**28 December 2026.** [C101](column/00101-unique-rule/README.md)
+closed C93's gaps and beat all rotations of the same waits.
+Readers using raw inputs and starting locally made zero final
+test errors and fewer live mistakes on every layout. Keep
+this control in the next comparison. Allow unresolved ties
+more time before freezing.

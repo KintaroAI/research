@@ -1152,6 +1152,20 @@ one output key each. A direct table solved 191 with zero frozen
 errors. This assumes known input count and reliable changes.
 [Compare the waits](/home/user/data/research/column/exp_00093/001_ready_pairs/comparison.html).
 
+**Release a rule when all rivals have failed** [C101].
+After discovery, track which of five possible two-input
+functions still explain every observed change. Freeze when
+only one remains or after 256 scenes. This closed all five
+gaps in C93. Across 48 layouts, 382/384 solved against 375
+with a fixed wait. Every rotation of the same waits lost.
+Waiting for everyone after freezing tied on test errors but
+cost 6,918 more live mistakes. All 251 remaining errors came
+from one forced choice. A direct predictor starting on local
+evidence made zero final test errors and fewer live mistakes
+on every layout. The layered system beat it on both frozen
+measures only at scene 640.
+[Follow practice and release](/home/user/data/research/column/exp_00101/001_unique_rule/comparison.html).
+
 [Back to the problem list](#find-a-tool)
 
 ## Transformer fundamentals
@@ -2824,14 +2838,14 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-28 the toolbox links all **739 numbered reports**. The 194 recent records include replications,
+As of 2026-12-28 the toolbox links all **740 numbered reports**. The 195 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
 | Series | Reports | December 27–28 additions | Numbering |
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
-| Columns | 100 | [C17]–[C100] | Includes the earlier [C1]–[C16] baselines |
+| Columns | 101 | [C17]–[C101] | Includes the earlier [C1]–[C16] baselines |
 | LLM fundamentals | 121 | [F22]–[F120] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 484 | [V482]–[V485] | Skips 00048 |
 
@@ -2976,6 +2990,7 @@ Run `./research check` after editing.
 [C98]: column/00098-reopen-practice/README.md
 [C99]: column/00099-borrowed-pair/README.md
 [C100]: column/00100-rule-return/README.md
+[C101]: column/00101-unique-rule/README.md
 
 [F1]: llm-fundamentals/00001-karpathy-gpt-local/README.md
 [F2]: llm-fundamentals/00002-llama2c-shakespeare/README.md

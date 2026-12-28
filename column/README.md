@@ -1,6 +1,6 @@
 # column
 
-**Current · 2026-12-28** · [c/00100](00100-rule-return/README.md) · Complete. A local saved rule restored all 56 returns and cut live errors from 14,422 to 466. Rejecting 51 of 56 wrong restorations did not reliably help on fresh rules.
+**Current · 2026-12-28** · [c/00101](00101-unique-rule/README.md) · Complete. Using a lower rule when it became unique closed five output gaps. Solved 382/384. All 251 errors came from one forced tie. Direct prediction with local starts made zero at the end.
 Self-organizing competitive categorization cell — a cortical minicolumn model.
 
 ## What
@@ -341,6 +341,7 @@ Pure CPU, PyTorch. ~5,000 steps/s for instantaneous and streaming.
 | [00098](00098-reopen-practice/README.md) | Can a frozen learner reopen only where a hidden rule changed? | Complete · All 140 changed cells recovered. All 756 unaffected cells stayed frozen. The gain required opposite changes. Three simultaneous errors could still implicate an innocent cell. |
 | [00099](00099-borrowed-pair/README.md) | Can a contradiction tell a reader when to borrow a message? | Complete · Borrow changed no forecast on 944 representable tasks. On 208 missing tasks it beat random borrowing but trailed early access. The supplied wiring used a parity prior. |
 | [00100](00100-rule-return/README.md) | Can a cell recognize its old rule after another silent change? | Complete · Median release fell from 386.5 to 8.5 scenes on returns. Only one of four tests on new replacements passed. Asking on demand preserved the earlier alarms. |
+| [00101](00101-unique-rule/README.md) | When should a sender start serving its readers? | Complete · Releasing on evidence beat all seven rotations of the same waits. It beat locally starting Direct on frozen tests only at scene 640. One deadline forced a tie. |
 
 ## Repository structure
 

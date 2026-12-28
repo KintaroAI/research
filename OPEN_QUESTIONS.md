@@ -256,6 +256,11 @@ gap within a fixed budget of 1,024 scenes?
 [C93](column/00093-ready-pairs/README.md) recovered all 192
 input sets. Five output gaps remained. Could readers use the
 first unique sender rules earlier to cover the rare entries?
+[C101](column/00101-unique-rule/README.md) closed all five gaps.
+A deadline forced a single unresolved sender, causing every
+remaining error. Does continuing only when tied improve other
+layouts too? Can local release beat locally starting Direct
+at more than one checkpoint?
 
 **Equally valid groupings.** [C86](column/00086-shared-pairs/README.md)
 learned both layers from only upper reports. On 8602 different
