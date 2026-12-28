@@ -366,7 +366,7 @@
       "finding-neighbors-when-correlations-reverse": "Generate candidates from change indicators before testing them on later rows. C65 uses groupwise magnitudes to avoid cancelling opposite effects.",
       "composing-learned-binary-messages": "Compare the same local learner on raw bits and on the outputs of another layer."
     },
-    "next": "Use the compact start for clean XOR. Hold out joint message vectors when testing how well a second layer uses the frozen outputs."
+    "next": "Use the compact start for clean XOR. Test whether the stored runner-up can solve later disagreements without relearning."
   },
   "slow-votes-and-fast-warnings": {
     "aliases": [
@@ -433,7 +433,7 @@
       "restoring-a-saved-pair": "Try a previously supported connection in place of a challenger when a second rule fails.",
       "composing-learned-binary-messages": "Compare the same local learner on raw bits and on the outputs of another layer."
     },
-    "next": "Use the compact start for clean XOR. Hold out joint message vectors when testing how well a second layer uses the frozen outputs."
+    "next": "Use the compact start for clean XOR. Test whether the stored runner-up can solve later disagreements without relearning."
   },
   "choosing-what-to-pass-between-cells": {
     "aliases": [
@@ -1000,27 +1000,36 @@
     "aliases": [
       "frozen messages",
       "two-layer XOR",
-      "composition of local rules"
+      "composition of local rules",
+      "identifiable routes",
+      "ambiguous messages",
+      "held out message vectors"
     ],
-    "inputs": "Train eight local cells on adjacent bit pairs. Freeze the winners. Mix their outputs with 16 distractors and train upper cells on XORs of two disjoint pairs. Both stages receive separate feedback.",
-    "outputs": "Four-input parity predictions, learned input identities, acquisition timing, donor interventions and actual pair calls across both layers.",
-    "evidence": "C74 solved 16 of 16 tasks on two layouts. Learned and true messages made zero mistakes per 8,192 predictions versus 4,024 resampled and 4,143 raw. Every one of 4,048 conflicting swaps followed the donor.",
-    "limits": "Both stages and the type of intermediate feedback were supplied. The raw control had identical upper calls and fewer total calls.",
+    "inputs": "Train eight local cells on adjacent bit pairs. Freeze the winners. Mix their outputs with 16 distractors and train upper cells on XORs of two disjoint pairs. Both stages receive separate feedback. C76 partitions valid message vectors into two halves and enumerates every compatible input pair.",
+    "outputs": "Four-input parity predictions, learned input identities, acquisition timing, donor interventions and actual pair calls across both layers. C76 separates valid explanations on familiar inputs from selecting one for a new context.",
+    "evidence": "C74 solved 16 of 16 tasks on two layouts. Learned and true messages made zero mistakes per 8,192 predictions versus 4,024 resampled and 4,143 raw. Every one of 4,048 conflicting swaps followed the donor. C76 got all 16,384 held predictions right across four layouts with unique training support. Under ambiguity every cell learned both valid tables.",
+    "limits": "Both stages and the type of intermediate feedback were supplied. The raw control had identical upper calls and fewer total calls. C76 holds out joint patterns. Every local input pattern and both layers’ tasks were practiced.",
     "code": [
       "column/dev/frozen_messages.py:relations",
       "column/dev/frozen_messages.py:datasets",
       "column/dev/frozen_messages.py:freeze",
       "column/dev/frozen_messages.py:send",
       "column/dev/frozen_messages.py:intervention",
-      "column/dev/frozen_messages.py:analyze"
+      "column/dev/frozen_messages.py:analyze",
+      "column/dev/held_messages.py:support",
+      "column/dev/held_messages.py:candidates",
+      "column/dev/held_messages.py:prove",
+      "column/dev/held_messages.py:paths",
+      "column/dev/held_messages.py:judge"
     ],
     "negative": {
-      "C74": "Upper training saw all 128 valid message vectors. Total training and forwarding cost 40,960 pair evaluations versus 16,384 for Raw."
+      "C74": "Upper training saw all 128 valid message vectors. Total training and forwarding cost 40,960 pair evaluations versus 16,384 for Raw.",
+      "C76": "With two solutions identical on practice, transfer was 50%. Half the receivers missed every answer. Message swaps still moved all predictions on disagreements."
     },
     "related": {
       "slow-votes-and-fast-warnings": "Reuse the six-pair learner for both levels.",
       "choosing-what-to-pass-between-cells": "Distinguish information a trained receiver uses from information it could have learned to use."
     },
-    "next": "Hold out half the joint message vectors while keeping all four local entries visible. Count alternative solutions on the training set."
+    "next": "Can a single distinguishing example select the other learned pair with no weight updates? Include an uninformative mistake as a control."
   }
 }

@@ -142,8 +142,11 @@ histories from the first scene, retaining all sender statistics.
 
 **Answered with feedback to each layer.** [C74](column/00074-frozen-messages/README.md)
 learned all 16 four-input rules using frozen lower predictions.
-Every conflicting swap followed the donor. Can the network use
-familiar input pairs in never-seen joint message vectors?
+Every conflicting swap followed the donor. [C76](column/00076-held-messages/README.md)
+saw perfect transfer to unfamiliar combinations when the pair was
+unique. With two valid explanations every receiver learned both
+and half selected the one that failed. Can a single disambiguating
+example select the other table while leaving both skills intact?
 
 [Learned connections protocol](REUSABLE_PREDICTORS.md#3-learned-connections)
 

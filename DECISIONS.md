@@ -650,3 +650,11 @@ before interpreting failures. Charge for both layers.
 matched every full recall prediction on intact returns. Even low
 confidence in a wrong vote could invalidate a later protection test.
 Separate evidence about this encounter from the old rule's guesses.
+
+## Give credit to every route consistent with the evidence
+
+**28 December 2026.** [C76](column/00076-held-messages/README.md)
+established that the unseen half could distinguish two routes
+that were equally good on every familiar input. Count both as
+valid on familiar cases. Report transfer separately and check if
+the alternative can be used without retraining.

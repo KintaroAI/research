@@ -43,8 +43,12 @@ Sampled peak storage fell at least 94.36%.
 outputs in a second layer. Both stages had feedback. The upper
 cells solved 16/16 four-input rules and followed every donor on
 4,048 disagreements. All joint patterns appeared in training.
-Hold out half and distinguish identifiable from ambiguous rules.
-[Try message swaps](/home/user/data/research/column/exp_00074/001_messages/comparison.html).
+[C76](column/00076-held-messages/README.md) held out
+half the vectors. Unique pairs passed 16,384/16,384. With two
+valid explanations every cell learned both but half chose the
+one that failed on new inputs. Try selecting the trained rival
+after one informative example.
+[Inspect both routes](/home/user/data/research/column/exp_00076/001_held/comparison.html).
 
 [Shakespeare parent messages](DECISIONS.md#pause-shakespeare-parent-messages)
 remain paused.
@@ -258,7 +262,10 @@ refusal, record that capability and keep the connection-learning question open.
 [C74](column/00074-frozen-messages/README.md) trained two
 layers in sequence using a local correctness bit at each level.
 The top layer discovered disjoint pairs of messages to solve
-four-bit parity. Test unseen combinations before extending depth.
+four-bit parity. [C76](column/00076-held-messages/README.md)
+generalized perfectly to unseen combinations on the unique split.
+On the ambiguous split both tables were present in every cell,
+leaving a selection problem.
 
 [C33](column/00033-frozen-tiles/README.md) tested the sequence below. The learned
 symbol assignment worked and every intermediate swap redirected the answer.

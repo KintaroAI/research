@@ -1,6 +1,6 @@
 # Column
 
-Latest check (2026-12-28) · c/00075 · Complete. One saved vote per pattern reproduced every full-memory forecast on true returns. With wrong signs, nine corrected rules later lost an input and never recovered.
+Latest check (2026-12-28) · c/00076 · Complete. Unique practice gave 16,384/16,384 correct on new message combinations. With two equally valid routes, all 32 cells learned both and 16 chose the wrong route on every new example.
 Self-organizing competitive categorization cell — a cortical minicolumn model.
 
 ## Repository Structure
@@ -19,7 +19,7 @@ make test               # legacy import smoke test only, see below
 ```
 
 The legacy `dev/Makefile` flattens its Python assertions into a comment.
-For C32 through C75 run `make test verify` in the experiment directory. The
+For C32 through C76 run `make test verify` in the experiment directory. The
 dedicated tests and archive checks run independently of the legacy recipe.
 
 ## Conventions

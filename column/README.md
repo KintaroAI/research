@@ -1,6 +1,6 @@
 # column
 
-**Current · 2026-12-28** · [c/00075](00075-one-vote/README.md) · Complete. One saved vote per pattern reproduced every full-memory forecast on true returns. With wrong signs, nine corrected rules later lost an input and never recovered.
+**Current · 2026-12-28** · [c/00076](00076-held-messages/README.md) · Complete. Unique practice gave 16,384/16,384 correct on new message combinations. With two equally valid routes, all 32 cells learned both and 16 chose the wrong route on every new example.
 Self-organizing competitive categorization cell — a cortical minicolumn model.
 
 ## What
@@ -312,10 +312,11 @@ Pure CPU, PyTorch. ~5,000 steps/s for instantaneous and streaming.
 | [00069](00069-supported-pairs/README.md) | Can local votes prevent the loss of a solved XOR pair? | Complete · Support kept 63/64 on fixed XOR. Always tied on final errors. Only 17/64 recovered a silent change and every failure lacked the required pair throughout. |
 | [00070](00070-rule-reset/README.md) | Which local history delays recovery after an XOR rule changes? | Complete · Additional practice and revisions raised 17 to 55 of 64. Clearing sender counts reduced final errors from 1,137 to 654. Erasing votes reduced obsolete predictions but left all sender lists unchanged. |
 | [00071](00071-pair-recall/README.md) | Can one saved pair recognize a returning rule? | Complete · Restoring a frozen parent cut early return errors to 590 from 1,251. Input IDs alone after matched acceptance reached the same final 76 of 80 exact leaders. Four false recalls on 54 opportunities. |
-| [00072](00072-six-from-start/README.md) | Can six pair histories suffice from the first scene? | Under review · Six histories with all sender counts and revised lists cut sampled peak storage by over 94%. Both starts solved 128/128 stationary XORs and 118/128 changed XORs with resets. | | Complete · Starting at six histories per receiver kept the same final 128/128 fixed and 118/128 changed rules with resets. It cost 299 extra mistakes before the first ranking. Still observe all 24 senders. |
+| [00072](00072-six-from-start/README.md) | Can six pair histories suffice from the first scene? | Complete · Starting at six histories per receiver kept the same final 128/128 fixed and 118/128 changed rules with resets. It cost 299 extra mistakes before the first ranking. Still observe all 24 senders. |
 | [00073](00073-borrowed-votes/README.md) | Does a returning pair need its own votes? | Complete · On conflicting returns the first 32 scenes gave 351 errors with saved votes, 813 borrowed and 475 empty. Testing before restoring saved 409 live errors on novelty versus blind reentry, just three on fresh layouts. |
-| [00074](00074-frozen-messages/README.md) | Can learned answers become inputs to another layer? | Under review · Two supervised layers solved 16/16 four-bit rules on two layouts. All 4,048 disagreements followed swapped messages. Training covered every valid message vector. | | Complete · Learned and ideal messages made zero errors on 8,192 predictions. Resampling made 4,024 and raw inputs 4,143. All 4,048 message swaps on disagreements followed the donor. Both stages supervised. |
+| [00074](00074-frozen-messages/README.md) | Can learned answers become inputs to another layer? | Complete · Learned and ideal messages made zero errors on 8,192 predictions. Resampling made 4,024 and raw inputs 4,143. All 4,048 message swaps on disagreements followed the donor. Both stages supervised. |
 | [00075](00075-one-vote/README.md) | Is one saved vote per pattern enough? | Complete · One vote matched full recall and saved 304 errors over empty. Borrowing one wrong vote per entry cost 5,554 more live errors than empty. Nine corrected tables lost an input and failed to recover. |
+| [00076](00076-held-messages/README.md) | Can the upper layer use unseen message vectors? | Complete · Holding out half the joint message vectors gave 100% transfer when one pair explained practice. Two explanations tied on every practice example. All cells learned both, and transfer fell to 50%. |
 
 ## Repository structure
 

@@ -827,6 +827,17 @@ all 128 valid message vectors appeared during upper training and the
 extra layer cost 40,960 versus 16,384 pair evaluations per layout.
 [Swap messages](/home/user/data/research/column/exp_00074/001_messages/comparison.html).
 
+**Count valid explanations before judging transfer** [C76]. Hold
+out half the joint vectors while preserving all four patterns of
+each local pair. With one valid pair all 32 cells generalized,
+16,384/16,384. When two pairs agreed throughout practice, both
+were valid. Every receiver learned both tables. Paired receivers
+chose the same leader and needed opposite answers on the new
+vectors. Half were perfect and half failed every trial. Both
+groups followed the donor on every disagreeing swap. An answer
+can depend on the messages and still use the wrong pair.
+[Compare both splits](/home/user/data/research/column/exp_00076/001_held/comparison.html).
+
 [Back to the problem list](#find-a-tool)
 
 ## Transformer fundamentals
@@ -2373,14 +2384,14 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-28 the toolbox links all **704 numbered reports**. The 159 recent records include replications,
+As of 2026-12-28 the toolbox links all **705 numbered reports**. The 160 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
 | Series | Reports | December 27–28 additions | Numbering |
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
-| Columns | 75 | [C17]–[C75] | Includes the earlier [C1]–[C16] baselines |
+| Columns | 76 | [C17]–[C76] | Includes the earlier [C1]–[C16] baselines |
 | LLM fundamentals | 111 | [F22]–[F110] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 484 | [V482]–[V485] | Skips 00048 |
 
@@ -2500,6 +2511,7 @@ Run `./research check` after editing.
 [C73]: column/00073-borrowed-votes/README.md
 [C74]: column/00074-frozen-messages/README.md
 [C75]: column/00075-one-vote/README.md
+[C76]: column/00076-held-messages/README.md
 
 [F1]: llm-fundamentals/00001-karpathy-gpt-local/README.md
 [F2]: llm-fundamentals/00002-llama2c-shakespeare/README.md
