@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>F112 · A two-bit preference for the originals</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#1d3143;--muted:#475d70;--accent:#314f9a;--pale:#e9effc;--green:#126449;--red:#a02e1d;--line:#d3dce3}
+body{margin:0 auto;padding:30px 20px 60px;max-width:1050px;background:#fafbf9;color:var(--ink);font:16px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+h1,h2,p{margin:0}
+h1{font:600 clamp(1.85rem,4vw,2.65rem)/1.1 Georgia,serif;letter-spacing:-.02em;margin:10px 0}
+h2{font-size:1.2rem;line-height:1.25;margin:28px 0 8px}
+p{color:var(--muted);max-width:88ch}
+header small{color:var(--accent);font-weight:bold;letter-spacing:.085em}
+#joint{font-size:1.02rem;color:var(--ink)}
+form{display:grid;grid-template-columns:1fr 1.7fr 1.2fr;gap:16px;border-block:1px solid var(--line);margin:22px 0 0;padding:13px 0}
+label{font-weight:650;font-size:.86rem}
+select,button{font:inherit;color:inherit;cursor:pointer}
+select{display:block;font-size:.95rem;font-weight:500;width:100%;padding:8px 5px;border:1px solid #aebecd;border-radius:5px;background:white}
+button{border:none;padding:3px 0;background:none;font-weight:650;color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+button:focus-visible,select:focus-visible,.scroll:focus-visible{outline:3px solid #95630f}
+[aria-pressed=true]{color:var(--ink);text-decoration:none}
+.scroll{max-width:100%;overflow:auto;border:1px solid var(--line);border-radius:6px;background:white;margin:10px 0}
+table{border-spacing:0;width:100%;white-space:nowrap;font-size:.91rem}
+th,td{padding:.42rem .5rem;text-align:right;border-bottom:1px solid #e3e9ed}
+th{background:#f0f4f7;font-weight:600}
+tr:last-child td{border:0}
+td:first-child,th:first-child{position:sticky;left:0;text-align:left}
+td:first-child{background:white}
+tr.selected td{background:var(--pale)}
+tbody tr:hover:not(.selected) td{background:#f2f7fa}
+.good{color:var(--green);font-weight:650}.bad{color:var(--red);font-weight:650}
+.note{font-size:.9rem}
+#checks{display:flex;flex-wrap:wrap;gap:7px 20px;font-size:.95rem}
+#description{border-left:3px solid var(--accent);padding-left:10px;margin-top:8px}
+#baseline{width:min(100%,220px);display:inline-block;margin:5px 0 5px 7px}
+#chart{padding:6px 0}
+.plot{display:grid;grid-template-columns:75px 1fr 83px 206px;align-items:center;gap:8px;font-size:.92rem;padding:4px 0}
+.plot .interval,.plot .value{text-align:right}
+.band{height:24px;position:relative;background:#eaf0f3;border-radius:3px}
+.zero{height:100%;background:#6f8498;position:absolute;width:1px;left:50%}
+.range{height:4px;position:absolute;background:#526b95;top:10px;border-radius:3px;min-width:1px}
+.mean{position:absolute;top:6px;width:12px;height:12px;transform:translateX(-50%);border-radius:50%;background:var(--accent);border:1px solid white}
+.plot.hint{color:var(--muted);font-size:.82rem}
+.hint b{font-weight:500;display:flex;justify-content:space-between}
+summary{cursor:pointer;font-weight:600}
+details{border-top:1px solid var(--line);margin-top:23px;padding:12px 0}
+details p{font-size:.94rem;margin:8px 0}
+@media(max-width:735px){
+ body{padding:18px 12px 34px}form{grid-template-columns:1fr 1fr;gap:8px}
+ form label:nth-child(2){grid-column:1/-1;grid-row:2}
+ .plot{grid-template-columns:55px 1fr 70px;font-size:.84rem;gap:3px}
+ .plot .interval{grid-column:2/4;color:var(--muted);font-size:.8rem}
+ .plot.hint .interval{display:none}
+ #baseline{margin:5px 0}
+}
+</style>
+<header>
+<small>F112 &nbsp; / &nbsp; FROZEN FORECASTS &nbsp; / &nbsp; 65,536 H EXCERPTS</small>
+<h1>A two-bit preference for the originals</h1>
+<p id="joint"></p>
+<p>Each challenger sees the same first 32 targets as the eligible originals. Guard takes the challenger only if it saves more than two bits there. Scores cover the next 96 characters. Lower loss is better.</p>
+</header>
+<form>
+<label>Prior order<select id="order"><option value="SG">S then G</option><option value="GS">G then S</option></select></label>
+<label>Challenger<select id="branch"><option value="Most">F111 · Most practice</option><option value="Least">F111 · Least practice</option><option value="Retro">F110 · Most after all four learned</option></select></label>
+<label>Probe set<select id="part"><option value="fresh">Fresh</option><option value="development">Development</option></select></label>
+</form>
+<main>
+<h2>Which rules clear all three tests?</h2>
+<p id="context" class="note"></p>
+<div tabindex="0" class="scroll" role="region" aria-label="Comparison of rules">
+<table><thead><tr><th>Rule</th><th>H loss</th><th>H gain</th><th>H vs Current</th><th>Worst old Δ</th><th>Probe</th><th>Targets</th><th>Result</th></tr></thead><tbody id="methods"></tbody></table>
+</div>
+<p class="note">Click a rule for details. H gain is the saving over Original. H vs Current is excess loss over F109’s updated four. Worst old Δ is the largest increase over Original. Targets count neural forecasts per excerpt, including repeated prefixes.</p>
+<h2 id="name"></h2>
+<div id="checks"></div>
+<p id="description"></p>
+<div tabindex="0" class="scroll" role="region" aria-label="Scores by probe">
+<table><thead><tr><th>Probe</th><th>n</th><th>Loss</th><th>Δ Original</th><th>Δ Plain</th><th>Wins</th><th>Changes</th><th>Better</th><th>Worse</th></tr></thead><tbody id="probes"></tbody></table>
+</div>
+<p class="note">Wins count hard decisions for the challenger. Changes count different assignments from Plain. Better and worse count losses relative to Plain. A dash means there is no hard contest.</p>
+<h2>How much does the two-bit rule change loss?</h2>
+<label>Compare Guard with<select id="baseline"><option>Plain</option><option>Original</option></select></label>
+<div id="chart"></div>
+<p id="vs" class="note"></p>
+<p class="note">Dots give mean changes in bits per character. Lines give 95% paired percentile intervals from 4,000 resamples within each probe. The central line marks zero. Intervals cover passage variation on fixed weights.</p>
+<details open><summary>Passages and training</summary>
+<p>S is Shakespeare. G and H are GPT-4 and GPT-3.5 TinyStories. S i/o and G i/o exchange the letters i and o in the same passages. End S and End G are earlier F64 retention probes. Development includes the observations behind the two-bit proposal.</p>
+<p>F111 used the busiest or least busy child in the first 64 updates for every later update. F110 instead took the busiest child after all four continued to compete for updates in F109. Original keeps the four initial predictors. Current uses the four final F109 predictors.</p>
+<p>Table 25 offers either two or four originals, depending on its letter transition scores. The challenger is always available. Plain requires positive savings. Loose allows losses smaller than two bits. Half and Adaptive combine both suffix forecasts. Adaptive starts at equal mass, then updates it by each observed character’s probability with no switching. Its cumulative loss exceeds the better of those two by at most one bit.</p>
+</details>
+</main>
+<script>
+const report=REPORT_HERE
+const by=id=>document.getElementById(id)
+const fixed=n=>n.toFixed(5)
+const signed=n=>(n>0?'+':'')+fixed(n)
+const mark=(ok,text)=>'<span class="'+(ok?'good':'bad')+'">'+text+'</span>'
+const label=k=>({Gio:'G i/o',Sio:'S i/o','end-G':'End G','end-S':'End S'}[k]||k)
+const pair=xs=>'['+xs.map(signed).join(', ')+']'
+const explanation={
+ Original:'Best eligible original by prefix loss.',
+ Current:'Best eligible F109 child after competitive updates.',
+ Alone:'Only the challenger answers.',
+ Guard:'The challenger must save more than two bits.',
+ Plain:'The challenger must save more than zero bits.',
+ Loose:'The challenger may lose less than two bits.',
+ Half:'Average the two probabilities equally on every suffix target.',
+ Adaptive:'Start at equal weights and update by observed likelihood after each suffix target.'
+}
+let rule='Guard'
+const joint=report.decision.primary
+by('joint').innerHTML=mark(joint,joint?'Passed.':'Missed.')+' The primary test requires F111 Most with Guard to pass in both orders on both probe sets.'
+function intervals(stats){
+ const ref=by('baseline').value
+ const key=ref==='Plain'?'vs_plain':'delta'
+ const dots=Object.entries(stats).map(([k,g])=>[label(k),g[key],g.ci[key]])
+ const span=Math.max(1e-6,...dots.flatMap(([k,x,ci])=>[Math.abs(x),...ci.map(Math.abs)]))*1.07
+ const pos=x=>50+50*x/span
+ by('chart').innerHTML='<div class="plot hint"><span>Probe</span><b><span>Lower</span><span>Higher</span></b><span class="value">Change</span><span class="interval">95% interval</span></div>'+dots.map(([k,x,[l,h]])=>
+  '<div class="plot"><strong>'+k+'</strong><div class="band"><i class="zero"></i><i class="range" style="left:'+pos(l)+'%;width:'+(pos(h)-pos(l))+'%"></i><i class="mean" style="left:'+pos(x)+'%"></i></div><span class="value">'+signed(x)+'</span><span class="interval">'+pair([l,h])+'</span></div>').join('')
+ by('vs').textContent='On H, Guard minus Current is '+signed(stats.H.vs_current)+' with interval '+pair(stats.H.ci.vs_current)+'.'
+}
+function render(){
+ const arm=by('branch').value, order=by('order').value
+ const methods=report.cases[order][arm][by('part').value]
+ const info=report.orders[order], id=info.chosen[arm==='Least'?'Least':'Most']
+ const n=Object.values(methods.Original.groups).reduce((s,g)=>s+g.n,0)
+ by('context').textContent='Child '+['S0','S1','G0','G1'][id]+' won '+info.counts[id]+' of the first 64 updates. This comparison covers '+n.toLocaleString('en-US')+' excerpts.'
+ by('methods').innerHTML=report.rules.map(k=>{
+   const r=methods[k], h=r.groups.H
+   return '<tr class="'+(rule===k?'selected':'')+'"><td><button value="'+k+'" aria-pressed="'+(k===rule)+'">'+k+'</button></td><td>'+fixed(h.bpc)+'</td><td>'+signed(-h.delta)+'</td><td>'+signed(h.vs_current)+'</td><td>'+signed(r.groups[r.worst].delta)+'</td><td>'+label(r.worst)+'</td><td>'+(r.cost.targets/n).toFixed(2)+'</td><td>'+mark(r.passed,r.passed?'Pass':'Miss')+'</td></tr>'
+ }).join('')
+ const r=methods[rule], c=r.checks
+ by('name').textContent=rule+' by probe'
+ by('checks').innerHTML=[[c.acquire,'H gain ≥ 0.03'],[c.near_current,'H vs Current ≤ +0.03'],[c.retain,'Each old Δ ≤ +0.03']].map(([ok,text])=>mark(ok,(ok?'Pass · ':'Miss · ')+text)).join('')
+ const cost=r.cost
+ by('description').textContent=explanation[rule]+' '+(cost.weight_bytes/1e6).toFixed(2)+' MB of weights'+(cost.table_bytes?' plus a 0.327 MB table':'')+'. '+cost.prefixes.toLocaleString('en-US')+' prefixes and '+cost.passes.toLocaleString('en-US')+' full passes.'
+ by('probes').innerHTML=Object.entries(r.groups).map(([k,g])=>'<tr><td>'+[label(k),g.n,fixed(g.bpc),signed(g.delta),signed(g.vs_plain),g.wins??'–',g.switches??'–',g.better,g.worse].join('</td><td>')+'</td></tr>').join('')
+ intervals(methods.Guard.groups)
+}
+for(const menu of document.querySelectorAll('select'))menu.addEventListener('change',render)
+by('methods').addEventListener('click',e=>{
+ if(e.target.tagName!=='BUTTON')return
+ rule=e.target.value
+ render()
+ by('methods').querySelector('button[aria-pressed=true]').focus({preventScroll:true})
+})
+render()
+</script>
+</html>

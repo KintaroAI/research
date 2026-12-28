@@ -834,12 +834,14 @@
       "routing prior",
       "probability reset",
       "frozen access",
-      "probability diffusion"
+      "probability diffusion",
+      "adaptive suffix",
+      "continuation odds"
     ],
-    "inputs": "For F100, per-target losses in bits for the old story specialist, the other original and the branch. Carry the distribution from the entire preceding history. F106 uses the two moving forecasts and the frozen backup on paid blocks.",
-    "outputs": "Causal mixture loss and probabilities for the next target. The diagnostic reset uses an evaluator-only boundary. F106 separates initial silence from later silence while ready or asleep.",
-    "evidence": "F100 reset starting probabilities on fixed predictions and passed 8/8 spelling comparisons. Gradual adjustment without the cue passed 4/8. F106 at half access found 2.16236 bits per character with periodic votes and 2.18228 requiring a recent win on the same slots after i/o. F108 allowed every paid forecast to influence the vote. This improved G on all 36 schedule and history pairs at equal access.",
-    "limits": "The 1/32 mixture pays for all three forecasts. One seed, two training orders, supplied assignments and 32 shared first returns. F106 replays F98, separate from the F99 probability reset task. Logical counts leave cache cost open.",
+    "inputs": "For F100, per-target losses in bits for the old story specialist, the other original and the branch. Carry the distribution from the entire preceding history. F106 uses the two moving forecasts and the frozen backup on paid blocks. F112 starts each 96-character suffix with equal mass on the best eligible original selected by prefix and the challenger.",
+    "outputs": "Causal mixture loss and probabilities for the next target. The diagnostic reset uses an evaluator-only boundary. F106 separates initial silence from later silence while ready or asleep. F112 measures old and new losses, paired intervals and extra forecasts for adaptive weighting.",
+    "evidence": "F100 reset starting probabilities on fixed predictions and passed 8/8 spelling comparisons. Gradual adjustment without the cue passed 4/8. F106 at half access found 2.16236 bits per character with periodic votes and 2.18228 requiring a recent win on the same slots after i/o. F108 allowed every paid forecast to influence the vote. This improved G on all 36 schedule and history pairs at equal access. F112 Adaptive passed both orders and both test sets for all three challengers. With Most it gained 0.53000 and 0.53735 on fresh H. The suffix costs at most one bit more than either expert.",
+    "limits": "The 1/32 mixture pays for all three forecasts. One seed, two training orders, supplied assignments and 32 shared first returns. F106 replays F98, separate from the F99 probability reset task. Logical counts leave cache cost open. F112 measures fixed weights with true preceding characters. The bound requires both participants throughout the suffix.",
     "code": [
       "llm-fundamentals/dev/access_prior.py:route",
       "llm-fundamentals/dev/access_prior.py:compare",
@@ -847,18 +849,25 @@
       "llm-fundamentals/dev/access_backup.py:route",
       "llm-fundamentals/dev/earlier_checks.py:play",
       "llm-fundamentals/dev/every_vote.py:route",
-      "llm-fundamentals/dev/vote_hindsight.py:likelihoods"
+      "llm-fundamentals/dev/vote_hindsight.py:likelihoods",
+      "llm-fundamentals/dev/guarded_score.py:mix",
+      "llm-fundamentals/dev/guarded_score.py:policies",
+      "llm-fundamentals/dev/guarded_score.py:budget",
+      "llm-fundamentals/dev/guarded_score.py:decision",
+      "llm-fundamentals/dev/guarded_text.py:sample"
     ],
     "negative": {
       "F100": "Gradual adjustment cost 0.01676–0.02940 bits per character when the new spelling continued. It missed all four SG comparisons.",
       "F106": "Advancing a paid check after high pair loss brought the first vote forward but all schedules missed the spelling return margin.",
-      "F108": "Every paid vote hurt Shakespeare and new stories versus checked votes on the same slots in all 36 comparisons. These reuse the same 12 histories."
+      "F108": "Every paid vote hurt Shakespeare and new stories versus checked votes on the same slots in all 36 comparisons. These reuse the same 12 histories.",
+      "F112": "Two bits still lost 0.03865 and 0.04312 on fresh old probes with Most. Equal weights every character failed. Adaptive used about 53% more forecasts with prefix rereads."
     },
     "related": {
       "copying-a-learner-under-conflict": "Distinguish a small vote from an unavailable specialist.",
-      "pricing-a-private-path": "Compare the adapted letter map with the full private branch."
+      "pricing-a-private-path": "Compare the adapted letter map with the full private branch.",
+      "competing-children-under-frozen-parents": "Keep an eligible original available after a child specializes."
     },
-    "next": "Test a cue on carried and fixed priors with F99 forecasts. Keep the F108 hindsight calculation separate from causal controls."
+    "next": "Measure how early one forecast can retire on new held passages before the loss exceeds 0.03. Count both cached and reread prefixes."
   },
   "competing-children-under-frozen-parents": {
     "aliases": [
@@ -957,14 +966,15 @@
       "F107": "Restricting test access cost 0.00478 and 0.00373 bits per character on Table learners. Stories accounted for 29/36 and 19/27 harmful displacements.",
       "F109": "By 1,024 every run exceeded one or more limits. All failed four of six old probes at the end. Holding winners fixed still lost 0.70842 and 0.81778 on exchanged G after Table training.",
       "F110": "All 16 displaced winners on 512 respelled stories in SG increased loss. The average rose by 0.03453, missing 0.03. All four children had still learned.",
-      "F111": "At the end both choices exceeded 0.03 on old probes in both orders. All 19 and 14 displacements on the respective worst probes for Most hurt. Most lost its initialization advantage in one order."
+      "F111": "At the end both choices exceeded 0.03 on old probes in both orders. All 19 and 14 displacements on the respective worst probes for Most hurt. Most lost its initialization advantage in one order.",
+      "F112": "The two-bit hurdle still missed the old limits for Most on fresh respelled stories in both orders."
     },
     "related": {
       "copying-a-learner-under-conflict": "Decide when preserving the original is useful.",
       "training-the-best-predictor": "Compare the prefix winner with assignment after observing the entire excerpt. F107 retains the first 32 targets for competition and tests which predictors receive an update.",
-      "weighting-forecasts-by-past-errors": "Compare a fixed route with updating the forecast probabilities as each character arrives."
+      "weighting-forecasts-by-past-errors": "F112 Adaptive protects a fixed original with an extra forward pass."
     },
-    "next": "Compare a two-bit hurdle on fresh text with plain competition and mixtures. Check whether eligibility can change before overwriting a returning skill."
+    "next": "Check unannounced returns. Can a change in frozen winners tell a moving learner when to preserve its weights?"
   },
   "restoring-a-saved-pair": {
     "aliases": [

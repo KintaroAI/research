@@ -55,13 +55,15 @@ there displaced every correct route. Confirm when this is costly.
 [Shakespeare parent messages](DECISIONS.md#pause-shakespeare-parent-messages)
 remain paused.
 
-[F111](llm-fundamentals/00111-one-learner/README.md) learned better
-from 65,536 stories by directing practice to one copy after 64.
-Worst old losses rose 0.03896 and 0.03975 despite preserving all
-four originals. Check a two-bit hurdle, equal weighting and adaptive
-weighting on the same models and fresh text. Then test an unannounced
-return with one optional backup.
-[Compare learners](/home/user/data/research/llm-fundamentals/exp_00111/001_single/comparison.html).
+[F111](llm-fundamentals/00111-one-learner/README.md) improved
+new stories with one learner and still lost on old ones when
+it displaced a frozen original. [F112](llm-fundamentals/00112-guarded-access/README.md)
+missed both fresh limits with a two-bit hurdle. An adaptive
+mixture protected all the old probes and gained 0.53000 and
+0.53735 on new stories at 53% extra forecasts. Check if it can
+drop the weaker predictor early. Separately test whether a change
+in frozen winners tells us when to keep a backup.
+[Inspect the losses](/home/user/data/research/llm-fundamentals/exp_00112/comparison.html).
 
 [F108](llm-fundamentals/00108-every-vote/README.md) kept the
 same half of backup calls and let every call vote. Old stories

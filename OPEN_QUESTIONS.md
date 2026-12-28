@@ -42,7 +42,12 @@ learned H, one lost too much on respelled stories.
 **Answered with a supplied start on 28 December.** [F111](llm-fundamentals/00111-one-learner/README.md)
 improved new stories by directing learning to one copy. Even with
 frozen originals, harmful displacements cost too much at 65,536.
-Can a two-bit hurdle keep old skills without losing the new gain?
+[F112](llm-fundamentals/00112-guarded-access/README.md)
+reduced the damage but missed both fresh retention limits with
+the two-bit hurdle. Weighting two predictors by their likelihood
+passed at extra cost. Can the weaker one retire early without
+losing that protection on new text?
+
 Can high loss on the invited pair catch missed story specialists at equal
 cost? Natural subtopics and automatic split timing remain open.
 

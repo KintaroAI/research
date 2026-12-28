@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-28)** · 112 experiments through [00111](00111-one-learner/README.md). After 64 decisions training one child improved new story loss by 0.05082 and 0.06862 versus four-way competition. Both orders missed the old-test limit via harmful displacements.
+**State (2026-12-28)** · 113 experiments through [00112](00112-guarded-access/README.md). A two-bit hurdle still lost 0.03865 and 0.04312 on fresh old probes. Updating two forecast weights after each character passed both orders for all three challengers at 53% more forecasts.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -284,6 +284,7 @@ pip install torch numpy
 | [00109-long-absence](./00109-long-absence/) | Complete | A 65,536-story absence improved H and ordinary G. Free and Table each failed four of six old probes in both orders. Worst damage rose to 0.529–0.798 bits per character. Holding winners fixed left substantial losses. |
 | [00110-one-challenger](./00110-one-challenger/) | Complete | F109 seed 2701, both orders, CPU replay through 65,536 updates. Adding the busiest child to the original four gained 0.47078 and 0.48172 bits per character on new stories. On SG respelled stories all 16 displacements hurt, raising loss by 0.03453 against a 0.03 limit. |
 | [00111-one-learner](./00111-one-learner/) | Complete | Most learned new stories better than four-way competition by 0.05082 and 0.06862 bits per character. Harmful switches cost up to 0.03896 and 0.03975 on old tests. Least caught up in only one order. |
+| [00112-guarded-access](./00112-guarded-access/) | Complete | A two-bit preference reduced F111 Most’s worst old loss increases to 0.03865 and 0.04312 on fresh passages, above the 0.03 limit. Updating two mixture weights after each character passed in both orders for all three challengers at 53% more forecasts. |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 

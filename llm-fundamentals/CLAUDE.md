@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest (2026-12-28) · F00111 · After 64 decisions training one child improved new story loss by 0.05082 and 0.06862 versus four-way competition. Both orders missed the old-test limit via harmful displacements. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest (2026-12-28) · F00112 · A two-bit hurdle still lost 0.03865 and 0.04312 on fresh old probes. Updating two forecast weights after each character passed both orders for all three challengers at 53% more forecasts. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 

@@ -700,3 +700,13 @@ test against continued four-way competition. Most led early but
 lost its advantage over Least in one order. Compare the preselected
 two-bit hurdle on development and new text. Keep the supply of a
 start time explicit.
+
+## Use the full mixture as a retention reference
+
+**28 December 2026.** [F112](llm-fundamentals/00112-guarded-access/README.md)
+missed both fresh retention limits with the planned two-bit
+hurdle. Updating two forecast weights after each character
+bounds regret against the chosen original by one bit per
+excerpt. This protected both orders and all challengers.
+Test earlier commitment with measured costs on fresh passages.
+The bound concerns serving and says nothing about training.
