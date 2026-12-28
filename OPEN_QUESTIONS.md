@@ -31,7 +31,12 @@ than all four children. The old skills passed. We used one seed and a spelling c
 
 **Answered for mixed practice on 28 December.** [F107](llm-fundamentals/00107-learning-routes/README.md)
 beat lagged openings at equal cost. Restoring access to all four at test
-left gaps below 0.0022 in magnitude. Do old skills survive a long absence?
+left gaps below 0.0022 in magnitude.
+
+**Answered for long absences on 28 December.** [F109](llm-fundamentals/00109-long-absence/README.md)
+failed four out of six old tests with and without shortlisting.
+Holding the initial winners fixed still lost old skills. Can
+preserving the originals and adding one updated predictor work?
 Can high loss on the invited pair catch missed story specialists at equal
 cost? Natural subtopics and automatic split timing remain open.
 

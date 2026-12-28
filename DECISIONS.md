@@ -611,3 +611,11 @@ preserved all final solved sets with at least 94.36% less sampled
 learner storage. The price was 299 early mistakes. Keep measuring
 all individual senders and revising the list. The test used clean
 feedback, 24 inputs and a supplied clock.
+
+## Preserve originals during a long absence
+
+**28 December 2026.** [F109](llm-fundamentals/00109-long-absence/README.md)
+showed loss on the original predictors even when we fixed the
+choice to the old winner. Conditional competition at every
+step was insufficient. Separate which versions are available
+to answer from which copies need to learn.

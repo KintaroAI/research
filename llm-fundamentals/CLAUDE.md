@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest (2026-12-28) · F00108 · Voting on every paid block helped old stories and hurt new ones in all 36 comparisons. Periodic voting led on spelling returns. All six policies passed 8/12. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest (2026-12-28) · F00109 · After 65,536 stories both Table and Free improved the new test by 0.455–0.467 bits per character but failed four of six old tests in both orders. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 

@@ -48,16 +48,19 @@ remain paused.
 [F107](llm-fundamentals/00107-learning-routes/README.md) saved
 37% of prefix forecasts during mixed practice. Most final cost
 came from limited access during evaluation. Both old skills passed.
-**Long absence in progress** · Continue both orders with 65,536
-new story passages and no rehearsal. Check old tests before return
-training, with original winners and fresh choices. Logs are in
-[exp_00109](/home/user/data/research/llm-fundamentals/exp_00109/).
+
+[F109](llm-fundamentals/00109-long-absence/README.md) found
+that during a 65,536-passage absence all four runs lost four of
+six old probes despite improving ordinary stories. Holding the
+original choices fixed still lost skills. Check the four original
+predictors alongside one updated challenger.
+[Inspect the trajectories](/home/user/data/research/llm-fundamentals/exp_00109/001_absence/comparison.html).
 
 [F108](llm-fundamentals/00108-every-vote/README.md) kept the
 same half of backup calls and let every call vote. Old stories
 improved at the expense of new ones. Periodic votes still led
 on spelling returns. If revisiting access, compare four calls
-per 64 targets with two per 32. Prioritize the long absence first.
+per 64 targets with two per 32.
 
 ## Research priorities
 
@@ -129,8 +132,9 @@ the value of the new predictors from the value of restricting access to them.
 [F102](llm-fundamentals/00102-flexible-routing/README.md) recovered access with
 a cheap selector and extra competition on uncertain inputs.
 [F107](llm-fundamentals/00107-learning-routes/README.md) passed during
-mixed practice too. Keep the same four children and test an absence
-before growing another generation.
+mixed practice too. [F109](llm-fundamentals/00109-long-absence/README.md)
+lost four old tests in each order during a long absence. The
+damage persisted even when keeping the old winners.
 
 ### First comparison and replication controls
 

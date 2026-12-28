@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-28)** · 109 experiments through [00108](00108-every-vote/README.md). Voting on every paid block helped old stories and hurt new ones in all 36 comparisons. Periodic voting led on spelling returns. All six policies passed 8/12.
+**State (2026-12-28)** · 110 experiments through [00109](00109-long-absence/README.md). After 65,536 stories both Table and Free improved the new test by 0.455–0.467 bits per character but failed four of six old tests in both orders.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -281,6 +281,7 @@ pip install torch numpy
 | [00106-earlier-checks](./00106-earlier-checks/) | Complete | F98 forecasts, seed 2701, twelve histories and four offsets. At 50% access on stream and visits, recent errors cut the wait from 24.80 to 20.81 targets. Spelling return loss was 2.18359 versus 2.18228 with fixed checks, 2.18615 with lagged errors and 2.16236 with periodic votes. Each schedule passed 8/12. |
 | [00107-learning-routes](./00107-learning-routes/) | Complete | F101 seed 2701, two orders, 4,096 updates per arm. Table 25 used 37% fewer prefix forecasts than Free. It beat delayed openings by 0.00970 and 0.01129 bits per character online. With free access after training, new loss changed by −0.00219 and +0.00065. |
 | [00108-every-vote](./00108-every-vote/) | Complete | Replayed seed 2701 on all 12 F106 histories and four offsets. Voting on every paid block improved G and raised H stream loss in all 36 matched comparisons. All six rules passed 8/12. At the same half budget, choosing blocks separately for each spelling return in hindsight cut the gap to 0.02277. |
+| [00109-long-absence](./00109-long-absence/) | Complete | A 65,536-story absence improved H and ordinary G. Free and Table each failed four of six old probes in both orders. Worst damage rose to 0.529–0.798 bits per character. Holding winners fixed left substantial losses. |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 

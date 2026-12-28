@@ -1762,7 +1762,16 @@ late at identical cost by 0.00970 and 0.01129 bits per character
 online. On new tests the gap to Free was +0.00258 and +0.00438.
 Restoring access to all four yielded −0.00219 and +0.00065.
 Both original probes passed while ordinary text stayed in practice.
-Check absence separately. [Inspect both orders](/home/user/data/research/llm-fundamentals/exp_00107/comparison.html).
+[Inspect both orders](/home/user/data/research/llm-fundamentals/exp_00107/comparison.html).
+
+**Freeze the choice as well as the tests** [F109]. In 65,536
+passages with only new stories H, all four runs passed acquisition
+and retention at 256. Every run breached at least one limit by
+1,024. At the end, ordinary stories improved while Shakespeare
+and the changed spellings suffered. Holding initial winners fixed
+still cost 0.70842 and 0.81778 bits per character on exchanged G
+under Table training. Reopening the selector can only repair part
+of the lost skill. [Explore all four predictors](/home/user/data/research/llm-fundamentals/exp_00109/001_absence/comparison.html).
 
 **Reconsider the writer without forcing a switch** [F103]. Score the last
 32 observed characters for each eligible writer, then use the winner's longer
@@ -2258,7 +2267,7 @@ The [reusable predictors plan](REUSABLE_PREDICTORS.md) sets the order and descri
    [F82] [F85] [F87] [F94] [F95] [F96] [F98] [F100] [F105] [F106] [F108].
    For [competing descendants](#competing-children-under-frozen-parents), measure what
    restricting access costs before growing deeper [F101]. Conditional
-   competition passed on mixed practice [F102] [F107]. Test long absences. The Shakespeare
+   competition passed on mixed practice [F102] [F107] and failed on long absences [F109]. The Shakespeare
    [parent message test is paused](DECISIONS.md#pause-shakespeare-parent-messages) [F103] [F104].
 2. [Smallest necessary branch](REUSABLE_PREDICTORS.md#2-smallest-necessary-branch) compares an interface,
    private vectors, a layer and a whole predictor on the same conflicts [V481] [V295] [F27] [F97] [F99].
@@ -2319,7 +2328,7 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-28 the toolbox links all **699 numbered reports**. The 154 recent records include replications,
+As of 2026-12-28 the toolbox links all **700 numbered reports**. The 155 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
@@ -2327,7 +2336,7 @@ used open tests and left the closed exam sealed.
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
 | Columns | 72 | [C17]–[C72] | Includes the earlier [C1]–[C16] baselines |
-| LLM fundamentals | 109 | [F22]–[F108] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
+| LLM fundamentals | 110 | [F22]–[F109] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 484 | [V482]–[V485] | Skips 00048 |
 
 A link under *Related* points to a variant, baseline, diagnostic or implementation in the same family. Some earlier
@@ -2553,6 +2562,7 @@ Run `./research check` after editing.
 [F106]: llm-fundamentals/00106-earlier-checks/README.md
 [F107]: llm-fundamentals/00107-learning-routes/README.md
 [F108]: llm-fundamentals/00108-every-vote/README.md
+[F109]: llm-fundamentals/00109-long-absence/README.md
 
 [V1]: visual-motor-agent/00001-pixel-agent-and-babbling/README.md
 [V2]: visual-motor-agent/00002-acting-without-reward/README.md
