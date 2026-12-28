@@ -1,6 +1,6 @@
 # column
 
-**Current · 2026-12-28** · [c/00110](00110-request-examples/README.md) · Complete. Four examples chosen by disagreement resolved 1,015 of 1,092 wrong ties versus 292 random. Stopping early bought just 2,350 of 36,864 reports and missed contradictions.
+**Current · 2026-12-28** · [c/00111](00111-request-input/README.md) · Complete. Requesting raw history when every candidate had failed fixed all 84 flagged tasks on three fresh layouts. Held errors fell from 4,146 to 1,486. Without replay they rose to 6,298.
 Self-organizing competitive categorization cell — a cortical minicolumn model.
 
 ## What
@@ -351,6 +351,7 @@ Pure CPU, PyTorch. ~5,000 steps/s for instantaneous and streaming.
 | [00108](00108-provisional-wires/README.md) | Should a reader keep its first explanation for one more block? | Complete · The first witness failed on 70 correct wirings that still had other support. Requiring it raised held error 0.39–0.47 point when redraws changed to walks. |
 | [00109](00109-recombine-detectors/README.md) | Can a new reader find two useful frozen detectors? | Complete · At 32, all 1,092 misses with good detectors involved ties. Seven wrong detectors made 168 tasks impossible. Supplying the relevant four raw bits gave 8,665 exact with search. |
 | [00110](00110-request-examples/README.md) | Can a few chosen examples resolve hidden wiring ties? | Complete · Held errors fell from 18,853 to 6,052. Guard kept all 8,971 exact solutions but missed 220 more answers. Relearning with chosen examples sometimes won. |
+| [00111](00111-request-input/README.md) | When should a reader ask for raw inputs? | Complete · Cost-matched blind requests averaged 3,337.79 errors. Four impossible tasks escaped detection. The 84 requests needed a history buffer even on tasks that never asked. |
 
 ## Repository structure
 

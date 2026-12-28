@@ -1111,3 +1111,12 @@ found two unusual passages in the first 32 of both gradual
 streams. A single one appeared too soon on all 14 traces.
 Try Twice unchanged with real promotion, keeping selection
 data separate from new initializations and fresh stories.
+
+## Count the history needed to change inputs
+
+**28 December 2026.** [C111](column/00111-request-input/README.md)
+cut held errors from 4,146 to 1,486 by requesting raw
+experience for tasks with no perfect candidate. Starting
+the next reader empty instead cost 6,298 errors. Test
+shorter memories before treating these rare switches
+as cheap. Only three fresh layouts triggered.

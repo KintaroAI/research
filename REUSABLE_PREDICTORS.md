@@ -62,10 +62,12 @@ versus 6,760 relearned and 424 shuffled. At 64 relearning
 led. [C110](column/00110-request-examples/README.md) asked for
 examples on which leading predictions disagreed. Four
 chosen answers fixed 1,015 wrong ties versus 292 random.
-Guard needed only 2,350 extra answers to keep all 8,971
-exact solutions. Test requesting raw inputs after every
-candidate has made an error. Track undetected failures.
-[Inspect the questions](/home/user/data/research/column/exp_00110/001_request_examples/comparison.html).
+[C111](column/00111-request-input/README.md) requested raw
+history if all candidates had made mistakes. It solved all
+84 flagged tasks, reducing held errors from 4,146 to 1,486.
+Switching without history raised them to 6,298. Only three
+fresh layouts triggered. Test how short that memory can be.
+[See which tasks needed help](/home/user/data/research/column/exp_00111/001_request_input/comparison.html).
 
 [C94](column/00094-asking-once/README.md) found that asking
 by disagreement hurt when all routes lacked the distinction.

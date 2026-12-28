@@ -1,6 +1,6 @@
 # Column
 
-Latest check (2026-12-28) · c/00110 · Complete. Four examples chosen by disagreement resolved 1,015 of 1,092 wrong ties versus 292 random. Stopping early bought just 2,350 of 36,864 reports and missed contradictions.
+Latest check (2026-12-28) · c/00111 · Complete. Requesting raw history when every candidate had failed fixed all 84 flagged tasks on three fresh layouts. Held errors fell from 4,146 to 1,486. Without replay they rose to 6,298.
 Self-organizing competitive categorization cell — a cortical minicolumn model.
 
 ## Repository Structure
@@ -19,7 +19,7 @@ make test               # legacy import smoke test only, see below
 ```
 
 The legacy `dev/Makefile` flattens its Python assertions into a comment.
-For C32 through C110 run `make test verify` in the experiment directory. The
+For C32 through C111 run `make test verify` in the experiment directory. The
 dedicated tests and archive checks run independently of the legacy recipe.
 
 ## Conventions

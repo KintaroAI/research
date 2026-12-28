@@ -335,6 +335,9 @@ separately detect missing information?
 ties versus 292 at random. A disagreement always leaves
 one side correct. When should unanimous failures trigger
 a request for raw inputs?
+[C111](column/00111-request-input/README.md) solved all 84 flagged
+tasks on fresh layouts. The benefit disappeared without
+experience memory. How far can we shorten that history?
 
 **Equally valid groupings.** [C86](column/00086-shared-pairs/README.md)
 learned both layers from only upper reports. On 8602 different

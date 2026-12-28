@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>C111 · Requesting a different input</title>
+<style>
+:root{color-scheme:light;--ink:#102f39;--muted:#456372;--line:#cddfdb;--accent:#224b9d;--paper:#f2f5f7;--error:#993610}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.48 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1160px;margin:auto;padding:30px 24px}
+h1,h2{font-family:Georgia,serif;font-weight:400;line-height:1.12;margin:8px 0 14px}
+h1{font-size:clamp(34px,6vw,52px)}h2{font-size:27px}h3{font-size:16px;margin:14px 0 7px}
+header{max-width:816px;margin:0 0 24px}
+header strong{font-size:12px;font-weight:750;letter-spacing:.11em;text-transform:uppercase;color:var(--accent)}
+p{margin:9px 0;color:var(--muted)}
+article{background:white;padding:21px;border:1px solid var(--line);border-radius:14px;min-width:0}
+article>:first-child{margin-top:0}article>:last-child{margin-bottom:0}
+.grid{display:grid;grid-template-columns:1.65fr 1fr;gap:16px;margin-bottom:16px}
+.controls{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin:9px 0 12px}
+label{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:640;min-width:0}
+select,button{font:inherit;font-size:14px;border:1px solid #9db8b4;padding:7px 10px;border-radius:7px;color:var(--ink);background:white;cursor:pointer}
+button{color:var(--accent);font-weight:650}button:hover,button[aria-pressed=true]{color:white;background:var(--accent)}
+button:disabled{color:var(--muted);opacity:.5;pointer-events:none}
+.scroll{overflow:auto}table{border-collapse:collapse;width:100%;text-align:right;font-size:14px;white-space:nowrap}
+td,th{padding:7px 8px;border-bottom:1px solid #dce7e6}
+th{color:var(--muted);font-size:12px;font-weight:650}th:first-child,td:first-child{text-align:left}
+tr.mark{background:#e6efff;font-weight:680}.bad,.bad td{background:#fff2e9;color:var(--error)}
+.note{background:#f3f5f9;border-radius:8px;padding:12px;margin-top:14px}
+.counts{font:36px Georgia,serif;color:var(--accent);margin-top:10px}
+.states{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin:9px 0}
+.state{border-radius:7px;padding:10px 0;text-align:center;background:#e9edee;font-size:12px}
+.state b{font-size:19px;display:block}.open{background:#f6edcb}.seen{background:#e6efff;color:var(--accent)}
+.small{font-size:13px}.buttons{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0}
+.track{max-height:460px;overflow:auto}thead th{position:sticky;top:0;background:white}
+.output{font-family:ui-monospace,monospace;letter-spacing:.065em}
+#trace{scroll-margin-top:14px}
+@media(max-width:940px){.grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:570px){main{padding:18px 10px}article{padding:14px}td,th{padding:6px}button{font-size:13px}}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:15px 0}
+.slot{border-radius:8px;background:var(--paper);padding:13px}
+.slot b{color:var(--accent)}
+.slot small{display:block;color:var(--muted);margin-top:6px}
+.slot strong{display:block;font-size:20px;margin:3px 0;font-weight:650}
+@media(max-width:730px){.cards{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:400px){.slot{padding:8px}.slot strong{font-size:16px}}
+:root{--accent:#125b60;--ink:#16313d;--paper:#f2f6f6}
+tr.mark{background:#e3f6f1}
+article+article{margin-top:16px}
+:root{--accent:#1d508a;--ink:#192f41;--paper:#f3f6f9}
+label,select{max-width:100%}
+[hidden]{display:none!important}
+tr.mark{background:#e4edff}
+#rounds{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+#rounds>div{background:#f3f6f8;border-radius:7px;padding:12px}
+#rounds .raw{background:#e0f4ec}
+#rounds b,#rounds span,#rounds strong{display:block}
+#rounds small{font-size:12px;font-weight:620;color:#475e74}
+#rounds strong{font-size:18px;margin:4px 0}
+#rounds span{font-size:13px;color:#355366}
+#rounds>div.start{box-shadow:inset 0 0 0 2px #197055}
+#route{margin-bottom:13px}
+hr{border:0;border-top:1px solid #d8e3e8;margin:20px 0}
+@media(max-width:950px){#rounds{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:550px){#rounds{grid-template-columns:repeat(2,minmax(0,1fr))}#rounds>div{padding:8px}}
+</style></head><body><main>
+<header><strong>C111 · Choosing a different input</strong>
+<h1>When every candidate has made a mistake</h1>
+<p>A reader can combine eight familiar signals in 224 ways. If all those rules conflict with practice, is it worth asking for the earlier raw inputs and learning the detectors again?</p>
+</header>
+<article>
+<h2>Compare access to the same observations</h2>
+<div class="controls">
+<label>Layout group<select id="group"><option value="earlier">Earlier walks</option><option value="later">Later walks</option><option value="fresh" selected>Fresh walks</option></select></label>
+<label>Evaluation subset<select id="subset"><option value="all">All tasks</option><option value="possible">Solvable by Stay</option><option value="impossible">Impossible for Stay</option><option value="initial">Conflict at 32</option><option value="late">Conflict after 32</option><option value="silent">Impossible, no conflict</option></select></label>
+<label>Inspect policy<select id="policy"></select></label>
+</div>
+<p id="scope"></p>
+<div class="scroll"><table><thead><tr><th>Policy</th><th>Exact</th><th>Held errors</th><th>Unseen errors</th><th>Live errors</th><th>Requests</th><th>Replayed</th><th>Work, millions</th></tr></thead>
+<tbody id="totals"></tbody></table></div>
+<p class="small">An exact rule must give all 256 answers correctly. Held errors use 192 rows outside the 32 initial reports and the entire 32-row offer. Unseen also excludes patterns of the four relevant raw inputs seen in either set. Live errors count guesses before the reports. Work sums candidate predictions, counter updates and entries scanned for disagreement.</p>
+<div class="note" id="detail"></div>
+</article>
+<article>
+<h2>Replay one decision</h2>
+<p class="small">The evaluation subset controls the totals only. The true pair and gate are displayed here after learning. All indices start at zero.</p>
+<div class="controls">
+<label>Layout<select id="layout"></select></label>
+<label>New sender pair<select id="pair"></select></label>
+<label>Target gate<select id="gate"></select></label>
+<button id="fixed">Next correction</button>
+<button id="late">Next late conflict</button>
+<button id="miss">Next missed conflict</button>
+</div>
+<p id="notice" role="status"></p><p id="identity"></p>
+<div class="scroll"><table><thead><tr><th>Policy</th><th>Selected input</th><th>Best tied</th><th>Minimum mistakes</th><th>Live errors</th><th>Held errors</th><th>All 256 errors</th></tr></thead>
+<tbody id="compare"></tbody></table></div>
+<p class="small">Blind shows the exact average over the layout's request times. The trace below can show each individual timing. For the majority fallback, mistakes count past disagreements with its constant output.</p>
+<hr>
+<div class="controls"><label>Trace policy<select id="path"></select></label>
+<label id="timing">Blind switch time<select id="moment"></select></label></div>
+<p id="route"></p>
+<div id="rounds"></div>
+<p id="reading" class="small"></p>
+<p class="note" id="retention"></p>
+</article></main>
+<script>
+'use strict';
+const data=@SUMMARY@;
+const el=k=>document.getElementById(k),value=k=>el(k).value,range=n=>Array.from({length:n},(_,j)=>j);
+const num=x=>x.toLocaleString('en-US',{maximumFractionDigits:2}),millions=x=>(x/1e6).toLocaleString("en-US",{minimumFractionDigits:3,maximumFractionDigits:3});
+const names={Request:'Request',Stay:'Stay',Blind:'Blind',Fresh:'Fresh',Majority:'Majority',Always:'Always',Request32:'Request at 32',Stay32:'Stay at 32',Majority32:'Majority at 32'};
+const descriptions={
+ Request:'Switch when all 224 frozen candidates have made a mistake. Ask for past raw pair patterns, replay the paid answers and fit 3,584 candidates.',
+ Stay:'Keep the frozen signals. Choose each extra report where leading predictions disagree most.',
+ Blind:'Use the actual distribution of switch times on this layout, independently of which task needs help. Fractional counts are exact expectations, rounded for display.',
+ Fresh:'Switch on the same conflict with no history. A new raw reader starts with every candidate tied.',
+ Majority:'Use Stay during practice. After a contradiction, deploy the majority of the observed answers. Predict zero on a tie.',
+ Always:'Receive raw pair patterns and fit all 3,584 candidates from the first observation.',
+ Request32:'Switch and replay the history if all candidates contradict the first 32 reports. Freeze before any questions.',
+ Stay32:'Keep the best frozen pair and gate after 32 reports. Buy no further answers.',
+ Majority32:'Use the constant majority output when every rule has contradicted practice. Stop at 32 reports.'
+};
+const routes=range(8).flatMap(i=>range(7-i).map(j=>[i,j+i+1]));
+const gates=['1000','0111','0100','1011','0010','1101','0001','1110'];
+const choose=(key,options)=>el(key).replaceChildren(...options.map(([id,name])=>new Option(name,id)));
+const table=(id,rows)=>el(id).innerHTML=rows.map(([m,...cells])=>'<tr class="'+(value('policy')===m?'mark':'')+'"><th scope="row">'+names[m]+'</th>'+cells.map(c=>'<td>'+c+'</td>').join('')+'</tr>').join('');
+const layout=()=>data.layouts[value('layout')],example=()=>layout().cases[+value('pair')],trial=()=>example().trials[+value('gate')];
+function summary(){
+ const b=data.scores[value('group')][value('subset')],m=value('policy'),z=b[m];
+ if(!z.tasks){el('scope').textContent='No matching tasks in this group.';el('totals').replaceChildren();el('detail').textContent='';return}
+ el('scope').textContent=num(z.tasks/96)+' tasks · '+num(z.held/96)+' held answers · '+num(z.unseen/96)+' unseen answers';
+ table('totals',data.arms.map(k=>[k,...['exact','errors','novel','live','requests','replay'].map(f=>num(b[k][f]/96)),millions(b[k].work/96)]));
+ el('detail').textContent=descriptions[m]+' '+num(z.labels/96)+' reports · '+num(z.stored/96)+' history bits written · '+num(z.signal_bits/96)+' signal bits received · '+num(z.raw_bits/96)+' raw bits received.';
+}
+function mix(r,index){
+ let sum=0;
+ for(const [t,n] of Object.entries(layout().schedule)){
+  const result=t==='5'?r.results.Stay:r.bought[t].result;
+  sum+=result[index]*n;
+ }
+ return num(sum/96);
+}
+function switched(m,r){
+ if(m==='Always')return 0;
+ if(m==='Blind')return +value('moment');
+ if(['Request','Fresh'].includes(m))return r.switch;
+ if(m==='Request32'&&r.switch===0)return 0;
+ return 5;
+}
+function route(c,m,h,t){
+ if(h<0)return 'Constant '+(-h-1);
+ const pair=routes[Math.floor(h/(t<5?128:8))];
+ return (t<5?'Raw pairs ':'Messages ')+pair.map(j=>c.wires[j]).join(', ');
+}
+function trace(){
+ const r=trial(),c=example(),m=value('path'),t=switched(m,r);
+ const size=m.endsWith('32')?0:4;
+ el('timing').hidden=m!=='Blind';
+ const change=t<5&&m!=='Always',raw=m==='Always'?r.Scratch:m==='Fresh'?r.fresh:r.bought[t];
+ const result=m==='Blind'?(t===5?r.results.Stay:raw.result):r.results[m];
+ let note=descriptions[m];
+ if(change)note+=' At report '+(32+t)+' the frozen reader had '+r.Search.states[t][2]+' minimum mistakes. '+(m==='Fresh'?'No reports were replayed.':(32+t)+' earlier observations were replayed.');
+ if(m==='Blind')note+=' This timing occurs on '+layout().schedule[t]+' of 96 tasks.';
+ el('route').textContent=note;
+ const cards=range(size+1).map(i=>{
+  const now=i>=t,at=now?i-t:i;
+  const state=(now?raw:r.Search).states[at];
+  const a=i===0?null:(i>t?raw.actions[at-1]:r.Search.actions[i-1]);
+  const tag=i===0?'After 32 reports':'Report '+(32+i);
+  if(i===size&&result[0]>=0&&(state[0]!==result[0]||state[2]!==result[1]||state[3]!==result[2]))throw new Error('Wrong final rule');
+  return '<div class="'+(now?'raw':'')+(change&&i===t?' start':'')+'"><small>'+tag+'</small><b>'+(now?'Raw pairs':'Messages')+'</b><strong>'+num(state[3])+' best</strong><span>'+state[2]+' mistakes</span><span>'+(a?'Offer '+a[0]+' · '+(a[4]?'right':'wrong'):'Initial practice')+'</span></div>';
+ });
+ el('rounds').innerHTML=cards.join('');
+ el('reading').textContent='Each card gives the best candidates and minimum cumulative mistakes after that report and any switch. The outlined card marks a request. Deployment uses '+route(c,m,result[0],t)+', with '+result[3]+' held errors.';
+}
+function show(){
+ el('notice').textContent='';
+ const c=example(),r=trial(),l=layout();
+ el('identity').textContent='Visible wires map to senders '+c.wires.join(', ')+'. '+(r.possible?'A frozen pair can solve this task.':'No frozen pair can solve this task.')+' '+(r.switch===5?'No contradiction through 36 reports.':'First contradiction after '+(32+r.switch)+' reports.');
+ table('compare',data.arms.map(m=>{
+   if(m==='Blind')return [m,'Timing average',...[2,1,6,3,5].map(j=>mix(r,j))];
+   const v=r.results[m];
+   return [m,route(c,m,v[0],switched(m,r)),...[2,1,6,3,5].map(j=>num(v[j]))];
+ }));
+ choose('moment',Object.entries(l.schedule).map(([t,n])=>[t,(t==='5'?'No switch':'At '+(32+Number(t)))+' · '+n+' of 96']));
+ el('retention').textContent='Before and after transfer · '+l.before.lower+' correct detectors up to sign, '+l.before.upper+' exact old readers and '+l.before.errors+' old errors.';
+ trace();
+}
+function pairs(){choose('pair',layout().cases.map((c,j)=>[j,c.pair.join(' and ')]))}
+function layouts(){choose('layout',data.groups[value('group')].map(v=>[v,v]));pairs()}
+function find(kind){
+ const keys=data.groups[value('group')],start=keys.indexOf(+value('layout'))*96+(+value('pair'))*8+(+value('gate'));
+ for(let j=1;j<=keys.length*96;j++){
+  const pos=(start+j)%(keys.length*96),seed=keys[Math.floor(pos/96)],i=Math.floor(pos/8)%12,g=pos%8;
+  const r=data.layouts[seed].cases[i].trials[g];
+  const ok=kind==='fixed'?r.results.Stay[5]>0&&r.results.Request[5]===0:kind==='late'?r.switch>0&&r.switch<5:r.switch===5&&!r.possible;
+  if(ok){
+   el('layout').value=seed;pairs();el('pair').value=i;el('gate').value=g;
+   el('policy').value=el('path').value='Request';summary();show();return;
+  }
+ }
+ el('notice').textContent='No matching case in this group.';
+}
+for(const k of ['policy','path'])choose(k,data.arms.map(m=>[m,names[m]]));
+choose('gate',gates.map((v,k)=>[k,v]));
+el('group').oninput=()=>{layouts();summary();show()};
+el('policy').oninput=()=>{el('path').value=value('policy');summary();show()};
+el('subset').oninput=summary;
+el('layout').oninput=()=>{pairs();show()};
+el('gate').oninput=el('pair').oninput=show;
+el('moment').oninput=el('path').oninput=trace;
+for(const kind of ['fixed','late','miss'])el(kind).onclick=()=>find(kind);
+layouts();summary();show();find('fixed');el('notice').textContent='';
+</script></body></html>

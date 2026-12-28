@@ -1275,6 +1275,20 @@ Only a unanimous mistake can eliminate the last one.
 Active relearning from raw pairs sometimes won.
 [Inspect the offered inputs](/home/user/data/research/column/exp_00110/001_request_examples/comparison.html).
 
+**Request raw evidence after every candidate has failed**
+[C111]. Start with familiar detectors. After 32 reports
+and after each of four chosen questions, check whether
+any rule still fits perfectly. If none fits, ask for the
+raw pairs on all paid rows and fit a larger rule family.
+On 96 fresh layouts all 84 switches solved their tasks.
+There were 1,486 held errors versus 4,146 staying, 3,337.79
+for blind requests at equal cost, 5,845 always using raw
+inputs and 6,298 switching without history. Just three
+layouts triggered. Four impossible tasks escaped. This
+requires reliable feedback and up to 612 bits of experience
+per task. One earlier task regressed.
+[Inspect a contradiction](/home/user/data/research/column/exp_00111/001_request_input/comparison.html).
+
 [Back to the problem list](#find-a-tool)
 
 ## Transformer fundamentals
@@ -3076,14 +3090,14 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-28 the toolbox links all **759 numbered reports**. The 214 recent records include replications,
+As of 2026-12-28 the toolbox links all **760 numbered reports**. The 215 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
 | Series | Reports | December 27–28 additions | Numbering |
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
-| Columns | 110 | [C17]–[C110] | Includes the earlier [C1]–[C16] baselines |
+| Columns | 111 | [C17]–[C111] | Includes the earlier [C1]–[C16] baselines |
 | LLM fundamentals | 131 | [F22]–[F130] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 484 | [V482]–[V485] | Skips 00048 |
 
@@ -3238,6 +3252,7 @@ Run `./research check` after editing.
 [C108]: column/00108-provisional-wires/README.md
 [C109]: column/00109-recombine-detectors/README.md
 [C110]: column/00110-request-examples/README.md
+[C111]: column/00111-request-input/README.md
 
 [F1]: llm-fundamentals/00001-karpathy-gpt-local/README.md
 [F2]: llm-fundamentals/00002-llama2c-shakespeare/README.md
