@@ -291,6 +291,7 @@ Pure CPU, PyTorch. ~5,000 steps/s for instantaneous and streaming.
 | [00048](00048-cue-reliability/README.md) | Can the learner estimate cue reliability on unfamiliar word counts? | Complete · Two C47 streams with 429 practice strings and 839 longer test strings each. Holding out seven families in turn gave Brier scores of 0.22016 and 0.22960 versus 0.22208 for fixed 75%. Adoption remains inconclusive. |
 | [00049](00049-practice-selection/README.md) | Can selecting disagreements save feedback? | Complete · Two C47 logs, each shuffled 32 ways. At 64 bits, selection reduced Brier from 0.21320 to 0.20996 and from 0.22015 to 0.21461. Only one log supported halving the feedback budget. Excluding every neutral case made neutral predictions worse than random practice. |
 | [00050](00050-family-balance/README.md) | Can balancing families explain the gain from selecting disagreements? | Complete · Two C47 logs with 32 paired shuffles each. At 64 bits, Brier for Random, Novelty and Disagreement was 0.21320, 0.21240 and 0.20996 on seed 0 and 0.22015, 0.21739 and 0.21461 on seed 1. Novelty covered all seven practice families in seven queries. |
+| [00051](00051-borrowed-curiosity/README.md) | Does a predictor benefit from choosing its own questions? | Planned · Exchange two disagreement schedules between independent outcomes from the same rule. |
 
 ## Repository structure
 
