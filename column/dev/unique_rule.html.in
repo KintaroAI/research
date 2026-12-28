@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>C101 · When can the readers start?</title>
+<style>
+*{box-sizing:border-box}
+:root{--bg:#f7f5ef;--ink:#182f3a;--sub:#48616a;--edge:#dbe2e2;--focus:#006758;--cool:#ddf1ea;--amber:#e4b468;--gray:#c7d3d9;--heat:#f8dfc7}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1130px;margin:auto;padding:25px}
+h1{font:normal clamp(32px,5vw,47px)/1.16 Georgia,serif;letter-spacing:-.02em;margin:6px 0}
+h2{font:normal 26px/1.2 Georgia,serif;margin:0 0 9px}
+h3{font-size:16px;margin:12px 0 4px}
+small,label,th{font-size:12px;font-weight:650;color:var(--sub)}
+header small{letter-spacing:.13em;color:var(--focus)}
+p{font-size:14px;color:var(--sub);margin:6px 0;max-width:94ch}
+section{border:1px solid var(--edge);background:white;border-radius:11px;min-width:0;padding:18px}
+.grid,.controls{display:grid;gap:14px;margin:14px 0}
+.controls{grid-template-columns:1fr 1fr}
+.grid{grid-template-columns:minmax(0,1.7fr) minmax(0,1fr)}
+select{display:block;font:inherit;font-size:15px;background:#fff;color:var(--ink);border:1px solid #b2c2c5;border-radius:5px;padding:7px;width:100%;cursor:pointer;margin-top:3px}
+.scroll{overflow:auto}
+table{border-collapse:collapse;width:100%;margin:8px 0}
+th,td{text-align:right;white-space:nowrap;border-top:1px solid var(--edge);padding:7px 6px}
+th:first-child,td:first-child{text-align:left}
+td{font-size:14px}
+.focus{background:var(--cool)}
+.big{display:block;font:normal 35px/1.1 Georgia,serif;color:var(--focus)}
+.note{padding:6px 10px;border-left:3px solid var(--focus);margin:12px 0}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--sub);margin:10px 0}
+.legend span:before{content:"";display:inline-block;width:14px;height:9px;margin-right:5px;background:var(--fill)}
+.tracebar{width:100%;display:flex;min-width:205px;height:12px;background:#f1f1f1;border-radius:3px;overflow:hidden}
+.tracebar i{height:100%;display:block}
+.discovery{--fill:var(--gray);background:var(--fill)}
+.lessons{--fill:var(--amber);background:var(--fill)}
+.practice{--fill:var(--focus);background:var(--fill)}
+.legend span{background:none}
+button{background:none;color:var(--focus);font:inherit;font-weight:bold;text-decoration:underline;cursor:pointer;border:none;padding:2px}
+.callout{background:#eff5f6;padding:10px;border-radius:5px;margin-top:10px}
+#output td,#verification td{font-size:13px}
+#trace td:nth-child(2){width:52%}
+.warn{background:var(--heat)}
+@media(max-width:960px){.grid{grid-template-columns:minmax(0,1fr)}main{padding:14px}section{padding:14px}}
+@media(max-width:660px){main{padding:9px}section{padding:10px}.controls{gap:8px}th,td{padding:6px 5px}.scroll:before{content:"Scroll tables to see all columns.";font-size:12px;color:var(--sub)}}
+</style>
+</head><body>
+<main>
+<header><small>C101 · TIMING THE FIRST MESSAGE</small>
+<h1>When can the readers start?</h1>
+<p>A sender watches its two inputs change. It can release a rule once a single candidate still explains every report. Each reader needs two senders to begin practice. Compare what they know at the same point on the walk.</p></header>
+<div class="grid">
+<section>
+<h2>Same number of scenes</h2>
+<div class="controls">
+<label>Layouts<select id="group"><option value="reused">24 from C93</option><option value="fresh">24 fresh</option></select></label>
+<label>Scene<select id="scene"></select></label>
+</div>
+<p>192 readers · 98,304 test answers. Solved requires correct inputs, full coverage and a correct answer on every assignment. Correct also counts lucky defaults.</p>
+<div class="scroll"><table>
+<thead><tr><th>Timing</th><th>Solved</th><th>Correct</th><th>Full</th><th>Test errors</th><th>Live errors</th></tr></thead>
+<tbody id="summary"></tbody>
+</table></div>
+<p>Live errors count every prediction through the selected scene. Shift averages the seven rotations of the sender waits.</p>
+</section>
+<section>
+<h2>Unique versus waiting</h2>
+<div class="note" id="delta"></div>
+<p id="compare"></p>
+<h3>What does each control change?</h3>
+<p>Barrier holds all readers until the last sender is ready. Fixed waits a set number of lessons. Each shift keeps the same distribution of teaching and output time but moves waits to other senders.</p>
+<p>Direct uses raw inputs after the shared discovery. Local starts each direct reader on its own fourth informative change.</p>
+<div class="callout"><strong>At scene 1,024</strong><p id="cost"></p></div>
+</section>
+</div>
+<div class="grid">
+<section>
+<h2>One layout through scene 1,024</h2>
+<div class="controls"><label>Layout<select id="layout"></select></label><label>Timing<select id="arm"></select></label></div>
+<div class="legend"><span class="discovery">Discovery</span><span class="lessons">Waiting for messages</span><span class="practice">Output practice</span></div>
+<div class="scroll"><table>
+<thead><tr><th>Reader</th><th>Training</th><th>First vote</th><th>Entries</th><th>Errors</th></tr></thead>
+<tbody id="trace"></tbody>
+</table></div>
+<p id="layoutInfo"></p>
+</section>
+<section>
+<h2>Trace a reader</h2>
+<label>Reader<select id="reader"></select></label>
+<p id="support"></p>
+<div id="verification"></div>
+<h3>First visit to each output entry</h3>
+<div class="scroll"><table>
+<thead><tr><th>Key</th><th>First scene</th><th>Margin</th><th>Output</th></tr></thead>
+<tbody id="output"></tbody>
+</table></div>
+<p>Positive margins predict one. A blank entry defaults to zero. Positions, readers and sender indices start at zero.</p>
+<div class="callout"><strong>Compare with Fixed256</strong><p id="gap"></p></div>
+</section>
+</div>
+</main>
+<script>
+const data=@SUMMARY@;
+const el=k=>document.getElementById(k),range=n=>[...Array(n).keys()];
+const format=x=>x.toLocaleString('en-US',{maximumFractionDigits:2});
+function options(id,keys,label=v=>v){
+ const box=el(id),last=box.value;
+ box.replaceChildren(...keys.map(v=>new Option(label(v),v)));
+ if(keys.map(String).includes(last))box.value=last;
+}
+options('scene',[256,384,512,640,768,896,1024]);el('scene').value='1024';
+options('reader',range(8),r=>'Reader '+r);
+options('layout',data.groups.reused);el('layout').value='8402';el('reader').value='4';
+function aggregate(){
+ const g=el('group').value,s=data.scores[g],step=el('scene').value;
+ const stats=(name,key)=>s[name][key+'_'+step];
+ const each=name=>['exact','functional','full','errors','live'].map(k=>stats(name,k));
+ const names=data.core.slice();
+ if(data.shifts.every(h=>s[h]))names.splice(5,0,'Shift mean');
+ el('summary').innerHTML=names.map(name=>{
+  const row=name==='Shift mean'?range(5).map(j=>data.shifts.reduce((n,h)=>n+each(h)[j],0)/7):each(name);
+  return '<tr class="'+(name==='Unique'?'focus':'')+'"><td>'+name+'</td>'+row.map(x=>'<td>'+format(x)+'</td>').join('')+'</tr>';
+ }).join('');
+ const diff=stats('Fixed256','errors')-stats('Unique','errors');
+ el('delta').innerHTML='<span class="big">'+format(Math.abs(diff))+'</span><strong>'+(diff>0?'fewer':diff<0?'more':'difference in')+' test mistakes versus Fixed256</strong>';
+ el('compare').textContent='At scene '+format(+step)+', Unique solved '+stats('Unique','exact')+' readers, Direct '+stats('Direct','exact')+' and Local '+stats('Local','exact')+'.';
+ el('cost').textContent='Unique used '+format(s.Unique.cost_teacher_bits)+' teaching bits and '+format(s.Unique.cost_reader_reads)+' output votes. Fixed256 used '+format(s.Fixed256.cost_teacher_bits)+' teaching bits and '+format(s.Fixed256.cost_reader_reads)+' votes.';
+ options('layout',data.groups[g]);
+}
+function layout(){
+ const record=data.layouts[el('layout').value];
+ options('arm',Object.keys(record.stats).sort((a,b)=>[...data.core,...data.shifts].indexOf(a)-[...data.core,...data.shifts].indexOf(b)));
+ const f=record.stats[el('arm').value],n=f.net,clock=f.schedule,selected=+el('reader').value;
+ const bars=(name,t)=>'<i class="'+name+'" style="width:'+(100*t/1024)+'%"></i>';
+ el('trace').innerHTML=f.paths.map((p,r)=>{
+   const first=clock.starts[r],disc=el('arm').value==='Local'?first-1:clock.discovery.cut;
+   const strip=bars('discovery',disc)+bars('lessons',first-1-disc)+bars('practice',1025-first);
+   return '<tr class="'+(r===selected?'focus':'')+'"><td><button data-row="'+r+'">R'+r+'</button></td><td><div class="tracebar">'+strip+'</div></td><td>'+(first<=1024?first:'—')+'</td><td>'+clock.first[r].filter(x=>x).length+' / '+n.tables[r].length+'</td><td>'+f.errors[r]+'</td></tr>';
+ }).join('');
+ el('layoutInfo').textContent='Last discovery at '+clock.discovery.cut+'. '+f.checkpoints.at(-1).exact+' of 8 solved. '+format(f.costs.reader_reads)+' output votes and '+format(f.costs.unused)+' unused message deliveries.';
+ el('support').textContent='Inputs '+n.inputs[selected].join(', ')+'. '+f.paths[selected].errors+' wrong assignments out of '+f.paths[selected].domain+'.';
+ el('verification').innerHTML=n.senders.length?n.routes[selected].map(i=>{
+  const rule=n.rules[i];
+  return '<div class="callout">Sender '+i+' · positions '+n.senders[i].join(' and ')+'<br>Locked at '+clock.stops[i]+' after '+(clock.stops[i]-clock.discovery.cut)+' lessons.<br>'+rule.events+' pair changes · '+rule.ties+' best rule'+(rule.ties===1?'':'s')+'<br>Frozen table '+rule.table+'</div>';
+ }).join(''):'<p>Direct reads the four raw inputs with no sender.</p>';
+ el('output').innerHTML=clock.first[selected].map((v,i)=>'<tr class="'+(v?'':'warn')+'"><td>'+i.toString(2).padStart(n.senders.length?2:4,'0')+'</td><td>'+(v??'—')+'</td><td>'+n.margins[selected][i]+'</td><td>'+n.tables[selected][i]+'</td></tr>').join('');
+ const gaps=record.gaps.filter(g=>g.reader===selected);
+ el('gap').textContent=gaps.length?gaps.map(q=>'Key '+q.key.toString(2).padStart(2,'0')+' occurred '+q.formerly.length+' times in the 256 lessons. '+(q.stable?'Unique first saw it '+(q.first?'at '+q.first:'on no practice row')+'.':'Different lower tables.')).join(' '):'Fixed256 covered all entries for this reader.';
+}
+document.addEventListener('input',()=>{aggregate();layout()});
+document.addEventListener('click',e=>{if(e.target.dataset.row!==undefined){el('reader').value=e.target.dataset.row;layout()}});
+aggregate();layout();
+</script>
+</body></html>
