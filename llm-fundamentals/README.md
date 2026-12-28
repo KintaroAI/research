@@ -281,6 +281,7 @@ pip install torch numpy
 | [00107-learning-routes](./00107-learning-routes/) | Under review | F101 seed 2701, two orders, 4,096 updates per arm. Table 25 used 37% fewer prefix forecasts than Free. It beat delayed openings by 0.00970 and 0.01129 bits per character online. With free access after training, new loss changed by −0.00219 and +0.00065. |
 | [00109-long-absence](./00109-long-absence/) | Planned | Compare Table 25 with Free across a 65,536-excerpt absence from earlier sources. |
 | [00111-one-learner](./00111-one-learner/) | Planned | Preserve four originals and compare two choices of a single learner over the remaining 65,472 stories. |
+| [00113-protect-return](./00113-protect-return/) | Planned | Compare saving on a change in frozen winners with maintaining a recent checkpoint, periodic trials and an always-saved parent. |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 
