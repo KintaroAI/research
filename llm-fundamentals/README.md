@@ -301,7 +301,7 @@ pip install torch numpy
 | [00126-choose-style](./00126-choose-style/) | Planned | Compare six private groups when both readers can win each update. |
 | [00128-first-shakespeare](./00128-first-shakespeare/) | Planned | Compare alarm clocks at the first Shakespeare encounter for two story-only seeds. |
 | [00129-compact-split](./00129-compact-split/) | Planned | Can a temporary subset of weights become a second specialist after an alarm? |
-| [00130-rare-passages](./00130-rare-passages/) | Planned | Compare alarm timing on rare arrivals without changing the learners. |
+| [00130-rare-passages](./00130-rare-passages/) | Under review | Two unusually difficult passages in 128 caught all eight changes, including both gradual arrivals at 32. Six story streams stayed quiet. Timing only. |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 
