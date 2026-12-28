@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Two ways to be right · Column 76</title>
+<style>
+:root{font-family:system-ui,sans-serif;color:#182f40;background:#eff3f5;--muted:#4c6475;--edge:#d6e1e6;--cool:#146249;--warm:#993919;--ice:#d5f1e5;--sand:#fee3d9;--dark:#1a344e}
+*{box-sizing:border-box}
+body{margin:0;line-height:1.45}
+main{width:min(980px,95%);margin:auto;padding:24px 0 42px}
+h1,h2,p{margin:0 0 .6em}
+h1{font-size:clamp(27px,4vw,40px);letter-spacing:-.035em;margin-bottom:8px}
+h2{font-size:19px;letter-spacing:-.015em}
+p{max-width:74ch}
+.kicker,small,label,footer{font-size:13px;color:var(--muted);font-weight:550}
+.kicker{letter-spacing:.13em;text-transform:uppercase}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+label{display:grid;flex:1 1 130px;gap:4px}
+button,select{background:white;color:var(--dark);font:inherit;cursor:pointer;border:1px solid var(--edge);border-radius:9px;padding:8px}
+button:hover,select:hover{border-color:var(--dark)}
+select{font-size:16px}
+button[aria-pressed=true]{background:var(--dark);color:white}
+section{margin:14px 0;border-radius:15px;background:white;padding:18px;border:1px solid var(--edge)}
+nav{display:flex;gap:7px;flex-wrap:wrap;margin:16px 0}
+nav button{font-weight:620}
+.pairing{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+article{border-radius:12px;background:#f0f6fc;padding:15px;min-width:0}
+article+article{background:#faf2e4}
+article strong{font-size:19px;display:block}
+article p{font-size:15px;margin:8px 0 0}
+.vector,.cells,.map{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px}
+.vector{margin:12px 0}
+.bit{padding:6px 0;background:#fff;border-radius:7px;text-align:center;font:600 21px/1.4 ui-monospace,monospace}
+.bit span{display:block;font-size:12px;color:var(--muted)}
+.bit.first{box-shadow:inset 0 0 0 2px var(--dark)}
+.bit.second{outline:2px dashed #815906;outline-offset:-2px}
+.ok{background:var(--ice);color:var(--cool)}
+.bad{background:var(--sand);color:var(--warm)}
+.answer{font-size:17px;font-weight:650;border-radius:8px;padding:7px;margin-top:12px}
+.cells button{padding:8px 2px;display:grid;font-size:13px;gap:2px}
+.cells strong{font-size:18px}
+.cells .status{font-size:12px}
+.detail{padding:12px 0 0;color:var(--muted)}
+.map{grid-template-columns:repeat(16,minmax(0,1fr));margin:14px 0}
+.map button{padding:7px 0;font-size:14px}
+.map button b{display:block;font-size:12px;font-weight:520}
+.map button[aria-pressed=true]{outline-offset:2px;outline:2px solid var(--dark)}
+#pick{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+#pick label{flex:0 0 110px}
+#numbers{margin-left:auto;font-size:14px;font-weight:620;max-width:32em}
+#code,#route{font-variant-numeric:tabular-nums}
+footer{margin:16px 3px}
+@media(max-width:760px){.map{grid-template-columns:repeat(8,minmax(0,1fr))}.cells{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:650px){.pairing{grid-template-columns:1fr}article,section{padding:12px}nav{gap:5px}nav button{font-size:14px}}
+@media(max-width:390px){.vector,.cells,.map{gap:4px}.cells .status{font-size:10px}.cells strong{font-size:15px}.map button{font-size:13px}label{flex-basis:112px}}
+</style>
+<main>
+<div class="kicker">Column 76 · Held-out messages</div>
+<h1>Two ways to be right</h1>
+<p>An upper cell learned to read two slots. A different pair can give the same answer in practice and the opposite answer on every new message vector.</p>
+<header>
+<label>Layout<select id="seed"><option>7401</option><option>7402</option><option>7601</option><option>7602</option></select></label>
+<label>Split<select id="split"><option>Ambiguous</option><option>Unique</option></select></label>
+<label>Upper input<select id="method"><option>Learned</option><option>Oracle</option><option>Resampled</option><option>Raw</option></select></label>
+</header>
+<section>
+<h2>Which receiver still gets it right?</h2>
+<p id="explain"></p>
+<div class="cells" id="cells"></div>
+<small>Each card shows the receiver, accuracy on 512 held scenes and the learned route. Choose any card.</small>
+<div id="route" class="detail"></div>
+</section>
+<section>
+<header><h2 id="name"></h2><button id="partner">Compare paired receiver</button></header>
+<p id="note"></p>
+<div class="pairing" id="pairing"></div>
+<div class="detail" id="summary"></div>
+</section>
+<section>
+<h2>Explore every message vector</h2>
+<p>Each square gives the number of correct predictions out of eight fresh scenes with that vector. Pick a vector, then a scene. The other panel changes one bit in each group to preserve even parity overall.</p>
+<nav><button data-pane="0">Practice half</button><button data-pane="1">Held half</button></nav>
+<div class="map" id="map"></div>
+<div id="pick">
+<label>Scene<select id="replica"></select></label>
+<button id="next">Next vector →</button><span id="numbers"></span>
+</div>
+</section>
+<footer>All messages, slots, receivers and vector indices start at 0. The diagrams show true messages. The actual upper inputs depend on the method. Every frozen probe uses new raw scenes. Neither layer learns during these tests.</footer>
+</main>
+<script>
+const DATA=@DATA@
+const $=s=>document.getElementById(s), n=[0,1,2,3,4,5,6,7]
+const pairs=[]
+for(let i=0;i<24;i++)for(let j=i+1;j<24;j++)pairs.push([i,j])
+let j=0,index=0,pane=1
+const seed=()=>DATA[$('seed').value], split=()=>$('split').value, method=()=>$('method').value
+const state=()=>seed().tasks[split()], match=()=>split()==='Ambiguous'
+const practice=()=>state().stats[method()]
+const words=raw=>n.map(k=>raw[seed().layout[k]]^raw[seed().layout[(k+1)%8]]).join('')
+function summarize(rows){
+ const grouped=new Map()
+ rows.forEach((r,i)=>{
+  const w=words(r)
+  if(!grouped.has(w))grouped.set(w,[])
+  grouped.get(w).push(i)
+ })
+ return [...grouped].sort((a,b)=>a[0].localeCompare(b[0]))
+}
+const choose=(i,s=j)=>i[s]^i[(s+2)%8]
+const target=(w,s)=>choose(w,s)
+function read(leader,raw){
+ const [i,t]=leader, [a,b]=pairs[i]
+ return +(t[(+raw[a])*2+(+raw[b])]==='1')
+}
+function pack(raw){
+ if(method()==='Raw')return raw.slice(0,24)
+ const v=method()==='Resampled'?raw.slice(24,48):raw
+ const m=method()==='Oracle'?words(v):seed().bottom.map(t=>read(t,v)).join('')
+ const x=new Array(24)
+ seed().mapping.forEach((k,i)=>x[k]=(m+raw.slice(48))[i])
+ return x.join('')
+}
+function answer(zone,t){
+ return +(zone?state().held:state().seen)[method()][t][j]
+}
+function panel(zone,word,ids){
+ const t=ids[+$('replica').value],raw=state().rows[zone][t],x=pack(raw)
+ const leader=state().leaders[method()][j], [a,b]=pairs[leader[0]]
+ const y=target(word,j), alt=target(word,(j+4)%8), forecast=answer(zone,t)
+ if(read(leader,x)!==forecast)throw Error('Forecast mismatch')
+ return '<article><strong>'+(zone?'Held half · odd':'Practice half · even')+'</strong><div class="vector">'+n.map(k=>{
+   const cls=k===j||k===(j+2)%8?'first':k===(j+4)%8||k===(j+6)%8?'second':''
+   return '<div class="bit '+cls+'"><span>'+k+'</span>'+word[k]+'</div>'
+ }).join('')+'</div><p>Solid pair → '+y+' · Dashed pair → '+alt+'</p><p>Slots '+a+' and '+b+
+ ' read '+x[a]+x[b]+'. Votes '+leader[1]+'.</p><div class="answer '+(forecast===y?'ok':'bad')+'">Prediction '+
+ forecast+' · '+(forecast===y?'correct':'mistake')+'</div></article>'
+}
+function render(){
+ const stats=practice(),rec=stats.receivers[j], pair=(j+4)%8, ambiguous=match()
+ const arm=method(), [a,b]=pairs[state().leaders[arm][j][0]]
+ $('explain').textContent=ambiguous?'Even parity over messages 0, 2, 4, 6 lets two different pairs fit every lesson. On odd parity their answers disagree.':'Even parity over messages 0, 1, 4, 5 leaves one correct pair per receiver. The same pair works on odd parity.'
+ $('cells').innerHTML=stats.receivers.map((r,k)=>{
+  const kind=stats.paths?.[k]||'control'
+  return '<button data-cell="'+k+'" aria-pressed="'+(k===j)+'" class="'+(r.test<256?'ok':'bad')+'">R'+k+
+  '<strong>'+((512-r.test)/5.12).toFixed(r.test===0||r.test===512?0:1)+'%</strong><span class="status">'+kind+'</span></button>'
+ }).join('')
+ document.querySelectorAll('[data-cell]').forEach(b=>b.onclick=()=>{j=+b.dataset.cell;render()})
+ $('name').textContent='Receiver '+j+' · '+arm
+ $('partner').textContent='Compare receiver '+pair
+ $('route').textContent='Receiver '+j+' reads slots '+a+' and '+b+'. Practice-half errors '+rec.seen+'/512. Held-half errors '+rec.test+'/512.'
+ $('note').textContent='Solid outlines show target messages '+j+' and '+((j+2)%8)+'. Dashed outlines show receiver '+pair+
+ '’s pair.'+(arm==='Raw'?' Raw reads original scene bits.':arm==='Resampled'?' Resampled sees a separate vector.':' Each pair of messages occupies two randomly chosen slots.')
+ const grouped=state().rows.map(summarize)
+ const [word,ids]=grouped[pane][index]
+ const companion=n.map(i=>i===0||i===(ambiguous?1:2)?1-word[i]:word[i]).join('')
+ const nearby=grouped[1-pane].find(q=>q[0]===companion)
+ $('pairing').innerHTML=[0,1].map(k=>panel(k,...(k===pane?[word,ids]:nearby))).join('')
+ const first=stats.receivers[pair]
+ $('summary').textContent='Receiver '+pair+' makes '+first.seen+' practice-half and '+first.test+' held-half errors. '+
+ (ambiguous?'Both receivers had identical labels during practice.':'These two labels can differ during practice.')
+ document.querySelectorAll('[data-pane]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.pane===pane))
+ $('map').innerHTML=grouped[pane].map(([w,set],i)=>{
+   const correct=set.filter(k=>answer(pane,k)===target(w,j)).length
+   return '<button data-code="'+i+'" title="'+w+'" aria-pressed="'+(i===index)+'" class="'+(correct>=5?'ok':'bad')+'"><b>'+i+'</b>'+correct+'/8</button>'
+ }).join('')
+ document.querySelectorAll('[data-code]').forEach(b=>b.onclick=()=>{index=+b.dataset.code;render()})
+ $('numbers').textContent='Vector '+index+' · '+word+' · '+(pane?'Held half':'Practice half')
+}
+$('replica').innerHTML=n.map(i=>'<option>'+i+'</option>').join('')
+for(const field of ['seed','split','method','replica'])$(field).onchange=render
+$('partner').onclick=()=>{j=(j+4)%8;render()}
+$('next').onclick=()=>{index=(index+1)%64;render()}
+document.querySelectorAll('[data-pane]').forEach(b=>b.onclick=()=>{pane=+b.dataset.pane;render()})
+render()
+</script>
+</html>
