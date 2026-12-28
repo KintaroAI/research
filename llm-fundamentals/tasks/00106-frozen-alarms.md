@@ -80,3 +80,17 @@ nonfinite losses, changed weights or inputs, or failed verification
 or reproduction. Audit masks, sampled model outputs, clocks, counts,
 controls and decisions independently. Repeat against the reproduced
 F109 and F113 archives and compare the complete evidence.
+
+## Preflight amendment before scoring
+
+Reversal preserved disjoint practice and test stories but exposed
+eleven exact 48-byte matches between practice and probe passages. They involve
+six reversed H probes and seven reversed practice rows across the
+entire 65,536, including three rows in the monitored half. Stop here
+and exclude H indices **61, 164, 214, 238, 344, 374** (zero-based)
+from the open checks for **all four** renderings, keeping 506 paired
+H probes and 2,560 old probes. Require disjointness against every
+practice rendering even outside the monitored stream. No practice
+rows, clocks, archived prefix comparisons, or alarm decisions change.
+No predictor forecasts have been computed for F118. The excluded
+passages receive no evaluation. Check these exclusions independently.
