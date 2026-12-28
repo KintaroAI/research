@@ -31,7 +31,11 @@ def load(path):
 def branch(folder):
     info = json.loads((folder/'state.json').read_text())
     assert info['end']==64 and info['provenance']['data']==DATA
-    assert info['provenance']['gpu']==torch.cuda.get_device_name()
+    ctx=info['provenance']
+    assert ctx['gpu']==torch.cuda.get_device_name() and ctx['order']==folder.parent.name
+    assert (ctx['seed'],ctx['torch'],ctx['cuda'])==(eb.SEED,str(torch.__version__),torch.version.cuda)
+    for filename,digest in ctx['code'].items():
+        assert te.digest(Path(__file__).with_name(filename).read_bytes())==digest,filename
     with np.load(folder/'Table.npz') as z:
         counts = np.bincount(z['winner'],minlength=4)
         np.testing.assert_array_equal(z['prefix'].sum(2,dtype=np.float64).argmin(1),z['winner'])
