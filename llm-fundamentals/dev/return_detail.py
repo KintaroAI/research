@@ -14,6 +14,18 @@ def inspect(out):
     ix = (np.arange(96)[:,None], lane[:,None], times)
     with np.load(out/'scores.npz') as z:
         bpc, calls, winner, shared = (z[k][ix] for k in ('bpc','calls','winner','shared'))
+        # Pair only unchanged ordinary passages. The control also contains
+        # eight replaced stories and those do not belong in this difference.
+        grid = np.arange(96)[:,None], np.arange(320)[None,:]
+        keep = np.broadcast_to(grid[1]>=64, (96,320)).copy()
+        keep[grid[0],times] = False
+        rows, cols = np.nonzero(keep)
+        values = z['bpc']
+        matched = values[rows,lane[rows],cols]-values[rows,1-lane[rows],cols]
+        assert matched.shape == (96*248,5)
+        print('Matched story gaps, sparse minus control',matched.mean(0))
+        print('Episode mean range',matched.reshape(96,248,5).mean(1).min(0),
+              matched.reshape(96,248,5).mean(1).max(0))
     extra = bpc-bpc[:,:,[0]]
     quiet = np.zeros(96,int)
     prefixes = np.zeros((96,8,2))
