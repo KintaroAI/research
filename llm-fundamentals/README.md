@@ -299,6 +299,7 @@ pip install torch numpy
 | [00124-private-style](./00124-private-style/) | Planned | How many private weights support different writing styles at fixed assignments? |
 | [00125-rolling-loss](./00125-rolling-loss/) | Planned | Compare continuous loss checks against block boundaries during natural practice. |
 | [00126-choose-style](./00126-choose-style/) | Planned | Compare six private groups when both readers can win each update. |
+| [00128-first-shakespeare](./00128-first-shakespeare/) | Planned | Compare alarm clocks at the first Shakespeare encounter for two story-only seeds. |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 
