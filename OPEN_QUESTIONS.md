@@ -183,8 +183,11 @@ needed safe restarts. Both experiments assumed a working stack
 at the outset. [C83](column/00083-learning-from-anchors/README.md)
 learned all lower rules on fresh wiring with direct feedback
 for one anchor per cycle. Lower supervision fell but total
-reports rose. Can changes between consecutive scenes replace
-those remaining direct labels?
+reports rose. [C84](column/00084-relative-messages/README.md)
+replaced every direct lower label using simultaneous changes
+and dense upper reports. Can learning differences directly
+handle simultaneous raw flips? Move sign agreement earlier to
+measure its effect during practice.
 
 [Learned connections protocol](REUSABLE_PREDICTORS.md#3-learned-connections)
 

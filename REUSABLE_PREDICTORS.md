@@ -35,14 +35,14 @@ on intact returns. On 26 accepted partial returns mistakes fell from
 Test first-report errors before using it under noise.
 [Inspect the first correction](/home/user/data/research/column/exp_00077/001_remembered_guesses/comparison.html).
 
-[C82](column/00082-ambiguous-feedback/README.md) passed errors
-back through learned XOR readers and recovered 192/192 rules in 96 paired
-changes. [C83](column/00083-learning-from-anchors/README.md)
-reset all lower cells. One directly taught anchor in each cycle
-recovered 32/32 new rules twice. Total feedback rose 5–7%.
-Use temporal changes to try withholding all direct lower feedback.
-Count orientations equivalent on every output.
-[Trace the anchors](/home/user/data/research/column/exp_00083/001_learning_from_anchors/comparison.html).
+[C84](column/00084-relative-messages/README.md) used
+previously learned upper readers with dense feedback to recover
+32/32 new lower rules with no direct lower feedback. Single-bit
+changes supplied the signal. Exchanging signs after training
+cut 8,192 errors to zero. Half the cycles used equally valid
+reversed signs. Try earlier agreement and training on the
+differences themselves when multiple bits change.
+[Inspect relative answers](/home/user/data/research/column/exp_00084/001_relative_messages/comparison.html).
 
 [C76](column/00076-held-messages/README.md) held out
 half the vectors. Unique pairs passed 16,384/16,384. With two

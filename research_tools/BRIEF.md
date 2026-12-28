@@ -8,7 +8,7 @@ F = language, S = sorting, C = columns, V = visual motor. Each finding holds in 
 
 - **Sorting signals** Try delayed activity when associations flip (C65). Check for fallback gains on hidden targets (S33).
 - **Clustering and local competition** Penalize frequent winners. Measure task performance separately from turnover (S27).
-- **Learning with neighboring cells** Release reliable cells (C80). Two XOR readers can teach one changed sender (C81).
+- **Learning with neighboring cells** Release reliable cells (C80). Learn from changes and credit equivalent orientations (C84).
 - **Transformer fundamentals** Swap old modules into the new model. All 24 mixtures missed the joint goal (F24).
 - **Predicting text with limited memory** Separate shared from unseen endings. More experts hurt retention on overlapping endings (F62).
 - **Memory and generalization tests** Check decision timing. Generated exams caught severe damage at 512 but missed all four useful i/o backups at 32 (F94 F98).

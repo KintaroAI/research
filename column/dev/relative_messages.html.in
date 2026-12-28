@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>C84 · Learning from changes alone</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f5f4ef;color:#173a3a;font:15px/1.45 system-ui,sans-serif}
+main{max-width:1100px;margin:auto;padding:20px}
+header{padding:8px 2px 16px}
+small,label,th{font-size:12px;font-weight:650;color:#435d62}
+header small{letter-spacing:2px;color:#1d6a60}
+h1{font:normal clamp(30px,5vw,47px)/1.15 Georgia,serif;letter-spacing:-.023em;margin:8px 0}
+h2{font-size:19px;margin:0 0 8px}
+p{color:#425c60;font-size:14px;max-width:96ch;margin:6px 0}
+section{min-width:0;border-radius:12px;background:#fff;border:1px solid #d9e0dc;padding:16px;margin-bottom:14px}
+.controls{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;align-items:end;margin-bottom:12px}
+select{display:block;font:inherit;font-size:15px;color:inherit;cursor:pointer;background:white;border-radius:6px;border:1px solid #b0c7c2;padding:6px;width:100%;margin-top:3px}
+.scroll{overflow:auto}.muted{font-size:13px;color:#506365}
+table{width:100%;border-collapse:collapse;margin:8px 0 6px;font-variant-numeric:tabular-nums}
+td,th{border-top:1px solid #dde4e1;padding:7px;white-space:nowrap;text-align:right}
+td:first-child,th:first-child{text-align:left;padding-left:3px}
+.mark,.ready{color:#095443;background:#d6f1e6}
+#blocks{table-layout:fixed;border-collapse:separate;border-spacing:3px;min-width:655px}
+#blocks td,#blocks th{text-align:center;padding:4px 1px;border-top:none;border-radius:4px;font-size:13px}
+#blocks th:first-child,#blocks td:first-child{font-weight:650}
+#blocks tr:nth-child(5) td{border-top:8px solid white}
+#blocks td.selected{box-shadow:inset 0 0 0 2px #123b38}
+#blocks .selected{color:#173a3a;font-weight:700}
+#blocks button{width:100%;font:inherit;cursor:pointer;color:inherit;background:#f4f6f4;border:0;border-radius:4px;padding:4px 0}
+#blocks button[aria-pressed=true]{background:#135d54;color:white}
+.anchor{color:#30377f;background:#e7e8ff}
+.taught{color:#674414;background:#fbeac9}
+.bad{color:#933809;background:#fce0d6}
+.wait{color:#68757a;background:#f3f3f0}
+.key span{display:inline-block;padding:3px 8px;margin:2px;border-radius:5px;font-size:13px}
+#scene{font-size:16px;font-weight:600}
+@media(max-width:840px){main{padding:10px}section{padding:11px}.controls{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}td,th{padding:5px}}
+#history{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px;margin:10px 0}
+#history button{font-size:13px;cursor:pointer;color:inherit;border:0;background:#e8eeea;border-radius:6px;padding:7px 4px}
+#history button[aria-pressed=true]{background:#145e55;color:white}
+#history b{display:block;font-size:22px;font-weight:550}
+#headline{font:normal 26px/1.2 Georgia,serif;margin:10px 0}
+#leaders tr:nth-child(5) td,#packets tr:nth-child(5) td{border-top:4px solid #dde4e1}
+@media(max-width:620px){#history{grid-template-columns:repeat(4,minmax(0,1fr))}}
+</style>
+<main>
+<header><small>C84 · LOCAL TEACHING</small>
+<h1>Learning from changes alone</h1>
+<p>Eight lower cells receive no direct labels. A cell toggles a private bit when both its readers change answers. Can its neighbors help turn those relative answers into useful forecasts?</p></header>
+<section>
+<div class="controls">
+<label>New layout<select id="seed"></select></label>
+<label>Method<select id="arm"><option>Change</option><option>Ordinary</option><option>Shuffled</option></select></label>
+<label>Training scenes<select id="block"></select></label>
+<label>Frozen test<select id="agreement"><option value="before">Before agreement</option><option value="after" selected>After agreement</option></select></label>
+</div>
+<p id="method"></p>
+<h2 id="headline"></h2>
+<div id="history"></div>
+<p class="muted">The large number counts exact relative rules before each revision. Select a block to see which rules passed the local readiness check. All methods train for the full 1,024 scenes.</p>
+<div class="scroll"><table><thead><tr><th>Cell</th><th>Needed</th><th>Learned</th><th>Goal votes</th><th>Votes</th><th>Seen</th><th>Exact</th><th>Ready</th><th>First ready</th><th>Stable</th></tr></thead>
+<tbody id="leaders"></tbody></table></div>
+<p id="timing"></p><p class="muted">The two groups of four are the learned cycles. Each rule needs both raw input positions and all four relative votes. A dot is a tie. Stable means exact and ready at that and every subsequent checkpoint. Red rows mark a false readiness signal.</p>
+</section>
+<section>
+<h2>Two rounds to agree on signs</h2>
+<p>Every sender starts with its physical slot as a candidate root. It passes the smallest slot it knows and its difference from that root. Each first reader answer gives the difference between adjacent senders.</p>
+<div class="scroll"><table><thead><tr><th>Cell</th><th>Slot</th><th>First truth</th><th>Round 1</th><th>Round 2</th><th>Flip output</th><th>Sign on test</th></tr></thead>
+<tbody id="packets"></tbody></table></div>
+<p class="muted">A packet shows a slot followed by its offset bit. First truth is the initial lower answer, visible only to the evaluator. An entire cycle may reverse all signs without changing any upper answer. A missing sign means the pair or table failed.</p>
+<p id="score"></p>
+</section>
+<section>
+<h2>Same walk and labels</h2>
+<div class="scroll"><table><thead><tr><th>Method</th><th>Toggle errors</th><th>Target errors</th><th>Exact lower</th><th>Paths</th><th>Lower errors</th><th>Upper before</th><th>Upper after</th></tr></thead>
+<tbody id="totals"></tbody></table></div>
+<p class="muted">Lower results and paths here use the final exchange. Test error counts are out of 4,096 answers per layer. A lower cycle receives credit for either common orientation. Upper errors always use actual predictions.</p>
+<p id="swaps"></p>
+</section>
+<p class="muted">All indices here start at one. Hidden inputs, target signs and test answers are for evaluation only. Upper XOR readers and their message positions come from C80. The first target reference is fixed before practice order differs.</p>
+</main>
+<script>
+const DATA=@DATA@;
+const el=id=>document.getElementById(id);
+const opts=(id,items)=>el(id).replaceChildren(...items.map(([k,label])=>new Option(label,k)));
+opts('seed',Object.keys(DATA.layouts).map(s=>[s,s]));
+opts('block',Array.from({length:8},(_,b)=>[b,128*(b+1)]));el('block').value='1';
+const pair=a=>a.map(n=>n+1).join(' + ');
+const yn=x=>x?'Yes':'No';
+const row=(cells,style='')=>'<tr class="'+style+'">'+cells.map(v=>'<td>'+v+'</td>').join('')+'</tr>';
+const infos={Change:'Count each time a raw bit and the relative answer change together.',Ordinary:'Use the same single-bit walk. Rank inputs by association with the current relative answer.',Shuffled:'Keep the first scene, shuffle the rest, and count simultaneous changes.'};
+function render(){
+ const d=DATA.layouts[el('seed').value],arm=el('arm').value,b=+el('block').value,view=el('agreement').value;
+ const s=d.stats[arm],score=s[view],order=d.components.flat();
+ el('method').textContent=infos[arm];
+ const counts=Array.from({length:8},(_,i)=>s.cells.filter(q=>q.blocks[i].exact).length);
+ el('headline').textContent=128*(b+1)+' scenes · '+counts[b]+' of 8 relative rules exact';
+ el('history').innerHTML=counts.map((n,i)=>'<button aria-pressed="'+(i===b)+'"><b>'+n+'</b>'+128*(i+1)+'</button>').join('');
+ el('history').querySelectorAll('button').forEach((a,i)=>a.onclick=()=>{el('block').value=i;render()});
+ el('leaders').innerHTML=order.map(j=>{
+  const u=s.cells[j],r=u.blocks[b],goal=['0110','1001'][d.signs[j]^s.first[j]];
+  const intended=[d.layout[j],d.layout[(j+1)%8]].sort((a,b)=>a-b);
+  return row(['L'+(j+1),pair(intended),pair(r.pair),goal,r.table,r.seen,yn(r.exact),yn(r.ready),u.first??'—',u.stable??'—'],r.exact?'mark':r.ready?'bad':'')
+ }).join('');
+ el('timing').textContent='Live upper forecasts before sign exchange · '+s.blocks[b]+' errors in the last 1,024 answers.';
+ el('packets').innerHTML=order.map(j=>{
+  const packet=n=>(s.rounds[n][j][0]+1)+' / '+s.rounds[n][j][1];
+  const flip=view==='after'&&s.rounds[2][j][1];
+  return row(['L'+(j+1),d.mapping[j]+1,s.first[j],packet(1),packet(2),yn(flip),['Original','Reversed'][score.polarity[j]]||'Missing'],flip?'anchor':'')
+ }).join('');
+ el('score').textContent=(view==='after'?'After':'Before')+' agreement · '+score.exact+' exact lower rules, '+score.paths.filter(Boolean).length+' intact paths and '+score.test+' upper test errors.';
+ el('totals').innerHTML=Object.entries(d.stats).map(([name,u])=>{
+  const sum=k=>u.cells.reduce((a,c)=>a+c[k],0);
+  return row([name,sum('toggles'),sum('targets'),u.after.exact,u.after.paths.filter(Boolean).length,u.after.lower,u.before.test,u.after.test],name===arm?'mark':'')
+ }).join('');
+ el('swaps').textContent='Message exchange on the selected test · '+score.swaps.joint+' of '+score.swaps.conflicts+' disagreements right on both scenes. Replacing distractors changed '+score.swaps.noise_flips+' answers.';
+}
+for(const id of ['seed','arm','block','agreement'])el(id).oninput=render;
+render(true);
+</script>
+</html>

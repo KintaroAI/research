@@ -1130,8 +1130,33 @@
       "C83": "Direct lower feedback fell 71–76% but total feedback rose 5–7%. Waiting for a reliable neighbor beat starting immediately on final accuracy only once."
     },
     "related": {
-      "composing-learned-binary-messages": "Use a verified pair of learned readers before removing direct supervision."
+      "composing-learned-binary-messages": "Use a verified pair of learned readers before removing direct supervision.",
+      "learning-relative-predictions-from-changes": "When direct lower feedback is unavailable, test whether local changes identify the relative target."
     },
-    "next": "Can sparse temporal changes teach all lower computations through the learned readers with no lower labels? Count equivalent orientations."
+    "next": "Try learning with sparser reports under multiple changes. Compare with fitting relative targets on each transition."
+  },
+  "learning-relative-predictions-from-changes": {
+    "aliases": [
+      "relative messages",
+      "complementary orientations",
+      "label changes"
+    ],
+    "inputs": "Frozen learned XOR readers on four-cell cycles, a dense correctness report on each upper answer, and a walk with one changing raw bit. Reset all lower learners.",
+    "outputs": "A local relative rule with a freely chosen sign. Exchange signs using the first reader answers and check each edge. Accept either common orientation per component.",
+    "evidence": "C84 Change learned all 32 relative rules by scene 384 versus 23 by 1,024 for ordinary ranking. Two rounds of sign exchange reduced errors from 8,192 to zero on 16,384 upper tests.",
+    "limits": "Only the new lower assignments have no direct labels. The initial upper interface is given. A single wrong toggle can corrupt later signs.",
+    "code": [
+      "column/dev/relative_messages.py:train",
+      "column/dev/relative_messages.py:propagate",
+      "column/dev/relative_messages.py:status",
+      "column/dev/relative_messages.py:evaluate"
+    ],
+    "negative": {
+      "C84": "Shuffling scenes gave zero learned rules. Practice cost 32,768 upper correctness reports and 16,358 live errors before agreement."
+    },
+    "related": {
+      "learning-from-two-readers": "Contrast supervision by a reliable neighbor with evidence from synchronized changes."
+    },
+    "next": "Compare learning differences directly against integrating each change on walks with multiple simultaneous flips. Align signs early and score live predictions."
   }
 }

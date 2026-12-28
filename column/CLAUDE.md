@@ -1,6 +1,6 @@
 # Column
 
-Latest check (2026-12-28) · c/00083 · Complete. One directly taught cell per learned cycle was enough to recover 32/32 fresh lower rules twice. Lower reports fell by 71–76%, total reports rose by 5–7%.
+Latest check (2026-12-28) · c/00084 · Complete. With one bit changing at a time, all 32 lower rules learned through previously trained upper readers alone. Aligning their signs cut test errors from 8,192 to zero. Shuffling the scenes learned none.
 Self-organizing competitive categorization cell — a cortical minicolumn model.
 
 ## Repository Structure
@@ -19,7 +19,7 @@ make test               # legacy import smoke test only, see below
 ```
 
 The legacy `dev/Makefile` flattens its Python assertions into a comment.
-For C32 through C83 run `make test verify` in the experiment directory. The
+For C32 through C84 run `make test verify` in the experiment directory. The
 dedicated tests and archive checks run independently of the legacy recipe.
 
 ## Conventions

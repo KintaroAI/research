@@ -1,6 +1,6 @@
 # column
 
-**Current · 2026-12-28** · [c/00083](00083-learning-from-anchors/README.md) · Complete. One directly taught cell per learned cycle was enough to recover 32/32 fresh lower rules twice. Lower reports fell by 71–76%, total reports rose by 5–7%.
+**Current · 2026-12-28** · [c/00084](00084-relative-messages/README.md) · Complete. With one bit changing at a time, all 32 lower rules learned through previously trained upper readers alone. Aligning their signs cut test errors from 8,192 to zero. Shuffling the scenes learned none.
 Self-organizing competitive categorization cell — a cortical minicolumn model.
 
 ## What
@@ -324,6 +324,7 @@ Pure CPU, PyTorch. ~5,000 steps/s for instantaneous and streaming.
 | [00081](00081-reader-feedback/README.md) | Can two readers teach a changed lower cell? | Complete · All 80 substitutions recovered with feedback from two learned readers. A one-scene delay and leaving cells frozen recovered none. Three wrong messages can look like one error in the correct sender. |
 | [00082](00082-ambiguous-feedback/README.md) | Can two senders relearn at the same time? | Complete · Relay recovered 192/192 changed rules, with 59,220 live mistakes versus 50,764 for direct supervision. Adjacent changes needed selective corrections. Opposite changes needed selective restarts. |
 | [00083](00083-learning-from-anchors/README.md) | Can one labeled cell teach its neighbors? | Complete · Both placements learned 32/32 lower rules with 24 using upper reports alone. Both anchors in one cycle gave 16/32. Direct supervision of all eight was faster and cheaper overall. |
+| [00084](00084-relative-messages/README.md) | Can temporal changes replace every lower label? | Complete · On a single-bit walk Change learned 32/32 relative rules with no direct lower feedback. Ordinary got 23, shuffled zero. A final sign exchange eliminated 8,192 upper errors. |
 
 ## Repository structure
 

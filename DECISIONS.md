@@ -750,3 +750,12 @@ return. Change update assignment while holding access fixed.
 saved work but violated the old-skill limit. The first 32
 characters often favored the reader dropped later. Test agreement
 with that evidence against waiting for a similar duration.
+
+## Credit common sign choices on a learned component
+
+**28 December 2026.** [C84](column/00084-relative-messages/README.md)
+learned 32 relative rules from one-bit changes. Four of eight
+components ended up with every sign reversed, yet all upper
+forecasts were correct. Keep sign calibration separate from
+finding the rules. Test earlier agreement and multiple changes
+before relying on a running estimate of the target.

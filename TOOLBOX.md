@@ -930,6 +930,23 @@ errors more than doubled. Starting early with unreliable neighbors
 matched the final result once.
 [Trace the spread of supervision](/home/user/data/research/column/exp_00083/001_learning_from_anchors/comparison.html).
 
+### Learning relative predictions from changes
+
+**Separate finding a rule from agreeing on its sign** [C84].
+On a single-bit walk, toggle a relative answer when both learned
+XOR readers' true answers change. Rank raw inputs by simultaneous
+changes. Fit four-entry tables with the initial answer set to zero.
+All 32 lower cells learned their relative rules by scene 384.
+Ordinary ranking learned 23 by 1,024. Shuffling the walk learned
+none. Each edge kept its initial answer. Passing those constraints
+along learned links aligned the signs and corrected all 8,192
+errors in 16,384 independent upper tests. Four of eight cycles
+chose the opposite sign on every member, equally valid on every
+output. This needed 32,768 upper reports and no direct lower labels.
+Both layers had been taught when the original readers were built.
+Live predictions stayed near chance before alignment.
+[Inspect both orientations](/home/user/data/research/column/exp_00084/001_relative_messages/comparison.html).
+
 [Back to the problem list](#find-a-tool)
 
 ## Transformer fundamentals
@@ -2525,14 +2542,14 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-28 the toolbox links all **716 numbered reports**. The 171 recent records include replications,
+As of 2026-12-28 the toolbox links all **717 numbered reports**. The 172 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
 | Series | Reports | December 27–28 additions | Numbering |
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
-| Columns | 83 | [C17]–[C83] | Includes the earlier [C1]–[C16] baselines |
+| Columns | 84 | [C17]–[C84] | Includes the earlier [C1]–[C16] baselines |
 | LLM fundamentals | 115 | [F22]–[F114] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 484 | [V482]–[V485] | Skips 00048 |
 
@@ -2660,6 +2677,7 @@ Run `./research check` after editing.
 [C81]: column/00081-reader-feedback/README.md
 [C82]: column/00082-ambiguous-feedback/README.md
 [C83]: column/00083-learning-from-anchors/README.md
+[C84]: column/00084-relative-messages/README.md
 
 [F1]: llm-fundamentals/00001-karpathy-gpt-local/README.md
 [F2]: llm-fundamentals/00002-llama2c-shakespeare/README.md
