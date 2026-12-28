@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>C90 · Finding the right pairs</title>
+<style>
+:root{--ink:#132f36;--quiet:#51686d;--border:#d2dfdb;--ground:#eff4f1;--ok:#006756;--bad:#9c3623}
+*{box-sizing:border-box}body{margin:0;font:16px/1.45 system-ui,sans-serif;color:var(--ink);background:var(--ground);font-variant-numeric:tabular-nums}
+main{max-width:1000px;margin:auto;padding:clamp(10px,3vw,32px)}header{padding:16px 5px 6px}
+section{background:#fff;padding:clamp(12px,2.2vw,25px);margin:12px 0;border:1px solid var(--border);border-radius:14px}
+h1,h2,h3,p{margin:0 0 .52em}h1{font-size:clamp(30px,5vw,49px);line-height:1.09;letter-spacing:-.04em}
+h2{font-size:clamp(20px,2.8vw,27px);letter-spacing:-.025em;line-height:1.25}h3{font-size:17px}
+p{color:var(--quiet);max-width:82ch}.kicker{letter-spacing:.12em;text-transform:uppercase;font-size:12px;font-weight:780;color:#066e61}
+.filters,.twins,#truth{display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr))}.filters,#truth{grid-template-columns:repeat(4,minmax(0,1fr))}
+label,.note,th,small{color:var(--quiet);font-size:14px}label,th,summary{font-weight:660}
+select{display:block;width:100%;color:var(--ink);font:inherit;background:#f9fcfa;border:1px solid #94ada6;border-radius:7px;margin-top:4px;padding:7px;min-height:42px}
+select,summary,input{cursor:pointer}:focus-visible{outline:3px solid #367e8b;outline-offset:3px}
+table{width:100%;border-spacing:0;text-align:right}th,td{padding:8px 6px;border-bottom:1px solid #e2ebe7}
+th:first-child,td:first-child{text-align:left}tr:last-child td,tr:last-child th[scope=row]{border-bottom:0}
+tr.current{background:#e4f3ea}.positive{color:var(--ok)}.negative{color:var(--bad)}
+.note{margin:.7em 0 0}.break{border-top:1px solid var(--border);padding-top:16px;margin-top:16px}
+.tile{background:#f3f7f5;padding:14px;border-radius:9px}.tile p:last-child{margin:0}.bits{font:650 16px/1.4 ui-monospace,monospace;letter-spacing:.05em}
+#truth{gap:5px;margin-top:12px}#truth div{padding:9px;background:#ecf5ee;border-radius:6px;display:flex;align-items:center;justify-content:space-between;gap:5px}
+#truth .negative{background:#fff0e9}#truth small{color:inherit;font-family:ui-monospace,monospace}
+#timeline{width:100%;height:153px;display:block}svg text{font:13px system-ui;fill:var(--quiet)}
+input{accent-color:#00725f;display:block;width:100%;margin:8px 0}details p{margin:.7em 0 0}
+#headline{font-size:18px;color:#224f53}#status{margin-top:16px}footer{padding:8px 4px}
+@media(max-width:680px){.filters,#truth{grid-template-columns:repeat(2,minmax(0,1fr))}.twins{grid-template-columns:1fr}
+body{font-size:15px}label,.note,small{font-size:13px}th,td{font-size:13px;padding:6px 3px}}
+@media(max-width:430px){th,td{font-size:12px;padding:7px 2px}#methods th,#methods td{font-size:11px}.tile{padding:11px}.filters{gap:8px}}
+</style>
+<main>
+<header>
+<p class="kicker">C90 · Learning from changes</p>
+<h1>Finding the right pairs</h1>
+<p id="headline"></p>
+<p>Eight readers start with 24 raw bits and one correctness bit each. Their hidden target is the XOR of two signed ANDs. Only one raw bit changes at a time.</p>
+</header>
+<section>
+<h2>Compare the five methods</h2>
+<div class="filters">
+<label>Summary<select id="group"><option value="all">All layouts</option><option value="reused">Six reused</option><option value="fresh">Six fresh</option><option value="one">Selected</option></select></label>
+<label>Layout<select id="layout"></select></label>
+<label>Method<select id="method"></select></label>
+<label>Reader<select id="reader"></select></label>
+</div>
+<p class="note" id="denominator"></p>
+<table id="methods" aria-label="Outcomes and costs">
+<thead><tr><th>Method</th><th>Solved</th><th>Frozen<br>errors</th><th>Live<br>errors</th><th>Calls</th><th>Entries</th></tr></thead>
+<tbody></tbody></table>
+<p class="note">A solved reader found the right four inputs, visited every output table entry and answered every raw assignment correctly.
+Calls and entries describe one frozen network. Change layout to inspect the selected walk below.</p>
+</section>
+<section>
+<p class="kicker" id="selection"></p>
+<h2 id="verdict"></h2>
+<div class="twins">
+<div class="tile"><h3>Hidden target</h3><p id="wanted"></p><p class="note" id="possible"></p></div>
+<div class="tile"><h3>Selected inputs</h3><p id="found"></p><p class="note" id="counts"></p></div>
+</div>
+<p id="status"></p>
+<div id="lower">
+<table id="senders" aria-label="Selected sender fits">
+<thead><tr><th>Pair</th><th>Hidden</th><th>Learned</th><th>Changes</th><th>Ties</th><th>Uses</th></tr></thead>
+<tbody></tbody></table>
+<p class="note">The four outputs correspond to input patterns 00, 01, 10, 11 in ascending raw address order.
+An inverse table is just as informative. A dash means the pair has no hidden sender.
+Ties count all best rules including the chosen one. Uses counts subscribers.</p>
+</div>
+<h3 class="break">Check the whole function</h3>
+<p id="ballots"></p>
+<div id="truth"></div>
+<p class="note">Each cell shows the true quartet's bits, then target → prediction.
+If the reader also uses a different input, both possible predictions appear when they disagree. Errors count every assignment of the combined inputs.</p>
+<p id="swaps" class="note"></p>
+</section>
+<section>
+<p class="kicker" id="scope"></p>
+<h2>When did the answers improve?</h2>
+<p id="phases"></p>
+<svg id="timeline" role="img" aria-label="Frozen recipient errors after each practice checkpoint"></svg>
+<label for="step" id="stepLabel">Training checkpoint</label>
+<input id="step" type="range" min="0" max="14" value="14" step="1">
+<p id="outcome"></p>
+<p class="note">At each checkpoint the evaluator tests 512 held-out scenes after that many practice scenes.
+The readers never see these scores. Early guesses are zero. The vertical guide at 512 marks the start of upper learning for the two-layer methods.</p>
+<p class="note" id="charges"></p>
+</section>
+<section>
+<details><summary>How the experiment works</summary>
+<p>During the first 256 scenes each reader counts which raw changes accompany a change in its own correct answer.
+It selects four inputs. Demand asks for all six pairs, prefers two disjoint pairs with many requests, and computes each chosen pair once.
+Shuffled permutes the returned counts but keeps the same sharing rule.</p>
+<p>Copies uses the Demand grouping with separate senders. Private uses a random partition with separate senders.
+Direct skips the lower layer and starts fitting a 16-entry table at 257. Every method gets exactly the same upper feedback.</p>
+<p>At scenes 257–512 each sender compares five two-input rules by whether they predict its first subscriber's answer changes on flips of that pair.
+This teaching signal assumes a change to just one hidden answer will flip the reader's answer. Each reader learns its own four-entry mapping on scenes 513–1,024.</p>
+<p>The six earlier layouts use the same raw scenes as C86 with new targets. Six additional layouts use independent walks.
+Swapping replaces all learned messages with another scene's messages without updating the network.</p>
+</details>
+</section>
+<footer><small>Standalone comparison · 28 December 2026 · All addresses and readers start at zero.</small></footer>
+</main>
+<script>
+const data=@DATA@;
+const el=id=>document.getElementById(id), fmt=n=>n.toLocaleString("en-US");
+const opts=a=>a.map(x=>"<option>"+x+"</option>").join("");
+const sum=a=>a.reduce((x,y)=>x+y,0), range=a=>Math.min(...a)===Math.max(...a)?a[0]:Math.min(...a)+"–"+Math.max(...a);
+const nodes=Object.keys(data.layouts),join=p=>p.join(" + "),pad=(n,w)=>n.toString(2).padStart(w,"0");
+const row=(head,cells,active=false)=>"<tr class='"+(active?"current":"")+"'><th scope='row'>"+head+"</th>"+cells.map(x=>"<td>"+x+"</td>").join("")+"</tr>";
+const label={quartet:"A relevant raw input is missing",grouping:"This grouping cannot give the target",tie:"A sender chose a wrong tied rule",incompatible:"No best sender fit supports the target",reader:"A trained answer is wrong",evidence:"Some upper entries were never visited",solved:"Every input assignment is correct"};
+el("layout").innerHTML=opts(nodes);el("method").innerHTML=opts(data.arms);el("reader").innerHTML=opts(Array.from({length:8},(_,i)=>i));
+const summary=data.decision.groups;
+const total=a=>summary.fresh.counts[a].exact+summary.reused.counts[a].exact;
+el("headline").textContent="Learned exactly from scratch across 12 layouts · Demand "+total("Demand")+"/96 · Shuffled "+total("Shuffled")+"/96 · Direct "+total("Direct")+"/96.";
+let current;
+function aggregate(seed,arm){
+  const group=el("group").value;
+  const ids=nodes.filter(k=>group==="all"||(group==="one"?seed===k:group==="fresh"?k.startsWith("90"):!k.startsWith("90")));
+  el("denominator").textContent=ids.length+" layout"+(ids.length===1?"":"s")+" · "+ids.length*8+" readers · "+fmt(ids.length*4096)+" frozen answers · "+fmt(ids.length*8192)+" live answers";
+  document.querySelector("#methods tbody").innerHTML=data.arms.map(name=>{
+    const records=ids.map(x=>data.layouts[x].stats[name]);
+    return row(name,[sum(records.map(v=>v.probes.at(-1).exact)),fmt(sum(records.map(v=>sum(v.errors)))),fmt(sum(records.map(v=>sum(v.live)))),
+      range(records.map(v=>v.costs.calls)),range(records.map(v=>v.costs.stored_votes))],name===arm);
+  }).join("");
+}
+function matrix(net,goal,r){
+  const entire=[...new Set(goal.quartet.concat(net.inputs[r]))].sort((a,b)=>a-b);
+  const possibilities=Array.from({length:16},()=>new Set()),wrong=new Set();
+  let misses=0;
+  for(let i=0;i<2**entire.length;i++){
+    const x=Object.fromEntries([...pad(i,entire.length)].map((v,k)=>[entire[k],v]));
+    const index=(source,route)=>parseInt(route.map(j=>source[j]).join(""),2);
+    const target=index(x,goal.quartet),msg={};
+    if(net.senders.length)for(const j of net.routes[r])msg[j]=net.rules[j].table[index(x,net.senders[j])];
+    const guess=net.tables[r][index(net.senders.length?msg:x,net.routes[r])];
+    possibilities[target].add(guess);
+    if(guess!==goal.truth[target]){wrong.add(target);misses++}
+  }
+  const grid=el("truth");
+  grid.innerHTML=possibilities.map((set,k)=>"<div class='"+(wrong.has(k)?"negative":"positive")+"'><small>"+pad(k,4)+"</small><b>"+goal.truth[k]+" → "+[...set].sort().join("/")+"</b></div>").join("");
+  grid.dataset.errors=misses;grid.dataset.domain=2**entire.length;
+}
+function clock(){
+  const list=current.probes,at=Number(el("step").value),v=list[at];
+  el("stepLabel").textContent="After "+fmt(v.step)+" practice scenes";
+  el("outcome").textContent=fmt(v.errors)+" / 4,096 frozen errors · "+v.exact+" solved · "+v.functional+" correct functions including defaults · "+v.covered+" fully visited tables.";
+  const node=el("timeline"),w=Math.max(node.clientWidth,220);
+  const x=t=>9+(t-256)/768*(w-32),y=e=>118-e/4096*106;
+  node.setAttribute("viewBox","0 0 "+w+" 153");
+  const line=(a,b,c,d,s)=>'<line x1="'+a+'" y1="'+b+'" x2="'+c+'" y2="'+d+'" '+s+'/>';
+  node.innerHTML=[0,2048,4096].map(e=>line(x(256),y(e),x(1024),y(e),'stroke="#c2d3d0"')).join("")+
+  line(x(512),5,x(512),118,'stroke="#698884" stroke-dasharray="3 3"')+
+  line(x(v.step),5,x(v.step),118,'stroke="#829a9e"')+
+  '<path stroke="#067163" fill="none" stroke-width="2.3" d="'+list.map((p,k)=>(k?"L":"M")+x(p.step)+" "+y(p.errors)).join("")+'"/>'+
+  '<circle r="5" fill="#9d3a29" cx="'+x(v.step)+'" cy="'+y(v.errors)+'"/>'+
+  [256,512,768,1024].map(t=>'<text text-anchor="middle" x="'+x(t)+'" y="140">'+t+'</text>').join("")+
+  '<text x="'+(w-26)+'" y="29" text-anchor="end">4,096 errors</text>';
+}
+function draw(){
+  const seed=el("layout").value,arm=el("method").value,r=Number(el("reader").value),layout=data.layouts[seed];
+  aggregate(seed,arm);
+  const s=current=layout.stats[arm], net=s.net, g=layout.ref.goals[r], path=s.paths[r], lower=net.senders.length>0;
+  el("selection").textContent=seed+" · "+arm+" · Reader "+r;
+  el("verdict").textContent=label[path.reason];
+  el("wanted").textContent=g.grouping.map(p=>"("+join(p)+")").join(" XOR ");
+  el("possible").textContent=g.canonical+" exact decomposition"+(g.canonical===1?"":"s")+" up to sign, "+g.signed+" including signs. Parity allowed three up to sign.";
+  el("found").textContent=lower?net.routes[r].map(k=>"("+join(net.senders[k])+")").join(" and "):"Direct · "+net.inputs[r].join(", ");
+  el("counts").textContent="Correct quartet · "+(path.support?"yes":"no")+(lower?" · Viable grouping · "+(path.viable?"yes":"no"):"");
+  el("status").textContent=path.errors+" errors in "+path.domain+" assignments · "+s.errors[r]+" / 512 frozen errors for this reader.";
+  el("lower").hidden=!lower;
+  document.querySelector("#senders tbody").innerHTML=lower?net.routes[r].map(k=>{
+    const u=s.senders[k],rule=net.rules[k];
+    const truth=u.ring===null?"—":layout.ref.lower[u.ring];
+    return row(net.senders[k].join(", "),[truth,"<span class='"+(u.sign===null?"negative":"positive")+"'>"+rule.table+"</span>",rule.events,rule.ties,u.subs.length]);
+  }).join(""):"";
+  const table=net.tables[r],entries=[...table].map((v,i)=>net.seen[r]&(1<<i)?v:"·").join("");
+  el("ballots").innerHTML="Reader table <span class='bits'>"+entries+"</span> · Dots mark unseen entries that return zero.";
+  matrix(net,g,r);
+  el("swaps").textContent=lower?s.joint[r]+" / "+s.conflicts[r]+" donor conflicts answered correctly both times. "+sum(net.routes[r].map(k=>s.flips[k][r]))+" / 1,024 subscribed flips changed this reader.":"Direct reads the raw inputs. There are no lower messages to swap.";
+  el("scope").textContent=seed+" · "+arm+" · All eight readers";
+  el("phases").textContent=s.discovery.at(-1).support+" correct quartets at 256. "+(lower?s.fit.at(-1).identified+" uniquely identified ring rules among "+s.fit.at(-1).ring+" selected ring pairs at 512.":"Direct started voting at 257.");
+  const costs=s.costs;
+  el("charges").textContent=fmt(costs.reports)+" feedback bits · "+costs.requests+" pair requests · "+fmt(costs.teacher_bits)+" sender lessons · "+fmt(costs.hypotheses)+" rule comparisons · "+costs.indices+" frozen indices.";
+  document.body.dataset.key=[seed,arm,r].join("/");
+  clock();
+}
+for(const id of ["group","layout","method","reader"])el(id).addEventListener("change",draw);
+el("step").addEventListener("input",clock);
+window.addEventListener("resize",clock);
+draw();
+</script>
+</html>
