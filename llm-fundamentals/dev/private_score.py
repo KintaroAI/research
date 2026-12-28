@@ -22,7 +22,8 @@ def verdict(arm, full, single):
     tests = dict(acquire=probe(MIXED,'play')<=probe(0,'play')-.03,
                  retain=probe(STEPS,'play')<=probe(MIXED,'play')+.03,
                  story=max(probe(n,'story') for n in (MIXED,STEPS))<=probe(0,'story')+.03,
-                 full=max(gaps.values())<=.03,
+                 full=all(probe(n,k)<=probe(n,k,full)+.03 for n in (MIXED,STEPS) for k in SOURCES)
+                 and all(live(k)<=live(k,full)+.03 for k in LIVE),
                  single=probe(STEPS,'play')<=probe(STEPS,'play',single)-.03
                  and probe(STEPS,'story')<=probe(STEPS,'story',single)+.03)
     return dict(passed=all(tests.values()), tests=tests, gaps=gaps, worst=max(gaps.values()))

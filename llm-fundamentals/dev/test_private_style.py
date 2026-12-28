@@ -61,6 +61,12 @@ class Gates(unittest.TestCase):
     def test_pass(self):
         self.assertTrue(verdict(self.full,self.full,self.single)['passed'])
 
+    def test_inclusive(self):
+        a = deepcopy(self.full)
+        a["online"]["play"]["pair"] = 1.03
+        a["probes"]["12288"]["play"]["pair"] = 1.03
+        self.assertTrue(verdict(a,self.full,self.single)["passed"])
+
     def test_every_metric(self):
         for key in LIVE:
             arm = deepcopy(self.full)
