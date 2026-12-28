@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>C49 · Can choosing where to ask save feedback?</title>
+<style>
+*{box-sizing:border-box}
+body{max-width:920px;margin:24px auto 38px;padding:0 12px;background:#eff3f6;color:#162e46;font:16px/1.46 system-ui;font-variant-numeric:tabular-nums}
+h1{font:600 clamp(29px,5vw,43px)/1.1 Georgia;margin:10px 0}
+h2{font-size:1.2rem;line-height:1.3;margin:0 0 10px}
+p{margin:9px 0;max-width:82ch}
+header>small{letter-spacing:.1em;font-weight:650}
+small,footer{font-size:.9rem;color:#455f76}
+section{padding:clamp(12px,3vw,23px);margin:14px 0;background:white;border:1px solid #d5dfe8;border-radius:15px}
+a,summary,.Disagreement{color:#086556}
+.Random{color:#405981}
+.controls{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin:14px 0}
+label,select,input{max-width:100%}
+select,button{font:inherit;color:inherit;background:white;border:1px solid #a8b8ca;border-radius:7px;padding:6px 9px}
+select,button,summary,input{cursor:pointer}
+button:hover{background:#e9f0f5}
+button[aria-pressed=true]{background:#086556;color:white;border-color:#086556}
+button:disabled{opacity:.5;cursor:default}
+.note{padding:10px 14px;border-radius:8px;background:#eaf3f9;margin:12px 0;max-width:none}
+#contrast{background:#163850;color:white}
+#contrast b{color:#ffda82}
+table{width:100%;table-layout:fixed;border-spacing:0;text-align:center}
+th,td{padding:5px 3px}
+th:first-child{width:42%;text-align:left}
+tbody td{background:#eef4f8;border:1px solid white}
+tbody td:last-child{background:#e3f6ee}
+#curve th:first-child{width:26%}
+#curve td{padding:4px 0}
+#curve button{width:90%;padding:6px 0}
+#scores td{background:#eef4f8}
+#scores td.selected{background:#d7f5e9;font-weight:700}
+#plot{position:relative;height:140px;margin:12px 0;font-size:.8rem;color:#455f76}
+#plot svg{position:absolute;inset:0;width:100%;height:100%}
+#plot .tick{position:absolute;left:0;width:100%;border-top:1px solid #d5dfe8}
+.tick span{position:absolute;right:calc(100% + 9px);transform:translateY(-55%)}
+#plot .band{position:absolute;width:25%;height:100%;background:#e6f6ef}
+#plot i{position:absolute;transform:translate(-50%,-50%);background:currentColor;width:10px;height:10px}
+i.Disagreement{border-radius:50%}
+#scores th:before,.key{display:inline-block;content:"";width:10px;height:10px;background:currentColor;margin-right:5px}
+#scores .Disagreement:before{border-radius:50%}
+summary{font-weight:650;margin-top:12px}
+code{font-family:ui-monospace,monospace;overflow-wrap:anywhere}
+#step{flex:1;min-width:100px;accent-color:#086556}
+.strip{display:flex;gap:1px;margin:4px 0 12px}
+.strip span{background:#395b7c;height:22px;flex:1}
+.neutral,.strip .neutral{background:#ffda82}
+.informative{background:#395b7c}
+.strip .active{outline:2px solid #982f00;outline-offset:1px}
+[hidden]{display:none}
+@media(max-width:620px){
+ body{font-size:15px}
+ .controls{gap:7px}
+ table{font-size:clamp(12px,3.3vw,15px)}
+ th{padding-inline:0}
+ th:first-child{width:34%}
+ #curve{font-size:clamp(11px,3.1vw,15px)}
+ #curve th:first-child{width:30%}
+ #scores th:before{display:block;width:7px;height:7px}
+ #curve th,#curve td{padding-left:0;padding-right:0}
+ #examples td code{display:block;font-size:.8em}
+ #step{order:3;flex-basis:100%}
+}
+</style>
+<header>
+<small>LOCAL COMPUTATION &nbsp; / &nbsp; C49</small>
+<h1>Can choosing where to ask save feedback?</h1>
+<p>Two readings of the same moves can produce different boards after an edit. Each useful feedback bit reveals which reading worked. Random takes the next usable example. Disagreement looks for the example where its most plausible explanations differ most.</p>
+<div class="controls">
+<label>Stream <select id="seed"></select></label>
+<label>Practice <select id="mode">
+<option value="Full">Full pool</option>
+<option value="Held">Exclude each test family</option>
+</select></label>
+</div>
+<div id="context"></div>
+</header>
+<section>
+<h2>1 · Forecast error by feedback budget</h2>
+<p>Lower Brier scores are better. Each score averages squared probability error on 12,685 conflicting edits across 839 longer strings, then averages over 32 paired shuffles of the same log.</p>
+<table id="curve" aria-label="Mean Brier score by useful feedback bits">
+<thead>
+<tr aria-hidden="true"><th></th><td colspan="4"><div id="plot"></div></td></tr>
+<tr id="budgets"><th>Useful bits</th></tr>
+</thead>
+<tbody id="scores"></tbody>
+</table>
+<p class="note" id="contrast"></p>
+<small>Even odds score 0.25000. Both readings work on another 9,404 edits, excluded from these scores. Select a budget above to inspect the comparisons below.</small>
+</section>
+<section>
+<h2>2 · What did <span id="budget"></span> bits buy?</h2>
+<p id="paired" aria-live="polite"></p>
+<table aria-label="Scores, confidence and cost by policy">
+<thead><tr><th>Mean</th><th class="Random">Random</th><th class="Disagreement">Disagreement</th></tr></thead>
+<tbody id="metrics"></tbody>
+</table>
+<p><small>Fixed uses the same feedback as its column to learn a preferred reading for each event order, then assigns 75% to that reading. On informative cues the favored reading has a 75% chance. On neutral cues both readings have a 50% chance. Confidence is the larger forecast probability.</small></p>
+<p><small>Costs are per fit. Random inspects just enough candidates to get the requested bits. Disagreement inspects the pool once, then scores each distinct signed count difference left at each step.</small></p>
+<details>
+<summary>Inspect scores and practice coverage by family</summary>
+<p id="coverage"></p>
+<table aria-label="Family Brier scores and fraction of shuffles with related practice">
+<thead><tr><th>Family</th><th class="Random">Random</th><th class="Disagreement">Disagreement</th></tr></thead>
+<tbody id="families"></tbody>
+</table>
+</details>
+</section>
+<section>
+<h2>3 · Follow both policies on one shuffle</h2>
+<p>Five explanations each use the count of one word to predict which reading an event order favors. A sixth predicts even odds. All start at 50%, so the shared shuffle breaks the tie and both policies begin with the same example. Step through the queries to see where the policies diverge.</p>
+<div class="controls">
+<label>Shuffle <select id="shuffle"></select></label>
+<label id="exclude">Excluded family <select id="family"></select></label>
+</div>
+<div class="controls">
+<label for="step">Bit <strong id="position"></strong></label>
+<input id="step" type="range" min="1" value="1">
+<button id="jump">First difference</button>
+</div>
+<div id="traces"></div>
+<small><i class="key informative"></i>Informative cue &nbsp; <i class="key neutral"></i>Neutral cue &nbsp; · &nbsp; The colors show the true cue type after selection. The learner never sees these labels.</small>
+<div id="examples" aria-live="polite"></div>
+<small>A family combines proportional differences in word counts between readings, including reversals. The five counts refer to AB, BA, AAA, AAB and BAB. If the BAB counts tie, the cue is neutral.</small>
+</section>
+<footer>Frozen open evaluation · <a href="summary.json">Scores</a> · <a href="evidence.json">Queries and forecasts</a></footer>
+<script>
+'use strict';
+const data=C49_DATA;
+const $=id=>document.getElementById(id);
+const policies=['Random','Disagreement'], budgets=[8,16,32,64];
+const row=()=>data[+$('seed').value];
+const held=()=>$('mode').value==='Held';
+const scores=()=>row()[$('mode').value];
+const option=(v,s)=>'<option value="'+v+'">'+s+'</option>';
+const brier=v=>v.toFixed(5), pct=v=>(100*v).toFixed(2)+'%', count=v=>v.toFixed(2);
+const familyKeys=Object.keys(data[0].Full[8].Random.by_family).sort();
+let budget=32;
+function plot(){
+  const values=data.flatMap(r=>['Full','Held'].flatMap(m=>policies.flatMap(p=>budgets.map(b=>r[m][b][p].brier))));
+  const low=Math.floor(Math.min(...values)*200)/200, high=Math.ceil(Math.max(...values)*200)/200;
+  const tick=Math.max(.005,Math.ceil((high-low)*50)*.005);
+  const x=i=>(i+.5)*25, y=v=>100-(v-low)*25/tick;
+  let chart='<div class="band" style="left:'+budgets.indexOf(budget)*25+'%"></div>';
+  for(let i=0;i<=4;i++){
+    chart+='<div class="tick" style="top:'+(100-25*i)+'%"><span>'+(low+i*tick).toFixed(3)+'</span></div>';
+  }
+  $('scores').innerHTML=policies.map(p=>{
+    const values=budgets.map(b=>scores()[b][p].brier);
+    const points=values.map((v,i)=>x(i)+','+y(v)).join(' ');
+    chart+='<svg class="'+p+'" viewBox="0 0 100 100" preserveAspectRatio="none"><polyline points="'+points+'" fill="none" stroke="currentColor" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>';
+    chart+=values.map((v,i)=>'<i class="'+p+'" style="left:'+x(i)+'%;top:'+y(v)+'%"></i>').join('');
+    return '<tr><th class="'+p+'">'+p+'</th>'+values.map((v,i)=>'<td class="'+(budgets[i]===budget?'selected':'')+'">'+brier(v)+'</td>').join('')+'</tr>';
+  }).join('');
+  $('plot').innerHTML=chart;
+}
+function comparison(label,format){
+  return '<tr><th>'+label+'</th>'+policies.map(p=>'<td>'+format(scores()[budget][p])+'</td>').join('')+'</tr>';
+}
+function overview(){
+  $('context').textContent=held()?
+    'Transfer diagnostic · Fit seven times per shuffle. Remove one family from practice each time and score only that family. Each test string counts once.':
+    'Primary test · Both policies can use any of the 429 practice candidates. Each shuffle changes only their order.';
+  $('budget').textContent=budget;
+  for(const button of $('budgets').querySelectorAll('button'))button.setAttribute('aria-pressed',+button.value===budget);
+  plot();
+  const d=scores()[32].Disagreement.brier,r=scores()[64].Random.brier;
+  $('contrast').innerHTML='Half the feedback · Disagreement at 32 bits scores <b>'+brier(d)+'</b>. Random at 64 bits scores <b>'+brier(r)+'</b> on this stream.';
+  const s=scores()[budget];
+  $('paired').textContent='With '+budget+' bits each, Disagreement beats Random on '+s.wins+' shuffles, ties on '+s.ties+' and loses on '+s.losses+'. These shuffles reuse the same evidence.';
+  $('metrics').innerHTML=[
+    ['Fixed 75% Brier','fixed',brier],['Informative Brier','informative',brier],['Neutral Brier','neutral',brier],
+    ['Favored probability on informative cues','favored',pct],['Confidence on neutral cues','confidence',pct],
+    ['Weight on the BAB rule','mass',pct],['Candidates inspected','inspected',count],
+    ['Disagreement scores computed','evaluations',count],['Families queried','families',count],
+    ['Conflicts in unqueried families','unqueried',pct]
+  ].map(([label,key,fmt])=>comparison(label,p=>fmt(p[key]))).join('');
+  $('coverage').textContent='Each cell gives the Brier score and the percentage of shuffles in which the policy queried that family at least once. '+(held()?'The scored family is always excluded from its own fit.':'A family can go unqueried even when allowed.');
+  $('families').innerHTML=familyKeys.map(f=>comparison('<code>'+f+'</code>',p=>{
+    const a=p.by_family[f];
+    return brier(a.brier)+'<br>'+pct(a.queried);
+  })).join('');
+  $('exclude').hidden=!held();
+  $('step').max=budget;
+  example();
+}
+function example(){
+  const run=row().runs[$('shuffle').value][held()?$('family').value:'Full'];
+  const i=+$('step').value-1;
+  $('position').textContent=(i+1)+' of '+budget;
+  const diff=run.Random.slice(0,budget).findIndex((id,j)=>id!==run.Disagreement[j]);
+  $('jump').disabled=diff<0;
+  $('jump').onclick=()=>{$('step').value=diff+1;example()};
+  const neutral=item=>item.family.endsWith(',0');
+  $('traces').innerHTML=policies.map(p=>{
+    const seq=run[p].slice(0,budget).map(id=>row().items[id]);
+    const cells=seq.map((item,j)=>'<span class="'+(neutral(item)?'neutral ':'')+(i===j?'active':'')+'"></span>').join('');
+    return '<strong class="'+p+'">'+p+'</strong> · '+seq.filter(neutral).length+' neutral cues<div class="strip" aria-hidden="true">'+cells+'</div>';
+  }).join('');
+  $('examples').innerHTML='<p class="note">Bit '+(i+1)+' · '+(run.Random[i]===run.Disagreement[i]?'Same example':'Different examples')+'</p>'+
+    '<table><thead><tr><th>Policy</th><th>Moves</th><th>Family</th></tr></thead><tbody>'+
+    policies.map(p=>{
+      const item=row().items[run[p][i]];
+      return '<tr><th class="'+p+'">'+p+'</th><td><code>'+item.raw+'</code></td><td><code>'+item.family+'</code><br>'+(neutral(item)?'Neutral':'Informative')+'</td></tr>';
+    }).join('')+'</tbody></table>';
+}
+$('seed').innerHTML=data.map((r,i)=>option(i,'Seed '+r.seed)).join('');
+$('family').innerHTML=familyKeys.map(f=>option(f,f)).join('');
+$('shuffle').innerHTML=row().runs.map((r,i)=>option(i,49000+i)).join('');
+for(const b of budgets){
+  const button=document.createElement('button');
+  button.textContent=button.value=b;
+  button.onclick=()=>{budget=b;overview()};
+  $('budgets').insertCell().append(button);
+}
+$('seed').onchange=$('mode').onchange=overview;
+$('shuffle').onchange=$('family').onchange=$('step').oninput=example;
+overview();
+</script>
+</html>
