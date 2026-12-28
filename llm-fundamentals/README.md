@@ -303,6 +303,7 @@ pip install torch numpy
 | [00129-compact-split](./00129-compact-split/) | Planned | Can a temporary subset of weights become a second specialist after an alarm? |
 | [00130-rare-passages](./00130-rare-passages/) | Planned | Compare alarm timing on rare arrivals without changing the learners. |
 | [00131-twice](./00131-twice/) | Planned | Train on gradual and abrupt changes after two unusually hard passages. |
+| [00133-quiet-stories](./00133-quiet-stories/) | Planned | Compare alarms in twelve new paired story streams. |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 
