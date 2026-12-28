@@ -300,7 +300,7 @@ pip install torch numpy
 | [00125-rolling-loss](./00125-rolling-loss/) | Planned | Compare continuous loss checks against block boundaries during natural practice. |
 | [00126-choose-style](./00126-choose-style/) | Planned | Compare six private groups when both readers can win each update. |
 | [00128-first-shakespeare](./00128-first-shakespeare/) | Planned | Compare alarm clocks at the first Shakespeare encounter for two story-only seeds. |
-| [00129-compact-split](./00129-compact-split/) | Planned | Can a temporary subset of weights become a second specialist after an alarm? |
+| [00129-compact-split](./00129-compact-split/) | Under review | Both partial backups passed all six abrupt changes. Interface saved 17.6% while waiting and 29.4% after splitting. Its worst penalty was 0.02899 bits per character on live Shakespeare. |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 
