@@ -439,3 +439,13 @@ Keep live votes as the control. Before testing a lock, ask whether
 adjusting for practice frequency helps the neglected patterns
 without hurting joint accuracy or forecast quality. The swaps alone
 cannot resolve what would happen under a changed learning rule.
+
+## Test the correction in Shared first
+
+**28 December 2026.** [C57](column/00057-practice-frequency/README.md)
+improved frozen joint Brier over intact votes and the mean of 81
+wrong assignments on all eight C55 states. Warmup lost five correct
+pairs on seed 43, failing the combined test despite repairing the
+selected failure on seed 42. Only Shared passed both seeds. Test
+whether changing practice decisions adds anything to changing
+votes at test time. Keep Random as the strongest Brier control.

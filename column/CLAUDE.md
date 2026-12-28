@@ -1,6 +1,6 @@
 # Column
 
-Latest check (2026-12-28) · c/00056 · Complete. Changing only the label votes broke 515 of 607 previously correct cases on one pattern. Restoring old votes across the network kept just 292 of 1,652 newly correct pairs in that run.
+Latest check (2026-12-28) · c/00057 · Complete. Correcting label votes for uneven practice reduced forecast error in all eight C55 runs. Only the shared disagreement policy kept or improved top accuracy on both seeds.
 Self-organizing competitive categorization cell — a cortical minicolumn model.
 
 ## Repository Structure
@@ -19,7 +19,7 @@ make test               # legacy import smoke test only, see below
 ```
 
 The legacy `dev/Makefile` flattens its Python assertions into a comment.
-For C32 through C56 run `make test verify` in the experiment directory. The
+For C32 through C57 run `make test verify` in the experiment directory. The
 dedicated tests and archive checks run independently of the legacy recipe.
 
 ## Conventions

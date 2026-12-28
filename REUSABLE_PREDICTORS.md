@@ -12,17 +12,16 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-[C56](column/00056-prototype-swaps/README.md) crossed C55 prototype
-locations and votes. Changed votes alone broke 515 of 607 lost
-answers on one pattern. A global rollback to the earlier votes
-kept only 292 of 1,652 newly correct pairs in that run. Neither
-isolated change dominated the losses on the second seed.
+[C57](column/00057-practice-frequency/README.md) recovered 339 of
+607 lost answers in C55 with a local correction for practice frequency.
+It lowered Brier in all eight runs. Only Shared kept or improved
+the number of correct pairs on both seeds.
 
-**Next proposal** · Test a correction for uneven practice in each
-group on the C55 snapshots. Hold total evidence per prototype fixed,
-check losses and gains and compare with Random. Start with
-`./research tool "prototype swaps"`, [the diagnostic](column/dev/prototype_swaps.py)
-and [the comparison](/home/user/data/research/column/exp_00056/001_swaps/comparison.html).
+**Next proposal** · Let the correction guide Shared practice on
+fresh streams. Score every learned state with both readouts and
+keep Random as a control. Start with `./research tool "practice frequency"`,
+[the readout](column/dev/practice_frequency.py) and
+[the comparison](/home/user/data/research/column/exp_00057/001_frequency/comparison.html).
 
 [Earlier admission
 with four slots](column/00038-limited-memory/README.md) and the

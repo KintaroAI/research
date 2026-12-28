@@ -177,10 +177,12 @@ crossed prototype locations and votes at 16 and 64. Changing votes
 alone broke 515 of the 607 lost answers on seed 42 left pattern 1.
 On seed 43 neither change alone explained a majority of losses.
 
-Can a local correction for uneven practice restore old answers
-without sacrificing new ones? Compare the corrected and original
-readouts on identical checkpoints, including Random. A global
-rollback kept only 292 of 1,652 gains on seed 42 Warmup.
+**Partially answered on 28 December.** [C57](column/00057-practice-frequency/README.md)
+recovered 339 of 607 lost answers with inverse exposure weighting
+at fixed evidence. It kept 1,574 of 1,652 newly correct pairs.
+Only Shared passed the combined quality checks on both seeds.
+Does letting corrected votes choose practice also help, compared
+with correcting a frozen readout after ordinary Shared practice?
 
 Transfer to new combinations of signs in word-count differences
 remains open.
