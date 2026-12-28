@@ -180,7 +180,7 @@ def check_layout(job):
     pattern = Counter(str(r['switch']) for c in layout['cases'] for r in c['trials'])
     assert dict(pattern)==layout['schedule'] and sum(pattern.values())==96
     for i,(case,log) in enumerate(zip(layout['cases'],history['cases'],strict=True)):
-        known = (reference[0]['cases'][i],reference[1]['cases'][i]) if reference else None
+        known = (reference[0]['cases'][i],reference[1][i]) if reference else None
         check_case(seed,layout,ring,case,log,used,known)
     return seed
 

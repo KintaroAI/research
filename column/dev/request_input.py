@@ -240,7 +240,7 @@ def run(job):
     used = set(history['stream'])
     layout['cases'],history['cases'],data = [],[],[]
     for j,pair in enumerate(c109.eligible(model['wires'])):
-        known = (reference[0]['cases'][j],reference[1]['cases'][j]) if reference else None
+        known = (reference[0]['cases'][j],reference[1][j]) if reference else None
         case,evidence,context = base_case(seed,pair,model,layout,used,known)
         layout['cases'].append(case)
         history['cases'].append(evidence)

@@ -83,6 +83,17 @@ class Development(unittest.TestCase):
         self.assertEqual(audit.check_layout((self.seed,self.layout,self.log,None)),self.seed)
         self.assertEqual(self.layout['before'],self.layout['after'])
 
+    def test_c110_archive_shape(self):
+        _,model,evidence = c.detectors(self.seed)
+        old = evidence['stream']
+        k,layout,records,_ = c.c109.run_layout((self.seed,model,old))
+        _,previous,history,_ = c.c110.run_layout((k,layout,records,model,old))
+        self.assertIsInstance(history,list)
+        ref = (previous,history)
+        k,observed,log,_ = c.run((k,ref))
+        self.assertEqual(observed,self.layout)
+        self.assertEqual(audit.check_layout((k,observed,log,ref)),self.seed)
+
     def test_known_costs(self):
         self.assertEqual(self.layout['schedule'],{'5':76,'3':4,'0':16})
         for case in self.layout['cases']:
