@@ -235,6 +235,10 @@ useful pair with 32 independent scenes. On walks the third
 distinct change among four inputs predicted the exact first
 connection. The only novel signals were useful. Can a local
 test distinguish them from equally novel distractors?
+[C97](column/00097-distracting-wires/README.md) found a second
+derivation on disjoint wires and recovered all 1,120 eligible
+pairs on independent scenes. Can validating the old answer
+help if the distracting task also has two groupings?
 
 **Unique groupings.** [C90](column/00090-hidden-logic/README.md)
 replaced parity senders with nonlinear two-bit functions.

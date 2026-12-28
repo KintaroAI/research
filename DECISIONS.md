@@ -905,3 +905,11 @@ caught all 16 partial repairs by comparing loss after mapping
 with earlier ordinary loss. A fixed allowance tied. The
 partial map itself saved 1.06 bits per character on untouched
 passages. Test keeping it while allocating further practice.
+
+## Test whether disjoint wires can produce the same message
+
+**28 December 2026.** [C97](column/00097-distracting-wires/README.md)
+showed that a distractor could cancel in the old answer yet
+change the next task. Requiring a second derivation recovered
+every eligible pair on independent scenes. Try a distracting
+task that has two valid derivations of its own.

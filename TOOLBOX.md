@@ -1066,6 +1066,18 @@ Only two novel signals were possible with these frozen parity
 readers. Test distractions before relying on novelty alone.
 [See a learner wait for evidence](/home/user/data/research/column/exp_00096/001_unfamiliar_messages/comparison.html).
 
+**Require two ways to produce a signal** [C97]. When two
+distracting wires join the four useful ones, require another
+pair of disjoint wires to give the same signal up to sign.
+At 32 independent observations, all 1,120 eligible connections
+were correct. Error was 11.40% versus 15.46% with matched
+old-answer validation and 17.16% random. All 1,167 wrong
+additions by unrestricted old-answer validation reconstructed
+the answer perfectly. Dropping that test saved 7,200 of 8,160
+calls without changing the primary choices. Walks reached
+802/1,120. Distractors lacked their own second grouping.
+[Flip only the distracting wires](/home/user/data/research/column/exp_00097/001_distracting_wires/comparison.html).
+
 **Ask where plausible explanations disagree** [C94]. Count
 every minimum-error combination of a route and its four-entry
 readout. Choose the offer with the largest minority among their
@@ -2774,14 +2786,14 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-28 the toolbox links all **735 numbered reports**. The 190 recent records include replications,
+As of 2026-12-28 the toolbox links all **736 numbered reports**. The 191 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
 | Series | Reports | December 27–28 additions | Numbering |
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
-| Columns | 96 | [C17]–[C96] | Includes the earlier [C1]–[C16] baselines |
+| Columns | 97 | [C17]–[C97] | Includes the earlier [C1]–[C16] baselines |
 | LLM fundamentals | 121 | [F22]–[F120] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 484 | [V482]–[V485] | Skips 00048 |
 
@@ -2922,6 +2934,7 @@ Run `./research check` after editing.
 [C94]: column/00094-asking-once/README.md
 [C95]: column/00095-second-check/README.md
 [C96]: column/00096-unfamiliar-messages/README.md
+[C97]: column/00097-distracting-wires/README.md
 
 [F1]: llm-fundamentals/00001-karpathy-gpt-local/README.md
 [F2]: llm-fundamentals/00002-llama2c-shakespeare/README.md

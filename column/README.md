@@ -1,6 +1,6 @@
 # column
 
-**Current · 2026-12-28** · [c/00096](00096-unfamiliar-messages/README.md) · Complete. With no raw addresses or labels, 32 independent scenes revealed 560/560 useful connections. Error fell from 17.76% to 11.40% against 13.64% random. Walks revealed 404/560.
+**Current · 2026-12-28** · [c/00097](00097-distracting-wires/README.md) · Complete. Using two disjoint ways to make a signal recovered 1,120/1,120 eligible pairs on independent scenes and 802 on walks. All 1,167 wrong additions by the old-answer check still reproduced the old answer.
 Self-organizing competitive categorization cell — a cortical minicolumn model.
 
 ## What
@@ -337,6 +337,7 @@ Pure CPU, PyTorch. ~5,000 steps/s for instantaneous and streaming.
 | [00094](00094-asking-once/README.md) | Which ninth report is worth asking for? | Complete · One question cut error to 0.64% on representable tasks against 3.53% at random. It hurt when no route fit. Voting changed little overall. |
 | [00095](00095-second-check/README.md) | Who should get the second check? | Complete · Target repaired all seven remaining errors and froze 224/224 rules. With equal practice it led 223 to 183 and 163. Five layouts made more live errors. |
 | [00096](00096-unfamiliar-messages/README.md) | Can the signals tell us which connections to add? | Complete · Novel signals recovered the supplied wiring on 560/560 independent streams, with 11.40% transfer error versus 13.64% at random. One-bit walks missed the primary test at 404/560. |
+| [00097](00097-distracting-wires/README.md) | Can a reader find useful connections among distracting wires? | Complete · Disjoint derivations matched supplied wiring at 11.40% error against 15.46% with matched old-answer validation and 17.16% at random. Walks missed the 90% target. |
 
 ## Repository structure
 

@@ -19,12 +19,12 @@ changes. Test keeping it and teaching a second learner on the
 remaining hard passages. The onset was supplied.
 [Compare the decisions](/home/user/data/research/llm-fundamentals/exp_00120/001_residual/comparison.html).
 
-[C96](column/00096-unfamiliar-messages/README.md) discovered
-the C91 wiring with no labels or addresses on 560/560 independent
-streams. Error fell to 11.40% versus 13.64% with random wiring
-at equal cost. Walks reached 404/560 at 32 observations. Try
-novel distractors among the input messages.
-[Inspect the choices](/home/user/data/research/column/exp_00096/001_unfamiliar_messages/comparison.html).
+[C97](column/00097-distracting-wires/README.md) recovered
+1,120/1,120 missing connections on independent scenes by
+requiring two disjoint derivations. Reproducing the old answer
+alone admitted 1,167 wrong connections. Try giving distractors
+their own second grouping. Walks still missed coverage.
+[Inspect distractors](/home/user/data/research/column/exp_00097/001_distracting_wires/comparison.html).
 
 [C95](column/00095-second-check/README.md) sent one of two checks
 to a strong candidate short of evidence. With trained upper

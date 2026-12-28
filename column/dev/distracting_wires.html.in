@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>C97 · Finding useful wires</title>
+<style>
+:root{font:16px/1.5 system-ui,sans-serif;background:#f4f3ef;color:#173047;--ink:#173047;--gray:#536470;--rule:#d2dada;--good:#006b55;--warn:#9d400f}
+body{margin:0}
+*{box-sizing:border-box}
+main{max-width:1024px;margin:0 auto;padding:2rem 1.4rem 4rem}
+header{max-width:800px}
+.eyebrow{font-size:.8rem;font-weight:720;color:#175c89;text-transform:uppercase;letter-spacing:.11em}
+h1,h2,h3{margin:.35rem 0 .8rem;line-height:1.13;letter-spacing:-.025em}
+h1{font-size:clamp(2rem,5vw,3.4rem)}
+h2{font-size:1.5rem}
+h3{font-size:1.15rem;margin-top:1.35rem}
+p{margin:.6rem 0;max-width:82ch}
+.dim,small{color:var(--gray);font-size:.91rem}
+section{margin:1.2rem 0;padding:1.4rem;border-radius:1rem;border:1px solid var(--rule);background:white}
+fieldset{border:0;padding:0;margin:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:1rem}
+.pane{display:grid;grid-template-columns:1fr 1fr;gap:1.6rem}
+.pane>*{min-width:0}
+label{font-size:.89rem;color:var(--gray);font-weight:630;min-width:0}
+button,select{font:inherit;padding:.5rem .65rem;border-radius:.45rem;color:var(--ink);border:1px solid #a1b1b8;background:white}
+select{display:block;margin-top:.15rem;width:100%}
+button{font-weight:620;font-size:.89rem;color:#16587a;cursor:pointer;margin:.6rem 0 .2rem;background:#f0f8fc}
+button:disabled{color:#516471;background:#eee;cursor:default}
+button:hover:enabled{background:#d5eaff}
+:focus-visible{outline:3px solid #e1925d}
+table{border-collapse:collapse;font-variant-numeric:tabular-nums;width:100%;margin:.85rem 0;font-size:.93rem}
+th,td{border-bottom:1px solid var(--rule);padding:.46rem .4rem;text-align:right;line-height:1.32}
+th:first-child,td:first-child{text-align:left}
+th{font-weight:660;color:var(--gray)}
+.selected{background:#e3f3ef}
+.bad{color:var(--warn)}
+.good{color:var(--good)}
+summary{font-weight:630;color:#16587a;cursor:pointer}
+details{margin:.8rem 0}
+.badge{display:inline-block;background:#fdf0df;color:var(--warn);padding:.3rem .45rem;border-radius:.4rem}
+.badge.good{background:#e0f0e9;color:var(--good)}
+#verdict{font-size:1.16rem}
+.slab{margin-top:.8rem;padding:.7rem .85rem;background:#f4f7f8;border-radius:.5rem;overflow-wrap:anywhere}
+code{font-family:ui-monospace,monospace;font-weight:640;color:var(--ink)}
+#wireSignals{font-size:.88rem;font-weight:600}
+.wireRow{display:flex;align-items:center;gap:.55rem;margin:.27rem 0}
+.wireRow span{display:inline-block;min-width:5rem}
+.wireRow svg{height:16px;min-width:0;flex:1}
+.foot{padding:.5rem;color:var(--gray);font-size:.9rem}
+@media(max-width:760px){
+ .pane{grid-template-columns:1fr;gap:0}
+ main{padding:1.2rem .6rem 3rem}
+ section{padding:.8rem}
+ .grid{grid-template-columns:1fr 1fr;gap:.5rem}
+}
+@media(max-width:465px){
+ p,.dim{font-size:.93rem}section{padding:.8rem .55rem}
+ td,th{padding:.4rem .1rem;font-size:.76rem}
+ select,button{padding:.55rem .15rem;font-size:.84rem}
+ select{font-size:.87rem}
+ #overall td:first-child{max-width:4.9rem;overflow-wrap:anywhere}
+}
+</style>
+<main>
+<header>
+<div class="eyebrow">Column 97 · Reusing frozen operations</div>
+<h1>Which wires can we trust?</h1>
+<p>Four messages come from two trained readers of the same inputs. Two others come from an unrelated reader. The search sees six shuffled wires and the two old answers. Can it build a useful new pair without labels?</p>
+</header>
+<section>
+<h2>Compare the search rules</h2>
+<div class="grid">
+<label>Scenes<select id="kind"><option>Independent</option><option>Walk</option></select></label>
+<label>Streams<select id="group"><option value="reused">C96 streams</option><option value="fresh">Fresh streams</option></select></label>
+<label>Observations<select id="length"></select></label>
+</div>
+<p><b>Novel</b> rejects signals already available up to sign. <b>Echo</b> also requires the old reader to reconstruct its answer. <b>Twice</b> instead requires a second derivation of each new signal from disjoint wires. <b>Both</b> combines all checks.</p>
+<table id="overall"><thead><tr><th>Rule</th><th>Added</th><th>Right<br>pair</th><th>Held<br>error</th><th>Variable<br>answer</th></tr></thead><tbody></tbody></table>
+<p class="dim">Of 768 reader streams, 560 have a missing pair available. Held error uses all four distractor settings on every unseen row. Variable answers change when only those distractors change. Clean uses C96’s four wires.</p>
+<div id="headline" class="slab"></div>
+<details open><summary>Same opportunities and calls as Both</summary>
+<table id="matched"><thead><tr><th>Method</th><th>Held<br>error</th><th>Live<br>error</th><th>Missing<br>pair error</th></tr></thead><tbody></tbody></table>
+<p class="dim">Novel, Echo and Uniform here can add only when Both adds. Uniform averages all 225 assignments. Each search uses the same proposals and checks. The last column restricts transfer to tasks needing a missing pairing.</p>
+</details>
+<details><summary>Other windows and references</summary>
+<table id="time"><thead><tr><th>Scenes</th><th>Novel</th><th>Echo</th><th>Twice</th><th>Both</th></tr></thead><tbody></tbody></table>
+<p id="reference"></p>
+</details>
+</section>
+<section>
+<h2>Inspect one decision</h2>
+<div class="grid">
+<label>Layout<select id="seed"></select></label>
+<label>Stream<select id="stream"></select></label>
+<label>Reader<select id="reader"></select></label>
+<label>Rule<select id="rule"><option>Novel</option><option selected>Echo</option><option>Twice</option><option>Both</option></select></label>
+</div>
+<button id="counterexample" type="button">Find an Echo error that Both avoids</button>
+<p id="verdict" aria-live="polite"></p>
+<p id="selection"></p>
+<p id="episode" class="dim"></p>
+<div class="pane">
+<div>
+<h3>What the reader saw</h3>
+<div id="wireSignals"></div>
+<p class="dim">Each column is one scene. Dark marks one. Copper marks distractor rows for inspection. Identities stayed hidden during search. The two old answers agree.</p>
+</div>
+<div>
+<h3>Two ways to make each bit</h3>
+<p id="derivations"></p>
+<p id="echo"></p>
+<p class="dim">Either the same sequence or a fixed complement counts as a match. A match on the observed scenes can disappear on new inputs.</p>
+</div>
+</div>
+<div id="intervene">
+<h3>Change only the distractors</h3>
+<label>Four target inputs<select id="input"></select></label>
+<table id="variants"><thead><tr><th>Extra<br>messages</th><th>Six<br>wires</th><th>New<br>bits</th><th>Restored<br>answer</th><th>Old<br>answer</th></tr></thead><tbody></tbody></table>
+<p class="dim">The old answer may be restored with the same or opposite sign. Look for the new bits changing together while that answer stays fixed. Neither the raw inputs nor the wire origins were supplied to the search.</p>
+</div>
+</section>
+<p class="foot">After discovery, fit fresh vote tables with eight correctness reports. Each comparison uses 24 tasks and every eight-row subset of the 16 possible inputs. The held inputs never train the readouts. This page is self-contained.</p>
+</main>
+<script>
+const archive=@DATA@;
+const $=x=>document.getElementById(x), layouts=archive.layouts;
+const lengths=[4,8,16,32,64,128],rules=["Novel","Echo","Twice","Both"];
+const pairs=[];for(let i=0;i<6;i++)for(let j=i+1;j<6;j++)pairs.push([i,j]);
+const options=(name,list)=>$(name).replaceChildren(...list.map(x=>new Option(x,x)));
+function table(name,rows){
+  let body=$(name).tBodies[0];body.replaceChildren();
+  for(const [values,highlight] of rows){
+    const tr=body.insertRow();if(highlight)tr.className="selected";
+    for(const v of values)tr.insertCell().textContent=v;
+  }
+}
+const digits=(n,bits)=>n.toString(2).padStart(bits,'0');
+const pct=(a,b)=>(100*a/b).toFixed(2)+"%";
+const info=()=>archive.results[$("group").value][$("kind").value];
+function overview(){
+  const group=$("group").value,mode=$("kind").value,t=+$("length").value;
+  const s=info()[t],m=s.methods,d=s.denominator;
+  table("overall",[...rules,"Clean"].map(name=>{
+    const v=s.counts[name],a=m[name];return [[name,v.active,v.correct,pct(a.held,d),pct(a.sensitive,d/4)],name==="Both"];
+  }));
+  $("headline").textContent="Both "+(s.passed?"passes":"fails")+" the thresholds at "+t+" observations. "+s.counts.Both.wrong+" wrong additions, "+s.counts.Both.false+" on streams with no missing pair. "+(s.budget.proposals+s.budget.confirmations).toLocaleString("en-US")+" search calls per stream. The primary window is 32.";
+  table("matched",["MatchedNovel","MatchedEcho","Uniform","Both"].map(name=>{
+    const a=m[name];return [[name.replace("Matched",""),pct(a.held,d),pct(a.live,d/4),pct(a.missing,s.missing)],name==="Both"];
+  }));
+  table("time",lengths.map(v=>[[v,...rules.map(k=>pct(info()[v].methods[k].held,d))],v===t]));
+  $("reference").textContent="Held error with no addition is "+pct(m.Select.held,d)+". With C91’s supplied pairing it is "+pct(m.Cross.held,d)+".";
+  const idx=lengths.indexOf(t);
+  let example;
+  for(const [seed,l] of Object.entries(layouts)){
+    for(const stream of l.streams){
+      if(stream.group!==group||stream.kind!==mode)continue;
+      for(const [r,record] of stream.records.entries()){
+        const picks=record.states[idx].picks,p=l.profiles[r];
+        const a=translate(record.order,picks.Echo);
+        if(p.changed.includes(a)&&p.echo.includes(a)&&p.exact.includes(translate(record.order,picks.Both))){
+          example={seed,trial:stream.trial,r};break;
+        }
+      }
+      if(example)break;
+    }
+    if(example)break;
+  }
+  $("counterexample").disabled=!example;
+  $("counterexample").onclick=()=>{if(!example)return;
+    $("seed").value=example.seed;$("stream").value=example.trial;$("reader").value=example.r;$("rule").value="Echo";inspect();
+  };
+}
+function translate(order,n){
+  if(n===null)return null;
+  const ids=pairs.map(([a,b])=>pairs.findIndex(q=>q.includes(order[a])&&q.includes(order[b])));
+  return 15*ids[Math.floor(n/15)]+ids[n%15];
+}
+function wireList(row,record){
+  return record.order.map(i=>row[i]);
+}
+function messages(start,v,z){
+  const core=start.paths.flatMap(p=>[p.keys[v]>>1,p.keys[v]&1]);
+  return core.concat([z>>1,z&1]);
+}
+function matrix(signals,extra){
+  const pane=$("wireSignals");pane.replaceChildren();
+  for(const [label,data] of signals){
+    const line=document.createElement("div");line.className="wireRow";
+    const text=document.createElement("span");text.textContent=label;
+    const distractor=extra.includes(label);if(distractor)text.className="bad";
+    const dark=distractor?"#a4501d":"#205d7a",light=distractor?"#f9e4cc":"#e3edf3";
+    const rects=data.map((v,j)=>'<rect x="'+j+'" width=".9" height="1" fill="'+(v?dark:light)+'"/>');
+    line.append(text);
+    line.insertAdjacentHTML("beforeend",'<svg viewBox="0 0 '+data.length+' 1" preserveAspectRatio="none" role="img" aria-label="'+label+' '+data.join('')+'">'+rects.join('')+'</svg>');
+    pane.append(line);
+  }
+}
+function inspect(){
+  const seed=$("seed").value,trial=+$("stream").value,r=+$("reader").value,method=$("rule").value;
+  const group=$("group").value,kind=$("kind").value,t=+$("length").value,w=lengths.indexOf(t);
+  const l=layouts[seed],s=l.streams.find(v=>v.kind===kind&&v.trial===trial);
+  const record=s.records[r],detail=record.states[w],choice=detail.picks[method],index=translate(record.order,choice);
+  const unit=l.starts[r],start=unit.start,p=l.profiles[r],active=index!==null,exact=p.exact.includes(index);
+  const label=active?(exact?"Missing pair recovered":"Wrong addition"):"No addition";
+  const result=l.totals[r][active?p.keys[index]:"-"];
+  const denominator=24*12870*8;
+  document.body.dataset.key=[group,kind,t,seed,trial,r,method].join('/');
+  document.body.dataset.index=active?index:"";
+  $("verdict").innerHTML='<span class="badge '+(exact?'good':'')+'">'+label+'</span> · '+detail.counts[method]+' of 225 assignments qualify';
+  $("selection").textContent=p.exact.length?"The two old readers use different groupings. A missing pair is available.":"Both old readers use the same grouping. No missing pair can be recovered.";
+  $("episode").textContent=pct(result.held,4*denominator)+" held error across 24 tasks. "+pct(result.sensitive,denominator)+" of held rows change their final answer with the distractors.";
+  const rows=s.frames.slice(0,t).map(x=>{
+    const core=[...start.paths,unit.other].flatMap(path=>path.pairs.map(([a,b],i)=>+path.tables[i][2*(+x[a])+(+x[b])]));
+    return wireList(core,record);
+  });
+  const old=s.frames.slice(0,t).map(x=>+start.old[parseInt(start.support.map(i=>x[i]).join(''),2)]);
+  const lines=record.order.map((_,j)=>["Wire "+j,rows.map(x=>x[j])]);
+  lines.push(["Original",old]);
+  const extra=record.order.map((v,j)=>v>=4?"Wire "+j:"");
+  $("intervene").hidden=!active;
+  if(!active){
+    $("derivations").textContent="No candidate pair met this rule. The original routes remain available.";
+    $("echo").textContent="";matrix(lines,extra);return;
+  }
+  const ids=[Math.floor(choice/15),choice%15];
+  const key=(q,wire,j)=>+start.paths[q].table[2*wire[pairs[j][0]]+wire[pairs[j][1]]];
+  const merged=(a,b)=>+start.paths[0].table[2*a+b];
+  const same=(a,b)=>a.every((v,j)=>(v^b[j])===(a[0]^b[0]));
+  const out=ids.map((j,i)=>rows.map(row=>key(i,row,j)));
+  const desc=[];
+  for(const [i,j] of ids.entries()){
+    const target=pairs[j],other=pairs.findIndex((q,k)=>!q.some(h=>target.includes(h))&&same(out[i],rows.map(row=>key(1-i,row,k))));
+    desc.push("New "+(i+1)+" uses wires "+target.join(" and ")+". "+(other<0?"No disjoint match.":"Wires "+pairs[other].join(" and ")+" also work up to sign."));
+    lines.push(["New "+(i+1),out[i]]);
+  }
+  $("derivations").textContent=desc.join(" ");
+  const echo=out[0].map((u,j)=>merged(u,out[1][j]));lines.push(["Restored",echo]);matrix(lines,extra);
+  $("echo").textContent=(same(echo,old)?"Restores the observed answer up to sign.":"Fails to restore the observed answer.")+" "+(p.echo.includes(index)?"The match holds for every input.":"No fixed sign works on all inputs.");
+  const v=parseInt($("input").value,2);
+  table("variants",[0,1,2,3].map(z=>{
+    const row=wireList(messages(start,v,z),record),a=key(0,row,ids[0]),b=key(1,row,ids[1]);
+    return [[digits(z,2),row.join(''),String(a)+b,merged(a,b),start.old[v]],false];
+  }));
+}
+function streams(){
+  const offset=$("group").value==="fresh"?16:0;
+  const j=+$("stream").value%16;
+  options("stream",Array.from({length:16},(_,i)=>offset+i));$("stream").value=j+offset;
+}
+options("length",lengths);$("length").value=32;
+options("seed",Object.keys(layouts));options("reader",Array.from({length:8},(_,i)=>i));
+options("input",Array.from({length:16},(_,i)=>digits(i,4)));
+for(const k of ["kind","group","length"])$(k).addEventListener("change",()=>{streams();overview();inspect()});
+for(const k of ["seed","reader","stream","rule","input"])$(k).addEventListener("change",inspect);
+streams();overview();inspect();
+</script></html>

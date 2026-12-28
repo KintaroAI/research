@@ -1,6 +1,6 @@
 # Column
 
-Latest check (2026-12-28) · c/00096 · Complete. With no raw addresses or labels, 32 independent scenes revealed 560/560 useful connections. Error fell from 17.76% to 11.40% against 13.64% random. Walks revealed 404/560.
+Latest check (2026-12-28) · c/00097 · Complete. Using two disjoint ways to make a signal recovered 1,120/1,120 eligible pairs on independent scenes and 802 on walks. All 1,167 wrong additions by the old-answer check still reproduced the old answer.
 Self-organizing competitive categorization cell — a cortical minicolumn model.
 
 ## Repository Structure
@@ -19,7 +19,7 @@ make test               # legacy import smoke test only, see below
 ```
 
 The legacy `dev/Makefile` flattens its Python assertions into a comment.
-For C32 through C96 run `make test verify` in the experiment directory. The
+For C32 through C97 run `make test verify` in the experiment directory. The
 dedicated tests and archive checks run independently of the legacy recipe.
 
 ## Conventions
