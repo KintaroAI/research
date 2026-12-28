@@ -1,6 +1,6 @@
 # Column
 
-Latest check (2026-12-28) · c/00095 · Complete. Giving one of two checks to a strong pair short of evidence froze 224/224 rules correctly. On 16 fresh layouts upper errors fell from 1,532 to zero. Three layouts supplied the fresh gain.
+Latest check (2026-12-28) · c/00096 · Complete. With no raw addresses or labels, 32 independent scenes revealed 560/560 useful connections. Error fell from 17.76% to 11.40% against 13.64% random. Walks revealed 404/560.
 Self-organizing competitive categorization cell — a cortical minicolumn model.
 
 ## Repository Structure
@@ -19,7 +19,7 @@ make test               # legacy import smoke test only, see below
 ```
 
 The legacy `dev/Makefile` flattens its Python assertions into a comment.
-For C32 through C95 run `make test verify` in the experiment directory. The
+For C32 through C96 run `make test verify` in the experiment directory. The
 dedicated tests and archive checks run independently of the legacy recipe.
 
 ## Conventions

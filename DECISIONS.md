@@ -870,3 +870,12 @@ froze 224/224 correct rules. Keep testing the leader too.
 The gain over the old schedule persisted at equal cost.
 Three new layouts supplied the fresh transfer gain. Test
 whether these rules can reopen locally when inputs change.
+
+## Vary the input before judging a proposed connection
+
+**28 December 2026.** [C96](column/00096-unfamiliar-messages/README.md)
+discovered the C91 wiring from unlabeled signals alone. At
+32 scenes every independent case passed but 156 walks still
+lacked enough information. Compare by distinct observations
+as well as elapsed time. Introduce novel distractors before
+assuming novelty alone is useful.

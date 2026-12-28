@@ -1,0 +1,81 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>C96 · Finding a new signal</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f9f8f4;color:#172922;font:16px/1.48 system-ui,sans-serif}main{max-width:1050px;margin:auto;padding:36px 20px 68px}h1,h2{font-family:Georgia,serif;line-height:1.08;font-weight:normal}h1{font-size:clamp(33px,5.6vw,68px);margin:8px 0}h2{font-size:30px;margin:0 0 8px}b{font-weight:650}
+header p{max-width:730px}header{padding-bottom:12px;border-bottom:1px solid #cad4cd}
+small,label,.tag,button,select{font:600 13px/1.4 system-ui;color:#406156}small,.tag{letter-spacing:2px;text-transform:uppercase}section{margin:22px 0;padding:24px;background:white;border:1px solid #dae1d9;border-radius:12px}p{margin:12px 0}.line{display:flex;flex-wrap:wrap;gap:14px}button,select{border:1px solid #98afa5;border-radius:7px;background:#fff;padding:7px 12px;cursor:pointer}select{display:block;margin-top:6px;font-size:16px}button:hover,select:hover{background:#f3f5e9}.choice{color:white;background:#115947;border-color:#115947}.choice:hover{background:#124c41}.stats{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin:24px 0 14px}.stat{font:30px Georgia;margin-bottom:6px}.r{height:20px;margin:8px 0;background:#f0f1ec;border-radius:4px;overflow:hidden}.r i{height:100%;display:block;background:#16785b}.r i.weak{background:#b7542e}.bars{display:grid;align-items:center;grid-template-columns:8.2em 1fr 4em;gap:3px 10px;font-size:14px}.n{color:#406156;font-size:14px}.candidates{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin:12px 0}
+.cand{border-radius:5px;padding:8px 0;background:#f6eee8;color:#83462e;text-align:center;font-weight:600;font-size:14px}.cand.yes{background:#d9f0e6;color:#175642}.cand.pick{background:#115947;color:white}
+.sheet{overflow:auto}table{border-collapse:collapse;width:100%}td,th{text-align:left;font-size:14px;padding:5px;border-bottom:1px solid #e0e9e1;white-space:nowrap}
+code{font:13px/1.3 monospace;color:#61726b;letter-spacing:2px}.marker{font-size:14px;background:#eef4ed;padding:14px;border-left:3px solid #147959}
+@media(max-width:620px){main{padding:24px 12px}section{padding:15px}.stats{grid-template-columns:1fr;gap:12px}.bars{font-size:12px}h2{font-size:24px}.line{gap:10px}.cand{font-size:12px}label{max-width:100%}}
+</style>
+<main>
+<header><small>C96 &nbsp; / &nbsp; Column research</small><h1>Finding a new signal</h1>
+<p>Two readers already know the same answer. Let each try other pairs of incoming wires. Keep a pair of results only when each has agreed <em>and</em> disagreed with every old signal, with zero and with the other result. This rules out copies and their inverses.</p></header>
+<section>
+<div class="line"><label>Observations<select id="kind"><option>Independent</option><option>Walk</option></select></label><label>Scenes before learning<select id="len"></select></label></div>
+<div class="stats"><div><div class="stat" id="count"></div><b>Missing pairs recovered</b><div class="r"><i id="progress"></i></div><p class="n" id="gate"></p></div>
+<div><b>Errors after eight reports</b><div class="bars" id="costs"></div><p class="n">All layouts and tasks. Lower is better. Random gets the same opportunities to reconnect. Supplied uses the wiring from C91.</p></div></div>
+<p id="decision" class="marker"></p></section>
+<section><h2>Inspect one decision</h2>
+<p>Choose the same run at different lengths to see which signals the reader can distinguish. Letters A–D identify its four randomly ordered wires. The reader knows their values alone.</p>
+<div class="line"><label>Layout<select id="seed"></select></label><label>Reader<select id="reader"></select></label><label>Stream<select id="trial"></select></label></div>
+<p class="line"><button class="choice" id="find">Find a recovery</button><button id="wait">Find a missed chance</button><button id="same">Find identical groupings</button></p>
+<p class="marker" id="pick" aria-live="polite"></p>
+<div class="n">Each row shows all six input pairs for one frozen operation. Green means distinct from the existing signals. Dark green marks the decision. Choices must also be distinct from each other.</div><div id="candidates"></div>
+<div class="sheet"><table><thead><tr><th>Old signal or selected result</th><th>First 32 observations at most</th></tr></thead><tbody id="signals"></tbody></table></div>
+<p id="transfer"></p><div id="hint" class="n"></div>
+</section>
+<footer class="n">Each network contributed eight readers, each with 16 streams per condition. The same six frozen networks were reused. All labels for the new task arrived after the connections were fixed. One-bit walks revisit inputs. Nearby scenes can repeat the exact same four messages.</footer>
+</main>
+<script>
+'use strict'
+const data=@EVIDENCE@,scores=@SCORES@
+const $=k=>document.getElementById(k),v=k=>$(k).value, lengths=[4,8,16,32,64,128]
+function options(k,items){$(k).innerHTML=items.map(x=>'<option>'+x+'</option>').join('')}
+options('len',lengths);$('len').value=32
+options('seed',Object.keys(data));options('reader',[1,2,3,4,5,6,7,8]);options('trial',Array.from({length:16},(_,i)=>i+1))
+const pairs=['AB','AC','AD','BC','BD','CD'],ord=[0,1,2,3]
+function chosen(r){return r.picks[lengths.indexOf(+v('len'))]}
+function list(k){return data[k].episodes.filter(e=>e.kind===v('kind'))}
+function search(tag){
+ for(const k in data)for(const e of list(k))for(const [i,r] of e.records.entries()){
+ const possible=data[k].tables[i].cross!=='-'
+ if(tag==='same'?!possible:possible&&((chosen(r)!==null)===(tag==='find'))){
+ $('seed').value=k;$('reader').value=i+1;$('trial').value=e.trial+1;render();return}}
+}
+function render(){
+ const n=+v('len'),summary=scores[v('kind')][n],c=summary.counts
+ $('count').textContent=c.recovered+' / '+c.eligible
+ $('progress').style.width=100*c.recovered/c.eligible+'%'
+ $('gate').textContent=c.wrong+' incorrect additions across '+c.cases+' opportunities. '+(c.cases-c.eligible)+' had identical groupings.'
+ const pct=x=>x.toFixed(2)+'%'
+ $('costs').innerHTML=Object.entries({Novel:'New signals',Matched:'Random',Select:'Original pair',Cross:'Supplied'}).map(([k,label])=>{
+ const rate=100*summary.methods[k].held/summary.denominator
+ return '<span>'+label+'</span><div class="r"><i style="width:'+rate*4+'%" class="'+(k==='Novel'?'':'weak')+'"></i></div><b>'+pct(rate)+'</b>'}).join('')
+ $('decision').textContent=(n===32?'Primary test. ':'Diagnostic window. ')+(summary.passed?'Every criterion passed.':'Missed criteria include '+Object.entries(summary.tests).filter(([k,x])=>!x).map(([k])=>({safe:'correctness',coverage:'90% coverage',uniform:'two points over random',within:'within one point of supplied',layouts:'gain on every layout'})[k]).join(', ')+'.')
+ $('find').disabled=c.recovered===0;$('wait').disabled=c.active===c.eligible
+ const i=v('reader')-1,base=data[v('seed')],e=list(v('seed'))[v('trial')-1],rec=e.records[i],p=chosen(rec),plan=base.tables[i],paths=base.starts[i].paths
+ const raw=e.scenes.slice(0,n).map(x=>{
+ const w=paths.flatMap(path=>path.pairs.map(([a,b],j)=>+path.tables[j][2*x[a]+Number(x[b])]))
+ return [...rec.order.map(o=>w[o]),...paths.map((path,j)=>+path.table[2*w[2*j]+w[2*j+1]])]})
+ const wires=raw[0].map((_,j)=>raw.map(row=>row[j]).join(''))
+ const abc='ABCD',test=(a,b)=>a!==b&&a.split('').some((x,j)=>x===b[j])
+ const all=paths.map(op=>pairs.map(link=>raw.map(row=>op.table[2*row[abc.indexOf(link[0])]+row[abc.indexOf(link[1])]]).join('')))
+ const valid=all.map(t=>t.map(z=>[...wires,'0'.repeat(n)].every(w=>test(w,z))))
+ const selections=p===null?[]:[Math.floor(p/6),p%6]
+ const out=selections.map((j,k)=>all[k][j])
+ const names=selections.map(j=>pairs[j])
+ $('pick').textContent=(p!==null?'Use '+names.join(' and ')+'. ':plan.cross==='-'?'No new pairing is available. ':'No choice yet. ')+(rec.first===null?'No qualifying pair in 128 scenes.':'First qualifying pair at scene '+rec.first+'.')
+ $('candidates').innerHTML=valid.map((arr,x)=>'<div class="candidates">'+arr.map((a,y)=>'<div class="cand '+(selections[x]===y?'pick':a?'yes':'')+'">'+pairs[y]+'</div>').join('')+'</div>').join('')
+ $('signals').innerHTML=wires.concat(out).map((w,j)=>'<tr><td>'+(['A','B','C','D','Old answer 1','Old answer 2','New result 1','New result 2'][j])+'</td><td><code>'+w.slice(0,32)+'</code></td></tr>').join('')
+ const getIndex=j=>pairs.indexOf(pairs[j].split('').map(ch=>abc[rec.order[abc.indexOf(ch)]]).sort().join(''))
+ const key=p===null?'-':plan.maps[6*getIndex(selections[0])+getIndex(selections[1])]
+ const evalRate=k=>pct(100*plan.tasks.reduce((z,t)=>z+t.scores[k].held,0)/(24*12870*8))
+ $('transfer').textContent='On this reader’s 24 tasks the decision gave '+evalRate(key)+' error, compared with '+evalRate('-')+' for the original two routes and '+evalRate(plan.cross)+' with supplied wiring.'
+ $('hint').textContent='Search used '+(n*12).toLocaleString('en-US')+' extra calls to frozen operations. This uses no raw addresses or feedback. The original inputs and both operations were available by design.'
+}
+for(const k of ['seed','trial','reader','kind','len'])$(k).onchange=render
+for(const k of ['find','wait','same'])$(k).onclick=()=>search(k)
+render()
+</script></html>

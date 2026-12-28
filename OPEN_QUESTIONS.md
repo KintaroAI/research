@@ -212,6 +212,13 @@ practice after all rules have frozen?
 
 ## Can a learned route become a reusable operation?
 
+**Choosing the connections.** [C96](column/00096-unfamiliar-messages/README.md)
+removed the supplied wiring rule of C91. It recovered every
+useful pair with 32 independent scenes. On walks the third
+distinct change among four inputs predicted the exact first
+connection. The only novel signals were useful. Can a local
+test distinguish them from equally novel distractors?
+
 **Unique groupings.** [C90](column/00090-hidden-logic/README.md)
 replaced parity senders with nonlinear two-bit functions.
 Demand grouped all 88 correctly located input sets and solved

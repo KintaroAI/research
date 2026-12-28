@@ -1052,6 +1052,20 @@ eligible readers. Thirteen with identical pairs could not
 benefit. In 583,240 ties a perfect new route lost priority.
 [Trace the reused calls](/home/user/data/research/column/exp_00091/001_crossed_pairs/comparison.html).
 
+**Find new connections by rejecting copies and inversions** [C96].
+Try each old operation on all six pairs of incoming wires.
+Require each candidate to have sometimes agreed and sometimes
+differed with each old signal, zero and the other candidate.
+With 32 independent scenes this recovered 560/560 missing
+message pairs without addresses or labels. Transfer error
+matched supplied wiring at 11.40%, versus 13.64% at random
+for the same cost and 17.76% without additions. One-bit walks
+gave 404/560 at 32. Every first connection came when the third
+distinct relevant bit changed. Search costs 384 extra calls.
+Only two novel signals were possible with these frozen parity
+readers. Test distractions before relying on novelty alone.
+[See a learner wait for evidence](/home/user/data/research/column/exp_00096/001_unfamiliar_messages/comparison.html).
+
 **Ask where plausible explanations disagree** [C94]. Count
 every minimum-error combination of a route and its four-entry
 readout. Choose the offer with the largest minority among their
@@ -2715,14 +2729,14 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-28 the toolbox links all **730 numbered reports**. The 185 recent records include replications,
+As of 2026-12-28 the toolbox links all **731 numbered reports**. The 186 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
 | Series | Reports | December 27–28 additions | Numbering |
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
-| Columns | 95 | [C17]–[C95] | Includes the earlier [C1]–[C16] baselines |
+| Columns | 96 | [C17]–[C96] | Includes the earlier [C1]–[C16] baselines |
 | LLM fundamentals | 117 | [F22]–[F116] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 484 | [V482]–[V485] | Skips 00048 |
 
@@ -2862,6 +2876,7 @@ Run `./research check` after editing.
 [C93]: column/00093-ready-pairs/README.md
 [C94]: column/00094-asking-once/README.md
 [C95]: column/00095-second-check/README.md
+[C96]: column/00096-unfamiliar-messages/README.md
 
 [F1]: llm-fundamentals/00001-karpathy-gpt-local/README.md
 [F2]: llm-fundamentals/00002-llama2c-shakespeare/README.md

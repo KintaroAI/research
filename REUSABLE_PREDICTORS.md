@@ -12,6 +12,13 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+[C96](column/00096-unfamiliar-messages/README.md) discovered
+the C91 wiring with no labels or addresses on 560/560 independent
+streams. Error fell to 11.40% versus 13.64% with random wiring
+at equal cost. Walks reached 404/560 at 32 observations. Try
+novel distractors among the input messages.
+[Inspect the choices](/home/user/data/research/column/exp_00096/001_unfamiliar_messages/comparison.html).
+
 [C62](column/00062-vote-age/README.md) reduced
 reversals by delaying eligibility. Transfer fell on both fresh
 streams and seven of eight first wins came later. Keep ordinary
