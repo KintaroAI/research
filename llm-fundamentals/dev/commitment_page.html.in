@@ -128,7 +128,7 @@ let rule='Odds'
 function state(){return report.cases[by('order').value][by('arm').value]}
 function scores(){return state().sets[by('part').value]}
 const ok=report.decision.primary
-by('summary').innerHTML=sign(ok,ok?'Passed.':'Missed.')+' Odds had to clear all five tests for F111 Most in both orders on three sets. '+(report.decision.timing?'The separate timing test also passed.':'The separate timing test did not pass.')
+by('summary').innerHTML=sign(ok,ok?'Passed.':'Missed.')+' Odds had to clear all five tests for F111 Most in both orders on three sets. '+(report.decision.timing?'The separate timing test passed.':'The separate timing test did not pass.')
 function bars(){
  const x=Number(by('target').value), probe=by('probe').value
  by('step').textContent=x
