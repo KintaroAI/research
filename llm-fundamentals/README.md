@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-28)** · 140 experiments through [00139](00139-sparse-return/README.md). The quiet reader won 95/96 first Shakespeare continuations. Two missed invitations failed the quality test on one seed despite about 52% less CPU forecast time on mixed streams.
+**State (2026-12-28)** · 141 experiments through [00140](00140-second-chance/README.md). Checking again at character 64 protected first returns on both seeds and saved 49.82% of mixed CPU forecast time. A single check still had lower average loss across the stream.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -312,7 +312,7 @@ pip install torch numpy
 | [00137-rouse](./00137-rouse/) | Complete | One prefix saved 22.16% of balanced forecasts on 12/12 frozen pairs. The worst Shakespeare gap was +0.02337. Skipping hurt on 167 of 168 skipped Shakespeare passages. |
 | [00138-invite-release](./00138-invite-release/) | Complete | Rouse + Agree saved 38.60% of forecasts across twelve frozen F135 pairs. Prefix alone also passed all twelve and saved 37.50%. Rouse + Prefix saved 43.04% but missed on Shakespeare twice. |
 | [00139-sparse-return](./00139-sparse-return/) | Complete | On 96 paired continuations from twelve F135 pairs, the quiet reader won 95 first Shakespeare suffixes. Prefix and Invite saved about 54% and 52% of mixed CPU forecast time. Both missed the first-return margin on seed 2702. Two skipped calls explain Invite’s failure. |
-| [00140-second-chance](./00140-second-chance/) | Running | Check for surprise again at 64 on fresh paired streams, comparing matched blind calls and paying for catch-up. |
+| [00140-second-chance](./00140-second-chance/) | Complete | On 96 fresh paired episodes from twelve F135 pairs and two seeds, checking again at 64 helped four of five first misses and all 16 later misses. Only Second met every target, saving 49.82% of mixed CPU forecast time. On the whole stream Invite had lower loss because Second made 2,976 extra calls on stories. |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 

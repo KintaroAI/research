@@ -19,7 +19,7 @@ F = language, S = sorting, C = columns, V = visual motor. Each finding holds in 
 - **Reward and replay targets** Compare against constant rate. Raising and lowering it after successful clicks both hurt (V424 V428).
 - **Choosing actions** Fix candidates to isolate ranking. Repeating moves improved ranking but hurt returns (V118).
 - **Preserving skills in shared weights** Match random update density. Random 10% beat salience on letters with full inference (V403).
-- **Specialist selection** Score the first return by seed. Two missed calls hid behind a good pooled mean (F138 F139).
+- **Specialist selection** Score first use by seed and the whole stream separately. A second check helped rare returns but cost more on stories (F139 F140).
 - **Allocating training** After observing the passage, train the better predictor. It separated Shakespeare and stories even when copy identities reversed (F122).
 - **Capacity and growth** Split on two rare passages in 128. Test retention separately from latency. Inactivity can hide value (F133 F135).
 - **Learning during play** Measure acquisition and retention separately. A moving teacher reduced initial wins but preserved more (V431).

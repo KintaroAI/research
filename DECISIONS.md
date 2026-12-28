@@ -1224,3 +1224,15 @@ missed invitations accounted for Invite's failure. The next
 cheaper policy if a second opportunity to call the reader
 preserves the first return on fresh streams at a measured
 time saving after paying for catch-up.
+
+## Use a second check when the first return matters
+
+**28 December 2026.** [F140](llm-fundamentals/00140-second-chance/README.md)
+met the first-return margin on both seeds and cut mixed CPU
+forecast time by 49.82% against always mixing. Keep Second
+as the reference for protecting rare returns. Keep Invite
+for judging average loss and time. Its single check avoided
+2,976 late calls on ordinary stories and had lower mixed loss.
+All four first improvements came on one seed. Reconsider the
+second check if an earlier invitation at the same expected
+budget preserves both seeds with less cost on stories.

@@ -14,28 +14,29 @@ do this without task names, announced switches or a human specifying how to divi
 
 [December 28 interactive guide](/home/user/data/research/2026-12-28/morning.html) · [All 90 reports, plans and demos](/home/user/data/research/2026-12-28/reports.html) · [Offline ZIP](/home/user/data/research/2026-12-28.zip)
 
-**The specialist remembered. Access failed twice.**
-[F139](llm-fundamentals/00139-sparse-return/README.md) continued
-all twelve [F135](llm-fundamentals/00135-live-arrivals/README.md)
-pairs after 4,124 stories, with 96 fresh matched episodes.
-The quiet reader won 95 first continuations before any new
-Shakespeare update. It took all 768 full-passage updates on
-Shakespeare. Both shortcuts that passed [F138](llm-fundamentals/00138-invite-release/README.md)
-missed the first-return loss margin on seed 2702. Invite saved
-about 52% of mixed CPU forecast time but skipped two costly
-passages. Both readers still scored every training passage.
-The closed exam stayed sealed.
-[Inspect episodes 01 and 50](/home/user/data/research/llm-fundamentals/exp_00139/001_return/comparison.html).
+**A second chance protected rare returns.** After
+[F139](llm-fundamentals/00139-sparse-return/README.md) missed two
+first returns, [F140](llm-fundamentals/00140-second-chance/README.md)
+tried a second call at character 64 on 96 fresh paired episodes.
+It helped four of five first misses and all 16 later misses.
+First-return excess over always mixing was +0.00554 and
++0.02456 bits per character, under the +0.03 limit on both seeds.
+Second beat the same number of blind calls on pooled first
+returns and saved 49.82% of mixed CPU forecast time. But it also
+called on 2,976 more ordinary stories. Invite alone remained
+faster with lower whole-stream loss. Both readers still
+predicted every training passage. The closed exam stayed sealed.
+[Inspect the five late first calls](/home/user/data/research/llm-fundamentals/exp_00140/001_chance/comparison.html#episodes).
 
-**Planned [F140](llm-fundamentals/tasks/00128-second-chance.md).** On a skipped call, let high loss on characters
-33–64 trigger a second chance to invite. Preserve the first
-32 suffix predictions and pay for all 64 catch-up targets.
-Compare with a single invitation, both prefixes, always mixing
-and a matched rate of blind second calls. Check the first
-return by seed on fresh episodes, false calls on stories and
-elapsed time. Use [restore_pair](llm-fundamentals/dev/sparse_return.py)
-to keep both readers and their optimizer clocks distinct.
-Then test the cheaper private weights below.
+**Next test.** Can we spend that budget earlier? Calibrate
+a more permissive first call at 32 on [F135](llm-fundamentals/00135-live-arrivals/README.md)
+training traces to match Second’s forecast count. Freeze it
+before drawing fresh continuations. Compare with Invite, Second
+and Always on first use per seed, later returns, ordinary calls,
+whole-stream loss, actual forecasts and CPU time. Preserve
+[separate optimizer clocks](llm-fundamentals/dev/sparse_return.py)
+and exclude the F139 and F140 passages. Then test the cheaper
+private weights below.
 
 ## Other leads from December 28
 

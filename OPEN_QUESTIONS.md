@@ -147,9 +147,14 @@ stream of rare returns once we count elapsed time and allow
 learning? [F139](llm-fundamentals/00139-sparse-return/README.md)
 found both faster than mixing. Both missed the first-return
 quality target on one seed. Can a second check on the next
-32 characters catch a misleading start? Count lost predictions
-before the second check and compare with blind calls at the
-same rate on fresh returns.
+32 characters catch a misleading start?
+[F140](llm-fundamentals/00140-second-chance/README.md) found that
+it helped four of five first misses on fresh streams. It beat
+blind second calls on pooled first returns but raised average
+loss versus a single invitation. Would calling more often at
+32 work as well for the same forecast budget? Match expected
+work on earlier training traces, then check actual costs and
+per-seed first loss on fresh material.
 
 ## Can a generated examination identify a useful parent early?
 
