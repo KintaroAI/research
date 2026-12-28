@@ -75,7 +75,7 @@ def audit(raw, control, measured, case, parent, prefix):
     assert online.shape == (prefix+512, 128, 3)
     order = [2, 1-parent, parent]
     bits = online[16:].reshape(-1, 3)[:, order]
-    np.testing.assert_array_equal(bits[:, :2], raw['share_bits'][16:].reshape(-1, 2)[:, [parent, 1-parent]])
+    np.testing.assert_array_equal(bits[:, :2], raw['share_bits'][16:].reshape(-1, 3)[:, [parent, 1-parent]])
     _, carried = score(online[:16].reshape(-1, 3), (*raw['prior'], 0.), np.zeros(256, bool))
     initial = (carried[parent], carried[1-parent], 0.)
     rows = {'G': raw['reference_ret_G'], 'S': raw['reference_ret_S'],
