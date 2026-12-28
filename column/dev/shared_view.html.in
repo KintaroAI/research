@@ -1,0 +1,394 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>C53 · How many questions can two learners share?</title>
+<style>
+:root{--ink:#152e3c;--soft:#506573;--line:#d8e3e5;--tint:#eef4f5;--low:#007363;--high:#b0441c;--accent:#365e9b}
+*{box-sizing:border-box}
+body{max-width:1120px;margin:0 auto;padding:32px 24px;color:var(--ink);background:#f5f7f6;
+  font:15px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+header{margin:0 4px 20px}
+.kicker{display:flex;align-items:center;gap:10px;color:var(--low);font-size:12px;
+  text-transform:uppercase;letter-spacing:.12em;font-weight:750}
+h1,h2{margin:0;line-height:1.15;letter-spacing:-.03em}
+h1{font-size:clamp(27px,4vw,42px);margin:10px 0}
+h2{font-size:20px}
+p{margin:8px 0 0;color:var(--soft)}
+header p{max-width:87ch;font-size:16px}
+main{background:white;border:1px solid var(--line);border-radius:16px;box-shadow:0 4px 20px #142a3908}
+section{padding:22px 26px}
+section+section{border-top:1px solid var(--line)}
+.row,footer,.group,.key{display:flex;align-items:center;flex-wrap:wrap;gap:8px 16px}
+.row{justify-content:space-between}
+.group{gap:8px}
+.note,small,thead,dt,footer,.key,.count{color:var(--soft);font-size:13px}
+a,summary,.low{color:var(--low)}
+.high{color:var(--high)}
+button,select,summary{cursor:pointer}
+button,select{font:inherit;font-weight:600;font-size:14px;color:inherit;padding:8px 13px;
+  border:0;border-radius:7px;background:transparent}
+select{background:white;border:1px solid #aebfc7;padding:7px}
+:focus-visible{outline:3px solid #3276bc;outline-offset:2px}
+.switch{display:flex;padding:3px;background:var(--tint);border-radius:10px}
+button:hover,select:hover{background:#dce8eb}
+.switch button[aria-pressed=true]{background:var(--ink);color:white}
+#context{margin:0;flex:1 1 290px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+td,th{text-align:right;padding:7px 6px;border-bottom:1px solid #e5ecee}
+th{font-weight:600}
+th:first-child{text-align:left;padding-left:0}
+th:last-child,td:last-child{padding-right:0}
+#policies{margin-top:12px}
+#policies tbody th{white-space:nowrap}
+#policies small{margin-left:10px;font-weight:400}
+#policies tbody td:nth-child(2){width:29%}
+.track{display:inline-block;width:calc(100% - 62px);height:10px;background:var(--tint);
+  margin-right:12px;vertical-align:middle;overflow:hidden;border-radius:3px}
+.track i{display:block;height:100%;background:var(--accent)}
+.track em{display:block;height:100%;background:#a8c3e2}
+#direction{margin:0}
+.numbers{background:var(--tint);border-radius:10px;display:grid;gap:10px;
+  grid-template-columns:1fr 1.9fr .9fr 1.2fr 1fr;padding:14px 18px;margin:16px 0 0}
+dd{margin:3px 0 0;font-size:clamp(16px,2vw,23px);font-weight:650;letter-spacing:-.035em;line-height:1.2}
+#verdict{color:var(--accent)}
+.layout{display:grid;grid-template-columns:minmax(0,2.2fr) minmax(255px,1fr);gap:26px;margin-top:22px}
+aside{padding-left:24px;border-left:1px solid var(--line)}
+.key{margin-top:8px}
+#display button{font-size:13px;padding:6px 12px}
+.chart{position:relative;margin:20px 0 0 48px}
+#bars{display:grid;grid-template-columns:repeat(32,1fr);position:relative;height:188px}
+.tick{position:absolute;left:0;right:0;border-top:1px solid #e4ebec;pointer-events:none}
+.tick span{position:absolute;right:calc(100% + 6px);transform:translateY(-50%);font-size:11px;color:var(--soft)}
+.tick.zero{border-color:#8d9fa6}
+#bars button{position:relative;min-width:0;padding:0;border-radius:3px;font-size:10px;font-weight:500}
+#bars button:hover,#bars button[aria-pressed=true]{background:#254c7d0e}
+#bars button[aria-pressed=true]{box-shadow:inset 0 0 0 1px var(--accent)}
+#bars button:nth-child(17){border-left:1px dashed #92a8af}
+#bars i{position:absolute;left:18%;width:64%;border-radius:2px;min-height:1px;background:currentColor}
+#bars .point{height:8px;width:8px;left:50%;transform:translate(-50%,-50%);border-radius:50%}
+#bars .link{width:2px;left:calc(50% - 1px);background:#b2c3c9}
+#bars span{position:absolute;top:calc(100% + 4px);left:50%;transform:translateX(-50%);color:var(--soft)}
+#bars button[aria-pressed=true] span{font-weight:800;color:var(--accent)}
+#pools{display:grid;grid-template-columns:1fr 1fr;margin:24px 0 0 48px;text-align:center}
+#pools div{padding:5px 0;border-top:1px solid var(--line)}
+#pools div+div{border-left:1px solid var(--line)}
+.counts{margin-top:16px}
+.strip{display:flex;height:10px;border-radius:3px;overflow:hidden;background:#bccacb;margin:5px 0}
+.strip i{background:currentColor}
+.count{display:flex;justify-content:space-between}
+#worst{padding:5px 0;text-align:left;text-decoration:underline;text-underline-offset:3px;color:var(--accent)}
+.panel{display:grid;grid-template-columns:1fr 1.65fr;align-items:start;gap:24px}
+#scores tr:last-child{font-weight:700}
+#detail{font-weight:600;color:var(--ink)}
+details{margin-top:16px;padding-top:12px;border-top:1px solid var(--line)}
+summary{font-weight:650}
+details .row{margin-top:12px}
+footer{margin:16px 4px}
+@media(max-width:960px){
+  .layout,.panel{grid-template-columns:1fr;gap:14px}
+  aside{border:0;padding:0}
+  .both{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+  .counts{margin-top:10px}
+  #policies small{display:block;margin-left:0;white-space:normal}
+  #policies tbody th{width:24%}
+  .numbers{grid-template-columns:1fr 1.9fr .9fr 1.2fr 1fr;padding:12px}
+  dd{font-size:clamp(14px,1.95vw,19px)}
+}
+@media(max-width:760px){
+  body{padding:20px 10px;font-size:14px}
+  header{margin-bottom:14px}
+  header p,button,select{font-size:14px}
+  section{padding:16px 12px}
+  .numbers{grid-template-columns:1fr 1.7fr;gap:10px 6px}
+  .numbers div:nth-child(4){grid-column:2;grid-row:2}
+  .numbers div:last-child{grid-column:span 2;display:flex;align-items:center;gap:8px}
+  dd{font-size:clamp(15px,4vw,20px)}
+  .note,small,dt,.key,.count{font-size:12px}
+  table,thead{font-size:clamp(11px,2.8vw,14px)}
+  th,td{padding:7px 3px}
+  #policies small{font-size:inherit}
+  .track{display:none}
+  #policies tbody td:nth-child(2){width:auto}
+  #bars button:not(:nth-child(4n+1)) span{display:none}
+  #bars .point{width:6px;height:6px}
+  #pools, .chart{margin-left:42px}
+  #pools b{display:block}
+  h2{font-size:18px}
+}
+@media(max-width:540px){
+  .both{display:block}
+  .switch{width:100%}
+  .switch button{flex:1;padding:8px 4px}
+  #contrast{width:100%}
+  .key{gap:6px 12px}
+  #policies thead th{white-space:normal}
+  .numbers{padding:10px 7px}
+  .numbers dt{font-size:11px}
+}
+@media(max-width:370px){
+  section{padding:14px 8px}
+  .kicker{font-size:10px}
+  td,th{padding:6px 2px}
+  #metrics th{overflow-wrap:anywhere}
+  dd{font-size:14px}
+}
+</style>
+<header>
+  <div class="kicker">
+    <svg aria-hidden="true" width="35" height="22" viewBox="0 0 35 22" fill="none" stroke-width="3">
+      <path d="M3 4Q9 4 12 11H23Q26 18 32 18" stroke="var(--low)"/>
+      <path d="M3 18Q9 18 12 11H23Q26 4 32 4" stroke="var(--accent)"/>
+      <path d="M3 4h0M32 18h0" stroke="var(--low)" stroke-width="6" stroke-linecap="round"/>
+      <path d="M3 18h0M32 4h0" stroke="var(--accent)" stroke-width="6" stroke-linecap="round"/>
+    </svg>
+    Column · C53 · Shared questions
+  </div>
+  <h1>How many questions can two learners share?</h1>
+  <p>We replayed C52’s 32 pairs with three ways to choose practice questions. Each learner received
+    64 private answers per fit. Shared choices used the mean of both learners’ disagreement scores.</p>
+</header>
+<main>
+<section aria-label="Practice policies">
+  <div class="row">
+    <div class="switch" role="group" aria-label="Practice access" id="access">
+      <button value="Full">Full pool</button><button value="Held">Exclude by family</button>
+    </div>
+    <p class="note" id="context"></p>
+  </div>
+  <table id="policies" aria-label="Mean costs and forecast error">
+    <thead><tr><th>Selection policy</th><th>Distinct IDs per pair</th><th>Mean Brier</th><th>Variance scores per pair</th></tr></thead>
+    <tbody id="arms"></tbody>
+  </table>
+  <p class="note" id="cost"></p>
+</section>
+<section aria-label="Comparison">
+  <div class="row">
+    <select id="contrast" aria-label="Compare forecast error">
+      <option value="Hybrid-Independent">Hybrid vs Independent</option>
+      <option value="Shared-Independent">Shared vs Independent</option>
+      <option value="Hybrid-Shared">Hybrid vs Shared</option>
+    </select>
+    <p id="direction"></p>
+  </div>
+  <dl class="numbers" aria-live="polite">
+    <div><dt>Mean Δ Brier</dt><dd id="loss"></dd></div>
+    <div><dt>95% interval for the mean</dt><dd id="interval"></dd></div>
+    <div><dt>Threshold</dt><dd id="margin"></dd></div>
+    <div><dt>Mean quality</dt><dd id="verdict"></dd></div>
+    <div><dt id="quantity"></dt><dd id="saving"></dd></div>
+  </dl>
+  <p class="note" id="rule"></p>
+  <div class="layout">
+    <div>
+      <div class="row">
+        <h2>Δ Brier by pair</h2>
+        <div class="switch" id="display" role="group" aria-label="Plot">
+          <button value="mean">Pair means</button><button value="both">Both learners</button>
+        </div>
+      </div>
+      <div class="key"><b id="higher" class="high"></b><b id="lower" class="low"></b><span>Select a pair to inspect it. Scale varies.</span></div>
+      <div class="chart">
+        <div id="ticks" aria-hidden="true"></div>
+        <div id="bars" role="group" aria-label="Select a pair by change in Brier"></div>
+      </div>
+      <div class="note" id="pools"></div>
+    </div>
+    <aside>
+      <h2 id="results"></h2>
+      <div class="both">
+        <div class="counts">32 pair means<div id="pairs"></div></div>
+        <div class="counts">64 learners<div id="individuals"></div></div>
+      </div>
+      <p id="split"></p>
+      <button id="worst"></button>
+    </aside>
+  </div>
+  <p class="note">We averaged 32 shuffles within each pair. The descriptive interval uses 20,000 resamples
+    of 16 pairs per pool, with replacement. It covers variation in answers on these two fixed pools.
+    An average result can hide losses for individuals.</p>
+</section>
+<section>
+  <div class="panel">
+    <div>
+      <div class="group"><h2>Inspect a pair</h2><select id="pair" aria-label="Select pair"></select></div>
+      <p id="detail" aria-live="polite"></p>
+      <p id="requests" class="note"></p>
+    </div>
+    <table aria-label="Selected pair forecast error">
+      <thead><tr><th>Brier</th><th id="first"></th><th id="second"></th><th>Δ Brier</th></tr></thead>
+      <tbody id="scores"></tbody>
+    </table>
+  </div>
+  <details>
+    <summary>Forecasts, confidence and selector costs</summary>
+    <div class="row">
+      <label for="scope">Average per learner</label>
+      <select id="scope">
+        <option value="all">All 64 learners</option><option value="pair">Selected pair</option>
+        <option value="A">Learner A</option><option value="B">Learner B</option>
+      </select>
+    </div>
+    <table aria-label="Diagnostic measures">
+      <thead><tr><th>Measure</th><th>Independent</th><th>Shared</th><th>Hybrid</th></tr></thead>
+      <tbody id="metrics"></tbody>
+    </table>
+    <p class="note">On 9,176 informative edits the cue favors one reading. On 3,509 neutral edits, confidence
+      is the larger forecast probability. The fixed rule assigns 75% to the majority after adjusting for cue order.
+      Selector scores count variance calculations over remaining distinct signed differences.</p>
+  </details>
+</section>
+</main>
+<footer>Open evaluation <a href="aggregate.json">Aggregate scores</a><a href="summary.json">Pair scores</a>
+  <a href="evidence.json.gz">Queries and forecasts (.gz)</a><a href="SHA256SUMS">Checksums</a></footer>
+<script>
+'use strict';
+const {pairs,stats}=C53_DATA;
+const $=id=>document.getElementById(id);
+const score=x=>x.toFixed(6);
+const count=x=>x.toFixed(2);
+const pct=x=>count(x*100)+'%';
+const signed=x=>(x<0?'−':x>0?'+':'')+(x && Math.abs(x)<.0000005?Math.abs(x).toExponential(1):score(Math.abs(x)));
+const color=x=>x<0?'low':x>0?'high':'';
+const cell=x=>'<b class="'+color(x)+'">'+signed(x)+'</b>';
+const line=(label,values)=>'<tr><th scope="row">'+label+'</th>'+values.map(v=>'<td>'+v+'</td>').join('')+'</tr>';
+const change=x=>count(Math.abs(x))+(x<0?' more':x>0?' fewer':' change in')+' IDs';
+const policies={Independent:'64 private choices',Shared:'64 joint choices',Hybrid:'56 joint, then 8 private'};
+let mode='Full',plot='mean',selected=0;
+const contrast=()=>$('contrast').value.split('-');
+const comparison=()=>stats[mode].comparisons[$('contrast').value];
+const brier=(arm,who)=>who==='Pair'?(arm.A.brier+arm.B.brier)/2:arm[who].brier;
+function difference(pair,who){
+  const [left,right]=contrast();
+  const row=pair[mode];
+  return brier(row[left],who)-brier(row[right],who);
+}
+
+function overview(){
+  const arms=stats[mode].arms;
+  $('context').textContent=mode==='Full'?
+    'Primary test · Each learner screens the same 429 candidates. Brier measures expected forecast error on 12,685 conflicting edits. Lower is better.':
+    'Transfer test · Omit each of seven families in turn. Score each conflict only when its family is absent. Average costs across the seven fits.';
+  $('arms').innerHTML=Object.entries(policies).map(([name,label])=>{
+    const a=arms[name];
+    // The first 64 IDs are unavoidable. The rest show the extra requests.
+    const track='<span class="track" aria-hidden="true"><i style="width:'+pct(a.distinct/128)+
+      '"><em style="width:'+pct(64/a.distinct)+'"></em></i></span>';
+    return line(name+' <small>'+label+'</small>',[track+count(a.distinct),score(a.brier),count(2*a.evaluations)]);
+  }).join('');
+  $('cost').textContent='Each pair uses 128 answers per fit. Count each question ID once across both learners. '+
+    'Fewer requests need not save computation.';
+}
+
+function chart(){
+  const s=comparison();
+  const both=plot==='both';
+  const values=pairs.map(p=>(both?['A','B']:['Pair']).map(w=>difference(p,w)));
+  const step=Math.max(1,Math.ceil(Math.max(...values.flat().map(Math.abs))*500))/1000;
+  const y=x=>50-25*x/step;
+  $('ticks').innerHTML=[2,1,0,-1,-2].map(i=>'<div class="tick '+(i?'':'zero')+
+    '" style="top:'+y(i*step)+'%"><span>'+(i?(i*step).toFixed(3):0)+'</span></div>').join('');
+  $('bars').replaceChildren();
+  values.forEach((v,i)=>{
+    const bar=document.createElement('button');
+    bar.title='Pool '+pairs[i].seed+' · Pair '+i+' · Δ Brier '+
+      (both?'A '+signed(v[0])+' · B '+signed(v[1]):signed(v[0]));
+    bar.setAttribute('aria-label',bar.title);
+    bar.setAttribute('aria-pressed',i===selected);
+    const positions=v.map(y);
+    if(!both)positions.push(50);
+    const top=Math.min(...positions);
+    const bottom=Math.max(...positions);
+    bar.innerHTML='<i class="'+(both?'link':color(v[0]))+'" style="top:'+top+'%;height:'+(bottom-top)+'%"></i>'+
+      (both?v.map(x=>'<i class="point '+color(x)+'" style="top:'+y(x)+'%"></i>').join(''):'')+'<span>'+i+'</span>';
+    bar.onclick=()=>inspect(i);
+    $('bars').append(bar);
+  });
+  $('pools').innerHTML=s.pools.map((x,i)=>'<div>Pool '+i+' mean '+cell(x)+'<br>'+change(s.saved_pools[i])+'</div>').join('');
+}
+
+function distribution([lower,tied,higher]){
+  return '<div class="strip" aria-hidden="true"><i class="low" style="flex:'+lower+'"></i><span style="flex:'+
+    tied+'"></span><i class="high" style="flex:'+higher+'"></i></div><div class="count"><b class="low">'+
+    lower+' lower</b><span>'+tied+' tied</span><b class="high">'+higher+' higher</b></div>';
+}
+
+function diagnostics(){
+  const scope=$('scope').value;
+  const measures=[
+    ['Brier','brier',score],['Informative Brier','informative',score],['Neutral Brier','neutral',score],
+    ['Favored reading · target 75%','favored',pct],['Neutral confidence · target 50%','confidence',pct],
+    ['Weight on BAB','mass',pct],['Fixed rule Brier','fixed',score],['Inspected per fit','inspected',count],
+    ['Scores per fit','evaluations',count],['Families queried per fit','families',count]
+  ];
+  $('metrics').innerHTML=measures.map(([label,key,format])=>line(label,Object.keys(policies).map(name=>{
+    if(scope==='all')return format(stats[mode].arms[name][key]);
+    const row=pairs[selected][mode][name];
+    return format(scope==='pair'?(row.A[key]+row.B[key])/2:row[scope][key]);
+  }))).join('');
+}
+
+function inspect(i){
+  selected=i;
+  $('pair').value=i;
+  [...$('bars').children].forEach((b,j)=>b.setAttribute('aria-pressed',i===j));
+  const [left,right]=contrast();
+  const pair=pairs[i],row=pair[mode];
+  $('first').textContent=left;
+  $('second').textContent=right;
+  $('scores').innerHTML=['A','B','Pair'].map(who=>line(who,[
+    score(brier(row[left],who)),score(brier(row[right],who)),cell(difference(pair,who))
+  ])).join('');
+  const result=d=>d===0?' tied.':' did better with '+(d<0?left:right)+'.';
+  const [a,b]=['A','B'].map(w=>result(difference(pair,w)));
+  $('detail').textContent='Pool '+pair.seed+' · '+(a===b?'Both learners'+a:'A'+a+' B'+b);
+  $('requests').textContent='Mean distinct IDs per fit · '+left+' '+count(row[left].distinct)+
+    ' · '+right+' '+count(row[right].distinct);
+  diagnostics();
+}
+
+function describe(){
+  const [left,right]=contrast(),s=comparison();
+  $('direction').textContent='Δ Brier = '+left+' − '+right+'. Negative favors '+left+'.';
+  $('loss').innerHTML=cell(s.loss);
+  $('interval').textContent=s.interval.map(signed).join(' to ');
+  $('margin').textContent=s.margin?signed(s.margin):'0';
+  $('verdict').textContent=s.verdict;
+  $('quantity').textContent=s.saved<0?'Extra IDs per pair':'Fewer IDs per pair';
+  $('saving').textContent=count(Math.abs(s.saved));
+  $('rule').textContent='Both pool means and the whole interval must fall strictly '+
+    (s.margin?'below +0.0005 to preserve quality or above it to count as too costly. ':
+    'below zero to favor Hybrid or above zero to favor Shared. ')+
+    (s.saved_pools.every(v=>v>0)?left+' saves requests in both pools.':'Savings require fewer IDs in both pools.');
+  $('lower').textContent='↓ '+left+' lower';
+  $('higher').textContent='↑ '+right+' lower';
+  $('results').textContent='Error with '+left;
+  for(const id of ['pairs','individuals'])$(id).innerHTML=distribution(s[id]);
+  $('split').textContent=s.split+' pairs split, with one learner gaining and one losing. '+
+    s.above+' of 64 learners exceeded the threshold.';
+  const worst=pairs.reduce((p,q)=>Math.max(difference(q,'A'),difference(q,'B'))>
+    Math.max(difference(p,'A'),difference(p,'B'))?q:p);
+  $('worst').textContent='Largest loss '+signed(s.worst)+' · Pair '+worst.pair+' ↘';
+  $('worst').onclick=()=>{inspect(worst.pair);$('pair').focus()};
+  chart();
+  inspect(selected);
+}
+
+function toggle(id,initial,update){
+  const buttons=$(id).children;
+  function choose(value){
+    for(const b of buttons)b.setAttribute('aria-pressed',b.value===value);
+  }
+  for(const b of buttons)b.onclick=()=>{choose(b.value);update(b.value)};
+  choose(initial);
+}
+for(const p of pairs)$('pair').add(new Option('Pair '+p.pair,p.pair));
+toggle('access',mode,v=>{mode=v;overview();describe()});
+toggle('display',plot,v=>{plot=v;chart()});
+$('contrast').onchange=describe;
+$('pair').onchange=()=>inspect(+$('pair').value);
+$('scope').onchange=diagnostics;
+overview();
+describe();
+</script>
+</html>
