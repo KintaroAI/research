@@ -79,6 +79,10 @@ Winner preserved every reversal after 4,096 normal returns.
 High error on one copy also singled out difficult ordinary
 passages and missed the retention limit. Will two copies still
 divide unaltered writing styles without labels?
+[F122](llm-fundamentals/00122-natural-practice/README.md) assigned 2,046 of 2,048
+Shakespeare passages to one specialist per order. The specialist
+changed sides. How much of a second copy must be private?
+Could the system recognize the need for a split on its own?
 
 **Detecting an unfamiliar change.** [F118](llm-fundamentals/00118-frozen-alarms/README.md)
 detected all 96 change positions with two signals from one

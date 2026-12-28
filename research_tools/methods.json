@@ -219,11 +219,13 @@
       "map residual",
       "partial repair",
       "residual practice",
-      "hard passages"
+      "hard passages",
+      "natural practice",
+      "natural styles"
     ],
-    "inputs": "A parent Transformer, a supplied training assignment and matched incoming text. For letter translation use space and a–z with a tied embedding. Record maps at 128, 144 and 160 and recent pre-update losses. F117 fits the F99 map on a temporary copy after the F113 alarm, while ordinary updates continue. F120 uses 256 preceding ordinary losses and 256 fresh confirmation passages after fitting the map. F121 keeps a partial map and compares two initially identical readers on each real passage.",
-    "outputs": "A branch with low-rank corrections or a full copy, plus storage cost. A stable spelling map can become 27 indices with optional private biases and normalization values. F117 replaces the temporary copy by a second reading of the moving model after 160 passages. Test whether an improved reading brings the remaining loss close to the earlier baseline. Train the more accurate one after the passage or give the second copy high-loss cases from the first.",
-    "evidence": "F27 needed 28.5% extra weights for the one passing low-rank path. F97 learned i/o but passed one order. F99 locked all six maps correctly. The lock with 3,072 private parameters met both acquisition margins on four swaps. F117 learned all four i/o maps. Final H improved 0.02331–0.03406 and Hio 0.04148–0.05815 bits per character versus two learners. The duplicate without a map lost over 0.55 on final Hio. F120 accepted all 48 exact swaps and caught all 16 partial changes. Checking gain alone accepted the partial changes. A fixed 0.03 allowance matched adding two standard errors. F121 found all 2,048 reversals either way. Winner held reversal loss to five decimals during 4,096 regular returns. Hard beat a delayed control but sent 27–28 further updates to its specialist.",
+    "inputs": "A parent Transformer, a supplied training assignment and matched incoming text. For letter translation use space and a–z with a tied embedding. Record maps at 128, 144 and 160 and recent pre-update losses. F117 fits the F99 map on a temporary copy after the F113 alarm, while ordinary updates continue. F120 uses 256 preceding ordinary losses and 256 fresh confirmation passages after fitting the map. F121 keeps a partial map and compares two initially identical readers on each real passage. F122 gives two identical copies ordinary stories mixed with fresh Shakespeare passages in random positions.",
+    "outputs": "A branch with low-rank corrections or a full copy, plus storage cost. A stable spelling map can become 27 indices with optional private biases and normalization values. F117 replaces the temporary copy by a second reading of the moving model after 160 passages. Test whether an improved reading brings the remaining loss close to the earlier baseline. Train the more accurate one after the passage or give the second copy high-loss cases from the first. Measure the role taken by each copy, including when the same role switches copy across runs.",
+    "evidence": "F27 needed 28.5% extra weights for the one passing low-rank path. F97 learned i/o but passed one order. F99 locked all six maps correctly. The lock with 3,072 private parameters met both acquisition margins on four swaps. F117 learned all four i/o maps. Final H improved 0.02331–0.03406 and Hio 0.04148–0.05815 bits per character versus two learners. The duplicate without a map lost over 0.55 on final Hio. F120 accepted all 48 exact swaps and caught all 16 partial changes. Checking gain alone accepted the partial changes. A fixed 0.03 allowance matched adding two standard errors. F121 found all 2,048 reversals either way. Winner held reversal loss to five decimals during 4,096 regular returns. Hard beat a delayed control but sent 27–28 further updates to its specialist. F122 assigned 2,046/2,048 Shakespeare passages to one specialist per order. Its identity reversed. After 4,096 more stories Shakespeare cost rose at most 0.00019 versus 0.276–0.299 with Single. Hard also passed.",
     "limits": "F99 used one seed, frozen originals, a supplied assignment and 512 updates. Count the initial map, rate trials and full working copies separately from final private storage. F117 still predicts twice, with four frozen originals available and a temporary body and map during discovery.",
     "code": [
       "llm-fundamentals/dev/private_path.py:fork",
@@ -246,7 +248,12 @@
       "llm-fundamentals/dev/teach_residual.py:choose",
       "llm-fundamentals/dev/teach_residual.py:step",
       "llm-fundamentals/dev/teach_residual.py:run",
-      "llm-fundamentals/dev/teach_score.py:gates"
+      "llm-fundamentals/dev/teach_score.py:gates",
+      "llm-fundamentals/dev/natural_practice.py:select",
+      "llm-fundamentals/dev/natural_practice.py:data",
+      "llm-fundamentals/dev/natural_practice.py:diagnostic",
+      "llm-fundamentals/dev/natural_practice.py:run",
+      "llm-fundamentals/dev/natural_score.py:gates"
     ],
     "negative": {
       "F27": "No tested private path met both quality limits inside the 10% weight budget.",
@@ -254,7 +261,8 @@
       "F99": "Only Full passed on plain text. With private vectors the mean cost on the first ordinary story exceeded 0.03 on all four swaps. Full also missed that access limit.",
       "F117": "One middle Hio gain over Frozen was 0.02670, below 0.03. Frozen won during exchange. Raw weights still forgot. The pair is invariant to a learned swap by construction.",
       "F120": "Rejecting partial maps entirely gave up 1.05974 bits per character despite 1.32454 still unexplained. No j/q exchange was learned. F120 supplied the onset, froze the body and tested widely separated costs.",
-      "F121": "Hard missed the retention limit by losing 0.119–0.155 bits per character. Single lost 1.18–1.26. This was an obvious exception with a supplied branch point."
+      "F121": "Hard missed the retention limit by losing 0.119–0.155 bits per character. Single lost 1.18–1.26. This was an obvious exception with a supplied branch point.",
+      "F122": "The chance to split was supplied. Winner cost 0.010–0.011 on final stories and twice as many predictions. Both earlier styles were familiar to the lineage. One seed and one schedule."
     },
     "related": {
       "private-parameter-vectors-and-a-limited-optimizer-cache": "Compare private vectors with low-rank corrections.",
@@ -263,7 +271,7 @@
       "frozen-returns-and-relearning-curves": "Compare brief returns with long probes when both original predictors stay available.",
       "weighting-forecasts-by-past-errors": "Measure the short-return cost of carried probabilities."
     },
-    "next": "Can comparing real predictions allocate updates on natural interleaved texts and recognize when a split helps?"
+    "next": "Can a learner notice when to branch and how much to keep private on natural language?"
   },
   "private-parameter-vectors-and-a-limited-optimizer-cache": {
     "aliases": [
@@ -962,7 +970,7 @@
     ],
     "inputs": "F64 Winner checkpoints, two 562,176-weight Transformers with independent optimizer histories. Each row has one initial character and 128 targets. Raw losses are in nats. F102 uses the final F101 Tree children and earlier parent choices on 32-character training prefixes. F103 uses 65 symbols, 128-character contexts and 68,801-parameter writers. Its vocabulary and checkpoints differ from F102. F104 replays first-generation F103 assignments on both children. Each parent message is 48 values per position. F107 continues F101 children and optimizers with F102 tables. Select on the first 32 targets, score 96 and train the winner on all 128. F109 continues the same Table learners under Free and Table training for 65,536 new stories without rehearsal. F110 chooses a later challenger from the first 64 practice assignments. F111 selects Most or Least from 64 Table updates, training just that copy for another 65,472 excerpts.",
     "outputs": "Two sibling pairs. Use only the first 32 losses to choose a parent and a child. Compare the remaining 96 in bits per character before updating the winner on the entire excerpt. In F102 the selector returns two or four candidates and all weights remain frozen. F103 records each writer choice, text, actual next-character probabilities and masked judgments. F104 averages probabilities and evaluates a learned projection between blocks, with separate controls for training and removing a message. F107 crosses test availability and training, with same-count lagged openings, per-child practice and paired changes. F109 compares predictions on old passages with initial identities held fixed and with fresh competition. F110 counts harmful and helpful displacements when archived versions compete against their originals. F111 compares adding, replacing or using that learner alone, with live and frozen costs.",
-    "evidence": "F101 found all eight shifted children beat their siblings on their own unseen continuations. Permuting assignments within a parent cost 0.17661 to 0.28251 bits per character. Exact twins specialized too. F102 Table 25 saved 37% of prefix forecasts and 17–20% of batch time. Mean loss stayed within 0.0013 of all four. F103 averaged two children at 2.84469 bits per character on real continuations. The four-child tree choosing one every character scored 2.88497. F104 competitive pairs gained 0.00312 over count-matched random assignments. Parent messages gained 0.00986 over unlinked training. F107 cut measured sequential training time by about 21% in both orders and beat lagged openings by 0.00970 and 0.01129 bits per character online. Both old probes passed. F109 improved ordinary stories and gained 0.455–0.467 bits per character on H. All four runs passed both tests at 256. F110 adding only the busiest challenger beat all four updated children alone by 0.00728 and 0.01444 bits per character on H. F111 Most beat continued competition by 0.05082 and 0.06862 on new H at 65,536. It passed all tests at 256 through 16,384. F115 used the whole completed passage to assign practice between two learners. Saved won all but one returning update.",
+    "evidence": "F101 found all eight shifted children beat their siblings on their own unseen continuations. Permuting assignments within a parent cost 0.17661 to 0.28251 bits per character. Exact twins specialized too. F102 Table 25 saved 37% of prefix forecasts and 17–20% of batch time. Mean loss stayed within 0.0013 of all four. F103 averaged two children at 2.84469 bits per character on real continuations. The four-child tree choosing one every character scored 2.88497. F104 competitive pairs gained 0.00312 over count-matched random assignments. Parent messages gained 0.00986 over unlinked training. F107 cut measured sequential training time by about 21% in both orders and beat lagged openings by 0.00970 and 0.01129 bits per character online. Both old probes passed. F109 improved ordinary stories and gained 0.455–0.467 bits per character on H. All four runs passed both tests at 256. F110 adding only the busiest challenger beat all four updated children alone by 0.00728 and 0.01444 bits per character on H. F111 Most beat continued competition by 0.05082 and 0.06862 on new H at 65,536. It passed all tests at 256 through 16,384. F115 used the whole completed passage to assign practice between two learners. Saved won all but one returning update. F122 assigned 2,046/2,048 Shakespeare updates to one specialist per order. Which copy received them reversed between orders.",
     "limits": "Split times and excerpt boundaries are supplied. F101 used one seed, two orders, interleaved practice and an artificial spelling rule. Its Tree stores six models, Flat four. Both score four candidates per decision. F102 measured batches of frozen predictors. It gives no training or single-stream speedup estimate. F103 uses one seed, seven nodes including three frozen ancestors and AI readers. Repeated versions compromised the initial prompt choice. Use the separate single-exposure matching task. F104 freezes assignments, uses the same seed and open prompts, and gives each reader one version per prompt. History splicing is a sensitivity test. F107 has one seed, interleaved ordinary and exchanged text and a sequential RTX 4090 implementation. F109 is a single absence of related stories in two orders on one seed.",
     "code": [
       "llm-fundamentals/dev/tree_text.py:prepare",
@@ -1017,7 +1025,8 @@
       "llm-fundamentals/dev/one_learner.py:advance",
       "llm-fundamentals/dev/single_score.py:contest",
       "llm-fundamentals/dev/single_score.py:decision",
-      "llm-fundamentals/dev/wake_parent.py:action"
+      "llm-fundamentals/dev/wake_parent.py:action",
+      "llm-fundamentals/dev/natural_practice.py:run"
     ],
     "negative": {
       "F101": "The frozen hierarchy cost 0.01771 and 0.01208 over Flat. The gain over continuing two learners missed 0.03 in SG. The deeper split was withheld.",
@@ -1029,14 +1038,15 @@
       "F110": "All 16 displaced winners on 512 respelled stories in SG increased loss. The average rose by 0.03453, missing 0.03. All four children had still learned.",
       "F111": "At the end both choices exceeded 0.03 on old probes in both orders. All 19 and 14 displacements on the respective worst probes for Most hurt. Most lost its initialization advantage in one order.",
       "F112": "The two-bit hurdle still missed the old limits for Most on fresh respelled stories in both orders.",
-      "F115": "Winner lost over 0.03 on ordinary return, despite preventing loss of Hio."
+      "F115": "Winner lost over 0.03 on ordinary return, despite preventing loss of Hio.",
+      "F122": "Twice the predictions of one learner. Both copies were offered at the beginning of the mix. Earlier training covered both styles."
     },
     "related": {
       "copying-a-learner-under-conflict": "Decide when preserving the original is useful.",
       "training-the-best-predictor": "Compare the prefix winner with assignment after observing the entire excerpt. F107 retains the first 32 targets for competition and tests which predictors receive an update.",
       "weighting-forecasts-by-past-errors": "F112 Adaptive protects a fixed original with an extra forward pass."
     },
-    "next": "Can comparing real predictions allocate updates on natural interleaved texts and recognize when a split helps?"
+    "next": "Can a learner notice when to branch and how much to keep private on natural language?"
   },
   "restoring-a-saved-pair": {
     "aliases": [

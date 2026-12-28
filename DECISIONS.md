@@ -981,3 +981,13 @@ retained most of C100's observed timing penalty at either
 starting pair. The sign reversed on a fresh walk with the
 same layouts. Do not choose a fixed delay from this result.
 Retest timing decisions on independent walks.
+
+## Compare a permanent pair with deciding when to split
+
+**28 December 2026.** [F122](llm-fundamentals/00122-natural-practice/README.md)
+separated ordinary writing styles nearly as well as knowing
+the true labels. Single predicted the returning stories more
+cheaply and slightly better. Winner also passed and needs
+no reference distribution for practice assignments. Test
+whether a temporary snapshot can recognize when to join and
+measure which groups need to become private.

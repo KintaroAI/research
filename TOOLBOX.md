@@ -2194,6 +2194,14 @@ separately.** Four directly competing children beat the tree by 0.01771 and 0.01
 bits per character at four candidates each. Removing the parent decision at test
 time brought the same Tree children within 0.0025 of Flat. The split time was given.
 
+**Test whether winners follow a skill across switches** [F122].
+Measure assignments by source with either orientation of the
+two copies. The same natural mix put Shakespeare on opposite
+copies across runs. Both pairs kept it after its absence. A
+lagged schedule that preserved the number of updates under
+a difficulty rule lost 0.120–0.152 bits per character.
+See [private paths](#pricing-a-private-path) for costs and controls.
+
 **Give practice to either copy after a detected change** [F115].
 Compare both forecasts on the entire observed passage to assign
 learning. The [saved copy](#copying-a-learner-under-conflict)
@@ -2408,6 +2416,19 @@ but sent 27–28 difficult regular passages to the second copy
 on return, losing 0.119–0.155 bits per character. One copy
 lost 1.18–1.26. The split was supplied and the changes large.
 [See the assignments](/home/user/data/research/llm-fundamentals/exp_00121/001_teach/comparison.html).
+
+**Look for a role even when its identity changes** [F122].
+On ordinary interleaved Shakespeare and stories, the winning
+reader for 2,046/2,048 Shakespeare updates was the second copy
+in SG and the first in GS. Over 3,100 switches per run. On
+4,096 more stories the Shakespeare cost rose by 0.00019 and
+0.00002 against 0.27610 and 0.29917 with one learner. Both
+competition and a threshold for difficulty came within 0.03
+of using source labels on live and final scores. One learner
+was 0.010–0.011 better on final stories than Winner and made
+half as many predictions. Both styles had appeared in earlier
+practice. We supplied the opportunity to branch.
+[Watch the copies exchange roles](/home/user/data/research/llm-fundamentals/exp_00122/001_natural/comparison.html).
 
 ### Starting a second learner from a moving average
 
@@ -2885,7 +2906,7 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-28 the toolbox links all **744 numbered reports**. The 199 recent records include replications,
+As of 2026-12-28 the toolbox links all **745 numbered reports**. The 200 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
@@ -2893,7 +2914,7 @@ used open tests and left the closed exam sealed.
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
 | Columns | 104 | [C17]–[C104] | Includes the earlier [C1]–[C16] baselines |
-| LLM fundamentals | 122 | [F22]–[F121] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
+| LLM fundamentals | 123 | [F22]–[F122] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 484 | [V482]–[V485] | Skips 00048 |
 
 A link under *Related* points to a variant, baseline, diagnostic or implementation in the same family. Some earlier
@@ -3164,6 +3185,7 @@ Run `./research check` after editing.
 [F119]: llm-fundamentals/00119-own-progress/README.md
 [F120]: llm-fundamentals/00120-map-residual/README.md
 [F121]: llm-fundamentals/00121-teach-residual/README.md
+[F122]: llm-fundamentals/00122-natural-practice/README.md
 
 [V1]: visual-motor-agent/00001-pixel-agent-and-babbling/README.md
 [V2]: visual-motor-agent/00002-acting-without-reward/README.md

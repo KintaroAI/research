@@ -20,7 +20,7 @@ F = language, S = sorting, C = columns, V = visual motor. Each finding holds in 
 - **Choosing actions** Fix candidates to isolate ranking. Repeating moves improved ranking but hurt returns (V118).
 - **Preserving skills in shared weights** Match random update density. Random 10% beat salience on letters with full inference (V403).
 - **Specialist selection** Mix for a bound (F112). Prefix agreement saved 24% of forecasts without the bound (F116).
-- **Allocating training** Update the winner after observing the passage. Splitting protected spelling but cost practice on returns (F115).
+- **Allocating training** After observing the passage, train the better predictor. It separated Shakespeare and stories even when copy identities reversed (F122).
 - **Capacity and growth** Try two readings of one learner. A 27-index map beat two learners on a reversible swap despite raw forgetting (F117).
 - **Learning during play** Measure acquisition and retention separately. A moving teacher reduced initial wins but preserved more (V431).
 - **Actions and consequences** Test imposed and chosen commands. Perfect self-chosen routes hid worse random-action forecasts (V469).

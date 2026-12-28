@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-28)** · 122 experiments through [00121](00121-teach-residual/README.md). Giving the better predictor the update separated 2,048 interleaved reversals exactly after a short start. Chasing high error sent 27–28 difficult normal passages to the specialist on return, costing 0.119–0.155 bits per character. F119 is running.
+**State (2026-12-28)** · 123 experiments through [00122](00122-natural-practice/README.md). On unaltered Shakespeare and stories, competing copies assigned 2,046/2,048 Shakespeare passages to the same specialist per run. Shakespeare loss rose at most 0.00019 after 4,096 stories versus 0.276–0.299 for one learner. F119 is running.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -294,6 +294,7 @@ pip install torch numpy
 | [00119-own-progress](./00119-own-progress/) | In progress | Test a temporary copy against learning progress on unfamiliar changes without using original readers for decisions. |
 | [00120-map-residual](./00120-map-residual/) | Complete | Checking remaining loss accepted all 48 exact swaps and rejected all 16 partial repairs, which were still worth 1.06 bits per character. A fixed threshold tied. |
 | [00121-teach-residual](./00121-teach-residual/) | Complete | Winner separated 2,048 reversals and held their loss. High-error assignments caught them but lost 0.119–0.155 bits per character on return. Lag and Single lost more. |
+| [00122-natural-practice](./00122-natural-practice/) | Complete | Winner assigned 2,046/2,048 Shakespeare passages to one specialist per order, with opposite identities. Loss rose at most 0.00019 on return vs 0.276–0.299 with one learner. Hard also passed. |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 

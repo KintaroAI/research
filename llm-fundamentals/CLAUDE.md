@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest (2026-12-28) · F00121 · Giving the better predictor the update separated 2,048 interleaved reversals exactly after a short start. Chasing high error sent 27–28 difficult normal passages to the specialist on return, costing 0.119–0.155 bits per character. F119 is running. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest (2026-12-28) · F00122 · On unaltered Shakespeare and stories, competing copies assigned 2,046/2,048 Shakespeare passages to the same specialist per run. Shakespeare loss rose at most 0.00019 after 4,096 stories versus 0.276–0.299 for one learner. F119 is running. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 

@@ -12,15 +12,16 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-[F121](llm-fundamentals/00121-teach-residual/README.md) kept
-[F120's partial spelling repair](llm-fundamentals/00120-map-residual/README.md)
-and trained the better of two copies after each passage.
-Winner separated all 2,048 reversals. On return, assigning
-by high error instead sent 27–28 regular updates to the
-specialist, costing 0.119–0.155 bits per character. Test
-unaltered Shakespeare and stories on the same schedule.
-[Watch the assignments](/home/user/data/research/llm-fundamentals/exp_00121/001_teach/comparison.html).
+[F122](llm-fundamentals/00122-natural-practice/README.md) trained
+the better predictor on each completed passage. One copy
+won 2,046/2,048 Shakespeare examples in each order. The
+specialist changed sides. After 4,096 stories Shakespeare
+loss rose at most 0.00019 versus 0.276–0.299 for one learner.
+Stories cost about 0.011 extra and forecasts doubled. Test
+when to invite a second learner and how much to keep private.
+[Watch the copies specialize](/home/user/data/research/llm-fundamentals/exp_00122/001_natural/comparison.html).
 
+[C102](column/00102-rival-messages/README.md) challenged
 [C97](column/00097-distracting-wires/README.md) with another
 task providing two valid groupings. Testing our own answer
 raised recovery from 457/960 to 960/960. Walks still made 53
