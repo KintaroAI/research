@@ -1,7 +1,7 @@
 PYTHON ?= python3
 ROOT ?= $(HOME)/data/research/column
-BASE ?= $(ROOT)/exp_00083/001_learning_from_anchors
-OUT ?= $(ROOT)/exp_00082/001_learning_from_anchors
+BASE ?= $(ROOT)/exp_00080/001_local_readiness
+OUT ?= $(ROOT)/exp_00083/001_learning_from_anchors
 export CUDA_VISIBLE_DEVICES :=
 
 .PHONY: test run verify compare
