@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-28)** · 120 experiments through [00119](00119-own-progress/README.md). The progress-triggered backup is being tested on r/s and word reversal with no frozen readers in the primary path.
+**State (2026-12-28)** · 121 experiments through [00120](00120-map-residual/README.md). A residual loss check accepted all 48 clean swaps and rejected all 16 partial repairs as incomplete. A fixed threshold tied. Declining them entirely sacrificed 1.06 bits per character. F119 is running.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -292,6 +292,7 @@ pip install torch numpy
 | [00117-shared-spelling](./00117-shared-spelling/) | Complete | A 27-index letter map let one learner beat two on both final spellings across all four streams. The raw learner still forgot. Early release missed the limit twice. |
 | [00118-frozen-alarms](./00118-frozen-alarms/) | Complete | Combining both alarms caught 96/96 changes within 32 passages with no early or Plain alarms. Winner missed every r/s swap and Loss missed every i/o swap. Neither crossed on the r/s return. |
 | [00119-own-progress](./00119-own-progress/) | In progress | Test a temporary copy against learning progress on unfamiliar changes without using original readers for decisions. |
+| [00120-map-residual](./00120-map-residual/) | Complete | Checking remaining loss accepted all 48 exact swaps and rejected all 16 partial repairs, which were still worth 1.06 bits per character. A fixed threshold tied. |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 

@@ -69,6 +69,11 @@ same model retain both and share progress?
 learned the swap and beat two learners on final H and Hio.
 The underlying model still forgot. Can a learner recognize
 when a map suffices and when a separate body is necessary?
+[F120](llm-fundamentals/00120-map-residual/README.md) found every
+partial repair on frozen models, but rejecting them entirely
+gave up an improvement of 1.06 bits per character. Can we
+keep the map and specialize another learner on the remaining
+difficulty? Test decisions under less extreme changes too.
 
 **Detecting an unfamiliar change.** [F118](llm-fundamentals/00118-frozen-alarms/README.md)
 detected all 96 change positions with two signals from one

@@ -897,3 +897,11 @@ found opposite failures of winning identity and winning loss
 on two exchanges. Test either alarm when the original forecasts
 are already available. Use a separate measure of retention. All
 onsets used overlapping stories and both signals missed a return.
+
+## A useful interface can leave a second problem unsolved
+
+**28 December 2026.** [F120](llm-fundamentals/00120-map-residual/README.md)
+caught all 16 partial repairs by comparing loss after mapping
+with earlier ordinary loss. A fixed allowance tied. The
+partial map itself saved 1.06 bits per character on untouched
+passages. Test keeping it while allocating further practice.

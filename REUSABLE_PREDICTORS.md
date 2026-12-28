@@ -12,6 +12,13 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+[F120](llm-fundamentals/00120-map-residual/README.md) found
+all 16 partial repairs and accepted all 48 exact swaps. A
+letter map still helped by 1.06 bits per character on partial
+changes. Test keeping it and teaching a second learner on the
+remaining hard passages. The onset was supplied.
+[Compare the decisions](/home/user/data/research/llm-fundamentals/exp_00120/001_residual/comparison.html).
+
 [C96](column/00096-unfamiliar-messages/README.md) discovered
 the C91 wiring with no labels or addresses on 560/560 independent
 streams. Error fell to 11.40% versus 13.64% with random wiring
@@ -44,8 +51,7 @@ a 27-index i/o exchange after a [change alarm](llm-fundamentals/00113-protect-re
 Reading one learner both ways beat [two learners](llm-fundamentals/00115-wake-parent/README.md)
 on both final spellings in four related streams. Raw weights
 still forgot. Keep full mixing. The [F116](llm-fundamentals/00116-prefix-agreement/README.md)
-shortcut missed twice with three readers. Test whether a
-temporary copy can choose when a map suffices.
+shortcut missed twice with three readers.
 [See the readings trade places](/home/user/data/research/llm-fundamentals/exp_00117/001_spelling/comparison.html).
 
 [F118](llm-fundamentals/00118-frozen-alarms/README.md) detected all

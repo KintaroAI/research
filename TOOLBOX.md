@@ -2286,6 +2286,18 @@ Frozen won during exchange. One run missed the middle gain over
 Frozen. No evidence yet for changes beyond a reversible swap.
 [See the readings trade places](/home/user/data/research/llm-fundamentals/exp_00117/001_spelling/comparison.html).
 
+**Check what a repair leaves unexplained** [F120]. Fit a map
+on 160 passages, then compare the next 256 mapped passages with
+256 ordinary ones before discovery. The 0.03 allowance alone
+matched adding two standard errors. Both accepted all 48 clean
+swaps and caught all 16 partial repairs. Gain alone accepted
+all partial cases. With r/s everywhere and one in four passages
+also reversed, mapping helped by 1.05974 bits per character but
+left 1.32454 extra. Declining it entirely gave up the improvement.
+No j/q map was learned. This test supplied the onset and froze
+the underlying learner.
+[Compare the four checks](/home/user/data/research/llm-fundamentals/exp_00120/001_residual/comparison.html).
+
 ### Starting a second learner from a moving average
 
 While one model learns, keep an exponential average of its weights. At the first confirmed input change,
@@ -2762,7 +2774,7 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-28 the toolbox links all **734 numbered reports**. The 189 recent records include replications,
+As of 2026-12-28 the toolbox links all **735 numbered reports**. The 190 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
@@ -2770,7 +2782,7 @@ used open tests and left the closed exam sealed.
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
 | Columns | 96 | [C17]–[C96] | Includes the earlier [C1]–[C16] baselines |
-| LLM fundamentals | 120 | [F22]–[F119] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
+| LLM fundamentals | 121 | [F22]–[F120] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 484 | [V482]–[V485] | Skips 00048 |
 
 A link under *Related* points to a variant, baseline, diagnostic or implementation in the same family. Some earlier
@@ -3031,6 +3043,7 @@ Run `./research check` after editing.
 [F117]: llm-fundamentals/00117-shared-spelling/README.md
 [F118]: llm-fundamentals/00118-frozen-alarms/README.md
 [F119]: llm-fundamentals/00119-own-progress/README.md
+[F120]: llm-fundamentals/00120-map-residual/README.md
 
 [V1]: visual-motor-agent/00001-pixel-agent-and-babbling/README.md
 [V2]: visual-motor-agent/00002-acting-without-reward/README.md
