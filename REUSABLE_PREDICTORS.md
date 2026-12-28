@@ -12,18 +12,18 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-[C47](column/00047-ambiguous-context/README.md) allowed two readings
-of the same moves. A noisy earlier order raised accuracy on conflicting
-edits from 50% to 67.99% on both seeds. The selector also switched
-on all 389 strings where the order gave no information. Only three
-of 839 test strings used new differences in word counts.
+[C48](column/00048-cue-reliability/README.md) learned when to trust
+a noisy cue from edit feedback. With all practice, confidence on
+neutral cues was 50–51%. On unfamiliar word-count patterns only one
+seed beat fixed 75% confidence. Removing the neutral family left
+two explanations tied on every usable example.
 
-**Next proposal** · Learn when to trust the cue from edit feedback.
-On conflicts, compare predicted probabilities with fixed 75% and
-even odds. Measure informative and neutral cases separately and hold
-out entire patterns of word-count differences. Start with
-`./research tool "noisy context"`, [the selector](column/dev/ambiguous_context.py)
-and [the C47 viewer](/home/user/data/research/column/exp_00047/001_context/comparison.html).
+**Next proposal** · Let the learner choose practice examples where
+likely explanations disagree. Compare with random selection at 8, 16,
+32 and 64 useful feedback bits. Count candidates inspected and measure
+transfer to unseen patterns on the same 839 longer strings. Start with
+`./research tool "cue reliability"`, [the estimator](column/dev/cue_reliability.py)
+and [the C48 viewer](/home/user/data/research/column/exp_00048/001_reliability/comparison.html).
 [Earlier admission
 with four slots](column/00038-limited-memory/README.md) and the
 [weaker-signal test](#3-learned-connections) remain open.
@@ -213,7 +213,9 @@ move totals and confirmed sensitivity to order. [C46](column/00046-split-effects
 tested two rules for combining scores. Different cuts sometimes
 preserved even the edited outcome. [C47](column/00047-ambiguous-context/README.md)
 allowed both groupings and found that preceding context helped on
-conflicts. Test when to trust that context before adding a third round.
+conflicts. [C48](column/00048-cue-reliability/README.md) found that
+estimates of cue reliability transferred inconsistently. Test selecting
+practice examples that separate competing rules before adding a third round.
 
 Start with asymmetric tiles. Independently learn **A** to rotate a tile a quarter turn, **B** to reflect it
 and **C** to locate a marked feature. Freeze all three. Choose examples on which order changes the answer.

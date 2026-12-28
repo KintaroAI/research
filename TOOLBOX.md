@@ -395,6 +395,12 @@ to 67.99% versus 50% with independent cues. The selector knew the
 five-word dictionary. Just three of 839 longer inputs had new
 differences between the readings' word counts.
 
+**Check whether a success bit distinguishes the readings** [C48].
+Apply the same edit under both interpretations using the frozen
+operations. If the resulting boards agree, skip the update. This
+left 273 and 269 useful observations from 429 trials per seed.
+[Routing by cue order](#routing-by-cue-order) covers the confidence test.
+
 Compare against one cell with enough outputs. Local receptive fields helped on a wider conjunction task [C16].
 A recurrent ring failed to beat single cells on either tested task [C15]. On 16 clusters a single 16-output
 cell scored 0.952 versus 0.452 for three residual cells with four outputs each [C13].
@@ -415,6 +421,14 @@ When order is noisy, test it hidden, independent of the answer and reversed
 edits versus 50%, 50% and 32.01% respectively. The ceiling was 68.08%.
 Check where the cue has no information. The choice still flipped on all
 389 such strings. The two-event order was supplied directly.
+
+Score the probability of each reading before the edit. Hold out
+proportional word-count differences together [C48]. Averaging six
+explanations scored 0.22016 and 0.22960 on the two seeds versus
+0.22208 for fixed 75% confidence (lower Brier is better). Check which
+explanations the remaining evidence can separate. Without the neutral
+family, more `BAB` and fewer `BA` coincided on all 205 usable examples
+per seed. Confidence on neutral cues rose from 50–51% to 58–61%.
 
 ### Testing a shared symbol
 
@@ -1895,8 +1909,9 @@ The [reusable predictors plan](REUSABLE_PREDICTORS.md) sets the order and descri
    led to faster discovery with learned cuts [C42]. Hiding the fixed count [C43] and
    varying it at matched lengths [C44] preserved standard transfer. Matching move totals
    [C45] confirmed sensitivity to order. Groupings can differ and still produce the same
-   effect [C46]. When two readings are legal, order can help [C47]. Test whether
-   the learner can estimate when the order is informative.
+   effect [C46]. When two readings are legal, order can help [C47]. Estimates
+   of cue reliability transferred inconsistently [C48]. Test whether selecting
+   examples where explanations disagree helps at a fixed feedback budget.
 
 ### Other open questions
 
@@ -1927,14 +1942,14 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-27 the toolbox links all **671 numbered reports**. The 126 recent records include replications,
+As of 2026-12-27 the toolbox links all **672 numbered reports**. The 127 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
 | Series | Reports | December 27 additions | Numbering |
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
-| Columns | 47 | [C17]–[C47] | Includes the earlier [C1]–[C16] baselines |
+| Columns | 48 | [C17]–[C48] | Includes the earlier [C1]–[C16] baselines |
 | LLM fundamentals | 106 | [F22]–[F105] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 484 | [V482]–[V485] | Skips 00048 |
 
@@ -2026,6 +2041,7 @@ Run `./research check` after editing.
 [C45]: column/00045-matched-moves/README.md
 [C46]: column/00046-split-effects/README.md
 [C47]: column/00047-ambiguous-context/README.md
+[C48]: column/00048-cue-reliability/README.md
 
 [F1]: llm-fundamentals/00001-karpathy-gpt-local/README.md
 [F2]: llm-fundamentals/00002-llama2c-shakespeare/README.md

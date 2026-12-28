@@ -127,10 +127,16 @@ same moves. The generator allowed only the first spelling.
 [C47](column/00047-ambiguous-context/README.md) made both readings legal.
 On edits with conflicting outcomes, a noisy earlier order raised accuracy
 from 50% to 67.99%. It flipped the choice on all 389 strings where it
-carried no information. Can the learner estimate the reliability of the
-order from edit outcomes? Compare probability estimates with 75% and
-even odds on conflicts. Hold out entire differences in word counts.
-Only three C47 test strings had previously unseen differences.
+carried no information. [C48](column/00048-cue-reliability/README.md)
+learned near-even odds there with all practice. On unfamiliar patterns
+only one seed beat fixed 75% confidence. Without the neutral family,
+two rules agreed on every usable practice example.
+
+Can the learner choose examples that distinguish competing rules?
+Give it the same pool as random selection and compare after 8, 16,
+32 and 64 usable feedback bits. Count candidates inspected and track
+which families remain unseen. Keep the fixed 75% control and score
+neutral and informative conflicts separately.
 
 [Recursive composition protocol](REUSABLE_PREDICTORS.md#4-recursive-composition)
 

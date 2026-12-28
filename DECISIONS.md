@@ -329,3 +329,15 @@ answer on every uninformative string too. Check probability estimates
 on neutral cues before relying on a switch as evidence of useful
 context. Revisit generalization with unfamiliar differences in word
 counts and with candidate rank balanced against cue meaning.
+
+## Keep fixed confidence as a control
+
+**27 December 2026.** [C48](column/00048-cue-reliability/README.md)
+beat fixed 75% confidence on only one of two seeds when testing
+unfamiliar word-count patterns. Keep that baseline and defer adopting
+the estimator. With the neutral family removed, all 205 usable
+examples per seed supported the same association between more `BAB`
+and fewer `BA`. Test whether selecting examples that separate likely
+explanations improves forecasts over random practice with the same
+feedback budget. Revisit adoption if the gain holds on both seeds
+and the learner distinguishes neutral from informative cues.
