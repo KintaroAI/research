@@ -32,7 +32,7 @@ also passed at 37.50%. Both readers remain stored. The trials
 share two starts and open tests. The closed exam stayed sealed.
 [See the tradeoff](/home/user/data/research/llm-fundamentals/exp_00138/001_release/comparison.html).
 
-**Next test.** Start from the same F135 pairs. After identical
+**In progress.** [F139](llm-fundamentals/tasks/00127-sparse-return.md) starts from the same F135 pairs. After identical
 story histories, randomly continue the stories or reintroduce
 Shakespeare sparsely without warning. Compare always mixing,
 both prefixes, and invitation with agreement. Score the first
