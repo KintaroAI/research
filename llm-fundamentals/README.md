@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-28)** · 137 experiments through [00136](00136-wake-style/README.md). Both readers on 32 targets then choosing one saved 37.5% of cached forecasts. Waiting for agreement saved about 30% at lower loss. Omitting the quiet reader cost 0.699–0.723 on Shakespeare.
+**State (2026-12-28)** · 138 experiments through [00137](00137-rouse/README.md). One reader called its partner on 97.2% of Shakespeare and 14.1% of stories. All twelve frozen pairs passed at 22.16% fewer forecasts on average. Blind calls lost about 0.31 on Shakespeare.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -309,6 +309,7 @@ pip install torch numpy
 | [00134-partial-twice](./00134-partial-twice/) | Complete | Both partial backups passed on both seeds. Interface beat full Twice on all 16 comparisons and saved 29.4% of training storage after splitting. Its lead narrowed on return. |
 | [00135-live-arrivals](./00135-live-arrivals/) | Complete | All twelve passed the learning comparisons. Four split late. After 4,124 stories Shakespeare loss rose by 0.00854 on average versus 0.39958 alone. The specialist won only 5–15 returning updates. |
 | [00136-wake-style](./00136-wake-style/) | Complete | On two frozen F132 pairs, choosing after 32 saved 37.50% with worst loss +0.01797. Agreement cut the worst gap to +0.00204 and saved about 30%. Leaving the idle reader off cost 0.699 and 0.723 on Shakespeare. |
+| [00137-rouse](./00137-rouse/) | Complete | One prefix saved 22.16% of balanced forecasts on 12/12 frozen pairs. The worst Shakespeare gap was +0.02337. Skipping hurt on 167 of 168 skipped Shakespeare passages. |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 

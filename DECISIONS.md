@@ -1193,3 +1193,11 @@ also passed. Omitting the inactive reader throughout would
 look acceptable at one Shakespeare passage per 32 but cost
 around 0.7 bits per character on the rare style. Score
 both separately and count prefix work.
+
+## Separate starting a second forecast from stopping one
+
+**28 December 2026.** [F137](llm-fundamentals/00137-rouse/README.md)
+started the second reader on high prefix loss alone.
+All twelve pairs passed. Blind invitation at the same cost
+lost about 0.31 bits per character on Shakespeare. Compare
+early release on the same inputs before choosing a rule.

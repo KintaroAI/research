@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>F137 · When to call a second reader</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f4ee;color:#183446;font:16px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1020px;padding:32px 24px;margin:auto}h1,h2{font:normal 43px/1.1 Georgia,serif;margin:8px 0 14px}h2{font-size:27px}small{font-weight:bold;letter-spacing:2px;color:#11675f}
+p{max-width:78ch;margin:8px 0 16px}section{background:white;border:1px solid #d5deda;padding:19px;border-radius:14px;margin:17px 0}
+label{display:flex;flex-direction:column;gap:4px;font-size:14px;font-weight:bold}select{color:inherit;border:1px solid #8c9e9d;font:inherit;background:white;border-radius:7px;padding:9px;min-width:0}
+nav,#facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:14px;margin:20px 0}
+#facts{gap:1px;background:#d7e2dc;border-radius:10px;overflow:hidden}#facts div{background:#e5f1ea;padding:13px;font-size:14px;color:#425e67}
+#facts b{display:block;font-size:23px;font-weight:650;line-height:1.3;color:#0f6a61}#facts b.bad,.bad{color:#9d3915}
+.scroll{overflow-x:auto}table{width:100%;border-collapse:collapse;text-align:right;white-space:nowrap;font-size:14px}td,th{padding:9px 7px;border-bottom:1px solid #d8dfdb}
+td:first-child,th:first-child{text-align:left;position:sticky;left:0;background:white}tr.sel td{background:#e5f1ea;font-weight:bold}th{color:#48616e}caption{text-align:left;color:#0f6a61;font-weight:bold;padding:8px 0}
+.hint{color:#516977;font-size:14px}.key{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px}.key i{width:11px;height:11px;border-radius:100%;display:inline-block;margin-right:5px}
+#chart{width:100%;display:block;height:300px;margin-top:8px}#point{background:#f4f6f2;padding:10px;border-radius:8px;font-size:14px}
+input[type=range]{width:100%;accent-color:#17685f}button{padding:6px 10px;background:white;border:1px solid #8dafa7;cursor:pointer;border-radius:5px;color:#165e5c;font-weight:bold}
+@media(max-width:610px){main{padding:17px 10px}section{padding:12px}h1{font-size:33px}h2{font-size:24px}#facts{grid-template-columns:repeat(2,1fr)}#facts b{font-size:20px}#facts div{padding:10px}}
+</style>
+<main>
+<small>F137 &nbsp; / &nbsp; FROZEN READERS</small>
+<h1>When to call a second reader</h1>
+<p>The busier reader gets the first 32 characters to predict. Does its loss tell us when a partner will help on the remaining 96? Select a trial to compare the fixed rule with three controls.</p>
+<nav><label>Prior trajectory<select id="trial"></select></label>
+<label>Open passages<select id="style"><option value="play">Shakespeare</option><option value="story">Stories</option></select></label></nav>
+<p id="calibration"></p>
+<div id="facts" aria-live="polite"></div>
+<section>
+<h2>Which passages slipped through?</h2>
+<p class="hint">Each point is one frozen passage. Higher points benefit more from a second forecast. Only points right of the dashed line called the second reader. Choose a point or use the slider to inspect its decision.</p>
+<div class="key"><span><i style="background:#157069"></i>Called</span><span><i style="background:#ae431e"></i>Skipped, partner would help</span><span><i style="background:#6e8294"></i>Skipped, no gain</span></div>
+<canvas id="chart" aria-label="Suffix gain from calling a second reader against the cost of the first prefix"></canvas>
+<label>Passage within this style<input type="range" min="1" max="506" value="1" id="row"></label>
+<p id="point"></p>
+<p class="hint" id="errors"></p>
+</section>
+<section><h2>What did each policy cost?</h2>
+<p>Always and Never provide the two endpoints. Rouse calls only above the fixed cutoff. Blind is the exact expected loss for a random subset with the same total number of calls, drawn across both styles.</p>
+<div class="scroll"><table><caption>Suffix loss and total forecasts</caption><thead><tr><th>Policy</th><th>Stories</th><th>Shakespeare</th><th>Balanced</th><th>Forecasts</th></tr></thead><tbody id="methods"></tbody></table></div>
+<p class="hint">Lower is better, in bits per character. Totals include both styles. An invocation costs an extra 128 forecasts, including the other prefix. These are counts from archived predictions. Both readers remain stored.</p>
+</section>
+<section><h2>How consistent was the tradeoff?</h2><p id="result"></p>
+<div class="scroll"><table><caption>Rouse compared with Always</caption><thead><tr><th>Trial</th><th>Seed</th><th>Call on stories</th><th>Call on plays</th><th>Story gap</th><th>Play gap</th><th>Saved</th><th>Pass</th></tr></thead><tbody id="trials"></tbody></table></div>
+<p class="hint">The same 506 held passages per style were used throughout. Trials vary the earlier practice, with two initializations. Each trial must save at least 15% overall and lose at most 0.03 on each style.</p>
+</section>
+</main>
+<script>
+'use strict'
+const src=@DATA@
+const el=k=>document.getElementById(k), fmt=n=>n.toLocaleString('en-US'), loss=n=>n.toFixed(5), pct=x=>(100*x).toFixed(1)+'%'
+const cases=src.summary.cases, entries=Object.entries(cases).sort(([a],[b])=>a.localeCompare(b)), seed=i=>2702+Number(i)%2
+for(const [k] of entries)el('trial').add(new Option('Trial '+k+' · seed '+seed(k),k))
+let coords=[]
+function scatter(){
+ const i=Number(el('trial').value), j=el('style').value==='play'?506:0, cutoff=cases[el('trial').value].rule.cutoff
+ const xs=src.prefix[i].slice(j,j+506), ys=src.benefit[i].slice(j,j+506), selected=Number(el('row').value)-1
+ const canvas=el('chart'),ctx=canvas.getContext('2d'),w=canvas.clientWidth,h=canvas.clientHeight,r=devicePixelRatio||1
+ canvas.width=w*r;canvas.height=h*r;ctx.scale(r,r)
+ const maxX=Math.ceil(Math.max(cutoff,...xs)*2)/2,maxY=Math.ceil(Math.max(...ys,.49)*2)/2
+ const X=x=>43+(w-56)*x/maxX,Y=y=>h-45-(h-82)*y/maxY
+ function line(x,y,a,b,color){ctx.strokeStyle=color;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(a,b);ctx.stroke()}
+ ctx.font='12px system-ui';ctx.fillStyle='#355468';ctx.textAlign='right'
+ for(let k=0;k<=4;k++){const v=k*maxY/4;line(X(0),Y(v),X(maxX),Y(v),'#d7e0db');ctx.fillText(v.toFixed(2),37,Y(v)+4)}
+ ctx.textAlign='center'
+ for(let k=0;k<=4;k++){const v=k*maxX/4;ctx.fillText(v.toFixed(1),X(v),h-23)}
+ ctx.fillText('Busy prefix loss (bits / character)',w/2,h-4)
+ ctx.textAlign='left';ctx.fillText('Suffix gain (bits / character)',X(0),17)
+ ctx.setLineDash([4,3]);line(X(cutoff),26,X(cutoff),h-37,'#283e55');ctx.setLineDash([])
+ coords=xs.map((v,k)=>[X(v),Y(ys[k])])
+ ctx.globalAlpha=.65
+ coords.forEach(([x,y],k)=>{ctx.fillStyle=xs[k]>cutoff?'#157069':ys[k]>0?'#ae431e':'#6e8294';ctx.beginPath();ctx.arc(x,y,2.9,0,2*Math.PI);ctx.fill()})
+ ctx.globalAlpha=1;ctx.strokeStyle='#162d42';ctx.lineWidth=2;ctx.beginPath();ctx.arc(...coords[selected],6,0,2*Math.PI);ctx.stroke()
+ el('point').textContent='Passage '+(selected+1)+' · Prefix '+loss(xs[selected])+' · '+(xs[selected]>cutoff?'Called':'Skipped')+' · Gain if called '+loss(ys[selected])+' bits per character.'
+}
+function draw(){
+ const id=el('trial').value, style=el('style').value, a=cases[id],g=a.styles[style], rule=a.rule
+ el('calibration').textContent='Reader '+(rule.busy+1)+' won '+fmt(rule.wins)+' of the last 1,024 updates. Its prefix cutoff was '+loss(rule.cutoff)+' bits per character, the mean of '+loss(rule.mean)+' plus one sample standard deviation of '+loss(rule.sd)+'.'
+ const fact=(v,label,bad=false)=>'<div><b class="'+(bad?'bad':'')+'">'+v+'</b>'+label+'</div>'
+ el('facts').innerHTML=fact(fmt(g.called)+' / 506','Called on this style')+fact(loss(g.excess),'Gap against Always',!a.gates[style])+fact(pct(a.saving),'Saved overall',!a.gates.cost)+fact(a.gates.passed?'Pass':'Miss','All checks for this trial',!a.gates.passed)
+ el('errors').textContent='Skipping the second forecast hurt on '+g.missed+' passages. Across all 506 it cost '+loss(g.lost)+' bits per character there and saved '+loss(g.avoided)+' elsewhere.'
+ const cells=vs=>vs.map(v=>'<td>'+v+'</td>').join('')
+ el('methods').innerHTML=['Always','Rouse','Never','Blind'].map(k=>'<tr class="'+(k==='Rouse'?'sel':'')+'">'+cells([k,...[a.styles.story,a.styles.play,a.all].map(m=>loss(m.bpc[k])),fmt(a.targets[k])])+'</tr>').join('')
+ el('trials').innerHTML=entries.map(([k,c])=>'<tr class="'+(k===id?'sel':'')+'">'+cells(['<button data-id="'+k+'">'+k+'</button>',seed(k),pct(c.styles.story.fraction),pct(c.styles.play.fraction),loss(c.styles.story.excess),loss(c.styles.play.excess),pct(c.saving),c.gates.passed?'Yes':'No'])+'</tr>').join('')
+ const n=src.summary.counts
+ el('result').textContent=n.passed+' of 12 passed all checks. '+n.cost+' cleared the forecast budget, '+n.story+' met the story limit and '+n.play+' met the Shakespeare limit.'
+ scatter()
+}
+el('chart').addEventListener('click',e=>{
+ const d=coords.map(([x,y])=>(x-e.offsetX)**2+(y-e.offsetY)**2)
+ el('row').value=1+d.indexOf(Math.min(...d));scatter()
+})
+el('trials').addEventListener('click',e=>{if(e.target.dataset.id){el('trial').value=e.target.dataset.id;draw();el('trial').focus()}})
+el('row').addEventListener('input',scatter)
+for(const id of ['trial','style'])el(id).addEventListener('change',draw)
+window.addEventListener('resize',scatter)
+draw()
+</script>
+</html>

@@ -2166,6 +2166,20 @@ one passage in 32 is Shakespeare. Frozen score replay,
 assuming cached states. Both readers start each passage.
 [Compare stopping choices](/home/user/data/research/llm-fundamentals/exp_00136/001_wake/comparison.html).
 
+**Invite the second reader on a difficult opening** [F137].
+Start with the reader that won more of the previous 1,024
+passages. If loss over 32 targets exceeds its recent mean
+by one sample standard deviation, pay for the other prefix
+and mix their continuations. On all twelve frozen [F135]
+pairs this met the quality and cost targets. It called on
+97.23% of Shakespeare and 14.13% of stories, saving 22.16%
+of balanced forecasts on average. Worst Shakespeare price
+0.02337. Blind calls at the same cost lost 0.298–0.3225.
+Three missed passages accounted for 31.8% of the net
+Shakespeare cost. Calibration followed a long story run. The same
+open tests and two starts recur. No measured speedup.
+[See the invitation threshold](/home/user/data/research/llm-fundamentals/exp_00137/001_rouse/comparison.html).
+
 **Check again with three forecasts** [F117]. Requiring the
 prefix winner to lead both rivals by eight bits saved 29–30%
 of cached forecasts but missed the 0.01 loss limit in two of
@@ -3192,7 +3206,7 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-28 the toolbox links all **767 numbered reports**. The 222 recent records include replications,
+As of 2026-12-28 the toolbox links all **768 numbered reports**. The 223 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
@@ -3200,7 +3214,7 @@ used open tests and left the closed exam sealed.
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
 | Columns | 112 | [C17]–[C112] | Includes the earlier [C1]–[C16] baselines |
-| LLM fundamentals | 137 | [F22]–[F136] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
+| LLM fundamentals | 138 | [F22]–[F137] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 484 | [V482]–[V485] | Skips 00048 |
 
 A link under *Related* points to a variant, baseline, diagnostic or implementation in the same family. Some earlier
@@ -3494,6 +3508,7 @@ Run `./research check` after editing.
 [F134]: llm-fundamentals/00134-partial-twice/README.md
 [F135]: llm-fundamentals/00135-live-arrivals/README.md
 [F136]: llm-fundamentals/00136-wake-style/README.md
+[F137]: llm-fundamentals/00137-rouse/README.md
 
 [V1]: visual-motor-agent/00001-pixel-agent-and-babbling/README.md
 [V2]: visual-motor-agent/00002-acting-without-reward/README.md

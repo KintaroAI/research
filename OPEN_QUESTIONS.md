@@ -137,6 +137,9 @@ available without paying for both forecasts throughout?
 [F136](llm-fundamentals/00136-wake-style/README.md) saved about 30%
 by ending one forecast early on two frozen pairs.
 Can one reader decide when the other needs to start?
+[F137](llm-fundamentals/00137-rouse/README.md) did so on twelve
+frozen pairs. Does early release after an invitation keep
+the savings of both rules without accumulating too much loss?
 
 ## Can a generated examination identify a useful parent early?
 

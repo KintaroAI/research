@@ -23,8 +23,11 @@ its final vote would cost 0.669–0.724 on Shakespeare.
 [F136](llm-fundamentals/00136-wake-style/README.md) saved about
 30% of cached forecasts using both readers on the prefix,
 then releasing one when both parts agreed on the winner.
-Immediate choice after 32 also passed. Check whether a
-single prefix can tell us when the second reader is needed.
+Immediate choice after 32 also passed. [F137](llm-fundamentals/00137-rouse/README.md)
+started with just the recently busier reader. It called the
+other on 97.23% of Shakespeare and 14.13% of stories, saving
+22.16% of balanced forecasts. Check whether the two cost
+reductions combine on these same frozen pairs.
 [Compare all twelve trials](/home/user/data/research/llm-fundamentals/exp_00135/001_arrivals/comparison.html).
 
 [F134](llm-fundamentals/00134-partial-twice/README.md) shared the

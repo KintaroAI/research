@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest (2026-12-28) · F00136 · Both readers on 32 targets then choosing one saved 37.5% of cached forecasts. Waiting for agreement saved about 30% at lower loss. Omitting the quiet reader cost 0.699–0.723 on Shakespeare. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest (2026-12-28) · F00137 · One reader called its partner on 97.2% of Shakespeare and 14.1% of stories. All twelve frozen pairs passed at 22.16% fewer forecasts on average. Blind calls lost about 0.31 on Shakespeare. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 
