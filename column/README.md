@@ -1,6 +1,6 @@
 # column
 
-**Current · 2026-12-28** · [c/00108](00108-provisional-wires/README.md) · Complete. Eight more scenes and a fresh decision cut false connections from 295 to 43. Holding the first explanation fixed prevented seven more but discarded 304 correct choices.
+**Current · 2026-12-28** · [c/00109](00109-recombine-detectors/README.md) · Complete. Reusing frozen detectors solved 7,956 of 9,216 new combinations after 32 reports versus 6,760 from scratch and 424 shuffled. Scratch led at 64.
 Self-organizing competitive categorization cell — a cortical minicolumn model.
 
 ## What
@@ -349,6 +349,7 @@ Pure CPU, PyTorch. ~5,000 steps/s for instantaneous and streaming.
 | [00106](00106-distinct-witnesses/README.md) | Do four different histories make a second derivation credible? | Complete · On walks early commitment matched recovery at 64 with 38–40% fewer calls. Gains over a matched even deadline fell just short of one point. |
 | [00107](00107-context-bits/README.md) | Can a sender learn from the last visit to each context? | Complete · Across 48 fresh walks Last corrected 14 wrong choices without losing any. Three lower rules remained ambiguous even with all first-teacher records. |
 | [00108](00108-provisional-wires/README.md) | Should a reader keep its first explanation for one more block? | Complete · The first witness failed on 70 correct wirings that still had other support. Requiring it raised held error 0.39–0.47 point when redraws changed to walks. |
+| [00109](00109-recombine-detectors/README.md) | Can a new reader find two useful frozen detectors? | Complete · At 32, all 1,092 misses with good detectors involved ties. Seven wrong detectors made 168 tasks impossible. Supplying the relevant four raw bits gave 8,665 exact with search. |
 
 ## Repository structure
 

@@ -1,6 +1,6 @@
 # Column
 
-Latest check (2026-12-28) · c/00108 · Complete. Eight more scenes and a fresh decision cut false connections from 295 to 43. Holding the first explanation fixed prevented seven more but discarded 304 correct choices.
+Latest check (2026-12-28) · c/00109 · Complete. Reusing frozen detectors solved 7,956 of 9,216 new combinations after 32 reports versus 6,760 from scratch and 424 shuffled. Scratch led at 64.
 Self-organizing competitive categorization cell — a cortical minicolumn model.
 
 ## Repository Structure
@@ -19,7 +19,7 @@ make test               # legacy import smoke test only, see below
 ```
 
 The legacy `dev/Makefile` flattens its Python assertions into a comment.
-For C32 through C108 run `make test verify` in the experiment directory. The
+For C32 through C109 run `make test verify` in the experiment directory. The
 dedicated tests and archive checks run independently of the legacy recipe.
 
 ## Conventions

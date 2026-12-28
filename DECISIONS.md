@@ -1061,3 +1061,12 @@ lost 70 right connections even when the exact same wires
 still worked. The first supporting pair could fail while
 others remained. Recompute support before declining. Compare
 with even deadlines and include changes after the deadline.
+
+## Resolve ties separately from missing signals
+
+**28 December 2026.** [C109](column/00109-recombine-detectors/README.md)
+found 1,092 failures due to perfect ties and 168 tasks
+without a correct candidate. Shuffled tables solved only
+424 versus 7,956 intact at equal search cost. Ask for a
+distinguishing example before retraining the lower layer.
+Keep Scratch as a check because it won by 64 reports.

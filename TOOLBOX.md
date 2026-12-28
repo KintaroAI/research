@@ -1247,6 +1247,20 @@ Full records made identical fresh forecasts with fewer rule
 checks. Direct lookup made 21 errors. True pairs were supplied.
 [Replay a comparison](/home/user/data/research/column/exp_00107/001_context_bits/comparison.html).
 
+**Test reuse on unfamiliar pairs** [C109]. Freeze C107
+including mistakes. For each new task search 28 pairs of
+signals and eight gates using only right or wrong feedback.
+At 32 examples this solved 7,956/9,216 exactly. Learning
+the detectors again solved 6,760. Shuffling learned tables
+at equal cost solved 424. Supplying the four relevant raw
+bits and searching partitions solved 8,665, though the
+learned signals won on unseen raw patterns. By 64 examples
+learning again led. All 1,092 failures with intact detectors
+at 32 had a tie at zero mistakes. No candidate could solve
+the other 168. Price the old training and 224 checks per
+example. Original groups, gate family and task starts given.
+[Inspect the remaining ties](/home/user/data/research/column/exp_00109/001_recombine_detectors/comparison.html).
+
 [Back to the problem list](#find-a-tool)
 
 ## Transformer fundamentals
@@ -3003,14 +3017,14 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-28 the toolbox links all **753 numbered reports**. The 208 recent records include replications,
+As of 2026-12-28 the toolbox links all **754 numbered reports**. The 209 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
 | Series | Reports | December 27–28 additions | Numbering |
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
-| Columns | 108 | [C17]–[C108] | Includes the earlier [C1]–[C16] baselines |
+| Columns | 109 | [C17]–[C109] | Includes the earlier [C1]–[C16] baselines |
 | LLM fundamentals | 127 | [F22]–[F126] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 484 | [V482]–[V485] | Skips 00048 |
 
@@ -3163,6 +3177,7 @@ Run `./research check` after editing.
 [C106]: column/00106-distinct-witnesses/README.md
 [C107]: column/00107-context-bits/README.md
 [C108]: column/00108-provisional-wires/README.md
+[C109]: column/00109-recombine-detectors/README.md
 
 [F1]: llm-fundamentals/00001-karpathy-gpt-local/README.md
 [F2]: llm-fundamentals/00002-llama2c-shakespeare/README.md

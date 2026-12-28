@@ -48,13 +48,13 @@ Keep the memory and compare release on distinct evidence
 across walks before choosing a delay.
 [Compare practice histories](/home/user/data/research/column/exp_00104/001_fixed_start/comparison.html).
 
-[C107](column/00107-context-bits/README.md) kept four
-observations per sender, 16 bits of experience. Against
-adjacent comparisons fresh errors fell from 2,152 to 446.
-Direct lookup made only 21 with the same supplied groups.
-Freeze the learned detectors. Test new combinations with
-the choice of partners hidden and few fresh reports.
-[Compare remembered inputs](/home/user/data/research/column/exp_00107/001_context_bits/comparison.html).
+[C109](column/00109-recombine-detectors/README.md) combined
+[C107](column/00107-context-bits/README.md)'s frozen detectors
+in unfamiliar pairs. With 32 reports, 7,956/9,216 solved
+versus 6,760 relearned and 424 shuffled. At 64 relearning
+led. Separate ties (1,092) from missing signals (168).
+Test whether asking for a distinguishing example helps.
+[Compare all six readers](/home/user/data/research/column/exp_00109/001_recombine_detectors/comparison.html).
 
 [C94](column/00094-asking-once/README.md) found that asking
 by disagreement hurt when all routes lacked the distinction.
@@ -271,6 +271,17 @@ time, false refusals, fallback accuracy and hidden-input performance separately.
 refusal, record that capability and keep the connection-learning question open.
 
 ## 4. Recursive composition
+
+[C109](column/00109-recombine-detectors/README.md) learned a new function from eight messages with
+their source addresses hidden. With just 32 reports per task
+it made 28,318 held errors versus 54,646 relearning the
+lower detectors and 395,522 after shuffling learned tables.
+Given the four true raw inputs, partition search did better
+overall, though it made more errors on never-seen patterns.
+Simple lookup on those inputs made 66,368 errors. This tests
+new combinations of familiar signals on known layouts.
+It requires prior training, known starts and a fixed family
+of 224 combinations.
 
 [C74](column/00074-frozen-messages/README.md) trained two
 layers in sequence using a local correctness bit at each level.

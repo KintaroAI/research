@@ -315,6 +315,10 @@ yet direct lookup still made just 21 errors against 446. Three
 lower rules were ambiguous even in the full teaching history.
 Would a second subscriber resolve those ties? Can the learned
 detectors help when combined in new ways?
+[C109](column/00109-recombine-detectors/README.md) found a lead over
+relearning with 32 reports and a reversal by 64. Can a
+reader ask for one distinguishing example on a tie and
+separately detect missing information?
 
 **Equally valid groupings.** [C86](column/00086-shared-pairs/README.md)
 learned both layers from only upper reports. On 8602 different
