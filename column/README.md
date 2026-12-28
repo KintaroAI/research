@@ -320,6 +320,7 @@ Pure CPU, PyTorch. ~5,000 steps/s for instantaneous and streaming.
 | [00077](00077-remembered-guesses/README.md) | Should a remembered guess count as evidence? | Complete · Guess kept all 337 early corrections on intact returns. On 26 accepted partial returns Guess made 99 errors, One 467 and relearning 167. Only one such case was fresh. |
 | [00079](00079-concurrent-messages/README.md) | Can both layers learn from the first scene? | Planned · Compare concurrent and staged learning using matched updates and matched scenes, then swap messages. |
 | [00080](00080-local-readiness/README.md) | Can a lower cell decide when to stop learning? | Planned · Freeze consistent leaders separately, pass each update budget to a randomly paired upper learner and compare donor timing. |
+| [00081](00081-reader-feedback/README.md) | Can two readers teach a changed lower cell? | Planned · Replace one input after C80, compare reader reports with direct and delayed feedback and check simultaneous errors. |
 
 ## Repository structure
 
