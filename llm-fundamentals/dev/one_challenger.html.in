@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Can one child cover the new stories? · F110</title>
+<style>
+:root{color-scheme:light;--ink:#122c48;--muted:#455f78;--bg:#f0f4f7;--line:#d6e0e9;--green:#096455;--brick:#913c22;--sand:#fff1df}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+header{color:white;background:#112d4a;border-bottom:4px solid #e39857}
+.wrap{width:min(100%,1100px);margin:auto;padding:30px 28px}
+main.wrap{padding-top:18px}
+h1,h2{font-family:Georgia,serif;line-height:1.18;font-weight:400;margin:4px 0 12px;letter-spacing:-.02em}
+h1{font-size:clamp(35px,5vw,54px)}
+h2{font-size:clamp(23px,3vw,31px)}
+p{margin:8px 0;max-width:82ch}
+header p{color:#d8e6f3}
+small,footer,.note{font-size:14px;color:var(--muted)}
+.eyebrow{font-size:12px;text-transform:uppercase;font-weight:750;letter-spacing:.15em}
+header .eyebrow{color:#ffd19d}
+header .wrap{padding-top:26px;padding-bottom:20px}
+section{margin:15px 0;padding:22px 24px;border:1px solid var(--line);background:white;border-radius:10px}
+.filters,.row{display:flex;flex-wrap:wrap;gap:15px;align-items:center}
+.filters label{flex:1;min-width:165px}
+label{font-size:13px;font-weight:650;color:var(--muted)}
+select,button{font:inherit;color:var(--ink);background:white;border-radius:6px;border:1px solid #93aabe;cursor:pointer}
+select{display:block;margin-top:5px;width:100%;padding:8px;font-size:15px}
+button{font-weight:650;padding:6px 14px}
+:focus-visible{outline:3px solid #d8862a;outline-offset:2px}
+button:hover,select:hover{background:#f3f7fb}
+button[aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink)}
+.flex{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+#steps{display:flex;gap:5px;flex-wrap:wrap}
+#steps button{font-size:14px;min-width:65px}
+.clock{margin:18px 0 12px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}
+.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:16px 0 12px}
+.metric{padding:13px 16px;border-radius:8px}
+.good{color:var(--green);background:#e4f5ed}
+.bad{color:var(--brick);background:var(--sand)}
+.metric strong{display:block;font-size:clamp(25px,3.4vw,37px);font-weight:650;line-height:1.3;letter-spacing:-.04em}
+.metric span{display:block;font-size:13px}
+.metric b{display:block;font-size:15px}
+#decision{font-weight:650;color:var(--ink);font-size:14px}
+#trend svg{width:100%;display:block}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:14px;font-weight:650}
+.source{color:#8e3f16}.reference{color:#235bbb}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:8px 6px;text-align:right;border-bottom:1px solid var(--line)}
+th:first-child,td:first-child{text-align:left;padding-left:0}
+td:last-child,th:last-child{padding-right:0}
+thead th{color:var(--muted);font-size:13px;font-weight:650;vertical-align:bottom}
+#methods tr.selected{background:#f0f6fe}
+#methods th button{min-width:90px;text-align:left}
+#methods strong{padding:4px 6px;border-radius:5px;font-size:13px}
+.tablebox{overflow:auto;margin:9px 0 14px}
+#picks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:12px 0}
+#picks div{background:#eef3f8;border-radius:5px;padding:8px}
+#picks strong{display:block;font-size:23px}
+#picks i{display:block;height:6px;background:#2b649b;border-radius:3px;margin-top:6px}
+#picks .chosen{box-shadow:inset 0 0 0 2px #2b649b}
+#picks b{font-size:13px}
+footer{padding-top:4px}
+@media(max-width:850px){.grid{grid-template-columns:1fr}.filters label{flex-basis:40%}}
+@media(max-width:650px){
+ .wrap{padding:18px 12px}
+ section{padding:15px 11px}
+ .filters{gap:8px}
+ .filters label{min-width:120px}
+ .filters label:first-child,.filters label:last-child{flex-basis:100%}
+ .filters select{font-size:14px;padding:8px 4px}
+ .metrics{grid-template-columns:1fr;gap:7px}
+ .metric{display:grid;grid-template-columns:auto 1fr;align-items:center;column-gap:12px;padding:8px 10px}
+ .metric b{grid-column:2;font-size:13px}
+ .metric strong{grid-column:1;grid-row:1/3;font-size:22px;min-width:90px}
+ .metric span{grid-column:2;font-size:12px}
+ table,thead th{font-size:12px}
+ #steps{width:100%;display:grid;grid-template-columns:repeat(3,1fr)}
+ #steps button{min-width:0;padding:6px}
+ #methods th button{min-width:56px;padding:6px 3px}
+ #methods strong{padding:3px;font-size:11px}
+ td,th{padding:6px 3px}
+ #picks{gap:5px}
+ .tablebox table{min-width:505px}
+ .tablebox th:first-child{position:sticky;left:0;background:white}
+ #methods tr.selected th{background:#f0f6fe}
+}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<div class="eyebrow">F110 · Retention after a long absence</div>
+<h1>Can one child cover the new stories?</h1>
+<p>Four children learned from ordinary and respelled text. Then they practiced only on H, stories by a different generator. Keep the original four available and let one updated child compete to answer.</p>
+</div></header>
+<main class="wrap">
+<div class="filters">
+<label>Earlier order<select id="order"><option value="SG">SG · Shakespeare first</option><option value="GS">GS · Stories first</option></select></label>
+<label>Training rule<select id="training"><option>Table</option><option>Free</option></select></label>
+<label>Test rule<select id="access"><option>Table</option><option>Free</option></select></label>
+<label>Predictors<select id="method"><option selected>Most</option><option>Least</option><option>All</option><option>Current</option><option>Original</option></select></label>
+</div>
+<div class="flex clock"><b>New story updates</b><div id="steps"></div></div>
+<section>
+<div class="flex"><h2 id="name"></h2><span class="eyebrow" id="decision"></span></div>
+<p id="description"></p>
+<div id="metrics" class="metrics" aria-live="polite"></div>
+<div id="trend"></div>
+<div class="legend"><span class="reference">● New stories vs Current</span><span class="source">■ Worst old probe vs Original</span></div>
+<p class="note">In this plot, positive changes mean higher loss in bits per character. Both lines must stay at or below the dashed +0.03 limit at the final checkpoint. Learning also requires a gain of at least 0.03 over Original on the new stories.</p>
+</section>
+<section>
+<h2>Five ways to choose a predictor</h2>
+<p>Original uses the four initial children. Current uses the four updated ones. Most, Least and All add challengers to Original. Choose a row to inspect its forecasts.</p>
+<div class="tablebox" tabindex="0" role="region" aria-label="Quality and cost by predictor set">
+<table><thead><tr><th>Predictors</th><th>New<br>loss</th><th>New vs<br>Current</th><th>Worst old<br>change</th><th>Prefixes<br>per row</th><th>Stored<br>models</th><th>Checks</th></tr></thead><tbody id="methods"></tbody></table>
+</div>
+<p class="note" id="cost"></p>
+</section>
+<section>
+<h2>Who gets to answer?</h2>
+<div class="grid">
+<div>
+<p>Only the first 64 winning updates pick the challenger. Its identity stays fixed. Its weights come from the selected checkpoint.</p>
+<div id="picks"></div>
+<p id="counts" class="note"></p>
+</div>
+<div>
+<p id="route"></p>
+<p id="versus"></p>
+</div>
+</div>
+<div class="tablebox" tabindex="0" role="region" aria-label="Loss and access by probe">
+<table><thead><tr><th>Probe</th><th>Size</th><th>Loss</th><th>Change</th><th>Later<br>version</th><th>Child<br>changed</th><th>Helped</th><th>Hurt</th></tr></thead><tbody id="probes"></tbody></table>
+</div>
+<p class="note">Changes are relative to Original on the same test rule. Later version counts answers by updated children. Child changed counts a switch in identity, excluding a newer version of the same child. Helped and hurt count lower and higher losses on the following 96 targets.</p>
+</section>
+<footer><p id="primary"></p><p>Seed 2701. Both orders use the same passages. H denotes the new GPT-3.5 stories. S and G denote Shakespeare and GPT-4 stories, each tested with ordinary spelling and an exchange of i and o. End probes are older passages. All forecasts are frozen. Both training rules updated the full group of four.</p></footer>
+</main>
+<script>
+const report=/*DATA*/
+const by=id=>document.getElementById(id)
+const set=(id,message)=>by(id).textContent=message
+const fmt=(n,d=5)=>n.toFixed(d)
+const signed=n=>(n>0?'+':'')+fmt(n)
+const human=n=>n.toLocaleString('en-US')
+const ids=['S0','S1','G0','G1']
+const labels={S:'Shakespeare',Sio:'S · i ↔ o',G:'Stories',Gio:'G · i ↔ o','end-S':'End S','end-G':'End G',H:'New H'}
+let step=report.steps.at(-1)
+for(const n of report.steps){
+ const b=document.createElement('button')
+ b.textContent=human(n)
+ b.onclick=()=>{step=n;render()}
+ by('steps').append(b)
+}
+function metric(label,n,ok,limit){
+ return '<div class="metric '+(ok?'good':'bad')+'"><b>'+label+'</b><strong>'+signed(n)+'</strong><span>'+limit+' · '+(ok?'pass':'miss')+'</span></div>'
+}
+function trend(rows,key){
+ const a=report.steps.map(n=>rows[n].methods[key])
+ const xdata=[a.map(m=>m.groups.H.vs_current),a.map(m=>m.groups[m.worst].delta)]
+ const w=Math.max(250,by('trend').clientWidth),h=w<500?212:240
+ const low=Math.min(-.02,Math.floor(Math.min(...xdata.flat())*100)/100),high=Math.max(.04,Math.ceil(Math.max(...xdata.flat())*100)/100)
+ const top=13
+ const x=i=>47+(w-71)*i/Math.max(1,a.length-1),y=n=>top+(high-n)/(high-low)*(h-48)
+ const parts=['<svg role="img" aria-label="New and worst previous loss differences over training" viewBox="0 0 '+w+' '+h+'">']
+ const selected=report.steps.indexOf(step)
+ parts.push('<rect x="'+(x(selected)-12)+'" y="4" width="24" height="'+(h-31)+'" fill="#edf4f9" rx="6"/>')
+ let used=[]
+ for(const tick of [.03,0,high,low,Math.round((high+low)*50)/100]){
+  const yp=y(tick)
+  if(used.some(a=>Math.abs(a-yp)<15))continue
+  used.push(yp)
+  parts.push('<path d="M40 '+yp+' H'+(w-5)+'" stroke="'+(tick===.03?'#50726c':tick===0?'#7e94a8':'#dbe4e9')+'" '+(tick===.03?'stroke-dasharray="4 4"':'')+'/>')
+  parts.push('<text x="35" y="'+(yp+4)+'" fill="#455f78" text-anchor="end" font-size="11">'+(tick>0?'+':'')+fmt(tick,2)+'</text>')
+ }
+ xdata.forEach((values,k)=>{
+  const color=k?'#8e3f16':'#235bbb'
+  parts.push('<polyline fill="none" stroke="'+color+'" stroke-width="2.5" points="'+values.map((n,i)=>x(i)+','+y(n)).join(' ')+'"/>')
+  values.forEach((n,i)=>{
+   const shape=k?'<rect x="-4" y="-4" width="8" height="8"/>':'<circle r="5"/>'
+   parts.push('<g transform="translate('+x(i)+' '+y(n)+')" stroke="white" fill="'+color+'">'+shape+'</g>')
+  })
+ })
+ report.steps.forEach((n,i)=>{
+   const label=human(n)
+   parts.push('<g data-step="'+n+'"><title>'+human(n)+' updates · New '+signed(xdata[0][i])+' · Worst old '+signed(xdata[1][i])+'</title><rect x="'+(x(i)-16)+'" width="32" height="'+h+'" fill="transparent" style="cursor:pointer"/><text text-anchor="middle" font-size="'+(w<350?9:11)+'" fill="#173552"  x="'+x(i)+'" y="'+(h-7)+'" font-weight="'+(step===n?700:400)+'">'+label+'</text></g>')
+ })
+ by('trend').innerHTML=parts.join('')+'</svg>'
+ for(const g of by('trend').querySelectorAll('g[data-step]'))g.onclick=()=>{step=Number(g.dataset.step);render()}
+}
+function render(){
+ const order=by('order').value,training=by('training').value,access=by('access').value,method=by('method').value
+ const rows=report.cases[[order,training,access].join('_')],row=rows[step],m=row.methods[method]
+ const practice=report.inputs[order].arms[training].practice,chosen=ids[practice[method]]
+ const h=m.groups.H,worst=m.groups[m.worst]
+ const final=step===65536
+ Array.from(by('steps').children).forEach((button,i)=>button.setAttribute('aria-pressed',step===report.steps[i]))
+ set('name',method+(chosen?' · '+chosen:'')+' at '+human(step)+' updates')
+ set('decision',(final?'Final':'Interim')+' · '+(m.passed?'three passes':'missed a check'))
+ const labelsByMethod={Original:'Use the original four alone.',Current:'Use the current four alone.',Most:'Invite the current child with the most updates in the first 64.',Least:'Invite the current child with the fewest updates in the first 64.',All:'Invite all four current children to compete with the originals.'}
+ set('description',labelsByMethod[method]+' The new H loss is '+fmt(h.loss)+' bits per character.')
+ by('metrics').innerHTML=metric('Gain on H vs Original',-h.delta,m.checks.acquired,'At least +0.03')+
+ metric('H cost vs Current',h.vs_current,m.checks.near_current,'At most +0.03')+
+ metric('Worst old change',worst.delta,m.checks.retained,(method==='Original'?'All unchanged':labels[m.worst])+' · ≤ +0.03')
+ trend(rows,method)
+ by('methods').innerHTML=report.methods.map(k=>{
+  const d=row.methods[k],on=k===method
+  return '<tr class="'+(on?'selected':'')+'"><th scope="row"><button value="'+k+'" aria-pressed="'+on+'">'+k+'</button></th><td>'+fmt(d.groups.H.loss)+'</td><td>'+signed(d.groups.H.vs_current)+'</td><td>'+signed(d.groups[d.worst].delta)+'</td><td>'+fmt(d.prefixes/3072,3)+'</td><td>'+report.storage[k]/report.storage.Current*4+'</td><td><strong class="'+(d.passed?'good':'bad')+'">'+(d.passed?'Pass':'Miss')+'</strong></td></tr>'
+ }).join('')
+ for(const b of by('methods').querySelectorAll('button')){
+  b.onclick=()=>{by('method').value=b.value;render();by('methods').querySelector('.selected button').focus({preventScroll:true})}
+ }
+ set('cost',method+' would use '+human(m.prefixes)+' prefix forecasts across 3,072 trials and '+human(m.forward_targets)+' target scores including one full pass per winner. Weights occupy '+human(report.storage[method])+' bytes'+(access==='Table'?' plus '+human(report.table_bytes)+' table bytes.':'.')+' Training costs are unchanged.')
+ by('picks').innerHTML=ids.map((id,i)=>'<div class="'+(id===chosen?'chosen':'')+'"><b>'+id+'</b><strong>'+practice.counts[i]+'</strong><i style="width:'+100*practice.counts[i]/64+'%"></i></div>').join('')
+ set('counts','Most selects '+ids[practice.Most]+'. Least selects '+ids[practice.Least]+'. S and G identify the source of the parent.')
+ set('route',(access==='Table'?'Table offers one pair or, on a close call, both.':'Free offers both pairs.')+' Every added challenger competes regardless of pair. The lowest loss on the first 32 targets wins.')
+ set('versus','Most and Least chose different versions or children on '+row.selection.different_on_H+' of 512 new stories. Most minus Least on H was '+signed(row.selection.gap)+'.')
+ by('probes').innerHTML=Object.keys(labels).map(k=>{
+  const d=m.groups[k]
+  return '<tr><th scope="row">'+labels[k]+'</th>'+[report.sizes[k],fmt(d.loss),signed(d.delta),d.later,d.switched,d.helped,d.hurt].map(v=>'<td>'+v+'</td>').join('')+'</tr>'
+ }).join('')
+ set('primary',report.decision?'The planned decision uses Table training and access at 65,536 updates in both orders. Most '+(report.decision.passed.Most?'passed in both.':'missed at least one check.'):'Partial replay. No final decision.')
+}
+for(const id of ['order','training','access','method'])by(id).onchange=render
+window.onresize=render
+render()
+</script>
+</body>
+</html>

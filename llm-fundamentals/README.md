@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-28)** · 110 experiments through [00109](00109-long-absence/README.md). After 65,536 stories both Table and Free improved the new test by 0.455–0.467 bits per character but failed four of six old tests in both orders.
+**State (2026-12-28)** · 111 experiments through [00110](00110-one-challenger/README.md). Keeping the originals and adding the busiest updated child beat four updated children on new stories. Sixteen harmful switches on respelled stories broke one retention limit.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -282,6 +282,7 @@ pip install torch numpy
 | [00107-learning-routes](./00107-learning-routes/) | Complete | F101 seed 2701, two orders, 4,096 updates per arm. Table 25 used 37% fewer prefix forecasts than Free. It beat delayed openings by 0.00970 and 0.01129 bits per character online. With free access after training, new loss changed by −0.00219 and +0.00065. |
 | [00108-every-vote](./00108-every-vote/) | Complete | Replayed seed 2701 on all 12 F106 histories and four offsets. Voting on every paid block improved G and raised H stream loss in all 36 matched comparisons. All six rules passed 8/12. At the same half budget, choosing blocks separately for each spelling return in hindsight cut the gap to 0.02277. |
 | [00109-long-absence](./00109-long-absence/) | Complete | A 65,536-story absence improved H and ordinary G. Free and Table each failed four of six old probes in both orders. Worst damage rose to 0.529–0.798 bits per character. Holding winners fixed left substantial losses. |
+| [00110-one-challenger](./00110-one-challenger/) | Complete | F109 seed 2701, both orders, CPU replay through 65,536 updates. Adding the busiest child to the original four gained 0.47078 and 0.48172 bits per character on new stories. On SG respelled stories all 16 displacements hurt, raising loss by 0.03453 against a 0.03 limit. |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 

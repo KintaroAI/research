@@ -35,8 +35,10 @@ left gaps below 0.0022 in magnitude.
 
 **Answered for long absences on 28 December.** [F109](llm-fundamentals/00109-long-absence/README.md)
 failed four out of six old tests with and without shortlisting.
-Holding the initial winners fixed still lost old skills. Can
-preserving the originals and adding one updated predictor work?
+Holding the initial winners fixed still lost old skills. [F110](llm-fundamentals/00110-one-challenger/README.md)
+added the busiest updated predictor to the originals. Both orders
+learned H, one lost too much on respelled stories. Can a single
+child do the learning as well?
 Can high loss on the invited pair catch missed story specialists at equal
 cost? Natural subtopics and automatic split timing remain open.
 

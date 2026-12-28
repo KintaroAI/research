@@ -1773,6 +1773,15 @@ still cost 0.70842 and 0.81778 bits per character on exchanged G
 under Table training. Reopening the selector can only repair part
 of the lost skill. [Explore all four predictors](/home/user/data/research/llm-fundamentals/exp_00109/001_absence/comparison.html).
 
+**Replay the admission decision** [F110]. Keep the four original
+children. Invite one more, the later version of the most practiced
+child after 64 updates. It beat four updated children on H by
+0.00728 and 0.01444 bits per character. In one order it displaced
+16/512 original winners on respelled stories. All 16 lost and the
+cost rose to 0.03453 against a limit of 0.03. The least-practiced
+child trailed on H. All four trained in these archives.
+[See who answered](/home/user/data/research/llm-fundamentals/exp_00110/comparison.html).
+
 **Reconsider the writer without forcing a switch** [F103]. Score the last
 32 observed characters for each eligible writer, then use the winner's longer
 context for the next character. Compare a fixed choice, checks every 16 or
@@ -2328,7 +2337,7 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-28 the toolbox links all **700 numbered reports**. The 155 recent records include replications,
+As of 2026-12-28 the toolbox links all **701 numbered reports**. The 156 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
@@ -2336,7 +2345,7 @@ used open tests and left the closed exam sealed.
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
 | Columns | 72 | [C17]–[C72] | Includes the earlier [C1]–[C16] baselines |
-| LLM fundamentals | 110 | [F22]–[F109] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
+| LLM fundamentals | 111 | [F22]–[F110] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 484 | [V482]–[V485] | Skips 00048 |
 
 A link under *Related* points to a variant, baseline, diagnostic or implementation in the same family. Some earlier
@@ -2563,6 +2572,7 @@ Run `./research check` after editing.
 [F107]: llm-fundamentals/00107-learning-routes/README.md
 [F108]: llm-fundamentals/00108-every-vote/README.md
 [F109]: llm-fundamentals/00109-long-absence/README.md
+[F110]: llm-fundamentals/00110-one-challenger/README.md
 
 [V1]: visual-motor-agent/00001-pixel-agent-and-babbling/README.md
 [V2]: visual-motor-agent/00002-acting-without-reward/README.md

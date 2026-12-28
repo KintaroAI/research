@@ -52,9 +52,13 @@ came from limited access during evaluation. Both old skills passed.
 [F109](llm-fundamentals/00109-long-absence/README.md) found
 that during a 65,536-passage absence all four runs lost four of
 six old probes despite improving ordinary stories. Holding the
-original choices fixed still lost skills. Check the four original
-predictors alongside one updated challenger.
-[Inspect the trajectories](/home/user/data/research/llm-fundamentals/exp_00109/001_absence/comparison.html).
+original choices fixed still lost skills.
+[F110](llm-fundamentals/00110-one-challenger/README.md) recovered
+the gain on new stories with one challenger. Sixteen displacements
+broke the 0.03 limit on respelled stories in one order.
+[Inspect displacements](/home/user/data/research/llm-fundamentals/exp_00110/comparison.html).
+Test one actual learner after 64 and a two-bit margin for changing
+the winner. [Training log](/home/user/data/research/llm-fundamentals/exp_00111/).
 
 [F108](llm-fundamentals/00108-every-vote/README.md) kept the
 same half of backup calls and let every call vote. Old stories

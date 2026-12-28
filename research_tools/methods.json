@@ -884,11 +884,12 @@
       "selective practice on text",
       "cross training and test access",
       "long story absence",
-      "fixed original winners"
+      "fixed original winners",
+      "one challenger"
     ],
-    "inputs": "F64 Winner checkpoints, two 562,176-weight Transformers with independent optimizer histories. Each row has one initial character and 128 targets. Raw losses are in nats. F102 uses the final F101 Tree children and earlier parent choices on 32-character training prefixes. F103 uses 65 symbols, 128-character contexts and 68,801-parameter writers. Its vocabulary and checkpoints differ from F102. F104 replays first-generation F103 assignments on both children. Each parent message is 48 values per position. F107 continues F101 children and optimizers with F102 tables. Select on the first 32 targets, score 96 and train the winner on all 128. F109 continues the same Table learners under Free and Table training for 65,536 new stories without rehearsal.",
-    "outputs": "Two sibling pairs. Use only the first 32 losses to choose a parent and a child. Compare the remaining 96 in bits per character before updating the winner on the entire excerpt. In F102 the selector returns two or four candidates and all weights remain frozen. F103 records each writer choice, text, actual next-character probabilities and masked judgments. F104 averages probabilities and evaluates a learned projection between blocks, with separate controls for training and removing a message. F107 crosses test availability and training, with same-count lagged openings, per-child practice and paired changes. F109 compares predictions on old passages with initial identities held fixed and with fresh competition.",
-    "evidence": "F101 found all eight shifted children beat their siblings on their own unseen continuations. Permuting assignments within a parent cost 0.17661 to 0.28251 bits per character. Exact twins specialized too. F102 Table 25 saved 37% of prefix forecasts and 17–20% of batch time. Mean loss stayed within 0.0013 of all four. F103 averaged two children at 2.84469 bits per character on real continuations. The four-child tree choosing one every character scored 2.88497. F104 competitive pairs gained 0.00312 over count-matched random assignments. Parent messages gained 0.00986 over unlinked training. F107 cut measured sequential training time by about 21% in both orders and beat lagged openings by 0.00970 and 0.01129 bits per character online. Both old probes passed. F109 improved ordinary stories and gained 0.455–0.467 bits per character on H. All four runs passed both tests at 256.",
+    "inputs": "F64 Winner checkpoints, two 562,176-weight Transformers with independent optimizer histories. Each row has one initial character and 128 targets. Raw losses are in nats. F102 uses the final F101 Tree children and earlier parent choices on 32-character training prefixes. F103 uses 65 symbols, 128-character contexts and 68,801-parameter writers. Its vocabulary and checkpoints differ from F102. F104 replays first-generation F103 assignments on both children. Each parent message is 48 values per position. F107 continues F101 children and optimizers with F102 tables. Select on the first 32 targets, score 96 and train the winner on all 128. F109 continues the same Table learners under Free and Table training for 65,536 new stories without rehearsal. F110 chooses a later challenger from the first 64 practice assignments.",
+    "outputs": "Two sibling pairs. Use only the first 32 losses to choose a parent and a child. Compare the remaining 96 in bits per character before updating the winner on the entire excerpt. In F102 the selector returns two or four candidates and all weights remain frozen. F103 records each writer choice, text, actual next-character probabilities and masked judgments. F104 averages probabilities and evaluates a learned projection between blocks, with separate controls for training and removing a message. F107 crosses test availability and training, with same-count lagged openings, per-child practice and paired changes. F109 compares predictions on old passages with initial identities held fixed and with fresh competition. F110 counts harmful and helpful displacements when archived versions compete against their originals.",
+    "evidence": "F101 found all eight shifted children beat their siblings on their own unseen continuations. Permuting assignments within a parent cost 0.17661 to 0.28251 bits per character. Exact twins specialized too. F102 Table 25 saved 37% of prefix forecasts and 17–20% of batch time. Mean loss stayed within 0.0013 of all four. F103 averaged two children at 2.84469 bits per character on real continuations. The four-child tree choosing one every character scored 2.88497. F104 competitive pairs gained 0.00312 over count-matched random assignments. Parent messages gained 0.00986 over unlinked training. F107 cut measured sequential training time by about 21% in both orders and beat lagged openings by 0.00970 and 0.01129 bits per character online. Both old probes passed. F109 improved ordinary stories and gained 0.455–0.467 bits per character on H. All four runs passed both tests at 256. F110 adding only the busiest challenger beat all four updated children alone by 0.00728 and 0.01444 bits per character on H.",
     "limits": "Split times and excerpt boundaries are supplied. F101 used one seed, two orders, interleaved practice and an artificial spelling rule. Its Tree stores six models, Flat four. Both score four candidates per decision. F102 measured batches of frozen predictors. It gives no training or single-stream speedup estimate. F103 uses one seed, seven nodes including three frozen ancestors and AI readers. Repeated versions compromised the initial prompt choice. Use the separate single-exposure matching task. F104 freezes assignments, uses the same seed and open prompts, and gives each reader one version per prompt. History splicing is a sensitivity test. F107 has one seed, interleaved ordinary and exchanged text and a sequential RTX 4090 implementation. F109 is a single absence of related stories in two orders on one seed.",
     "code": [
       "llm-fundamentals/dev/tree_text.py:prepare",
@@ -934,7 +935,10 @@
       "llm-fundamentals/dev/absence_train.py:tick",
       "llm-fundamentals/dev/absence_train.py:fit",
       "llm-fundamentals/dev/absence_score.py:probes",
-      "llm-fundamentals/dev/absence_text.py:build"
+      "llm-fundamentals/dev/absence_text.py:build",
+      "llm-fundamentals/dev/one_challenger.py:practice",
+      "llm-fundamentals/dev/one_challenger.py:contest",
+      "llm-fundamentals/dev/one_challenger.py:evaluate"
     ],
     "negative": {
       "F101": "The frozen hierarchy cost 0.01771 and 0.01208 over Flat. The gain over continuing two learners missed 0.03 in SG. The deeper split was withheld.",
@@ -942,14 +946,15 @@
       "F103": "All four children participated. Neither pair showed reciprocal specialization and the tree lost to continuing one small writer. Dense routing tables alone exceeded the large model in bytes.",
       "F104": "Dependency after training overstated the gain. Muting cost 0.11448 bits per character. Parent messages missed 0.01 over training without them and did not improve writing.",
       "F107": "Restricting test access cost 0.00478 and 0.00373 bits per character on Table learners. Stories accounted for 29/36 and 19/27 harmful displacements.",
-      "F109": "By 1,024 every run exceeded one or more limits. All failed four of six old probes at the end. Holding winners fixed still lost 0.70842 and 0.81778 on exchanged G after Table training."
+      "F109": "By 1,024 every run exceeded one or more limits. All failed four of six old probes at the end. Holding winners fixed still lost 0.70842 and 0.81778 on exchanged G after Table training.",
+      "F110": "All 16 displaced winners on 512 respelled stories in SG increased loss. The average rose by 0.03453, missing 0.03. All four children had still learned."
     },
     "related": {
       "copying-a-learner-under-conflict": "Decide when preserving the original is useful.",
       "training-the-best-predictor": "Compare the prefix winner with assignment after observing the entire excerpt. F107 retains the first 32 targets for competition and tests which predictors receive an update.",
       "weighting-forecasts-by-past-errors": "Compare a fixed route with updating the forecast probabilities as each character arrives."
     },
-    "next": "Keep the originals and admit one updated child. Check retention, specialization and the damage caused by displacing the originals."
+    "next": "Train only the busiest child after 64 and compare with the least practiced. Check the cost of admitting the child on old probes."
   },
   "restoring-a-saved-pair": {
     "aliases": [

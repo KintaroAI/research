@@ -619,3 +619,10 @@ showed loss on the original predictors even when we fixed the
 choice to the old winner. Conditional competition at every
 step was insufficient. Separate which versions are available
 to answer from which copies need to learn.
+
+## Test directing practice to one copy
+
+**28 December 2026.** [F110](llm-fundamentals/00110-one-challenger/README.md)
+retained the new story gain with a single challenger but missed
+one retention target. Test one actual learner after 64 decisions
+and check how much evidence to require for a change of winner.
