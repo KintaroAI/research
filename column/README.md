@@ -327,6 +327,7 @@ Pure CPU, PyTorch. ~5,000 steps/s for instantaneous and streaming.
 | [00084](00084-relative-messages/README.md) | Can temporal changes replace every lower label? | Complete · On a single-bit walk Change learned 32/32 relative rules with no direct lower feedback. Ordinary got 23, shuffled zero. A final sign exchange eliminated 8,192 upper errors. |
 | [00085](00085-transition-votes/README.md) | Can a lower cell learn from unreliable changes without accumulating mistakes? | Complete · At two flips frozen errors fell from 8,208 to 2,266 with direct transition fits. At four flips they fell from 8,476 to 6,134. Only one layout passed frozen transfer under multiple flips. |
 | [00086](00086-shared-pairs/README.md) | Can readers build a shared layer from scratch? | Complete · All 48 readers learned from scratch. Demand used eight shared senders in every layout. A different grouping tied on one. Direct used fewer calls and twice as many table entries. |
+| [00088](00088-transfer-pairs/README.md) | Which equally accurate grouping transfers? | Planned · Compare fixed C86 routes, selection from conflicts, old parity and direct votes on 1,152 nonlinear tasks. |
 
 ## Repository structure
 
