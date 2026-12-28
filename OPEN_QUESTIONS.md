@@ -154,8 +154,11 @@ does waiting for confirmation pay for the extra clean mistakes?
 
 [C79](column/00079-concurrent-messages/README.md) removed the
 supplied training transition. It took twice the updates to match
-the staged solution at 2,048 scenes. Can individual cells release
-their share of training as soon as their answers are reliable?
+the staged solution at 2,048 scenes. [C80](column/00080-local-readiness/README.md)
+used consistency on all four input patterns. Each of the 64
+cells stopped correctly. Upper learners started sooner, with
+more frozen reads. Can errors in upper predictions identify
+which lower rules to reopen without further lower supervision?
 
 [Learned connections protocol](REUSABLE_PREDICTORS.md#3-learned-connections)
 

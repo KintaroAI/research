@@ -1,6 +1,6 @@
 # Column
 
-Latest check (2026-12-28) · c/00079 · Complete. Training both layers from the start solved 19/32 paths at equal updates. After twice the updates all 32 passed and every one of 8,142 conflicts followed the donor.
+Latest check (2026-12-28) · c/00080 · Complete. All 64 lower cells stopped correctly on their own records. Transferring the schedule froze 23 incorrectly. Local stopping reduced late errors from 410 to nine at equal updates with 11.7% more pair evaluations.
 Self-organizing competitive categorization cell — a cortical minicolumn model.
 
 ## Repository Structure
@@ -19,7 +19,7 @@ make test               # legacy import smoke test only, see below
 ```
 
 The legacy `dev/Makefile` flattens its Python assertions into a comment.
-For C32 through C79 run `make test verify` in the experiment directory. The
+For C32 through C80 run `make test verify` in the experiment directory. The
 dedicated tests and archive checks run independently of the legacy recipe.
 
 ## Conventions

@@ -1,6 +1,6 @@
 # column
 
-**Current · 2026-12-28** · [c/00079](00079-concurrent-messages/README.md) · Complete. Training both layers from the start solved 19/32 paths at equal updates. After twice the updates all 32 passed and every one of 8,142 conflicts followed the donor.
+**Current · 2026-12-28** · [c/00080](00080-local-readiness/README.md) · Complete. All 64 lower cells stopped correctly on their own records. Transferring the schedule froze 23 incorrectly. Local stopping reduced late errors from 410 to nine at equal updates with 11.7% more pair evaluations.
 Self-organizing competitive categorization cell — a cortical minicolumn model.
 
 ## What
@@ -320,6 +320,7 @@ Pure CPU, PyTorch. ~5,000 steps/s for instantaneous and streaming.
 | [00077](00077-remembered-guesses/README.md) | Should a remembered guess count as evidence? | Complete · Guess kept all 337 early corrections on intact returns. On 26 accepted partial returns Guess made 99 errors, One 467 and relearning 167. Only one such case was fresh. |
 | [00078](00078-first-disagreement/README.md) | Can one distinguishing observation select an already learned pair? | Complete · One disagreement repaired all 16 wrong routes. Count caught up on event four. A false report displaced 16 correct routes. Requiring confirmation protected them at a cost of 16 extra mistakes on clean reports. |
 | [00079](00079-concurrent-messages/README.md) | Can both layers learn from the first scene? | Complete · Concurrent solved 19/32 paths at equal updates and 32/32 by equal exposure. Every miss in the first frozen test had a required input outside the shortlist. Both layers receive supervision. |
+| [00080](00080-local-readiness/README.md) | Can a lower cell decide when to stop learning? | Complete · Local readiness reached six stable paths earlier than fixed staging on all eight layouts. Late errors fell from 410 to nine at equal updates. Reusing another layout’s stop times gave 23 incorrect stops. |
 
 ## Repository structure
 

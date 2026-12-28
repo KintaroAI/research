@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>C80 · When to hand over two checks</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f3eb;color:#153837;font:15px/1.45 system-ui,sans-serif}
+main{max-width:1080px;margin:auto;padding:20px}header{padding:10px 0 16px}
+header small{letter-spacing:2px;color:#166753}small,label,th{font-size:12px;font-weight:650;color:#45605f}
+h1{font:normal clamp(32px,5vw,46px)/1.12 Georgia,serif;letter-spacing:-.025em;margin:8px 0 10px}
+h2{font-size:19px;margin:0 0 8px}p{color:#405a60;font-size:14px;max-width:100ch;margin:6px 0}
+section,article{min-width:0;background:white;border:1px solid #d4dfda;border-radius:12px;padding:16px}
+section,.grid{margin-bottom:14px}
+.grid,.controls{display:grid;gap:12px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.controls{grid-template-columns:1fr 1fr 2fr}
+select{display:block;width:100%;border:1px solid #bdd1ca;border-radius:6px;background:#fff;color:inherit;font-size:15px;padding:8px 5px}
+button{background:#e4eeea;border-radius:6px;border:0;font-size:14px;color:inherit;cursor:pointer;padding:6px}
+.chip{display:inline-block;background:#e5ebe8;margin:3px 2px;padding:3px 7px;border-radius:4px}
+.good,.picked{color:#0c5f4c;background:#d8f2e7}.bad{color:#94330a;background:#fde6d7}
+.chip,table,button{font-variant-numeric:tabular-nums}.scroll{overflow:auto}
+table{width:100%;border-collapse:collapse}td,th{padding:6px 7px;text-align:right;white-space:nowrap;border-top:1px solid #dce5e1}
+td:first-child,th:first-child{text-align:left}
+.hint{font-size:13px}#blocks{display:grid;grid-template-columns:repeat(16,minmax(0,1fr));gap:5px;margin:10px 0}
+#blocks button{height:102px;display:flex;flex-direction:column;gap:3px;align-items:center;justify-content:flex-end}
+#blocks button[aria-pressed=true]{background:#135d54;color:white}
+.bar{background:#dc9164;width:64%;min-height:2px;border-radius:2px;display:block}
+.big{font:normal 30px Georgia,serif}.label{font-size:13px;font-weight:600;display:block;margin-top:10px}
+@media(max-width:880px){#blocks{grid-template-columns:repeat(8,minmax(0,1fr))}main{padding:10px}section,article{padding:11px}.grid{grid-template-columns:1fr}
+.controls{grid-template-columns:repeat(2,minmax(0,1fr));align-items:end}label:last-child{grid-column:1/-1}td,th{padding:6px 4px}button{padding:3px;font-size:12px}}
+@media(max-width:390px){#blocks{gap:2px}#blocks button{font-size:11px}}
+</style>
+<main>
+<header><small>C80 · LEARNED CONNECTIONS</small>
+<h1>When to hand over two checks</h1>
+<p>When a lower cell stops learning, it keeps sending predictions. A randomly paired upper cell can start training on the next scene. Can each lower cell tell when it is ready?</p></header>
+<section>
+<div class="controls">
+<label>Layout<select id="seed"></select></label>
+<label>Schedule<select id="method"><option>Ready</option><option>Yoked</option><option>Staged</option><option>Concurrent</option></select></label>
+<label>Scenes completed<select id="scene"></select></label>
+</div>
+<p id="methodNote"></p>
+<strong>Upper test errors out of 4,096</strong>
+<div id="blocks"></div>
+<p class="hint">Select a bar to see the test before that revision. Inactive upper cells predict zero. The same 512 fresh scenes test all eight cells each time.</p>
+</section>
+<section>
+<h2 id="heading"></h2>
+<div class="scroll">
+<table><thead><tr><th>Lower</th><th>Stops at</th><th>Status</th><th>Errors / 512</th><th>Upper</th><th>Updates</th><th>Errors / 512</th><th>Path</th></tr></thead>
+<tbody id="receivers"></tbody></table>
+</div>
+<p class="hint">Rows pair training budgets. The upper cell still has to find its two useful inputs among 24 slots. A complete path needs the correct upper rule and both required lower rules. A mistaken stop freezes the wrong pair or votes.</p>
+</section>
+<section>
+<h2>Same 32,768 pair updates</h2>
+<div class="scroll"><table><thead><tr><th>Schedule</th><th>Scenes</th><th>Lower updates</th><th>Upper updates</th><th>Bad stops</th><th>Late errors</th><th>Final errors</th><th>Paths</th></tr></thead>
+<tbody id="totals"></tbody></table></div>
+<p class="hint">One receiver update uses two pair checks. Late errors cover the last 512 scenes. Final errors use 4,096 upper test answers. Sending frozen predictions costs one extra read each.</p>
+</section>
+</main>
+<script>
+const DATA=@DATA@;
+const el=id=>document.getElementById(id)
+const chip=(text,cls='')=>'<span class="chip '+cls+'">'+text+'</span>'
+const cells=items=>items.map(x=>'<td>'+x+'</td>').join('')
+const count=items=>items.filter(Boolean).length
+const sum=items=>items.reduce((a,b)=>a+b,0)
+for(const key of Object.keys(DATA))el('seed').add(new Option(key))
+for(let t=128;t<=2048;t+=128)el('scene').add(new Option(t))
+el('scene').value=512
+const notes={
+ Ready:'Stop after all four patterns have appeared, with at least 32 reports and no contradictions.',
+ Yoked:'Use another layout’s stop times for the same lower receiver numbers.',
+ Staged:'Switch all eight budgets after 1,024 scenes.',
+ Concurrent:'Both layers train every scene. The same update budget runs out after 1,024 scenes.'}
+function update(){
+ const d=DATA[el('seed').value],method=el('method').value
+ const stats=d.summary[method],stops=d.stops[method],end=stats.blocks.length*128
+ el('methodNote').textContent=notes[method]
+ for(const v of el('scene').options)v.disabled=+v.value>end
+ if(+el('scene').value>end)el('scene').value=end
+ const t=+el('scene').value,q=stats.blocks[t/128-1],bars=el('blocks')
+ bars.replaceChildren()
+ stats.blocks.forEach(w=>{
+   const b=document.createElement('button'),err=sum(w.upper)
+   b.setAttribute('aria-pressed',String(w.t===t))
+   b.setAttribute('aria-label',err+' errors at scene '+w.t)
+   b.innerHTML='<b>'+err+'</b><span class="bar" style="height:'+err/4096*72+'px"></span><span>'+w.t+'</span>'
+   b.onclick=()=>{el('scene').value=w.t;update()}
+   bars.appendChild(b)
+ })
+ el('heading').textContent='Scene '+t+' · '+count(q.paths)+' of 8 complete paths'
+ el('receivers').innerHTML=stops.map((v,j)=>{
+    const u=d.assignment[j],done=v&&v<=t,wrong=stats.incorrect[j]
+    const z=method==='Concurrent'?t:done?t-v:0
+    return '<tr>'+cells(['L'+(j+1),v??'—',done?chip(wrong?'Mistaken':'Frozen',wrong?'bad':'good'):'Learning',q.lower[j],'U'+(u+1),z,q.upper[u],q.paths[u]?chip('Complete','good'):'Incomplete'])+'</tr>'
+ }).join('')
+ el('totals').innerHTML=Object.entries(d.summary).map(([k,v])=>{
+   const w=v.blocks.at(-1)
+   return '<tr class="'+(k===method?'picked':'')+'">'+cells([k,w.t,v.lower.n,v.upper.n,count(v.incorrect),v.late.errors,sum(w.upper),count(w.paths)])+'</tr>'
+ }).join('')
+}
+for(const k of ['seed','method','scene'])el(k).oninput=update
+update()
+</script></html>

@@ -1014,11 +1014,13 @@
       "frozen switch",
       "informative disagreement",
       "concurrent messages",
-      "simultaneous layers"
+      "simultaneous layers",
+      "local readiness",
+      "freeing updates"
     ],
-    "inputs": "Train eight local cells on adjacent bit pairs. Freeze the winners. Mix their outputs with 16 distractors and train upper cells on XORs of two disjoint pairs. Both stages receive separate feedback. C76 partitions valid message vectors into two halves and enumerates every compatible input pair. C78 reads two frozen tables and the correctness of the submitted answer. C79 passes current lower predictions before either layer updates.",
-    "outputs": "Four-input parity predictions, learned input identities, acquisition timing, donor interventions and actual pair calls across both layers. C76 separates valid explanations on familiar inputs from selecting one for a new context. C78 measures immediate correction, renewed mistakes on familiar practice and false displacements. C79 separates tests at equal updates and equal scene counts.",
-    "evidence": "C74 solved 16 of 16 tasks on two layouts. Learned and true messages made zero mistakes per 8,192 predictions versus 4,024 resampled and 4,143 raw. Every one of 4,048 conflicting swaps followed the donor. C76 got all 16,384 held predictions right across four layouts with unique training support. Under ambiguity every cell learned both valid tables. C78 repaired all 16 wrong routes on one disagreement. Switch made 16 clean mistakes versus 64 for Count, which caught up on event four. C79 trained both layers from scene one and solved all 32 paths at 2,048 scenes. Both methods followed the donor on all 8,142 conflicts.",
+    "inputs": "Train eight local cells on adjacent bit pairs. Freeze the winners. Mix their outputs with 16 distractors and train upper cells on XORs of two disjoint pairs. Both stages receive separate feedback. C76 partitions valid message vectors into two halves and enumerates every compatible input pair. C78 reads two frozen tables and the correctness of the submitted answer. C79 passes current lower predictions before either layer updates. C80 freezes a lower leader on complete consistent coverage and at least 32 reports. Its budget starts a randomly assigned upper receiver.",
+    "outputs": "Four-input parity predictions, learned input identities, acquisition timing, donor interventions and actual pair calls across both layers. C76 separates valid explanations on familiar inputs from selecting one for a new context. C78 measures immediate correction, renewed mistakes on familiar practice and false displacements. C79 separates tests at equal updates and equal scene counts. C80 records wrong freezes, time to six complete paths and the extra projections.",
+    "evidence": "C74 solved 16 of 16 tasks on two layouts. Learned and true messages made zero mistakes per 8,192 predictions versus 4,024 resampled and 4,143 raw. Every one of 4,048 conflicting swaps followed the donor. C76 got all 16,384 held predictions right across four layouts with unique training support. Under ambiguity every cell learned both valid tables. C78 repaired all 16 wrong routes on one disagreement. Switch made 16 clean mistakes versus 64 for Count, which caught up on event four. C79 trained both layers from scene one and solved all 32 paths at 2,048 scenes. Both methods followed the donor on all 8,142 conflicts. C80 froze all 64 correctly versus 23 bad stops under matching schedules from other layouts. Six paths stabilized earlier than in Staged on every layout, with nine late errors versus 410.",
     "limits": "In C74 both stages and the type of intermediate feedback were supplied. The raw control had identical upper calls and fewer total calls. C76 holds out joint patterns. Every local input pattern and both layers’ tasks were practiced. C79 removes timing cues but supplies both local tasks.",
     "code": [
       "column/dev/frozen_messages.py:relations",
@@ -1038,18 +1040,23 @@
       "column/dev/concurrent_messages.py:step",
       "column/dev/concurrent_messages.py:simultaneous",
       "column/dev/concurrent_messages.py:inspect",
-      "column/dev/concurrent_messages.py:decide"
+      "column/dev/concurrent_messages.py:decide",
+      "column/dev/local_readiness.py:scene",
+      "column/dev/local_readiness.py:train",
+      "column/dev/local_readiness.py:ready_times",
+      "column/dev/local_readiness.py:decide"
     ],
     "negative": {
       "C74": "Upper training saw all 128 valid message vectors. Total training and forwarding cost 40,960 pair evaluations versus 16,384 for Raw.",
       "C76": "With two solutions identical on practice, transfer was 50%. Half the receivers missed every answer. Message swaps still moved all predictions on disagreements.",
       "C78": "One false first disagreement displaced all correct choices. Confirm protected them but added 16 clean errors. Both solutions already ranked in the top two.",
-      "C79": "At equal updates only 19 of 32 paths worked and 3,329 test answers failed. In every such case the upper learner lacked access to a required message."
+      "C79": "At equal updates only 19 of 32 paths worked and 3,329 test answers failed. In every such case the upper learner lacked access to a required message.",
+      "C80": "The full horizon needed 11.7% more pair evaluations than Staged at equal updates. There were 12,113 live upper errors versus 9,736 on 38,272 more answers. Clean local feedback only."
     },
     "related": {
       "slow-votes-and-fast-warnings": "Reuse the six-pair learner for both levels.",
       "choosing-what-to-pass-between-cells": "Distinguish information a trained receiver uses from information it could have learned to use."
     },
-    "next": "Can local readiness decide when to free updates for the next layer? Compare with an equally costly schedule independent of that layout."
+    "next": "After a change, can downstream mistakes identify which lower rule needs new training without supplying direct lower labels?"
   }
 }

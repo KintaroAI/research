@@ -870,6 +870,19 @@ Staged paid for 8,192 additional lower reads per layout. Both
 layers still received their own correctness reports.
 [Follow an input](/home/user/data/research/column/exp_00079/001_concurrent_messages/comparison.html).
 
+**Let each reliable cell give its updates to another cell** [C80].
+Every 128 scenes check for 32 or more reports, all four input
+patterns and no contradiction under a two-input rule. Freeze
+that reader, keep sending its answers and start an upper learner.
+All 64 stopped correctly. Reusing another layout’s schedule at
+the same total cost froze 23 incorrectly. Against switching all
+at 1,024, this reached six stable paths earlier on all eight layouts
+and cut late errors from 410 to nine. Both finished with 64 paths.
+The same number of updates cost 11.7% more pair evaluations over
+the full run. Early answers also increased total live mistakes.
+Use only for stationary tasks with reliable local reports.
+[Inspect each stop](/home/user/data/research/column/exp_00080/001_local_readiness/comparison.html).
+
 [Back to the problem list](#find-a-tool)
 
 ## Transformer fundamentals
@@ -2416,14 +2429,14 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-28 the toolbox links all **708 numbered reports**. The 163 recent records include replications,
+As of 2026-12-28 the toolbox links all **709 numbered reports**. The 164 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
 | Series | Reports | December 27–28 additions | Numbering |
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
-| Columns | 79 | [C17]–[C79] | Includes the earlier [C1]–[C16] baselines |
+| Columns | 80 | [C17]–[C80] | Includes the earlier [C1]–[C16] baselines |
 | LLM fundamentals | 111 | [F22]–[F110] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 484 | [V482]–[V485] | Skips 00048 |
 
@@ -2547,6 +2560,7 @@ Run `./research check` after editing.
 [C77]: column/00077-remembered-guesses/README.md
 [C78]: column/00078-first-disagreement/README.md
 [C79]: column/00079-concurrent-messages/README.md
+[C80]: column/00080-local-readiness/README.md
 
 [F1]: llm-fundamentals/00001-karpathy-gpt-local/README.md
 [F2]: llm-fundamentals/00002-llama2c-shakespeare/README.md

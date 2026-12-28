@@ -683,3 +683,11 @@ solved 32 paths when both layers trained from scene one, but
 only 19 at equal updates. Every error at the earlier frozen
 test came from missing inputs. Keep staged training as a cost
 control and try allocating updates using local readiness.
+
+## Use local readiness for stationary, fully supervised rules
+
+**28 December 2026.** [C80](column/00080-local-readiness/README.md)
+reached stable paths earlier on every layout. Moving stop times
+to another layout failed even with matching aggregate resources.
+Count the extra reads and mistakes from starting earlier. The next
+test should change a rule and withhold the lower correctness bit.

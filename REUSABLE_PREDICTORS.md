@@ -35,12 +35,13 @@ on intact returns. On 26 accepted partial returns mistakes fell from
 Test first-report errors before using it under noise.
 [Inspect the first correction](/home/user/data/research/column/exp_00077/001_remembered_guesses/comparison.html).
 
-[C79](column/00079-concurrent-messages/README.md) trained both
-layers at once. At equal updates it solved 19/32 paths versus
-32/32 for staged training. It matched that at twice the updates.
-Both layers still received feedback. Test whether lower cells
-can free updates for the upper layer when their answers stabilize.
-[Trace the missing inputs](/home/user/data/research/column/exp_00079/001_concurrent_messages/comparison.html).
+[C80](column/00080-local-readiness/README.md) let each
+lower cell with a reliable rule free its training budget for an
+upper cell. All 64 stopped correctly. At equal updates late errors
+fell from 410 to nine, with 11.7% more pair evaluations. Test
+whether mistakes above can identify a changed lower rule after
+direct lower feedback stops.
+[Inspect the handovers](/home/user/data/research/column/exp_00080/001_local_readiness/comparison.html).
 
 [C76](column/00076-held-messages/README.md) held out
 half the vectors. Unique pairs passed 16,384/16,384. With two
