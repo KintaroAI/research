@@ -845,3 +845,12 @@ made six successful replacements but the control caught up on
 five. Keep both as baselines and inspect where the second check
 goes. Three remaining failures got only one accepted check
 between them on their top pair in the last 256 scenes.
+
+## Use the fourth informative change as the discovery threshold
+
+**28 December 2026.** [C93](column/00093-ready-pairs/README.md)
+found all inputs and beat every reassignment of the same
+stopping times. Keep Direct as the stronger reference.
+All five missing keys occurred while sender practice was
+still running. Test whether unique rules can unlock earlier
+output practice.

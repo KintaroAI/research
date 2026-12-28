@@ -1,6 +1,6 @@
 # Column
 
-Latest check (2026-12-28) · c/00092 · Complete. Replacing a leader when another pair passed both margins made six immediate corrections. Only one lasted. On fresh four-flip layouts both methods missed 524 upper answers.
+Latest check (2026-12-28) · c/00093 · Complete. Waiting for all four informative inputs recovered 192/192 sets. Two layers solved 187 against 175 on a fixed clock. Direct solved 191 with zero frozen errors.
 Self-organizing competitive categorization cell — a cortical minicolumn model.
 
 ## Repository Structure
@@ -19,7 +19,7 @@ make test               # legacy import smoke test only, see below
 ```
 
 The legacy `dev/Makefile` flattens its Python assertions into a comment.
-For C32 through C92 run `make test verify` in the experiment directory. The
+For C32 through C93 run `make test verify` in the experiment directory. The
 dedicated tests and archive checks run independently of the legacy recipe.
 
 ## Conventions

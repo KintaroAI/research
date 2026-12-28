@@ -213,6 +213,9 @@ replaced parity senders with nonlinear two-bit functions.
 Demand grouped all 88 correctly located input sets and solved
 87/96. Can waiting for evidence of all four inputs close the
 gap within a fixed budget of 1,024 scenes?
+[C93](column/00093-ready-pairs/README.md) recovered all 192
+input sets. Five output gaps remained. Could readers use the
+first unique sender rules earlier to cover the rare entries?
 
 **Equally valid groupings.** [C86](column/00086-shared-pairs/README.md)
 learned both layers from only upper reports. On 8602 different

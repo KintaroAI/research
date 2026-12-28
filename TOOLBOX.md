@@ -1051,6 +1051,17 @@ forecast relied on an unseen entry's default. Only eight of
 twelve layouts passed. The XOR teaching assumption remains.
 [Inspect the first missing signal](/home/user/data/research/column/exp_00090/001_hidden_logic/comparison.html).
 
+**Wait for evidence about every input** [C93]. On a clean
+one-bit walk, announce when four distinct positions have changed
+the answer. Form groups when all readers have announced. All
+192 input sets were right. With the same 1,024 scenes, solved
+readers rose from 175 to 187. Reassigning the same waits lost
+on both groups. Frozen errors fell from 1,827 to 113. The eight
+late layouts made 1,218 more live mistakes. Five failures lacked
+one output key each. A direct table solved 191 with zero frozen
+errors. This assumes known input count and reliable changes.
+[Compare the waits](/home/user/data/research/column/exp_00093/001_ready_pairs/comparison.html).
+
 [Back to the problem list](#find-a-tool)
 
 ## Transformer fundamentals
@@ -2678,14 +2689,14 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-28 the toolbox links all **727 numbered reports**. The 182 recent records include replications,
+As of 2026-12-28 the toolbox links all **728 numbered reports**. The 183 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
 | Series | Reports | December 27–28 additions | Numbering |
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
-| Columns | 92 | [C17]–[C92] | Includes the earlier [C1]–[C16] baselines |
+| Columns | 93 | [C17]–[C93] | Includes the earlier [C1]–[C16] baselines |
 | LLM fundamentals | 117 | [F22]–[F116] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 484 | [V482]–[V485] | Skips 00048 |
 
@@ -2822,6 +2833,7 @@ Run `./research check` after editing.
 [C90]: column/00090-hidden-logic/README.md
 [C91]: column/00091-crossed-pairs/README.md
 [C92]: column/00092-ranked-stop/README.md
+[C93]: column/00093-ready-pairs/README.md
 
 [F1]: llm-fundamentals/00001-karpathy-gpt-local/README.md
 [F2]: llm-fundamentals/00002-llama2c-shakespeare/README.md

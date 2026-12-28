@@ -49,12 +49,12 @@ directing the second check to a promising pair with little
 evidence.
 [Inspect the replacements](/home/user/data/research/column/exp_00092/001_ranked_stop/comparison.html).
 
-[C90](column/00090-hidden-logic/README.md) made each
-sender detect a rare pattern. Demand found the unique grouping
-on all 88 correct sets of inputs and solved 87/96 tasks against
-24 for shuffled replies and 88 for Direct. Test waiting for all
-four informative positions within the same 1,024 scenes.
-[Inspect the failures](/home/user/data/research/column/exp_00090/001_hidden_logic/comparison.html).
+[C90](column/00090-hidden-logic/README.md) made grouping
+matter with nonlinear hidden rules. [C93](column/00093-ready-pairs/README.md)
+waited for four informative changes, finding 192/192 sets
+of inputs. Five readers missed an output example. Direct still
+led 191 to 187. Test releasing senders when their rule is unique.
+[Inspect the waits](/home/user/data/research/column/exp_00093/001_ready_pairs/comparison.html).
 
 [C86](column/00086-shared-pairs/README.md) learned both
 layers from scratch on one-bit walks. All 48 readers and every
