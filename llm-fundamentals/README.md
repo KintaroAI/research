@@ -279,6 +279,7 @@ pip install torch numpy
 | [00104-writing-together](./00104-writing-together/) | Complete | F103 seed 2701, six pairs through 32M training characters. Calibration closed most of the averaging gain. A frozen parent helped by 0.00986 bits per character against no link. One of 100 samples had an understandable thought. |
 | [00105-backup-patience](./00105-backup-patience/) | Complete | F98 forecasts, seed 2701, four offsets and twelve histories. Waiting for two failed checks cut backup interruptions from 226 to 32. Only 2/12 cases met both quality and cost limits. Backup use rose from 41.53% to 53.99%. |
 | [00106-earlier-checks](./00106-earlier-checks/) | Complete | F98 forecasts, seed 2701, twelve histories and four offsets. At 50% access on stream and visits, recent errors cut the wait from 24.80 to 20.81 targets. Spelling return loss was 2.18359 versus 2.18228 with fixed checks, 2.18615 with lagged errors and 2.16236 with periodic votes. Each schedule passed 8/12. |
+| [00108-every-vote](./00108-every-vote/) | Planned | Compare voting on every paid block with F106 checks and exact periodic votes. Bound the room for better timing separately in hindsight. |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 
