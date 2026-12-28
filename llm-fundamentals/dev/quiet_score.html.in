@@ -1,0 +1,49 @@
+<!doctype html><html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>F133 · When does the reader split?</title>
+<style>
+body{margin:auto;max-width:920px;padding:clamp(12px,4vw,44px);color:#193b3f;background:#f6f4ee;font:16px/1.5 system-ui}
+h1,h2{line-height:1.15;letter-spacing:-.035em}h1{font-size:clamp(29px,6vw,55px);margin:12px 0}
+small{font-weight:700;text-transform:uppercase;letter-spacing:.1em}
+section{margin:20px 0;border:1px solid #dcd9cf;border-radius:14px;background:white;padding:clamp(12px,3vw,24px)}
+select{font:inherit;padding:7px;background:white;color:inherit;border-radius:6px;margin:4px 0}
+header{display:flex;gap:8px;flex-wrap:wrap;justify-content:space-between;align-items:center}
+svg{width:100%;display:block;background:#f7f9f8}strong{color:#a74228}
+.row{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid #dedede;gap:4px;padding:8px 0;overflow-wrap:anywhere;font-size:clamp(13px,2vw,16px)}
+.note{font-size:14px;color:#42616a}button{border:none;font:inherit;text-align:left;background:none;color:#106266;text-decoration:underline;cursor:pointer;padding:0}
+</style>
+<small>Language · F133 · Detection only</small>
+<h1>When does the reader split?</h1>
+<p>Each reader trains on two streams from the same starting point. One stays with ordinary stories. The other gradually replaces stories with Shakespeare. We record when each rule would first add a second reader. Training continues with one throughout.</p>
+<section><header><h2>First alarms</h2><label>Rule &nbsp;<select id="rule"><option value="twice">Twice</option><option value="rolling">Rolling</option></select></label></header>
+<p id="note"></p><p id="totals"></p>
+<div class="row"><b>Trial</b><b>Ordinary</b><b>Gradual</b></div>
+<div id="rows"></div>
+<p class="note">Ordinary counts from the beginning. Gradual counts from the start of the mix. An earlier alarm is marked. Choose a trial to inspect.</p></section>
+<section>
+<header><h2>First 1,024 mixed passages</h2><label>Trial &nbsp;<select id="trial"></select></label></header>
+<p><b style="color:#177572">■ Shakespeare</b> &nbsp; <strong>■ Both parts difficult</strong></p>
+<svg viewBox="0 0 1024 136" id="plot" role="img" aria-label="Shakespeare passages above, difficult passages below"></svg>
+<p class="note">The vertical line marks passage 128. The lower row shows difficulty on both parts regardless of the selected alarm rule.</p>
+<p id="detail"></p><p id="plain" class="note"></p></section>
+<script>
+const src=@DATA@
+const el=id=>document.getElementById(id), rows=src.result.cases, ids=Array.from({length:12},(_,i)=>String(i).padStart(2,'0'))
+const fmt=x=>x.toLocaleString('en-US'), alarm=(t,base=0)=>t===null?'None':(t<=base?'Early at '+fmt(t):fmt(t-base))
+for (const id of ids)el('trial').add(new Option(id,id))
+function show(){
+ const k=el('rule').value, s=src.result.tests[k], id=el('trial').value
+ el('note').textContent=k==='twice'?'Twice looks for two examples in 128 with both parts unusually hard compared with the previous 256.':'Rolling compares 32 recent suffix losses to the previous 256. A higher recent average can trigger an alarm.'
+ el('totals').textContent=s.false.length+' of 12 ordinary streams triggered. '+s.early+' of 12 gradual arrivals were detected within 128 passages, '+s.by_eighth+' by the eighth Shakespeare example and '+s.by_block+' by the end of the first block.'
+ el('rows').innerHTML=ids.map(i=>'<div class="row"><button data-id="'+i+'">'+i+(i===id?' · shown':'')+'</button><span>'+alarm(rows[i+'-Plain'][k])+'</span><span>'+alarm(rows[i+'-Gradual'][k],4068)+'</span></div>').join('')
+ for(const b of el('rows').querySelectorAll('button'))b.onclick=()=>{el('trial').value=b.dataset.id;show()}
+ const r=rows[id+'-Gradual'],e=src.events[id+'-Gradual'],p=rows[id+'-Plain']
+ const mark=(a,y,c)=>a.filter(t=>t>4068&&t<=5092).map(t=>'<rect x="'+(t-4069)+'" y="'+y+'" width="3" height="44" fill="'+c+'"/>').join('')
+ el('plot').innerHTML=mark(e.early,14,'#177572')+mark(e.hard,78,'#a74228')+'<path d="M128 0V136" stroke="#223744" stroke-width="2"/>'
+ el('detail').textContent='Seed '+(2702+Number(id)%2)+'. First Shakespeare at '+(r.first-4068)+'. The first 128 passages contained '+r.early+' Shakespeare examples. '+(k==='twice'&&r.pair.length?'Triggering pair at '+r.pair.map(t=>t-4068).join(' and ')+' relative to mix start. '+r.true+' of the two were Shakespeare.':'First signal in gradual stream — '+alarm(r[k],4068)+'.')
+ el('plain').textContent='Ordinary stream · '+p.hard+' passages were difficult in both parts across 16,384. '+(p.pair.length?'Twice triggered on '+p.pair.map(fmt).join(' and ')+'.':'Twice stayed quiet.')
+}
+el('trial').onchange=show
+el('rule').onchange=show
+show()
+</script></html>
