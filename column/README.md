@@ -302,6 +302,7 @@ Pure CPU, PyTorch. ~5,000 steps/s for instantaneous and streaming.
 | [00059](00059-practice-timing/README.md) | Does an early lead survive a switch to random practice? | Complete · Early led Random by 660 and four correct pairs at 256, trailed by three and four at 4,096. Most early wins became shared successes. Early beat Late on final accuracy. Brier split. |
 | [00061](00061-noisy-links/README.md) | Does background correction protect weak inputs when rhythm decoys compete for four places? | Planned · Test discovery noise shared by each weakened input and its copy. |
 | [00063](00063-noisy-practice/README.md) | Do protected links help without clean practice before copies separate? | Planned · Extend C61 observation noise through 384 on four original and two new seeds. |
+| [00064](00064-waiting-pairs/README.md) | Can the longest-waiting challenger restore a lost leader? | Planned · Compare two schedules at two checks and replay three C63 losses from matched states. |
 
 ## Repository structure
 
