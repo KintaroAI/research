@@ -333,7 +333,7 @@ Pure CPU, PyTorch. ~5,000 steps/s for instantaneous and streaming.
 | [00090](00090-hidden-logic/README.md) | Can readers organize nonlinear senders from scratch? | Complete · Demand grouped all 88 correct input sets and solved 87/96 tasks from scratch, versus 24 with shuffled replies and 88 for Direct. The full test passed on 8/12 layouts. |
 | [00091](00091-crossed-pairs/README.md) | Can old readers compute the missing pair messages? | Complete · On the missing grouping, error fell from 36.59% to 10.42% versus an equal-cost control. All 70 compositions worked. Fixed priority often concealed them. |
 | [00092](00092-ranked-stop/README.md) | Can a supported input pair replace the current leader? | Complete · All six replacements were correct and one saved 506 final errors. The others helped only during training. No test improvement on four new layouts. |
-| [00096](00096-unfamiliar-messages/README.md) | Can the signals tell us which connections to add? | Planned |
+| [00096](00096-unfamiliar-messages/README.md) | Can the signals tell us which connections to add? | Under review |
 
 ## Repository structure
 
