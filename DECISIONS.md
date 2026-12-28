@@ -794,3 +794,11 @@ reduced error on unseen rows from 24.12% to 17.76% after eight
 reports. Protect both solutions when the cost is justified.
 A perfect practice fit can still hide a missing representation.
 Test a third pairing by reusing frozen computations.
+
+## Require evidence for both inputs and their rule before freezing
+
+**28 December 2026.** [C89](column/00089-margin-stop/README.md)
+stopped 188 cells correctly, despite errors on many of their
+lessons. Preserve the two margins as a comparison. Do not
+interpret stopping as fixing a wrong leader. Both new four-flip
+layouts failed transfer. Test the other table already present.

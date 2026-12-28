@@ -39,10 +39,13 @@ Test first-report errors before using it under noise.
 previously trained upper readers and no lower labels. With
 four bits changing, skipping disagreements between the two
 readers recovered 47/48 lower rules against 18 with all reports
-and four with matched random withholding. The old stopping rule
-identified none. Compare against the closest competing rule
-before freezing.
-[Inspect the lessons](/home/user/data/research/column/exp_00087/001_agreeing_readers/comparison.html).
+and four with matched random withholding.
+[C89](column/00089-margin-stop/README.md) then
+checked leads over both rival inputs and rival functions.
+All 188 early stops were correct. Four unfinished cells had
+the right table but a different leading pair. Test whether a
+qualified alternative can take over without false freezes.
+[Inspect the margins](/home/user/data/research/column/exp_00089/001_margin_stop/comparison.html).
 
 [C86](column/00086-shared-pairs/README.md) learned both
 layers from scratch on one-bit walks. All 48 readers and every

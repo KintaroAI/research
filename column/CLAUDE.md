@@ -1,6 +1,6 @@
 # Column
 
-Latest check (2026-12-28) · c/00088 · Complete. After eight reports choosing between two frozen groupings reduced held error from 24.12% to 17.76%. When neither fit, every strict choice hurt.
+Latest check (2026-12-28) · c/00089 · Complete. Two margins stopped 188/192 cells without a wrong freeze. Reassigning the same times froze 26 errors. The other four cells retained correct votes but used the wrong inputs.
 Self-organizing competitive categorization cell — a cortical minicolumn model.
 
 ## Repository Structure
@@ -19,7 +19,7 @@ make test               # legacy import smoke test only, see below
 ```
 
 The legacy `dev/Makefile` flattens its Python assertions into a comment.
-For C32 through C88 run `make test verify` in the experiment directory. The
+For C32 through C89 run `make test verify` in the experiment directory. The
 dedicated tests and archive checks run independently of the legacy recipe.
 
 ## Conventions

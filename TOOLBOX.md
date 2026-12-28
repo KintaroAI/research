@@ -971,6 +971,18 @@ passed the old zero-contradiction check under either noisy
 condition. One correct table lost to a more experienced rival.
 [Inspect the surviving evidence](/home/user/data/research/column/exp_00087/001_agreeing_readers/comparison.html).
 
+**Check the input choice and the function separately** [C89].
+Every 128 scenes, require complete coverage and 32 accepted
+checks. The best fit must beat the next by four errors. Require
+the leader to use the top two inputs, with second at least four
+coincident changes above third. Freeze that cell. All 188 stops
+were correct across 192 cases. Reassigning the same times froze
+26 wrong rules. This saved 19–23% of all pair evaluations with
+identical final forecasts to continuing. Four cells kept the
+wrong leader and both fresh four-flip layouts missed transfer.
+These thresholds have no general statistical guarantee.
+[Inspect the two margins](/home/user/data/research/column/exp_00089/001_margin_stop/comparison.html).
+
 ### Sharing computations by counting requests
 
 **Ask which pairs other readers could reuse** [C86]. Start both
@@ -2598,14 +2610,14 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-28 the toolbox links all **721 numbered reports**. The 176 recent records include replications,
+As of 2026-12-28 the toolbox links all **722 numbered reports**. The 177 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
 | Series | Reports | December 27–28 additions | Numbering |
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
-| Columns | 88 | [C17]–[C88] | Includes the earlier [C1]–[C16] baselines |
+| Columns | 89 | [C17]–[C89] | Includes the earlier [C1]–[C16] baselines |
 | LLM fundamentals | 115 | [F22]–[F114] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 484 | [V482]–[V485] | Skips 00048 |
 
@@ -2738,6 +2750,7 @@ Run `./research check` after editing.
 [C86]: column/00086-shared-pairs/README.md
 [C87]: column/00087-agreeing-readers/README.md
 [C88]: column/00088-transfer-pairs/README.md
+[C89]: column/00089-margin-stop/README.md
 
 [F1]: llm-fundamentals/00001-karpathy-gpt-local/README.md
 [F2]: llm-fundamentals/00002-llama2c-shakespeare/README.md

@@ -14,7 +14,7 @@ There are four topics. Each is a directory with its own `README.md` (overview, c
 |---|---|---|---|
 | `visual-motor-agent/` | One universal next-token model (pixels, body, moves) living one life and learning online; C++/CUDA model, Python worlds, small PyTorch models beside it | **Active** since 2026-10-23 | vm-00485 (2026-12-27). Failed precision checks on the rescaled observations. In diagnostics both devices chose Original on every cursor clip, losing all exact layouts. |
 | `thalamus-sorter/` | Topographic maps from temporal correlation; clusters wired to columns, a feedback loop, a forage benchmark | Complete · 2026-12-27 | 34 through ts-00035. Selecting the stronger match solved all clean trials. Refusal stopped 38 visible errors but declined 1,178 valid forecasts. |
-| `column/` | A soft winner-take-all cell with Hebbian learning and no backprop (a cortical minicolumn model) | Complete · 2026-12-28 | 88 through c/00088. After eight reports choosing between two frozen groupings reduced held error from 24.12% to 17.76%. When neither fit, every strict choice hurt. |
+| `column/` | A soft winner-take-all cell with Hebbian learning and no backprop (a cortical minicolumn model) | Complete · 2026-12-28 | 89 through c/00089. Two margins stopped 188/192 cells without a wrong freeze. Reassigning the same times froze 26 errors. The other four cells retained correct votes but used the wrong inputs. |
 | `llm-fundamentals/` | GPT-2 training in raw CUDA/C: banded sparsity, grokking, sequential evaluation, fact memorization | Complete · 2026-12-28 | 115 through F00114. Committing at 256 to 1 odds saved 26.65% and 26.72% of cached targets. Old respelled stories lost 0.10396 and 0.09762 against the original. |
 
 ### Current focus (2026-12-28)

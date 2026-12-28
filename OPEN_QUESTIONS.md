@@ -190,8 +190,10 @@ fit differences directly. It recovered 27/32 rules at two flips
 and 15 at four. [C87](column/00087-agreeing-readers/README.md)
 withheld disagreements. With four flips it recovered 47/48
 rules, against four with matched random withholding. None
-passed the final readiness test. Can comparisons between
-competing rules replace a zero-error stopping criterion?
+passed the final readiness test. [C89](column/00089-margin-stop/README.md)
+stopped 188/192 cells with no wrong freezes. The other four
+cells kept a wrong leader. Can a well-supported table on the
+two highest-ranked inputs safely replace that leader?
 
 [Learned connections protocol](REUSABLE_PREDICTORS.md#3-learned-connections)
 
