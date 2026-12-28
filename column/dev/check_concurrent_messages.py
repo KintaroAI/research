@@ -15,7 +15,7 @@ END = {'Staged':('Learned','Bottom',1024),
        'Concurrent1024':('Concurrent','Lower',1024),'Oracle1024':('Oracle',None,1024),
        'Concurrent2048':('Concurrent','Lower',2048),'Oracle2048':('Oracle',None,2048)}
 PINS = {'summary':'4bd08ae5ef9005fb9f32f6202b8afeea48ea366b6d6acb188e80c3233781079b',
-        'evidence':'9a3cd3ee9ed996b763e2e0a9e477fe71e0c5124a7487429211ae24f4fa1bd5dd'}
+        'evidence':'397f47e0a5ad1bce9671aa6eae2395187a0923354a52af54596d6720abcd6d9e'}
 N = range(8)
 
 

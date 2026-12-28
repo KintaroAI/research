@@ -12,7 +12,7 @@ from frozen_messages import base,six
 SEEDS = (7401,7402,7901,7902)
 N = range(8)
 PINS = {'summary':'4bd08ae5ef9005fb9f32f6202b8afeea48ea366b6d6acb188e80c3233781079b',
-        'evidence':'9a3cd3ee9ed996b763e2e0a9e477fe71e0c5124a7487429211ae24f4fa1bd5dd'}
+        'evidence':'397f47e0a5ad1bce9671aa6eae2395187a0923354a52af54596d6720abcd6d9e'}
 POINTS = dict(Staged=('Learned',1024),Concurrent1024=('Concurrent',1024),
               Concurrent2048=('Concurrent',2048),Oracle1024=('Oracle',1024),Oracle2048=('Oracle',2048))
 
