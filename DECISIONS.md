@@ -955,3 +955,12 @@ recovered 960/960 on independent scenes with dual support and
 old-answer validation. Keep the cost of validation visible.
 Declining more ambiguous connections could worsen prediction
 even as precision improved. Require both measures on walks.
+
+## Compare across practice budgets before choosing a stopping point
+
+**28 December 2026.** [C103](column/00103-wait-for-evidence/README.md)
+erased the known deadline error. The only fresh sender needing
+the extension would have guessed right. Local made fewer live
+mistakes everywhere. The frozen advantage at 640 failed to
+repeat. Keep Direct and measure how much time is lost when
+one reader delays the whole group.

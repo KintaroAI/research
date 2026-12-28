@@ -266,6 +266,11 @@ A deadline forced a single unresolved sender, causing every
 remaining error. Does continuing only when tied improve other
 layouts too? Can local release beat locally starting Direct
 at more than one checkpoint?
+[C103](column/00103-wait-for-evidence/README.md) found an advantage
+at 768 and 896 on 192 fresh layouts. The original advantage
+at 640 failed to repeat. Can a temporary direct table reduce
+live errors enough to pay for the delay? What if an upper
+answer can hide a lower change?
 
 **Equally valid groupings.** [C86](column/00086-shared-pairs/README.md)
 learned both layers from only upper reports. On 8602 different

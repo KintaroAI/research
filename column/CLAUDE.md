@@ -1,6 +1,6 @@
 # Column
 
-Latest check (2026-12-28) · c/00102 · Complete. When two tasks both offered duplicate evidence, also requiring the old answer raised recovery from 457/960 to 960/960 and reduced held error from 11.51% to 6.67%. Walks remained ambiguous.
+Latest check (2026-12-28) · c/00103 · Complete. Waiting resolved a known forced tie. On 192 fresh layouts only one sender needed extra time and its guess was right. The lead over local Direct at 640 failed to repeat.
 Self-organizing competitive categorization cell — a cortical minicolumn model.
 
 ## Repository Structure
@@ -19,7 +19,7 @@ make test               # legacy import smoke test only, see below
 ```
 
 The legacy `dev/Makefile` flattens its Python assertions into a comment.
-For C32 through C102 run `make test verify` in the experiment directory. The
+For C32 through C103 run `make test verify` in the experiment directory. The
 dedicated tests and archive checks run independently of the legacy recipe.
 
 ## Conventions

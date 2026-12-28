@@ -35,13 +35,14 @@ new rules in mixed changes. Test keeping the starting pair
 for practice fixed after false recall.
 [Inspect remembered rules](/home/user/data/research/column/exp_00100/001_rule_return/comparison.html).
 
-[C101](column/00101-unique-rule/README.md) released the
-first unique lower rule after discovery, closing all five
-[C93](column/00093-ready-pairs/README.md) gaps. A single
-forced tie caused every remaining test error. Let unresolved
-senders continue. A direct learner starting locally already
-made zero final errors and fewer live mistakes on all layouts.
-[Inspect the deadlines](/home/user/data/research/column/exp_00101/001_unique_rule/comparison.html).
+[C103](column/00103-wait-for-evidence/README.md) removed
+[C101's forced tie](column/00101-unique-rule/README.md).
+The frozen advantage over locally starting Direct held at
+768 and 896 on fresh layouts but failed at 640. Local made
+fewer live errors on all 192. Try serving direct predictions
+while waiting. Test teaching when an upper answer can mask
+a change in the lower rule.
+[Inspect the waits](/home/user/data/research/column/exp_00103/001_wait_for_evidence/comparison.html).
 
 [C94](column/00094-asking-once/README.md) found that asking
 by disagreement hurt when all routes lacked the distinction.

@@ -1179,6 +1179,16 @@ on every layout. The layered system beat it on both frozen
 measures only at scene 640.
 [Follow practice and release](/home/user/data/research/column/exp_00101/001_unique_rule/comparison.html).
 
+**Keep waiting on a tie only when the delay is justified**
+[C103]. Thirteen more lessons removed all 251 known errors.
+Only one of 1,536 fresh senders needed the extension. Its guess
+was right, so waiting cost 45 live errors for equal final
+performance. The comparison with locally starting Direct at
+640 failed in one fresh group. At 768 and 896, Wait led on
+both frozen measures in both groups. Local still made fewer
+live mistakes on all 192 layouts, 112,262 versus 214,732.
+[Find the slow layout](/home/user/data/research/column/exp_00103/001_wait_for_evidence/comparison.html).
+
 [Back to the problem list](#find-a-tool)
 
 ## Transformer fundamentals
@@ -2851,14 +2861,14 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-28 the toolbox links all **741 numbered reports**. The 196 recent records include replications,
+As of 2026-12-28 the toolbox links all **742 numbered reports**. The 197 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
 | Series | Reports | December 27–28 additions | Numbering |
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
-| Columns | 102 | [C17]–[C102] | Includes the earlier [C1]–[C16] baselines |
+| Columns | 103 | [C17]–[C103] | Includes the earlier [C1]–[C16] baselines |
 | LLM fundamentals | 121 | [F22]–[F120] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 484 | [V482]–[V485] | Skips 00048 |
 
@@ -3005,6 +3015,7 @@ Run `./research check` after editing.
 [C100]: column/00100-rule-return/README.md
 [C101]: column/00101-unique-rule/README.md
 [C102]: column/00102-rival-messages/README.md
+[C103]: column/00103-wait-for-evidence/README.md
 
 [F1]: llm-fundamentals/00001-karpathy-gpt-local/README.md
 [F2]: llm-fundamentals/00002-llama2c-shakespeare/README.md
