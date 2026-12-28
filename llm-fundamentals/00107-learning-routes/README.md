@@ -1,0 +1,12 @@
+# F00107 · Can a cheap selector assign practice?
+
+**In progress · 27 December 2026** · [Plan](../tasks/00095-learning-routes.md) · [Reproduce](Makefile)
+
+Continue learning from [F101](../00101-frozen-tree/README.md)'s four children
+with the selector from [F102](../00102-flexible-routing/README.md) fixed.
+We expect opening on uncertain excerpts to save prefix forecasts while keeping
+quality within 0.03 bits per character of full competition in both orders.
+Delay openings by one excerpt to test their timing. Cross both evaluation
+routes with each set of weights to separate missed access from the effects
+of different practice. Score new paired passages and both original skills
+at six checkpoints over 4,096 updates.
