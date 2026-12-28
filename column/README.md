@@ -319,6 +319,7 @@ Pure CPU, PyTorch. ~5,000 steps/s for instantaneous and streaming.
 | [00076](00076-held-messages/README.md) | Can the upper layer use unseen message vectors? | Complete · Holding out half the joint message vectors gave 100% transfer when one pair explained practice. Two explanations tied on every practice example. All cells learned both, and transfer fell to 50%. |
 | [00077](00077-remembered-guesses/README.md) | Should a remembered guess count as evidence? | Complete · Guess kept all 337 early corrections on intact returns. On 26 accepted partial returns Guess made 99 errors, One 467 and relearning 167. Only one such case was fresh. |
 | [00079](00079-concurrent-messages/README.md) | Can both layers learn from the first scene? | Planned · Compare concurrent and staged learning using matched updates and matched scenes, then swap messages. |
+| [00080](00080-local-readiness/README.md) | Can a lower cell decide when to stop learning? | Planned · Freeze consistent leaders separately, pass each update budget to a randomly paired upper learner and compare donor timing. |
 
 ## Repository structure
 
