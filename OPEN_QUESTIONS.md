@@ -284,6 +284,11 @@ at 768 and 896 on 192 fresh layouts. The original advantage
 at 640 failed to repeat. Can a temporary direct table reduce
 live errors enough to pay for the delay? What if an upper
 answer can hide a lower change?
+[C105](column/00105-visible-changes/README.md) learned where
+silence is reliable. All 3,162 accepted silent lessons were
+valid. Ten rules remained tied and wrong. Can a small memory
+per partner context recover missed evidence at less cost than
+direct prediction?
 
 **Equally valid groupings.** [C86](column/00086-shared-pairs/README.md)
 learned both layers from only upper reports. On 8602 different

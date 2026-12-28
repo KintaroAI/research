@@ -1199,6 +1199,18 @@ both frozen measures in both groups. Local still made fewer
 live mistakes on all 192 layouts, 112,262 versus 214,732.
 [Find the slow layout](/home/user/data/research/column/exp_00103/001_wait_for_evidence/comparison.html).
 
+**Learn when an unchanged answer is informative** [C105].
+With one input changing, an upper gate can hide changes to
+a lower rule. Track the four patterns of the other pair's
+inputs. A response to our own change proves the reader can
+distinguish our outputs under that pattern. Only then trust
+future silence in that context. All 3,162 silent lessons were
+valid. Recovered 374/384 lower rules versus 325 trusting all
+silence and 349 at random with matched counts. Grouping was
+supplied. Excluding lower XOR removed the clear advantage.
+Direct made 25 test errors against 1,050 with two layers.
+[Trace the enabling inputs](/home/user/data/research/column/exp_00105/001_visible_changes/comparison.html).
+
 [Back to the problem list](#find-a-tool)
 
 ## Transformer fundamentals
@@ -2906,14 +2918,14 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-28 the toolbox links all **745 numbered reports**. The 200 recent records include replications,
+As of 2026-12-28 the toolbox links all **746 numbered reports**. The 201 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
 | Series | Reports | December 27–28 additions | Numbering |
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
-| Columns | 104 | [C17]–[C104] | Includes the earlier [C1]–[C16] baselines |
+| Columns | 105 | [C17]–[C105] | Includes the earlier [C1]–[C16] baselines |
 | LLM fundamentals | 123 | [F22]–[F122] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 484 | [V482]–[V485] | Skips 00048 |
 
@@ -3062,6 +3074,7 @@ Run `./research check` after editing.
 [C102]: column/00102-rival-messages/README.md
 [C103]: column/00103-wait-for-evidence/README.md
 [C104]: column/00104-fixed-start/README.md
+[C105]: column/00105-visible-changes/README.md
 
 [F1]: llm-fundamentals/00001-karpathy-gpt-local/README.md
 [F2]: llm-fundamentals/00002-llama2c-shakespeare/README.md

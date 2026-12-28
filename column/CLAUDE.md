@@ -1,6 +1,6 @@
 # Column
 
-Latest check (2026-12-28) · c/00104 · Complete. Relearning earlier cost 1,012–1,504 additional errors with the starting inputs fixed. Repeating on a fresh walk saved 1,048–1,716. Neither timing policy generalized.
+Latest check (2026-12-28) · c/00105 · Complete. Learning which partner inputs reveal a change accepted 3,162 silent lessons without an error. Recovered 374/384 lower rules. Direct lookup still made far fewer test errors, with true grouping supplied.
 Self-organizing competitive categorization cell — a cortical minicolumn model.
 
 ## Repository Structure
@@ -19,7 +19,7 @@ make test               # legacy import smoke test only, see below
 ```
 
 The legacy `dev/Makefile` flattens its Python assertions into a comment.
-For C32 through C104 run `make test verify` in the experiment directory. The
+For C32 through C105 run `make test verify` in the experiment directory. The
 dedicated tests and archive checks run independently of the legacy recipe.
 
 ## Conventions

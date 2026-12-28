@@ -1,6 +1,6 @@
 # column
 
-**Current · 2026-12-28** · [c/00104](00104-fixed-start/README.md) · Complete. Relearning earlier cost 1,012–1,504 additional errors with the starting inputs fixed. Repeating on a fresh walk saved 1,048–1,716. Neither timing policy generalized.
+**Current · 2026-12-28** · [c/00105](00105-visible-changes/README.md) · Complete. Learning which partner inputs reveal a change accepted 3,162 silent lessons without an error. Recovered 374/384 lower rules. Direct lookup still made far fewer test errors, with true grouping supplied.
 Self-organizing competitive categorization cell — a cortical minicolumn model.
 
 ## What
@@ -345,6 +345,7 @@ Pure CPU, PyTorch. ~5,000 steps/s for instantaneous and streaming.
 | [00102](00102-rival-messages/README.md) | Can the old answer identify whose messages are useful? | Complete · The joint check recovered 960/960 at equal search cost. Across all readers refusing ambiguity prevented 256 wrong additions but increased error from 11.25% to 11.40%. |
 | [00103](00103-wait-for-evidence/README.md) | Should a tied sender keep learning? | Complete · At 768 and 896 scenes both fresh groups favored Wait on frozen tests. Local made fewer live errors on all 192. Extra time cost 45 live errors with no final benefit on fresh cases. |
 | [00104](00104-fixed-start/README.md) | Did the starting inputs or the start time change relearning? | Complete · The effect of when practice began reversed on a fresh walk. Changing decisions for both senders also altered their feedback. No recommendation on practice timing. |
+| [00105](00105-visible-changes/README.md) | When does silence teach a lower rule? | Complete · Using partner visibility beat trusting every silence and matched random checks. Direct solved 383 readers versus 358. True pairs supplied. Ruling out XOR removed the clear advantage. |
 
 ## Repository structure
 

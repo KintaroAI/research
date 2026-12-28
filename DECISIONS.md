@@ -991,3 +991,11 @@ cheaply and slightly better. Winner also passed and needs
 no reference distribution for practice assignments. Test
 whether a temporary snapshot can recognize when to join and
 measure which groups need to become private.
+
+## Require evidence that a silent reader could have responded
+
+**28 December 2026.** [C105](column/00105-visible-changes/README.md)
+accepted only trustworthy silent lessons with four context
+bits per sender. Direct prediction still led on live and
+held errors. Price the last observation per context before
+removing the supplied grouping.

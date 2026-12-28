@@ -37,14 +37,13 @@ Keep the memory and compare release on distinct evidence
 across walks before choosing a delay.
 [Compare practice histories](/home/user/data/research/column/exp_00104/001_fixed_start/comparison.html).
 
-[C103](column/00103-wait-for-evidence/README.md) removed
-[C101's forced tie](column/00101-unique-rule/README.md).
-The frozen advantage over locally starting Direct held at
-768 and 896 on fresh layouts but failed at 640. Local made
-fewer live errors on all 192. Try serving direct predictions
-while waiting. Test teaching when an upper answer can mask
-a change in the lower rule.
-[Inspect the waits](/home/user/data/research/column/exp_00103/001_wait_for_evidence/comparison.html).
+[C105](column/00105-visible-changes/README.md) extended
+[C103](column/00103-wait-for-evidence/README.md) to upper
+gates that can hide a lower change, with grouping supplied.
+All 3,162 accepted silent lessons were valid. Direct lookup
+made only 25 errors versus 1,050. Test a small memory of
+the last observation per partner context.
+[Inspect the lessons](/home/user/data/research/column/exp_00105/001_visible_changes/comparison.html).
 
 [C94](column/00094-asking-once/README.md) found that asking
 by disagreement hurt when all routes lacked the distinction.
