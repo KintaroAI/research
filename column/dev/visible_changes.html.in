@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>C105 · When does silence teach?</title>
+<style>
+:root{color-scheme:light;--ink:#102f39;--muted:#456372;--line:#cddfdb;--accent:#026860;--paper:#f4f6ef;--error:#993610}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.48 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1160px;margin:auto;padding:30px 24px}
+h1,h2{font-family:Georgia,serif;font-weight:400;line-height:1.12;margin:8px 0 14px}
+h1{font-size:clamp(34px,6vw,52px)}h2{font-size:27px}h3{font-size:16px;margin:14px 0 7px}
+header{max-width:816px;margin:0 0 24px}
+header strong{font-size:12px;font-weight:750;letter-spacing:.11em;text-transform:uppercase;color:var(--accent)}
+p{margin:9px 0;color:var(--muted)}
+article{background:white;padding:21px;border:1px solid var(--line);border-radius:14px;min-width:0}
+article>:first-child{margin-top:0}article>:last-child{margin-bottom:0}
+.grid{display:grid;grid-template-columns:1.65fr 1fr;gap:16px;margin-bottom:16px}
+.controls{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin:9px 0 12px}
+label{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:640;min-width:0}
+select,button{font:inherit;font-size:14px;border:1px solid #9db8b4;padding:7px 10px;border-radius:7px;color:var(--ink);background:white;cursor:pointer}
+button{color:var(--accent);font-weight:650}button:hover,button[aria-pressed=true]{color:white;background:var(--accent)}
+button:disabled{color:var(--muted);opacity:.5;pointer-events:none}
+.scroll{overflow:auto}table{border-collapse:collapse;width:100%;text-align:right;font-size:14px;white-space:nowrap}
+td,th{padding:7px 8px;border-bottom:1px solid #dce7e6}
+th{color:var(--muted);font-size:12px;font-weight:650}th:first-child,td:first-child{text-align:left}
+tr.mark{background:#ddf5ec;font-weight:680}.bad,.bad td{background:#fff2e9;color:var(--error)}
+.note{background:#f0f6f4;border-radius:8px;padding:12px;margin-top:14px}
+.counts{font:36px Georgia,serif;color:var(--accent);margin-top:10px}
+.states{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin:9px 0}
+.state{border-radius:7px;padding:10px 0;text-align:center;background:#e9edee;font-size:12px}
+.state b{font-size:19px;display:block}.open{background:#f6edcb}.seen{background:#dcf4eb;color:var(--accent)}
+.small{font-size:13px}.buttons{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0}
+.track{max-height:460px;overflow:auto}thead th{position:sticky;top:0;background:white}
+.output{font-family:ui-monospace,monospace;letter-spacing:.065em}
+#trace{scroll-margin-top:14px}
+@media(max-width:940px){.grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:570px){main{padding:18px 10px}article{padding:14px}td,th{padding:6px}button{font-size:13px}}
+</style></head><body><main>
+<header><strong>C105 · Learning through an upper gate</strong>
+<h1>When does silence teach?</h1>
+<p>One raw bit changes per step. An upper answer can stay still even when its sender changes.
+If that reader responded once with the other pair at 01, what can a later silence at 01 tell us?</p></header>
+<div class="grid">
+<article><h2>Compare the same walks</h2>
+<div class="controls">
+<label>Layouts<select id="group"><option value="fresh">24 new walks</option><option value="reused">24 walks from C101</option></select></label>
+<label>Teaching through<select id="lesson"></select></label>
+<label>Output through<select id="scene"></select></label></div>
+<p class="small">192 senders · 192 readers · 98,304 unseen test answers per method</p>
+<div class="scroll"><table><thead><tr><th>Method</th><th>Right</th><th>Unique</th><th>False</th><th>Solved</th><th>Errors</th><th>Live</th></tr></thead><tbody id="summary"></tbody></table></div>
+<p class="small">Right counts correct sender rules up to sign. Unique counts correct rules alone at zero disagreements. False counts mistaken silent lessons. Solved requires all entries visited and every assignment correct. Errors are frozen test mistakes. Live counts mistakes during practice.</p>
+<p class="small">Output always uses rules frozen at 512. The two selectors change separate measurements. Offset and Draw average three fits each.</p></article>
+<article><h2>What the gate hid</h2>
+<div class="counts" id="headline"></div>
+<p id="masked"></p>
+<div class="note" id="budget"></div>
+<h3>Compare the alternatives</h3>
+<p>All trusts every unchanged answer. Flips skips silence. Known also excludes lower XOR. Visible checks the exact partner pattern. Offset checks a different pattern. Draw keeps the same number of silent lessons at random after the first positive lesson.</p>
+<p>Direct reads four raw bits from scene one. Late waits until 513, the first scene of output practice for the two-layer methods.</p></article>
+</div>
+<article id="trace"><h2>Inspect one teacher and sender</h2>
+<div class="controls">
+<label>Layout<select id="layout"></select></label><label>Sender<select id="sender"></select></label>
+<label>Method<select id="arm"></select></label>
+<button id="hidden">Find a hidden change</button><button id="tie">Find a Visible tie</button><button id="different">Find a Draw difference</button></div>
+<p id="where"></p>
+<p class="small">Details below show the final fit. Scene numbers start at one. Position, reader and sender indices start at zero. True outputs are for inspection only.</p></article>
+<div style="height:16px"></div>
+<div class="grid">
+<article><h2>What could be taught?</h2><div id="contexts" class="states"></div>
+<p class="small">Each tile is one raw pattern of the partner pair. Witnessed means the teacher's answer changed under this pattern at least once when this sender's own pair changed. Open means sensitive but never witnessed. Closed means the gate hid all changes.</p>
+<div class="buttons"><button id="every" aria-pressed="true">Every transition</button><button id="only" aria-pressed="false">Hidden changes only</button></div>
+<div class="track" id="scroll"><table><thead><tr><th>Scene</th><th>Input</th><th>Partner</th><th>Answer</th><th>Sender</th><th>Lesson</th></tr></thead><tbody id="events"></tbody></table></div>
+<p class="small" id="eventnote"></p></article>
+<article><h2>Which rule survived?</h2><div class="scroll"><table><thead><tr><th>Candidate</th><th>Disagreements</th></tr></thead><tbody id="rules"></tbody></table></div>
+<div class="note" id="choice"></div><p id="possible"></p>
+<h3>Accepted silences by input transition</h3><p id="silence"></p>
+<h3>Who used this message?</h3>
+<div class="scroll"><table><thead><tr><th>Reader</th><th>Table</th><th>Visited</th><th>Errors</th></tr></thead><tbody id="outputs"></tbody></table></div>
+<p class="small">A sender is shared by two readers. Only the lower reader index teaches it. Tables list outputs for 00, 01, 10 and 11 in order.</p></article>
+</div></main>
+<script>
+'use strict';
+const data=@SUMMARY@;
+const el=k=>document.getElementById(k),pick=k=>el(k).value,put=(k,t)=>el(k).textContent=t;
+const fmt=v=>v.toLocaleString('en-US',{maximumFractionDigits:2}),bin=v=>v.toString(2).padStart(2,'0');
+const choices=(id,arr)=>el(id).replaceChildren(...arr.map(v=>new Option(v,v)));
+function line(id,cells,kind=''){
+ let tr=el(id).insertRow();tr.className=kind;
+ for(const c of cells)tr.insertCell().textContent=c;
+ return tr;
+}
+const sets=data.families;
+function aggregate(){
+ let g=pick('group'),s=data.scores[g],lo=pick('lesson'),hi=pick('scene');
+ el('summary').replaceChildren();
+ for(const family of ['Visible','All','Flips','Known','Offset','Draw','Direct','Late']){
+   let arr=sets[family].map(n=>s[n]);
+   const average=(phase,t,k)=>fmt(arr.reduce((n,q)=>n+q[phase][t][k],0)/arr.length);
+   const row=[family,...['right','unique','false'].map(k=>arr[0].lower[lo]?average('lower',lo,k):'—'),
+     ...['solved','errors','live'].map(k=>average('upper',hi,k))];
+   line('summary',row,family==='Visible'?'mark':'');
+ }
+ const v=s.Visible.lower[lo],a=s.All.lower[lo];
+ put('headline',fmt(a.false)+' / '+fmt(a.accepted));
+ put('masked','silent transitions hid a change through scene '+lo+'. Visible used '+fmt(v.accepted)+' silences and made '+fmt(v.false)+' mistakes on them.');
+ put('budget','At 512, Visible and each Draw used '+fmt(s.Visible.costs.comparisons)+' rule comparisons and received '+fmt(s.Visible.costs.packets)+' packets. Each packet has one answer-change bit and two partner bits.');
+}
+let only=false;
+function inspect(){
+ const lay=data.layouts[pick('layout')],w=lay.wires,f=lay.ref,j=+pick('sender'),m=pick('arm'),run=lay.stats[m],q=run.senders[j];
+ const r=w.teachers[j],p=w.partners[j],events=f.events[j],actual=lay.secret.lower[j],draw=m.startsWith('Draw'),offset=m.startsWith('Offset')?+m.at(-1):0;
+ put('where','Sender '+j+' reads positions '+w.pairs[j].join(' and ')+'. Reader '+r+' pairs it with sender '+p+' at positions '+w.pairs[p].join(' and ')+'. Its hidden gate is '+lay.secret.gates[r]+'.');
+ el('contexts').replaceChildren();
+ for(let b=0;b<4;b++){
+   const d=document.createElement('div'),seen=(q.mask>>b)&1,open=f.enabled[j].includes(b);
+   d.className='state '+(seen?'seen':open?'open':'');
+   const tag=document.createElement('b');tag.textContent=bin(b);d.append(tag,seen?'Witnessed':open?'Open':'Closed');
+   el('contexts').append(d);
+ }
+ el('events').replaceChildren();
+ let mask=0;
+ for(const [t,a,b,c,flip,hidden] of events){
+   let label='Skip';
+   if(flip){mask|=1<<c;label='Change'}
+   else if(draw){if(mask)label='In pool'}
+   else if(m==='All'||(!['Flips','Known'].includes(m)&&((mask>>(c^offset))&1)))label='No change';
+   if(only&&(flip||!hidden))continue;
+   line('events',[t,bin(a)+' → '+bin(b),bin(c),flip?'Changed':'Still',hidden?'Changed':'Still',label],
+     label==='No change'&&hidden?'bad':flip?'mark':'');
+ }
+ if(el('events').rows.length===0)line('events',['None','—','—','—','—','—']);
+ el('scroll').scrollTop=0;
+ el('only').setAttribute('aria-pressed',String(only));el('every').setAttribute('aria-pressed',String(!only));
+ put('eventnote',draw?'Draw samples transition types from counts. Individual silent scenes have no assigned selection.':'Green marks positive evidence. Orange marks a silence incorrectly taught as no change.');
+ const canon=t=>t[0]==='0'?t:[...t].map(v=>1-(+v)).join('');
+ const opts=['0001','0010','0100','0110','0111'].filter(v=>m!=='Known'||v!=='0110');
+ el('rules').replaceChildren();
+ opts.forEach((v,i)=>line('rules',[v,q.misses[i]],v===canon(q.table)?'mark':''));
+ put('choice','Chosen '+canon(q.table)+', sent as '+q.table+'. Hidden rule '+actual+'. '+(q.right?'Correct up to sign.':'Different function.')+' '+(q.tied?'The best score was tied.':'One rule scored best.'));
+ put('possible','If we kept every raw quartet and teacher answer through 512, these candidates could fit with some partner and output table — '+f.compatible[j].join(', ')+'.');
+ put('silence',['00↔01','00↔10','01↔11','10↔11'].map((e,k)=>e+' × '+q.silence[k]).join('  ·  ')+'. False lessons '+q.false+'.');
+ el('outputs').replaceChildren();
+ w.routes.forEach((route,i)=>{
+   if(!route.includes(j))return;
+   const v=run.readers[i];
+   line('outputs',[i,v.table,v.visits.filter(x=>x>0).length+' / 4',v.errors],v.errors?'bad':'');
+ });
+}
+function selectCase(which,apply){
+ for(const seed of data.groups[pick('group')]){
+   const a=data.layouts[seed].stats;
+   for(let j=0;j<8;j++){
+     const v=a.Visible.senders[j],all=a.All.senders[j];
+     const arm=which==='hidden'&&all.false?'All':which==='tie'&&v.tied?'Visible':
+       which==='different'?sets.Draw.find(n=>a[n].senders[j].table!==v.table):null;
+     if(arm){
+       if(apply){
+         el('layout').value=seed;el('sender').value=j;el('arm').value=arm;
+         only=which==='hidden';inspect();
+       }
+       return true;
+     }
+   }
+ }
+ return false;
+}
+const buttons=['hidden','tie','different'];
+function reset(){
+ choices('layout',data.groups[pick('group')]);
+ buttons.forEach(b=>el(b).disabled=!selectCase(b,false));
+ only=false;aggregate();inspect();
+}
+choices('lesson',[64,128,256,384,512]);el('lesson').value=512;
+choices('scene',[640,768,896,1024]);el('scene').value=1024;
+choices('sender',[0,1,2,3,4,5,6,7]);
+choices('arm',['Visible','All','Flips','Known',...sets.Offset,...sets.Draw]);
+for(const id of ['lesson','scene'])el(id).oninput=aggregate;
+for(const id of ['sender','arm','layout'])el(id).oninput=inspect;
+for(const b of buttons)el(b).onclick=()=>selectCase(b,true);
+el('group').oninput=reset;el('only').onclick=()=>{only=true;inspect()};el('every').onclick=()=>{only=false;inspect()};
+reset();
+</script></body></html>
