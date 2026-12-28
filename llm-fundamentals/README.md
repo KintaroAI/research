@@ -280,7 +280,7 @@ pip install torch numpy
 | [00105-backup-patience](./00105-backup-patience/) | Complete | F98 forecasts, seed 2701, four offsets and twelve histories. Waiting for two failed checks cut backup interruptions from 226 to 32. Only 2/12 cases met both quality and cost limits. Backup use rose from 41.53% to 53.99%. |
 | [00107-learning-routes](./00107-learning-routes/) | Under review | F101 seed 2701, two orders, 4,096 updates per arm. Table 25 used 37% fewer prefix forecasts than Free. It beat delayed openings by 0.00970 and 0.01129 bits per character online. With free access after training, new loss changed by −0.00219 and +0.00065. |
 | [00109-long-absence](./00109-long-absence/) | Planned | Compare Table 25 with Free across a 65,536-excerpt absence from earlier sources. |
-| [00111-one-learner](./00111-one-learner/) | Planned | Preserve four originals and compare two choices of a single learner over the remaining 65,472 stories. |
+| [00111-one-learner](./00111-one-learner/) | Under review | Most learned new stories better than four-way competition by 0.05082 and 0.06862 bits per character. Harmful switches cost up to 0.03896 and 0.03975 on old tests. Least caught up in only one order. |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 
