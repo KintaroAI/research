@@ -28,7 +28,9 @@ section{margin:15px 0;border-radius:14px;background:white;border:1px solid var(-
 .good{background:#daf6ec;color:var(--teal)}
 .bad{background:#f9e1d9;color:var(--red)}
 .mid{background:#e8eaf3;color:#3a486a}
-#chart .title{padding:7px}
+#chart .title{padding:7px;position:sticky;left:0;z-index:1;box-shadow:3px 0 0 white}#chart .title[aria-pressed=false]{background:#fff}
+#chart .corner{position:sticky;left:0;background:#fff;z-index:1}
+#changes button{font-size:14px;padding:5px 9px}
 #detail{font-size:15px;margin-top:14px}
 input[type=range]{min-width:80px;flex:1}
 nav{margin:13px 0}
@@ -64,13 +66,14 @@ footer{margin:15px 4px}
 <h2>Eight receivers on the reserved test</h2>
 <p id="story"></p>
 <div class="table"><div id="chart"></div></div>
-<small>Choose a square. Each number counts correct answers out of 3,584 frozen predictions. E marks an event. G marks the end of a 128-scene gap. The second line gives scenes completed.</small>
+<small>Choose a square. Scroll sideways for later checkpoints. Each number counts correct answers out of 3,584 frozen predictions. E marks an event. G marks the end of a 128-scene gap. The second line gives scenes completed.</small>
 <div id="detail"></div>
 </section>
 <section>
 <h2 id="sceneHead"></h2>
 <div id="steps"></div>
 <nav><button id="prev" aria-label="Previous scene">←</button><input type="range" min="1" max="512" id="scene" aria-label="Live scene"><button id="next" aria-label="Next scene">→</button></nav>
+<nav id="changes" aria-label="Route changes"></nav>
 <div id="snapshot"></div>
 <p id="example"></p><small id="support"></small>
 </section>
@@ -112,7 +115,7 @@ function render(){
  const tick=labels[index]
  const name=k=>k.replace('event','E').replace('gap','G')
  $('story').textContent={Clean:'Eight distinguishing scenes. Two long gaps precede a burst of six.',FalseFirst:'The first distinguishing report is false. All subsequent reports are clean.',Quiet:'Every scene is familiar. The marked times align with the Clean run.',FalseFamiliar:'Every scene is familiar. The first marked report is false.'}[s]
- let table='<div></div>'+labels.map((k,q)=>'<div class="label">'+name(k)+'<span>'+dates[q]+'</span></div>').join('')
+ let table='<div class="corner"></div>'+labels.map((k,q)=>'<div class="label">'+name(k)+'<span>'+dates[q]+'</span></div>').join('')
  for(const a of methods){
   table+='<button class="title" data-rule="'+a+'" aria-pressed="'+(a===m)+'">'+a+'</button>'
   table+=labels.map((k,q)=>{
@@ -130,6 +133,9 @@ function render(){
  $('sceneHead').textContent='Receiver '+u+' · scene '+t+' · '+(held?'distinguishing':'familiar')
  $('steps').innerHTML=timing.map((z,q)=>'<button data-event="'+z+'" aria-pressed="'+(q===event)+'">E'+(q+1)+'<span>'+z+'</span></button>').join('')
  for(const b of document.querySelectorAll('[data-event]'))b.onclick=()=>show(+b.dataset.event,m)
+ const edits=active.logs[u].flatMap((q,k)=>q[0]===q[6]?[]:[k+1])
+ $('changes').innerHTML=edits.length?'<small>Route changes</small>'+edits.map(k=>'<button data-change="'+k+'" aria-pressed="'+(k===t)+'">Scene '+k+'</button>').join(''):'<small>No route changes in 512 scenes</small>'
+ document.querySelectorAll('[data-change]').forEach(b=>b.onclick=()=>show(+b.dataset.change,m))
  const [a,b,v,w,loss,correct,after,pending,reserve,age]=r
  const fmt=i=>pairs[i].join(' and '), truth=v^loss, feedback=correct?v:1-v
  const box=(tag,key,val,cls='')=>'<div class="'+cls+'"><span>'+tag+'</span><b>'+key+'</b>'+val+'</div>'
@@ -146,7 +152,7 @@ function render(){
    return '<button data-method="'+a+'" aria-pressed="'+(a===m)+'">'+a+'<strong>'+q.live+' / 4096</strong><span>'+q.switches+' switches</span><span>'+q.harm+' lost routes</span></button>'
  }).join('')
  for(const b of document.querySelectorAll('[data-method]'))b.onclick=()=>show(t,b.dataset.method)
- $('summary').textContent=m+' made '+results[m].live+' errors across all receivers. '+results[m].cells[u].live+' came from receiver '+u+
+ $('summary').textContent=m+' made '+results[m].live+' errors in total. Receiver '+u+' accounted for '+results[m].cells[u].live+
  '. A lost route is a change away from the intended pair.'
 }
 $('policy').onchange=$('cell').onchange=$('task').onchange=$('scene').oninput=render
