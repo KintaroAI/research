@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>C48 · How much should we trust the cue?</title>
+<style>
+*{box-sizing:border-box}
+body{margin:26px auto 40px;padding:0 12px;max-width:1000px;background:#eff3f6;color:#162e46;font:16px/1.45 system-ui}
+h1{font:600 clamp(30px,5vw,46px)/1.08 Georgia;margin:10px 0}
+h2{font-size:1.18rem;line-height:1.3;margin:0 0 12px}
+p{max-width:80ch;margin:10px 0}
+header>small:first-child{letter-spacing:.1em;font-weight:650}
+small,footer{color:#455f76;font-size:.9rem}
+section{background:white;border:1px solid #d5dfe8;border-radius:15px;padding:clamp(12px,3vw,23px);margin:14px 0}
+a,b{color:#116558}
+select,button,input{font:inherit;color:inherit;max-width:100%;accent-color:#146456}
+select,button{border:1px solid #a8b8ca;border-radius:7px;background:white;padding:5px 9px;cursor:pointer}
+button:hover{background:#e9f0f5}
+.controls{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px;margin:12px 0}
+label{max-width:100%}
+code,mark{font-family:ui-monospace,monospace;letter-spacing:.03em;overflow-wrap:anywhere}
+button:disabled{opacity:.5;cursor:auto}
+#headline{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+#headline>div{background:#163850;color:white;border-radius:11px;padding:10px 16px}
+#headline>div:first-child{background:#086556}
+#headline strong,#headline small{display:block}
+#headline strong{font-size:clamp(21px,3.5vw,30px)}
+#headline small{color:#e8f3f9}
+.note{padding:9px 12px;border-radius:8px;background:#eef4f8;margin:12px 0}
+.gridrow{display:grid;grid-template-columns:7rem 1fr;align-items:center;gap:8px;margin-top:7px;font-size:.95rem}
+.strip{display:grid;overflow:hidden;font:600 clamp(12px,2.5vw,17px)/2 monospace;text-align:center;border-radius:6px}
+.strip span{background:#395b7c;color:white;border-left:2px solid white}
+.strip span:first-child{border-left:0}
+.strip .inside{background:#ffda82;color:#493000}
+.strip .plain{background:#e7eef6;color:#173451;border-left:0}
+table{width:100%;border-collapse:collapse;font-size:clamp(13px,2.4vw,16px);text-align:center;font-variant-numeric:tabular-nums}
+th,td{border:3px solid white;padding:6px 3px}
+td{background:#eef4f8}
+th:first-child{text-align:left}
+.scroll{overflow-x:auto}
+button[aria-pressed=true]{background:#086556;color:white;border-color:#086556}
+body{font-variant-numeric:tabular-nums}
+.strip{grid-template-columns:repeat(15,1fr)}
+tr.em td{background:#ddf5ea;color:#095746;font-weight:700}
+#weights td.bar{background:linear-gradient(90deg,#bdecd9 var(--p),#eef4f8 var(--p))}
+.prob{display:grid;align-items:center;grid-template-columns:7rem 1fr 5rem;gap:8px;margin:7px 0}
+.prob>span:last-child{text-align:right}
+.track{height:16px;position:relative;background:#e6edf4;border-radius:4px}
+.track:after{content:"";position:absolute;top:-2px;bottom:-2px;width:3px;left:var(--q);background:#982f00}
+.track div{height:100%;border-radius:4px;background:#587590}
+.prob.em .track div{background:#086556}
+.prob.em{color:#086556;font-weight:700}
+@media(max-width:720px){
+ body{font-size:15px}
+ #headline{grid-template-columns:1fr;gap:6px}
+ #headline>div{padding:8px 12px}
+ #headline strong{float:right;font-size:19px}
+ #headline small{clear:both}
+ .gridrow{grid-template-columns:1fr;gap:2px}
+ .controls{gap:7px}
+ th,td{padding:6px 3px;border-width:2px}
+}
+@media(max-width:430px){
+ table{font-size:12px}
+ .prob{font-size:14px;grid-template-columns:5rem 1fr 4.2rem}
+}
+</style>
+<header>
+<small>LOCAL COMPUTATION &nbsp; / &nbsp; C48</small>
+<h1>How much should we trust the cue?</h1>
+<p>Two readings of the same moves can give different boards after an edit. Sometimes the order of two earlier events helps pick a reading. Sometimes it tells us nothing. Can a learner tell the difference?</p>
+<div class="controls">
+<label>Seed <select id="seed"></select></label>
+<label>Practice <select id="mode">
+<option value="Held">Exclude the test family</option>
+<option value="Full">Use all shorter strings</option>
+</select></label>
+</div>
+<p id="contrast" class="note"></p>
+<div id="headline"></div>
+<small id="decision"></small>
+</header>
+<section>
+<h2>1 · Compare the two readings</h2>
+<div class="controls">
+<label>String <select id="string"></select></label>
+<button id="informative">Next informative cue</button>
+<button id="neutral">Next neutral cue</button>
+<button id="largest">Largest gap</button>
+<button id="reset">Report example</button>
+</div>
+<div id="readings"></div>
+<div class="controls" role="group" aria-label="Preceding events">
+<strong>Event order</strong>
+<button id="XY">X → Y</button>
+<button id="YX">Y → X</button>
+</div>
+<div id="hint" class="note" aria-live="polite"></div>
+<strong>Probability of reading 2</strong>
+<div id="predictions"></div>
+<small>The red line is the true probability given this order. The bars show forecasts made before the edit. The simulator favors more BAB groups after X then Y on seed 0, fewer on seed 1. Largest gap jumps to the string where the learned forecast is farthest from the true probability.</small>
+</section>
+<section>
+<h2>2 · What did the learner see?</h2>
+<p id="exclusion"></p>
+<div class="scroll"><table id="weights"></table></div>
+<p><small>Each word suggests a rule. After X then Y, one reading might be likelier if it uses more of that word. The reverse order reverses the preference. Each rule learns its own rate, which can fall below 50%. A sixth rule always gives even odds. The learner averages all six using their support in practice.</small></p>
+<div id="change" class="note"></div>
+</section>
+<section>
+<h2>3 · Compare predictions on conflicting edits</h2>
+<p id="support"></p>
+<div class="scroll"><table id="summary"></table></div>
+<p id="comparison" class="note"></p>
+<p><small>Fixed 75% and Pooled learn one preferred reading per order from all usable practice for the chosen split. Fixed uses 75% confidence. Pooled estimates confidence from the same observations. Even odds always gives each reading 50%.</small></p>
+<small>The Brier score is the average squared error in the probability assigned to reading 2. Lower is better. The simulator gives the lowest possible expected score given the cue. The same string can have several conflicting edits. The family average gives each family equal weight.</small>
+</section>
+<section>
+<h2>4 · Inspect each family</h2>
+<p>Select a family to open one of its strings. The five numbers give the differences in word counts after removing the common scale and orienting the first change positive. The words are AB, BA, AAA, AAB and BAB in that order.</p>
+<div class="scroll"><table id="families"></table></div>
+<small>Each column on the right gives the learned Brier score for that family. The table compares both practice settings on the selected seed.</small>
+</section>
+<footer>Frozen open evaluation · <a href="summary.json">Scores</a> · <a href="evidence.json">Recorded forecasts</a></footer>
+<script>
+'use strict';
+const [pieces,data]=C48_DATA;
+const $=id=>document.getElementById(id);
+const fmt=v=>v.toLocaleString('en-US');
+const pct=v=>(100*v).toFixed(2)+'%';
+const prob=v=>v>0&&v<.00005?'&lt;0.01%':v<1&&v>.99995?'&gt;99.99%':pct(v);
+const option=(v,text)=>'<option value="'+v+'">'+text+'</option>';
+const arms={Words:'Learned',Fixed:'Fixed 75%',Pooled:'Pooled',Even:'Even odds',Oracle:'Simulator'};
+const words=['AB','BA','AAA','AAB','BAB'];
+const row=()=>data[+$('seed').value];
+const mode=()=>$('mode').value;
+const record=()=>row().records[+$('string').value];
+const scores=()=>row().scores[mode()];
+const spell=p=>[...p].map(k=>pieces[k]);
+let order='XY';
+const observed=p=>order==='XY'?p:1-p;
+function strip(title,parts,plain=false){
+  const cells=parts.map(t=>'<span class="'+(plain?'plain':t==='BAB'?'inside':'')+'" style="grid-column:span '+t.length+'">'+t+'</span>').join('');
+  return '<div class="gridrow"><strong>'+title+'</strong><div class="strip">'+cells+'</div></div>';
+}
+function example(){
+  const x=record(),q=observed(x.q),ps=x[mode()],p=observed(ps.Words);
+  for(const s of ['XY','YX'])$(s).setAttribute('aria-pressed',s===order);
+  const views=x.paths.map(spell);
+  $('readings').innerHTML=strip('Moves',[...x.raw],true)+views.map((v,i)=>strip('Reading '+(i+1),v)).join('');
+  const msg=q===.5?'Neutral cue. Both readings contain the same number of BAB groups. Each reading has a 50% chance.':
+    'Informative cue. The readings have different numbers of BAB groups. This order gives reading '+(q>.5?2:1)+' a 75% chance.';
+  $('hint').textContent=msg+' The learner gives reading 2 a '+pct(p)+' chance. The gap is '+(100*Math.abs(p-q)).toFixed(2)+' percentage points.'+((q-.5)*(p-.5)<0?' The forecast favors the less likely reading.':'');
+  $('predictions').innerHTML=Object.entries(arms).filter(([k])=>k!=='Oracle').map(([k,label])=>{
+    const v=observed(ps[k]);
+    return '<div class="prob '+(k==='Words'?'em':'')+'"><span>'+label+'</span><div class="track" style="--q:'+q*100+'%"><div style="width:'+v*100+'%"></div></div><span>'+pct(v)+'</span></div>';
+  }).join('');
+  const fit=row().fits[mode()==='Held'?x.family:'Full'],all=row().fits.Full;
+  const n=all.trials-row().fits[x.family].trials;
+  $('exclusion').textContent='A family groups strings with the same difference in word counts between readings, including multiples and reversals. '+
+    (mode()==='Held'?'We removed '+n+' practice strings in this family. ':'We kept all practice strings, including '+n+' in this family. ')+
+    'Of '+fmt(fit.trials)+' remaining trials, '+fmt(fit.usable)+' had different possible boards. Only those feedback bits revealed the reading.';
+  $('weights').innerHTML='<thead><tr><th>Rule</th><th>Count 1</th><th>Count 2</th><th>Support</th><th>Chance of 2</th></tr></thead><tbody>'+
+    [...words,'Even'].map((k,i)=>{
+      const [a,b]=views.map(v=>v.filter(t=>t===k).length);
+      let v=.5;
+      if(a!==b){
+        const [u,w]=fit.votes[i];
+        const rate=(u+1)/(u+w+2);
+        v=observed(b>a?rate:1-rate);
+      }
+      return '<tr><th>'+k+'</th><td>'+(i===5?'—':a)+'</td><td>'+(i===5?'—':b)+'</td><td class="bar" style="--p:'+100*fit.weights[i]+'%">'+prob(fit.weights[i])+'</td><td>'+pct(v)+'</td></tr>';
+    }).join('')+'</tbody>';
+  $('change').textContent='On this string, excluding the family gives reading 2 a '+pct(observed(x.Held.Words))+' chance. Using all practice gives it a '+pct(observed(x.Full.Words))+' chance. '+x.conflicts+' possible edits have different outcomes.';
+}
+function jump(test){
+  const list=row().records, start=+$('string').value;
+  for(let i=1;i<=list.length;i++){
+    const index=(start+i)%list.length;
+    if(test(list[index])){
+      $('string').value=index;
+      example();
+      return;
+    }
+  }
+}
+function largest(){
+  const gap=x=>Math.abs(x[mode()].Words-x.q);
+  const max=Math.max(...row().records.map(gap));
+  jump(x=>gap(x)===max);
+}
+function assessment(s){
+  const a=s.All.arms;
+  return [a.Words.brier<Math.min(a.Even.brier,a.Fixed.brier,a.Pooled.brier),
+    s.Informative.arms.Words.favored>.625,s.Neutral.arms.Words.confidence<.625];
+}
+function overview(){
+  const s=scores(),a=s.All,i=s.Informative.arms.Words,n=s.Neutral.arms.Words;
+  const card=(title,m,subtitle)=>'<div>'+title+'<strong>'+m+'</strong><small>'+subtitle+'</small></div>';
+  $('headline').innerHTML=card('Learned Brier score',a.arms.Words.brier.toFixed(5),'Lower is better')+
+    card('Informative cue',pct(i.favored),'Mean probability on the likelier reading')+
+    card('Neutral cue',pct(n.confidence),'Mean confidence in the chosen reading');
+  const checks=assessment(s);
+  const passed=key=>data.filter(d=>assessment(d.scores[key]).every(Boolean)).length;
+  $('contrast').textContent='With all practice, '+passed('Full')+' of '+data.length+' seeds pass every check. Excluding related practice strings, '+passed('Held')+' of '+data.length+' pass. For this seed, mean confidence on neutral cues rises from '+pct(row().scores.Full.Neutral.arms.Words.confidence)+' to '+pct(row().scores.Held.Neutral.arms.Words.confidence)+'. The true chance stays at 50%.';
+  $('decision').textContent=(mode()==='Held'?'Primary test':'Diagnostic only')+' · Seed '+row().seed+' passes '+checks.filter(Boolean).length+' of 3 checks. The learned score should beat all controls, the informative value should exceed 62.5% and the neutral value should fall below 62.5%.';
+  $('support').textContent=fmt(a.strings)+' test strings. Of '+fmt(a.conflicts)+' conflicting edits, '+fmt(s.Informative.conflicts)+' have informative cues and '+fmt(s.Neutral.conflicts)+' have neutral cues. Either reading works on another '+fmt(a.agreements)+' edits, excluded from these scores.';
+  const score=(arm,key)=>s[key].arms[arm].brier;
+  const families=Object.keys(s.families);
+  $('summary').innerHTML='<thead><tr><th>Method</th><th>All</th><th>Informative</th><th>Neutral</th><th>Family mean</th></tr></thead><tbody>'+
+    Object.entries(arms).map(([key,name])=>{
+      const avg=families.reduce((total,f)=>total+s.families[f].arms[key].brier,0)/families.length;
+      const metrics=['All','Informative','Neutral'].map(group=>score(key,group));
+      return '<tr class="'+(key==='Words'?'em':'')+'"><th>'+name+'</th>'+metrics.concat(avg).map(m=>'<td>'+m.toFixed(5)+'</td>').join('')+'</tr>';
+    }).join('')+'</tbody>';
+  $('comparison').textContent='The learned score is '+a.arms.Words.excess.toFixed(5)+' above the simulator minimum. The average absolute probability gap is '+(100*i.mae).toFixed(2)+' percentage points on informative cues and '+(100*n.mae).toFixed(2)+' on neutral cues.';
+  $('families').innerHTML='<thead><tr><th>Family</th><th>Strings</th><th>Conflicts</th><th>Excluded</th><th>Full</th></tr></thead><tbody>'+
+    families.map(f=>{
+      const stats=s.families[f];
+      return '<tr><th><button data-family="'+f+'">'+f+'</button></th><td>'+fmt(stats.strings)+'</td><td>'+fmt(stats.conflicts)+'</td>'+
+        ['Held','Full'].map(k=>'<td>'+row().scores[k].families[f].arms.Words.brier.toFixed(5)+'</td>').join('')+'</tr>';
+    }).join('')+'</tbody>';
+  for(const b of $('families').querySelectorAll('button')){
+    b.onclick=()=>{jump(x=>x.family===b.dataset.family);$('string').focus();$('string').scrollIntoView({block:'center'})};
+  }
+  example();
+}
+$('seed').innerHTML=data.map((r,i)=>option(i,r.seed)).join('');
+$('string').innerHTML=row().records.map((x,i)=>option(i,fmt(i+1)+' of '+fmt(row().records.length))).join('');
+$('seed').onchange=$('mode').onchange=overview;
+$('string').onchange=example;
+$('neutral').onclick=()=>jump(x=>x.q===.5);
+$('informative').onclick=()=>jump(x=>x.q!==.5);
+$('largest').onclick=largest;
+for(const id of ['XY','YX'])$(id).onclick=()=>{order=id;example()};
+$('reset').onclick=()=>{
+  $('seed').value='1';
+  $('mode').value='Held';
+  $('string').value=row().records.findIndex(x=>x.raw==='AAAAAABABAAABAB');
+  order='XY';
+  overview();
+};
+$('reset').click();
+</script>
+</html>
