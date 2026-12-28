@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>C109 · Finding two familiar signals</title>
+<style>
+:root{color-scheme:light;--ink:#102f39;--muted:#456372;--line:#cddfdb;--accent:#224b9d;--paper:#f2f5f7;--error:#993610}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.48 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1160px;margin:auto;padding:30px 24px}
+h1,h2{font-family:Georgia,serif;font-weight:400;line-height:1.12;margin:8px 0 14px}
+h1{font-size:clamp(34px,6vw,52px)}h2{font-size:27px}h3{font-size:16px;margin:14px 0 7px}
+header{max-width:816px;margin:0 0 24px}
+header strong{font-size:12px;font-weight:750;letter-spacing:.11em;text-transform:uppercase;color:var(--accent)}
+p{margin:9px 0;color:var(--muted)}
+article{background:white;padding:21px;border:1px solid var(--line);border-radius:14px;min-width:0}
+article>:first-child{margin-top:0}article>:last-child{margin-bottom:0}
+.grid{display:grid;grid-template-columns:1.65fr 1fr;gap:16px;margin-bottom:16px}
+.controls{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin:9px 0 12px}
+label{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:640;min-width:0}
+select,button{font:inherit;font-size:14px;border:1px solid #9db8b4;padding:7px 10px;border-radius:7px;color:var(--ink);background:white;cursor:pointer}
+button{color:var(--accent);font-weight:650}button:hover,button[aria-pressed=true]{color:white;background:var(--accent)}
+button:disabled{color:var(--muted);opacity:.5;pointer-events:none}
+.scroll{overflow:auto}table{border-collapse:collapse;width:100%;text-align:right;font-size:14px;white-space:nowrap}
+td,th{padding:7px 8px;border-bottom:1px solid #dce7e6}
+th{color:var(--muted);font-size:12px;font-weight:650}th:first-child,td:first-child{text-align:left}
+tr.mark{background:#e6efff;font-weight:680}.bad,.bad td{background:#fff2e9;color:var(--error)}
+.note{background:#f3f5f9;border-radius:8px;padding:12px;margin-top:14px}
+.counts{font:36px Georgia,serif;color:var(--accent);margin-top:10px}
+.states{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin:9px 0}
+.state{border-radius:7px;padding:10px 0;text-align:center;background:#e9edee;font-size:12px}
+.state b{font-size:19px;display:block}.open{background:#f6edcb}.seen{background:#e6efff;color:var(--accent)}
+.small{font-size:13px}.buttons{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0}
+.track{max-height:460px;overflow:auto}thead th{position:sticky;top:0;background:white}
+.output{font-family:ui-monospace,monospace;letter-spacing:.065em}
+#trace{scroll-margin-top:14px}
+@media(max-width:940px){.grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:570px){main{padding:18px 10px}article{padding:14px}td,th{padding:6px}button{font-size:13px}}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:15px 0}
+.slot{border-radius:8px;background:var(--paper);padding:13px}
+.slot b{color:var(--accent)}
+.slot small{display:block;color:var(--muted);margin-top:6px}
+.slot strong{display:block;font-size:20px;margin:3px 0;font-weight:650}
+@media(max-width:730px){.cards{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:400px){.slot{padding:8px}.slot strong{font-size:16px}}
+main{max-width:1190px}
+article+article{margin-top:16px}
+.cardrow{display:flex;justify-content:space-between;gap:14px;align-items:center;flex-wrap:wrap}
+label{max-width:100%}
+select{max-width:100%}
+#map{display:grid;grid-template-columns:repeat(8,1fr);gap:6px;margin-top:12px}
+#map div{padding:10px;border-radius:7px;background:#f1f5f5;display:grid;gap:4px}
+#map b{font-family:monospace;color:var(--ink);font-size:16px;letter-spacing:.06em}
+#map small{font-size:12px}
+#map div.absent{background:#e5eefc}
+#map div.error{box-shadow:inset 0 0 0 2px #a8431e}
+#map strong{font-size:17px}
+#map .error strong{color:var(--error)}
+#patterns{min-height:1.5em}
+.meter{display:inline-block;vertical-align:middle;position:relative;height:8px;width:78px;margin-right:9px;border-radius:6px;background:#e6ecf0}
+.meter i{display:block;background:#4771c1;height:100%;border-radius:6px}
+#budget{max-width:820px}
+#context{max-width:860px}
+@media(max-width:930px){#map{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:520px){#map{grid-template-columns:repeat(2,minmax(0,1fr))}.meter{display:none}}
+</style></head><body><main>
+<header><strong>C109 · Transfer to new combinations</strong>
+<h1>Finding two familiar signals</h1>
+<p>Eight learned detectors send one bit each. A new reader sees them in random order and gets one correctness bit after each prediction. Can it find the two that matter on a task it has never seen?</p>
+</header>
+<article>
+<h2>Compare the readers</h2>
+<div class="controls">
+<label>Layout group<select id="group"><option value="earlier">Earlier walks</option><option value="later" selected>Later walks</option></select></label>
+<label>Practice reports<select id="step"></select></label>
+<label>Tasks<select id="filter">
+<option value="all">All new tasks</option>
+<option value="intact">Both detectors correct</option>
+<option value="damaged">At least one wrong</option>
+<option value="rare1">Gate triggers on 1 of 16</option>
+<option value="rare3">Gate triggers on 3 of 16</option>
+<option value="rare9">Gate triggers on 9 of 16</option>
+</select></label>
+<label>Inspect reader<select id="method"></select></label>
+</div>
+<p id="budget"></p>
+<div class="scroll"><table>
+<thead><tr><th>Reader</th><th>Exact functions</th><th>Held errors</th><th>Unseen errors</th><th>Live errors</th><th>Exact if ties reversed</th><th>Tied</th><th>Can solve</th></tr></thead>
+<tbody id="summary"></tbody></table></div>
+<p class="small">Each task has 256 distinct ring assignments. Exact means correct on all 256. Held excludes practice. Unseen also excludes assignments whose four relevant raw bits matched any practice row. Live counts the original mistakes during practice. Tied includes multiple best hypotheses even if they predict alike. Can solve counts tasks representable with this reader's inputs and rules.</p>
+<div class="note" id="explain"></div>
+</article>
+<article>
+<h2>Follow one transfer</h2>
+<p class="small">This example uses the selected group, practice budget and reader. The task filter above applies to the totals only. True identities are shown here for inspection after learning. All indices start at zero.</p>
+<div class="controls">
+<label>Layout<select id="layout"></select></label>
+<label>New sender pair<select id="pair"></select></label>
+<label>Gate on true messages<select id="gate"></select></label>
+<button id="wrong">Next prediction error</button>
+<button id="fault">Next wrong detector</button>
+</div>
+<p id="context"></p>
+<div class="scroll"><table>
+<thead><tr><th>Reader</th><th>Chosen input</th><th>Practice conflicts</th><th>Best hypotheses</th><th>Live errors</th><th>Held errors</th><th>Unseen errors</th><th>Can solve</th></tr></thead>
+<tbody id="details"></tbody></table></div>
+<div class="note" id="selected"></div>
+<h3 id="patterns"></h3>
+<p class="small">Each cell shows one pattern, the target output, practice visits, then errors among the remaining assignments with those raw bits. Blue marks patterns absent from practice. An orange outline marks a prediction error.</p>
+<div id="map"></div>
+<p id="effects"></p>
+<p class="small" id="retained"></p>
+</article>
+</main><script>
+'use strict';
+const data=@SUMMARY@;
+const get=k=>document.getElementById(k),val=k=>get(k).value,num=x=>x.toLocaleString('en-US');
+const range=n=>Array.from({length:n},(_,i)=>i),bits=(x,n)=>x.toString(2).padStart(n,'0');
+const choose=(id,options)=>get(id).replaceChildren(...options.map(([key,name])=>new Option(name,String(key))));
+const options=(id,items)=>choose(id,items.map(k=>[k,k]));
+const routes=range(8).flatMap((_,i)=>range(7-i).map(k=>[i,i+1+k]));
+const parts=[[0,1,2,3],[0,2,1,3],[0,3,1,2]];
+const gates=['1000','0111','0100','1011','0010','1101','0001','1110'];
+const names=['Search','Shuffled','Told'];
+const text={
+ Search:'Search compares all 28 pairs of frozen signals with eight possible gates per pair. No raw input or relevance information is given.',
+ Shuffled:'Shuffled makes exactly the same choices available as Search after moving each detector table to another raw pair. Coincidental matches remain.',
+ Told:'Told receives only the intended pair of frozen signals and selects a gate. A wrong old detector can still prevent an exact answer.',
+ Scratch:'Scratch tries the same 28 pairs from raw two-bit inputs. It searches four patterns for each detector and eight gates.',
+ Quartet:'Quartet knows the four relevant raw inputs. It searches all three partitions, four patterns for each detector and eight gates.',
+ Direct:'Direct knows the four relevant raw inputs and stores their answers. On a miss it predicts the observed majority, choosing zero when tied.'
+};
+function table(id,rows){
+ get(id).innerHTML=rows.map(([m,...cells])=>'<tr class="'+(m===val('method')?'mark':'')+'"><th scope="row">'+m+'</th>'+cells.map(c=>'<td>'+c+'</td>').join('')+'</tr>').join('');
+}
+function totals(){
+ const group=val('group'),step=+val('step'),bucket=val('filter'),m=val('method');
+ const groupData=bucket==='all'?data.scores[group]:data.strata[group][bucket],s=groupData[m][step];
+ get('budget').textContent=num(s.tasks)+' tasks · '+num(s.tests)+' held answers · '+num(s.unseen)+' unseen answers · '+num(s.tasks*step)+' practice reports per reader';
+ table('summary',data.arms.map(name=>{
+  const a=groupData[name][step],bar='<span class="meter"><i style="width:'+(100*a.exact/a.tasks)+'%"></i></span>';
+  return [name,bar+num(a.exact),num(a.errors),num(a.novel),num(a.live),num(a.reverse_exact),num(a.ties),num(a.possible)];
+ }));
+ const what=m==='Direct'?'One table lookup per row.':num(data.sizes[m])+' candidates per row. '+num(s.intended)+' intended routes or partitions. '+num(s.alternative)+' exact solutions on a different route.';
+ get('explain').textContent=text[m]+' '+what;
+}
+function record(c,m,t,g){
+ const values=c.results[m][data.steps.indexOf(t)][g];
+ return Object.fromEntries(data.fields.map((key,i)=>[key,values[i]]));
+}
+function route(c,m,h){
+ if(m==='Direct')return c.quartet;
+ if(m==='Quartet')return parts[Math.floor(h/128)].map(k=>c.quartet[k]);
+ return (m==='Told'?c.target:routes[Math.floor(h/(m==='Scratch'?128:8))]).map(k=>c.wires[k]);
+}
+function grouping(c,m,h){
+ const q=route(c,m,h);
+ if(m==='Quartet')return q.slice(0,2).join(',')+' + '+q.slice(2).join(',')+' raw';
+ if(m==='Direct')return 'Raw '+q.join(',');
+ return (m==='Scratch'?'Raw pairs ':'Senders ')+q.join(', ');
+}
+function analyze(layout,c,m,h,g,t){
+ const p=route(c,m,h),f=layout.frozen,patterns=range(16).map(()=>({visits:0,errors:0,y:null}));
+ const a=Math.floor(h/32)%4,b=Math.floor(h/8)%4;
+ for(const [i,index] of c.order.entries()){
+  const raw=[];
+  layout.pairs.forEach(([k],j)=>{raw[k]=(index>>(7-j))&1});
+  const code=positions=>positions.reduce((n,k)=>2*n+raw[k],0);
+  const key=j=>code(layout.pairs[j]),truth=j=>+layout.hidden[j][key(j)];
+  const y=+gates[g][2*truth(c.pair[0])+truth(c.pair[1])],q=code(c.quartet),cell=patterns[q];
+  if(cell.y!==null&&y!==cell.y)throw new Error('Truth depends on a non-target bit');
+  cell.y=y;
+  let guess;
+  if(m==='Direct')guess=+bits(h,16)[q];
+  else{
+   let left,right;
+   if(m==='Quartet'){
+    left=+(code(p.slice(0,2))===a);
+    right=+(code(p.slice(2))===b);
+   }else if(m==='Scratch'){
+    left=+(key(p[0])===a);
+    right=+(key(p[1])===b);
+   }else{
+    const msg=j=>+f[m==='Shuffled'?layout.index[j]:j][key(j)];
+    left=msg(p[0]);
+    right=msg(p[1]);
+   }
+   guess=+gates[h%8][2*left+right];
+  }
+  if(i<t)cell.visits++;
+  else if(y!==guess)cell.errors++;
+ }
+ return patterns;
+}
+function show(){
+ const l=data.layouts[val('layout')],c=l.cases[+val('pair')],g=+val('gate'),t=+val('step'),m=val('method');
+ const q=record(c,m,t,g),h=q.chosen;
+ get('context').textContent='Visible wire order maps to senders '+c.wires.join(', ')+'. The intended slots are '+c.target.join(' and ')+'. '+c.correct+' of two frozen detectors match up to sign. The target gate triggers on '+c.rare[g]+' of 16 patterns.';
+ table('details',data.arms.map(name=>{
+  const r=record(c,name,t,g);
+  return [name,grouping(c,name,r.chosen),r.loss,name==='Direct'?'—':num(r.ties),r.live,r.errors,r.novel_errors,r.possible?'Yes':'No'];
+ }));
+ let choice='Gate '+gates[h%8]+' in input order 00, 01, 10, 11.';
+ if(m==='Direct')choice='Lookup table '+bits(h,16)+' in increasing pattern order.';
+ else if(names.includes(m)){
+  const inputs=route(c,m,h);
+  const f=inputs.map(i=>l.frozen[m==='Shuffled'?l.index[i]:i]);
+  choice='Detector tables '+f.join(' and ')+'. '+choice;
+ }else choice='Detect '+bits(Math.floor(h/32)%4,2)+' and '+bits(Math.floor(h/8)%4,2)+'. '+choice;
+ get('selected').textContent=m+' · '+choice+' '+q.whole+' errors on all 256 assignments. Reversing tie order gives '+q.rev_whole+'.';
+ const cells=analyze(l,c,m,h,g,t);
+ const sum=key=>cells.reduce((v,c)=>v+c[key],0);
+ if(sum('visits')!==t||sum('errors')!==q.errors||16*cells.filter(p=>!p.visits).length!==q.unseen||
+    cells.reduce((n,x)=>n+(x.visits?0:x.errors),0)!==q.novel_errors)throw new Error('Pattern reconstruction failed');
+ get('patterns').textContent='Raw inputs in order '+c.quartet.join(', ')+' · '+m;
+ get('map').innerHTML=cells.map(({visits,errors,y},i)=>'<div class="'+(visits?'':'absent ')+(errors?'error':'')+'"><b>'+bits(i,4)+' → '+y+'</b><small>'+visits+' in practice</small><strong>'+errors+' / '+(16-visits)+'</strong><small>held errors</small></div>').join('');
+ get('effects').textContent=!names.includes(m)||t<32?'':'Flip one message at a time across the full domain. Of '+q.active+' expected effects, '+q.missed+' were missed. There were '+q.excess+' extra effects, including '+q.outside+' on other senders.';
+ get('retained').textContent='Before and after transfer on layout '+val('layout')+' · '+l.before.lower+' of eight old detectors correct up to sign · '+l.before.upper+' of eight old reader functions exact · '+l.before.errors+' old test errors.';
+}
+function pairs(){
+ choose('pair',data.layouts[val('layout')].cases.map((q,i)=>[i,q.pair.join(' and ')]));
+}
+function layouts(){
+ options('layout',data.groups[val('group')]);
+ pairs();
+}
+function find(fault){
+ const keys=data.groups[val('group')],t=+val('step'),m=val('method');
+ const start=keys.indexOf(+val('layout'))*96+(+val('pair'))*8+(+val('gate'));
+ for(let n=1;n<=keys.length*96;n++){
+  const k=(start+n)%(keys.length*96),seed=keys[Math.floor(k/96)],p=Math.floor(k/8)%12,g=k%8;
+  const c=data.layouts[seed].cases[p];
+  if(fault?c.correct<2&&g===0:record(c,m,t,g).whole>0){
+   get('layout').value=seed;pairs();get('pair').value=p;get('gate').value=g;
+   show();return;
+  }
+ }
+ get('selected').textContent='No matching task in this group.';
+}
+options('step',data.steps);get('step').value='32';
+options('method',data.arms);
+choose('gate',gates.map((b,g)=>[g,b.slice(0,4)+' · '+bits(Math.floor(g/2),2)+' gives '+(1-g%2)]));
+get('group').oninput=()=>{layouts();totals();show()};
+get('step').oninput=get('method').oninput=()=>{totals();show()};
+get('layout').oninput=()=>{pairs();show()};
+get('filter').oninput=totals;
+get('pair').oninput=get('gate').oninput=show;
+get('wrong').onclick=()=>find(false);
+get('fault').onclick=()=>find(true);
+layouts();totals();show();
+</script></body></html>
