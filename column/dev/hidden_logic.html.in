@@ -60,13 +60,23 @@ Calls and entries describe one frozen network. Change layout to inspect the sele
 <div class="tile"><h3>Selected inputs</h3><p id="found"></p><p class="note" id="counts"></p></div>
 </div>
 <p id="status"></p>
+<details class="note" id="grouping"><summary>Compare the three groupings</summary>
+<table id="proposals" aria-label="Candidate pair replies">
+<thead><tr><th>Pairs</th><th>Replies</th><th>Minimum</th><th>Sum</th><th>Viable</th></tr></thead>
+<tbody></tbody></table>
+<p id="rule"></p>
+</details>
 <div id="lower">
 <table id="senders" aria-label="Selected sender fits">
 <thead><tr><th>Pair</th><th>Hidden</th><th>Learned</th><th>Changes</th><th>Ties</th><th>Uses</th></tr></thead>
 <tbody></tbody></table>
 <p class="note">The four outputs correspond to input patterns 00, 01, 10, 11 in ascending raw address order.
-An inverse table is just as informative. A dash means the pair has no hidden sender.
+A complemented table is just as informative. A dash means the pair has no hidden sender.
 Ties count all best rules including the chosen one. Uses counts subscribers.</p>
+<details class="note" id="teachers"><summary>Inspect the teachers and their pairings</summary>
+<div id="teaching"></div>
+<p>Each sender takes one change bit from the first subscriber by address. A subscriber may have selected a pair it does not actually need. Only the evaluator knows its hidden pairing.</p>
+</details>
 </div>
 <h3 class="break">Check the whole function</h3>
 <p id="ballots"></p>
@@ -107,7 +117,7 @@ const data=@DATA@;
 const el=id=>document.getElementById(id), fmt=n=>n.toLocaleString("en-US");
 const opts=a=>a.map(x=>"<option>"+x+"</option>").join("");
 const sum=a=>a.reduce((x,y)=>x+y,0), range=a=>Math.min(...a)===Math.max(...a)?a[0]:Math.min(...a)+"–"+Math.max(...a);
-const nodes=Object.keys(data.layouts),join=p=>p.join(" + "),pad=(n,w)=>n.toString(2).padStart(w,"0");
+const nodes=Object.keys(data.layouts),join=p=>p.join(", "),pad=(n,w)=>n.toString(2).padStart(w,"0");
 const row=(head,cells,active=false)=>"<tr class='"+(active?"current":"")+"'><th scope='row'>"+head+"</th>"+cells.map(x=>"<td>"+x+"</td>").join("")+"</tr>";
 const label={quartet:"A relevant raw input is missing",grouping:"This grouping cannot give the target",tie:"A sender chose a wrong tied rule",incompatible:"No best sender fit supports the target",reader:"A trained answer is wrong",evidence:"Some upper entries were never visited",solved:"Every input assignment is correct"};
 el("layout").innerHTML=opts(nodes);el("method").innerHTML=opts(data.arms);el("reader").innerHTML=opts(Array.from({length:8},(_,i)=>i));
@@ -164,12 +174,27 @@ function draw(){
   const s=current=layout.stats[arm], net=s.net, g=layout.ref.goals[r], path=s.paths[r], lower=net.senders.length>0;
   el("selection").textContent=seed+" · "+arm+" · Reader "+r;
   el("verdict").textContent=label[path.reason];
-  el("wanted").textContent=g.grouping.map(p=>"("+join(p)+")").join(" XOR ");
+  el("wanted").textContent=g.grouping.map((p,i)=>(i?"g":"f")+"("+join(p)+")").join(" XOR ");
   el("possible").textContent=g.canonical+" exact decomposition"+(g.canonical===1?"":"s")+" up to sign, "+g.signed+" including signs. Parity allowed three up to sign.";
   el("found").textContent=lower?net.routes[r].map(k=>"("+join(net.senders[k])+")").join(" and "):"Direct · "+net.inputs[r].join(", ");
   el("counts").textContent="Correct quartet · "+(path.support?"yes":"no")+(lower?" · Viable grouping · "+(path.viable?"yes":"no"):"");
   el("status").textContent=path.errors+" errors in "+path.domain+" assignments · "+s.errors[r]+" / 512 frozen errors for this reader.";
   el("lower").hidden=!lower;
+  el("grouping").hidden=!lower;
+  if(lower){
+    const [a,b,c,d]=net.inputs[r], options=[[[a,b],[c,d]],[[a,c],[b,d]],[[a,d],[b,c]]];
+    document.querySelector("#proposals tbody").innerHTML=options.map((pair,j)=>{
+      const f=net.replies[r],u=f?f[j]:0,v=f?f[5-j]:0;
+      const valid=path.support && g.ways[j].length>0;
+      return row(pair.map(p=>"("+join(p)+")").join(" "),[f?u+" / "+v:"—",f?Math.min(u,v):"—",f?u+v:"—",valid?"Yes":"No"],j===net.choices[r]);
+    }).join("");
+    el("rule").textContent=(arm==="Private"?"Private makes a random choice.":(arm==="Shuffled"?"The six replies have been shuffled. ":"")+"Prefer the highest minimum, then the highest sum. Break ties in a fixed random order.")+" The selected row is shaded. Viability is known only to the evaluator.";
+    el("teaching").innerHTML=net.routes[r].map(j=>{
+      const t=net.teachers[j],p=net.senders[j],needed=layout.ref.goals[t].grouping;
+      const valid=needed.some(pair=>join(pair)===join(p));
+      return "<p class='"+(valid?"positive":"negative")+"'>Pair ("+join(p)+") learns from reader "+t+", whose true pairs are "+needed.map(q=>"("+join(q)+")").join(" and ")+". Best mismatch count "+Math.min(...net.rules[j].misses)+" / "+net.rules[j].events+".</p>";
+    }).join("");
+  }
   document.querySelector("#senders tbody").innerHTML=lower?net.routes[r].map(k=>{
     const u=s.senders[k],rule=net.rules[k];
     const truth=u.ring===null?"—":layout.ref.lower[u.ring];
