@@ -298,6 +298,7 @@ pip install torch numpy
 | [00123-notice-style](./00123-notice-style/) | Planned | Test two signals for promoting a temporary copy during natural practice. |
 | [00124-private-style](./00124-private-style/) | Planned | How many private weights support different writing styles at fixed assignments? |
 | [00125-rolling-loss](./00125-rolling-loss/) | Planned | Compare continuous loss checks against block boundaries during natural practice. |
+| [00126-choose-style](./00126-choose-style/) | Planned | Compare six private groups when both readers can win each update. |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 
