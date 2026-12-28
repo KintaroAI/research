@@ -27,7 +27,7 @@ passages. Both readers still scored every training passage.
 The closed exam stayed sealed.
 [Inspect episodes 01 and 50](/home/user/data/research/llm-fundamentals/exp_00139/001_return/comparison.html).
 
-**Next test.** On a skipped call, let high loss on characters
+**Planned [F140](llm-fundamentals/tasks/00128-second-chance.md).** On a skipped call, let high loss on characters
 33–64 trigger a second chance to invite. Preserve the first
 32 suffix predictions and pay for all 64 catch-up targets.
 Compare with a single invitation, both prefixes, always mixing

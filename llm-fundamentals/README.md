@@ -312,6 +312,7 @@ pip install torch numpy
 | [00137-rouse](./00137-rouse/) | Complete | One prefix saved 22.16% of balanced forecasts on 12/12 frozen pairs. The worst Shakespeare gap was +0.02337. Skipping hurt on 167 of 168 skipped Shakespeare passages. |
 | [00138-invite-release](./00138-invite-release/) | Complete | Rouse + Agree saved 38.60% of forecasts across twelve frozen F135 pairs. Prefix alone also passed all twelve and saved 37.50%. Rouse + Prefix saved 43.04% but missed on Shakespeare twice. |
 | [00139-sparse-return](./00139-sparse-return/) | Complete | On 96 paired continuations from twelve F135 pairs, the quiet reader won 95 first Shakespeare suffixes. Prefix and Invite saved about 54% and 52% of mixed CPU forecast time. Both missed the first-return margin on seed 2702. Two skipped calls explain Invite’s failure. |
+| [00140-second-chance](./00140-second-chance/) | Planned | Check for surprise again at 64 on fresh paired streams, comparing matched blind calls and paying for catch-up. |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 
