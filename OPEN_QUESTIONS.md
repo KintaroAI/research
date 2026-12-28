@@ -122,7 +122,12 @@ restored all 54 eligible parents on return and made four false
 acceptances on a novel rule. Only the first 32 scenes showed an
 advantage from restoring the archived votes after acceptance.
 Does the identity of the rule matter if the inputs are right?
-Can we avoid storing all 276 pairs even at the start?
+
+**Answered for compact starts.** [C72](column/00072-six-from-start/README.md)
+matched the full bank on stationary and changed tests with six
+histories from the first scene, retaining all sender statistics.
+Can a second layer learn to use those outputs to predict a
+four-input rule?
 
 [Learned connections protocol](REUSABLE_PREDICTORS.md#3-learned-connections)
 

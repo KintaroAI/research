@@ -1,6 +1,6 @@
 # column
 
-**Current · 2026-12-28** · [c/00071](00071-pair-recall/README.md) · Complete. Restoring a saved pair reduced mistakes on the first 32 return scenes from 1,251 to 590. Restoring inputs with empty votes made 801. Four of 54 recalls fired on a novel rule.
+**Current · 2026-12-28** · [c/00072](00072-six-from-start/README.md) · Complete. Starting with six pair histories cut sampled learner storage by at least 94.36%. It matched 128/128 stationary and 118/128 changed rules after 1,024 scenes.
 Self-organizing competitive categorization cell — a cortical minicolumn model.
 
 ## What
@@ -312,6 +312,7 @@ Pure CPU, PyTorch. ~5,000 steps/s for instantaneous and streaming.
 | [00069](00069-supported-pairs/README.md) | Can local votes prevent the loss of a solved XOR pair? | Complete · Support kept 63/64 on fixed XOR. Always tied on final errors. Only 17/64 recovered a silent change and every failure lacked the required pair throughout. |
 | [00070](00070-rule-reset/README.md) | Which local history delays recovery after an XOR rule changes? | Complete · Additional practice and revisions raised 17 to 55 of 64. Clearing sender counts reduced final errors from 1,137 to 654. Erasing votes reduced obsolete predictions but left all sender lists unchanged. |
 | [00071](00071-pair-recall/README.md) | Can one saved pair recognize a returning rule? | Complete · Restoring a frozen parent cut early return errors to 590 from 1,251. Input IDs alone after matched acceptance reached the same final 76 of 80 exact leaders. Four false recalls on 54 opportunities. |
+| [00072](00072-six-from-start/README.md) | Can six pair histories suffice from the first scene? | Under review · Six histories with all sender counts and revised lists cut sampled peak storage by over 94%. Both starts solved 128/128 stationary XORs and 118/128 changed XORs with resets. | | Complete · Starting at six histories per receiver kept the same final 128/128 fixed and 118/128 changed rules with resets. It cost 299 extra mistakes before the first ranking. Still observe all 24 senders. |
 
 ## Repository structure
 

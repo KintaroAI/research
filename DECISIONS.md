@@ -603,3 +603,11 @@ found that restoring a saved pair helped immediately. Restoring
 the addresses with an empty ballot after the same test caught up
 by 32 scenes. Check whether the early lead requires the original
 computation and what happens with a different rule on return.
+
+## Start the XOR bank with six pairs
+
+**28 December 2026.** [C72](column/00072-six-from-start/README.md)
+preserved all final solved sets with at least 94.36% less sampled
+learner storage. The price was 299 early mistakes. Keep measuring
+all individual senders and revising the list. The test used clean
+feedback, 24 inputs and a supplied clock.

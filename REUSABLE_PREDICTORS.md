@@ -32,8 +32,15 @@ Erasing votes alone helped no additional receivers.
 return errors from 1,251 to 590. Restoring inputs after acceptance
 with empty votes reached the same final result. Four of 54 trials
 accepted on a different rule. Test changing the truth table as
-well as the inputs. Check six pairs from the start separately.
+well as the inputs.
 [Inspect each return](/home/user/data/research/column/exp_00071/001_recall/comparison.html).
+
+[C72](column/00072-six-from-start/README.md) started
+with only six pairs while measuring all 24 senders. Both starts
+solved 128/128 stationary and 118/128 changed XORs with resets.
+Sampled peak storage fell at least 94.36%. Test a second layer
+using frozen learned outputs.
+[Inspect storage](/home/user/data/research/column/exp_00072/001_six/comparison.html).
 
 [Shakespeare parent messages](DECISIONS.md#pause-shakespeare-parent-messages)
 remain paused.

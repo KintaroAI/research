@@ -239,6 +239,8 @@ Update the ranking on all observations and let useful inputs
 return [C68]. A 128-step window regressed on independent XOR.
 When one operand changed, clearing accumulated sender statistics
 after a trusted rule failed improved final recovery [C70].
+With six initial histories it saved 2,473 live errors over
+16 layouts [C72]. Measuring all senders still mattered.
 
 ### Map quality and drift checks
 
@@ -738,6 +740,16 @@ alone reduced old forecasts from 12,057 to 382 while increasing
 live errors from 10,608 to 10,758. Every sender list was unchanged.
 The alarm has only been tested with clean feedback.
 [Inspect the missed pairs](/home/user/data/research/column/exp_00070/001_reset/comparison.html).
+
+**Budget pair histories from the first scene** [C72]. Initialize
+four random senders and their six pairs. Keep all 24 individual
+sender statistics available for revisions. Peak histories across
+eight receivers dropped from 2,208 to 48. Sampled learner storage
+fell by at least 94.36%. Both starts solved the same 128/128
+stationary and 118/128 changed XORs with sender resets. Permanent
+random lists solved two in each. Start compact if you can afford
+299 extra early mistakes per 16,384 predictions.
+[Inspect memory and learning](/home/user/data/research/column/exp_00072/001_six/comparison.html).
 
 **Compare recent and lifetime access** [C64]. At two checks per
 scene, try the challenger waiting longest instead of the least
@@ -2307,14 +2319,14 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-28 the toolbox links all **698 numbered reports**. The 153 recent records include replications,
+As of 2026-12-28 the toolbox links all **699 numbered reports**. The 154 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
 | Series | Reports | December 27–28 additions | Numbering |
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
-| Columns | 71 | [C17]–[C71] | Includes the earlier [C1]–[C16] baselines |
+| Columns | 72 | [C17]–[C72] | Includes the earlier [C1]–[C16] baselines |
 | LLM fundamentals | 109 | [F22]–[F108] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 484 | [V482]–[V485] | Skips 00048 |
 
@@ -2430,6 +2442,7 @@ Run `./research check` after editing.
 [C69]: column/00069-supported-pairs/README.md
 [C70]: column/00070-rule-reset/README.md
 [C71]: column/00071-pair-recall/README.md
+[C72]: column/00072-six-from-start/README.md
 
 [F1]: llm-fundamentals/00001-karpathy-gpt-local/README.md
 [F2]: llm-fundamentals/00002-llama2c-shakespeare/README.md
