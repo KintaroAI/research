@@ -304,6 +304,7 @@ Pure CPU, PyTorch. ~5,000 steps/s for instantaneous and streaming.
 | [00061](00061-noisy-links/README.md) | Does background correction protect weak inputs when rhythm decoys compete for four places? | Complete · Rank senders within activity groups. After noise ended and copies diverged, 348 live and 204 final fair errors versus 3,552 and 5,435 for pooled association per 16,384 answers. Raw won live when the target was hidden. |
 | [00062](00062-vote-age/README.md) | Should a candidate need 64 observations before it can win? | Complete · Requiring 64 trials improved credited transfer on all four earlier histories and hurt both fresh histories. Seven of eight first wins came later despite fewer reversals. Keep ordinary voting. |
 | [00063](00063-noisy-practice/README.md) | Do protected links help without clean practice before copies separate? | Complete · Extend observation noise through 384. Adjusted won against Raw on all six seeds. Three correct pairs lost the lead after corrupted reports and received no further checks for 83 to 136 scenes. |
+| [00065](00065-parity-links/README.md) | Can a shared rhythm reveal the inputs to XOR when pooled association cancels? | Planned · Compare current and previous activity groups with pooled ranking, random links and wide search. Include fair training and a hidden control. |
 
 ## Repository structure
 
