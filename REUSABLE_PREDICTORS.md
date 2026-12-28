@@ -40,6 +40,11 @@ returning passage before any update, recovery and story cost.
 Time actual forecasts, including catch-up, and charge dormant
 storage. Then test the cheaper private weights below.
 
+[Check the saved pairs](/home/user/data/research/2026-12-28-build/README.md#start-the-next-comparison-from-both-saved-readers)
+before continuing. Load each reader separately from F135's
+`16384.pt`. Calling `teach_residual.restore` with two copies
+would duplicate the first reader and lose the second.
+
 ## Other leads from December 28
 
 [F134](llm-fundamentals/00134-partial-twice/README.md) shared the
