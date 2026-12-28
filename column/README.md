@@ -288,6 +288,7 @@ Pure CPU, PyTorch. ~5,000 steps/s for instantaneous and streaming.
 | [00045](00045-matched-moves/README.md) | Can the frozen parser use order when both move totals agree? | Complete · C44 frozen, two seeds. Infer got 1,721/1,724 splits right on 1,197 distinct unseen strings. Balanced substitution accuracy reached 99.77% versus 23.98% with random grouping and the same operations. |
 | [00046](00046-split-effects/README.md) | When do alternate groupings change the result? | Complete · C44 frozen, two seeds. Best solved all 32,859 fresh edits per seed. Mean solved 32,859 and 31,937, including 26 shifted intervals with equivalent effects on seed 1. Improvement on both seeds remains unconfirmed. |
 | [00047](00047-ambiguous-context/README.md) | Can a preceding cue resolve identical moves with two legal readings? | Complete · Two seeds. A ten-weight selector learned from 429 edit outcomes and chose between two readings of 839 longer inputs. On conflicting edits it scored 67.99% versus 50% with hidden or independent cues. It switched on all 389 strings where the cue was uninformative. |
+| [00048](00048-cue-reliability/README.md) | Can the learner estimate cue reliability on unfamiliar word counts? | Planned · Hold out proportional word-count differences and compare probabilities. |
 
 ## Repository structure
 
