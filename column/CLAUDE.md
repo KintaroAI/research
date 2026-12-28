@@ -1,6 +1,6 @@
 # Column
 
-Latest check (2026-12-28) · c/00057 · Complete. Correcting label votes for uneven practice reduced forecast error in all eight C55 runs. Only the shared disagreement policy kept or improved top accuracy on both seeds.
+Latest check (2026-12-28) · c/00058 · Complete. Adjusted votes hurt early practice selection on two fresh seeds. Periodic led Random on correct pairs at 64 steps. Random led both accuracy and Brier at 4,096.
 Self-organizing competitive categorization cell — a cortical minicolumn model.
 
 ## Repository Structure
@@ -19,7 +19,7 @@ make test               # legacy import smoke test only, see below
 ```
 
 The legacy `dev/Makefile` flattens its Python assertions into a comment.
-For C32 through C57 run `make test verify` in the experiment directory. The
+For C32 through C58 run `make test verify` in the experiment directory. The
 dedicated tests and archive checks run independently of the legacy recipe.
 
 ## Conventions

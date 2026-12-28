@@ -471,6 +471,15 @@ mean of 81 wrong assignments on Brier in all eight runs. It recovered
 Only Shared maintained or improved top accuracy on both seeds.
 A rare label can be genuinely rare in deployment.
 
+**Cross selection and readout** [C58]. Pick examples by ordinary
+or frequency-adjusted disagreement, then apply both readouts to
+each learned state. Selecting with corrected scores hurt Brier
+at 64 on two fresh seeds. With original votes, one random choice
+in four beat random practice on correct pairs at 64 on all four
+seeds across [C55] and [C58]. At 4,096 on the fresh seeds, Random
+led on both metrics with either readout. Test early and late
+benefits separately on a changing stream.
+
 Compare against one cell with enough outputs. Local receptive fields helped on a wider conjunction task [C16].
 A recurrent ring failed to beat single cells on either tested task [C15]. On 16 clusters a single 16-output
 cell scored 0.952 versus 0.452 for three residual cells with four outputs each [C13].
@@ -2043,8 +2052,9 @@ The [reusable predictors plan](REUSABLE_PREDICTORS.md) sets the order and descri
    mixed and random practice beat disagreement [C54]. Periodic
    exploration beat warmup [C55]. Changed votes explained most
    losses on one pattern [C56]. A frequency correction helped
-   Brier but sometimes cost correct choices [C57]. Test it in
-   the practice selector itself.
+   Brier but sometimes cost correct choices [C57]. Using it to
+   guide selection hurt early Brier on fresh streams [C58].
+   Test whether an early period of selective practice suffices.
 
 ### Other open questions
 
@@ -2075,14 +2085,14 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-28 the toolbox links all **681 numbered reports**. The 136 recent records include replications,
+As of 2026-12-28 the toolbox links all **682 numbered reports**. The 137 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
 | Series | Reports | December 27–28 additions | Numbering |
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
-| Columns | 57 | [C17]–[C57] | Includes the earlier [C1]–[C16] baselines |
+| Columns | 58 | [C17]–[C58] | Includes the earlier [C1]–[C16] baselines |
 | LLM fundamentals | 106 | [F22]–[F105] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 484 | [V482]–[V485] | Skips 00048 |
 
@@ -2184,6 +2194,7 @@ Run `./research check` after editing.
 [C55]: column/00055-random-exploration/README.md
 [C56]: column/00056-prototype-swaps/README.md
 [C57]: column/00057-practice-frequency/README.md
+[C58]: column/00058-live-practice/README.md
 
 [F1]: llm-fundamentals/00001-karpathy-gpt-local/README.md
 [F2]: llm-fundamentals/00002-llama2c-shakespeare/README.md

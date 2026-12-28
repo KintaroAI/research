@@ -449,3 +449,12 @@ pairs on seed 43, failing the combined test despite repairing the
 selected failure on seed 42. Only Shared passed both seeds. Test
 whether changing practice decisions adds anything to changing
 votes at test time. Keep Random as the strongest Brier control.
+
+## Keep random practice for long stationary streams
+
+**28 December 2026.** [C58](column/00058-live-practice/README.md)
+found more correct pairs under Periodic at 64 on two fresh seeds,
+repeating C55. Random reached higher final accuracy and lower
+joint Brier at 4,096 under both readouts. Selection with adjusted
+votes hurt at 64. Test the timing of a fixed number of guided
+choices before investing in a more complex selection policy.

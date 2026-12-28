@@ -12,16 +12,16 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-[C57](column/00057-practice-frequency/README.md) recovered 339 of
-607 lost answers in C55 with a local correction for practice frequency.
-It lowered Brier in all eight runs. Only Shared kept or improved
-the number of correct pairs on both seeds.
+[C58](column/00058-live-practice/README.md) extended practice
+to 4,096 steps on two fresh seeds. Periodic beat Random on correct
+pairs at 64. Random led on Brier and accuracy at 4,096. Letting
+adjusted votes guide selection hurt early prediction.
 
-**Next proposal** · Let the correction guide Shared practice on
-fresh streams. Score every learned state with both readouts and
-keep Random as a control. Start with `./research tool "practice frequency"`,
-[the readout](column/dev/practice_frequency.py) and
-[the comparison](/home/user/data/research/column/exp_00057/001_frequency/comparison.html).
+**Next cell test** · Try Periodic through 64 then Random. Move
+the same 48 guided questions to the end as a timing control.
+Start with `./research tool "live practice"`, [the training
+code](column/dev/live_practice.py) and
+[the comparison](/home/user/data/research/column/exp_00058/001_live/comparison.html).
 
 [Earlier admission
 with four slots](column/00038-limited-memory/README.md) and the

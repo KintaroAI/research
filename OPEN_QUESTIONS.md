@@ -170,7 +170,9 @@ on C53's original fixed pool remains open.
 missed pattern with either 16 initial random choices or one random
 choice every fourth step. Periodic beat Warmup on final Brier and
 Random beat both on the same two seeds. Periodic made more correct
-top choices than Random. Does this accuracy gain repeat on fresh seeds?
+top choices than Random. [C58](column/00058-live-practice/README.md)
+replicated the early gain on both fresh seeds, then found a reversal
+at 4,096.
 
 **Diagnosed on 28 December.** [C56](column/00056-prototype-swaps/README.md)
 crossed prototype locations and votes at 16 and 64. Changing votes
@@ -181,8 +183,12 @@ On seed 43 neither change alone explained a majority of losses.
 recovered 339 of 607 lost answers with inverse exposure weighting
 at fixed evidence. It kept 1,574 of 1,652 newly correct pairs.
 Only Shared passed the combined quality checks on both seeds.
-Does letting corrected votes choose practice also help, compared
-with correcting a frozen readout after ordinary Shared practice?
+
+**Tested on 28 December.** [C58](column/00058-live-practice/README.md)
+used adjusted votes to guide practice and lost to Shared on early
+joint Brier. Does replacing Periodic with Random after 64 steps
+keep the early gain and match Random later? Include a control
+with the same number of guided choices at the end.
 
 Transfer to new combinations of signs in word-count differences
 remains open.
