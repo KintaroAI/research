@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>C72 · Six pair histories from the start</title>
+<style>
+*{box-sizing:border-box}
+body{background:#f6f4ec;color:#143947;margin:0;font:15px/1.44 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1090px;margin:auto;padding:20px}
+header{padding:12px 0}small,label,th{color:#4d636c;font-weight:620;font-size:12px}
+header small{letter-spacing:.1em;color:#246d62}
+h1{font:normal clamp(30px,5vw,45px)/1.15 Georgia,serif;letter-spacing:-.025em;margin:7px 0 10px}
+h2{font-size:19px;margin:0 0 6px}
+p{font-size:14px;color:#3a5562;margin:8px 0;max-width:95ch}
+section,article{min-width:0;background:white;border:1px solid #cddbd8;padding:16px;border-radius:10px}
+.grid,.controls{display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.controls{grid-template-columns:repeat(5,minmax(0,1fr))}
+section,.grid{margin-bottom:14px}
+select{display:block;width:100%;background:white;color:inherit;font-size:15px;padding:7px;border-radius:6px;border:1px solid #bbcecf}
+nav{display:grid;grid-template-columns:repeat(8,1fr);gap:5px;margin-top:14px}
+button{border:none;padding:8px 6px;font-size:14px;cursor:pointer;border-radius:5px;background:#e5efee;color:#133c47}
+button[aria-pressed=true]{background:#135d58;color:#fff}
+.time{display:flex;align-items:center;gap:9px;margin:10px 0}
+#scene{width:100%;min-width:0;accent-color:#145858}
+#number{white-space:nowrap;min-width:88px}
+.chip{display:inline-block;padding:3px 6px;margin:2px;background:#eaf0f1;border-radius:4px;font-size:14px}
+.good,.active{background:#d5f2e4;color:#095144}
+.bad{background:#fee3ce;color:#914012}
+.hint{font-size:13px}
+.scroll{overflow:auto}
+table{width:100%;border-collapse:collapse}
+td,th{padding:6px;text-align:right;white-space:nowrap;border-top:1px solid #d9e1de}
+td:first-child,th:first-child{text-align:left}
+article table{font-size:13px}
+article .hint{margin:8px 0}
+#left{border-top:4px solid #235c79}
+#right{border-top:4px solid #267361}
+#left h2{color:#235c79}
+#right h2{color:#267361}
+canvas{display:block;width:100%;height:24px;image-rendering:pixelated;margin:8px 0 12px}
+@media(max-width:860px){main{padding:10px}section,article{padding:10px}
+.controls{grid-template-columns:repeat(3,minmax(0,1fr))}nav{grid-template-columns:repeat(4,1fr)}
+.grid{grid-template-columns:1fr}td,th{padding:6px 4px}}
+@media(max-width:520px){.controls{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+nav button{font-size:12px;padding:8px 1px}.controls label:last-child{grid-column:2}button{font-size:13px}.time{gap:4px}}
+</style>
+<main>
+<header>
+<small>C72 · LEARNED CONNECTIONS</small>
+<h1>Six pair histories from the start</h1>
+<p>Each receiver checks two pairs and predicts one answer per scene. Follow what survives the first ranking at 128 and what happens when the rule changes at 385.</p>
+</header>
+<section>
+<div class="controls">
+<label>Task<select id="task"><option>Static</option><option>Changed</option><option>Hidden</option></select></label>
+<label>Seed<select id="seed"></select></label>
+<label>Receiver<select id="receiver"></select></label>
+<label>First method<select id="a"></select></label>
+<label>Second method<select id="b"></select></label>
+</div>
+<nav aria-label="Jump to interval"></nav>
+<div class="time"><strong id="number"></strong><button id="prev" aria-label="Previous scene">−</button>
+<input type="range" aria-label="Scene" min="1" max="1024" value="128" id="scene">
+<button id="next" aria-label="Next scene">+</button></div>
+<div id="target"></div><p id="info" class="hint"></p>
+</section>
+<div class="grid"><article id="left"></article><article id="right"></article></div>
+<section>
+<h2>Errors across eight receivers</h2>
+<div class="scroll"><table><thead><tr><th>Method</th><th>1–128</th><th>129–256</th><th>385–640</th><th>385–1024</th><th>Lifetime</th><th>Test 640</th><th>Final</th><th>Exact</th></tr></thead><tbody id="totals"></tbody></table></div>
+<p class="hint">Each 128-scene interval includes 1,024 answers. Each test covers 2,048 separate answers, frozen before the next revision. Exact counts final leaders using both true inputs and all four correct votes.</p>
+</section>
+<p class="hint">Support and Senders begin with 276 pair histories. Six and SixReset begin with six, as does Fixed, which never changes its four random senders. All observe 24 senders through 896. Senders and SixReset clear the sender counts after the first contradiction of a trusted rule.</p>
+</main>
+<script>
+const data=__DATA__;
+const pairs=__PAIRS__;
+const by=id=>document.getElementById(id), arms=['Support','Senders','Six','SixReset','Fixed'];
+const dates=Array.from({length:8},(_,i)=>128*i)
+for(const seed of Object.keys(data).filter(k=>k.endsWith('-Static')))by('seed').add(new Option(seed.split('-')[0]))
+for(let n=1;n<=8;n++)by('receiver').add(new Option(n))
+for(const id of ['a','b'])for(const m of arms)by(id).add(new Option(m))
+by('a').value='Support';by('b').value='Six'
+const buttons=dates.map(t=>{
+ const btn=document.createElement('button')
+ btn.textContent=(t+1)+'–'+(t+128)
+ btn.onclick=()=>{by('scene').value=t+1;refresh()}
+ document.querySelector('nav').append(btn)
+ return btn
+})
+const cells=items=>items.map(k=>'<td>'+k+'</td>').join('')
+const chip=(text,tone='')=>'<span class="chip '+tone+'">'+text+'</span>'
+function refresh(){
+ const task=by('task').value, seed=by('seed').value, j=+by('receiver').value-1, t=+by('scene').value-1
+ const d=data[seed+'-'+task], x=d.rows[t], y=+x[24+j], w=Math.floor(t/128)
+ const rotate=task==='Changed', hidden=task==='Hidden'
+ const target=k=>hidden?[]:[d.layout[(j+ +(rotate&&k>=384))%8],d.layout[(j+1+ +(rotate&&k>=384))%8]]
+ const current=target(t)
+ const tag=i=>chip('S'+(i+1)+' = '+x[i],current.includes(i)?'good':'')
+ by('number').textContent='Scene '+(t+1)
+ buttons.forEach((btn,i)=>btn.setAttribute('aria-pressed',i===w))
+ by('target').innerHTML='<b>Target</b> '+(hidden?'Inaccessible pair':current.map(tag).join(' XOR '))+' → '+chip(y)
+ by('info').textContent=(+seed>=7201?'Fresh layout. ':'Earlier layout. ')+(rotate?'The rule moves to the next pair at 385. ':hidden?'The target ring is independent. ':'The original pair stays correct. ')+'Green marks the target inputs. Below, orange marks errors among these 128 scenes. The dark line marks the current scene.'
+ function card(id,arm){
+  const m=d.methods[arm], r=m.stats.receivers[j], links=m.links[w]?.[j]
+  const forecast=n=>{
+   const [k,table]=m.frames[j][n], p=pairs[k], z=d.rows[n]
+   return +(table[2*z[p[0]] + +z[p[1]]]==='1')
+  }
+  const [k,table]=m.frames[j][t], guess=forecast(t), alarm=m.alarms[j]
+  let html='<h2>'+arm+' · '+(links?6:276)+' histories</h2>'
+  html+='<div>'+pairs[k].map(tag).join(' ')+chip(table)+chip('Guess '+guess,guess===y?'good':'bad')+'</div>'
+  html+='<p>Senders '+(links?links.map(i=>chip('S'+(i+1),current.includes(i)?'good':'')).join(''):'all 24')+'</p>'
+  html+='<p class="hint">'+(alarm?'Alarm at '+alarm.scene+' after '+alarm.seen+' checks.':'No alarm.')+' A dot in the vote table predicts zero.</p>'
+  html+='<canvas width="512" height="24" aria-label="Errors within interval"></canvas>'
+  html+='<div class="scroll"><table><thead><tr><th>Scenes</th><th>Both inputs</th><th>Errors</th><th>Test errors</th></tr></thead><tbody>'
+  dates.forEach((n,i)=>{
+   const held=m.links[i]?.[j], ok=!held||target(n).every(s=>held.includes(s))
+   const frozen=(rotate&&i>=3?r.new:r.old)[i===7?'1024':(n+128)+'-before']
+   html+='<tr class="'+(w===i?'active':'')+'">'+cells([(n+1)+'–'+(n+128),hidden?'—':ok?'Yes':'No',r.errors[i],frozen])+'</tr>'
+  })
+  by(id).innerHTML=html+'</tbody></table></div>'
+  const ctx=by(id).querySelector('canvas').getContext('2d')
+  for(let i=0;i<128;i++){
+   const n=w*128+i
+   ctx.fillStyle=forecast(n)===+d.rows[n][24+j]?'#d9eee7':'#de814c'
+   ctx.fillRect(i*4,3,4,18)
+  }
+  ctx.fillStyle='#142d49';ctx.fillRect(4*(t%128),0,3,24)
+ }
+ card('left',by('a').value);card('right',by('b').value)
+ by('totals').innerHTML=arms.map(arm=>{
+  const s=d.methods[arm].stats, test=rotate?s.new:s.old
+  return '<tr>'+cells([arm,s.blocks[0].errors,s.blocks[1].errors,s.first.errors,s.post.errors,s.lifetime.errors,test['640-before'].errors,test['1024'].errors,hidden?'—':s.receivers.filter(v=>v.access.at(-1).end).length])+'</tr>'
+ }).join('')
+}
+for(const id of ['seed','receiver','task','a','b','scene'])by(id).oninput=refresh
+by('task').onchange=()=>{
+ const clear=by('task').value==='Changed'
+ by('a').value=clear?'Senders':'Support';by('b').value=clear?'SixReset':'Six'
+ by('scene').value=clear?513:128
+ refresh()
+}
+by('next').onclick=()=>{by('scene').stepUp();refresh()}
+by('prev').onclick=()=>{by('scene').stepDown();refresh()}
+refresh()
+</script>
+</html>
