@@ -2668,6 +2668,17 @@ Shakespeare loss rose by 0.398–0.400, exactly as with Single.
 The permanent pair lost at most 0.00332. One shared schedule.
 [Inspect the moving reference](/home/user/data/research/llm-fundamentals/exp_00127/001_gradual/comparison.html).
 
+**Check first acquisition separately** [F128]. Train only on
+32,768 ordinary stories from two fresh starts. The same Fresh
+mixture triggered the rolling split at passage 18 for both.
+Shakespeare loss fell by over 0.71 by mix end. During return
+it rose 0.01252 and fell 0.00280 versus increases of 0.31448
+and 0.31505 alone. Stories cost 0.0090–0.0131 more. Checking
+every 64 also passed at this phase. Both runs used the same
+material in the same order. No Shakespeare training before
+the mix. This does not isolate familiarity from prior history.
+[Watch the first encounter](/home/user/data/research/llm-fundamentals/exp_00128/001_first/comparison.html).
+
 **Track later interruptions** [F100]. Check the dormant backup on eight characters
 out of 32. Let it vote for the next 32 if it beat the moving pair by more than 0.03
 bits per character. This used 41.53% of backup forecasts on the incoming stream.
@@ -3041,7 +3052,7 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-28 the toolbox links all **756 numbered reports**. The 211 recent records include replications,
+As of 2026-12-28 the toolbox links all **757 numbered reports**. The 212 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
@@ -3049,7 +3060,7 @@ used open tests and left the closed exam sealed.
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
 | Columns | 110 | [C17]–[C110] | Includes the earlier [C1]–[C16] baselines |
-| LLM fundamentals | 128 | [F22]–[F127] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
+| LLM fundamentals | 129 | [F22]–[F128] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 484 | [V482]–[V485] | Skips 00048 |
 
 A link under *Related* points to a variant, baseline, diagnostic or implementation in the same family. Some earlier
@@ -3332,6 +3343,7 @@ Run `./research check` after editing.
 [F125]: llm-fundamentals/00125-rolling-loss/README.md
 [F126]: llm-fundamentals/00126-choose-style/README.md
 [F127]: llm-fundamentals/00127-gradual-style/README.md
+[F128]: llm-fundamentals/00128-first-shakespeare/README.md
 
 [V1]: visual-motor-agent/00001-pixel-agent-and-babbling/README.md
 [V2]: visual-motor-agent/00002-acting-without-reward/README.md

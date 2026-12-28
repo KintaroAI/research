@@ -1087,3 +1087,11 @@ Contradictions among all leaders revealed 136 of the 168
 impossible tasks at opening. Disagreement never exposes
 the first contradiction. Price a fallback to raw pairs
 when all existing candidates make mistakes.
+
+## Include readers who have never seen the new style
+
+**28 December 2026.** [F128](llm-fundamentals/00128-first-shakespeare/README.md)
+learned Shakespeare on two new starts and held it after 4,124
+stories. Keep these as a separate first-contact check. The two
+seeds still saw identical passages and order. Change the order
+and test unrelated ordinary material as well.

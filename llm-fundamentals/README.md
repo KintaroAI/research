@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-28)** · 128 experiments through [00127](00127-gradual-style/README.md). The rolling mean missed both gradual changes with exactly the same texts. Shakespeare worsened by 0.398–0.400 during return. The permanent pair lost at most 0.00332. F119 is running.
+**State (2026-12-28)** · 129 experiments through [00128](00128-first-shakespeare/README.md). Two new story-only models split after 18 passages on first seeing Shakespeare. Through return they lost 0.01252 and improved 0.00280 versus losses of 0.31448 and 0.31505 alone. F119 is running.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -300,6 +300,7 @@ pip install torch numpy
 | [00125-rolling-loss](./00125-rolling-loss/) | Complete | Checking after each passage recovered both misses. All six splits passed after 17–23 passages, using 12.43–12.52% fewer forecasts than a permanent pair. |
 | [00126-choose-style](./00126-choose-style/) | Complete | Three private groups passed. Feedforward plus embeddings and final norm was smallest, with 17.6% fewer inference weights and 29.4% less training storage. |
 | [00127-gradual-style](./00127-gradual-style/) | Complete | Rolling missed both gradual changes with the same texts. Shakespeare loss rose 0.398 and 0.400 on return, at most 0.0034 with a permanent pair. |
+| [00128-first-shakespeare](./00128-first-shakespeare/) | Complete | After story-only pretraining from two seeds, Rolling caught first Shakespeare exposure at 18. Return losses changed by +0.01252 and −0.00280 versus +0.31448 and +0.31505 alone. |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 

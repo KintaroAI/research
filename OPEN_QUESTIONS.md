@@ -98,6 +98,9 @@ are gradual, Shakespeare is wholly new or the backup is smaller?
 [F127](llm-fundamentals/00127-gradual-style/README.md) lost both splits when
 only timing changed. Can repeated rare losses reveal a
 change while the rolling threshold is still low?
+[F128](llm-fundamentals/00128-first-shakespeare/README.md) confirmed acquisition
+at first contact in the abrupt Fresh order on two new starts.
+How does first exposure interact with gradual arrival?
 
 **Detecting an unfamiliar change.** [F118](llm-fundamentals/00118-frozen-alarms/README.md)
 detected all 96 change positions with two signals from one

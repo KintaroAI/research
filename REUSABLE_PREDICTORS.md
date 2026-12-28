@@ -25,8 +25,10 @@ missed twice in [F123](llm-fundamentals/00123-notice-style/README.md).
 [F127](llm-fundamentals/00127-gradual-style/README.md) missed both gradual
 arrivals with the same texts. The reference rose too. Loss
 rose 0.398–0.400 versus at most 0.00332 with Permanent.
-Check repeated unusual passages and first exposure.
-[See why the detector missed](/home/user/data/research/llm-fundamentals/exp_00127/001_gradual/comparison.html).
+[F128](llm-fundamentals/00128-first-shakespeare/README.md) passed on two
+new story-only starts with abrupt first exposure. Test
+repeated unusual passages, including gradual first exposure.
+[Watch the first encounter](/home/user/data/research/llm-fundamentals/exp_00128/001_first/comparison.html).
 
 [F126](llm-fundamentals/00126-choose-style/README.md) gave each
 pair its own decisions after [F124](llm-fundamentals/00124-private-style/README.md).
