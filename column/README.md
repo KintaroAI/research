@@ -324,6 +324,7 @@ Pure CPU, PyTorch. ~5,000 steps/s for instantaneous and streaming.
 | [00082](00082-ambiguous-feedback/README.md) | Can two senders relearn at the same time? | Planned · Relay the other reader’s report, reject ambiguous corrections and compare blind withholding, C81 Readers and Direct. |
 | [00083](00083-learning-from-anchors/README.md) | Can one labeled cell teach its neighbors? | Planned · Keep learned upper readers and start empty lower cells with one direct anchor per cycle, clustered labels, premature teaching or all direct reports. |
 | [00084](00084-relative-messages/README.md) | Can temporal changes replace every lower label? | Planned · Relearn lower rules from changes, reconcile signs locally and test ordinary ranking and shuffled order. |
+| [00085](00085-transition-votes/README.md) | Can a lower cell learn from unreliable changes without accumulating mistakes? | Planned · Fit Boolean rules to transitions and compare live and frozen predictions at one, two and four simultaneous input flips. |
 
 ## Repository structure
 
