@@ -577,3 +577,12 @@ beat both permanent and unrestricted competition on both cohorts
 at two calls per scene. Costs include a full initial bank and sender
 counts through 512. Test protecting a leader against eviction and
 check whether that delays adaptation on a changed rule.
+
+## Separate protection of stationary rules from adaptation
+
+**28 December 2026.** [C69](column/00069-supported-pairs/README.md)
+prevented seven evictions, with no threats on either fresh layout.
+Unconditional protection tied on the final static test. Limit the
+claim to these stationary data. After a change, even the better
+schedule lacked the required pair on 47 of 64 lists. Test how to
+discard obsolete evidence.

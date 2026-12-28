@@ -109,9 +109,11 @@ but only 10/32 lists kept both inputs.
 
 **Answered for stationary XOR on 28 December.** [C68](column/00068-reopen-links/README.md)
 recovered 26 of 28 initial omissions with six pairs after discovery.
-All three final failures once had the correct leader. Can a cell
-protect a locally consistent leader while remaining able to adapt
-when the required pair changes? Can we avoid storing all 276 pairs
+All three final failures once had the correct leader. [C69](column/00069-supported-pairs/README.md)
+protected all seven threatened leaders on static tests. Only 17 of
+64 learned a changed rule and the other 47 never had both inputs.
+After a contradiction, should a receiver clear sender statistics,
+pair votes or both? Can we avoid storing all 276 pairs
 even at the start?
 
 [Learned connections protocol](REUSABLE_PREDICTORS.md#3-learned-connections)

@@ -1,6 +1,6 @@
 # column
 
-**Current · 2026-12-28** · [c/00068](00068-reopen-links/README.md) · Complete. Revising four sender slots solved 45 of 48 independent XORs. Final errors fell from 3,540 with a permanent list to 373 per 12,288. Keeping every pair made 924.
+**Current · 2026-12-28** · [c/00069](00069-supported-pairs/README.md) · Complete. Protecting supported input pairs prevented seven evictions on fixed XOR. Only 17 of 64 learned the changed rule. All 47 failures lacked the new pair.
 Self-organizing competitive categorization cell — a cortical minicolumn model.
 
 ## What
@@ -309,6 +309,7 @@ Pure CPU, PyTorch. ~5,000 steps/s for instantaneous and streaming.
 | [00066](00066-single-partner/README.md) | Can a single partner vote reveal XOR among independent fair senders? | Complete · Adjusted beat Raw on four seeds but missed six useful pairs per seed on every draw. Open made 528 final errors versus 2,788 for Adjusted per 8,192, storing 276 pairs instead of six. |
 | [00067](00067-demoted-pairs/README.md) | Should the challenger schedule change when every pair is demoted? | Complete · The local switch stayed on for 89% of long-noise recovery and 8% of short. It reduced exits against Wait but had 90 more live errors after long noise. Keep Count. |
 | [00068](00068-reopen-links/README.md) | Can reopening four sender positions recover XOR pairs missed during discovery? | Complete · Reopening by cumulative conditional covariance solved 45/48 at two calls. Every one of the 32 new admissions learned in 5–24 updates. All three final failures had once been solved. |
+| [00069](00069-supported-pairs/README.md) | Can local votes prevent the loss of a solved XOR pair? | Complete · Support kept 63/64 on fixed XOR. Always tied on final errors. Only 17/64 recovered a silent change and every failure lacked the required pair throughout. |
 
 ## Repository structure
 

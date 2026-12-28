@@ -27,8 +27,13 @@ Keep Count as reference and pause this comparison.
 four inputs using cumulative evidence and solved 45/48 independent
 XORs at two checks per scene. Final errors fell to 373 versus 3,540
 with fixed lists and 924 with all pairs. All three failures once had
-a correct leader. Test local protection and its cost when rules change.
-[Inspect a revision](/home/user/data/research/column/exp_00068/001_reopen/comparison.html).
+a correct leader.
+[C69](column/00069-supported-pairs/README.md) prevented all
+seven later losses. Unconditional protection tied at the end. When
+one input changed only 17/64 learned the new rule. All other lists
+lacked the new pair. Compare resetting sender counts, votes or both
+against giving each cell more time.
+[Inspect access after a change](/home/user/data/research/column/exp_00069/003_support/comparison.html).
 
 [Shakespeare parent messages](DECISIONS.md#pause-shakespeare-parent-messages)
 remain paused.

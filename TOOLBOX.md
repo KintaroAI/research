@@ -717,6 +717,15 @@ quadrupled relative to C66. All three final failures previously had
 a correct leader. Measure both gains and evictions at every revision.
 [Trace each change](/home/user/data/research/column/exp_00068/001_reopen/comparison.html).
 
+**Reserve locally verified inputs** [C69]. At later revisions
+protect a leader with all four entries seen and zero contradictions
+to a two-input rule. On eight layouts this avoided seven evictions,
+with 136 final errors per 16,384 versus 373 without protection.
+Protecting every leader tied on that test. Neither fresh layout
+threatened a correct leader. After changing one XOR operand,
+only 17 of 64 recovered. The other 47 never had both new inputs
+together. Check access separately from the accuracy of stored votes.
+
 **Compare recent and lifetime access** [C64]. At two checks per
 scene, try the challenger waiting longest instead of the least
 used. With noise until separation Wait rechecked all 38 displaced
@@ -2268,14 +2277,14 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-28 the toolbox links all **695 numbered reports**. The 150 recent records include replications,
+As of 2026-12-28 the toolbox links all **696 numbered reports**. The 151 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
 | Series | Reports | December 27–28 additions | Numbering |
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
-| Columns | 68 | [C17]–[C68] | Includes the earlier [C1]–[C16] baselines |
+| Columns | 69 | [C17]–[C69] | Includes the earlier [C1]–[C16] baselines |
 | LLM fundamentals | 109 | [F22]–[F108] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 484 | [V482]–[V485] | Skips 00048 |
 
@@ -2388,6 +2397,7 @@ Run `./research check` after editing.
 [C66]: column/00066-single-partner/README.md
 [C67]: column/00067-demoted-pairs/README.md
 [C68]: column/00068-reopen-links/README.md
+[C69]: column/00069-supported-pairs/README.md
 
 [F1]: llm-fundamentals/00001-karpathy-gpt-local/README.md
 [F2]: llm-fundamentals/00002-llama2c-shakespeare/README.md

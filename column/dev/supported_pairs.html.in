@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>C69 · Protecting a learned pair</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f3eb;color:#153837;font:15px/1.45 system-ui,sans-serif}
+main{max-width:1080px;margin:auto;padding:20px}header{padding:10px 0 14px}
+header small{letter-spacing:2px;color:#166753}small,label,th{font-size:12px;font-weight:650;color:#45605f}
+h1{font:normal clamp(32px,5vw,46px)/1.12 Georgia,serif;letter-spacing:-.025em;margin:8px 0 10px}
+h2{font-size:19px;margin:0 0 8px}p{color:#405a60;font-size:14px;max-width:94ch;margin:6px 0}
+section,article{min-width:0;background:white;border:1px solid #d4dfda;border-radius:12px;padding:16px}
+section,.grid{margin-bottom:14px}
+.grid,.controls{display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.controls{grid-template-columns:repeat(4,minmax(0,1fr))}
+select{display:block;width:100%;border:1px solid #bdd1ca;border-radius:6px;background:#fff;color:inherit;font-size:15px;padding:8px 5px}
+.time{display:flex;gap:10px;align-items:center;margin:12px 0}
+.time strong{white-space:nowrap}input{width:100%;accent-color:#0f6c61}
+button{background:#e4eeea;border-radius:6px;border:0;padding:7px 12px;font-size:15px;color:inherit;cursor:pointer}
+.chip{display:inline-block;background:#e5ebe8;margin:3px 2px;padding:3px 7px;border-radius:4px}
+.good,.picked{color:#0c5f4c;background:#d8f2e7}.bad{color:#94330a;background:#fde6d7}
+.chip,table,button{font-variant-numeric:tabular-nums}.scroll{overflow:auto}
+table{width:100%;border-collapse:collapse}td,th{padding:6px 7px;text-align:right;white-space:nowrap;border-top:1px solid #dce5e1}
+td:first-child,th:first-child{text-align:left}
+article table{font-size:13px}article td,article th{padding:6px 5px}
+.hint{font-size:13px}#stages{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:13px 0 9px}
+#stages button[aria-pressed=true]{background:#116553;color:white}
+@media(max-width:840px){main{padding:10px}section,article{padding:11px}.grid{grid-template-columns:1fr}
+.controls{grid-template-columns:repeat(2,minmax(0,1fr));align-items:end}.time{gap:6px}input{min-width:0}td,th{padding:6px 4px}button{padding:6px}}
+</style>
+<main>
+<header><small>C69 · LEARNED CONNECTIONS</small>
+<h1>Protecting a learned pair</h1>
+<p>Four senders leave six possible pairs. If the leading pair fits every local report, should it keep both positions when the sender list changes?</p></header>
+<section>
+<div class="controls">
+<label>Task<select id="task"><option>Static</option><option>Changed</option><option>Hidden</option></select></label>
+<label>Seed<select id="seed"></select></label>
+<label>Receiver<select id="receiver"></select></label>
+<label>Compare Support with<select id="policy"></select></label>
+</div>
+<div id="stages"></div>
+<div class="time"><strong id="position"></strong><button id="prev" aria-label="Previous scene">−</button><input id="scene" aria-label="Live scene" type="range" min="257" max="640" value="513"><button id="next" aria-label="Next scene">+</button></div>
+<div id="truth"></div>
+<p class="hint" id="context"></p>
+</section>
+<div class="grid"><article id="left"></article><article id="right"></article></div>
+<section>
+<h2>Errors across all eight receivers</h2>
+<div class="scroll">
+<table><thead><tr><th>Method</th><th>Supported</th><th>Overrides</th><th>385–512</th><th>513–640</th><th>Final test</th><th>Exact</th><th>Old test</th></tr></thead>
+<tbody id="totals"></tbody></table></div>
+<p class="hint">Supported and Overrides count decisions at the three later revisions, out of 24. The two live intervals cover 1,024 predictions each. Final test counts errors on 2,048 fresh examples after scene 640. Exact counts final leaders using the correct pair with all four XOR votes. Old test uses the original targets after a switch.</p>
+</section>
+<p class="hint">Support reserves the leading pair if all four patterns have appeared and one two-input rule fits all reports. Always reserves it regardless. Cumulative ranks senders without protection. Open keeps all 276 pairs. Each method checks two pairs. A dot in the four votes means a tie and predicts zero. Sender and receiver IDs start at one.</p>
+</main>
+<script>
+const data=__DATA__;
+const pairs=__PAIRS__;
+const el=id=>document.getElementById(id)
+const dates=[256,384,512],arms=['Support','Cumulative','Always','Open']
+for(const s of [6802,6501,6502,6601,6602,6801,6901,6902])el('seed').add(new Option(s))
+for(let n=1;n<=8;n++)el('receiver').add(new Option(n))
+el('receiver').value=5
+for(const arm of arms.slice(1))el('policy').add(new Option(arm))
+for(const n of dates){
+ const b=document.createElement('button')
+ b.textContent=(n+1)+'–'+(n+128)
+ b.onclick=()=>{el('scene').value=n+1;update()}
+ el('stages').append(b)
+}
+const chip=(text,cls='')=>'<span class="chip '+cls+'">'+text+'</span>'
+const cells=a=>a.map(v=>'<td>'+v+'</td>').join('')
+const label=pair=>pair.map(i=>'S'+(i+1)).join(' + ')
+function update(){
+ const task=el('task').value,seed=el('seed').value,j=+el('receiver').value-1,other=el('policy').value
+ const t=+el('scene').value-257,w=Math.floor(t/128),n=dates[w],r=data[seed+'-'+task]
+ const hidden=task==='Hidden',changed=task==='Changed',shift=changed&&n>=384
+ const pair=offset=>[r.layout[(j+offset)%8],r.layout[(j+1+offset)%8]]
+ const target=hidden?[]:pair(Number(shift)),x=r.rows[t],answer=+x[24+j]
+ const tag=i=>chip('S'+(i+1)+' = '+x[i],target.includes(i)?'good':'')
+ el('position').textContent='Scene '+(t+257)
+ Array.from(el('stages').children).forEach((b,i)=>b.setAttribute('aria-pressed',i===w))
+ el('truth').innerHTML='<b>Target</b> '+(hidden?'Hidden XOR':target.map(tag).join(' XOR '))+' → '+chip(answer)
+ el('context').textContent=changed?'The target shifts without warning from '+label(pair(0))+' to '+label(pair(1))+' on scene 385. The revision after 384 sees only the old rule.':
+    hidden?'The target comes from an independent ring. None of the visible senders determines it.':'The target pair stays fixed. Green sender labels mark the true inputs.'
+ function card(arm){
+   const m=r.methods[arm],q=r.stats[arm].receivers[j],d=r.decisions[arm][n][j]
+   const [id,votes]=m.frames[j][t],inputs=pairs[id],pred=Number(votes[+x[inputs[0]]*2+Number(x[inputs[1]])]==='1')
+   const kept=m.links[w][j],leader=pairs[m.leaders[w][j][0]]
+   let html='<h2>'+arm+'</h2><div>Live pair '+inputs.map(tag).join(' ')+chip(votes)+chip('Guess '+pred,pred===answer?'good':'bad')+'</div>'
+   html+='<p>Leader after '+n+' and before revision · '+label(leader)+' · '+d.seen+' reports · '+d.errors+' contradictions</p>'
+   html+='<p>Kept '+(kept.length===24?'all 24 senders':kept.map(i=>chip('S'+(i+1),target.includes(i)?'good':'')).join(''))+'</p>'
+   html+='<div class="scroll"><table><thead><tr><th>After</th><th>Support</th><th>Reserve</th><th>Override</th><th>Next errors</th></tr></thead><tbody>'
+   dates.forEach((k,i)=>{
+     const h=r.decisions[arm][k][j]
+     html+='<tr class="'+(w===i?'picked':'')+'">'+cells([k,...[h.supported,h.reserved,h.override].map(y=>y?'Yes':'No'),q.errors[i+2]])+'</tr>'
+   })
+   return html+'</tbody></table></div><p class="hint">An override changes the top four. Next errors counts the next 128 live predictions.</p>'
+ }
+ el('left').innerHTML=card('Support');el('right').innerHTML=card(other)
+ el('totals').innerHTML=arms.map(arm=>{
+   const stats=r.stats[arm],actual=changed?r.new[arm]:stats,decisions=Object.values(r.decisions[arm]).flat()
+   const count=key=>decisions.filter(d=>d[key]).length
+   const exact=hidden?'—':actual.receivers.filter(u=>u.access.at(-1).end).length
+   return '<tr>'+cells([arm,count('supported'),count('override'),stats.blocks[3].errors,stats.blocks[4].errors,
+     actual.frozen['640'].errors,exact,changed?stats.frozen['640'].errors:'—'])+'</tr>'
+ }).join('')
+}
+for(const k of ['task','seed','receiver','policy','scene'])el(k).oninput=update
+el('prev').onclick=()=>{el('scene').stepDown();update()}
+el('next').onclick=()=>{el('scene').stepUp();update()}
+update()
+</script></html>
