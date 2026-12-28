@@ -1,67 +1,104 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>A long absence · F00053</title>
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Learning through a long absence · F109</title>
 <style>
-*{box-sizing:border-box}body{max-width:1000px;margin:auto;padding:30px 4%;font:16px/1.52 system-ui,sans-serif;color:#193540;background:#f2f6f4}
-header{font:600 13px ui-monospace,monospace;letter-spacing:.05em;color:#156752}h1{font-size:clamp(30px,5vw,46px);letter-spacing:-.04em;line-height:1.1;margin:13px 0}h2{font-size:21px;margin:0}
-p{max-width:80ch;margin:9px 0 15px}section{background:white;border:1px solid #d5e0df;border-radius:15px;padding:20px;margin:15px 0}
-label,select{display:block;max-width:100%;font:600 14px system-ui,sans-serif;color:inherit}
-select{padding:6px;margin-top:4px;border:1px solid #9cb2ba;background:white;border-radius:6px}
-.controls{display:flex;flex-wrap:wrap;gap:14px}input{width:100%;accent-color:#207564}
-canvas{width:100%;height:184px;display:block;background:#f5f8f8;border-radius:5px}
-small{color:#4c636d}table{width:100%;font-size:15px;border-collapse:collapse;font-variant-numeric:tabular-nums}
-td,th{padding:7px;text-align:right;border-bottom:1px solid #dbe4df}td:first-child,th:first-child{text-align:left}tr.on{background:#e0f0e9}
-#finding{padding:12px 14px;background:#eaf3ef;border-radius:6px}b{color:#aa5113}strong{color:#176559}
-@media(max-width:580px){body{padding:15px 3%}section{padding:11px}td,th{padding:6px 2px;font-size:12px}}
-canvas{height:210px}.legend{display:flex;gap:18px;flex-wrap:wrap;font-weight:bold;font-size:14px}.legend span{display:inline-block;background:#f6f8f7;padding:4px 10px;border-radius:5px}
-#bars{display:grid;grid-template-columns:repeat(12,1fr);gap:4px;margin:12px auto}
-button{border:2px solid transparent;border-radius:5px;padding:8px 0;font:600 13px system-ui;cursor:pointer;color:#143842}
-button[aria-pressed=true]{border-color:currentColor}
-@media(max-width:390px){td,th{font-size:10px;padding:5px 1px}button{font-size:11px}section{padding:10px}}
-</style><header>F00053 &nbsp; / &nbsp; CONTINUAL LEARNING</header>
+*{box-sizing:border-box}
+:root{--ink:#182e36;--sub:#435c66;--low:#21615b;--high:#a5381d;--paper:#f3f3eb;--line:#d5d9ce}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.48 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1040px;margin:auto;padding:32px 24px 60px}
+h1,h2{font:normal clamp(2.4rem,6vw,4.1rem)/1.1 Georgia,serif;letter-spacing:-.03em;margin:10px 0}
+h2{font-size:clamp(1.5rem,4vw,2rem)}
+p{max-width:78ch;margin:10px 0}
+small,.sub{color:var(--sub);font-size:.88rem}
+header small{color:var(--low);letter-spacing:.12em;font-size:.8rem;font-weight:750;text-transform:uppercase}
+section{background:#fff;border:1px solid var(--line);padding:18px 24px 22px;border-radius:12px;margin-top:16px}
+nav,.head{display:flex;align-items:flex-start;flex-wrap:wrap;gap:12px;margin:22px 0 8px}
+.head{justify-content:space-between}
+label{flex:1;min-width:170px;font-size:.82rem;font-weight:650}
+button,select{font:inherit;cursor:pointer;color:var(--ink);background:white;border:1px solid #9ba9a8;border-radius:6px;padding:8px}
+select{display:block;margin-top:5px;font-size:.96rem;width:100%}
+#timeline{display:flex;gap:4px;flex-wrap:wrap}
+button{font-size:.91rem;font-weight:600;flex:1}
+button[aria-pressed=true]{color:white;background:var(--ink)}
+:focus-visible{outline:3px solid #bd7b04;outline-offset:2px}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:24px 0 12px}
+.cards div{background:#e8ede6;border-radius:6px;padding:14px}
+.cards b{display:block;font-weight:600;font-size:clamp(1.35rem,4vw,2.2rem)}
+.bad{color:var(--high)}.good{color:var(--low)}
+.scroll{max-width:100%;overflow:auto}
+table{width:100%;border-collapse:collapse;text-align:right;margin:12px 0}
+th,td{padding:9px 8px;white-space:nowrap;border-bottom:1px solid var(--line)}
+th:first-child,td:first-child{text-align:left;padding-left:0}
+thead{font-size:.82rem;color:var(--sub)}
+thead th{font-weight:600}
+.spark{vertical-align:middle}
+tr.active{background:#eff5f2}
+#probe{min-width:160px}
+footer{margin-top:16px}
+@media(max-width:670px){main{padding:18px 12px}section{padding:10px 12px}nav{gap:8px}label{min-width:125px}.cards{grid-template-columns:1fr;gap:6px}.cards div{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px}th,td{font-size:.86rem;padding:8px 6px}table{margin-bottom:6px}}
+</style>
+<main>
+<header><small>F109 · Four competing Transformers</small>
 <h1>What survives a long absence?</h1>
-<p>A single learner detected a new style after a few excerpts. It kept a moving average as a second predictor. Now the familiar style disappears for 6,656 updates. How much can the returning learner still predict before it sees another example?</p>
-<div class="controls"><label>First skill<select id="key"><option value="SG">Shakespeare</option><option value="GS">TinyStories</option></select></label>
-<label>Who learns?<select id="kind"></select></label></div>
-<section><h2>Can each branch still read both texts?</h2>
-<p>Original and later tests contain different passages. Lower bits per byte are better. Predictions combine both models using earlier errors. The held-out tests never train them.</p>
-<label>Passages<select id="probe"><option value="old-">Original</option><option value="end-">Later</option></select></label>
-<div id="tables"></div>
-<p>Time is measured from the first change. At 6,656 the earlier text is still absent. At 7,168 both sources have returned for four visits each.</p></section>
-<section><h2>Who took the extra updates?</h2><p>Each square represents 64 successive excerpts from the extra novel text. The number counts updates on the saved average. Select a square to inspect it.</p>
-<div id="bars"></div><p id="detail"></p><p id="stat"></p></section>
-<section><h2>First visits back</h2><p>Each row shows 64 new excerpts, predicted before learning. The final column counts updates assigned to Saved.</p>
-<table id="returns"></table><p id="finding"></p><small>Fixed trains only Live. The Live column of Fixed is the cost of using one learner. Winner trains whichever branch predicted the completed excerpt better. Neither gets the source name.</small></section>
+<p>Starting with the same four models, teach them only stories from a new generator. Check six old skills before they get another chance to practice. Lower loss is better.</p></header>
+<nav aria-label="Experiment">
+<label>Initial order<select id="order"><option value="SG">Shakespeare first</option><option value="GS">Stories first</option></select></label>
+<label>During training<select id="train"><option>Table</option><option>Free</option></select></label>
+<label>On the tests<select id="test"><option>Table</option><option>Free</option></select></label>
+</nav>
+<p class="sub">Free lets all four compete. Table starts with a pair and adds the other two on close calls. Each expert predicts 32 characters to qualify. We score the winner on the next 96.</p>
+<section>
+<h2>Follow the tests</h2>
+<p class="sub">Choose a training step. Changes are in bits per character relative to step zero under the selected test rule.</p>
+<div id="timeline" aria-label="Training steps"></div>
+<div class="cards" id="cards" aria-live="polite"></div>
+<div class="scroll" tabindex="0"><table aria-label="Test results"><thead><tr><th>Probe</th><th>Loss</th><th>Change</th><th>Initial winners</th><th>Routing</th><th>Switched</th><th>All steps</th></tr></thead><tbody id="tests"></tbody></table></div>
+<p class="sub">The change splits into two parts. First score the updated models while keeping each passage’s original winner. Then allow the winner to change. The small plots use a shared scale. The dashed line marks zero and the dot marks your step.</p>
+<p class="sub">Aim to improve new stories by at least 0.03 and keep every old increase at or below 0.03. The formal decision uses matching training and test rules at the final step.</p>
+</section>
+<section>
+<div class="head"><h2>Who got the practice?</h2><label>Inspect a probe<select id="probe"></select></label></div>
+<p id="stream"></p>
+<div class="scroll" tabindex="0"><table aria-label="Individual predictors"><thead><tr><th>Child</th><th>Updates</th><th>Won initially</th><th>Wins now</th><th>Own loss</th><th>Own change</th></tr></thead><tbody id="children"></tbody></table></div>
+<p class="sub">Own loss scores the same passages on each child, including passages it would never win. Updates count all new training examples won so far. Initial family names follow ancestry.</p>
+</section>
+<footer><small>S and G are Shakespeare and GPT-4 TinyStories. The exchanged versions swap i and o. Original tests come from F64. The new stories are GPT-3.5 TinyStories. One seed and two prior training orders share these passages.</small></footer>
+</main>
 <script>
-const data=__DATA__,el=k=>document.getElementById(k),fmt=n=>n==null?'—':n.toFixed(4)
-let key,arm,j=0
-const name=x=>x==='S'?'Shakespeare':'TinyStories'
-function table(head,rows){return '<tr>'+head.map(x=>'<th>'+x+'</th>').join('')+'</tr>'+rows.map(row=>'<tr class="'+(row[0]==='6,656'?'on':'')+'">'+row.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')}
-function tests(){
- el('tables').innerHTML=[key[0],key[1]].map(k=>{
-  const n=el('probe').value+k,p=data.before[key[0]].before[n].live
-  const rows=[['Before',fmt(p),'—','—'],...Object.entries(arm.probes).map(([step,values])=>[Number(step).toLocaleString('en-US'),fmt(values[n].live),fmt(values[n].saved),fmt(values[n].routed)])]
-  return '<h3>'+name(k)+(k===key[0]?' · familiar':' · new')+'</h3><table>'+table(['Updates','Live','Saved','Pair'],rows)+'</table>'
- }).join('')
+const data=/*SCORES*/;
+const el=id=>document.getElementById(id);
+const names={S:'Shakespeare',Sio:'S exchanged',G:'Stories',Gio:'G exchanged','end-S':'Original S','end-G':'Original G',H:'New stories'};
+const steps=Object.keys(data.SG.points), fmt=n=>n.toLocaleString('en-US');
+const delta=n=>(n>=0?'+':'')+n.toFixed(5);
+const limit=Math.max(.03,...Object.values(data).flatMap(d=>Object.values(d.points).flatMap(p=>Object.values(p.test).flatMap(t=>Object.values(t).flatMap(m=>Object.values(m).map(r=>Math.abs(r.delta)))))));
+let step=steps.at(-1);
+function plot(values){
+ const x=i=>6+i*18,y=v=>19-v/limit*16;
+ return '<svg class="spark" aria-hidden="true" width="120" height="38"><line x1="4" y1="19" x2="116" y2="19" stroke="#879596" stroke-dasharray="3 2"/><polyline fill="none" stroke="#15554e" stroke-width="2" points="'+values.map((v,i)=>x(i)+','+y(v)).join(' ')+'"/><circle r="4" fill="#b44422" cx="'+x(steps.indexOf(step))+'" cy="'+y(values[steps.indexOf(step)])+'"/></svg>'
 }
-function blocks(){
- const block=arm.blocks[j]
- el('detail').textContent='Updates '+(513+64*j)+'–'+(576+64*j)+' · Saved was the better predictor on '+block.best+' of 64 and received '+block.saved+' updates. Combined loss was '+fmt(block.loss)+'.'
- ;[...el('bars').children].forEach((b,i)=>b.setAttribute('aria-pressed',j===i))
+function card(text,value,extra,cls=''){return '<div><small>'+text+'</small><b class="'+cls+'">'+value+'</b><small>'+extra+'</small></div>'}
+function draw(){
+ const d=data[el('order').value].points, train=el('train').value, test=el('test').value, group=el('probe').value;
+ const read=s=>d[s].test[train][test], r=read(step), start=read('0'), stream=d[step].stream[train];
+ const old=Object.keys(names).filter(k=>k!=='H'), worst=old.reduce((a,b)=>r[a].delta>=r[b].delta?a:b);
+ const nbad=old.filter(k=>r[k].delta>.03).length;
+ for(const b of el('timeline').children)b.setAttribute('aria-pressed',b.value===step);
+ el('cards').innerHTML=card('New stories',delta(r.H.delta),'change',r.H.delta<=-.03?'good':'')+
+  card('Largest old change',delta(r[worst].delta),names[worst],nbad?'bad':'')+card('Old tests retained',(6-nbad)+' / 6','within limit');
+ el('tests').innerHTML=Object.entries(names).map(([k,n])=>{
+  const a=r[k], cls=k==='H'?(a.delta<=-.03?'good':''):(a.delta>.03?'bad':'');
+  return '<tr class="'+(k===group?'active':'')+'"><th scope="row">'+n+'</th><td>'+a.bpc.toFixed(5)+'</td><td class="'+cls+'">'+delta(a.delta)+'</td><td>'+delta(a.fixed_delta)+'</td><td>'+delta(a.winner_effect)+'</td><td>'+a.changed+' / '+a.selected.reduce((a,b)=>a+b)+'</td><td>'+plot(steps.map(s=>read(s)[k].delta))+'</td></tr>'
+ }).join('');
+ el('stream').textContent=stream?fmt(+step)+' updates, '+stream.candidates.toFixed(3)+' candidates per passage and '+stream.bpc.toFixed(5)+' bits per character online.':'Before the first story update.';
+ el('children').innerHTML=['S0','S1','G0','G1'].map((n,i)=>'<tr><th scope="row">'+n+'</th><td>'+fmt(stream?stream.updates[i]:0)+'</td><td>'+start[group].selected[i]+'</td><td>'+r[group].selected[i]+'</td><td>'+r[group].child_bpc[i].toFixed(5)+'</td><td>'+delta(r[group].child_bpc[i]-start[group].child_bpc[i])+'</td></tr>').join('');
 }
-function show(){
- arm=data.arms[key][el('kind').value];j=0;tests()
- el('bars').innerHTML=arm.blocks.map((b,i)=>'<button aria-label="Group '+(i+1)+'" style="background:'+(b.saved?'#f9c287':'#c7e5d9')+'">'+b.saved+'</button>').join('')
- ;[...el('bars').children].forEach((b,i)=>b.onclick=()=>{j=i;blocks()})
- blocks()
- el('stat').textContent='Saved received '+arm.added.saved_updates+' of '+arm.added.length.toLocaleString('en-US')+' additional updates.'
- el('returns').innerHTML=table(['Visit','Live','Saved','Pair','Updates'],(arm.visits||[]).map((v,i)=>[(i+1)+' · '+key[i%2],fmt(v.live),fmt(v.saved),fmt(v.routed),v.saved_updates]))
- const result=data.decisions[key]
- el('finding').textContent=result.stopped?'The experiment stopped early.':(result.passed?'This order passed. ':'This order missed a criterion. ')+'Winner saved '+fmt(result.single_gain)+' over a single learner and '+fmt(result.paired_gain)+' over Fixed as a pair. Both gains are mean bits per byte on returns.'
+for(const [k,n] of Object.entries(names))el('probe').add(new Option(n,k));
+for(const s of steps){
+ const b=document.createElement('button');b.value=s;b.textContent=fmt(+s);b.onclick=()=>{step=s;draw()};el('timeline').appendChild(b);
 }
-function order(){
- key=el('key').value
- el('kind').innerHTML=Object.keys(data.arms[key]).reverse().map(n=>'<option value="'+n+'">'+(n==='fixed'?'Always Live':'Better predictor')+'</option>').join('')
- show()
-}
-el('key').onchange=order;el('kind').onchange=show;el('probe').onchange=tests;order()
+for(const e of document.querySelectorAll('select'))e.onchange=draw;
+draw();
 </script>
+</html>
