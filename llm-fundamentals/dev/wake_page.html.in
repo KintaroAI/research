@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Who learned on the return? · F115</title>
+<style>
+*{box-sizing:border-box}
+body{margin:auto;max-width:1100px;background:#f7f7f3;color:#1d3136;font:16px/1.5 system-ui,sans-serif;padding:22px clamp(12px,3.6vw,44px) 60px}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(30px,4.6vw,52px);line-height:1.15;letter-spacing:-.045em;margin:10px 0}h2{font-size:21px;letter-spacing:-.02em;margin:28px 0 6px}
+p{max-width:81ch}small,.tag{font:600 13px/1.4 ui-monospace,monospace;letter-spacing:.04em;color:#24685c}
+.bar,.flex{display:flex;flex-wrap:wrap;gap:12px;align-items:end}.bar{margin:18px 0 14px}.panel{padding:clamp(12px,2vw,22px);background:white;border-radius:12px;border:1px solid #dbe1df}
+select,button{background:white;padding:8px 10px;border-radius:7px;border:1px solid #c2cec8;font:inherit;color:inherit;max-width:100%}button{cursor:pointer;font-size:14px}button:disabled{opacity:.45;cursor:auto}select{display:block;margin-top:3px}
+label{font-size:14px;font-weight:600;min-width:0;max-width:100%}input{width:100%;accent-color:#237464}.key{font-size:14px}.sw{display:inline-block;width:11px;height:11px;border-radius:2px;margin-right:6px}.moving{background:#217172}.saved{background:#d99647}.idle{background:#c9d2d5}
+#strip{display:flex;gap:0;width:100%;height:40px;position:relative;margin-top:8px}.cell{flex:1;min-width:0}.marker{position:absolute;top:-5px;bottom:-5px;border-left:2px solid #17242a;pointer-events:none}.axis{display:flex;justify-content:space-between;font-variant-numeric:tabular-nums;font-size:12px}.buttons{gap:6px;margin:14px 0 4px}
+#grid{display:grid;grid-template-columns:repeat(32,1fr);gap:3px;margin:12px 0 7px}#grid span{height:18px;border-radius:2px}
+#breakdown,#description{font-size:15px;margin:.4em 0}#summary{font-weight:650;color:#1e615c}
+.scroll{max-width:100%;overflow:auto}table{border-collapse:collapse;font-variant-numeric:tabular-nums;width:100%;font-size:14px}th,td{padding:8px 10px;border-bottom:1px solid #dbe1df;text-align:right;white-space:nowrap}th{font-size:13px}td:first-child,th:first-child{text-align:left;position:sticky;left:0;background:#fff}tr.current td{background:#e5f2ef;font-weight:650}tbody tr:last-child td{border-bottom:0}
+.note{font-size:14px;margin-top:9px;color:#42595c}.bad{color:#963923}.good{color:#175d54}#verdict{font-weight:600}
+@media(max-width:510px){#grid{grid-template-columns:repeat(16,1fr)}.panel{padding:11px}.flex{gap:7px}th,td{padding:8px}.bar{gap:8px}}
+</style>
+<body>
+<div class="tag">F115 · CONTINUAL LEARNING</div>
+<h1>Who learned on the return?</h1>
+<p>One copy was learning new stories. A change in which original predictor won could activate a recent snapshot. Did letting that snapshot learn help retain both spellings?</p>
+<div class="bar">
+<label>Order of earlier practice<select id="order"><option value="SG">Shakespeare first</option><option value="GS">Stories first</option></select></label>
+<label>Stream<select id="case"><option>Early</option><option>Late</option><option>Plain</option></select></label>
+<label>Update rule<select id="arm"><option>Winner</option><option>Skip</option><option>Always</option><option>None</option><option>Store</option></select></label>
+</div>
+<p id="description"></p>
+<h2>Follow the updates</h2>
+<div class="panel">
+<div class="flex key"><span><i class="sw moving"></i>Moving learned</span><span><i class="sw saved"></i>Saved learned</span><span><i class="sw idle"></i>Skipped</span></div>
+<div id="strip" role="img" aria-label="All updates in time order"></div>
+<div class="axis"><span>1</span><span>16,384</span><span>32,768</span></div>
+<div class="flex buttons"><button id="change">First change</button><button id="alarm">After alarm</button><button id="return">Return</button><button id="end">End</button></div>
+<input type="range" id="time" min="0" max="32704" step="1" aria-label="Start of 64 passages">
+<p id="summary"></p>
+<div id="grid" role="img" aria-label="Updates in the selected window"></div><p id="breakdown"></p>
+<p class="note">Each tile shows one decision, read left to right. The lower total loss on 128 observed characters determines who earned the update. No prediction used the outcome of its own update.</p>
+</div>
+<h2>Which skills survived?</h2>
+<p>H means ordinary stories. Hio uses the same passages with i and o exchanged. Lower loss is better. All tests use the true preceding characters with learning off.</p>
+<div class="bar"><label>Measure<select id="metric"><option value="adaptive">Adaptive mixture</option><option value="guard">Two-bit hurdle</option><option value="moving">Moving alone</option><option value="saved">Saved alone</option><option value="original">Best invited original</option></select></label>
+<label>Test<select id="skill"><option>Hio</option><option>H</option><option>S</option><option>Sio</option><option>G</option><option>Gio</option><option>end-S</option><option>end-G</option></select></label></div>
+<div class="panel"><div class="scroll"><table><thead><tr><th>Update</th><th>Opening</th><th>Middle</th><th>Final</th><th>Final − middle</th></tr></thead><tbody id="tests"></tbody></table></div>
+<p id="verdict" class="note"></p><p class="note">Bits per character on the last 96 targets. S and G are older Shakespeare and story tests. Dashes indicate the copy had no access yet. On Plain, the same measurement times as Early mark three points in unchanged text.</p></div>
+<h2>Cost and live loss</h2>
+<div class="panel"><div class="scroll"><table><thead><tr><th>Update</th><th>Moving</th><th>Saved</th><th>Skipped</th><th>First 64 back</th><th>Entire return</th><th>Targets</th></tr></thead><tbody id="live"></tbody></table></div>
+<p class="note">The first three numbers count updates and skips. The next two columns show live adaptive loss. Targets count forward predictions assuming cached prefixes, excluding tests.</p></div>
+<h2>How to read the comparison</h2>
+<p>Winner trains whichever copy predicted the full passage better. Skip leaves both unchanged when the saved copy wins. Always keeps the snapshot frozen and trains moving every time. None removes the snapshot. Store saves a copy at the very beginning.</p>
+<p class="note">The adaptive mixture starts each continuation with equal weight on the available copies and the best invited original. Each actual character changes their influence on the next one. The two-bit rule commits at the prefix. Only a challenger ahead of the best invited original by more than two bits can take over. Both orders use the same new stories and one training seed.</p>
+<script>
+const data=__SCORES__;
+const el=id=>document.getElementById(id),v=id=>el(id).value,num=n=>n.toLocaleString('en-US'),fmt=x=>x==null?'—':x.toFixed(5);
+const names=['Moving','Saved','Skipped'],cls=['moving','saved','idle'],colors=['#217172','#d99647','#c9d2d5'];
+let c,track;
+function windowView(){
+ const p=+v('time'),s=track.slice(p,p+64),counts=names.map((_,i)=>[...s].filter(x=>+x===i).length);
+ el('cursor').style.left=Math.min(99.5,100*(p+32)/32768)+'%';
+ el('summary').textContent='Passages '+num(p+1)+'–'+num(p+64);
+ el('grid').innerHTML=[...s].map((x,i)=>'<span class="'+cls[x]+'" title="'+num(p+1+i)+' · '+names[x]+'"></span>').join('');
+ el('breakdown').textContent=counts.map((x,i)=>names[i]+' '+x).join('  ·  ');
+}
+function table(){
+ const m=v('metric'),k=v('skill');
+ function row(name,items){return '<tr class="'+(name===v('arm')?'current':'')+'"><td>'+name+'</td>'+items.map(x=>'<td>'+x+'</td>').join('')+'</tr>'}
+ el('tests').innerHTML=Object.entries(c.arms).map(([n,a])=>{
+  const x=Object.values(a.probes).map(p=>p[k][m]);
+  return row(n,[...x.map(fmt),x[1]==null||x[2]==null?'—':fmt(x[2]-x[1])])
+ }).join('');
+ el('live').innerHTML=Object.entries(c.arms).map(([n,a])=>row(n,[num(a.online.all.updates_m),num(a.online.all.updates_s),num(32768-a.cost.updates),fmt(a.online.return.adaptive),fmt(a.online.back.adaptive),num(a.cost.targets)])).join('');
+ const g=c.gates[v('arm')];
+ el('verdict').textContent=g?(c.name==='Plain'?'Unchanged control · '+(g.timely?'no alarm':'false alarm'):'Adaptive checks on this stream · '+(g.passed?'passed':'missed')):'Reference policy';
+}
+function choose(reset){
+ c=data.cases[v('order')+'/'+v('case')];track=c.tracks[v('arm')]||'0'.repeat(32768);
+ el('description').textContent=c.alarm===null?'Ordinary spelling throughout. The detector stayed silent.':'Spelling changed after '+num(c.offset)+' passages and returned after '+num(c.offset+16384)+'. The alarm at '+c.alarm+' kept the snapshot from '+c.snapshot+'.';
+ el('alarm').disabled=el('change').disabled=el('return').disabled=c.alarm===null;
+ let html='';
+ for(let i=0;i<32768;i+=64){
+  let s=track.slice(i,i+64),x=100*[...s].filter(j=>j==='0').length/64;
+  html+='<span class="cell" style="background:linear-gradient(0deg,'+colors[0]+' '+x+'%,'+colors[v('arm')==='Skip'?2:1]+' '+x+'%)"></span>'
+ }
+ el('strip').innerHTML=html+'<span id="cursor" class="marker"></span>';
+ if(reset)el('time').value=c.offset+16384;
+ windowView();table()
+}
+for(const id of ['order','case','arm'])el(id).onchange=()=>choose(id!=='arm');
+for(const id of ['skill','metric'])el(id).onchange=table;
+for(const id of ['change','return','alarm','end'])el(id).onclick=()=>{el('time').value=({change:c.offset,return:c.offset+16384,alarm:c.alarm,end:32704})[id];windowView()};
+el('time').oninput=windowView;el('strip').onclick=e=>{const r=el('strip').getBoundingClientRect();el('time').value=Math.round(32768*(e.clientX-r.left)/r.width-32);windowView()};
+choose(true)
+</script></body></html>
