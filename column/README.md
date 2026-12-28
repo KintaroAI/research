@@ -1,6 +1,6 @@
 # column
 
-**Current · 2026-12-28** · [c/00060](00060-early-admission/README.md) · Complete. Earlier admission cut the mean wait from 232 to 121 trials. Only one of four streams gained at 256. Early and Merit tied on all 6,144 final transfers.
+**Current · 2026-12-28** · [c/00061](00061-noisy-links/README.md) · Complete. At 25% sensor noise during discovery, accounting for shared activity kept the useful pair on 61/64 lists versus 0/64. Live errors fell from 3,552 to 348.
 Self-organizing competitive categorization cell — a cortical minicolumn model.
 
 ## What
@@ -301,6 +301,7 @@ Pure CPU, PyTorch. ~5,000 steps/s for instantaneous and streaming.
 | [00058](00058-live-practice/README.md) | Do better votes help the cells choose practice? | Complete · Crossed four practice rules and two readouts on seeds 44 and 45. Periodic got 495 and 104 more pairs right than Random at 64 with original votes. Random led by 30 and 44 at 4,096 and had lower Brier throughout those comparisons. |
 | [00059](00059-practice-timing/README.md) | Does an early lead survive a switch to random practice? | Complete · Early led Random by 660 and four correct pairs at 256, trailed by three and four at 4,096. Most early wins became shared successes. Early beat Late on final accuracy. Brier split. |
 | [00060](00060-early-admission/README.md) | Can four slots discover the useful operations sooner? | Complete · With the same 39 replacements Early admitted targets sooner. At 640 it held all 16 and selected 14. Only one of four streams gained at 256. Both schedules solved all 6,144 final transfers. |
+| [00061](00061-noisy-links/README.md) | Does background correction protect weak inputs when rhythm decoys compete for four places? | Complete · Rank senders within activity groups. After noise ended and copies diverged, 348 live and 204 final fair errors versus 3,552 and 5,435 for pooled association per 16,384 answers. Raw won live when the target was hidden. |
 
 ## Repository structure
 

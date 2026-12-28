@@ -505,3 +505,13 @@ faster useful performance. Keep Merit every 32 trials as the reference.
 Test whether a minimum amount of evidence to win helps, with storage
 and replacement unchanged. Reconsider the interval if the gain extends
 to actual answers on fresh streams.
+
+## Use activity groups when a common rhythm obscures a weak input
+
+**28 December 2026.** [C61](column/00061-noisy-links/README.md)
+found 60 clear cases where decoys displaced useful inputs under
+pooled ranking and the adjusted list recovered all four useful
+senders. Every predictor answered and errors fell at equal checks.
+Keep Raw for comparison. It won live with hidden targets and with
+complete signal loss. Test longer observation noise before extending
+this choice to settings without a clean practice interval.

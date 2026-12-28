@@ -6,7 +6,7 @@ F = language, S = sorting, C = columns, V = visual motor. Each finding holds in 
 
 ## What to try and what can fool us
 
-- **Sorting signals** Compare changes above shared activity. A constant fallback explained the gain on hidden inputs (S33).
+- **Sorting signals** Shared activity can mask weak inputs (C61). Check for fallback gains on hidden targets (S33).
 - **Clustering and local competition** Penalize frequent winners. Measure task performance separately from turnover (S27).
 - **Learning with neighboring cells** Shortlist senders for scarce checks (C32). Separate getting a slot from winning the vote (C60).
 - **Transformer fundamentals** Swap old modules into the new model. All 24 mixtures missed the joint goal (F24).

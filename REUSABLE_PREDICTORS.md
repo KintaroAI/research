@@ -23,7 +23,13 @@ a slot from 232 to 121 trials. All targets had slots at 640 but
 two lost to newer competitors. **Next cell test** · Require
 64 observations before a candidate can win and count missed
 early opportunities. [Inspect the slot histories](/home/user/data/research/column/exp_00060/001_admission/comparison.html).
-The [weaker-signal test](#3-learned-connections) is in progress.
+
+[C61](column/00061-noisy-links/README.md) protected a
+weak input by ranking within inferred activity groups. At 25%
+discovery noise it kept 61/64 useful pairs versus 0/64 for Raw.
+**Next wiring test** · Keep the noise through scene 384. Reuse
+[the exact wiring](/home/user/data/research/column/exp_00061/001_noisy_links/comparison.html)
+and test whether the advantage survives without clean practice.
 [Shakespeare parent messages](DECISIONS.md#pause-shakespeare-parent-messages)
 remain paused.
 
@@ -189,8 +195,11 @@ have learned the alphabet. Eventually test whether the learner can escalate to a
 [C32](column/00032-learned-neighbors/README.md) tested the design below on two seeds.
 The shortlist beat fixed and shuffled links without relying on refusal. Raw and
 adjusted scores kept all 32 useful pairs and tied on fresh fair scenes. [C34](column/00034-four-links/README.md)
-reduced the list to four. Both rankings still kept all useful inputs. Test
-weaker observed signals before assigning value to background correction.
+reduced the list to four. Both rankings still kept all useful inputs.
+[C61](column/00061-noisy-links/README.md) flipped one input
+and its copy together during discovery. At 25% Adjusted cut live
+errors from 3,552 to 348 with equal pair checks. Raw won live with
+hidden inputs. Test longer exposure before generalizing.
 
 Use the simpler **Reserve** rule from [C31](column/00031-repeated-patches/README.md). A leader and a
 rotating challenger preserve slow votes but react quickly to contradictions. Add the background comparison

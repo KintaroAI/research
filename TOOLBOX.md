@@ -184,7 +184,19 @@ guess. To distinguish a useful link from a safe refusal, hide or flip one input 
 [C32] instead ranked individual senders against the reported target within low and high activity.
 This kept one rhythm decoy in 192 selected links versus 64 with raw scores. Both kept all 32 useful
 pairs and tied on all four final fair tests. With four slots both rankings excluded every decoy
-on visible inputs [C34]. Verify that decoys actually displace useful inputs before crediting correction.
+on visible inputs [C34].
+
+**Rescue a weak signal from a shared rhythm** [C61]. Flip one
+original and its copy together with probability 1/4 for the first
+128 scenes. Keep the underlying target clean. Rank each sender
+by association with the reported result within high and low
+activity of the other senders. This retained the useful pair
+on 61/64 visible lists against 0/64 with pooled scores. Raw
+favored rhythm decoys. After 256 clean scenes and separation of
+the copies, adjusted ranking cut live errors from 3,552 to 348
+out of 16,384 with the same two pair checks and no fallback.
+Raw won live with hidden originals or 50% observation flips.
+[Inspect the competing inputs](/home/user/data/research/column/exp_00061/001_noisy_links/comparison.html).
 
 ### Map quality and drift checks
 
@@ -612,6 +624,15 @@ acquisition period and charge for sorting. The test used a fixed AND rule and tw
 32 visible lists. A six-pair search then made 105/8,192 recovery mistakes with either ranking.
 A single receiver accounted for all 66 final errors avoided relative to six positions. The wider
 early search still won on total mistakes. A cutoff within identical copies can select by index.
+
+**Check what the shortcut displaced** [C61]. At 25% discovery
+noise Adjusted beat Fixed, degree-preserving Shuffled, Raw,
+Open and Wide on live and independent final tests in each of
+four seeds with both report schedules. Final fair errors were
+204 versus 5,435 for Raw and 5,092 for Shuffled out of 16,384.
+All 204 came from the three lists missing the useful pair.
+Wide spent 3.6 times the pair calls. Check whether the gain
+requires clean practice before identical copies diverge.
 
 Measure time to find the cue, time to find its inputs and errors while searching separately [C26] [C27].
 Giving the most accurate challengers extra turns increased visible errors from 628 to 900 [C28].
@@ -2088,8 +2109,9 @@ The [reusable predictors plan](REUSABLE_PREDICTORS.md) sets the order and descri
 2. [Smallest necessary branch](REUSABLE_PREDICTORS.md#2-smallest-necessary-branch) compares an interface,
    private vectors, a layer and a whole predictor on the same conflicts [V481] [V295] [F27] [F97] [F99].
 3. [Learned connections](REUSABLE_PREDICTORS.md#3-learned-connections) combine the [rotating challenger](#slow-votes-and-fast-warnings)
-   and [background comparison](#rejecting-links-explained-by-shared-activity). Weaken one useful observation before
-   testing whether a decoy takes its place [C31] [S33] [C32] [C34].
+   and [background comparison](#rejecting-links-explained-by-shared-activity). At 25% discovery noise
+   this rescued useful inputs and improved prediction [C31] [S33] [C32] [C34] [C61].
+   Test whether removing the clean practice interval preserves that gain.
 4. [Recursive composition](REUSABLE_PREDICTORS.md#4-recursive-composition) tests whether learned operations
    can solve unfamiliar combinations while their weights stay frozen [C6] [C7] [C33]. Selection passed with either
    candidate first [C35]. Discovery passed under balanced and random sampling [C36] [C37].
@@ -2141,14 +2163,14 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-28 the toolbox links all **687 numbered reports**. The 142 recent records include replications,
+As of 2026-12-28 the toolbox links all **688 numbered reports**. The 143 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
 | Series | Reports | December 27–28 additions | Numbering |
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
-| Columns | 60 | [C17]–[C60] | Includes the earlier [C1]–[C16] baselines |
+| Columns | 61 | [C17]–[C61] | Includes the earlier [C1]–[C16] baselines |
 | LLM fundamentals | 109 | [F22]–[F108] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 484 | [V482]–[V485] | Skips 00048 |
 
@@ -2253,6 +2275,7 @@ Run `./research check` after editing.
 [C58]: column/00058-live-practice/README.md
 [C59]: column/00059-practice-timing/README.md
 [C60]: column/00060-early-admission/README.md
+[C61]: column/00061-noisy-links/README.md
 
 [F1]: llm-fundamentals/00001-karpathy-gpt-local/README.md
 [F2]: llm-fundamentals/00002-llama2c-shakespeare/README.md

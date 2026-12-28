@@ -1,6 +1,6 @@
 # Column
 
-Latest check (2026-12-28) · c/00060 · Complete. Earlier admission cut the mean wait from 232 to 121 trials. Only one of four streams gained at 256. Early and Merit tied on all 6,144 final transfers.
+Latest check (2026-12-28) · c/00061 · Complete. At 25% sensor noise during discovery, accounting for shared activity kept the useful pair on 61/64 lists versus 0/64. Live errors fell from 3,552 to 348.
 Self-organizing competitive categorization cell — a cortical minicolumn model.
 
 ## Repository Structure
@@ -19,7 +19,7 @@ make test               # legacy import smoke test only, see below
 ```
 
 The legacy `dev/Makefile` flattens its Python assertions into a comment.
-For C32 through C60 run `make test verify` in the experiment directory. The
+For C32 through C61 run `make test verify` in the experiment directory. The
 dedicated tests and archive checks run independently of the legacy recipe.
 
 ## Conventions

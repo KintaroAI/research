@@ -85,9 +85,13 @@ beat fixed, shuffled and unrestricted competition at two pair checks, with no fa
 on the visible recovery test. Wide search won over the full stream with 3.6 times
 the calls. Both raw and adjusted ranking kept all useful pairs. [C34](column/00034-four-links/README.md)
 kept both originals and both copies on all 32 visible lists even at four slots.
-Both rankings made the same 105 recovery errors. If one true signal and its copy
-share observation noise while the target stays clean, can a decoy displace it?
-Test whether the background correction rescues both the signal and predictions.
+Both rankings made the same 105 recovery errors.
+**Answered for transient noise on 28 December.** [C61](column/00061-noisy-links/README.md)
+kept both originals on 61/64 lists versus none for Raw at 25%
+discovery noise. Visible live errors fell from 3,552 to 348.
+Raw won when targets were hidden or flips reached 50%. Is the
+256-scene clean interval necessary? Keep the wiring fixed and
+continue the noise until copies diverge.
 
 [Learned connections protocol](REUSABLE_PREDICTORS.md#3-learned-connections)
 
