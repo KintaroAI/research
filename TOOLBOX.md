@@ -849,6 +849,17 @@ groups followed the donor on every disagreeing swap. An answer
 can depend on the messages and still use the wrong pair.
 [Compare both splits](/home/user/data/research/column/exp_00076/001_held/comparison.html).
 
+**Switch only on evidence that separates two answers** [C78].
+Both valid solutions already ranked first and second. Read both
+frozen tables. When they disagree, switch if the leader is wrong.
+One clean disagreement repaired all 16 wrong choices. Count caught
+up at the fourth event, with 64 live mistakes against 16. Updating
+both top readers let the older one return after 16 familiar scenes
+and undid all repairs. A false familiar report changed nothing.
+One false disagreement displaced every correct choice. Requiring
+confirmation prevented these losses, adding 16 mistakes on clean
+reports. [Watch the reversal](/home/user/data/research/column/exp_00078/003_routes/comparison.html).
+
 [Back to the problem list](#find-a-tool)
 
 ## Transformer fundamentals
@@ -2395,14 +2406,14 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-28 the toolbox links all **706 numbered reports**. The 161 recent records include replications,
+As of 2026-12-28 the toolbox links all **707 numbered reports**. The 162 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
 | Series | Reports | December 27–28 additions | Numbering |
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
-| Columns | 77 | [C17]–[C77] | Includes the earlier [C1]–[C16] baselines |
+| Columns | 78 | [C17]–[C78] | Includes the earlier [C1]–[C16] baselines |
 | LLM fundamentals | 111 | [F22]–[F110] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 484 | [V482]–[V485] | Skips 00048 |
 
@@ -2524,6 +2535,7 @@ Run `./research check` after editing.
 [C75]: column/00075-one-vote/README.md
 [C76]: column/00076-held-messages/README.md
 [C77]: column/00077-remembered-guesses/README.md
+[C78]: column/00078-first-disagreement/README.md
 
 [F1]: llm-fundamentals/00001-karpathy-gpt-local/README.md
 [F2]: llm-fundamentals/00002-llama2c-shakespeare/README.md

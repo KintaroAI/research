@@ -1,6 +1,6 @@
 # Column
 
-Latest check (2026-12-28) · c/00077 · Complete. Stored guesses replaced by the first observation kept the entire intact-return gain. On 26 partial returns they made 99 mistakes versus 467 when counted as observations.
+Latest check (2026-12-28) · c/00078 · Complete. With two trained solutions, switching on one disagreement repaired all 16 wrong choices and made 16 live mistakes versus 64 for continued learning. One false report displaced 16 correct routes.
 Self-organizing competitive categorization cell — a cortical minicolumn model.
 
 ## Repository Structure
@@ -19,7 +19,7 @@ make test               # legacy import smoke test only, see below
 ```
 
 The legacy `dev/Makefile` flattens its Python assertions into a comment.
-For C32 through C77 run `make test verify` in the experiment directory. The
+For C32 through C78 run `make test verify` in the experiment directory. The
 dedicated tests and archive checks run independently of the legacy recipe.
 
 ## Conventions

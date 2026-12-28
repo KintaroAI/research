@@ -147,8 +147,10 @@ learned all 16 four-input rules using frozen lower predictions.
 Every conflicting swap followed the donor. [C76](column/00076-held-messages/README.md)
 saw perfect transfer to unfamiliar combinations when the pair was
 unique. With two valid explanations every receiver learned both
-and half selected the one that failed. Can a single disambiguating
-example select the other table while leaving both skills intact?
+and half selected the one that failed. [C78](column/00078-first-disagreement/README.md)
+repaired all 16 wrong choices on one distinguishing report. With
+that report inverted it displaced every correct choice. When
+does waiting for confirmation pay for the extra clean mistakes?
 
 [Learned connections protocol](REUSABLE_PREDICTORS.md#3-learned-connections)
 

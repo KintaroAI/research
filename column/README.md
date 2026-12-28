@@ -1,6 +1,6 @@
 # column
 
-**Current · 2026-12-28** · [c/00077](00077-remembered-guesses/README.md) · Complete. Stored guesses replaced by the first observation kept the entire intact-return gain. On 26 partial returns they made 99 mistakes versus 467 when counted as observations.
+**Current · 2026-12-28** · [c/00078](00078-first-disagreement/README.md) · Complete. With two trained solutions, switching on one disagreement repaired all 16 wrong choices and made 16 live mistakes versus 64 for continued learning. One false report displaced 16 correct routes.
 Self-organizing competitive categorization cell — a cortical minicolumn model.
 
 ## What
@@ -318,6 +318,7 @@ Pure CPU, PyTorch. ~5,000 steps/s for instantaneous and streaming.
 | [00075](00075-one-vote/README.md) | Is one saved vote per pattern enough? | Complete · One vote matched full recall and saved 304 errors over empty. Borrowing one wrong vote per entry cost 5,554 more live errors than empty. Nine corrected tables lost an input and failed to recover. |
 | [00076](00076-held-messages/README.md) | Can the upper layer use unseen message vectors? | Complete · Holding out half the joint message vectors gave 100% transfer when one pair explained practice. Two explanations tied on every practice example. All cells learned both, and transfer fell to 50%. |
 | [00077](00077-remembered-guesses/README.md) | Should a remembered guess count as evidence? | Complete · Guess kept all 337 early corrections on intact returns. On 26 accepted partial returns Guess made 99 errors, One 467 and relearning 167. Only one such case was fresh. |
+| [00078](00078-first-disagreement/README.md) | Can one distinguishing observation select an already learned pair? | Complete · One disagreement repaired all 16 wrong routes. Count caught up on event four. A false report displaced 16 correct routes. Requiring confirmation protected them at a cost of 16 extra mistakes on clean reports. |
 
 ## Repository structure
 

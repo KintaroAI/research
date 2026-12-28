@@ -666,3 +666,12 @@ preserved the early advantage when the original rule returned.
 Replacing each guess on first observation recovered faster after a
 one-entry change. Reserve this recommendation for clean feedback.
 Only the forced wrong-sign test exposed an eviction difference.
+
+## Prefer informative disagreements when both solutions already exist
+
+**28 December 2026.** [C78](column/00078-first-disagreement/README.md)
+showed that one reliable disagreement can settle a tie between
+two stored readers. Confirm when a single false displacement is
+expensive. Ordinary updates caught up after four disagreements.
+Updating both readers repeatedly let the older one erase the
+choice even though neither changed its predictions.

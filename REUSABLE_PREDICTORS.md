@@ -46,9 +46,11 @@ cells solved 16/16 four-input rules and followed every donor on
 [C76](column/00076-held-messages/README.md) held out
 half the vectors. Unique pairs passed 16,384/16,384. With two
 valid explanations every cell learned both but half chose the
-one that failed on new inputs. Try selecting the trained rival
-after one informative example.
-[Inspect both routes](/home/user/data/research/column/exp_00076/001_held/comparison.html).
+one that failed on new inputs.
+[C78](column/00078-first-disagreement/README.md) repaired all
+16 wrong choices with one distinguishing report. A false report
+there displaced every correct route. Confirm when this is costly.
+[Inspect both routes](/home/user/data/research/column/exp_00078/003_routes/comparison.html).
 
 [Shakespeare parent messages](DECISIONS.md#pause-shakespeare-parent-messages)
 remain paused.
