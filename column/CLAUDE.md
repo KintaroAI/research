@@ -15,12 +15,16 @@ Self-organizing competitive categorization cell — a cortical minicolumn model.
 cd dev/
 make setup              # venv + deps
 source venv/bin/activate
-make test               # legacy import smoke test only, see below
+make test               # shared tests in dev/test_column.py
 ```
 
-The legacy `dev/Makefile` flattens its Python assertions into a comment.
-For C32 through C112 run `make test verify` in the experiment directory. The
-dedicated tests and archive checks run independently of the legacy recipe.
+The shared target runs 30 unittest cases. For C32 through C112 run
+`make test verify` in the experiment directory as well. The numbered tests
+and archive checks ran independently when the old shared recipe skipped
+its assertions. The repaired fixtures create each run directory and test
+streaming separation with a sustained source as in [C12](00012-streaming-mode/README.md).
+The earlier rapidly changing stream with a long memory remains a
+[counterexample](00104-fixed-start/README.md).
 
 ## Conventions
 
