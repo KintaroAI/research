@@ -89,6 +89,69 @@ def aggregate(group):
                 no_reversal=min(gains) >= 0, rescued=dict(saved), live=live, fair=fair, advantage=ok)
 
 
+def ballot_at(record, j, candidate, stop, flips):
+    """Reconstruct one pair's rank immediately after a recorded scene."""
+    trace = record["records"]["Adjusted"]["trace"][j]
+    left, right = audit.PAIRS[candidate]
+    losses = [0]*len(audit.RULES)
+    votes = [0]*4
+    seen = reserve = 0
+    for t, (active, *_) in enumerate(trace[:stop]):
+        if candidate not in active:
+            continue
+        seen += 1
+        scene = record["training"][t]
+        x = 2*int(scene[left])+int(scene[right])
+        report = int(scene[24+j]) ^ int(t in flips)
+        votes[x] += 2*report-1
+        previous = min(losses)
+        for i, rule in enumerate(audit.RULES):
+            losses[i] += int(rule[x] != report)
+        reserve = min(16, max(-16, reserve+(1 if min(losses) == previous else -16)))
+    return dict(loss=min(losses), cutoff=3+seen//32, reserve=reserve,
+                filled=4-votes.count(0), checks=seen)
+
+
+def describe_switches(records, summaries):
+    """Post hoc diagnostics. No role or status here is available to the learner."""
+    counts = Counter()
+    for key, pair in records.items():
+        if "-visible-" not in key:
+            continue
+        record = pair["Long"]
+        config = record["config"]
+        layout = config["layout"]
+        for receiver, linked in enumerate(record["records"]["Raw"]["links"]):
+            assert set(linked).isdisjoint(layout[:16:2])
+        assert record["records"]["Raw"] == pair["Short"]["records"]["Raw"]
+        if "-clean-" in key:
+            counts["extra_flips"] += sum(a[p] != b[p] for a, b in zip(
+                record["training"][128:384], pair["Short"]["training"][128:384], strict=True)
+                for p in layout[:8:2])
+        result = summaries[key]["Long"]
+        for j, r in enumerate(result["summary"]["stats"]["Adjusted"]["receivers"]):
+            if not r["retained"]:
+                continue
+            trace = record["records"]["Adjusted"]["trace"][j]
+            true = audit.PAIRS.index(tuple(sorted([layout[j], layout[(j+1)%8]])))
+            exact = [t for t in range(384, 640) if trace[t][0][0] == true and trace[t][1] == "0001"]
+            counts["ever"] += bool(exact)
+            counts["demoted_exact"] += sum(trace[t][2] for t in exact)
+            if result["details"]["Adjusted"][j]["end"] != "copy" or not exact:
+                continue
+            flips = config["flips"][j] if "-flips-" in key else []
+            stop = max(exact)+1
+            assert stop < len(trace)
+            successor = trace[stop][0][0]
+            before, after = (ballot_at(record, j, true, t, flips) for t in (stop-1, stop))
+            other = ballot_at(record, j, successor, stop, flips)
+            print(key, "receiver", j+1, "exact scenes", min(exact)+1, stop, "count", len(exact),
+                  "recent flipped reports", [f+1 for f in flips if stop-16 <= f < stop],
+                  "previous reserve", before["reserve"], "original", after, "next", other,
+                  "later checks of original", sum(true in x[0] for x in trace[stop:]))
+    print("Post hoc counts", dict(counts))
+
+
 def check(base, out, jobs):
     if not __debug__:
         raise SystemExit("Run with assertions enabled")
@@ -132,6 +195,7 @@ def check(base, out, jobs):
             tests[name][span] = verdict
             survives &= verdict["advantage"]
     assert report["decision"] == dict(tests=tests, survives=survives)
+    describe_switches(records, summaries)
     print("Checked", len(keys), "pairs of runs", dict(counts), "decision", report["decision"])
 
 
