@@ -1,0 +1,74 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>F130 · Rare passages</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f8f6f0;color:#182a27;font:16px/1.48 system-ui,sans-serif}
+main{max-width:1040px;margin:auto;padding:36px 18px}h1,h2{font-family:Georgia,serif;font-weight:normal;line-height:1.12;margin:6px 0 12px}h1{font-size:clamp(33px,6vw,64px)}h2{font-size:clamp(24px,4vw,32px)}section{background:white;border:1px solid #d8d9d3;padding:23px;border-radius:14px;margin:19px 0}
+p{max-width:770px;margin:12px 0}label,small,button,select{font:600 14px/1.4 system-ui;color:#34504a}
+small{color:#216253;letter-spacing:2px}button,select{display:block;padding:7px 11px;border:1px solid #94a69e;background:white;border-radius:7px;cursor:pointer}select{margin-top:6px}
+button:hover,select:hover{background:#e3f3eb}button:disabled{opacity:.4;cursor:default}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:14px}input{accent-color:#245e52;flex:1;min-width:80px}canvas{max-width:100%;width:100%;height:98px;display:block}#signals{display:grid;grid-template-columns:max-content 1fr;align-items:center;gap:8px;font-size:14px;margin:18px 0}
+#labels{display:grid;grid-template-rows:repeat(4,24.5px);align-items:center}#key{font-size:14px}.key{display:inline-block;height:11px;width:11px;margin-left:10px}
+#track{display:flex;min-width:0;align-items:center;gap:12px}#examples{font-variant-numeric:tabular-nums}
+.hint,figcaption{font-size:14px;color:#536464}.banner{background:#eef4ec;border-left:3px solid #147959;padding:10px 14px;margin:12px 0}.cost{display:grid;grid-template-columns:max-content 1fr max-content;align-items:center;gap:9px;font-size:14px}.bar{height:18px;background:#f1f0ed;overflow:hidden;border-radius:4px}.bar i{height:100%;display:block;background:#197663}.bar .alt{background:#ac5839}.bar .third{background:#3b617d}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:20px}.sheet{overflow:auto}table{width:100%;border-collapse:collapse;font-size:14px;text-align:right;font-variant-numeric:tabular-nums}td,th{border-bottom:1px solid #dededb;padding:8px 4px;white-space:nowrap}th:first-child,td:first-child{text-align:left}tr.sel{background:#f0f5ee}h3{font-size:16px}
+@media(max-width:680px){main{padding:24px 10px}section{padding:14px}.row{gap:10px}.cols{grid-template-columns:1fr;gap:6px}input{max-width:100%}.cost{font-size:13px}#track{gap:6px}button{font-size:12px;padding:7px}}
+
+canvas{height:110px}#labels{grid-template-rows:repeat(5,22px)}.summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,175px),1fr));gap:14px;margin:22px 0}
+.summary div{border-top:3px solid #367168;padding-top:9px}.summary b{display:block;font-size:26px}.summary span{font-size:14px;color:#425954}
+td:first-child,th:first-child{text-align:left}td,th{padding:10px 7px}caption{font-size:16px;text-align:left;color:#28524c;margin:18px 0 8px}
+</style>
+<main><small>F130 &nbsp; / &nbsp; ALARM TIMING</small>
+<h1>When changes arrive slowly</h1>
+<p>Compare the same learner’s pre-update prediction errors. A few difficult passages can leave the average almost unchanged. Would checking for repeated surprises catch them without raising false alarms on stories?</p>
+<div class="row"><label>Earlier order and stream<select id="stream"></select></label>
+<label>Alarm<select id="rule"><option>Mean</option><option>Suffix</option><option>Both</option><option>Twice</option><option>Four</option></select></label></div>
+<p class="banner" id="method"></p>
+<div class="summary" id="facts"></div>
+<section>
+<h2>Which passages contributed?</h2>
+<p class="hint">The first row marks Shakespeare. Green marks a positive check. The two rows at the bottom look back 128 passages, so one example may contribute to several checks. Only the first alert counts.</p>
+<div style="display:grid;grid-template-columns:max-content minmax(0,1fr);gap:8px;align-items:center">
+<div style="display:grid;grid-template-rows:repeat(6,22px);font-size:14px"><b>Text</b><b>Mean</b><b>Suffix</b><b>Both</b><b>Twice</b><b>Four</b></div>
+<canvas id="grid" width="1024" height="132" style="height:132px;width:100%;min-width:0" aria-label="128 consecutive observations and each check"></canvas>
+</div>
+<div id="track"><button id="prev">Earlier</button><input type="range" min="0" max="16256" id="index" aria-label="Window start"><button id="next">Later</button></div>
+<p id="info"></p>
+<div class="row"><button id="start">First check</button><button id="arrival">Start of mix</button><button id="alert">First alert</button><button id="end">End</button></div>
+</section>
+<section><h2>Was it safe to act?</h2>
+<p id="verdict"></p>
+<div class="sheet"><table><caption>Delay from start of mixture, or first false alert on a control</caption><thead><tr><th>Stream</th><th>Mean</th><th>Suffix</th><th>Both</th><th>Twice</th><th>Four</th></tr></thead><tbody id="all"></tbody></table></div>
+<p class="hint">A negative delay means an early false alarm. A dash means no alert. The target is 1–128 on each mixed stream and silence throughout every control. These are archived losses. No learner changes after an alert here.</p>
+</section></main>
+<script>
+'use strict'
+const [summary,traces]=@DATA@,el=k=>document.getElementById(k),val=k=>el(k).value
+const names=['Mean','Suffix','Both','Twice','Four'],fmt=x=>x===null?'—':x.toLocaleString('en-US')
+const tile=(name,v)=>'<div><span>'+name+'</span><b>'+v+'</b></div>'
+for(const k of Object.keys(summary.cases))el('stream').add(new Option(k.replace('/',' · '),k))
+el('stream').value='SG/Gradual';el('rule').value=summary.chosen||'Mean'
+function draw(){
+ const key=val('stream'),k=val('rule'),a=summary.cases[key],b=traces[key],q=summary.criteria[k],t=a.hits[k],start=+val('index')+1
+ const methods={Mean:'Compare 32 recent suffix losses with the preceding 256.',Suffix:'Check if the last 96 targets are unusually hard compared with the preceding 256 suffixes.',Both:'Require both the first 32 and last 96 targets to be unusually hard against their respective histories.',Twice:'Require two Both events in the last 128 observations.',Four:'Require four Suffix events in the last 128 observations.'}
+ el('method').textContent=methods[k]+' An unusually hard passage exceeds its preceding mean by more than three sample standard deviations.'
+ el('facts').innerHTML=tile('First alert',fmt(t))+tile('Delay',fmt(a.delays[k]))+tile('Detections in time',q.within+' / 8')+tile('False starts',q.unsafe.length)
+ const ctx=el('grid').getContext('2d')
+ ctx.clearRect(0,0,1024,132)
+ const rows=[b.play,...names.map(x=>b.events[x])].map(x=>new Set(x))
+ rows.forEach((s,r)=>{for(let i=0;i<128;i++){
+   ctx.fillStyle=s.has(i+start)?(r?'#10735c':'#af5537'):(r?'#d8e6df':'#eee7e1')
+   ctx.fillRect(i*8,r*22+2,7,18)
+ }})
+ el('info').textContent='Passages '+fmt(start)+'–'+fmt(start+127)+'. '+(a.offset?'The mixture began after '+fmt(a.offset)+' stories. First Shakespeare at '+fmt(a.first)+'.':'All 16,384 passages were stories.')
+ el('alert').disabled=!t; el('arrival').disabled=!a.offset
+ el('all').innerHTML=Object.entries(summary.cases).map(([id,v])=>'<tr class="'+(key===id?'sel':'')+'"><td>'+id+'</td>'+names.map(x=>'<td>'+fmt((v.offset?v.delays:v.hits)[x])+'</td>').join('')+'</tr>').join('')
+ el('verdict').textContent=k+(q.passed?' met all timing requirements.':q.useful?' missed the timing limit but met the secondary delay limit.':' missed the criteria.')+' '+(summary.chosen?'The predeclared choice is '+summary.chosen+'.':'No detector qualified.')
+}
+function jump(t){el('index').value=t;draw()}
+el('start').onclick=()=>jump(236);el('arrival').onclick=()=>jump(summary.cases[val('stream')].offset)
+el('alert').onclick=()=>jump(summary.cases[val('stream')].hits[val('rule')]-96)
+el('end').onclick=()=>jump(16256);el('prev').onclick=()=>jump(+val('index')-128);el('next').onclick=()=>jump(+val('index')+128)
+el('stream').onchange=()=>jump(summary.cases[val('stream')].offset||0)
+el('index').oninput=draw;el('rule').onchange=draw
+el('stream').onchange()
+</script></html>

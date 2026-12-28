@@ -26,9 +26,11 @@ missed twice in [F123](llm-fundamentals/00123-notice-style/README.md).
 arrivals with the same texts. The reference rose too. Loss
 rose 0.398–0.400 versus at most 0.00332 with Permanent.
 [F128](llm-fundamentals/00128-first-shakespeare/README.md) passed on two
-new story-only starts with abrupt first exposure. Test
-repeated unusual passages, including gradual first exposure.
-[Watch the first encounter](/home/user/data/research/llm-fundamentals/exp_00128/001_first/comparison.html).
+new story-only starts with abrupt first exposure. [F130](llm-fundamentals/00130-rare-passages/README.md) detected
+all eight arrivals in 5–32 passages by requiring both
+parts of two passages in 128 to be unusually difficult.
+Check live promotion and false alarms on fresh material.
+[Inspect the first alerts](/home/user/data/research/llm-fundamentals/exp_00130/001_rare/comparison.html).
 
 [F129](llm-fundamentals/00129-compact-split/README.md) joined
 [F126](llm-fundamentals/00126-choose-style/README.md)'s private groups

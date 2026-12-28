@@ -1103,3 +1103,11 @@ succeeded with partial backups of a moving model. Interface
 saved 29.4% in training after the split but came within
 0.00101 of failing on live Shakespeare. Keep full promotion
 as the reference on more difficult streams.
+
+## Require both parts of two difficult passages
+
+**28 December 2026.** [F130](llm-fundamentals/00130-rare-passages/README.md)
+found two unusual passages in the first 32 of both gradual
+streams. A single one appeared too soon on all 14 traces.
+Try Twice unchanged with real promotion, keeping selection
+data separate from new initializations and fresh stories.

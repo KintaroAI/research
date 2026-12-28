@@ -2691,6 +2691,18 @@ material in the same order. No Shakespeare training before
 the mix. This does not isolate familiarity from prior history.
 [Watch the first encounter](/home/user/data/research/llm-fundamentals/exp_00128/001_first/comparison.html).
 
+**Count repeated difficult passages** [F130]. Ask whether
+the losses on both the first 32 and last 96 targets exceed
+their respective prior 256-passage means by three sample
+standard deviations. Require two such passages within 128.
+Using the existing pre-update losses caught all eight abrupt
+and gradual changes after 5–32 passages. Six matched story
+streams stayed quiet. One hit triggered early on every stream.
+Four suffix hits triggered on four controls. This selected
+a timing rule on shared trajectories. No learning after
+promotion tested here.
+[Locate the rare passages](/home/user/data/research/llm-fundamentals/exp_00130/001_rare/comparison.html).
+
 **Track later interruptions** [F100]. Check the dormant backup on eight characters
 out of 32. Let it vote for the next 32 if it beat the moving pair by more than 0.03
 bits per character. This used 41.53% of backup forecasts on the incoming stream.
@@ -3064,7 +3076,7 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-28 the toolbox links all **758 numbered reports**. The 213 recent records include replications,
+As of 2026-12-28 the toolbox links all **759 numbered reports**. The 214 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
@@ -3072,7 +3084,7 @@ used open tests and left the closed exam sealed.
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
 | Columns | 110 | [C17]–[C110] | Includes the earlier [C1]–[C16] baselines |
-| LLM fundamentals | 130 | [F22]–[F129] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
+| LLM fundamentals | 131 | [F22]–[F130] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 484 | [V482]–[V485] | Skips 00048 |
 
 A link under *Related* points to a variant, baseline, diagnostic or implementation in the same family. Some earlier
@@ -3357,6 +3369,7 @@ Run `./research check` after editing.
 [F127]: llm-fundamentals/00127-gradual-style/README.md
 [F128]: llm-fundamentals/00128-first-shakespeare/README.md
 [F129]: llm-fundamentals/00129-compact-split/README.md
+[F130]: llm-fundamentals/00130-rare-passages/README.md
 
 [V1]: visual-motor-agent/00001-pixel-agent-and-babbling/README.md
 [V2]: visual-motor-agent/00002-acting-without-reward/README.md

@@ -104,6 +104,9 @@ change while the rolling threshold is still low?
 [F128](llm-fundamentals/00128-first-shakespeare/README.md) confirmed acquisition
 at first contact in the abrupt Fresh order on two new starts.
 How does first exposure interact with gradual arrival?
+[F130](llm-fundamentals/00130-rare-passages/README.md) found one rule with
+eight timely signals and six quiet controls. Will the resulting
+copies diverge enough to protect Shakespeare?
 
 **Detecting an unfamiliar change.** [F118](llm-fundamentals/00118-frozen-alarms/README.md)
 detected all 96 change positions with two signals from one
