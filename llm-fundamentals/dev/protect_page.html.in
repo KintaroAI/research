@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>F113 · A second chance to remember</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#182e36;background:#f2f4ed;font:16px/1.55 system-ui}
+main{max-width:1140px;padding:28px min(4vw,40px) 60px;margin:auto}h1,h2{font-family:Georgia,serif;line-height:1.13;margin:.3em 0}
+h1{font-size:clamp(2.05rem,4vw,3.35rem)}h2{font-size:1.55rem}p{max-width:80ch;margin:.75em 0}
+small,label{display:block;font-size:.8rem;color:#455961}b{color:#114954}
+nav,.controls{display:flex;gap:12px;flex-wrap:wrap;align-items:end}select{display:block;margin-top:3px;font:inherit;color:#162d32;background:white;border:1px solid #899e99;padding:.5rem .75rem;border-radius:5px;max-width:100%}
+section{margin-top:18px;padding:clamp(12px,2.5vw,24px);background:#fffefa;border:1px solid #cfd9ce;border-radius:12px}
+table{border-collapse:collapse;white-space:nowrap;font-variant-numeric:tabular-nums;width:100%;font-size:14px;text-align:right}
+th,td{padding:.47em .7em;border-bottom:1px solid #e2e8e6}th:first-child,td:first-child{text-align:left;position:sticky;left:0;background:#fffefa}
+tr.best td{background:#e2f2e9;font-weight:650}.scroll{overflow-x:auto;margin:12px 0}thead{font-size:.82rem;color:#42565f}
+.warn{color:#9e351e}.gain{color:#05654f}.legend{display:flex;gap:18px;flex-wrap:wrap;font-size:.89rem;font-weight:650}
+canvas{display:block;width:100%;height:160px}input{width:100%;accent-color:#17665b}#caption{min-height:2.8em}
+</style></head>
+<body><main><small>REUSABLE PREDICTORS　/　F113　/　OPEN PROBES</small>
+<h1>When should a learner save a copy?</h1>
+<p>One model keeps learning stories. For a while, <b>i</b> and <b>o</b> trade places. Can changes in which frozen predictor wins tell us when to save the skills the learner has acquired?</p>
+<nav>
+<label>Original training order<select id="order"><option value="SG">Shakespeare first</option><option value="GS">Stories first</option></select></label>
+<label>Spelling change<select id="scenario"><option value="Early">After 276</option><option value="Late">After 308</option><option value="Plain">No change</option></select></label>
+</nav>
+<section><h2>The four original predictors</h2>
+<p>Each curve counts wins on the previous 32 prefixes, including the one just read. The alarm fires once when a predictor wins at least 24 and won fewer than 64 of the preceding 256. The dotted line marks 24.</p>
+<div class="controls"><label>Inspect a window<select id="window"><option value="change">First change</option><option value="return">Ordinary return</option><option value="alarm">First alarm</option></select></label>
+<div class="legend" id="legend"></div></div>
+<canvas id="chart" aria-label="Prefix victories in the most recent 32 passages"></canvas>
+<label>Passages since monitoring began<input type="range" min="0" max="1" id="time"></label>
+<div id="caption"></div><small id="status"></small>
+</section>
+<section><h2>What the reader actually saw</h2>
+<p>Every method has the same moving learner. Lower loss in bits per character is better. During reading, a moving or saved predictor must beat the best invited original by more than two bits on the prefix.</p>
+<div class="scroll"><table><thead><tr><th>Method</th><th>Saved at</th><th>Active after</th><th>First 64</th><th>Changed</th><th>Return 64</th><th>Full run</th><th>Writes</th></tr></thead><tbody id="online"></tbody></table></div>
+<small>In Plain, both windows mark the same positions as the early change. Recent and Trial can use a temporary slot even when they never activate a backup.</small>
+</section>
+<section><h2>What survived with learning off?</h2>
+<p>Compare a single set of passages at three points. Changes use the same passages without a backup. Wins count predictions made by the backup.</p>
+<div class="controls">
+<label>Probe<select id="target"><option>H</option><option>Hio</option><option>S</option><option>Sio</option><option>G</option><option>Gio</option><option>end-S</option><option>end-G</option></select></label>
+<label>Access hurdle<select id="hurdle"><option value="2">Two bits</option><option value="0">Zero bits</option></select></label>
+<label>Details<select id="phase"><option value="1">Before return</option><option value="0">Before change</option><option value="2">End</option></select></label></div>
+<div class="scroll"><table><thead><tr><th>Method</th><th>Before</th><th>Middle</th><th>End</th><th>Change</th><th>Wins</th><th>Helped</th><th>Hurt</th></tr></thead><tbody id="probes"></tbody></table></div>
+<small>S is Shakespeare, G is GPT-4 stories and H is the newer GPT-3.5 stories. The io tests exchange the two letters. End probes revisit the earlier end-of-training passages.</small>
+</section>
+<p><b>Recent</b> keeps the latest 64-step snapshot when the alarm fires. <b>Now</b> saves the current state instead. <b>Trial</b> uses a separate clock and measures how much the learner beats its snapshot. <b>Store</b> always keeps the starting copy. <b>None</b> uses the original bank and the moving learner.</p>
+</main><script>
+const data=__DATA__,el=id=>document.getElementById(id),methods=['None','Store','Trial','Now','Recent'],names=['S0','S1','G0','G1'],colors=['#34478b','#9d508d','#007c6a','#c35514'];
+let current,series;
+el('legend').innerHTML=names.map((x,i)=>'<span style="color:'+colors[i]+'">'+x+'</span>').join('');
+function draw(){
+ let t=+el('time').value,idx=t-series.start,canvas=el('chart'),ctx=canvas.getContext('2d'),w=canvas.clientWidth,h=160,d=devicePixelRatio||1;
+ canvas.width=w*d;canvas.height=h*d;ctx.scale(d,d);
+ const x=i=>28+(w-36)*i/(series.new.length-1),y=a=>h-11-(h-22)*a/32;
+ ctx.font='12px system-ui';ctx.fillStyle='#4a6066';
+ for(const n of [0,8,16,24,32]){ctx.setLineDash(n===24?[5,4]:[]);ctx.strokeStyle=n===24?'#58646a':'#dbe3dc';ctx.beginPath();ctx.moveTo(x(0),y(n));ctx.lineTo(w,y(n));ctx.stroke();ctx.fillText(n,1,y(n)+4)}
+ ctx.setLineDash([]);ctx.lineWidth=1.9;
+ for(let j=0;j<4;j++){ctx.strokeStyle=colors[j];ctx.beginPath();series.new.forEach((a,i)=>ctx.lineTo(x(i),y(a[j])));ctx.stroke()}
+ ctx.strokeStyle='#192e36';ctx.beginPath();ctx.moveTo(x(idx),0);ctx.lineTo(x(idx),h);ctx.stroke();
+ let counts=series.new[idx].map((v,j)=>'<b style="color:'+colors[j]+'">'+names[j]+'</b> '+v+' / '+series.past[idx][j]);
+ el('caption').innerHTML='<b>After '+t.toLocaleString()+'</b> · Latest 32 / preceding 256<br>'+counts.join('　');
+}
+function focusWindow(){
+ series=current.history[el('window').value];let r=el('time');r.max=series.start+series.new.length-1;r.min=series.start;r.value=series.center;draw()
+}
+function tr(name,a){return '<tr class="'+(name==='Recent'?'best':'')+'"><td>'+name+'</td>'+a.map(x=>'<td>'+x+'</td>').join('')+'</tr>'}
+function probes(){
+ let pts=Object.values(current.probes).map(x=>x[el('hurdle').value]),i=+el('phase').value,key=el('target').value;
+ el('probes').innerHTML=[...methods,'Original','Moving'].map(m=>{
+  let a=pts.map(p=>p[m][key]),v=a[i],delta=v.vs_none;
+  return tr(m,[...a.map(r=>r.bpc.toFixed(5)),'<span class="'+(delta>0?'warn':'gain')+'">'+delta.toFixed(5)+'</span>',v.wins,v.helped,v.hurt])
+ }).join('')
+}
+function show(){
+ current=data[el('order').value+'/'+el('scenario').value];
+ const a=current.active.Recent;el('window').options[2].disabled=a===null;
+ if(a===null&&el('window').value==='alarm')el('window').value='change';
+ const display=v=>v===null?'—':v;
+ el('status').textContent=(a===null?'No alarm.':'Alarm at '+a+'.')+(el('scenario').value==='Plain'?' Ordinary spelling throughout.':' Altered spelling from passage '+(current.offset+1)+' through '+(current.offset+16384)+'.');
+ el('online').innerHTML=methods.map(m=>tr(m,[display(current.kept[m]),display(current.active[m]),...['first','change','return','all'].map(k=>current.online[m][k].bpc.toFixed(5)),current.charges[m].writes])).join('');
+ focusWindow();probes()
+}
+for(const id of ['order','scenario'])el(id).onchange=show;
+for(const id of ['target','hurdle','phase'])el(id).onchange=probes;
+el('time').oninput=draw;el('window').onchange=focusWindow;window.addEventListener('resize',draw);show();
+</script></body></html>

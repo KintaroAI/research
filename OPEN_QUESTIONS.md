@@ -51,6 +51,12 @@ losing that protection on new text?
 Can high loss on the invited pair catch missed story specialists at equal
 cost? Natural subtopics and automatic split timing remain open.
 
+**Protecting the new learner.** [F113](llm-fundamentals/00113-protect-return/README.md)
+used frozen winners to save a copy. The backup protected ordinary
+H. Training only the moving copy on return erased the second
+spelling. Can the saved predictor resume learning when it wins,
+and does this improve on simply skipping those updates?
+
 ## Can a generated examination identify a useful parent early?
 
 **First priority.** [F96](llm-fundamentals/00096-early-branch/README.md) retrospectively

@@ -2129,6 +2129,19 @@ A dormant backup that started voting at 112 protected all four without losing up
 used extra storage even on plain stories. Measure short returns separately from long tests
 and compare removing the backup with filling its slot with the moving copy.
 
+**Use frozen predictors to notice a change** [F113]. Keep one
+moving learner and count the original that wins each 32-character
+prefix. Keep a recent backup when an original wins at least 24
+of the last 32 passages after fewer than 64 of the preceding 256.
+This fired 24–27 passages after all four exchanges and stayed
+silent on both unchanged streams. Against no backup it saved
+0.41709–0.46273 bits per character on ordinary H. A periodic
+comparison saved the same snapshots. Saving just at detection
+came within 0.03. Two older tests exceeded the limit and writing
+to the same learner on return lost 0.53198–0.59906 on Hio.
+The originals had seen this spelling change on other text.
+[Watch both transitions](/home/user/data/research/llm-fundamentals/exp_00113/001_return/comparison.html).
+
 **Track later interruptions** [F100]. Check the dormant backup on eight characters
 out of 32. Let it vote for the next 32 if it beat the moving pair by more than 0.03
 bits per character. This used 41.53% of backup forecasts on the incoming stream.
@@ -2502,7 +2515,7 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-28 the toolbox links all **714 numbered reports**. The 169 recent records include replications,
+As of 2026-12-28 the toolbox links all **715 numbered reports**. The 170 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
@@ -2510,7 +2523,7 @@ used open tests and left the closed exam sealed.
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
 | Columns | 83 | [C17]–[C83] | Includes the earlier [C1]–[C16] baselines |
-| LLM fundamentals | 113 | [F22]–[F112] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
+| LLM fundamentals | 114 | [F22]–[F113] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 484 | [V482]–[V485] | Skips 00048 |
 
 A link under *Related* points to a variant, baseline, diagnostic or implementation in the same family. Some earlier
@@ -2751,6 +2764,7 @@ Run `./research check` after editing.
 [F110]: llm-fundamentals/00110-one-challenger/README.md
 [F111]: llm-fundamentals/00111-one-learner/README.md
 [F112]: llm-fundamentals/00112-guarded-access/README.md
+[F113]: llm-fundamentals/00113-protect-return/README.md
 
 [V1]: visual-motor-agent/00001-pixel-agent-and-babbling/README.md
 [V2]: visual-motor-agent/00002-acting-without-reward/README.md

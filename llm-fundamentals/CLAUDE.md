@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest (2026-12-28) · F00112 · A two-bit hurdle still lost 0.03865 and 0.04312 on fresh old probes. Updating two forecast weights after each character passed both orders for all three challengers at 53% more forecasts. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest (2026-12-28) · F00113 · A change in frozen winners detected four exchanges after 24–27 passages. The backup saved 0.41709–0.46273 on ordinary H, but all four lost the exchanged spelling on return. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 

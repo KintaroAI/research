@@ -735,3 +735,11 @@ learned all lower rules using one direct anchor per component
 of a pretrained reader graph. Moving the same anchors together
 left half the network idle. Use this where direct lower feedback
 is scarce. Counting all reports and live errors favors Direct.
+
+## Test which copy should learn after a detected change
+
+**28 December 2026.** [F113](llm-fundamentals/00113-protect-return/README.md)
+detected all four changes using only frozen winners. The periodic
+control kept identical snapshots. Keeping one protected ordinary
+stories but did not prevent losing the exchanged spelling on
+return. Change update assignment while holding access fixed.

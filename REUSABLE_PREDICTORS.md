@@ -62,9 +62,15 @@ it displaced a frozen original. [F112](llm-fundamentals/00112-guarded-access/REA
 missed both fresh limits with a two-bit hurdle. An adaptive
 mixture protected all the old probes and gained 0.53000 and
 0.53735 on new stories at 53% extra forecasts. Check if it can
-drop the weaker predictor early. Separately test whether a change
-in frozen winners tells us when to keep a backup.
-[Inspect the losses](/home/user/data/research/llm-fundamentals/exp_00112/comparison.html).
+drop the weaker predictor early.
+
+[F113](llm-fundamentals/00113-protect-return/README.md) detected each
+exchange within 24–27 passages. A recent backup protected ordinary
+stories. Two streams missed an older limit and all four lost
+the exchanged spelling on return. Test training the better
+copy against skipping saved wins and always training the moving
+learner. Keep the mixture fixed.
+[See the two transitions](/home/user/data/research/llm-fundamentals/exp_00113/001_return/comparison.html).
 
 [F108](llm-fundamentals/00108-every-vote/README.md) kept the
 same half of backup calls and let every call vote. Old stories
