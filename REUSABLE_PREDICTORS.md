@@ -64,10 +64,12 @@ selected between these solutions after eight reports and
 reduced error on unseen combinations from 24.12% to 17.76%.
 [C91](column/00091-crossed-pairs/README.md)
 composed the third grouping for every eligible reader, reducing
-error to 11.40%. We supplied the wiring. A perfect new route
-lost priority in 583,240 ties. Test choosing one more observation
-to distinguish between equally plausible forecasts.
-[Trace the crossed calls](/home/user/data/research/column/exp_00091/001_crossed_pairs/comparison.html).
+error to 11.40%. We supplied the wiring. [C94](column/00094-asking-once/README.md)
+then chose one extra question by disagreement and cut error
+to 7.50% versus 9.40% at random. Where no route could express
+the answer, it hurt. Test requesting another input when all
+routes conflict.
+[Compare the choices](/home/user/data/research/column/exp_00094/001_asking_once/comparison.html).
 
 [C76](column/00076-held-messages/README.md) held out
 half the vectors. Unique pairs passed 16,384/16,384. With two

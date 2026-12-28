@@ -1039,6 +1039,19 @@ eligible readers. Thirteen with identical pairs could not
 benefit. In 583,240 ties a perfect new route lost priority.
 [Trace the reused calls](/home/user/data/research/column/exp_00091/001_crossed_pairs/comparison.html).
 
+**Ask where plausible explanations disagree** [C94]. Count
+every minimum-error combination of a route and its four-entry
+readout. Choose the offer with the largest minority among their
+forecasts. On four disjoint test rows, error fell from 11.40%
+after eight reports to 9.40% after one random question and
+7.50% after a chosen one. Voting instead of the original
+priority rule gave 7.55%. On representable tasks the chosen
+question reached 0.64%. When no route could express the answer
+it cost 38.64%, against 36.04% random and 35.02% without asking.
+Contradictions on every route revealed 86.01% of these cases.
+Screening four offers costs four times the calls for one.
+[Try a harmful question](/home/user/data/research/column/exp_00094/001_asking_once/comparison.html).
+
 **Use a task that really needs the right grouping** [C90].
 Make each hidden sender indicate one two-bit pattern or its
 complement. Keep XOR on top and change one raw bit per scene.
@@ -2689,14 +2702,14 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-28 the toolbox links all **728 numbered reports**. The 183 recent records include replications,
+As of 2026-12-28 the toolbox links all **729 numbered reports**. The 184 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
 | Series | Reports | December 27–28 additions | Numbering |
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
-| Columns | 93 | [C17]–[C93] | Includes the earlier [C1]–[C16] baselines |
+| Columns | 94 | [C17]–[C94] | Includes the earlier [C1]–[C16] baselines |
 | LLM fundamentals | 117 | [F22]–[F116] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 484 | [V482]–[V485] | Skips 00048 |
 
@@ -2834,6 +2847,7 @@ Run `./research check` after editing.
 [C91]: column/00091-crossed-pairs/README.md
 [C92]: column/00092-ranked-stop/README.md
 [C93]: column/00093-ready-pairs/README.md
+[C94]: column/00094-asking-once/README.md
 
 [F1]: llm-fundamentals/00001-karpathy-gpt-local/README.md
 [F2]: llm-fundamentals/00002-llama2c-shakespeare/README.md

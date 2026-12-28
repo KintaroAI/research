@@ -1215,11 +1215,13 @@
       "crossed pairs",
       "parity composition",
       "ready pairs",
-      "informative inputs"
+      "informative inputs",
+      "asking once",
+      "question by disagreement"
     ],
-    "inputs": "Readers can observe 24 raw bits and recover their own binary answers from dense feedback. Single-bit walks isolate four relevant positions per reader. Each reader needs two two-input senders. Fitting a new nonlinear rule on the same quartet in C88 requires an announced task and a new readout, with both learned groupings frozen. C90 uses signed detectors for one two-bit pattern as hidden senders and XOR as the upper target. C91 needs two distinct partitions and a known XOR operation up to signs. C93 assumes four relevant positions, single flips and reliable upper answers.",
-    "outputs": "Propose pairs, count requests, maximize the weaker of two disjoint pairs, then the total. Merge copies and learn each sender from changes, accepting either sign. Learn upper tables from answers. Select the grouping with fewer conflicting votes. Force its alternative on the same held rows to measure the decision. Cross overlapping messages through frozen readers and fit a third four-entry readout. Start discovery of groups after every reader has seen its fourth informative position.",
-    "evidence": "C86 built both layers from scratch with 48/48 exact readers and 24,576 correct fresh answers. All controls also passed. Demand used eight senders per scene, half as many as private copies. C88 balanced all three possible pairings. After eight reports the two fixed routes tied at 24.12% unseen error. Selecting reached 17.76% and Direct missed 26.92%. C90 counted requests to find the unique grouping on all 88 correct quartets. Solved 87/96 versus 24 with shuffled replies. All 92 selected true sender rules were exact up to sign. C91 produced all 70 missing messages. After eight reports the missing grouping improved from 36.59% error to 10.42% versus the same calls on the old connections. Overall error fell from 17.76% to 11.40%. C93 found 192/192 input sets. Solved readers rose from 175 to 187 and frozen errors fell from 1,827 to 113. Reassigning the same waits lost in both groups.",
+    "inputs": "Readers can observe 24 raw bits and recover their own binary answers from dense feedback. Single-bit walks isolate four relevant positions per reader. Each reader needs two two-input senders. Fitting a new nonlinear rule on the same quartet in C88 requires an announced task and a new readout, with both learned groupings frozen. C90 uses signed detectors for one two-bit pattern as hidden senders and XOR as the upper target. C91 needs two distinct partitions and a known XOR operation up to signs. C93 assumes four relevant positions, single flips and reliable upper answers. C94 requires four unlabeled offers and permission to reveal one answer.",
+    "outputs": "Propose pairs, count requests, maximize the weaker of two disjoint pairs, then the total. Merge copies and learn each sender from changes, accepting either sign. Learn upper tables from answers. Select the grouping with fewer conflicting votes. Force its alternative on the same held rows to measure the decision. Cross overlapping messages through frozen readers and fit a third four-entry readout. Start discovery of groups after every reader has seen its fourth informative position. Ask for the one that most evenly divides minimum-error combinations of routes and readouts.",
+    "evidence": "C86 built both layers from scratch with 48/48 exact readers and 24,576 correct fresh answers. All controls also passed. Demand used eight senders per scene, half as many as private copies. C88 balanced all three possible pairings. After eight reports the two fixed routes tied at 24.12% unseen error. Selecting reached 17.76% and Direct missed 26.92%. C90 counted requests to find the unique grouping on all 88 correct quartets. Solved 87/96 versus 24 with shuffled replies. All 92 selected true sender rules were exact up to sign. C91 produced all 70 missing messages. After eight reports the missing grouping improved from 36.59% error to 10.42% versus the same calls on the old connections. Overall error fell from 17.76% to 11.40%. C93 found 192/192 input sets. Solved readers rose from 175 to 187 and frozen errors fell from 1,827 to 113. Reassigning the same waits lost in both groups. C94 scored four disjoint test inputs. Error fell from 11.40% to 9.40% with a random question and 7.50% with disagreement. Representable tasks reached 0.64%.",
     "limits": "Arity, observation access and phase lengths are supplied. All eight ring tasks are parity functions. Six layouts, including two new walks.",
     "code": [
       "column/dev/shared_pairs.py:connect",
@@ -1242,18 +1244,23 @@
       "column/dev/ready_pairs.py:train",
       "column/dev/ready_pairs.py:timeline",
       "column/dev/ready_pairs.py:schedule",
-      "column/dev/ready_pairs.py:decide"
+      "column/dev/ready_pairs.py:decide",
+      "column/dev/asking_once.py:episodes",
+      "column/dev/asking_once.py:ranks",
+      "column/dev/asking_once.py:reduce_splits",
+      "column/dev/asking_once.py:decide"
     ],
     "negative": {
       "C86": "Shuffled tied the minimum on 8602 with a different decomposition. Direct used eight versus 16 total calls and made fewer live errors, though with twice the table entries.",
       "C88": "When neither route could express the task, every strict preference at eight reports hurt. In 454,720 of 831,040 such cases the selected route fit practice perfectly. Training lookups doubled.",
       "C90": "A direct table solved 88 with fewer live errors. Eight input sets were incomplete at 256. One correct output relied on a default. Only 8/12 layouts passed.",
       "C91": "Wiring used the parity prior and cost nine calls versus six on 35 eligible readers. Thirteen readers lacked the necessary diversity. Fixed priority hid a perfect alternative on 583,240 subsets.",
-      "C93": "Five readers missed an output example. Eight late layouts made 1,218 more live errors. Direct solved 191 with zero frozen errors."
+      "C93": "Five readers missed an output example. Eight late layouts made 1,218 more live errors. Direct solved 191 with zero frozen errors.",
+      "C94": "On unrepresentable tasks asking by disagreement raised error from 35.02% to 38.64%. A perfect fit to practice does not certify representation. Screening four offers costs four times the calls for one."
     },
     "related": {
       "learning-relative-predictions-from-changes": "Train a relative table from changes on the connection that won."
     },
-    "next": "Can readers start practicing earlier when each sender has only one compatible rule left? Also test asking for a distinguishing observation between possible groupings."
+    "next": "Can disagreement on every route trigger a request for a missing signal? Separately try starting output practice on the first unique sender rules."
   }
 }

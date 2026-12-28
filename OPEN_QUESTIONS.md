@@ -230,6 +230,10 @@ did this for all 35 readers with two distinct groupings. We
 supplied the wiring. In 583,240 ties on the missing grouping,
 a perfect new route lost priority. Can a learner choose one
 extra observation that distinguishes the remaining forecasts?
+[C94](column/00094-asking-once/README.md) chose by
+disagreement and beat random 7.50% to 9.40%. When no route
+could represent the task, asking hurt. Can conflicts on every
+route prompt a request for a new input instead?
 
 
 **Partly answered on 27 December.** [C33](column/00033-frozen-tiles/README.md)

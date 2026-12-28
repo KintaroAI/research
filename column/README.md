@@ -1,6 +1,6 @@
 # column
 
-**Current · 2026-12-28** · [c/00093](00093-ready-pairs/README.md) · Complete. Waiting for all four informative inputs recovered 192/192 sets. Two layers solved 187 against 175 on a fixed clock. Direct solved 191 with zero frozen errors.
+**Current · 2026-12-28** · [c/00094](00094-asking-once/README.md) · Complete. Ask where the best remaining explanations disagree. Held error fell from 9.40% random to 7.50% overall. When no route could express the answer it rose from 36.04% to 38.64%.
 Self-organizing competitive categorization cell — a cortical minicolumn model.
 
 ## What
@@ -334,6 +334,7 @@ Pure CPU, PyTorch. ~5,000 steps/s for instantaneous and streaming.
 | [00091](00091-crossed-pairs/README.md) | Can old readers compute the missing pair messages? | Complete · On the missing grouping, error fell from 36.59% to 10.42% versus an equal-cost control. All 70 compositions worked. Fixed priority often concealed them. |
 | [00092](00092-ranked-stop/README.md) | Can a supported input pair replace the current leader? | Complete · All six replacements were correct and one saved 506 final errors. The others helped only during training. No test improvement on four new layouts. |
 | [00093](00093-ready-pairs/README.md) | Should readers wait for four informative positions? | Complete · Matching discovery to the stream cut frozen errors from 1,827 to 113. All sender rules were correct. Missing output examples prevented five readers from passing. |
+| [00094](00094-asking-once/README.md) | Which ninth report is worth asking for? | Complete · One question cut error to 0.64% on representable tasks against 3.53% at random. It hurt when no route fit. Voting changed little overall. |
 
 ## Repository structure
 

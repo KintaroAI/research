@@ -854,3 +854,11 @@ stopping times. Keep Direct as the stronger reference.
 All five missing keys occurred while sender practice was
 still running. Test whether unique rules can unlock earlier
 output practice.
+
+## Distinguish uncertainty about the answer from missing information
+
+**28 December 2026.** [C94](column/00094-asking-once/README.md)
+used agreement to pick one more observation. On representable
+tasks error fell from 3.53% at random to 0.64%. When every
+available route lacked information, it rose from 36.04% to
+38.64%. Try requesting another signal if all routes conflict.
