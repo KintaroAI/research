@@ -1,6 +1,6 @@
 # Column
 
-Latest check (2026-12-28) · c/00091 · Complete. Reusing frozen readers on crossed inputs built 70/70 missing messages. Error fell from 17.76% to 11.40% after eight reports. The wiring used a parity prior.
+Latest check (2026-12-28) · c/00092 · Complete. Replacing a leader when another pair passed both margins made six immediate corrections. Only one lasted. On fresh four-flip layouts both methods missed 524 upper answers.
 Self-organizing competitive categorization cell — a cortical minicolumn model.
 
 ## Repository Structure
@@ -19,7 +19,7 @@ make test               # legacy import smoke test only, see below
 ```
 
 The legacy `dev/Makefile` flattens its Python assertions into a comment.
-For C32 through C91 run `make test verify` in the experiment directory. The
+For C32 through C92 run `make test verify` in the experiment directory. The
 dedicated tests and archive checks run independently of the legacy recipe.
 
 ## Conventions

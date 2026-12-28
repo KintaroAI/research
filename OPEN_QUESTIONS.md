@@ -199,6 +199,10 @@ passed the final readiness test. [C89](column/00089-margin-stop/README.md)
 stopped 188/192 cells with no wrong freezes. The other four
 cells kept a wrong leader. Can a well-supported table on the
 two highest-ranked inputs safely replace that leader?
+[C92](column/00092-ranked-stop/README.md) corrected all six
+such leaders. Only one gain lasted. Fresh test results tied.
+Can directing the second check toward a strong candidate
+improve transfer without depriving alternatives of practice?
 
 [Learned connections protocol](REUSABLE_PREDICTORS.md#3-learned-connections)
 

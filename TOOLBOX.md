@@ -983,6 +983,17 @@ wrong leader and both fresh four-flip layouts missed transfer.
 These thresholds have no general statistical guarantee.
 [Inspect the two margins](/home/user/data/research/column/exp_00089/001_margin_stop/comparison.html).
 
+**Try overriding a wrong leader** [C92]. Allow the two
+highest-ranked inputs to win if the learner has retained that
+pair and it meets both C89 margins. All six replacements were
+correct. Five leaders would have recovered 128 scenes later.
+One saved 506 upper errors on the motivating layouts. Both
+methods missed the same 524 test answers on fresh four-flip
+layouts. Fixing 201 live messages corrected 373 answers but
+lost 29 where errors had canceled. Check whether a strong
+alternative receives enough lessons to qualify.
+[Inspect the six decisions](/home/user/data/research/column/exp_00092/001_ranked_stop/comparison.html).
+
 ### Sharing computations by counting requests
 
 **Ask which pairs other readers could reuse** [C86]. Start both
@@ -2667,14 +2678,14 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-28 the toolbox links all **726 numbered reports**. The 181 recent records include replications,
+As of 2026-12-28 the toolbox links all **727 numbered reports**. The 182 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
 | Series | Reports | December 27–28 additions | Numbering |
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
-| Columns | 91 | [C17]–[C91] | Includes the earlier [C1]–[C16] baselines |
+| Columns | 92 | [C17]–[C92] | Includes the earlier [C1]–[C16] baselines |
 | LLM fundamentals | 117 | [F22]–[F116] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 484 | [V482]–[V485] | Skips 00048 |
 
@@ -2810,6 +2821,7 @@ Run `./research check` after editing.
 [C89]: column/00089-margin-stop/README.md
 [C90]: column/00090-hidden-logic/README.md
 [C91]: column/00091-crossed-pairs/README.md
+[C92]: column/00092-ranked-stop/README.md
 
 [F1]: llm-fundamentals/00001-karpathy-gpt-local/README.md
 [F2]: llm-fundamentals/00002-llama2c-shakespeare/README.md

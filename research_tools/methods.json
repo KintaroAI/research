@@ -1161,11 +1161,13 @@
       "agreeing readers",
       "withhold ambiguous changes",
       "margin stop",
-      "input and function margins"
+      "input and function margins",
+      "ranked stop",
+      "replace the leader"
     ],
-    "inputs": "Frozen learned XOR readers on four-cell cycles, a dense correctness report on each upper answer, and a walk with one changing raw bit. Reset all lower learners. C85 also permits two or four simultaneous flips. Keep the previous input and initial pattern. C87 withholds the vote when just one reader changes. Continue updating the preceding pattern and paying for both checks. C89 requires two local leads of at least four, one over the competing rule and one between the second and third inputs.",
+    "inputs": "Frozen learned XOR readers on four-cell cycles, a dense correctness report on each upper answer, and a walk with one changing raw bit. Reset all lower learners. C85 also permits two or four simultaneous flips. Keep the previous input and initial pattern. C87 withholds the vote when just one reader changes. Continue updating the preceding pattern and paying for both checks. C89 requires two local leads of at least four, one over the competing rule and one between the second and third inputs. In C92 allow an already retained pair to qualify even when another leads.",
     "outputs": "A local relative rule with a freely chosen sign. Exchange signs using the first reader answers and check each edge. Accept either common orientation per component. Score five functions up to sign against local changes. Read their minimizing consensus and align signs immediately. Freeze a qualified table and release practice, tracking wrong stops and continuing read costs.",
-    "evidence": "C84 Change learned all 32 relative rules by scene 384 versus 23 by 1,024 for ordinary ranking. Two rounds of sign exchange reduced errors from 8,192 to zero on 16,384 upper tests. C85 two flips reduced frozen errors from 8,208 to 2,266 with direct fits. A cumulative fit on one-flip walks learned faster. C87 Agree recovered 48/48 rules at two flips and 47/48 at four. At four flips All recovered 18 and matched random withholding four. C89 saved 19–23% of all pair evaluations. All 188 early freezes were correct versus 26 errors after shuffling the same times.",
+    "evidence": "C84 Change learned all 32 relative rules by scene 384 versus 23 by 1,024 for ordinary ranking. Two rounds of sign exchange reduced errors from 8,192 to zero on 16,384 upper tests. C85 two flips reduced frozen errors from 8,208 to 2,266 with direct fits. A cumulative fit on one-flip walks learned faster. C87 Agree recovered 48/48 rules at two flips and 47/48 at four. At four flips All recovered 18 and matched random withholding four. C89 saved 19–23% of all pair evaluations. All 188 early freezes were correct versus 26 errors after shuffling the same times. C92 corrected six wrong leaders immediately. One saved 506 upper errors on replays. At four flips it saved 1,024 active scenes across twelve layouts.",
     "limits": "Only the new lower assignments have no direct labels. The initial upper interface is given. A single wrong toggle can corrupt later signs.",
     "code": [
       "column/dev/relative_messages.py:train",
@@ -1182,19 +1184,24 @@
       "column/dev/margin_stop.py:assess",
       "column/dev/margin_stop.py:train",
       "column/dev/margin_stop.py:diagnose",
-      "column/dev/margin_stop.py:evaluate"
+      "column/dev/margin_stop.py:evaluate",
+      "column/dev/ranked_stop.py:candidate",
+      "column/dev/ranked_stop.py:train",
+      "column/dev/ranked_stop.py:compare",
+      "column/dev/ranked_stop.py:judge"
     ],
     "negative": {
       "C84": "Shuffling scenes gave zero learned rules. Practice cost 32,768 upper correctness reports and 16,358 live errors before agreement.",
       "C85": "At four flips direct fitting learned 15/32 rules. No layout passed both late and frozen criteria at two or four flips. Clean walks gave one false readiness declaration.",
       "C87": "At two flips a fresh tie prevented strict superiority. At four, one correct table lost to an experienced opponent. Neither noisy condition retained a single ready learner by the end.",
-      "C89": "Four unfinished cells retained the right table for the top two inputs but a different pair won. Neither new four-flip layout passed absolute transfer."
+      "C89": "Four unfinished cells retained the right table for the top two inputs but a different pair won. Neither new four-flip layout passed absolute transfer.",
+      "C92": "Five leaders recovered anyway. No transfer gain on new layouts. The four remaining failures ranked the right pair first. Three got one accepted check between them on that pair in the final 256 scenes."
     },
     "related": {
       "learning-from-two-readers": "Contrast supervision by a reliable neighbor with evidence from synchronized changes.",
       "sharing-computations-by-counting-requests": "Discover both layers from scratch when upper connections are unavailable."
     },
-    "next": "Test allowing the top-ranked input pair to replace a different leader once both margins pass."
+    "next": "Can the learner direct a second check toward a high-ranked pair with weak evidence without starving other useful alternatives?"
   },
   "sharing-computations-by-counting-requests": {
     "aliases": [

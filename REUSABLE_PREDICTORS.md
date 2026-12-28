@@ -42,10 +42,12 @@ readers recovered 47/48 lower rules against 18 with all reports
 and four with matched random withholding.
 [C89](column/00089-margin-stop/README.md) then
 checked leads over both rival inputs and rival functions.
-All 188 early stops were correct. Four unfinished cells had
-the right table but a different leading pair. Test whether a
-qualified alternative can take over without false freezes.
-[Inspect the margins](/home/user/data/research/column/exp_00089/001_margin_stop/comparison.html).
+All 188 early stops were correct. [C92](column/00092-ranked-stop/README.md)
+replaced six wrong leaders, but only one final result changed.
+Both missed 524 test answers on fresh four-flip layouts. Test
+directing the second check to a promising pair with little
+evidence.
+[Inspect the replacements](/home/user/data/research/column/exp_00092/001_ranked_stop/comparison.html).
 
 [C90](column/00090-hidden-logic/README.md) made each
 sender detect a rare pattern. Demand found the unique grouping

@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>C92 · When a better pair is already available</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f5f4ef;color:#173a3a;font:15px/1.45 system-ui,sans-serif}
+main{max-width:1100px;margin:auto;padding:20px}
+header{padding:8px 2px 16px}
+small,label,th{font-size:12px;font-weight:650;color:#435d62}
+header small{letter-spacing:2px;color:#1d6a60}
+h1{font:normal clamp(30px,5vw,47px)/1.15 Georgia,serif;letter-spacing:-.023em;margin:8px 0}
+h2{font-size:19px;margin:0 0 8px}
+p{color:#425c60;font-size:14px;max-width:96ch;margin:6px 0}
+section{min-width:0;border-radius:12px;background:#fff;border:1px solid #d9e0dc;padding:16px;margin-bottom:14px}
+.controls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:end;margin-bottom:12px}
+select{display:block;font:inherit;font-size:15px;color:inherit;cursor:pointer;background:white;border-radius:6px;border:1px solid #b0c7c2;padding:6px;width:100%;margin-top:3px}
+.scroll{overflow:auto}.muted{font-size:13px;color:#506365}
+table{width:100%;border-collapse:collapse;margin:8px 0 6px;font-variant-numeric:tabular-nums}
+td,th{border-top:1px solid #dde4e1;padding:7px;white-space:nowrap;text-align:right}
+td:first-child,th:first-child{text-align:left;padding-left:3px}
+.mark,.ready{color:#095443;background:#d6f1e6}
+.bad{color:#933809;background:#fce0d6}
+.wait{color:#68757a;background:#f3f3f0}
+.key span{display:inline-block;padding:3px 8px;margin:2px;border-radius:5px;font-size:13px}
+#scene{font-size:16px;font-weight:600}
+@media(max-width:840px){main{padding:10px}section{padding:11px}.controls{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}td,th{padding:5px}}
+#history{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px;margin:10px 0}
+#history button{font-size:13px;cursor:pointer;color:inherit;border:0;background:#e8eeea;border-radius:6px;padding:7px 4px}
+#history button[aria-pressed=true]{background:#145e55;color:white}
+#history b{display:block;font-size:22px;font-weight:550}
+#headline{font:normal 26px/1.2 Georgia,serif;margin:10px 0}
+#leaders tr:nth-child(5) td,#timing tr:nth-child(5) td{border-top:4px solid #dde4e1}
+@media(max-width:620px){#history{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.buttonLabel{font-size:12px;font-weight:600}
+#history button span{display:block;font-size:12px}
+#history button:hover{outline:2px solid #3a7971}
+#totals .mark td:nth-child(2),#timing .selected{font-weight:700}
+
+#legend{font-size:13px}
+
+#leaders td:nth-child(2),#leaders th:nth-child(2){text-align:left}
+
+.frozen{background:#e2ebf5;color:#1b4673}
+#leaders .bad,#timing .bad{background:#fce0d6;color:#933809}
+#history button[aria-pressed=true] small{color:#deedea}
+#signal{font-size:15px}
+
+#totals tr:nth-child(3) td,#totals tr:nth-child(5) td{border-top:3px solid #dde4e1}
+#totals td:nth-child(2),#totals th:nth-child(2){text-align:left}
+#timing td:nth-child(2){font-weight:600}
+</style>
+<main>
+<header><small>C92 · LOCAL READINESS</small>
+<h1>When a better pair is already available</h1>
+<p>Margin freezes only the current leader. Ranked considers the two highest ranked inputs even if another pair leads. It uses only the evidence already collected on that pair. Both methods apply the same stopping thresholds.</p></header>
+<section>
+<div class="controls">
+<label>Layout<select id="seed"></select></label>
+<label>Flips per step<select id="flips"><option>1</option><option>2</option><option selected>4</option></select></label>
+<label>Scenes seen<select id="block"></select></label>
+</div>
+<h2>Training and transfer</h2>
+<div class="scroll"><table>
+<thead><tr><th>Flips</th><th>Method</th><th>Stops</th><th>False</th><th>Active / 8192</th><th>Live / 8192</th><th>Late / 2048</th><th>Test / 4096</th><th>Rules / 8</th><th>Paths / 8</th></tr></thead>
+<tbody id="totals"></tbody></table></div>
+<p class="muted">Active counts scenes spent learning, summed over all eight lower cells. Error counts cover live upper answers, the final 256 scenes and fresh tests. Rules allow a common sign reversal per learned cycle.</p>
+</section>
+<section>
+<h2>Can the ranked pair take over?</h2>
+<p id="signal"></p>
+<p id="legend">Select a 128-scene block. Each button shows the scene number, upper mistakes during the block and the number of frozen learners under Ranked.</p>
+<div id="history"></div>
+<div class="scroll"><table>
+<thead><tr><th>Cell</th><th>Needed</th><th>Leader</th><th>Top two</th><th>Used</th><th>Votes</th><th>Goal</th><th>Rule gap</th><th>Input gap</th><th>Action</th></tr></thead>
+<tbody id="leaders"></tbody></table></div>
+<p class="key"><span class="mark">Correct replacement</span><span class="frozen">Leader frozen correctly</span><span class="bad">Incorrect freeze</span></p>
+<p class="muted">The top two need a retained pair with 32 accepted checks, four observed patterns, complete votes and both gaps at least four. Rule gap compares the two best fits. Input gap compares the second and third input counts. Dots mark missing votes. Frozen cells show the last decision.</p>
+</section>
+<section>
+<h2>Did a replacement change the outcome?</h2>
+<p id="impact"></p>
+<div class="scroll"><table>
+<thead><tr><th>Cell</th><th>Replaced</th><th>Margin stop</th><th>Ranked stop</th><th>Scenes saved</th><th>Immediate</th><th>Final</th></tr></thead>
+<tbody id="timing"></tbody></table></div>
+<p class="muted">Immediate compares a replacement with the displaced leader. Final compares it with the rule Margin used after 1,024 scenes. A gain means the new pair and all its relative votes were right and the other rule was wrong. Dashes in the stop columns mean training continued to the end.</p>
+</section>
+</main>
+<script>
+const DATA=@DATA@;
+const el=id=>document.getElementById(id)
+const option=(k,label)=>'<option value="'+k+'">'+label+'</option>'
+el('seed').innerHTML=Object.keys(DATA.layouts).map(k=>option(k,k+(k.startsWith('92')?' · Fresh':' · Replay'))).join('')
+el('block').innerHTML=Array.from({length:8},(_,i)=>option(i,128*(i+1))).join('')
+el('block').value='7'
+const pair=p=>p.map(n=>n+1).join(' + '),sum=a=>a.reduce((x,y)=>x+y,0)
+const row=(values,cls='')=>'<tr class="'+cls+'">'+values.map(v=>'<td>'+v+'</td>').join('')+'</tr>'
+const stopped=(c,i)=>c.stop!==null&&c.stop<=128*(i+1)
+function render(){
+ const k=el('flips').value,b=+el('block').value
+ const d=DATA.layouts[el('seed').value],stats=d.stats[k],s=stats.Ranked,order=d.components.flat(),e=stats.impact
+ el('totals').innerHTML=Object.entries(d.stats).map(([f,res])=>['Margin','Ranked'].map(name=>{
+    const r=res[name]
+    return row([f,name,r.cells.filter(c=>c.stop).length,r.cells.filter(c=>c.bad).length,
+      r.costs.active,sum(r.blocks),sum(r.blocks.slice(-2)),r.frozen.test,r.frozen.exact,r.frozen.paths.filter(Boolean).length],
+      k===f?'mark':'')
+ }).join('')).join('')
+ el('signal').textContent='After '+128*(b+1)+' scenes · '+s.cells.filter(c=>stopped(c,b)).length+' frozen, including '+s.cells.filter((c,j)=>stopped(c,b)&&e.events[j].override).length+' replacements.'
+ el('history').innerHTML=s.blocks.map((v,i)=>'<button aria-pressed="'+(i===b)+'" type="button" data-block="'+i+'">'+128*(i+1)+'<b>'+v+'</b><span>'+s.cells.filter(c=>stopped(c,i)).length+' / 8</span></button>').join('')
+ el('leaders').innerHTML=order.map(j=>{
+    const c=s.cells[j],i=Math.min(b,c.blocks.length-1),v=c.blocks[i],t=v.candidate,done=stopped(c,b)
+    const lead=stats.Margin.cells[j].blocks[i],replace=e.events[j].override
+    const action=done?(replace?'Replace':'Freeze')+' at '+c.stop:b===7?'End':!t.present?'Absent':'Continue'
+    return row(['L'+(j+1),pair(c.target),pair(lead.pair),pair(t.top.slice(0,2).sort((a,b)=>a-b)),t.seen??'—',
+     t.present?t.state[1]:'—',c.goal,t.gap??'—',t.lead,action],done?(c.bad?'bad':replace?'mark':'frozen'):'')
+ }).join('')
+ el('impact').textContent='Ranked fixed '+e.live.fixed+' live upper answers and lost '+e.live.lost+'. On the fresh test it fixed '+e.frozen.fixed+' and lost '+e.frozen.lost+'.'
+ el('timing').innerHTML=order.map(j=>{
+   const a=stats.Margin.cells[j],r=s.cells[j],q=e.events[j]
+   const result=n=>q.override?['Loss','Tie','Gain'][n+1]:'—'
+   return row(['L'+(j+1),q.override?'Yes':'No',a.stop??'—',r.stop??'—',q.saved,result(q.immediate),result(q.lasting)],
+      r.bad?'bad':q.override&&q.lasting===1?'mark':'')
+ }).join('')
+}
+el('history').addEventListener('click',e=>{
+ const button=e.target.closest('button')
+ if(button){el('block').value=button.dataset.block;render();el('history').children[+el('block').value].focus()}
+})
+for(const node of document.querySelectorAll('select'))node.addEventListener('input',render)
+render()
+</script>
+</html>

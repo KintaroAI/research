@@ -837,3 +837,11 @@ messages worked. Error fell even against the same number of
 calls on the old connections. We supplied a parity-specific
 rule. Test how to resolve ambiguity among the new forecasts
 before trying to discover the wiring itself.
+
+## Count how many corrections persist
+
+**28 December 2026.** [C92](column/00092-ranked-stop/README.md)
+made six successful replacements but the control caught up on
+five. Keep both as baselines and inspect where the second check
+goes. Three remaining failures got only one accepted check
+between them on their top pair in the last 256 scenes.
