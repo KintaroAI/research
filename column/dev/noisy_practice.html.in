@@ -78,7 +78,7 @@ Practice, live and final fair each cover 2,048 answers. Lifetime covers all 5,12
 </section>
 <footer>Adjusted ranks by association within high and low population activity. Raw pools both groups.
 Fixed samples four signals. Shuffled borrows another receiver’s Adjusted list. Open and Wide keep all pairs.
-Wide checks 28 pairs per receiver through scene 128. All other checks cost two pairs per receiver per scene.
+Wide checks 28 pairs per receiver through scene 128. All other methods check two pairs per scene, as does Wide after 128.
 No learner gets the noise mask, sender roles or advance warning of the switch.</footer>
 </main>
 <script>
@@ -92,7 +92,7 @@ for(let j=0;j<8;j++) el('receiver').add(new Option(j+1,j))
 function chart(values,practice){
  const color = practice?'#cb7845':'#198379'
  return '<div><div class="label '+(practice?'tint':'cool')+'">'+(practice?'Practice · 129–384':'Live · 385–640')+
-   ' &nbsp; '+sum(values)+' errors</div><div class="chart">'+values.map(x=>
+   ' &nbsp; '+sum(values)+(sum(values)===1?' error':' errors')+'</div><div class="chart">'+values.map(x=>
    '<div class="cell" style="--ink:'+color+';--pct:'+(100*x/32)+'%"><span>'+x+'</span></div>').join('')+'</div></div>'
 }
 function render(){
@@ -100,7 +100,7 @@ function render(){
  const item=report.cases[key], j=Number(el('receiver').value), arm=el('method').value
  const rec=item.Short.summary.stats[arm].receivers[j]
  const hidden=rec.retained===null
- el('access').textContent = hidden ? 'The true inputs are inaccessible. Neither run can connect to them.' :
+ el('access').textContent = hidden ? 'The hidden inputs are inaccessible in both runs.' :
     arm+(rec.retained?' retains both true inputs.':' loses access to the true pair.')+
     (item.Short.summary.rescued[j]?' Here Adjusted keeps all four useful signals while two rhythm decoys displace the weak input and its copy under Raw.':'')
  const blocks=[], cards=[]
@@ -109,10 +109,10 @@ function render(){
    const d=details[arm][j], r=summary.stats[arm].receivers[j]
    const lead={original:'original AND',copy:'copy AND',other:'other'}
    const status=hidden?'No accessible pair':lead[d.start]+' → '+lead[d.end]
-   const delay=hidden?'':('Stable recovery · '+(r.recovery===null?'unreached':r.recovery+' updates')+'<br>')
+   const delay=hidden?'':('Stable recovery · '+(r.recovery===null?'unreached':r.recovery+(r.recovery===1?' update':' updates'))+'<br>')
    blocks.push('<div class="label">'+span+'</div><div class="timeline">'+chart(d.errors.slice(0,8),true)+chart(d.errors.slice(8),false)+'</div>')
    cards.push('<article><h3>'+span+' · 384 → 640</h3><p>'+status+'<br>Fair errors · '+d.fair_start+' → '+
-     summary.fair[arm][j]+'<br>'+delay+'Demoted leader · '+d.low_live+' live scenes</p></article>')
+     summary.fair[arm][j]+'<br>'+delay+'Demoted leader · '+d.low_live+(d.low_live===1?' live scene':' live scenes')+'</p></article>')
  }
  el('lines').innerHTML=blocks.join('')
  el('outcomes').innerHTML=cards.join('')

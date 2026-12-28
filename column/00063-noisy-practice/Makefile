@@ -1,6 +1,6 @@
 PYTHON ?= python3
 BASE ?= $(HOME)/data/research/column/exp_00061/001_noisy_links
-OUT ?= $(HOME)/data/research/column/exp_00063/001_noisy_practice
+OUT ?= $(HOME)/data/research/column/exp_00063/003_noisy_practice
 JOBS ?= 4
 .PHONY: test run verify
 test:
