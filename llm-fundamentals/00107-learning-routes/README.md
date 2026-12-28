@@ -177,8 +177,9 @@ mixed streams. Keep Free as the quality control.
   file I/O and initialization. Each timed block includes routing, the
   winner's second pass rebuilding the prefix, update and logging to memory.
   Rotate arm order every 128 excerpts with GPU synchronization at each end.
-  Table cut time by 20.8% and 20.7% in the first run. These timings are
-  specific to sequential candidate calls on one RTX 4090.
+  Table cut time by 20.8% and 20.7% in the first run and by 20.7% and
+  20.6% in the repeat. These timings are specific to sequential candidate
+  calls on one RTX 4090.
 
 **Next proposal.** On the same frozen children, try opening the other
 pair when even the better of the two selected children has high prefix
@@ -230,4 +231,14 @@ tables, checked optimizer clocks and hashes, replayed 10,485,760
 initial and final GPU losses exactly and checked 24,576 CPU target
 losses within tolerance. The [offline viewer](../dev/learning_page.py)
 passed [all 84 selections at ten widths](/home/user/data/research/llm-fundamentals/exp_00107/browser.log)
-from 320 to 1,280 pixels. A clean reproduction is in progress.
+from 320 to 1,280 pixels.
+
+The [clean reproduction](/home/user/data/research/llm-fundamentals/exp_00107/repeat.log)
+at `bf46856e` used the original F101 and F102 archives. It
+[matched](/home/user/data/research/llm-fundamentals/exp_00107/compare.log)
+all nine array archives, model and optimizer digests at all 36 checkpoints,
+scores, intervals, diagnostics and decisions. Times varied. The topic CUDA
+suites and seven experiment tests passed before and after training.
+This was a same-seed reproduction and a self-review with separate scoring code.
+[Source checksums](/home/user/data/research/llm-fundamentals/exp_00107/source.sha256)
+cover the runner, dependencies, scorer, verifier, viewer, Makefile and plan.
