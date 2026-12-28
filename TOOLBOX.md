@@ -1015,6 +1015,18 @@ the 16 inputs, so each practice error saved cost a test error.
 This exact reversal depends on testing the complementary subset.
 [Force the other choice](/home/user/data/research/column/exp_00088/001_transfer_pairs/comparison.html).
 
+**Use a task that really needs the right grouping** [C90].
+Make each hidden sender indicate one two-bit pattern or its
+complement. Keep XOR on top and change one raw bit per scene.
+All 96 tasks had one viable grouping up to signs. Counting pair
+requests picked that grouping on all 88 correctly discovered
+input sets. It solved 87 tasks versus 24 with shuffled replies.
+A direct table solved 88 and made fewer live errors. Eight
+readers missed an input by the 256-scene cutoff. One correct
+forecast relied on an unseen entry's default. Only eight of
+twelve layouts passed. The XOR teaching assumption remains.
+[Inspect the first missing signal](/home/user/data/research/column/exp_00090/001_hidden_logic/comparison.html).
+
 [Back to the problem list](#find-a-tool)
 
 ## Transformer fundamentals
@@ -2642,14 +2654,14 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-28 the toolbox links all **724 numbered reports**. The 179 recent records include replications,
+As of 2026-12-28 the toolbox links all **725 numbered reports**. The 180 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
 | Series | Reports | December 27–28 additions | Numbering |
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
-| Columns | 89 | [C17]–[C89] | Includes the earlier [C1]–[C16] baselines |
+| Columns | 90 | [C17]–[C90] | Includes the earlier [C1]–[C16] baselines |
 | LLM fundamentals | 117 | [F22]–[F116] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 484 | [V482]–[V485] | Skips 00048 |
 
@@ -2783,6 +2795,7 @@ Run `./research check` after editing.
 [C87]: column/00087-agreeing-readers/README.md
 [C88]: column/00088-transfer-pairs/README.md
 [C89]: column/00089-margin-stop/README.md
+[C90]: column/00090-hidden-logic/README.md
 
 [F1]: llm-fundamentals/00001-karpathy-gpt-local/README.md
 [F2]: llm-fundamentals/00002-llama2c-shakespeare/README.md

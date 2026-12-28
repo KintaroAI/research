@@ -1,6 +1,6 @@
 # column
 
-**Current · 2026-12-28** · [c/00089](00089-margin-stop/README.md) · Complete. Two margins stopped 188/192 cells without a wrong freeze. Reassigning the same times froze 26 errors. The other four cells retained correct votes but used the wrong inputs.
+**Current · 2026-12-28** · [c/00090](00090-hidden-logic/README.md) · Complete. For nonlinear hidden rules, counting requests solved 87/96 readers against 24 for shuffled replies. Eight missed inputs and one unseen entry prevented full transfer. Direct solved 88.
 Self-organizing competitive categorization cell — a cortical minicolumn model.
 
 ## What
@@ -330,6 +330,7 @@ Pure CPU, PyTorch. ~5,000 steps/s for instantaneous and streaming.
 | [00087](00087-agreeing-readers/README.md) | Should a cell skip a lesson when only one reader changes? | Complete · With four inputs changing, agreement reduced frozen errors from 9,754 to 502. At two flips all 48 rules recovered. Late readiness flagged none in either case. |
 | [00088](00088-transfer-pairs/README.md) | Which equally accurate grouping transfers? | Complete · The two exact C86 solutions each missed 24.12% of new rows after eight reports. Selecting by fewer conflicts missed 17.76%. All 831,040 strict choices hurt when neither fit. |
 | [00089](00089-margin-stop/README.md) | Can a cell safely stop when its lessons contain mistakes? | Complete · All 188 early freezes were correct and saved 19–23% of total pair evaluations. Four cells never stopped and kept the wrong leader. Both fresh four-flip layouts missed transfer. |
+| [00090](00090-hidden-logic/README.md) | Can readers organize nonlinear senders from scratch? | Complete · Demand grouped all 88 correct input sets and solved 87/96 tasks from scratch, versus 24 with shuffled replies and 88 for Direct. The full test passed on 8/12 layouts. |
 
 ## Repository structure
 

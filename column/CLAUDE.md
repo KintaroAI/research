@@ -1,6 +1,6 @@
 # Column
 
-Latest check (2026-12-28) · c/00089 · Complete. Two margins stopped 188/192 cells without a wrong freeze. Reassigning the same times froze 26 errors. The other four cells retained correct votes but used the wrong inputs.
+Latest check (2026-12-28) · c/00090 · Complete. For nonlinear hidden rules, counting requests solved 87/96 readers against 24 for shuffled replies. Eight missed inputs and one unseen entry prevented full transfer. Direct solved 88.
 Self-organizing competitive categorization cell — a cortical minicolumn model.
 
 ## Repository Structure
@@ -19,7 +19,7 @@ make test               # legacy import smoke test only, see below
 ```
 
 The legacy `dev/Makefile` flattens its Python assertions into a comment.
-For C32 through C89 run `make test verify` in the experiment directory. The
+For C32 through C90 run `make test verify` in the experiment directory. The
 dedicated tests and archive checks run independently of the legacy recipe.
 
 ## Conventions

@@ -204,6 +204,12 @@ two highest-ranked inputs safely replace that leader?
 
 ## Can a learned route become a reusable operation?
 
+**Unique groupings.** [C90](column/00090-hidden-logic/README.md)
+replaced parity senders with nonlinear two-bit functions.
+Demand grouped all 88 correctly located input sets and solved
+87/96. Can waiting for evidence of all four inputs close the
+gap within a fixed budget of 1,024 scenes?
+
 **Equally valid groupings.** [C86](column/00086-shared-pairs/README.md)
 learned both layers from only upper reports. On 8602 different
 groupings tied in accuracy and used the same minimum number of

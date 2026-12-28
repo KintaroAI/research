@@ -819,3 +819,12 @@ met the retention and computation tests in both orders. Use
 prefix agreement as the two-reader cost reference. Keep full
 mixing when a worst-case loss bound matters. The CPU timing
 sample does not measure GPU training speed.
+
+## Separate the choice of a grouping from merging its senders
+
+**28 December 2026.** [C90](column/00090-hidden-logic/README.md)
+found the only viable grouping each time discovery succeeded.
+Private copies with the same grouping matched every answer.
+Keep Direct as the baseline. It solved one more task and made
+fewer live errors. Test how much discovery time to allow
+before spending the remaining scenes learning the rules.
