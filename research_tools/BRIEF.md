@@ -39,4 +39,4 @@ Measure coverage. C36's early pooling lead faded in C37 with 63/64 paths seen by
 Track first sighting, admission and win. In C38 one operation took 1,024 trials to enter.
 Count surviving spans (C40). Moving every cut hurt more than ungrouping (C41).
 Learned cuts sped discovery (C42). Test substitutions after perfect transfer (C43 C44).
-Match move totals. Three of 1,724 splits repeated one merge (C45).
+Match move totals (C45). Check effects. Different cuts can give the same edited board (C46).

@@ -118,12 +118,16 @@ groups within each raw length. Its frozen parser got 382/384 counts
 versus at most 338 using letter totals alone, even with hindsight.
 [C45](column/00045-matched-moves/README.md) held move totals fixed and
 recovered both splits in 99.43% of pairs under balanced scoring. All
-three errors repeated C44's merge of `BA BA AB` into `BAB AAB`. Would
-choosing the strongest individual split for each count avoid this
-error at the cost of favoring counts with more possible splits? Freeze
-C44 and compare against averaging. Separate the five known mistakes
-from regressions on previously unused strings. Overlapping original
-spellings remain a separate question.
+three errors repeated C44's merge of `BA BA AB` into `BAB AAB`.
+[C46](column/00046-split-effects/README.md) compared the strongest
+split with averaging. It fixed 922 edits on previously unused strings
+on one seed and tied on the other. Both readings always executed the
+same moves. The generator allowed only the first spelling.
+
+What if the generator can use `BAB` too? Pair identical strings with
+two equally likely groupings and ask for the same edit at an address
+valid in both. How often do the answers agree? When they disagree,
+what evidence from earlier context would let the learner choose?
 
 [Recursive composition protocol](REUSABLE_PREDICTORS.md#4-recursive-composition)
 

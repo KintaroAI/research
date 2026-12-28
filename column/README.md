@@ -1,6 +1,6 @@
 # column
 
-**Current · 2026-12-27** · [c/00045](00045-matched-moves/README.md) · Complete. With identical move totals and different order, the frozen parser split both strings correctly in 99.43% of matched pairs under balanced scoring. Three errors repeated the same merge.
+**Current · 2026-12-27** · [c/00046](00046-split-effects/README.md) · Complete. Both groupings executed the same moves. On 1,161 untouched strings, the strongest split fixed 922 edits on seed 1 with no losses and tied a perfect seed 0.
 Self-organizing competitive categorization cell — a cortical minicolumn model.
 
 ## What
@@ -286,7 +286,7 @@ Pure CPU, PyTorch. ~5,000 steps/s for instantaneous and streaming.
 | [00043](00043-unknown-count/README.md) | Can the parser infer both count and boundaries from the raw moves? | Complete · Two C42 streams, 1,280 trials per cue. Infer got 1,756/2,205 fresh counts and 1,369 exact splits versus 753 and 77 for Blind. Infer solved 12/12 effects at 256, 11 at 640 and 12 at the end. Transfers were 4,608 versus 1,536. |
 | [00044](00044-variable-count/README.md) | Can the parser distinguish five, six and seven groups at identical lengths? | Complete · Two seeds, 1,278 trials each. Infer recovered 2,458/2,556 counts. Infer and Known both solved all 4,608 standard transfers versus 1,536 for Blind. On frozen substitutions they scored 2,294, 2,304 and 349 respectively out of 2,304. |
 | [00045](00045-matched-moves/README.md) | Can the frozen parser use order when both move totals agree? | Complete · C44 frozen, two seeds. Infer got 1,721/1,724 splits right on 1,197 distinct unseen strings. Balanced substitution accuracy reached 99.77% versus 23.98% with random grouping and the same operations. |
-| [00046](00046-split-effects/README.md) | When do alternate groupings change the result? | Planned · Compare Mean and Best with both C44 snapshots frozen. |
+| [00046](00046-split-effects/README.md) | When do alternate groupings change the result? | Complete · C44 frozen, two seeds. Best solved all 32,859 fresh edits per seed. Mean solved 32,859 and 31,937, including 26 shifted intervals with equivalent effects on seed 1. Improvement on both seeds remains unconfirmed. |
 
 ## Repository structure
 

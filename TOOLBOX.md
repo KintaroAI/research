@@ -378,6 +378,15 @@ into `BAB AAB`. On substitutions Infer scored 99.77% versus 23.98%
 with random grouping and the same operations. Positions and widths
 were supplied.
 
+**Score equivalent outcomes together** [C46]. A different grouping of
+the same moves leaves uninterrupted execution unchanged. Replace
+numbered groups and check the whole resulting map. On 1,161 strings
+unseen by either seed, the strongest split fixed 922 edits on seed 1
+with no losses versus averaging. Of 972 edits on the 36 disagreements,
+50 already worked, including 26 affecting different intervals. Seed 0
+was perfect with both rules. The original words have a unique decoding,
+and the evaluator supplies the edit address.
+
 Compare against one cell with enough outputs. Local receptive fields helped on a wider conjunction task [C16].
 A recurrent ring failed to beat single cells on either tested task [C15]. On 16 clusters a single 16-output
 cell scored 0.952 versus 0.452 for three residual cells with four outputs each [C13].
@@ -1871,7 +1880,8 @@ The [reusable predictors plan](REUSABLE_PREDICTORS.md) sets the order and descri
    Separate late admission [C38] from poor retention. The grouping controls [C39] [C40] [C41]
    led to faster discovery with learned cuts [C42]. Hiding the fixed count [C43] and
    varying it at matched lengths [C44] preserved standard transfer. Matching move totals
-   [C45] confirmed sensitivity to order. Check how averaging across splits affects rare errors.
+   [C45] confirmed sensitivity to order. Groupings can differ and still produce the same
+   effect [C46]. Test identical strings with two valid original readings next.
 
 ### Other open questions
 
@@ -1902,14 +1912,14 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-27 the toolbox links all **669 numbered reports**. The 124 recent records include replications,
+As of 2026-12-27 the toolbox links all **670 numbered reports**. The 125 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
 | Series | Reports | December 27 additions | Numbering |
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
-| Columns | 45 | [C17]–[C45] | Includes the earlier [C1]–[C16] baselines |
+| Columns | 46 | [C17]–[C46] | Includes the earlier [C1]–[C16] baselines |
 | LLM fundamentals | 106 | [F22]–[F105] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 484 | [V482]–[V485] | Skips 00048 |
 
@@ -1999,6 +2009,7 @@ Run `./research check` after editing.
 [C43]: column/00043-unknown-count/README.md
 [C44]: column/00044-variable-count/README.md
 [C45]: column/00045-matched-moves/README.md
+[C46]: column/00046-split-effects/README.md
 
 [F1]: llm-fundamentals/00001-karpathy-gpt-local/README.md
 [F2]: llm-fundamentals/00002-llama2c-shakespeare/README.md

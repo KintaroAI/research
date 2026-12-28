@@ -302,3 +302,17 @@ failed pairs in the full comparison. All three repeated the same merge
 as C44, where averaging over 20 possible six-group patterns favored
 five triples. Keep the current rule until a comparison on untouched
 strings can measure any new errors across counts.
+[C46 checked all group counts](#score-equivalent-outcomes-together).
+
+## Score equivalent outcomes together
+
+**27 December 2026.** [C46](column/00046-split-effects/README.md)
+found that two groupings can lead to the same result even when the
+requested edit replaces different moves. Keep boundary recovery as
+a diagnostic and give full credit for equivalent maps. Of the 972
+requests on fresh strings where the rules disagreed, 26 passed with
+different offsets. The strongest split fixed 922 requests with no
+losses on seed 1. Seed 0 was already perfect. Retain averaging as
+the baseline and keep the strongest split as a comparison. Revisit
+the choice when both rules have room to improve, and distinguish
+uncertainty about an unseen dictionary from genuine ambiguity.

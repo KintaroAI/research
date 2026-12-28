@@ -12,17 +12,18 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-[C45](column/00045-matched-moves/README.md) froze C44 and matched
-unseen strings by A and B totals. Both splits were right in 99.43%
-of pairs under balanced scoring. The three errors in 1,724 decisions
-all repeated C44's merge of `BA BA AB` into `BAB AAB`.
+[C46](column/00046-split-effects/README.md) compared the strongest
+split with averaging on 1,161 strings unseen by either frozen C44
+learner. Both readings preserved every unedited board. Best fixed
+922 edits on seed 1 without losses and tied a perfect seed 0. Keep
+both rules for now. Score equivalent effects together.
 
-**Next proposal** · With C44 frozen, score each count by its strongest
-split and compare with the current mean over splits. Check new errors
-by count on untouched strings separately from the five C44 and C45
-misses. Start with `./research tool "action segmentation"`,
-[the parser](column/dev/count_parser.py), [the comparison](column/dev/matched_moves.py)
-and [the C45 viewer](/home/user/data/research/column/exp_00045/001_matched/comparison.html).
+**Next proposal** · Add `BAB` to the generator so `BA BA AB` and
+`BAB AAB` are both legal. Pair identical strings and edits under
+equally likely readings. Count how often their maps differ before
+testing a preceding context cue. Start with
+`./research tool "action segmentation"`, [the scoring code](column/dev/split_effects.py)
+and [the C46 viewer](/home/user/data/research/column/exp_00046/001_effects/comparison.html).
 [Earlier admission
 with four slots](column/00038-limited-memory/README.md) and the
 [weaker-signal test](#3-learned-connections) remain open.
@@ -208,8 +209,10 @@ perfect transfer after hiding that count despite many split errors.
 [C44](column/00044-variable-count/README.md) varied true counts and
 exposed residual errors when applying an operation within a parsed
 sequence. [C45](column/00045-matched-moves/README.md) matched primitive
-move totals and confirmed sensitivity to order. Check the rule for
-combining scores across splits before adding a third round.
+move totals and confirmed sensitivity to order. [C46](column/00046-split-effects/README.md)
+tested two rules for combining scores. Different cuts sometimes
+preserved even the edited outcome. Allow two valid underlying
+groupings before adding a third round.
 
 Start with asymmetric tiles. Independently learn **A** to rotate a tile a quarter turn, **B** to reflect it
 and **C** to locate a marked feature. Freeze all three. Choose examples on which order changes the answer.
