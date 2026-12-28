@@ -329,7 +329,7 @@ Pure CPU, PyTorch. ~5,000 steps/s for instantaneous and streaming.
 | [00086](00086-shared-pairs/README.md) | Can readers build a shared layer from scratch? | Complete · All 48 readers learned from scratch. Demand used eight shared senders in every layout. A different grouping tied on one. Direct used fewer calls and twice as many table entries. |
 | [00087](00087-agreeing-readers/README.md) | Should a cell skip a lesson when only one reader changes? | Complete · With four inputs changing, agreement reduced frozen errors from 9,754 to 502. At two flips all 48 rules recovered. Late readiness flagged none in either case. |
 | [00090](00090-hidden-logic/README.md) | Can readers organize nonlinear senders from scratch? | Under review |
-| [00093](00093-ready-pairs/README.md) | Should readers wait for four informative positions? | Planned |
+| [00093](00093-ready-pairs/README.md) | Should readers wait for four informative positions? | Under review |
 
 ## Repository structure
 
