@@ -21,7 +21,7 @@ The [report index](/home/user/data/research/2026-12-27/reports.html) covers all 
 
 ## Find a tool
 
-140 entries in 20 categories. Short links open the original reports. **S** means [sorting](thalamus-sorter/README.md),
+145 entries in 20 categories. Short links open the original reports. **S** means [sorting](thalamus-sorter/README.md),
 **C** means [columns](column/README.md), **F** means [LLM fundamentals](llm-fundamentals/README.md)
 and **V** means [visual motor](visual-motor-agent/README.md).
 For example, [V100] opens experiment `vm-00100`.

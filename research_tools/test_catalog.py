@@ -22,6 +22,13 @@ class CatalogTest(unittest.TestCase):
         self.assertEqual(len(expected), len(self.c.reports))
         self.assertEqual(self.c.check(), [])
 
+    def test_inventory_catches_stale_display_counts(self):
+        text = (ROOT / "TOOLBOX.md").read_text()
+        for old in (" entries in ", " numbered reports**", "| Columns | "):
+            with self.subTest(old=old):
+                bad = text.replace(old, " (stale) ")
+                self.assertEqual(len(list(self.c._inventory_errors(bad))), 1)
+
     def test_methods_and_locations(self):
         lines = (ROOT / "TOOLBOX.md").read_text().splitlines()
         for key, method in self.c.tools.items():

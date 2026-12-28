@@ -200,6 +200,22 @@ class Catalog:
         self._tools(source)
         self._reports(paths)
         self._notes(paths)
+        self.issues.extend(self._inventory_errors(source))
+
+    def _inventory_errors(self, source):
+        """Check the totals advertised in the toolbox against the indexed working tree."""
+        categories = {t["category"] for t in self.tools.values()}
+        heading = f"{len(self.tools)} entries in {len(categories)} categories."
+        if not any(line.startswith(heading) for line in source.splitlines()):
+            yield f"{TOOLBOX}: update the method count to {heading}"
+        coverage = source.partition("\n## Coverage\n")[2]
+        total = f"**{len(self.reports)} numbered reports**"
+        if total not in coverage:
+            yield f"{TOOLBOX}: expected {total} in Coverage"
+        for prefix, title in zip("SCFV", ("Sorting", "Columns", "LLM fundamentals", "Visual motor")):
+            count = sum(label.startswith(prefix) for label in self.reports)
+            if f"| {title} | {count} |" not in coverage:
+                yield f"{TOOLBOX}: expected {count} reports for {title} in Coverage"
 
     def _tools(self, source):
         catalog = False

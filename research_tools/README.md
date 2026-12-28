@@ -100,7 +100,8 @@ Compare the lookup results and guidance with the final report before tagging.
    examples and research priorities. Keep aliases for renamed concepts if useful.
    Methods enter the brief automatically. For a new category add one short line to [BRIEF.md](BRIEF.md)
    following the existing format, with report IDs cited by that category. Update a lesson when evidence
-   changes its interpretation. The catalog checks coverage and IDs. They cannot verify the wording.
+   changes its interpretation. Keep the entry and category counts above the index and the report totals in
+   Coverage current. The catalog checks those counts and IDs. Review the wording by hand.
 2. For frequently reused techniques, add a record to [methods.json](methods.json) under the exact heading
    slug. Follow the existing examples. Include aliases, inputs, outputs, evidence, limits, a next test,
    and code as repository paths or `path.py:top_level_symbol`. Key negative findings by a cited report ID
