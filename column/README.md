@@ -339,7 +339,7 @@ Pure CPU, PyTorch. ~5,000 steps/s for instantaneous and streaming.
 | [00096](00096-unfamiliar-messages/README.md) | Can the signals tell us which connections to add? | Complete · Novel signals recovered the supplied wiring on 560/560 independent streams, with 11.40% transfer error versus 13.64% at random. One-bit walks missed the primary test at 404/560. |
 | [00101](00101-unique-rule/README.md) | When should a sender start serving its readers? | Under review |
 | [00103](00103-wait-for-evidence/README.md) | Should a tied sender keep learning? | Under review |
-| [00105](00105-visible-changes/README.md) | When does silence teach a lower rule? | Planned · Compare remembered contexts with treating every silence as evidence and matching the number of lessons. |
+| [00105](00105-visible-changes/README.md) | When does silence teach a lower rule? | Under review |
 
 ## Repository structure
 
