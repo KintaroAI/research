@@ -13,7 +13,7 @@ test:
 run: test
 	$(PYTHON) -B ../dev/transfer_pairs.py --base "$(BASE)" --out "$(OUT)" --jobs $(JOBS)
 verify:
-	$(PYTHON) -B ../dev/check_transfer_pairs.py --base "$(BASE)" --out "$(OUT)" --jobs $(JOBS)
+	$(PYTHON) -B ../dev/check_transfer_pairs.py --base "$(BASE)" --out "$(OUT)"
 compare:
 	test -n "$(REPEAT)"
 	cmp "$(OUT)/summary.json" "$(REPEAT)/summary.json"
