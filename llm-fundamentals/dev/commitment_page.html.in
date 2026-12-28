@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>F114 · When can the second predictor stop?</title>
+<style>
+*{box-sizing:border-box}
+:root{--paper:#fafbf8;--ink:#172f38;--quiet:#405967;--accent:#11665f;--line:#d5dddf;--pale:#e3f2ee;--bad:#a9361b}
+body{max-width:1080px;margin:0 auto;padding:32px 20px 64px;font:16px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums;background:var(--paper);color:var(--ink)}
+h1,h2,p{margin:0}
+h1{font:600 clamp(1.9rem,4.4vw,2.75rem)/1.1 Georgia,serif;letter-spacing:-.025em;margin:8px 0 14px}
+h2{font-size:1.21rem;margin:27px 0 6px}
+p{max-width:92ch;color:var(--quiet)}
+small{font-weight:bold;color:var(--accent);letter-spacing:.08em}
+header p{margin-top:6px}
+#summary{color:var(--ink)}
+form,.controls{display:grid;gap:16px}
+form{grid-template-columns:1fr 1fr 1.65fr 1.75fr;border-block:1px solid var(--line);padding:14px 0;margin:22px 0}
+label{font-weight:650;display:block;font-size:.87rem}
+select,input{display:block;width:100%;accent-color:var(--accent);margin:4px 0 0}
+select,button{font:inherit;color:inherit;background:white;cursor:pointer}
+select{font-weight:500;padding:8px 5px;font-size:.94rem;border:1px solid #a1b4b6;border-radius:5px}
+button{font-weight:650;border:0;padding:3px 0;background:none;color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+[aria-pressed=true]{color:var(--ink);text-decoration:none}
+:focus-visible{outline:3px solid #9e6715}
+.scroll{overflow:auto;max-width:100%;margin:10px 0;background:white;border:1px solid var(--line);border-radius:5px}
+table{width:100%;border-spacing:0;font-size:.91rem;white-space:nowrap;text-align:right}
+th,td{padding:.43rem .54rem;border-bottom:1px solid #e1e6e7}
+th{background:#edf2f3;font-weight:600}
+th:first-child,td:first-child{position:sticky;left:0;text-align:left}
+td:first-child{background:white;font-weight:550}
+tr:last-child td{border:0}
+tr.selected td{background:var(--pale)}
+.good{font-weight:650;color:var(--accent)}
+.bad{font-weight:650;color:var(--bad)}
+.note{font-size:.91rem}
+#checks{display:flex;flex-wrap:wrap;gap:3px 15px;margin:10px 0;font-size:.91rem}
+.controls{grid-template-columns:minmax(135px,1fr) 3fr;align-items:center;margin:15px 0}
+#target{width:100%;height:24px}
+#bars{background:white;border:1px solid var(--line);border-radius:5px;padding:15px}
+.bar{display:grid;grid-template-columns:90px 1fr 64px;gap:9px;align-items:center;font-size:.92rem;margin:5px 0}
+.track{height:18px;background:#e4eded}
+.fill{height:100%;background:#629590}
+.bar:first-child .fill{background:#8b9ba4}
+.bar:nth-child(2) .fill{background:#0a7168}
+.bar:nth-child(3) .fill{background:#b66247}
+.bar span:last-child{text-align:right}
+details{border-top:1px solid var(--line);padding:12px 0;margin-top:24px}
+details p{margin:10px 0;font-size:.94rem}
+summary{font-weight:650;cursor:pointer}
+@media(max-width:815px){
+ form{grid-template-columns:1fr 1fr;gap:10px}
+ body{padding:18px 12px 40px}
+}
+@media(max-width:490px){
+ form label:nth-child(n+3){grid-column:1/-1}
+ .controls{grid-template-columns:1fr}
+ #bars{padding:9px}
+ .bar{grid-template-columns:68px 1fr 51px;font-size:.83rem}
+}
+</style>
+<header>
+<small>F114 &nbsp; / &nbsp; FROZEN PREDICTORS</small>
+<h1>When can the second predictor stop?</h1>
+<p id="summary"></p>
+<p>Two predictors start with equal weight. After each observed character, the more accurate one gains weight. Odds keeps only the leader once it has saved eight bits. Adaptive keeps both throughout.</p>
+</header>
+<form>
+<label>Prior order<select id="order"><option value="SG">S then G</option><option value="GS">G then S</option></select></label>
+<label>F111 copy<select id="arm"><option>Most</option><option>Least</option></select></label>
+<label>Probe set<select id="part"><option value="new">New confirmation</option><option value="prior">F112 confirmation</option><option value="development">F112 development</option></select></label>
+<label>Cost per excerpt<select id="budget"><option value="cached">Reuse both prefixes</option><option value="reread">Re-read prefixes once</option><option value="uncached">Recompute all context</option></select></label>
+</form>
+<main>
+<h2>How much work does each rule save?</h2>
+<p class="note" id="account"></p>
+<div tabindex="0" class="scroll" role="region" aria-label="Rule costs and performance">
+<table><thead><tr><th>Rule</th><th>Dual</th><th>Positions</th><th>Saved</th><th>H loss</th><th>Worst old Δ</th><th>Worst Δ vs Adaptive</th><th>Tests</th></tr></thead><tbody id="rules"></tbody></table>
+</div>
+<p class="note">Select a rule for details. Dual counts suffix targets predicted by both models out of 96. Positions include prefix selection. Savings compare with Adaptive. The worst old change is measured against Original. Loss is in bits per character, lower is better.</p>
+<h2 id="name"></h2>
+<p id="description"></p>
+<div id="checks"></div>
+<div tabindex="0" class="scroll" role="region" aria-label="Selected rule by probe">
+<table><thead id="columns"></thead><tbody id="groups"></tbody></table>
+</div>
+<p id="details" class="note"></p>
+<h2>How often are both predictors still active?</h2>
+<p class="note">Move the slider to inspect the share of excerpts with two forecasts at that suffix position. The target that triggers a decision still uses both.</p>
+<div class="controls">
+<label>Probe<select id="probe"></select></label>
+<label>Suffix position <output id="step"></output> of 96<input type="range" id="target" min="1" max="96" value="24"></label>
+</div>
+<div id="bars"></div>
+<p id="pilot" class="note"></p>
+<details open>
+<summary>Reading the comparison</summary>
+<p>S is Shakespeare. G and H are GPT-4 and GPT-3.5 TinyStories. S i/o and G i/o exchange the letters i and o. End S and End G are earlier retention probes. Most and Least trained one copy selected by update counts in the first 64 H exposures.</p>
+<p>Original uses Table 25 to offer two or four original predictors, then picks the best on the first 32 targets. The learned copy competes against that original. Adaptive starts the next 96 targets at equal weights and updates them by observed likelihood. The largest possible excess over either expert is one bit per suffix.</p>
+<p>The five tests require an H gain of at least 0.03 over Original, H within +0.03 of F109 Current, every old test within +0.03 of Original, every test within +0.01 of Adaptive and at most 48 dual targets on average. Timing evidence also requires Odds to improve the worst excess against both scheduled controls at comparable cost.</p>
+</details>
+</main>
+<script>
+const report=BUNDLE_HERE
+const by=id=>document.getElementById(id)
+const f=n=>n.toFixed(5)
+const delta=n=>(n>0?'+':'')+f(n)
+const sign=(ok,t)=>'<span class="'+(ok?'good':'bad')+'">'+t+'</span>'
+const label=k=>({Sio:'S i/o',Gio:'G i/o','end-S':'End S','end-G':'End G'}[k]||k)
+const names={
+ Original:'Best eligible original on the prefix.',
+ Current:'Best eligible updated F109 predictor on the prefix.',
+ Plain:'Give the suffix to the copy if it saved any bits on the prefix.',
+ Guard:'Give the suffix to the copy if it saved more than two bits on the prefix.',
+ Adaptive:'Retain both predictors and update their weights through the entire suffix.',
+ Odds:'Commit to the leader after an eight-bit advantage within the suffix.',
+ Reverse:'At exactly the same time as Odds, commit to the trailing predictor.',
+ Fixed:'Commit to the leader after 24 suffix targets.',
+ Clock:'Commit to the leader after a fixed duration learned from F112 development.',
+ Random:'Commit to the leader on a shuffled schedule learned from F112 development.'
+}
+const costs={
+ cached:'Reuse the two available prefix states. One position per active predictor and suffix target.',
+ reread:'Re-read the prefix once for each suffix predictor, then keep the states. F112 used this convention.',
+ uncached:'Recompute the entire preceding context for every active forecast after prefix selection.'
+}
+let rule='Odds'
+function state(){return report.cases[by('order').value][by('arm').value]}
+function scores(){return state().sets[by('part').value]}
+const ok=report.decision.primary
+by('summary').innerHTML=sign(ok,ok?'Passed.':'Missed.')+' Odds had to clear all five tests for F111 Most in both orders on three sets. '+(report.decision.timing?'The separate timing test also passed.':'The separate timing test did not pass.')
+function bars(){
+ const x=Number(by('target').value), probe=by('probe').value
+ by('step').textContent=x
+ by('bars').innerHTML=Object.entries(scores()).filter(([k,r])=>r.dual).map(([k,r])=>{
+   const counts=r.dual[probe], rate=100*counts[x-1]/counts[0]
+   return '<div class="bar"><span>'+k+'</span><div class="track"><div class="fill" style="width:'+rate+'%"></div></div><span>'+rate.toFixed(1)+'%</span></div>'
+ }).join('')
+}
+function render(){
+ const rows=scores(), budget=by('budget').value, ref=rows.Adaptive
+ if(!rows[rule])rule='Odds'
+ const m=rows[rule]
+ const n=Object.values(ref.groups).reduce((s,g)=>s+g.n,0)
+ by('account').textContent=costs[budget]+' '+n.toLocaleString('en-US')+' excerpts.'
+ by('rules').innerHTML=Object.entries(rows).map(([k,r])=>{
+  const saved=100*(1-r.cost[budget]/ref.cost[budget])
+  return '<tr class="'+(rule===k?'selected':'')+'"><td><button value="'+k+'" aria-pressed="'+(rule===k)+'">'+k+'</button></td><td>'+[r.mean.toFixed(2),(r.cost[budget]/n).toFixed(2),saved.toFixed(1)+'%',f(r.groups.H.bpc),delta(r.groups[r.old].delta),delta(r.groups[r.worst].vs_adaptive),sign(r.passed,r.passed?'Pass':'Miss')].join('</td><td>')+'</td></tr>'
+ }).join('')
+ by('name').textContent=rule+' by probe'
+ by('description').textContent=names[rule]
+ const checks={retain:'Old skills',acquire:'H gain',near_current:'H vs Current',near_adaptive:'Near Adaptive',work:'Work'}
+ by('checks').innerHTML=Object.entries(m.checks).map(([k,v])=>sign(v,(v?'Pass · ':'Miss · ')+checks[k])).join('')
+ const keys=['Probe','n','Loss','Δ Original','Δ Adaptive',...(rule==='Odds'?['95% interval']:[]),...(m.dual?['Dual','Stops','Copy','Reversals','Over']:[])]
+ by('columns').innerHTML='<tr><th>'+keys.join('</th><th>')+'</th></tr>'
+ by('groups').innerHTML=Object.entries(m.groups).map(([k,g])=>{
+  const value=[label(k),g.n,f(g.bpc),delta(g.delta),delta(g.vs_adaptive)]
+  if(g.ci)value.push('['+g.ci.map(delta).join(', ')+']')
+  if(m.dual)value.push(g.mean.toFixed(2),g.early,g.copy,g.wrong,g.over)
+  return '<tr><td>'+value.join('</td><td>')+'</td></tr>'
+ }).join('')
+ by('details').textContent=(m.dual?'Stops count early decisions. Copy counts those favoring the updated child. Reversals count cases where the dropped model would have won the remaining suffix. Over counts passages exceeding the better full predictor by more than one bit. ':'')+(rule==='Odds'?'Intervals use 4,000 paired resamples of the change against Adaptive.':'')
+ const selected=by('probe').value
+ by('probe').innerHTML=['All',...Object.keys(m.groups)].map(k=>'<option value="'+k+'">'+label(k)+'</option>').join('')
+ if(m.groups[selected])by('probe').value=selected
+ by('pilot').textContent=rows.Clock?'Clock uses '+state().clock+' dual targets. Random shuffles the observed F112 development durations independently of these passages.':'Clock and Random use these development durations and are evaluated only on later sets.'
+ bars()
+}
+for (const id of ['order','arm','part','budget'])by(id).addEventListener('change',render)
+by('rules').addEventListener('click',e=>{
+ if(e.target.tagName!=='BUTTON')return
+ rule=e.target.value
+ render()
+ by('rules').querySelector('button[aria-pressed=true]').focus({preventScroll:true})
+})
+by('target').addEventListener('input',bars)
+by('probe').addEventListener('change',bars)
+render()
+</script>
+</html>
