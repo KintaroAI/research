@@ -71,7 +71,7 @@ td:nth-child(2),th:nth-child(2){text-align:left}
 <p class="muted">The two groups are the learned cycles. Checks count paid contacts with the intended pair this block. Updated counts those used for a vote. A dot is a tied or missing vote. Green marks exact relative leaders. Red marks an incorrect readiness signal.</p>
 </section>
 <section>
-<h2>Refit both tables on the very same observations</h2>
+<h2>Refit all three methods on the same pair checks</h2>
 <p id="ref"></p>
 <div class="scroll"><table>
 <thead><tr><th>Cell</th><th>Needed</th><th>Paid</th><th>Goal</th><th>All</th><th>Agree</th><th>Shuffled</th><th>Chosen</th></tr></thead>
@@ -101,7 +101,7 @@ function render(){
  }).join('')).join('')
  const totals=key=>s.cells.map(c=>c[key]).reduce((a,b)=>a.map((n,i)=>n+b[i]))
  const used=totals('accepted'),skip=totals('withheld')
- el('signal').textContent='Accepted '+sum(used)+' transitions with '+used[1]+' false changes and '+used[2]+' missed changes. Withheld '+sum(skip)+' transitions including '+(skip[1]+skip[2])+' wrong reports.'
+ el('signal').textContent='Accepted '+sum(used)+' transitions with '+used[1]+' false changes and '+used[2]+' missed changes. Withheld '+sum(skip)+' transitions including '+(skip[1]+skip[2])+' incorrect inferences.'
  el('history').innerHTML=s.blocks.map((v,i)=>'<button aria-pressed="'+(i===b)+'" type="button" data-block="'+i+'">'+128*(i+1)+'<b>'+v+'</b><span>'+s.cells.filter(c=>c.blocks[i].exact).length+' / 8</span></button>').join('')
  el('leaders').innerHTML=order.map(j=>{
    const c=s.cells[j],p=c.blocks[b]
