@@ -303,6 +303,7 @@ Pure CPU, PyTorch. ~5,000 steps/s for instantaneous and streaming.
 | [00061](00061-noisy-links/README.md) | Does background correction protect weak inputs when rhythm decoys compete for four places? | Planned · Test discovery noise shared by each weakened input and its copy. |
 | [00063](00063-noisy-practice/README.md) | Do protected links help without clean practice before copies separate? | Planned · Extend C61 observation noise through 384 on four original and two new seeds. |
 | [00064](00064-waiting-pairs/README.md) | Can the longest-waiting challenger restore a lost leader? | Planned · Compare two schedules at two checks and replay three C63 losses from matched states. |
+| [00067](00067-demoted-pairs/README.md) | Should the challenger schedule change when every pair is demoted? | Planned · Compare the local trigger with Count and Wait on C64 streams and four fresh seeds. |
 
 ## Repository structure
 
