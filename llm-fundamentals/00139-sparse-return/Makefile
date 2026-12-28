@@ -19,6 +19,7 @@ run: data
 	$(PYTHON) -Bu ../dev/sparse_return.py "$(LIVE)" "$(OUT)" "$(WORKERS)"
 score:
 	$(PYTHON) -Bu ../dev/return_score.py "$(OUT)"
+	$(PYTHON) -Bu ../dev/return_detail.py "$(OUT)"
 page:
 	$(PYTHON) -Bu ../dev/return_page.py "$(OUT)"
 verify:
