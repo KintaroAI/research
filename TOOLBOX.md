@@ -713,6 +713,15 @@ from the same states, one immediate check repaired none. Switching
 permanently after the loss repaired two. Wait adds 96 bytes of
 timestamps across eight restricted receivers plus their clocks.
 
+**Check whether the trigger detects the event** [C67]. Use Wait
+only when all pairs have lost priority. The switch followed the
+duration of past noise. It stayed on for 89% of live steps after
+long noise and 8% after short, never changing on the step after
+any of 67 correct-leader losses. Long-noise errors per 57,344 live
+answers were 3,277 for Local, 3,187 for Wait and 3,764 for Count.
+Local beat both on the fresh total but hurt one of four fresh seeds.
+Keep Count for reference and stop this schedule comparison.
+
 Measure time to find the cue, time to find its inputs and errors while searching separately [C26] [C27].
 Giving the most accurate challengers extra turns increased visible errors from 628 to 900 [C28].
 
@@ -2244,14 +2253,14 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-28 the toolbox links all **693 numbered reports**. The 148 recent records include replications,
+As of 2026-12-28 the toolbox links all **694 numbered reports**. The 149 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
 | Series | Reports | December 27–28 additions | Numbering |
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
-| Columns | 66 | [C17]–[C66] | Includes the earlier [C1]–[C16] baselines |
+| Columns | 67 | [C17]–[C67] | Includes the earlier [C1]–[C16] baselines |
 | LLM fundamentals | 109 | [F22]–[F108] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 484 | [V482]–[V485] | Skips 00048 |
 
@@ -2362,6 +2371,7 @@ Run `./research check` after editing.
 [C64]: column/00064-waiting-pairs/README.md
 [C65]: column/00065-parity-links/README.md
 [C66]: column/00066-single-partner/README.md
+[C67]: column/00067-demoted-pairs/README.md
 
 [F1]: llm-fundamentals/00001-karpathy-gpt-local/README.md
 [F2]: llm-fundamentals/00002-llama2c-shakespeare/README.md

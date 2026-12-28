@@ -361,11 +361,12 @@
       "reserve",
       "learned connections",
       "waiting pairs",
-      "challenger timing"
+      "challenger timing",
+      "demoted pairs"
     ],
-    "inputs": "A leader, a rotating challenger, four candidate pairs per active direction, and binary correctness feedback. C32 ranks 24 senders per receiver using 128 reports, then keeps six. C64 uses one timestamp per retained pair to check the longest waiting challenger at the same two calls.",
-    "outputs": "A local prediction and an updated pair priority. Keep accumulated votes while demoting contradicted pairs quickly. C64 separates replay from the same loss state from full online runs with different preceding decisions.",
-    "evidence": "C31 found Reserve recovered in 2–10 updates on fresh streams after a perfect shortcut broke. Votes needed 46–151. C32 made 130/8,192 visible errors after copies diverged, versus 2,165 shuffled or 1,867 unrestricted at two calls. No fallback contributed. C34 kept four senders, with 105/8,192 recovery mistakes under both rankings. All 66 avoided endpoint errors came from one receiver. In C61 adjusted wiring plus competition made 204 final fair errors versus 5,092 with shuffled lists on 16,384 predictions after 25% discovery noise. C63 saw every accessible original pair lead after separation with extended noise. Three lost the lead and received zero further checks over 83–136 scenes. C64 Wait rechecked all 38 displaced correct leaders within five scenes under long noise. Final fair errors fell from 1,667 to 1,020 per 40,960. In C65 rhythmic XOR, grouping and competition led unrestricted two-check search 63 to 872 on live mistakes. In C66 each of ten intact lists converged to XOR within 6–20 updates after wiring.",
+    "inputs": "A leader, a rotating challenger, four candidate pairs per active direction, and binary correctness feedback. C32 ranks 24 senders per receiver using 128 reports, then keeps six. C64 uses one timestamp per retained pair to check the longest waiting challenger at the same two calls. C67 uses the leading pair’s priority flag to choose between Count and Wait.",
+    "outputs": "A local prediction and an updated pair priority. Keep accumulated votes while demoting contradicted pairs quickly. C64 separates replay from the same loss state from full online runs with different preceding decisions. C67 logs how long Wait stayed on and whether it changed the challenger.",
+    "evidence": "C31 found Reserve recovered in 2–10 updates on fresh streams after a perfect shortcut broke. Votes needed 46–151. C32 made 130/8,192 visible errors after copies diverged, versus 2,165 shuffled or 1,867 unrestricted at two calls. No fallback contributed. C34 kept four senders, with 105/8,192 recovery mistakes under both rankings. All 66 avoided endpoint errors came from one receiver. In C61 adjusted wiring plus competition made 204 final fair errors versus 5,092 with shuffled lists on 16,384 predictions after 25% discovery noise. C63 saw every accessible original pair lead after separation with extended noise. Three lost the lead and received zero further checks over 83–136 scenes. C64 Wait rechecked all 38 displaced correct leaders within five scenes under long noise. Final fair errors fell from 1,667 to 1,020 per 40,960. In C65 rhythmic XOR, grouping and competition led unrestricted two-check search 63 to 872 on live mistakes. In C66 each of ten intact lists converged to XOR within 6–20 updates after wiring. C67 Local reduced losses of correct leaders from 65 to 48 under long noise compared with Wait.",
     "limits": "Select learner('reserve') for the simpler rule. Pair checks alone exclude ranking costs. The shortcut test supplied a useful alternative. C32 demotes pairs and uses a supervised ranking. Wide had 3.6 times as many pair checks. Costs were not matched in CPU seconds.",
     "code": [
       "column/dev/repeated_patches.py:learner",
@@ -379,7 +380,10 @@
       "column/dev/waiting_pairs.py:exits",
       "column/dev/waiting_pairs.py:direct",
       "column/dev/waiting_pairs.py:diagnostics",
-      "column/dev/single_partner.py:progress"
+      "column/dev/single_partner.py:progress",
+      "column/dev/demoted_pairs.py:branches",
+      "column/dev/demoted_pairs.py:mechanism",
+      "column/dev/demoted_pairs.py:decision"
     ],
     "negative": {
       "C31": "Supported incurred 116 more acquisition errors than Reserve without improving recovery on either held-out test.",
@@ -389,13 +393,14 @@
       "C63": "Refusing demoted or uncertain votes and using historical majority would have raised visible live errors from 1,620 to 6,222.",
       "C64": "Wait saw 38 exits versus 21 and worsened live errors on three seeds. Only repeated access helped in two of the three matched C63 replays.",
       "C65": "At 3.6 times the checks Wide won on lifetime errors, 385 to 704, tying the grouped rules at zero final errors.",
-      "C66": "Permanent shortlisting made 2,788 errors versus 528 when all pairs remained eligible on 8,192 final answers. Equal pair calls hid extra storage and CPU for Open."
+      "C66": "Permanent shortlisting made 2,788 errors versus 528 when all pairs remained eligible on 8,192 final answers. Equal pair calls hid extra storage and CPU for Open.",
+      "C67": "The schedule never changed immediately after any of 67 correct-leader losses. With long noise Local made 90 more live errors than Wait on 57,344 answers and hurt one fresh seed against both controls."
     },
     "related": {
       "rejecting-links-explained-by-shared-activity": "Reject pairs that merely follow common activity before relying on them. C61 tests this when measurement errors allow decoys to displace useful inputs.",
       "routing-by-cue-order": "Test timing shortcuts with identical current inputs."
     },
-    "next": "Use Wait only when every pair is demoted. Measure both late recovery and additional exits relative to Count and Wait."
+    "next": "Keep Count for reference. Pause challenger schedules. Investigate how to avoid losing learned pairs when revising the inputs."
   },
   "choosing-what-to-pass-between-cells": {
     "aliases": [

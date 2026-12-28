@@ -18,11 +18,10 @@ streams and seven of eight first wins came later. Keep ordinary
 voting. Pause the admission and voting comparisons. [Inspect the
 delays](/home/user/data/research/column/exp_00062/001_votes/comparison.html).
 
-[C64](column/00064-waiting-pairs/README.md) rechecked
-all 38 displaced original pairs within five scenes under long
-noise. Three seeds worsened even as average error fell. Keep
-Count as the reference. Test using Wait when all candidates
-are demoted. [Compare the replays](/home/user/data/research/column/exp_00064/003_waiting_pairs/comparison.html).
+[C67](column/00067-demoted-pairs/README.md) showed that
+switching when all pairs lose priority did not track lost leaders.
+Keep Count as reference and pause this comparison.
+[Compare schedules](/home/user/data/research/column/exp_00067/001_demoted_pairs/comparison.html).
 
 [C65](column/00065-parity-links/README.md) recovered
 all 16 XOR pairs under alternating input rates by grouping on

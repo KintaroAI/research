@@ -1,6 +1,6 @@
 # Column
 
-Latest check (2026-12-28) · c/00066 · Complete. With independent inputs, current activity kept 10 of 32 XOR pairs versus three with pooled scores. Open competition made 528 final errors versus 2,788 at the same pair calls.
+Latest check (2026-12-28) · c/00067 · Complete. Switching schedules after all pairs lost priority missed all 67 immediate losses. Keep Count as the reference.
 Self-organizing competitive categorization cell — a cortical minicolumn model.
 
 ## Repository Structure
@@ -19,7 +19,7 @@ make test               # legacy import smoke test only, see below
 ```
 
 The legacy `dev/Makefile` flattens its Python assertions into a comment.
-For C32 through C66 run `make test verify` in the experiment directory. The
+For C32 through C67 run `make test verify` in the experiment directory. The
 dedicated tests and archive checks run independently of the legacy recipe.
 
 ## Conventions

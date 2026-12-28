@@ -560,3 +560,11 @@ lists lacked at least one input. Open used the same number of
 pair checks and made 528 versus 2,788 final errors with greater
 memory and CPU cost. Test reversible selection before relying on
 a hard cutoff for weak signals.
+
+## Stop changing the challenger schedule
+
+**28 December 2026.** [C67](column/00067-demoted-pairs/README.md)
+found a local switch stayed on after past noise and failed to
+respond immediately to any of 67 losses. Wait still had the best
+pooled result after long noise. Keep Count as the reference and
+focus on access to the right inputs.

@@ -95,8 +95,9 @@ survived on four earlier and two fresh seeds. Three correct pairs
 lost the lead after bad reports and never got another check.
 [C64](column/00064-waiting-pairs/README.md) prioritized time
 since each check. Rechecks took at most five scenes but there were
-more exits and three seeds had more live errors. Can a local rule
-switch to waiting time only if all candidates are demoted?
+more exits and three seeds had more live errors. [C67](column/00067-demoted-pairs/README.md)
+switched schedules when all candidates lost priority. The switch
+never reacted immediately to a lost leader. Close this test.
 
 **New question on 28 December.** [C65](column/00065-parity-links/README.md)
 used a previous scene's activity to reveal both XOR inputs on
