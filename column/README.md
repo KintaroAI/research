@@ -299,6 +299,7 @@ Pure CPU, PyTorch. ~5,000 steps/s for instantaneous and streaming.
 | [00056](00056-prototype-swaps/README.md) | What changed when a correct prediction was lost? | Complete · Crossed two sets of C55 votes and locations on two seeds and four policies. Votes alone broke 515 of 607 focal decisions and locations alone broke 51. The intact final model led on Brier in all eight comparisons. |
 | [00057](00057-practice-frequency/README.md) | Can correcting for uneven practice save a learned pattern? | Complete · A local correction restored 339 of 607 lost answers and kept 1,574 of 1,652 new pair successes in seed 42 Warmup. Seed 43 Warmup lost five correct pairs. Only Shared passed all network criteria. |
 | [00058](00058-live-practice/README.md) | Do better votes help the cells choose practice? | Complete · Crossed four practice rules and two readouts on seeds 44 and 45. Periodic got 495 and 104 more pairs right than Random at 64 with original votes. Random led by 30 and 44 at 4,096 and had lower Brier throughout those comparisons. |
+| [00059](00059-practice-timing/README.md) | Does an early lead survive a switch to random practice? | Planned · Compare 48 guided choices at the start or end of C58's streams against Random and Periodic. |
 
 ## Repository structure
 
