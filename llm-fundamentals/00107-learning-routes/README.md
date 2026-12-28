@@ -10,3 +10,7 @@ Delay openings by one excerpt to test their timing. Cross both evaluation
 routes with each set of weights to separate missed access from the effects
 of different practice. Score new paired passages and both original skills
 at six checkpoints over 4,096 updates.
+
+**Run update · 28 December 2026.** SG reached 4,096 updates per arm on
+the RTX 4090. Table assigned 1,124, 953, 988 and 1,031 updates to the four
+children. GS is running on the same GPU. Comparisons await verification.

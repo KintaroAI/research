@@ -21,3 +21,8 @@ verify:
 	$(PYTHON) -Bu ../dev/verify_learning.py "$(TREE)" "$(FIXED)" "$(OUT)"
 page:
 	$(PYTHON) -Bu ../dev/learning_page.py "$(OUT)"
+
+.PHONY: compare
+compare:
+	test -n "$(REPEAT)"
+	$(PYTHON) -Bu ../dev/verify_learning.py --compare "$(OUT)" "$(REPEAT)"

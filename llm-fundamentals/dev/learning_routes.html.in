@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Who gets to learn? · F107</title>
+<style>
+:root {color-scheme:light;--ink:#122a33;--muted:#435e64;--teal:#086b65;--plum:#963f65;--line:#d5dfdb;--paper:#f6f7f2}
+* {box-sizing:border-box}
+body {margin:0;background:var(--paper);font:16px/1.5 system-ui,sans-serif;color:var(--ink);font-variant-numeric:tabular-nums}
+main {width:min(1060px,100%);margin:auto;padding:36px 26px 60px}
+h1,h2 {font-family:Georgia,serif;line-height:1.13;letter-spacing:-.025em;margin:0;font-weight:500}
+h1 {font-size:clamp(36px,6vw,62px)} h2 {font-size:clamp(24px,4vw,31px)}
+h3 {margin:0 0 12px;font-size:16px} p {margin:10px 0;max-width:75ch}
+small,footer,.note {font-size:14px;color:var(--muted)}
+.kicker {font-weight:750;font-size:12px;text-transform:uppercase;letter-spacing:.15em;color:var(--teal);margin-bottom:11px}
+.controls,.inline,.legend {display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.controls {margin:22px 0 14px;gap:16px}
+label {font-size:13px;font-weight:650;flex:1}
+select,button {font:inherit;color:var(--ink);background:white;border:1px solid #acbdb6;border-radius:6px;padding:9px;cursor:pointer}
+select {margin-top:4px;display:block;width:100%;min-width:210px;font-size:15px}
+fieldset {border:0;min-width:0;padding:0;margin:0;flex:1}
+legend {padding:0 0 4px;font-size:13px;font-weight:650}
+#steps {display:grid;grid-template-columns:repeat(6,1fr);gap:4px}
+button {font-size:14px;font-weight:600;font-variant-numeric:tabular-nums}
+button:hover,select:hover {background:#e7f3f1}
+button[aria-pressed=true] {background:var(--ink);color:white;border-color:var(--ink)}
+:focus-visible {outline:3px solid #c27504;outline-offset:2px}
+.panel {background:white;border:1px solid var(--line);border-radius:12px;padding:24px;margin:16px 0}
+.trio,.two {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.two {grid-template-columns:repeat(2,minmax(0,1fr))}
+.trio figure {margin:0;border-top:3px solid currentColor;padding-top:12px}
+figure strong {font-size:clamp(26px,4vw,38px);line-height:1.45;letter-spacing:-.04em;display:block}
+figure span {color:var(--muted);font-size:14px;display:block}
+#chart svg {width:100%;display:block}
+#chart {margin:12px 0}
+#chart g[data-step] {cursor:pointer}
+.teal {color:var(--teal)} .plum {color:var(--plum)}
+.legend {font-size:14px;font-weight:650;gap:16px}
+table {border-collapse:collapse;width:100%;font-size:15px}
+th,td {padding:9px 6px;border-bottom:1px solid var(--line);text-align:right}
+th {font-weight:650} th:first-child,td:first-child {padding-left:0;text-align:left}
+thead th {font-size:13px;color:var(--muted);vertical-align:bottom}
+.mark {background:#edf8f4;color:#006054;font-weight:650}
+.warn {background:#fdece5;color:#8c3919;font-weight:650}
+.note {line-height:1.55}
+#forecast {font-size:18px;max-width:82ch}
+#checks {display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:7px;margin-top:16px}
+#checks div {padding:8px 10px;border-radius:6px;font-size:13px}
+#checks span {display:block;font-weight:500}
+footer {margin-top:24px}
+@media(max-width:850px){fieldset {flex-basis:100%}.two {grid-template-columns:1fr}.trio {gap:14px}}
+@media(max-width:560px){
+ main{padding:20px 12px 40px}.panel{padding:15px 11px}.controls{gap:10px}
+ .trio{grid-template-columns:1fr;gap:9px}.trio figure{display:grid;grid-template-columns:1fr auto;align-items:center;padding:5px 0 0 8px;border-top:0;border-left:3px solid currentColor}
+ figure span{grid-column:1/-1}figure strong{font-size:23px}
+ button{font-size:12px;padding:8px 2px} label{flex-basis:100%}
+ table{font-size:13px} thead th{font-size:12px}th,td{padding:8px 3px}
+ .legend{gap:9px;font-size:13px} #forecast {font-size:16px}
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="kicker">F107 · Four competing language models</div>
+<h1>Who gets to learn?</h1>
+<p>Free always asks four children. Table usually asks two, inviting all four on close calls. Only the winner learns. Change who may answer at test time to see how much of the difference remains.</p>
+</header>
+<div class="controls">
+<label>Original training order
+<select id="order"><option value="SG">Shakespeare first · SG</option><option value="GS">Stories first · GS</option></select></label>
+<label>Open probe
+<select id="group"><option value="new">All new passages</option><option value="S">New Shakespeare</option><option value="Sio">New Shakespeare · i ↔ o</option><option value="G">New stories</option><option value="Gio">New stories · i ↔ o</option><option value="end-S">Original Shakespeare</option><option value="end-G">Original stories</option></select></label>
+<fieldset><legend>Additional updates</legend><div id="steps"></div></fieldset>
+</div>
+<section class="panel">
+<p id="target" class="kicker"></p>
+<div class="trio" aria-live="polite">
+<figure>Table minus Free<strong id="total"></strong><span>Both training and testing rules change</span></figure>
+<figure class="teal">Training effect<strong id="training"></strong><span>Give both sets of weights free access</span></figure>
+<figure class="plum">Access effect<strong id="access"></strong><span>Restrict the Table learners at test</span></figure>
+</div>
+<div id="chart"></div>
+<div class="legend"><span>● Total</span><span class="teal">■ Training</span><span class="plum">◆ Access</span></div>
+<p class="note">Bits per character. Positive means higher loss. Training and access add to the total before rounding. The dashed line marks +0.03. Checkpoints are equally spaced here.</p>
+<div id="uncertainty" class="note"></div>
+</section>
+<section class="two panel">
+<div>
+<h2>Freeze the weights</h2>
+<p class="note">Rows choose who learned. Columns choose who can answer. Lower loss is better.</p>
+<table><thead><tr><th>Training</th><th>Test Free</th><th>Test Table</th></tr></thead><tbody id="matrix"></tbody></table>
+<p class="note" id="anchor"></p>
+</div>
+<div>
+<h3>Which answers changed?</h3>
+<p id="accessText"></p>
+<p class="note" id="explain"></p>
+<p class="note">Lag uses the previous excerpt's uncertainty to invite extra competitors. Each learner still trains on the current excerpt.</p>
+</div>
+</section>
+<section class="panel">
+<h2>Learning on the stream</h2>
+<p id="forecast"></p>
+<div class="two">
+<div>
+<table><thead><tr><th>Training</th><th>Loss</th><th>Opened</th><th>Prefixes<br>per row</th><th>Time<br>in s</th></tr></thead><tbody id="online"></tbody></table>
+<p class="note">All 4,096 passages, scored before each update. Times exclude the first 128 and all probe scoring. One synchronized run on the RTX 4090.</p>
+</div>
+<div>
+<table><thead><tr><th>Updates</th><th>S0</th><th>S1</th><th>G0</th><th>G1</th></tr></thead><tbody id="counts"></tbody></table>
+<p class="note" id="switch"></p>
+</div>
+</div>
+</section>
+<section class="panel">
+<h2 id="label"></h2>
+<p class="note">The same checks must pass in both orders. Timing is reported separately. Each order shares the same initial seed and stream.</p>
+<div id="checks"></div>
+</section>
+<footer>F107 · Seed 2701 · Fixed Table 25 selector · First 32 targets for routing, next 96 for evaluation, all 128 for one update. Each new base passage has an ordinary and an exchanged spelling. Original probes use ordinary spelling. Training and test passages are separate.</footer>
+</main>
+<script>
+const scores=/*SCORES*/
+const el=id=>document.getElementById(id)
+const text=(id,value)=>el(id).textContent=value
+const fmt=(v,n=5)=>v.toFixed(n)
+const signed=v=>(v>0?'+':'')+fmt(v)
+const steps=[0,128,512,1024,2048,4096]
+const fields=['total','training','access']
+const arms=['Free','Table','Lag']
+const colors=['#122a33','#086b65','#963f65']
+let step=4096
+const checks={stream:'Within 0.03 on the stream',targeting:'Beats Lag on the stream',assignments:'Practice differs',new:'New probes vs Free',old_vs_free:'Old probes vs Free',old_vs_frozen:'Old probes vs originals',cost:'At most 3.2 prefixes'}
+for(const n of steps) {
+ const b=document.createElement('button');b.textContent=n;b.onclick=()=>{step=n;render()};el('steps').append(b)
+}
+const row=(label,list)=>'<tr><th scope="row">'+label+'</th>'+list.map(v=>'<td>'+v+'</td>').join('')+'</tr>'
+function plot(data,key){
+ const w=Math.max(268,el('chart').clientWidth),h=w>560?245:210
+ const series=fields.map(k=>steps.map(n=>data.tests[n].effects[k][key]))
+ const lo=Math.min(-.01,Math.floor(Math.min(...series.flat())*100)/100)
+ const hi=Math.max(.03,Math.ceil(Math.max(...series.flat())*100)/100)
+ const x=i=>47+(w-67)*i/5,y=v=>17+(hi-v)/(hi-lo)*(h-50)
+ const lines=['<svg role="img" aria-label="Table minus Free, training and access across six checkpoints" viewBox="0 0 '+w+' '+h+'">']
+ const line=(x1,y1,x2,y2,c,extra='')=>'<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="'+c+'" '+extra+'/>'
+ lines.push(line(x(steps.indexOf(step)),8,x(steps.indexOf(step)),h-24,'#e8efe8','stroke-width="23"'))
+ for(let i=Math.round(lo*100);i<=Math.round(hi*100);i++){
+  const v=i/100
+  if(i!==3&&i!==0&&(hi-lo>.09&&i%2||Math.abs(i-3)===1&&hi-lo>.09))continue
+  lines.push(line(39,y(v),w-6,y(v),i===3?'#a86a3f':i===0?'#839594':'#e3e9e5',i===3?'stroke-dasharray="5 4"':''))
+  lines.push('<text x="33" y="'+(y(v)+4)+'" fill="#435e64" font-size="11" text-anchor="end">'+(i>0?'+':'')+v.toFixed(2)+'</text>')
+ }
+ series.forEach((values,k)=>{
+  lines.push('<polyline stroke="'+colors[k]+'" points="'+values.map((v,i)=>x(i)+','+y(v)).join(' ')+'" fill="none" stroke-width="'+(k?2:3)+'"/>')
+  values.forEach((v,i)=>{
+   const point=k?'<rect x="-3.6" y="-3.6" width="7.2" height="7.2" transform="rotate('+(k===1?0:45)+')"/>':'<circle r="5"/>'
+   lines.push('<g transform="translate('+x(i)+' '+y(v)+')" fill="'+colors[k]+'" stroke="white">'+point+'</g>')
+  })
+ })
+ steps.forEach((n,i)=>{
+  const title=fields.map((k,j)=>k+' '+signed(series[j][i])).join(' · ')
+  lines.push('<g data-step="'+n+'"><title>'+title+'</title><rect fill="transparent" x="'+(x(i)-17)+'" width="34" height="'+h+'"/><text x="'+x(i)+'" y="'+(h-6)+'" font-weight="'+(step===n?750:400)+'" text-anchor="middle" font-size="12">'+n+'</text></g>')
+ })
+ el('chart').innerHTML=lines.join('')+'</svg>'
+ for(const g of el('chart').querySelectorAll('g[data-step]'))g.onclick=()=>{step=+g.dataset.step;render()}
+}
+function render(){
+ const order=el('order').value,key=el('group').value
+ const data=scores[order],test=data.tests[step],stream=data.online
+ const old=key.startsWith('end'),size=old?256:key==='new'?2048:512
+ Array.from(el('steps').children).forEach((b,i)=>b.setAttribute('aria-pressed',steps[i]===step))
+ text('target',order+' · '+step+' updates · '+size+' excerpts')
+ fields.forEach(k=>text(k,signed(test.effects[k][key])))
+ plot(data,key)
+ text('uncertainty',key==='new'&&step===4096?'95% interval across paired passages for the total difference, '+test.intervals.total.map(v=>signed(v)).join(' to ')+'. This excludes variation across training runs.':'')
+ el('matrix').innerHTML=arms.map(a=>row(a,['Free','Table'].map(r=>fmt(test.matrix[a][r][key])))).join('')
+ text('anchor',old?'Original frozen pair '+fmt(data.frozen[key])+'. Table at training and test changed loss by '+signed(test.retention.Table.Table[key])+'.':'The old probes show retention against the original frozen pair.')
+ const c=test.matrix.Table.access[key]
+ text('accessText','With Table training, restricting access changed '+c.changed+' of '+size+' winners. '+c.better+' helped on the continuation and '+c.worse+' hurt.')
+ text('explain','Table asked '+fmt(data.candidates[key],3)+' children per prefix. Restricting the Free learners instead changed loss by '+signed(test.effects.free_access[key])+'.')
+ const pct=(a,b)=>fmt(100*(1-a/b),1)+'%'
+ text('forecast','Table saved '+pct(stream.Table.candidates,4)+' of the prefix forecasts. Its average loss changed by '+signed(stream.Table.bpc-stream.Free.bpc)+' against Free and '+signed(stream.Table.bpc-stream.Lag.bpc)+' against Lag.')
+ el('online').innerHTML=arms.map(a=>{const d=stream[a];return row(a,[fmt(d.bpc),d.opened,fmt(d.candidates,3),fmt(d.seconds,1)])}).join('')
+ el('counts').innerHTML=arms.map(a=>row(a,stream[a].updates)).join('')
+ text('switch','Table assigned '+data.changed_updates.Free+' updates differently from Free and '+data.changed_updates.Lag+' differently from Lag. S and G indicate the parent. The four children inherit separate optimizer histories.')
+ text('label','Final checks in '+order)
+ el('checks').innerHTML=Object.entries(checks).map(([k,label])=>'<div class="'+(data.checks[k]?'mark':'warn')+'">'+(data.checks[k]?'Passed':'Missed')+'<span>'+label+'</span></div>').join('')
+}
+for(const id of ['order','group'])el(id).onchange=render
+window.onresize=render
+render()
+</script>
+</body>
+</html>
