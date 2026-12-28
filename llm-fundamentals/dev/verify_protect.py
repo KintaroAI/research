@@ -298,7 +298,7 @@ def fingerprint(children):
 def sample(net, rows, raw, context):
     """CPU and CUDA reductions can differ. Check all 128 targets and both means."""
     x = torch.tensor(rows, dtype=torch.long)
-    logits = net(x[:, :-1])[0].double()
+    logits = net.double()(x[:, :-1])[0]
     answer = logits.gather(2, x[:, 1:, None]).squeeze(2)
     expected = (torch.logsumexp(logits, -1)-answer).numpy()
     np.testing.assert_allclose(raw, expected, atol=5e-5, rtol=2e-5, err_msg=context)
