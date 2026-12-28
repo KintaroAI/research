@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>C87 · When the readers disagree</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f5f4ef;color:#173a3a;font:15px/1.45 system-ui,sans-serif}
+main{max-width:1100px;margin:auto;padding:20px}
+header{padding:8px 2px 16px}
+small,label,th{font-size:12px;font-weight:650;color:#435d62}
+header small{letter-spacing:2px;color:#1d6a60}
+h1{font:normal clamp(30px,5vw,47px)/1.15 Georgia,serif;letter-spacing:-.023em;margin:8px 0}
+h2{font-size:19px;margin:0 0 8px}
+p{color:#425c60;font-size:14px;max-width:96ch;margin:6px 0}
+section{min-width:0;border-radius:12px;background:#fff;border:1px solid #d9e0dc;padding:16px;margin-bottom:14px}
+.controls{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;align-items:end;margin-bottom:12px}
+select{display:block;font:inherit;font-size:15px;color:inherit;cursor:pointer;background:white;border-radius:6px;border:1px solid #b0c7c2;padding:6px;width:100%;margin-top:3px}
+.scroll{overflow:auto}.muted{font-size:13px;color:#506365}
+table{width:100%;border-collapse:collapse;margin:8px 0 6px;font-variant-numeric:tabular-nums}
+td,th{border-top:1px solid #dde4e1;padding:7px;white-space:nowrap;text-align:right}
+td:first-child,th:first-child{text-align:left;padding-left:3px}
+.mark,.ready{color:#095443;background:#d6f1e6}
+.bad{color:#933809;background:#fce0d6}
+.wait{color:#68757a;background:#f3f3f0}
+.key span{display:inline-block;padding:3px 8px;margin:2px;border-radius:5px;font-size:13px}
+#scene{font-size:16px;font-weight:600}
+@media(max-width:840px){main{padding:10px}section{padding:11px}.controls{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}td,th{padding:5px}}
+#history{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px;margin:10px 0}
+#history button{font-size:13px;cursor:pointer;color:inherit;border:0;background:#e8eeea;border-radius:6px;padding:7px 4px}
+#history button[aria-pressed=true]{background:#145e55;color:white}
+#history b{display:block;font-size:22px;font-weight:550}
+#headline{font:normal 26px/1.2 Georgia,serif;margin:10px 0}
+#leaders tr:nth-child(5) td,#refits tr:nth-child(5) td{border-top:4px solid #dde4e1}
+@media(max-width:620px){#history{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.buttonLabel{font-size:12px;font-weight:600}
+#history button span{display:block;font-size:12px}
+#history button:hover{outline:2px solid #3a7971}
+#totals .mark td:nth-child(2),#refits .selected{font-weight:700}
+#totals tr:nth-child(4) td,#totals tr:nth-child(7) td{border-top:3px solid #dde4e1}
+#legend{font-size:13px}
+#totals td:first-child,#totals th:first-child{text-align:center}
+td:nth-child(2),th:nth-child(2){text-align:left}
+</style>
+<main>
+<header><small>C87 · LOCAL TEACHING</small>
+<h1>When the readers disagree</h1>
+<p>All uses every lesson. Agree skips a lesson when just one reader changes. Shuffled skips the same number per cell and block at random times. Each lower cell still pays for two pair checks every scene.</p>
+</header>
+<section>
+<div class="controls">
+<label>Layout<select id="seed"></select></label>
+<label>Flips per step<select id="flips"><option>1</option><option selected>2</option><option>4</option></select></label>
+<label>Method<select id="arm"><option>All</option><option selected>Agree</option><option>Shuffled</option></select></label>
+<label>Scenes seen<select id="block"></select></label>
+</div>
+<h2>Upper mistakes during practice and on fresh inputs</h2>
+<div class="scroll"><table>
+<thead><tr><th>Flips</th><th>Method</th><th>Lessons</th><th>Live / 8192</th><th>Last 256 / 2048</th><th>Test / 4096</th><th>Lower rules / 8</th><th>Paths / 8</th><th>Swaps</th></tr></thead>
+<tbody id="totals"></tbody></table></div>
+<p class="muted">Lessons count accepted transitions after scene one, out of 8,184. Frozen lower rules allow one common reversal per four-cell cycle. A path needs both correct lower rules with compatible signs. Swaps count both answers correct on donor disagreements.</p>
+</section>
+<section>
+<h2>What the lower cells learned</h2>
+<p id="signal"></p>
+<p id="legend">Select a block of 128 scenes. Each shows the scene number, upper mistakes out of 1,024, and exact relative leaders out of eight.</p>
+<div id="history"></div>
+<div class="scroll"><table>
+<thead><tr><th>Cell</th><th>Needed</th><th>Available</th><th>Checks</th><th>Updated</th><th>Leader</th><th>Votes</th><th>Goal</th><th>Ready</th><th>Exact</th></tr></thead>
+<tbody id="leaders"></tbody></table></div>
+<p class="muted">The two groups are the learned cycles. Checks count paid contacts with the intended pair this block. Updated counts those used for a vote. A dot is a tied or missing vote. Green marks exact relative leaders. Red marks an incorrect readiness signal.</p>
+</section>
+<section>
+<h2>Refit both tables on the very same observations</h2>
+<p id="ref"></p>
+<div class="scroll"><table>
+<thead><tr><th>Cell</th><th>Needed</th><th>Paid</th><th>Goal</th><th>All</th><th>Agree</th><th>Shuffled</th><th>Chosen</th></tr></thead>
+<tbody id="refits"></tbody></table></div>
+<p class="muted">Paid counts checks since the intended pair last entered. Dashes mark an absent pair. Each method shows votes and the number of accepted checks. Chosen means the intended pair led at the end. Green marks a match on all four relative votes.</p>
+</section>
+</main>
+<script>
+const DATA=@DATA@;
+const el=id=>document.getElementById(id)
+const option=(k,label)=>'<option value="'+k+'">'+label+'</option>'
+el('seed').innerHTML=Object.keys(DATA.layouts).map(k=>option(k,k+(k.startsWith('87')?' · Fresh':' · Replay'))).join('')
+el('block').innerHTML=Array.from({length:8},(_,i)=>option(i,128*(i+1))).join('')
+el('block').value='7'
+const yes=v=>v?'Yes':'No', pair=p=>p.map(n=>n+1).join(' + ')
+const sum=arr=>arr.reduce((s,v)=>s+v,0)
+function tr(row,cls='',classes=[]){
+ return '<tr class="'+cls+'">'+row.map((v,i)=>'<td class="'+(classes[i]||'')+'">'+v+'</td>').join('')+'</tr>'
+}
+function render(){
+ const k=el('flips').value,arm=el('arm').value,b=+el('block').value
+ const d=DATA.layouts[el('seed').value],s=d.stats[k][arm],order=d.components.flat()
+ el('totals').innerHTML=Object.entries(d.stats).map(([n,methods])=>Object.entries(methods).map(([name,a])=>{
+   const f=a.frozen
+   return tr([n,name,sum(a.cells.map(c=>sum(c.accepted))),sum(a.blocks),sum(a.blocks.slice(6)),f.test,f.exact,f.paths.filter(Boolean).length,
+     f.swaps.joint+' / '+f.swaps.conflicts],k===n&&arm===name?'mark':'')
+ }).join('')).join('')
+ const totals=key=>s.cells.map(c=>c[key]).reduce((a,b)=>a.map((n,i)=>n+b[i]))
+ const used=totals('accepted'),skip=totals('withheld')
+ el('signal').textContent='Accepted '+sum(used)+' transitions with '+used[1]+' false changes and '+used[2]+' missed changes. Withheld '+sum(skip)+' transitions including '+(skip[1]+skip[2])+' wrong reports.'
+ el('history').innerHTML=s.blocks.map((v,i)=>'<button aria-pressed="'+(i===b)+'" type="button" data-block="'+i+'">'+128*(i+1)+'<b>'+v+'</b><span>'+s.cells.filter(c=>c.blocks[i].exact).length+' / 8</span></button>').join('')
+ el('leaders').innerHTML=order.map(j=>{
+   const c=s.cells[j],p=c.blocks[b]
+   return tr(['L'+(j+1),pair(c.target),yes(p.present),p.checks,p.updates[arm],pair(p.pair),p.table,c.goal,yes(p.ready),yes(p.exact)],p.exact?'mark':p.ready?'bad':'')
+ }).join('')
+ el('ref').textContent='Offline only. All three rules use '+arm+' contacts through scene 1,024 at '+k+' flip'+(k==='1'?'':'s')+' per step.'
+ el('refits').innerHTML=order.map(j=>{
+   const c=s.cells[j],u=c.refit
+   const css=['','','','',...['All','Agree','Shuffled'].map(n=>((u&&u[n].table===c.goal)?'mark':'')+(arm===n?' selected':''))]
+   return tr(['L'+(j+1),pair(c.target),u?u.checks:'—',c.goal,...['All','Agree','Shuffled'].map(n=>u?u[n].table+' · '+u[n].seen:'—'),u?yes(u.chosen):'—'],'',css)
+ }).join('')
+}
+el('history').addEventListener('click',e=>{
+ const button=e.target.closest('button')
+ if(button){el('block').value=button.dataset.block;render();el('history').children[+el('block').value].focus()}
+})
+for(const node of document.querySelectorAll('select'))node.addEventListener('input',render)
+render()
+</script>
+</html>
