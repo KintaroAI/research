@@ -254,6 +254,25 @@ def tests(order, n, arm, child, table, old, current, single, answers, control):
     return result
 
 
+@torch.inference_mode()
+def child_forecasts(state, test, probe, device):
+    """Use double precision for the independent CPU reference. Keep exact GPU checks."""
+    assert len(state) == 1
+    ids = np.array(va.CUTS[:-1])+17
+    net = te.Model(200,0).eval()
+    net.load_state_dict(state[0]['model'])
+    va.cpu_sample(net.double(), test[ids], probe[ids])
+    if device.type == 'cuda':
+        net = net.float().to(device)
+        data = torch.as_tensor(test, device=device, dtype=torch.long)
+        for start in range(0,len(test),32):
+            batch = data[start:start+32]
+            logits = net(batch[:,:-1])[0].flatten(0,1)
+            loss = torch.nn.functional.cross_entropy(
+                logits, batch[:,1:].reshape(-1), reduction='none').view(-1,128)
+            np.testing.assert_array_equal(loss.cpu().numpy(),probe[start:start+32],strict=True)
+
+
 def audit(folder, inputs, reference, device, control):
     order = folder.name
     train, test, _ = inputs
@@ -287,14 +306,14 @@ def audit(folder, inputs, reference, device, control):
                 raw = loss(path/(arm+'.npy'),(n-start,128))
                 net = te.Model(200,0).eval()
                 net.load_state_dict(prior[0]['model'])
-                va.cpu_sample(net,train[start:start+1],raw[:1])
+                va.cpu_sample(net.double(),train[start:start+1],raw[:1])
                 totals.append(math.fsum(va.bits(raw[:,32:])))
                 va.equal(record['stream'],totals[-1]/(n-start),str(path))
                 assert 0 < record['seconds'] < math.inf
                 elapsed.append(record['seconds'])
             if n in PROBES:
                 probe = loss(path/(arm+'-test.npy'),(3072,128))
-                va.forecasts(state,test,probe[:,:,None],device)
+                child_forecasts(state,test,probe,device)
                 stats = tests(order,n,arm,j,table,frozen[0],frozen[n],probe,answers,control)
                 bpc = math.fsum(totals)/n
                 gap = bpc-online[n]['bpc']
