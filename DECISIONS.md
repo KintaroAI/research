@@ -1183,3 +1183,13 @@ The Shakespeare specialist took just 5–15 of the last 4,124
 updates. Omitting it on the final Shakespeare test would
 have cost 0.669–0.724 bits per character. Measure selective
 access before considering removal.
+
+## Keep rare returns visible in the decision
+
+**28 December 2026.** [F136](llm-fundamentals/00136-wake-style/README.md)
+saved about 30% of cached forecasts with little excess
+loss by letting either reader stop early. Immediate choice
+also passed. Omitting the inactive reader throughout would
+look acceptable at one Shakespeare passage per 32 but cost
+around 0.7 bits per character on the rare style. Score
+both separately and count prefix work.

@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>F136 · When Shakespeare returns</title>
+<style>
+*{box-sizing:border-box}
+body{background:#f6f5ee;color:#162f31;font:16px/1.48 system-ui,sans-serif;margin:0}
+main{max-width:51rem;margin:auto;padding:clamp(12px,4vw,40px)}
+header{color:#13615e;letter-spacing:.1em;font:600 .83rem monospace}
+h1,h2{font:normal clamp(2rem,6vw,3.5rem)/1.08 Georgia,serif;margin:.45em 0}
+h2{font-size:1.8rem}
+h3{margin-top:1.6em}
+fieldset{padding:0;min-width:0;border:0;margin:1.5em 0}
+legend{font-weight:650;margin-bottom:.7em}
+input{position:absolute;opacity:0;width:1px;height:1px}
+label{cursor:pointer;display:inline-block;border-radius:6px;border:1px solid #517a76;
+padding:.6em;margin:0 .4em .55em 0;font:600 .88rem system-ui}
+input:checked+label{background:#155854;color:white}
+input:focus-visible+label,summary:focus-visible{outline:3px solid #a84b00;outline-offset:2px}
+section{display:none} @CSS@{display:block}
+.scroll{overflow:auto}
+table{width:100%;border-collapse:collapse;font:1rem system-ui;font-variant-numeric:tabular-nums;
+background:#fff;font-size:clamp(.76rem,2vw,.95rem)}
+th,td{text-align:right;padding:.76em .44em;white-space:nowrap;border-bottom:1px solid #d7ddda}
+th:first-child{text-align:left}
+thead{color:#375854}tbody tr:has(th:first-child):hover{background:#f6e8d2}
+details{padding:1em;background:#e0eeea;margin-top:1.3em;border-radius:8px}
+summary{cursor:pointer;font-weight:600}
+footer{padding-top:.8em;border-top:1px solid #517a76}
+li{margin:.6em 0}
+</style></head>
+<body><main>
+<header>F136 &nbsp; / &nbsp; FROZEN INFERENCE</header>
+<h1>When Shakespeare returns</h1>
+<p>After the shift back to stories, the second reader won only eight or eleven of the last
+4,124 updates. What would be lost by leaving it off?</p>
+<p>Replay the two F132 pairs. Compare the final 96 targets and pay for all 128,
+including the prefix. Require at most 0.03 extra bits per character on each
+style and at least 15% fewer forecasts across the two styles in each seed.</p>
+@VERDICTS@
+<fieldset><legend>Choose a seed and a mix</legend>@CONTROLS@@PANELS@</fieldset>
+<footer><h3>How each rule uses its readers</h3>
+<ul>
+<li><b>Always</b> starts with equal shares on the suffix, reweighting after every target.</li>
+<li><b>Agree</b> keeps both until the prefix winner also leads by eight bits on the suffix.
+Both predict the crossing target.</li>
+<li><b>Prefix</b> keeps the better reader on the first 32 targets.</li>
+<li><b>Clock</b> mixes for 22 suffix targets, then keeps their winner.</li>
+<li><b>Never</b> uses the first reader alone from the start.</li>
+</ul>
+<p>The two seeds share passages. Each passage starts over. The replay uses archived losses
+and measures forecast counts with state reuse. Agree still needs both models available
+at every start. No latency measurement or new training.</p>
+</footer></main></body></html>

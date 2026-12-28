@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest (2026-12-28) · F00135 · All twelve gradual mixtures passed performance and cost tests. Four split late. Mean Shakespeare loss rose 0.00854 on return versus 0.39958 alone. The inactive specialist remained useful. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest (2026-12-28) · F00136 · Both readers on 32 targets then choosing one saved 37.5% of cached forecasts. Waiting for agreement saved about 30% at lower loss. Omitting the quiet reader cost 0.699–0.723 on Shakespeare. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 

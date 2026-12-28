@@ -20,7 +20,11 @@ learning and cost checks. Eight met the deadline. After
 per character on average versus 0.39958 with one learner.
 The specialist took just 5–15 updates on return. Dropping
 its final vote would cost 0.669–0.724 on Shakespeare.
-Test cheaper access before deciding to delete quiet readers.
+[F136](llm-fundamentals/00136-wake-style/README.md) saved about
+30% of cached forecasts using both readers on the prefix,
+then releasing one when both parts agreed on the winner.
+Immediate choice after 32 also passed. Check whether a
+single prefix can tell us when the second reader is needed.
 [Compare all twelve trials](/home/user/data/research/llm-fundamentals/exp_00135/001_arrivals/comparison.html).
 
 [F134](llm-fundamentals/00134-partial-twice/README.md) shared the

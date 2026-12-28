@@ -134,6 +134,9 @@ the alarm still comes by the seventh new example?
 and cost test in all twelve trials. The deadline still
 failed four times. Can we keep the quiet specialist
 available without paying for both forecasts throughout?
+[F136](llm-fundamentals/00136-wake-style/README.md) saved about 30%
+by ending one forecast early on two frozen pairs.
+Can one reader decide when the other needs to start?
 
 ## Can a generated examination identify a useful parent early?
 

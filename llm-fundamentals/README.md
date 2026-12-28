@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-28)** · 136 experiments through [00135](00135-live-arrivals/README.md). All twelve gradual mixtures passed performance and cost tests. Four split late. Mean Shakespeare loss rose 0.00854 on return versus 0.39958 alone. The inactive specialist remained useful.
+**State (2026-12-28)** · 137 experiments through [00136](00136-wake-style/README.md). Both readers on 32 targets then choosing one saved 37.5% of cached forecasts. Waiting for agreement saved about 30% at lower loss. Omitting the quiet reader cost 0.699–0.723 on Shakespeare.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -308,6 +308,7 @@ pip install torch numpy
 | [00133-quiet-stories](./00133-quiet-stories/) | Complete | Twice stayed quiet on twelve plain streams. It caught all twelve changes by their seventh Shakespeare passage but only eight by the 128-passage deadline. Rolling missed all twelve deadlines and signaled on one control. |
 | [00134-partial-twice](./00134-partial-twice/) | Complete | Both partial backups passed on both seeds. Interface beat full Twice on all 16 comparisons and saved 29.4% of training storage after splitting. Its lead narrowed on return. |
 | [00135-live-arrivals](./00135-live-arrivals/) | Complete | All twelve passed the learning comparisons. Four split late. After 4,124 stories Shakespeare loss rose by 0.00854 on average versus 0.39958 alone. The specialist won only 5–15 returning updates. |
+| [00136-wake-style](./00136-wake-style/) | Complete | On two frozen F132 pairs, choosing after 32 saved 37.50% with worst loss +0.01797. Agreement cut the worst gap to +0.00204 and saved about 30%. Leaving the idle reader off cost 0.699 and 0.723 on Shakespeare. |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 
