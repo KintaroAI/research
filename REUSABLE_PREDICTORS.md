@@ -28,11 +28,12 @@ stationary XOR rules but learned only 17/64 changed rules by 640.
 [C70](column/00070-rule-reset/README.md) recovered
 55 with three more revisions and 59 after clearing sender counts.
 Erasing votes alone helped no additional receivers.
-[C73](column/00073-borrowed-votes/README.md) restored
-the right votes on return. Borrowing another rule at equal confidence
-left 13 extra receivers unsolved. Empty votes caught up by 32.
-Check whether a single vote per pattern preserves the head start.
-[Inspect vote histories](/home/user/data/research/column/exp_00073/002_borrowed/comparison.html).
+[C75](column/00075-one-vote/README.md) matched full
+recall on every true return with one saved vote per pattern. Wrong
+votes prevented protection even after correction. Nine receivers
+then lost an input permanently. Separate guesses from observed
+evidence and check a change to one table entry.
+[Trace a lost rule](/home/user/data/research/column/exp_00075/001_one_vote/comparison.html).
 
 [C72](column/00072-six-from-start/README.md) started
 with only six pairs while measuring all 24 senders. Both starts

@@ -1,6 +1,6 @@
 # Column
 
-Latest check (2026-12-28) · c/00074 · Complete. A second layer using learned binary messages solved 16 four-input parity rules. It made zero mistakes per 8,192 versus 4,024 with resampled messages. Both layers had supervision.
+Latest check (2026-12-28) · c/00075 · Complete. One saved vote per pattern reproduced every full-memory forecast on true returns. With wrong signs, nine corrected rules later lost an input and never recovered.
 Self-organizing competitive categorization cell — a cortical minicolumn model.
 
 ## Repository Structure
@@ -19,7 +19,7 @@ make test               # legacy import smoke test only, see below
 ```
 
 The legacy `dev/Makefile` flattens its Python assertions into a comment.
-For C32 through C74 run `make test verify` in the experiment directory. The
+For C32 through C75 run `make test verify` in the experiment directory. The
 dedicated tests and archive checks run independently of the legacy recipe.
 
 ## Conventions

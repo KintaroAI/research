@@ -802,6 +802,15 @@ the two histories were identical. Testing before reopening saved
 three on fresh layouts. Six of 67 tests were false acceptances.
 [Inspect the vote swap](/home/user/data/research/column/exp_00073/002_borrowed/comparison.html).
 
+**Keep only the signs** [C75]. Restore one vote per pattern
+after four checks. On true returns every prediction matched the
+full ballot. It saved 304 early mistakes against starting empty.
+With wrong signs this reduced live mistakes by 3,734 versus full
+confidence but still cost 5,554 against empty. All nine additional
+failures had corrected their tables. The old contradictions
+prevented protection at revision and the inputs were evicted.
+[Trace a corrected vote](/home/user/data/research/column/exp_00075/001_one_vote/comparison.html).
+
 ### Composing learned binary messages
 
 Train the six-pair cells [C72] on adjacent XORs. Freeze the leaders.
@@ -2364,14 +2373,14 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-28 the toolbox links all **703 numbered reports**. The 158 recent records include replications,
+As of 2026-12-28 the toolbox links all **704 numbered reports**. The 159 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
 | Series | Reports | December 27–28 additions | Numbering |
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
-| Columns | 74 | [C17]–[C74] | Includes the earlier [C1]–[C16] baselines |
+| Columns | 75 | [C17]–[C75] | Includes the earlier [C1]–[C16] baselines |
 | LLM fundamentals | 111 | [F22]–[F110] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 484 | [V482]–[V485] | Skips 00048 |
 
@@ -2490,6 +2499,7 @@ Run `./research check` after editing.
 [C72]: column/00072-six-from-start/README.md
 [C73]: column/00073-borrowed-votes/README.md
 [C74]: column/00074-frozen-messages/README.md
+[C75]: column/00075-one-vote/README.md
 
 [F1]: llm-fundamentals/00001-karpathy-gpt-local/README.md
 [F2]: llm-fundamentals/00002-llama2c-shakespeare/README.md

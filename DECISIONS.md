@@ -643,3 +643,10 @@ recovered the intended upper pairs and confirmed their influence by
 changing only the messages. The upper cells practiced every joint
 pattern. Hold out combinations and count alternate valid rules
 before interpreting failures. Charge for both layers.
+
+## Keep a sign per entry for clean returns
+
+**28 December 2026.** [C75](column/00075-one-vote/README.md)
+matched every full recall prediction on intact returns. Even low
+confidence in a wrong vote could invalidate a later protection test.
+Separate evidence about this encounter from the old rule's guesses.

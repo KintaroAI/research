@@ -130,9 +130,11 @@ acceptances on a novel rule. Only the first 32 scenes showed an
 advantage from restoring the archived votes after acceptance.
 [C73](column/00073-borrowed-votes/README.md)
 borrowed the second rule at the original confidence. On conflicting
-returns 13 extra receivers remained unsolved. Can one vote per
-pattern recover the early advantage without persistent errors
-when confident memories are wrong?
+returns 13 extra receivers remained unsolved. [C75](column/00075-one-vote/README.md)
+matched full recall with one vote per pattern. Nine corrected
+tables still lost a required input because old contradictions
+blocked protection. Can a restored sign guide early predictions
+without counting as an observed outcome?
 
 **Answered for compact starts.** [C72](column/00072-six-from-start/README.md)
 matched the full bank on stationary and changed tests with six
