@@ -54,8 +54,11 @@ On 28 December [F106](llm-fundamentals/00106-earlier-checks/README.md) moved che
 earlier after high pair loss. At exactly half the forecasts on both streams
 and visits, the first vote came about four characters earlier than with fixed
 checks. Periodic voting beat all three checked schedules on G after i/o.
-Would voting on every paid block favor the recent signal? Keep the paid slots
-identical and measure H as well as the returns. Deletion remains open.
+[F108](llm-fundamentals/00108-every-vote/README.md) let every paid
+block vote. Clock still won on spelling returns. With answers known,
+tailoring the schedule to each visit closed most of the gap. Can
+a causal schedule exploit a larger window at equal cost? Compare
+four votes per 64 targets with two per 32. Deletion remains open.
 
 [Protocol](REUSABLE_PREDICTORS.md#1-temporary-branching)
 

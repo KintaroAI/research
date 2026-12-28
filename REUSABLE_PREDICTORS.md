@@ -33,12 +33,11 @@ new story passages and no rehearsal. Check old tests before return
 training, with original winners and fresh choices. Logs are in
 [exp_00109](/home/user/data/research/llm-fundamentals/exp_00109/).
 
-[F106](llm-fundamentals/00106-earlier-checks/README.md) shortened the wait
-for a backup vote from 24.80 to 20.81 characters. At 50% access, periodic
-voting beat all three checked schedules on spelling returns. Next, reuse
-[the paid slots](llm-fundamentals/dev/earlier_checks.py) for Recent and
-Lag and allow every paid block to vote. Compare with Clock on the same
-twelve histories. The F106 replay and verification are complete.
+[F108](llm-fundamentals/00108-every-vote/README.md) kept the
+same half of backup calls and let every call vote. Old stories
+improved at the expense of new ones. Periodic votes still led
+on spelling returns. If revisiting access, compare four calls
+per 64 targets with two per 32. Prioritize the long absence first.
 
 ## Research priorities
 
@@ -98,6 +97,10 @@ The additional votes broke the budget on eight streams.
 forecasts on every visit as well as stream H. Advancing checks after recent errors
 helped the first vote arrive sooner. Later gaps while eligible to vote
 cost 0.10160 of the 0.13732 excess bits per character after a spelling swap.
+[F108](llm-fundamentals/00108-every-vote/README.md) allowed every
+paid call to vote. All six schedules still missed all four spelling
+cases. Only an answer-aware choice tailored to each visit reached
+the margin with two votes in every four blocks.
 
 [F101](llm-fundamentals/00101-frozen-tree/README.md) used preserved parents as
 detectors for finer competition. All four sibling pairs beat both shuffled routes

@@ -1418,6 +1418,10 @@ cut interruptions but exceeded the budget on ordinary and repeated text.
 Voting on every scheduled block beat requiring a win in the last two
 checks by 0.01992 bits per character on spelling returns. Advancing
 checks after recent errors shortened the wait but missed all four swaps.
+[F108] let every paid forecast vote. Compared with requiring
+recent wins, old stories improved while the new stream and visits
+to Shakespeare and new stories worsened in all 36 comparisons.
+The charge for a forecast and its influence can be controlled separately.
 
 ### Resetting context separately from switching experts
 
@@ -1782,6 +1786,16 @@ After the first vote, being ready without a paid slot accounted for 0.10160
 of the 0.13732 gap to continuous voting with recent errors.
 [Inspect the paid slots](/home/user/data/research/llm-fundamentals/exp_00106/comparison.html).
 
+**Measure the room for better timing** [F108]. When every paid
+block voted, Clock still led Recent by 0.00315 bits per character
+on spelling returns. All six schedules passed 8/12 cases. Search
+the 1,296 legal schedules using the actual answers as a diagnostic.
+With Recent's end states, the best common schedule still trailed
+continuous access by 0.10169. Picking separately on each visit
+cut the mean gap to 0.02277. This requires future information.
+The comparison is specific to the same filter, seed and 32 passages.
+[Explore votes and bounds](/home/user/data/research/llm-fundamentals/exp_00108/comparison.html).
+
 ### Refusing poor matches and reserving a spare
 
 When no stored pattern fits, predict but skip training. Send persistent unfamiliar examples to a spare and leave
@@ -2056,8 +2070,9 @@ replay [V481]. The older rule’s margins shrank after this one switch.
 The [reusable predictors plan](REUSABLE_PREDICTORS.md) sets the order and describes how to judge each test.
 
 1. [Temporary branching](REUSABLE_PREDICTORS.md#1-temporary-branching) combines [copying](#copying-a-learner-under-conflict)
-   with [self-generated examinations](#self-generated-retention-tests). Test voting on every paid
-   block with the same schedule [F82] [F85] [F87] [F94] [F95] [F96] [F98] [F100] [F105] [F106].
+   with [self-generated examinations](#self-generated-retention-tests).
+   Clock led at half access even with all paid votes. Test a longer budget window
+   [F82] [F85] [F87] [F94] [F95] [F96] [F98] [F100] [F105] [F106] [F108].
    For [competing descendants](#competing-children-under-frozen-parents), measure what
    restricting access costs before growing deeper [F101]. Conditional
    competition passed on mixed practice [F102] [F107]. Test long absences. The Shakespeare
@@ -2118,7 +2133,7 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-28 the toolbox links all **685 numbered reports**. The 140 recent records include replications,
+As of 2026-12-28 the toolbox links all **686 numbered reports**. The 141 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
@@ -2126,7 +2141,7 @@ used open tests and left the closed exam sealed.
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
 | Columns | 59 | [C17]–[C59] | Includes the earlier [C1]–[C16] baselines |
-| LLM fundamentals | 108 | [F22]–[F107] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
+| LLM fundamentals | 109 | [F22]–[F108] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 484 | [V482]–[V485] | Skips 00048 |
 
 A link under *Related* points to a variant, baseline, diagnostic or implementation in the same family. Some earlier
@@ -2338,6 +2353,7 @@ Run `./research check` after editing.
 [F105]: llm-fundamentals/00105-backup-patience/README.md
 [F106]: llm-fundamentals/00106-earlier-checks/README.md
 [F107]: llm-fundamentals/00107-learning-routes/README.md
+[F108]: llm-fundamentals/00108-every-vote/README.md
 
 [V1]: visual-motor-agent/00001-pixel-agent-and-babbling/README.md
 [V2]: visual-motor-agent/00002-acting-without-reward/README.md

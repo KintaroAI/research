@@ -487,3 +487,12 @@ passed the learning comparison on both orders. Keep Table 25 and
 the full four-child control. Both old skills remained in practice.
 Test uninterrupted new material before trusting selective learning
 to preserve unused skills.
+
+## Keep the periodic vote as a half-access control
+
+**28 December 2026.** [F108](llm-fundamentals/00108-every-vote/README.md)
+found that unconditional votes favored old stories and hurt the
+incoming stream. Even a shared schedule chosen with future answers
+missed the spelling margin starting from Recent's final probabilities.
+Revisit timing with greater flexibility or a signal specific to
+each visit. Evaluate damage to the new skill alongside recovery.

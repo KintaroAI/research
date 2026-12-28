@@ -19,7 +19,7 @@ F = language, S = sorting, C = columns, V = visual motor. Each finding holds in 
 - **Reward and replay targets** Compare against constant rate. Raising and lowering it after successful clicks both hurt (V424 V428).
 - **Choosing actions** Fix candidates to isolate ranking. Repeating moves improved ranking but hurt returns (V118).
 - **Preserving skills in shared weights** Match random update density. Random 10% beat salience on letters with full inference (V403).
-- **Specialist selection** Match return costs too. At half the backup forecasts, periodic voting beat earlier checks on spelling returns (F106).
+- **Specialist selection** Hold access fixed. Letting every backup vote helped old stories but hurt new ones (F108).
 - **Allocating training** Open close calls. Cross training and test access (F107). Compare muting with a trained no-link control (F104).
 - **Capacity and growth** Lock stable letter swaps before adapting biases and normalization. This matched full-copy limits on four swaps, missing plain stories (F99).
 - **Learning during play** Measure acquisition and retention separately. A moving teacher reduced initial wins but preserved more (V431).

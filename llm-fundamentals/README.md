@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-28)** · 108 experiments through [00107](00107-learning-routes/README.md). During mixed practice Table 25 saved 37% of prefix forecasts. Loss rose by 0.00258 and 0.00438 bits per character against free competition on new tests.
+**State (2026-12-28)** · 109 experiments through [00108](00108-every-vote/README.md). Voting on every paid block helped old stories and hurt new ones in all 36 comparisons. Periodic voting led on spelling returns. All six policies passed 8/12.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -280,6 +280,7 @@ pip install torch numpy
 | [00105-backup-patience](./00105-backup-patience/) | Complete | F98 forecasts, seed 2701, four offsets and twelve histories. Waiting for two failed checks cut backup interruptions from 226 to 32. Only 2/12 cases met both quality and cost limits. Backup use rose from 41.53% to 53.99%. |
 | [00106-earlier-checks](./00106-earlier-checks/) | Complete | F98 forecasts, seed 2701, twelve histories and four offsets. At 50% access on stream and visits, recent errors cut the wait from 24.80 to 20.81 targets. Spelling return loss was 2.18359 versus 2.18228 with fixed checks, 2.18615 with lagged errors and 2.16236 with periodic votes. Each schedule passed 8/12. |
 | [00107-learning-routes](./00107-learning-routes/) | Complete | F101 seed 2701, two orders, 4,096 updates per arm. Table 25 used 37% fewer prefix forecasts than Free. It beat delayed openings by 0.00970 and 0.01129 bits per character online. With free access after training, new loss changed by −0.00219 and +0.00065. |
+| [00108-every-vote](./00108-every-vote/) | Complete | Replayed seed 2701 on all 12 F106 histories and four offsets. Voting on every paid block improved G and raised H stream loss in all 36 matched comparisons. All six rules passed 8/12. At the same half budget, choosing blocks separately for each spelling return in hindsight cut the gap to 0.02277. |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 

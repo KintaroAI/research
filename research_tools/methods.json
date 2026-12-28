@@ -13,11 +13,13 @@
       "backup activation",
       "periodic voting",
       "earlier checks",
-      "backup forecast budget"
+      "backup forecast budget",
+      "paid backup votes",
+      "hindsight scheduling"
     ],
-    "inputs": "Two predictors, their optimizer states and update counts, forecast weights and four completed excerpts of pre-update losses. For access tests, use F98 pre-update target losses, the saved parent identity and the carried router probabilities.",
-    "outputs": "A third independent learner with its parent's optimizer history and a share of the parent's forecast weight. F106 records paid slots, checks, vote eligibility, participation and routed loss.",
-    "evidence": "F85 routed 6,136 of 6,144 updates to a copy in both orders. F96 saved four spelling conflicts by starting at 16. In F98, repeating the incoming-only decision protected all four i/o cases, including two initial misses. F100 checked every 32 characters, using 41.53% of backup forecasts during the new stream. F105 cut interruptions from 226 to 32 with two failures before sleep. The initial delay still cost 0.02878 bits per character. At half access on both stream and visits, F106 moved the first vote from 24.80 to 20.81 targets. G loss after i/o rose by 0.00131 versus fixed checks.",
+    "inputs": "Two predictors, their optimizer states and update counts, forecast weights and four completed excerpts of pre-update losses. For access tests, use F98 pre-update target losses, the saved parent identity and the carried router probabilities. F108 reuses F106 schedules on archived F98 forecasts. Keep the answer-aware search separate from the causal replay.",
+    "outputs": "A third independent learner with its parent's optimizer history and a share of the parent's forecast weight. F106 records paid slots, checks, vote eligibility, participation and routed loss. F108 bounds the best timing for a common mask and for individual visits under one probability filter.",
+    "evidence": "F85 routed 6,136 of 6,144 updates to a copy in both orders. F96 saved four spelling conflicts by starting at 16. In F98, repeating the incoming-only decision protected all four i/o cases, including two initial misses. F100 checked every 32 characters, using 41.53% of backup forecasts during the new stream. F105 cut interruptions from 226 to 32 with two failures before sleep. The initial delay still cost 0.02878 bits per character. At half access on both stream and visits, F106 moved the first vote from 24.80 to 20.81 targets. G loss after i/o rose by 0.00131 versus fixed checks. F108 found a 0.10169 gap for the best shared mask in hindsight versus 0.02277 choosing per visit. All causal policies passed 8/12.",
     "limits": "Use early_branch.train_copy to keep the parent frozen. F98 used one seed, two offsets and 32 alternative returns per skill. Its first decision and final deployment answer different questions. F100 counts target scores including checks. Cache costs and speed are unmeasured. F105 reuses the F98 seed and F100 trajectories. Carry pending failures across boundaries. F106 uses two paid eight-target blocks per 32. It reuses 32 passages across histories and offsets. F105 permitted more return forecasts.",
     "code": [
       "llm-fundamentals/dev/copy_window.py:recent",
@@ -39,7 +41,9 @@
       "llm-fundamentals/dev/earlier_checks.py:alarm",
       "llm-fundamentals/dev/earlier_checks.py:play",
       "llm-fundamentals/dev/earlier_checks.py:summarize",
-      "llm-fundamentals/dev/verify_earlier.py:rebuild"
+      "llm-fundamentals/dev/verify_earlier.py:rebuild",
+      "llm-fundamentals/dev/every_vote.py:all_votes",
+      "llm-fundamentals/dev/vote_hindsight.py:visit"
     ],
     "negative": {
       "F81": "Copying the most recent winner left the new learner nearly idle in the reverse order.",
@@ -48,7 +52,8 @@
       "F98": "The incoming rule released the copy on both late i/o switches after only eight changed excerpts. On one plain stream both rules discarded 96 updates and missed the short-return margin.",
       "F100": "Both sparse schedules missed all four spelling conflicts. Later silent periods cost nearly as much as the first delay.",
       "F105": "Only 2/12 passed both limits. Ordinary and repeated text exceeded the 50% budget.",
-      "F106": "All schedules missed all four spelling returns. Clock beat Recent by 0.02123 bits per character at the same forecast cost."
+      "F106": "All schedules missed all four spelling returns. Clock beat Recent by 0.02123 bits per character at the same forecast cost.",
+      "F108": "Recent still lost to Clock with every paid vote. The per-visit search saw future answers."
     },
     "related": {
       "checking-whether-sharing-is-harmful": "Compare surprise-triggered trials with periodic trials on the missed i/o swap.",
@@ -57,7 +62,7 @@
       "weighting-forecasts-by-past-errors": "Compare voting on every paid block with requiring a recent win on the same blocks.",
       "competing-children-under-frozen-parents": "Compare a preserved predictor that votes with one that restricts which copies may answer."
     },
-    "next": "Use the same F106 Recent and Lag paid slots and let every paid block vote. Include Clock and measure H stream loss."
+    "next": "Test four calls per 64 versus two per 32 with the same causal signal and fixed offsets. Compare with Clock and measure the new stream too."
   },
   "self-generated-retention-tests": {
     "aliases": [
@@ -748,24 +753,27 @@
     ],
     "inputs": "For F100, per-target losses in bits for the old story specialist, the other original and the branch. Carry the distribution from the entire preceding history. F106 uses the two moving forecasts and the frozen backup on paid blocks.",
     "outputs": "Causal mixture loss and probabilities for the next target. The diagnostic reset uses an evaluator-only boundary. F106 separates initial silence from later silence while ready or asleep.",
-    "evidence": "F100 reset starting probabilities on fixed predictions and passed 8/8 spelling comparisons. Gradual adjustment without the cue passed 4/8. F106 at half access found 2.16236 bits per character with periodic votes and 2.18228 requiring a recent win on the same slots after i/o.",
+    "evidence": "F100 reset starting probabilities on fixed predictions and passed 8/8 spelling comparisons. Gradual adjustment without the cue passed 4/8. F106 at half access found 2.16236 bits per character with periodic votes and 2.18228 requiring a recent win on the same slots after i/o. F108 allowed every paid forecast to influence the vote. This improved G on all 36 schedule and history pairs at equal access.",
     "limits": "The 1/32 mixture pays for all three forecasts. One seed, two training orders, supplied assignments and 32 shared first returns. F106 replays F98, separate from the F99 probability reset task. Logical counts leave cache cost open.",
     "code": [
       "llm-fundamentals/dev/access_prior.py:route",
       "llm-fundamentals/dev/access_prior.py:compare",
       "llm-fundamentals/dev/access_prior.py:forecasts",
       "llm-fundamentals/dev/access_backup.py:route",
-      "llm-fundamentals/dev/earlier_checks.py:play"
+      "llm-fundamentals/dev/earlier_checks.py:play",
+      "llm-fundamentals/dev/every_vote.py:route",
+      "llm-fundamentals/dev/vote_hindsight.py:likelihoods"
     ],
     "negative": {
       "F100": "Gradual adjustment cost 0.01676–0.02940 bits per character when the new spelling continued. It missed all four SG comparisons.",
-      "F106": "Advancing a paid check after high pair loss brought the first vote forward but all schedules missed the spelling return margin."
+      "F106": "Advancing a paid check after high pair loss brought the first vote forward but all schedules missed the spelling return margin.",
+      "F108": "Every paid vote hurt Shakespeare and new stories versus checked votes on the same slots in all 36 comparisons. These reuse the same 12 histories."
     },
     "related": {
       "copying-a-learner-under-conflict": "Distinguish a small vote from an unavailable specialist.",
       "pricing-a-private-path": "Compare the adapted letter map with the full private branch."
     },
-    "next": "Test a cue on carried and fixed priors with F99 forecasts. Separately compare Recent and Lag with unconditional voting on the same F106 slots."
+    "next": "Test a cue on carried and fixed priors with F99 forecasts. Keep the F108 hindsight calculation separate from causal controls."
   },
   "competing-children-under-frozen-parents": {
     "aliases": [
