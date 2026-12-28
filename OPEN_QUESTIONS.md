@@ -89,6 +89,9 @@ Could the system recognize the need for a split on its own?
 [F123](llm-fundamentals/00123-notice-style/README.md)
 caught two of four natural mixtures at a 64-passage interval.
 Can more frequent checks recover the other two safely?
+[F125](llm-fundamentals/00125-rolling-loss/README.md) recovered both misses. All
+six tests passed with four quiet story controls. What if arrivals
+are gradual, Shakespeare is wholly new or the backup is smaller?
 
 **Detecting an unfamiliar change.** [F118](llm-fundamentals/00118-frozen-alarms/README.md)
 detected all 96 change positions with two signals from one

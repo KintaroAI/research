@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-28)** · 125 experiments through [00124](00124-private-style/README.md). All seven smaller pairs retained Shakespeare with fixed training decisions. Only private feedforward layers came within 0.037 of two full learners, missing the 0.03 limit in one order. F119 is running.
+**State (2026-12-28)** · 126 experiments through [00125](00125-rolling-loss/README.md). Checking after each passage rescued both misses. Rolling split in 17–23 passages and retained Shakespeare in six mixtures with 12.43–12.52% fewer forecasts than a permanent pair. F119 is running.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -297,6 +297,7 @@ pip install torch numpy
 | [00122-natural-practice](./00122-natural-practice/) | Complete | Winner assigned 2,046/2,048 Shakespeare passages to one specialist per order, with opposite identities. Loss rose at most 0.00019 on return vs 0.276–0.299 with one learner. Hard also passed. |
 | [00123-notice-style](./00123-notice-style/) | Complete | Loss detected both early changes 44 passages in and missed both after a 32-passage shift. Progress missed all four. |
 | [00124-private-style](./00124-private-style/) | Complete | Feedforward alone matched Full in SG but missed by 0.007 on live Shakespeare in GS. All seven retained what they had learned. |
+| [00125-rolling-loss](./00125-rolling-loss/) | Complete | Checking after each passage recovered both misses. All six splits passed after 17–23 passages, using 12.43–12.52% fewer forecasts than a permanent pair. |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 

@@ -18,10 +18,13 @@ won 2,046/2,048 Shakespeare examples in each order. The
 specialist changed sides. After 4,096 stories Shakespeare
 loss rose at most 0.00019 versus 0.276–0.299 for one learner.
 Stories cost about 0.011 extra and forecasts doubled.
-[F123](llm-fundamentals/00123-notice-style/README.md) used
-rising loss to invite a second learner, saving 12.5% of
-forecasts on two successes. A 32-passage shift caused two
-misses. Check after each passage.
+[F125](llm-fundamentals/00125-rolling-loss/README.md) caught all
+six abrupt mixtures in 17–23 passages and kept Shakespeare
+loss within +0.00137 during return. Checking only every 64
+missed twice in [F123](llm-fundamentals/00123-notice-style/README.md).
+Test gradual change and first exposure on new initializations.
+[See when each split happens](/home/user/data/research/llm-fundamentals/exp_00125/001_rolling/comparison.html).
+
 [F124](llm-fundamentals/00124-private-style/README.md) found the main
 cost of sharing frozen weights was learning speed. Private
 feedforward layers missed by 0.007 in one order under fixed

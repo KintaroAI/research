@@ -2592,6 +2592,20 @@ forecasts than Single. No false alarm in two plain controls.
 The learner had different practice at the two onsets.
 [Inspect the alarms](/home/user/data/research/llm-fundamentals/exp_00123/001_notice/comparison.html).
 
+**Reuse each loss as it arrives** [F125]. Keep snapshots
+every 64 passages, but check every passage from 288 onward.
+If the mean of the last 32 exceeds the preceding 256 by
+more than 15/16 of their sample standard deviation, activate
+the backup for the next passage. Both F123 misses recovered.
+Across two prior orders and three abrupt mixtures, all six
+passed after 17–23 passages. Shakespeare loss rose at most
+0.00137 during return versus 0.286–0.325 with Single.
+Saved 12.43–12.52% of target forecasts versus Permanent.
+Still reserves two sets of weights and moments. No alerts
+on the four story controls. Overlapping windows, one seed,
+previously familiar styles and one reordered mix.
+[Replay each check](/home/user/data/research/llm-fundamentals/exp_00125/001_rolling/comparison.html).
+
 **Track later interruptions** [F100]. Check the dormant backup on eight characters
 out of 32. Let it vote for the next 32 if it beat the moving pair by more than 0.03
 bits per character. This used 41.53% of backup forecasts on the incoming stream.
@@ -2965,7 +2979,7 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-28 the toolbox links all **750 numbered reports**. The 205 recent records include replications,
+As of 2026-12-28 the toolbox links all **751 numbered reports**. The 206 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
@@ -2973,7 +2987,7 @@ used open tests and left the closed exam sealed.
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
 | Columns | 107 | [C17]–[C107] | Includes the earlier [C1]–[C16] baselines |
-| LLM fundamentals | 125 | [F22]–[F124] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
+| LLM fundamentals | 126 | [F22]–[F125] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 484 | [V482]–[V485] | Skips 00048 |
 
 A link under *Related* points to a variant, baseline, diagnostic or implementation in the same family. Some earlier
@@ -3250,6 +3264,7 @@ Run `./research check` after editing.
 [F122]: llm-fundamentals/00122-natural-practice/README.md
 [F123]: llm-fundamentals/00123-notice-style/README.md
 [F124]: llm-fundamentals/00124-private-style/README.md
+[F125]: llm-fundamentals/00125-rolling-loss/README.md
 
 [V1]: visual-motor-agent/00001-pixel-agent-and-babbling/README.md
 [V2]: visual-motor-agent/00002-acting-without-reward/README.md

@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest (2026-12-28) · F00124 · All seven smaller pairs retained Shakespeare with fixed training decisions. Only private feedforward layers came within 0.037 of two full learners, missing the 0.03 limit in one order. F119 is running. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest (2026-12-28) · F00125 · Checking after each passage rescued both misses. Rolling split in 17–23 passages and retained Shakespeare in six mixtures with 12.43–12.52% fewer forecasts than a permanent pair. F119 is running. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 

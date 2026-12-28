@@ -1036,3 +1036,11 @@ observations at matched cost. Full records tied the fresh
 forecasts and Direct solved 383. Price the memory explicitly.
 Try transferring the detectors to unfamiliar combinations
 before adding a second teacher for the remaining ambiguities.
+
+## Update the statistic at every observation and copy less often
+
+**28 December 2026.** [F125](llm-fundamentals/00125-rolling-loss/README.md)
+closed the timing gap in F123 with no additional monitoring
+forecasts. Keep the 64-passage backup schedule and rolling
+loss as the reference on language. Stress gradual changes
+and first exposure before treating it as a general solution.
