@@ -1,6 +1,6 @@
 # column
 
-**Current · 2026-12-28** · [c/00090](00090-hidden-logic/README.md) · Complete. For nonlinear hidden rules, counting requests solved 87/96 readers against 24 for shuffled replies. Eight missed inputs and one unseen entry prevented full transfer. Direct solved 88.
+**Current · 2026-12-28** · [c/00091](00091-crossed-pairs/README.md) · Complete. Reusing frozen readers on crossed inputs built 70/70 missing messages. Error fell from 17.76% to 11.40% after eight reports. The wiring used a parity prior.
 Self-organizing competitive categorization cell — a cortical minicolumn model.
 
 ## What
@@ -331,6 +331,7 @@ Pure CPU, PyTorch. ~5,000 steps/s for instantaneous and streaming.
 | [00088](00088-transfer-pairs/README.md) | Which equally accurate grouping transfers? | Complete · The two exact C86 solutions each missed 24.12% of new rows after eight reports. Selecting by fewer conflicts missed 17.76%. All 831,040 strict choices hurt when neither fit. |
 | [00089](00089-margin-stop/README.md) | Can a cell safely stop when its lessons contain mistakes? | Complete · All 188 early freezes were correct and saved 19–23% of total pair evaluations. Four cells never stopped and kept the wrong leader. Both fresh four-flip layouts missed transfer. |
 | [00090](00090-hidden-logic/README.md) | Can readers organize nonlinear senders from scratch? | Complete · Demand grouped all 88 correct input sets and solved 87/96 tasks from scratch, versus 24 with shuffled replies and 88 for Direct. The full test passed on 8/12 layouts. |
+| [00091](00091-crossed-pairs/README.md) | Can old readers compute the missing pair messages? | Complete · On the missing grouping, error fell from 36.59% to 10.42% versus an equal-cost control. All 70 compositions worked. Fixed priority often concealed them. |
 
 ## Repository structure
 

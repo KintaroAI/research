@@ -60,9 +60,12 @@ control were exact. Two different groupings achieved the same
 minimum eight senders on layout 8602. [C88](column/00088-transfer-pairs/README.md)
 selected between these solutions after eight reports and
 reduced error on unseen combinations from 24.12% to 17.76%.
-All strict choices hurt when neither fit. Test composing the
-third grouping from their frozen messages.
-[Inspect a wrong choice](/home/user/data/research/column/exp_00088/001_transfer_pairs/comparison.html).
+[C91](column/00091-crossed-pairs/README.md)
+composed the third grouping for every eligible reader, reducing
+error to 11.40%. We supplied the wiring. A perfect new route
+lost priority in 583,240 ties. Test choosing one more observation
+to distinguish between equally plausible forecasts.
+[Trace the crossed calls](/home/user/data/research/column/exp_00091/001_crossed_pairs/comparison.html).
 
 [C76](column/00076-held-messages/README.md) held out
 half the vectors. Unique pairs passed 16,384/16,384. With two

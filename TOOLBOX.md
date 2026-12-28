@@ -1015,6 +1015,19 @@ the 16 inputs, so each practice error saved cost a test error.
 This exact reversal depends on testing the complementary subset.
 [Force the other choice](/home/user/data/research/column/exp_00088/001_transfer_pairs/comparison.html).
 
+**Reuse an old reader on two overlapping pairs** [C91].
+Combine the messages for ab and bd using a frozen parity
+reader. The repeated bit cancels and the answer encodes ad
+up to sign. All 70 such messages worked. Fit a third readout
+using the same eight reports. Held error fell from 36.59%
+to 10.42% where this supplied the missing grouping. Paying
+for the same calls on the old connections gave no gain.
+Total error fell from 17.76% to 11.40%. We supplied the
+wiring rule. Practice cost nine calls against six on 35
+eligible readers. Thirteen with identical pairs could not
+benefit. In 583,240 ties a perfect new route lost priority.
+[Trace the reused calls](/home/user/data/research/column/exp_00091/001_crossed_pairs/comparison.html).
+
 **Use a task that really needs the right grouping** [C90].
 Make each hidden sender indicate one two-bit pattern or its
 complement. Keep XOR on top and change one raw bit per scene.
@@ -2654,14 +2667,14 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-28 the toolbox links all **725 numbered reports**. The 180 recent records include replications,
+As of 2026-12-28 the toolbox links all **726 numbered reports**. The 181 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
 | Series | Reports | December 27–28 additions | Numbering |
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
-| Columns | 90 | [C17]–[C90] | Includes the earlier [C1]–[C16] baselines |
+| Columns | 91 | [C17]–[C91] | Includes the earlier [C1]–[C16] baselines |
 | LLM fundamentals | 117 | [F22]–[F116] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 484 | [V482]–[V485] | Skips 00048 |
 
@@ -2796,6 +2809,7 @@ Run `./research check` after editing.
 [C88]: column/00088-transfer-pairs/README.md
 [C89]: column/00089-margin-stop/README.md
 [C90]: column/00090-hidden-logic/README.md
+[C91]: column/00091-crossed-pairs/README.md
 
 [F1]: llm-fundamentals/00001-karpathy-gpt-local/README.md
 [F2]: llm-fundamentals/00002-llama2c-shakespeare/README.md

@@ -828,3 +828,12 @@ Private copies with the same grouping matched every answer.
 Keep Direct as the baseline. It solved one more task and made
 fewer live errors. Test how much discovery time to allow
 before spending the remaining scenes learning the rules.
+
+## Keep alternative solutions available as inputs to one another
+
+**28 December 2026.** [C91](column/00091-crossed-pairs/README.md)
+reused frozen readers on overlapping messages. All 70 new
+messages worked. Error fell even against the same number of
+calls on the old connections. We supplied a parity-specific
+rule. Test how to resolve ambiguity among the new forecasts
+before trying to discover the wiring itself.

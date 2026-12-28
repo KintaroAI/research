@@ -218,7 +218,11 @@ solutions transfer equally? [C88](column/00088-transfer-pairs/README.md)
 found a tie across balanced tasks. Selecting by conflicts
 beat both overall but hurt on every strict selection when
 neither fit after eight reports. Can crossing the two solutions
-supply the missing third grouping?
+supply the missing third grouping? [C91](column/00091-crossed-pairs/README.md)
+did this for all 35 readers with two distinct groupings. We
+supplied the wiring. In 583,240 ties on the missing grouping,
+a perfect new route lost priority. Can a learner choose one
+extra observation that distinguishes the remaining forecasts?
 
 
 **Partly answered on 27 December.** [C33](column/00033-frozen-tiles/README.md)
