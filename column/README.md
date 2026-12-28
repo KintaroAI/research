@@ -311,6 +311,7 @@ Pure CPU, PyTorch. ~5,000 steps/s for instantaneous and streaming.
 | [00069](00069-supported-pairs/README.md) | Can local votes prevent the loss of a solved XOR pair? | Planned · Reserve the leading pair if fully supported. Compare unconditional protection, cumulative rank and Open with and without a change of targets. |
 | [00070](00070-rule-reset/README.md) | Which local history delays recovery after an XOR rule changes? | Planned · Reset sender counts, pair votes or both after local contradiction. Compare with longer practice alone. |
 | [00071](00071-pair-recall/README.md) | Can one saved pair recognize a returning rule? | Planned · Replace four challenger checks with a frozen parent. Price missed checks, restoring addresses alone and false recalls. |
+| [00073](00073-borrowed-votes/README.md) | Does a returning pair need its own votes? | Planned · Compare borrowed and archived votes at matched confidence. Test whether screening the parent beats unconditional re-entry. |
 
 ## Repository structure
 
