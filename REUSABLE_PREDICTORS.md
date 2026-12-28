@@ -55,9 +55,13 @@ across walks before choosing a delay.
 [C107](column/00107-context-bits/README.md)'s frozen detectors
 in unfamiliar pairs. With 32 reports, 7,956/9,216 solved
 versus 6,760 relearned and 424 shuffled. At 64 relearning
-led. Separate ties (1,092) from missing signals (168).
-Test whether asking for a distinguishing example helps.
-[Compare all six readers](/home/user/data/research/column/exp_00109/001_recombine_detectors/comparison.html).
+led. [C110](column/00110-request-examples/README.md) asked for
+examples on which leading predictions disagreed. Four
+chosen answers fixed 1,015 wrong ties versus 292 random.
+Guard needed only 2,350 extra answers to keep all 8,971
+exact solutions. Test requesting raw inputs after every
+candidate has made an error. Track undetected failures.
+[Inspect the questions](/home/user/data/research/column/exp_00110/001_request_examples/comparison.html).
 
 [C94](column/00094-asking-once/README.md) found that asking
 by disagreement hurt when all routes lacked the distinction.

@@ -1078,3 +1078,12 @@ missed both arrivals when ordinary practice was interleaved
 more gradually. By the time 22 of 32 examples came from
 Shakespeare, 109 of the reference 256 did too. Check
 individual unusual passages before paying for another pair.
+
+## Distinguish a question that breaks a tie from an audit
+
+**28 December 2026.** [C110](column/00110-request-examples/README.md)
+kept 8,971 exact functions with just 2,350 extra answers.
+Contradictions among all leaders revealed 136 of the 168
+impossible tasks at opening. Disagreement never exposes
+the first contradiction. Price a fallback to raw pairs
+when all existing candidates make mistakes.

@@ -322,6 +322,10 @@ detectors help when combined in new ways?
 relearning with 32 reports and a reversal by 64. Can a
 reader ask for one distinguishing example on a tie and
 separately detect missing information?
+[C110](column/00110-request-examples/README.md) resolved 1,015 wrong
+ties versus 292 at random. A disagreement always leaves
+one side correct. When should unanimous failures trigger
+a request for raw inputs?
 
 **Equally valid groupings.** [C86](column/00086-shared-pairs/README.md)
 learned both layers from only upper reports. On 8602 different

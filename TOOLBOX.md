@@ -1261,6 +1261,20 @@ the other 168. Price the old training and 224 checks per
 example. Original groups, gate family and task starts given.
 [Inspect the remaining ties](/home/user/data/research/column/exp_00109/001_recombine_detectors/comparison.html).
 
+**Ask where good predictions disagree** [C110]. Score the
+32 offered inputs by the smaller side of the vote among
+the best candidates. Buy four answers, rechecking after
+each. Against a random selection doing the same work,
+1,015 versus 292 wrong ties corrected. Held errors fell
+from 18,853 to 6,052. Stopping when a tie ended, no perfect
+fit remained or votes agreed used only 2,350 of 36,864
+reports. It kept every exact solution but missed 220 more
+answers on impossible tasks. With reliable binary feedback
+either answer to a disagreement leaves a perfect fit.
+Only a unanimous mistake can eliminate the last one.
+Active relearning from raw pairs sometimes won.
+[Inspect the offered inputs](/home/user/data/research/column/exp_00110/001_request_examples/comparison.html).
+
 [Back to the problem list](#find-a-tool)
 
 ## Transformer fundamentals
@@ -3027,14 +3041,14 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-28 the toolbox links all **755 numbered reports**. The 210 recent records include replications,
+As of 2026-12-28 the toolbox links all **756 numbered reports**. The 211 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
 | Series | Reports | December 27–28 additions | Numbering |
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
-| Columns | 109 | [C17]–[C109] | Includes the earlier [C1]–[C16] baselines |
+| Columns | 110 | [C17]–[C110] | Includes the earlier [C1]–[C16] baselines |
 | LLM fundamentals | 128 | [F22]–[F127] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 484 | [V482]–[V485] | Skips 00048 |
 
@@ -3188,6 +3202,7 @@ Run `./research check` after editing.
 [C107]: column/00107-context-bits/README.md
 [C108]: column/00108-provisional-wires/README.md
 [C109]: column/00109-recombine-detectors/README.md
+[C110]: column/00110-request-examples/README.md
 
 [F1]: llm-fundamentals/00001-karpathy-gpt-local/README.md
 [F2]: llm-fundamentals/00002-llama2c-shakespeare/README.md
