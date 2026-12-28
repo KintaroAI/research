@@ -293,7 +293,7 @@ pip install torch numpy
 | [00118-frozen-alarms](./00118-frozen-alarms/) | Complete | Combining both alarms caught 96/96 changes within 32 passages with no early or Plain alarms. Winner missed every r/s swap and Loss missed every i/o swap. Neither crossed on the r/s return. |
 | [00119-own-progress](./00119-own-progress/) | In progress | Test a temporary copy against learning progress on unfamiliar changes without using original readers for decisions. |
 | [00120-map-residual](./00120-map-residual/) | Complete | Checking remaining loss accepted all 48 exact swaps and rejected all 16 partial repairs, which were still worth 1.06 bits per character. A fixed threshold tied. |
-| [00121-teach-residual](./00121-teach-residual/) | Planned | Target remaining surprises or practice with the winner after a partial repair. |
+| [00121-teach-residual](./00121-teach-residual/) | Under review | Winner separated 2,048 reversals and held their loss. High-error assignments caught them but lost 0.119–0.155 bits per character on return. Lag and Single lost more. |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 
