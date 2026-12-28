@@ -283,6 +283,7 @@ pip install torch numpy
 | [00111-one-learner](./00111-one-learner/) | Planned | Preserve four originals and compare two choices of a single learner over the remaining 65,472 stories. |
 | [00113-protect-return](./00113-protect-return/) | Planned | Compare saving on a change in frozen winners with maintaining a recent checkpoint, periodic trials and an always-saved parent. |
 | [00115-wake-parent](./00115-wake-parent/) | Planned | Test whether waking the saved learner on its wins preserves both spellings during an unannounced return. |
+| [00117-shared-spelling](./00117-shared-spelling/) | Planned | Learn a 27-index spelling map on a temporary backup and use it on the moving learner. Compare duplicate, frozen and two-learner controls. |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 
