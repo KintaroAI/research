@@ -11,7 +11,7 @@ training budget and evaluation. Many later comparisons used one seed.
 Use `./research experiment F94` to locate a report or `./research code "self-generated retention"` for code.
 [Open questions](OPEN_QUESTIONS.md) and [decisions](DECISIONS.md) explain what still needs testing and why.
 
-**27 December 2026** · [Test memory without old examples](#self-generated-retention-tests) · [Choose when to branch](#copying-a-learner-under-conflict) · [Recover from a shortcut](#slow-votes-and-fast-warnings) · [Check visual drift](#visual-drift-with-a-frozen-predictor)
+**28 December 2026** · [Test memory without old examples](#self-generated-retention-tests) · [Choose when to branch](#copying-a-learner-under-conflict) · [Recover from a shortcut](#slow-votes-and-fast-warnings) · [Check visual drift](#visual-drift-with-a-frozen-predictor)
 
 On the research machine, open `~/data/00-START-HERE.html` for the interactive collection.
 [Branch playback](/home/user/data/research/branch-playback-v1.html) follows 512 recorded updates.
@@ -1379,6 +1379,10 @@ four and raised continuation loss by 0.01676–0.02940 bits per character. Compa
 unchanged text and measure access before doing any more training.
 [F105] changed participation on F100’s archived backup streams. Extra votes
 cut interruptions but exceeded the budget on ordinary and repeated text.
+[F106] fixed access at half of every visit as well as the new stream.
+Voting on every scheduled block beat requiring a win in the last two
+checks by 0.01992 bits per character on spelling returns. Advancing
+checks after recent errors shortened the wait but missed all four swaps.
 
 ### Resetting context separately from switching experts
 
@@ -1723,6 +1727,16 @@ gap fell from 0.06014 to 0.03353 bits per character. Stream usage rose to 53.99%
 Only 2/12 cases passed both limits. Check the initial delay separately. It still
 cost 0.02878 on these same passages.
 
+**Match the return budget too** [F106]. With two paid blocks of eight
+characters in every 32, the router advanced a check when pair loss on
+the last eight exceeded the preceding 128 by more than 0.03. This cut
+the mean wait from 24.80 to 20.81 characters on spelling returns. Loss
+was 2.18359 versus 2.18228 with fixed checks, 2.18615 with a lagged signal
+and 2.16236 with unconditional periodic votes. Every schedule passed 8/12.
+After the first vote, being ready without a paid slot accounted for 0.10160
+of the 0.13732 gap to continuous voting with recent errors.
+[Inspect the paid slots](/home/user/data/research/llm-fundamentals/exp_00106/comparison.html).
+
 ### Refusing poor matches and reserving a spare
 
 When no stored pattern fits, predict but skip training. Send persistent unfamiliar examples to a spare and leave
@@ -1997,8 +2011,8 @@ replay [V481]. The older rule’s margins shrank after this one switch.
 The [reusable predictors plan](REUSABLE_PREDICTORS.md) sets the order and describes how to judge each test.
 
 1. [Temporary branching](REUSABLE_PREDICTORS.md#1-temporary-branching) combines [copying](#copying-a-learner-under-conflict)
-   with [self-generated examinations](#self-generated-retention-tests). Test earlier activation at the same
-   budget [F82] [F85] [F87] [F94] [F95] [F96] [F98] [F100] [F105].
+   with [self-generated examinations](#self-generated-retention-tests). Test voting on every paid
+   block with the same schedule [F82] [F85] [F87] [F94] [F95] [F96] [F98] [F100] [F105] [F106].
    For [competing descendants](#competing-children-under-frozen-parents), measure what
    restricting access costs before growing deeper [F101]. Test conditional
    competition on the two-source stream from [F102]. The Shakespeare
@@ -2055,15 +2069,15 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-27 the toolbox links all **679 numbered reports**. The 134 recent records include replications,
+As of 2026-12-28 the toolbox links all **680 numbered reports**. The 135 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
-| Series | Reports | December 27 additions | Numbering |
+| Series | Reports | December 27–28 additions | Numbering |
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
 | Columns | 55 | [C17]–[C55] | Includes the earlier [C1]–[C16] baselines |
-| LLM fundamentals | 106 | [F22]–[F105] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
+| LLM fundamentals | 107 | [F22]–[F106] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 484 | [V482]–[V485] | Skips 00048 |
 
 A link under *Related* points to a variant, baseline, diagnostic or implementation in the same family. Some earlier
@@ -2269,6 +2283,7 @@ Run `./research check` after editing.
 [F103]: llm-fundamentals/00103-writing-tree/README.md
 [F104]: llm-fundamentals/00104-writing-together/README.md
 [F105]: llm-fundamentals/00105-backup-patience/README.md
+[F106]: llm-fundamentals/00106-earlier-checks/README.md
 
 [V1]: visual-motor-agent/00001-pixel-agent-and-babbling/README.md
 [V2]: visual-motor-agent/00002-acting-without-reward/README.md

@@ -1,7 +1,7 @@
 # Open research questions
 
 The [research plan](REUSABLE_PREDICTORS.md) sets the order of work. The [decision history](DECISIONS.md)
-explains the choices. These are proposed tests as of 27 December 2026. The [toolbox](TOOLBOX.md#other-open-questions)
+explains the choices. These are proposed tests as of 28 December 2026. The [toolbox](TOOLBOX.md#other-open-questions)
 also holds ideas that have yet to enter the plan.
 
 When a result changes an answer, link the report here and narrow the remaining question. Mark resolved
@@ -47,8 +47,14 @@ on 27 December. A check every 32 characters saved forecasts but missed the G ret
 margin after all four i/o changes. Almost as much extra loss accumulated while sleeping
 again as before the first vote. [F105](llm-fundamentals/00105-backup-patience/README.md)
 answered the two-failure question on 27 December. Interruptions fell from
-226 to 32, but eight streams exceeded the 50% ceiling. Can the active pair's
-errors move checks earlier at the same budget? Deletion remains open.
+226 to 32, but eight streams exceeded the 50% ceiling.
+
+On 28 December [F106](llm-fundamentals/00106-earlier-checks/README.md) moved checks
+earlier after high pair loss. At exactly half the forecasts on both streams
+and visits, the first vote came about four characters earlier than with fixed
+checks. Periodic voting beat all three checked schedules on G after i/o.
+Would voting on every paid block favor the recent signal? Keep the paid slots
+identical and measure H as well as the returns. Deletion remains open.
 
 [Protocol](REUSABLE_PREDICTORS.md#1-temporary-branching)
 
