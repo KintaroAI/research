@@ -270,6 +270,11 @@ extra observation that distinguishes the remaining forecasts?
 disagreement and beat random 7.50% to 9.40%. When no route
 could represent the task, asking hurt. Can conflicts on every
 route prompt a request for a new input instead?
+[C99](column/00099-borrowed-pair/README.md) reduced error
+on unrepresentable tasks to 24.46% versus 29.49% with a random
+message. Opening the chosen message from the start reached
+8.85%. Can the system discover useful requests earlier without
+the address rule or the full cost?
 
 
 **Partly answered on 27 December.** [C33](column/00033-frozen-tiles/README.md)

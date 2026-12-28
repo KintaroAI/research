@@ -40,11 +40,12 @@ of inputs. Five readers missed an output example. Direct still
 led 191 to 187. Test releasing senders when their rule is unique.
 [Inspect the waits](/home/user/data/research/column/exp_00093/001_ready_pairs/comparison.html).
 
-[C94](column/00094-asking-once/README.md) chose an extra
-question by disagreement. Error fell to 7.50% versus 9.40%
-at random. Where no route could express the answer, it hurt.
-Test asking for a missing input when every route conflicts.
-[Compare questions](/home/user/data/research/column/exp_00094/001_asking_once/comparison.html).
+[C94](column/00094-asking-once/README.md) found that asking
+by disagreement hurt when all routes lacked the distinction.
+[C99](column/00099-borrowed-pair/README.md) borrowed an extra
+message, reducing error there from 35.02% to 24.46%. Early
+access reached 8.85%. Try learning which signal to request.
+[Inspect borrowed messages](/home/user/data/research/column/exp_00099/001_borrowed_pair/comparison.html).
 
 [F117](llm-fundamentals/00117-shared-spelling/README.md) learned
 a 27-index i/o exchange after a [change alarm](llm-fundamentals/00113-protect-return/README.md).

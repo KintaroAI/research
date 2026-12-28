@@ -1103,6 +1103,18 @@ Contradictions on every route revealed 86.01% of these cases.
 Screening four offers costs four times the calls for one.
 [Try a harmful question](/home/user/data/research/column/exp_00094/001_asking_once/comparison.html).
 
+**Ask a neighbor for a missing distinction** [C99]. When all
+current routes contradict practice, find an existing sender
+crossing the two local pairs. Use its bit to make two new
+routes with frozen reader calls. Start votes on the next
+observation. Error on missing groupings fell from 35.02%
+to 24.46% after eight reports, versus 29.49% with a random
+message and 33.36% with a redundant one. No change on 944
+representable tasks. Starting with the bit gave 8.85%. Waiting
+saved 12.97% of total training calls but left just 3.03 more
+reports per request on average. Wiring used a parity prior.
+[Inspect what changed](/home/user/data/research/column/exp_00099/001_borrowed_pair/comparison.html).
+
 **Use a task that really needs the right grouping** [C90].
 Make each hidden sender indicate one two-bit pattern or its
 complement. Keep XOR on top and change one raw bit per scene.
@@ -2798,14 +2810,14 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-28 the toolbox links all **737 numbered reports**. The 192 recent records include replications,
+As of 2026-12-28 the toolbox links all **738 numbered reports**. The 193 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
 | Series | Reports | December 27–28 additions | Numbering |
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
-| Columns | 98 | [C17]–[C98] | Includes the earlier [C1]–[C16] baselines |
+| Columns | 99 | [C17]–[C99] | Includes the earlier [C1]–[C16] baselines |
 | LLM fundamentals | 121 | [F22]–[F120] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 484 | [V482]–[V485] | Skips 00048 |
 
@@ -2948,6 +2960,7 @@ Run `./research check` after editing.
 [C96]: column/00096-unfamiliar-messages/README.md
 [C97]: column/00097-distracting-wires/README.md
 [C98]: column/00098-reopen-practice/README.md
+[C99]: column/00099-borrowed-pair/README.md
 
 [F1]: llm-fundamentals/00001-karpathy-gpt-local/README.md
 [F2]: llm-fundamentals/00002-llama2c-shakespeare/README.md

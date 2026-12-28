@@ -1,6 +1,6 @@
 # Column
 
-Latest check (2026-12-28) · c/00098 · Complete. Two additional neighbor reports localized all 140 changed rules, leaving 756 unchanged cells frozen. With opposite changes direct reports made 153 false starts and 9,214 test errors.
+Latest check (2026-12-28) · c/00099 · Complete. Borrowing a neighboring bit when every route conflicted reduced error from 35.02% to 24.46% on missing groupings. Random borrowing reached 29.49%. Asking from the start reached 8.85%.
 Self-organizing competitive categorization cell — a cortical minicolumn model.
 
 ## Repository Structure
@@ -19,7 +19,7 @@ make test               # legacy import smoke test only, see below
 ```
 
 The legacy `dev/Makefile` flattens its Python assertions into a comment.
-For C32 through C98 run `make test verify` in the experiment directory. The
+For C32 through C99 run `make test verify` in the experiment directory. The
 dedicated tests and archive checks run independently of the legacy recipe.
 
 ## Conventions

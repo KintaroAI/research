@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>C99 · Borrow one bit</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#193a40;--paper:#f8f7f2;--line:#dae4e3;--muted:#4d666c;--accent:#005f76;--light:#dff1f5;--red:#8f360c;--orange:#fce9d9}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.46 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1120px;margin:auto;padding:26px}
+header{margin-bottom:17px}
+small,label,th,.label{font-size:12px;font-weight:650;color:var(--muted)}
+header small{letter-spacing:.13em;color:var(--accent)}
+h1{font:normal clamp(34px,5vw,48px)/1.14 Georgia,serif;letter-spacing:-.025em;margin:6px 0}
+h2{font:normal 26px/1.2 Georgia,serif;margin:0 0 8px}
+h3{font-size:17px;margin:13px 0 4px}
+p{font-size:14px;color:var(--muted);margin:6px 0;max-width:90ch}
+section{background:white;min-width:0;border:1px solid var(--line);padding:18px;border-radius:12px;margin-bottom:14px}
+.controls,.grid,.routes{display:grid;gap:12px}
+.controls{grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:12px}
+.five{grid-template-columns:.9fr .8fr 1.6fr 1fr 1.5fr}
+.grid{grid-template-columns:1.72fr 1fr}
+.routes{grid-template-columns:1fr 1fr;margin:10px 0}
+.routes div{padding:10px;border-radius:6px;background:#f1f3f4;overflow-wrap:anywhere}
+.routes .chosen,.highlight{background:var(--light)}
+.routes strong{font-size:14px}
+select{display:block;width:100%;background:white;padding:7px;font:inherit;font-size:15px;border-radius:6px;color:var(--ink);border:1px solid #afc2be;margin-top:3px;cursor:pointer}
+.scroll{overflow:auto}
+table{border-collapse:collapse;width:100%;margin:10px 0 4px}
+th,td{text-align:right;border-top:1px solid var(--line);padding:7px;white-space:nowrap}
+th:first-child,td:first-child{text-align:left;padding-left:4px}
+th{padding-bottom:5px}
+#compare{font-size:14px}
+.bar{height:5px;border-radius:2px;background:#d4e3e1;margin-top:4px;width:96px;float:right}
+.bar i{display:block;background:var(--accent);border-radius:2px;height:100%}
+#compare td:nth-child(2){min-width:114px}
+.big{font:normal 34px/1.15 Georgia,serif;color:var(--accent);display:block}
+#strict{border-left:3px solid var(--accent);padding-left:12px;margin:15px 0}
+#cases{margin-top:10px;display:grid;grid-template-columns:1fr 1.48fr;gap:17px}
+#cases>div{min-width:0}
+#caseTable{table-layout:fixed;margin-top:0}
+#caseTable td,#caseTable th{font-size:13px;text-align:center;padding:3px 2px}
+#caseTable th{font-size:12px}
+#caseTable td:first-child{font:14px ui-monospace,monospace}
+#caseTable .practice{background:#f1f4f4}
+#caseTable .wrong{background:var(--orange);color:var(--red);font-weight:650}
+code{font-size:14px}
+#result{color:var(--ink);font-size:16px;font-weight:620}
+@media(max-width:1050px){main{padding:15px}.grid{grid-template-columns:minmax(0,1fr);gap:0}#cases{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){
+ main{padding:10px}section{padding:12px}
+ .controls{grid-template-columns:minmax(0,1fr) minmax(0,1.75fr);gap:9px}
+ .five{grid-template-columns:repeat(2,minmax(0,1fr))}.five label:nth-child(3){grid-column:1/-1}
+ .routes{gap:8px}.routes div{padding:8px}
+ #summaryTable td:first-child,#summaryTable th:first-child{position:sticky;left:0;background:#fff;padding-right:10px}
+ #summaryTable .highlight td:first-child{background:var(--light)}
+ #summaryTable::before{content:"Scroll to see all columns.";font-size:12px;color:var(--muted)}
+}
+#filters{grid-template-columns:1fr 1.2fr 1.85fr}
+#examples{grid-template-columns:1fr 1.4fr .8fr 1.7fr}
+#cases{grid-template-columns:1fr 1.65fr}
+#caseTable{min-width:590px}
+#caseTable td,#caseTable th{padding:5px 3px}
+#caseTable .grant{background:var(--light);font-weight:bold}
+#strict .big{font-size:30px}
+#summaryTable td,#summaryTable th{padding:6px}
+#signals{border-left:3px solid #78a9b5;padding:7px 12px;background:#f0f7f9;margin:12px 0}
+#explain,#recipient{overflow-wrap:anywhere}
+@media(max-width:1050px){#cases{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){#examples,#filters{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}#filters label:last-child,#examples label:nth-child(even){grid-column:1/-1}}
+</style>
+</head>
+<body><main>
+<header><small>C99 · LEARNING FROM A NEIGHBOR</small>
+<h1>Borrow one bit</h1>
+<p>Two old routes may send the same information. If both yield conflicting reports, can a single extra signal make the next few observations more useful?</p></header>
+<div class="grid">
+<section>
+<h2>Performance on unseen patterns</h2>
+<div id="filters" class="controls">
+<label>Reports<select id="k"></select></label>
+<label>Practice order<select id="order"></select></label>
+<label>Group<select id="group"></select></label>
+</div>
+<p id="coverage"></p>
+<div class="scroll" id="summaryTable"><table>
+<thead><tr><th>Request</th><th>Test error</th><th>All 16 right</th><th>Live error</th><th>Calls / row</th></tr></thead>
+<tbody id="compare"></tbody>
+</table></div>
+<p>Calls include all training table lookups. Blind samples uniformly among pairs inside the quartet supplied to another reader. Echo samples redundant pairs. Across samples crossing pairs. These averages include every donor choice.</p>
+</section>
+<section>
+<h2>What changed?</h2>
+<div id="strict"></div>
+<p id="help"></p><p id="switch"></p><p id="coverage2"></p>
+<div id="signals"><strong>What did it cost?</strong><p id="time"></p></div>
+<p>Base keeps the old routes. Borrow opens the first crossing pair after all old routes contradict practice. Early opens that same signal at the start. Readers with three groupings keep Base throughout.</p>
+</section>
+</div>
+<section>
+<h2>Replay a request</h2>
+<p>Choose any of the 13 readers with duplicate pairings. Examples are independent of the aggregate group above. They follow the selected report count and order.</p>
+<div class="controls" id="examples">
+<label>Layout and reader<select id="reader"></select></label>
+<label>Target pairs<select id="split"></select></label>
+<label>Rule<select id="rule"></select></label>
+<label>Borrow example<select id="case"></select></label>
+</div>
+<div id="cases"><div>
+<label>Message and timing<select id="donor"></select></label>
+<h3>Frozen inputs</h3>
+<p id="recipient"></p>
+<div id="explain"></div>
+<h3>After practice</h3>
+<p id="who"></p>
+<p id="result"></p>
+<p id="substitution"></p>
+<p>Each rule lists the answers to 00, 01, 10 and 11. The learner gets a correctness bit only after committing a forecast.</p>
+</div><div>
+<div class="scroll"><table id="caseTable">
+<thead><tr><th>Step</th><th>Raw</th><th>A B</th><th>C</th><th>Truth</th><th>Base</th><th>Guess</th><th>Flip C</th><th>New key</th></tr></thead>
+<tbody id="trace"></tbody></table></div>
+<p>Gray rows show predictions before feedback. A blue row marks when the request was made. The borrowed signal C is available from the following observation. Test rows show frozen predictions. Orange marks errors. A new key has no earlier vote at the selected table.</p>
+</div></div>
+</section>
+</main>
+<script>
+const summary=@SUMMARY@,evidence=@EVIDENCE@;
+const el=id=>document.getElementById(id),seq=n=>Array.from({length:n},(_,i)=>i);
+const bit=(word,i)=>(word>>i)&1,fmt=x=>x.toLocaleString('en-US'),binary=(i,n=4)=>i.toString(2).padStart(n,'0');
+const pct=(a,b)=>b?(100*a/b).toFixed(2)+'%':'—';
+const groups={All:'All readers',Representable:'Old routes sufficient',Unavailable:'Missing groupings',Both:'Duplicates, both fit',Demand:'Demand fits',Shuffled:'Shuffled fits',NeitherDifferent:'Composition fits'};
+const captions={help:'Fewer mistakes',hurt:'More mistakes',unused:'Last report',silent:'No request',new:'Unseen entry'};
+function choices(id,keys,name=v=>v){
+ const box=el(id),prev=box.value;
+ box.replaceChildren(...keys.map(k=>new Option(name(k),k)));
+ if(keys.map(String).includes(prev))box.value=prev;
+}
+const labels=[];
+for(const [seed,rows] of Object.entries(evidence)){
+ groups[seed]='Layout '+seed;
+ rows.forEach((r,i)=>{if(r.neighbors.length)labels.push(seed+' · R'+(i+1))});
+}
+choices('group',['All','Unavailable','Representable','Both','Demand','Shuffled','NeitherDifferent',...Object.keys(evidence)],v=>groups[v]);
+choices('k',[8,12]);choices('order',['Increasing','Shuffled']);choices('reader',labels);
+choices('rule',evidence['8403'][4].tasks.slice(0,8).map(t=>t.rule));
+el('reader').value='8403 · R5';el('group').value='Unavailable';
+function aggregate(){
+ const g=summary.scores[el('k').value][el('order').value].groups[el('group').value];
+ const w=summary.weight,get=name=>g['Borrow_'+name]/w;
+ el('coverage').textContent=fmt(g.tasks)+' tasks · '+fmt(g.episodes)+' practice sets · '+fmt(g.held)+' test answers';
+ el('compare').innerHTML=summary.arms.map(arm=>{
+  const get=s=>g[arm+'_'+s]/w,err=pct(get('held'),g.held);
+  return '<tr class="'+(arm==='Borrow'?'highlight':'')+'"><td>'+arm+'</td><td>'+err+'<br><div class="bar"><i style="width:'+err+'"></i></div></td><td>'+pct(get('exact'),g.episodes)+'</td><td>'+pct(get('live'),g.shown)+'</td><td>'+(get('practice_calls')/g.shown).toFixed(2)+'</td></tr>';
+ }).join('');
+ const delta=100*(g.Base_held-g.Borrow_held)/(w*g.held);
+ el('strict').innerHTML='<span class="big">'+Math.abs(delta).toFixed(2)+'</span><strong>percentage points '+(delta>0?'lower':delta<0?'higher':'difference')+'</strong> in test error versus Base';
+ el('help').textContent='Borrow helped '+fmt(get('helped'))+' practice sets and hurt '+fmt(get('hurt'))+'.';
+ el('switch').textContent='Flipping just the borrowed signal changed '+fmt(get('flip_changes'))+' test answers. Error became '+pct(get('flip_held'),g.held)+'.';
+ el('coverage2').textContent='Unseen keys on a new route occurred '+fmt(get('unseen'))+' times, with '+fmt(get('unseen_errors'))+' mistakes.';
+ el('time').textContent=fmt(get('request'))+' requests and '+fmt(get('spent'))+' later observations. Early used '+fmt(g.Early_spent/w)+' observations with the extra signal.';
+}
+function example(){
+ const [seed,index]=el('reader').value.split(' · R'),r=evidence[seed][+index-1];
+ const [a,b,c,d]=r.start.support,pairs=[[[a,b],[c,d]],[[a,c],[b,d]],[[a,d],[b,c]]];
+ const label=p=>p.map(x=>x+1).join(' + ');
+ choices('split',seq(3),v=>pairs[v].map(label).join(' / '));
+ const t=r.tasks.find(t=>t.split===+el('split').value&&t.rule===el('rule').value);
+ const cases=t.scores[el('k').value][el('order').value].examples;
+ choices('case',Object.keys(captions).filter(x=>cases[x]),v=>captions[v]);
+ const q=cases[el('case').value],first=r.neighbors.findIndex(x=>x.cross);
+ const donorNames=['Borrow','Early','Base',...r.neighbors.map((z,i)=>(z.cross?'Crossing ':'Redundant ')+label(z.pair))];
+ choices('donor',seq(donorNames.length),v=>donorNames[v]);
+ const selector=+el('donor').value,j=selector===0?2+first:selector===1?1:selector===2?0:selector-1;
+ const z=j?r.neighbors[j===1?first:j-2]:null;
+ const base=q.outcomes[0],out=q.outcomes[j],when=out[1],rows=q.rows;
+ const test=seq(16).filter(h=>!rows.includes(h)),used=out[4]>=3;
+ el('recipient').textContent='A and B come from '+r.start.paths[0].pairs.map(label).join(' and ')+'. '+(t.group==='Both'?'Both old groupings fit.':'The target needs another grouping.');
+ el('explain').textContent=when>rows.length?'No signal requested.':('C comes from '+label(z.pair)+' via '+z.arm+', also used by '+z.subscribers.map(v=>'R'+(v+1)).join(', ')+'. '+(when?'Requested after report '+when+'.':'Active from the start.')+' '+(rows.length-when)+' training rows reached the new tables.');
+ el('who').textContent='Selected '+['Demand','Shuffled','Composition','C with F','D with E'][out[4]]+'. '+(used&&z.cross?'Its inputs encode '+z.signals[out[4]-3].map(v=>label(v.pair)).join(' and ')+', up to sign.':'');
+ const loss=word=>test.filter(h=>bit(word,h)!==+t.target[h]).length;
+ el('result').textContent='Test mistakes · '+loss(base[5])+' with Base, '+loss(out[5])+' with this choice.';
+ el('substitution').textContent='Flipping C gives '+loss(out[7])+' mistakes. The learned tables and selection stay fixed.';
+ el('trace').innerHTML=[...rows,...test].map((h,i)=>{
+  const train=i<rows.length,goal=+t.target[h];
+  const guess=word=>'<td class="'+(bit(word,h)!==goal?'wrong':'')+'">'+bit(word,h)+'</td>';
+  const supplied=train?bit(out[2],h):used;
+  return '<tr class="'+(train?(when===i+1?'grant':'practice'):'')+'"><td>'+(train?i+1:'Test')+'</td><td>'+binary(h)+'</td><td>'+binary(r.start.paths[0].keys[h],2)+'</td><td>'+(supplied?z.bits[h]:'—')+'</td><td>'+goal+'</td>'+guess(base[train?0:5])+guess(out[train?0:5])+(train?'<td>—</td>':guess(out[7]))+'<td>'+(train?'—':bit(out[6],h)?'Yes':'No')+'</td></tr>';
+ }).join('');
+}
+document.addEventListener('input',()=>{aggregate();example()});
+aggregate();example();
+</script>
+</body>
+</html>

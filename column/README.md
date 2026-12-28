@@ -1,6 +1,6 @@
 # column
 
-**Current · 2026-12-28** · [c/00098](00098-reopen-practice/README.md) · Complete. Two additional neighbor reports localized all 140 changed rules, leaving 756 unchanged cells frozen. With opposite changes direct reports made 153 false starts and 9,214 test errors.
+**Current · 2026-12-28** · [c/00099](00099-borrowed-pair/README.md) · Complete. Borrowing a neighboring bit when every route conflicted reduced error from 35.02% to 24.46% on missing groupings. Random borrowing reached 29.49%. Asking from the start reached 8.85%.
 Self-organizing competitive categorization cell — a cortical minicolumn model.
 
 ## What
@@ -339,6 +339,7 @@ Pure CPU, PyTorch. ~5,000 steps/s for instantaneous and streaming.
 | [00096](00096-unfamiliar-messages/README.md) | Can the signals tell us which connections to add? | Complete · Novel signals recovered the supplied wiring on 560/560 independent streams, with 11.40% transfer error versus 13.64% at random. One-bit walks missed the primary test at 404/560. |
 | [00097](00097-distracting-wires/README.md) | Can a reader find useful connections among distracting wires? | Complete · Disjoint derivations matched supplied wiring at 11.40% error against 15.46% with matched old-answer validation and 17.16% at random. Walks missed the 90% target. |
 | [00098](00098-reopen-practice/README.md) | Can a frozen learner reopen only where a hidden rule changed? | Complete · All 140 changed cells recovered. All 756 unaffected cells stayed frozen. The gain required opposite changes. Three simultaneous errors could still implicate an innocent cell. |
+| [00099](00099-borrowed-pair/README.md) | Can a contradiction tell a reader when to borrow a message? | Complete · Borrow changed no forecast on 944 representable tasks. On 208 missing tasks it beat random borrowing but trailed early access. The supplied wiring used a parity prior. |
 
 ## Repository structure
 

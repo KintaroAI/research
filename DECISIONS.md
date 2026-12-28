@@ -921,3 +921,11 @@ found no benefit for one change per cycle. With two opposite
 changes, checking two other reports prevented 153 false starts.
 Test whether a saved rule can return on evidence, and charge
 for the reports. Three simultaneous errors remain ambiguous.
+
+## Separate the benefit of an extra signal from the cost of waiting
+
+**28 December 2026.** [C99](column/00099-borrowed-pair/README.md)
+borrowed one bit after all routes contradicted practice. Early
+access was stronger. Random borrowing and a redundant bit also
+helped, but less. Keep both controls. A useful next step is
+learning to identify crossing signals without supplied addresses.
