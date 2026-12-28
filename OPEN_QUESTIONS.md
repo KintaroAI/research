@@ -105,9 +105,14 @@ rhythmic data. On fair data only current activity still helped
 against pooled association, missing the planned pair count.
 [C66](column/00066-single-partner/README.md)
 removed all copies at the start. One partner vote still helped,
-but only 10/32 lists kept both inputs. Can the learner reopen
-links to recover the missed pairs at two calls per scene, while
-storing fewer than the unrestricted bank of 276 pairs?
+but only 10/32 lists kept both inputs.
+
+**Answered for stationary XOR on 28 December.** [C68](column/00068-reopen-links/README.md)
+recovered 26 of 28 initial omissions with six pairs after discovery.
+All three final failures once had the correct leader. Can a cell
+protect a locally consistent leader while remaining able to adapt
+when the required pair changes? Can we avoid storing all 276 pairs
+even at the start?
 
 [Learned connections protocol](REUSABLE_PREDICTORS.md#3-learned-connections)
 

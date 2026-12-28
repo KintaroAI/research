@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>C68 · Reopening XOR connections</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f1f3ee;color:#19383c;font:15px/1.45 system-ui,sans-serif}
+main{max-width:1100px;margin:auto;padding:22px}
+header{padding:14px 0}header small{letter-spacing:2px;color:#116553}
+small,label{font-size:12px;font-weight:650;color:#405e60}
+h1{font:normal clamp(31px,5vw,48px)/1.12 Georgia,serif;letter-spacing:-.025em;margin:7px 0 9px}
+h2{font-size:19px;margin:0 0 10px}p{color:#405a60;font-size:14px;max-width:85ch;margin:6px 0}
+section,article{background:white;border:1px solid #d4dfda;border-radius:12px;padding:18px}
+section,.grid{margin-bottom:14px}
+.grid,.controls{display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.controls{grid-template-columns:repeat(3,minmax(0,1fr))}
+select{display:block;width:100%;border:1px solid #bdd1ca;border-radius:6px;background:#fff;color:inherit;font-size:15px;padding:8px 5px}
+.time{display:flex;gap:12px;align-items:center;margin-top:12px}
+.time strong{white-space:nowrap}input{width:100%;accent-color:#0f6c61}
+button{background:#e4eeea;border-radius:6px;border:0;padding:7px 12px;font-size:15px;color:inherit;cursor:pointer}
+.chip{display:inline-block;background:#e5ebe8;margin:3px 2px;padding:3px 7px;border-radius:4px}
+.good,.picked{color:#0c5f4c;background:#d8f2e7}.bad{color:#94330a;background:#fde6d7}
+.chip,table,button{font-variant-numeric:tabular-nums}.scroll{overflow:auto}
+table{width:100%;border-collapse:collapse}td,th{padding:6px 7px;text-align:right;white-space:nowrap;border-top:1px solid #dce5e1}
+th{font-size:12px;color:#45605f}td:first-child,th:first-child{text-align:left}
+article table{font-size:13px}article td,article th{padding:6px 5px}
+.hint{font-size:13px}.stages{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:13px 0 9px}
+.stages button[aria-pressed=true]{background:#116553;color:white}
+@media(max-width:760px){main{padding:10px}section,article{padding:11px}.grid{grid-template-columns:1fr}
+.controls{grid-template-columns:1fr 1fr}.controls label:last-child{grid-column:1/-1}.time{gap:6px}td,th{padding:6px 4px}button{padding:6px}.stages{grid-template-columns:repeat(2,1fr)}}
+</style>
+<main>
+<header><small>C68 · LEARNED CONNECTIONS</small>
+<h1>Reopening XOR connections</h1>
+<p>Four sender slots leave six possible pairs. If a receiver misses a useful input, can it find that sender later and learn to use the pair? Compare decisions on the same scenes.</p></header>
+<section>
+<div class="controls">
+<label>Seed<select id="seed"></select></label>
+<label>Receiver<select id="receiver"></select></label>
+<label>Compare Cumulative with<select id="policy"></select></label>
+</div>
+<div class="stages" id="stages"></div>
+<div class="time"><strong id="position"></strong><button id="prev" aria-label="Previous scene">−</button><input id="scene" aria-label="Live scene" type="range" min="129" max="640" value="385"><button id="next" aria-label="Next scene">+</button></div>
+<div id="truth"></div>
+<p class="hint">The true senders are highlighted. Each guess uses only votes available before feedback. A dot means no majority and predicts zero.</p>
+</section>
+<div class="grid"><article id="left"></article><article id="right"></article></div>
+<section>
+<h2>Decisions across all eight receivers</h2>
+<p id="when"></p>
+<div class="scroll">
+<table><thead><tr><th>Method</th><th>Both kept</th><th>Exact now</th><th>Exact at end</th><th>Test before</th><th>Test after</th><th>Live</th><th>Test at end</th></tr></thead>
+<tbody id="totals"></tbody></table></div>
+<p class="hint">Exact means the original pair leads with all four XOR votes correct. Each test uses the same 2,048 fresh fair answers with no updates. Live counts errors on the next 1,024 training answers across eight receivers. End means after the interval and before any further revision.</p>
+</section>
+<p class="hint">Cumulative uses all examples so far. Window uses only the last 128. Raw switches to pooled scores after the initial list. Permanent keeps the initial list. Open keeps all 276 pairs. All methods check two pairs per receiver per scene.</p>
+</main>
+<script>
+const data=__DATA__;
+const pairs=__PAIRS__;
+const el=id=>document.getElementById(id)
+const dates=[128,256,384,512], arms=Object.keys(data['6801'].methods)
+for(const s of [6801,6802,6501,6502,6601,6602])el('seed').add(new Option(s))
+for(let n=1;n<=8;n++)el('receiver').add(new Option(n))
+for(const arm of arms.slice(1))el('policy').add(new Option(arm))
+for(const n of dates){
+ const b=document.createElement('button')
+ b.textContent=(n+1)+'–'+(n+128)
+ b.onclick=()=>{el('scene').value=n+1;update()}
+ el('stages').append(b)
+}
+const chip=(text,cls='')=>'<span class="chip '+cls+'">'+text+'</span>'
+const cells=a=>a.map(v=>'<td>'+v+'</td>').join('')
+const end=n=>n===512?'640':(n+128)+'-before'
+function update(){
+ const seed=el('seed').value,j=+el('receiver').value-1,other=el('policy').value
+ const t=+el('scene').value-129,w=Math.floor(t/128),n=dates[w],r=data[seed]
+ const truth=[r.layout[j],r.layout[(j+1)%8]],x=r.rows[t],target=+x[24+j]
+ const tag=i=>chip('S'+(i+1)+' = '+x[i],truth.includes(i)?'good':'')
+ el('position').textContent='Scene '+(t+129)
+ el('truth').innerHTML=truth.map(tag).join(' XOR ')+' → '+chip('Answer '+target)
+ Array.from(el('stages').children).forEach((b,i)=>b.setAttribute('aria-pressed',i===w))
+ function panel(arm){
+   const method=r.methods[arm], [idx,table]=method.trace[j][t], [a,b]=pairs[idx]
+   const at=2*x[a]+Number(x[b]), predicted=+(table[at]==='1')
+   const links=method.links[w][j], item=r.report[arm].receivers[j]
+   const timeline=dates.map((d,i)=>{
+     const u=item.access[i]
+     return '<tr class="'+(i===w?'picked':'')+'">'+cells([d,u.available?'Yes':'No',u.first_check??'—',u.stable??'—',item.errors[i+1],item.frozen[end(d)]])+'</tr>'
+   }).join('')
+   return '<h2>'+arm+'</h2><div>'+tag(a)+tag(b)+' → '+chip('Guess '+predicted,predicted===target?'good':'bad')+'</div>'+
+    '<p>Votes for 00, 01, 10, 11 &nbsp;'+[...table].map((v,i)=>chip(v==='.'?'·':v,i===at?'good':'')).join('')+'</p>'+
+    '<small>Senders after scene '+n+'</small><p>'+(links.length===24?'All 24':links.map(i=>chip('S'+(i+1),truth.includes(i)?'good':'')).join(''))+'</p>'+
+    '<div class="scroll"><table><thead><tr><th>After</th><th>Both</th><th>Check</th><th>Stable</th><th>Live</th><th>Test</th></tr></thead><tbody>'+timeline+'</tbody></table></div>'+
+    '<p class="hint">Check counts scenes to the first call to the true pair. Stable counts updates until its exact rule leads through the interval’s end. A dash means never. Live and test count errors out of 128 and 256.</p>'
+ }
+ el('left').innerHTML=panel('Cumulative')
+ el('right').innerHTML=panel(other)
+ el('when').textContent='Revision after scene '+n+' and practice through '+(n+128)+'.'
+ el('totals').innerHTML=arms.map(k=>{
+   const s=r.report[k], g=key=>s.receivers.filter(v=>v.access[w][key]).length
+   const values=[k,g('available'),g('immediate'),g('end'),s.frozen[n+'-before'].errors,s.frozen[n+'-after'].errors,s.blocks[w+1].errors,s.frozen[end(n)].errors]
+   return '<tr class="'+(k==='Cumulative'||k===other?'picked':'')+'">'+cells(values)+'</tr>'
+ }).join('')
+}
+for(const s of document.querySelectorAll('input,select'))s.oninput=update
+el('prev').onclick=()=>{el('scene').stepDown();update()}
+el('next').onclick=()=>{el('scene').stepUp();update()}
+update()
+</script></html>

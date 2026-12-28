@@ -184,7 +184,8 @@ Current activity kept ten. A partner voting on the current scene
 can itself make the input useful within groups. With independent
 inputs from the first scene, one partner vote still helped [C66].
 The mean weaker operand scored 4.159 versus 5.431 for the third
-strongest distractor. Irrevocable shortlists often missed it.
+strongest distractor. Irrevocable shortlists often missed it. Revising on
+the cumulative counts recovered 26 of 28 initial omissions [C68].
 
 ### Rejecting links explained by shared activity
 
@@ -234,6 +235,8 @@ from the start, grouping on the current majority of the other
 six per seed on all four draws. The expected operand score 5.382
 is close to the observed third strongest distractor's 5.431.
 A useful signal can still be too weak for a permanent cutoff.
+Update the ranking on all observations and let useful inputs
+return [C68]. A 128-step window regressed on independent XOR.
 
 ### Map quality and drift checks
 
@@ -701,6 +704,18 @@ Keeping 276 pairs eligible at two calls made 528 final errors
 versus 2,788 with six pairs and 3,740 with pooled ranking per
 8,192 answers. Open needed more CPU and memory. Use it as the
 quality reference for learning which connections to reopen.
+
+**Revise a short list with accumulating evidence** [C68]. After the
+first 128 observations, rerank four senders at 256, 384 and 512 using
+all observations. Retain votes only for surviving pairs. All 32
+admissions of the target pair led to a correct XOR leader in 5–24
+steps. Across six layouts the final test saw 373 errors per 12,288
+versus 3,540 for permanent wiring, 4,500 for a recent window and
+924 for all pairs. Calls matched and all started at 276 pairs. After
+128 only six pairs remained in restricted methods. Sender work
+quadrupled relative to C66. All three final failures previously had
+a correct leader. Measure both gains and evictions at every revision.
+[Trace each change](/home/user/data/research/column/exp_00068/001_reopen/comparison.html).
 
 **Compare recent and lifetime access** [C64]. At two checks per
 scene, try the challenger waiting longest instead of the least
@@ -2253,14 +2268,14 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-28 the toolbox links all **694 numbered reports**. The 149 recent records include replications,
+As of 2026-12-28 the toolbox links all **695 numbered reports**. The 150 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
 | Series | Reports | December 27–28 additions | Numbering |
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
-| Columns | 67 | [C17]–[C67] | Includes the earlier [C1]–[C16] baselines |
+| Columns | 68 | [C17]–[C68] | Includes the earlier [C1]–[C16] baselines |
 | LLM fundamentals | 109 | [F22]–[F108] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 484 | [V482]–[V485] | Skips 00048 |
 
@@ -2372,6 +2387,7 @@ Run `./research check` after editing.
 [C65]: column/00065-parity-links/README.md
 [C66]: column/00066-single-partner/README.md
 [C67]: column/00067-demoted-pairs/README.md
+[C68]: column/00068-reopen-links/README.md
 
 [F1]: llm-fundamentals/00001-karpathy-gpt-local/README.md
 [F2]: llm-fundamentals/00002-llama2c-shakespeare/README.md

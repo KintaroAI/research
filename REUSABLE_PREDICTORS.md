@@ -23,15 +23,12 @@ switching when all pairs lose priority did not track lost leaders.
 Keep Count as reference and pause this comparison.
 [Compare schedules](/home/user/data/research/column/exp_00067/001_demoted_pairs/comparison.html).
 
-[C65](column/00065-parity-links/README.md) recovered
-all 16 XOR pairs under alternating input rates by grouping on
-the previous scene. Fair training erased that advantage.
-[C66](column/00066-single-partner/README.md) gave each
-partner one vote. Current grouping beat pooled scores but kept
-only 10/32 input pairs. Open made 528 final errors versus
-2,788 at equal pair calls. Test reopening links while storing
-fewer than 276 pairs.
-[Inspect XOR predictions](/home/user/data/research/column/exp_00065/001_parity/comparison.html).
+[C68](column/00068-reopen-links/README.md) revised
+four inputs using cumulative evidence and solved 45/48 independent
+XORs at two checks per scene. Final errors fell to 373 versus 3,540
+with fixed lists and 924 with all pairs. All three failures once had
+a correct leader. Test local protection and its cost when rules change.
+[Inspect a revision](/home/user/data/research/column/exp_00068/001_reopen/comparison.html).
 
 [Shakespeare parent messages](DECISIONS.md#pause-shakespeare-parent-messages)
 remain paused.
@@ -213,6 +210,9 @@ a previous scene can reveal XOR inputs if the regime persists.
 [C66](column/00066-single-partner/README.md) removed the
 rhythm and all copies. Open won against the permanent shortlist
 at two pair checks, with higher memory and CPU cost.
+[C68](column/00068-reopen-links/README.md) beat both
+by revising the shortlist using all observations. The initial
+peak of 276 pairs remained.
 
 Use the simpler **Reserve** rule from [C31](column/00031-repeated-patches/README.md). A leader and a
 rotating challenger preserve slow votes but react quickly to contradictions. Add the background comparison

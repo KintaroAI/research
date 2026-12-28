@@ -568,3 +568,12 @@ found a local switch stayed on after past noise and failed to
 respond immediately to any of 67 losses. Wait still had the best
 pooled result after long noise. Keep Count as the reference and
 focus on access to the right inputs.
+
+## Prefer cumulative rewiring on stationary independent XOR
+
+**28 December 2026.** [C68](column/00068-reopen-links/README.md)
+revises the C66 recommendation. Retaining six pairs after discovery
+beat both permanent and unrestricted competition on both cohorts
+at two calls per scene. Costs include a full initial bank and sender
+counts through 512. Test protecting a leader against eviction and
+check whether that delays adaptation on a changed rule.
