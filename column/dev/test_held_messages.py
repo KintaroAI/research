@@ -57,6 +57,22 @@ class Held(unittest.TestCase):
         leaders[0][1] = '011.'
         self.assertEqual(run.paths('Ambiguous', rec, details, ORDER, [True]*8)[0], 'unresolved')
 
+    def test_swap_replay_reads_seed_level_positions(self):
+        # Leader reads slot 0, a Raw ring position but a Learned distractor.
+        for arm in ['Raw', 'Learned']:
+            signal = arm == 'Raw'
+            stats = dict(conflicts=512, original=512, donor=512*signal, joint=512*signal,
+                         flips=512*signal, same_flips=0, all_donor=512*signal, noise_flips=512*(not signal))
+            votes = dict(normal=['0'*8]*512, swap=[str(int(signal))*8]*512,
+                         noise=[str(int(not signal))*8]*512)
+            samples = dict(recipient={arm: [[0]*32]*512}, donor={arm: [[1]*32]*512})
+            rec = dict(end=dict(leaders=[[0, '0011', False, 0]]*8))
+            task = dict(records={arm: rec}, swaps={arm: votes})
+            e = dict(layout=ORDER, mapping=SLOTS, tasks=dict(Unique=task))
+            result = dict(receivers=[dict(swaps=stats, test=0)]*8,
+                          swaps={k: 8*v for k, v in stats.items()})
+            verify.audit_swaps(e, 'Unique', arm, samples, result)
+
     def test_accept_practice_aliases_and_reject_overstated_transfer(self):
         stats = {}
         margins = {}

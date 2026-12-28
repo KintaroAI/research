@@ -172,6 +172,12 @@ def checks(stats, margins, exact, split):
                 criteria=limits, passed=sufficient and valid and all(all(v.values()) for v in limits.values()))
 
 
+def audit_swaps(e, split, arm, samples, stats):
+    """C74 used per-case layouts. Here the two splits share one seed's positions."""
+    block = dict(e['tasks'][split], layout=e['layout'], mapping=e['mapping'])
+    prev.swaps(arm, block, samples, stats)
+
+
 def audit_task(e, split, samples, summary, costs, exact):
     stats, contrasts = summary['stats'], summary['comparisons']
     item = e['tasks'][split]
@@ -181,7 +187,7 @@ def audit_task(e, split, samples, summary, costs, exact):
         rec, s = item['records'][arm], stats[arm]
         late, final = prev.recount(rec, arm, samples, e['upper'], s, costs[arm],
                                    e['mapping'] if arm in SIGNAL else None)
-        prev.swaps(arm, item, samples, s)
+        audit_swaps(e, split, arm, samples, s)
         rows = samples['seen'][arm]
         leaders = rec['end']['leaders']
         seen = []
