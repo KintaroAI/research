@@ -26,8 +26,9 @@ def observe(detector, loss):
 
 
 def run(prior, out, seed, arm, source):
-    torch.set_num_threads(1)
     job.te.configure()
+    torch.set_num_threads(1)
+    assert torch.get_num_threads() == 1
     initial = job.load(prior/seed/KEY/'Single'/'00000.pt')
     learner = job.restore(initial, 1)
     del initial
