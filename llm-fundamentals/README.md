@@ -298,7 +298,7 @@ pip install torch numpy
 | [00123-notice-style](./00123-notice-style/) | Planned | Test two signals for promoting a temporary copy during natural practice. |
 | [00124-private-style](./00124-private-style/) | Planned | How many private weights support different writing styles at fixed assignments? |
 | [00125-rolling-loss](./00125-rolling-loss/) | Planned | Compare continuous loss checks against block boundaries during natural practice. |
-| [00126-choose-style](./00126-choose-style/) | Planned | Compare six private groups when both readers can win each update. |
+| [00126-choose-style](./00126-choose-style/) | Under review | Three private groups passed. Feedforward plus embeddings and final norm was smallest, with 17.6% fewer inference weights and 29.4% less training storage. |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 
