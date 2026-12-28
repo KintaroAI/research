@@ -59,17 +59,18 @@ class Slot:
         return cls(bin(code)[3:].replace('0','A').replace('1','B'), *values)
 
 
-def offer(skills, rule, state, seed, trial, path):
+def offer(skills, rule, state, seed, trial, path, *, interval=BLOCK, replacements=None):
     """Before feedback, propose from the current action string. No slot history in scratch."""
     slots = [Slot.unpack(b) for b in state]
     capacity = 22 if rule == 'Full' else WIDTH
-    opening = (trial-1) % BLOCK == 0
+    index, offset = divmod(trial-1, interval)
+    opening = offset == 0 and (replacements is None or index <= replacements)
     replace = None
     if opening and trial > 1:
         if rule == 'Merit':
             replace = max(range(WIDTH), key=lambda j: slots[j].rank())
         if rule == 'Clock':
-            replace = ((trial-1)//BLOCK - 1) % WIDTH
+            replace = (index - 1) % WIDTH
     costs = Counter()
     order = list(WINDOWS)
     if opening:
@@ -122,19 +123,22 @@ def inspect(state):
                 slots=[[s.word, s.n, s.y, s.x, s.xx, s.xy, s.score()] for s in slots])
 
 
-def learn(skills, rule, seed, paths, hits):
+def learn(skills, rule, seed, paths, hits, *, interval=BLOCK, replacements=None, record_every=BLOCK):
+    if interval <= 0 or record_every <= 0 or interval % record_every:
+        raise ValueError('Record each replacement interval at least once, with aligned boundaries')
     state, costs, blocks = (), Counter(), []
     for t, path in enumerate(paths, 1):
-        slots, counts, charges = offer(skills, rule, state, seed, t, path)
+        slots, counts, charges = offer(skills, rule, state, seed, t, path,
+                                       interval=interval, replacements=replacements)
         costs.update(charges)
         state = update(slots, counts, hits[t-1])
-        if t % BLOCK == 0:
+        if t % record_every == 0:
             blocks.append(inspect(state))
         del slots, counts, charges
     return dict(costs=dict(costs), blocks=blocks, payload=sum(map(len, state)))
 
 
-def evaluate_history(row, cue, rule, rec):
+def evaluate_history(row, cue, rule, rec, *, record_every=BLOCK):
     """External scorer only. All checkpoints are frozen before any answer is read."""
     skills, tiles, buttons = row['skills'], row['tiles'], row['buttons']
     target = cue['target']
@@ -143,9 +147,9 @@ def evaluate_history(row, cue, rule, rec):
     snapshots = {}
     presence = [any(key(s[0]) == wanted for s in b['slots']) for b in rec['blocks']]
     chiefs = [key(b['winner']) for b in rec['blocks']]
-    entries = [1+i*BLOCK for i, yes in enumerate(presence)
+    entries = [1+i*record_every for i, yes in enumerate(presence)
                if yes and (i == 0 or not presence[i-1])]
-    exits = [1+i*BLOCK for i, yes in enumerate(presence)
+    exits = [1+i*record_every for i, yes in enumerate(presence)
              if not yes and i and presence[i-1]]
     if rule == 'Full':
         # Audit only. Full admits at any time, limited arms only at block starts.
@@ -153,7 +157,7 @@ def evaluate_history(row, cue, rule, rec):
                         if any(key(path[i:j]) == wanted for i, j in WINDOWS))]
         assert not exits
     for t in CUTS:
-        block = rec['blocks'][t//BLOCK-1]
+        block = rec['blocks'][t//record_every-1]
         word = block['winner']
         if rule == 'Full':
             reference = cue['snapshots'][str(t)]['Pooled']
@@ -177,7 +181,7 @@ def evaluate_history(row, cue, rule, rec):
         scores['transfer'] = scores['BgC'] + scores['gAC']
         snapshots[str(t)] = dict(word=word, literal=word==target, recovered=key(word)==wanted,
                                  effect=key(word)[1]==wanted[1], ties=block['ties'],
-                                 present=presence[t//BLOCK-1], scores=scores)
+                                 present=presence[t//record_every-1], scores=scores)
         if t == CUTS[-1]:
             rec['tests'] = test
     return dict(snapshots=snapshots, admitted=entries, evicted=exits,

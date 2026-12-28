@@ -496,3 +496,12 @@ incoming stream. Even a shared schedule chosen with future answers
 missed the spelling margin starting from Recent's final probabilities.
 Revisit timing with greater flexibility or a signal specific to
 each visit. Evaluate damage to the new skill alongside recovery.
+
+## Measure what competes with a stored skill
+
+**28 December 2026.** [C60](column/00060-early-admission/README.md)
+found faster admission at the same capacity but little evidence of
+faster useful performance. Keep Merit every 32 trials as the reference.
+Test whether a minimum amount of evidence to win helps, with storage
+and replacement unchanged. Reconsider the interval if the gain extends
+to actual answers on fresh streams.

@@ -103,8 +103,13 @@ removed the list, lengths and start positions. Both methods recovered all four
 groups on each seed with balanced six-action exploration. [C37](column/00037-uneven-exploration/README.md)
 sampled with replacement. Pooled found all groups by 256 trials, Separate
 matched at 640 and lost one by 1,280. [C38](column/00038-limited-memory/README.md)
-retained every correct candidate it admitted in four slots. Can it find
-them sooner by changing the admission schedule at fixed capacity?
+retained every correct candidate it admitted in four slots.
+
+**Partly answered on 28 December.** [C60](column/00060-early-admission/README.md)
+halved the interval at fixed replacement count. The wait fell to
+121 trials from 232. At 640 every target had a slot but two lost
+to short histories. Would requiring 64 observations before a new
+candidate can win improve transfer without delaying useful wins?
 
 [C39](column/00039-recursive-actions/README.md) reused the four C37 maps
 as actions. Both seeds solved all six new cues while raw histories solved

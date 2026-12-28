@@ -18,10 +18,12 @@ caught up and most initial wins turned into shared successes.
 Keep Random for long stationary practice. [Explore the matched
 outcomes](/home/user/data/research/column/exp_00059/001_timing/comparison.html).
 
-**Next cell test** · Move the same number of admissions earlier
-with [four slots](column/00038-limited-memory/README.md). Track
-first entry, subsequent eviction and transfer separately. The
-[weaker-signal test](#3-learned-connections) remains open.
+[C60](column/00060-early-admission/README.md) cut the wait for
+a slot from 232 to 121 trials. All targets had slots at 640 but
+two lost to newer competitors. **Next cell test** · Require
+64 observations before a candidate can win and count missed
+early opportunities. [Inspect the slot histories](/home/user/data/research/column/exp_00060/001_admission/comparison.html).
+The [weaker-signal test](#3-learned-connections) is in progress.
 [Shakespeare parent messages](DECISIONS.md#pause-shakespeare-parent-messages)
 remain paused.
 
@@ -215,6 +217,8 @@ easy to explain. [C37](column/00037-uneven-exploration/README.md)
 retained exact recovery with random sampling but missed the planned early lead.
 [C38](column/00038-limited-memory/README.md) matched full memory at the end
 with four slots but took longer to admit useful operations.
+[C60](column/00060-early-admission/README.md) accelerated
+admission, with a gain at 256 on just one of four streams.
 [C39](column/00039-recursive-actions/README.md) used the unrestricted C37
 winners for a second round of discovery. Both seeds recovered all three
 effects at both lengths. [C40](column/00040-group-boundaries/README.md)

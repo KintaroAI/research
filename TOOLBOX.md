@@ -319,6 +319,14 @@ answers against 384 for cyclic replacement and 768 for fixed slots. Merit never 
 correct candidate, but only found 4/8 by trial 256. One useful candidate waited from trial 1
 to 1,025 to enter. Measure time to admission separately from time to win.
 
+**Change when candidates enter** [C60]. Move the same 39
+replacements to the first 625 trials. Across two C38 and two
+fresh streams mean waiting time fell from 232 to 121 trials.
+At 640 all 16 correct operations had a slot, yet only 14 won.
+Two short histories outscored established candidates on seed 0.
+Only one stream improved on Merit at 256. Both reached 6,144/6,144
+final transfers. Keep the 32-trial interval as the reference.
+
 **Use learned groups as actions** [C39]. Freeze the four maps discovered by C37 and
 run the same discovery rule on six calls. Retaining the boundaries yielded 4,608/4,608
 correct transfers versus 2,688 after expanding the same histories into individual steps.
@@ -2085,7 +2093,7 @@ The [reusable predictors plan](REUSABLE_PREDICTORS.md) sets the order and descri
 4. [Recursive composition](REUSABLE_PREDICTORS.md#4-recursive-composition) tests whether learned operations
    can solve unfamiliar combinations while their weights stay frozen [C6] [C7] [C33]. Selection passed with either
    candidate first [C35]. Discovery passed under balanced and random sampling [C36] [C37].
-   Separate late admission [C38] from poor retention. The grouping controls [C39] [C40] [C41]
+   Separate late admission [C38] from losing the vote while still stored [C60]. The grouping controls [C39] [C40] [C41]
    led to faster discovery with learned cuts [C42]. Hiding the fixed count [C43] and
    varying it at matched lengths [C44] preserved standard transfer. Matching move totals
    [C45] confirmed sensitivity to order. Groupings can differ and still produce the same
@@ -2133,14 +2141,14 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-28 the toolbox links all **686 numbered reports**. The 141 recent records include replications,
+As of 2026-12-28 the toolbox links all **687 numbered reports**. The 142 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
 | Series | Reports | December 27–28 additions | Numbering |
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
-| Columns | 59 | [C17]–[C59] | Includes the earlier [C1]–[C16] baselines |
+| Columns | 60 | [C17]–[C60] | Includes the earlier [C1]–[C16] baselines |
 | LLM fundamentals | 109 | [F22]–[F108] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 484 | [V482]–[V485] | Skips 00048 |
 
@@ -2244,6 +2252,7 @@ Run `./research check` after editing.
 [C57]: column/00057-practice-frequency/README.md
 [C58]: column/00058-live-practice/README.md
 [C59]: column/00059-practice-timing/README.md
+[C60]: column/00060-early-admission/README.md
 
 [F1]: llm-fundamentals/00001-karpathy-gpt-local/README.md
 [F2]: llm-fundamentals/00002-llama2c-shakespeare/README.md

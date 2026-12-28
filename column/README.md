@@ -1,6 +1,6 @@
 # column
 
-**Current · 2026-12-28** · [c/00059](00059-practice-timing/README.md) · Complete. Random caught up after the first 64 steps of guided practice. At 4,096 steps Early trailed by three and four pairs.
+**Current · 2026-12-28** · [c/00060](00060-early-admission/README.md) · Complete. Earlier admission cut the mean wait from 232 to 121 trials. Only one of four streams gained at 256. Early and Merit tied on all 6,144 final transfers.
 Self-organizing competitive categorization cell — a cortical minicolumn model.
 
 ## What
@@ -300,6 +300,7 @@ Pure CPU, PyTorch. ~5,000 steps/s for instantaneous and streaming.
 | [00057](00057-practice-frequency/README.md) | Can correcting for uneven practice save a learned pattern? | Complete · A local correction restored 339 of 607 lost answers and kept 1,574 of 1,652 new pair successes in seed 42 Warmup. Seed 43 Warmup lost five correct pairs. Only Shared passed all network criteria. |
 | [00058](00058-live-practice/README.md) | Do better votes help the cells choose practice? | Complete · Crossed four practice rules and two readouts on seeds 44 and 45. Periodic got 495 and 104 more pairs right than Random at 64 with original votes. Random led by 30 and 44 at 4,096 and had lower Brier throughout those comparisons. |
 | [00059](00059-practice-timing/README.md) | Does an early lead survive a switch to random practice? | Complete · Early led Random by 660 and four correct pairs at 256, trailed by three and four at 4,096. Most early wins became shared successes. Early beat Late on final accuracy. Brier split. |
+| [00060](00060-early-admission/README.md) | Can four slots discover the useful operations sooner? | Complete · With the same 39 replacements Early admitted targets sooner. At 640 it held all 16 and selected 14. Only one of four streams gained at 256. Both schedules solved all 6,144 final transfers. |
 
 ## Repository structure
 
