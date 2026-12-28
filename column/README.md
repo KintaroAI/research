@@ -311,6 +311,7 @@ Pure CPU, PyTorch. ~5,000 steps/s for instantaneous and streaming.
 | [00069](00069-supported-pairs/README.md) | Can local votes prevent the loss of a solved XOR pair? | Planned · Reserve the leading pair if fully supported. Compare unconditional protection, cumulative rank and Open with and without a change of targets. |
 | [00070](00070-rule-reset/README.md) | Which local history delays recovery after an XOR rule changes? | Planned · Reset sender counts, pair votes or both after local contradiction. Compare with longer practice alone. |
 | [00072](00072-six-from-start/README.md) | Can six pair histories suffice from the first scene? | Under review · Six histories with all sender counts and revised lists cut sampled peak storage by over 94%. Both starts solved 128/128 stationary XORs and 118/128 changed XORs with resets. |
+| [00074](00074-frozen-messages/README.md) | Can learned answers become inputs to another layer? | Planned · Freeze eight XOR predictors. Learn which messages to combine, then swap them on fresh scenes. |
 
 ## Repository structure
 
