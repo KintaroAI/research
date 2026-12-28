@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>C55 · When should the cells explore?</title>
+<style>
+:root{--ink:#172f3b;--muted:#4c6370;--line:#d6e1e2;--wash:#edf3f4;--teal:#086c63;
+  --guided:#89c6bb;--random:#f8b452;--focus:#4643ae}
+*{box-sizing:border-box}
+body{margin:auto;max-width:1160px;padding:28px 24px;background:#f5f8f7;color:var(--ink);
+  font:15px/1.45 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{line-height:1.2;letter-spacing:-.03em}
+h1{font-size:clamp(29px,4vw,44px);margin:6px 0}
+h2{font-size:21px}
+h3{font-size:17px}
+p,small,footer,.key,thead{color:var(--muted)}
+small,.key,footer,thead{font-size:13px}
+p{margin-top:6px}
+header{margin:0 3px 18px}
+header p{max-width:87ch;font-size:16px}
+.kicker{font-weight:750;text-transform:uppercase;letter-spacing:.15em;color:var(--teal);font-size:12px}
+main{background:white;border:1px solid var(--line);border-radius:16px}
+section{padding:20px 24px}
+section+section{border-top:1px solid var(--line)}
+.row,.key,.controls,.switch{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+.row{justify-content:space-between}
+.controls,label{font-size:14px;font-weight:600}
+.switch,button,select{border-radius:7px;border:0;background:var(--wash)}
+.switch{padding:3px;gap:2px}
+button,select{font:inherit;font-weight:600;font-size:14px;padding:6px 10px;color:inherit;cursor:pointer}
+select{padding:7px}
+button:hover,select:hover{background:#dce8ea}
+button[aria-pressed=true]{background:var(--ink);color:white}
+button:disabled{opacity:.35;cursor:default}
+:focus-visible{outline:3px solid #306eb8;outline-offset:2px}
+.key{gap:6px 15px}
+.key i,.slot{display:inline-block;position:relative;background:var(--guided);border-radius:2px}
+.key i{vertical-align:middle;width:13px;height:15px;margin:0 5px 2px 0}
+.random{background:var(--random)!important}
+.changed:before{content:'';position:absolute;width:min(65%,6px);aspect-ratio:1;border-radius:50%;
+  top:50%;left:50%;transform:translate(-50%,-50%);background:var(--ink)}
+.key .mark{height:4px;background:var(--focus)}
+#timing{margin:15px 0 12px}
+.track{display:grid;grid-template-columns:86px 1fr 140px;align-items:center;gap:12px;margin:8px 0}
+.strip,.ticks{display:grid;grid-template-columns:repeat(64,minmax(0,1fr));gap:2px}
+.ticks span{justify-self:center}
+.strip{height:30px;padding-bottom:6px;cursor:pointer}
+.ticks{font-size:11px;color:var(--muted);text-align:center;white-space:nowrap}
+.track:first-child{margin-bottom:-5px}
+.slot:nth-child(8n){margin-right:2px}
+.hit:after{content:'';position:absolute;height:4px;left:0;right:0;bottom:-6px;border-radius:1px;background:var(--focus)}
+.slot:hover,.current{outline:2px solid var(--ink);outline-offset:0}
+.stats{display:flex;justify-content:space-around;text-align:center}
+.stats span{flex:1}
+#detail{padding:12px 15px;background:var(--wash);border-radius:9px;gap:8px 20px}
+#detail button{font-size:18px;padding:1px 8px;background:white}
+#detail label{min-width:54px}
+#detail .controls{gap:6px;flex:1 1 265px}
+#readout{flex:2 1 450px;font-size:14px}
+input{flex:1;min-width:55px;accent-color:var(--teal);cursor:pointer}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 34px;margin-top:18px}
+.pair>div>p{font-size:14px;margin:4px 0 6px}
+#forecast h3{display:flex;align-items:center;min-height:33px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:right;padding:6px;border-bottom:1px solid #e4ebec}
+th{font-weight:600}
+th:first-child{text-align:left}
+tbody th{width:1%;padding:3px}
+tbody button{min-width:34px}
+tbody tr:has([aria-pressed=true]){background:#f0f5f6}
+#joint td:first-of-type{font-weight:650}
+#joint .bar{width:35%}
+.bar div{height:9px;border-radius:2px;background:var(--wash)}
+.bar i{display:block;height:100%;background:var(--teal);border-radius:2px}
+#pattern{color:var(--focus)}
+#focus{display:flex;gap:7px;align-items:center}
+#focus select{width:100%}
+#local td:nth-child(5){font-weight:700}
+.minimum{color:#8a4204;background:#fff2dd}
+footer{margin:14px 3px}
+@media(max-width:1120px){
+  #local th,#local td{padding-inline:3px}
+}
+@media(min-width:936px) and (max-width:1030px){
+  #local table,#local thead{font-size:12px}
+}
+@media(max-width:935px){
+  .slot:nth-child(8n){margin-right:0}
+  .pair{grid-template-columns:1fr}
+  #joint .bar{width:48%}
+}
+@media(max-width:690px){
+  body{padding:16px 10px;font-size:14px}
+  section{padding:16px 12px}
+  header p{font-size:14px}
+  .track{grid-template-columns:1fr auto;gap:6px}
+  .track:first-child{display:none}
+  .strip{grid-row:2;grid-column:1/-1;gap:1px}
+  .track button{justify-self:start}
+  .stats{gap:10px;font-size:13px}
+  .stats span{white-space:nowrap}
+  .stats span:first-child:after{content:' random'}
+  .stats span:last-child:after{content:' changed'}
+  #detail{padding:10px}
+  .pair{gap:22px}
+  th,td{padding:6px 3px}
+  #joint .bar{width:25%}
+  .controls{gap:5px}
+  #checkpoints button{padding:6px 9px}
+}
+@media(max-width:510px){
+  table,thead,tbody button{font-size:12px}
+  tbody button{padding:6px 5px;min-width:25px}
+  .bar,.extra{display:none}
+  #checkpoints button{padding:6px 7px}
+  th,td,#local th,#local td{padding:6px 2px}
+}
+@media(max-width:380px){
+  .short{font-size:0}
+  .short::after{content:attr(data-small);font-size:12px}
+  section{padding-inline:8px}
+  tbody button{padding-inline:3px}
+  table{font-size:11px}
+}
+</style>
+<header>
+  <div class="row">
+    <div class="kicker">C55 · Learning cells</div>
+    <div class="controls">Seed <div class="switch" id="seeds" role="group" aria-label="Seed"></div></div>
+  </div>
+  <h1>When should the cells explore?</h1>
+  <p>Two groups of four cells practice on one of eight fresh scenes at each step.
+    Warmup takes the first 16 choices at random. Periodic takes every fourth choice at random.</p>
+</header>
+<noscript>Enable JavaScript to explore the recorded results offline.</noscript>
+<main>
+<section>
+  <div class="row">
+    <h2>64 practice steps</h2>
+    <div class="key">
+      <span><i></i>Guided</span><span><i class="random"></i>Random</span>
+      <span><i class="random changed"></i>Changed scene</span>
+      <span><i class="mark"></i><span id="marked"></span></span>
+    </div>
+  </div>
+  <p>Guided picks the highest mean disagreement, breaking ties by scene order.
+    Random takes the first scene. A dot shows when that differs from the guided choice in the same run.</p>
+  <div id="timing">
+    <div class="track"><small>Policy</small><div id="axis" class="ticks"></div>
+      <small class="stats"><span>Random</span><span>Changed</span></small></div>
+  </div>
+  <div id="detail" class="row">
+    <div class="controls">
+      <label for="step" id="stepLabel"></label>
+      <button id="prev" aria-label="Previous step">←</button>
+      <input type="range" id="step" min="1" max="64" value="16">
+      <button id="next" aria-label="Next step">→</button>
+    </div>
+    <div id="readout" aria-live="polite"></div>
+  </div>
+</section>
+<section>
+  <div class="row">
+    <h2>Frozen test</h2>
+    <div class="controls">Steps <div class="switch" id="checkpoints" role="group" aria-label="Practice steps before test"></div></div>
+  </div>
+  <p id="finding"></p>
+  <div class="pair">
+    <div id="forecast">
+      <h3>Both groups together</h3>
+      <p>4,096 test scenes · Lower Brier is better.</p>
+      <table aria-label="Joint forecasts for 16 classes">
+        <thead><tr><th>Policy</th><th>Brier</th><th class="bar">Brier (axis 0–1)</th><th>Accuracy</th></tr></thead>
+        <tbody id="joint"></tbody>
+      </table>
+    </div>
+    <div>
+      <div class="row">
+        <h3 id="pattern"></h3>
+        <label id="focus">Track <select id="pick" aria-label="Pattern to track"></select></label>
+      </div>
+      <p id="offers"></p>
+      <table aria-label="Practice and test results for the tracked pattern">
+        <thead><tr><th>Policy</th><th class="short" data-small="Rand.">Random</th><th class="short" data-small="Guide">Guided</th><th>Total</th><th>Correct</th><th class="short" data-small="Err.">Errors</th></tr></thead>
+        <tbody id="comparison"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="row"><h2 id="heading"></h2><label>Policy <select id="policy"></select></label></div>
+  <p>Offered counts batches containing the pattern, measured after training. Only selected scenes supplied feedback.
+    Shading marks the lowest practice total in each group. Select a pattern to track it above.</p>
+  <div id="local" class="pair"></div>
+</section>
+</main>
+<footer>Two seeds, each with its own patterns. All policies share the same starting weights, batches and test scenes within a seed.
+  Joint accuracy requires both fields correct. The Brier score sums squared probability errors over 16 classes and averages over scenes.</footer>
+<script>
+'use strict';
+const data=C55_DATA;
+const $=id=>document.getElementById(id);
+const policies=Object.keys(data[0].steps), fields=['Left','Right'];
+const pct=v=>(100*v).toFixed(2)+'%', brier=v=>v.toFixed(5);
+const option=(name,v=name)=>'<option value="'+v+'">'+name+'</option>';
+const button=(name,v=name)=>'<button value="'+v+'">'+name+'</button>';
+let run=data[0], checkpoint=64;
+const policy=()=>$('policy').value;
+const side=()=>Math.floor(+$('pick').value/4), pattern=()=>+$('pick').value%4;
+const classes=name=>run.coverage[name][checkpoint];
+const pressed=(b,on)=>b.setAttribute('aria-pressed',on);
+
+function inspect(){
+  const n=+$('step').value, name=policy(), s=run.steps[name][n-1];
+  $('stepLabel').textContent='Step '+n;
+  $('prev').disabled=n===1;
+  $('next').disabled=n===64;
+  $('readout').innerHTML='<strong>'+name+'</strong> · '+(s.random?'Random':'Guided')+
+    ' chose scene '+(s.chosen+1)+(s.chosen!==s.favorite?' instead of '+(s.favorite+1):
+      s.random?' (also the guided choice)':'')+'. Left '+s.answers[0]+', right '+s.answers[1]+'.'+
+    (s.ties>1?' '+s.ties+' scenes tied for first.':'');
+  for(const track of $('timing').querySelectorAll('[data-policy]')){
+    const active=track.dataset.policy===name;
+    pressed(track.querySelector('button'),active);
+    track.querySelector('.current')?.classList.remove('current');
+    if(active)track.querySelector('.strip').children[n-1].classList.add('current');
+  }
+}
+
+function timeline(){
+  $('marked').textContent=$('pick').selectedOptions[0].textContent+' practiced';
+  for(const track of $('timing').querySelectorAll('[data-policy]')){
+    const steps=run.steps[track.dataset.policy];
+    const random=steps.filter(s=>s.random), changed=random.filter(s=>s.chosen!==s.favorite);
+    track.querySelector('.stats').innerHTML='<span>'+random.length+'</span><span>'+changed.length+'</span>';
+    track.querySelector('.strip').innerHTML=steps.map((s,i)=>{
+      const mode=s.random?' random':'', override=s.chosen!==s.favorite?' changed':'';
+      const hit=s.answers[side()]===pattern()?' hit':'';
+      return '<i class="slot'+mode+override+hit+'" data-step="'+(i+1)+'" title="Step '+(i+1)+
+        ' · '+(s.random?'Random':'Guided')+(override?' changed the scene':'')+
+        ' · Left '+s.answers[0]+' · Right '+s.answers[1]+'"></i>';
+    }).join('');
+  }
+  inspect();
+}
+
+function counts(r){
+  return '<td>'+r.random+'</td><td>'+(r.count-r.random)+'</td><td>'+r.count+
+    '</td><td>'+r.correct+' / '+r.total+'</td><td>'+(r.total-r.correct)+'</td>';
+}
+
+const ranking=policies.slice().sort((a,b)=>data[0].runs[a][64].brier-data[0].runs[b][64].brier);
+const sameOrder=data.every(d=>ranking.every((name,i)=>
+  i===0 || d.runs[ranking[i-1]][64].brier<d.runs[name][64].brier));
+function results(){
+  $('finding').textContent=checkpoint===64&&sameOrder?
+    'Both seeds gave the same order from lowest to highest joint Brier. '+ranking.join(' → ')+'.':
+    'Compare timing at 64 steps. Earlier checkpoints can have different numbers of random choices.';
+  for(const b of $('checkpoints').children)pressed(b,+b.value===checkpoint);
+  $('pattern').textContent=fields[side()]+' pattern '+pattern();
+  const offered=classes(policy())[side()][pattern()].available;
+  $('offers').textContent=checkpoint?'Offered in '+offered+' of '+checkpoint+' practice batches.':'Before the first practice batch.';
+  $('heading').textContent=policy()+' after '+checkpoint+' steps';
+  for(const name of policies){
+    const scores=run.runs[name][checkpoint];
+    const [joint,compare]=['joint','comparison'].map(id=>$(id).rows[policies.indexOf(name)]);
+    for(const row of [joint,compare]){
+      pressed(row.querySelector('button'),name===policy());
+      while(row.cells.length>1)row.deleteCell(-1);
+    }
+    joint.insertAdjacentHTML('beforeend','<td>'+brier(scores.brier)+'</td><td class="bar"><div><i style="width:'+
+      pct(scores.brier)+'"></i></div></td><td>'+pct(scores.accuracy)+'</td>');
+    compare.insertAdjacentHTML('beforeend',counts(classes(name)[side()][pattern()]));
+  }
+  const scores=run.runs[policy()][checkpoint];
+  for(const [j,rows] of classes(policy()).entries()){
+    const panel=$('local').children[j], minimum=Math.min(...rows.map(r=>r.count));
+    panel.querySelector('p').textContent='Brier '+brier(scores.local_brier[j])+' · Accuracy '+pct(scores.local_accuracy[j]);
+    rows.forEach((r,k)=>{
+      const row=panel.querySelector('tbody').rows[k];
+      pressed(row.querySelector('button'),j===side()&&k===pattern());
+      while(row.cells.length>1)row.deleteCell(-1);
+      row.insertAdjacentHTML('beforeend','<td>'+r.available+'</td>'+counts(r)+
+        '<td class="extra">'+pct(r.correct/r.total)+'</td>');
+      row.cells[4].classList.toggle('minimum',r.count===minimum);
+    });
+  }
+}
+
+function update(){
+  for(const b of $('seeds').children)pressed(b,+b.value===run.seed);
+  timeline();
+  results();
+}
+function choose(name){
+  $('policy').value=name;
+  inspect();
+  results();
+}
+$('seeds').innerHTML=data.map(d=>button(d.seed)).join('');
+for(const [i,b] of [...$('seeds').children].entries())b.onclick=()=>{run=data[i];update()};
+$('policy').innerHTML=policies.map(name=>option(name)).join('');
+$('policy').value='Warmup';
+$('policy').onchange=()=>choose(policy());
+$('pick').innerHTML=fields.map((field,j)=>[0,1,2,3].map(k=>option(field+' '+k,j*4+k)).join('')).join('');
+$('pick').value=4;
+$('pick').onchange=update;
+$('step').oninput=inspect;
+$('prev').onclick=()=>{$('step').stepDown();inspect()};
+$('next').onclick=()=>{$('step').stepUp();inspect()};
+$('axis').innerHTML=[1,8,16,24,32,40,48,56,64].map(n=>'<span style="grid-column:'+n+'">'+n+'</span>').join('');
+$('checkpoints').innerHTML=Object.keys(run.runs.Random).map(n=>button(n)).join('');
+for(const b of $('checkpoints').children)b.onclick=()=>{checkpoint=+b.value;results()};
+for(const name of policies){
+  $('timing').insertAdjacentHTML('beforeend','<div class="track" data-policy="'+name+'">'+button(name)+
+    '<div class="strip"></div><div class="stats"></div></div>');
+  const track=$('timing').lastElementChild;
+  track.querySelector('button').onclick=()=>choose(name);
+  track.querySelector('.strip').onclick=e=>{
+    if(e.target.dataset.step){$('step').value=e.target.dataset.step;choose(name)}
+  };
+  for(const id of ['joint','comparison']){
+    const row=$(id).insertRow();
+    row.innerHTML='<th scope="row">'+button(name)+'</th>';
+    row.querySelector('button').onclick=()=>choose(name);
+  }
+}
+for(const [j,field] of fields.entries()){
+  $('local').insertAdjacentHTML('beforeend','<div><h3>'+field+' group</h3><p></p><table aria-label="'+field+
+    ' patterns"><thead><tr><th>ID</th>'+
+    '<th class="short" data-small="Off.">Offered</th>'+
+    '<th class="short" data-small="Rand.">Random</th><th class="short" data-small="Guide">Guided</th><th>Total</th>'+
+    '<th>Correct</th><th class="short" data-small="Err.">Errors</th><th class="extra">Accuracy</th></tr></thead><tbody></tbody></table></div>');
+  for(const k of [0,1,2,3]){
+    const row=$('local').lastElementChild.querySelector('tbody').insertRow();
+    row.innerHTML='<th scope="row">'+button(k)+'</th>';
+    const b=row.querySelector('button');
+    b.setAttribute('aria-label','Track '+field+' pattern '+k);
+    b.onclick=()=>{$('pick').value=4*j+k;update()};
+  }
+}
+update();
+</script>
+</html>
