@@ -1104,6 +1104,19 @@ calls without changing the primary choices. Walks reached
 802/1,120. Distractors lacked their own second grouping.
 [Flip only the distracting wires](/home/user/data/research/column/exp_00097/001_distracting_wires/comparison.html).
 
+**Ask whose task the signal solves** [C102]. With four
+rival wires and two valid groupings for both tasks, require
+two disjoint derivations and reconstruction of our own answer.
+With 32 independent observations, 960/960 recovered versus
+457/960 using derivations alone. At matched cost held error
+fell from 11.51% to 6.67%. Dropping validation would save
+25,088 calls. Across all readers abstaining on ambiguous
+choices removed 256 wrong additions but raised error from
+11.25% to 11.40%. On slow walks, 819 correct and 53 wrong
+pairs survived. Only the former had witnesses with four
+different observed histories. That was discovered afterward.
+[Explore two competing circuits](/home/user/data/research/column/exp_00102/001_rival_messages/comparison.html).
+
 **Ask where plausible explanations disagree** [C94]. Count
 every minimum-error combination of a route and its four-entry
 readout. Choose the offer with the largest minority among their
@@ -2838,14 +2851,14 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-28 the toolbox links all **740 numbered reports**. The 195 recent records include replications,
+As of 2026-12-28 the toolbox links all **741 numbered reports**. The 196 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
 | Series | Reports | December 27–28 additions | Numbering |
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
-| Columns | 101 | [C17]–[C101] | Includes the earlier [C1]–[C16] baselines |
+| Columns | 102 | [C17]–[C102] | Includes the earlier [C1]–[C16] baselines |
 | LLM fundamentals | 121 | [F22]–[F120] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 484 | [V482]–[V485] | Skips 00048 |
 
@@ -2991,6 +3004,7 @@ Run `./research check` after editing.
 [C99]: column/00099-borrowed-pair/README.md
 [C100]: column/00100-rule-return/README.md
 [C101]: column/00101-unique-rule/README.md
+[C102]: column/00102-rival-messages/README.md
 
 [F1]: llm-fundamentals/00001-karpathy-gpt-local/README.md
 [F2]: llm-fundamentals/00002-llama2c-shakespeare/README.md

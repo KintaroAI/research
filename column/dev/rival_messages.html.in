@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>C102 · Two ways to be wrong</title>
+<style>
+:root{--ink:#142d3a;--muted:#45616a;--blue:#096485;--warm:#9b4418;--rule:#d8e3e5;--pale:#eaf4f6;--paper:#f7f9f7}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.52 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1050px;margin:auto;padding:30px 28px 60px}header{border-bottom:2px solid var(--ink);margin-bottom:22px}
+h1,h2,.score{font-family:Georgia,serif;font-weight:500;letter-spacing:-.03em;line-height:1.1}
+h1{font-size:clamp(34px,5.5vw,63px);margin:.28em 0}h2{font-size:clamp(24px,4vw,32px);margin:0 0 12px}
+h3,.eyebrow,label{font-size:.78rem;letter-spacing:.06em;font-weight:700;text-transform:uppercase;color:var(--muted)}
+.eyebrow{color:var(--blue)}p{max-width:76ch;margin:10px 0 18px}.note{font-size:.89rem;color:var(--muted)}
+section{background:white;padding:22px;border:1px solid var(--rule);border-radius:10px;margin:18px 0}
+.filters,.metrics,.cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.metrics{padding:20px 0}.cols{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.score{font-size:clamp(27px,4.6vw,40px);color:var(--blue);margin-bottom:3px}
+.metrics span{font-size:14px;color:var(--muted)}
+select,button{font:normal 1rem system-ui;color:var(--ink);background:#fff;border:1px solid #98afb8;border-radius:6px;min-height:43px;padding:6px 8px}
+select{display:block;width:100%;margin-top:6px}button{cursor:pointer;font-weight:600;color:var(--blue);margin:2px 6px 8px 0}
+select:hover,button:hover{background:var(--pale)}:focus-visible{outline:3px solid #167c98;outline-offset:2px}
+table{width:100%;font-size:14px;border-collapse:collapse;text-align:right}
+thead{color:var(--muted)}th,td{padding:8px 4px;border-bottom:1px solid var(--rule)}td:first-child,th:first-child{text-align:left}
+tr.focus{background:var(--pale);font-weight:650}tr.off{color:var(--muted)}
+#decision{background:var(--pale);padding:12px 16px;border-left:4px solid var(--blue);margin:6px 0 0}
+#decision[data-ok="no"]{background:#fbf2e8;border-color:var(--warm)}
+.bars{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+.bar{height:10px;display:flex;background:#edf0ed;border-radius:2px;overflow:hidden;margin:6px 0}
+.good{background:var(--blue)}.bad{background:var(--warm)}.bars small{font-size:12px}
+details{margin-top:18px}summary{color:var(--blue);font-weight:600;cursor:pointer}
+#outcome{font:500 clamp(20px,4vw,27px)/1.22 Georgia,serif;margin:18px 0 5px}
+.rival{color:var(--warm)}.ours{color:var(--blue)}#routes{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0}
+.path{background:var(--paper);padding:7px 10px;border:1px solid var(--rule);border-radius:4px;font-weight:600}
+#variants td{font-family:ui-monospace,monospace}
+#variants td:first-child{color:var(--warm)}
+#variants td:last-child{color:var(--blue)}#variants th{text-align:center}#variants th:first-child{text-align:left}
+#variants td:not(:first-child){text-align:center}#variants th,#variants td{padding:4px}
+#vary{max-width:190px}footer{font-size:.86rem;color:var(--muted);margin:16px 0}
+@media(max-width:820px){.cols{grid-template-columns:1fr}.filters,.metrics{grid-template-columns:1fr 1fr}.bars{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:530px){main{padding:18px 12px}section{padding:14px 10px}.filters{gap:10px}table{font-size:12px}th,td{padding:7px 2px}
+select{padding:5px 3px;font-size:.89rem}.filters label{min-width:0}h3{margin:8px 0}.metrics span{font-size:13px}button{font-size:.87rem}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="eyebrow">Columns &nbsp; / &nbsp; C102 &nbsp; / &nbsp; 28 December 2026</div>
+<h1>Two ways to be wrong</h1>
+<p>Eight unlabeled wires carry messages from two tasks. Both tasks can produce convincing new signals in two ways. Can a reader find the signals that belong to its own task by checking the answer it already knows?</p>
+</header>
+<div class="filters">
+<label>Readers<select id="scope"><option value="duals">Two rivals · 30</option><option value="all">All 48</option></select></label>
+<label>Scenes<select id="kind"><option>Independent</option><option>Walk</option></select></label>
+<label>Draws<select id="group"><option value="reused">C97 · 0–15</option><option value="fresh">Fresh · 32–47</option></select></label>
+<label>Observe<select id="window"></select></label>
+</div>
+<section>
+<h2 id="testname"></h2>
+<div id="definition"></div>
+<div class="metrics" id="metrics"></div>
+<div id="decision"></div>
+<div class="cols">
+<div><h3>Equal additions and search</h3>
+<table id="matched"><thead><tr><th>Rule</th><th>Held</th><th>Live</th><th>Missing</th></tr></thead><tbody></tbody></table>
+<p class="note" id="opportunities"></p></div>
+<div><h3>Each rule chooses when to add</h3>
+<table id="rules"><thead><tr><th>Rule</th><th>Added</th><th>Right</th><th>Held</th><th>Varies</th></tr></thead><tbody></tbody></table>
+<p class="note">Varies counts the share of held rows where changing only the rival inputs changes the final answer. A poor connection may never win a vote.</p></div>
+</div>
+<h3 id="duration"></h3>
+<div class="bars" id="bars"></div>
+<p class="note"><b class="ours">Right</b> and <b class="rival">wrong</b> additions. Grey means no addition. Each window makes a separate decision on the same history.</p>
+<details><summary>How the comparison works</summary>
+<p>Each reader starts with two frozen circuits for a four-input parity task. A second reader uses four unrelated inputs. The search sees the eight shuffled messages and only its own two answers. It tries each of 28 wire pairs with each old operation, then considers all 784 assignments of two proposals.</p>
+<p><b>Twice</b> requires each proposed signal to have a second way to produce it from disjoint wires. <b>Echo</b> requires the two proposals to recreate the old answer using the first operation. <b>Both</b> requires both checks. <b>Unique</b> withholds a connection if the survivors still disagree on the two signals. Signs and order do not matter. Every rule also rejects copies of known signals and constants.</p>
+<p>On transfer, score before each of eight correctness reports. Choose the table with the fewest label conflicts. Then freeze and score the eight unseen rows under every setting of the rival inputs. Average 24 new functions over every eight-row training subset. Missing uses only tasks needing the new grouping when available. All rates are error percentages. Uniform averages all 784 options on the same openings.</p>
+<p id="cost"></p>
+</details>
+</section>
+<section>
+<h2>Inspect one choice</h2>
+<p>Follow the first acceptable assignment in shuffled order. Colors reveal the origins only for evaluation.</p>
+<button id="example">Find a rival that fools Twice</button>
+<button id="copies">Find competing answers</button>
+<div class="filters">
+<label>Layout<select id="layout"></select></label>
+<label>Stream<select id="trial"></select></label>
+<label>Reader<select id="reader"></select></label>
+<label>Rule<select id="rule"><option>Twice</option><option>Echo</option><option selected>Both</option><option>Unique</option></select></label>
+</div>
+<div id="outcome"></div>
+<div id="family" class="note"></div>
+<div id="routes"></div>
+<p id="reason"></p>
+<div id="intervention">
+<h3>Vary only the other task</h3>
+<label id="vary">Our four inputs<select id="own"></select></label>
+<p class="note">Fix our inputs and change the rival inputs through all sixteen settings. Watch the proposed messages and their attempted reconstruction. A constant complement also passes the old-answer check.</p>
+<table id="variants"><thead><tr><th>Rival</th><th>Wires 0–7</th><th>New bits</th><th>Echo</th><th>Old</th></tr></thead><tbody></tbody></table>
+</div>
+</section>
+<footer>All data are embedded. No network is needed. The six layouts, the frozen readers and the practice subsets are reused across streams. Counts are paired comparisons.</footer>
+</main>
+<script>
+const archive=@DATA@;
+const get=id=>document.getElementById(id), value=id=>get(id).value;
+const times=[4,8,16,32,64,128],seeds=Object.keys(archive.layouts),slots=[];
+for(let i=0;i<8;i++)for(let j=i+1;j<8;j++)slots.push([i,j]);
+const names={MatchedTwice:'Twice',MatchedEcho:'Echo',Select:'No extra',Cross:'Supplied'};
+const fraction=(n,d)=>(100*n/d).toFixed(2)+'%',bin=(n,k)=>n.toString(2).padStart(k,'0');
+const range=n=>Array.from({length:n},(_,i)=>i);
+function options(id,items,pick,format=String){
+  const old=pick??value(id);
+  get(id).replaceChildren(...items.map(k=>new Option(format(k),k)));
+  if(items.some(k=>String(k)===String(old)))get(id).value=old;
+}
+function renderTable(id,rows,focus){
+  get(id).tBodies[0].innerHTML=rows.map(([k,...values])=>'<tr class="'+(focus===k?'focus':['Select','Cross'].includes(k)?'off':'')+'"><td>'+(names[k]||k)+'</td>'+values.map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('');
+}
+function summary(){
+  const main=value('scope')==='duals',focus=main?'Both':'Unique',t=+value('window');
+  const series=archive.results[value('scope')][value('group')][value('kind')],s=series[t],d=s.denominator;
+  const a=s.methods[focus],c=s.counts[focus],r=s.stats;
+  get('testname').textContent=main?'Does checking the answer help?':'Should we wait for agreement?';
+  get('definition').textContent=main?'Both checks the answer after finding a second derivation. Each of these readers and its rival has two different groupings.':'Unique adds only if every proposal passing Both gives the same signal pair so far. This comparison includes repeated groupings.';
+  const gain=100*(s.methods.MatchedTwice.held-a.held)/d;
+  get('metrics').innerHTML=[[c.correct+' / '+r.eligible,'Missing pairs found'],[c.wrong,'Wrong additions'],[fraction(a.held,d),'Held error'],[gain.toFixed(2),'Points saved vs Twice']].map(([n,label])=>'<div><div class="score">'+n+'</div><span>'+label+'</span></div>').join('');
+  const labels={safe:'no wrong additions',coverage:'90% recovery',within:'within a point of supplied',layouts:'beat Uniform on each layout',MatchedEcho:'two points over Echo',MatchedTwice:'two points over Twice',Uniform:'two points over Uniform',prevents:'prevent a wrong addition'};
+  const misses=Object.keys(s.tests).filter(k=>!s.tests[k]).map(k=>labels[k]);
+  get('decision').textContent=(t===32?'Main window':'Diagnostic window')+' · '+(misses.length?'Missed criteria include '+misses.join(', ')+'.':'All criteria met for these streams.')+' '+r.ambiguous+' of '+r.cases+' choices still had competing pairs.';
+  get('decision').dataset.ok=misses.length?'no':'yes';
+  const m=s.methods;
+  renderTable('matched',[focus,'MatchedTwice','MatchedEcho','Uniform','Select','Cross'].map(k=>[k,fraction(m[k].held,d),fraction(m[k].live,d/8),fraction(m[k].missing,s.missing)]),focus);
+  renderTable('rules',['Twice','Echo','Both','Unique'].map(k=>[k,s.counts[k].active,s.counts[k].correct,fraction(m[k].held,d),fraction(m[k].sensitive,d/8)]),focus);
+  get('opportunities').textContent='First four rows each add '+a.added+' routes. Grey rows show the two original routes alone and supplied wiring. Missing covers tasks needing the new pair.';
+  get('duration').textContent=focus+' by observations';
+  get('bars').innerHTML=times.map(w=>{const v=series[w].counts[focus];return '<div><b>'+w+'</b><div class="bar"><i class="good" style="width:'+fraction(v.correct,r.cases)+'"></i><i class="bad" style="width:'+fraction(v.wrong,r.cases)+'"></i></div><small>'+v.correct+' / '+v.wrong+'</small></div>'}).join('');
+  get('cost').textContent='At '+t+' scenes each matched method pays '+(56*t).toLocaleString('en-US')+' proposal calls and '+(784*t).toLocaleString('en-US')+' validation calls. Twice alone could omit the latter. Each uses 4,368 binary flags in the matched search.';
+}
+function address(n,order){
+  if(n===null)return 784;
+  const z=[Math.floor(n/28),n%28].map(i=>slots[i].map(v=>order[v]));
+  const [a,b]=z.map(row=>slots.findIndex(pair=>pair.every(x=>row.includes(x))));
+  return 28*a+b;
+}
+function show(){
+  const layout=archive.layouts[value('layout')],trial=+value('trial'),reader=+value('reader'),rule=value('rule');
+  const stream=layout.streams.find(s=>s.kind===value('kind')&&s.trial===trial);
+  const record=stream.records[reader],step=record.states[times.indexOf(+value('window'))];
+  const profile=layout.profiles[reader],unit=layout.starts[reader],n=step.picks[rule],k=address(n,record.order);
+  const classes=step.classes,correct=profile.exact.includes(k),varies=profile.sensitive.includes(k);
+  const saved=profile.echo.includes(k),right=profile.exact.length>0;
+  const stratum={Dual:'Both families have two different groupings.',Neither:'Both families repeat their grouping.',Ours:'Only our family has different groupings.',Rival:'Only the other family has different groupings.'};
+  const title=n===null?(rule==='Unique'&&classes.Both>1?'Withheld competing pairs':'No addition'):correct?'Missing pair recovered':'Wrong addition';
+  get('outcome').textContent=title+' · '+fraction(profile.held[k],24*12870*8*8)+' held error';
+  get('family').textContent=stratum[profile.family]+' '+(right?'A missing pair is available.':'The missing pair is unavailable.');
+  get('reason').textContent='Twice sees '+classes.Twice+' distinct pairs. Both sees '+classes.Both+'. Across all possible inputs those counts are '+profile.classes.Twice+' and '+profile.classes.Both+'. '+(n===null?'':(varies?'Changing the rival can change the messages. ':'The messages ignore the rival. ')+(saved?'They always reconstruct the old answer up to sign.':'They can fail the old-answer check.'));
+  get('routes').replaceChildren();
+  get('intervention').hidden=n===null;
+  document.body.dataset.index=k;
+  if(n===null)return;
+  const bits=[slots[Math.floor(n/28)],slots[n%28]],paths=unit.start.paths;
+  const color=i=>record.order[i]<4?'ours':'rival';
+  get('routes').innerHTML=bits.map(([i,j],side)=>'<span class="path">'+(side?'B':'A')+' from <b class="'+color(i)+'">'+i+'</b> and <b class="'+color(j)+'">'+j+'</b></span>').join('')+'<span class="path"><span class="ours">Our wire</span> · <span class="rival">Rival wire</span></span>';
+  const own=+value('own');
+  const rows=range(16).map(v=>{
+    const source=paths.map(p=>bin(p.keys[own],2)).join('')+unit.rival.paths.map(p=>bin(p.keys[v],2)).join('');
+    const shuffled=record.order.map(i=>source[i]).join('');
+    const proposed=bits.map(([i,j],h)=>paths[h].table[parseInt(shuffled[i]+shuffled[j],2)]).join('');
+    return [bin(v,4),shuffled,proposed,paths[0].table[parseInt(proposed,2)],unit.start.old[own]];
+  });
+  renderTable('variants',rows,'');
+}
+function refresh(){
+  const start=value('group')==='fresh'?32:0;
+  options('trial',range(16).map(i=>start+i));
+  const profiles=archive.layouts[value('layout')].profiles;
+  options('reader',range(8).filter(i=>value('scope')==='all'||profiles[i].family==='Dual'));
+  summary();show();
+}
+function find(copies){
+  for(const seed of seeds){
+    const item=archive.layouts[seed];
+    for(const stream of item.streams){
+      if(stream.kind!=='Independent'||stream.trial>=16)continue;
+      for(const i of range(8)){
+        const tr=stream.records[i],p=item.profiles[i],s=tr.states[3];
+        const example=copies?p.family==='Neither'&&s.classes.Both>1:p.family==='Dual'&&s.picks.Twice!==null&&!p.exact.includes(address(s.picks.Twice,tr.order))&&p.exact.includes(address(s.picks.Both,tr.order));
+        if(!example)continue;
+        for(const [id,v] of Object.entries({layout:seed,scope:copies?'all':'duals',window:32,group:'reused',kind:'Independent',rule:copies?'Both':'Twice'}))get(id).value=v;
+        refresh();get('reader').value=i;get('trial').value=stream.trial;show();return;
+      }
+    }
+  }
+}
+options('window',times,32,t=>t+' scenes');
+options('layout',seeds);
+options('own',range(16),0,i=>bin(i,4));
+for(const id of ['scope','kind','group','window','layout'])get(id).onchange=refresh;
+for(const id of ['trial','reader','own','rule'])get(id).onchange=show;
+get('copies').onclick=()=>find(true);
+get('example').onclick=()=>find(false);
+refresh();
+</script>
+</body>
+</html>

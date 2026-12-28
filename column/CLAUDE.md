@@ -1,6 +1,6 @@
 # Column
 
-Latest check (2026-12-28) · c/00101 · Complete. Using a lower rule when it became unique closed five output gaps. Solved 382/384. All 251 errors came from one forced tie. Direct prediction with local starts made zero at the end.
+Latest check (2026-12-28) · c/00102 · Complete. When two tasks both offered duplicate evidence, also requiring the old answer raised recovery from 457/960 to 960/960 and reduced held error from 11.51% to 6.67%. Walks remained ambiguous.
 Self-organizing competitive categorization cell — a cortical minicolumn model.
 
 ## Repository Structure
@@ -19,7 +19,7 @@ make test               # legacy import smoke test only, see below
 ```
 
 The legacy `dev/Makefile` flattens its Python assertions into a comment.
-For C32 through C101 run `make test verify` in the experiment directory. The
+For C32 through C102 run `make test verify` in the experiment directory. The
 dedicated tests and archive checks run independently of the legacy recipe.
 
 ## Conventions

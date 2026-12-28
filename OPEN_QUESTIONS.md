@@ -247,6 +247,11 @@ test distinguish them from equally novel distractors?
 derivation on disjoint wires and recovered all 1,120 eligible
 pairs on independent scenes. Can validating the old answer
 help if the distracting task also has two groupings?
+[C102](column/00102-rival-messages/README.md) raised recovery from
+457/960 to 960/960 on independent scenes. On slow walks only
+the 819 correct additions had witnesses with four distinct
+histories. Would requiring those histories help on fresh
+walks without hurting downstream prediction?
 
 **Unique groupings.** [C90](column/00090-hidden-logic/README.md)
 replaced parity senders with nonlinear two-bit functions.

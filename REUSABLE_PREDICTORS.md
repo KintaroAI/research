@@ -19,12 +19,13 @@ changes. Test keeping it and teaching a second learner on the
 remaining hard passages. The onset was supplied.
 [Compare the decisions](/home/user/data/research/llm-fundamentals/exp_00120/001_residual/comparison.html).
 
-[C97](column/00097-distracting-wires/README.md) recovered
-1,120/1,120 missing connections on independent scenes by
-requiring two disjoint derivations. Reproducing the old answer
-alone admitted 1,167 wrong connections. Try giving distractors
-their own second grouping. Walks still missed coverage.
-[Inspect distractors](/home/user/data/research/column/exp_00097/001_distracting_wires/comparison.html).
+[C102](column/00102-rival-messages/README.md) challenged
+[C97](column/00097-distracting-wires/README.md) with another
+task providing two valid groupings. Testing our own answer
+raised recovery from 457/960 to 960/960. Walks still made 53
+wrong additions. Check four distinct signal histories on
+fresh walks and measure both accuracy and recovery.
+[Inspect the rivals](/home/user/data/research/column/exp_00102/001_rival_messages/comparison.html).
 
 [C98](column/00098-reopen-practice/README.md) localized all
 140 hidden rule changes. [C100](column/00100-rule-return/README.md)

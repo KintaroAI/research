@@ -947,3 +947,11 @@ Readers using raw inputs and starting locally made zero final
 test errors and fewer live mistakes on every layout. Keep
 this control in the next comparison. Allow unresolved ties
 more time before freezing.
+
+## Check task ownership when two circuits can each reconstruct a signal
+
+**28 December 2026.** [C102](column/00102-rival-messages/README.md)
+recovered 960/960 on independent scenes with dual support and
+old-answer validation. Keep the cost of validation visible.
+Declining more ambiguous connections could worsen prediction
+even as precision improved. Require both measures on walks.
