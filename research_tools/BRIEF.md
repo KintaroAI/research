@@ -8,7 +8,7 @@ F = language, S = sorting, C = columns, V = visual motor. Each finding holds in 
 
 - **Sorting signals** Compare changes above shared activity. A constant fallback explained the gain on hidden inputs (S33).
 - **Clustering and local competition** Penalize frequent winners. Measure task performance separately from turnover (S27).
-- **Learning with neighboring cells** Shortlist senders for scarce checks (C32). Track missed classes. Disagreement lost to random practice (C54).
+- **Learning with neighboring cells** Shortlist senders for scarce checks (C32). Periodic exploration beat warmup. Random led on Brier (C54 C55).
 - **Transformer fundamentals** Swap old modules into the new model. All 24 mixtures missed the joint goal (F24).
 - **Predicting text with limited memory** Separate shared from unseen endings. More experts hurt retention on overlapping endings (F62).
 - **Memory and generalization tests** Check decision timing. Generated exams caught severe damage at 512 but missed all four useful i/o backups at 32 (F94 F98).

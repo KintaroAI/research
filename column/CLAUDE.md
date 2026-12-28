@@ -1,6 +1,6 @@
 # Column
 
-Latest check (2026-12-27) · c/00054 · Complete. In two groups of competitive cells, random practice gave lower joint forecast error than either shared or independent disagreement on both seeds at 32 and 64 updates. One group trained on a pattern just once despite 61 opportunities.
+Latest check (2026-12-27) · c/00055 · Complete. In eight learning cells, a random choice every fourth step beat 16 initial random choices on joint Brier after 64 steps. Random practice throughout gave the best probability forecasts on both seeds.
 Self-organizing competitive categorization cell — a cortical minicolumn model.
 
 ## Repository Structure
@@ -19,7 +19,7 @@ make test               # legacy import smoke test only, see below
 ```
 
 The legacy `dev/Makefile` flattens its Python assertions into a comment.
-For C32 through C54 run `make test verify` in the experiment directory. The
+For C32 through C55 run `make test verify` in the experiment directory. The
 dedicated tests and archive checks run independently of the legacy recipe.
 
 ## Conventions

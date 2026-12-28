@@ -166,10 +166,17 @@ Random practice beat shared and independent disagreement on joint
 Brier at both planned checkpoints on both seeds. The timing test
 on C53's original fixed pool remains open.
 
-Can random exploration prevent the cells from missing whole patterns?
-Compare 16 initial random steps with one random step every four.
-Use shared disagreement otherwise. Compare to Random and Shared
-and check frozen errors for the least practiced pattern.
+[C55](column/00055-random-exploration/README.md) recovered C54's
+missed pattern with either 16 initial random choices or one random
+choice every fourth step. Periodic beat Warmup on final Brier and
+Random beat both on the same two seeds. Periodic made more correct
+top choices than Random. Does this accuracy gain repeat on fresh seeds?
+
+Why did Warmup lose 607 correct cases on seed 42 left pattern 1?
+In 161 losses the same four prototype IDs won at 16 and 64. Try the
+two saved sets of prototype locations crossed with both sets of
+label counts. Track lost and recovered cases for every pattern
+against the intact checkpoints. Swaps may introduce mismatches.
 
 Transfer to new combinations of signs in word-count differences
 remains open.

@@ -1,6 +1,6 @@
 # column
 
-**Current · 2026-12-27** · [c/00054](00054-cell-curiosity/README.md) · Complete. In two groups of competitive cells, random practice gave lower joint forecast error than either shared or independent disagreement on both seeds at 32 and 64 updates. One group trained on a pattern just once despite 61 opportunities.
+**Current · 2026-12-27** · [c/00055](00055-random-exploration/README.md) · Complete. In eight learning cells, a random choice every fourth step beat 16 initial random choices on joint Brier after 64 steps. Random practice throughout gave the best probability forecasts on both seeds.
 Self-organizing competitive categorization cell — a cortical minicolumn model.
 
 ## What
@@ -295,7 +295,7 @@ Pure CPU, PyTorch. ~5,000 steps/s for instantaneous and streaming.
 | [00052](00052-fresh-pairs/README.md) | How often does choosing one’s own questions help on fresh experience? | Complete · With 32 independent pairs and 32 shuffles each, mean Brier favored own questions at 32 and 64. At 64 it fell from 0.213915 to 0.211950. Excluding test families reduced the gain to 0.000619 and 19 of 64 learners benefited from borrowing. |
 | [00053](00053-shared-questions/README.md) | How much practice can two predictors choose together? | Complete · C52’s 32 pairs, 64 answers per learner. Mean Brier was 0.211950 independently, 0.212712 sharing all choices and 0.212557 sharing the first 56. Both ways of sharing met the tolerance only in the transfer test. |
 | [00054](00054-cell-curiosity/README.md) | Can disagreement guide practice in a network of learning cells? | Complete · Eight learning cells, 64 steps, two seeds. At 64, random joint Brier was 0.55298 and 0.38773 versus 0.71168 and 0.50944 with shared selection. Spacing eight private choices had mixed effects. |
-| [00055](00055-random-exploration/README.md) | Is early or recurring random exploration more useful? | Planned · Compare two ways to add 16 random choices to Shared on C54’s streams. |
+| [00055](00055-random-exploration/README.md) | Is early or recurring random exploration more useful? | Complete · Both schedules rescued a pattern missed in C54. Periodic beat Warmup on Brier and beat Random on accuracy on both seeds. Random still led on Brier. Warmup lost 607 correct cases on a different pattern. |
 
 ## Repository structure
 

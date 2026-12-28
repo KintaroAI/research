@@ -443,6 +443,16 @@ right group never selected it as its favorite and received it once. It recognize
 requests and frozen errors per pattern. Prototype usage missed this
 failure. All 32 prototypes in that group still won on some test input.
 
+**Keep checking previously learned patterns** [C55]. On the same
+two seeds, spend 16 of 64 choices at random and use shared
+disagreement otherwise. One random step every four beat all 16 at
+the beginning on final joint Brier. Both rescued the pattern above
+with 992 and 990 correct out of 994 respectively. On a different
+pattern, Warmup fell from 1,062 correct at 16 to 455 at 64. In 161
+of those 607 losses, all four cells still selected the same prototype
+IDs at both checkpoints. Check the changing votes as well as which
+prototypes win. Random practice throughout still led on Brier.
+
 Compare against one cell with enough outputs. Local receptive fields helped on a wider conjunction task [C16].
 A recurrent ring failed to beat single cells on either tested task [C15]. On 16 clusters a single 16-output
 cell scored 0.952 versus 0.452 for three residual cells with four outputs each [C13].
@@ -517,6 +527,14 @@ With changing prototypes, disagreement lost to random practice
 on both seeds. Untrained units can agree on a uniform forecast
 and give no signal to inspect the input. The task and candidate
 stream changed too, so the role of representation drift is open.
+
+**Score the probabilities and the chosen answer** [C55]. With the
+C54 controls reproduced exactly, periodic random exploration raised
+joint accuracy over Random from 88.65% to 89.89% and from 96.22%
+to 97.19%. Random still beat both mixed schedules on joint Brier.
+On scenes both got right, Random assigned more probability to the
+true pair on average. Check fresh seeds before acting on the small
+accuracy gain.
 
 ### Testing a shared symbol
 
@@ -2004,8 +2022,9 @@ The [reusable predictors plan](REUSABLE_PREDICTORS.md) sets the order and descri
    on the full pool [C51]. The average advantage held across fresh
    pairs [C52]. Sharing 56 choices saved requests but raised mean
    full-pool error [C53]. With learning cells, timing effects were
-   mixed and random practice beat disagreement [C54]. Compare
-   random exploration at the start with one random step in four.
+   mixed and random practice beat disagreement [C54]. Periodic
+   exploration beat warmup [C55]. Cross the saved prototypes and
+   label counts at 16 and 64 to diagnose lost predictions.
 
 ### Other open questions
 
@@ -2036,14 +2055,14 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-27 the toolbox links all **678 numbered reports**. The 133 recent records include replications,
+As of 2026-12-27 the toolbox links all **679 numbered reports**. The 134 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
 | Series | Reports | December 27 additions | Numbering |
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
-| Columns | 54 | [C17]–[C54] | Includes the earlier [C1]–[C16] baselines |
+| Columns | 55 | [C17]–[C55] | Includes the earlier [C1]–[C16] baselines |
 | LLM fundamentals | 106 | [F22]–[F105] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 484 | [V482]–[V485] | Skips 00048 |
 
@@ -2142,6 +2161,7 @@ Run `./research check` after editing.
 [C52]: column/00052-fresh-pairs/README.md
 [C53]: column/00053-shared-questions/README.md
 [C54]: column/00054-cell-curiosity/README.md
+[C55]: column/00055-random-exploration/README.md
 
 [F1]: llm-fundamentals/00001-karpathy-gpt-local/README.md
 [F2]: llm-fundamentals/00002-llama2c-shakespeare/README.md

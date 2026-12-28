@@ -417,3 +417,15 @@ batches. All its prototypes were still active. Use random practice
 as the baseline here. Revisit selective practice if it preserves
 coverage and improves frozen network scores. The C53 comparison
 on fixed explanations remains a separate result.
+[C55 tested the timing of random choices](#space-random-choices-when-using-disagreement).
+
+## Space random choices when using disagreement
+
+**27 December 2026.** [C55](column/00055-random-exploration/README.md)
+used the same streams and 64 requests as C54. Both schedules
+recovered a previously missed pattern. One random choice in four
+beat 16 at the beginning on final joint Brier on both seeds.
+Use Periodic for selective comparisons and retain Random as the
+forecast baseline. Random had the lowest Brier. Reconsider the
+action policy if Periodic's small accuracy gain holds on fresh seeds.
+Track losses on previously correct examples as well as coverage.

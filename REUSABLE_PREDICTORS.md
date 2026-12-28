@@ -12,19 +12,20 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-[C54](column/00054-cell-curiosity/README.md) tested disagreement
-in two groups of four trainable cells. Random practice gave lower
-joint Brier than both Shared and Independent at 32 and 64 updates
-on both seeds. On seed 42 the right group under Shared trained once
-on a pattern available in 61 batches and recognized 3 of 994 cases.
-The result on timing eight private choices was mixed.
+[C55](column/00055-random-exploration/README.md) recovered the
+pattern C54 missed with either schedule. One random choice every
+four steps beat 16 at the start on final joint Brier on both seeds.
+Random throughout led on Brier. Periodic beat it on accuracy.
+Warmup lost 607 correct cases on seed 42 left pattern 1 between
+steps 16 and 64. In 161 losses all four winning IDs stayed the same.
 
-**Next proposal** · Keep the C54 controls. Try 16 random steps at the
-start versus one random step every four, using shared disagreement
-otherwise. Measure the least practiced class and its frozen errors
-alongside joint Brier. Start with `./research tool "cell curiosity"`,
-[the network](column/dev/cell_curiosity.py) and
-[the C54 viewer](/home/user/data/research/column/exp_00054/001_cells/comparison.html).
+**Next proposal** · Cross the saved prototype locations at 16 and 64
+with the label counts from both steps. Score all four combinations
+on the same frozen scenes under each policy, checking losses and
+recoveries per pattern against both intact controls. No new training
+is needed. Start with `./research tool "random exploration"`,
+[the matched-scene audit](column/dev/exploration_audit.py) and
+[the C55 viewer](/home/user/data/research/column/exp_00055/001_exploration/comparison.html).
 
 [Earlier admission
 with four slots](column/00038-limited-memory/README.md) and the
@@ -229,7 +230,9 @@ on excluded families. [C53](column/00053-shared-questions/README.md)
 reduced distinct requests by sharing choices, at some cost to
 full-pool forecasts. [C54](column/00054-cell-curiosity/README.md)
 found that disagreement among competitive cells could miss common
-patterns. Test random exploration before relying on learned attention.
+patterns. [C55](column/00055-random-exploration/README.md)
+recovered the missed pattern with random exploration. Keep measuring
+previously learned patterns because some later predictions regressed.
 
 Start with asymmetric tiles. Independently learn **A** to rotate a tile a quarter turn, **B** to reflect it
 and **C** to locate a marked feature. Freeze all three. Choose examples on which order changes the answer.
