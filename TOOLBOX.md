@@ -2455,6 +2455,17 @@ half as many predictions. Both styles had appeared in earlier
 practice. We supplied the opportunity to branch.
 [Watch the copies exchange roles](/home/user/data/research/llm-fundamentals/exp_00122/001_natural/comparison.html).
 
+**Separate slow learning from forgetting** [F124]. Reuse
+Full's own allocation after each forecast and train only
+private weights, sharing frozen storage. All seven groups
+held their gains. The largest rise on Shakespeare during
+return was 0.00135. Feedforward came closest with 22% fewer
+inference weights, passing SG and missing GS by 0.007 on
+live Shakespeare. The first block beat the last at the same
+size. Every pair still forecast twice. Assignments required
+the earlier Full experiment and could change if chosen locally.
+[Compare all seven private groups](/home/user/data/research/llm-fundamentals/exp_00124/001_private/comparison.html).
+
 ### Starting a second learner from a moving average
 
 While one model learns, keep an exponential average of its weights. At the first confirmed input change,
@@ -2943,7 +2954,7 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-28 the toolbox links all **748 numbered reports**. The 203 recent records include replications,
+As of 2026-12-28 the toolbox links all **749 numbered reports**. The 204 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
@@ -2951,7 +2962,7 @@ used open tests and left the closed exam sealed.
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
 | Columns | 106 | [C17]–[C106] | Includes the earlier [C1]–[C16] baselines |
-| LLM fundamentals | 124 | [F22]–[F123] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
+| LLM fundamentals | 125 | [F22]–[F124] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 484 | [V482]–[V485] | Skips 00048 |
 
 A link under *Related* points to a variant, baseline, diagnostic or implementation in the same family. Some earlier
@@ -3226,6 +3237,7 @@ Run `./research check` after editing.
 [F121]: llm-fundamentals/00121-teach-residual/README.md
 [F122]: llm-fundamentals/00122-natural-practice/README.md
 [F123]: llm-fundamentals/00123-notice-style/README.md
+[F124]: llm-fundamentals/00124-private-style/README.md
 
 [V1]: visual-motor-agent/00001-pixel-agent-and-babbling/README.md
 [V2]: visual-motor-agent/00002-acting-without-reward/README.md

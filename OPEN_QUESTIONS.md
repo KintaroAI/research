@@ -82,6 +82,9 @@ divide unaltered writing styles without labels?
 [F122](llm-fundamentals/00122-natural-practice/README.md) assigned 2,046 of 2,048
 Shakespeare passages to one specialist per order. The specialist
 changed sides. How much of a second copy must be private?
+[F124](llm-fundamentals/00124-private-style/README.md) held assignments
+fixed. Private feedforward weights came within 0.037 of Full.
+Can a small addition close the gap with independent decisions?
 Could the system recognize the need for a split on its own?
 [F123](llm-fundamentals/00123-notice-style/README.md)
 caught two of four natural mixtures at a 64-passage interval.

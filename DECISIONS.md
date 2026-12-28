@@ -1018,3 +1018,12 @@ together, every mistaken commitment happened at eight scenes.
 Test a fresh confirmation block against an equal delay and
 a simple minimum wait. Preserve the separate test of benefit
 to prediction.
+
+## Keep acquisition speed in the cost of a smaller branch
+
+**28 December 2026.** [F124](llm-fundamentals/00124-private-style/README.md)
+kept Shakespeare loss nearly flat on return in all seven
+groups. Feedforward alone finished within 0.03 of Full but
+lagged by 0.037 on live Shakespeare in GS. Keep live criteria
+and test the smallest additions while letting each pair
+decide which copy learns.

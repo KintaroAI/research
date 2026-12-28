@@ -21,8 +21,11 @@ Stories cost about 0.011 extra and forecasts doubled.
 [F123](llm-fundamentals/00123-notice-style/README.md) used
 rising loss to invite a second learner, saving 12.5% of
 forecasts on two successes. A 32-passage shift caused two
-misses. Check after each passage and test how much to keep
-private.
+misses. Check after each passage.
+[F124](llm-fundamentals/00124-private-style/README.md) found the main
+cost of sharing frozen weights was learning speed. Private
+feedforward layers missed by 0.007 in one order under fixed
+assignments. Test small additions and let each pair choose.
 [Watch the copies specialize](/home/user/data/research/llm-fundamentals/exp_00122/001_natural/comparison.html).
 
 [C106](column/00106-distinct-witnesses/README.md) stopped all

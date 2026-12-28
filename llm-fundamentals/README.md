@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-28)** · 124 experiments through [00123](00123-notice-style/README.md). Loss promoted a backup in both early language mixtures, saving 12.5% of forecasts versus a permanent pair. Moving the mix by 32 passages made it miss twice. Progress missed all four. F119 is running.
+**State (2026-12-28)** · 125 experiments through [00124](00124-private-style/README.md). All seven smaller pairs retained Shakespeare with fixed training decisions. Only private feedforward layers came within 0.037 of two full learners, missing the 0.03 limit in one order. F119 is running.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -296,6 +296,7 @@ pip install torch numpy
 | [00121-teach-residual](./00121-teach-residual/) | Complete | Winner separated 2,048 reversals and held their loss. High-error assignments caught them but lost 0.119–0.155 bits per character on return. Lag and Single lost more. |
 | [00122-natural-practice](./00122-natural-practice/) | Complete | Winner assigned 2,046/2,048 Shakespeare passages to one specialist per order, with opposite identities. Loss rose at most 0.00019 on return vs 0.276–0.299 with one learner. Hard also passed. |
 | [00123-notice-style](./00123-notice-style/) | Complete | Loss detected both early changes 44 passages in and missed both after a 32-passage shift. Progress missed all four. |
+| [00124-private-style](./00124-private-style/) | Complete | Feedforward alone matched Full in SG but missed by 0.007 on live Shakespeare in GS. All seven retained what they had learned. |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 

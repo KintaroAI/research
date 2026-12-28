@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest (2026-12-28) · F00123 · Loss promoted a backup in both early language mixtures, saving 12.5% of forecasts versus a permanent pair. Moving the mix by 32 passages made it miss twice. Progress missed all four. F119 is running. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest (2026-12-28) · F00124 · All seven smaller pairs retained Shakespeare with fixed training decisions. Only private feedforward layers came within 0.037 of two full learners, missing the 0.03 limit in one order. F119 is running. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 
