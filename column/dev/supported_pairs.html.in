@@ -8,7 +8,7 @@ main{max-width:1080px;margin:auto;padding:20px}header{padding:10px 0 14px}
 header small{letter-spacing:2px;color:#166753}small,label,th{font-size:12px;font-weight:650;color:#45605f}
 h1{font:normal clamp(32px,5vw,46px)/1.12 Georgia,serif;letter-spacing:-.025em;margin:8px 0 10px}
 h2{font-size:19px;margin:0 0 8px}p{color:#405a60;font-size:14px;max-width:94ch;margin:6px 0}
-section,article{background:white;border:1px solid #d4dfda;border-radius:12px;padding:16px}
+section,article{min-width:0;background:white;border:1px solid #d4dfda;border-radius:12px;padding:16px}
 section,.grid{margin-bottom:14px}
 .grid,.controls{display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr))}
 .controls{grid-template-columns:repeat(4,minmax(0,1fr))}
@@ -25,7 +25,7 @@ article table{font-size:13px}article td,article th{padding:6px 5px}
 .hint{font-size:13px}#stages{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:13px 0 9px}
 #stages button[aria-pressed=true]{background:#116553;color:white}
 @media(max-width:840px){main{padding:10px}section,article{padding:11px}.grid{grid-template-columns:1fr}
-.controls{grid-template-columns:1fr 1fr}.time{gap:6px}td,th{padding:6px 4px}button{padding:6px}}
+.controls{grid-template-columns:repeat(2,minmax(0,1fr));align-items:end}.time{gap:6px}input{min-width:0}td,th{padding:6px 4px}button{padding:6px}}
 </style>
 <main>
 <header><small>C69 · LEARNED CONNECTIONS</small>
