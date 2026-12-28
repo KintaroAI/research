@@ -4,13 +4,14 @@ SOURCE ?= $(ROOT)/exp_00044/001_variable
 PRIOR ?= $(ROOT)/exp_00047/001_context
 OUT ?= $(ROOT)/exp_00050/001_balance
 INPUTS = --source "$(SOURCE)" --prior "$(PRIOR)"
-.PHONY: run test coverage verify page
+.PHONY: run score test coverage verify page
 test:
 	cd ../dev && $(PYTHON) -B -m unittest -v test_cue_reliability test_practice_selection test_family_balance
 coverage:
 	$(PYTHON) -B ../dev/family_balance.py $(INPUTS) --coverage
-run: test coverage
+score: test coverage
 	$(PYTHON) -B ../dev/family_balance.py $(INPUTS) --out "$(OUT)"
+run: score
 	$(MAKE) page
 page:
 	$(PYTHON) -B ../dev/balance_view.py "$(OUT)"
