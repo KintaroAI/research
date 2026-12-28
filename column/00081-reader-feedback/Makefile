@@ -1,7 +1,7 @@
 PYTHON ?= python3
 ROOT ?= $(HOME)/data/research/column
 BASE ?= $(ROOT)/exp_00080/001_local_readiness
-OUT ?= $(ROOT)/exp_00081/001_reader_feedback
+OUT ?= $(ROOT)/exp_00081/003_reader_feedback
 export CUDA_VISIBLE_DEVICES :=
 
 .PHONY: test run verify compare

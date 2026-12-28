@@ -34,8 +34,8 @@ table,button{font-variant-numeric:tabular-nums}
 #paths span.yes,.yes{color:#095443;background:#d6f1e6}
 #paths span.no,.no{color:#933809;background:#fce8d6}
 #paths:empty{display:none}
-#ring{display:block;text-align:center;max-width:360px;margin:auto;min-width:0}
-svg{max-width:100%;display:block;margin:auto;font:600 14px system-ui,sans-serif}
+#ring{width:100%;text-align:center;max-width:360px;margin:auto;min-width:0}
+svg{width:100%;display:block;margin:auto;font:600 14px system-ui,sans-serif}
 #presets,#toggle{display:flex;flex-wrap:wrap;gap:5px;margin:9px 0}
 #checks{align-self:center;min-width:0}
 #result{font-size:17px;margin:10px 0}
