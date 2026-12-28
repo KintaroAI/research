@@ -846,11 +846,13 @@
       "frozen access",
       "probability diffusion",
       "adaptive suffix",
-      "continuation odds"
+      "continuation odds",
+      "eight bit commitment",
+      "early commitment"
     ],
-    "inputs": "For F100, per-target losses in bits for the old story specialist, the other original and the branch. Carry the distribution from the entire preceding history. F106 uses the two moving forecasts and the frozen backup on paid blocks. F112 starts each 96-character suffix with equal mass on the best eligible original selected by prefix and the challenger.",
-    "outputs": "Causal mixture loss and probabilities for the next target. The diagnostic reset uses an evaluator-only boundary. F106 separates initial silence from later silence while ready or asleep. F112 measures old and new losses, paired intervals and extra forecasts for adaptive weighting.",
-    "evidence": "F100 reset starting probabilities on fixed predictions and passed 8/8 spelling comparisons. Gradual adjustment without the cue passed 4/8. F106 at half access found 2.16236 bits per character with periodic votes and 2.18228 requiring a recent win on the same slots after i/o. F108 allowed every paid forecast to influence the vote. This improved G on all 36 schedule and history pairs at equal access. F112 Adaptive passed both orders and both test sets for all three challengers. With Most it gained 0.53000 and 0.53735 on fresh H. The suffix costs at most one bit more than either expert.",
+    "inputs": "For F100, per-target losses in bits for the old story specialist, the other original and the branch. Carry the distribution from the entire preceding history. F106 uses the two moving forecasts and the frozen backup on paid blocks. F112 starts each 96-character suffix with equal mass on the best eligible original selected by prefix and the challenger. F114 starts over at the suffix and keeps both predictors until an eight-bit advantage or the end.",
+    "outputs": "Causal mixture loss and probabilities for the next target. The diagnostic reset uses an evaluator-only boundary. F106 separates initial silence from later silence while ready or asleep. F112 measures old and new losses, paired intervals and extra forecasts for adaptive weighting. F114 records early exits, advantage reversals and estimated cached computation.",
+    "evidence": "F100 reset starting probabilities on fixed predictions and passed 8/8 spelling comparisons. Gradual adjustment without the cue passed 4/8. F106 at half access found 2.16236 bits per character with periodic votes and 2.18228 requiring a recent win on the same slots after i/o. F108 allowed every paid forecast to influence the vote. This improved G on all 36 schedule and history pairs at equal access. F112 Adaptive passed both orders and both test sets for all three challengers. With Most it gained 0.53000 and 0.53735 on fresh H. The suffix costs at most one bit more than either expert. F114 stopped earlier than the matched clock on new data and did better, saving over 26% against full cached mixing.",
     "limits": "The 1/32 mixture pays for all three forecasts. One seed, two training orders, supplied assignments and 32 shared first returns. F106 replays F98, separate from the F99 probability reset task. Logical counts leave cache cost open. F112 measures fixed weights with true preceding characters. The bound requires both participants throughout the suffix.",
     "code": [
       "llm-fundamentals/dev/access_prior.py:route",
@@ -864,20 +866,25 @@
       "llm-fundamentals/dev/guarded_score.py:policies",
       "llm-fundamentals/dev/guarded_score.py:budget",
       "llm-fundamentals/dev/guarded_score.py:decision",
-      "llm-fundamentals/dev/guarded_text.py:sample"
+      "llm-fundamentals/dev/guarded_text.py:sample",
+      "llm-fundamentals/dev/commitment_score.py:stopping",
+      "llm-fundamentals/dev/commitment_score.py:schedule",
+      "llm-fundamentals/dev/commitment_score.py:commit",
+      "llm-fundamentals/dev/commitment_score.py:cost"
     ],
     "negative": {
       "F100": "Gradual adjustment cost 0.01676–0.02940 bits per character when the new spelling continued. It missed all four SG comparisons.",
       "F106": "Advancing a paid check after high pair loss brought the first vote forward but all schedules missed the spelling return margin.",
       "F108": "Every paid vote hurt Shakespeare and new stories versus checked votes on the same slots in all 36 comparisons. These reuse the same 12 histories.",
-      "F112": "Two bits still lost 0.03865 and 0.04312 on fresh old probes with Most. Equal weights every character failed. Adaptive used about 53% more forecasts with prefix rereads."
+      "F112": "Two bits still lost 0.03865 and 0.04312 on fresh old probes with Most. Equal weights every character failed. Adaptive used about 53% more forecasts with prefix rereads.",
+      "F114": "Odds lost 0.10396 and 0.09762 on new G i/o probes. The dropped original would have won the rest in 107/107 and 102/104 early exits to the copy."
     },
     "related": {
       "copying-a-learner-under-conflict": "Distinguish a small vote from an unavailable specialist.",
       "pricing-a-private-path": "Compare the adapted letter map with the full private branch.",
       "competing-children-under-frozen-parents": "Keep an eligible original available after a child specializes."
     },
-    "next": "Measure how early one forecast can retire on new held passages before the loss exceeds 0.03. Count both cached and reread prefixes."
+    "next": "Require agreement with the prefix before releasing one predictor. Test fresh data and real cached inference."
   },
   "competing-children-under-frozen-parents": {
     "aliases": [

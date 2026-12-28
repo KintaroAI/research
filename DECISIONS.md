@@ -743,3 +743,10 @@ detected all four changes using only frozen winners. The periodic
 control kept identical snapshots. Keeping one protected ordinary
 stories but did not prevent losing the exchanged spelling on
 return. Change update assignment while holding access fixed.
+
+## Keep both forecasts through brief reversals
+
+**28 December 2026.** [F114](llm-fundamentals/00114-early-commitment/README.md)
+saved work but violated the old-skill limit. The first 32
+characters often favored the reader dropped later. Test agreement
+with that evidence against waiting for a similar duration.

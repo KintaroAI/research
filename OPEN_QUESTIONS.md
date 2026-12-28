@@ -45,8 +45,10 @@ frozen originals, harmful displacements cost too much at 65,536.
 [F112](llm-fundamentals/00112-guarded-access/README.md)
 reduced the damage but missed both fresh retention limits with
 the two-bit hurdle. Weighting two predictors by their likelihood
-passed at extra cost. Can the weaker one retire early without
-losing that protection on new text?
+passed at extra cost. [F114](llm-fundamentals/00114-early-commitment/README.md)
+saved over 26% of cached work with early commitment. The lead
+often reversed and both orders missed retention on fresh passages.
+Can agreement with the prefix identify safe early decisions?
 
 Can high loss on the invited pair catch missed story specialists at equal
 cost? Natural subtopics and automatic split timing remain open.

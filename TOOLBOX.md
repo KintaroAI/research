@@ -1759,6 +1759,16 @@ more forecasts under the full-pass convention. Fixed models,
 true preceding characters and a reset for each excerpt.
 [Inspect the tradeoff](/home/user/data/research/llm-fundamentals/exp_00112/comparison.html).
 
+**Check whose early lead reverses** [F114]. Dropping a predictor
+when the other led by eight bits beat scheduled and random stopping
+at similar costs. It cut estimated cached work by 26.65% and 26.72%
+and stayed close on new stories. Old respelled stories lost
+0.10396 and 0.09762 relative to Original. When the new copy won
+early on those passages, the original would have won the rest in
+107/107 and 102/104 cases. The first 32 characters often favored
+that original. Committing early forfeits the mixture bound.
+[See when the wrong reader left](/home/user/data/research/llm-fundamentals/exp_00114/comparison.html).
+
 ### Resetting context separately from switching experts
 
 A strange next letter may mean the recent word no longer applies. With frozen count trees, track the joint
@@ -2515,7 +2525,7 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-28 the toolbox links all **715 numbered reports**. The 170 recent records include replications,
+As of 2026-12-28 the toolbox links all **716 numbered reports**. The 171 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
@@ -2523,7 +2533,7 @@ used open tests and left the closed exam sealed.
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
 | Columns | 83 | [C17]–[C83] | Includes the earlier [C1]–[C16] baselines |
-| LLM fundamentals | 114 | [F22]–[F113] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
+| LLM fundamentals | 115 | [F22]–[F114] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 484 | [V482]–[V485] | Skips 00048 |
 
 A link under *Related* points to a variant, baseline, diagnostic or implementation in the same family. Some earlier
@@ -2765,6 +2775,7 @@ Run `./research check` after editing.
 [F111]: llm-fundamentals/00111-one-learner/README.md
 [F112]: llm-fundamentals/00112-guarded-access/README.md
 [F113]: llm-fundamentals/00113-protect-return/README.md
+[F114]: llm-fundamentals/00114-early-commitment/README.md
 
 [V1]: visual-motor-agent/00001-pixel-agent-and-babbling/README.md
 [V2]: visual-motor-agent/00002-acting-without-reward/README.md
