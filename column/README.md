@@ -340,6 +340,7 @@ Pure CPU, PyTorch. ~5,000 steps/s for instantaneous and streaming.
 | [00101](00101-unique-rule/README.md) | When should a sender start serving its readers? | Under review |
 | [00103](00103-wait-for-evidence/README.md) | Should a tied sender keep learning? | Under review |
 | [00105](00105-visible-changes/README.md) | When does silence teach a lower rule? | Under review |
+| [00107](00107-context-bits/README.md) | Can a sender learn from the last visit to each context? | Planned · Test four retained observations against adjacent evidence, a full pattern table and direct lookup. |
 
 ## Repository structure
 
