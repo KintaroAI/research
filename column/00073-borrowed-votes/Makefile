@@ -1,7 +1,7 @@
 PYTHON ?= python3
 ROOT ?= $(HOME)/data/research/column
 BASE ?= $(ROOT)/exp_00071/001_recall
-OUT ?= $(ROOT)/exp_00073/001_borrowed
+OUT ?= $(ROOT)/exp_00073/002_borrowed
 JOBS ?= 4
 export CUDA_VISIBLE_DEVICES :=
 ARGS = --base "$(BASE)" --out "$(OUT)" --jobs $(JOBS)

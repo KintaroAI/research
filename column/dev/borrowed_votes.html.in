@@ -39,7 +39,7 @@ article table{font-size:13px}article td,article th{padding:6px 5px}
 <label>Compare Recall with<select id="policy"></select></label>
 </div>
 <div id="stages"></div>
-<div class="time"><strong id="position"></strong><button id="prev" aria-label="Previous scene">−</button><input id="scene" aria-label="Live scene" type="range" min="1025" max="1536" value="1033"><button id="next" aria-label="Next scene">+</button></div>
+<div class="time"><strong id="position"></strong><button id="prev" aria-label="Previous scene">−</button><input id="scene" aria-label="Live scene" type="range" min="1025" max="1536" value="1034"><button id="next" aria-label="Next scene">+</button></div>
 <div id="truth"></div>
 <p id="context"></p>
 <button id="alarm"></button>
@@ -52,7 +52,7 @@ article table{font-size:13px}article td,article th{padding:6px 5px}
 <div class="scroll">
 <table><thead><tr><th>Method</th><th>Checks</th><th>Restarts</th><th>First 8</th><th>First 32</th><th>All 512</th><th>Final test</th><th>Exact</th></tr></thead>
 <tbody id="totals"></tbody></table></div>
-<p class="hint">Checks count foregone challengers. Restarts count receivers that reinstated saved IDs. Errors start at scene 1,025. Final test counts errors on 2,048 fresh predictions. Exact counts leaders using the current pair with all four XOR votes correct at 1,536.</p>
+<p class="hint">Checks count foregone challengers. Restarts count receivers that reinstated saved IDs. Errors start at scene 1,025. Final test counts errors on 2,048 fresh predictions. Exact counts leaders using the current pair with all four required votes correct at 1,536.</p>
 </section>
 <p class="hint">Reset keeps ordinary challengers. Probe ignores the test. On four matches, Addresses restores the inputs with empty votes. Recall restores the old ballot. Borrow uses the second leader’s signs on the same ballot. Blind always restores the old ballot after four checks. All methods use two pair checks per receiver per scene. Tables and pattern counts use the order 00, 01, 10, 11. A dot predicts zero. IDs start at one.</p>
 </main>
