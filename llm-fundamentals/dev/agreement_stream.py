@@ -19,7 +19,7 @@ class Cache:
     def __init__(self,net):
         self.net = net
         self.end = 0
-        self.memory = torch.empty((3,2,1,4,128,32),device='cpu',dtype=torch.float64)
+        self.memory = torch.empty((3,2,1,4,128,32),device='cpu',dtype=net.pos.dtype)
 
     def predict(self,ids):
         start = self.end

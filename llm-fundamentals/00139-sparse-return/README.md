@@ -1,6 +1,6 @@
 # F00139 · Can a dormant reader help on the very first return?
 
-**Planned · 28 December 2026** · [Plan](../tasks/00127-sparse-return.md) · [Reproduce](Makefile)
+**Running · 28 December 2026** · [Plan](../tasks/00127-sparse-return.md) · [Reproduce](Makefile)
 
 Test whether the two cheaper F138 rules preserve the first
 unexpected Shakespeare prediction during continued learning.

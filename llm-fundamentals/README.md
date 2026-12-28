@@ -311,7 +311,7 @@ pip install torch numpy
 | [00136-wake-style](./00136-wake-style/) | Complete | On two frozen F132 pairs, choosing after 32 saved 37.50% with worst loss +0.01797. Agreement cut the worst gap to +0.00204 and saved about 30%. Leaving the idle reader off cost 0.699 and 0.723 on Shakespeare. |
 | [00137-rouse](./00137-rouse/) | Complete | One prefix saved 22.16% of balanced forecasts on 12/12 frozen pairs. The worst Shakespeare gap was +0.02337. Skipping hurt on 167 of 168 skipped Shakespeare passages. |
 | [00138-invite-release](./00138-invite-release/) | Complete | Rouse + Agree saved 38.60% of forecasts across twelve frozen F135 pairs. Prefix alone also passed all twelve and saved 37.50%. Rouse + Prefix saved 43.04% but missed on Shakespeare twice. |
-| [00139-sparse-return](./00139-sparse-return/) | Planned | Compare the first rare Shakespeare returns and actual forecast time on paired continuing streams from F135. |
+| [00139-sparse-return](./00139-sparse-return/) | Running | Compare the first rare Shakespeare returns and actual forecast time on paired continuing streams from F135. |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 
