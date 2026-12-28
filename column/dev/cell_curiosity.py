@@ -110,7 +110,7 @@ def evaluate(groups, inputs, targets, steps):
 
 
 def dataset(seed):
-    # C16's third return uses a binary encoding. Here each field has four values.
+    # Use the separate field labels so each group sees only its chosen target.
     x, y, _ = make_conjunction_data(STEPS*BATCH+TEST, n_inputs=2*WIDTH, n_features=2,
                                     n_values=CLASSES, noise=0.2, seed=seed)
     return torch.from_numpy(x), torch.from_numpy(y).long()
