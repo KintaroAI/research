@@ -306,6 +306,7 @@ pip install torch numpy
 | [00131-twice](./00131-twice/) | Complete | Ten live splits passed. Both gradual backups were four updates old when activated. Each learned over 2,000 Shakespeare passages. Two starts had no earlier Shakespeare training. |
 | [00132-first-gradual](./00132-first-gradual/) | Complete | Twice detected a gradual first Shakespeare encounter after two examples in both seeds. It beat Single by 0.493 and 0.514 bits per character after return and saved 12.5% of Permanent’s live forecasts. |
 | [00133-quiet-stories](./00133-quiet-stories/) | Complete | Twice stayed quiet on twelve plain streams. It caught all twelve changes by their seventh Shakespeare passage but only eight by the 128-passage deadline. Rolling missed all twelve deadlines and signaled on one control. |
+| [00136-wake-style](./00136-wake-style/) | Planned | Test whether F116 agreement preserves both F132 styles while saving forecasts after a return to stories. |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 
