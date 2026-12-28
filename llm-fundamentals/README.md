@@ -307,6 +307,7 @@ pip install torch numpy
 | [00132-first-gradual](./00132-first-gradual/) | Complete | Twice detected a gradual first Shakespeare encounter after two examples in both seeds. It beat Single by 0.493 and 0.514 bits per character after return and saved 12.5% of Permanent’s live forecasts. |
 | [00133-quiet-stories](./00133-quiet-stories/) | Complete | Twice stayed quiet on twelve plain streams. It caught all twelve changes by their seventh Shakespeare passage but only eight by the 128-passage deadline. Rolling missed all twelve deadlines and signaled on one control. |
 | [00136-wake-style](./00136-wake-style/) | Under review | On two frozen F132 pairs, choosing after 32 saved 37.50% with worst loss +0.01797. Agreement cut the worst gap to +0.00204 and saved about 30%. Leaving the idle reader off cost 0.699 and 0.723 on Shakespeare. |
+| [00138-invite-release](./00138-invite-release/) | Planned | Combine invitation and early release on twelve frozen F135 pairs. |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 
