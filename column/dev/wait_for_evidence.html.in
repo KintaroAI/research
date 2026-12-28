@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>C103 · Wait for evidence</title>
+<style>
+*{box-sizing:border-box}
+:root{--bg:#f7f5ef;--ink:#182f3a;--sub:#48616a;--edge:#dbe2e2;--focus:#235986;--cool:#dfedfa;--amber:#e4b468;--gray:#c7d3d9;--heat:#f8dfc7}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1130px;margin:auto;padding:25px}
+h1{font:normal clamp(32px,5vw,47px)/1.16 Georgia,serif;letter-spacing:-.02em;margin:6px 0}
+h2{font:normal 26px/1.2 Georgia,serif;margin:0 0 9px}
+h3{font-size:16px;margin:12px 0 4px}
+small,label,th{font-size:12px;font-weight:650;color:var(--sub)}
+header small{letter-spacing:.13em;color:var(--focus)}
+p{font-size:14px;color:var(--sub);margin:6px 0;max-width:94ch}
+section{border:1px solid var(--edge);background:white;border-radius:11px;min-width:0;padding:18px}
+.grid,.controls{display:grid;gap:14px;margin:14px 0}
+.controls{grid-template-columns:1fr 1fr}
+.grid{grid-template-columns:minmax(0,1.7fr) minmax(0,1fr)}
+select{display:block;font:inherit;font-size:15px;background:#fff;color:var(--ink);border:1px solid #b2c2c5;border-radius:5px;padding:7px;width:100%;cursor:pointer;margin-top:3px}
+.scroll{overflow:auto}
+table{border-collapse:collapse;width:100%;margin:8px 0}
+th,td{text-align:right;white-space:nowrap;border-top:1px solid var(--edge);padding:7px 6px}
+th:first-child,td:first-child{text-align:left}
+td{font-size:14px}
+.focus{background:var(--cool)}
+.big{display:block;font:normal 35px/1.1 Georgia,serif;color:var(--focus)}
+.note{padding:6px 10px;border-left:3px solid var(--focus);margin:12px 0}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--sub);margin:10px 0}
+.legend span:before{content:"";display:inline-block;width:14px;height:9px;margin-right:5px;background:var(--fill)}
+.tracebar{width:100%;display:flex;min-width:205px;height:12px;background:#f1f1f1;border-radius:3px;overflow:hidden}
+.tracebar i{height:100%;display:block}
+.discovery{--fill:var(--gray);background:var(--fill)}
+.lessons{--fill:var(--amber);background:var(--fill)}
+.practice{--fill:var(--focus);background:var(--fill)}
+.legend span{background:none}
+button{background:none;color:var(--focus);font:inherit;font-weight:bold;text-decoration:underline;cursor:pointer;border:none;padding:2px}
+.callout{background:#eff5f6;padding:10px;border-radius:5px;margin-top:10px}
+#output td,#verification td{font-size:13px}
+#trace td:nth-child(2){width:52%}
+.warn{background:var(--heat)}
+@media(max-width:960px){.grid{grid-template-columns:minmax(0,1fr)}main{padding:14px}section{padding:14px}}
+@media(max-width:660px){main{padding:9px}section{padding:10px}.controls{gap:8px}th,td{padding:6px 5px}.scroll:before{content:"Scroll tables to see all columns.";font-size:12px;color:var(--sub)}}
+</style>
+</head><body>
+<main>
+<header><small>C103 · LOWER RULES AND EARLY PRACTICE</small>
+<h1>Wait for evidence</h1>
+<p>Should a sender keep taking lessons when two rules still fit at the deadline? Compare the network with direct readers that start as soon as they find their own four inputs.</p></header>
+<div class="grid">
+<section>
+<h2>At the same scene budget</h2>
+<div class="controls">
+<label>Layouts<select id="group"><option value="first">96 fresh · A</option><option value="second">96 fresh · B</option><option value="reused">48 from C101</option></select></label>
+<label>Scene<select id="scene"></select></label>
+</div>
+<p id="size"></p>
+<div class="scroll"><table>
+<thead><tr><th>Method</th><th>Solved</th><th>Correct</th><th>Full</th><th>Test errors</th><th>Live errors</th></tr></thead>
+<tbody id="summary"></tbody>
+</table></div>
+<p>Solved requires the correct inputs, a complete output table and a correct function on every assignment. Correct includes lucky defaults. Full counts tables with every entry visited, including wrong functions.</p>
+</section>
+<section>
+<h2>Wait versus Local</h2>
+<div class="note" id="delta"></div>
+<p id="pairs"></p>
+<p id="omit"></p>
+<div class="callout"><strong>By the last scene</strong><p id="cost"></p><p id="gain"></p></div>
+<h3>What did waiting change?</h3>
+<p>Unique forces a decision after 256 lessons. Wait continues until only one rule remains. Barrier and Together hold all readers for the last sender with and without the deadline. Shift and Move rotate the corresponding waits seven ways.</p>
+<p>Local reads the raw quartet as soon as each reader finds it. Direct waits for all readers to finish discovery.</p>
+</section>
+</div>
+<div class="grid">
+<section>
+<h2>One walk through 1,024 scenes</h2>
+<div class="controls"><label>Layout<select id="layout"></select></label><label>Method<select id="arm"></select></label></div>
+<p id="special"></p>
+<div class="legend"><span class="discovery">Discovery</span><span class="lessons">Waiting for messages</span><span class="practice">Output practice</span></div>
+<div class="scroll"><table>
+<thead><tr><th>Reader</th><th>Training</th><th>First vote</th><th>Entries</th><th>Errors</th></tr></thead>
+<tbody id="trace"></tbody>
+</table></div>
+<p id="layoutInfo"></p>
+<div class="callout"><strong>What happened at the deadline?</strong><p id="extension"></p></div>
+</section>
+<section>
+<h2>Trace a reader</h2>
+<label>Reader<select id="reader"></select></label>
+<p id="support"></p>
+<div id="verification"></div>
+<h3>First visit to each output entry</h3>
+<div class="scroll"><table>
+<thead><tr><th>Key</th><th>First scene</th><th>Margin</th><th>Output</th></tr></thead>
+<tbody id="output"></tbody>
+</table></div>
+<p>Positive margins predict one. A blank entry defaults to zero. Reader, position and sender indices start at zero.</p>
+</section>
+</div>
+</main>
+<script>
+const data=@SUMMARY@;
+const el=k=>document.getElementById(k),range=n=>[...Array(n).keys()];
+const format=x=>x.toLocaleString('en-US',{maximumFractionDigits:2});
+function options(id,keys,label=v=>v){
+ const box=el(id),last=box.value;
+ box.replaceChildren(...keys.map(v=>new Option(label(v),v)));
+ if(keys.map(String).includes(last))box.value=last;
+}
+options('scene',[256,384,512,640,768,896,1024]);el('scene').value='640';
+options('reader',range(8),r=>'Reader '+r);
+function aggregate(){
+ const g=el('group').value,t=el('scene').value,s=data.scores[g],ids=data.groups[g];
+ const p=data.paired[g].Local[t],key=k=>k+'_'+t;
+ const n=ids.length;
+ el('size').textContent=format(n*8)+' readers · '+format(n*8*512)+' test answers · '+format(n*8*t)+' live predictions';
+ const names=['Wait','Local','Unique','Direct','Together','Barrier','Fixed64','Fixed128','Fixed256','Move mean','Shift mean'];
+ el('summary').innerHTML=names.map(name=>{
+  const group=name.endsWith(' mean')?range(7).map(i=>name.split(' ')[0]+(i+1)):[name];
+  if(!group.every(m=>s[m]))return '';
+  const row=['exact','functional','full','errors','live'].map(k=>group.reduce((v,m)=>v+s[m][key(k)],0)/group.length);
+  return '<tr class="'+(name==='Wait'?'focus':'')+'"><td>'+name+'</td>'+row.map(x=>'<td>'+format(x)+'</td>').join('')+'</tr>';
+ }).join('');
+ const diff=p.difference[1];
+ el('delta').innerHTML='<span class="big">'+format(Math.abs(diff))+'</span><strong>'+(diff>0?'fewer':diff<0?'more':'difference in')+' test mistakes with Wait</strong>';
+ el('pairs').textContent='By layout, Wait made fewer test errors on '+p.lower+', tied on '+(n-p.lower-p.higher)+' and made more on '+p.higher+'.';
+ el('omit').textContent=p.leave_one_out?'Wait keeps both advantages when any one layout is left out.':p.wins?'Wait leads in solved readers and errors, but a single layout matters.':'Wait does not lead on both solved readers and test errors at this scene.';
+ const delays=ids.filter(i=>data.layouts[i].extensions.length);
+ const extra=s.Wait.cost_teacher_bits-s.Unique.cost_teacher_bits;
+ el('cost').textContent=s.Unique.forced+' senders reached the deadline unresolved on '+delays.length+' layouts. Wait took '+format(extra)+' additional teaching bits.';
+ el('gain').textContent='Final test errors · Wait '+format(s.Wait.errors_1024)+', Unique '+format(s.Unique.errors_1024)+', Local '+format(s.Local.errors_1024)+'.';
+ options('layout',ids,v=>v+(delays.includes(v)?' · tie':''));
+ el('special').innerHTML='Inspect a forced choice · '+(delays.length?delays.map(i=>'<button data-walk="'+i+'">'+i+'</button>').join(' '):'None in this group');
+}
+function layout(){
+ const record=data.layouts[el('layout').value];
+ options('arm',data.arms.filter(m=>record.stats[m]));
+ const arm=el('arm').value,f=record.stats[arm],n=f.net,clock=f.schedule,selected=+el('reader').value;
+ const bars=(name,t)=>'<i class="'+name+'" style="width:'+(100*t/1024)+'%"></i>';
+ el('trace').innerHTML=f.paths.map((p,r)=>{
+   const first=clock.starts[r],disc=arm==='Local'?first-1:clock.discovery.cut;
+   const strip=bars('discovery',disc)+bars('lessons',first-1-disc)+bars('practice',1025-first);
+   return '<tr class="'+(r===selected?'focus':'')+'"><td><button data-row="'+r+'">R'+r+'</button></td><td><div class="tracebar">'+strip+'</div></td><td>'+(first<=1024?first:'—')+'</td><td>'+clock.first[r].filter(x=>x).length+' / '+n.tables[r].length+'</td><td>'+f.errors[r]+'</td></tr>';
+ }).join('');
+ el('layoutInfo').textContent='Last discovery at '+clock.discovery.cut+'. '+f.checkpoints.at(-1).exact+' of 8 solved. '+format(f.costs.reader_reads)+' output votes and '+format(f.costs.unused)+' unused message deliveries.';
+ el('support').textContent='Inputs '+n.inputs[selected].join(', ')+'. '+f.paths[selected].errors+' wrong assignments out of '+f.paths[selected].domain+'.';
+ el('verification').innerHTML=n.senders.length?n.routes[selected].map(i=>{
+  const rule=n.rules[i],open=clock.unresolved?.includes(i);
+  const timing=open?'Unresolved at the final scene.':'Locked at '+clock.stops[i]+' after '+(clock.stops[i]-clock.discovery.cut)+' lessons.';
+  return '<div class="callout">Sender '+i+' · positions '+n.senders[i].join(' and ')+'<br>'+timing+'<br>'+rule.events+' pair changes · '+rule.ties+' best rule'+(rule.ties===1?'':'s')+(open?'':'<br>Frozen table '+rule.table)+'</div>';
+ }).join(''):'<p>Direct reads the four raw inputs with no sender.</p>';
+ el('output').innerHTML=clock.first[selected].map((v,i)=>'<tr class="'+(v?'':'warn')+'"><td>'+i.toString(2).padStart(n.senders.length?2:4,'0')+'</td><td>'+(v??'—')+'</td><td>'+n.margins[selected][i]+'</td><td>'+n.tables[selected][i]+'</td></tr>').join('');
+ el('extension').textContent=record.extensions.length?record.extensions.map(z=>'Sender '+z.sender+' serves readers '+z.subscribers.join(', ')+'. Wait took '+z.extra+' more lessons and '+(z.unresolved?'remained unresolved.':z.changed?'chose a different rule.':'confirmed the original choice.')).join(' '):'All senders reached a unique decision within 256 lessons.';
+}
+document.addEventListener('input',()=>{aggregate();layout()});
+document.addEventListener('click',e=>{
+ const entry=e.target.dataset;
+ if(entry.row!==undefined){el('reader').value=entry.row;layout()}
+ if(entry.walk!==undefined){
+  el('layout').value=entry.walk;el('arm').value='Wait';
+  el('reader').value=data.layouts[entry.walk].extensions[0].subscribers[0];layout();
+ }
+});
+aggregate();layout();
+</script>
+</body></html>
