@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>F116 · When two parts of a passage agree</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#222f40;--muted:#47596d;--line:#d4dee3;--tint:#e0f1ef;--green:#046559;--bad:#a53214}
+body{max-width:1060px;margin:auto;padding:35px 20px 55px;background:#fbfbf8;color:var(--ink);font:16px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+h1,h2,p{margin:0}
+h1{font:600 clamp(1.8rem,4.3vw,2.8rem)/1.15 Georgia,serif;letter-spacing:-.02em;margin:9px 0 12px}
+h2{font-size:1.24rem;line-height:1.25;margin:28px 0 8px}
+p{max-width:94ch;color:var(--muted)}
+header p{margin:5px 0}
+small{font-weight:700;letter-spacing:.09em;color:var(--green)}
+#result{color:var(--ink)}
+form{display:grid;grid-template-columns:1fr 1fr 1.7fr 1.75fr;gap:15px;border-block:1px solid var(--line);margin:22px 0;padding:13px 0}
+label{font-size:.87rem;font-weight:620}
+select,button{cursor:pointer;font:inherit;color:inherit}
+select{display:block;width:100%;padding:8px 5px;font-size:.95rem;font-weight:500;margin-top:4px;background:white;border:1px solid #a5b8bf;border-radius:5px}
+button{border:0;background:none;color:var(--green);font-weight:650;text-decoration:underline;text-underline-offset:3px;padding:3px 0}
+[aria-pressed=true]{text-decoration:none;color:var(--ink)}
+:focus-visible{outline:3px solid #986629}
+.scroll{overflow:auto;max-width:100%;border-radius:6px;border:1px solid var(--line);margin:10px 0;background:white}
+table{width:100%;font-size:.9rem;border-spacing:0;white-space:nowrap;text-align:right}
+td,th{padding:.45rem .54rem;border-bottom:1px solid #e3e8eb}
+th{background:#edf3f6;font-weight:600}
+td:first-child,th:first-child{position:sticky;left:0;text-align:left}
+td:first-child{background:white;font-weight:570}
+tr:last-child td{border:none}
+tr.selected td{background:var(--tint)}
+.good{font-weight:650;color:var(--green)}
+.bad{font-weight:650;color:var(--bad)}
+.note{font-size:.91rem}
+#checks{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:.93rem;margin-top:7px}
+#probe{display:inline-block;width:145px;margin:10px 0 8px 8px}
+#speeds tr:last-child td{font-weight:650;background:#f0f6f6}
+.track{display:inline-block;width:130px;background:#dfebeb;height:12px;vertical-align:middle;margin-right:8px}
+.track i{display:block;height:100%;background:#18746c}
+.track .negative{background:#bc5533}
+details{margin-top:20px;border-top:1px solid var(--line);padding:12px 0}
+details p{font-size:.94rem;margin:8px 0}
+summary{font-weight:650;cursor:pointer}
+@media(max-width:820px){
+ form{grid-template-columns:1fr 1fr;gap:10px}
+ body{padding:18px 13px 36px}
+}
+@media(max-width:460px){
+ form label:nth-child(n+3){grid-column:1/-1}
+}
+</style>
+<header>
+<small>F116 &nbsp; / &nbsp; CACHED PREDICTION</small>
+<h1>When two parts of a passage agree</h1>
+<p id="result"></p>
+<p>Pick the better predictor on 32 observed targets. Start the next 96 with both predictors at equal weight. Agree keeps only the prefix winner when it also leads by eight bits within the continuation.</p>
+</header>
+<form>
+<label>Prior order<select id="order"><option value="SG">S then G</option><option value="GS">G then S</option></select></label>
+<label>F111 copy<select id="arm"><option>Most</option><option>Least</option></select></label>
+<label>Probe set<select id="part"><option value="new">New confirmation</option><option value="early">F114 confirmation</option><option value="prior">F112 confirmation</option><option value="development">F112 development</option></select></label>
+<label>Work per excerpt<select id="budget"><option value="cached">Reuse both prefixes</option><option value="reread">Re-read prefixes once</option><option value="uncached">Recompute all context</option></select></label>
+</form>
+<main>
+<h2>Cost and performance</h2>
+<p class="note" id="context"></p>
+<div class="scroll" tabindex="0" role="region" aria-label="Loss and cost by rule">
+<table><thead><tr><th>Rule</th><th>Dual</th><th>Positions</th><th>Saved</th><th>H loss</th><th>Worst old Δ</th><th>Worst Δ vs Adaptive</th><th>Tests</th></tr></thead><tbody id="rules"></tbody></table>
+</div>
+<p class="note">Select a rule for details. Dual counts continuation targets with two forecasts. Positions include prefix selection. Savings compare with Adaptive. The worst old change is against Original. Lower loss is better.</p>
+<h2 id="name"></h2>
+<p id="note"></p>
+<div id="checks"></div>
+<div class="scroll" tabindex="0" role="region" aria-label="Work and loss by probe">
+<table><thead id="columns"></thead><tbody id="groups"></tbody></table>
+</div>
+<p class="note">Losses are bits per character. Intervals for Agree use 4,000 paired passage resamples of the difference from Adaptive.</p>
+<h2>What happened when Agree let one predictor go?</h2>
+<p>First means the first eight-bit lead agreed with the prefix. Later means the initial lead favored the other predictor. A reversal means the dropped predictor would have won the remaining targets.</p>
+<label>Inspect probe<select id="probe"></select></label>
+<p id="account" class="note"></p>
+<div class="scroll" tabindex="0" role="region" aria-label="Release and reversal counts">
+<table><thead><tr><th>Kept</th><th>Releases</th><th>Reversals</th><th>Reversal cost</th><th>Other cost</th></tr></thead><tbody id="drops"></tbody></table>
+</div>
+<p class="note">Each contribution is a signed change against Adaptive, averaged over the entire probe. Unreleased passages contribute zero.</p>
+<h2>Measured CPU time</h2>
+<p id="hardware" class="note"></p>
+<div class="scroll" tabindex="0" role="region" aria-label="CPU timing">
+<table><thead><tr><th>Probe</th><th>Adaptive ms</th><th>Agree ms</th><th>Saved</th></tr></thead><tbody id="speeds"></tbody></table>
+</div>
+<p id="speedNote" class="note"></p>
+<details open><summary>Design and thresholds</summary>
+<p>S is Shakespeare. G and H are GPT-4 and GPT-3.5 TinyStories. S i/o and G i/o exchange those letters. End S and End G are earlier retention tests. Most and Least trained the copy selected by the largest or smallest update count in the first 64 H exposures.</p>
+<p>Table 25 offers two or four originals. The best on the prefix faces the new copy. Adaptive updates their relative weights after each observed continuation character, with zero switching. The target that triggers a release always uses both.</p>
+<p>Require a gain of at least 0.03 over Original on H, H within +0.03 of F109 Current, each old test within +0.03 of Original, every probe within +0.01 of Adaptive, and at most 48 dual targets on average. A separate timing test compares worst excess against Clock and Hold at similar cost on the new set.</p>
+</details>
+</main>
+<script>
+const report=REPORT_HERE
+const elapsed=TIME_HERE
+const by=id=>document.getElementById(id)
+const flag=(ok,t)=>'<span class="'+(ok?'good':'bad')+'">'+t+'</span>'
+const f=x=>x.toFixed(5)
+const delta=x=>(x>0?'+':'')+f(x)
+const percent=x=>(100*x).toFixed(1)+'%'
+const row=cells=>'<tr><td>'+cells.join('</td><td>')+'</td></tr>'
+const label=k=>({Sio:'S i/o',Gio:'G i/o','end-S':'End S','end-G':'End G'}[k]||k)
+const view=()=>report.cases[by('order').value][by('arm').value]
+const cases=()=>view().sets[by('part').value]
+const ruleText={
+ Original:'Choose the best eligible original on the prefix.',
+ Current:'Choose the best eligible F109 Table learner on the prefix.',
+ Plain:'Use the updated copy if it saved any bits on the prefix.',
+ Guard:'Require more than two bits of prefix savings for the copy.',
+ Adaptive:'Keep both predictors for the entire continuation.',
+ Odds:'Keep the leader at the first eight-bit lead in the continuation.',
+ Agree:'Require the prefix winner to lead by eight bits in the continuation.',
+ Clock:'Commit to the continuation leader at the average development duration of Agree, rounded.',
+ Hold:'Keep both throughout on a random subset. Otherwise commit at the first eight-bit lead.'
+}
+const p=report.decision.primary
+by('result').innerHTML=flag(p,p?'Passed.':'Missed.')+' The primary test requires Agree to qualify in both orders on all four sets with Most. '+(report.decision.timing?'The separate timing comparison passed.':'The separate timing comparison did not pass.')
+let method='Agree'
+function release(){
+ const k=by('probe').value
+ const g=cases().Agree.groups[k], details=g.release
+ by('account').textContent='On '+label(k)+', Agree stopped early '+g.released+' times out of '+g.n+' and kept both throughout '+details.no_release.n+' times.'
+ let html=''
+ for(const when of ['first','later']){
+  for(const expert of ['original','copy']){
+   const id=when+'_'+expert+'_', a=details[id+'lost'], b=details[id+'kept']
+   html+=row([(when==='first'?'First':'Later')+' · '+expert,a.n+b.n,a.n,delta(a.contribution),delta(b.contribution)])
+  }
+ }
+ by('drops').innerHTML=html
+}
+function speeds(){
+ const stats=elapsed[by('order').value]
+ by('hardware').textContent=elapsed.cpu+' · one CPU thread. These measurements always use Most on the new set in the selected order. They include prefix processing and incremental predictions over 96 targets.'
+ by('speeds').innerHTML=Object.entries({...stats.groups,All:stats}).map(([k,v])=>{
+  const chart='<span class="track"><i class="'+(v.saving<0?'negative':'')+'" style="width:'+Math.min(100,100*Math.abs(v.saving))+'%"></i></span>'
+  return row([label(k),v.adaptive_ms.toFixed(2),v.agree_ms.toFixed(2),chart+percent(v.saving)])
+ }).join('')
+ by('speedNote').textContent='Mean milliseconds per passage over 16 examples per probe and four paired rounds. Savings by round were '+stats.rounds.map(r=>percent(r.saving)).join(', ')+'.'
+}
+function render(){
+ const rules=cases(),mode=by('budget').value
+ if(!rules[method])method='Agree'
+ const ref=rules.Adaptive,m=rules[method]
+ const total=Object.values(ref.groups).reduce((s,v)=>s+v.n,0)
+ by('context').textContent=rules.Clock?'Clock waits '+view().clock+' targets. Hold keeps both throughout with probability '+percent(view().p)+'. Both use timing information from F112 development only.':'Development durations set the timing controls. Clock and Hold are evaluated on the three later sets.'
+ by('rules').innerHTML=Object.entries(rules).map(([k,v])=>{
+   const cells=[v.mean.toFixed(2),(v.cost[mode]/total).toFixed(2),percent(1-v.cost[mode]/ref.cost[mode]),f(v.groups.H.bpc),delta(v.groups[v.old].delta),delta(v.groups[v.worst].vs_adaptive),flag(v.passed,v.passed?'Pass':'Miss')]
+   return '<tr class="'+(k===method?'selected':'')+'"><td><button value="'+k+'" aria-pressed="'+(k===method)+'">'+k+'</button></td><td>'+cells.join('</td><td>')+'</td></tr>'
+ }).join('')
+ by('name').textContent=method+' by probe'
+ by('note').textContent=ruleText[method]
+ const checks={retain:'Old skills',acquire:'H gain',near_current:'H vs Current',near_adaptive:'Near Adaptive',work:'Work'}
+ by('checks').innerHTML=Object.entries(m.checks).map(([k,v])=>flag(v,(v?'Pass · ':'Miss · ')+checks[k])).join('')
+ const columns=['Probe','n','Dual','Positions','Saved','Loss','Δ Original','Δ Odds','Δ Adaptive']
+ if(method==='Agree')columns.push('95% interval')
+ by('columns').innerHTML='<tr><th>'+columns.join('</th><th>')+'</th></tr>'
+ by('groups').innerHTML=Object.entries(m.groups).map(([k,g])=>{
+   const values=[label(k),g.n,g.mean.toFixed(2),(g.cost[mode]/g.n).toFixed(2),percent(1-g.cost[mode]/ref.groups[k].cost[mode]),f(g.bpc),delta(g.delta),delta(g.vs_odds),delta(g.vs_adaptive)]
+   if(g.ci)values.push('['+g.ci.vs_adaptive.map(delta).join(', ')+']')
+   return row(values)
+ }).join('')
+ const probe=by('probe').value||'Gio'
+ by('probe').innerHTML=Object.keys(m.groups).map(k=>'<option value="'+k+'">'+label(k)+'</option>').join('')
+ by('probe').value=m.groups[probe]?probe:'Gio'
+ release()
+ speeds()
+}
+for(const id of ['order','arm','part','budget'])by(id).addEventListener('change',render)
+by('probe').addEventListener('change',release)
+by('rules').addEventListener('click',e=>{
+ if(e.target.tagName!=='BUTTON')return
+ method=e.target.value
+ render()
+ by('rules').querySelector('button[aria-pressed=true]').focus({preventScroll:true})
+})
+render()
+</script>
+</html>
