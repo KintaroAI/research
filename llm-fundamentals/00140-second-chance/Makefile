@@ -11,7 +11,7 @@ export CUDA_VISIBLE_DEVICES :=
 export OMP_NUM_THREADS := 1
 export MKL_NUM_THREADS := 1
 export OPENBLAS_NUM_THREADS := 1
-.PHONY: test data run score page verify compare
+.PHONY: test data run score details page verify compare
 test:
 	cd ../dev && $(abspath $(PYTHON)) -B -m unittest -v test_return_text test_sparse_return test_return_score test_second_chance test_chance_text test_chance_score
 data: test
@@ -20,6 +20,8 @@ run: data
 	$(PYTHON) -Bu ../dev/second_chance.py "$(LIVE)" "$(OUT)" "$(WORKERS)"
 score:
 	$(PYTHON) -Bu ../dev/chance_score.py "$(OUT)"
+details:
+	$(PYTHON) -Bu ../dev/chance_detail.py "$(OUT)"
 page:
 	$(PYTHON) -Bu ../dev/chance_page.py "$(OUT)"
 verify:
