@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>C47 · Two readings of the same moves</title>
+<style>
+*{box-sizing:border-box}
+body{margin:26px auto 40px;padding:0 12px;max-width:1000px;background:#eff3f6;color:#162e46;font:16px/1.45 system-ui}
+h1{font:600 clamp(30px,5vw,46px)/1.08 Georgia;margin:10px 0}
+h2{font-size:1.18rem;line-height:1.3;margin:0 0 12px}
+p{max-width:80ch;margin:10px 0}
+header>small:first-child{letter-spacing:.1em;font-weight:650}
+small,footer{color:#455f76;font-size:.9rem}
+section{background:white;border:1px solid #d5dfe8;border-radius:15px;padding:clamp(12px,3vw,23px);margin:14px 0}
+a,b{color:#116558}
+select,button,input{font:inherit;color:inherit;max-width:100%;accent-color:#146456}
+select,button{border:1px solid #a8b8ca;border-radius:7px;background:white;padding:5px 9px;cursor:pointer}
+button:hover{background:#e9f0f5}
+.controls{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px;margin:12px 0}
+label{max-width:100%}
+code,mark{font-family:ui-monospace,monospace;letter-spacing:.03em;overflow-wrap:anywhere}
+button:disabled{opacity:.5;cursor:auto}
+#headline,.spread{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+#headline>div{background:#163850;color:white;border-radius:11px;padding:10px 16px}
+#headline>div:first-child{background:#086556}
+#headline strong,#headline small{display:block}
+#headline strong{font-size:clamp(21px,3.5vw,30px)}
+#headline small{color:#e8f3f9}
+.note{padding:9px 12px;border-radius:8px;background:#eef4f8;margin:12px 0}
+.gridrow{display:grid;grid-template-columns:7rem 1fr;align-items:center;gap:8px;margin-top:7px;font-size:.95rem}
+.strip{display:grid;overflow:hidden;font:600 clamp(12px,2.5vw,17px)/2 monospace;text-align:center;border-radius:6px}
+.strip span{background:#395b7c;color:white;border-left:2px solid white}
+.strip span:first-child{border-left:0}
+.strip .inside{background:#ffda82;color:#493000}
+.strip .plain{background:#e7eef6;color:#173451;border-left:0}
+.right,mark{color:#07584d;background:#d4f3e9}
+.wrong,.board .wrong{color:#8e3319;background:#ffddce}
+.spread{grid-template-columns:1fr 1fr;margin:14px 0;text-align:center}
+.spread>article{border:1px solid #d9e4ed;border-radius:10px;min-width:0;padding:10px}
+h3{font-size:1rem;margin:0}
+.board{max-width:195px;aspect-ratio:1;margin:8px auto;display:grid;grid-template-columns:repeat(6,1fr);gap:2px;font-size:clamp(12px,2vw,15px);font-variant-numeric:tabular-nums}
+.board span{display:grid;place-items:center;background:#e6eff6;border-radius:3px}
+.spread code{display:block;font-size:clamp(12px,1.8vw,16px);margin:7px 0}
+.spread strong{display:block;border-radius:6px;padding:4px;font-size:.9rem}
+table{width:100%;border-collapse:collapse;font-size:clamp(13px,2.4vw,16px);text-align:center;font-variant-numeric:tabular-nums}
+th,td{border:3px solid white;padding:6px 3px}
+td{background:#eef4f8}
+th:first-child{text-align:left}
+#details td small{display:block;font-size:.9em}
+.scroll{overflow-x:auto}
+@media(max-width:720px){
+ body{font-size:15px}
+ .spread{gap:6px}
+ .spread>article{padding:6px}
+ #headline{grid-template-columns:1fr;gap:6px}
+ #headline>div{padding:8px 12px}
+ #headline strong{float:right;font-size:20px}
+ #headline small{clear:both}
+ .gridrow{grid-template-columns:1fr;gap:2px;margin-top:10px}
+ th,td{padding:5px 2px;border-width:2px}
+}
+@media(max-width:460px){
+ .spread{grid-template-columns:1fr}
+ .spread code{font-size:15px}
+ .board{font-size:14px}
+ #details{font-size:11px}
+}
+button[aria-pressed=true]{background:#086556;color:white;border-color:#086556}
+.chosen .strip{box-shadow:0 0 0 2px #086556}
+.gridrow.chosen strong{color:#086556}
+.spread .chosen{border-color:#086556;box-shadow:inset 0 0 0 1px #086556;background:#f6fcfa}
+.spread strong{background:#edf2f6;color:#33536e}
+.spread .chosen strong{background:#d4f3e9;color:#07584d}
+td.bar{background:linear-gradient(90deg,#cfdfed var(--p),#edf3f8 var(--p))}
+tr.em td.bar{background:linear-gradient(90deg,#bcead8 var(--p),#e0f6ef var(--p));color:#095746;font-weight:700}
+</style>
+<header>
+<small>LOCAL COMPUTATION &nbsp; / &nbsp; C47</small>
+<h1>Two readings of the same moves</h1>
+<p>Allow <code>BAB</code> as a group. Now <code>BA BA AB</code> and <code>BAB AAB</code>
+are both legal. They move the board identically, but replacing the first two groups can change the result. Could two earlier events help the learner choose?</p>
+<div id="headline"></div>
+</header>
+<section>
+<h2>1 · Change what happened just before the moves</h2>
+<p>Try the report example with A, then use B at the same start to see the difference disappear.</p>
+<p>A learner chooses a reading after observing X then Y or Y then X. Try changing the order. The 15 moves and edit stay fixed. Green outlines mark the learner’s selection.</p>
+<div class="controls">
+<label>Seed <select id="seed"></select></label>
+<label>Examples <select id="bucket"><option value="All">All</option><option value="New">Outside C46</option><option value="Old">In C46</option></select></label>
+<label>String <select id="example"></select></label>
+<button id="next">Next string</button><button id="reset">Report example</button>
+</div>
+<div class="controls" id="orders" role="group" aria-label="Preceding events">
+<button id="XY">X → Y</button><button id="YX">Y → X</button><button id="Hidden">Hide order</button>
+</div>
+<div class="controls">
+<button id="tie">Next uninformative order</button>
+<button id="miss">Next less likely choice</button>
+</div>
+<div id="before"></div>
+<div id="info" class="note" aria-live="polite"></div>
+<small>The five allowed groups are AB, BA, AAA, AAB and BAB. The two readings have equal probability before the preceding events are observed. Gold marks the requested edit, revealed after selection. The two shortcuts above use conflicting edits within this seed and filter.</small>
+</section>
+<section>
+<h2>2 · See when the choice changes the board</h2>
+<div class="controls">
+<label>Replace <select id="edit"></select></label>
+<label>Starting group <select id="start"></select></label>
+</div>
+<div class="controls">
+<button id="D">Next conflict</button>
+<button id="E">Next equivalent shift</button>
+<button id="S">Next identical interval</button>
+</div>
+<div id="request" class="note" aria-live="polite"></div>
+<div id="boards" class="spread"></div>
+<p><small>These odds come from the cue generator. A rotates the board 90° clockwise, B mirrors it left to right and AA makes a half turn. Each grid follows cells numbered 1–36 from the top left, row by row. Orange marks differences between the two results. Green text marks the replacement.</small></p>
+<div id="outcome"></div>
+</section>
+<section>
+<h2>3 · How the learner selected a reading</h2>
+<p id="rule"></p>
+<div class="scroll"><table id="weights"></table></div>
+<p id="scores" class="note"></p>
+<small>The learner gets one bit of feedback on each of <span id="fit"></span> 14-move training strings. A match strengthens the chosen groups relative to the alternative, and a miss reverses that update. A reading’s score adds the weights of its groups, counting repeats. Ties use the frozen C44 spelling model. Hiding the cue sums the two rows. No weights change on these tests.</small>
+</section>
+<section>
+<h2>4 · Compare all 15-move tests</h2>
+<p id="support"></p>
+<div class="scroll"><table id="details"></table></div>
+<p id="explain"></p>
+<p><small>The context comparisons all receive the same five-word list. Independent order removes the cue’s association with the reading. Swapped order gives the selector the reverse cue. The ceiling uses the actual cue reliability. Mean and Best are frozen C46 references with twelve possible pieces and no context.</small></p>
+<small>Each request has eight weighted cases, four cue draws for each possible reading. These cases reuse the same moves. “Outside C46” includes strings that require BAB in both readings. The experiment supplies the dictionary and controls the reliability of the preceding events.</small>
+</section>
+<footer>Open evaluation · <a href="summary.json">Scores and coverage</a> · <a href="evidence.json">Recorded decisions</a></footer>
+<script>
+'use strict';
+const [pieces,data]=C47_DATA;
+const $=id=>document.getElementById(id);
+const fmt=x=>x.toLocaleString('en-US');
+const pct=p=>Number((100*p).toFixed(2))+'%';
+const option=(v,t)=>'<option value="'+v+'">'+t+'</option>';
+const row=()=>data[+$('seed').value];
+const spell=p=>[...p].map(k=>pieces[k]);
+const words=['AB','BA','AAA','AAB','BAB'];
+const prior=x=>x.paths.every(p=>spell(p).includes('BAB'))?'New':'Old';
+let choices=[],order='XY';
+const record=()=>choices[+$('example').value];
+const operation=()=>row().cues[$('edit').value];
+const keys=()=>Object.keys(row().cues).sort((a,b)=>a-b);
+const limit=x=>Math.min(...x.paths.map(p=>p.length));
+const stats=()=>row().scores[$('bucket').value];
+function requests(x){
+  return keys().flatMap(id=>Array.from({length:limit(x)-row().cues[id].width+1},(_,i)=>[id,i]));
+}
+function transform(raw){
+  const result=[];
+  for(let i=0;i<36;i++){
+    let r=Math.floor(i/6), c=i%6;
+    for(const move of raw)[r,c]=move==='A'?[c,5-r]:[r,5-c];
+    result[r*6+c]=i+1;
+  }
+  return result;
+}
+function strip(name,words,start,width,picked=false){
+  const raw=name==='Moves';
+  const spans=words.map((w,i)=>{
+    const style=raw?'plain':i>=start&&i<start+width?'inside':'';
+    return '<span class="'+style+'" style="grid-column:span '+w.length+'">'+w+'</span>';
+  });
+  return '<div class="gridrow '+(picked?'chosen':'')+'"><strong>'+name+'</strong>'+
+      '<div class="strip" style="grid-template-columns:repeat('+words.join('').length+',1fr)">'+spans.join('')+'</div></div>';
+}
+function outcome(words,left,right,insert){
+  if(right>words.length)return null;
+  const prefix=words.slice(0,left).join(''),suffix=words.slice(right).join('');
+  return {moves:prefix+'<mark>'+insert+'</mark>'+suffix,map:transform(prefix+insert+suffix),left:prefix.length,right:words.join('').length-suffix.length};
+}
+const babCount=path=>spell(path).filter(w=>w==='BAB').length;
+const tied=x=>babCount(x.paths[0])===babCount(x.paths[1]);
+function probabilities(x,signal=order){
+  if(signal==='Hidden'||tied(x))return [.5,.5];
+  const more=babCount(x.paths[0])>babCount(x.paths[1])?0:1;
+  const preferred=signal==='XY' ? (more ^ row().seed) : (1 ^ more ^ row().seed);
+  return [0,1].map(i=>i===preferred ? .75 : .25);
+}
+function board(id,result,other,picked,p){
+  const cells=result.map.map((v,i)=>'<span class="'+(other.map[i]===v?'':'wrong')+'">'+v+'</span>').join('');
+  return '<article class="'+(id===picked?'chosen':'')+'"><h3>Reading '+(id+1)+' · '+pct(p)+' likely</h3>'+
+     '<code>'+result.moves+'</code><div class="board">'+cells+'</div>'+
+     '<strong>'+(id===picked?'Chosen reading':'Other reading')+'</strong>'+
+     '<small>Removes moves '+(result.left+1)+'–'+result.right+'</small></article>';
+}
+function explain(x,picked){
+  const rows=row().weights, orderRows={...rows,Hidden:rows.XY.map((v,k)=>v+rows.YX[k])};
+  const tr=(name,items)=>'<tr><th>'+name+'</th>'+items.map(n=>'<td>'+n+'</td>').join('')+'</tr>';
+  $('weights').innerHTML='<thead><tr><th>Order</th>'+words.map(w=>'<th>'+w+'</th>').join('')+'</tr></thead><tbody>'+
+    Object.entries(orderRows).map(([k,v])=>tr(k,v)).join('')+'</tbody>';
+  const scores=x.paths.map(p=>spell(p).reduce((total,w)=>total+orderRows[order][words.indexOf(w)],0));
+  $('scores').textContent=order+' · Reading 1 scores '+scores[0]+' and reading 2 scores '+scores[1]+'. '+
+    (scores[0]===scores[1]?'The tie breaker selects ':'The learner selects ')+'reading '+(picked+1)+'.';
+  $('rule').textContent='Seed '+row().seed+' · When one reading has more BAB groups than the other, X then Y favors the one with '+
+    (row().seed?'fewer':'more')+' BAB groups 3 times out of 4. Y then X reverses that preference. Both orders are uninformative on ties.';
+}
+function draw(){
+  const x=record(),p=probabilities(x),left=+$('start').value,cue=operation(),right=left+cue.width;
+  const id=requests(x).findIndex(([key,i])=>key===$('edit').value&&i===left);
+  const picked=x.paths.indexOf(x.choices[order]),w=x.paths.map(spell);
+  const result=w.map(path=>outcome(path,left,right,cue.target));
+  const text={S:'Both readings remove the same interval.',E:'The intervals differ, yet the edited boards match.',D:'The readings lead to different boards.'};
+  for(const name of ['XY','YX','Hidden'])$(name).setAttribute('aria-pressed',String(order===name));
+  $('before').innerHTML=strip('Moves',[...x.raw],left,cue.width)+
+     w.map((path,j)=>strip('Reading '+(j+1),path,left,cue.width,j===picked)).join('');
+  $('info').textContent='Picked reading '+(picked+1)+' · '+(prior(x)==='New'?'Outside C46':'In C46')+
+    '. BAB occurs '+babCount(x.paths[0])+' and '+babCount(x.paths[1])+' times respectively. '+
+    (x.choices.XY===x.choices.YX?'Reversing the events leaves the choice unchanged.':'Reversing the events changes the choice.');
+  $('request').textContent='Replace groups '+(left+1)+'–'+right+' with '+cue.target+'. '+text[x.kinds[id]];
+  $('boards').innerHTML=result.map((v,j)=>board(j,v,result[1-j],picked,p[j])).join('');
+  const chance=x.kinds[id]==='D'?p[picked]:1;
+  $('outcome').textContent='Chance of the selected board being correct for this edit · '+pct(chance)+'. '+
+     (x.kinds[id]==='D'?'Only one reading can match.':'Either reading works.');
+  explain(x,picked);
+}
+function cell(correct,total){
+  if(!total)return '<td>—</td>';
+  return '<td class="bar" style="--p:'+100*correct/total+'%">'+pct(correct/total)+
+    '<small>'+fmt(correct)+' / '+fmt(total)+'</small></td>';
+}
+function dashboard(){
+  const s=stats(),a=s.arms;
+  for(const name of ['tie','miss'])$(name).disabled=!choices.some(x=>special(x,name));
+  $('fit').textContent=fmt(row().census['14'].pairs);
+  for(const code of ['S','D','E'])$(code).disabled=!s[code];
+  const card=(label,n,note)=>'<div>'+label+'<strong>'+n+'</strong><small>'+note+'</small></div>';
+  $('headline').innerHTML=card('Conflicting edits',fmt(s.D),'of '+fmt(s.requests)+' shared requests')+
+    [['Context','With order'],['Hidden','Order hidden']].map(([k,label])=>
+       card(label,s.D?pct(a[k].conflict/(8*s.D)):'—','Correct on conflicts · seed '+row().seed)).join('');
+  $('support').textContent='Seed '+row().seed+' · '+$('bucket').selectedOptions[0].text+' · '+fmt(s.strings)+' distinct strings with exactly two readings. '+
+    fmt(s.S)+' edits used identical intervals, '+fmt(s.E)+' shifted the interval without changing the board, and '+fmt(s.D)+' gave different boards.';
+  const names={Context:'With order',Hidden:'Hidden',Independent:'Independent',Swapped:'Swapped',Ceiling:'Ceiling',Mean:'Mean',Best:'Best'};
+  $('details').innerHTML='<thead><tr><th>Method</th><th>Conflicts</th><th>Agreements</th><th>All edits</th><th>Exact reading</th></tr></thead><tbody>'+
+     Object.entries(names).map(([k,label])=>{
+       const v=a[k];
+       return '<tr class="'+(k==='Context'?'em':'')+'"><th>'+label+'</th>'+cell(v.conflict,8*s.D)+
+         cell(v.same,8*(s.S+s.E))+cell(v.same+v.conflict,8*s.requests)+cell(v.exact,8*s.strings)+'</tr>';
+     }).join('')+'</tbody>';
+  $('explain').textContent='Among conflicts, the cue carries information in '+fmt(s.informative)+' cases. '+
+     'The other '+fmt(s.D-s.informative)+' have equal BAB counts. Here the best possible success rate is 50% even with the cue.';
+}
+function selectStart(start){
+  $('start').innerHTML=Array.from({length:limit(record())-operation().width+1},(_,i)=>option(i,i+1)).join('');
+  $('start').value=Math.min(start,$('start').options.length-1);
+  draw();
+}
+function fill(raw){
+  choices=row().records.filter(x=>$('bucket').value==='All'||prior(x)===$('bucket').value);
+  $('example').innerHTML=choices.map((_,i)=>option(i,fmt(i+1)+' of '+fmt(choices.length))).join('');
+  $('example').value=Math.max(0,choices.findIndex(x=>x.raw===raw));
+  dashboard();
+}
+function setSeed(raw,key,start){
+  $('edit').innerHTML=keys().map(id=>{const v=row().cues[id];return option(id,id+' · '+v.width+' groups with '+v.target)}).join('');
+  $('edit').value=key;fill(raw);selectStart(start);
+}
+function jump(kind){
+  const current=+$('example').value,reqs=requests(record());
+  const first=reqs.findIndex(([key,left])=>key===$('edit').value&&left===+$('start').value);
+  for(let i=0;i<=choices.length;i++){
+    const k=(current+i)%choices.length,x=choices[k],index=x.kinds.indexOf(kind,i?0:first+1);
+    if(index<0)continue;
+    const [key,left]=requests(x)[index];
+    $('example').value=k;$('edit').value=key;selectStart(left);return;
+  }
+}
+function special(x,name){
+  if(!x.kinds.includes('D'))return;
+  if(name==='tie')return tied(x)?'XY':undefined;
+  return ['XY','YX'].find(o=>probabilities(x,o)[x.paths.indexOf(x.choices[o])]<.5);
+}
+for(const name of ['tie','miss'])$(name).onclick=()=>{
+  for(let i=1;i<=choices.length;i++){
+    const k=(+$('example').value+i)%choices.length,x=choices[k],signal=special(x,name);
+    if(!signal)continue;
+    const [key,left]=requests(x)[x.kinds.indexOf('D')];
+    order=signal;$('example').value=k;$('edit').value=key;selectStart(left);return;
+  }
+};
+for(const kind of ['D','E','S'])$(kind).onclick=()=>jump(kind);
+for(const name of ['XY','YX','Hidden'])$(name).onclick=()=>{order=name;draw()};
+$('seed').innerHTML=data.map(r=>option(r.seed,r.seed)).join('');
+$('seed').onchange=()=>{
+  const raw=record().raw,v=data[1-row().seed].cues[$('edit').value];
+  setSeed(raw,keys().find(k=>row().cues[k].width===v.width&&row().cues[k].target===v.target),+$('start').value);
+};
+$('bucket').onchange=()=>{fill(record().raw);selectStart(+$('start').value)};
+$('edit').onchange=$('example').onchange=()=>selectStart(+$('start').value);
+$('start').onchange=draw;
+$('next').onclick=()=>{$('example').value=(+$('example').value+1)%choices.length;selectStart(+$('start').value)};
+$('reset').onclick=()=>{
+  $('seed').value=1;$('bucket').value='All';order='XY';
+  setSeed('BABAABAABAAAAAB','5',3);
+};
+$('reset').click();
+</script>
+</html>
