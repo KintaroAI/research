@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-28)** · 126 experiments through [00125](00125-rolling-loss/README.md). Checking after each passage rescued both misses. Rolling split in 17–23 passages and retained Shakespeare in six mixtures with 12.43–12.52% fewer forecasts than a permanent pair. F119 is running.
+**State (2026-12-28)** · 127 experiments through [00126](00126-choose-style/README.md). Three small pairs passed when they chose their own updates. The smallest, private feedforward layers plus embeddings and final normalization, saved 17.6% of weights and 29.4% of training storage. F119 is running.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -298,6 +298,7 @@ pip install torch numpy
 | [00123-notice-style](./00123-notice-style/) | Complete | Loss detected both early changes 44 passages in and missed both after a 32-passage shift. Progress missed all four. |
 | [00124-private-style](./00124-private-style/) | Complete | Feedforward alone matched Full in SG but missed by 0.007 on live Shakespeare in GS. All seven retained what they had learned. |
 | [00125-rolling-loss](./00125-rolling-loss/) | Complete | Checking after each passage recovered both misses. All six splits passed after 17–23 passages, using 12.43–12.52% fewer forecasts than a permanent pair. |
+| [00126-choose-style](./00126-choose-style/) | Complete | Three private groups passed. Feedforward plus embeddings and final norm was smallest, with 17.6% fewer inference weights and 29.4% less training storage. |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 

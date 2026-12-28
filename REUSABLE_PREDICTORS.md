@@ -25,11 +25,13 @@ missed twice in [F123](llm-fundamentals/00123-notice-style/README.md).
 Test gradual change and first exposure on new initializations.
 [See when each split happens](/home/user/data/research/llm-fundamentals/exp_00125/001_rolling/comparison.html).
 
-[F124](llm-fundamentals/00124-private-style/README.md) found the main
-cost of sharing frozen weights was learning speed. Private
-feedforward layers missed by 0.007 in one order under fixed
-assignments. Test small additions and let each pair choose.
-[Watch the copies specialize](/home/user/data/research/llm-fundamentals/exp_00122/001_natural/comparison.html).
+[F126](llm-fundamentals/00126-choose-style/README.md) gave each
+pair its own decisions after [F124](llm-fundamentals/00124-private-style/README.md).
+Three groups passed. Feedforward plus embeddings and final
+normalization saved 17.6% of weights and 29.4% of training
+storage. Test whether those snapshots still work after the
+shared weights have changed during alarm detection.
+[Compare the private groups](/home/user/data/research/llm-fundamentals/exp_00126/001_choose/comparison.html).
 
 [C106](column/00106-distinct-witnesses/README.md) stopped all
 93 false additions after 32 scenes on fresh one-bit walks

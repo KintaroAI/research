@@ -1,0 +1,90 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>F126 · Private capacity</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f8f6f0;color:#182a27;font:16px/1.48 system-ui,sans-serif}
+main{max-width:1040px;margin:auto;padding:36px 18px}h1,h2{font-family:Georgia,serif;font-weight:normal;line-height:1.12;margin:6px 0 12px}h1{font-size:clamp(33px,6vw,64px)}h2{font-size:clamp(24px,4vw,32px)}section{background:white;border:1px solid #d8d9d3;padding:23px;border-radius:14px;margin:19px 0}
+p{max-width:770px;margin:12px 0}label,small,button,select{font:600 14px/1.4 system-ui;color:#34504a}
+small{color:#216253;letter-spacing:2px}button,select{display:block;padding:7px 11px;border:1px solid #94a69e;background:white;border-radius:7px;cursor:pointer}select{margin-top:6px}
+button:hover,select:hover{background:#e3f3eb}button:disabled{opacity:.4;cursor:default}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:14px}input{accent-color:#245e52;flex:1;min-width:80px}canvas{max-width:100%;width:100%;height:98px;display:block}#signals{display:grid;grid-template-columns:max-content 1fr;align-items:center;gap:8px;font-size:14px;margin:18px 0}
+#labels{display:grid;grid-template-rows:repeat(4,24.5px);align-items:center}#key{font-size:14px}.key{display:inline-block;height:11px;width:11px;margin-left:10px}
+#track{display:flex;min-width:0;align-items:center;gap:12px}#examples{font-variant-numeric:tabular-nums}
+.hint,figcaption{font-size:14px;color:#536464}.banner{background:#eef4ec;border-left:3px solid #147959;padding:10px 14px;margin:12px 0}.cost{display:grid;grid-template-columns:max-content 1fr max-content;align-items:center;gap:9px;font-size:14px}.bar{height:18px;background:#f1f0ed;overflow:hidden;border-radius:4px}.bar i{height:100%;display:block;background:#197663}.bar .alt{background:#ac5839}.bar .third{background:#3b617d}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:20px}.sheet{overflow:auto}table{width:100%;border-collapse:collapse;font-size:14px;text-align:right;font-variant-numeric:tabular-nums}td,th{border-bottom:1px solid #dededb;padding:8px 4px;white-space:nowrap}th:first-child,td:first-child{text-align:left}tr.sel{background:#f0f5ee}h3{font-size:16px}
+@media(max-width:680px){main{padding:24px 10px}section{padding:14px}.row{gap:10px}.cols{grid-template-columns:1fr;gap:6px}input{max-width:100%}.cost{font-size:13px}#track{gap:6px}button{font-size:12px;padding:7px}}
+
+#layers{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-top:18px}
+#layers div{background:#e5eae7;border-radius:5px;text-align:center;padding:10px 4px;font-size:14px}
+#layers .on{background:#1a6659;color:white}#layers .whole{grid-column:1/-1}
+#overview{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:6px;align-items:center;font-variant-numeric:tabular-nums}
+#overview button{border:0;background:none;text-align:left;padding:4px 2px;font-size:14px}
+#overview button.active{font-weight:700;text-decoration:underline}
+#overview i{height:12px;border-radius:3px;background:#1a6659;display:block}
+#overview span{background:#edf0ea;border-radius:3px}#overview b{font-size:14px}
+.btn{display:flex;flex-wrap:wrap;gap:10px}caption{font-size:16px;text-align:left;color:#28524c;margin:18px 0 8px}
+</style>
+<main><small>F126 &nbsp; / &nbsp; THE COST OF A SECOND STYLE</small>
+<h1>Can smaller branches choose?</h1>
+<p>Two copies learn to predict stories and Shakespeare. After a passage, train the copy that predicted it better. Let only the green weights change. The rest of the weights stay frozen and shared. Full uses two complete models. Single updates one model on everything.</p>
+<div class="row"><label>Prior order<select id="order"><option value="SG">Shakespeare first</option><option value="GS">Stories first</option></select></label>
+<label>Private part<select id="arm"></select></label></div>
+<p class="banner" id="overall"></p>
+<section><div class="cols">
+<div><h2>Which weights can change?</h2>
+<div id="layers"></div><p class="hint">Green groups learn. Norms, Interface, Early and Late all include the feedforward layers. Two trains the first two blocks instead. Single has no second copy.</p>
+<p id="cost"></p>
+</div>
+<div><h2>Extra weights at inference</h2>
+<p class="hint">Percent of a single model added for a second copy. Select a name to examine its results.</p>
+<div id="overview"></div>
+</div></div></section>
+<section><h2>What remained after practice?</h2>
+<label>Frozen test<select id="when"><option value="0">Start</option><option>256</option><option>2048</option><option>8192</option><option value="12288" selected>12,288 · After return</option></select></label>
+<div class="cols"><div><h3>Stories</h3><div class="cost" id="story"></div></div><div><h3>Shakespeare</h3><div class="cost" id="play"></div></div></div>
+<p class="hint">Bits per character on 506 unseen passages per source. Lower is better. Pairs start each suffix equally weighted, then update the shares after each character.</p>
+<div class="sheet"><table><caption>Deployed performance at the selected checkpoint</caption><thead><tr><th>Private part</th><th>Stories</th><th>Shakespeare</th><th>Lost on Shakespeare since 8,192</th></tr></thead><tbody id="tests"></tbody></table></div>
+</section>
+<section><h2>Does a smaller branch keep up?</h2>
+<p id="decision"></p>
+<div class="sheet"><table><caption>Live loss and differences from Full’s choices</caption><thead><tr><th>Private part</th><th>Stories in mix</th><th>Shakespeare</th><th>Mix</th><th>Return</th><th>Disagreements</th></tr></thead><tbody id="live"></tbody></table></div>
+<p class="hint">All comparisons use the same 12,288 passages. Each pair chooses independently. A high disagreement count can mean the copies switched roles. Inspect their individual losses on each style above.</p>
+</section>
+</main>
+<script>
+'use strict'
+const src=@DATA@,el=k=>document.getElementById(k),val=k=>el(k).value
+const fmt=x=>x.toLocaleString('en-US'),num=x=>x.toFixed(5),names=Object.keys(src.orders.SG.arms)
+for(const k of names)el('arm').add(new Option(k,k))
+el('arm').value=src.smallest||src.closest
+const blocks=['First','Middle','Last']
+function draw(){
+ const o=val('order'),k=val('arm'),u=src.orders[o],a=u.arms[k],w=a.cost,t=+val('when')
+ el('overall').textContent=src.smallest?'Smallest group meeting all criteria in both orders was '+src.smallest+'.':'No smaller group passed every comparison. '+src.closest+' came closest on the worst gap to Full.'
+ const tile=(title,active,wide)=>'<div class="'+((active||k==='Single'||k==='Full')?'on ':'')+(wide?'whole':'')+'">'+title+'</div>'
+ const train=(g,b)=>k==='Two'?b!=='Last':g==='Feedforward'||(g==='Norms'&&k==='Norms')||(g==='Attention'&&((b==='First'&&k==='Early')||(b==='Last'&&k==='Late')))
+ el('layers').innerHTML=tile('Character and position embeddings',k==='Interface',true)+blocks.map(b=>tile(b+' block',k==='Two'&&b!=='Last')).join('')+['Attention','Feedforward','Norms'].map(g=>blocks.map(b=>tile(g,train(g,b))).join('')).join('')+tile('Final normalization',k==='Interface'||k==='Norms',true)
+ el('cost').textContent=fmt(w.weights)+' deployed weights. With '+fmt(w.moments)+' moment values, training uses '+(w.bytes/1048576).toFixed(2)+' MiB for weights and moments.'
+ el('overview').innerHTML=''
+ for(const name of names.slice().sort((a,b)=>u.arms[a].cost.weights-u.arms[b].cost.weights)){
+  const pct=u.arms[name].cost.private/562176*100
+  const button=document.createElement('button')
+  button.className=k===name?'active':''
+  button.textContent=name;button.onclick=()=>{el('arm').value=name;draw()}
+  el('overview').append(button)
+  el('overview').insertAdjacentHTML('beforeend','<span><i style="width:'+pct+'%"></i></span><b>'+pct.toFixed(1)+'%</b>')
+ }
+ const table=(id,cells)=>{el(id).innerHTML=names.map(b=>'<tr class="'+(b===k?'sel':'')+'"><td>'+b+'</td>'+cells(u.arms[b],b).map(s=>'<td>'+s+'</td>').join('')+'</tr>').join('')}
+ table('tests',a=>[num(a.probes[t].story.pair),num(a.probes[t].play.pair),t<8192?'—':num(a.probes[t].play.pair-a.probes[8192].play.pair)])
+ table('live',(a,b)=>[...['story','play','mix','return'].map(g=>num(a.online[g].pair)),b==='Single'?'—':fmt(a.disagreements.all)])
+ const probe=a.probes[t]
+ const high=Math.max(...['story','play'].flatMap(k=>['core','extra','pair'].map(v=>probe[k][v]||0)))
+ for(const g of ['story','play']){
+  el(g).innerHTML=[['First','core','alt'],['Second','extra','third'],['Deployed','pair','']].filter(x=>probe[g][x[1]]!==null).map(([k,v,cls])=>'<span>'+k+'</span><div class="bar"><i class="'+cls+'" style="width:'+100*probe[g][v]/high+'%"></i></div><b>'+num(probe[g][v])+'</b>').join('')
+ }
+ const gates=u.gates[k]
+ const labels={acquire:'learning Shakespeare',retain:'retaining Shakespeare',story:'retaining stories',full:'matching Full',single:'beating Single'}
+ el('decision').textContent=gates?k+' had a worst difference of '+num(gates.worst)+' bits per character against Full in this order. '+(gates.passed?'All criteria passed.':'Missed '+Object.keys(labels).filter(m=>!gates.tests[m]).map(m=>labels[m]).join(', ')+'.'):k+' is a reference.'
+}
+for(const k of ['order','arm','when'])el(k).onchange=draw
+draw()
+</script></html>

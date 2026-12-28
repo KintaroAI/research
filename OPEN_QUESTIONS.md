@@ -85,6 +85,9 @@ changed sides. How much of a second copy must be private?
 [F124](llm-fundamentals/00124-private-style/README.md) held assignments
 fixed. Private feedforward weights came within 0.037 of Full.
 Can a small addition close the gap with independent decisions?
+[F126](llm-fundamentals/00126-choose-style/README.md) passed with three groups.
+Can those savings survive the drift of shared weights while
+waiting for an alarm?
 Could the system recognize the need for a split on its own?
 [F123](llm-fundamentals/00123-notice-style/README.md)
 caught two of four natural mixtures at a 64-passage interval.

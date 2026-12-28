@@ -1044,3 +1044,12 @@ closed the timing gap in F123 with no additional monitoring
 forecasts. Keep the 64-passage backup schedule and rolling
 loss as the reference on language. Stress gradual changes
 and first exposure before treating it as a general solution.
+
+## Test partial snapshots with moving shared weights
+
+**28 December 2026.** [F126](llm-fundamentals/00126-choose-style/README.md)
+passed both prior orders with private feedforward layers plus
+embeddings and final normalization, or plus attention at one
+depth. Try the smallest passing group and the one with the
+smallest worst gap under F125's rolling promotion. Count
+memory before as well as after a split.
