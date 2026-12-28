@@ -78,11 +78,12 @@ Lifetime covers all 5,120 training answers. Choose any method to inspect its rec
 <p class="note">This separate diagnostic uses three known Long Adjusted failures with flipped reports.
 Once gives the displaced leader the next check, then resumes Count.
 Switch uses Wait after the loss, keeping all previous votes and last check times.
-The table shows scene numbers. Return is the first update after which the exact original AND leads again.</p>
+The table shows scene numbers. First exact is the first update at or after the recorded loss
+with the original AND leading. Stays from requires it to keep the lead through 640.</p>
 <label>Recorded loss<select id="chosen"></select></label>
 <p id="warning"></p>
 <section><table>
-<thead><tr><th>Schedule</th><th>Next<br>check</th><th>Return</th><th>Stays<br>from</th><th>Live</th><th>Fair</th></tr></thead>
+<thead><tr><th>Schedule</th><th>Next<br>check</th><th>First<br>exact</th><th>Stays<br>from</th><th>Live</th><th>Fair</th></tr></thead>
 <tbody id="replay"></tbody>
 </table></section>
 <p class="note">A dash means the event never occurred by 640. Live covers only the remaining scenes.
@@ -116,7 +117,7 @@ function render(){
    const errors=d.errors.slice(8).map(tile).join('')
    const label={copy:'copy AND',original:'original AND',other:'other',null:'hidden target'}
    const events=(d.exits||[]).map(x=>'<p class="note">Lost at '+x.scene+' · next check '+(x.checked===null?'never':x.scene+x.checked)+
-     ' · return '+(x.back===null?'never':x.scene+x.back)+'</p>').join('')
+     ' · returns after update '+(x.back===null?'—':x.scene+x.back)+'</p>').join('')
    return '<article class="'+m+'"><h3>'+m+'</h3><p>Live '+s.stats[arm].receivers[j].errors+' · Fair '+s.fair[arm][j]+
      '</p><div class="chart">'+errors+'</div><p>Final leader · '+label[d.end]+'</p>'+
      (retained?(events||'<p class="note">No recorded loss of an original AND leader.</p>'):'')+'</article>'
@@ -133,7 +134,9 @@ function render(){
 function replay(){
  const d=report.diagnostics[el('chosen').value], first=d.scores.Wait.first_change
  el('warning').textContent='Count, Once and Switch share the history through scene '+d.stop+
-  '. Online Wait first changed a check at '+first+'. Its outcome reflects a different history.'
+  '. Online Wait first changed a check at '+first+'. '+
+  (d.scores.Wait.same_exit?'It also lost the correct pair at the recorded scene, following a different history.':
+    'It avoided that loss. Its first exact scene here marks an existing lead.')
  el('replay').innerHTML=['Count','Once','Switch','Wait'].map(name=>{
    const s=d.scores[name]
    return '<tr>'+[name,s.next_check,s.exact_after,s.stable_after,s.live,s.fair].map(v=>'<td>'+(v??'—')+'</td>').join('')+'</tr>'
