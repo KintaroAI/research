@@ -299,7 +299,7 @@ pip install torch numpy
 | [00124-private-style](./00124-private-style/) | Planned | How many private weights support different writing styles at fixed assignments? |
 | [00125-rolling-loss](./00125-rolling-loss/) | Planned | Compare continuous loss checks against block boundaries during natural practice. |
 | [00126-choose-style](./00126-choose-style/) | Planned | Compare six private groups when both readers can win each update. |
-| [00127-gradual-style](./00127-gradual-style/) | Planned | Can the same rolling loss check detect a rising share of Shakespeare at equal volume? |
+| [00127-gradual-style](./00127-gradual-style/) | Under review | Rolling missed both gradual changes with the same texts. Shakespeare loss rose 0.398 and 0.400 on return, at most 0.0034 with a permanent pair. |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 
