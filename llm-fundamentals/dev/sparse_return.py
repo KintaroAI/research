@@ -213,7 +213,7 @@ def check_sources(live, out):
     assert checked == 36
 
 
-def main(live, out, workers, second=False):
+def main(live, out, workers, second=False, *, run_worker=worker):
     if not __debug__ or torch.cuda.is_available():
         raise RuntimeError('Use assertions with CUDA disabled')
     check_sources(live, out)
@@ -229,7 +229,7 @@ def main(live, out, workers, second=False):
                   source=subprocess.check_output(['git','rev-parse','HEAD'], cwd=job.DEV, text=True).strip())
     save(out/'run.json', config)
     with ProcessPoolExecutor(max_workers=n, mp_context=get_context('spawn')) as pool:
-        jobs = [pool.submit(worker, core, range(i, N, n), live, out, second) for i, core in enumerate(cores)]
+        jobs = [pool.submit(run_worker, core, range(i, N, n), live, out, second) for i, core in enumerate(cores)]
         for task in as_completed(jobs):
             task.result()
 
