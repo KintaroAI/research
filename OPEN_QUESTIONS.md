@@ -300,6 +300,11 @@ silence is reliable. All 3,162 accepted silent lessons were
 valid. Ten rules remained tied and wrong. Can a small memory
 per partner context recover missed evidence at less cost than
 direct prediction?
+[C107](column/00107-context-bits/README.md) corrected 14 wrong choices,
+yet direct lookup still made just 21 errors against 446. Three
+lower rules were ambiguous even in the full teaching history.
+Would a second subscriber resolve those ties? Can the learned
+detectors help when combined in new ways?
 
 **Equally valid groupings.** [C86](column/00086-shared-pairs/README.md)
 learned both layers from only upper reports. On 8602 different

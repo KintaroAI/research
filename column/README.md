@@ -1,6 +1,6 @@
 # column
 
-**Current · 2026-12-28** · [c/00106](00106-distinct-witnesses/README.md) · Complete. Four distinct supporting histories stopped all 93 false additions on fresh walks at 32 scenes. Early commitment still made 88 mistakes on independent draws.
+**Current · 2026-12-28** · [c/00107](00107-context-bits/README.md) · Complete. Four saved observations per sender cut test errors from 2,152 to 446 versus adjacent comparisons. Full records tied on fresh walks using fewer rule checks. Direct lookup made only 21 mistakes.
 Self-organizing competitive categorization cell — a cortical minicolumn model.
 
 ## What
@@ -347,6 +347,7 @@ Pure CPU, PyTorch. ~5,000 steps/s for instantaneous and streaming.
 | [00104](00104-fixed-start/README.md) | Did the starting inputs or the start time change relearning? | Complete · The effect of when practice began reversed on a fresh walk. Changing decisions for both senders also altered their feedback. No recommendation on practice timing. |
 | [00105](00105-visible-changes/README.md) | When does silence teach a lower rule? | Complete · Using partner visibility beat trusting every silence and matched random checks. Direct solved 383 readers versus 358. True pairs supplied. Ruling out XOR removed the clear advantage. |
 | [00106](00106-distinct-witnesses/README.md) | Do four different histories make a second derivation credible? | Complete · On walks early commitment matched recovery at 64 with 38–40% fewer calls. Gains over a matched even deadline fell just short of one point. |
+| [00107](00107-context-bits/README.md) | Can a sender learn from the last visit to each context? | Complete · Across 48 fresh walks Last corrected 14 wrong choices without losing any. Three lower rules remained ambiguous even with all first-teacher records. |
 
 ## Repository structure
 

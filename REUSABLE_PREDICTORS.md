@@ -44,13 +44,13 @@ Keep the memory and compare release on distinct evidence
 across walks before choosing a delay.
 [Compare practice histories](/home/user/data/research/column/exp_00104/001_fixed_start/comparison.html).
 
-[C105](column/00105-visible-changes/README.md) extended
-[C103](column/00103-wait-for-evidence/README.md) to upper
-gates that can hide a lower change, with grouping supplied.
-All 3,162 accepted silent lessons were valid. Direct lookup
-made only 25 errors versus 1,050. Test a small memory of
-the last observation per partner context.
-[Inspect the lessons](/home/user/data/research/column/exp_00105/001_visible_changes/comparison.html).
+[C107](column/00107-context-bits/README.md) kept four
+observations per sender, 16 bits of experience. Against
+adjacent comparisons fresh errors fell from 2,152 to 446.
+Direct lookup made only 21 with the same supplied groups.
+Freeze the learned detectors. Test new combinations with
+the choice of partners hidden and few fresh reports.
+[Compare remembered inputs](/home/user/data/research/column/exp_00107/001_context_bits/comparison.html).
 
 [C94](column/00094-asking-once/README.md) found that asking
 by disagreement hurt when all routes lacked the distinction.

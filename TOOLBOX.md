@@ -1224,6 +1224,17 @@ supplied. Excluding lower XOR removed the clear advantage.
 Direct made 25 test errors against 1,050 with two layers.
 [Trace the enabling inputs](/home/user/data/research/column/exp_00105/001_visible_changes/comparison.html).
 
+**Keep the last observation in each context** [C107]. Store
+two input bits, the teacher answer and validity in each of four
+slots keyed by the partner's inputs. Compare across gaps and
+trust a silent response only in a context that previously showed
+sensitivity. Versus adjacent comparisons at matched cost, 14
+wrong choices corrected and none lost. Across 48 fresh walks
+test errors fell from 2,152 to 446. This uses experience memory.
+Full records made identical fresh forecasts with fewer rule
+checks. Direct lookup made 21 errors. True pairs were supplied.
+[Replay a comparison](/home/user/data/research/column/exp_00107/001_context_bits/comparison.html).
+
 [Back to the problem list](#find-a-tool)
 
 ## Transformer fundamentals
@@ -2954,14 +2965,14 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-28 the toolbox links all **749 numbered reports**. The 204 recent records include replications,
+As of 2026-12-28 the toolbox links all **750 numbered reports**. The 205 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
 | Series | Reports | December 27–28 additions | Numbering |
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
-| Columns | 106 | [C17]–[C106] | Includes the earlier [C1]–[C16] baselines |
+| Columns | 107 | [C17]–[C107] | Includes the earlier [C1]–[C16] baselines |
 | LLM fundamentals | 125 | [F22]–[F124] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 484 | [V482]–[V485] | Skips 00048 |
 
@@ -3112,6 +3123,7 @@ Run `./research check` after editing.
 [C104]: column/00104-fixed-start/README.md
 [C105]: column/00105-visible-changes/README.md
 [C106]: column/00106-distinct-witnesses/README.md
+[C107]: column/00107-context-bits/README.md
 
 [F1]: llm-fundamentals/00001-karpathy-gpt-local/README.md
 [F2]: llm-fundamentals/00002-llama2c-shakespeare/README.md

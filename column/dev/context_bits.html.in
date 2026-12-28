@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>C107 · A record of the last visit</title>
+<style>
+:root{color-scheme:light;--ink:#102f39;--muted:#456372;--line:#cddfdb;--accent:#224b9d;--paper:#f2f5f7;--error:#993610}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.48 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1160px;margin:auto;padding:30px 24px}
+h1,h2{font-family:Georgia,serif;font-weight:400;line-height:1.12;margin:8px 0 14px}
+h1{font-size:clamp(34px,6vw,52px)}h2{font-size:27px}h3{font-size:16px;margin:14px 0 7px}
+header{max-width:816px;margin:0 0 24px}
+header strong{font-size:12px;font-weight:750;letter-spacing:.11em;text-transform:uppercase;color:var(--accent)}
+p{margin:9px 0;color:var(--muted)}
+article{background:white;padding:21px;border:1px solid var(--line);border-radius:14px;min-width:0}
+article>:first-child{margin-top:0}article>:last-child{margin-bottom:0}
+.grid{display:grid;grid-template-columns:1.65fr 1fr;gap:16px;margin-bottom:16px}
+.controls{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin:9px 0 12px}
+label{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:640;min-width:0}
+select,button{font:inherit;font-size:14px;border:1px solid #9db8b4;padding:7px 10px;border-radius:7px;color:var(--ink);background:white;cursor:pointer}
+button{color:var(--accent);font-weight:650}button:hover,button[aria-pressed=true]{color:white;background:var(--accent)}
+button:disabled{color:var(--muted);opacity:.5;pointer-events:none}
+.scroll{overflow:auto}table{border-collapse:collapse;width:100%;text-align:right;font-size:14px;white-space:nowrap}
+td,th{padding:7px 8px;border-bottom:1px solid #dce7e6}
+th{color:var(--muted);font-size:12px;font-weight:650}th:first-child,td:first-child{text-align:left}
+tr.mark{background:#e6efff;font-weight:680}.bad,.bad td{background:#fff2e9;color:var(--error)}
+.note{background:#f3f5f9;border-radius:8px;padding:12px;margin-top:14px}
+.counts{font:36px Georgia,serif;color:var(--accent);margin-top:10px}
+.states{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin:9px 0}
+.state{border-radius:7px;padding:10px 0;text-align:center;background:#e9edee;font-size:12px}
+.state b{font-size:19px;display:block}.open{background:#f6edcb}.seen{background:#e6efff;color:var(--accent)}
+.small{font-size:13px}.buttons{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0}
+.track{max-height:460px;overflow:auto}thead th{position:sticky;top:0;background:white}
+.output{font-family:ui-monospace,monospace;letter-spacing:.065em}
+#trace{scroll-margin-top:14px}
+@media(max-width:940px){.grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:570px){main{padding:18px 10px}article{padding:14px}td,th{padding:6px}button{font-size:13px}}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:15px 0}
+.slot{border-radius:8px;background:var(--paper);padding:13px}
+.slot b{color:var(--accent)}
+.slot small{display:block;color:var(--muted);margin-top:6px}
+.slot strong{display:block;font-size:20px;margin:3px 0;font-weight:650}
+@media(max-width:730px){.cards{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:400px){.slot{padding:8px}.slot strong{font-size:16px}}
+</style></head><body><main>
+<header><strong>C107 · Teaching with stored observations</strong>
+<h1>A record of the last visit</h1>
+<p>When the other input pair returns to the same pattern, can a sender compare its current observation with the one it saved? See which comparisons let it learn a hidden rule.</p></header>
+<div class="grid">
+<article><h2>Compare on the same walks</h2>
+<div class="controls"><label>Layouts<select id="group"><option value="first">New group A</option><option value="second">New group B</option><option value="reused">C105 walks</option></select></label>
+<label>Teaching through<select id="lesson"></select></label>
+<label>Output through<select id="scene"></select></label></div>
+<p id="budget" class="small"></p>
+<div class="scroll"><table><thead><tr><th>Method</th><th>Unique</th><th>Right</th><th>Stored</th><th>Solved</th><th>Errors</th><th>Live</th></tr></thead><tbody id="summary"></tbody></table></div>
+<p class="small">Unique means only one lower rule fits. Right includes correct choices on ties, up to sign. Stored counts retained teaching observations. Solved requires visiting every output entry and predicting all 16 raw combinations correctly. Errors are frozen test mistakes. Live counts mistakes during practice.</p>
+<p class="small">The selectors show independent checkpoints. Output practice always uses the rules frozen at scene 512.</p></article>
+<article><h2>What changes across a gap?</h2>
+<div id="gap" class="counts"></div><p id="where"></p><div id="cost" class="note"></div>
+<p>First saves the earliest visit. Changes learns only from differing answers. Known excludes lower XOR and learns from adjacent answer changes. LastKnown also uses returns.</p>
+<p>Pattern stores the full table and learns from every contrast in a sensitive context. Direct looks up raw answers from scene one. Late waits until scene 513.</p></article>
+</div>
+<article><h2>Open the four memory slots</h2>
+<div class="controls">
+<label>Layout<select id="layout"></select></label>
+<label>Sender<select id="sender"></select></label>
+<button id="repair">Find a correction</button><button id="wrong">Find a remaining error</button><button id="extra">Find extra Pattern evidence</button>
+</div>
+<p id="wires"></p>
+<div class="cards" id="memory"></div>
+<p class="small">Last keeps one two-bit input, its teacher's answer and a validity bit per partner pattern. Each tile shows Last at 512. The bottom line gives Pattern's answers to all four inputs, with a dash for missing examples. A witness means the teacher once changed its answer under these partner inputs.</p></article>
+<div style="height:16px"></div>
+<div class="grid">
+<article><h2>Which comparisons count?</h2>
+<div class="buttons"><button id="all" aria-pressed="true">All contrasts</button><button id="gaps" aria-pressed="false">Returns only</button><button id="useful" aria-pressed="false">Eliminations only</button></div>
+<div class="track" id="track"><table><thead><tr><th>Scenes</th><th>Partner</th><th>Input</th><th>Answer</th><th>Last</th><th>Adjacent</th></tr></thead><tbody id="events"></tbody></table></div>
+<p class="small" id="trail"></p><p class="small">Each row compares two visits to a partner pattern with different sender inputs. Numbers give surviving rules after each choice. A change proves sensitivity. Silence counts only after that proof. Blue highlights an elimination. Scene numbers are for inspection and take no space in the four slots.</p></article>
+<article><h2>What reached the readers?</h2><div id="truth" class="note"></div>
+<div class="scroll"><table><thead><tr><th>Method</th><th>Left</th><th>Sent</th><th id="r0"></th><th id="r1"></th></tr></thead><tbody id="results"></tbody></table></div>
+<p class="small">Left counts surviving rules. Sent gives the frozen sender table, oriented to zero on the first scene. Orange marks a wrong sender up to sign. The last two columns count each subscriber's errors on 512 tests, including errors caused by its other sender.</p>
+<p id="support"></p>
+</article></div></main>
+<script>
+'use strict';
+const data=@SUMMARY@, el=k=>document.getElementById(k), pick=k=>el(k).value, put=(k,t)=>el(k).textContent=t;
+const fmt=v=>v.toLocaleString('en-US'),bin=v=>v.toString(2).padStart(2,'0'),count=v=>v.toString(2).replaceAll('0','').length;
+const options=(id,arr)=>el(id).replaceChildren(...arr.map(v=>new Option(v,v)));
+function line(id,cells,kind=''){
+ let tr=el(id).insertRow();tr.className=kind;
+ for(const c of cells)tr.insertCell().textContent=c;
+ return tr;
+}
+function aggregate(){
+ const g=pick('group'),s=data.scores[g],lo=pick('lesson'),hi=pick('scene'),n=data.groups[g].length;
+ put('budget',n+' walks · '+fmt(8*n)+' readers · '+fmt(8*512*n)+' test answers per method');
+ el('summary').replaceChildren();
+ for(const m of data.arms){
+   const l=s[m].lower[lo],u=s[m].upper[hi];
+   line('summary',[m,...(l?[l.unique,l.right,l.stored].map(fmt):['—','—','—']),...[u.solved,u.errors,u.live].map(fmt)],m==='Last'?'mark':'');
+ }
+ put('gap',fmt(s.Adjacent.costs.gaps)+' returns');
+ put('where','Last considers these comparisons across gaps. Adjacent looks in the same slots and discards the result of each return. Both make '+fmt(s.Last.costs.comparisons)+' rule checks through 512.');
+ put('cost','Last remembers 16 bits of experience per sender, plus 11 bits for the rule and context checks. Pattern stores 32 bits of experience per sender. Direct uses 32 bits per reader including validity.');
+}
+let mode='all';
+const filters=['all','gaps','useful'];
+function inspect(){
+ const seed=pick('layout'),j=+pick('sender'),z=data.layouts[seed],s=z.stats,w=z.wires,p=w.partners[j],r=w.teachers[j];
+ const last=s.Last.senders[j],full=s.Pattern.senders[j];
+ put('wires','Sender '+j+' reads positions '+w.pairs[j].join(' and ')+'. Reader '+r+' reports its answer and the two bits at positions '+w.pairs[p].join(' and ')+'. Indices start at zero.');
+ el('memory').replaceChildren();
+ for(let k=0;k<4;k++){
+  const d=document.createElement('div');d.className='slot';
+  const v=(last.word>>>(4*k))&15;
+  const h=document.createElement('b'),item=document.createElement('strong'),tag=document.createElement('span'),grid=document.createElement('small');
+  h.textContent='Partner '+bin(k);item.textContent=v?bin((v>>1)&3)+' → '+(v&1):'Empty';tag.textContent=last.mask&(1<<k)?'Witnessed':'No witness';
+  const answers=[0,1,2,3].map(i=>(full.word>>>(2*(4*k+i)))&3).map(x=>x?x&1:'–').join('');
+  grid.textContent='Pattern · '+answers;d.append(h,item,tag,grid);el('memory').append(d);
+ }
+ const trace=z.traces[j];el('events').replaceChildren();let before=31,shown=0,delta=0;
+ const label={'+':'Change','=':'Silent','.':'Skip','g':'Drop'};
+ for(const [t,u,b,x,a,y,z,m,n,v,w] of trace){
+  const hit=v!==before;before=v;
+  if(hit&&u>t+1)delta++;
+  if(mode==='gaps'&&u===t+1||mode==='useful'&&!hit)continue;
+  line('events',[t+' → '+u,bin(b),bin(x)+' → '+bin(a),y+' → '+z,label[m]+' · '+count(v),label[n]+' · '+count(w)],hit?'mark':'');
+  shown++;
+ }
+ if(!shown)line('events',['None','—','—','—','—','—']);
+ el('track').scrollTop=0;
+ put('trail','Showing '+shown+' of '+trace.length+' contrasts. Eliminations across gaps — '+delta+'.');
+ filters.forEach(id=>el(id).setAttribute('aria-pressed',String(id===mode)));
+ const who=w.routes.flatMap((route,i)=>route.includes(j)?[i]:[]);
+ put('r0','R'+who[0]);put('r1','R'+who[1]);
+ put('truth','Hidden sender '+z.secret.lower[j]+'. Pattern order is 00, 01, 10, 11. The learner never sees this hidden rule.');
+ el('results').replaceChildren();
+ for(const method of data.arms){
+   const a=s[method],q=a.senders[j];
+   line('results',[method,q?q.remaining:'—',q?q.table:'—',...who.map(i=>a.readers[i].errors)],q&&!q.right?'bad':method==='Last'?'mark':'');
+ }
+ put('support','With all teacher rows through scene 512, these lower candidates fit at least one partner and output table — '+z.ref.compatible[j].join(', ')+'.');
+}
+const shortcuts=['repair','wrong','extra'];
+function jump(id,apply){
+ for(const seed of data.groups[pick('group')]){
+  const s=data.layouts[seed].stats;
+  for(let j=0;j<8;j++){
+   const x=s.Last.senders[j],a=s.Adjacent.senders[j],p=s.Pattern.senders[j];
+   const ok=id==='repair'?x.right&&!a.right:id==='wrong'?!x.right:p.remaining<x.remaining;
+   if(ok){
+     if(apply){el('layout').value=seed;el('sender').value=j;mode='all';inspect()}
+     return true;
+   }
+  }
+ }
+ return false;
+}
+function reset(){
+ options('layout',data.groups[pick('group')]);mode='all';aggregate();inspect();
+ shortcuts.forEach(id=>el(id).disabled=!jump(id,false));
+}
+options('lesson',[64,128,256,384,512]);el('lesson').value=512;
+options('scene',[640,768,896,1024]);el('scene').value=1024;
+options('sender',[0,1,2,3,4,5,6,7]);
+for(const id of ['lesson','scene'])el(id).oninput=aggregate;
+for(const id of ['sender','layout'])el(id).oninput=inspect;
+for(const id of filters)el(id).onclick=()=>{mode=id;inspect()};
+for(const id of shortcuts)el(id).onclick=()=>jump(id,true);
+el('group').oninput=reset;reset();
+</script></body></html>

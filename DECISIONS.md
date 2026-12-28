@@ -1027,3 +1027,12 @@ groups. Feedforward alone finished within 0.03 of Full but
 lagged by 0.037 on live Shakespeare in GS. Keep live criteria
 and test the smallest additions while letting each pair
 decide which copy learns.
+
+## Test reuse before spending more to resolve rare ties
+
+**28 December 2026.** [C107](column/00107-context-bits/README.md)
+solved 371 of 384 readers versus 344 comparing adjacent
+observations at matched cost. Full records tied the fresh
+forecasts and Direct solved 383. Price the memory explicitly.
+Try transferring the detectors to unfamiliar combinations
+before adding a second teacher for the remaining ambiguities.
