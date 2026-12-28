@@ -313,6 +313,7 @@ Pure CPU, PyTorch. ~5,000 steps/s for instantaneous and streaming.
 | [00071](00071-pair-recall/README.md) | Can one saved pair recognize a returning rule? | Planned · Replace four challenger checks with a frozen parent. Price missed checks, restoring addresses alone and false recalls. |
 | [00073](00073-borrowed-votes/README.md) | Does a returning pair need its own votes? | Planned · Compare borrowed and archived votes at matched confidence. Test whether screening the parent beats unconditional re-entry. |
 | [00075](00075-one-vote/README.md) | Is one saved vote per pattern enough? | Planned · Compare full and minimal evidence under correct and conflicting signs after identical verification. |
+| [00077](00077-remembered-guesses/README.md) | Should a remembered guess count as evidence? | Planned · Keep old signs until first observed. Match starting priority and measure protection on true and changed returns. |
 
 ## Repository structure
 
