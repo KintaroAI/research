@@ -21,13 +21,14 @@ quiet. Measure live retention on all twelve including
 the four late decisions.
 [Inspect individual alarms](/home/user/data/research/llm-fundamentals/exp_00133/001_quiet/comparison.html).
 
-[F129](llm-fundamentals/00129-compact-split/README.md) joined
-[F126](llm-fundamentals/00126-choose-style/README.md)'s private groups
-to the rolling alarm. Both passed all six abrupt streams.
-Interface saved 17.6% of weights and 29.4% of training
-storage after splitting. Its largest live gap was 0.02899
-of 0.03 allowed. Test gradual first exposure before adoption.
-[Compare partial backups](/home/user/data/research/llm-fundamentals/exp_00129/001_split/comparison.html).
+[F134](llm-fundamentals/00134-partial-twice/README.md) shared the
+attention layers and let two private copies compete on
+the [F132](llm-fundamentals/00132-first-gradual/README.md)
+schedule. Both starts passed and exchanged roles. This saved
+29.4% of storage for weights and moments after splitting,
+with the same number of forecasts. Test against full copies
+on the new schedules before adopting.
+[Compare the private copies](/home/user/data/research/llm-fundamentals/exp_00134/001_partial/comparison.html).
 
 [C108](column/00108-provisional-wires/README.md) cut mistakes
 from 295 to 43 when redraws changed to walks by choosing

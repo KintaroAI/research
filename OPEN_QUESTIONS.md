@@ -91,6 +91,9 @@ waiting for an alarm?
 [F129](llm-fundamentals/00129-compact-split/README.md) passed with two such
 subsets. With only 0.00101 of live margin left for Interface,
 can it still specialize on gradual first exposure?
+[F134](llm-fundamentals/00134-partial-twice/README.md) passed with both
+subsets on two starts. Would the shared attention help or
+hurt on new schedules?
 Could the system recognize the need for a split on its own?
 [F123](llm-fundamentals/00123-notice-style/README.md)
 caught two of four natural mixtures at a 64-passage interval.

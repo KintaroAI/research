@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-28)** · 134 experiments through [00133](00133-quiet-stories/README.md). Twice stayed quiet on twelve disjoint story streams but missed four gradual deadlines. All twelve arrivals were detected by the seventh Shakespeare passage. Rolling flagged one control. Timing only.
+**State (2026-12-28)** · 135 experiments through [00134](00134-partial-twice/README.md). Sharing attention and copying the other weights passed both gradual first encounters. Saving 29.4% of training storage did not reduce forecasts. The copy taking Shakespeare reversed with the starting seed.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -306,6 +306,7 @@ pip install torch numpy
 | [00131-twice](./00131-twice/) | Complete | Ten live splits passed. Both gradual backups were four updates old when activated. Each learned over 2,000 Shakespeare passages. Two starts had no earlier Shakespeare training. |
 | [00132-first-gradual](./00132-first-gradual/) | Complete | Twice detected a gradual first Shakespeare encounter after two examples in both seeds. It beat Single by 0.493 and 0.514 bits per character after return and saved 12.5% of Permanent’s live forecasts. |
 | [00133-quiet-stories](./00133-quiet-stories/) | Complete | Twice stayed quiet on twelve plain streams. It caught all twelve changes by their seventh Shakespeare passage but only eight by the 128-passage deadline. Rolling missed all twelve deadlines and signaled on one control. |
+| [00134-partial-twice](./00134-partial-twice/) | Complete | Both partial backups passed on both seeds. Interface beat full Twice on all 16 comparisons and saved 29.4% of training storage after splitting. Its lead narrowed on return. |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 

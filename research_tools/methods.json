@@ -293,11 +293,13 @@
       "choose style",
       "autonomous private groups",
       "compact split",
-      "partial backups"
+      "partial backups",
+      "partial twice",
+      "shared frozen attention"
     ],
-    "inputs": "A parent Transformer, a supplied training assignment and matched incoming text. For letter translation use space and a–z with a tied embedding. Record maps at 128, 144 and 160 and recent pre-update losses. F117 fits the F99 map on a temporary copy after the F113 alarm, while ordinary updates continue. F120 uses 256 preceding ordinary losses and 256 fresh confirmation passages after fitting the map. F121 keeps a partial map and compares two initially identical readers on each real passage. F122 gives two identical copies ordinary stories mixed with fresh Shakespeare passages in random positions. F124 requires Full’s saved training choices and shares frozen parameters between two copies. F126 starts with symmetric copies, frozen shared storage and private feedforward layers plus selected additions. F129 uses a private backup every 64 passages with all weights moving before the alarm.",
-    "outputs": "A branch with low-rank corrections or a full copy, plus storage cost. A stable spelling map can become 27 indices with optional private biases and normalization values. F117 replaces the temporary copy by a second reading of the moving model after 160 passages. Test whether an improved reading brings the remaining loss close to the earlier baseline. Train the more accurate one after the passage or give the second copy high-loss cases from the first. Measure the role taken by each copy, including when the same role switches copy across runs. Check actual storage aliases, Adam state and disagreements with supplied assignments. Allow a reversal of roles before interpreting per-copy assignment differences. Combine the saved subset with current shared storage. Count forecasting cost and memory separately.",
-    "evidence": "F27 needed 28.5% extra weights for the one passing low-rank path. F97 learned i/o but passed one order. F99 locked all six maps correctly. The lock with 3,072 private parameters met both acquisition margins on four swaps. F117 learned all four i/o maps. Final H improved 0.02331–0.03406 and Hio 0.04148–0.05815 bits per character versus two learners. The duplicate without a map lost over 0.55 on final Hio. F120 accepted all 48 exact swaps and caught all 16 partial changes. Checking gain alone accepted the partial changes. A fixed 0.03 allowance matched adding two standard errors. F121 found all 2,048 reversals either way. Winner held reversal loss to five decimals during 4,096 regular returns. Hard beat a delayed control but sent 27–28 further updates to its specialist. F122 assigned 2,046/2,048 Shakespeare passages to one specialist per order. Its identity reversed. After 4,096 more stories Shakespeare cost rose at most 0.00019 versus 0.276–0.299 with Single. Hard also passed. F124 kept gains for all seven private groups. First beat Last at equal size. Feedforward saved 22% of inference weights, passing SG with worst cost 0.02637. F126 passed in three of six private groups. The smallest added embeddings and final normalization to Feedforward with 17.6% fewer total weights and 29.4% less training storage. 12,195 differences became 93 on exchanging names. F129 passed all six abrupt streams with both private subsets. Interface saved 17.6% of pair weights and 29.4% of training state after splitting.",
+    "inputs": "A parent Transformer, a supplied training assignment and matched incoming text. For letter translation use space and a–z with a tied embedding. Record maps at 128, 144 and 160 and recent pre-update losses. F117 fits the F99 map on a temporary copy after the F113 alarm, while ordinary updates continue. F120 uses 256 preceding ordinary losses and 256 fresh confirmation passages after fitting the map. F121 keeps a partial map and compares two initially identical readers on each real passage. F122 gives two identical copies ordinary stories mixed with fresh Shakespeare passages in random positions. F124 requires Full’s saved training choices and shares frozen parameters between two copies. F126 starts with symmetric copies, frozen shared storage and private feedforward layers plus selected additions. F129 uses a private backup every 64 passages with all weights moving before the alarm. F134 combines F132 first exposure with F129 private groups and a shared body frozen at activation.",
+    "outputs": "A branch with low-rank corrections or a full copy, plus storage cost. A stable spelling map can become 27 indices with optional private biases and normalization values. F117 replaces the temporary copy by a second reading of the moving model after 160 passages. Test whether an improved reading brings the remaining loss close to the earlier baseline. Train the more accurate one after the passage or give the second copy high-loss cases from the first. Measure the role taken by each copy, including when the same role switches copy across runs. Check actual storage aliases, Adam state and disagreements with supplied assignments. Allow a reversal of roles before interpreting per-copy assignment differences. Combine the saved subset with current shared storage. Count forecasting cost and memory separately. Compare both private copies with full Twice using the same alarm, ages, and forecast budget. Report identity reversal.",
+    "evidence": "F27 needed 28.5% extra weights for the one passing low-rank path. F97 learned i/o but passed one order. F99 locked all six maps correctly. The lock with 3,072 private parameters met both acquisition margins on four swaps. F117 learned all four i/o maps. Final H improved 0.02331–0.03406 and Hio 0.04148–0.05815 bits per character versus two learners. The duplicate without a map lost over 0.55 on final Hio. F120 accepted all 48 exact swaps and caught all 16 partial changes. Checking gain alone accepted the partial changes. A fixed 0.03 allowance matched adding two standard errors. F121 found all 2,048 reversals either way. Winner held reversal loss to five decimals during 4,096 regular returns. Hard beat a delayed control but sent 27–28 further updates to its specialist. F122 assigned 2,046/2,048 Shakespeare passages to one specialist per order. Its identity reversed. After 4,096 more stories Shakespeare cost rose at most 0.00019 versus 0.276–0.299 with Single. Hard also passed. F124 kept gains for all seven private groups. First beat Last at equal size. Feedforward saved 22% of inference weights, passing SG with worst cost 0.02637. F126 passed in three of six private groups. The smallest added embeddings and final normalization to Feedforward with 17.6% fewer total weights and 29.4% less training storage. 12,195 differences became 93 on exchanging names. F129 passed all six abrupt streams with both private subsets. Interface saved 17.6% of pair weights and 29.4% of training state after splitting. F134 passed both seeds with two partial groups. Interface saved 29.4% of post-split weights and moment storage. The backup took 2036 of 2048 Shakespeare updates on one seed and 14 on the other.",
     "limits": "F99 used one seed, frozen originals, a supplied assignment and 512 updates. Count the initial map, rate trials and full working copies separately from final private storage. F117 still predicts twice, with four frozen originals available and a temporary body and map during discovery.",
     "code": [
       "llm-fundamentals/dev/private_path.py:fork",
@@ -338,7 +340,11 @@
       "llm-fundamentals/dev/compact_split.py:keep",
       "llm-fundamentals/dev/compact_split.py:activate",
       "llm-fundamentals/dev/compact_split.py:run",
-      "llm-fundamentals/dev/compact_score.py:gates"
+      "llm-fundamentals/dev/compact_score.py:gates",
+      "llm-fundamentals/dev/partial_twice.py:observe",
+      "llm-fundamentals/dev/partial_twice.py:run",
+      "llm-fundamentals/dev/partial_score.py:compare",
+      "llm-fundamentals/dev/verify_partial_twice.py:decide"
     ],
     "negative": {
       "F27": "No tested private path met both quality limits inside the 10% weight budget.",
@@ -350,7 +356,8 @@
       "F122": "The chance to split was supplied. Winner cost 0.010–0.011 on final stories and twice as many predictions. Both earlier styles were familiar to the lineage. One seed and one schedule.",
       "F124": "None passed both orders. Feedforward missed GS by 0.007 on live Shakespeare. Full chose all updates after forecasts. Every pair predicted twice.",
       "F126": "The pair was supplied at opening. Still two forecasts per target. Feedforward alone missed on live Shakespeare. Single seed, one schedule, expected small margins.",
-      "F129": "Interface cost up to 0.02899 extra on live Shakespeare. One seed with prior exposure. No forecast savings versus full Rolling."
+      "F129": "Interface cost up to 0.02899 extra on live Shakespeare. One seed with prior exposure. No forecast savings versus full Rolling.",
+      "F134": "One gradual arrival schedule, two starts. One update but two full predictions after splitting. No cost reduction on activations tested."
     },
     "related": {
       "private-parameter-vectors-and-a-limited-optimizer-cache": "Compare private vectors with low-rank corrections.",
@@ -359,7 +366,7 @@
       "frozen-returns-and-relearning-curves": "Compare brief returns with long probes when both original predictors stay available.",
       "weighting-forecasts-by-past-errors": "Measure the short-return cost of carried probabilities."
     },
-    "next": "Does a partial backup still work on gradual first exposure with only a few updates separating the copies?"
+    "next": "Test whether sharing attention changes the success rate on new schedules, including delayed activations."
   },
   "private-parameter-vectors-and-a-limited-optimizer-cache": {
     "aliases": [

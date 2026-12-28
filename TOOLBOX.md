@@ -2571,6 +2571,19 @@ pair, almost the 0.03 limit. Feedforward plus last attention
 also passed. Both still need two forecasts after splitting.
 [Inspect the stored subsets](/home/user/data/research/llm-fundamentals/exp_00129/001_split/comparison.html).
 
+**Test partial copies on unfamiliar material** [F134].
+Use the same gradual first exposure and two-hit alarm
+as [F132]. With attention frozen and shared after the
+split, the backup received 2,036 Shakespeare updates on
+one seed and 14 on the other. Both passed and both
+finished ahead of the full pair on both test sets. Keeping
+the feedforward layers and final attention private also
+passed. Prefer the smaller Interface on this schedule.
+It saves 29.4% of post-split storage for weights and
+moments, with the same number of live predictions.
+One order, two starts, no test of later styles.
+[Compare roles by seed](/home/user/data/research/llm-fundamentals/exp_00134/001_partial/comparison.html).
+
 ### Starting a second learner from a moving average
 
 While one model learns, keep an exponential average of its weights. At the first confirmed input change,
@@ -3151,7 +3164,7 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-28 the toolbox links all **764 numbered reports**. The 219 recent records include replications,
+As of 2026-12-28 the toolbox links all **765 numbered reports**. The 220 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
@@ -3159,7 +3172,7 @@ used open tests and left the closed exam sealed.
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
 | Columns | 112 | [C17]–[C112] | Includes the earlier [C1]–[C16] baselines |
-| LLM fundamentals | 134 | [F22]–[F133] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
+| LLM fundamentals | 135 | [F22]–[F134] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 484 | [V482]–[V485] | Skips 00048 |
 
 A link under *Related* points to a variant, baseline, diagnostic or implementation in the same family. Some earlier
@@ -3450,6 +3463,7 @@ Run `./research check` after editing.
 [F131]: llm-fundamentals/00131-twice/README.md
 [F132]: llm-fundamentals/00132-first-gradual/README.md
 [F133]: llm-fundamentals/00133-quiet-stories/README.md
+[F134]: llm-fundamentals/00134-partial-twice/README.md
 
 [V1]: visual-motor-agent/00001-pixel-agent-and-babbling/README.md
 [V2]: visual-motor-agent/00002-acting-without-reward/README.md

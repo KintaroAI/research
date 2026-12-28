@@ -1164,3 +1164,11 @@ Near-perfect separation protected spelling, yet the ordinary
 control on r/s did better by more than the allowed margin.
 Keep an explicit transfer test and report the price of
 inviting earlier readers separately.
+
+## Carry forward shared attention as the smaller baseline
+
+**28 December 2026.** [F134](llm-fundamentals/00134-partial-twice/README.md)
+passed both story-only starts with both partial pairs.
+Interface used less storage and its two copies exchanged
+roles between seeds. Compare it to full copies on identical
+new schedules. Count both forecasts after activation.
