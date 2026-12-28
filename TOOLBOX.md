@@ -1127,6 +1127,19 @@ pairs survived. Only the former had witnesses with four
 different observed histories. That was discovered afterward.
 [Explore two competing circuits](/home/user/data/research/column/exp_00102/001_rival_messages/comparison.html).
 
+**Check for copies of the same evidence** [C106]. Require
+four wire histories distinct even up to complement across
+the two derivations. At 32 scenes on one-bit walks this
+removed all 49 and 44 remaining mistakes and kept all 788
+and 833 correct pairs. Held error rose 0.026 and 0.024
+percentage point. Committing at the first acceptance every
+eight scenes through 64 matched final recovery with 38–40%
+fewer calls. Gains over evenly distributed waiting at equal
+cost missed the one-point threshold. The guarantee depends
+on signed parity and one change at a time. On independent
+redraws, early commitment locked in 41 and 47 wrong pairs.
+[See two accidental matches](/home/user/data/research/column/exp_00106/001_distinct_witnesses/comparison.html).
+
 **Ask where plausible explanations disagree** [C94]. Count
 every minimum-error combination of a route and its four-entry
 readout. Choose the offer with the largest minority among their
@@ -2930,14 +2943,14 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-28 the toolbox links all **747 numbered reports**. The 202 recent records include replications,
+As of 2026-12-28 the toolbox links all **748 numbered reports**. The 203 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
 | Series | Reports | December 27–28 additions | Numbering |
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
-| Columns | 105 | [C17]–[C105] | Includes the earlier [C1]–[C16] baselines |
+| Columns | 106 | [C17]–[C106] | Includes the earlier [C1]–[C16] baselines |
 | LLM fundamentals | 124 | [F22]–[F123] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 484 | [V482]–[V485] | Skips 00048 |
 
@@ -3087,6 +3100,7 @@ Run `./research check` after editing.
 [C103]: column/00103-wait-for-evidence/README.md
 [C104]: column/00104-fixed-start/README.md
 [C105]: column/00105-visible-changes/README.md
+[C106]: column/00106-distinct-witnesses/README.md
 
 [F1]: llm-fundamentals/00001-karpathy-gpt-local/README.md
 [F2]: llm-fundamentals/00002-llama2c-shakespeare/README.md

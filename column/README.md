@@ -1,6 +1,6 @@
 # column
 
-**Current · 2026-12-28** · [c/00105](00105-visible-changes/README.md) · Complete. Learning which partner inputs reveal a change accepted 3,162 silent lessons without an error. Recovered 374/384 lower rules. Direct lookup still made far fewer test errors, with true grouping supplied.
+**Current · 2026-12-28** · [c/00106](00106-distinct-witnesses/README.md) · Complete. Four distinct supporting histories stopped all 93 false additions on fresh walks at 32 scenes. Early commitment still made 88 mistakes on independent draws.
 Self-organizing competitive categorization cell — a cortical minicolumn model.
 
 ## What
@@ -346,6 +346,7 @@ Pure CPU, PyTorch. ~5,000 steps/s for instantaneous and streaming.
 | [00103](00103-wait-for-evidence/README.md) | Should a tied sender keep learning? | Complete · At 768 and 896 scenes both fresh groups favored Wait on frozen tests. Local made fewer live errors on all 192. Extra time cost 45 live errors with no final benefit on fresh cases. |
 | [00104](00104-fixed-start/README.md) | Did the starting inputs or the start time change relearning? | Complete · The effect of when practice began reversed on a fresh walk. Changing decisions for both senders also altered their feedback. No recommendation on practice timing. |
 | [00105](00105-visible-changes/README.md) | When does silence teach a lower rule? | Complete · Using partner visibility beat trusting every silence and matched random checks. Direct solved 383 readers versus 358. True pairs supplied. Ruling out XOR removed the clear advantage. |
+| [00106](00106-distinct-witnesses/README.md) | Do four different histories make a second derivation credible? | Complete · On walks early commitment matched recovery at 64 with 38–40% fewer calls. Gains over a matched even deadline fell just short of one point. |
 
 ## Repository structure
 

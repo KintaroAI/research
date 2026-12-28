@@ -268,6 +268,11 @@ help if the distracting task also has two groupings?
 the 819 correct additions had witnesses with four distinct
 histories. Would requiring those histories help on fresh
 walks without hurting downstream prediction?
+[C106](column/00106-distinct-witnesses/README.md) kept all 1,621 right pairs,
+prevented all 93 mistakes at 32, yet held error rose slightly.
+On independent redraws it committed to 88 wrong pairs early.
+Can a provisional connection earn confirmation on a fresh
+block more reliably than waiting and choosing afresh?
 
 **Unique groupings.** [C90](column/00090-hidden-logic/README.md)
 replaced parity senders with nonlinear two-bit functions.

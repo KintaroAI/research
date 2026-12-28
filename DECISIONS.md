@@ -1008,3 +1008,13 @@ ones. The temporary copy comparison missed all four despite
 additional forecasts. Compare checks after every passage while
 keeping backup creation every 64. Include a new permutation
 and unchanged controls.
+
+## Keep the first connection provisional on mixed streams
+
+**28 December 2026.** [C106](column/00106-distinct-witnesses/README.md)
+confirmed the walk result at 32 and showed why it works
+when inputs change one at a time. When inputs could change
+together, every mistaken commitment happened at eight scenes.
+Test a fresh confirmation block against an equal delay and
+a simple minimum wait. Preserve the separate test of benefit
+to prediction.

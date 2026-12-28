@@ -25,13 +25,13 @@ misses. Check after each passage and test how much to keep
 private.
 [Watch the copies specialize](/home/user/data/research/llm-fundamentals/exp_00122/001_natural/comparison.html).
 
-[C102](column/00102-rival-messages/README.md) challenged
-[C97](column/00097-distracting-wires/README.md) with another
-task providing two valid groupings. Testing our own answer
-raised recovery from 457/960 to 960/960. Walks still made 53
-wrong additions. Check four distinct signal histories on
-fresh walks and measure both accuracy and recovery.
-[Inspect the rivals](/home/user/data/research/column/exp_00102/001_rival_messages/comparison.html).
+[C106](column/00106-distinct-witnesses/README.md) stopped all
+93 false additions after 32 scenes on fresh one-bit walks
+and kept all 1,621 right ones by requiring distinct evidence.
+Held error rose slightly. On independent draws early decisions
+locked in 88 errors. Compare checking the chosen wires again
+with choosing afresh after the same delay on mixed streams.
+[Inspect the coincidences](/home/user/data/research/column/exp_00106/001_distinct_witnesses/comparison.html).
 
 [C100](column/00100-rule-return/README.md) restored 56/56
 returns. On new replacements, rejecting a wrong memory

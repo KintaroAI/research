@@ -1,6 +1,6 @@
 # Column
 
-Latest check (2026-12-28) · c/00105 · Complete. Learning which partner inputs reveal a change accepted 3,162 silent lessons without an error. Recovered 374/384 lower rules. Direct lookup still made far fewer test errors, with true grouping supplied.
+Latest check (2026-12-28) · c/00106 · Complete. Four distinct supporting histories stopped all 93 false additions on fresh walks at 32 scenes. Early commitment still made 88 mistakes on independent draws.
 Self-organizing competitive categorization cell — a cortical minicolumn model.
 
 ## Repository Structure
@@ -19,7 +19,7 @@ make test               # legacy import smoke test only, see below
 ```
 
 The legacy `dev/Makefile` flattens its Python assertions into a comment.
-For C32 through C105 run `make test verify` in the experiment directory. The
+For C32 through C106 run `make test verify` in the experiment directory. The
 dedicated tests and archive checks run independently of the legacy recipe.
 
 ## Conventions
