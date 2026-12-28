@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>C51 · Does it help to choose your own questions?</title>
+<style>
+*{box-sizing:border-box}
+body{max-width:920px;margin:24px auto 38px;padding:0 12px;background:#eff3f6;color:#162e46;font:16px/1.46 system-ui;font-variant-numeric:tabular-nums}
+h1{font:600 clamp(29px,5vw,43px)/1.1 Georgia;margin:10px 0}
+h2{font-size:1.2rem;line-height:1.3;margin:0 0 10px}
+p{margin:9px 0;max-width:82ch}
+header>small:first-child{letter-spacing:.1em;font-weight:650}
+small,footer{font-size:.9rem;color:#455f76}
+section{padding:clamp(12px,3vw,23px);margin:14px 0;background:white;border:1px solid #d5dfe8;border-radius:15px}
+a,summary,.own{color:#086556}
+.borrowed{color:#a83e18}
+.controls{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin:14px 0}
+label,select,input{max-width:100%}
+select,button{font:inherit;color:inherit;background:white;border:1px solid #a8b8ca;border-radius:7px;padding:6px 9px}
+select,button,summary,input{cursor:pointer}
+button:hover{background:#e9f0f5}
+button[aria-pressed=true]{background:#163850;color:white;border-color:#163850}
+button:disabled{opacity:.5;cursor:default}
+.note{padding:10px 14px;border-radius:8px;background:#eaf3f9;margin:12px 0;max-width:none}
+#contrast{background:#163850;color:white}
+#contrast b{color:#ffda82}
+table{width:100%;table-layout:fixed;border-spacing:0;text-align:center}
+th,td{padding:5px 3px}
+th:first-child{width:42%;text-align:left}
+tbody td{background:#eef4f8;border:1px solid white}
+#curve th:first-child{width:24%}
+#curve td{padding:4px 0}
+#curve button{width:90%;padding:6px 0}
+#scores td{background:#eef4f8}
+#scores td.selected{background:#dce8f0;font-weight:700}
+#plot{position:relative;height:180px;margin:12px 0;font-size:.8rem;color:#455f76}
+#plot svg{position:absolute;inset:0;width:100%;height:100%}
+#plot .tick{position:absolute;left:0;width:100%;border-top:1px solid #d5dfe8}
+.tick span{position:absolute;right:calc(100% + 9px);transform:translateY(-55%)}
+#plot .band{position:absolute;width:25%;height:100%;background:#eef4f8}
+#plot i{position:absolute;transform:translate(-50%,-50%);background:currentColor;width:10px;height:10px}
+i.own{border-radius:50%}
+#scores .own:before,#scores .borrowed:before{display:inline-block;content:"";width:10px;height:10px;background:currentColor;margin-right:5px}
+#scores .own:before{border-radius:50%}
+#pairs th:first-child{width:18%}
+#pairs th:last-child{width:26%}
+#paired tr:last-child td{background:#dce8f0;font-weight:700}
+summary{font-weight:650;margin:12px 0 8px}
+code{font-family:ui-monospace,monospace}
+#step{flex:1;min-width:100px;accent-color:#086556}
+.strip{display:flex;gap:1px;margin:5px 0 12px;cursor:pointer}
+.strip span{flex:1;height:25px}
+.same{background:#375579}
+.moved{background:#6ab9ac}
+.unique{background:#ffcf6b}
+.strip .active{outline:2px solid #b0380b;outline-offset:1px}
+.legend{display:flex;flex-wrap:wrap;gap:4px 18px;color:#455f76;font-size:.9rem}
+.legend i{display:inline-block;width:12px;height:12px;margin-right:5px}
+#examples th:first-child{width:28%}
+[hidden]{display:none}
+@media(max-width:720px){
+ body{font-size:15px;margin-top:16px}
+ .controls,.legend{gap:8px 12px}
+ table{font-size:clamp(12px,3.3vw,15px)}
+ th,td{padding-inline:0}
+ #curve{font-size:clamp(12px,3.05vw,15px)}
+ #curve th:first-child{width:26%}
+ #pairs th:first-child{width:14%}
+ #pairs th:last-child{width:22%}
+ #step{order:3;flex-basis:100%;height:25px}
+ #examples th:first-child{width:23%}
+ #examples code{font-size:clamp(11px,3vw,15px)}
+}
+@media(max-width:380px){
+ #scores .own:before,#scores .borrowed:before{display:none}
+ #pairs{letter-spacing:-.025em}
+ #examples code{font-size:10.5px}
+}
+</style>
+<header>
+<small>LOCAL COMPUTATION &nbsp; / &nbsp; C51</small>
+<h1>Does it help to choose your own questions?</h1>
+<p>Two learners see the same examples. A gets the logged answers. B gets independent answers simulated under the same rule. Each asks where six possible explanations disagree most.</p>
+<p><strong class="own">Own</strong> follows the learner’s own questions. <strong class="borrowed">Borrowed</strong> follows the other learner’s questions. In both cases the learner trains on its own answers.</p>
+<div class="controls">
+<label>Log <select id="seed"></select></label>
+<label>Practice <select id="mode"><option value="Full">Full pool</option><option value="Held">Exclude each test family</option></select></label>
+</div>
+<small id="context"></small>
+</header>
+<section>
+<h2>Forecast error by feedback budget</h2>
+<p>Lower Brier scores are better. Each useful answer gives one bit. Choose a budget to inspect the swap and the questions below.</p>
+<label>Scores for <select id="direction">
+<option value="A">A · Original answers</option>
+<option value="B">B · Simulated answers</option>
+<option value="Both">Mean of A and B</option>
+</select></label>
+<table id="curve" aria-label="Mean Brier scores and question overlap by budget">
+<thead>
+<tr aria-hidden="true"><th></th><td colspan="4"><div id="plot"></div></td></tr>
+<tr id="budgets"><th>Bits</th></tr>
+</thead>
+<tbody id="scores"></tbody>
+</table>
+<p class="note" id="contrast" aria-live="polite"></p>
+<small>We score forecasts on 12,685 conflicting edits to 839 longer strings. Overlap is the fraction of selected examples the schedules share, in any order. Both measures average over 32 paired shuffles of the same data.</small>
+</section>
+<section>
+<h2>Reciprocal check at <span id="budget"></span> bits</h2>
+<p>A is the primary comparison. Now swap roles and score B too. In the mean row, each column uses each schedule once. This keeps the total practice in every family the same.</p>
+<table id="pairs" aria-label="Brier scores and Own wins, ties and losses over 32 paired shuffles">
+<thead><tr><th>Fit</th><th class="own">Own</th><th class="borrowed">Borrowed</th><th>Gap</th><th>W / T / L</th></tr></thead>
+<tbody id="paired"></tbody>
+</table>
+<p><small>The gap is Own minus Borrowed. Negative favors Own. Wins, ties and losses compare Own with Borrowed within each shuffle. The mean row counts wins after averaging A and B in each shuffle.</small></p>
+<p class="note" id="decision"></p>
+<details>
+<summary>Forecast details and cost per fit</summary>
+<p id="cost"></p>
+<table aria-label="Schedule selection costs">
+<thead><tr><th>Mean per fit</th><th>Schedule A</th><th>Schedule B</th></tr></thead>
+<tbody id="costs"></tbody>
+</table>
+<div id="metrics"></div>
+<small>Fixed assigns 75% to the reading favored by the pooled votes on the same questions. On informative cues the favored reading has a 75% chance. On neutral cues both have a 50% chance and confidence is the larger forecast probability. BAB is the word whose count governs the simulation.</small>
+</details>
+</section>
+<section>
+<h2>Follow the two schedules</h2>
+<p>The first question is shared because all explanations start at even odds. Select a position to see where the schedules converge or separate.</p>
+<div class="controls">
+<label>Shuffle <select id="shuffle"></select></label>
+<label id="exclude">Excluded family <select id="family"></select></label>
+</div>
+<div class="controls">
+<label for="step">Bit <strong id="position"></strong></label>
+<input id="step" type="range" min="1" value="1">
+<button id="jump">First difference</button>
+</div>
+<div id="traces"></div>
+<div class="legend"><span><i class="same"></i>Same position</span><span><i class="moved"></i>Shared, different position</span><span><i class="unique"></i>Only here</span></div>
+<p class="note" id="overlap"></p>
+<table id="examples" aria-label="Questions at the selected position">
+<thead><tr><th>Query</th><th>Schedule A</th><th>Schedule B</th></tr></thead>
+<tbody id="queries" aria-live="polite"></tbody>
+</table>
+<p><small>Each question asks which of two readings of the moves worked after an edit. Family numbers give proportional changes in counts of AB, BA, AAA, AAB and BAB. Variance measures disagreement between explanations just before the query. “Other” gives this example’s position in the other schedule within the budget.</small></p>
+</section>
+<footer>Frozen open evaluation · <a href="summary.json">Scores</a> · <a href="evidence.json">Queries and forecasts</a></footer>
+<script>
+'use strict';
+const data=C51_DATA;
+const $=id=>document.getElementById(id);
+const budgets=[8,16,32,64], streams=['A','B'];
+const row=()=>data[+$('seed').value], mode=()=>$('mode').value;
+const held=()=>mode()==='Held', scores=()=>row()[mode()];
+const option=(v,s)=>'<option value="'+v+'">'+s+'</option>';
+const brier=v=>v.toFixed(5), pct=v=>(100*v).toFixed(2)+'%', count=v=>v.toFixed(2);
+const line=(title,values)=>'<tr><th>'+title+'</th>'+values.map(v=>'<td>'+v+'</td>').join('')+'</tr>';
+const familyKeys=Object.keys(data[0].Full[8].AA.by_family);
+let budget=32;
+
+function plot(){
+  const direction=$('direction').value;
+  const points=budgets.map(b=>scores()[b].comparisons[direction]);
+  // Same scale across logs, exclusions and directions.
+  const values=data.flatMap(r=>['Full','Held'].flatMap(m=>budgets.flatMap(b=>
+    ['AA','AB','BB','BA'].map(p=>r[m][b][p].brier))));
+  const interval=.01;
+  const low=Math.floor(Math.min(...values)/interval)*interval;
+  const ticks=Math.ceil((Math.max(...values)-low)/interval);
+  const x=i=>(i+.5)*25, y=v=>100-(v-low)*100/(interval*ticks);
+  let chart='<div class="band" style="left:'+budgets.indexOf(budget)*25+'%"></div>';
+  for(let i=0;i<=ticks;i++){
+    const v=low+i*interval;
+    chart+='<div class="tick" style="top:'+y(v)+'%"><span>'+v.toFixed(3)+'</span></div>';
+  }
+  let table='';
+  for(const [key,label] of [['own','Own'],['borrowed','Borrowed']]){
+    const path=points.map((p,i)=>x(i)+','+y(p[key])).join(' ');
+    chart+='<svg class="'+key+'" viewBox="0 0 100 100" preserveAspectRatio="none"><polyline points="'+path+'" fill="none" stroke="currentColor" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>';
+    chart+=points.map((p,i)=>'<i class="'+key+'" style="left:'+x(i)+'%;top:'+y(p[key])+'%"></i>').join('');
+    table+=line(label,points.map(p=>brier(p[key])));
+  }
+  $('plot').innerHTML=chart;
+  $('scores').innerHTML=table+line('Overlap',budgets.map(b=>pct(scores()[b].overlap)));
+  $('scores').rows[0].cells[0].className='own';
+  $('scores').rows[1].cells[0].className='borrowed';
+  for(const r of $('scores').rows)r.cells[1+budgets.indexOf(budget)].className='selected';
+  const p=scores()[budget].comparisons[direction], gap=p.own-p.borrowed;
+  $('contrast').innerHTML='At '+budget+' bits '+(gap===0?'the scores tie.':
+    '<b>'+(gap<0?'Own':'Borrowed')+'</b> has lower error by <b>'+Math.abs(gap).toFixed(6)+'</b>.');
+}
+
+function swap(s){
+  $('paired').innerHTML=['A','B','Both'].map(d=>{
+    const p=s.comparisons[d], gap=p.own-p.borrowed;
+    return line(d==='Both'?'Mean':d,[brier(p.own),brier(p.borrowed),(gap>0?'+':'')+brier(gap),
+      [p.wins,p.ties,p.losses].join('/')]);
+  }).join('');
+  const planned=data.flatMap(r=>[32,64].map(b=>r[mode()][b].comparisons));
+  const wins=d=>planned.filter(p=>p[d].own<p[d].borrowed).length;
+  $('decision').textContent='Across both logs at 32 and 64 bits, Own has lower error in '+wins('A')+
+    ' of 4 comparisons for A and '+wins('Both')+' of 4 for the mean. A consistent advantage requires all four in the same direction for both checks.';
+  $('cost').textContent='Own uses '+budget+' answers. Borrowing alone requires '+budget+' learner answers, '+
+    budget+' extra answers to choose the schedule and a second learner. The reciprocal check reuses both streams.';
+  $('costs').innerHTML=[['Candidates inspected','inspected'],['Variance calculations','evaluations'],
+    ['Families queried','families']].map(([label,key])=>line(label,streams.map(d=>count(s[d+d][key])))).join('');
+  $('metrics').innerHTML=streams.map(d=>{
+    const arms=d==='A'?['AA','AB']:['BB','BA'];
+    const rows=[['Fixed 75% Brier','fixed',brier],['Informative Brier','informative',brier],
+      ['Neutral Brier','neutral',brier],['Favored probability','favored',pct],
+      ['Neutral confidence','confidence',pct],['Weight on BAB','mass',pct]];
+    return '<table><thead><tr><th>Answers from '+d+'</th><th class="own">Own</th><th class="borrowed">Borrowed</th></tr></thead><tbody>'+
+      rows.map(([label,key,fmt])=>line(label,arms.map(p=>fmt(s[p][key])))).join('')+'</tbody></table>';
+  }).join('');
+}
+
+function overview(){
+  $('context').textContent=held()?
+    'Transfer check · Exclude one family at a time in seven separate fits. Each test string counts only in its own exclusion.':
+    'Primary test · The schedules share a pool of 429 candidates and use the same shuffle to break ties.';
+  $('budget').textContent=budget;
+  for(const button of $('budgets').querySelectorAll('button'))button.setAttribute('aria-pressed',+button.value===budget);
+  plot();
+  swap(scores()[budget]);
+  $('exclude').hidden=!held();
+  $('step').max=budget;
+  traces();
+}
+
+function current(){
+  return row().runs[$('shuffle').value][held()?$('family').value:'Full'];
+}
+function traces(){
+  const run=current(), a=run.A.ids.slice(0,budget), b=run.B.ids.slice(0,budget);
+  const diff=a.findIndex((id,i)=>id!==b[i]);
+  $('jump').disabled=diff<0;
+  $('jump').onclick=()=>{$('step').value=diff+1;cursor()};
+  $('traces').innerHTML=[a,b].map((seq,j)=>{
+    const other=j?a:b;
+    const cells=seq.map((id,i)=>{
+      const key=id===other[i]?'same':other.includes(id)?'moved':'unique';
+      return '<span class="'+key+'" data-bit="'+(i+1)+'"></span>';
+    });
+    return '<strong>Schedule '+streams[j]+'</strong><div class="strip" aria-hidden="true">'+cells.join('')+'</div>';
+  }).join('');
+  const shared=a.filter(id=>b.includes(id)).length;
+  $('overlap').textContent='These schedules share '+shared+' of '+budget+' questions ('+pct(shared/budget)+'). '+
+    (diff<0?'The order is identical.':'The first difference is at bit '+(diff+1)+'.');
+  cursor();
+}
+function cursor(){
+  const run=current(), i=+$('step').value-1;
+  $('position').textContent=(i+1)+' of '+budget;
+  for(const strip of $('traces').querySelectorAll('.strip')){
+    strip.querySelector('.active')?.classList.remove('active');
+    strip.children[i].classList.add('active');
+  }
+  const ids=streams.map(s=>run[s].ids[i]);
+  $('queries').innerHTML=line('ID',ids)+line('Moves',ids.map(id=>'<code>'+row().items[id].raw+'</code>'))+
+    line('Family',ids.map(id=>'<code>'+row().items[id].family+'</code>'))+
+    line('Variance',streams.map(s=>run[s].scores[i].toFixed(6)))+
+    line('Other',ids.map((id,j)=>run[streams[1-j]].ids.slice(0,budget).indexOf(id)+1||'—'));
+}
+$('seed').innerHTML=data.map((r,i)=>option(i,'Seed '+r.seed)).join('');
+$('family').innerHTML=familyKeys.map(f=>option(f,f)).join('');
+$('shuffle').innerHTML=row().runs.map((r,i)=>option(i,49000+i)).join('');
+for(const b of budgets){
+  const button=document.createElement('button');
+  button.textContent=button.value=b;
+  button.onclick=()=>{budget=b;overview()};
+  $('budgets').insertCell().append(button);
+}
+$('seed').onchange=$('mode').onchange=overview;
+$('direction').onchange=plot;
+$('shuffle').onchange=$('family').onchange=traces;
+$('step').oninput=cursor;
+$('traces').onclick=event=>{
+  if(event.target.dataset.bit){$('step').value=event.target.dataset.bit;cursor()}
+};
+overview();
+</script>
+</html>
