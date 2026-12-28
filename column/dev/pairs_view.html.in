@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>C52 · Who gains from choosing their own questions?</title>
+<style>
+:root{--ink:#192f37;--soft:#51666d;--line:#dce3e3;--own:#007667;--swap:#b24623;--wash:#edf3f2}
+*{box-sizing:border-box}
+body{margin:0 auto;padding:36px 24px;max-width:1160px;background:#f6f7f4;color:var(--ink);
+  font:15px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+header{margin-bottom:24px}
+.kicker{display:flex;gap:10px;align-items:center;color:var(--own);font-size:12px;
+  font-weight:750;letter-spacing:.12em;text-transform:uppercase}
+h1{font-size:clamp(26px,4vw,42px);letter-spacing:-.044em;line-height:1.15;margin:12px 0}
+h2{font-size:20px;line-height:1.3;letter-spacing:-.025em;margin:0}
+p{margin:8px 0 0;color:var(--soft)}
+header p{font-size:16px;max-width:82ch}
+main{background:white;border:1px solid var(--line);border-radius:16px;box-shadow:0 4px 16px #15344306}
+section{padding:22px 26px}
+section+section{border-top:1px solid var(--line)}
+a,.own{color:var(--own)}
+.swap{color:var(--swap)}
+.controls,.row,.legend,.picks{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.row{justify-content:space-between}
+.controls{gap:12px 28px}
+.switch{display:flex;background:var(--wash);border-radius:10px;padding:3px}
+button,select{background:transparent;color:var(--ink);border:0;font:inherit;font-weight:600;
+  font-size:14px;border-radius:8px;padding:8px 14px;cursor:pointer}
+select{border:1px solid #bfcbce;padding:7px}
+button:hover,select:hover{background:#dde9e6}
+.switch button[aria-pressed=true]{background:var(--ink);color:white}
+:focus-visible{outline:3px solid #3075bb;outline-offset:2px}
+small,.note,footer,.legend,.count{font-size:13px;color:var(--soft)}
+#context{margin-top:12px}
+#overview{padding-top:0;border:0}
+.numbers{background:#f4f7f6;border-radius:10px;display:grid;grid-template-columns:1fr 1.65fr 1fr 1fr;gap:12px;
+  margin:0;padding:16px 20px}
+dt{font-size:13px;color:var(--soft)}
+dd{margin:2px 0 0;font-size:clamp(18px,2.2vw,25px);font-weight:650;letter-spacing:-.035em}
+.results{display:grid;grid-template-columns:minmax(0,2.2fr) minmax(250px,1fr);margin-top:24px;gap:28px}
+aside{border-left:1px solid var(--line);padding-left:26px}
+.count{display:flex;justify-content:space-between;margin-top:6px}
+.splitbar{display:flex;height:11px;border-radius:4px;overflow:hidden;background:#c7cfce;margin-top:6px}
+.splitbar span{background:currentColor}
+.outcomes{margin:18px 0}
+.legend b{font-weight:650}
+.chart{margin:22px 2px 0 50px;position:relative}
+#bars{display:grid;grid-template-columns:repeat(32,1fr);height:180px;position:relative}
+#ticks{height:180px;position:absolute;inset:0}
+.tick{position:absolute;left:0;right:0;height:1px;background:#e5eae8;pointer-events:none}
+.tick.zero{background:#8e9e9d}
+.tick span{position:absolute;right:calc(100% + 6px);top:0;transform:translateY(-50%);font-size:11px;color:var(--soft)}
+#bars button{position:relative;padding:0;min-width:0;border-radius:2px;font-weight:500}
+#bars button:hover,#bars button[aria-pressed=true]{background:#16313b0c}
+#bars button[aria-pressed=true]{box-shadow:inset 0 0 0 1px #526870}
+#bars button:nth-child(17){border-left:1px dashed #97a9a8}
+#bars i{position:absolute;left:17%;width:66%;background:currentColor;border-radius:2px;min-height:1px}
+#bars span{position:absolute;top:calc(100% + 4px);left:50%;transform:translateX(-50%);font-size:10px;color:var(--soft)}
+#bars button[aria-pressed=true] span{color:var(--ink);font-weight:800}
+#pools{margin-top:23px;display:grid;grid-template-columns:1fr 1fr;text-align:center;font-size:13px;color:var(--soft)}
+#pools span{border-top:1px solid var(--line);padding:5px 0}
+#pools span+span{border-left:1px solid var(--line)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:right;padding:8px 6px;border-bottom:1px solid #e8edeb}
+th:first-child{text-align:left;padding-left:0}
+th:last-child,td:last-child{padding-right:0}
+th{font-weight:600}
+thead{font-size:13px;color:var(--soft)}
+.panel{display:grid;grid-template-columns:1fr 1.75fr;gap:26px;align-items:start}
+.picks{margin:12px 0;gap:6px}
+#scores tr:last-child{font-weight:700}
+#detail{font-weight:600;color:var(--ink)}
+details{margin-top:18px;border-top:1px solid var(--line);padding-top:14px}
+summary{cursor:pointer;color:var(--own);font-weight:650}
+details .row{margin-top:12px}
+#decision{font-weight:650;margin-top:10px}
+footer{display:flex;gap:8px 20px;flex-wrap:wrap;margin:18px 4px}
+@media(max-width:900px){
+  .results{grid-template-columns:1fr;gap:16px}
+  aside{padding:16px 0 0;border-left:0;border-top:1px solid var(--line)}
+  .counts{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  .outcomes{margin:10px 0 0}
+  .panel{grid-template-columns:1fr;gap:12px}
+  .picks{margin-bottom:0}
+}
+@media(max-width:680px){
+  body{padding:20px 10px;font-size:14px}
+  header{padding:0 4px;margin-bottom:18px}
+  header p{font-size:14px}
+  section{padding:16px 12px}
+  .numbers{grid-template-columns:1fr 1.55fr;padding:12px;column-gap:4px}
+  dd{font-size:clamp(15px,4vw,21px)}
+  dt,.note,.legend,.count,small,#pools{font-size:12px}
+  .results{margin-top:16px}
+  button,select{font-size:13px}
+  .switch button{padding:8px 10px;flex:1 0 auto}
+  #access{width:100%}
+  .controls .row{gap:6px;width:100%;font-size:13px;justify-content:flex-start}
+  .counts{display:block}
+  .chart{margin-left:42px}
+  #bars button:not(:nth-child(4n+1)) span{display:none}
+  #bars i{left:12%;width:76%}
+  th,td{padding:7px 2px}
+  table,thead{font-size:clamp(11px,2.85vw,14px)}
+  #pools b{display:block}
+  .picks select{font-size:14px}
+  h2{font-size:18px}
+}
+@media(max-width:370px){
+  section{padding:14px 8px}
+  .numbers{padding:10px 6px;grid-template-columns:1fr 1.85fr}
+  dt{font-size:11px}
+  .switch button{padding:8px 6px}
+}
+</style>
+<header>
+  <div class="kicker">
+    <svg aria-hidden="true" width="28" height="20" viewBox="0 0 28 20">
+      <path d="M2 10h4v7H2zM9 10h4v10H9z" fill="var(--swap)"/>
+      <path d="M16 3h4v7h-4zM23 0h4v10h-4z" fill="var(--own)"/>
+    </svg>
+    Column · C52 · Fresh pairs
+  </div>
+  <h1>Who gains from choosing their own questions?</h1>
+  <p>In each of 32 independent pairs, two learners chose questions using their own feedback.
+     They then traded question lists. Each learner always used its own answers.</p>
+</header>
+<main>
+<section>
+  <div class="controls">
+    <div class="switch" role="group" aria-label="Practice access" id="access">
+      <button value="Full">Full pool</button><button value="Held">Exclude by family</button>
+    </div>
+    <div class="row">
+      <b>Answers per fit</b>
+      <div class="switch" role="group" aria-label="Answers per fit" id="budgets">
+        <button>8</button><button>16</button><button>32</button><button>64</button>
+      </div>
+      <small id="stage"></small>
+    </div>
+  </div>
+  <p id="context" class="note"></p>
+</section>
+<section id="overview" aria-label="Overview">
+  <dl class="numbers" aria-live="polite">
+    <div><dt>Mean gain</dt><dd id="gain"></dd></div>
+    <div><dt>95% interval for the mean</dt><dd id="interval"></dd></div>
+    <div><dt>Median gain</dt><dd id="median"></dd></div>
+    <div><dt>Shared questions</dt><dd id="shared"></dd></div>
+  </dl>
+  <div class="results">
+    <div>
+      <div class="row">
+        <h2>Gain by pair</h2>
+        <div class="legend"><b class="own">↑ Own better</b><b class="swap">↓ Borrowed better</b></div>
+      </div>
+      <p class="note">Gain = borrowed error − own error. Select a bar to inspect both learners. The scale adjusts to the data.</p>
+      <div class="chart">
+        <div id="ticks" aria-hidden="true"></div>
+        <div id="bars" role="group" aria-label="Select a pair by gain"></div>
+        <div id="pools"></div>
+      </div>
+    </div>
+    <aside>
+      <h2>Which had lower error?</h2>
+      <div class="counts">
+        <div class="outcomes">32 pairs<div id="pairs"></div></div>
+        <div class="outcomes">64 learners<div id="individuals"></div></div>
+      </div>
+      <p id="split"></p>
+    </aside>
+  </div>
+  <p id="means" class="note"></p>
+</section>
+<section>
+  <div class="panel">
+    <div>
+      <h2>Inspect a pair</h2>
+      <div class="picks">
+        <select id="pool" aria-label="Practice pool"><option value="0">Pool 0</option><option value="1">Pool 1</option></select>
+        <select id="pair" aria-label="Pair within pool"></select>
+      </div>
+      <p id="detail" aria-live="polite"></p>
+      <p id="overlap" class="note"></p>
+    </div>
+    <div>
+      <table aria-label="Expected Brier scores for the selected pair">
+        <thead><tr><th>Who</th><th>Own</th><th>Borrowed</th><th>Gain</th><th>W/T/L</th></tr></thead>
+        <tbody id="scores"></tbody>
+      </table>
+      <p class="note">W/T/L counts Own wins, ties and losses across 32 shuffles used to break ties.
+        Each shuffle reuses the same answers.</p>
+    </div>
+  </div>
+  <details>
+    <summary>Forecasts, confidence and costs</summary>
+    <div class="row">
+      <label for="scope">Show averages for</label>
+      <select id="scope">
+        <option value="all">All 64 learners</option><option value="Both">Selected pair</option>
+        <option value="A">Learner A</option><option value="B">Learner B</option>
+      </select>
+    </div>
+    <table aria-label="Forecasts and costs">
+      <thead><tr><th>Measure</th><th>Own</th><th>Borrowed</th></tr></thead>
+      <tbody id="metrics"></tbody>
+    </table>
+    <p class="note">The cue favors one reading on 9,176 conflicts. On 3,509 neutral conflicts, confidence
+      is the larger forecast probability. The fixed rule puts 75% on the majority direction after adjusting for cue order.</p>
+    <p class="note" id="cost"></p>
+  </details>
+</section>
+<section>
+  <div class="panel">
+    <div>
+      <h2>Decision at 32 and 64 answers</h2>
+      <p id="decision"></p>
+      <p>All four pool means and both intervals must fall strictly on the same side of zero. The earlier budgets are diagnostic.</p>
+    </div>
+    <table aria-label="Decision budgets">
+      <thead><tr><th>Gain</th><th>32 answers</th><th>64 answers</th></tr></thead>
+      <tbody id="later"></tbody>
+    </table>
+  </div>
+  <p class="note">Each pair contributes one gain after averaging the two learners and 32 shuffles.
+    Each 95% interval uses the percentiles of 20,000 resampled means, drawing 16 pairs with replacement
+    from each pool. It describes fresh feedback on these two fixed pools.</p>
+</section>
+</main>
+<footer>Open evaluation <a href="aggregate.json">Aggregate scores</a><a href="summary.json">Pair scores</a>
+  <a href="evidence.json.gz">Queries and forecasts (.gz)</a><a href="SHA256SUMS">Checksums</a></footer>
+<script>
+'use strict';
+const {pairs,stats,decisions}=C52_DATA;
+const $=id=>document.getElementById(id);
+const pct=x=>(100*x).toFixed(2)+'%';
+const score=x=>x.toFixed(6);
+const signed=x=>(x<0?'−':x>0?'+':'')+(x && Math.abs(x)<.0000005?Math.abs(x).toExponential(1):score(Math.abs(x)));
+const color=x=>x>0?'own':x<0?'swap':'';
+const delta=x=>x.borrowed-x.own;
+const cell=x=>'<b class="'+color(x)+'">'+signed(x)+'</b>';
+const line=(label,values)=>'<tr><th scope="row">'+label+'</th>'+values.map(v=>'<td>'+v+'</td>').join('')+'</tr>';
+const limits=s=>s.interval.map(signed).join(' to ');
+// Open on the split pair discussed in the report.
+let mode='Full', budget=64, selected=31;
+const current=r=>r[mode][budget];
+
+function distribution(s){
+  const gains=pairs.map(r=>delta(current(r).comparisons.Both));
+  const step=Math.max(1,Math.ceil(Math.max(...gains.map(Math.abs))*500))/1000;
+  $('ticks').innerHTML=[2,1,0,-1,-2].map(i=>'<div class="tick '+(i?'':'zero')+
+    '" style="top:'+(50-i*25)+'%"><span>'+(i?(i*step).toFixed(3):0)+'</span></div>').join('');
+  $('bars').replaceChildren();
+  gains.forEach((gain,i)=>{
+    const button=document.createElement('button');
+    const height=25*Math.abs(gain)/step;
+    button.title='Pool '+pairs[i].seed+' · Pair '+i+' · Gain '+signed(gain);
+    button.setAttribute('aria-label',button.title);
+    button.innerHTML='<i class="'+color(gain)+'" style="height:'+height+'%;'+
+      (gain>0?'bottom':'top')+':50%"></i><span>'+i+'</span>';
+    button.onclick=()=>inspect(i);
+    $('bars').append(button);
+  });
+  $('pools').innerHTML=s.pools.map((v,i)=>'<span>Pool '+i+' mean '+cell(v)+'</span>').join('');
+}
+
+function counts([own,tie,borrowed]){
+  return '<div class="splitbar" aria-hidden="true"><span class="own" style="flex:'+own+
+    '"></span><i style="flex:'+tie+'"></i><span class="swap" style="flex:'+borrowed+
+    '"></span></div><div class="count"><b class="own">'+own+' own</b><span>'+tie+
+    ' tied</span><b class="swap">'+borrowed+' borrowed</b></div>';
+}
+
+function diagnostics(){
+  const scope=$('scope').value;
+  const rows=(scope==='all'?pairs:[pairs[selected]]).map(current);
+  const learners=['A','B'].filter(s=>scope==='all'||scope==='Both'||s===scope);
+  const paths=rows.flatMap(r=>learners.map(s=>[r[s+s],r[s+(s==='A'?'B':'A')]]));
+  const count=x=>x.toFixed(2);
+  const measures=[
+    ['Informative Brier','informative',score],['Neutral Brier','neutral',score],
+    ['Favored probability · target 75%','favored',pct],['Neutral confidence · target 50%','confidence',pct],
+    ['Weight on the BAB rule','mass',pct],['Fixed rule Brier','fixed',score],
+    ['Candidates inspected per fit','inspected',count],['Variance calculations per fit','evaluations',count],
+    ['Families queried per fit','families',count]
+  ];
+  $('metrics').innerHTML=measures.map(([label,key,format])=>line(label,[0,1].map(i=>
+    format(paths.reduce((sum,p)=>sum+p[i][key],0)/paths.length)))).join('');
+  $('cost').textContent='Each fit uses '+budget+' answers. Borrowing alone also requires another learner and '+
+    budget+' donor answers to generate the list. The paired comparison reuses both lists. '+
+    (mode==='Held'?'Seven exclusions each need their own fit.':'');
+}
+
+function inspect(i){
+  selected=i;
+  const pool=pairs[i].seed, row=current(pairs[i]);
+  $('pool').value=pool;
+  $('pair').replaceChildren(...pairs.filter(r=>r.seed===pool).map(r=>new Option('Pair '+r.pair,r.pair)));
+  $('pair').value=i;
+  [...$('bars').children].forEach((b,j)=>b.setAttribute('aria-pressed',i===j));
+  $('scores').innerHTML=['A','B','Both'].map(who=>{
+    const c=row.comparisons[who];
+    return line(who==='Both'?'Pair':who,[score(c.own),score(c.borrowed),cell(delta(c)),
+      [c.wins,c.ties,c.losses].join('/')]);
+  }).join('');
+  const [a,b]=['A','B'].map(who=>Math.sign(delta(row.comparisons[who])));
+  const result=d=>d>0?' did better choosing.':d<0?' did better borrowing.':' tied.';
+  $('detail').textContent=a===b?'Both learners'+result(a):'A'+result(a)+' B'+result(b);
+  $('overlap').textContent='The two lists shared '+pct(row.overlap)+' of their '+budget+
+    ' questions on average, regardless of order.';
+  diagnostics();
+}
+
+function comparison(){
+  for(const b of $('access').children)b.setAttribute('aria-pressed',mode===b.value);
+  for(const b of $('budgets').children)b.setAttribute('aria-pressed',budget===+b.textContent);
+  $('stage').textContent=budget>=32?'Decision budget':'Diagnostic budget';
+  $('context').textContent=mode==='Full'?
+    'Primary test · Both learners screen the same 429 candidates. Pool 0 has 273 eligible questions and pool 1 has 269.':
+    'Transfer test · Exclude each of seven test families in turn. Score each test string only when its family is absent from practice.';
+  const s=stats[mode][budget];
+  $('gain').innerHTML=cell(s.gain);
+  $('interval').textContent=limits(s);
+  $('median').textContent=signed(s.median);
+  $('shared').textContent=pct(s.overlap);
+  $('pairs').innerHTML=counts(s.pairs);
+  $('individuals').innerHTML=counts(s.individuals);
+  $('split').innerHTML='In <b>'+s.split+' of 32 pairs</b>, one learner benefited from borrowing and the other did better choosing.';
+  $('means').textContent='Mean expected Brier error on 12,685 conflicting edits at '+budget+' answers was '+
+    score(s.own)+' with own questions and '+score(s.borrowed)+' with borrowed questions. Lower is better.';
+  const decision=decisions[mode];
+  $('decision').className=decision==='Own'?'own':decision==='Borrowed'?'swap':'';
+  $('decision').textContent=(mode==='Full'?'Full pool':'Excluded families')+' · '+({
+    Own:'Choosing one’s own questions helped on average.',
+    Borrowed:'Borrowing questions helped on average.',
+    Inconclusive:'The evidence is inconclusive.'
+  })[decision];
+  const later=[stats[mode][32],stats[mode][64]];
+  $('later').innerHTML=line('Mean',later.map(x=>cell(x.gain)))+
+    line('95% interval',later.map(limits))+
+    [0,1].map(i=>line('Pool '+i,later.map(x=>signed(x.pools[i])))).join('');
+  distribution(s);
+  inspect(selected);
+}
+
+for(const b of $('access').children)b.onclick=()=>{mode=b.value;comparison()};
+for(const b of $('budgets').children)b.onclick=()=>{budget=+b.textContent;comparison()};
+$('pool').onchange=()=>inspect(16*+$('pool').value+selected%16);
+$('pair').onchange=()=>inspect(+$('pair').value);
+$('scope').onchange=diagnostics;
+comparison();
+</script>
+</html>
