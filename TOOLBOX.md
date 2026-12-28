@@ -2195,6 +2195,20 @@ start may cost time when the other prefix has to catch up.
 Both readers remain stored. No online training here.
 [Inspect the cost and quality of each decision](/home/user/data/research/llm-fundamentals/exp_00138/001_release/comparison.html).
 
+**Check the first unannounced return** [F139]. Resume both
+readers with their own optimizer clocks. Give them identical
+stories up to the first replacement, compare prediction rules
+before updating and keep learning common to all rules.
+Across 96 paired continuations the quiet reader won 95 first
+suffixes. Invite called it 94 times. Both omissions were on
+seed 2702, costing 0.03349 extra bits per character on average
+over that seed's 48 first returns. Trying both prefixes and
+choosing immediately lost 0.05641. Both exceeded the 0.03
+margin, despite saving about 52% and 54% of mixed CPU
+forecast time. Later returns passed. Training still used
+both readers. Two original seeds and twelve related pairs.
+[See the two missed calls](/home/user/data/research/llm-fundamentals/exp_00139/001_return/comparison.html).
+
 **Check again with three forecasts** [F117]. Requiring the
 prefix winner to lead both rivals by eight bits saved 29–30%
 of cached forecasts but missed the 0.01 loss limit in two of
@@ -3157,8 +3171,8 @@ The [reusable predictors plan](REUSABLE_PREDICTORS.md) sets the order and descri
 1. [Temporary branching](REUSABLE_PREDICTORS.md#1-temporary-branching) combines [copying](#copying-a-learner-under-conflict)
    with [self-generated examinations](#self-generated-retention-tests).
    A rarely updated specialist still knew Shakespeare after 4,124 stories [F135].
-   Test whether it gets called in time on the first unexpected return. Measure elapsed time
-   against always calling both readers and choosing after 32 characters [F136] [F137] [F138].
+   Both rules that passed on frozen probes [F136] [F137] [F138] lost too much
+   on the first live return on one seed [F139]. Test a second chance to call the quiet reader.
    Clock led at half access even with all paid votes. Test a longer budget window
    [F82] [F85] [F87] [F94] [F95] [F96] [F98] [F100] [F105] [F106] [F108].
    For [competing descendants](#competing-children-under-frozen-parents), measure what
@@ -3230,7 +3244,7 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-28 the toolbox links all **769 numbered reports**. The 224 recent records include replications,
+As of 2026-12-28 the toolbox links all **770 numbered reports**. The 225 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
@@ -3238,7 +3252,7 @@ used open tests and left the closed exam sealed.
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
 | Columns | 112 | [C17]–[C112] | Includes the earlier [C1]–[C16] baselines |
-| LLM fundamentals | 139 | [F22]–[F138] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
+| LLM fundamentals | 140 | [F22]–[F139] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 484 | [V482]–[V485] | Skips 00048 |
 
 A link under *Related* points to a variant, baseline, diagnostic or implementation in the same family. Some earlier
@@ -3534,6 +3548,7 @@ Run `./research check` after editing.
 [F136]: llm-fundamentals/00136-wake-style/README.md
 [F137]: llm-fundamentals/00137-rouse/README.md
 [F138]: llm-fundamentals/00138-invite-release/README.md
+[F139]: llm-fundamentals/00139-sparse-return/README.md
 
 [V1]: visual-motor-agent/00001-pixel-agent-and-babbling/README.md
 [V2]: visual-motor-agent/00002-acting-without-reward/README.md

@@ -1211,3 +1211,16 @@ Both prefixes and immediate choice also passed at 37.50%.
 The cheaper combination lost too much on two Shakespeare
 tests. Measure time on a stream with unannounced returns
 before choosing between the passing rules.
+
+## Keep both readers available for the first return
+
+**28 December 2026.** [F139](llm-fundamentals/00139-sparse-return/README.md)
+found the quiet reader better on 95 of 96 first Shakespeare
+continuations, including 77 of 78 after no new updates.
+Keep mixing as the quality reference. Both cheaper policies
+failed the first-return criterion on seed 2702. The two
+missed invitations accounted for Invite's failure. The next
+32 characters were difficult in both cases. Reconsider a
+cheaper policy if a second opportunity to call the reader
+preserves the first return on fresh streams at a measured
+time saving after paying for catch-up.

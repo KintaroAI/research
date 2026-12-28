@@ -144,7 +144,12 @@ the savings of both rules without accumulating too much loss?
 pairs at 38.60% fewer forecasts. Starting both and choosing
 on the prefix passed at 37.50%. Which is better on an actual
 stream of rare returns once we count elapsed time and allow
-learning?
+learning? [F139](llm-fundamentals/00139-sparse-return/README.md)
+found both faster than mixing. Both missed the first-return
+quality target on one seed. Can a second check on the next
+32 characters catch a misleading start? Count lost predictions
+before the second check and compare with blind calls at the
+same rate on fresh returns.
 
 ## Can a generated examination identify a useful parent early?
 

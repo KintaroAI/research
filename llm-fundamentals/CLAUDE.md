@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest (2026-12-28) · F00138 · Invitation followed by agreement saved 38.60% on twelve frozen pairs. Choosing by both prefixes alone passed at 37.50%. Invitation plus immediate choice saved 43.04% but missed two Shakespeare limits. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest (2026-12-28) · F00139 · The quiet reader won 95/96 first Shakespeare continuations. Two missed invitations failed the quality test on one seed despite about 52% less CPU forecast time on mixed streams. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 

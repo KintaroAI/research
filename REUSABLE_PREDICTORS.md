@@ -14,36 +14,28 @@ do this without task names, announced switches or a human specifying how to divi
 
 [December 28 interactive guide](/home/user/data/research/2026-12-28/morning.html) · [All 90 reports, plans and demos](/home/user/data/research/2026-12-28/reports.html) · [Offline ZIP](/home/user/data/research/2026-12-28.zip)
 
-**Keep the quiet reader available.** [F135](llm-fundamentals/00135-live-arrivals/README.md)
-split a story-trained Transformer after two unusually difficult
-passages. All twelve gradual Shakespeare mixtures passed the
-learning and cost tests. Eight met the deadline. After 4,124
-more stories the mean Shakespeare loss rose by 0.00854 bits
-per character versus 0.39958 with one learner. The specialist
-received just 5–15 updates during that return.
-[Compare all twelve trials](/home/user/data/research/llm-fundamentals/exp_00135/001_arrivals/comparison.html).
+**The specialist remembered. Access failed twice.**
+[F139](llm-fundamentals/00139-sparse-return/README.md) continued
+all twelve [F135](llm-fundamentals/00135-live-arrivals/README.md)
+pairs after 4,124 stories, with 96 fresh matched episodes.
+The quiet reader won 95 first continuations before any new
+Shakespeare update. It took all 768 full-passage updates on
+Shakespeare. Both shortcuts that passed [F138](llm-fundamentals/00138-invite-release/README.md)
+missed the first-return loss margin on seed 2702. Invite saved
+about 52% of mixed CPU forecast time but skipped two costly
+passages. Both readers still scored every training passage.
+The closed exam stayed sealed.
+[Inspect episodes 01 and 50](/home/user/data/research/llm-fundamentals/exp_00139/001_return/comparison.html).
 
-[F138](llm-fundamentals/00138-invite-release/README.md) combined
-[selective invitation](llm-fundamentals/00137-rouse/README.md)
-and [early release](llm-fundamentals/00136-wake-style/README.md).
-It saved 38.60% of cached forecasts on average and passed all
-twelve frozen tests. Choosing after both 32-character prefixes
-also passed at 37.50%. Both readers remain stored. The trials
-share two starts and open tests. The closed exam stayed sealed.
-[See the tradeoff](/home/user/data/research/llm-fundamentals/exp_00138/001_release/comparison.html).
-
-**In progress.** [F139](llm-fundamentals/tasks/00127-sparse-return.md) starts from the same F135 pairs. After identical
-story histories, randomly continue the stories or reintroduce
-Shakespeare sparsely without warning. Compare always mixing,
-both prefixes, and invitation with agreement. Score the first
-returning passage before any update, recovery and story cost.
-Time actual forecasts, including catch-up, and charge dormant
-storage. Then test the cheaper private weights below.
-
-[Check the saved pairs](/home/user/data/research/2026-12-28-build/README.md#start-the-next-comparison-from-both-saved-readers)
-before continuing. Load each reader separately from F135's
-`16384.pt`. Calling `teach_residual.restore` with two copies
-would duplicate the first reader and lose the second.
+**Next test.** On a skipped call, let high loss on characters
+33–64 trigger a second chance to invite. Preserve the first
+32 suffix predictions and pay for all 64 catch-up targets.
+Compare with a single invitation, both prefixes, always mixing
+and a matched rate of blind second calls. Check the first
+return by seed on fresh episodes, false calls on stories and
+elapsed time. Use [restore_pair](llm-fundamentals/dev/sparse_return.py)
+to keep both readers and their optimizer clocks distinct.
+Then test the cheaper private weights below.
 
 ## Other leads from December 28
 
