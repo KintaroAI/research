@@ -586,3 +586,12 @@ Unconditional protection tied on the final static test. Limit the
 claim to these stationary data. After a change, even the better
 schedule lacked the required pair on 47 of 64 lists. Test how to
 discard obsolete evidence.
+
+## Keep pair votes when a clean change invalidates a rule
+
+**28 December 2026.** [C70](column/00070-rule-reset/README.md)
+identified more chances to revise as the largest source of recovery.
+Resetting sender counts added four solutions. Clearing votes alone
+drove out stale forecasts but also useful answers. Keep Senders as
+the reference for a clean change. Test later returns and the cost
+of accidental alarms separately.

@@ -1,6 +1,6 @@
 # Column
 
-Latest check (2026-12-28) · c/00069 · Complete. Protecting supported input pairs prevented seven evictions on fixed XOR. Only 17 of 64 learned the changed rule. All 47 failures lacked the new pair.
+Latest check (2026-12-28) · c/00070 · Complete. Additional revisions recovered 55/64 changed XOR rules. Clearing local sender statistics after a trusted leader failed raised that to 59/64. Clearing votes alone gained none.
 Self-organizing competitive categorization cell — a cortical minicolumn model.
 
 ## Repository Structure
@@ -19,7 +19,7 @@ make test               # legacy import smoke test only, see below
 ```
 
 The legacy `dev/Makefile` flattens its Python assertions into a comment.
-For C32 through C69 run `make test verify` in the experiment directory. The
+For C32 through C70 run `make test verify` in the experiment directory. The
 dedicated tests and archive checks run independently of the legacy recipe.
 
 ## Conventions

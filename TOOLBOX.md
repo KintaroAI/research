@@ -237,6 +237,8 @@ is close to the observed third strongest distractor's 5.431.
 A useful signal can still be too weak for a permanent cutoff.
 Update the ranking on all observations and let useful inputs
 return [C68]. A 128-step window regressed on independent XOR.
+When one operand changed, clearing accumulated sender statistics
+after a trusted rule failed improved final recovery [C70].
 
 ### Map quality and drift checks
 
@@ -725,6 +727,17 @@ Protecting every leader tied on that test. Neither fresh layout
 threatened a correct leader. After changing one XOR operand,
 only 17 of 64 recovered. The other 47 never had both new inputs
 together. Check access separately from the accuracy of stored votes.
+
+**Separate stale inputs from stale votes** [C70]. After a leader
+with at least 32 checks and a complete, consistent rule first errs,
+compare clearing sender counts, vote histories, both and neither.
+Three extra revisions alone raised recovery from 17 to 55 of 64.
+Clearing sender counts reached 59 and cut final errors from 1,137
+to 654 per 16,384 answers. Two layouts worsened live. Vote reset
+alone reduced old forecasts from 12,057 to 382 while increasing
+live errors from 10,608 to 10,758. Every sender list was unchanged.
+The alarm has only been tested with clean feedback.
+[Inspect the missed pairs](/home/user/data/research/column/exp_00070/001_reset/comparison.html).
 
 **Compare recent and lifetime access** [C64]. At two checks per
 scene, try the challenger waiting longest instead of the least
@@ -2277,14 +2290,14 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-28 the toolbox links all **696 numbered reports**. The 151 recent records include replications,
+As of 2026-12-28 the toolbox links all **697 numbered reports**. The 152 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
 | Series | Reports | December 27–28 additions | Numbering |
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
-| Columns | 69 | [C17]–[C69] | Includes the earlier [C1]–[C16] baselines |
+| Columns | 70 | [C17]–[C70] | Includes the earlier [C1]–[C16] baselines |
 | LLM fundamentals | 109 | [F22]–[F108] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 484 | [V482]–[V485] | Skips 00048 |
 
@@ -2398,6 +2411,7 @@ Run `./research check` after editing.
 [C67]: column/00067-demoted-pairs/README.md
 [C68]: column/00068-reopen-links/README.md
 [C69]: column/00069-supported-pairs/README.md
+[C70]: column/00070-rule-reset/README.md
 
 [F1]: llm-fundamentals/00001-karpathy-gpt-local/README.md
 [F2]: llm-fundamentals/00002-llama2c-shakespeare/README.md

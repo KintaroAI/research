@@ -23,17 +23,14 @@ switching when all pairs lose priority did not track lost leaders.
 Keep Count as reference and pause this comparison.
 [Compare schedules](/home/user/data/research/column/exp_00067/001_demoted_pairs/comparison.html).
 
-[C68](column/00068-reopen-links/README.md) revised
-four inputs using cumulative evidence and solved 45/48 independent
-XORs at two checks per scene. Final errors fell to 373 versus 3,540
-with fixed lists and 924 with all pairs. All three failures once had
-a correct leader.
-[C69](column/00069-supported-pairs/README.md) prevented all
-seven later losses. Unconditional protection tied at the end. When
-one input changed only 17/64 learned the new rule. All other lists
-lacked the new pair. Compare resetting sender counts, votes or both
-against giving each cell more time.
-[Inspect access after a change](/home/user/data/research/column/exp_00069/003_support/comparison.html).
+[C69](column/00069-supported-pairs/README.md) protected 63/64
+stationary XOR rules but learned only 17/64 changed rules by 640.
+[C70](column/00070-rule-reset/README.md) recovered
+55 with three more revisions and 59 after clearing sender counts.
+Erasing votes alone helped no additional receivers. Check return
+to the original rule against continued novelty. Test keeping only
+six pairs from the start.
+[Compare the four resets](/home/user/data/research/column/exp_00070/001_reset/comparison.html).
 
 [Shakespeare parent messages](DECISIONS.md#pause-shakespeare-parent-messages)
 remain paused.

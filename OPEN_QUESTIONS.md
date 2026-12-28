@@ -112,9 +112,12 @@ recovered 26 of 28 initial omissions with six pairs after discovery.
 All three final failures once had the correct leader. [C69](column/00069-supported-pairs/README.md)
 protected all seven threatened leaders on static tests. Only 17 of
 64 learned a changed rule and the other 47 never had both inputs.
-After a contradiction, should a receiver clear sender statistics,
-pair votes or both? Can we avoid storing all 276 pairs
-even at the start?
+
+**Answered for a clean change on 28 December.** [C70](column/00070-rule-reset/README.md)
+reached 55 of 64 with longer practice and 59 after clearing sender
+statistics. Clearing votes alone gained none. Can the learner save a
+parent, recognize a return and avoid using it on another new rule?
+Can we avoid storing all 276 pairs even at the start?
 
 [Learned connections protocol](REUSABLE_PREDICTORS.md#3-learned-connections)
 

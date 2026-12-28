@@ -1,6 +1,6 @@
 # column
 
-**Current · 2026-12-28** · [c/00069](00069-supported-pairs/README.md) · Complete. Protecting supported input pairs prevented seven evictions on fixed XOR. Only 17 of 64 learned the changed rule. All 47 failures lacked the new pair.
+**Current · 2026-12-28** · [c/00070](00070-rule-reset/README.md) · Complete. Additional revisions recovered 55/64 changed XOR rules. Clearing local sender statistics after a trusted leader failed raised that to 59/64. Clearing votes alone gained none.
 Self-organizing competitive categorization cell — a cortical minicolumn model.
 
 ## What
@@ -310,6 +310,7 @@ Pure CPU, PyTorch. ~5,000 steps/s for instantaneous and streaming.
 | [00067](00067-demoted-pairs/README.md) | Should the challenger schedule change when every pair is demoted? | Complete · The local switch stayed on for 89% of long-noise recovery and 8% of short. It reduced exits against Wait but had 90 more live errors after long noise. Keep Count. |
 | [00068](00068-reopen-links/README.md) | Can reopening four sender positions recover XOR pairs missed during discovery? | Complete · Reopening by cumulative conditional covariance solved 45/48 at two calls. Every one of the 32 new admissions learned in 5–24 updates. All three final failures had once been solved. |
 | [00069](00069-supported-pairs/README.md) | Can local votes prevent the loss of a solved XOR pair? | Complete · Support kept 63/64 on fixed XOR. Always tied on final errors. Only 17/64 recovered a silent change and every failure lacked the required pair throughout. |
+| [00070](00070-rule-reset/README.md) | Which local history delays recovery after an XOR rule changes? | Complete · Additional practice and revisions raised 17 to 55 of 64. Clearing sender counts reduced final errors from 1,137 to 654. Erasing votes reduced obsolete predictions but left all sender lists unchanged. |
 
 ## Repository structure
 
