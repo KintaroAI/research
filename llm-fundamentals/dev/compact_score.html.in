@@ -1,0 +1,66 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>F129 · Sharing a smaller backup</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f8f6f0;color:#182a27;font:16px/1.48 system-ui,sans-serif}
+main{max-width:1040px;margin:auto;padding:36px 18px}h1,h2{font-family:Georgia,serif;font-weight:normal;line-height:1.12;margin:6px 0 12px}h1{font-size:clamp(33px,6vw,64px)}h2{font-size:clamp(24px,4vw,32px)}section{background:white;border:1px solid #d8d9d3;padding:23px;border-radius:14px;margin:19px 0}
+p{max-width:770px;margin:12px 0}label,small,button,select{font:600 14px/1.4 system-ui;color:#34504a}
+small{color:#216253;letter-spacing:2px}button,select{display:block;padding:7px 11px;border:1px solid #94a69e;background:white;border-radius:7px;cursor:pointer}select{margin-top:6px}
+button:hover,select:hover{background:#e3f3eb}button:disabled{opacity:.4;cursor:default}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:14px}input{accent-color:#245e52;flex:1;min-width:80px}canvas{max-width:100%;width:100%;height:98px;display:block}#signals{display:grid;grid-template-columns:max-content 1fr;align-items:center;gap:8px;font-size:14px;margin:18px 0}
+#labels{display:grid;grid-template-rows:repeat(4,24.5px);align-items:center}#key{font-size:14px}.key{display:inline-block;height:11px;width:11px;margin-left:10px}
+#track{display:flex;min-width:0;align-items:center;gap:12px}#examples{font-variant-numeric:tabular-nums}
+.hint,figcaption{font-size:14px;color:#536464}.banner{background:#eef4ec;border-left:3px solid #147959;padding:10px 14px;margin:12px 0}.cost{display:grid;grid-template-columns:max-content 1fr max-content;align-items:center;gap:9px;font-size:14px}.bar{height:18px;background:#f1f0ed;overflow:hidden;border-radius:4px}.bar i{height:100%;display:block;background:#197663}.bar .alt{background:#ac5839}.bar .third{background:#3b617d}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:20px}.sheet{overflow:auto}table{width:100%;border-collapse:collapse;font-size:14px;text-align:right;font-variant-numeric:tabular-nums}td,th{border-bottom:1px solid #dededb;padding:8px 4px;white-space:nowrap}th:first-child,td:first-child{text-align:left}tr.sel{background:#f0f5ee}h3{font-size:16px}
+@media(max-width:680px){main{padding:24px 10px}section{padding:14px}.row{gap:10px}.cols{grid-template-columns:1fr;gap:6px}input{max-width:100%}.cost{font-size:13px}#track{gap:6px}button{font-size:12px;padding:7px}}
+
+canvas{height:110px}#labels{grid-template-rows:repeat(5,22px)}.summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,175px),1fr));gap:14px;margin:22px 0}
+.summary div{border-top:3px solid #367168;padding-top:9px}.summary b{display:block;font-size:26px}.summary span{font-size:14px;color:#425954}
+td:first-child,th:first-child{text-align:left}td,th{padding:10px 7px}caption{font-size:16px;text-align:left;color:#28524c;margin:18px 0 8px}
+</style>
+<main><small>F129 &nbsp; / &nbsp; SHARING A SMALLER BACKUP</small>
+<h1>One learner, two paths</h1>
+<p>Every 64 passages a model copies some weights and their optimizer memory. When recent predictions get worse, the copy joins in. Can that copy work with the weights that kept changing in the meantime?</p>
+<div class="row"><label>Earlier order and mix<select id="stream"></select></label><label>Saved layers<select id="arm"><option>Interface</option><option>Late</option></select></label></div>
+<p id="mechanism" class="banner"></p>
+<div class="summary" id="facts"></div>
+<section><h2>Where is the saving?</h2>
+<div class="sheet"><table><caption>Resident weights and optimizer moments</caption><thead><tr><th>Rule</th><th>Watching or initial</th><th>Final training</th><th>Inference weights</th><th>Live targets</th></tr></thead><tbody id="cost"></tbody></table></div>
+<p class="hint">Both partial paths use the moving learner’s shared weights at the split. Those weights freeze then. Rolling keeps a whole second learner. Temporary tensors and offline scoring are excluded.</p>
+</section>
+<section><h2>What did the pair retain?</h2>
+<label>Frozen test<select id="when"><option>Opening</option><option>Just before mixing</option><option>256 mixed</option><option>2,048 mixed</option><option>8,192 mixed</option><option selected>After return</option></select></label>
+<div class="cols"><div><h3>Stories</h3><div class="cost" id="story"></div></div><div><h3>Shakespeare</h3><div class="cost" id="play"></div></div></div>
+<p class="hint">Bits per character on 506 held passages per style. Lower is better. Deployed starts each scored suffix with equal shares and updates those shares as characters arrive.</p>
+<div class="sheet"><table><caption>Deployed loss</caption><thead><tr><th>Rule</th><th>Stories</th><th>Shakespeare</th><th>Change in Shakespeare since end of mix</th></tr></thead><tbody id="tests"></tbody></table></div>
+</section>
+<section><h2>Did they divide the work?</h2>
+<div class="sheet"><table><caption>Updates given to the second path</caption><thead><tr><th>Rule</th><th>Warmup</th><th>Stories</th><th>Shakespeare</th><th>Return</th><th>Switches</th></tr></thead><tbody id="writes"></tbody></table></div>
+<div class="sheet"><table><caption>Live loss before each update</caption><thead><tr><th>Rule</th><th>Stories</th><th>Shakespeare</th><th>Mix</th><th>Return</th><th>First 256 Shakespeare passages</th><th>Last 256 Shakespeare passages</th></tr></thead><tbody id="live"></tbody></table></div>
+<p id="outcome"></p><p id="all"></p></section>
+</main>
+<script>
+'use strict'
+const src=@DATA@, el=k=>document.getElementById(k),val=k=>el(k).value
+const fmt=x=>x.toLocaleString('en-US'),num=x=>x.toFixed(5),mib=x=>(x/1048576).toFixed(2)+' MiB'
+const names=['Single','Permanent','Rolling','Interface','Late']
+for(const k of Object.keys(src.cases))el('stream').add(new Option((k.startsWith('SG')?'Shakespeare first':'Stories first')+' · '+k.split('/')[1],k))
+function draw(){
+ const c=src.cases[val('stream')],key=val('arm'),a=c.arms[key],t=a.trigger,g=c.gates[key]
+ const cut=c.offset+8192,point=[0,c.offset,c.offset+256,c.offset+2048,cut,16384][el('when').selectedIndex]
+ const tile=(label,value)=>'<div><span>'+label+'</span><b>'+value+'</b></div>'
+ el('mechanism').textContent=key+' saves the feedforward layers plus '+(key==='Late'?'the last block’s attention.':'character and position embeddings and final normalization.')
+ el('facts').innerHTML=tile('Passages to split',t-c.offset)+tile('Age of backup',1+(t-1)%64)+tile('Private weights',fmt(a.cost.weights-562176))+tile('Fewer than Rolling',(100*(1-a.cost.weights/1124352)).toFixed(1)+'%')
+ const table=(id,cells)=>{el(id).innerHTML=names.map(k=>'<tr class="'+(key===k?'sel':'')+'"><td>'+k+'</td>'+cells(c.arms[k]).map(s=>'<td>'+s+'</td>').join('')+'</tr>').join('')}
+ table('cost',a=>[mib(a.cost.workspace_bytes),mib(a.cost.served_bytes),fmt(a.cost.weights),fmt(a.cost.targets)])
+ table('tests',a=>[num(a.probes[point].story.pair),num(a.probes[point].play.pair),point<cut?'—':num(a.probes[point].play.pair-a.probes[cut].play.pair)])
+ table('writes',a=>[...['before','story','play','return'].map(s=>fmt(a.online[s].writes)+' / '+fmt(a.online[s].n)),fmt(a.cost.switches)])
+ table('live',a=>['story','play','mix','return','first','last'].map(s=>num(a.online[s].pair)))
+ const probe=a.probes[point],high=Math.max(...['story','play'].flatMap(k=>['first','second','pair'].map(v=>probe[k][v]||0)))
+ for(const k of ['story','play'])el(k).innerHTML=[['Moving','first','alt'],['Saved','second','third'],['Deployed','pair','']].filter(x=>probe[k][x[1]]!==null).map(([label,v,cls])=>'<span>'+label+'</span><div class="bar"><i class="'+cls+'" style="width:'+100*probe[k][v]/high+'%"></i></div><b>'+num(probe[k][v])+'</b>').join('')
+ const failed=Object.keys(g.tests).filter(k=>!g.tests[k]&&!['passed','saved'].includes(k))
+ el('outcome').textContent=key+' had a worst gap of '+num(g.worst)+' bits per character against Rolling. '+(failed.length?'Missed criteria include '+failed.join(', ')+'.':'All criteria passed here.')
+ el('all').textContent=src.passing.length?src.passing.join(' and ')+' passed across all six mixtures.':'No partial path passed all six mixtures.'
+}
+for(const k of ['stream','arm','when'])el(k).onchange=draw
+draw()
+</script></html>

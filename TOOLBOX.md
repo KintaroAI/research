@@ -2529,6 +2529,18 @@ blocks all missed live Shakespeare in GS. The pair was available
 from the start. Two forecasts per target and a narrow margin.
 [Inspect each private layer](/home/user/data/research/llm-fundamentals/exp_00126/001_choose/comparison.html).
 
+**Back up just the private weights** [F129]. While the
+whole learner changes, copy feedforward layers, embeddings,
+final normalization and their optimizer state every 64
+passages. When F125 signals, share and freeze the current
+remaining weights. The smaller pair passed on six abrupt
+mixtures, saving 17.6% while waiting and 29.4% in training
+after the split. Count the live cost. On Shakespeare this
+cost up to 0.02899 extra bits per character against the full
+pair, almost the 0.03 limit. Feedforward plus last attention
+also passed. Both still need two forecasts after splitting.
+[Inspect the stored subsets](/home/user/data/research/llm-fundamentals/exp_00129/001_split/comparison.html).
+
 ### Starting a second learner from a moving average
 
 While one model learns, keep an exponential average of its weights. At the first confirmed input change,
@@ -3052,7 +3064,7 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-28 the toolbox links all **757 numbered reports**. The 212 recent records include replications,
+As of 2026-12-28 the toolbox links all **758 numbered reports**. The 213 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
@@ -3060,7 +3072,7 @@ used open tests and left the closed exam sealed.
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
 | Columns | 110 | [C17]–[C110] | Includes the earlier [C1]–[C16] baselines |
-| LLM fundamentals | 129 | [F22]–[F128] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
+| LLM fundamentals | 130 | [F22]–[F129] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 484 | [V482]–[V485] | Skips 00048 |
 
 A link under *Related* points to a variant, baseline, diagnostic or implementation in the same family. Some earlier
@@ -3344,6 +3356,7 @@ Run `./research check` after editing.
 [F126]: llm-fundamentals/00126-choose-style/README.md
 [F127]: llm-fundamentals/00127-gradual-style/README.md
 [F128]: llm-fundamentals/00128-first-shakespeare/README.md
+[F129]: llm-fundamentals/00129-compact-split/README.md
 
 [V1]: visual-motor-agent/00001-pixel-agent-and-babbling/README.md
 [V2]: visual-motor-agent/00002-acting-without-reward/README.md

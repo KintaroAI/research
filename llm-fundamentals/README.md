@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-28)** · 129 experiments through [00128](00128-first-shakespeare/README.md). Two new story-only models split after 18 passages on first seeing Shakespeare. Through return they lost 0.01252 and improved 0.00280 versus losses of 0.31448 and 0.31505 alone. F119 is running.
+**State (2026-12-28)** · 130 experiments through [00129](00129-compact-split/README.md). Two partial backups passed six abrupt mixtures each. Interface saved 17.6% of weights and 29.4% of training storage after the split. Its worst live cost was 0.02899 of 0.03 allowed. F119 is running.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -301,6 +301,7 @@ pip install torch numpy
 | [00126-choose-style](./00126-choose-style/) | Complete | Three private groups passed. Feedforward plus embeddings and final norm was smallest, with 17.6% fewer inference weights and 29.4% less training storage. |
 | [00127-gradual-style](./00127-gradual-style/) | Complete | Rolling missed both gradual changes with the same texts. Shakespeare loss rose 0.398 and 0.400 on return, at most 0.0034 with a permanent pair. |
 | [00128-first-shakespeare](./00128-first-shakespeare/) | Complete | After story-only pretraining from two seeds, Rolling caught first Shakespeare exposure at 18. Return losses changed by +0.01252 and −0.00280 versus +0.31448 and +0.31505 alone. |
+| [00129-compact-split](./00129-compact-split/) | Complete | Both partial backups passed all six abrupt changes. Interface saved 17.6% while waiting and 29.4% after splitting. Its worst penalty was 0.02899 bits per character on live Shakespeare. |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 

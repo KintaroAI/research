@@ -88,6 +88,9 @@ Can a small addition close the gap with independent decisions?
 [F126](llm-fundamentals/00126-choose-style/README.md) passed with three groups.
 Can those savings survive the drift of shared weights while
 waiting for an alarm?
+[F129](llm-fundamentals/00129-compact-split/README.md) passed with two such
+subsets. With only 0.00101 of live margin left for Interface,
+can it still specialize on gradual first exposure?
 Could the system recognize the need for a split on its own?
 [F123](llm-fundamentals/00123-notice-style/README.md)
 caught two of four natural mixtures at a 64-passage interval.

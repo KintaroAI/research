@@ -1095,3 +1095,11 @@ learned Shakespeare on two new starts and held it after 4,124
 stories. Keep these as a separate first-contact check. The two
 seeds still saw identical passages and order. Change the order
 and test unrelated ordinary material as well.
+
+## Separate storage savings from saved predictions
+
+**28 December 2026.** [F129](llm-fundamentals/00129-compact-split/README.md)
+succeeded with partial backups of a moving model. Interface
+saved 29.4% in training after the split but came within
+0.00101 of failing on live Shakespeare. Keep full promotion
+as the reference on more difficult streams.

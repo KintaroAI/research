@@ -30,13 +30,13 @@ new story-only starts with abrupt first exposure. Test
 repeated unusual passages, including gradual first exposure.
 [Watch the first encounter](/home/user/data/research/llm-fundamentals/exp_00128/001_first/comparison.html).
 
-[F126](llm-fundamentals/00126-choose-style/README.md) gave each
-pair its own decisions after [F124](llm-fundamentals/00124-private-style/README.md).
-Three groups passed. Feedforward plus embeddings and final
-normalization saved 17.6% of weights and 29.4% of training
-storage. Test whether those snapshots still work after the
-shared weights have changed during alarm detection.
-[Compare the private groups](/home/user/data/research/llm-fundamentals/exp_00126/001_choose/comparison.html).
+[F129](llm-fundamentals/00129-compact-split/README.md) joined
+[F126](llm-fundamentals/00126-choose-style/README.md)'s private groups
+to the rolling alarm. Both passed all six abrupt streams.
+Interface saved 17.6% of weights and 29.4% of training
+storage after splitting. Its largest live gap was 0.02899
+of 0.03 allowed. Test gradual first exposure before adoption.
+[Compare partial backups](/home/user/data/research/llm-fundamentals/exp_00129/001_split/comparison.html).
 
 [C108](column/00108-provisional-wires/README.md) cut mistakes
 from 295 to 43 when redraws changed to walks by choosing
