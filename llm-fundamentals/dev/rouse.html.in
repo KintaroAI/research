@@ -35,8 +35,8 @@ input[type=range]{width:100%;accent-color:#17685f}button{padding:6px 10px;backgr
 </section>
 <section><h2>What did each policy cost?</h2>
 <p>Always and Never provide the two endpoints. Rouse calls only above the fixed cutoff. Blind is the exact expected loss for a random subset with the same total number of calls, drawn across both styles.</p>
-<div class="scroll"><table><caption>Loss in bits per character and total forecasts for both styles</caption><thead><tr><th>Policy</th><th>Stories</th><th>Shakespeare</th><th>Balanced</th><th>Forecasts</th></tr></thead><tbody id="methods"></tbody></table></div>
-<p class="hint">Lower is better. An invocation costs an extra 128 forecasts, including the other prefix. These are counts from archived predictions. Both readers remain stored.</p>
+<div class="scroll"><table><caption>Suffix loss and total forecasts</caption><thead><tr><th>Policy</th><th>Stories</th><th>Shakespeare</th><th>Balanced</th><th>Forecasts</th></tr></thead><tbody id="methods"></tbody></table></div>
+<p class="hint">Lower is better, in bits per character. Totals include both styles. An invocation costs an extra 128 forecasts, including the other prefix. These are counts from archived predictions. Both readers remain stored.</p>
 </section>
 <section><h2>How consistent was the tradeoff?</h2><p id="result"></p>
 <div class="scroll"><table><caption>Rouse compared with Always</caption><thead><tr><th>Trial</th><th>Seed</th><th>Call on stories</th><th>Call on plays</th><th>Story gap</th><th>Play gap</th><th>Saved</th><th>Pass</th></tr></thead><tbody id="trials"></tbody></table></div>
@@ -47,7 +47,7 @@ input[type=range]{width:100%;accent-color:#17685f}button{padding:6px 10px;backgr
 'use strict'
 const src=@DATA@
 const el=k=>document.getElementById(k), fmt=n=>n.toLocaleString('en-US'), loss=n=>n.toFixed(5), pct=x=>(100*x).toFixed(1)+'%'
-const cases=src.summary.cases, entries=Object.entries(cases), seed=i=>2702+Number(i)%2
+const cases=src.summary.cases, entries=Object.entries(cases).sort(([a],[b])=>a.localeCompare(b)), seed=i=>2702+Number(i)%2
 for(const [k] of entries)el('trial').add(new Option('Trial '+k+' · seed '+seed(k),k))
 let coords=[]
 function scatter(){
@@ -75,7 +75,7 @@ function draw(){
  const id=el('trial').value, style=el('style').value, a=cases[id],g=a.styles[style], rule=a.rule
  el('calibration').textContent='Reader '+(rule.busy+1)+' won '+fmt(rule.wins)+' of the last 1,024 updates. Its prefix cutoff was '+loss(rule.cutoff)+' bits per character, the mean of '+loss(rule.mean)+' plus one sample standard deviation of '+loss(rule.sd)+'.'
  const fact=(v,label,bad=false)=>'<div><b class="'+(bad?'bad':'')+'">'+v+'</b>'+label+'</div>'
- el('facts').innerHTML=fact(fmt(g.called)+' / 506','Called on this style')+fact(loss(g.excess),'Gap against Always',!a.gates[style])+fact(pct(a.saving),'Saved on both styles',!a.gates.cost)+fact(a.gates.passed?'Pass':'Miss','All checks for this trial',!a.gates.passed)
+ el('facts').innerHTML=fact(fmt(g.called)+' / 506','Called on this style')+fact(loss(g.excess),'Gap against Always',!a.gates[style])+fact(pct(a.saving),'Saved overall',!a.gates.cost)+fact(a.gates.passed?'Pass':'Miss','All checks for this trial',!a.gates.passed)
  el('errors').textContent='Skipping the second forecast hurt on '+g.missed+' passages. Across all 506 it cost '+loss(g.lost)+' bits per character there and saved '+loss(g.avoided)+' elsewhere.'
  const cells=vs=>vs.map(v=>'<td>'+v+'</td>').join('')
  el('methods').innerHTML=['Always','Rouse','Never','Blind'].map(k=>'<tr class="'+(k==='Rouse'?'sel':'')+'">'+cells([k,...[a.styles.story,a.styles.play,a.all].map(m=>loss(m.bpc[k])),fmt(a.targets[k])])+'</tr>').join('')
