@@ -142,12 +142,17 @@ available families in seven questions. It beat random practice at
 32 and 64 on both logs, yet selecting disagreements still did better
 with full access. The comparison was mixed on excluded families.
 
-Does the selector need the predictor's own answers? Compare ordinary
-disagreement with the same selector driven by independent simulated
-answers under the same rule. Train both predictors from their selected
-logged examples and count the extra simulation separately. Keep
-neutral cases separate. Transfer to new combinations of signs in
-word-count differences remains open.
+[C51](column/00051-borrowed-curiosity/README.md) exchanged questions
+between learners with independent answers. Both pairs had lower
+average error with their own questions at 32 and 64 with full access.
+One learner did better borrowing. Excluding entire families gave
+mixed results.
+
+How often does a predictor benefit from choosing its own questions
+on fresh experience? Redraw both answer streams under the same rule
+and compare reciprocal gains across pairs, keeping the candidates
+fixed. Track individual reversals. Transfer to new combinations of
+signs in word-count differences remains open.
 
 [Recursive composition protocol](REUSABLE_PREDICTORS.md#4-recursive-composition)
 

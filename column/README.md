@@ -1,6 +1,6 @@
 # column
 
-**Current · 2026-12-27** · [c/00050](00050-family-balance/README.md) · Complete. With the full pool, balancing practice beat random selection and lost to selecting disagreements at 32 and 64 observations on both logs. The two selection strategies traded places on some excluded families.
+**Current · 2026-12-27** · [c/00051](00051-borrowed-curiosity/README.md) · Complete. At 32 and 64 questions both pairs had lower mean forecast error with their own questions than with swapped schedules. One learner benefited from borrowing, and the result on excluded families was mixed.
 Self-organizing competitive categorization cell — a cortical minicolumn model.
 
 ## What
@@ -291,7 +291,7 @@ Pure CPU, PyTorch. ~5,000 steps/s for instantaneous and streaming.
 | [00048](00048-cue-reliability/README.md) | Can the learner estimate cue reliability on unfamiliar word counts? | Complete · Two C47 streams with 429 practice strings and 839 longer test strings each. Holding out seven families in turn gave Brier scores of 0.22016 and 0.22960 versus 0.22208 for fixed 75%. Adoption remains inconclusive. |
 | [00049](00049-practice-selection/README.md) | Can selecting disagreements save feedback? | Complete · Two C47 logs, each shuffled 32 ways. At 64 bits, selection reduced Brier from 0.21320 to 0.20996 and from 0.22015 to 0.21461. Only one log supported halving the feedback budget. Excluding every neutral case made neutral predictions worse than random practice. |
 | [00050](00050-family-balance/README.md) | Can balancing families explain the gain from selecting disagreements? | Complete · Two C47 logs with 32 paired shuffles each. At 64 bits, Brier for Random, Novelty and Disagreement was 0.21320, 0.21240 and 0.20996 on seed 0 and 0.22015, 0.21739 and 0.21461 on seed 1. Novelty covered all seven practice families in seven queries. |
-| [00051](00051-borrowed-curiosity/README.md) | Does a predictor benefit from choosing its own questions? | Planned · Exchange two disagreement schedules between independent outcomes from the same rule. |
+| [00051](00051-borrowed-curiosity/README.md) | Does a predictor benefit from choosing its own questions? | Complete · Two logged streams paired with independent outcomes, 32 shuffles each. At 64 questions pair Brier was 0.21212 and 0.22012 with own questions versus 0.21559 and 0.22213 after swapping. The schedules shared 83–84% of questions. |
 
 ## Repository structure
 

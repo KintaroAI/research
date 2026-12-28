@@ -12,19 +12,18 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-[C50](column/00050-family-balance/README.md) balanced practice across
-seven families. At 32 and 64 useful observations on both logs, this
-beat random practice but lost to selecting disagreements. With whole
-families excluded the comparison with disagreement was mixed.
+[C51](column/00051-borrowed-curiosity/README.md) swapped questions
+between learners with independent answers. With full access both pairs
+had lower mean forecast error using their own questions at 32 and 64.
+One learner benefited from borrowing at both budgets. On excluded
+families the reciprocal comparison was mixed.
 
-**Next proposal** · Check whether a selector benefits from the
-predictor's own answers. Drive a second disagreement selector with
-independent simulated answers under the same rule. Train the predictor
-on the logged answers for the examples it selects. Keep the C50
-budgets and exclusions and count extra simulated answers separately.
-Start with `./research tool "balanced practice"`,
-[the comparison](column/dev/family_balance.py) and
-[the C50 viewer](/home/user/data/research/column/exp_00050/001_balance/comparison.html).
+**Next proposal** · Keep the candidate pool fixed and redraw both
+outcome streams for each new pair. Compare own and swapped schedules
+at the same budgets. Report variation across pairs and how often
+an individual does better borrowing. Start with
+`./research tool "borrowed curiosity"`, [the comparison](column/dev/borrowed_curiosity.py)
+and [the C51 viewer](/home/user/data/research/column/exp_00051/001_curiosity/comparison.html).
 
 [Earlier admission
 with four slots](column/00038-limited-memory/README.md) and the
@@ -220,8 +219,10 @@ estimates of cue reliability transferred inconsistently.
 [C49](column/00049-practice-selection/README.md) improved forecasts
 by asking where likely explanations disagreed.
 [C50](column/00050-family-balance/README.md) found that balancing
-families recovered part of the gain. Test the role of feedback in
-selection before adding a third round.
+families recovered part of the gain.
+[C51](column/00051-borrowed-curiosity/README.md) found a modest
+average benefit of matching questions to a learner's own feedback
+with full access. Check fresh pairs before adding a third round.
 
 Start with asymmetric tiles. Independently learn **A** to rotate a tile a quarter turn, **B** to reflect it
 and **C** to locate a marked feature. Freeze all three. Choose examples on which order changes the answer.

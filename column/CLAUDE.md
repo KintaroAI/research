@@ -1,6 +1,6 @@
 # Column
 
-Latest check (2026-12-27) · c/00050 · Complete. With the full pool, balancing practice beat random selection and lost to selecting disagreements at 32 and 64 observations on both logs. The two selection strategies traded places on some excluded families.
+Latest check (2026-12-27) · c/00051 · Complete. At 32 and 64 questions both pairs had lower mean forecast error with their own questions than with swapped schedules. One learner benefited from borrowing, and the result on excluded families was mixed.
 Self-organizing competitive categorization cell — a cortical minicolumn model.
 
 ## Repository Structure
@@ -19,7 +19,7 @@ make test               # legacy import smoke test only, see below
 ```
 
 The legacy `dev/Makefile` flattens its Python assertions into a comment.
-For C32 through C50 run `make test verify` in the experiment directory. The
+For C32 through C51 run `make test verify` in the experiment directory. The
 dedicated tests and archive checks run independently of the legacy recipe.
 
 ## Conventions

@@ -414,6 +414,12 @@ within each round. The schedule uses no feedback. It covered seven
 families in seven queries yet gave worse forecasts than random practice
 at eight. At 32 and 64 it beat random practice on both logs.
 
+**Check whether swapping questions changes the evidence** [C51].
+Count shared items regardless of order. With the most common family
+excluded, both schedules picked the same set of 64 in every shuffle.
+The estimator depends only on counts, so the final predictions for
+a given recipient had to agree there.
+
 Compare against one cell with enough outputs. Local receptive fields helped on a wider conjunction task [C16].
 A recurrent ring failed to beat single cells on either tested task [C15]. On 16 clusters a single 16-output
 cell scored 0.952 versus 0.452 for three residual cells with four outputs each [C13].
@@ -456,6 +462,15 @@ At 64 bits this gave 0.21240 and 0.21739 versus Disagreement's
 0.20996 and 0.21461. Disagreement also won at 32. Its lead was
 inconsistent on excluded families. The policies differ both in
 how often they revisit each family and how they use prior answers.
+
+**Swap questions while keeping answers private** [C51]. Let two
+selectors choose from independent outcomes on the same examples.
+Fit each predictor on its own feedback under both schedules.
+Comparing the pair averages matches total exposure to each family.
+At 64 questions, mean Brier with own questions was 0.21212 and
+0.22012 versus 0.21559 and 0.22213 after swapping. Both pairs
+favored Own at 32 too. One learner benefited from borrowing on
+both later budgets. Transfer to excluded families was mixed.
 
 ### Testing a shared symbol
 
@@ -1939,8 +1954,9 @@ The [reusable predictors plan](REUSABLE_PREDICTORS.md) sets the order and descri
    effect [C46]. When two readings are legal, order can help [C47]. Estimates
    of cue reliability transferred inconsistently [C48]. Selecting disagreements
    helped at fixed feedback [C49] and beat balanced practice with full
-   access [C50]. Test whether the selector benefits specifically from
-   the predictor's own answers by giving it independent feedback.
+   access [C50]. Swapping questions raised mean error for both pairs
+   on the full pool [C51]. Repeat with fresh answers for both learners
+   to measure variation across experiences.
 
 ### Other open questions
 
@@ -1971,14 +1987,14 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-27 the toolbox links all **674 numbered reports**. The 129 recent records include replications,
+As of 2026-12-27 the toolbox links all **675 numbered reports**. The 130 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
 | Series | Reports | December 27 additions | Numbering |
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
-| Columns | 50 | [C17]–[C50] | Includes the earlier [C1]–[C16] baselines |
+| Columns | 51 | [C17]–[C51] | Includes the earlier [C1]–[C16] baselines |
 | LLM fundamentals | 106 | [F22]–[F105] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 484 | [V482]–[V485] | Skips 00048 |
 
@@ -2073,6 +2089,7 @@ Run `./research check` after editing.
 [C48]: column/00048-cue-reliability/README.md
 [C49]: column/00049-practice-selection/README.md
 [C50]: column/00050-family-balance/README.md
+[C51]: column/00051-borrowed-curiosity/README.md
 
 [F1]: llm-fundamentals/00001-karpathy-gpt-local/README.md
 [F2]: llm-fundamentals/00002-llama2c-shakespeare/README.md

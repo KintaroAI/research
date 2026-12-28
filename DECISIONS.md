@@ -366,3 +366,15 @@ access. Keep Novelty as a control for coverage. Both screened all
 The ranking was mixed with whole families unavailable. Revisit
 the value of adapting to the learner's feedback after comparing
 the same selector driven by independent simulated answers.
+[C51 swapped question schedules](#keep-the-reciprocal-comparison).
+
+## Keep the reciprocal comparison
+
+**27 December 2026.** [C51](column/00051-borrowed-curiosity/README.md)
+paired two question schedules with each of two independent outcome
+streams. With the full pool, choosing one's own questions reduced
+mean error for both pairs at 32 and 64. On seed 1 both learners
+did better with the original learner's questions at those budgets.
+Retain both the pair mean and each recipient's comparison. Revisit
+the benefit of individual selection after redrawing both streams,
+especially when entire families are unavailable.
