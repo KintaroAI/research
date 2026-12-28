@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-27)** · 106 experiments through [00105](00105-backup-patience/README.md). Waiting for two failed checks cut backup interruptions from 226 to 32. Only 2/12 cases met both quality and cost limits.
+**State (2026-12-28)** · 107 experiments through [00106](00106-earlier-checks/README.md). Recent errors advanced the first vote by about four characters. At half the backup forecasts, periodic votes beat earlier checks on spelling returns and all four schedules passed 8/12 cases.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -278,6 +278,7 @@ pip install torch numpy
 | [00103-writing-tree](./00103-writing-tree/) | Complete | Seed 2701, five sizes at 16M characters. Grew one 69k writer to two and four at 32M. Reconsidering every character gave 3,134 changes and 3/100 samples with a coherent thought. Averaging both children reached 2.84469 bits per character against 2.88497 for the four-way tree choosing one. |
 | [00104-writing-together](./00104-writing-together/) | Complete | F103 seed 2701, six pairs through 32M training characters. Calibration closed most of the averaging gain. A frozen parent helped by 0.00986 bits per character against no link. One of 100 samples had an understandable thought. |
 | [00105-backup-patience](./00105-backup-patience/) | Complete | F98 forecasts, seed 2701, four offsets and twelve histories. Waiting for two failed checks cut backup interruptions from 226 to 32. Only 2/12 cases met both quality and cost limits. Backup use rose from 41.53% to 53.99%. |
+| [00106-earlier-checks](./00106-earlier-checks/) | Complete | F98 forecasts, seed 2701, twelve histories and four offsets. At 50% access on stream and visits, recent errors cut the wait from 24.80 to 20.81 targets. Spelling return loss was 2.18359 versus 2.18228 with fixed checks, 2.18615 with lagged errors and 2.16236 with periodic votes. Each schedule passed 8/12. |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 

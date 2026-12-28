@@ -165,6 +165,7 @@ waiting through one failed check improved all four spelling returns. Only
 two met both limits. The other eight streams overspent. Keep continuous voting
 as the control. Reconsider sparse access if an earlier signal reduces the
 initial delay and fits both limits across every stream.
+[Equal-cost follow-up](#compare-earlier-checks-with-periodic-votes).
 
 ## Count acquisition when learning neighbors
 
@@ -458,3 +459,14 @@ repeating C55. Random reached higher final accuracy and lower
 joint Brier at 4,096 under both readouts. Selection with adjusted
 votes hurt at 64. Test the timing of a fixed number of guided
 choices before investing in a more complex selection policy.
+
+## Compare earlier checks with periodic votes
+
+**28 December 2026.** [F106](llm-fundamentals/00106-earlier-checks/README.md)
+held access to half of both the stream and each visit. After the spelling
+swap, acting on recent errors shortened the wait by about four characters
+relative to fixed checks. Mean G loss rose by 0.00131 bits per character.
+Clock cost 0.02123 less than acting on recent errors. Keep Clock as an
+equal-cost comparator and Always as the quality reference. Revisit early
+checks if using the paid slots better also meets the +0.03 limit on each
+stream and return in all twelve cases.

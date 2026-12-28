@@ -27,7 +27,14 @@ code](column/dev/live_practice.py) and
 with four slots](column/00038-limited-memory/README.md) and the
 [weaker-signal test](#3-learned-connections) remain open.
 [Shakespeare parent messages](DECISIONS.md#pause-shakespeare-parent-messages)
-remain paused. No runs are active.
+remain paused.
+
+[F106](llm-fundamentals/00106-earlier-checks/README.md) shortened the wait
+for a backup vote from 24.80 to 20.81 characters. At 50% access, periodic
+voting beat all three checked schedules on spelling returns. Next, reuse
+[the paid slots](llm-fundamentals/dev/earlier_checks.py) for Recent and
+Lag and allow every paid block to vote. Compare with Clock on the same
+twelve histories. The F106 replay and verification are complete.
 
 ## Research priorities
 
@@ -83,6 +90,10 @@ in first activation from time spent asleep after it has joined.
 [F105](llm-fundamentals/00105-backup-patience/README.md) reduced the second
 cost to 0.00354 by waiting for two failures. The first still cost 0.02878.
 The additional votes broke the budget on eight streams.
+[F106](llm-fundamentals/00106-earlier-checks/README.md) used half the backup
+forecasts on every visit as well as stream H. Advancing checks after recent errors
+helped the first vote arrive sooner. Later gaps while eligible to vote
+cost 0.10160 of the 0.13732 excess bits per character after a spelling swap.
 
 [F101](llm-fundamentals/00101-frozen-tree/README.md) used preserved parents as
 detectors for finer competition. All four sibling pairs beat both shuffled routes
