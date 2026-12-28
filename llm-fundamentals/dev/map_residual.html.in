@@ -1,0 +1,54 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>F120 · Testing a spelling repair</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f7fb;color:#162e44;font:16px/1.55 system-ui,sans-serif}main{max-width:960px;margin:auto;padding:32px 16px}h1,h2{font-family:Georgia,serif;line-height:1.1;font-weight:normal}h1{font-size:clamp(36px,6vw,60px);margin:10px 0}h2{font-size:28px;margin:0 0 12px}p{max-width:780px}
+small,label,button,select{font:600 14px/1.4 system-ui;color:#3f5e78}small{text-transform:uppercase;letter-spacing:2px}section{padding:22px;background:white;border:1px solid #cedbe5;margin:20px 0;border-radius:10px}.row{display:flex;flex-wrap:wrap;gap:12px}button,select{max-width:100%;display:block;margin-top:6px;padding:7px 10px;cursor:pointer;border:1px solid #c2d1dd;background:white;border-radius:6px}button[aria-pressed=true]{background:#173f65;color:white}
+.track{height:18px;border-radius:4px;background:#eef2f5;overflow:hidden}.track i{display:block;height:100%;background:#177768}.track .raw{background:#b85b38}.track .before{background:#536f9a}.bars{display:grid;grid-template-columns:8em 1fr auto;gap:9px;align-items:center;font-size:14px}
+.policies{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.b{padding:12px;background:#f2f4f8;border-radius:8px;font-size:14px}.b strong{display:block;color:#306657;font-size:22px}.b .no{color:#a24930}.hint{font-size:14px;color:#425e74}#mapping{font:17px/1.6 monospace;overflow-wrap:anywhere}.hold{padding:12px;border-left:3px solid #177768;background:#eff8f6}
+@media(max-width:650px){main{padding:22px 10px}section{padding:14px}.policies{grid-template-columns:repeat(2,1fr)}.bars{font-size:13px;grid-template-columns:7em 1fr auto}.b{padding:9px}}
+</style>
+<main><small>F120 &nbsp; / &nbsp; LLM fundamentals</small>
+<h1>Is the repair enough?</h1>
+<p>A translation can help a lot and still leave part of a change unsolved. We let a temporary table learn on 160 passages. The Transformer stays frozen. The learner is given a start time and sees no original text for the changed passages.</p>
+<section><h2>Which repairs would we trust?</h2>
+<div class="row"><label>Earlier training order<select id="order"><option value="SG">Shakespeare first</option><option value="GS">Stories first</option></select></label><label>Review rule<select id="policy"><option>Residual</option><option>Gain</option><option>Stable</option><option>Fixed</option></select></label></div>
+<p class="hint" id="explain"></p><div class="policies" id="counts"></div>
+<p id="aggregate"></p></section>
+<section><h2>Follow one decision</h2>
+<div class="row"><label>Change<select id="kind"><option value="Partial">r/s + some reversal</option><option value="Plain">Ordinary</option><option>io</option><option>rs</option><option value="Both">Both swaps</option><option>Reverse</option><option>jq</option></select></label>
+<label>Window<select id="window"></select></label></div>
+<p class="hint" id="description"></p>
+<small>01 &nbsp; Discovery</small><div id="mapping"></div><p id="lock"></p>
+<small>02 &nbsp; Check on 256 incoming passages</small>
+<p id="decision" class="hold"></p><div id="options" class="policies"></div>
+<p class="hint">The check compares the mapped loss with the previous 256 ordinary passages. Its noise allowance is twice the estimated standard error of the difference. A rejection keeps the raw reading in this test. It leaves open whether to keep a full second learner.</p>
+<small>03 &nbsp; Test on 352 additional passages</small>
+<p>Loss in bits per character. Lower is better.</p><div class="bars" id="bars"></div>
+<p id="outcome"></p><p class="hint">Ordinary uses the same stories before the change. Only the evaluator sees this counterpart. Each of the eight windows uses different passages. The runs in a window share text and the two training orders share one seed.</p>
+</section></main>
+<script>
+'use strict'
+const dataset=@DATA@, el=k=>document.getElementById(k), val=k=>el(k).value
+const num=x=>x.toFixed(4), sign=x=>(x>0?'+':'')+num(x)
+el('window').innerHTML=Array.from({length:8},(_,i)=>'<option>'+(i+1)+'</option>').join('')
+function show(){
+ const o=val('order'),rule=val('policy'),k=val('kind'),i=+val('window')-1
+ const t=dataset.score[o].table[rule], records=dataset.records.filter(r=>r.order===o)
+ const r=records[i].cases[k],d=r.decision,e=r.evaluation
+ el('explain').textContent={Stable:'Accept a stable nonidentity permutation that undoes itself when applied twice.',Gain:'Require stability and a gain of at least 0.03 bits per character over the raw reading.',Fixed:'Require Gain and a mapped reading at most 0.03 above earlier text.',Residual:'Require Gain and a mapped reading at most 0.03 above earlier text plus a noise allowance.'}[rule]
+ el('counts').innerHTML=[['Exact clean',t.clean+' / 24'],['False accepts',t.false+' / 24'],['Rare accepted',t.rare+' / 8'],['Useful declined',t.missed]].map(([k,v])=>'<div class="b">'+k+'<strong>'+v+'</strong></div>').join('')
+ const n=records.filter(row=>row.cases.Partial.decision.choices[rule]).length
+ el('aggregate').textContent='The rule accepted '+n+' of 8 partial changes. A map alone cannot undo their occasional word reversals. A useful decline means that accepting would have saved at least 0.03 on the unseen passages.'
+ el('description').textContent={Plain:'No spelling change.',io:'Exchange i and o, familiar from earlier practice.',rs:'Exchange r and s, an unfamiliar spelling.',Both:'Apply the i/o and r/s exchanges together.',jq:'Exchange two rare letters, j and q.',Partial:'Exchange r and s throughout. On every fourth passage also reverse every word.',Reverse:'Reverse the letters of each word before cropping the passage.'}[k]
+ const p=r.lock.permutation,s='·abcdefghijklmnopqrstuvwxyz'
+ el('mapping').textContent='Final row choices   '+(p.flatMap((x,j)=>x===j?[]:[s[j]+'→'+s[x]]).join('  ')||'identity')
+ el('lock').textContent=d.choices.Stable?'Same nontrivial reversible map at steps 128, 144 and 160.':'No qualifying swap. Use the unchanged reading as the fallback.'
+ el('decision').textContent='Gain '+sign(d.gain)+' bits per character. Remaining gap '+sign(d.gap)+'. Residual allows up to +'+num(.03+d.allowance)+'.'
+ el('options').innerHTML=Object.entries(d.choices).map(([k,v])=>'<div class="b">'+k+'<strong class="'+(v?'':'no')+'">'+(v?'Accept':'Decline')+'</strong></div>').join('')
+ const max=1.02*Math.max(e.ordinary,e.raw,e.mapped)
+ el('bars').innerHTML=[['Ordinary',e.ordinary,'before'],['Raw',e.raw,'raw'],['Proposed',e.mapped,''],['Deployed',e.served[rule],'']].map(([k,v,c])=>'<span>'+k+'</span><div class="track"><i class="'+c+'" style="width:'+100*v/max+'%"></i></div><b>'+num(v)+'</b>').join('')
+ el('outcome').textContent=rule+' '+(d.choices[rule]?'accepted':'declined')+'. Its deployed forecast cost '+sign(e.served[rule]-e.ordinary)+' compared with the ordinary version.'
+}
+for(const id of ['order','policy','kind','window'])el(id).onchange=show
+show()
+</script></html>
