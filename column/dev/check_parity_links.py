@@ -17,6 +17,19 @@ BASE = {'summary':'1fb6d45d50e28fa25eae7a66abc290201e7d08150312a8f797e7aaa73814b
         'evidence':'2a1b6d63cccc710c3992391a74ec55b058db7dbdfb43965166c496274f34d60f'}
 
 
+def fair_population():
+    """Post-run analytic check. Enumerate all equiprobable aligned fair scenes."""
+    groups = {k:[[],[]] for k in ('Adjusted','NoTwin','Neither')}
+    for originals in product((0,1),repeat=8):
+        x,y = originals[:2]
+        for decoys in product((0,1),repeat=8):
+            population = originals+originals+decoys
+            for key,omit in (('Adjusted',(0,)),('NoTwin',(0,8)),('Neither',(0,1,8,9))):
+                high = 2*(sum(population)-sum(population[i] for i in omit)) > 24-len(omit)
+                groups[key][high].append((x,x^y))
+    return {k:128*sum(map(audit.covariance,bins))/65536 for k,bins in groups.items()}
+
+
 def config(seed):
     rng = Random('layout-'+seed)
     order = rng.sample(range(24),24)
@@ -259,6 +272,7 @@ def main():
     decisions(report['cases'],report['decision'])
     print('C34 anchors, fresh layouts, every group, forecast, rank and ballot verified',dict(totals))
     print('Decisions verified',report['decision'])
+    print('Post-run check. Exact fair population scores at scale 128',fair_population())
 
 
 if __name__ == '__main__':

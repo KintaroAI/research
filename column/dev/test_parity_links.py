@@ -37,6 +37,15 @@ class Parity(unittest.TestCase):
         self.assertEqual(sum(map(p.base.weigh,counts)),1)
         self.assertEqual(p.base.weigh([1]*4),0)
 
+    def test_exact_fair_population_against_pivotal_votes(self):
+        from math import comb
+        from check_parity_links import fair_population
+        # A doubled partner changes a strict majority of 22 only on 10 or 11
+        # active senders among the other six doubled inputs and eight decoys.
+        count = sum(comb(6,i)*comb(8,j) for i in range(7) for j in range(9) if 2*i+j in (10,11))
+        expected = 32*count/2**14
+        self.assertEqual(fair_population(),dict(Adjusted=expected,NoTwin=expected,Neither=0.))
+
     def test_draws_and_labels(self):
         layout = p.four.setup(1)['layout']
         original = list(p.generate(1,layout,'AND'))
