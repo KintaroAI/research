@@ -137,3 +137,12 @@ class Incremental(unittest.TestCase):
         self.assertEqual(meta['saving'],.5)
         self.assertTrue(meta['pass_time'])
         self.assertEqual(meta['groups']['S']['agree_ms'],.5)
+
+    def test_timing_audit_checks_each_record(self):
+        from verify_agreement import check_timings
+        times = np.random.default_rng(9).integers(1000,3000,(4,2,80),dtype=np.int64)
+        meta = live.describe(times)
+        check_timings(meta,times)
+        meta['rounds'][1]['saving'] += .001
+        with self.assertRaises(AssertionError):
+            check_timings(meta,times)

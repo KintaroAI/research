@@ -272,11 +272,20 @@ def timings(ns):
                 rounds=[info(x[None]) for x in ns],pass_time=bool(10*ns[:,1].sum()<=9*ns[:,0].sum()))
 
 
+def check_timings(report,ns):
+    expected = timings(ns)
+    actual = report.copy()
+    # Rounds contain records. Compare fields with the same tolerances as the aggregate.
+    for row,ref in zip(actual.pop('rounds'),expected.pop('rounds'),strict=True):
+        va.equal(row,ref)
+    va.equal(actual,expected)
+
+
 def stream(out,order,raw,pools,result,ids):
     info = va.read(out/'stream.json')
     with np.load(out/'stream.npz') as f:
         np.testing.assert_array_equal(f['ids'],ids,strict=True)
-        va.equal(info[order],timings(f[order+'_ns']))
+        check_timings(info[order],f[order+'_ns'])
         who,d = result['who'],result['d']
         traces = f[order+'_traces']
         selected = f[order+'_choices']
