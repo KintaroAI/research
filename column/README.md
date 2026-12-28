@@ -327,6 +327,7 @@ Pure CPU, PyTorch. ~5,000 steps/s for instantaneous and streaming.
 | [00085](00085-transition-votes/README.md) | Can a lower cell learn from unreliable changes without accumulating mistakes? | Planned · Fit Boolean rules to transitions and compare live and frozen predictions at one, two and four simultaneous input flips. |
 | [00087](00087-agreeing-readers/README.md) | Should a cell skip a lesson when only one reader changes? | Planned · Compare all reports, agreement and matched random withholding on clean and ambiguous walks. |
 | [00089](00089-margin-stop/README.md) | Can a cell safely stop when its lessons contain mistakes? | Planned · Compare a local vote and input margin with continued practice and matched stop times. |
+| [00092](00092-ranked-stop/README.md) | Can a supported input pair replace the current leader? | Planned · Freeze the top two senders when their retained table meets the same margin tests. Count harmful and useful replacements. |
 
 ## Repository structure
 
