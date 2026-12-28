@@ -282,7 +282,7 @@ pip install torch numpy
 | [00109-long-absence](./00109-long-absence/) | Planned | Compare Table 25 with Free across a 65,536-excerpt absence from earlier sources. |
 | [00111-one-learner](./00111-one-learner/) | Planned | Preserve four originals and compare two choices of a single learner over the remaining 65,472 stories. |
 | [00113-protect-return](./00113-protect-return/) | Planned | Compare saving on a change in frozen winners with maintaining a recent checkpoint, periodic trials and an always-saved parent. |
-| [00115-wake-parent](./00115-wake-parent/) | Planned | Test whether waking the saved learner on its wins preserves both spellings during an unannounced return. |
+| [00115-wake-parent](./00115-wake-parent/) | Under review | Winner protected both spellings but missed the ordinary return limit in four cases. Skipping saved wins lost more on return. |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 
