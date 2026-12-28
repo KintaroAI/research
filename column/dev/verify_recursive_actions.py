@@ -83,7 +83,7 @@ def layout_check(row, ancestor, seen):
     return group, paths
 
 
-def observed_windows(paths, alphabet):
+def observed_windows(paths, alphabet, checkpoints=CHECKS):
     """Pool by dihedral action and width. Keep all overlaps in a trial."""
     symmetries = [effect('A'*i+'B'*j) for i, j in product(range(4), range(2))]
     lookup = {symbol: [symmetries.index(tuple(grid[j] for j in effect(meaning)))
@@ -103,7 +103,7 @@ def observed_windows(paths, alphabet):
                     names[candidate] = spelling
         assert sum(trial.values()) == len(path)*(len(path)+1)//2
         trials.append(trial)
-        if len(trials) in CHECKS:
+        if len(trials) in checkpoints:
             snapshots[len(trials)] = (names.copy(), len(spellings))
     return trials, snapshots
 

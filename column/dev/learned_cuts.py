@@ -16,7 +16,7 @@ ARCHIVE = {
 ARMS = ('Learned', 'Uniform')
 
 
-def fit_pooled(primitives, paths, outcomes, budgets=None):
+def fit_pooled(primitives, paths, outcomes, budgets=None, checkpoints=CUTS):
     """Share window maps across cues. Optionally pad work to a per-trial limit."""
     maps = {k: compile_links(primitives, word) for k, word in PIECES.items()}
     grids = [compile_links(primitives, word) for word in SYMMETRIES]
@@ -55,7 +55,7 @@ def fit_pooled(primitives, paths, outcomes, budgets=None):
                 x, xx, xy = table.get(key, (0, 0, 0))
                 table[key] = x+k, xx+k*k, xy+k*bit
                 updates += 1
-            if n in CUTS:
+            if n in checkpoints:
                 bank = Bank(maps, 'Pooled')
                 bank.n, bank.successes, bank.windows = n, wins[cue], compositions
                 bank.names = names
