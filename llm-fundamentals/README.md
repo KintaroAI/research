@@ -313,6 +313,7 @@ pip install torch numpy
 | [00138-invite-release](./00138-invite-release/) | Complete | Rouse + Agree saved 38.60% of forecasts across twelve frozen F135 pairs. Prefix alone also passed all twelve and saved 37.50%. Rouse + Prefix saved 43.04% but missed on Shakespeare twice. |
 | [00139-sparse-return](./00139-sparse-return/) | Complete | On 96 paired continuations from twelve F135 pairs, the quiet reader won 95 first Shakespeare suffixes. Prefix and Invite saved about 54% and 52% of mixed CPU forecast time. Both missed the first-return margin on seed 2702. Two skipped calls explain Invite’s failure. |
 | [00140-second-chance](./00140-second-chance/) | Complete | On 96 fresh paired episodes from twelve F135 pairs and two seeds, checking again at 64 helped four of five first misses and all 16 later misses. Only Second met every target, saving 49.82% of mixed CPU forecast time. On the whole stream Invite had lower loss because Second made 2,976 extra calls on stories. |
+| [00141-reopen](./00141-reopen/) | Running | Compare F140 with continuous error and entropy-assisted invitations on fresh paired continuations. |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 

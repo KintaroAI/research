@@ -28,15 +28,13 @@ faster with lower whole-stream loss. Both readers still
 predicted every training passage. The closed exam stayed sealed.
 [Inspect the five late first calls](/home/user/data/research/llm-fundamentals/exp_00140/001_chance/comparison.html#episodes).
 
-**Next test.** Can we spend that budget earlier? Calibrate
-a more permissive first call at 32 on [F135](llm-fundamentals/00135-live-arrivals/README.md)
-training traces to match Second’s forecast count. Freeze it
-before drawing fresh continuations. Compare with Invite, Second
-and Always on first use per seed, later returns, ordinary calls,
-whole-stream loss, actual forecasts and CPU time. Preserve
-[separate optimizer clocks](llm-fundamentals/dev/sparse_return.py)
-and exclude the F139 and F140 passages. Then test the cheaper
-private weights below.
+**In progress [F141](llm-fundamentals/tasks/00129-reopen.md).**
+Compare continuous monitoring of recent error with adding predictive
+entropy before the next character arrives. Keep F140 as the reference.
+Check whether competition can reopen after a decision, how fast
+it recovers and what the extra checks cost. Use fresh paired
+streams in exp_00141. Keep the lower first threshold and cheaper
+private weights for later.
 
 ## Other leads from December 28
 
