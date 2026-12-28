@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest (2026-12-28) · F00118 · Using either a change in who won or rising loss detected all 96 shifted streams within 32 passages. Each signal missed one kind of letter exchange. Both missed every return from r/s. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest (2026-12-28) · F00119 · The progress-triggered backup is being tested on r/s and word reversal with no frozen readers in the primary path. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 

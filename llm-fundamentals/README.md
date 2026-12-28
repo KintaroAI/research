@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-28)** · 119 experiments through [00118](00118-frozen-alarms/README.md). Using either a change in who won or rising loss detected all 96 shifted streams within 32 passages. Each signal missed one kind of letter exchange. Both missed every return from r/s.
+**State (2026-12-28)** · 120 experiments through [00119](00119-own-progress/README.md). The progress-triggered backup is being tested on r/s and word reversal with no frozen readers in the primary path.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -291,6 +291,7 @@ pip install torch numpy
 | [00116-prefix-agreement](./00116-prefix-agreement/) | Complete | Waiting for the prefix and an eight-bit continuation lead to agree passed all gates. On new passages this saved 24.30% and 24.63% of cached work with worst excess of 0.00395 and 0.00458 over Adaptive. Single-passage CPU times fell 42.60–43.86% in two runs. |
 | [00117-shared-spelling](./00117-shared-spelling/) | Complete | A 27-index letter map let one learner beat two on both final spellings across all four streams. The raw learner still forgot. Early release missed the limit twice. |
 | [00118-frozen-alarms](./00118-frozen-alarms/) | Complete | Combining both alarms caught 96/96 changes within 32 passages with no early or Plain alarms. Winner missed every r/s swap and Loss missed every i/o swap. Neither crossed on the r/s return. |
+| [00119-own-progress](./00119-own-progress/) | In progress | Test a temporary copy against learning progress on unfamiliar changes without using original readers for decisions. |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 

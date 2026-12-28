@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>When a learner splits · F119</title>
+<style>
+*{box-sizing:border-box}
+body{margin:auto;max-width:1100px;background:#f7f7f3;color:#1d3136;font:16px/1.5 system-ui,sans-serif;padding:22px clamp(12px,3.6vw,44px) 60px}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(30px,4.6vw,52px);line-height:1.15;letter-spacing:-.045em;margin:10px 0}h2{font-size:21px;letter-spacing:-.02em;margin:28px 0 6px}
+p{max-width:81ch}small,.tag{font:600 13px/1.4 ui-monospace,monospace;letter-spacing:.04em;color:#24685c}
+.bar,.flex{display:flex;flex-wrap:wrap;gap:12px;align-items:end}.bar{margin:18px 0 14px}.panel{padding:clamp(12px,2vw,22px);background:white;border-radius:12px;border:1px solid #dbe1df}
+select,button{background:white;padding:8px 10px;border-radius:7px;border:1px solid #c2cec8;font:inherit;color:inherit;max-width:100%}button{cursor:pointer;font-size:14px}button:disabled{opacity:.45;cursor:auto}select{display:block;margin-top:3px}
+label{font-size:14px;font-weight:600;min-width:0;max-width:100%}input{width:100%;accent-color:#237464}.key{font-size:14px}.sw{display:inline-block;width:11px;height:11px;border-radius:2px;margin-right:6px}.moving{background:#217172}.saved{background:#d99647}.idle{background:#c9d2d5}
+#strip{display:flex;gap:0;width:100%;height:40px;position:relative;margin-top:8px}.cell{flex:1;min-width:0}.marker{position:absolute;top:-5px;bottom:-5px;border-left:2px solid #17242a;pointer-events:none}.axis{display:flex;justify-content:space-between;font-variant-numeric:tabular-nums;font-size:12px}.buttons{gap:6px;margin:14px 0 4px}
+#grid{display:grid;grid-template-columns:repeat(32,1fr);gap:3px;margin:12px 0 7px}#grid span{height:18px;border-radius:2px}
+#breakdown,#description{font-size:15px;margin:.4em 0}#summary{font-weight:650;color:#1e615c}
+.scroll{max-width:100%;overflow:auto}table{border-collapse:collapse;font-variant-numeric:tabular-nums;width:100%;font-size:14px}th,td{padding:8px 10px;border-bottom:1px solid #dbe1df;text-align:right;white-space:nowrap}th{font-size:13px}td:first-child,th:first-child{text-align:left;position:sticky;left:0;background:#fff}tr.current td{background:#e5f2ef;font-weight:650}tbody tr:last-child td{border-bottom:0}
+.note{font-size:14px;margin-top:9px;color:#42595c}.bad{color:#963923}.good{color:#175d54}#verdict{font-weight:600}
+@media(max-width:510px){#grid{grid-template-columns:repeat(16,1fr)}.panel{padding:11px}.flex{gap:7px}th,td{padding:8px}.bar{gap:8px}}
+</style>
+<body>
+<div class="tag">F119 · CONTINUAL LEARNING</div>
+<h1>When a learner splits</h1>
+<p>A Transformer practices on stories. Every 64 passages it compares itself with a copy from the start of that block. Once practice is helping enough, it keeps the copy. Which one learns when ordinary stories return?</p>
+<div class="bar">
+<label>Change<select id="kind"><option value="rs">Swap r and s</option><option value="Reverse">Reverse each word</option></select></label>
+<label>Earlier practice<select id="order"><option value="SG">Shakespeare first</option><option value="GS">Stories first</option></select></label>
+<label>Change after<select id="case"><option value="Early">276 passages</option><option value="Late">308 passages</option></select></label>
+<label>Update rule<select id="arm"><option>Winner</option><option>Always</option><option>None</option><option>Store</option></select></label>
+</div>
+<h2>Why keep this copy?</h2>
+<div class="panel">
+<p>Compare the last 32 passages of each block. Keep the first copy beaten by more than 0.03 bits per character. The next passage is the first chance to use it.</p>
+<div class="scroll"><table id="evidence"></table></div>
+<p id="description"></p><p class="note" id="quiet"></p>
+</div>
+<h2>Follow the updates</h2>
+<div class="panel">
+<div class="flex key"><span><i class="sw moving"></i>Moving learned</span><span><i class="sw saved"></i>Saved learned</span></div>
+<div id="strip" role="img" aria-label="All updates in time order"></div>
+<div class="axis"><span>1</span><span>16,384</span><span>32,768</span></div>
+<div class="flex buttons"><button id="change">First change</button><button id="alarm">After alarm</button><button id="return">Return</button><button id="end">End</button></div>
+<input type="range" id="time" min="0" max="32704" step="1" aria-label="Start of 64 passages">
+<p id="summary"></p>
+<div id="grid" role="img" aria-label="Updates in the selected window"></div><p id="breakdown"></p>
+<p class="note">Each tile shows one decision, read left to right. For Winner the lower total loss on 128 observed characters determines who earned the update. No prediction used the outcome of its own update.</p>
+</div>
+<h2>Which skills survived?</h2>
+<p>Compare losses on the same stories at the opening, just before ordinary text returned, and after the return. Lower is better. Each loss uses the true preceding characters and no learning.</p>
+<div class="bar">
+<label>Readout<select id="metric"><option value="pair">Learners alone</option><option value="bank">With frozen original</option><option value="moving">Moving alone</option><option value="saved">Saved alone</option><option value="original">Original alone</option></select></label>
+<label>Test<select id="skill"><option value="changed">Changed stories</option><option value="H">Ordinary stories</option><option>S</option><option>Sio</option><option>G</option><option>Gio</option><option>end-S</option><option>end-G</option></select></label>
+</div>
+<div class="panel">
+<div class="scroll"><table><thead><tr><th>Updates</th><th>Opening</th><th>Middle</th><th>Final</th><th>Final − middle</th></tr></thead><tbody id="tests"></tbody></table></div>
+<p id="verdict" class="note"></p>
+<p class="note">Bits per character on the last 96 targets. S and G are earlier Shakespeare and story tests. The suffix io exchanges i and o. Dashes mean that the copy was unavailable.</p>
+</div>
+<h2>What happened during learning?</h2>
+<div class="panel">
+<div class="scroll"><table><thead><tr><th>Updates</th><th>Moving</th><th>Saved</th><th>Changed</th><th>First 64 back</th><th>Entire return</th><th>Targets</th></tr></thead><tbody id="live"></tbody></table></div>
+<p class="note">Moving and Saved count updates. The next columns show live losses before each update. A single copy’s loss uses only passages when it was available. Targets include the temporary checks and assume cached prefixes.</p>
+<p id="cost" class="note"></p>
+</div>
+<h2>How to read the comparison</h2>
+<p>Winner trains whichever learner predicted the whole passage better. Always freezes the backup and trains moving on every passage. None uses moving alone. Store always offers a copy from the beginning.</p>
+<p class="note">Each new 96-character continuation begins with equal odds among the available learners. After each prediction, the observed character changes the odds for the next prediction. The secondary mixture also includes the best invited original. It never participates in the learning decisions.</p>
+<p class="note">These streams share one seed and most passages. The 506 ordinary and changed probes share the same base text. We excluded six passages whose reversed words overlapped practice.</p>
+<script>
+const data=__SCORES__;
+const el=id=>document.getElementById(id),v=id=>el(id).value,num=n=>n.toLocaleString('en-US'),fmt=x=>x==null?'—':x.toFixed(5);
+const names=['Moving','Saved'],cls=['moving','saved'],colors=['#217172','#d99647','#c9d2d5'];
+let c,track;
+function windowView(){
+ const p=+v('time'),s=track.slice(p,p+64),counts=names.map((_,i)=>[...s].filter(x=>+x===i).length);
+ el('cursor').style.left=Math.min(99.5,100*(p+32)/32768)+'%';
+ el('summary').textContent='Passages '+num(p+1)+'–'+num(p+64);
+ el('grid').innerHTML=[...s].map((x,i)=>'<span class="'+cls[x]+'" title="'+num(p+1+i)+' · '+names[x]+'"></span>').join('');
+ el('breakdown').textContent=counts.map((x,i)=>names[i]+' '+x).join('  ·  ');
+}
+function table(){
+ const m=v('metric'),k=v('skill');
+ function row(name,items){return '<tr class="'+(name===v('arm')?'current':'')+'"><td>'+name+'</td>'+items.map(x=>'<td>'+x+'</td>').join('')+'</tr>'}
+ el('tests').innerHTML=Object.entries(c.arms).map(([n,a])=>{
+  const x=Object.values(a.probes).map(p=>p[k][m]);
+  return row(n,[...x.map(fmt),x[1]==null||x[2]==null?'—':fmt(x[2]-x[1])])
+ }).join('');
+ const bank=['bank','original'].includes(m)
+ el('live').innerHTML=Object.entries(c.arms).map(([n,a])=>row(n,[
+  num(a.cost.moving_updates),num(a.cost.saved_updates),fmt(a.online.change[m]),
+  fmt(a.online.return[m]),fmt(a.online.back[m]),num(a.cost.targets+(bank?a.cost.extra_for_bank:0))
+ ])).join('')
+ const a=c.arms[v('arm')],g=c.gates,x=a.cost
+ el('cost').textContent=v('arm')+' · '+x.snapshots+' copies taken · '+((x.peak_bytes+(bank?x.extra_bank_weights:0))/1048576).toFixed(2)+' MiB peak weights and optimizer moments. Excludes logging, activations, tables and offline tests.'
+ el('verdict').textContent='Primary test for Winner with learners alone · '+(g.passed?'passed':'missed')+'.'
+}
+function choose(reset){
+ c=data.cases[[v('kind'),v('order'),v('case')].join('/')]
+ el('arm').options[0].disabled=!c.arms.Winner
+ if(!c.arms[v('arm')])el('arm').value='Always'
+ track=v('arm')==='Winner'?c.track:'0'.repeat(32768)
+ el('evidence').innerHTML='<tr><th>Block end</th>'+c.progress.map((v,i)=>'<td>'+64*(i+1)+'</td>').join('')+'</tr><tr><th>Saving</th>'+c.progress.map(z=>'<td class="'+(z>.03?'good':'')+'">'+fmt(z)+'</td>').join('')+'</tr>'
+ el('description').textContent=(v('kind')==='rs'?'Spelling changed':'Words reversed')+' after '+num(c.offset)+' passages. '+(c.alarm==null?'The detector stayed silent.':'It fired '+(c.alarm-c.offset)+' passages later, keeping the copy from '+num(c.snapshot)+' with '+Math.max(0,c.snapshot-c.offset)+' changed updates.')+' Ordinary text returned after '+num(c.offset+16384)+'.'
+ el('quiet').textContent='Unchanged stream · '+(data.plain[v('order')].trigger==null?'no alarms in 32,768 passages':'false alarm')
+ el('alarm').disabled=c.alarm==null
+ let html=''
+ for(let i=0;i<32768;i+=64){
+  const y=100*[...track.slice(i,i+64)].filter(j=>j==='0').length/64
+  html+='<span class="cell" style="background:linear-gradient(0deg,'+colors[0]+' '+y+'%,'+colors[1]+' '+y+'%)"></span>'
+ }
+ el('strip').innerHTML=html+'<span id="cursor" class="marker"></span>'
+ if(reset)el('time').value=c.offset+16384-32
+ windowView();table()
+}
+for(const id of ['kind','order','case','arm'])el(id).onchange=()=>choose(id!=='arm');
+for(const id of ['skill','metric'])el(id).onchange=table;
+for(const id of ['change','return','alarm','end'])el(id).onclick=()=>{el('time').value=({change:c.offset,return:c.offset+16384,alarm:c.alarm,end:32704})[id];windowView()};
+el('time').oninput=windowView;el('strip').onclick=e=>{const r=el('strip').getBoundingClientRect();el('time').value=Math.round(32768*(e.clientX-r.left)/r.width-32);windowView()};
+choose(true)
+</script></body></html>

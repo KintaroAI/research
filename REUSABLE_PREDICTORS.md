@@ -51,8 +51,10 @@ temporary copy can choose when a map suffices.
 [F118](llm-fundamentals/00118-frozen-alarms/README.md) detected all
 96 changes within 32 passages with two alarms. Winner identity
 missed every r/s swap. Rising loss missed every i/o swap.
-Neither detected the r/s return. Test the temporary copy's own
-loss against moving practice on r/s and word reversal.
+Neither detected the r/s return.
+[F119](llm-fundamentals/00119-own-progress/README.md) is running
+both orders on r/s and word reversal. Verify the independent
+repeat before comparing the two learners with their controls.
 [Inspect delays](/home/user/data/research/llm-fundamentals/exp_00118/001_frozen/comparison.html).
 
 The [decision history](DECISIONS.md) records paused tests,
