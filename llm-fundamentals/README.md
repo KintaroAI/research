@@ -278,6 +278,7 @@ pip install torch numpy
 | [00103-writing-tree](./00103-writing-tree/) | Complete | Seed 2701, five sizes at 16M characters. Grew one 69k writer to two and four at 32M. Reconsidering every character gave 3,134 changes and 3/100 samples with a coherent thought. Averaging both children reached 2.84469 bits per character against 2.88497 for the four-way tree choosing one. |
 | [00104-writing-together](./00104-writing-together/) | Complete | F103 seed 2701, six pairs through 32M training characters. Calibration closed most of the averaging gain. A frozen parent helped by 0.00986 bits per character against no link. One of 100 samples had an understandable thought. |
 | [00105-backup-patience](./00105-backup-patience/) | Complete | F98 forecasts, seed 2701, four offsets and twelve histories. Waiting for two failed checks cut backup interruptions from 226 to 32. Only 2/12 cases met both quality and cost limits. Backup use rose from 41.53% to 53.99%. |
+| [00106-earlier-checks](./00106-earlier-checks/) | Planned | Test earlier checks after errors against fixed timing, delayed errors and periodic voting on the twelve F105 histories at equal forecast counts. |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 

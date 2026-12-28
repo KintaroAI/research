@@ -31,7 +31,11 @@ is needed. Start with `./research tool "random exploration"`,
 with four slots](column/00038-limited-memory/README.md) and the
 [weaker-signal test](#3-learned-connections) remain open.
 [Shakespeare parent messages](DECISIONS.md#pause-shakespeare-parent-messages)
-remain paused. No runs are active.
+remain paused.
+
+[Pending F106](llm-fundamentals/tasks/00094-earlier-checks.md) tests earlier
+backup checks at equal forecast counts. Replay the 12 F98 histories against
+periodic votes and a lagged signal, then verify the saved schedules.
 
 ## Research priorities
 
