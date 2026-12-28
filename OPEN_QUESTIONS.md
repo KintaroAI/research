@@ -48,7 +48,9 @@ the two-bit hurdle. Weighting two predictors by their likelihood
 passed at extra cost. [F114](llm-fundamentals/00114-early-commitment/README.md)
 saved over 26% of cached work with early commitment. The lead
 often reversed and both orders missed retention on fresh passages.
-Can agreement with the prefix identify safe early decisions?
+[F116](llm-fundamentals/00116-prefix-agreement/README.md)
+saved 24% of cached predictions with all old losses within
+the limit. Does agreement still work with three participants?
 
 Can high loss on the invited pair catch missed story specialists at equal
 cost? Natural subtopics and automatic split timing remain open.

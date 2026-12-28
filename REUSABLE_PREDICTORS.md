@@ -69,16 +69,12 @@ there displaced every correct route. Confirm when this is costly.
 [Shakespeare parent messages](DECISIONS.md#pause-shakespeare-parent-messages)
 remain paused.
 
-[F111](llm-fundamentals/00111-one-learner/README.md) improved
-new stories with one learner and still lost on old ones when
-it displaced a frozen original. [F112](llm-fundamentals/00112-guarded-access/README.md)
-missed both fresh limits with a two-bit hurdle. An adaptive
-mixture protected all the old probes and gained 0.53000 and
-0.53735 on new stories at 53% extra forecasts.
-[F114](llm-fundamentals/00114-early-commitment/README.md) saved over
-26% of cached work by committing at eight bits. It missed both
-old limits. Test agreement with the prefix before committing.
-[Inspect the reversals](/home/user/data/research/llm-fundamentals/exp_00114/comparison.html).
+[F116](llm-fundamentals/00116-prefix-agreement/README.md) kept both
+predictors until the reader that won on the prefix led by
+eight bits in the suffix. This saved 24% of cached predictions
+with worst loss under 0.005 against full mixing on new text.
+Test the same rule with three forecasts.
+[Compare early release](/home/user/data/research/llm-fundamentals/exp_00116/comparison.html).
 
 [F113](llm-fundamentals/00113-protect-return/README.md) detected each
 exchange within 24–27 passages and protected ordinary stories.

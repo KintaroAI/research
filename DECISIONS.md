@@ -811,3 +811,11 @@ learner continuing throughout the change still did better on
 ordinary stories. Test whether sharing through a small interface
 can keep more of that improvement. Include unfamiliar changes
 where the previous specialists may miss the signal.
+
+## Check both parts of the passage before dropping a reader
+
+**28 December 2026.** [F116](llm-fundamentals/00116-prefix-agreement/README.md)
+met the retention and computation tests in both orders. Use
+prefix agreement as the two-reader cost reference. Keep full
+mixing when a worst-case loss bound matters. The CPU timing
+sample does not measure GPU training speed.

@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest (2026-12-28) · F00115 · Winner kept the second spelling within 0.00027 bits per character and beat skipping on all four returns. Final ordinary loss still trailed always training the same learner by 0.03127–0.03919. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest (2026-12-28) · F00116 · Require the prefix winner to lead by eight bits in the continuation. This saved 24.30% and 24.63% of cached predictions, with worst fresh excess below 0.005 bits per character. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 

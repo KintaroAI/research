@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-28)** · 116 experiments through [00115](00115-wake-parent/README.md). Winner kept the second spelling within 0.00027 bits per character and beat skipping on all four returns. Final ordinary loss still trailed always training the same learner by 0.03127–0.03919.
+**State (2026-12-28)** · 117 experiments through [00116](00116-prefix-agreement/README.md). Require the prefix winner to lead by eight bits in the continuation. This saved 24.30% and 24.63% of cached predictions, with worst fresh excess below 0.005 bits per character.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -288,6 +288,7 @@ pip install torch numpy
 | [00113-protect-return](./00113-protect-return/) | Complete | Changes in frozen winners caught each exchange within 24–27 passages. A saved copy protected ordinary stories but the changed spelling lost 0.53198–0.59906 on return. Two of four streams missed the older retention limit. |
 | [00114-early-commitment](./00114-early-commitment/) | Complete | An eight-bit lead cut estimated cached work by 27% and beat two schedules at similar cost. Loss still rose by 0.09441 and 0.08781 over Adaptive on new G i/o. Most costly copy choices contradicted the prefix. |
 | [00115-wake-parent](./00115-wake-parent/) | Complete | Winner protected both spellings but missed the ordinary return limit in four cases. Skipping saved wins lost more on return. |
+| [00116-prefix-agreement](./00116-prefix-agreement/) | Complete | Waiting for the prefix and an eight-bit continuation lead to agree passed all gates. On new passages this saved 24.30% and 24.63% of cached work with worst excess of 0.00395 and 0.00458 over Adaptive. Single-passage CPU times fell 42.60–43.86% in two runs. |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 

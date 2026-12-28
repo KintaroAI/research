@@ -1854,6 +1854,18 @@ early on those passages, the original would have won the rest in
 that original. Committing early forfeits the mixture bound.
 [See when the wrong reader left](/home/user/data/research/llm-fundamentals/exp_00114/comparison.html).
 
+**Check for agreement before releasing a reader** [F116].
+Remember who won the first 32 targets. Mix equally at the start
+of the next 96 and commit only after that same winner leads by
+eight bits there. Keep mixing on the crossing target. This saved
+24.30% and 24.63% of cached predictions on new text. Excess over
+full mixing stayed below 0.005 bits per character on every probe.
+Matched clocks lost at least 0.05654 on their worst probe. A warm
+single-thread CPU sample of 80 presentations per order saved
+42.60–43.86% in mean elapsed time across runs. Prefix and suffix
+can both point the wrong way. This forfeits the mixture bound.
+[Inspect all early decisions](/home/user/data/research/llm-fundamentals/exp_00116/comparison.html).
+
 ### Resetting context separately from switching experts
 
 A strange next letter may mean the recent word no longer applies. With frozen count trees, track the joint
@@ -2630,7 +2642,7 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-28 the toolbox links all **723 numbered reports**. The 178 recent records include replications,
+As of 2026-12-28 the toolbox links all **724 numbered reports**. The 179 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
@@ -2638,7 +2650,7 @@ used open tests and left the closed exam sealed.
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
 | Columns | 89 | [C17]–[C89] | Includes the earlier [C1]–[C16] baselines |
-| LLM fundamentals | 116 | [F22]–[F115] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
+| LLM fundamentals | 117 | [F22]–[F116] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 484 | [V482]–[V485] | Skips 00048 |
 
 A link under *Related* points to a variant, baseline, diagnostic or implementation in the same family. Some earlier
@@ -2888,6 +2900,7 @@ Run `./research check` after editing.
 [F113]: llm-fundamentals/00113-protect-return/README.md
 [F114]: llm-fundamentals/00114-early-commitment/README.md
 [F115]: llm-fundamentals/00115-wake-parent/README.md
+[F116]: llm-fundamentals/00116-prefix-agreement/README.md
 
 [V1]: visual-motor-agent/00001-pixel-agent-and-babbling/README.md
 [V2]: visual-motor-agent/00002-acting-without-reward/README.md
