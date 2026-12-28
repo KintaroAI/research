@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest (2026-12-28) · F00114 · Committing at 256 to 1 odds saved 26.65% and 26.72% of cached targets. Old respelled stories lost 0.10396 and 0.09762 against the original. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest (2026-12-28) · F00115 · Winner kept the second spelling within 0.00027 bits per character and beat skipping on all four returns. Final ordinary loss still trailed always training the same learner by 0.03127–0.03919. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 

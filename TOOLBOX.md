@@ -1993,6 +1993,13 @@ separately.** Four directly competing children beat the tree by 0.01771 and 0.01
 bits per character at four candidates each. Removing the parent decision at test
 time brought the same Tree children within 0.0025 of Flat. The split time was given.
 
+**Give practice to either copy after a detected change** [F115].
+Compare both forecasts on the entire observed passage to assign
+learning. The [saved copy](#copying-a-learner-under-conflict)
+took all but one return update and retained the newer spelling
+in its partner. Continuing on one learner still won on ordinary
+return loss. Measure that cost against retention separately.
+
 **Invite the other pair on close calls** [F102]. Learn two small character
 transition tables from earlier parent choices. Use the lowest quarter of score
 gaps on separate calibration prefixes to set a cutoff. Below it let all four
@@ -2236,6 +2243,19 @@ came within 0.03. Two older tests exceeded the limit and writing
 to the same learner on return lost 0.53198–0.59906 on Hio.
 The originals had seen this spelling change on other text.
 [Watch both transitions](/home/user/data/research/llm-fundamentals/exp_00113/001_return/comparison.html).
+
+**Let the saved copy resume practice on its own wins** [F115].
+Predict each passage with both learners. Only after observing it,
+update the one with lower full-passage loss, with its own moments
+and clock. Keep the deployed mixture the same. Moving trained
+on every changed passage after activation. Saved took 64,367
+of 64,368 returning passages. The changed spelling lost at most
+0.00027 bits per character. Training saved beat skipping by
+0.03003–0.03872 on ordinary returns. Always training moving was
+another 0.03006–0.03741 better there but lost 0.51029–0.55537
+on the changed spelling. Test whether a smaller private change
+preserves shared learning.
+[Inspect the training choices](/home/user/data/research/llm-fundamentals/exp_00115/001_wake/comparison.html).
 
 **Track later interruptions** [F100]. Check the dormant backup on eight characters
 out of 32. Let it vote for the next 32 if it beat the moving pair by more than 0.03
@@ -2610,7 +2630,7 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-28 the toolbox links all **722 numbered reports**. The 177 recent records include replications,
+As of 2026-12-28 the toolbox links all **723 numbered reports**. The 178 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
@@ -2618,7 +2638,7 @@ used open tests and left the closed exam sealed.
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
 | Columns | 89 | [C17]–[C89] | Includes the earlier [C1]–[C16] baselines |
-| LLM fundamentals | 115 | [F22]–[F114] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
+| LLM fundamentals | 116 | [F22]–[F115] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 484 | [V482]–[V485] | Skips 00048 |
 
 A link under *Related* points to a variant, baseline, diagnostic or implementation in the same family. Some earlier
@@ -2867,6 +2887,7 @@ Run `./research check` after editing.
 [F112]: llm-fundamentals/00112-guarded-access/README.md
 [F113]: llm-fundamentals/00113-protect-return/README.md
 [F114]: llm-fundamentals/00114-early-commitment/README.md
+[F115]: llm-fundamentals/00115-wake-parent/README.md
 
 [V1]: visual-motor-agent/00001-pixel-agent-and-babbling/README.md
 [V2]: visual-motor-agent/00002-acting-without-reward/README.md

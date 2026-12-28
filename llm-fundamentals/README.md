@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-28)** · 115 experiments through [00114](00114-early-commitment/README.md). Committing at 256 to 1 odds saved 26.65% and 26.72% of cached targets. Old respelled stories lost 0.10396 and 0.09762 against the original.
+**State (2026-12-28)** · 116 experiments through [00115](00115-wake-parent/README.md). Winner kept the second spelling within 0.00027 bits per character and beat skipping on all four returns. Final ordinary loss still trailed always training the same learner by 0.03127–0.03919.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -287,6 +287,7 @@ pip install torch numpy
 | [00112-guarded-access](./00112-guarded-access/) | Complete | A two-bit preference reduced F111 Most’s worst old loss increases to 0.03865 and 0.04312 on fresh passages, above the 0.03 limit. Updating two mixture weights after each character passed in both orders for all three challengers at 53% more forecasts. |
 | [00113-protect-return](./00113-protect-return/) | Complete | Changes in frozen winners caught each exchange within 24–27 passages. A saved copy protected ordinary stories but the changed spelling lost 0.53198–0.59906 on return. Two of four streams missed the older retention limit. |
 | [00114-early-commitment](./00114-early-commitment/) | Complete | An eight-bit lead cut estimated cached work by 27% and beat two schedules at similar cost. Loss still rose by 0.09441 and 0.08781 over Adaptive on new G i/o. Most costly copy choices contradicted the prefix. |
+| [00115-wake-parent](./00115-wake-parent/) | Complete | Winner protected both spellings but missed the ordinary return limit in four cases. Skipping saved wins lost more on return. |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 

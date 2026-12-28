@@ -802,3 +802,12 @@ stopped 188 cells correctly, despite errors on many of their
 lessons. Preserve the two margins as a comparison. Do not
 interpret stopping as fixing a wrong leader. Both new four-flip
 layouts failed transfer. Test the other table already present.
+
+## Keep a trained winner as the retention comparison
+
+**28 December 2026.** [F115](llm-fundamentals/00115-wake-parent/README.md)
+kept both recent spellings and beat skipping on return. One
+learner continuing throughout the change still did better on
+ordinary stories. Test whether sharing through a small interface
+can keep more of that improvement. Include unfamiliar changes
+where the previous specialists may miss the signal.

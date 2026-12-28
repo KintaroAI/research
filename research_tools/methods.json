@@ -17,11 +17,13 @@
       "paid backup votes",
       "hindsight scheduling",
       "frozen winner alarm",
-      "protect return"
+      "protect return",
+      "wake parent",
+      "resume saved practice"
     ],
-    "inputs": "Two predictors, their optimizer states and update counts, forecast weights and four completed excerpts of pre-update losses. For access tests, use F98 pre-update target losses, the saved parent identity and the carried router probabilities. F108 reuses F106 schedules on archived F98 forecasts. Keep the answer-aware search separate from the causal replay. F113 monitors 288 recent original winners. A rare original taking at least 24 of 32 prefixes can activate a snapshot from the last 64-update boundary.",
-    "outputs": "A third independent learner with its parent's optimizer history and a share of the parent's forecast weight. F106 records paid slots, checks, vote eligibility, participation and routed loss. F108 bounds the best timing for a common mask and for individual visits under one probability filter. F113 measures acquisition, both directions of retention, benefit over immediate saving and the cost of a temporary copy.",
-    "evidence": "F85 routed 6,136 of 6,144 updates to a copy in both orders. F96 saved four spelling conflicts by starting at 16. In F98, repeating the incoming-only decision protected all four i/o cases, including two initial misses. F100 checked every 32 characters, using 41.53% of backup forecasts during the new stream. F105 cut interruptions from 226 to 32 with two failures before sleep. The initial delay still cost 0.02878 bits per character. At half access on both stream and visits, F106 moved the first vote from 24.80 to 20.81 targets. G loss after i/o rose by 0.00131 versus fixed checks. F108 found a 0.10169 gap for the best shared mask in hindsight versus 0.02277 choosing per visit. All causal policies passed 8/12. F113 detected all four changes within 24–27 observations and stayed silent on Plain. The saved learner reduced ordinary H loss by 0.41709–0.46273 against None at the middle test.",
+    "inputs": "Two predictors, their optimizer states and update counts, forecast weights and four completed excerpts of pre-update losses. For access tests, use F98 pre-update target losses, the saved parent identity and the carried router probabilities. F108 reuses F106 schedules on archived F98 forecasts. Keep the answer-aware search separate from the causal replay. F113 monitors 288 recent original winners. A rare original taking at least 24 of 32 prefixes can activate a snapshot from the last 64-update boundary. F115 keeps independent moments and clocks. Use the completed passage to assign the update while mixing suffix probabilities causally.",
+    "outputs": "A third independent learner with its parent's optimizer history and a share of the parent's forecast weight. F106 records paid slots, checks, vote eligibility, participation and routed loss. F108 bounds the best timing for a common mask and for individual visits under one probability filter. F113 measures acquisition, both directions of retention, benefit over immediate saving and the cost of a temporary copy. F115 compares training the winner with skipping the saved wins and training only moving.",
+    "evidence": "F85 routed 6,136 of 6,144 updates to a copy in both orders. F96 saved four spelling conflicts by starting at 16. In F98, repeating the incoming-only decision protected all four i/o cases, including two initial misses. F100 checked every 32 characters, using 41.53% of backup forecasts during the new stream. F105 cut interruptions from 226 to 32 with two failures before sleep. The initial delay still cost 0.02878 bits per character. At half access on both stream and visits, F106 moved the first vote from 24.80 to 20.81 targets. G loss after i/o rose by 0.00131 versus fixed checks. F108 found a 0.10169 gap for the best shared mask in hindsight versus 0.02277 choosing per visit. All causal policies passed 8/12. F113 detected all four changes within 24–27 observations and stayed silent on Plain. The saved learner reduced ordinary H loss by 0.41709–0.46273 against None at the middle test. F115 assigned all but one ordinary return update to saved. The changed spelling lost at most 0.00027. Winner beat skipping on all four returns.",
     "limits": "Use early_branch.train_copy to keep the parent frozen. F98 used one seed, two offsets and 32 alternative returns per skill. Its first decision and final deployment answer different questions. F100 counts target scores including checks. Cache costs and speed are unmeasured. F105 reuses the F98 seed and F100 trajectories. Carry pending failures across boundaries. F106 uses two paid eight-target blocks per 32. It reuses 32 passages across histories and offsets. F105 permitted more return forecasts. F113 uses one already familiar type of spelling change and two nearby offsets on the same text. Monitoring starts from a supplied checkpoint.",
     "code": [
       "llm-fundamentals/dev/copy_window.py:recent",
@@ -52,7 +54,13 @@
       "llm-fundamentals/dev/protect_return.py:case_run",
       "llm-fundamentals/dev/protect_score.py:assign",
       "llm-fundamentals/dev/protect_score.py:gate",
-      "llm-fundamentals/dev/protect_score.py:charges"
+      "llm-fundamentals/dev/protect_score.py:charges",
+      "llm-fundamentals/dev/wake_parent.py:action",
+      "llm-fundamentals/dev/wake_parent.py:step",
+      "llm-fundamentals/dev/wake_parent.py:learn",
+      "llm-fundamentals/dev/wake_score.py:mixture",
+      "llm-fundamentals/dev/wake_score.py:serving",
+      "llm-fundamentals/dev/wake_score.py:gates"
     ],
     "negative": {
       "F81": "Copying the most recent winner left the new learner nearly idle in the reverse order.",
@@ -63,7 +71,8 @@
       "F105": "Only 2/12 passed both limits. Ordinary and repeated text exceeded the 50% budget.",
       "F106": "All schedules missed all four spelling returns. Clock beat Recent by 0.02123 bits per character at the same forecast cost.",
       "F108": "Recent still lost to Clock with every paid vote. The per-visit search saw future answers.",
-      "F113": "The periodic comparison kept the same copies. Earlier saving beat Now by less than 0.03. Two streams missed old tests, and Hio lost 0.53198–0.59906 when ordinary H returned."
+      "F113": "The periodic comparison kept the same copies. Earlier saving beat Now by less than 0.03. Two streams missed old tests, and Hio lost 0.53198–0.59906 when ordinary H returned.",
+      "F115": "Final H trailed Always by 0.03127–0.03919 and live return by 0.03006–0.03741. Every altered stream missed both limits. The mixture protects older probes by construction."
     },
     "related": {
       "checking-whether-sharing-is-harmful": "Compare surprise-triggered trials with periodic trials on the missed i/o swap.",
@@ -72,7 +81,7 @@
       "weighting-forecasts-by-past-errors": "Compare voting on every paid block with requiring a recent win on the same blocks.",
       "competing-children-under-frozen-parents": "Compare a preserved predictor that votes with one that restricts which copies may answer."
     },
-    "next": "Compare training the saved copy when it wins with skipping those updates and continuing on the moving learner. Test both spellings after the return."
+    "next": "Compare two spellings of one moving model with maintaining two learning bodies. Test a periodic check on unfamiliar changes."
   },
   "self-generated-retention-tests": {
     "aliases": [
@@ -919,7 +928,7 @@
     ],
     "inputs": "F64 Winner checkpoints, two 562,176-weight Transformers with independent optimizer histories. Each row has one initial character and 128 targets. Raw losses are in nats. F102 uses the final F101 Tree children and earlier parent choices on 32-character training prefixes. F103 uses 65 symbols, 128-character contexts and 68,801-parameter writers. Its vocabulary and checkpoints differ from F102. F104 replays first-generation F103 assignments on both children. Each parent message is 48 values per position. F107 continues F101 children and optimizers with F102 tables. Select on the first 32 targets, score 96 and train the winner on all 128. F109 continues the same Table learners under Free and Table training for 65,536 new stories without rehearsal. F110 chooses a later challenger from the first 64 practice assignments. F111 selects Most or Least from 64 Table updates, training just that copy for another 65,472 excerpts.",
     "outputs": "Two sibling pairs. Use only the first 32 losses to choose a parent and a child. Compare the remaining 96 in bits per character before updating the winner on the entire excerpt. In F102 the selector returns two or four candidates and all weights remain frozen. F103 records each writer choice, text, actual next-character probabilities and masked judgments. F104 averages probabilities and evaluates a learned projection between blocks, with separate controls for training and removing a message. F107 crosses test availability and training, with same-count lagged openings, per-child practice and paired changes. F109 compares predictions on old passages with initial identities held fixed and with fresh competition. F110 counts harmful and helpful displacements when archived versions compete against their originals. F111 compares adding, replacing or using that learner alone, with live and frozen costs.",
-    "evidence": "F101 found all eight shifted children beat their siblings on their own unseen continuations. Permuting assignments within a parent cost 0.17661 to 0.28251 bits per character. Exact twins specialized too. F102 Table 25 saved 37% of prefix forecasts and 17–20% of batch time. Mean loss stayed within 0.0013 of all four. F103 averaged two children at 2.84469 bits per character on real continuations. The four-child tree choosing one every character scored 2.88497. F104 competitive pairs gained 0.00312 over count-matched random assignments. Parent messages gained 0.00986 over unlinked training. F107 cut measured sequential training time by about 21% in both orders and beat lagged openings by 0.00970 and 0.01129 bits per character online. Both old probes passed. F109 improved ordinary stories and gained 0.455–0.467 bits per character on H. All four runs passed both tests at 256. F110 adding only the busiest challenger beat all four updated children alone by 0.00728 and 0.01444 bits per character on H. F111 Most beat continued competition by 0.05082 and 0.06862 on new H at 65,536. It passed all tests at 256 through 16,384.",
+    "evidence": "F101 found all eight shifted children beat their siblings on their own unseen continuations. Permuting assignments within a parent cost 0.17661 to 0.28251 bits per character. Exact twins specialized too. F102 Table 25 saved 37% of prefix forecasts and 17–20% of batch time. Mean loss stayed within 0.0013 of all four. F103 averaged two children at 2.84469 bits per character on real continuations. The four-child tree choosing one every character scored 2.88497. F104 competitive pairs gained 0.00312 over count-matched random assignments. Parent messages gained 0.00986 over unlinked training. F107 cut measured sequential training time by about 21% in both orders and beat lagged openings by 0.00970 and 0.01129 bits per character online. Both old probes passed. F109 improved ordinary stories and gained 0.455–0.467 bits per character on H. All four runs passed both tests at 256. F110 adding only the busiest challenger beat all four updated children alone by 0.00728 and 0.01444 bits per character on H. F111 Most beat continued competition by 0.05082 and 0.06862 on new H at 65,536. It passed all tests at 256 through 16,384. F115 used the whole completed passage to assign practice between two learners. Saved won all but one returning update.",
     "limits": "Split times and excerpt boundaries are supplied. F101 used one seed, two orders, interleaved practice and an artificial spelling rule. Its Tree stores six models, Flat four. Both score four candidates per decision. F102 measured batches of frozen predictors. It gives no training or single-stream speedup estimate. F103 uses one seed, seven nodes including three frozen ancestors and AI readers. Repeated versions compromised the initial prompt choice. Use the separate single-exposure matching task. F104 freezes assignments, uses the same seed and open prompts, and gives each reader one version per prompt. History splicing is a sensitivity test. F107 has one seed, interleaved ordinary and exchanged text and a sequential RTX 4090 implementation. F109 is a single absence of related stories in two orders on one seed.",
     "code": [
       "llm-fundamentals/dev/tree_text.py:prepare",
@@ -973,7 +982,8 @@
       "llm-fundamentals/dev/one_learner.py:branch",
       "llm-fundamentals/dev/one_learner.py:advance",
       "llm-fundamentals/dev/single_score.py:contest",
-      "llm-fundamentals/dev/single_score.py:decision"
+      "llm-fundamentals/dev/single_score.py:decision",
+      "llm-fundamentals/dev/wake_parent.py:action"
     ],
     "negative": {
       "F101": "The frozen hierarchy cost 0.01771 and 0.01208 over Flat. The gain over continuing two learners missed 0.03 in SG. The deeper split was withheld.",
@@ -984,14 +994,15 @@
       "F109": "By 1,024 every run exceeded one or more limits. All failed four of six old probes at the end. Holding winners fixed still lost 0.70842 and 0.81778 on exchanged G after Table training.",
       "F110": "All 16 displaced winners on 512 respelled stories in SG increased loss. The average rose by 0.03453, missing 0.03. All four children had still learned.",
       "F111": "At the end both choices exceeded 0.03 on old probes in both orders. All 19 and 14 displacements on the respective worst probes for Most hurt. Most lost its initialization advantage in one order.",
-      "F112": "The two-bit hurdle still missed the old limits for Most on fresh respelled stories in both orders."
+      "F112": "The two-bit hurdle still missed the old limits for Most on fresh respelled stories in both orders.",
+      "F115": "Winner lost over 0.03 on ordinary return, despite preventing loss of Hio."
     },
     "related": {
       "copying-a-learner-under-conflict": "Decide when preserving the original is useful.",
       "training-the-best-predictor": "Compare the prefix winner with assignment after observing the entire excerpt. F107 retains the first 32 targets for competition and tests which predictors receive an update.",
       "weighting-forecasts-by-past-errors": "F112 Adaptive protects a fixed original with an extra forward pass."
     },
-    "next": "Compare training the saved copy when it wins with skipping those updates and continuing on the moving learner. Test both spellings after the return."
+    "next": "Compare two spellings of one moving model with maintaining two learning bodies. Test a periodic check on unfamiliar changes."
   },
   "restoring-a-saved-pair": {
     "aliases": [

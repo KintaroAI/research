@@ -81,12 +81,13 @@ old limits. Test agreement with the prefix before committing.
 [Inspect the reversals](/home/user/data/research/llm-fundamentals/exp_00114/comparison.html).
 
 [F113](llm-fundamentals/00113-protect-return/README.md) detected each
-exchange within 24–27 passages. A recent backup protected ordinary
-stories. Two streams missed an older limit and all four lost
-the exchanged spelling on return. Test training the better
-copy against skipping saved wins and always training the moving
-learner. Keep the mixture fixed.
-[See the two transitions](/home/user/data/research/llm-fundamentals/exp_00113/001_return/comparison.html).
+exchange within 24–27 passages and protected ordinary stories.
+[F115](llm-fundamentals/00115-wake-parent/README.md) trained the
+better copy on each completed passage. Only one return update
+went to moving. The changed spelling lost at most 0.00027, but
+final ordinary loss trailed Always by 0.03127–0.03919. Compare
+two readings of the same learner and test unfamiliar changes.
+[Inspect the split](/home/user/data/research/llm-fundamentals/exp_00115/001_wake/comparison.html).
 
 [F108](llm-fundamentals/00108-every-vote/README.md) kept the
 same half of backup calls and let every call vote. Old stories
