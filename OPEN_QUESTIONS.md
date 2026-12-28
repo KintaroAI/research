@@ -128,7 +128,11 @@ statistics. Clearing votes alone gained none.
 restored all 54 eligible parents on return and made four false
 acceptances on a novel rule. Only the first 32 scenes showed an
 advantage from restoring the archived votes after acceptance.
-Does the identity of the rule matter if the inputs are right?
+[C73](column/00073-borrowed-votes/README.md)
+borrowed the second rule at the original confidence. On conflicting
+returns 13 extra receivers remained unsolved. Can one vote per
+pattern recover the early advantage without persistent errors
+when confident memories are wrong?
 
 **Answered for compact starts.** [C72](column/00072-six-from-start/README.md)
 matched the full bank on stationary and changed tests with six

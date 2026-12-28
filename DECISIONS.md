@@ -626,3 +626,12 @@ to answer from which copies need to learn.
 retained the new story gain with a single challenger but missed
 one retention target. Test one actual learner after 64 decisions
 and check how much evidence to require for a change of winner.
+
+## Restore the old rule on a verified return
+
+**28 December 2026.** [C73](column/00073-borrowed-votes/README.md)
+showed that a wrong high-confidence ballot could prevent later
+learning even when the inputs were right. Relearning from empty
+caught up to the correct ballot by 32 scenes. Keep checking before
+reentry. The evidence against automatic restoration on novel rules
+was concentrated in four cases.

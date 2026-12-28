@@ -1,6 +1,6 @@
 # Column
 
-Latest check (2026-12-28) · c/00072 · Complete. Starting with six pair histories cut sampled learner storage by at least 94.36%. It matched 128/128 stationary and 118/128 changed rules after 1,024 scenes.
+Latest check (2026-12-28) · c/00073 · Complete. Restoring the right rule made 351 early errors on conflicts versus 813 with another rule at equal confidence. Screening prevented four damaging evictions but admitted six false returns.
 Self-organizing competitive categorization cell — a cortical minicolumn model.
 
 ## Repository Structure
@@ -19,7 +19,7 @@ make test               # legacy import smoke test only, see below
 ```
 
 The legacy `dev/Makefile` flattens its Python assertions into a comment.
-For C32 through C72 run `make test verify` in the experiment directory. The
+For C32 through C73 run `make test verify` in the experiment directory. The
 dedicated tests and archive checks run independently of the legacy recipe.
 
 ## Conventions

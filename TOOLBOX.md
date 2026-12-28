@@ -791,6 +791,17 @@ test. All passed on return and four also passed by chance on C.
 The empty-table control uses the old table to decide acceptance.
 Each rule was XOR. [Inspect the four checks](/home/user/data/research/column/exp_00071/001_recall/comparison.html).
 
+**Exchange signs at fixed confidence** [C73]. Assign XOR or
+its complement to each pair. On conflicting returns the first
+32 scenes cost 351 mistakes with saved votes, 813 with the other
+rule’s signs and 475 with empty votes per 1,536 answers. The
+empty ballot caught up within 32. Borrowing the opposite rule
+left 13 additional receivers unsolved. When the signs matched
+the two histories were identical. Testing before reopening saved
+409 errors against automatic reentry on novel rules but just
+three on fresh layouts. Six of 67 tests were false acceptances.
+[Inspect the vote swap](/home/user/data/research/column/exp_00073/002_borrowed/comparison.html).
+
 [Back to the problem list](#find-a-tool)
 
 ## Transformer fundamentals
@@ -2337,14 +2348,14 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-28 the toolbox links all **701 numbered reports**. The 156 recent records include replications,
+As of 2026-12-28 the toolbox links all **702 numbered reports**. The 157 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
 | Series | Reports | December 27–28 additions | Numbering |
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
-| Columns | 72 | [C17]–[C72] | Includes the earlier [C1]–[C16] baselines |
+| Columns | 73 | [C17]–[C73] | Includes the earlier [C1]–[C16] baselines |
 | LLM fundamentals | 111 | [F22]–[F110] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 484 | [V482]–[V485] | Skips 00048 |
 
@@ -2461,6 +2472,7 @@ Run `./research check` after editing.
 [C70]: column/00070-rule-reset/README.md
 [C71]: column/00071-pair-recall/README.md
 [C72]: column/00072-six-from-start/README.md
+[C73]: column/00073-borrowed-votes/README.md
 
 [F1]: llm-fundamentals/00001-karpathy-gpt-local/README.md
 [F2]: llm-fundamentals/00002-llama2c-shakespeare/README.md

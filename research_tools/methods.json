@@ -961,25 +961,32 @@
       "parent recall",
       "restoring addresses",
       "saved pair",
-      "recall a rule"
+      "recall a rule",
+      "borrowed votes",
+      "confidence control"
     ],
-    "inputs": "A leader and one challenger, binary feedback and a local alarm on a contradiction after 32 consistent checks and a complete rule. Save one old pair with its votes. Require a different trusted leader to fail before testing it.",
-    "outputs": "Four frozen predictions, a local decision to restore two input IDs with or without their saved vote counts, and the cost of false acceptance on unfamiliar rules.",
-    "evidence": "C71 restored 76 of 80 exact rules versus 67 after ordinary search. First 32 errors fell from 1,251 to 590 per 2,560. Reopening with empty votes after the same acceptance check made 801 and tied the final result.",
-    "limits": "Two changing pairs, clean feedback and on-demand access to old inputs. Only 54/80 receivers learned both rules in time. Every target pair used XOR.",
+    "inputs": "A leader and one challenger, binary feedback and a local alarm on a contradiction after 32 consistent checks and a complete rule. Save one old pair with its votes. Require a different trusted leader to fail before testing it. C73 keeps old addresses and magnitudes while swapping only the learned vote signs.",
+    "outputs": "Four frozen predictions, a local decision to restore two input IDs with or without their saved vote counts, and the cost of false acceptance on unfamiliar rules. C73 separately checks the value of using the four-check verdict versus reopening blindly.",
+    "evidence": "C71 restored 76 of 80 exact rules versus 67 after ordinary search. First 32 errors fell from 1,251 to 590 per 2,560. Reopening with empty votes after the same acceptance check made 801 and tied the final result. C73 matching signs gave identical histories. On conflicts saved votes made 351 early errors versus 813 borrowed and 475 empty per 1,536. Relearning from empty caught up by 32.",
+    "limits": "Two changing pairs, clean feedback and on-demand access to old inputs. Only 54/80 receivers learned both rules in time. Every C71 target used XOR. In C73 different rules disagree on every pattern.",
     "code": [
       "column/dev/pair_recall.py:stream",
       "column/dev/pair_recall.py:train",
       "column/dev/pair_recall.py:evaluate",
-      "column/dev/pair_recall.py:decide"
+      "column/dev/pair_recall.py:decide",
+      "column/dev/borrowed_votes.py:signs",
+      "column/dev/borrowed_votes.py:replace_signs",
+      "column/dev/borrowed_votes.py:train",
+      "column/dev/borrowed_votes.py:evaluate"
     ],
     "negative": {
-      "C71": "Four of 54 checks falsely accepted the parent on a novel rule, including two of nine fresh cases. An empty ballot still used the old rule for acceptance."
+      "C71": "Four of 54 checks falsely accepted the parent on a novel rule, including two of nine fresh cases. An empty ballot still used the old rule for acceptance.",
+      "C73": "Six of 67 checks accepted another new rule. Four threats to useful pairs explained 354 of 409 errors saved over blind reopening. The fresh margin was three."
     },
     "related": {
       "slow-votes-and-fast-warnings": "Use the alarm and ordinary pair selection as the no-recall reference.",
       "copying-a-learner-under-conflict": "Test how much of a frozen parent needs to be restored after recognizing a return."
     },
-    "next": "Vary the truth tables. Compare transferred votes on the same old inputs and test blind reinstatement without requiring four matches."
+    "next": "Test whether saving just a sign per pattern gives the same head start. Check what happens if the pair returns with another rule."
   }
 }

@@ -28,12 +28,11 @@ stationary XOR rules but learned only 17/64 changed rules by 640.
 [C70](column/00070-rule-reset/README.md) recovered
 55 with three more revisions and 59 after clearing sender counts.
 Erasing votes alone helped no additional receivers.
-[C71](column/00071-pair-recall/README.md) cut first-32
-return errors from 1,251 to 590. Restoring inputs after acceptance
-with empty votes reached the same final result. Four of 54 trials
-accepted on a different rule. Test changing the truth table as
-well as the inputs.
-[Inspect each return](/home/user/data/research/column/exp_00071/001_recall/comparison.html).
+[C73](column/00073-borrowed-votes/README.md) restored
+the right votes on return. Borrowing another rule at equal confidence
+left 13 extra receivers unsolved. Empty votes caught up by 32.
+Check whether a single vote per pattern preserves the head start.
+[Inspect vote histories](/home/user/data/research/column/exp_00073/002_borrowed/comparison.html).
 
 [C72](column/00072-six-from-start/README.md) started
 with only six pairs while measuring all 24 senders. Both starts
