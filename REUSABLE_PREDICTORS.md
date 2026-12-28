@@ -12,6 +12,8 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+[December 28 interactive guide](/home/user/data/research/2026-12-28/morning.html) · [All 90 reports, plans and demos](/home/user/data/research/2026-12-28/reports.html) · [Offline ZIP](/home/user/data/research/2026-12-28.zip)
+
 **Keep the quiet reader available.** [F135](llm-fundamentals/00135-live-arrivals/README.md)
 split a story-trained Transformer after two unusually difficult
 passages. All twelve gradual Shakespeare mixtures passed the

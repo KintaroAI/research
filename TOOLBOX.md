@@ -14,10 +14,13 @@ Use `./research experiment F94` to locate a report or `./research code "self-gen
 **28 December 2026** · [Test memory without old examples](#self-generated-retention-tests) · [Choose when to branch](#copying-a-learner-under-conflict) · [Recover from a shortcut](#slow-votes-and-fast-warnings) · [Check visual drift](#visual-drift-with-a-frozen-predictor)
 
 On the research machine, open `~/data/00-START-HERE.html` for the interactive collection.
+The [December 28 guide](/home/user/data/research/2026-12-28/morning.html) follows a new specialist through training and tests what it remembers.
+[Browse all 90 reports and demos](/home/user/data/research/2026-12-28/reports.html) for C56–112 and F106–138 or [download the offline collection](/home/user/data/research/2026-12-28.zip).
+
 [Branch playback](/home/user/data/research/branch-playback-v1.html) follows 512 recorded updates.
 [Local cells](/home/user/data/research/neighbor-cells-v1.html) illustrates how neighboring cells constrain a solution.
-The [December 27 summary](/home/user/data/research/2026-12-27/morning.html) walks through the findings.
-The [report index](/home/user/data/research/2026-12-27/reports.html) covers all 100 recent records.
+The [December 27 summary](/home/user/data/research/2026-12-27/morning.html) and its
+[report index](/home/user/data/research/2026-12-27/reports.html) cover the previous 100 records.
 
 ## Find a tool
 
@@ -3153,6 +3156,9 @@ The [reusable predictors plan](REUSABLE_PREDICTORS.md) sets the order and descri
 
 1. [Temporary branching](REUSABLE_PREDICTORS.md#1-temporary-branching) combines [copying](#copying-a-learner-under-conflict)
    with [self-generated examinations](#self-generated-retention-tests).
+   A rarely updated specialist still knew Shakespeare after 4,124 stories [F135].
+   Test whether it gets called in time on the first unexpected return. Measure elapsed time
+   against always calling both readers and choosing after 32 characters [F136] [F137] [F138].
    Clock led at half access even with all paid votes. Test a longer budget window
    [F82] [F85] [F87] [F94] [F95] [F96] [F98] [F100] [F105] [F106] [F108].
    For [competing descendants](#competing-children-under-frozen-parents), measure what
@@ -3161,11 +3167,15 @@ The [reusable predictors plan](REUSABLE_PREDICTORS.md) sets the order and descri
    [parent message test is paused](DECISIONS.md#pause-shakespeare-parent-messages) [F103] [F104].
 2. [Smallest necessary branch](REUSABLE_PREDICTORS.md#2-smallest-necessary-branch) compares an interface,
    private vectors, a layer and a whole predictor on the same conflicts [V481] [V295] [F27] [F97] [F99].
+   Sharing frozen attention saved 29.4% of weight and optimizer storage after splitting
+   on one schedule [F134]. Check the same tradeoff across the twelve schedules in [F135].
 3. [Learned connections](REUSABLE_PREDICTORS.md#3-learned-connections) combine the [rotating challenger](#slow-votes-and-fast-warnings)
    and [background comparison](#rejecting-links-explained-by-shared-activity). At 25% discovery noise
    this rescued useful inputs and improved prediction [C31] [S33] [C32] [C34] [C61].
    The gain persisted without clean practice [C63]. Rechecking displaced leaders
-   helped on average but caused more exits [C64].
+   helped on average but caused more exits [C64]. Different groupings can tie on function
+   and cost [C86]. When several inputs change together, agreement between readers
+   can identify useful lessons for a shared cell [C87].
 4. [Recursive composition](REUSABLE_PREDICTORS.md#4-recursive-composition) tests whether learned operations
    can solve unfamiliar combinations while their weights stay frozen [C6] [C7] [C33]. Selection passed with either
    candidate first [C35]. Discovery passed under balanced and random sampling [C36] [C37].
@@ -3187,7 +3197,9 @@ The [reusable predictors plan](REUSABLE_PREDICTORS.md) sets the order and descri
    Brier but sometimes cost correct choices [C57]. Using it to
    guide selection hurt early Brier on fresh streams [C58].
    Random caught up even after turning guidance off [C59].
-   Keep Random as the long stationary reference.
+   Keep Random as the long stationary reference. Frozen detectors helped with 32 examples
+   and lost their lead by 64 [C109]. Test whether choosing questions from a short history
+   still helps on unfamiliar layouts [C110] [C111] [C112].
 
 ### Other open questions
 
