@@ -759,3 +759,12 @@ components ended up with every sign reversed, yet all upper
 forecasts were correct. Keep sign calibration separate from
 finding the rules. Test earlier agreement and multiple changes
 before relying on a running estimate of the target.
+
+## Fit uncertain changes without propagating a wrong toggle
+
+**28 December 2026.** [C85](column/00085-transition-votes/README.md)
+showed how a 4.4% change error can spoil nearly half the
+accumulated labels. Prefer direct transition evidence when
+multiple changes are likely. Keep early sign agreement and
+accumulation for clean single changes. Test abstaining when
+the two readers disagree.

@@ -1133,30 +1133,37 @@
       "composing-learned-binary-messages": "Use a verified pair of learned readers before removing direct supervision.",
       "learning-relative-predictions-from-changes": "When direct lower feedback is unavailable, test whether local changes identify the relative target."
     },
-    "next": "Try learning with sparser reports under multiple changes. Compare with fitting relative targets on each transition."
+    "next": "Measure what happens when the reader tables and connections are initially unknown."
   },
   "learning-relative-predictions-from-changes": {
     "aliases": [
       "relative messages",
       "complementary orientations",
-      "label changes"
+      "label changes",
+      "transition votes",
+      "learning differences"
     ],
-    "inputs": "Frozen learned XOR readers on four-cell cycles, a dense correctness report on each upper answer, and a walk with one changing raw bit. Reset all lower learners.",
-    "outputs": "A local relative rule with a freely chosen sign. Exchange signs using the first reader answers and check each edge. Accept either common orientation per component.",
-    "evidence": "C84 Change learned all 32 relative rules by scene 384 versus 23 by 1,024 for ordinary ranking. Two rounds of sign exchange reduced errors from 8,192 to zero on 16,384 upper tests.",
+    "inputs": "Frozen learned XOR readers on four-cell cycles, a dense correctness report on each upper answer, and a walk with one changing raw bit. Reset all lower learners. C85 also permits two or four simultaneous flips. Keep the previous input and initial pattern.",
+    "outputs": "A local relative rule with a freely chosen sign. Exchange signs using the first reader answers and check each edge. Accept either common orientation per component. Score five functions up to sign against local changes. Read their minimizing consensus and align signs immediately.",
+    "evidence": "C84 Change learned all 32 relative rules by scene 384 versus 23 by 1,024 for ordinary ranking. Two rounds of sign exchange reduced errors from 8,192 to zero on 16,384 upper tests. C85 two flips reduced frozen errors from 8,208 to 2,266 with direct fits. A cumulative fit on one-flip walks learned faster.",
     "limits": "Only the new lower assignments have no direct labels. The initial upper interface is given. A single wrong toggle can corrupt later signs.",
     "code": [
       "column/dev/relative_messages.py:train",
       "column/dev/relative_messages.py:propagate",
       "column/dev/relative_messages.py:status",
-      "column/dev/relative_messages.py:evaluate"
+      "column/dev/relative_messages.py:evaluate",
+      "column/dev/transition_votes.py:Differences",
+      "column/dev/transition_votes.py:TransitionNode",
+      "column/dev/transition_votes.py:train",
+      "column/dev/transition_votes.py:same_contacts"
     ],
     "negative": {
-      "C84": "Shuffling scenes gave zero learned rules. Practice cost 32,768 upper correctness reports and 16,358 live errors before agreement."
+      "C84": "Shuffling scenes gave zero learned rules. Practice cost 32,768 upper correctness reports and 16,358 live errors before agreement.",
+      "C85": "At four flips direct fitting learned 15/32 rules. No layout passed both late and frozen criteria at two or four flips. Clean walks gave one false readiness declaration."
     },
     "related": {
       "learning-from-two-readers": "Contrast supervision by a reliable neighbor with evidence from synchronized changes."
     },
-    "next": "Compare learning differences directly against integrating each change on walks with multiple simultaneous flips. Align signs early and score live predictions."
+    "next": "Test withholding a vote when only one reader changes. Match the number of votes by thinning indiscriminately."
   }
 }

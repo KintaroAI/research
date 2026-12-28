@@ -185,9 +185,10 @@ learned all lower rules on fresh wiring with direct feedback
 for one anchor per cycle. Lower supervision fell but total
 reports rose. [C84](column/00084-relative-messages/README.md)
 replaced every direct lower label using simultaneous changes
-and dense upper reports. Can learning differences directly
-handle simultaneous raw flips? Move sign agreement earlier to
-measure its effect during practice.
+and dense upper reports. [C85](column/00085-transition-votes/README.md)
+fit differences directly. It recovered 27/32 rules at two flips
+and 15 at four. Can withholding disagreements improve transfer
+beyond withholding an equal number of random votes?
 
 [Learned connections protocol](REUSABLE_PREDICTORS.md#3-learned-connections)
 

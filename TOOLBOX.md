@@ -947,6 +947,18 @@ Both layers had been taught when the original readers were built.
 Live predictions stayed near chance before alignment.
 [Inspect both orientations](/home/user/data/research/column/exp_00084/001_relative_messages/comparison.html).
 
+**Fit the difference when a mistaken toggle can persist** [C85].
+With two bits changing, 4.4% wrong reports corrupted 48.8% of
+the accumulated targets. Count disagreements with the changes
+predicted by each candidate function instead. Exact rules rose
+from 1 to 27 of 32. Even on the other method's contacts, direct
+fitting recovered 29 tables. At four flips it learned just 15
+rules online. No layout passed the combined frozen and live
+limits with multiple flips. With a single change both methods
+finished perfectly. Accumulating with immediate sign agreement
+made 2,042 live errors versus 4,502 for direct fitting.
+[Compare signal errors with the resulting tables](/home/user/data/research/column/exp_00085/001_transition_votes/comparison.html).
+
 [Back to the problem list](#find-a-tool)
 
 ## Transformer fundamentals
@@ -2542,14 +2554,14 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-28 the toolbox links all **717 numbered reports**. The 172 recent records include replications,
+As of 2026-12-28 the toolbox links all **718 numbered reports**. The 173 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
 | Series | Reports | December 27–28 additions | Numbering |
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
-| Columns | 84 | [C17]–[C84] | Includes the earlier [C1]–[C16] baselines |
+| Columns | 85 | [C17]–[C85] | Includes the earlier [C1]–[C16] baselines |
 | LLM fundamentals | 115 | [F22]–[F114] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 484 | [V482]–[V485] | Skips 00048 |
 
@@ -2678,6 +2690,7 @@ Run `./research check` after editing.
 [C82]: column/00082-ambiguous-feedback/README.md
 [C83]: column/00083-learning-from-anchors/README.md
 [C84]: column/00084-relative-messages/README.md
+[C85]: column/00085-transition-votes/README.md
 
 [F1]: llm-fundamentals/00001-karpathy-gpt-local/README.md
 [F2]: llm-fundamentals/00002-llama2c-shakespeare/README.md

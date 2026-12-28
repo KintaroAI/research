@@ -40,9 +40,12 @@ previously learned upper readers with dense feedback to recover
 32/32 new lower rules with no direct lower feedback. Single-bit
 changes supplied the signal. Exchanging signs after training
 cut 8,192 errors to zero. Half the cycles used equally valid
-reversed signs. Try earlier agreement and training on the
-differences themselves when multiple bits change.
-[Inspect relative answers](/home/user/data/research/column/exp_00084/001_relative_messages/comparison.html).
+reversed signs. [C85](column/00085-transition-votes/README.md)
+aligned signs at the start. With two changing inputs, fitting
+differences directly recovered 27/32 rules versus one by
+accumulating reports. At four flips it recovered 15. Try
+withholding disagreements. Also remove prior upper training.
+[Inspect transition fits](/home/user/data/research/column/exp_00085/001_transition_votes/comparison.html).
 
 [C76](column/00076-held-messages/README.md) held out
 half the vectors. Unique pairs passed 16,384/16,384. With two
