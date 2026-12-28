@@ -148,11 +148,18 @@ average error with their own questions at 32 and 64 with full access.
 One learner did better borrowing. Excluding entire families gave
 mixed results.
 
-How often does a predictor benefit from choosing its own questions
-on fresh experience? Redraw both answer streams under the same rule
-and compare reciprocal gains across pairs, keeping the candidates
-fixed. Track individual reversals. Transfer to new combinations of
-signs in word-count differences remains open.
+[C52](column/00052-fresh-pairs/README.md) redrew both streams for
+32 pairs. At 64 questions own selection helped 31 pairs on average
+and 54 of 64 learners. The gain shrank by about two thirds when
+each test family was excluded.
+
+How many question choices need to be private? Compare independent
+selection to one sequence chosen by averaging disagreement across
+learners, and to 56 common questions followed by eight private
+choices each. Keep the 64 answers per learner private. Count
+distinct questions, mean forecast error and individual losses.
+Transfer to new combinations of signs in word-count differences
+remains open.
 
 [Recursive composition protocol](REUSABLE_PREDICTORS.md#4-recursive-composition)
 

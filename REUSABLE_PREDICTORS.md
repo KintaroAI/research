@@ -12,18 +12,19 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-[C51](column/00051-borrowed-curiosity/README.md) swapped questions
-between learners with independent answers. With full access both pairs
-had lower mean forecast error using their own questions at 32 and 64.
-One learner benefited from borrowing at both budgets. On excluded
-families the reciprocal comparison was mixed.
+[C52](column/00052-fresh-pairs/README.md) repeated the question
+swap with 32 fresh pairs. At 64, own questions lowered mean Brier
+from 0.213915 to 0.211950. They helped 31 pairs on average and 54
+of 64 learners. Excluding test families cut the mean gain to 0.000619.
+The two full schedules shared 78.75% of their questions.
 
-**Next proposal** · Keep the candidate pool fixed and redraw both
-outcome streams for each new pair. Compare own and swapped schedules
-at the same budgets. Report variation across pairs and how often
-an individual does better borrowing. Start with
-`./research tool "borrowed curiosity"`, [the comparison](column/dev/borrowed_curiosity.py)
-and [the C51 viewer](/home/user/data/research/column/exp_00051/001_curiosity/comparison.html).
+**Next proposal** · Compare independent choice with a common
+sequence selected by mean disagreement and a third option with
+56 common questions followed by eight private choices each. Give
+each learner 64 private answers. Measure distinct requests, mean
+forecast error and individual losses. Start with
+`./research tool "fresh pairs"`, [the replication](column/dev/fresh_pairs.py)
+and [the C52 viewer](/home/user/data/research/column/exp_00052/001_pairs/comparison.html).
 
 [Earlier admission
 with four slots](column/00038-limited-memory/README.md) and the
@@ -222,7 +223,10 @@ by asking where likely explanations disagreed.
 families recovered part of the gain.
 [C51](column/00051-borrowed-curiosity/README.md) found a modest
 average benefit of matching questions to a learner's own feedback
-with full access. Check fresh pairs before adding a third round.
+with full access. [C52](column/00052-fresh-pairs/README.md)
+replicated the average gain on fresh pairs, with a smaller gain
+on excluded families. Test how many choices can be shared before
+adding a third round.
 
 Start with asymmetric tiles. Independently learn **A** to rotate a tile a quarter turn, **B** to reflect it
 and **C** to locate a marked feature. Freeze all three. Choose examples on which order changes the answer.

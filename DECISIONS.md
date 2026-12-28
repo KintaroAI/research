@@ -378,3 +378,16 @@ did better with the original learner's questions at those budgets.
 Retain both the pair mean and each recipient's comparison. Revisit
 the benefit of individual selection after redrawing both streams,
 especially when entire families are unavailable.
+[C52 repeated the swap](#keep-individual-selection-as-the-baseline).
+
+## Keep individual selection as the baseline
+
+**27 December 2026.** [C52](column/00052-fresh-pairs/README.md)
+found lower mean error with own questions on 32 fresh pairs at both
+later budgets with full access and with test families excluded.
+At 64 with full access, 10 of 64 learners did better borrowing.
+Retain individual comparisons and use the pair for uncertainty.
+The two lists shared 78.75% of their questions under common
+tie-breaking. Reconsider separate selection if a joint sequence
+preserves forecast quality for both learners while reducing the
+number of distinct questions requested.

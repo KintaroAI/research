@@ -1,6 +1,6 @@
 # Column
 
-Latest check (2026-12-27) · c/00051 · Complete. At 32 and 64 questions both pairs had lower mean forecast error with their own questions than with swapped schedules. One learner benefited from borrowing, and the result on excluded families was mixed.
+Latest check (2026-12-27) · c/00052 · Complete. At 64 questions, 31 of 32 fresh pairs had lower mean forecast error when each learner chose its own questions. Ten of 64 learners did better borrowing. The gain shrank when practice excluded each test family.
 Self-organizing competitive categorization cell — a cortical minicolumn model.
 
 ## Repository Structure
@@ -19,7 +19,7 @@ make test               # legacy import smoke test only, see below
 ```
 
 The legacy `dev/Makefile` flattens its Python assertions into a comment.
-For C32 through C51 run `make test verify` in the experiment directory. The
+For C32 through C52 run `make test verify` in the experiment directory. The
 dedicated tests and archive checks run independently of the legacy recipe.
 
 ## Conventions

@@ -418,7 +418,11 @@ at eight. At 32 and 64 it beat random practice on both logs.
 Count shared items regardless of order. With the most common family
 excluded, both schedules picked the same set of 64 in every shuffle.
 The estimator depends only on counts, so the final predictions for
-a given recipient had to agree there.
+a given recipient had to agree there. With 32 fresh pairs [C52],
+excluding that family gave identical sets in 751 of 1,024 shuffles
+across pairs. With full access this happened once. Count distinct
+questions and individual answers separately. At 64 answers per
+learner, the pair requested 77.60 distinct questions on average.
 
 Compare against one cell with enough outputs. Local receptive fields helped on a wider conjunction task [C16].
 A recurrent ring failed to beat single cells on either tested task [C15]. On 16 clusters a single 16-output
@@ -471,6 +475,15 @@ At 64 questions, mean Brier with own questions was 0.21212 and
 0.22012 versus 0.21559 and 0.22213 after swapping. Both pairs
 favored Own at 32 too. One learner benefited from borrowing on
 both later budgets. Transfer to excluded families was mixed.
+
+**Redraw both learners' answers before counting wins** [C52].
+Average repeated shuffles within each independent pair. On two fixed
+pools, own questions beat swapping in mean Brier at both 32 and 64.
+At 64 the score fell from 0.213915 to 0.211950. The average improved
+for 31 of 32 pairs, yet 10 of 64 individuals did better borrowing.
+With each test family excluded the mean gain shrank from 0.001965
+to 0.000619 and 19 learners did better borrowing. These estimates
+describe fresh answers under the same cue rule.
 
 ### Testing a shared symbol
 
@@ -1955,8 +1968,9 @@ The [reusable predictors plan](REUSABLE_PREDICTORS.md) sets the order and descri
    of cue reliability transferred inconsistently [C48]. Selecting disagreements
    helped at fixed feedback [C49] and beat balanced practice with full
    access [C50]. Swapping questions raised mean error for both pairs
-   on the full pool [C51]. Repeat with fresh answers for both learners
-   to measure variation across experiences.
+   on the full pool [C51]. The average advantage held across fresh
+   pairs [C52]. Test sharing 56 questions before eight individual
+   choices against sharing all 64 and choosing independently.
 
 ### Other open questions
 
@@ -1987,14 +2001,14 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-27 the toolbox links all **675 numbered reports**. The 130 recent records include replications,
+As of 2026-12-27 the toolbox links all **676 numbered reports**. The 131 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
 | Series | Reports | December 27 additions | Numbering |
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
-| Columns | 51 | [C17]–[C51] | Includes the earlier [C1]–[C16] baselines |
+| Columns | 52 | [C17]–[C52] | Includes the earlier [C1]–[C16] baselines |
 | LLM fundamentals | 106 | [F22]–[F105] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 484 | [V482]–[V485] | Skips 00048 |
 
@@ -2090,6 +2104,7 @@ Run `./research check` after editing.
 [C49]: column/00049-practice-selection/README.md
 [C50]: column/00050-family-balance/README.md
 [C51]: column/00051-borrowed-curiosity/README.md
+[C52]: column/00052-fresh-pairs/README.md
 
 [F1]: llm-fundamentals/00001-karpathy-gpt-local/README.md
 [F2]: llm-fundamentals/00002-llama2c-shakespeare/README.md

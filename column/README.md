@@ -1,6 +1,6 @@
 # column
 
-**Current · 2026-12-27** · [c/00051](00051-borrowed-curiosity/README.md) · Complete. At 32 and 64 questions both pairs had lower mean forecast error with their own questions than with swapped schedules. One learner benefited from borrowing, and the result on excluded families was mixed.
+**Current · 2026-12-27** · [c/00052](00052-fresh-pairs/README.md) · Complete. At 64 questions, 31 of 32 fresh pairs had lower mean forecast error when each learner chose its own questions. Ten of 64 learners did better borrowing. The gain shrank when practice excluded each test family.
 Self-organizing competitive categorization cell — a cortical minicolumn model.
 
 ## What
@@ -292,7 +292,7 @@ Pure CPU, PyTorch. ~5,000 steps/s for instantaneous and streaming.
 | [00049](00049-practice-selection/README.md) | Can selecting disagreements save feedback? | Complete · Two C47 logs, each shuffled 32 ways. At 64 bits, selection reduced Brier from 0.21320 to 0.20996 and from 0.22015 to 0.21461. Only one log supported halving the feedback budget. Excluding every neutral case made neutral predictions worse than random practice. |
 | [00050](00050-family-balance/README.md) | Can balancing families explain the gain from selecting disagreements? | Complete · Two C47 logs with 32 paired shuffles each. At 64 bits, Brier for Random, Novelty and Disagreement was 0.21320, 0.21240 and 0.20996 on seed 0 and 0.22015, 0.21739 and 0.21461 on seed 1. Novelty covered all seven practice families in seven queries. |
 | [00051](00051-borrowed-curiosity/README.md) | Does a predictor benefit from choosing its own questions? | Complete · Two logged streams paired with independent outcomes, 32 shuffles each. At 64 questions pair Brier was 0.21212 and 0.22012 with own questions versus 0.21559 and 0.22213 after swapping. The schedules shared 83–84% of questions. |
-| [00052](00052-fresh-pairs/README.md) | How often does choosing one’s own questions help on fresh experience? | Planned · Repeat C51 on 32 fresh pairs with reciprocal scores and individual reversals. |
+| [00052](00052-fresh-pairs/README.md) | How often does choosing one’s own questions help on fresh experience? | Complete · With 32 independent pairs and 32 shuffles each, mean Brier favored own questions at 32 and 64. At 64 it fell from 0.213915 to 0.211950. Excluding test families reduced the gain to 0.000619 and 19 of 64 learners benefited from borrowing. |
 
 ## Repository structure
 
