@@ -345,6 +345,7 @@ Pure CPU, PyTorch. ~5,000 steps/s for instantaneous and streaming.
 | [00102](00102-rival-messages/README.md) | Can the old answer identify whose messages are useful? | Complete · The joint check recovered 960/960 at equal search cost. Across all readers refusing ambiguity prevented 256 wrong additions but increased error from 11.25% to 11.40%. |
 | [00103](00103-wait-for-evidence/README.md) | Should a tied sender keep learning? | Complete · At 768 and 896 scenes both fresh groups favored Wait on frozen tests. Local made fewer live errors on all 192. Extra time cost 45 live errors with no final benefit on fresh cases. |
 | [00106](00106-distinct-witnesses/README.md) | Do four different histories make a second derivation credible? | Under review · Four distinct histories blocked all 93 of Unique's wrong additions on fresh walks. Waiting saved 38–40% of calls but missed the one-point margin over an even allocation. Early commitments failed on redraws. |
+| [00108](00108-provisional-wires/README.md) | Should a reader keep its first explanation for one more block? | Planned · Check stored derivations against choosing afresh at the same deadline on hidden mixtures of walks and redraws. |
 
 ## Repository structure
 
