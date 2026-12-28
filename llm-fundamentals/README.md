@@ -297,6 +297,7 @@ pip install torch numpy
 | [00122-natural-practice](./00122-natural-practice/) | Planned | When Shakespeare interrupts ordinary stories, does either assignment rule protect both? |
 | [00123-notice-style](./00123-notice-style/) | Planned | Test two signals for promoting a temporary copy during natural practice. |
 | [00124-private-style](./00124-private-style/) | Planned | How many private weights support different writing styles at fixed assignments? |
+| [00125-rolling-loss](./00125-rolling-loss/) | Planned | Compare continuous loss checks against block boundaries during natural practice. |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 
