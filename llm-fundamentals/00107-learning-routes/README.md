@@ -14,3 +14,9 @@ at six checkpoints over 4,096 updates.
 **Run update · 28 December 2026.** SG reached 4,096 updates per arm on
 the RTX 4090. Table assigned 1,124, 953, 988 and 1,031 updates to the four
 children. GS is running on the same GPU. Comparisons await verification.
+
+**Exploratory diagnostic.** After an initial look at SG we added a separate
+check on the saved final losses. Hold each four-way winner sequence fixed
+while changing weights. On access changes, count how often the selected
+child descends from a parent trained on the passage's source. These labels
+enter only after training and do not affect any planned decision.

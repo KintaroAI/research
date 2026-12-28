@@ -210,6 +210,28 @@ def probe(arms, check, table, limit, frozen):
     return [ff, tf, tt]
 
 
+def inspect(held, table, limit, diagnostic):
+    a, b = (held[arm][-1] for arm in ('Free','Table'))
+    (free, _), _ = reroute(a, table, limit)
+    (full, selective), (x, y) = reroute(b, table, limit)
+    raw = bits(b[:,32:].transpose(0,2,1))-bits(a[:,32:].transpose(0,2,1))
+    for group, subset in GROUPS.items():
+        result = diagnostic[group]
+        ids = np.arange(2560)[subset]
+        for field, who in [('held_free_ids',free), ('held_table_ids',full)]:
+            close(result[field], np.mean([raw[i,who[i]] for i in ids]), field)
+        assert result['changed_under_free'] == np.sum(free[ids] != full[ids])
+        blocked, restored = [], []
+        for i in ids:
+            if full[i] != selective[i]:
+                expected_s = i < 1024 or 2048 <= i < 2304
+                group_list = blocked if (full[i] < 2) == expected_s else restored
+                group_list.append(y[i]-x[i])
+        assert len(blocked) == result['blocked'] and len(restored) == result['restored']
+        assert result['blocked_hurt'] == sum(t > 0 for t in blocked)
+        assert result['restored_helped'] == sum(t < 0 for t in restored)
+
+
 def verify(tree, fixed, out, order, result, prior, train, labels, test, hashes):
     manifest(tree, MANIFEST, [order+'/'+name for name in ('frozen.npz','tree.pt','summary.json')])
     manifest(fixed, FIXED, [order+'.npz'])
@@ -256,6 +278,7 @@ def verify(tree, fixed, out, order, result, prior, train, labels, test, hashes):
         assert ('intervals' in check) == (step == 4096)
         ff, tf, tt = probe({k:v[i] for k,v in held.items()}, check, table, limit, frozen)
 
+    inspect(held, table, limit, json.loads((out/'diagnostics.json').read_text())[order])
     different = {a:int(sum(who[a] != who['Table'])) for a in ('Free','Lag')}
     assert different == result['changed_updates']
     old_free, old_original = [], []
@@ -277,7 +300,8 @@ def verify(tree, fixed, out, order, result, prior, train, labels, test, hashes):
 
 def compare(original, repeat):
     assert original.resolve() != repeat.resolve()
-    assert (original/'data.json').read_bytes() == (repeat/'data.json').read_bytes()
+    for name in ('data.json','diagnostics.json'):
+        assert (original/name).read_bytes() == (repeat/name).read_bytes()
     reports = [json.loads((root/'summary.json').read_text()) for root in (original, repeat)]
     for order in ('SG','GS'):
         logs = [json.loads((root/order/'summary.json').read_text()) for root in (original, repeat)]

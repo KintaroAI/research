@@ -17,7 +17,7 @@ run: data
 	$(PYTHON) -Bu ../dev/learning_routes.py "$(TREE)" "$(FIXED)" "$(OUT)"
 score:
 	$(PYTHON) -Bu ../dev/learning_score.py "$(OUT)"
-verify:
+verify: inspect
 	$(PYTHON) -Bu ../dev/verify_learning.py "$(TREE)" "$(FIXED)" "$(OUT)"
 page:
 	$(PYTHON) -Bu ../dev/learning_page.py "$(OUT)"
@@ -26,3 +26,7 @@ page:
 compare:
 	test -n "$(REPEAT)"
 	$(PYTHON) -Bu ../dev/verify_learning.py --compare "$(OUT)" "$(REPEAT)"
+
+.PHONY: inspect
+inspect:
+	$(PYTHON) -Bu ../dev/inspect_learning.py "$(OUT)"
