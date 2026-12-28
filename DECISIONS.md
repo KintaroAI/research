@@ -1155,3 +1155,12 @@ uncertainty solved 207 tasks versus 159 using the
 full reader's questions. Keep adaptive questions in
 the next comparison. No evidence to favor one end of
 the history across both question policies.
+
+## Retain the always-trained learner as a transfer control
+
+**28 December 2026.** [F119](llm-fundamentals/00119-own-progress/README.md)
+detected eight changes from progress against the last copy.
+Near-perfect separation protected spelling, yet the ordinary
+control on r/s did better by more than the allowed margin.
+Keep an explicit transfer test and report the price of
+inviting earlier readers separately.

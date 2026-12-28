@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-28)** · 134 experiments through [00133](00133-quiet-stories/README.md). Twice stayed quiet on twelve disjoint story streams but missed four gradual deadlines. All twelve arrivals were detected by the seventh Shakespeare passage. Rolling flagged one control. Timing only. F119 is running.
+**State (2026-12-28)** · 134 experiments through [00133](00133-quiet-stories/README.md). Twice stayed quiet on twelve disjoint story streams but missed four gradual deadlines. All twelve arrivals were detected by the seventh Shakespeare passage. Rolling flagged one control. Timing only.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -291,7 +291,7 @@ pip install torch numpy
 | [00116-prefix-agreement](./00116-prefix-agreement/) | Complete | Waiting for the prefix and an eight-bit continuation lead to agree passed all gates. On new passages this saved 24.30% and 24.63% of cached work with worst excess of 0.00395 and 0.00458 over Adaptive. Single-passage CPU times fell 42.60–43.86% in two runs. |
 | [00117-shared-spelling](./00117-shared-spelling/) | Complete | A 27-index letter map let one learner beat two on both final spellings across all four streams. The raw learner still forgot. Early release missed the limit twice. |
 | [00118-frozen-alarms](./00118-frozen-alarms/) | Complete | Combining both alarms caught 96/96 changes within 32 passages with no early or Plain alarms. Winner missed every r/s swap and Loss missed every i/o swap. Neither crossed on the r/s return. |
-| [00119-own-progress](./00119-own-progress/) | In progress | Test a temporary copy against learning progress on unfamiliar changes without using original readers for decisions. |
+| [00119-own-progress](./00119-own-progress/) | Complete | Own progress detected all eight changes. Winner kept reversal in four runs but exceeded the ordinary return margin on every r/s exchange. |
 | [00120-map-residual](./00120-map-residual/) | Complete | Checking remaining loss accepted all 48 exact swaps and rejected all 16 partial repairs, which were still worth 1.06 bits per character. A fixed threshold tied. |
 | [00121-teach-residual](./00121-teach-residual/) | Complete | Winner separated 2,048 reversals and held their loss. High-error assignments caught them but lost 0.119–0.155 bits per character on return. Lag and Single lost more. |
 | [00122-natural-practice](./00122-natural-practice/) | Complete | Winner assigned 2,046/2,048 Shakespeare passages to one specialist per order, with opposite identities. Loss rose at most 0.00019 on return vs 0.276–0.299 with one learner. Hard also passed. |

@@ -118,6 +118,10 @@ detected all 96 change positions with two signals from one
 frozen bank. Neither signaled the return from r/s. Does comparing
 practice with a temporary copy suffice to learn and retain each
 new spelling without any frozen bank?
+[F119](llm-fundamentals/00119-own-progress/README.md) passed on word reversal.
+After r/s the changed text stayed intact but the ordinary
+return cost too much. Can sharing a reversible interface
+recover the transfer lost by isolating updates?
 
 [F133](llm-fundamentals/00133-quiet-stories/README.md) found four late
 arrivals among twelve disjoint ordinary streams with

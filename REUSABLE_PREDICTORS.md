@@ -80,10 +80,13 @@ shortcut missed twice with three readers.
 96 changes within 32 passages with two alarms. Winner identity
 missed every r/s swap. Rising loss missed every i/o swap.
 Neither detected the r/s return.
-[F119](llm-fundamentals/00119-own-progress/README.md) is running
-both orders on r/s and word reversal. Verify the independent
-repeat before comparing the two learners with their controls.
-[Inspect delays](/home/user/data/research/llm-fundamentals/exp_00118/001_frozen/comparison.html).
+[F119](llm-fundamentals/00119-own-progress/README.md) used the learner's
+progress to detect all eight spelling changes. Word reversal
+passed. The saved reader kept ordinary text about equally
+well after both changes, yet Always did better after r/s.
+Test whether a shared reversible interface can recover that
+advantage while retaining the new spelling.
+[Compare the controls](/home/user/data/research/llm-fundamentals/exp_00119/001_progress/comparison.html).
 
 The [decision history](DECISIONS.md) records paused tests,
 including [Shakespeare parent messages](DECISIONS.md#pause-shakespeare-parent-messages).

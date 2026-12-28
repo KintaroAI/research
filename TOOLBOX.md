@@ -2311,6 +2311,9 @@ learning. The [saved copy](#copying-a-learner-under-conflict)
 took all but one return update and retained the newer spelling
 in its partner. Continuing on one learner still won on ordinary
 return loss. Measure that cost against retention separately.
+In [F119], even near-perfect separation missed the ordinary
+return margin on all four r/s exchanges. Shared practice
+can benefit both spellings.
 
 **Invite the other pair on close calls** [F102]. Learn two small character
 transition tables from earlier parent choices. Use the lowest quarter of score
@@ -2668,8 +2671,18 @@ are overlapping positions on one stream. The r/s return gave
 neither signal. No learner or retention test was involved.
 [Inspect all crossing windows](/home/user/data/research/llm-fundamentals/exp_00118/001_frozen/comparison.html).
 
-**In progress** [F119] tests a temporary copy against the
-learner's own progress on r/s and word reversal. Results pending.
+**Compare progress with a recent copy** [F119]. After
+every 64 passages check whether the moving reader beat the
+last snapshot by 0.03 bits per character on the final 32.
+All eight spelling changes triggered after 12–76 passages.
+Giving each update to the better predictor kept the new
+spelling within 0.00036 through return. Word reversal passed.
+After r/s the final ordinary loss exceeded the always-trained
+control by 0.03260–0.04148. Even nearly perfect division of
+work can give up useful transfer. Much older skills suffered.
+A separate readout inviting a frozen original bounds its cost
+but adds storage and forecasts. F123 missed every mixed arrival.
+[Compare both spellings](/home/user/data/research/llm-fundamentals/exp_00119/001_progress/comparison.html).
 
 **Separate the clock for checking from the clock for copying** [F123].
 A story learner saved a temporary copy every 64 passages.
