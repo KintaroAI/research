@@ -368,6 +368,16 @@ counts. Two wrong splits accounted for all ten misses despite perfect standard
 transfer. Check move totals too. On 384 frozen draws a fixed rule using only letter
 totals could get up to 338 counts right with hindsight. Infer got 382.
 
+**Hold move totals fixed and vary order** [C45]. Show each unseen string
+alone. Match partners only in scoring. The frozen C44 parser recovered
+both splits in 99.43% of pairs under balanced scoring. When the four
+adjacent-move totals also matched, it got both counts on 11,226/11,366
+pairs. Count distinct strings too. The 97,111 original pairs reused
+1,197 strings across two seeds. Three of 1,724 parses merged `BA BA AB`
+into `BAB AAB`. On substitutions Infer scored 99.77% versus 23.98%
+with random grouping and the same operations. Positions and widths
+were supplied.
+
 Compare against one cell with enough outputs. Local receptive fields helped on a wider conjunction task [C16].
 A recurrent ring failed to beat single cells on either tested task [C15]. On 16 clusters a single 16-output
 cell scored 0.952 versus 0.452 for three residual cells with four outputs each [C13].
@@ -1860,7 +1870,8 @@ The [reusable predictors plan](REUSABLE_PREDICTORS.md) sets the order and descri
    candidate first [C35]. Discovery passed under balanced and random sampling [C36] [C37].
    Separate late admission [C38] from poor retention. The grouping controls [C39] [C40] [C41]
    led to faster discovery with learned cuts [C42]. Hiding the fixed count [C43] and
-   varying it at matched lengths [C44] preserved standard transfer. Match letter totals next.
+   varying it at matched lengths [C44] preserved standard transfer. Matching move totals
+   [C45] confirmed sensitivity to order. Check how averaging across splits affects rare errors.
 
 ### Other open questions
 
@@ -1891,14 +1902,14 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-27 the toolbox links all **668 numbered reports**. The 123 recent records include replications,
+As of 2026-12-27 the toolbox links all **669 numbered reports**. The 124 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
 | Series | Reports | December 27 additions | Numbering |
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
-| Columns | 44 | [C17]–[C44] | Includes the earlier [C1]–[C16] baselines |
+| Columns | 45 | [C17]–[C45] | Includes the earlier [C1]–[C16] baselines |
 | LLM fundamentals | 106 | [F22]–[F105] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 484 | [V482]–[V485] | Skips 00048 |
 
@@ -1987,6 +1998,7 @@ Run `./research check` after editing.
 [C42]: column/00042-learned-cuts/README.md
 [C43]: column/00043-unknown-count/README.md
 [C44]: column/00044-variable-count/README.md
+[C45]: column/00045-matched-moves/README.md
 
 [F1]: llm-fundamentals/00001-karpathy-gpt-local/README.md
 [F2]: llm-fundamentals/00002-llama2c-shakespeare/README.md

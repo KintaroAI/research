@@ -12,18 +12,17 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-[C44](column/00044-variable-count/README.md) balanced five, six and
-seven groups at each length. Infer got 96.17% of counts right and
-solved 2,294/2,304 frozen substitutions versus 349 for random grouping.
-Both missed splits turned `BA BA AB` into `BAB AAB`. Letter totals
-alone could explain up to 338/384 frozen counts. Infer got 382.
+[C45](column/00045-matched-moves/README.md) froze C44 and matched
+unseen strings by A and B totals. Both splits were right in 99.43%
+of pairs under balanced scoring. The three errors in 1,724 decisions
+all repeated C44's merge of `BA BA AB` into `BAB AAB`.
 
-**Next proposal** · Freeze C44 and pair unseen strings with identical
-A and B totals but different counts. Check coverage for five versus
-six groups at length 14 and six versus seven at length 15. Score both
-members, cuts and substitutions. Start with `./research tool "action segmentation"`,
-[the code](column/dev/variable_count.py) and
-[the C44 viewer](/home/user/data/research/column/exp_00044/001_variable/comparison.html).
+**Next proposal** · With C44 frozen, score each count by its strongest
+split and compare with the current mean over splits. Check new errors
+by count on untouched strings separately from the five C44 and C45
+misses. Start with `./research tool "action segmentation"`,
+[the parser](column/dev/count_parser.py), [the comparison](column/dev/matched_moves.py)
+and [the C45 viewer](/home/user/data/research/column/exp_00045/001_matched/comparison.html).
 [Earlier admission
 with four slots](column/00038-limited-memory/README.md) and the
 [weaker-signal test](#3-learned-connections) remain open.
@@ -208,7 +207,9 @@ piece count. [C43](column/00043-unknown-count/README.md) retained
 perfect transfer after hiding that count despite many split errors.
 [C44](column/00044-variable-count/README.md) varied true counts and
 exposed residual errors when applying an operation within a parsed
-sequence. Match primitive move totals before adding a third round.
+sequence. [C45](column/00045-matched-moves/README.md) matched primitive
+move totals and confirmed sensitivity to order. Check the rule for
+combining scores across splits before adding a third round.
 
 Start with asymmetric tiles. Independently learn **A** to rotate a tile a quarter turn, **B** to reflect it
 and **C** to locate a marked feature. Freeze all three. Choose examples on which order changes the answer.

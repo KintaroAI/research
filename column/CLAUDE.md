@@ -1,6 +1,6 @@
 # Column
 
-Latest check (2026-12-27) · c/00044 · Complete. With five to seven groups equally common at each length, the parser got 96.17% of counts right versus 33.14% for random grouping. It solved 2,294/2,304 frozen substitutions versus 349 for random grouping and 2,304 with supplied counts.
+Latest check (2026-12-27) · c/00045 · Complete. With identical move totals and different order, the frozen parser split both strings correctly in 99.43% of matched pairs under balanced scoring. Three errors repeated the same merge.
 Self-organizing competitive categorization cell — a cortical minicolumn model.
 
 ## Repository Structure
@@ -19,7 +19,7 @@ make test               # legacy import smoke test only, see below
 ```
 
 The legacy `dev/Makefile` flattens its Python assertions into a comment.
-For C32 through C44 run `make test verify` in the experiment directory. The
+For C32 through C45 run `make test verify` in the experiment directory. The
 dedicated tests and archive checks run independently of the legacy recipe.
 
 ## Conventions

@@ -289,3 +289,16 @@ parser got 382/384 counts right versus a retrospective ceiling of 338
 for rules using only the totals of A and B. Revisit how much order helps
 on unfamiliar strings matched for both letter totals. The current
 substitution test still supplies the replacement position and width.
+[C45 matched those totals](#compare-orders-on-unseen-strings).
+
+## Compare orders on unseen strings
+
+**27 December 2026.** [C45](column/00045-matched-moves/README.md)
+found that matching A and B totals and even all four adjacent-move
+totals still let the frozen parser recover both counts in 11,226 of
+11,366 pairs. Keep the individual strings as the unit of evaluation
+and report partner reuse. Just three errors on one seed caused 1,032
+failed pairs in the full comparison. All three repeated the same merge
+as C44, where averaging over 20 possible six-group patterns favored
+five triples. Keep the current rule until a comparison on untouched
+strings can measure any new errors across counts.

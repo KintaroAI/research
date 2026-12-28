@@ -116,11 +116,14 @@ guessing six would get every count right on these streams.
 [C44](column/00044-variable-count/README.md) balanced five, six and seven
 groups within each raw length. Its frozen parser got 382/384 counts
 versus at most 338 using letter totals alone, even with hindsight.
-Both errors involved the same local split. Can the model distinguish
-unseen strings that match in both length and letter totals? Count
-eligible pairs before scoring. Test five versus six groups at length
-14 and six versus seven at length 15. Score both members, cuts and
-substitutions. Overlapping original spellings remain a separate question.
+[C45](column/00045-matched-moves/README.md) held move totals fixed and
+recovered both splits in 99.43% of pairs under balanced scoring. All
+three errors repeated C44's merge of `BA BA AB` into `BAB AAB`. Would
+choosing the strongest individual split for each count avoid this
+error at the cost of favoring counts with more possible splits? Freeze
+C44 and compare against averaging. Separate the five known mistakes
+from regressions on previously unused strings. Overlapping original
+spellings remain a separate question.
 
 [Recursive composition protocol](REUSABLE_PREDICTORS.md#4-recursive-composition)
 
