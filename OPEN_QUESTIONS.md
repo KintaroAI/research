@@ -159,10 +159,17 @@ increase in mean Brier was 0.000608 and its interval crossed the
 0.0005 tolerance. With each test family excluded, both ways of
 sharing met the average tolerance.
 
-Can earlier private choices guide later joint questions? Test one
-private choice every eight steps against eight at the end. Choose
-jointly from items neither has used. Count distinct requests and
-individual losses at 64 answers per learner.
+[C54](column/00054-cell-curiosity/README.md) moved the question
+to a stream of noisy fields and eight trainable cells. Spacing
+eight private choices helped on one seed and hurt on the other.
+Random practice beat shared and independent disagreement on joint
+Brier at both planned checkpoints on both seeds. The timing test
+on C53's original fixed pool remains open.
+
+Can random exploration prevent the cells from missing whole patterns?
+Compare 16 initial random steps with one random step every four.
+Use shared disagreement otherwise. Compare to Random and Shared
+and check frozen errors for the least practiced pattern.
 
 Transfer to new combinations of signs in word-count differences
 remains open.

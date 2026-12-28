@@ -1,6 +1,6 @@
 # column
 
-**Current · 2026-12-27** · [c/00053](00053-shared-questions/README.md) · Complete. With 64 answers per learner, independent selection gave the lowest full-pool error. Sharing 56 choices saved 10.2% of distinct requests but raised mean Brier by 0.000608, with the interval crossing the 0.0005 tolerance.
+**Current · 2026-12-27** · [c/00054](00054-cell-curiosity/README.md) · Complete. In two groups of competitive cells, random practice gave lower joint forecast error than either shared or independent disagreement on both seeds at 32 and 64 updates. One group trained on a pattern just once despite 61 opportunities.
 Self-organizing competitive categorization cell — a cortical minicolumn model.
 
 ## What
@@ -294,7 +294,7 @@ Pure CPU, PyTorch. ~5,000 steps/s for instantaneous and streaming.
 | [00051](00051-borrowed-curiosity/README.md) | Does a predictor benefit from choosing its own questions? | Complete · Two logged streams paired with independent outcomes, 32 shuffles each. At 64 questions pair Brier was 0.21212 and 0.22012 with own questions versus 0.21559 and 0.22213 after swapping. The schedules shared 83–84% of questions. |
 | [00052](00052-fresh-pairs/README.md) | How often does choosing one’s own questions help on fresh experience? | Complete · With 32 independent pairs and 32 shuffles each, mean Brier favored own questions at 32 and 64. At 64 it fell from 0.213915 to 0.211950. Excluding test families reduced the gain to 0.000619 and 19 of 64 learners benefited from borrowing. |
 | [00053](00053-shared-questions/README.md) | How much practice can two predictors choose together? | Complete · C52’s 32 pairs, 64 answers per learner. Mean Brier was 0.211950 independently, 0.212712 sharing all choices and 0.212557 sharing the first 56. Both ways of sharing met the tolerance only in the transfer test. |
-| [00054](00054-cell-curiosity/README.md) | Can disagreement guide practice in a network of learning cells? | Planned · Two local groups, 64 updates, two seeds and five ways of choosing examples. |
+| [00054](00054-cell-curiosity/README.md) | Can disagreement guide practice in a network of learning cells? | Complete · Eight learning cells, 64 steps, two seeds. At 64, random joint Brier was 0.55298 and 0.38773 versus 0.71168 and 0.50944 with shared selection. Spacing eight private choices had mixed effects. |
 
 ## Repository structure
 

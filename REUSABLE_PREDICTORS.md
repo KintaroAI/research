@@ -12,19 +12,19 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-[C53](column/00053-shared-questions/README.md) compared three
-selectors on C52's 32 pairs. Independent choice had the lowest
-full-pool Brier. Sharing the first 56 of 64 choices saved 10.2%
-of distinct requests but raised mean Brier by 0.000608. The interval
-crossed the 0.0005 tolerance. Both shared policies met the average
-tolerance when test families were excluded.
+[C54](column/00054-cell-curiosity/README.md) tested disagreement
+in two groups of four trainable cells. Random practice gave lower
+joint Brier than both Shared and Independent at 32 and 64 updates
+on both seeds. On seed 42 the right group under Shared trained once
+on a pattern available in 61 batches and recognized 3 of 994 cases.
+The result on timing eight private choices was mixed.
 
-**Next proposal** · Test one private choice every eighth step
-against eight at the end. Resume joint choices from items neither
-learner has used. At 64 private answers each, compare mean and
-individual error, remaining options and distinct requests. Start
-with `./research tool "shared questions"`, [the selectors](column/dev/shared_questions.py)
-and [the C53 viewer](/home/user/data/research/column/exp_00053/001_shared/comparison.html).
+**Next proposal** · Keep the C54 controls. Try 16 random steps at the
+start versus one random step every four, using shared disagreement
+otherwise. Measure the least practiced class and its frozen errors
+alongside joint Brier. Start with `./research tool "cell curiosity"`,
+[the network](column/dev/cell_curiosity.py) and
+[the C54 viewer](/home/user/data/research/column/exp_00054/001_cells/comparison.html).
 
 [Earlier admission
 with four slots](column/00038-limited-memory/README.md) and the
@@ -227,7 +227,9 @@ with full access. [C52](column/00052-fresh-pairs/README.md)
 replicated the average gain on fresh pairs, with a smaller gain
 on excluded families. [C53](column/00053-shared-questions/README.md)
 reduced distinct requests by sharing choices, at some cost to
-full-pool forecasts. Test private choices earlier in practice.
+full-pool forecasts. [C54](column/00054-cell-curiosity/README.md)
+found that disagreement among competitive cells could miss common
+patterns. Test random exploration before relying on learned attention.
 
 Start with asymmetric tiles. Independently learn **A** to rotate a tile a quarter turn, **B** to reflect it
 and **C** to locate a marked feature. Freeze all three. Choose examples on which order changes the answer.

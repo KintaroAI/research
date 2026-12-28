@@ -1,6 +1,6 @@
 # Column
 
-Latest check (2026-12-27) · c/00053 · Complete. With 64 answers per learner, independent selection gave the lowest full-pool error. Sharing 56 choices saved 10.2% of distinct requests but raised mean Brier by 0.000608, with the interval crossing the 0.0005 tolerance.
+Latest check (2026-12-27) · c/00054 · Complete. In two groups of competitive cells, random practice gave lower joint forecast error than either shared or independent disagreement on both seeds at 32 and 64 updates. One group trained on a pattern just once despite 61 opportunities.
 Self-organizing competitive categorization cell — a cortical minicolumn model.
 
 ## Repository Structure
@@ -19,7 +19,7 @@ make test               # legacy import smoke test only, see below
 ```
 
 The legacy `dev/Makefile` flattens its Python assertions into a comment.
-For C32 through C53 run `make test verify` in the experiment directory. The
+For C32 through C54 run `make test verify` in the experiment directory. The
 dedicated tests and archive checks run independently of the legacy recipe.
 
 ## Conventions

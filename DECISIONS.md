@@ -404,3 +404,16 @@ The mean Brier increase was 0.000608. Its interval crossed our
 choice as the baseline. Revisit sharing when acquiring new inputs
 is costly and test whether earlier private choices preserve quality.
 Report both individual losses and distinct requests.
+[C54 moved to learning cells](#retain-random-practice-for-learning-cells).
+
+## Retain random practice for learning cells
+
+**27 December 2026.** [C54](column/00054-cell-curiosity/README.md)
+moved disagreement from fixed explanations into eight competitive
+cells. Random practice beat both joint and independent disagreement
+on Brier for both seeds after 32 and 64 updates. With equal feedback
+one group received just one example of a pattern available in 61
+batches. All its prototypes were still active. Use random practice
+as the baseline here. Revisit selective practice if it preserves
+coverage and improves frozen network scores. The C53 comparison
+on fixed explanations remains a separate result.
