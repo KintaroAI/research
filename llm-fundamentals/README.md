@@ -304,7 +304,7 @@ pip install torch numpy
 | [00130-rare-passages](./00130-rare-passages/) | Planned | Compare alarm timing on rare arrivals without changing the learners. |
 | [00131-twice](./00131-twice/) | Planned | Train on gradual and abrupt changes after two unusually hard passages. |
 | [00132-first-gradual](./00132-first-gradual/) | Planned | Test Twice on a gradual first encounter with Shakespeare from two stories-only starts. |
-| [00134-partial-twice](./00134-partial-twice/) | Planned | Test smaller backups on a gradual first Shakespeare encounter after two hard passages. |
+| [00134-partial-twice](./00134-partial-twice/) | Under review | Both partial backups passed on both seeds. Interface beat full Twice on all 16 comparisons and saved 29.4% of training storage after splitting. Its lead narrowed on return. |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 
