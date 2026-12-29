@@ -1,5 +1,19 @@
 [
   {
+    "id": "search-speed",
+    "track": "integration",
+    "title": "Does causal tile sharing make prompt processing faster?",
+    "hypothesis": "will measure captured prompt processing with changing inputs and a matched native full reader.",
+    "test": "Compare matched BF16 CUDA graphs at 2048, 8192 and 32768 bytes including all hierarchy work.",
+    "prerequisite": "Check F180 and F157 identities, precision, targets, graph sensitivity and scoring.",
+    "stop": "Stop at setup failure or 15 minutes compute.",
+    "cost": "One frozen reader, four methods, three lengths and twelve rounds.",
+    "evidence": [
+      "F157",
+      "F180"
+    ]
+  },
+  {
     "id": "compact-clock",
     "track": "integration",
     "title": "Can compact Dense beat Cycle in the same training time?",

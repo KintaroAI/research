@@ -12,6 +12,9 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+**[F181](llm-fundamentals/tasks/00169-search-speed.md) planned.** Time resident prompts from 2K to 32K. Next,
+vary the budget of remote reads all the way to exact recovery.
+
 **December 29 · [F180](llm-fundamentals/00180-search-tiled/README.md) complete.**
 32-byte sharing passed the loss margin with eight summaries per
 skipped node. Search beat recency on one start. Full was faster.

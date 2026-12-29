@@ -1627,6 +1627,8 @@ search per 32 queries with eight means per rejected node cost
 recency on one of two starts. It took 2.17–2.40 times as long as
 Full even after a 16-fold improvement over the unshared reader.
 
+[F181] will measure captured prompt processing with changing inputs and a matched native full reader.
+
 [F145] **separate finding a digit from choosing by order.** When two
 remote digits differed, Dense chose the first 582 times and the second
 583 times in 1,344 conflicts. Both Dense pilots missed the 90% gate.
@@ -3636,7 +3638,7 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-29 the toolbox links all **820 numbered reports**. The 275 recent records include replications,
+As of 2026-12-29 the toolbox links all **821 numbered reports**. The 276 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
@@ -3644,7 +3646,7 @@ used open tests and left the closed exam sealed.
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
 | Columns | 121 | [C17]–[C121] | Includes the earlier [C1]–[C16] baselines |
-| LLM fundamentals | 181 | [F22]–[F180] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
+| LLM fundamentals | 182 | [F22]–[F181] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 484 | [V482]–[V485] | Skips 00048 |
 
 A link under *Related* points to a variant, baseline, diagnostic or implementation in the same family. Some earlier
@@ -3991,6 +3993,7 @@ Run `./research check` after editing.
 [F178]: llm-fundamentals/00178-attention-replay/README.md
 [F179]: llm-fundamentals/00179-attention-sharing/README.md
 [F180]: llm-fundamentals/00180-search-tiled/README.md
+[F181]: llm-fundamentals/00181-search-speed/README.md
 
 [V1]: visual-motor-agent/00001-pixel-agent-and-babbling/README.md
 [V2]: visual-motor-agent/00002-acting-without-reward/README.md

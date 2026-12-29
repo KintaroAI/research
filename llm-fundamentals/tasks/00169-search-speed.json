@@ -1,0 +1,69 @@
+{
+  "id": "search-speed",
+  "plan": "llm-fundamentals/tasks/00169-search-speed.md",
+  "plan_sha256": "ffa8311f1a26c3f0287f856d17443b2a5e65e5408038bca8f06da0fe59159c35",
+  "setup": "Compare matched BF16 CUDA graphs at 2048, 8192 and 32768 bytes including all hierarchy work.",
+  "claim": "Does causal tile sharing make prompt processing faster?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "identities",
+      "op": "==",
+      "limit": 0,
+      "min_count": 1,
+      "reason": "F180 evidence, F157 weights and corpus."
+    },
+    {
+      "metric": "errors",
+      "group": "targets",
+      "op": "==",
+      "limit": 0,
+      "min_count": 131072,
+      "reason": "All next-byte targets match."
+    }
+  ],
+  "control": [
+    {
+      "metric": "max",
+      "group": "full bpb",
+      "op": "<",
+      "limit": 1,
+      "min_count": 8192,
+      "reason": "Require competent BF16 weights."
+    },
+    {
+      "metric": "min",
+      "group": "change",
+      "op": ">",
+      "limit": 0.001,
+      "min_count": 12,
+      "reason": "The graph must use changed inputs."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "max",
+      "group": "graph",
+      "op": "<=",
+      "limit": 0.0001,
+      "min_count": 12,
+      "reason": "Match eager after changing inputs."
+    },
+    {
+      "metric": "max",
+      "group": "precision TV",
+      "op": "<",
+      "limit": 0.05,
+      "min_count": 4,
+      "reason": "Check mean distribution shift."
+    },
+    {
+      "metric": "max",
+      "group": "loss",
+      "op": "<=",
+      "limit": 0.0001,
+      "min_count": 4,
+      "reason": "Validate FP64 losses."
+    }
+  ]
+}
