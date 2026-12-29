@@ -1269,3 +1269,12 @@ repaired that failure on matched inputs. Use [lab prerequisites](LAB.md#before-s
 on each distribution before interpreting downstream changes.
 Recheck the actual checkpoint, groups and readout when any
 interface changes. A failed setup calls for a separate diagnosis.
+
+## Separate readable visual messages from learned wiring
+
+**28 December 2026.** [C113](column/00113-patch-logic/README.md)
+showed that two small cells can communicate enough for visual XOR.
+All controls with the correct endpoints eventually solved the task.
+Retain the linear sender as a baseline. Test changing the requested pair
+before adding planes. Reconsider a more complex sender if restricted
+or noisy inputs separate the two approaches.

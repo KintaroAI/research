@@ -14,17 +14,17 @@
     ]
   },
   {
-    "id": "patch-logic",
+    "id": "cue-endpoints",
     "track": "exploration",
-    "cost": "3090, small open images",
-    "title": "Compose tiny attention cells across overlapping image patches",
-    "hypothesis": "A shared patch reader can supply a second plane with enough information for a nonlinear decision.",
-    "test": "Score held-out logic on images, inspect the intermediate plane and break communication for a control.",
-    "prerequisite": "Test correct and corrupted inputs. Show the logical task cannot be solved from a single local cue.",
-    "stop": "Stop if a required cue is unavailable or if the control renders the task uninformative.",
+    "title": "Learn which visual messages to compare",
+    "cost": "small images, two seeds",
+    "hypothesis": "An observed cue can select two operands without wiring their identities into the readout.",
+    "test": "Repeat each image with multiple pair requests. Compare learned selection with oracle, fixed and shuffled wiring and a linear sender.",
+    "prerequisite": "Verify that each marker, the cue and the oracle answer survive. Balance the target within each cue. Withhold new combinations.",
+    "stop": "Reject a claimed routing gain if scrambling the cue leaves answers unchanged, or if a fixed readout performs equally well.",
     "evidence": [
-      "C109",
-      "C112"
+      "C113",
+      "C109"
     ]
   },
   {

@@ -1,6 +1,6 @@
 # Column
 
-Latest check (2026-12-28) · c/00112 · Complete. With the first 21 records, adaptive questions solved 207 of 228 requests versus 159 with fixed questions. Full memory solved 224. Only ten layouts triggered.
+Latest check (2026-12-28) · c/00113 · Complete. Two tiny attention cells solved all 7,680 held side comparisons per start. A linear sender with the same nonlinear reader also passed. Broken wiring scored half.
 Self-organizing competitive categorization cell — a cortical minicolumn model.
 
 ## Repository Structure
@@ -25,6 +25,11 @@ its assertions. The repaired fixtures create each run directory and test
 streaming separation with a sustained source as in [C12](00012-streaming-mode/README.md).
 The earlier rapidly changing stream with a long memory remains a
 [counterexample](00104-fixed-start/README.md).
+
+[C113](00113-patch-logic/README.md) uses a separate supervised PyTorch model.
+Run `make test verify view` in its experiment directory to check the archive
+on CPU and replay all marker flips. Fresh runs use the RTX 3090 and require
+setup and lab admission. The static shape task supplies the grouping.
 
 ## Conventions
 

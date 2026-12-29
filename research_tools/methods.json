@@ -1632,5 +1632,34 @@
       "context-dependent-command-adapter": "Verify that both positions preserve the same action before attributing a failure to its interpretation."
     },
     "next": "Whenever format or checkpoint changes, pass the true frames first. Then test a competent predictor and an explicit shortcut through the same measurement path."
+  },
+  "overlapping-patch-messages": {
+    "aliases": [
+      "patch logic",
+      "overlapping attention cells",
+      "tiny transformers",
+      "visual XOR",
+      "latent plane"
+    ],
+    "inputs": "40 × 40 noisy images, four striped markers, 16 × 16 patches at stride eight, two supplied groups per comparison and end-to-end side feedback.",
+    "outputs": "A 4 × 4 × 3 plane, side and diagonal logits, whole-image accuracy and incorrect-connection controls.",
+    "evidence": "C113 used 920 shared parameters and learned every held comparison on two starts. At 64 updates, contrast-initialized attention was perfect while random attention was at chance.",
+    "limits": "The offsets are new, but every marker assignment was seen. Endpoints are supplied. Only one logical relation is tested.",
+    "negative": {
+      "C113": "A linear sender also passed at 768 updates. Neither attention nor overlap was established as necessary. Replacing a missing operand gave exactly half."
+    },
+    "code": [
+      "column/dev/patch_logic.py:patches",
+      "column/dev/patch_logic.py:Cell",
+      "column/dev/patch_logic.py:Network",
+      "column/dev/patch_logic.py:oracle",
+      "column/dev/patch_logic.py:fit",
+      "column/dev/check_patch_logic.py:check_run",
+      "column/dev/patch_logic_view.py"
+    ],
+    "related": {
+      "composing-learned-binary-messages": "Check how far supplied routes can be replaced by learned use of earlier messages."
+    },
+    "next": "Use the same images with a cue selecting endpoints. Compare the learner with fixed, oracle and scrambled wiring."
   }
 }

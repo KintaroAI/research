@@ -24,7 +24,7 @@ The [December 27 summary](/home/user/data/research/2026-12-27/morning.html) and 
 
 ## Find a tool
 
-145 entries in 20 categories. Short links open the original reports. **S** means [sorting](thalamus-sorter/README.md),
+147 entries in 20 categories. Short links open the original reports. **S** means [sorting](thalamus-sorter/README.md),
 **C** means [columns](column/README.md), **F** means [LLM fundamentals](llm-fundamentals/README.md)
 and **V** means [visual motor](visual-motor-agent/README.md).
 For example, [V100] opens experiment `vm-00100`.
@@ -1305,6 +1305,21 @@ and recent. Matching the full result still needed the first
 30. Pay for the buffer even on tasks that never switch.
 [Try the memory slider](/home/user/data/research/column/exp_00112/001_recent_history/comparison.html).
 
+### Overlapping patch messages
+
+Use a shared cell to read each 16 × 16 patch, with eight pixels
+of overlap. Write three learned values at each of 4 × 4 locations.
+A second shared cell compares two supplied groups of these values.
+In [C113] the 467-parameter sender and 453-parameter receiver
+solved 7,680/7,680 held side comparisons and 3,840/3,840 new
+diagonals per start. Replacing the second endpoint scored half.
+Starting the queries with opposing contrast gave perfect answers
+at step 64 on both starts. Random starts caught up by 768. A linear
+sender with the same nonlinear reader also passed. The task supplies
+the routes and reuses every truth assignment. Test a variable
+cue before claiming learned wiring.
+[Inspect the plane](/home/user/data/research/column/exp_00113/001_patch_logic/comparison.html).
+
 [Back to the problem list](#find-a-tool)
 
 ## Transformer fundamentals
@@ -1327,6 +1342,11 @@ optimizer step. Try the expansion and contraction separately.
 
 Masking the expansion hurt in [F8]. With bandwidth 256 on the contraction alone, validation loss was 2.3269
 versus 2.3852 dense [F9]. Mask density alone tells us little about runtime. *Related* [F7]
+
+### Causal block summaries and crossed channels
+
+[F143] is under review. Compare packed channel projections and pooled
+history with dense attention, fixed groups, shuffled groups and local access.
 
 ### Local token mixing
 
@@ -3292,15 +3312,15 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-28 the toolbox links all **773 numbered reports**. The 228 recent records include replications,
+As of 2026-12-28 the toolbox links all **775 numbered reports**. The 230 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
 | Series | Reports | December 27–28 additions | Numbering |
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
-| Columns | 112 | [C17]–[C112] | Includes the earlier [C1]–[C16] baselines |
-| LLM fundamentals | 143 | [F22]–[F142] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
+| Columns | 113 | [C17]–[C113] | Includes the earlier [C1]–[C16] baselines |
+| LLM fundamentals | 144 | [F22]–[F143] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 484 | [V482]–[V485] | Skips 00048 |
 
 A link under *Related* points to a variant, baseline, diagnostic or implementation in the same family. Some earlier
@@ -3456,6 +3476,7 @@ Run `./research check` after editing.
 [C110]: column/00110-request-examples/README.md
 [C111]: column/00111-request-input/README.md
 [C112]: column/00112-recent-history/README.md
+[C113]: column/00113-patch-logic/README.md
 
 [F1]: llm-fundamentals/00001-karpathy-gpt-local/README.md
 [F2]: llm-fundamentals/00002-llama2c-shakespeare/README.md
@@ -3600,6 +3621,7 @@ Run `./research check` after editing.
 [F140]: llm-fundamentals/00140-second-chance/README.md
 [F141]: llm-fundamentals/00141-reopen/README.md
 [F142]: llm-fundamentals/00142-reentry/README.md
+[F143]: llm-fundamentals/00143-crossed/README.md
 
 [V1]: visual-motor-agent/00001-pixel-agent-and-babbling/README.md
 [V2]: visual-motor-agent/00002-acting-without-reward/README.md

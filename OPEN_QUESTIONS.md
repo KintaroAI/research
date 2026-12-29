@@ -576,3 +576,11 @@ familiar games still missed all 72 vertical forced detours. First identify a ski
 actually acquired and later lost. At equal total teaching strength, compare one slow teacher with two
 and test the student alone on old skills and a new rule.
 [When to revisit teacher timescales](DECISIONS.md#defer-additional-teacher-timescales)
+
+## Can a second plane choose its own endpoints?
+
+**Open · 28 December 2026.** [C113](column/00113-patch-logic/README.md)
+solved every held comparison with supplied connections. A linear patch
+sender also worked. Can a visual cue select the right pair when the same
+image requires different answers? Withhold new pairings and shuffle
+requests without changing their frequency.

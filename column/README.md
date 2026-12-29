@@ -1,13 +1,15 @@
 # column
 
-**Current · 2026-12-28** · [c/00113](00113-patch-logic/README.md) · Planned. Test whether two planes of tiny attention cells can compare distant markers.
+**Current · 2026-12-28** · [c/00113](00113-patch-logic/README.md) · Complete. Two tiny attention cells compared distant stripes without errors on both held sets. A linear patch map with the same nonlinear reader also passed. Broken wiring scored half.
 Self-organizing competitive categorization cell — a cortical minicolumn model.
 
 ## What
 
 A small unsupervised module that maps a low-dimensional input to a probability
 output with one dominant winner, learning online from the input stream using
-local Hebbian update rules. No backpropagation.
+local Hebbian update rules. The original cell learns without backpropagation.
+[C113](00113-patch-logic/README.md) tests a separate supervised pair of tiny
+attention cells with backpropagation from image comparisons.
 
 ## Setup
 
@@ -15,7 +17,7 @@ local Hebbian update rules. No backpropagation.
 cd dev/
 make setup              # creates venv, installs numpy + torch
 source venv/bin/activate
-make test               # 27 tests
+make test               # 30 tests
 ```
 
 ## Usage
@@ -353,7 +355,7 @@ Pure CPU, PyTorch. ~5,000 steps/s for instantaneous and streaming.
 | [00110](00110-request-examples/README.md) | Can a few chosen examples resolve hidden wiring ties? | Complete · Held errors fell from 18,853 to 6,052. Guard kept all 8,971 exact solutions but missed 220 more answers. Relearning with chosen examples sometimes won. |
 | [00111](00111-request-input/README.md) | When should a reader ask for raw inputs? | Complete · Cost-matched blind requests averaged 3,337.79 errors. Four impossible tasks escaped detection. The 84 requests needed a history buffer even on tasks that never asked. |
 | [00112](00112-recent-history/README.md) | How much raw history must survive a delayed request? | Complete · Adaptive questions needed 21 initial or 22 recent records to recover 90% of the full benefit in all three groups. Fixed questions needed 30 either way. |
-| [00113](00113-patch-logic/README.md) | Can tiny attention cells pass a visual distinction to another plane? | Planned · Compare markers through overlapping 16 × 16 patches. |
+| [00113](00113-patch-logic/README.md) | Can tiny attention cells pass a visual distinction to another plane? | Complete · At 768 updates, both starts with contrast, random or linear senders got all 7,680 held side decisions and 3,840 diagonal decisions right. Contrast got all sides by 64. Replacing the second marker gave 50%. |
 
 ## Repository structure
 

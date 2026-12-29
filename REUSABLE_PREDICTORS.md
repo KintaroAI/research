@@ -14,11 +14,15 @@ do this without task names, announced switches or a human specifying how to divi
 
 [December 28 interactive guide](/home/user/data/research/2026-12-28/morning.html) · [All 90 reports, plans and demos](/home/user/data/research/2026-12-28/reports.html) · [Offline ZIP](/home/user/data/research/2026-12-28.zip)
 
-**Active study · 28 December, 23:32 Chicago.** Until 05:32 on 29 December at most,
-test subquadratic text processing on the 4090 and overlapping tiny attention cells on
-the 3090. See `./lab queue sparse-text` and `./lab queue patch-logic`. Check the actual
-input path, matched costs and broken controls before claims. The earlier long-term
-priority below remains queued.
+**Text study under review.** Verify and publish [F143](llm-fundamentals/00143-crossed/README.md).
+The two-seed checkpoints, speed samples and independent checks are in the
+exp_00143 data folder. Keep the closed exam sealed.
+
+**Image result.** [C113](column/00113-patch-logic/README.md)
+solved all visual XOR comparisons with 920 shared parameters and supplied
+wiring. Breaking one connection dropped accuracy to half. A linear sender
+also passed. Next, let a visual cue choose the two endpoints on otherwise
+identical images. [Inspect the latent plane](/home/user/data/research/column/exp_00113/001_patch_logic/comparison.html).
 
 **Current result.** [F142](llm-fundamentals/00142-reentry/README.md)
 kept [F141](llm-fundamentals/00141-reopen/README.md)'s routes,
