@@ -1479,7 +1479,11 @@ exceeded our per-byte tolerance.
 ran 1.00×, 1.50×, 1.99× and 2.66× as fast as Dense at 2k, 8k, 16k
 and 32k respectively. Grouping channels increased time with both
 types of attention. Measure the whole update including optimizer.
-[F160] will test whether removing old summaries hurts more than replacing them with unrelated content.
+[F160] swapped all older summaries with disjoint passages at the
+same offsets. At 8k the wrong story cost 0.002514 and 0.000031
+bits/byte versus 0.010359 and 0.000352 for zeros. Neither start
+showed a matching effect above 0.005. A nonempty unrelated slot
+can recover most of the erasure loss. Use both controls.
 [F161] will train Tree at 8,192 if measured cost leaves time for a complete comparison.
 [F162] will test a fixed number of exact positions in each older range using frozen Dense.
 

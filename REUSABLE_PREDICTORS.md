@@ -29,13 +29,14 @@ a qualified full-attention control and timing before scaling.
 1.42× Cross throughput on a 3090 at 8,192. Only one start met
 the final quality threshold. Use the new FP64 audit.
 
-**In flight.** Check the
-[F160](llm-fundamentals/tasks/00148-summary-content.md) summary swaps.
-[F161](llm-fundamentals/tasks/00149-tree-long.md) started on the 4090
-at 11:08 UTC. See `./lab status tree161` and
-`/tmp/loglm-4aJuAh/161/main.log`. The second fit needs a 10% time
-reserve before 11:49 UTC. Compare quality across matched data and use
-F159 for speed. Keep the closed exam sealed. After F160, try
+[F160](llm-fundamentals/00160-summary-content/README.md) recovered
+76–91% of the 8k Cross erasure penalty with unrelated summaries.
+
+**In flight.** [F161](llm-fundamentals/tasks/00149-tree-long.md)
+first Tree fit finished at 0.70786 bits/byte, pending audit. Second
+started at 11:27 UTC. Check `./lab status tree161` and
+`/tmp/loglm-4aJuAh/161/main.log`. Compare quality across matched
+data and use F159 for speed. Keep the closed exam sealed. Check
 [F162](llm-fundamentals/tasks/00150-name-landmarks.md) on the 3090.
 It tests exact older positions around capitals on frozen Dense.
 

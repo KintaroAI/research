@@ -738,3 +738,10 @@ of that survives incremental cache maintenance and sampling?
 gave Cross a six-minute lead despite a deficit after 100k steps.
 Would it keep the lead if both models annealed to their endpoint
 within the same fixed number of minutes?
+
+## What survives in compressed keys and values?
+
+**29 December 2026.** [F160](llm-fundamentals/00160-summary-content/README.md)
+recovered most of the erasure cost with unrelated summaries.
+Does keeping keys fixed and replacing values alone recover as
+much, even at opportunities to copy one identifiable fact?

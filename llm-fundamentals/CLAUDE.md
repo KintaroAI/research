@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-29) · F00157 · Cross trained 1.42× as fast at 8k. The final quality gap cleared the limit on only one start. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-29) · F00160 · Cross lost 0.00251 and 0.00003 bits per byte with unrelated summaries at 8k. Removing summaries exaggerated the apparent dependence. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 
@@ -64,6 +64,10 @@ the target count. Use the real fits to judge quality.
 target. The original class-strided FP32 audit failed a per-byte
 precision check. The replacement checks the training layout and
 independent FP64 losses against the original thresholds.
+
+[F160](00160-summary-content/README.md) changes only older summaries
+on frozen Cross. Use the aligned donor and erasure controls together.
+The first start inspired the test.
 
 ## Build & Test Commands
 

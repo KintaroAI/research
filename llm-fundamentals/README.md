@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-29)** · 163 experiments listed. [F00157](00157-story-normalized-long/README.md). Cross trained 1.42× as fast at 8k. The final quality gap cleared the limit on only one start.
+**State (2026-12-29)** · 163 experiments listed. [F00160](00160-summary-content/README.md). Cross lost 0.00251 and 0.00003 bits per byte with unrelated summaries at 8k. Removing summaries exaggerated the apparent dependence.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -332,7 +332,7 @@ pip install torch numpy
 | [00157-story-normalized-long](./00157-story-normalized-long/) | Negative | Cross trained 1.42× as fast at 8,192 and led at six minutes, but finished 0.08444 and 0.04931 bits per byte behind Dense. Only one pair cleared the final quality limit. |
 | [00158-normalized-name](./00158-normalized-name/) | Negative | At 640+ intervening bytes, Tree and Cross followed both names in 0/128 on each start. Dense scored 52 and 63, Exact 41 and 44. Neither full reader reached the 64-case threshold. |
 | [00159-normalized-cost](./00159-normalized-cost/) | Complete | In four matched 4090 rounds Tree ran 1.501–1.504× as fast as Dense at 8,192. Halving parameters by grouping channels slowed both readers. |
-| [00160-summary-content](./00160-summary-content/) | Planned | Replace remote summaries with the same positions in a separate stream. Test whether content matters. |
+| [00160-summary-content](./00160-summary-content/) | Inconclusive | Substituting another passage recovered 76% and 91% of the 8k Cross erasure cost. Both matching penalties fell below 0.005 bits per byte. |
 | [00161-tree-long](./00161-tree-long/) | Planned | Train full channel projections with pooled history at 8,192 bytes after the F156 control won twice. |
 | [00162-name-landmarks](./00162-name-landmarks/) | Planned | Compare exact bytes at capitals with a random sample in two frozen full readers. |
 

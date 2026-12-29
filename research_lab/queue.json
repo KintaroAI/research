@@ -44,21 +44,6 @@
     ]
   },
   {
-    "id": "summary-content",
-    "track": "main",
-    "title": "Does Cross benefit from matching the older text?",
-    "hypothesis": "Unrelated real summaries at the same positions are worse than the correct content at 8,192 bytes.",
-    "test": "Compare intact, erased and disjoint donor history on the same native inputs across both readers and lengths.",
-    "prerequisite": "Both F156 and F157 verified stable primaries. Independently check donor timing, assignment, causal copies and numerical agreement.",
-    "stop": "No content claim from erasure alone. Require both starts and paired uncertainty checks. Stop if archivals or identities cannot be reproduced.",
-    "cost": "3090 after F157, eight minutes of frozen measurements",
-    "evidence": [
-      "F156",
-      "F157",
-      "F155"
-    ]
-  },
-  {
     "id": "selector-recurrence",
     "track": "integration",
     "title": "Can visual mappings recur under noisy feedback?",

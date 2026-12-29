@@ -1458,3 +1458,10 @@ compare the training layout to an independent FP64 calculation for
 every target, and log the strided error separately. Apply the same
 independent readout to F161. Keep equal exposure, time and quality
 as separate comparisons.
+
+## Keep erasure and unrelated replacements together
+
+**29 December 2026.** [F160](llm-fundamentals/00160-summary-content/README.md)
+found that zeroing summaries cost more than replacing them with a
+different story on every start. Measure the matching effect explicitly
+and reserve claims about facts for a paired intervention.
