@@ -1,0 +1,85 @@
+{
+  "id": "story-depth",
+  "plan": "llm-fundamentals/tasks/00134-story-depth.md",
+  "plan_sha256": "1eb93e84db15be139be4f65d0eca254b999ead894dd04c4117b5a5524d226498",
+  "setup": "TinyStories documents, 8 \u00d7 2048, CUDA graph BF16 on 4090, six F143 reader variants.",
+  "claim": "Is an equal-exposure story comparison valid with graph updates on actual inputs?",
+  "input": [
+    {
+      "metric": "split overlap",
+      "group": "documents and target rows",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4352,
+      "reason": "Exact repeats invalidate held performance."
+    },
+    {
+      "metric": "byte errors",
+      "group": "inputs and shifts",
+      "op": "==",
+      "limit": 0,
+      "min_count": 1638400000,
+      "reason": "Check the byte alignment and available targets."
+    }
+  ],
+  "control": [
+    {
+      "metric": "accuracy",
+      "group": "oracle",
+      "op": "==",
+      "limit": 1,
+      "min_count": 8388608,
+      "reason": "Correct byte logits survive scoring."
+    },
+    {
+      "metric": "accuracy",
+      "group": "rotated",
+      "op": "==",
+      "limit": 0,
+      "min_count": 8388608,
+      "reason": "The score must detect a wrong byte."
+    },
+    {
+      "metric": "bits",
+      "group": "bigram",
+      "op": "<",
+      "limit": 5,
+      "min_count": 8388608,
+      "reason": "Check learnable data."
+    },
+    {
+      "metric": "error",
+      "group": "eight uniform bits",
+      "op": "<=",
+      "limit": 1e-05,
+      "min_count": 8388608,
+      "reason": "Validate log base and denominator."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "future edit",
+      "group": "causal",
+      "op": "<=",
+      "limit": 1e-05,
+      "min_count": 18,
+      "reason": "No access to targets through later bytes."
+    },
+    {
+      "metric": "relative",
+      "group": "displacement",
+      "op": "<=",
+      "limit": 0.02,
+      "min_count": 6,
+      "reason": "Validate graph vs eager at actual learning rates."
+    },
+    {
+      "metric": "errors",
+      "group": "optimizer and data",
+      "op": "==",
+      "limit": 0,
+      "min_count": 48,
+      "reason": "Verify matched updates and inputs."
+    }
+  ]
+}
