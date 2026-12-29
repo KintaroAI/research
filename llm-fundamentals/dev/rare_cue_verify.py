@@ -171,7 +171,8 @@ def audit_pilot(folder, setup):
             if not passed(groups):
                 break
         require(attempt['passed'] == passed(groups), 'pilot decision')
-    require(setup['passed'] and setup['pilot'] == seed, 'unqualified setup')
+    require(setup['pilot'] == seed, 'inconsistent selected pilot')
+    print('Dense gate:', 'passed' if setup['passed'] else 'blocked, do not run the comparison')
 
 
 def audit_main(folder, setup):
@@ -221,6 +222,7 @@ def main():
         if args.pilot:
             audit_pilot(args.folder, setup)
         else:
+            require(setup['passed'], 'Dense gate blocked the comparison')
             audit_main(args.folder, setup)
     print('Checkpoint audit passed.')
 

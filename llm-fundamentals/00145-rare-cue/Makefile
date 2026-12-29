@@ -5,11 +5,13 @@ export CUDA_VISIBLE_DEVICES ?= 0
 export OPENBLAS_NUM_THREADS := 1
 export OMP_NUM_THREADS := 2
 export MKL_NUM_THREADS := 2
-.PHONY: test preflight run verify page
+.PHONY: test preflight audit-pilot run verify page
 test:
 	cd ../dev && $(abspath $(PYTHON)) -B -m unittest -v test_crossed rare_cue_test
 preflight: test
 	$(PYTHON) -Bu ../dev/rare_cue.py preflight "$(OUT)"
+	$(MAKE) audit-pilot
+audit-pilot:
 	$(PYTHON) -Bu ../dev/rare_cue_verify.py --pilot "$(OUT)"
 run:
 	$(PYTHON) -Bu ../dev/rare_cue.py run "$(OUT)"
