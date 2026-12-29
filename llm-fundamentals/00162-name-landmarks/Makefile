@@ -19,3 +19,7 @@ run:
 	$(PYTHON) -Bu ../dev/name_landmarks.py run $(ARGS)
 verify:
 	$(PYTHON) -Bu ../dev/name_landmarks.py verify $(ARGS)
+
+.PHONY: page
+page:
+	CUDA_VISIBLE_DEVICES="" $(PYTHON) -B ../dev/landmark_page.py "$(OUT)" "$(F158)"

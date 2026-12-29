@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>F162 · Which bytes keep a name alive?</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#132f31;--muted:#4b6263;--rule:#d6dfd9;--teal:#116455;--pale:#e4f3eb;
+--sand:#ffdc93;--navy:#213d5d;--rust:#883918;--paper:#fffefa}
+body{margin:0;background:#f2f4ee;color:var(--ink);font:16px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1130px;margin:auto;padding:30px 20px 52px}
+h1,h2,h3,p{margin:0}h1{font:500 clamp(32px,4.7vw,54px)/1.08 Georgia,serif;letter-spacing:-.03em;margin:9px 0}
+h2{font-size:21px;letter-spacing:-.02em}h3{font-size:16px}
+header p{max-width:82ch;color:var(--muted)}
+.tag{font-size:12px;letter-spacing:.12em;font-weight:730;text-transform:uppercase;color:var(--teal)}
+section,details{margin-top:17px;background:var(--paper);border:1px solid var(--rule);border-radius:15px;padding:20px}
+.row,.controls,.switch{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.row{justify-content:space-between}.switch{gap:4px}.controls{gap:16px}
+label{font-size:14px;font-weight:590;max-width:100%}
+button,select{font:inherit;cursor:pointer;max-width:100%;background:white;border:1px solid #9fb0ac;border-radius:7px;
+padding:8px 11px;color:inherit;font-size:14px;font-weight:570;min-height:40px}
+button:hover,select:hover{border-color:var(--teal);box-shadow:0 0 0 1px var(--teal)}
+button[aria-pressed=true]{color:white;background:var(--teal);border-color:var(--teal)}
+button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #395ac7;outline-offset:2px}
+select{margin-left:4px}input[type=checkbox]{width:16px;height:16px;accent-color:var(--teal);vertical-align:-3px}
+.meta,small,th{color:var(--muted);font-size:14px}.meta{line-height:1.45}
+.dashboard,.pair{display:grid;grid-template-columns:1.65fr 1fr;gap:18px;margin:16px 0 12px}
+.dashboard{align-items:center}.pair{grid-template-columns:1.45fr 1fr}
+.dashboard>*,.pair>*{min-width:0}aside{background:#eef4ee;padding:15px 18px;border-radius:10px}
+#lift{font-size:32px;line-height:1.3;letter-spacing:-.04em;font-weight:645;color:var(--teal)}
+aside p+p{margin-top:6px}
+table{width:100%;border-collapse:collapse}td,th{text-align:right;padding:8px 9px;line-height:1.3;border-bottom:1px solid var(--rule)}
+td:first-child,th:first-child{text-align:left}th{font-weight:600}tbody tr:last-child td{border-bottom:0}
+.active{background:var(--pale)}.score{width:30%}.bar{height:5px;background:#d6e1dc;border-radius:4px;margin-top:4px}
+.bar i{display:block;height:100%;background:#408276;border-radius:inherit}
+.act{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 12px}.act button{flex:1}
+#cue{font-weight:660;color:var(--ink)}#case{width:202px;margin:0}
+#variants{margin-top:8px}#variants button{flex:1}
+.reading{background:#f8f8f2;border:1px solid var(--rule);border-radius:10px;padding:14px 16px;align-self:start}
+.legend{display:flex;align-items:center;gap:8px 16px;flex-wrap:wrap;color:var(--muted);font-size:13px}
+.dot{display:inline-block;width:13px;height:13px;border-radius:3px;vertical-align:-2px;margin-right:5px}
+#story{margin:10px 0 12px;font:16px/1.8 ui-monospace,Consolas,monospace;white-space:break-spaces;overflow-wrap:anywhere;
+overflow-y:auto;max-height:340px;letter-spacing:.005em}
+#story span[data-i]{cursor:help}#story span[data-i]:hover{outline:1px solid #052b30}
+#story:not(.show) .hidden{word-break:break-all}
+#jump button{padding:2px 0;min-height:28px;color:var(--teal);text-decoration:underline;
+text-underline-offset:3px;background:none;border:0;box-shadow:none}
+.recent{background:#d3ecdf;color:#103e34}.older{background:var(--sand);color:#552d10}
+.hidden{color:#798182;background:#e6e9e6}.show .hidden{color:#616c6d}
+.box{border:2px solid var(--navy);border-radius:3px;font-weight:750;white-space:nowrap}
+.query{padding:1px 5px;background:var(--navy);color:white;border-radius:4px}
+#byte{min-height:2.9em;margin-top:5px}
+#picks td,#picks th{text-align:center;padding:9px 4px}
+#picks :is(td,th):first-child{text-align:left}
+#picks small{display:block;font-size:13px}.shown{background:#dfeee5;box-shadow:inset 0 -2px var(--teal)}
+#picks td b{font-weight:650}.hit{color:var(--teal)}.miss{color:var(--rust)}
+#odds{font-size:15px;font-weight:550;margin:12px 0 6px}
+#cases{padding-top:14px;margin-top:16px;border-top:1px solid var(--rule)}
+#note{margin-bottom:8px}.scroll{overflow-x:auto}.scroll table{min-width:525px}
+summary{cursor:pointer;font-weight:650}details p{margin:12px 0}
+@media(max-width:850px){
+.dashboard,.pair{grid-template-columns:1fr;gap:10px}
+#byte{min-height:1.5em}
+}
+@media(max-width:560px){
+main{padding:19px 9px 38px}section,details{padding:13px 11px}body{font-size:15px}
+.controls{gap:8px}.meta,small,th{font-size:13px}button,select{padding:7px 8px}
+td,th{padding:8px 4px}#results{font-size:14px}#results th{font-size:12px}
+#case{width:175px}#nav{width:100%;justify-content:space-between}#nav select{flex:1}
+.reading{padding:11px}#story{font-size:15px;max-height:275px}.act{gap:4px}.act button{padding:6px 4px;font-size:13px}
+}
+</style></head>
+<body><main>
+<header>
+<div class="tag">F162 &nbsp; / &nbsp; TinyStories &nbsp; · &nbsp; Frozen Dense</div>
+<h1>Which bytes keep a name alive?</h1>
+<p>Change one name early in a story. At its next mention, does the reader follow the change?
+Compare four ways to read the past with the same trained Transformer.</p>
+</header>
+<section>
+<div class="row"><h2>Both names correct</h2>
+<div class="controls">
+<label>Gap in bytes <select id="group"></select></label>
+<label>Training seed <select id="seed"><option>1461</option><option>1462</option></select></label>
+</div></div>
+<div class="dashboard">
+<table id="results">
+<thead><tr><th>Access</th><th class="score">Pairs passed</th><th>Whole name<br>in view</th><th>Balanced<br>accuracy</th></tr></thead>
+<tbody id="counts"></tbody></table>
+<aside><div class="tag">Capitals vs Random</div>
+<p id="lift"></p><p class="meta" id="range"></p><p id="decision" class="meta"></p></aside>
+</div>
+<p class="meta">“Whole name in view” counts stories where every byte of the earlier name is directly accessible at the first prediction.
+Passing requires choosing correctly in both versions. Balanced accuracy counts
+each version separately and gives half credit for ties. Always choosing one name earns 50% and passes zero pairs.</p>
+</section>
+<section>
+<div class="row"><h2>Inspect a story</h2>
+<div class="switch" id="nav">
+<button id="prev" aria-label="Previous story">←</button>
+<select id="case" aria-label="Story within this gap"></select>
+<button id="next" aria-label="Next story">→</button>
+</div></div>
+<div class="pair">
+<div>
+<h3>Direct access at the first prediction</h3>
+<div class="act" id="modes" role="group" aria-label="Access pattern"></div>
+<div class="reading">
+<div class="legend">
+<span><i class="dot recent"></i>Local</span><span><i class="dot older"></i>Visible earlier</span>
+<span><i class="dot hidden"></i>Masked</span><span><i class="dot box"></i>First name</span>
+</div>
+<div id="story" tabindex="0" role="region" aria-label="Story prefix with visible and masked bytes"></div>
+<div class="row">
+<span class="meta" id="cue"></span><label><input type="checkbox" id="show"> Reveal masked text</label>
+</div>
+<div id="jump" hidden><button id="toName">Jump to first name</button> &nbsp; <button id="toEnd">Jump to prediction</button></div>
+<div id="byte" class="meta"></div>
+</div>
+</div>
+<div>
+<h3>Which name does the reader choose?</h3>
+<div id="variants" class="switch" role="group" aria-label="Earlier name">
+<button id="original"></button><button id="changed"></button>
+</div>
+<table id="picks"><thead><tr><th>Access</th><th id="first"></th><th id="second"></th><th>Pair</th></tr></thead>
+<tbody id="predictions"></tbody></table>
+<p id="odds"></p>
+<p class="meta">Percentages compare only these two names. They use the probability of the complete name,
+one byte at a time. A slight preference can round to 50%.</p>
+</div>
+</div>
+<p class="meta" id="note"></p>
+<p class="meta">The map shows which keys the query just before the name can read directly. A visible key can carry
+information from earlier layers. Subsequent bytes of the candidate use later queries. Revealing hidden text changes
+only this display.</p>
+<p id="cases" class="meta"></p>
+</section>
+<details><summary>Selection rules, validation loss and timing</summary>
+<p>Each block holds 128 bytes. All four patterns allow the current prefix of its block and the previous block.
+Full adds every earlier position. Local stops there. Random and Capitals keep the highest 16 priorities
+in each older range of one, two, four or eight blocks, clipping the oldest range at the start.</p>
+<p>Random uses a fixed shuffled order of positions. Capitals promotes every ASCII capital and its three following
+bytes above the rest, retaining the random order within each priority group. The two versions keep identical positions.
+The map shows available keys. Attention weights on those keys can vary.</p>
+<p class="meta" id="validation"></p>
+<div class="scroll"><table><thead><tr><th>Access</th><th>Bits / byte</th><th>Change</th><th>Byte accuracy</th><th>Forward ms</th></tr></thead>
+<tbody id="cost"></tbody></table></div>
+<p class="meta">Timings cover a batch of eight 2,048-byte sequences including selection on one RTX 3090.
+An increase over 0.05 bits per byte is flagged. Training speed and writing quality require separate tests.</p>
+<p>The exploratory test uses the 256–511 group, chosen after looking at earlier results.
+On both training seeds, Capitals must beat Random by at least 10 percentage points with a positive lower
+95% bound, retain at least 75% of Full’s passed count and beat Local. Intervals resample stories 5,000 times
+with the weights fixed. Each distance group contains different stories.</p>
+<p class="meta">These weights were trained with full attention. The test measures whether changing direct
+access preserves an existing skill. Learning with sparse attention from scratch remains open.</p>
+</details>
+</main>
+<script>
+'use strict';
+const data=@@DATA@@;
+const el=id=>document.getElementById(id);
+const text=(id,s)=>el(id).textContent=s;
+const pct=x=>(x*100).toFixed(1)+'%';
+const signed=(x,n=1)=>(x>0?'+':'')+x.toFixed(n);
+const add=(parent,tag,content,cls='')=>{
+ const node=document.createElement(tag);node.className=cls;node.textContent=content;parent.append(node);return node;
+};
+let arm='Capitals',swap=false;
+const active=()=> 'Dense-'+el('seed').value;
+const group=()=>Number(el('group').value);
+const current=()=>128*group()+Number(el('case').value);
+function overview(){
+ const g=group(),key=active(),p=data.pairs[key][g];
+ el('counts').replaceChildren();el('cost').replaceChildren();
+ for(const a of data.arms){
+  const f=data.fits[key][a],s=f.stats[g],cls=a===arm?'active':'';
+  const line=add(el('counts'),'tr','',cls);
+  add(line,'td',a);const cell=add(line,'td',s.both+' / 128');
+  add(add(cell,'div','','bar'),'i','').style.width=pct(s.both/128);
+  add(line,'td',data.coverage[a][g]+' / 128');add(line,'td',pct(s.accuracy));
+  const cost=add(el('cost'),'tr','',cls);
+  for(const v of [a,f.bpb.toFixed(4),signed(f.cost,4)+(f.loss_flag?' ⚑':''),pct(f.accuracy),f.median_ms.toFixed(2)])add(cost,'td',v);
+ }
+ text('lift',signed(100*p.gain)+' points');
+ text('range','95% interval from '+p.ci95.map(x=>(100*x).toFixed(1)).join(' to ')+' percentage points for this gap.');
+ const verdict={pass:'passed on both seeds',miss:'missed on both seeds',mixed:'passed on one seed'}[data.verdict];
+ text('decision',(g===2?'This is the primary gap. ':'This gap is descriptive. ')+'The 256–511 test '+verdict+'.');
+ text('validation','Seed '+el('seed').value+' on 524,288 validation bytes. Lower loss is better.');
+}
+function story(row,early){
+ const raw=new TextEncoder().encode(row.before+row.pair[early]+row.between);
+ const extra=new Set(row.extra[arm]||[]);
+ const category=i=>i>=row.local?'recent':arm==='Full'||extra.has(i)?'older':'hidden';
+ const name=row.pair[early],stop=row.first+name.length;
+ const parent=el('story'), top=parent.scrollTop;parent.replaceChildren();
+ parent.classList.toggle('show',el('show').checked);
+ let box,covered=0;
+ for(let i=0;i<raw.length;i++){
+  if(i===row.first)box=add(parent,'span','','box');
+  const cue=i>=row.first&&i<stop,cls=category(i),v=raw[i];
+  if(cue&&cls!=='hidden')covered++;
+  const glyph=v===10?'↵':v>=32&&v<127?String.fromCharCode(v):'['+v.toString(16).padStart(2,'0')+']';
+  const s=add(cue?box:parent,'span',cls==='hidden'&&!el('show').checked?'·':glyph,cls);
+  s.dataset.i=i;
+ }
+ add(parent,'b',' ? ','query');
+ parent.scrollTop=top;
+ el('jump').hidden=parent.scrollHeight<=parent.clientHeight;
+ const title={hidden:'masked',older:'earlier position',recent:'local position'};
+ function inspect(event){
+  const i=Number(event.target.dataset.i);
+  if(!Number.isInteger(i))return;
+  const bonus=raw.slice(Math.max(0,i-3),i+1).some(v=>v>=65&&v<=90);
+  text('byte','Byte '+i+' · block '+Math.floor(i/128)+' · '+title[category(i)]+(bonus?' · promoted by Capitals':''));
+ }
+ parent.onpointerover=parent.onclick=inspect;
+ text('byte','Hover or tap a byte for its offset and priority. Non-ASCII bytes appear in hex.');
+ text('cue',covered+' / '+name.length+' name bytes directly visible');
+ const older=arm==='Full'?row.local:extra.size;
+ const rule={Full:'All earlier keys are available.',Local:'Only the current and previous blocks are available.',
+  Random:'Each older range supplies 16 positions in a fixed random order.',
+  Capitals:'Each older range supplies 16 positions, favoring capitals and their next three bytes.'}[arm];
+ text('note',arm+' sees '+older+' earlier and '+(raw.length-row.local)+' local bytes at query '+(raw.length-1)+'. '+rule+' The first name starts at byte '+row.first+'. The gap is '+row.gap+' bytes.');
+ text('cases','Case '+(Number(el('case').value)+1)+' of 128 in file order · TinyStories data01 row '+row.index+' · byte and row numbers start at zero.');
+}
+function predictions(row,early){
+ const id=current(),key=active();
+ const order=[row.source,1-row.source];
+ for(const [j,button] of ['original','changed'].entries()){
+  text(button,(j===0?'Original · ':'Changed · ')+row.pair[order[j]]);
+  el(button).setAttribute('aria-pressed',order[j]===early);
+  text(j===0?'first':'second','After '+row.pair[order[j]]);
+ }
+ el('predictions').replaceChildren();
+ for(const a of data.arms){
+  const log=data.fits[key][a].scores[id],tr=add(el('predictions'),'tr','',a===arm?'active':'');
+  add(tr,'td',a);let hits=0;
+  for(const j of order){
+   const [x,y]=log[j],pref=Number(y>x),tie=x===y,hit=!tie&&pref===j;
+   if(hit)hits++;
+   const cell=add(tr,'td','',j===early?'shown':'');
+   add(cell,'b',tie?'Tie':row.pair[pref],tie?'':hit?'hit':'miss');
+   add(cell,'small',pct(1/(1+2**(-Math.abs(x-y)))));
+   cell.title=row.pair[0]+' vs '+row.pair[1]+' log odds '+signed(x-y,6)+' bits';
+   if(a===arm&&j===early)text('odds',a+(tie?' gives both names the same score.':' favors '+row.pair[pref]+' by '+Math.abs(x-y).toPrecision(4)+' bits after '+row.pair[j]+'.'));
+  }
+  add(tr,'td',hits===2?'Pass':'Miss',hits===2?'hit':'miss');
+ }
+}
+function update(){
+ const row=data.rows[current()],early=swap?1-row.source:row.source;
+ for(const b of el('modes').children)b.setAttribute('aria-pressed',arm===b.textContent);
+ overview();story(row,early);predictions(row,early);
+}
+function navigate(index){
+ el('case').value=String((index+128)%128);swap=false;update();el('story').scrollTop=0;
+}
+function changeGroup(){
+ el('case').replaceChildren();
+ for(let i=0;i<128;i++){
+  const row=data.rows[128*group()+i];
+  el('case').add(new Option((i+1)+' · '+row.pair.join(' / ')+' · '+row.gap+' B',i));
+ }
+ navigate(0);
+}
+for(const [i,g] of data.groups.entries())el('group').add(new Option(g,i));
+for(const a of data.arms)add(el('modes'),'button',a).onclick=()=>{arm=a;update()};
+el('seed').onchange=el('show').onchange=update;
+el('group').value='2';el('group').onchange=changeGroup;
+el('case').onchange=()=>navigate(Number(el('case').value));
+el('prev').onclick=()=>navigate(Number(el('case').value)-1);
+el('next').onclick=()=>navigate(Number(el('case').value)+1);
+el('original').onclick=()=>{swap=false;update()};
+el('changed').onclick=()=>{swap=true;update()};
+el('toName').onclick=()=>{
+ const s=el('story'),box=s.querySelector('.box');
+ s.scrollTop+=box.getBoundingClientRect().top-s.getBoundingClientRect().top-s.clientHeight/2;
+};
+el('toEnd').onclick=()=>el('story').scrollTop=el('story').scrollHeight;
+new ResizeObserver(()=>el('jump').hidden=el('story').scrollHeight<=el('story').clientHeight).observe(el('story'));
+changeGroup();
+</script></body></html>
