@@ -21,3 +21,6 @@ page:
 	$(PYTHON) -Bu ../dev/story_pair.py page "$(OUT)" "F149 · Peak rate 0.0003" "The first Dense fit collapsed by 70k. The planned stop applied after one pair."
 attention:
 	$(PYTHON) -Bu ../dev/story_attention.py "$(OUT)" "$(CACHE)"
+.PHONY: layers
+layers:
+	$(PYTHON) -Bu ../dev/story_layers.py "$(OUT)" "$(CACHE)"

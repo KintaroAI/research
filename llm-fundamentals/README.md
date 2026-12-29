@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-29)** · 154 experiments listed. [F00150](00150-thin-cue/README.md). Gradually reducing 128 copies to one gave perfect single-digit recall in both Cross fits. Direct practice trailed by 38.1 and 13.5 points.
+**State (2026-12-29)** · 156 experiments listed. [F00149](00149-story-rate/README.md). At peak rate 0.0003 Cross collapsed by 20k and Dense by 70k. Stop after the unstable first pair.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -321,13 +321,13 @@ pip install torch numpy
 | [00146-story-depth](./00146-story-depth/) | Negative | 100k updates at 0.0015. Both models deteriorated. Cross trailed Dense by 0.192 and 0.618 bits/byte. F149 tests a lower rate. |
 | [00147-typed-cue](./00147-typed-cue/) | Inconclusive | Cross passed at 128 copies. At 16 copies it got 929/1,536 and 1,536/1,536 while Exact was perfect. The first main Dense control missed single digits. |
 | [00148-rate-check](./00148-rate-check/) | Complete | One start, 20k steps per fit on the 3090. Dense at 0.0015 collapsed in both graph and eager modes. At 0.0003 it reached 0.84221 and 0.84087 bits/byte. |
-| [00149-story-rate](./00149-story-rate/) | Running | Repeating 100k TinyStories updates at 0.0003 after all twelve checks passed. |
+| [00149-story-rate](./00149-story-rate/) | Negative | Peak 0.0003. Dense reached 0.754 validation bits/byte at 50k and collapsed by 70k. Cross collapsed by 20k. Stopped after the first pair. |
 | [00150-thin-cue](./00150-thin-cue/) | Complete | Shrinking repeated cues to one raised Cross from 951 and 1,328 to 1,536 of 1,536 on both starts. Erasure restored 12.5%. The answer appeared 29.4× as often. |
 | [00151-qk-scale](./00151-qk-scale/) | Running | Compare Dense and Cross at the high rate with and without head-wise query and key normalization. |
 | [00152-story-name](./00152-story-name/) | Planned | Swap a single name in a held story and measure the response at the next mention, split by distance. |
 | [00153-story-long](./00153-story-long/) | Planned | Compare the learning and speed of Dense and Cross on native 8,192-byte rows. |
-| [00154-story-small-rate](./00154-story-small-rate/) | Planned | Reduce only the peak rate after Dense lost accuracy on the first F149 start. |
-| [00155-cue-order](./00155-cue-order/) | Planned | Match cue counts while changing the order of the same batches for Cross. |
+| [00154-story-small-rate](./00154-story-small-rate/) | Running | Reduce only the peak rate after Dense lost accuracy on the first F149 start. |
+| [00155-cue-order](./00155-cue-order/) | Running | Match cue counts while changing the order of the same batches for Cross. |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 

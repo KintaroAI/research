@@ -28,10 +28,11 @@ validated CUDA graph replay. At 8 × 2,048 Cross took 8.99 ms and Dense
 after early gains on all four 100k fits. [F148](llm-fundamentals/00148-rate-check/README.md)
 confirmed the failure with and without graph replay. Both 0.0003
 controls reached about 0.84 bits/byte by 20k. [F149](llm-fundamentals/00149-story-rate/README.md)
-passed setup but Dense 1461 collapsed at 70k. Complete the first
-pair only and audit it under `./lab status story149`. Live in
-`/tmp/loglm-4aJuAh/149/001_stories`. [F154](llm-fundamentals/tasks/00142-story-small-rate.md)
-and F153 will use a lower peak of 0.00012. [F152](llm-fundamentals/tasks/00140-story-name.md)
+collapsed by 20k on Cross and 70k on Dense. [F154](llm-fundamentals/tasks/00142-story-small-rate.md)
+tests a peak of 0.00012 on the 4090. Check `./lab status story154`,
+`systemctl --user status stories154` and `/tmp/loglm-4aJuAh/154/main.log`.
+If healthy run Exact, Tree, Local and Small in pairs. If unstable test
+the F151 normalization at 0.0003 before judging quality. [F152](llm-fundamentals/tasks/00140-story-name.md)
 requires verified stable models before any scoring.
 [F147](llm-fundamentals/00147-typed-cue/README.md) got 60.5% and
 100% with 16 repeats. The first Dense replication missed single digits.

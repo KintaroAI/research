@@ -1709,7 +1709,8 @@
       "F147": "Cross learned 16 copies inconsistently. The Dense control failed both singleton conditions on one main seed. No estimate of isolated recall for Cross.",
       "F148": "At 0.0015 the Dense control led early but collapsed even in eager mode by 15,400. One start, 3090 and 20k only.",
       "F146": "At 100k steps and peak 0.0015 all four fits deteriorated. Cross trailed by 0.192 and 0.618 bits/byte. The six-minute ordering flipped across starts.",
-      "F150": "Direct practice recovered 951 and 1,328 of 1,536. The longer cues gave 29.4 times the answer exposure. One visible digit amid letters is unusually distinctive."
+      "F150": "Direct practice recovered 951 and 1,328 of 1,536. The longer cues gave 29.4 times the answer exposure. One visible digit amid letters is unusually distinctive.",
+      "F149": "After passing 20k controls on Dense, 0.0003 collapsed by 70k on Dense and by 20k on Cross. The apparent Cross win at 100k came from both fits failing."
     },
     "code": [
       "llm-fundamentals/dev/crossed.py:Projection",
@@ -1732,7 +1733,11 @@
       "llm-fundamentals/dev/story_attention.py:inspect",
       "llm-fundamentals/dev/check_story_depth.py:audit",
       "llm-fundamentals/dev/thin_cue.py",
-      "llm-fundamentals/dev/thin_cue_verify.py"
+      "llm-fundamentals/dev/thin_cue_verify.py",
+      "llm-fundamentals/dev/story_rate.py:stable",
+      "llm-fundamentals/dev/story_pair.py:sample",
+      "llm-fundamentals/dev/story_layers.py:examine",
+      "llm-fundamentals/dev/story_small_rate.py:schedule"
     ],
     "related": {
       "banded-feedforward-weights": "Distinguish an actual smaller matrix multiplication from a masked dense layer.",

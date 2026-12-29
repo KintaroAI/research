@@ -1367,3 +1367,11 @@ attributing the gain to presentation order.
 a tenfold lower rate after the freeze eliminated all temporary losses.
 Keep the same four starts for a paired change-of-meaning test. Test
 old and new addresses separately before recommending the schedule.
+
+## Do not use the lower-rate fits as name readers
+
+**29 December 2026.** [F149](llm-fundamentals/00149-story-rate/README.md)
+failed the first-pair rule, so we skipped the second start and extra
+controls. Replace the F152 prerequisite before its pilot and lower
+the untried 8,192-byte schedule to match F154. Require a healthy
+reference in every quality claim.

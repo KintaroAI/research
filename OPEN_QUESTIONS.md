@@ -659,3 +659,9 @@ Does shuffling the same exposures work equally well?
 **29 December 2026.** [C118](column/00118-selector-rate/README.md)
 preserved addresses on the C117 inputs. Does a smaller step keep
 the unaffected corners accessible while two meanings change?
+
+## Which stability check lasts for 100k updates?
+
+**29 December 2026.** [F149](llm-fundamentals/00149-story-rate/README.md)
+failed at different times on Dense and Cross. Do smaller steps
+suffice for both, or is bounding the attention scores necessary?

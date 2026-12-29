@@ -1415,7 +1415,12 @@ On the same Dense start, 0.0015 led at 7,700 updates but collapsed by
 15,400 in both modes. At 20k the two runs at 0.0003 were within 0.00134
 bits/byte of each other at 0.841–0.842. Confirm the full model stays
 healthy before comparing capacity. [Inspect all four traces](/home/user/data/research/llm-fundamentals/exp_00148/001_rate/comparison.html).
-[F149] passed setup on the 4090 and is testing the lower rate.
+[F149] tested 0.0003 for 100k updates. Dense reached 0.754 at
+50k but collapsed by 70k. Cross collapsed by 20k. A check at
+20k on Dense alone would have qualified a failing schedule. At 20k
+Cross had 0/512 concentrated queries on layer one and 256/512 on
+layer two. Inspect all layers when diagnosing a failure.
+[Inspect the reversal](/home/user/data/research/llm-fundamentals/exp_00149/001_stories/comparison.html).
 [F151] is testing per-head query and key normalization at the higher rate.
 [F152] plans to test a changed name at its next mention in a held story.
 [F153] plans to compare real 8,192-byte training on the 3090.
