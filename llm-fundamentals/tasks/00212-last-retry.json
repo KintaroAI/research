@@ -1,0 +1,101 @@
+{
+  "id": "last-retry",
+  "plan": "llm-fundamentals/tasks/00212-last-retry.md",
+  "plan_sha256": "71fe5c7321c94182562d08ab661b3c31050e99b35a8b73007967fe7a6e1387d7",
+  "setup": "Reopen only the final layer of frozen F202 Key on F217 Late and check fixed and gated reads on F189 ordinary text.",
+  "claim": "Do last-layer requests still work late in the stream?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "archive",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Verified F202 checkpoints, F217 variants and archived controls."
+    },
+    {
+      "metric": "errors",
+      "group": "schedule",
+      "op": "==",
+      "limit": 0,
+      "min_count": 64,
+      "reason": "Independent causal schedule on every ordinary row and its delay."
+    },
+    {
+      "metric": "min",
+      "group": "dense",
+      "op": ">=",
+      "limit": 1,
+      "min_count": 4,
+      "reason": "A nonzero shifted Dense count for each start and gap."
+    }
+  ],
+  "control": [
+    {
+      "metric": "max",
+      "group": "matched",
+      "op": "<=",
+      "limit": 1e-06,
+      "min_count": 8,
+      "reason": "Recover F221 shifted Dense and Base pilot scores on the same card."
+    },
+    {
+      "metric": "min",
+      "group": "changed",
+      "op": ">=",
+      "limit": 0.001,
+      "min_count": 52,
+      "reason": "Edits alter visible predictions for both fixtures."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "max",
+      "group": "future",
+      "op": "<=",
+      "limit": 1e-05,
+      "min_count": 52,
+      "reason": "Suffix edits preserve all earlier logits."
+    },
+    {
+      "metric": "max",
+      "group": "prefix",
+      "op": "<=",
+      "limit": 0.002,
+      "min_count": 12,
+      "reason": "Direct FP64 prefix sums for the three requested policies."
+    },
+    {
+      "metric": "max",
+      "group": "parallel",
+      "op": "<=",
+      "limit": 0.001,
+      "min_count": 12,
+      "reason": "Parallel and sparse final-layer logits agree at requested positions."
+    },
+    {
+      "metric": "max",
+      "group": "untouched",
+      "op": "<=",
+      "limit": 1e-05,
+      "min_count": 12,
+      "reason": "Off-request logits agree with native Key."
+    },
+    {
+      "metric": "max",
+      "group": "names",
+      "op": "<=",
+      "limit": 1e-06,
+      "min_count": 12,
+      "reason": "Independent complete-name normalization."
+    },
+    {
+      "metric": "max",
+      "group": "ordinary",
+      "op": "<=",
+      "limit": 0.0001,
+      "min_count": 8,
+      "reason": "Independent bits per byte and exact error indicators."
+    }
+  ]
+}

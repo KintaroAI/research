@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-29)** · 224 experiments listed. [F00219](00219-native-retry/README.md). Reopening the final layer alone gave the strongest diagnostic result.
+**State (2026-12-29)** · 225 experiments listed. [F00219](00219-native-retry/README.md). Reopening the final layer alone gave the strongest diagnostic result.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -396,6 +396,7 @@ pip install torch numpy
 | [00221-name-place](./00221-name-place/) | Planned | Do positions or preceding stories change recall? |
 | [00222-summary-budget](./00222-summary-budget/) | Planned | Can several short reads recover an old name? |
 | [00223-fold-front](./00223-fold-front/) | Planned | Which older blocks deserve individual votes? |
+| [00224-last-retry](./00224-last-retry/) | Planned | Do last-layer requests still work late in the stream? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 
