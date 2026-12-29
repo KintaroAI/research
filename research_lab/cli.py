@@ -58,8 +58,8 @@ def show_status(state):
     for row in state["history"]:
         print(f"  {row['id']} [{row['outcome']}] {row['finding']}")
     elapsed = {k: 0. for k in campaign.SHARES}
-    for item, entry in zip(state['queue'], state['history']):
-        elapsed[item["track"]] += (entry["ended"]-entry["started"])/60
+    for completed, entry in zip(state['queue'], state['history']):
+        elapsed[completed["track"]] += (entry["ended"]-entry["started"])/60
     print("Recorded minutes / suggested share", " · ".join(
         f"{k} {elapsed[k]:.1f}/{state['minutes']*pct/100:.1f}" for k, pct in campaign.SHARES.items()))
     if state["active"]:

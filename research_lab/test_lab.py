@@ -167,5 +167,6 @@ class CampaignCommands(unittest.TestCase):
                     self.assertIn("· success", command(*cli, "status", name))
                 else:
                     self.assertIn("· blocked", command(*cli, "status", name))
+                self.assertNotIn("Next ", command(*cli, "status", name))
                 command(*cli, "admit", name, "small-backup", "--spec", str(spec),
                         "--evidence", str(evidence), expected=2)
