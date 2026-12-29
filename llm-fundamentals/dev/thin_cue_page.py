@@ -44,7 +44,7 @@ table{font-size:.72rem}td,th{padding:.3rem 0;border-width:1px}
 </header>
 <div id="status"></div>
 <div class="controls">
-<label>Reader <select id="arm"><option>Dense</option><option>Exact</option><option>Cross</option><option>Local</option></select></label>
+<label>Reader <select id="arm"><option>Dense</option><option>Exact</option><option selected>Cross</option><option>Local</option></select></label>
 <label>Start <select id="seed"><option>1471</option><option>1472</option><option value="1470">Pilot 1470</option></select></label>
 <label>Cue block <select id="block"><option value="-1">All three</option><option value="0">1</option><option value="1">5</option><option value="2">9</option></select></label>
 </div>

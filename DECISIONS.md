@@ -1353,3 +1353,10 @@ lower schedule in F149, contingent on both primary starts.
 matched every final answer after delaying selector learning but lost
 routes for 7 to 12 updates on every start. Keep continuous route
 retention and final answer accuracy as separate criteria.
+
+## Keep thinning as a way to teach distant copying
+
+**29 December 2026.** [F150](llm-fundamentals/00150-thin-cue/README.md)
+solved three distances on two starts. Always measure a singleton
+before single-cue practice. Require matched cue counts before
+attributing the gain to presentation order.

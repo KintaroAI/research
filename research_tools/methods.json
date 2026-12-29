@@ -1697,7 +1697,7 @@
     ],
     "inputs": "A fixed byte context divisible by 128, projected keys and values, four layers at width 256. Each layer reads the previous full block and the causal part of the current block. Use half-open disjoint ranges for more distant history.",
     "outputs": "Next-byte logits, group and attention costs, peak memory and full update time. A streaming cache keeps two detailed blocks and cumulative means.",
-    "evidence": "F143 Cross used 1.64M parameters versus 3.22M Dense. It beat Fixed and Random on both starts. Separate fits recovered 97.27–100% of repeated distant cues. At 32,768 bytes one update ran 2.90× as fast as Dense. F144 CUDA graphs saved 26.7% of Cross time at 8 × 2,048. At 1 × 8,192 captured Cross ran 1.66× as fast as captured Dense. F147 replicated perfect 128-copy answers with Exact and Cross on both starts. Erasure gave 12.5%. F148 held the stream and weights constant. Both Dense modes reached about 0.84 bits per byte at 20k with peak rate 0.0003.",
+    "evidence": "F143 Cross used 1.64M parameters versus 3.22M Dense. It beat Fixed and Random on both starts. Separate fits recovered 97.27–100% of repeated distant cues. At 32,768 bytes one update ran 2.90× as fast as Dense. F144 CUDA graphs saved 26.7% of Cross time at 8 × 2,048. At 1 × 8,192 captured Cross ran 1.66× as fast as captured Dense. F147 replicated perfect 128-copy answers with Exact and Cross on both starts. Erasure gave 12.5%. F148 held the stream and weights constant. Both Dense modes reached about 0.84 bits per byte at 20k with peak rate 0.0003. F150 Cross recovered every single digit on both starts after training on 128 copies, then 16, then one. Erasure restored chance.",
     "limits": "At fixed width, work is O(T log T). Training capacity 2,048 bytes. Use consistent declared capacity for padding. Only two starts per main condition.",
     "negative": {
       "F143": "Local alone had lower story loss. Removing remote means barely affected held text. Cross took 44% longer at 8 × 2,048 and used more memory at 32,768. No speedup claim for cached decoding.",
@@ -1705,7 +1705,8 @@
       "F145": "Dense returned the first digit in 582/1,344 conflicts with random offsets. Centered also failed. No pooled comparison or clean recall measurement.",
       "F147": "Cross learned 16 copies inconsistently. The Dense control failed both singleton conditions on one main seed. No estimate of isolated recall for Cross.",
       "F148": "At 0.0015 the Dense control led early but collapsed even in eager mode by 15,400. One start, 3090 and 20k only.",
-      "F146": "At 100k steps and peak 0.0015 all four fits deteriorated. Cross trailed by 0.192 and 0.618 bits/byte. The six-minute ordering flipped across starts."
+      "F146": "At 100k steps and peak 0.0015 all four fits deteriorated. Cross trailed by 0.192 and 0.618 bits/byte. The six-minute ordering flipped across starts.",
+      "F150": "Direct practice recovered 951 and 1,328 of 1,536. The longer cues gave 29.4 times the answer exposure. One visible digit amid letters is unusually distinctive."
     },
     "code": [
       "llm-fundamentals/dev/crossed.py:Projection",
@@ -1726,12 +1727,14 @@
       "llm-fundamentals/dev/story_corpus.py:prepare",
       "llm-fundamentals/dev/story_sample.py:generate",
       "llm-fundamentals/dev/story_attention.py:inspect",
-      "llm-fundamentals/dev/check_story_depth.py:audit"
+      "llm-fundamentals/dev/check_story_depth.py:audit",
+      "llm-fundamentals/dev/thin_cue.py",
+      "llm-fundamentals/dev/thin_cue_verify.py"
     ],
     "related": {
       "banded-feedforward-weights": "Distinguish an actual smaller matrix multiplication from a masked dense layer.",
       "multiscale-local-attention": "Keep nearby exact data and summarize what is further away."
     },
-    "next": "Compare gradual thinning with training on the final single-digit task throughout, matching the total updates."
+    "next": "Match the number of answer copies, reshuffle cue lengths and compare against the decreasing sequence on new starts. Separately check names in fresh stories."
   }
 }

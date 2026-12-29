@@ -28,14 +28,15 @@ validated CUDA graph replay. At 8 × 2,048 Cross took 8.99 ms and Dense
 after early gains on all four 100k fits. [F148](llm-fundamentals/00148-rate-check/README.md)
 confirmed the failure with and without graph replay. Both 0.0003
 controls reached about 0.84 bits/byte by 20k. [F149](llm-fundamentals/00149-story-rate/README.md)
-passed all twelve setup checks. Check `systemctl --user status stories149`
-and `./lab status story149`. Live in `/tmp/loglm-4aJuAh/149/001_stories`.
-If stable on both starts, run Exact, Tree, Local and Small in pairs
-using `/tmp/loglm-4aJuAh/start149`. Audit all saved fits before
-[F152](llm-fundamentals/tasks/00140-story-name.md).
+passed setup but Dense 1461 collapsed at 70k. Complete the first
+pair only and audit it under `./lab status story149`. Live in
+`/tmp/loglm-4aJuAh/149/001_stories`. Register a lower peak rate for
+the long fits before F153. [F152](llm-fundamentals/tasks/00140-story-name.md)
+requires verified stable models before any scoring.
 [F147](llm-fundamentals/00147-typed-cue/README.md) got 60.5% and
 100% with 16 repeats. The first Dense replication missed single digits.
-[F150](llm-fundamentals/00150-thin-cue/README.md) compares direct practice and thinning.
+[F150](llm-fundamentals/00150-thin-cue/README.md) got 1,536/1,536 with
+thinning on both starts. Match answer counts before crediting order.
 [F151](llm-fundamentals/00151-qk-scale/README.md) will test normalization
 after F150. Then use the 3090 for [F153](llm-fundamentals/tasks/00141-story-long.md),
 a native 8,192-byte comparison. Keep the closed exam sealed.

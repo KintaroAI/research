@@ -1,5 +1,19 @@
 [
   {
+    "id": "cue-order",
+    "track": "exploration",
+    "title": "Do longer cues need to come first?",
+    "hypothesis": "A sorted progression helps beyond the number of appearances of the answer.",
+    "test": "Keep exactly 480 steps at 128 copies, 480 at 16 and 1440 at one. Compare descending, interleaved and reversed lead-in with identical final practice.",
+    "prerequisite": "Reproduce F150 and check singleton transfer, local paths and erasure.",
+    "stop": "No ordering claim if equally many copies in another order work as well.",
+    "cost": "GPU, short single-digit practice",
+    "evidence": [
+      "F150",
+      "F147"
+    ]
+  },
+  {
     "id": "story-long",
     "track": "main",
     "title": "Does the speed crossover survive real training?",
@@ -27,21 +41,6 @@
       "C117",
       "C116",
       "C115"
-    ]
-  },
-  {
-    "id": "thin-cue",
-    "track": "main",
-    "title": "Can a curriculum recover one remote detail?",
-    "hypothesis": "Repeated cues can teach a path that stays useful as the cue shrinks.",
-    "test": "Compare constant single-byte practice against a 128 to 16 to one curriculum. Equalize updates and check both starts at multiple distances.",
-    "prerequisite": "Confirm exact attention can solve each scored comparison and the local suffix cannot. Include the weak F147 start.",
-    "stop": "Do not diagnose pooling from an unlearned control. Require a common held singleton test.",
-    "cost": "3090, two starts",
-    "evidence": [
-      "F147",
-      "F145",
-      "F143"
     ]
   },
   {

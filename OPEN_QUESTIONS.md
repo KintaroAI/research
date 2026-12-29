@@ -647,3 +647,9 @@ an older passage? Use a disjoint pair of name interventions in F152.
 **29 December 2026.** In [C117](column/00117-release-selector/README.md)
 delayed release damaged all four selectors temporarily. Can a smaller
 step prevent the loss while allowing real adaptation to a new mapping?
+
+## Does repetition need an order?
+
+**29 December 2026.** [F150](llm-fundamentals/00150-thin-cue/README.md)
+used 29.4 times as many visible answer bytes during gradual thinning.
+Does shuffling the same exposures work equally well?

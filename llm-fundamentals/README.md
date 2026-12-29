@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-29)** · 153 experiments listed. [F00146](00146-story-depth/README.md). All four 100k TinyStories fits deteriorated at 0.0015. F149 repeats at 0.0003.
+**State (2026-12-29)** · 154 experiments listed. [F00150](00150-thin-cue/README.md). Gradually reducing 128 copies to one gave perfect single-digit recall in both Cross fits. Direct practice trailed by 38.1 and 13.5 points.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -322,7 +322,7 @@ pip install torch numpy
 | [00147-typed-cue](./00147-typed-cue/) | Inconclusive | Cross passed at 128 copies. At 16 copies it got 929/1,536 and 1,536/1,536 while Exact was perfect. The first main Dense control missed single digits. |
 | [00148-rate-check](./00148-rate-check/) | Complete | One start, 20k steps per fit on the 3090. Dense at 0.0015 collapsed in both graph and eager modes. At 0.0003 it reached 0.84221 and 0.84087 bits/byte. |
 | [00149-story-rate](./00149-story-rate/) | Running | Repeating 100k TinyStories updates at 0.0003 after all twelve checks passed. |
-| [00150-thin-cue](./00150-thin-cue/) | Running | Match 2,400 single-cue updates with a 128-to-16-to-one curriculum. |
+| [00150-thin-cue](./00150-thin-cue/) | Complete | Shrinking repeated cues to one raised Cross from 951 and 1,328 to 1,536 of 1,536 on both starts. Erasure restored 12.5%. The answer appeared 29.4× as often. |
 | [00151-qk-scale](./00151-qk-scale/) | Planned | Compare Dense and Cross at the high rate with and without head-wise query and key normalization. |
 | [00152-story-name](./00152-story-name/) | Planned | Swap a single name in a held story and measure the response at the next mention, split by distance. |
 | [00153-story-long](./00153-story-long/) | Planned | Compare the learning and speed of Dense and Cross on native 8,192-byte rows. |

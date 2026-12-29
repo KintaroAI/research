@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-29) · F00146 · All four 100k TinyStories fits deteriorated at 0.0015. F149 repeats at 0.0003. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-29) · F00150 · Gradually reducing 128 copies to one gave perfect single-digit recall in both Cross fits. Direct practice trailed by 38.1 and 13.5 points. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 
@@ -24,6 +24,9 @@ Track held loss and query scale past 15k. Reuse F146's exact corpus hashes.
 [F146](00146-story-depth/README.md) uses disjoint TinyStories streams, 100k
 updates and a 360-second control. Validate the Dense trajectory and
 read continuations before interpreting efficiency. Keep data01 separate.
+
+[F150](00150-thin-cue/README.md) trained a pooled reader to retrieve
+a single remote digit. Check cue counts and erasure alongside step counts.
 
 ## Build & Test Commands
 

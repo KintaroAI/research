@@ -1352,6 +1352,7 @@ each. Immediate updates lost half the answers on two starts. Freezing
 retained all addresses. Probe after every update when the cost of a
 wrong route is high. A sparse schedule missed all four temporary losses.
 [Step through the failures](/home/user/data/research/column/exp_00117/001_release_selector/comparison.html).
+[C118] will reduce the selector rate tenfold after release.
 
 [Back to the problem list](#find-a-tool)
 
@@ -1419,7 +1420,13 @@ remote digits differed, Dense chose the first 582 times and the second
 The study stopped before testing pooling. Qualify clean and decoy
 tasks separately. [Inspect the two-digit failures](/home/user/data/research/llm-fundamentals/exp_00145/001_rare_cue/comparison.html).
 
-[F150] will compare direct practice with gradual thinning on one digit.
+[F150] practiced on 128 copies, then 16, then one. Cross recovered
+1,497 and 1,521 of 1,536 single digits even before the last phase.
+After 2,400 updates both got every case. Direct got 951 and 1,328.
+Erasing remote summaries gave 12.5%. The longer cues exposed the
+answer 29.4 times as often. Separate ordering from exposure before
+crediting the progression itself.
+[Explore errors by digit](/home/user/data/research/llm-fundamentals/exp_00150/001_thin_cue/comparison.html).
 
 [F147] shortened the cue. At 128 copies Cross and the exact reader
 with matched groups both solved every case. At 16 copies Cross got
@@ -3392,14 +3399,14 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-29 the toolbox links all **789 numbered reports**. The 244 recent records include replications,
+As of 2026-12-29 the toolbox links all **790 numbered reports**. The 245 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
 | Series | Reports | December 27–29 additions | Numbering |
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
-| Columns | 117 | [C17]–[C117] | Includes the earlier [C1]–[C16] baselines |
+| Columns | 118 | [C17]–[C118] | Includes the earlier [C1]–[C16] baselines |
 | LLM fundamentals | 154 | [F22]–[F153] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 484 | [V482]–[V485] | Skips 00048 |
 
@@ -3561,6 +3568,7 @@ Run `./research check` after editing.
 [C115]: column/00115-all-endpoints/README.md
 [C116]: column/00116-recursive-reuse/README.md
 [C117]: column/00117-release-selector/README.md
+[C118]: column/00118-selector-rate/README.md
 
 [F1]: llm-fundamentals/00001-karpathy-gpt-local/README.md
 [F2]: llm-fundamentals/00002-llama2c-shakespeare/README.md
