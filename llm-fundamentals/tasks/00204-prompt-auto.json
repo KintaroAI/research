@@ -1,0 +1,93 @@
+{
+  "id": "prompt-auto",
+  "plan": "llm-fundamentals/tasks/00204-prompt-auto.md",
+  "plan_sha256": "af2108a395074491edad0cbbc76607bb68b436ea5f2607fad1031c49b4e2cb84",
+  "setup": "Use a prefix-funded burst of three exact reads on observed capitals. Compare immediate and delayed access under the same allocated cap.",
+  "claim": "Can a causal uppercase cue recover an old name without a request?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "schedule",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3168,
+      "reason": "All accepted and translated positions against a one-pass counter."
+    },
+    {
+      "metric": "errors",
+      "group": "paired",
+      "op": "==",
+      "limit": 0,
+      "min_count": 1536,
+      "reason": "Recover every F212 Dense and Base paired outcome."
+    }
+  ],
+  "control": [
+    {
+      "metric": "min",
+      "group": "both",
+      "op": ">=",
+      "limit": 80,
+      "min_count": 2,
+      "reason": "Dense reference on medium names."
+    },
+    {
+      "metric": "max",
+      "group": "archive",
+      "op": "<=",
+      "limit": 0.001,
+      "min_count": 1536,
+      "reason": "F212 complete-name scores."
+    },
+    {
+      "metric": "max",
+      "group": "text",
+      "op": "<=",
+      "limit": 0.001,
+      "min_count": 4,
+      "reason": "F189 first window per-byte losses for Full and Key."
+    },
+    {
+      "metric": "min",
+      "group": "changed",
+      "op": ">=",
+      "limit": 0.001,
+      "min_count": 12,
+      "reason": "Edits must change some subsequent logits."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "max",
+      "group": "future",
+      "op": "<=",
+      "limit": 1e-05,
+      "min_count": 12,
+      "reason": "Suffix edits preserve legal predictions."
+    },
+    {
+      "metric": "max",
+      "group": "retry",
+      "op": "<=",
+      "limit": 0.001,
+      "min_count": 12,
+      "reason": "Direct prefix sums from the stored K/V."
+    },
+    {
+      "metric": "max",
+      "group": "score",
+      "op": "<=",
+      "limit": 1e-06,
+      "min_count": 12,
+      "reason": "Independent complete-name scoring."
+    },
+    {
+      "metric": "max",
+      "group": "loss",
+      "op": "<=",
+      "limit": 0.0001,
+      "min_count": 18,
+      "reason": "Independent next-byte scoring."
+    }
+  ]
+}

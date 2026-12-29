@@ -1755,6 +1755,8 @@ attention everywhere reached 1.1744. Check recall after full training.
 
 [F215] will separate the mass of old observations from their content at eight votes per window.
 
+[F216] will test short exact reads after observed capitals against equally allocated delayed reads.
+
 [F145] **separate finding a digit from choosing by order.** When two
 remote digits differed, Dense chose the first 582 times and the second
 583 times in 1,344 conflicts. Both Dense pilots missed the 90% gate.
@@ -3832,7 +3834,7 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-29 the toolbox links all **858 numbered reports**. The 310 recent records include replications,
+As of 2026-12-29 the toolbox links all **859 numbered reports**. The 311 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
@@ -3840,7 +3842,7 @@ used open tests and left the closed exam sealed.
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
 | Columns | 121 | [C17]–[C121] | Includes the earlier [C1]–[C16] baselines |
-| LLM fundamentals | 216 | [F22]–[F215] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
+| LLM fundamentals | 217 | [F22]–[F216] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 487 | [V482]–[V488] | Skips 00048 |
 
 A link under *Related* points to a variant, baseline, diagnostic or implementation in the same family. Some earlier
@@ -4222,6 +4224,7 @@ Run `./research check` after editing.
 [F213]: llm-fundamentals/00213-branch-bridge/README.md
 [F214]: llm-fundamentals/00214-bridge-long/README.md
 [F215]: llm-fundamentals/00215-remote-votes/README.md
+[F216]: llm-fundamentals/00216-prompt-auto/README.md
 
 [V1]: visual-motor-agent/00001-pixel-agent-and-babbling/README.md
 [V2]: visual-motor-agent/00002-acting-without-reward/README.md

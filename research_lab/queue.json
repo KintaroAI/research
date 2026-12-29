@@ -1,5 +1,20 @@
 [
   {
+    "id": "prompt-auto",
+    "track": "integration",
+    "title": "Can a causal uppercase cue recover an old name without a request?",
+    "hypothesis": "will test short exact reads after observed capitals against equally allocated delayed reads.",
+    "test": "Use a prefix-funded burst of three exact reads on observed capitals. Compare immediate and delayed access under the same allocated cap.",
+    "prerequisite": "Check the online schedule, F212 paired names, F189 ordinary text, scoring and suffix independence.",
+    "stop": "Stop on failed admission, nonfinite values, audit mismatch or 15 minutes per command.",
+    "cost": "Two frozen F157 models, 256 paired stories and 32 ordinary windows.",
+    "evidence": [
+      "F189",
+      "F195",
+      "F212"
+    ]
+  },
+  {
     "id": "remote-votes",
     "track": "integration",
     "title": "Which properties of excluded positions restore ordinary loss?",

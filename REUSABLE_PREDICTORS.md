@@ -12,6 +12,8 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+**[F216](llm-fundamentals/tasks/00204-prompt-auto.md) planned.** Test automatic, prefix-funded exact reads after observing a capital. Check paired completions by initial and ordinary text.
+
 **[F215](llm-fundamentals/tasks/00203-remote-votes.md) planned.** Determine what explains high loss after limiting the exact view.
 
 **[F214](llm-fundamentals/tasks/00202-bridge-long.md) planned.** Continue the single-layer comparison.
