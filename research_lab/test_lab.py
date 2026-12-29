@@ -107,3 +107,65 @@ class Workflow(unittest.TestCase):
         with self.assertRaises(runner.subprocess.TimeoutExpired):
             runner.execute([sys.executable, "-c", "import time; time.sleep(10)"],
                            self.home, self.home/"log", time.monotonic()+.1)
+
+
+class CampaignCommands(unittest.TestCase):
+    def test_full_cli_in_clean_checkout(self):
+        """Use a temporary repo so even the committed-plan check runs as shipped."""
+        import hashlib
+        import shutil
+        import subprocess
+
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            for name in ("lab", "research_lab"):
+                src, dest = runner.ROOT/name, root/name
+                if src.is_file():
+                    shutil.copy(src, dest)
+                else:
+                    shutil.copytree(src, dest)
+            # Stand-in report paths satisfy the same queue validation as the real tree.
+            for study in campaign.queue().values():
+                for ref in study["evidence"]:
+                    parent = root / campaign.TOPICS[ref[0]] / f"{int(ref[1:]):05d}-test"
+                    parent.mkdir(parents=True, exist_ok=True)
+                    (parent/"README.md").write_text("test")
+            plan = root/"llm-fundamentals/tasks/00143-test.md"
+            plan.parent.mkdir()
+            plan.write_text("fixture only")
+            spec = root/"spec.json"
+            template = json.loads((root/"research_lab/example-spec.json").read_text())
+            template.update(plan=str(plan.relative_to(root)), plan_sha256=campaign.digest(plan))
+            spec.write_text(json.dumps(template))
+
+            def command(*args, expected=0):
+                result = subprocess.run(args, cwd=root, text=True, capture_output=True)
+                self.assertEqual(result.returncode, expected, result.stderr)
+                return result.stdout
+
+            command("git", "init", "-q")
+            command("git", "add", str(spec), str(plan))
+            command("git", "-c", "user.name=Test", "-c", "user.email=test@example.org",
+                    "-c", "commit.gpgsign=false", "commit", "-qm", "test")
+            measures = [dict(metric=r["metric"], group=r["group"], value=v, count=r["min_count"])
+                        for k, v in [("input", .2), ("control", .5), ("measurement", 0.)]
+                        for r in template[k]]
+            cli = ("./lab", "--home", str(root/"ledger"))
+            for name, rows in (("ok", measures), ("bad", measures[:-1])):
+                command(*cli, "start", name, "--minutes", "5", "--limit", "2",
+                        "--items", "fresh-reentry", "small-backup",
+                        "--objective", "test", "--success", "test")
+                evidence = root/"observed.json"
+                evidence.write_text(json.dumps(dict(spec_sha256=hashlib.sha256(spec.read_bytes()).hexdigest(),
+                                                    observations=rows)))
+                command(*cli, "admit", name, "fresh-reentry", "--spec", str(spec), "--evidence",
+                        str(evidence), expected=0 if name=="ok" else 1)
+                if name == "ok":
+                    self.assertIn("Active fresh-reentry", command(*cli, "status", name))
+                    command(*cli, "finish", name, "fresh-reentry", "success", "--finding",
+                            "passed", "--report", str(plan))
+                    self.assertIn("· success", command(*cli, "status", name))
+                else:
+                    self.assertIn("· blocked", command(*cli, "status", name))
+                command(*cli, "admit", name, "small-backup", "--spec", str(spec),
+                        "--evidence", str(evidence), expected=2)

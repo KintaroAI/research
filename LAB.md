@@ -8,6 +8,7 @@ reason to stop. The [toolbox](TOOLBOX.md) holds reusable results and failures.
 ```sh
 ./lab                         # ranked proposals
 ./lab queue fresh-reentry     # one hypothesis, controls, stop condition and evidence
+./lab page                    # refresh ~/data/research/lab/index.html
 ./lab check                   # offline tests and queue links
 ./lab benchmark --seed 123    # small open fixture, no datasets needed
 ./lab vision                  # regression on saved V450 and V451 summaries

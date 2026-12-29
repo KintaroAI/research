@@ -13,6 +13,7 @@ def parser():
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("--home", type=Path, default=runner.DATA/"lab", help="campaign directory")
     commands = cli.add_subparsers(dest="cmd")
+    commands.add_parser("page", help="write an offline queue with links to local evidence")
     q = commands.add_parser("queue", help="ranked hypotheses or one study's design")
     q.add_argument("id", nargs="?")
     commands.add_parser("check", help="validate the queue and run lab unit tests")
@@ -109,6 +110,9 @@ def dispatch(args):
             for i, (key, item) in enumerate(items.items(), 1):
                 print(f"{i}  {key:18} {item['title']}  [{' '.join(item['evidence'])}]")
             print("Proposed studies. See ./lab queue ID or LAB.md.")
+    elif cmd == "page":
+        from .page import render
+        print(render(args.home))
     elif cmd == "check":
         print(f"Validated {len(campaign.queue())} queue entries and their reports.")
         subprocess.run(["python3", "-B", "-m", "unittest", "discover", "-s", "research_lab"],
