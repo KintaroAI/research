@@ -1688,7 +1688,10 @@ groups. The 128-byte payload exceeds raw text by 16×.
 The overall 79% on unedited phrases hid just 24.61% exact on
 big cat. Three alternatives exceeded 96%. The edit test stopped.
 
-[F194] will repeat with new instead of big to test whether edits learned in different pairings compose.
+[F194] **Locate failure with matched phrases.**
+The unedited code for new dog. produced ned wog. 295 times in
+1,024 contexts. Direct new cat. reached 92.48%. Keep these cases
+to isolate the source, encoder and reader before testing edits.
 
 [F145] **separate finding a digit from choosing by order.** When two
 remote digits differed, Dense chose the first 582 times and the second

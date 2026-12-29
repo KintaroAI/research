@@ -205,6 +205,9 @@ resembles the event. This remains a proposal for video.
 * [F190](llm-fundamentals/00190-latent-message/README.md)
   compressed eight text states to one. The original reader kept
   86.72% of top choices at completed group boundaries.
+* [F191–F194](LEARNED_SUMMARIES.md#first-evidence-on-text)
+  tested a new reader, actual storage precision and failures on
+  paired words. [Study guide](/home/user/data/research/2026-12-29-search/index.html)
 
 ## Evaluation checklist
 

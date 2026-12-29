@@ -12,15 +12,23 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-**[F194](llm-fundamentals/tasks/00182-latent-pair.md) planned.** Test new instead of big. Check whether
-adjective and noun changes combine in a frozen code.
+**December 29 · Two-hour context study complete.** [Interactive guide](/home/user/data/research/2026-12-29-search/index.html)
+· [Methods](LONG_CONTEXT.md) · [Offline replay](ATTENTION_REPLAY.md)
+· [Budget](ATTENTION_BUDGETS.md) · [Memory as language](LEARNED_SUMMARIES.md).
+No active runs. [F188](llm-fundamentals/00188-search-exception/README.md)
+kept exceptional keys beside means. [F189](llm-fundamentals/00189-search-transfer/README.md)
+improved over matched summaries on all 32 passages but full attention
+remained better and faster. [F192](llm-fundamentals/00192-latent-bits/README.md)
+kept 86.51% of unseen groups exact with 128-byte messages.
+[F194](llm-fundamentals/00194-latent-pair/README.md) stopped before
+word edits. Unmodified new dog. survived only 163/1024 contexts.
 
-**December 29 · [F193](llm-fundamentals/00193-latent-edits/README.md) blocked at admission.**
-One unedited pairing scored 24.61%. [Hypothesis](LEARNED_SUMMARIES.md)
-· [Storage](llm-fundamentals/00192-latent-bits/README.md).
-
-**Next through 19:08 UTC.** Qualify an alternative adjective before
-testing any edits. Keep F173 channel timing separate.
+**Next.** Reuse [the direct audit](llm-fundamentals/dev/audit_latent_pair.py)
+on the same six phrases. Fit matched byte readouts on raw layer-two
+states and F190 reconstructions. Compare errors at positions 3 and
+5 with the F191 recipient before attempting composition. Separately,
+time a fused exceptional-key reader against full attention. F173
+channel timing is deferred. Keep the closed exam sealed.
 
 [December 28 interactive guide](/home/user/data/research/2026-12-28/morning.html) · [All 90 reports, plans and demos](/home/user/data/research/2026-12-28/reports.html) · [Offline ZIP](/home/user/data/research/2026-12-28.zip)
 

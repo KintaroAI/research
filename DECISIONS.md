@@ -1714,3 +1714,10 @@ about whether one component of the message has a stable use.
 **29 December 2026.** [F193](llm-fundamentals/00193-latent-edits/README.md)
 stopped before scoring edits. A pooled pass hid a failed source
 pair. Declare a replacement and validate it independently of report scores.
+
+## Keep the two failed pairings as diagnostic cases
+
+**29 December 2026.** [F194](llm-fundamentals/00194-latent-pair/README.md)
+found the replacement failed on the other noun. Stop substituting
+phrases. Compare direct source, restored states and message decoders
+before evaluating arithmetic on the message.

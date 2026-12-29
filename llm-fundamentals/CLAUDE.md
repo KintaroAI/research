@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-29) · F00193 · One unedited pairing scored 24.61%. The 79% average hid a failed control. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-29) · F00194 · Paired words exposed repeatable letter confusions. Isolate the source of errors before editing. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 
@@ -179,6 +179,9 @@ all training offsets for novelty. Reversing contextual states keeps their old hi
 
 [F193](00193-latent-edits/README.md) requires 75% direct recovery on every combination. Stop after
 preflight for the original four phrases.
+
+[F194](00194-latent-pair/README.md) checks a second adjective in the F193 driver. Run make audit to
+count direct errors for both sets of phrases. Stop before report edits.
 
 ## Build & Test Commands
 

@@ -152,3 +152,12 @@ the FP32 states and 16× larger than the raw input. Store the
 a failed prerequisite. The unmodified phrase `big cat.` survived
 only 24.61% of the time, despite 79% pooled accuracy. Require
 each original combination to work before judging an edit.
+
+[F194](llm-fundamentals/00194-latent-pair/README.md) replaced big
+with new. The reader restored `new cat.` 947 times in 1,024
+contexts and `new dog.` just 163 times. It often returned
+`ned wog.`. No edited message was scored in either experiment.
+Next use paired readouts on raw and reconstructed states to
+locate the error. Keep these failed combinations in the test.
+
+[Explore the study and original attention reads](/home/user/data/research/2026-12-29-search/index.html)

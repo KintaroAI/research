@@ -993,3 +993,10 @@ with another independently measured change.
 **29 December 2026.** [F193](llm-fundamentals/00193-latent-edits/README.md)
 failed the direct check on big cat. Repeat with alternative
 pairings, leaving the original failure visible.
+
+## Where are letters mixed across a word boundary?
+
+**29 December 2026.** [F194](llm-fundamentals/00194-latent-pair/README.md)
+returned ned wog. for new dog. 295 times. Use identical prefixes,
+matched direct and reconstructed state probes and per-slot errors
+to isolate loss in the source, compressor or supervised reader.

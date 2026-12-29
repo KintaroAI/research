@@ -17,3 +17,7 @@ test:
 	CUDA_VISIBLE_DEVICES="" $(PYTHON) -B ../dev/test_latent_pair.py
 preflight run verify:
 	timeout 240 $(PYTHON) -Bu ../dev/latent_pair.py $@ $(INPUTS)
+F193 ?= $(DATA)/exp_00193/001_edits
+.PHONY: audit
+audit:
+	$(PYTHON) -Bu ../dev/audit_latent_pair.py $(INPUTS) "$(F193)"
