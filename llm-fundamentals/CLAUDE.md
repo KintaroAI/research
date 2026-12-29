@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest (2026-12-28) · F00143 · Cross learned TinyStories with 49% fewer weights. GPU updates were 2.90× faster at 32,768 bytes but 44% slower at the 2,048-byte training shape. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest (2026-12-29) · F00144 · With CUDA graphs Cross took 15.4% longer than Dense at 8 × 2,048 but ran 1.66× as fast at 1 × 8,192. Longer TinyStories training and rare cue tests are in progress. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 
@@ -8,6 +8,9 @@ The build notes below were moved word for word from the root `CLAUDE.md` on 2026
 Use the same declared context capacity for incremental and parallel scores. Run
 `make sample` in its folder for CPU generation. Its training and timing need fused
 BF16 CUDA attention. Long-context results measure runtime only.
+
+[F144](00144-graph/README.md) captures a complete fixed-shape GPU step.
+Clone its metrics before another replay. Keep rates on the device.
 
 ## Build & Test Commands
 

@@ -592,4 +592,6 @@ retained an entire block repeating one digit. Erasing summaries
 removed this ability but barely affected TinyStories in separate fits.
 How far can we shrink the cue and add distractors? Match Dense and
 Local, and require evidence of actual use on longer coherent text.
-The speed cost of packing at short contexts remains open.
+[F144](llm-fundamentals/00144-graph/README.md) saved 26.7% of Cross
+time by capturing the whole update. Can a more efficient memory layout
+close the remaining 15.4% gap at 8 × 2,048 without changing logits?

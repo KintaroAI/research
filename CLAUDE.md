@@ -8,16 +8,16 @@ Research repository for AGI development (KintaroAI): small hands-on experiments 
 
 There are four topics. Each is a directory with its own `README.md` (overview, current state, progress table), its own `CLAUDE.md` (how to work in it: read it before working there), numbered experiments, `tasks/` and `dev/`.
 
-### Topics and state (2026-12-28)
+### Topics and state (2026-12-29)
 
 | Topic | What it is | State | Latest experiment |
 |---|---|---|---|
 | `visual-motor-agent/` | One universal next-token model (pixels, body, moves) living one life and learning online; C++/CUDA model, Python worlds, small PyTorch models beside it | **Active** since 2026-10-23 | vm-00485 (2026-12-27). Failed precision checks on the rescaled observations. In diagnostics both devices chose Original on every cursor clip, losing all exact layouts. |
 | `thalamus-sorter/` | Topographic maps from temporal correlation; clusters wired to columns, a feedback loop, a forage benchmark | Complete · 2026-12-27 | 34 through ts-00035. Selecting the stronger match solved all clean trials. Refusal stopped 38 visible errors but declined 1,178 valid forecasts. |
 | `column/` | A soft winner-take-all cell with Hebbian learning and no backprop (a cortical minicolumn model) | Complete · 2026-12-28 | 113 through c/00113. Two shared attention cells with 920 parameters solved every held visual XOR. A linear sender also worked and a broken connection scored half. |
-| `llm-fundamentals/` | GPT-2 training in raw CUDA/C: banded sparsity, grokking, sequential evaluation, fact memorization | Complete · 2026-12-28 | 144 through F00143. Cross learned TinyStories with 49% fewer weights. GPU updates were 2.90× faster at 32,768 bytes but 44% slower at the 2,048-byte training shape. |
+| `llm-fundamentals/` | GPT-2 training in raw CUDA/C: banded sparsity, grokking, sequential evaluation, fact memorization | Active · 2026-12-29 | 145 complete through F00144. With CUDA graphs Cross took 15.4% longer than Dense at 8 × 2,048 but ran 1.66× as fast at 1 × 8,192. Longer TinyStories training and rare cue tests are in progress. |
 
-### Current focus (2026-12-28)
+### Current focus (2026-12-29)
 
 The [reusable predictors plan](REUSABLE_PREDICTORS.md#where-to-resume) tracks ongoing work on specialization and access.
 

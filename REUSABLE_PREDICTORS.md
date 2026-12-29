@@ -22,13 +22,14 @@ Updates ran 2.90× as fast at 32,768 bytes but took 44% longer at
 fits a repeated cue survived at 97.27–100%, falling to 12.5% without
 remote summaries. [Explore the crossover](/home/user/data/research/llm-fundamentals/exp_00143/001_crossed/comparison.html).
 
-**Active through 06:01 CST on 29 December.** First verify the full
-training step under CUDA graph capture (F144). Then compare Dense and
-Cross on longer TinyStories runs at matched data and time. On the
+**Active through 06:01 CST on 29 December.** [F144](llm-fundamentals/00144-graph/README.md)
+validated CUDA graph replay. At 8 × 2,048 Cross took 8.99 ms and Dense
+7.79 ms. Next, qualify actual bytes and run the paired [F146](llm-fundamentals/tasks/00134-story-depth.md)
+TinyStories fits at matched data and time. On the
 3090 test learned visual routing (C114) and rare remote details (F145).
 Follow with reuse of a frozen visual comparison on a third plane. Use
 the open probes only. Check the lab ledgers before resuming.
-Local scratch for F144 is `/tmp/loglm-4aJuAh/001_graph`.
+Local F146 scratch is `/tmp/loglm-4aJuAh/001_stories`. See `./lab status stories146`.
 
 **Image result.** [C113](column/00113-patch-logic/README.md)
 solved all visual XOR comparisons with 920 shared parameters and supplied

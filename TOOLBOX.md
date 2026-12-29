@@ -11,7 +11,7 @@ training budget and evaluation. Many later comparisons used one seed.
 Use `./research experiment F94` to locate a report or `./research code "self-generated retention"` for code.
 [Open questions](OPEN_QUESTIONS.md) and [decisions](DECISIONS.md) explain what still needs testing and why.
 
-**28 December 2026** · [Test memory without old examples](#self-generated-retention-tests) · [Choose when to branch](#copying-a-learner-under-conflict) · [Recover from a shortcut](#slow-votes-and-fast-warnings) · [Check visual drift](#visual-drift-with-a-frozen-predictor)
+**29 December 2026** · [Test memory without old examples](#self-generated-retention-tests) · [Choose when to branch](#copying-a-learner-under-conflict) · [Recover from a shortcut](#slow-votes-and-fast-warnings) · [Check visual drift](#visual-drift-with-a-frozen-predictor)
 
 On the research machine, open `~/data/00-START-HERE.html` for the interactive collection.
 The [December 28 guide](/home/user/data/research/2026-12-28/morning.html) follows a new specialist through training and tests what it remembers.
@@ -1320,6 +1320,8 @@ the routes and reuses every truth assignment. Test a variable
 cue before claiming learned wiring.
 [Inspect the plane](/home/user/data/research/column/exp_00113/001_patch_logic/comparison.html).
 
+[C114] is testing whether visual requests can select the endpoints.
+
 [Back to the problem list](#find-a-tool)
 
 ## Transformer fundamentals
@@ -1358,6 +1360,13 @@ longer for 8 × 2,048 but ran 2.90× as fast at 1 × 32,768 on the 4090.
 Peak allocation was higher at that length. The long runs timed disposable
 updates only. [Explore the crossover](/home/user/data/research/llm-fundamentals/exp_00143/001_crossed/comparison.html).
 [Research notes](llm-fundamentals/00143-crossed/research.md).
+
+[F144] captured the **whole GPU update** for both models. Change the
+batch and rate in place. Verify optimizer steps and compare eager
+displacement. At 8 × 2,048 replay cut Cross time 26.7% but it still took
+15.4% longer than captured Dense. At 1 × 8,192 Cross ran 1.66× as fast.
+These are disposable timing updates. [F145] is testing single digits
+and distractors. [F146] is testing longer story fits at equal time and data.
 
 ### Local token mixing
 
@@ -3323,15 +3332,15 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-28 the toolbox links all **775 numbered reports**. The 230 recent records include replications,
+As of 2026-12-29 the toolbox links all **779 numbered reports**. The 234 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
-| Series | Reports | December 27–28 additions | Numbering |
+| Series | Reports | December 27–29 additions | Numbering |
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
-| Columns | 113 | [C17]–[C113] | Includes the earlier [C1]–[C16] baselines |
-| LLM fundamentals | 144 | [F22]–[F143] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
+| Columns | 114 | [C17]–[C114] | Includes the earlier [C1]–[C16] baselines |
+| LLM fundamentals | 147 | [F22]–[F146] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 484 | [V482]–[V485] | Skips 00048 |
 
 A link under *Related* points to a variant, baseline, diagnostic or implementation in the same family. Some earlier
@@ -3488,6 +3497,7 @@ Run `./research check` after editing.
 [C111]: column/00111-request-input/README.md
 [C112]: column/00112-recent-history/README.md
 [C113]: column/00113-patch-logic/README.md
+[C114]: column/00114-cue-endpoints/README.md
 
 [F1]: llm-fundamentals/00001-karpathy-gpt-local/README.md
 [F2]: llm-fundamentals/00002-llama2c-shakespeare/README.md
@@ -3633,6 +3643,9 @@ Run `./research check` after editing.
 [F141]: llm-fundamentals/00141-reopen/README.md
 [F142]: llm-fundamentals/00142-reentry/README.md
 [F143]: llm-fundamentals/00143-crossed/README.md
+[F144]: llm-fundamentals/00144-graph/README.md
+[F145]: llm-fundamentals/00145-rare-cue/README.md
+[F146]: llm-fundamentals/00146-story-depth/README.md
 
 [V1]: visual-motor-agent/00001-pixel-agent-and-babbling/README.md
 [V2]: visual-motor-agent/00002-acting-without-reward/README.md

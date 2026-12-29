@@ -1288,3 +1288,11 @@ speed reference and Tree as a long-context cost control. Use Cross
 to study reduced parameters and long access. Revisit a short-context
 default only after matched end-to-end timings improve. Confirm precise
 retrieval before using the hierarchy for rare-event recall.
+
+## Capture both readers for longer story training
+
+**29 December 2026.** [F144](llm-fundamentals/00144-graph/README.md)
+passed input, rate, causality and displacement checks. Use matched
+graphs on both arms. Only Cross saved at least 10% at the training
+shape. Recheck on real batches and count data staging. Keep wall
+time and equal data as separate comparisons.

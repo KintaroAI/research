@@ -1,18 +1,5 @@
 [
   {
-    "id": "graph-speed",
-    "track": "infrastructure",
-    "title": "Reduce overhead at 2,048 bytes",
-    "cost": "4090, fixed-shape benchmarks",
-    "hypothesis": "Capturing the whole step removes enough host dispatch time to narrow the short-context gap.",
-    "test": "Capture the same optimizer step for both arms. Time matched eager and graph replays on the same device and across contexts.",
-    "prerequisite": "Verify changing inputs, dynamic rates, all optimizer steps and parameters against eager execution.",
-    "stop": "Reject a stale update or a regression. Never infer faster learning from operation counts.",
-    "evidence": [
-      "F143"
-    ]
-  },
-  {
     "id": "story-depth",
     "track": "main",
     "title": "Compare longer TinyStories learning",
