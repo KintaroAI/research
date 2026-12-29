@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 
 import numpy as np
-from typed_cue import cases, HELD, TASKS, STARTS
+from typed_cue import cases, HELD, TASKS, STARTS, PILOT, PROBE
 from rare_cue import ARMS
 
 PAGE = """<!doctype html>
@@ -36,42 +36,39 @@ th:first-child{text-align:left;width:20%}.good{background:#d2ede3}.bad{backgroun
 <h1>One digit in 2,048 bytes</h1>
 <p>Can a reader copy one distant digit? Compare a full block of repetitions with a single byte, then put a lowercase distractor in the next block.</p>
 <p id="setup" class="meta"></p></header>
-<section><h2>Weakest result per start</h2>
+<section><h2>Did the full reader qualify?</h2>
 <table id="overview"></table>
-<p class="meta">Minimum Cross accuracy over all distances and, for the letter task, conflicting indices. The required floor was 90%. A stopped task failed a Dense prerequisite.</p></section>
+<p class="meta">Lowest accuracy over all distances and any conflicting indices. Dense needed at least 90% for each pilot and main start. Cross ran only after both starts qualified. Its column shows the weaker of its two starts. A dash indicates a stopped test.</p></section>
 <div id="detail"><div class="controls" id="tasks"></div>
 <div class="controls">
 <label>Cue block <select id="block"><option>1</option><option>5</option><option>9</option></select></label>
-<label>Start <select id="seed"><option>1471</option><option>1472</option></select></label>
+<label>Start <select id="seed"><option value="1470">Pilot 1470</option><option selected>1471</option><option>1472</option></select></label>
 <label id="filter"><input type="checkbox" id="conflict" checked> Different indices only</label></div>
-<section><h2>What reaches the last byte?</h2>
+<section><h2>Where is the cue?</h2>
 <div id="track"></div><p id="path"></p>
-<p class="meta">Each square holds 128 bytes. The last query reads the last two blocks directly. Vertical lines divide four older ranges, each contributing one mean key and value per head. Earlier layers can relay information.</p>
+<p class="meta">Each square holds 128 bytes. Dense and Exact read all blocks directly. Cross reads the last two blocks directly. Vertical lines divide four older ranges, each contributing one mean key and value per head. Earlier layers can relay information.</p>
 </section>
 <section><h2>Correct answers</h2>
 <div id="chart" aria-live="polite"></div>
 <p class="meta" id="foot"></p>
-<p>Exact has the same starting weights and channel groups as Cross, with full attention. Dense also mixes all channels. Local never gets remote summaries. Erased removes them from the trained Cross at test time.</p>
+<p id="explain"></p><p>When a task qualifies, Exact has the same starting weights and channel groups as Cross, with full attention. Dense also mixes all channels. Local never gets remote summaries. Erased removes them from the trained Cross at test time.</p>
 </section>
 <section><h2>Change only the answer</h2>
 <div class="controls"><label>Filler <select id="example"></select></label><button id="miss">Next Cross error</button></div>
 <p id="context"></p><table id="matrix"></table>
 <p class="meta">All eight alternatives appear here. Green cells match the digit. Peach cells are errors. Each column is a separate model input.</p>
 </section>
-<p class="meta">Both starts share the same 64 held fillers per distance. Each cue condition has separate fits. The answer comes from eight logits after a fixed question mark. These runs test synthetic recall only.</p></div></main>
+<p class="meta">Main starts share 64 held fillers per distance. The pilot uses another 64. Each cue condition has separate fits. The answer comes from eight logits after a fixed question mark. These runs test synthetic recall only.</p></div></main>
 <script>
 const data=__DATA__, get=id=>document.getElementById(id)
-let task=data.available[0]
-const arms=['Dense','Exact','Cross','Local','Erased']
+let task='1'
 get('setup').textContent=data.setup
-get('overview').innerHTML='<tr><th>Copies</th><th>1471</th><th>1472</th></tr>'+
+get('overview').innerHTML='<tr><th>Copies</th><th>Pilot</th><th>Dense<br>1471</th><th>Dense<br>1472</th><th>Cross<br>min.</th></tr>'+
   ['128','16','1','typed'].map(t=>'<tr><th>'+(t==='typed'?'1 + letter':t)+'</th>'+
-    (data.available.includes(t)?data[t].worst.map(v=>'<td class="'+(v>=.9?'good':'bad')+'">'+(100*v).toFixed(1)+'%</td>').join(''):'<td colspan="2">Stopped</td>')+'</tr>').join('')
-get('detail').hidden=!task
+    data[t].worst.map(v=>v===null?'<td>—</td>':'<td class="'+(v>=.9?'good':'bad')+'">'+(100*v).toFixed(1)+'%</td>').join('')+'</tr>').join('')
 for(const [key,name] of [['128','128 copies'],['16','16 copies'],['1','One digit'],['typed','One + letter']]){
   const b=document.createElement('button')
   b.textContent=name
-  b.disabled=!data.available.includes(key)
   b.dataset.key=key
   b.onclick=()=>{task=key;draw()}
   get('tasks').appendChild(b)
@@ -80,8 +77,13 @@ for(let i=0;i<64;i++){get('example').add(new Option((i+1)+' / 64',i))}
 function draw(){
   const b=+get('block').value, start=(b-1)*16, noisy=task==='typed'
   const filter=noisy && get('conflict').checked
-  const rows=data[task][get('seed').value]
-  const examples=data[task].examples
+  const select=get('seed')
+  for(const option of select.options)option.disabled=!data[task][option.value]
+  if(!data[task][select.value])select.value=data[task]['1471']?'1471':'1470'
+  const {rows,examples}=data[task][select.value]
+  const arms=rows.Cross?['Dense','Exact','Cross','Local','Erased']:['Dense']
+  const focus=rows.Cross?'Cross':'Dense'
+  get('explain').textContent=select.value==='1470'?'This is the separate Dense pilot.':rows.Cross?'Both Dense starts qualified.':'A Dense start missed the floor. No other readers trained on this task.'
   const selected=+get('example').value, ix=start+selected
   const [p,q,d]=examples[ix]
   for(const node of get('tasks').children) node.setAttribute('aria-pressed',node.dataset.key===task)
@@ -91,7 +93,7 @@ function draw(){
     const cls=j===b?'signal':noisy && j===b+1?'noise':j>=15?'near':''
     return '<span class="'+cls+([8,12,14,15].includes(j)?' edge':'')+'">'+j+'</span>'
   }).join('')
-  get('path').textContent='The cue in block '+b+(noisy?' and decoy in block '+(b+1)+' feed':' feeds')+
+  get('path').textContent='In the planned Cross layout, the cue in block '+b+(noisy?' and decoy in block '+(b+1)+' feed':' feeds')+
     ' the same summary as every byte in blocks '+(b===9?'8–11.':'1–7.')
   let copies=0
   get('chart').innerHTML=arms.map(a=>{
@@ -102,16 +104,16 @@ function draw(){
         if(filter && label===decoy)return
         n++
         if(answer===label)correct++
-        else if(a==='Cross' && answer===decoy)copies++
+        else if(a===focus && answer===decoy)copies++
       })
     }
     const pct=100*correct/n
     return '<div class="line"><span>'+a+'</span><div class="track"><div class="fill '+
-      (a==='Cross'?'focus':a==='Local'||a==='Erased'?'muted':'')+'" style="width:'+pct+
+      (a===focus?'focus':a==='Local'||a==='Erased'?'muted':'')+'" style="width:'+pct+
       '%"></div></div><strong>'+correct+'/'+n+' · '+pct.toFixed(1)+'%</strong></div>'
   }).join('')
   get('foot').textContent='Dashed line at the registered 90% floor.'+
-    (noisy?' For scoring, letters a–h have indices 0–7. Cross returned the letter index in '+copies+' of 448 conflicts. The index is hidden from the reader.':'')
+    (noisy?' For scoring, letters a–h have indices 0–7. '+focus+' returned the letter index in '+copies+' of 448 conflicts. The index is hidden from the reader.':'')
   get('context').textContent='The answer starts at byte '+p+
     (noisy?'. The fixed letter is '+String.fromCharCode(97+d)+' at byte '+q+'.':'. All other bytes outside the cue stay fixed.')
   get('matrix').innerHTML='<thead><tr><th>Answer</th>'+Array.from({length:8},(_,i)=>
@@ -121,8 +123,9 @@ function draw(){
   let next=null
   for(let step=1;step<=64;step++){
     const i=start+(selected+step)%64
-    if(rows.Cross[i].some((v,k)=>v!==k && (!filter || examples[i][2]!==k))){next=i-start;break}
+    if(rows[focus][i].some((v,k)=>v!==k && (!filter || examples[i][2]!==k))){next=i-start;break}
   }
+  get('miss').textContent=next===null?'No '+focus+' errors':'Next '+focus+' error'
   get('miss').disabled=next===null
   get('miss').onclick=()=>{get('example').value=next;draw()}
 }
@@ -134,29 +137,36 @@ if(task)draw()
 
 def render(folder):
     verdict = json.loads((folder/'decision.json').read_text())
-    available = [t for t in TASKS if t in verdict['levels']]
-    data = dict(setup='480 updates · Random offsets · Eight answers per update', available=available)
-    for task in available:
-        probe = cases(task, HELD)
-        examples = []
-        for x in probe.x[:, 0]:
-            first = int(np.flatnonzero(x < 56)[0])
-            other = int(np.argmax(x >= 97))
-            examples.append([first+1, other+1, int(x[other])-97 if task == 'typed' else -1])
-        data[task] = dict(examples=examples, worst=[])
-        for seed in STARTS:
-            rows = data[task][seed] = {}
-            for arm in ARMS:
+    data = dict(setup='480 updates · Random offsets · Eight answers per update')
+    for task in TASKS:
+        data[task] = {}
+        dense, cross = [], []
+        for seed in (PILOT, *STARTS):
+            if not (folder/f'{task}-Dense-{seed}.json').is_file():
+                dense.append(None)
+                continue
+            probe = cases(task, PROBE if seed==PILOT else HELD)
+            examples = []
+            for x in probe.x[:, 0]:
+                first = int(np.flatnonzero(x < 56)[0])
+                other = int(np.argmax(x >= 97))
+                examples.append([first+1, other+1, int(x[other])-97 if task=='typed' else -1])
+            rows = {}
+            data[task][seed] = dict(examples=examples, rows=rows)
+            arms = ARMS if task in verdict['levels'] and seed != PILOT else ['Dense']
+            for arm in arms:
                 row = json.loads((folder/f'{task}-{arm}-{seed}.json').read_text())
                 if row['held'] != probe.identity():
                     raise ValueError('changed probe')
                 rows[arm] = row['final']['predictions']
                 if arm == 'Cross':
                     rows['Erased'] = row['erased']['predictions']
+                if arm in ('Dense', 'Cross'):
                     groups = row['final']['groups']
                     values = [g['correct']/512 for g in groups]
                     values.extend(g['recovered']/448 for g in groups if 'recovered' in g)
-                    data[task]['worst'].append(min(values))
+                    (dense if arm == 'Dense' else cross).append(min(values))
+        data[task]['worst'] = [*dense, min(cross, default=None)]
     path = folder/'comparison.html'
     path.write_text(PAGE.replace('__DATA__', json.dumps(data, separators=(',', ':'))))
     print(path)
