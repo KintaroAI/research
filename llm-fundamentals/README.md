@@ -321,6 +321,7 @@ pip install torch numpy
 | [00146-story-depth](./00146-story-depth/) | Running | Longer TinyStories fits with matched data and time. Compare held text scores and uncurated completions. |
 | [00147-typed-cue](./00147-typed-cue/) | Running | Qualify clean cue sizes and a different-alphabet decoy separately on four readers. |
 | [00148-rate-check](./00148-rate-check/) | Running | Test plateau rate and graph capture separately in the first 20k Dense updates. |
+| [00149-story-rate](./00149-story-rate/) | Planned | Repeat the long TinyStories comparison at 0.0003 if the short stability controls pass. |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 

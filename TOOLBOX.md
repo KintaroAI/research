@@ -1376,6 +1376,7 @@ These are disposable timing updates. [F146] is testing longer story fits
 at equal time and data.
 
 [F148] is checking learning rate and CUDA graph capture on the Dense control.
+[F149] is planned at a lower peak rate if the stability controls pass.
 
 [F145] **separate finding a digit from choosing by order.** When two
 remote digits differed, Dense chose the first 582 times and the second
@@ -3349,7 +3350,7 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-29 the toolbox links all **782 numbered reports**. The 237 recent records include replications,
+As of 2026-12-29 the toolbox links all **783 numbered reports**. The 238 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
@@ -3357,7 +3358,7 @@ used open tests and left the closed exam sealed.
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
 | Columns | 115 | [C17]–[C115] | Includes the earlier [C1]–[C16] baselines |
-| LLM fundamentals | 149 | [F22]–[F148] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
+| LLM fundamentals | 150 | [F22]–[F149] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 484 | [V482]–[V485] | Skips 00048 |
 
 A link under *Related* points to a variant, baseline, diagnostic or implementation in the same family. Some earlier
@@ -3666,6 +3667,7 @@ Run `./research check` after editing.
 [F146]: llm-fundamentals/00146-story-depth/README.md
 [F147]: llm-fundamentals/00147-typed-cue/README.md
 [F148]: llm-fundamentals/00148-rate-check/README.md
+[F149]: llm-fundamentals/00149-story-rate/README.md
 
 [V1]: visual-motor-agent/00001-pixel-agent-and-babbling/README.md
 [V2]: visual-motor-agent/00002-acting-without-reward/README.md

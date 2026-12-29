@@ -14,6 +14,21 @@
     ]
   },
   {
+    "id": "story-rate",
+    "track": "main",
+    "title": "Match story quality with stable training",
+    "cost": "4090, two starts up to 100k each",
+    "hypothesis": "One fifth peak rate supports a stable pair and reveals the cost of log-linear memory.",
+    "test": "Compare Dense with Cross at equal time and equal data. Separate the effects with Exact, Tree, Local and Small.",
+    "prerequisite": "F148 qualifies both lower-rate paths. Recheck the real data including all rates before proceeding.",
+    "stop": "Do not compare capacity against a collapsed model. Stop after unstable first pair.",
+    "evidence": [
+      "F146",
+      "F148",
+      "F144"
+    ]
+  },
+  {
     "id": "rate-check",
     "track": "infrastructure",
     "title": "Diagnose an unstable full-attention control",
