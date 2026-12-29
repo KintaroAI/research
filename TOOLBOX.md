@@ -1740,6 +1740,8 @@ All hierarchical readers learned faster early. No long-memory claim.
 
 [F210] will localize the need for exact blocks within four layers.
 
+[F211] will check if giving more detail to shorter intervals improves the frozen language reader.
+
 [F145] **separate finding a digit from choosing by order.** When two
 remote digits differed, Dense chose the first 582 times and the second
 583 times in 1,344 conflicts. Both Dense pilots missed the 90% gate.
@@ -3799,7 +3801,7 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-29 the toolbox links all **853 numbered reports**. The 305 recent records include replications,
+As of 2026-12-29 the toolbox links all **854 numbered reports**. The 306 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
@@ -3807,7 +3809,7 @@ used open tests and left the closed exam sealed.
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
 | Columns | 121 | [C17]–[C121] | Includes the earlier [C1]–[C16] baselines |
-| LLM fundamentals | 211 | [F22]–[F210] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
+| LLM fundamentals | 212 | [F22]–[F211] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 487 | [V482]–[V488] | Skips 00048 |
 
 A link under *Related* points to a variant, baseline, diagnostic or implementation in the same family. Some earlier
@@ -4184,6 +4186,7 @@ Run `./research check` after editing.
 [F208]: llm-fundamentals/00208-attention-menu/README.md
 [F209]: llm-fundamentals/00209-attention-moments/README.md
 [F210]: llm-fundamentals/00210-span-probe/README.md
+[F211]: llm-fundamentals/00211-menu-transfer/README.md
 
 [V1]: visual-motor-agent/00001-pixel-agent-and-babbling/README.md
 [V2]: visual-motor-agent/00002-acting-without-reward/README.md

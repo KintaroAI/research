@@ -12,6 +12,9 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+**[F211](llm-fundamentals/tasks/00199-menu-transfer.md) planned.** Check whether
+the F208 allocation advantage transfers to frozen TinyStories prediction.
+
 **[F210](llm-fundamentals/tasks/00198-span-probe.md) planned.** Check whether one wide layer can access medium-distance evidence.
 
 **[F209](llm-fundamentals/tasks/00197-attention-moments.md) in preparation.** Compare projected responses with more time groups.

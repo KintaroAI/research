@@ -1,0 +1,101 @@
+{
+  "id": "menu-transfer",
+  "plan": "llm-fundamentals/tasks/00199-menu-transfer.md",
+  "plan_sha256": "aefe4c2726eb287d17686705acde6577efd8b6d3631dd3a97d4ad031e810aa1d",
+  "setup": "Transfer F208 short-interval and calibrated allocation rules into frozen F157 readers on the 32 F189 passages. Share searches over 32 queries at equal attention slots.",
+  "claim": "Can short intervals improve TinyStories prediction?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "identity",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Verify models, report stream and the prior comparisons."
+    },
+    {
+      "metric": "errors",
+      "group": "profiles",
+      "op": "==",
+      "limit": 0,
+      "min_count": 64,
+      "reason": "Transfer the validation choices unchanged."
+    },
+    {
+      "metric": "errors",
+      "group": "targets",
+      "op": "==",
+      "limit": 0,
+      "min_count": 262144,
+      "reason": "F189 targets and row boundaries."
+    }
+  ],
+  "control": [
+    {
+      "metric": "max",
+      "group": "native",
+      "op": "<=",
+      "limit": 1,
+      "min_count": 16384,
+      "reason": "Both native readers qualify."
+    },
+    {
+      "metric": "max",
+      "group": "uniform",
+      "op": "<=",
+      "limit": 0.0001,
+      "min_count": 9,
+      "reason": "Equal-key exact control."
+    },
+    {
+      "metric": "min",
+      "group": "edit",
+      "op": ">=",
+      "limit": 0.0001,
+      "min_count": 22,
+      "reason": "New input affects the scores."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "max",
+      "group": "time8",
+      "op": "<=",
+      "limit": 0.0001,
+      "min_count": 2,
+      "reason": "Recover original Time8 validation logits."
+    },
+    {
+      "metric": "max",
+      "group": "future",
+      "op": "<=",
+      "limit": 0.0001,
+      "min_count": 22,
+      "reason": "Edit inside a tile. Earlier logits are invariant."
+    },
+    {
+      "metric": "max",
+      "group": "score",
+      "op": "<=",
+      "limit": 0.0001,
+      "min_count": 22,
+      "reason": "Independent normalization."
+    },
+    {
+      "metric": "max",
+      "group": "direct",
+      "op": "<=",
+      "limit": 0.0001,
+      "min_count": 96,
+      "reason": "FP64 direct group means for each real current query."
+    },
+    {
+      "metric": "errors",
+      "group": "layout",
+      "op": "==",
+      "limit": 0,
+      "min_count": 32,
+      "reason": "Causal coverage, valid priority order, counts and allocations."
+    }
+  ]
+}

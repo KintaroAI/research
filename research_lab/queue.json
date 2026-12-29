@@ -1,5 +1,21 @@
 [
   {
+    "id": "menu-transfer",
+    "track": "integration",
+    "title": "Can short intervals improve TinyStories prediction?",
+    "hypothesis": "will check if giving more detail to shorter intervals improves the frozen language reader.",
+    "test": "Transfer F208 short-interval and calibrated allocation rules into frozen F157 readers on the 32 F189 passages. Share searches over 32 queries at equal attention slots.",
+    "prerequisite": "Match F189 Time8, verify the F208 profiles and test causal indexing against raw FP64 means on validation.",
+    "stop": "Stop on failed admission, changed inputs, nonfinite scores or twelve minutes per command.",
+    "cost": "Two frozen starts, 32 rows, eleven FP32 readers.",
+    "evidence": [
+      "F178",
+      "F180",
+      "F189",
+      "F208"
+    ]
+  },
+  {
     "id": "span-probe",
     "track": "integration",
     "title": "Can one wide layer recover changed names?",
