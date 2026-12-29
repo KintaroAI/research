@@ -1,0 +1,45 @@
+{
+  "id": "latent-edits",
+  "plan": "llm-fundamentals/tasks/00181-latent-edits.md",
+  "plan_sha256": "e5032b3cf0761b462ff8929a7dc0dc477b939c52e949e2dd6df450d80da630de",
+  "setup": "Apply two paired average differences on held adjective and noun pairings. Score whole phrases and unaffected words.",
+  "claim": "Can two independent word edits compose in a frozen message?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "identity",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3,
+      "reason": "Check source and both checkpoints."
+    }
+  ],
+  "control": [
+    {
+      "metric": "min",
+      "group": "direct",
+      "op": ">=",
+      "limit": 0.75,
+      "min_count": 4,
+      "reason": "All four validation phrases readable."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "max",
+      "group": "isolation",
+      "op": "<=",
+      "limit": 0.0001,
+      "min_count": 4,
+      "reason": "Record independence."
+    },
+    {
+      "metric": "max",
+      "group": "norm",
+      "op": "<=",
+      "limit": 0.0001,
+      "min_count": 2,
+      "reason": "Matched coordinate permutation."
+    }
+  ]
+}

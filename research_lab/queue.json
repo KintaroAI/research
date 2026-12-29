@@ -1,5 +1,19 @@
 [
   {
+    "id": "latent-edits",
+    "track": "integration",
+    "title": "Can two independent word edits compose in a frozen message?",
+    "hypothesis": "will test whether word edits learned in different pairings compose.",
+    "test": "Apply two paired average differences on held adjective and noun pairings. Score whole phrases and unaffected words.",
+    "prerequisite": "Check a direct readout of all four pairs, norm matching and isolation.",
+    "stop": "Stop at failed admission or four minutes compute.",
+    "cost": "One fixed source and reader. No updates.",
+    "evidence": [
+      "F191",
+      "F192"
+    ]
+  },
+  {
     "id": "compact-clock",
     "track": "integration",
     "title": "Can compact Dense beat Cycle in the same training time?",

@@ -12,6 +12,9 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+**[F193](llm-fundamentals/tasks/00181-latent-edits.md) planned.** Check whether
+adjective and noun changes combine in a frozen code.
+
 **December 29 · [F192](llm-fundamentals/00192-latent-bits/README.md) complete.**
 128 bytes kept 86.51% exact unseen groups with frozen readers.
 [Hypothesis](LEARNED_SUMMARIES.md) · [Reader](llm-fundamentals/00191-latent-recipient/README.md)

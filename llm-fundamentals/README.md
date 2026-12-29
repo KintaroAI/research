@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-29)** · 193 experiments listed. [F00192](00192-latent-bits/README.md). 128-byte messages kept 86.51% exact unseen groups. Test reusable edits.
+**State (2026-12-29)** · 194 experiments listed. [F00192](00192-latent-bits/README.md). 128-byte messages kept 86.51% exact unseen groups. Test reusable edits.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -365,6 +365,7 @@ pip install torch numpy
 | [00190-latent-message](./00190-latent-message/) | Passed | Ordered reconstruction of eight frozen states through one vector left 4.06% relative squared error. Native top choices survived 86.72% at completed boundaries. |
 | [00191-latent-recipient](./00191-latent-recipient/) | Passed | New supervised recipient restored 89.86% of unseen eight-byte groups from frozen Ordered messages. Mean reached 0.41% and Set 4.41%. |
 | [00192-latent-bits](./00192-latent-bits/) | Passed | Four-bit messages kept 86.51% of unseen groups intact and 4.86% relative state error. Two-bit recovery dropped to 42.22%. |
+| [00193-latent-edits](./00193-latent-edits/) | Planned | Can two independent word edits compose in a frozen message? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 
