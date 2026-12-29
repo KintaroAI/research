@@ -1,4 +1,4 @@
-"""Local progress report for F165–F170. Never read training data or modify a fit."""
+"""Local progress report for F165–F171. Never read training data or modify a fit."""
 import argparse
 import datetime
 import html
@@ -14,6 +14,9 @@ RUNS = {
     168: ('001_names', 'Earlier names', 'Test whether changing one earlier name changes the next choice in both directions.'),
     169: ('001_groups', 'Larger groups', 'Double the channels per group and compare two schedules for changing partners.'),
     170: ('001_transfer', 'Unfamiliar spellings', 'Replace Lily and Lucy with invented names in 225 matched passages.'),
+}
+OPTIONAL_RUNS = {
+    171: ('001_latency', 'Cached inference', 'Compare reading 511 bytes with one more byte using stored keys and values.'),
 }
 LABELS = {1024: 'RTX 3090', 2048: 'RTX 4090'}
 SEEDS = (1461, 1462)
@@ -133,7 +136,9 @@ def landing(out, roots, final):
     stamp = datetime.datetime.now(datetime.timezone.utc).strftime('%d %b %Y · %H:%M UTC')
     cards = []
     links = []
-    for run, (name, title, caption) in RUNS.items():
+    available = RUNS | {k: v for k, v in OPTIONAL_RUNS.items() if k in roots and
+                        all((roots[k]/f).is_file() for f in ('verified.json', 'comparison.html'))}
+    for run, (name, title, caption) in available.items():
         root = roots[run]
         page = root/'comparison.html'
         section = ''
@@ -173,7 +178,7 @@ def landing(out, roots, final):
     tmp.write_text(text, encoding='utf-8')
     tmp.replace(out)
     if final:
-        assert len(links) == len(RUNS)
+        assert len(links) == len(available)
         with ZipFile(out.parent.with_suffix('.zip'), 'w', compression=ZIP_DEFLATED) as archive:
             archive.write(out, out.parent.name+'/index.html')
             for source, name in links:
@@ -331,5 +336,5 @@ if __name__ == '__main__':
     parser.add_argument('--out', type=Path)
     args = parser.parse_args()
     roots = {i: (args.scratch/str(i) if args.scratch else args.store/f'exp_{i:05d}')/description[0]
-             for i, description in RUNS.items()}
+             for i, description in (RUNS | OPTIONAL_RUNS).items()}
     landing(args.out or args.store.parent/'2026-12-29-channels/index.html', roots, args.final)
