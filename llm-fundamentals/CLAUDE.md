@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-29) · F00160 · Cross lost 0.00251 and 0.00003 bits per byte with unrelated summaries at 8k. Removing summaries exaggerated the apparent dependence. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-29) · F00162 · Prioritizing capitals with 16 exact earlier positions kept 106 and 112 of 128 name pairs but badly degraded general prediction on frozen Dense. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 
@@ -68,6 +68,11 @@ independent FP64 losses against the original thresholds.
 [F160](00160-summary-content/README.md) changes only older summaries
 on frozen Cross. Use the aligned donor and erasure controls together.
 The first start inspired the test.
+
+[F162](00162-name-landmarks/README.md) applies exact sparse
+visibility to a frozen Dense with an existing copying skill.
+Keep the same priority permutation between masks. Measure ordinary
+loss as well as pair retrieval.
 
 ## Build & Test Commands
 

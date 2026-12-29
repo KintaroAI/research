@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-29)** · 164 experiments listed. [F00160](00160-summary-content/README.md). Cross lost 0.00251 and 0.00003 bits per byte with unrelated summaries at 8k. Removing summaries exaggerated the apparent dependence.
+**State (2026-12-29)** · 164 experiments listed. [F00162](00162-name-landmarks/README.md). Prioritizing capitals with 16 exact earlier positions kept 106 and 112 of 128 name pairs but badly degraded general prediction on frozen Dense.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -334,7 +334,7 @@ pip install torch numpy
 | [00159-normalized-cost](./00159-normalized-cost/) | Complete | In four matched 4090 rounds Tree ran 1.501–1.504× as fast as Dense at 8,192. Halving parameters by grouping channels slowed both readers. |
 | [00160-summary-content](./00160-summary-content/) | Inconclusive | Substituting another passage recovered 76% and 91% of the 8k Cross erasure cost. Both matching penalties fell below 0.005 bits per byte. |
 | [00161-tree-long](./00161-tree-long/) | Planned | Train full channel projections with pooled history at 8,192 bytes after the F156 control won twice. |
-| [00162-name-landmarks](./00162-name-landmarks/) | Planned | Compare exact bytes at capitals with a random sample in two frozen full readers. |
+| [00162-name-landmarks](./00162-name-landmarks/) | Complete | In frozen Dense with 16 exact keys per older range, Capitals got 106 and 112 of 128 name pairs at 256–511 bytes. Random got 1 and 9. Ordinary loss worsened by 0.41 and 1.22 bits per byte. |
 | [00163-prefix-keys](./00163-prefix-keys/) | Planned | Reserve four early positions within the F162 memory budget and check loss and names. |
 
 ## Improvement Ideas: Encouraging Delayed Generalization

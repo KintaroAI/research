@@ -745,3 +745,10 @@ within the same fixed number of minutes?
 recovered most of the erasure cost with unrelated summaries.
 Does keeping keys fixed and replacing values alone recover as
 much, even at opportunities to copy one identifiable fact?
+
+## Which exact positions would a sparse reader choose without capitalization?
+
+**29 December 2026.** [F162](llm-fundamentals/00162-name-landmarks/README.md)
+used a strong clue. Can a causal selector without spelling rules
+recover paired names and unrelated facts while preserving general
+prediction, if it has to learn using the restricted input from scratch?

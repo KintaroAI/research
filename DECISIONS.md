@@ -1465,3 +1465,11 @@ as separate comparisons.
 found that zeroing summaries cost more than replacing them with a
 different story on every start. Measure the matching effect explicitly
 and reserve claims about facts for a paired intervention.
+
+## Report ordinary loss beside sparse retrieval
+
+**29 December 2026.** [F162](llm-fundamentals/00162-name-landmarks/README.md)
+retained nearly the full count of paired names at 256–511 bytes
+while validation got much worse. Require a separate loss budget and
+matched position count. Include the longer 640+ test even when it
+cannot serve as the positive control.

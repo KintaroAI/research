@@ -14,20 +14,6 @@
     ]
   },
   {
-    "id": "name-landmarks",
-    "track": "exploration",
-    "title": "Select exact old positions around capital letters",
-    "hypothesis": "A few exact capital and following bytes recover copy behavior for a frozen Dense model.",
-    "test": "Change only visibility, comparing local, random and capitals to full attention on F158 name pairs.",
-    "prerequisite": "Qualified controls and matched indices. Require full attention to reproduce every original count and solve at least 96/128 at 256–511.",
-    "stop": "No trained sparse claim. Stop on failed controls or ten minutes of measurement.",
-    "cost": "3090 after F160, ten minutes maximum",
-    "evidence": [
-      "F156",
-      "F158"
-    ]
-  },
-  {
     "id": "tree-landmarks",
     "track": "main",
     "title": "Can a few exact past positions restore names in a pooled reader?",

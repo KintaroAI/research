@@ -36,11 +36,14 @@ the final quality threshold. Use the new FP64 audit.
 first Tree fit finished at 0.70786 bits/byte, pending audit. Second
 started at 11:27 UTC. Check `./lab status tree161` and
 `/tmp/loglm-4aJuAh/161/main.log`. Compare quality across matched
-data and use F159 for speed. Keep the closed exam sealed. Check
-[F162](llm-fundamentals/tasks/00150-name-landmarks.md) on the 3090.
-It tests exact older positions around capitals on frozen Dense.
-Names improved, but loss rose. [F163](llm-fundamentals/tasks/00151-prefix-keys.md)
-will test reserving four initial keys on the same frozen reader.
+data and use F159 for speed. Keep the closed exam sealed.
+
+[F162](llm-fundamentals/00162-name-landmarks/README.md) retained 106
+and 112 of 128 name pairs on frozen Dense at 256–511 bytes with
+priority for capitals. Random got 1 and 9. General loss went up by
+0.41 and 1.22 bits per byte. Check `./lab status prefix163` for
+[F163](llm-fundamentals/tasks/00151-prefix-keys.md) on the 3090
+reserving four positions in the first block.
 
 **Methods.** [F151](llm-fundamentals/00151-qk-scale/README.md)
 normalized queries and keys after several late collapses. All eight

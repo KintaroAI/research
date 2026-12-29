@@ -1485,7 +1485,12 @@ bits/byte versus 0.010359 and 0.000352 for zeros. Neither start
 showed a matching effect above 0.005. A nonempty unrelated slot
 can recover most of the erasure loss. Use both controls.
 [F161] will train Tree at 8,192 if measured cost leaves time for a complete comparison.
-[F162] will test a fixed number of exact positions in each older range using frozen Dense.
+[F162] kept 16 exact positions per older range. Giving capitals and
+their next three bytes priority recovered 106 and 112 of 128
+paired names at 256–511 bytes in frozen Dense. Random got 1 and 9,
+full attention 107 and 116. Ordinary loss went up by 0.41 and
+1.22 bits/byte. The mask used a task-specific clue and inherited
+copy skills. [Inspect direct access](/home/user/data/research/llm-fundamentals/exp_00162/001_landmarks/comparison.html).
 [F163] will reserve four initial positions with the same memory budget.
 
 [F145] **separate finding a digit from choosing by order.** When two
