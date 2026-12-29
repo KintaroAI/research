@@ -12,14 +12,14 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-**Active through 14:22 UTC on December 29.** [F169](llm-fundamentals/00169-channel-groups/README.md)
-verified the final eight fits. Cycle256 recovered 62–64% of the gap
-at 2,048, but the primary result split at 1,024.
-[F170](llm-fundamentals/tasks/00158-channel-transfer.md) tests unseen spellings.
-Check `./lab status channels170` and `/tmp/channel-487MSp7d/170`.
+**Active through 14:22 UTC on December 29.** [F170](llm-fundamentals/00170-channel-transfer/README.md)
+found Cycle tracked 205 and 196 invented name pairs. Compact Dense
+tracked 216 and 221. The primary margin was inconclusive.
+[F171](llm-fundamentals/tasks/00159-channel-latency.md) checks cached inference.
+Check `./lab status channels171` and `/tmp/channel-487MSp7d/171`.
 
-Then [F171](llm-fundamentals/tasks/00159-channel-latency.md) checks inference if six minutes remain.
-Keep ordinary full causal attention. [F167](llm-fundamentals/00167-channel-budget/README.md)
+[F169](llm-fundamentals/00169-channel-groups/README.md) found wider groups helpful
+at 2,048. The winner reversed between starts at 1,024. [F167](llm-fundamentals/00167-channel-budget/README.md)
 supports narrower Dense for training efficiency. [Channel comparisons](/home/user/data/research/2026-12-29-channels/index.html).
 
 [December 28 interactive guide](/home/user/data/research/2026-12-28/morning.html) · [All 90 reports, plans and demos](/home/user/data/research/2026-12-28/reports.html) · [Offline ZIP](/home/user/data/research/2026-12-28.zip)

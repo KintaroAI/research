@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-29)** · 172 experiments listed. [F00169](00169-channel-groups/README.md). At 1,024 the winning schedule reversed. At 2,048 Cycle256 recovered 62–64% of the loss gap but compact Dense 768 still led.
+**State (2026-12-29)** · 172 experiments listed. [F00170](00170-channel-transfer/README.md). Cycle got 205 and 196 novel name pairs out of 225 against 216 and 221 for compact Dense. Transfer remains uncertain at the stated margin.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -342,7 +342,7 @@ pip install torch numpy
 | [00167-channel-budget](./00167-channel-budget/) | Negative | Compact Dense won all seven comparisons including Cycle 2,048 vs Dense 512 at similar size and Dense 1,024 at similar time. |
 | [00168-channel-names](./00168-channel-names/) | Inconclusive | Cycle 2,048 got 93 and 101 of 116 name pairs. Dense got 95 and 103. A lower bound of −10.34 points missed the −10 margin. |
 | [00169-channel-groups](./00169-channel-groups/) | Inconclusive | Wider local groups recovered 71% then 19% of the Dense gap at 1,024. At 2,048 they recovered 62–64%. Compact Dense 768 still led. |
-| [00170-channel-transfer](./00170-channel-transfer/) | Planned | Do readers track a name they have never seen in training? |
+| [00170-channel-transfer](./00170-channel-transfer/) | Inconclusive | Cycle tracked 205 and 196 of 225 invented pairs. Compact Dense 512 got 216 and 221. The ten-point transfer criterion was inconclusive. |
 | [00171-channel-latency](./00171-channel-latency/) | Planned | Does a training speedup survive cached inference? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization

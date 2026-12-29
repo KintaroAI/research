@@ -1553,7 +1553,14 @@ won one start and lost the other. The primary half-gap test split.
 At 2,048 Cycle256 recovered 62–64% of the gap but still lost to
 Dense 768 on time and loss. [Compare schedules](/home/user/data/research/llm-fundamentals/exp_00169/001_groups/comparison.html).
 
-[F170] will test whether a choice between familiar names carries over to unseen spellings.
+[F170] **Change the spelling and keep the story.** On 225 matched
+stories, check both forms of an unseen spelling pair. Use the actual
+input and target rows to exclude even substring exposure. Resample
+by spelling pair. Cycle scored 219 and 222 familiar, then 205 and
+196 invented. Fixed dropped to 141 and 191. Dense 512 reached 216
+and 221 invented. Cycle always preferred Qumy over Qiqy in all 14
+stories on both starts. With only 16 novel pairs and one familiar pair,
+this cannot isolate the effect of frequency. [Compare versions](/home/user/data/research/llm-fundamentals/exp_00170/001_transfer/comparison.html).
 
 [F171] will compare one cached byte against processing a complete prefix for the same trained readers.
 

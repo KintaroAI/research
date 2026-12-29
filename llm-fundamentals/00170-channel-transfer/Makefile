@@ -22,3 +22,7 @@ report:
 	CUDA_VISIBLE_DEVICES="" $(PYTHON) -Bu ../dev/channel_transfer.py report $(ARGS)
 page:
 	$(PYTHON) -B ../dev/show_channel_transfer.py "$(OUT)"
+
+.PHONY: spellings
+spellings:
+	$(PYTHON) -B ../dev/channel_spelling_errors.py "$(OUT)"

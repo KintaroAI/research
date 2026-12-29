@@ -814,3 +814,12 @@ found a 0.047 loss increase on one start and a 0.050 decrease
 on the other from changing partners once per layer. Initialization
 and training rows both varied across starts. Cross those two factors
 before attributing the reversal to either.
+
+## Does recognizing a name permit generating it?
+
+**29 December 2026.** [F170](llm-fundamentals/00170-channel-transfer/README.md)
+found 216 and 221 of 225 invented pairs for compact Dense
+and 205 and 196 for Cycle. Try an independent set of spelling
+pairs and generate the second name without restricting the
+answer choices. Report spelling errors and missed name positions
+separately.

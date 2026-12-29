@@ -1538,3 +1538,11 @@ beat Butterfly at equal width and parameter count on both starts.
 Favor this grouped control at 2,048. Keep compact Dense for efficient
 training. Revisit the schedule if more starts reproduce a clear
 difference at 1,024.
+
+## Keep novel spellings as a separate generalization check
+
+**29 December 2026.** [F170](llm-fundamentals/00170-channel-transfer/README.md)
+found that Fixed could track 211 familiar names and only
+141 invented names on one start. Even the smaller Dense did well
+on both. Retain the unfamiliar-name check. Seek confirmation on
+new prefixes and spellings before generalizing the rankings.

@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-29) · F00169 · At 1,024 the winning schedule reversed. At 2,048 Cycle256 recovered 62–64% of the loss gap but compact Dense 768 still led. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-29) · F00170 · Cycle got 205 and 196 novel name pairs out of 225 against 216 and 221 for compact Dense. Transfer remains uncertain at the stated margin. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 
@@ -102,6 +102,9 @@ and score both whole names on each version. Preserve the F158 selector and verif
 
 [F169](00169-channel-groups/README.md) requires matched initialization between the two partner schedules.
 Compare with Butterfly at equal parameter count at 1,024. Use F167 for a compact alternative.
+
+[F170](00170-channel-transfer/README.md) holds stories fixed while changing the candidate pair to
+unseen spellings. Exclude both training streams and resample by pair identity.
 
 ## Build & Test Commands
 
