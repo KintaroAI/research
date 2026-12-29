@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-29)** · 190 experiments listed. [F00188](00188-search-exception/README.md). Key exceptions rescued sparse recall on both adapted readers. Check ordinary TinyStories.
+**State (2026-12-29)** · 190 experiments listed. [F00189](00189-search-transfer/README.md). Keeping an exceptional key helped all 32 passages on both starts. Full remained faster and better.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -361,7 +361,7 @@ pip install torch numpy
 | [00186-search-lookup](./00186-search-lookup/) | Negative | Fresh question search beat recency but missed recall. Exhaustive final reads recovered 96/96 and 71/96 groups on two sparse histories. |
 | [00187-search-suffix](./00187-search-suffix/) | Passed | Restoring 32 final positions in all layers first qualified both readers. Exact recovery needed 1024 of the tested sizes. Confidence retries missed confident errors. |
 | [00188-search-exception](./00188-search-exception/) | Passed | Preserving the most unusual key in each group solved 81/84 and 96/96 complete groups across two probes per start. Matched average and random controls solved at most 17. |
-| [00189-search-transfer](./00189-search-transfer/) | Planned | Does exceptional key retention help ordinary text? |
+| [00189-search-transfer](./00189-search-transfer/) | Passed | Key beat both equal-slot controls on 32/32 passages at both starts. It remained 0.030–0.034 bits/byte worse and about three times slower than Full. |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 

@@ -1682,3 +1682,10 @@ errors or establish trustworthy stopping.
 passed all association gates without marker labels or dense
 fallback. Charge the work of detecting exceptions and keep
 random and time splits as controls.
+
+## Keep exception retention as a quality control
+
+**29 December 2026.** [F189](llm-fundamentals/00189-search-transfer/README.md)
+transferred the F188 result to ordinary text. Keep the
+implementation as a reference for lossy aggregation. Full
+remains the latency and quality baseline.

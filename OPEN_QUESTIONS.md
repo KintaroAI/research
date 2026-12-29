@@ -960,3 +960,10 @@ summary counts.
 qualified synthetic retrieval with two conspicuous records.
 Measure actual text loss on unadapted pretrained weights, with
 the same local and shared routes and matched summary slots.
+
+## Can a learned message reconstruct ordered language states?
+
+**29 December 2026.** [F189](llm-fundamentals/00189-search-transfer/README.md)
+showed that the contents of a summary matter beyond the
+number of entries. Test the [learned summaries plan](LEARNED_SUMMARIES.md)
+using a separate decoder and unchanged source model.

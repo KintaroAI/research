@@ -12,18 +12,15 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-**[F189](llm-fundamentals/tasks/00177-search-transfer.md) planned.** Test exception
-retention with the original language models and unmodified story passages.
-
-**December 29 · [F188](llm-fundamentals/00188-search-exception/README.md) complete.**
-Keeping one exceptional key per group rescued sparse retrieval
-on both starts. Equal time slots and random exceptions failed.
-[Suffix recovery](llm-fundamentals/00187-search-suffix/README.md)
+**December 29 · [F189](llm-fundamentals/00189-search-transfer/README.md) complete.**
+Keeping an exceptional key helped all 32 story passages on both
+starts. Full was more accurate and about three times faster.
+[Association test](llm-fundamentals/00188-search-exception/README.md)
 · [Learned summaries](LEARNED_SUMMARIES.md) · [Budget ideas](ATTENTION_BUDGETS.md).
 
-**Next through 19:08 UTC.** Check transfer to natural TinyStories
-using original F157 weights. Then test learned latent compression
-if time permits. Keep F173 channel timing separate.
+**Next through 19:08 UTC.** Test learned compression and decoding
+of ordered language states against mean pooling. Keep the original
+F173 timing direction separate.
 
 [December 28 interactive guide](/home/user/data/research/2026-12-28/morning.html) · [All 90 reports, plans and demos](/home/user/data/research/2026-12-28/reports.html) · [Offline ZIP](/home/user/data/research/2026-12-28.zip)
 

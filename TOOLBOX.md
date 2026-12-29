@@ -1663,7 +1663,10 @@ fully sparse attention. They solved 81–96 of 96 groups against
 1–9 for equal-sized time splits and 3–17 for random exceptions.
 No result on physical storage or video follows.
 
-[F189] will test F188 exceptional keys against equal slots on ordinary TinyStories.
+[F189] **Confirm rare-event benefits on ordinary text.** On TinyStories
+the exceptional-key rule improved all 32 passages at both starts by
+0.00982 and 0.00552 bits/byte over equal-time splits on average.
+Native Full remained 0.030–0.034 better and 2.8–3.1 times faster.
 
 [F145] **separate finding a digit from choosing by order.** When two
 remote digits differed, Dense chose the first 582 times and the second

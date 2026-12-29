@@ -199,6 +199,9 @@ resembles the event. This remains a proposal for video.
 * [F188](llm-fundamentals/00188-search-exception/README.md) kept
   the most unusual key in each group separate from the rest.
   Both frozen synthetic readers passed without any dense fallback.
+* [F189](llm-fundamentals/00189-search-transfer/README.md) found
+  lower loss than equal-slot controls on 32/32 ordinary passages
+  for both starts. Full was more accurate and faster.
 
 ## Evaluation checklist
 

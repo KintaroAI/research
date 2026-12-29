@@ -1,20 +1,5 @@
 [
   {
-    "id": "search-transfer",
-    "track": "integration",
-    "title": "Does exceptional key retention help ordinary text?",
-    "hypothesis": "will test F188 exceptional keys against equal slots on ordinary TinyStories.",
-    "test": "Measure original F157 reader loss on 32 open TinyStories passages with F188 summary policies.",
-    "prerequisite": "Check F188 evidence, inputs, weights, timing setup, shifts, dense competence and FP64 reference.",
-    "stop": "Stop at failed admission or 12 minutes compute.",
-    "cost": "Two frozen starts and five policies, 32 × 8192 targets each.",
-    "evidence": [
-      "F180",
-      "F185",
-      "F188"
-    ]
-  },
-  {
     "id": "compact-clock",
     "track": "integration",
     "title": "Can compact Dense beat Cycle in the same training time?",

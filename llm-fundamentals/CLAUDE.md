@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-29) · F00188 · Key exceptions rescued sparse recall on both adapted readers. Check ordinary TinyStories. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-29) · F00189 · Keeping an exceptional key helped all 32 passages on both starts. Full remained faster and better. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 
@@ -164,6 +164,9 @@ and check errors that survive high-confidence exits.
 
 [F188](00188-search-exception/README.md) keeps the farthest key and its correct value out of the mean. Check
 weighted counts, rare access and random versus time-matched controls.
+
+[F189](00189-search-transfer/README.md) uses unadapted F157 weights for exception transfer. Keep the original
+Time8 reduction and match score slots among the new controls.
 
 ## Build & Test Commands
 
