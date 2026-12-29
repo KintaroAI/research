@@ -1679,7 +1679,10 @@ A fresh decoder restored 89.86% of unseen groups exactly from
 Ordered versus 4.41% Set and 0.41% Mean. Reassigning messages erased
 all exact hits. This took supervision and a wide channel.
 
-[F192] will test how much precision a stored message needs for both readers.
+[F192] **Measure stored bits with both recipients.**
+Four bits per coordinate retained 86.51% exact unseen groups
+and 4.86% relative state error. Two bits left only 42.22% of
+groups. The 128-byte payload exceeds raw text by 16×.
 
 [F145] **separate finding a digit from choosing by order.** When two
 remote digits differed, Dense chose the first 582 times and the second

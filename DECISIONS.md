@@ -1702,3 +1702,9 @@ material before claiming reusable messages.
 **29 December 2026.** [F191](llm-fundamentals/00191-latent-recipient/README.md)
 let a new supervised recipient read the message. Keep the sender
 and recipients frozen and measure both after a real storage round trip.
+
+## Test content reuse separately from storage size
+
+**29 December 2026.** [F192](llm-fundamentals/00192-latent-bits/README.md)
+packed contextual states. The smaller payload alone says little
+about whether one component of the message has a stable use.

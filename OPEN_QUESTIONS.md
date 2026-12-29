@@ -980,3 +980,10 @@ unseen sequences and verify the effect of exchanging messages.
 **29 December 2026.** [F191](llm-fundamentals/00191-latent-recipient/README.md)
 used 256 FP32 coordinates to describe eight states. Test lower
 precision against both readouts and charge shared tables separately.
+
+## Can a learned description change one word in isolation?
+
+**29 December 2026.** [F192](llm-fundamentals/00192-latent-bits/README.md)
+recovered whole messages at several precisions. Try a fixed
+message difference across different phrases, alone and together
+with another independently measured change.

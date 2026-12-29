@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-29)** · 193 experiments listed. [F00191](00191-latent-recipient/README.md). An independent supervised reader recovered 89.86% of unseen eight-byte groups. Charge the payload.
+**State (2026-12-29)** · 193 experiments listed. [F00192](00192-latent-bits/README.md). 128-byte messages kept 86.51% exact unseen groups. Test reusable edits.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -364,7 +364,7 @@ pip install torch numpy
 | [00189-search-transfer](./00189-search-transfer/) | Passed | Key beat both equal-slot controls on 32/32 passages at both starts. It remained 0.030–0.034 bits/byte worse and about three times slower than Full. |
 | [00190-latent-message](./00190-latent-message/) | Passed | Ordered reconstruction of eight frozen states through one vector left 4.06% relative squared error. Native top choices survived 86.72% at completed boundaries. |
 | [00191-latent-recipient](./00191-latent-recipient/) | Passed | New supervised recipient restored 89.86% of unseen eight-byte groups from frozen Ordered messages. Mean reached 0.41% and Set 4.41%. |
-| [00192-latent-bits](./00192-latent-bits/) | Planned | How small can the stored message be? |
+| [00192-latent-bits](./00192-latent-bits/) | Passed | Four-bit messages kept 86.51% of unseen groups intact and 4.86% relative state error. Two-bit recovery dropped to 42.22%. |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 

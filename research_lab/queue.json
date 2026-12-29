@@ -1,19 +1,5 @@
 [
   {
-    "id": "latent-bits",
-    "track": "integration",
-    "title": "How small can the stored message be?",
-    "hypothesis": "will test how much precision a stored message needs for both readers.",
-    "test": "Pack frozen Ordered summaries at six precisions. Check unseen group recovery and hidden state error.",
-    "prerequisite": "Check original predictions and hashes, byte layout, isolation and edits.",
-    "stop": "Stop at failed admission or five minutes compute.",
-    "cost": "Six frozen readouts on a single checkpoint.",
-    "evidence": [
-      "F190",
-      "F191"
-    ]
-  },
-  {
     "id": "compact-clock",
     "track": "integration",
     "title": "Can compact Dense beat Cycle in the same training time?",

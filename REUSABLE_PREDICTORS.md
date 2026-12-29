@@ -12,16 +12,13 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-**[F192](llm-fundamentals/tasks/00180-latent-bits.md) planned.** Can both
-recipients use the same packed vector?
-
-**December 29 · [F191](llm-fundamentals/00191-latent-recipient/README.md) complete.**
-A new supervised reader recovered 89.86% of unseen eight-byte groups
-exactly. [Hypothesis](LEARNED_SUMMARIES.md) · [Encoder](llm-fundamentals/00190-latent-message/README.md)
+**December 29 · [F192](llm-fundamentals/00192-latent-bits/README.md) complete.**
+128 bytes kept 86.51% exact unseen groups with frozen readers.
+[Hypothesis](LEARNED_SUMMARIES.md) · [Reader](llm-fundamentals/00191-latent-recipient/README.md)
 · [Read budgets](ATTENTION_BUDGETS.md).
 
-**Next through 19:08 UTC.** Test how much precision both readers
-require. Keep long-term stability and F173 channel timing separate.
+**Next through 19:08 UTC.** Test changing an individual word in
+another pairing. Keep F173 channel timing separate.
 
 [December 28 interactive guide](/home/user/data/research/2026-12-28/morning.html) · [All 90 reports, plans and demos](/home/user/data/research/2026-12-28/reports.html) · [Offline ZIP](/home/user/data/research/2026-12-28.zip)
 

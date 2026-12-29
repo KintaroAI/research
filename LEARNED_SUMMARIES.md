@@ -140,3 +140,10 @@ training samples. Mean and Set kept only 0.41% and 4.41% of groups.
 Reassigning the messages gave zero exact recoveries. The recipient
 learned from direct supervision. This establishes readability in
 one model family. The next question is how many bits it used.
+
+[F192](llm-fundamentals/00192-latent-bits/README.md) kept both readers
+frozen. Packing four bits per coordinate kept 86.51% of unseen
+groups exact with 4.86% relative state error. Two bits preserved
+only 42.22% of groups. The 128-byte message is 64× smaller than
+the FP32 states and 16× larger than the raw input. Store the
+2,048-byte calibration table once per encoder version.
