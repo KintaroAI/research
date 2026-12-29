@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-29)** · 191 experiments listed. [F00190](00190-latent-message/README.md). Learned ordered compression retained 86.72% of native boundary top choices. Check a new recipient.
+**State (2026-12-29)** · 192 experiments listed. [F00190](00190-latent-message/README.md). Learned ordered compression retained 86.72% of native boundary top choices. Check a new recipient.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -363,6 +363,7 @@ pip install torch numpy
 | [00188-search-exception](./00188-search-exception/) | Passed | Preserving the most unusual key in each group solved 81/84 and 96/96 complete groups across two probes per start. Matched average and random controls solved at most 17. |
 | [00189-search-transfer](./00189-search-transfer/) | Passed | Key beat both equal-slot controls on 32/32 passages at both starts. It remained 0.030–0.034 bits/byte worse and about three times slower than Full. |
 | [00190-latent-message](./00190-latent-message/) | Passed | Ordered reconstruction of eight frozen states through one vector left 4.06% relative squared error. Native top choices survived 86.72% at completed boundaries. |
+| [00191-latent-recipient](./00191-latent-recipient/) | Planned | Can an independent recipient read a stored message? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 

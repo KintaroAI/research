@@ -1,0 +1,69 @@
+{
+  "id": "latent-recipient",
+  "plan": "llm-fundamentals/tasks/00179-latent-recipient.md",
+  "plan_sha256": "5276164f2fc6ac6fbb6344cac4e3058c47b36f400ae111e938c564faf0875d8d",
+  "setup": "Freeze the F190 source and compressors, fit a new byte decoder and check eight-byte sequences outside both training streams.",
+  "claim": "Can an independent recipient read a stored message?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "identity",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3,
+      "reason": "Verified F190 fixtures and corpus."
+    },
+    {
+      "metric": "errors",
+      "group": "starts",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3,
+      "reason": "Identical initial recipients."
+    },
+    {
+      "metric": "min",
+      "group": "unseen",
+      "op": ">=",
+      "limit": 1000,
+      "min_count": 1,
+      "reason": "Enough absent groups for a useful diagnostic."
+    }
+  ],
+  "control": [
+    {
+      "metric": "min",
+      "group": "edit",
+      "op": ">",
+      "limit": 0.0001,
+      "min_count": 3,
+      "reason": "Sensitivity to another message."
+    },
+    {
+      "metric": "min",
+      "group": "movement",
+      "op": ">",
+      "limit": 1e-05,
+      "min_count": 3,
+      "reason": "Parameter updates."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "max",
+      "group": "isolation",
+      "op": "<=",
+      "limit": 0.0001,
+      "min_count": 3,
+      "reason": "No other inputs to recipient."
+    },
+    {
+      "metric": "errors",
+      "group": "scoring",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3,
+      "reason": "Independent byte scoring."
+    }
+  ]
+}

@@ -12,6 +12,9 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+**[F191](llm-fundamentals/tasks/00179-latent-recipient.md) planned.** Can another
+predictor learn to read frozen summaries on unusual strings?
+
 **December 29 · [F190](llm-fundamentals/00190-latent-message/README.md) complete.**
 One vector described eight states with 4.06% relative squared
 error. Boundary top choices agreed 86.72%. [Hypothesis](LEARNED_SUMMARIES.md)
