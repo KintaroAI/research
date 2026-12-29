@@ -865,3 +865,10 @@ and Mean with the same multiplicity correction and test recall separately.
 missed the 0.05 tolerance on both starts despite beating recency.
 Use a full layer only as a diagnosis. Then replace the expensive
 rescue with bounded access to similar information.
+
+## Does layer two need a richer summary of each skipped region?
+
+**29 December 2026.** [F176](llm-fundamentals/00176-search-layers/README.md)
+found layer two to be the strongest single restoration.
+Compare partitioning only its skipped groups in time against
+partitioning by key similarity. Keep exact selection unchanged.

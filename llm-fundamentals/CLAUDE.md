@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-29) · F00175 · Search plus summaries saved 267 and 536 mistakes against recency. Full retained a 0.061 bits/byte advantage. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-29) · F00176 · Layer two recovered half the loss gap in a dense diagnostic. Grouping old bytes in layer one damaged both starts. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 
@@ -124,6 +124,9 @@ loss after replacing all layers before claiming language quality.
 [F175](00175-search-reader/README.md) requires recomputing sparse history in all four layers. Keep the same
 number of summary votes and exact reads for Recent and Mean. Use the
 per-quarter loss and the readout and prefix checks.
+
+[F176](00176-search-layers/README.md) restores just one layer at a time. Use the gain on the original target
+alongside the error in individual heads. Every full-layer repair is quadratic.
 
 ## Build & Test Commands
 

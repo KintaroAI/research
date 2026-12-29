@@ -12,19 +12,16 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-**[F176](llm-fundamentals/tasks/00164-search-layers.md) planned.** Identify layer damage
-and test first-layer storage grouped by input byte.
+**December 29 · [F176](llm-fundamentals/00176-search-layers/README.md) complete.**
+Restoring full attention in layer two recovered 52–53% of the loss gap.
+First-layer grouping by byte damaged predictions. [F175](llm-fundamentals/00175-search-reader/README.md)
+found a smaller benefit from search than from retaining summaries.
+[Interactive head](/home/user/data/research/llm-fundamentals/exp_00174/001_routes/comparison.html) ·
+[Long-context catalog](LONG_CONTEXT.md).
 
-**December 29 · [F175](llm-fundamentals/00175-search-reader/README.md) complete.**
-Through all four layers, search with summaries beat recency by
-0.00581 and 0.02086 bits/byte but lost 0.061 against Full.
-[F174](llm-fundamentals/00174-search-routes/README.md) and the
-[interactive head](/home/user/data/research/llm-fundamentals/exp_00174/001_routes/comparison.html)
-show the routing. [Long-context catalog](LONG_CONTEXT.md).
-
-**Next through 19:08 UTC.** Locate the costly layer by restoring
-full attention one layer at a time. Seek a bounded replacement.
-The [F173](llm-fundamentals/00173-channel-clock/README.md) compact Dense control remains deferred.
+**Next through 19:08 UTC.** Keep selected leaves and split each
+skipped region in layer two into multiple summaries. Compare key
+similarity and temporal order. The F173 compact timing control remains deferred.
 
 [December 28 interactive guide](/home/user/data/research/2026-12-28/morning.html) · [All 90 reports, plans and demos](/home/user/data/research/2026-12-28/reports.html) · [Offline ZIP](/home/user/data/research/2026-12-28.zip)
 

@@ -1589,3 +1589,11 @@ found that dropping the skipped regions gave 44–57% error under
 search. Retaining them lowered it to about 18%. Require a matched
 recency control and measure the late positions. Reopen dropping
 summaries if a trained reader can compensate at lower cost.
+
+## Keep the first-layer search and target layer two
+
+**29 December 2026.** [F176](llm-fundamentals/00176-search-layers/README.md)
+found that repairing layer two recovered half the gap to full
+attention. Grouping layer one by byte removed exact access and
+degraded predictions. Revisit first-layer grouping if it preserves
+temporal detail and exact leaves.

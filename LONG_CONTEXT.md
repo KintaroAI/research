@@ -107,6 +107,9 @@ than an end-to-end model speedup.
   sparse policies in every layer. Query search with summaries beat
   recency at equal reads on both starts. It still cost about 0.061
   extra bits/byte and took longer than Full at 8K.
+* [F176](llm-fundamentals/00176-search-layers/README.md) restored
+  one full layer at a time. Layer two recovered over half the loss
+  gap. Grouping layer one by byte damaged predictions.
 
 ## Evaluation checklist
 

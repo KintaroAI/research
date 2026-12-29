@@ -1,20 +1,5 @@
 [
   {
-    "id": "search-layers",
-    "track": "integration",
-    "title": "Can a separate summary for each byte repair the first layer?",
-    "hypothesis": "will isolate layer damage and compare summaries grouped by byte with a position control.",
-    "test": "Restore one layer at a time and compare 256 content or position bins in layer one.",
-    "prerequisite": "Check frozen F175 loss, grouping, causality and empty summaries.",
-    "stop": "Stop on failed setup, invalid output or 25 minutes compute.",
-    "cost": "Seven frozen comparisons on 16 rows for two starts",
-    "evidence": [
-      "F164",
-      "F174",
-      "F175"
-    ]
-  },
-  {
     "id": "compact-clock",
     "track": "integration",
     "title": "Can compact Dense beat Cycle in the same training time?",

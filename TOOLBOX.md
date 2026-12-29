@@ -1607,7 +1607,12 @@ Full. The gap grew to 0.117–0.125 in the last quarter. Dropping
 skipped summaries raised error from about 18% to 44–57%.
 The per-query gather implementation was much slower than Full.
 
-[F176] will isolate layer damage and compare summaries grouped by byte with a position control.
+[F176] **Localize damage by restoring the computation.** Even though
+some layer-one heads had large relative errors, restoring only
+layer two recovered 52–53% of the F175 loss gap on both starts.
+Restoring layer one recovered just 8–13%. Replacing all first-layer
+remote detail with per-byte means cost 0.19 and 0.43 bits/byte
+above Mean+. A full layer still makes the reader quadratic.
 
 [F145] **separate finding a digit from choosing by order.** When two
 remote digits differed, Dense chose the first 582 times and the second
