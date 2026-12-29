@@ -1,6 +1,6 @@
 # column
 
-**Current · 2026-12-28** · [c/00112](00112-recent-history/README.md) · Complete. With the first 21 records, adaptive questions solved 207 of 228 requests versus 159 with fixed questions. Full memory solved 224. Only ten layouts triggered.
+**Current · 2026-12-28** · [c/00113](00113-patch-logic/README.md) · Planned. Test whether two planes of tiny attention cells can compare distant markers.
 Self-organizing competitive categorization cell — a cortical minicolumn model.
 
 ## What
@@ -353,6 +353,7 @@ Pure CPU, PyTorch. ~5,000 steps/s for instantaneous and streaming.
 | [00110](00110-request-examples/README.md) | Can a few chosen examples resolve hidden wiring ties? | Complete · Held errors fell from 18,853 to 6,052. Guard kept all 8,971 exact solutions but missed 220 more answers. Relearning with chosen examples sometimes won. |
 | [00111](00111-request-input/README.md) | When should a reader ask for raw inputs? | Complete · Cost-matched blind requests averaged 3,337.79 errors. Four impossible tasks escaped detection. The 84 requests needed a history buffer even on tasks that never asked. |
 | [00112](00112-recent-history/README.md) | How much raw history must survive a delayed request? | Complete · Adaptive questions needed 21 initial or 22 recent records to recover 90% of the full benefit in all three groups. Fixed questions needed 30 either way. |
+| [00113](00113-patch-logic/README.md) | Can tiny attention cells pass a visual distinction to another plane? | Planned · Compare markers through overlapping 16 × 16 patches. |
 
 ## Repository structure
 

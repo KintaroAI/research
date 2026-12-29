@@ -1,0 +1,382 @@
+{
+  "id": "patch-logic",
+  "plan": "column/tasks/00104-patch-logic.md",
+  "plan_sha256": "06155c409d6bf684bc7af6a4239915c17e74202cb63c246fcab7203d83abcd49",
+  "codec": "custom",
+  "setup": "Static 40x40 images. PCG64 11300, 26 even and 24 odd scenes covering every offset twice, 16 truth rows per scene. Synthetic fixed oracle weights from plan. Exact 16x16 stride-8 extract, two 6-state blocks per cell, 3-channel plane, six pair routes. Threshold logits at zero. Group by offset parity, quadrant or route and ordered bit pair.",
+  "claim": "Can every marker survive each local patch and give every pair comparison through two tiny attention cells, with detectable wiring damage?",
+  "input": [
+    {
+      "metric": "all four messages correct",
+      "group": "even NW",
+      "op": "==",
+      "limit": 1,
+      "min_count": 416,
+      "reason": "Recover the marker at every overlapping position."
+    },
+    {
+      "metric": "all four messages correct",
+      "group": "even NE",
+      "op": "==",
+      "limit": 1,
+      "min_count": 416,
+      "reason": "Recover the marker at every overlapping position."
+    },
+    {
+      "metric": "all four messages correct",
+      "group": "even SW",
+      "op": "==",
+      "limit": 1,
+      "min_count": 416,
+      "reason": "Recover the marker at every overlapping position."
+    },
+    {
+      "metric": "all four messages correct",
+      "group": "even SE",
+      "op": "==",
+      "limit": 1,
+      "min_count": 416,
+      "reason": "Recover the marker at every overlapping position."
+    },
+    {
+      "metric": "worst ordered pair accuracy",
+      "group": "even top",
+      "op": "==",
+      "limit": 1,
+      "min_count": 104,
+      "reason": "Take the minimum over four ordered bit pairs and report the smallest group count."
+    },
+    {
+      "metric": "worst ordered pair accuracy",
+      "group": "even bottom",
+      "op": "==",
+      "limit": 1,
+      "min_count": 104,
+      "reason": "Take the minimum over four ordered bit pairs and report the smallest group count."
+    },
+    {
+      "metric": "worst ordered pair accuracy",
+      "group": "even left",
+      "op": "==",
+      "limit": 1,
+      "min_count": 104,
+      "reason": "Take the minimum over four ordered bit pairs and report the smallest group count."
+    },
+    {
+      "metric": "worst ordered pair accuracy",
+      "group": "even right",
+      "op": "==",
+      "limit": 1,
+      "min_count": 104,
+      "reason": "Take the minimum over four ordered bit pairs and report the smallest group count."
+    },
+    {
+      "metric": "worst ordered pair accuracy",
+      "group": "even down",
+      "op": "==",
+      "limit": 1,
+      "min_count": 104,
+      "reason": "Take the minimum over four ordered bit pairs and report the smallest group count."
+    },
+    {
+      "metric": "worst ordered pair accuracy",
+      "group": "even up",
+      "op": "==",
+      "limit": 1,
+      "min_count": 104,
+      "reason": "Take the minimum over four ordered bit pairs and report the smallest group count."
+    },
+    {
+      "metric": "all four messages correct",
+      "group": "odd NW",
+      "op": "==",
+      "limit": 1,
+      "min_count": 384,
+      "reason": "Recover the marker at every overlapping position."
+    },
+    {
+      "metric": "all four messages correct",
+      "group": "odd NE",
+      "op": "==",
+      "limit": 1,
+      "min_count": 384,
+      "reason": "Recover the marker at every overlapping position."
+    },
+    {
+      "metric": "all four messages correct",
+      "group": "odd SW",
+      "op": "==",
+      "limit": 1,
+      "min_count": 384,
+      "reason": "Recover the marker at every overlapping position."
+    },
+    {
+      "metric": "all four messages correct",
+      "group": "odd SE",
+      "op": "==",
+      "limit": 1,
+      "min_count": 384,
+      "reason": "Recover the marker at every overlapping position."
+    },
+    {
+      "metric": "worst ordered pair accuracy",
+      "group": "odd top",
+      "op": "==",
+      "limit": 1,
+      "min_count": 96,
+      "reason": "Take the minimum over four ordered bit pairs and report the smallest group count."
+    },
+    {
+      "metric": "worst ordered pair accuracy",
+      "group": "odd bottom",
+      "op": "==",
+      "limit": 1,
+      "min_count": 96,
+      "reason": "Take the minimum over four ordered bit pairs and report the smallest group count."
+    },
+    {
+      "metric": "worst ordered pair accuracy",
+      "group": "odd left",
+      "op": "==",
+      "limit": 1,
+      "min_count": 96,
+      "reason": "Take the minimum over four ordered bit pairs and report the smallest group count."
+    },
+    {
+      "metric": "worst ordered pair accuracy",
+      "group": "odd right",
+      "op": "==",
+      "limit": 1,
+      "min_count": 96,
+      "reason": "Take the minimum over four ordered bit pairs and report the smallest group count."
+    },
+    {
+      "metric": "worst ordered pair accuracy",
+      "group": "odd down",
+      "op": "==",
+      "limit": 1,
+      "min_count": 96,
+      "reason": "Take the minimum over four ordered bit pairs and report the smallest group count."
+    },
+    {
+      "metric": "worst ordered pair accuracy",
+      "group": "odd up",
+      "op": "==",
+      "limit": 1,
+      "min_count": 96,
+      "reason": "Take the minimum over four ordered bit pairs and report the smallest group count."
+    }
+  ],
+  "control": [
+    {
+      "metric": "broken accuracy",
+      "group": "even top",
+      "op": "==",
+      "limit": 0.5,
+      "min_count": 416,
+      "reason": "Removing the second operand must erase the answer."
+    },
+    {
+      "metric": "broken accuracy",
+      "group": "even bottom",
+      "op": "==",
+      "limit": 0.5,
+      "min_count": 416,
+      "reason": "Removing the second operand must erase the answer."
+    },
+    {
+      "metric": "broken accuracy",
+      "group": "even left",
+      "op": "==",
+      "limit": 0.5,
+      "min_count": 416,
+      "reason": "Removing the second operand must erase the answer."
+    },
+    {
+      "metric": "broken accuracy",
+      "group": "even right",
+      "op": "==",
+      "limit": 0.5,
+      "min_count": 416,
+      "reason": "Removing the second operand must erase the answer."
+    },
+    {
+      "metric": "broken accuracy",
+      "group": "even down",
+      "op": "==",
+      "limit": 0.5,
+      "min_count": 416,
+      "reason": "Removing the second operand must erase the answer."
+    },
+    {
+      "metric": "broken accuracy",
+      "group": "even up",
+      "op": "==",
+      "limit": 0.5,
+      "min_count": 416,
+      "reason": "Removing the second operand must erase the answer."
+    },
+    {
+      "metric": "broken accuracy",
+      "group": "odd top",
+      "op": "==",
+      "limit": 0.5,
+      "min_count": 384,
+      "reason": "Removing the second operand must erase the answer."
+    },
+    {
+      "metric": "broken accuracy",
+      "group": "odd bottom",
+      "op": "==",
+      "limit": 0.5,
+      "min_count": 384,
+      "reason": "Removing the second operand must erase the answer."
+    },
+    {
+      "metric": "broken accuracy",
+      "group": "odd left",
+      "op": "==",
+      "limit": 0.5,
+      "min_count": 384,
+      "reason": "Removing the second operand must erase the answer."
+    },
+    {
+      "metric": "broken accuracy",
+      "group": "odd right",
+      "op": "==",
+      "limit": 0.5,
+      "min_count": 384,
+      "reason": "Removing the second operand must erase the answer."
+    },
+    {
+      "metric": "broken accuracy",
+      "group": "odd down",
+      "op": "==",
+      "limit": 0.5,
+      "min_count": 384,
+      "reason": "Removing the second operand must erase the answer."
+    },
+    {
+      "metric": "broken accuracy",
+      "group": "odd up",
+      "op": "==",
+      "limit": 0.5,
+      "min_count": 384,
+      "reason": "Removing the second operand must erase the answer."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "correct response to one flip",
+      "group": "even NW",
+      "op": "==",
+      "limit": 1,
+      "min_count": 416,
+      "reason": "Detect all and only the comparisons using the changed marker."
+    },
+    {
+      "metric": "correct response to one flip",
+      "group": "even NE",
+      "op": "==",
+      "limit": 1,
+      "min_count": 416,
+      "reason": "Detect all and only the comparisons using the changed marker."
+    },
+    {
+      "metric": "correct response to one flip",
+      "group": "even SW",
+      "op": "==",
+      "limit": 1,
+      "min_count": 416,
+      "reason": "Detect all and only the comparisons using the changed marker."
+    },
+    {
+      "metric": "correct response to one flip",
+      "group": "even SE",
+      "op": "==",
+      "limit": 1,
+      "min_count": 416,
+      "reason": "Detect all and only the comparisons using the changed marker."
+    },
+    {
+      "metric": "pixel slices agree",
+      "group": "even",
+      "op": "==",
+      "limit": 1,
+      "min_count": 6656,
+      "reason": "Verify patches in raster order."
+    },
+    {
+      "metric": "all pixel-derived labels correct",
+      "group": "even",
+      "op": "==",
+      "limit": 1,
+      "min_count": 416,
+      "reason": "Decode signs and all targets directly from images."
+    },
+    {
+      "metric": "placements covered twice",
+      "group": "even",
+      "op": "==",
+      "limit": 1,
+      "min_count": 52,
+      "reason": "Verify each legal local translation for each corner."
+    },
+    {
+      "metric": "correct response to one flip",
+      "group": "odd NW",
+      "op": "==",
+      "limit": 1,
+      "min_count": 384,
+      "reason": "Detect all and only the comparisons using the changed marker."
+    },
+    {
+      "metric": "correct response to one flip",
+      "group": "odd NE",
+      "op": "==",
+      "limit": 1,
+      "min_count": 384,
+      "reason": "Detect all and only the comparisons using the changed marker."
+    },
+    {
+      "metric": "correct response to one flip",
+      "group": "odd SW",
+      "op": "==",
+      "limit": 1,
+      "min_count": 384,
+      "reason": "Detect all and only the comparisons using the changed marker."
+    },
+    {
+      "metric": "correct response to one flip",
+      "group": "odd SE",
+      "op": "==",
+      "limit": 1,
+      "min_count": 384,
+      "reason": "Detect all and only the comparisons using the changed marker."
+    },
+    {
+      "metric": "pixel slices agree",
+      "group": "odd",
+      "op": "==",
+      "limit": 1,
+      "min_count": 6144,
+      "reason": "Verify patches in raster order."
+    },
+    {
+      "metric": "all pixel-derived labels correct",
+      "group": "odd",
+      "op": "==",
+      "limit": 1,
+      "min_count": 384,
+      "reason": "Decode signs and all targets directly from images."
+    },
+    {
+      "metric": "placements covered twice",
+      "group": "odd",
+      "op": "==",
+      "limit": 1,
+      "min_count": 48,
+      "reason": "Verify each legal local translation for each corner."
+    }
+  ]
+}
