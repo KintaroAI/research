@@ -81,6 +81,10 @@ against storage. Record bytes transferred and time separately.
 
 ### When a phrase occurs twice
 
+**Decision, 29 December 2026.** Keep duplicate summaries as
+separate entries. Each occurrence keeps its own address and vote.
+Defer content sharing and merging.
+
 In the [Key reader](llm-fundamentals/dev/branch_tree.py), location
 determines the group. For example, a query in block 16 sees its
 causal prefix and block 15 directly. Going back, the older groups
@@ -98,14 +102,6 @@ eight siblings have separate ordered slots. In both designs
 position, earlier text and the rest of the group can give the same
 words different vectors. Equal averages can also hide different
 children. Sharing an average must retain both routes to the leaves.
-
-A future test could repeat “the red apple” before two different
-outcomes. Keep occurrence locations separate, then compare storing
-each vector, sharing identical payloads and grouping near matches.
-Ask how often the phrase appeared and what followed the **first**
-and **last** occurrence. Count only occurrences already visible.
-Sharing storage can preserve separate attention votes. Combining
-votes is a second intervention subject to the condition above.
 
 ### Learned summaries as messages
 

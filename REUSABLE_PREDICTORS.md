@@ -23,6 +23,8 @@ Open work, including checks in progress
 
 [F202](llm-fundamentals/00202-branch-long/README.md) · [F214](llm-fundamentals/00214-bridge-long/README.md) · [F223](llm-fundamentals/00223-fold-front/README.md)
 
+Keep [duplicate summaries](ATTENTION_BUDGETS.md#when-a-phrase-occurs-twice) separate. Leave the time-scale proposal for later.
+
 [Earlier search guide](/home/user/data/research/2026-12-29-search/index.html) · [Learned summaries](LEARNED_SUMMARIES.md)
 · [Budgeted attention](ATTENTION_BUDGETS.md) · [Replay](ATTENTION_REPLAY.md)
 · [Previous result on ordinary text](llm-fundamentals/00189-search-transfer/README.md).

@@ -1827,3 +1827,9 @@ favored the nearer blocks over uniform resolution. Measure real wall time and ex
 
 **29 December 2026.** [F224](llm-fundamentals/00224-last-retry/README.md)
 reversed the early benefit of a full final-layer request. Always compare the same gap after a real prefix, limit the read as a control, and measure the cost of the correct spelling. Do not assume that more available keys will help.
+
+## Keep duplicate summaries separate
+
+**29 December 2026.** Keep the [existing position-based grouping](ATTENTION_BUDGETS.md#when-a-phrase-occurs-twice).
+Repeated summaries can retain independent locations, children and votes.
+Defer deduplication. The visual patch dictionary remains a separate storage result.
