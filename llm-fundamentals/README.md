@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-29)** · 202 experiments listed. [F00200](00200-summary-history/README.md). Only known detail restored both choices reliably.
+**State (2026-12-29)** · 203 experiments listed. [F00200](00200-summary-history/README.md). Only known detail restored both choices reliably.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -374,6 +374,7 @@ pip install torch numpy
 | [00199-branch-replay](./00199-branch-replay/) | Success | Deterministic Key trained at 1.68× and 1.69× Dense throughput at 8K, 3.09× at 32K. The ordinary eager control varied. |
 | [00200-summary-history](./00200-summary-history/) | Negative | Raw older states controlled 94/128 name pairs, Children 64, Ordered zero. Adding four known states gave 92 versus random zero. |
 | [00201-branch-pilot](./00201-branch-pilot/) | Planned | Do exceptional keys learn at native 8K? |
+| [00202-branch-long](./00202-branch-long/) | Planned | Can a fast hierarchical reader remember earlier names? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 

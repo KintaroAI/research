@@ -1,0 +1,61 @@
+{
+  "id": "branch-long",
+  "plan": "llm-fundamentals/tasks/00190-branch-long.md",
+  "plan_sha256": "0efa43fdea034b020caed1b93eac0711699214d3443468f9f266f686682a5445",
+  "setup": "Resume five viable 8K pilots to 100k and check Key against Dense and TreeRandom on a second start.",
+  "claim": "Can a fast hierarchical reader remember earlier names?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "inputs",
+      "op": "==",
+      "limit": 0,
+      "min_count": 10,
+      "reason": "Match each start and stream."
+    },
+    {
+      "metric": "min",
+      "group": "dense",
+      "op": ">=",
+      "limit": 80,
+      "min_count": 2,
+      "reason": "Prior paired control."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "restore",
+      "op": "==",
+      "limit": 0,
+      "min_count": 10,
+      "reason": "First update after restoration."
+    },
+    {
+      "metric": "min",
+      "group": "movement",
+      "op": ">",
+      "limit": 0,
+      "min_count": 10,
+      "reason": "Positive response."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "max",
+      "group": "causal",
+      "op": "<=",
+      "limit": 1e-05,
+      "min_count": 10,
+      "reason": "No future effects."
+    },
+    {
+      "metric": "max",
+      "group": "pilot",
+      "op": "<=",
+      "limit": 1e-06,
+      "min_count": 5,
+      "reason": "Restored validation bits."
+    }
+  ]
+}

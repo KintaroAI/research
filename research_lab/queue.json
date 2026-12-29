@@ -1,5 +1,20 @@
 [
   {
+    "id": "branch-long",
+    "track": "integration",
+    "title": "Can a fast hierarchical reader remember earlier names?",
+    "hypothesis": "will compare matched long training, speed and paired remote name recall after erasure.",
+    "test": "Resume five viable 8K pilots to 100k and check Key against Dense and TreeRandom on a second start.",
+    "prerequisite": "Verify earlier fits, matched bytes, restored scores, prefix causality and paired controls.",
+    "stop": "Stop on failed controls, numerical failure, bigram failure at 10k or 85 minutes per arm.",
+    "cost": "Five seed 1461 arms and three to five 1462 arms in parallel by GPU.",
+    "evidence": [
+      "F201",
+      "F195",
+      "F199"
+    ]
+  },
+  {
     "id": "branch-pilot",
     "track": "integration",
     "title": "Do exceptional keys learn at native 8K?",
