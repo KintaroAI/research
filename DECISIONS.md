@@ -1675,3 +1675,10 @@ one fixed history with exactness through earlier layers.
 cleared the recall gate at 32 positions. Account for the initial
 sparse pass. A high-confidence answer was insufficient to exclude
 errors or establish trustworthy stopping.
+
+## Carry exceptional keys into a language transfer test
+
+**29 December 2026.** [F188](llm-fundamentals/00188-search-exception/README.md)
+passed all association gates without marker labels or dense
+fallback. Charge the work of detecting exceptions and keep
+random and time splits as controls.

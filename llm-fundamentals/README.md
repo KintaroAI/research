@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-29)** · 189 experiments listed. [F00187](00187-search-suffix/README.md). A 32-byte exact suffix restored qualifying recall. Test protecting rare details before paying for retries.
+**State (2026-12-29)** · 189 experiments listed. [F00188](00188-search-exception/README.md). Key exceptions rescued sparse recall on both adapted readers. Check ordinary TinyStories.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -360,7 +360,7 @@ pip install torch numpy
 | [00185-search-shift](./00185-search-shift/) | Inconclusive | One-byte embedding context solved all swapped questions on both starts and probes. Two-byte delay also solved one start. |
 | [00186-search-lookup](./00186-search-lookup/) | Negative | Fresh question search beat recency but missed recall. Exhaustive final reads recovered 96/96 and 71/96 groups on two sparse histories. |
 | [00187-search-suffix](./00187-search-suffix/) | Passed | Restoring 32 final positions in all layers first qualified both readers. Exact recovery needed 1024 of the tested sizes. Confidence retries missed confident errors. |
-| [00188-search-exception](./00188-search-exception/) | Planned | Is one exception worth keeping outside an average? |
+| [00188-search-exception](./00188-search-exception/) | Passed | Preserving the most unusual key in each group solved 81/84 and 96/96 complete groups across two probes per start. Matched average and random controls solved at most 17. |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 

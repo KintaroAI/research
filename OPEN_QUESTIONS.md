@@ -953,3 +953,10 @@ needed up to 1024 restored positions for perfect answers in this
 grid. Preserve a representative exception and average the rest.
 Check against time subdivisions and random exceptions at equal
 summary counts.
+
+## Do rare key directions help ordinary language?
+
+**29 December 2026.** [F188](llm-fundamentals/00188-search-exception/README.md)
+qualified synthetic retrieval with two conspicuous records.
+Measure actual text loss on unadapted pretrained weights, with
+the same local and shared routes and matched summary slots.

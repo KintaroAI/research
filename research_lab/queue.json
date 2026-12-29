@@ -1,20 +1,5 @@
 [
   {
-    "id": "search-exception",
-    "track": "integration",
-    "title": "Is one exception worth keeping outside an average?",
-    "hypothesis": "will compare preserving an exceptional token against temporal subdivisions at equal slots.",
-    "test": "Keep one original token per summary group and average the rest. Compare Key and Value to random and equal-time splits.",
-    "prerequisite": "Check original access, sums, masks, equal keys, controlled outliers and score equivalence.",
-    "stop": "Stop at failed admission or 12 minutes compute.",
-    "cost": "Two frozen starts, two probes and five sparse policies with last-row controls.",
-    "evidence": [
-      "F180",
-      "F186",
-      "F187"
-    ]
-  },
-  {
     "id": "compact-clock",
     "track": "integration",
     "title": "Can compact Dense beat Cycle in the same training time?",

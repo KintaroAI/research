@@ -196,6 +196,9 @@ resembles the event. This remains a proposal for video.
 * [F187](llm-fundamentals/00187-search-suffix/README.md)
   recomputed a causal suffix. Restoring 32 positions met both
   recall gates, 1024 gave perfect outcomes. Confidence missed errors.
+* [F188](llm-fundamentals/00188-search-exception/README.md) kept
+  the most unusual key in each group separate from the rest.
+  Both frozen synthetic readers passed without any dense fallback.
 
 ## Evaluation checklist
 

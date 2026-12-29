@@ -12,18 +12,15 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-**[F188](llm-fundamentals/tasks/00176-search-exception.md) planned.** Keep a distinct
-token out of the average in each summary group and compare recall.
+**December 29 · [F188](llm-fundamentals/00188-search-exception/README.md) complete.**
+Keeping one exceptional key per group rescued sparse retrieval
+on both starts. Equal time slots and random exceptions failed.
+[Suffix recovery](llm-fundamentals/00187-search-suffix/README.md)
+· [Learned summaries](LEARNED_SUMMARIES.md) · [Budget ideas](ATTENTION_BUDGETS.md).
 
-**December 29 · [F187](llm-fundamentals/00187-search-suffix/README.md) complete.**
-Restoring the last 32 positions in all layers cleared the synthetic
-recall gate. At 1024 all groups passed. Confidence left errors.
-[Memory as a language](LEARNED_SUMMARIES.md) · [Budgets](ATTENTION_BUDGETS.md)
-· [Replay](ATTENTION_REPLAY.md).
-
-**Next through 19:08 UTC.** Compare preserving exceptions in
-summaries with ordinary averages and a fixed allocation. Keep
-learned summaries and the F173 timing test distinct.
+**Next through 19:08 UTC.** Check transfer to natural TinyStories
+using original F157 weights. Then test learned latent compression
+if time permits. Keep F173 channel timing separate.
 
 [December 28 interactive guide](/home/user/data/research/2026-12-28/morning.html) · [All 90 reports, plans and demos](/home/user/data/research/2026-12-28/reports.html) · [Offline ZIP](/home/user/data/research/2026-12-28.zip)
 

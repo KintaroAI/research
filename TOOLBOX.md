@@ -1656,7 +1656,12 @@ associations, one dense last row failed on one start. Restoring
 19 and 24 errors at confidence above 99%. Count the initial
 sparse pass as well as every retry.
 
-[F188] will compare preserving an exceptional token against temporal subdivisions at equal slots.
+[F188] **Preserve one outlier before averaging.** In each subgroup,
+keep the key farthest from the mean and its value. Average the
+rest with count n−1. Both frozen synthetic readers qualified with
+fully sparse attention. They solved 81–96 of 96 groups against
+1–9 for equal-sized time splits and 3–17 for random exceptions.
+No result on physical storage or video follows.
 
 [F145] **separate finding a digit from choosing by order.** When two
 remote digits differed, Dense chose the first 582 times and the second
