@@ -1696,3 +1696,9 @@ remains the latency and quality baseline.
 recovered most of the ordered representation from one vector.
 Keep the sender fixed and test another recipient on different
 material before claiming reusable messages.
+
+## Charge the message in bits before calling it compact
+
+**29 December 2026.** [F191](llm-fundamentals/00191-latent-recipient/README.md)
+let a new supervised recipient read the message. Keep the sender
+and recipients frozen and measure both after a real storage round trip.

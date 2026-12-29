@@ -1674,7 +1674,10 @@ squared error with positions versus 33.63% without. Frozen top
 choices agreed 86.72% at boundaries. This compresses latent states.
 The message is much larger than the original eight bytes.
 
-[F191] will test new recipients on the frozen summary codes, with unseen sequences and reassigned messages.
+[F191] **Test a new reader without updating the sender.**
+A fresh decoder restored 89.86% of unseen groups exactly from
+Ordered versus 4.41% Set and 0.41% Mean. Reassigning messages erased
+all exact hits. This took supervision and a wide channel.
 
 [F145] **separate finding a digit from choosing by order.** When two
 remote digits differed, Dense chose the first 582 times and the second

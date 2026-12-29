@@ -12,18 +12,13 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-**[F191](llm-fundamentals/tasks/00179-latent-recipient.md) planned.** Can another
-predictor learn to read frozen summaries on unusual strings?
-
-**December 29 · [F190](llm-fundamentals/00190-latent-message/README.md) complete.**
-One vector described eight states with 4.06% relative squared
-error. Boundary top choices agreed 86.72%. [Hypothesis](LEARNED_SUMMARIES.md)
-· [Exceptional keys on text](llm-fundamentals/00189-search-transfer/README.md)
+**December 29 · [F191](llm-fundamentals/00191-latent-recipient/README.md) complete.**
+A new supervised reader recovered 89.86% of unseen eight-byte groups
+exactly. [Hypothesis](LEARNED_SUMMARIES.md) · [Encoder](llm-fundamentals/00190-latent-message/README.md)
 · [Read budgets](ATTENTION_BUDGETS.md).
 
-**Next through 19:08 UTC.** Test if a fresh supervised recipient
-can use the frozen message on strings absent from its training.
-Keep long-term stability and F173 channel timing separate.
+**Next through 19:08 UTC.** Test how much precision both readers
+require. Keep long-term stability and F173 channel timing separate.
 
 [December 28 interactive guide](/home/user/data/research/2026-12-28/morning.html) · [All 90 reports, plans and demos](/home/user/data/research/2026-12-28/reports.html) · [Offline ZIP](/home/user/data/research/2026-12-28.zip)
 

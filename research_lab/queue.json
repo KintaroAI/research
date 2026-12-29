@@ -1,18 +1,5 @@
 [
   {
-    "id": "latent-recipient",
-    "track": "integration",
-    "title": "Can an independent recipient read a stored message?",
-    "hypothesis": "will test new recipients on the frozen summary codes, with unseen sequences and reassigned messages.",
-    "test": "Freeze the F190 source and compressors, fit a new byte decoder and check eight-byte sequences outside both training streams.",
-    "prerequisite": "Check old scores, group disjointness, perturbations, readout accuracy, optimizer updates and matched starts.",
-    "stop": "Stop at failed admission or ten minutes compute.",
-    "cost": "Three independent 3000-step recipient fits, one source start.",
-    "evidence": [
-      "F190"
-    ]
-  },
-  {
     "id": "compact-clock",
     "track": "integration",
     "title": "Can compact Dense beat Cycle in the same training time?",

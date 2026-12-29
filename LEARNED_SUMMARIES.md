@@ -131,5 +131,12 @@ relative squared reconstruction error from 33.63% to 4.06%. The
 original frozen upper layers kept 86.72% of their next-byte choices
 at interval boundaries. The 1,024-byte message is smaller than
 eight FP32 hidden vectors and substantially larger than the eight
-input bytes. Another recipient and later retrieval remain separate
-tests.
+input bytes. The source states depend on earlier context.
+
+[F191](llm-fundamentals/00191-latent-recipient/README.md) trained a
+fresh recipient without changing the sender. It recovered 98.51%
+of bytes and 89.86% of complete eight-byte groups absent from both
+training samples. Mean and Set kept only 0.41% and 4.41% of groups.
+Reassigning the messages gave zero exact recoveries. The recipient
+learned from direct supervision. This establishes readability in
+one model family. The next question is how many bits it used.

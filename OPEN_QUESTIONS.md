@@ -974,3 +974,9 @@ using a separate decoder and unchanged source model.
 trained a matched encoder and decoder on vector MSE. Give a
 separate model only the code. Ask for eight source bytes, include
 unseen sequences and verify the effect of exchanging messages.
+
+## How many bits does an ordered summary need?
+
+**29 December 2026.** [F191](llm-fundamentals/00191-latent-recipient/README.md)
+used 256 FP32 coordinates to describe eight states. Test lower
+precision against both readouts and charge shared tables separately.
