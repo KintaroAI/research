@@ -1545,7 +1545,13 @@ the −10 margin. Eleven Cycle-only and thirteen Dense-only successes
 explain the uncertainty. At 1,024 channels Cycle trailed by nine
 and eight stories. [Try both names](/home/user/data/research/llm-fundamentals/exp_00168/001_names/comparison.html).
 
-[F169] will test doubling the channels per group and then changing partners once per layer.
+[F169] **Trade stages against local fan-in.** At 1,024 channels
+and exactly 12.86M parameters, one 256-wide group stage per map
+beat multiple 128-wide Butterfly stages by 0.032–0.071 bits per
+byte in 250 versus 352 seconds. Changing partners once per layer
+won one start and lost the other. The primary half-gap test split.
+At 2,048 Cycle256 recovered 62–64% of the gap but still lost to
+Dense 768 on time and loss. [Compare schedules](/home/user/data/research/llm-fundamentals/exp_00169/001_groups/comparison.html).
 
 [F170] will test whether a choice between familiar names carries over to unseen spellings.
 

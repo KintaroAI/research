@@ -1529,3 +1529,12 @@ found just two fewer successes on each start for Cycle at
 2,048, but 24 disagreements on the first. Treat recall as
 inconclusive. Require a new prespecified set of stories before
 claiming the ten-point margin.
+
+## Use Cycle256 as the next grouped control
+
+**29 December 2026.** [F169](llm-fundamentals/00169-channel-groups/README.md)
+found that spending weights on more neighbors per stage
+beat Butterfly at equal width and parameter count on both starts.
+Favor this grouped control at 2,048. Keep compact Dense for efficient
+training. Revisit the schedule if more starts reproduce a clear
+difference at 1,024.

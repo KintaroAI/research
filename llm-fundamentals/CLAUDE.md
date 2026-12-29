@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-29) · F00168 · Cycle 2,048 trailed Dense by two stories per start. The ten-point recall test remained inconclusive. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-29) · F00169 · At 1,024 the winning schedule reversed. At 2,048 Cycle256 recovered 62–64% of the loss gap but compact Dense 768 still led. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 
@@ -99,6 +99,9 @@ Compare both steps and the training clock. Check the parameter mismatch in each 
 
 [F168](00168-channel-names/README.md) reuses all 26 earlier readers. Keep the entire prefix within 512 bytes
 and score both whole names on each version. Preserve the F158 selector and verify the changed spans.
+
+[F169](00169-channel-groups/README.md) requires matched initialization between the two partner schedules.
+Compare with Butterfly at equal parameter count at 1,024. Use F167 for a compact alternative.
 
 ## Build & Test Commands
 

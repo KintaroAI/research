@@ -12,17 +12,15 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-**After F170** · [F171](llm-fundamentals/tasks/00159-channel-latency.md) checks cached inference
-if at least six minutes remain. Keep the 4090 free during timing.
+**Active through 14:22 UTC on December 29.** [F169](llm-fundamentals/00169-channel-groups/README.md)
+verified the final eight fits. Cycle256 recovered 62–64% of the gap
+at 2,048, but the primary result split at 1,024.
+[F170](llm-fundamentals/tasks/00158-channel-transfer.md) tests unseen spellings.
+Check `./lab status channels170` and `/tmp/channel-487MSp7d/170`.
 
-**Active through 14:22 UTC on December 29.** [F168](llm-fundamentals/00168-channel-names/README.md)
-found a two-story gap between Cycle and Dense on each start at 2,048.
-The first interval missed the ten-point margin. [F169](llm-fundamentals/tasks/00157-channel-groups.md)
-doubles group size. Check `./lab status channels169` and `/tmp/channel-487MSp7d/169`.
-
-Then [F170](llm-fundamentals/tasks/00158-channel-transfer.md) tests unseen spellings if eight minutes remain.
-[F167](llm-fundamentals/00167-channel-budget/README.md) found compact Dense won all seven cost comparisons.
-Keep ordinary full attention. [Channel comparisons](/home/user/data/research/2026-12-29-channels/index.html).
+Then [F171](llm-fundamentals/tasks/00159-channel-latency.md) checks inference if six minutes remain.
+Keep ordinary full causal attention. [F167](llm-fundamentals/00167-channel-budget/README.md)
+supports narrower Dense for training efficiency. [Channel comparisons](/home/user/data/research/2026-12-29-channels/index.html).
 
 [December 28 interactive guide](/home/user/data/research/2026-12-28/morning.html) · [All 90 reports, plans and demos](/home/user/data/research/2026-12-28/reports.html) · [Offline ZIP](/home/user/data/research/2026-12-28.zip)
 

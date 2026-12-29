@@ -806,3 +806,11 @@ found strong use of earlier names by several full-context
 readers including Fixed. Compare unfamiliar names on the same
 prefixes. Check both candidate directions and exclude the
 strings from both training draws.
+
+## What causes the schedule reversal at 1,024?
+
+**29 December 2026.** [F169](llm-fundamentals/00169-channel-groups/README.md)
+found a 0.047 loss increase on one start and a 0.050 decrease
+on the other from changing partners once per layer. Initialization
+and training rows both varied across starts. Cross those two factors
+before attributing the reversal to either.

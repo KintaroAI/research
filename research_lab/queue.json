@@ -32,21 +32,6 @@
     ]
   },
   {
-    "id": "channel-groups",
-    "track": "integration",
-    "title": "Is the group too narrow, or do partners change too often?",
-    "hypothesis": "will test doubling the channels per group and then changing partners once per layer.",
-    "test": "Repeat F166 with 256-wide groups. Compare partners changing once per projection and once per layer at identical parameter count and matching starts.",
-    "prerequisite": "Check every pair, precision, real bytes, normalization, training and both global and local controls.",
-    "stop": "No training on failed setup. Stop by F166 criteria or the 24-minute device budget.",
-    "cost": "Up to 24 minutes per card, only if at least 29 minutes remain",
-    "evidence": [
-      "F165",
-      "F166",
-      "F167"
-    ]
-  },
-  {
     "id": "tree-recall",
     "track": "main",
     "title": "Does the 8k Tree use a changed name in a real story?",
