@@ -28,15 +28,12 @@ under matched calibration delayed 19 first calls and advanced
 four. Both readers still scored every training passage.
 [See a complete reversal](/home/user/data/research/llm-fundamentals/exp_00141/001_reopen/comparison.html?e=08&k=3&m=2&t=81#cases).
 
-**Next test.** Keep [Error’s routes](llm-fundamentals/dev/reopen_score.py)
-and its first 50/50 mixture fixed. Only when a reader rejoins,
-start the incumbent at 90% instead of half. Keep the release
-test independent of those shares. Replay F141 pre-update traces
-for a cheap check of first-return loss by seed and recovery in
-both directions. Reject the change if it erases the gain on
-transitions. Confirm promising changes on fresh data before
-adoption. Keep the closed exam sealed. The more permissive
-first threshold and smaller private copies remain open.
+**In progress.** [F142](llm-fundamentals/tasks/00130-reentry.md)
+will replay the two F141 archives with a 90/10 restart only
+on reentry. Compare natural returns and both directions of
+change. Verify independently before considering a fresh run.
+Set up the lab workflow and shared benchmark alongside it.
+Keep the closed exam sealed.
 
 ## Other leads from December 28
 
