@@ -3,7 +3,7 @@
 **Passed for isolated flashes** · [Plan](../tasks/00503-cursor-flash.md)
 · [Implementation](../dev/cursor_flash.py)
 · [Verifier](../dev/cursor_flash_verify.py)
-· Code `cf92d20d` · Complete, pending tag
+· Code `cf92d20d` · Complete · source `exp/vm-00488`
 
 With one-frame flashes, a three-frame median recovered every board
 and command on **288/288 mazes**. Ranking raw pixel changes
