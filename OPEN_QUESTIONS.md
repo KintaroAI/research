@@ -1037,3 +1037,8 @@ showed that QueryFixed already retained every eligible top key. Measure the cost
 
 **29 December 2026.** [F210](llm-fundamentals/00210-span-probe/README.md)
 kept most medium names through one wider fourth layer, but ordinary loss rose sharply. Compare raw anchors, vote counts and content before expanding the window.
+
+## Can observations trigger a few exact reads without being told when?
+
+**29 December 2026.** [F212](llm-fundamentals/00212-prompt-retry/README.md)
+did well after learning the first byte from the supplied continuation. Test a strictly causal trigger with the same budget displaced and split the score by whether initials differ.

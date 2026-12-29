@@ -189,3 +189,13 @@ memory. At comparable total arithmetic, Time128 kept error lower
 on both starts. Compare more groups before adding statistics to
 each one. Check P99 too. On the second start P95 improved against
 Time16 while the most extreme errors grew.
+
+### What if the caller can ask for detail?
+
+[F212](llm-fundamentals/00212-prompt-retry/README.md) allowed
+four exact reads per layer beginning at a specified question.
+The F189 searchable reader moved from 91 and 93 medium pairs
+to 95 and 99. A severely cropped local reader rose from zero to
+97 and 99. Charging four equally sized reads 64 queries earlier
+did not help. This requires retained K/V and an explicit request.
+A request per position would be quadratic.

@@ -113,3 +113,5 @@ even if no query visits them. Charge work wherever it occurs.
 * [F209](llm-fundamentals/00209-attention-moments/README.md) · Two directions cut late error 3.05% and 3.10% against Time16. Even Time32 gave lower pooled error.
 
 * [F210](llm-fundamentals/00210-span-probe/README.md) · Widening only the last layer recovered 92 and 90 pairs versus Dense 95 and 98. Ordinary loss more than tripled, with zero long pairs.
+
+* [F212](llm-fundamentals/00212-prompt-retry/README.md) · Exact reads raised Search from 91 and 93 to 95 and 99 medium pairs. Local went from zero to 97 and 99. The request time was given.

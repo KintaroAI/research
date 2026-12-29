@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-29) · F00210 · The last layer recovered names. Ordinary loss rose sharply. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-29) · F00212 · Four exact reads after approximate history recovered changed names. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 
@@ -210,6 +210,8 @@ count direct errors for both sets of phrases. Stop before report edits.
 [F209](00209-attention-moments/README.md) uses projected key–value covariance and score variance to adjust each group for the current query.
 
 [F210](00210-span-probe/README.md) intervenes on the location of exact attention and holds the rest of the frozen reader fixed.
+
+[F212](00212-prompt-retry/README.md) preserves each layer’s own approximate history and substitutes only the requested attention outputs.
 
 ## Build & Test Commands
 

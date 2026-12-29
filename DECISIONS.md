@@ -1788,3 +1788,8 @@ found that width alone after beam search reduced replay error 2.90% and 2.80% at
 
 **29 December 2026.** [F209](llm-fundamentals/00209-attention-moments/README.md)
 found that Moment2 beat Time16 but lost to Time32 and Time128. Charge both index maintenance and reading when adding covariance statistics.
+
+## Separate sparse training, sparse inference and explicit retries
+
+**29 December 2026.** [F212](llm-fundamentals/00212-prompt-retry/README.md)
+recovered changed names on frozen Dense models when a caller supplied the time of the request. Keeping all keys makes an exact read possible but earlier approximate states remain.

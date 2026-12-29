@@ -1741,7 +1741,11 @@ prediction loss more than tripled. Check both tasks after each intervention.
 
 [F211] will check if giving more detail to shorter intervals improves the frozen language reader.
 
-[F212] will reopen all raw keys for a few positions when explicitly asked.
+[F212] **Test a requested reread on the actual reader.** Retain raw K/V
+from the cheap forward. Open all past keys at each layer for four
+queries. Search gained four and six pairs over its base and displaced
+controls. Local went from zero to 97 and 99. A request flag told
+the model when to read. Extending the exact span hurt Local.
 
 [F213] will test the throughput and learning of one wider layer among three Key layers.
 
