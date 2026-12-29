@@ -14,7 +14,8 @@ do this without task names, announced switches or a human specifying how to divi
 
 **December 29 · [F173](llm-fundamentals/00173-channel-clock/README.md) running.**
 [Live curves](/home/user/data/research/llm-fundamentals/exp_00173/live.html).
-Admission passed. Cycle and Butterfly are training sequentially at width 2,048
+First Cycle start finished in 742.790 s at 0.74838 bits per byte before verification.
+Cycle and Butterfly are training sequentially at width 2,048
 on the 4090 with the same elapsed time as F166 Dense on each seed. Check
 `./lab status channels173` and `/tmp/channel-equal-173/run.log` before resuming.
 The driver writes final weights to `/tmp/channel-equal-173/001_clock/`.

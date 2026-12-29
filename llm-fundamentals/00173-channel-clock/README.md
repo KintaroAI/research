@@ -14,3 +14,11 @@ against the paired Dense control with the original +0.05 bits/byte tolerance.
 Both pilot models improved by at least 2.10 bits per byte on a repeated batch.
 The run uses the driver in commit `410665a7`. Monitor the
 [training log](/home/user/data/research/llm-fundamentals/exp_00173/run.log).
+
+## First observation, pending the second start and final checks
+
+On seed 1461 Cycle ran 77,790 updates in 742.790 s versus 742.783 s
+for Dense. The first open report reading was 0.74838 bits/byte and
+16.65% error for Cycle versus 0.77571 and 17.27% for Dense. At 20k
+updates F166 Cycle had scored 0.91881. This is a comparison of whole
+training schedules, including different amounts of training data.
