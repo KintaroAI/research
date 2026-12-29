@@ -12,6 +12,8 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+**[F222](llm-fundamentals/tasks/00210-summary-budget.md) planned.** Compare four disjoint reads to the first 16 states and addresses transferred from other stories.
+
 **December 29 · [Five-priority study](TREE_RESEARCH.md) through 00:47 UTC.**
 [F219](llm-fundamentals/00219-native-retry/README.md) · Native Key recovered 13 and 14 medium pairs. Four requested full reads reached 90 and 89 in all layers or 110 and 107 just in the last layer.
 

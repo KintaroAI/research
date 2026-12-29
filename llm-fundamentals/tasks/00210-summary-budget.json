@@ -1,0 +1,101 @@
+{
+  "id": "summary-budget",
+  "plan": "llm-fundamentals/tasks/00210-summary-budget.md",
+  "plan_sha256": "a197abd305f45586ed523d006e56e7272f5d1a9af58ee0fb1580a5f291fc74d4",
+  "setup": "Open 4 to 64 old states in disjoint four-position spans using the F218 child signals. Compare matched transfers, the first positions and one contiguous window at 16.",
+  "claim": "Can several short reads recover an old name?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "identity",
+      "op": "==",
+      "limit": 0,
+      "min_count": 33,
+      "reason": "Pin all F204 and F218 result arrays, both signal tables and upstream sources."
+    },
+    {
+      "metric": "errors",
+      "group": "rows",
+      "op": "==",
+      "limit": 0,
+      "min_count": 128,
+      "reason": "Preserve all medium cases, cutoffs and both spelling lengths."
+    },
+    {
+      "metric": "max",
+      "group": "suffix",
+      "op": "<=",
+      "limit": 1e-05,
+      "min_count": 128,
+      "reason": "Erasing candidate bytes leaves the usable prompt unchanged."
+    },
+    {
+      "metric": "errors",
+      "group": "signals",
+      "op": "==",
+      "limit": 0,
+      "min_count": 128,
+      "reason": "Reproduce each archived Child probability table using the erased prompt."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "fixtures",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Check ties, overlapping high scores, disjoint placement and damage controls."
+    },
+    {
+      "metric": "errors",
+      "group": "transfer",
+      "op": "==",
+      "limit": 0,
+      "min_count": 128,
+      "reason": "Use all original equal-cutoff donor groups without fixed points."
+    },
+    {
+      "metric": "errors",
+      "group": "strict",
+      "op": "==",
+      "limit": 0,
+      "min_count": 7,
+      "reason": "Recover F218 ChildRise4 and transfer, F204 Early4, Early64, Ordered, Oracle4 and Raw."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "addresses",
+      "op": "==",
+      "limit": 0,
+      "min_count": 1024,
+      "reason": "Recover every ChildRise4 start and transfer in all crossings."
+    },
+    {
+      "metric": "errors",
+      "group": "sets",
+      "op": "==",
+      "limit": 0,
+      "min_count": 8192,
+      "reason": "Every requested state is distinct and in bounds. Child selections stay nested."
+    },
+    {
+      "metric": "max",
+      "group": "attention",
+      "op": "<=",
+      "limit": 1e-05,
+      "min_count": 2,
+      "reason": "Compare provisional attention with FP64 dot products on two prompts."
+    },
+    {
+      "metric": "max",
+      "group": "reference",
+      "op": "<=",
+      "limit": 1e-06,
+      "min_count": 7168,
+      "reason": "Recover all complete-name scores of seven reference paths."
+    }
+  ]
+}

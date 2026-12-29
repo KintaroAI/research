@@ -1,5 +1,20 @@
 [
   {
+    "id": "summary-budget",
+    "track": "integration",
+    "title": "Can several short reads recover an old name?",
+    "hypothesis": "will test whether several short reads help locate names beyond the positional bias of the first page.",
+    "test": "Open 4 to 64 old states in disjoint four-position spans using the F218 child signals. Compare matched transfers, the first positions and one contiguous window at 16.",
+    "prerequisite": "Pin F218, reproduce its Child signals, choices and scores, recover F204 Early64 and verify the same crossed readout with known and damaged controls.",
+    "stop": "Stop on failed admission, changed inputs, nonfinite values, verification disagreement or eight minutes per command on the 3090.",
+    "cost": "One frozen reader, 128 crossed stories and sixteen read policies on the 3090.",
+    "evidence": [
+      "F200",
+      "F204",
+      "F218"
+    ]
+  },
+  {
     "id": "name-place",
     "track": "integration",
     "title": "Do positions or preceding stories change recall?",
