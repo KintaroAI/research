@@ -22,8 +22,8 @@ def words(text):
     return np.frombuffer(''.join(text).encode()*int(N/len(text)),dtype='u1').reshape(N,8)
 
 
-def contrast():
-    for adj in ('big','red'):
+def contrast(first="big"):
+    for adj in (first,'red'):
         yield words([adj+' '+noun+'.' for noun in ('car','box','hat','bed')])
     for noun in ('cat','dog'):
         yield words([adj+' '+noun+'.' for adj in ('wet','sad','fat','old')])
@@ -54,13 +54,14 @@ def offsets(delta,mask):
 
 
 @torch.no_grad()
-def main(mode,out,cache,archive,prior,trained):
+def main(mode,out,cache,archive,prior,trained, *, first="big", spec_path=SPEC, driver=__file__):
+    phrases = (first+" cat.", "red cat.", first+" dog.", "red dog.")
     if not __debug__:
         raise RuntimeError('Keep assertions enabled')
     torch.use_deterministic_algorithms(True)
-    assert digest(SPEC.with_suffix('.md'))==audit.load(SPEC)['plan_sha256']
+    assert digest(spec_path.with_suffix('.md'))==audit.load(spec_path)['plan_sha256']
     info,_ = sender.bind(cache,archive)
-    info.update(spec_sha256=digest(SPEC),driver=digest(Path(__file__)),
+    info.update(spec_sha256=digest(spec_path),driver=digest(Path(driver)), shared=digest(Path(__file__)),
                 recipient=digest(Path(recipient.__file__)),inputs=[])
     for root in (prior,trained):
         r = audit.load(root/'verified.json')
@@ -77,18 +78,18 @@ def main(mode,out,cache,archive,prior,trained):
         return raw.reshape(N,128)[:,:120]
     train,valid,test = prefix('train',256),prefix('validation',2),prefix('report',352)
     # F146 partitions complete source texts. Withhold the four pairings from estimation.
-    assert not set(PHRASES).intersection(bytes(b).decode() for x in contrast() for b in x)
+    assert not set(phrases).intersection(bytes(b).decode() for x in contrast(first) for b in x)
     def encode(prefix,suffix):
         tokens = torch.from_numpy(np.concatenate([prefix,suffix],axis=1)).cuda()
         h = torch.cat([sender.codec.lower(src,x)[:,-8:] for x in tokens.split(64)])
         z = enc.encode((h-state['mu'])/state['scale'])
         assert z.shape==(N,256) and z.isfinite().all()
         return z
-    a,b,c,d = [encode(train,x) for x in contrast()]
+    a,b,c,d = [encode(train,x) for x in contrast(first)]
     delta = torch.stack(((b-a).mean(0),(d-c).mean(0)))
     perm = delta[:,np.random.default_rng(193).permutation(256)]
     norm = float(abs(delta.norm(dim=1)-perm.norm(dim=1)).max())
-    gold = np.stack([words(p) for p in PHRASES])
+    gold = np.stack([words(p) for p in phrases])
     def read(z):
         logits = torch.stack([m(x) for x in z])
         assert logits.isfinite().all()
@@ -100,7 +101,7 @@ def main(mode,out,cache,archive,prior,trained):
         direct = scores(read(val),gold)
         isolation = max(float((m(x)-m(x.roll(1,0)).roll(-1,0)).abs().max()) for x in val)
         print('direct',direct,'isolation',isolation,'norm',norm)
-        spec = audit.load(SPEC)
+        spec = audit.load(spec_path)
         tests = spec['input']+spec['control']+spec['measurement']
         obs = [(0,3),(min(direct['by_source']),4),(isolation,4),(norm,2)]
         write(gate,dict(info,validation=direct,observations=[
