@@ -190,7 +190,7 @@ def evaluate(src,hidden,labels,stats,out,m,kind,verify):
     loss=(groups-decoded).square().mean(-1)
     truth=groups.square().mean((1,2))
     target=labels.long().reshape(-1)
-    recon=decoded.view_as(hidden)*scale+mu if kind!='Native' else hidden
+    recon=decoded.reshape_as(hidden)*scale+mu if kind!='Native' else hidden
     logits=torch.cat([codec.upper(src,z) for z in recon.split(2)]).reshape(-1,256)
     ref=torch.cat([codec.upper(src,z) for z in hidden.split(2)]).reshape(-1,256)
     assert reader.check_score(logits,target)<1e-4
