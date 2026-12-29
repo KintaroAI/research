@@ -34,6 +34,18 @@ class TestNames(TestCase):
             self.assertEqual(a.shape, (2, 2, 2))
             self.assertTrue((a[1] < a[0]).all())
 
+    def test_second_byte_leak(self):
+        rows = [dict(target=12, pair=['Lily', 'Lucy'])]*2
+        ids = np.zeros((2, 2, 2, 512), dtype='u1')
+
+        def leak(x):
+            moved = x.clone()
+            moved[:, 12] = x[:, 13]
+            return moved.float().unsqueeze(-1)
+
+        self.assertEqual(255., task.suffix(leak, rows, ids, 'cpu'))
+        self.assertEqual(0., task.suffix(lambda x: x.float().unsqueeze(-1), rows, ids, 'cpu'))
+
     def test_decision(self):
         cases = [dict(dense=90, cycle=89, ci=[-.08, .02]) for _ in range(2)]
         self.assertEqual('retained', task.decisions(cases))

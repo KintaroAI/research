@@ -91,6 +91,9 @@ def records(full, compact, wide):
     for parent, doc, fits in [(full, a, group['wide_fits']), (compact, b, group['fits'])]:
         root = parent/key
         assert doc['verifications'][key] == digest(root/'verified.json')
+        verification = read(root/'verified.json')
+        assert verification['setup'] == doc['setup'] and verification['device'] == gpu
+        assert set(verification['fits']) == set(fits)
         for name, fit in fits.items():
             assert fit['status'] == 'complete' and fit['step'] == 20000 and fit['finite']
             if parent == full:
@@ -100,8 +103,14 @@ def records(full, compact, wide):
                 subdir = root/str(width)
             arm, seed = fit['arm'], fit['seed']
             record = subdir/f'{arm}-{seed}.json'
-            assert digest(record) == fit['record'] and read(record)['width'] == width
-            assert read(record)['device'] == gpu and read(record)['setup'] == doc['setup']
+            signed = verification['fits'][name]
+            meta = read(record)
+            assert digest(record) == fit['record'] == signed['record']
+            assert meta['checkpoint'] == fit['checkpoint'] == signed['checkpoint']
+            assert (meta['arm'], meta['width'], meta['seed']) == (arm, width, seed)
+            assert meta['device'] == gpu and meta['setup'] == doc['setup']
+            assert meta['status'] == 'complete' and meta['step'] == 20000
+            assert name == (f'{arm}-{seed}' if parent == full else f'Dense{width}-{seed}')
             yield f'{arm}{width}-{seed}', (arm, width, record.with_suffix('.pt'), fit['checkpoint'])
 
 
@@ -137,16 +146,24 @@ def scores(model, rows, ids, independent=False):
 
 
 @torch.inference_mode()
-def suffix(model, rows, ids):
-    tokens = torch.as_tensor(ids.flatten().reshape(-1, T)[:8], device='cuda', dtype=torch.long)
-    pos = torch.tensor([r['target'] for r in rows[:2]], device='cuda').repeat_interleave(4)
-    mask = torch.arange(T, device='cuda') < pos[:, None]
-    altered = torch.where(mask, tokens, 255-tokens)
-    with sdpa_kernel(SDPBackend.FLASH_ATTENTION), torch.autocast('cuda', dtype=torch.bfloat16):
+def suffix(model, rows, ids, backend='cuda'):
+    # Check every candidate byte separately. The first prediction alone
+    # cannot detect leakage restricted to a later position in the name.
+    tokens = torch.as_tensor(ids[:2].reshape(-1, T), device=backend, dtype=torch.long)
+    pos = torch.tensor([r['target'] for r in rows[:2]], device=backend).repeat_interleave(4)
+    length = torch.tensor([len(r['pair'][0]) for r in rows[:2]], device=backend).repeat_interleave(4)
+    largest = 0.
+    with sdpa_kernel(SDPBackend.FLASH_ATTENTION), torch.autocast(backend, dtype=torch.bfloat16):
         baseline = model(tokens)
-        moved = model(altered)
-    assert torch.isfinite(moved).all() and not torch.equal(baseline[~mask], moved[~mask])
-    return float((baseline[mask]-moved[mask]).abs().amax())
+        assert torch.isfinite(baseline).all()
+        for offset in range(4):
+            if not (length > offset).any():
+                continue
+            mask = torch.arange(T, device=backend) < (pos+offset)[:, None]
+            moved = model(torch.where(mask, tokens, 255-tokens))
+            assert torch.isfinite(moved).all() and not torch.equal(baseline[~mask], moved[~mask])
+            largest = max(largest, float((baseline[mask]-moved[mask]).abs().amax()))
+    return largest
 
 
 def setup(out, names, full, compact, wide):
