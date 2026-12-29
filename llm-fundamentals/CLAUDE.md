@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-29) · F00170 · Cycle got 205 and 196 novel name pairs out of 225 against 216 and 221 for compact Dense. Transfer remains uncertain at the stated margin. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-29) · F00171 · Cycle 2,048 decoded 2.76 times faster than same-width Dense. Dense 512 took 0.201 ms and a quarter of the cache. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 
@@ -105,6 +105,9 @@ Compare with Butterfly at equal parameter count at 1,024. Use F167 for a compact
 
 [F170](00170-channel-transfer/README.md) holds stories fixed while changing the candidate pair to
 unseen spellings. Exclude both training streams and resample by pair identity.
+
+[F171](00171-channel-latency/README.md) times prefill separately from a single cached step. Use the
+original 4090, explicit prefix and final slot, and the F170 reader hashes.
 
 ## Build & Test Commands
 

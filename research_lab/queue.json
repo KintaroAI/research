@@ -15,22 +15,6 @@
     ]
   },
   {
-    "id": "channel-latency",
-    "track": "integration",
-    "title": "Does a training speedup survive cached inference?",
-    "hypothesis": "will compare one cached byte against processing a complete prefix for the same trained readers.",
-    "test": "Time 511-byte prefill and a single cached byte with the seven frozen 4090 readers and ordinary causal attention.",
-    "prerequisite": "Verify reader identities, full forward equivalence, cache, capture, changed prefixes and timing.",
-    "stop": "Stop on failed admission or after two minutes of timing.",
-    "cost": "Start only with at least six minutes after F170",
-    "evidence": [
-      "F165",
-      "F167",
-      "F169",
-      "F170"
-    ]
-  },
-  {
     "id": "tree-recall",
     "track": "main",
     "title": "Does the 8k Tree use a changed name in a real story?",

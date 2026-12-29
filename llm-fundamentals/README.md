@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-29)** · 173 experiments listed. [F00170](00170-channel-transfer/README.md). Cycle got 205 and 196 novel name pairs out of 225 against 216 and 221 for compact Dense. Transfer remains uncertain at the stated margin.
+**State (2026-12-29)** · 173 experiments listed. [F00171](00171-channel-latency/README.md). Cycle 2,048 decoded 2.76 times faster than same-width Dense. Dense 512 took 0.201 ms and a quarter of the cache.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -343,7 +343,7 @@ pip install torch numpy
 | [00168-channel-names](./00168-channel-names/) | Inconclusive | Cycle 2,048 got 93 and 101 of 116 name pairs. Dense got 95 and 103. A lower bound of −10.34 points missed the −10 margin. |
 | [00169-channel-groups](./00169-channel-groups/) | Inconclusive | Wider local groups recovered 71% then 19% of the Dense gap at 1,024. At 2,048 they recovered 62–64%. Compact Dense 768 still led. |
 | [00170-channel-transfer](./00170-channel-transfer/) | Inconclusive | Cycle tracked 205 and 196 of 225 invented pairs. Compact Dense 512 got 216 and 221. The ten-point transfer criterion was inconclusive. |
-| [00171-channel-latency](./00171-channel-latency/) | Planned | Does a training speedup survive cached inference? |
+| [00171-channel-latency](./00171-channel-latency/) | Positive at fixed width | Cycle 2,048 processed byte 512 in 0.239 ms versus 0.660 for same-width Dense. Dense 512 took 0.201 ms and a quarter of the cache. |
 | [00172-channel-neighbors](./00172-channel-neighbors/) | Planned | Is Cycle256 faster than a similar-quality Dense model? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization

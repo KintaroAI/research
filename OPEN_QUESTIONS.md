@@ -823,3 +823,11 @@ and 205 and 196 for Cycle. Try an independent set of spelling
 pairs and generate the second name without restricting the
 answer choices. Report spelling errors and missed name positions
 separately.
+
+## Does the grouped speedup survive similar prediction quality?
+
+**29 December 2026.** [F171](llm-fundamentals/00171-channel-latency/README.md)
+found faster decode for Dense 512 than Cycle, but that Dense
+reader predicted less accurately than Cycle256. Time Cycle256
+against Dense 768, which had slightly lower loss with a similar
+parameter budget.

@@ -1546,3 +1546,10 @@ found that Fixed could track 211 familiar names and only
 141 invented names on one start. Even the smaller Dense did well
 on both. Retain the unfamiliar-name check. Seek confirmation on
 new prefixes and spellings before generalizing the rankings.
+
+## Time the cache and the prefix as separate operations
+
+**29 December 2026.** [F171](llm-fundamentals/00171-channel-latency/README.md)
+found a 2.76× cached speedup at fixed width, different from
+the 3.89× training ratio. Keep the fixed-size cache check alongside
+a narrower baseline. Remeasure for another batch or prefix size.

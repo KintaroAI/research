@@ -1562,7 +1562,12 @@ and 221 invented. Cycle always preferred Qumy over Qiqy in all 14
 stories on both starts. With only 16 novel pairs and one familiar pair,
 this cannot isolate the effect of frequency. [Compare versions](/home/user/data/research/llm-fundamentals/exp_00170/001_transfer/comparison.html).
 
-[F171] will compare one cached byte against processing a complete prefix for the same trained readers.
+[F171] **Measure cached decoding separately.** On one 4090 after
+511 bytes at batch one, Cycle 2,048 took 0.239 ms versus 0.660 for
+Dense 2,048. Dense 512 took 0.201 ms and only 4 MiB of KV against
+16 MiB for both wider models. Poison cache slots, check that the
+prefix survives, erase old values and compare to ordinary logits.
+A single cached query must see the whole prefix. [Inspect all seven rounds](/home/user/data/research/llm-fundamentals/exp_00171/001_latency/comparison.html).
 
 [F172] will test cached inference for Cycle256 against Dense 768 at similar quality.
 
