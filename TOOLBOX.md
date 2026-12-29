@@ -1384,7 +1384,12 @@ remote digits differed, Dense chose the first 582 times and the second
 The study stopped before testing pooling. Qualify clean and decoy
 tasks separately. [Inspect the two-digit failures](/home/user/data/research/llm-fundamentals/exp_00145/001_rare_cue/comparison.html).
 
-[F147] is qualifying repeated and single cues independently.
+[F147] shortened the cue. At 128 copies Cross and the exact reader
+with matched groups both solved every case. At 16 copies Cross got
+929/1,536 and 1,536/1,536 while Exact stayed perfect. Removing remote
+summaries restored chance. For one digit, Dense went from a perfect
+pilot to 50% on the first main start. This stopped that comparison.
+[Inspect the per-digit errors](/home/user/data/research/llm-fundamentals/exp_00147/001_typed_cue/comparison.html).
 
 ### Local token mixing
 

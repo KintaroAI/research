@@ -15,7 +15,7 @@ There are four topics. Each is a directory with its own `README.md` (overview, c
 | `visual-motor-agent/` | One universal next-token model (pixels, body, moves) living one life and learning online; C++/CUDA model, Python worlds, small PyTorch models beside it | **Active** since 2026-10-23 | vm-00485 (2026-12-27). Failed precision checks on the rescaled observations. In diagnostics both devices chose Original on every cursor clip, losing all exact layouts. |
 | `thalamus-sorter/` | Topographic maps from temporal correlation; clusters wired to columns, a feedback loop, a forage benchmark | Complete · 2026-12-27 | 34 through ts-00035. Selecting the stronger match solved all clean trials. Refusal stopped 38 visible errors but declined 1,178 valid forecasts. |
 | `column/` | A soft winner-take-all cell with Hebbian learning and no backprop (a cortical minicolumn model) | Complete · 2026-12-29 | 114 through c/00114. One selector learned all visual addresses. The other fell from 100% to 75% on held side requests when diagonal routes were allowed. |
-| `llm-fundamentals/` | GPT-2 training in raw CUDA/C: banded sparsity, grokking, sequential evaluation, fact memorization | Active · 2026-12-29 | 146 resolved through F00145. Full attention chose the first remote digit 582 times and the decoy 583 times in 1,344 conflicts. The blocked pilot leaves single-digit recall open. Longer story fits are running. |
+| `llm-fundamentals/` | GPT-2 training in raw CUDA/C: banded sparsity, grokking, sequential evaluation, fact memorization | Active · 2026-12-29 | 150 listed. F00147. Cross copied 128 repeats reliably. At 16 copies it scored 60.5% and 100%. Full attention learned single digits inconsistently. |
 
 ### Current focus (2026-12-29)
 

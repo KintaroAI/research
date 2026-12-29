@@ -1,5 +1,20 @@
 [
   {
+    "id": "thin-cue",
+    "track": "main",
+    "title": "Can a curriculum recover one remote detail?",
+    "hypothesis": "Repeated cues can teach a path that stays useful as the cue shrinks.",
+    "test": "Compare constant single-byte practice against a 128 to 16 to one curriculum. Equalize updates and check both starts at multiple distances.",
+    "prerequisite": "Confirm exact attention can solve each scored comparison and the local suffix cannot. Include the weak F147 start.",
+    "stop": "Do not diagnose pooling from an unlearned control. Require a common held singleton test.",
+    "cost": "3090, two starts",
+    "evidence": [
+      "F147",
+      "F145",
+      "F143"
+    ]
+  },
+  {
     "id": "all-endpoints",
     "track": "exploration",
     "title": "Expose all routes when learning visual addresses",
@@ -40,20 +55,6 @@
     "evidence": [
       "F146",
       "F144"
-    ]
-  },
-  {
-    "id": "typed-cue",
-    "track": "main",
-    "title": "Separate rare-byte access from order discrimination",
-    "hypothesis": "A marked distractor allows the exact reader to demonstrate access to one remote byte.",
-    "test": "Qualify clean cues and a different-alphabet distractor separately. Compare exact, pooled and suffix-limited readers.",
-    "prerequisite": "Dense must acquire the tested cue. Check first-digit oracle, suffix balance and erasure.",
-    "stop": "Stop each difficulty separately on failed setup. Reserve ordering claims for matching alphabets.",
-    "cost": "3090, two seeds",
-    "evidence": [
-      "F145",
-      "F143"
     ]
   },
   {

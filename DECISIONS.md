@@ -1310,3 +1310,9 @@ the same dense baseline can learn it.
 achieved perfect restricted side performance with only half the
 individual addresses right on one start. Test the unrestricted list and
 swap requests on identical images before freezing a selector for reuse.
+
+## Separate late acquisition from loss of information
+
+**29 December 2026.** The weak [F147](llm-fundamentals/00147-typed-cue/README.md)
+16-copy reader was improving near the endpoint. Test matched additional
+practice and a cue curriculum before changing memory architecture.

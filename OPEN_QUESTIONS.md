@@ -609,3 +609,10 @@ when the second has a different alphabet? Qualify each separately.
 exposed a 25-point drop on held side questions by admitting diagonal
 routes. Can competing against all routes without seeing any diagonal
 requests correct the individual addresses?
+
+## Does the rare detail need a curriculum?
+
+**29 December 2026.** [F147](llm-fundamentals/00147-typed-cue/README.md)
+passed all four pilot levels but Dense missed the clean singleton at
+start 1471. At equal total practice, does gradually removing copies
+help more than extra direct training? Recheck the weak start.

@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-29)** · 146 resolved through [00145](00145-rare-cue/README.md). Full attention chose the first remote digit 582 times and the decoy 583 times in 1,344 conflicts. The blocked pilot leaves single-digit recall open. Longer story fits are running.
+**State (2026-12-29)** · 150 experiments listed. [F00147](00147-typed-cue/README.md). Cross copied 128 repeats reliably. At 16 copies it scored 60.5% and 100%. Full attention learned single digits inconsistently.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -319,7 +319,7 @@ pip install torch numpy
 | [00144-graph](./00144-graph/) | Complete | Three shuffled timing rounds per shape. At 8 × 2,048 CUDA graph capture cut Cross time 26.7% but it still took 8.99 ms against Dense at 7.79. At 1 × 8,192 Cross ran 1.66× as fast. |
 | [00145-rare-cue](./00145-rare-cue/) | Blocked | Two Dense pilots failed the two-digit control. Random placement gave 582/1,344 correct and centered 576/1,344 in conflicts. Stopped before testing pooling. |
 | [00146-story-depth](./00146-story-depth/) | Running | Longer TinyStories fits with matched data and time. Compare held text scores and uncurated completions. |
-| [00147-typed-cue](./00147-typed-cue/) | Running | Qualify clean cue sizes and a different-alphabet decoy separately on four readers. |
+| [00147-typed-cue](./00147-typed-cue/) | Inconclusive | Cross passed at 128 copies. At 16 copies it got 929/1,536 and 1,536/1,536 while Exact was perfect. The first main Dense control missed single digits. |
 | [00148-rate-check](./00148-rate-check/) | Running | Test plateau rate and graph capture separately in the first 20k Dense updates. |
 | [00149-story-rate](./00149-story-rate/) | Planned | Repeat the long TinyStories comparison at 0.0003 if the short stability controls pass. |
 

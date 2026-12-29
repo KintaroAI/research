@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest (2026-12-29) · F00145 · Full attention chose the first remote digit 582 times and the decoy 583 times in 1,344 conflicts. The blocked pilot leaves single-digit recall open. Longer story fits are running. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-29) · F00147 · Cross copied 128 repeats reliably. At 16 copies it scored 60.5% and 100%. Full attention learned single digits inconsistently. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 
@@ -14,6 +14,9 @@ Clone its metrics before another replay. Keep rates on the device.
 
 [F145](00145-rare-cue/README.md) stops on failed admission.
 Use `make audit-pilot page` on the saved controls after that stop.
+
+[F147](00147-typed-cue/README.md) checks single cues separately.
+A good pilot alone cannot establish that every control learned the target.
 
 ## Build & Test Commands
 

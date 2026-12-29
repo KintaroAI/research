@@ -27,9 +27,10 @@ validated CUDA graph replay. At 8 × 2,048 Cross took 8.99 ms and Dense
 7.79 ms. [F146](llm-fundamentals/tasks/00134-story-depth.md) passed setup.
 The first Dense fit lost accuracy after 7,700 updates. Finish the
 matched high-rate comparison and test a lower rate before judging quality.
-On the 3090, [F145](llm-fundamentals/00145-rare-cue/README.md) stopped.
-Dense could not distinguish the first of two digits. Next check clean
-and distinct-alphabet distractors separately.
+[F147](llm-fundamentals/00147-typed-cue/README.md) got 60.5% and
+100% with 16 repeats. The first Dense replication missed single digits.
+Next match direct practice with gradual thinning on the 3090 after
+[F148](llm-fundamentals/00148-rate-check/README.md) checks stability.
 Follow with reuse of a frozen visual comparison on a third plane. Use
 the open probes only. Check the lab ledgers before resuming.
 Local F146 scratch is `/tmp/loglm-4aJuAh/001_stories`. Use `./lab status stories146` and `systemctl --user status stories146`. The Dense run resumed at 25k after the shell received SIGTERM. See `main146.log` beside the scratch folder.
