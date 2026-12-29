@@ -105,3 +105,5 @@ even if no query visits them. Charge work wherever it occurs.
 * [F206](llm-fundamentals/00206-attention-credit/README.md) · Disagreement met the causal allowance but raised RMS by 3.24% and 3.29%. Even the limited oracle missed steady Time8 overall.
 
 * [F207](llm-fundamentals/00207-attention-content/README.md) · Key grouping lowered the tail. Its late aggregate error rose 1.51% and 0.44% versus chronological means.
+
+* [V488](visual-motor-agent/00488-cursor-flash/README.md) · Median selection kept 288/288 mazes with single-frame flashes versus raw 2. Both kept zero with paired flashes. [Viewer](/home/user/data/research/visual-motor-agent/exp_00488/comparison.html).

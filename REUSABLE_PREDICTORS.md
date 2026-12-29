@@ -22,7 +22,8 @@ Verify F208 within-query allocation and the cursor flash controls. Continue the 
 Open work, including checks in progress
 
 [F202](llm-fundamentals/00202-branch-long/README.md) · [F204](llm-fundamentals/00204-summary-query/README.md) · [F208](llm-fundamentals/00208-attention-menu/README.md)
-[V488](visual-motor-agent/00488-cursor-flash/README.md)
+
+[V488](visual-motor-agent/00488-cursor-flash/README.md) resolved isolated flashes on every maze but failed on equal-duration interference. Test delayed selection with the original observations.
 
 [Earlier search guide](/home/user/data/research/2026-12-29-search/index.html) · [Learned summaries](LEARNED_SUMMARIES.md)
 · [Budgeted attention](ATTENTION_BUDGETS.md) · [Replay](ATTENTION_REPLAY.md)

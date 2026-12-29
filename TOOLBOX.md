@@ -2190,7 +2190,10 @@ transport, four shared exceptions and two means retained both orders and
 alignments for all 288 mazes. A fixed split kept 144. Full histories also
 fit the reserved bytes. Direction lamps can reveal the events by themselves.
 
-[V488] will compare six-slot memory under irrelevant flashes.
+[V488] **match distractor and event duration.** Median ranking of
+three frames retained 288/288 mazes with isolated flashes versus
+raw 2. With two-frame flashes both scored zero. The commands here
+also lasted two frames. Keep original observations for retrieval.
 
 ### Resolution sweep for pretrained video encoders
 

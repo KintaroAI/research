@@ -1028,3 +1028,7 @@ matched the immediate final result. Compare regrouping by key similarity with th
 
 **29 December 2026.** [F205](llm-fundamentals/00205-exception-budget/README.md)
 showed that QueryFixed already retained every eligible top key. Measure the cost of expanding the bank before changing the final quota.
+
+## Which same-duration observations matter to a later question?
+
+**29 December 2026.** [V488](visual-motor-agent/00488-cursor-flash/README.md) showed that median ranking could not handle distracting and useful events of equal duration. Test whether a query can recover either type from retained records.

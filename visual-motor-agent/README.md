@@ -11,6 +11,11 @@ How to work here: [`CLAUDE.md`](CLAUDE.md) · Options, tools and pitfalls by lin
 
 ## Current state (2026-12-29)
 
+[vm-00488](00488-cursor-flash/README.md) · Filtering short flashes
+during ranking kept every maze. Ranking failed when distractions
+lasted as long as game actions. Test relevance with equal durations
+and keep a lossless reference. [Viewer](/home/user/data/research/visual-motor-agent/exp_00488/comparison.html).
+
 [vm-00487](00487-cursor-patches/README.md) · Exact patch transport passed
 the earlier overlap cases. Pooling four exception slots across time retained
 both events in both orders and packings on 288/288 mazes versus 144/288
@@ -1417,4 +1422,4 @@ takes up first, after the measures.
 | [00485](00485-visual-range/README.md) | Can reconstruction still select vision after rescaling to one range? (task 00500). | Complete (2026-12-27, `exp/vm-00485`) | Failed precision checks on the rescaled observations. In diagnostics both devices chose Original on every cursor clip, losing all exact layouts. |
 | [00486](00486-cursor-memory/README.md) | Can six slots retain the timing and order of rare changes? (task 00501). | Blocked | Full stored observations retained 580/1,152 legal movements and 0/572 overlap pairs per packing. No reduced-memory scores. |
 | [00487](00487-cursor-patches/README.md) | Can six slots allocated across the whole history preserve both cursor events? (task 00502). | Complete | At six slots Adaptive kept 144/144 crowded mazes versus Fixed 0. Both kept 144/144 spread. Full fit under the byte budget. |
-| [00488](00488-cursor-flash/README.md) | Can six slots keep events despite unrelated flashes? (task 00503). | Planned | Recheck the same observations and compare duration controls. |
+| [00488](00488-cursor-flash/README.md) | Can six slots keep events despite unrelated flashes? (task 00503). | Complete | Median kept 288/288 Single mazes versus Raw 2. Both lost every Paired maze. Full still fits the byte reserve. |

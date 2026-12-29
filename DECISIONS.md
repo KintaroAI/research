@@ -1774,3 +1774,7 @@ spent the same amount as Time8, but even the best upgrade per four questions los
 
 **29 December 2026.** [F207](llm-fundamentals/00207-attention-content/README.md)
 found no gain in pooled error from repeated widest-coordinate splits. Revisit if tail protection becomes the priority.
+
+## Use median ranking only with a known duration difference
+
+**29 December 2026.** [V488](visual-motor-agent/00488-cursor-flash/README.md) preserved all mazes with isolated flashes and failed on longer ones. An isolated real event could be lost too. Keep originals until the reader is known.

@@ -458,3 +458,12 @@ later stored frame allow exact transport. The full unpadded sequence cost
 instead of splitting them equally by time. Both methods kept every spread
 maze. Only sharing handled crowded shifts. Check lights unrelated to the
 events before assuming pixel deviation identifies important changes.
+
+## vm-00488 · Challenge the time scale of the selector
+
+[Report](../00488-cursor-flash/README.md). Use the median of three
+consecutive frames only for ranking. Store original patches. All
+288 histories survived isolated flashes and none survived two-frame
+flashes with this ranking. Full histories still only cost up to
+12,592 bytes under the 24,592-byte reserve. Check same-duration
+distractions and genuine brief events before adopting this filter.
