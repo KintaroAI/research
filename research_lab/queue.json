@@ -65,21 +65,6 @@
     ]
   },
   {
-    "id": "summary-recursive",
-    "track": "integration",
-    "title": "Can one learned root retain eight ordered messages?",
-    "hypothesis": "will compress eight completed messages into one learned root and test recovery and boundary prediction.",
-    "test": "Freeze F157 Dense 1461, F190 and F191 Ordered. Test a second 8-to-1 codec using F146 validation rows 18–21 and report rows 384–415 with states, bytes and predictions at 64-byte boundaries.",
-    "prerequisite": "Qualify the first-level messages and frozen recipient on natural text. Check boundary scoring, timing and isolation.",
-    "stop": "Stop at failed admission or eight minutes per command.",
-    "cost": "One seed, three 4000-step root fits, two existing readers.",
-    "evidence": [
-      "F190",
-      "F191",
-      "F194"
-    ]
-  },
-  {
     "id": "compact-clock",
     "track": "integration",
     "title": "Can compact Dense beat Cycle in the same training time?",

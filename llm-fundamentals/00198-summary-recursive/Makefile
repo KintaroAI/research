@@ -18,3 +18,6 @@ test:
 	CUDA_VISIBLE_DEVICES="" $(PYTHON) -B ../dev/test_summary_recursive.py
 preflight run verify:
 	timeout 480 $(PYTHON) -Bu ../dev/summary_recursive.py $@ $(INPUTS)
+.PHONY: audit
+audit:
+	CUDA_VISIBLE_DEVICES="" $(PYTHON) -B ../dev/audit198.py "$(OUT)" "$(CACHE)"

@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-29)** · 202 experiments listed. [F00197](00197-summary-readout/README.md). Changing the readout fixed only one difficult phrase.
+**State (2026-12-29)** · 202 experiments listed. [F00198](00198-summary-recursive/README.md). Order helps recursive compression, but no 64-byte group survives intact.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -370,7 +370,7 @@ pip install torch numpy
 | [00195-tree-recall](./00195-tree-recall/) | Negative | 8K Tree kept 13 and 3 of 128 changed names at 256–511 bytes. Dense kept 95 and 98. Erased Tree gave 14 and 3. |
 | [00196-branch-cost](./00196-branch-cost/) | Blocked | Key reached 3.81% relative update mismatch, over the 2% gate. Dense also failed at 8K. No timing. |
 | [00197-summary-readout](./00197-summary-readout/) | Negative | The new probe read 935/1,024 big cat. endings but only 344 new dog. Both scored 1,024 on the source. |
-| [00198-summary-recursive](./00198-summary-recursive/) | Planned | Can one learned root retain eight ordered messages? |
+| [00198-summary-recursive](./00198-summary-recursive/) | Relative success | Ordered recovered 67.37% of bytes versus 24.46% for Set, with no intact 64-byte groups. Children kept 99.50%. |
 | [00199-branch-replay](./00199-branch-replay/) | Planned | Can a deterministic update reproduce the same weights? |
 | [00200-summary-history](./00200-summary-history/) | Planned | Does an earlier name survive inside a learned memory? |
 | [00201-branch-pilot](./00201-branch-pilot/) | Planned | Do exceptional keys learn at native 8K? |

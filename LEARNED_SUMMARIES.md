@@ -196,3 +196,12 @@ from 277 on the same report sample. The same change gave 344/1,024
 for **new dog.**. Test a replacement reader against both the original
 and the restored states before blaming the representation. Keep
 editing deferred until every direct phrase qualifies.
+
+## Adding another level
+
+[F198](llm-fundamentals/00198-summary-recursive/README.md) compressed
+eight first-level messages into a single root. Explicit order improved
+recovered bytes from 24.46% to 67.37% relative to learned pooling without
+positions, yet none of 4,096 groups of 64 bytes was intact. Keeping
+all eight children recovered 99.50% of bytes and 76.44% of whole
+groups. Use a root as a candidate index and test opening detail.

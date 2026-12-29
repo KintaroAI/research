@@ -1736,3 +1736,8 @@ stopped when even the Dense control failed one-step equivalence. Keep that thres
 
 **29 December 2026.** [F197](llm-fundamentals/00197-summary-readout/README.md)
 rescued big cat. with a replacement probe. Both failed on restored new dog. Direct probes worked before compression.
+
+## Measure order and actual reader utility separately
+
+**29 December 2026.** [F198](llm-fundamentals/00198-summary-recursive/README.md)
+passed relative order checks while losing all intact 64-byte groups. Retain child messages or raw history until retrieval is tested.

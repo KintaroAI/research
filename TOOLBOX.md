@@ -1709,7 +1709,10 @@ On decoded states the new probe raised big cat. from 277 to 935 but
 new dog. from 192 to only 344. A better reader can fix one failure and
 leave another below the gate.
 
-[F198] will compress eight completed messages into one learned root and test recovery and boundary prediction.
+[F198] **Measure order and useful capacity separately.**
+A second ordered codec restored 67.37% of bytes versus 24.46% without
+positions. None of 4,096 whole groups survived. Keep the eight child
+messages for 99.50% bytes and 85.96% next-choice agreement.
 
 [F199] will repeat the one-step control deterministically and time one hierarchical exception per old interval plus its remaining mean.
 
