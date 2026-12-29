@@ -12,6 +12,9 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+**[F196](llm-fundamentals/tasks/00184-branch-cost.md) in preparation.** Check
+the hierarchical operator and time full updates on the 4090.
+
 **[Five priorities](TREE_RESEARCH.md) active through 00:47 UTC.** Start with
 [F195](llm-fundamentals/tasks/00183-tree-recall.md) on paired recall.
 Keep F194 diagnosis alongside learned memory. Previous handoff below.

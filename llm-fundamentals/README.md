@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-29)** · 196 experiments listed. [F00194](00194-latent-pair/README.md). Paired words exposed repeatable letter confusions. Isolate the source of errors before editing.
+**State (2026-12-29)** · 197 experiments listed. [F00194](00194-latent-pair/README.md). Paired words exposed repeatable letter confusions. Isolate the source of errors before editing.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -368,6 +368,7 @@ pip install torch numpy
 | [00193-latent-edits](./00193-latent-edits/) | Blocked | Unedited big cat. survived only 252/1024 contexts. Three other phrases exceeded 96%. No edit scored. |
 | [00194-latent-pair](./00194-latent-pair/) | Blocked | The direct reader kept 947/1024 new cat. but 163/1024 new dog. Both word-edit studies stopped before report edits. |
 | [00195-tree-recall](./00195-tree-recall/) | Planned | Does the original 8K Tree remember a changed name? |
+| [00196-branch-cost](./00196-branch-cost/) | Planned | Is a second attention entry affordable? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 
