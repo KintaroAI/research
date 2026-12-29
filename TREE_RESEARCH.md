@@ -74,9 +74,6 @@ even if no query visits them. Charge work wherever it occurs.
 
 * [F195](llm-fundamentals/00195-tree-recall/README.md) · 8K Tree kept 13 and 3 of 128 changed names at 256–511 bytes. Dense kept 95 and 98. Erased Tree gave 14 and 3.
 
-Future work on [versioned readers and protected specialists](LEARNED_SUMMARIES.md#reading-old-memories-after-the-model-changes)
-is separate from this study. Keep the current tests on fixed readouts.
-
 * [F196](llm-fundamentals/00196-branch-cost/README.md) · Key reached 3.81% relative update mismatch, over the 2% gate. Dense also failed at 8K. No timing.
 
 * [F197](llm-fundamentals/00197-summary-readout/README.md) · The new probe read 935/1,024 big cat. endings but only 344 new dog. Both scored 1,024 on the source.
@@ -92,3 +89,11 @@ is separate from this study. Keep the current tests on fixed readouts.
 * [V486](visual-motor-agent/00486-cursor-memory/README.md) · The full paired vision path lost the cursor on all 572 overlap pairs per alignment when moving away without a click. Compression scores withheld.
 
 * [V487](visual-motor-agent/00487-cursor-patches/README.md) · Adaptive six-slot memory kept both orders on 288/288 mazes, fixed 144. Full unpadded messages also fit the reserved bytes. [Viewer](/home/user/data/research/visual-motor-agent/exp_00487/comparison.html).
+
+## Future work outside this study
+
+* [Versioned readers and protected specialists](LEARNED_SUMMARIES.md#reading-old-memories-after-the-model-changes)
+  could keep old memories usable while models continue to learn.
+* [One Transformer per level](LEARNED_SUMMARIES.md#a-separate-transformer-at-each-time-scale)
+  could predict larger events without seeing individual leaves.
+  Test this separately from reconstructing the original sequence.

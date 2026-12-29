@@ -216,3 +216,60 @@ contexts 94 times. Keeping eight child messages per interval gave
 the known first mention and the count jumps to 92. A random span
 gave zero. The practical question is how a reader can find which
 detail to open without access to the known position.
+
+## A separate Transformer at each time scale
+
+**Future idea from the user · 29 December 2026.** Give each level of
+the memory tree its own predictor. A higher-level Transformer reads
+a sequence of summaries and learns what follows on that scale.
+In the first test keep those streams separate. An upper predictor
+cannot inspect raw leaves, cached lower-layer attention, or the
+lower model's next-token predictions.
+
+| Level | Input visible to its Transformer | Example with groups of eight | Prediction |
+|---|---|---|---|
+| L0 | Original leaves | Every token or frame code | Next leaf |
+| L1 | Summaries of completed L0 groups | Once every 8 leaves | Next short interval |
+| L2 | Summaries of completed L1 groups | Once every 64 leaves | Next longer episode |
+| L3 | Summaries of completed L2 groups | Once every 512 leaves | Next phase of the sequence |
+
+The group size is illustrative. At a fixed window of 128 inputs, L2
+could consider 8,192 leaves of history while seeing only 128 messages.
+It can update once per completed interval. Total computation includes
+writing the summaries and running each predictor. A dense L0 with
+unlimited context would still have quadratic cost.
+
+The motivation is that **the next event can be predictable even when
+the exact details are lost**. A cursor agent might anticipate a click
+and a new board after reaching a goal without knowing the brightness of
+each command lamp. A story reader might anticipate a character's
+return without knowing the next sentence.
+[F198](llm-fundamentals/00198-summary-recursive/README.md) measured
+reconstruction. [F200](llm-fundamentals/00200-summary-history/README.md)
+asked whether old detail guided a leaf-level choice. Neither trained
+a predictor on the coarser stream itself.
+
+### How to test it later
+
+* Begin with fixed writers and a sequence whose slow pattern and
+  fast details vary independently. Check that a completed summary
+  still identifies its event. Withhold combinations and randomize
+  incidental detail. Use identical recent leaves before two different
+  outcomes that depend on the earlier sequence.
+* Ask each predictor for the **next** summary at its own level.
+  Supply the target only after that interval closes. Also score a
+  common external outcome such as the next event type or order.
+  Low error on a constant summary could otherwise look like success.
+* Compare with repeating the last summary, shuffling the older
+  summaries, and an L0 predictor at matched compute. Record the
+  history each sees and charge for writers, readers, storage and
+  update frequencies. Measure event prediction and detail separately.
+* If a coarse predictor learns useful structure, try passing its
+  expectation down as context or a request for more detail. Disable
+  feedback and shuffle its timing as controls in that second test.
+
+For continual learning, pair the stream with the
+[version of its writer and reader](#reading-old-memories-after-the-model-changes).
+Check whether a later L2 predictor still understands old L1 summaries.
+A working historical decoder alone cannot guarantee that the current
+higher-level predictor understands the old vocabulary.

@@ -96,6 +96,11 @@ than an end-to-end model speedup.
 an encoder and decoder for a sequence of visual or text latents.
 Test memory, communication and reuse of symbols separately.
 
+[One Transformer per tree level](LEARNED_SUMMARIES.md#a-separate-transformer-at-each-time-scale)
+is a future test of prediction at several time scales. Give each
+upper model only its own completed summaries and measure forecasts
+of the next event independently of exact leaf reconstruction.
+
 ## Still scenes and rare changes
 
 [Design note on expanding a search and merging repeated leaves](ATTENTION_BUDGETS.md)
