@@ -2157,6 +2157,8 @@ On arrival followed by an immediate reverse [V486], the full record lost all
 572 overlapping pairs per alignment. Every other legal move, wall push and missed
 click passed. No reduced-memory method could be evaluated on that input path.
 
+[V487] will compare six-slot memory policies on exact visual patches.
+
 ### Resolution sweep for pretrained video encoders
 
 To decide whether to reuse a video model, vary resolution and object size independently. Compare exact object
@@ -3759,7 +3761,7 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-29 the toolbox links all **843 numbered reports**. The 297 recent records include replications,
+As of 2026-12-29 the toolbox links all **844 numbered reports**. The 297 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
@@ -3768,7 +3770,7 @@ used open tests and left the closed exam sealed.
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
 | Columns | 121 | [C17]–[C121] | Includes the earlier [C1]–[C16] baselines |
 | LLM fundamentals | 203 | [F22]–[F202] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
-| Visual motor | 485 | [V482]–[V486] | Skips 00048 |
+| Visual motor | 486 | [V482]–[V487] | Skips 00048 |
 
 A link under *Related* points to a variant, baseline, diagnostic or implementation in the same family. Some earlier
 reports describe setup or partial results. Follow the report for status, exact comparisons and reproduction instructions.
@@ -4622,3 +4624,4 @@ Run `./research check` after editing.
 [V484]: visual-motor-agent/00484-visual-choice/README.md
 [V485]: visual-motor-agent/00485-visual-range/README.md
 [V486]: visual-motor-agent/00486-cursor-memory/README.md
+[V487]: visual-motor-agent/00487-cursor-patches/README.md

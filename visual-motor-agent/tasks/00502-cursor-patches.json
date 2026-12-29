@@ -1,0 +1,407 @@
+{
+  "id": "cursor-patches",
+  "plan": "visual-motor-agent/tasks/00502-cursor-patches.md",
+  "plan_sha256": "3abb7177587eed0d3d2bc3c9ca1b71e7e44e28faccd71dca7672f40d6594339a",
+  "setup": "Direct 4×4 patch transport on vm486 source.npz SHA-256 f1257790bcc1a54899ad591aacf2f11797a607fa1cb0204fb19c239058c8672f. All 288 maze pairs, both packings. Same 4,096 bytes per slot and 16 address bytes. Score 56 interior boards and lamps, separately check direct restoration of all 64 frames.",
+  "claim": "Can four visual exception slots adapt to the timing of rare events at the original byte budget with direct lossless vision?",
+  "codec": "custom",
+  "input": [
+    {
+      "metric": "exact pair",
+      "group": "aligned/U",
+      "op": ">=",
+      "limit": 0.99,
+      "min_count": 64,
+      "reason": "Both lamp and board must survive both frames."
+    },
+    {
+      "metric": "exact pair",
+      "group": "aligned/D",
+      "op": ">=",
+      "limit": 0.99,
+      "min_count": 64,
+      "reason": "Both lamp and board must survive both frames."
+    },
+    {
+      "metric": "exact pair",
+      "group": "aligned/L",
+      "op": ">=",
+      "limit": 0.99,
+      "min_count": 64,
+      "reason": "Both lamp and board must survive both frames."
+    },
+    {
+      "metric": "exact pair",
+      "group": "aligned/R",
+      "op": ">=",
+      "limit": 0.99,
+      "min_count": 64,
+      "reason": "Both lamp and board must survive both frames."
+    },
+    {
+      "metric": "exact pair",
+      "group": "aligned/C",
+      "op": ">=",
+      "limit": 0.99,
+      "min_count": 13824,
+      "reason": "Both lamp and board must survive both frames."
+    },
+    {
+      "metric": "exact pair",
+      "group": "aligned/moved",
+      "op": ">=",
+      "limit": 0.99,
+      "min_count": 1152,
+      "reason": "Both lamp and board must survive both frames."
+    },
+    {
+      "metric": "exact pair",
+      "group": "aligned/blocked",
+      "op": ">=",
+      "limit": 0.99,
+      "min_count": 1152,
+      "reason": "Both lamp and board must survive both frames."
+    },
+    {
+      "metric": "exact pair",
+      "group": "aligned/missed",
+      "op": ">=",
+      "limit": 0.99,
+      "min_count": 13824,
+      "reason": "Both lamp and board must survive both frames."
+    },
+    {
+      "metric": "exact pair",
+      "group": "aligned/overlap",
+      "op": ">=",
+      "limit": 0.99,
+      "min_count": 572,
+      "reason": "Both lamp and board must survive both frames."
+    },
+    {
+      "metric": "exact frame",
+      "group": "aligned/cursor",
+      "op": ">=",
+      "limit": 0.99,
+      "min_count": 32256,
+      "reason": "Read each object and each phase separately."
+    },
+    {
+      "metric": "exact frame",
+      "group": "aligned/goal",
+      "op": ">=",
+      "limit": 0.99,
+      "min_count": 32256,
+      "reason": "Read each object and each phase separately."
+    },
+    {
+      "metric": "exact frame",
+      "group": "aligned/walls",
+      "op": ">=",
+      "limit": 0.99,
+      "min_count": 32256,
+      "reason": "Read each object and each phase separately."
+    },
+    {
+      "metric": "exact frame",
+      "group": "aligned/lamp",
+      "op": ">=",
+      "limit": 0.99,
+      "min_count": 32256,
+      "reason": "Read each object and each phase separately."
+    },
+    {
+      "metric": "exact frame",
+      "group": "aligned/command",
+      "op": ">=",
+      "limit": 0.99,
+      "min_count": 16128,
+      "reason": "Read each object and each phase separately."
+    },
+    {
+      "metric": "exact frame",
+      "group": "aligned/result",
+      "op": ">=",
+      "limit": 0.99,
+      "min_count": 16128,
+      "reason": "Read each object and each phase separately."
+    },
+    {
+      "metric": "exact clip",
+      "group": "aligned/crowded/move-first",
+      "op": ">=",
+      "limit": 0.99,
+      "min_count": 144,
+      "reason": "All 56 frames must survive."
+    },
+    {
+      "metric": "exact clip",
+      "group": "aligned/crowded/wall-first",
+      "op": ">=",
+      "limit": 0.99,
+      "min_count": 144,
+      "reason": "All 56 frames must survive."
+    },
+    {
+      "metric": "exact clip",
+      "group": "aligned/spread/move-first",
+      "op": ">=",
+      "limit": 0.99,
+      "min_count": 144,
+      "reason": "All 56 frames must survive."
+    },
+    {
+      "metric": "exact clip",
+      "group": "aligned/spread/wall-first",
+      "op": ">=",
+      "limit": 0.99,
+      "min_count": 144,
+      "reason": "All 56 frames must survive."
+    },
+    {
+      "metric": "exact pair",
+      "group": "shifted/U",
+      "op": ">=",
+      "limit": 0.99,
+      "min_count": 64,
+      "reason": "Both lamp and board must survive both frames."
+    },
+    {
+      "metric": "exact pair",
+      "group": "shifted/D",
+      "op": ">=",
+      "limit": 0.99,
+      "min_count": 64,
+      "reason": "Both lamp and board must survive both frames."
+    },
+    {
+      "metric": "exact pair",
+      "group": "shifted/L",
+      "op": ">=",
+      "limit": 0.99,
+      "min_count": 64,
+      "reason": "Both lamp and board must survive both frames."
+    },
+    {
+      "metric": "exact pair",
+      "group": "shifted/R",
+      "op": ">=",
+      "limit": 0.99,
+      "min_count": 64,
+      "reason": "Both lamp and board must survive both frames."
+    },
+    {
+      "metric": "exact pair",
+      "group": "shifted/C",
+      "op": ">=",
+      "limit": 0.99,
+      "min_count": 13824,
+      "reason": "Both lamp and board must survive both frames."
+    },
+    {
+      "metric": "exact pair",
+      "group": "shifted/moved",
+      "op": ">=",
+      "limit": 0.99,
+      "min_count": 1152,
+      "reason": "Both lamp and board must survive both frames."
+    },
+    {
+      "metric": "exact pair",
+      "group": "shifted/blocked",
+      "op": ">=",
+      "limit": 0.99,
+      "min_count": 1152,
+      "reason": "Both lamp and board must survive both frames."
+    },
+    {
+      "metric": "exact pair",
+      "group": "shifted/missed",
+      "op": ">=",
+      "limit": 0.99,
+      "min_count": 13824,
+      "reason": "Both lamp and board must survive both frames."
+    },
+    {
+      "metric": "exact pair",
+      "group": "shifted/overlap",
+      "op": ">=",
+      "limit": 0.99,
+      "min_count": 572,
+      "reason": "Both lamp and board must survive both frames."
+    },
+    {
+      "metric": "exact frame",
+      "group": "shifted/cursor",
+      "op": ">=",
+      "limit": 0.99,
+      "min_count": 32256,
+      "reason": "Read each object and each phase separately."
+    },
+    {
+      "metric": "exact frame",
+      "group": "shifted/goal",
+      "op": ">=",
+      "limit": 0.99,
+      "min_count": 32256,
+      "reason": "Read each object and each phase separately."
+    },
+    {
+      "metric": "exact frame",
+      "group": "shifted/walls",
+      "op": ">=",
+      "limit": 0.99,
+      "min_count": 32256,
+      "reason": "Read each object and each phase separately."
+    },
+    {
+      "metric": "exact frame",
+      "group": "shifted/lamp",
+      "op": ">=",
+      "limit": 0.99,
+      "min_count": 32256,
+      "reason": "Read each object and each phase separately."
+    },
+    {
+      "metric": "exact frame",
+      "group": "shifted/command",
+      "op": ">=",
+      "limit": 0.99,
+      "min_count": 16128,
+      "reason": "Read each object and each phase separately."
+    },
+    {
+      "metric": "exact frame",
+      "group": "shifted/result",
+      "op": ">=",
+      "limit": 0.99,
+      "min_count": 16128,
+      "reason": "Read each object and each phase separately."
+    },
+    {
+      "metric": "exact clip",
+      "group": "shifted/crowded/move-first",
+      "op": ">=",
+      "limit": 0.99,
+      "min_count": 144,
+      "reason": "All 56 frames must survive."
+    },
+    {
+      "metric": "exact clip",
+      "group": "shifted/crowded/wall-first",
+      "op": ">=",
+      "limit": 0.99,
+      "min_count": 144,
+      "reason": "All 56 frames must survive."
+    },
+    {
+      "metric": "exact clip",
+      "group": "shifted/spread/move-first",
+      "op": ">=",
+      "limit": 0.99,
+      "min_count": 144,
+      "reason": "All 56 frames must survive."
+    },
+    {
+      "metric": "exact clip",
+      "group": "shifted/spread/wall-first",
+      "op": ">=",
+      "limit": 0.99,
+      "min_count": 144,
+      "reason": "All 56 frames must survive."
+    },
+    {
+      "metric": "exact maze",
+      "group": "crowded",
+      "op": ">=",
+      "limit": 0.99,
+      "min_count": 144,
+      "reason": "Both orders and both alignments must survive."
+    },
+    {
+      "metric": "exact maze",
+      "group": "spread",
+      "op": ">=",
+      "limit": 0.99,
+      "min_count": 144,
+      "reason": "Both orders and both alignments must survive."
+    },
+    {
+      "metric": "errors",
+      "group": "direct pixels",
+      "op": "==",
+      "limit": 0,
+      "min_count": 301989888,
+      "reason": "Lossless on all observed frames."
+    }
+  ],
+  "control": [
+    {
+      "metric": "exact clips",
+      "group": "other order",
+      "op": "==",
+      "limit": 0,
+      "min_count": 1152,
+      "reason": "Reject a wrong history even with an unchanged endpoint."
+    },
+    {
+      "metric": "exact clips",
+      "group": "copy idle",
+      "op": "==",
+      "limit": 0,
+      "min_count": 1152,
+      "reason": "Reject a wrong history even with an unchanged endpoint."
+    },
+    {
+      "metric": "regression",
+      "group": "vm450 and vm451",
+      "op": "==",
+      "limit": 1,
+      "min_count": 2,
+      "reason": "Recover the known bad and good codec verdicts."
+    },
+    {
+      "metric": "errors",
+      "group": "corrupted records",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3,
+      "reason": "Reject invalid address, length and trailing bytes."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "mismatches",
+      "group": "raw simulator",
+      "op": "==",
+      "limit": 0,
+      "min_count": 39168,
+      "reason": "Verify the raw board and lamp against physical actions."
+    },
+    {
+      "metric": "mismatches",
+      "group": "second readout",
+      "op": "==",
+      "limit": 0,
+      "min_count": 64512,
+      "reason": "Independent command and tile scoring."
+    },
+    {
+      "metric": "errors",
+      "group": "layout and source",
+      "op": "==",
+      "limit": 0,
+      "min_count": 288,
+      "reason": "All held layouts, paired event positions and input identity."
+    },
+    {
+      "metric": "errors",
+      "group": "address and size",
+      "op": "==",
+      "limit": 0,
+      "min_count": 1152,
+      "reason": "Exact direct record accounting."
+    }
+  ],
+  "source": "f1257790bcc1a54899ad591aacf2f11797a607fa1cb0204fb19c239058c8672f"
+}
