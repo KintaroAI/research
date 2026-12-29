@@ -1,0 +1,85 @@
+{
+  "id": "name-landmarks",
+  "plan": "llm-fundamentals/tasks/00150-name-landmarks.md",
+  "plan_sha256": "d722822af6070ca1d89a2c19ab75794b1201630959f304685c72646c8f2fb502",
+  "setup": "F156 verified normalized Dense on one 3090 in FP32. F158 512 pairs and 32 pilot cases. Four masks, two starts.",
+  "claim": "Are exact positions selected causally with the same budget, unchanged inputs and working near and full controls?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "paired bytes",
+      "op": "==",
+      "limit": 0,
+      "min_count": 544,
+      "reason": "Reproduce every approved byte and disjoint pilot."
+    },
+    {
+      "metric": "mismatch",
+      "group": "models",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Require healthy, unchanged weights and registered projections."
+    },
+    {
+      "metric": "mismatch",
+      "group": "selected keys",
+      "op": "==",
+      "limit": 0,
+      "min_count": 6528,
+      "reason": "Independent coverage of every exact position, no label-based changes."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "synthetic scorer",
+      "op": "==",
+      "limit": 0,
+      "min_count": 544,
+      "reason": "Accept both alternatives, reverse them and test a fixed prior."
+    },
+    {
+      "metric": "both correct",
+      "group": "archived full",
+      "op": ">=",
+      "limit": 96,
+      "min_count": 2,
+      "reason": "Full attention must solve enough of the 256 to 511 byte stratum."
+    },
+    {
+      "metric": "both correct",
+      "group": "near pilot",
+      "op": ">=",
+      "limit": 24,
+      "min_count": 8,
+      "reason": "Every pattern must retain the local skill."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "logit change",
+      "group": "future edits",
+      "op": "<=",
+      "limit": 1e-06,
+      "min_count": 8,
+      "reason": "Perturb future inputs before scoring each byte."
+    },
+    {
+      "metric": "max error",
+      "group": "explicit FP64",
+      "op": "<",
+      "limit": 1e-07,
+      "min_count": 8,
+      "reason": "Confirm all logits against direct masked attention."
+    },
+    {
+      "metric": "mismatches",
+      "group": "validation scorer",
+      "op": "==",
+      "limit": 0,
+      "min_count": 524288,
+      "reason": "Correct and wrong next-byte labels must separate cleanly."
+    }
+  ]
+}
