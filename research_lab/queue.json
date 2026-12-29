@@ -1,5 +1,21 @@
 [
   {
+    "id": "name-place",
+    "track": "integration",
+    "title": "Do positions or preceding stories change recall?",
+    "hypothesis": "will separate changing the sinusoidal positions from supplying earlier stories at the same gap.",
+    "test": "Compare Phase alone and Late with a real prefix against Early at fixed name gaps in F202 Dense and Key.",
+    "prerequisite": "Pin F202 and F217. Rebuild all fixtures and check vectors, causal masking, F202 medium controls and independent scores.",
+    "stop": "Stop on failed admission, nonfinite scores, disagreement or 12 minutes per command.",
+    "cost": "Two Dense and two Key models, three placements of 256 stories, frozen 8K on the 3090.",
+    "evidence": [
+      "F195",
+      "F202",
+      "F217",
+      "F219"
+    ]
+  },
+  {
     "id": "fold-votes",
     "track": "integration",
     "title": "Can age alone allocate enough detail?",

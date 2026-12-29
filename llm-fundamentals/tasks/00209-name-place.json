@@ -1,0 +1,109 @@
+{
+  "id": "name-place",
+  "plan": "llm-fundamentals/tasks/00209-name-place.md",
+  "plan_sha256": "1a7eaa4705004f4401c838239688b30640e13c092c6a17df35f8a3dbd24cc69a",
+  "setup": "Compare Phase alone and Late with a real prefix against Early at fixed name gaps in F202 Dense and Key.",
+  "claim": "Do positions or preceding stories change recall?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "identities",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "F202 reader and weight identity."
+    },
+    {
+      "metric": "errors",
+      "group": "streams",
+      "op": "==",
+      "limit": 0,
+      "min_count": 1024,
+      "reason": "All F217 variants reproduced."
+    },
+    {
+      "metric": "max",
+      "group": "vectors",
+      "op": "==",
+      "limit": 0,
+      "min_count": 512,
+      "reason": "Equal positions at marked names."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "local",
+      "op": "==",
+      "limit": 0,
+      "min_count": 256,
+      "reason": "3090 reader paired decisions."
+    },
+    {
+      "metric": "max",
+      "group": "native",
+      "op": "<=",
+      "limit": 1e-05,
+      "min_count": 256,
+      "reason": "3090 reader maximum score drift."
+    },
+    {
+      "metric": "max",
+      "group": "flips",
+      "op": "<=",
+      "limit": 2,
+      "min_count": 2,
+      "reason": "Maximum changed pairs per cross-card reader."
+    },
+    {
+      "metric": "max",
+      "group": "drift",
+      "op": "<=",
+      "limit": 0.005,
+      "min_count": 2,
+      "reason": "Maximum mean absolute bits drift per cross-card reader."
+    },
+    {
+      "metric": "min",
+      "group": "dense",
+      "op": ">=",
+      "limit": 80,
+      "min_count": 2,
+      "reason": "F202 medium Dense control counts."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "max",
+      "group": "prefix",
+      "op": "<=",
+      "limit": 1e-05,
+      "min_count": 144,
+      "reason": "All pilot prefixes invariant to suffix edits."
+    },
+    {
+      "metric": "min",
+      "group": "suffix",
+      "op": ">=",
+      "limit": 0.001,
+      "min_count": 144,
+      "reason": "All suffixes actually affected."
+    },
+    {
+      "metric": "max",
+      "group": "direct",
+      "op": "<=",
+      "limit": 1e-05,
+      "min_count": 8,
+      "reason": "Direct position-vector replacement."
+    },
+    {
+      "metric": "max",
+      "group": "scores",
+      "op": "<=",
+      "limit": 1e-06,
+      "min_count": 24,
+      "reason": "Pilot name log probability agreement."
+    }
+  ]
+}

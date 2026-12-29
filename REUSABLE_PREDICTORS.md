@@ -12,6 +12,8 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+**[F221](llm-fundamentals/tasks/00209-name-place.md) planned.** Separate position from preceding context in F202 recall.
+
 **[F220](llm-fundamentals/tasks/00208-fold-votes.md) planned.** Check whether age alone can allocate older attention at matched slots.
 
 **December 29 · [Five-priority study](TREE_RESEARCH.md) through 00:47 UTC.**
