@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-29)** · 178 experiments listed. [F00177](00177-search-groups/README.md). Time and similarity groups improved layer-two summaries. Neither met the loss margin. Test saved attention rows next.
+**State (2026-12-29)** · 179 experiments listed. [F00177](00177-search-groups/README.md). Time and similarity groups improved layer-two summaries. Neither met the loss margin. Test saved attention rows next.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -350,6 +350,7 @@ pip install torch numpy
 | [00175-search-reader](./00175-search-reader/) | Negative | Through four layers, query search with summaries beat fixed recency by 0.0058 and 0.0209 bits/byte. It still lost 0.061 to Full and took longer. |
 | [00176-search-layers](./00176-search-layers/) | Negative | Restoring layer two recovered 52–53% of lost bits. Layer one recovered 8–13%. Grouping the whole remote prefix by byte made quality worse. |
 | [00177-search-groups](./00177-search-groups/) | Negative | Eight time groups in layer two helped every row. Learned clusters had no consistent lead. Both lost over 0.05 bits/byte against Full. |
+| [00178-attention-replay](./00178-attention-replay/) | Planned | Can recorded queries test new attention algorithms without loading a model? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 

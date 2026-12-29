@@ -1,5 +1,20 @@
 [
   {
+    "id": "attention-replay",
+    "track": "integration",
+    "title": "Can recorded queries test new attention algorithms without loading a model?",
+    "hypothesis": "will compare reconstruction of attention rows and outputs offline with held-out queries and a pluggable NumPy interface.",
+    "test": "Capture two F157 readers and replay attention with CPU NumPy and interchangeable retrieval rules.",
+    "prerequisite": "Require logged dense outputs, prefix controls, valid rows and corrupted-value sensitivity.",
+    "stop": "Stop before candidate scoring on incorrect capture or after 30 minutes compute.",
+    "cost": "Four cached 8k inputs with 16 heads each",
+    "evidence": [
+      "F157",
+      "F174",
+      "F177"
+    ]
+  },
+  {
     "id": "compact-clock",
     "track": "integration",
     "title": "Can compact Dense beat Cycle in the same training time?",

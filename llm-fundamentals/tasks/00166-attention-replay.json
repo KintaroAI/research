@@ -1,0 +1,69 @@
+{
+  "id": "attention-replay",
+  "plan": "llm-fundamentals/tasks/00166-attention-replay.md",
+  "plan_sha256": "ad0d2bc1b30a52a76b4ad577a9808b6bc9459c205e8ccd65d5c8ab01ec6ab423",
+  "setup": "Capture two F157 readers and replay attention with CPU NumPy and interchangeable retrieval rules.",
+  "claim": "Can recorded queries test new attention algorithms without loading a model?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "hashes",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Match inputs and checkpoints."
+    },
+    {
+      "metric": "errors",
+      "group": "coverage",
+      "op": "==",
+      "limit": 0,
+      "min_count": 64,
+      "reason": "Check layer and head counts."
+    }
+  ],
+  "control": [
+    {
+      "metric": "min",
+      "group": "damaged values",
+      "op": ">",
+      "limit": 0.001,
+      "min_count": 64,
+      "reason": "A wrong value association must register."
+    },
+    {
+      "metric": "max",
+      "group": "future edit",
+      "op": "<=",
+      "limit": 0.0001,
+      "min_count": 4,
+      "reason": "Earlier tensors cannot see future text."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "max",
+      "group": "full attention",
+      "op": "<=",
+      "limit": 0.0001,
+      "min_count": 8192,
+      "reason": "Match native dense answers on all scored queries."
+    },
+    {
+      "metric": "max",
+      "group": "row sum",
+      "op": "<=",
+      "limit": 1e-10,
+      "min_count": 8192,
+      "reason": "Check probabilities."
+    },
+    {
+      "metric": "errors",
+      "group": "forbidden reads",
+      "op": "==",
+      "limit": 0,
+      "min_count": 8,
+      "reason": "Reject overlapping, incomplete and invalid nodes."
+    }
+  ]
+}

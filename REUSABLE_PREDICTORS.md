@@ -12,6 +12,9 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+**[F178](llm-fundamentals/tasks/00166-attention-replay.md) in progress.** Record all QKV and
+full head outputs once. Score attention approximations without loading a model.
+
 **December 29 · [F177](llm-fundamentals/00177-search-groups/README.md) complete.**
 Eight subgroups per rejected layer-two node helped both starts.
 Similarity clustering had no consistent edge over time. Both
