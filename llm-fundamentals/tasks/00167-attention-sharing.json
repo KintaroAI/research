@@ -1,0 +1,69 @@
+{
+  "id": "attention-sharing",
+  "plan": "llm-fundamentals/tasks/00167-attention-sharing.md",
+  "plan_sha256": "cc2f9e55d3fe205b3ab138dc864467e9cd9ffc16fc731b2d76af1bed33c7f6ac",
+  "setup": "Rescore fixed addresses with each new query in F178. Compare aligned 8, 32 and 128 byte tiles.",
+  "claim": "How long can queries share one search path?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "identities",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Checked F178 records."
+    },
+    {
+      "metric": "errors",
+      "group": "refreshes",
+      "op": "==",
+      "limit": 0,
+      "min_count": 12,
+      "reason": "Refresh only at tile starts."
+    }
+  ],
+  "control": [
+    {
+      "metric": "min",
+      "group": "stale query",
+      "op": ">",
+      "limit": 0.001,
+      "min_count": 4,
+      "reason": "Detect reused weights."
+    },
+    {
+      "metric": "max",
+      "group": "anchor difference",
+      "op": "<=",
+      "limit": 1e-10,
+      "min_count": 12,
+      "reason": "Match on anchors."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "max",
+      "group": "native",
+      "op": "<=",
+      "limit": 0.0001,
+      "min_count": 32768,
+      "reason": "Check dense reference."
+    },
+    {
+      "metric": "errors",
+      "group": "scalar addresses",
+      "op": "==",
+      "limit": 0,
+      "min_count": 12,
+      "reason": "Check routes."
+    },
+    {
+      "metric": "max",
+      "group": "future",
+      "op": "<=",
+      "limit": 1e-10,
+      "min_count": 12,
+      "reason": "Prefix safety."
+    }
+  ]
+}

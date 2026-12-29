@@ -1,5 +1,19 @@
 [
   {
+    "id": "attention-sharing",
+    "track": "integration",
+    "title": "How long can queries share one search path?",
+    "hypothesis": "will compare sharing only the selected addresses between successive queries against stale query weights.",
+    "test": "Rescore fixed addresses with each new query in F178. Compare aligned 8, 32 and 128 byte tiles.",
+    "prerequisite": "Require causal routes, native agreement, no future edits, grouped cost and current-query weights.",
+    "stop": "Stop on failed checks or 20 minutes compute.",
+    "cost": "Four replay archives, 32768 sampled rows. CPU only.",
+    "evidence": [
+      "F177",
+      "F178"
+    ]
+  },
+  {
     "id": "compact-clock",
     "track": "integration",
     "title": "Can compact Dense beat Cycle in the same training time?",

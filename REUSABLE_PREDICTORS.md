@@ -12,6 +12,9 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+**[F179](llm-fundamentals/tasks/00167-attention-sharing.md) planned.** Compare 8, 32 and 128
+positions per search, always scoring each byte separately.
+
 **December 29 · [F178](llm-fundamentals/00178-attention-replay/README.md) complete.**
 [Offline replay guide](ATTENTION_REPLAY.md) · [Matrix explorer](/home/user/data/research/llm-fundamentals/exp_00178/001_replay/comparison.html)
 · [Long-context catalog](LONG_CONTEXT.md). CPU replay recovered native

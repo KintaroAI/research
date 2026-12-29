@@ -1621,6 +1621,8 @@ beat Time by 0.00170 on one start and lost 0.00057 on the other.
 Both remained over 0.05 above Full. Test attention outputs and
 ordinary loss separately. The latter includes error propagation.
 
+[F179] will compare sharing only the selected addresses between successive queries against stale query weights.
+
 [F145] **separate finding a digit from choosing by order.** When two
 remote digits differed, Dense chose the first 582 times and the second
 583 times in 1,344 conflicts. Both Dense pilots missed the 90% gate.
@@ -3624,7 +3626,7 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-29 the toolbox links all **818 numbered reports**. The 273 recent records include replications,
+As of 2026-12-29 the toolbox links all **819 numbered reports**. The 274 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
@@ -3632,7 +3634,7 @@ used open tests and left the closed exam sealed.
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
 | Columns | 121 | [C17]–[C121] | Includes the earlier [C1]–[C16] baselines |
-| LLM fundamentals | 179 | [F22]–[F178] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
+| LLM fundamentals | 180 | [F22]–[F179] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 484 | [V482]–[V485] | Skips 00048 |
 
 A link under *Related* points to a variant, baseline, diagnostic or implementation in the same family. Some earlier
@@ -3977,6 +3979,7 @@ Run `./research check` after editing.
 [F176]: llm-fundamentals/00176-search-layers/README.md
 [F177]: llm-fundamentals/00177-search-groups/README.md
 [F178]: llm-fundamentals/00178-attention-replay/README.md
+[F179]: llm-fundamentals/00179-attention-sharing/README.md
 
 [V1]: visual-motor-agent/00001-pixel-agent-and-babbling/README.md
 [V2]: visual-motor-agent/00002-acting-without-reward/README.md
