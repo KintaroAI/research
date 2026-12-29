@@ -16,8 +16,8 @@ run:
 verify:
 	$(PYTHON) -Bu ../dev/story_rate.py verify "$(OUT)" "$(CACHE)" "$(F146)" "$(F148)"
 sample:
-	$(PYTHON) -Bu ../dev/story_sample.py "$(OUT)"
+	$(PYTHON) -Bu ../dev/story_pair.py sample "$(OUT)"
 page:
-	$(PYTHON) -Bu ../dev/story_view.py "$(OUT)" --title "F149 · Peak rate 0.0003" --note "The same bytes, initial weights and readers as F146 with a fivefold reduction in learning rate."
+	$(PYTHON) -Bu ../dev/story_pair.py page "$(OUT)" "F149 · Peak rate 0.0003" "The first Dense fit collapsed by 70k. The planned stop applied after one pair."
 attention:
 	$(PYTHON) -Bu ../dev/story_attention.py "$(OUT)" "$(CACHE)"
