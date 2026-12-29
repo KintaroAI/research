@@ -44,21 +44,6 @@
     ]
   },
   {
-    "id": "channel-stories",
-    "track": "integration",
-    "title": "Do crossed channels learn TinyStories with full attention?",
-    "hypothesis": "will check if Cycle stays within 0.05 bits per byte of Dense on two TinyStories starts with normal attention.",
-    "test": "Train Dense, Butterfly, Cycle and Fixed on paired 20k schedules, two starts at width 1024 on the 3090 and 2048 on the 4090.",
-    "prerequisite": "Recheck open TinyStories, F165 sources, score sensitivity, reach, updates and loss improvement on real bytes on each GPU.",
-    "stop": "No training after failed setup. Stop on instability, failed bigram control or 65 minutes per device. Require competent Dense.",
-    "cost": "Up to 65 minutes per GPU in parallel after preflight",
-    "evidence": [
-      "F146",
-      "F156",
-      "F165"
-    ]
-  },
-  {
     "id": "tree-recall",
     "track": "main",
     "title": "Does the 8k Tree use a changed name in a real story?",

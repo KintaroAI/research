@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-29) · F00165 · At width 2,048 with full attention, Butterfly and Cycle trained 2.39× and 3.89× faster than Dense on random bytes. F166 checks TinyStories learning. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-29) · F00166 · Cycle improved over Fixed by 0.061–0.144 bits per byte. Dense led at both widths. See the F167 smaller controls. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 
@@ -90,6 +90,9 @@ Use F159 for timing and F158 for the separate 2k name intervention.
 [F165](00165-channel-cost/README.md) uses full causal attention in every reader.
 Use `channel_model.Reader` for the width tests. Keep the independent
 `channel_reference` check and measured update timing alongside operation counts.
+
+[F166](00166-channel-stories/README.md) uses full attention for every reader. Pair starts within width.
+Compare measured elapsed time within GPU and report F167 separately for compact controls.
 
 ## Build & Test Commands
 

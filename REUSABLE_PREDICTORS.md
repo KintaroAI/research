@@ -12,23 +12,17 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-**After the controls** · [F169](llm-fundamentals/tasks/00157-channel-groups.md) will try 256-wide
-groups if at least 29 minutes remain. Check the device schedule and F166 results first.
+**Active through 14:22 UTC on December 29.** [F166](llm-fundamentals/00166-channel-stories/README.md)
+verified every full-width fit. Cycle beat Fixed on both starts at
+both widths. Every grouped reader missed the Dense tolerance.
+[F167](llm-fundamentals/tasks/00155-channel-budget.md) compares smaller Dense controls.
+Check `./lab status channels167` and `/tmp/channel-487MSp7d/167` for progress.
 
-**Frozen follow-up** · [F168](llm-fundamentals/tasks/00156-channel-names.md) uses 370 name pairs
-short enough for 512-byte context. Wait for both F166 and F167 checkpoint checks.
-
-**Next control** · [F167](llm-fundamentals/tasks/00155-channel-budget.md) compares compact Dense
-to wide grouped readers using the same F166 training schedule. Run after the current full-width fits.
-
-**Active until 14:22 UTC on December 29.** [F166](llm-fundamentals/tasks/00154-channel-stories.md)
-compares full-attention TinyStories training at widths 1,024 and 2,048 with paired draws and two starts.
-Check `./lab status channels166` and the logs under `/tmp/channel-487MSp7d/166`.
-
-[F165](llm-fundamentals/00165-channel-cost/README.md) verified 2.39× Butterfly and
-3.89× Cycle speed at width 2,048 on a 4090. Fixed led at 4.09×.
-Keep full causal attention for all width tests. Next compare to a smaller
-dense model at similar parameter count. Prior context work is on hold.
+[F168](llm-fundamentals/tasks/00156-channel-names.md) checks frozen name choices.
+[F169](llm-fundamentals/tasks/00157-channel-groups.md) tests group width if 29 minutes remain.
+Keep full attention throughout. [F165](llm-fundamentals/00165-channel-cost/README.md)
+measured 3.89× Cycle throughput at width 2,048 on the 4090.
+[Channel comparisons](/home/user/data/research/2026-12-29-channels/index.html).
 
 [December 28 interactive guide](/home/user/data/research/2026-12-28/morning.html) · [All 90 reports, plans and demos](/home/user/data/research/2026-12-28/reports.html) · [Offline ZIP](/home/user/data/research/2026-12-28.zip)
 

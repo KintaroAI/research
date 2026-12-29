@@ -783,3 +783,10 @@ information across several blocks.
 made fixed pairs the fastest wide control. Compare Cycle and Fixed on
 the same starts. Would a compact dense model at the same parameter
 budget learn faster than either? Keep the full causal context.
+
+## Can increasing local fan-in recover the quality gap?
+
+**29 December 2026.** [F166](llm-fundamentals/00166-channel-stories/README.md)
+found that doubling the total width of Cycle barely helped the
+first start. Test 256-wide groups and varying the exchange schedule
+at equal parameter count. Keep story recall as a separate outcome.

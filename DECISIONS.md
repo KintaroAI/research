@@ -1505,3 +1505,11 @@ confirmed both ways of crossing accelerate wide full-attention steps.
 Use normal attention for channel tests. Keep a fixed pairing control
 since it had the best throughput. Treat structural reach, parameter
 count, observed training speed and predictive quality separately.
+
+## Separate a connectivity benefit from an advantage over Dense
+
+**29 December 2026.** [F166](llm-fundamentals/00166-channel-stories/README.md)
+found that changing partners beat the identical-weight Fixed
+control at both widths, yet all grouped readers missed the Dense
+quality tolerance. Check smaller dense readers and elapsed time
+before selecting a design from the raw update speed.

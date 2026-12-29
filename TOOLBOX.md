@@ -1520,7 +1520,13 @@ Butterfly scales as D log D for projections. Cycle needs log₂(D/64)
 maps for full reach. All keep quadratic attention over tokens.
 [Inspect the paths and timings](/home/user/data/research/llm-fundamentals/exp_00165/001_cost/comparison.html).
 
-[F166] will check if Cycle stays within 0.05 bits per byte of Dense on two TinyStories starts with normal attention.
+[F166] **Change partners when keeping the wider stream.** On 20k
+updates of 4 × 512 open TinyStories bytes, Cycle beat Fixed by
+0.061–0.144 bits per byte with identical starts. At width 2,048
+Cycle took 191s versus 743–744s for Dense but lost by 0.140–0.143
+bits per byte. Butterfly traded time for quality there and still
+missed +0.05. It traded places with Cycle at 1,024. Use measured
+learning curves. [Compare both starts and unfiltered stories](/home/user/data/research/llm-fundamentals/exp_00166/001_stories/comparison.html).
 
 [F167] will check whether wide Cycle or Butterfly beats narrower Dense at a similar parameter count.
 
