@@ -1,5 +1,20 @@
 [
   {
+    "id": "remote-votes",
+    "track": "integration",
+    "title": "Which properties of excluded positions restore ordinary loss?",
+    "hypothesis": "will separate the mass of old observations from their content at eight votes per window.",
+    "test": "Keep eight old votes under the F210 window. Separate count, location, key and value controls.",
+    "prerequisite": "Reproduce F210 Wide4 and Dense, test future edits, initial prefixes and independent name scores.",
+    "stop": "Stop on failed admission, nonfinite values or 12 minutes per command.",
+    "cost": "Two frozen starts at 2K and 8K, fifteen readers.",
+    "evidence": [
+      "F189",
+      "F210",
+      "F212"
+    ]
+  },
+  {
     "id": "bridge-long",
     "track": "integration",
     "title": "Can one exact layer retain the name after 100k steps?",

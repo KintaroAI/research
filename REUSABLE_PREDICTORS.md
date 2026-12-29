@@ -12,6 +12,8 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+**[F215](llm-fundamentals/tasks/00203-remote-votes.md) planned.** Determine what explains high loss after limiting the exact view.
+
 **[F214](llm-fundamentals/tasks/00202-bridge-long.md) planned.** Continue the single-layer comparison.
 
 **December 29 · [Five-priority study](TREE_RESEARCH.md) through 00:47 UTC.**

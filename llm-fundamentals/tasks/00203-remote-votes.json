@@ -1,0 +1,53 @@
+{
+  "id": "remote-votes",
+  "plan": "llm-fundamentals/tasks/00203-remote-votes.md",
+  "plan_sha256": "9fafd775f91cfaf0083302cd5ed9db6bff6c1148636772c581c7fbf4dd1589c4",
+  "setup": "Keep eight old votes under the F210 window. Separate count, location, key and value controls.",
+  "claim": "Which properties of excluded positions restore ordinary loss?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "paired",
+      "op": "==",
+      "limit": 0,
+      "min_count": 1024,
+      "reason": "Recover every earlier outcome on Dense and Wide4."
+    },
+    {
+      "metric": "max",
+      "group": "text",
+      "op": "<=",
+      "limit": 1e-06,
+      "min_count": 128,
+      "reason": "Reproduce ordinary losses."
+    }
+  ],
+  "control": [
+    {
+      "metric": "max",
+      "group": "initial",
+      "op": "<=",
+      "limit": 0.0001,
+      "min_count": 26,
+      "reason": "Unchanged where every position is local."
+    },
+    {
+      "metric": "max",
+      "group": "future",
+      "op": "<=",
+      "limit": 1e-05,
+      "min_count": 26,
+      "reason": "Later text cannot change prior logits."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "max",
+      "group": "score",
+      "op": "<=",
+      "limit": 1e-06,
+      "min_count": 26,
+      "reason": "Independent normalization for both starts."
+    }
+  ]
+}

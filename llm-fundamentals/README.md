@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-29)** · 215 experiments listed. [F00211](00211-menu-transfer/README.md). Static and Tuned helped a little. The primary simple rule lost on both starts.
+**State (2026-12-29)** · 216 experiments listed. [F00211](00211-menu-transfer/README.md). Static and Tuned helped a little. The primary simple rule lost on both starts.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -387,6 +387,7 @@ pip install torch numpy
 | [00212-prompt-retry](./00212-prompt-retry/) | Passed on request | Exact reads raised Search from 91 and 93 to 95 and 99 medium pairs. Local went from zero to 97 and 99. The request time was given. |
 | [00213-branch-bridge](./00213-branch-bridge/) | Pilot passed | Bridge reached 1.1681 bits per byte at 1.69× Dense. Narrow scored 1.2811 and Local4 1.1744 at 6,000 updates. |
 | [00214-bridge-long](./00214-bridge-long/) | Planned | Can one exact layer retain the name after 100k steps? |
+| [00215-remote-votes](./00215-remote-votes/) | Planned | Which properties of excluded positions restore ordinary loss? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 
