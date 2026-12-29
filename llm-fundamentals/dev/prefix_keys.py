@@ -108,6 +108,13 @@ def setup(out, cache, short, names):
         assert path==out/'setup.json'
         check = next(x for x in info['observations'] if x['group']=='selected keys')
         check['count'] = 544*4*(len(ARMS)-1)
+        # F162 labels its four-arm diagnostics with a literal eight.
+        # Require the entire expanded grid before deriving the sample size.
+        pilots = info['pilot']
+        assert set(pilots) == {seed+' '+a for seed in previous.SEEDS for a in ARMS}
+        for row in info['observations']:
+            if row['group'] in ('near pilot','future edits','explicit FP64'):
+                row['count'] = len(pilots)
         start = time.monotonic()
         _,_,_,ids,_,_ = previous.inputs(cache,short,names)
         x = ids.flatten(0,2).long().cuda()
