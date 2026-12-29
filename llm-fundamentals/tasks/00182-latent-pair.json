@@ -1,0 +1,45 @@
+{
+  "id": "latent-pair",
+  "plan": "llm-fundamentals/tasks/00182-latent-pair.md",
+  "plan_sha256": "1f4b5931e5990b2bc3e01793d524cedf958e38d7691c0c95cc994333e6b40d4c",
+  "setup": "Apply two paired average differences on held adjective and noun pairings. Score whole phrases and unaffected words.",
+  "claim": "Can a replacement pairing support both word edits?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "identity",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3,
+      "reason": "Check source and both checkpoints."
+    }
+  ],
+  "control": [
+    {
+      "metric": "min",
+      "group": "direct",
+      "op": ">=",
+      "limit": 0.75,
+      "min_count": 4,
+      "reason": "All four validation phrases readable."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "max",
+      "group": "isolation",
+      "op": "<=",
+      "limit": 0.0001,
+      "min_count": 4,
+      "reason": "Record independence."
+    },
+    {
+      "metric": "max",
+      "group": "norm",
+      "op": "<=",
+      "limit": 0.0001,
+      "min_count": 2,
+      "reason": "Matched coordinate permutation."
+    }
+  ]
+}

@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-29)** · 194 experiments listed. [F00193](00193-latent-edits/README.md). One unedited pairing scored 24.61%. The 79% average hid a failed control.
+**State (2026-12-29)** · 195 experiments listed. [F00193](00193-latent-edits/README.md). One unedited pairing scored 24.61%. The 79% average hid a failed control.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -366,6 +366,7 @@ pip install torch numpy
 | [00191-latent-recipient](./00191-latent-recipient/) | Passed | New supervised recipient restored 89.86% of unseen eight-byte groups from frozen Ordered messages. Mean reached 0.41% and Set 4.41%. |
 | [00192-latent-bits](./00192-latent-bits/) | Passed | Four-bit messages kept 86.51% of unseen groups intact and 4.86% relative state error. Two-bit recovery dropped to 42.22%. |
 | [00193-latent-edits](./00193-latent-edits/) | Blocked | Unedited big cat. survived only 252/1024 contexts. Three other phrases exceeded 96%. No edit scored. |
+| [00194-latent-pair](./00194-latent-pair/) | Planned | Can a replacement pairing support both word edits? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 

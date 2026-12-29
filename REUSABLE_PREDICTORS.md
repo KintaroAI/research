@@ -12,6 +12,9 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+**[F194](llm-fundamentals/tasks/00182-latent-pair.md) planned.** Test new instead of big. Check whether
+adjective and noun changes combine in a frozen code.
+
 **December 29 · [F193](llm-fundamentals/00193-latent-edits/README.md) blocked at admission.**
 One unedited pairing scored 24.61%. [Hypothesis](LEARNED_SUMMARIES.md)
 · [Storage](llm-fundamentals/00192-latent-bits/README.md).
