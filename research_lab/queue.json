@@ -1,5 +1,21 @@
 [
   {
+    "id": "bridge-long",
+    "track": "integration",
+    "title": "Can one exact layer retain the name after 100k steps?",
+    "hypothesis": "will compare training one exact layer against the matched narrow layer with identical hierarchical context elsewhere.",
+    "test": "Continue the qualified F213 fits to 100k against matched Dense, Key and narrow-access controls.",
+    "prerequisite": "Verify matched initialization, corpus and update schedules, exact optimizer restore and causality.",
+    "stop": "Abort on failed admission, nonfinite scores, bad counters or 10k failure against the bigram.",
+    "cost": "Two to five fits, 45 minutes each at most on the 4090.",
+    "evidence": [
+      "F201",
+      "F202",
+      "F210",
+      "F213"
+    ]
+  },
+  {
     "id": "summary-query",
     "track": "integration",
     "title": "Can a frozen reader choose which old detail to reopen?",

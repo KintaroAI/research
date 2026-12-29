@@ -1,0 +1,61 @@
+{
+  "id": "bridge-long",
+  "plan": "llm-fundamentals/tasks/00202-bridge-long.md",
+  "plan_sha256": "fc350f87e17b00dc133ba1489561b7c052891c803152e72cedb6eb4d7f66f6ad",
+  "setup": "Continue the qualified F213 fits to 100k against matched Dense, Key and narrow-access controls.",
+  "claim": "Can one exact layer retain the name after 100k steps?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "inputs",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "F213 starts, weights and F202 controls."
+    },
+    {
+      "metric": "max",
+      "group": "pilot",
+      "op": "<=",
+      "limit": 1e-06,
+      "min_count": 2,
+      "reason": "Validation after reloading pilot."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "restore",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Exact restored optimizer step."
+    },
+    {
+      "metric": "min",
+      "group": "movement",
+      "op": ">",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "All learners move."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "max",
+      "group": "causal",
+      "op": "<=",
+      "limit": 1e-05,
+      "min_count": 4,
+      "reason": "Early predictions do not see the future."
+    },
+    {
+      "metric": "min",
+      "group": "both",
+      "op": ">=",
+      "limit": 80,
+      "min_count": 1,
+      "reason": "The matched Dense reference qualifies."
+    }
+  ]
+}
