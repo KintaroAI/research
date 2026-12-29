@@ -1,0 +1,69 @@
+{
+  "id": "search-layers",
+  "plan": "llm-fundamentals/tasks/00164-search-layers.md",
+  "plan_sha256": "5173cdca2ff8ebcc69f570f7bfeae73b429e851bfd90d14b7f0512ccf07c1581",
+  "setup": "Restore one layer at a time and compare 256 content or position bins in layer one.",
+  "claim": "Can a separate summary for each byte repair the first layer?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "artifacts",
+      "op": "==",
+      "limit": 0,
+      "min_count": 6,
+      "reason": "Two starts, three archived controls."
+    },
+    {
+      "metric": "errors",
+      "group": "bin counts",
+      "op": "==",
+      "limit": 0,
+      "min_count": 128,
+      "reason": "Every remote byte must be included once."
+    }
+  ],
+  "control": [
+    {
+      "metric": "max",
+      "group": "constant keys",
+      "op": "<=",
+      "limit": 0.0001,
+      "min_count": 8,
+      "reason": "Exact grouping for identical keys."
+    },
+    {
+      "metric": "min",
+      "group": "wrong groups",
+      "op": ">",
+      "limit": 0.001,
+      "min_count": 8,
+      "reason": "Detect destroyed membership."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "max",
+      "group": "archived",
+      "op": "<=",
+      "limit": 1e-05,
+      "min_count": 4,
+      "reason": "Recover the original readers."
+    },
+    {
+      "metric": "max",
+      "group": "future edit",
+      "op": "<=",
+      "limit": 0.0001,
+      "min_count": 14,
+      "reason": "Causal through all layers."
+    },
+    {
+      "metric": "max",
+      "group": "group reference",
+      "op": "<=",
+      "limit": 0.0001,
+      "min_count": 32,
+      "reason": "Verify grouped computation independently."
+    }
+  ]
+}

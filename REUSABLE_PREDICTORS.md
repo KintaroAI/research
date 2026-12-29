@@ -12,6 +12,9 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+**[F176](llm-fundamentals/tasks/00164-search-layers.md) planned.** Identify layer damage
+and test first-layer storage grouped by input byte.
+
 **December 29 · [F175](llm-fundamentals/00175-search-reader/README.md) complete.**
 Through all four layers, search with summaries beat recency by
 0.00581 and 0.02086 bits/byte but lost 0.061 against Full.

@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-29)** · 176 experiments listed. [F00175](00175-search-reader/README.md). Search plus summaries saved 267 and 536 mistakes against recency. Full retained a 0.061 bits/byte advantage.
+**State (2026-12-29)** · 177 experiments listed. [F00175](00175-search-reader/README.md). Search plus summaries saved 267 and 536 mistakes against recency. Full retained a 0.061 bits/byte advantage.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -348,6 +348,7 @@ pip install torch numpy
 | [00173-channel-clock](./00173-channel-clock/) | Success | On two paired 4090 starts at width 2,048, Cycle ran 77,790 / 77,796 updates, Butterfly 47,791 / 47,896 and Dense 20k at about 743 seconds. Mean next-byte error was 16.70%, 17.12% and 17.31%. Both grouped models beat Dense twice. Compact Dense at equal time is open. |
 | [00174-search-routes](./00174-search-routes/) | Negative | Four chosen blocks found 75–77% of the strongest distant blocks. Mean gained 4.6 points of remote mass over Recent. Even exhaustive selection could gain only 6.1–6.2. |
 | [00175-search-reader](./00175-search-reader/) | Negative | Through four layers, query search with summaries beat fixed recency by 0.0058 and 0.0209 bits/byte. It still lost 0.061 to Full and took longer. |
+| [00176-search-layers](./00176-search-layers/) | Planned | Can a separate summary for each byte repair the first layer? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 
