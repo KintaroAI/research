@@ -1,0 +1,1140 @@
+{
+  "id": "all-endpoints",
+  "plan": "column/tasks/00106-all-endpoints.md",
+  "plan_sha256": "574f2bfdc45c0313810e49e9b55a779be279b96813254e9a7ed05ace932f1aae",
+  "codec": "custom",
+  "setup": "C113 code and archives pinned below. PCG64 11400 marker and 14400 cue fields. 26 even and 24 odd scenes with two repeats of every offset per object. All 16 truth rows x 12 requests per scene. Oracle \u00b18 cue cell, hard ordered routes, frozen C113 receiver logits >=0. Minima are over the specified groups with the smallest group count. Repeat with the C114 code below. Match C114 archive arrays and seeds, verify frozen side and diagonal candidate values and both marginal likelihoods at zero and after a +12 diagonal intervention.",
+  "claim": "Can all six frozen candidate outcomes be read correctly, and can a diagonal score influence only the intended training objective?",
+  "weights": {
+    "11301_Contrast_final.npz": "cbeb66376e5262323ae0ca8c1e3db04162a46ed332e13ec5ce99afa9e8ff8d9b",
+    "11301_Linear_final.npz": "b3f4a8fbac8dac7d89f5c0ab20a6d8db03e960ef889da8d656d4852c24d523dc",
+    "11302_Contrast_final.npz": "ac8aa114180510dca1806a94f1ff16c5e514b38fbbc209ab433c1498955e8595",
+    "11302_Linear_final.npz": "8d591f05d0f387340df95b8f687a1a6cd2fe61059fda2c3bd37666c410d4957f"
+  },
+  "patch_logic_sha256": "7b2713e24b5c94dff9731c5e02a6cda976f841f0d41640e68ac22d842b76e31e",
+  "input": [
+    {
+      "metric": "worst cue",
+      "group": "even 11401",
+      "op": "==",
+      "limit": 1,
+      "min_count": 26,
+      "reason": "Decode all four symbols separately with the known weights."
+    },
+    {
+      "metric": "worst marker",
+      "group": "even 11401 Contrast",
+      "op": "==",
+      "limit": 1,
+      "min_count": 416,
+      "reason": "Every overlapping message preserves its marker across all four groups."
+    },
+    {
+      "metric": "worst oracle",
+      "group": "even 11401 Contrast",
+      "op": "==",
+      "limit": 1,
+      "min_count": 104,
+      "reason": "Require both addresses and answer in every ordered pair and input combination."
+    },
+    {
+      "metric": "worst marker",
+      "group": "even 11401 Linear",
+      "op": "==",
+      "limit": 1,
+      "min_count": 416,
+      "reason": "Every overlapping message preserves its marker across all four groups."
+    },
+    {
+      "metric": "worst oracle",
+      "group": "even 11401 Linear",
+      "op": "==",
+      "limit": 1,
+      "min_count": 104,
+      "reason": "Require both addresses and answer in every ordered pair and input combination."
+    },
+    {
+      "metric": "worst cue",
+      "group": "even 11402",
+      "op": "==",
+      "limit": 1,
+      "min_count": 26,
+      "reason": "Decode all four symbols separately with the known weights."
+    },
+    {
+      "metric": "worst marker",
+      "group": "even 11402 Contrast",
+      "op": "==",
+      "limit": 1,
+      "min_count": 416,
+      "reason": "Every overlapping message preserves its marker across all four groups."
+    },
+    {
+      "metric": "worst oracle",
+      "group": "even 11402 Contrast",
+      "op": "==",
+      "limit": 1,
+      "min_count": 104,
+      "reason": "Require both addresses and answer in every ordered pair and input combination."
+    },
+    {
+      "metric": "worst marker",
+      "group": "even 11402 Linear",
+      "op": "==",
+      "limit": 1,
+      "min_count": 416,
+      "reason": "Every overlapping message preserves its marker across all four groups."
+    },
+    {
+      "metric": "worst oracle",
+      "group": "even 11402 Linear",
+      "op": "==",
+      "limit": 1,
+      "min_count": 104,
+      "reason": "Require both addresses and answer in every ordered pair and input combination."
+    },
+    {
+      "metric": "worst cue",
+      "group": "odd 11401",
+      "op": "==",
+      "limit": 1,
+      "min_count": 24,
+      "reason": "Decode all four symbols separately with the known weights."
+    },
+    {
+      "metric": "worst marker",
+      "group": "odd 11401 Contrast",
+      "op": "==",
+      "limit": 1,
+      "min_count": 384,
+      "reason": "Every overlapping message preserves its marker across all four groups."
+    },
+    {
+      "metric": "worst oracle",
+      "group": "odd 11401 Contrast",
+      "op": "==",
+      "limit": 1,
+      "min_count": 96,
+      "reason": "Require both addresses and answer in every ordered pair and input combination."
+    },
+    {
+      "metric": "worst marker",
+      "group": "odd 11401 Linear",
+      "op": "==",
+      "limit": 1,
+      "min_count": 384,
+      "reason": "Every overlapping message preserves its marker across all four groups."
+    },
+    {
+      "metric": "worst oracle",
+      "group": "odd 11401 Linear",
+      "op": "==",
+      "limit": 1,
+      "min_count": 96,
+      "reason": "Require both addresses and answer in every ordered pair and input combination."
+    },
+    {
+      "metric": "worst cue",
+      "group": "odd 11402",
+      "op": "==",
+      "limit": 1,
+      "min_count": 24,
+      "reason": "Decode all four symbols separately with the known weights."
+    },
+    {
+      "metric": "worst marker",
+      "group": "odd 11402 Contrast",
+      "op": "==",
+      "limit": 1,
+      "min_count": 384,
+      "reason": "Every overlapping message preserves its marker across all four groups."
+    },
+    {
+      "metric": "worst oracle",
+      "group": "odd 11402 Contrast",
+      "op": "==",
+      "limit": 1,
+      "min_count": 96,
+      "reason": "Require both addresses and answer in every ordered pair and input combination."
+    },
+    {
+      "metric": "worst marker",
+      "group": "odd 11402 Linear",
+      "op": "==",
+      "limit": 1,
+      "min_count": 384,
+      "reason": "Every overlapping message preserves its marker across all four groups."
+    },
+    {
+      "metric": "worst oracle",
+      "group": "odd 11402 Linear",
+      "op": "==",
+      "limit": 1,
+      "min_count": 96,
+      "reason": "Require both addresses and answer in every ordered pair and input combination."
+    },
+    {
+      "metric": "worst candidate",
+      "group": "even 11401 Contrast",
+      "op": "==",
+      "limit": 1,
+      "min_count": 104,
+      "reason": "Check all six receiver outputs on every ordered input pattern."
+    },
+    {
+      "metric": "worst candidate",
+      "group": "even 11401 Linear",
+      "op": "==",
+      "limit": 1,
+      "min_count": 104,
+      "reason": "Check all six receiver outputs on every ordered input pattern."
+    },
+    {
+      "metric": "worst candidate",
+      "group": "even 11402 Contrast",
+      "op": "==",
+      "limit": 1,
+      "min_count": 104,
+      "reason": "Check all six receiver outputs on every ordered input pattern."
+    },
+    {
+      "metric": "worst candidate",
+      "group": "even 11402 Linear",
+      "op": "==",
+      "limit": 1,
+      "min_count": 104,
+      "reason": "Check all six receiver outputs on every ordered input pattern."
+    },
+    {
+      "metric": "worst candidate",
+      "group": "odd 11401 Contrast",
+      "op": "==",
+      "limit": 1,
+      "min_count": 96,
+      "reason": "Check all six receiver outputs on every ordered input pattern."
+    },
+    {
+      "metric": "worst candidate",
+      "group": "odd 11401 Linear",
+      "op": "==",
+      "limit": 1,
+      "min_count": 96,
+      "reason": "Check all six receiver outputs on every ordered input pattern."
+    },
+    {
+      "metric": "worst candidate",
+      "group": "odd 11402 Contrast",
+      "op": "==",
+      "limit": 1,
+      "min_count": 96,
+      "reason": "Check all six receiver outputs on every ordered input pattern."
+    },
+    {
+      "metric": "worst candidate",
+      "group": "odd 11402 Linear",
+      "op": "==",
+      "limit": 1,
+      "min_count": 96,
+      "reason": "Check all six receiver outputs on every ordered input pattern."
+    }
+  ],
+  "control": [
+    {
+      "metric": "fixed",
+      "group": "even 11401 Contrast sides",
+      "op": "==",
+      "limit": 0.625,
+      "min_count": 3328,
+      "reason": "Top side only."
+    },
+    {
+      "metric": "blind ceiling",
+      "group": "even 11401 Contrast sides",
+      "op": "==",
+      "limit": 0.625,
+      "min_count": 3328,
+      "reason": "One majority per image and family."
+    },
+    {
+      "metric": "scrambled",
+      "group": "even 11401 Contrast sides",
+      "op": "==",
+      "limit": 0.5,
+      "min_count": 3328,
+      "reason": "Complementary pairs with matched frequencies."
+    },
+    {
+      "metric": "fixed",
+      "group": "even 11401 Contrast diagonals",
+      "op": "==",
+      "limit": 0.5,
+      "min_count": 1664,
+      "reason": "Top side only."
+    },
+    {
+      "metric": "blind ceiling",
+      "group": "even 11401 Contrast diagonals",
+      "op": "==",
+      "limit": 0.75,
+      "min_count": 1664,
+      "reason": "One majority per image and family."
+    },
+    {
+      "metric": "scrambled",
+      "group": "even 11401 Contrast diagonals",
+      "op": "==",
+      "limit": 0.5,
+      "min_count": 1664,
+      "reason": "Complementary pairs with matched frequencies."
+    },
+    {
+      "metric": "fixed",
+      "group": "even 11401 Linear sides",
+      "op": "==",
+      "limit": 0.625,
+      "min_count": 3328,
+      "reason": "Top side only."
+    },
+    {
+      "metric": "blind ceiling",
+      "group": "even 11401 Linear sides",
+      "op": "==",
+      "limit": 0.625,
+      "min_count": 3328,
+      "reason": "One majority per image and family."
+    },
+    {
+      "metric": "scrambled",
+      "group": "even 11401 Linear sides",
+      "op": "==",
+      "limit": 0.5,
+      "min_count": 3328,
+      "reason": "Complementary pairs with matched frequencies."
+    },
+    {
+      "metric": "fixed",
+      "group": "even 11401 Linear diagonals",
+      "op": "==",
+      "limit": 0.5,
+      "min_count": 1664,
+      "reason": "Top side only."
+    },
+    {
+      "metric": "blind ceiling",
+      "group": "even 11401 Linear diagonals",
+      "op": "==",
+      "limit": 0.75,
+      "min_count": 1664,
+      "reason": "One majority per image and family."
+    },
+    {
+      "metric": "scrambled",
+      "group": "even 11401 Linear diagonals",
+      "op": "==",
+      "limit": 0.5,
+      "min_count": 1664,
+      "reason": "Complementary pairs with matched frequencies."
+    },
+    {
+      "metric": "fixed",
+      "group": "even 11402 Contrast sides",
+      "op": "==",
+      "limit": 0.625,
+      "min_count": 3328,
+      "reason": "Top side only."
+    },
+    {
+      "metric": "blind ceiling",
+      "group": "even 11402 Contrast sides",
+      "op": "==",
+      "limit": 0.625,
+      "min_count": 3328,
+      "reason": "One majority per image and family."
+    },
+    {
+      "metric": "scrambled",
+      "group": "even 11402 Contrast sides",
+      "op": "==",
+      "limit": 0.5,
+      "min_count": 3328,
+      "reason": "Complementary pairs with matched frequencies."
+    },
+    {
+      "metric": "fixed",
+      "group": "even 11402 Contrast diagonals",
+      "op": "==",
+      "limit": 0.5,
+      "min_count": 1664,
+      "reason": "Top side only."
+    },
+    {
+      "metric": "blind ceiling",
+      "group": "even 11402 Contrast diagonals",
+      "op": "==",
+      "limit": 0.75,
+      "min_count": 1664,
+      "reason": "One majority per image and family."
+    },
+    {
+      "metric": "scrambled",
+      "group": "even 11402 Contrast diagonals",
+      "op": "==",
+      "limit": 0.5,
+      "min_count": 1664,
+      "reason": "Complementary pairs with matched frequencies."
+    },
+    {
+      "metric": "fixed",
+      "group": "even 11402 Linear sides",
+      "op": "==",
+      "limit": 0.625,
+      "min_count": 3328,
+      "reason": "Top side only."
+    },
+    {
+      "metric": "blind ceiling",
+      "group": "even 11402 Linear sides",
+      "op": "==",
+      "limit": 0.625,
+      "min_count": 3328,
+      "reason": "One majority per image and family."
+    },
+    {
+      "metric": "scrambled",
+      "group": "even 11402 Linear sides",
+      "op": "==",
+      "limit": 0.5,
+      "min_count": 3328,
+      "reason": "Complementary pairs with matched frequencies."
+    },
+    {
+      "metric": "fixed",
+      "group": "even 11402 Linear diagonals",
+      "op": "==",
+      "limit": 0.5,
+      "min_count": 1664,
+      "reason": "Top side only."
+    },
+    {
+      "metric": "blind ceiling",
+      "group": "even 11402 Linear diagonals",
+      "op": "==",
+      "limit": 0.75,
+      "min_count": 1664,
+      "reason": "One majority per image and family."
+    },
+    {
+      "metric": "scrambled",
+      "group": "even 11402 Linear diagonals",
+      "op": "==",
+      "limit": 0.5,
+      "min_count": 1664,
+      "reason": "Complementary pairs with matched frequencies."
+    },
+    {
+      "metric": "fixed",
+      "group": "odd 11401 Contrast sides",
+      "op": "==",
+      "limit": 0.625,
+      "min_count": 3072,
+      "reason": "Top side only."
+    },
+    {
+      "metric": "blind ceiling",
+      "group": "odd 11401 Contrast sides",
+      "op": "==",
+      "limit": 0.625,
+      "min_count": 3072,
+      "reason": "One majority per image and family."
+    },
+    {
+      "metric": "scrambled",
+      "group": "odd 11401 Contrast sides",
+      "op": "==",
+      "limit": 0.5,
+      "min_count": 3072,
+      "reason": "Complementary pairs with matched frequencies."
+    },
+    {
+      "metric": "fixed",
+      "group": "odd 11401 Contrast diagonals",
+      "op": "==",
+      "limit": 0.5,
+      "min_count": 1536,
+      "reason": "Top side only."
+    },
+    {
+      "metric": "blind ceiling",
+      "group": "odd 11401 Contrast diagonals",
+      "op": "==",
+      "limit": 0.75,
+      "min_count": 1536,
+      "reason": "One majority per image and family."
+    },
+    {
+      "metric": "scrambled",
+      "group": "odd 11401 Contrast diagonals",
+      "op": "==",
+      "limit": 0.5,
+      "min_count": 1536,
+      "reason": "Complementary pairs with matched frequencies."
+    },
+    {
+      "metric": "fixed",
+      "group": "odd 11401 Linear sides",
+      "op": "==",
+      "limit": 0.625,
+      "min_count": 3072,
+      "reason": "Top side only."
+    },
+    {
+      "metric": "blind ceiling",
+      "group": "odd 11401 Linear sides",
+      "op": "==",
+      "limit": 0.625,
+      "min_count": 3072,
+      "reason": "One majority per image and family."
+    },
+    {
+      "metric": "scrambled",
+      "group": "odd 11401 Linear sides",
+      "op": "==",
+      "limit": 0.5,
+      "min_count": 3072,
+      "reason": "Complementary pairs with matched frequencies."
+    },
+    {
+      "metric": "fixed",
+      "group": "odd 11401 Linear diagonals",
+      "op": "==",
+      "limit": 0.5,
+      "min_count": 1536,
+      "reason": "Top side only."
+    },
+    {
+      "metric": "blind ceiling",
+      "group": "odd 11401 Linear diagonals",
+      "op": "==",
+      "limit": 0.75,
+      "min_count": 1536,
+      "reason": "One majority per image and family."
+    },
+    {
+      "metric": "scrambled",
+      "group": "odd 11401 Linear diagonals",
+      "op": "==",
+      "limit": 0.5,
+      "min_count": 1536,
+      "reason": "Complementary pairs with matched frequencies."
+    },
+    {
+      "metric": "fixed",
+      "group": "odd 11402 Contrast sides",
+      "op": "==",
+      "limit": 0.625,
+      "min_count": 3072,
+      "reason": "Top side only."
+    },
+    {
+      "metric": "blind ceiling",
+      "group": "odd 11402 Contrast sides",
+      "op": "==",
+      "limit": 0.625,
+      "min_count": 3072,
+      "reason": "One majority per image and family."
+    },
+    {
+      "metric": "scrambled",
+      "group": "odd 11402 Contrast sides",
+      "op": "==",
+      "limit": 0.5,
+      "min_count": 3072,
+      "reason": "Complementary pairs with matched frequencies."
+    },
+    {
+      "metric": "fixed",
+      "group": "odd 11402 Contrast diagonals",
+      "op": "==",
+      "limit": 0.5,
+      "min_count": 1536,
+      "reason": "Top side only."
+    },
+    {
+      "metric": "blind ceiling",
+      "group": "odd 11402 Contrast diagonals",
+      "op": "==",
+      "limit": 0.75,
+      "min_count": 1536,
+      "reason": "One majority per image and family."
+    },
+    {
+      "metric": "scrambled",
+      "group": "odd 11402 Contrast diagonals",
+      "op": "==",
+      "limit": 0.5,
+      "min_count": 1536,
+      "reason": "Complementary pairs with matched frequencies."
+    },
+    {
+      "metric": "fixed",
+      "group": "odd 11402 Linear sides",
+      "op": "==",
+      "limit": 0.625,
+      "min_count": 3072,
+      "reason": "Top side only."
+    },
+    {
+      "metric": "blind ceiling",
+      "group": "odd 11402 Linear sides",
+      "op": "==",
+      "limit": 0.625,
+      "min_count": 3072,
+      "reason": "One majority per image and family."
+    },
+    {
+      "metric": "scrambled",
+      "group": "odd 11402 Linear sides",
+      "op": "==",
+      "limit": 0.5,
+      "min_count": 3072,
+      "reason": "Complementary pairs with matched frequencies."
+    },
+    {
+      "metric": "fixed",
+      "group": "odd 11402 Linear diagonals",
+      "op": "==",
+      "limit": 0.5,
+      "min_count": 1536,
+      "reason": "Top side only."
+    },
+    {
+      "metric": "blind ceiling",
+      "group": "odd 11402 Linear diagonals",
+      "op": "==",
+      "limit": 0.75,
+      "min_count": 1536,
+      "reason": "One majority per image and family."
+    },
+    {
+      "metric": "scrambled",
+      "group": "odd 11402 Linear diagonals",
+      "op": "==",
+      "limit": 0.5,
+      "min_count": 1536,
+      "reason": "Complementary pairs with matched frequencies."
+    },
+    {
+      "metric": "masked loss change",
+      "group": "even 11401 Contrast",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3328,
+      "reason": "No effect of an excluded candidate."
+    },
+    {
+      "metric": "minimum all loss rise",
+      "group": "even 11401 Contrast",
+      "op": ">=",
+      "limit": 1,
+      "min_count": 416,
+      "reason": "A wrong diagonal must affect all eight side orders."
+    },
+    {
+      "metric": "masked loss change",
+      "group": "even 11401 Linear",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3328,
+      "reason": "No effect of an excluded candidate."
+    },
+    {
+      "metric": "minimum all loss rise",
+      "group": "even 11401 Linear",
+      "op": ">=",
+      "limit": 1,
+      "min_count": 416,
+      "reason": "A wrong diagonal must affect all eight side orders."
+    },
+    {
+      "metric": "masked loss change",
+      "group": "even 11402 Contrast",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3328,
+      "reason": "No effect of an excluded candidate."
+    },
+    {
+      "metric": "minimum all loss rise",
+      "group": "even 11402 Contrast",
+      "op": ">=",
+      "limit": 1,
+      "min_count": 416,
+      "reason": "A wrong diagonal must affect all eight side orders."
+    },
+    {
+      "metric": "masked loss change",
+      "group": "even 11402 Linear",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3328,
+      "reason": "No effect of an excluded candidate."
+    },
+    {
+      "metric": "minimum all loss rise",
+      "group": "even 11402 Linear",
+      "op": ">=",
+      "limit": 1,
+      "min_count": 416,
+      "reason": "A wrong diagonal must affect all eight side orders."
+    },
+    {
+      "metric": "masked loss change",
+      "group": "odd 11401 Contrast",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3072,
+      "reason": "No effect of an excluded candidate."
+    },
+    {
+      "metric": "minimum all loss rise",
+      "group": "odd 11401 Contrast",
+      "op": ">=",
+      "limit": 1,
+      "min_count": 384,
+      "reason": "A wrong diagonal must affect all eight side orders."
+    },
+    {
+      "metric": "masked loss change",
+      "group": "odd 11401 Linear",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3072,
+      "reason": "No effect of an excluded candidate."
+    },
+    {
+      "metric": "minimum all loss rise",
+      "group": "odd 11401 Linear",
+      "op": ">=",
+      "limit": 1,
+      "min_count": 384,
+      "reason": "A wrong diagonal must affect all eight side orders."
+    },
+    {
+      "metric": "masked loss change",
+      "group": "odd 11402 Contrast",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3072,
+      "reason": "No effect of an excluded candidate."
+    },
+    {
+      "metric": "minimum all loss rise",
+      "group": "odd 11402 Contrast",
+      "op": ">=",
+      "limit": 1,
+      "min_count": 384,
+      "reason": "A wrong diagonal must affect all eight side orders."
+    },
+    {
+      "metric": "masked loss change",
+      "group": "odd 11402 Linear",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3072,
+      "reason": "No effect of an excluded candidate."
+    },
+    {
+      "metric": "minimum all loss rise",
+      "group": "odd 11402 Linear",
+      "op": ">=",
+      "limit": 1,
+      "min_count": 384,
+      "reason": "A wrong diagonal must affect all eight side orders."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "placement multiplicity",
+      "group": "even",
+      "op": "==",
+      "limit": 2,
+      "min_count": 104,
+      "reason": "Each position twice per marker and cue."
+    },
+    {
+      "metric": "pixel answers and balance",
+      "group": "even",
+      "op": "==",
+      "limit": 1,
+      "min_count": 416,
+      "reason": "Each ordered request has all 16 truth rows and correct pixel-derived labels."
+    },
+    {
+      "metric": "single flips",
+      "group": "even 11401 Contrast",
+      "op": "==",
+      "limit": 1,
+      "min_count": 416,
+      "reason": "All requested comparisons must change precisely on incident flips."
+    },
+    {
+      "metric": "worst intervention",
+      "group": "even 11401 Contrast sides",
+      "op": "==",
+      "limit": 1,
+      "min_count": 1664,
+      "reason": "Check both changed and unchanged answers under cue swaps."
+    },
+    {
+      "metric": "worst intervention",
+      "group": "even 11401 Contrast diagonals",
+      "op": "==",
+      "limit": 1,
+      "min_count": 832,
+      "reason": "Check both changed and unchanged answers under cue swaps."
+    },
+    {
+      "metric": "single flips",
+      "group": "even 11401 Linear",
+      "op": "==",
+      "limit": 1,
+      "min_count": 416,
+      "reason": "All requested comparisons must change precisely on incident flips."
+    },
+    {
+      "metric": "worst intervention",
+      "group": "even 11401 Linear sides",
+      "op": "==",
+      "limit": 1,
+      "min_count": 1664,
+      "reason": "Check both changed and unchanged answers under cue swaps."
+    },
+    {
+      "metric": "worst intervention",
+      "group": "even 11401 Linear diagonals",
+      "op": "==",
+      "limit": 1,
+      "min_count": 832,
+      "reason": "Check both changed and unchanged answers under cue swaps."
+    },
+    {
+      "metric": "single flips",
+      "group": "even 11402 Contrast",
+      "op": "==",
+      "limit": 1,
+      "min_count": 416,
+      "reason": "All requested comparisons must change precisely on incident flips."
+    },
+    {
+      "metric": "worst intervention",
+      "group": "even 11402 Contrast sides",
+      "op": "==",
+      "limit": 1,
+      "min_count": 1664,
+      "reason": "Check both changed and unchanged answers under cue swaps."
+    },
+    {
+      "metric": "worst intervention",
+      "group": "even 11402 Contrast diagonals",
+      "op": "==",
+      "limit": 1,
+      "min_count": 832,
+      "reason": "Check both changed and unchanged answers under cue swaps."
+    },
+    {
+      "metric": "single flips",
+      "group": "even 11402 Linear",
+      "op": "==",
+      "limit": 1,
+      "min_count": 416,
+      "reason": "All requested comparisons must change precisely on incident flips."
+    },
+    {
+      "metric": "worst intervention",
+      "group": "even 11402 Linear sides",
+      "op": "==",
+      "limit": 1,
+      "min_count": 1664,
+      "reason": "Check both changed and unchanged answers under cue swaps."
+    },
+    {
+      "metric": "worst intervention",
+      "group": "even 11402 Linear diagonals",
+      "op": "==",
+      "limit": 1,
+      "min_count": 832,
+      "reason": "Check both changed and unchanged answers under cue swaps."
+    },
+    {
+      "metric": "placement multiplicity",
+      "group": "odd",
+      "op": "==",
+      "limit": 2,
+      "min_count": 96,
+      "reason": "Each position twice per marker and cue."
+    },
+    {
+      "metric": "pixel answers and balance",
+      "group": "odd",
+      "op": "==",
+      "limit": 1,
+      "min_count": 384,
+      "reason": "Each ordered request has all 16 truth rows and correct pixel-derived labels."
+    },
+    {
+      "metric": "single flips",
+      "group": "odd 11401 Contrast",
+      "op": "==",
+      "limit": 1,
+      "min_count": 384,
+      "reason": "All requested comparisons must change precisely on incident flips."
+    },
+    {
+      "metric": "worst intervention",
+      "group": "odd 11401 Contrast sides",
+      "op": "==",
+      "limit": 1,
+      "min_count": 1536,
+      "reason": "Check both changed and unchanged answers under cue swaps."
+    },
+    {
+      "metric": "worst intervention",
+      "group": "odd 11401 Contrast diagonals",
+      "op": "==",
+      "limit": 1,
+      "min_count": 768,
+      "reason": "Check both changed and unchanged answers under cue swaps."
+    },
+    {
+      "metric": "single flips",
+      "group": "odd 11401 Linear",
+      "op": "==",
+      "limit": 1,
+      "min_count": 384,
+      "reason": "All requested comparisons must change precisely on incident flips."
+    },
+    {
+      "metric": "worst intervention",
+      "group": "odd 11401 Linear sides",
+      "op": "==",
+      "limit": 1,
+      "min_count": 1536,
+      "reason": "Check both changed and unchanged answers under cue swaps."
+    },
+    {
+      "metric": "worst intervention",
+      "group": "odd 11401 Linear diagonals",
+      "op": "==",
+      "limit": 1,
+      "min_count": 768,
+      "reason": "Check both changed and unchanged answers under cue swaps."
+    },
+    {
+      "metric": "single flips",
+      "group": "odd 11402 Contrast",
+      "op": "==",
+      "limit": 1,
+      "min_count": 384,
+      "reason": "All requested comparisons must change precisely on incident flips."
+    },
+    {
+      "metric": "worst intervention",
+      "group": "odd 11402 Contrast sides",
+      "op": "==",
+      "limit": 1,
+      "min_count": 1536,
+      "reason": "Check both changed and unchanged answers under cue swaps."
+    },
+    {
+      "metric": "worst intervention",
+      "group": "odd 11402 Contrast diagonals",
+      "op": "==",
+      "limit": 1,
+      "min_count": 768,
+      "reason": "Check both changed and unchanged answers under cue swaps."
+    },
+    {
+      "metric": "single flips",
+      "group": "odd 11402 Linear",
+      "op": "==",
+      "limit": 1,
+      "min_count": 384,
+      "reason": "All requested comparisons must change precisely on incident flips."
+    },
+    {
+      "metric": "worst intervention",
+      "group": "odd 11402 Linear sides",
+      "op": "==",
+      "limit": 1,
+      "min_count": 1536,
+      "reason": "Check both changed and unchanged answers under cue swaps."
+    },
+    {
+      "metric": "worst intervention",
+      "group": "odd 11402 Linear diagonals",
+      "op": "==",
+      "limit": 1,
+      "min_count": 768,
+      "reason": "Check both changed and unchanged answers under cue swaps."
+    },
+    {
+      "metric": "loss and gradient mismatch",
+      "group": "even 11401 Contrast Mask",
+      "op": "<=",
+      "limit": 1e-05,
+      "min_count": 2496,
+      "reason": "Compare uniform-score loss and all route derivatives independently."
+    },
+    {
+      "metric": "loss and gradient mismatch",
+      "group": "even 11401 Contrast All",
+      "op": "<=",
+      "limit": 1e-05,
+      "min_count": 2496,
+      "reason": "Compare uniform-score loss and all route derivatives independently."
+    },
+    {
+      "metric": "loss and gradient mismatch",
+      "group": "even 11401 Linear Mask",
+      "op": "<=",
+      "limit": 1e-05,
+      "min_count": 2496,
+      "reason": "Compare uniform-score loss and all route derivatives independently."
+    },
+    {
+      "metric": "loss and gradient mismatch",
+      "group": "even 11401 Linear All",
+      "op": "<=",
+      "limit": 1e-05,
+      "min_count": 2496,
+      "reason": "Compare uniform-score loss and all route derivatives independently."
+    },
+    {
+      "metric": "loss and gradient mismatch",
+      "group": "even 11402 Contrast Mask",
+      "op": "<=",
+      "limit": 1e-05,
+      "min_count": 2496,
+      "reason": "Compare uniform-score loss and all route derivatives independently."
+    },
+    {
+      "metric": "loss and gradient mismatch",
+      "group": "even 11402 Contrast All",
+      "op": "<=",
+      "limit": 1e-05,
+      "min_count": 2496,
+      "reason": "Compare uniform-score loss and all route derivatives independently."
+    },
+    {
+      "metric": "loss and gradient mismatch",
+      "group": "even 11402 Linear Mask",
+      "op": "<=",
+      "limit": 1e-05,
+      "min_count": 2496,
+      "reason": "Compare uniform-score loss and all route derivatives independently."
+    },
+    {
+      "metric": "loss and gradient mismatch",
+      "group": "even 11402 Linear All",
+      "op": "<=",
+      "limit": 1e-05,
+      "min_count": 2496,
+      "reason": "Compare uniform-score loss and all route derivatives independently."
+    },
+    {
+      "metric": "loss and gradient mismatch",
+      "group": "odd 11401 Contrast Mask",
+      "op": "<=",
+      "limit": 1e-05,
+      "min_count": 2304,
+      "reason": "Compare uniform-score loss and all route derivatives independently."
+    },
+    {
+      "metric": "loss and gradient mismatch",
+      "group": "odd 11401 Contrast All",
+      "op": "<=",
+      "limit": 1e-05,
+      "min_count": 2304,
+      "reason": "Compare uniform-score loss and all route derivatives independently."
+    },
+    {
+      "metric": "loss and gradient mismatch",
+      "group": "odd 11401 Linear Mask",
+      "op": "<=",
+      "limit": 1e-05,
+      "min_count": 2304,
+      "reason": "Compare uniform-score loss and all route derivatives independently."
+    },
+    {
+      "metric": "loss and gradient mismatch",
+      "group": "odd 11401 Linear All",
+      "op": "<=",
+      "limit": 1e-05,
+      "min_count": 2304,
+      "reason": "Compare uniform-score loss and all route derivatives independently."
+    },
+    {
+      "metric": "loss and gradient mismatch",
+      "group": "odd 11402 Contrast Mask",
+      "op": "<=",
+      "limit": 1e-05,
+      "min_count": 2304,
+      "reason": "Compare uniform-score loss and all route derivatives independently."
+    },
+    {
+      "metric": "loss and gradient mismatch",
+      "group": "odd 11402 Contrast All",
+      "op": "<=",
+      "limit": 1e-05,
+      "min_count": 2304,
+      "reason": "Compare uniform-score loss and all route derivatives independently."
+    },
+    {
+      "metric": "loss and gradient mismatch",
+      "group": "odd 11402 Linear Mask",
+      "op": "<=",
+      "limit": 1e-05,
+      "min_count": 2304,
+      "reason": "Compare uniform-score loss and all route derivatives independently."
+    },
+    {
+      "metric": "loss and gradient mismatch",
+      "group": "odd 11402 Linear All",
+      "op": "<=",
+      "limit": 1e-05,
+      "min_count": 2304,
+      "reason": "Compare uniform-score loss and all route derivatives independently."
+    }
+  ],
+  "reference": {
+    "summary.json": "157184435c59a1abbc96055372baac6d0e785e612d0965bcf557e71bfd97f5b5",
+    "run_verified.json": "77d082c0212151bf0ff47e152bdac6bc5c36b1d9573a60ef1496b6963b6090ae",
+    "11401_train_hashes.json": "2478518ea770fed280aa2d8f09db07a1724876d015b76aeb92ed7c052cdfd50f",
+    "11401_Contrast_0.npz": "dbe22ffd2fa7c3263df106f4f8ff1d1c698574ff73ae92f40d7fc2a3ec6a9df4",
+    "11401_Contrast_16.npz": "84f453d59bd5d7d29569f9e8b2285de40388e5a04825b319d0bbc320f26ab200",
+    "11401_Contrast_64.npz": "08097643c9b408c7655522b5f31c27595f8504676299a66f488777fe5d8a3524",
+    "11401_Contrast_256.npz": "0de2003b45cc093fe7ac898554fc2fbe5ebaeec84732a9a4c7ae0fcd31b954c2",
+    "11401_Contrast_512.npz": "26e10805ce054233ddfc17d019a8a28079f74cbf53d5200ca94c541e4b953c26",
+    "11401_Contrast_training.npz": "e5caf02b6291f350cbe3b73970781f340b13915b9c77feffeebdedfe95d60ceb",
+    "11401_Linear_0.npz": "dbe22ffd2fa7c3263df106f4f8ff1d1c698574ff73ae92f40d7fc2a3ec6a9df4",
+    "11401_Linear_16.npz": "732b3673d2874c24c56e8ac7cdb881eea3a1a4c7463ad2f636f2ec735a4480f1",
+    "11401_Linear_64.npz": "ad61f53341625ab6ec2a3b80f7381192a8d256017147257289a137281bf916f5",
+    "11401_Linear_256.npz": "a77bd941ef0b8b366d864cee2ca78699d0fa7de9b649e2a5b95c940d31b8b563",
+    "11401_Linear_512.npz": "37d61cdb00be4b39f81b5c473bcc17ffdc60eb600f1bb610b1618659620d35b2",
+    "11401_Linear_training.npz": "3fcc9665ca7e099f06b526dc033c991f7b7218f1a125f9ac208ac4c4bd47ff81",
+    "11402_train_hashes.json": "b43fbf71a02f4f410072199424f1b202815898663f9695fcdd694ccfab1924cf",
+    "11402_Contrast_0.npz": "27ec024d2dcf6f5e1b891535672426e4a265b96844d7a0e34237c02b3cbe644f",
+    "11402_Contrast_16.npz": "4609411d0bea4df94b98b22601929196d19743e5ff0b12a8137f0ce59669bd70",
+    "11402_Contrast_64.npz": "1745ded18630c3a58321b3e5b1597e07b6bf442c57c4bbd96fc94cce43c3644f",
+    "11402_Contrast_256.npz": "4c1ddec57e60130145d200aed399fdfc96561a51c53e86f48837b842efed5569",
+    "11402_Contrast_512.npz": "83e422352144cc100717414cc48a8ea3654969a49880d04621713e5d64edd3bd",
+    "11402_Contrast_training.npz": "687000426f1df5b20d7682b8a3c92072add6271a65f4f07b9f3e26c5468c45cb",
+    "11402_Linear_0.npz": "27ec024d2dcf6f5e1b891535672426e4a265b96844d7a0e34237c02b3cbe644f",
+    "11402_Linear_16.npz": "d72e977e21617a095a40bd5ce4d65295a3001ebc00e45ad83f2fb79aaa667708",
+    "11402_Linear_64.npz": "db02661c234bf02ce2822a0eca49935e6fa7dc9fe825ad6412e85f81e51310ae",
+    "11402_Linear_256.npz": "32269f5270fc2a25fbed4eda3216226bf96e7d5898f1a313407cf0772e12027a",
+    "11402_Linear_512.npz": "9af780b4e7909dce41ba8b712edebee4babd317d5d9716d0f4184c359bc50866",
+    "11402_Linear_training.npz": "eb4952a49e44392f55edb0205e50faa28378e446cbdc078ef87e9eadc2fe985b"
+  },
+  "cue_endpoints_sha256": "fd77f3e89b7b6b762eaa9b99e50bef64da2ed84a7414f05c907499ff42fc7fae"
+}

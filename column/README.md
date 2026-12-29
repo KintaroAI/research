@@ -1,6 +1,6 @@
 # column
 
-**Current · 2026-12-29** · [c/00114](00114-cue-endpoints/README.md) · Complete. One start learned all visual addresses. The other dropped from 100% to 75% on held side queries when diagonal routes were added.
+**Current · 2026-12-29** · [c/00115](00115-all-endpoints/README.md) · Planned. Admit all visual pairings to the training likelihood while keeping the same side requests.
 Self-organizing competitive categorization cell — a cortical minicolumn model.
 
 ## What
@@ -357,6 +357,7 @@ Pure CPU, PyTorch. ~5,000 steps/s for instantaneous and streaming.
 | [00112](00112-recent-history/README.md) | How much raw history must survive a delayed request? | Complete · Adaptive questions needed 21 initial or 22 recent records to recover 90% of the full benefit in all three groups. Fixed questions needed 30 either way. |
 | [00113](00113-patch-logic/README.md) | Can tiny attention cells pass a visual distinction to another plane? | Complete · At 768 updates, both starts with contrast, random or linear senders got all 7,680 held side decisions and 3,840 diagonal decisions right. Contrast got all sides by 64. Replacing the second marker gave 50%. |
 | [00114](00114-cue-endpoints/README.md) | Can a visual request teach a tiny cell which patches to compare? | Complete · At 512 updates one start got all 23,040 comparisons right. The second scored 75% on sides and diagonals and ignored diagonal exchanges. Restoring the side restriction recovered all side answers. Both senders agreed. |
+| [00115](00115-all-endpoints/README.md) | Will competing with every route repair a hidden visual address error? | Planned · Include diagonal candidates while retaining the four side questions. |
 
 ## Repository structure
 
