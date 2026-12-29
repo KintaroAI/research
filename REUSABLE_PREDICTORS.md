@@ -41,11 +41,11 @@ data and use F159 for speed. Keep the closed exam sealed.
 [F162](llm-fundamentals/00162-name-landmarks/README.md) retained 106
 and 112 of 128 name pairs on frozen Dense at 256–511 bytes with
 priority for capitals. Random got 1 and 9. General loss went up by
-0.41 and 1.22 bits per byte. Check `./lab status prefix163` for
-[F163](llm-fundamentals/tasks/00151-prefix-keys.md) on the 3090
-reserving four positions in the first block.
-[F164](llm-fundamentals/tasks/00152-sparse-layers.md) will compare
-all subsets of restricted layers after the prefix test.
+0.41 and 1.22 bits per byte. [F163](llm-fundamentals/00163-prefix-keys/README.md)
+could not fix ordinary loss with four initial positions. Those
+positions contained the answer in 63/128 far cases. Check
+`./lab status layers164` for the full layer comparison in
+[F164](llm-fundamentals/tasks/00152-sparse-layers.md).
 
 **Methods.** [F151](llm-fundamentals/00151-qk-scale/README.md)
 normalized queries and keys after several late collapses. All eight

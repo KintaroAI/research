@@ -1473,3 +1473,10 @@ retained nearly the full count of paired names at 256–511 bytes
 while validation got much worse. Require a separate loss budget and
 matched position count. Include the longer 640+ test even when it
 cannot serve as the positive control.
+
+## Check whether fixed keys retain the cue directly
+
+**29 December 2026.** [F163](llm-fundamentals/00163-prefix-keys/README.md)
+showed that reserving the first four bytes frequently retained a full
+name by construction. Report all registered counts and the overlap
+split. Keep the latter descriptive.

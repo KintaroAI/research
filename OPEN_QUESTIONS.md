@@ -752,3 +752,10 @@ much, even at opportunities to copy one identifiable fact?
 used a strong clue. Can a causal selector without spelling rules
 recover paired names and unrelated facts while preserving general
 prediction, if it has to learn using the restricted input from scratch?
+
+## Does the start of a sequence weaken copying?
+
+**29 December 2026.** [F163](llm-fundamentals/00163-prefix-keys/README.md)
+found much lower far Dense name counts for stories starting with
+the name. Shift the same prefix by adding neutral preceding context
+without changing the gap. Control for the extra context and block offset.

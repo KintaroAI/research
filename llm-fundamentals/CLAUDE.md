@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-29) · F00162 · Prioritizing capitals with 16 exact earlier positions kept 106 and 112 of 128 name pairs but badly degraded general prediction on frozen Dense. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-29) · F00163 · Reserving four initial positions left the general loss gap at 0.41 and 1.22 bits/byte. Check if reserved keys reveal the answer. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 
@@ -73,6 +73,10 @@ The first start inspired the test.
 visibility to a frozen Dense with an existing copying skill.
 Keep the same priority permutation between masks. Measure ordinary
 loss as well as pair retrieval.
+
+[F163](00163-prefix-keys/README.md) keeps the slot budget fixed.
+Use the overlap analysis for any experiment reserving input positions.
+Do not include keys that contain the answer as a neutral control.
 
 ## Build & Test Commands
 

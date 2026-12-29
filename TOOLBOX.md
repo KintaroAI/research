@@ -1491,7 +1491,11 @@ paired names at 256–511 bytes in frozen Dense. Random got 1 and 9,
 full attention 107 and 116. Ordinary loss went up by 0.41 and
 1.22 bits/byte. The mask used a task-specific clue and inherited
 copy skills. [Inspect direct access](/home/user/data/research/llm-fundamentals/exp_00162/001_landmarks/comparison.html).
-[F163] will reserve four initial positions with the same memory budget.
+[F163] reserved four initial keys in the same budget. It barely
+changed loss relative to ordinary capital priority and gave no
+consistent benefit over keeping bytes 64–67. In 63/128 far stories
+the name was entirely in those first four positions. That overlap
+accounted for every additional far success over Capitals.
 [F164] will localize the validation cost across all 16 layer choices.
 
 [F145] **separate finding a digit from choosing by order.** When two
