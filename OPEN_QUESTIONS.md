@@ -595,3 +595,10 @@ Local, and require evidence of actual use on longer coherent text.
 [F144](llm-fundamentals/00144-graph/README.md) saved 26.7% of Cross
 time by capturing the whole update. Can a more efficient memory layout
 close the remaining 15.4% gap at 8 × 2,048 without changing logits?
+
+## Isolated access or confusion about order?
+
+**29 December 2026.** [F145](llm-fundamentals/00145-rare-cue/README.md)
+found that Dense often returned one of the two digits but did not
+reliably return the first. Can it copy one with no distractor, or one
+when the second has a different alphabet? Qualify each separately.

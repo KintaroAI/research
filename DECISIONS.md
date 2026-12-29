@@ -1296,3 +1296,10 @@ passed input, rate, causality and displacement checks. Use matched
 graphs on both arms. Only Cross saved at least 10% at the training
 shape. Recheck on real batches and count data staging. Keep wall
 time and equal data as separate comparisons.
+
+## Do not infer a pooling failure from a failed exact reader
+
+**29 December 2026.** [F145](llm-fundamentals/00145-rare-cue/README.md)
+missed the acquisition gate for choosing the first of two digits.
+Keep order as a separate task. Only compare isolated retrieval where
+the same dense baseline can learn it.

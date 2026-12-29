@@ -1679,7 +1679,8 @@
     "limits": "At fixed width, work is O(T log T). Only 2,048-byte contexts trained. Use consistent declared capacity for padding. The long cue was repeated over an entire block. Two seeds and one permutation.",
     "negative": {
       "F143": "Local alone had lower story loss. Removing remote means barely affected held text. Cross took 44% longer at 8 × 2,048 and used more memory at 32,768. No speedup claim for cached decoding.",
-      "F144": "Captured Cross still took 15.4% longer at 8 × 2,048. No quality test in that timing run."
+      "F144": "Captured Cross still took 15.4% longer at 8 × 2,048. No quality test in that timing run.",
+      "F145": "Dense returned the first digit in 582/1,344 conflicts with random offsets. Centered also failed. No pooled comparison or clean recall measurement."
     },
     "code": [
       "llm-fundamentals/dev/crossed.py:Projection",
@@ -1689,12 +1690,14 @@
       "llm-fundamentals/dev/crossed_decode.py:Cache",
       "llm-fundamentals/dev/crossed_run.py:clock_model",
       "llm-fundamentals/dev/verify_crossed.py:reference",
-      "llm-fundamentals/dev/crossed_graph.py:Step"
+      "llm-fundamentals/dev/crossed_graph.py:Step",
+      "llm-fundamentals/dev/rare_cue.py",
+      "llm-fundamentals/dev/rare_cue_verify.py"
     ],
     "related": {
       "banded-feedforward-weights": "Distinguish an actual smaller matrix multiplication from a masked dense layer.",
       "multiscale-local-attention": "Keep nearby exact data and summarize what is further away."
     },
-    "next": "Vary cue width to a single byte and use distractors. Compare precise lookup with pooled history, charging the cost of finding a block."
+    "next": "Qualify isolated and typed distractor tasks independently before testing the order of two identical-format cues."
   }
 }

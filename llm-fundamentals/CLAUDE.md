@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest (2026-12-29) · F00144 · With CUDA graphs Cross took 15.4% longer than Dense at 8 × 2,048 but ran 1.66× as fast at 1 × 8,192. Longer TinyStories training and rare cue tests are in progress. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest (2026-12-29) · F00145 · Full attention chose the first remote digit 582 times and the decoy 583 times in 1,344 conflicts. The blocked pilot leaves single-digit recall open. Longer story fits are running. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 
@@ -11,6 +11,9 @@ BF16 CUDA attention. Long-context results measure runtime only.
 
 [F144](00144-graph/README.md) captures a complete fixed-shape GPU step.
 Clone its metrics before another replay. Keep rates on the device.
+
+[F145](00145-rare-cue/README.md) stops on failed admission.
+Use `make audit-pilot page` on the saved controls after that stop.
 
 ## Build & Test Commands
 

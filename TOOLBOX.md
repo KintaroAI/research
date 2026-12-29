@@ -1365,8 +1365,14 @@ updates only. [Explore the crossover](/home/user/data/research/llm-fundamentals/
 batch and rate in place. Verify optimizer steps and compare eager
 displacement. At 8 × 2,048 replay cut Cross time 26.7% but it still took
 15.4% longer than captured Dense. At 1 × 8,192 Cross ran 1.66× as fast.
-These are disposable timing updates. [F145] is testing single digits
-and distractors. [F146] is testing longer story fits at equal time and data.
+These are disposable timing updates. [F146] is testing longer story fits
+at equal time and data.
+
+[F145] **separate finding a digit from choosing by order.** When two
+remote digits differed, Dense chose the first 582 times and the second
+583 times in 1,344 conflicts. Both Dense pilots missed the 90% gate.
+The study stopped before testing pooling. Qualify clean and decoy
+tasks separately. [Inspect the two-digit failures](/home/user/data/research/llm-fundamentals/exp_00145/001_rare_cue/comparison.html).
 
 ### Local token mixing
 

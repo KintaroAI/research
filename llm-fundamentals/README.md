@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-29)** · 145 complete through [00144](00144-graph/README.md). With CUDA graphs Cross took 15.4% longer than Dense at 8 × 2,048 but ran 1.66× as fast at 1 × 8,192. Longer TinyStories training and rare cue tests are in progress.
+**State (2026-12-29)** · 146 resolved through [00145](00145-rare-cue/README.md). Full attention chose the first remote digit 582 times and the decoy 583 times in 1,344 conflicts. The blocked pilot leaves single-digit recall open. Longer story fits are running.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -317,7 +317,7 @@ pip install torch numpy
 | [00142-reentry](./00142-reentry/) | Complete | Keeping 90% on the incumbent only on reentry passed both seeds on F141 traces. First loss fell 0.00857 bits per character versus Error. On joins back to stories, loss rose 0.02134 but still beat Second. Fresh streams and timing remain open. |
 | [00143-crossed](./00143-crossed/) | Complete | Two starts, seven models, 1,200 updates of 8 × 2,048 each. Cross beat Dense, Fixed and Random on held bytes. Separate repeated-cue fits scored 97.27–100%, falling to 12.5% under erasure. Updates ranged from 44% slower at the training shape to 2.90× faster at 32,768. |
 | [00144-graph](./00144-graph/) | Complete | Three shuffled timing rounds per shape. At 8 × 2,048 CUDA graph capture cut Cross time 26.7% but it still took 8.99 ms against Dense at 7.79. At 1 × 8,192 Cross ran 1.66× as fast. |
-| [00145-rare-cue](./00145-rare-cue/) | Running | Two starts and four readers. Shrink a remote digit from 128 bytes to one and introduce a decoy. |
+| [00145-rare-cue](./00145-rare-cue/) | Blocked | Two Dense pilots failed the two-digit control. Random placement gave 582/1,344 correct and centered 576/1,344 in conflicts. Stopped before testing pooling. |
 | [00146-story-depth](./00146-story-depth/) | Running | Longer TinyStories fits with matched data and time. Compare held text scores and uncurated completions. |
 
 ## Improvement Ideas: Encouraging Delayed Generalization

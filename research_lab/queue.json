@@ -1,5 +1,19 @@
 [
   {
+    "id": "typed-cue",
+    "track": "main",
+    "title": "Separate rare-byte access from order discrimination",
+    "hypothesis": "A marked distractor allows the exact reader to demonstrate access to one remote byte.",
+    "test": "Qualify clean cues and a different-alphabet distractor separately. Compare exact, pooled and suffix-limited readers.",
+    "prerequisite": "Dense must acquire the tested cue. Check first-digit oracle, suffix balance and erasure.",
+    "stop": "Stop each difficulty separately on failed setup. Reserve ordering claims for matching alphabets.",
+    "cost": "3090, two seeds",
+    "evidence": [
+      "F145",
+      "F143"
+    ]
+  },
+  {
     "id": "story-depth",
     "track": "main",
     "title": "Compare longer TinyStories learning",
@@ -8,20 +22,6 @@
     "test": "Match the data and schedule, evaluate at equal time too. Read uncurated completions. Include fresh held stories and a control with no distant summaries.",
     "prerequisite": "Check exact story and target separation, correct byte alignment and causal inference. Qualify any faster training path.",
     "stop": "No quality substitution claim if Dense is undertrained or if the effect reverses across starts.",
-    "evidence": [
-      "F143",
-      "F9"
-    ]
-  },
-  {
-    "id": "rare-cue",
-    "track": "main",
-    "title": "Preserve a single remote detail at low cost",
-    "cost": "3090, matched causal recall",
-    "hypothesis": "Older block means lose rare details that exact access could recover.",
-    "test": "Taper a repeated digit from 128 occurrences to one. Use matched fillers and controlled distractors. Compare Cross with Local and Dense before adding a bounded second lookup.",
-    "prerequisite": "Confirm Dense can learn at each tested difficulty and local suffixes do not predict the answer. Match context capacity and count routing work.",
-    "stop": "Stop if the positive control fails or if the gain disappears at equal work. Keep short and long latency separate.",
     "evidence": [
       "F143",
       "F9"
