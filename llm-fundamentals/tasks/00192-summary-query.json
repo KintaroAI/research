@@ -1,0 +1,69 @@
+{
+  "id": "summary-query",
+  "plan": "llm-fundamentals/tasks/00192-summary-query.md",
+  "plan_sha256": "bd7595a501335f7d658d37cea3629828d7ce921e3b1d0520f8bcba8865466f8a",
+  "setup": "Select four states or one page from attention to decoded F198 roots. Compare final crossed F200 recall with matched fixed, random, stale-query and oracle reads.",
+  "claim": "Can a frozen reader choose which old detail to reopen?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "identity",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3,
+      "reason": "Pinned controls and upstream artifacts."
+    },
+    {
+      "metric": "errors",
+      "group": "rows",
+      "op": "==",
+      "limit": 0,
+      "min_count": 128,
+      "reason": "Same prompts and crossings as F200."
+    },
+    {
+      "metric": "max",
+      "group": "suffix",
+      "op": "<=",
+      "limit": 1e-05,
+      "min_count": 128,
+      "reason": "Erase the candidate and all following input."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "selectors",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3,
+      "reason": "Separate rising, stale and tied signals."
+    },
+    {
+      "metric": "errors",
+      "group": "strict",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3,
+      "reason": "Raw 94, Ordered 0 and Oracle4 92 strict wins."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "max",
+      "group": "reference",
+      "op": "<=",
+      "limit": 1e-06,
+      "min_count": 3072,
+      "reason": "Reproduce all three F200 control score arrays."
+    },
+    {
+      "metric": "max",
+      "group": "attention",
+      "op": "<=",
+      "limit": 1e-05,
+      "min_count": 2,
+      "reason": "Check pre-answer attention against explicit causal FP64 rows."
+    }
+  ]
+}

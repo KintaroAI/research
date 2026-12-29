@@ -1,5 +1,20 @@
 [
   {
+    "id": "summary-query",
+    "track": "integration",
+    "title": "Can a frozen reader choose which old detail to reopen?",
+    "hypothesis": "will test whether attention on decoded roots can choose exact details to retrieve.",
+    "test": "Select four states or one page from attention to decoded F198 roots. Compare final crossed F200 recall with matched fixed, random, stale-query and oracle reads.",
+    "prerequisite": "Reproduce all three frozen path controls. Verify pre-answer independence, selector fixtures and causal attention.",
+    "stop": "Stop on failed admission, nonfinite results or eight minutes per command.",
+    "cost": "One frozen reader, 18 conditions, 128 stories, two access budgets.",
+    "evidence": [
+      "F195",
+      "F198",
+      "F200"
+    ]
+  },
+  {
     "id": "attention-idle",
     "track": "integration",
     "title": "Can a reader wait for idle time to preserve exceptional keys?",

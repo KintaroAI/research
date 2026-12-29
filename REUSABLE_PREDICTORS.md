@@ -12,6 +12,9 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+**[F204](llm-fundamentals/tasks/00192-summary-query.md) planned.** Try reopening
+old detail using only pre-answer attention over estimates.
+
 **[F203](llm-fundamentals/tasks/00191-attention-idle.md) in preparation.** Measure deferred maintenance on frozen queries.
 
 **December 29 · [Five-priority study](TREE_RESEARCH.md) through 00:47 UTC.**

@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-29)** · 204 experiments listed. [F00201](00201-branch-pilot/README.md). Five native readers qualified at 6k updates.
+**State (2026-12-29)** · 205 experiments listed. [F00201](00201-branch-pilot/README.md). Five native readers qualified at 6k updates.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -376,6 +376,7 @@ pip install torch numpy
 | [00201-branch-pilot](./00201-branch-pilot/) | Pilot passed | At 6k Key reached 1.249 validation bits at 1.68× Dense speed. TreeRandom got 1.313, Dense 1.821. |
 | [00202-branch-long](./00202-branch-long/) | Planned | Can a fast hierarchical reader remember earlier names? |
 | [00203-attention-idle](./00203-attention-idle/) | Planned | Can a reader wait for idle time to preserve exceptional keys? |
+| [00204-summary-query](./00204-summary-query/) | Planned | Can a frozen reader choose which old detail to reopen? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 
