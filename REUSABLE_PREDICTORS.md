@@ -13,15 +13,14 @@ do this without task names, announced switches or a human specifying how to divi
 ## Where to resume
 
 **December 29 · [Five-priority study](TREE_RESEARCH.md) through 00:47 UTC.**
-[F208](llm-fundamentals/00208-attention-menu/README.md) · Tuned cut head output error 3.52% and 3.38% versus Time8 at equal charged cost. Its lead over width alone was below 1%.
+[F209](llm-fundamentals/00209-attention-moments/README.md) · Two directions cut late error 3.05% and 3.10% against Time16. Even Time32 gave lower pooled error.
 
-Check transfer to the frozen reader and compare the cost of projected moments with extra time groups.
+Check whether F208 transfers to the frozen reader. Compare exact access in F210 while the F202 training continues.
 
 Open work, including checks in progress
 
-[F202](llm-fundamentals/00202-branch-long/README.md) · [F204](llm-fundamentals/00204-summary-query/README.md) · [F209](llm-fundamentals/00209-attention-moments/README.md)
-[F210](llm-fundamentals/00210-span-probe/README.md) · [F211](llm-fundamentals/00211-menu-transfer/README.md) · [F212](llm-fundamentals/00212-prompt-retry/README.md)
-[F213](llm-fundamentals/00213-branch-bridge/README.md)
+[F202](llm-fundamentals/00202-branch-long/README.md) · [F204](llm-fundamentals/00204-summary-query/README.md) · [F210](llm-fundamentals/00210-span-probe/README.md)
+[F211](llm-fundamentals/00211-menu-transfer/README.md) · [F212](llm-fundamentals/00212-prompt-retry/README.md) · [F213](llm-fundamentals/00213-branch-bridge/README.md)
 
 [Earlier search guide](/home/user/data/research/2026-12-29-search/index.html) · [Learned summaries](LEARNED_SUMMARIES.md)
 · [Budgeted attention](ATTENTION_BUDGETS.md) · [Replay](ATTENTION_REPLAY.md)

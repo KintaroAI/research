@@ -1783,3 +1783,8 @@ found no gain in pooled error from repeated widest-coordinate splits. Revisit if
 
 **29 December 2026.** [F208](llm-fundamentals/00208-attention-menu/README.md)
 found that width alone after beam search reduced replay error 2.90% and 2.80% at the Time8 allowance. Require a separate gain over this control before crediting additional cues.
+
+## Keep the larger time baseline for projected summaries
+
+**29 December 2026.** [F209](llm-fundamentals/00209-attention-moments/README.md)
+found that Moment2 beat Time16 but lost to Time32 and Time128. Charge both index maintenance and reading when adding covariance statistics.

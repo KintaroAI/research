@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-29) · F00208 · Redistributing time groups within each query lowered replay error on both starts. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-29) · F00209 · More time groups beat projected covariance at comparable work. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 
@@ -206,6 +206,8 @@ count direct errors for both sets of phrases. Stop before report edits.
 [F207](00207-attention-content/README.md) uses a balanced median split at each background merge with a chronological fallback.
 
 [F208](00208-attention-menu/README.md) reuses mean-key scores to pay for allocation. Keep width-only and key-only controls after the common beam.
+
+[F209](00209-attention-moments/README.md) uses projected key–value covariance and score variance to adjust each group for the current query.
 
 ## Build & Test Commands
 

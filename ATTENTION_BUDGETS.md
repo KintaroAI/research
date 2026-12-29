@@ -178,3 +178,14 @@ against Time8 at the same charged cost. Prioritizing by interval
 width after the common search already saved 2.90% and 2.80%.
 Keep width alone and key score alone as controls. The richer choice
 missed the 1% advantage required over each.
+
+### Can a group change its answer for a new query?
+
+[F209](llm-fundamentals/00209-attention-moments/README.md)
+stored projected key–value covariances inside 16 temporal groups.
+Two directions lowered late head error by 3.05% and 3.10% versus
+Time16. Even Time32 gave lower pooled error at slightly less peak
+memory. At comparable total arithmetic, Time128 kept error lower
+on both starts. Compare more groups before adding statistics to
+each one. Check P99 too. On the second start P95 improved against
+Time16 while the most extreme errors grew.

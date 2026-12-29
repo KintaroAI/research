@@ -1734,8 +1734,6 @@ All hierarchical readers learned faster early. No long-memory claim.
 
 [F204] will test whether attention on decoded roots can choose exact details to retrieve.
 
-[F209] will test a bounded covariance correction inside each temporal summary.
-
 [F210] will localize the need for exact blocks within four layers.
 
 [F211] will check if giving more detail to shorter intervals improves the frozen language reader.
@@ -1829,6 +1827,12 @@ Tuned lowered replay error 3.52% and 3.38% versus Time8 at equal
 charged cost. Width alone after the common beam saved 2.90% and
 2.80%. The richer rule missed the 1% advantage over each simpler
 control. Transfer to a full reader remains open.
+
+[F209] **Compare richer groups with more chronological means.**
+Two projected directions lowered late error by 3.05% and 3.10%
+against Time16. Even Time32 gave lower pooled error at slightly
+less peak storage. Time128 won at comparable total arithmetic.
+A lower P95 hid worse extreme errors on the second start.
 
 ### Local token mixing
 

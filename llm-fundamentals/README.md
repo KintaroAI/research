@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-29)** · 214 experiments listed. [F00208](00208-attention-menu/README.md). Redistributing time groups within each query lowered replay error on both starts.
+**State (2026-12-29)** · 214 experiments listed. [F00209](00209-attention-moments/README.md). More time groups beat projected covariance at comparable work.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -381,7 +381,7 @@ pip install torch numpy
 | [00206-attention-credit](./00206-attention-credit/) | Negative | Disagreement met the causal allowance but raised RMS by 3.24% and 3.29%. Even the limited oracle missed steady Time8 overall. |
 | [00207-attention-content](./00207-attention-content/) | Negative | Key grouping lowered the tail. Its late aggregate error rose 1.51% and 0.44% versus chronological means. |
 | [00208-attention-menu](./00208-attention-menu/) | Passed | Tuned cut head output error 3.52% and 3.38% versus Time8 at equal charged cost. Its lead over width alone was below 1%. |
-| [00209-attention-moments](./00209-attention-moments/) | Planned | Can a few moments recover what time averages miss? |
+| [00209-attention-moments](./00209-attention-moments/) | Negative | Two directions cut late error 3.05% and 3.10% against Time16. Even Time32 gave lower pooled error. |
 | [00210-span-probe](./00210-span-probe/) | Planned | Can one wide layer recover changed names? |
 | [00211-menu-transfer](./00211-menu-transfer/) | Planned | Can short intervals improve TinyStories prediction? |
 | [00212-prompt-retry](./00212-prompt-retry/) | Planned | Can exact reads rescue a requested detail after cheap history? |

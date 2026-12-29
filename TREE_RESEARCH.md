@@ -109,3 +109,5 @@ even if no query visits them. Charge work wherever it occurs.
 * [V488](visual-motor-agent/00488-cursor-flash/README.md) · Median selection kept 288/288 mazes with single-frame flashes versus raw 2. Both kept zero with paired flashes. [Viewer](/home/user/data/research/visual-motor-agent/exp_00488/comparison.html).
 
 * [F208](llm-fundamentals/00208-attention-menu/README.md) · Tuned cut head output error 3.52% and 3.38% versus Time8 at equal charged cost. Its lead over width alone was below 1%.
+
+* [F209](llm-fundamentals/00209-attention-moments/README.md) · Two directions cut late error 3.05% and 3.10% against Time16. Even Time32 gave lower pooled error.
