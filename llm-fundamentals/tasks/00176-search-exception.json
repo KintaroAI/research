@@ -1,0 +1,77 @@
+{
+  "id": "search-exception",
+  "plan": "llm-fundamentals/tasks/00176-search-exception.md",
+  "plan_sha256": "a9905d21c70983432cfabc1b5c73e00ad1f91612d34652274f1b36778e38e862",
+  "setup": "Keep one original token per summary group and average the rest. Compare Key and Value to random and equal-time splits.",
+  "claim": "Is one exception worth keeping outside an average?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "identity",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "F186 and F185 provenance."
+    },
+    {
+      "metric": "errors",
+      "group": "coverage",
+      "op": "==",
+      "limit": 0,
+      "min_count": 12,
+      "reason": "Disjoint original positions."
+    },
+    {
+      "metric": "max",
+      "group": "sum",
+      "op": "<=",
+      "limit": 0.0001,
+      "min_count": 12,
+      "reason": "Preserve count-weighted inputs."
+    }
+  ],
+  "control": [
+    {
+      "metric": "min",
+      "group": "edit",
+      "op": ">",
+      "limit": 0.0001,
+      "min_count": 6,
+      "reason": "Changed input."
+    },
+    {
+      "metric": "max",
+      "group": "equal",
+      "op": "<=",
+      "limit": 0.0001,
+      "min_count": 3,
+      "reason": "Identical keys permit exact compression."
+    },
+    {
+      "metric": "errors",
+      "group": "exception",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Recover a synthetic outlier."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "max",
+      "group": "reference",
+      "op": "<=",
+      "limit": 0.0001,
+      "min_count": 24,
+      "reason": "Independent FP64 weighting."
+    },
+    {
+      "metric": "max",
+      "group": "future",
+      "op": "<=",
+      "limit": 0.0001,
+      "min_count": 6,
+      "reason": "Unchanged earlier states."
+    }
+  ]
+}

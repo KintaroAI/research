@@ -12,6 +12,9 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+**[F188](llm-fundamentals/tasks/00176-search-exception.md) planned.** Keep a distinct
+token out of the average in each summary group and compare recall.
+
 **December 29 · [F187](llm-fundamentals/00187-search-suffix/README.md) complete.**
 Restoring the last 32 positions in all layers cleared the synthetic
 recall gate. At 1024 all groups passed. Confidence left errors.
