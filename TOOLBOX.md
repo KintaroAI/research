@@ -1644,7 +1644,10 @@ from no complete groups in F184 to all 96 on both probes. Delay two
 also solved one start. The input change damaged the pretrained
 language loss. Use these copies for the synthetic task only.
 
-[F186] will test access on distant swapped values with sparse prefixes and five final lookup choices.
+[F186] **Separate what the query sees from what the prefix retained.**
+Change just the last read in every layer. A fresh query helped both
+readers but neither passed. Literal markers solved one reader. Even
+full final attention recovered only 71/96 groups on the other.
 
 [F145] **separate finding a digit from choosing by order.** When two
 remote digits differed, Dense chose the first 582 times and the second

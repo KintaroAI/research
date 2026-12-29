@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-29) · F00185 · One-byte context qualified two dense controls. Test sparse access on those adapted weights. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-29) · F00186 · Fresh lookup helped both starts. Opening all final leaves solved just one. Locate the remaining prefix error. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 
@@ -155,6 +155,9 @@ Qualify the full reader before comparing sparse access. Check deterministic grap
 
 [F185](00185-search-shift/README.md) adds a fixed causal delay before positions. Use its restore factory,
 which includes the input hook, for qualified synthetic retrieval tests.
+
+[F186](00186-search-lookup/README.md) compares final reads against the same sparse history. Trace per-head
+access, paired answer changes and an exhaustive final question.
 
 ## Build & Test Commands
 

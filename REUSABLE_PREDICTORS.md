@@ -12,18 +12,14 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-**[F186](llm-fundamentals/tasks/00174-search-lookup.md) planned.** Test sparse prefixes and
-vary the final search on the F185 readers. No retraining.
+**December 29 · [F186](llm-fundamentals/00186-search-lookup/README.md) complete.**
+Fresh search helped. Full final attention restored only 71/96
+groups on one start. [Qualified readers](llm-fundamentals/00185-search-shift/README.md)
+· [Read budgets](ATTENTION_BUDGETS.md) · [Learned summaries](LEARNED_SUMMARIES.md).
 
-**December 29 · [F185](llm-fundamentals/00185-search-shift/README.md) complete.**
-Both one-byte readers solved every association on both probes.
-Delay two solved one start. Use the F185 restore factory.
-[Memory as a language](LEARNED_SUMMARIES.md) · [Read budgets](ATTENTION_BUDGETS.md)
-· [Offline replay](ATTENTION_REPLAY.md).
-
-**Next through 19:08 UTC.** Test the trained one-byte readers
-with sparse attention and vary the final lookup alone. Check
-known marker locations and recency. Keep F173 timing separate.
+**Next through 19:08 UTC.** Localize the deficit by expanding
+exact reads through the suffix. Try keeping exceptions to mean
+summaries. Preserve the separate F173 channel timing follow-up.
 
 [December 28 interactive guide](/home/user/data/research/2026-12-28/morning.html) · [All 90 reports, plans and demos](/home/user/data/research/2026-12-28/reports.html) · [Offline ZIP](/home/user/data/research/2026-12-28.zip)
 

@@ -190,6 +190,9 @@ resembles the event. This remains a proposal for video.
 * [F185](llm-fundamentals/00185-search-shift/README.md) gave
   each input half the preceding embedding. Both adapted readers
   solved every test question. A delay of two also worked once.
+* [F186](llm-fundamentals/00186-search-lookup/README.md) found
+  that rerouting at the question improved recall. Exact attention
+  on that row recovered all groups on one start and 71/96 on the other.
 
 ## Evaluation checklist
 

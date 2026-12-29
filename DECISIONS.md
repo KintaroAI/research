@@ -1661,3 +1661,10 @@ blaming remote access.
 passed the association gates in both one-byte runs. Delay two
 also passed on one start. Preserve the input hook and avoid
 generalizing these results to natural language.
+
+## Measure the limit of reopening the last read
+
+**29 December 2026.** [F186](llm-fundamentals/00186-search-lookup/README.md)
+showed that restoring the exact final query recovered all groups
+on one start and only 71/96 on another. Do not equate exactness on
+one fixed history with exactness through earlier layers.

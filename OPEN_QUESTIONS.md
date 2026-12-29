@@ -937,3 +937,11 @@ contribution and compare a delay of two.
 qualified two readers. A tile chosen before the question
 cannot react to it. Test one fresh final lookup while keeping
 earlier states fixed. Compare known record locations and Full.
+
+## How far back must a more expensive lookup begin?
+
+**29 December 2026.** [F186](llm-fundamentals/00186-search-lookup/README.md)
+missed 25 groups on each probe even after restoring final attention
+on one start. Increase the exact suffix from one byte to both
+question bytes, then longer spans. Compare earlier recomputation
+with access to exact leaf locations.
