@@ -157,6 +157,13 @@ def evidence(paths):
     prior=read(paths/'verified.json')
     assert prior['qualified'] and all(prior['stable'][arm+'-'+str(s)]
               for s in (1461,1462) for arm in ('Dense','Cross'))
+    # The primary gates stand independently of failures of optional controls.
+    # A comparison reader is usable only as a complete, healthy pair.
+    keep={arm for arm in {k.split('-')[0] for k in prior['fits']}
+          if all(f'{arm}-{s}' in prior['fits'] and prior['stable'][f'{arm}-{s}']
+                 for s in (1461,1462))}
+    prior['skipped']=[k for k in prior['fits'] if k.split('-')[0] not in keep]
+    prior['fits']={k:v for k,v in prior['fits'].items() if k not in prior['skipped']}
     return prior
 
 
@@ -268,7 +275,7 @@ def setup(out,paths):
     add('cache error','FP64',max(r['cache'] for r in runs.values()),len(runs))
     data=dict(**identities(paths),gpu=torch.cuda.get_device_name(),torch=torch.__version__,
               rows=rows,pilot=pilot,inputs=fingerprint(x.numpy()),selection=meta,
-              fits=runs,observations=obs)
+              fits=runs,observations=obs,skipped=prior['skipped'])
     print(meta,obs)
     write(out/'setup.json',data)
 

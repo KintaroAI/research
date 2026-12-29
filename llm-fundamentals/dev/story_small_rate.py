@@ -83,8 +83,16 @@ def setup(out,cache,old):
 def qualified(out):
     info=read(out/'setup.json')
     assert all(info[k]==v for k,v in identities().items())
-    assert len(info['observations'])==12
-    assert all(item['value']==0 for item in info['observations'][-3:])
+    spec=read(SPEC)
+    assert spec['plan_sha256']==digest(SPEC.with_suffix('.md'))
+    checks=spec['input']+spec['control']+spec['measurement']
+    obs={(o['group'],o['metric']):o for o in info['observations']}
+    assert len(info['observations'])==len(obs)==len(checks)
+    for rule in checks:
+        item=obs[rule['group'],rule['metric']]
+        assert item['count']>=rule['min_count']
+        v,limit=item['value'],rule['limit']
+        assert {'<':v<limit,'==':v==limit,'<=':v<=limit}[rule['op']],item
     return info
 
 

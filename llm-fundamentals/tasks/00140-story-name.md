@@ -106,3 +106,10 @@ absolute error at most 1e-7 on candidate logits. Verify one real far
 case per fit by direct attention in FP64. Include the entire target name
 in the score, starting at the logit of the preceding input byte.
 Run only after verified stable F149 primaries. Stop within 45 minutes.
+
+**Control eligibility · 07:32 UTC, before F154.** Require all four
+primary fits to pass stability. Include each optional reader only
+when both training starts finish and pass the same stability test.
+List omissions in the verified results. If Exact is unavailable,
+leave the deficit decision untested. An unrelated failed control
+cannot invalidate data from a healthy primary pair.

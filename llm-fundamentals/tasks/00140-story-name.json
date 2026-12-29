@@ -1,7 +1,7 @@
 {
   "id": "story-name",
   "plan": "llm-fundamentals/tasks/00140-story-name.md",
-  "plan_sha256": "571c0c45596e2bf6f43c088b9d2e002059e9e4ee4b60eda8ca13a0e8458c3d16",
+  "plan_sha256": "adaf89a9aff333be57a720b15b24985c7d4960b03ea1e3919732924fa451f5a1",
   "setup": "Verified F154 final checkpoints replace the unstable F149 fits. Same 2,048 bytes, data01, four groups of 128 plus a separate 32-case pilot. FP32 on 4090, FP64 for direct checks.",
   "claim": "Can the task detect reliance on an earlier name with no changed context outside that name?",
   "input": [

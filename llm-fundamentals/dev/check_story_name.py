@@ -274,7 +274,13 @@ def identities(info, paths):
             'unverified or changed training study')
     labels = set(prior['fits'])
     require(PRIMARY <= labels <= {f'{a}-{s}' for a in ARMS for s in SEEDS}
-            and all(prior['stable'][key] is True for key in labels), 'missing or unstable reader')
+            and all(prior['stable'][key] is True for key in PRIMARY), 'missing or unstable primary')
+    invalid={key for key in labels if not prior['stable'][key] or any(
+        key.split('-')[0]+'-'+s not in labels for s in SEEDS)}
+    omitted={k for k in labels if any(k.split('-')[0]==bad.split('-')[0] for bad in invalid)}
+    require(set(info['skipped'])==omitted, 'unexplained missing control or partial pair')
+    for key in omitted:
+        del prior['fits'][key]
     require(set(info['fits']) == PRIMARY, 'missing or extra pilot')
     require(info['spec_sha256'] == digest(SPEC), 'admission rules changed')
     spec = json.loads(SPEC.read_text())
@@ -419,7 +425,8 @@ def audit(out, paths, pilot_only):
     pilots = pilot_check(paths,prior,info,ids)
     failed = gates(info,spec,pilots)
     result = dict(setup=digest(out/'setup.json'),prior=info['prior'],selection=info['selection'],
-                  groups=GROUPS,rows=info['rows'],pilot=pilots,verifier=digest(Path(__file__)),
+                  groups=GROUPS,rows=info['rows'],pilot=pilots,skipped=info['skipped'],
+                  verifier=digest(Path(__file__)),
                   failed=failed)
     if not pilot_only:
         require(not failed, f'failed prerequisite {failed}')
