@@ -1732,7 +1732,10 @@ All hierarchical readers learned faster early. No long-memory claim.
 
 [F202] will compare matched long training, speed and paired remote name recall after erasure.
 
-[F204] will test whether attention on decoded roots can choose exact details to retrieve.
+[F204] **Change the selector before crediting a memory read.** A query on
+decoded roots chose four exact states for 16 strict wins versus 92
+with known locations. First-page access scored 87 versus query 40.
+Check early-position bias and count both stored and read bytes.
 
 [F210] **Locate the layer that needs direct access.** In two frozen readers,
 one wider fourth layer kept 92 and 90 medium name pairs versus Dense

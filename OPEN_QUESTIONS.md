@@ -1042,3 +1042,8 @@ kept most medium names through one wider fourth layer, but ordinary loss rose sh
 
 **29 December 2026.** [F212](llm-fundamentals/00212-prompt-retry/README.md)
 did well after learning the first byte from the supplied continuation. Test a strictly causal trigger with the same budget displaced and split the score by whether initials differ.
+
+## Can a more faithful index select the right stored states?
+
+**29 December 2026.** [F204](llm-fundamentals/00204-summary-query/README.md)
+recovered 16 of 128 pairs with predicted addresses, far below 92 with supplied ones. Give the same selector child messages or original states and isolate address quality.

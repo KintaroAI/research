@@ -12,22 +12,15 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-**[F217](llm-fundamentals/tasks/00205-prompt-shift.md) planned.** Shift both mentions together by 6144 bytes to test four requested reads after approximate storage.
-
-**[F216](llm-fundamentals/tasks/00204-prompt-auto.md) planned.** Test automatic, prefix-funded exact reads after observing a capital. Check paired completions by initial and ordinary text.
-
-**[F215](llm-fundamentals/tasks/00203-remote-votes.md) planned.** Determine what explains high loss after limiting the exact view.
-
-**[F214](llm-fundamentals/tasks/00202-bridge-long.md) planned.** Continue the single-layer comparison.
-
 **December 29 · [Five-priority study](TREE_RESEARCH.md) through 00:47 UTC.**
-[F211](llm-fundamentals/00211-menu-transfer/README.md) · Giving short intervals more detail in the first two layers lost to Time8. Transferred head-specific widths gained 0.0040 and 0.0067 bits per byte.
+[F204](llm-fundamentals/00204-summary-query/README.md) · Rise recovered 16/128 with four states. Opening the first 64 states gave 87 versus Rise 40 because 120 names were on page one.
 
-Check the F202 Dense controls and F204 archived-state retrieval. Prioritize F214 full training if the controls pass. Study why windowing raises text loss.
+Continue F202 on both cards. Qualify F214 and check F215–217 on the 4090. Compare selector inputs against the F204 controls on the 3090.
 
 Open work, including checks in progress
 
-[F202](llm-fundamentals/00202-branch-long/README.md) · [F204](llm-fundamentals/00204-summary-query/README.md)
+[F202](llm-fundamentals/00202-branch-long/README.md) · [F214](llm-fundamentals/00214-bridge-long/README.md) · [F215](llm-fundamentals/00215-remote-votes/README.md)
+[F216](llm-fundamentals/00216-prompt-auto/README.md) · [F217](llm-fundamentals/00217-prompt-shift/README.md)
 
 [Earlier search guide](/home/user/data/research/2026-12-29-search/index.html) · [Learned summaries](LEARNED_SUMMARIES.md)
 · [Budgeted attention](ATTENTION_BUDGETS.md) · [Replay](ATTENTION_REPLAY.md)

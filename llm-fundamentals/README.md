@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-29)** · 218 experiments listed. [F00211](00211-menu-transfer/README.md). Static and Tuned helped a little. The primary simple rule lost on both starts.
+**State (2026-12-29)** · 218 experiments listed. [F00204](00204-summary-query/README.md). The query recovered 16 strict pairs versus 92 with known locations.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -376,7 +376,7 @@ pip install torch numpy
 | [00201-branch-pilot](./00201-branch-pilot/) | Pilot passed | At 6k Key reached 1.249 validation bits at 1.68× Dense speed. TreeRandom got 1.313, Dense 1.821. |
 | [00202-branch-long](./00202-branch-long/) | Planned | Can a fast hierarchical reader remember earlier names? |
 | [00203-attention-idle](./00203-attention-idle/) | Negative | Idle refinement moved 33.75% of modeled foreground work at 1.72× peak bytes. Plain means won on late queries. |
-| [00204-summary-query](./00204-summary-query/) | Planned | Can a frozen reader choose which old detail to reopen? |
+| [00204-summary-query](./00204-summary-query/) | Negative | Rise recovered 16/128 with four states. Opening the first 64 states gave 87 versus Rise 40 because 120 names were on page one. |
 | [00205-exception-budget](./00205-exception-budget/) | Negative on text | QueryPool recovered all 64 distractor pairs versus fixed zero. Text gains were below 0.5% and Time16 won. |
 | [00206-attention-credit](./00206-attention-credit/) | Negative | Disagreement met the causal allowance but raised RMS by 3.24% and 3.29%. Even the limited oracle missed steady Time8 overall. |
 | [00207-attention-content](./00207-attention-content/) | Negative | Key grouping lowered the tail. Its late aggregate error rose 1.51% and 0.44% versus chronological means. |

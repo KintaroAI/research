@@ -325,3 +325,13 @@ and insert pauses. Compare fixed and event boundaries at the same
 average rate and count peak demand during bursts. Score **what**
 happens next separately from **when**. A useful L2 prediction might
 remain the same across speeds even when L0 must change every frame.
+
+### Can the prompt select the right four positions?
+
+[F204](llm-fundamentals/00204-summary-query/README.md) isolated the
+address problem. Before seeing the answer, rank old spans by an
+increase in the reader's attention. Four selected states restored
+16/128 strict pairs, versus 92 at known locations. At 64 states
+the first page gave 87 versus the query's 40. The first page
+contained 120 of 128 earlier names. Include both position controls
+and a test with a later source. The exact archive remains stored.
