@@ -12,6 +12,9 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+**[F183](llm-fundamentals/tasks/00171-attention-allocate.md) planned.** Can each token
+choose where its next reads will be spent?
+
 **December 29 · [F182](llm-fundamentals/00182-attention-budget/README.md) complete.**
 [Explore read budgets](/home/user/data/research/llm-fundamentals/exp_00182/001_budget/comparison.html).
 Full expansion recovered exact reads. At 64 of 248 leaves error

@@ -1,5 +1,19 @@
 [
   {
+    "id": "attention-allocate",
+    "track": "integration",
+    "title": "Which head should open more leaves?",
+    "hypothesis": "will allocate a fixed read budget between concurrent heads based on early evidence.",
+    "test": "Reallocate 64 exact remote leaves across four simultaneous heads using F182 partial reads.",
+    "prerequisite": "Check identities, fixed costs, toy oracle, withheld inputs and separate enumeration.",
+    "stop": "Stop at any invalid choice, admission failure or ten minutes.",
+    "cost": "CPU replay, 2 starts and 2 passages, 13 choices per layer and position.",
+    "evidence": [
+      "F178",
+      "F182"
+    ]
+  },
+  {
     "id": "compact-clock",
     "track": "integration",
     "title": "Can compact Dense beat Cycle in the same training time?",

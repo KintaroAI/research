@@ -1,0 +1,69 @@
+{
+  "id": "attention-allocate",
+  "plan": "llm-fundamentals/tasks/00171-attention-allocate.md",
+  "plan_sha256": "c85a4bc60b7da09952e7c32cdf84ba4a43626be2693ce12d02c3aebbcced7dbf",
+  "setup": "Reallocate 64 exact remote leaves across four simultaneous heads using F182 partial reads.",
+  "claim": "Which head should open more leaves?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "identities",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "All F182 inputs."
+    },
+    {
+      "metric": "errors",
+      "group": "cost",
+      "op": "==",
+      "limit": 0,
+      "min_count": 8192,
+      "reason": "Check nested accounting."
+    }
+  ],
+  "control": [
+    {
+      "metric": "min",
+      "group": "toy gain",
+      "op": ">",
+      "limit": 0.1,
+      "min_count": 1,
+      "reason": "Detect a known opportunity."
+    },
+    {
+      "metric": "errors",
+      "group": "toy oracle",
+      "op": "==",
+      "limit": 0,
+      "min_count": 1,
+      "reason": "Select the right head."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "max",
+      "group": "endpoint",
+      "op": "<=",
+      "limit": 1e-10,
+      "min_count": 8192,
+      "reason": "All rows match dense at full budget."
+    },
+    {
+      "metric": "errors",
+      "group": "causal",
+      "op": "==",
+      "limit": 0,
+      "min_count": 256,
+      "reason": "Censor unavailable values."
+    },
+    {
+      "metric": "errors",
+      "group": "enumeration",
+      "op": "==",
+      "limit": 0,
+      "min_count": 256,
+      "reason": "Separate allocation reference."
+    }
+  ]
+}
