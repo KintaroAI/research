@@ -127,9 +127,8 @@ vm-00148 (`latent_wm.py`), vm-00149 (`both_ways.py`), vm-00150 (`dream_cnn.py`),
 
 ## The machine and long jobs
 
-- **GPU availability.** As of 2026-12-24 the RTX 3090 is the only available GPU. Use
-  `CUDA_DEVICE_ORDER=PCI_BUS_ID CUDA_VISIBLE_DEVICES=0`. The RTX 4090 is offline. Some old Makefiles
-  default to `CARD=1`. Check the original hardware requirements before trying to reproduce an older run.
+- **GPU availability.** On 2026-12-29 both cards were back. With `CUDA_DEVICE_ORDER=PCI_BUS_ID` the
+  3090 was device 0 and the 4090 was device 1. Check actual availability and original hardware before each run.
 - **The owner runs llama.cpp (`llama-server`) on this machine.** Leave its processes and files alone. Look at the load
   and at `nvidia-smi` before any timing, and time a GPU change alone on its card. A cost of a tick is not one number:
   a PyTorch life alone on a card can be held back by one CPU core with the card mostly idle, so time it with the card

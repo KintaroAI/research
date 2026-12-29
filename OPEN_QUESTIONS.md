@@ -1010,3 +1010,7 @@ saw no paired advantage from means alone. Train matched time, random and key-bas
 
 **29 December 2026.** [F200](llm-fundamentals/00200-summary-history/README.md)
 found 92/128 strict successes when the first mention was known and zero with a random interval. Test adaptive retrieval with no privileged positions.
+
+## Can memory focus on rare events after lossless visual transport?
+
+**29 December 2026.** [V486](visual-motor-agent/00486-cursor-memory/README.md) lost every overlap in full paired vision on reversals. Try retaining lossless patches on identical histories and then compare memory allocation.

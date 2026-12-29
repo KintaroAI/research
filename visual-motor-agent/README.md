@@ -9,7 +9,12 @@ Plan: [`../visual_motor_learning_plan.md`](../visual_motor_learning_plan.md) · 
 [`ARCHITECTURE.md`](ARCHITECTURE.md) · The model as built: [`ARCHITECTURE_REVIEW.md`](ARCHITECTURE_REVIEW.md) ·
 How to work here: [`CLAUDE.md`](CLAUDE.md) · Options, tools and pitfalls by line of work: [`notes/`](notes/)
 
-## Current state (2026-12-27)
+## Current state (2026-12-29)
+
+[vm-00486](00486-cursor-memory/README.md) · Stopped at the input check.
+The full record lost the cursor whenever it reached the target and immediately
+moved away, missing 572/572 overlapping pairs per alignment. Keep these
+cases in the memory test and qualify a lossless patch control first.
 
 [vm-00485](00485-visual-range/README.md) · Complete. Failed precision checks on the rescaled observations. In diagnostics both devices chose Original on every cursor clip, losing all exact layouts.
 
@@ -1404,4 +1409,4 @@ takes up first, after the measures.
 | [00483](00483-slow-vision/README.md) | Can a slower visual learning rate protect existing forecasts? (task 00498). | Complete (2026-12-27, `exp/vm-00483`) | Neither rate met both goals. At 0.01× after 3,000 updates Discs forecasts fell from 55.91% to 11.38% and only 194 of 1,224 cursor clips reconstructed exactly. |
 | [00484](00484-visual-choice/README.md) | Can the last four frames choose compatible vision? (task 00499). | Complete (2026-12-27, `exp/vm-00484`) | Lower reconstruction error on four observed frames matched the labeled reference on 3,144 inputs. Brightness also separated these worlds. |
 | [00485](00485-visual-range/README.md) | Can reconstruction still select vision after rescaling to one range? (task 00500). | Complete (2026-12-27, `exp/vm-00485`) | Failed precision checks on the rescaled observations. In diagnostics both devices chose Original on every cursor clip, losing all exact layouts. |
-| [00486](00486-cursor-memory/README.md) | Can six slots retain the timing and order of rare changes? (task 00501). | Planned | Qualify current cursor histories through frozen paired vision, then compare how to allocate slots. |
+| [00486](00486-cursor-memory/README.md) | Can six slots retain the timing and order of rare changes? (task 00501). | Blocked | Full stored observations retained 580/1,152 legal movements and 0/572 overlap pairs per packing. No reduced-memory scores. |

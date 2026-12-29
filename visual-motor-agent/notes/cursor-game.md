@@ -438,3 +438,13 @@ Proposed, untested. Can a fast model explore imagined futures, even at the cost 
 4. **Learn through execution.** Choose a path, execute its next action in the live world and observe what happens. The chosen path influences the slow model through the actions actually taken, their observed consequences and rewards. Reconsider the remaining steps after each observation. Keep unexecuted branches and fast weight changes out of slow training, including indirect transfer through a moving average.
 
 For the cursor game, a fast model might imagine passing through the obstacle. A real collision should teach the slow model that the cursor stayed put. Compare predicted and realized success on chosen paths, then test the slow model alone with dreaming disabled to see what it retained. The [simulator-checked dream proposal](../00434-soft-ramp/README.md#proposed-follow-up--simulator-checked-dreams) offers a separate way to measure errors in imagined transitions.
+
+## vm-00486 · Require arrival and immediate departure
+
+[Report](../00486-cursor-memory/README.md). The earlier paired vision
+check still passes. In histories with a reversal immediately upon arrival,
+all 572 overlapping pairs per alignment failed through the full record.
+The other 580 legal moves, 1,152 wall pushes and 13,824 misses passed.
+Keep simulator labels and compare before compressing. The CPU preflight
+in `cursor_memory.py` and `cursor_memory_verify.py` replays both event
+orders on 288 mazes. `inspect_cursor_memory.py` reads the archived arrays.

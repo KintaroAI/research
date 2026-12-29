@@ -17,6 +17,8 @@ do this without task names, announced switches or a human specifying how to divi
 
 Monitor [F202](llm-fundamentals/tasks/00190-branch-long.md) with separate 4090 and 3090 starts. Test budgeted reads, delayed maintenance and qualified vision while the models fit.
 
+[V486](visual-motor-agent/00486-cursor-memory/README.md) stopped before comparing compression. On immediate reversal every overlap failed. Try exact patches with these same mazes.
+
 Open work, including checks in progress
 
 [F202](llm-fundamentals/00202-branch-long/README.md)

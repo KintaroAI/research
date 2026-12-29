@@ -1620,23 +1620,27 @@
     ],
     "inputs": "Known true frames, exact checkpoint and downstream readout. Include each temporal alignment, commands over old boards, results, repeated states and blocked moves.",
     "outputs": "Count complete command and board pairs, grouped by alignment, action and effect. Keep prediction quality separate.",
-    "evidence": "V450 preserved all 23,040 commands but zero shifted pairs. V451 restored all 1,440 first pairs per alignment on the same maze inputs after vision tuning.",
+    "evidence": "V450 preserved all 23,040 commands but zero shifted pairs. V451 restored all 1,440 first pairs per alignment on the same maze inputs after vision tuning. V486 retained all 580 non-overlap movements per packing through the full record.",
     "limits": "The lab checker uses open V450 counts for a fixed 288-maze probe. It compares each subgroup against a proposed 99% floor. A new distribution needs its own matched test.",
     "code": [
       "visual-motor-agent/dev/pairedvision.py:reconstruct",
       "visual-motor-agent/dev/pairedvision.py:compare",
       "visual-motor-agent/dev/pairedvision_verify.py:verify",
       "research_lab/vision.py:paired",
-      "research_lab/preflight.py:assess"
+      "research_lab/preflight.py:assess",
+      "visual-motor-agent/dev/cursor_memory.py",
+      "visual-motor-agent/dev/cursor_memory_verify.py",
+      "visual-motor-agent/dev/inspect_cursor_memory.py"
     ],
     "negative": {
       "V450": "The shifted result frame passed 1,440/1,440 but the cursor disappeared on the command frame.",
-      "V452": "With repaired vision, the Transformer got every imposed action right on just 27/288 mazes."
+      "V452": "With repaired vision, the Transformer got every imposed action right on just 27/288 mazes.",
+      "V486": "All 572 overlapping movement pairs failed per alignment on immediate reversal despite the earlier V451 control."
     },
     "related": {
       "context-dependent-command-adapter": "Verify that both positions preserve the same action before attributing a failure to its interpretation."
     },
-    "next": "Whenever format or checkpoint changes, pass the true frames first. Then test a competent predictor and an explicit shortcut through the same measurement path."
+    "next": "Before compression test rare events in their actual order, including immediate departures from the target. Verify prediction separately."
   },
   "overlapping-patch-messages": {
     "aliases": [

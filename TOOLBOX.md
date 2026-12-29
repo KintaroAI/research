@@ -2120,8 +2120,6 @@ and two competent visual pairs remains open.
 
 ### Spatial and temporal compression
 
-[V486] will compare time allocation on observed cursor events.
-
 Group nearby frames into grids to save memory. Check whether the smallest object survives spatial compression and
 whether a grid spans a sudden change.
 
@@ -2153,6 +2151,11 @@ all 1,440 first pairs in each [V451]. Every command survived even in the failing
 shifted pairs did. Before testing a predictor, [run the lab checks](LAB.md#the-cursor-example)
 on the actual representation. Include blocked moves and missed clicks separately. Even with the
 repaired codec, the predictor answered all five interventions on only 27/288 mazes [V452].
+
+Recheck the exact event sequence even if the codec and grouping are unchanged.
+On arrival followed by an immediate reverse [V486], the full record lost all
+572 overlapping pairs per alignment. Every other legal move, wall push and missed
+click passed. No reduced-memory method could be evaluated on that input path.
 
 ### Resolution sweep for pretrained video encoders
 

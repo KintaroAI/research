@@ -88,3 +88,5 @@ is separate from this study. Keep the current tests on fixed readouts.
 * [F200](llm-fundamentals/00200-summary-history/README.md) · Raw older states controlled 94/128 name pairs, Children 64, Ordered zero. Adding four known states gave 92 versus random zero.
 
 * [F201](llm-fundamentals/00201-branch-pilot/README.md) · At 6k Key reached 1.249 validation bits at 1.68× Dense speed. TreeRandom got 1.313, Dense 1.821.
+
+* [V486](visual-motor-agent/00486-cursor-memory/README.md) · The full paired vision path lost the cursor on all 572 overlap pairs per alignment when moving away without a click. Compression scores withheld.

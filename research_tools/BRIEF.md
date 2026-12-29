@@ -13,7 +13,7 @@ F = language, S = sorting, C = columns, V = visual motor. Each finding holds in 
 - **Predicting text with limited memory** Separate shared from unseen endings. More experts hurt retention on overlapping endings (F62).
 - **Memory and generalization tests** Check decision timing. Generated exams caught severe damage at 512 but missed all four useful i/o backups at 32 (F94 F98).
 - **Representing observations** Blank one sense beyond context. Meaningful words helped avoid poison compared with shuffled words (V70).
-- **Vision and compression** Round-trip true inputs at every alignment. Perfect commands hid zero intact shifted pairs. Test prediction separately (V450 V451 V452).
+- **Vision and compression** Round-trip each event and alignment. Even tuned vision missed every overlap on immediate reversal (V451 V486).
 - **Forecasting motion** Train short forecasts before feeding predictions back. Staging helped at frame 16 on Discs (V165).
 - **Time and hidden state** Vary cue delays. Remembering order across 64 frames did not protect the old rule (V266).
 - **Reward and replay targets** Compare against constant rate. Raising and lowering it after successful clicks both hurt (V424 V428).
