@@ -14,51 +14,33 @@ do this without task names, announced switches or a human specifying how to divi
 
 [December 28 interactive guide](/home/user/data/research/2026-12-28/morning.html) · [All 90 reports, plans and demos](/home/user/data/research/2026-12-28/reports.html) · [Offline ZIP](/home/user/data/research/2026-12-28.zip)
 
-**Text result.** [F143](llm-fundamentals/00143-crossed/README.md)
-used packed channel groups and pooled older blocks. It learned with 49%
-fewer parameters than Dense. At fixed width its work grows as T log T.
-Updates ran 2.90× as fast at 32,768 bytes but took 44% longer at
-8 × 2,048. Local alone scored slightly better on stories. In separate
-fits a repeated cue survived at 97.27–100%, falling to 12.5% without
-remote summaries. [Explore the crossover](/home/user/data/research/llm-fundamentals/exp_00143/001_crossed/comparison.html).
+[December 29 live guide](/home/user/data/research/2026-12-29/index.html)
 
-**Active through 06:01 CST on 29 December.** [F144](llm-fundamentals/00144-graph/README.md)
-validated CUDA graph replay. At 8 × 2,048 Cross took 8.99 ms and Dense
-7.79 ms. [F146](llm-fundamentals/00146-story-depth/README.md) lost accuracy
-after early gains on all four 100k fits. [F148](llm-fundamentals/00148-rate-check/README.md)
-confirmed the failure with and without graph replay. Both 0.0003
-controls reached about 0.84 bits/byte by 20k. [F149](llm-fundamentals/00149-story-rate/README.md)
-collapsed by 20k on Cross and 70k on Dense. [F154](llm-fundamentals/00154-story-small-rate/README.md)
-sustained Cross for 100k steps at 0.00012. Held loss 0.94129
-bits/byte, erasure cost 0.00097, poor continuity across sentences.
-Dense collapsed by 30k. [F152](llm-fundamentals/00152-story-name/README.md)
-verified the inputs. Dense failed the F154 prerequisite at 30k so
-F152 stopped before the pilot.
-[F158](llm-fundamentals/00158-normalized-name/README.md)
-verified 0/128 distant name pairs for both pooled readers. Dense
-got 52 and 63. See `./lab queue tree-landmarks` for a follow-up.
-[F147](llm-fundamentals/00147-typed-cue/README.md) got 60.5% and
-100% with 16 repeats. The first Dense replication missed single digits.
-[F150](llm-fundamentals/00150-thin-cue/README.md) got 1,536/1,536 with
-thinning on both starts. [F155](llm-fundamentals/00155-cue-order/README.md)
-matched answer counts. Only descending practice passed all starts
-before singletons. All 12 were perfect after 480 singleton updates.
-[F151](llm-fundamentals/00151-qk-scale/README.md) kept both readers
-learning for 20k with normalization. Dense 0.84477 and Cross 0.96283
-bits/byte. Updates cost 33–35% more. [F157](llm-fundamentals/tasks/00145-story-normalized-long.md)
-is training on the 3090 at 8,192 with normalized queries and keys.
-See `./lab status norm157` and `/tmp/loglm-4aJuAh/157/main.log`.
-Pair one was stable. Cross ran 1.42× as fast but finished 0.084
-bits per byte behind. Pair two started at 09:41 UTC. Run the
-independent checks on completion. Then [F160](llm-fundamentals/tasks/00148-summary-content.md)
-tests replacing older summaries with those from unrelated stories. F153 is deferred. [F156](llm-fundamentals/00156-story-normalized/README.md)
-kept all eight fits stable. Tree with full channels and pooled
-history led at 0.691 and 0.692 bits per byte. Cross finished
-0.074–0.088 behind Dense. Check `./lab status timing159` on GPU 1 for
-the benchmark of normalized update cost in [F159](llm-fundamentals/tasks/00147-normalized-cost.md).
-If F159 timings allow, run
-[F161](llm-fundamentals/tasks/00149-tree-long.md) before 11:49 UTC
-on the 4090. Keep quality and same-device timings separate. Keep the closed exam sealed.
+**Active until 06:01 CST on 29 December.** [F159](llm-fundamentals/00159-normalized-cost/README.md)
+found 1.50× training throughput for Tree at 8,192 bytes and a tie at
+2,048 on one 4090. Full channels with compressed history also led on
+short TinyStories loss in [F156](llm-fundamentals/00156-story-normalized/README.md).
+Both compressed readers failed all distant name pairs in
+[F158](llm-fundamentals/00158-normalized-name/README.md). See
+`./lab queue tree-landmarks` for the next memory test. Require
+a qualified full-attention control and timing before scaling.
+
+**In flight.** Check `./lab status norm157` for the 3090 Dense and
+Cross fits at 8,192 in [F157](llm-fundamentals/tasks/00145-story-normalized-long.md).
+Audit both starts, review samples blind, then check the
+[F160](llm-fundamentals/tasks/00148-summary-content.md) summary swaps.
+[F161](llm-fundamentals/tasks/00149-tree-long.md) started on the 4090
+at 11:08 UTC. See `./lab status tree161` and
+`/tmp/loglm-4aJuAh/161/main.log`. The second fit needs a 10% time
+reserve before 11:49 UTC. Compare quality across matched data and use
+F159 for speed. Keep the closed exam sealed.
+
+**Methods.** [F151](llm-fundamentals/00151-qk-scale/README.md)
+normalized queries and keys after several late collapses. All eight
+normalized F156 fits stayed healthy through 100k. Plain F153 is
+deferred. [F155](llm-fundamentals/00155-cue-order/README.md) found
+that reducing repetitions of a distant cue helped early, then
+all 12 runs were perfect after 480 single-copy updates.
 
 **Image result.** [C116](column/00116-recursive-reuse/README.md)
 combined two frozen visual comparisons. Both starts solved all held

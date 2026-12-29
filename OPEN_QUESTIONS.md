@@ -725,3 +725,9 @@ fully mixed control retain quality at the same number of parameters?
 saw both pooled readers drop from perfect nearby controls to zero
 distant pairs. Can a bounded number of exact tokens per range restore
 the signal without a quadratic search?
+
+## Can we keep the update advantage in generation?
+
+**29 December 2026.** [F159](llm-fundamentals/00159-normalized-cost/README.md)
+found 1.50× the training throughput from pooling at 8k. How much
+of that survives incremental cache maintenance and sampling?

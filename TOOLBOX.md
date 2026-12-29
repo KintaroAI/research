@@ -1470,7 +1470,10 @@ one masked model review. Quality at predicting bytes is a limited
 proxy for story consistency.
 [Read and compare the models](/home/user/data/research/llm-fundamentals/exp_00156/001_stories/comparison.html). [F157] takes priority over the planned plain
 [F153] 8,192-byte trial after two unstable plain schedules.
-[F159] will measure the time saved by grouping channels and pooling history separately.
+[F159] separated the costs on one 4090. Pooling with full channels
+ran 1.00×, 1.50×, 1.99× and 2.66× as fast as Dense at 2k, 8k, 16k
+and 32k respectively. Grouping channels increased time with both
+types of attention. Measure the whole update including optimizer.
 [F160] will test whether removing old summaries hurts more than replacing them with unrelated content.
 [F161] will train Tree at 8,192 if measured cost leaves time for a complete comparison.
 

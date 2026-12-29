@@ -1441,3 +1441,11 @@ Keep the poor continuity of both sampled primaries visible.
 found strong original-name accuracy and chance balanced accuracy
 in the same models. Test paired alternatives and strengthen the
 positive control before making claims about memory.
+
+## Separate history compression from channel grouping
+
+**29 December 2026.** [F159](llm-fundamentals/00159-normalized-cost/README.md)
+found 1.50× the throughput from pooling at 8k. Grouping projections
+slowed this configuration. Measure full channels with pooled history
+at equal exposure in F161 and reserve the separate F159 timings for
+speed comparisons.

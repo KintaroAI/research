@@ -45,21 +45,6 @@
     ]
   },
   {
-    "id": "normalized-cost",
-    "track": "integration",
-    "title": "Does pooling alone retain the normalized speed gain?",
-    "hypothesis": "Tree retains at least 1.25 times Dense throughput at 8,192 with full channels and pooled history.",
-    "test": "Time Dense, Exact, Tree and Cross over four paired rounds with F156 normalized CUDA graphs on one 4090.",
-    "prerequisite": "Requalify each normalized graph against eager updates, including F156 initialization, timing and attention bounds.",
-    "stop": "No timing if any prerequisite fails. Do not infer quality or decoding speed from synthetic update times.",
-    "cost": "4090 after F158, under ten minutes excluding topic tests",
-    "evidence": [
-      "F144",
-      "F156",
-      "F157"
-    ]
-  },
-  {
     "id": "selector-recurrence",
     "track": "integration",
     "title": "Can visual mappings recur under noisy feedback?",
