@@ -10,9 +10,10 @@ export CUDA_VISIBLE_DEVICES ?= 1
 export OPENBLAS_NUM_THREADS := 1
 export OMP_NUM_THREADS := 2
 export MKL_NUM_THREADS := 2
-.PHONY: test corpus preflight run verify samples page
+.PHONY: test corpus preflight run verify samples page figures
 test:
 	CUDA_VISIBLE_DEVICES="" $(PYTHON) -B ../dev/test_channel_clock.py
+	CUDA_VISIBLE_DEVICES="" $(PYTHON) -B ../dev/test_channel_samples.py
 	CUDA_VISIBLE_DEVICES="" $(PYTHON) -B ../dev/test_check_channel_clock.py
 	CUDA_VISIBLE_DEVICES="" $(PYTHON) -B ../dev/test_show_channel_clock.py
 corpus:
@@ -27,3 +28,5 @@ samples:
 	$(PYTHON) -Bu ../dev/channel_clock_samples.py "$(OUT)" "$(F166)"
 page:
 	$(PYTHON) -Bu ../dev/show_channel_clock.py "$(OUT)" "$(F166)"
+figures:
+	$(PYTHON) -Bu ../dev/show_channel_clock.py "$(OUT)" "$(F166)" --png
