@@ -1,31 +1,34 @@
 [
   {
+    "id": "tree-recall",
+    "track": "main",
+    "title": "Does the 8k Tree use a changed name in a real story?",
+    "hypothesis": "Next-byte quality can improve with little distant recall. Check the two 8k starts before changing the memory.",
+    "test": "Freeze F161 Tree and F157 Dense. Reuse the F158 paired prefixes, score both complete name variants at the native 8k capacity and include erasure. Use 256–511 bytes as the primary gap and show the 640+ results separately.",
+    "prerequisite": "Validate F151 hooks, causal padding, candidate score direction and recovered final weights. Require nearby positive controls and a competent full reader on the primary group. Fix thresholds before scoring.",
+    "stop": "Stop if edits leak the answer or the full reader fails its primary control. Distinguish prefix length from actual distance. Repeated open stories cannot validate general recall.",
+    "cost": "Frozen predictions on the existing open pairs",
+    "evidence": [
+      "F161",
+      "F158",
+      "F157",
+      "F162"
+    ]
+  },
+  {
     "id": "tree-landmarks",
     "track": "main",
     "title": "Can a few exact past positions restore names in a pooled reader?",
     "hypothesis": "Keeping exact key and value pairs from each older range allows names to influence the next mention without losing the training advantage.",
-    "test": "Compare Tree with a fixed number of exact positions per older range against random positions at the same budget. Test one distinguishing name among ordinary words.",
+    "test": "Keep the F161 pooled path. Train with extra exact keys and values selected by capital priority versus an equal count of random keys and the original Tree. Check paired names, ordinary loss and time per update.",
     "prerequisite": "Full attention must demonstrate robust paired recall. Check causal selection and scoring before training. Measure scaling of search and retrieval.",
     "stop": "Report any loss in speed or likelihood. Stop if selection is quadratic or a matched random control does as well.",
     "cost": "Start on a small open copying task",
     "evidence": [
+      "F162",
+      "F164",
+      "F161",
       "F158",
-      "F156",
-      "F155"
-    ]
-  },
-  {
-    "id": "tree-long",
-    "track": "main",
-    "title": "Can full channel mixing preserve long-context training quality?",
-    "hypothesis": "Tree at native length 8192 retains the F156 quality improvement over Cross and approaches Dense.",
-    "test": "Fresh normalized Tree on the F157 data, 100k updates on the 4090, matched draw and seed comparisons to the verified 3090 reference.",
-    "prerequisite": "F156 Tree trained successfully. Requalify F157 native ordering, normalized graph, direct attention and actual 4090 cost.",
-    "stop": "No unfinished or unhealthy fit supports the claim. Avoid speed claims across devices or generalization from one start.",
-    "cost": "4090 after F159, check time before each complete fit",
-    "evidence": [
-      "F156",
-      "F157",
       "F159"
     ]
   },

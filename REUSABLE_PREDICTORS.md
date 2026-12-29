@@ -14,46 +14,39 @@ do this without task names, announced switches or a human specifying how to divi
 
 [December 28 interactive guide](/home/user/data/research/2026-12-28/morning.html) · [All 90 reports, plans and demos](/home/user/data/research/2026-12-28/reports.html) · [Offline ZIP](/home/user/data/research/2026-12-28.zip)
 
-[December 29 live guide](/home/user/data/research/2026-12-29/index.html)
+[December 29 results and curves](/home/user/data/research/2026-12-29/index.html) · [Offline ZIP](/home/user/data/research/2026-12-29.zip) · [All 96 story continuations](/home/user/data/research/llm-fundamentals/exp_00161/001_stories/tree.html)
 
-**Active until 06:01 CST on 29 December.** [F159](llm-fundamentals/00159-normalized-cost/README.md)
-found 1.50× training throughput for Tree at 8,192 bytes and a tie at
-2,048 on one 4090. Full channels with compressed history also led on
-short TinyStories loss in [F156](llm-fundamentals/00156-story-normalized/README.md).
-Both compressed readers failed all distant name pairs in
-[F158](llm-fundamentals/00158-normalized-name/README.md). See
-`./lab queue tree-landmarks` for the next memory test. Require
-a qualified full-attention control and timing before scaling.
+**December 29 batch finished.** [F161](llm-fundamentals/00161-tree-long/README.md)
+trained two 3.22M-parameter Tree models for 100k updates at 8,192 bytes.
+Full projections and pooled history beat Dense by 0.05717 and 0.05059
+bits/byte. [F159](llm-fundamentals/00159-normalized-cost/README.md) found
+1.50× throughput on one 4090 at 8k and a tie at 2k. Use that benchmark
+for speed because the long fits used different GPUs. Keep
+[F151 normalization](llm-fundamentals/00151-qk-scale/README.md)
+and the [F157 readout audit](llm-fundamentals/00157-story-normalized-long/README.md).
+The plain F153 comparison was deferred. No jobs remain in this batch.
 
-[F157](llm-fundamentals/00157-story-normalized-long/README.md) found
-1.42× Cross throughput on a 3090 at 8,192. Only one start met
-the final quality threshold. Use the new FP64 audit.
+**Next, measure memory separately.** Run `./lab queue tree-recall`.
+Compare the frozen F161 Tree and F157 Dense starts with the exact
+[F158](llm-fundamentals/00158-normalized-name/README.md) name changes
+at native 8k capacity. Requalify the full reader at 256–511 bytes
+before interpreting the result. Keep 640+ descriptive and the closed
+exam sealed. [F156](llm-fundamentals/00156-story-normalized/README.md)
+Tree led on 2k loss yet scored 0/128 far pairs on each start. The
+8k Tree lost under 0.0007 bits/byte when its summaries were erased
+and still beat Dense in all 128 blocks. Neither 8k reader produced
+a consistent story in a masked review of 16 samples per reader.
 
-[F160](llm-fundamentals/00160-summary-content/README.md) recovered
-76–91% of the 8k Cross erasure penalty with unrelated summaries.
-
-**In flight.** [F161](llm-fundamentals/tasks/00149-tree-long.md)
-first Tree fit finished at 0.70786 bits/byte, pending audit. Second
-reached 96k at 11:46 UTC. Check `./lab status tree161` and
-`/tmp/loglm-4aJuAh/161/main.log`. Compare quality across matched
-data and use F159 for speed. Keep the closed exam sealed.
-
-[F162](llm-fundamentals/00162-name-landmarks/README.md) retained 106
-and 112 of 128 name pairs on frozen Dense at 256–511 bytes with
-priority for capitals. Random got 1 and 9. General loss went up by
-0.41 and 1.22 bits per byte. [F163](llm-fundamentals/00163-prefix-keys/README.md)
-could not fix ordinary loss with four initial positions. Those
-positions contained the answer in 63/128 far cases.
-[F164](llm-fundamentals/00164-sparse-layers/README.md) needed
-at least three full layers to stay within budget in frozen Dense.
-Test training Tree with exact keys alongside summaries next.
-
-**Methods.** [F151](llm-fundamentals/00151-qk-scale/README.md)
-normalized queries and keys after several late collapses. All eight
-normalized F156 fits stayed healthy through 100k. Plain F153 is
-deferred. [F155](llm-fundamentals/00155-cue-order/README.md) found
-that reducing repetitions of a distant cue helped early, then
-all 12 runs were perfect after 480 single-copy updates.
+**Then test exact keys alongside pooled history.** See
+`./lab queue tree-landmarks`. [F162](llm-fundamentals/00162-name-landmarks/README.md)
+kept 106 and 112 medium pairs with exact positions around capitals
+versus 1 and 9 for random priority. Ordinary validation loss rose
+sharply. [F163](llm-fundamentals/00163-prefix-keys/README.md) found
+that some reserved positions contained the answer. [F164](llm-fundamentals/00164-sparse-layers/README.md)
+needed three full layers to protect ordinary prediction in frozen Dense.
+Train with the new rule and time complete updates. Test unrelated
+summaries as well as zeros as in [F160](llm-fundamentals/00160-summary-content/README.md).
+For cue training, see [F155](llm-fundamentals/00155-cue-order/README.md).
 
 **Image result.** [C116](column/00116-recursive-reuse/README.md)
 combined two frozen visual comparisons. Both starts solved all held

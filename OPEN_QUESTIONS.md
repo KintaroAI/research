@@ -766,3 +766,13 @@ without changing the gap. Control for the extra context and block offset.
 needed three full layers to preserve ordinary loss in the frozen model.
 Can Tree learn to read a few extra exact keys alongside its summaries
 at a fixed per-range budget? Check both random and targeted keys.
+
+## How much can local training explain?
+
+**29 December 2026.** [F161](llm-fundamentals/00161-tree-long/README.md)
+still led Dense in every held block when the older summaries were
+zeroed. First apply the paired name test to the 8k starts. Next
+compare a trained local-only reader with fixed empty slots against
+Tree at equal exposure. Exchange summaries between unrelated stories
+at matching positions. Stacked local layers can still propagate
+information across several blocks.

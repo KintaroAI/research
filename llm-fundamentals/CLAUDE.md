@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-29) · F00164 · Both frozen readers needed at least three full layers to preserve ordinary validation loss under capital priority. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-29) · F00161 · At 8k, Tree beat full attention on byte loss on both starts. F159 measured 1.50× training throughput on one 4090. Long-range recall remains open. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 
@@ -81,6 +81,11 @@ Do not include keys that contain the answer as a neutral control.
 [F164](00164-sparse-layers/README.md) checks all layer subsets on frozen Dense.
 Read patterns from input to output. Treat the ordinary loss threshold
 as a separate requirement from the name count. Any F stays quadratic.
+
+[F161](00161-tree-long/README.md) closes the 8k comparison.
+Use `make readback` there to check the saved states and compare all
+128 blocks without a GPU. Keep F151 normalization on for inference.
+Use F159 for timing and F158 for the separate 2k name intervention.
 
 ## Build & Test Commands
 

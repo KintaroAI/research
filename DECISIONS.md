@@ -1487,3 +1487,13 @@ split. Keep the latter descriptive.
 retained the medium name count under every layer pattern, including
 those with severe validation damage. Require training with the new
 visibility rule before making claims about sparse architecture limits.
+
+## Keep full projections in the next efficient text model
+
+**29 December 2026.** [F161](llm-fundamentals/00161-tree-long/README.md)
+led Dense on both 8k starts. [F159](llm-fundamentals/00159-normalized-cost/README.md)
+isolated the speed advantage of pooled history. Grouping channels
+was slower and reduced accuracy in the present implementation.
+Keep full channels for the next recall test. Revisit grouping if a
+different implementation wins full-update timing without losing
+quality. A byte loss lead alone does not qualify a memory mechanism.

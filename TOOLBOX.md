@@ -1484,7 +1484,15 @@ same offsets. At 8k the wrong story cost 0.002514 and 0.000031
 bits/byte versus 0.010359 and 0.000352 for zeros. Neither start
 showed a matching effect above 0.005. A nonempty unrelated slot
 can recover most of the erasure loss. Use both controls.
-[F161] will train Tree at 8,192 if measured cost leaves time for a complete comparison.
+[F161] Tree led Dense at 8,192 by 0.05717 and 0.05059 bits per
+byte. Both had 3.22M parameters, the same initial weights per start
+and 1.6384 billion target bytes. All 128 held blocks favored Tree on
+each start, even with older summaries zeroed. Erasing them cost
+0.00034 and 0.00063. Tree trained on a 4090, Dense on a 3090.
+Use [F159] for the same-device timing. In the masked 8k review
+7/16 Tree and 2/16 Dense samples were fluent. Neither reader kept
+a consistent story in any sample. The paired-name result in [F158]
+is from the 2k models. [Read every continuation](/home/user/data/research/llm-fundamentals/exp_00161/001_stories/tree.html).
 [F162] kept 16 exact positions per older range. Giving capitals and
 their next three bytes priority recovered 106 and 112 of 128
 paired names at 256–511 bytes in frozen Dense. Random got 1 and 9,

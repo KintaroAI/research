@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-29)** · 165 experiments listed. [F00164](00164-sparse-layers/README.md). Both frozen readers needed at least three full layers to preserve ordinary validation loss under capital priority.
+**State (2026-12-29)** · 165 experiments listed. [F00161](00161-tree-long/README.md). At 8k, Tree beat full attention on byte loss on both starts. F159 measured 1.50× training throughput on one 4090. Long-range recall remains open.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -333,7 +333,7 @@ pip install torch numpy
 | [00158-normalized-name](./00158-normalized-name/) | Negative | At 640+ intervening bytes, Tree and Cross followed both names in 0/128 on each start. Dense scored 52 and 63, Exact 41 and 44. Neither full reader reached the 64-case threshold. |
 | [00159-normalized-cost](./00159-normalized-cost/) | Complete | In four matched 4090 rounds Tree ran 1.501–1.504× as fast as Dense at 8,192. Halving parameters by grouping channels slowed both readers. |
 | [00160-summary-content](./00160-summary-content/) | Inconclusive | Substituting another passage recovered 76% and 91% of the 8k Cross erasure cost. Both matching penalties fell below 0.005 bits per byte. |
-| [00161-tree-long](./00161-tree-long/) | Planned | Train full channel projections with pooled history at 8,192 bytes after the F156 control won twice. |
+| [00161-tree-long](./00161-tree-long/) | Complete | At 8k, full channels with pooled history beat Dense by 0.05717 and 0.05059 bits/byte. Erasure cost under 0.0007 on both starts. A masked review rated 0/16 samples from each 8k model consistent. |
 | [00162-name-landmarks](./00162-name-landmarks/) | Complete | In frozen Dense with 16 exact keys per older range, Capitals got 106 and 112 of 128 name pairs at 256–511 bytes. Random got 1 and 9. Ordinary loss worsened by 0.41 and 1.22 bits per byte. |
 | [00163-prefix-keys](./00163-prefix-keys/) | Negative | Four initial keys barely changed the validation deficit on frozen Dense. Primary paired names still beat random priority by 65.6 and 62.5 points. All far gains over Capitals involved names in the first four bytes. |
 | [00164-sparse-layers](./00164-sparse-layers/) | Negative | All 16 patterns kept at least 94% of the medium name count. Only restricting layer two or three alone kept the increase in validation loss within 0.05 bits per byte on both starts. |
