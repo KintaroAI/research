@@ -916,3 +916,10 @@ base the next budget decision only on information already read.
 reduced average error with each budget increase, but individual
 queries could regress. Compare online signals with a constant split
 and the best fixed allocation on a separate passage.
+
+## Does a learned distant fact survive approximate lookup?
+
+**29 December 2026.** [F183](llm-fundamentals/00183-attention-allocate/README.md)
+measured a head-output proxy. Establish a full reader that can
+answer paired questions about two remote records, then test whether
+the search finds the requested value and whether the reader uses it.

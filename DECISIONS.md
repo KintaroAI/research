@@ -1640,3 +1640,10 @@ length before replacing the reader.
 recovered dense attention by keeping all underlying keys and
 values. Replacing leaves permanently requires a separate storage
 test, especially for [rare visual changes](LONG_CONTEXT.md#still-scenes-and-rare-changes).
+
+## Keep a strong fixed allocation in budget tests
+
+**29 December 2026.** [F183](llm-fundamentals/00183-attention-allocate/README.md)
+did not justify adaptive splitting of a fixed budget across
+four heads. Keep varying the total effort by question open as
+a [different decision](ATTENTION_BUDGETS.md).

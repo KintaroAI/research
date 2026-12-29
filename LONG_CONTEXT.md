@@ -92,6 +92,8 @@ than an end-to-end model speedup.
 
 ## Still scenes and rare changes
 
+[Design note on expanding a search and merging repeated leaves](ATTENTION_BUDGETS.md)
+
 **Research idea from the user, 29 December 2026.** Imagine staring
 at a white ceiling for a minute. The patch tokens may be nearly
 constant. A single moving spot could be the most important part
@@ -173,6 +175,9 @@ resembles the event. This remains a proposal for video.
   [progressive search](ATTENTION_REPLAY.md#increase-a-querys-budget).
   All leaves reproduced dense. At 16 leaves the gain over shuffled
   addresses was below target. [Try different budgets](/home/user/data/research/llm-fundamentals/exp_00182/001_budget/comparison.html).
+* [F183](llm-fundamentals/00183-attention-allocate/README.md)
+  allocated a fixed total across four heads. Early signals gave
+  only small gains. [Open design questions](ATTENTION_BUDGETS.md).
 
 ## Evaluation checklist
 

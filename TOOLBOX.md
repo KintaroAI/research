@@ -1632,8 +1632,6 @@ Full even after a 16-fold improvement over the unshared reader.
 1.97 times Full at 8K and added 0.067 bits/byte. Time32 missed
 both gates. Check memory and cached decoding separately.
 
-[F183] will allocate a fixed read budget between concurrent heads based on early evidence.
-
 [F145] **separate finding a digit from choosing by order.** When two
 remote digits differed, Dense chose the first 582 times and the second
 583 times in 1,344 conflicts. Both Dense pilots missed the 90% gate.
@@ -1685,6 +1683,12 @@ recorded 8K histories, 64 of 248 remote leaves brought output
 error below 10% and full expansion matched dense. Individual reads
 could get worse. At 16 leaves selection beat a permutation by
 only 5.5–6.9%. [Run the example](ATTENTION_REPLAY.md#increase-a-querys-budget).
+
+[F183] **Check how much perfect allocation could buy.** With 64 remote
+leaves for four heads, choosing 8, 16 or 32 per head from partial
+reads saved 0.70% and 2.34% of output error versus equal shares.
+A fixed validation split won on the second start. Perfect choices
+could save only 3.96% and 6.54%. See [design notes](ATTENTION_BUDGETS.md).
 
 ### Local token mixing
 

@@ -142,6 +142,8 @@ the original captures when experimenting.
 
 ## Increase a query's budget
 
+[Design proposals and evidence](ATTENTION_BUDGETS.md) · [Rare changes in video](LONG_CONTEXT.md#still-scenes-and-rare-changes)
+
 [Explore one query interactively](/home/user/data/research/llm-fundamentals/exp_00182/001_budget/comparison.html)
 or reuse the [F182 selector](llm-fundamentals/dev/attention_progressive.py)
 with `--plugin llm-fundamentals/dev/attention_progressive.py --beam 16`.

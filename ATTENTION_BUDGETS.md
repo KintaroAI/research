@@ -1,0 +1,113 @@
+# Attention that can spend more time looking
+
+**Design note · 29 December 2026** · [Research plan](REUSABLE_PREDICTORS.md#where-to-resume) · [Long-context approaches](LONG_CONTEXT.md) · [Run an offline test](ATTENTION_REPLAY.md)
+
+The user's proposal is to give a predictor two choices. **How
+closely should I inspect the past for this question? How much of
+the past needs to remain distinct?** A hard question may deserve a
+longer search. A minute spent looking at a white ceiling may need
+very little storage. A fly crossing the ceiling could be the only
+detail the next question asks about.
+
+Keep those choices independent. A cheap read today can leave a
+complete record for tomorrow. Deleting the record changes what a
+future question can ever recover.
+
+## 1. Expand one query until the answer is good enough
+
+1. Protect the local causal window. Cover the entire older prefix
+   with non-overlapping tree nodes. A node stores a mean key, a mean
+   value and the number of entries it represents.
+2. Have the new query select promising branches. Replace a parent
+   by its children when opened. Retain the siblings and every
+   previously opened leaf. Never count a parent and its children
+   together.
+3. At any stopping point, each region still contributes to the
+   softmax. A group of size `n` has score
+   `dot(q, mean_key) / sqrt(d) + log(n)` and votes with its mean
+   value. Keep the current query even when the route is reused.
+4. Return the provisional result or spend another unit of effort.
+   A caller can explicitly request more work. An automatic policy
+   could look for a changing output, disagreement across branches,
+   substantial remaining mass or a query unlike the last one.
+5. If the original keys and values are retained, eventually all
+   entries can be read exactly. For one fixed query and prefix
+   this recovers dense attention. Earlier approximate layers may
+   already have produced different queries, keys and values.
+   Recovering a full model prediction may require recomputing
+   the earlier states too.
+
+An implementation can retain the running numerator and denominator
+of the weighted average. Remove the old group's contribution and
+add its children with a common, numerically stable scale. Recompute
+periodically to control cancellation. This incremental normalization
+is a proposal. Our first software reuses selection work and scores
+the current partition afresh.
+
+**A possible failure.** A key aligned almost perfectly with the new
+query can be hidden in a large group with an unremarkable average.
+A stable answer at two successive budgets may still be wrong.
+Try estimating a bound on the best hidden score or reserving a small
+part of the budget for sampling overlooked branches. Include a
+forced full pass to measure how often a stopping rule misses an
+important correction.
+
+## 2. Merge uneventful history and keep the unusual parts
+
+[The white-ceiling experiment](LONG_CONTEXT.md#still-scenes-and-rare-changes)
+specifies the video tests. A few implementation choices are worth
+keeping separate.
+
+| Candidate | What stays available | What could go wrong |
+|---|---|---|
+| Prune a quiet subtree | A mean, count, interval and dispersion bound | A single bright pixel can disappear in an average |
+| Keep exceptions | A representative plus distinct leaves and their timestamps | Accumulated small changes can look like stillness |
+| Share similar leaves across branches | A common payload and a separate occurrence list | Positions, order, recency or multiplicity can be lost |
+| Keep an archive | Summaries nearby and exact leaves retrievable on demand | Moving data can cost more than computing with it |
+
+Do the first test with known keys and values, including a repeated
+key with different values. If all visible effective keys and biases
+agree, the count-weighted mean gives the exact vote for any query.
+For nearby keys the error depends on the query. In video, check
+the representation after the encoder and positional processing.
+Similar-looking patches may play very different roles.
+
+Then show noisy stillness, a single-frame event, a slow change and
+a recurring event. Ask for location, order and count after a delay.
+First prove that the full reader and the visual encoder preserved
+the event. Measure false positives on a completely blank scene.
+Charge the tree, references, counts, timestamps and exception list
+against storage. Record bytes transferred and time separately.
+
+## 3. An inexpensive way to try algorithms
+
+Capture a pretrained reader's queries, keys, values and native head
+outputs once. A saved full matrix supplies ground truth for known
+positions. A new query still needs the keys, and predicting its
+result requires the values. A genuinely new piece of text also
+needs a source for its query and prefix states.
+
+The [NumPy replay guide](ATTENTION_REPLAY.md#increase-a-querys-budget)
+and [interactive example](/home/user/data/research/llm-fundamentals/exp_00182/001_budget/comparison.html)
+let us change search and compression without running a Transformer.
+A separate complete-reader test is necessary before claiming better
+language quality. Use questions where changing one distant detail
+changes the correct answer, with order and surface cues balanced.
+
+## 4. What survived the first tests
+
+| Evidence | Working conclusion |
+|---|---|
+| [F178](llm-fundamentals/00178-attention-replay/README.md) and [F179](llm-fundamentals/00179-attention-sharing/README.md) | Reuse addresses cautiously. Even neighboring queries need fresh weights. |
+| [F180](llm-fundamentals/00180-search-tiled/README.md) | Eight groups per skipped region improved prediction on both starts. The advantage of choosing branches by query varied. |
+| [F181](llm-fundamentals/00181-search-speed/README.md) | A small prompt speed gain at 32K came with worse 8K loss and more memory. |
+| [F182](llm-fundamentals/00182-attention-budget/README.md) | A query really can spend more and recover full attention. Individual errors sometimes increased along the way. Fine branch priorities missed the target. |
+| [F183](llm-fundamentals/00183-attention-allocate/README.md) | Early diagnostics gave only small gains when four heads shared 64 leaves. A good fixed split remains an important control. |
+
+**Open question.** Can a predictor recognize the few questions that
+need a much larger total budget? Sharing one fixed amount among
+heads and varying total effort across questions are different tests.
+Compare against equal average work, the same worst-case deadline and
+a strong fixed policy. Score the rare, hard cases separately from
+ordinary text. Better reconstruction alone does not prove better
+reasoning.

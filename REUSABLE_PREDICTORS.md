@@ -12,18 +12,15 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-**[F183](llm-fundamentals/tasks/00171-attention-allocate.md) planned.** Can each token
-choose where its next reads will be spent?
+**December 29 · [F183](llm-fundamentals/00183-attention-allocate/README.md) complete.**
+Reallocating a fixed budget across heads gave little gain.
+[Budget and video memory proposals](ATTENTION_BUDGETS.md) ·
+[Explore F182](/home/user/data/research/llm-fundamentals/exp_00182/001_budget/comparison.html) ·
+[Replay](ATTENTION_REPLAY.md) · [Speed](llm-fundamentals/00181-search-speed/README.md).
 
-**December 29 · [F182](llm-fundamentals/00182-attention-budget/README.md) complete.**
-[Explore read budgets](/home/user/data/research/llm-fundamentals/exp_00182/001_budget/comparison.html).
-Full expansion recovered exact reads. At 64 of 248 leaves error
-was below 10%. Selection missed its gain versus permuted branches.
-[Replay](ATTENTION_REPLAY.md) · [Timing](llm-fundamentals/00181-search-speed/README.md) · [Catalog](LONG_CONTEXT.md).
-
-**Next through 19:08 UTC.** Test allocating additional reads
-using the current query. Then check whether sparse search locates
-a necessary remote detail. Keep F173 compact timing separate.
+**Next through 19:08 UTC.** Check whether the tree preserves a
+necessary remote binding. Verify dense competence before testing
+the effect of replacing attention. Keep F173 compact timing separate.
 
 [December 28 interactive guide](/home/user/data/research/2026-12-28/morning.html) · [All 90 reports, plans and demos](/home/user/data/research/2026-12-28/reports.html) · [Offline ZIP](/home/user/data/research/2026-12-28.zip)
 
@@ -91,7 +88,10 @@ planned distribution before committing compute. In [V450](visual-motor-agent/004
 perfect command readings hid zero intact shifted pairs.
 Recheck after any representation or timing change.
 
-## Video memory lead from December 29
+## Attention budgets and video memory · December 29
+
+[Design note](ATTENTION_BUDGETS.md) on increasing search effort through dense recovery,
+sharing storage and preserving the option to ask a different question later.
 
 [Merge still scenes and preserve rare changes](LONG_CONTEXT.md#still-scenes-and-rare-changes).
 Test a white ceiling with a brief moving spot. Keep counts and timing

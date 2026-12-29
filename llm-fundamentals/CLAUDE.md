@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-29) · F00182 · Progressive search recovered full attention at 248 leaves. Test read allocation at fixed cost. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-29) · F00183 · Allocating reads among concurrent heads gave small gains. Test whether exact recall requires opening distant leaves. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 
@@ -146,6 +146,9 @@ paired medians, separate memory measures and quality at a supported length.
 
 [F182](00182-attention-budget/README.md) lets a single attention query expand its search. Keep the details
 until the last possible expansion. Include a control with permuted addresses.
+
+[F183](00183-attention-allocate/README.md) fits read allocation with visible partial outputs. Include a fixed
+per-layer split and a perfect-information bound before training a larger allocator.
 
 ## Build & Test Commands
 
