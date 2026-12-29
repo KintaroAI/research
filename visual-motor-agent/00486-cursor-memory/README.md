@@ -2,7 +2,7 @@
 
 **Blocked at the observation check** · 29 December 2026
 [Task 00501](../tasks/00501-cursor-memory.md) · [Driver](../dev/cursor_memory.py)
-· [Independent readout](../dev/cursor_memory_verify.py) · Code `f09ce530` · Complete, pending tag
+· [Independent readout](../dev/cursor_memory_verify.py) · Code `f09ce530` · Complete · source `exp/vm-00486`
 
 ## Question and method
 
