@@ -1,0 +1,181 @@
+{
+  "id": "thin-cue",
+  "plan": "llm-fundamentals/tasks/00138-thin-cue.md",
+  "plan_sha256": "197028de85eb3a48530611a4572c7d6b1e50e8efd42e060a48c8433456d4bb86",
+  "setup": "F143 Reader on 3090, 2400 unchanged AdamW updates. F147 starts 1471/1472 and first chunk. Probe 150999 at 2048 bytes, final eight logits, blocks 1/5/9. Independent schedule gating via 1470 Dense pilots on 150900.",
+  "claim": "Do admitted schedules support honest singleton recall and preserve the weak F147 start?",
+  "input": [
+    {
+      "metric": "first digit",
+      "group": "1 block 1",
+      "op": "==",
+      "limit": 1,
+      "min_count": 512,
+      "reason": "All held answers recoverable through the digit readout."
+    },
+    {
+      "metric": "first digit",
+      "group": "1 block 5",
+      "op": "==",
+      "limit": 1,
+      "min_count": 512,
+      "reason": "All held answers recoverable through the digit readout."
+    },
+    {
+      "metric": "first digit",
+      "group": "1 block 9",
+      "op": "==",
+      "limit": 1,
+      "min_count": 512,
+      "reason": "All held answers recoverable through the digit readout."
+    },
+    {
+      "metric": "overlap",
+      "group": "suffixes",
+      "op": "==",
+      "limit": 0,
+      "min_count": 8544,
+      "reason": "Training chunks, F145 and F147 held suffixes and new pilot and main probes stay disjoint."
+    },
+    {
+      "metric": "mismatch",
+      "group": "F147 starts",
+      "op": "==",
+      "limit": 0,
+      "min_count": 8,
+      "reason": "Match Dense and packed initializations and both first chunk hashes for both main starts."
+    },
+    {
+      "metric": "mismatch",
+      "group": "phase designs",
+      "op": "==",
+      "limit": 0,
+      "min_count": 30,
+      "reason": "All chunks must match counts, answers, delays and base filler."
+    },
+    {
+      "metric": "mismatch",
+      "group": "common ending",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4320,
+      "reason": "Last 1440 updates at each start use identical data between schedules."
+    }
+  ],
+  "control": [
+    {
+      "metric": "suffix ceiling",
+      "group": "1 block 1",
+      "op": "==",
+      "limit": 0.125,
+      "min_count": 512,
+      "reason": "Shared local input, eight alternatives."
+    },
+    {
+      "metric": "suffix ceiling",
+      "group": "1 block 5",
+      "op": "==",
+      "limit": 0.125,
+      "min_count": 512,
+      "reason": "Shared local input, eight alternatives."
+    },
+    {
+      "metric": "suffix ceiling",
+      "group": "1 block 9",
+      "op": "==",
+      "limit": 0.125,
+      "min_count": 512,
+      "reason": "Shared local input, eight alternatives."
+    },
+    {
+      "metric": "eligible schedules",
+      "group": "Dense",
+      "op": ">=",
+      "limit": 1,
+      "min_count": 2,
+      "reason": "Do not fund a run when neither schedule acquires the cue."
+    },
+    {
+      "metric": "gate errors",
+      "group": "Direct",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3,
+      "reason": "Audit all delays at step 2400. Exclude the schedule if Dense ever misses its final 90% floor."
+    },
+    {
+      "metric": "gate errors",
+      "group": "Thin",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3,
+      "reason": "Audit all delays at step 2400. Exclude the schedule if Dense ever misses its final 90% floor."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "rotated",
+      "group": "1 block 1",
+      "op": "==",
+      "limit": 0,
+      "min_count": 512,
+      "reason": "A rotated answer must fail."
+    },
+    {
+      "metric": "rotated",
+      "group": "1 block 5",
+      "op": "==",
+      "limit": 0,
+      "min_count": 512,
+      "reason": "A rotated answer must fail."
+    },
+    {
+      "metric": "rotated",
+      "group": "1 block 9",
+      "op": "==",
+      "limit": 0,
+      "min_count": 512,
+      "reason": "A rotated answer must fail."
+    },
+    {
+      "metric": "max error",
+      "group": "projection",
+      "op": "<=",
+      "limit": 1e-08,
+      "min_count": 4,
+      "reason": "F143 forward and gradient references."
+    },
+    {
+      "metric": "max error",
+      "group": "attention",
+      "op": "<=",
+      "limit": 1e-08,
+      "min_count": 8,
+      "reason": "Compare local and remote attention to direct loops."
+    },
+    {
+      "metric": "future influence",
+      "group": "GPU",
+      "op": "<=",
+      "limit": 1e-05,
+      "min_count": 4,
+      "reason": "Changing suffixes must preserve earlier logits."
+    },
+    {
+      "metric": "changed weights",
+      "group": "packed starts",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Exact, Local and Cross match before practice for both seeds."
+    },
+    {
+      "metric": "within-set change",
+      "group": "Local and erased Cross",
+      "op": "==",
+      "limit": 0,
+      "min_count": 12,
+      "reason": "Erase remote slots and require all eight answers to produce identical digit logits."
+    }
+  ]
+}

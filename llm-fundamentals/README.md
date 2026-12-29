@@ -322,6 +322,7 @@ pip install torch numpy
 | [00147-typed-cue](./00147-typed-cue/) | Inconclusive | Cross passed at 128 copies. At 16 copies it got 929/1,536 and 1,536/1,536 while Exact was perfect. The first main Dense control missed single digits. |
 | [00148-rate-check](./00148-rate-check/) | Running | Test plateau rate and graph capture separately in the first 20k Dense updates. |
 | [00149-story-rate](./00149-story-rate/) | Planned | Repeat the long TinyStories comparison at 0.0003 if the short stability controls pass. |
+| [00150-thin-cue](./00150-thin-cue/) | Planned | Match 2,400 single-cue updates with a 128-to-16-to-one curriculum. |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 
