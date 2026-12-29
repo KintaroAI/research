@@ -47,6 +47,13 @@ class TestBridge(unittest.TestCase):
             x[:,366:]=(x[:,366:]+27)%256
             self.assertTrue(torch.equal(z[:,:366],m(x)[:,:366]))
 
+    def test_readjudicate_reference(self):
+        base=br.VERDICT(dict(Dense=dict(bpb=2.,seconds=10.),Key=dict(bpb=1.,seconds=7.)),3.)
+        result=br.with_reference(base,dict(Bridge=dict(bpb=1.5,seconds=6.)),3.)
+        self.assertTrue(result['Bridge']['fast'])
+        self.assertEqual(result['Dense'],base['Dense'])
+        self.assertEqual(result['Key'],base['Key'])
+
     def test_lanes(self):
         costs=[br.layout(a,8192) for a in br.ARMS]
         self.assertLess(costs[0]['causal'],costs[1]['causal'])

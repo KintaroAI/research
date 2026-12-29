@@ -79,7 +79,8 @@ def inputs(cache,old,timing,small,probe):
 def with_reference(baseline,rows,bigram):
     """Use original Dense and Key rows without recomputing their timings."""
     merged=dict(rows)
-    merged.update({a:baseline[a] for a in ('Dense','Key')})
+    for a in ('Dense','Key'):
+        merged[a]={k:v for k,v in baseline[a].items() if k not in ('speed','learned','fast')}
     return VERDICT(merged,bigram)
 
 
