@@ -1,4 +1,4 @@
-"""Local progress report for F165–F171. Never read training data or modify a fit."""
+"""Local progress report for F165–F172. Never read training data or modify a fit."""
 import argparse
 import datetime
 import html
@@ -17,6 +17,7 @@ RUNS = {
 }
 OPTIONAL_RUNS = {
     171: ('001_latency', 'Cached inference', 'Compare reading 511 bytes with one more byte using stored keys and values.'),
+    172: ('001_neighbors', 'Cached speed at similar quality', 'Compare Cycle256 with Dense 768 on both starts, including smaller and larger Dense controls.'),
 }
 LABELS = {1024: 'RTX 3090', 2048: 'RTX 4090'}
 SEEDS = (1461, 1462)
