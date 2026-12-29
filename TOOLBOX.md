@@ -1589,6 +1589,8 @@ many bytes, Butterfly 2.39×. The decay horizon also changed.
 Compare compact Dense at equal time before generalizing [F167].
 [Inspect elapsed-time curves and stories](/home/user/data/research/llm-fundamentals/exp_00173/001_clock/comparison.html).
 
+[F174] will compare causal tree search to fixed positions, a corrupted query and exhaustive rankings.
+
 [F145] **separate finding a digit from choosing by order.** When two
 remote digits differed, Dense chose the first 582 times and the second
 583 times in 1,344 conflicts. Both Dense pilots missed the 90% gate.
@@ -3581,7 +3583,7 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-29 the toolbox links all **813 numbered reports**. The 268 recent records include replications,
+As of 2026-12-29 the toolbox links all **814 numbered reports**. The 269 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
@@ -3589,7 +3591,7 @@ used open tests and left the closed exam sealed.
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
 | Columns | 121 | [C17]–[C121] | Includes the earlier [C1]–[C16] baselines |
-| LLM fundamentals | 174 | [F22]–[F173] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
+| LLM fundamentals | 175 | [F22]–[F174] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 484 | [V482]–[V485] | Skips 00048 |
 
 A link under *Related* points to a variant, baseline, diagnostic or implementation in the same family. Some earlier
@@ -3929,6 +3931,7 @@ Run `./research check` after editing.
 [F171]: llm-fundamentals/00171-channel-latency/README.md
 [F172]: llm-fundamentals/00172-channel-neighbors/README.md
 [F173]: llm-fundamentals/00173-channel-clock/README.md
+[F174]: llm-fundamentals/00174-search-routes/README.md
 
 [V1]: visual-motor-agent/00001-pixel-agent-and-babbling/README.md
 [V2]: visual-motor-agent/00002-acting-without-reward/README.md

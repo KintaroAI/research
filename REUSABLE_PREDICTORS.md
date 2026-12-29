@@ -12,6 +12,9 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+**[F174](llm-fundamentals/tasks/00162-search-routes.md) planned.** Test query-dependent paths
+on frozen F157 attention before replacing the dense history.
+
 **December 29 · Searchable hierarchical memory in progress through
 19:08 UTC.** Start with the [long-context catalog](LONG_CONTEXT.md).
 Measure whether a query can select the right distant block while

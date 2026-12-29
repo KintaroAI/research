@@ -1,5 +1,20 @@
 [
   {
+    "id": "search-routes",
+    "track": "integration",
+    "title": "Can a query recover a trained head’s distant attention?",
+    "hypothesis": "will compare causal tree search to fixed positions, a corrupted query and exhaustive rankings.",
+    "test": "Measure the exact remote mass found by four selected leaves on frozen 8k F157 heads.",
+    "prerequisite": "Check full attention, disjoint partitions, position balance and causal inputs.",
+    "stop": "Stop on a failed retrieval control or 20 minutes of compute.",
+    "cost": "Two frozen readers, 32 validation rows each",
+    "evidence": [
+      "F157",
+      "F161",
+      "F164"
+    ]
+  },
+  {
     "id": "compact-clock",
     "track": "integration",
     "title": "Can compact Dense beat Cycle in the same training time?",
