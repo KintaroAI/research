@@ -14,26 +14,30 @@ do this without task names, announced switches or a human specifying how to divi
 
 [December 28 interactive guide](/home/user/data/research/2026-12-28/morning.html) · [All 90 reports, plans and demos](/home/user/data/research/2026-12-28/reports.html) · [Offline ZIP](/home/user/data/research/2026-12-28.zip)
 
-**Reopen competition when the input changes.** In
-[F141](llm-fundamentals/00141-reopen/README.md) continuous
-error checks used the incoming specialist on all 96 artificial
-joins to Shakespeare and 73 of 96 back to stories. In 71
-reverse cases the Shakespeare reader was alone at the switch.
-The story reader rejoined 48 times and finished alone eight
-times. On natural first returns, Error reopened 103 times
-after the quiet reader had won. None switched the solo winner.
-Only [F140’s Second](llm-fundamentals/00140-second-chance/README.md)
-passed the per-seed quality and cost tests. Adding entropy
-under matched calibration delayed 19 first calls and advanced
-four. Both readers still scored every training passage.
-[See a complete reversal](/home/user/data/research/llm-fundamentals/exp_00141/001_reopen/comparison.html?e=08&k=3&m=2&t=81#cases).
+**Current result.** [F142](llm-fundamentals/00142-reentry/README.md)
+kept [F141](llm-fundamentals/00141-reopen/README.md)'s routes,
+started equal, then gave the incumbent 90% whenever the other
+reader rejoined. This improved 62/96 first returns, tied 34
+and passed both seeds on saved predictions. It cost 0.02134
+bits per character against Error on artificial changes back
+to stories. [Second](llm-fundamentals/00140-second-chance/README.md)
+still used fewer forecasts and had lower pooled first loss.
+[Explore the replay](/home/user/data/research/llm-fundamentals/exp_00142/001_reentry/comparison.html).
 
-**In progress.** [F142](llm-fundamentals/tasks/00130-reentry.md)
-will replay the two F141 archives with a 90/10 restart only
-on reentry. Compare natural returns and both directions of
-change. Verify independently before considering a fresh run.
-Set up the lab workflow and shared benchmark alongside it.
-Keep the closed exam sealed.
+**Next proposed comparison.** Run `./lab queue fresh-reentry`.
+Keep 90/10 fixed. Test against Always, Second and Error on
+fresh streams with measured cached time and both switch
+directions. First establish specialist competence, challenge
+and sufficient genuine reentries. F142 had only six toward
+Shakespeare. No fresh run has started. Keep the closed exam
+sealed. Smaller branches and limited history are next in the
+[lab queue](research_lab/queue.json).
+
+**Lab handoff.** Start with [LAB.md](LAB.md), the [offline queue](/home/user/data/research/lab/index.html) and `./lab check`.
+For autonomous work, verify the entire input path on the
+planned distribution before committing compute. In [V450](visual-motor-agent/00450-paired-vision/README.md)
+perfect command readings hid zero intact shifted pairs.
+Recheck after any representation or timing change.
 
 ## Other leads from December 28
 

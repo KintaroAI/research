@@ -159,9 +159,13 @@ per-seed first loss on fresh material.
 **When should a reader rejoin after release?**
 [F141](llm-fundamentals/00141-reopen/README.md) found a gain on
 artificial mid-passage changes. On natural first returns, Error
-reopened 103 times without changing the solo winner. Can
-a 90% initial share for that winner on reentry reduce the
-penalty while keeping the gain in both directions? Separately,
+reopened 103 times without changing the solo winner.
+**Answered on the existing traces on 28 December.**
+[F142](llm-fundamentals/00142-reentry/README.md) gave that
+winner 90% on reentry. First loss fell 0.00857 against Error
+while keeping 92.44% of its gain over Second toward stories.
+Does this hold on fresh streams with actual timing and enough
+genuine reentries toward Shakespeare? Separately,
 does predictive entropy add value at an unchanged error
 threshold once the additional work is charged?
 

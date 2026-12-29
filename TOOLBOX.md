@@ -1685,7 +1685,10 @@ temporal encoder can see. Check the cursor as well as the command.
 
 Training on motion raised the number of clips reconstructed correctly on the first pass from 0 to 792/792 [V444].
 Pairing commands with results caused the cursor to disappear [V450]. Fine-tuning on both alignments restored
-all 1,440 first pairs in each [V451].
+all 1,440 first pairs in each [V451]. Every command survived even in the failing setup, yet zero
+shifted pairs did. Before testing a predictor, [run the lab checks](LAB.md#the-cursor-example)
+on the actual representation. Include blocked moves and missed clicks separately. Even with the
+repaired codec, the predictor answered all five interventions on only 27/288 mazes [V452].
 
 ### Resolution sweep for pretrained video encoders
 
@@ -2238,6 +2241,17 @@ first calls and delayed 19 with the calibration alert rate
 fixed. The loss threshold also changed. Training still used
 both readers.
 [See a reversal](/home/user/data/research/llm-fundamentals/exp_00141/001_reopen/comparison.html?e=08&k=3&m=2&t=81#cases).
+
+**Keep some trust in the last winner** [F142]. Give the incumbent
+90% when a released challenger rejoins. Keep first invitations
+equal and start the release evidence from zero. On [F141] traces
+this helped 62 of 96 first returns, tied 34 and passed both
+seeds. Against Error, first loss fell 0.00857 bits per character
+but loss on switches back to stories rose 0.02134. Second [F140]
+still had lower pooled first loss and used fewer forecasts.
+The change cannot restore a missed invitation. Confirm on new
+streams with measured time.
+[Compare individual returns](/home/user/data/research/llm-fundamentals/exp_00142/001_reentry/comparison.html).
 
 **Check again with three forecasts** [F117]. Requiring the
 prefix winner to lead both rivals by eight bits saved 29–30%
@@ -3204,8 +3218,9 @@ The [reusable predictors plan](REUSABLE_PREDICTORS.md) sets the order and descri
    Both rules that passed on frozen probes [F136] [F137] [F138] lost too much
    on the first live return on one seed [F139]. A second check passed on fresh
    episodes but raised average loss versus one check [F140]. Reopening helped
-   mid-passage changes but interrupted correct winners [F141]. Give the
-   current winner a larger initial share only when a reader rejoins.
+   mid-passage changes but interrupted correct winners [F141]. Giving the
+   current winner 90% only on reentry passed a replay [F142]. Check fresh
+   first returns, actual latency and genuine changes in both directions.
    Clock led at half access even with all paid votes. Test a longer budget window
    [F82] [F85] [F87] [F94] [F95] [F96] [F98] [F100] [F105] [F106] [F108].
    For [competing descendants](#competing-children-under-frozen-parents), measure what
@@ -3277,7 +3292,7 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-28 the toolbox links all **772 numbered reports**. The 227 recent records include replications,
+As of 2026-12-28 the toolbox links all **773 numbered reports**. The 228 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
@@ -3285,7 +3300,7 @@ used open tests and left the closed exam sealed.
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
 | Columns | 112 | [C17]–[C112] | Includes the earlier [C1]–[C16] baselines |
-| LLM fundamentals | 142 | [F22]–[F141] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
+| LLM fundamentals | 143 | [F22]–[F142] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 484 | [V482]–[V485] | Skips 00048 |
 
 A link under *Related* points to a variant, baseline, diagnostic or implementation in the same family. Some earlier
@@ -3584,6 +3599,7 @@ Run `./research check` after editing.
 [F139]: llm-fundamentals/00139-sparse-return/README.md
 [F140]: llm-fundamentals/00140-second-chance/README.md
 [F141]: llm-fundamentals/00141-reopen/README.md
+[F142]: llm-fundamentals/00142-reentry/README.md
 
 [V1]: visual-motor-agent/00001-pixel-agent-and-babbling/README.md
 [V2]: visual-motor-agent/00002-acting-without-reward/README.md

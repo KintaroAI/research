@@ -1248,3 +1248,24 @@ of 96 reverse changes. Do not adopt the calibrated entropy rule
 based on four early warnings. It delayed 19 first calls.
 Reconsider continuous access if revised starting shares on
 reentry can preserve ordinary first use and recovery together.
+[Replay decision](#confirm-the-reentry-rule-on-new-material-before-adopting)
+
+## Confirm the reentry rule on new material before adopting
+
+**28 December 2026.** [F142](llm-fundamentals/00142-reentry/README.md)
+addresses [the earlier reentry decision](#separate-first-access-from-reopening-competition).
+A 90% incumbent share passed retrospective checks on both seeds.
+Keep Second as the reference until fresh streams and measured
+time support a change. Count genuine reentries by direction.
+The 96 switches toward Shakespeare contained just six that
+needed a previously released challenger.
+
+## Qualify the setup before autonomous research
+
+**28 December 2026.** [V450](visual-motor-agent/00450-paired-vision/README.md)
+read every command but lost the cursor in every shifted pair.
+[V451](visual-motor-agent/00451-paired-vision-tuning/README.md)
+repaired that failure on matched inputs. Use [lab prerequisites](LAB.md#before-spending-the-budget)
+on each distribution before interpreting downstream changes.
+Recheck the actual checkpoint, groups and readout when any
+interface changes. A failed setup calls for a separate diagnosis.

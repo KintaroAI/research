@@ -13,13 +13,13 @@ F = language, S = sorting, C = columns, V = visual motor. Each finding holds in 
 - **Predicting text with limited memory** Separate shared from unseen endings. More experts hurt retention on overlapping endings (F62).
 - **Memory and generalization tests** Check decision timing. Generated exams caught severe damage at 512 but missed all four useful i/o backups at 32 (F94 F98).
 - **Representing observations** Blank one sense beyond context. Meaningful words helped avoid poison compared with shuffled words (V70).
-- **Vision and compression** Freeze the predictor and reconstruct true futures. All food centers survived while forecasts worsened (V483).
+- **Vision and compression** Round-trip true inputs at every alignment. Perfect commands hid zero intact shifted pairs. Test prediction separately (V450 V451 V452).
 - **Forecasting motion** Train short forecasts before feeding predictions back. Staging helped at frame 16 on Discs (V165).
 - **Time and hidden state** Vary cue delays. Remembering order across 64 frames did not protect the old rule (V266).
 - **Reward and replay targets** Compare against constant rate. Raising and lowering it after successful clicks both hurt (V424 V428).
 - **Choosing actions** Fix candidates to isolate ranking. Repeating moves improved ranking but hurt returns (V118).
 - **Preserving skills in shared weights** Match random update density. Random 10% beat salience on letters with full inference (V403).
-- **Specialist selection** Separate first calls, reopenings and handoffs. Reopening helped mid-passage changes but interrupted correct winners (F140 F141).
+- **Specialist selection** Keep first calls equal. Favoring the incumbent on reentry helped rare returns but cost more after switches back to stories (F141 F142).
 - **Allocating training** After observing the passage, train the better predictor. It separated Shakespeare and stories even when copy identities reversed (F122).
 - **Capacity and growth** Split on two rare passages in 128. Test retention separately from latency. Inactivity can hide value (F133 F135).
 - **Learning during play** Measure acquisition and retention separately. A moving teacher reduced initial wins but preserved more (V431).

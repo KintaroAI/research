@@ -163,7 +163,7 @@
       "weighting-forecasts-by-past-errors": "Compare voting on every paid block with requiring a recent win on the same blocks.",
       "competing-children-under-frozen-parents": "Compare a preserved predictor that votes with one that restricts which copies may answer."
     },
-    "next": "F141 found a cost to reopening after correct specialist wins. Test starting shares on reentry before comparing partial copies."
+    "next": "Confirm F142 access on fresh streams, then compare F134 private copies with full backups under irregular arrivals. Measure stored skill and routed use separately."
   },
   "self-generated-retention-tests": {
     "aliases": [
@@ -1014,12 +1014,15 @@
       "second chance",
       "reopen competition",
       "entropy alerts",
-      "reversible routing"
+      "reversible routing",
+      "incumbent share",
+      "reentry prior",
+      "90/10 restart"
     ],
-    "inputs": "For F100, per-target losses in bits for the old story specialist, the other original and the branch. Carry the distribution from the entire preceding history. F106 uses the two moving forecasts and the frozen backup on paid blocks. F112 starts each 96-character suffix with equal mass on the best eligible original selected by prefix and the challenger. F114 starts over at the suffix and keeps both predictors until an eight-bit advantage or the end. F116 requires an eight-bit suffix lead by the prefix winner. F136 uses per-target open losses from the two F132 final checkpoints. F137 uses the last 1,024 update winners and prefix losses of the busier reader to calibrate an invitation threshold. F138 applies F137 invitation before F136 agreement on each F135 frozen final pair. F139 restores the two F135 readers separately and keeps the F137 cutoff fixed during continued learning. Use 96 paired histories without supplying the source or time of return. F140 adds a second cutoff on targets 33–64 of the same history. Exclude both F139 streams and keep the update competition fixed. F141 measures the last 32 observed losses and optionally the entropy of 16 distributions including the current forecast. Use 64 opening stories per draw to match the initial alert rate.",
-    "outputs": "Causal mixture loss and probabilities for the next target. The diagnostic reset uses an evaluator-only boundary. F106 separates initial silence from later silence while ready or asleep. F112 measures old and new losses, paired intervals and extra forecasts for adaptive weighting. F114 records early exits, advantage reversals and estimated cached computation. F116 records early exits, cached work and measured one-thread CPU times. Contrast both prefixes and early release with a permanently inactive specialist. Check each style separately from a rare mixture. Pay the other prefix only after an invitation. Compare against blind invitations at the same pooled rate. Separate skipped forecasts from early release on invited passages. Retain immediate choice with both prefixes as a control. F139 separates first-use loss, later losses and measured cached CPU time from the full paired training step. F140 charges 64 catch-up forecasts and keeps earlier errors. Blind matches the number of late calls per fitted pair across both streams by exact expectation. F141 records reader timelines, entropy-only alerts, catch-up work, reentries, solo handoffs and recovery in both directions.",
-    "evidence": "F100 reset starting probabilities on fixed predictions and passed 8/8 spelling comparisons. Gradual adjustment without the cue passed 4/8. F106 at half access found 2.16236 bits per character with periodic votes and 2.18228 requiring a recent win on the same slots after i/o. F108 allowed every paid forecast to influence the vote. This improved G on all 36 schedule and history pairs at equal access. F112 Adaptive passed both orders and both test sets for all three challengers. With Most it gained 0.53000 and 0.53735 on fresh H. The suffix costs at most one bit more than either expert. F114 stopped earlier than the matched clock on new data and did better, saving over 26% against full cached mixing. F116 saved 24.30% and 24.63% of cached predictions with worst fresh excess over full mixing below 0.005 bits per character. A small warm CPU sample saved over 42% in both runs. F117 required the prefix winner to lead both rivals by eight bits, saving 29–30% of cached predictions. F136 saved about 30% with agreement at most 0.00204 worse. Immediate choice also passed, saving 37.5% at most 0.01798 worse. F137 met both criteria in 12 frozen pairs. Called on 97.23% of Shakespeare versus 14.13% of stories, with mean forecast savings of 22.16% and worst Shakespeare penalty of 0.02337. F138 passed all twelve pairs at 38.60% fewer cached forecasts. Immediate choice after both prefixes also passed at 37.50%. F139’s quiet reader won 95/96 first continuations and 768/768 full-passage training decisions on Shakespeare. Two missed calls explain Invite’s first-return failure on 2702. Prefix and Invite saved about 54% and 52% of CPU forecast time on the mixed stream. F140 helped four of five first misses and 16/16 later misses. Pooled first excess was 0.01505 versus 0.03852 for Invite and 0.03469 for Blind. Second met the margin on both seeds and saved 49.82% of mixed CPU prediction time. F141 continuous error checks used the incoming reader on 96/96 story-to-Shakespeare joins and 73/96 back to stories. Second reached 21 and 12. Only Second passed the cost and per-seed loss tests on natural passages.",
-    "limits": "The 1/32 mixture pays for all three forecasts. One seed, two training orders, supplied assignments and 32 shared first returns. F106 replays F98, separate from the F99 probability reset task. Logical counts leave cache cost open. F112 measures fixed weights with true preceding characters. The bound requires both participants throughout the suffix. In F140 catch-up affects forecasts only from target 65. Blind uses aggregate counts after the run. Neither comparison saves training work. F141 needs full distributions to measure entropy. Matching calibration alerts changes the loss threshold. Joined passages are diagnostic only. Natural streams still train using both readers.",
+    "inputs": "For F100, per-target losses in bits for the old story specialist, the other original and the branch. Carry the distribution from the entire preceding history. F106 uses the two moving forecasts and the frozen backup on paid blocks. F112 starts each 96-character suffix with equal mass on the best eligible original selected by prefix and the challenger. F114 starts over at the suffix and keeps both predictors until an eight-bit advantage or the end. F116 requires an eight-bit suffix lead by the prefix winner. F136 uses per-target open losses from the two F132 final checkpoints. F137 uses the last 1,024 update winners and prefix losses of the busier reader to calibrate an invitation threshold. F138 applies F137 invitation before F136 agreement on each F135 frozen final pair. F139 restores the two F135 readers separately and keeps the F137 cutoff fixed during continued learning. Use 96 paired histories without supplying the source or time of return. F140 adds a second cutoff on targets 33–64 of the same history. Exclude both F139 streams and keep the update competition fixed. F141 measures the last 32 observed losses and optionally the entropy of 16 distributions including the current forecast. Use 64 opening stories per draw to match the initial alert rate. F142 reuses the exact F141 routes and pre-update losses. Restart with 90% on the incumbent only after an earlier joint spell has ended.",
+    "outputs": "Causal mixture loss and probabilities for the next target. The diagnostic reset uses an evaluator-only boundary. F106 separates initial silence from later silence while ready or asleep. F112 measures old and new losses, paired intervals and extra forecasts for adaptive weighting. F114 records early exits, advantage reversals and estimated cached computation. F116 records early exits, cached work and measured one-thread CPU times. Contrast both prefixes and early release with a permanently inactive specialist. Check each style separately from a rare mixture. Pay the other prefix only after an invitation. Compare against blind invitations at the same pooled rate. Separate skipped forecasts from early release on invited passages. Retain immediate choice with both prefixes as a control. F139 separates first-use loss, later losses and measured cached CPU time from the full paired training step. F140 charges 64 catch-up forecasts and keeps earlier errors. Blind matches the number of late calls per fitted pair across both streams by exact expectation. F141 records reader timelines, entropy-only alerts, catch-up work, reentries, solo handoffs and recovery in both directions. F142 compares every emitted cost, count of forecasts, first-return changes and losses at artificial switches.",
+    "evidence": "F100 reset starting probabilities on fixed predictions and passed 8/8 spelling comparisons. Gradual adjustment without the cue passed 4/8. F106 at half access found 2.16236 bits per character with periodic votes and 2.18228 requiring a recent win on the same slots after i/o. F108 allowed every paid forecast to influence the vote. This improved G on all 36 schedule and history pairs at equal access. F112 Adaptive passed both orders and both test sets for all three challengers. With Most it gained 0.53000 and 0.53735 on fresh H. The suffix costs at most one bit more than either expert. F114 stopped earlier than the matched clock on new data and did better, saving over 26% against full cached mixing. F116 saved 24.30% and 24.63% of cached predictions with worst fresh excess over full mixing below 0.005 bits per character. A small warm CPU sample saved over 42% in both runs. F117 required the prefix winner to lead both rivals by eight bits, saving 29–30% of cached predictions. F136 saved about 30% with agreement at most 0.00204 worse. Immediate choice also passed, saving 37.5% at most 0.01798 worse. F137 met both criteria in 12 frozen pairs. Called on 97.23% of Shakespeare versus 14.13% of stories, with mean forecast savings of 22.16% and worst Shakespeare penalty of 0.02337. F138 passed all twelve pairs at 38.60% fewer cached forecasts. Immediate choice after both prefixes also passed at 37.50%. F139’s quiet reader won 95/96 first continuations and 768/768 full-passage training decisions on Shakespeare. Two missed calls explain Invite’s first-return failure on 2702. Prefix and Invite saved about 54% and 52% of CPU forecast time on the mixed stream. F140 helped four of five first misses and 16/16 later misses. Pooled first excess was 0.01505 versus 0.03852 for Invite and 0.03469 for Blind. Second met the margin on both seeds and saved 49.82% of mixed CPU prediction time. F141 continuous error checks used the incoming reader on 96/96 story-to-Shakespeare joins and 73/96 back to stories. Second reached 21 and 12. Only Second passed the cost and per-seed loss tests on natural passages. F142 passed replay criteria on both seeds. It improved 62/96 first returns and tied 34. Against Error the pooled first loss fell 0.00857 bits per character.",
+    "limits": "The 1/32 mixture pays for all three forecasts. One seed, two training orders, supplied assignments and 32 shared first returns. F106 replays F98, separate from the F99 probability reset task. Logical counts leave cache cost open. F112 measures fixed weights with true preceding characters. The bound requires both participants throughout the suffix. In F140 catch-up affects forecasts only from target 65. Blind uses aggregate counts after the run. Neither comparison saves training work. F141 needs full distributions to measure entropy. Matching calibration alerts changes the loss threshold. Joined passages are diagnostic only. Natural streams still train using both readers. F142 replay changes emitted shares alone. The same traces helped motivate the rule. Only six switches toward Shakespeare needed a released challenger.",
     "code": [
       "llm-fundamentals/dev/access_prior.py:route",
       "llm-fundamentals/dev/access_prior.py:compare",
@@ -1077,7 +1080,12 @@
       "llm-fundamentals/dev/reopen_score.py:events",
       "llm-fundamentals/dev/reopen_score.py:recovery",
       "llm-fundamentals/dev/reopen_detail.py:transition",
-      "llm-fundamentals/dev/verify_reopen.py:routes"
+      "llm-fundamentals/dev/verify_reopen.py:routes",
+      "research_lab/pairs.py:mix",
+      "llm-fundamentals/dev/reader_preflight.py:check",
+      "llm-fundamentals/dev/reader_trials.py:score",
+      "llm-fundamentals/dev/reentry.py:reentry",
+      "llm-fundamentals/dev/verify_reentry.py:verify"
     ],
     "negative": {
       "F100": "Gradual adjustment cost 0.01676–0.02940 bits per character when the new spelling continued. It missed all four SG comparisons.",
@@ -1092,14 +1100,15 @@
       "F138": "Invitation followed by immediate choice missed Shakespeare twice at 43.04% fewer forecasts. No measured speedup, no additional learning. The 12 pairs reuse two seeds and the same probes.",
       "F139": "Both faster rules failed on seed 2702. First-return excess was 0.05641 for Prefix and 0.03349 for Invite versus full mixing. Training still used both readers. The 96 episodes share 12 pairs and two starts.",
       "F140": "All four first improvements came on seed 2703. Second added 2,976 calls on ordinary mixed-stream stories. Whole-stream loss rose from 1.71139 to 1.71242 versus Invite. Matched call counts can have different durations.",
-      "F141": "Error and Confidence missed the 0.03 first-return margin on 2703 at 0.03066 and 0.03520. Error reopened 103 times on first returns without a new solo winner. Confidence advanced four first calls and delayed 19 relative to Error."
+      "F141": "Error and Confidence missed the 0.03 first-return margin on 2703 at 0.03066 and 0.03520. Error reopened 103 times on first returns without a new solo winner. Confidence advanced four first calls and delayed 19 relative to Error.",
+      "F142": "Reentry cost 0.02134 more bits per character than Error on artificial returns to stories. Second used fewer forecasts and had lower pooled first loss. Neither actual time nor new draws were tested."
     },
     "related": {
       "copying-a-learner-under-conflict": "Distinguish a small vote from an unavailable specialist.",
       "pricing-a-private-path": "Compare the adapted letter map with the full private branch.",
       "competing-children-under-frozen-parents": "Keep an eligible original available after a child specializes."
     },
-    "next": "On F141 traces keep first calls equal and give the incumbent 90% only when reopening. Preserve release decisions and check first returns by seed and recovery in both directions."
+    "next": "Freeze F142 shares and measure first returns by seed, both switch directions, genuine reentries and actual cached prediction time on new streams."
   },
   "competing-children-under-frozen-parents": {
     "aliases": [
@@ -1595,5 +1604,33 @@
       "learning-relative-predictions-from-changes": "Train a relative table from changes on the connection that won."
     },
     "next": "Test 21 initial records and adaptive questions on fresh layouts with a known rate of detector failures."
+  },
+  "temporal-alignment-tests": {
+    "aliases": [
+      "vision preflight",
+      "codec qualification",
+      "input path check",
+      "cursor reconstruction",
+      "paired vision"
+    ],
+    "inputs": "Known true frames, exact checkpoint and downstream readout. Include each temporal alignment, commands over old boards, results, repeated states and blocked moves.",
+    "outputs": "Count complete command and board pairs, grouped by alignment, action and effect. Keep prediction quality separate.",
+    "evidence": "V450 preserved all 23,040 commands but zero shifted pairs. V451 restored all 1,440 first pairs per alignment on the same maze inputs after vision tuning.",
+    "limits": "The lab checker uses open V450 counts for a fixed 288-maze probe. It compares each subgroup against a proposed 99% floor. A new distribution needs its own matched test.",
+    "code": [
+      "visual-motor-agent/dev/pairedvision.py:reconstruct",
+      "visual-motor-agent/dev/pairedvision.py:compare",
+      "visual-motor-agent/dev/pairedvision_verify.py:verify",
+      "research_lab/vision.py:paired",
+      "research_lab/preflight.py:assess"
+    ],
+    "negative": {
+      "V450": "The shifted result frame passed 1,440/1,440 but the cursor disappeared on the command frame.",
+      "V452": "With repaired vision, the Transformer got every imposed action right on just 27/288 mazes."
+    },
+    "related": {
+      "context-dependent-command-adapter": "Verify that both positions preserve the same action before attributing a failure to its interpretation."
+    },
+    "next": "Whenever format or checkpoint changes, pass the true frames first. Then test a competent predictor and an explicit shortcut through the same measurement path."
   }
 }
