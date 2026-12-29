@@ -49,6 +49,10 @@ def sheets(output, study):
 
 def inspect(output, study, path):
     items, key = sheets(output, study)
+    return summarize(study, path, items, key)
+
+
+def summarize(study, path, items, key):
     assert (path/'blind.json').read_text() == as_text(items)
     notes = json.loads((path/'ratings.json').read_text())
     assert isinstance(notes, list) and len(notes) == len(key)
