@@ -13,14 +13,14 @@ do this without task names, announced switches or a human specifying how to divi
 ## Where to resume
 
 **December 29 · [Five-priority study](TREE_RESEARCH.md) through 00:47 UTC.**
-[F196](llm-fundamentals/00196-branch-cost/README.md) · Key reached 3.81% relative update mismatch, over the 2% gate. Dense also failed at 8K. No timing.
+[F197](llm-fundamentals/00197-summary-readout/README.md) · The new probe read 935/1,024 big cat. endings but only 344 new dog. Both scored 1,024 on the source.
 
-Check [F199](llm-fundamentals/tasks/00187-branch-replay.md) and the running [F201](llm-fundamentals/tasks/00189-branch-pilot.md) pilot. Verify learned memory and cursor prerequisites in parallel.
+Continue [F201](llm-fundamentals/tasks/00189-branch-pilot.md) and evaluate the second level of learned storage. Keep the hard phrases separate.
 
 Open work, including checks in progress
 
-[F197](llm-fundamentals/00197-summary-readout/README.md) · [F198](llm-fundamentals/00198-summary-recursive/README.md) · [F199](llm-fundamentals/00199-branch-replay/README.md)
-[F200](llm-fundamentals/00200-summary-history/README.md) · [F201](llm-fundamentals/00201-branch-pilot/README.md)
+[F198](llm-fundamentals/00198-summary-recursive/README.md) · [F199](llm-fundamentals/00199-branch-replay/README.md) · [F200](llm-fundamentals/00200-summary-history/README.md)
+[F201](llm-fundamentals/00201-branch-pilot/README.md)
 
 [Earlier search guide](/home/user/data/research/2026-12-29-search/index.html) · [Learned summaries](LEARNED_SUMMARIES.md)
 · [Budgeted attention](ATTENTION_BUDGETS.md) · [Replay](ATTENTION_REPLAY.md)

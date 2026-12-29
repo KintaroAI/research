@@ -78,3 +78,5 @@ Future work on [versioned readers and protected specialists](LEARNED_SUMMARIES.m
 is separate from this study. Keep the current tests on fixed readouts.
 
 * [F196](llm-fundamentals/00196-branch-cost/README.md) · Key reached 3.81% relative update mismatch, over the 2% gate. Dense also failed at 8K. No timing.
+
+* [F197](llm-fundamentals/00197-summary-readout/README.md) · The new probe read 935/1,024 big cat. endings but only 344 new dog. Both scored 1,024 on the source.

@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-29) · F00196 · Training graph differences exceeded the one-step limit. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-29) · F00197 · Changing the readout fixed only one difficult phrase. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 
@@ -186,6 +186,8 @@ count direct errors for both sets of phrases. Stop before report edits.
 [F195](00195-tree-recall/README.md) checks F158 pairs with the original 8K slot count. Preserve that capacity in later probes.
 
 [F196](00196-branch-cost/README.md) compares hierarchical selections to exhaustive squared distance and checks the optimizer before timing.
+
+[F197](00197-summary-readout/README.md) crosses matched pointwise probes and restored states. Check each difficult phrase.
 
 ## Build & Test Commands
 

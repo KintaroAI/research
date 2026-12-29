@@ -187,3 +187,12 @@ Test both whether the expert still works when called and whether the
 current router can find it. Compare frozen, slowly changing and fully
 plastic readers on identical histories of different ages. Also measure
 acquisition of new skills and growth in storage. This is deferred.
+
+## What a different reader fixes
+
+[F197](llm-fundamentals/00197-summary-readout/README.md) recovered
+935/1,024 **big cat.** endings with a new positionwise reader, up
+from 277 on the same report sample. The same change gave 344/1,024
+for **new dog.**. Test a replacement reader against both the original
+and the restored states before blaming the representation. Keep
+editing deferred until every direct phrase qualifies.

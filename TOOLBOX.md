@@ -1703,7 +1703,11 @@ recovered 97.30% of the maximum squared distance on two validation rows.
 One-step graph and eager deltas differed by 3.81% at worst. Even Dense
 missed the 2% limit. Timing was withheld.
 
-[F197] will check if matched byte probes can read the two failed phrases before testing reuse.
+[F197] **Cross the trained readout and the representation.**
+Both direct probes read 1,024/1,024 instances of each phrase on the source.
+On decoded states the new probe raised big cat. from 277 to 935 but
+new dog. from 192 to only 344. A better reader can fix one failure and
+leave another below the gate.
 
 [F198] will compress eight completed messages into one learned root and test recovery and boundary prediction.
 

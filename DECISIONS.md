@@ -1731,3 +1731,8 @@ found a working Dense control at 256–511 bytes. Keep 640+ descriptive until a 
 
 **29 December 2026.** [F196](llm-fundamentals/00196-branch-cost/README.md)
 stopped when even the Dense control failed one-step equivalence. Keep that threshold in F199.
+
+## Keep the phrase editing test deferred
+
+**29 December 2026.** [F197](llm-fundamentals/00197-summary-readout/README.md)
+rescued big cat. with a replacement probe. Both failed on restored new dog. Direct probes worked before compression.
