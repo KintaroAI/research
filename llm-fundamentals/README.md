@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-29)** · 178 experiments listed. [F00176](00176-search-layers/README.md). Layer two recovered half the loss gap in a dense diagnostic. Grouping old bytes in layer one damaged both starts.
+**State (2026-12-29)** · 178 experiments listed. [F00177](00177-search-groups/README.md). Time and similarity groups improved layer-two summaries. Neither met the loss margin. Test saved attention rows next.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -349,7 +349,7 @@ pip install torch numpy
 | [00174-search-routes](./00174-search-routes/) | Negative | Four chosen blocks found 75–77% of the strongest distant blocks. Mean gained 4.6 points of remote mass over Recent. Even exhaustive selection could gain only 6.1–6.2. |
 | [00175-search-reader](./00175-search-reader/) | Negative | Through four layers, query search with summaries beat fixed recency by 0.0058 and 0.0209 bits/byte. It still lost 0.061 to Full and took longer. |
 | [00176-search-layers](./00176-search-layers/) | Negative | Restoring layer two recovered 52–53% of lost bits. Layer one recovered 8–13%. Grouping the whole remote prefix by byte made quality worse. |
-| [00177-search-groups](./00177-search-groups/) | Planned | Should a skipped passage summarize by time or key similarity? |
+| [00177-search-groups](./00177-search-groups/) | Negative | Eight time groups in layer two helped every row. Learned clusters had no consistent lead. Both lost over 0.05 bits/byte against Full. |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 

@@ -872,3 +872,11 @@ rescue with bounded access to similar information.
 found layer two to be the strongest single restoration.
 Compare partitioning only its skipped groups in time against
 partitioning by key similarity. Keep exact selection unchanged.
+
+## Can recorded attention rows predict which search designs transfer?
+
+**29 December 2026.** [F177](llm-fundamentals/00177-search-groups/README.md)
+showed that different groupings helped next-byte prediction.
+Isolate single heads by saving their inputs and dense reference.
+Compare row reconstruction and value output, then check complete
+readers for the most promising methods.

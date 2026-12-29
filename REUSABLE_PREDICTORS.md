@@ -12,19 +12,16 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-**[F177](llm-fundamentals/tasks/00165-search-groups.md) in progress.** Compare grouping by time
-and by key similarity inside skipped nodes in layer two.
+**December 29 · [F177](llm-fundamentals/00177-search-groups/README.md) complete.**
+Eight subgroups per rejected layer-two node helped both starts.
+Similarity clustering had no consistent edge over time. Both
+missed the +0.05 tolerance against Full. [Long-context catalog](LONG_CONTEXT.md) ·
+[Interactive head](/home/user/data/research/llm-fundamentals/exp_00174/001_routes/comparison.html).
 
-**December 29 · [F176](llm-fundamentals/00176-search-layers/README.md) complete.**
-Restoring full attention in layer two recovered 52–53% of the loss gap.
-First-layer grouping by byte damaged predictions. [F175](llm-fundamentals/00175-search-reader/README.md)
-found a smaller benefit from search than from retaining summaries.
-[Interactive head](/home/user/data/research/llm-fundamentals/exp_00174/001_routes/comparison.html) ·
-[Long-context catalog](LONG_CONTEXT.md).
-
-**Next through 19:08 UTC.** Keep selected leaves and split each
-skipped region in layer two into multiple summaries. Compare key
-similarity and temporal order. The F173 compact timing control remains deferred.
+**Next through 19:08 UTC.** Build standalone replay of recorded
+attention rows. Score truncated or approximated attention without
+invoking the model. Retest better policies through all layers.
+Keep F173 compact timing and shared block routing for follow-up.
 
 [December 28 interactive guide](/home/user/data/research/2026-12-28/morning.html) · [All 90 reports, plans and demos](/home/user/data/research/2026-12-28/reports.html) · [Offline ZIP](/home/user/data/research/2026-12-28.zip)
 

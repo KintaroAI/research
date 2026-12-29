@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-29) · F00176 · Layer two recovered half the loss gap in a dense diagnostic. Grouping old bytes in layer one damaged both starts. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-29) · F00177 · Time and similarity groups improved layer-two summaries. Neither met the loss margin. Test saved attention rows next. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 
@@ -127,6 +127,9 @@ per-quarter loss and the readout and prefix checks.
 
 [F176](00176-search-layers/README.md) restores just one layer at a time. Use the gain on the original target
 alongside the error in individual heads. Every full-layer repair is quadratic.
+
+[F177](00177-search-groups/README.md) compares equal slot counts inside rejected nodes. Fit centers only
+on training keys. Keep the Time control, per-row uncertainty and full-reader comparison.
 
 ## Build & Test Commands
 

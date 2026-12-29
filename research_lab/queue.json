@@ -1,20 +1,5 @@
 [
   {
-    "id": "search-groups",
-    "track": "integration",
-    "title": "Should a skipped passage summarize by time or key similarity?",
-    "hypothesis": "will test eight temporal or similarity groups for each skipped node in layer two.",
-    "test": "Compare contiguous, interleaved and key-clustered groups inside skipped branches of layer two.",
-    "prerequisite": "Require grouped FP64 agreement, conservation of counts, matched leaves and causal suffix checks.",
-    "stop": "Stop on failed checks or 25 minutes compute.",
-    "cost": "Two frozen starts, 16 more report rows. Fit eight centers per head on train only.",
-    "evidence": [
-      "F174",
-      "F175",
-      "F176"
-    ]
-  },
-  {
     "id": "compact-clock",
     "track": "integration",
     "title": "Can compact Dense beat Cycle in the same training time?",

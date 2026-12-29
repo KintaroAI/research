@@ -1597,3 +1597,10 @@ found that repairing layer two recovered half the gap to full
 attention. Grouping layer one by byte removed exact access and
 degraded predictions. Revisit first-layer grouping if it preserves
 temporal detail and exact leaves.
+
+## Keep contiguous subdivisions as a control for clustering
+
+**29 December 2026.** [F177](llm-fundamentals/00177-search-groups/README.md)
+found no consistent advantage from training key centers over
+keeping eight adjacent groups. Revisit learning when it improves
+error on both starts and on actual text at equal read budgets.

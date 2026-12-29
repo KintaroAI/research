@@ -1614,7 +1614,12 @@ Restoring layer one recovered just 8–13%. Replacing all first-layer
 remote detail with per-byte means cost 0.19 and 0.43 bits/byte
 above Mean+. A full layer still makes the reader quadratic.
 
-[F177] will test eight temporal or similarity groups for each skipped node in layer two.
+[F177] **Compare learned grouping with nearby time intervals.** In
+layer two, keeping eight means per skipped region in time order
+saved 0.00552 and 0.00671 bits/byte against one. Clustering keys
+beat Time by 0.00170 on one start and lost 0.00057 on the other.
+Both remained over 0.05 above Full. Test attention outputs and
+ordinary loss separately. The latter includes error propagation.
 
 [F145] **separate finding a digit from choosing by order.** When two
 remote digits differed, Dense chose the first 582 times and the second

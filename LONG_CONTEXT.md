@@ -110,6 +110,9 @@ than an end-to-end model speedup.
 * [F176](llm-fundamentals/00176-search-layers/README.md) restored
   one full layer at a time. Layer two recovered over half the loss
   gap. Grouping layer one by byte damaged predictions.
+* [F177](llm-fundamentals/00177-search-groups/README.md) split
+  skipped regions in layer two into eight groups. Keeping nearby
+  bytes together improved both starts. Key clusters had no clear lead.
 
 ## Evaluation checklist
 
