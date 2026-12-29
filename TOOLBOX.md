@@ -1433,6 +1433,7 @@ Erasing remote summaries gave 12.5%. The longer cues exposed the
 answer 29.4 times as often. Separate ordering from exposure before
 crediting the progression itself.
 [Explore errors by digit](/home/user/data/research/llm-fundamentals/exp_00150/001_thin_cue/comparison.html).
+[F155] will test the same batches in three orders.
 
 [F147] shortened the cue. At 128 copies Cross and the exact reader
 with matched groups both solved every case. At 16 copies Cross got
@@ -3405,7 +3406,7 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-29 the toolbox links all **791 numbered reports**. The 246 recent records include replications,
+As of 2026-12-29 the toolbox links all **792 numbered reports**. The 247 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
@@ -3413,7 +3414,7 @@ used open tests and left the closed exam sealed.
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
 | Columns | 118 | [C17]–[C118] | Includes the earlier [C1]–[C16] baselines |
-| LLM fundamentals | 155 | [F22]–[F154] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
+| LLM fundamentals | 156 | [F22]–[F155] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 484 | [V482]–[V485] | Skips 00048 |
 
 A link under *Related* points to a variant, baseline, diagnostic or implementation in the same family. Some earlier
@@ -3731,6 +3732,7 @@ Run `./research check` after editing.
 [F152]: llm-fundamentals/00152-story-name/README.md
 [F153]: llm-fundamentals/00153-story-long/README.md
 [F154]: llm-fundamentals/00154-story-small-rate/README.md
+[F155]: llm-fundamentals/00155-cue-order/README.md
 
 [V1]: visual-motor-agent/00001-pixel-agent-and-babbling/README.md
 [V2]: visual-motor-agent/00002-acting-without-reward/README.md

@@ -1,0 +1,413 @@
+{
+  "id": "cue-order",
+  "plan": "llm-fundamentals/tasks/00143-cue-order.md",
+  "plan_sha256": "e1ab0dffcb74e39bd4d30966afe21945150601354c1f8d5bedb130f989a07477",
+  "setup": "RTX 3090, Cross. F150 final Thin Dense/Exact/Local/Cross + 960 Cross and final Direct Cross, starts 1471/1472. New probe 155999. Hash every permutation including starts 1551/1552.",
+  "claim": "Do the identical batches in each order support honest comparison on a qualified singleton probe?",
+  "input": [
+    {
+      "metric": "first digit",
+      "group": "1 block 1",
+      "op": "==",
+      "limit": 1,
+      "min_count": 512,
+      "reason": "All eight answers accessible through the same readout."
+    },
+    {
+      "metric": "first digit",
+      "group": "1 block 5",
+      "op": "==",
+      "limit": 1,
+      "min_count": 512,
+      "reason": "All eight answers accessible through the same readout."
+    },
+    {
+      "metric": "first digit",
+      "group": "1 block 9",
+      "op": "==",
+      "limit": 1,
+      "min_count": 512,
+      "reason": "All eight answers accessible through the same readout."
+    },
+    {
+      "metric": "first digit",
+      "group": "16 block 1",
+      "op": "==",
+      "limit": 1,
+      "min_count": 512,
+      "reason": "All eight answers accessible through the same readout."
+    },
+    {
+      "metric": "first digit",
+      "group": "16 block 5",
+      "op": "==",
+      "limit": 1,
+      "min_count": 512,
+      "reason": "All eight answers accessible through the same readout."
+    },
+    {
+      "metric": "first digit",
+      "group": "16 block 9",
+      "op": "==",
+      "limit": 1,
+      "min_count": 512,
+      "reason": "All eight answers accessible through the same readout."
+    },
+    {
+      "metric": "first digit",
+      "group": "128 block 1",
+      "op": "==",
+      "limit": 1,
+      "min_count": 512,
+      "reason": "All eight answers accessible through the same readout."
+    },
+    {
+      "metric": "first digit",
+      "group": "128 block 5",
+      "op": "==",
+      "limit": 1,
+      "min_count": 512,
+      "reason": "All eight answers accessible through the same readout."
+    },
+    {
+      "metric": "first digit",
+      "group": "128 block 9",
+      "op": "==",
+      "limit": 1,
+      "min_count": 512,
+      "reason": "All eight answers accessible through the same readout."
+    },
+    {
+      "metric": "overlap",
+      "group": "held suffixes",
+      "op": "==",
+      "limit": 0,
+      "min_count": 192,
+      "reason": "The fresh probe cannot share filler with training or previous probes."
+    },
+    {
+      "metric": "mismatch",
+      "group": "original starts and batches",
+      "op": "==",
+      "limit": 0,
+      "min_count": 12,
+      "reason": "Match ten F150 Thin chunks and both initializations."
+    },
+    {
+      "metric": "mismatch",
+      "group": "permutations",
+      "op": "==",
+      "limit": 0,
+      "min_count": 12,
+      "reason": "Verify all batch identities, doses, orders and common endings."
+    }
+  ],
+  "control": [
+    {
+      "metric": "suffix ceiling",
+      "group": "1 block 1",
+      "op": "==",
+      "limit": 0.125,
+      "min_count": 512,
+      "reason": "All alternatives have the same local bytes."
+    },
+    {
+      "metric": "suffix ceiling",
+      "group": "1 block 5",
+      "op": "==",
+      "limit": 0.125,
+      "min_count": 512,
+      "reason": "All alternatives have the same local bytes."
+    },
+    {
+      "metric": "suffix ceiling",
+      "group": "1 block 9",
+      "op": "==",
+      "limit": 0.125,
+      "min_count": 512,
+      "reason": "All alternatives have the same local bytes."
+    },
+    {
+      "metric": "suffix ceiling",
+      "group": "16 block 1",
+      "op": "==",
+      "limit": 0.125,
+      "min_count": 512,
+      "reason": "All alternatives have the same local bytes."
+    },
+    {
+      "metric": "suffix ceiling",
+      "group": "16 block 5",
+      "op": "==",
+      "limit": 0.125,
+      "min_count": 512,
+      "reason": "All alternatives have the same local bytes."
+    },
+    {
+      "metric": "suffix ceiling",
+      "group": "16 block 9",
+      "op": "==",
+      "limit": 0.125,
+      "min_count": 512,
+      "reason": "All alternatives have the same local bytes."
+    },
+    {
+      "metric": "suffix ceiling",
+      "group": "128 block 1",
+      "op": "==",
+      "limit": 0.125,
+      "min_count": 512,
+      "reason": "All alternatives have the same local bytes."
+    },
+    {
+      "metric": "suffix ceiling",
+      "group": "128 block 5",
+      "op": "==",
+      "limit": 0.125,
+      "min_count": 512,
+      "reason": "All alternatives have the same local bytes."
+    },
+    {
+      "metric": "suffix ceiling",
+      "group": "128 block 9",
+      "op": "==",
+      "limit": 0.125,
+      "min_count": 512,
+      "reason": "All alternatives have the same local bytes."
+    },
+    {
+      "metric": "mismatch",
+      "group": "archived decisions",
+      "op": "==",
+      "limit": 0,
+      "min_count": 16,
+      "reason": "Reproduce archived controls and erasures on the original probe."
+    },
+    {
+      "metric": "minimum hits",
+      "group": "Dense block 1",
+      "op": ">=",
+      "limit": 461,
+      "min_count": 2,
+      "reason": "Original Thin weights must qualify on fresh singleton fillers at both starts."
+    },
+    {
+      "metric": "minimum hits",
+      "group": "Dense block 5",
+      "op": ">=",
+      "limit": 461,
+      "min_count": 2,
+      "reason": "Original Thin weights must qualify on fresh singleton fillers at both starts."
+    },
+    {
+      "metric": "minimum hits",
+      "group": "Dense block 9",
+      "op": ">=",
+      "limit": 461,
+      "min_count": 2,
+      "reason": "Original Thin weights must qualify on fresh singleton fillers at both starts."
+    },
+    {
+      "metric": "minimum hits",
+      "group": "Exact block 1",
+      "op": ">=",
+      "limit": 461,
+      "min_count": 2,
+      "reason": "Original Thin weights must qualify on fresh singleton fillers at both starts."
+    },
+    {
+      "metric": "minimum hits",
+      "group": "Exact block 5",
+      "op": ">=",
+      "limit": 461,
+      "min_count": 2,
+      "reason": "Original Thin weights must qualify on fresh singleton fillers at both starts."
+    },
+    {
+      "metric": "minimum hits",
+      "group": "Exact block 9",
+      "op": ">=",
+      "limit": 461,
+      "min_count": 2,
+      "reason": "Original Thin weights must qualify on fresh singleton fillers at both starts."
+    },
+    {
+      "metric": "minimum hits",
+      "group": "Cross 960 block 1",
+      "op": ">=",
+      "limit": 461,
+      "min_count": 2,
+      "reason": "Original Thin weights must qualify on fresh singleton fillers at both starts."
+    },
+    {
+      "metric": "minimum hits",
+      "group": "Cross 960 block 5",
+      "op": ">=",
+      "limit": 461,
+      "min_count": 2,
+      "reason": "Original Thin weights must qualify on fresh singleton fillers at both starts."
+    },
+    {
+      "metric": "minimum hits",
+      "group": "Cross 960 block 9",
+      "op": ">=",
+      "limit": 461,
+      "min_count": 2,
+      "reason": "Original Thin weights must qualify on fresh singleton fillers at both starts."
+    },
+    {
+      "metric": "minimum hits",
+      "group": "Cross 2400 block 1",
+      "op": ">=",
+      "limit": 461,
+      "min_count": 2,
+      "reason": "Original Thin weights must qualify on fresh singleton fillers at both starts."
+    },
+    {
+      "metric": "minimum hits",
+      "group": "Cross 2400 block 5",
+      "op": ">=",
+      "limit": 461,
+      "min_count": 2,
+      "reason": "Original Thin weights must qualify on fresh singleton fillers at both starts."
+    },
+    {
+      "metric": "minimum hits",
+      "group": "Cross 2400 block 9",
+      "op": ">=",
+      "limit": 461,
+      "min_count": 2,
+      "reason": "Original Thin weights must qualify on fresh singleton fillers at both starts."
+    },
+    {
+      "metric": "shortcut errors",
+      "group": "block 1",
+      "op": "==",
+      "limit": 0,
+      "min_count": 8,
+      "reason": "Each Local or erased condition must give identical logits and exactly 64 hits."
+    },
+    {
+      "metric": "shortcut errors",
+      "group": "block 5",
+      "op": "==",
+      "limit": 0,
+      "min_count": 8,
+      "reason": "Each Local or erased condition must give identical logits and exactly 64 hits."
+    },
+    {
+      "metric": "shortcut errors",
+      "group": "block 9",
+      "op": "==",
+      "limit": 0,
+      "min_count": 8,
+      "reason": "Each Local or erased condition must give identical logits and exactly 64 hits."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "rotated",
+      "group": "1 block 1",
+      "op": "==",
+      "limit": 0,
+      "min_count": 512,
+      "reason": "The oracle must fail after changing the digit."
+    },
+    {
+      "metric": "rotated",
+      "group": "1 block 5",
+      "op": "==",
+      "limit": 0,
+      "min_count": 512,
+      "reason": "The oracle must fail after changing the digit."
+    },
+    {
+      "metric": "rotated",
+      "group": "1 block 9",
+      "op": "==",
+      "limit": 0,
+      "min_count": 512,
+      "reason": "The oracle must fail after changing the digit."
+    },
+    {
+      "metric": "rotated",
+      "group": "16 block 1",
+      "op": "==",
+      "limit": 0,
+      "min_count": 512,
+      "reason": "The oracle must fail after changing the digit."
+    },
+    {
+      "metric": "rotated",
+      "group": "16 block 5",
+      "op": "==",
+      "limit": 0,
+      "min_count": 512,
+      "reason": "The oracle must fail after changing the digit."
+    },
+    {
+      "metric": "rotated",
+      "group": "16 block 9",
+      "op": "==",
+      "limit": 0,
+      "min_count": 512,
+      "reason": "The oracle must fail after changing the digit."
+    },
+    {
+      "metric": "rotated",
+      "group": "128 block 1",
+      "op": "==",
+      "limit": 0,
+      "min_count": 512,
+      "reason": "The oracle must fail after changing the digit."
+    },
+    {
+      "metric": "rotated",
+      "group": "128 block 5",
+      "op": "==",
+      "limit": 0,
+      "min_count": 512,
+      "reason": "The oracle must fail after changing the digit."
+    },
+    {
+      "metric": "rotated",
+      "group": "128 block 9",
+      "op": "==",
+      "limit": 0,
+      "min_count": 512,
+      "reason": "The oracle must fail after changing the digit."
+    },
+    {
+      "metric": "max error",
+      "group": "projection",
+      "op": "<=",
+      "limit": 1e-08,
+      "min_count": 4,
+      "reason": "Reference forward and backward."
+    },
+    {
+      "metric": "max error",
+      "group": "attention",
+      "op": "<=",
+      "limit": 1e-08,
+      "min_count": 8,
+      "reason": "Independent attention computation."
+    },
+    {
+      "metric": "future influence",
+      "group": "GPU",
+      "op": "<=",
+      "limit": 1e-05,
+      "min_count": 4,
+      "reason": "Changes to future bytes leave earlier logits untouched."
+    },
+    {
+      "metric": "mismatch",
+      "group": "independent data and scoring",
+      "op": "==",
+      "limit": 0,
+      "min_count": 60,
+      "reason": "Rebuild all input chunks and audited decisions."
+    }
+  ]
+}

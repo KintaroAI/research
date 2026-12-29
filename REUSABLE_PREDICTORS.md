@@ -38,7 +38,8 @@ requires verified stable models before any scoring.
 [F150](llm-fundamentals/00150-thin-cue/README.md) got 1,536/1,536 with
 thinning on both starts. Match answer counts before crediting order.
 [F151](llm-fundamentals/00151-qk-scale/README.md) will test normalization
-after F150. Then use the 3090 for [F153](llm-fundamentals/tasks/00141-story-long.md),
+after F150. Then check [F155](llm-fundamentals/tasks/00143-cue-order.md)
+on the 3090. Qualify F154 stability before spending the remaining time on [F153](llm-fundamentals/tasks/00141-story-long.md),
 a native 8,192-byte comparison. Keep the closed exam sealed.
 
 **Image result.** [C116](column/00116-recursive-reuse/README.md)
