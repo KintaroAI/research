@@ -2089,6 +2089,8 @@ and two competent visual pairs remains open.
 
 ### Spatial and temporal compression
 
+[V486] will compare time allocation on observed cursor events.
+
 Group nearby frames into grids to save memory. Check whether the smallest object survives spatial compression and
 whether a grid spans a sudden change.
 
@@ -3723,7 +3725,7 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-29 the toolbox links all **838 numbered reports**. The 293 recent records include replications,
+As of 2026-12-29 the toolbox links all **839 numbered reports**. The 293 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
@@ -3732,7 +3734,7 @@ used open tests and left the closed exam sealed.
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
 | Columns | 121 | [C17]–[C121] | Includes the earlier [C1]–[C16] baselines |
 | LLM fundamentals | 199 | [F22]–[F198] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
-| Visual motor | 484 | [V482]–[V485] | Skips 00048 |
+| Visual motor | 485 | [V482]–[V486] | Skips 00048 |
 
 A link under *Related* points to a variant, baseline, diagnostic or implementation in the same family. Some earlier
 reports describe setup or partial results. Follow the report for status, exact comparisons and reproduction instructions.
@@ -4581,3 +4583,4 @@ Run `./research check` after editing.
 [V483]: visual-motor-agent/00483-slow-vision/README.md
 [V484]: visual-motor-agent/00484-visual-choice/README.md
 [V485]: visual-motor-agent/00485-visual-range/README.md
+[V486]: visual-motor-agent/00486-cursor-memory/README.md

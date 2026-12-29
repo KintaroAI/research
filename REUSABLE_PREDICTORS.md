@@ -12,6 +12,8 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+[Cursor test](visual-motor-agent/tasks/00501-cursor-memory.md) planned alongside the text studies.
+
 **[F198](llm-fundamentals/tasks/00186-summary-recursive.md) planned.** Test
 two-level summary compression with the original upper attention.
 

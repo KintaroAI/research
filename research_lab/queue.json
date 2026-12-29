@@ -1,5 +1,22 @@
 [
   {
+    "id": "cursor-memory",
+    "track": "integration",
+    "title": "Can a fixed visual memory budget follow rare events across time?",
+    "hypothesis": "A flexible split can preserve both event orderings after four-frame packing.",
+    "test": "Compare adaptive and fixed temporal exceptions with stratified random and chronological means on held mazes.",
+    "prerequisite": "Check the archived vision controls and every direct read on the new motions and two alignments.",
+    "stop": "Stop at failed admission, nonfinite outputs or 30 CPU minutes.",
+    "cost": "One frozen CPU codec, 288 mazes and six read policies.",
+    "evidence": [
+      "V450",
+      "V451",
+      "V452",
+      "F188",
+      "F189"
+    ]
+  },
+  {
     "id": "summary-recursive",
     "track": "integration",
     "title": "Can one learned root retain eight ordered messages?",
