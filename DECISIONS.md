@@ -1769,3 +1769,8 @@ used identical read counts and the same total refinement work. Idle scheduling f
 
 **29 December 2026.** [F206](llm-fundamentals/00206-attention-credit/README.md)
 spent the same amount as Time8, but even the best upgrade per four questions lost overall. Include the decision probe in the price.
+
+## Keep chronological grouping for delayed merges
+
+**29 December 2026.** [F207](llm-fundamentals/00207-attention-content/README.md)
+found no gain in pooled error from repeated widest-coordinate splits. Revisit if tail protection becomes the priority.

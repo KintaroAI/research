@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-29) · F00206 · Steady Time8 beat moving the same work between questions. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-29) · F00207 · Content sorting beats random and loses to time on aggregate. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 
@@ -202,6 +202,8 @@ count direct errors for both sets of phrases. Stop before report edits.
 [F205](00205-exception-budget/README.md) measures whether the peak key still exists in the index before measuring which candidates become votes.
 
 [F206](00206-attention-credit/README.md) accounts for the coarse probe before a second read. Log the prefix balance and peak as well as cumulative work.
+
+[F207](00207-attention-content/README.md) uses a balanced median split at each background merge with a chronological fallback.
 
 ## Build & Test Commands
 

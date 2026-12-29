@@ -1734,8 +1734,6 @@ All hierarchical readers learned faster early. No long-memory claim.
 
 [F204] will test whether attention on decoded roots can choose exact details to retrieve.
 
-[F207] will test balanced content sorting of old attention keys during idle periods.
-
 [F208] will move time groups between intervals inside a question under the original fixed workload.
 
 [F145] **separate finding a digit from choosing by order.** When two
@@ -1812,6 +1810,11 @@ gained under 0.5% and time means won on late output error.
 read for one quarter of questions and matched Time8 work exactly.
 Relative RMS rose 3.24% and 3.29%. Even the restricted oracle missed
 the fixed result overall. The exact option raised peak work 13.55×.
+
+[F207] **Compare temporal and similarity groups at equal size.**
+Four levels of median splits beat random and lowered P95 errors.
+Time16 still had lower aggregate error on both starts. A few
+extreme improvements can coexist with a weaker general reader.
 
 ### Local token mixing
 

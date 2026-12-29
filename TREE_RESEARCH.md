@@ -103,3 +103,5 @@ even if no query visits them. Charge work wherever it occurs.
 * [F205](llm-fundamentals/00205-exception-budget/README.md) · QueryPool recovered all 64 distractor pairs versus fixed zero. Text gains were below 0.5% and Time16 won.
 
 * [F206](llm-fundamentals/00206-attention-credit/README.md) · Disagreement met the causal allowance but raised RMS by 3.24% and 3.29%. Even the limited oracle missed steady Time8 overall.
+
+* [F207](llm-fundamentals/00207-attention-content/README.md) · Key grouping lowered the tail. Its late aggregate error rose 1.51% and 0.44% versus chronological means.

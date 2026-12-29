@@ -160,3 +160,11 @@ the most useful upgrade inside every group of four retrospectively
 lost overall. The occasional full read worked, but its peak cost
 was 13.55 times the fixed peak. Keep that option separate from the
 routine policy and count the decisions it displaces.
+
+### Does grouping by similarity help?
+
+[F207](llm-fundamentals/00207-attention-content/README.md)
+tested four balanced splits on the widest coordinate. Key grouping
+beat random and lowered the 95th percentile, but its late aggregate
+error exceeded consecutive means by 1.51% and 0.44% in two starts.
+Keep both measures when evaluating a background compressor.

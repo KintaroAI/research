@@ -30,21 +30,6 @@
     ]
   },
   {
-    "id": "attention-content",
-    "track": "integration",
-    "title": "Can idle sorting by key similarity help at the same read cost?",
-    "hypothesis": "will test balanced content sorting of old attention keys during idle periods.",
-    "test": "Group completed memory by key or value similarity at the original 16 chronological slots per root.",
-    "prerequisite": "Check dense references, undamaged time reads, ties, synthetic value alignment and prefix causality.",
-    "stop": "Stop on admission failure, nonfinite values or 12 minutes per command.",
-    "cost": "CPU, two starts, validation and report, no GPU or training.",
-    "evidence": [
-      "F178",
-      "F203",
-      "F188"
-    ]
-  },
-  {
     "id": "summary-query",
     "track": "integration",
     "title": "Can a frozen reader choose which old detail to reopen?",

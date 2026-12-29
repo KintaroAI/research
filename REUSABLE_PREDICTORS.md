@@ -12,17 +12,14 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-**[F208](llm-fundamentals/tasks/00196-attention-menu.md) planned.** Redistribute
-detail within a single query, retaining the Time8 slot count and charged work.
-
 **December 29 · [Five-priority study](TREE_RESEARCH.md) through 00:47 UTC.**
-[F206](llm-fundamentals/00206-attention-credit/README.md) · Disagreement met the causal allowance but raised RMS by 3.24% and 3.29%. Even the limited oracle missed steady Time8 overall.
+[F207](llm-fundamentals/00207-attention-content/README.md) · Key grouping lowered the tail. Its late aggregate error rose 1.51% and 0.44% versus chronological means.
 
-Verify sorted grouping. Try spending the same attention work on different intervals of a single query while the full models train.
+Verify F208 within-query allocation and the cursor flash controls. Continue the native 100k fits and F204 reader.
 
 Open work, including checks in progress
 
-[F202](llm-fundamentals/00202-branch-long/README.md) · [F204](llm-fundamentals/00204-summary-query/README.md) · [F207](llm-fundamentals/00207-attention-content/README.md)
+[F202](llm-fundamentals/00202-branch-long/README.md) · [F204](llm-fundamentals/00204-summary-query/README.md) · [F208](llm-fundamentals/00208-attention-menu/README.md)
 [V488](visual-motor-agent/00488-cursor-flash/README.md)
 
 [Earlier search guide](/home/user/data/research/2026-12-29-search/index.html) · [Learned summaries](LEARNED_SUMMARIES.md)
