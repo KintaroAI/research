@@ -52,6 +52,12 @@ def records(out, info, setup, width):
         ended = row['status'] == 'timeout'
 
 
+def signed_fit(row, record, checked):
+    """Retain all three identities required by F166's report reader."""
+    return dict(record=record, checkpoint=row['checkpoint'], meter=row['meter'],
+                initial=row['initial'], **checked)
+
+
 def verify(paths, width):
     out, cache, *_ = paths
     info, ident = identity(paths)
@@ -67,7 +73,7 @@ def verify(paths, width):
 
         with patch.object(audit, 'Reader', study.Reader), patch.object(audit, 'direct_check', fp64):
             checked = audit.reload_fit(path, row, data, bad)
-        fits[label] = dict(record=record, checkpoint=row['checkpoint'], meter=row['meter'], **checked)
+        fits[label] = signed_fit(row, record, checked)
         print(width, label, row['status'], 'FP64', checked['fp64'], 'score error', checked['max_gap'])
     assert fits and ident['setup'] == digest(out/'setup.json')
     write(out/str(width)/'verified.json', dict(**ident, width=width, device=gpu, fits=fits))

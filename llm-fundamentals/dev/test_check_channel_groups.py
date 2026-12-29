@@ -1,6 +1,6 @@
 import unittest
 
-from check_channel_groups import compare, verdict
+from check_channel_groups import audit, compare, signed_fit, verdict
 
 
 def fixture():
@@ -16,6 +16,17 @@ def fixture():
 
 
 class Tests(unittest.TestCase):
+    def test_record_reaches_original_report_reader(self):
+        row = dict(seed=1461, width=1024, arm='Cycle256', step=0, history=[],
+                   initial='start', checkpoint='end', meter='trace', draws='rows',
+                   rates='rates', parameters=12863488, status='nonfinite')
+        verified = signed_fit(row, 'record', dict(bad_meter=True, report=None, validation=None))
+        fit = audit.checked_fit(row, verified, 'record', True)
+        self.assertEqual(fit['initial'], 'start')
+        verified['initial'] = 'other'
+        with self.assertRaises(AssertionError):
+            audit.checked_fit(row, verified, 'record', True)
+
     def test_native(self):
         result = compare(1024, *fixture())
         self.assertEqual(result['half'], 'pass')
