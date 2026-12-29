@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-29)** · 156 experiments listed. [F00151](00151-qk-scale/README.md). Normalizing queries and keys kept both readers healthy through 20k at 0.0015 on one start. The extra work cost 33–35%.
+**State (2026-12-29)** · 158 experiments listed. [F00155](00155-cue-order/README.md). Descending order transferred most consistently before singleton practice. All 12 fits reached perfect recall after 480 common updates.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -327,7 +327,7 @@ pip install torch numpy
 | [00152-story-name](./00152-story-name/) | Planned | Swap a single name in a held story and measure the response at the next mention, split by distance. |
 | [00153-story-long](./00153-story-long/) | Deferred | F157 takes priority due to instability of the plain readers. |
 | [00154-story-small-rate](./00154-story-small-rate/) | Running | Reduce only the peak rate after Dense lost accuracy on the first F149 start. |
-| [00155-cue-order](./00155-cue-order/) | Running | Match cue counts while changing the order of the same batches for Cross. |
+| [00155-cue-order](./00155-cue-order/) | Negative | Descending practice passed on 4/4 before singletons, alternating on 1/4 and reversed on 0/4. No ten-point lead over both alternatives on every start. All 12 perfect after 480 common updates. |
 | [00156-story-normalized](./00156-story-normalized/) | Planned | If F154 fails, test F151 normalization at 0.0003 through 100k updates. |
 | [00157-story-normalized-long](./00157-story-normalized-long/) | Planned | Train with normalized queries and keys on two 8,192-byte rows and measure quality and speed. |
 

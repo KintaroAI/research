@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-29) · F00151 · Normalizing queries and keys kept both readers healthy through 20k at 0.0015 on one start. The extra work cost 33–35%. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-29) · F00155 · Descending order transferred most consistently before singleton practice. All 12 fits reached perfect recall after 480 common updates. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 
@@ -34,6 +34,10 @@ can miss a late collapse. Retain the complete trajectory and measure both reader
 [F151](00151-qk-scale/README.md) normalizes per head before pooling.
 Restore the same projection hooks for scoring and generation. The
 state dict alone cannot encode which attention transform was used.
+
+[F155](00155-cue-order/README.md) trained the same 960 repeated
+digit batches in three orders. Test before and after singleton practice.
+A common suffix of 480 steps erased the early ordering advantage.
 
 ## Build & Test Commands
 

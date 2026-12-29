@@ -59,20 +59,6 @@
     ]
   },
   {
-    "id": "cue-order",
-    "track": "exploration",
-    "title": "Do longer cues need to come first?",
-    "hypothesis": "A sorted progression helps beyond the number of appearances of the answer.",
-    "test": "Keep exactly 480 steps at 128 copies, 480 at 16 and 1440 at one. Compare descending, interleaved and reversed lead-in with identical final practice.",
-    "prerequisite": "Reproduce F150 and check singleton transfer, local paths and erasure.",
-    "stop": "No ordering claim if equally many copies in another order work as well.",
-    "cost": "GPU, short single-digit practice",
-    "evidence": [
-      "F150",
-      "F147"
-    ]
-  },
-  {
     "id": "story-name",
     "track": "main",
     "title": "Can a distant name change a natural completion?",

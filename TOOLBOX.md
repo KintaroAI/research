@@ -1450,7 +1450,13 @@ Erasing remote summaries gave 12.5%. The longer cues exposed the
 answer 29.4 times as often. Separate ordering from exposure before
 crediting the progression itself.
 [Explore errors by digit](/home/user/data/research/llm-fundamentals/exp_00150/001_thin_cue/comparison.html).
-[F155] will test the same batches in three orders.
+[F155] matched the batches. Before any singleton practice, descending
+passed on 4/4, alternating on 1/4 and reversed on 0/4. Alternating tied
+descending once, ruling out the proposed ten-point lead on every start.
+After 480 common single-copy updates all 12 fits scored 1,536/1,536.
+At the end all passed and erasure gave chance. The digit stands out
+among uppercase letters. Test a less distinctive cue in natural stories.
+[Compare orders](/home/user/data/research/llm-fundamentals/exp_00155/001_order/comparison.html).
 
 [F147] shortened the cue. At 128 copies Cross and the exact reader
 with matched groups both solved every case. At 16 copies Cross got

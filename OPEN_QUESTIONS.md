@@ -677,3 +677,10 @@ and does the added work erase the speed advantage at longer lengths?
 **29 December 2026.** [C119](column/00119-selector-swap/README.md)
 solved rekeying with 256 answers at a known change. Can the system
 detect a change and retarget a frozen reader with one label per step?
+
+## How much of the ordering benefit is recent practice?
+
+**29 December 2026.** [F155](llm-fundamentals/00155-cue-order/README.md)
+showed different transfer at equal exposure before singleton training.
+Give all three orders an identical last 120 batches at 16 copies.
+Does the earlier order still matter?

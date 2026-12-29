@@ -1389,3 +1389,10 @@ cost on this short run. If F154 is unstable, carry it forward at
 ruled out both selector learning rates as reliable adaptation methods.
 Restart worked late at the cost of disrupting untouched routes. Keep
 the permutation control and remove knowledge of the change time.
+
+## Separate immediate transfer from final recall
+
+**29 December 2026.** [F155](llm-fundamentals/00155-cue-order/README.md)
+favored descending practice for early transfer across starts. A common
+480-step suffix erased that gap. There is no demonstrated need for a
+particular order at the larger budget. Prioritize names in real stories.

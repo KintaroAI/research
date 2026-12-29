@@ -37,12 +37,16 @@ requires verified stable models before any scoring.
 [F147](llm-fundamentals/00147-typed-cue/README.md) got 60.5% and
 100% with 16 repeats. The first Dense replication missed single digits.
 [F150](llm-fundamentals/00150-thin-cue/README.md) got 1,536/1,536 with
-thinning on both starts. Match answer counts before crediting order.
+thinning on both starts. [F155](llm-fundamentals/00155-cue-order/README.md)
+matched answer counts. Only descending practice passed all starts
+before singletons. All 12 were perfect after 480 singleton updates.
 [F151](llm-fundamentals/00151-qk-scale/README.md) kept both readers
 learning for 20k with normalization. Dense 0.84477 and Cross 0.96283
-bits/byte. Updates cost 33–35% more. Check [F155](llm-fundamentals/tasks/00143-cue-order.md)
-on the 3090. Follow it with [F157](llm-fundamentals/tasks/00145-story-normalized-long.md)
-at 8,192 with normalized queries and keys. F153 is deferred. Use
+bits/byte. Updates cost 33–35% more. [F157](llm-fundamentals/tasks/00145-story-normalized-long.md)
+is training on the 3090 at 8,192 with normalized queries and keys.
+See `./lab status norm157` and `/tmp/loglm-4aJuAh/157/main.log`.
+Start pair two only if stable and the first wall time plus 5%
+fits by 11:40 UTC. F153 is deferred. Use
 [F156](llm-fundamentals/tasks/00144-story-normalized.md) on the 4090
 if the F154 pair fails. Keep the closed exam sealed.
 
