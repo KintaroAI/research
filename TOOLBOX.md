@@ -1335,6 +1335,8 @@ fresh scenes. Exchanged cues gave half. More early errors preceded
 the improvement. The list of candidates and groups was supplied, and
 the linear sender passed too. [Inspect the choices](/home/user/data/research/column/exp_00115/001_all_endpoints/comparison.html).
 
+[C116] is testing a third reader over two frozen comparisons.
+
 [Back to the problem list](#find-a-tool)
 
 ## Transformer fundamentals
@@ -3363,14 +3365,14 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-29 the toolbox links all **784 numbered reports**. The 239 recent records include replications,
+As of 2026-12-29 the toolbox links all **785 numbered reports**. The 240 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
 | Series | Reports | December 27–29 additions | Numbering |
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
-| Columns | 115 | [C17]–[C115] | Includes the earlier [C1]–[C16] baselines |
+| Columns | 116 | [C17]–[C116] | Includes the earlier [C1]–[C16] baselines |
 | LLM fundamentals | 151 | [F22]–[F150] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 484 | [V482]–[V485] | Skips 00048 |
 
@@ -3530,6 +3532,7 @@ Run `./research check` after editing.
 [C113]: column/00113-patch-logic/README.md
 [C114]: column/00114-cue-endpoints/README.md
 [C115]: column/00115-all-endpoints/README.md
+[C116]: column/00116-recursive-reuse/README.md
 
 [F1]: llm-fundamentals/00001-karpathy-gpt-local/README.md
 [F2]: llm-fundamentals/00002-llama2c-shakespeare/README.md

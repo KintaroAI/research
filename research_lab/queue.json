@@ -46,6 +46,21 @@
     ]
   },
   {
+    "id": "qk-scale",
+    "track": "exploration",
+    "title": "Prevent extreme attention scores without raising sequence cost",
+    "hypothesis": "Per-head query and key normalization may keep the higher-rate readers trainable.",
+    "test": "At the original peak rate, compare Dense and Cross with and without normalization at fixed inputs. Check saturated heads, gradient norms, held scores and time.",
+    "prerequisite": "Verify bounded logits, both gradient paths, unchanged values, causal dependence and actual reproduction of the failure.",
+    "stop": "If the plain reader remains stable, report that the failure is unconfirmed for that run. Reject mitigations that disrupt learning.",
+    "cost": "3090, matched 20k follow-up",
+    "evidence": [
+      "F144",
+      "F146",
+      "F148"
+    ]
+  },
+  {
     "id": "rate-check",
     "track": "infrastructure",
     "title": "Diagnose an unstable full-attention control",
