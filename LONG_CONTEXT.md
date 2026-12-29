@@ -2,6 +2,8 @@
 
 **29 December 2026** · [Research handoff](REUSABLE_PREDICTORS.md#where-to-resume) · [Our text experiments](TOOLBOX.md#causal-block-summaries-and-crossed-channels)
 
+[Test a new attention algorithm offline](ATTENTION_REPLAY.md) using real saved queries.
+
 **The important distinction is between accepting a long prompt and using its details.**
 At a million tokens, a full causal layer has 500,000,500,000 allowed
 query–key pairs per head. A system can reduce memory traffic, change
@@ -113,6 +115,9 @@ than an end-to-end model speedup.
 * [F177](llm-fundamentals/00177-search-groups/README.md) split
   skipped regions in layer two into eight groups. Keeping nearby
   bytes together improved both starts. Key clusters had no clear lead.
+* [F178](llm-fundamentals/00178-attention-replay/README.md) exported
+  complete attention matrices and a [portable replay tool](ATTENTION_REPLAY.md).
+  The previous query found similar blocks but more than doubled output error.
 
 ## Evaluation checklist
 

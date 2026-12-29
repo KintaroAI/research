@@ -24,7 +24,7 @@ The [December 27 summary](/home/user/data/research/2026-12-27/morning.html) and 
 
 ## Find a tool
 
-147 entries in 20 categories. Short links open the original reports. **S** means [sorting](thalamus-sorter/README.md),
+148 entries in 20 categories. Short links open the original reports. **S** means [sorting](thalamus-sorter/README.md),
 **C** means [columns](column/README.md), **F** means [LLM fundamentals](llm-fundamentals/README.md)
 and **V** means [visual motor](visual-motor-agent/README.md).
 For example, [V100] opens experiment `vm-00100`.
@@ -1621,8 +1621,6 @@ beat Time by 0.00170 on one start and lost 0.00057 on the other.
 Both remained over 0.05 above Full. Test attention outputs and
 ordinary loss separately. The latter includes error propagation.
 
-[F178] will compare reconstruction of attention rows and outputs offline with held-out queries and a pluggable NumPy interface.
-
 [F145] **separate finding a digit from choosing by order.** When two
 remote digits differed, Dense chose the first 582 times and the second
 583 times in 1,344 conflicts. Both Dense pilots missed the 90% gate.
@@ -1650,6 +1648,17 @@ with matched groups both solved every case. At 16 copies Cross got
 summaries restored chance. For one digit, Dense went from a perfect
 pilot to 50% on the first main start. This stopped that comparison.
 [Inspect the per-digit errors](/home/user/data/research/llm-fundamentals/exp_00147/001_typed_cue/comparison.html).
+
+### Offline attention replay
+
+[F178] **Try new selectors without reloading the model.**
+[Guide](ATTENTION_REPLAY.md) · [Inspect the matrix](/home/user/data/research/llm-fundamentals/exp_00178/001_replay/comparison.html).
+Use a saved query and the existing KV prefix. Score both total variation
+of the attention row and error in the value output. Count index probes
+separately from selected entries. A previous query still hit the peak
+remote block 74–75% of the time versus 78% for the current query, but
+more than doubled output error. Later states in the archive came from
+the original model. Confirm language quality in all layers [F175].
 
 ### Local token mixing
 

@@ -12,19 +12,15 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-**[F178](llm-fundamentals/tasks/00166-attention-replay.md) in progress.** Record all QKV and
-full head outputs once. Score attention approximations without loading a model.
+**December 29 · [F178](llm-fundamentals/00178-attention-replay/README.md) complete.**
+[Offline replay guide](ATTENTION_REPLAY.md) · [Matrix explorer](/home/user/data/research/llm-fundamentals/exp_00178/001_replay/comparison.html)
+· [Long-context catalog](LONG_CONTEXT.md). CPU replay recovered native
+answers within 0.000003. Reusing the previous query more than doubled
+head error despite similar peak retrieval.
 
-**December 29 · [F177](llm-fundamentals/00177-search-groups/README.md) complete.**
-Eight subgroups per rejected layer-two node helped both starts.
-Similarity clustering had no consistent edge over time. Both
-missed the +0.05 tolerance against Full. [Long-context catalog](LONG_CONTEXT.md) ·
-[Interactive head](/home/user/data/research/llm-fundamentals/exp_00174/001_routes/comparison.html).
-
-**Next through 19:08 UTC.** Build standalone replay of recorded
-attention rows. Score truncated or approximated attention without
-invoking the model. Retest better policies through all layers.
-Keep F173 compact timing and shared block routing for follow-up.
+**Next through 19:08 UTC.** Share only the selection between
+successive queries. Use each fresh query for all weights. Check
+downstream loss and speed. Keep the F173 compact timing control deferred.
 
 [December 28 interactive guide](/home/user/data/research/2026-12-28/morning.html) · [All 90 reports, plans and demos](/home/user/data/research/2026-12-28/reports.html) · [Offline ZIP](/home/user/data/research/2026-12-28.zip)
 

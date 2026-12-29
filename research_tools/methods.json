@@ -1851,8 +1851,40 @@
     ],
     "related": {
       "banded-feedforward-weights": "Distinguish an actual smaller matrix multiplication from a masked dense layer.",
-      "multiscale-local-attention": "Keep nearby exact data and summarize what is further away."
+      "multiscale-local-attention": "Keep nearby exact data and summarize what is further away.",
+      "offline-attention-replay": "Screen selectors on captured queries before modifying the complete model."
     },
-    "next": "Record real queries, keys, values and dense answers once. Compare algorithms on held-out rows without invoking a Transformer."
+    "next": "Use the replay benchmark to compare sharing only route choices while rescoring every key with the actual query."
+  },
+  "offline-attention-replay": {
+    "aliases": [
+      "attention replay",
+      "attention matrix",
+      "attention reconstruction",
+      "cross token attention",
+      "QKV replay",
+      "KV search benchmark"
+    ],
+    "inputs": "One causal head after its Q and K transforms. Provide [time,3,width] QKV or the prepared F157 NumPy pack. GPU only for initial capture.",
+    "outputs": "Full and estimated attention rows, total variation, weighted value error, exact remote retrieval, routing probes and summary counts.",
+    "evidence": "F178 reproduced 8,192 native head outputs within 0.000003 and exported two complete 8,192 by 8,192 matrices.",
+    "limits": "Recorded queries assume original dense histories. Replay does not propagate approximation errors or create queries for new text. F175 tests four layers together.",
+    "negative": {
+      "F178": "Lag still hit 74–75% of peak blocks but more than doubled value-output error. Block hits alone are insufficient."
+    },
+    "code": [
+      "llm-fundamentals/dev/attention_replay.py:rows",
+      "llm-fundamentals/dev/attention_replay.py:evaluate",
+      "llm-fundamentals/dev/attention_replay.py:Prefix",
+      "llm-fundamentals/dev/attention_capture.py",
+      "llm-fundamentals/dev/attention_example.py:select",
+      "llm-fundamentals/dev/attention_benchmark.py",
+      "llm-fundamentals/dev/attention_page.py",
+      "llm-fundamentals/dev/check_attention_matrices.py"
+    ],
+    "related": {
+      "causal-block-summaries-and-crossed-channels": "Check a promising policy in all layers after replay."
+    },
+    "next": "Use the replay benchmark to compare sharing only route choices while rescoring every key with the actual query."
   }
 }

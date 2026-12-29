@@ -880,3 +880,11 @@ showed that different groupings helped next-byte prediction.
 Isolate single heads by saving their inputs and dense reference.
 Compare row reconstruction and value output, then check complete
 readers for the most promising methods.
+
+## How long can a search path be reused if every query gets its own weights?
+
+**29 December 2026.** [F178](llm-fundamentals/00178-attention-replay/README.md)
+found similar peak retrieval with a one-step lag, but high
+output error. Reuse only the selected intervals while scoring
+with current queries. Compare aligned tile sizes and test the
+largest viable size through all layers.

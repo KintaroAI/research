@@ -1604,3 +1604,11 @@ temporal detail and exact leaves.
 found no consistent advantage from training key centers over
 keeping eight adjacent groups. Revisit learning when it improves
 error on both starts and on actual text at equal read budgets.
+
+## Keep capture and evaluation separate
+
+**29 December 2026.** [F178](llm-fundamentals/00178-attention-replay/README.md)
+reproduced full attention on a new CPU-only path. Reuse the
+capture to screen competing selectors. Confirm downstream predictions
+before changing full readers. Recapture if the weights, normalization,
+input history or positional transform change.

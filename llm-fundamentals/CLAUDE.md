@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-29) · F00177 · Time and similarity groups improved layer-two summaries. Neither met the loss margin. Test saved attention rows next. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-29) · F00178 · NumPy replay verified 8,192 attention rows without loading the model. Reusing a previous query doubled output error. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 
@@ -130,6 +130,10 @@ alongside the error in individual heads. Every full-layer repair is quadratic.
 
 [F177](00177-search-groups/README.md) compares equal slot counts inside rejected nodes. Fit centers only
 on training keys. Keep the Time control, per-row uncertainty and full-reader comparison.
+
+[F178](00178-attention-replay/README.md) separates GPU capture from CPU replay. [Guide](../ATTENTION_REPLAY.md).
+Use the prepared pack, show both row and output error, and recheck promising
+methods through the full reader.
 
 ## Build & Test Commands
 

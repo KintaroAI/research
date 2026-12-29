@@ -79,7 +79,7 @@ and [self-generated retention tests](TOOLBOX.md#self-generated-retention-tests).
 | Question | Where to look |
 |---|---|
 | What is active and how do we work here? | [Repository overview](README.md#topics) · [Workflow, data locations and conventions](CLAUDE.md) |
-| How can a long context retain precise details? | [Long-context methods and searchable memory](LONG_CONTEXT.md) |
+| How can a long context retain precise details? | [Long-context methods and searchable memory](LONG_CONTEXT.md) · [Attention replay without model weights](ATTENTION_REPLAY.md) |
 | How could predictors branch, protect skills and reuse layers? | [Branching and local prediction](BRANCHING.md) · [Weight protection and shared layers](TRANSFORMER_PLANE.md) |
 | How could cells organize and route signals? | [Cortical competition](CORTICAL_COLUMNS.md) · [Thalamus and sorting](THALAMUS.md) · [Local learning and reward](LOCAL_LEARNING.md) |
 | How could predictors teach or inform each other? | [Communication](COMMUNICATION.md) · [Masked prediction and slower teachers](MASKED_PREDICTION.md) |

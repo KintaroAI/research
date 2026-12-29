@@ -21,3 +21,9 @@ demo:
 	$(CPU) -B ../dev/attention_replay.py "$(OUT)/pack" --case report-1461 --layer 2 --head 1 --positions 4095,8191 --plugin ../dev/attention_example.py --out "$(OUT)/example"
 page:
 	$(CPU) -B ../dev/attention_page.py "$(OUT)"
+.PHONY: matrices
+matrices:
+	$(CPU) -B ../dev/attention_replay.py "$(OUT)/pack" --case report-1461 --layer 2 --head 1 --positions all --methods Full,Tree --out "$(OUT)/matrices"
+.PHONY: check-matrices
+check-matrices:
+	$(CPU) -B ../dev/check_attention_matrices.py "$(OUT)"

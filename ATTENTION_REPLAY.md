@@ -1,0 +1,141 @@
+# Testing token-to-token attention without rerunning the model
+
+[Long-context catalog](LONG_CONTEXT.md) · [F178 evaluation](llm-fundamentals/00178-attention-replay/README.md) · [Matrix explorer](/home/user/data/research/llm-fundamentals/exp_00178/001_replay/comparison.html) · [One search path](/home/user/data/research/llm-fundamentals/exp_00174/001_routes/comparison.html)
+
+## Quick start
+
+**Capture once. Change a search rule and replay the same queries.**
+A prepared [capture](/home/user/data/research/llm-fundamentals/exp_00178/001_replay/pack/manifest.json)
+contains the inputs and outputs of every head in two small pretrained
+TinyStories models. Replay needs Python 3 and NumPy. It runs offline
+on CPU. Start at the repository root.
+
+```bash
+export OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
+pack="$HOME/data/research/llm-fundamentals/exp_00178/001_replay/pack"
+python3 llm-fundamentals/dev/attention_replay.py "$pack" \
+  --case report-1461 --layer 2 --head 1 --positions 4095,8191 \
+  --methods Full,Local,Recent,Mean,Tree,Time8,Lag \
+  --plugin llm-fundamentals/dev/attention_example.py \
+  --out /tmp/my-attention
+```
+
+Choose `validation-1461`, `validation-1462`, `report-1461` or `report-1462`.
+Layer and head numbers start at 1. Byte positions start at 0. Try
+`--positions 4032:4096` for 64 adjacent rows. Use `--positions all`
+for a whole matrix. Omit `--out` to keep just terminal metrics.
+
+Each method writes a NumPy matrix of shape (requested rows, sequence
+length). Columns are original token positions. Future entries are zero.
+At 8,192 positions one whole FP32 matrix is 256 MiB per method.
+A single row is 32 KiB. The exporter streams rows. For large contexts
+use a few positions and keep the dense reference cost separate.
+
+```python
+import numpy as np
+
+p = np.load("/tmp/my-attention/Tree.npy", mmap_mode="r")
+print("Most attended positions in the last query", p[-1].argsort()[-8:][::-1])
+print("Row sums", p.sum(axis=1))
+```
+
+`index.json` records positions and column names for `metrics.npz`.
+`outputs.npz` has the resulting 64-number vectors. If you have your
+own projected tensors, pass a single `.npy` file in place of the pack.
+Use shape **[time, 3, head width]**, ordered Q, K, V. Supply one
+causal head after position transformations, with standard dot-product
+scaling. An arbitrary model may require different scaling, extra biases,
+cross-attention masks or a different query-to-KV head mapping.
+
+## What information is available?
+
+At position t, take the recorded query q and append just the new K and V
+to a growing cache. The current position can attend to itself. An algorithm
+may open earlier keys exactly, approximate a group or omit it. The evaluator
+computes the real row after collecting the proposed reads.
+
+```text
+reference row    = softmax(q · K[0:t+1]ᵀ / sqrt(head width))
+reference output = reference row × V[0:t+1]
+summary score    = q · mean(K in group) / sqrt(head width) + log(group size)
+```
+
+The previous attention matrix alone loses information. Hold the prefix
+fixed and change only the next query. All earlier rows stay identical,
+but the new row can be completely different. A recorded query lets us
+test that step without any model weights. A completely new text still
+requires projection by a model. Every later query here came from the
+original full model. Replaying a modified attention rule does not
+propagate its errors to later layers. Use an [all-layer test](llm-fundamentals/00175-search-reader/README.md)
+for that question.
+
+## Plug in a new search rule
+
+Copy [the flat block example](llm-fundamentals/dev/attention_example.py)
+or save the following as a local Python file. Use its path with
+`--plugin`. Only load trusted code.
+
+```python
+def select(q, memory, beam):
+    # Open the first few old blocks exactly. Drop all other remote data.
+    count = min(memory.cut, beam * memory.leaf)
+    return [(i, 1) for i in range(count)]
+```
+
+* The argument `q` is the new query. `memory.length` counts visible
+  positions including self. `memory.cut` is the exclusive end of
+  remote history. The preceding complete 128-byte block and the
+  causal current block are read automatically.
+* `memory.keys(starts, widths)` fetches exact keys for width 1 or
+  group means for aligned power-of-two ranges. A scalar width can
+  serve many starts. Candidate key reads count separately from
+  final payload reads. Avoid reading every key to decide which
+  keys to read. The example deliberately scans all leaf means
+  to provide a strong comparison.
+* Return disjoint `(start, width)` pairs entirely below `memory.cut`.
+  Width 1 opens an exact position, larger powers of two read one
+  weighted summary. Each start must be a multiple of its width.
+  An omitted region gets zero weight. The default limit is 4 × 32
+  exact remote positions. Change it with `--beam`. The program
+  checks this limit and reports additional probes and summary reads.
+  It places no hard cap on those additional costs.
+* To change weighting too, return `dict(cells=pairs, logits=scores)`
+  with one finite, **unnormalized log mass** per pair. Include any
+  size correction yourself. Exact local scores remain unchanged.
+  The readout mixes all chosen keys and local positions in one softmax.
+* A summary contributes its average value. The evaluator can therefore
+  expand its weight evenly over its positions to compare with the dense
+  matrix. Expansion belongs to scoring. It is unnecessary to produce
+  the candidate vector. Candidates never receive the reference row.
+  This is a trusted research interface, with accounting through its
+  public methods. Python code is unsandboxed.
+
+## Reading the metrics
+
+| Measurement | Interpretation |
+|---|---|
+| TV | Half the sum of absolute probability differences on a row. Zero is exact. |
+| Relative RMS | Combined output error norm divided by the full output norm. Values that look alike can make this small even with an inaccurate attention row. |
+| Remote mass | Fraction of original distant probability recovered in exact reads. Approximate summaries get no credit. Undefined without remote history. |
+| Peak | Did an exact read touch the remote 32-byte block with highest total original probability? |
+| Exact old, local and summary reads | Number of entries used in the weighted output. |
+| Index reads | Extra candidate keys scored before the final selection. The flat example scans all old blocks. Count these even if payloads are sparse. |
+
+`Full` reads all positions. `Local` sees only the automatic recent window.
+`Recent` opens the most recent four old blocks and keeps the rest
+as summaries. `Mean` selects by the current query and drops skipped
+branches. `Tree` makes the same selection and retains one summary for
+each skipped sibling. `Time8` keeps eight time subgroups per skipped
+sibling on the tested head. `Lag` runs Tree with the **preceding**
+query for selection and weighting on the current prefix.
+
+## Capture or rerun the study
+
+The [capture script](llm-fundamentals/dev/attention_capture.py)
+uses the two [F157](llm-fundamentals/00157-story-normalized-long/README.md)
+checkpoints and the F146 cache. Follow [the experiment Makefile](llm-fundamentals/00178-attention-replay/Makefile).
+Only `make capture` needs the frozen models and a GPU.
+The archive contains NumPy arrays and a hash manifest. The main
+[replay module](llm-fundamentals/dev/attention_replay.py) is self-contained.
+For a fast loop copy the pack to local storage once. Do not overwrite
+the original captures when experimenting.
