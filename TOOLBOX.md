@@ -1511,7 +1511,14 @@ Every configuration kept at least 94% of the 256–511 name count.
 Check interacting layers separately. All passing patterns remain
 quadratic. [Toggle layers](/home/user/data/research/llm-fundamentals/exp_00164/001_layers/comparison.html).
 
-[F165] will test whether crossing 128-wide groups at width 2,048 saves at least 20% of full-attention update time.
+[F165] **isolate width from sequence length.** Keep ordinary causal
+attention. On the 4090 at width 2,048 and length 512, crossing
+128-wide groups inside each map (Butterfly) gave 2.39× throughput.
+Rotating one pairing per map (Cycle) gave 3.89×. Fixed gave 4.09×.
+At width 256 all three lost to Dense on median update time.
+Butterfly scales as D log D for projections. Cycle needs log₂(D/64)
+maps for full reach. All keep quadratic attention over tokens.
+[Inspect the paths and timings](/home/user/data/research/llm-fundamentals/exp_00165/001_cost/comparison.html).
 
 [F166] will check if Cycle stays within 0.05 bits per byte of Dense on two TinyStories starts with normal attention.
 

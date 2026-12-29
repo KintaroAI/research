@@ -776,3 +776,10 @@ compare a trained local-only reader with fixed empty slots against
 Tree at equal exposure. Exchange summaries between unrelated stories
 at matching positions. Stacked local layers can still propagate
 information across several blocks.
+
+## Does changing partners earn its cost on real bytes?
+
+**29 December 2026.** [F165](llm-fundamentals/00165-channel-cost/README.md)
+made fixed pairs the fastest wide control. Compare Cycle and Fixed on
+the same starts. Would a compact dense model at the same parameter
+budget learn faster than either? Keep the full causal context.

@@ -15,21 +15,6 @@
     ]
   },
   {
-    "id": "channel-cost",
-    "track": "integration",
-    "title": "Can generalized crossing accelerate full-attention updates?",
-    "hypothesis": "will test whether crossing 128-wide groups at width 2,048 saves at least 20% of full-attention update time.",
-    "test": "Compare Dense, Butterfly, Cycle and Fixed over four widths and four paired rounds with full causal attention on one 4090.",
-    "prerequisite": "Check FP64 wiring, full history, normalization, gradients and eight eager versus captured updates per cell.",
-    "stop": "No timing unless all cells pass. Stop on numerical failure, OOM or a twelve minute setup and timing budget.",
-    "cost": "One 4090, under twelve minutes excluding admission and topic tests",
-    "evidence": [
-      "F143",
-      "F156",
-      "F159"
-    ]
-  },
-  {
     "id": "tree-recall",
     "track": "main",
     "title": "Does the 8k Tree use a changed name in a real story?",

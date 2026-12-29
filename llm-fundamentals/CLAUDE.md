@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-29) · F00161 · At 8k, Tree beat full attention on byte loss on both starts. F159 measured 1.50× training throughput on one 4090. Long-range recall remains open. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-29) · F00165 · At width 2,048 with full attention, Butterfly and Cycle trained 2.39× and 3.89× faster than Dense on random bytes. F166 checks TinyStories learning. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 
@@ -86,6 +86,10 @@ as a separate requirement from the name count. Any F stays quadratic.
 Use `make readback` there to check the saved states and compare all
 128 blocks without a GPU. Keep F151 normalization on for inference.
 Use F159 for timing and F158 for the separate 2k name intervention.
+
+[F165](00165-channel-cost/README.md) uses full causal attention in every reader.
+Use `channel_model.Reader` for the width tests. Keep the independent
+`channel_reference` check and measured update timing alongside operation counts.
 
 ## Build & Test Commands
 

@@ -1497,3 +1497,11 @@ was slower and reduced accuracy in the present implementation.
 Keep full channels for the next recall test. Revisit grouping if a
 different implementation wins full-update timing without losing
 quality. A byte loss lead alone does not qualify a memory mechanism.
+
+## Separate channel scaling from context compression
+
+**29 December 2026.** [F165](llm-fundamentals/00165-channel-cost/README.md)
+confirmed both ways of crossing accelerate wide full-attention steps.
+Use normal attention for channel tests. Keep a fixed pairing control
+since it had the best throughput. Treat structural reach, parameter
+count, observed training speed and predictive quality separately.
