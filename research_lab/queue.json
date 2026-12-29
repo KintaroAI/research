@@ -1,5 +1,20 @@
 [
   {
+    "id": "span-probe",
+    "track": "integration",
+    "title": "Can one wide layer recover changed names?",
+    "hypothesis": "will localize the need for exact blocks within four layers.",
+    "test": "Expose exact previous blocks in one layer, with near and far controls on the original F195 evidence.",
+    "prerequisite": "Recover F195 Dense and pass direct-mask, scoring and causal invariance checks.",
+    "stop": "Stop after any failed control, nonfinite scores or 12 minutes per command.",
+    "cost": "Two frozen F157 checkpoints on the 4090.",
+    "evidence": [
+      "F157",
+      "F195",
+      "F202"
+    ]
+  },
+  {
     "id": "attention-moments",
     "track": "integration",
     "title": "Can a few moments recover what time averages miss?",

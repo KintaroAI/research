@@ -12,6 +12,8 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+**[F210](llm-fundamentals/tasks/00198-span-probe.md) planned.** Check whether one wide layer can access medium-distance evidence.
+
 **[F209](llm-fundamentals/tasks/00197-attention-moments.md) in preparation.** Compare projected responses with more time groups.
 
 **December 29 · [Five-priority study](TREE_RESEARCH.md) through 00:47 UTC.**

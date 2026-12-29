@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-29)** · 210 experiments listed. [F00207](00207-attention-content/README.md). Content sorting beats random and loses to time on aggregate.
+**State (2026-12-29)** · 211 experiments listed. [F00207](00207-attention-content/README.md). Content sorting beats random and loses to time on aggregate.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -382,6 +382,7 @@ pip install torch numpy
 | [00207-attention-content](./00207-attention-content/) | Negative | Key grouping lowered the tail. Its late aggregate error rose 1.51% and 0.44% versus chronological means. |
 | [00208-attention-menu](./00208-attention-menu/) | Planned | Which skipped interval deserves more detail? |
 | [00209-attention-moments](./00209-attention-moments/) | Planned | Can a few moments recover what time averages miss? |
+| [00210-span-probe](./00210-span-probe/) | Planned | Can one wide layer recover changed names? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 

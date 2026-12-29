@@ -1,0 +1,61 @@
+{
+  "id": "span-probe",
+  "plan": "llm-fundamentals/tasks/00198-span-probe.md",
+  "plan_sha256": "efc13ff427351d29e42b8e02f0e74b248dbe21ff9226b30756848f2c3437bb19",
+  "setup": "Expose exact previous blocks in one layer, with near and far controls on the original F195 evidence.",
+  "claim": "Can one wide layer recover changed names?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "paired",
+      "op": "==",
+      "limit": 0,
+      "min_count": 512,
+      "reason": "F195 native paired agreement for Dense."
+    },
+    {
+      "metric": "max",
+      "group": "trim",
+      "op": "<=",
+      "limit": 0.001,
+      "min_count": 512,
+      "reason": "Trimming suffix padding preserves all Dense scores."
+    }
+  ],
+  "control": [
+    {
+      "metric": "min",
+      "group": "both",
+      "op": ">=",
+      "limit": 80,
+      "min_count": 2,
+      "reason": "Qualified Dense control."
+    },
+    {
+      "metric": "max",
+      "group": "dense",
+      "op": "<=",
+      "limit": 0.001,
+      "min_count": 4,
+      "reason": "Full receptive field agrees with native logits on pilot rows."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "max",
+      "group": "suffix",
+      "op": "<=",
+      "limit": 1e-05,
+      "min_count": 26,
+      "reason": "Causal prefix invariance for all windows and starts."
+    },
+    {
+      "metric": "max",
+      "group": "scores",
+      "op": "<=",
+      "limit": 1e-06,
+      "min_count": 26,
+      "reason": "A second scorer agrees on padded controls."
+    }
+  ]
+}
