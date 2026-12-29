@@ -18,6 +18,11 @@ the closest report and the topic's `CLAUDE.md`. Identify the unresolved differen
   Ground cutoffs in prior evidence. Include a condition for an inconclusive result. Start with the
   fewest informative arms and one or two seeds per arm unless the user specified another budget.
 
+Before a full comparison add a [setup check](../../../LAB.md#before-spending-the-budget) to the plan.
+Pass a known correct answer through the actual representation and readout, then demonstrate that
+a relevant failure is detectable. Define eligible counts and limits for each critical group. Specify
+which changes require a fresh check. A weak upstream component can hide success in the mechanism.
+
 For temporary branching, include scheduled copies independent of surprise. Compare routed forecasts
 with and without the parent on identical histories. A frozen parent's standalone score cannot show
 that the router still uses it. Consult the plan for the full comparison.

@@ -1,0 +1,68 @@
+[
+  {
+    "id": "fresh-reentry",
+    "track": "main",
+    "cost": "CPU, fresh paired continuation",
+    "title": "Confirm when a specialist should regain influence",
+    "hypothesis": "After a release, keeping 90% on the last winner protects correct decisions while retaining most of the benefit on changes.",
+    "test": "Freeze the F142 rule. Compare Second, Error, Always and Reentry on unseen streams and both switch directions. Time actual cached predictions. Count genuine reentries separately.",
+    "prerequisite": "Check both specialists alone, a difficult first return for Busy and enough true reentries in each direction. F142 had only six toward Shakespeare.",
+    "stop": "Keep Second if either seed misses the quality or cost limits. Require an advantage on switches in both directions.",
+    "evidence": ["F142", "F141", "F140"]
+  },
+  {
+    "id": "small-backup",
+    "track": "main",
+    "cost": "paired training after a fixed alarm",
+    "title": "Find the smallest branch that keeps a skill usable",
+    "hypothesis": "Sharing attention while keeping other parameters private can preserve both skills at lower storage cost.",
+    "test": "Compare F134 Interface and a full copy on the same irregular arrivals, alarm and routing. Measure acquisition, first returns, weights, moments and work.",
+    "prerequisite": "A full copy must acquire the new style and recover the old one. Check isolated skill and routed access separately.",
+    "stop": "Reject savings that trade away either skill. If isolated readers pass but deployed forecasts fail, investigate access first.",
+    "evidence": ["F134", "F135", "F132"]
+  },
+  {
+    "id": "request-history",
+    "track": "exploration",
+    "cost": "small CPU enumeration",
+    "title": "Ask for missing evidence with limited memory",
+    "hypothesis": "A reader choosing examples to resolve its own uncertainty can recover with a small buffer.",
+    "test": "On fresh layouts with controlled detector faults, compare the first 21 records and adaptive questions against the same buffer with fixed questions, recent records and full history. Count practice errors.",
+    "prerequisite": "Verify that the raw input can solve the failed cases. Count missed requests as well as answered ones.",
+    "stop": "Stop if adaptive questions lose their advantage or recover less than 90% of the full-history error reduction.",
+    "evidence": ["C112", "C111", "C110"]
+  },
+  {
+    "id": "recursive-reuse",
+    "track": "integration",
+    "cost": "small CPU enumeration",
+    "title": "Reuse a learned combination as a building block",
+    "hypothesis": "A frozen reader made from two detectors can itself be reused by another reader on unseen combinations.",
+    "test": "Hold out second-level pairings. Compare learned wiring, shuffled wiring and relearning at 16, 32 and 64 answers. Score before learning as well as after.",
+    "prerequisite": "Test each frozen component and an oracle route. Report representable cases and all cases separately.",
+    "stop": "A short-budget advantage must beat both shuffling and relearning at matched cost. Do not claim zero-shot reuse after feedback.",
+    "evidence": ["C109", "C107", "C112"]
+  },
+  {
+    "id": "rewire",
+    "track": "exploration",
+    "cost": "paired CPU streams",
+    "title": "Reconsider connections when observations change",
+    "hypothesis": "A second decision can keep good connections even after their original justification fails.",
+    "test": "Vary when scenes become walks. Compare a new choice near observation 32 against waiting once, confirming, fixed and shuffled wiring with equal information and work.",
+    "prerequisite": "Check whether multiple groupings make the same predictions. Score downstream error on disambiguating examples and count refusals.",
+    "stop": "Reject a connectivity gain that disappears at equal work or depends on refusing more cases.",
+    "evidence": ["C108", "C106", "S35"]
+  },
+  {
+    "id": "vision-transfer",
+    "track": "infrastructure",
+    "cost": "open frames before any training",
+    "title": "Qualify vision for a new visual transfer task",
+    "hypothesis": "An apparent loss of a skill may begin at the representation or the readout.",
+    "test": "Pass identical true clips through the proposed codec before prediction. Check exact objects, action, every alignment, overlap and blocked cases. Then contrast a frozen readout with deployed forecasts.",
+    "prerequisite": "Recover known good and bad codec verdicts. Match weights, raster, temporal packing and groups to the planned task.",
+    "stop": "Block downstream claims on any required group failure. Requalify after a change in representation.",
+    "evidence": ["V450", "V451", "V452", "V457"]
+  }
+]

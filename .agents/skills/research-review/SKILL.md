@@ -12,6 +12,8 @@ artifacts under review and state which findings could be independently recompute
 the work, label your own check as a self-review. For an independent reading, give a fresh reviewer
 the question, plan and relevant artifacts without coaching them toward an expected result.
 
+Check [upstream prerequisites](../../../LAB.md#before-spending-the-budget) against the actual configuration.
+Look for changed input formats, insufficient coverage or a scorer that accepts corrupted inputs.
 Pick the strongest competing explanation. Use the checks that could change this verdict.
 
 | Claim | Check |

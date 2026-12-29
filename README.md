@@ -6,6 +6,8 @@ Experimental research artifacts for AGI development.
 
 Can predictors decide when to participate, learn, protect a skill or connect to another predictor? Start with [temporary branching](REUSABLE_PREDICTORS.md#1-temporary-branching), then test smaller branches, learned connections and recursive composition.
 
+The [research lab](LAB.md) ranks proposed experiments, checks prerequisites and tracks bounded work. Start with `./lab`, `./lab check` and `./lab benchmark`.
+
 The [research toolbox](TOOLBOX.md) groups methods from sorting, columns, LLM fundamentals and visual motor by the problems they solve. Each entry links to experiments and explains where the method helped or failed.
 
 [Search the research](research_tools/README.md) with `./research find "catastrophic forgetting"` or jump to `./research tool temporary-branching`. See the [open questions](OPEN_QUESTIONS.md), [decision history](DECISIONS.md) and [research skills](AGENTS.md#research-workflow).

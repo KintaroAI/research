@@ -14,7 +14,9 @@ Keep proposals for extra arms, seeds or changed criteria separate from the agree
    against the Makefile. Preserve existing results and unrelated processes.
 2. Work in the topic's `dev/`. Record reproduction commands in the experiment Makefile and add the
    topic progress row when creating the experiment directory. Test the measurement on a known case
-   and verify that only the intended state can learn.
+   and verify that only the intended state can learn. Run the [setup checks](../../../LAB.md#before-spending-the-budget)
+   on the exact checkpoints and inputs. In a lab campaign record admission before the main comparison.
+   Stop and document an upstream failure or missing required subgroup before spending the full budget.
 3. Keep logs, videos and checkpoints under `~/data/research/<topic>/` and small temporary files on
    local disk. Track progress against planned checkpoints and stop conditions. Check exit status,
    expected artifacts and independent scoring before declaring completion.

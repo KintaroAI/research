@@ -1,0 +1,18 @@
+{
+  "id": "fresh-reentry",
+  "plan": "llm-fundamentals/tasks/NNNNN-example.md",
+  "plan_sha256": "replace after committing the proposed plan",
+  "setup": "Replace with exact reader hashes, stream identity, seeds, calibration, scorer and timing plan.",
+  "claim": "Can the new streams distinguish loss of access from loss of a skill?",
+  "input": [
+    {"metric":"incoming advantage in bits", "group":"to stories", "op":">", "limit":0, "min_count":96, "reason":"Verify that the incoming reader can actually help."},
+    {"metric":"incoming advantage in bits", "group":"to play", "op":">", "limit":0, "min_count":96, "reason":"Check the reverse direction independently."}
+  ],
+  "control": [
+    {"metric":"Busy first excess in bits", "group":"2702", "op":">", "limit":0.03, "min_count":48, "reason":"An always-busy shortcut must be inadequate."},
+    {"metric":"Busy first excess in bits", "group":"2703", "op":">", "limit":0.03, "min_count":48, "reason":"Require a challenge on both seeds."}
+  ],
+  "measurement": [
+    {"metric":"maximum loss mismatch", "group":"hand-calculated cases", "op":"<=", "limit":1e-9, "min_count":3, "reason":"Exercise first invitation, release and reentry."}
+  ]
+}

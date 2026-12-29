@@ -32,6 +32,21 @@ instructions directly. The skills describe workflows and grant no additional per
 | Check a claim, experimental design or implementation | [research-review](.agents/skills/research-review/SKILL.md) |
 | Consolidate findings and update research memory | [research-synthesis](.agents/skills/research-synthesis/SKILL.md) |
 
+## Research lab and setup checks
+
+For autonomous work use the [lab](LAB.md) and `./lab queue`. A proposal grants no permission.
+Keep the scope, success condition, time and experiment budgets explicit. Check `./lab status NAME`
+before resuming a campaign. Record blocked and inconclusive attempts too.
+
+Before a costly comparison, follow [Before spending the budget](LAB.md#before-spending-the-budget).
+Name the upstream failure that could invalidate the conclusion and test for it on the actual task.
+Verify a known-good path, a shortcut or damaged control, scoring, eligible cases and critical subgroups.
+For a visual task first round-trip the true frames through the exact encoder, decoder and readout.
+Check objects, actions and temporal alignments separately. See [the cursor failure](LAB.md#the-cursor-example).
+Stop downstream work if a prerequisite fails. Requalify when the setup changes. Include the evidence,
+thresholds and remaining limits in the report. Update the [queue](research_lab/queue.json) with
+changed priorities and run `./lab check` alongside the research catalog checks.
+
 ## Complete a research iteration
 
 Before marking **each** iteration complete or tagging it, follow the

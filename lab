@@ -1,0 +1,9 @@
+#!/usr/bin/env python3
+"""See LAB.md for the research workflow."""
+import sys
+sys.dont_write_bytecode = True
+
+from research_lab.cli import main
+
+if __name__ == '__main__':
+    main()
