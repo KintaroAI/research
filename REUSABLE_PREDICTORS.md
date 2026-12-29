@@ -12,6 +12,9 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+**After F171** · [F172](llm-fundamentals/tasks/00160-channel-neighbors.md) checks the missing
+Dense 768 inference control if four minutes remain.
+
 **Active through 14:22 UTC on December 29.** [F170](llm-fundamentals/00170-channel-transfer/README.md)
 found Cycle tracked 205 and 196 invented name pairs. Compact Dense
 tracked 216 and 221. The primary margin was inconclusive.

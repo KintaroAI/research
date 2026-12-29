@@ -1,5 +1,20 @@
 [
   {
+    "id": "channel-neighbors",
+    "track": "integration",
+    "title": "Is Cycle256 faster than a similar-quality Dense model?",
+    "hypothesis": "will test cached inference for Cycle256 against Dense 768 at similar quality.",
+    "test": "Compare cached inference at matched training exposure for Cycle256 and three compact Dense widths on both starts.",
+    "prerequisite": "Use F171 real-prefix checks, matching weights and cache, capture, erasure and direction-sensitive controls.",
+    "stop": "Stop on failed admission or two minutes of timing.",
+    "cost": "Only start setup with at least four minutes left",
+    "evidence": [
+      "F167",
+      "F169",
+      "F171"
+    ]
+  },
+  {
     "id": "channel-latency",
     "track": "integration",
     "title": "Does a training speedup survive cached inference?",
