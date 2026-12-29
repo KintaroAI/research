@@ -14,6 +14,7 @@ ARGS = "$(OUT)" "$(CACHE)" "$(F165)" "$(F166)"
 .PHONY: test preflight admit run verify report page
 test:
 	CUDA_VISIBLE_DEVICES="" $(PYTHON) -B ../dev/test_channel_budget.py
+	CUDA_VISIBLE_DEVICES="" $(PYTHON) -B ../dev/test_check_channel_budget.py
 preflight:
 	$(PYTHON) -Bu ../dev/channel_budget.py setup $(ARGS) $(WIDE)
 admit:
