@@ -12,6 +12,8 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+**[F220](llm-fundamentals/tasks/00208-fold-votes.md) planned.** Check whether age alone can allocate older attention at matched slots.
+
 **December 29 · [Five-priority study](TREE_RESEARCH.md) through 00:47 UTC.**
 [F217](llm-fundamentals/00217-prompt-shift/README.md) · With the same gaps after 6,144 extra bytes, Local Ask fell from 97 and 99 medium pairs to 11 and 23. Search alone kept 119 and 118.
 

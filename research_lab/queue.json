@@ -1,5 +1,21 @@
 [
   {
+    "id": "fold-votes",
+    "track": "integration",
+    "title": "Can age alone allocate enough detail?",
+    "hypothesis": "will test the value of finer recent detail at fixed slots and check ordinary loss, paired recall and wall time separately.",
+    "test": "Divide older keys into doubling age bands and count-weighted groups. Compare equally many uniform means, Dense, F215 and archived Search.",
+    "prerequisite": "Reproduce Dense and MeanMass, check matched partitions, edit causality and direct grouped attention.",
+    "stop": "Stop on failed admission, nonfinite values, verification disagreement or eight minutes per command.",
+    "cost": "Two frozen starts. Seven readers, 32 report passages and 256 pairs. Four timing orders on one 4090.",
+    "evidence": [
+      "F189",
+      "F210",
+      "F212",
+      "F215"
+    ]
+  },
+  {
     "id": "native-retry",
     "track": "integration",
     "title": "Can a native Key reader use four requested exact reads?",

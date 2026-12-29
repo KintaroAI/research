@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-29)** · 220 experiments listed. [F00217](00217-prompt-shift/README.md). An explicit read failed after moving both mentions later.
+**State (2026-12-29)** · 221 experiments listed. [F00217](00217-prompt-shift/README.md). An explicit read failed after moving both mentions later.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -392,6 +392,7 @@ pip install torch numpy
 | [00217-prompt-shift](./00217-prompt-shift/) | Failed after the shift | With the same gaps after 6,144 extra bytes, Local Ask fell from 97 and 99 medium pairs to 11 and 23. Search alone kept 119 and 118. |
 | [00218-summary-detail](./00218-summary-detail/) | Planned | Does the address search need a finer memory? |
 | [00219-native-retry](./00219-native-retry/) | Planned | Can a native Key reader use four requested exact reads? |
+| [00220-fold-votes](./00220-fold-votes/) | Planned | Can age alone allocate enough detail? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 

@@ -1777,6 +1777,8 @@ the amount and content of preceding context.
 
 [F219] will test requested raw attention on a reader trained with hierarchical key selection.
 
+[F220] will test the value of finer recent detail at fixed slots and check ordinary loss, paired recall and wall time separately.
+
 [F145] **separate finding a digit from choosing by order.** When two
 remote digits differed, Dense chose the first 582 times and the second
 583 times in 1,344 conflicts. Both Dense pilots missed the 90% gate.
@@ -3854,7 +3856,7 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-29 the toolbox links all **862 numbered reports**. The 314 recent records include replications,
+As of 2026-12-29 the toolbox links all **863 numbered reports**. The 315 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
@@ -3862,7 +3864,7 @@ used open tests and left the closed exam sealed.
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
 | Columns | 121 | [C17]–[C121] | Includes the earlier [C1]–[C16] baselines |
-| LLM fundamentals | 220 | [F22]–[F219] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
+| LLM fundamentals | 221 | [F22]–[F220] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 487 | [V482]–[V488] | Skips 00048 |
 
 A link under *Related* points to a variant, baseline, diagnostic or implementation in the same family. Some earlier
@@ -4248,6 +4250,7 @@ Run `./research check` after editing.
 [F217]: llm-fundamentals/00217-prompt-shift/README.md
 [F218]: llm-fundamentals/00218-summary-detail/README.md
 [F219]: llm-fundamentals/00219-native-retry/README.md
+[F220]: llm-fundamentals/00220-fold-votes/README.md
 
 [V1]: visual-motor-agent/00001-pixel-agent-and-babbling/README.md
 [V2]: visual-motor-agent/00002-acting-without-reward/README.md

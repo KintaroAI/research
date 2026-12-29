@@ -1,0 +1,93 @@
+{
+  "id": "fold-votes",
+  "plan": "llm-fundamentals/tasks/00208-fold-votes.md",
+  "plan_sha256": "ca8501edce4ac7a2caba0a022896df49e59bbcfea1c458ac77637ed3b2b9a52c",
+  "setup": "Divide older keys into doubling age bands and count-weighted groups. Compare equally many uniform means, Dense, F215 and archived Search.",
+  "claim": "Can age alone allocate enough detail?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "paired",
+      "op": "==",
+      "limit": 0,
+      "min_count": 1024,
+      "reason": "Reproduce all F215 Dense and MeanMass pair labels."
+    },
+    {
+      "metric": "max",
+      "group": "scores",
+      "op": "<=",
+      "limit": 1e-06,
+      "min_count": 4096,
+      "reason": "Recover complete name scores on both starts."
+    },
+    {
+      "metric": "max",
+      "group": "text",
+      "op": "<=",
+      "limit": 1e-06,
+      "min_count": 128,
+      "reason": "Recover all F215 baseline passage scores."
+    },
+    {
+      "metric": "max",
+      "group": "transfer",
+      "op": "<=",
+      "limit": 1e-06,
+      "min_count": 64,
+      "reason": "Match F189 Full passages to F215 Dense."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "layout",
+      "op": "==",
+      "limit": 0,
+      "min_count": 28,
+      "reason": "Cover all excluded positions and match the number of real votes."
+    },
+    {
+      "metric": "max",
+      "group": "prefix",
+      "op": "<=",
+      "limit": 0.0001,
+      "min_count": 14,
+      "reason": "Keep the original Dense prefix."
+    },
+    {
+      "metric": "max",
+      "group": "future",
+      "op": "<=",
+      "limit": 1e-05,
+      "min_count": 14,
+      "reason": "No influence from a later edit."
+    },
+    {
+      "metric": "min",
+      "group": "visible",
+      "op": ">=",
+      "limit": 0.001,
+      "min_count": 14,
+      "reason": "Edits change logits after the cut."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "max",
+      "group": "attention",
+      "op": "<=",
+      "limit": 0.001,
+      "min_count": 28,
+      "reason": "Recompute a late 8K attention output with direct means in FP64."
+    },
+    {
+      "metric": "max",
+      "group": "pilot",
+      "op": "<=",
+      "limit": 1e-06,
+      "min_count": 14,
+      "reason": "Independent whole-name likelihood calculation."
+    }
+  ]
+}
