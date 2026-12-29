@@ -1,5 +1,20 @@
 [
   {
+    "id": "attention-idle",
+    "track": "integration",
+    "title": "Can a reader wait for idle time to preserve exceptional keys?",
+    "hypothesis": "will test whether maintaining exceptional keys between bursts helps at equal total work.",
+    "test": "Replay six causal maintenance and retention schedules on the F178 heads with matched routine reads.",
+    "prerequisite": "Verify F178 capture, native answers, synthetic rare-key recovery, causal edits and cost accounting.",
+    "stop": "Stop on invalid controls, nonfinite scores or 15 minutes per command.",
+    "cost": "Two starts, two passages, single-thread CPU.",
+    "evidence": [
+      "F178",
+      "F188",
+      "F196"
+    ]
+  },
+  {
     "id": "cursor-patches",
     "track": "integration",
     "title": "Can lossless cursor patches test a fixed adaptive history budget?",

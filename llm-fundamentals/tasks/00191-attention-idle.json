@@ -1,0 +1,77 @@
+{
+  "id": "attention-idle",
+  "plan": "llm-fundamentals/tasks/00191-attention-idle.md",
+  "plan_sha256": "89152f505e025c9f17a24b3ae018b3561be08c3bda508de3610c36cf46ec0321",
+  "setup": "Replay six causal maintenance and retention schedules on the F178 heads with matched routine reads.",
+  "claim": "Can a reader wait for idle time to preserve exceptional keys?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "capture",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Match F178 pack and prior verification."
+    },
+    {
+      "metric": "errors",
+      "group": "coverage",
+      "op": "==",
+      "limit": 0,
+      "min_count": 64,
+      "reason": "Cover every layer and head."
+    },
+    {
+      "metric": "min",
+      "group": "visibility",
+      "op": ">=",
+      "limit": 6,
+      "min_count": 4,
+      "reason": "At least six late reads with and without completed roots for each delayed schedule."
+    }
+  ],
+  "control": [
+    {
+      "metric": "min",
+      "group": "damage",
+      "op": ">",
+      "limit": 0.001,
+      "min_count": 64,
+      "reason": "Reversing values must alter every head."
+    },
+    {
+      "metric": "min",
+      "group": "rare",
+      "op": ">",
+      "limit": 0.9,
+      "min_count": 1,
+      "reason": "Preserving a known exceptional key must rescue its answer."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "max",
+      "group": "native",
+      "op": "<=",
+      "limit": 1e-05,
+      "min_count": 4096,
+      "reason": "Causal dense reference versus native output."
+    },
+    {
+      "metric": "max",
+      "group": "suffix",
+      "op": "<=",
+      "limit": 0.0001,
+      "min_count": 4,
+      "reason": "Archived future check plus online suffix perturbation."
+    },
+    {
+      "metric": "max",
+      "group": "audit",
+      "op": "<=",
+      "limit": 1e-10,
+      "min_count": 6,
+      "reason": "Independent synthetic answers, schedules and accounting."
+    }
+  ]
+}

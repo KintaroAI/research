@@ -12,6 +12,8 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+**[F203](llm-fundamentals/tasks/00191-attention-idle.md) in preparation.** Measure deferred maintenance on frozen queries.
+
 **December 29 · [Five-priority study](TREE_RESEARCH.md) through 00:47 UTC.**
 [F201](llm-fundamentals/00201-branch-pilot/README.md) · At 6k Key reached 1.249 validation bits at 1.68× Dense speed. TreeRandom got 1.313, Dense 1.821.
 
