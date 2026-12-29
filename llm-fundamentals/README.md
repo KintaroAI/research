@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-29)** · 160 experiments listed. [F00154](00154-story-small-rate/README.md). Cross reached 0.94129 bits per byte on one 100k fit. Dense collapsed by 30k. The reader lost track of names and objects.
+**State (2026-12-29)** · 161 experiments listed. [F00154](00154-story-small-rate/README.md). Cross reached 0.94129 bits per byte on one 100k fit. Dense collapsed by 30k. The reader lost track of names and objects.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -332,6 +332,7 @@ pip install torch numpy
 | [00157-story-normalized-long](./00157-story-normalized-long/) | Running | Train with normalized queries and keys on two 8,192-byte rows and measure quality and speed. |
 | [00158-normalized-name](./00158-normalized-name/) | Planned | Test paired name changes with the verified F156 readers, conditional on stability. |
 | [00159-normalized-cost](./00159-normalized-cost/) | Planned | Measure normalized graph updates with crossed channels and pooled history independently. |
+| [00160-summary-content](./00160-summary-content/) | Planned | Replace remote summaries with the same positions in a separate stream. Test whether content matters. |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 

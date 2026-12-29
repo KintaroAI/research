@@ -48,12 +48,14 @@ learning for 20k with normalization. Dense 0.84477 and Cross 0.96283
 bits/byte. Updates cost 33–35% more. [F157](llm-fundamentals/tasks/00145-story-normalized-long.md)
 is training on the 3090 at 8,192 with normalized queries and keys.
 See `./lab status norm157` and `/tmp/loglm-4aJuAh/157/main.log`.
-Start pair two only if stable and the first wall time plus 5%
-fits by 11:40 UTC. F153 is deferred. [F156](llm-fundamentals/tasks/00144-story-normalized.md) uses the 4090
+Pair one was stable. Cross ran 1.42× as fast but finished 0.084
+bits per byte behind. Pair two started at 09:41 UTC. Run the
+independent checks on completion. Then [F160](llm-fundamentals/tasks/00148-summary-content.md)
+tests replacing older summaries with those from unrelated stories. F153 is deferred. [F156](llm-fundamentals/tasks/00144-story-normalized.md) uses the 4090
 for two 2,048-byte normalized starts. Check `./lab status norm156`
-and `/tmp/loglm-4aJuAh/156/main.log`. If healthy, schedule Exact,
-Tree, Local and Small in order in full pairs fitting with 10%
-reserve before 11:18 UTC. After F158, benchmark normalized update
+and `/tmp/loglm-4aJuAh/156/main.log`. Both primary pairs stayed healthy. Cross was 0.074–0.088 bits per
+byte behind. Exact and Tree are training. Finish checks after Tree,
+then try F158 on GPU 1. After F158, benchmark normalized update
 cost in [F159](llm-fundamentals/tasks/00147-normalized-cost.md)
 if 10 minutes and the publication reserve remain. Keep the closed exam sealed.
 

@@ -1,0 +1,85 @@
+{
+  "id": "summary-content",
+  "plan": "llm-fundamentals/tasks/00148-summary-content.md",
+  "plan_sha256": "6e3376d944868528cfb107759d521ea9a67493257f64488394f2369f876192e0",
+  "setup": "Stable F156 and F157, final Cross 1461 and 1462. Native BF16 and FP64. Disjoint validation recipients and donors for the pilot.",
+  "claim": "Does inserting an unrelated causal summary preserve the local path, native scorer and intended direction?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "upstream fits",
+      "op": "==",
+      "limit": 0,
+      "min_count": 8,
+      "reason": "Require both verified stable primary pairs in both studies."
+    },
+    {
+      "metric": "errors",
+      "group": "split and assignment",
+      "op": "==",
+      "limit": 0,
+      "min_count": 5120,
+      "reason": "Check every native report row and its validation mapping."
+    },
+    {
+      "metric": "error",
+      "group": "validation loss",
+      "op": "<=",
+      "limit": 0.0001,
+      "min_count": 4,
+      "reason": "Reproduce each original intact validation loss."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "self and zero copy",
+      "op": "==",
+      "limit": 0,
+      "min_count": 8,
+      "reason": "Reinserting own summaries and zeros must yield the ordinary and erased paths."
+    },
+    {
+      "metric": "unchanged",
+      "group": "edited donor",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Changing the first donor block must affect later predictions."
+    },
+    {
+      "metric": "errors",
+      "group": "oracle and rotated",
+      "op": "==",
+      "limit": 0,
+      "min_count": 131072,
+      "reason": "Recover all correct target logits and reject all rotated logits."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "error",
+      "group": "direct swapped logits",
+      "op": "<",
+      "limit": 1e-07,
+      "min_count": 4,
+      "reason": "Compare all logits to explicit FP64 donor and recipient attention."
+    },
+    {
+      "metric": "errors",
+      "group": "early and causal",
+      "op": "==",
+      "limit": 0,
+      "min_count": 12,
+      "reason": "Require exact early and prefix invariance on each checkpoint."
+    },
+    {
+      "metric": "errors",
+      "group": "log partition",
+      "op": "==",
+      "limit": 0,
+      "min_count": 196608,
+      "reason": "Recompute every pilot loss for all three conditions."
+    }
+  ]
+}
