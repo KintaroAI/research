@@ -307,3 +307,21 @@ that should change the global outcome and an ambiguous local detail
 that only the broader context resolves. Score global consistency,
 fine detail and the effect of each exchange. In prediction tests,
 never send evidence from the future into an earlier decision.
+
+### Fixed time and event time
+
+A **fixed clock** closes one message every eight frames or tokens.
+An **event clock** closes one when something meaningful changes,
+such as a bounce, a click, or a speaker change. In a quiet scene
+L0 could keep observing while L1 updates rarely. A burst of action
+could produce several messages in rapid succession. L2 might track
+an entire attempt even when its duration varies.
+
+An event-based message needs its start, duration and order. Long
+silence can itself carry information. Include a periodic heartbeat
+or an elapsed-time input, and use only evidence available so far
+to decide that an event ended. Test the same event at several speeds
+and insert pauses. Compare fixed and event boundaries at the same
+average rate and count peak demand during bursts. Score **what**
+happens next separately from **when**. A useful L2 prediction might
+remain the same across speeds even when L0 must change every frame.
