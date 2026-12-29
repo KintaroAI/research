@@ -12,6 +12,8 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+**[F212](llm-fundamentals/tasks/00200-prompt-retry.md) planned.** Compare a few requested exact reads after approximate history with equally costly displaced reads.
+
 **[F211](llm-fundamentals/tasks/00199-menu-transfer.md) planned.** Check whether
 the F208 allocation advantage transfers to frozen TinyStories prediction.
 

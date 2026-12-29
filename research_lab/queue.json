@@ -1,5 +1,21 @@
 [
   {
+    "id": "prompt-retry",
+    "track": "integration",
+    "title": "Can exact reads rescue a requested detail after cheap history?",
+    "hypothesis": "will reopen all raw keys for a few positions when explicitly asked.",
+    "test": "Substitute four exact current reads in the frozen F189 reader. Keep the past activations approximate and compare to displaced reads.",
+    "prerequisite": "Check F195 Dense, F189 Search, independent score and causality controls.",
+    "stop": "Stop on failed admission, nonfinite output or 15 minutes per command.",
+    "cost": "Two frozen F157 models. Bounded exact fallbacks.",
+    "evidence": [
+      "F189",
+      "F195",
+      "F203",
+      "F210"
+    ]
+  },
+  {
     "id": "menu-transfer",
     "track": "integration",
     "title": "Can short intervals improve TinyStories prediction?",

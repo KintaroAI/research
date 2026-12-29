@@ -1,0 +1,69 @@
+{
+  "id": "prompt-retry",
+  "plan": "llm-fundamentals/tasks/00200-prompt-retry.md",
+  "plan_sha256": "370540c45660d74800ebf12e65309ae65d3479454a72595feba8606a7b01c16a",
+  "setup": "Substitute four exact current reads in the frozen F189 reader. Keep the past activations approximate and compare to displaced reads.",
+  "claim": "Can exact reads rescue a requested detail after cheap history?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "paired",
+      "op": "==",
+      "limit": 0,
+      "min_count": 512,
+      "reason": "F195 Dense paired outcomes."
+    },
+    {
+      "metric": "max",
+      "group": "trim",
+      "op": "<=",
+      "limit": 0.001,
+      "min_count": 512,
+      "reason": "Agreement with stored scores."
+    }
+  ],
+  "control": [
+    {
+      "metric": "min",
+      "group": "both",
+      "op": ">=",
+      "limit": 80,
+      "min_count": 2,
+      "reason": "Qualified Dense reference."
+    },
+    {
+      "metric": "max",
+      "group": "base",
+      "op": "<=",
+      "limit": 0.001,
+      "min_count": 2,
+      "reason": "Recover F189 Search."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "max",
+      "group": "future",
+      "op": "<=",
+      "limit": 1e-05,
+      "min_count": 28,
+      "reason": "Unknown suffix may not change legal predictions."
+    },
+    {
+      "metric": "max",
+      "group": "retry",
+      "op": "<=",
+      "limit": 0.001,
+      "min_count": 28,
+      "reason": "Direct causal sums from the original stored KV."
+    },
+    {
+      "metric": "max",
+      "group": "score",
+      "op": "<=",
+      "limit": 1e-06,
+      "min_count": 28,
+      "reason": "Complete names from independent normalization."
+    }
+  ]
+}
