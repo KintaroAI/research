@@ -1,19 +1,5 @@
 [
   {
-    "id": "sparse-layers",
-    "track": "exploration",
-    "title": "Which layer needs the full set of earlier keys?",
-    "hypothesis": "Restoring exact attention to one layer can preserve ordinary prediction and names in a frozen Dense model.",
-    "test": "Compare every subset of four layers on both F162 readers.",
-    "prerequisite": "Verify all layer patterns and order against explicit attention, reproduce F162 and check pilots.",
-    "stop": "No subquadratic claim for hybrids. Stop on failed controls or time budget.",
-    "cost": "Ten minutes of frozen scoring on the 3090",
-    "evidence": [
-      "F162",
-      "F163"
-    ]
-  },
-  {
     "id": "tree-landmarks",
     "track": "main",
     "title": "Can a few exact past positions restore names in a pooled reader?",

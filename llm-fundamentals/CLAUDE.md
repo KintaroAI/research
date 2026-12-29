@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-29) · F00163 · Reserving four initial positions left the general loss gap at 0.41 and 1.22 bits/byte. Check if reserved keys reveal the answer. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-29) · F00164 · Both frozen readers needed at least three full layers to preserve ordinary validation loss under capital priority. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 
@@ -77,6 +77,10 @@ loss as well as pair retrieval.
 [F163](00163-prefix-keys/README.md) keeps the slot budget fixed.
 Use the overlap analysis for any experiment reserving input positions.
 Do not include keys that contain the answer as a neutral control.
+
+[F164](00164-sparse-layers/README.md) checks all layer subsets on frozen Dense.
+Read patterns from input to output. Treat the ordinary loss threshold
+as a separate requirement from the name count. Any F stays quadratic.
 
 ## Build & Test Commands
 

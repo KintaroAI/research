@@ -759,3 +759,10 @@ prediction, if it has to learn using the restricted input from scratch?
 found much lower far Dense name counts for stories starting with
 the name. Shift the same prefix by adding neutral preceding context
 without changing the gap. Control for the extra context and block offset.
+
+## Will exact keys work better if training includes them?
+
+**29 December 2026.** [F164](llm-fundamentals/00164-sparse-layers/README.md)
+needed three full layers to preserve ordinary loss in the frozen model.
+Can Tree learn to read a few extra exact keys alongside its summaries
+at a fixed per-range budget? Check both random and targeted keys.

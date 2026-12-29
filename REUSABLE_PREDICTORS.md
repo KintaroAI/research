@@ -34,7 +34,7 @@ the final quality threshold. Use the new FP64 audit.
 
 **In flight.** [F161](llm-fundamentals/tasks/00149-tree-long.md)
 first Tree fit finished at 0.70786 bits/byte, pending audit. Second
-started at 11:27 UTC. Check `./lab status tree161` and
+reached 96k at 11:46 UTC. Check `./lab status tree161` and
 `/tmp/loglm-4aJuAh/161/main.log`. Compare quality across matched
 data and use F159 for speed. Keep the closed exam sealed.
 
@@ -43,9 +43,10 @@ and 112 of 128 name pairs on frozen Dense at 256–511 bytes with
 priority for capitals. Random got 1 and 9. General loss went up by
 0.41 and 1.22 bits per byte. [F163](llm-fundamentals/00163-prefix-keys/README.md)
 could not fix ordinary loss with four initial positions. Those
-positions contained the answer in 63/128 far cases. Check
-`./lab status layers164` for the full layer comparison in
-[F164](llm-fundamentals/tasks/00152-sparse-layers.md).
+positions contained the answer in 63/128 far cases.
+[F164](llm-fundamentals/00164-sparse-layers/README.md) needed
+at least three full layers to stay within budget in frozen Dense.
+Test training Tree with exact keys alongside summaries next.
 
 **Methods.** [F151](llm-fundamentals/00151-qk-scale/README.md)
 normalized queries and keys after several late collapses. All eight

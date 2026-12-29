@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-29)** · 165 experiments listed. [F00163](00163-prefix-keys/README.md). Reserving four initial positions left the general loss gap at 0.41 and 1.22 bits/byte. Check if reserved keys reveal the answer.
+**State (2026-12-29)** · 165 experiments listed. [F00164](00164-sparse-layers/README.md). Both frozen readers needed at least three full layers to preserve ordinary validation loss under capital priority.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -336,7 +336,7 @@ pip install torch numpy
 | [00161-tree-long](./00161-tree-long/) | Planned | Train full channel projections with pooled history at 8,192 bytes after the F156 control won twice. |
 | [00162-name-landmarks](./00162-name-landmarks/) | Complete | In frozen Dense with 16 exact keys per older range, Capitals got 106 and 112 of 128 name pairs at 256–511 bytes. Random got 1 and 9. Ordinary loss worsened by 0.41 and 1.22 bits per byte. |
 | [00163-prefix-keys](./00163-prefix-keys/) | Negative | Four initial keys barely changed the validation deficit on frozen Dense. Primary paired names still beat random priority by 65.6 and 62.5 points. All far gains over Capitals involved names in the first four bytes. |
-| [00164-sparse-layers](./00164-sparse-layers/) | Planned | Test all 16 choices of full or exact sparse visibility across four layers on frozen Dense. |
+| [00164-sparse-layers](./00164-sparse-layers/) | Negative | All 16 patterns kept at least 94% of the medium name count. Only restricting layer two or three alone kept the increase in validation loss within 0.05 bits per byte on both starts. |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 

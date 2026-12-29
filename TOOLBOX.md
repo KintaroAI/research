@@ -1496,7 +1496,12 @@ changed loss relative to ordinary capital priority and gave no
 consistent benefit over keeping bytes 64–67. In 63/128 far stories
 the name was entirely in those first four positions. That overlap
 accounted for every additional far success over Capitals.
-[F164] will localize the validation cost across all 16 layer choices.
+[F164] tried all 16 layer patterns. Only restricting layer two
+or layer three alone stayed within +0.05 bits per byte of full
+attention. Restricting layer one alone cost 0.165 and 1.941.
+Every configuration kept at least 94% of the 256–511 name count.
+Check interacting layers separately. All passing patterns remain
+quadratic. [Toggle layers](/home/user/data/research/llm-fundamentals/exp_00164/001_layers/comparison.html).
 
 [F145] **separate finding a digit from choosing by order.** When two
 remote digits differed, Dense chose the first 582 times and the second

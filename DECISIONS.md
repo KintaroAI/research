@@ -1480,3 +1480,10 @@ cannot serve as the positive control.
 showed that reserving the first four bytes frequently retained a full
 name by construction. Report all registered counts and the overlap
 split. Keep the latter descriptive.
+
+## Keep ordinary loss in the decision when varying sparse layers
+
+**29 December 2026.** [F164](llm-fundamentals/00164-sparse-layers/README.md)
+retained the medium name count under every layer pattern, including
+those with severe validation damage. Require training with the new
+visibility rule before making claims about sparse architecture limits.
