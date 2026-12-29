@@ -1,0 +1,77 @@
+{
+  "id": "search-groups",
+  "plan": "llm-fundamentals/tasks/00165-search-groups.md",
+  "plan_sha256": "d145799c4b4b86b694ec3febd6dc8e2c7b00c9ec633ea5b4ddf7260103956268",
+  "setup": "Compare contiguous, interleaved and key-clustered groups inside skipped branches of layer two.",
+  "claim": "Should a skipped passage summarize by time or key similarity?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "identity",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Bind weights and corpora."
+    },
+    {
+      "metric": "errors",
+      "group": "counts",
+      "op": "==",
+      "limit": 0,
+      "min_count": 32,
+      "reason": "Conserve the prefix."
+    },
+    {
+      "metric": "errors",
+      "group": "leaves",
+      "op": "==",
+      "limit": 0,
+      "min_count": 32,
+      "reason": "Group only rejected siblings."
+    }
+  ],
+  "control": [
+    {
+      "metric": "max",
+      "group": "identical",
+      "op": "<=",
+      "limit": 0.0001,
+      "min_count": 8,
+      "reason": "Identical keys are exactly compressible."
+    },
+    {
+      "metric": "min",
+      "group": "damaged",
+      "op": ">",
+      "limit": 0.001,
+      "min_count": 8,
+      "reason": "Mixing dissimilar keys changes output."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "max",
+      "group": "old loss",
+      "op": "<=",
+      "limit": 1e-05,
+      "min_count": 2,
+      "reason": "Reproduce prior row zero."
+    },
+    {
+      "metric": "max",
+      "group": "future change",
+      "op": "<=",
+      "limit": 0.0001,
+      "min_count": 10,
+      "reason": "Only causal positions."
+    },
+    {
+      "metric": "max",
+      "group": "reference",
+      "op": "<=",
+      "limit": 0.0001,
+      "min_count": 24,
+      "reason": "Check all three grouping methods."
+    }
+  ]
+}

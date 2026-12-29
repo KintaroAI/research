@@ -12,6 +12,9 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+**[F177](llm-fundamentals/tasks/00165-search-groups.md) in progress.** Compare grouping by time
+and by key similarity inside skipped nodes in layer two.
+
 **December 29 · [F176](llm-fundamentals/00176-search-layers/README.md) complete.**
 Restoring full attention in layer two recovered 52–53% of the loss gap.
 First-layer grouping by byte damaged predictions. [F175](llm-fundamentals/00175-search-reader/README.md)
