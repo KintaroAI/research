@@ -12,6 +12,9 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+**[F198](llm-fundamentals/tasks/00186-summary-recursive.md) planned.** Test
+two-level summary compression with the original upper attention.
+
 **[F197](llm-fundamentals/tasks/00185-summary-readout.md) planned.** Diagnose
 cross-word errors through raw and reconstructed states.
 

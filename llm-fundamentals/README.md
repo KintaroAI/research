@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-29)** · 198 experiments listed. [F00194](00194-latent-pair/README.md). Paired words exposed repeatable letter confusions. Isolate the source of errors before editing.
+**State (2026-12-29)** · 199 experiments listed. [F00194](00194-latent-pair/README.md). Paired words exposed repeatable letter confusions. Isolate the source of errors before editing.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -370,6 +370,7 @@ pip install torch numpy
 | [00195-tree-recall](./00195-tree-recall/) | Planned | Does the original 8K Tree remember a changed name? |
 | [00196-branch-cost](./00196-branch-cost/) | Planned | Is a second attention entry affordable? |
 | [00197-summary-readout](./00197-summary-readout/) | Planned | Where does the reader confuse letters across a space? |
+| [00198-summary-recursive](./00198-summary-recursive/) | Planned | Can one learned root retain eight ordered messages? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 
