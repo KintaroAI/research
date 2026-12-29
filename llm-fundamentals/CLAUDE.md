@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-29) · F00200 · Only known detail restored both choices reliably. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-29) · F00201 · Five native readers qualified at 6k updates. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 
@@ -194,6 +194,8 @@ count direct errors for both sets of phrases. Stop before report edits.
 [F199](00199-branch-replay/README.md) uses deterministic eager repetition and graph checks before timing Key versus Tree, random, two means and Dense.
 
 [F200](00200-summary-history/README.md) crosses old and recent states to verify use of stored information. The four-state rescue is an oracle.
+
+[F201](00201-branch-pilot/README.md) preserves optimizer state on a short pilot before comparing paired recall at the full training horizon.
 
 ## Build & Test Commands
 

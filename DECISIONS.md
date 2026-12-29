@@ -1746,3 +1746,8 @@ passed relative order checks while losing all intact 64-byte groups. Retain chil
 
 **29 December 2026.** [F199](llm-fundamentals/00199-branch-replay/README.md)
 found ordinary eager repeats differed by up to 3.80% in one update. Deterministic eager and graph checks matched exactly.
+
+## Carry every 8K pilot to the original schedule
+
+**29 December 2026.** [F201](llm-fundamentals/00201-branch-pilot/README.md)
+qualified all five designs. Carry matched moments and count the pilot in the full training cost.

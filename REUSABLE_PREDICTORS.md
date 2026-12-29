@@ -12,16 +12,14 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-**[F202](llm-fundamentals/tasks/00190-branch-long.md) planned.** Continue the 8K pilot if all training controls pass.
-
 **December 29 · [Five-priority study](TREE_RESEARCH.md) through 00:47 UTC.**
-[F200](llm-fundamentals/00200-summary-history/README.md) · Raw older states controlled 94/128 name pairs, Children 64, Ordered zero. Adding four known states gave 92 versus random zero.
+[F201](llm-fundamentals/00201-branch-pilot/README.md) · At 6k Key reached 1.249 validation bits at 1.68× Dense speed. TreeRandom got 1.313, Dense 1.821.
 
-Continue the F201 pilot. Test unprivileged opening of compressed records, deferred maintenance and cursor memory with a qualified transport.
+Monitor [F202](llm-fundamentals/tasks/00190-branch-long.md) with separate 4090 and 3090 starts. Test budgeted reads, delayed maintenance and qualified vision while the models fit.
 
 Open work, including checks in progress
 
-[F201](llm-fundamentals/00201-branch-pilot/README.md)
+[F202](llm-fundamentals/00202-branch-long/README.md)
 
 [Earlier search guide](/home/user/data/research/2026-12-29-search/index.html) · [Learned summaries](LEARNED_SUMMARIES.md)
 · [Budgeted attention](ATTENTION_BUDGETS.md) · [Replay](ATTENTION_REPLAY.md)

@@ -1725,7 +1725,10 @@ times for Raw, 64 for Children and zero for Ordered. Four exact states
 at the known position restored 92 versus zero at random. Charge the
 cost of locating that detail before treating it as a method.
 
-[F201] will check ordinary learning and update speed before evaluating long-range memory.
+[F201] **Compare short matched training curves before scaling.**
+At 6k on 8K TinyStories the Key reader used 1.249 bits per byte,
+TreeRandom 1.313 and Dense 1.821. Key ran at 1.68× Dense throughput.
+All hierarchical readers learned faster early. No long-memory claim.
 
 [F202] will compare matched long training, speed and paired remote name recall after erasure.
 
