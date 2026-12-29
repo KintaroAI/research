@@ -1067,3 +1067,8 @@ gave stronger name rankings and lower correct-name costs with a final-layer requ
 
 **29 December 2026.** [F221](llm-fundamentals/00221-name-place/README.md)
 found a large improvement for Dense with actual preceding bytes and a loss with their position codes alone. Compare lengths and content while controlling the number of contributing keys. The code-only start lacks the history the model normally sees at those positions.
+
+## Can several short reads find a name on any page?
+
+**29 December 2026.** [F222](llm-fundamentals/00222-summary-budget/README.md)
+improved from 26 to 67 strict answers with four disjoint reads and 77 with eight. Put the first mention at unpredictable locations. Compare the same disjoint selector, a cheap positional prior, transferred addresses and a known address, with equal numbers of old states and separate accounting for search.

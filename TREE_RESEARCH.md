@@ -137,3 +137,5 @@ even if no query visits them. Charge work wherever it occurs.
 * [F219](llm-fundamentals/00219-native-retry/README.md) · Native Key recovered 13 and 14 medium pairs. Four requested full reads reached 90 and 89 in all layers or 110 and 107 just in the last layer.
 
 * [F221](llm-fundamentals/00221-name-place/README.md) · Dense kept 41 and 42 far pairs early, 6 and 8 with the later position codes alone, and 107 and 105 after real prefixes. Late Key kept 7 and 2.
+
+* [F222](llm-fundamentals/00222-summary-budget/README.md) · Four disjoint spans recovered 67 of 128 crossed pairs versus 23 for the first 16 states, 26 for borrowed addresses and 29 for a single span. Eight spans got 77.

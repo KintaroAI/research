@@ -1798,7 +1798,11 @@ and 42 to 107 and 105 with the prefix but fell to 6 and 8 with
 the codes alone. That artificial start also changes the relation
 between time and available history.
 
-[F222] will test whether several short reads help locate names beyond the positional bias of the first page.
+[F222] **Spread raw reads across several candidates.** With a
+16-position budget, four separate reads chosen by rising attention
+gave 67 strict old-name wins versus 29 for a single region and
+26 with addresses from another story. Eight reads got 77. Keep
+a first-page control. It won at 64 positions on this biased sample.
 
 [F223] will test if reallocating votes toward the exact window helps at fixed slots, with a reverse control and separate quality and speed checks.
 

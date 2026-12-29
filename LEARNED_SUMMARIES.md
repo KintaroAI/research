@@ -345,3 +345,15 @@ versus 16 with the root and nine with transferred addresses.
 A raw scan also gave 26. Extra index storage was 28,032 bytes
 on average. The correct address delivered 92 wins. Test several
 spans against one larger window and an opening-position control.
+
+### Several short reads can beat a contiguous one
+
+[F222](llm-fundamentals/00222-summary-budget/README.md) fixed
+the answering path and varied only the positions reopened. The
+best four disjoint spans by rising attention recovered 67 strict
+old names versus 29 in one 16-position span, 26 with transferred
+addresses and 23 with the first 16. Eight spans got 77, clearing
+both practical thresholds. Sixteen spans reached 81 but opening
+the first page alone got 87. Most names occurred on that page.
+The useful next test is to randomize the earlier location and
+price selection as well as the exact positions read.

@@ -13,14 +13,14 @@ do this without task names, announced switches or a human specifying how to divi
 ## Where to resume
 
 **December 29 · [Five-priority study](TREE_RESEARCH.md) through 00:47 UTC.**
-[F221](llm-fundamentals/00221-name-place/README.md) · Dense kept 41 and 42 far pairs early, 6 and 8 with the later position codes alone, and 107 and 105 after real prefixes. Late Key kept 7 and 2.
+[F222](llm-fundamentals/00222-summary-budget/README.md) · Four disjoint spans recovered 67 of 128 crossed pairs versus 23 for the first 16 states, 26 for borrowed addresses and 29 for a single span. Eight spans got 77.
 
-Finish F202 and F214. Check F222 disjoint reads, F224 late requests and F223 age bands. Then check whether requests can extend the useful range of the wider final layer.
+Finish F202 and F214. Check late last-layer requests and matched age bands. Test a full read on the wider trained layer if the second fit and both verification passes fit the time budget.
 
 Open work, including checks in progress
 
-[F202](llm-fundamentals/00202-branch-long/README.md) · [F214](llm-fundamentals/00214-bridge-long/README.md) · [F222](llm-fundamentals/00222-summary-budget/README.md)
-[F223](llm-fundamentals/00223-fold-front/README.md) · [F224](llm-fundamentals/00224-last-retry/README.md)
+[F202](llm-fundamentals/00202-branch-long/README.md) · [F214](llm-fundamentals/00214-bridge-long/README.md) · [F223](llm-fundamentals/00223-fold-front/README.md)
+[F224](llm-fundamentals/00224-last-retry/README.md)
 
 [Earlier search guide](/home/user/data/research/2026-12-29-search/index.html) · [Learned summaries](LEARNED_SUMMARIES.md)
 · [Budgeted attention](ATTENTION_BUDGETS.md) · [Replay](ATTENTION_REPLAY.md)
