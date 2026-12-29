@@ -315,6 +315,7 @@ pip install torch numpy
 | [00140-second-chance](./00140-second-chance/) | Complete | On 96 fresh paired episodes from twelve F135 pairs and two seeds, checking again at 64 helped four of five first misses and all 16 later misses. Only Second met every target, saving 49.82% of mixed CPU forecast time. On the whole stream Invite had lower loss because Second made 2,976 extra calls on stories. |
 | [00141-reopen](./00141-reopen/) | Complete | On 96 paired episodes from two seeds, continuous Error and Confidence missed the +0.03 first-return limit on 2703 at +0.03066 and +0.03520. F140’s Second passed. When text changed inside a passage, Error activated the incoming reader on 96/96 joins to Shakespeare and 73/96 back to stories. |
 | [00142-reentry](./00142-reentry/) | Complete | Keeping 90% on the incumbent only on reentry passed both seeds on F141 traces. First loss fell 0.00857 bits per character versus Error. On joins back to stories, loss rose 0.02134 but still beat Second. Fresh streams and timing remain open. |
+| [00143-crossed](./00143-crossed/) | Running | Compare packed channel groups and pooled causal attention on TinyStories, delayed cues and GPU scaling. |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 

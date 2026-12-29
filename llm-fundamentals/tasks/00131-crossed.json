@@ -1,0 +1,69 @@
+{
+  "id": "sparse-text",
+  "plan": "llm-fundamentals/tasks/00131-crossed.md",
+  "plan_sha256": "50be74fb264fc5149f8c588c33a2f35d94e1c653900ed46ef015ea5b2418b2e6",
+  "setup": "TinyStories data02 vs data00 as hashed in tiny_experts, 2048 byte targets. 4090 BF16, 4 layers, grouped 128, heads 64.",
+  "claim": "Does the implementation preserve a causal path from each necessary input to an honest score?",
+  "input": [
+    {
+      "metric": "overlapping targets",
+      "group": "held",
+      "op": "<=",
+      "limit": 0,
+      "min_count": 256,
+      "reason": "Avoid exact presentation of a held target window."
+    },
+    {
+      "metric": "byte errors",
+      "group": "roundtrip",
+      "op": "<=",
+      "limit": 0,
+      "min_count": 524288,
+      "reason": "Check byte and shift identity."
+    }
+  ],
+  "control": [
+    {
+      "metric": "accuracy",
+      "group": "read cue",
+      "op": "==",
+      "limit": 1,
+      "min_count": 1536,
+      "reason": "Task is solvable."
+    },
+    {
+      "metric": "accuracy",
+      "group": "suffix",
+      "op": "==",
+      "limit": 0.125,
+      "min_count": 1536,
+      "reason": "No shortcut through filler."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "max error",
+      "group": "projection",
+      "op": "<=",
+      "limit": 1e-08,
+      "min_count": 4,
+      "reason": "Reference weights and gradients."
+    },
+    {
+      "metric": "max error",
+      "group": "attention",
+      "op": "<=",
+      "limit": 1e-08,
+      "min_count": 4,
+      "reason": "Explicit causal contraction and gradients."
+    },
+    {
+      "metric": "future influence",
+      "group": "GPU",
+      "op": "<=",
+      "limit": 1e-05,
+      "min_count": 7,
+      "reason": "Suffixes cannot change earlier logits."
+    }
+  ]
+}
