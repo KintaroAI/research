@@ -1,0 +1,1854 @@
+{
+  "id": "selector-noise",
+  "plan": "column/tasks/00112-selector-noise.md",
+  "plan_sha256": "8f4bd8de4dce4b630c2eabe6365ba4b0f9a6871d3f8b25d036e7cd95f81023cb",
+  "codec": "custom",
+  "setup": "Four C120 readers. Generate the single-answer and held images with all generator seeds increased by 100000. Check pixel reconstruction, each role, all outputs and group coverage, every corruption outcome, 16 sampled masks, and the class forecasts and posterior on separate clean and damaged scripted fixtures.",
+  "claim": "Are both visual paths, the stated noise channel, online prediction timing and one-change posterior valid for the planned histories?",
+  "selectors": {
+    "11401_Contrast_0.npz": "dbe22ffd2fa7c3263df106f4f8ff1d1c698574ff73ae92f40d7fc2a3ec6a9df4",
+    "11401_Contrast_512.npz": "b448e015258d0127b100d4bd49c97f9b26a0f1c10e33c898c014ae4e1540dc05",
+    "11401_Linear_0.npz": "dbe22ffd2fa7c3263df106f4f8ff1d1c698574ff73ae92f40d7fc2a3ec6a9df4",
+    "11401_Linear_512.npz": "b8fcc70fac74ed9a30f2b2d4c2a3560768672c3818c6e4acd91ed3e1c045fda1",
+    "11402_Contrast_0.npz": "27ec024d2dcf6f5e1b891535672426e4a265b96844d7a0e34237c02b3cbe644f",
+    "11402_Contrast_512.npz": "78057e8d13087835f3fc7b50f7e18b69310bbf9d19e5272767a7e70406762721",
+    "11402_Linear_0.npz": "27ec024d2dcf6f5e1b891535672426e4a265b96844d7a0e34237c02b3cbe644f",
+    "11402_Linear_512.npz": "91b79bfd8da47e2acee1ed1f53d9618e435fcde3d8a6c57a0a6d23bfbade4692"
+  },
+  "weights": {
+    "11301_Contrast_final.npz": "cbeb66376e5262323ae0ca8c1e3db04162a46ed332e13ec5ce99afa9e8ff8d9b",
+    "11301_Linear_final.npz": "b3f4a8fbac8dac7d89f5c0ab20a6d8db03e960ef889da8d656d4852c24d523dc",
+    "11302_Contrast_final.npz": "ac8aa114180510dca1806a94f1ff16c5e514b38fbbc209ab433c1498955e8595",
+    "11302_Linear_final.npz": "8d591f05d0f387340df95b8f687a1a6cd2fe61059fda2c3bd37666c410d4957f"
+  },
+  "modules": {
+    "patch_logic.py": "7b2713e24b5c94dff9731c5e02a6cda976f841f0d41640e68ac22d842b76e31e",
+    "cue_endpoints.py": "fd77f3e89b7b6b762eaa9b99e50bef64da2ed84a7414f05c907499ff42fc7fae",
+    "all_endpoints.py": "d5d7ee726b72efea2e83a52cc8c6999f88c767b3f3b2719697fe7efac3952c34",
+    "recursive_reuse.py": "7a67df0394a8f6e7e2a6dfc937f6782285e7d7797f8d3bd2da3af48c6721b7ce",
+    "check_recursive_reuse.py": "db9012a390c72d2a93b46a18451c535f5c50ac1f38cf45987167387be56b9a78",
+    "release_selector.py": "f1a4a33860cc6c70af5e22d7bdc9dcb8897c432167992c73810f3933415e6f2d",
+    "check_release_selector.py": "a41c3d65ee347ac555041dc01c57c91d7c9e547d45fd5a8b17aab9446ab1d960",
+    "selector_rate.py": "965b3a4c14f35f2bda82af5f6d1ba4cab7bc82fd3998c5b9b294790c4adeccb9",
+    "check_selector_rate.py": "0c69851e28a6ab029baf04e9e7355275f27024f76b1a6813501cec8bc316b7f5",
+    "selector_swap.py": "d79f8b94231fa8f87d383873756472b21959cb905805507733ae3e20079acca7",
+    "check_selector_swap.py": "3e528280062f8fb8b2e2357c227f6bbc1a4d0fad4d0fea7e6a18be0722e391a6",
+    "selector_online.py": "1d7fd63a06ec918e98a7ab873ba7072b5dbb786a219daab69dc0ec17db704098",
+    "check_selector_online.py": "bcc2d0a78860c3b2ac1ec1066f1e252ce3941c9394b987e4b11b6a3f4f39012e"
+  },
+  "reference": {
+    "summary.json": "9b269bea4ea90e9d6ca1a53f84819d400ffda201b62874006425822eaf5612d9",
+    "run_verified.json": "c67c864054aceb6b4e281bef15c19b33b102d31319b23e39bcf396f27deec241",
+    "11601/Standard/Delayed_history.npz": "3caa8c1f6948f8ed1d08c72e26f48cda86661284695e97429e89688e95a1f684",
+    "11601/Standard/Delayed_pre.npy": "97d17ede78b5bd4ae0233a53ad9c79a636e315bff03b66edccbaac10bd18ea77",
+    "11601/Standard/Delayed_clocks.npy": "84b940bac9a2e40dc9c0991949ee158d7b75f980af3dec72277d36cf00d86e4c",
+    "11601/train_bank.npz": "da9765cc384a5f4cfd46f7a4664514c6cc4ff59568036300ec1f4a75af529d50",
+    "11601/held_bank.npz": "f9af0358244644059e8967f8b56f05243c49183fa8ac3170414779fc0fe15c34",
+    "11601/schedule.npy": "0c6c0d9a0a1b7cdaef38a6aadf6a8ca9d5f90886c9453aabf76e69be10866425",
+    "11602/Standard/Delayed_history.npz": "a1374a23d2d3cfbaa9fbd06a428edc76c18392a11ec728447f105055bec8306c",
+    "11602/Standard/Delayed_pre.npy": "68452b84fbf4542a6a0af057794f1eaf394009c3e922bf23f729394a27f0e5c1",
+    "11602/Standard/Delayed_clocks.npy": "84b940bac9a2e40dc9c0991949ee158d7b75f980af3dec72277d36cf00d86e4c",
+    "11602/train_bank.npz": "8ec716a93e8180a75567cfc2183d1c9bb5f45e8b1ab596be17b84e08332cc881",
+    "11602/held_bank.npz": "f35c0bdb435c85ce9310f83c883d70076161fcf5d0e9fe5a0041c0484ab13967",
+    "11602/schedule.npy": "9f21a940f96001e82303f0236043bc5d34abf2514375e281b7424b8cfa8c08aa",
+    "11701/Standard/Delayed_history.npz": "0b6d937be0dd2fd3e5f9b2a2f1ed59e325a68fc99ef41ee8dd57cea99c208210",
+    "11701/Standard/Delayed_pre.npy": "1e463b0593e9965c410fc23f9db30ebd837018cff22780d4320ef23a64ddf9ff",
+    "11701/Standard/Delayed_clocks.npy": "84b940bac9a2e40dc9c0991949ee158d7b75f980af3dec72277d36cf00d86e4c",
+    "11701/train_bank.npz": "4668faffffc2586aff0b3b91733ceedc7220e3b5b664686fcbbabae220f86ab6",
+    "11701/held_bank.npz": "ba12a69ea71adcc548e2b81f204287f867963eb8ff584cd14ccd6a39468c1503",
+    "11701/schedule.npy": "9a8a6d7c4155fab2b04903e14ab6d8a3f5bb6a1b7134b778ed2f9c32d48964c7",
+    "11702/Standard/Delayed_history.npz": "d9c4ed194dcb09aa37d8e5218427523c20c992dcfc53e5334ccc6af973afb8dd",
+    "11702/Standard/Delayed_pre.npy": "b84efbb8f11bac332388e48e421b7b284284794c02a3474262ab5fc5d7eccb91",
+    "11702/Standard/Delayed_clocks.npy": "84b940bac9a2e40dc9c0991949ee158d7b75f980af3dec72277d36cf00d86e4c",
+    "11702/train_bank.npz": "22a9a0ed34a05be27044c0e7ef6f75faa16ccf27fb4d7f1723a4aff5ded11387",
+    "11702/held_bank.npz": "d4b67808388a0beeb17207046a2750b1f806bcdee884a0ed378af4bb94e3dda0",
+    "11702/schedule.npy": "d8c17514743a63c8041e8a179454617f9aac868a424c0a326252a43138e9bb3a"
+  },
+  "history": {
+    "run_verified.json": "6dd63058e1e0d5609e93556cc058e8951359fd652f13940063b25e7fabc33531",
+    "setup_verified.json": "da6c9d9a0d4e1c80a94881d4975cbd3cf2d96d22086ac401bab795b718bb82e6",
+    "summary.json": "22f118e428d14a97dfa66176813c8793f6891f30fae72d6439d69225bc7332ef"
+  },
+  "input": [
+    {
+      "metric": "worst marker",
+      "group": "111601 A single",
+      "op": "==",
+      "limit": 1,
+      "min_count": 192,
+      "reason": "Every marker survives every relevant overlapping patch."
+    },
+    {
+      "metric": "worst symbol",
+      "group": "111601 A single",
+      "op": "==",
+      "limit": 1,
+      "min_count": 96,
+      "reason": "Each displayed symbol must reach the original address."
+    },
+    {
+      "metric": "worst route",
+      "group": "111601 A single",
+      "op": "==",
+      "limit": 1,
+      "min_count": 32,
+      "reason": "Check ordered pairs independently of the upper answer."
+    },
+    {
+      "metric": "worst comparison",
+      "group": "111601 A single",
+      "op": "==",
+      "limit": 1,
+      "min_count": 192,
+      "reason": "All intended comparisons must be available."
+    },
+    {
+      "metric": "worst marker",
+      "group": "111601 A held",
+      "op": "==",
+      "limit": 1,
+      "min_count": 384,
+      "reason": "Every marker survives every relevant overlapping patch."
+    },
+    {
+      "metric": "worst symbol",
+      "group": "111601 A held",
+      "op": "==",
+      "limit": 1,
+      "min_count": 24,
+      "reason": "Each displayed symbol must reach the original address."
+    },
+    {
+      "metric": "worst route",
+      "group": "111601 A held",
+      "op": "==",
+      "limit": 1,
+      "min_count": 24,
+      "reason": "Check ordered pairs independently of the upper answer."
+    },
+    {
+      "metric": "worst comparison",
+      "group": "111601 A held",
+      "op": "==",
+      "limit": 1,
+      "min_count": 96,
+      "reason": "All intended comparisons must be available."
+    },
+    {
+      "metric": "worst marker",
+      "group": "111601 B single",
+      "op": "==",
+      "limit": 1,
+      "min_count": 192,
+      "reason": "Every marker survives every relevant overlapping patch."
+    },
+    {
+      "metric": "worst symbol",
+      "group": "111601 B single",
+      "op": "==",
+      "limit": 1,
+      "min_count": 96,
+      "reason": "Each displayed symbol must reach the original address."
+    },
+    {
+      "metric": "worst route",
+      "group": "111601 B single",
+      "op": "==",
+      "limit": 1,
+      "min_count": 32,
+      "reason": "Check ordered pairs independently of the upper answer."
+    },
+    {
+      "metric": "worst comparison",
+      "group": "111601 B single",
+      "op": "==",
+      "limit": 1,
+      "min_count": 192,
+      "reason": "All intended comparisons must be available."
+    },
+    {
+      "metric": "worst marker",
+      "group": "111601 B held",
+      "op": "==",
+      "limit": 1,
+      "min_count": 384,
+      "reason": "Every marker survives every relevant overlapping patch."
+    },
+    {
+      "metric": "worst symbol",
+      "group": "111601 B held",
+      "op": "==",
+      "limit": 1,
+      "min_count": 24,
+      "reason": "Each displayed symbol must reach the original address."
+    },
+    {
+      "metric": "worst route",
+      "group": "111601 B held",
+      "op": "==",
+      "limit": 1,
+      "min_count": 24,
+      "reason": "Check ordered pairs independently of the upper answer."
+    },
+    {
+      "metric": "worst comparison",
+      "group": "111601 B held",
+      "op": "==",
+      "limit": 1,
+      "min_count": 96,
+      "reason": "All intended comparisons must be available."
+    },
+    {
+      "metric": "online original",
+      "group": "111601",
+      "op": "==",
+      "limit": 6912,
+      "min_count": 6912,
+      "reason": "Every candidate combination on the sampled assignments."
+    },
+    {
+      "metric": "held minimum original",
+      "group": "111601",
+      "op": "==",
+      "limit": 1536,
+      "min_count": 1536,
+      "reason": "Every held request combination and ordered outcome."
+    },
+    {
+      "metric": "online swapped",
+      "group": "111601",
+      "op": "==",
+      "limit": 6912,
+      "min_count": 6912,
+      "reason": "Every candidate combination on the sampled assignments."
+    },
+    {
+      "metric": "held minimum swapped",
+      "group": "111601",
+      "op": "==",
+      "limit": 1536,
+      "min_count": 1536,
+      "reason": "Every held request combination and ordered outcome."
+    },
+    {
+      "metric": "worst marker",
+      "group": "111602 A single",
+      "op": "==",
+      "limit": 1,
+      "min_count": 192,
+      "reason": "Every marker survives every relevant overlapping patch."
+    },
+    {
+      "metric": "worst symbol",
+      "group": "111602 A single",
+      "op": "==",
+      "limit": 1,
+      "min_count": 96,
+      "reason": "Each displayed symbol must reach the original address."
+    },
+    {
+      "metric": "worst route",
+      "group": "111602 A single",
+      "op": "==",
+      "limit": 1,
+      "min_count": 32,
+      "reason": "Check ordered pairs independently of the upper answer."
+    },
+    {
+      "metric": "worst comparison",
+      "group": "111602 A single",
+      "op": "==",
+      "limit": 1,
+      "min_count": 192,
+      "reason": "All intended comparisons must be available."
+    },
+    {
+      "metric": "worst marker",
+      "group": "111602 A held",
+      "op": "==",
+      "limit": 1,
+      "min_count": 384,
+      "reason": "Every marker survives every relevant overlapping patch."
+    },
+    {
+      "metric": "worst symbol",
+      "group": "111602 A held",
+      "op": "==",
+      "limit": 1,
+      "min_count": 24,
+      "reason": "Each displayed symbol must reach the original address."
+    },
+    {
+      "metric": "worst route",
+      "group": "111602 A held",
+      "op": "==",
+      "limit": 1,
+      "min_count": 24,
+      "reason": "Check ordered pairs independently of the upper answer."
+    },
+    {
+      "metric": "worst comparison",
+      "group": "111602 A held",
+      "op": "==",
+      "limit": 1,
+      "min_count": 96,
+      "reason": "All intended comparisons must be available."
+    },
+    {
+      "metric": "worst marker",
+      "group": "111602 B single",
+      "op": "==",
+      "limit": 1,
+      "min_count": 192,
+      "reason": "Every marker survives every relevant overlapping patch."
+    },
+    {
+      "metric": "worst symbol",
+      "group": "111602 B single",
+      "op": "==",
+      "limit": 1,
+      "min_count": 96,
+      "reason": "Each displayed symbol must reach the original address."
+    },
+    {
+      "metric": "worst route",
+      "group": "111602 B single",
+      "op": "==",
+      "limit": 1,
+      "min_count": 32,
+      "reason": "Check ordered pairs independently of the upper answer."
+    },
+    {
+      "metric": "worst comparison",
+      "group": "111602 B single",
+      "op": "==",
+      "limit": 1,
+      "min_count": 192,
+      "reason": "All intended comparisons must be available."
+    },
+    {
+      "metric": "worst marker",
+      "group": "111602 B held",
+      "op": "==",
+      "limit": 1,
+      "min_count": 384,
+      "reason": "Every marker survives every relevant overlapping patch."
+    },
+    {
+      "metric": "worst symbol",
+      "group": "111602 B held",
+      "op": "==",
+      "limit": 1,
+      "min_count": 24,
+      "reason": "Each displayed symbol must reach the original address."
+    },
+    {
+      "metric": "worst route",
+      "group": "111602 B held",
+      "op": "==",
+      "limit": 1,
+      "min_count": 24,
+      "reason": "Check ordered pairs independently of the upper answer."
+    },
+    {
+      "metric": "worst comparison",
+      "group": "111602 B held",
+      "op": "==",
+      "limit": 1,
+      "min_count": 96,
+      "reason": "All intended comparisons must be available."
+    },
+    {
+      "metric": "online original",
+      "group": "111602",
+      "op": "==",
+      "limit": 6912,
+      "min_count": 6912,
+      "reason": "Every candidate combination on the sampled assignments."
+    },
+    {
+      "metric": "held minimum original",
+      "group": "111602",
+      "op": "==",
+      "limit": 1536,
+      "min_count": 1536,
+      "reason": "Every held request combination and ordered outcome."
+    },
+    {
+      "metric": "online swapped",
+      "group": "111602",
+      "op": "==",
+      "limit": 6912,
+      "min_count": 6912,
+      "reason": "Every candidate combination on the sampled assignments."
+    },
+    {
+      "metric": "held minimum swapped",
+      "group": "111602",
+      "op": "==",
+      "limit": 1536,
+      "min_count": 1536,
+      "reason": "Every held request combination and ordered outcome."
+    },
+    {
+      "metric": "worst marker",
+      "group": "111701 A single",
+      "op": "==",
+      "limit": 1,
+      "min_count": 192,
+      "reason": "Every marker survives every relevant overlapping patch."
+    },
+    {
+      "metric": "worst symbol",
+      "group": "111701 A single",
+      "op": "==",
+      "limit": 1,
+      "min_count": 96,
+      "reason": "Each displayed symbol must reach the original address."
+    },
+    {
+      "metric": "worst route",
+      "group": "111701 A single",
+      "op": "==",
+      "limit": 1,
+      "min_count": 32,
+      "reason": "Check ordered pairs independently of the upper answer."
+    },
+    {
+      "metric": "worst comparison",
+      "group": "111701 A single",
+      "op": "==",
+      "limit": 1,
+      "min_count": 192,
+      "reason": "All intended comparisons must be available."
+    },
+    {
+      "metric": "worst marker",
+      "group": "111701 A held",
+      "op": "==",
+      "limit": 1,
+      "min_count": 384,
+      "reason": "Every marker survives every relevant overlapping patch."
+    },
+    {
+      "metric": "worst symbol",
+      "group": "111701 A held",
+      "op": "==",
+      "limit": 1,
+      "min_count": 24,
+      "reason": "Each displayed symbol must reach the original address."
+    },
+    {
+      "metric": "worst route",
+      "group": "111701 A held",
+      "op": "==",
+      "limit": 1,
+      "min_count": 24,
+      "reason": "Check ordered pairs independently of the upper answer."
+    },
+    {
+      "metric": "worst comparison",
+      "group": "111701 A held",
+      "op": "==",
+      "limit": 1,
+      "min_count": 96,
+      "reason": "All intended comparisons must be available."
+    },
+    {
+      "metric": "worst marker",
+      "group": "111701 B single",
+      "op": "==",
+      "limit": 1,
+      "min_count": 192,
+      "reason": "Every marker survives every relevant overlapping patch."
+    },
+    {
+      "metric": "worst symbol",
+      "group": "111701 B single",
+      "op": "==",
+      "limit": 1,
+      "min_count": 96,
+      "reason": "Each displayed symbol must reach the original address."
+    },
+    {
+      "metric": "worst route",
+      "group": "111701 B single",
+      "op": "==",
+      "limit": 1,
+      "min_count": 32,
+      "reason": "Check ordered pairs independently of the upper answer."
+    },
+    {
+      "metric": "worst comparison",
+      "group": "111701 B single",
+      "op": "==",
+      "limit": 1,
+      "min_count": 192,
+      "reason": "All intended comparisons must be available."
+    },
+    {
+      "metric": "worst marker",
+      "group": "111701 B held",
+      "op": "==",
+      "limit": 1,
+      "min_count": 384,
+      "reason": "Every marker survives every relevant overlapping patch."
+    },
+    {
+      "metric": "worst symbol",
+      "group": "111701 B held",
+      "op": "==",
+      "limit": 1,
+      "min_count": 24,
+      "reason": "Each displayed symbol must reach the original address."
+    },
+    {
+      "metric": "worst route",
+      "group": "111701 B held",
+      "op": "==",
+      "limit": 1,
+      "min_count": 24,
+      "reason": "Check ordered pairs independently of the upper answer."
+    },
+    {
+      "metric": "worst comparison",
+      "group": "111701 B held",
+      "op": "==",
+      "limit": 1,
+      "min_count": 96,
+      "reason": "All intended comparisons must be available."
+    },
+    {
+      "metric": "online original",
+      "group": "111701",
+      "op": "==",
+      "limit": 6912,
+      "min_count": 6912,
+      "reason": "Every candidate combination on the sampled assignments."
+    },
+    {
+      "metric": "held minimum original",
+      "group": "111701",
+      "op": "==",
+      "limit": 1536,
+      "min_count": 1536,
+      "reason": "Every held request combination and ordered outcome."
+    },
+    {
+      "metric": "online swapped",
+      "group": "111701",
+      "op": "==",
+      "limit": 6912,
+      "min_count": 6912,
+      "reason": "Every candidate combination on the sampled assignments."
+    },
+    {
+      "metric": "held minimum swapped",
+      "group": "111701",
+      "op": "==",
+      "limit": 1536,
+      "min_count": 1536,
+      "reason": "Every held request combination and ordered outcome."
+    },
+    {
+      "metric": "worst marker",
+      "group": "111702 A single",
+      "op": "==",
+      "limit": 1,
+      "min_count": 192,
+      "reason": "Every marker survives every relevant overlapping patch."
+    },
+    {
+      "metric": "worst symbol",
+      "group": "111702 A single",
+      "op": "==",
+      "limit": 1,
+      "min_count": 96,
+      "reason": "Each displayed symbol must reach the original address."
+    },
+    {
+      "metric": "worst route",
+      "group": "111702 A single",
+      "op": "==",
+      "limit": 1,
+      "min_count": 32,
+      "reason": "Check ordered pairs independently of the upper answer."
+    },
+    {
+      "metric": "worst comparison",
+      "group": "111702 A single",
+      "op": "==",
+      "limit": 1,
+      "min_count": 192,
+      "reason": "All intended comparisons must be available."
+    },
+    {
+      "metric": "worst marker",
+      "group": "111702 A held",
+      "op": "==",
+      "limit": 1,
+      "min_count": 384,
+      "reason": "Every marker survives every relevant overlapping patch."
+    },
+    {
+      "metric": "worst symbol",
+      "group": "111702 A held",
+      "op": "==",
+      "limit": 1,
+      "min_count": 24,
+      "reason": "Each displayed symbol must reach the original address."
+    },
+    {
+      "metric": "worst route",
+      "group": "111702 A held",
+      "op": "==",
+      "limit": 1,
+      "min_count": 24,
+      "reason": "Check ordered pairs independently of the upper answer."
+    },
+    {
+      "metric": "worst comparison",
+      "group": "111702 A held",
+      "op": "==",
+      "limit": 1,
+      "min_count": 96,
+      "reason": "All intended comparisons must be available."
+    },
+    {
+      "metric": "worst marker",
+      "group": "111702 B single",
+      "op": "==",
+      "limit": 1,
+      "min_count": 192,
+      "reason": "Every marker survives every relevant overlapping patch."
+    },
+    {
+      "metric": "worst symbol",
+      "group": "111702 B single",
+      "op": "==",
+      "limit": 1,
+      "min_count": 96,
+      "reason": "Each displayed symbol must reach the original address."
+    },
+    {
+      "metric": "worst route",
+      "group": "111702 B single",
+      "op": "==",
+      "limit": 1,
+      "min_count": 32,
+      "reason": "Check ordered pairs independently of the upper answer."
+    },
+    {
+      "metric": "worst comparison",
+      "group": "111702 B single",
+      "op": "==",
+      "limit": 1,
+      "min_count": 192,
+      "reason": "All intended comparisons must be available."
+    },
+    {
+      "metric": "worst marker",
+      "group": "111702 B held",
+      "op": "==",
+      "limit": 1,
+      "min_count": 384,
+      "reason": "Every marker survives every relevant overlapping patch."
+    },
+    {
+      "metric": "worst symbol",
+      "group": "111702 B held",
+      "op": "==",
+      "limit": 1,
+      "min_count": 24,
+      "reason": "Each displayed symbol must reach the original address."
+    },
+    {
+      "metric": "worst route",
+      "group": "111702 B held",
+      "op": "==",
+      "limit": 1,
+      "min_count": 24,
+      "reason": "Check ordered pairs independently of the upper answer."
+    },
+    {
+      "metric": "worst comparison",
+      "group": "111702 B held",
+      "op": "==",
+      "limit": 1,
+      "min_count": 96,
+      "reason": "All intended comparisons must be available."
+    },
+    {
+      "metric": "online original",
+      "group": "111702",
+      "op": "==",
+      "limit": 6912,
+      "min_count": 6912,
+      "reason": "Every candidate combination on the sampled assignments."
+    },
+    {
+      "metric": "held minimum original",
+      "group": "111702",
+      "op": "==",
+      "limit": 1536,
+      "min_count": 1536,
+      "reason": "Every held request combination and ordered outcome."
+    },
+    {
+      "metric": "online swapped",
+      "group": "111702",
+      "op": "==",
+      "limit": 6912,
+      "min_count": 6912,
+      "reason": "Every candidate combination on the sampled assignments."
+    },
+    {
+      "metric": "held minimum swapped",
+      "group": "111702",
+      "op": "==",
+      "limit": 1536,
+      "min_count": 1536,
+      "reason": "Every held request combination and ordered outcome."
+    }
+  ],
+  "control": [
+    {
+      "metric": "impossible prior",
+      "group": "11601",
+      "op": "<=",
+      "limit": 1e-12,
+      "min_count": 24,
+      "reason": "A wholly uninformative error only advances the change prior."
+    },
+    {
+      "metric": "first empty",
+      "group": "11601",
+      "op": "==",
+      "limit": 1,
+      "min_count": 259,
+      "reason": "Elimination cannot keep a survivor after impossible feedback."
+    },
+    {
+      "metric": "retained old",
+      "group": "11601",
+      "op": "==",
+      "limit": 260,
+      "min_count": 260,
+      "reason": "Wait must keep the old active map after emptying."
+    },
+    {
+      "metric": "first forecast before error",
+      "group": "11601 same",
+      "op": "==",
+      "limit": 3,
+      "min_count": 3,
+      "reason": "Score all three policies before the first corrupt label."
+    },
+    {
+      "metric": "unchanged fixture",
+      "group": "11601 same clean Wait",
+      "op": "==",
+      "limit": 260,
+      "min_count": 260,
+      "reason": "The stationary history must preserve all addresses after every observation."
+    },
+    {
+      "metric": "unchanged fixture",
+      "group": "11601 same clean Retry",
+      "op": "==",
+      "limit": 260,
+      "min_count": 260,
+      "reason": "The stationary history must preserve all addresses after every observation."
+    },
+    {
+      "metric": "unchanged fixture",
+      "group": "11601 same clean Soft",
+      "op": "==",
+      "limit": 260,
+      "min_count": 260,
+      "reason": "The stationary history must preserve all addresses after every observation."
+    },
+    {
+      "metric": "unchanged fixture",
+      "group": "11601 same impossible Wait",
+      "op": "==",
+      "limit": 260,
+      "min_count": 260,
+      "reason": "The stationary history must preserve all addresses after every observation."
+    },
+    {
+      "metric": "unchanged fixture",
+      "group": "11601 same impossible Retry",
+      "op": "==",
+      "limit": 260,
+      "min_count": 260,
+      "reason": "The stationary history must preserve all addresses after every observation."
+    },
+    {
+      "metric": "unchanged fixture",
+      "group": "11601 same impossible Soft",
+      "op": "==",
+      "limit": 260,
+      "min_count": 260,
+      "reason": "The stationary history must preserve all addresses after every observation."
+    },
+    {
+      "metric": "first forecast before error",
+      "group": "11601 change",
+      "op": "==",
+      "limit": 3,
+      "min_count": 3,
+      "reason": "Score all three policies before the first corrupt label."
+    },
+    {
+      "metric": "learned fixture",
+      "group": "11601 change clean Wait",
+      "op": "==",
+      "limit": 4,
+      "min_count": 4,
+      "reason": "Identify the correct symbol mapping on the separate fixture."
+    },
+    {
+      "metric": "protected fixture",
+      "group": "11601 change clean Wait",
+      "op": "==",
+      "limit": 520,
+      "min_count": 520,
+      "reason": "No damage on either unchanged address."
+    },
+    {
+      "metric": "learned fixture",
+      "group": "11601 change clean Retry",
+      "op": "==",
+      "limit": 4,
+      "min_count": 4,
+      "reason": "Identify the correct symbol mapping on the separate fixture."
+    },
+    {
+      "metric": "protected fixture",
+      "group": "11601 change clean Retry",
+      "op": "==",
+      "limit": 520,
+      "min_count": 520,
+      "reason": "No damage on either unchanged address."
+    },
+    {
+      "metric": "learned fixture",
+      "group": "11601 change clean Soft",
+      "op": "==",
+      "limit": 4,
+      "min_count": 4,
+      "reason": "Identify the correct symbol mapping on the separate fixture."
+    },
+    {
+      "metric": "protected fixture",
+      "group": "11601 change clean Soft",
+      "op": "==",
+      "limit": 520,
+      "min_count": 520,
+      "reason": "No damage on either unchanged address."
+    },
+    {
+      "metric": "learned fixture",
+      "group": "11601 change impossible Retry",
+      "op": "==",
+      "limit": 4,
+      "min_count": 4,
+      "reason": "Identify the correct symbol mapping on the separate fixture."
+    },
+    {
+      "metric": "protected fixture",
+      "group": "11601 change impossible Retry",
+      "op": "==",
+      "limit": 520,
+      "min_count": 520,
+      "reason": "No damage on either unchanged address."
+    },
+    {
+      "metric": "learned fixture",
+      "group": "11601 change impossible Soft",
+      "op": "==",
+      "limit": 4,
+      "min_count": 4,
+      "reason": "Identify the correct symbol mapping on the separate fixture."
+    },
+    {
+      "metric": "protected fixture",
+      "group": "11601 change impossible Soft",
+      "op": "==",
+      "limit": 520,
+      "min_count": 520,
+      "reason": "No damage on either unchanged address."
+    },
+    {
+      "metric": "impossible prior",
+      "group": "11602",
+      "op": "<=",
+      "limit": 1e-12,
+      "min_count": 24,
+      "reason": "A wholly uninformative error only advances the change prior."
+    },
+    {
+      "metric": "first empty",
+      "group": "11602",
+      "op": "==",
+      "limit": 1,
+      "min_count": 259,
+      "reason": "Elimination cannot keep a survivor after impossible feedback."
+    },
+    {
+      "metric": "retained old",
+      "group": "11602",
+      "op": "==",
+      "limit": 260,
+      "min_count": 260,
+      "reason": "Wait must keep the old active map after emptying."
+    },
+    {
+      "metric": "first forecast before error",
+      "group": "11602 same",
+      "op": "==",
+      "limit": 3,
+      "min_count": 3,
+      "reason": "Score all three policies before the first corrupt label."
+    },
+    {
+      "metric": "unchanged fixture",
+      "group": "11602 same clean Wait",
+      "op": "==",
+      "limit": 260,
+      "min_count": 260,
+      "reason": "The stationary history must preserve all addresses after every observation."
+    },
+    {
+      "metric": "unchanged fixture",
+      "group": "11602 same clean Retry",
+      "op": "==",
+      "limit": 260,
+      "min_count": 260,
+      "reason": "The stationary history must preserve all addresses after every observation."
+    },
+    {
+      "metric": "unchanged fixture",
+      "group": "11602 same clean Soft",
+      "op": "==",
+      "limit": 260,
+      "min_count": 260,
+      "reason": "The stationary history must preserve all addresses after every observation."
+    },
+    {
+      "metric": "unchanged fixture",
+      "group": "11602 same impossible Wait",
+      "op": "==",
+      "limit": 260,
+      "min_count": 260,
+      "reason": "The stationary history must preserve all addresses after every observation."
+    },
+    {
+      "metric": "unchanged fixture",
+      "group": "11602 same impossible Retry",
+      "op": "==",
+      "limit": 260,
+      "min_count": 260,
+      "reason": "The stationary history must preserve all addresses after every observation."
+    },
+    {
+      "metric": "unchanged fixture",
+      "group": "11602 same impossible Soft",
+      "op": "==",
+      "limit": 260,
+      "min_count": 260,
+      "reason": "The stationary history must preserve all addresses after every observation."
+    },
+    {
+      "metric": "first forecast before error",
+      "group": "11602 change",
+      "op": "==",
+      "limit": 3,
+      "min_count": 3,
+      "reason": "Score all three policies before the first corrupt label."
+    },
+    {
+      "metric": "learned fixture",
+      "group": "11602 change clean Wait",
+      "op": "==",
+      "limit": 4,
+      "min_count": 4,
+      "reason": "Identify the correct symbol mapping on the separate fixture."
+    },
+    {
+      "metric": "protected fixture",
+      "group": "11602 change clean Wait",
+      "op": "==",
+      "limit": 520,
+      "min_count": 520,
+      "reason": "No damage on either unchanged address."
+    },
+    {
+      "metric": "learned fixture",
+      "group": "11602 change clean Retry",
+      "op": "==",
+      "limit": 4,
+      "min_count": 4,
+      "reason": "Identify the correct symbol mapping on the separate fixture."
+    },
+    {
+      "metric": "protected fixture",
+      "group": "11602 change clean Retry",
+      "op": "==",
+      "limit": 520,
+      "min_count": 520,
+      "reason": "No damage on either unchanged address."
+    },
+    {
+      "metric": "learned fixture",
+      "group": "11602 change clean Soft",
+      "op": "==",
+      "limit": 4,
+      "min_count": 4,
+      "reason": "Identify the correct symbol mapping on the separate fixture."
+    },
+    {
+      "metric": "protected fixture",
+      "group": "11602 change clean Soft",
+      "op": "==",
+      "limit": 520,
+      "min_count": 520,
+      "reason": "No damage on either unchanged address."
+    },
+    {
+      "metric": "learned fixture",
+      "group": "11602 change impossible Retry",
+      "op": "==",
+      "limit": 4,
+      "min_count": 4,
+      "reason": "Identify the correct symbol mapping on the separate fixture."
+    },
+    {
+      "metric": "protected fixture",
+      "group": "11602 change impossible Retry",
+      "op": "==",
+      "limit": 520,
+      "min_count": 520,
+      "reason": "No damage on either unchanged address."
+    },
+    {
+      "metric": "learned fixture",
+      "group": "11602 change impossible Soft",
+      "op": "==",
+      "limit": 4,
+      "min_count": 4,
+      "reason": "Identify the correct symbol mapping on the separate fixture."
+    },
+    {
+      "metric": "protected fixture",
+      "group": "11602 change impossible Soft",
+      "op": "==",
+      "limit": 520,
+      "min_count": 520,
+      "reason": "No damage on either unchanged address."
+    },
+    {
+      "metric": "impossible prior",
+      "group": "11701",
+      "op": "<=",
+      "limit": 1e-12,
+      "min_count": 24,
+      "reason": "A wholly uninformative error only advances the change prior."
+    },
+    {
+      "metric": "first empty",
+      "group": "11701",
+      "op": "==",
+      "limit": 1,
+      "min_count": 259,
+      "reason": "Elimination cannot keep a survivor after impossible feedback."
+    },
+    {
+      "metric": "retained old",
+      "group": "11701",
+      "op": "==",
+      "limit": 260,
+      "min_count": 260,
+      "reason": "Wait must keep the old active map after emptying."
+    },
+    {
+      "metric": "first forecast before error",
+      "group": "11701 same",
+      "op": "==",
+      "limit": 3,
+      "min_count": 3,
+      "reason": "Score all three policies before the first corrupt label."
+    },
+    {
+      "metric": "unchanged fixture",
+      "group": "11701 same clean Wait",
+      "op": "==",
+      "limit": 260,
+      "min_count": 260,
+      "reason": "The stationary history must preserve all addresses after every observation."
+    },
+    {
+      "metric": "unchanged fixture",
+      "group": "11701 same clean Retry",
+      "op": "==",
+      "limit": 260,
+      "min_count": 260,
+      "reason": "The stationary history must preserve all addresses after every observation."
+    },
+    {
+      "metric": "unchanged fixture",
+      "group": "11701 same clean Soft",
+      "op": "==",
+      "limit": 260,
+      "min_count": 260,
+      "reason": "The stationary history must preserve all addresses after every observation."
+    },
+    {
+      "metric": "unchanged fixture",
+      "group": "11701 same impossible Wait",
+      "op": "==",
+      "limit": 260,
+      "min_count": 260,
+      "reason": "The stationary history must preserve all addresses after every observation."
+    },
+    {
+      "metric": "unchanged fixture",
+      "group": "11701 same impossible Retry",
+      "op": "==",
+      "limit": 260,
+      "min_count": 260,
+      "reason": "The stationary history must preserve all addresses after every observation."
+    },
+    {
+      "metric": "unchanged fixture",
+      "group": "11701 same impossible Soft",
+      "op": "==",
+      "limit": 260,
+      "min_count": 260,
+      "reason": "The stationary history must preserve all addresses after every observation."
+    },
+    {
+      "metric": "first forecast before error",
+      "group": "11701 change",
+      "op": "==",
+      "limit": 3,
+      "min_count": 3,
+      "reason": "Score all three policies before the first corrupt label."
+    },
+    {
+      "metric": "learned fixture",
+      "group": "11701 change clean Wait",
+      "op": "==",
+      "limit": 4,
+      "min_count": 4,
+      "reason": "Identify the correct symbol mapping on the separate fixture."
+    },
+    {
+      "metric": "protected fixture",
+      "group": "11701 change clean Wait",
+      "op": "==",
+      "limit": 520,
+      "min_count": 520,
+      "reason": "No damage on either unchanged address."
+    },
+    {
+      "metric": "learned fixture",
+      "group": "11701 change clean Retry",
+      "op": "==",
+      "limit": 4,
+      "min_count": 4,
+      "reason": "Identify the correct symbol mapping on the separate fixture."
+    },
+    {
+      "metric": "protected fixture",
+      "group": "11701 change clean Retry",
+      "op": "==",
+      "limit": 520,
+      "min_count": 520,
+      "reason": "No damage on either unchanged address."
+    },
+    {
+      "metric": "learned fixture",
+      "group": "11701 change clean Soft",
+      "op": "==",
+      "limit": 4,
+      "min_count": 4,
+      "reason": "Identify the correct symbol mapping on the separate fixture."
+    },
+    {
+      "metric": "protected fixture",
+      "group": "11701 change clean Soft",
+      "op": "==",
+      "limit": 520,
+      "min_count": 520,
+      "reason": "No damage on either unchanged address."
+    },
+    {
+      "metric": "learned fixture",
+      "group": "11701 change impossible Retry",
+      "op": "==",
+      "limit": 4,
+      "min_count": 4,
+      "reason": "Identify the correct symbol mapping on the separate fixture."
+    },
+    {
+      "metric": "protected fixture",
+      "group": "11701 change impossible Retry",
+      "op": "==",
+      "limit": 520,
+      "min_count": 520,
+      "reason": "No damage on either unchanged address."
+    },
+    {
+      "metric": "learned fixture",
+      "group": "11701 change impossible Soft",
+      "op": "==",
+      "limit": 4,
+      "min_count": 4,
+      "reason": "Identify the correct symbol mapping on the separate fixture."
+    },
+    {
+      "metric": "protected fixture",
+      "group": "11701 change impossible Soft",
+      "op": "==",
+      "limit": 520,
+      "min_count": 520,
+      "reason": "No damage on either unchanged address."
+    },
+    {
+      "metric": "impossible prior",
+      "group": "11702",
+      "op": "<=",
+      "limit": 1e-12,
+      "min_count": 24,
+      "reason": "A wholly uninformative error only advances the change prior."
+    },
+    {
+      "metric": "first empty",
+      "group": "11702",
+      "op": "==",
+      "limit": 1,
+      "min_count": 259,
+      "reason": "Elimination cannot keep a survivor after impossible feedback."
+    },
+    {
+      "metric": "retained old",
+      "group": "11702",
+      "op": "==",
+      "limit": 260,
+      "min_count": 260,
+      "reason": "Wait must keep the old active map after emptying."
+    },
+    {
+      "metric": "first forecast before error",
+      "group": "11702 same",
+      "op": "==",
+      "limit": 3,
+      "min_count": 3,
+      "reason": "Score all three policies before the first corrupt label."
+    },
+    {
+      "metric": "unchanged fixture",
+      "group": "11702 same clean Wait",
+      "op": "==",
+      "limit": 260,
+      "min_count": 260,
+      "reason": "The stationary history must preserve all addresses after every observation."
+    },
+    {
+      "metric": "unchanged fixture",
+      "group": "11702 same clean Retry",
+      "op": "==",
+      "limit": 260,
+      "min_count": 260,
+      "reason": "The stationary history must preserve all addresses after every observation."
+    },
+    {
+      "metric": "unchanged fixture",
+      "group": "11702 same clean Soft",
+      "op": "==",
+      "limit": 260,
+      "min_count": 260,
+      "reason": "The stationary history must preserve all addresses after every observation."
+    },
+    {
+      "metric": "unchanged fixture",
+      "group": "11702 same impossible Wait",
+      "op": "==",
+      "limit": 260,
+      "min_count": 260,
+      "reason": "The stationary history must preserve all addresses after every observation."
+    },
+    {
+      "metric": "unchanged fixture",
+      "group": "11702 same impossible Retry",
+      "op": "==",
+      "limit": 260,
+      "min_count": 260,
+      "reason": "The stationary history must preserve all addresses after every observation."
+    },
+    {
+      "metric": "unchanged fixture",
+      "group": "11702 same impossible Soft",
+      "op": "==",
+      "limit": 260,
+      "min_count": 260,
+      "reason": "The stationary history must preserve all addresses after every observation."
+    },
+    {
+      "metric": "first forecast before error",
+      "group": "11702 change",
+      "op": "==",
+      "limit": 3,
+      "min_count": 3,
+      "reason": "Score all three policies before the first corrupt label."
+    },
+    {
+      "metric": "learned fixture",
+      "group": "11702 change clean Wait",
+      "op": "==",
+      "limit": 4,
+      "min_count": 4,
+      "reason": "Identify the correct symbol mapping on the separate fixture."
+    },
+    {
+      "metric": "protected fixture",
+      "group": "11702 change clean Wait",
+      "op": "==",
+      "limit": 520,
+      "min_count": 520,
+      "reason": "No damage on either unchanged address."
+    },
+    {
+      "metric": "learned fixture",
+      "group": "11702 change clean Retry",
+      "op": "==",
+      "limit": 4,
+      "min_count": 4,
+      "reason": "Identify the correct symbol mapping on the separate fixture."
+    },
+    {
+      "metric": "protected fixture",
+      "group": "11702 change clean Retry",
+      "op": "==",
+      "limit": 520,
+      "min_count": 520,
+      "reason": "No damage on either unchanged address."
+    },
+    {
+      "metric": "learned fixture",
+      "group": "11702 change clean Soft",
+      "op": "==",
+      "limit": 4,
+      "min_count": 4,
+      "reason": "Identify the correct symbol mapping on the separate fixture."
+    },
+    {
+      "metric": "protected fixture",
+      "group": "11702 change clean Soft",
+      "op": "==",
+      "limit": 520,
+      "min_count": 520,
+      "reason": "No damage on either unchanged address."
+    },
+    {
+      "metric": "learned fixture",
+      "group": "11702 change impossible Retry",
+      "op": "==",
+      "limit": 4,
+      "min_count": 4,
+      "reason": "Identify the correct symbol mapping on the separate fixture."
+    },
+    {
+      "metric": "protected fixture",
+      "group": "11702 change impossible Retry",
+      "op": "==",
+      "limit": 520,
+      "min_count": 520,
+      "reason": "No damage on either unchanged address."
+    },
+    {
+      "metric": "learned fixture",
+      "group": "11702 change impossible Soft",
+      "op": "==",
+      "limit": 4,
+      "min_count": 4,
+      "reason": "Identify the correct symbol mapping on the separate fixture."
+    },
+    {
+      "metric": "protected fixture",
+      "group": "11702 change impossible Soft",
+      "op": "==",
+      "limit": 520,
+      "min_count": 520,
+      "reason": "No damage on either unchanged address."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "minimum question count",
+      "group": "111601",
+      "op": "==",
+      "limit": 8,
+      "min_count": 24,
+      "reason": "Every practiced combination equally often in the stream."
+    },
+    {
+      "metric": "candidate matches",
+      "group": "111601",
+      "op": "==",
+      "limit": 3538944,
+      "min_count": 3538944,
+      "reason": "Truth for each map and every held practice question."
+    },
+    {
+      "metric": "admissible agreements",
+      "group": "111601",
+      "op": "==",
+      "limit": 158976,
+      "min_count": 158976,
+      "reason": "Every pair of distinct maps agrees exactly 96 or 128 times."
+    },
+    {
+      "metric": "overlap 96",
+      "group": "111601",
+      "op": ">=",
+      "limit": 1,
+      "min_count": 158976,
+      "reason": "Both kinds of ambiguity must be present."
+    },
+    {
+      "metric": "overlap 128",
+      "group": "111601",
+      "op": ">=",
+      "limit": 1,
+      "min_count": 158976,
+      "reason": "Both kinds of ambiguity must be present."
+    },
+    {
+      "metric": "minimum question count",
+      "group": "111602",
+      "op": "==",
+      "limit": 8,
+      "min_count": 24,
+      "reason": "Every practiced combination equally often in the stream."
+    },
+    {
+      "metric": "candidate matches",
+      "group": "111602",
+      "op": "==",
+      "limit": 3538944,
+      "min_count": 3538944,
+      "reason": "Truth for each map and every held practice question."
+    },
+    {
+      "metric": "admissible agreements",
+      "group": "111602",
+      "op": "==",
+      "limit": 158976,
+      "min_count": 158976,
+      "reason": "Every pair of distinct maps agrees exactly 96 or 128 times."
+    },
+    {
+      "metric": "overlap 96",
+      "group": "111602",
+      "op": ">=",
+      "limit": 1,
+      "min_count": 158976,
+      "reason": "Both kinds of ambiguity must be present."
+    },
+    {
+      "metric": "overlap 128",
+      "group": "111602",
+      "op": ">=",
+      "limit": 1,
+      "min_count": 158976,
+      "reason": "Both kinds of ambiguity must be present."
+    },
+    {
+      "metric": "minimum question count",
+      "group": "111701",
+      "op": "==",
+      "limit": 8,
+      "min_count": 24,
+      "reason": "Every practiced combination equally often in the stream."
+    },
+    {
+      "metric": "candidate matches",
+      "group": "111701",
+      "op": "==",
+      "limit": 3538944,
+      "min_count": 3538944,
+      "reason": "Truth for each map and every held practice question."
+    },
+    {
+      "metric": "admissible agreements",
+      "group": "111701",
+      "op": "==",
+      "limit": 158976,
+      "min_count": 158976,
+      "reason": "Every pair of distinct maps agrees exactly 96 or 128 times."
+    },
+    {
+      "metric": "overlap 96",
+      "group": "111701",
+      "op": ">=",
+      "limit": 1,
+      "min_count": 158976,
+      "reason": "Both kinds of ambiguity must be present."
+    },
+    {
+      "metric": "overlap 128",
+      "group": "111701",
+      "op": ">=",
+      "limit": 1,
+      "min_count": 158976,
+      "reason": "Both kinds of ambiguity must be present."
+    },
+    {
+      "metric": "minimum question count",
+      "group": "111702",
+      "op": "==",
+      "limit": 8,
+      "min_count": 24,
+      "reason": "Every practiced combination equally often in the stream."
+    },
+    {
+      "metric": "candidate matches",
+      "group": "111702",
+      "op": "==",
+      "limit": 3538944,
+      "min_count": 3538944,
+      "reason": "Truth for each map and every held practice question."
+    },
+    {
+      "metric": "admissible agreements",
+      "group": "111702",
+      "op": "==",
+      "limit": 158976,
+      "min_count": 158976,
+      "reason": "Every pair of distinct maps agrees exactly 96 or 128 times."
+    },
+    {
+      "metric": "overlap 96",
+      "group": "111702",
+      "op": ">=",
+      "limit": 1,
+      "min_count": 158976,
+      "reason": "Both kinds of ambiguity must be present."
+    },
+    {
+      "metric": "overlap 128",
+      "group": "111702",
+      "op": ">=",
+      "limit": 1,
+      "min_count": 158976,
+      "reason": "Both kinds of ambiguity must be present."
+    },
+    {
+      "metric": "channel counts",
+      "group": "0",
+      "op": "==",
+      "limit": 40,
+      "min_count": 40,
+      "reason": "Each input label retains 38 outcomes and changes to each alternative once."
+    },
+    {
+      "metric": "identity channel",
+      "group": "0",
+      "op": "==",
+      "limit": 40,
+      "min_count": 40,
+      "reason": "The clean channel never changes an answer."
+    },
+    {
+      "metric": "channel counts",
+      "group": "1",
+      "op": "==",
+      "limit": 40,
+      "min_count": 40,
+      "reason": "Each input label retains 38 outcomes and changes to each alternative once."
+    },
+    {
+      "metric": "identity channel",
+      "group": "1",
+      "op": "==",
+      "limit": 40,
+      "min_count": 40,
+      "reason": "The clean channel never changes an answer."
+    },
+    {
+      "metric": "channel counts",
+      "group": "2",
+      "op": "==",
+      "limit": 40,
+      "min_count": 40,
+      "reason": "Each input label retains 38 outcomes and changes to each alternative once."
+    },
+    {
+      "metric": "identity channel",
+      "group": "2",
+      "op": "==",
+      "limit": 40,
+      "min_count": 40,
+      "reason": "The clean channel never changes an answer."
+    },
+    {
+      "metric": "early flips",
+      "group": "all",
+      "op": ">=",
+      "limit": 1,
+      "min_count": 256,
+      "reason": "Noise is present before the earliest possible scheduled change."
+    },
+    {
+      "metric": "window flips",
+      "group": "17",
+      "op": ">=",
+      "limit": 1,
+      "min_count": 384,
+      "reason": "The first 24 observations at each date contain corrupted feedback across starts."
+    },
+    {
+      "metric": "window flips",
+      "group": "68",
+      "op": ">=",
+      "limit": 1,
+      "min_count": 384,
+      "reason": "The first 24 observations at each date contain corrupted feedback across starts."
+    },
+    {
+      "metric": "window flips",
+      "group": "124",
+      "op": ">=",
+      "limit": 1,
+      "min_count": 384,
+      "reason": "The first 24 observations at each date contain corrupted feedback across starts."
+    },
+    {
+      "metric": "start flips",
+      "group": "11601",
+      "op": ">=",
+      "limit": 1,
+      "min_count": 288,
+      "reason": "Every start has corrupted feedback within the first 24 pooled over dates and masks."
+    },
+    {
+      "metric": "noise draws",
+      "group": "11601",
+      "op": "==",
+      "limit": 768,
+      "min_count": 768,
+      "reason": "Check every sampled noise event."
+    },
+    {
+      "metric": "posterior error",
+      "group": "11601",
+      "op": "<=",
+      "limit": 1e-10,
+      "min_count": 24960,
+      "reason": "Compare each posterior probability with an explicit sum over switch dates."
+    },
+    {
+      "metric": "C120 choices",
+      "group": "11601 same",
+      "op": "==",
+      "limit": 260,
+      "min_count": 260,
+      "reason": "Reproduce clean Wait on both C120 diagnostic histories."
+    },
+    {
+      "metric": "C120 forecasts",
+      "group": "11601 same",
+      "op": "==",
+      "limit": 259,
+      "min_count": 259,
+      "reason": "Reproduce all C120 diagnostic predictions."
+    },
+    {
+      "metric": "C120 choices",
+      "group": "11601 change",
+      "op": "==",
+      "limit": 260,
+      "min_count": 260,
+      "reason": "Reproduce clean Wait on both C120 diagnostic histories."
+    },
+    {
+      "metric": "C120 forecasts",
+      "group": "11601 change",
+      "op": "==",
+      "limit": 259,
+      "min_count": 259,
+      "reason": "Reproduce all C120 diagnostic predictions."
+    },
+    {
+      "metric": "start flips",
+      "group": "11602",
+      "op": ">=",
+      "limit": 1,
+      "min_count": 288,
+      "reason": "Every start has corrupted feedback within the first 24 pooled over dates and masks."
+    },
+    {
+      "metric": "noise draws",
+      "group": "11602",
+      "op": "==",
+      "limit": 768,
+      "min_count": 768,
+      "reason": "Check every sampled noise event."
+    },
+    {
+      "metric": "posterior error",
+      "group": "11602",
+      "op": "<=",
+      "limit": 1e-10,
+      "min_count": 24960,
+      "reason": "Compare each posterior probability with an explicit sum over switch dates."
+    },
+    {
+      "metric": "C120 choices",
+      "group": "11602 same",
+      "op": "==",
+      "limit": 260,
+      "min_count": 260,
+      "reason": "Reproduce clean Wait on both C120 diagnostic histories."
+    },
+    {
+      "metric": "C120 forecasts",
+      "group": "11602 same",
+      "op": "==",
+      "limit": 259,
+      "min_count": 259,
+      "reason": "Reproduce all C120 diagnostic predictions."
+    },
+    {
+      "metric": "C120 choices",
+      "group": "11602 change",
+      "op": "==",
+      "limit": 260,
+      "min_count": 260,
+      "reason": "Reproduce clean Wait on both C120 diagnostic histories."
+    },
+    {
+      "metric": "C120 forecasts",
+      "group": "11602 change",
+      "op": "==",
+      "limit": 259,
+      "min_count": 259,
+      "reason": "Reproduce all C120 diagnostic predictions."
+    },
+    {
+      "metric": "start flips",
+      "group": "11701",
+      "op": ">=",
+      "limit": 1,
+      "min_count": 288,
+      "reason": "Every start has corrupted feedback within the first 24 pooled over dates and masks."
+    },
+    {
+      "metric": "noise draws",
+      "group": "11701",
+      "op": "==",
+      "limit": 768,
+      "min_count": 768,
+      "reason": "Check every sampled noise event."
+    },
+    {
+      "metric": "posterior error",
+      "group": "11701",
+      "op": "<=",
+      "limit": 1e-10,
+      "min_count": 24960,
+      "reason": "Compare each posterior probability with an explicit sum over switch dates."
+    },
+    {
+      "metric": "C120 choices",
+      "group": "11701 same",
+      "op": "==",
+      "limit": 260,
+      "min_count": 260,
+      "reason": "Reproduce clean Wait on both C120 diagnostic histories."
+    },
+    {
+      "metric": "C120 forecasts",
+      "group": "11701 same",
+      "op": "==",
+      "limit": 259,
+      "min_count": 259,
+      "reason": "Reproduce all C120 diagnostic predictions."
+    },
+    {
+      "metric": "C120 choices",
+      "group": "11701 change",
+      "op": "==",
+      "limit": 260,
+      "min_count": 260,
+      "reason": "Reproduce clean Wait on both C120 diagnostic histories."
+    },
+    {
+      "metric": "C120 forecasts",
+      "group": "11701 change",
+      "op": "==",
+      "limit": 259,
+      "min_count": 259,
+      "reason": "Reproduce all C120 diagnostic predictions."
+    },
+    {
+      "metric": "start flips",
+      "group": "11702",
+      "op": ">=",
+      "limit": 1,
+      "min_count": 288,
+      "reason": "Every start has corrupted feedback within the first 24 pooled over dates and masks."
+    },
+    {
+      "metric": "noise draws",
+      "group": "11702",
+      "op": "==",
+      "limit": 768,
+      "min_count": 768,
+      "reason": "Check every sampled noise event."
+    },
+    {
+      "metric": "posterior error",
+      "group": "11702",
+      "op": "<=",
+      "limit": 1e-10,
+      "min_count": 24960,
+      "reason": "Compare each posterior probability with an explicit sum over switch dates."
+    },
+    {
+      "metric": "C120 choices",
+      "group": "11702 same",
+      "op": "==",
+      "limit": 260,
+      "min_count": 260,
+      "reason": "Reproduce clean Wait on both C120 diagnostic histories."
+    },
+    {
+      "metric": "C120 forecasts",
+      "group": "11702 same",
+      "op": "==",
+      "limit": 259,
+      "min_count": 259,
+      "reason": "Reproduce all C120 diagnostic predictions."
+    },
+    {
+      "metric": "C120 choices",
+      "group": "11702 change",
+      "op": "==",
+      "limit": 260,
+      "min_count": 260,
+      "reason": "Reproduce clean Wait on both C120 diagnostic histories."
+    },
+    {
+      "metric": "C120 forecasts",
+      "group": "11702 change",
+      "op": "==",
+      "limit": 259,
+      "min_count": 259,
+      "reason": "Reproduce all C120 diagnostic predictions."
+    }
+  ]
+}

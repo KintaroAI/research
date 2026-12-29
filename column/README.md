@@ -363,6 +363,7 @@ Pure CPU, PyTorch. ~5,000 steps/s for instantaneous and streaming.
 | [00118](00118-selector-rate/README.md) | Will a tenfold smaller selector step preserve the addresses? | Complete · At 0.0005 all four selectors moved every active step and kept every address. At 0.005 they reproduced 36 total steps with losses. Both rates finished perfect. |
 | [00119](00119-selector-swap/README.md) | Can a protected selector learn two changed symbol meanings? | Complete · Neither rate learned the swap on any start. Restart learned it on all four by 480 but disrupted unchanged addresses. Rekey recovered it after 256 answers while preserving both untouched addresses. |
 | [00120](00120-selector-online/README.md) | Can single answers expose a hidden change in visual symbols? | Complete · Wait identified all 276 changes with no unaffected losses. It made 173 predictions excluded by every surviving map. Eager made fewer mistakes but disrupted unchanged symbols in 92/168 eligible histories. |
+| [00121](00121-selector-noise/README.md) | Can the visual selector learn through occasional wrong answers? | Planned · Test elimination, retrying and a posterior over 24 maps under 5% feedback corruption. |
 
 ## Repository structure
 
