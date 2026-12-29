@@ -30,21 +30,6 @@
     ]
   },
   {
-    "id": "cursor-patches",
-    "track": "integration",
-    "title": "Can lossless cursor patches test a fixed adaptive history budget?",
-    "hypothesis": "Direct patch storage can retain the overlap that blocked the earlier study while exposing temporal allocation.",
-    "test": "Repeat all six policies on the original held observations using lossless patch storage for the retained slots.",
-    "prerequisite": "Check all 64 frames, physical actions and every required overlap and alignment on the identical source.",
-    "stop": "Stop at failed admission, overflow, nonfinite inputs or 30 CPU minutes.",
-    "cost": "CPU direct readout of the same 288 paired mazes in both packings.",
-    "evidence": [
-      "V451",
-      "V486",
-      "F188"
-    ]
-  },
-  {
     "id": "branch-long",
     "track": "integration",
     "title": "Can a fast hierarchical reader remember earlier names?",

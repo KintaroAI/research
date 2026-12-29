@@ -1014,3 +1014,7 @@ found 92/128 strict successes when the first mention was known and zero with a r
 ## Can memory focus on rare events after lossless visual transport?
 
 **29 December 2026.** [V486](visual-motor-agent/00486-cursor-memory/README.md) lost every overlap in full paired vision on reversals. Try retaining lossless patches on identical histories and then compare memory allocation.
+
+## Will a shared budget ignore irrelevant visual changes?
+
+**29 December 2026.** [V487](visual-motor-agent/00487-cursor-patches/README.md) retained both orders on every maze using a pixel score, but the direction lamps alone reveal when the bursts occur. Add unrelated flashes.

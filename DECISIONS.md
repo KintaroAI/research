@@ -1755,3 +1755,7 @@ qualified all five designs. Carry matched moments and count the pilot in the ful
 ## Keep the rare overlap cases in the visual study
 
 **29 December 2026.** [V486](visual-motor-agent/00486-cursor-memory/README.md) found a failure that the previous vision benchmark missed. Retain the hard cases. Separate the effect of compression from the effect of the learned input path.
+
+## Count memory slots and actual bytes separately
+
+**29 December 2026.** [V487](visual-motor-agent/00487-cursor-patches/README.md) passed the six-slot test. Full sequences fit within the padded byte budget too. Always count masks, addresses, unpadded lengths and the full reference.

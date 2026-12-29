@@ -2161,7 +2161,10 @@ On arrival followed by an immediate reverse [V486], the full record lost all
 572 overlapping pairs per alignment. Every other legal move, wall push and missed
 click passed. No reduced-memory method could be evaluated on that input path.
 
-[V487] will compare six-slot memory policies on exact visual patches.
+[V487] **separate a slot limit from a byte limit.** With lossless patch
+transport, four shared exceptions and two means retained both orders and
+alignments for all 288 mazes. A fixed split kept 144. Full histories also
+fit the reserved bytes. Direction lamps can reveal the events by themselves.
 
 ### Resolution sweep for pretrained video encoders
 

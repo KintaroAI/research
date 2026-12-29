@@ -11,6 +11,12 @@ How to work here: [`CLAUDE.md`](CLAUDE.md) · Options, tools and pitfalls by lin
 
 ## Current state (2026-12-29)
 
+[vm-00487](00487-cursor-patches/README.md) · Exact patch transport passed
+the earlier overlap cases. Pooling four exception slots across time retained
+both events in both orders and packings on 288/288 mazes versus 144/288
+with a fixed split. The full messages only needed up to 11,056 bytes
+under a 24,592-byte reserve. Check distracting changes next.
+
 [vm-00486](00486-cursor-memory/README.md) · Stopped at the input check.
 The full record lost the cursor whenever it reached the target and immediately
 moved away, missing 572/572 overlapping pairs per alignment. Keep these
@@ -1410,4 +1416,4 @@ takes up first, after the measures.
 | [00484](00484-visual-choice/README.md) | Can the last four frames choose compatible vision? (task 00499). | Complete (2026-12-27, `exp/vm-00484`) | Lower reconstruction error on four observed frames matched the labeled reference on 3,144 inputs. Brightness also separated these worlds. |
 | [00485](00485-visual-range/README.md) | Can reconstruction still select vision after rescaling to one range? (task 00500). | Complete (2026-12-27, `exp/vm-00485`) | Failed precision checks on the rescaled observations. In diagnostics both devices chose Original on every cursor clip, losing all exact layouts. |
 | [00486](00486-cursor-memory/README.md) | Can six slots retain the timing and order of rare changes? (task 00501). | Blocked | Full stored observations retained 580/1,152 legal movements and 0/572 overlap pairs per packing. No reduced-memory scores. |
-| [00487](00487-cursor-patches/README.md) | Can six slots allocated across the whole history preserve both cursor events? (task 00502). | Planned | Qualify exact patches on the identical histories. |
+| [00487](00487-cursor-patches/README.md) | Can six slots allocated across the whole history preserve both cursor events? (task 00502). | Complete | At six slots Adaptive kept 144/144 crowded mazes versus Fixed 0. Both kept 144/144 spread. Full fit under the byte budget. |

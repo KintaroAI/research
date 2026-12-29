@@ -448,3 +448,13 @@ The other 580 legal moves, 1,152 wall pushes and 13,824 misses passed.
 Keep simulator labels and compare before compressing. The CPU preflight
 in `cursor_memory.py` and `cursor_memory_verify.py` replays both event
 orders on 288 mazes. `inspect_cursor_memory.py` reads the archived arrays.
+
+## vm-00487 · Separate slots from bytes
+
+[Report](../00487-cursor-patches/README.md). Read V486 source arrays with
+`cursor_patches.py`. The first retained image and a patch change map per
+later stored frame allow exact transport. The full unpadded sequence cost
+10,832–11,056 bytes. With six four-frame slots, share the four exceptions
+instead of splitting them equally by time. Both methods kept every spread
+maze. Only sharing handled crowded shifts. Check lights unrelated to the
+events before assuming pixel deviation identifies important changes.

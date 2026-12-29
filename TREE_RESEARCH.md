@@ -90,3 +90,5 @@ is separate from this study. Keep the current tests on fixed readouts.
 * [F201](llm-fundamentals/00201-branch-pilot/README.md) · At 6k Key reached 1.249 validation bits at 1.68× Dense speed. TreeRandom got 1.313, Dense 1.821.
 
 * [V486](visual-motor-agent/00486-cursor-memory/README.md) · The full paired vision path lost the cursor on all 572 overlap pairs per alignment when moving away without a click. Compression scores withheld.
+
+* [V487](visual-motor-agent/00487-cursor-patches/README.md) · Adaptive six-slot memory kept both orders on 288/288 mazes, fixed 144. Full unpadded messages also fit the reserved bytes. [Viewer](/home/user/data/research/visual-motor-agent/exp_00487/comparison.html).

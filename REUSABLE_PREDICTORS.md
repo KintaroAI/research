@@ -22,7 +22,7 @@ old detail using only pre-answer attention over estimates.
 
 Monitor [F202](llm-fundamentals/tasks/00190-branch-long.md) with separate 4090 and 3090 starts. Test budgeted reads, delayed maintenance and qualified vision while the models fit.
 
-[V486](visual-motor-agent/00486-cursor-memory/README.md) stopped before comparing compression. On immediate reversal every overlap failed. [V487](visual-motor-agent/tasks/00502-cursor-patches.md) tests exact patches on these same mazes.
+[V486](visual-motor-agent/00486-cursor-memory/README.md) stopped before comparing compression. On immediate reversal every overlap failed. [V487](visual-motor-agent/00487-cursor-patches/README.md) recovered 288/288 through pooled patch slots versus fixed 144. Next introduce distracting changes.
 
 Open work, including checks in progress
 
