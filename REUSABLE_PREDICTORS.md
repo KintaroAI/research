@@ -39,6 +39,8 @@ started at 11:27 UTC. Check `./lab status tree161` and
 data and use F159 for speed. Keep the closed exam sealed. Check
 [F162](llm-fundamentals/tasks/00150-name-landmarks.md) on the 3090.
 It tests exact older positions around capitals on frozen Dense.
+Names improved, but loss rose. [F163](llm-fundamentals/tasks/00151-prefix-keys.md)
+will test reserving four initial keys on the same frozen reader.
 
 **Methods.** [F151](llm-fundamentals/00151-qk-scale/README.md)
 normalized queries and keys after several late collapses. All eight

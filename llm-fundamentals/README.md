@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-29)** · 163 experiments listed. [F00160](00160-summary-content/README.md). Cross lost 0.00251 and 0.00003 bits per byte with unrelated summaries at 8k. Removing summaries exaggerated the apparent dependence.
+**State (2026-12-29)** · 164 experiments listed. [F00160](00160-summary-content/README.md). Cross lost 0.00251 and 0.00003 bits per byte with unrelated summaries at 8k. Removing summaries exaggerated the apparent dependence.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -335,6 +335,7 @@ pip install torch numpy
 | [00160-summary-content](./00160-summary-content/) | Inconclusive | Substituting another passage recovered 76% and 91% of the 8k Cross erasure cost. Both matching penalties fell below 0.005 bits per byte. |
 | [00161-tree-long](./00161-tree-long/) | Planned | Train full channel projections with pooled history at 8,192 bytes after the F156 control won twice. |
 | [00162-name-landmarks](./00162-name-landmarks/) | Planned | Compare exact bytes at capitals with a random sample in two frozen full readers. |
+| [00163-prefix-keys](./00163-prefix-keys/) | Planned | Reserve four early positions within the F162 memory budget and check loss and names. |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 

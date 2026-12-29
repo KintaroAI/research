@@ -1,5 +1,19 @@
 [
   {
+    "id": "prefix-keys",
+    "track": "exploration",
+    "title": "Do the first four bytes matter for ordinary text?",
+    "hypothesis": "Preserving initial keys will close the loss gap in sparse inference on frozen Dense.",
+    "test": "Reserve four positions at the start or in the middle of the first block, controlling for capitalization.",
+    "prerequisite": "Reproduce F162 and validate all seven masks including earliest and current blocks.",
+    "stop": "Do not promote the intervention unless general byte loss and name recall both hold. Stop on missing or failed controls.",
+    "cost": "Ten minutes on the 3090",
+    "evidence": [
+      "F162",
+      "F158"
+    ]
+  },
+  {
     "id": "name-landmarks",
     "track": "exploration",
     "title": "Select exact old positions around capital letters",
