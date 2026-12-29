@@ -149,6 +149,10 @@ def scores(model, rows, ids, independent=False):
 def suffix(model, rows, ids, backend='cuda'):
     # Check every candidate byte separately. The first prediction alone
     # cannot detect leakage restricted to a later position in the name.
+    assert len(rows) == len(ids) and len(rows) > 0 and len(rows) % 2 == 0
+    if len(rows) > 2:
+        return max(suffix(model, rows[i:i+2], ids[i:i+2], backend)
+                   for i in range(0, len(rows), 2))
     tokens = torch.as_tensor(ids[:2].reshape(-1, T), device=backend, dtype=torch.long)
     pos = torch.tensor([r['target'] for r in rows[:2]], device=backend).repeat_interleave(4)
     length = torch.tensor([len(r['pair'][0]) for r in rows[:2]], device=backend).repeat_interleave(4)

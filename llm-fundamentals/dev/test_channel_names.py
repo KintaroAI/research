@@ -46,6 +46,18 @@ class TestNames(TestCase):
         self.assertEqual(255., task.suffix(leak, rows, ids, 'cpu'))
         self.assertEqual(0., task.suffix(lambda x: x.float().unsqueeze(-1), rows, ids, 'cpu'))
 
+    def test_fourth_byte_leak_after_short_pilot_pair(self):
+        rows = [dict(target=12, pair=['Tom', 'Sam'])]*2 + [dict(target=12, pair=['Lily', 'Lucy'])]*2
+        ids = np.zeros((4, 2, 2, 512), dtype='u1')
+
+        def leak(x):
+            out = x.clone()
+            out[:, 14] = x[:, 15]
+            return out.float().unsqueeze(-1)
+
+        self.assertEqual(0., task.suffix(leak, rows[:2], ids[:2], 'cpu'))
+        self.assertEqual(255., task.suffix(leak, rows, ids, 'cpu'))
+
     def test_decision(self):
         cases = [dict(dense=90, cycle=89, ci=[-.08, .02]) for _ in range(2)]
         self.assertEqual('retained', task.decisions(cases))
