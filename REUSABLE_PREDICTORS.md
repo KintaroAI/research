@@ -12,6 +12,9 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+**[F182](llm-fundamentals/tasks/00170-attention-budget.md) planned.** Increase the
+number of reads in one query through exact recovery. Check individual regressions.
+
 **December 29 · [F181](llm-fundamentals/00181-search-speed/README.md) complete.**
 Tree32 saved 4.24% in 32K BF16 prompt time. No searched reader
 passed both speed and loss. [F180](llm-fundamentals/00180-search-tiled/README.md)

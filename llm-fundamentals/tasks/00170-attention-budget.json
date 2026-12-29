@@ -1,0 +1,77 @@
+{
+  "id": "attention-budget",
+  "plan": "llm-fundamentals/tasks/00170-attention-budget.md",
+  "plan_sha256": "6a167921a75a4160cc69d80f788c7b74bc573d4e8acde8aa422f9877672e7475",
+  "setup": "Expand the same search from zero to 248 leaves. Check recency and a rearranged partition.",
+  "claim": "Can progressive reads reach exact attention on the same query?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "identities",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "F178 full records."
+    },
+    {
+      "metric": "errors",
+      "group": "cover",
+      "op": "==",
+      "limit": 0,
+      "min_count": 30,
+      "reason": "Causal disjoint cover."
+    }
+  ],
+  "control": [
+    {
+      "metric": "max",
+      "group": "uniform",
+      "op": "<=",
+      "limit": 1e-10,
+      "min_count": 30,
+      "reason": "Exact when all keys agree."
+    },
+    {
+      "metric": "min",
+      "group": "spike",
+      "op": ">",
+      "limit": 0.1,
+      "min_count": 1,
+      "reason": "A diluted event must register an error."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "max",
+      "group": "native",
+      "op": "<=",
+      "limit": 0.0001,
+      "min_count": 8192,
+      "reason": "All sampled rows."
+    },
+    {
+      "metric": "max",
+      "group": "endpoint",
+      "op": "<=",
+      "limit": 1e-10,
+      "min_count": 12,
+      "reason": "Recover full output and weights."
+    },
+    {
+      "metric": "max",
+      "group": "future",
+      "op": "<=",
+      "limit": 1e-10,
+      "min_count": 12,
+      "reason": "Check causality."
+    },
+    {
+      "metric": "errors",
+      "group": "order",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Compare entire order with an independent selector."
+    }
+  ]
+}

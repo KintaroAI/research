@@ -1,5 +1,20 @@
 [
   {
+    "id": "attention-budget",
+    "track": "integration",
+    "title": "Can progressive reads reach exact attention on the same query?",
+    "hypothesis": "will compare nested read budgets up to exact recovery with fixed and shuffled controls.",
+    "test": "Expand the same search from zero to 248 leaves. Check recency and a rearranged partition.",
+    "prerequisite": "Require a complete disjoint cover, checked native outputs and exact full-budget reconstruction.",
+    "stop": "Stop at setup failure, missing dense endpoint or 15 minutes compute.",
+    "cost": "8192 reads, ten budgets and three comparisons. CPU only.",
+    "evidence": [
+      "F178",
+      "F179",
+      "F181"
+    ]
+  },
+  {
     "id": "compact-clock",
     "track": "integration",
     "title": "Can compact Dense beat Cycle in the same training time?",
