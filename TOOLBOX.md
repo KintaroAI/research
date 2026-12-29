@@ -1739,8 +1739,6 @@ one wider fourth layer kept 92 and 90 medium name pairs versus Dense
 95 and 98. The other individual layers kept at most two each. Ordinary
 prediction loss more than tripled. Check both tasks after each intervention.
 
-[F211] will check if giving more detail to shorter intervals improves the frozen language reader.
-
 [F212] **Test a requested reread on the actual reader.** Retain raw K/V
 from the cheap forward. Open all past keys at each layer for four
 queries. Search gained four and six pairs over its base and displaced
@@ -1844,6 +1842,12 @@ Two projected directions lowered late error by 3.05% and 3.10%
 against Time16. Even Time32 gave lower pooled error at slightly
 less peak storage. Time128 won at comparable total arithmetic.
 A lower P95 hid worse extreme errors on the second start.
+
+[F211] **Check transfer after a replay improvement.** Favoring short intervals
+in the first two layers did not beat Time8 on the F189 text. F208
+head-specific widths improved 28/32 and 32/32 passages but cleared
+the 0.005 bits/byte margin only on start two. Tuned did not beat
+width alone reliably. Full was faster.
 
 ### Local token mixing
 

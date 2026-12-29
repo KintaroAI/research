@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-29)** · 214 experiments listed. [F00213](00213-branch-bridge/README.md). The wider final layer reached 1.1681 validation bits per byte at 1.69× Dense throughput.
+**State (2026-12-29)** · 214 experiments listed. [F00211](00211-menu-transfer/README.md). Static and Tuned helped a little. The primary simple rule lost on both starts.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -383,7 +383,7 @@ pip install torch numpy
 | [00208-attention-menu](./00208-attention-menu/) | Passed | Tuned cut head output error 3.52% and 3.38% versus Time8 at equal charged cost. Its lead over width alone was below 1%. |
 | [00209-attention-moments](./00209-attention-moments/) | Negative | Two directions cut late error 3.05% and 3.10% against Time16. Even Time32 gave lower pooled error. |
 | [00210-span-probe](./00210-span-probe/) | Passed on medium recall | Widening only the last layer recovered 92 and 90 pairs versus Dense 95 and 98. Ordinary loss more than tripled, with zero long pairs. |
-| [00211-menu-transfer](./00211-menu-transfer/) | Planned | Can short intervals improve TinyStories prediction? |
+| [00211-menu-transfer](./00211-menu-transfer/) | Negative for Early | Giving short intervals more detail in the first two layers lost to Time8. Transferred head-specific widths gained 0.0040 and 0.0067 bits per byte. |
 | [00212-prompt-retry](./00212-prompt-retry/) | Passed on request | Exact reads raised Search from 91 and 93 to 95 and 99 medium pairs. Local went from zero to 97 and 99. The request time was given. |
 | [00213-branch-bridge](./00213-branch-bridge/) | Pilot passed | Bridge reached 1.1681 bits per byte at 1.69× Dense. Narrow scored 1.2811 and Local4 1.1744 at 6,000 updates. |
 

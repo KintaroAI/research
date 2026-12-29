@@ -13,13 +13,13 @@ do this without task names, announced switches or a human specifying how to divi
 ## Where to resume
 
 **December 29 · [Five-priority study](TREE_RESEARCH.md) through 00:47 UTC.**
-[F213](llm-fundamentals/00213-branch-bridge/README.md) · Bridge reached 1.1681 bits per byte at 1.69× Dense. Narrow scored 1.2811 and Local4 1.1744 at 6,000 updates.
+[F211](llm-fundamentals/00211-menu-transfer/README.md) · Giving short intervals more detail in the first two layers lost to Time8. Transferred head-specific widths gained 0.0040 and 0.0067 bits per byte.
 
-Check F211 and F204. Once Dense 1461 has a verified F202 score, resume F213 weights with the same schedule and optimizer.
+Check the F202 Dense controls and F204 archived-state retrieval. Prioritize F214 full training if the controls pass. Study why windowing raises text loss.
 
 Open work, including checks in progress
 
-[F202](llm-fundamentals/00202-branch-long/README.md) · [F204](llm-fundamentals/00204-summary-query/README.md) · [F211](llm-fundamentals/00211-menu-transfer/README.md)
+[F202](llm-fundamentals/00202-branch-long/README.md) · [F204](llm-fundamentals/00204-summary-query/README.md)
 
 [Earlier search guide](/home/user/data/research/2026-12-29-search/index.html) · [Learned summaries](LEARNED_SUMMARIES.md)
 · [Budgeted attention](ATTENTION_BUDGETS.md) · [Replay](ATTENTION_REPLAY.md)

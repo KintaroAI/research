@@ -199,3 +199,13 @@ to 95 and 99. A severely cropped local reader rose from zero to
 97 and 99. Charging four equally sized reads 64 queries earlier
 did not help. This requires retained K/V and an explicit request.
 A request per position would be quadratic.
+
+### Can the rule improve language modeling?
+
+[F211](llm-fundamentals/00211-menu-transfer/README.md)
+inserted the rules into the frozen F157 readers. Transferring
+a separate width schedule per head gained 0.0040 and 0.0067
+bits/byte. Only the latter cleared the 0.005 target. The simpler
+rule to prioritize short intervals in early layers lost, and
+the extra query cue failed to beat width alone reliably. Measure
+both attention errors and final prediction loss.

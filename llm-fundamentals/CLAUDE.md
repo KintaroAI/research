@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-29) · F00213 · The wider final layer reached 1.1681 validation bits per byte at 1.69× Dense throughput. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-29) · F00211 · Static and Tuned helped a little. The primary simple rule lost on both starts. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 
@@ -214,6 +214,8 @@ count direct errors for both sets of phrases. Stop before report edits.
 [F212](00212-prompt-retry/README.md) preserves each layer’s own approximate history and substitutes only the requested attention outputs.
 
 [F213](00213-branch-bridge/README.md) trains a single layer of longer exact access and checks it against an equally placed narrower layer.
+
+[F211](00211-menu-transfer/README.md) tests allocation in an entire frozen language model after first qualifying it on replay.
 
 ## Build & Test Commands
 

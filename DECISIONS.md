@@ -1798,3 +1798,8 @@ recovered changed names on frozen Dense models when a caller supplied the time o
 
 **29 December 2026.** [F213](llm-fundamentals/00213-branch-bridge/README.md)
 qualified the matched pair and Local4 on the original 6k F201 workload. Continue each with optimizer state intact.
+
+## Retain the calibrated width-only rule as a comparator
+
+**29 December 2026.** [F211](llm-fundamentals/00211-menu-transfer/README.md)
+found a small benefit for the per-head allocation. The extra key signal did not improve on it reliably and the proposed generic rule lost on both starts.
