@@ -1,0 +1,53 @@
+{
+  "id": "branch-pilot",
+  "plan": "llm-fundamentals/tasks/00189-branch-pilot.md",
+  "plan_sha256": "b0d52296812e83cd72b9872e0e46f3ac5af3362a486184c06356e3344f5ec537",
+  "setup": "Pilot five deterministic readers on the first 6,000 identical TinyStories updates.",
+  "claim": "Do exceptional keys learn at native 8K?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "inputs",
+      "op": "==",
+      "limit": 0,
+      "min_count": 5,
+      "reason": "Match F157 starts and training data."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "restore",
+      "op": "==",
+      "limit": 0,
+      "min_count": 5,
+      "reason": "First update after restoration."
+    },
+    {
+      "metric": "min",
+      "group": "movement",
+      "op": ">",
+      "limit": 0,
+      "min_count": 5,
+      "reason": "Positive response."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "max",
+      "group": "causal",
+      "op": "<=",
+      "limit": 1e-05,
+      "min_count": 5,
+      "reason": "No future effects."
+    },
+    {
+      "metric": "max",
+      "group": "uniform",
+      "op": "<=",
+      "limit": 1e-06,
+      "min_count": 1,
+      "reason": "Bits per byte."
+    }
+  ]
+}

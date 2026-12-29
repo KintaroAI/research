@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-29)** · 201 experiments listed. [F00195](00195-tree-recall/README.md). 8K Tree followed 13 and 3 medium pairs versus Dense 95 and 98.
+**State (2026-12-29)** · 202 experiments listed. [F00195](00195-tree-recall/README.md). 8K Tree followed 13 and 3 medium pairs versus Dense 95 and 98.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -373,6 +373,7 @@ pip install torch numpy
 | [00198-summary-recursive](./00198-summary-recursive/) | Planned | Can one learned root retain eight ordered messages? |
 | [00199-branch-replay](./00199-branch-replay/) | Planned | Can a deterministic update reproduce the same weights? |
 | [00200-summary-history](./00200-summary-history/) | Planned | Does an earlier name survive inside a learned memory? |
+| [00201-branch-pilot](./00201-branch-pilot/) | Planned | Do exceptional keys learn at native 8K? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 

@@ -1,5 +1,20 @@
 [
   {
+    "id": "branch-pilot",
+    "track": "integration",
+    "title": "Do exceptional keys learn at native 8K?",
+    "hypothesis": "will check ordinary learning and update speed before evaluating long-range memory.",
+    "test": "Pilot five deterministic readers on the first 6,000 identical TinyStories updates.",
+    "prerequisite": "Verify training bytes, rates, prefix causality, scoring and optimizer restoration.",
+    "stop": "Stop on invalid controls, nonfinite losses or 30 minutes per command.",
+    "cost": "Five arms, one start, 4090.",
+    "evidence": [
+      "F157",
+      "F161",
+      "F199"
+    ]
+  },
+  {
     "id": "summary-history",
     "track": "integration",
     "title": "Does an earlier name survive inside a learned memory?",
