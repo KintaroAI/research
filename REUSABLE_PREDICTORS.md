@@ -12,18 +12,15 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-**[F180](llm-fundamentals/tasks/00168-search-tiled.md) planned.** Measure loss and elapsed
-time in the assembled model on further open sequences.
+**December 29 · [F180](llm-fundamentals/00180-search-tiled/README.md) complete.**
+32-byte sharing passed the loss margin with eight summaries per
+skipped node. Search beat recency on one start. Full was faster.
+[Portable attention replay](ATTENTION_REPLAY.md) · [Catalog](LONG_CONTEXT.md).
 
-**December 29 · [F179](llm-fundamentals/00179-attention-sharing/README.md) complete.**
-Sharing routes for 32 queries while scoring each separately passed
-the [offline replay](ATTENTION_REPLAY.md) test. Sharing 128 failed.
-[Matrix explorer](/home/user/data/research/llm-fundamentals/exp_00178/001_replay/comparison.html)
-· [Long-context catalog](LONG_CONTEXT.md).
-
-**Next through 19:08 UTC.** Measure shared selection inside the
-complete frozen model, with ordinary text loss and actual time.
-Keep the compact F173 comparison deferred.
+**Next through 19:08 UTC.** Compare captured prompt speed, then test
+progressive read budgets through full recovery in offline replay.
+Check a task with necessary remote evidence. Keep F173 compact
+channel timing as a separate follow-up.
 
 [December 28 interactive guide](/home/user/data/research/2026-12-28/morning.html) · [All 90 reports, plans and demos](/home/user/data/research/2026-12-28/reports.html) · [Offline ZIP](/home/user/data/research/2026-12-28.zip)
 

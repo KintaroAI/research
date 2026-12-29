@@ -895,3 +895,10 @@ largest viable size through all layers.
 cut index probes by a factor of 32. The same keys and summaries
 still contribute to every query. Compare end-to-end prefill with
 identical inputs and an efficient dense control.
+
+## Does spending more reads help when search is uncertain?
+
+**29 December 2026.** [F180](llm-fundamentals/00180-search-tiled/README.md)
+missed the recency requirement on one start. Measure how the
+output improves as summarized regions give way to exact leaves.
+Check the dense endpoint, equal-cost controls and actual timing.

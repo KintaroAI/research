@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-29) · F00179 · Sharing selected addresses across 32 bytes preserved most of the offline output gain. Test real prediction and cost. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-29) · F00180 · Eight time groups helped both starts. Search beat recency on one. Check captured prompt speed and read budgets. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 
@@ -137,6 +137,9 @@ methods through the full reader.
 
 [F179](00179-attention-sharing/README.md) uses the NumPy capture with a stateful selector. Include tile anchors
 and contiguous positions. Verify the full reader before claiming time savings.
+
+[F180](00180-search-tiled/README.md) uses the first query in each tile for selection. Recompute weights at every byte.
+Check both recency and unshared search under the same summary budget.
 
 ## Build & Test Commands
 

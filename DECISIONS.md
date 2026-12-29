@@ -1619,3 +1619,10 @@ input history or positional transform change.
 passed the output error threshold at 32 bytes with fresh scores.
 Treat this as a screening result. Drop it if the assembled model
 loses ordinary prediction, recall or speed.
+
+## Retain time groups when testing query-directed search
+
+**29 December 2026.** [F180](llm-fundamentals/00180-search-tiled/README.md)
+helped all passages with more groups in skipped regions. Match
+their number in recency controls. Sharing the search was fast
+relative to the per-byte prototype. Full remained faster at 8K.

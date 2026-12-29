@@ -1621,7 +1621,11 @@ beat Time by 0.00170 on one start and lost 0.00057 on the other.
 Both remained over 0.05 above Full. Test attention outputs and
 ordinary loss separately. The latter includes error propagation.
 
-[F180] will test shared 32-query searches in every layer of the real reader against fresh search, recency and Full.
+[F180] **Share the addresses, rescore each query.** At 8K, using one
+search per 32 queries with eight means per rejected node cost
+0.00425 and 0.00931 bits/byte versus fresh search. It beat fixed
+recency on one of two starts. It took 2.17–2.40 times as long as
+Full even after a 16-fold improvement over the unshared reader.
 
 [F145] **separate finding a digit from choosing by order.** When two
 remote digits differed, Dense chose the first 582 times and the second

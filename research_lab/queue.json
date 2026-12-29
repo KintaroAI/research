@@ -1,20 +1,5 @@
 [
   {
-    "id": "search-tiled",
-    "track": "integration",
-    "title": "Does sharing the route for 32 bytes preserve whole-model prediction?",
-    "hypothesis": "will test shared 32-query searches in every layer of the real reader against fresh search, recency and Full.",
-    "test": "Use aligned causal tiles, two summary budgets, full and recency controls in every layer.",
-    "prerequisite": "Check native quality, replay equivalence, masks, prefix sensitivity and independent scoring.",
-    "stop": "Stop at setup failure or 25 minutes compute.",
-    "cost": "Seven frozen comparisons on 16 further open 8k rows, two starts.",
-    "evidence": [
-      "F175",
-      "F178",
-      "F179"
-    ]
-  },
-  {
     "id": "compact-clock",
     "track": "integration",
     "title": "Can compact Dense beat Cycle in the same training time?",

@@ -121,6 +121,9 @@ than an end-to-end model speedup.
 * [F179](llm-fundamentals/00179-attention-sharing/README.md) kept
   current query weights while sharing the search for 32 bytes.
   That passed the offline output test. Sharing 128 failed.
+* [F180](llm-fundamentals/00180-search-tiled/README.md) confirmed
+  that eight groups per skipped node improved both starts with
+  32-byte sharing. Search beat recency on one start. Full ran faster.
 
 ## Evaluation checklist
 
