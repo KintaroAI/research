@@ -1,0 +1,133 @@
+{
+  "id": "prompt-shift",
+  "plan": "llm-fundamentals/tasks/00205-prompt-shift.md",
+  "plan_sha256": "37d02583d4317d6d88ec2c203ccf47dbad468b1b0df5adb0d00d428ea4bb3f68",
+  "setup": "Shift both F212 mentions by 6144 bytes of ordinary report text. Compare Local and Search with no call, a requested full read or a displaced one.",
+  "claim": "Can requested reads recover a name written late in the history?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "shift",
+      "op": "==",
+      "limit": 0,
+      "min_count": 1024,
+      "reason": "All prefixes, earlier names, candidates, offsets and padding."
+    },
+    {
+      "metric": "errors",
+      "group": "paired",
+      "op": "==",
+      "limit": 0,
+      "min_count": 512,
+      "reason": "F195 Dense paired outcomes on the original cases."
+    },
+    {
+      "metric": "max",
+      "group": "trim",
+      "op": "<=",
+      "limit": 0.001,
+      "min_count": 512,
+      "reason": "F195 scores after removal of right padding."
+    },
+    {
+      "metric": "max",
+      "group": "original",
+      "op": "<=",
+      "limit": 0.001,
+      "min_count": 28,
+      "reason": "F212 original pilot scores across arms and starts."
+    }
+  ],
+  "control": [
+    {
+      "metric": "min",
+      "group": "both",
+      "op": ">=",
+      "limit": 32,
+      "min_count": 2,
+      "reason": "Shifted Dense medium wins."
+    },
+    {
+      "metric": "min",
+      "group": "effect",
+      "op": ">",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Shifted Dense medium median signed effect."
+    },
+    {
+      "metric": "max",
+      "group": "base",
+      "op": "<=",
+      "limit": 0.001,
+      "min_count": 2,
+      "reason": "F189 Search on shifted pilot rows."
+    },
+    {
+      "metric": "max",
+      "group": "initial",
+      "op": "<=",
+      "limit": 1e-05,
+      "min_count": 8,
+      "reason": "First-layer source K/V agree with Dense."
+    },
+    {
+      "metric": "min",
+      "group": "changed",
+      "op": ">=",
+      "limit": 0.001,
+      "min_count": 8,
+      "reason": "Final-layer source K/V differ from Dense."
+    },
+    {
+      "metric": "max",
+      "group": "untouched",
+      "op": "<=",
+      "limit": 1e-05,
+      "min_count": 16,
+      "reason": "Requested and displaced calls preserve earlier source K/V."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "max",
+      "group": "future",
+      "op": "<=",
+      "limit": 1e-05,
+      "min_count": 14,
+      "reason": "No later input alters a scored prediction."
+    },
+    {
+      "metric": "min",
+      "group": "visible",
+      "op": ">=",
+      "limit": 0.001,
+      "min_count": 14,
+      "reason": "Suffix edits change a subsequent logit."
+    },
+    {
+      "metric": "max",
+      "group": "retry",
+      "op": "<=",
+      "limit": 0.001,
+      "min_count": 8,
+      "reason": "Direct FP64 sums over the legal prefix."
+    },
+    {
+      "metric": "max",
+      "group": "score",
+      "op": "<=",
+      "limit": 1e-06,
+      "min_count": 14,
+      "reason": "Independent pilot name normalization."
+    },
+    {
+      "metric": "max",
+      "group": "dense",
+      "op": "<=",
+      "limit": 1e-06,
+      "min_count": 512,
+      "reason": "Independent full shifted Dense scores."
+    }
+  ]
+}
