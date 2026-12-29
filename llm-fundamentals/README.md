@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-29)** · 170 experiments listed. [F00166](00166-channel-stories/README.md). Cycle improved over Fixed by 0.061–0.144 bits per byte. Dense led at both widths. See the F167 smaller controls.
+**State (2026-12-29)** · 171 experiments listed. [F00166](00166-channel-stories/README.md). Cycle improved over Fixed by 0.061–0.144 bits per byte. Dense led at both widths. See the F167 smaller controls.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -342,6 +342,7 @@ pip install torch numpy
 | [00167-channel-budget](./00167-channel-budget/) | Planned | Is it better to use a smaller ordinary Transformer? |
 | [00168-channel-names](./00168-channel-names/) | Planned | Can the crossed readers use an earlier name? |
 | [00169-channel-groups](./00169-channel-groups/) | Planned | Is the group too narrow, or do partners change too often? |
+| [00170-channel-transfer](./00170-channel-transfer/) | Planned | Do readers track a name they have never seen in training? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 

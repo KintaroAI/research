@@ -12,6 +12,9 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+**After F169** · [F170](llm-fundamentals/tasks/00158-channel-transfer.md) will compare 225 familiar
+name pairs with matched unseen spellings if eight minutes remain.
+
 **Active through 14:22 UTC on December 29.** [F166](llm-fundamentals/00166-channel-stories/README.md)
 verified every full-width fit. Cycle beat Fixed on both starts at
 both widths. Every grouped reader missed the Dense tolerance.

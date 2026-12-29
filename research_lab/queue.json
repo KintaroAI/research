@@ -1,5 +1,21 @@
 [
   {
+    "id": "channel-transfer",
+    "track": "integration",
+    "title": "Do readers track a name they have never seen in training?",
+    "hypothesis": "will test whether a choice between familiar names carries over to unseen spellings.",
+    "test": "Freeze 14 readers. Swap familiar names for unseen spellings on identical prefixes with ordinary causal attention.",
+    "prerequisite": "Verify F166–F169, novel strings against both training streams, near pilots, suffix, known decisions and scores.",
+    "stop": "No main scoring if setup fails, a checkpoint is missing or fewer than eight minutes remain.",
+    "cost": "Five minutes for scoring and replay on the 4090",
+    "evidence": [
+      "F166",
+      "F167",
+      "F168",
+      "F169"
+    ]
+  },
+  {
     "id": "channel-groups",
     "track": "integration",
     "title": "Is the group too narrow, or do partners change too often?",
