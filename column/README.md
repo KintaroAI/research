@@ -1,6 +1,6 @@
 # column
 
-**Current · 2026-12-29** · [c/00116](00116-recursive-reuse/README.md) · Complete. Reusing two frozen comparisons solved all withheld pairings at 48 updates. Relearning the selector caught up at 240.
+**Current · 2026-12-29** · [c/00117](00117-release-selector/README.md) · Complete. Delaying selector updates prevented lasting collapse. Every delayed run temporarily lost addresses.
 Self-organizing competitive categorization cell — a cortical minicolumn model.
 
 ## What
@@ -359,7 +359,7 @@ Pure CPU, PyTorch. ~5,000 steps/s for instantaneous and streaming.
 | [00114](00114-cue-endpoints/README.md) | Can a visual request teach a tiny cell which patches to compare? | Complete · At 512 updates one start got all 23,040 comparisons right. The second scored 75% on sides and diagonals and ignored diagonal exchanges. Restoring the side restriction recovered all side answers. Both senders agreed. |
 | [00115](00115-all-endpoints/README.md) | Will competing with every route repair a hidden visual address error? | Complete · At 512, both starts solved all requests on original and fresh scenes with both senders. On 11402, All lifted side and diagonal accuracy from 75% to 100%. Practice mistakes rose from 4,256 to 9,344. |
 | [00116](00116-recursive-reuse/README.md) | Can a third reader use two frozen visual comparisons? | Complete · A new reader solved all 73,728 withheld answers at 48 updates in each start. Shuffling gave 50%. Relearning caught up at 240. Updating the fitted selector lost one start. |
-| [00117](00117-release-selector/README.md) | Can the visual selector resume learning after 48 updates? | Planned · Compare delayed, immediate and frozen visual routing with known and fresh starts. |
+| [00117](00117-release-selector/README.md) | Can the visual selector resume learning after 48 updates? | Complete · All four delayed runs finished perfect but lost routing on 7–12 intermediate updates. Immediate ended at 50% on one known and one fresh start. Freezing kept all addresses. |
 
 ## Repository structure
 

@@ -1,6 +1,6 @@
 # Column
 
-Latest check (2026-12-29) · c/00116 · Complete. A third reader composed two frozen comparisons at 48 updates. Continuing to train the fitted selector lost one of two starts.
+Latest check (2026-12-29) · c/00117 · Complete. Delayed updates kept final routing intact but briefly lost addresses on all four starts.
 Self-organizing competitive categorization cell — a cortical minicolumn model.
 
 ## Repository Structure
@@ -42,6 +42,11 @@ the saved comparison, including two independent boards, every request
 combination and a role swap. Check the number of representable cases
 as well as overall accuracy. Wrong routes can leave the upper reader
 with only a small fraction of valid inputs.
+[C117](00117-release-selector/README.md) reproduces C116 Contrast
+before repeating on fresh upper weights and images. Check routing
+after every update when the selector learns. Scoring only at 48,
+120 and 240 missed all four interruptions after release. The fixed
+mapping leaves adaptation untested.
 
 ## Conventions
 

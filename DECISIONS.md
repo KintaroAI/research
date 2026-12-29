@@ -1346,3 +1346,10 @@ learning through 100k steps in [F146](llm-fundamentals/00146-story-depth/README.
 The high-rate controls would compare against an unstable reference.
 Keep the negative result. Requalify the same four controls at the
 lower schedule in F149, contingent on both primary starts.
+
+## Check continuity at every update
+
+**29 December 2026.** [C117](column/00117-release-selector/README.md)
+matched every final answer after delaying selector learning but lost
+routes for 7 to 12 updates on every start. Keep continuous route
+retention and final answer accuracy as separate criteria.

@@ -641,3 +641,9 @@ scales make the original rate usable?
 found a temporary Cross recovery at six minutes in one fit. On a
 healthy schedule do pooled summaries help recover a detail from
 an older passage? Use a disjoint pair of name interventions in F152.
+
+## Are temporary route failures an optimizer effect?
+
+**29 December 2026.** In [C117](column/00117-release-selector/README.md)
+delayed release damaged all four selectors temporarily. Can a smaller
+step prevent the loss while allowing real adaptation to a new mapping?

@@ -1346,7 +1346,12 @@ by 240. Shuffling a connection gave half. Continuing to update an
 already fitted selector lost one start. Each primitive had been learned
 earlier. Test a new combination separately from a new primitive.
 [Swap the board roles](/home/user/data/research/column/exp_00116/001_recursive_reuse/comparison.html).
-[C117] is testing delayed updates of the visual selector.
+[C117] delayed selector training until update 49. All four trials
+finished with perfect answers, yet missed addresses for 7–12 updates
+each. Immediate updates lost half the answers on two starts. Freezing
+retained all addresses. Probe after every update when the cost of a
+wrong route is high. A sparse schedule missed all four temporary losses.
+[Step through the failures](/home/user/data/research/column/exp_00117/001_release_selector/comparison.html).
 
 [Back to the problem list](#find-a-tool)
 

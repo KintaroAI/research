@@ -1,17 +1,17 @@
 [
   {
-    "id": "release-selector",
+    "id": "selector-rate",
     "track": "integration",
-    "title": "When can a frozen visual selector resume learning?",
-    "hypothesis": "Training the new reader first prevents an early destructive update of the selector.",
-    "test": "Contrast immediate, delayed and frozen selector learning at matched budgets. Check both known and fresh starts. Measure route collapse separately from the final answer.",
-    "prerequisite": "Reproduce the C116 failure and qualify both frozen comparisons on held placements.",
-    "stop": "Do not infer protection from a run with no immediate failures. A stationary pass does not establish adaptation.",
-    "cost": "CPU, matched visual composition",
+    "title": "Can a smaller selector rate keep all routes?",
+    "hypothesis": "The first updates after release overshoot the fitted visual addresses.",
+    "test": "Reproduce the 0.005 schedule, reduce only the selector rate tenfold after 48 updates, then check every update of all four starts.",
+    "prerequisite": "Reproduce route loss and verify nonzero selector movement.",
+    "stop": "Any temporary loss fails continuous retention. A fixed environment cannot establish adaptation.",
+    "cost": "CPU, four starts",
     "evidence": [
+      "C117",
       "C116",
-      "C115",
-      "C80"
+      "C115"
     ]
   },
   {
