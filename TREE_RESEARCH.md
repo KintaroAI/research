@@ -121,3 +121,5 @@ even if no query visits them. Charge work wherever it occurs.
 * [F211](llm-fundamentals/00211-menu-transfer/README.md) · Giving short intervals more detail in the first two layers lost to Time8. Transferred head-specific widths gained 0.0040 and 0.0067 bits per byte.
 
 * [F204](llm-fundamentals/00204-summary-query/README.md) · Rise recovered 16/128 with four states. Opening the first 64 states gave 87 versus Rise 40 because 120 names were on page one.
+
+* [F215](llm-fundamentals/00215-remote-votes/README.md) · Eight count-weighted averages restored 92.92% and 89.42% of the text loss gap. Medium names survived, but just one far pair per start did.

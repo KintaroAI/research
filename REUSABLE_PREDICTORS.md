@@ -12,17 +12,15 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-**[F218](llm-fundamentals/tasks/00206-summary-detail.md) planned.** Isolate the effect of selector detail while keeping the answering memory fixed.
-
 **December 29 · [Five-priority study](TREE_RESEARCH.md) through 00:47 UTC.**
-[F204](llm-fundamentals/00204-summary-query/README.md) · Rise recovered 16/128 with four states. Opening the first 64 states gave 87 versus Rise 40 because 120 names were on page one.
+[F215](llm-fundamentals/00215-remote-votes/README.md) · Eight count-weighted averages restored 92.92% and 89.42% of the text loss gap. Medium names survived, but just one far pair per start did.
 
-Continue F202 on both cards. Qualify F214 and check F215–217 on the 4090. Compare selector inputs against the F204 controls on the 3090.
+Check automatic requests in F216 and shifted names in F217. Continue F202 and the qualified F214. Check F218 on the second card.
 
 Open work, including checks in progress
 
-[F202](llm-fundamentals/00202-branch-long/README.md) · [F214](llm-fundamentals/00214-bridge-long/README.md) · [F215](llm-fundamentals/00215-remote-votes/README.md)
-[F216](llm-fundamentals/00216-prompt-auto/README.md) · [F217](llm-fundamentals/00217-prompt-shift/README.md)
+[F202](llm-fundamentals/00202-branch-long/README.md) · [F214](llm-fundamentals/00214-bridge-long/README.md) · [F216](llm-fundamentals/00216-prompt-auto/README.md)
+[F217](llm-fundamentals/00217-prompt-shift/README.md) · [F218](llm-fundamentals/00218-summary-detail/README.md)
 
 [Earlier search guide](/home/user/data/research/2026-12-29-search/index.html) · [Learned summaries](LEARNED_SUMMARIES.md)
 · [Budgeted attention](ATTENTION_BUDGETS.md) · [Replay](ATTENTION_REPLAY.md)

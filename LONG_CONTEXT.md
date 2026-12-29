@@ -246,3 +246,12 @@ in the fourth. Extending it from one to four preceding blocks
 lowered validation bits per byte from 1.2811 to 1.1681 at 6k steps.
 Training still ran at 1.69× Dense. The limited-window baseline at
 all four layers reached 1.1744, so remote use still needs a test.
+
+### Preserve both content and counts
+
+[F215](llm-fundamentals/00215-remote-votes/README.md) restored
+92.92% and 89.42% of the extra loss in the frozen Wide4 reader
+with eight old K/V averages weighted by their group sizes. This
+missed the 90% threshold on one start. Giving each average only
+one vote restored under 4%. Weighted zeros made both starts worse.
+Medium recall reached 95 and 99 pairs, far recall just one each.

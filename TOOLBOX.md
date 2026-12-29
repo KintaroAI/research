@@ -1756,7 +1756,11 @@ attention everywhere reached 1.1744. Check recall after full training.
 
 [F214] will compare training one exact layer against the matched narrow layer with identical hierarchical context elsewhere.
 
-[F215] will separate the mass of old observations from their content at eight votes per window.
+[F215] **Ablate content and count separately.** Eight averages weighted by
+the number of old keys recovered 92.92% and 89.42% of lost text
+quality in the cropped reader. Unit votes and weighted zeros failed.
+The required 90% recovery missed on one start. Only one far pair
+on each start survived.
 
 [F216] will test short exact reads after observed capitals against equally allocated delayed reads.
 
