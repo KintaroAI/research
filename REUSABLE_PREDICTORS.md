@@ -12,6 +12,9 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+**[F189](llm-fundamentals/tasks/00177-search-transfer.md) planned.** Test exception
+retention with the original language models and unmodified story passages.
+
 **December 29 · [F188](llm-fundamentals/00188-search-exception/README.md) complete.**
 Keeping one exceptional key per group rescued sparse retrieval
 on both starts. Equal time slots and random exceptions failed.
