@@ -24,7 +24,7 @@ class TestNames(TestCase):
                     ids[case, i, j, r['target']:r['target']+len(later)] = list(later.encode())
 
         def predict(x):
-            return torch.arange(256).float()[None, None, :]*.01+x[..., None]*.001
+            return (torch.arange(256).float()[None, None, :]*.01+x[..., None]*.001).bfloat16()
 
         with patch.object(task.audit, 'WIDTH', 512), patch.object(task.story_name, 'T', 512):
             fn = task.wrapper(predict)

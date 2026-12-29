@@ -117,7 +117,7 @@ def readers(full, compact, wide):
 def wrapper(model):
     def call(x, erase=False):
         assert not erase
-        return model(x)
+        return model(x).float()  # Widen BF16 exactly before NumPy conversion.
     return call
 
 
