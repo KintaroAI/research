@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-29)** · 208 experiments listed. [F00203](00203-attention-idle/README.md). Deferred refinement saved foreground work but gave no late accuracy gain over time means.
+**State (2026-12-29)** · 208 experiments listed. [F00205](00205-exception-budget/README.md). Shared exceptions solved clustered pairs, with little ordinary gain.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -377,7 +377,7 @@ pip install torch numpy
 | [00202-branch-long](./00202-branch-long/) | Planned | Can a fast hierarchical reader remember earlier names? |
 | [00203-attention-idle](./00203-attention-idle/) | Negative | Idle refinement moved 33.75% of modeled foreground work at 1.72× peak bytes. Plain means won on late queries. |
 | [00204-summary-query](./00204-summary-query/) | Planned | Can a frozen reader choose which old detail to reopen? |
-| [00205-exception-budget](./00205-exception-budget/) | Planned | Where do eight exceptional keys help most? |
+| [00205-exception-budget](./00205-exception-budget/) | Negative on text | QueryPool recovered all 64 distractor pairs versus fixed zero. Text gains were below 0.5% and Time16 won. |
 | [00206-attention-credit](./00206-attention-credit/) | Planned | Can a question earn a closer read? |
 | [00207-attention-content](./00207-attention-content/) | Planned | Can idle sorting by key similarity help at the same read cost? |
 

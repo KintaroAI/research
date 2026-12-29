@@ -138,3 +138,14 @@ The final answers after draining matched immediate work. One full read
 from raw storage recovered the exact saved query. Both immediate and
 delayed outlier summaries lost to simply keeping the means on late
 queries. Measure that cheaper baseline before paying for maintenance.
+
+### Which details are still available?
+
+[F205](llm-fundamentals/00205-exception-budget/README.md) used
+a shared pool of eight slots across eight regions. With two relevant
+items per active region and larger distractors elsewhere, query
+selection gave 64/64 versus zero with a fixed allocation. On text,
+only 41 and 67 of the 132 strongest old attention peaks survived
+into the two-candidate bank. Query selection already used every
+available peak at a fixed allocation. Measure candidate survival
+before optimizing which survivors get read.

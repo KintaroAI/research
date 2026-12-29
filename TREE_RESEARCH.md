@@ -99,3 +99,5 @@ even if no query visits them. Charge work wherever it occurs.
   Also compare [coarse-to-fine generation and parallel refinement](LEARNED_SUMMARIES.md#generation-and-cooperation-between-levels).
 
 * [F203](llm-fundamentals/00203-attention-idle/README.md) · Idle refinement moved 33.75% of modeled foreground work at 1.72× peak bytes. Plain means won on late queries.
+
+* [F205](llm-fundamentals/00205-exception-budget/README.md) · QueryPool recovered all 64 distractor pairs versus fixed zero. Text gains were below 0.5% and Time16 won.

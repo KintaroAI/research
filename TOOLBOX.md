@@ -1734,8 +1734,6 @@ All hierarchical readers learned faster early. No long-memory claim.
 
 [F204] will test whether attention on decoded roots can choose exact details to retrieve.
 
-[F205] will test whether pooling exception slots across nearby regions improves attention.
-
 [F206] will test earning larger reads on difficult queries with the same cumulative work as Time8.
 
 [F207] will test balanced content sorting of old attention keys during idle periods.
@@ -1803,6 +1801,12 @@ Idle service moved 33.75% of foreground arithmetic and required 1.72×
 peak storage. With overload 14 packets still needed service. Both
 starts had lower late error without exceptional-key refinement.
 One archived dense read matched the original answer.
+
+[F205] **Separate candidate survival from slot allocation.**
+QueryPool solved 64/64 clustered distractor pairs versus zero with
+one slot per region. The two-candidate bank retained only 41 and 67
+of 132 remote peaks on text. QueryFixed already used them all. Sharing
+gained under 0.5% and time means won on late output error.
 
 ### Local token mixing
 

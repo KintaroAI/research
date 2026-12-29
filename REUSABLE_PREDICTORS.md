@@ -13,14 +13,14 @@ do this without task names, announced switches or a human specifying how to divi
 ## Where to resume
 
 **December 29 · [Five-priority study](TREE_RESEARCH.md) through 00:47 UTC.**
-[F203](llm-fundamentals/00203-attention-idle/README.md) · Idle refinement moved 33.75% of modeled foreground work at 1.72× peak bytes. Plain means won on late queries.
+[F205](llm-fundamentals/00205-exception-budget/README.md) · QueryPool recovered all 64 distractor pairs versus fixed zero. Text gains were below 0.5% and Time16 won.
 
-Check the [F202](llm-fundamentals/tasks/00190-branch-long.md) fits and [F204](llm-fundamentals/tasks/00192-summary-query.md) recovery. Verify exception allocation, shared credit and sorted groups on the same open inputs.
+Continue the 100k fits and the open reader checks. Test whether a different grouping or schedule can beat fixed temporal means.
 
 Open work, including checks in progress
 
-[F202](llm-fundamentals/00202-branch-long/README.md) · [F204](llm-fundamentals/00204-summary-query/README.md) · [F205](llm-fundamentals/00205-exception-budget/README.md)
-[F206](llm-fundamentals/00206-attention-credit/README.md) · [F207](llm-fundamentals/00207-attention-content/README.md) · [V488](visual-motor-agent/00488-cursor-flash/README.md)
+[F202](llm-fundamentals/00202-branch-long/README.md) · [F204](llm-fundamentals/00204-summary-query/README.md) · [F206](llm-fundamentals/00206-attention-credit/README.md)
+[F207](llm-fundamentals/00207-attention-content/README.md) · [V488](visual-motor-agent/00488-cursor-flash/README.md)
 
 [Earlier search guide](/home/user/data/research/2026-12-29-search/index.html) · [Learned summaries](LEARNED_SUMMARIES.md)
 · [Budgeted attention](ATTENTION_BUDGETS.md) · [Replay](ATTENTION_REPLAY.md)

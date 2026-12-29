@@ -1023,3 +1023,8 @@ found 92/128 strict successes when the first mention was known and zero with a r
 
 **29 December 2026.** [F203](llm-fundamentals/00203-attention-idle/README.md)
 matched the immediate final result. Compare regrouping by key similarity with the cheaper chronological means.
+
+## How many candidates must survive before opening the right slot?
+
+**29 December 2026.** [F205](llm-fundamentals/00205-exception-budget/README.md)
+showed that QueryFixed already retained every eligible top key. Measure the cost of expanding the bank before changing the final quota.

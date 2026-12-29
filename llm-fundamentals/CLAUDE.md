@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-29) · F00203 · Deferred refinement saved foreground work but gave no late accuracy gain over time means. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-29) · F00205 · Shared exceptions solved clustered pairs, with little ordinary gain. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 
@@ -198,6 +198,8 @@ count direct errors for both sets of phrases. Stop before report edits.
 [F201](00201-branch-pilot/README.md) preserves optimizer state on a short pilot before comparing paired recall at the full training horizon.
 
 [F203](00203-attention-idle/README.md) exposes separate arrival, query, idle and drain budgets, including the peak raw backlog.
+
+[F205](00205-exception-budget/README.md) measures whether the peak key still exists in the index before measuring which candidates become votes.
 
 ## Build & Test Commands
 
