@@ -319,6 +319,7 @@ pip install torch numpy
 | [00144-graph](./00144-graph/) | Complete | Three shuffled timing rounds per shape. At 8 × 2,048 CUDA graph capture cut Cross time 26.7% but it still took 8.99 ms against Dense at 7.79. At 1 × 8,192 Cross ran 1.66× as fast. |
 | [00145-rare-cue](./00145-rare-cue/) | Blocked | Two Dense pilots failed the two-digit control. Random placement gave 582/1,344 correct and centered 576/1,344 in conflicts. Stopped before testing pooling. |
 | [00146-story-depth](./00146-story-depth/) | Running | Longer TinyStories fits with matched data and time. Compare held text scores and uncurated completions. |
+| [00147-typed-cue](./00147-typed-cue/) | Running | Qualify clean cue sizes and a different-alphabet decoy separately on four readers. |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 

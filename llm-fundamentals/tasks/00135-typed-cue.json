@@ -1,0 +1,421 @@
+{
+  "id": "typed-cue",
+  "plan": "llm-fundamentals/tasks/00135-typed-cue.md",
+  "plan_sha256": "59b53e53e2d86bef5f13929ded5cc01d8dd712c5bf614545f95a890993681afd",
+  "setup": "F143 Reader, 3090 BF16 Flash, 2048 bytes, separate Dense 1470 pilot on 147900. Tied 48-55 logits at a question mark. Per level and block, including conflicting letter indices. Both 1471 and 1472 on 147999 only after each level independently qualifies.",
+  "claim": "Can Dense learn each selected level and does the scorer reject every level that misses its acquisition floor?",
+  "input": [
+    {
+      "metric": "leaks",
+      "group": "training and held",
+      "op": "==",
+      "limit": 0,
+      "min_count": 5760,
+      "reason": "Fresh suffix per training set and no train to probe overlap."
+    },
+    {
+      "metric": "first digit",
+      "group": "128 block 1",
+      "op": "==",
+      "limit": 1,
+      "min_count": 512,
+      "reason": "All held answers recoverable through the digit readout."
+    },
+    {
+      "metric": "first digit",
+      "group": "128 block 5",
+      "op": "==",
+      "limit": 1,
+      "min_count": 512,
+      "reason": "All held answers recoverable through the digit readout."
+    },
+    {
+      "metric": "first digit",
+      "group": "128 block 9",
+      "op": "==",
+      "limit": 1,
+      "min_count": 512,
+      "reason": "All held answers recoverable through the digit readout."
+    },
+    {
+      "metric": "first digit",
+      "group": "16 block 1",
+      "op": "==",
+      "limit": 1,
+      "min_count": 512,
+      "reason": "All held answers recoverable through the digit readout."
+    },
+    {
+      "metric": "first digit",
+      "group": "16 block 5",
+      "op": "==",
+      "limit": 1,
+      "min_count": 512,
+      "reason": "All held answers recoverable through the digit readout."
+    },
+    {
+      "metric": "first digit",
+      "group": "16 block 9",
+      "op": "==",
+      "limit": 1,
+      "min_count": 512,
+      "reason": "All held answers recoverable through the digit readout."
+    },
+    {
+      "metric": "first digit",
+      "group": "1 block 1",
+      "op": "==",
+      "limit": 1,
+      "min_count": 512,
+      "reason": "All held answers recoverable through the digit readout."
+    },
+    {
+      "metric": "first digit",
+      "group": "1 block 5",
+      "op": "==",
+      "limit": 1,
+      "min_count": 512,
+      "reason": "All held answers recoverable through the digit readout."
+    },
+    {
+      "metric": "first digit",
+      "group": "1 block 9",
+      "op": "==",
+      "limit": 1,
+      "min_count": 512,
+      "reason": "All held answers recoverable through the digit readout."
+    },
+    {
+      "metric": "first digit",
+      "group": "typed block 1",
+      "op": "==",
+      "limit": 1,
+      "min_count": 512,
+      "reason": "All held answers recoverable through the digit readout."
+    },
+    {
+      "metric": "first digit",
+      "group": "typed block 5",
+      "op": "==",
+      "limit": 1,
+      "min_count": 512,
+      "reason": "All held answers recoverable through the digit readout."
+    },
+    {
+      "metric": "first digit",
+      "group": "typed block 9",
+      "op": "==",
+      "limit": 1,
+      "min_count": 512,
+      "reason": "All held answers recoverable through the digit readout."
+    },
+    {
+      "metric": "pair mismatch",
+      "group": "one versus typed",
+      "op": "==",
+      "limit": 0,
+      "min_count": 14592,
+      "reason": "Only one filler byte may change and it must be the designated lowercase letter."
+    }
+  ],
+  "control": [
+    {
+      "metric": "suffix ceiling",
+      "group": "128 block 1",
+      "op": "==",
+      "limit": 0.125,
+      "min_count": 512,
+      "reason": "Shared local input, eight alternatives."
+    },
+    {
+      "metric": "suffix ceiling",
+      "group": "128 block 5",
+      "op": "==",
+      "limit": 0.125,
+      "min_count": 512,
+      "reason": "Shared local input, eight alternatives."
+    },
+    {
+      "metric": "suffix ceiling",
+      "group": "128 block 9",
+      "op": "==",
+      "limit": 0.125,
+      "min_count": 512,
+      "reason": "Shared local input, eight alternatives."
+    },
+    {
+      "metric": "suffix ceiling",
+      "group": "16 block 1",
+      "op": "==",
+      "limit": 0.125,
+      "min_count": 512,
+      "reason": "Shared local input, eight alternatives."
+    },
+    {
+      "metric": "suffix ceiling",
+      "group": "16 block 5",
+      "op": "==",
+      "limit": 0.125,
+      "min_count": 512,
+      "reason": "Shared local input, eight alternatives."
+    },
+    {
+      "metric": "suffix ceiling",
+      "group": "16 block 9",
+      "op": "==",
+      "limit": 0.125,
+      "min_count": 512,
+      "reason": "Shared local input, eight alternatives."
+    },
+    {
+      "metric": "suffix ceiling",
+      "group": "1 block 1",
+      "op": "==",
+      "limit": 0.125,
+      "min_count": 512,
+      "reason": "Shared local input, eight alternatives."
+    },
+    {
+      "metric": "suffix ceiling",
+      "group": "1 block 5",
+      "op": "==",
+      "limit": 0.125,
+      "min_count": 512,
+      "reason": "Shared local input, eight alternatives."
+    },
+    {
+      "metric": "suffix ceiling",
+      "group": "1 block 9",
+      "op": "==",
+      "limit": 0.125,
+      "min_count": 512,
+      "reason": "Shared local input, eight alternatives."
+    },
+    {
+      "metric": "suffix ceiling",
+      "group": "typed block 1",
+      "op": "==",
+      "limit": 0.125,
+      "min_count": 512,
+      "reason": "Shared local input, eight alternatives."
+    },
+    {
+      "metric": "suffix ceiling",
+      "group": "typed block 5",
+      "op": "==",
+      "limit": 0.125,
+      "min_count": 512,
+      "reason": "Shared local input, eight alternatives."
+    },
+    {
+      "metric": "suffix ceiling",
+      "group": "typed block 9",
+      "op": "==",
+      "limit": 0.125,
+      "min_count": 512,
+      "reason": "Shared local input, eight alternatives."
+    },
+    {
+      "metric": "eligible tasks",
+      "group": "Dense",
+      "op": ">=",
+      "limit": 1,
+      "min_count": 4,
+      "reason": "Never fund a comparison when no positive control met its floor."
+    },
+    {
+      "metric": "gate errors",
+      "group": "128",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3,
+      "reason": "Audit every cell and reject this level if any Dense accuracy is under 90%."
+    },
+    {
+      "metric": "gate errors",
+      "group": "16",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3,
+      "reason": "Audit every cell and reject this level if any Dense accuracy is under 90%."
+    },
+    {
+      "metric": "gate errors",
+      "group": "1",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3,
+      "reason": "Audit every cell and reject this level if any Dense accuracy is under 90%."
+    },
+    {
+      "metric": "gate errors",
+      "group": "typed",
+      "op": "==",
+      "limit": 0,
+      "min_count": 6,
+      "reason": "Audit every cell and reject this level if any Dense accuracy is under 90%."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "rotated",
+      "group": "128 block 1",
+      "op": "==",
+      "limit": 0,
+      "min_count": 512,
+      "reason": "A rotated answer must fail."
+    },
+    {
+      "metric": "rotated",
+      "group": "128 block 5",
+      "op": "==",
+      "limit": 0,
+      "min_count": 512,
+      "reason": "A rotated answer must fail."
+    },
+    {
+      "metric": "rotated",
+      "group": "128 block 9",
+      "op": "==",
+      "limit": 0,
+      "min_count": 512,
+      "reason": "A rotated answer must fail."
+    },
+    {
+      "metric": "rotated",
+      "group": "16 block 1",
+      "op": "==",
+      "limit": 0,
+      "min_count": 512,
+      "reason": "A rotated answer must fail."
+    },
+    {
+      "metric": "rotated",
+      "group": "16 block 5",
+      "op": "==",
+      "limit": 0,
+      "min_count": 512,
+      "reason": "A rotated answer must fail."
+    },
+    {
+      "metric": "rotated",
+      "group": "16 block 9",
+      "op": "==",
+      "limit": 0,
+      "min_count": 512,
+      "reason": "A rotated answer must fail."
+    },
+    {
+      "metric": "rotated",
+      "group": "1 block 1",
+      "op": "==",
+      "limit": 0,
+      "min_count": 512,
+      "reason": "A rotated answer must fail."
+    },
+    {
+      "metric": "rotated",
+      "group": "1 block 5",
+      "op": "==",
+      "limit": 0,
+      "min_count": 512,
+      "reason": "A rotated answer must fail."
+    },
+    {
+      "metric": "rotated",
+      "group": "1 block 9",
+      "op": "==",
+      "limit": 0,
+      "min_count": 512,
+      "reason": "A rotated answer must fail."
+    },
+    {
+      "metric": "rotated",
+      "group": "typed block 1",
+      "op": "==",
+      "limit": 0,
+      "min_count": 512,
+      "reason": "A rotated answer must fail."
+    },
+    {
+      "metric": "copy conflict",
+      "group": "typed block 1",
+      "op": "==",
+      "limit": 0,
+      "min_count": 448,
+      "reason": "Copying the letter index must miss each conflict."
+    },
+    {
+      "metric": "rotated",
+      "group": "typed block 5",
+      "op": "==",
+      "limit": 0,
+      "min_count": 512,
+      "reason": "A rotated answer must fail."
+    },
+    {
+      "metric": "copy conflict",
+      "group": "typed block 5",
+      "op": "==",
+      "limit": 0,
+      "min_count": 448,
+      "reason": "Copying the letter index must miss each conflict."
+    },
+    {
+      "metric": "rotated",
+      "group": "typed block 9",
+      "op": "==",
+      "limit": 0,
+      "min_count": 512,
+      "reason": "A rotated answer must fail."
+    },
+    {
+      "metric": "copy conflict",
+      "group": "typed block 9",
+      "op": "==",
+      "limit": 0,
+      "min_count": 448,
+      "reason": "Copying the letter index must miss each conflict."
+    },
+    {
+      "metric": "max error",
+      "group": "projection",
+      "op": "<=",
+      "limit": 1e-08,
+      "min_count": 4,
+      "reason": "F143 forward and gradient references."
+    },
+    {
+      "metric": "max error",
+      "group": "attention",
+      "op": "<=",
+      "limit": 1e-08,
+      "min_count": 8,
+      "reason": "Compare local and remote attention to direct loops."
+    },
+    {
+      "metric": "future influence",
+      "group": "GPU",
+      "op": "<=",
+      "limit": 1e-05,
+      "min_count": 4,
+      "reason": "Changing suffixes must preserve earlier logits."
+    },
+    {
+      "metric": "changed weights",
+      "group": "packed starts",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Exact, Local and Cross match before practice for both seeds."
+    },
+    {
+      "metric": "within-set change",
+      "group": "Local and erased Cross",
+      "op": "==",
+      "limit": 0,
+      "min_count": 48,
+      "reason": "Erase remote slots and require all eight answers to produce identical digit logits."
+    }
+  ]
+}
