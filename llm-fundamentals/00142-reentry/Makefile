@@ -7,10 +7,12 @@ export CUDA_VISIBLE_DEVICES :=
 export OPENBLAS_NUM_THREADS := 1
 export OMP_NUM_THREADS := 1
 
-.PHONY: test run verify page compare
+.PHONY: test preflight run verify page compare
 test:
-	cd ../dev && $(abspath $(PYTHON)) -B -m unittest -v test_reentry
-run: test
+	cd ../dev && $(abspath $(PYTHON)) -B -m unittest -v test_reentry test_verify_reentry
+preflight: test
+	$(PYTHON) -Bu ../dev/reader_preflight.py "$(INPUT)"
+run: preflight
 	$(PYTHON) -Bu ../dev/reentry.py "$(INPUT)" "$(OUT)"
 verify:
 	$(PYTHON) -Bu ../dev/verify_reentry.py "$(INPUT)" "$(OUT)"
