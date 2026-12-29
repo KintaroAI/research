@@ -161,3 +161,29 @@ Next use paired readouts on raw and reconstructed states to
 locate the error. Keep these failed combinations in the test.
 
 [Explore the study and original attention reads](/home/user/data/research/2026-12-29-search/index.html)
+
+## Reading old memories after the model changes
+
+**Future idea, 29 December 2026.** Each summary is a message from one
+version of a model to another. If both encoder and decoder keep learning,
+a good round trip on *new* tokens says little about records written months
+earlier. Require the original record to remain readable after later updates.
+For latent inputs also retain a check against stable external observations.
+A changed representation could otherwise hide a broken reader.
+
+One option is to snapshot the encoder and decoder for a branch when
+writing a group of memories. Attach a version reference to the branch.
+Share unchanged snapshots across records and keep a way to locate the
+reader even if routing changes. New branches may evolve independently.
+Retire a version only once its records are gone or a checked migration
+has preserved details, order and downstream use. Charge retained weights,
+version metadata and migration work to the memory budget.
+
+The same idea extends to [reusable predictors](REUSABLE_PREDICTORS.md).
+A mixture of experts could preserve a specialist as a read-only expert
+or lower its update rate sharply. A learner might spawn a new expert for
+a missing skill, check competence, then protect it and reuse it later.
+Test both whether the expert still works when called and whether the
+current router can find it. Compare frozen, slowly changing and fully
+plastic readers on identical histories of different ages. Also measure
+acquisition of new skills and growth in storage. This is deferred.
