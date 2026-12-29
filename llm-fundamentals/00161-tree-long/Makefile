@@ -22,3 +22,8 @@ run:
 	$(PYTHON) -Bu ../dev/tree_long.py train $(INPUTS) "$(F159)" "$(SEED)" "$(UNTIL)"
 verify:
 	$(PYTHON) -Bu ../dev/check_tree_long.py $(INPUTS) "$(F159)"
+
+# Descriptive supplement. Only use verified checkpoints.
+.PHONY: samples samples-short
+samples samples-short:
+	CUDA_VISIBLE_DEVICES="" $(PYTHON) -Bu ../dev/tree_samples.py "$(OUT)" "$(F156)" "$(F157)" "$(F159)" $(if $(filter samples-short,$@),--short-only)

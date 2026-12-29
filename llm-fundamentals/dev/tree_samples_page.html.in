@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TinyStories · Dense, Tree and Cross</title>
+<style>
+:root{--ink:#162e39;--pale:#f7f6f1;--line:#d2dbd8;--muted:#526570;--green:#096454;--paper:#fffefa;--serif:Georgia,"Times New Roman",serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--pale);color:var(--ink);font:16px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1240px;margin:auto;padding:0 clamp(14px,3.4vw,36px) 32px}
+a{color:#14587b;text-underline-offset:.23em;text-decoration-color:#94b4c4}
+a:hover,summary:hover{color:#9a3e1d}
+button,summary{cursor:pointer}
+button{font:inherit;color:inherit;background:transparent;border:none;border-radius:6px;font-size:.9rem;font-weight:650;min-height:34px;padding:4px 11px}
+button:hover{background:#e9efed}
+button:disabled{cursor:default;opacity:.35}
+:focus-visible{outline:3px solid #008472;outline-offset:3px}
+h1,h2,h3,p,dl,dd{margin:0}
+header,.bar,.group,nav,.top,.step,.controls,.book,.foot{display:flex;align-items:center;flex-wrap:wrap;gap:8px 16px}
+header,.bar,.top,.foot{justify-content:space-between}
+header{padding:18px 0;border-bottom:1px solid var(--line);color:var(--muted);font-size:.85rem}
+.book{gap:10px;color:var(--ink);font-size:1rem;font-weight:680}
+.kicker{color:var(--green);font-size:.77rem;letter-spacing:.09em;text-transform:uppercase;font-weight:730}
+h1{font:400 clamp(2.6rem,5vw,4.1rem)/1.02 var(--serif);letter-spacing:-.043em;margin:5px 0 12px;text-wrap:balance}
+.intro{padding:28px 0 20px}
+.intro p:last-child{max-width:85ch;font-size:1.03rem}
+.controls{gap:12px 20px;margin:3px 0 17px}
+.control{display:flex;flex-direction:column;gap:3px}
+.label{font-size:.78rem;color:var(--muted);font-weight:630}
+.group,.step{gap:2px}
+#width button{flex:1}
+.group{background:white;border:1px solid #b9c9c9;border-radius:9px;padding:3px}
+button[aria-pressed=true]{color:white;background:#1f4250}
+#prompt button{min-width:34px;padding:4px 7px}
+.step button{font-size:1.15rem;padding:0 9px}
+.question{border:1px solid var(--line);border-radius:11px;padding:14px 19px;background:#eaf0ec}
+#opening{font:400 clamp(1.48rem,3vw,2rem)/1.25 var(--serif);letter-spacing:-.02em;margin-top:4px;white-space:pre-wrap}
+.fine,.meta,.foot,details{font-size:.855rem;color:var(--muted)}
+#scope{margin:12px 0;color:#314f5a;font-size:.92rem}
+.readers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch;gap:14px}
+article{display:flex;flex-direction:column;min-width:0;background:var(--paper);border-radius:12px;padding:17px 18px 13px;border:1px solid var(--line);border-top:4px solid var(--accent)}
+article[data-name=Dense]{--accent:#1e6289}
+article[data-name=Tree]{--accent:#066556}
+article[data-name=Cross]{--accent:#a33d1a}
+h2{color:var(--accent);font-size:1.4rem;line-height:1.2;letter-spacing:-.035em}
+h3{font-size:.97rem}
+.source{font-size:.77rem;color:var(--muted);font-weight:620}
+.meta{margin:4px 0 10px}
+dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:9px 0;border-block:1px solid #dde2de;gap:5px}
+dt{font-size:.72rem;line-height:1.4;color:var(--muted);font-weight:570}
+dd{font-size:1.01rem;font-weight:630;margin-top:2px}
+.story{white-space:pre-wrap;overflow-wrap:anywhere;font:400 1.135rem/1.55 var(--serif);margin:14px 0 16px;color:#1f3339}
+.story span{color:var(--accent);font-weight:bold}
+.foot{padding:9px 0 0;border-top:1px solid #dde2de;margin-top:auto;font-size:.79rem}
+.foot button{min-height:27px;font-size:.8rem;color:var(--accent);padding:0 3px}
+.missing{font-size:.95rem;padding:20px 0;color:#455e6a}
+#basis{margin:13px 0}
+details{border-top:1px solid var(--line);padding:13px 0}
+summary{font-size:.93rem;font-weight:650;color:#1f5066}
+details p{max-width:97ch;margin-top:7px}
+#proof{overflow-wrap:anywhere;color:#354f5b;white-space:pre-wrap;font:12px/1.65 ui-monospace,monospace}
+@media(max-width:995px){
+ article{padding:14px 12px 11px}
+ .readers{gap:9px}
+ dd{font-size:.91rem}
+ dt{font-size:.69rem}
+ .story{font-size:1.05rem}
+}
+@media(max-width:875px){
+ .readers{grid-template-columns:minmax(0,1fr)}
+ main{max-width:700px}
+ .intro{padding:20px 0 14px}
+ .controls{gap:10px 16px;justify-content:space-between}
+ .story{font-size:1.13rem}
+ article{padding:16px}
+ dt{font-size:.77rem}
+ dd{font-size:1.04rem}
+ .top{gap:8px}
+ .foot{margin-top:0}
+ header{padding:13px 0}
+}
+@media(max-width:520px){
+ h1{font-size:2.55rem}
+ header nav{gap:7px 13px;font-size:.78rem}
+ .intro p:last-child,#scope{font-size:.94rem}
+ .question,article{padding:13px}
+ .group button{font-size:.83rem;padding:4px 8px}
+ .step{gap:4px}
+ .step button{padding:0 5px}
+ #prompt button{padding:4px 5px;min-width:28px}
+ .control:last-child,.step{width:100%;justify-content:space-between}
+ #prompt{flex:1}
+ #prompt button{flex:1}
+ .controls{gap:9px 6px}
+ dd{font-size:.96rem}
+ .bar{gap:4px}
+ .story{font-size:1.09rem}
+}
+@media(max-width:360px){
+ #prompt button{min-width:21px;padding:4px}
+ .group button{padding:4px 6px}
+ .step{gap:1px}
+ .step button{padding:0 3px}
+ .question .fine{font-size:.78rem}
+}
+</style></head>
+<body><main>
+<header>
+<div class="book"><svg width="31" height="31" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#162d39"/><path d="M5 9q6-2 11 1 5-3 11-1v14q-6-2-11 1-5-3-11-1ZM16 10v14" fill="none" stroke="#e3efdb" stroke-width="1.9"/></svg>TinyStories</div>
+<nav aria-label="Source comparisons">
+<a href="../../exp_00156/001_stories/comparison.html">F156 · 2k</a>
+<a href="../../exp_00157/001_stories/comparison.html">F157 · 8k</a>
+<a href="../../exp_00159/001_cost/verified.json">F159 · timing</a>
+<a href="verified.json">F161 · Tree</a>
+</nav></header>
+<section class="intro">
+<p class="kicker">Exploratory samples · 100,000 updates</p>
+<h1>One opening, three readers</h1>
+<p>Dense attends to every earlier byte. Tree keeps the same channels and averages older text. Cross also groups the channels. Compare all eight openings with the same random draws for each reader.</p>
+</section>
+<noscript>Enable JavaScript to display the embedded texts.</noscript>
+<div class="controls">
+<div class="control"><span class="label">Training context · bytes</span><div id="width" class="group" role="group" aria-label="Context length">
+<button data-value="2048">2,048</button><button data-value="8192">8,192</button>
+</div></div>
+<div class="control"><span class="label">Training start</span><div id="start" class="group" role="group" aria-label="Training start">
+<button data-value="1461">1461</button><button data-value="1462">1462</button>
+</div></div>
+<div class="control"><span class="label">Prompt</span><div class="step">
+<button aria-label="Previous prompt" id="prev">←</button>
+<div id="prompt" class="group" role="group" aria-label="Choose an opening"></div>
+<button aria-label="Next prompt" id="next">→</button>
+</div></div>
+</div>
+<section class="question" aria-live="polite">
+<div class="bar"><span class="kicker" id="draw"></span><span class="fine">Temperature 0.8 · Up to 720 new bytes</span></div>
+<p id="opening"></p>
+</section>
+<p id="scope"></p>
+<div class="readers" id="readers"></div>
+<p class="fine" id="basis">Loss and byte accuracy use 8,388,608 held target bytes after equal training exposure. Lower loss is better. F159 measures milliseconds per update on separate synthetic batches on one RTX 4090.</p>
+<div class="readers" id="readers"></div>
+<details><summary>How the comparison works</summary>
+<p>Each start fixes the training byte order within a context. Tree and Dense share initial weights. All readers trained on 1,638,400,000 targets and normalize each query and key before pooling. Dense and Tree have 3.22 million parameters each. Cross has 1.64 million.</p>
+<p>At 2,048 bytes all three trained on a 4090. At 8,192 bytes Tree used a 4090 while Dense and Cross used a 3090. Hardware can affect small differences in loss. F159 measures the median cost of a full training update on random bytes at the corresponding batch shape. These timings exclude generation.</p>
+<p>Dense and Cross reuse their original F156 and F157 samples. Tree uses the same eight F146 prompts in order, the same temperature and seeds 14600–14607. Sampling stops at the first double newline or at 720 new bytes. Each fit uses its native context capacity, including empty summary slots. The FP64 decoder checks each sampled byte against a parallel forward pass. No retries or selection.</p>
+<p>Tree completions are exploratory. No human ratings were collected. The texts and losses alone cannot establish equivalent story quality or long-range recall. The highlighted opening was supplied. Invalid UTF-8 displays with a replacement character. Save bytes preserves the exact prompt and continuation.</p>
+</details>
+<details><summary>Checkpoint identities and numerical checks</summary><pre id="proof"></pre></details>
+</main>
+<script type="application/json" id="payload">@@DATA@@</script>
+<script>
+'use strict';
+const $ = id=>document.getElementById(id);
+const payload = JSON.parse($('payload').textContent);
+const arms = ['Dense','Tree','Cross'];
+const profile = {
+  Dense:'Full attention · full channels',
+  Tree:'Pooled history · full channels',
+  Cross:'Pooled history · grouped channels'
+};
+const state = {width:'8192',start:'1461',prompt:'1'};
+const prompts = payload.contexts['2048']['1461'].Dense.rows;
+const single = !payload.contexts['8192']['1462'].Tree;
+function add(parent, tag, text, cls) {
+  const node = document.createElement(tag);
+  if (cls) node.className = cls;
+  if (text!=null) node.textContent = text;
+  parent.append(node);
+  return node;
+}
+const sign = value => (value<0 ? '−' : '+')+Math.abs(value).toFixed(5);
+function save(row,name) {
+  const bytes = Uint8Array.from(row.hex.match(/../g), b=>parseInt(b,16));
+  const url = URL.createObjectURL(new Blob([row.prompt,bytes],{type:'application/octet-stream'}));
+  const a = document.createElement('a');
+  a.download = [name,state.width,state.start,row.seed].join('-')+'.txt';
+  a.href = url;
+  a.click();
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+function card(name,fit,index) {
+  const article=add($('readers'),'article');
+  article.dataset.name=name;
+  const head=add(article,'div',null,'top');
+  add(head,'h2',name);
+  const source=state.width==='2048'?'F156':name==='Tree'?'F161':'F157';
+  add(head,'span',source+' · '+(source==='F157'?'3090':'4090'),'source');
+  add(article,'p',profile[name],'meta');
+  if(!fit) {
+    add(article,'p','No verified Tree fit for this start at 8,192 bytes. Select 1461 to compare all three readers.','missing');
+    return;
+  }
+  const stats=add(article,'dl');
+  for(const [label,value] of [
+    ['Bits / byte',fit.loss.toFixed(5)],
+    ['Accuracy',(100*fit.accuracy).toFixed(2)+'%'],
+    ['F159 ms',payload.ms[state.width][name].toFixed(2)]
+  ]){
+    const metric=add(stats,'div');
+    add(metric,'dt',label);
+    add(metric,'dd',value);
+  }
+  const row=fit.rows[index];
+  const prose=add(article,'p',null,'story');
+  add(prose,'span',row.prompt);
+  prose.append(document.createTextNode(row.continuation));
+  const foot=add(article,'div',null,'foot');
+  add(foot,'span',row.n+' bytes · '+(row.stopped?'double newline':'byte limit'));
+  const button=add(foot,'button','Save bytes');
+  button.setAttribute('aria-label','Save '+name+' prompt and continuation bytes');
+  button.onclick=()=>save(row,name);
+}
+function show() {
+  for(const [key,value] of Object.entries(state)){
+    for(const btn of $(key).querySelectorAll('button')) btn.setAttribute('aria-pressed',btn.dataset.value===value);
+  }
+  const i=Number(state.prompt)-1;
+  $('prev').disabled=i===0;
+  $('next').disabled=i===7;
+  $('opening').textContent=prompts[i].prompt;
+  $('draw').textContent='Prompt '+(i+1)+' of 8 · draw '+prompts[i].seed;
+  const fits=payload.contexts[state.width][state.start];
+  const tree=fits.Tree;
+  let info='';
+  if(tree) {
+    if(!tree.stable) info+='Tree failed the stability rule. ';
+    if(state.width==='8192' && single) info+='One verified Tree start at 8k. This comparison is preliminary. ';
+    info+='Tree minus Dense on held stories is '+sign(tree.loss-fits.Dense.loss)+' bits per byte.';
+    if(tree.ci) info+=' Paired 95% interval ['+tree.ci.map(sign).join(', ')+'] over text blocks. Training devices differ at 8k.';
+  } else {
+    info='This start has two verified readers. Choose 1461 for Tree at 8k.';
+  }
+  $('scope').textContent=info;
+  $('readers').replaceChildren();
+  const lines=['Training start '+state.start+' · context '+state.width+' bytes',''];
+  for (const name of arms) {
+    const fit=fits[name];
+    card(name,fit,i);
+    if(!fit) continue;
+    const worst=Math.max(...fit.rows.map(r=>r.max_error));
+    lines.push(name+' · maximum absolute FP64 logit error across eight prompts '+worst.toExponential(3),
+               'Checkpoint SHA-256 '+fit.sha,'');
+  }
+  for (const [title,table] of [['Verification files',payload.verified],['Original sample files',payload.sources]]){
+    lines.push(title+' · SHA-256');
+    for (const [key,value] of Object.entries(table)) lines.push(key+' '+value);
+  }
+  $('proof').textContent=lines.join('\n');
+}
+function readHash() {
+  const hash=location.hash.match(/^#(2048|8192)\/(1461|1462)\/([1-8])$/);
+  if(hash) [state.width,state.start,state.prompt]=hash.slice(1);
+  show();
+}
+function change(key,value) {
+  state[key]=String(value);
+  location.hash=[state.width,state.start,state.prompt].join('/');
+  show();
+}
+prompts.forEach((r,i)=>{
+  const b=add($('prompt'),'button',String(i+1));
+  b.dataset.value=String(i+1);
+  b.title=r.prompt;
+  b.setAttribute('aria-label','Prompt '+(i+1)+' · '+r.prompt);
+});
+for(const key of Object.keys(state)) $(key).onclick=event=>{
+  const b=event.target.closest('button[data-value]');
+  if(b) change(key,b.dataset.value);
+};
+$('prev').onclick=()=>change('prompt',Number(state.prompt)-1);
+$('next').onclick=()=>change('prompt',Number(state.prompt)+1);
+window.addEventListener('hashchange', readHash);
+readHash();
+</script>
+</body></html>
