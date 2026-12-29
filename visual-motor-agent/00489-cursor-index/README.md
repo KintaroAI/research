@@ -1,6 +1,6 @@
 # V489 · Keep the change and let a later question choose it
 
-**Passed on these recordings** · Complete, pending tag · Code `de18827b`
+**Passed on these recordings** · Complete · source `exp/vm-00489` · Code `de18827b`
 · [Plan](../tasks/00504-cursor-index.md) · [Index](../dev/cursor_index_codec.py)
 · [Runner](../dev/cursor_index.py) · [Independent parser](../dev/cursor_index_verify.py)
 · [Verified archive](/home/user/data/research/visual-motor-agent/exp_00489/out/verified.json)
