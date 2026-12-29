@@ -17,3 +17,7 @@ verify:
 	$(PYTHON) -Bu ../dev/check_story_name.py "$(OUT)" "$(F154)"
 page:
 	$(PYTHON) -Bu ../dev/story_name_page.py "$(OUT)"
+
+.PHONY: eligibility
+eligibility:
+	$(PYTHON) -Bu ../dev/story_name_inputs.py "$(OUT)" "$(F154)"

@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-29) · F00155 · Descending order transferred most consistently before singleton practice. All 12 fits reached perfect recall after 480 common updates. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-29) · F00152 · F152 stopped before scoring. F154 Dense was unstable. All 544 paired-name inputs were reconstructed independently. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 
@@ -38,6 +38,10 @@ state dict alone cannot encode which attention transform was used.
 [F155](00155-cue-order/README.md) trained the same 960 repeated
 digit batches in three orders. Test before and after singleton practice.
 A common suffix of 480 steps erased the early ordering advantage.
+
+[F152](00152-story-name/README.md) reserves data01 for a changed-name test.
+Run `make eligibility` for the independent input reconstruction on
+the failed training prerequisite. Do not score unstable checkpoints.
 
 ## Build & Test Commands
 

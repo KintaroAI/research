@@ -1715,7 +1715,8 @@
       "F150": "Direct practice recovered 951 and 1,328 of 1,536. The longer cues gave 29.4 times the answer exposure. One visible digit amid letters is unusually distinctive.",
       "F149": "After passing 20k controls on Dense, 0.0003 collapsed by 70k on Dense and by 20k on Cross. The apparent Cross win at 100k came from both fits failing.",
       "F151": "Normalization cost 33–35% in update time. Cross trailed Dense by 0.11806 bits/byte. One 20k start cannot predict 100k stability.",
-      "F155": "Alternating tied descending on one start. No ten-point lead on every start. The last repeated length and earlier order can both influence transfer."
+      "F155": "Alternating tied descending on one start. No ten-point lead on every start. The last repeated length and earlier order can both influence transfer.",
+      "F152": "The replacement full Transformer failed before the name pilot. 167 distinct far stories qualified for 128 cases. Inputs and edits verified independently, no scores."
     },
     "code": [
       "llm-fundamentals/dev/crossed.py:Projection",
@@ -1746,7 +1747,10 @@
       "llm-fundamentals/dev/qk_scale_model.py:normalize",
       "llm-fundamentals/dev/qk_scale_verify.py:decision",
       "llm-fundamentals/dev/cue_order.py",
-      "llm-fundamentals/dev/cue_order_verify.py"
+      "llm-fundamentals/dev/cue_order_verify.py",
+      "llm-fundamentals/dev/story_name.py:select",
+      "llm-fundamentals/dev/check_story_name.py:rebuild",
+      "llm-fundamentals/dev/story_name_inputs.py"
     ],
     "related": {
       "banded-feedforward-weights": "Distinguish an actual smaller matrix multiplication from a masked dense layer.",

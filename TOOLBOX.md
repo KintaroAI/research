@@ -1364,6 +1364,7 @@ four but disrupted the untouched addresses. A permutation of frozen
 outputs recovered all four after one complete 256-answer table.
 This used a known change time and one shared remapping.
 [Try the mappings](/home/user/data/research/column/exp_00119/001_selector_swap/comparison.html).
+[C120] will test remapping from one answer at a time with a hidden switch.
 
 [Back to the problem list](#find-a-tool)
 
@@ -1432,7 +1433,9 @@ At 0.0015, Dense and Cross both avoided the earlier failure through
 This costs 35.3% and 33.1% more time per update respectively.
 Restore the normalization during inference. It adds no weights.
 [Inspect the trajectories](/home/user/data/research/llm-fundamentals/exp_00151/001_scale/comparison.html).
-[F152] plans to test a changed name at its next mention in a held story.
+[F152] identified 512 held stories and 32 near controls for a paired
+name change. Both CPU reconstructions matched. The F154 Dense fit
+failed the prerequisite. No model scored.
 [F154] tests the 2,048-byte rate 0.00012. [F156] is the normalized
 fallback at 0.0003. [F157] takes priority over the planned plain
 [F153] 8,192-byte trial after two unstable plain schedules.
@@ -3429,14 +3432,14 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-29 the toolbox links all **795 numbered reports**. The 250 recent records include replications,
+As of 2026-12-29 the toolbox links all **796 numbered reports**. The 251 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
 | Series | Reports | December 27–29 additions | Numbering |
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
-| Columns | 119 | [C17]–[C119] | Includes the earlier [C1]–[C16] baselines |
+| Columns | 120 | [C17]–[C120] | Includes the earlier [C1]–[C16] baselines |
 | LLM fundamentals | 158 | [F22]–[F157] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 484 | [V482]–[V485] | Skips 00048 |
 
@@ -3600,6 +3603,7 @@ Run `./research check` after editing.
 [C117]: column/00117-release-selector/README.md
 [C118]: column/00118-selector-rate/README.md
 [C119]: column/00119-selector-swap/README.md
+[C120]: column/00120-selector-online/README.md
 
 [F1]: llm-fundamentals/00001-karpathy-gpt-local/README.md
 [F2]: llm-fundamentals/00002-llama2c-shakespeare/README.md

@@ -684,3 +684,9 @@ detect a change and retarget a frozen reader with one label per step?
 showed different transfer at equal exposure before singleton training.
 Give all three orders an identical last 120 batches at 16 copies.
 Does the earlier order still matter?
+
+## Can a distant name influence predictions in natural text?
+
+**29 December 2026.** [F152](llm-fundamentals/00152-story-name/README.md)
+reconstructed paired inputs but had no healthy full reference.
+Apply this probe to healthy normalized readers with verified decoding.

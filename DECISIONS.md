@@ -1396,3 +1396,9 @@ the permutation control and remove knowledge of the change time.
 favored descending practice for early transfer across starts. A common
 480-step suffix erased that gap. There is no demonstrated need for a
 particular order at the larger budget. Prioritize names in real stories.
+
+## Preserve the name inputs, withhold scores from unstable readers
+
+**29 December 2026.** [F152](llm-fundamentals/00152-story-name/README.md)
+was blocked before the pilot by F154 Dense failing at 30k. Require a
+separate registration for normalized attention. Keep the same 544 stories.

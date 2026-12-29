@@ -32,8 +32,9 @@ collapsed by 20k on Cross and 70k on Dense. [F154](llm-fundamentals/tasks/00142-
 tests a peak of 0.00012 on the 4090. Check `./lab status story154`,
 `systemctl --user status stories154` and `/tmp/loglm-4aJuAh/154/main.log`.
 If healthy run Exact, Tree, Local and Small in pairs. If unstable test
-the F151 normalization at 0.0003 before judging quality. [F152](llm-fundamentals/tasks/00140-story-name.md)
-requires verified stable models before any scoring.
+the F151 normalization at 0.0003 before judging quality. [F152](llm-fundamentals/00152-story-name/README.md)
+verified the inputs. Dense failed the F154 prerequisite at 30k so
+F152 stopped before the pilot.
 [F147](llm-fundamentals/00147-typed-cue/README.md) got 60.5% and
 100% with 16 repeats. The first Dense replication missed single digits.
 [F150](llm-fundamentals/00150-thin-cue/README.md) got 1,536/1,536 with
@@ -60,7 +61,8 @@ updates. [C118](column/00118-selector-rate/README.md) preserved all
 addresses at 0.0005 with nonzero updates throughout. [C119](column/00119-selector-swap/README.md)
 failed to adapt at both rates. A frozen reader with a new permutation
 worked on all four starts from one 256-label table. Test individual
-labels with a hidden switch under `./lab queue selector-online`.
+labels with a hidden switch in [C120](column/tasks/00111-selector-online.md).
+Check `./lab status online-c120`.
 
 **Earlier access work.** [F142](llm-fundamentals/00142-reentry/README.md)
 passed both seeds on archived predictions with a 90/10 reentry.
