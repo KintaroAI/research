@@ -72,3 +72,12 @@ and the effect of retaining summaries are explanatory. If Mean
 fails, use the gap to the flat and full controls to identify the
 next change. Stop on any invalid measurement or after 20 minutes
 of compute. Keep these open diagnostics separate from later report text.
+
+### Setup correction before scoring
+
+Changing just the high bit of the constructed query left the original
+in four finalists on 64/128 queries. Both searches found all 128 clean
+locations and the dense check passed. Preserve that near-miss result.
+Use the full seven-bit complement as the damaged control to test the
+original 90% threshold, then repeat all setup checks. The Rotated
+natural-text comparator and all decision rules remain unchanged.

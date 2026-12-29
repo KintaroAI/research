@@ -1,7 +1,7 @@
 {
   "id": "search-routes",
   "plan": "llm-fundamentals/tasks/00162-search-routes.md",
-  "plan_sha256": "80566448285fc156314a79fe1eee388b0c7b433e816b91739c1e05b66579a463",
+  "plan_sha256": "4abc46688f2013cb67fb7ac05fc227715cc450f17740c08aa547e3131d9a0377",
   "setup": "Measure the exact remote mass found by four selected leaves on frozen 8k F157 heads.",
   "claim": "Can a query recover a trained head\u2019s distant attention?",
   "input": [

@@ -11,6 +11,7 @@ export MKL_NUM_THREADS := 2
 INPUTS = "$(OUT)" "$(CACHE)" "$(F157)"
 .PHONY: test preflight run verify
 test:
+	CUDA_VISIBLE_DEVICES="" $(PYTHON) -B ../dev/test_search_scalar.py
 	CUDA_VISIBLE_DEVICES="" $(PYTHON) -B ../dev/test_search_routes.py
 preflight run verify:
 	$(PYTHON) -Bu ../dev/search_routes.py $@ $(INPUTS)
