@@ -132,6 +132,47 @@ def scatter(roots):
     return SCATTER.replace('__CARDS__', data)
 
 
+def joined_results(roots):
+    """Join the 4090 readers by checkpoint, including the one-start cache timing."""
+    if 171 not in roots or not (roots[171]/'verified.json').exists():
+        return ''
+    v = {i:read(roots[i]/'verified.json') for i in (166,167,169,170,171)}
+    setup = read(roots[171]/'setup.json')
+    rows = []
+    for run, arm, label in [
+        (167,'Dense512','Dense 512'), (166,'Dense','Dense 2,048'),
+        (166,'Fixed','Fixed'), (166,'Cycle','Cycle'),
+        (166,'Butterfly','Butterfly'), (169,'Cycle256','Cycle256'), (169,'Layer256','Layer256'),
+    ]:
+        name = arm + {166:'2048',167:'',169:'x2048'}[run]
+        training = v[run]['widths']['2048']
+        assert training['device'] == v[171]['device']
+        fits = [training['fits'][f'{arm}-{s}'] for s in SEEDS]
+        names = [v[170]['fits'][f'{name}-{s}'] for s in SEEDS]
+        assert [a['checkpoint'] for a in fits] == [a['sha'] for a in names]
+        assert fits[0]['checkpoint'] == setup['checkpoints'][name]
+        timing = v[171]['summary']['models'][name]
+        loss = statistics.mean(f['report']['bpb'] for f in fits)
+        seconds = statistics.mean(f['seconds'] for f in fits)
+        def solved(key):
+            return ' / '.join(str(r[key]['stats'][0]['both']) for r in names)
+        rows.append(f"""<tr><th>{label}</th><td>{fits[0]['parameters']/1e6:.2f}M</td>
+          <td>{loss:.4f}</td><td>{seconds:.0f}</td><td>{solved('familiar')}</td>
+          <td>{solved('invented')}</td><td>{timing['prefill']['ms']:.3f}</td>
+          <td>{timing['decode']['ms']:.3f}</td></tr>""")
+    return f"""<section id="joined"><div class="label">RTX 4090 · Matched checkpoints</div>
+      <h2>How much does each skill cost?</h2>
+      <p>All models except Dense 512 have width 2,048. Training columns average the two starts.
+      Name columns count stories out of 225 where changing the first name changed the answer correctly
+      in both directions. Each cell shows start 1461 / 1462.</p>
+      <div class="scroll"><table><thead><tr><th>Model</th><th>Weights</th><th>Bits/byte</th>
+      <th>Train s</th><th>Familiar ↑</th><th>Invented ↑</th><th>Prefix ms</th><th>Cached ms</th></tr>
+      </thead><tbody>{''.join(rows)}</tbody></table></div>
+      <p>Inference timings use start 1461 and batch one. Prefix reads 511 bytes.
+      Cached processes one more byte using the previous keys and values. See F171 for timings by round.</p>
+      </section>"""
+
+
 def landing(out, roots, final):
     stamp = datetime.datetime.now(datetime.timezone.utc).strftime('%d %b %Y · %H:%M UTC')
     cards = []
@@ -172,7 +213,8 @@ def landing(out, roots, final):
             body = '<div class="label">Verified · Cycle 2,048 · Both versions correct</div>'+'<br>'.join(rows)
         cards.append(f'<section><h2><small>F{run}</small> {section}</h2><p>{caption}</p>{body}</section>')
     summary = 'Final comparisons' if final else 'In progress · Reload for the latest results'
-    text = PAGE.replace('STAMP', stamp).replace('STATE', summary).replace('SECTIONS', scatter(roots)+''.join(cards))
+    sections = joined_results(roots)+scatter(roots)+''.join(cards)
+    text = PAGE.replace('STAMP', stamp).replace('STATE', summary).replace('SECTIONS', sections)
     out.parent.mkdir(exist_ok=True, parents=True)
     tmp = out.with_suffix('.partial')
     tmp.write_text(text, encoding='utf-8')
@@ -312,6 +354,7 @@ small,.low,footer{color:#4d6472}small{font-size:14px;margin-right:8px}
 .scroll{overflow:auto}table{width:100%;border-collapse:collapse;text-align:right;font-variant-numeric:tabular-nums}
 th,td{padding:8px;white-space:nowrap;border-bottom:1px solid #e4ebe9}th:first-child{text-align:left;position:sticky;left:0;background:white}
 tr:last-child td,tr:last-child th{border:0}tbody tr:nth-child(5)>*{border-top:2px solid #a8bbc1}
+#joined tbody tr:nth-child(5)>*{border-top:0}#joined .scroll{margin:14px 0}
 .label{font-size:13px;font-weight:750;color:#076556;margin:1em 0 .6em;letter-spacing:.04em;text-transform:uppercase}
 .rates{display:flex;gap:16px 36px;flex-wrap:wrap}progress{accent-color:#087464;width:68px}
 @media(max-width:620px){main{padding:18px 10px}section{padding:12px}th,td{font-size:14px;padding:8px 6px}h2{font-size:20px}}
