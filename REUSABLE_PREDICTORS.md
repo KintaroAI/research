@@ -49,8 +49,8 @@ lost one start. [Try both boards](/home/user/data/research/column/exp_00116/001_
 [C117](column/00117-release-selector/README.md) delayed selector updates
 for 48 steps. All four finished perfectly but lost addresses for 7–12
 updates. [C118](column/00118-selector-rate/README.md) preserved all
-addresses at 0.0005 with nonzero updates throughout. Test an actual
-change in two symbol meanings against frozen and ordinary rates.
+addresses at 0.0005 with nonzero updates throughout. [C119](column/tasks/00110-selector-swap.md)
+will change two symbol meanings and measure adaptation and retention.
 
 **Earlier access work.** [F142](llm-fundamentals/00142-reentry/README.md)
 passed both seeds on archived predictions with a 90/10 reentry.

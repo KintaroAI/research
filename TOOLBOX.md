@@ -1358,6 +1358,7 @@ updates. Weights changed on every step. The original rate lost routes
 on 36 steps in total. Both rates finished with perfect final answers.
 Fixed meanings leave adaptability open.
 [Compare the two rates](/home/user/data/research/column/exp_00118/001_selector_rate/comparison.html).
+[C119] will change the top two symbol meanings after the warmup.
 
 [Back to the problem list](#find-a-tool)
 
@@ -3406,14 +3407,14 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-29 the toolbox links all **792 numbered reports**. The 247 recent records include replications,
+As of 2026-12-29 the toolbox links all **793 numbered reports**. The 248 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
 | Series | Reports | December 27–29 additions | Numbering |
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
-| Columns | 118 | [C17]–[C118] | Includes the earlier [C1]–[C16] baselines |
+| Columns | 119 | [C17]–[C119] | Includes the earlier [C1]–[C16] baselines |
 | LLM fundamentals | 156 | [F22]–[F155] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 484 | [V482]–[V485] | Skips 00048 |
 
@@ -3576,6 +3577,7 @@ Run `./research check` after editing.
 [C116]: column/00116-recursive-reuse/README.md
 [C117]: column/00117-release-selector/README.md
 [C118]: column/00118-selector-rate/README.md
+[C119]: column/00119-selector-swap/README.md
 
 [F1]: llm-fundamentals/00001-karpathy-gpt-local/README.md
 [F2]: llm-fundamentals/00002-llama2c-shakespeare/README.md
