@@ -1,5 +1,22 @@
 [
   {
+    "id": "summary-history",
+    "track": "integration",
+    "title": "Does an earlier name survive inside a learned memory?",
+    "hypothesis": "will swap old memories between matched stories and test which name the upper layers follow.",
+    "test": "Cross old layer-two histories and fixed recent states of F157 Dense 1461 on 128 F195 medium-gap pairs. Compare raw, average, F190 children and three F198 roots by complete-name preference and log odds.",
+    "prerequisite": "Qualify the uncompressed history path under independent recent states. Check scoring, causal boundaries and the old-name intervention.",
+    "stop": "Stop on failed admission, nonfinite results or five minutes per command.",
+    "cost": "One frozen 8K reader with eight storage interventions.",
+    "evidence": [
+      "F158",
+      "F162",
+      "F190",
+      "F195",
+      "F198"
+    ]
+  },
+  {
     "id": "branch-replay",
     "track": "integration",
     "title": "Can a deterministic update reproduce the same weights?",

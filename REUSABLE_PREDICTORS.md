@@ -12,6 +12,9 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+**[F200](llm-fundamentals/tasks/00188-summary-history.md) planned.** Isolate
+the earlier stored name from the influence of exact recent states.
+
 **[F199](llm-fundamentals/tasks/00187-branch-replay.md) in preparation.** Check
 the hierarchical operator and time full updates on the 4090.
 

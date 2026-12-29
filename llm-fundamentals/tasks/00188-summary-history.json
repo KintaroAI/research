@@ -1,0 +1,101 @@
+{
+  "id": "summary-history",
+  "plan": "llm-fundamentals/tasks/00188-summary-history.md",
+  "plan_sha256": "3a68ba572aae18e46105edb5a8a8d5e42f5ae6f81b26de0038e29d040ab48e29",
+  "setup": "Cross old layer-two histories and fixed recent states of F157 Dense 1461 on 128 F195 medium-gap pairs. Compare raw, average, F190 children and three F198 roots by complete-name preference and log odds.",
+  "claim": "Does an earlier name survive inside a learned memory?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "identity",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Verified reference, reader and codec archives."
+    },
+    {
+      "metric": "errors",
+      "group": "rows",
+      "op": "==",
+      "limit": 0,
+      "min_count": 128,
+      "reason": "First mention inside completed memory, second after cutoff."
+    },
+    {
+      "metric": "errors",
+      "group": "selection",
+      "op": "==",
+      "limit": 0,
+      "min_count": 128,
+      "reason": "Oracle and matched disjoint diagnostics."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "known",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3,
+      "reason": "Memory-only, recent-only and fixed prior score fixtures."
+    },
+    {
+      "metric": "errors",
+      "group": "matched",
+      "op": "==",
+      "limit": 0,
+      "min_count": 128,
+      "reason": "Reproduce F195 raw paired choices."
+    },
+    {
+      "metric": "min",
+      "group": "positive",
+      "op": ">=",
+      "limit": 80,
+      "min_count": 128,
+      "reason": "The upper layers use stored history."
+    },
+    {
+      "metric": "median",
+      "group": "influence",
+      "op": ">=",
+      "limit": 0.5,
+      "min_count": 128,
+      "reason": "Enough raw history effect in bits."
+    },
+    {
+      "metric": "max",
+      "group": "constant",
+      "op": "<=",
+      "limit": 1e-05,
+      "min_count": 128,
+      "reason": "Identical old histories have zero influence."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "max",
+      "group": "reference",
+      "op": "<=",
+      "limit": 0.002,
+      "min_count": 512,
+      "reason": "Compare raw candidate scores to F195."
+    },
+    {
+      "metric": "max",
+      "group": "scores",
+      "op": "<=",
+      "limit": 1e-06,
+      "min_count": 1024,
+      "reason": "Independent FP64 log probabilities."
+    },
+    {
+      "metric": "max",
+      "group": "causal",
+      "op": "<=",
+      "limit": 1e-05,
+      "min_count": 4,
+      "reason": "Check later edits and candidate independence."
+    }
+  ]
+}
