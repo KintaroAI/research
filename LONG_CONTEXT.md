@@ -118,6 +118,9 @@ than an end-to-end model speedup.
 * [F178](llm-fundamentals/00178-attention-replay/README.md) exported
   complete attention matrices and a [portable replay tool](ATTENTION_REPLAY.md).
   The previous query found similar blocks but more than doubled output error.
+* [F179](llm-fundamentals/00179-attention-sharing/README.md) kept
+  current query weights while sharing the search for 32 bytes.
+  That passed the offline output test. Sharing 128 failed.
 
 ## Evaluation checklist
 

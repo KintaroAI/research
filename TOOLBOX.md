@@ -1621,8 +1621,6 @@ beat Time by 0.00170 on one start and lost 0.00057 on the other.
 Both remained over 0.05 above Full. Test attention outputs and
 ordinary loss separately. The latter includes error propagation.
 
-[F179] will compare sharing only the selected addresses between successive queries against stale query weights.
-
 [F145] **separate finding a digit from choosing by order.** When two
 remote digits differed, Dense chose the first 582 times and the second
 583 times in 1,344 conflicts. Both Dense pilots missed the 90% gate.
@@ -1661,6 +1659,12 @@ separately from selected entries. A previous query still hit the peak
 remote block 74–75% of the time versus 78% for the current query, but
 more than doubled output error. Later states in the archive came from
 the original model. Confirm language quality in all layers [F175].
+
+[F179] **Keep the current query when sharing a path.** In offline replay
+one search per 32 bytes retained over half the value improvement over
+recency with only 1.44 index probes per byte against 46. Peak block
+hits fell from 73–77% to 58–60%. A 128-byte tile failed. These are
+fixed full histories, with no measured model speedup yet.
 
 ### Local token mixing
 

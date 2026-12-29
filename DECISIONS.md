@@ -1612,3 +1612,10 @@ reproduced full attention on a new CPU-only path. Reuse the
 capture to screen competing selectors. Confirm downstream predictions
 before changing full readers. Recapture if the weights, normalization,
 input history or positional transform change.
+
+## Advance 32-byte route sharing to a whole-model comparison
+
+**29 December 2026.** [F179](llm-fundamentals/00179-attention-sharing/README.md)
+passed the output error threshold at 32 bytes with fresh scores.
+Treat this as a screening result. Drop it if the assembled model
+loses ordinary prediction, recall or speed.

@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-29) · F00178 · NumPy replay verified 8,192 attention rows without loading the model. Reusing a previous query doubled output error. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-29) · F00179 · Sharing selected addresses across 32 bytes preserved most of the offline output gain. Test real prediction and cost. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 
@@ -134,6 +134,9 @@ on training keys. Keep the Time control, per-row uncertainty and full-reader com
 [F178](00178-attention-replay/README.md) separates GPU capture from CPU replay. [Guide](../ATTENTION_REPLAY.md).
 Use the prepared pack, show both row and output error, and recheck promising
 methods through the full reader.
+
+[F179](00179-attention-sharing/README.md) uses the NumPy capture with a stateful selector. Include tile anchors
+and contiguous positions. Verify the full reader before claiming time savings.
 
 ## Build & Test Commands
 

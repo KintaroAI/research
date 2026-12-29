@@ -888,3 +888,10 @@ found similar peak retrieval with a one-step lag, but high
 output error. Reuse only the selected intervals while scoring
 with current queries. Compare aligned tile sizes and test the
 largest viable size through all layers.
+
+## Does amortizing search improve actual throughput at useful quality?
+
+**29 December 2026.** [F179](llm-fundamentals/00179-attention-sharing/README.md)
+cut index probes by a factor of 32. The same keys and summaries
+still contribute to every query. Compare end-to-end prefill with
+identical inputs and an efficient dense control.

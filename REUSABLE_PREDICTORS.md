@@ -12,18 +12,15 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-**[F179](llm-fundamentals/tasks/00167-attention-sharing.md) planned.** Compare 8, 32 and 128
-positions per search, always scoring each byte separately.
+**December 29 · [F179](llm-fundamentals/00179-attention-sharing/README.md) complete.**
+Sharing routes for 32 queries while scoring each separately passed
+the [offline replay](ATTENTION_REPLAY.md) test. Sharing 128 failed.
+[Matrix explorer](/home/user/data/research/llm-fundamentals/exp_00178/001_replay/comparison.html)
+· [Long-context catalog](LONG_CONTEXT.md).
 
-**December 29 · [F178](llm-fundamentals/00178-attention-replay/README.md) complete.**
-[Offline replay guide](ATTENTION_REPLAY.md) · [Matrix explorer](/home/user/data/research/llm-fundamentals/exp_00178/001_replay/comparison.html)
-· [Long-context catalog](LONG_CONTEXT.md). CPU replay recovered native
-answers within 0.000003. Reusing the previous query more than doubled
-head error despite similar peak retrieval.
-
-**Next through 19:08 UTC.** Share only the selection between
-successive queries. Use each fresh query for all weights. Check
-downstream loss and speed. Keep the F173 compact timing control deferred.
+**Next through 19:08 UTC.** Measure shared selection inside the
+complete frozen model, with ordinary text loss and actual time.
+Keep the compact F173 comparison deferred.
 
 [December 28 interactive guide](/home/user/data/research/2026-12-28/morning.html) · [All 90 reports, plans and demos](/home/user/data/research/2026-12-28/reports.html) · [Offline ZIP](/home/user/data/research/2026-12-28.zip)
 
