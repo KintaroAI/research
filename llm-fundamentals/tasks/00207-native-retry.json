@@ -1,0 +1,101 @@
+{
+  "id": "native-retry",
+  "plan": "llm-fundamentals/tasks/00207-native-retry.md",
+  "plan_sha256": "c05631d39da53962377c95518c2b3b173385ccfb92f8224b24f9fc4f9fe430d8",
+  "setup": "Freeze F202 weights and compare an explicit four-query full-prefix read against Key Base, displaced reads and matched Dense at native 8K.",
+  "claim": "Can a native Key reader use four requested exact reads?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "checkpoints",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "F202 reader identity, native weights, counters and verified record."
+    },
+    {
+      "metric": "errors",
+      "group": "same_card",
+      "op": "==",
+      "limit": 0,
+      "min_count": 256,
+      "reason": "Matched Key and Dense paired decisions on 1461."
+    },
+    {
+      "metric": "max",
+      "group": "same_score",
+      "op": "<=",
+      "limit": 1e-05,
+      "min_count": 256,
+      "reason": "Maximum score drift on 1461."
+    },
+    {
+      "metric": "max",
+      "group": "cross_card",
+      "op": "<=",
+      "limit": 2,
+      "min_count": 2,
+      "reason": "At most two different paired decisions per 1462 reader."
+    },
+    {
+      "metric": "max",
+      "group": "cross_score",
+      "op": "<=",
+      "limit": 0.005,
+      "min_count": 2,
+      "reason": "Mean absolute drift in bits per 1462 reader."
+    }
+  ],
+  "control": [
+    {
+      "metric": "min",
+      "group": "dense",
+      "op": ">=",
+      "limit": 80,
+      "min_count": 2,
+      "reason": "Matched 4090 Dense qualifications."
+    },
+    {
+      "metric": "min",
+      "group": "changed",
+      "op": ">=",
+      "limit": 0.001,
+      "min_count": 32,
+      "reason": "Suffix edits change subsequent predictions."
+    },
+    {
+      "metric": "max",
+      "group": "full",
+      "op": "<=",
+      "limit": 0.0001,
+      "min_count": 4,
+      "reason": "Recover a Dense reader loaded with Key weights."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "max",
+      "group": "future",
+      "op": "<=",
+      "limit": 1e-05,
+      "min_count": 32,
+      "reason": "Suffix edits leave earlier logits unchanged."
+    },
+    {
+      "metric": "max",
+      "group": "prefix",
+      "op": "<=",
+      "limit": 0.002,
+      "min_count": 20,
+      "reason": "Direct exact prefix sums at replaced and scored positions."
+    },
+    {
+      "metric": "max",
+      "group": "score",
+      "op": "<=",
+      "limit": 1e-06,
+      "min_count": 32,
+      "reason": "Independent complete-name normalization."
+    }
+  ]
+}

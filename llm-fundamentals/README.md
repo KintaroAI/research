@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-29)** · 219 experiments listed. [F00216](00216-prompt-auto/README.md). The observed initial triggered useful exact reads, but degraded other text.
+**State (2026-12-29)** · 220 experiments listed. [F00216](00216-prompt-auto/README.md). The observed initial triggered useful exact reads, but degraded other text.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -391,6 +391,7 @@ pip install torch numpy
 | [00216-prompt-auto](./00216-prompt-auto/) | Failed ordinary text gate | After an observed capital, three exact reads raised Local from zero to 88 and 93 medium pairs. Ordinary loss rose 0.024 and 0.030 bits per byte. |
 | [00217-prompt-shift](./00217-prompt-shift/) | Planned | Can requested reads recover a name written late in the history? |
 | [00218-summary-detail](./00218-summary-detail/) | Planned | Does the address search need a finer memory? |
+| [00219-native-retry](./00219-native-retry/) | Planned | Can a native Key reader use four requested exact reads? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 
