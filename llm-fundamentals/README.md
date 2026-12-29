@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-29)** · 222 experiments listed. [F00217](00217-prompt-shift/README.md). An explicit read failed after moving both mentions later.
+**State (2026-12-29)** · 222 experiments listed. [F00218](00218-summary-detail/README.md). Smaller messages improved address choice but missed most useful entries.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -390,7 +390,7 @@ pip install torch numpy
 | [00215-remote-votes](./00215-remote-votes/) | Missed second start | Eight count-weighted averages restored 92.92% and 89.42% of the text loss gap. Medium names survived, but just one far pair per start did. |
 | [00216-prompt-auto](./00216-prompt-auto/) | Failed ordinary text gate | After an observed capital, three exact reads raised Local from zero to 88 and 93 medium pairs. Ordinary loss rose 0.024 and 0.030 bits per byte. |
 | [00217-prompt-shift](./00217-prompt-shift/) | Failed after the shift | With the same gaps after 6,144 extra bytes, Local Ask fell from 97 and 99 medium pairs to 11 and 23. Search alone kept 119 and 118. |
-| [00218-summary-detail](./00218-summary-detail/) | Planned | Does the address search need a finer memory? |
+| [00218-summary-detail](./00218-summary-detail/) | Useful index, weak retrieval | Decoding the eight children to pick four states raised strict recall from 16 to 26. A raw scan also got 26. Knowing the address gave 92. |
 | [00219-native-retry](./00219-native-retry/) | Planned | Can a native Key reader use four requested exact reads? |
 | [00220-fold-votes](./00220-fold-votes/) | Planned | Can age alone allocate enough detail? |
 | [00221-name-place](./00221-name-place/) | Planned | Do positions or preceding stories change recall? |

@@ -12,21 +12,15 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-[V489](visual-motor-agent/00489-cursor-index/README.md) kept every patch with sparse lookup. Continue the native language tests below.
-
-**[F221](llm-fundamentals/tasks/00209-name-place.md) planned.** Separate position from preceding context in F202 recall.
-
-**[F220](llm-fundamentals/tasks/00208-fold-votes.md) planned.** Check whether age alone can allocate older attention at matched slots.
-
 **December 29 · [Five-priority study](TREE_RESEARCH.md) through 00:47 UTC.**
-[F217](llm-fundamentals/00217-prompt-shift/README.md) · With the same gaps after 6,144 extra bytes, Local Ask fell from 97 and 99 medium pairs to 11 and 23. Search alone kept 119 and 118.
+[F218](llm-fundamentals/00218-summary-detail/README.md) · Decoding the eight children to pick four states raised strict recall from 16 to 26. A raw scan also got 26. Knowing the address gave 92.
 
-Continue F202. Run F218 and F219 after the second Key checkpoint, then F214. Separate the position signal from actual history in the shifted probe.
+Check native Key with exact attention on request in F219, age-based averages in F220 and position vectors alone in F221. Continue F202 and start F214 after the 4090 is free.
 
 Open work, including checks in progress
 
-[F202](llm-fundamentals/00202-branch-long/README.md) · [F214](llm-fundamentals/00214-bridge-long/README.md) · [F218](llm-fundamentals/00218-summary-detail/README.md)
-[F219](llm-fundamentals/00219-native-retry/README.md)
+[F202](llm-fundamentals/00202-branch-long/README.md) · [F214](llm-fundamentals/00214-bridge-long/README.md) · [F219](llm-fundamentals/00219-native-retry/README.md)
+[F220](llm-fundamentals/00220-fold-votes/README.md) · [F221](llm-fundamentals/00221-name-place/README.md)
 
 [Earlier search guide](/home/user/data/research/2026-12-29-search/index.html) · [Learned summaries](LEARNED_SUMMARIES.md)
 · [Budgeted attention](ATTENTION_BUDGETS.md) · [Replay](ATTENTION_REPLAY.md)

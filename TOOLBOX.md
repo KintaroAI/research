@@ -1773,7 +1773,11 @@ recovered 97 and 99 medium pairs near the opening but only 11 and
 Dense far recall improved too. Separate position signals from
 the amount and content of preceding context.
 
-[F218] will test whether child messages help locate four useful details beyond the positional prior.
+[F218] **Change the index separately from the answer.** Decoding eight
+child messages to find a four-state address raised strict old-name
+wins to 26/128 from 16 for a root. Transferred addresses gave nine.
+A raw scan gave 26 and a known address 92. Charge the extra decoder
+work and retained index.
 
 [F219] will test requested raw attention on a reader trained with hierarchical key selection.
 

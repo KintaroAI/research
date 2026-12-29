@@ -129,3 +129,5 @@ even if no query visits them. Charge work wherever it occurs.
 * [F217](llm-fundamentals/00217-prompt-shift/README.md) · With the same gaps after 6,144 extra bytes, Local Ask fell from 97 and 99 medium pairs to 11 and 23. Search alone kept 119 and 118.
 
 * [V489](visual-motor-agent/00489-cursor-index/README.md) · All pixels survived. Paired clips used 3,845.5 bytes on average, with 26.8 bytes per random point. Most point reads tied Full. [Viewer](/home/user/data/research/visual-motor-agent/exp_00489/comparison.html).
+
+* [F218](llm-fundamentals/00218-summary-detail/README.md) · Decoding the eight children to pick four states raised strict recall from 16 to 26. A raw scan also got 26. Knowing the address gave 92.

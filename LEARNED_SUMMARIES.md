@@ -335,3 +335,13 @@ increase in the reader's attention. Four selected states restored
 the first page gave 87 versus the query's 40. The first page
 contained 120 of 128 earlier names. Include both position controls
 and a test with a later source. The exact archive remains stored.
+
+### Which level should choose the address?
+
+[F218](llm-fundamentals/00218-summary-detail/README.md) asked
+the eight child messages to select four old states, then rebuilt
+the same root-based answer as F204. This gave 26 strict wins
+versus 16 with the root and nine with transferred addresses.
+A raw scan also gave 26. Extra index storage was 28,032 bytes
+on average. The correct address delivered 92 wins. Test several
+spans against one larger window and an opening-position control.

@@ -1052,3 +1052,8 @@ recovered 16 of 128 pairs with predicted addresses, far below 92 with supplied o
 
 **29 December 2026.** [F216](llm-fundamentals/00216-prompt-auto/README.md)
 spent 704 of 832 requests in the first quarter, none in the last. Track the fraction of targets reached by quarter. Check the effect on later predictions after each burst.
+
+## How many original states must the learned memory reopen?
+
+**29 December 2026.** [F218](llm-fundamentals/00218-summary-detail/README.md)
+found more correct addresses with a finer index. Compare several spans with one contiguous window, a fixed opening read and transferred choices at equal bytes.
