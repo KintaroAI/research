@@ -1,5 +1,20 @@
 [
   {
+    "id": "story-long",
+    "track": "main",
+    "title": "Does the speed crossover survive real training?",
+    "hypothesis": "Compressed attention can trade less than 0.05 bits per byte for speed at 8,192 bytes.",
+    "test": "Pair Cross and Dense on identical 8,192-byte rows. Compare final loss and actual clock snapshots on the 3090.",
+    "prerequisite": "Qualify the long rows, history paths, captured updates and learning rate.",
+    "stop": "End after an unstable pair. Require both starts to qualify the combined decision.",
+    "cost": "3090 after F151, up to four full fits",
+    "evidence": [
+      "F144",
+      "F146",
+      "F148"
+    ]
+  },
+  {
     "id": "selector-rate",
     "track": "integration",
     "title": "Can a smaller selector rate keep all routes?",

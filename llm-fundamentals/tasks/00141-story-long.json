@@ -1,0 +1,117 @@
+{
+  "id": "story-long",
+  "plan": "llm-fundamentals/tasks/00141-story-long.md",
+  "plan_sha256": "3d52dae1d6c71813c63300f7eb57552b65eff6268d2d1aa76f563aac7072e15b",
+  "setup": "Two sequences of 8,192 bytes on the 3090 using the F146 corpus and F149 schedule. Same model shapes, new shuffle over longer rows.",
+  "claim": "Does the longer shape support valid causal learning and speed comparisons?",
+  "input": [
+    {
+      "metric": "split overlap",
+      "group": "documents and target rows",
+      "op": "==",
+      "limit": 0,
+      "min_count": 1088,
+      "reason": "Exact repeats invalidate held performance."
+    },
+    {
+      "metric": "byte errors",
+      "group": "inputs and shifts",
+      "op": "==",
+      "limit": 0,
+      "min_count": 1638400000,
+      "reason": "Check the byte alignment and available targets."
+    },
+    {
+      "metric": "mismatch",
+      "group": "streams and model shapes",
+      "op": "==",
+      "limit": 0,
+      "min_count": 5,
+      "reason": "Identical data and initial models to F149."
+    },
+    {
+      "metric": "row errors",
+      "group": "native contexts",
+      "op": "==",
+      "limit": 0,
+      "min_count": 201088,
+      "reason": "Every native pair must be shifted and complete. Check non-overlap across splits."
+    }
+  ],
+  "control": [
+    {
+      "metric": "accuracy",
+      "group": "oracle",
+      "op": "==",
+      "limit": 1,
+      "min_count": 8388608,
+      "reason": "Correct byte logits survive scoring."
+    },
+    {
+      "metric": "accuracy",
+      "group": "rotated",
+      "op": "==",
+      "limit": 0,
+      "min_count": 8388608,
+      "reason": "The score must detect a wrong byte."
+    },
+    {
+      "metric": "bits",
+      "group": "bigram",
+      "op": "<",
+      "limit": 5,
+      "min_count": 8388608,
+      "reason": "Check learnable data."
+    },
+    {
+      "metric": "error",
+      "group": "eight uniform bits",
+      "op": "<=",
+      "limit": 1e-05,
+      "min_count": 8388608,
+      "reason": "Validate log base and denominator."
+    },
+    {
+      "metric": "mismatch",
+      "group": "rates",
+      "op": "==",
+      "limit": 0,
+      "min_count": 100000,
+      "reason": "Same qualified schedule, including both short controls."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "future edit",
+      "group": "causal",
+      "op": "<=",
+      "limit": 1e-05,
+      "min_count": 10,
+      "reason": "No access to targets through later bytes."
+    },
+    {
+      "metric": "relative",
+      "group": "displacement",
+      "op": "<=",
+      "limit": 0.02,
+      "min_count": 2,
+      "reason": "Validate graph vs eager at actual learning rates."
+    },
+    {
+      "metric": "errors",
+      "group": "optimizer and data",
+      "op": "==",
+      "limit": 0,
+      "min_count": 16,
+      "reason": "Verify matched updates and inputs."
+    },
+    {
+      "metric": "error",
+      "group": "direct attention",
+      "op": "<=",
+      "limit": 1e-08,
+      "min_count": 10,
+      "reason": "Native length FP64 output must agree at block edges and last positions."
+    }
+  ]
+}

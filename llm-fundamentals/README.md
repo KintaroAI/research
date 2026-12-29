@@ -325,6 +325,7 @@ pip install torch numpy
 | [00150-thin-cue](./00150-thin-cue/) | Running | Match 2,400 single-cue updates with a 128-to-16-to-one curriculum. |
 | [00151-qk-scale](./00151-qk-scale/) | Planned | Compare Dense and Cross at the high rate with and without head-wise query and key normalization. |
 | [00152-story-name](./00152-story-name/) | Planned | Swap a single name in a held story and measure the response at the next mention, split by distance. |
+| [00153-story-long](./00153-story-long/) | Planned | Compare the learning and speed of Dense and Cross on native 8,192-byte rows. |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 

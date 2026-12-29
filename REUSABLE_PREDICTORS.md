@@ -37,7 +37,8 @@ using `/tmp/loglm-4aJuAh/start149`. Audit all saved fits before
 100% with 16 repeats. The first Dense replication missed single digits.
 [F150](llm-fundamentals/00150-thin-cue/README.md) compares direct practice and thinning.
 [F151](llm-fundamentals/00151-qk-scale/README.md) will test normalization
-after F150. Keep the closed exam sealed.
+after F150. Then use the 3090 for [F153](llm-fundamentals/tasks/00141-story-long.md),
+a native 8,192-byte comparison. Keep the closed exam sealed.
 
 **Image result.** [C116](column/00116-recursive-reuse/README.md)
 combined two frozen visual comparisons. Both starts solved all held
