@@ -12,44 +12,20 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-**[F200](llm-fundamentals/tasks/00188-summary-history.md) planned.** Isolate
-the earlier stored name from the influence of exact recent states.
+**December 29 · [Five-priority study](TREE_RESEARCH.md) through 00:47 UTC.**
+[F195](llm-fundamentals/00195-tree-recall/README.md) · 8K Tree kept 13 and 3 of 128 changed names at 256–511 bytes. Dense kept 95 and 98. Erased Tree gave 14 and 3.
 
-**[F199](llm-fundamentals/tasks/00187-branch-replay.md) in preparation.** Check
-the hierarchical operator and time full updates on the 4090.
+Next verify deterministic updates in [F199](llm-fundamentals/tasks/00187-branch-replay.md) and train a matched pilot. Preserve the new budget rule in [the study](TREE_RESEARCH.md#separate-foreground-reads-and-background-maintenance).
 
-[Cursor test](visual-motor-agent/tasks/00501-cursor-memory.md) planned alongside the text studies.
+Open work, including checks in progress
 
-**[F198](llm-fundamentals/tasks/00186-summary-recursive.md) planned.** Test
-two-level summary compression with the original upper attention.
+[F196](llm-fundamentals/00196-branch-cost/README.md) · [F197](llm-fundamentals/00197-summary-readout/README.md) · [F198](llm-fundamentals/00198-summary-recursive/README.md)
+[F199](llm-fundamentals/00199-branch-replay/README.md) · [F200](llm-fundamentals/00200-summary-history/README.md) · [V486](visual-motor-agent/00486-cursor-memory/README.md)
 
-**[F197](llm-fundamentals/tasks/00185-summary-readout.md) planned.** Diagnose
-cross-word errors through raw and reconstructed states.
-
-**[F196](llm-fundamentals/tasks/00184-branch-cost.md) in preparation.** Check
-the hierarchical operator and time full updates on the 4090.
-
-**[Five priorities](TREE_RESEARCH.md) active through 00:47 UTC.** Start with
-[F195](llm-fundamentals/tasks/00183-tree-recall.md) on paired recall.
-Keep F194 diagnosis alongside learned memory. Previous handoff below.
-
-**December 29 · Two-hour context study complete.** [Interactive guide](/home/user/data/research/2026-12-29-search/index.html)
-· [Methods](LONG_CONTEXT.md) · [Offline replay](ATTENTION_REPLAY.md)
-· [Budget](ATTENTION_BUDGETS.md) · [Memory as language](LEARNED_SUMMARIES.md).
-No active runs. [F188](llm-fundamentals/00188-search-exception/README.md)
-kept exceptional keys beside means. [F189](llm-fundamentals/00189-search-transfer/README.md)
-improved over matched summaries on all 32 passages but full attention
-remained better and faster. [F192](llm-fundamentals/00192-latent-bits/README.md)
-kept 86.51% of unseen groups exact with 128-byte messages.
-[F194](llm-fundamentals/00194-latent-pair/README.md) stopped before
-word edits. Unmodified new dog. survived only 163/1024 contexts.
-
-**Next.** Reuse [the direct audit](llm-fundamentals/dev/audit_latent_pair.py)
-on the same six phrases. Fit matched byte readouts on raw layer-two
-states and F190 reconstructions. Compare errors at positions 3 and
-5 with the F191 recipient before attempting composition. Separately,
-time a fused exceptional-key reader against full attention. F173
-channel timing is deferred. Keep the closed exam sealed.
+[Earlier search guide](/home/user/data/research/2026-12-29-search/index.html) · [Learned summaries](LEARNED_SUMMARIES.md)
+· [Budgeted attention](ATTENTION_BUDGETS.md) · [Replay](ATTENTION_REPLAY.md)
+· [Previous result on ordinary text](llm-fundamentals/00189-search-transfer/README.md).
+Keep the closed exam sealed.
 
 [December 28 interactive guide](/home/user/data/research/2026-12-28/morning.html) · [All 90 reports, plans and demos](/home/user/data/research/2026-12-28/reports.html) · [Offline ZIP](/home/user/data/research/2026-12-28.zip)
 

@@ -1000,3 +1000,8 @@ pairings, leaving the original failure visible.
 returned ned wog. for new dog. 295 times. Use identical prefixes,
 matched direct and reconstructed state probes and per-slot errors
 to isolate loss in the source, compressor or supervised reader.
+
+## Can a preserved key make an 8K Tree follow names?
+
+**29 December 2026.** [F195](llm-fundamentals/00195-tree-recall/README.md)
+saw no paired advantage from means alone. Train matched time, random and key-based alternatives and erase the summaries.

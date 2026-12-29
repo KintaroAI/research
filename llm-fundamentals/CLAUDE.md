@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-29) · F00194 · Paired words exposed repeatable letter confusions. Isolate the source of errors before editing. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-29) · F00195 · 8K Tree followed 13 and 3 medium pairs versus Dense 95 and 98. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 
@@ -182,6 +182,8 @@ preflight for the original four phrases.
 
 [F194](00194-latent-pair/README.md) checks a second adjective in the F193 driver. Run make audit to
 count direct errors for both sets of phrases. Stop before report edits.
+
+[F195](00195-tree-recall/README.md) checks F158 pairs with the original 8K slot count. Preserve that capacity in later probes.
 
 ## Build & Test Commands
 

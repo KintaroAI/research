@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-29)** · 201 experiments listed. [F00194](00194-latent-pair/README.md). Paired words exposed repeatable letter confusions. Isolate the source of errors before editing.
+**State (2026-12-29)** · 201 experiments listed. [F00195](00195-tree-recall/README.md). 8K Tree followed 13 and 3 medium pairs versus Dense 95 and 98.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -367,7 +367,7 @@ pip install torch numpy
 | [00192-latent-bits](./00192-latent-bits/) | Passed | Four-bit messages kept 86.51% of unseen groups intact and 4.86% relative state error. Two-bit recovery dropped to 42.22%. |
 | [00193-latent-edits](./00193-latent-edits/) | Blocked | Unedited big cat. survived only 252/1024 contexts. Three other phrases exceeded 96%. No edit scored. |
 | [00194-latent-pair](./00194-latent-pair/) | Blocked | The direct reader kept 947/1024 new cat. but 163/1024 new dog. Both word-edit studies stopped before report edits. |
-| [00195-tree-recall](./00195-tree-recall/) | Planned | Does the original 8K Tree remember a changed name? |
+| [00195-tree-recall](./00195-tree-recall/) | Negative | 8K Tree kept 13 and 3 of 128 changed names at 256–511 bytes. Dense kept 95 and 98. Erased Tree gave 14 and 3. |
 | [00196-branch-cost](./00196-branch-cost/) | Planned | Is a second attention entry affordable? |
 | [00197-summary-readout](./00197-summary-readout/) | Planned | Where does the reader confuse letters across a space? |
 | [00198-summary-recursive](./00198-summary-recursive/) | Planned | Can one learned root retain eight ordered messages? |

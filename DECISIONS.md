@@ -1721,3 +1721,8 @@ pair. Declare a replacement and validate it independently of report scores.
 found the replacement failed on the other noun. Stop substituting
 phrases. Compare direct source, restored states and message decoders
 before evaluating arithmetic on the message.
+
+## Use the medium gap for paired memory
+
+**29 December 2026.** [F195](llm-fundamentals/00195-tree-recall/README.md)
+found a working Dense control at 256–511 bytes. Keep 640+ descriptive until a stronger full reader qualifies.

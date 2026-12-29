@@ -1693,7 +1693,10 @@ The unedited code for new dog. produced ned wog. 295 times in
 1,024 contexts. Direct new cat. reached 92.48%. Keep these cases
 to isolate the source, encoder and reader before testing edits.
 
-[F195] will test 8K models on both possible names at the next mention.
+[F195] **Use a counterfactual name at native capacity.**
+8K Tree got 13 and 3 pairs versus Dense 95 and 98 at 256–511
+bytes. Zeroing remote entries gave 14 and 3. The stories are short
+and reused. Extending trained context did not fix the failure.
 
 [F196] will time and verify one hierarchical exception per old interval plus its remaining mean.
 

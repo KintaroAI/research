@@ -69,3 +69,7 @@ cost of draining the queue. Compare immediate maintenance, delayed
 work with equal total budget and no maintenance. Include a trace
 with too little idle time. Keeping all raw entries costs space
 even if no query visits them. Charge work wherever it occurs.
+
+## Results as verified
+
+* [F195](llm-fundamentals/00195-tree-recall/README.md) · 8K Tree kept 13 and 3 of 128 changed names at 256–511 bytes. Dense kept 95 and 98. Erased Tree gave 14 and 3.
