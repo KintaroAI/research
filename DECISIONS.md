@@ -1647,3 +1647,10 @@ test, especially for [rare visual changes](LONG_CONTEXT.md#still-scenes-and-rare
 did not justify adaptive splitting of a fixed budget across
 four heads. Keep varying the total effort by question open as
 a [different decision](ATTENTION_BUDGETS.md).
+
+## Require a competent dense reader on swapped remote records
+
+**29 December 2026.** [F184](llm-fundamentals/00184-search-bind/README.md)
+failed before any sparse intervention. Changing the question
+rarely changed the predicted answer. Check local binding before
+blaming remote access.

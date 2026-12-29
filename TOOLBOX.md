@@ -1632,7 +1632,11 @@ Full even after a 16-fold improvement over the unshared reader.
 1.97 times Full at 8K and added 0.067 bits/byte. Time32 missed
 both gates. Check memory and cached decoding separately.
 
-[F184] will establish full-attention competence on swapped two-record questions before sparse intervention.
+[F184] **Check the association with swapped values.** Swap the labels
+of two distant records and ask both questions. Full recovered a
+present digit on 368/384 and 384/384 inputs. It never answered
+both questions correctly on one assignment. Require a competent
+dense control before testing a change in access.
 
 [F145] **separate finding a digit from choosing by order.** When two
 remote digits differed, Dense chose the first 582 times and the second

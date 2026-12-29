@@ -12,18 +12,15 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-**[F184](llm-fundamentals/tasks/00172-search-bind.md) planned.** Establish whether the
-full reader answers swapped distant records before testing budgeted search.
+**December 29 · [F184](llm-fundamentals/00184-search-bind/README.md) complete.**
+The full reader recovered a present value but neither start answered
+both questions on one assignment. Sparse substitution is blocked on
+this control. [Budget and video proposals](ATTENTION_BUDGETS.md) ·
+[Progressive reads](ATTENTION_REPLAY.md#increase-a-querys-budget).
 
-**December 29 · [F183](llm-fundamentals/00183-attention-allocate/README.md) complete.**
-Reallocating a fixed budget across heads gave little gain.
-[Budget and video memory proposals](ATTENTION_BUDGETS.md) ·
-[Explore F182](/home/user/data/research/llm-fundamentals/exp_00182/001_budget/comparison.html) ·
-[Replay](ATTENTION_REPLAY.md) · [Speed](llm-fundamentals/00181-search-speed/README.md).
-
-**Next through 19:08 UTC.** Check whether the tree preserves a
-necessary remote binding. Verify dense competence before testing
-the effect of replacing attention. Keep F173 compact timing separate.
+**Next through 19:08 UTC.** Try fixed adjacent-token context with a
+two-byte delay control. Only test sparse retrieval after qualifying
+dense recall. Keep F173 compact channel timing separate.
 
 [December 28 interactive guide](/home/user/data/research/2026-12-28/morning.html) · [All 90 reports, plans and demos](/home/user/data/research/2026-12-28/reports.html) · [Offline ZIP](/home/user/data/research/2026-12-28.zip)
 

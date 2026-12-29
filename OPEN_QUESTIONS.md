@@ -923,3 +923,10 @@ and the best fixed allocation on a separate passage.
 measured a head-output proxy. Establish a full reader that can
 answer paired questions about two remote records, then test whether
 the search finds the requested value and whether the reader uses it.
+
+## Does local order unlock long-range association?
+
+**29 December 2026.** [F184](llm-fundamentals/00184-search-bind/README.md)
+showed that a reader can use a distant digit without recovering
+which letter preceded it. Give each input a fixed previous-byte
+contribution and compare a delay of two.

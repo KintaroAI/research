@@ -178,6 +178,9 @@ resembles the event. This remains a proposal for video.
 * [F183](llm-fundamentals/00183-attention-allocate/README.md)
   allocated a fixed total across four heads. Early signals gave
   only small gains. [Open design questions](ATTENTION_BUDGETS.md).
+* [F184](llm-fundamentals/00184-search-bind/README.md) found that
+  even Full can select a digit present in the text almost always
+  without binding it to its letter. Require both counterfactuals.
 
 ## Evaluation checklist
 
