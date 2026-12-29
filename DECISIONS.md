@@ -1316,3 +1316,10 @@ swap requests on identical images before freezing a selector for reuse.
 **29 December 2026.** The weak [F147](llm-fundamentals/00147-typed-cue/README.md)
 16-copy reader was improving near the endpoint. Test matched additional
 practice and a cue curriculum before changing memory architecture.
+
+## Keep the full choice set during visual practice
+
+**29 December 2026.** [C115](column/00115-all-endpoints/README.md)
+restored every missing address on the weaker start with matched
+candidate costs. Reuse this selector for the third reader. Reconsider
+if candidate costs grow too large or new visual families fail.

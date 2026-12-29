@@ -1327,7 +1327,13 @@ to sides but only 75% when all pairs were available. The same failure
 appeared with a linear sender. **Test a claimed address with all routes
 available.** [Toggle the choice set](/home/user/data/research/column/exp_00114/001_cue_endpoints/comparison.html).
 
-[C115] is testing all candidate routes during practice.
+[C115] let all six pairs compete while still asking only about sides.
+The two matched rules both evaluated all six. Only All included all
+six in the loss. It recovered the missing 240 addresses and all 5,760
+previously missed answers on 11402. Both starts got 23,040/23,040 on
+fresh scenes. Exchanged cues gave half. More early errors preceded
+the improvement. The list of candidates and groups was supplied, and
+the linear sender passed too. [Inspect the choices](/home/user/data/research/column/exp_00115/001_all_endpoints/comparison.html).
 
 [Back to the problem list](#find-a-tool)
 
@@ -1383,6 +1389,8 @@ remote digits differed, Dense chose the first 582 times and the second
 583 times in 1,344 conflicts. Both Dense pilots missed the 90% gate.
 The study stopped before testing pooling. Qualify clean and decoy
 tasks separately. [Inspect the two-digit failures](/home/user/data/research/llm-fundamentals/exp_00145/001_rare_cue/comparison.html).
+
+[F150] will compare direct practice with gradual thinning on one digit.
 
 [F147] shortened the cue. At 128 copies Cross and the exact reader
 with matched groups both solved every case. At 16 copies Cross got
@@ -3355,7 +3363,7 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-29 the toolbox links all **783 numbered reports**. The 238 recent records include replications,
+As of 2026-12-29 the toolbox links all **784 numbered reports**. The 239 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
@@ -3363,7 +3371,7 @@ used open tests and left the closed exam sealed.
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
 | Columns | 115 | [C17]–[C115] | Includes the earlier [C1]–[C16] baselines |
-| LLM fundamentals | 150 | [F22]–[F149] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
+| LLM fundamentals | 151 | [F22]–[F150] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 484 | [V482]–[V485] | Skips 00048 |
 
 A link under *Related* points to a variant, baseline, diagnostic or implementation in the same family. Some earlier
@@ -3673,6 +3681,7 @@ Run `./research check` after editing.
 [F147]: llm-fundamentals/00147-typed-cue/README.md
 [F148]: llm-fundamentals/00148-rate-check/README.md
 [F149]: llm-fundamentals/00149-story-rate/README.md
+[F150]: llm-fundamentals/00150-thin-cue/README.md
 
 [V1]: visual-motor-agent/00001-pixel-agent-and-babbling/README.md
 [V2]: visual-motor-agent/00002-acting-without-reward/README.md

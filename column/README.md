@@ -1,6 +1,6 @@
 # column
 
-**Current · 2026-12-29** · [c/00115](00115-all-endpoints/README.md) · Planned. Admit all visual pairings to the training likelihood while keeping the same side requests.
+**Current · 2026-12-29** · [c/00115](00115-all-endpoints/README.md) · Complete. Offering all candidate routes during practice repaired C114’s failing start. Both starts got all 23,040 requests right on each split.
 Self-organizing competitive categorization cell — a cortical minicolumn model.
 
 ## What
@@ -357,7 +357,7 @@ Pure CPU, PyTorch. ~5,000 steps/s for instantaneous and streaming.
 | [00112](00112-recent-history/README.md) | How much raw history must survive a delayed request? | Complete · Adaptive questions needed 21 initial or 22 recent records to recover 90% of the full benefit in all three groups. Fixed questions needed 30 either way. |
 | [00113](00113-patch-logic/README.md) | Can tiny attention cells pass a visual distinction to another plane? | Complete · At 768 updates, both starts with contrast, random or linear senders got all 7,680 held side decisions and 3,840 diagonal decisions right. Contrast got all sides by 64. Replacing the second marker gave 50%. |
 | [00114](00114-cue-endpoints/README.md) | Can a visual request teach a tiny cell which patches to compare? | Complete · At 512 updates one start got all 23,040 comparisons right. The second scored 75% on sides and diagonals and ignored diagonal exchanges. Restoring the side restriction recovered all side answers. Both senders agreed. |
-| [00115](00115-all-endpoints/README.md) | Will competing with every route repair a hidden visual address error? | Planned · Include diagonal candidates while retaining the four side questions. |
+| [00115](00115-all-endpoints/README.md) | Will competing with every route repair a hidden visual address error? | Complete · At 512, both starts solved all requests on original and fresh scenes with both senders. On 11402, All lifted side and diagonal accuracy from 75% to 100%. Practice mistakes rose from 4,256 to 9,344. |
 
 ## Repository structure
 

@@ -8,7 +8,7 @@ F = language, S = sorting, C = columns, V = visual motor. Each finding holds in 
 
 - **Sorting signals** Try delayed activity when associations flip (C65). Check for fallback gains on hidden targets (S33).
 - **Clustering and local competition** Penalize frequent winners. Measure task performance separately from turnover (S27).
-- **Learning with neighboring cells** Break a wire. Even a linear sender solved visual XOR with supplied routes (C113).
+- **Learning with neighboring cells** Train with all candidate routes. Restricting choices hid address errors (C115).
 - **Transformer fundamentals** Time full updates. Graphs narrowed the gap at 2k. Cross won at 8k (F144).
 - **Predicting text with limited memory** Separate shared from unseen endings. More experts hurt retention on overlapping endings (F62).
 - **Memory and generalization tests** Check decision timing. Generated exams caught severe damage at 512 but missed all four useful i/o backups at 32 (F94 F98).

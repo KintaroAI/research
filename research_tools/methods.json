@@ -1642,13 +1642,14 @@
       "latent plane",
       "cue-directed visual routing"
     ],
-    "inputs": "40 × 40 noisy images, four striped markers, 16 × 16 patches at stride eight, two supplied groups per comparison and end-to-end side feedback. C114 adds two cue tiles and freezes the underlying reader.",
+    "inputs": "40 × 40 noisy images, four striped markers, 16 × 16 patches at stride eight, two supplied groups per comparison and end-to-end side feedback. C114 adds two cue tiles and freezes the underlying reader. C115 keeps the given groups and scores every candidate.",
     "outputs": "A 4 × 4 × 3 plane, side and diagonal logits, whole-image accuracy and incorrect-connection controls.",
-    "evidence": "C113 used 920 shared parameters and learned every held comparison on two starts. At 64 updates, contrast-initialized attention was perfect while random attention was at chance. C114 froze both cells and trained a 474-parameter address reader on visual requests. One start got every held comparison.",
+    "evidence": "C113 used 920 shared parameters and learned every held comparison on two starts. At 64 updates, contrast-initialized attention was perfect while random attention was at chance. C114 froze both cells and trained a 474-parameter address reader on visual requests. One start got every held comparison. C115 let all candidate pairs compete during practice on side labels. Both starts recovered all 480 addresses and 23,040 answers per split.",
     "limits": "C113 supplies endpoints. C114 supplies the candidate list and trains on all side comparisons. Both reuse all assignments and test only XOR.",
     "negative": {
       "C113": "A linear sender also passed at 768 updates. Neither attention nor overlap was established as necessary. Replacing a missing operand gave exactly half.",
-      "C114": "The other start solved all side requests with the restricted list but only 75% with all choices. Diagonal exchanges changed zero of 3,840 required answers."
+      "C114": "The other start solved all side requests with the restricted list but only 75% with all choices. Diagonal exchanges changed zero of 3,840 required answers.",
+      "C115": "Masking diagonal routes left 240 wrong addresses in one start. All made more practice mistakes and required the supplied candidate list. A linear sender also passed."
     },
     "code": [
       "column/dev/patch_logic.py:patches",
@@ -1660,12 +1661,15 @@
       "column/dev/patch_logic_view.py",
       "column/dev/cue_endpoints.py:CueReader",
       "column/dev/cue_endpoints.py:marginal_loss",
-      "column/dev/check_cue_endpoints.py"
+      "column/dev/check_cue_endpoints.py",
+      "column/dev/all_endpoints.py:nll",
+      "column/dev/all_endpoints.py:decide",
+      "column/dev/check_all_endpoints.py"
     ],
     "related": {
       "composing-learned-binary-messages": "Check how far supplied routes can be replaced by learned use of earlier messages."
     },
-    "next": "Include all candidate routes during practice without providing diagonal requests. Check the individual addresses as well as the answer."
+    "next": "Freeze the selector and hand two independent board comparisons to a third reader. Withhold pairings and break one connection."
   },
   "causal-block-summaries-and-crossed-channels": {
     "aliases": [

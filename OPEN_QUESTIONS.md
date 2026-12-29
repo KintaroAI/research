@@ -610,6 +610,10 @@ exposed a 25-point drop on held side questions by admitting diagonal
 routes. Can competing against all routes without seeing any diagonal
 requests correct the individual addresses?
 
+**Updated 29 December.** [C115](column/00115-all-endpoints/README.md)
+fixed the shortcut in both the archived and fresh scenes. Can a third
+reader combine two frozen comparisons for new pairs of questions?
+
 ## Does the rare detail need a curriculum?
 
 **29 December 2026.** [F147](llm-fundamentals/00147-typed-cue/README.md)

@@ -1,6 +1,6 @@
 # Column
 
-Latest check (2026-12-29) · c/00114 · Complete. One start learned every visual address. On the other, allowing diagonal routes dropped held side accuracy from 100% to 75%.
+Latest check (2026-12-29) · c/00115 · Complete. Both starts recovered every address on original and fresh scenes after including diagonal predictions in practice with only side questions.
 Self-organizing competitive categorization cell — a cortical minicolumn model.
 
 ## Repository Structure
@@ -33,6 +33,9 @@ setup and lab admission. The static shape task supplies the grouping.
 [C114](00114-cue-endpoints/README.md) pins four final C113 networks. Its
 cue reader learns from comparison labels. Check addresses and the full
 choice set separately. Restricting the choices can hide wrong scores.
+[C115](00115-all-endpoints/README.md) tests all routes. It pins C113 and
+C114. Use the All snapshots under `exp_00115/001_all_endpoints/All` for
+full routing. Its reported gain concerns two starts with four corners.
 
 ## Conventions
 

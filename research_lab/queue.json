@@ -15,17 +15,19 @@
     ]
   },
   {
-    "id": "all-endpoints",
-    "track": "exploration",
-    "title": "Expose all routes when learning visual addresses",
-    "hypothesis": "The restricted training list hides an address error that full competition can expose.",
-    "test": "Keep the same side requests and weights at initialization. Include all candidate routes in the training denominator. Recheck individual addresses and cue changes.",
-    "prerequisite": "Preserve both C113 readers and qualify held side and diagonal requests with a known route.",
-    "stop": "Reject a routing claim if the same cue swaps still fail or endpoint addresses do not transfer.",
-    "cost": "3090, two starts",
+    "id": "recursive-reuse",
+    "track": "integration",
+    "cost": "two cue-directed boards and a small third reader",
+    "title": "Reuse a learned combination as a building block",
+    "hypothesis": "A frozen reader made from two detectors can itself be reused by another reader on unseen combinations.",
+    "test": "Freeze C115 and withhold new pairs of requests. Compare a new reader on frozen results, broken wiring and relearning. Score address changes as well as answers.",
+    "prerequisite": "Test each frozen component and an oracle route. Report representable cases and all cases separately.",
+    "stop": "A short-budget advantage must beat both shuffling and relearning at matched cost. Do not claim zero-shot reuse after feedback.",
     "evidence": [
-      "C114",
-      "C113"
+      "C115",
+      "C109",
+      "C107",
+      "C112"
     ]
   },
   {
@@ -114,21 +116,6 @@
       "C112",
       "C111",
       "C110"
-    ]
-  },
-  {
-    "id": "recursive-reuse",
-    "track": "integration",
-    "cost": "small CPU enumeration",
-    "title": "Reuse a learned combination as a building block",
-    "hypothesis": "A frozen reader made from two detectors can itself be reused by another reader on unseen combinations.",
-    "test": "Hold out second-level pairings. Compare learned wiring, shuffled wiring and relearning at 16, 32 and 64 answers. Score before learning as well as after.",
-    "prerequisite": "Test each frozen component and an oracle route. Report representable cases and all cases separately.",
-    "stop": "A short-budget advantage must beat both shuffling and relearning at matched cost. Do not claim zero-shot reuse after feedback.",
-    "evidence": [
-      "C109",
-      "C107",
-      "C112"
     ]
   },
   {

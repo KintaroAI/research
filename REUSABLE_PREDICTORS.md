@@ -35,11 +35,11 @@ Follow with reuse of a frozen visual comparison on a third plane. Use
 the open probes only. Check the lab ledgers before resuming.
 Local F146 scratch is `/tmp/loglm-4aJuAh/001_stories`. Use `./lab status stories146` and `systemctl --user status stories146`. The Dense run resumed at 25k after the shell received SIGTERM. See `main146.log` beside the scratch folder.
 
-**Image result.** [C114](column/00114-cue-endpoints/README.md)
-learned all addresses on one start. On the other, allowing all routes
-cut held side results from 100% to 75%. Next include all candidates
-during practice, keeping the diagonal requests unseen. [Try the failed
-request](/home/user/data/research/column/exp_00114/001_cue_endpoints/comparison.html).
+**Image result.** [C115](column/00115-all-endpoints/README.md)
+let all six routes compete with feedback only on side questions.
+Both starts passed 480/480 addresses and 23,040/23,040 answers per
+held split. [Inspect the routes](/home/user/data/research/column/exp_00115/001_all_endpoints/comparison.html).
+Next, freeze the two-board answers and train a third cell to combine them.
 
 **Earlier access work.** [F142](llm-fundamentals/00142-reentry/README.md)
 passed both seeds on archived predictions with a 90/10 reentry.
