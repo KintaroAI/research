@@ -1405,6 +1405,10 @@ versus 2.3852 dense [F9]. Mask density alone tells us little about runtime. *Rel
 
 ### Causal block summaries and crossed channels
 
+[Long-context catalog](LONG_CONTEXT.md) groups methods by bottleneck
+and compares published hierarchical search with this repository’s
+pooled history. Count the cost of finding a block as well as reading it.
+
 [F143] packs QKV, output and feedforward weights into 128-wide groups.
 Alternate AB/CD with AC/BD. Read the recent blocks exactly and use one
 pooled key and value for each exponentially wider band of older blocks.

@@ -1705,7 +1705,10 @@
       "channel shuffle",
       "hierarchical key value memory",
       "n log n text",
-      "cuda graph training"
+      "cuda graph training",
+      "long context",
+      "searchable hierarchical memory",
+      "tree search attention"
     ],
     "inputs": "A fixed byte context divisible by 128, projected keys and values, four layers at width 256. Each layer reads the previous full block and the causal part of the current block. Use half-open disjoint ranges for more distant history.",
     "outputs": "Next-byte logits, group and attention costs, peak memory and full update time. A streaming cache keeps two detailed blocks and cumulative means.",
@@ -1839,6 +1842,6 @@
       "banded-feedforward-weights": "Distinguish an actual smaller matrix multiplication from a masked dense layer.",
       "multiscale-local-attention": "Keep nearby exact data and summarize what is further away."
     },
-    "next": "Give Dense 768 the two F173 time budgets before choosing a default. Allow more than 100k steps. Check earlier-name use and fresh spellings with the same training draws."
+    "next": "Measure query-dependent access to exact past blocks. See LONG_CONTEXT.md. Keep the F173 compact Dense time control separate."
   }
 }

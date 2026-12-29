@@ -12,6 +12,12 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+**December 29 · Searchable hierarchical memory in progress through
+19:08 UTC.** Start with the [long-context catalog](LONG_CONTEXT.md).
+Measure whether a query can select the right distant block while
+keeping recent tokens exact. Balance locations and test ordinary loss.
+The Dense 768 follow-up is deferred during this study.
+
 **December 29 · [F173](llm-fundamentals/00173-channel-clock/README.md) complete.**
 The 20k ranking reversed when all three width-2,048 models had about
 743 training seconds on the 4090. Cycle averaged 16.70% next-byte

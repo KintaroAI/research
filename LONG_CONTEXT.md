@@ -1,0 +1,112 @@
+# Long context and searchable memory
+
+**29 December 2026** · [Research handoff](REUSABLE_PREDICTORS.md#where-to-resume) · [Our text experiments](TOOLBOX.md#causal-block-summaries-and-crossed-channels)
+
+**The important distinction is between accepting a long prompt and using its details.**
+At a million tokens, a full causal layer has 500,000,500,000 allowed
+query–key pairs per head. A system can reduce memory traffic, change
+which pairs it evaluates, compress history or look information up.
+Each choice needs a different test. For example, the published
+[GPT-5.4 MRCR v2 eight-needle results](https://openai.com/index/introducing-gpt-5-4/)
+fall from 97.3% at 4–8K to 36.6% at 512K–1M. That is one retrieval
+test. It does not reveal the underlying implementation.
+
+## What the cost depends on
+
+Use T for sequence length, D for model width, B for a block size,
+W for the local window and K for a fixed number of selected blocks.
+Hold width, head count and depth fixed when varying T.
+
+* **Within each token** the Q, K and V projections, output map and
+  feedforward layers usually cost O(T D²) together for fixed expansion.
+  The [Butterfly and Cycle comparison](llm-fundamentals/00173-channel-clock/README.md)
+  changed this part. Both still allowed every causal token pair.
+* **Across tokens** full attention compares each query with all earlier
+  keys and combines the corresponding values. Training or processing a
+  fresh prompt takes O(T² D) attention arithmetic. Generating one new
+  token with a populated KV cache takes O(T D) attention arithmetic.
+  Retained keys and values grow linearly in T.
+* **Finding what to read** costs work too. At fixed B, ranking all T/B
+  blocks for every query still takes quadratic work over a prompt.
+  Count index construction, updates, search, exact reads and any dense
+  teacher separately. Peak memory, wall time and useful recall need
+  measurements even when the arithmetic is favorable.
+
+## Methods by bottleneck
+
+These are published designs. The local evidence below uses small
+byte models. A byte here is a different unit from a production tokenizer's token.
+
+| Need | Mechanism and example | What remains expensive or uncertain |
+|---|---|---|
+| Execute full attention efficiently | [FlashAttention](https://arxiv.org/abs/2205.14135) tiles exact attention without storing the whole score matrix. [Ring Attention](https://arxiv.org/abs/2310.01889) circulates blocks across devices. [Large World Model](https://arxiv.org/abs/2402.08268) progressively trains up to a million positions. | Full pair work, hardware and communication. Useful dense control. |
+| Extend positions | [YaRN](https://arxiv.org/abs/2309.00071) rescales rotary frequencies. [Qwen2.5-1M](https://arxiv.org/html/2501.15383v1) trains up to 256K and uses Dual Chunk Attention to extend positional reach, along with sparse inference and chunked prompt processing. | Position handling by itself leaves pair counts unchanged. Check transfer to longer distances. |
+| Store fewer KV bytes | [GQA](https://arxiv.org/abs/2305.13245) shares KV heads, [MLA](https://arxiv.org/abs/2405.04434) caches low-rank representations and [KIVI](https://arxiv.org/abs/2402.02750) quantizes the cache. | Less storage or bandwidth per position. An exhaustive lookup still grows with T. |
+| Give nearby text priority | [Longformer](https://arxiv.org/abs/2004.05150) mixes sliding windows with selected global positions. | O(TW) with bounded global positions. A causal implementation must prevent global tokens from carrying future information. |
+| Retain a compressed past | [Infini-attention](https://arxiv.org/abs/2404.07143) combines local attention and a recurrent associative memory. [MiniMax-01](https://arxiv.org/html/2501.08313v1) mixes seven linear layers with one softmax layer. | Fixed-state recurrence can scale linearly. Intermittent full layers keep a quadratic term. Test collisions between similar cues. |
+| Compress and reopen selected detail | [Native Sparse Attention](https://arxiv.org/abs/2502.11089) combines compressed, selected and local information. [DeepSeek-V4](https://arxiv.org/html/2606.19348v1) combines a local 128-token window with selection over 4× compressed entries or broad access at 128× compression. | Fixed compression greatly reduces constants. Scanning all compressed keys still scales quadratically over a prompt. |
+| Group by similarity | [Reformer](https://arxiv.org/abs/2001.04451) hashes and sorts tokens, then attends in neighboring buckets. | O(T log T) under fixed bucket and round budgets. Similar keys can fall across boundaries. Check causal masking and sorting overhead. |
+| Find matching history outside the normal attention path | [kNN-LM](https://arxiv.org/abs/1911.00172) mixes retrieved continuation probabilities with an LM. [Memorizing Transformers](https://arxiv.org/abs/2203.08913) retrieve prior internal keys and values. | Index construction, approximate search and access policy. For literal repeat queries compare a direct suffix table, including storage. |
+| Search from coarse to fine | [HiP](https://arxiv.org/html/2406.09827v2) recursively prunes candidates. [PISA](https://arxiv.org/pdf/2609.31093) searches pooled key blocks and reads original KV entries. | Fixed fanout and beam allow O(T log T) routing. Early mistakes can make good leaves unreachable. |
+
+## What would make our hierarchy searchable?
+
+A query such as “what came after this phrase?” can select a different
+path on the **same history**. Here each leaf is a block of exact past tokens.
+
+```text
+                 completed history               recent tokens
+                  /              \                always exact
+           older half          newer half
+            /      \             /     \
+          A          B          C       D
+                    / \
+             exact B1  exact B2
+```
+
+1. Keep recent tokens exact. Form parent summaries by merging completed
+   children. A partial block can only expose its causal prefix.
+2. Rank the available children for this query. At each depth expand at
+   most K winners. Neither a future query from the same block nor a
+   future key may enter the decision.
+3. Read the selected leaves in detail. A separate option retains
+   rejected siblings as disjoint summaries. Adding log(number of keys)
+   to a mean-key logit preserves multiplicity exactly for identical keys.
+   For varied keys it is approximate. See [CompKV](https://arxiv.org/abs/2609.26300).
+4. Compare to [HISA](https://arxiv.org/html/2603.28458v1)-style flat
+   block selection. Compare mean summaries to coordinate bounds such as
+   [Quest](https://proceedings.mlr.press/v235/tang24l.html) or learned
+   multi-key summaries such as [ZHA](https://arxiv.org/html/2610.42112v1).
+   A probability threshold alone does not cap the number of visits.
+
+With a cached binary index and constant K, a query visits at most
+O(K log(T/B)) nodes and reads O(W + KB) exact entries. Fixed-size
+summaries can be built bottom-up in linear total work. Retaining exact
+leaves still takes linear memory. Searching more branches as T grows
+changes the bound. An exhaustive teacher may make training quadratic
+even if the deployed search is bounded. Measure actual crossover against
+fused attention. PISA's Table 4 compares selectors, a narrower claim
+than an end-to-end model speedup.
+
+## Evidence from this repository
+
+| Observation | Implication for a test |
+|---|---|
+| [F161](llm-fundamentals/00161-tree-long/README.md) pooled progressively older ranges. Erasing those summaries cost only 0.00034 and 0.00063 bits/byte at 8,192 bytes. | Short stories packed together can reward local prediction. Test distant access directly. |
+| [F162](llm-fundamentals/00162-name-landmarks/README.md) preserved 106 and 112 of 128 changed-name pairs with a capitalization heuristic. Ordinary loss increased by 0.41 and 1.22 bits/byte. | Require ordinary loss beside recall. |
+| [F163](llm-fundamentals/00163-prefix-keys/README.md) exposed prefix overlap. [F164](llm-fundamentals/00164-sparse-layers/README.md) needed three full layers for both tests in a frozen reader. | Balance positions, compare a fixed first block and disclose any dense fallback. |
+| [F52](llm-fundamentals/00052-share-predictions/README.md) combined suffix counts and a neural predictor. | Use a cheap literal-match control before crediting learnable similarity. |
+
+## Evaluation checklist
+
+* Establish that a correct leaf and its contents can change the answer.
+  Shuffle the association while conserving the available values.
+* Hold memory fixed and vary queries. Spread answers across all regions,
+  including the middle. Compare equal-budget random, first and recent
+  choices and a full search. Inspect misses at each level.
+* Separate leaf recall, prediction with a known good leaf and deployed
+  prediction. Check unrelated text, absent cues, new spellings and
+  longer lengths. Label any task-specific tags and synthetic prompts.
+* Time construction, prompt processing and cached steps separately.
+  Count bytes stored, candidates scored, discarded nodes and exact reads.
+  Perturb future inputs and compare the actual prefixes.
