@@ -197,6 +197,36 @@ def last(passed=True):
                 text=text,changes=changes)
 
 
+def reopen(far_miss=None,medium_miss=False):
+    """A boundary pass on each gap, or an isolated failure on start 1462."""
+    results,starts = {},{}
+    for i,s in enumerate(g.SEEDS):
+        near = 85-int(i and medium_miss)
+        far = 80-int(i and far_miss=="recall")
+        rows=results[s]={"Last4":names(near,far),"Base":names(90,18),"Dense":names(95,100)}
+        if i and far_miss=="cost":
+            # Make every far spelling more expensive, keeping all preferences intact.
+            for raw in rows["Last4"]["scores"][128:]:
+                for pair in raw:
+                    pair[:] = [v-1 for v in pair]
+        by_gap = starts[s] = {}
+        for gap,offset in (("medium",0),("far",128)):
+            for row in rows.values():
+                sub = row["scores"][offset:offset+128]
+                row[gap]["correct_bits"] = -sum(a+d for ((a,b),(c,d)) in sub)/256
+            last,base,dense = (rows[a][gap]["both"] for a in ("Last4","Base","Dense"))
+            cost = rows["Last4"][gap]["correct_bits"]-rows["Base"][gap]["correct_bits"]
+            lo = 0 if gap=="far" and i and far_miss=="gain" else .1 if gap=="far" else -.1
+            gates = (dict(recall=last>=80,gain=lo>0,cost=cost<0)
+                     if gap=="far" else dict(preserve=last>=85))
+            by_gap[gap] = dict(last=last,base=base,dense=dense,gates=gates,passed=all(gates.values()),
+                Base=dict(won=max(0,last-base),lost=max(0,base-last),shared=min(last,base),ci=[lo,.8]),
+                cost={"Base":{"correct":dict(delta_bits=cost)}})
+    return dict(results=results,summary=dict(starts=starts,far="negative" if far_miss else "success",
+                medium="negative" if medium_miss else "success",
+                decision="negative" if far_miss or medium_miss else "success"))
+
+
 def earlier(root):
     """Only the older fields necessary to exercise the complete renderer."""
     archive(root,195,dict(fits={a+"-"+s:dict(stats=[{}, {}, dict(n=128,both=35)])
@@ -237,6 +267,7 @@ def page(kind,data=None):
         archive(root,222,budget(verdict,kind=="success"),verified)
         archive(root,223,front(verdict,kind=="success"),verified)
         archive(root,224,last(kind=="success"),verified)
+        archive(root,225,reopen("cost" if kind=="negative" else None,kind=="inconclusive"),verified)
         archive(root,489,visual(kind=="success"),verified)
         html = g.render(data=missing,batch=root)
         return html.replace("<main>","<main><strong>Test fixtures only</strong>")
@@ -254,7 +285,8 @@ class GuideTests(unittest.TestCase):
 
     def test_missing_study_never_reads_scores(self):
         for n,make,panel in ((220,fold,g.fold_panel),(221,place,g.place_panel),(222,budget,g.budget_panel),
-                             (223,front,g.front_panel),(224,last,g.last_panel),(489,visual,g.index_panel)):
+                             (223,front,g.front_panel),(224,last,g.last_panel),
+                             (225,reopen,g.reopen_panel),(489,visual,g.index_panel)):
             path = archive(self.folder,n,make(),False)
             (path/"scores.json").write_text('invalid')
             (path/"summary.json").write_text('invalid')
@@ -391,11 +423,81 @@ class GuideTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             g.last_panel(self.src())
 
+    def test_early_and_late_in_summary(self):
+        archive(self.folder,219,requests())
+        archive(self.folder,224,last(False),False)
+        before = g.native_link(self.src())
+        self.assertIn('110 / 109 of 128',before)
+        self.assertNotIn('90 / 90 of 128',before)
+        archive(self.folder,224,last(False))
+        self.assertIn('90 / 90 of 128',g.native_link(self.src()))
+
+    def test_lead_compares_medium_and_far_after_both_fits(self):
+        archive(self.folder,213,{"rows":{"Bridge":{}}})
+        archive(self.folder,214,{"decision":"success"})
+        runs={seed:{"Dense":{"result":dict(seconds=12,pairs=83)},
+                    "Key":{"result":dict(seconds=9,pairs=13)},
+                    "Bridge":{"result":dict(seconds=8,pairs=86+i,far=i)}}
+              for i,seed in enumerate(g.SEEDS)}
+        intro = g.lead(self.src(),runs,True)
+        self.assertIn("86 / 87 of 128",intro)
+        self.assertIn("0 / 1 of 128",intro)
+        self.assertIn("1.50×",intro)
+        runs["1462"].pop("Bridge")
+        self.assertNotIn('href="#bridge"',g.lead(self.src(),runs,True))
+
+    def test_bridge_link_requires_verified(self):
+        old=dict(bpb=.8,seconds=23.1,speed=1.15)
+        archive(self.folder,201,dict(rows=dict(Dense=old,Key=old)))
+        archive(self.folder,213,dict(rows=dict(Narrow=old,Bridge=old,Local4=old)))
+        empty={s:{} for s in g.SEEDS}
+        for available in (False,True):
+            archive(self.folder,225,reopen(),available)
+            html=g.pilot_panel(self.src(),empty)
+            self.assertEqual('href="#bridge-request"' in html,available)
+
+    def test_bridge_request(self):
+        for failure in (None,"recall","gain","cost"):
+            for medium in (False,True):
+                archive(self.folder,225,reopen(failure,medium))
+                html = g.reopen_panel(self.src())
+                self.assertEqual("long-gap test passed on both starts" in html,failure is None)
+                self.assertEqual("medium check passed on both starts" in html,not medium)
+                self.assertEqual("1.375 / 2.375" in html,failure=="cost")
+                self.assertEqual("fell short on spelling cost" in html,failure=="cost")
+                self.assertEqual("fell short on the confidence bound" in html,failure=="gain")
+                self.assertEqual("fell short on the share of Dense wins" in html,failure=="recall")
+                self.assertIn('id="reopen-far"><table',html)
+                self.assertIn('id="reopen-medium" hidden',html)
+                self.assertIn('exp_00225/001_reopen/verified.json',html)
+                self.assertIn('gained 62 / ',html)
+                self.assertIn("just before the repeated name",html)
+                self.assertEqual("lost 5 / 6" in html,medium)
+
+    def test_bridge_disagreement(self):
+        for damage in ("name","scores","stories","cost","decision"):
+            data = reopen()
+            record = data["results"]["1462"]["Last4"]
+            status = data["summary"]["starts"]["1462"]["far"]
+            if damage=="name":
+                record["medium"]["correct_bits"]+=.01
+            elif damage=="scores":
+                record["scores"][140][0].reverse()
+            elif damage=="stories":
+                status["Base"]["shared"]-=1
+            elif damage=="cost":
+                status["cost"]["Base"]["correct"]["delta_bits"]+=1.
+            else:
+                data["summary"]["decision"]="negative"
+            archive(self.folder,225,data)
+            with self.assertRaises(ValueError):
+                g.reopen_panel(self.src())
+
     def test_complete_guide(self):
         for kind in ("pending","negative","inconclusive","success"):
             html=page(kind)
             self.assertEqual(html.count("<section "),5)
-            for label in ("folds","spans","allocation","placement","late-requests","visual-index"):
+            for label in ("folds","spans","allocation","placement","late-requests","bridge-request","visual-index"):
                 self.assertEqual(f'id="{label}"' in html,kind!="pending")
             self.assertEqual('value="219" selected' in html,kind!="pending")
             self.assertEqual('id="native-link"' in html,kind!="pending")
@@ -404,6 +506,8 @@ class GuideTests(unittest.TestCase):
             self.assertEqual('Ask4 passed the test' in html,kind=="success")
             self.assertEqual('Last4 passed on both' in html,kind=="success")
             self.assertEqual('Front64 cleared' in html,kind=="success")
+            self.assertEqual("long-gap test passed on both starts" in html,kind in ("success","inconclusive"))
+            self.assertEqual("medium check passed on both starts" in html,kind in ("success","negative"))
             self.assertEqual('Rise beat both controls' in html,kind=="success")
 
     def test_media_only_when_present_and_verified(self):

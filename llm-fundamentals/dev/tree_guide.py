@@ -35,7 +35,7 @@ RUNS = {
     210: "001_span", 211: "001_transfer", 212: "001_retry", 213: "001_bridge",
     214: "001_bridge", 215: "001_votes", 216: "001_auto", 217: "001_shift",
     218: "001_detail", 219: "001_retry", 220: "001_fold", 221: "001_place",
-    222: "001_budget", 223: "001_front", 224: "001_last",
+    222: "001_budget", 223: "001_front", 224: "001_last", 225: "001_reopen",
     486: "out", 487: "out", 488: "out", 489: "out",
 }
 BRIDGE = {
@@ -239,6 +239,18 @@ def bars(label, intact, erased, step=0):
 
 
 def lead(source, runs, verdict):
+    bridge = source.optional(214)
+    if (verdict and bridge and all(runs[s].get("Bridge", {}).get("result") for s in SEEDS)
+            and source.optional(213)):
+        def pairs(arm, key="pairs"):
+            return duo(lambda seed: runs[seed][arm]["result"][key])
+        speed = runs["1461"]["Dense"]["result"]["seconds"] / runs["1461"]["Bridge"]["result"]["seconds"]
+        return (f'<a href="#bridge">Bridge</a> gives the final layer a wider window. '
+                f'Across two starts it followed <strong>{pairs("Bridge")} of 128</strong> '
+                f'medium-distance name changes, compared with {pairs("Dense")} for full attention '
+                f'and {pairs("Key")} for the compressed Key reader. On the first start, Bridge trained '
+                f'at <strong>{speed:.2f}×</strong> full-attention throughput. Beyond the window '
+                f'it followed <strong>{pairs("Bridge", "far")} of 128</strong>.')
     if all(runs[s][arm]["result"] for s in SEEDS for arm in ("Dense","Key")):
         def pair(arm, field):
             return " and ".join(str(runs[s][arm]["result"][field]) for s in SEEDS)
@@ -437,6 +449,8 @@ def pilot_panel(source, runs):
         status = '<p class="minor">F214 will check recall after 100,000 updates. Long gaps can put the first name outside the extended window.</p>'
     else:
         status += '<p class="minor">Only individually verified checkpoints are shown. The F214 decision is pending.</p>'
+    if (source.paths[225]/"verified.json").is_file():
+        sources.append('<a href="#bridge-request">F225 · Give Bridge four full reads</a>')
     right = box("F214 · How far can the last layer see?",
         '<p>Narrow and Bridge keep Key in the first three layers. Their last layer reads '
         'the current 128-byte block and either one earlier block (Narrow) or four (Bridge). '
@@ -866,6 +880,74 @@ def last_panel(source):
         source.link(224,"F224 later requests and ordinary loss"))
 
 
+def reopen_panel(source):
+    proof = checked_study(source,225)
+    if proof is None:
+        return ""
+    data,summary = proof["results"],proof["summary"]
+    charts,outcomes,issues = [],{},[]
+    criteria = dict(recall="the share of Dense wins",gain="the confidence bound",cost="spelling cost")
+    for gap,label in (("far","Long"),("medium","Medium")):
+        states = {s:summary["starts"][s][gap] for s in SEEDS}
+        failed = []
+        for s,check in states.items():
+            records = data[s]
+            last,base,dense = (pair_wins(records[a],gap) for a in ("Last4","Base","Dense"))
+            if not dense or (len(last),len(base),len(dense))!=(check["last"],check["base"],check["dense"]):
+                raise ValueError("F225 name counts disagree")
+            for a in ("Last4","Base","Dense"):
+                start = 128 if gap=="far" else 0
+                raw = records[a]["scores"][start:start+128]
+                bits = -sum(x+w for ((x,y),(z,w)) in raw)/256
+                if not math.isclose(records[a][gap]["correct_bits"],bits,abs_tol=1e-7):
+                    raise ValueError("F225 cost disagrees with the complete spelling scores")
+            pair = check["Base"]
+            if (len(last-base),len(base-last),len(base&last))!=(pair["won"],pair["lost"],pair["shared"]):
+                raise ValueError("F225 changed stories disagree")
+            cost = check["cost"]["Base"]["correct"]["delta_bits"]
+            if not math.isclose(cost,records["Last4"][gap]["correct_bits"]-records["Base"][gap]["correct_bits"],
+                                abs_tol=1e-7):
+                raise ValueError("F225 cost change disagrees with Bridge")
+            gates = (dict(recall=5*len(last)>=4*len(dense),gain=pair["ci"][0]>0,cost=cost<0)
+                     if gap=="far" else dict(preserve=len(last)+5>=len(base)))
+            if gates!=check["gates"] or all(gates.values())!=check["passed"]:
+                raise ValueError("F225 per-start decision changed")
+            if not all(gates.values()):
+                failed.append(s)
+                if gap=="far":
+                    miss = joined([criteria[key] for key,v in gates.items() if not v])
+                    issues.append(f' On start {s} the long-gap result fell short on {miss}.')
+        if summary[gap]!=("negative" if failed else "success"):
+            raise ValueError("F225 gap decision changed")
+        outcomes[gap] = ("passed on both starts" if not failed else
+                         "failed on both starts" if len(failed)==2 else "failed on start "+failed[0])
+        rows = [[title,duo(lambda s:data[s][arm][gap]["both"]),
+                 duo(lambda s:data[s][arm][gap]["correct_bits"],".3f")]
+                for arm,title in (("Dense","Dense"),("Base","Bridge"),("Last4","Bridge + Last4"))]
+        chart = table(["Reader","Wins","Name bits"],rows,"F225 Bridge · "+label,"scope","Bridge + Last4")
+        added = duo(lambda s:states[s]["Base"]["won"])
+        lost = duo(lambda s:states[s]["Base"]["lost"])
+        charts.append((gap,label,chart+f'<p>Last4 gained {added} wins and lost {lost} against Bridge.</p>'))
+    if summary["decision"]!=("success" if summary["far"]==summary["medium"]=="success" else "negative"):
+        raise ValueError("F225 overall decision changed")
+    left = box("F225 · Four reads on cue",
+        '<p>After 6,144 bytes of added text, Bridge’s last layer normally sees up to 640 positions. '
+        'A caller signals just before the repeated name. Last4 opens the full past in this layer '
+        'for four predictions. The caller gives no address.</p>'
+        f'<p><strong>The primary long-gap test {outcomes["far"]}.</strong> '
+        f'The medium check {outcomes["medium"]}.</p>'
+        '<details><summary>What had to improve?</summary>'
+        '<p>At 640+ intervening bytes, Last4 needed 80% of Dense’s wins, a positive lower 95% bound '
+        'on gains over Bridge and a lower mean cost for the correct name. At 256–511 bytes, '
+        'its count could fall at most five wins below Bridge on each start.'+"".join(issues)+'</p></details>')
+    right = box('Wins out of 128 <span class="minor">Starts 1461 / 1462</span>',
+        switcher("reopen","Gap",charts,"far")+
+        '<p class="minor">Name bits measure the mean cost of the correct spelling. Lower is better. '
+        'The request time was supplied. This test does not measure automatic recall.</p>')
+    return followup("bridge-request","Can Bridge reach beyond its window?",left,right)+links(
+        source.link(225,"F225 Bridge requests"))
+
+
 def index_panel(source):
     result = checked_study(source, 489)
     if result is None:
@@ -1167,11 +1249,16 @@ def native_link(source):
     if study is None:
         return ""
     hits = duo(lambda s:study["results"][s]["Last4"]["medium"]["all"]["both"])
-    follow = (' <a href="#late-requests">Compare a later start.</a>'
-              if (source.paths[224]/"verified.json").is_file() else "")
-    return ('<p class="lookback">With an outside cue telling it when to look back, '
-            f'Key followed <strong>{hits} of 128</strong> medium name changes. '
-            '<a id="native-link" href="#requests">See four reads in the final layer.</a>'+follow+'</p>')
+    late = checked_study(source,224)
+    follow = ""
+    if late:
+        later = duo(lambda s:late["results"][s]["Last4"]["medium"]["both"])
+        follow = (f' After <a href="#late-requests">adding a 6,144-byte prefix</a>, '
+                  f'the same cue gave <strong>{later} of 128</strong>.')
+    return ('<p class="lookback">With an outside cue for '
+            '<a id="native-link" href="#requests">four reads in the final layer</a>, '
+            f'Key followed <strong>{hits} of 128</strong> medium name changes near the start.'
+            +follow+'</p>')
 
 
 def native_description(data, pair):
@@ -1635,7 +1722,8 @@ def render(data=DATA, batch=None, f202=None, extras=None, f214=None):
         section(3, "states", "Learned summaries", "Can one message carry an old name?",
                 state_panel(src) + address_panel(src) + budget_panel(src)),
         section(4, "search", "Attention replay", "Which intervals deserve more detail?",
-                search_panel(src) + transfer_panel(src) + request_panel(src) + place_panel(src) + last_panel(src)),
+                search_panel(src) + transfer_panel(src) + request_panel(src) + place_panel(src) +
+                last_panel(src) + reopen_panel(src)),
         section(5, "vision", "Visual memory", "When does a flash displace an event?", flash_panel(src) + index_panel(src)),
     ]
     nav = ''.join(f'<a href="#{section}">{name}</a>' for section, name in
