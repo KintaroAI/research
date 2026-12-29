@@ -1,0 +1,61 @@
+{
+  "id": "channel-stories",
+  "plan": "llm-fundamentals/tasks/00154-channel-stories.md",
+  "plan_sha256": "51b5735976df9cc7a651fb8259a3ff7ed422a75dd3ca95e12185a8d7ee8de82b",
+  "setup": "Train Dense, Butterfly, Cycle and Fixed on paired 20k schedules, two starts at width 1024 on the 3090 and 2048 on the 4090.",
+  "claim": "Do crossed channels learn TinyStories with full attention?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "stream",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3200000,
+      "reason": "Verify data hashes, splits, shifts, draws and starts."
+    },
+    {
+      "metric": "link",
+      "group": "first to last",
+      "op": ">",
+      "limit": 0,
+      "min_count": 8,
+      "reason": "A remote token must influence predictions."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "known scores",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4096,
+      "reason": "Catch shifted labels and calibrate score units."
+    },
+    {
+      "metric": "improvement",
+      "group": "same batch",
+      "op": ">",
+      "limit": 0,
+      "min_count": 8,
+      "reason": "Prove learning on TinyStories bytes."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "suffix",
+      "group": "prefix",
+      "op": "<=",
+      "limit": 1e-05,
+      "min_count": 24,
+      "reason": "Forbid future keys."
+    },
+    {
+      "metric": "parity",
+      "group": "eight updates",
+      "op": "==",
+      "limit": 1,
+      "min_count": 8,
+      "reason": "Check model, optimizer, batches and rates on both devices."
+    }
+  ]
+}

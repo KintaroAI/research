@@ -12,6 +12,10 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+**Active until 14:22 UTC on December 29.** [F166](llm-fundamentals/tasks/00154-channel-stories.md)
+compares full-attention TinyStories training at widths 1,024 and 2,048 with paired draws and two starts.
+Check `./lab status channels166` and the logs under `/tmp/channel-487MSp7d/166`.
+
 **Active until 14:22 UTC on December 29.** Keep full causal attention for every channel comparison.
 Start with [F165](llm-fundamentals/tasks/00153-channel-cost.md) for wiring and timing at four widths.
 Then compare TinyStories learning on matched draws. Prior context work is on hold.
