@@ -2172,6 +2172,8 @@ transport, four shared exceptions and two means retained both orders and
 alignments for all 288 mazes. A fixed split kept 144. Full histories also
 fit the reserved bytes. Direction lamps can reveal the events by themselves.
 
+[V488] will compare six-slot memory under irrelevant flashes.
+
 ### Resolution sweep for pretrained video encoders
 
 To decide whether to reuse a video model, vary resolution and object size independently. Compare exact object
@@ -3774,7 +3776,7 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-29 the toolbox links all **849 numbered reports**. The 302 recent records include replications,
+As of 2026-12-29 the toolbox links all **850 numbered reports**. The 302 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
@@ -3783,7 +3785,7 @@ used open tests and left the closed exam sealed.
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
 | Columns | 121 | [C17]–[C121] | Includes the earlier [C1]–[C16] baselines |
 | LLM fundamentals | 208 | [F22]–[F207] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
-| Visual motor | 486 | [V482]–[V487] | Skips 00048 |
+| Visual motor | 487 | [V482]–[V488] | Skips 00048 |
 
 A link under *Related* points to a variant, baseline, diagnostic or implementation in the same family. Some earlier
 reports describe setup or partial results. Follow the report for status, exact comparisons and reproduction instructions.
@@ -4643,3 +4645,4 @@ Run `./research check` after editing.
 [V485]: visual-motor-agent/00485-visual-range/README.md
 [V486]: visual-motor-agent/00486-cursor-memory/README.md
 [V487]: visual-motor-agent/00487-cursor-patches/README.md
+[V488]: visual-motor-agent/00488-cursor-flash/README.md

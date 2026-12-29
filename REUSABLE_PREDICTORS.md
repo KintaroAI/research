@@ -12,6 +12,8 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+[V488](visual-motor-agent/tasks/00503-cursor-flash.md) checks irrelevant visual flashes on the same events.
+
 **[F207](llm-fundamentals/tasks/00195-attention-content.md) planned.** Compare key-sorted memory with ordinary time intervals.
 
 **[F206](llm-fundamentals/tasks/00194-attention-credit.md) planned.** Test

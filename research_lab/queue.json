@@ -1,5 +1,20 @@
 [
   {
+    "id": "cursor-flash",
+    "track": "integration",
+    "title": "Do irrelevant flashes displace real events in six visual memory slots?",
+    "hypothesis": "A local temporal median can prevent isolated flashes from consuming scarce slots.",
+    "test": "Compare raw, median, patch-normalized, privileged masked and random selection on fixed clean, isolated and two-frame flash histories.",
+    "prerequisite": "Recheck original source, all direct pixels and actions, overlap, both alignments, and unchanged gameplay with each added indicator.",
+    "stop": "Stop at failed setup, changed inputs, overflow, nonfinite results, verification failure or 30 CPU minutes.",
+    "cost": "One CPU thread on 288 held mazes, two orders and two alignments, no training.",
+    "evidence": [
+      "V486",
+      "V487",
+      "F188"
+    ]
+  },
+  {
     "id": "attention-content",
     "track": "integration",
     "title": "Can idle sorting by key similarity help at the same read cost?",
