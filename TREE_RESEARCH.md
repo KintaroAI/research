@@ -84,3 +84,5 @@ is separate from this study. Keep the current tests on fixed readouts.
 * [F198](llm-fundamentals/00198-summary-recursive/README.md) · Ordered recovered 67.37% of bytes versus 24.46% for Set, with no intact 64-byte groups. Children kept 99.50%.
 
 * [F199](llm-fundamentals/00199-branch-replay/README.md) · Deterministic Key trained at 1.68× and 1.69× Dense throughput at 8K, 3.09× at 32K. The ordinary eager control varied.
+
+* [F200](llm-fundamentals/00200-summary-history/README.md) · Raw older states controlled 94/128 name pairs, Children 64, Ordered zero. Adding four known states gave 92 versus random zero.

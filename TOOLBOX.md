@@ -1719,7 +1719,11 @@ Ordinary eager repeats differed by up to 3.80% in the first update.
 Deterministic comparisons were exact. Key ran at 1.68–1.69× Dense
 throughput on synthetic 8K training batches. At 2K it gained just 2%.
 
-[F200] will swap old memories between matched stories and test which name the upper layers follow.
+[F200] **Swap the past while holding recent states fixed.**
+Both name choices followed old states under both recent contexts 94/128
+times for Raw, 64 for Children and zero for Ordered. Four exact states
+at the known position restored 92 versus zero at random. Charge the
+cost of locating that detail before treating it as a method.
 
 [F201] will check ordinary learning and update speed before evaluating long-range memory.
 

@@ -13,13 +13,13 @@ do this without task names, announced switches or a human specifying how to divi
 ## Where to resume
 
 **December 29 · [Five-priority study](TREE_RESEARCH.md) through 00:47 UTC.**
-[F199](llm-fundamentals/00199-branch-replay/README.md) · Deterministic Key trained at 1.68× and 1.69× Dense throughput at 8K, 3.09× at 32K. The ordinary eager control varied.
+[F200](llm-fundamentals/00200-summary-history/README.md) · Raw older states controlled 94/128 name pairs, Children 64, Ordered zero. Adding four known states gave 92 versus random zero.
 
-Inspect [F201](llm-fundamentals/tasks/00189-branch-pilot.md) and carry stable fits to the original 100k schedule. Isolate old history and qualify visual inputs.
+Continue the F201 pilot. Test unprivileged opening of compressed records, deferred maintenance and cursor memory with a qualified transport.
 
 Open work, including checks in progress
 
-[F200](llm-fundamentals/00200-summary-history/README.md) · [F201](llm-fundamentals/00201-branch-pilot/README.md)
+[F201](llm-fundamentals/00201-branch-pilot/README.md)
 
 [Earlier search guide](/home/user/data/research/2026-12-29-search/index.html) · [Learned summaries](LEARNED_SUMMARIES.md)
 · [Budgeted attention](ATTENTION_BUDGETS.md) · [Replay](ATTENTION_REPLAY.md)

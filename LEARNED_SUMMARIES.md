@@ -205,3 +205,14 @@ recovered bytes from 24.46% to 67.37% relative to learned pooling without
 positions, yet none of 4,096 groups of 64 bytes was intact. Keeping
 all eight children recovered 99.50% of bytes and 76.44% of whole
 groups. Use a root as a candidate index and test opening detail.
+
+## Which information changes the answer?
+
+[F200](llm-fundamentals/00200-summary-history/README.md) crossed
+older and recent layer-two states for 128 paired stories. Old raw
+memory controlled both complete name choices under both recent
+contexts 94 times. Keeping eight child messages per interval gave
+64. Ordered roots gave zero. Add the four exact states starting at
+the known first mention and the count jumps to 92. A random span
+gave zero. The practical question is how a reader can find which
+detail to open without access to the known position.

@@ -1005,3 +1005,8 @@ to isolate loss in the source, compressor or supervised reader.
 
 **29 December 2026.** [F195](llm-fundamentals/00195-tree-recall/README.md)
 saw no paired advantage from means alone. Train matched time, random and key-based alternatives and erase the summaries.
+
+## Can a reader select the right four states?
+
+**29 December 2026.** [F200](llm-fundamentals/00200-summary-history/README.md)
+found 92/128 strict successes when the first mention was known and zero with a random interval. Test adaptive retrieval with no privileged positions.
