@@ -12,6 +12,7 @@ export MKL_NUM_THREADS := 2
 .PHONY: test corpus preflight admit run verify report samples page
 test:
 	CUDA_VISIBLE_DEVICES="" $(PYTHON) -B ../dev/test_channel_stories.py
+	CUDA_VISIBLE_DEVICES="" $(PYTHON) -B ../dev/test_channel_samples.py
 	CUDA_VISIBLE_DEVICES="" $(PYTHON) -B ../dev/test_check_channel_stories.py
 corpus:
 	$(PYTHON) -Bu ../dev/story_corpus.py "$(CACHE)"
