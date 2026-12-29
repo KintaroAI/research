@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-29)** · 150 experiments listed. [F00147](00147-typed-cue/README.md). Cross copied 128 repeats reliably. At 16 copies it scored 60.5% and 100%. Full attention learned single digits inconsistently.
+**State (2026-12-29)** · 151 experiments listed. [F00148](00148-rate-check/README.md). At 20k Dense collapsed with and without graph replay at 0.0015. Reducing the rate to 0.0003 reached 0.841–0.842 bits/byte.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -320,7 +320,7 @@ pip install torch numpy
 | [00145-rare-cue](./00145-rare-cue/) | Blocked | Two Dense pilots failed the two-digit control. Random placement gave 582/1,344 correct and centered 576/1,344 in conflicts. Stopped before testing pooling. |
 | [00146-story-depth](./00146-story-depth/) | Running | Longer TinyStories fits with matched data and time. Compare held text scores and uncurated completions. |
 | [00147-typed-cue](./00147-typed-cue/) | Inconclusive | Cross passed at 128 copies. At 16 copies it got 929/1,536 and 1,536/1,536 while Exact was perfect. The first main Dense control missed single digits. |
-| [00148-rate-check](./00148-rate-check/) | Running | Test plateau rate and graph capture separately in the first 20k Dense updates. |
+| [00148-rate-check](./00148-rate-check/) | Complete | One start, 20k steps per fit on the 3090. Dense at 0.0015 collapsed in both graph and eager modes. At 0.0003 it reached 0.84221 and 0.84087 bits/byte. |
 | [00149-story-rate](./00149-story-rate/) | Planned | Repeat the long TinyStories comparison at 0.0003 if the short stability controls pass. |
 | [00150-thin-cue](./00150-thin-cue/) | Planned | Match 2,400 single-cue updates with a 128-to-16-to-one curriculum. |
 

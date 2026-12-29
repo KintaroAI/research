@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-29) · F00147 · Cross copied 128 repeats reliably. At 16 copies it scored 60.5% and 100%. Full attention learned single digits inconsistently. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-29) · F00148 · At 20k Dense collapsed with and without graph replay at 0.0015. Reducing the rate to 0.0003 reached 0.841–0.842 bits/byte. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 
@@ -17,6 +17,9 @@ Use `make audit-pilot page` on the saved controls after that stop.
 
 [F147](00147-typed-cue/README.md) checks single cues separately.
 A good pilot alone cannot establish that every control learned the target.
+
+[F148](00148-rate-check/README.md) found early loss improvements misleading.
+Track held loss and query scale past 15k. Reuse F146's exact corpus hashes.
 
 ## Build & Test Commands
 

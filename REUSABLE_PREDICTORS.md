@@ -25,12 +25,15 @@ remote summaries. [Explore the crossover](/home/user/data/research/llm-fundament
 **Active through 06:01 CST on 29 December.** [F144](llm-fundamentals/00144-graph/README.md)
 validated CUDA graph replay. At 8 × 2,048 Cross took 8.99 ms and Dense
 7.79 ms. [F146](llm-fundamentals/tasks/00134-story-depth.md) passed setup.
-The first Dense fit lost accuracy after 7,700 updates. Finish the
-matched high-rate comparison and test a lower rate before judging quality.
+The high-rate fits lost accuracy after early gains. [F148](llm-fundamentals/00148-rate-check/README.md)
+confirmed the failure with and without graph replay. Both 0.0003
+controls reached about 0.84 bits/byte by 20k. Verify F146 and run
+[F149](llm-fundamentals/00149-story-rate/README.md) at 0.0003. Check
+`systemctl --user status setup149` and `./lab status story149`.
+Use `/tmp/loglm-4aJuAh/149/001_stories` and the shared F146 cache.
 [F147](llm-fundamentals/00147-typed-cue/README.md) got 60.5% and
 100% with 16 repeats. The first Dense replication missed single digits.
-Next match direct practice with gradual thinning on the 3090 after
-[F148](llm-fundamentals/00148-rate-check/README.md) checks stability.
+[F150](llm-fundamentals/00150-thin-cue/README.md) compares direct practice and thinning.
 Use
 the open probes only. Check the lab ledgers before resuming.
 Local F146 scratch is `/tmp/loglm-4aJuAh/001_stories`. Use `./lab status stories146` and `systemctl --user status stories146`. The Dense run resumed at 25k after the shell received SIGTERM. See `main146.log` beside the scratch folder.

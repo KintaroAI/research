@@ -1331,3 +1331,10 @@ the frozen route worked early on both starts. A fitted selector updated
 from the beginning collapsed on one. Use frozen rollout as a control
 when testing delayed release, and require adaptation before recommending
 a permanent freeze.
+
+## Test a fivefold rate reduction on the matched story fits
+
+**29 December 2026.** [F148](llm-fundamentals/00148-rate-check/README.md)
+showed deterioration on both captured and eager high-rate fits. Lower
+rates passed both modes within 0.00134 bits/byte. Retain graph replay.
+Require fresh long checks before drawing conclusions about quality.

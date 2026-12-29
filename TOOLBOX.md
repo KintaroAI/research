@@ -1346,6 +1346,7 @@ by 240. Shuffling a connection gave half. Continuing to update an
 already fitted selector lost one start. Each primitive had been learned
 earlier. Test a new combination separately from a new primitive.
 [Swap the board roles](/home/user/data/research/column/exp_00116/001_recursive_reuse/comparison.html).
+[C117] is testing delayed updates of the visual selector.
 
 [Back to the problem list](#find-a-tool)
 
@@ -1393,8 +1394,12 @@ displacement. At 8 × 2,048 replay cut Cross time 26.7% but it still took
 These are disposable timing updates. [F146] is testing longer story fits
 at equal time and data.
 
-[F148] is checking learning rate and CUDA graph capture on the Dense control.
-[F149] is planned at a lower peak rate if the stability controls pass.
+[F148] crossed execution mode with peak learning rate on the 3090.
+On the same Dense start, 0.0015 led at 7,700 updates but collapsed by
+15,400 in both modes. At 20k the two runs at 0.0003 were within 0.00134
+bits/byte of each other at 0.841–0.842. Confirm the full model stays
+healthy before comparing capacity. [Inspect all four traces](/home/user/data/research/llm-fundamentals/exp_00148/001_rate/comparison.html).
+[F149] will requalify the lower rate on the 4090.
 
 [F145] **separate finding a digit from choosing by order.** When two
 remote digits differed, Dense chose the first 582 times and the second
@@ -3375,14 +3380,14 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-29 the toolbox links all **785 numbered reports**. The 240 recent records include replications,
+As of 2026-12-29 the toolbox links all **786 numbered reports**. The 241 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
 | Series | Reports | December 27–29 additions | Numbering |
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
-| Columns | 116 | [C17]–[C116] | Includes the earlier [C1]–[C16] baselines |
+| Columns | 117 | [C17]–[C117] | Includes the earlier [C1]–[C16] baselines |
 | LLM fundamentals | 151 | [F22]–[F150] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 484 | [V482]–[V485] | Skips 00048 |
 
@@ -3543,6 +3548,7 @@ Run `./research check` after editing.
 [C114]: column/00114-cue-endpoints/README.md
 [C115]: column/00115-all-endpoints/README.md
 [C116]: column/00116-recursive-reuse/README.md
+[C117]: column/00117-release-selector/README.md
 
 [F1]: llm-fundamentals/00001-karpathy-gpt-local/README.md
 [F2]: llm-fundamentals/00002-llama2c-shakespeare/README.md

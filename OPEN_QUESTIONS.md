@@ -627,3 +627,10 @@ help more than extra direct training? Recheck the weak start.
 lost one start with joint updates. Does delaying selector updates until
 the third reader works preserve the addresses? Can a later change to
 the address mapping still be learned?
+
+## Does the lower rate last?
+
+**29 December 2026.** [F148](llm-fundamentals/00148-rate-check/README.md)
+supported a fivefold rate reduction in one 20,000-update Dense test.
+Can both attention paths reach 100k reliably? Can bounded query and key
+scales make the original rate usable?
