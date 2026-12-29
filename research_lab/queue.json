@@ -1,5 +1,20 @@
 [
   {
+    "id": "search-bind",
+    "track": "integration",
+    "title": "Can a pretrained reader bind two distant values after adaptation?",
+    "hypothesis": "will establish full-attention competence on swapped two-record questions before sparse intervention.",
+    "test": "Train disposable copies of two F157 readers to recover two remote records. Swap both values and ask each question.",
+    "prerequisite": "Check byte parsing, coverage, erased controls, dense starting competency and changing captured optimizer steps.",
+    "stop": "Stop at failed admission or 15 minutes compute. Reject an unqualified dense reader.",
+    "cost": "Two starts, 2400 updates each at batch 8 and T=2048.",
+    "evidence": [
+      "F150",
+      "F157",
+      "F183"
+    ]
+  },
+  {
     "id": "compact-clock",
     "track": "integration",
     "title": "Can compact Dense beat Cycle in the same training time?",

@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-29)** · 184 experiments listed. [F00183](00183-attention-allocate/README.md). Allocating reads among concurrent heads gave small gains. Test whether exact recall requires opening distant leaves.
+**State (2026-12-29)** · 185 experiments listed. [F00183](00183-attention-allocate/README.md). Allocating reads among concurrent heads gave small gains. Test whether exact recall requires opening distant leaves.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -356,6 +356,7 @@ pip install torch numpy
 | [00181-search-speed](./00181-search-speed/) | Inconclusive | Tree32 saved 4.24% prompt time at 32K on a 4090. It missed the 8K loss target and needed more memory. |
 | [00182-attention-budget](./00182-attention-budget/) | Negative | Progressive reads recover full attention exactly. Error fell under 10% by 64/248 leaves, but selecting finer addresses missed the planned advantage at 16. |
 | [00183-attention-allocate](./00183-attention-allocate/) | Negative | Redistributing 64 leaves across four heads cut output error by 0.70% and 2.34%. One fixed split beat the adaptive fit. |
+| [00184-search-bind](./00184-search-bind/) | Planned | Can a pretrained reader bind two distant values after adaptation? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 

@@ -12,6 +12,9 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+**[F184](llm-fundamentals/tasks/00172-search-bind.md) planned.** Establish whether the
+full reader answers swapped distant records before testing budgeted search.
+
 **December 29 · [F183](llm-fundamentals/00183-attention-allocate/README.md) complete.**
 Reallocating a fixed budget across heads gave little gain.
 [Budget and video memory proposals](ATTENTION_BUDGETS.md) ·

@@ -1,0 +1,93 @@
+{
+  "id": "search-bind",
+  "plan": "llm-fundamentals/tasks/00172-search-bind.md",
+  "plan_sha256": "81ffc240e9f313bcc49539ec000ab8abce7c9f4ce91c039842322e9d252883bc",
+  "setup": "Train disposable copies of two F157 readers to recover two remote records. Swap both values and ask each question.",
+  "claim": "Can a pretrained reader bind two distant values after adaptation?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "identity",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "F157 and stream digests."
+    },
+    {
+      "metric": "errors",
+      "group": "parse",
+      "op": "==",
+      "limit": 0,
+      "min_count": 19968,
+      "reason": "Decode all inputs."
+    },
+    {
+      "metric": "errors",
+      "group": "leaks",
+      "op": "==",
+      "limit": 0,
+      "min_count": 192,
+      "reason": "Distinct report and validation filler."
+    },
+    {
+      "metric": "errors",
+      "group": "coverage",
+      "op": "==",
+      "limit": 0,
+      "min_count": 192,
+      "reason": "Matched quartet counts, leaves and chronology."
+    }
+  ],
+  "control": [
+    {
+      "metric": "max",
+      "group": "base loss",
+      "op": "<",
+      "limit": 1,
+      "min_count": 16384,
+      "reason": "Native pretrained validation."
+    },
+    {
+      "metric": "max",
+      "group": "erased complete",
+      "op": "==",
+      "limit": 0,
+      "min_count": 192,
+      "reason": "Removing the records destroys the answer."
+    },
+    {
+      "metric": "min",
+      "group": "movement",
+      "op": ">",
+      "limit": 0.0001,
+      "min_count": 2,
+      "reason": "Check learning with nonzero rate."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "max",
+      "group": "graph loss",
+      "op": "<=",
+      "limit": 0.01,
+      "min_count": 6,
+      "reason": "Compare changed batches."
+    },
+    {
+      "metric": "max",
+      "group": "weight delta",
+      "op": "<=",
+      "limit": 0.0001,
+      "min_count": 6,
+      "reason": "Compare updated weights."
+    },
+    {
+      "metric": "errors",
+      "group": "step",
+      "op": "==",
+      "limit": 0,
+      "min_count": 6,
+      "reason": "Verify counters, graph inputs and zero rate."
+    }
+  ]
+}
