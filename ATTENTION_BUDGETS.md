@@ -79,6 +79,34 @@ the event. Measure false positives on a completely blank scene.
 Charge the tree, references, counts, timestamps and exception list
 against storage. Record bytes transferred and time separately.
 
+### When a phrase occurs twice
+
+In the [Key reader](llm-fundamentals/dev/branch_tree.py), location
+determines the group. For example, a query in block 16 sees its
+causal prefix and block 15 directly. Going back, the older groups
+are block 14, blocks 12–13, blocks 8–11 and blocks 0–7. Two copies
+of a phrase in blocks 13 and 14 enter different groups. Copies in
+12 and 13 compete in the same group. An older entry can change
+groups as the query moves. Each group contributes one selected
+key/value pair and a mean of the rest per head.
+
+The same level can contain equal vectors at different addresses.
+There is no uniqueness test or shared entry. A query in Key sees
+one older interval per nonempty distance level. In the
+[learned codec](llm-fundamentals/00198-summary-recursive/README.md)
+eight siblings have separate ordered slots. In both designs
+position, earlier text and the rest of the group can give the same
+words different vectors. Equal averages can also hide different
+children. Sharing an average must retain both routes to the leaves.
+
+A future test could repeat “the red apple” before two different
+outcomes. Keep occurrence locations separate, then compare storing
+each vector, sharing identical payloads and grouping near matches.
+Ask how often the phrase appeared and what followed the **first**
+and **last** occurrence. Count only occurrences already visible.
+Sharing storage can preserve separate attention votes. Combining
+votes is a second intervention subject to the condition above.
+
 ### Learned summaries as messages
 
 [Can a memory become a language?](LEARNED_SUMMARIES.md) proposes
