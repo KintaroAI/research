@@ -12,6 +12,10 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+**Active until 14:22 UTC on December 29.** Keep full causal attention for every channel comparison.
+Start with [F165](llm-fundamentals/tasks/00153-channel-cost.md) for wiring and timing at four widths.
+Then compare TinyStories learning on matched draws. Prior context work is on hold.
+
 [December 28 interactive guide](/home/user/data/research/2026-12-28/morning.html) · [All 90 reports, plans and demos](/home/user/data/research/2026-12-28/reports.html) · [Offline ZIP](/home/user/data/research/2026-12-28.zip)
 
 [December 29 results and curves](/home/user/data/research/2026-12-29/index.html) · [Offline ZIP](/home/user/data/research/2026-12-29.zip) · [All 96 story continuations](/home/user/data/research/llm-fundamentals/exp_00161/001_stories/tree.html)

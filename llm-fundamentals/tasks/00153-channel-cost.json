@@ -1,0 +1,77 @@
+{
+  "id": "channel-cost",
+  "plan": "llm-fundamentals/tasks/00153-channel-cost.md",
+  "plan_sha256": "2cee2931da417f1dff4351f3fad52c8dbc73b473df222420e7f20e9283d0a238",
+  "setup": "Compare Dense, Butterfly, Cycle and Fixed over four widths and four paired rounds with full causal attention on one 4090.",
+  "claim": "Can generalized crossing accelerate full-attention updates?",
+  "input": [
+    {
+      "metric": "reach",
+      "group": "native long link",
+      "op": ">",
+      "limit": 0,
+      "min_count": 16,
+      "reason": "A remote token must influence late predictions."
+    },
+    {
+      "metric": "initial",
+      "group": "identical",
+      "op": "==",
+      "limit": 1,
+      "min_count": 5,
+      "reason": "Match the F156 baseline and Cycle with Fixed starts."
+    }
+  ],
+  "control": [
+    {
+      "metric": "wrong pairing",
+      "group": "sensitive",
+      "op": ">",
+      "limit": 0,
+      "min_count": 8,
+      "reason": "Detect an incorrect permutation."
+    },
+    {
+      "metric": "plain",
+      "group": "sensitive",
+      "op": ">",
+      "limit": 0.001,
+      "min_count": 16,
+      "reason": "Detect missing QK normalization."
+    },
+    {
+      "metric": "detected",
+      "group": "stale",
+      "op": "==",
+      "limit": 1,
+      "min_count": 112,
+      "reason": "Detect stale batches and rates."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "fp64",
+      "group": "logits",
+      "op": "<",
+      "limit": 1e-07,
+      "min_count": 16,
+      "reason": "Match direct softmax and per-pair products."
+    },
+    {
+      "metric": "suffix",
+      "group": "prefix",
+      "op": "<=",
+      "limit": 1e-05,
+      "min_count": 16,
+      "reason": "Forbid future access."
+    },
+    {
+      "metric": "parity",
+      "group": "eight updates",
+      "op": "==",
+      "limit": 1,
+      "min_count": 16,
+      "reason": "Require complete eager versus graph parity."
+    }
+  ]
+}

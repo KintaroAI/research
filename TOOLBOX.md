@@ -1511,6 +1511,8 @@ Every configuration kept at least 94% of the 256–511 name count.
 Check interacting layers separately. All passing patterns remain
 quadratic. [Toggle layers](/home/user/data/research/llm-fundamentals/exp_00164/001_layers/comparison.html).
 
+[F165] will test whether crossing 128-wide groups at width 2,048 saves at least 20% of full-attention update time.
+
 [F145] **separate finding a digit from choosing by order.** When two
 remote digits differed, Dense chose the first 582 times and the second
 583 times in 1,344 conflicts. Both Dense pilots missed the 90% gate.
@@ -3503,7 +3505,7 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-29 the toolbox links all **804 numbered reports**. The 259 recent records include replications,
+As of 2026-12-29 the toolbox links all **805 numbered reports**. The 260 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
@@ -3511,7 +3513,7 @@ used open tests and left the closed exam sealed.
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
 | Columns | 121 | [C17]–[C121] | Includes the earlier [C1]–[C16] baselines |
-| LLM fundamentals | 165 | [F22]–[F164] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
+| LLM fundamentals | 166 | [F22]–[F165] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 484 | [V482]–[V485] | Skips 00048 |
 
 A link under *Related* points to a variant, baseline, diagnostic or implementation in the same family. Some earlier
@@ -3842,6 +3844,7 @@ Run `./research check` after editing.
 [F162]: llm-fundamentals/00162-name-landmarks/README.md
 [F163]: llm-fundamentals/00163-prefix-keys/README.md
 [F164]: llm-fundamentals/00164-sparse-layers/README.md
+[F165]: llm-fundamentals/00165-channel-cost/README.md
 
 [V1]: visual-motor-agent/00001-pixel-agent-and-babbling/README.md
 [V2]: visual-motor-agent/00002-acting-without-reward/README.md
