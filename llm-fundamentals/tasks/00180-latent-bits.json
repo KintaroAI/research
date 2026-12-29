@@ -1,0 +1,53 @@
+{
+  "id": "latent-bits",
+  "plan": "llm-fundamentals/tasks/00180-latent-bits.md",
+  "plan_sha256": "b3afa1d3c98674ba1db293a0b9dc1b4300711abd36b67f07e07fd5970dc5e28a",
+  "setup": "Pack frozen Ordered summaries at six precisions. Check unseen group recovery and hidden state error.",
+  "claim": "How small can the stored message be?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "identity",
+      "op": "==",
+      "limit": 0,
+      "min_count": 16384,
+      "reason": "Replicate FP32 predictions."
+    },
+    {
+      "metric": "errors",
+      "group": "size",
+      "op": "==",
+      "limit": 0,
+      "min_count": 6,
+      "reason": "Payload length."
+    }
+  ],
+  "control": [
+    {
+      "metric": "min",
+      "group": "edit",
+      "op": ">",
+      "limit": 0.001,
+      "min_count": 6,
+      "reason": "A different record changes the output."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "max",
+      "group": "isolation",
+      "op": "<=",
+      "limit": 0.0001,
+      "min_count": 6,
+      "reason": "Order of records does not affect the reader."
+    },
+    {
+      "metric": "errors",
+      "group": "read",
+      "op": "==",
+      "limit": 0,
+      "min_count": 6,
+      "reason": "Independent bit unpacking."
+    }
+  ]
+}

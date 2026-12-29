@@ -12,6 +12,9 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+**[F192](llm-fundamentals/tasks/00180-latent-bits.md) planned.** Can both
+recipients use the same packed vector?
+
 **December 29 · [F191](llm-fundamentals/00191-latent-recipient/README.md) complete.**
 A new supervised reader recovered 89.86% of unseen eight-byte groups
 exactly. [Hypothesis](LEARNED_SUMMARIES.md) · [Encoder](llm-fundamentals/00190-latent-message/README.md)
