@@ -12,20 +12,16 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-**[F175](llm-fundamentals/tasks/00163-search-reader.md) planned.** Replace dense histories
-in all layers and measure ordinary loss through 19:08 UTC.
+**December 29 · [F175](llm-fundamentals/00175-search-reader/README.md) complete.**
+Through all four layers, search with summaries beat recency by
+0.00581 and 0.02086 bits/byte but lost 0.061 against Full.
+[F174](llm-fundamentals/00174-search-routes/README.md) and the
+[interactive head](/home/user/data/research/llm-fundamentals/exp_00174/001_routes/comparison.html)
+show the routing. [Long-context catalog](LONG_CONTEXT.md).
 
-**December 29 · [F174](llm-fundamentals/00174-search-routes/README.md) complete.**
-A four-leaf tree found the strongest distant block 75–77% of the time.
-The coverage gain over Recent was 4.6 points. Even exhaustive selection
-could gain only 6.1–6.2. Keeping skipped summaries cut head error to
-0.19 with full histories. [Long-context catalog](LONG_CONTEXT.md).
-
-**Next in the two-hour study through 19:08 UTC.** Test all four layers
-with sparse histories on both F157 readers. Compare Recent to Mean with
-summaries and ordinary next-byte loss. The compact Dense timing control
-from [F173](llm-fundamentals/00173-channel-clock/README.md) remains deferred.
-[Channel comparison](/home/user/data/research/llm-fundamentals/exp_00173/001_clock/comparison.html).
+**Next through 19:08 UTC.** Locate the costly layer by restoring
+full attention one layer at a time. Seek a bounded replacement.
+The [F173](llm-fundamentals/00173-channel-clock/README.md) compact Dense control remains deferred.
 
 [December 28 interactive guide](/home/user/data/research/2026-12-28/morning.html) · [All 90 reports, plans and demos](/home/user/data/research/2026-12-28/reports.html) · [Offline ZIP](/home/user/data/research/2026-12-28.zip)
 

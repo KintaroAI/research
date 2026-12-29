@@ -1599,7 +1599,13 @@ relative output error from 0.63–0.65 to 0.19. The history used
 full attention. Check all-layer predictions and a summary-matched
 Recent control before crediting search.
 
-[F175] will test query-driven search and retained summaries through all four layers.
+[F175] **Use the selected history at every layer.** On 16 open
+8k report rows per start, the frozen F157 readers with search
+and disjoint summaries beat the same budget with recency by
+0.00581 and 0.02086 bits/byte. Both lost about 0.061 against
+Full. The gap grew to 0.117–0.125 in the last quarter. Dropping
+skipped summaries raised error from about 18% to 44–57%.
+The per-query gather implementation was much slower than Full.
 
 [F145] **separate finding a digit from choosing by order.** When two
 remote digits differed, Dense chose the first 582 times and the second

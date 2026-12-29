@@ -858,3 +858,10 @@ byte-level gain as a narrative memory improvement.
 retained much of the head output when rejected nodes contributed
 their means. Apply these decisions in every layer. Compare Recent
 and Mean with the same multiplicity correction and test recall separately.
+
+## Which layer loses information when search replaces full history?
+
+**29 December 2026.** [F175](llm-fundamentals/00175-search-reader/README.md)
+missed the 0.05 tolerance on both starts despite beating recency.
+Use a full layer only as a diagnosis. Then replace the expensive
+rescue with bounded access to similar information.

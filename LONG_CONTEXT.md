@@ -103,6 +103,10 @@ than an end-to-end model speedup.
   four-leaf beam in frozen full attention. It found 75–77% of peak
   remote blocks. Even optimal exact reads captured only 17–19% of
   remote probability. [Explore a query](/home/user/data/research/llm-fundamentals/exp_00174/001_routes/comparison.html).
+* [F175](llm-fundamentals/00175-search-reader/README.md) ran the
+  sparse policies in every layer. Query search with summaries beat
+  recency at equal reads on both starts. It still cost about 0.061
+  extra bits/byte and took longer than Full at 8K.
 
 ## Evaluation checklist
 

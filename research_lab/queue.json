@@ -1,20 +1,5 @@
 [
   {
-    "id": "search-reader",
-    "track": "integration",
-    "title": "Does bounded search preserve a frozen language model?",
-    "hypothesis": "will test query-driven search and retained summaries through all four layers.",
-    "test": "Evaluate four sparse retrieval rules versus Full through all layers of both F157 readers.",
-    "prerequisite": "Check all-open equivalence at long distances, causal suffix invariance, prefix sensitivity and Dense loss.",
-    "stop": "Stop at failed admission, nonfinite scores or 25 minutes of compute.",
-    "cost": "Two frozen models and 16 report rows each",
-    "evidence": [
-      "F157",
-      "F164",
-      "F174"
-    ]
-  },
-  {
     "id": "compact-clock",
     "track": "integration",
     "title": "Can compact Dense beat Cycle in the same training time?",

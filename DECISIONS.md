@@ -1581,3 +1581,11 @@ found widely distributed attention. The ten-point gain from
 a named-cue test exceeded the best available coverage gain.
 Keep the failed margin. Revisit selection budget if a larger
 budget recovers more useful output at measured cost.
+
+## Preserve disjoint summaries as the default frozen search baseline
+
+**29 December 2026.** [F175](llm-fundamentals/00175-search-reader/README.md)
+found that dropping the skipped regions gave 44–57% error under
+search. Retaining them lowered it to about 18%. Require a matched
+recency control and measure the late positions. Reopen dropping
+summaries if a trained reader can compensate at lower cost.

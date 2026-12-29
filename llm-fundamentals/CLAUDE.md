@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-29) · F00174 · Four branches found 75–77% of peak distant blocks. Keeping skipped summaries reduced head error. Test next-byte loss. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-29) · F00175 · Search plus summaries saved 267 and 536 mistakes against recency. Full retained a 0.061 bits/byte advantage. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 
@@ -120,6 +120,10 @@ over the last 30% of the clock. Raise the explicit 100k cap for a projected long
 [F174](00174-search-routes/README.md) checks bounded retrieval on full F157 states. Include the best possible
 four-block coverage and compare retained summaries to dropping them. Use actual
 loss after replacing all layers before claiming language quality.
+
+[F175](00175-search-reader/README.md) requires recomputing sparse history in all four layers. Keep the same
+number of summary votes and exact reads for Recent and Mean. Use the
+per-quarter loss and the readout and prefix checks.
 
 ## Build & Test Commands
 
