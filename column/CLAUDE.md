@@ -1,6 +1,6 @@
 # Column
 
-Latest check (2026-12-28) · c/00113 · Complete. Two tiny attention cells solved all 7,680 held side comparisons per start. A linear sender with the same nonlinear reader also passed. Broken wiring scored half.
+Latest check (2026-12-29) · c/00114 · Complete. One start learned every visual address. On the other, allowing diagonal routes dropped held side accuracy from 100% to 75%.
 Self-organizing competitive categorization cell — a cortical minicolumn model.
 
 ## Repository Structure
@@ -30,6 +30,9 @@ The earlier rapidly changing stream with a long memory remains a
 Run `make test verify view` in its experiment directory to check the archive
 on CPU and replay all marker flips. Fresh runs use the RTX 3090 and require
 setup and lab admission. The static shape task supplies the grouping.
+[C114](00114-cue-endpoints/README.md) pins four final C113 networks. Its
+cue reader learns from comparison labels. Check addresses and the full
+choice set separately. Restricting the choices can hide wrong scores.
 
 ## Conventions
 

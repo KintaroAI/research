@@ -29,16 +29,16 @@ The first Dense fit lost accuracy after 7,700 updates. Finish the
 matched high-rate comparison and test a lower rate before judging quality.
 On the 3090, [F145](llm-fundamentals/00145-rare-cue/README.md) stopped.
 Dense could not distinguish the first of two digits. Next check clean
-and distinct-alphabet distractors separately. Review C114 visual routing.
+and distinct-alphabet distractors separately.
 Follow with reuse of a frozen visual comparison on a third plane. Use
 the open probes only. Check the lab ledgers before resuming.
 Local F146 scratch is `/tmp/loglm-4aJuAh/001_stories`. Use `./lab status stories146` and `systemctl --user status stories146`. The Dense run resumed at 25k after the shell received SIGTERM. See `main146.log` beside the scratch folder.
 
-**Image result.** [C113](column/00113-patch-logic/README.md)
-solved all visual XOR comparisons with 920 shared parameters and supplied
-wiring. Breaking one connection dropped accuracy to half. A linear sender
-also passed. Next, let a visual cue choose the two endpoints on otherwise
-identical images. [Inspect the latent plane](/home/user/data/research/column/exp_00113/001_patch_logic/comparison.html).
+**Image result.** [C114](column/00114-cue-endpoints/README.md)
+learned all addresses on one start. On the other, allowing all routes
+cut held side results from 100% to 75%. Next include all candidates
+during practice, keeping the diagonal requests unseen. [Try the failed
+request](/home/user/data/research/column/exp_00114/001_cue_endpoints/comparison.html).
 
 **Earlier access work.** [F142](llm-fundamentals/00142-reentry/README.md)
 passed both seeds on archived predictions with a 90/10 reentry.

@@ -602,3 +602,10 @@ close the remaining 15.4% gap at 8 × 2,048 without changing logits?
 found that Dense often returned one of the two digits but did not
 reliably return the first. Can it copy one with no distractor, or one
 when the second has a different alphabet? Qualify each separately.
+
+## Does the candidate list conceal a bad address?
+
+**29 December 2026.** [C114](column/00114-cue-endpoints/README.md)
+exposed a 25-point drop on held side questions by admitting diagonal
+routes. Can competing against all routes without seeing any diagonal
+requests correct the individual addresses?

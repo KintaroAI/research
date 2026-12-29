@@ -1,5 +1,19 @@
 [
   {
+    "id": "all-endpoints",
+    "track": "exploration",
+    "title": "Expose all routes when learning visual addresses",
+    "hypothesis": "The restricted training list hides an address error that full competition can expose.",
+    "test": "Keep the same side requests and weights at initialization. Include all candidate routes in the training denominator. Recheck individual addresses and cue changes.",
+    "prerequisite": "Preserve both C113 readers and qualify held side and diagonal requests with a known route.",
+    "stop": "Reject a routing claim if the same cue swaps still fail or endpoint addresses do not transfer.",
+    "cost": "3090, two starts",
+    "evidence": [
+      "C114",
+      "C113"
+    ]
+  },
+  {
     "id": "typed-cue",
     "track": "main",
     "title": "Separate rare-byte access from order discrimination",
@@ -25,20 +39,6 @@
     "evidence": [
       "F143",
       "F9"
-    ]
-  },
-  {
-    "id": "cue-endpoints",
-    "track": "exploration",
-    "title": "Learn which visual messages to compare",
-    "cost": "small images, two seeds",
-    "hypothesis": "An observed cue can select two operands without wiring their identities into the readout.",
-    "test": "Repeat each image with multiple pair requests. Compare learned selection with oracle, fixed and shuffled wiring and a linear sender.",
-    "prerequisite": "Verify that each marker, the cue and the oracle answer survive. Balance the target within each cue. Withhold new combinations.",
-    "stop": "Reject a claimed routing gain if scrambling the cue leaves answers unchanged, or if a fixed readout performs equally well.",
-    "evidence": [
-      "C113",
-      "C109"
     ]
   },
   {

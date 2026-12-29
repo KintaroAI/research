@@ -1303,3 +1303,10 @@ time and equal data as separate comparisons.
 missed the acquisition gate for choosing the first of two digits.
 Keep order as a separate task. Only compare isolated retrieval where
 the same dense baseline can learn it.
+
+## Score the route as well as its answer
+
+**29 December 2026.** [C114](column/00114-cue-endpoints/README.md)
+achieved perfect restricted side performance with only half the
+individual addresses right on one start. Test the unrestricted list and
+swap requests on identical images before freezing a selector for reuse.

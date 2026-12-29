@@ -1320,7 +1320,12 @@ the routes and reuses every truth assignment. Test a variable
 cue before claiming learned wiring.
 [Inspect the plane](/home/user/data/research/column/exp_00113/001_patch_logic/comparison.html).
 
-[C114] is testing whether visual requests can select the endpoints.
+[C114] learned two addresses from request pictures using only final
+answer feedback. One start solved every held comparison with the frozen
+C113 readers. The other answered every side correctly when restricted
+to sides but only 75% when all pairs were available. The same failure
+appeared with a linear sender. **Test a claimed address with all routes
+available.** [Toggle the choice set](/home/user/data/research/column/exp_00114/001_cue_endpoints/comparison.html).
 
 [Back to the problem list](#find-a-tool)
 
