@@ -16,6 +16,7 @@ INPUTS = "$(OUT)" "$(CACHE)" "$(F156)" "$(F157)"
 .PHONY: test preflight run verify
 test:
 	CUDA_VISIBLE_DEVICES="" $(PYTHON) -B ../dev/test_tree_long.py
+	CUDA_VISIBLE_DEVICES="" $(PYTHON) -B ../dev/test_tree_readback.py
 preflight:
 	$(PYTHON) -Bu ../dev/tree_long.py setup $(INPUTS)
 run:
@@ -27,3 +28,8 @@ verify:
 .PHONY: samples samples-short
 samples samples-short:
 	CUDA_VISIBLE_DEVICES="" $(PYTHON) -Bu ../dev/tree_samples.py "$(OUT)" "$(F156)" "$(F157)" "$(F159)" $(if $(filter samples-short,$@),--short-only)
+
+# Read saved blocks and model states without running any new predictions.
+.PHONY: readback
+readback:
+	CUDA_VISIBLE_DEVICES="" $(PYTHON) -B ../dev/tree_readback.py "$(OUT)" "$(F157)"
