@@ -1,5 +1,21 @@
 [
   {
+    "id": "exception-budget",
+    "track": "integration",
+    "title": "Where do eight exceptional keys help most?",
+    "hypothesis": "will test whether pooling exception slots across nearby regions improves attention.",
+    "test": "Replay fixed and shared exception budgets on F178 and a controlled two-signal retrieval task.",
+    "prerequisite": "Verify native F178 answers, causal edits, damaged controls, coverage and independent candidate accounting.",
+    "stop": "Stop on invalid setup, nonfinite scores or 15 minutes per command.",
+    "cost": "Two starts, two passages, single-thread CPU.",
+    "evidence": [
+      "F178",
+      "F183",
+      "F188",
+      "F203"
+    ]
+  },
+  {
     "id": "summary-query",
     "track": "integration",
     "title": "Can a frozen reader choose which old detail to reopen?",

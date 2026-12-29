@@ -1,0 +1,77 @@
+{
+  "id": "exception-budget",
+  "plan": "llm-fundamentals/tasks/00193-exception-budget.md",
+  "plan_sha256": "c1175d4c198c1c7a4407d4186130737b714ad2c3b7309783ed42efbac9ae9321",
+  "setup": "Replay fixed and shared exception budgets on F178 and a controlled two-signal retrieval task.",
+  "claim": "Where do eight exceptional keys help most?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "capture",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Match F178 pack and verification."
+    },
+    {
+      "metric": "errors",
+      "group": "coverage",
+      "op": "==",
+      "limit": 0,
+      "min_count": 64,
+      "reason": "Every layer and head."
+    }
+  ],
+  "control": [
+    {
+      "metric": "min",
+      "group": "damage",
+      "op": ">",
+      "limit": 0.001,
+      "min_count": 64,
+      "reason": "Reversing values must alter every head."
+    },
+    {
+      "metric": "min",
+      "group": "both",
+      "op": "==",
+      "limit": 4,
+      "min_count": 3,
+      "reason": "Dense solves all controlled pairs."
+    },
+    {
+      "metric": "max",
+      "group": "damaged",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3,
+      "reason": "Deleting one requested channel must break each pair."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "max",
+      "group": "native",
+      "op": "<=",
+      "limit": 1e-05,
+      "min_count": 4096,
+      "reason": "Dense reference versus native output."
+    },
+    {
+      "metric": "max",
+      "group": "suffix",
+      "op": "<=",
+      "limit": 0.0001,
+      "min_count": 4,
+      "reason": "Archived and online suffix checks."
+    },
+    {
+      "metric": "max",
+      "group": "audit",
+      "op": "<=",
+      "limit": 1e-10,
+      "min_count": 10,
+      "reason": "Independent synthetic answers and charges."
+    }
+  ]
+}

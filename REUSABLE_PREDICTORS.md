@@ -12,6 +12,8 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+**[F205](llm-fundamentals/tasks/00193-exception-budget.md) in preparation.** Compare fixed and shared exception budgets.
+
 **[F204](llm-fundamentals/tasks/00192-summary-query.md) planned.** Try reopening
 old detail using only pre-answer attention over estimates.
 
