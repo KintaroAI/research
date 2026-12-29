@@ -323,6 +323,7 @@ pip install torch numpy
 | [00148-rate-check](./00148-rate-check/) | Complete | One start, 20k steps per fit on the 3090. Dense at 0.0015 collapsed in both graph and eager modes. At 0.0003 it reached 0.84221 and 0.84087 bits/byte. |
 | [00149-story-rate](./00149-story-rate/) | Planned | Repeat the long TinyStories comparison at 0.0003 if the short stability controls pass. |
 | [00150-thin-cue](./00150-thin-cue/) | Planned | Match 2,400 single-cue updates with a 128-to-16-to-one curriculum. |
+| [00151-qk-scale](./00151-qk-scale/) | Planned | Compare Dense and Cross at the high rate with and without head-wise query and key normalization. |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 

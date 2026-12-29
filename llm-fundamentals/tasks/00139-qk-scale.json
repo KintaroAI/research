@@ -1,0 +1,301 @@
+{
+  "id": "qk-scale",
+  "plan": "llm-fundamentals/tasks/00139-qk-scale.md",
+  "plan_sha256": "7d7268b6d7b17f56cc5a745626e6dce3d0a87251cdc8764e80f3b4d32a5da4f3",
+  "setup": "3090 BF16 Flash. F146 Dense and Cross seed 1461 from scratch with F148's first 20k TinyStories updates and 0.0015 plateau. Reuse F148 graph-high with verified.json SHA e3df9e92b728bf7df9021657d57a243fa8f6294d71ff20b471ccb1f691af12fa. Score validation (256 rows) and report (4096 rows). First-layer attention on 8 validation rows, all block ends.",
+  "claim": "Are the Q/K and value paths correct and measurable with a verified Dense collapse?",
+  "input": [
+    {
+      "metric": "shift errors",
+      "group": "train prefix",
+      "op": "==",
+      "limit": 0,
+      "min_count": 327680000,
+      "reason": "Match byte inputs and targets to F146."
+    },
+    {
+      "metric": "shift errors",
+      "group": "validation",
+      "op": "==",
+      "limit": 0,
+      "min_count": 524288,
+      "reason": "Match byte inputs and targets to F146."
+    },
+    {
+      "metric": "QK difference",
+      "group": "DenseRMS",
+      "op": "<=",
+      "limit": 0.03125,
+      "min_count": 524288,
+      "reason": "Compare real per-head vectors with FP64 to within BF16 rounding."
+    },
+    {
+      "metric": "V changes",
+      "group": "DenseRMS",
+      "op": "==",
+      "limit": 0,
+      "min_count": 262144,
+      "reason": "Keep the value projection intact."
+    },
+    {
+      "metric": "QK difference",
+      "group": "CrossRMS",
+      "op": "<=",
+      "limit": 0.03125,
+      "min_count": 524288,
+      "reason": "Compare real per-head vectors with FP64 to within BF16 rounding."
+    },
+    {
+      "metric": "V changes",
+      "group": "CrossRMS",
+      "op": "==",
+      "limit": 0,
+      "min_count": 262144,
+      "reason": "Keep the value projection intact."
+    }
+  ],
+  "control": [
+    {
+      "metric": "accuracy",
+      "group": "oracle",
+      "op": "==",
+      "limit": 1,
+      "min_count": 524288,
+      "reason": "Correct targets win and rotated targets fail."
+    },
+    {
+      "metric": "accuracy",
+      "group": "rotated",
+      "op": "==",
+      "limit": 0,
+      "min_count": 524288,
+      "reason": "Correct targets win and rotated targets fail."
+    },
+    {
+      "metric": "uniform error",
+      "group": "validation",
+      "op": "<=",
+      "limit": 1e-05,
+      "min_count": 524288,
+      "reason": "Check loss denominator and base."
+    },
+    {
+      "metric": "collapse",
+      "group": "F148 graph-high",
+      "op": ">=",
+      "limit": 0.5,
+      "min_count": 10,
+      "reason": "Require the original instability on the rescored Dense checkpoints."
+    },
+    {
+      "metric": "logit change",
+      "group": "DenseRMS",
+      "op": ">",
+      "limit": 0,
+      "min_count": 524288,
+      "reason": "Ensure the intervention changes logits."
+    },
+    {
+      "metric": "amplified raw score",
+      "group": "DenseRMS",
+      "op": ">",
+      "limit": 8,
+      "min_count": 4,
+      "reason": "Each layer must expose a scale violation on damaged projections."
+    },
+    {
+      "metric": "logit change",
+      "group": "CrossRMS",
+      "op": ">",
+      "limit": 0,
+      "min_count": 524288,
+      "reason": "Ensure the intervention changes logits."
+    },
+    {
+      "metric": "amplified raw score",
+      "group": "CrossRMS",
+      "op": ">",
+      "limit": 8,
+      "min_count": 4,
+      "reason": "Each layer must expose a scale violation on damaged projections."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "logit error",
+      "group": "Dense",
+      "op": "<=",
+      "limit": 1e-08,
+      "min_count": 524288,
+      "reason": "Match all FP64 logits on one actual validation row."
+    },
+    {
+      "metric": "relative gradient error",
+      "group": "Dense",
+      "op": "<=",
+      "limit": 1e-07,
+      "min_count": 12,
+      "reason": "Match nonzero Q K V gradients at all four layers."
+    },
+    {
+      "metric": "suffix effect",
+      "group": "Dense",
+      "op": "<=",
+      "limit": 1e-05,
+      "min_count": 3,
+      "reason": "No lookahead across the proposed cut points."
+    },
+    {
+      "metric": "buffer or step errors",
+      "group": "Dense",
+      "op": "==",
+      "limit": 0,
+      "min_count": 8,
+      "reason": "Replay sees the intended data, rate and step."
+    },
+    {
+      "metric": "relative displacement error",
+      "group": "Dense",
+      "op": "<=",
+      "limit": 0.02,
+      "min_count": 1,
+      "reason": "Graph weight update agrees with eager."
+    },
+    {
+      "metric": "logit error",
+      "group": "Cross",
+      "op": "<=",
+      "limit": 1e-08,
+      "min_count": 524288,
+      "reason": "Match all FP64 logits on one actual validation row."
+    },
+    {
+      "metric": "relative gradient error",
+      "group": "Cross",
+      "op": "<=",
+      "limit": 1e-07,
+      "min_count": 12,
+      "reason": "Match nonzero Q K V gradients at all four layers."
+    },
+    {
+      "metric": "suffix effect",
+      "group": "Cross",
+      "op": "<=",
+      "limit": 1e-05,
+      "min_count": 3,
+      "reason": "No lookahead across the proposed cut points."
+    },
+    {
+      "metric": "buffer or step errors",
+      "group": "Cross",
+      "op": "==",
+      "limit": 0,
+      "min_count": 8,
+      "reason": "Replay sees the intended data, rate and step."
+    },
+    {
+      "metric": "relative displacement error",
+      "group": "Cross",
+      "op": "<=",
+      "limit": 0.02,
+      "min_count": 1,
+      "reason": "Graph weight update agrees with eager."
+    },
+    {
+      "metric": "logit error",
+      "group": "DenseRMS",
+      "op": "<=",
+      "limit": 1e-08,
+      "min_count": 524288,
+      "reason": "Match all FP64 logits on one actual validation row."
+    },
+    {
+      "metric": "relative gradient error",
+      "group": "DenseRMS",
+      "op": "<=",
+      "limit": 1e-07,
+      "min_count": 12,
+      "reason": "Match nonzero Q K V gradients at all four layers."
+    },
+    {
+      "metric": "suffix effect",
+      "group": "DenseRMS",
+      "op": "<=",
+      "limit": 1e-05,
+      "min_count": 3,
+      "reason": "No lookahead across the proposed cut points."
+    },
+    {
+      "metric": "buffer or step errors",
+      "group": "DenseRMS",
+      "op": "==",
+      "limit": 0,
+      "min_count": 8,
+      "reason": "Replay sees the intended data, rate and step."
+    },
+    {
+      "metric": "relative displacement error",
+      "group": "DenseRMS",
+      "op": "<=",
+      "limit": 0.02,
+      "min_count": 1,
+      "reason": "Graph weight update agrees with eager."
+    },
+    {
+      "metric": "score bound",
+      "group": "DenseRMS",
+      "op": "<=",
+      "limit": 8.2,
+      "min_count": 4,
+      "reason": "Test every layer including amplified vectors and any pooled means."
+    },
+    {
+      "metric": "logit error",
+      "group": "CrossRMS",
+      "op": "<=",
+      "limit": 1e-08,
+      "min_count": 524288,
+      "reason": "Match all FP64 logits on one actual validation row."
+    },
+    {
+      "metric": "relative gradient error",
+      "group": "CrossRMS",
+      "op": "<=",
+      "limit": 1e-07,
+      "min_count": 12,
+      "reason": "Match nonzero Q K V gradients at all four layers."
+    },
+    {
+      "metric": "suffix effect",
+      "group": "CrossRMS",
+      "op": "<=",
+      "limit": 1e-05,
+      "min_count": 3,
+      "reason": "No lookahead across the proposed cut points."
+    },
+    {
+      "metric": "buffer or step errors",
+      "group": "CrossRMS",
+      "op": "==",
+      "limit": 0,
+      "min_count": 8,
+      "reason": "Replay sees the intended data, rate and step."
+    },
+    {
+      "metric": "relative displacement error",
+      "group": "CrossRMS",
+      "op": "<=",
+      "limit": 0.02,
+      "min_count": 1,
+      "reason": "Graph weight update agrees with eager."
+    },
+    {
+      "metric": "score bound",
+      "group": "CrossRMS",
+      "op": "<=",
+      "limit": 8.2,
+      "min_count": 4,
+      "reason": "Test every layer including amplified vectors and any pooled means."
+    }
+  ]
+}
