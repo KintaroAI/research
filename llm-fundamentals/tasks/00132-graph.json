@@ -1,0 +1,69 @@
+{
+  "id": "graph-speed",
+  "plan": "llm-fundamentals/tasks/00132-graph.md",
+  "plan_sha256": "685018626d136e6765ef79b023b8446b48d9f574c3df38540c30b396f3ecaa81",
+  "setup": "BF16 Flash, 4090, F143 Dense and Cross, 5 shapes each, eight updates each.",
+  "claim": "Does capture preserve changing inputs, predictions and learning?",
+  "input": [
+    {
+      "metric": "stale",
+      "group": "batch or rate",
+      "op": "==",
+      "limit": 0,
+      "min_count": 80,
+      "reason": "Every replay must see the new batch and rate."
+    }
+  ],
+  "control": [
+    {
+      "metric": "detected",
+      "group": "first batch or rate",
+      "op": "==",
+      "limit": 1,
+      "min_count": 70,
+      "reason": "The check catches repeated initial inputs."
+    },
+    {
+      "metric": "nonzero",
+      "group": "weight change",
+      "op": "==",
+      "limit": 1,
+      "min_count": 10,
+      "reason": "Confirm every fit updates."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "step errors",
+      "group": "optimizer",
+      "op": "==",
+      "limit": 0,
+      "min_count": 80,
+      "reason": "Every weight must advance every step."
+    },
+    {
+      "metric": "max loss delta",
+      "group": "replay",
+      "op": "<=",
+      "limit": 0.01,
+      "min_count": 80,
+      "reason": "Compare against the eager rate schedule."
+    },
+    {
+      "metric": "relative difference",
+      "group": "displacement",
+      "op": "<=",
+      "limit": 0.02,
+      "min_count": 10,
+      "reason": "Exclude a stale optimizer."
+    },
+    {
+      "metric": "suffix effect",
+      "group": "causality",
+      "op": "<=",
+      "limit": 1e-05,
+      "min_count": 10,
+      "reason": "Future input cannot affect earlier scores."
+    }
+  ]
+}

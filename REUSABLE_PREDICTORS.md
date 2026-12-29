@@ -1,6 +1,6 @@
 # A network of reusable predictors
 
-**Research plan · 28 December 2026** · [Toolbox](TOOLBOX.md) · [Branching](BRANCHING.md) · [Earlier routed prediction plan](RESEARCH_PLAN.md)
+**Research plan · 29 December 2026** · [Toolbox](TOOLBOX.md) · [Branching](BRANCHING.md) · [Earlier routed prediction plan](RESEARCH_PLAN.md)
 
 > Can a network of predictors learn continuously if each predictor can decide when to participate,
 > when to learn, when to preserve an existing computation and which other predictors to connect to?
@@ -22,11 +22,13 @@ Updates ran 2.90× as fast at 32,768 bytes but took 44% longer at
 fits a repeated cue survived at 97.27–100%, falling to 12.5% without
 remote summaries. [Explore the crossover](/home/user/data/research/llm-fundamentals/exp_00143/001_crossed/comparison.html).
 
-**Next proposed comparison.** See `./lab queue rare-cue`. Shrink
-the repeated cue to one byte with matched distractors. Require a
-working dense control before attributing errors to pooled history.
-Both campaigns finished early on success. No jobs remain.
-Keep the closed exam sealed.
+**Active through 06:01 CST on 29 December.** First verify the full
+training step under CUDA graph capture (F144). Then compare Dense and
+Cross on longer TinyStories runs at matched data and time. On the
+3090 test learned visual routing (C114) and rare remote details (F145).
+Follow with reuse of a frozen visual comparison on a third plane. Use
+the open probes only. Check the lab ledgers before resuming.
+Local scratch for F144 is `/tmp/loglm-4aJuAh/001_graph`.
 
 **Image result.** [C113](column/00113-patch-logic/README.md)
 solved all visual XOR comparisons with 920 shared parameters and supplied

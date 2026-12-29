@@ -1,9 +1,36 @@
 [
   {
+    "id": "graph-speed",
+    "track": "infrastructure",
+    "title": "Reduce overhead at 2,048 bytes",
+    "cost": "4090, fixed-shape benchmarks",
+    "hypothesis": "Capturing the whole step removes enough host dispatch time to narrow the short-context gap.",
+    "test": "Capture the same optimizer step for both arms. Time matched eager and graph replays on the same device and across contexts.",
+    "prerequisite": "Verify changing inputs, dynamic rates, all optimizer steps and parameters against eager execution.",
+    "stop": "Reject a stale update or a regression. Never infer faster learning from operation counts.",
+    "evidence": [
+      "F143"
+    ]
+  },
+  {
+    "id": "story-depth",
+    "track": "main",
+    "title": "Compare longer TinyStories learning",
+    "cost": "4090, matched byte streams",
+    "hypothesis": "Cross stays close to full attention in held story loss after much more training.",
+    "test": "Match the data and schedule, evaluate at equal time too. Read uncurated completions. Include fresh held stories and a control with no distant summaries.",
+    "prerequisite": "Check exact story and target separation, correct byte alignment and causal inference. Qualify any faster training path.",
+    "stop": "No quality substitution claim if Dense is undertrained or if the effect reverses across starts.",
+    "evidence": [
+      "F143",
+      "F9"
+    ]
+  },
+  {
     "id": "rare-cue",
     "track": "main",
     "title": "Preserve a single remote detail at low cost",
-    "cost": "4090, matched causal recall",
+    "cost": "3090, matched causal recall",
     "hypothesis": "Older block means lose rare details that exact access could recover.",
     "test": "Taper a repeated digit from 128 occurrences to one. Use matched fillers and controlled distractors. Compare Cross with Local and Dense before adding a bounded second lookup.",
     "prerequisite": "Confirm Dense can learn at each tested difficulty and local suffixes do not predict the answer. Match context capacity and count routing work.",
