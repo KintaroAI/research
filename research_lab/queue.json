@@ -30,22 +30,6 @@
     ]
   },
   {
-    "id": "prompt-shift",
-    "track": "integration",
-    "title": "Can requested reads recover a name written late in the history?",
-    "hypothesis": "will move both mentions beyond the exact prefix before testing requested reads.",
-    "test": "Shift both F212 mentions by 6144 bytes of ordinary report text. Compare Local and Search with no call, a requested full read or a displaced one.",
-    "prerequisite": "Rebuild all inputs and distractor counts. Reproduce F195 and F212 controls, then qualify shifted Dense and the exact read path.",
-    "stop": "Stop on failed admission, nonfinite results, verification mismatch or ten minutes per command.",
-    "cost": "Two frozen F157 models, 256 paired 8K stories, seven readers.",
-    "evidence": [
-      "F189",
-      "F195",
-      "F210",
-      "F212"
-    ]
-  },
-  {
     "id": "bridge-long",
     "track": "integration",
     "title": "Can one exact layer retain the name after 100k steps?",

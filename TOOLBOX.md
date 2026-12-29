@@ -1767,7 +1767,11 @@ three queries retained 88 and 93 medium pairs in a cropped reader.
 One byte later it retained 12 and 9. The initial itself was supplied.
 Ordinary loss worsened and the final quarter got no requests.
 
-[F217] will move both mentions beyond the exact prefix before testing requested reads.
+[F217] **Change the absolute location at fixed gap.** A late full read
+recovered 97 and 99 medium pairs near the opening but only 11 and
+23 after adding 6,144 bytes. Search alone got 119 and 118 there.
+Dense far recall improved too. Separate position signals from
+the amount and content of preceding context.
 
 [F218] will test whether child messages help locate four useful details beyond the positional prior.
 

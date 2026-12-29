@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-29)** · 220 experiments listed. [F00216](00216-prompt-auto/README.md). The observed initial triggered useful exact reads, but degraded other text.
+**State (2026-12-29)** · 220 experiments listed. [F00217](00217-prompt-shift/README.md). An explicit read failed after moving both mentions later.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -389,7 +389,7 @@ pip install torch numpy
 | [00214-bridge-long](./00214-bridge-long/) | Planned | Can one exact layer retain the name after 100k steps? |
 | [00215-remote-votes](./00215-remote-votes/) | Missed second start | Eight count-weighted averages restored 92.92% and 89.42% of the text loss gap. Medium names survived, but just one far pair per start did. |
 | [00216-prompt-auto](./00216-prompt-auto/) | Failed ordinary text gate | After an observed capital, three exact reads raised Local from zero to 88 and 93 medium pairs. Ordinary loss rose 0.024 and 0.030 bits per byte. |
-| [00217-prompt-shift](./00217-prompt-shift/) | Planned | Can requested reads recover a name written late in the history? |
+| [00217-prompt-shift](./00217-prompt-shift/) | Failed after the shift | With the same gaps after 6,144 extra bytes, Local Ask fell from 97 and 99 medium pairs to 11 and 23. Search alone kept 119 and 118. |
 | [00218-summary-detail](./00218-summary-detail/) | Planned | Does the address search need a finer memory? |
 | [00219-native-retry](./00219-native-retry/) | Planned | Can a native Key reader use four requested exact reads? |
 

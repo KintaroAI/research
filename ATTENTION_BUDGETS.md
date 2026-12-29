@@ -219,3 +219,12 @@ gave 12 and 9. Ordinary text got worse by 0.024 and 0.030 bits
 per byte. Of 832 bursts on 32 passages, 704 landed in the first
 quarter and none in the last. A logarithmic spending limit alone
 cannot ensure a timely read.
+
+### When the source is late too
+
+[F217](llm-fundamentals/00217-prompt-shift/README.md) moved both
+mentions 6,144 bytes later, keeping their distance and alignment.
+Local Ask dropped from 97 and 99 medium pairs to 11 and 23.
+Search already kept 119 and 118 without a request. Dense improved
+dramatically at the longer gaps. Compare a phase change alone
+and a real prefix before attributing that change to stored evidence.

@@ -1808,3 +1808,8 @@ found a small benefit for the per-head allocation. The extra key signal did not 
 
 **29 December 2026.** [F215](llm-fundamentals/00215-remote-votes/README.md)
 found large gains from each ingredient in frozen readers. Future experiments that change the amount of memory should account for normalization and evaluate full text as well as targeted questions.
+
+## Keep exact-read demonstrations at several positions
+
+**29 December 2026.** [F217](llm-fundamentals/00217-prompt-shift/README.md)
+found a strong apparent Local rescue near the opening disappeared after adding a prefix. Test the same gap at multiple positions, and include the routine reader without a request.

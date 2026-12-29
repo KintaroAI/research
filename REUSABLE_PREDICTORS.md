@@ -12,17 +12,15 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-**[F219](llm-fundamentals/tasks/00207-native-retry.md) planned.** Can the native Key weights use an explicit request after compressed history? Compare to matched Dense and displaced reads.
-
 **December 29 · [Five-priority study](TREE_RESEARCH.md) through 00:47 UTC.**
-[F216](llm-fundamentals/00216-prompt-auto/README.md) · After an observed capital, three exact reads raised Local from zero to 88 and 93 medium pairs. Ordinary loss rose 0.024 and 0.030 bits per byte.
+[F217](llm-fundamentals/00217-prompt-shift/README.md) · With the same gaps after 6,144 extra bytes, Local Ask fell from 97 and 99 medium pairs to 11 and 23. Search alone kept 119 and 118.
 
-Verify shifted name placement in F217. Continue F202 and the qualified F214. Test finer index messages in F218.
+Continue F202. Run F218 and F219 after the second Key checkpoint, then F214. Separate the position signal from actual history in the shifted probe.
 
 Open work, including checks in progress
 
-[F202](llm-fundamentals/00202-branch-long/README.md) · [F214](llm-fundamentals/00214-bridge-long/README.md) · [F217](llm-fundamentals/00217-prompt-shift/README.md)
-[F218](llm-fundamentals/00218-summary-detail/README.md)
+[F202](llm-fundamentals/00202-branch-long/README.md) · [F214](llm-fundamentals/00214-bridge-long/README.md) · [F218](llm-fundamentals/00218-summary-detail/README.md)
+[F219](llm-fundamentals/00219-native-retry/README.md)
 
 [Earlier search guide](/home/user/data/research/2026-12-29-search/index.html) · [Learned summaries](LEARNED_SUMMARIES.md)
 · [Budgeted attention](ATTENTION_BUDGETS.md) · [Replay](ATTENTION_REPLAY.md)

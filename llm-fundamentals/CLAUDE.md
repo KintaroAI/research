@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-29) · F00216 · The observed initial triggered useful exact reads, but degraded other text. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-29) · F00217 · An explicit read failed after moving both mentions later. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 
@@ -222,6 +222,8 @@ count direct errors for both sets of phrases. Stop before report edits.
 [F215](00215-remote-votes/README.md) separates which old keys to keep from how many votes they represent.
 
 [F216](00216-prompt-auto/README.md) compares a causal uppercase cue with equal allocated reads delayed by one or 64 bytes.
+
+[F217](00217-prompt-shift/README.md) moves both mentions by the same offset and checks stored evidence before retrying.
 
 ## Build & Test Commands
 
