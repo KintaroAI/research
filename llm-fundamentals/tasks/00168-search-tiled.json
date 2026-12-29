@@ -1,0 +1,85 @@
+{
+  "id": "search-tiled",
+  "plan": "llm-fundamentals/tasks/00168-search-tiled.md",
+  "plan_sha256": "3ce8adc6e7162216194eb99de0f0745cd96069758d9c5e4a12975f3827f7c703",
+  "setup": "Use aligned causal tiles, two summary budgets, full and recency controls in every layer.",
+  "claim": "Does sharing the route for 32 bytes preserve whole-model prediction?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "identities",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "F179 records and F157 weights."
+    },
+    {
+      "metric": "errors",
+      "group": "target shift",
+      "op": "==",
+      "limit": 0,
+      "min_count": 131072,
+      "reason": "All next-byte targets match."
+    }
+  ],
+  "control": [
+    {
+      "metric": "max",
+      "group": "native bpb",
+      "op": "<",
+      "limit": 1,
+      "min_count": 16384,
+      "reason": "Require competent frozen weights."
+    },
+    {
+      "metric": "min",
+      "group": "earlier edit",
+      "op": ">",
+      "limit": 0.0001,
+      "min_count": 8,
+      "reason": "Old text must affect prediction."
+    },
+    {
+      "metric": "max",
+      "group": "constant keys",
+      "op": "<=",
+      "limit": 0.0001,
+      "min_count": 4,
+      "reason": "Identical keys allow exact summaries."
+    },
+    {
+      "metric": "min",
+      "group": "wrong keys",
+      "op": ">",
+      "limit": 0.001,
+      "min_count": 4,
+      "reason": "Destroying the key correspondence changes the answer."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "max",
+      "group": "numpy",
+      "op": "<=",
+      "limit": 0.0001,
+      "min_count": 64,
+      "reason": "Check reads against offline replay."
+    },
+    {
+      "metric": "max",
+      "group": "future edit",
+      "op": "<=",
+      "limit": 0.0001,
+      "min_count": 8,
+      "reason": "No tile lookahead."
+    },
+    {
+      "metric": "max",
+      "group": "readout",
+      "op": "<=",
+      "limit": 0.0001,
+      "min_count": 16384,
+      "reason": "Validate FP64 losses."
+    }
+  ]
+}

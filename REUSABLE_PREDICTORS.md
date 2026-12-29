@@ -12,6 +12,9 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+**[F180](llm-fundamentals/tasks/00168-search-tiled.md) planned.** Measure loss and elapsed
+time in the assembled model on further open sequences.
+
 **December 29 · [F179](llm-fundamentals/00179-attention-sharing/README.md) complete.**
 Sharing routes for 32 queries while scoring each separately passed
 the [offline replay](ATTENTION_REPLAY.md) test. Sharing 128 failed.

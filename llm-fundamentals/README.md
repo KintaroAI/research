@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-29)** · 180 experiments listed. [F00179](00179-attention-sharing/README.md). Sharing selected addresses across 32 bytes preserved most of the offline output gain. Test real prediction and cost.
+**State (2026-12-29)** · 181 experiments listed. [F00179](00179-attention-sharing/README.md). Sharing selected addresses across 32 bytes preserved most of the offline output gain. Test real prediction and cost.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -352,6 +352,7 @@ pip install torch numpy
 | [00177-search-groups](./00177-search-groups/) | Negative | Eight time groups in layer two helped every row. Learned clusters had no consistent lead. Both lost over 0.05 bits/byte against Full. |
 | [00178-attention-replay](./00178-attention-replay/) | Passed | Standalone NumPy replay reproduced 8,192 native attention outputs within 0.000003. Using the previous query more than doubled error despite similar block hits. |
 | [00179-attention-sharing](./00179-attention-sharing/) | Passed | One search per 32 bytes kept over half the benefit of fresh routes in offline replay. Sharing for 128 failed. Each byte still computed its own scores. |
+| [00180-search-tiled](./00180-search-tiled/) | Planned | Does sharing the route for 32 bytes preserve whole-model prediction? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 
