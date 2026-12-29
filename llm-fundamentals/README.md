@@ -320,6 +320,7 @@ pip install torch numpy
 | [00145-rare-cue](./00145-rare-cue/) | Blocked | Two Dense pilots failed the two-digit control. Random placement gave 582/1,344 correct and centered 576/1,344 in conflicts. Stopped before testing pooling. |
 | [00146-story-depth](./00146-story-depth/) | Running | Longer TinyStories fits with matched data and time. Compare held text scores and uncurated completions. |
 | [00147-typed-cue](./00147-typed-cue/) | Running | Qualify clean cue sizes and a different-alphabet decoy separately on four readers. |
+| [00148-rate-check](./00148-rate-check/) | Running | Test plateau rate and graph capture separately in the first 20k Dense updates. |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 

@@ -1,0 +1,149 @@
+{
+  "id": "rate-check",
+  "plan": "llm-fundamentals/tasks/00136-rate-check.md",
+  "plan_sha256": "7aa15e102f7a38f84ddd8018775675399f221cd5308223f58f0f95b548163960",
+  "setup": "RTX 3090, F146 Dense seed 1461, same 800000-row TinyStories permutation, 8 x 2048, BF16 Flash, eager vs captured at .0015 and .0003. F146 next-byte scoring on 256 validation rows.",
+  "claim": "Does the matched update and readout work in both modes at both rates, including a useful low-rate graph fit?",
+  "input": [
+    {
+      "metric": "shift errors",
+      "group": "train prefix",
+      "op": "==",
+      "limit": 0,
+      "min_count": 327680000,
+      "reason": "Verify GPU inputs and targets against raw bytes."
+    },
+    {
+      "metric": "shift errors",
+      "group": "validation",
+      "op": "==",
+      "limit": 0,
+      "min_count": 524288,
+      "reason": "Verify GPU inputs and targets against raw bytes."
+    },
+    {
+      "metric": "repeat rows",
+      "group": "train prefix",
+      "op": "==",
+      "limit": 0,
+      "min_count": 160000,
+      "reason": "Check eligible target rows once each."
+    }
+  ],
+  "control": [
+    {
+      "metric": "accuracy",
+      "group": "oracle",
+      "op": "==",
+      "limit": 1,
+      "min_count": 524288,
+      "reason": "Correct logits win. A one-byte rotation must fail."
+    },
+    {
+      "metric": "accuracy",
+      "group": "rotated",
+      "op": "==",
+      "limit": 0,
+      "min_count": 524288,
+      "reason": "Correct logits win. A one-byte rotation must fail."
+    },
+    {
+      "metric": "uniform error",
+      "group": "validation",
+      "op": "<=",
+      "limit": 1e-05,
+      "min_count": 524288,
+      "reason": "Confirm denominator and base."
+    },
+    {
+      "metric": "bits per byte",
+      "group": "graph low 3000",
+      "op": "<",
+      "limit": 3.29849,
+      "min_count": 524288,
+      "reason": "Require learning beyond the F146 bigram threshold."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "suffix effect",
+      "group": "train",
+      "op": "<=",
+      "limit": 1e-05,
+      "min_count": 3,
+      "reason": "Check causality near boundaries."
+    },
+    {
+      "metric": "buffer or step errors",
+      "group": "high",
+      "op": "==",
+      "limit": 0,
+      "min_count": 16,
+      "reason": "Both modes must update on the intended batch and rate."
+    },
+    {
+      "metric": "stale detection",
+      "group": "high",
+      "op": "==",
+      "limit": 1,
+      "min_count": 7,
+      "reason": "A stuck batch and rate must be detectable after step one."
+    },
+    {
+      "metric": "loss difference",
+      "group": "high",
+      "op": "<=",
+      "limit": 0.01,
+      "min_count": 8,
+      "reason": "Bound the effect of capture on early losses."
+    },
+    {
+      "metric": "relative displacement error",
+      "group": "high",
+      "op": "<=",
+      "limit": 0.02,
+      "min_count": 1,
+      "reason": "Check the actual change in weights at this rate."
+    },
+    {
+      "metric": "buffer or step errors",
+      "group": "low",
+      "op": "==",
+      "limit": 0,
+      "min_count": 16,
+      "reason": "Both modes must update on the intended batch and rate."
+    },
+    {
+      "metric": "stale detection",
+      "group": "low",
+      "op": "==",
+      "limit": 1,
+      "min_count": 7,
+      "reason": "A stuck batch and rate must be detectable after step one."
+    },
+    {
+      "metric": "loss difference",
+      "group": "low",
+      "op": "<=",
+      "limit": 0.01,
+      "min_count": 8,
+      "reason": "Bound the effect of capture on early losses."
+    },
+    {
+      "metric": "relative displacement error",
+      "group": "low",
+      "op": "<=",
+      "limit": 0.02,
+      "min_count": 1,
+      "reason": "Check the actual change in weights at this rate."
+    },
+    {
+      "metric": "buffer or step errors",
+      "group": "graph low pilot",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3,
+      "reason": "Check steps 999, 1000 and 1001 around peak rate."
+    }
+  ]
+}

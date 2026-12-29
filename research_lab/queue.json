@@ -14,6 +14,20 @@
     ]
   },
   {
+    "id": "rate-check",
+    "track": "infrastructure",
+    "title": "Diagnose an unstable full-attention control",
+    "cost": "3090, one Dense seed and 20k updates",
+    "hypothesis": "The higher sustained rate destabilizes Dense with or without graph capture.",
+    "test": "Cross eager and captured updates with the 0.0015 plateau and a fivefold reduction. Match the first 20,000 updates of the same TinyStories stream.",
+    "prerequisite": "Check F146 data and draw identity, actual optimizer steps and early rate changes on the 3090. Confirm a useful low-rate fit.",
+    "stop": "If instability does not reproduce, keep the cause open. Do not recommend an unstable rate for the longer comparison.",
+    "evidence": [
+      "F146",
+      "F144"
+    ]
+  },
+  {
     "id": "typed-cue",
     "track": "main",
     "title": "Separate rare-byte access from order discrimination",
