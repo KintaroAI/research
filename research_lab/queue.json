@@ -1,5 +1,20 @@
 [
   {
+    "id": "channel-names",
+    "track": "integration",
+    "title": "Can the crossed readers use an earlier name?",
+    "hypothesis": "will check paired earlier-name use separately from ordinary byte loss, with full attention throughout.",
+    "test": "Score both substitutions in 370 open stories that fit the 512-byte context, with frozen F166 and F167 readers.",
+    "prerequisite": "Verify split, name spans, readers, full candidate scoring and independent replay. Qualify same-width Dense on 32 near pilots.",
+    "stop": "No main scoring if prior artifacts or controls fail. Require a strong Dense for claims of retention.",
+    "cost": "Frozen, under ten minutes across both GPUs",
+    "evidence": [
+      "F158",
+      "F166",
+      "F167"
+    ]
+  },
+  {
     "id": "channel-budget",
     "track": "integration",
     "title": "Is it better to use a smaller ordinary Transformer?",

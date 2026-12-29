@@ -12,6 +12,9 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+**Frozen follow-up** · [F168](llm-fundamentals/tasks/00156-channel-names.md) uses 370 name pairs
+short enough for 512-byte context. Wait for both F166 and F167 checkpoint checks.
+
 **Next control** · [F167](llm-fundamentals/tasks/00155-channel-budget.md) compares compact Dense
 to wide grouped readers using the same F166 training schedule. Run after the current full-width fits.
 

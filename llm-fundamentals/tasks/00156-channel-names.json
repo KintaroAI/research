@@ -1,0 +1,61 @@
+{
+  "id": "channel-names",
+  "plan": "llm-fundamentals/tasks/00156-channel-names.md",
+  "plan_sha256": "b924ad4a5daedfe9d9d66cc2cd13c765a953d090b0caada6408a7d0b4ebc10c7",
+  "setup": "Score both substitutions in 370 open stories that fit the 512-byte context, with frozen F166 and F167 readers.",
+  "claim": "Can the crossed readers use an earlier name?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "inputs",
+      "op": "==",
+      "limit": 0,
+      "min_count": 402,
+      "reason": "Reconstruct F158 held-out inputs with both changed spans."
+    },
+    {
+      "metric": "verified",
+      "group": "checkpoints",
+      "op": "==",
+      "limit": 1,
+      "min_count": 26,
+      "reason": "Load only final verified states."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "known decisions",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3,
+      "reason": "Require exact, reversed and prior-only scorers."
+    },
+    {
+      "metric": "accuracy",
+      "group": "near dense",
+      "op": ">=",
+      "limit": 0.75,
+      "min_count": 128,
+      "reason": "Require a meaningful Dense control on near examples."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "suffix",
+      "group": "before names",
+      "op": "<=",
+      "limit": 1e-05,
+      "min_count": 26,
+      "reason": "Forbid future keys."
+    },
+    {
+      "metric": "replay",
+      "group": "pilot log scores",
+      "op": "<=",
+      "limit": 1e-07,
+      "min_count": 832,
+      "reason": "Recompute all candidate scores."
+    }
+  ]
+}
