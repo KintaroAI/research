@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-29)** · 162 experiments listed. [F00159](00159-normalized-cost/README.md). Tree trained 1.50× as fast at 8k and tied Dense at 2k on a 4090. Grouped channels cost more time.
+**State (2026-12-29)** · 163 experiments listed. [F00159](00159-normalized-cost/README.md). Tree trained 1.50× as fast at 8k and tied Dense at 2k on a 4090. Grouped channels cost more time.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -334,6 +334,7 @@ pip install torch numpy
 | [00159-normalized-cost](./00159-normalized-cost/) | Complete | In four matched 4090 rounds Tree ran 1.501–1.504× as fast as Dense at 8,192. Halving parameters by grouping channels slowed both readers. |
 | [00160-summary-content](./00160-summary-content/) | Planned | Replace remote summaries with the same positions in a separate stream. Test whether content matters. |
 | [00161-tree-long](./00161-tree-long/) | Planned | Train full channel projections with pooled history at 8,192 bytes after the F156 control won twice. |
+| [00162-name-landmarks](./00162-name-landmarks/) | Planned | Compare exact bytes at capitals with a random sample in two frozen full readers. |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 

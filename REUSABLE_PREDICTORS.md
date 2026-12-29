@@ -33,7 +33,9 @@ Audit both starts, review samples blind, then check the
 at 11:08 UTC. See `./lab status tree161` and
 `/tmp/loglm-4aJuAh/161/main.log`. The second fit needs a 10% time
 reserve before 11:49 UTC. Compare quality across matched data and use
-F159 for speed. Keep the closed exam sealed.
+F159 for speed. Keep the closed exam sealed. After F160, try
+[F162](llm-fundamentals/tasks/00150-name-landmarks.md) on the 3090.
+It tests exact older positions around capitals on frozen Dense.
 
 **Methods.** [F151](llm-fundamentals/00151-qk-scale/README.md)
 normalized queries and keys after several late collapses. All eight
