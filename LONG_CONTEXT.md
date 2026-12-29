@@ -193,6 +193,9 @@ resembles the event. This remains a proposal for video.
 * [F186](llm-fundamentals/00186-search-lookup/README.md) found
   that rerouting at the question improved recall. Exact attention
   on that row recovered all groups on one start and 71/96 on the other.
+* [F187](llm-fundamentals/00187-search-suffix/README.md)
+  recomputed a causal suffix. Restoring 32 positions met both
+  recall gates, 1024 gave perfect outcomes. Confidence missed errors.
 
 ## Evaluation checklist
 

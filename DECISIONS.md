@@ -1668,3 +1668,10 @@ generalizing these results to natural language.
 showed that restoring the exact final query recovered all groups
 on one start and only 71/96 on another. Do not equate exactness on
 one fixed history with exactness through earlier layers.
+
+## Retain causal suffix recomputation as a recovery control
+
+**29 December 2026.** [F187](llm-fundamentals/00187-search-suffix/README.md)
+cleared the recall gate at 32 positions. Account for the initial
+sparse pass. A high-confidence answer was insufficient to exclude
+errors or establish trustworthy stopping.

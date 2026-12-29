@@ -1,19 +1,5 @@
 [
   {
-    "id": "search-suffix",
-    "track": "integration",
-    "title": "How far back should a more expensive read begin?",
-    "hypothesis": "will expand the exact suffix and test a confidence-based retry on two qualified readers.",
-    "test": "Recompute exact suffixes on the F186 sparse states. Compare a confidence trigger and equal-depth shuffles.",
-    "prerequisite": "Check old scores, endpoint agreement, independent masks, edits and a skipped question control.",
-    "stop": "Stop at failed admission or 12 minutes compute.",
-    "cost": "Two starts and probes with 11 suffix conditions. No training.",
-    "evidence": [
-      "F185",
-      "F186"
-    ]
-  },
-  {
     "id": "compact-clock",
     "track": "integration",
     "title": "Can compact Dense beat Cycle in the same training time?",

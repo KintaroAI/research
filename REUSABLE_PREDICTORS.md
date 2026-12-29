@@ -12,17 +12,15 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-**[F187](llm-fundamentals/tasks/00175-search-suffix.md) planned.** Reopen longer
-suffixes through the exact endpoint and test when to retry.
+**December 29 · [F187](llm-fundamentals/00187-search-suffix/README.md) complete.**
+Restoring the last 32 positions in all layers cleared the synthetic
+recall gate. At 1024 all groups passed. Confidence left errors.
+[Memory as a language](LEARNED_SUMMARIES.md) · [Budgets](ATTENTION_BUDGETS.md)
+· [Replay](ATTENTION_REPLAY.md).
 
-**December 29 · [F186](llm-fundamentals/00186-search-lookup/README.md) complete.**
-Fresh search helped. Full final attention restored only 71/96
-groups on one start. [Qualified readers](llm-fundamentals/00185-search-shift/README.md)
-· [Read budgets](ATTENTION_BUDGETS.md) · [Learned summaries](LEARNED_SUMMARIES.md).
-
-**Next through 19:08 UTC.** Localize the deficit by expanding
-exact reads through the suffix. Try keeping exceptions to mean
-summaries. Preserve the separate F173 channel timing follow-up.
+**Next through 19:08 UTC.** Compare preserving exceptions in
+summaries with ordinary averages and a fixed allocation. Keep
+learned summaries and the F173 timing test distinct.
 
 [December 28 interactive guide](/home/user/data/research/2026-12-28/morning.html) · [All 90 reports, plans and demos](/home/user/data/research/2026-12-28/reports.html) · [Offline ZIP](/home/user/data/research/2026-12-28.zip)
 

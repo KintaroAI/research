@@ -1649,7 +1649,12 @@ Change just the last read in every layer. A fresh query helped both
 readers but neither passed. Literal markers solved one reader. Even
 full final attention recovered only 71/96 groups on the other.
 
-[F187] will expand the exact suffix and test a confidence-based retry on two qualified readers.
+[F187] **Spend additional attention on a suffix.** On two synthetic
+associations, one dense last row failed on one start. Restoring
+32 positions in every layer first cleared all gates. Restoring
+1024 solved every group. Confidence retries passed but missed
+19 and 24 errors at confidence above 99%. Count the initial
+sparse pass as well as every retry.
 
 [F145] **separate finding a digit from choosing by order.** When two
 remote digits differed, Dense chose the first 582 times and the second

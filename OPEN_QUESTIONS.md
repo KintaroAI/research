@@ -945,3 +945,11 @@ missed 25 groups on each probe even after restoring final attention
 on one start. Increase the exact suffix from one byte to both
 question bytes, then longer spans. Compare earlier recomputation
 with access to exact leaf locations.
+
+## Can preserving an outlier reduce the need to reopen the past?
+
+**29 December 2026.** [F187](llm-fundamentals/00187-search-suffix/README.md)
+needed up to 1024 restored positions for perfect answers in this
+grid. Preserve a representative exception and average the rest.
+Check against time subdivisions and random exceptions at equal
+summary counts.

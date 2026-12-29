@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-29) · F00186 · Fresh lookup helped both starts. Opening all final leaves solved just one. Locate the remaining prefix error. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-29) · F00187 · A 32-byte exact suffix restored qualifying recall. Test protecting rare details before paying for retries. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 
@@ -158,6 +158,9 @@ which includes the input hook, for qualified synthetic retrieval tests.
 
 [F186](00186-search-lookup/README.md) compares final reads against the same sparse history. Trace per-head
 access, paired answer changes and an exhaustive final question.
+
+[F187](00187-search-suffix/README.md) recomputes causal suffixes from a common sparse prefix. Charge all retries
+and check errors that survive high-confidence exits.
 
 ## Build & Test Commands
 
