@@ -1764,3 +1764,8 @@ qualified all five designs. Carry matched moments and count the pilot in the ful
 
 **29 December 2026.** [F203](llm-fundamentals/00203-attention-idle/README.md)
 used identical read counts and the same total refinement work. Idle scheduling freed foreground work, but chronology alone gave better late answers.
+
+## Check which adaptive reads are affordable before fitting a selector
+
+**29 December 2026.** [F206](llm-fundamentals/00206-attention-credit/README.md)
+spent the same amount as Time8, but even the best upgrade per four questions lost overall. Include the decision probe in the price.

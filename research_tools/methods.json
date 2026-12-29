@@ -1925,7 +1925,7 @@
     ],
     "inputs": "One causal head after its Q and K transforms. Provide [time,3,width] QKV or the prepared F157 NumPy pack. GPU only for initial capture.",
     "outputs": "Full and estimated attention rows, total variation, weighted value error, exact remote retrieval, routing probes and summary counts.",
-    "evidence": "F178 reproduced 8,192 native head outputs within 0.000003 and exported two complete 8,192 by 8,192 matrices. F179 On report row 32, sharing just the path for 32 bytes retained more than half the RMS gain over recency with one or eight subgroups. F182 The progressive selector reached dense output within 8e-15 on 8192 reads. At 64/248 leaves relative error was below 10% on both report starts. F183 Fitting an allocator to six visible signals cut relative output error by 0.70% and 2.34% against equal sharing. F203 Idle work reached the same final answer as immediate maintenance with 33.75% less foreground arithmetic. F205 Query-based allocation retained all 64 synthetic distractor pairs against zero for fixed allocation.",
+    "evidence": "F178 reproduced 8,192 native head outputs within 0.000003 and exported two complete 8,192 by 8,192 matrices. F179 On report row 32, sharing just the path for 32 bytes retained more than half the RMS gain over recency with one or eight subgroups. F182 The progressive selector reached dense output within 8e-15 on 8192 reads. At 64/248 leaves relative error was below 10% on both report starts. F183 Fitting an allocator to six visible signals cut relative output error by 0.70% and 2.34% against equal sharing. F203 Idle work reached the same final answer as immediate maintenance with 33.75% less foreground arithmetic. F205 Query-based allocation retained all 64 synthetic distractor pairs against zero for fixed allocation. F206 An online balance paid for decision probes, fine reads and optional dense fallbacks without borrowing from future questions.",
     "limits": "Recorded queries assume original dense histories. Replay does not propagate approximation errors or create queries for new text. F175 tests four layers together.",
     "negative": {
       "F178": "Lag still hit 74–75% of peak blocks but more than doubled value-output error. Block hits alone are insufficient.",
@@ -1933,7 +1933,8 @@
       "F182": "At 32 leaves neither start halved error. At 16 the search gained only 5.5–6.9% against permuting fine addresses. Some individual queries regressed with extra reads.",
       "F183": "A fixed validation allocation beat the learned rule on one start. Even the oracle missed 5% on the other.",
       "F203": "Deferred outliers missed the late error gain over chronological means. The archive for a dense read required linear raw storage.",
-      "F205": "On text only 41 and 67 of 132 old peaks made the bank. No gain over ordinary chronological means."
+      "F205": "On text only 41 and 67 of 132 old peaks made the bank. No gain over ordinary chronological means.",
+      "F206": "On both starts fixed Time8 beat disagreement and the limited oracle in overall output error. An exact read leaves less for the rest."
     },
     "code": [
       "llm-fundamentals/dev/attention_replay.py:rows",
@@ -1955,11 +1956,13 @@
       "llm-fundamentals/dev/exception_budget.py",
       "llm-fundamentals/dev/exception_budget_pairs.py",
       "llm-fundamentals/dev/exception_budget_study.py",
-      "llm-fundamentals/dev/exception_budget_verify.py"
+      "llm-fundamentals/dev/exception_budget_verify.py",
+      "llm-fundamentals/dev/attention_credit.py",
+      "llm-fundamentals/dev/audit206.py"
     ],
     "related": {
       "causal-block-summaries-and-crossed-channels": "Check a promising policy in all layers after replay."
     },
-    "next": "Check how many useful entries survive indexing. Keep chronological means as a matched comparator."
+    "next": "Try assigning detail between regions within one query. Check the oracle and paid overhead before training a gate."
   }
 }

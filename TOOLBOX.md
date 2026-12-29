@@ -1734,8 +1734,6 @@ All hierarchical readers learned faster early. No long-memory claim.
 
 [F204] will test whether attention on decoded roots can choose exact details to retrieve.
 
-[F206] will test earning larger reads on difficult queries with the same cumulative work as Time8.
-
 [F207] will test balanced content sorting of old attention keys during idle periods.
 
 [F145] **separate finding a digit from choosing by order.** When two
@@ -1807,6 +1805,11 @@ QueryPool solved 64/64 clustered distractor pairs versus zero with
 one slot per region. The two-candidate bank retained only 41 and 67
 of 132 remote peaks on text. QueryFixed already used them all. Sharing
 gained under 0.5% and time means won on late output error.
+
+[F206] **Fund larger reads from past savings.** Disagreement chose a fine
+read for one quarter of questions and matched Time8 work exactly.
+Relative RMS rose 3.24% and 3.29%. Even the restricted oracle missed
+the fixed result overall. The exact option raised peak work 13.55×.
 
 ### Local token mixing
 

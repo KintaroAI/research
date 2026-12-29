@@ -149,3 +149,14 @@ only 41 and 67 of the 132 strongest old attention peaks survived
 into the two-candidate bank. Query selection already used every
 available peak at a fixed allocation. Measure candidate survival
 before optimizing which survivors get read.
+
+### Can one question borrow from an earlier one?
+
+[F206](llm-fundamentals/00206-attention-credit/README.md) allocated
+exactly the same total work as fixed Time8, with no negative balances.
+All queries began with four groups, then a quarter upgraded to 16.
+Disagreement raised overall RMS by 3.24% and 3.29%. Even choosing
+the most useful upgrade inside every group of four retrospectively
+lost overall. The occasional full read worked, but its peak cost
+was 13.55 times the fixed peak. Keep that option separate from the
+routine policy and count the decisions it displaces.

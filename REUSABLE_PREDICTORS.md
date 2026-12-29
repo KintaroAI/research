@@ -13,14 +13,14 @@ do this without task names, announced switches or a human specifying how to divi
 ## Where to resume
 
 **December 29 · [Five-priority study](TREE_RESEARCH.md) through 00:47 UTC.**
-[F205](llm-fundamentals/00205-exception-budget/README.md) · QueryPool recovered all 64 distractor pairs versus fixed zero. Text gains were below 0.5% and Time16 won.
+[F206](llm-fundamentals/00206-attention-credit/README.md) · Disagreement met the causal allowance but raised RMS by 3.24% and 3.29%. Even the limited oracle missed steady Time8 overall.
 
-Continue the 100k fits and the open reader checks. Test whether a different grouping or schedule can beat fixed temporal means.
+Verify sorted grouping. Try spending the same attention work on different intervals of a single query while the full models train.
 
 Open work, including checks in progress
 
-[F202](llm-fundamentals/00202-branch-long/README.md) · [F204](llm-fundamentals/00204-summary-query/README.md) · [F206](llm-fundamentals/00206-attention-credit/README.md)
-[F207](llm-fundamentals/00207-attention-content/README.md) · [V488](visual-motor-agent/00488-cursor-flash/README.md)
+[F202](llm-fundamentals/00202-branch-long/README.md) · [F204](llm-fundamentals/00204-summary-query/README.md) · [F207](llm-fundamentals/00207-attention-content/README.md)
+[V488](visual-motor-agent/00488-cursor-flash/README.md)
 
 [Earlier search guide](/home/user/data/research/2026-12-29-search/index.html) · [Learned summaries](LEARNED_SUMMARIES.md)
 · [Budgeted attention](ATTENTION_BUDGETS.md) · [Replay](ATTENTION_REPLAY.md)

@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-29)** · 208 experiments listed. [F00205](00205-exception-budget/README.md). Shared exceptions solved clustered pairs, with little ordinary gain.
+**State (2026-12-29)** · 208 experiments listed. [F00206](00206-attention-credit/README.md). Steady Time8 beat moving the same work between questions.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -378,7 +378,7 @@ pip install torch numpy
 | [00203-attention-idle](./00203-attention-idle/) | Negative | Idle refinement moved 33.75% of modeled foreground work at 1.72× peak bytes. Plain means won on late queries. |
 | [00204-summary-query](./00204-summary-query/) | Planned | Can a frozen reader choose which old detail to reopen? |
 | [00205-exception-budget](./00205-exception-budget/) | Negative on text | QueryPool recovered all 64 distractor pairs versus fixed zero. Text gains were below 0.5% and Time16 won. |
-| [00206-attention-credit](./00206-attention-credit/) | Planned | Can a question earn a closer read? |
+| [00206-attention-credit](./00206-attention-credit/) | Negative | Disagreement met the causal allowance but raised RMS by 3.24% and 3.29%. Even the limited oracle missed steady Time8 overall. |
 | [00207-attention-content](./00207-attention-content/) | Planned | Can idle sorting by key similarity help at the same read cost? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization

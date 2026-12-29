@@ -30,23 +30,6 @@
     ]
   },
   {
-    "id": "attention-credit",
-    "track": "integration",
-    "title": "Can a question earn a closer read?",
-    "hypothesis": "will test earning larger reads on difficult queries with the same cumulative work as Time8.",
-    "test": "Vary Time8 effort across successive queries with a causal credit cap. Compare sibling disagreement with fixed, random, reversed and oracle schedules. Measure hard and ordinary queries separately.",
-    "prerequisite": "Recover native outputs and original Time8. Check causal prefixes, a hidden spike, exact recovery and budget balances.",
-    "stop": "Stop on failed admission, nonfinite results or ten minutes per command.",
-    "cost": "NumPy CPU replay of four windows, 16 heads and two starts.",
-    "evidence": [
-      "F178",
-      "F179",
-      "F182",
-      "F183",
-      "F187"
-    ]
-  },
-  {
     "id": "summary-query",
     "track": "integration",
     "title": "Can a frozen reader choose which old detail to reopen?",
