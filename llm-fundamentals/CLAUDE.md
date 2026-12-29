@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-29) · F00149 · At peak rate 0.0003 Cross collapsed by 20k and Dense by 70k. Stop after the unstable first pair. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-29) · F00151 · Normalizing queries and keys kept both readers healthy through 20k at 0.0015 on one start. The extra work cost 33–35%. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 
@@ -30,6 +30,10 @@ a single remote digit. Check cue counts and erasure alongside step counts.
 
 [F149](00149-story-rate/README.md) shows that qualifying a learning rate at 20k
 can miss a late collapse. Retain the complete trajectory and measure both readers.
+
+[F151](00151-qk-scale/README.md) normalizes per head before pooling.
+Restore the same projection hooks for scoring and generation. The
+state dict alone cannot encode which attention transform was used.
 
 ## Build & Test Commands
 

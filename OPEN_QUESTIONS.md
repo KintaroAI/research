@@ -665,3 +665,9 @@ the unaffected corners accessible while two meanings change?
 **29 December 2026.** [F149](llm-fundamentals/00149-story-rate/README.md)
 failed at different times on Dense and Cross. Do smaller steps
 suffice for both, or is bounding the attention scores necessary?
+
+## Does controlled attention scale remain useful at long budgets?
+
+**29 December 2026.** [F151](llm-fundamentals/00151-qk-scale/README.md)
+rescued both 20k fits with a time penalty. Is a 100k fit stable,
+and does the added work erase the speed advantage at longer lengths?

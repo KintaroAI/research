@@ -1421,7 +1421,12 @@ healthy before comparing capacity. [Inspect all four traces](/home/user/data/res
 Cross had 0/512 concentrated queries on layer one and 256/512 on
 layer two. Inspect all layers when diagnosing a failure.
 [Inspect the reversal](/home/user/data/research/llm-fundamentals/exp_00149/001_stories/comparison.html).
-[F151] is testing per-head query and key normalization at the higher rate.
+[F151] scaled each query and key to unit RMS before pooling.
+At 0.0015, Dense and Cross both avoided the earlier failure through
+20k steps on one start. They scored 0.84477 and 0.96283 bits/byte.
+This costs 35.3% and 33.1% more time per update respectively.
+Restore the normalization during inference. It adds no weights.
+[Inspect the trajectories](/home/user/data/research/llm-fundamentals/exp_00151/001_scale/comparison.html).
 [F152] plans to test a changed name at its next mention in a held story.
 [F153] plans to compare real 8,192-byte training on the 3090.
 [F154] will lower the 2,048-byte peak to 0.00012 after late collapse.

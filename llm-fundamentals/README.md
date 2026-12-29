@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-29)** · 156 experiments listed. [F00149](00149-story-rate/README.md). At peak rate 0.0003 Cross collapsed by 20k and Dense by 70k. Stop after the unstable first pair.
+**State (2026-12-29)** · 156 experiments listed. [F00151](00151-qk-scale/README.md). Normalizing queries and keys kept both readers healthy through 20k at 0.0015 on one start. The extra work cost 33–35%.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -323,7 +323,7 @@ pip install torch numpy
 | [00148-rate-check](./00148-rate-check/) | Complete | One start, 20k steps per fit on the 3090. Dense at 0.0015 collapsed in both graph and eager modes. At 0.0003 it reached 0.84221 and 0.84087 bits/byte. |
 | [00149-story-rate](./00149-story-rate/) | Negative | Peak 0.0003. Dense reached 0.754 validation bits/byte at 50k and collapsed by 70k. Cross collapsed by 20k. Stopped after the first pair. |
 | [00150-thin-cue](./00150-thin-cue/) | Complete | Shrinking repeated cues to one raised Cross from 951 and 1,328 to 1,536 of 1,536 on both starts. Erasure restored 12.5%. The answer appeared 29.4× as often. |
-| [00151-qk-scale](./00151-qk-scale/) | Running | Compare Dense and Cross at the high rate with and without head-wise query and key normalization. |
+| [00151-qk-scale](./00151-qk-scale/) | Complete | Unit RMS on each query and key kept both readers learning for 20k at 0.0015. Dense 0.84477, Cross 0.96283. Both plain fits collapsed. Updates cost 33–35% more. |
 | [00152-story-name](./00152-story-name/) | Planned | Swap a single name in a held story and measure the response at the next mention, split by distance. |
 | [00153-story-long](./00153-story-long/) | Planned | Compare the learning and speed of Dense and Cross on native 8,192-byte rows. |
 | [00154-story-small-rate](./00154-story-small-rate/) | Running | Reduce only the peak rate after Dense lost accuracy on the first F149 start. |

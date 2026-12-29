@@ -1700,7 +1700,7 @@
     ],
     "inputs": "A fixed byte context divisible by 128, projected keys and values, four layers at width 256. Each layer reads the previous full block and the causal part of the current block. Use half-open disjoint ranges for more distant history.",
     "outputs": "Next-byte logits, group and attention costs, peak memory and full update time. A streaming cache keeps two detailed blocks and cumulative means.",
-    "evidence": "F143 Cross used 1.64M parameters versus 3.22M Dense. It beat Fixed and Random on both starts. Separate fits recovered 97.27–100% of repeated distant cues. At 32,768 bytes one update ran 2.90× as fast as Dense. F144 CUDA graphs saved 26.7% of Cross time at 8 × 2,048. At 1 × 8,192 captured Cross ran 1.66× as fast as captured Dense. F147 replicated perfect 128-copy answers with Exact and Cross on both starts. Erasure gave 12.5%. F148 held the stream and weights constant. Both Dense modes reached about 0.84 bits per byte at 20k with peak rate 0.0003. F150 Cross recovered every single digit on both starts after training on 128 copies, then 16, then one. Erasure restored chance.",
+    "evidence": "F143 Cross used 1.64M parameters versus 3.22M Dense. It beat Fixed and Random on both starts. Separate fits recovered 97.27–100% of repeated distant cues. At 32,768 bytes one update ran 2.90× as fast as Dense. F144 CUDA graphs saved 26.7% of Cross time at 8 × 2,048. At 1 × 8,192 captured Cross ran 1.66× as fast as captured Dense. F147 replicated perfect 128-copy answers with Exact and Cross on both starts. Erasure gave 12.5%. F148 held the stream and weights constant. Both Dense modes reached about 0.84 bits per byte at 20k with peak rate 0.0003. F150 Cross recovered every single digit on both starts after training on 128 copies, then 16, then one. Erasure restored chance. F151 used unit RMS per head on each query and key before pooling. Both readers survived 20k high-rate updates on one start.",
     "limits": "At fixed width, work is O(T log T). Training capacity 2,048 bytes. Use consistent declared capacity for padding. Only two starts per main condition.",
     "negative": {
       "F143": "Local alone had lower story loss. Removing remote means barely affected held text. Cross took 44% longer at 8 × 2,048 and used more memory at 32,768. No speedup claim for cached decoding.",
@@ -1710,7 +1710,8 @@
       "F148": "At 0.0015 the Dense control led early but collapsed even in eager mode by 15,400. One start, 3090 and 20k only.",
       "F146": "At 100k steps and peak 0.0015 all four fits deteriorated. Cross trailed by 0.192 and 0.618 bits/byte. The six-minute ordering flipped across starts.",
       "F150": "Direct practice recovered 951 and 1,328 of 1,536. The longer cues gave 29.4 times the answer exposure. One visible digit amid letters is unusually distinctive.",
-      "F149": "After passing 20k controls on Dense, 0.0003 collapsed by 70k on Dense and by 20k on Cross. The apparent Cross win at 100k came from both fits failing."
+      "F149": "After passing 20k controls on Dense, 0.0003 collapsed by 70k on Dense and by 20k on Cross. The apparent Cross win at 100k came from both fits failing.",
+      "F151": "Normalization cost 33–35% in update time. Cross trailed Dense by 0.11806 bits/byte. One 20k start cannot predict 100k stability."
     },
     "code": [
       "llm-fundamentals/dev/crossed.py:Projection",
@@ -1737,12 +1738,14 @@
       "llm-fundamentals/dev/story_rate.py:stable",
       "llm-fundamentals/dev/story_pair.py:sample",
       "llm-fundamentals/dev/story_layers.py:examine",
-      "llm-fundamentals/dev/story_small_rate.py:schedule"
+      "llm-fundamentals/dev/story_small_rate.py:schedule",
+      "llm-fundamentals/dev/qk_scale_model.py:normalize",
+      "llm-fundamentals/dev/qk_scale_verify.py:decision"
     ],
     "related": {
       "banded-feedforward-weights": "Distinguish an actual smaller matrix multiplication from a masked dense layer.",
       "multiscale-local-attention": "Keep nearby exact data and summarize what is further away."
     },
-    "next": "Match the number of answer copies, reshuffle cue lengths and compare against the decreasing sequence on new starts. Separately check names in fresh stories."
+    "next": "Require stable 100k fits on two starts. Compare quality and wall time at 2,048 and 8,192 separately. Check attention at every depth."
   }
 }

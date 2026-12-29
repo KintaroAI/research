@@ -1375,3 +1375,10 @@ failed the first-pair rule, so we skipped the second start and extra
 controls. Replace the F152 prerequisite before its pilot and lower
 the untried 8,192-byte schedule to match F154. Require a healthy
 reference in every quality claim.
+
+## Qualify per-head normalization as a fallback
+
+**29 December 2026.** [F151](llm-fundamentals/00151-qk-scale/README.md)
+cleared both rescue criteria. Normalization adds 33–35% to update
+cost on this short run. If F154 is unstable, carry it forward at
+0.0003, at both lengths. Require long training before recommending it.

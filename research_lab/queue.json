@@ -1,5 +1,20 @@
 [
   {
+    "id": "story-normalized",
+    "track": "main",
+    "title": "Does per-head normalization keep both language readers healthy for 100k steps?",
+    "hypothesis": "Bounded attention avoids the late failures of the smaller plain readers.",
+    "test": "Use the same data and starts as F149 with a shared 0.0003 schedule. Normalize queries and keys per head before pooling, compare loss and timing.",
+    "prerequisite": "Reproduce the F151 decision. Check normalization in the trainer, independent auditor and cached decoder.",
+    "stop": "Stop after an unstable primary pair. No speed claim from parameter count alone.",
+    "cost": "4090 if the F154 comparison loses stability",
+    "evidence": [
+      "F151",
+      "F149",
+      "F146"
+    ]
+  },
+  {
     "id": "selector-swap",
     "track": "integration",
     "title": "Can protected visual addresses adapt when two meanings change?",
@@ -71,21 +86,6 @@
       "F149",
       "F147",
       "F143"
-    ]
-  },
-  {
-    "id": "qk-scale",
-    "track": "exploration",
-    "title": "Prevent extreme attention scores without raising sequence cost",
-    "hypothesis": "Per-head query and key normalization may keep the higher-rate readers trainable.",
-    "test": "At the original peak rate, compare Dense and Cross with and without normalization at fixed inputs. Check saturated heads, gradient norms, held scores and time.",
-    "prerequisite": "Verify bounded logits, both gradient paths, unchanged values, causal dependence and actual reproduction of the failure.",
-    "stop": "If the plain reader remains stable, report that the failure is unconfirmed for that run. Reject mitigations that disrupt learning.",
-    "cost": "3090, matched 20k follow-up",
-    "evidence": [
-      "F144",
-      "F146",
-      "F148"
     ]
   },
   {
