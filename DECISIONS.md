@@ -1449,3 +1449,12 @@ found 1.50× the throughput from pooling at 8k. Grouping projections
 slowed this configuration. Measure full channels with pooled history
 at equal exposure in F161 and reserve the separate F159 timings for
 speed comparisons.
+
+## Check native losses on the original class axis
+
+**29 December 2026.** [F157](llm-fundamentals/00157-story-normalized-long/README.md)
+failed a strided FP32 log-softmax check. Keep original thresholds,
+compare the training layout to an independent FP64 calculation for
+every target, and log the strided error separately. Apply the same
+independent readout to F161. Keep equal exposure, time and quality
+as separate comparisons.

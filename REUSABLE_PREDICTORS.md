@@ -25,9 +25,11 @@ Both compressed readers failed all distant name pairs in
 `./lab queue tree-landmarks` for the next memory test. Require
 a qualified full-attention control and timing before scaling.
 
-**In flight.** Check `./lab status norm157` for the 3090 Dense and
-Cross fits at 8,192 in [F157](llm-fundamentals/tasks/00145-story-normalized-long.md).
-Audit both starts, review samples blind, then check the
+[F157](llm-fundamentals/00157-story-normalized-long/README.md) found
+1.42× Cross throughput on a 3090 at 8,192. Only one start met
+the final quality threshold. Use the new FP64 audit.
+
+**In flight.** Check the
 [F160](llm-fundamentals/tasks/00148-summary-content.md) summary swaps.
 [F161](llm-fundamentals/tasks/00149-tree-long.md) started on the 4090
 at 11:08 UTC. See `./lab status tree161` and

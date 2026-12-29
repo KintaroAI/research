@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-29) · F00159 · Tree trained 1.50× as fast at 8k and tied Dense at 2k on a 4090. Grouped channels cost more time. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-29) · F00157 · Cross trained 1.42× as fast at 8k. The final quality gap cleared the limit on only one start. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 
@@ -58,6 +58,12 @@ original-only accuracy can conceal a preference independent of the cue.
 [F159](00159-normalized-cost/README.md) times all four normalized
 updates on one device. Compare within a shape. The last row doubles
 the target count. Use the real fits to judge quality.
+
+[F157](00157-story-normalized-long/README.md) compares two normalized
+100k fits per architecture on the same 3090. Use the current verify
+target. The original class-strided FP32 audit failed a per-byte
+precision check. The replacement checks the training layout and
+independent FP64 losses against the original thresholds.
 
 ## Build & Test Commands
 

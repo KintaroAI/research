@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-29)** · 163 experiments listed. [F00159](00159-normalized-cost/README.md). Tree trained 1.50× as fast at 8k and tied Dense at 2k on a 4090. Grouped channels cost more time.
+**State (2026-12-29)** · 163 experiments listed. [F00157](00157-story-normalized-long/README.md). Cross trained 1.42× as fast at 8k. The final quality gap cleared the limit on only one start.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -329,7 +329,7 @@ pip install torch numpy
 | [00154-story-small-rate](./00154-story-small-rate/) | Negative | At 0.00012 Cross stayed healthy and reached 0.94129 bits per byte. Dense collapsed by 30k. Cross was 15.5% slower. No stable comparison. |
 | [00155-cue-order](./00155-cue-order/) | Negative | Descending practice passed on 4/4 before singletons, alternating on 1/4 and reversed on 0/4. No ten-point lead over both alternatives on every start. All 12 perfect after 480 common updates. |
 | [00156-story-normalized](./00156-story-normalized/) | Negative for Cross | All eight 100k fits stayed stable. Dense 0.705 and 0.699, Cross 0.778 and 0.787. Tree led at 0.691 and 0.692 using full channels with pooled history. |
-| [00157-story-normalized-long](./00157-story-normalized-long/) | Running | Train with normalized queries and keys on two 8,192-byte rows and measure quality and speed. |
+| [00157-story-normalized-long](./00157-story-normalized-long/) | Negative | Cross trained 1.42× as fast at 8,192 and led at six minutes, but finished 0.08444 and 0.04931 bits per byte behind Dense. Only one pair cleared the final quality limit. |
 | [00158-normalized-name](./00158-normalized-name/) | Negative | At 640+ intervening bytes, Tree and Cross followed both names in 0/128 on each start. Dense scored 52 and 63, Exact 41 and 44. Neither full reader reached the 64-case threshold. |
 | [00159-normalized-cost](./00159-normalized-cost/) | Complete | In four matched 4090 rounds Tree ran 1.501–1.504× as fast as Dense at 8,192. Halving parameters by grouping channels slowed both readers. |
 | [00160-summary-content](./00160-summary-content/) | Planned | Replace remote summaries with the same positions in a separate stream. Test whether content matters. |

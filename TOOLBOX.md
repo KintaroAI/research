@@ -1468,8 +1468,13 @@ memory. Grouping channels cost 0.088–0.095 even with full attention.
 Only 1/16 samples from each of Dense and Cross held together by
 one masked model review. Quality at predicting bytes is a limited
 proxy for story consistency.
-[Read and compare the models](/home/user/data/research/llm-fundamentals/exp_00156/001_stories/comparison.html). [F157] takes priority over the planned plain
-[F153] 8,192-byte trial after two unstable plain schedules.
+[Read and compare the models](/home/user/data/research/llm-fundamentals/exp_00156/001_stories/comparison.html). [F157] replaced the deferred plain
+[F153] 8,192-byte trial. Cross ran 1.42× as fast and led at
+six minutes but finished 0.08444 and 0.04931 bits/byte behind
+Dense at equal data. Recompute loss with the class axis contiguous
+and check it against FP64. Strided reductions on the same logits
+exceeded our per-byte tolerance.
+[Compare 8k training and stories](/home/user/data/research/llm-fundamentals/exp_00157/001_stories/comparison.html).
 [F159] separated the costs on one 4090. Pooling with full channels
 ran 1.00×, 1.50×, 1.99× and 2.66× as fast as Dense at 2k, 8k, 16k
 and 32k respectively. Grouping channels increased time with both

@@ -731,3 +731,10 @@ the signal without a quadratic search?
 **29 December 2026.** [F159](llm-fundamentals/00159-normalized-cost/README.md)
 found 1.50× the training throughput from pooling at 8k. How much
 of that survives incremental cache maintenance and sampling?
+
+## Which training schedule fits the actual time available?
+
+**29 December 2026.** [F157](llm-fundamentals/00157-story-normalized-long/README.md)
+gave Cross a six-minute lead despite a deficit after 100k steps.
+Would it keep the lead if both models annealed to their endpoint
+within the same fixed number of minutes?

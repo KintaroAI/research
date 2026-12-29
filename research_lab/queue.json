@@ -73,21 +73,6 @@
     ]
   },
   {
-    "id": "story-normalized-long",
-    "track": "main",
-    "title": "Does normalized attention keep a speed advantage with longer contexts?",
-    "hypothesis": "Cross remains fast enough with normalization to win at 8192.",
-    "test": "Compare two 8192-byte sequences per update in full and grouped models with unit RMS queries and keys. Match time and targets.",
-    "prerequisite": "Recheck the F151 recommendation, normalized logits, cache, byte rows and graph counters.",
-    "stop": "Stop after an unstable pair. Only one start warrants a preliminary result.",
-    "cost": "3090 after F155, up to four fits",
-    "evidence": [
-      "F151",
-      "F149",
-      "F144"
-    ]
-  },
-  {
     "id": "fresh-reentry",
     "track": "main",
     "cost": "CPU, fresh paired continuation",
