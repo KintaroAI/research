@@ -1418,3 +1418,11 @@ recovered every hidden permutation after a median four answers.
 Guessing early disrupted untouched addresses. Even so, remaining
 permutations unanimously established a different answer in 90 of
 the 818 errors. Keep both costs visible and challenge noiselessness.
+
+## Distinguish first acquisition from staying correct
+
+**29 December 2026.** In [C121](column/00121-selector-noise/README.md)
+both restarting elimination and keeping a distribution over maps
+found every noisy change by 24. Only 214 of 1,104 stayed correct
+from then with restart versus all with the posterior rule. Use
+interval-level recovery and temporary disruptions on future streams.

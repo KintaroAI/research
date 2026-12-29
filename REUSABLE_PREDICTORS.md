@@ -67,7 +67,12 @@ failed to adapt at both rates. A frozen reader with a new permutation
 worked on all four starts from one 256-label table. [C120](column/00120-selector-online/README.md)
 recovered all 276 hidden changes in 2–11 noiseless single answers.
 Waiting protected the addresses but gave 173 answers ruled out by
-all surviving maps. Next check `./lab queue selector-noise`.
+all surviving maps. [C121](column/00121-selector-noise/README.md)
+retained a distribution over 24 mappings with known 5% noisy feedback.
+It recovered stably by 24 on all 1,104 changes. Restart found every
+map but held only 214 from then on. One posterior mistake affected
+two unchanged symbols. Next test returning mappings under
+`./lab queue selector-recurrence`.
 
 **Earlier access work.** [F142](llm-fundamentals/00142-reentry/README.md)
 passed both seeds on archived predictions with a 90/10 reentry.

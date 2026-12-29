@@ -1,6 +1,6 @@
 # Column
 
-Latest check (2026-12-29) · c/00120 · Complete. One unannounced permutation was recoverable from 2–11 individual end answers. The readers were frozen and reliable.
+Latest check (2026-12-29) · c/00121 · Complete. With 5% feedback noise, a posterior over 24 maps recovered one unannounced permutation within 3–19 answers. One temporary choice disturbed two unchanged symbols.
 Self-organizing competitive categorization cell — a cortical minicolumn model.
 
 ## Repository Structure
@@ -67,6 +67,16 @@ is ambiguous. Check every feasible switch date using only earlier
 feedback, including the possibility of a switch now until the
 first contradiction. The test assumes one shared permutation
 and noiseless feedback. Run `make test verify view` for the archive.
+[C121](00121-selector-noise/README.md) reuses those fitted readers
+with fresh images. Only the reported answer can be corrupted.
+Always score against the hidden true answer, and compare first
+acquisition to stable recovery and temporary damage. Restarting
+exact elimination found every correct map by 24 answers but
+frequently left it. Soft used a known 5% symmetric error rate
+and one possible change. Keep the 16 noise draws paired across
+all decisions and count the four underlying streams separately.
+Run `make test verify view` to audit the archive and replay the
+single mistaken Soft installation.
 
 ## Conventions
 

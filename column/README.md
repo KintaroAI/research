@@ -1,6 +1,6 @@
 # column
 
-**Current · 2026-12-29** · [c/00120](00120-selector-online/README.md) · Complete. A frozen visual system recovered a hidden permutation after 2–11 single answers on all 276 changed histories. Waiting protected every unchanged symbol.
+**Current · 2026-12-29** · [c/00121](00121-selector-noise/README.md) · Complete. With 5% feedback noise, the selector tracked 24 possible maps and settled on the hidden change in 3–19 answers across four streams and 16 noise draws.
 Self-organizing competitive categorization cell — a cortical minicolumn model.
 
 ## What
@@ -363,7 +363,7 @@ Pure CPU, PyTorch. ~5,000 steps/s for instantaneous and streaming.
 | [00118](00118-selector-rate/README.md) | Will a tenfold smaller selector step preserve the addresses? | Complete · At 0.0005 all four selectors moved every active step and kept every address. At 0.005 they reproduced 36 total steps with losses. Both rates finished perfect. |
 | [00119](00119-selector-swap/README.md) | Can a protected selector learn two changed symbol meanings? | Complete · Neither rate learned the swap on any start. Restart learned it on all four by 480 but disrupted unchanged addresses. Rekey recovered it after 256 answers while preserving both untouched addresses. |
 | [00120](00120-selector-online/README.md) | Can single answers expose a hidden change in visual symbols? | Complete · Wait identified all 276 changes with no unaffected losses. It made 173 predictions excluded by every surviving map. Eager made fewer mistakes but disrupted unchanged symbols in 92/168 eligible histories. |
-| [00121](00121-selector-noise/README.md) | Can the visual selector learn through occasional wrong answers? | Planned · Test elimination, retrying and a posterior over 24 maps under 5% feedback corruption. |
+| [00121](00121-selector-noise/README.md) | Can the visual selector learn through occasional wrong answers? | Complete · With 5% feedback noise, Soft recovered stably by 24 on 1,104/1,104 changes and protected 671/672 eligible histories. Retry reached every correct map by 24 but stayed correct on just 214 histories from that point. |
 
 ## Repository structure
 

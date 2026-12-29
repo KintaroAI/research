@@ -704,3 +704,10 @@ attention version with the same grouped projections to isolate the cause.
 eliminated permutations permanently on one error. Does accumulating
 soft evidence preserve correct meanings when some answers are wrong?
 Separately, can an unresolved map supply a better immediate answer?
+
+## What if a visual mapping returns?
+
+**29 December 2026.** [C121](column/00121-selector-noise/README.md)
+assumed one shared change and known, independent feedback noise.
+Would a recurring transition prior help after a second hidden switch?
+Measure false alarms, delay, continuous protection and reacquisition.

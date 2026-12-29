@@ -1371,6 +1371,14 @@ median four. Unaffected meanings stayed intact. While waiting, 173
 of 818 errors gave an answer that every remaining map ruled out.
 The rule assumes one change, noiseless feedback and reliable readers.
 [Inspect the surviving maps](/home/user/data/research/column/exp_00120/001_selector_online/comparison.html).
+[C121] tested 5% symmetric feedback noise. With a known error rate,
+a one-change prior and 24 allowed address permutations, a 99% posterior
+threshold recovered stably in 3–19 answers on all 1,104 changed
+histories. One confident mistake affected two unchanged symbols for
+three questions. Restarting exact elimination found all maps by
+24 but stayed correct from then on in just 214 histories. Measure
+the whole path after acquisition. Clean labels favored elimination.
+[Follow the noisy decisions](/home/user/data/research/column/exp_00121/001_selector_noise/comparison.html).
 
 [Back to the problem list](#find-a-tool)
 
@@ -3441,14 +3449,14 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-29 the toolbox links all **797 numbered reports**. The 252 recent records include replications,
+As of 2026-12-29 the toolbox links all **798 numbered reports**. The 253 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
 | Series | Reports | December 27–29 additions | Numbering |
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
-| Columns | 120 | [C17]–[C120] | Includes the earlier [C1]–[C16] baselines |
+| Columns | 121 | [C17]–[C121] | Includes the earlier [C1]–[C16] baselines |
 | LLM fundamentals | 159 | [F22]–[F158] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 484 | [V482]–[V485] | Skips 00048 |
 
@@ -3613,6 +3621,7 @@ Run `./research check` after editing.
 [C118]: column/00118-selector-rate/README.md
 [C119]: column/00119-selector-swap/README.md
 [C120]: column/00120-selector-online/README.md
+[C121]: column/00121-selector-noise/README.md
 
 [F1]: llm-fundamentals/00001-karpathy-gpt-local/README.md
 [F2]: llm-fundamentals/00002-llama2c-shakespeare/README.md

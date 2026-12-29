@@ -1,16 +1,16 @@
 [
   {
-    "id": "selector-noise",
+    "id": "selector-recurrence",
     "track": "integration",
-    "title": "Can a frozen visual reader adapt when individual answers can be wrong?",
-    "hypothesis": "Soft evidence retains the correct permutation under occasional wrong answers better than eliminating it permanently.",
-    "test": "Compare single-answer elimination against probabilistic updating under clean and corrupted answers, with stationary controls.",
-    "prerequisite": "Reconstruct the frozen visual forecasts, feedback timing, corruption law and clean answers independently.",
-    "stop": "Check false switches, retained symbols, relative answer error, delay and the cost of extra assumptions.",
-    "cost": "CPU, four visual addresses and 24 candidate meanings",
+    "title": "Can visual mappings recur under noisy feedback?",
+    "hypothesis": "Repeated changes require retaining probability for previously useful mappings after the first switch.",
+    "test": "Return to prior meanings on a hidden schedule. Compare a recurring transition prior with the single-change control and restart. Score full recovery paths.",
+    "prerequisite": "Verify the original readers on all images, clean score key, switch timing and corruption distribution.",
+    "stop": "Do not treat first hit or final accuracy as sustained retention. Stop on failed clean controls.",
+    "cost": "CPU, frozen visual readers",
     "evidence": [
-      "C120",
-      "C119"
+      "C121",
+      "C120"
     ]
   },
   {
