@@ -82,3 +82,5 @@ is separate from this study. Keep the current tests on fixed readouts.
 * [F197](llm-fundamentals/00197-summary-readout/README.md) · The new probe read 935/1,024 big cat. endings but only 344 new dog. Both scored 1,024 on the source.
 
 * [F198](llm-fundamentals/00198-summary-recursive/README.md) · Ordered recovered 67.37% of bytes versus 24.46% for Set, with no intact 64-byte groups. Children kept 99.50%.
+
+* [F199](llm-fundamentals/00199-branch-replay/README.md) · Deterministic Key trained at 1.68× and 1.69× Dense throughput at 8K, 3.09× at 32K. The ordinary eager control varied.

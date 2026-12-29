@@ -1714,7 +1714,10 @@ A second ordered codec restored 67.37% of bytes versus 24.46% without
 positions. None of 4,096 whole groups survived. Keep the eight child
 messages for 99.50% bytes and 85.96% next-choice agreement.
 
-[F199] will repeat the one-step control deterministically and time one hierarchical exception per old interval plus its remaining mean.
+[F199] **Test deterministic replay and cost at the target length.**
+Ordinary eager repeats differed by up to 3.80% in the first update.
+Deterministic comparisons were exact. Key ran at 1.68–1.69× Dense
+throughput on synthetic 8K training batches. At 2K it gained just 2%.
 
 [F200] will swap old memories between matched stories and test which name the upper layers follow.
 

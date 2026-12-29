@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-29)** · 202 experiments listed. [F00198](00198-summary-recursive/README.md). Order helps recursive compression, but no 64-byte group survives intact.
+**State (2026-12-29)** · 202 experiments listed. [F00199](00199-branch-replay/README.md). Key reached both synthetic 8K throughput gates.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -371,7 +371,7 @@ pip install torch numpy
 | [00196-branch-cost](./00196-branch-cost/) | Blocked | Key reached 3.81% relative update mismatch, over the 2% gate. Dense also failed at 8K. No timing. |
 | [00197-summary-readout](./00197-summary-readout/) | Negative | The new probe read 935/1,024 big cat. endings but only 344 new dog. Both scored 1,024 on the source. |
 | [00198-summary-recursive](./00198-summary-recursive/) | Relative success | Ordered recovered 67.37% of bytes versus 24.46% for Set, with no intact 64-byte groups. Children kept 99.50%. |
-| [00199-branch-replay](./00199-branch-replay/) | Planned | Can a deterministic update reproduce the same weights? |
+| [00199-branch-replay](./00199-branch-replay/) | Success | Deterministic Key trained at 1.68× and 1.69× Dense throughput at 8K, 3.09× at 32K. The ordinary eager control varied. |
 | [00200-summary-history](./00200-summary-history/) | Planned | Does an earlier name survive inside a learned memory? |
 | [00201-branch-pilot](./00201-branch-pilot/) | Planned | Do exceptional keys learn at native 8K? |
 

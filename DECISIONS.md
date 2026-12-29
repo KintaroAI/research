@@ -1741,3 +1741,8 @@ rescued big cat. with a replacement probe. Both failed on restored new dog. Dire
 
 **29 December 2026.** [F198](llm-fundamentals/00198-summary-recursive/README.md)
 passed relative order checks while losing all intact 64-byte groups. Retain child messages or raw history until retrieval is tested.
+
+## Use deterministic reference and replay for the TinyStories comparison
+
+**29 December 2026.** [F199](llm-fundamentals/00199-branch-replay/README.md)
+found ordinary eager repeats differed by up to 3.80% in one update. Deterministic eager and graph checks matched exactly.

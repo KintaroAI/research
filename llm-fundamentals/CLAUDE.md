@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-29) · F00198 · Order helps recursive compression, but no 64-byte group survives intact. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-29) · F00199 · Key reached both synthetic 8K throughput gates. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 
@@ -190,6 +190,8 @@ count direct errors for both sets of phrases. Stop before report edits.
 [F197](00197-summary-readout/README.md) crosses matched pointwise probes and restored states. Check each difficult phrase.
 
 [F198](00198-summary-recursive/README.md) checks root order by reversing children and testing a frozen recipient at a completed boundary.
+
+[F199](00199-branch-replay/README.md) uses deterministic eager repetition and graph checks before timing Key versus Tree, random, two means and Dense.
 
 ## Build & Test Commands
 
