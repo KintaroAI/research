@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-29)** · 187 experiments listed. [F00186](00186-search-lookup/README.md). Fresh lookup helped both starts. Opening all final leaves solved just one. Locate the remaining prefix error.
+**State (2026-12-29)** · 188 experiments listed. [F00186](00186-search-lookup/README.md). Fresh lookup helped both starts. Opening all final leaves solved just one. Locate the remaining prefix error.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -359,6 +359,7 @@ pip install torch numpy
 | [00184-search-bind](./00184-search-bind/) | Negative | Full chose a present digit 368/384 and 384/384 times, but neither start answered both questions about any pair of records. |
 | [00185-search-shift](./00185-search-shift/) | Inconclusive | One-byte embedding context solved all swapped questions on both starts and probes. Two-byte delay also solved one start. |
 | [00186-search-lookup](./00186-search-lookup/) | Negative | Fresh question search beat recency but missed recall. Exhaustive final reads recovered 96/96 and 71/96 groups on two sparse histories. |
+| [00187-search-suffix](./00187-search-suffix/) | Planned | How far back should a more expensive read begin? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 

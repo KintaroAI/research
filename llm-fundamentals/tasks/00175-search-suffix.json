@@ -1,0 +1,61 @@
+{
+  "id": "search-suffix",
+  "plan": "llm-fundamentals/tasks/00175-search-suffix.md",
+  "plan_sha256": "51d6651848c273e1fb59d811e2d4507e5c96e76363c018803aa2956b55afc69d",
+  "setup": "Recompute exact suffixes on the F186 sparse states. Compare a confidence trigger and equal-depth shuffles.",
+  "claim": "How far back should a more expensive read begin?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "identity",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "F186 and F185 provenance."
+    }
+  ],
+  "control": [
+    {
+      "metric": "min",
+      "group": "edit",
+      "op": ">",
+      "limit": 0.0001,
+      "min_count": 2,
+      "reason": "Detect changed question."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "max",
+      "group": "one",
+      "op": "<=",
+      "limit": 0.0002,
+      "min_count": 8,
+      "reason": "Match last read."
+    },
+    {
+      "metric": "max",
+      "group": "full",
+      "op": "<=",
+      "limit": 0.0002,
+      "min_count": 8,
+      "reason": "Match full reader."
+    },
+    {
+      "metric": "max",
+      "group": "reference",
+      "op": "<=",
+      "limit": 0.0002,
+      "min_count": 24,
+      "reason": "Independent attention mask."
+    },
+    {
+      "metric": "max",
+      "group": "future",
+      "op": "<=",
+      "limit": 0.0001,
+      "min_count": 2,
+      "reason": "Edited question cannot change earlier outputs."
+    }
+  ]
+}

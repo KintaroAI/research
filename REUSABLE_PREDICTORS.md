@@ -12,6 +12,9 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+**[F187](llm-fundamentals/tasks/00175-search-suffix.md) planned.** Reopen longer
+suffixes through the exact endpoint and test when to retry.
+
 **December 29 · [F186](llm-fundamentals/00186-search-lookup/README.md) complete.**
 Fresh search helped. Full final attention restored only 71/96
 groups on one start. [Qualified readers](llm-fundamentals/00185-search-shift/README.md)
