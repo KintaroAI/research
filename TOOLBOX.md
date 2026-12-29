@@ -1400,6 +1400,8 @@ On the same Dense start, 0.0015 led at 7,700 updates but collapsed by
 bits/byte of each other at 0.841–0.842. Confirm the full model stays
 healthy before comparing capacity. [Inspect all four traces](/home/user/data/research/llm-fundamentals/exp_00148/001_rate/comparison.html).
 [F149] will requalify the lower rate on the 4090.
+[F151] is testing per-head query and key normalization at the higher rate.
+[F152] plans to test a changed name at its next mention in a held story.
 
 [F145] **separate finding a digit from choosing by order.** When two
 remote digits differed, Dense chose the first 582 times and the second
@@ -3380,7 +3382,7 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-29 the toolbox links all **786 numbered reports**. The 241 recent records include replications,
+As of 2026-12-29 the toolbox links all **788 numbered reports**. The 243 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
@@ -3388,7 +3390,7 @@ used open tests and left the closed exam sealed.
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
 | Columns | 117 | [C17]–[C117] | Includes the earlier [C1]–[C16] baselines |
-| LLM fundamentals | 151 | [F22]–[F150] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
+| LLM fundamentals | 153 | [F22]–[F152] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 484 | [V482]–[V485] | Skips 00048 |
 
 A link under *Related* points to a variant, baseline, diagnostic or implementation in the same family. Some earlier
@@ -3701,6 +3703,8 @@ Run `./research check` after editing.
 [F148]: llm-fundamentals/00148-rate-check/README.md
 [F149]: llm-fundamentals/00149-story-rate/README.md
 [F150]: llm-fundamentals/00150-thin-cue/README.md
+[F151]: llm-fundamentals/00151-qk-scale/README.md
+[F152]: llm-fundamentals/00152-story-name/README.md
 
 [V1]: visual-motor-agent/00001-pixel-agent-and-babbling/README.md
 [V2]: visual-motor-agent/00002-acting-without-reward/README.md

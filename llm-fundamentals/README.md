@@ -324,6 +324,7 @@ pip install torch numpy
 | [00149-story-rate](./00149-story-rate/) | Planned | Repeat the long TinyStories comparison at 0.0003 if the short stability controls pass. |
 | [00150-thin-cue](./00150-thin-cue/) | Planned | Match 2,400 single-cue updates with a 128-to-16-to-one curriculum. |
 | [00151-qk-scale](./00151-qk-scale/) | Planned | Compare Dense and Cross at the high rate with and without head-wise query and key normalization. |
+| [00152-story-name](./00152-story-name/) | Planned | Swap a single name in a held story and measure the response at the next mention, split by distance. |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 

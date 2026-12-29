@@ -1,0 +1,109 @@
+{
+  "id": "story-name",
+  "plan": "llm-fundamentals/tasks/00140-story-name.md",
+  "plan_sha256": "543f194c962eb1404b695122174a2f38aeb14d6c9c8855c1b65ef9cc615eba0f",
+  "setup": "F149 final models on data01. FP32 on 4090 for model scores, FP64 for direct checks. Four groups of 128 plus independent near pilot.",
+  "claim": "Can the task detect reliance on an earlier name with no changed context outside that name?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "paired inputs",
+      "op": "==",
+      "limit": 0,
+      "min_count": 544,
+      "reason": "Require four equal-length alternatives per unique story."
+    },
+    {
+      "metric": "overlap",
+      "group": "prior documents",
+      "op": "==",
+      "limit": 0,
+      "min_count": 544,
+      "reason": "Use a fresh set of disjoint source stories."
+    },
+    {
+      "metric": "smallest",
+      "group": "gap stratum",
+      "op": ">=",
+      "limit": 128,
+      "min_count": 4,
+      "reason": "Each gap must be populated."
+    },
+    {
+      "metric": "mismatch",
+      "group": "primary weights",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Verified matched checkpoints only."
+    }
+  ],
+  "control": [
+    {
+      "metric": "accuracy",
+      "group": "oracle",
+      "op": "==",
+      "limit": 1,
+      "min_count": 1088,
+      "reason": "A literal copy must solve it."
+    },
+    {
+      "metric": "accuracy",
+      "group": "wrong name",
+      "op": "==",
+      "limit": 0,
+      "min_count": 1088,
+      "reason": "Reject reversed predictions."
+    },
+    {
+      "metric": "accuracy",
+      "group": "prior",
+      "op": "==",
+      "limit": 0.5,
+      "min_count": 1088,
+      "reason": "A context-free prior cannot solve both."
+    },
+    {
+      "metric": "both correct",
+      "group": "prior",
+      "op": "==",
+      "limit": 0,
+      "min_count": 544,
+      "reason": "Detect a fixed name."
+    },
+    {
+      "metric": "min accuracy",
+      "group": "near pilot",
+      "op": ">=",
+      "limit": 0.75,
+      "min_count": 4,
+      "reason": "Check acquisition across both starts and architectures."
+    },
+    {
+      "metric": "erased difference",
+      "group": "far",
+      "op": "<=",
+      "limit": 1e-06,
+      "min_count": 256,
+      "reason": "No path to the answer via local layers."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "future effect",
+      "group": "logits",
+      "op": "<=",
+      "limit": 1e-06,
+      "min_count": 4,
+      "reason": "Verify causal readout."
+    },
+    {
+      "metric": "cache error",
+      "group": "FP64",
+      "op": "<=",
+      "limit": 1e-07,
+      "min_count": 4,
+      "reason": "Confirm position and byte alignment."
+    }
+  ]
+}
