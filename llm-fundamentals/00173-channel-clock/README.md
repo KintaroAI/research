@@ -22,3 +22,8 @@ for Dense. The first open report reading was 0.74838 bits/byte and
 16.65% error for Cycle versus 0.77571 and 17.27% for Dense. At 20k
 updates F166 Cycle had scored 0.91881. This is a comparison of whole
 training schedules, including different amounts of training data.
+
+The two Butterfly runs reached 47,791 and 47,896 updates. Their
+provisional open report losses of 0.76789 and 0.77170 were both
+slightly below the historical controls. The second Cycle run is
+in progress. All six final weights still need independent rescoring.
