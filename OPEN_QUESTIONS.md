@@ -790,3 +790,11 @@ budget learn faster than either? Keep the full causal context.
 found that doubling the total width of Cycle barely helped the
 first start. Test 256-wide groups and varying the exchange schedule
 at equal parameter count. Keep story recall as a separate outcome.
+
+## Where can width help at a fixed parameter count?
+
+**29 December 2026.** [F167](llm-fundamentals/00167-channel-budget/README.md)
+found no joint gain in ordinary prediction and time with
+wider grouped channels. Test a frozen earlier-name choice and
+novel spellings. A useful skill missing in compact Dense could
+still justify keeping width.

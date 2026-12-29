@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-29)** · 171 experiments listed. [F00166](00166-channel-stories/README.md). Cycle improved over Fixed by 0.061–0.144 bits per byte. Dense led at both widths. See the F167 smaller controls.
+**State (2026-12-29)** · 171 experiments listed. [F00167](00167-channel-budget/README.md). Compact Dense won all seven comparisons. Dense 512 spent about 68s against 191s for Cycle 2,048 and scored better.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -339,7 +339,7 @@ pip install torch numpy
 | [00164-sparse-layers](./00164-sparse-layers/) | Negative | All 16 patterns kept at least 94% of the medium name count. Only restricting layer two or three alone kept the increase in validation loss within 0.05 bits per byte on both starts. |
 | [00165-channel-cost](./00165-channel-cost/) | Complete | Full causal 4 × 512 training at width 2,048 on a 4090 ran 2.39× faster for Butterfly, 3.89× for Cycle and 4.09× for Fixed. The smaller Dense at width 256 beat all three same-width variants. |
 | [00166-channel-stories](./00166-channel-stories/) | Negative | Cycle beat identical-start Fixed on all four comparisons. All grouped readers missed the 0.05 bits/byte Dense budget on both starts at 1,024 and 2,048. |
-| [00167-channel-budget](./00167-channel-budget/) | Planned | Is it better to use a smaller ordinary Transformer? |
+| [00167-channel-budget](./00167-channel-budget/) | Negative | Compact Dense won all seven comparisons including Cycle 2,048 vs Dense 512 at similar size and Dense 1,024 at similar time. |
 | [00168-channel-names](./00168-channel-names/) | Planned | Can the crossed readers use an earlier name? |
 | [00169-channel-groups](./00169-channel-groups/) | Planned | Is the group too narrow, or do partners change too often? |
 | [00170-channel-transfer](./00170-channel-transfer/) | Planned | Do readers track a name they have never seen in training? |

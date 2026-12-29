@@ -1528,7 +1528,14 @@ bits per byte. Butterfly traded time for quality there and still
 missed +0.05. It traded places with Cycle at 1,024. Use measured
 learning curves. [Compare both starts and unfiltered stories](/home/user/data/research/llm-fundamentals/exp_00166/001_stories/comparison.html).
 
-[F167] will check whether wide Cycle or Butterfly beats narrower Dense at a similar parameter count.
+[F167] **Use a smaller Dense baseline.** A speedup at equal
+width disappeared at similar parameter count on the same GPU.
+On a 4090, Dense 512 finished 20k updates in about 68 seconds
+against 191 for Cycle 2,048 and had lower loss on both starts.
+Dense 1,024 spent another 13 seconds over Cycle and improved
+by 0.109–0.111 bits per byte. All seven comparisons favored compact
+Dense under the joint time and quality rule. These runs change
+residual width and head count. [Inspect both starts](/home/user/data/research/llm-fundamentals/exp_00167/001_budget/comparison.html).
 
 [F168] will check paired earlier-name use separately from ordinary byte loss, with full attention throughout.
 

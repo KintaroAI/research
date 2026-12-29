@@ -1513,3 +1513,11 @@ found that changing partners beat the identical-weight Fixed
 control at both widths, yet all grouped readers missed the Dense
 quality tolerance. Check smaller dense readers and elapsed time
 before selecting a design from the raw update speed.
+
+## Keep an ordinary smaller reader in the speed comparison
+
+**29 December 2026.** [F167](llm-fundamentals/00167-channel-budget/README.md)
+found that narrower Dense won at similar parameter count
+and at similar elapsed time. Retain Dense 512 and 1,024 on the
+4090 for short 512-byte training. Reconsider if grouping beats
+one at matched cost or preserves a useful skill it loses.

@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-29) · F00166 · Cycle improved over Fixed by 0.061–0.144 bits per byte. Dense led at both widths. See the F167 smaller controls. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-29) · F00167 · Compact Dense won all seven comparisons. Dense 512 spent about 68s against 191s for Cycle 2,048 and scored better. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 
@@ -93,6 +93,9 @@ Use `channel_model.Reader` for the width tests. Keep the independent
 
 [F166](00166-channel-stories/README.md) uses full attention for every reader. Pair starts within width.
 Compare measured elapsed time within GPU and report F167 separately for compact controls.
+
+[F167](00167-channel-budget/README.md) compares verified F166 fits to narrower Dense on the same GPU.
+Compare both steps and the training clock. Check the parameter mismatch in each row.
 
 ## Build & Test Commands
 

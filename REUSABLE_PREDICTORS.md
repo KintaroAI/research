@@ -12,19 +12,14 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-**After F169** · [F170](llm-fundamentals/tasks/00158-channel-transfer.md) will compare 225 familiar
-name pairs with matched unseen spellings if eight minutes remain.
+**Active through 14:22 UTC on December 29.** [F167](llm-fundamentals/00167-channel-budget/README.md)
+verified all ten compact Dense fits. Compact won all seven contrasts.
+[F168](llm-fundamentals/tasks/00156-channel-names.md) checks frozen earlier names.
+Check `./lab status channels168` and `/tmp/channel-487MSp7d/168`.
 
-**Active through 14:22 UTC on December 29.** [F166](llm-fundamentals/00166-channel-stories/README.md)
-verified every full-width fit. Cycle beat Fixed on both starts at
-both widths. Every grouped reader missed the Dense tolerance.
-[F167](llm-fundamentals/tasks/00155-channel-budget.md) compares smaller Dense controls.
-Check `./lab status channels167` and `/tmp/channel-487MSp7d/167` for progress.
-
-[F168](llm-fundamentals/tasks/00156-channel-names.md) checks frozen name choices.
-[F169](llm-fundamentals/tasks/00157-channel-groups.md) tests group width if 29 minutes remain.
-Keep full attention throughout. [F165](llm-fundamentals/00165-channel-cost/README.md)
-measured 3.89× Cycle throughput at width 2,048 on the 4090.
+Next [F169](llm-fundamentals/tasks/00157-channel-groups.md) doubles group size if 29 minutes remain.
+Then [F170](llm-fundamentals/tasks/00158-channel-transfer.md) tests unseen spellings if eight remain.
+[F166](llm-fundamentals/00166-channel-stories/README.md) found Cycle beat Fixed with ordinary full attention.
 [Channel comparisons](/home/user/data/research/2026-12-29-channels/index.html).
 
 [December 28 interactive guide](/home/user/data/research/2026-12-28/morning.html) · [All 90 reports, plans and demos](/home/user/data/research/2026-12-28/reports.html) · [Offline ZIP](/home/user/data/research/2026-12-28.zip)
