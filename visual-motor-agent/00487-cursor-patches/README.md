@@ -3,7 +3,7 @@
 **Passed the slot test** · [Plan](../tasks/00502-cursor-patches.md)
 · [Implementation](../dev/cursor_patches.py)
 · [Verifier](../dev/cursor_patches_verify.py)
-· Code `f40d49ef` · Complete, pending tag
+· Code `f40d49ef` · Complete · source `exp/vm-00487`
 
 The adaptive split kept both events in every maze. The fixed split
 matched it whenever the events fell in different halves. **An entire
