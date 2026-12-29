@@ -1620,7 +1620,7 @@
     ],
     "inputs": "Known true frames, exact checkpoint and downstream readout. Include each temporal alignment, commands over old boards, results, repeated states and blocked moves.",
     "outputs": "Count complete command and board pairs, grouped by alignment, action and effect. Keep prediction quality separate.",
-    "evidence": "V450 preserved all 23,040 commands but zero shifted pairs. V451 restored all 1,440 first pairs per alignment on the same maze inputs after vision tuning. V486 retained all 580 non-overlap movements per packing through the full record. V487 kept 288/288 mazes with a shared pool versus fixed 144/288 through a lossless patch transport. V488 filtered isolated flashes on 288/288 mazes versus raw 2/288.",
+    "evidence": "V450 preserved all 23,040 commands but zero shifted pairs. V451 restored all 1,440 first pairs per alignment on the same maze inputs after vision tuning. V486 retained all 580 non-overlap movements per packing through the full record. V487 kept 288/288 mazes with a shared pool versus fixed 144/288 through a lossless patch transport. V488 filtered isolated flashes on 288/288 mazes versus raw 2/288. V489 preserved all pixels with paired flashes at 3845.5 bytes per clip and 26.8 bytes per random point.",
     "limits": "The lab checker uses open V450 counts for a fixed 288-maze probe. It compares each subgroup against a proposed 99% floor. A new distribution needs its own matched test.",
     "code": [
       "visual-motor-agent/dev/pairedvision.py:reconstruct",
@@ -1635,19 +1635,24 @@
       "visual-motor-agent/dev/cursor_patches_verify.py",
       "visual-motor-agent/dev/cursor_flash.py",
       "visual-motor-agent/dev/cursor_flash_verify.py",
-      "visual-motor-agent/dev/inspect_cursor_flash.py"
+      "visual-motor-agent/dev/inspect_cursor_flash.py",
+      "visual-motor-agent/dev/cursor_index.py",
+      "visual-motor-agent/dev/cursor_index_codec.py",
+      "visual-motor-agent/dev/cursor_index_verify.py",
+      "visual-motor-agent/dev/inspect_cursor_index.py"
     ],
     "negative": {
       "V450": "The shifted result frame passed 1,440/1,440 but the cursor disappeared on the command frame.",
       "V452": "With repaired vision, the Transformer got every imposed action right on just 27/288 mazes.",
       "V486": "All 572 overlapping movement pairs failed per alignment on immediate reversal despite the earlier V451 control.",
       "V487": "Full required at most 11,056 bytes under the 24,592-byte reserve. Direction lights may reveal event timing. No policy or learned codec.",
-      "V488": "Both median and raw got zero with two-frame flashes. All observed frames still fit the padded byte allowance."
+      "V488": "Both median and raw got zero with two-frame flashes. All observed frames still fit the padded byte allowance.",
+      "V489": "The unindexed stream used 70.7 fewer bytes per clip. Most points tied Full and Index lost on more than it won. These clips repeat exact patches."
     },
     "related": {
       "context-dependent-command-adapter": "Verify that both positions preserve the same action before attributing a failure to its interpretation."
     },
-    "next": "Match useful and distracting events in duration, test one-frame signals, and measure retrieval after a question arrives."
+    "next": "Test how storage and random access change when textures rarely repeat."
   },
   "overlapping-patch-messages": {
     "aliases": [

@@ -12,7 +12,7 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-[V489](visual-motor-agent/tasks/00504-cursor-index.md) tests questions chosen after storing game observations.
+[V489](visual-motor-agent/00489-cursor-index/README.md) kept every patch with sparse lookup. Continue the native language tests below.
 
 **[F221](llm-fundamentals/tasks/00209-name-place.md) planned.** Separate position from preceding context in F202 recall.
 

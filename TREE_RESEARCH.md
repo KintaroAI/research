@@ -127,3 +127,5 @@ even if no query visits them. Charge work wherever it occurs.
 * [F216](llm-fundamentals/00216-prompt-auto/README.md) · After an observed capital, three exact reads raised Local from zero to 88 and 93 medium pairs. Ordinary loss rose 0.024 and 0.030 bits per byte.
 
 * [F217](llm-fundamentals/00217-prompt-shift/README.md) · With the same gaps after 6,144 extra bytes, Local Ask fell from 97 and 99 medium pairs to 11 and 23. Search alone kept 119 and 118.
+
+* [V489](visual-motor-agent/00489-cursor-index/README.md) · All pixels survived. Paired clips used 3,845.5 bytes on average, with 26.8 bytes per random point. Most point reads tied Full. [Viewer](/home/user/data/research/visual-motor-agent/exp_00489/comparison.html).

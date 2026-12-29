@@ -2256,7 +2256,12 @@ three frames retained 288/288 mazes with isolated flashes versus
 raw 2. With two-frame flashes both scored zero. The commands here
 also lasted two frames. Keep original observations for retrieval.
 
-[V489] will query a reversible dictionary of patch changes.
+[V489] **Keep an exact patch history for late questions.** A shared
+dictionary with a list of changes per location stored all pixels
+in 3,845.5 bytes per clip on average with paired flashes. Point
+reads cost 26.8 bytes versus 39.3 for Full. Most tied. The spatial
+directory helped reduce rare expensive reads. Check storage and
+touches against the same dictionary without the index.
 
 ### Resolution sweep for pretrained video encoders
 

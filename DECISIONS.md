@@ -1813,3 +1813,7 @@ found large gains from each ingredient in frozen readers. Future experiments tha
 
 **29 December 2026.** [F217](llm-fundamentals/00217-prompt-shift/README.md)
 found a strong apparent Local rescue near the opening disappeared after adding a prefix. Test the same gap at multiple positions, and include the routine reader without a request.
+
+## Count what a late read consumes
+
+**29 December 2026.** [V489](visual-motor-agent/00489-cursor-index/README.md) recovered both flash and action exactly. Count metadata and lookup bytes separately. A lower average lookup cost can come from avoiding a few expensive reads.

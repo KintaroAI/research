@@ -467,3 +467,13 @@ consecutive frames only for ranking. Store original patches. All
 flashes with this ranking. Full histories still only cost up to
 12,592 bytes under the 24,592-byte reserve. Check same-duration
 distractions and genuine brief events before adopting this filter.
+
+## vm-00489 · Read the detail after choosing a question
+
+[Report](../00489-cursor-index/README.md). Index identical 4 × 4
+patches in each clip and store only changes in their IDs. Paired
+flashes and commands survived with every pixel correct at 3,845.5
+bytes per history. Unindexed storage was 70.7 bytes smaller.
+Index reduced average random point reads from 39.3 to 26.8 bytes
+against Full, largely from avoiding its long tail. Most tied.
+Generalization to noisy observations remains open.
