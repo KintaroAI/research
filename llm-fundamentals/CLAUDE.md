@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-29) · F00180 · Eight time groups helped both starts. Search beat recency on one. Check captured prompt speed and read budgets. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-29) · F00181 · Tree32 saved 4.24% at 32K, missed quality at 8K. Measure progressive attention budgets. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 
@@ -140,6 +140,9 @@ and contiguous positions. Verify the full reader before claiming time savings.
 
 [F180](00180-search-tiled/README.md) uses the first query in each tile for selection. Recompute weights at every byte.
 Check both recency and unshared search under the same summary budget.
+
+[F181](00181-search-speed/README.md) compares warmed CUDA graphs with changing resident inputs. Record
+paired medians, separate memory measures and quality at a supported length.
 
 ## Build & Test Commands
 

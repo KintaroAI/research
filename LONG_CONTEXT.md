@@ -90,6 +90,48 @@ even if the deployed search is bounded. Measure actual crossover against
 fused attention. PISA's Table 4 compares selectors, a narrower claim
 than an end-to-end model speedup.
 
+## Still scenes and rare changes
+
+**Research idea from the user, 29 December 2026.** Imagine staring
+at a white ceiling for a minute. The patch tokens may be nearly
+constant. A single moving spot could be the most important part
+of the minute. Can an online tree retain the spot, its location
+and the time it appeared while collapsing the background?
+
+* **Merge quiet regions.** For each head and spatial track maintain
+  count, start and end times, mean key, mean value and a bound on
+  the largest deviation from the mean. Test both pairwise sibling
+  merges and shared representatives for similar leaves in different
+  branches. When sharing storage keep occurrence times and multiplicity
+  separate. Only count occurrences visible to the current query.
+* **Keep exceptions.** Split an outlier into its own leaf. The average
+  alone can hide a flash or a slow drift. Detect change before
+  overwriting details and start a new interval at a boundary.
+  Initially retain the original leaves outside the active index.
+  Compare reversible compression with irreversible pruning. Increasing
+  a later read budget cannot restore discarded evidence.
+* **Preserve the vote.** For a query seeing all `n` entries with the
+  same effective key and bias, one representative with that key,
+  the mean value and an extra `log(n)` on its score gives the exact
+  softmax output. The total unnormalized weight is multiplied by
+  `n` and its weighted value is the original sum. The unit of equality
+  is the **projected key after position handling**. Matching pixels
+  alone do not guarantee matching keys, masks or relative biases.
+  For near matches, a radius `r` on key deviations bounds individual
+  scaled score changes by `norm(q) * r / sqrt(d)`. This does not
+  guarantee preservation of the final prediction. Test value drift too.
+
+**First test.** Use a stationary patch stream with sensor noise,
+gradual light change, one-frame events and repeated events at different
+locations. Ask whether an event occurred, where, how often and in what
+order. Include a blank control. Compare full memory, periodic sampling,
+counted means, merging with exceptions, and deleting duplicates without
+counts. Match storage budgets, then compare event recall, false alarms,
+timing error, future-frame loss, retained bytes including metadata, update
+cost and lookup time. Check that vision itself preserves every event
+before testing memory. Vary still duration and insert a distractor that
+resembles the event. This remains a proposal for video.
+
 ## Evidence from this repository
 
 | Observation | Implication for a test |
@@ -124,6 +166,9 @@ than an end-to-end model speedup.
 * [F180](llm-fundamentals/00180-search-tiled/README.md) confirmed
   that eight groups per skipped node improved both starts with
   32-byte sharing. Search beat recency on one start. Full ran faster.
+* [F181](llm-fundamentals/00181-search-speed/README.md) captured
+  BF16 prompts. Tree32 saved 4.24% at 32K and cost 0.067 more
+  bits/byte at 8K. No method qualified on both.
 
 ## Evaluation checklist
 

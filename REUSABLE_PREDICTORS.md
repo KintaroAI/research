@@ -12,18 +12,16 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-**[F181](llm-fundamentals/tasks/00169-search-speed.md) planned.** Time resident prompts from 2K to 32K. Next,
-vary the budget of remote reads all the way to exact recovery.
+**December 29 · [F181](llm-fundamentals/00181-search-speed/README.md) complete.**
+Tree32 saved 4.24% in 32K BF16 prompt time. No searched reader
+passed both speed and loss. [F180](llm-fundamentals/00180-search-tiled/README.md)
+found mixed gains over recency. [Offline replay](ATTENTION_REPLAY.md) ·
+[Catalog and white-ceiling proposal](LONG_CONTEXT.md).
 
-**December 29 · [F180](llm-fundamentals/00180-search-tiled/README.md) complete.**
-32-byte sharing passed the loss margin with eight summaries per
-skipped node. Search beat recency on one start. Full was faster.
-[Portable attention replay](ATTENTION_REPLAY.md) · [Catalog](LONG_CONTEXT.md).
-
-**Next through 19:08 UTC.** Compare captured prompt speed, then test
-progressive read budgets through full recovery in offline replay.
-Check a task with necessary remote evidence. Keep F173 compact
-channel timing as a separate follow-up.
+**Next through 19:08 UTC.** Vary the budget on one search tree
+all the way to exact recovery. Check adaptive choices, then test
+whether distant details affect actual answers. Keep F173 compact
+timing separate.
 
 [December 28 interactive guide](/home/user/data/research/2026-12-28/morning.html) · [All 90 reports, plans and demos](/home/user/data/research/2026-12-28/reports.html) · [Offline ZIP](/home/user/data/research/2026-12-28.zip)
 
@@ -90,6 +88,13 @@ For autonomous work, verify the entire input path on the
 planned distribution before committing compute. In [V450](visual-motor-agent/00450-paired-vision/README.md)
 perfect command readings hid zero intact shifted pairs.
 Recheck after any representation or timing change.
+
+## Video memory lead from December 29
+
+[Merge still scenes and preserve rare changes](LONG_CONTEXT.md#still-scenes-and-rare-changes).
+Test a white ceiling with a brief moving spot. Keep counts and timing
+when similar leaves share a representation. Compare retaining a route
+back to every leaf with permanent pruning at matched storage.
 
 ## Other leads from December 28
 

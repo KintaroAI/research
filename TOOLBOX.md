@@ -1627,7 +1627,10 @@ search per 32 queries with eight means per rejected node cost
 recency on one of two starts. It took 2.17–2.40 times as long as
 Full even after a 16-fold improvement over the unshared reader.
 
-[F181] will measure captured prompt processing with changing inputs and a matched native full reader.
+[F181] **Time the whole prompt with a strong baseline.** Tree32 saved
+4.24% at 32K on a 4090 with matched BF16 graphs. It still cost
+1.97 times Full at 8K and added 0.067 bits/byte. Time32 missed
+both gates. Check memory and cached decoding separately.
 
 [F145] **separate finding a digit from choosing by order.** When two
 remote digits differed, Dense chose the first 582 times and the second

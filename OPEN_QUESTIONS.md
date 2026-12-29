@@ -902,3 +902,10 @@ identical inputs and an efficient dense control.
 missed the recency requirement on one start. Measure how the
 output improves as summarized regions give way to exact leaves.
 Check the dense endpoint, equal-cost controls and actual timing.
+
+## Can a varying number of reads beat a constant read budget?
+
+**29 December 2026.** [F181](llm-fundamentals/00181-search-speed/README.md)
+observed a speed cost for richer summaries. Try progressive
+opening on saved attention inputs, test exact reconstruction and
+base the next budget decision only on information already read.

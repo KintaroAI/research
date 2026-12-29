@@ -1626,3 +1626,10 @@ loses ordinary prediction, recall or speed.
 helped all passages with more groups in skipped regions. Match
 their number in recency controls. Sharing the search was fast
 relative to the per-byte prototype. Full remained faster at 8K.
+
+## Preserve native Full as a speed and memory control
+
+**29 December 2026.** [F181](llm-fundamentals/00181-search-speed/README.md)
+found a narrow speed crossover at 32K. Quality was measured at
+8K and missed the target. Require a joint comparison at a supported
+length before replacing the reader.
