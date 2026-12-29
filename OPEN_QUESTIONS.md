@@ -987,3 +987,9 @@ precision against both readouts and charge shared tables separately.
 recovered whole messages at several precisions. Try a fixed
 message difference across different phrases, alone and together
 with another independently measured change.
+
+## Can word edits compose after every source is readable?
+
+**29 December 2026.** [F193](llm-fundamentals/00193-latent-edits/README.md)
+failed the direct check on big cat. Repeat with alternative
+pairings, leaving the original failure visible.

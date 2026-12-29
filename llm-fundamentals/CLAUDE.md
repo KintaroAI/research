@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-29) · F00192 · 128-byte messages kept 86.51% exact unseen groups. Test reusable edits. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-29) · F00193 · One unedited pairing scored 24.61%. The 79% average hid a failed control. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 
@@ -176,6 +176,9 @@ all training offsets for novelty. Reversing contextual states keeps their old hi
 
 [F192](00192-latent-bits/README.md) packs F190 Ordered messages and tests both frozen readers. Count
 2,048 bytes for shared tables and 128 per four-bit record.
+
+[F193](00193-latent-edits/README.md) requires 75% direct recovery on every combination. Stop after
+preflight for the original four phrases.
 
 ## Build & Test Commands
 

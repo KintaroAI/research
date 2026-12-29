@@ -1708,3 +1708,9 @@ and recipients frozen and measure both after a real storage round trip.
 **29 December 2026.** [F192](llm-fundamentals/00192-latent-bits/README.md)
 packed contextual states. The smaller payload alone says little
 about whether one component of the message has a stable use.
+
+## Require every direct pairing to qualify
+
+**29 December 2026.** [F193](llm-fundamentals/00193-latent-edits/README.md)
+stopped before scoring edits. A pooled pass hid a failed source
+pair. Declare a replacement and validate it independently of report scores.

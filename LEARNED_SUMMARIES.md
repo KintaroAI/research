@@ -147,3 +147,8 @@ groups exact with 4.86% relative state error. Two bits preserved
 only 42.22% of groups. The 128-byte message is 64× smaller than
 the FP32 states and 16× larger than the raw input. Store the
 2,048-byte calibration table once per encoder version.
+
+[F193](llm-fundamentals/00193-latent-edits/README.md) stopped on
+a failed prerequisite. The unmodified phrase `big cat.` survived
+only 24.61% of the time, despite 79% pooled accuracy. Require
+each original combination to work before judging an edit.

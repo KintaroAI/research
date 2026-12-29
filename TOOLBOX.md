@@ -1684,7 +1684,9 @@ Four bits per coordinate retained 86.51% exact unseen groups
 and 4.86% relative state error. Two bits left only 42.22% of
 groups. The 128-byte payload exceeds raw text by 16×.
 
-[F193] will test whether word edits learned in different pairings compose.
+[F193] **Qualify each pairing before modifying a message.**
+The overall 79% on unedited phrases hid just 24.61% exact on
+big cat. Three alternatives exceeded 96%. The edit test stopped.
 
 [F145] **separate finding a digit from choosing by order.** When two
 remote digits differed, Dense chose the first 582 times and the second

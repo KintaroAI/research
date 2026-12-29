@@ -12,16 +12,12 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-**[F193](llm-fundamentals/tasks/00181-latent-edits.md) planned.** Check whether
-adjective and noun changes combine in a frozen code.
+**December 29 · [F193](llm-fundamentals/00193-latent-edits/README.md) blocked at admission.**
+One unedited pairing scored 24.61%. [Hypothesis](LEARNED_SUMMARIES.md)
+· [Storage](llm-fundamentals/00192-latent-bits/README.md).
 
-**December 29 · [F192](llm-fundamentals/00192-latent-bits/README.md) complete.**
-128 bytes kept 86.51% exact unseen groups with frozen readers.
-[Hypothesis](LEARNED_SUMMARIES.md) · [Reader](llm-fundamentals/00191-latent-recipient/README.md)
-· [Read budgets](ATTENTION_BUDGETS.md).
-
-**Next through 19:08 UTC.** Test changing an individual word in
-another pairing. Keep F173 channel timing separate.
+**Next through 19:08 UTC.** Qualify an alternative adjective before
+testing any edits. Keep F173 channel timing separate.
 
 [December 28 interactive guide](/home/user/data/research/2026-12-28/morning.html) · [All 90 reports, plans and demos](/home/user/data/research/2026-12-28/reports.html) · [Offline ZIP](/home/user/data/research/2026-12-28.zip)
 
