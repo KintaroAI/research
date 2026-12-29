@@ -1,0 +1,117 @@
+{
+  "id": "bridge-retry",
+  "plan": "llm-fundamentals/tasks/00213-bridge-retry.md",
+  "plan_sha256": "b5d83b6db836198c3c79512150a2f93dd348eda1273ae5abd5164c2e7d9a155e",
+  "setup": "Freeze both F214 Bridge starts and reopen only four final-layer queries on F217 Late. Require far gains and preserved medium recall.",
+  "claim": "Can Bridge reach beyond its trained window on request?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "archive",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Verified Bridge readers and scope, exact layout and F221 fixtures."
+    },
+    {
+      "metric": "errors",
+      "group": "geometry",
+      "op": "==",
+      "limit": 0,
+      "min_count": 256,
+      "reason": "The raw window covers every medium spelling and excludes every far spelling."
+    },
+    {
+      "metric": "min",
+      "group": "dense",
+      "op": ">=",
+      "limit": 1,
+      "min_count": 4,
+      "reason": "Each shifted Dense denominator is positive."
+    }
+  ],
+  "control": [
+    {
+      "metric": "max",
+      "group": "changes",
+      "op": "<=",
+      "limit": 2,
+      "min_count": 4,
+      "reason": "At most two changed Early pair decisions per start and gap across devices."
+    },
+    {
+      "metric": "max",
+      "group": "drift",
+      "op": "<=",
+      "limit": 0.005,
+      "min_count": 4,
+      "reason": "Mean absolute Early score drift in bits per start and gap."
+    },
+    {
+      "metric": "max",
+      "group": "matched",
+      "op": "<=",
+      "limit": 1e-06,
+      "min_count": 4,
+      "reason": "Reproduce F221 Late Dense pilot scores on the same device."
+    },
+    {
+      "metric": "min",
+      "group": "visible",
+      "op": ">=",
+      "limit": 0.001,
+      "min_count": 32,
+      "reason": "Changing the suffix changes predictions after the edit."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "max",
+      "group": "future",
+      "op": "<=",
+      "limit": 1e-05,
+      "min_count": 32,
+      "reason": "All prefix logits are invariant to future edits."
+    },
+    {
+      "metric": "errors",
+      "group": "projections",
+      "op": "==",
+      "limit": 0,
+      "min_count": 16,
+      "reason": "Every normalized layer projection is unchanged by the request."
+    },
+    {
+      "metric": "max",
+      "group": "untouched",
+      "op": "<=",
+      "limit": 1e-05,
+      "min_count": 4,
+      "reason": "Off-request logits agree with native Bridge."
+    },
+    {
+      "metric": "max",
+      "group": "direct",
+      "op": "<=",
+      "limit": 0.002,
+      "min_count": 4,
+      "reason": "Direct FP64 prefix sums at all requested positions."
+    },
+    {
+      "metric": "max",
+      "group": "parallel",
+      "op": "<=",
+      "limit": 0.001,
+      "min_count": 4,
+      "reason": "Match independent all-query dense final layer at every requested position."
+    },
+    {
+      "metric": "max",
+      "group": "scores",
+      "op": "<=",
+      "limit": 1e-06,
+      "min_count": 8,
+      "reason": "Independent complete-name probability normalization."
+    }
+  ]
+}

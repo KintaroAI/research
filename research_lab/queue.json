@@ -1,5 +1,21 @@
 [
   {
+    "id": "bridge-retry",
+    "track": "integration",
+    "title": "Can Bridge reach beyond its trained window on request?",
+    "hypothesis": "will test whether four explicit requests extend a trained local window without losing medium paired recall.",
+    "test": "Freeze both F214 Bridge starts and reopen only four final-layer queries on F217 Late. Require far gains and preserved medium recall.",
+    "prerequisite": "Reproduce original Bridge scores including far scope, check F221 Dense, exact native windows, causality and independent scoring.",
+    "stop": "Stop on admission failure, verification disagreement, nonfinite scores or eight total GPU minutes.",
+    "cost": "F214 Bridge and F221 Dense on the 3090. Two starts, both gaps, frozen inference.",
+    "evidence": [
+      "F214",
+      "F217",
+      "F221",
+      "F224"
+    ]
+  },
+  {
     "id": "fold-front",
     "track": "integration",
     "title": "Which older blocks deserve individual votes?",

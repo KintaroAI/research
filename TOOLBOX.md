@@ -1812,6 +1812,8 @@ medium pairs early, falling to 13 and 17 behind 6,144 bytes.
 Restricting the same request to recent keys gave 68 and 85.
 Compare correct spelling costs as well as the number of wins.
 
+[F225] will test whether four explicit requests extend a trained local window without losing medium paired recall.
+
 [F145] **separate finding a digit from choosing by order.** When two
 remote digits differed, Dense chose the first 582 times and the second
 583 times in 1,344 conflicts. Both Dense pilots missed the 90% gate.
@@ -3896,7 +3898,7 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-29 the toolbox links all **868 numbered reports**. The 319 recent records include replications,
+As of 2026-12-29 the toolbox links all **869 numbered reports**. The 320 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
@@ -3904,7 +3906,7 @@ used open tests and left the closed exam sealed.
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
 | Columns | 121 | [C17]–[C121] | Includes the earlier [C1]–[C16] baselines |
-| LLM fundamentals | 225 | [F22]–[F224] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
+| LLM fundamentals | 226 | [F22]–[F225] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 488 | [V482]–[V489] | Skips 00048 |
 
 A link under *Related* points to a variant, baseline, diagnostic or implementation in the same family. Some earlier
@@ -4295,6 +4297,7 @@ Run `./research check` after editing.
 [F222]: llm-fundamentals/00222-summary-budget/README.md
 [F223]: llm-fundamentals/00223-fold-front/README.md
 [F224]: llm-fundamentals/00224-last-retry/README.md
+[F225]: llm-fundamentals/00225-bridge-retry/README.md
 
 [V1]: visual-motor-agent/00001-pixel-agent-and-babbling/README.md
 [V2]: visual-motor-agent/00002-acting-without-reward/README.md

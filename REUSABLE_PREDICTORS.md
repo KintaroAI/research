@@ -12,6 +12,8 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+**[F225](llm-fundamentals/tasks/00213-bridge-retry.md) planned.** Check far recall, absolute spelling cost and medium preservation in Bridge.
+
 **December 29 · [Five-priority study](TREE_RESEARCH.md) through 00:47 UTC.**
 [F224](llm-fundamentals/00224-last-retry/README.md) · After a 6,144-byte prefix the requested final layer fell from 110 and 107 medium pairs to 13 and 17. A 640-key request kept 68 and 85.
 
