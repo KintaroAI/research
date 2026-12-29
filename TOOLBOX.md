@@ -1644,6 +1644,8 @@ from no complete groups in F184 to all 96 on both probes. Delay two
 also solved one start. The input change damaged the pretrained
 language loss. Use these copies for the synthetic task only.
 
+[F186] will test access on distant swapped values with sparse prefixes and five final lookup choices.
+
 [F145] **separate finding a digit from choosing by order.** When two
 remote digits differed, Dense chose the first 582 times and the second
 583 times in 1,344 conflicts. Both Dense pilots missed the 90% gate.
@@ -3666,7 +3668,7 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-29 the toolbox links all **825 numbered reports**. The 280 recent records include replications,
+As of 2026-12-29 the toolbox links all **826 numbered reports**. The 281 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
@@ -3674,7 +3676,7 @@ used open tests and left the closed exam sealed.
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
 | Columns | 121 | [C17]–[C121] | Includes the earlier [C1]–[C16] baselines |
-| LLM fundamentals | 186 | [F22]–[F185] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
+| LLM fundamentals | 187 | [F22]–[F186] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 484 | [V482]–[V485] | Skips 00048 |
 
 A link under *Related* points to a variant, baseline, diagnostic or implementation in the same family. Some earlier
@@ -4026,6 +4028,7 @@ Run `./research check` after editing.
 [F183]: llm-fundamentals/00183-attention-allocate/README.md
 [F184]: llm-fundamentals/00184-search-bind/README.md
 [F185]: llm-fundamentals/00185-search-shift/README.md
+[F186]: llm-fundamentals/00186-search-lookup/README.md
 
 [V1]: visual-motor-agent/00001-pixel-agent-and-babbling/README.md
 [V2]: visual-motor-agent/00002-acting-without-reward/README.md

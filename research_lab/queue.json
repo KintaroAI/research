@@ -1,5 +1,20 @@
 [
   {
+    "id": "search-lookup",
+    "track": "integration",
+    "title": "Can a sparse reader still use two distant facts?",
+    "hypothesis": "will test access on distant swapped values with sparse prefixes and five final lookup choices.",
+    "test": "Test F185 readers with F180 shared searches. Change the final query in all layers and hold the prefix fixed.",
+    "prerequisite": "Check F185 native performance, address counts, final read equivalence, causality, markers and recency.",
+    "stop": "Stop at failed admission or 15 minutes compute.",
+    "cost": "Two frozen readers, two probes and six interventions.",
+    "evidence": [
+      "F180",
+      "F184",
+      "F185"
+    ]
+  },
+  {
     "id": "compact-clock",
     "track": "integration",
     "title": "Can compact Dense beat Cycle in the same training time?",

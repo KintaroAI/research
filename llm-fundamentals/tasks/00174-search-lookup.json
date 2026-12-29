@@ -1,0 +1,85 @@
+{
+  "id": "search-lookup",
+  "plan": "llm-fundamentals/tasks/00174-search-lookup.md",
+  "plan_sha256": "d9802809ffb414a3588b86ecc6cd2224e553a62234fe5c5a960e7a69c26bdee5",
+  "setup": "Test F185 readers with F180 shared searches. Change the final query in all layers and hold the prefix fixed.",
+  "claim": "Can a sparse reader still use two distant facts?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "identity",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "F185 qualified models."
+    },
+    {
+      "metric": "errors",
+      "group": "native",
+      "op": "==",
+      "limit": 0,
+      "min_count": 1536,
+      "reason": "Unchanged full controls."
+    }
+  ],
+  "control": [
+    {
+      "metric": "min",
+      "group": "native correct",
+      "op": ">=",
+      "limit": 0.9,
+      "min_count": 4,
+      "reason": "Both probes qualified."
+    },
+    {
+      "metric": "errors",
+      "group": "locations",
+      "op": "==",
+      "limit": 0,
+      "min_count": 32,
+      "reason": "Marked and recent leaves exactly."
+    },
+    {
+      "metric": "min",
+      "group": "edit",
+      "op": ">",
+      "limit": 0.0001,
+      "min_count": 2,
+      "reason": "Changed input sensitivity."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "max",
+      "group": "f180",
+      "op": "<=",
+      "limit": 0.0001,
+      "min_count": 8,
+      "reason": "Compare final shared output to batched F180."
+    },
+    {
+      "metric": "max",
+      "group": "numpy",
+      "op": "<=",
+      "limit": 0.0001,
+      "min_count": 32,
+      "reason": "Independent reads."
+    },
+    {
+      "metric": "max",
+      "group": "future",
+      "op": "<=",
+      "limit": 0.0001,
+      "min_count": 2,
+      "reason": "Check tile prefix."
+    },
+    {
+      "metric": "errors",
+      "group": "coverage",
+      "op": "==",
+      "limit": 0,
+      "min_count": 64,
+      "reason": "Cover the causal row exactly once."
+    }
+  ]
+}

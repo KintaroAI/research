@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-29)** · 186 experiments listed. [F00185](00185-search-shift/README.md). One-byte context qualified two dense controls. Test sparse access on those adapted weights.
+**State (2026-12-29)** · 187 experiments listed. [F00185](00185-search-shift/README.md). One-byte context qualified two dense controls. Test sparse access on those adapted weights.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -358,6 +358,7 @@ pip install torch numpy
 | [00183-attention-allocate](./00183-attention-allocate/) | Negative | Redistributing 64 leaves across four heads cut output error by 0.70% and 2.34%. One fixed split beat the adaptive fit. |
 | [00184-search-bind](./00184-search-bind/) | Negative | Full chose a present digit 368/384 and 384/384 times, but neither start answered both questions about any pair of records. |
 | [00185-search-shift](./00185-search-shift/) | Inconclusive | One-byte embedding context solved all swapped questions on both starts and probes. Two-byte delay also solved one start. |
+| [00186-search-lookup](./00186-search-lookup/) | Planned | Can a sparse reader still use two distant facts? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 

@@ -12,6 +12,9 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+**[F186](llm-fundamentals/tasks/00174-search-lookup.md) planned.** Test sparse prefixes and
+vary the final search on the F185 readers. No retraining.
+
 **December 29 · [F185](llm-fundamentals/00185-search-shift/README.md) complete.**
 Both one-byte readers solved every association on both probes.
 Delay two solved one start. Use the F185 restore factory.
