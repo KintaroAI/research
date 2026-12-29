@@ -1589,7 +1589,15 @@ many bytes, Butterfly 2.39×. The decay horizon also changed.
 Compare compact Dense at equal time before generalizing [F167].
 [Inspect elapsed-time curves and stories](/home/user/data/research/llm-fundamentals/exp_00173/001_clock/comparison.html).
 
-[F174] will compare causal tree search to fixed positions, a corrupted query and exhaustive rankings.
+[F174] **Measure the best possible coverage first.** In two frozen
+8k readers a four-leaf beam retained 91–92% of the maximum remote
+probability available at that budget. The strongest distant leaf
+was present 75–77% of the time against 38–40% for Recent.
+Even perfect selection captured only 17–19% of total remote mass.
+Keeping disjoint rejected nodes as means with a log count reduced
+relative output error from 0.63–0.65 to 0.19. The history used
+full attention. Check all-layer predictions and a summary-matched
+Recent control before crediting search.
 
 [F145] **separate finding a digit from choosing by order.** When two
 remote digits differed, Dense chose the first 582 times and the second

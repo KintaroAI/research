@@ -1573,3 +1573,11 @@ budget. Keep the compact choice open at equal time. Compare
 synchronized seconds and exposure separately and record when the
 learning rate decays. Revisit after a compact equal-time control
 or a change of data, context, hardware or task.
+
+## Include a coverage ceiling and retain skipped siblings in the next test
+
+**29 December 2026.** [F174](llm-fundamentals/00174-search-routes/README.md)
+found widely distributed attention. The ten-point gain from
+a named-cue test exceeded the best available coverage gain.
+Keep the failed margin. Revisit selection budget if a larger
+budget recovers more useful output at measured cost.

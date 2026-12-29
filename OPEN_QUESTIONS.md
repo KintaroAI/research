@@ -851,3 +851,10 @@ Rerun that control from scratch on the same two GPU clocks.
 Plan for over 100k updates and check the extended data permutation
 for overlap. Include new name spellings before treating any
 byte-level gain as a narrative memory improvement.
+
+## Can a searchable tree preserve ordinary language loss?
+
+**29 December 2026.** [F174](llm-fundamentals/00174-search-routes/README.md)
+retained much of the head output when rejected nodes contributed
+their means. Apply these decisions in every layer. Compare Recent
+and Mean with the same multiplicity correction and test recall separately.

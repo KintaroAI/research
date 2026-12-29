@@ -97,6 +97,13 @@ than an end-to-end model speedup.
 | [F163](llm-fundamentals/00163-prefix-keys/README.md) exposed prefix overlap. [F164](llm-fundamentals/00164-sparse-layers/README.md) needed three full layers for both tests in a frozen reader. | Balance positions, compare a fixed first block and disclose any dense fallback. |
 | [F52](llm-fundamentals/00052-share-predictions/README.md) combined suffix counts and a neural predictor. | Use a cheap literal-match control before crediting learnable similarity. |
 
+### Search experiments
+
+* [F174](llm-fundamentals/00174-search-routes/README.md) traced the
+  four-leaf beam in frozen full attention. It found 75–77% of peak
+  remote blocks. Even optimal exact reads captured only 17–19% of
+  remote probability. [Explore a query](/home/user/data/research/llm-fundamentals/exp_00174/001_routes/comparison.html).
+
 ## Evaluation checklist
 
 * Establish that a correct leaf and its contents can change the answer.

@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-29)** · 175 experiments listed. [F00173](00173-channel-clock/README.md). At width 2,048 and equal time, Cycle and Butterfly beat Dense on both seeds. Test compact Dense on that clock.
+**State (2026-12-29)** · 175 experiments listed. [F00174](00174-search-routes/README.md). Four branches found 75–77% of peak distant blocks. Keeping skipped summaries reduced head error. Test next-byte loss.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -346,7 +346,7 @@ pip install torch numpy
 | [00171-channel-latency](./00171-channel-latency/) | Positive at fixed width | Cycle 2,048 processed byte 512 in 0.239 ms versus 0.660 for same-width Dense. Dense 512 took 0.201 ms and a quarter of the cache. |
 | [00172-channel-neighbors](./00172-channel-neighbors/) | Negative | Dense 768 beat Cycle256 on all 16 cached rounds and training time with slightly lower loss. Cycle256 had 9.8% fewer weights. |
 | [00173-channel-clock](./00173-channel-clock/) | Success | On two paired 4090 starts at width 2,048, Cycle ran 77,790 / 77,796 updates, Butterfly 47,791 / 47,896 and Dense 20k at about 743 seconds. Mean next-byte error was 16.70%, 17.12% and 17.31%. Both grouped models beat Dense twice. Compact Dense at equal time is open. |
-| [00174-search-routes](./00174-search-routes/) | Planned | Can a query recover a trained head’s distant attention? |
+| [00174-search-routes](./00174-search-routes/) | Negative | Four chosen blocks found 75–77% of the strongest distant blocks. Mean gained 4.6 points of remote mass over Recent. Even exhaustive selection could gain only 6.1–6.2. |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 

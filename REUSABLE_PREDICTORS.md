@@ -12,30 +12,17 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-**[F174](llm-fundamentals/tasks/00162-search-routes.md) planned.** Test query-dependent paths
-on frozen F157 attention before replacing the dense history.
+**December 29 · [F174](llm-fundamentals/00174-search-routes/README.md) complete.**
+A four-leaf tree found the strongest distant block 75–77% of the time.
+The coverage gain over Recent was 4.6 points. Even exhaustive selection
+could gain only 6.1–6.2. Keeping skipped summaries cut head error to
+0.19 with full histories. [Long-context catalog](LONG_CONTEXT.md).
 
-**December 29 · Searchable hierarchical memory in progress through
-19:08 UTC.** Start with the [long-context catalog](LONG_CONTEXT.md).
-Measure whether a query can select the right distant block while
-keeping recent tokens exact. Balance locations and test ordinary loss.
-The Dense 768 follow-up is deferred during this study.
-
-**December 29 · [F173](llm-fundamentals/00173-channel-clock/README.md) complete.**
-The 20k ranking reversed when all three width-2,048 models had about
-743 training seconds on the 4090. Cycle averaged 16.70% next-byte
-error, Butterfly 17.12% and Dense 17.31%. Both grouped models won
-on both seeds with longer schedules and more data.
-[Curves and stories](/home/user/data/research/llm-fundamentals/exp_00173/001_clock/comparison.html) ·
-[F165–F172 comparisons](/home/user/data/research/2026-12-29-channels/index.html) ·
-[Earlier offline ZIP](/home/user/data/research/2026-12-29-channels.zip). No runs pending.
-
-**Next proposal.** Compare Dense 768 under the same two F173 budgets.
-[F167](llm-fundamentals/00167-channel-budget/README.md) measured about 135 s
-per 20k updates for that control. Raise the 100k safety cap and
-requalify the longer permutation. Check [unfamiliar spellings](llm-fundamentals/00170-channel-transfer/README.md)
-separately. Keep the [feedforward-only proposal](llm-fundamentals/00172-channel-neighbors/guide.md#a-small-follow-up)
-for a follow-up after that control.
+**Next in the two-hour study through 19:08 UTC.** Test all four layers
+with sparse histories on both F157 readers. Compare Recent to Mean with
+summaries and ordinary next-byte loss. The compact Dense timing control
+from [F173](llm-fundamentals/00173-channel-clock/README.md) remains deferred.
+[Channel comparison](/home/user/data/research/llm-fundamentals/exp_00173/001_clock/comparison.html).
 
 [December 28 interactive guide](/home/user/data/research/2026-12-28/morning.html) · [All 90 reports, plans and demos](/home/user/data/research/2026-12-28/reports.html) · [Offline ZIP](/home/user/data/research/2026-12-28.zip)
 

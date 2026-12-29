@@ -15,3 +15,6 @@ test:
 	CUDA_VISIBLE_DEVICES="" $(PYTHON) -B ../dev/test_search_routes.py
 preflight run verify:
 	$(PYTHON) -Bu ../dev/search_routes.py $@ $(INPUTS)
+.PHONY: page
+page:
+	$(PYTHON) -Bu ../dev/show_search.py $(INPUTS)
