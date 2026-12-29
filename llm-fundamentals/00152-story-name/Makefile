@@ -5,13 +5,13 @@ export CUDA_VISIBLE_DEVICES ?= 1
 export OPENBLAS_NUM_THREADS := 1
 export OMP_NUM_THREADS := 2
 export MKL_NUM_THREADS := 2
-F149 ?= $(HOME)/data/research/llm-fundamentals/exp_00149/001_stories
+F154 ?= $(HOME)/data/research/llm-fundamentals/exp_00154/001_stories
 .PHONY: preflight run verify page
 preflight:
-	$(PYTHON) -Bu ../dev/story_name.py setup "$(OUT)" "$(F149)"
+	$(PYTHON) -Bu ../dev/story_name.py setup "$(OUT)" "$(F154)"
 run:
-	$(PYTHON) -Bu ../dev/story_name.py run "$(OUT)" "$(F149)"
+	$(PYTHON) -Bu ../dev/story_name.py run "$(OUT)" "$(F154)"
 verify:
-	$(PYTHON) -Bu ../dev/check_story_name.py "$(OUT)" "$(F149)"
+	$(PYTHON) -Bu ../dev/check_story_name.py "$(OUT)" "$(F154)"
 page:
 	$(PYTHON) -Bu ../dev/story_name_page.py "$(OUT)"

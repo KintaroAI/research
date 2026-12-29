@@ -1413,6 +1413,7 @@ healthy before comparing capacity. [Inspect all four traces](/home/user/data/res
 [F151] is testing per-head query and key normalization at the higher rate.
 [F152] plans to test a changed name at its next mention in a held story.
 [F153] plans to compare real 8,192-byte training on the 3090.
+[F154] will lower the 2,048-byte peak to 0.00012 after late collapse.
 
 [F145] **separate finding a digit from choosing by order.** When two
 remote digits differed, Dense chose the first 582 times and the second
@@ -3399,7 +3400,7 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-29 the toolbox links all **790 numbered reports**. The 245 recent records include replications,
+As of 2026-12-29 the toolbox links all **791 numbered reports**. The 246 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
@@ -3407,7 +3408,7 @@ used open tests and left the closed exam sealed.
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
 | Columns | 118 | [C17]–[C118] | Includes the earlier [C1]–[C16] baselines |
-| LLM fundamentals | 154 | [F22]–[F153] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
+| LLM fundamentals | 155 | [F22]–[F154] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 484 | [V482]–[V485] | Skips 00048 |
 
 A link under *Related* points to a variant, baseline, diagnostic or implementation in the same family. Some earlier
@@ -3724,6 +3725,7 @@ Run `./research check` after editing.
 [F151]: llm-fundamentals/00151-qk-scale/README.md
 [F152]: llm-fundamentals/00152-story-name/README.md
 [F153]: llm-fundamentals/00153-story-long/README.md
+[F154]: llm-fundamentals/00154-story-small-rate/README.md
 
 [V1]: visual-motor-agent/00001-pixel-agent-and-babbling/README.md
 [V2]: visual-motor-agent/00002-acting-without-reward/README.md

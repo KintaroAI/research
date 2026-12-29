@@ -1,5 +1,13 @@
 # F153 · Does the speed crossover survive real training?
 
+**Amendment · 29 December 2026, 07:26 UTC, before setup or training.**
+Original registration `a8b5077d`. F149 Dense collapsed by 70k. Use the
+[F154 schedule](00142-story-small-rate.md) with peak 0.00012 for all
+F153 updates. This supersedes references to the F149 learning rate
+below. Retain F149 data, held splits and initial weights. Retain
+the F148 check as a control on prior evidence only. Recheck every
+new rate independently. All outcomes and success criteria unchanged.
+
 **29 December 2026.** In disposable [F144](../00144-graph/README.md)
 updates, Cross beat full attention at 8,192 bytes on the 4090.
 [F146](../00146-story-depth/README.md) found that early TinyStories

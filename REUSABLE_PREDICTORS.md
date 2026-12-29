@@ -30,8 +30,8 @@ confirmed the failure with and without graph replay. Both 0.0003
 controls reached about 0.84 bits/byte by 20k. [F149](llm-fundamentals/00149-story-rate/README.md)
 passed setup but Dense 1461 collapsed at 70k. Complete the first
 pair only and audit it under `./lab status story149`. Live in
-`/tmp/loglm-4aJuAh/149/001_stories`. Register a lower peak rate for
-the long fits before F153. [F152](llm-fundamentals/tasks/00140-story-name.md)
+`/tmp/loglm-4aJuAh/149/001_stories`. [F154](llm-fundamentals/tasks/00142-story-small-rate.md)
+and F153 will use a lower peak of 0.00012. [F152](llm-fundamentals/tasks/00140-story-name.md)
 requires verified stable models before any scoring.
 [F147](llm-fundamentals/00147-typed-cue/README.md) got 60.5% and
 100% with 16 repeats. The first Dense replication missed single digits.

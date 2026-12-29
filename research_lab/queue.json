@@ -1,5 +1,20 @@
 [
   {
+    "id": "story-small-rate",
+    "track": "main",
+    "title": "Will a 0.00012 peak prevent late TinyStories collapse?",
+    "hypothesis": "A smaller common step can preserve early progress through 100k.",
+    "test": "Keep the same graph, optimizer, readers, order and bytes. Set peak to 0.00012 and final rate to 0.000012.",
+    "prerequisite": "Reproduce the late deterioration in the archived F149 trajectory and check the new rates and both streams.",
+    "stop": "End after an unstable pair. Require stability on both starts before testing the controls.",
+    "cost": "4090 after F149, four primary fits then controls if stable",
+    "evidence": [
+      "F146",
+      "F148",
+      "F149"
+    ]
+  },
+  {
     "id": "cue-order",
     "track": "exploration",
     "title": "Do longer cues need to come first?",
@@ -19,7 +34,7 @@
     "title": "Does the speed crossover survive real training?",
     "hypothesis": "Compressed attention can trade less than 0.05 bits per byte for speed at 8,192 bytes.",
     "test": "Pair Cross and Dense on identical 8,192-byte rows. Compare final loss and actual clock snapshots on the 3090.",
-    "prerequisite": "Qualify the long rows, history paths, captured updates and learning rate.",
+    "prerequisite": "Qualify native rows, captured updates and F154 schedule after the F149 late failure.",
     "stop": "End after an unstable pair. Require both starts to qualify the combined decision.",
     "cost": "3090 after F151, up to four full fits",
     "evidence": [
@@ -49,7 +64,7 @@
     "title": "Can a distant name change a natural completion?",
     "hypothesis": "Cross can carry one remote name far enough to change the next mention in a real story.",
     "test": "Change only the first name, scoring both candidate names at the second mention. Compare Dense, Cross, erasure and matching controls.",
-    "prerequisite": "Stable F149 primaries. Verify the near task, a fixed prior, exact byte isolation and the local ceiling.",
+    "prerequisite": "Stable F154 primaries. Verify the near task, a fixed prior, exact byte isolation and the local ceiling.",
     "stop": "Stop on a weak near control or missing strata. Score the far name separately.",
     "cost": "4090 and CPU, 512 held passages",
     "evidence": [

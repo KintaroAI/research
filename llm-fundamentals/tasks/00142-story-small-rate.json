@@ -1,0 +1,109 @@
+{
+  "id": "story-small-rate",
+  "plan": "llm-fundamentals/tasks/00142-story-small-rate.md",
+  "plan_sha256": "7819c0a01d8b44e6dfa718fd8a00feecc171280bcbaa77928c38b1d1e2480aa3",
+  "setup": "F149 data and all six initial readers at 8 × 2,048 on the 4090. Replace only the peak rate with 0.00012, preserve 10% floor and all scheduled boundaries.",
+  "claim": "Is an equal-exposure story comparison valid with graph updates on actual inputs?",
+  "input": [
+    {
+      "metric": "split overlap",
+      "group": "documents and target rows",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4352,
+      "reason": "Exact repeats invalidate held performance."
+    },
+    {
+      "metric": "byte errors",
+      "group": "inputs and shifts",
+      "op": "==",
+      "limit": 0,
+      "min_count": 1638400000,
+      "reason": "Check the byte alignment and available targets."
+    },
+    {
+      "metric": "mismatch",
+      "group": "prior streams",
+      "op": "==",
+      "limit": 0,
+      "min_count": 11,
+      "reason": "Check all three streams, both permutations and six initial states."
+    }
+  ],
+  "control": [
+    {
+      "metric": "accuracy",
+      "group": "oracle",
+      "op": "==",
+      "limit": 1,
+      "min_count": 8388608,
+      "reason": "Correct byte logits survive scoring."
+    },
+    {
+      "metric": "accuracy",
+      "group": "rotated",
+      "op": "==",
+      "limit": 0,
+      "min_count": 8388608,
+      "reason": "The score must detect a wrong byte."
+    },
+    {
+      "metric": "bits",
+      "group": "bigram",
+      "op": "<",
+      "limit": 5,
+      "min_count": 8388608,
+      "reason": "Check learnable data."
+    },
+    {
+      "metric": "error",
+      "group": "eight uniform bits",
+      "op": "<=",
+      "limit": 1e-05,
+      "min_count": 8388608,
+      "reason": "Validate log base and denominator."
+    },
+    {
+      "metric": "missing",
+      "group": "prior collapse",
+      "op": "==",
+      "limit": 0,
+      "min_count": 1,
+      "reason": "Check the F149 trajectory that motivated this test."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "future edit",
+      "group": "causal",
+      "op": "<=",
+      "limit": 1e-05,
+      "min_count": 18,
+      "reason": "No access to targets through later bytes."
+    },
+    {
+      "metric": "relative",
+      "group": "displacement",
+      "op": "<=",
+      "limit": 0.02,
+      "min_count": 6,
+      "reason": "Validate graph vs eager at actual learning rates."
+    },
+    {
+      "metric": "errors",
+      "group": "optimizer and data",
+      "op": "==",
+      "limit": 0,
+      "min_count": 48,
+      "reason": "Verify matched updates and inputs."
+    },
+    {
+      "metric": "rate error",
+      "group": "schedule",
+      "op": "==",
+      "limit": 0,
+      "min_count": 100000,
+      "reason": "Compare each scalar against the plan."
+    }
+  ]
+}

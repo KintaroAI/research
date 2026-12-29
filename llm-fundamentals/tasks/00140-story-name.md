@@ -1,5 +1,13 @@
 # F152 · Does one remote name affect the next mention in a story?
 
+**Amendment · 29 December 2026, 07:26 UTC, before pilot or scoring.**
+F149 Dense collapsed by 70k and cannot supply stable checkpoints.
+Use final verified healthy [F154](../00154-story-small-rate/README.md)
+checkpoints for every reference to the F149 reader below. The only
+training change is the common rate multiplier. All methods, thresholds
+and stories remain fixed. If the replacement pair is unstable stop
+without scoring. See `9553538d` for the original registration.
+
 **29 December 2026.** The [F143](../00143-crossed/README.md)
 story loss changed little when we erased pooled history. Copying
 one byte among noise was hard even for Dense in

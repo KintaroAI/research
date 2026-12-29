@@ -1,8 +1,8 @@
 {
   "id": "story-long",
   "plan": "llm-fundamentals/tasks/00141-story-long.md",
-  "plan_sha256": "3d52dae1d6c71813c63300f7eb57552b65eff6268d2d1aa76f563aac7072e15b",
-  "setup": "Two sequences of 8,192 bytes on the 3090 using the F146 corpus and F149 schedule. Same model shapes, new shuffle over longer rows.",
+  "plan_sha256": "efc481a9c5aa98bf2fabbd23815cb3b8f724575cd5a1bb32751df6c8cf97c087",
+  "setup": "Native 2 × 8192 on the 3090 with F149 byte streams and initialization and the F154 rate of 0.00012. Retain both earlier 20k controls as historical checks.",
   "claim": "Does the longer shape support valid causal learning and speed comparisons?",
   "input": [
     {
