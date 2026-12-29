@@ -1,0 +1,789 @@
+{
+  "id": "cue-endpoints",
+  "plan": "column/tasks/00105-cue-endpoints.md",
+  "plan_sha256": "c8e0d7492fff9fd629407895ac106564a33acec6f1547febaf4898ddcb9e9911",
+  "codec": "custom",
+  "setup": "C113 code and archives pinned below. PCG64 11400 marker and 14400 cue fields. 26 even and 24 odd scenes with two repeats of every offset per object. All 16 truth rows x 12 requests per scene. Oracle \u00b18 cue cell, hard ordered routes, frozen C113 receiver logits >=0. Minima are over the specified groups with the smallest group count.",
+  "claim": "Are the four markers and requests readable through each actual frozen network with detectable routing failures and balanced interventions?",
+  "weights": {
+    "11301_Contrast_final.npz": "cbeb66376e5262323ae0ca8c1e3db04162a46ed332e13ec5ce99afa9e8ff8d9b",
+    "11301_Linear_final.npz": "b3f4a8fbac8dac7d89f5c0ab20a6d8db03e960ef889da8d656d4852c24d523dc",
+    "11302_Contrast_final.npz": "ac8aa114180510dca1806a94f1ff16c5e514b38fbbc209ab433c1498955e8595",
+    "11302_Linear_final.npz": "8d591f05d0f387340df95b8f687a1a6cd2fe61059fda2c3bd37666c410d4957f"
+  },
+  "patch_logic_sha256": "7b2713e24b5c94dff9731c5e02a6cda976f841f0d41640e68ac22d842b76e31e",
+  "input": [
+    {
+      "metric": "worst cue",
+      "group": "even 11401",
+      "op": "==",
+      "limit": 1,
+      "min_count": 26,
+      "reason": "Decode all four symbols separately with the known weights."
+    },
+    {
+      "metric": "worst marker",
+      "group": "even 11401 Contrast",
+      "op": "==",
+      "limit": 1,
+      "min_count": 416,
+      "reason": "Every overlapping message preserves its marker across all four groups."
+    },
+    {
+      "metric": "worst oracle",
+      "group": "even 11401 Contrast",
+      "op": "==",
+      "limit": 1,
+      "min_count": 104,
+      "reason": "Require both addresses and answer in every ordered pair and input combination."
+    },
+    {
+      "metric": "worst marker",
+      "group": "even 11401 Linear",
+      "op": "==",
+      "limit": 1,
+      "min_count": 416,
+      "reason": "Every overlapping message preserves its marker across all four groups."
+    },
+    {
+      "metric": "worst oracle",
+      "group": "even 11401 Linear",
+      "op": "==",
+      "limit": 1,
+      "min_count": 104,
+      "reason": "Require both addresses and answer in every ordered pair and input combination."
+    },
+    {
+      "metric": "worst cue",
+      "group": "even 11402",
+      "op": "==",
+      "limit": 1,
+      "min_count": 26,
+      "reason": "Decode all four symbols separately with the known weights."
+    },
+    {
+      "metric": "worst marker",
+      "group": "even 11402 Contrast",
+      "op": "==",
+      "limit": 1,
+      "min_count": 416,
+      "reason": "Every overlapping message preserves its marker across all four groups."
+    },
+    {
+      "metric": "worst oracle",
+      "group": "even 11402 Contrast",
+      "op": "==",
+      "limit": 1,
+      "min_count": 104,
+      "reason": "Require both addresses and answer in every ordered pair and input combination."
+    },
+    {
+      "metric": "worst marker",
+      "group": "even 11402 Linear",
+      "op": "==",
+      "limit": 1,
+      "min_count": 416,
+      "reason": "Every overlapping message preserves its marker across all four groups."
+    },
+    {
+      "metric": "worst oracle",
+      "group": "even 11402 Linear",
+      "op": "==",
+      "limit": 1,
+      "min_count": 104,
+      "reason": "Require both addresses and answer in every ordered pair and input combination."
+    },
+    {
+      "metric": "worst cue",
+      "group": "odd 11401",
+      "op": "==",
+      "limit": 1,
+      "min_count": 24,
+      "reason": "Decode all four symbols separately with the known weights."
+    },
+    {
+      "metric": "worst marker",
+      "group": "odd 11401 Contrast",
+      "op": "==",
+      "limit": 1,
+      "min_count": 384,
+      "reason": "Every overlapping message preserves its marker across all four groups."
+    },
+    {
+      "metric": "worst oracle",
+      "group": "odd 11401 Contrast",
+      "op": "==",
+      "limit": 1,
+      "min_count": 96,
+      "reason": "Require both addresses and answer in every ordered pair and input combination."
+    },
+    {
+      "metric": "worst marker",
+      "group": "odd 11401 Linear",
+      "op": "==",
+      "limit": 1,
+      "min_count": 384,
+      "reason": "Every overlapping message preserves its marker across all four groups."
+    },
+    {
+      "metric": "worst oracle",
+      "group": "odd 11401 Linear",
+      "op": "==",
+      "limit": 1,
+      "min_count": 96,
+      "reason": "Require both addresses and answer in every ordered pair and input combination."
+    },
+    {
+      "metric": "worst cue",
+      "group": "odd 11402",
+      "op": "==",
+      "limit": 1,
+      "min_count": 24,
+      "reason": "Decode all four symbols separately with the known weights."
+    },
+    {
+      "metric": "worst marker",
+      "group": "odd 11402 Contrast",
+      "op": "==",
+      "limit": 1,
+      "min_count": 384,
+      "reason": "Every overlapping message preserves its marker across all four groups."
+    },
+    {
+      "metric": "worst oracle",
+      "group": "odd 11402 Contrast",
+      "op": "==",
+      "limit": 1,
+      "min_count": 96,
+      "reason": "Require both addresses and answer in every ordered pair and input combination."
+    },
+    {
+      "metric": "worst marker",
+      "group": "odd 11402 Linear",
+      "op": "==",
+      "limit": 1,
+      "min_count": 384,
+      "reason": "Every overlapping message preserves its marker across all four groups."
+    },
+    {
+      "metric": "worst oracle",
+      "group": "odd 11402 Linear",
+      "op": "==",
+      "limit": 1,
+      "min_count": 96,
+      "reason": "Require both addresses and answer in every ordered pair and input combination."
+    }
+  ],
+  "control": [
+    {
+      "metric": "fixed",
+      "group": "even 11401 Contrast sides",
+      "op": "==",
+      "limit": 0.625,
+      "min_count": 3328,
+      "reason": "Top side only."
+    },
+    {
+      "metric": "blind ceiling",
+      "group": "even 11401 Contrast sides",
+      "op": "==",
+      "limit": 0.625,
+      "min_count": 3328,
+      "reason": "One majority per image and family."
+    },
+    {
+      "metric": "scrambled",
+      "group": "even 11401 Contrast sides",
+      "op": "==",
+      "limit": 0.5,
+      "min_count": 3328,
+      "reason": "Complementary pairs with matched frequencies."
+    },
+    {
+      "metric": "fixed",
+      "group": "even 11401 Contrast diagonals",
+      "op": "==",
+      "limit": 0.5,
+      "min_count": 1664,
+      "reason": "Top side only."
+    },
+    {
+      "metric": "blind ceiling",
+      "group": "even 11401 Contrast diagonals",
+      "op": "==",
+      "limit": 0.75,
+      "min_count": 1664,
+      "reason": "One majority per image and family."
+    },
+    {
+      "metric": "scrambled",
+      "group": "even 11401 Contrast diagonals",
+      "op": "==",
+      "limit": 0.5,
+      "min_count": 1664,
+      "reason": "Complementary pairs with matched frequencies."
+    },
+    {
+      "metric": "fixed",
+      "group": "even 11401 Linear sides",
+      "op": "==",
+      "limit": 0.625,
+      "min_count": 3328,
+      "reason": "Top side only."
+    },
+    {
+      "metric": "blind ceiling",
+      "group": "even 11401 Linear sides",
+      "op": "==",
+      "limit": 0.625,
+      "min_count": 3328,
+      "reason": "One majority per image and family."
+    },
+    {
+      "metric": "scrambled",
+      "group": "even 11401 Linear sides",
+      "op": "==",
+      "limit": 0.5,
+      "min_count": 3328,
+      "reason": "Complementary pairs with matched frequencies."
+    },
+    {
+      "metric": "fixed",
+      "group": "even 11401 Linear diagonals",
+      "op": "==",
+      "limit": 0.5,
+      "min_count": 1664,
+      "reason": "Top side only."
+    },
+    {
+      "metric": "blind ceiling",
+      "group": "even 11401 Linear diagonals",
+      "op": "==",
+      "limit": 0.75,
+      "min_count": 1664,
+      "reason": "One majority per image and family."
+    },
+    {
+      "metric": "scrambled",
+      "group": "even 11401 Linear diagonals",
+      "op": "==",
+      "limit": 0.5,
+      "min_count": 1664,
+      "reason": "Complementary pairs with matched frequencies."
+    },
+    {
+      "metric": "fixed",
+      "group": "even 11402 Contrast sides",
+      "op": "==",
+      "limit": 0.625,
+      "min_count": 3328,
+      "reason": "Top side only."
+    },
+    {
+      "metric": "blind ceiling",
+      "group": "even 11402 Contrast sides",
+      "op": "==",
+      "limit": 0.625,
+      "min_count": 3328,
+      "reason": "One majority per image and family."
+    },
+    {
+      "metric": "scrambled",
+      "group": "even 11402 Contrast sides",
+      "op": "==",
+      "limit": 0.5,
+      "min_count": 3328,
+      "reason": "Complementary pairs with matched frequencies."
+    },
+    {
+      "metric": "fixed",
+      "group": "even 11402 Contrast diagonals",
+      "op": "==",
+      "limit": 0.5,
+      "min_count": 1664,
+      "reason": "Top side only."
+    },
+    {
+      "metric": "blind ceiling",
+      "group": "even 11402 Contrast diagonals",
+      "op": "==",
+      "limit": 0.75,
+      "min_count": 1664,
+      "reason": "One majority per image and family."
+    },
+    {
+      "metric": "scrambled",
+      "group": "even 11402 Contrast diagonals",
+      "op": "==",
+      "limit": 0.5,
+      "min_count": 1664,
+      "reason": "Complementary pairs with matched frequencies."
+    },
+    {
+      "metric": "fixed",
+      "group": "even 11402 Linear sides",
+      "op": "==",
+      "limit": 0.625,
+      "min_count": 3328,
+      "reason": "Top side only."
+    },
+    {
+      "metric": "blind ceiling",
+      "group": "even 11402 Linear sides",
+      "op": "==",
+      "limit": 0.625,
+      "min_count": 3328,
+      "reason": "One majority per image and family."
+    },
+    {
+      "metric": "scrambled",
+      "group": "even 11402 Linear sides",
+      "op": "==",
+      "limit": 0.5,
+      "min_count": 3328,
+      "reason": "Complementary pairs with matched frequencies."
+    },
+    {
+      "metric": "fixed",
+      "group": "even 11402 Linear diagonals",
+      "op": "==",
+      "limit": 0.5,
+      "min_count": 1664,
+      "reason": "Top side only."
+    },
+    {
+      "metric": "blind ceiling",
+      "group": "even 11402 Linear diagonals",
+      "op": "==",
+      "limit": 0.75,
+      "min_count": 1664,
+      "reason": "One majority per image and family."
+    },
+    {
+      "metric": "scrambled",
+      "group": "even 11402 Linear diagonals",
+      "op": "==",
+      "limit": 0.5,
+      "min_count": 1664,
+      "reason": "Complementary pairs with matched frequencies."
+    },
+    {
+      "metric": "fixed",
+      "group": "odd 11401 Contrast sides",
+      "op": "==",
+      "limit": 0.625,
+      "min_count": 3072,
+      "reason": "Top side only."
+    },
+    {
+      "metric": "blind ceiling",
+      "group": "odd 11401 Contrast sides",
+      "op": "==",
+      "limit": 0.625,
+      "min_count": 3072,
+      "reason": "One majority per image and family."
+    },
+    {
+      "metric": "scrambled",
+      "group": "odd 11401 Contrast sides",
+      "op": "==",
+      "limit": 0.5,
+      "min_count": 3072,
+      "reason": "Complementary pairs with matched frequencies."
+    },
+    {
+      "metric": "fixed",
+      "group": "odd 11401 Contrast diagonals",
+      "op": "==",
+      "limit": 0.5,
+      "min_count": 1536,
+      "reason": "Top side only."
+    },
+    {
+      "metric": "blind ceiling",
+      "group": "odd 11401 Contrast diagonals",
+      "op": "==",
+      "limit": 0.75,
+      "min_count": 1536,
+      "reason": "One majority per image and family."
+    },
+    {
+      "metric": "scrambled",
+      "group": "odd 11401 Contrast diagonals",
+      "op": "==",
+      "limit": 0.5,
+      "min_count": 1536,
+      "reason": "Complementary pairs with matched frequencies."
+    },
+    {
+      "metric": "fixed",
+      "group": "odd 11401 Linear sides",
+      "op": "==",
+      "limit": 0.625,
+      "min_count": 3072,
+      "reason": "Top side only."
+    },
+    {
+      "metric": "blind ceiling",
+      "group": "odd 11401 Linear sides",
+      "op": "==",
+      "limit": 0.625,
+      "min_count": 3072,
+      "reason": "One majority per image and family."
+    },
+    {
+      "metric": "scrambled",
+      "group": "odd 11401 Linear sides",
+      "op": "==",
+      "limit": 0.5,
+      "min_count": 3072,
+      "reason": "Complementary pairs with matched frequencies."
+    },
+    {
+      "metric": "fixed",
+      "group": "odd 11401 Linear diagonals",
+      "op": "==",
+      "limit": 0.5,
+      "min_count": 1536,
+      "reason": "Top side only."
+    },
+    {
+      "metric": "blind ceiling",
+      "group": "odd 11401 Linear diagonals",
+      "op": "==",
+      "limit": 0.75,
+      "min_count": 1536,
+      "reason": "One majority per image and family."
+    },
+    {
+      "metric": "scrambled",
+      "group": "odd 11401 Linear diagonals",
+      "op": "==",
+      "limit": 0.5,
+      "min_count": 1536,
+      "reason": "Complementary pairs with matched frequencies."
+    },
+    {
+      "metric": "fixed",
+      "group": "odd 11402 Contrast sides",
+      "op": "==",
+      "limit": 0.625,
+      "min_count": 3072,
+      "reason": "Top side only."
+    },
+    {
+      "metric": "blind ceiling",
+      "group": "odd 11402 Contrast sides",
+      "op": "==",
+      "limit": 0.625,
+      "min_count": 3072,
+      "reason": "One majority per image and family."
+    },
+    {
+      "metric": "scrambled",
+      "group": "odd 11402 Contrast sides",
+      "op": "==",
+      "limit": 0.5,
+      "min_count": 3072,
+      "reason": "Complementary pairs with matched frequencies."
+    },
+    {
+      "metric": "fixed",
+      "group": "odd 11402 Contrast diagonals",
+      "op": "==",
+      "limit": 0.5,
+      "min_count": 1536,
+      "reason": "Top side only."
+    },
+    {
+      "metric": "blind ceiling",
+      "group": "odd 11402 Contrast diagonals",
+      "op": "==",
+      "limit": 0.75,
+      "min_count": 1536,
+      "reason": "One majority per image and family."
+    },
+    {
+      "metric": "scrambled",
+      "group": "odd 11402 Contrast diagonals",
+      "op": "==",
+      "limit": 0.5,
+      "min_count": 1536,
+      "reason": "Complementary pairs with matched frequencies."
+    },
+    {
+      "metric": "fixed",
+      "group": "odd 11402 Linear sides",
+      "op": "==",
+      "limit": 0.625,
+      "min_count": 3072,
+      "reason": "Top side only."
+    },
+    {
+      "metric": "blind ceiling",
+      "group": "odd 11402 Linear sides",
+      "op": "==",
+      "limit": 0.625,
+      "min_count": 3072,
+      "reason": "One majority per image and family."
+    },
+    {
+      "metric": "scrambled",
+      "group": "odd 11402 Linear sides",
+      "op": "==",
+      "limit": 0.5,
+      "min_count": 3072,
+      "reason": "Complementary pairs with matched frequencies."
+    },
+    {
+      "metric": "fixed",
+      "group": "odd 11402 Linear diagonals",
+      "op": "==",
+      "limit": 0.5,
+      "min_count": 1536,
+      "reason": "Top side only."
+    },
+    {
+      "metric": "blind ceiling",
+      "group": "odd 11402 Linear diagonals",
+      "op": "==",
+      "limit": 0.75,
+      "min_count": 1536,
+      "reason": "One majority per image and family."
+    },
+    {
+      "metric": "scrambled",
+      "group": "odd 11402 Linear diagonals",
+      "op": "==",
+      "limit": 0.5,
+      "min_count": 1536,
+      "reason": "Complementary pairs with matched frequencies."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "placement multiplicity",
+      "group": "even",
+      "op": "==",
+      "limit": 2,
+      "min_count": 104,
+      "reason": "Each position twice per marker and cue."
+    },
+    {
+      "metric": "pixel answers and balance",
+      "group": "even",
+      "op": "==",
+      "limit": 1,
+      "min_count": 416,
+      "reason": "Each ordered request has all 16 truth rows and correct pixel-derived labels."
+    },
+    {
+      "metric": "single flips",
+      "group": "even 11401 Contrast",
+      "op": "==",
+      "limit": 1,
+      "min_count": 416,
+      "reason": "All requested comparisons must change precisely on incident flips."
+    },
+    {
+      "metric": "worst intervention",
+      "group": "even 11401 Contrast sides",
+      "op": "==",
+      "limit": 1,
+      "min_count": 1664,
+      "reason": "Check both changed and unchanged answers under cue swaps."
+    },
+    {
+      "metric": "worst intervention",
+      "group": "even 11401 Contrast diagonals",
+      "op": "==",
+      "limit": 1,
+      "min_count": 832,
+      "reason": "Check both changed and unchanged answers under cue swaps."
+    },
+    {
+      "metric": "single flips",
+      "group": "even 11401 Linear",
+      "op": "==",
+      "limit": 1,
+      "min_count": 416,
+      "reason": "All requested comparisons must change precisely on incident flips."
+    },
+    {
+      "metric": "worst intervention",
+      "group": "even 11401 Linear sides",
+      "op": "==",
+      "limit": 1,
+      "min_count": 1664,
+      "reason": "Check both changed and unchanged answers under cue swaps."
+    },
+    {
+      "metric": "worst intervention",
+      "group": "even 11401 Linear diagonals",
+      "op": "==",
+      "limit": 1,
+      "min_count": 832,
+      "reason": "Check both changed and unchanged answers under cue swaps."
+    },
+    {
+      "metric": "single flips",
+      "group": "even 11402 Contrast",
+      "op": "==",
+      "limit": 1,
+      "min_count": 416,
+      "reason": "All requested comparisons must change precisely on incident flips."
+    },
+    {
+      "metric": "worst intervention",
+      "group": "even 11402 Contrast sides",
+      "op": "==",
+      "limit": 1,
+      "min_count": 1664,
+      "reason": "Check both changed and unchanged answers under cue swaps."
+    },
+    {
+      "metric": "worst intervention",
+      "group": "even 11402 Contrast diagonals",
+      "op": "==",
+      "limit": 1,
+      "min_count": 832,
+      "reason": "Check both changed and unchanged answers under cue swaps."
+    },
+    {
+      "metric": "single flips",
+      "group": "even 11402 Linear",
+      "op": "==",
+      "limit": 1,
+      "min_count": 416,
+      "reason": "All requested comparisons must change precisely on incident flips."
+    },
+    {
+      "metric": "worst intervention",
+      "group": "even 11402 Linear sides",
+      "op": "==",
+      "limit": 1,
+      "min_count": 1664,
+      "reason": "Check both changed and unchanged answers under cue swaps."
+    },
+    {
+      "metric": "worst intervention",
+      "group": "even 11402 Linear diagonals",
+      "op": "==",
+      "limit": 1,
+      "min_count": 832,
+      "reason": "Check both changed and unchanged answers under cue swaps."
+    },
+    {
+      "metric": "placement multiplicity",
+      "group": "odd",
+      "op": "==",
+      "limit": 2,
+      "min_count": 96,
+      "reason": "Each position twice per marker and cue."
+    },
+    {
+      "metric": "pixel answers and balance",
+      "group": "odd",
+      "op": "==",
+      "limit": 1,
+      "min_count": 384,
+      "reason": "Each ordered request has all 16 truth rows and correct pixel-derived labels."
+    },
+    {
+      "metric": "single flips",
+      "group": "odd 11401 Contrast",
+      "op": "==",
+      "limit": 1,
+      "min_count": 384,
+      "reason": "All requested comparisons must change precisely on incident flips."
+    },
+    {
+      "metric": "worst intervention",
+      "group": "odd 11401 Contrast sides",
+      "op": "==",
+      "limit": 1,
+      "min_count": 1536,
+      "reason": "Check both changed and unchanged answers under cue swaps."
+    },
+    {
+      "metric": "worst intervention",
+      "group": "odd 11401 Contrast diagonals",
+      "op": "==",
+      "limit": 1,
+      "min_count": 768,
+      "reason": "Check both changed and unchanged answers under cue swaps."
+    },
+    {
+      "metric": "single flips",
+      "group": "odd 11401 Linear",
+      "op": "==",
+      "limit": 1,
+      "min_count": 384,
+      "reason": "All requested comparisons must change precisely on incident flips."
+    },
+    {
+      "metric": "worst intervention",
+      "group": "odd 11401 Linear sides",
+      "op": "==",
+      "limit": 1,
+      "min_count": 1536,
+      "reason": "Check both changed and unchanged answers under cue swaps."
+    },
+    {
+      "metric": "worst intervention",
+      "group": "odd 11401 Linear diagonals",
+      "op": "==",
+      "limit": 1,
+      "min_count": 768,
+      "reason": "Check both changed and unchanged answers under cue swaps."
+    },
+    {
+      "metric": "single flips",
+      "group": "odd 11402 Contrast",
+      "op": "==",
+      "limit": 1,
+      "min_count": 384,
+      "reason": "All requested comparisons must change precisely on incident flips."
+    },
+    {
+      "metric": "worst intervention",
+      "group": "odd 11402 Contrast sides",
+      "op": "==",
+      "limit": 1,
+      "min_count": 1536,
+      "reason": "Check both changed and unchanged answers under cue swaps."
+    },
+    {
+      "metric": "worst intervention",
+      "group": "odd 11402 Contrast diagonals",
+      "op": "==",
+      "limit": 1,
+      "min_count": 768,
+      "reason": "Check both changed and unchanged answers under cue swaps."
+    },
+    {
+      "metric": "single flips",
+      "group": "odd 11402 Linear",
+      "op": "==",
+      "limit": 1,
+      "min_count": 384,
+      "reason": "All requested comparisons must change precisely on incident flips."
+    },
+    {
+      "metric": "worst intervention",
+      "group": "odd 11402 Linear sides",
+      "op": "==",
+      "limit": 1,
+      "min_count": 1536,
+      "reason": "Check both changed and unchanged answers under cue swaps."
+    },
+    {
+      "metric": "worst intervention",
+      "group": "odd 11402 Linear diagonals",
+      "op": "==",
+      "limit": 1,
+      "min_count": 768,
+      "reason": "Check both changed and unchanged answers under cue swaps."
+    }
+  ]
+}
