@@ -12,6 +12,9 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+**[F185](llm-fundamentals/tasks/00173-search-shift.md) planned.** Compare one- and
+two-byte local shifts before attempting remote search.
+
 **December 29 · [F184](llm-fundamentals/00184-search-bind/README.md) complete.**
 The full reader recovered a present value but neither start answered
 both questions on one assignment. Sparse substitution is blocked on

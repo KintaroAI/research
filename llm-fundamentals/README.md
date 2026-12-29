@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-29)** · 185 experiments listed. [F00184](00184-search-bind/README.md). Full attended to available values but failed to bind them. Check local letter–value information before lookup.
+**State (2026-12-29)** · 186 experiments listed. [F00184](00184-search-bind/README.md). Full attended to available values but failed to bind them. Check local letter–value information before lookup.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -357,6 +357,7 @@ pip install torch numpy
 | [00182-attention-budget](./00182-attention-budget/) | Negative | Progressive reads recover full attention exactly. Error fell under 10% by 64/248 leaves, but selecting finer addresses missed the planned advantage at 16. |
 | [00183-attention-allocate](./00183-attention-allocate/) | Negative | Redistributing 64 leaves across four heads cut output error by 0.70% and 2.34%. One fixed split beat the adaptive fit. |
 | [00184-search-bind](./00184-search-bind/) | Negative | Full chose a present digit 368/384 and 384/384 times, but neither start answered both questions about any pair of records. |
+| [00185-search-shift](./00185-search-shift/) | Planned | Does a fixed local shift unlock distant association? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 

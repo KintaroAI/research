@@ -1,0 +1,85 @@
+{
+  "id": "search-shift",
+  "plan": "llm-fundamentals/tasks/00173-search-shift.md",
+  "plan_sha256": "ad2bd6d5e48112e24adc1e9d2f39fd71ce5f1421a72912702e956de7ac333f98",
+  "setup": "Keep the F184 code and streams. Add half the preceding embedding with delays of one or two bytes.",
+  "claim": "Does a fixed local shift unlock distant association?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "identity",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "F184 checksums."
+    },
+    {
+      "metric": "errors",
+      "group": "leaks",
+      "op": "==",
+      "limit": 0,
+      "min_count": 96,
+      "reason": "Fresh groups and suffixes."
+    },
+    {
+      "metric": "max",
+      "group": "embedding",
+      "op": "<=",
+      "limit": 1e-07,
+      "min_count": 4,
+      "reason": "Correct shift including first bytes."
+    }
+  ],
+  "control": [
+    {
+      "metric": "min",
+      "group": "edit",
+      "op": ">",
+      "limit": 0.0001,
+      "min_count": 4,
+      "reason": "Detect changed input."
+    },
+    {
+      "metric": "min",
+      "group": "movement",
+      "op": ">",
+      "limit": 0.0001,
+      "min_count": 4,
+      "reason": "Verify the optimizer moves."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "max",
+      "group": "graph loss",
+      "op": "<=",
+      "limit": 0.01,
+      "min_count": 12,
+      "reason": "Eager agreement."
+    },
+    {
+      "metric": "max",
+      "group": "weight delta",
+      "op": "<=",
+      "limit": 0.0001,
+      "min_count": 12,
+      "reason": "Parameter agreement."
+    },
+    {
+      "metric": "errors",
+      "group": "step",
+      "op": "==",
+      "limit": 0,
+      "min_count": 12,
+      "reason": "Counters and rates."
+    },
+    {
+      "metric": "max",
+      "group": "future",
+      "op": "<=",
+      "limit": 0.0001,
+      "min_count": 4,
+      "reason": "No future leakage."
+    }
+  ]
+}
