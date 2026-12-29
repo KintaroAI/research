@@ -17,3 +17,6 @@ sample:
 	$(PYTHON) -Bu ../dev/story_sample.py "$(OUT)"
 page:
 	$(PYTHON) -Bu ../dev/story_view.py "$(OUT)"
+.PHONY: attention
+attention:
+	$(PYTHON) -Bu ../dev/story_attention.py "$(OUT)" "$(CACHE)"
