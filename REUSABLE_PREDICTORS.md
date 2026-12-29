@@ -12,6 +12,8 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+**[F213](llm-fundamentals/tasks/00201-branch-bridge.md) planned.** Pilot a single exact window with hierarchical training.
+
 **[F212](llm-fundamentals/tasks/00200-prompt-retry.md) planned.** Compare a few requested exact reads after approximate history with equally costly displaced reads.
 
 **[F211](llm-fundamentals/tasks/00199-menu-transfer.md) planned.** Check whether

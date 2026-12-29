@@ -1,5 +1,20 @@
 [
   {
+    "id": "branch-bridge",
+    "track": "integration",
+    "title": "Can a single exact window be trained beside hierarchical reads?",
+    "hypothesis": "will test the throughput and learning of one wider layer among three Key layers.",
+    "test": "Qualify three exact-window variants for training with the original F201 stream and controls.",
+    "prerequisite": "Verify F210 choice and F201 start, optimizer replay, causality and uniform loss.",
+    "stop": "Stop on failed controls, nonfinite losses, 18 minutes per command or missed 6k qualification.",
+    "cost": "Three matched 6,000-step pilots on one 4090.",
+    "evidence": [
+      "F201",
+      "F202",
+      "F210"
+    ]
+  },
+  {
     "id": "prompt-retry",
     "track": "integration",
     "title": "Can exact reads rescue a requested detail after cheap history?",

@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-29)** · 213 experiments listed. [F00207](00207-attention-content/README.md). Content sorting beats random and loses to time on aggregate.
+**State (2026-12-29)** · 214 experiments listed. [F00207](00207-attention-content/README.md). Content sorting beats random and loses to time on aggregate.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -385,6 +385,7 @@ pip install torch numpy
 | [00210-span-probe](./00210-span-probe/) | Planned | Can one wide layer recover changed names? |
 | [00211-menu-transfer](./00211-menu-transfer/) | Planned | Can short intervals improve TinyStories prediction? |
 | [00212-prompt-retry](./00212-prompt-retry/) | Planned | Can exact reads rescue a requested detail after cheap history? |
+| [00213-branch-bridge](./00213-branch-bridge/) | Planned | Can a single exact window be trained beside hierarchical reads? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 

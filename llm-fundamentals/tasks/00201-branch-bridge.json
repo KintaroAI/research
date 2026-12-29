@@ -1,0 +1,53 @@
+{
+  "id": "branch-bridge",
+  "plan": "llm-fundamentals/tasks/00201-branch-bridge.md",
+  "plan_sha256": "ea892d67e5d3806aebf12de0b2de6cc248d48f27a7cbadef5e2289d2f7344340",
+  "setup": "Qualify three exact-window variants for training with the original F201 stream and controls.",
+  "claim": "Can a single exact window be trained beside hierarchical reads?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "inputs",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3,
+      "reason": "Initial weights, stream and draw order."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "restore",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3,
+      "reason": "Exact next update on restored optimizers."
+    },
+    {
+      "metric": "min",
+      "group": "movement",
+      "op": ">",
+      "limit": 0,
+      "min_count": 3,
+      "reason": "Nonzero weight change."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "max",
+      "group": "causal",
+      "op": "<=",
+      "limit": 1e-05,
+      "min_count": 3,
+      "reason": "No effect of later positions."
+    },
+    {
+      "metric": "max",
+      "group": "uniform",
+      "op": "<=",
+      "limit": 1e-06,
+      "min_count": 256,
+      "reason": "Uniform byte loss is eight bits."
+    }
+  ]
+}
