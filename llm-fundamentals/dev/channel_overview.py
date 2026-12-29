@@ -1,4 +1,4 @@
-"""Local progress report for F165–F169. Never read training data or modify a fit."""
+"""Local progress report for F165–F170. Never read training data or modify a fit."""
 import argparse
 import datetime
 import html
@@ -13,6 +13,7 @@ RUNS = {
     167: ('001_budget', 'Similar model sizes', 'Compare the wider models against narrower Dense readers on the same GPU.'),
     168: ('001_names', 'Earlier names', 'Test whether changing one earlier name changes the next choice in both directions.'),
     169: ('001_groups', 'Larger groups', 'Double the channels per group and compare two schedules for changing partners.'),
+    170: ('001_transfer', 'Unfamiliar spellings', 'Replace Lily and Lucy with invented names in 225 matched passages.'),
 }
 LABELS = {1024: 'RTX 3090', 2048: 'RTX 4090'}
 SEEDS = (1461, 1462)
@@ -92,6 +93,42 @@ def table(run, root):
     </tr></thead><tbody>{''.join(rows)}</tbody></table></div>"""
 
 
+def scatter(roots):
+    """Plot completed, independently scored checkpoints from one device at a time."""
+    cards, devices = {}, {}
+    for run in (166, 167, 169):
+        path = roots[run]/'verified.json'
+        if not path.is_file():
+            continue
+        widths = read(path)['widths']
+        for wide, gpu in LABELS.items():
+            group = widths[str(wide)]
+            if (gpu not in group['device']['name'] or
+                    devices.setdefault(gpu, group['device']) != group['device']):
+                raise ValueError(f'F{run} has a different device for {gpu}')
+            for width, arm in task_plan(run, wide):
+                key = f'Dense{width}' if run == 167 else arm
+                values, params = {}, None
+                for seed in SEEDS:
+                    fit = group['fits'].get(f'{key}-{seed}')
+                    if not fit or fit['status'] != 'complete':
+                        continue
+                    if ((fit['arm'], fit['width'], fit['seed'], fit['step']) != (arm, width, seed, 20000)
+                            or params not in (None, fit['parameters'])):
+                        raise ValueError(f'F{run} has mismatched scores for {key}-{seed}')
+                    params = fit['parameters']
+                    values[seed] = [fit['seconds'], fit['report']['bpb']]
+                if len(values) == 2:
+                    values['mean'] = [statistics.mean(v) for v in zip(*values.values())]
+                if values:
+                    cards.setdefault(gpu, []).append(dict(name=f'{arm} {width:,}', run=run,
+                                                          parameters=params, values=values))
+    if not cards:
+        return ''
+    data = json.dumps(cards, separators=(',', ':'), allow_nan=False)
+    return SCATTER.replace('__CARDS__', data)
+
+
 def landing(out, roots, final):
     stamp = datetime.datetime.now(datetime.timezone.utc).strftime('%d %b %Y · %H:%M UTC')
     cards = []
@@ -120,9 +157,17 @@ def landing(out, roots, final):
             comp = read(root/'verified.json')['widths']['2048']['comparison']
             rows = [f"Start {p['seed']} · Cycle {p['cycle']}/116 and Dense {p['dense']}/116" for p in comp['pairs']]
             body = '<div class="label">Verified · 256–511 byte gaps · Width 2,048</div>'+'<br>'.join(rows)
+        if run == 170 and (root/'verified.json').exists():
+            fits = read(root/'verified.json')['fits']
+            rows = []
+            for seed in SEEDS:
+                fit = fits[f'Cycle2048-{seed}']
+                familiar, invented = (fit[key]['stats'][0]['both'] for key in ('familiar', 'invented'))
+                rows.append(f'Start {seed} · Familiar {familiar}/225 and invented {invented}/225')
+            body = '<div class="label">Verified · Cycle 2,048 · Both versions correct</div>'+'<br>'.join(rows)
         cards.append(f'<section><h2><small>F{run}</small> {section}</h2><p>{caption}</p>{body}</section>')
     summary = 'Final comparisons' if final else 'In progress · Reload for the latest results'
-    text = PAGE.replace('STAMP', stamp).replace('STATE', summary).replace('SECTIONS', ''.join(cards))
+    text = PAGE.replace('STAMP', stamp).replace('STATE', summary).replace('SECTIONS', scatter(roots)+''.join(cards))
     out.parent.mkdir(exist_ok=True, parents=True)
     tmp = out.with_suffix('.partial')
     tmp.write_text(text, encoding='utf-8')
@@ -133,6 +178,120 @@ def landing(out, roots, final):
             archive.write(out, out.parent.name+'/index.html')
             for source, name in links:
                 archive.write(source, name)
+
+
+SCATTER = r"""
+<section id="trade">
+<style>
+#trade .controls,#trade .info{display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap}
+#trade .controls{justify-content:space-between;margin-bottom:10px}
+#trade h2{margin:0}#trade button,#trade select{color:#172f3a;font:600 14px system-ui;
+ background:white;cursor:pointer;border:1px solid #cddad9;border-radius:7px;padding:7px 9px}
+#trade :focus-visible{outline:3px solid #ec9439;outline-offset:2px}
+#trade .grid{display:grid;grid-template-columns:minmax(0,1fr) 205px;gap:12px;align-items:center}
+#trade svg{width:100%;height:280px;display:block;font:12px system-ui;fill:#4d6472}
+#trade g{cursor:pointer}#trade g text,#trade path{pointer-events:none}#trade .key{display:grid;gap:3px}
+#trade button{text-align:left;padding:3px 6px;border-color:transparent;font-size:13px}
+#trade button:hover{background:#eff4f1}
+#trade button[aria-pressed=true]{border-color:#bd661f;background:#fff5e8}
+#trade button span{display:inline-block;text-align:center;border-radius:50%;width:20px;line-height:20px;
+ color:white;font-size:12px;font-weight:700;margin-right:6px}
+#trade .info{background:#eff5f5;padding:10px 14px;border-radius:10px;font-size:14px;
+ font-variant-numeric:tabular-nums;margin-top:10px;justify-content:space-between}
+#trade p{font-size:14px;color:#4d6472;margin:9px 0 0;max-width:100ch}
+@media(max-width:750px){#trade .grid{grid-template-columns:minmax(0,1fr);gap:7px}
+ #trade .key{grid-template-columns:repeat(auto-fit,minmax(min(154px,100%),1fr))}
+ #trade svg{height:248px}#trade .info{gap:4px 10px}}
+@media(max-width:420px){#trade .key{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #trade button{font-size:12px;padding:3px 2px}#trade button span{margin-right:3px}}
+</style>
+<div class="controls"><h2>Training time and prediction quality</h2>
+<div><select aria-label="GPU" id="gpu"></select>
+<select aria-label="Training start" id="start"><option value="mean">Mean of both starts</option>
+<option value="1461">Start 1461</option><option value="1462">Start 1462</option></select></div></div>
+<div class="grid"><svg id="plot" role="img" aria-label="Held-out loss against training seconds"></svg>
+<div class="key" id="key" aria-label="Select a reader"></div></div>
+<div class="info" aria-live="polite" id="info"></div>
+<p>Lower left is better. Select a point or model for its scores. <b>Teal marks the frontier</b> among verified
+fits on this GPU. A reader joins it when no other reader improves one measure without worsening the other.
+Small gaps can reflect timing or training variation. The axes rescale with the selection.</p>
+<script>
+(()=>{
+const cards=__CARDS__, el=id=>document.getElementById(id)
+const svg=el('plot'),key=el('key'),gpu=el('gpu'),start=el('start')
+let selected='Cycle 2,048', rows=[]
+for(const id of ['RTX 4090','RTX 3090'])if(cards[id])gpu.add(new Option(id,id))
+function draw(){
+ const w=svg.clientWidth,h=svg.clientHeight
+ if(!rows.length||!w){svg.innerHTML='';return}
+ const left=45,right=w-24,top=35,bottom=h-39
+ const times=rows.map(r=>r.t),scores=rows.map(r=>r.b)
+ const hi=Math.max(...times)*1.04,lo=Math.min(...scores)-.015,cap=Math.max(...scores)+.015
+ const x=t=>left+(right-left)*t/hi, y=b=>top+(bottom-top)*(cap-b)/(cap-lo)
+ let chart='<text x="0" y="14">Held-out bits per byte</text><text text-anchor="middle" x="'+
+  ((left+right)/2)+'" y="'+(h-3)+'">Training seconds</text>'
+ for(let i=0;i<=4;i++){
+  const v=lo+i*(cap-lo)/4,t=i*hi/4
+  chart+='<path d="M'+left+' '+y(v)+'H'+right+' M'+x(t)+' '+top+'V'+bottom+'" stroke="#e0e8e9"/>'+
+    '<text x="'+(left-6)+'" y="'+(y(v)+4)+'" text-anchor="end">'+v.toFixed(3)+'</text>'+
+    '<text x="'+x(t)+'" y="'+(bottom+16)+'" text-anchor="middle">'+Math.round(t)+'</text>'
+ }
+ const frontier=rows.filter(r=>r.front).sort((a,b)=>a.t-b.t)
+ chart+='<path d="'+frontier.map((r,i)=>i?'H'+x(r.t)+' V'+y(r.b):'M'+x(r.t)+' '+y(r.b)).join(' ')+
+  '" fill="none" stroke="#82b8af" stroke-width="2" stroke-dasharray="5 4"/>'
+ // Keep every dot at the measured coordinates. Offset only colliding labels.
+ const used=[]
+ let badges=''
+ for(const [i,r] of rows.entries()){
+  const a=x(r.t),b=y(r.b)
+  let u=a,v=b
+  search:for(let k=0;k<6;k++)for(let j=0;j<12;j++){
+   const t=a+24*k*Math.cos(Math.PI*j/6),s=b+24*k*Math.sin(Math.PI*j/6)
+   if(t<left+9||t>right+10||s<top-4||s>bottom-7)continue
+   if(used.some(([p,q])=>Math.hypot(p-t,q-s)<24))continue
+   if(k&&rows.some(d=>Math.hypot(x(d.t)-t,y(d.b)-s)<13))continue
+   u=t;v=s;break search
+  }
+  used.push([u,v])
+  chart+='<path d="M'+a+' '+b+' L'+u+' '+v+'" stroke="'+r.color+'"/>'+
+   '<circle data-i="'+i+'" cx="'+a+'" cy="'+b+'" r="3" fill="'+r.color+'"/>'
+  badges+='<g data-i="'+i+'"><title>'+r.name+' · '+r.t+'s · '+r.b+' bits/byte</title>'+
+   '<circle cx="'+u+'" cy="'+v+'" r="10" fill="'+r.color+'" stroke="'+
+   (r.name===selected?'#ec9439':'white')+'" stroke-width="2.5"/>'+
+   '<text x="'+u+'" y="'+(v+4)+'" text-anchor="middle" fill="white" font-weight="700">'+(i+1)+'</text></g>'
+ }
+ svg.innerHTML=chart+badges
+}
+function select(i){
+ const r=rows[i]
+ selected=r.name
+ for(const [j,b] of [...key.children].entries())b.setAttribute('aria-pressed',i===j)
+ el('info').innerHTML='<strong>F'+r.run+' · '+r.name+'</strong><span>'+r.parameters.toLocaleString('en-US')+
+  ' parameters</span><span>'+r.t.toFixed(3)+' s</span><span>'+r.b.toFixed(6)+' bits/byte</span>'+
+  (r.front?'<b>On frontier</b>':'<span>Off frontier</span>')
+ draw()
+}
+function refresh(){
+ rows=cards[gpu.value].filter(r=>r.values[start.value]).map(r=>{
+  const [t,b]=r.values[start.value];return {...r,t,b}
+ })
+ key.replaceChildren()
+ if(!rows.length){el('info').textContent='No completed fits for this selection.';draw();return}
+ rows.forEach((r,i)=>{
+  r.front=!rows.some(d=>d.t<=r.t&&d.b<=r.b&&(d.t<r.t||d.b<r.b))
+  r.color=r.front?'#087464':'#5f7087'
+  const button=document.createElement('button')
+  button.innerHTML='<span style="background:'+r.color+'">'+(i+1)+'</span>'+r.name
+  button.onclick=()=>select(i);key.append(button)
+ })
+ const match=rows.findIndex(r=>r.name===selected)
+ select(match<0?Math.max(0,rows.findIndex(r=>r.name.split(' ')[0]===selected.split(' ')[0])):match)
+}
+svg.onclick=e=>{const g=e.target.closest('[data-i]');if(g)select(Number(g.dataset.i))}
+gpu.onchange=start.onchange=refresh
+refresh();new ResizeObserver(draw).observe(svg)
+})()
+</script></section>"""
 
 
 PAGE = """<!doctype html>
