@@ -12,6 +12,9 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+**After F170** · [F171](llm-fundamentals/tasks/00159-channel-latency.md) checks cached inference
+if at least six minutes remain. Keep the 4090 free during timing.
+
 **Active through 14:22 UTC on December 29.** [F168](llm-fundamentals/00168-channel-names/README.md)
 found a two-story gap between Cycle and Dense on each start at 2,048.
 The first interval missed the ten-point margin. [F169](llm-fundamentals/tasks/00157-channel-groups.md)

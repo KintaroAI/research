@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-29)** · 171 experiments listed. [F00168](00168-channel-names/README.md). Cycle 2,048 trailed Dense by two stories per start. The ten-point recall test remained inconclusive.
+**State (2026-12-29)** · 172 experiments listed. [F00168](00168-channel-names/README.md). Cycle 2,048 trailed Dense by two stories per start. The ten-point recall test remained inconclusive.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -343,6 +343,7 @@ pip install torch numpy
 | [00168-channel-names](./00168-channel-names/) | Inconclusive | Cycle 2,048 got 93 and 101 of 116 name pairs. Dense got 95 and 103. A lower bound of −10.34 points missed the −10 margin. |
 | [00169-channel-groups](./00169-channel-groups/) | Planned | Is the group too narrow, or do partners change too often? |
 | [00170-channel-transfer](./00170-channel-transfer/) | Planned | Do readers track a name they have never seen in training? |
+| [00171-channel-latency](./00171-channel-latency/) | Planned | Does a training speedup survive cached inference? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 

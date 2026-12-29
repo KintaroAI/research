@@ -1549,6 +1549,8 @@ and eight stories. [Try both names](/home/user/data/research/llm-fundamentals/ex
 
 [F170] will test whether a choice between familiar names carries over to unseen spellings.
 
+[F171] will compare one cached byte against processing a complete prefix for the same trained readers.
+
 [F145] **separate finding a digit from choosing by order.** When two
 remote digits differed, Dense chose the first 582 times and the second
 583 times in 1,344 conflicts. Both Dense pilots missed the 90% gate.
@@ -3541,7 +3543,7 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-29 the toolbox links all **810 numbered reports**. The 265 recent records include replications,
+As of 2026-12-29 the toolbox links all **811 numbered reports**. The 266 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
@@ -3549,7 +3551,7 @@ used open tests and left the closed exam sealed.
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
 | Columns | 121 | [C17]–[C121] | Includes the earlier [C1]–[C16] baselines |
-| LLM fundamentals | 171 | [F22]–[F170] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
+| LLM fundamentals | 172 | [F22]–[F171] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 484 | [V482]–[V485] | Skips 00048 |
 
 A link under *Related* points to a variant, baseline, diagnostic or implementation in the same family. Some earlier
@@ -3886,6 +3888,7 @@ Run `./research check` after editing.
 [F168]: llm-fundamentals/00168-channel-names/README.md
 [F169]: llm-fundamentals/00169-channel-groups/README.md
 [F170]: llm-fundamentals/00170-channel-transfer/README.md
+[F171]: llm-fundamentals/00171-channel-latency/README.md
 
 [V1]: visual-motor-agent/00001-pixel-agent-and-babbling/README.md
 [V2]: visual-motor-agent/00002-acting-without-reward/README.md
