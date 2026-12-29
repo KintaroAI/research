@@ -1703,7 +1703,7 @@
     ],
     "inputs": "A fixed byte context divisible by 128, projected keys and values, four layers at width 256. Each layer reads the previous full block and the causal part of the current block. Use half-open disjoint ranges for more distant history.",
     "outputs": "Next-byte logits, group and attention costs, peak memory and full update time. A streaming cache keeps two detailed blocks and cumulative means.",
-    "evidence": "F143 Cross used 1.64M parameters versus 3.22M Dense. It beat Fixed and Random on both starts. Separate fits recovered 97.27–100% of repeated distant cues. At 32,768 bytes one update ran 2.90× as fast as Dense. F144 CUDA graphs saved 26.7% of Cross time at 8 × 2,048. At 1 × 8,192 captured Cross ran 1.66× as fast as captured Dense. F147 replicated perfect 128-copy answers with Exact and Cross on both starts. Erasure gave 12.5%. F148 held the stream and weights constant. Both Dense modes reached about 0.84 bits per byte at 20k with peak rate 0.0003. F150 Cross recovered every single digit on both starts after training on 128 copies, then 16, then one. Erasure restored chance. F151 used unit RMS per head on each query and key before pooling. Both readers survived 20k high-rate updates on one start. F155 matched answer exposures. Before singletons only descending practice passed all four starts. All 12 were perfect after 480 common single-copy updates.",
+    "evidence": "F143 Cross used 1.64M parameters versus 3.22M Dense. It beat Fixed and Random on both starts. Separate fits recovered 97.27–100% of repeated distant cues. At 32,768 bytes one update ran 2.90× as fast as Dense. F144 CUDA graphs saved 26.7% of Cross time at 8 × 2,048. At 1 × 8,192 captured Cross ran 1.66× as fast as captured Dense. F147 replicated perfect 128-copy answers with Exact and Cross on both starts. Erasure gave 12.5%. F148 held the stream and weights constant. Both Dense modes reached about 0.84 bits per byte at 20k with peak rate 0.0003. F150 Cross recovered every single digit on both starts after training on 128 copies, then 16, then one. Erasure restored chance. F151 used unit RMS per head on each query and key before pooling. Both readers survived 20k high-rate updates on one start. F155 matched answer exposures. Before singletons only descending practice passed all four starts. All 12 were perfect after 480 common single-copy updates. F154 sustained a plain Cross reader at 0.00012 for 100k steps with 79.39% next-byte accuracy and 0.94129 bits per byte.",
     "limits": "At fixed width, work is O(T log T). Training capacity 2,048 bytes. Use consistent declared capacity for padding. Only two starts per main condition.",
     "negative": {
       "F143": "Local alone had lower story loss. Removing remote means barely affected held text. Cross took 44% longer at 8 × 2,048 and used more memory at 32,768. No speedup claim for cached decoding.",
@@ -1716,7 +1716,8 @@
       "F149": "After passing 20k controls on Dense, 0.0003 collapsed by 70k on Dense and by 20k on Cross. The apparent Cross win at 100k came from both fits failing.",
       "F151": "Normalization cost 33–35% in update time. Cross trailed Dense by 0.11806 bits/byte. One 20k start cannot predict 100k stability.",
       "F155": "Alternating tied descending on one start. No ten-point lead on every start. The last repeated length and earlier order can both influence transfer.",
-      "F152": "The replacement full Transformer failed before the name pilot. 167 distinct far stories qualified for 128 cases. Inputs and edits verified independently, no scores."
+      "F152": "The replacement full Transformer failed before the name pilot. 167 distinct far stories qualified for 128 cases. Inputs and edits verified independently, no scores.",
+      "F154": "The same 0.00012 lost Dense by 30k. Only one Cross fit. Erasure cost 0.00097 bits per byte. Story continuations lost characters and objects."
     },
     "code": [
       "llm-fundamentals/dev/crossed.py:Projection",
@@ -1756,6 +1757,6 @@
       "banded-feedforward-weights": "Distinguish an actual smaller matrix multiplication from a masked dense layer.",
       "multiscale-local-attention": "Keep nearby exact data and summarize what is further away."
     },
-    "next": "Prioritize normalized 100k training, compare speed and quality at each length and test whether a distant name changes its next mention."
+    "next": "Check two normalized starts at 2,048 and 8,192. Compare generation with reader labels hidden. Measure the impact of earlier names in disjoint stories."
   }
 }

@@ -690,3 +690,10 @@ Does the earlier order still matter?
 **29 December 2026.** [F152](llm-fundamentals/00152-story-name/README.md)
 reconstructed paired inputs but had no healthy full reference.
 Apply this probe to healthy normalized readers with verified decoding.
+
+## Why did one Cross fit lose track of the characters?
+
+**29 December 2026.** In [F154](llm-fundamentals/00154-story-small-rate/README.md)
+the stable grouped fit changed little after erasure. Does normalized
+attention improve the likelihood and use of earlier names? Check a full
+attention version with the same grouped projections to isolate the cause.

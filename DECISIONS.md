@@ -1402,3 +1402,11 @@ particular order at the larger budget. Prioritize names in real stories.
 **29 December 2026.** [F152](llm-fundamentals/00152-story-name/README.md)
 was blocked before the pilot by F154 Dense failing at 30k. Require a
 separate registration for normalized attention. Keep the same 544 stories.
+
+## Stop searching for a smaller common step
+
+**29 December 2026.** [F154](llm-fundamentals/00154-story-small-rate/README.md)
+rescued Cross on one start but Dense failed earlier than in F149.
+Retain it as a learned example. For the direct comparison normalize
+queries and keys in both models. Keep the original F149 rate so
+the matched 2,048-byte comparison changes one mechanism.

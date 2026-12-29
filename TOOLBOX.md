@@ -1436,8 +1436,11 @@ Restore the normalization during inference. It adds no weights.
 [F152] identified 512 held stories and 32 near controls for a paired
 name change. Both CPU reconstructions matched. The F154 Dense fit
 failed the prerequisite. No model scored. [F158] keeps the probe and requires healthy normalized F156 readers.
-[F154] tests the 2,048-byte rate 0.00012. [F156] is the normalized
-fallback at 0.0003. [F157] takes priority over the planned plain
+[F154] sustained Cross for 100k at 0.00012. Dense collapsed by
+30k. Cross reached 0.94129 bits/byte but quickly lost track of
+characters. Removing remote summaries cost just 0.00097 bits/byte.
+[Read every sample](/home/user/data/research/llm-fundamentals/exp_00154/001_stories/comparison.html).
+[F156] is the normalized comparison at 0.0003. [F157] takes priority over the planned plain
 [F153] 8,192-byte trial after two unstable plain schedules.
 
 [F145] **separate finding a digit from choosing by order.** When two

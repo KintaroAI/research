@@ -59,21 +59,6 @@
     ]
   },
   {
-    "id": "story-small-rate",
-    "track": "main",
-    "title": "Will a 0.00012 peak prevent late TinyStories collapse?",
-    "hypothesis": "A smaller common step can preserve early progress through 100k.",
-    "test": "Keep the same graph, optimizer, readers, order and bytes. Set peak to 0.00012 and final rate to 0.000012.",
-    "prerequisite": "Reproduce the late deterioration in the archived F149 trajectory and check the new rates and both streams.",
-    "stop": "End after an unstable pair. Require stability on both starts before testing the controls.",
-    "cost": "4090 after F149, four primary fits then controls if stable",
-    "evidence": [
-      "F146",
-      "F148",
-      "F149"
-    ]
-  },
-  {
     "id": "fresh-reentry",
     "track": "main",
     "cost": "CPU, fresh paired continuation",

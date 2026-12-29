@@ -28,11 +28,10 @@ validated CUDA graph replay. At 8 × 2,048 Cross took 8.99 ms and Dense
 after early gains on all four 100k fits. [F148](llm-fundamentals/00148-rate-check/README.md)
 confirmed the failure with and without graph replay. Both 0.0003
 controls reached about 0.84 bits/byte by 20k. [F149](llm-fundamentals/00149-story-rate/README.md)
-collapsed by 20k on Cross and 70k on Dense. [F154](llm-fundamentals/tasks/00142-story-small-rate.md)
-tests a peak of 0.00012 on the 4090. Check `./lab status story154`,
-`systemctl --user status stories154` and `/tmp/loglm-4aJuAh/154/main.log`.
-If healthy run Exact, Tree, Local and Small in pairs. If unstable test
-the F151 normalization at 0.0003 before judging quality. [F152](llm-fundamentals/00152-story-name/README.md)
+collapsed by 20k on Cross and 70k on Dense. [F154](llm-fundamentals/00154-story-small-rate/README.md)
+sustained Cross for 100k steps at 0.00012. Held loss 0.94129
+bits/byte, erasure cost 0.00097, poor continuity across sentences.
+Dense collapsed by 30k. [F152](llm-fundamentals/00152-story-name/README.md)
 verified the inputs. Dense failed the F154 prerequisite at 30k so
 F152 stopped before the pilot.
 [F158](llm-fundamentals/tasks/00146-normalized-name.md) will test the
@@ -50,9 +49,11 @@ bits/byte. Updates cost 33–35% more. [F157](llm-fundamentals/tasks/00145-story
 is training on the 3090 at 8,192 with normalized queries and keys.
 See `./lab status norm157` and `/tmp/loglm-4aJuAh/157/main.log`.
 Start pair two only if stable and the first wall time plus 5%
-fits by 11:40 UTC. F153 is deferred. Use
-[F156](llm-fundamentals/tasks/00144-story-normalized.md) on the 4090
-if the F154 pair fails. Keep the closed exam sealed.
+fits by 11:40 UTC. F153 is deferred. [F156](llm-fundamentals/tasks/00144-story-normalized.md) uses the 4090
+for two 2,048-byte normalized starts. Check `./lab status norm156`
+and `/tmp/loglm-4aJuAh/156/main.log`. If healthy, schedule Exact,
+Tree, Local and Small in order in full pairs fitting with 10%
+reserve before 11:18 UTC. Keep the closed exam sealed.
 
 **Image result.** [C116](column/00116-recursive-reuse/README.md)
 combined two frozen visual comparisons. Both starts solved all held
