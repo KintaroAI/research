@@ -1,5 +1,20 @@
 [
   {
+    "id": "channel-clock",
+    "track": "integration",
+    "title": "Can Cycle or Butterfly catch Dense in the same training time?",
+    "hypothesis": "will test Cycle and Butterfly against Dense at the same training time and width.",
+    "test": "Spend each F166 Dense budget on fresh width 2048 Cycle and Butterfly runs with extended streams, ordinary attention and two paired starts.",
+    "prerequisite": "Check stream shifts, F166 control identity, clocks, causal projections, graph parity and known scores.",
+    "stop": "No training on failed admission. Apply F166 instability stops. Require time matching within 0.1 percent.",
+    "cost": "Four fits at about 743 seconds each on the RTX 4090. Cap measured training at 55 minutes.",
+    "evidence": [
+      "F165",
+      "F166",
+      "F167"
+    ]
+  },
+  {
     "id": "tree-recall",
     "track": "main",
     "title": "Does the 8k Tree use a changed name in a real story?",

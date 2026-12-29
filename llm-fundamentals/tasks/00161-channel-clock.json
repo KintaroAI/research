@@ -1,0 +1,69 @@
+{
+  "id": "channel-clock",
+  "plan": "llm-fundamentals/tasks/00161-channel-clock.md",
+  "plan_sha256": "9d83dec1e26b855bb24019949024cad8af60d9915d9113fa9349cf30519d9971",
+  "setup": "Spend each F166 Dense budget on fresh width 2048 Cycle and Butterfly runs with extended streams, ordinary attention and two paired starts.",
+  "claim": "Can Cycle or Butterfly catch Dense in the same training time?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "stream",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3200000,
+      "reason": "Verify data hashes, splits, shifts, draws and starts."
+    },
+    {
+      "metric": "link",
+      "group": "first to last",
+      "op": ">",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "A remote token must influence predictions."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "known scores",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2048,
+      "reason": "Catch shifted labels and calibrate score units."
+    },
+    {
+      "metric": "improvement",
+      "group": "same batch",
+      "op": ">",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Prove learning on TinyStories bytes."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "suffix",
+      "group": "prefix",
+      "op": "<=",
+      "limit": 1e-05,
+      "min_count": 6,
+      "reason": "Forbid future keys."
+    },
+    {
+      "metric": "parity",
+      "group": "eight updates",
+      "op": "==",
+      "limit": 1,
+      "min_count": 2,
+      "reason": "Check model, optimizer, batches and rates on live designs."
+    },
+    {
+      "metric": "relative",
+      "group": "clock",
+      "op": "<=",
+      "limit": 0.001,
+      "min_count": 2,
+      "reason": "Match the time limit on both synthetic training clocks."
+    }
+  ]
+}

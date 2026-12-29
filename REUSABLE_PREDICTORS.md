@@ -12,6 +12,11 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+**December 29 · [F173](llm-fundamentals/00173-channel-clock/README.md) planned.**
+Compare Cycle and Butterfly at the F166 Dense training time. Check `./lab status channels173`
+and `/tmp/channel-equal-173/` for progress before starting anything. Keep the previous
+feedforward proposal queued until the result is in.
+
 **December 29 channel study finished.** [F172](llm-fundamentals/00172-channel-neighbors/README.md)
 found Dense 768 beat Cycle256 at similar quality in training and
 all 16 cached rounds. [F171](llm-fundamentals/00171-channel-latency/README.md)

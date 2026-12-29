@@ -1576,6 +1576,8 @@ Cycle256 at 2,048. Dense also processed one cached byte in
 Cycle256 used 9.8% fewer weights. Keep this baseline when
 testing any faster packing or mixed channel maps. [Compare the eight studies](/home/user/data/research/2026-12-29-channels/index.html).
 
+[F173] will test Cycle and Butterfly against Dense at the same training time and width.
+
 [F145] **separate finding a digit from choosing by order.** When two
 remote digits differed, Dense chose the first 582 times and the second
 583 times in 1,344 conflicts. Both Dense pilots missed the 90% gate.
@@ -3568,7 +3570,7 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-29 the toolbox links all **812 numbered reports**. The 267 recent records include replications,
+As of 2026-12-29 the toolbox links all **813 numbered reports**. The 268 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
@@ -3576,7 +3578,7 @@ used open tests and left the closed exam sealed.
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
 | Columns | 121 | [C17]–[C121] | Includes the earlier [C1]–[C16] baselines |
-| LLM fundamentals | 173 | [F22]–[F172] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
+| LLM fundamentals | 174 | [F22]–[F173] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 484 | [V482]–[V485] | Skips 00048 |
 
 A link under *Related* points to a variant, baseline, diagnostic or implementation in the same family. Some earlier
@@ -3915,6 +3917,7 @@ Run `./research check` after editing.
 [F170]: llm-fundamentals/00170-channel-transfer/README.md
 [F171]: llm-fundamentals/00171-channel-latency/README.md
 [F172]: llm-fundamentals/00172-channel-neighbors/README.md
+[F173]: llm-fundamentals/00173-channel-clock/README.md
 
 [V1]: visual-motor-agent/00001-pixel-agent-and-babbling/README.md
 [V2]: visual-motor-agent/00002-acting-without-reward/README.md
