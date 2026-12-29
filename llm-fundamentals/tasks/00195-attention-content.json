@@ -1,0 +1,69 @@
+{
+  "id": "attention-content",
+  "plan": "llm-fundamentals/tasks/00195-attention-content.md",
+  "plan_sha256": "4097a6cef717ea155ce02bf8b4cc3590cea081ef28f312730b25170ac96081ba",
+  "setup": "Group completed memory by key or value similarity at the original 16 chronological slots per root.",
+  "claim": "Can idle sorting by key similarity help at the same read cost?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "coverage",
+      "op": "==",
+      "limit": 0,
+      "min_count": 64,
+      "reason": "Prior files and every layer and head."
+    },
+    {
+      "metric": "max",
+      "group": "time",
+      "op": "<=",
+      "limit": 1e-10,
+      "min_count": 4096,
+      "reason": "Recover the original mean-only read."
+    }
+  ],
+  "control": [
+    {
+      "metric": "min",
+      "group": "rare",
+      "op": ">",
+      "limit": 0.9,
+      "min_count": 1,
+      "reason": "Alternating key signal preserved."
+    },
+    {
+      "metric": "min",
+      "group": "prefix",
+      "op": ">",
+      "limit": 0.001,
+      "min_count": 6,
+      "reason": "A changed earlier value matters."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "max",
+      "group": "suffix",
+      "op": "<=",
+      "limit": 1e-10,
+      "min_count": 6,
+      "reason": "Earlier answers never use the future."
+    },
+    {
+      "metric": "max",
+      "group": "native",
+      "op": "<=",
+      "limit": 1e-05,
+      "min_count": 4096,
+      "reason": "Head score versus the original reader."
+    },
+    {
+      "metric": "max",
+      "group": "ties",
+      "op": "<=",
+      "limit": 1e-10,
+      "min_count": 6,
+      "reason": "Correct vote for identical keys."
+    }
+  ]
+}

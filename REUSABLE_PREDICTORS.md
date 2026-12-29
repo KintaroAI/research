@@ -12,6 +12,8 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+**[F207](llm-fundamentals/tasks/00195-attention-content.md) planned.** Compare key-sorted memory with ordinary time intervals.
+
 **[F206](llm-fundamentals/tasks/00194-attention-credit.md) planned.** Test
 causal spending across questions against fixed Time8 and a random schedule.
 
