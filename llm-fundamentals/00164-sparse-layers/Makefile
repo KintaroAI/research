@@ -20,3 +20,7 @@ run:
 	$(PYTHON) -Bu ../dev/sparse_layers.py run $(ARGS)
 verify:
 	$(PYTHON) -Bu ../dev/sparse_layers.py verify $(ARGS)
+
+.PHONY: page
+page:
+	$(PYTHON) -B ../dev/sparse_layers_page.py "$(OUT)"

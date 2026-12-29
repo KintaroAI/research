@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>F164 · Attention by layer</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#163233;--muted:#496161;--line:#d1ded7;--accent:#0a6559;--green:#d4ebdd;--orange:#f9dcb7;--paper:#fffefa}
+body{margin:0;color:var(--ink);background:#f3f4ee;font:16px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1120px;margin:auto;padding:28px 20px 58px}
+h1,h2,h3,p{margin:0}h1{font:500 clamp(34px,4.5vw,52px)/1.08 Georgia,serif;letter-spacing:-.03em;margin:6px 0 10px}
+h2{font-size:21px;line-height:1.2;letter-spacing:-.025em}h3{font-size:16px}
+header p{max-width:89ch;color:var(--muted)}
+.tag{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:750}
+section,details{margin-top:16px;background:var(--paper);border:1px solid var(--line);padding:20px;border-radius:15px}
+.split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+.row,.options{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.row{justify-content:space-between}
+.note,small{font-size:14px;line-height:1.46;color:var(--muted)}
+button,select{font:inherit;cursor:pointer;max-width:100%;font-size:14px;font-weight:600;color:inherit;border-radius:7px;
+background:white;border:1px solid #9fb4ad;padding:8px 10px;min-height:39px}
+button:hover,select:hover{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #3158b3;outline-offset:3px}
+#layers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin:15px 0 12px}
+#layers button{display:grid;text-align:center;gap:4px;padding:10px 3px;background:#f7f2e2;border-color:#d4c9ae}
+#layers b{font:650 29px/1.12 ui-monospace,monospace}
+#layers button[aria-pressed=true]{color:white;background:#165d55;border-color:#165d55}
+code{color:inherit;letter-spacing:.06em;font:700 23px/1.1 ui-monospace,monospace}
+#warning{font-size:14px;padding:10px 12px;background:#f5f1e5;border-left:3px solid #d99d55;margin-top:12px}
+#headline{margin-top:15px;font-size:15px;font-weight:600}
+table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.28}
+th,td{text-align:right;padding:7px 8px;border-bottom:1px solid #e0e7e2}
+th{font-size:14px;color:var(--muted);font-weight:620}
+tr>:first-child{text-align:left}tbody tr:last-child>*{border-bottom:0}
+#numbers tr:first-child{background:#e7f1ea;font-size:18px;font-weight:675}
+.ok{color:var(--accent);font-weight:670}.miss{color:#8a3918;font-weight:670}
+#rule{border-top:1px solid var(--line);margin-top:15px;padding-top:13px}
+#maps{margin:15px 0 13px}.grid{display:grid;grid-template-columns:32px repeat(4,minmax(0,1fr));gap:6px;align-items:stretch}
+.axis{font:600 13px ui-monospace,monospace;color:var(--muted);align-self:center;justify-self:center}
+.tile{display:grid;gap:4px;text-align:center;border-color:transparent;padding:9px 1px;font-size:17px}
+.tile span{font:600 13px/1.1 ui-monospace,monospace}
+.tile[aria-pressed=true]{outline:2px solid #0e282b;outline-offset:1px}
+.tile:focus-visible{outline-color:#304ac9}
+.legend{display:inline-block;width:78px;height:10px;border-radius:4px;background:linear-gradient(90deg,var(--green),#f3f2e8,var(--orange))}
+#scale{margin:9px 0 0}.mapTitle{margin:0 0 8px 1px}
+summary{cursor:pointer;font-weight:640}
+details p{margin:12px 0}details .split{margin-top:15px}details td,details th{padding:8px 4px}
+@media(max-width:850px){.split{grid-template-columns:1fr;gap:19px}#layers button{gap:1px}}
+@media(max-width:530px){
+main{padding:20px 9px 36px}section,details{padding:14px 11px}body{font-size:15px}
+h2{font-size:19px}table{font-size:14px}th,td{padding:7px 4px}th,.note,small{font-size:13px}
+button,select{padding:7px;font-size:13px}#layers{gap:4px}
+#layers button{font-size:12px}.grid{grid-template-columns:24px repeat(4,minmax(0,1fr));gap:5px}
+.tile{font-size:14px;padding:10px 0}.tile span{font-size:12px}
+#numbers tr:first-child{font-size:16px}#metric{width:100%}details table{font-size:13px}
+}
+</style></head>
+<body><main>
+<header>
+<div class="tag">F164 &nbsp; / &nbsp; TinyStories · Frozen Dense</div>
+<h1>Which layers need full attention?</h1>
+<p>We froze a trained Transformer from each of two seeds and varied which earlier bytes each layer could read.
+<b>F</b> keeps full causal attention. <b>C</b> keeps local detail and 16 exact positions per older range, favoring capitals and their next three bytes.
+<strong>Every pattern with an F still has quadratic attention.</strong></p>
+<p id="headline"></p>
+</header>
+<section>
+<div class="split">
+<div>
+<div class="row"><h2>Inspect <code id="pattern"></code></h2>
+<div class="options"><button id="all">All full</button><button id="none">All sparse</button></div></div>
+<div id="layers" role="group" aria-label="Switch each layer between full and Capitals"></div>
+<p class="note">Toggle layers from input to output, or choose any measured combination below. Training seeds share the selected pattern.</p>
+<p id="warning"></p>
+</div>
+<div aria-live="polite">
+<table><thead><tr><th id="reading">Pattern</th><th>Seed 1461</th><th>Seed 1462</th></tr></thead>
+<tbody id="numbers"></tbody></table>
+</div>
+</div>
+<p class="note" id="rule">Lower loss is better. Changes are in bits per byte relative to the indicated pattern.
+Each name pair passes only if the reader prefers the correct name in both versions. A seed passes both checks
+with at most 0.05 extra bits per byte and at least 75% of the full reader’s passed count at 256–511 intervening bytes.
+The 640+ group is descriptive.</p>
+</section>
+<section>
+<div class="row">
+<h2>All 16 combinations</h2>
+<select id="metric" aria-label="Value in each map">
+<option value="loss">Validation bits per byte</option>
+<option value="full">Loss change vs FFFF</option>
+<option value="sparse">Loss change vs CCCC</option>
+<option value="near">Pairs passed at 256–511 bytes</option>
+<option value="far">Pairs passed at 640+ bytes</option>
+</select>
+</div>
+<div id="scale" class="row note"><span>Rows set layers 1–2. Columns set layers 3–4.</span>
+<div class="options"><span id="best"></span><span class="legend"></span><span id="worst"></span></div></div>
+<div id="maps" class="split"></div>
+<p class="note">The outline marks your selection. A check marks patterns passing both tests for that seed.
+The color scale runs from the best to worst observed value across both seeds for the selected metric.</p>
+</section>
+<details><summary>What changes when a single layer becomes sparse?</summary>
+<p>Start with each possible arrangement of the other three layers. Replace F with C at the chosen layer.
+A positive change means the reader became worse at predicting the next byte. Each row summarizes eight such differences in bits per byte.</p>
+<div class="split" id="effects"></div>
+<p class="note">With “others F”, only the chosen layer is sparse. With “others C”, compare the model that has only that full layer with the all-sparse model. Both columns give the cost of replacing F with C.</p>
+<p>Evaluation used 524,288 validation bytes and two sets of 128 paired stories. Only the earlier name changes between versions.
+The two name candidates are scored over all their bytes. Each C layer reads the causal part of its 128-byte block, the previous block
+and the same selected positions from older ranges spanning one, two, four or eight blocks.</p>
+<p class="note">The primary question was whether the same single full layer sufficed on both seeds. Comparing other subsets is exploratory.
+These figures measure prediction loss on open data. Per-pattern runtime and training from scratch were outside this test.</p>
+</details>
+</main>
+<script>
+'use strict';
+const data=@@DATA@@;
+const el=id=>document.getElementById(id);
+const add=(parent,tag,text,cls='')=>{
+ const child=document.createElement(tag);child.textContent=text;child.className=cls;parent.append(child);return child;
+};
+const seeds=['Dense-1461','Dense-1462'];
+const count=p=>p.split('F').length-1;
+const order=['FF','FC','CC','CF'];
+const signed=(x,n=4)=>(x>0?'+':'')+x.toFixed(n);
+const patterns=Object.keys(data.fits[seeds[0]]);
+let pattern='CCCC';
+function result(seed,p){
+ const a=data.fits[seed],v=a[p];
+ return {loss:v.bpb,full:v.bpb-a.FFFF.bpb,sparse:v.bpb-a.CCCC.bpb,near:v.both[0],far:v.both[1],
+         ok:data.summary[seed].eligible.includes(p)};
+}
+function choose(p){
+ pattern=p;el('pattern').textContent=p;el('reading').textContent='Pattern '+p;
+ for(const [i,button] of Array.from(el('layers').children).entries()){
+  button.setAttribute('aria-pressed',p[i]==='F');
+  button.setAttribute('aria-label','Layer '+(i+1)+', '+(p[i]==='F'?'full':'Capitals')+', switch attention');
+  button.querySelector('b').textContent=p[i];
+  button.lastElementChild.textContent=p[i]==='F'?'Full':'Capitals';
+ }
+ el('warning').textContent=count(p)?
+  p+' still has quadratic attention. Even one full layer reads every earlier position.':
+  'CCCC is the only pattern without a full layer. At fixed width, its attention work grows as T log T with sequence length T.';
+ el('numbers').replaceChildren();
+ const values=seeds.map(s=>result(s,p));
+ for(const [key,label] of [['loss','Bits per byte'],['full','Change vs FFFF'],['sparse','Change vs CCCC'],['near','Pairs · 256–511'],['far','Pairs · 640+'],['ok','Both checks']]){
+  const tr=add(el('numbers'),'tr','');add(tr,'td',label);
+  for(const v of values){
+   if(key==='ok')add(tr,'td',v.ok?'Pass':'Miss',v.ok?'ok':'miss');
+   else add(tr,'td',key==='loss'?v.loss.toFixed(5):key==='near'||key==='far'?v[key]+' / 128':signed(v[key],5));
+  }
+ }
+ for(const b of document.querySelectorAll('.tile'))b.setAttribute('aria-pressed',b.dataset.p===p);
+}
+function maps(){
+ const metric=el('metric').value;
+ const names=metric==='near'||metric==='far';
+ const value=(s,p)=>result(s,p)[metric];
+ const format=x=>names?String(x):metric==='loss'?x.toFixed(4):signed(x,4);
+ const values=seeds.flatMap(s=>patterns.map(p=>value(s,p)));
+ const best=names?Math.max(...values):Math.min(...values),worst=names?Math.min(...values):Math.max(...values);
+ el('best').textContent='Best '+format(best);el('worst').textContent=format(worst)+' worst';
+ el('maps').replaceChildren();
+ for(const s of seeds){
+  const panel=add(el('maps'),'div','');add(panel,'h3','Seed '+s.slice(-4),'mapTitle');
+  const grid=add(panel,'div','','grid');
+  add(grid,'div','');
+  for(const head of order)add(grid,'span',head,'axis');
+  for(const a of order){
+   add(grid,'span',a,'axis');
+   for(const b of order){
+    const p=a+b,x=value(s,p),ok=result(s,p).ok;
+    const btn=add(grid,'button','','tile');btn.dataset.p=p;
+    const t=best===worst ? .5 : (x-best)/(worst-best);
+    const low=t<.5?[212,235,221]:[243,242,232],high=t<.5?[243,242,232]:[249,220,183];
+    const u=t<.5?2*t:2*t-1;
+    btn.style.background='rgb('+low.map((c,i)=>Math.round(c+u*(high[i]-c))).join(',')+')';
+    add(btn,'span',p+(ok?' ✓':''));add(btn,'b',format(x));
+    btn.setAttribute('aria-pressed',p===pattern);
+    btn.setAttribute('aria-label','Seed '+s.slice(-4)+', '+p+', '+format(x)+(ok?', passes both checks':', misses a check'));
+    btn.onclick=()=>choose(p);
+   }
+  }
+ }
+}
+function effects(){
+ for(const seed of seeds){
+  const panel=add(el('effects'),'div',''),table=add(panel,'table','');
+  add(table,'caption','Seed '+seed.slice(-4),'mapTitle');
+  const header=add(add(table,'thead',''),'tr','');
+  for(const field of ['Layer','Mean','Others F','Others C'])add(header,'th',field);
+  const body=add(table,'tbody',''),arms=data.fits[seed];
+  for(const [i,item] of data.summary[seed].effects.entries()){
+   const tr=add(body,'tr','');add(tr,'td',String(i+1));
+   const onlyC='FFFF'.split(''),onlyF='CCCC'.split('');
+   onlyC[i]='C';onlyF[i]='F';
+   const deltas=[item.mean,arms[onlyC.join('')].bpb-arms.FFFF.bpb,arms.CCCC.bpb-arms[onlyF.join('')].bpb];
+   for(const d of deltas)add(tr,'td',signed(d));
+  }
+ }
+}
+const singles=data.common.filter(p=>count(p)===1);
+const minimal=data.common.filter(p=>count(p)===data.fewest);
+el('headline').textContent=data.fewest===0?'All four layers could use Capitals and pass both checks on both seeds.':
+ singles.length===1?'Keeping only layer '+(singles[0].indexOf('F')+1)+' full ('+singles[0]+') passed both checks on both seeds.':
+ singles.length?'One full layer sufficed on both seeds in '+singles.join(', ')+'.':
+ data.fewest===4?'Only the full reader passed both checks on both seeds.':
+ 'The smallest patterns passing on both seeds used '+data.fewest+' full layers ('+minimal.join(', ')+').';
+for(let j=0;j<4;j++){
+ const btn=add(el('layers'),'button','Layer '+(j+1));add(btn,'b','');add(btn,'span','');
+ btn.onclick=()=>choose(pattern.slice(0,j)+(pattern[j]==='F'?'C':'F')+pattern.slice(j+1));
+}
+el('all').onclick=()=>choose('FFFF');el('none').onclick=()=>choose('CCCC');el('metric').onchange=maps;
+maps();choose(pattern);effects();
+</script></body></html>
