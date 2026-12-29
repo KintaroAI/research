@@ -97,3 +97,5 @@ even if no query visits them. Charge work wherever it occurs.
 * [One Transformer per level](LEARNED_SUMMARIES.md#a-separate-transformer-at-each-time-scale)
   could predict larger events without seeing individual leaves.
   Also compare [coarse-to-fine generation and parallel refinement](LEARNED_SUMMARIES.md#generation-and-cooperation-between-levels).
+
+* [F203](llm-fundamentals/00203-attention-idle/README.md) · Idle refinement moved 33.75% of modeled foreground work at 1.72× peak bytes. Plain means won on late queries.

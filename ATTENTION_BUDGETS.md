@@ -127,3 +127,14 @@ maintenance a separate credit budget and allow full reads when
 warranted. Target O(n log n) routine work over n arrivals. Keep
 a fallback for long busy periods. Record space and service costs
 as well as accuracy. See the [five-priority study](TREE_RESEARCH.md#separate-foreground-reads-and-background-maintenance).
+
+### When it is safe to wait
+
+[F203](llm-fundamentals/00203-attention-idle/README.md) gave incoming
+observations cheap chronological means. Waiting for eight-packet gaps
+to preserve outliers saved 33.75% of modeled foreground arithmetic at
+1.72× peak storage. A six-packet service limit left 14 packets to drain.
+The final answers after draining matched immediate work. One full read
+from raw storage recovered the exact saved query. Both immediate and
+delayed outlier summaries lost to simply keeping the means on late
+queries. Measure that cheaper baseline before paying for maintenance.

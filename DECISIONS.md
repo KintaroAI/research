@@ -1759,3 +1759,8 @@ qualified all five designs. Carry matched moments and count the pilot in the ful
 ## Count memory slots and actual bytes separately
 
 **29 December 2026.** [V487](visual-motor-agent/00487-cursor-patches/README.md) passed the six-slot test. Full sequences fit within the padded byte budget too. Always count masks, addresses, unpadded lengths and the full reference.
+
+## Charge attention maintenance at its actual time
+
+**29 December 2026.** [F203](llm-fundamentals/00203-attention-idle/README.md)
+used identical read counts and the same total refinement work. Idle scheduling freed foreground work, but chronology alone gave better late answers.

@@ -1732,8 +1732,6 @@ All hierarchical readers learned faster early. No long-memory claim.
 
 [F202] will compare matched long training, speed and paired remote name recall after erasure.
 
-[F203] will test whether maintaining exceptional keys between bursts helps at equal total work.
-
 [F204] will test whether attention on decoded roots can choose exact details to retrieve.
 
 [F205] will test whether pooling exception slots across nearby regions improves attention.
@@ -1799,6 +1797,12 @@ leaves for four heads, choosing 8, 16 or 32 per head from partial
 reads saved 0.70% and 2.34% of output error versus equal shares.
 A fixed validation split won on the second start. Perfect choices
 could save only 3.96% and 6.54%. See [design notes](ATTENTION_BUDGETS.md).
+
+[F203] **Schedule maintenance separately from ordinary attention.**
+Idle service moved 33.75% of foreground arithmetic and required 1.72×
+peak storage. With overload 14 packets still needed service. Both
+starts had lower late error without exceptional-key refinement.
+One archived dense read matched the original answer.
 
 ### Local token mixing
 

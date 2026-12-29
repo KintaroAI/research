@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-29)** · 208 experiments listed. [F00201](00201-branch-pilot/README.md). Five native readers qualified at 6k updates.
+**State (2026-12-29)** · 208 experiments listed. [F00203](00203-attention-idle/README.md). Deferred refinement saved foreground work but gave no late accuracy gain over time means.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -375,7 +375,7 @@ pip install torch numpy
 | [00200-summary-history](./00200-summary-history/) | Negative | Raw older states controlled 94/128 name pairs, Children 64, Ordered zero. Adding four known states gave 92 versus random zero. |
 | [00201-branch-pilot](./00201-branch-pilot/) | Pilot passed | At 6k Key reached 1.249 validation bits at 1.68× Dense speed. TreeRandom got 1.313, Dense 1.821. |
 | [00202-branch-long](./00202-branch-long/) | Planned | Can a fast hierarchical reader remember earlier names? |
-| [00203-attention-idle](./00203-attention-idle/) | Planned | Can a reader wait for idle time to preserve exceptional keys? |
+| [00203-attention-idle](./00203-attention-idle/) | Negative | Idle refinement moved 33.75% of modeled foreground work at 1.72× peak bytes. Plain means won on late queries. |
 | [00204-summary-query](./00204-summary-query/) | Planned | Can a frozen reader choose which old detail to reopen? |
 | [00205-exception-budget](./00205-exception-budget/) | Planned | Where do eight exceptional keys help most? |
 | [00206-attention-credit](./00206-attention-credit/) | Planned | Can a question earn a closer read? |

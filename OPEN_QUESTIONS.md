@@ -1018,3 +1018,8 @@ found 92/128 strict successes when the first mention was known and zero with a r
 ## Will a shared budget ignore irrelevant visual changes?
 
 **29 December 2026.** [V487](visual-motor-agent/00487-cursor-patches/README.md) retained both orders on every maze using a pixel score, but the direction lamps alone reveal when the bursts occur. Add unrelated flashes.
+
+## Can delayed grouping improve the actual answer?
+
+**29 December 2026.** [F203](llm-fundamentals/00203-attention-idle/README.md)
+matched the immediate final result. Compare regrouping by key similarity with the cheaper chronological means.

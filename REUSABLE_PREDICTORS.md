@@ -12,30 +12,15 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-[V488](visual-motor-agent/tasks/00503-cursor-flash.md) checks irrelevant visual flashes on the same events.
-
-**[F207](llm-fundamentals/tasks/00195-attention-content.md) planned.** Compare key-sorted memory with ordinary time intervals.
-
-**[F206](llm-fundamentals/tasks/00194-attention-credit.md) planned.** Test
-causal spending across questions against fixed Time8 and a random schedule.
-
-**[F205](llm-fundamentals/tasks/00193-exception-budget.md) in preparation.** Compare fixed and shared exception budgets.
-
-**[F204](llm-fundamentals/tasks/00192-summary-query.md) planned.** Try reopening
-old detail using only pre-answer attention over estimates.
-
-**[F203](llm-fundamentals/tasks/00191-attention-idle.md) in preparation.** Measure deferred maintenance on frozen queries.
-
 **December 29 · [Five-priority study](TREE_RESEARCH.md) through 00:47 UTC.**
-[F201](llm-fundamentals/00201-branch-pilot/README.md) · At 6k Key reached 1.249 validation bits at 1.68× Dense speed. TreeRandom got 1.313, Dense 1.821.
+[F203](llm-fundamentals/00203-attention-idle/README.md) · Idle refinement moved 33.75% of modeled foreground work at 1.72× peak bytes. Plain means won on late queries.
 
-Monitor [F202](llm-fundamentals/tasks/00190-branch-long.md) with separate 4090 and 3090 starts. Test budgeted reads, delayed maintenance and qualified vision while the models fit.
-
-[V486](visual-motor-agent/00486-cursor-memory/README.md) stopped before comparing compression. On immediate reversal every overlap failed. [V487](visual-motor-agent/00487-cursor-patches/README.md) recovered 288/288 through pooled patch slots versus fixed 144. Next introduce distracting changes.
+Check the [F202](llm-fundamentals/tasks/00190-branch-long.md) fits and [F204](llm-fundamentals/tasks/00192-summary-query.md) recovery. Verify exception allocation, shared credit and sorted groups on the same open inputs.
 
 Open work, including checks in progress
 
-[F202](llm-fundamentals/00202-branch-long/README.md)
+[F202](llm-fundamentals/00202-branch-long/README.md) · [F204](llm-fundamentals/00204-summary-query/README.md) · [F205](llm-fundamentals/00205-exception-budget/README.md)
+[F206](llm-fundamentals/00206-attention-credit/README.md) · [F207](llm-fundamentals/00207-attention-content/README.md) · [V488](visual-motor-agent/00488-cursor-flash/README.md)
 
 [Earlier search guide](/home/user/data/research/2026-12-29-search/index.html) · [Learned summaries](LEARNED_SUMMARIES.md)
 · [Budgeted attention](ATTENTION_BUDGETS.md) · [Replay](ATTENTION_REPLAY.md)
