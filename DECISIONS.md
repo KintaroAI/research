@@ -1562,3 +1562,14 @@ with 226–227 for Cycle256, and won all 16 paired cached timings.
 The grouped reader used fewer weights. Revisit the default if a
 new layout beats the smaller reader at similar loss and passes
 the name interventions or solves a demonstrated memory constraint.
+
+## Match the training clock for decisions about speed
+
+**29 December 2026.** [F173](llm-fundamentals/00173-channel-clock/README.md)
+reversed the F166 ranking at the same width on both starts. Use
+Cycle for 2,048-wide training under this 743-second budget when
+fresh bytes are plentiful. Keep Dense for a fixed 20k-update
+budget. Keep the compact choice open at equal time. Compare
+synchronized seconds and exposure separately and record when the
+learning rate decays. Revisit after a compact equal-time control
+or a change of data, context, hardware or task.

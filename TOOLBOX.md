@@ -1576,7 +1576,14 @@ Cycle256 at 2,048. Dense also processed one cached byte in
 Cycle256 used 9.8% fewer weights. Keep this baseline when
 testing any faster packing or mixed channel maps. [Compare the eight studies](/home/user/data/research/2026-12-29-channels/index.html).
 
-[F173] will test Cycle and Butterfly against Dense at the same training time and width.
+[F173] **Match training time as well as updates.** On the same
+4090 at width 2,048, giving Cycle and Butterfly the time spent
+by Dense in [F166] reversed the 20k-update order twice. At about
+743 seconds the mean open next-byte error was 16.70% for Cycle,
+17.12% for Butterfly and 17.31% for Dense. Cycle saw 3.89× as
+many bytes, Butterfly 2.39×. The decay horizon also changed.
+Compare compact Dense at equal time before generalizing [F167].
+[Inspect elapsed-time curves and stories](/home/user/data/research/llm-fundamentals/exp_00173/001_clock/comparison.html).
 
 [F145] **separate finding a digit from choosing by order.** When two
 remote digits differed, Dense chose the first 582 times and the second

@@ -12,31 +12,21 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-**December 29 · [F173](llm-fundamentals/00173-channel-clock/README.md) running.**
-[Live curves](/home/user/data/research/llm-fundamentals/exp_00173/live.html).
-First Cycle and both Butterfly fits finished below the paired Dense loss before verification.
-Final Cycle fit is running on the 4090. Check
-`./lab status channels173` and `/tmp/channel-equal-173/run.log` before resuming.
-The driver writes final weights to `/tmp/channel-equal-173/001_clock/`.
-Keep the running process. After all four finish, use `bash /tmp/channel-equal-173/job verify samples page`
-and archive results in `~/data/research/llm-fundamentals/exp_00173/`.
+**December 29 · [F173](llm-fundamentals/00173-channel-clock/README.md) complete.**
+The 20k ranking reversed when all three width-2,048 models had about
+743 training seconds on the 4090. Cycle averaged 16.70% next-byte
+error, Butterfly 17.12% and Dense 17.31%. Both grouped models won
+on both seeds with longer schedules and more data.
+[Curves and stories](/home/user/data/research/llm-fundamentals/exp_00173/001_clock/comparison.html) ·
+[F165–F172 comparisons](/home/user/data/research/2026-12-29-channels/index.html) ·
+[Earlier offline ZIP](/home/user/data/research/2026-12-29-channels.zip). No runs pending.
 
-**December 29 channel study finished.** [F172](llm-fundamentals/00172-channel-neighbors/README.md)
-found Dense 768 beat Cycle256 at similar quality in training and
-all 16 cached rounds. [F171](llm-fundamentals/00171-channel-latency/README.md)
-found Cycle was faster at equal width. All eight studies kept ordinary
-causal attention. [Interactive comparison](/home/user/data/research/2026-12-29-channels/index.html) ·
-[Offline ZIP](/home/user/data/research/2026-12-29-channels.zip).
-
-**[Deferred channel test](llm-fundamentals/00172-channel-neighbors/guide.md#a-small-follow-up).** Hold attention and residual width at 768.
-Change just the two feedforward maps. Use explicit pairings for
-six bundles of 128. Include
-unchanged and parameter-matched narrower Dense. [F169](llm-fundamentals/00169-channel-groups/README.md)
-favored larger local groups over more stages at equal parameters,
-but the schedule winner flipped at 1,024. Cross seeds and data order.
-[F170](llm-fundamentals/00170-channel-transfer/README.md) found earlier spelling can
-shift the odds without winning. Check held-out name completion as
-well as byte loss. No new study is scheduled.
+**Next proposal.** Compare Dense 768 under the same two F173 budgets.
+[F167](llm-fundamentals/00167-channel-budget/README.md) measured about 135 s
+per 20k updates for that control. Raise the 100k safety cap and
+requalify the longer permutation. Check [unfamiliar spellings](llm-fundamentals/00170-channel-transfer/README.md)
+separately. Keep the [feedforward-only proposal](llm-fundamentals/00172-channel-neighbors/guide.md#a-small-follow-up)
+for a follow-up after that control.
 
 [December 28 interactive guide](/home/user/data/research/2026-12-28/morning.html) · [All 90 reports, plans and demos](/home/user/data/research/2026-12-28/reports.html) · [Offline ZIP](/home/user/data/research/2026-12-28.zip)
 

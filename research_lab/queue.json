@@ -1,17 +1,17 @@
 [
   {
-    "id": "channel-clock",
+    "id": "compact-clock",
     "track": "integration",
-    "title": "Can Cycle or Butterfly catch Dense in the same training time?",
-    "hypothesis": "will test Cycle and Butterfly against Dense at the same training time and width.",
-    "test": "Spend each F166 Dense budget on fresh width 2048 Cycle and Butterfly runs with extended streams, ordinary attention and two paired starts.",
-    "prerequisite": "Check stream shifts, F166 control identity, clocks, causal projections, graph parity and known scores.",
-    "stop": "No training on failed admission. Apply F166 instability stops. Require time matching within 0.1 percent.",
-    "cost": "Four fits at about 743 seconds each on the RTX 4090. Cap measured training at 55 minutes.",
+    "title": "Can compact Dense beat Cycle in the same training time?",
+    "hypothesis": "A narrower Dense model can fit more updates in the F173 time budget and may reverse the wide-model ranking.",
+    "test": "Train Dense 768 on each F173 clock on the same 4090. Keep the same 512-byte context, streams, learning rate rule and open measurements. Compare with the verified F173 and F167 results.",
+    "prerequisite": "Allow more than 100k steps. Verify the extended permutation, new shapes, archived control and clock policy before training.",
+    "stop": "Stop on setup failure or F166 instability. Treat a time mismatch above 0.1% as inconclusive. Require lower report loss on both starts before changing the ranking.",
+    "cost": "Two proposed fits of about 743 training seconds each plus checks",
     "evidence": [
-      "F165",
-      "F166",
-      "F167"
+      "F173",
+      "F167",
+      "F172"
     ]
   },
   {

@@ -840,3 +840,14 @@ Try keeping ordinary attention at width 768 and change only the
 two feedforward products. Compare against unchanged Dense 768
 and a further narrowed parameter control. Recheck name pairs
 and cached latency before expanding training.
+
+## Can compact Dense beat Cycle when it also gets 743 seconds?
+
+**29 December 2026.** [F173](llm-fundamentals/00173-channel-clock/README.md)
+found the lowest next-byte loss for Cycle on both starts at
+width 2,048. [F167](llm-fundamentals/00167-channel-budget/README.md)
+measured about 135 seconds per 20k updates for Dense 768.
+Rerun that control from scratch on the same two GPU clocks.
+Plan for over 100k updates and check the extended data permutation
+for overlap. Include new name spellings before treating any
+byte-level gain as a narrative memory improvement.

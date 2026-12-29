@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-29) · F00172 · Dense 768 beat Cycle256 at similar loss in all 16 cached rounds and trained faster. Crossing still beat fixed groups. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-29) · F00173 · At width 2,048 and equal time, Cycle and Butterfly beat Dense on both seeds. Test compact Dense on that clock. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 
@@ -112,6 +112,10 @@ original 4090, explicit prefix and final slot, and the F170 reader hashes.
 [F172](00172-channel-neighbors/README.md) requires the F171 cache and both starts. Compare against Dense 768
 when judging Cycle256 at 2,048. Measure full prefill and one cached step separately.
 [Eight-study offline guide](/home/user/data/research/2026-12-29-channels/index.html).
+
+[F173](00173-channel-clock/README.md) compares synchronized training seconds on the 4090. Keep the F166
+control and hardware checks. Its fresh fits extend the training permutation and decay
+over the last 30% of the clock. Raise the explicit 100k cap for a projected longer run.
 
 ## Build & Test Commands
 
