@@ -12,6 +12,9 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+**[F208](llm-fundamentals/tasks/00196-attention-menu.md) planned.** Redistribute
+detail within a single query, retaining the Time8 slot count and charged work.
+
 **December 29 · [Five-priority study](TREE_RESEARCH.md) through 00:47 UTC.**
 [F206](llm-fundamentals/00206-attention-credit/README.md) · Disagreement met the causal allowance but raised RMS by 3.24% and 3.29%. Even the limited oracle missed steady Time8 overall.
 

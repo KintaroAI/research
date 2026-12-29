@@ -1,5 +1,20 @@
 [
   {
+    "id": "attention-menu",
+    "track": "integration",
+    "title": "Which skipped interval deserves more detail?",
+    "hypothesis": "will move time groups between intervals inside a question under the original fixed workload.",
+    "test": "Allocate the same 8C Time8 votes inside a query by width and already paid key scores. Compare static, key-only, shuffled and oracle allocations on F206.",
+    "prerequisite": "Verify Time8 identities, recovery of last-child scores, causal read paths, exact work and a direct swap oracle.",
+    "stop": "Stop on failed admission, nonfinite output or ten minutes per command.",
+    "cost": "CPU NumPy replay, 21 profiles and two starts.",
+    "evidence": [
+      "F178",
+      "F183",
+      "F206"
+    ]
+  },
+  {
     "id": "cursor-flash",
     "track": "integration",
     "title": "Do irrelevant flashes displace real events in six visual memory slots?",

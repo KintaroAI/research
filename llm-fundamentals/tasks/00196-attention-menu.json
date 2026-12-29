@@ -1,0 +1,69 @@
+{
+  "id": "attention-menu",
+  "plan": "llm-fundamentals/tasks/00196-attention-menu.md",
+  "plan_sha256": "a684c50468b5ac7531225fca33f67bcf1404df92d3bad6d8d87d1423e8a08642",
+  "setup": "Allocate the same 8C Time8 votes inside a query by width and already paid key scores. Compare static, key-only, shuffled and oracle allocations on F206.",
+  "claim": "Which skipped interval deserves more detail?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "inputs",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Pinned F178 and F206 capture, scores and code."
+    },
+    {
+      "metric": "max",
+      "group": "future",
+      "op": "<=",
+      "limit": 1e-10,
+      "min_count": 128,
+      "reason": "Later inputs cannot change a live answer."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "cost",
+      "op": "==",
+      "limit": 0,
+      "min_count": 21,
+      "reason": "Preserve slots and bound the gate."
+    },
+    {
+      "metric": "max",
+      "group": "oracle",
+      "op": "<=",
+      "limit": 1e-10,
+      "min_count": 1,
+      "reason": "Exhaustive synthetic swap comparison."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "max",
+      "group": "time8",
+      "op": "<=",
+      "limit": 1e-10,
+      "min_count": 128,
+      "reason": "Original F206 answers on every window and head."
+    },
+    {
+      "metric": "max",
+      "group": "residual",
+      "op": "<=",
+      "limit": 1e-10,
+      "min_count": 128,
+      "reason": "Recover the last omitted key dot product."
+    },
+    {
+      "metric": "max",
+      "group": "answer",
+      "op": "<=",
+      "limit": 1e-10,
+      "min_count": 128,
+      "reason": "Direct and reconstructed child queries agree."
+    }
+  ]
+}

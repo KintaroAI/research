@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-29)** · 208 experiments listed. [F00206](00206-attention-credit/README.md). Steady Time8 beat moving the same work between questions.
+**State (2026-12-29)** · 209 experiments listed. [F00206](00206-attention-credit/README.md). Steady Time8 beat moving the same work between questions.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -380,6 +380,7 @@ pip install torch numpy
 | [00205-exception-budget](./00205-exception-budget/) | Negative on text | QueryPool recovered all 64 distractor pairs versus fixed zero. Text gains were below 0.5% and Time16 won. |
 | [00206-attention-credit](./00206-attention-credit/) | Negative | Disagreement met the causal allowance but raised RMS by 3.24% and 3.29%. Even the limited oracle missed steady Time8 overall. |
 | [00207-attention-content](./00207-attention-content/) | Planned | Can idle sorting by key similarity help at the same read cost? |
+| [00208-attention-menu](./00208-attention-menu/) | Planned | Which skipped interval deserves more detail? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 
