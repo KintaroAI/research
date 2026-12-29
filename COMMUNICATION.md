@@ -14,6 +14,14 @@ Use the same tiny world for both. Food and poison are each independently on the 
 They can be on the same side. A scene lasts one exchange, and the question asks about just one object.
 This tests a small grounded vocabulary. Open conversation would require much more than these examples.
 
+## A memory shared as a message
+
+[Can a memory become a language?](LEARNED_SUMMARIES.md) extends the
+idea to events that unfold over time. Compress the outputs of a
+visual or text predictor into a few learned tokens. Test whether a
+decoder can restore the original sequence and whether another
+predictor can use the message on unfamiliar combinations.
+
 ## Three Transformers and a spoken answer
 
 Start with three independently initialized copies of the same small Transformer. Each has interfaces

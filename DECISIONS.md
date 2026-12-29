@@ -1654,3 +1654,10 @@ a [different decision](ATTENTION_BUDGETS.md).
 failed before any sparse intervention. Changing the question
 rarely changed the predicted answer. Check local binding before
 blaming remote access.
+
+## Use two fully qualified readers for access tests
+
+**29 December 2026.** [F185](llm-fundamentals/00185-search-shift/README.md)
+passed the association gates in both one-byte runs. Delay two
+also passed on one start. Preserve the input hook and avoid
+generalizing these results to natural language.

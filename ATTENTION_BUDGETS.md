@@ -79,6 +79,13 @@ the event. Measure false positives on a completely blank scene.
 Charge the tree, references, counts, timestamps and exception list
 against storage. Record bytes transferred and time separately.
 
+### Learned summaries as messages
+
+[Can a memory become a language?](LEARNED_SUMMARIES.md) proposes
+replacing the average with a trainable encoder over ordered latent
+tokens. Compare reconstruction, delayed recall and a separate
+recipient's ability to act on a short message.
+
 ## 3. An inexpensive way to try algorithms
 
 Capture a pretrained reader's queries, keys, values and native head

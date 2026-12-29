@@ -90,6 +90,12 @@ even if the deployed search is bounded. Measure actual crossover against
 fused attention. PISA's Table 4 compares selectors, a narrower claim
 than an end-to-end model speedup.
 
+## Learned summaries
+
+[Can a memory become a language?](LEARNED_SUMMARIES.md) describes
+an encoder and decoder for a sequence of visual or text latents.
+Test memory, communication and reuse of symbols separately.
+
 ## Still scenes and rare changes
 
 [Design note on expanding a search and merging repeated leaves](ATTENTION_BUDGETS.md)
@@ -181,6 +187,9 @@ resembles the event. This remains a proposal for video.
 * [F184](llm-fundamentals/00184-search-bind/README.md) found that
   even Full can select a digit present in the text almost always
   without binding it to its letter. Require both counterfactuals.
+* [F185](llm-fundamentals/00185-search-shift/README.md) gave
+  each input half the preceding embedding. Both adapted readers
+  solved every test question. A delay of two also worked once.
 
 ## Evaluation checklist
 

@@ -1638,7 +1638,11 @@ present digit on 368/384 and 384/384 inputs. It never answered
 both questions correctly on one assignment. Require a competent
 dense control before testing a change in access.
 
-[F185] will add a fixed previous-byte signal and a delay-two control to the F184 association task.
+[F185] **Give a distant value local context before looking it up.** Add
+half the previous byte embedding on input. Two adapted starts went
+from no complete groups in F184 to all 96 on both probes. Delay two
+also solved one start. The input change damaged the pretrained
+language loss. Use these copies for the synthetic task only.
 
 [F145] **separate finding a digit from choosing by order.** When two
 remote digits differed, Dense chose the first 582 times and the second

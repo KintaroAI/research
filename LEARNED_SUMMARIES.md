@@ -1,0 +1,124 @@
+# Can a memory become a language?
+
+**User hypothesis · 29 December 2026** · [Communication](COMMUNICATION.md) · [Attention budgets](ATTENTION_BUDGETS.md) · [Masked prediction](MASKED_PREDICTION.md)
+
+A visual predictor already turns a stream of frames into latent
+tokens. A second model could learn to describe **what happened**
+over an interval in a handful of tokens. Save those tokens as a
+memory, send them to another predictor, or pass several such
+descriptions through the same process again. Text can supply the
+first inexpensive test of this idea.
+
+Consider two clips. In one, the cursor goes right, clicks and goes
+left. In the other, it goes left, clicks and goes right. Both end
+where they began. Both contain the same moves. A useful summary
+could tell a reader **which location was clicked** even if nobody
+asked that question when the memory was made.
+
+## A first working design
+
+```text
+video → visual predictor ─┐
+                          ├→ ordered latent tokens from one completed interval
+ text → text predictor ───┘                   │
+                                  Transformer encoder
+                                              │
+                                  a few summary tokens
+                                    ┌─────────┴─────────┐
+                           save and retrieve         send to a peer
+                                    │                   │
+                           Transformer decoder     answer or act
+                                    │
+                            original token sequence
+```
+
+Start with a frozen source model and record the actual latent
+vectors, their positions and an independent way to read out what
+happened. Pick one layer at first. Use one small Transformer with
+a few learned output queries over the interval. A second small
+Transformer gets only those outputs and position queries and tries
+to restore every original vector. A shared Transformer with
+separate read and write queries is a simpler control. Each interval
+can see only information available by its end. Keep a short live
+window for incomplete events.
+
+Train the compressor and decoder on reconstruction first. Check
+that uncompressed vectors can answer the questions and that the
+decoder sees neither the original history nor a hidden copy through
+a residual connection, a cache or teacher forcing. Hold the source
+fixed until this works. Later ask whether old memories remain
+readable after the source, encoder or recipient changes.
+
+## What to compare
+
+| Candidate | Question |
+|---|---|
+| Mean of the interval, then means of consecutive subintervals | How much is already preserved by averaging at this budget? |
+| Equally spaced tokens and fixed linear compression | Does a learned nonlinear summary buy anything over simple sampling or projection? |
+| Learned encoder and decoder, continuous message | How well can one model reconstruct its own past? |
+| Quantized message or a sequence of learned symbols | How few bits are needed, and do symbols keep their uses across contexts? |
+| Independent recipient with no original context | Can a different predictor use the memory to answer a question or choose a move? |
+| Summary of summaries | Which details survive a second and third compression level? |
+
+A starting grid could use 32 source tokens and 1, 2, 4 or 8 summary
+tokens of the same width. Charge the actual number of bits, metadata
+and any retained original vectors. For instance a single width-256
+FP16 vector costs 4,096 bits. A symbol from a shared vocabulary of
+256 possibilities costs 8 bits before codebook overhead. The two
+messages each occupy one slot and allow very different amounts of
+information. Report shared model and codebook size separately.
+
+## Three tests with different claims
+
+1. **Memory.** Delay the question until after compression. Rebuild
+   the latents and score vector error, recovered source tokens,
+   prediction changes and rare events. Withhold new combinations
+   of familiar objects, actions, labels and positions. Reverse the
+   event order and swap who performed each action while preserving
+   counts. A low average error can hide the one fact that matters.
+   For contextual inputs, even an average might already encode
+   order. Measure it on exactly the same source vectors.
+2. **Communication.** Freeze the sender. Train a new recipient
+   that gets only the message, then ask it a question the original
+   decoder never saw. Silence, shuffle or exchange messages between
+   matched scenes. Check whether the recipient follows the new
+   message in the expected direction. A private code understood
+   by one decoder is a useful memory even if this stage fails.
+3. **Language-like reuse.** Make symbols scarce. Look for a part of
+   a message that consistently describes an object, action, place
+   or order. Exchange just that part across episodes. Require the
+   recipient to change the corresponding answer and preserve the
+   others. Try unfamiliar combinations and a new recipient with
+   limited examples. Only then try a shared vocabulary between text
+   and vision, using paired events to establish common reference.
+
+## How it could support long-term memory
+
+Store summaries in a hierarchy by time, with links to their source
+intervals. A cheap first pass may suffice for a familiar question.
+A hard question can spend a [larger read budget](ATTENTION_BUDGETS.md)
+to retrieve the original details. A decoded estimate is a prediction
+about the past. Label it separately from an exact observation.
+If original details are pruned, test whether the model admits
+uncertainty about a missing detail instead of inventing one.
+
+Use [a still ceiling with one brief change](LONG_CONTEXT.md#still-scenes-and-rare-changes)
+as a stress test. A second stress test is storing summaries, continuing
+to train for a long interval, then asking the same delayed questions.
+Measure failure from a changing representation separately from
+information discarded at write time. Preserving useful records in
+external memory and preventing overwriting in weights are distinct
+research goals.
+
+## Where to start
+
+Use the [saved attention inputs](ATTENTION_REPLAY.md) for a small
+prototype, with additional disjoint material for training and
+evaluation. The existing few passages are convenient fixtures and
+too small to establish generalization. For an exact association
+test use [the two-record task](llm-fundamentals/00184-search-bind/README.md)
+only with a qualified source reader. Recover both records after
+the question changes. Then repeat with a short cursor trajectory.
+Verify the visual encoder preserves the state, move and order
+before testing message compression. No claim of an emergent
+language follows from a successful reconstruction alone.

@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-29) · F00184 · Full attended to available values but failed to bind them. Check local letter–value information before lookup. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-29) · F00185 · One-byte context qualified two dense controls. Test sparse access on those adapted weights. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 
@@ -152,6 +152,9 @@ per-layer split and a perfect-information bound before training a larger allocat
 
 [F184](00184-search-bind/README.md) requires changing both a query and its binding in matched prompts.
 Qualify the full reader before comparing sparse access. Check deterministic graph updates.
+
+[F185](00185-search-shift/README.md) adds a fixed causal delay before positions. Use its restore factory,
+which includes the input hook, for qualified synthetic retrieval tests.
 
 ## Build & Test Commands
 

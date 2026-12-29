@@ -12,18 +12,15 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-**[F185](llm-fundamentals/tasks/00173-search-shift.md) planned.** Compare one- and
-two-byte local shifts before attempting remote search.
+**December 29 · [F185](llm-fundamentals/00185-search-shift/README.md) complete.**
+Both one-byte readers solved every association on both probes.
+Delay two solved one start. Use the F185 restore factory.
+[Memory as a language](LEARNED_SUMMARIES.md) · [Read budgets](ATTENTION_BUDGETS.md)
+· [Offline replay](ATTENTION_REPLAY.md).
 
-**December 29 · [F184](llm-fundamentals/00184-search-bind/README.md) complete.**
-The full reader recovered a present value but neither start answered
-both questions on one assignment. Sparse substitution is blocked on
-this control. [Budget and video proposals](ATTENTION_BUDGETS.md) ·
-[Progressive reads](ATTENTION_REPLAY.md#increase-a-querys-budget).
-
-**Next through 19:08 UTC.** Try fixed adjacent-token context with a
-two-byte delay control. Only test sparse retrieval after qualifying
-dense recall. Keep F173 compact channel timing separate.
+**Next through 19:08 UTC.** Test the trained one-byte readers
+with sparse attention and vary the final lookup alone. Check
+known marker locations and recency. Keep F173 timing separate.
 
 [December 28 interactive guide](/home/user/data/research/2026-12-28/morning.html) · [All 90 reports, plans and demos](/home/user/data/research/2026-12-28/reports.html) · [Offline ZIP](/home/user/data/research/2026-12-28.zip)
 
@@ -90,6 +87,14 @@ For autonomous work, verify the entire input path on the
 planned distribution before committing compute. In [V450](visual-motor-agent/00450-paired-vision/README.md)
 perfect command readings hid zero intact shifted pairs.
 Recheck after any representation or timing change.
+
+## Memory as communication · December 29
+
+[Can a memory become a language?](LEARNED_SUMMARIES.md) proposes
+learning a few summary tokens for an event, restoring the original
+latents and passing the message to another predictor. Try text
+before video. Test event order, rare changes and reuse by a new
+recipient separately.
 
 ## Attention budgets and video memory · December 29
 

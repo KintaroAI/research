@@ -930,3 +930,10 @@ the search finds the requested value and whether the reader uses it.
 showed that a reader can use a distant digit without recovering
 which letter preceded it. Give each input a fixed previous-byte
 contribution and compare a delay of two.
+
+## Can the final question steer a sparse lookup?
+
+**29 December 2026.** [F185](llm-fundamentals/00185-search-shift/README.md)
+qualified two readers. A tile chosen before the question
+cannot react to it. Test one fresh final lookup while keeping
+earlier states fixed. Compare known record locations and Full.
