@@ -1791,7 +1791,12 @@ improved both starts versus uniform resolution and ran at 2.24×
 Dense prompt throughput. Fold64 recovered only 10 and 18 far pairs.
 All widths missed the joint quality test.
 
-[F221] will separate changing the sinusoidal positions from supplying earlier stories at the same gap.
+[F221] **Separate position codes from actual history.** Push an
+entire story later with an ordinary prefix. Then give the original
+story just those position vectors. Far Dense recall went from 41
+and 42 to 107 and 105 with the prefix but fell to 6 and 8 with
+the codes alone. That artificial start also changes the relation
+between time and available history.
 
 [F222] will test whether several short reads help locate names beyond the positional bias of the first page.
 

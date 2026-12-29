@@ -264,3 +264,15 @@ At equal slots this saved 0.01031 and 0.00878 bits per byte over
 uniform resolution. Reading an 8K prompt was 2.24× as fast as
 Dense. Even 64 groups per band missed the 0.05-bit margin on one
 start. Long-gap recall and memory use remain concerns.
+
+### Move the story and its position codes separately
+
+[F221](llm-fundamentals/00221-name-place/README.md) held
+the gap between mentions fixed. Dense recovered 41 and 42 far
+pairs near the start. Using later position vectors alone reduced
+that to 6 and 8. Adding 6,144 real bytes with those same vectors
+available to the story gave 107 and 105. Native Key recovered
+only 7 and 2 far pairs with the prefix. Always give the actual
+query location as well as the gap. The position-only intervention
+is an unusual input. The residual effect includes both contents
+and access to the preceding history.

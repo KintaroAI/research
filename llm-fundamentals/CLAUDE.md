@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-29) · F00219 · Reopening the final layer alone gave the strongest diagnostic result. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-29) · F00221 · With identical name gaps, a real prefix improved far Dense recall while the position codes alone made it worse. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 
@@ -230,6 +230,8 @@ count direct errors for both sets of phrases. Stop before report edits.
 [F220](00220-fold-votes/README.md) compares age-dependent resolution with the same number of count-weighted means and measures warmed whole-prompt speed.
 
 [F219](00219-native-retry/README.md) asks whether a model trained with compressed attention can still read the raw keys when needed.
+
+[F221](00221-name-place/README.md) separates a change in position code from a change in available history.
 
 ## Build & Test Commands
 

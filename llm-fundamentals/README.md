@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-29)** · 225 experiments listed. [F00219](00219-native-retry/README.md). Reopening the final layer alone gave the strongest diagnostic result.
+**State (2026-12-29)** · 225 experiments listed. [F00221](00221-name-place/README.md). With identical name gaps, a real prefix improved far Dense recall while the position codes alone made it worse.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -393,7 +393,7 @@ pip install torch numpy
 | [00218-summary-detail](./00218-summary-detail/) | Useful index, weak retrieval | Decoding the eight children to pick four states raised strict recall from 16 to 26. A raw scan also got 26. Knowing the address gave 92. |
 | [00219-native-retry](./00219-native-retry/) | Passed on request | Native Key recovered 13 and 14 medium pairs. Four requested full reads reached 90 and 89 in all layers or 110 and 107 just in the last layer. |
 | [00220-fold-votes](./00220-fold-votes/) | Placement passed, quality missed | Fold32 improved by 0.01031 and 0.00878 bits per byte versus uniform means at identical slots. It read prompts at 2.24× Dense speed and missed the quality target. |
-| [00221-name-place](./00221-name-place/) | Planned | Do positions or preceding stories change recall? |
+| [00221-name-place](./00221-name-place/) | Position alone failed | Dense kept 41 and 42 far pairs early, 6 and 8 with the later position codes alone, and 107 and 105 after real prefixes. Late Key kept 7 and 2. |
 | [00222-summary-budget](./00222-summary-budget/) | Planned | Can several short reads recover an old name? |
 | [00223-fold-front](./00223-fold-front/) | Planned | Which older blocks deserve individual votes? |
 | [00224-last-retry](./00224-last-retry/) | Planned | Do last-layer requests still work late in the stream? |

@@ -12,20 +12,15 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-**[F224](llm-fundamentals/tasks/00212-last-retry.md) planned.** Test last-layer requests on the shifted stories and evaluate ordinary text.
-
-**[F223](llm-fundamentals/tasks/00211-fold-front.md) planned.** Can individual votes at the window boundary close Fold64’s remaining loss gap?
-
-**[F222](llm-fundamentals/tasks/00210-summary-budget.md) planned.** Compare four disjoint reads to the first 16 states and addresses transferred from other stories.
-
 **December 29 · [Five-priority study](TREE_RESEARCH.md) through 00:47 UTC.**
-[F219](llm-fundamentals/00219-native-retry/README.md) · Native Key recovered 13 and 14 medium pairs. Four requested full reads reached 90 and 89 in all layers or 110 and 107 just in the last layer.
+[F221](llm-fundamentals/00221-name-place/README.md) · Dense kept 41 and 42 far pairs early, 6 and 8 with the later position codes alone, and 107 and 105 after real prefixes. Late Key kept 7 and 2.
 
-Finish F202. F214 is scheduled after the first GPU completes. Check F221 position alone, then repeat final-layer requests near the end of each prompt.
+Finish F202 and F214. Check F222 disjoint reads, F224 late requests and F223 age bands. Then check whether requests can extend the useful range of the wider final layer.
 
 Open work, including checks in progress
 
-[F202](llm-fundamentals/00202-branch-long/README.md) · [F214](llm-fundamentals/00214-bridge-long/README.md) · [F221](llm-fundamentals/00221-name-place/README.md)
+[F202](llm-fundamentals/00202-branch-long/README.md) · [F214](llm-fundamentals/00214-bridge-long/README.md) · [F222](llm-fundamentals/00222-summary-budget/README.md)
+[F223](llm-fundamentals/00223-fold-front/README.md) · [F224](llm-fundamentals/00224-last-retry/README.md)
 
 [Earlier search guide](/home/user/data/research/2026-12-29-search/index.html) · [Learned summaries](LEARNED_SUMMARIES.md)
 · [Budgeted attention](ATTENTION_BUDGETS.md) · [Replay](ATTENTION_REPLAY.md)

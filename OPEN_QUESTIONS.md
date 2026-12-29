@@ -1062,3 +1062,8 @@ found more correct addresses with a finer index. Compare several spans with one 
 
 **29 December 2026.** [F219](llm-fundamentals/00219-native-retry/README.md)
 gave stronger name rankings and lower correct-name costs with a final-layer request than with full reads throughout. Test late evidence and ordinary text with the same native weights.
+
+## What makes a real prefix useful to the full reader?
+
+**29 December 2026.** [F221](llm-fundamentals/00221-name-place/README.md)
+found a large improvement for Dense with actual preceding bytes and a loss with their position codes alone. Compare lengths and content while controlling the number of contributing keys. The code-only start lacks the history the model normally sees at those positions.
