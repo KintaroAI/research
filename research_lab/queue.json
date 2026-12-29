@@ -1,5 +1,20 @@
 [
   {
+    "id": "summary-detail",
+    "track": "integration",
+    "title": "Does the address search need a finer memory?",
+    "hypothesis": "will test whether child messages help locate four useful details beyond the positional prior.",
+    "test": "Vary only the selector view among Ordered roots, children and raw states. Restore four positions in the same Ordered history. Transfer addresses within cutoff groups.",
+    "prerequisite": "Pin F204 and reproduce original scores and choices. Requalify F200 Children, erasure, transfers and causal attention.",
+    "stop": "Stop on failed admission, nonfinite output or eight minutes per command on the 3090.",
+    "cost": "One frozen model, 128 stories, nine selectors and six address transfers.",
+    "evidence": [
+      "F198",
+      "F200",
+      "F204"
+    ]
+  },
+  {
     "id": "prompt-shift",
     "track": "integration",
     "title": "Can requested reads recover a name written late in the history?",

@@ -12,6 +12,8 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+**[F218](llm-fundamentals/tasks/00206-summary-detail.md) planned.** Isolate the effect of selector detail while keeping the answering memory fixed.
+
 **December 29 · [Five-priority study](TREE_RESEARCH.md) through 00:47 UTC.**
 [F204](llm-fundamentals/00204-summary-query/README.md) · Rise recovered 16/128 with four states. Opening the first 64 states gave 87 versus Rise 40 because 120 names were on page one.
 

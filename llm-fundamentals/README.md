@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-29)** · 218 experiments listed. [F00204](00204-summary-query/README.md). The query recovered 16 strict pairs versus 92 with known locations.
+**State (2026-12-29)** · 219 experiments listed. [F00204](00204-summary-query/README.md). The query recovered 16 strict pairs versus 92 with known locations.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -390,6 +390,7 @@ pip install torch numpy
 | [00215-remote-votes](./00215-remote-votes/) | Planned | Which properties of excluded positions restore ordinary loss? |
 | [00216-prompt-auto](./00216-prompt-auto/) | Planned | Can a causal uppercase cue recover an old name without a request? |
 | [00217-prompt-shift](./00217-prompt-shift/) | Planned | Can requested reads recover a name written late in the history? |
+| [00218-summary-detail](./00218-summary-detail/) | Planned | Does the address search need a finer memory? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 

@@ -1,0 +1,85 @@
+{
+  "id": "summary-detail",
+  "plan": "llm-fundamentals/tasks/00206-summary-detail.md",
+  "plan_sha256": "7cf7f36252c81a7c665167e03e1a7912e141d313669cfd194c21d7a12c2d0f95",
+  "setup": "Vary only the selector view among Ordered roots, children and raw states. Restore four positions in the same Ordered history. Transfer addresses within cutoff groups.",
+  "claim": "Does the address search need a finer memory?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "identity",
+      "op": "==",
+      "limit": 0,
+      "min_count": 18,
+      "reason": "Pin F204 archives, signals, setup and upstream inputs."
+    },
+    {
+      "metric": "errors",
+      "group": "rows",
+      "op": "==",
+      "limit": 0,
+      "min_count": 128,
+      "reason": "Recover every F200 prompt and cutoff."
+    },
+    {
+      "metric": "max",
+      "group": "suffix",
+      "op": "<=",
+      "limit": 1e-05,
+      "min_count": 128,
+      "reason": "No answer or later bytes in any selector input."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "selectors",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3,
+      "reason": "Check rises, stale choices and earliest ties."
+    },
+    {
+      "metric": "errors",
+      "group": "transfer",
+      "op": "==",
+      "limit": 0,
+      "min_count": 128,
+      "reason": "Every transfer changes story and preserves the cutoff."
+    },
+    {
+      "metric": "errors",
+      "group": "strict",
+      "op": "==",
+      "limit": 0,
+      "min_count": 10,
+      "reason": "Reproduce nine F204 paths and the F200 Children control."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "max",
+      "group": "reference",
+      "op": "<=",
+      "limit": 1e-06,
+      "min_count": 10240,
+      "reason": "Complete scores for ten historical paths."
+    },
+    {
+      "metric": "errors",
+      "group": "addresses",
+      "op": "==",
+      "limit": 0,
+      "min_count": 1536,
+      "reason": "Reproduce all three original four-state selector decisions."
+    },
+    {
+      "metric": "max",
+      "group": "attention",
+      "op": "<=",
+      "limit": 1e-05,
+      "min_count": 6,
+      "reason": "Explicit FP64 attention on two prompts for each selector view."
+    }
+  ]
+}
