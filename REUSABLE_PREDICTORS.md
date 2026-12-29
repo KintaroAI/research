@@ -12,6 +12,9 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+**[F190](llm-fundamentals/tasks/00178-latent-message.md) planned.** Test the [learned
+summary proposal](LEARNED_SUMMARIES.md) on text states first.
+
 **December 29 · [F189](llm-fundamentals/00189-search-transfer/README.md) complete.**
 Keeping an exceptional key helped all 32 story passages on both
 starts. Full was more accurate and about three times faster.

@@ -1,5 +1,19 @@
 [
   {
+    "id": "latent-message",
+    "track": "integration",
+    "title": "Can one learned token describe eight text states?",
+    "hypothesis": "will test learning to summarize and restore eight consecutive states through a single vector.",
+    "test": "Use a Transformer to encode eight layer-two vectors and a separate decoder. Compare mean and unordered controls.",
+    "prerequisite": "Check identical starts, native split predictions, group and causal isolation, reversal, scoring and optimizer.",
+    "stop": "Stop at failed admission or 12 minutes compute.",
+    "cost": "Three 4000-update codec fits on one frozen source reader and held-out restoration and boundary tests.",
+    "evidence": [
+      "F178",
+      "F189"
+    ]
+  },
+  {
     "id": "compact-clock",
     "track": "integration",
     "title": "Can compact Dense beat Cycle in the same training time?",

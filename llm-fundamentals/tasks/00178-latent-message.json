@@ -1,0 +1,101 @@
+{
+  "id": "latent-message",
+  "plan": "llm-fundamentals/tasks/00178-latent-message.md",
+  "plan_sha256": "223049d31f39638e4b948bb9e25b64a5c7e5f19799405343730a4ca4d9604142",
+  "setup": "Use a Transformer to encode eight layer-two vectors and a separate decoder. Compare mean and unordered controls.",
+  "claim": "Can one learned token describe eight text states?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "identity",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3,
+      "reason": "All three corpus identities and source."
+    },
+    {
+      "metric": "errors",
+      "group": "targets",
+      "op": "==",
+      "limit": 0,
+      "min_count": 16384,
+      "reason": "Exact boundary targets."
+    },
+    {
+      "metric": "errors",
+      "group": "shape",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3,
+      "reason": "Eight states through one vector."
+    }
+  ],
+  "control": [
+    {
+      "metric": "max",
+      "group": "native loss",
+      "op": "<",
+      "limit": 1.2,
+      "min_count": 1024,
+      "reason": "Require competent source."
+    },
+    {
+      "metric": "min",
+      "group": "input",
+      "op": ">",
+      "limit": 0.0001,
+      "min_count": 3,
+      "reason": "Check sensitivity."
+    },
+    {
+      "metric": "min",
+      "group": "step",
+      "op": ">",
+      "limit": 1e-05,
+      "min_count": 3,
+      "reason": "Real parameter changes."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "max",
+      "group": "native split",
+      "op": "<=",
+      "limit": 0.0001,
+      "min_count": 1,
+      "reason": "Native equivalence."
+    },
+    {
+      "metric": "max",
+      "group": "future",
+      "op": "<=",
+      "limit": 0.0001,
+      "min_count": 3,
+      "reason": "No leakage beyond the group."
+    },
+    {
+      "metric": "max",
+      "group": "decoder",
+      "op": "<=",
+      "limit": 0.0001,
+      "min_count": 3,
+      "reason": "No group bypass."
+    },
+    {
+      "metric": "max",
+      "group": "unordered",
+      "op": "<=",
+      "limit": 0.0001,
+      "min_count": 1,
+      "reason": "Invariance to reversal without positions."
+    },
+    {
+      "metric": "max",
+      "group": "loss",
+      "op": "<=",
+      "limit": 0.0001,
+      "min_count": 1,
+      "reason": "Reference score."
+    }
+  ]
+}
