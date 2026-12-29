@@ -1,0 +1,49 @@
+# Can fast local attention still recover distant details?
+
+**29 December 2026 · five-hour study** · [Background](LONG_CONTEXT.md)
+· [Prior guide](/home/user/data/research/2026-12-29-search/index.html)
+· [Reading budget](ATTENTION_BUDGETS.md) · [Learned summaries](LEARNED_SUMMARIES.md)
+
+Work from 13:47 to 18:47 Chicago time. Use the open fixtures and
+new synthetic examples. Keep the closed exam sealed. Start with
+one or two seeds per arm, verify the setup before committing GPU
+hours, and document failures. The two GPUs can run independent
+comparisons. Measure speed on the same device with no competing
+jobs. The goal is a method that can predict well, reuse distant
+evidence and actually save computation. Measure all three.
+
+## Five questions
+
+1. **Train a Tree with exceptional keys.** First qualify the original
+   [8K readers](llm-fundamentals/00161-tree-long/README.md) on the
+   [paired names](llm-fundamentals/00158-normalized-name/README.md).
+   Then compare ordinary Dense and Tree with two means, one random
+   item and the remaining mean, or one unusual item and the
+   remaining mean. Check single-step cost and a short matched
+   training pilot before scaling promising candidates to 100k
+   updates. Target at least 1.25× Dense throughput, matching or
+   lower held loss and at least 80% of the qualified Dense recall,
+   with subquadratic selection and attention.
+2. **Allocate detail adaptively.** At matched total slots test
+   allocating exceptions to informative regions. Use fixed and
+   randomly allocated alternatives. Report real computations and
+   memory separately from the number of attention entries.
+3. **Learn descriptions.** Find where [two difficult word
+   pairs](llm-fundamentals/00194-latent-pair/README.md) go wrong.
+   Try describing 64 states through eight messages and one root.
+   Check loss of order, reconstruction, actual reader behavior
+   and whether old summaries help after controlling for local cues.
+4. **Spend a search budget.** Use the [replay framework](ATTENTION_REPLAY.md)
+   to compare adaptive and fixed effort. Test the final choice in
+   a reader when qualified. Include the cost of the decision and
+   all retries. [High confidence](llm-fundamentals/00187-search-suffix/README.md)
+   can miss confidently wrong answers.
+5. **Transfer to cursor vision.** Validate the actual input path
+   first. Compare memory of rare changes and their order amid
+   repeated frames. Keep image restoration, attention and actual
+   prediction claims separate.
+
+## Evidence
+
+The linked task plans define the tests and thresholds before fitting.
+An ordinary prediction score alone never certifies long memory.

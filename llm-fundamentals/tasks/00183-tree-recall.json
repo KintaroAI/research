@@ -1,0 +1,69 @@
+{
+  "id": "tree-recall",
+  "plan": "llm-fundamentals/tasks/00183-tree-recall.md",
+  "plan_sha256": "830aee0e5248dac5da41fe792227a7b87e27a5f0cae6b316da7022d261786a0f",
+  "setup": "Repeat F158 on the F157 Dense and F161 Tree checkpoints with full 8192-byte capacity. Score complete changed names and erase remote entries.",
+  "claim": "Does the original 8K Tree remember a changed name?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "identity",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Verified checkpoints and source."
+    },
+    {
+      "metric": "errors",
+      "group": "rows",
+      "op": "==",
+      "limit": 0,
+      "min_count": 544,
+      "reason": "F158 paired fixtures and independent expansion."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "oracle",
+      "op": "==",
+      "limit": 0,
+      "min_count": 544,
+      "reason": "Known scores and swapped labels."
+    },
+    {
+      "metric": "min",
+      "group": "near",
+      "op": ">=",
+      "limit": 0.75,
+      "min_count": 4,
+      "reason": "Check the reader on the near pilot."
+    },
+    {
+      "metric": "min",
+      "group": "medium",
+      "op": ">=",
+      "limit": 80,
+      "min_count": 2,
+      "reason": "Full readers must use the paired first name."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "max",
+      "group": "causal",
+      "op": "<=",
+      "limit": 1e-05,
+      "min_count": 4,
+      "reason": "Target and padding must never change predictions."
+    },
+    {
+      "metric": "max",
+      "group": "scores",
+      "op": "<=",
+      "limit": 1e-06,
+      "min_count": 4,
+      "reason": "Independent log probabilities."
+    }
+  ]
+}

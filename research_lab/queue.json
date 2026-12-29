@@ -1,5 +1,20 @@
 [
   {
+    "id": "tree-recall",
+    "track": "integration",
+    "title": "Does the original 8K Tree remember a changed name?",
+    "hypothesis": "will test 8K models on both possible names at the next mention.",
+    "test": "Repeat F158 on the F157 Dense and F161 Tree checkpoints with full 8192-byte capacity. Score complete changed names and erase remote entries.",
+    "prerequisite": "Qualify direct reading, exact F158 inputs, all four near pilots, full reader medium recall and causal scoring.",
+    "stop": "Stop at failed admission, nonfinite scores or 15 minutes per command.",
+    "cost": "Four frozen checkpoints and two erasures.",
+    "evidence": [
+      "F158",
+      "F161",
+      "F157"
+    ]
+  },
+  {
     "id": "compact-clock",
     "track": "integration",
     "title": "Can compact Dense beat Cycle in the same training time?",
@@ -12,22 +27,6 @@
       "F173",
       "F167",
       "F172"
-    ]
-  },
-  {
-    "id": "tree-recall",
-    "track": "main",
-    "title": "Does the 8k Tree use a changed name in a real story?",
-    "hypothesis": "Next-byte quality can improve with little distant recall. Check the two 8k starts before changing the memory.",
-    "test": "Freeze F161 Tree and F157 Dense. Reuse the F158 paired prefixes, score both complete name variants at the native 8k capacity and include erasure. Use 256–511 bytes as the primary gap and show the 640+ results separately.",
-    "prerequisite": "Validate F151 hooks, causal padding, candidate score direction and recovered final weights. Require nearby positive controls and a competent full reader on the primary group. Fix thresholds before scoring.",
-    "stop": "Stop if edits leak the answer or the full reader fails its primary control. Distinguish prefix length from actual distance. Repeated open stories cannot validate general recall.",
-    "cost": "Frozen predictions on the existing open pairs",
-    "evidence": [
-      "F161",
-      "F158",
-      "F157",
-      "F162"
     ]
   },
   {

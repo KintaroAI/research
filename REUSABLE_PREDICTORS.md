@@ -12,6 +12,10 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+**[Five priorities](TREE_RESEARCH.md) active through 00:47 UTC.** Start with
+[F195](llm-fundamentals/tasks/00183-tree-recall.md) on paired recall.
+Keep F194 diagnosis alongside learned memory. Previous handoff below.
+
 **December 29 · Two-hour context study complete.** [Interactive guide](/home/user/data/research/2026-12-29-search/index.html)
 · [Methods](LONG_CONTEXT.md) · [Offline replay](ATTENTION_REPLAY.md)
 · [Budget](ATTENTION_BUDGETS.md) · [Memory as language](LEARNED_SUMMARIES.md).
