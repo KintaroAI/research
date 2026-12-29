@@ -255,3 +255,12 @@ with eight old K/V averages weighted by their group sizes. This
 missed the 90% threshold on one start. Giving each average only
 one vote restored under 4%. Weighted zeros made both starts worse.
 Medium recall reached 95 and 99 pairs, far recall just one each.
+
+### Spend more resolution near the present
+
+[F220](llm-fundamentals/00220-fold-votes/README.md) used 32
+count-weighted groups per doubling band outside a local window.
+At equal slots this saved 0.01031 and 0.00878 bits per byte over
+uniform resolution. Reading an 8K prompt was 2.24× as fast as
+Dense. Even 64 groups per band missed the 0.05-bit margin on one
+start. Long-gap recall and memory use remain concerns.

@@ -13,14 +13,14 @@ do this without task names, announced switches or a human specifying how to divi
 ## Where to resume
 
 **December 29 · [Five-priority study](TREE_RESEARCH.md) through 00:47 UTC.**
-[F218](llm-fundamentals/00218-summary-detail/README.md) · Decoding the eight children to pick four states raised strict recall from 16 to 26. A raw scan also got 26. Knowing the address gave 92.
+[F220](llm-fundamentals/00220-fold-votes/README.md) · Fold32 improved by 0.01031 and 0.00878 bits per byte versus uniform means at identical slots. It read prompts at 2.24× Dense speed and missed the quality target.
 
-Check native Key with exact attention on request in F219, age-based averages in F220 and position vectors alone in F221. Continue F202 and start F214 after the 4090 is free.
+Verify F219 requested reads on native Key. Continue F202 and F214. Separate position from preceding history in F221.
 
 Open work, including checks in progress
 
 [F202](llm-fundamentals/00202-branch-long/README.md) · [F214](llm-fundamentals/00214-bridge-long/README.md) · [F219](llm-fundamentals/00219-native-retry/README.md)
-[F220](llm-fundamentals/00220-fold-votes/README.md) · [F221](llm-fundamentals/00221-name-place/README.md)
+[F221](llm-fundamentals/00221-name-place/README.md)
 
 [Earlier search guide](/home/user/data/research/2026-12-29-search/index.html) · [Learned summaries](LEARNED_SUMMARIES.md)
 · [Budgeted attention](ATTENTION_BUDGETS.md) · [Replay](ATTENTION_REPLAY.md)

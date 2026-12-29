@@ -1781,7 +1781,11 @@ work and retained index.
 
 [F219] will test requested raw attention on a reader trained with hierarchical key selection.
 
-[F220] will test the value of finer recent detail at fixed slots and check ordinary loss, paired recall and wall time separately.
+[F220] **Allocate by distance before searching.** Split older positions into
+doubling age bands, keeping 32 means per band with counts. This
+improved both starts versus uniform resolution and ran at 2.24×
+Dense prompt throughput. Fold64 recovered only 10 and 18 far pairs.
+All widths missed the joint quality test.
 
 [F221] will separate changing the sinusoidal positions from supplying earlier stories at the same gap.
 

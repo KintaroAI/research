@@ -1817,3 +1817,8 @@ found a strong apparent Local rescue near the opening disappeared after adding a
 ## Count what a late read consumes
 
 **29 December 2026.** [V489](visual-motor-agent/00489-cursor-index/README.md) recovered both flash and action exactly. Count metadata and lookup bytes separately. A lower average lookup cost can come from avoiding a few expensive reads.
+
+## Use count-weighted age bands as a fast frozen control
+
+**29 December 2026.** [F220](llm-fundamentals/00220-fold-votes/README.md)
+favored the nearer blocks over uniform resolution. Measure real wall time and exact recall separately. This evidence uses whole 8K prompts on frozen F157 weights.

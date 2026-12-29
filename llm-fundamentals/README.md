@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-29)** · 222 experiments listed. [F00218](00218-summary-detail/README.md). Smaller messages improved address choice but missed most useful entries.
+**State (2026-12-29)** · 222 experiments listed. [F00220](00220-fold-votes/README.md). Finer recent detail improved prediction at matched slots.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -392,7 +392,7 @@ pip install torch numpy
 | [00217-prompt-shift](./00217-prompt-shift/) | Failed after the shift | With the same gaps after 6,144 extra bytes, Local Ask fell from 97 and 99 medium pairs to 11 and 23. Search alone kept 119 and 118. |
 | [00218-summary-detail](./00218-summary-detail/) | Useful index, weak retrieval | Decoding the eight children to pick four states raised strict recall from 16 to 26. A raw scan also got 26. Knowing the address gave 92. |
 | [00219-native-retry](./00219-native-retry/) | Planned | Can a native Key reader use four requested exact reads? |
-| [00220-fold-votes](./00220-fold-votes/) | Planned | Can age alone allocate enough detail? |
+| [00220-fold-votes](./00220-fold-votes/) | Placement passed, quality missed | Fold32 improved by 0.01031 and 0.00878 bits per byte versus uniform means at identical slots. It read prompts at 2.24× Dense speed and missed the quality target. |
 | [00221-name-place](./00221-name-place/) | Planned | Do positions or preceding stories change recall? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
