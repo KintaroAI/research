@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-29)** · 158 experiments listed. [F00152](00152-story-name/README.md). F152 stopped before scoring. F154 Dense was unstable. All 544 paired-name inputs were reconstructed independently.
+**State (2026-12-29)** · 159 experiments listed. [F00152](00152-story-name/README.md). F152 stopped before scoring. F154 Dense was unstable. All 544 paired-name inputs were reconstructed independently.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -330,6 +330,7 @@ pip install torch numpy
 | [00155-cue-order](./00155-cue-order/) | Negative | Descending practice passed on 4/4 before singletons, alternating on 1/4 and reversed on 0/4. No ten-point lead over both alternatives on every start. All 12 perfect after 480 common updates. |
 | [00156-story-normalized](./00156-story-normalized/) | Planned | If F154 fails, test F151 normalization at 0.0003 through 100k updates. |
 | [00157-story-normalized-long](./00157-story-normalized-long/) | Running | Train with normalized queries and keys on two 8,192-byte rows and measure quality and speed. |
+| [00158-normalized-name](./00158-normalized-name/) | Planned | Test paired name changes with the verified F156 readers, conditional on stability. |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 

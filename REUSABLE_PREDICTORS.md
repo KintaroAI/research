@@ -35,6 +35,9 @@ If healthy run Exact, Tree, Local and Small in pairs. If unstable test
 the F151 normalization at 0.0003 before judging quality. [F152](llm-fundamentals/00152-story-name/README.md)
 verified the inputs. Dense failed the F154 prerequisite at 30k so
 F152 stopped before the pilot.
+[F158](llm-fundamentals/tasks/00146-normalized-name.md) will test the
+same name changes only after two healthy F156 starts and independent
+verification of all included fits.
 [F147](llm-fundamentals/00147-typed-cue/README.md) got 60.5% and
 100% with 16 repeats. The first Dense replication missed single digits.
 [F150](llm-fundamentals/00150-thin-cue/README.md) got 1,536/1,536 with

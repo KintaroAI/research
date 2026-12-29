@@ -1,5 +1,20 @@
 [
   {
+    "id": "normalized-name",
+    "track": "main",
+    "title": "Does a story name influence the next mention under normalized attention?",
+    "hypothesis": "Distant name changes transfer through pooled history beyond the local window.",
+    "test": "Reapply the F152 paired probe, reader checks, near calibration and remote erasure with all verified stable F156 pairs.",
+    "prerequisite": "Both normalized F156 starts qualified on both readers. Full CPU intervention audit and passing near trials.",
+    "stop": "Stop before scoring on any unstable primary or failed pilot. Require effects beyond fixed name priors.",
+    "cost": "CPU and 4090 after F156, 512 held stories and 32 pilot stories",
+    "evidence": [
+      "F152",
+      "F156",
+      "F155"
+    ]
+  },
+  {
     "id": "selector-online",
     "track": "integration",
     "title": "Can a frozen visual reader be remapped from one answer at a time?",
