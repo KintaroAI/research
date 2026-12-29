@@ -12,21 +12,28 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-**Active through 14:22 UTC on December 29.** [F171](llm-fundamentals/00171-channel-latency/README.md)
-verified 2.76× faster cached inference for Cycle over Dense at 2,048.
-Compact Dense 512 was faster still. [F172](llm-fundamentals/tasks/00160-channel-neighbors.md)
-checks Dense 768 and Cycle256 at similar loss on both starts.
-See `./lab status channels172` and `/tmp/channel-487MSp7d/172`.
+**December 29 channel study finished.** [F172](llm-fundamentals/00172-channel-neighbors/README.md)
+found Dense 768 beat Cycle256 at similar quality in training and
+all 16 cached rounds. [F171](llm-fundamentals/00171-channel-latency/README.md)
+found Cycle was faster at equal width. All eight studies kept ordinary
+causal attention. [Interactive comparison](/home/user/data/research/2026-12-29-channels/index.html) ·
+[Offline ZIP](/home/user/data/research/2026-12-29-channels.zip). No runs pending.
 
-[F169](llm-fundamentals/00169-channel-groups/README.md) supports testing Cycle256.
-[F170](llm-fundamentals/00170-channel-transfer/README.md) found a pair that changed
-the odds without changing the answer. [Channel comparisons](/home/user/data/research/2026-12-29-channels/index.html).
+**[Next channel test](llm-fundamentals/00172-channel-neighbors/guide.md#a-small-follow-up).** Hold attention and residual width at 768.
+Change just the two feedforward maps. Use explicit pairings for
+six bundles of 128. Include
+unchanged and parameter-matched narrower Dense. [F169](llm-fundamentals/00169-channel-groups/README.md)
+favored larger local groups over more stages at equal parameters,
+but the schedule winner flipped at 1,024. Cross seeds and data order.
+[F170](llm-fundamentals/00170-channel-transfer/README.md) found earlier spelling can
+shift the odds without winning. Check held-out name completion as
+well as byte loss. No new study is scheduled.
 
 [December 28 interactive guide](/home/user/data/research/2026-12-28/morning.html) · [All 90 reports, plans and demos](/home/user/data/research/2026-12-28/reports.html) · [Offline ZIP](/home/user/data/research/2026-12-28.zip)
 
 [December 29 results and curves](/home/user/data/research/2026-12-29/index.html) · [Offline ZIP](/home/user/data/research/2026-12-29.zip) · [All 96 story continuations](/home/user/data/research/llm-fundamentals/exp_00161/001_stories/tree.html)
 
-**December 29 batch finished.** [F161](llm-fundamentals/00161-tree-long/README.md)
+**Earlier December 29 context study.** [F161](llm-fundamentals/00161-tree-long/README.md)
 trained two 3.22M-parameter Tree models for 100k updates at 8,192 bytes.
 Full projections and pooled history beat Dense by 0.05717 and 0.05059
 bits/byte. [F159](llm-fundamentals/00159-normalized-cost/README.md) found
@@ -36,7 +43,7 @@ for speed because the long fits used different GPUs. Keep
 and the [F157 readout audit](llm-fundamentals/00157-story-normalized-long/README.md).
 The plain F153 comparison was deferred. No jobs remain in this batch.
 
-**Next, measure memory separately.** Run `./lab queue tree-recall`.
+**To resume the context study, measure memory separately.** Run `./lab queue tree-recall`.
 Compare the frozen F161 Tree and F157 Dense starts with the exact
 [F158](llm-fundamentals/00158-normalized-name/README.md) name changes
 at native 8k capacity. Requalify the full reader at 256–511 bytes

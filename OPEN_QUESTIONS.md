@@ -831,3 +831,12 @@ found faster decode for Dense 512 than Cycle, but that Dense
 reader predicted less accurately than Cycle256. Time Cycle256
 against Dense 768, which had slightly lower loss with a similar
 parameter budget.
+
+## Can a narrow residual stream still benefit from crossed feedforward maps?
+
+**29 December 2026.** [F172](llm-fundamentals/00172-channel-neighbors/README.md)
+showed that carrying a wide stream costs time and KV memory.
+Try keeping ordinary attention at width 768 and change only the
+two feedforward products. Compare against unchanged Dense 768
+and a further narrowed parameter control. Recheck name pairs
+and cached latency before expanding training.

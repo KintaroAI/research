@@ -174,6 +174,42 @@ def joined_results(roots):
       </section>"""
 
 
+def compact_comparison(roots):
+    """Use the timing study with both starts for this matched-quality comparison."""
+    if 172 not in roots or not (roots[172]/'verified.json').is_file():
+        return ''
+    v = read(roots[172]/'verified.json')
+    hashes = read(roots[172]/'setup.json')['checkpoints']
+    rows = []
+    for run, arm, label, title in (
+        (167, 'Dense512', 'Dense512', 'Dense 512'),
+        (167, 'Dense768', 'Dense768', 'Dense 768'),
+        (167, 'Dense1024', 'Dense1024', 'Dense 1,024'),
+        (169, 'Cycle256', 'Cycle256x2048', 'Cycle256 at 2,048'),
+    ):
+        training = read(roots[run]/'verified.json')['widths']['2048']
+        assert training['device'] == v['device']
+        fits = [training['fits'][f'{arm}-{seed}'] for seed in SEEDS]
+        assert [f['checkpoint'] for f in fits] == [hashes[f'{label}-{s}'] for s in SEEDS]
+        gap = statistics.mean(f['report']['bpb'] for f in fits)
+        elapsed = statistics.mean(f['seconds'] for f in fits)
+        times = [v['times'][f'{label}-{s}'] for s in SEEDS]
+        prefix, step = [statistics.mean(t[op] for t in times) for op in ('prefill','decode')]
+        rows.append(f'<tr><th>{title}</th><td>{fits[0]["parameters"]/1e6:.2f}M</td>'
+                    f'<td>{gap:.4f}</td><td>{elapsed:.1f}</td>'
+                    f'<td>{prefix:.3f}</td><td>{step:.3f}</td></tr>')
+    return f"""<section id="compact"><div class="label">RTX 4090 · Two-start means · F167, F169, F172</div>
+    <h2>What if we simply narrow the model?</h2>
+    <p>Compare Dense 768 with Cycle256 at similar prediction quality.
+    Training used the same bytes in the same order within each start.
+    Inference reads 511 bytes, then processes one more byte with the previous keys and values saved.</p>
+    <div class="scroll"><table><thead><tr><th>Model</th><th>Weights</th><th>Bits/byte</th>
+    <th>Train s</th><th>Prefix ms</th><th>Cached ms</th></tr></thead>
+    <tbody>{''.join(rows)}</tbody></table></div>
+    <p><small>Cycle256 changes partners at every projection in groups of 256 channels.
+    Dense mixes all channels. Timings exclude sampling and transfers.</small></p></section>"""
+
+
 def landing(out, roots, final):
     stamp = datetime.datetime.now(datetime.timezone.utc).strftime('%d %b %Y · %H:%M UTC')
     cards = []
@@ -214,7 +250,7 @@ def landing(out, roots, final):
             body = '<div class="label">Verified · Cycle 2,048 · Both versions correct</div>'+'<br>'.join(rows)
         cards.append(f'<section><h2><small>F{run}</small> {section}</h2><p>{caption}</p>{body}</section>')
     summary = 'Final comparisons' if final else 'In progress · Reload for the latest results'
-    sections = joined_results(roots)+scatter(roots)+''.join(cards)
+    sections = compact_comparison(roots)+scatter(roots)+joined_results(roots)+''.join(cards)
     text = PAGE.replace('STAMP', stamp).replace('STATE', summary).replace('SECTIONS', sections)
     out.parent.mkdir(exist_ok=True, parents=True)
     tmp = out.with_suffix('.partial')

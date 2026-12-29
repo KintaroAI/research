@@ -1569,7 +1569,12 @@ Dense 2,048. Dense 512 took 0.201 ms and only 4 MiB of KV against
 prefix survives, erase old values and compare to ordinary logits.
 A single cached query must see the whole prefix. [Inspect all seven rounds](/home/user/data/research/llm-fundamentals/exp_00171/001_latency/comparison.html).
 
-[F172] will test cached inference for Cycle256 against Dense 768 at similar quality.
+[F172] **Let the dense baseline change width.** On a 4090 at
+512 bytes, compact Dense 768 trained in 135s versus 226–227s for
+Cycle256 at 2,048. Dense also processed one cached byte in
+0.236–0.237 ms versus 0.273–0.274 ms and slightly improved loss.
+Cycle256 used 9.8% fewer weights. Keep this baseline when
+testing any faster packing or mixed channel maps. [Compare the eight studies](/home/user/data/research/2026-12-29-channels/index.html).
 
 [F145] **separate finding a digit from choosing by order.** When two
 remote digits differed, Dense chose the first 582 times and the second

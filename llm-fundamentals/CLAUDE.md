@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-29) · F00171 · Cycle 2,048 decoded 2.76 times faster than same-width Dense. Dense 512 took 0.201 ms and a quarter of the cache. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-29) · F00172 · Dense 768 beat Cycle256 at similar loss in all 16 cached rounds and trained faster. Crossing still beat fixed groups. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 
@@ -108,6 +108,10 @@ unseen spellings. Exclude both training streams and resample by pair identity.
 
 [F171](00171-channel-latency/README.md) times prefill separately from a single cached step. Use the
 original 4090, explicit prefix and final slot, and the F170 reader hashes.
+
+[F172](00172-channel-neighbors/README.md) requires the F171 cache and both starts. Compare against Dense 768
+when judging Cycle256 at 2,048. Measure full prefill and one cached step separately.
+[Eight-study offline guide](/home/user/data/research/2026-12-29-channels/index.html).
 
 ## Build & Test Commands
 

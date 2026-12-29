@@ -1553,3 +1553,12 @@ new prefixes and spellings before generalizing the rankings.
 found a 2.76× cached speedup at fixed width, different from
 the 3.89× training ratio. Keep the fixed-size cache check alongside
 a narrower baseline. Remeasure for another batch or prefix size.
+
+## Keep compact Dense as the default for short TinyStories training
+
+**29 December 2026.** [F172](llm-fundamentals/00172-channel-neighbors/README.md)
+found that Dense 768 trained in about 135 seconds, compared
+with 226–227 for Cycle256, and won all 16 paired cached timings.
+The grouped reader used fewer weights. Revisit the default if a
+new layout beats the smaller reader at similar loss and passes
+the name interventions or solves a demonstrated memory constraint.

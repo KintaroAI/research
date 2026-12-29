@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-29)** · 173 experiments listed. [F00171](00171-channel-latency/README.md). Cycle 2,048 decoded 2.76 times faster than same-width Dense. Dense 512 took 0.201 ms and a quarter of the cache.
+**State (2026-12-29)** · 173 experiments listed. [F00172](00172-channel-neighbors/README.md). Dense 768 beat Cycle256 at similar loss in all 16 cached rounds and trained faster. Crossing still beat fixed groups.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -344,7 +344,7 @@ pip install torch numpy
 | [00169-channel-groups](./00169-channel-groups/) | Inconclusive | Wider local groups recovered 71% then 19% of the Dense gap at 1,024. At 2,048 they recovered 62–64%. Compact Dense 768 still led. |
 | [00170-channel-transfer](./00170-channel-transfer/) | Inconclusive | Cycle tracked 205 and 196 of 225 invented pairs. Compact Dense 512 got 216 and 221. The ten-point transfer criterion was inconclusive. |
 | [00171-channel-latency](./00171-channel-latency/) | Positive at fixed width | Cycle 2,048 processed byte 512 in 0.239 ms versus 0.660 for same-width Dense. Dense 512 took 0.201 ms and a quarter of the cache. |
-| [00172-channel-neighbors](./00172-channel-neighbors/) | Planned | Is Cycle256 faster than a similar-quality Dense model? |
+| [00172-channel-neighbors](./00172-channel-neighbors/) | Negative | Dense 768 beat Cycle256 on all 16 cached rounds and training time with slightly lower loss. Cycle256 had 9.8% fewer weights. |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 
