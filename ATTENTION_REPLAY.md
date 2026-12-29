@@ -139,3 +139,43 @@ The archive contains NumPy arrays and a hash manifest. The main
 [replay module](llm-fundamentals/dev/attention_replay.py) is self-contained.
 For a fast loop copy the pack to local storage once. Do not overwrite
 the original captures when experimenting.
+
+## Increase a query's budget
+
+[Explore one query interactively](/home/user/data/research/llm-fundamentals/exp_00182/001_budget/comparison.html)
+or reuse the [F182 selector](llm-fundamentals/dev/attention_progressive.py)
+with `--plugin llm-fundamentals/dev/attention_progressive.py --beam 16`.
+The selector treats the last argument as a total number of remote
+leaves. It keeps a queue for the current query and retains all old
+details. This example uses one saved head, with the repository root
+as the working directory.
+
+```python
+from pathlib import Path
+import sys
+import numpy as np
+sys.path.insert(0, 'llm-fundamentals/dev')
+from attention_replay import load_head, Prefix, Memory, attend, dense
+from attention_progressive import Search
+
+pack = Path.home() / 'data/research/llm-fundamentals/exp_00178/001_replay/pack'
+z, _ = load_head(pack, 'report-1461', layer=2, head=1)
+t = 8191
+q = z[t, 0].astype(float)
+index = Prefix(len(z), q.size)
+index.extend(z[:t+1, 1:])
+search = Search(q, Memory(index))
+for n in [0, 4, 16, 64, search.limit]:
+    search.refine(n)
+    y, x, widths, weights, exact, summaries = attend(q, search.mem, search.cells(), n)
+    print(n, 'leaves', exact, 'exact older bytes', summaries, 'summaries')
+# Full reference for verification only
+_, target = dense(q, z[:t+1, 1:].astype(float))
+np.testing.assert_allclose(y, target, atol=1e-12, rtol=0)
+```
+
+At full budget the order of summation can differ. On this fixed
+history the output agreed to floating point precision. A larger
+budget cannot recover data discarded from the index, undo errors
+from earlier layers, or ensure a better answer on every intermediate
+step. See the [results](llm-fundamentals/00182-attention-budget/README.md).

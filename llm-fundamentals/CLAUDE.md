@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-29) · F00181 · Tree32 saved 4.24% at 32K, missed quality at 8K. Measure progressive attention budgets. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-29) · F00182 · Progressive search recovered full attention at 248 leaves. Test read allocation at fixed cost. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 
@@ -143,6 +143,9 @@ Check both recency and unshared search under the same summary budget.
 
 [F181](00181-search-speed/README.md) compares warmed CUDA graphs with changing resident inputs. Record
 paired medians, separate memory measures and quality at a supported length.
+
+[F182](00182-attention-budget/README.md) lets a single attention query expand its search. Keep the details
+until the last possible expansion. Include a control with permuted addresses.
 
 ## Build & Test Commands
 

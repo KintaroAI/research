@@ -1632,8 +1632,6 @@ Full even after a 16-fold improvement over the unshared reader.
 1.97 times Full at 8K and added 0.067 bits/byte. Time32 missed
 both gates. Check memory and cached decoding separately.
 
-[F182] will compare nested read budgets up to exact recovery with fixed and shuffled controls.
-
 [F145] **separate finding a digit from choosing by order.** When two
 remote digits differed, Dense chose the first 582 times and the second
 583 times in 1,344 conflicts. Both Dense pilots missed the 90% gate.
@@ -1678,6 +1676,13 @@ one search per 32 bytes retained over half the value improvement over
 recency with only 1.44 index probes per byte against 46. Peak block
 hits fell from 73–77% to 58–60%. A 128-byte tile failed. These are
 fixed full histories, with no measured model speedup yet.
+
+[F182] **Resume a single search at increasing budgets.** Replacing a
+summary by its children preserves a complete partition. In two
+recorded 8K histories, 64 of 248 remote leaves brought output
+error below 10% and full expansion matched dense. Individual reads
+could get worse. At 16 leaves selection beat a permutation by
+only 5.5–6.9%. [Run the example](ATTENTION_REPLAY.md#increase-a-querys-budget).
 
 ### Local token mixing
 

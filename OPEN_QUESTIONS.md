@@ -909,3 +909,10 @@ Check the dense endpoint, equal-cost controls and actual timing.
 observed a speed cost for richer summaries. Try progressive
 opening on saved attention inputs, test exact reconstruction and
 base the next budget decision only on information already read.
+
+## Which heads benefit most from more reads on this query?
+
+**29 December 2026.** [F182](llm-fundamentals/00182-attention-budget/README.md)
+reduced average error with each budget increase, but individual
+queries could regress. Compare online signals with a constant split
+and the best fixed allocation on a separate passage.

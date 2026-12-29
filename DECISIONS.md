@@ -1633,3 +1633,10 @@ relative to the per-byte prototype. Full remained faster at 8K.
 found a narrow speed crossover at 32K. Quality was measured at
 8K and missed the target. Require a joint comparison at a supported
 length before replacing the reader.
+
+## Keep expansion possible when budgeting attention
+
+**29 December 2026.** [F182](llm-fundamentals/00182-attention-budget/README.md)
+recovered dense attention by keeping all underlying keys and
+values. Replacing leaves permanently requires a separate storage
+test, especially for [rare visual changes](LONG_CONTEXT.md#still-scenes-and-rare-changes).

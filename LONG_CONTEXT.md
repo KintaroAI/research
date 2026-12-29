@@ -169,6 +169,10 @@ resembles the event. This remains a proposal for video.
 * [F181](llm-fundamentals/00181-search-speed/README.md) captured
   BF16 prompts. Tree32 saved 4.24% at 32K and cost 0.067 more
   bits/byte at 8K. No method qualified on both.
+* [F182](llm-fundamentals/00182-attention-budget/README.md) built
+  [progressive search](ATTENTION_REPLAY.md#increase-a-querys-budget).
+  All leaves reproduced dense. At 16 leaves the gain over shuffled
+  addresses was below target. [Try different budgets](/home/user/data/research/llm-fundamentals/exp_00182/001_budget/comparison.html).
 
 ## Evaluation checklist
 

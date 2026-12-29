@@ -12,19 +12,15 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-**[F182](llm-fundamentals/tasks/00170-attention-budget.md) planned.** Increase the
-number of reads in one query through exact recovery. Check individual regressions.
+**December 29 · [F182](llm-fundamentals/00182-attention-budget/README.md) complete.**
+[Explore read budgets](/home/user/data/research/llm-fundamentals/exp_00182/001_budget/comparison.html).
+Full expansion recovered exact reads. At 64 of 248 leaves error
+was below 10%. Selection missed its gain versus permuted branches.
+[Replay](ATTENTION_REPLAY.md) · [Timing](llm-fundamentals/00181-search-speed/README.md) · [Catalog](LONG_CONTEXT.md).
 
-**December 29 · [F181](llm-fundamentals/00181-search-speed/README.md) complete.**
-Tree32 saved 4.24% in 32K BF16 prompt time. No searched reader
-passed both speed and loss. [F180](llm-fundamentals/00180-search-tiled/README.md)
-found mixed gains over recency. [Offline replay](ATTENTION_REPLAY.md) ·
-[Catalog and white-ceiling proposal](LONG_CONTEXT.md).
-
-**Next through 19:08 UTC.** Vary the budget on one search tree
-all the way to exact recovery. Check adaptive choices, then test
-whether distant details affect actual answers. Keep F173 compact
-timing separate.
+**Next through 19:08 UTC.** Test allocating additional reads
+using the current query. Then check whether sparse search locates
+a necessary remote detail. Keep F173 compact timing separate.
 
 [December 28 interactive guide](/home/user/data/research/2026-12-28/morning.html) · [All 90 reports, plans and demos](/home/user/data/research/2026-12-28/reports.html) · [Offline ZIP](/home/user/data/research/2026-12-28.zip)
 

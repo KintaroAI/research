@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-29)** · 183 experiments listed. [F00181](00181-search-speed/README.md). Tree32 saved 4.24% at 32K, missed quality at 8K. Measure progressive attention budgets.
+**State (2026-12-29)** · 183 experiments listed. [F00182](00182-attention-budget/README.md). Progressive search recovered full attention at 248 leaves. Test read allocation at fixed cost.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -354,7 +354,7 @@ pip install torch numpy
 | [00179-attention-sharing](./00179-attention-sharing/) | Passed | One search per 32 bytes kept over half the benefit of fresh routes in offline replay. Sharing for 128 failed. Each byte still computed its own scores. |
 | [00180-search-tiled](./00180-search-tiled/) | Inconclusive | Sharing 32-byte searches in all four layers retained the loss budget with eight summaries. Ranking beat recency on only one start. |
 | [00181-search-speed](./00181-search-speed/) | Inconclusive | Tree32 saved 4.24% prompt time at 32K on a 4090. It missed the 8K loss target and needed more memory. |
-| [00182-attention-budget](./00182-attention-budget/) | Planned | Can progressive reads reach exact attention on the same query? |
+| [00182-attention-budget](./00182-attention-budget/) | Negative | Progressive reads recover full attention exactly. Error fell under 10% by 64/248 leaves, but selecting finer addresses missed the planned advantage at 16. |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 
