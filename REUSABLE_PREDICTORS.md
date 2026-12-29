@@ -53,7 +53,9 @@ fits by 11:40 UTC. F153 is deferred. [F156](llm-fundamentals/tasks/00144-story-n
 for two 2,048-byte normalized starts. Check `./lab status norm156`
 and `/tmp/loglm-4aJuAh/156/main.log`. If healthy, schedule Exact,
 Tree, Local and Small in order in full pairs fitting with 10%
-reserve before 11:18 UTC. Keep the closed exam sealed.
+reserve before 11:18 UTC. After F158, benchmark normalized update
+cost in [F159](llm-fundamentals/tasks/00147-normalized-cost.md)
+if 10 minutes and the publication reserve remain. Keep the closed exam sealed.
 
 **Image result.** [C116](column/00116-recursive-reuse/README.md)
 combined two frozen visual comparisons. Both starts solved all held

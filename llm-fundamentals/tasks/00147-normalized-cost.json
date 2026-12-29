@@ -1,0 +1,125 @@
+{
+  "id": "normalized-cost",
+  "plan": "llm-fundamentals/tasks/00147-normalized-cost.md",
+  "plan_sha256": "981dfec97efaacb707a0686f2df38994cbf9f69c7c96162b75de6d9d80e7aad4",
+  "setup": "F156 normalized graph update on RTX 4090, four readers at four shapes and eight changing inputs per path.",
+  "claim": "Does replay execute the intended changing normalized training update for every reader and shape?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "initialization and wiring",
+      "op": "==",
+      "limit": 0,
+      "min_count": 16,
+      "reason": "Use the correct F156 weights, channel groups, order, history and hooks."
+    },
+    {
+      "metric": "errors",
+      "group": "schedule",
+      "op": "==",
+      "limit": 0,
+      "min_count": 100000,
+      "reason": "Recompute the entire F156 schedule."
+    },
+    {
+      "metric": "errors",
+      "group": "batch or rate",
+      "op": "==",
+      "limit": 0,
+      "min_count": 128,
+      "reason": "Every update must receive its intended bytes and rate."
+    }
+  ],
+  "control": [
+    {
+      "metric": "missed",
+      "group": "stale batch",
+      "op": "==",
+      "limit": 0,
+      "min_count": 112,
+      "reason": "A repeated first batch must be detected."
+    },
+    {
+      "metric": "missed",
+      "group": "stale rate",
+      "op": "==",
+      "limit": 0,
+      "min_count": 112,
+      "reason": "A repeated first rate must be detected."
+    },
+    {
+      "metric": "ineffective",
+      "group": "plain logits",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "A disabled intervention must move logits by more than .001."
+    },
+    {
+      "metric": "errors",
+      "group": "weight changes",
+      "op": "==",
+      "limit": 0,
+      "min_count": 16,
+      "reason": "Both modes must change weights overall and preserve them at zero rate."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "error",
+      "group": "explicit FP64",
+      "op": "<",
+      "limit": 1e-07,
+      "min_count": 4,
+      "reason": "Compare to independent normalized softmax on 512 bytes."
+    },
+    {
+      "metric": "errors",
+      "group": "BF16 projections",
+      "op": "==",
+      "limit": 0,
+      "min_count": 64,
+      "reason": "Require exact F151 scaling and unchanged values in every layer."
+    },
+    {
+      "metric": "bound",
+      "group": "attention scores",
+      "op": "<=",
+      "limit": 8.2,
+      "min_count": 64,
+      "reason": "Include pooled keys for Cross and Tree."
+    },
+    {
+      "metric": "error",
+      "group": "prefix",
+      "op": "<=",
+      "limit": 1e-05,
+      "min_count": 48,
+      "reason": "Suffix edits must leave preceding scores intact."
+    },
+    {
+      "metric": "errors",
+      "group": "optimizer",
+      "op": "==",
+      "limit": 0,
+      "min_count": 128,
+      "reason": "Reset state and advance every parameter once per update."
+    },
+    {
+      "metric": "loss gap",
+      "group": "graph and eager",
+      "op": "<=",
+      "limit": 0.01,
+      "min_count": 128,
+      "reason": "Require finite pre-update loss and norm and F144 loss agreement."
+    },
+    {
+      "metric": "relative",
+      "group": "displacement",
+      "op": "<=",
+      "limit": 0.02,
+      "min_count": 16,
+      "reason": "Bound graph disagreement by eager displacement."
+    }
+  ]
+}
