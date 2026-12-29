@@ -1364,7 +1364,13 @@ four but disrupted the untouched addresses. A permutation of frozen
 outputs recovered all four after one complete 256-answer table.
 This used a known change time and one shared remapping.
 [Try the mappings](/home/user/data/research/column/exp_00119/001_selector_swap/comparison.html).
-[C120] will test remapping from one answer at a time with a hidden switch.
+[C120] supplied one correct answer per image pair. Filter the 24
+possible permutations after the first contradiction and wait until
+one remains. All 276 changes were identified after 2–11 answers,
+median four. Unaffected meanings stayed intact. While waiting, 173
+of 818 errors gave an answer that every remaining map ruled out.
+The rule assumes one change, noiseless feedback and reliable readers.
+[Inspect the surviving maps](/home/user/data/research/column/exp_00120/001_selector_online/comparison.html).
 
 [Back to the problem list](#find-a-tool)
 

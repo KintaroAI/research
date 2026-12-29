@@ -1410,3 +1410,11 @@ rescued Cross on one start but Dense failed earlier than in F149.
 Retain it as a learned example. For the direct comparison normalize
 queries and keys in both models. Keep the original F149 rate so
 the matched 2,048-byte comparison changes one mechanism.
+
+## Separate readiness to change a map from readiness to answer
+
+**29 December 2026.** [C120](column/00120-selector-online/README.md)
+recovered every hidden permutation after a median four answers.
+Guessing early disrupted untouched addresses. Even so, remaining
+permutations unanimously established a different answer in 90 of
+the 818 errors. Keep both costs visible and challenge noiselessness.

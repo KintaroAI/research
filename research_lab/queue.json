@@ -1,5 +1,19 @@
 [
   {
+    "id": "selector-noise",
+    "track": "integration",
+    "title": "Can a frozen visual reader adapt when individual answers can be wrong?",
+    "hypothesis": "Soft evidence retains the correct permutation under occasional wrong answers better than eliminating it permanently.",
+    "test": "Compare single-answer elimination against probabilistic updating under clean and corrupted answers, with stationary controls.",
+    "prerequisite": "Reconstruct the frozen visual forecasts, feedback timing, corruption law and clean answers independently.",
+    "stop": "Check false switches, retained symbols, relative answer error, delay and the cost of extra assumptions.",
+    "cost": "CPU, four visual addresses and 24 candidate meanings",
+    "evidence": [
+      "C120",
+      "C119"
+    ]
+  },
+  {
     "id": "normalized-name",
     "track": "main",
     "title": "Does a story name influence the next mention under normalized attention?",
@@ -12,20 +26,6 @@
       "F152",
       "F156",
       "F155"
-    ]
-  },
-  {
-    "id": "selector-online",
-    "track": "integration",
-    "title": "Can a frozen visual reader be remapped from one answer at a time?",
-    "hypothesis": "Evidence from individual answers can identify changed symbol meanings without an announced switch.",
-    "test": "Compare hidden switches, unchanged streams and a known switch control. Measure acquisition, evidence delay and preservation of untouched meanings.",
-    "prerequisite": "Reconstruct C119 readers and verify information availability in single labels.",
-    "stop": "Separate undetectable switches or ambiguous labels from avoidable errors. Do not assume a general unknown function.",
-    "cost": "CPU, four symbols with a common permutation",
-    "evidence": [
-      "C119",
-      "C118"
     ]
   },
   {

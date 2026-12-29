@@ -1,6 +1,6 @@
 # Column
 
-Latest check (2026-12-29) · c/00119 · Complete. Updating the fitted selector failed to learn exchanged symbol meanings at both rates. A permutation learned from the first complete table worked on all four starts.
+Latest check (2026-12-29) · c/00120 · Complete. One unannounced permutation was recoverable from 2–11 individual end answers. The readers were frozen and reliable.
 Self-organizing competitive categorization cell — a cortical minicolumn model.
 
 ## Repository Structure
@@ -59,6 +59,14 @@ to check acquisition separately from protection on every step.
 `Rekey` uses the fitted C118 warmup, a known switch time, 24
 permutations and all 256 answers for each question. Its results
 cover only this restricted task.
+[C120](00120-selector-online/README.md) removes the announcement
+and reveals one end answer per observation. Wait protects unchanged
+meanings by installing a new map only after unique identification.
+The old key can still predict an impossible answer while the map
+is ambiguous. Check every feasible switch date using only earlier
+feedback, including the possibility of a switch now until the
+first contradiction. The test assumes one shared permutation
+and noiseless feedback. Run `make test verify view` for the archive.
 
 ## Conventions
 

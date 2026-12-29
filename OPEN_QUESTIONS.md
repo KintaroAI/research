@@ -697,3 +697,10 @@ Apply this probe to healthy normalized readers with verified decoding.
 the stable grouped fit changed little after erasure. Does normalized
 attention improve the likelihood and use of earlier names? Check a full
 attention version with the same grouped projections to isolate the cause.
+
+## What if the contradiction came from an incorrect answer?
+
+**29 December 2026.** [C120](column/00120-selector-online/README.md)
+eliminated permutations permanently on one error. Does accumulating
+soft evidence preserve correct meanings when some answers are wrong?
+Separately, can an unresolved map supply a better immediate answer?

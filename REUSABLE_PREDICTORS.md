@@ -64,9 +64,10 @@ for 48 steps. All four finished perfectly but lost addresses for 7–12
 updates. [C118](column/00118-selector-rate/README.md) preserved all
 addresses at 0.0005 with nonzero updates throughout. [C119](column/00119-selector-swap/README.md)
 failed to adapt at both rates. A frozen reader with a new permutation
-worked on all four starts from one 256-label table. Test individual
-labels with a hidden switch in [C120](column/tasks/00111-selector-online.md).
-Check `./lab status online-c120`.
+worked on all four starts from one 256-label table. [C120](column/00120-selector-online/README.md)
+recovered all 276 hidden changes in 2–11 noiseless single answers.
+Waiting protected the addresses but gave 173 answers ruled out by
+all surviving maps. Next check `./lab queue selector-noise`.
 
 **Earlier access work.** [F142](llm-fundamentals/00142-reentry/README.md)
 passed both seeds on archived predictions with a 90/10 reentry.

@@ -1,6 +1,6 @@
 # column
 
-**Current · 2026-12-29** · [c/00119](00119-selector-swap/README.md) · Complete. Two symbols traded meanings. Neither selector rate learned both. Restart learned both by 480 updates. A permutation of frozen outputs solved it after one 256-label table.
+**Current · 2026-12-29** · [c/00120](00120-selector-online/README.md) · Complete. A frozen visual system recovered a hidden permutation after 2–11 single answers on all 276 changed histories. Waiting protected every unchanged symbol.
 Self-organizing competitive categorization cell — a cortical minicolumn model.
 
 ## What
@@ -362,7 +362,7 @@ Pure CPU, PyTorch. ~5,000 steps/s for instantaneous and streaming.
 | [00117](00117-release-selector/README.md) | Can the visual selector resume learning after 48 updates? | Complete · All four delayed runs finished perfect but lost routing on 7–12 intermediate updates. Immediate ended at 50% on one known and one fresh start. Freezing kept all addresses. |
 | [00118](00118-selector-rate/README.md) | Will a tenfold smaller selector step preserve the addresses? | Complete · At 0.0005 all four selectors moved every active step and kept every address. At 0.005 they reproduced 36 total steps with losses. Both rates finished perfect. |
 | [00119](00119-selector-swap/README.md) | Can a protected selector learn two changed symbol meanings? | Complete · Neither rate learned the swap on any start. Restart learned it on all four by 480 but disrupted unchanged addresses. Rekey recovered it after 256 answers while preserving both untouched addresses. |
-| [00120](00120-selector-online/README.md) | Can single answers expose a hidden change in visual symbols? | Planned · Detect changed meanings from final labels while protecting unaffected addresses. |
+| [00120](00120-selector-online/README.md) | Can single answers expose a hidden change in visual symbols? | Complete · Wait identified all 276 changes with no unaffected losses. It made 173 predictions excluded by every surviving map. Eager made fewer mistakes but disrupted unchanged symbols in 92/168 eligible histories. |
 
 ## Repository structure
 
