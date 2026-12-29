@@ -6,9 +6,11 @@ export OPENBLAS_NUM_THREADS := 1
 export OMP_NUM_THREADS := 2
 export MKL_NUM_THREADS := 2
 F154 ?= $(HOME)/data/research/llm-fundamentals/exp_00154/001_stories
-.PHONY: preflight run verify page
+.PHONY: preflight audit_pilot run verify page
 preflight:
 	$(PYTHON) -Bu ../dev/story_name.py setup "$(OUT)" "$(F154)"
+audit_pilot:
+	$(PYTHON) -Bu ../dev/check_story_name.py "$(OUT)" "$(F154)" --pilot
 run:
 	$(PYTHON) -Bu ../dev/story_name.py run "$(OUT)" "$(F154)"
 verify:
