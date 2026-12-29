@@ -21,3 +21,6 @@ test:
 	CUDA_VISIBLE_DEVICES="" $(PYTHON) -B ../dev/test_summary_history.py
 preflight run verify:
 	timeout 300 $(PYTHON) -Bu ../dev/summary_history.py $@ $(INPUTS)
+.PHONY: audit
+audit:
+	CUDA_VISIBLE_DEVICES="" $(PYTHON) -B ../dev/audit200.py "$(OUT)" "$(F158)"
