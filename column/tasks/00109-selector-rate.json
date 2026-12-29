@@ -1,0 +1,1923 @@
+{
+  "id": "selector-rate",
+  "plan": "column/tasks/00109-selector-rate.md",
+  "plan_sha256": "2a4f9fe5ea0e08e75b8da0549bf4209b3fef056067e24ed69d4e5d12bb7a718a",
+  "codec": "custom",
+  "setup": "Fitted C113 image and XOR cells and C115 All selector. PCG64 base seed 11600, plan offsets for A and B separately. 26 even and 24 odd scenes, all 16 x 16 assignments, six canonical requests per board. Oracle top role biases \u00b18. Argmax over three classes. Group minima report the smallest denominator. C117 Delayed held snapshots at 48 and first loss per start. Synthetic optimizer fixture seed 11800.",
+  "claim": "Can we recover the known interrupted routes from the original cues and change the first selector step tenfold without affecting the upper step?",
+  "weights": {
+    "11301_Contrast_final.npz": "cbeb66376e5262323ae0ca8c1e3db04162a46ed332e13ec5ce99afa9e8ff8d9b",
+    "11301_Linear_final.npz": "b3f4a8fbac8dac7d89f5c0ab20a6d8db03e960ef889da8d656d4852c24d523dc",
+    "11302_Contrast_final.npz": "ac8aa114180510dca1806a94f1ff16c5e514b38fbbc209ab433c1498955e8595",
+    "11302_Linear_final.npz": "8d591f05d0f387340df95b8f687a1a6cd2fe61059fda2c3bd37666c410d4957f"
+  },
+  "selectors": {
+    "11401_Contrast_0.npz": "dbe22ffd2fa7c3263df106f4f8ff1d1c698574ff73ae92f40d7fc2a3ec6a9df4",
+    "11401_Contrast_512.npz": "b448e015258d0127b100d4bd49c97f9b26a0f1c10e33c898c014ae4e1540dc05",
+    "11401_Linear_0.npz": "dbe22ffd2fa7c3263df106f4f8ff1d1c698574ff73ae92f40d7fc2a3ec6a9df4",
+    "11401_Linear_512.npz": "b8fcc70fac74ed9a30f2b2d4c2a3560768672c3818c6e4acd91ed3e1c045fda1",
+    "11402_Contrast_0.npz": "27ec024d2dcf6f5e1b891535672426e4a265b96844d7a0e34237c02b3cbe644f",
+    "11402_Contrast_512.npz": "78057e8d13087835f3fc7b50f7e18b69310bbf9d19e5272767a7e70406762721",
+    "11402_Linear_0.npz": "27ec024d2dcf6f5e1b891535672426e4a265b96844d7a0e34237c02b3cbe644f",
+    "11402_Linear_512.npz": "91b79bfd8da47e2acee1ed1f53d9618e435fcde3d8a6c57a0a6d23bfbade4692"
+  },
+  "modules": {
+    "patch_logic.py": "7b2713e24b5c94dff9731c5e02a6cda976f841f0d41640e68ac22d842b76e31e",
+    "cue_endpoints.py": "fd77f3e89b7b6b762eaa9b99e50bef64da2ed84a7414f05c907499ff42fc7fae",
+    "all_endpoints.py": "d5d7ee726b72efea2e83a52cc8c6999f88c767b3f3b2719697fe7efac3952c34",
+    "recursive_reuse.py": "7a67df0394a8f6e7e2a6dfc937f6782285e7d7797f8d3bd2da3af48c6721b7ce",
+    "check_recursive_reuse.py": "db9012a390c72d2a93b46a18451c535f5c50ac1f38cf45987167387be56b9a78",
+    "release_selector.py": "f1a4a33860cc6c70af5e22d7bdc9dcb8897c432167992c73810f3933415e6f2d",
+    "check_release_selector.py": "a41c3d65ee347ac555041dc01c57c91d7c9e547d45fd5a8b17aab9446ab1d960"
+  },
+  "input": [
+    {
+      "metric": "marker groups",
+      "group": "even 11601 Contrast A",
+      "op": "==",
+      "limit": 1,
+      "min_count": 416,
+      "reason": "Every local message in each group retains the marker."
+    },
+    {
+      "metric": "cue addresses",
+      "group": "even 11601 Contrast A",
+      "op": "==",
+      "limit": 1,
+      "min_count": 26,
+      "reason": "Recover all four independent symbol addresses."
+    },
+    {
+      "metric": "ordered routes",
+      "group": "even 11601 Contrast A",
+      "op": "==",
+      "limit": 1,
+      "min_count": 26,
+      "reason": "Recover every ordered requested pair."
+    },
+    {
+      "metric": "comparisons",
+      "group": "even 11601 Contrast A",
+      "op": "==",
+      "limit": 1,
+      "min_count": 104,
+      "reason": "Check every pair and ordered marker assignment."
+    },
+    {
+      "metric": "minimum absolute signal",
+      "group": "even 11601 Contrast A",
+      "op": ">=",
+      "limit": 0.6,
+      "min_count": 2496,
+      "reason": "Give the analytic upper reader a safe margin."
+    },
+    {
+      "metric": "marker groups",
+      "group": "even 11601 Contrast B",
+      "op": "==",
+      "limit": 1,
+      "min_count": 416,
+      "reason": "Every local message in each group retains the marker."
+    },
+    {
+      "metric": "cue addresses",
+      "group": "even 11601 Contrast B",
+      "op": "==",
+      "limit": 1,
+      "min_count": 26,
+      "reason": "Recover all four independent symbol addresses."
+    },
+    {
+      "metric": "ordered routes",
+      "group": "even 11601 Contrast B",
+      "op": "==",
+      "limit": 1,
+      "min_count": 26,
+      "reason": "Recover every ordered requested pair."
+    },
+    {
+      "metric": "comparisons",
+      "group": "even 11601 Contrast B",
+      "op": "==",
+      "limit": 1,
+      "min_count": 104,
+      "reason": "Check every pair and ordered marker assignment."
+    },
+    {
+      "metric": "minimum absolute signal",
+      "group": "even 11601 Contrast B",
+      "op": ">=",
+      "limit": 0.6,
+      "min_count": 2496,
+      "reason": "Give the analytic upper reader a safe margin."
+    },
+    {
+      "metric": "worst upper group",
+      "group": "even 11601 Contrast withheld",
+      "op": "==",
+      "limit": 1,
+      "min_count": 1664,
+      "reason": "Every request pair and ordered lower truth combination."
+    },
+    {
+      "metric": "worst upper group",
+      "group": "even 11601 Contrast practiced",
+      "op": "==",
+      "limit": 1,
+      "min_count": 1664,
+      "reason": "Every request pair and ordered lower truth combination."
+    },
+    {
+      "metric": "marker groups",
+      "group": "even 11601 Linear A",
+      "op": "==",
+      "limit": 1,
+      "min_count": 416,
+      "reason": "Every local message in each group retains the marker."
+    },
+    {
+      "metric": "cue addresses",
+      "group": "even 11601 Linear A",
+      "op": "==",
+      "limit": 1,
+      "min_count": 26,
+      "reason": "Recover all four independent symbol addresses."
+    },
+    {
+      "metric": "ordered routes",
+      "group": "even 11601 Linear A",
+      "op": "==",
+      "limit": 1,
+      "min_count": 26,
+      "reason": "Recover every ordered requested pair."
+    },
+    {
+      "metric": "comparisons",
+      "group": "even 11601 Linear A",
+      "op": "==",
+      "limit": 1,
+      "min_count": 104,
+      "reason": "Check every pair and ordered marker assignment."
+    },
+    {
+      "metric": "minimum absolute signal",
+      "group": "even 11601 Linear A",
+      "op": ">=",
+      "limit": 0.6,
+      "min_count": 2496,
+      "reason": "Give the analytic upper reader a safe margin."
+    },
+    {
+      "metric": "marker groups",
+      "group": "even 11601 Linear B",
+      "op": "==",
+      "limit": 1,
+      "min_count": 416,
+      "reason": "Every local message in each group retains the marker."
+    },
+    {
+      "metric": "cue addresses",
+      "group": "even 11601 Linear B",
+      "op": "==",
+      "limit": 1,
+      "min_count": 26,
+      "reason": "Recover all four independent symbol addresses."
+    },
+    {
+      "metric": "ordered routes",
+      "group": "even 11601 Linear B",
+      "op": "==",
+      "limit": 1,
+      "min_count": 26,
+      "reason": "Recover every ordered requested pair."
+    },
+    {
+      "metric": "comparisons",
+      "group": "even 11601 Linear B",
+      "op": "==",
+      "limit": 1,
+      "min_count": 104,
+      "reason": "Check every pair and ordered marker assignment."
+    },
+    {
+      "metric": "minimum absolute signal",
+      "group": "even 11601 Linear B",
+      "op": ">=",
+      "limit": 0.6,
+      "min_count": 2496,
+      "reason": "Give the analytic upper reader a safe margin."
+    },
+    {
+      "metric": "worst upper group",
+      "group": "even 11601 Linear withheld",
+      "op": "==",
+      "limit": 1,
+      "min_count": 1664,
+      "reason": "Every request pair and ordered lower truth combination."
+    },
+    {
+      "metric": "worst upper group",
+      "group": "even 11601 Linear practiced",
+      "op": "==",
+      "limit": 1,
+      "min_count": 1664,
+      "reason": "Every request pair and ordered lower truth combination."
+    },
+    {
+      "metric": "marker groups",
+      "group": "even 11602 Contrast A",
+      "op": "==",
+      "limit": 1,
+      "min_count": 416,
+      "reason": "Every local message in each group retains the marker."
+    },
+    {
+      "metric": "cue addresses",
+      "group": "even 11602 Contrast A",
+      "op": "==",
+      "limit": 1,
+      "min_count": 26,
+      "reason": "Recover all four independent symbol addresses."
+    },
+    {
+      "metric": "ordered routes",
+      "group": "even 11602 Contrast A",
+      "op": "==",
+      "limit": 1,
+      "min_count": 26,
+      "reason": "Recover every ordered requested pair."
+    },
+    {
+      "metric": "comparisons",
+      "group": "even 11602 Contrast A",
+      "op": "==",
+      "limit": 1,
+      "min_count": 104,
+      "reason": "Check every pair and ordered marker assignment."
+    },
+    {
+      "metric": "minimum absolute signal",
+      "group": "even 11602 Contrast A",
+      "op": ">=",
+      "limit": 0.6,
+      "min_count": 2496,
+      "reason": "Give the analytic upper reader a safe margin."
+    },
+    {
+      "metric": "marker groups",
+      "group": "even 11602 Contrast B",
+      "op": "==",
+      "limit": 1,
+      "min_count": 416,
+      "reason": "Every local message in each group retains the marker."
+    },
+    {
+      "metric": "cue addresses",
+      "group": "even 11602 Contrast B",
+      "op": "==",
+      "limit": 1,
+      "min_count": 26,
+      "reason": "Recover all four independent symbol addresses."
+    },
+    {
+      "metric": "ordered routes",
+      "group": "even 11602 Contrast B",
+      "op": "==",
+      "limit": 1,
+      "min_count": 26,
+      "reason": "Recover every ordered requested pair."
+    },
+    {
+      "metric": "comparisons",
+      "group": "even 11602 Contrast B",
+      "op": "==",
+      "limit": 1,
+      "min_count": 104,
+      "reason": "Check every pair and ordered marker assignment."
+    },
+    {
+      "metric": "minimum absolute signal",
+      "group": "even 11602 Contrast B",
+      "op": ">=",
+      "limit": 0.6,
+      "min_count": 2496,
+      "reason": "Give the analytic upper reader a safe margin."
+    },
+    {
+      "metric": "worst upper group",
+      "group": "even 11602 Contrast withheld",
+      "op": "==",
+      "limit": 1,
+      "min_count": 1664,
+      "reason": "Every request pair and ordered lower truth combination."
+    },
+    {
+      "metric": "worst upper group",
+      "group": "even 11602 Contrast practiced",
+      "op": "==",
+      "limit": 1,
+      "min_count": 1664,
+      "reason": "Every request pair and ordered lower truth combination."
+    },
+    {
+      "metric": "marker groups",
+      "group": "even 11602 Linear A",
+      "op": "==",
+      "limit": 1,
+      "min_count": 416,
+      "reason": "Every local message in each group retains the marker."
+    },
+    {
+      "metric": "cue addresses",
+      "group": "even 11602 Linear A",
+      "op": "==",
+      "limit": 1,
+      "min_count": 26,
+      "reason": "Recover all four independent symbol addresses."
+    },
+    {
+      "metric": "ordered routes",
+      "group": "even 11602 Linear A",
+      "op": "==",
+      "limit": 1,
+      "min_count": 26,
+      "reason": "Recover every ordered requested pair."
+    },
+    {
+      "metric": "comparisons",
+      "group": "even 11602 Linear A",
+      "op": "==",
+      "limit": 1,
+      "min_count": 104,
+      "reason": "Check every pair and ordered marker assignment."
+    },
+    {
+      "metric": "minimum absolute signal",
+      "group": "even 11602 Linear A",
+      "op": ">=",
+      "limit": 0.6,
+      "min_count": 2496,
+      "reason": "Give the analytic upper reader a safe margin."
+    },
+    {
+      "metric": "marker groups",
+      "group": "even 11602 Linear B",
+      "op": "==",
+      "limit": 1,
+      "min_count": 416,
+      "reason": "Every local message in each group retains the marker."
+    },
+    {
+      "metric": "cue addresses",
+      "group": "even 11602 Linear B",
+      "op": "==",
+      "limit": 1,
+      "min_count": 26,
+      "reason": "Recover all four independent symbol addresses."
+    },
+    {
+      "metric": "ordered routes",
+      "group": "even 11602 Linear B",
+      "op": "==",
+      "limit": 1,
+      "min_count": 26,
+      "reason": "Recover every ordered requested pair."
+    },
+    {
+      "metric": "comparisons",
+      "group": "even 11602 Linear B",
+      "op": "==",
+      "limit": 1,
+      "min_count": 104,
+      "reason": "Check every pair and ordered marker assignment."
+    },
+    {
+      "metric": "minimum absolute signal",
+      "group": "even 11602 Linear B",
+      "op": ">=",
+      "limit": 0.6,
+      "min_count": 2496,
+      "reason": "Give the analytic upper reader a safe margin."
+    },
+    {
+      "metric": "worst upper group",
+      "group": "even 11602 Linear withheld",
+      "op": "==",
+      "limit": 1,
+      "min_count": 1664,
+      "reason": "Every request pair and ordered lower truth combination."
+    },
+    {
+      "metric": "worst upper group",
+      "group": "even 11602 Linear practiced",
+      "op": "==",
+      "limit": 1,
+      "min_count": 1664,
+      "reason": "Every request pair and ordered lower truth combination."
+    },
+    {
+      "metric": "marker groups",
+      "group": "odd 11601 Contrast A",
+      "op": "==",
+      "limit": 1,
+      "min_count": 384,
+      "reason": "Every local message in each group retains the marker."
+    },
+    {
+      "metric": "cue addresses",
+      "group": "odd 11601 Contrast A",
+      "op": "==",
+      "limit": 1,
+      "min_count": 24,
+      "reason": "Recover all four independent symbol addresses."
+    },
+    {
+      "metric": "ordered routes",
+      "group": "odd 11601 Contrast A",
+      "op": "==",
+      "limit": 1,
+      "min_count": 24,
+      "reason": "Recover every ordered requested pair."
+    },
+    {
+      "metric": "comparisons",
+      "group": "odd 11601 Contrast A",
+      "op": "==",
+      "limit": 1,
+      "min_count": 96,
+      "reason": "Check every pair and ordered marker assignment."
+    },
+    {
+      "metric": "minimum absolute signal",
+      "group": "odd 11601 Contrast A",
+      "op": ">=",
+      "limit": 0.6,
+      "min_count": 2304,
+      "reason": "Give the analytic upper reader a safe margin."
+    },
+    {
+      "metric": "marker groups",
+      "group": "odd 11601 Contrast B",
+      "op": "==",
+      "limit": 1,
+      "min_count": 384,
+      "reason": "Every local message in each group retains the marker."
+    },
+    {
+      "metric": "cue addresses",
+      "group": "odd 11601 Contrast B",
+      "op": "==",
+      "limit": 1,
+      "min_count": 24,
+      "reason": "Recover all four independent symbol addresses."
+    },
+    {
+      "metric": "ordered routes",
+      "group": "odd 11601 Contrast B",
+      "op": "==",
+      "limit": 1,
+      "min_count": 24,
+      "reason": "Recover every ordered requested pair."
+    },
+    {
+      "metric": "comparisons",
+      "group": "odd 11601 Contrast B",
+      "op": "==",
+      "limit": 1,
+      "min_count": 96,
+      "reason": "Check every pair and ordered marker assignment."
+    },
+    {
+      "metric": "minimum absolute signal",
+      "group": "odd 11601 Contrast B",
+      "op": ">=",
+      "limit": 0.6,
+      "min_count": 2304,
+      "reason": "Give the analytic upper reader a safe margin."
+    },
+    {
+      "metric": "worst upper group",
+      "group": "odd 11601 Contrast withheld",
+      "op": "==",
+      "limit": 1,
+      "min_count": 1536,
+      "reason": "Every request pair and ordered lower truth combination."
+    },
+    {
+      "metric": "worst upper group",
+      "group": "odd 11601 Contrast practiced",
+      "op": "==",
+      "limit": 1,
+      "min_count": 1536,
+      "reason": "Every request pair and ordered lower truth combination."
+    },
+    {
+      "metric": "marker groups",
+      "group": "odd 11601 Linear A",
+      "op": "==",
+      "limit": 1,
+      "min_count": 384,
+      "reason": "Every local message in each group retains the marker."
+    },
+    {
+      "metric": "cue addresses",
+      "group": "odd 11601 Linear A",
+      "op": "==",
+      "limit": 1,
+      "min_count": 24,
+      "reason": "Recover all four independent symbol addresses."
+    },
+    {
+      "metric": "ordered routes",
+      "group": "odd 11601 Linear A",
+      "op": "==",
+      "limit": 1,
+      "min_count": 24,
+      "reason": "Recover every ordered requested pair."
+    },
+    {
+      "metric": "comparisons",
+      "group": "odd 11601 Linear A",
+      "op": "==",
+      "limit": 1,
+      "min_count": 96,
+      "reason": "Check every pair and ordered marker assignment."
+    },
+    {
+      "metric": "minimum absolute signal",
+      "group": "odd 11601 Linear A",
+      "op": ">=",
+      "limit": 0.6,
+      "min_count": 2304,
+      "reason": "Give the analytic upper reader a safe margin."
+    },
+    {
+      "metric": "marker groups",
+      "group": "odd 11601 Linear B",
+      "op": "==",
+      "limit": 1,
+      "min_count": 384,
+      "reason": "Every local message in each group retains the marker."
+    },
+    {
+      "metric": "cue addresses",
+      "group": "odd 11601 Linear B",
+      "op": "==",
+      "limit": 1,
+      "min_count": 24,
+      "reason": "Recover all four independent symbol addresses."
+    },
+    {
+      "metric": "ordered routes",
+      "group": "odd 11601 Linear B",
+      "op": "==",
+      "limit": 1,
+      "min_count": 24,
+      "reason": "Recover every ordered requested pair."
+    },
+    {
+      "metric": "comparisons",
+      "group": "odd 11601 Linear B",
+      "op": "==",
+      "limit": 1,
+      "min_count": 96,
+      "reason": "Check every pair and ordered marker assignment."
+    },
+    {
+      "metric": "minimum absolute signal",
+      "group": "odd 11601 Linear B",
+      "op": ">=",
+      "limit": 0.6,
+      "min_count": 2304,
+      "reason": "Give the analytic upper reader a safe margin."
+    },
+    {
+      "metric": "worst upper group",
+      "group": "odd 11601 Linear withheld",
+      "op": "==",
+      "limit": 1,
+      "min_count": 1536,
+      "reason": "Every request pair and ordered lower truth combination."
+    },
+    {
+      "metric": "worst upper group",
+      "group": "odd 11601 Linear practiced",
+      "op": "==",
+      "limit": 1,
+      "min_count": 1536,
+      "reason": "Every request pair and ordered lower truth combination."
+    },
+    {
+      "metric": "marker groups",
+      "group": "odd 11602 Contrast A",
+      "op": "==",
+      "limit": 1,
+      "min_count": 384,
+      "reason": "Every local message in each group retains the marker."
+    },
+    {
+      "metric": "cue addresses",
+      "group": "odd 11602 Contrast A",
+      "op": "==",
+      "limit": 1,
+      "min_count": 24,
+      "reason": "Recover all four independent symbol addresses."
+    },
+    {
+      "metric": "ordered routes",
+      "group": "odd 11602 Contrast A",
+      "op": "==",
+      "limit": 1,
+      "min_count": 24,
+      "reason": "Recover every ordered requested pair."
+    },
+    {
+      "metric": "comparisons",
+      "group": "odd 11602 Contrast A",
+      "op": "==",
+      "limit": 1,
+      "min_count": 96,
+      "reason": "Check every pair and ordered marker assignment."
+    },
+    {
+      "metric": "minimum absolute signal",
+      "group": "odd 11602 Contrast A",
+      "op": ">=",
+      "limit": 0.6,
+      "min_count": 2304,
+      "reason": "Give the analytic upper reader a safe margin."
+    },
+    {
+      "metric": "marker groups",
+      "group": "odd 11602 Contrast B",
+      "op": "==",
+      "limit": 1,
+      "min_count": 384,
+      "reason": "Every local message in each group retains the marker."
+    },
+    {
+      "metric": "cue addresses",
+      "group": "odd 11602 Contrast B",
+      "op": "==",
+      "limit": 1,
+      "min_count": 24,
+      "reason": "Recover all four independent symbol addresses."
+    },
+    {
+      "metric": "ordered routes",
+      "group": "odd 11602 Contrast B",
+      "op": "==",
+      "limit": 1,
+      "min_count": 24,
+      "reason": "Recover every ordered requested pair."
+    },
+    {
+      "metric": "comparisons",
+      "group": "odd 11602 Contrast B",
+      "op": "==",
+      "limit": 1,
+      "min_count": 96,
+      "reason": "Check every pair and ordered marker assignment."
+    },
+    {
+      "metric": "minimum absolute signal",
+      "group": "odd 11602 Contrast B",
+      "op": ">=",
+      "limit": 0.6,
+      "min_count": 2304,
+      "reason": "Give the analytic upper reader a safe margin."
+    },
+    {
+      "metric": "worst upper group",
+      "group": "odd 11602 Contrast withheld",
+      "op": "==",
+      "limit": 1,
+      "min_count": 1536,
+      "reason": "Every request pair and ordered lower truth combination."
+    },
+    {
+      "metric": "worst upper group",
+      "group": "odd 11602 Contrast practiced",
+      "op": "==",
+      "limit": 1,
+      "min_count": 1536,
+      "reason": "Every request pair and ordered lower truth combination."
+    },
+    {
+      "metric": "marker groups",
+      "group": "odd 11602 Linear A",
+      "op": "==",
+      "limit": 1,
+      "min_count": 384,
+      "reason": "Every local message in each group retains the marker."
+    },
+    {
+      "metric": "cue addresses",
+      "group": "odd 11602 Linear A",
+      "op": "==",
+      "limit": 1,
+      "min_count": 24,
+      "reason": "Recover all four independent symbol addresses."
+    },
+    {
+      "metric": "ordered routes",
+      "group": "odd 11602 Linear A",
+      "op": "==",
+      "limit": 1,
+      "min_count": 24,
+      "reason": "Recover every ordered requested pair."
+    },
+    {
+      "metric": "comparisons",
+      "group": "odd 11602 Linear A",
+      "op": "==",
+      "limit": 1,
+      "min_count": 96,
+      "reason": "Check every pair and ordered marker assignment."
+    },
+    {
+      "metric": "minimum absolute signal",
+      "group": "odd 11602 Linear A",
+      "op": ">=",
+      "limit": 0.6,
+      "min_count": 2304,
+      "reason": "Give the analytic upper reader a safe margin."
+    },
+    {
+      "metric": "marker groups",
+      "group": "odd 11602 Linear B",
+      "op": "==",
+      "limit": 1,
+      "min_count": 384,
+      "reason": "Every local message in each group retains the marker."
+    },
+    {
+      "metric": "cue addresses",
+      "group": "odd 11602 Linear B",
+      "op": "==",
+      "limit": 1,
+      "min_count": 24,
+      "reason": "Recover all four independent symbol addresses."
+    },
+    {
+      "metric": "ordered routes",
+      "group": "odd 11602 Linear B",
+      "op": "==",
+      "limit": 1,
+      "min_count": 24,
+      "reason": "Recover every ordered requested pair."
+    },
+    {
+      "metric": "comparisons",
+      "group": "odd 11602 Linear B",
+      "op": "==",
+      "limit": 1,
+      "min_count": 96,
+      "reason": "Check every pair and ordered marker assignment."
+    },
+    {
+      "metric": "minimum absolute signal",
+      "group": "odd 11602 Linear B",
+      "op": ">=",
+      "limit": 0.6,
+      "min_count": 2304,
+      "reason": "Give the analytic upper reader a safe margin."
+    },
+    {
+      "metric": "worst upper group",
+      "group": "odd 11602 Linear withheld",
+      "op": "==",
+      "limit": 1,
+      "min_count": 1536,
+      "reason": "Every request pair and ordered lower truth combination."
+    },
+    {
+      "metric": "worst upper group",
+      "group": "odd 11602 Linear practiced",
+      "op": "==",
+      "limit": 1,
+      "min_count": 1536,
+      "reason": "Every request pair and ordered lower truth combination."
+    },
+    {
+      "metric": "addresses",
+      "group": "11601 48 A",
+      "op": "==",
+      "limit": 96,
+      "min_count": 96,
+      "reason": "Recover all original single symbols."
+    },
+    {
+      "metric": "ordered requests",
+      "group": "11601 48 A",
+      "op": "==",
+      "limit": 144,
+      "min_count": 144,
+      "reason": "Recover all original ordered routes."
+    },
+    {
+      "metric": "addresses",
+      "group": "11601 48 B",
+      "op": "==",
+      "limit": 96,
+      "min_count": 96,
+      "reason": "Recover all original single symbols."
+    },
+    {
+      "metric": "ordered requests",
+      "group": "11601 48 B",
+      "op": "==",
+      "limit": 144,
+      "min_count": 144,
+      "reason": "Recover all original ordered routes."
+    },
+    {
+      "metric": "addresses",
+      "group": "11602 48 A",
+      "op": "==",
+      "limit": 96,
+      "min_count": 96,
+      "reason": "Recover all original single symbols."
+    },
+    {
+      "metric": "ordered requests",
+      "group": "11602 48 A",
+      "op": "==",
+      "limit": 144,
+      "min_count": 144,
+      "reason": "Recover all original ordered routes."
+    },
+    {
+      "metric": "addresses",
+      "group": "11602 48 B",
+      "op": "==",
+      "limit": 96,
+      "min_count": 96,
+      "reason": "Recover all original single symbols."
+    },
+    {
+      "metric": "ordered requests",
+      "group": "11602 48 B",
+      "op": "==",
+      "limit": 144,
+      "min_count": 144,
+      "reason": "Recover all original ordered routes."
+    },
+    {
+      "metric": "addresses",
+      "group": "11701 48 A",
+      "op": "==",
+      "limit": 96,
+      "min_count": 96,
+      "reason": "Recover all original single symbols."
+    },
+    {
+      "metric": "ordered requests",
+      "group": "11701 48 A",
+      "op": "==",
+      "limit": 144,
+      "min_count": 144,
+      "reason": "Recover all original ordered routes."
+    },
+    {
+      "metric": "addresses",
+      "group": "11701 48 B",
+      "op": "==",
+      "limit": 96,
+      "min_count": 96,
+      "reason": "Recover all original single symbols."
+    },
+    {
+      "metric": "ordered requests",
+      "group": "11701 48 B",
+      "op": "==",
+      "limit": 144,
+      "min_count": 144,
+      "reason": "Recover all original ordered routes."
+    },
+    {
+      "metric": "addresses",
+      "group": "11702 48 A",
+      "op": "==",
+      "limit": 96,
+      "min_count": 96,
+      "reason": "Recover all original single symbols."
+    },
+    {
+      "metric": "ordered requests",
+      "group": "11702 48 A",
+      "op": "==",
+      "limit": 144,
+      "min_count": 144,
+      "reason": "Recover all original ordered routes."
+    },
+    {
+      "metric": "addresses",
+      "group": "11702 48 B",
+      "op": "==",
+      "limit": 96,
+      "min_count": 96,
+      "reason": "Recover all original single symbols."
+    },
+    {
+      "metric": "ordered requests",
+      "group": "11702 48 B",
+      "op": "==",
+      "limit": 144,
+      "min_count": 144,
+      "reason": "Recover all original ordered routes."
+    }
+  ],
+  "control": [
+    {
+      "metric": "equal-only accuracy",
+      "group": "even 11601 Contrast withheld",
+      "op": "==",
+      "limit": 0.5,
+      "min_count": 79872,
+      "reason": "Balance against the strongest one-operand shortcut."
+    },
+    {
+      "metric": "A exchanged accuracy",
+      "group": "even 11601 Contrast withheld",
+      "op": "==",
+      "limit": 0.5,
+      "min_count": 79872,
+      "reason": "The missing first operand must cost half the answers."
+    },
+    {
+      "metric": "B exchanged accuracy",
+      "group": "even 11601 Contrast withheld",
+      "op": "==",
+      "limit": 0.5,
+      "min_count": 79872,
+      "reason": "The missing second operand must cost half the answers."
+    },
+    {
+      "metric": "equal-only accuracy",
+      "group": "even 11601 Contrast practiced",
+      "op": "==",
+      "limit": 0.5,
+      "min_count": 159744,
+      "reason": "Balance against the strongest one-operand shortcut."
+    },
+    {
+      "metric": "A exchanged accuracy",
+      "group": "even 11601 Contrast practiced",
+      "op": "==",
+      "limit": 0.5,
+      "min_count": 159744,
+      "reason": "The missing first operand must cost half the answers."
+    },
+    {
+      "metric": "B exchanged accuracy",
+      "group": "even 11601 Contrast practiced",
+      "op": "==",
+      "limit": 0.5,
+      "min_count": 159744,
+      "reason": "The missing second operand must cost half the answers."
+    },
+    {
+      "metric": "equal-only accuracy",
+      "group": "even 11601 Linear withheld",
+      "op": "==",
+      "limit": 0.5,
+      "min_count": 79872,
+      "reason": "Balance against the strongest one-operand shortcut."
+    },
+    {
+      "metric": "A exchanged accuracy",
+      "group": "even 11601 Linear withheld",
+      "op": "==",
+      "limit": 0.5,
+      "min_count": 79872,
+      "reason": "The missing first operand must cost half the answers."
+    },
+    {
+      "metric": "B exchanged accuracy",
+      "group": "even 11601 Linear withheld",
+      "op": "==",
+      "limit": 0.5,
+      "min_count": 79872,
+      "reason": "The missing second operand must cost half the answers."
+    },
+    {
+      "metric": "equal-only accuracy",
+      "group": "even 11601 Linear practiced",
+      "op": "==",
+      "limit": 0.5,
+      "min_count": 159744,
+      "reason": "Balance against the strongest one-operand shortcut."
+    },
+    {
+      "metric": "A exchanged accuracy",
+      "group": "even 11601 Linear practiced",
+      "op": "==",
+      "limit": 0.5,
+      "min_count": 159744,
+      "reason": "The missing first operand must cost half the answers."
+    },
+    {
+      "metric": "B exchanged accuracy",
+      "group": "even 11601 Linear practiced",
+      "op": "==",
+      "limit": 0.5,
+      "min_count": 159744,
+      "reason": "The missing second operand must cost half the answers."
+    },
+    {
+      "metric": "equal-only accuracy",
+      "group": "even 11602 Contrast withheld",
+      "op": "==",
+      "limit": 0.5,
+      "min_count": 79872,
+      "reason": "Balance against the strongest one-operand shortcut."
+    },
+    {
+      "metric": "A exchanged accuracy",
+      "group": "even 11602 Contrast withheld",
+      "op": "==",
+      "limit": 0.5,
+      "min_count": 79872,
+      "reason": "The missing first operand must cost half the answers."
+    },
+    {
+      "metric": "B exchanged accuracy",
+      "group": "even 11602 Contrast withheld",
+      "op": "==",
+      "limit": 0.5,
+      "min_count": 79872,
+      "reason": "The missing second operand must cost half the answers."
+    },
+    {
+      "metric": "equal-only accuracy",
+      "group": "even 11602 Contrast practiced",
+      "op": "==",
+      "limit": 0.5,
+      "min_count": 159744,
+      "reason": "Balance against the strongest one-operand shortcut."
+    },
+    {
+      "metric": "A exchanged accuracy",
+      "group": "even 11602 Contrast practiced",
+      "op": "==",
+      "limit": 0.5,
+      "min_count": 159744,
+      "reason": "The missing first operand must cost half the answers."
+    },
+    {
+      "metric": "B exchanged accuracy",
+      "group": "even 11602 Contrast practiced",
+      "op": "==",
+      "limit": 0.5,
+      "min_count": 159744,
+      "reason": "The missing second operand must cost half the answers."
+    },
+    {
+      "metric": "equal-only accuracy",
+      "group": "even 11602 Linear withheld",
+      "op": "==",
+      "limit": 0.5,
+      "min_count": 79872,
+      "reason": "Balance against the strongest one-operand shortcut."
+    },
+    {
+      "metric": "A exchanged accuracy",
+      "group": "even 11602 Linear withheld",
+      "op": "==",
+      "limit": 0.5,
+      "min_count": 79872,
+      "reason": "The missing first operand must cost half the answers."
+    },
+    {
+      "metric": "B exchanged accuracy",
+      "group": "even 11602 Linear withheld",
+      "op": "==",
+      "limit": 0.5,
+      "min_count": 79872,
+      "reason": "The missing second operand must cost half the answers."
+    },
+    {
+      "metric": "equal-only accuracy",
+      "group": "even 11602 Linear practiced",
+      "op": "==",
+      "limit": 0.5,
+      "min_count": 159744,
+      "reason": "Balance against the strongest one-operand shortcut."
+    },
+    {
+      "metric": "A exchanged accuracy",
+      "group": "even 11602 Linear practiced",
+      "op": "==",
+      "limit": 0.5,
+      "min_count": 159744,
+      "reason": "The missing first operand must cost half the answers."
+    },
+    {
+      "metric": "B exchanged accuracy",
+      "group": "even 11602 Linear practiced",
+      "op": "==",
+      "limit": 0.5,
+      "min_count": 159744,
+      "reason": "The missing second operand must cost half the answers."
+    },
+    {
+      "metric": "equal-only accuracy",
+      "group": "odd 11601 Contrast withheld",
+      "op": "==",
+      "limit": 0.5,
+      "min_count": 73728,
+      "reason": "Balance against the strongest one-operand shortcut."
+    },
+    {
+      "metric": "A exchanged accuracy",
+      "group": "odd 11601 Contrast withheld",
+      "op": "==",
+      "limit": 0.5,
+      "min_count": 73728,
+      "reason": "The missing first operand must cost half the answers."
+    },
+    {
+      "metric": "B exchanged accuracy",
+      "group": "odd 11601 Contrast withheld",
+      "op": "==",
+      "limit": 0.5,
+      "min_count": 73728,
+      "reason": "The missing second operand must cost half the answers."
+    },
+    {
+      "metric": "equal-only accuracy",
+      "group": "odd 11601 Contrast practiced",
+      "op": "==",
+      "limit": 0.5,
+      "min_count": 147456,
+      "reason": "Balance against the strongest one-operand shortcut."
+    },
+    {
+      "metric": "A exchanged accuracy",
+      "group": "odd 11601 Contrast practiced",
+      "op": "==",
+      "limit": 0.5,
+      "min_count": 147456,
+      "reason": "The missing first operand must cost half the answers."
+    },
+    {
+      "metric": "B exchanged accuracy",
+      "group": "odd 11601 Contrast practiced",
+      "op": "==",
+      "limit": 0.5,
+      "min_count": 147456,
+      "reason": "The missing second operand must cost half the answers."
+    },
+    {
+      "metric": "equal-only accuracy",
+      "group": "odd 11601 Linear withheld",
+      "op": "==",
+      "limit": 0.5,
+      "min_count": 73728,
+      "reason": "Balance against the strongest one-operand shortcut."
+    },
+    {
+      "metric": "A exchanged accuracy",
+      "group": "odd 11601 Linear withheld",
+      "op": "==",
+      "limit": 0.5,
+      "min_count": 73728,
+      "reason": "The missing first operand must cost half the answers."
+    },
+    {
+      "metric": "B exchanged accuracy",
+      "group": "odd 11601 Linear withheld",
+      "op": "==",
+      "limit": 0.5,
+      "min_count": 73728,
+      "reason": "The missing second operand must cost half the answers."
+    },
+    {
+      "metric": "equal-only accuracy",
+      "group": "odd 11601 Linear practiced",
+      "op": "==",
+      "limit": 0.5,
+      "min_count": 147456,
+      "reason": "Balance against the strongest one-operand shortcut."
+    },
+    {
+      "metric": "A exchanged accuracy",
+      "group": "odd 11601 Linear practiced",
+      "op": "==",
+      "limit": 0.5,
+      "min_count": 147456,
+      "reason": "The missing first operand must cost half the answers."
+    },
+    {
+      "metric": "B exchanged accuracy",
+      "group": "odd 11601 Linear practiced",
+      "op": "==",
+      "limit": 0.5,
+      "min_count": 147456,
+      "reason": "The missing second operand must cost half the answers."
+    },
+    {
+      "metric": "equal-only accuracy",
+      "group": "odd 11602 Contrast withheld",
+      "op": "==",
+      "limit": 0.5,
+      "min_count": 73728,
+      "reason": "Balance against the strongest one-operand shortcut."
+    },
+    {
+      "metric": "A exchanged accuracy",
+      "group": "odd 11602 Contrast withheld",
+      "op": "==",
+      "limit": 0.5,
+      "min_count": 73728,
+      "reason": "The missing first operand must cost half the answers."
+    },
+    {
+      "metric": "B exchanged accuracy",
+      "group": "odd 11602 Contrast withheld",
+      "op": "==",
+      "limit": 0.5,
+      "min_count": 73728,
+      "reason": "The missing second operand must cost half the answers."
+    },
+    {
+      "metric": "equal-only accuracy",
+      "group": "odd 11602 Contrast practiced",
+      "op": "==",
+      "limit": 0.5,
+      "min_count": 147456,
+      "reason": "Balance against the strongest one-operand shortcut."
+    },
+    {
+      "metric": "A exchanged accuracy",
+      "group": "odd 11602 Contrast practiced",
+      "op": "==",
+      "limit": 0.5,
+      "min_count": 147456,
+      "reason": "The missing first operand must cost half the answers."
+    },
+    {
+      "metric": "B exchanged accuracy",
+      "group": "odd 11602 Contrast practiced",
+      "op": "==",
+      "limit": 0.5,
+      "min_count": 147456,
+      "reason": "The missing second operand must cost half the answers."
+    },
+    {
+      "metric": "equal-only accuracy",
+      "group": "odd 11602 Linear withheld",
+      "op": "==",
+      "limit": 0.5,
+      "min_count": 73728,
+      "reason": "Balance against the strongest one-operand shortcut."
+    },
+    {
+      "metric": "A exchanged accuracy",
+      "group": "odd 11602 Linear withheld",
+      "op": "==",
+      "limit": 0.5,
+      "min_count": 73728,
+      "reason": "The missing first operand must cost half the answers."
+    },
+    {
+      "metric": "B exchanged accuracy",
+      "group": "odd 11602 Linear withheld",
+      "op": "==",
+      "limit": 0.5,
+      "min_count": 73728,
+      "reason": "The missing second operand must cost half the answers."
+    },
+    {
+      "metric": "equal-only accuracy",
+      "group": "odd 11602 Linear practiced",
+      "op": "==",
+      "limit": 0.5,
+      "min_count": 147456,
+      "reason": "Balance against the strongest one-operand shortcut."
+    },
+    {
+      "metric": "A exchanged accuracy",
+      "group": "odd 11602 Linear practiced",
+      "op": "==",
+      "limit": 0.5,
+      "min_count": 147456,
+      "reason": "The missing first operand must cost half the answers."
+    },
+    {
+      "metric": "B exchanged accuracy",
+      "group": "odd 11602 Linear practiced",
+      "op": "==",
+      "limit": 0.5,
+      "min_count": 147456,
+      "reason": "The missing second operand must cost half the answers."
+    },
+    {
+      "metric": "addresses",
+      "group": "11601 55 A",
+      "op": "==",
+      "limit": 95,
+      "min_count": 96,
+      "reason": "Exact address score at first loss."
+    },
+    {
+      "metric": "ordered requests",
+      "group": "11601 55 A",
+      "op": "==",
+      "limit": 142,
+      "min_count": 144,
+      "reason": "Exact ordered score at first loss."
+    },
+    {
+      "metric": "addresses",
+      "group": "11601 55 B",
+      "op": "==",
+      "limit": 96,
+      "min_count": 96,
+      "reason": "Exact address score at first loss."
+    },
+    {
+      "metric": "ordered requests",
+      "group": "11601 55 B",
+      "op": "==",
+      "limit": 144,
+      "min_count": 144,
+      "reason": "Exact ordered score at first loss."
+    },
+    {
+      "metric": "addresses",
+      "group": "11602 49 A",
+      "op": "==",
+      "limit": 95,
+      "min_count": 96,
+      "reason": "Exact address score at first loss."
+    },
+    {
+      "metric": "ordered requests",
+      "group": "11602 49 A",
+      "op": "==",
+      "limit": 142,
+      "min_count": 144,
+      "reason": "Exact ordered score at first loss."
+    },
+    {
+      "metric": "addresses",
+      "group": "11602 49 B",
+      "op": "==",
+      "limit": 96,
+      "min_count": 96,
+      "reason": "Exact address score at first loss."
+    },
+    {
+      "metric": "ordered requests",
+      "group": "11602 49 B",
+      "op": "==",
+      "limit": 144,
+      "min_count": 144,
+      "reason": "Exact ordered score at first loss."
+    },
+    {
+      "metric": "addresses",
+      "group": "11701 53 A",
+      "op": "==",
+      "limit": 93,
+      "min_count": 96,
+      "reason": "Exact address score at first loss."
+    },
+    {
+      "metric": "ordered requests",
+      "group": "11701 53 A",
+      "op": "==",
+      "limit": 138,
+      "min_count": 144,
+      "reason": "Exact ordered score at first loss."
+    },
+    {
+      "metric": "addresses",
+      "group": "11701 53 B",
+      "op": "==",
+      "limit": 92,
+      "min_count": 96,
+      "reason": "Exact address score at first loss."
+    },
+    {
+      "metric": "ordered requests",
+      "group": "11701 53 B",
+      "op": "==",
+      "limit": 136,
+      "min_count": 144,
+      "reason": "Exact ordered score at first loss."
+    },
+    {
+      "metric": "addresses",
+      "group": "11702 49 A",
+      "op": "==",
+      "limit": 95,
+      "min_count": 96,
+      "reason": "Exact address score at first loss."
+    },
+    {
+      "metric": "ordered requests",
+      "group": "11702 49 A",
+      "op": "==",
+      "limit": 142,
+      "min_count": 144,
+      "reason": "Exact ordered score at first loss."
+    },
+    {
+      "metric": "addresses",
+      "group": "11702 49 B",
+      "op": "==",
+      "limit": 96,
+      "min_count": 96,
+      "reason": "Exact address score at first loss."
+    },
+    {
+      "metric": "ordered requests",
+      "group": "11702 49 B",
+      "op": "==",
+      "limit": 144,
+      "min_count": 144,
+      "reason": "Exact ordered score at first loss."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "pose multiplicity",
+      "group": "even",
+      "op": "==",
+      "limit": 2,
+      "min_count": 208,
+      "reason": "Every placement twice in each board, marker and cue field."
+    },
+    {
+      "metric": "swapped answers",
+      "group": "even 11601 Contrast withheld",
+      "op": "==",
+      "limit": 1,
+      "min_count": 79872,
+      "reason": "Moving A to B must reverse directional answers only."
+    },
+    {
+      "metric": "weakest complement response",
+      "group": "even 11601 Contrast withheld",
+      "op": "==",
+      "limit": 1,
+      "min_count": 39936,
+      "reason": "Check changes and invariance for both boards."
+    },
+    {
+      "metric": "swapped answers",
+      "group": "even 11601 Contrast practiced",
+      "op": "==",
+      "limit": 1,
+      "min_count": 159744,
+      "reason": "Moving A to B must reverse directional answers only."
+    },
+    {
+      "metric": "weakest complement response",
+      "group": "even 11601 Contrast practiced",
+      "op": "==",
+      "limit": 1,
+      "min_count": 79872,
+      "reason": "Check changes and invariance for both boards."
+    },
+    {
+      "metric": "maximum probability discrepancy",
+      "group": "even 11601 Contrast",
+      "op": "<=",
+      "limit": 1e-05,
+      "min_count": 6656,
+      "reason": "At a uniform route prior verify the three-class mixture."
+    },
+    {
+      "metric": "swapped answers",
+      "group": "even 11601 Linear withheld",
+      "op": "==",
+      "limit": 1,
+      "min_count": 79872,
+      "reason": "Moving A to B must reverse directional answers only."
+    },
+    {
+      "metric": "weakest complement response",
+      "group": "even 11601 Linear withheld",
+      "op": "==",
+      "limit": 1,
+      "min_count": 39936,
+      "reason": "Check changes and invariance for both boards."
+    },
+    {
+      "metric": "swapped answers",
+      "group": "even 11601 Linear practiced",
+      "op": "==",
+      "limit": 1,
+      "min_count": 159744,
+      "reason": "Moving A to B must reverse directional answers only."
+    },
+    {
+      "metric": "weakest complement response",
+      "group": "even 11601 Linear practiced",
+      "op": "==",
+      "limit": 1,
+      "min_count": 79872,
+      "reason": "Check changes and invariance for both boards."
+    },
+    {
+      "metric": "maximum probability discrepancy",
+      "group": "even 11601 Linear",
+      "op": "<=",
+      "limit": 1e-05,
+      "min_count": 6656,
+      "reason": "At a uniform route prior verify the three-class mixture."
+    },
+    {
+      "metric": "swapped answers",
+      "group": "even 11602 Contrast withheld",
+      "op": "==",
+      "limit": 1,
+      "min_count": 79872,
+      "reason": "Moving A to B must reverse directional answers only."
+    },
+    {
+      "metric": "weakest complement response",
+      "group": "even 11602 Contrast withheld",
+      "op": "==",
+      "limit": 1,
+      "min_count": 39936,
+      "reason": "Check changes and invariance for both boards."
+    },
+    {
+      "metric": "swapped answers",
+      "group": "even 11602 Contrast practiced",
+      "op": "==",
+      "limit": 1,
+      "min_count": 159744,
+      "reason": "Moving A to B must reverse directional answers only."
+    },
+    {
+      "metric": "weakest complement response",
+      "group": "even 11602 Contrast practiced",
+      "op": "==",
+      "limit": 1,
+      "min_count": 79872,
+      "reason": "Check changes and invariance for both boards."
+    },
+    {
+      "metric": "maximum probability discrepancy",
+      "group": "even 11602 Contrast",
+      "op": "<=",
+      "limit": 1e-05,
+      "min_count": 6656,
+      "reason": "At a uniform route prior verify the three-class mixture."
+    },
+    {
+      "metric": "swapped answers",
+      "group": "even 11602 Linear withheld",
+      "op": "==",
+      "limit": 1,
+      "min_count": 79872,
+      "reason": "Moving A to B must reverse directional answers only."
+    },
+    {
+      "metric": "weakest complement response",
+      "group": "even 11602 Linear withheld",
+      "op": "==",
+      "limit": 1,
+      "min_count": 39936,
+      "reason": "Check changes and invariance for both boards."
+    },
+    {
+      "metric": "swapped answers",
+      "group": "even 11602 Linear practiced",
+      "op": "==",
+      "limit": 1,
+      "min_count": 159744,
+      "reason": "Moving A to B must reverse directional answers only."
+    },
+    {
+      "metric": "weakest complement response",
+      "group": "even 11602 Linear practiced",
+      "op": "==",
+      "limit": 1,
+      "min_count": 79872,
+      "reason": "Check changes and invariance for both boards."
+    },
+    {
+      "metric": "maximum probability discrepancy",
+      "group": "even 11602 Linear",
+      "op": "<=",
+      "limit": 1e-05,
+      "min_count": 6656,
+      "reason": "At a uniform route prior verify the three-class mixture."
+    },
+    {
+      "metric": "pose multiplicity",
+      "group": "odd",
+      "op": "==",
+      "limit": 2,
+      "min_count": 192,
+      "reason": "Every placement twice in each board, marker and cue field."
+    },
+    {
+      "metric": "swapped answers",
+      "group": "odd 11601 Contrast withheld",
+      "op": "==",
+      "limit": 1,
+      "min_count": 73728,
+      "reason": "Moving A to B must reverse directional answers only."
+    },
+    {
+      "metric": "weakest complement response",
+      "group": "odd 11601 Contrast withheld",
+      "op": "==",
+      "limit": 1,
+      "min_count": 36864,
+      "reason": "Check changes and invariance for both boards."
+    },
+    {
+      "metric": "swapped answers",
+      "group": "odd 11601 Contrast practiced",
+      "op": "==",
+      "limit": 1,
+      "min_count": 147456,
+      "reason": "Moving A to B must reverse directional answers only."
+    },
+    {
+      "metric": "weakest complement response",
+      "group": "odd 11601 Contrast practiced",
+      "op": "==",
+      "limit": 1,
+      "min_count": 73728,
+      "reason": "Check changes and invariance for both boards."
+    },
+    {
+      "metric": "maximum probability discrepancy",
+      "group": "odd 11601 Contrast",
+      "op": "<=",
+      "limit": 1e-05,
+      "min_count": 6144,
+      "reason": "At a uniform route prior verify the three-class mixture."
+    },
+    {
+      "metric": "swapped answers",
+      "group": "odd 11601 Linear withheld",
+      "op": "==",
+      "limit": 1,
+      "min_count": 73728,
+      "reason": "Moving A to B must reverse directional answers only."
+    },
+    {
+      "metric": "weakest complement response",
+      "group": "odd 11601 Linear withheld",
+      "op": "==",
+      "limit": 1,
+      "min_count": 36864,
+      "reason": "Check changes and invariance for both boards."
+    },
+    {
+      "metric": "swapped answers",
+      "group": "odd 11601 Linear practiced",
+      "op": "==",
+      "limit": 1,
+      "min_count": 147456,
+      "reason": "Moving A to B must reverse directional answers only."
+    },
+    {
+      "metric": "weakest complement response",
+      "group": "odd 11601 Linear practiced",
+      "op": "==",
+      "limit": 1,
+      "min_count": 73728,
+      "reason": "Check changes and invariance for both boards."
+    },
+    {
+      "metric": "maximum probability discrepancy",
+      "group": "odd 11601 Linear",
+      "op": "<=",
+      "limit": 1e-05,
+      "min_count": 6144,
+      "reason": "At a uniform route prior verify the three-class mixture."
+    },
+    {
+      "metric": "swapped answers",
+      "group": "odd 11602 Contrast withheld",
+      "op": "==",
+      "limit": 1,
+      "min_count": 73728,
+      "reason": "Moving A to B must reverse directional answers only."
+    },
+    {
+      "metric": "weakest complement response",
+      "group": "odd 11602 Contrast withheld",
+      "op": "==",
+      "limit": 1,
+      "min_count": 36864,
+      "reason": "Check changes and invariance for both boards."
+    },
+    {
+      "metric": "swapped answers",
+      "group": "odd 11602 Contrast practiced",
+      "op": "==",
+      "limit": 1,
+      "min_count": 147456,
+      "reason": "Moving A to B must reverse directional answers only."
+    },
+    {
+      "metric": "weakest complement response",
+      "group": "odd 11602 Contrast practiced",
+      "op": "==",
+      "limit": 1,
+      "min_count": 73728,
+      "reason": "Check changes and invariance for both boards."
+    },
+    {
+      "metric": "maximum probability discrepancy",
+      "group": "odd 11602 Contrast",
+      "op": "<=",
+      "limit": 1e-05,
+      "min_count": 6144,
+      "reason": "At a uniform route prior verify the three-class mixture."
+    },
+    {
+      "metric": "swapped answers",
+      "group": "odd 11602 Linear withheld",
+      "op": "==",
+      "limit": 1,
+      "min_count": 73728,
+      "reason": "Moving A to B must reverse directional answers only."
+    },
+    {
+      "metric": "weakest complement response",
+      "group": "odd 11602 Linear withheld",
+      "op": "==",
+      "limit": 1,
+      "min_count": 36864,
+      "reason": "Check changes and invariance for both boards."
+    },
+    {
+      "metric": "swapped answers",
+      "group": "odd 11602 Linear practiced",
+      "op": "==",
+      "limit": 1,
+      "min_count": 147456,
+      "reason": "Moving A to B must reverse directional answers only."
+    },
+    {
+      "metric": "weakest complement response",
+      "group": "odd 11602 Linear practiced",
+      "op": "==",
+      "limit": 1,
+      "min_count": 73728,
+      "reason": "Check changes and invariance for both boards."
+    },
+    {
+      "metric": "maximum probability discrepancy",
+      "group": "odd 11602 Linear",
+      "op": "<=",
+      "limit": 1e-05,
+      "min_count": 6144,
+      "reason": "At a uniform route prior verify the three-class mixture."
+    },
+    {
+      "metric": "first movement",
+      "group": "11601",
+      "op": ">",
+      "limit": 1e-08,
+      "min_count": 474,
+      "reason": "Confirm the original selector really changed."
+    },
+    {
+      "metric": "first movement",
+      "group": "11602",
+      "op": ">",
+      "limit": 1e-08,
+      "min_count": 474,
+      "reason": "Confirm the original selector really changed."
+    },
+    {
+      "metric": "first movement",
+      "group": "11701",
+      "op": ">",
+      "limit": 1e-08,
+      "min_count": 474,
+      "reason": "Confirm the original selector really changed."
+    },
+    {
+      "metric": "first movement",
+      "group": "11702",
+      "op": ">",
+      "limit": 1e-08,
+      "min_count": 474,
+      "reason": "Confirm the original selector really changed."
+    },
+    {
+      "metric": "constant selector through 48",
+      "group": "Standard",
+      "op": "==",
+      "limit": 48,
+      "min_count": 48,
+      "reason": "Test release boundary."
+    },
+    {
+      "metric": "upper optimizer counter",
+      "group": "Standard",
+      "op": "==",
+      "limit": 49,
+      "min_count": 49,
+      "reason": "No restart for the upper cell."
+    },
+    {
+      "metric": "selector optimizer counter",
+      "group": "Standard",
+      "op": "==",
+      "limit": 1,
+      "min_count": 49,
+      "reason": "First upper-only phase lasts 48 steps."
+    },
+    {
+      "metric": "first movement",
+      "group": "Standard",
+      "op": ">",
+      "limit": 1e-08,
+      "min_count": 474,
+      "reason": "Confirm the synthetic selector moved."
+    },
+    {
+      "metric": "constant selector through 48",
+      "group": "Small",
+      "op": "==",
+      "limit": 48,
+      "min_count": 48,
+      "reason": "Test release boundary."
+    },
+    {
+      "metric": "upper optimizer counter",
+      "group": "Small",
+      "op": "==",
+      "limit": 49,
+      "min_count": 49,
+      "reason": "No restart for the upper cell."
+    },
+    {
+      "metric": "selector optimizer counter",
+      "group": "Small",
+      "op": "==",
+      "limit": 1,
+      "min_count": 49,
+      "reason": "First upper-only phase lasts 48 steps."
+    },
+    {
+      "metric": "first movement",
+      "group": "Small",
+      "op": ">",
+      "limit": 1e-08,
+      "min_count": 474,
+      "reason": "Confirm the synthetic selector moved."
+    },
+    {
+      "metric": "absolute ratio error",
+      "group": "fixture",
+      "op": "<=",
+      "limit": 1e-10,
+      "min_count": 474,
+      "reason": "First step sizes must differ tenfold."
+    },
+    {
+      "metric": "matching upper states",
+      "group": "fixture",
+      "op": "==",
+      "limit": 50,
+      "min_count": 50,
+      "reason": "The upper trajectory through 49 must agree."
+    }
+  ],
+  "reference": {
+    "summary.json": "69088fd59ac8b44475a366f44e3a208930839171e56d0002665669f3f160f41c",
+    "run_verified.json": "208b2d10b248afda205db7d11e51707f903ef2dc08f6ab1fc2351dcf0fa8972b",
+    "11601/Delayed_history.npz": "3caa8c1f6948f8ed1d08c72e26f48cda86661284695e97429e89688e95a1f684",
+    "11601/Delayed_pre.npy": "97d17ede78b5bd4ae0233a53ad9c79a636e315bff03b66edccbaac10bd18ea77",
+    "11601/Delayed_clocks.npy": "84b940bac9a2e40dc9c0991949ee158d7b75f980af3dec72277d36cf00d86e4c",
+    "11601/Delayed_routes.npz": "b625251e5ce38085d94cbee4eb15753cba4cf7934ef919cf54857985d47e78e9",
+    "11601/train_bank.npz": "da9765cc384a5f4cfd46f7a4664514c6cc4ff59568036300ec1f4a75af529d50",
+    "11601/held_bank.npz": "f9af0358244644059e8967f8b56f05243c49183fa8ac3170414779fc0fe15c34",
+    "11602/Delayed_history.npz": "a1374a23d2d3cfbaa9fbd06a428edc76c18392a11ec728447f105055bec8306c",
+    "11602/Delayed_pre.npy": "68452b84fbf4542a6a0af057794f1eaf394009c3e922bf23f729394a27f0e5c1",
+    "11602/Delayed_clocks.npy": "84b940bac9a2e40dc9c0991949ee158d7b75f980af3dec72277d36cf00d86e4c",
+    "11602/Delayed_routes.npz": "2352ddca0599ec5507ff8294b2e102653c45dd00bc0048e3baa00d2c71baccd0",
+    "11602/train_bank.npz": "8ec716a93e8180a75567cfc2183d1c9bb5f45e8b1ab596be17b84e08332cc881",
+    "11602/held_bank.npz": "f35c0bdb435c85ce9310f83c883d70076161fcf5d0e9fe5a0041c0484ab13967",
+    "11701/Delayed_history.npz": "0b6d937be0dd2fd3e5f9b2a2f1ed59e325a68fc99ef41ee8dd57cea99c208210",
+    "11701/Delayed_pre.npy": "1e463b0593e9965c410fc23f9db30ebd837018cff22780d4320ef23a64ddf9ff",
+    "11701/Delayed_clocks.npy": "84b940bac9a2e40dc9c0991949ee158d7b75f980af3dec72277d36cf00d86e4c",
+    "11701/Delayed_routes.npz": "dac8896717d6234f44001311a33cf2a8f8ff0b65826c5a0967d14741ff6ae5de",
+    "11701/train_bank.npz": "4668faffffc2586aff0b3b91733ceedc7220e3b5b664686fcbbabae220f86ab6",
+    "11701/held_bank.npz": "ba12a69ea71adcc548e2b81f204287f867963eb8ff584cd14ccd6a39468c1503",
+    "11702/Delayed_history.npz": "d9c4ed194dcb09aa37d8e5218427523c20c992dcfc53e5334ccc6af973afb8dd",
+    "11702/Delayed_pre.npy": "b84efbb8f11bac332388e48e421b7b284284794c02a3474262ab5fc5d7eccb91",
+    "11702/Delayed_clocks.npy": "84b940bac9a2e40dc9c0991949ee158d7b75f980af3dec72277d36cf00d86e4c",
+    "11702/Delayed_routes.npz": "7da3627cfb0e10410e98ac7657882d18b6b7ec9e8400f346e1ecbe56065a0ab3",
+    "11702/train_bank.npz": "22a9a0ed34a05be27044c0e7ef6f75faa16ccf27fb4d7f1723a4aff5ded11387",
+    "11702/held_bank.npz": "d4b67808388a0beeb17207046a2750b1f806bcdee884a0ed378af4bb94e3dda0"
+  }
+}
