@@ -122,7 +122,7 @@ def measure(enc,m,groups,x,gold,unseen):
     stats = {}
     for split,mask in [('all',np.ones_like(unseen)), ('unseen',unseen), ('seen',~unseen)]:
         a,b = losses[mask].mean(0)
-        stats[split] = dict(recipient.accuracy(pred[mask], gold[mask]),relative=a/b,
+        stats[split] = dict(recipient.accuracy(pred[mask], gold[mask]),relative=float(a/b),
                             shifted=recipient.accuracy(np.roll(pred,1,axis=0)[mask],gold[mask]))
     return stats,pred,losses
 
