@@ -13,14 +13,13 @@ do this without task names, announced switches or a human specifying how to divi
 ## Where to resume
 
 **December 29 · [Five-priority study](TREE_RESEARCH.md) through 00:47 UTC.**
-[F212](llm-fundamentals/00212-prompt-retry/README.md) · Exact reads raised Search from 91 and 93 to 95 and 99 medium pairs. Local went from zero to 97 and 99. The request time was given.
+[F213](llm-fundamentals/00213-branch-bridge/README.md) · Bridge reached 1.1681 bits per byte at 1.69× Dense. Narrow scored 1.2811 and Local4 1.1744 at 6,000 updates.
 
-Check F213 training and F211 reader transfer. Then compare the loss of missing older context and try an automatic trigger without request positions.
+Check F211 and F204. Once Dense 1461 has a verified F202 score, resume F213 weights with the same schedule and optimizer.
 
 Open work, including checks in progress
 
 [F202](llm-fundamentals/00202-branch-long/README.md) · [F204](llm-fundamentals/00204-summary-query/README.md) · [F211](llm-fundamentals/00211-menu-transfer/README.md)
-[F213](llm-fundamentals/00213-branch-bridge/README.md)
 
 [Earlier search guide](/home/user/data/research/2026-12-29-search/index.html) · [Learned summaries](LEARNED_SUMMARIES.md)
 · [Budgeted attention](ATTENTION_BUDGETS.md) · [Replay](ATTENTION_REPLAY.md)

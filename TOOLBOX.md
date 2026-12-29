@@ -1747,7 +1747,11 @@ queries. Search gained four and six pairs over its base and displaced
 controls. Local went from zero to 97 and 99. A request flag told
 the model when to read. Extending the exact span hurt Local.
 
-[F213] will test the throughput and learning of one wider layer among three Key layers.
+[F213] **Compare an exact layer with its narrow counterpart.** Three Key layers
+plus a 512-byte exact lookback in layer four reached 1.1681 validation
+bits per byte at 1.69× Dense in a short pilot. With only a 128-byte
+lookback it took about the same time to reach 1.2811. Wider local
+attention everywhere reached 1.1744. Check recall after full training.
 
 [F145] **separate finding a digit from choosing by order.** When two
 remote digits differed, Dense chose the first 582 times and the second

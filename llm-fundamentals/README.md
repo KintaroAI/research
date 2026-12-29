@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-29)** · 214 experiments listed. [F00212](00212-prompt-retry/README.md). Four exact reads after approximate history recovered changed names.
+**State (2026-12-29)** · 214 experiments listed. [F00213](00213-branch-bridge/README.md). The wider final layer reached 1.1681 validation bits per byte at 1.69× Dense throughput.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -385,7 +385,7 @@ pip install torch numpy
 | [00210-span-probe](./00210-span-probe/) | Passed on medium recall | Widening only the last layer recovered 92 and 90 pairs versus Dense 95 and 98. Ordinary loss more than tripled, with zero long pairs. |
 | [00211-menu-transfer](./00211-menu-transfer/) | Planned | Can short intervals improve TinyStories prediction? |
 | [00212-prompt-retry](./00212-prompt-retry/) | Passed on request | Exact reads raised Search from 91 and 93 to 95 and 99 medium pairs. Local went from zero to 97 and 99. The request time was given. |
-| [00213-branch-bridge](./00213-branch-bridge/) | Planned | Can a single exact window be trained beside hierarchical reads? |
+| [00213-branch-bridge](./00213-branch-bridge/) | Pilot passed | Bridge reached 1.1681 bits per byte at 1.69× Dense. Narrow scored 1.2811 and Local4 1.1744 at 6,000 updates. |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 

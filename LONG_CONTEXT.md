@@ -237,3 +237,12 @@ recovered 92 and 90 medium distance names, versus Dense 95 and 98.
 Any other individual layer recovered at most two. Ordinary bits per
 byte more than tripled and none of the 640+ pairs survived. Test
 ordinary prediction and evidence at gaps beyond the window separately.
+
+### Can we train with this exact layer?
+
+[F213](llm-fundamentals/00213-branch-bridge/README.md) trained
+with hierarchical K/V in the first three layers and an exact window
+in the fourth. Extending it from one to four preceding blocks
+lowered validation bits per byte from 1.2811 to 1.1681 at 6k steps.
+Training still ran at 1.69× Dense. The limited-window baseline at
+all four layers reached 1.1744, so remote use still needs a test.

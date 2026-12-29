@@ -1793,3 +1793,8 @@ found that Moment2 beat Time16 but lost to Time32 and Time128. Charge both index
 
 **29 December 2026.** [F212](llm-fundamentals/00212-prompt-retry/README.md)
 recovered changed names on frozen Dense models when a caller supplied the time of the request. Keeping all keys makes an exact read possible but earlier approximate states remain.
+
+## Continue the exact layer comparison
+
+**29 December 2026.** [F213](llm-fundamentals/00213-branch-bridge/README.md)
+qualified the matched pair and Local4 on the original 6k F201 workload. Continue each with optimizer state intact.

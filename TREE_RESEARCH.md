@@ -115,3 +115,5 @@ even if no query visits them. Charge work wherever it occurs.
 * [F210](llm-fundamentals/00210-span-probe/README.md) · Widening only the last layer recovered 92 and 90 pairs versus Dense 95 and 98. Ordinary loss more than tripled, with zero long pairs.
 
 * [F212](llm-fundamentals/00212-prompt-retry/README.md) · Exact reads raised Search from 91 and 93 to 95 and 99 medium pairs. Local went from zero to 97 and 99. The request time was given.
+
+* [F213](llm-fundamentals/00213-branch-bridge/README.md) · Bridge reached 1.1681 bits per byte at 1.69× Dense. Narrow scored 1.2811 and Local4 1.1744 at 6,000 updates.
