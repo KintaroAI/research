@@ -1278,3 +1278,13 @@ All controls with the correct endpoints eventually solved the task.
 Retain the linear sender as a baseline. Test changing the requested pair
 before adding planes. Reconsider a more complex sender if restricted
 or noisy inputs separate the two approaches.
+
+## Use the hierarchy where the measured context warrants it
+
+**28 December 2026.** [F143](llm-fundamentals/00143-crossed/README.md)
+reduced RTX 4090 update time at 16,384 and 32,768 bytes. At the
+training shape it took 44% longer. Keep Dense as the short-context
+speed reference and Tree as a long-context cost control. Use Cross
+to study reduced parameters and long access. Revisit a short-context
+default only after matched end-to-end timings improve. Confirm precise
+retrieval before using the hierarchy for rare-event recall.

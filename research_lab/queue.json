@@ -1,16 +1,16 @@
 [
   {
-    "id": "sparse-text",
+    "id": "rare-cue",
     "track": "main",
-    "cost": "4090, two seeds and matched scaling tests",
-    "title": "Mix distant text and neighboring channels without dense matrices",
-    "hypothesis": "Short causal windows plus a logarithmic hierarchy can preserve useful history. Regrouping channels can reduce projection work.",
-    "test": "Compare with fused full attention and matched local controls. Measure held text, long-distance signal, peak memory and full update time separately.",
-    "prerequisite": "Prove causality, verify gradients and scores, and show the true distant cue is informative.",
-    "stop": "Stop if no learning, a failed control or the time budget is reached. Claim speed only where measured.",
+    "title": "Preserve a single remote detail at low cost",
+    "cost": "4090, matched causal recall",
+    "hypothesis": "Older block means lose rare details that exact access could recover.",
+    "test": "Taper a repeated digit from 128 occurrences to one. Use matched fillers and controlled distractors. Compare Cross with Local and Dense before adding a bounded second lookup.",
+    "prerequisite": "Confirm Dense can learn at each tested difficulty and local suffixes do not predict the answer. Match context capacity and count routing work.",
+    "stop": "Stop if the positive control fails or if the gain disappears at equal work. Keep short and long latency separate.",
     "evidence": [
-      "F9",
-      "F19"
+      "F143",
+      "F9"
     ]
   },
   {

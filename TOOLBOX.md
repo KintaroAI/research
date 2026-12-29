@@ -1345,8 +1345,19 @@ versus 2.3852 dense [F9]. Mask density alone tells us little about runtime. *Rel
 
 ### Causal block summaries and crossed channels
 
-[F143] is under review. Compare packed channel projections and pooled
-history with dense attention, fixed groups, shuffled groups and local access.
+[F143] packs QKV, output and feedforward weights into 128-wide groups.
+Alternate AB/CD with AC/BD. Read the recent blocks exactly and use one
+pooled key and value for each exponentially wider band of older blocks.
+At fixed width this costs O(T log T) for T bytes. Cross beat fixed and
+random grouping on two short TinyStories fits with 49% fewer parameters
+than Dense. Local alone had slightly lower loss. In separate fits, erasing
+the distant summaries cut repeated-digit accuracy from 97.27–100% to 12.5%.
+
+Compare actual update times against fused full attention. Cross took 44%
+longer for 8 × 2,048 but ran 2.90× as fast at 1 × 32,768 on the 4090.
+Peak allocation was higher at that length. The long runs timed disposable
+updates only. [Explore the crossover](/home/user/data/research/llm-fundamentals/exp_00143/001_crossed/comparison.html).
+[Research notes](llm-fundamentals/00143-crossed/research.md).
 
 ### Local token mixing
 

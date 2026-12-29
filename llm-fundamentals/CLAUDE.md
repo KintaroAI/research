@@ -1,8 +1,13 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest (2026-12-28) · F00142 · Giving the incumbent 90% on reentry improved 62 of 96 first returns in archived predictions. It cost more on artificial switches back to stories. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest (2026-12-28) · F00143 · Cross learned TinyStories with 49% fewer weights. GPU updates were 2.90× faster at 32,768 bytes but 44% slower at the 2,048-byte training shape. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
+
+[F143](00143-crossed/README.md) uses actual grouped projections and pooled history.
+Use the same declared context capacity for incremental and parallel scores. Run
+`make sample` in its folder for CPU generation. Its training and timing need fused
+BF16 CUDA attention. Long-context results measure runtime only.
 
 ## Build & Test Commands
 

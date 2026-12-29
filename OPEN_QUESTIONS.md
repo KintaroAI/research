@@ -584,3 +584,12 @@ solved every held comparison with supplied connections. A linear patch
 sender also worked. Can a visual cue select the right pair when the same
 image requires different answers? Withhold new pairings and shuffle
 requests without changing their frequency.
+
+## What survives the oldest block summary?
+
+**Open · 28 December 2026.** [F143](llm-fundamentals/00143-crossed/README.md)
+retained an entire block repeating one digit. Erasing summaries
+removed this ability but barely affected TinyStories in separate fits.
+How far can we shrink the cue and add distractors? Match Dense and
+Local, and require evidence of actual use on longer coherent text.
+The speed cost of packing at short contexts remains open.

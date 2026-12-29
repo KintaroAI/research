@@ -14,9 +14,19 @@ do this without task names, announced switches or a human specifying how to divi
 
 [December 28 interactive guide](/home/user/data/research/2026-12-28/morning.html) · [All 90 reports, plans and demos](/home/user/data/research/2026-12-28/reports.html) · [Offline ZIP](/home/user/data/research/2026-12-28.zip)
 
-**Text study under review.** Verify and publish [F143](llm-fundamentals/00143-crossed/README.md).
-The two-seed checkpoints, speed samples and independent checks are in the
-exp_00143 data folder. Keep the closed exam sealed.
+**Text result.** [F143](llm-fundamentals/00143-crossed/README.md)
+used packed channel groups and pooled older blocks. It learned with 49%
+fewer parameters than Dense. At fixed width its work grows as T log T.
+Updates ran 2.90× as fast at 32,768 bytes but took 44% longer at
+8 × 2,048. Local alone scored slightly better on stories. In separate
+fits a repeated cue survived at 97.27–100%, falling to 12.5% without
+remote summaries. [Explore the crossover](/home/user/data/research/llm-fundamentals/exp_00143/001_crossed/comparison.html).
+
+**Next proposed comparison.** See `./lab queue rare-cue`. Shrink
+the repeated cue to one byte with matched distractors. Require a
+working dense control before attributing errors to pooled history.
+Both campaigns finished early on success. No jobs remain.
+Keep the closed exam sealed.
 
 **Image result.** [C113](column/00113-patch-logic/README.md)
 solved all visual XOR comparisons with 920 shared parameters and supplied
@@ -24,24 +34,10 @@ wiring. Breaking one connection dropped accuracy to half. A linear sender
 also passed. Next, let a visual cue choose the two endpoints on otherwise
 identical images. [Inspect the latent plane](/home/user/data/research/column/exp_00113/001_patch_logic/comparison.html).
 
-**Current result.** [F142](llm-fundamentals/00142-reentry/README.md)
-kept [F141](llm-fundamentals/00141-reopen/README.md)'s routes,
-started equal, then gave the incumbent 90% whenever the other
-reader rejoined. This improved 62/96 first returns, tied 34
-and passed both seeds on saved predictions. It cost 0.02134
-bits per character against Error on artificial changes back
-to stories. [Second](llm-fundamentals/00140-second-chance/README.md)
-still used fewer forecasts and had lower pooled first loss.
-[Explore the replay](/home/user/data/research/llm-fundamentals/exp_00142/001_reentry/comparison.html).
-
-**Deferred during this run.** Run `./lab queue fresh-reentry`.
-Keep 90/10 fixed. Test against Always, Second and Error on
-fresh streams with measured cached time and both switch
-directions. First establish specialist competence, challenge
-and sufficient genuine reentries. F142 had only six toward
-Shakespeare. No fresh run has started. Keep the closed exam
-sealed. Smaller branches and limited history are next in the
-[lab queue](research_lab/queue.json).
+**Earlier access work.** [F142](llm-fundamentals/00142-reentry/README.md)
+passed both seeds on archived predictions with a 90/10 reentry.
+Fresh timing and sufficient genuine reentries remain open under
+`./lab queue fresh-reentry`.
 
 **Lab handoff.** Start with [LAB.md](LAB.md), the [offline queue](/home/user/data/research/lab/index.html) and `./lab check`.
 For autonomous work, verify the entire input path on the

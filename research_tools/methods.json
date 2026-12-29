@@ -1661,5 +1661,37 @@
       "composing-learned-binary-messages": "Check how far supplied routes can be replaced by learned use of earlier messages."
     },
     "next": "Use the same images with a cue selecting endpoints. Compare the learner with fixed, oracle and scrambled wiring."
+  },
+  "causal-block-summaries-and-crossed-channels": {
+    "aliases": [
+      "subquadratic attention",
+      "log-linear attention",
+      "crossed groups",
+      "packed QKV",
+      "channel shuffle",
+      "hierarchical key value memory",
+      "n log n text"
+    ],
+    "inputs": "A fixed byte context divisible by 128, projected keys and values, four layers at width 256. Each layer reads the previous full block and the causal part of the current block. Use half-open disjoint ranges for more distant history.",
+    "outputs": "Next-byte logits, group and attention costs, peak memory and full update time. A streaming cache keeps two detailed blocks and cumulative means.",
+    "evidence": "F143 Cross used 1.64M parameters versus 3.22M Dense. It beat Fixed and Random on both starts. Separate fits recovered 97.27–100% of repeated distant cues. At 32,768 bytes one update ran 2.90× as fast as Dense.",
+    "limits": "At fixed width, work is O(T log T). Only 2,048-byte contexts trained. Use consistent declared capacity for padding. The long cue was repeated over an entire block. Two seeds and one permutation.",
+    "negative": {
+      "F143": "Local alone had lower story loss. Removing remote means barely affected held text. Cross took 44% longer at 8 × 2,048 and used more memory at 32,768. No speedup claim for cached decoding."
+    },
+    "code": [
+      "llm-fundamentals/dev/crossed.py:Projection",
+      "llm-fundamentals/dev/crossed.py:remote",
+      "llm-fundamentals/dev/crossed.py:attend",
+      "llm-fundamentals/dev/crossed.py:Reader",
+      "llm-fundamentals/dev/crossed_decode.py:Cache",
+      "llm-fundamentals/dev/crossed_run.py:clock_model",
+      "llm-fundamentals/dev/verify_crossed.py:reference"
+    ],
+    "related": {
+      "banded-feedforward-weights": "Distinguish an actual smaller matrix multiplication from a masked dense layer.",
+      "multiscale-local-attention": "Keep nearby exact data and summarize what is further away."
+    },
+    "next": "Vary cue width to a single byte and use distractors. Compare precise lookup with pooled history, charging the cost of finding a block."
   }
 }
