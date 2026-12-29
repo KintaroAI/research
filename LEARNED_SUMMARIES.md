@@ -122,3 +122,14 @@ the question changes. Then repeat with a short cursor trajectory.
 Verify the visual encoder preserves the state, move and order
 before testing message compression. No claim of an emergent
 language follows from a successful reconstruction alone.
+
+## First evidence on text
+
+[F190](llm-fundamentals/00190-latent-message/README.md) stored eight
+consecutive states in one learned vector. Explicit order reduced
+relative squared reconstruction error from 33.63% to 4.06%. The
+original frozen upper layers kept 86.72% of their next-byte choices
+at interval boundaries. The 1,024-byte message is smaller than
+eight FP32 hidden vectors and substantially larger than the eight
+input bytes. Another recipient and later retrieval remain separate
+tests.

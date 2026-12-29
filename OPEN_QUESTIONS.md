@@ -967,3 +967,10 @@ the same local and shared routes and matched summary slots.
 showed that the contents of a summary matter beyond the
 number of entries. Test the [learned summaries plan](LEARNED_SUMMARIES.md)
 using a separate decoder and unchanged source model.
+
+## Can a new recipient recover what the sender stored?
+
+**29 December 2026.** [F190](llm-fundamentals/00190-latent-message/README.md)
+trained a matched encoder and decoder on vector MSE. Give a
+separate model only the code. Ask for eight source bytes, include
+unseen sequences and verify the effect of exchanging messages.

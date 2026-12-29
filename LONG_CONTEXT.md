@@ -202,6 +202,9 @@ resembles the event. This remains a proposal for video.
 * [F189](llm-fundamentals/00189-search-transfer/README.md) found
   lower loss than equal-slot controls on 32/32 ordinary passages
   for both starts. Full was more accurate and faster.
+* [F190](llm-fundamentals/00190-latent-message/README.md)
+  compressed eight text states to one. The original reader kept
+  86.72% of top choices at completed group boundaries.
 
 ## Evaluation checklist
 

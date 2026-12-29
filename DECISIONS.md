@@ -1689,3 +1689,10 @@ random and time splits as controls.
 transferred the F188 result to ordinary text. Keep the
 implementation as a reference for lossy aggregation. Full
 remains the latency and quality baseline.
+
+## Separate memory reconstruction from a shared language
+
+**29 December 2026.** [F190](llm-fundamentals/00190-latent-message/README.md)
+recovered most of the ordered representation from one vector.
+Keep the sender fixed and test another recipient on different
+material before claiming reusable messages.

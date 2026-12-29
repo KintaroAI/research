@@ -12,18 +12,15 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-**[F190](llm-fundamentals/tasks/00178-latent-message.md) planned.** Test the [learned
-summary proposal](LEARNED_SUMMARIES.md) on text states first.
+**December 29 · [F190](llm-fundamentals/00190-latent-message/README.md) complete.**
+One vector described eight states with 4.06% relative squared
+error. Boundary top choices agreed 86.72%. [Hypothesis](LEARNED_SUMMARIES.md)
+· [Exceptional keys on text](llm-fundamentals/00189-search-transfer/README.md)
+· [Read budgets](ATTENTION_BUDGETS.md).
 
-**December 29 · [F189](llm-fundamentals/00189-search-transfer/README.md) complete.**
-Keeping an exceptional key helped all 32 story passages on both
-starts. Full was more accurate and about three times faster.
-[Association test](llm-fundamentals/00188-search-exception/README.md)
-· [Learned summaries](LEARNED_SUMMARIES.md) · [Budget ideas](ATTENTION_BUDGETS.md).
-
-**Next through 19:08 UTC.** Test learned compression and decoding
-of ordered language states against mean pooling. Keep the original
-F173 timing direction separate.
+**Next through 19:08 UTC.** Test if a fresh supervised recipient
+can use the frozen message on strings absent from its training.
+Keep long-term stability and F173 channel timing separate.
 
 [December 28 interactive guide](/home/user/data/research/2026-12-28/morning.html) · [All 90 reports, plans and demos](/home/user/data/research/2026-12-28/reports.html) · [Offline ZIP](/home/user/data/research/2026-12-28.zip)
 

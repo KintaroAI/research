@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-29) · F00189 · Keeping an exceptional key helped all 32 passages on both starts. Full remained faster and better. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-29) · F00190 · Learned ordered compression retained 86.72% of native boundary top choices. Check a new recipient. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 
@@ -167,6 +167,9 @@ weighted counts, rare access and random versus time-matched controls.
 
 [F189](00189-search-transfer/README.md) uses unadapted F157 weights for exception transfer. Keep the original
 Time8 reduction and match score slots among the new controls.
+
+[F190](00190-latent-message/README.md) compresses eight frozen layer-two states into one. Score downstream
+behavior only at completed group ends. The encoder is noncausal within a group.
 
 ## Build & Test Commands
 

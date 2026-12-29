@@ -1668,7 +1668,11 @@ the exceptional-key rule improved all 32 passages at both starts by
 0.00982 and 0.00552 bits/byte over equal-time splits on average.
 Native Full remained 0.030–0.034 better and 2.8–3.1 times faster.
 
-[F190] will test learning to summarize and restore eight consecutive states through a single vector.
+[F190] **Restore a completed sequence from a short learned message.**
+Eight layer-two states through one vector left 4.06% relative
+squared error with positions versus 33.63% without. Frozen top
+choices agreed 86.72% at boundaries. This compresses latent states.
+The message is much larger than the original eight bytes.
 
 [F145] **separate finding a digit from choosing by order.** When two
 remote digits differed, Dense chose the first 582 times and the second
