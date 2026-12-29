@@ -1537,7 +1537,13 @@ by 0.109–0.111 bits per byte. All seven comparisons favored compact
 Dense under the joint time and quality rule. These runs change
 residual width and head count. [Inspect both starts](/home/user/data/research/llm-fundamentals/exp_00167/001_budget/comparison.html).
 
-[F168] will check paired earlier-name use separately from ordinary byte loss, with full attention throughout.
+[F168] **Separate full-context use from next-byte loss.** Frozen
+Cycle 2,048 chose the correct whole name in both versions in 93 and
+101 of 116 stories after gaps of 256–511 bytes. Dense got 95 and
+103. The first paired 95% interval reached −10.34 points, outside
+the −10 margin. Eleven Cycle-only and thirteen Dense-only successes
+explain the uncertainty. At 1,024 channels Cycle trailed by nine
+and eight stories. [Try both names](/home/user/data/research/llm-fundamentals/exp_00168/001_names/comparison.html).
 
 [F169] will test doubling the channels per group and then changing partners once per layer.
 

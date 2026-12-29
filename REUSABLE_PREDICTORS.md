@@ -12,15 +12,14 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-**Active through 14:22 UTC on December 29.** [F167](llm-fundamentals/00167-channel-budget/README.md)
-verified all ten compact Dense fits. Compact won all seven contrasts.
-[F168](llm-fundamentals/tasks/00156-channel-names.md) checks frozen earlier names.
-Check `./lab status channels168` and `/tmp/channel-487MSp7d/168`.
+**Active through 14:22 UTC on December 29.** [F168](llm-fundamentals/00168-channel-names/README.md)
+found a two-story gap between Cycle and Dense on each start at 2,048.
+The first interval missed the ten-point margin. [F169](llm-fundamentals/tasks/00157-channel-groups.md)
+doubles group size. Check `./lab status channels169` and `/tmp/channel-487MSp7d/169`.
 
-Next [F169](llm-fundamentals/tasks/00157-channel-groups.md) doubles group size if 29 minutes remain.
-Then [F170](llm-fundamentals/tasks/00158-channel-transfer.md) tests unseen spellings if eight remain.
-[F166](llm-fundamentals/00166-channel-stories/README.md) found Cycle beat Fixed with ordinary full attention.
-[Channel comparisons](/home/user/data/research/2026-12-29-channels/index.html).
+Then [F170](llm-fundamentals/tasks/00158-channel-transfer.md) tests unseen spellings if eight minutes remain.
+[F167](llm-fundamentals/00167-channel-budget/README.md) found compact Dense won all seven cost comparisons.
+Keep ordinary full attention. [Channel comparisons](/home/user/data/research/2026-12-29-channels/index.html).
 
 [December 28 interactive guide](/home/user/data/research/2026-12-28/morning.html) · [All 90 reports, plans and demos](/home/user/data/research/2026-12-28/reports.html) · [Offline ZIP](/home/user/data/research/2026-12-28.zip)
 

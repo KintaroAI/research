@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-29)** · 171 experiments listed. [F00167](00167-channel-budget/README.md). Compact Dense won all seven comparisons. Dense 512 spent about 68s against 191s for Cycle 2,048 and scored better.
+**State (2026-12-29)** · 171 experiments listed. [F00168](00168-channel-names/README.md). Cycle 2,048 trailed Dense by two stories per start. The ten-point recall test remained inconclusive.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -340,7 +340,7 @@ pip install torch numpy
 | [00165-channel-cost](./00165-channel-cost/) | Complete | Full causal 4 × 512 training at width 2,048 on a 4090 ran 2.39× faster for Butterfly, 3.89× for Cycle and 4.09× for Fixed. The smaller Dense at width 256 beat all three same-width variants. |
 | [00166-channel-stories](./00166-channel-stories/) | Negative | Cycle beat identical-start Fixed on all four comparisons. All grouped readers missed the 0.05 bits/byte Dense budget on both starts at 1,024 and 2,048. |
 | [00167-channel-budget](./00167-channel-budget/) | Negative | Compact Dense won all seven comparisons including Cycle 2,048 vs Dense 512 at similar size and Dense 1,024 at similar time. |
-| [00168-channel-names](./00168-channel-names/) | Planned | Can the crossed readers use an earlier name? |
+| [00168-channel-names](./00168-channel-names/) | Inconclusive | Cycle 2,048 got 93 and 101 of 116 name pairs. Dense got 95 and 103. A lower bound of −10.34 points missed the −10 margin. |
 | [00169-channel-groups](./00169-channel-groups/) | Planned | Is the group too narrow, or do partners change too often? |
 | [00170-channel-transfer](./00170-channel-transfer/) | Planned | Do readers track a name they have never seen in training? |
 

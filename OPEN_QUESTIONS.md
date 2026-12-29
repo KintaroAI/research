@@ -798,3 +798,11 @@ found no joint gain in ordinary prediction and time with
 wider grouped channels. Test a frozen earlier-name choice and
 novel spellings. A useful skill missing in compact Dense could
 still justify keeping width.
+
+## Can a reader follow an unseen spelling?
+
+**29 December 2026.** [F168](llm-fundamentals/00168-channel-names/README.md)
+found strong use of earlier names by several full-context
+readers including Fixed. Compare unfamiliar names on the same
+prefixes. Check both candidate directions and exclude the
+strings from both training draws.

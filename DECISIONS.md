@@ -1521,3 +1521,11 @@ found that narrower Dense won at similar parameter count
 and at similar elapsed time. Retain Dense 512 and 1,024 on the
 4090 for short 512-byte training. Reconsider if grouping beats
 one at matched cost or preserves a useful skill it loses.
+
+## Keep the paired recall margin even when the totals look close
+
+**29 December 2026.** [F168](llm-fundamentals/00168-channel-names/README.md)
+found just two fewer successes on each start for Cycle at
+2,048, but 24 disagreements on the first. Treat recall as
+inconclusive. Require a new prespecified set of stories before
+claiming the ten-point margin.
