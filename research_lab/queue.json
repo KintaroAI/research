@@ -1,5 +1,21 @@
 [
   {
+    "id": "attention-moments",
+    "track": "integration",
+    "title": "Can a few moments recover what time averages miss?",
+    "hypothesis": "will test a bounded covariance correction inside each temporal summary.",
+    "test": "Replay low-rank covariance and mass corrections against stronger chronological means on F178.",
+    "prerequisite": "Verify F203 reproduction, native dense answers, bounded synthetic response, causality and costs.",
+    "stop": "Stop on invalid controls, nonfinite scores or 15 minutes per command.",
+    "cost": "Two starts, two open passages, single-thread CPU.",
+    "evidence": [
+      "F178",
+      "F203",
+      "F205",
+      "F207"
+    ]
+  },
+  {
     "id": "attention-menu",
     "track": "integration",
     "title": "Which skipped interval deserves more detail?",

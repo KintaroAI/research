@@ -1,0 +1,69 @@
+{
+  "id": "attention-moments",
+  "plan": "llm-fundamentals/tasks/00197-attention-moments.md",
+  "plan_sha256": "ebb5b543b51749b9c0635df97f4bd0bf98a16373425257544b102f47ca3de9e2",
+  "setup": "Replay low-rank covariance and mass corrections against stronger chronological means on F178.",
+  "claim": "Can a few moments recover what time averages miss?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "coverage",
+      "op": "==",
+      "limit": 0,
+      "min_count": 64,
+      "reason": "Match F178 and F203 and cover all heads."
+    }
+  ],
+  "control": [
+    {
+      "metric": "max",
+      "group": "time",
+      "op": "<=",
+      "limit": 1e-10,
+      "min_count": 4096,
+      "reason": "Recover Time16."
+    },
+    {
+      "metric": "min",
+      "group": "signal",
+      "op": ">",
+      "limit": 0.2,
+      "min_count": 1,
+      "reason": "Resolve a known alternating pair."
+    },
+    {
+      "metric": "min",
+      "group": "overshoot",
+      "op": ">",
+      "limit": 1.0,
+      "min_count": 1,
+      "reason": "Detect unbounded first-order overshoot."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "max",
+      "group": "native",
+      "op": "<=",
+      "limit": 1e-05,
+      "min_count": 4096,
+      "reason": "Dense reference versus native output."
+    },
+    {
+      "metric": "max",
+      "group": "suffix",
+      "op": "<=",
+      "limit": 1e-10,
+      "min_count": 12,
+      "reason": "No effect from later packets."
+    },
+    {
+      "metric": "max",
+      "group": "audit",
+      "op": "<=",
+      "limit": 1e-10,
+      "min_count": 12,
+      "reason": "Independent synthetic answers, accounting and stability controls."
+    }
+  ]
+}

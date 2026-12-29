@@ -12,6 +12,8 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+**[F209](llm-fundamentals/tasks/00197-attention-moments.md) in preparation.** Compare projected responses with more time groups.
+
 **December 29 · [Five-priority study](TREE_RESEARCH.md) through 00:47 UTC.**
 [F207](llm-fundamentals/00207-attention-content/README.md) · Key grouping lowered the tail. Its late aggregate error rose 1.51% and 0.44% versus chronological means.
 
