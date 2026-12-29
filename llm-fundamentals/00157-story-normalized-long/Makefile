@@ -16,7 +16,7 @@ preflight:
 run:
 	$(RUN) train "$(OUT)" "$(CACHE)" $(FITS)
 verify:
-	$(RUN) verify "$(OUT)" "$(CACHE)" "$(F149)" "$(F148)" "$(F151)"
+	$(PYTHON) -Bu ../dev/story_precise.py 157 "$(OUT)" "$(CACHE)" "$(F149)" "$(F148)" "$(F151)"
 sample:
 	$(RUN) sample "$(OUT)"
 page:

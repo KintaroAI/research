@@ -21,7 +21,7 @@ preflight:
 run:
 	$(PYTHON) -Bu ../dev/tree_long.py train $(INPUTS) "$(F159)" "$(SEED)" "$(UNTIL)"
 verify:
-	$(PYTHON) -Bu ../dev/check_tree_long.py $(INPUTS) "$(F159)"
+	$(PYTHON) -Bu ../dev/story_precise.py 161 $(INPUTS) "$(F159)"
 
 # Descriptive supplement. Only use verified checkpoints.
 .PHONY: samples samples-short
