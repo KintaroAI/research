@@ -158,7 +158,7 @@ def report(train,test,start):
     for name,row in records.items():
         assert records['Oracle']['rrmse']<=row['rrmse']+1e-14
         print(start,name,*[round(row[k],6) for k in ('rrmse','tv','remote','switches')])
-    return dict(models=params,methods=records,checks=checks,passed=all(checks))
+    return dict(models=list(params),methods=records,checks=checks,passed=all(checks))
 
 
 def main(mode,out,old):
