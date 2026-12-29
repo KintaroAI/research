@@ -47,3 +47,25 @@ evidence and actually save computation. Measure all three.
 
 The linked task plans define the tests and thresholds before fitting.
 An ordinary prediction score alone never certifies long memory.
+
+## Separate foreground reads and background maintenance
+
+The user clarified the budget during the study. Treat O(n log n)
+as the target for routine work over n positions at fixed width.
+An exceptional full re-read is allowed. A logarithmic number of
+full single-query reads over n arrivals can still fit that total
+work. Recomputing a full dense prefix on every step cannot.
+Restoring full attention for one saved query requires its exact
+keys and values. If earlier approximations changed those states,
+exact recovery can require a larger replay.
+
+Keep arriving records available while expensive summarization
+waits for spare compute. A cheap provisional index can still serve
+reads. At idle time pay for a bounded number of merges, update the
+index and preserve the original data or release it explicitly.
+Measure peak live storage, backlog over bursts and idle periods,
+age of the oldest pending record, query error, latency and the
+cost of draining the queue. Compare immediate maintenance, delayed
+work with equal total budget and no maintenance. Include a trace
+with too little idle time. Keeping all raw entries costs space
+even if no query visits them. Charge work wherever it occurs.

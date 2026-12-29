@@ -12,6 +12,9 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+**[F199](llm-fundamentals/tasks/00187-branch-replay.md) in preparation.** Check
+the hierarchical operator and time full updates on the 4090.
+
 [Cursor test](visual-motor-agent/tasks/00501-cursor-memory.md) planned alongside the text studies.
 
 **[F198](llm-fundamentals/tasks/00186-summary-recursive.md) planned.** Test

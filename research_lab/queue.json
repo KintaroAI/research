@@ -1,5 +1,21 @@
 [
   {
+    "id": "branch-replay",
+    "track": "integration",
+    "title": "Can a deterministic update reproduce the same weights?",
+    "hypothesis": "will repeat the one-step control deterministically and time one hierarchical exception per old interval plus its remaining mean.",
+    "test": "Benchmark five variants of BF16 training updates with a fixed head count, four layers and the same synthetic inputs per start.",
+    "prerequisite": "Check block reductions, gradients, causality, optimizer controls, graph replay and picked tokens.",
+    "stop": "Stop on invalid correctness controls, nonfinite results or 20 minutes per command.",
+    "cost": "Five arms, two starts, three lengths on the 4090.",
+    "evidence": [
+      "F159",
+      "F161",
+      "F188",
+      "F196"
+    ]
+  },
+  {
     "id": "cursor-memory",
     "track": "integration",
     "title": "Can a fixed visual memory budget follow rare events across time?",

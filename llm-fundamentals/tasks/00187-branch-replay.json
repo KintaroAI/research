@@ -1,0 +1,77 @@
+{
+  "id": "branch-replay",
+  "plan": "llm-fundamentals/tasks/00187-branch-replay.md",
+  "plan_sha256": "b11e0cf03b536c759c25b4d08c72840a8eed115f8042b772f0ef3efe39a3a1fa",
+  "setup": "Benchmark five variants of BF16 training updates with a fixed head count, four layers and the same synthetic inputs per start.",
+  "claim": "Can a deterministic update reproduce the same weights?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "starts",
+      "op": "==",
+      "limit": 0,
+      "min_count": 5,
+      "reason": "Identical model inputs and initial parameters."
+    },
+    {
+      "metric": "errors",
+      "group": "reference",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3,
+      "reason": "Operator fixtures."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "optimizer",
+      "op": "==",
+      "limit": 0,
+      "min_count": 5,
+      "reason": "Optimizer steps, movement and zero rates."
+    },
+    {
+      "metric": "min",
+      "group": "edit",
+      "op": ">",
+      "limit": 0.0001,
+      "min_count": 5,
+      "reason": "Positive response."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "max",
+      "group": "repeat",
+      "op": "<=",
+      "limit": 0.02,
+      "min_count": 15,
+      "reason": "Repeat deterministic eager steps."
+    },
+    {
+      "metric": "max",
+      "group": "causal",
+      "op": "<=",
+      "limit": 1e-05,
+      "min_count": 5,
+      "reason": "No suffix effects on earlier positions."
+    },
+    {
+      "metric": "max",
+      "group": "loss",
+      "op": "<=",
+      "limit": 0.01,
+      "min_count": 5,
+      "reason": "One step eager precision."
+    },
+    {
+      "metric": "max",
+      "group": "relative",
+      "op": "<=",
+      "limit": 0.02,
+      "min_count": 5,
+      "reason": "Weight change comparison."
+    }
+  ]
+}

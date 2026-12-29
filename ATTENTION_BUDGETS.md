@@ -118,3 +118,12 @@ Compare against equal average work, the same worst-case deadline and
 a strong fixed policy. Score the rare, hard cases separately from
 ordinary text. Better reconstruction alone does not prove better
 reasoning.
+
+## Defer some merges until idle time
+
+**User proposal, December 29.** Preserve incoming tokens when
+writing a refined summary would compete with live prediction. Give
+maintenance a separate credit budget and allow full reads when
+warranted. Target O(n log n) routine work over n arrivals. Keep
+a fallback for long busy periods. Record space and service costs
+as well as accuracy. See the [five-priority study](TREE_RESEARCH.md#separate-foreground-reads-and-background-maintenance).
