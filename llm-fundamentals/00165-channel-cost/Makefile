@@ -16,3 +16,6 @@ run:
 	$(PYTHON) -Bu ../dev/channel_cost.py run "$(OUT)"
 verify:
 	CUDA_VISIBLE_DEVICES="" $(PYTHON) -Bu ../dev/check_channel_cost.py "$(OUT)"
+.PHONY: page
+page:
+	$(PYTHON) -B ../dev/show_channel_cost.py "$(OUT)"
