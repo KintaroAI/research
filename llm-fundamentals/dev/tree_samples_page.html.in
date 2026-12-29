@@ -140,7 +140,6 @@ details p{max-width:97ch;margin-top:7px}
 <p id="scope"></p>
 <div class="readers" id="readers"></div>
 <p class="fine" id="basis">Loss and byte accuracy use 8,388,608 held target bytes after equal training exposure. Lower loss is better. F159 measures milliseconds per update on separate synthetic batches on one RTX 4090.</p>
-<div class="readers" id="readers"></div>
 <details><summary>How the comparison works</summary>
 <p>Each start fixes the training byte order within a context. Tree and Dense share initial weights. All readers trained on 1,638,400,000 targets and normalize each query and key before pooling. Dense and Tree have 3.22 million parameters each. Cross has 1.64 million.</p>
 <p>At 2,048 bytes all three trained on a 4090. At 8,192 bytes Tree used a 4090 while Dense and Cross used a 3090. Hardware can affect small differences in loss. F159 measures the median cost of a full training update on random bytes at the corresponding batch shape. These timings exclude generation.</p>
