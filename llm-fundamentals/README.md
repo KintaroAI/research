@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-29)** · 151 experiments listed. [F00148](00148-rate-check/README.md). At 20k Dense collapsed with and without graph replay at 0.0015. Reducing the rate to 0.0003 reached 0.841–0.842 bits/byte.
+**State (2026-12-29)** · 153 experiments listed. [F00146](00146-story-depth/README.md). All four 100k TinyStories fits deteriorated at 0.0015. F149 repeats at 0.0003.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -318,11 +318,11 @@ pip install torch numpy
 | [00143-crossed](./00143-crossed/) | Complete | Two starts, seven models, 1,200 updates of 8 × 2,048 each. Cross beat Dense, Fixed and Random on held bytes. Separate repeated-cue fits scored 97.27–100%, falling to 12.5% under erasure. Updates ranged from 44% slower at the training shape to 2.90× faster at 32,768. |
 | [00144-graph](./00144-graph/) | Complete | Three shuffled timing rounds per shape. At 8 × 2,048 CUDA graph capture cut Cross time 26.7% but it still took 8.99 ms against Dense at 7.79. At 1 × 8,192 Cross ran 1.66× as fast. |
 | [00145-rare-cue](./00145-rare-cue/) | Blocked | Two Dense pilots failed the two-digit control. Random placement gave 582/1,344 correct and centered 576/1,344 in conflicts. Stopped before testing pooling. |
-| [00146-story-depth](./00146-story-depth/) | Running | Longer TinyStories fits with matched data and time. Compare held text scores and uncurated completions. |
+| [00146-story-depth](./00146-story-depth/) | Negative | 100k updates at 0.0015. Both models deteriorated. Cross trailed Dense by 0.192 and 0.618 bits/byte. F149 tests a lower rate. |
 | [00147-typed-cue](./00147-typed-cue/) | Inconclusive | Cross passed at 128 copies. At 16 copies it got 929/1,536 and 1,536/1,536 while Exact was perfect. The first main Dense control missed single digits. |
 | [00148-rate-check](./00148-rate-check/) | Complete | One start, 20k steps per fit on the 3090. Dense at 0.0015 collapsed in both graph and eager modes. At 0.0003 it reached 0.84221 and 0.84087 bits/byte. |
-| [00149-story-rate](./00149-story-rate/) | Planned | Repeat the long TinyStories comparison at 0.0003 if the short stability controls pass. |
-| [00150-thin-cue](./00150-thin-cue/) | Planned | Match 2,400 single-cue updates with a 128-to-16-to-one curriculum. |
+| [00149-story-rate](./00149-story-rate/) | Running | Repeating 100k TinyStories updates at 0.0003 after all twelve checks passed. |
+| [00150-thin-cue](./00150-thin-cue/) | Running | Match 2,400 single-cue updates with a 128-to-16-to-one curriculum. |
 | [00151-qk-scale](./00151-qk-scale/) | Planned | Compare Dense and Cross at the high rate with and without head-wise query and key normalization. |
 | [00152-story-name](./00152-story-name/) | Planned | Swap a single name in a held story and measure the response at the next mention, split by distance. |
 

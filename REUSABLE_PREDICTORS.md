@@ -24,19 +24,20 @@ remote summaries. [Explore the crossover](/home/user/data/research/llm-fundament
 
 **Active through 06:01 CST on 29 December.** [F144](llm-fundamentals/00144-graph/README.md)
 validated CUDA graph replay. At 8 × 2,048 Cross took 8.99 ms and Dense
-7.79 ms. [F146](llm-fundamentals/tasks/00134-story-depth.md) passed setup.
-The high-rate fits lost accuracy after early gains. [F148](llm-fundamentals/00148-rate-check/README.md)
+7.79 ms. [F146](llm-fundamentals/00146-story-depth/README.md) lost accuracy
+after early gains on all four 100k fits. [F148](llm-fundamentals/00148-rate-check/README.md)
 confirmed the failure with and without graph replay. Both 0.0003
-controls reached about 0.84 bits/byte by 20k. Verify F146 and run
-[F149](llm-fundamentals/00149-story-rate/README.md) at 0.0003. Check
-`systemctl --user status setup149` and `./lab status story149`.
-Use `/tmp/loglm-4aJuAh/149/001_stories` and the shared F146 cache.
+controls reached about 0.84 bits/byte by 20k. [F149](llm-fundamentals/00149-story-rate/README.md)
+passed all twelve setup checks. Check `systemctl --user status stories149`
+and `./lab status story149`. Live in `/tmp/loglm-4aJuAh/149/001_stories`.
+If stable on both starts, run Exact, Tree, Local and Small in pairs
+using `/tmp/loglm-4aJuAh/start149`. Audit all saved fits before
+[F152](llm-fundamentals/tasks/00140-story-name.md).
 [F147](llm-fundamentals/00147-typed-cue/README.md) got 60.5% and
 100% with 16 repeats. The first Dense replication missed single digits.
 [F150](llm-fundamentals/00150-thin-cue/README.md) compares direct practice and thinning.
-Use
-the open probes only. Check the lab ledgers before resuming.
-Local F146 scratch is `/tmp/loglm-4aJuAh/001_stories`. Use `./lab status stories146` and `systemctl --user status stories146`. The Dense run resumed at 25k after the shell received SIGTERM. See `main146.log` beside the scratch folder.
+[F151](llm-fundamentals/00151-qk-scale/README.md) will test normalization
+after F150. Keep the closed exam sealed.
 
 **Image result.** [C116](column/00116-recursive-reuse/README.md)
 combined two frozen visual comparisons. Both starts solved all held

@@ -1338,3 +1338,11 @@ a permanent freeze.
 showed deterioration on both captured and eager high-rate fits. Lower
 rates passed both modes within 0.00134 bits/byte. Retain graph replay.
 Require fresh long checks before drawing conclusions about quality.
+
+## Reassign the high-rate control budget to stable fits
+
+**29 December 2026.** Both Dense and Cross failed to retain early
+learning through 100k steps in [F146](llm-fundamentals/00146-story-depth/README.md).
+The high-rate controls would compare against an unstable reference.
+Keep the negative result. Requalify the same four controls at the
+lower schedule in F149, contingent on both primary starts.

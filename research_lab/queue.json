@@ -75,20 +75,6 @@
     ]
   },
   {
-    "id": "story-depth",
-    "track": "main",
-    "title": "Compare longer TinyStories learning",
-    "cost": "4090, matched byte streams",
-    "hypothesis": "Cross stays close to full attention in held story loss after much more training.",
-    "test": "Match the data and schedule, evaluate at equal time too. Read uncurated completions. Include fresh held stories and a control with no distant summaries.",
-    "prerequisite": "Check exact story and target separation, correct byte alignment and causal inference. Qualify any faster training path.",
-    "stop": "No quality substitution claim if Dense is undertrained or if the effect reverses across starts.",
-    "evidence": [
-      "F143",
-      "F9"
-    ]
-  },
-  {
     "id": "fresh-reentry",
     "track": "main",
     "cost": "CPU, fresh paired continuation",

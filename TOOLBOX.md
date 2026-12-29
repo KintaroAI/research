@@ -1391,15 +1391,19 @@ updates only. [Explore the crossover](/home/user/data/research/llm-fundamentals/
 batch and rate in place. Verify optimizer steps and compare eager
 displacement. At 8 × 2,048 replay cut Cross time 26.7% but it still took
 15.4% longer than captured Dense. At 1 × 8,192 Cross ran 1.66× as fast.
-These are disposable timing updates. [F146] is testing longer story fits
-at equal time and data.
+These are disposable timing updates. [F146] trained 100k times per fit.
+At 0.0015, both readers learned then deteriorated. At six minutes
+Cross led by 1.736 bits/byte on one start and trailed by 0.171 on the
+other. Both final comparisons favored Dense, but neither model wrote
+coherent stories. Inspect stability before rating an architecture.
+[Read the samples](/home/user/data/research/llm-fundamentals/exp_00146/001_stories/comparison.html).
 
 [F148] crossed execution mode with peak learning rate on the 3090.
 On the same Dense start, 0.0015 led at 7,700 updates but collapsed by
 15,400 in both modes. At 20k the two runs at 0.0003 were within 0.00134
 bits/byte of each other at 0.841–0.842. Confirm the full model stays
 healthy before comparing capacity. [Inspect all four traces](/home/user/data/research/llm-fundamentals/exp_00148/001_rate/comparison.html).
-[F149] will requalify the lower rate on the 4090.
+[F149] passed setup on the 4090 and is testing the lower rate.
 [F151] is testing per-head query and key normalization at the higher rate.
 [F152] plans to test a changed name at its next mention in a held story.
 

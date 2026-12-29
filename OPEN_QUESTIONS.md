@@ -634,3 +634,10 @@ the address mapping still be learned?
 supported a fivefold rate reduction in one 20,000-update Dense test.
 Can both attention paths reach 100k reliably? Can bounded query and key
 scales make the original rate usable?
+
+## Is apparent quality at a fixed clock stable?
+
+**29 December 2026.** [F146](llm-fundamentals/00146-story-depth/README.md)
+found a temporary Cross recovery at six minutes in one fit. On a
+healthy schedule do pooled summaries help recover a detail from
+an older passage? Use a disjoint pair of name interventions in F152.
