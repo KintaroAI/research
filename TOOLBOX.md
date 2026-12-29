@@ -1734,7 +1734,10 @@ All hierarchical readers learned faster early. No long-memory claim.
 
 [F204] will test whether attention on decoded roots can choose exact details to retrieve.
 
-[F210] will localize the need for exact blocks within four layers.
+[F210] **Locate the layer that needs direct access.** In two frozen readers,
+one wider fourth layer kept 92 and 90 medium name pairs versus Dense
+95 and 98. The other individual layers kept at most two each. Ordinary
+prediction loss more than tripled. Check both tasks after each intervention.
 
 [F211] will check if giving more detail to shorter intervals improves the frozen language reader.
 

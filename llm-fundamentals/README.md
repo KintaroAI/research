@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-29)** · 214 experiments listed. [F00209](00209-attention-moments/README.md). More time groups beat projected covariance at comparable work.
+**State (2026-12-29)** · 214 experiments listed. [F00210](00210-span-probe/README.md). The last layer recovered names. Ordinary loss rose sharply.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -382,7 +382,7 @@ pip install torch numpy
 | [00207-attention-content](./00207-attention-content/) | Negative | Key grouping lowered the tail. Its late aggregate error rose 1.51% and 0.44% versus chronological means. |
 | [00208-attention-menu](./00208-attention-menu/) | Passed | Tuned cut head output error 3.52% and 3.38% versus Time8 at equal charged cost. Its lead over width alone was below 1%. |
 | [00209-attention-moments](./00209-attention-moments/) | Negative | Two directions cut late error 3.05% and 3.10% against Time16. Even Time32 gave lower pooled error. |
-| [00210-span-probe](./00210-span-probe/) | Planned | Can one wide layer recover changed names? |
+| [00210-span-probe](./00210-span-probe/) | Passed on medium recall | Widening only the last layer recovered 92 and 90 pairs versus Dense 95 and 98. Ordinary loss more than tripled, with zero long pairs. |
 | [00211-menu-transfer](./00211-menu-transfer/) | Planned | Can short intervals improve TinyStories prediction? |
 | [00212-prompt-retry](./00212-prompt-retry/) | Planned | Can exact reads rescue a requested detail after cheap history? |
 | [00213-branch-bridge](./00213-branch-bridge/) | Planned | Can a single exact window be trained beside hierarchical reads? |

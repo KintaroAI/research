@@ -1032,3 +1032,8 @@ showed that QueryFixed already retained every eligible top key. Measure the cost
 ## Which same-duration observations matter to a later question?
 
 **29 December 2026.** [V488](visual-motor-agent/00488-cursor-flash/README.md) showed that median ranking could not handle distracting and useful events of equal duration. Test whether a query can recover either type from retained records.
+
+## Which old entries sustain ordinary text after narrowing attention?
+
+**29 December 2026.** [F210](llm-fundamentals/00210-span-probe/README.md)
+kept most medium names through one wider fourth layer, but ordinary loss rose sharply. Compare raw anchors, vote counts and content before expanding the window.

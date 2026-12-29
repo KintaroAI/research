@@ -111,3 +111,5 @@ even if no query visits them. Charge work wherever it occurs.
 * [F208](llm-fundamentals/00208-attention-menu/README.md) · Tuned cut head output error 3.52% and 3.38% versus Time8 at equal charged cost. Its lead over width alone was below 1%.
 
 * [F209](llm-fundamentals/00209-attention-moments/README.md) · Two directions cut late error 3.05% and 3.10% against Time16. Even Time32 gave lower pooled error.
+
+* [F210](llm-fundamentals/00210-span-probe/README.md) · Widening only the last layer recovered 92 and 90 pairs versus Dense 95 and 98. Ordinary loss more than tripled, with zero long pairs.

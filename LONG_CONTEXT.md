@@ -227,3 +227,13 @@ resembles the event. This remains a proposal for video.
 * Time construction, prompt processing and cached steps separately.
   Count bytes stored, candidates scored, discarded nodes and exact reads.
   Perturb future inputs and compare the actual prefixes.
+
+### Where to widen the view
+
+[F210](llm-fundamentals/00210-span-probe/README.md) narrowed
+the frozen Dense models to the current causal and one previous
+128-byte block. Widening just the last layer to four previous blocks
+recovered 92 and 90 medium distance names, versus Dense 95 and 98.
+Any other individual layer recovered at most two. Ordinary bits per
+byte more than tripled and none of the 640+ pairs survived. Test
+ordinary prediction and evidence at gaps beyond the window separately.
