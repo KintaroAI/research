@@ -57,7 +57,10 @@ and `/tmp/loglm-4aJuAh/156/main.log`. Both primary pairs stayed healthy. Cross w
 byte behind. Exact and Tree are training. Finish checks after Tree,
 then try F158 on GPU 1. After F158, benchmark normalized update
 cost in [F159](llm-fundamentals/tasks/00147-normalized-cost.md)
-if 10 minutes and the publication reserve remain. Keep the closed exam sealed.
+if 10 minutes and the publication reserve remain. The Tree
+control led on both F156 starts. If F159 timings allow, run
+[F161](llm-fundamentals/tasks/00149-tree-long.md) before 11:49 UTC
+on the 4090. Keep quality and same-device timings separate. Keep the closed exam sealed.
 
 **Image result.** [C116](column/00116-recursive-reuse/README.md)
 combined two frozen visual comparisons. Both starts solved all held

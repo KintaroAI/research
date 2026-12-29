@@ -1,5 +1,20 @@
 [
   {
+    "id": "tree-long",
+    "track": "main",
+    "title": "Can full channel mixing preserve long-context training quality?",
+    "hypothesis": "Tree at native length 8192 retains the F156 quality improvement over Cross and approaches Dense.",
+    "test": "Fresh normalized Tree on the F157 data, 100k updates on the 4090, matched draw and seed comparisons to the verified 3090 reference.",
+    "prerequisite": "F156 Tree trained successfully. Requalify F157 native ordering, normalized graph, direct attention and actual 4090 cost.",
+    "stop": "No unfinished or unhealthy fit supports the claim. Avoid speed claims across devices or generalization from one start.",
+    "cost": "4090 after F159, check time before each complete fit",
+    "evidence": [
+      "F156",
+      "F157",
+      "F159"
+    ]
+  },
+  {
     "id": "summary-content",
     "track": "main",
     "title": "Does Cross benefit from matching the older text?",
