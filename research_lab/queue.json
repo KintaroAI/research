@@ -1,5 +1,33 @@
 [
   {
+    "id": "sparse-text",
+    "track": "main",
+    "cost": "4090, two seeds and matched scaling tests",
+    "title": "Mix distant text and neighboring channels without dense matrices",
+    "hypothesis": "Short causal windows plus a logarithmic hierarchy can preserve useful history. Regrouping channels can reduce projection work.",
+    "test": "Compare with fused full attention and matched local controls. Measure held text, long-distance signal, peak memory and full update time separately.",
+    "prerequisite": "Prove causality, verify gradients and scores, and show the true distant cue is informative.",
+    "stop": "Stop if no learning, a failed control or the time budget is reached. Claim speed only where measured.",
+    "evidence": [
+      "F9",
+      "F19"
+    ]
+  },
+  {
+    "id": "patch-logic",
+    "track": "exploration",
+    "cost": "3090, small open images",
+    "title": "Compose tiny attention cells across overlapping image patches",
+    "hypothesis": "A shared patch reader can supply a second plane with enough information for a nonlinear decision.",
+    "test": "Score held-out logic on images, inspect the intermediate plane and break communication for a control.",
+    "prerequisite": "Test correct and corrupted inputs. Show the logical task cannot be solved from a single local cue.",
+    "stop": "Stop if a required cue is unavailable or if the control renders the task uninformative.",
+    "evidence": [
+      "C109",
+      "C112"
+    ]
+  },
+  {
     "id": "fresh-reentry",
     "track": "main",
     "cost": "CPU, fresh paired continuation",
@@ -8,7 +36,11 @@
     "test": "Freeze the F142 rule. Compare Second, Error, Always and Reentry on unseen streams and both switch directions. Time actual cached predictions. Count genuine reentries separately.",
     "prerequisite": "Check both specialists alone, a difficult first return for Busy and enough true reentries in each direction. F142 had only six toward Shakespeare.",
     "stop": "Keep Second if either seed misses the quality or cost limits. Require an advantage on switches in both directions.",
-    "evidence": ["F142", "F141", "F140"]
+    "evidence": [
+      "F142",
+      "F141",
+      "F140"
+    ]
   },
   {
     "id": "small-backup",
@@ -19,7 +51,11 @@
     "test": "Compare F134 Interface and a full copy on the same irregular arrivals, alarm and routing. Measure acquisition, first returns, weights, moments and work.",
     "prerequisite": "A full copy must acquire the new style and recover the old one. Check isolated skill and routed access separately.",
     "stop": "Reject savings that trade away either skill. If isolated readers pass but deployed forecasts fail, investigate access first.",
-    "evidence": ["F134", "F135", "F132"]
+    "evidence": [
+      "F134",
+      "F135",
+      "F132"
+    ]
   },
   {
     "id": "request-history",
@@ -30,7 +66,11 @@
     "test": "On fresh layouts with controlled detector faults, compare the first 21 records and adaptive questions against the same buffer with fixed questions, recent records and full history. Count practice errors.",
     "prerequisite": "Verify that the raw input can solve the failed cases. Count missed requests as well as answered ones.",
     "stop": "Stop if adaptive questions lose their advantage or recover less than 90% of the full-history error reduction.",
-    "evidence": ["C112", "C111", "C110"]
+    "evidence": [
+      "C112",
+      "C111",
+      "C110"
+    ]
   },
   {
     "id": "recursive-reuse",
@@ -41,7 +81,11 @@
     "test": "Hold out second-level pairings. Compare learned wiring, shuffled wiring and relearning at 16, 32 and 64 answers. Score before learning as well as after.",
     "prerequisite": "Test each frozen component and an oracle route. Report representable cases and all cases separately.",
     "stop": "A short-budget advantage must beat both shuffling and relearning at matched cost. Do not claim zero-shot reuse after feedback.",
-    "evidence": ["C109", "C107", "C112"]
+    "evidence": [
+      "C109",
+      "C107",
+      "C112"
+    ]
   },
   {
     "id": "rewire",
@@ -52,7 +96,11 @@
     "test": "Vary when scenes become walks. Compare a new choice near observation 32 against waiting once, confirming, fixed and shuffled wiring with equal information and work.",
     "prerequisite": "Check whether multiple groupings make the same predictions. Score downstream error on disambiguating examples and count refusals.",
     "stop": "Reject a connectivity gain that disappears at equal work or depends on refusing more cases.",
-    "evidence": ["C108", "C106", "S35"]
+    "evidence": [
+      "C108",
+      "C106",
+      "S35"
+    ]
   },
   {
     "id": "vision-transfer",
@@ -63,6 +111,11 @@
     "test": "Pass identical true clips through the proposed codec before prediction. Check exact objects, action, every alignment, overlap and blocked cases. Then contrast a frozen readout with deployed forecasts.",
     "prerequisite": "Recover known good and bad codec verdicts. Match weights, raster, temporal packing and groups to the planned task.",
     "stop": "Block downstream claims on any required group failure. Requalify after a change in representation.",
-    "evidence": ["V450", "V451", "V452", "V457"]
+    "evidence": [
+      "V450",
+      "V451",
+      "V452",
+      "V457"
+    ]
   }
 ]

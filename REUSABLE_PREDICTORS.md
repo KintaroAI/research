@@ -14,6 +14,12 @@ do this without task names, announced switches or a human specifying how to divi
 
 [December 28 interactive guide](/home/user/data/research/2026-12-28/morning.html) · [All 90 reports, plans and demos](/home/user/data/research/2026-12-28/reports.html) · [Offline ZIP](/home/user/data/research/2026-12-28.zip)
 
+**Active study · 28 December, 23:32 Chicago.** Until 05:32 on 29 December at most,
+test subquadratic text processing on the 4090 and overlapping tiny attention cells on
+the 3090. See `./lab queue sparse-text` and `./lab queue patch-logic`. Check the actual
+input path, matched costs and broken controls before claims. The earlier long-term
+priority below remains queued.
+
 **Current result.** [F142](llm-fundamentals/00142-reentry/README.md)
 kept [F141](llm-fundamentals/00141-reopen/README.md)'s routes,
 started equal, then gave the incumbent 90% whenever the other
@@ -24,7 +30,7 @@ to stories. [Second](llm-fundamentals/00140-second-chance/README.md)
 still used fewer forecasts and had lower pooled first loss.
 [Explore the replay](/home/user/data/research/llm-fundamentals/exp_00142/001_reentry/comparison.html).
 
-**Next proposed comparison.** Run `./lab queue fresh-reentry`.
+**Deferred during this run.** Run `./lab queue fresh-reentry`.
 Keep 90/10 fixed. Test against Always, Second and Error on
 fresh streams with measured cached time and both switch
 directions. First establish specialist competence, challenge
