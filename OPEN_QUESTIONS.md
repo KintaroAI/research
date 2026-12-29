@@ -718,3 +718,10 @@ Measure false alarms, delay, continuous protection and reacquisition.
 favored full channels with pooled history. Does this hold at 8,192?
 Grouping reduced both connectivity and capacity. Could a narrower
 fully mixed control retain quality at the same number of parameters?
+
+## Can exact old positions survive compression?
+
+**29 December 2026.** [F158](llm-fundamentals/00158-normalized-name/README.md)
+saw both pooled readers drop from perfect nearby controls to zero
+distant pairs. Can a bounded number of exact tokens per range restore
+the signal without a quadratic search?

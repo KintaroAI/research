@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-29)** · 162 experiments listed. [F00156](00156-story-normalized/README.md). Normalized Tree led Dense on both short starts. Grouped projections hurt even with full attention. All eight fits remained healthy.
+**State (2026-12-29)** · 162 experiments listed. [F00158](00158-normalized-name/README.md). Both pooled readers scored 0/128 for distant paired names. Full attention retained some names but missed the required threshold.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -330,7 +330,7 @@ pip install torch numpy
 | [00155-cue-order](./00155-cue-order/) | Negative | Descending practice passed on 4/4 before singletons, alternating on 1/4 and reversed on 0/4. No ten-point lead over both alternatives on every start. All 12 perfect after 480 common updates. |
 | [00156-story-normalized](./00156-story-normalized/) | Negative for Cross | All eight 100k fits stayed stable. Dense 0.705 and 0.699, Cross 0.778 and 0.787. Tree led at 0.691 and 0.692 using full channels with pooled history. |
 | [00157-story-normalized-long](./00157-story-normalized-long/) | Running | Train with normalized queries and keys on two 8,192-byte rows and measure quality and speed. |
-| [00158-normalized-name](./00158-normalized-name/) | Planned | Test paired name changes with the verified F156 readers, conditional on stability. |
+| [00158-normalized-name](./00158-normalized-name/) | Negative | At 640+ intervening bytes, Tree and Cross followed both names in 0/128 on each start. Dense scored 52 and 63, Exact 41 and 44. Neither full reader reached the 64-case threshold. |
 | [00159-normalized-cost](./00159-normalized-cost/) | Planned | Measure normalized graph updates with crossed channels and pooled history independently. |
 | [00160-summary-content](./00160-summary-content/) | Planned | Replace remote summaries with the same positions in a separate stream. Test whether content matters. |
 | [00161-tree-long](./00161-tree-long/) | Planned | Train full channel projections with pooled history at 8,192 bytes after the F156 control won twice. |

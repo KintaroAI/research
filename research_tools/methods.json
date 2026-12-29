@@ -1709,7 +1709,7 @@
     ],
     "inputs": "A fixed byte context divisible by 128, projected keys and values, four layers at width 256. Each layer reads the previous full block and the causal part of the current block. Use half-open disjoint ranges for more distant history.",
     "outputs": "Next-byte logits, group and attention costs, peak memory and full update time. A streaming cache keeps two detailed blocks and cumulative means.",
-    "evidence": "F143 Cross used 1.64M parameters versus 3.22M Dense. It beat Fixed and Random on both starts. Separate fits recovered 97.27–100% of repeated distant cues. At 32,768 bytes one update ran 2.90× as fast as Dense. F144 CUDA graphs saved 26.7% of Cross time at 8 × 2,048. At 1 × 8,192 captured Cross ran 1.66× as fast as captured Dense. F147 replicated perfect 128-copy answers with Exact and Cross on both starts. Erasure gave 12.5%. F148 held the stream and weights constant. Both Dense modes reached about 0.84 bits per byte at 20k with peak rate 0.0003. F150 Cross recovered every single digit on both starts after training on 128 copies, then 16, then one. Erasure restored chance. F151 used unit RMS per head on each query and key before pooling. Both readers survived 20k high-rate updates on one start. F155 matched answer exposures. Before singletons only descending practice passed all four starts. All 12 were perfect after 480 common single-copy updates. F154 sustained a plain Cross reader at 0.00012 for 100k steps with 79.39% next-byte accuracy and 0.94129 bits per byte. F156 kept all eight 100k fits stable with per-head normalization. Full channels and compressed history (Tree) beat Dense by 0.01391 and 0.00713 bits per byte at similar update time. The first score under 0.8 came about 110 seconds earlier on both starts.",
+    "evidence": "F143 Cross used 1.64M parameters versus 3.22M Dense. It beat Fixed and Random on both starts. Separate fits recovered 97.27–100% of repeated distant cues. At 32,768 bytes one update ran 2.90× as fast as Dense. F144 CUDA graphs saved 26.7% of Cross time at 8 × 2,048. At 1 × 8,192 captured Cross ran 1.66× as fast as captured Dense. F147 replicated perfect 128-copy answers with Exact and Cross on both starts. Erasure gave 12.5%. F148 held the stream and weights constant. Both Dense modes reached about 0.84 bits per byte at 20k with peak rate 0.0003. F150 Cross recovered every single digit on both starts after training on 128 copies, then 16, then one. Erasure restored chance. F151 used unit RMS per head on each query and key before pooling. Both readers survived 20k high-rate updates on one start. F155 matched answer exposures. Before singletons only descending practice passed all four starts. All 12 were perfect after 480 common single-copy updates. F154 sustained a plain Cross reader at 0.00012 for 100k steps with 79.39% next-byte accuracy and 0.94129 bits per byte. F156 kept all eight 100k fits stable with per-head normalization. Full channels and compressed history (Tree) beat Dense by 0.01391 and 0.00713 bits per byte at similar update time. The first score under 0.8 came about 110 seconds earlier on both starts. F158 disjoint name interventions showed the difference between ordinary accuracy and copying. Dense followed both versions in 52 and 63 of 128, Exact in 41 and 44.",
     "limits": "At fixed width, work is O(T log T). Training capacity 2,048 bytes. Use consistent declared capacity for padding. Only two starts per main condition.",
     "negative": {
       "F143": "Local alone had lower story loss. Removing remote means barely affected held text. Cross took 44% longer at 8 × 2,048 and used more memory at 32,768. No speedup claim for cached decoding.",
@@ -1724,7 +1724,8 @@
       "F155": "Alternating tied descending on one start. No ten-point lead on every start. The last repeated length and earlier order can both influence transfer.",
       "F152": "The replacement full Transformer failed before the name pilot. 167 distinct far stories qualified for 128 cases. Inputs and edits verified independently, no scores.",
       "F154": "The same 0.00012 lost Dense by 30k. Only one Cross fit. Erasure cost 0.00097 bits per byte. Story continuations lost characters and objects.",
-      "F156": "Cross missed +0.05 at time and data on both starts. Grouping hurt even with full attention. Tree peak allocation rose 5–7%. Neither summary erasure effect was robust across starts. Samples often dropped the actors."
+      "F156": "Cross missed +0.05 at time and data on both starts. Grouping hurt even with full attention. Tree peak allocation rose 5–7%. Neither summary erasure effect was robust across starts. Samples often dropped the actors.",
+      "F158": "Both pooled readers had 0/128 at 640+ bytes despite strong original-name scores. The full-attention controls missed the threshold of 64 so the stronger causal attribution is unconfirmed."
     },
     "code": [
       "llm-fundamentals/dev/crossed.py:Projection",
@@ -1762,12 +1763,14 @@
       "llm-fundamentals/dev/normalized_stories.py",
       "llm-fundamentals/dev/story_normalized.py:Reader",
       "llm-fundamentals/dev/story_budget.py:report",
-      "llm-fundamentals/dev/story_blind.py"
+      "llm-fundamentals/dev/story_blind.py",
+      "llm-fundamentals/dev/normalized_name.py",
+      "llm-fundamentals/dev/check_story_name.py:verdict"
     ],
     "related": {
       "banded-feedforward-weights": "Distinguish an actual smaller matrix multiplication from a masked dense layer.",
       "multiscale-local-attention": "Keep nearby exact data and summarize what is further away."
     },
-    "next": "Test the full-channel Tree at 8192, measure cost on one GPU and probe older story content. Keep conditional intervals separate from seed variation."
+    "next": "Give each older range a few exact keys and values alongside its mean. Compare to an equal random sample and track both name recall and wall time."
   }
 }

@@ -34,9 +34,9 @@ bits/byte, erasure cost 0.00097, poor continuity across sentences.
 Dense collapsed by 30k. [F152](llm-fundamentals/00152-story-name/README.md)
 verified the inputs. Dense failed the F154 prerequisite at 30k so
 F152 stopped before the pilot.
-[F158](llm-fundamentals/tasks/00146-normalized-name.md) will test the
-same name changes only after two healthy F156 starts and independent
-verification of all included fits.
+[F158](llm-fundamentals/00158-normalized-name/README.md)
+verified 0/128 distant name pairs for both pooled readers. Dense
+got 52 and 63. See `./lab queue tree-landmarks` for a follow-up.
 [F147](llm-fundamentals/00147-typed-cue/README.md) got 60.5% and
 100% with 16 repeats. The first Dense replication missed single digits.
 [F150](llm-fundamentals/00150-thin-cue/README.md) got 1,536/1,536 with
@@ -54,8 +54,8 @@ independent checks on completion. Then [F160](llm-fundamentals/tasks/00148-summa
 tests replacing older summaries with those from unrelated stories. F153 is deferred. [F156](llm-fundamentals/00156-story-normalized/README.md)
 kept all eight fits stable. Tree with full channels and pooled
 history led at 0.691 and 0.692 bits per byte. Cross finished
-0.074–0.088 behind Dense. Check `./lab status names158` on GPU 1.
-Then benchmark normalized update cost in [F159](llm-fundamentals/tasks/00147-normalized-cost.md).
+0.074–0.088 behind Dense. Check `./lab status timing159` on GPU 1 for
+the benchmark of normalized update cost in [F159](llm-fundamentals/tasks/00147-normalized-cost.md).
 If F159 timings allow, run
 [F161](llm-fundamentals/tasks/00149-tree-long.md) before 11:49 UTC
 on the 4090. Keep quality and same-device timings separate. Keep the closed exam sealed.

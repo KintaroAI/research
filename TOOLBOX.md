@@ -1449,7 +1449,13 @@ Restore the normalization during inference. It adds no weights.
 [Inspect the trajectories](/home/user/data/research/llm-fundamentals/exp_00151/001_scale/comparison.html).
 [F152] identified 512 held stories and 32 near controls for a paired
 name change. Both CPU reconstructions matched. The F154 Dense fit
-failed the prerequisite. No model scored. [F158] keeps the probe and requires healthy normalized F156 readers.
+failed the prerequisite. No model scored. [F158] changed the character name earlier in each of 512 stories.
+All four primary readers solved all 32 near pilots. At 640+ bytes
+the pooled readers gave the right answer in both variants in 0/128
+cases each. Cross scored 84–86% on unaltered versions and just
+50% on balanced variants. Full attention preserved a signal. Dense
+got 52 and 63, Exact 41 and 44. Neither cleared 64 on both starts.
+[Inspect both versions](/home/user/data/research/llm-fundamentals/exp_00158/001_names/comparison.html).
 [F154] sustained Cross for 100k at 0.00012. Dense collapsed by
 30k. Cross reached 0.94129 bits/byte but quickly lost track of
 characters. Removing remote summaries cost just 0.00097 bits/byte.

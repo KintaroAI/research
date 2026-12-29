@@ -1,5 +1,20 @@
 [
   {
+    "id": "tree-landmarks",
+    "track": "main",
+    "title": "Can a few exact past positions restore names in a pooled reader?",
+    "hypothesis": "Keeping exact key and value pairs from each older range allows names to influence the next mention without losing the training advantage.",
+    "test": "Compare Tree with a fixed number of exact positions per older range against random positions at the same budget. Test one distinguishing name among ordinary words.",
+    "prerequisite": "Full attention must demonstrate robust paired recall. Check causal selection and scoring before training. Measure scaling of search and retrieval.",
+    "stop": "Report any loss in speed or likelihood. Stop if selection is quadratic or a matched random control does as well.",
+    "cost": "Start on a small open copying task",
+    "evidence": [
+      "F158",
+      "F156",
+      "F155"
+    ]
+  },
+  {
     "id": "tree-long",
     "track": "main",
     "title": "Can full channel mixing preserve long-context training quality?",
@@ -56,21 +71,6 @@
     "evidence": [
       "C121",
       "C120"
-    ]
-  },
-  {
-    "id": "normalized-name",
-    "track": "main",
-    "title": "Does a story name influence the next mention under normalized attention?",
-    "hypothesis": "Distant name changes transfer through pooled history beyond the local window.",
-    "test": "Reapply the F152 paired probe, reader checks, near calibration and remote erasure with all verified stable F156 pairs.",
-    "prerequisite": "Both normalized F156 starts qualified on both readers. Full CPU intervention audit and passing near trials.",
-    "stop": "Stop before scoring on any unstable primary or failed pilot. Require effects beyond fixed name priors.",
-    "cost": "CPU and 4090 after F156, 512 held stories and 32 pilot stories",
-    "evidence": [
-      "F152",
-      "F156",
-      "F155"
     ]
   },
   {

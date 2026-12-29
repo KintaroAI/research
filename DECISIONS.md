@@ -1434,3 +1434,10 @@ found the smaller grouped reader slower and less accurate even when
 restored to full attention. The pooled reader with full channels led
 Dense on both starts. Test its cost and quality at native 8,192.
 Keep the poor continuity of both sampled primaries visible.
+
+## Keep name interventions alongside natural byte loss
+
+**29 December 2026.** [F158](llm-fundamentals/00158-normalized-name/README.md)
+found strong original-name accuracy and chance balanced accuracy
+in the same models. Test paired alternatives and strengthen the
+positive control before making claims about memory.
