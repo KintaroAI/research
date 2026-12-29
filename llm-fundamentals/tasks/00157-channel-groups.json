@@ -1,0 +1,77 @@
+{
+  "id": "channel-groups",
+  "plan": "llm-fundamentals/tasks/00157-channel-groups.md",
+  "plan_sha256": "051f25282d827745d115a9b1501aded7241bb43547e9a50b323d7b78c3f3cee6",
+  "setup": "Repeat F166 with 256-wide groups. Compare partners changing once per projection and once per layer at identical parameter count and matching starts.",
+  "claim": "Is the group too narrow, or do partners change too often?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "identity",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Match F166 examples and starts across wide groups."
+    },
+    {
+      "metric": "link",
+      "group": "long",
+      "op": ">",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Check the remote byte."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "scorer",
+      "op": "==",
+      "limit": 0,
+      "min_count": 8192,
+      "reason": "Require known score controls."
+    },
+    {
+      "metric": "improvement",
+      "group": "same batch",
+      "op": ">",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Show real learning."
+    },
+    {
+      "metric": "sensitivity",
+      "group": "wrong bit",
+      "op": ">",
+      "limit": 0.001,
+      "min_count": 4,
+      "reason": "Detect wrong wiring."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "fp64",
+      "group": "logits",
+      "op": "<",
+      "limit": 1e-07,
+      "min_count": 4,
+      "reason": "Independent direct products, softmax and logits."
+    },
+    {
+      "metric": "suffix",
+      "group": "prefix",
+      "op": "<=",
+      "limit": 1e-05,
+      "min_count": 12,
+      "reason": "Causal prefixes must be exact."
+    },
+    {
+      "metric": "parity",
+      "group": "updates",
+      "op": "==",
+      "limit": 1,
+      "min_count": 4,
+      "reason": "Require complete normalization and optimizer checks."
+    }
+  ]
+}

@@ -12,6 +12,9 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+**After the controls** · [F169](llm-fundamentals/tasks/00157-channel-groups.md) will try 256-wide
+groups if at least 29 minutes remain. Check the device schedule and F166 results first.
+
 **Frozen follow-up** · [F168](llm-fundamentals/tasks/00156-channel-names.md) uses 370 name pairs
 short enough for 512-byte context. Wait for both F166 and F167 checkpoint checks.
 

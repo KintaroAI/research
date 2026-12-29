@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-29)** · 169 experiments listed. [F00165](00165-channel-cost/README.md). At width 2,048 with full attention, Butterfly and Cycle trained 2.39× and 3.89× faster than Dense on random bytes. F166 checks TinyStories learning.
+**State (2026-12-29)** · 170 experiments listed. [F00165](00165-channel-cost/README.md). At width 2,048 with full attention, Butterfly and Cycle trained 2.39× and 3.89× faster than Dense on random bytes. F166 checks TinyStories learning.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -341,6 +341,7 @@ pip install torch numpy
 | [00166-channel-stories](./00166-channel-stories/) | Training | Do crossed channels learn TinyStories with full attention? |
 | [00167-channel-budget](./00167-channel-budget/) | Planned | Is it better to use a smaller ordinary Transformer? |
 | [00168-channel-names](./00168-channel-names/) | Planned | Can the crossed readers use an earlier name? |
+| [00169-channel-groups](./00169-channel-groups/) | Planned | Is the group too narrow, or do partners change too often? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 
