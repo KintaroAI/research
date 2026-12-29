@@ -1,6 +1,6 @@
 # Column
 
-Latest check (2026-12-29) · c/00115 · Complete. Both starts recovered every address on original and fresh scenes after including diagonal predictions in practice with only side questions.
+Latest check (2026-12-29) · c/00116 · Complete. A third reader composed two frozen comparisons at 48 updates. Continuing to train the fitted selector lost one of two starts.
 Self-organizing competitive categorization cell — a cortical minicolumn model.
 
 ## Repository Structure
@@ -36,6 +36,12 @@ choice set separately. Restricting the choices can hide wrong scores.
 [C115](00115-all-endpoints/README.md) tests all routes. It pins C113 and
 C114. Use the All snapshots under `exp_00115/001_all_endpoints/All` for
 full routing. Its reported gain concerns two starts with four corners.
+[C116](00116-recursive-reuse/README.md) pins C113 and C115 All steps
+0 and 512. It runs entirely on CPU. Run `make test verify view` for
+the saved comparison, including two independent boards, every request
+combination and a role swap. Check the number of representable cases
+as well as overall accuracy. Wrong routes can leave the upper reader
+with only a small fraction of valid inputs.
 
 ## Conventions
 

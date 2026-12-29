@@ -1,5 +1,20 @@
 [
   {
+    "id": "release-selector",
+    "track": "integration",
+    "title": "When can a frozen visual selector resume learning?",
+    "hypothesis": "Training the new reader first prevents an early destructive update of the selector.",
+    "test": "Contrast immediate, delayed and frozen selector learning at matched budgets. Check both known and fresh starts. Measure route collapse separately from the final answer.",
+    "prerequisite": "Reproduce the C116 failure and qualify both frozen comparisons on held placements.",
+    "stop": "Do not infer protection from a run with no immediate failures. A stationary pass does not establish adaptation.",
+    "cost": "CPU, matched visual composition",
+    "evidence": [
+      "C116",
+      "C115",
+      "C80"
+    ]
+  },
+  {
     "id": "thin-cue",
     "track": "main",
     "title": "Can a curriculum recover one remote detail?",
@@ -12,22 +27,6 @@
       "F147",
       "F145",
       "F143"
-    ]
-  },
-  {
-    "id": "recursive-reuse",
-    "track": "integration",
-    "cost": "two cue-directed boards and a small third reader",
-    "title": "Reuse a learned combination as a building block",
-    "hypothesis": "A frozen reader made from two detectors can itself be reused by another reader on unseen combinations.",
-    "test": "Freeze C115 and withhold new pairs of requests. Compare a new reader on frozen results, broken wiring and relearning. Score address changes as well as answers.",
-    "prerequisite": "Test each frozen component and an oracle route. Report representable cases and all cases separately.",
-    "stop": "A short-budget advantage must beat both shuffling and relearning at matched cost. Do not claim zero-shot reuse after feedback.",
-    "evidence": [
-      "C115",
-      "C109",
-      "C107",
-      "C112"
     ]
   },
   {

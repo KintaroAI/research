@@ -827,6 +827,10 @@ was clean. [Compare first corrections](/home/user/data/research/column/exp_00077
 
 ### Composing learned binary messages
 
+For two messages learned from **images**, see [C116]. A third
+reader combined the continuous outputs of frozen visual comparisons
+at a lower practice budget than learning the addresses again.
+
 Train the six-pair cells [C72] on adjacent XORs. Freeze the leaders.
 Offer eight answers and 16 distractors in shuffled positions to
 another layer [C74]. Each upper cell learns to predict the parity
@@ -1335,7 +1339,13 @@ fresh scenes. Exchanged cues gave half. More early errors preceded
 the improvement. The list of candidates and groups was supplied, and
 the linear sender passed too. [Inspect the choices](/home/user/data/research/column/exp_00115/001_all_endpoints/comparison.html).
 
-[C116] is testing a third reader over two frozen comparisons.
+[C116] sent two ordered comparison values to a third cell.
+Frozen routing solved all 73,728 withheld answers per start by 48
+updates. Relearning addresses scored 47.20% and 49.61% and caught up
+by 240. Shuffling a connection gave half. Continuing to update an
+already fitted selector lost one start. Each primitive had been learned
+earlier. Test a new combination separately from a new primitive.
+[Swap the board roles](/home/user/data/research/column/exp_00116/001_recursive_reuse/comparison.html).
 
 [Back to the problem list](#find-a-tool)
 

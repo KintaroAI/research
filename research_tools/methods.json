@@ -1282,9 +1282,9 @@
       "local readiness",
       "freeing updates"
     ],
-    "inputs": "Train eight local cells on adjacent bit pairs. Freeze the winners. Mix their outputs with 16 distractors and train upper cells on XORs of two disjoint pairs. Both stages receive separate feedback. C76 partitions valid message vectors into two halves and enumerates every compatible input pair. C78 reads two frozen tables and the correctness of the submitted answer. C79 passes current lower predictions before either layer updates. C80 freezes a lower leader on complete consistent coverage and at least 32 reports. Its budget starts a randomly assigned upper receiver.",
-    "outputs": "Four-input parity predictions, learned input identities, acquisition timing, donor interventions and actual pair calls across both layers. C76 separates valid explanations on familiar inputs from selecting one for a new context. C78 measures immediate correction, renewed mistakes on familiar practice and false displacements. C79 separates tests at equal updates and equal scene counts. C80 records wrong freezes, time to six complete paths and the extra projections.",
-    "evidence": "C74 solved 16 of 16 tasks on two layouts. Learned and true messages made zero mistakes per 8,192 predictions versus 4,024 resampled and 4,143 raw. Every one of 4,048 conflicting swaps followed the donor. C76 got all 16,384 held predictions right across four layouts with unique training support. Under ambiguity every cell learned both valid tables. C78 repaired all 16 wrong routes on one disagreement. Switch made 16 clean mistakes versus 64 for Count, which caught up on event four. C79 trained both layers from scene one and solved all 32 paths at 2,048 scenes. Both methods followed the donor on all 8,142 conflicts. C80 froze all 64 correctly versus 23 bad stops under matching schedules from other layouts. Six paths stabilized earlier than in Staged on every layout, with nine late errors versus 410.",
+    "inputs": "Train eight local cells on adjacent bit pairs. Freeze the winners. Mix their outputs with 16 distractors and train upper cells on XORs of two disjoint pairs. Both stages receive separate feedback. C76 partitions valid message vectors into two halves and enumerates every compatible input pair. C78 reads two frozen tables and the correctness of the submitted answer. C79 passes current lower predictions before either layer updates. C80 freezes a lower leader on complete consistent coverage and at least 32 reports. Its budget starts a randomly assigned upper receiver. C116 combines two continuous visual outputs, each accompanied by a supplied role.",
+    "outputs": "Four-input parity predictions, learned input identities, acquisition timing, donor interventions and actual pair calls across both layers. C76 separates valid explanations on familiar inputs from selecting one for a new context. C78 measures immediate correction, renewed mistakes on familiar practice and false displacements. C79 separates tests at equal updates and equal scene counts. C80 records wrong freezes, time to six complete paths and the extra projections. C116 classifies equality or which board alone has a disagreement.",
+    "evidence": "C74 solved 16 of 16 tasks on two layouts. Learned and true messages made zero mistakes per 8,192 predictions versus 4,024 resampled and 4,143 raw. Every one of 4,048 conflicting swaps followed the donor. C76 got all 16,384 held predictions right across four layouts with unique training support. Under ambiguity every cell learned both valid tables. C78 repaired all 16 wrong routes on one disagreement. Switch made 16 clean mistakes versus 64 for Count, which caught up on event four. C79 trained both layers from scene one and solved all 32 paths at 2,048 scenes. Both methods followed the donor on all 8,142 conflicts. C80 froze all 64 correctly versus 23 bad stops under matching schedules from other layouts. Six paths stabilized earlier than in Staged on every layout, with nine late errors versus 410. C116 combined two frozen visual comparison logits with a 467-parameter reader. Both starts solved 73,728 withheld answers by 48 updates.",
     "limits": "In C74 both stages and the type of intermediate feedback were supplied. The raw control had identical upper calls and fewer total calls. C76 holds out joint patterns. Every local input pattern and both layers’ tasks were practiced. C79 removes timing cues but supplies both local tasks.",
     "code": [
       "column/dev/frozen_messages.py:relations",
@@ -1308,14 +1308,19 @@
       "column/dev/local_readiness.py:scene",
       "column/dev/local_readiness.py:train",
       "column/dev/local_readiness.py:ready_times",
-      "column/dev/local_readiness.py:decide"
+      "column/dev/local_readiness.py:decide",
+      "column/dev/recursive_reuse.py:upper_logits",
+      "column/dev/recursive_reuse.py:mixture",
+      "column/dev/recursive_reuse.py:verdict",
+      "column/dev/check_recursive_reuse.py"
     ],
     "negative": {
       "C74": "Upper training saw all 128 valid message vectors. Total training and forwarding cost 40,960 pair evaluations versus 16,384 for Raw.",
       "C76": "With two solutions identical on practice, transfer was 50%. Half the receivers missed every answer. Message swaps still moved all predictions on disagreements.",
       "C78": "One false first disagreement displaced all correct choices. Confirm protected them but added 16 clean errors. Both solutions already ranked in the top two.",
       "C79": "At equal updates only 19 of 32 paths worked and 3,329 test answers failed. In every such case the upper learner lacked access to a required message.",
-      "C80": "The full horizon needed 11.7% more pair evaluations than Staged at equal updates. There were 12,113 live upper errors versus 9,736 on 38,272 more answers. Clean local feedback only."
+      "C80": "The full horizon needed 11.7% more pair evaluations than Staged at equal updates. There were 12,113 live upper errors versus 9,736 on 38,272 more answers. Clean local feedback only.",
+      "C116": "Relearning caught up by update 240. Jointly updating a fitted selector failed on one start. All request types individually familiar."
     },
     "related": {
       "slow-votes-and-fast-warnings": "Reuse the six-pair learner for both levels.",
@@ -1642,14 +1647,15 @@
       "latent plane",
       "cue-directed visual routing"
     ],
-    "inputs": "40 × 40 noisy images, four striped markers, 16 × 16 patches at stride eight, two supplied groups per comparison and end-to-end side feedback. C114 adds two cue tiles and freezes the underlying reader. C115 keeps the given groups and scores every candidate.",
-    "outputs": "A 4 × 4 × 3 plane, side and diagonal logits, whole-image accuracy and incorrect-connection controls.",
-    "evidence": "C113 used 920 shared parameters and learned every held comparison on two starts. At 64 updates, contrast-initialized attention was perfect while random attention was at chance. C114 froze both cells and trained a 474-parameter address reader on visual requests. One start got every held comparison. C115 let all candidate pairs compete during practice on side labels. Both starts recovered all 480 addresses and 23,040 answers per split.",
+    "inputs": "40 × 40 noisy images, four striped markers, 16 × 16 patches at stride eight, two supplied groups per comparison and end-to-end side feedback. C114 adds two cue tiles and freezes the underlying reader. C115 keeps the given groups and scores every candidate. C116 combines two continuous visual outputs, each accompanied by a supplied role.",
+    "outputs": "A 4 × 4 × 3 plane, side and diagonal logits, whole-image accuracy and incorrect-connection controls. C116 classifies equality or which board alone has a disagreement.",
+    "evidence": "C113 used 920 shared parameters and learned every held comparison on two starts. At 64 updates, contrast-initialized attention was perfect while random attention was at chance. C114 froze both cells and trained a 474-parameter address reader on visual requests. One start got every held comparison. C115 let all candidate pairs compete during practice on side labels. Both starts recovered all 480 addresses and 23,040 answers per split. C116 combined two frozen visual comparison logits with a 467-parameter reader. Both starts solved 73,728 withheld answers by 48 updates.",
     "limits": "C113 supplies endpoints. C114 supplies the candidate list and trains on all side comparisons. Both reuse all assignments and test only XOR.",
     "negative": {
       "C113": "A linear sender also passed at 768 updates. Neither attention nor overlap was established as necessary. Replacing a missing operand gave exactly half.",
       "C114": "The other start solved all side requests with the restricted list but only 75% with all choices. Diagonal exchanges changed zero of 3,840 required answers.",
-      "C115": "Masking diagonal routes left 240 wrong addresses in one start. All made more practice mistakes and required the supplied candidate list. A linear sender also passed."
+      "C115": "Masking diagonal routes left 240 wrong addresses in one start. All made more practice mistakes and required the supplied candidate list. A linear sender also passed.",
+      "C116": "Relearning caught up by update 240. Jointly updating a fitted selector failed on one start. All request types individually familiar."
     },
     "code": [
       "column/dev/patch_logic.py:patches",
@@ -1664,12 +1670,16 @@
       "column/dev/check_cue_endpoints.py",
       "column/dev/all_endpoints.py:nll",
       "column/dev/all_endpoints.py:decide",
-      "column/dev/check_all_endpoints.py"
+      "column/dev/check_all_endpoints.py",
+      "column/dev/recursive_reuse.py:upper_logits",
+      "column/dev/recursive_reuse.py:mixture",
+      "column/dev/recursive_reuse.py:verdict",
+      "column/dev/check_recursive_reuse.py"
     ],
     "related": {
       "composing-learned-binary-messages": "Check how far supplied routes can be replaced by learned use of earlier messages."
     },
-    "next": "Freeze the selector and hand two independent board comparisons to a third reader. Withhold pairings and break one connection."
+    "next": "Freeze the lower reader until the third one learns the relation. Test delayed updates before changing the addresses."
   },
   "causal-block-summaries-and-crossed-channels": {
     "aliases": [

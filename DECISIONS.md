@@ -1323,3 +1323,11 @@ practice and a cue curriculum before changing memory architecture.
 restored every missing address on the weaker start with matched
 candidate costs. Reuse this selector for the third reader. Reconsider
 if candidate costs grow too large or new visual families fail.
+
+## Protect visual routing while learning a new relation
+
+**29 December 2026.** In [C116](column/00116-recursive-reuse/README.md)
+the frozen route worked early on both starts. A fitted selector updated
+from the beginning collapsed on one. Use frozen rollout as a control
+when testing delayed release, and require adaptation before recommending
+a permanent freeze.

@@ -620,3 +620,10 @@ reader combine two frozen comparisons for new pairs of questions?
 passed all four pilot levels but Dense missed the clean singleton at
 start 1471. At equal total practice, does gradually removing copies
 help more than extra direct training? Recheck the weak start.
+
+## When can the old selector learn again?
+
+**29 December 2026.** [C116](column/00116-recursive-reuse/README.md)
+lost one start with joint updates. Does delaying selector updates until
+the third reader works preserve the addresses? Can a later change to
+the address mapping still be learned?
