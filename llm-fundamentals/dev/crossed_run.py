@@ -201,6 +201,140 @@ def train(out):
             del model, opt
 
 
+@torch.no_grad()
+def cue_eval(model, test, erase):
+    scores = []
+    with amp():
+        for group in test:
+            guess = torch.stack([model(x, last=True, erase=erase)[:, 48:56].argmax(-1)
+                                 for x in group])
+            scores.append(float((guess == torch.arange(8, device='cuda')).float().mean()))
+    return scores
+
+
+def cue(out):
+    test = cue_test().cuda().long()
+    for seed in SEEDS:
+        g = np.random.default_rng(seed+143000)
+        raw = g.integers(65, 91, (240, 1, T), dtype=np.uint8).repeat(8, axis=1)
+        labels = np.stack([g.permutation(8) for _ in range(len(raw))])
+        for i, m in enumerate(g.permutation(np.tile(CUE, 80))):
+            raw[i, :, 128*m:128*m+128] = 48+labels[i, :, None]
+        x = torch.from_numpy(raw).cuda().long()
+        y = torch.from_numpy(labels).cuda().long()
+        for arm in ('Dense', 'Local', 'Cross'):
+            stem = f'cue-{arm}-{seed}'
+            if (out/(stem+'.json')).exists():
+                print('Preserving', stem)
+                continue
+            model = make_model(arm, seed)
+            opt = optimizer(model, .001)
+            info = record(arm, seed, model)
+            info['history'] = []
+            for step in range(len(x)):
+                opt.zero_grad(set_to_none=True)
+                with amp():
+                    logits = model(x[step], last=True)[:, 48:56]
+                    val = F.cross_entropy(logits.float(), y[step])
+                if not math.isfinite(float(update(model, opt, val))):
+                    raise FloatingPointError((stem, step))
+                if (step+1)%40 == 0:
+                    info['history'].append(dict(step=step+1, loss=float(val.detach())))
+            info['accuracy'] = cue_eval(model, test, False)
+            info['erased'] = cue_eval(model, test, True)
+            print(stem, info)
+            store(out, stem, info, model)
+            del model, opt
+
+
+def measure(function, repeats):
+    times = []
+    for _ in range(4):
+        function()
+    torch.cuda.synchronize()
+    torch.cuda.reset_peak_memory_stats()
+    for _ in range(5):
+        start = time.perf_counter()
+        for _ in range(repeats):
+            function()
+        torch.cuda.synchronize()
+        times.append((time.perf_counter()-start)*1000/repeats)
+    return times, torch.cuda.max_memory_allocated()/2**20
+
+
+def clock_model(out, arm, t, b):
+    model = make_model(arm, SEEDS[0])
+    state = torch.load(out/f'text-{arm}-{SEEDS[0]}.pt', map_location='cpu', weights_only=True)
+    model.load_state_dict(state)
+    # Use identical device data for each arm at this shape. Discard timed updates.
+    rng = torch.Generator(device='cuda').manual_seed(143+t)
+    data = torch.randint(256, size=(b, t+1), device='cuda', generator=rng)
+    opt = optimizer(model, .0001)
+
+    @torch.no_grad()
+    def forward():
+        with amp():
+            model(data[:, :-1])
+
+    def full():
+        opt.zero_grad(set_to_none=True)
+        with amp():
+            value = loss(model, data)
+        update(model, opt, value)
+
+    loops = max(2, min(8, 65536//(t*b)))
+    forward_ms, peak = measure(forward, loops)
+    update_ms, train_peak = measure(full, loops)
+    return dict(arm=arm, t=t, b=b, params=sum(v.numel() for v in model.parameters()),
+                forward_ms=forward_ms, update_ms=update_ms, peak_mib=train_peak,
+                forward_peak_mib=peak, cost=cost(arm, t))
+
+
+def clock_projections(width, grouped):
+    g = width//128 if grouped else 1
+    maps = torch.nn.ModuleList(Projection(n, m, g) for n, m in
+                               [(width, 3*width), (width, width), (width, 4*width),
+                                (4*width, width)]).cuda().bfloat16()
+    x = torch.randn(1, 2048, width, device='cuda', dtype=torch.bfloat16)
+    wide = torch.randn(1, 2048, 4*width, device='cuda', dtype=torch.bfloat16)
+
+    @torch.no_grad()
+    def forward():
+        # Measure all four GEMMs including tensor layout costs, without attention.
+        for matrix in maps:
+            matrix(x if matrix.weight.size(1)*g == width else wide)
+
+    times, peak = measure(forward, 20)
+    return dict(width=width, groups=g, weights=sum(v.numel() for v in maps.parameters()),
+                forward_ms=times, peak_mib=peak)
+
+
+def timing(out):
+    target = out/'timing.json'
+    if target.exists():
+        raise FileExistsError(target)
+    import random
+    rng = random.Random(143)
+    arms = ['Dense', 'Small', 'Tree', 'Local', 'Cross']
+    timings = dict(rows=[], training_shape=[], projections=[], gpu=torch.cuda.get_device_name(),
+                   version=torch.__version__)
+    # Pin both position tables to keep their contribution to peak memory constant.
+    from crossed import sinusoid
+    for w in (192, 256):
+        sinusoid(w, torch.device('cuda:0'))
+    for b, t in [(1, 2**p) for p in range(9, 16)]+[(B, T)]:
+        rng.shuffle(arms)
+        for arm in arms:
+            row = clock_model(out, arm, t, b)
+            timings['rows' if b==1 else 'training_shape'].append(row)
+            print(b, t, arm, 'forward/update ms', statistics.median(row['forward_ms']),
+                  statistics.median(row['update_ms']), 'MiB', row['peak_mib'])
+    for w in (256, 512, 1024, 2048):
+        for grouped in (False, True):
+            timings['projections'].append(clock_projections(w, grouped))
+    save(target, timings)
+
+
 def require_setup(out):
     from sys import path
     path.insert(0, str(SPEC.parents[2]))
