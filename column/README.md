@@ -1,6 +1,6 @@
 # column
 
-**Current · 2026-12-29** · [c/00118](00118-selector-rate/README.md) · Complete. A tenfold smaller selector rate kept all addresses on four C117 replays. Symbol meanings stayed fixed.
+**Current · 2026-12-29** · [c/00119](00119-selector-swap/README.md) · Complete. Two symbols traded meanings. Neither selector rate learned both. Restart learned both by 480 updates. A permutation of frozen outputs solved it after one 256-label table.
 Self-organizing competitive categorization cell — a cortical minicolumn model.
 
 ## What
@@ -361,7 +361,7 @@ Pure CPU, PyTorch. ~5,000 steps/s for instantaneous and streaming.
 | [00116](00116-recursive-reuse/README.md) | Can a third reader use two frozen visual comparisons? | Complete · A new reader solved all 73,728 withheld answers at 48 updates in each start. Shuffling gave 50%. Relearning caught up at 240. Updating the fitted selector lost one start. |
 | [00117](00117-release-selector/README.md) | Can the visual selector resume learning after 48 updates? | Complete · All four delayed runs finished perfect but lost routing on 7–12 intermediate updates. Immediate ended at 50% on one known and one fresh start. Freezing kept all addresses. |
 | [00118](00118-selector-rate/README.md) | Will a tenfold smaller selector step preserve the addresses? | Complete · At 0.0005 all four selectors moved every active step and kept every address. At 0.005 they reproduced 36 total steps with losses. Both rates finished perfect. |
-| [00119](00119-selector-swap/README.md) | Can a protected selector learn two changed symbol meanings? | Planned · Swap two corner symbols and measure acquisition and preservation separately. |
+| [00119](00119-selector-swap/README.md) | Can a protected selector learn two changed symbol meanings? | Complete · Neither rate learned the swap on any start. Restart learned it on all four by 480 but disrupted unchanged addresses. Rekey recovered it after 256 answers while preserving both untouched addresses. |
 
 ## Repository structure
 

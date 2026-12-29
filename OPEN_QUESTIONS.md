@@ -671,3 +671,9 @@ suffice for both, or is bounding the attention scores necessary?
 **29 December 2026.** [F151](llm-fundamentals/00151-qk-scale/README.md)
 rescued both 20k fits with a time penalty. Is a 100k fit stable,
 and does the added work erase the speed advantage at longer lengths?
+
+## How many individual answers identify a changed meaning?
+
+**29 December 2026.** [C119](column/00119-selector-swap/README.md)
+solved rekeying with 256 answers at a known change. Can the system
+detect a change and retarget a frozen reader with one label per step?

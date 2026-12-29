@@ -1358,7 +1358,12 @@ updates. Weights changed on every step. The original rate lost routes
 on 36 steps in total. Both rates finished with perfect final answers.
 Fixed meanings leave adaptability open.
 [Compare the two rates](/home/user/data/research/column/exp_00118/001_selector_rate/comparison.html).
-[C119] will change the top two symbol meanings after the warmup.
+[C119] exchanged the two top symbol meanings. Neither learning rate
+acquired both changes on any start by 480. Restart learned on all
+four but disrupted the untouched addresses. A permutation of frozen
+outputs recovered all four after one complete 256-answer table.
+This used a known change time and one shared remapping.
+[Try the mappings](/home/user/data/research/column/exp_00119/001_selector_swap/comparison.html).
 
 [Back to the problem list](#find-a-tool)
 

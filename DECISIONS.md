@@ -1382,3 +1382,10 @@ reference in every quality claim.
 cleared both rescue criteria. Normalization adds 33–35% to update
 cost on this short run. If F154 is unstable, carry it forward at
 0.0003, at both lengths. Require long training before recommending it.
+
+## Keep an explicit visual remapping control
+
+**29 December 2026.** [C119](column/00119-selector-swap/README.md)
+ruled out both selector learning rates as reliable adaptation methods.
+Restart worked late at the cost of disrupting untouched routes. Keep
+the permutation control and remove knowledge of the change time.

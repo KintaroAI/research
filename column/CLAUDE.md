@@ -1,6 +1,6 @@
 # Column
 
-Latest check (2026-12-29) · c/00118 · Complete. A tenfold smaller selector rate prevented all interruptions on the four C117 delayed runs.
+Latest check (2026-12-29) · c/00119 · Complete. Updating the fitted selector failed to learn exchanged symbol meanings at both rates. A permutation learned from the first complete table worked on all four starts.
 Self-organizing competitive categorization cell — a cortical minicolumn model.
 
 ## Repository Structure
@@ -51,8 +51,14 @@ mapping leaves adaptation untested.
 using 0.0005 for the selector after 48 frozen steps and 0.005 for
 the upper reader throughout. Use the Small checkpoints under
 `exp_00118/001_selector_rate/<seed>/Small` for the tested fixed
-mapping. Test changed addresses separately before reusing the rate
-under new cue meanings.
+mapping.
+[C119](00119-selector-swap/README.md) exchanges two symbols on the
+same starts. Both rates failed to acquire both new addresses in
+480 updates. Run `make test verify view` in the experiment directory
+to check acquisition separately from protection on every step.
+`Rekey` uses the fitted C118 warmup, a known switch time, 24
+permutations and all 256 answers for each question. Its results
+cover only this restricted task.
 
 ## Conventions
 

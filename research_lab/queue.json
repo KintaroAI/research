@@ -1,5 +1,19 @@
 [
   {
+    "id": "selector-online",
+    "track": "integration",
+    "title": "Can a frozen visual reader be remapped from one answer at a time?",
+    "hypothesis": "Evidence from individual answers can identify changed symbol meanings without an announced switch.",
+    "test": "Compare hidden switches, unchanged streams and a known switch control. Measure acquisition, evidence delay and preservation of untouched meanings.",
+    "prerequisite": "Reconstruct C119 readers and verify information availability in single labels.",
+    "stop": "Separate undetectable switches or ambiguous labels from avoidable errors. Do not assume a general unknown function.",
+    "cost": "CPU, four symbols with a common permutation",
+    "evidence": [
+      "C119",
+      "C118"
+    ]
+  },
+  {
     "id": "story-normalized-long",
     "track": "main",
     "title": "Does normalized attention keep a speed advantage with longer contexts?",
@@ -27,21 +41,6 @@
       "F151",
       "F149",
       "F146"
-    ]
-  },
-  {
-    "id": "selector-swap",
-    "track": "integration",
-    "title": "Can protected visual addresses adapt when two meanings change?",
-    "hypothesis": "The slower selector can still change the two affected addresses without losing the others.",
-    "test": "Swap two symbol meanings after the warmup. Measure acquisition, unaffected corners and answer accuracy separately against frozen and full rate.",
-    "prerequisite": "Demonstrate feedback can identify the mapping, an adequate learner can solve it and the old mapping is still intact.",
-    "stop": "No adaptation claim from stable but wrong routes or a failed control.",
-    "cost": "CPU, local visual composition",
-    "evidence": [
-      "C118",
-      "C117",
-      "C116"
     ]
   },
   {
