@@ -1,5 +1,20 @@
 [
   {
+    "id": "story-normalized-long",
+    "track": "main",
+    "title": "Does normalized attention keep a speed advantage with longer contexts?",
+    "hypothesis": "Cross remains fast enough with normalization to win at 8192.",
+    "test": "Compare two 8192-byte sequences per update in full and grouped models with unit RMS queries and keys. Match time and targets.",
+    "prerequisite": "Recheck the F151 recommendation, normalized logits, cache, byte rows and graph counters.",
+    "stop": "Stop after an unstable pair. Only one start warrants a preliminary result.",
+    "cost": "3090 after F155, up to four fits",
+    "evidence": [
+      "F151",
+      "F149",
+      "F144"
+    ]
+  },
+  {
     "id": "story-normalized",
     "track": "main",
     "title": "Does per-head normalization keep both language readers healthy for 100k steps?",
@@ -56,21 +71,6 @@
     "evidence": [
       "F150",
       "F147"
-    ]
-  },
-  {
-    "id": "story-long",
-    "track": "main",
-    "title": "Does the speed crossover survive real training?",
-    "hypothesis": "Compressed attention can trade less than 0.05 bits per byte for speed at 8,192 bytes.",
-    "test": "Pair Cross and Dense on identical 8,192-byte rows. Compare final loss and actual clock snapshots on the 3090.",
-    "prerequisite": "Qualify native rows, captured updates and F154 schedule after the F149 late failure.",
-    "stop": "End after an unstable pair. Require both starts to qualify the combined decision.",
-    "cost": "3090 after F151, up to four full fits",
-    "evidence": [
-      "F144",
-      "F146",
-      "F148"
     ]
   },
   {

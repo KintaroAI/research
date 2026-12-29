@@ -1428,8 +1428,9 @@ This costs 35.3% and 33.1% more time per update respectively.
 Restore the normalization during inference. It adds no weights.
 [Inspect the trajectories](/home/user/data/research/llm-fundamentals/exp_00151/001_scale/comparison.html).
 [F152] plans to test a changed name at its next mention in a held story.
-[F153] plans to compare real 8,192-byte training on the 3090.
-[F154] will lower the 2,048-byte peak to 0.00012 after late collapse.
+[F154] tests the 2,048-byte rate 0.00012. [F156] is the normalized
+fallback at 0.0003. [F157] takes priority over the planned plain
+[F153] 8,192-byte trial after two unstable plain schedules.
 
 [F145] **separate finding a digit from choosing by order.** When two
 remote digits differed, Dense chose the first 582 times and the second
@@ -3417,7 +3418,7 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-29 the toolbox links all **793 numbered reports**. The 248 recent records include replications,
+As of 2026-12-29 the toolbox links all **795 numbered reports**. The 250 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
@@ -3425,7 +3426,7 @@ used open tests and left the closed exam sealed.
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
 | Columns | 119 | [C17]–[C119] | Includes the earlier [C1]–[C16] baselines |
-| LLM fundamentals | 156 | [F22]–[F155] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
+| LLM fundamentals | 158 | [F22]–[F157] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 484 | [V482]–[V485] | Skips 00048 |
 
 A link under *Related* points to a variant, baseline, diagnostic or implementation in the same family. Some earlier
@@ -3745,6 +3746,8 @@ Run `./research check` after editing.
 [F153]: llm-fundamentals/00153-story-long/README.md
 [F154]: llm-fundamentals/00154-story-small-rate/README.md
 [F155]: llm-fundamentals/00155-cue-order/README.md
+[F156]: llm-fundamentals/00156-story-normalized/README.md
+[F157]: llm-fundamentals/00157-story-normalized-long/README.md
 
 [V1]: visual-motor-agent/00001-pixel-agent-and-babbling/README.md
 [V2]: visual-motor-agent/00002-acting-without-reward/README.md

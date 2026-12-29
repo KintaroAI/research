@@ -41,8 +41,10 @@ thinning on both starts. Match answer counts before crediting order.
 [F151](llm-fundamentals/00151-qk-scale/README.md) kept both readers
 learning for 20k with normalization. Dense 0.84477 and Cross 0.96283
 bits/byte. Updates cost 33–35% more. Check [F155](llm-fundamentals/tasks/00143-cue-order.md)
-on the 3090. Qualify F154 stability before spending the remaining time on [F153](llm-fundamentals/tasks/00141-story-long.md),
-a native 8,192-byte comparison. Keep the closed exam sealed.
+on the 3090. Follow it with [F157](llm-fundamentals/tasks/00145-story-normalized-long.md)
+at 8,192 with normalized queries and keys. F153 is deferred. Use
+[F156](llm-fundamentals/tasks/00144-story-normalized.md) on the 4090
+if the F154 pair fails. Keep the closed exam sealed.
 
 **Image result.** [C116](column/00116-recursive-reuse/README.md)
 combined two frozen visual comparisons. Both starts solved all held

@@ -1,0 +1,173 @@
+{
+  "id": "story-normalized-long",
+  "plan": "llm-fundamentals/tasks/00145-story-normalized-long.md",
+  "plan_sha256": "d407b1a8238ea047b4da416d4107c9d4e4637cf56ee9edb66f3cf20faff0e5fc",
+  "setup": "3090, two 8192-byte rows, unit RMS on each query and key before pooling, 0.0003 schedule, F149 streams, F151 recommendation.",
+  "claim": "Is a matched comparison valid with unit RMS queries and keys at native capacity?",
+  "input": [
+    {
+      "metric": "split overlap",
+      "group": "documents and target rows",
+      "op": "==",
+      "limit": 0,
+      "min_count": 1088,
+      "reason": "Exact repeats invalidate held performance."
+    },
+    {
+      "metric": "byte errors",
+      "group": "inputs and shifts",
+      "op": "==",
+      "limit": 0,
+      "min_count": 1638400000,
+      "reason": "Check the byte alignment and available targets."
+    },
+    {
+      "metric": "mismatch",
+      "group": "streams and model shapes",
+      "op": "==",
+      "limit": 0,
+      "min_count": 5,
+      "reason": "Identical data and initial models to F149."
+    },
+    {
+      "metric": "row errors",
+      "group": "native contexts",
+      "op": "==",
+      "limit": 0,
+      "min_count": 201088,
+      "reason": "Every native pair must be shifted and complete. Check non-overlap across splits."
+    },
+    {
+      "metric": "mismatch",
+      "group": "initialization",
+      "op": "==",
+      "limit": 0,
+      "min_count": 6,
+      "reason": "All reader parameters must match F149 before training."
+    }
+  ],
+  "control": [
+    {
+      "metric": "accuracy",
+      "group": "oracle",
+      "op": "==",
+      "limit": 1,
+      "min_count": 8388608,
+      "reason": "Correct byte logits survive scoring."
+    },
+    {
+      "metric": "accuracy",
+      "group": "rotated",
+      "op": "==",
+      "limit": 0,
+      "min_count": 8388608,
+      "reason": "The score must detect a wrong byte."
+    },
+    {
+      "metric": "bits",
+      "group": "bigram",
+      "op": "<",
+      "limit": 5,
+      "min_count": 8388608,
+      "reason": "Check learnable data."
+    },
+    {
+      "metric": "error",
+      "group": "eight uniform bits",
+      "op": "<=",
+      "limit": 1e-05,
+      "min_count": 8388608,
+      "reason": "Validate log base and denominator."
+    },
+    {
+      "metric": "mismatch",
+      "group": "rates",
+      "op": "==",
+      "limit": 0,
+      "min_count": 100000,
+      "reason": "Same qualified schedule, including both short controls."
+    },
+    {
+      "metric": "failed",
+      "group": "F151 decision",
+      "op": "==",
+      "limit": 0,
+      "min_count": 1,
+      "reason": "Recheck the independent short-run normalization decision."
+    },
+    {
+      "metric": "no intervention",
+      "group": "plain logits",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Require a logit change over 0.001 on both readers."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "future edit",
+      "group": "causal",
+      "op": "<=",
+      "limit": 1e-05,
+      "min_count": 10,
+      "reason": "No access to targets through later bytes."
+    },
+    {
+      "metric": "relative",
+      "group": "displacement",
+      "op": "<=",
+      "limit": 0.02,
+      "min_count": 2,
+      "reason": "Validate graph vs eager at actual learning rates."
+    },
+    {
+      "metric": "errors",
+      "group": "optimizer and data",
+      "op": "==",
+      "limit": 0,
+      "min_count": 16,
+      "reason": "Verify matched updates and inputs."
+    },
+    {
+      "metric": "error",
+      "group": "direct attention",
+      "op": "<=",
+      "limit": 1e-08,
+      "min_count": 10,
+      "reason": "Native length FP64 output must agree at block edges and last positions."
+    },
+    {
+      "metric": "error",
+      "group": "normalized reference",
+      "op": "<",
+      "limit": 1e-07,
+      "min_count": 2,
+      "reason": "Direct FP64 softmax and independent scaling at native capacity."
+    },
+    {
+      "metric": "error",
+      "group": "normalized cache",
+      "op": "<",
+      "limit": 1e-07,
+      "min_count": 2,
+      "reason": "Check FP64 cached output across block boundaries."
+    },
+    {
+      "metric": "bound",
+      "group": "attention scores",
+      "op": "<=",
+      "limit": 8.2,
+      "min_count": 8,
+      "reason": "Check normalized keys and queries before and after pooling."
+    },
+    {
+      "metric": "invalid",
+      "group": "projection",
+      "op": "==",
+      "limit": 0,
+      "min_count": 8,
+      "reason": "Require the exact BF16 projection with unchanged value slices."
+    }
+  ]
+}
