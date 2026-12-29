@@ -1,0 +1,85 @@
+{
+  "id": "search-reader",
+  "plan": "llm-fundamentals/tasks/00163-search-reader.md",
+  "plan_sha256": "5a0ab47c67afd83e097f052a3236c012a81a2f03521bf2a22de7dd93c058a487",
+  "setup": "Evaluate four sparse retrieval rules versus Full through all layers of both F157 readers.",
+  "claim": "Does bounded search preserve a frozen language model?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "artifact identities",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Bind F174 code and archive to exact F157 readers."
+    },
+    {
+      "metric": "errors",
+      "group": "byte shift",
+      "op": "==",
+      "limit": 0,
+      "min_count": 131072,
+      "reason": "Require exactly the report targets."
+    },
+    {
+      "metric": "errors",
+      "group": "read counts",
+      "op": "==",
+      "limit": 0,
+      "min_count": 8192,
+      "reason": "Fixed selection budget."
+    }
+  ],
+  "control": [
+    {
+      "metric": "max",
+      "group": "full loss",
+      "op": "<",
+      "limit": 1,
+      "min_count": 16384,
+      "reason": "Require trained Dense."
+    },
+    {
+      "metric": "min",
+      "group": "earlier response",
+      "op": ">",
+      "limit": 0.0001,
+      "min_count": 8,
+      "reason": "Detect changed information."
+    },
+    {
+      "metric": "errors",
+      "group": "damaged labels",
+      "op": "==",
+      "limit": 0,
+      "min_count": 256,
+      "reason": "Catch scorer that ignores targets."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "max",
+      "group": "all open",
+      "op": "<=",
+      "limit": 0.0001,
+      "min_count": 32,
+      "reason": "Full attention control."
+    },
+    {
+      "metric": "max",
+      "group": "future edit",
+      "op": "<=",
+      "limit": 0.0001,
+      "min_count": 8,
+      "reason": "Reject noncausal inference."
+    },
+    {
+      "metric": "max",
+      "group": "readout",
+      "op": "<=",
+      "limit": 0.0001,
+      "min_count": 8192,
+      "reason": "Check independent FP64 scoring."
+    }
+  ]
+}

@@ -12,6 +12,9 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+**[F175](llm-fundamentals/tasks/00163-search-reader.md) planned.** Replace dense histories
+in all layers and measure ordinary loss through 19:08 UTC.
+
 **December 29 · [F174](llm-fundamentals/00174-search-routes/README.md) complete.**
 A four-leaf tree found the strongest distant block 75–77% of the time.
 The coverage gain over Recent was 4.6 points. Even exhaustive selection
