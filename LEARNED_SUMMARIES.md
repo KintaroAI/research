@@ -273,3 +273,37 @@ For continual learning, pair the stream with the
 Check whether a later L2 predictor still understands old L1 summaries.
 A working historical decoder alone cannot guarantee that the current
 higher-level predictor understands the old vocabulary.
+
+### Generation and cooperation between levels
+
+**Future extension from the user · 29 December 2026.** The hierarchy
+could also serve as a generative encoder and decoder. On the way up,
+each level extracts information worth carrying into a broader view.
+On the way down, each level expands that view into several more
+specific tokens. Keep two ways of doing this open.
+
+* **Coarse-to-fine generation.** L2 generates a rough scene, sequence
+  of events or story outline. L1 fills in objects, motion or short
+  passages consistent with that plan. L0 makes the picture crisp or
+  chooses the exact words. For example, L2 could predict a ball
+  changing direction, L1 could place the bounce in space and time,
+  and L0 could render the edge of the ball in individual frames.
+  Keep the distinction between recovering an observed detail and
+  inventing a plausible one. Several sharp completions can share
+  the same coarse description.
+* **Parallel refinement.** Keep predictors at several scales active
+  together. Each looks for important details at its own scale and
+  passes selected evidence or requests to its neighbors. A broad
+  motion prediction could tell L0 where to look. A small obstacle
+  detected by L0 could change L2's expectation of the whole route.
+  Allow the higher-level prediction to be revised. One possible
+  schedule is to exchange messages from the previous round, update
+  each level in parallel, then repeat within a fixed work budget.
+
+When testing later, compare a single downward pass with parallel
+exchange at equal total work. Remove each direction of communication
+separately and shuffle the messages in time. Include a small cue
+that should change the global outcome and an ambiguous local detail
+that only the broader context resolves. Score global consistency,
+fine detail and the effect of each exchange. In prediction tests,
+never send evidence from the future into an earlier decision.

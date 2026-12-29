@@ -96,4 +96,4 @@ even if no query visits them. Charge work wherever it occurs.
   could keep old memories usable while models continue to learn.
 * [One Transformer per level](LEARNED_SUMMARIES.md#a-separate-transformer-at-each-time-scale)
   could predict larger events without seeing individual leaves.
-  Test this separately from reconstructing the original sequence.
+  Also compare [coarse-to-fine generation and parallel refinement](LEARNED_SUMMARIES.md#generation-and-cooperation-between-levels).
