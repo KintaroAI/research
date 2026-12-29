@@ -1423,3 +1423,4 @@ takes up first, after the measures.
 | [00486](00486-cursor-memory/README.md) | Can six slots retain the timing and order of rare changes? (task 00501). | Blocked | Full stored observations retained 580/1,152 legal movements and 0/572 overlap pairs per packing. No reduced-memory scores. |
 | [00487](00487-cursor-patches/README.md) | Can six slots allocated across the whole history preserve both cursor events? (task 00502). | Complete | At six slots Adaptive kept 144/144 crowded mazes versus Fixed 0. Both kept 144/144 spread. Full fit under the byte budget. |
 | [00488](00488-cursor-flash/README.md) | Can six slots keep events despite unrelated flashes? (task 00503). | Complete | Median kept 288/288 Single mazes versus Raw 2. Both lost every Paired maze. Full still fits the byte reserve. |
+| [00489](00489-cursor-index/README.md) | Can we keep every event in a small exact index? (task 00504). | Planned | Measure actual bytes stored and read for both changes. |

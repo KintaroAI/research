@@ -12,6 +12,8 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+[V489](visual-motor-agent/tasks/00504-cursor-index.md) tests questions chosen after storing game observations.
+
 **[F221](llm-fundamentals/tasks/00209-name-place.md) planned.** Separate position from preceding context in F202 recall.
 
 **[F220](llm-fundamentals/tasks/00208-fold-votes.md) planned.** Check whether age alone can allocate older attention at matched slots.

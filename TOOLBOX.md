@@ -2256,6 +2256,8 @@ three frames retained 288/288 mazes with isolated flashes versus
 raw 2. With two-frame flashes both scored zero. The commands here
 also lasted two frames. Keep original observations for retrieval.
 
+[V489] will query a reversible dictionary of patch changes.
+
 ### Resolution sweep for pretrained video encoders
 
 To decide whether to reuse a video model, vary resolution and object size independently. Compare exact object
@@ -3858,7 +3860,7 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-29 the toolbox links all **864 numbered reports**. The 316 recent records include replications,
+As of 2026-12-29 the toolbox links all **865 numbered reports**. The 316 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
@@ -3867,7 +3869,7 @@ used open tests and left the closed exam sealed.
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
 | Columns | 121 | [C17]–[C121] | Includes the earlier [C1]–[C16] baselines |
 | LLM fundamentals | 222 | [F22]–[F221] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
-| Visual motor | 487 | [V482]–[V488] | Skips 00048 |
+| Visual motor | 488 | [V482]–[V489] | Skips 00048 |
 
 A link under *Related* points to a variant, baseline, diagnostic or implementation in the same family. Some earlier
 reports describe setup or partial results. Follow the report for status, exact comparisons and reproduction instructions.
@@ -4742,3 +4744,4 @@ Run `./research check` after editing.
 [V486]: visual-motor-agent/00486-cursor-memory/README.md
 [V487]: visual-motor-agent/00487-cursor-patches/README.md
 [V488]: visual-motor-agent/00488-cursor-flash/README.md
+[V489]: visual-motor-agent/00489-cursor-index/README.md

@@ -1,5 +1,19 @@
 [
   {
+    "id": "cursor-index",
+    "track": "integration",
+    "title": "Can exact patch histories answer sparse questions selected after recording?",
+    "hypothesis": "Per-address changes and a shared patch dictionary may fit both kinds of events while reducing sparse lookup work.",
+    "test": "Compare a lossless temporal patch index with V488 Full, an unindexed change stream and whole-record zlib on Clean, Single and Paired.",
+    "prerequisite": "Recheck the original archive, both orders and packings, physical labels, flashes, corrupted records, used bytes and query timing.",
+    "stop": "Stop at failed setup, changed input, malformed records, conflicting verification or 30 CPU minutes.",
+    "cost": "One CPU thread, 288 held mazes and the three existing lighting schedules, no training.",
+    "evidence": [
+      "V487",
+      "V488"
+    ]
+  },
+  {
     "id": "name-place",
     "track": "integration",
     "title": "Do positions or preceding stories change recall?",
