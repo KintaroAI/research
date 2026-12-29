@@ -317,6 +317,7 @@ pip install torch numpy
 | [00142-reentry](./00142-reentry/) | Complete | Keeping 90% on the incumbent only on reentry passed both seeds on F141 traces. First loss fell 0.00857 bits per character versus Error. On joins back to stories, loss rose 0.02134 but still beat Second. Fresh streams and timing remain open. |
 | [00143-crossed](./00143-crossed/) | Complete | Two starts, seven models, 1,200 updates of 8 × 2,048 each. Cross beat Dense, Fixed and Random on held bytes. Separate repeated-cue fits scored 97.27–100%, falling to 12.5% under erasure. Updates ranged from 44% slower at the training shape to 2.90× faster at 32,768. |
 | [00144-graph](./00144-graph/) | Running | Compare captured and eager updates for Dense and Cross with dynamic input and learning rate. |
+| [00145-rare-cue](./00145-rare-cue/) | Running | Two starts and four readers. Shrink a remote digit from 128 bytes to one and introduce a decoy. |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 

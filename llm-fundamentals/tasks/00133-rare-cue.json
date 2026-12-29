@@ -1,0 +1,485 @@
+{
+  "id": "rare-cue",
+  "plan": "llm-fundamentals/tasks/00133-rare-cue.md",
+  "plan_sha256": "8fb8dbc6ba9c376e47a78a9d44017b7cab22dc12c5c576f02979e3a70531bac3",
+  "setup": "F143 Reader from scratch, 3090 BF16 Flash, four layers, 2048 bytes ending in ?, eight digit logits. Per task, block and discordance. Dense pilot 1450 on probe 145900, centered fallback 1453 on 145903. Main seeds 1451/1452 on 145999.",
+  "claim": "Can exact attention acquire each isolated and contested digit without a local shortcut?",
+  "input": [
+    {
+      "metric": "leaks",
+      "group": "training and held",
+      "op": "==",
+      "limit": 0,
+      "min_count": 5760,
+      "reason": "Fresh suffix per training set and no train to probe overlap."
+    },
+    {
+      "metric": "first digit",
+      "group": "128 block 1",
+      "op": "==",
+      "limit": 1,
+      "min_count": 512,
+      "reason": "All held answers recoverable through the digit readout."
+    },
+    {
+      "metric": "first digit",
+      "group": "128 block 5",
+      "op": "==",
+      "limit": 1,
+      "min_count": 512,
+      "reason": "All held answers recoverable through the digit readout."
+    },
+    {
+      "metric": "first digit",
+      "group": "128 block 9",
+      "op": "==",
+      "limit": 1,
+      "min_count": 512,
+      "reason": "All held answers recoverable through the digit readout."
+    },
+    {
+      "metric": "first digit",
+      "group": "16 block 1",
+      "op": "==",
+      "limit": 1,
+      "min_count": 512,
+      "reason": "All held answers recoverable through the digit readout."
+    },
+    {
+      "metric": "first digit",
+      "group": "16 block 5",
+      "op": "==",
+      "limit": 1,
+      "min_count": 512,
+      "reason": "All held answers recoverable through the digit readout."
+    },
+    {
+      "metric": "first digit",
+      "group": "16 block 9",
+      "op": "==",
+      "limit": 1,
+      "min_count": 512,
+      "reason": "All held answers recoverable through the digit readout."
+    },
+    {
+      "metric": "first digit",
+      "group": "1 block 1",
+      "op": "==",
+      "limit": 1,
+      "min_count": 512,
+      "reason": "All held answers recoverable through the digit readout."
+    },
+    {
+      "metric": "first digit",
+      "group": "1 block 5",
+      "op": "==",
+      "limit": 1,
+      "min_count": 512,
+      "reason": "All held answers recoverable through the digit readout."
+    },
+    {
+      "metric": "first digit",
+      "group": "1 block 9",
+      "op": "==",
+      "limit": 1,
+      "min_count": 512,
+      "reason": "All held answers recoverable through the digit readout."
+    },
+    {
+      "metric": "first digit",
+      "group": "decoy block 1",
+      "op": "==",
+      "limit": 1,
+      "min_count": 512,
+      "reason": "All held answers recoverable through the digit readout."
+    },
+    {
+      "metric": "first digit",
+      "group": "decoy block 5",
+      "op": "==",
+      "limit": 1,
+      "min_count": 512,
+      "reason": "All held answers recoverable through the digit readout."
+    },
+    {
+      "metric": "first digit",
+      "group": "decoy block 9",
+      "op": "==",
+      "limit": 1,
+      "min_count": 512,
+      "reason": "All held answers recoverable through the digit readout."
+    }
+  ],
+  "control": [
+    {
+      "metric": "suffix ceiling",
+      "group": "128 block 1",
+      "op": "==",
+      "limit": 0.125,
+      "min_count": 512,
+      "reason": "Shared local input, eight alternatives."
+    },
+    {
+      "metric": "Dense accuracy",
+      "group": "128 block 1",
+      "op": ">=",
+      "limit": 0.9,
+      "min_count": 512,
+      "reason": "Positive acquisition on a separate pilot."
+    },
+    {
+      "metric": "suffix ceiling",
+      "group": "128 block 5",
+      "op": "==",
+      "limit": 0.125,
+      "min_count": 512,
+      "reason": "Shared local input, eight alternatives."
+    },
+    {
+      "metric": "Dense accuracy",
+      "group": "128 block 5",
+      "op": ">=",
+      "limit": 0.9,
+      "min_count": 512,
+      "reason": "Positive acquisition on a separate pilot."
+    },
+    {
+      "metric": "suffix ceiling",
+      "group": "128 block 9",
+      "op": "==",
+      "limit": 0.125,
+      "min_count": 512,
+      "reason": "Shared local input, eight alternatives."
+    },
+    {
+      "metric": "Dense accuracy",
+      "group": "128 block 9",
+      "op": ">=",
+      "limit": 0.9,
+      "min_count": 512,
+      "reason": "Positive acquisition on a separate pilot."
+    },
+    {
+      "metric": "suffix ceiling",
+      "group": "16 block 1",
+      "op": "==",
+      "limit": 0.125,
+      "min_count": 512,
+      "reason": "Shared local input, eight alternatives."
+    },
+    {
+      "metric": "Dense accuracy",
+      "group": "16 block 1",
+      "op": ">=",
+      "limit": 0.9,
+      "min_count": 512,
+      "reason": "Positive acquisition on a separate pilot."
+    },
+    {
+      "metric": "suffix ceiling",
+      "group": "16 block 5",
+      "op": "==",
+      "limit": 0.125,
+      "min_count": 512,
+      "reason": "Shared local input, eight alternatives."
+    },
+    {
+      "metric": "Dense accuracy",
+      "group": "16 block 5",
+      "op": ">=",
+      "limit": 0.9,
+      "min_count": 512,
+      "reason": "Positive acquisition on a separate pilot."
+    },
+    {
+      "metric": "suffix ceiling",
+      "group": "16 block 9",
+      "op": "==",
+      "limit": 0.125,
+      "min_count": 512,
+      "reason": "Shared local input, eight alternatives."
+    },
+    {
+      "metric": "Dense accuracy",
+      "group": "16 block 9",
+      "op": ">=",
+      "limit": 0.9,
+      "min_count": 512,
+      "reason": "Positive acquisition on a separate pilot."
+    },
+    {
+      "metric": "suffix ceiling",
+      "group": "1 block 1",
+      "op": "==",
+      "limit": 0.125,
+      "min_count": 512,
+      "reason": "Shared local input, eight alternatives."
+    },
+    {
+      "metric": "Dense accuracy",
+      "group": "1 block 1",
+      "op": ">=",
+      "limit": 0.9,
+      "min_count": 512,
+      "reason": "Positive acquisition on a separate pilot."
+    },
+    {
+      "metric": "suffix ceiling",
+      "group": "1 block 5",
+      "op": "==",
+      "limit": 0.125,
+      "min_count": 512,
+      "reason": "Shared local input, eight alternatives."
+    },
+    {
+      "metric": "Dense accuracy",
+      "group": "1 block 5",
+      "op": ">=",
+      "limit": 0.9,
+      "min_count": 512,
+      "reason": "Positive acquisition on a separate pilot."
+    },
+    {
+      "metric": "suffix ceiling",
+      "group": "1 block 9",
+      "op": "==",
+      "limit": 0.125,
+      "min_count": 512,
+      "reason": "Shared local input, eight alternatives."
+    },
+    {
+      "metric": "Dense accuracy",
+      "group": "1 block 9",
+      "op": ">=",
+      "limit": 0.9,
+      "min_count": 512,
+      "reason": "Positive acquisition on a separate pilot."
+    },
+    {
+      "metric": "suffix ceiling",
+      "group": "decoy block 1",
+      "op": "==",
+      "limit": 0.125,
+      "min_count": 512,
+      "reason": "Shared local input, eight alternatives."
+    },
+    {
+      "metric": "Dense accuracy",
+      "group": "decoy block 1",
+      "op": ">=",
+      "limit": 0.9,
+      "min_count": 512,
+      "reason": "Positive acquisition on a separate pilot."
+    },
+    {
+      "metric": "Dense conflicts",
+      "group": "decoy block 1",
+      "op": ">=",
+      "limit": 0.9,
+      "min_count": 448,
+      "reason": "Recover the cue even when the other digit differs."
+    },
+    {
+      "metric": "suffix ceiling",
+      "group": "decoy block 5",
+      "op": "==",
+      "limit": 0.125,
+      "min_count": 512,
+      "reason": "Shared local input, eight alternatives."
+    },
+    {
+      "metric": "Dense accuracy",
+      "group": "decoy block 5",
+      "op": ">=",
+      "limit": 0.9,
+      "min_count": 512,
+      "reason": "Positive acquisition on a separate pilot."
+    },
+    {
+      "metric": "Dense conflicts",
+      "group": "decoy block 5",
+      "op": ">=",
+      "limit": 0.9,
+      "min_count": 448,
+      "reason": "Recover the cue even when the other digit differs."
+    },
+    {
+      "metric": "suffix ceiling",
+      "group": "decoy block 9",
+      "op": "==",
+      "limit": 0.125,
+      "min_count": 512,
+      "reason": "Shared local input, eight alternatives."
+    },
+    {
+      "metric": "Dense accuracy",
+      "group": "decoy block 9",
+      "op": ">=",
+      "limit": 0.9,
+      "min_count": 512,
+      "reason": "Positive acquisition on a separate pilot."
+    },
+    {
+      "metric": "Dense conflicts",
+      "group": "decoy block 9",
+      "op": ">=",
+      "limit": 0.9,
+      "min_count": 448,
+      "reason": "Recover the cue even when the other digit differs."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "rotated",
+      "group": "128 block 1",
+      "op": "==",
+      "limit": 0,
+      "min_count": 512,
+      "reason": "A rotated answer must fail."
+    },
+    {
+      "metric": "rotated",
+      "group": "128 block 5",
+      "op": "==",
+      "limit": 0,
+      "min_count": 512,
+      "reason": "A rotated answer must fail."
+    },
+    {
+      "metric": "rotated",
+      "group": "128 block 9",
+      "op": "==",
+      "limit": 0,
+      "min_count": 512,
+      "reason": "A rotated answer must fail."
+    },
+    {
+      "metric": "rotated",
+      "group": "16 block 1",
+      "op": "==",
+      "limit": 0,
+      "min_count": 512,
+      "reason": "A rotated answer must fail."
+    },
+    {
+      "metric": "rotated",
+      "group": "16 block 5",
+      "op": "==",
+      "limit": 0,
+      "min_count": 512,
+      "reason": "A rotated answer must fail."
+    },
+    {
+      "metric": "rotated",
+      "group": "16 block 9",
+      "op": "==",
+      "limit": 0,
+      "min_count": 512,
+      "reason": "A rotated answer must fail."
+    },
+    {
+      "metric": "rotated",
+      "group": "1 block 1",
+      "op": "==",
+      "limit": 0,
+      "min_count": 512,
+      "reason": "A rotated answer must fail."
+    },
+    {
+      "metric": "rotated",
+      "group": "1 block 5",
+      "op": "==",
+      "limit": 0,
+      "min_count": 512,
+      "reason": "A rotated answer must fail."
+    },
+    {
+      "metric": "rotated",
+      "group": "1 block 9",
+      "op": "==",
+      "limit": 0,
+      "min_count": 512,
+      "reason": "A rotated answer must fail."
+    },
+    {
+      "metric": "rotated",
+      "group": "decoy block 1",
+      "op": "==",
+      "limit": 0,
+      "min_count": 512,
+      "reason": "A rotated answer must fail."
+    },
+    {
+      "metric": "copy conflict",
+      "group": "decoy block 1",
+      "op": "==",
+      "limit": 0,
+      "min_count": 448,
+      "reason": "An always-copy-decoy reader must miss every conflict."
+    },
+    {
+      "metric": "rotated",
+      "group": "decoy block 5",
+      "op": "==",
+      "limit": 0,
+      "min_count": 512,
+      "reason": "A rotated answer must fail."
+    },
+    {
+      "metric": "copy conflict",
+      "group": "decoy block 5",
+      "op": "==",
+      "limit": 0,
+      "min_count": 448,
+      "reason": "An always-copy-decoy reader must miss every conflict."
+    },
+    {
+      "metric": "rotated",
+      "group": "decoy block 9",
+      "op": "==",
+      "limit": 0,
+      "min_count": 512,
+      "reason": "A rotated answer must fail."
+    },
+    {
+      "metric": "copy conflict",
+      "group": "decoy block 9",
+      "op": "==",
+      "limit": 0,
+      "min_count": 448,
+      "reason": "An always-copy-decoy reader must miss every conflict."
+    },
+    {
+      "metric": "max error",
+      "group": "projection",
+      "op": "<=",
+      "limit": 1e-08,
+      "min_count": 4,
+      "reason": "F143 forward and gradient references."
+    },
+    {
+      "metric": "max error",
+      "group": "attention",
+      "op": "<=",
+      "limit": 1e-08,
+      "min_count": 8,
+      "reason": "Compare local and remote attention to direct loops."
+    },
+    {
+      "metric": "future influence",
+      "group": "GPU",
+      "op": "<=",
+      "limit": 1e-05,
+      "min_count": 4,
+      "reason": "Changing suffixes must preserve earlier logits."
+    },
+    {
+      "metric": "changed weights",
+      "group": "packed starts",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Exact, Local and Cross match before practice for both seeds."
+    }
+  ]
+}
