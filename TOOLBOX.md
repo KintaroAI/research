@@ -1806,7 +1806,11 @@ a first-page control. It won at 64 positions on this biased sample.
 
 [F223] will test if reallocating votes toward the exact window helps at fixed slots, with a reverse control and separate quality and speed checks.
 
-[F224] will test four last-layer requests late in the stream and measure their ordinary-text alternatives.
+[F224] **Check whether full reads make retrieval worse.** In Key,
+a four-query final-layer request at a known time got 110 and 107
+medium pairs early, falling to 13 and 17 behind 6,144 bytes.
+Restricting the same request to recent keys gave 68 and 85.
+Compare correct spelling costs as well as the number of wins.
 
 [F145] **separate finding a digit from choosing by order.** When two
 remote digits differed, Dense chose the first 582 times and the second

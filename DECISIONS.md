@@ -1822,3 +1822,8 @@ found a strong apparent Local rescue near the opening disappeared after adding a
 
 **29 December 2026.** [F220](llm-fundamentals/00220-fold-votes/README.md)
 favored the nearer blocks over uniform resolution. Measure real wall time and exact recall separately. This evidence uses whole 8K prompts on frozen F157 weights.
+
+## Keep late placement and a local alternative in attention tests
+
+**29 December 2026.** [F224](llm-fundamentals/00224-last-retry/README.md)
+reversed the early benefit of a full final-layer request. Always compare the same gap after a real prefix, limit the read as a control, and measure the cost of the correct spelling. Do not assume that more available keys will help.

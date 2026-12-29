@@ -1,22 +1,5 @@
 [
   {
-    "id": "last-retry",
-    "track": "integration",
-    "title": "Do last-layer requests still work late in the stream?",
-    "hypothesis": "will test four last-layer requests late in the stream and measure their ordinary-text alternatives.",
-    "test": "Reopen only the final layer of frozen F202 Key on F217 Late and check fixed and gated reads on F189 ordinary text.",
-    "prerequisite": "Check verified F219 and F221 references, causal requests, tiled windows, ordinary schedules and scoring.",
-    "stop": "Stop on admission failure, verification mismatch, nonfinite scores or eight minutes of GPU work.",
-    "cost": "Both frozen F202 starts on the 3090, F217 Late names and 32 F189 windows.",
-    "evidence": [
-      "F189",
-      "F216",
-      "F217",
-      "F219",
-      "F221"
-    ]
-  },
-  {
     "id": "fold-front",
     "track": "integration",
     "title": "Which older blocks deserve individual votes?",

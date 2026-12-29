@@ -239,3 +239,15 @@ correct name. Reopening just the final layer gave 110 and 107,
 reducing that cost to 2.46 and 2.37 bits. Limiting the final
 layer to the last 640 keys kept those counts but hurt far recall.
 These are supplied request times and mostly early evidence.
+
+### More keys can make the requested answer worse
+
+[F224](llm-fundamentals/00224-last-retry/README.md) repeated
+the requested four queries near the end of an 8K input. Opening
+the entire last layer for those queries gave only 13 and 17
+medium pairs against 110 and 107 near the start. Limiting each
+read to 640 recent keys kept 68 and 85. Late far recall with
+the full request reached 14 and 19, against 107 and 105 for
+Dense. The correct spelling also got less likely than with
+ordinary Key at both gaps. The number of queries is cheap.
+The larger set of keys changes what those queries retrieve.

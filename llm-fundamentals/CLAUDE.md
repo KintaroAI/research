@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-29) · F00222 · Opening several short spans helped the frozen reader recover an old name. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-29) · F00224 · Late inputs reversed the earlier result for a full final-layer request. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 
@@ -234,6 +234,8 @@ count direct errors for both sets of phrases. Stop before report edits.
 [F221](00221-name-place/README.md) separates a change in position code from a change in available history.
 
 [F222](00222-summary-budget/README.md) asks how far a query can go by opening several short disjoint spans.
+
+[F224](00224-last-retry/README.md) checks the apparent benefit of full final-layer requests after adding real history.
 
 ## Build & Test Commands
 

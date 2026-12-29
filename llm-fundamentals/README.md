@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-29)** · 225 experiments listed. [F00222](00222-summary-budget/README.md). Opening several short spans helped the frozen reader recover an old name.
+**State (2026-12-29)** · 225 experiments listed. [F00224](00224-last-retry/README.md). Late inputs reversed the earlier result for a full final-layer request.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -396,7 +396,7 @@ pip install torch numpy
 | [00221-name-place](./00221-name-place/) | Position alone failed | Dense kept 41 and 42 far pairs early, 6 and 8 with the later position codes alone, and 107 and 105 after real prefixes. Late Key kept 7 and 2. |
 | [00222-summary-budget](./00222-summary-budget/) | Passed both address controls | Four disjoint spans recovered 67 of 128 crossed pairs versus 23 for the first 16 states, 26 for borrowed addresses and 29 for a single span. Eight spans got 77. |
 | [00223-fold-front](./00223-fold-front/) | Planned | Which older blocks deserve individual votes? |
-| [00224-last-retry](./00224-last-retry/) | Planned | Do last-layer requests still work late in the stream? |
+| [00224-last-retry](./00224-last-retry/) | Negative | After a 6,144-byte prefix the requested final layer fell from 110 and 107 medium pairs to 13 and 17. A 640-key request kept 68 and 85. |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 

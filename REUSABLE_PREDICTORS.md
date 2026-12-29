@@ -13,14 +13,13 @@ do this without task names, announced switches or a human specifying how to divi
 ## Where to resume
 
 **December 29 · [Five-priority study](TREE_RESEARCH.md) through 00:47 UTC.**
-[F222](llm-fundamentals/00222-summary-budget/README.md) · Four disjoint spans recovered 67 of 128 crossed pairs versus 23 for the first 16 states, 26 for borrowed addresses and 29 for a single span. Eight spans got 77.
+[F224](llm-fundamentals/00224-last-retry/README.md) · After a 6,144-byte prefix the requested final layer fell from 110 and 107 medium pairs to 13 and 17. A 640-key request kept 68 and 85.
 
-Finish F202 and F214. Check late last-layer requests and matched age bands. Test a full read on the wider trained layer if the second fit and both verification passes fit the time budget.
+Finish F202, F214 and F223. Check whether training with a wider final layer changes the result of the same requested reads on distant names.
 
 Open work, including checks in progress
 
 [F202](llm-fundamentals/00202-branch-long/README.md) · [F214](llm-fundamentals/00214-bridge-long/README.md) · [F223](llm-fundamentals/00223-fold-front/README.md)
-[F224](llm-fundamentals/00224-last-retry/README.md)
 
 [Earlier search guide](/home/user/data/research/2026-12-29-search/index.html) · [Learned summaries](LEARNED_SUMMARIES.md)
 · [Budgeted attention](ATTENTION_BUDGETS.md) · [Replay](ATTENTION_REPLAY.md)
