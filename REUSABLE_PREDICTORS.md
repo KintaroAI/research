@@ -44,6 +44,8 @@ priority for capitals. Random got 1 and 9. General loss went up by
 0.41 and 1.22 bits per byte. Check `./lab status prefix163` for
 [F163](llm-fundamentals/tasks/00151-prefix-keys.md) on the 3090
 reserving four positions in the first block.
+[F164](llm-fundamentals/tasks/00152-sparse-layers.md) will compare
+all subsets of restricted layers after the prefix test.
 
 **Methods.** [F151](llm-fundamentals/00151-qk-scale/README.md)
 normalized queries and keys after several late collapses. All eight

@@ -1492,6 +1492,7 @@ full attention 107 and 116. Ordinary loss went up by 0.41 and
 1.22 bits/byte. The mask used a task-specific clue and inherited
 copy skills. [Inspect direct access](/home/user/data/research/llm-fundamentals/exp_00162/001_landmarks/comparison.html).
 [F163] will reserve four initial positions with the same memory budget.
+[F164] will localize the validation cost across all 16 layer choices.
 
 [F145] **separate finding a digit from choosing by order.** When two
 remote digits differed, Dense chose the first 582 times and the second
@@ -3485,7 +3486,7 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-29 the toolbox links all **803 numbered reports**. The 258 recent records include replications,
+As of 2026-12-29 the toolbox links all **804 numbered reports**. The 259 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
@@ -3493,7 +3494,7 @@ used open tests and left the closed exam sealed.
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
 | Columns | 121 | [C17]–[C121] | Includes the earlier [C1]–[C16] baselines |
-| LLM fundamentals | 164 | [F22]–[F163] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
+| LLM fundamentals | 165 | [F22]–[F164] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 484 | [V482]–[V485] | Skips 00048 |
 
 A link under *Related* points to a variant, baseline, diagnostic or implementation in the same family. Some earlier
@@ -3823,6 +3824,7 @@ Run `./research check` after editing.
 [F161]: llm-fundamentals/00161-tree-long/README.md
 [F162]: llm-fundamentals/00162-name-landmarks/README.md
 [F163]: llm-fundamentals/00163-prefix-keys/README.md
+[F164]: llm-fundamentals/00164-sparse-layers/README.md
 
 [V1]: visual-motor-agent/00001-pixel-agent-and-babbling/README.md
 [V2]: visual-motor-agent/00002-acting-without-reward/README.md

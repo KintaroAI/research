@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-29)** · 164 experiments listed. [F00162](00162-name-landmarks/README.md). Prioritizing capitals with 16 exact earlier positions kept 106 and 112 of 128 name pairs but badly degraded general prediction on frozen Dense.
+**State (2026-12-29)** · 165 experiments listed. [F00162](00162-name-landmarks/README.md). Prioritizing capitals with 16 exact earlier positions kept 106 and 112 of 128 name pairs but badly degraded general prediction on frozen Dense.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -336,6 +336,7 @@ pip install torch numpy
 | [00161-tree-long](./00161-tree-long/) | Planned | Train full channel projections with pooled history at 8,192 bytes after the F156 control won twice. |
 | [00162-name-landmarks](./00162-name-landmarks/) | Complete | In frozen Dense with 16 exact keys per older range, Capitals got 106 and 112 of 128 name pairs at 256–511 bytes. Random got 1 and 9. Ordinary loss worsened by 0.41 and 1.22 bits per byte. |
 | [00163-prefix-keys](./00163-prefix-keys/) | Planned | Reserve four early positions within the F162 memory budget and check loss and names. |
+| [00164-sparse-layers](./00164-sparse-layers/) | Planned | Test all 16 choices of full or exact sparse visibility across four layers on frozen Dense. |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 
