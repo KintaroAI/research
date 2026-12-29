@@ -12,6 +12,8 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+**[F223](llm-fundamentals/tasks/00211-fold-front.md) planned.** Can individual votes at the window boundary close Fold64’s remaining loss gap?
+
 **[F222](llm-fundamentals/tasks/00210-summary-budget.md) planned.** Compare four disjoint reads to the first 16 states and addresses transferred from other stories.
 
 **December 29 · [Five-priority study](TREE_RESEARCH.md) through 00:47 UTC.**

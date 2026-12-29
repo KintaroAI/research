@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-29)** · 223 experiments listed. [F00219](00219-native-retry/README.md). Reopening the final layer alone gave the strongest diagnostic result.
+**State (2026-12-29)** · 224 experiments listed. [F00219](00219-native-retry/README.md). Reopening the final layer alone gave the strongest diagnostic result.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -395,6 +395,7 @@ pip install torch numpy
 | [00220-fold-votes](./00220-fold-votes/) | Placement passed, quality missed | Fold32 improved by 0.01031 and 0.00878 bits per byte versus uniform means at identical slots. It read prompts at 2.24× Dense speed and missed the quality target. |
 | [00221-name-place](./00221-name-place/) | Planned | Do positions or preceding stories change recall? |
 | [00222-summary-budget](./00222-summary-budget/) | Planned | Can several short reads recover an old name? |
+| [00223-fold-front](./00223-fold-front/) | Planned | Which older blocks deserve individual votes? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 

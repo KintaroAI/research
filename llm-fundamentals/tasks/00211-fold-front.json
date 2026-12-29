@@ -1,0 +1,85 @@
+{
+  "id": "fold-front",
+  "plan": "llm-fundamentals/tasks/00211-fold-front.md",
+  "plan_sha256": "4025f70cfd1c3560738cddd7d5fb701be547849a4db0e744955862ecc9f52db4",
+  "setup": "Move Fold64 votes to the nearest excluded block or reverse the same allocation. Check larger Fold96 and Fold128 budgets separately.",
+  "claim": "Which older blocks deserve individual votes?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "paired",
+      "op": "==",
+      "limit": 0,
+      "min_count": 1024,
+      "reason": "Reproduce F220 Dense and Fold64 paired outcomes on both starts."
+    },
+    {
+      "metric": "max",
+      "group": "scores",
+      "op": "<=",
+      "limit": 1e-06,
+      "min_count": 4096,
+      "reason": "Reproduce all baseline complete name scores."
+    },
+    {
+      "metric": "max",
+      "group": "text",
+      "op": "<=",
+      "limit": 1e-06,
+      "min_count": 128,
+      "reason": "Reproduce all baseline passage scores."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "layout",
+      "op": "==",
+      "limit": 0,
+      "min_count": 20,
+      "reason": "Check all partitions, padded and real votes and matched costs at both lengths."
+    },
+    {
+      "metric": "max",
+      "group": "prefix",
+      "op": "<=",
+      "limit": 0.0001,
+      "min_count": 8,
+      "reason": "Preserve the original Dense prefix."
+    },
+    {
+      "metric": "max",
+      "group": "future",
+      "op": "<=",
+      "limit": 1e-05,
+      "min_count": 8,
+      "reason": "Earlier logits stay unchanged after a later edit."
+    },
+    {
+      "metric": "min",
+      "group": "visible",
+      "op": ">=",
+      "limit": 0.001,
+      "min_count": 8,
+      "reason": "The same edit changes later logits."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "max",
+      "group": "attention",
+      "op": "<=",
+      "limit": 0.001,
+      "min_count": 16,
+      "reason": "Reproduce a late query using direct FP64 means and one copy per token."
+    },
+    {
+      "metric": "max",
+      "group": "pilot",
+      "op": "<=",
+      "limit": 1e-06,
+      "min_count": 8,
+      "reason": "Check complete name scores with an independent likelihood calculation."
+    }
+  ]
+}
