@@ -1,0 +1,141 @@
+{
+  "id": "tree-long",
+  "plan": "llm-fundamentals/tasks/00149-tree-long.md",
+  "plan_sha256": "f2bb0e8fd686f4e1b9b078110f6af4a11889566b887eeeb5bf7d3d3689d342bb",
+  "setup": "F157 native 2 x 8192, normalized Tree, 4090, F149 rates and F157 training streams.",
+  "claim": "Is the full-channel pooled reader wired, scored and optimized on the matched native stream?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "native rows",
+      "op": "==",
+      "limit": 0,
+      "min_count": 201088,
+      "reason": "Match all input and shifted target bytes."
+    },
+    {
+      "metric": "mismatch",
+      "group": "permutations",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Both shuffled orders must match F157."
+    },
+    {
+      "metric": "mismatch",
+      "group": "initialization",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Match the F156 Tree and F157 Dense start."
+    },
+    {
+      "metric": "errors",
+      "group": "rate",
+      "op": "==",
+      "limit": 0,
+      "min_count": 100000,
+      "reason": "Check each scheduled rate."
+    }
+  ],
+  "control": [
+    {
+      "metric": "accuracy",
+      "group": "oracle",
+      "op": "==",
+      "limit": 1,
+      "min_count": 8388608,
+      "reason": "Recover every intended target."
+    },
+    {
+      "metric": "accuracy",
+      "group": "rotated",
+      "op": "==",
+      "limit": 0,
+      "min_count": 8388608,
+      "reason": "Reject all rotated targets."
+    },
+    {
+      "metric": "bits",
+      "group": "bigram",
+      "op": "<",
+      "limit": 5,
+      "min_count": 8388608,
+      "reason": "Check the same learnable stream."
+    },
+    {
+      "metric": "ineffective",
+      "group": "plain",
+      "op": "==",
+      "limit": 0,
+      "min_count": 1,
+      "reason": "Disabling normalization must change logits by over .001."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "error",
+      "group": "eight bits",
+      "op": "<=",
+      "limit": 1e-05,
+      "min_count": 8388608,
+      "reason": "Uniform logits must yield eight bits."
+    },
+    {
+      "metric": "error",
+      "group": "prefix",
+      "op": "<=",
+      "limit": 1e-05,
+      "min_count": 5,
+      "reason": "Suffix edits cannot alter earlier logits."
+    },
+    {
+      "metric": "error",
+      "group": "direct",
+      "op": "<",
+      "limit": 1e-07,
+      "min_count": 1,
+      "reason": "Compare independent full FP64 logits."
+    },
+    {
+      "metric": "error",
+      "group": "cache",
+      "op": "<",
+      "limit": 1e-07,
+      "min_count": 385,
+      "reason": "Check sequential decoding."
+    },
+    {
+      "metric": "errors",
+      "group": "projection",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Verify BF16 Q/K and unchanged values."
+    },
+    {
+      "metric": "bound",
+      "group": "attention",
+      "op": "<=",
+      "limit": 8.2,
+      "min_count": 4,
+      "reason": "Include pooled keys."
+    },
+    {
+      "metric": "errors",
+      "group": "updates",
+      "op": "==",
+      "limit": 0,
+      "min_count": 8,
+      "reason": "Require correct changing inputs and counters."
+    },
+    {
+      "metric": "relative",
+      "group": "displacement",
+      "op": "<=",
+      "limit": 0.02,
+      "min_count": 1,
+      "reason": "Match graph to eager updates."
+    }
+  ]
+}
