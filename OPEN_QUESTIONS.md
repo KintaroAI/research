@@ -1047,3 +1047,8 @@ did well after learning the first byte from the supplied continuation. Test a st
 
 **29 December 2026.** [F204](llm-fundamentals/00204-summary-query/README.md)
 recovered 16 of 128 pairs with predicted addresses, far below 92 with supplied ones. Give the same selector child messages or original states and isolate address quality.
+
+## Can a causal trigger keep its budget useful late in an input?
+
+**29 December 2026.** [F216](llm-fundamentals/00216-prompt-auto/README.md)
+spent 704 of 832 requests in the first quarter, none in the last. Track the fraction of targets reached by quarter. Check the effect on later predictions after each burst.

@@ -13,14 +13,14 @@ do this without task names, announced switches or a human specifying how to divi
 ## Where to resume
 
 **December 29 · [Five-priority study](TREE_RESEARCH.md) through 00:47 UTC.**
-[F215](llm-fundamentals/00215-remote-votes/README.md) · Eight count-weighted averages restored 92.92% and 89.42% of the text loss gap. Medium names survived, but just one far pair per start did.
+[F216](llm-fundamentals/00216-prompt-auto/README.md) · After an observed capital, three exact reads raised Local from zero to 88 and 93 medium pairs. Ordinary loss rose 0.024 and 0.030 bits per byte.
 
-Check automatic requests in F216 and shifted names in F217. Continue F202 and the qualified F214. Check F218 on the second card.
+Verify shifted name placement in F217. Continue F202 and the qualified F214. Test finer index messages in F218.
 
 Open work, including checks in progress
 
-[F202](llm-fundamentals/00202-branch-long/README.md) · [F214](llm-fundamentals/00214-bridge-long/README.md) · [F216](llm-fundamentals/00216-prompt-auto/README.md)
-[F217](llm-fundamentals/00217-prompt-shift/README.md) · [F218](llm-fundamentals/00218-summary-detail/README.md)
+[F202](llm-fundamentals/00202-branch-long/README.md) · [F214](llm-fundamentals/00214-bridge-long/README.md) · [F217](llm-fundamentals/00217-prompt-shift/README.md)
+[F218](llm-fundamentals/00218-summary-detail/README.md)
 
 [Earlier search guide](/home/user/data/research/2026-12-29-search/index.html) · [Learned summaries](LEARNED_SUMMARIES.md)
 · [Budgeted attention](ATTENTION_BUDGETS.md) · [Replay](ATTENTION_REPLAY.md)

@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-29)** · 219 experiments listed. [F00215](00215-remote-votes/README.md). Eight old means need both content and multiplicity.
+**State (2026-12-29)** · 219 experiments listed. [F00216](00216-prompt-auto/README.md). The observed initial triggered useful exact reads, but degraded other text.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -388,7 +388,7 @@ pip install torch numpy
 | [00213-branch-bridge](./00213-branch-bridge/) | Pilot passed | Bridge reached 1.1681 bits per byte at 1.69× Dense. Narrow scored 1.2811 and Local4 1.1744 at 6,000 updates. |
 | [00214-bridge-long](./00214-bridge-long/) | Planned | Can one exact layer retain the name after 100k steps? |
 | [00215-remote-votes](./00215-remote-votes/) | Missed second start | Eight count-weighted averages restored 92.92% and 89.42% of the text loss gap. Medium names survived, but just one far pair per start did. |
-| [00216-prompt-auto](./00216-prompt-auto/) | Planned | Can a causal uppercase cue recover an old name without a request? |
+| [00216-prompt-auto](./00216-prompt-auto/) | Failed ordinary text gate | After an observed capital, three exact reads raised Local from zero to 88 and 93 medium pairs. Ordinary loss rose 0.024 and 0.030 bits per byte. |
 | [00217-prompt-shift](./00217-prompt-shift/) | Planned | Can requested reads recover a name written late in the history? |
 | [00218-summary-detail](./00218-summary-detail/) | Planned | Does the address search need a finer memory? |
 

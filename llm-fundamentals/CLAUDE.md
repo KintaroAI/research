@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-29) · F00215 · Eight old means need both content and multiplicity. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-29) · F00216 · The observed initial triggered useful exact reads, but degraded other text. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 
@@ -220,6 +220,8 @@ count direct errors for both sets of phrases. Stop before report edits.
 [F204](00204-summary-query/README.md) uses a fixed pre-answer query to select exact detail from a compressed history and crosses the old and recent cues.
 
 [F215](00215-remote-votes/README.md) separates which old keys to keep from how many votes they represent.
+
+[F216](00216-prompt-auto/README.md) compares a causal uppercase cue with equal allocated reads delayed by one or 64 bytes.
 
 ## Build & Test Commands
 

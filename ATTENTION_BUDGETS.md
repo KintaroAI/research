@@ -209,3 +209,13 @@ bits/byte. Only the latter cleared the 0.005 target. The simpler
 rule to prioritize short intervals in early layers lost, and
 the extra query cue failed to beat width alone reliably. Measure
 both attention errors and final prediction loss.
+
+### Timing a read from the input
+
+[F216](llm-fundamentals/00216-prompt-auto/README.md) tried three
+exact queries after an observed capital. A strictly local reader
+went from zero to 88 and 93 medium pairs. Delaying one more byte
+gave 12 and 9. Ordinary text got worse by 0.024 and 0.030 bits
+per byte. Of 832 bursts on 32 passages, 704 landed in the first
+quarter and none in the last. A logarithmic spending limit alone
+cannot ensure a timely read.

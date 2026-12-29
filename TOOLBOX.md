@@ -1762,7 +1762,10 @@ quality in the cropped reader. Unit votes and weighted zeros failed.
 The required 90% recovery missed on one start. Only one far pair
 on each start survived.
 
-[F216] will test short exact reads after observed capitals against equally allocated delayed reads.
+[F216] **Audit when a request arrives.** Seeing a capital and reopening
+three queries retained 88 and 93 medium pairs in a cropped reader.
+One byte later it retained 12 and 9. The initial itself was supplied.
+Ordinary loss worsened and the final quarter got no requests.
 
 [F217] will move both mentions beyond the exact prefix before testing requested reads.
 
