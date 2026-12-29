@@ -1327,6 +1327,8 @@ to sides but only 75% when all pairs were available. The same failure
 appeared with a linear sender. **Test a claimed address with all routes
 available.** [Toggle the choice set](/home/user/data/research/column/exp_00114/001_cue_endpoints/comparison.html).
 
+[C115] is testing all candidate routes during practice.
+
 [Back to the problem list](#find-a-tool)
 
 ## Transformer fundamentals
@@ -1373,11 +1375,15 @@ displacement. At 8 × 2,048 replay cut Cross time 26.7% but it still took
 These are disposable timing updates. [F146] is testing longer story fits
 at equal time and data.
 
+[F148] is checking learning rate and CUDA graph capture on the Dense control.
+
 [F145] **separate finding a digit from choosing by order.** When two
 remote digits differed, Dense chose the first 582 times and the second
 583 times in 1,344 conflicts. Both Dense pilots missed the 90% gate.
 The study stopped before testing pooling. Qualify clean and decoy
 tasks separately. [Inspect the two-digit failures](/home/user/data/research/llm-fundamentals/exp_00145/001_rare_cue/comparison.html).
+
+[F147] is qualifying repeated and single cues independently.
 
 ### Local token mixing
 
@@ -3343,15 +3349,15 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-29 the toolbox links all **779 numbered reports**. The 234 recent records include replications,
+As of 2026-12-29 the toolbox links all **782 numbered reports**. The 237 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
 | Series | Reports | December 27–29 additions | Numbering |
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
-| Columns | 114 | [C17]–[C114] | Includes the earlier [C1]–[C16] baselines |
-| LLM fundamentals | 147 | [F22]–[F146] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
+| Columns | 115 | [C17]–[C115] | Includes the earlier [C1]–[C16] baselines |
+| LLM fundamentals | 149 | [F22]–[F148] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 484 | [V482]–[V485] | Skips 00048 |
 
 A link under *Related* points to a variant, baseline, diagnostic or implementation in the same family. Some earlier
@@ -3509,6 +3515,7 @@ Run `./research check` after editing.
 [C112]: column/00112-recent-history/README.md
 [C113]: column/00113-patch-logic/README.md
 [C114]: column/00114-cue-endpoints/README.md
+[C115]: column/00115-all-endpoints/README.md
 
 [F1]: llm-fundamentals/00001-karpathy-gpt-local/README.md
 [F2]: llm-fundamentals/00002-llama2c-shakespeare/README.md
@@ -3657,6 +3664,8 @@ Run `./research check` after editing.
 [F144]: llm-fundamentals/00144-graph/README.md
 [F145]: llm-fundamentals/00145-rare-cue/README.md
 [F146]: llm-fundamentals/00146-story-depth/README.md
+[F147]: llm-fundamentals/00147-typed-cue/README.md
+[F148]: llm-fundamentals/00148-rate-check/README.md
 
 [V1]: visual-motor-agent/00001-pixel-agent-and-babbling/README.md
 [V2]: visual-motor-agent/00002-acting-without-reward/README.md
