@@ -1,0 +1,77 @@
+{
+  "id": "channel-budget",
+  "plan": "llm-fundamentals/tasks/00155-channel-budget.md",
+  "plan_sha256": "62603e3aa2437317f64f858bd90c7b3d2c2ae26ba9fb1b677e6406596070709a",
+  "setup": "Compare F166 with two starts of compact Dense at similar parameter counts on both devices. Also match Cycle 2048 to Dense 1024 by update time on the same 4090.",
+  "claim": "Is it better to use a smaller ordinary Transformer?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "stream",
+      "op": "==",
+      "limit": 0,
+      "min_count": 5,
+      "reason": "Match the exact training, validation and report streams and schedules."
+    },
+    {
+      "metric": "link",
+      "group": "first to last",
+      "op": ">",
+      "limit": 0,
+      "min_count": 5,
+      "reason": "Verify access to the first byte."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "known scores",
+      "op": "==",
+      "limit": 0,
+      "min_count": 10240,
+      "reason": "Catch shifted labels."
+    },
+    {
+      "metric": "improvement",
+      "group": "same batch",
+      "op": ">",
+      "limit": 0,
+      "min_count": 5,
+      "reason": "Verify learning before training."
+    },
+    {
+      "metric": "errors",
+      "group": "original",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Reproduce the original Dense on both supported widths."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "fp64",
+      "group": "logits",
+      "op": "<",
+      "limit": 1e-07,
+      "min_count": 5,
+      "reason": "Check each shape against direct computation."
+    },
+    {
+      "metric": "suffix",
+      "group": "prefix",
+      "op": "<=",
+      "limit": 1e-05,
+      "min_count": 15,
+      "reason": "Forbid future keys."
+    },
+    {
+      "metric": "parity",
+      "group": "updates",
+      "op": "==",
+      "limit": 1,
+      "min_count": 5,
+      "reason": "Require graph and eager agreement on each GPU."
+    }
+  ]
+}

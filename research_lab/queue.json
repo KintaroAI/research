@@ -1,5 +1,19 @@
 [
   {
+    "id": "channel-budget",
+    "track": "integration",
+    "title": "Is it better to use a smaller ordinary Transformer?",
+    "hypothesis": "will check whether wide Cycle or Butterfly beats narrower Dense at a similar parameter count.",
+    "test": "Compare F166 with two starts of compact Dense at similar parameter counts on both devices. Also match Cycle 2048 to Dense 1024 by update time on the same 4090.",
+    "prerequisite": "Require identical data, schedule and graph checks, validate the extra Dense widths and reload the open scores.",
+    "stop": "Stop on failed setup or F166 instability criteria. Treat unverified results as descriptive only.",
+    "cost": "Up to 25 minutes per GPU following F166 training and verification",
+    "evidence": [
+      "F165",
+      "F166"
+    ]
+  },
+  {
     "id": "channel-stories",
     "track": "integration",
     "title": "Do crossed channels learn TinyStories with full attention?",

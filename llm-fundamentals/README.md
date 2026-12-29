@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-29)** · 167 experiments listed. [F00165](00165-channel-cost/README.md). At width 2,048 with full attention, Butterfly and Cycle trained 2.39× and 3.89× faster than Dense on random bytes. F166 checks TinyStories learning.
+**State (2026-12-29)** · 168 experiments listed. [F00165](00165-channel-cost/README.md). At width 2,048 with full attention, Butterfly and Cycle trained 2.39× and 3.89× faster than Dense on random bytes. F166 checks TinyStories learning.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -338,7 +338,8 @@ pip install torch numpy
 | [00163-prefix-keys](./00163-prefix-keys/) | Negative | Four initial keys barely changed the validation deficit on frozen Dense. Primary paired names still beat random priority by 65.6 and 62.5 points. All far gains over Capitals involved names in the first four bytes. |
 | [00164-sparse-layers](./00164-sparse-layers/) | Negative | All 16 patterns kept at least 94% of the medium name count. Only restricting layer two or three alone kept the increase in validation loss within 0.05 bits per byte on both starts. |
 | [00165-channel-cost](./00165-channel-cost/) | Complete | Full causal 4 × 512 training at width 2,048 on a 4090 ran 2.39× faster for Butterfly, 3.89× for Cycle and 4.09× for Fixed. The smaller Dense at width 256 beat all three same-width variants. |
-| [00166-channel-stories](./00166-channel-stories/) | Planned | Do crossed channels learn TinyStories with full attention? |
+| [00166-channel-stories](./00166-channel-stories/) | Training | Do crossed channels learn TinyStories with full attention? |
+| [00167-channel-budget](./00167-channel-budget/) | Planned | Is it better to use a smaller ordinary Transformer? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 
