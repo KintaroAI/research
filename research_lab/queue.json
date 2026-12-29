@@ -1,5 +1,21 @@
 [
   {
+    "id": "summary-readout",
+    "track": "integration",
+    "title": "Where does the reader confuse letters across a space?",
+    "hypothesis": "will check if matched byte probes can read the two failed phrases before testing reuse.",
+    "test": "Compare pointwise source and reconstructed byte classifiers on F157 Dense 1461 with F190 and F191 Ordered, F146 validation 2–17 and report 368–383, six direct phrases and intact endings.",
+    "prerequisite": "Verify F194 counts, qualify source readout on each phrase, corrupt output order, verify optimizer and scoring.",
+    "stop": "Stop on failed direct control or three minutes per command.",
+    "cost": "One seed, two matched 1000-step shallow probes.",
+    "evidence": [
+      "F190",
+      "F191",
+      "F193",
+      "F194"
+    ]
+  },
+  {
     "id": "branch-cost",
     "track": "integration",
     "title": "Is a second attention entry affordable?",

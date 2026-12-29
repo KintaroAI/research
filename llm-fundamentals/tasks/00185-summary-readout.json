@@ -1,0 +1,85 @@
+{
+  "id": "summary-readout",
+  "plan": "llm-fundamentals/tasks/00185-summary-readout.md",
+  "plan_sha256": "13064c184dca765d57c18c9e1549218373140b009d464c7b9b30715a9977303c",
+  "setup": "Compare pointwise source and reconstructed byte classifiers on F157 Dense 1461 with F190 and F191 Ordered, F146 validation 2\u201317 and report 368\u2013383, six direct phrases and intact endings.",
+  "claim": "Where does the reader confuse letters across a space?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "identity",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3,
+      "reason": "Source and both frozen archives."
+    },
+    {
+      "metric": "max",
+      "group": "reference",
+      "op": "<=",
+      "limit": 0.005,
+      "min_count": 6,
+      "reason": "Reproduce the six F194 direct frequencies."
+    },
+    {
+      "metric": "min",
+      "group": "source",
+      "op": ">=",
+      "limit": 0.75,
+      "min_count": 6,
+      "reason": "All six direct source readings."
+    },
+    {
+      "metric": "min",
+      "group": "natural",
+      "op": ">=",
+      "limit": 0.95,
+      "min_count": 8192,
+      "reason": "Natural validation bytes."
+    }
+  ],
+  "control": [
+    {
+      "metric": "min",
+      "group": "roll",
+      "op": ">=",
+      "limit": 0.5,
+      "min_count": 8192,
+      "reason": "A wrong slot assignment harms byte recovery."
+    },
+    {
+      "metric": "min",
+      "group": "movement",
+      "op": ">",
+      "limit": 1e-05,
+      "min_count": 1,
+      "reason": "The source probe updates."
+    },
+    {
+      "metric": "errors",
+      "group": "starts",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "The two probes start identically."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "max",
+      "group": "isolation",
+      "op": "<=",
+      "limit": 0.0001,
+      "min_count": 2,
+      "reason": "Changing another sample has no effect."
+    },
+    {
+      "metric": "errors",
+      "group": "scoring",
+      "op": "==",
+      "limit": 0,
+      "min_count": 7,
+      "reason": "Cross-check all validation byte and exact rates."
+    }
+  ]
+}

@@ -12,6 +12,9 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+**[F197](llm-fundamentals/tasks/00185-summary-readout.md) planned.** Diagnose
+cross-word errors through raw and reconstructed states.
+
 **[F196](llm-fundamentals/tasks/00184-branch-cost.md) in preparation.** Check
 the hierarchical operator and time full updates on the 4090.
 
