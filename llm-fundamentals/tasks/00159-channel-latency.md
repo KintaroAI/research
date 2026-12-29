@@ -50,8 +50,8 @@ Warm each graph at least ten times. Seven rotating rounds so every
 reader occupies every position. Each round and operation uses five
 timed groups of 32 graph replays with CUDA events and synchronization
 at group boundaries. Save all group times. Compare round medians,
-then take the median ratio across rounds. Use the [F165](00153-channel-cost.md)
-10% practical scale. Primary comparison is Cycle against Dense 2,048
+then take the median ratio across rounds. Use a 10% practical scale, motivated by
+[F167](00155-channel-budget.md). Primary comparison is Cycle against Dense 2,048
 on the cached step. Require a median speedup of at least 1.10× and
 at least six of seven rounds faster. Apply the reciprocal rule for
 a slowdown, else call it unresolved. Give other ratios descriptively

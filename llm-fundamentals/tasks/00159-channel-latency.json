@@ -1,7 +1,7 @@
 {
   "id": "channel-latency",
   "plan": "llm-fundamentals/tasks/00159-channel-latency.md",
-  "plan_sha256": "2ea6c4f9f34317ac7e34e2683cbe2265d58ba98cffa90fd911277d93174c9607",
+  "plan_sha256": "b28d8abe363113aba19493ee7e455ee48ac6ad4ccd00709840ebc69f1e1beb53",
   "setup": "Time 511-byte prefill and a single cached byte with the seven frozen 4090 readers and ordinary causal attention.",
   "claim": "Does a training speedup survive cached inference?",
   "input": [
