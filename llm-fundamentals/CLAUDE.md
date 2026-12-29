@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-29) · F00154 · Cross reached 0.94129 bits per byte on one 100k fit. Dense collapsed by 30k. The reader lost track of names and objects. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-29) · F00156 · Normalized Tree led Dense on both short starts. Grouped projections hurt even with full attention. All eight fits remained healthy. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 
@@ -46,6 +46,10 @@ the failed training prerequisite. Do not score unstable checkpoints.
 [F154](00154-story-small-rate/README.md) sustained one grouped reader.
 Check loss, erasure and unfiltered samples together. Good byte prediction
 can coexist with poor continuity and negligible use of older summaries.
+
+[F156](00156-story-normalized/README.md) separates grouped projections
+from pooling. Use normalized Tree and Dense as controls. Keep the same
+loader for every downstream probe. Read the samples as well as byte scores.
 
 ## Build & Test Commands
 

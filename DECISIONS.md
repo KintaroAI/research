@@ -1426,3 +1426,11 @@ both restarting elimination and keeping a distribution over maps
 found every noisy change by 24. Only 214 of 1,104 stayed correct
 from then with restart versus all with the posterior rule. Use
 interval-level recovery and temporary disruptions on future streams.
+
+## Prefer pooling alone over grouping plus pooling for the next text test
+
+**29 December 2026.** [F156](llm-fundamentals/00156-story-normalized/README.md)
+found the smaller grouped reader slower and less accurate even when
+restored to full attention. The pooled reader with full channels led
+Dense on both starts. Test its cost and quality at native 8,192.
+Keep the poor continuity of both sampled primaries visible.

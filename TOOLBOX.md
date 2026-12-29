@@ -1454,7 +1454,15 @@ failed the prerequisite. No model scored. [F158] keeps the probe and requires he
 30k. Cross reached 0.94129 bits/byte but quickly lost track of
 characters. Removing remote summaries cost just 0.00097 bits/byte.
 [Read every sample](/home/user/data/research/llm-fundamentals/exp_00154/001_stories/comparison.html).
-[F156] is the normalized comparison at 0.0003. [F157] takes priority over the planned plain
+[F156] normalized both models for 100k and added crossed controls.
+All eight fits stayed healthy. Tree pooled older blocks with full
+channels. It led Dense on both starts (0.691 and 0.692 versus
+0.705 and 0.699 bits/byte) at similar speed, with 5–7% more peak
+memory. Grouping channels cost 0.088–0.095 even with full attention.
+Only 1/16 samples from each of Dense and Cross held together by
+one masked model review. Quality at predicting bytes is a limited
+proxy for story consistency.
+[Read and compare the models](/home/user/data/research/llm-fundamentals/exp_00156/001_stories/comparison.html). [F157] takes priority over the planned plain
 [F153] 8,192-byte trial after two unstable plain schedules.
 [F159] will measure the time saved by grouping channels and pooling history separately.
 [F160] will test whether removing old summaries hurts more than replacing them with unrelated content.

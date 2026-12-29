@@ -711,3 +711,10 @@ Separately, can an unresolved map supply a better immediate answer?
 assumed one shared change and known, independent feedback noise.
 Would a recurring transition prior help after a second hidden switch?
 Measure false alarms, delay, continuous protection and reacquisition.
+
+## How much channel mixing is needed?
+
+**29 December 2026.** [F156](llm-fundamentals/00156-story-normalized/README.md)
+favored full channels with pooled history. Does this hold at 8,192?
+Grouping reduced both connectivity and capacity. Could a narrower
+fully mixed control retain quality at the same number of parameters?

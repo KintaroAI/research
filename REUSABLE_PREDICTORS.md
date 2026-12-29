@@ -51,14 +51,12 @@ See `./lab status norm157` and `/tmp/loglm-4aJuAh/157/main.log`.
 Pair one was stable. Cross ran 1.42× as fast but finished 0.084
 bits per byte behind. Pair two started at 09:41 UTC. Run the
 independent checks on completion. Then [F160](llm-fundamentals/tasks/00148-summary-content.md)
-tests replacing older summaries with those from unrelated stories. F153 is deferred. [F156](llm-fundamentals/tasks/00144-story-normalized.md) uses the 4090
-for two 2,048-byte normalized starts. Check `./lab status norm156`
-and `/tmp/loglm-4aJuAh/156/main.log`. Both primary pairs stayed healthy. Cross was 0.074–0.088 bits per
-byte behind. Exact and Tree are training. Finish checks after Tree,
-then try F158 on GPU 1. After F158, benchmark normalized update
-cost in [F159](llm-fundamentals/tasks/00147-normalized-cost.md)
-if 10 minutes and the publication reserve remain. The Tree
-control led on both F156 starts. If F159 timings allow, run
+tests replacing older summaries with those from unrelated stories. F153 is deferred. [F156](llm-fundamentals/00156-story-normalized/README.md)
+kept all eight fits stable. Tree with full channels and pooled
+history led at 0.691 and 0.692 bits per byte. Cross finished
+0.074–0.088 behind Dense. Check `./lab status names158` on GPU 1.
+Then benchmark normalized update cost in [F159](llm-fundamentals/tasks/00147-normalized-cost.md).
+If F159 timings allow, run
 [F161](llm-fundamentals/tasks/00149-tree-long.md) before 11:49 UTC
 on the 4090. Keep quality and same-device timings separate. Keep the closed exam sealed.
 

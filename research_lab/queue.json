@@ -89,21 +89,6 @@
     ]
   },
   {
-    "id": "story-normalized",
-    "track": "main",
-    "title": "Does per-head normalization keep both language readers healthy for 100k steps?",
-    "hypothesis": "Bounded attention avoids the late failures of the smaller plain readers.",
-    "test": "Use the same data and starts as F149 with a shared 0.0003 schedule. Normalize queries and keys per head before pooling, compare loss and timing.",
-    "prerequisite": "Reproduce the F151 decision. Check normalization in the trainer, independent auditor and cached decoder.",
-    "stop": "Stop after an unstable primary pair. No speed claim from parameter count alone.",
-    "cost": "4090 if the F154 comparison loses stability",
-    "evidence": [
-      "F151",
-      "F149",
-      "F146"
-    ]
-  },
-  {
     "id": "fresh-reentry",
     "track": "main",
     "cost": "CPU, fresh paired continuation",

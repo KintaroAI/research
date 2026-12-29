@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-29)** · 162 experiments listed. [F00154](00154-story-small-rate/README.md). Cross reached 0.94129 bits per byte on one 100k fit. Dense collapsed by 30k. The reader lost track of names and objects.
+**State (2026-12-29)** · 162 experiments listed. [F00156](00156-story-normalized/README.md). Normalized Tree led Dense on both short starts. Grouped projections hurt even with full attention. All eight fits remained healthy.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -328,7 +328,7 @@ pip install torch numpy
 | [00153-story-long](./00153-story-long/) | Deferred | F157 takes priority due to instability of the plain readers. |
 | [00154-story-small-rate](./00154-story-small-rate/) | Negative | At 0.00012 Cross stayed healthy and reached 0.94129 bits per byte. Dense collapsed by 30k. Cross was 15.5% slower. No stable comparison. |
 | [00155-cue-order](./00155-cue-order/) | Negative | Descending practice passed on 4/4 before singletons, alternating on 1/4 and reversed on 0/4. No ten-point lead over both alternatives on every start. All 12 perfect after 480 common updates. |
-| [00156-story-normalized](./00156-story-normalized/) | Running | Test F151 normalization at 0.0003 through 100k updates. |
+| [00156-story-normalized](./00156-story-normalized/) | Negative for Cross | All eight 100k fits stayed stable. Dense 0.705 and 0.699, Cross 0.778 and 0.787. Tree led at 0.691 and 0.692 using full channels with pooled history. |
 | [00157-story-normalized-long](./00157-story-normalized-long/) | Running | Train with normalized queries and keys on two 8,192-byte rows and measure quality and speed. |
 | [00158-normalized-name](./00158-normalized-name/) | Planned | Test paired name changes with the verified F156 readers, conditional on stability. |
 | [00159-normalized-cost](./00159-normalized-cost/) | Planned | Measure normalized graph updates with crossed channels and pooled history independently. |
