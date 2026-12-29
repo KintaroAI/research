@@ -653,3 +653,9 @@ step prevent the loss while allowing real adaptation to a new mapping?
 **29 December 2026.** [F150](llm-fundamentals/00150-thin-cue/README.md)
 used 29.4 times as many visible answer bytes during gradual thinning.
 Does shuffling the same exposures work equally well?
+
+## Can protected addresses still adapt?
+
+**29 December 2026.** [C118](column/00118-selector-rate/README.md)
+preserved addresses on the C117 inputs. Does a smaller step keep
+the unaffected corners accessible while two meanings change?

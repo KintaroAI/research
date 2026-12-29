@@ -1,6 +1,6 @@
 # Column
 
-Latest check (2026-12-29) · c/00117 · Complete. Delayed updates kept final routing intact but briefly lost addresses on all four starts.
+Latest check (2026-12-29) · c/00118 · Complete. A tenfold smaller selector rate prevented all interruptions on the four C117 delayed runs.
 Self-organizing competitive categorization cell — a cortical minicolumn model.
 
 ## Repository Structure
@@ -47,6 +47,12 @@ before repeating on fresh upper weights and images. Check routing
 after every update when the selector learns. Scoring only at 48,
 120 and 240 missed all four interruptions after release. The fixed
 mapping leaves adaptation untested.
+[C118](00118-selector-rate/README.md) repeats those delayed runs
+using 0.0005 for the selector after 48 frozen steps and 0.005 for
+the upper reader throughout. Use the Small checkpoints under
+`exp_00118/001_selector_rate/<seed>/Small` for the tested fixed
+mapping. Test changed addresses separately before reusing the rate
+under new cue meanings.
 
 ## Conventions
 

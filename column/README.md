@@ -1,6 +1,6 @@
 # column
 
-**Current · 2026-12-29** · [c/00117](00117-release-selector/README.md) · Complete. Delaying selector updates prevented lasting collapse. Every delayed run temporarily lost addresses.
+**Current · 2026-12-29** · [c/00118](00118-selector-rate/README.md) · Complete. A tenfold smaller selector rate kept all addresses on four C117 replays. Symbol meanings stayed fixed.
 Self-organizing competitive categorization cell — a cortical minicolumn model.
 
 ## What
@@ -360,7 +360,7 @@ Pure CPU, PyTorch. ~5,000 steps/s for instantaneous and streaming.
 | [00115](00115-all-endpoints/README.md) | Will competing with every route repair a hidden visual address error? | Complete · At 512, both starts solved all requests on original and fresh scenes with both senders. On 11402, All lifted side and diagonal accuracy from 75% to 100%. Practice mistakes rose from 4,256 to 9,344. |
 | [00116](00116-recursive-reuse/README.md) | Can a third reader use two frozen visual comparisons? | Complete · A new reader solved all 73,728 withheld answers at 48 updates in each start. Shuffling gave 50%. Relearning caught up at 240. Updating the fitted selector lost one start. |
 | [00117](00117-release-selector/README.md) | Can the visual selector resume learning after 48 updates? | Complete · All four delayed runs finished perfect but lost routing on 7–12 intermediate updates. Immediate ended at 50% on one known and one fresh start. Freezing kept all addresses. |
-| [00118](00118-selector-rate/README.md) | Will a tenfold smaller selector step preserve the addresses? | Planned · Check continuous retention on the four C117 delayed runs. |
+| [00118](00118-selector-rate/README.md) | Will a tenfold smaller selector step preserve the addresses? | Complete · At 0.0005 all four selectors moved every active step and kept every address. At 0.005 they reproduced 36 total steps with losses. Both rates finished perfect. |
 
 ## Repository structure
 

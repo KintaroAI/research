@@ -1352,7 +1352,12 @@ each. Immediate updates lost half the answers on two starts. Freezing
 retained all addresses. Probe after every update when the cost of a
 wrong route is high. A sparse schedule missed all four temporary losses.
 [Step through the failures](/home/user/data/research/column/exp_00117/001_release_selector/comparison.html).
-[C118] will reduce the selector rate tenfold after release.
+[C118] reduced the selector rate from 0.005 to 0.0005 after 48 frozen
+steps. The four C117 replays kept every address through all 192 active
+updates. Weights changed on every step. The original rate lost routes
+on 36 steps in total. Both rates finished with perfect final answers.
+Fixed meanings leave adaptability open.
+[Compare the two rates](/home/user/data/research/column/exp_00118/001_selector_rate/comparison.html).
 
 [Back to the problem list](#find-a-tool)
 

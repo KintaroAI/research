@@ -1360,3 +1360,10 @@ retention and final answer accuracy as separate criteria.
 solved three distances on two starts. Always measure a singleton
 before single-cue practice. Require matched cue counts before
 attributing the gain to presentation order.
+
+## Use a slow moving selector as a control
+
+**29 December 2026.** In [C118](column/00118-selector-rate/README.md)
+a tenfold lower rate after the freeze eliminated all temporary losses.
+Keep the same four starts for a paired change-of-meaning test. Test
+old and new addresses separately before recommending the schedule.

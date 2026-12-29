@@ -1649,14 +1649,15 @@
     ],
     "inputs": "40 × 40 noisy images, four striped markers, 16 × 16 patches at stride eight, two supplied groups per comparison and end-to-end side feedback. C114 adds two cue tiles and freezes the underlying reader. C115 keeps the given groups and scores every candidate. C116 combines two continuous visual outputs, each accompanied by a supplied role.",
     "outputs": "A 4 × 4 × 3 plane, side and diagonal logits, whole-image accuracy and incorrect-connection controls. C116 classifies equality or which board alone has a disagreement.",
-    "evidence": "C113 used 920 shared parameters and learned every held comparison on two starts. At 64 updates, contrast-initialized attention was perfect while random attention was at chance. C114 froze both cells and trained a 474-parameter address reader on visual requests. One start got every held comparison. C115 let all candidate pairs compete during practice on side labels. Both starts recovered all 480 addresses and 23,040 answers per split. C116 combined two frozen visual comparison logits with a 467-parameter reader. Both starts solved 73,728 withheld answers by 48 updates. C117 delayed selector learning. All four starts recovered correct answers by the end. Frozen kept every address.",
+    "evidence": "C113 used 920 shared parameters and learned every held comparison on two starts. At 64 updates, contrast-initialized attention was perfect while random attention was at chance. C114 froze both cells and trained a 474-parameter address reader on visual requests. One start got every held comparison. C115 let all candidate pairs compete during practice on side labels. Both starts recovered all 480 addresses and 23,040 answers per split. C116 combined two frozen visual comparison logits with a 467-parameter reader. Both starts solved 73,728 withheld answers by 48 updates. C117 delayed selector learning. All four starts recovered correct answers by the end. Frozen kept every address. C118 preserved every route on all four C117 replays at selector rate 0.0005 after a 48-step freeze. Weights changed on all 192 active steps.",
     "limits": "C113 supplies endpoints. C114 supplies the candidate list and trains on all side comparisons. Both reuse all assignments and test only XOR.",
     "negative": {
       "C113": "A linear sender also passed at 768 updates. Neither attention nor overlap was established as necessary. Replacing a missing operand gave exactly half.",
       "C114": "The other start solved all side requests with the restricted list but only 75% with all choices. Diagonal exchanges changed zero of 3,840 required answers.",
       "C115": "Masking diagonal routes left 240 wrong addresses in one start. All made more practice mistakes and required the supplied candidate list. A linear sender also passed.",
       "C116": "Relearning caught up by update 240. Jointly updating a fitted selector failed on one start. All request types individually familiar.",
-      "C117": "Delayed lost routes for 7–12 updates on every start, hidden at 48, 120 and 240. Immediate ended at 50% twice. Stationary addresses and only two original selectors."
+      "C117": "Delayed lost routes for 7–12 updates on every start, hidden at 48, 120 and 240. Immediate ended at 50% twice. Stationary addresses and only two original selectors.",
+      "C118": "Same four starts with fixed symbol meanings. Permanent or reversible locking still untested. The original rate reproduced all 36 failed steps."
     },
     "code": [
       "column/dev/patch_logic.py:patches",
@@ -1677,12 +1678,14 @@
       "column/dev/recursive_reuse.py:verdict",
       "column/dev/check_recursive_reuse.py",
       "column/dev/release_selector.py",
-      "column/dev/check_release_selector.py"
+      "column/dev/check_release_selector.py",
+      "column/dev/selector_rate.py",
+      "column/dev/check_selector_rate.py"
     ],
     "related": {
       "composing-learned-binary-messages": "Check how far supplied routes can be replaced by learned use of earlier messages."
     },
-    "next": "Test a tenfold reduction of the selector rate after the 48-step freeze. Then change the mapping to check adaptation."
+    "next": "Swap two symbol meanings. Check whether both changed corners can adapt and unchanged corners stay accessible."
   },
   "causal-block-summaries-and-crossed-channels": {
     "aliases": [

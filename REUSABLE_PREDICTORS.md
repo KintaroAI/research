@@ -47,7 +47,9 @@ answers by 48 updates. Relearning caught up by 240. Joint updates
 lost one start. [Try both boards](/home/user/data/research/column/exp_00116/001_recursive_reuse/comparison.html).
 [C117](column/00117-release-selector/README.md) delayed selector updates
 for 48 steps. All four finished perfectly but lost addresses for 7–12
-updates. Try a tenfold smaller rate at release before changing mappings.
+updates. [C118](column/00118-selector-rate/README.md) preserved all
+addresses at 0.0005 with nonzero updates throughout. Test an actual
+change in two symbol meanings against frozen and ordinary rates.
 
 **Earlier access work.** [F142](llm-fundamentals/00142-reentry/README.md)
 passed both seeds on archived predictions with a 90/10 reentry.

@@ -1,5 +1,20 @@
 [
   {
+    "id": "selector-swap",
+    "track": "integration",
+    "title": "Can protected visual addresses adapt when two meanings change?",
+    "hypothesis": "The slower selector can still change the two affected addresses without losing the others.",
+    "test": "Swap two symbol meanings after the warmup. Measure acquisition, unaffected corners and answer accuracy separately against frozen and full rate.",
+    "prerequisite": "Demonstrate feedback can identify the mapping, an adequate learner can solve it and the old mapping is still intact.",
+    "stop": "No adaptation claim from stable but wrong routes or a failed control.",
+    "cost": "CPU, local visual composition",
+    "evidence": [
+      "C118",
+      "C117",
+      "C116"
+    ]
+  },
+  {
     "id": "story-small-rate",
     "track": "main",
     "title": "Will a 0.00012 peak prevent late TinyStories collapse?",
@@ -41,21 +56,6 @@
       "F144",
       "F146",
       "F148"
-    ]
-  },
-  {
-    "id": "selector-rate",
-    "track": "integration",
-    "title": "Can a smaller selector rate keep all routes?",
-    "hypothesis": "The first updates after release overshoot the fitted visual addresses.",
-    "test": "Reproduce the 0.005 schedule, reduce only the selector rate tenfold after 48 updates, then check every update of all four starts.",
-    "prerequisite": "Reproduce route loss and verify nonzero selector movement.",
-    "stop": "Any temporary loss fails continuous retention. A fixed environment cannot establish adaptation.",
-    "cost": "CPU, four starts",
-    "evidence": [
-      "C117",
-      "C116",
-      "C115"
     ]
   },
   {
