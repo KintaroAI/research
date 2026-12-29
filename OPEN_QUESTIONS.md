@@ -1057,3 +1057,8 @@ spent 704 of 832 requests in the first quarter, none in the last. Track the frac
 
 **29 December 2026.** [F218](llm-fundamentals/00218-summary-detail/README.md)
 found more correct addresses with a finer index. Compare several spans with one contiguous window, a fixed opening read and transferred choices at equal bytes.
+
+## Can an early hierarchy keep its own state while the last layer requests details?
+
+**29 December 2026.** [F219](llm-fundamentals/00219-native-retry/README.md)
+gave stronger name rankings and lower correct-name costs with a final-layer request than with full reads throughout. Test late evidence and ordinary text with the same native weights.

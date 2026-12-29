@@ -1779,7 +1779,11 @@ wins to 26/128 from 16 for a root. Transferred addresses gave nine.
 A raw scan gave 26 and a known address 92. Charge the extra decoder
 work and retained index.
 
-[F219] will test requested raw attention on a reader trained with hierarchical key selection.
+[F219] **Reopen only the final layer.** At an explicit request, restore
+raw K/V attention on four query positions. Native Key went from
+13 and 14 to 110 and 107 medium pairs. All layers together got
+90 and 89 but made correct names less probable. Timing was given
+and the first mention usually came early.
 
 [F220] **Allocate by distance before searching.** Split older positions into
 doubling age bands, keeping 32 means per band with counts. This

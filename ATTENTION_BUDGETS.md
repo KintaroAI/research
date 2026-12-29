@@ -228,3 +228,14 @@ Local Ask dropped from 97 and 99 medium pairs to 11 and 23.
 Search already kept 119 and 118 without a request. Dense improved
 dramatically at the longer gaps. Compare a phase change alone
 and a real prefix before attributing that change to stored evidence.
+
+### Read the raw keys once the lower layers have finished
+
+[F219](llm-fundamentals/00219-native-retry/README.md) froze
+the two models trained with Key. They kept 13 and 14 medium
+name pairs. Exact attention for a requested four queries in
+every layer gave 90 and 89, while increasing the cost of the
+correct name. Reopening just the final layer gave 110 and 107,
+reducing that cost to 2.46 and 2.37 bits. Limiting the final
+layer to the last 640 keys kept those counts but hurt far recall.
+These are supplied request times and mostly early evidence.
