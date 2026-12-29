@@ -345,7 +345,7 @@ pip install torch numpy
 | [00170-channel-transfer](./00170-channel-transfer/) | Inconclusive | Cycle tracked 205 and 196 of 225 invented pairs. Compact Dense 512 got 216 and 221. The ten-point transfer criterion was inconclusive. |
 | [00171-channel-latency](./00171-channel-latency/) | Positive at fixed width | Cycle 2,048 processed byte 512 in 0.239 ms versus 0.660 for same-width Dense. Dense 512 took 0.201 ms and a quarter of the cache. |
 | [00172-channel-neighbors](./00172-channel-neighbors/) | Negative | Dense 768 beat Cycle256 on all 16 cached rounds and training time with slightly lower loss. Cycle256 had 9.8% fewer weights. |
-| [00173-channel-clock](./00173-channel-clock/) | Planned | Can Cycle or Butterfly catch Dense in the same training time? |
+| [00173-channel-clock](./00173-channel-clock/) | Running | Can Cycle or Butterfly catch Dense in the same training time? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 

@@ -12,19 +12,23 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-**December 29 · [F173](llm-fundamentals/00173-channel-clock/README.md) planned.**
-Compare Cycle and Butterfly at the F166 Dense training time. Check `./lab status channels173`
-and `/tmp/channel-equal-173/` for progress before starting anything. Keep the previous
-feedforward proposal queued until the result is in.
+**December 29 · [F173](llm-fundamentals/00173-channel-clock/README.md) running.**
+[Live curves](/home/user/data/research/llm-fundamentals/exp_00173/live.html).
+Admission passed. Cycle and Butterfly are training sequentially at width 2,048
+on the 4090 with the same elapsed time as F166 Dense on each seed. Check
+`./lab status channels173` and `/tmp/channel-equal-173/run.log` before resuming.
+The driver writes final weights to `/tmp/channel-equal-173/001_clock/`.
+Keep the running process. After all four finish, use `bash /tmp/channel-equal-173/job verify samples page`
+and archive results in `~/data/research/llm-fundamentals/exp_00173/`.
 
 **December 29 channel study finished.** [F172](llm-fundamentals/00172-channel-neighbors/README.md)
 found Dense 768 beat Cycle256 at similar quality in training and
 all 16 cached rounds. [F171](llm-fundamentals/00171-channel-latency/README.md)
 found Cycle was faster at equal width. All eight studies kept ordinary
 causal attention. [Interactive comparison](/home/user/data/research/2026-12-29-channels/index.html) ·
-[Offline ZIP](/home/user/data/research/2026-12-29-channels.zip). No runs pending.
+[Offline ZIP](/home/user/data/research/2026-12-29-channels.zip).
 
-**[Next channel test](llm-fundamentals/00172-channel-neighbors/guide.md#a-small-follow-up).** Hold attention and residual width at 768.
+**[Deferred channel test](llm-fundamentals/00172-channel-neighbors/guide.md#a-small-follow-up).** Hold attention and residual width at 768.
 Change just the two feedforward maps. Use explicit pairings for
 six bundles of 128. Include
 unchanged and parameter-matched narrower Dense. [F169](llm-fundamentals/00169-channel-groups/README.md)
