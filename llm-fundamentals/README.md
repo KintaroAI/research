@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-29)** · 202 experiments listed. [F00195](00195-tree-recall/README.md). 8K Tree followed 13 and 3 medium pairs versus Dense 95 and 98.
+**State (2026-12-29)** · 202 experiments listed. [F00196](00196-branch-cost/README.md). Training graph differences exceeded the one-step limit.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -368,7 +368,7 @@ pip install torch numpy
 | [00193-latent-edits](./00193-latent-edits/) | Blocked | Unedited big cat. survived only 252/1024 contexts. Three other phrases exceeded 96%. No edit scored. |
 | [00194-latent-pair](./00194-latent-pair/) | Blocked | The direct reader kept 947/1024 new cat. but 163/1024 new dog. Both word-edit studies stopped before report edits. |
 | [00195-tree-recall](./00195-tree-recall/) | Negative | 8K Tree kept 13 and 3 of 128 changed names at 256–511 bytes. Dense kept 95 and 98. Erased Tree gave 14 and 3. |
-| [00196-branch-cost](./00196-branch-cost/) | Planned | Is a second attention entry affordable? |
+| [00196-branch-cost](./00196-branch-cost/) | Blocked | Key reached 3.81% relative update mismatch, over the 2% gate. Dense also failed at 8K. No timing. |
 | [00197-summary-readout](./00197-summary-readout/) | Planned | Where does the reader confuse letters across a space? |
 | [00198-summary-recursive](./00198-summary-recursive/) | Planned | Can one learned root retain eight ordered messages? |
 | [00199-branch-replay](./00199-branch-replay/) | Planned | Can a deterministic update reproduce the same weights? |

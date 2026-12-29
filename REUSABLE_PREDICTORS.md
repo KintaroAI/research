@@ -12,17 +12,15 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-**[F201](llm-fundamentals/tasks/00189-branch-pilot.md) in preparation.** Compare the five readers on real text.
-
 **December 29 · [Five-priority study](TREE_RESEARCH.md) through 00:47 UTC.**
-[F195](llm-fundamentals/00195-tree-recall/README.md) · 8K Tree kept 13 and 3 of 128 changed names at 256–511 bytes. Dense kept 95 and 98. Erased Tree gave 14 and 3.
+[F196](llm-fundamentals/00196-branch-cost/README.md) · Key reached 3.81% relative update mismatch, over the 2% gate. Dense also failed at 8K. No timing.
 
-Next verify deterministic updates in [F199](llm-fundamentals/tasks/00187-branch-replay.md) and train a matched pilot. Preserve the new budget rule in [the study](TREE_RESEARCH.md#separate-foreground-reads-and-background-maintenance).
+Check [F199](llm-fundamentals/tasks/00187-branch-replay.md) and the running [F201](llm-fundamentals/tasks/00189-branch-pilot.md) pilot. Verify learned memory and cursor prerequisites in parallel.
 
 Open work, including checks in progress
 
-[F196](llm-fundamentals/00196-branch-cost/README.md) · [F197](llm-fundamentals/00197-summary-readout/README.md) · [F198](llm-fundamentals/00198-summary-recursive/README.md)
-[F199](llm-fundamentals/00199-branch-replay/README.md) · [F200](llm-fundamentals/00200-summary-history/README.md) · [V486](visual-motor-agent/00486-cursor-memory/README.md)
+[F197](llm-fundamentals/00197-summary-readout/README.md) · [F198](llm-fundamentals/00198-summary-recursive/README.md) · [F199](llm-fundamentals/00199-branch-replay/README.md)
+[F200](llm-fundamentals/00200-summary-history/README.md) · [F201](llm-fundamentals/00201-branch-pilot/README.md)
 
 [Earlier search guide](/home/user/data/research/2026-12-29-search/index.html) · [Learned summaries](LEARNED_SUMMARIES.md)
 · [Budgeted attention](ATTENTION_BUDGETS.md) · [Replay](ATTENTION_REPLAY.md)

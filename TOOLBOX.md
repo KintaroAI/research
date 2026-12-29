@@ -1698,7 +1698,10 @@ to isolate the source, encoder and reader before testing edits.
 bytes. Zeroing remote entries gave 14 and 3. The stories are short
 and reused. Extending trained context did not fix the failure.
 
-[F196] will time and verify one hierarchical exception per old interval plus its remaining mean.
+[F196] **Check whether one update repeats.** The farthest-key tournament
+recovered 97.30% of the maximum squared distance on two validation rows.
+One-step graph and eager deltas differed by 3.81% at worst. Even Dense
+missed the 2% limit. Timing was withheld.
 
 [F197] will check if matched byte probes can read the two failed phrases before testing reuse.
 

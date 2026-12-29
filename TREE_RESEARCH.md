@@ -76,3 +76,5 @@ even if no query visits them. Charge work wherever it occurs.
 
 Future work on [versioned readers and protected specialists](LEARNED_SUMMARIES.md#reading-old-memories-after-the-model-changes)
 is separate from this study. Keep the current tests on fixed readouts.
+
+* [F196](llm-fundamentals/00196-branch-cost/README.md) · Key reached 3.81% relative update mismatch, over the 2% gate. Dense also failed at 8K. No timing.
