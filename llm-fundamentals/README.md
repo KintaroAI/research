@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-29)** · 206 experiments listed. [F00201](00201-branch-pilot/README.md). Five native readers qualified at 6k updates.
+**State (2026-12-29)** · 207 experiments listed. [F00201](00201-branch-pilot/README.md). Five native readers qualified at 6k updates.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -378,6 +378,7 @@ pip install torch numpy
 | [00203-attention-idle](./00203-attention-idle/) | Planned | Can a reader wait for idle time to preserve exceptional keys? |
 | [00204-summary-query](./00204-summary-query/) | Planned | Can a frozen reader choose which old detail to reopen? |
 | [00205-exception-budget](./00205-exception-budget/) | Planned | Where do eight exceptional keys help most? |
+| [00206-attention-credit](./00206-attention-credit/) | Planned | Can a question earn a closer read? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 

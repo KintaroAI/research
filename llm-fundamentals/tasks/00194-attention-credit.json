@@ -1,0 +1,77 @@
+{
+  "id": "attention-credit",
+  "plan": "llm-fundamentals/tasks/00194-attention-credit.md",
+  "plan_sha256": "95cd15c735fdce00ac93e3f66d3204bf32edba73090e16ea7d811cf4d92b2847",
+  "setup": "Vary Time8 effort across successive queries with a causal credit cap. Compare sibling disagreement with fixed, random, reversed and oracle schedules. Measure hard and ordinary queries separately.",
+  "claim": "Can a question earn a closer read?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "identity",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Pinned F178 inputs."
+    },
+    {
+      "metric": "max",
+      "group": "future",
+      "op": "<=",
+      "limit": 1e-10,
+      "min_count": 4,
+      "reason": "Later K and V edits leave the earlier prefix unchanged."
+    }
+  ],
+  "control": [
+    {
+      "metric": "max",
+      "group": "uniform",
+      "op": "<=",
+      "limit": 1e-10,
+      "min_count": 4,
+      "reason": "Identical keys preserve exact output."
+    },
+    {
+      "metric": "min",
+      "group": "spike",
+      "op": ">=",
+      "limit": 0.1,
+      "min_count": 1,
+      "reason": "Hidden event damages a coarse answer."
+    },
+    {
+      "metric": "errors",
+      "group": "bank",
+      "op": "==",
+      "limit": 0,
+      "min_count": 128,
+      "reason": "No overdraft and exact primary balance on a complete window."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "max",
+      "group": "native",
+      "op": "<=",
+      "limit": 0.0001,
+      "min_count": 32768,
+      "reason": "Captured outputs agree with causal dense reads."
+    },
+    {
+      "metric": "max",
+      "group": "time8",
+      "op": "<=",
+      "limit": 1e-10,
+      "min_count": 256,
+      "reason": "Original F178 fixed selector and payload."
+    },
+    {
+      "metric": "max",
+      "group": "full",
+      "op": "<=",
+      "limit": 1e-10,
+      "min_count": 256,
+      "reason": "Full fallback recomputes the actual dense answer."
+    }
+  ]
+}

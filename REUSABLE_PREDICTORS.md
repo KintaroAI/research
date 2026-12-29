@@ -12,6 +12,9 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+**[F206](llm-fundamentals/tasks/00194-attention-credit.md) planned.** Test
+causal spending across questions against fixed Time8 and a random schedule.
+
 **[F205](llm-fundamentals/tasks/00193-exception-budget.md) in preparation.** Compare fixed and shared exception budgets.
 
 **[F204](llm-fundamentals/tasks/00192-summary-query.md) planned.** Try reopening
