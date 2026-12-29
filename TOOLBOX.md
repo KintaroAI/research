@@ -1734,8 +1734,6 @@ All hierarchical readers learned faster early. No long-memory claim.
 
 [F204] will test whether attention on decoded roots can choose exact details to retrieve.
 
-[F208] will move time groups between intervals inside a question under the original fixed workload.
-
 [F209] will test a bounded covariance correction inside each temporal summary.
 
 [F210] will localize the need for exact blocks within four layers.
@@ -1825,6 +1823,12 @@ the fixed result overall. The exact option raised peak work 13.55×.
 Four levels of median splits beat random and lowered P95 errors.
 Time16 still had lower aggregate error on both starts. A few
 extreme improvements can coexist with a weaker general reader.
+
+[F208] **Move time groups between intervals of one query.**
+Tuned lowered replay error 3.52% and 3.38% versus Time8 at equal
+charged cost. Width alone after the common beam saved 2.90% and
+2.80%. The richer rule missed the 1% advantage over each simpler
+control. Transfer to a full reader remains open.
 
 ### Local token mixing
 

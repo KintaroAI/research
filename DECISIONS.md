@@ -1778,3 +1778,8 @@ found no gain in pooled error from repeated widest-coordinate splits. Revisit if
 ## Use median ranking only with a known duration difference
 
 **29 December 2026.** [V488](visual-motor-agent/00488-cursor-flash/README.md) preserved all mazes with isolated flashes and failed on longer ones. An isolated real event could be lost too. Keep originals until the reader is known.
+
+## Keep interval width as a control for attention allocation
+
+**29 December 2026.** [F208](llm-fundamentals/00208-attention-menu/README.md)
+found that width alone after beam search reduced replay error 2.90% and 2.80% at the Time8 allowance. Require a separate gain over this control before crediting additional cues.

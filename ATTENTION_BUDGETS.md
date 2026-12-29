@@ -168,3 +168,13 @@ tested four balanced splits on the widest coordinate. Key grouping
 beat random and lowered the 95th percentile, but its late aggregate
 error exceeded consecutive means by 1.51% and 0.44% in two starts.
 Keep both measures when evaluating a background compressor.
+
+### Which intervals should get more detail?
+
+[F208](llm-fundamentals/00208-attention-menu/README.md) redistributed
+the same number of chronological groups inside each query. A rule
+chosen per head on validation cut report error 3.52% and 3.38%
+against Time8 at the same charged cost. Prioritizing by interval
+width after the common search already saved 2.90% and 2.80%.
+Keep width alone and key score alone as controls. The richer choice
+missed the 1% advantage required over each.

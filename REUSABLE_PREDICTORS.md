@@ -12,27 +12,16 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-**[F213](llm-fundamentals/tasks/00201-branch-bridge.md) planned.** Pilot a single exact window with hierarchical training.
-
-**[F212](llm-fundamentals/tasks/00200-prompt-retry.md) planned.** Compare a few requested exact reads after approximate history with equally costly displaced reads.
-
-**[F211](llm-fundamentals/tasks/00199-menu-transfer.md) planned.** Check whether
-the F208 allocation advantage transfers to frozen TinyStories prediction.
-
-**[F210](llm-fundamentals/tasks/00198-span-probe.md) planned.** Check whether one wide layer can access medium-distance evidence.
-
-**[F209](llm-fundamentals/tasks/00197-attention-moments.md) in preparation.** Compare projected responses with more time groups.
-
 **December 29 · [Five-priority study](TREE_RESEARCH.md) through 00:47 UTC.**
-[F207](llm-fundamentals/00207-attention-content/README.md) · Key grouping lowered the tail. Its late aggregate error rose 1.51% and 0.44% versus chronological means.
+[F208](llm-fundamentals/00208-attention-menu/README.md) · Tuned cut head output error 3.52% and 3.38% versus Time8 at equal charged cost. Its lead over width alone was below 1%.
 
-Verify F208 within-query allocation and the cursor flash controls. Continue the native 100k fits and F204 reader.
+Check transfer to the frozen reader and compare the cost of projected moments with extra time groups.
 
 Open work, including checks in progress
 
-[F202](llm-fundamentals/00202-branch-long/README.md) · [F204](llm-fundamentals/00204-summary-query/README.md) · [F208](llm-fundamentals/00208-attention-menu/README.md)
-
-[V488](visual-motor-agent/00488-cursor-flash/README.md) resolved isolated flashes on every maze but failed on equal-duration interference. Test delayed selection with the original observations.
+[F202](llm-fundamentals/00202-branch-long/README.md) · [F204](llm-fundamentals/00204-summary-query/README.md) · [F209](llm-fundamentals/00209-attention-moments/README.md)
+[F210](llm-fundamentals/00210-span-probe/README.md) · [F211](llm-fundamentals/00211-menu-transfer/README.md) · [F212](llm-fundamentals/00212-prompt-retry/README.md)
+[F213](llm-fundamentals/00213-branch-bridge/README.md)
 
 [Earlier search guide](/home/user/data/research/2026-12-29-search/index.html) · [Learned summaries](LEARNED_SUMMARIES.md)
 · [Budgeted attention](ATTENTION_BUDGETS.md) · [Replay](ATTENTION_REPLAY.md)

@@ -107,3 +107,5 @@ even if no query visits them. Charge work wherever it occurs.
 * [F207](llm-fundamentals/00207-attention-content/README.md) · Key grouping lowered the tail. Its late aggregate error rose 1.51% and 0.44% versus chronological means.
 
 * [V488](visual-motor-agent/00488-cursor-flash/README.md) · Median selection kept 288/288 mazes with single-frame flashes versus raw 2. Both kept zero with paired flashes. [Viewer](/home/user/data/research/visual-motor-agent/exp_00488/comparison.html).
+
+* [F208](llm-fundamentals/00208-attention-menu/README.md) · Tuned cut head output error 3.52% and 3.38% versus Time8 at equal charged cost. Its lead over width alone was below 1%.
