@@ -13,14 +13,13 @@ do this without task names, announced switches or a human specifying how to divi
 ## Where to resume
 
 **29–30 December · [Subword tree](SUBWORD_STUDY.md) until 04:50 Chicago.**
-[F264](llm-fundamentals/00264-subword-rate/README.md) · With the same parameter count, four groups per slot recovered 11,074/16,384 full spans. Opposite-order transfer search reached only 11.57%.
+[F269](llm-fundamentals/00269-subword-natural/README.md) · Vector recovered all 512 animal words yet matched related ones 25.59% of the time, 23.75% on the preselected stricter subset.
 
-Use terminal G4 for F272, compare F269 and F271 semantic transfer and continue F270 learned binary roots.
+Compare the F265 role result with F271 unfamiliar words. Test natural predictive search and continue F270 and F272 on the two GPUs.
 
 Open work in `/tmp/subtree-1230`
 
-[F269](llm-fundamentals/00269-subword-natural/README.md) · [F270](llm-fundamentals/00270-subword-binary/README.md) · [F271](llm-fundamentals/00271-subword-roles/README.md)
-[F272](llm-fundamentals/00272-subword-categorical/README.md)
+[F270](llm-fundamentals/00270-subword-binary/README.md) · [F271](llm-fundamentals/00271-subword-roles/README.md) · [F272](llm-fundamentals/00272-subword-categorical/README.md)
 
 Keep the closed exam sealed. Count positions and bits separately.
 

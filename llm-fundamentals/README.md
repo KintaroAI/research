@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-29)** · 273 experiments listed. [F00264](00264-subword-rate/README.md). Eight hard choices recovered 93.88% of subwords and 67.59% of full spans at 12 bytes versus 16.
+**State (2026-12-30)** · 273 experiments listed. [F00269](00269-subword-natural/README.md). Across independent stories Vector retrieved 25.59% of animal families despite perfect marker recovery.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -441,7 +441,7 @@ pip install torch numpy
 | [00266-subword-precision](./00266-subword-precision/) | Negative | Mean kept 93.56% of tokens at 256 bytes, 36.35% at 128 and 10.05% at 64. All packets remained distinct at every rate. |
 | [00267-subword-animals](./00267-subword-animals/) | Negative | Vector recovered every tested animal and action label. Searching across voice and position scored 25.26% against 25% chance. Dense contextual features reached 37.47%. |
 | [00268-subword-holdout](./00268-subword-holdout/) | Balanced word panel | 64 disjoint episodes passed the automated word screen. A blinded reading flagged 21 for possible indirect mentions and reserved a balanced 40 for sensitivity. |
-| [00269-subword-natural](./00269-subword-natural/) | Planned | Do frozen Vector summaries retrieve and decode the right animal family across stories? |
+| [00269-subword-natural](./00269-subword-natural/) | Negative | Vector recovered all 512 animal words yet matched related ones 25.59% of the time, 23.75% on the preselected stricter subset. |
 | [00270-subword-binary](./00270-subword-binary/) | Planned | Can fine-tuning recover 64 IDs from half the original storage? |
 | [00271-subword-roles](./00271-subword-roles/) | Planned | Does the F265 consequence key retain transfer direction on unfamiliar actors and changed word order? |
 | [00272-subword-categorical](./00272-subword-categorical/) | Planned | Does a hard categorical child prediction preserve more than keeping one leaf? |

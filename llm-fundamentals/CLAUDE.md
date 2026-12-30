@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-29) · F00264 · Eight hard choices recovered 93.88% of subwords and 67.59% of full spans at 12 bytes versus 16. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00269 · Across independent stories Vector retrieved 25.59% of animal families despite perfect marker recovery. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 
@@ -330,6 +330,8 @@ count direct errors for both sets of phrases. Stop before report edits.
 [F267](00267-subword-animals/README.md) tests whether nearby messages preserve related animals, actions and themes across different words and positions.
 
 [F264](00264-subword-rate/README.md) measures recovery with one, two or four independently chosen rows per slot at fixed parameter count.
+
+[F269](00269-subword-natural/README.md) tests related words across story fragments, fixed contexts and neutral markers.
 
 ## Build & Test Commands
 

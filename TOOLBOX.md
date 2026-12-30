@@ -11,7 +11,7 @@ training budget and evaluation. Many later comparisons used one seed.
 Use `./research experiment F94` to locate a report or `./research code "self-generated retention"` for code.
 [Open questions](OPEN_QUESTIONS.md) and [decisions](DECISIONS.md) explain what still needs testing and why.
 
-**29 December 2026** · [Test memory without old examples](#self-generated-retention-tests) · [Choose when to branch](#copying-a-learner-under-conflict) · [Recover from a shortcut](#slow-votes-and-fast-warnings) · [Check visual drift](#visual-drift-with-a-frozen-predictor)
+**30 December 2026** · [Test memory without old examples](#self-generated-retention-tests) · [Choose when to branch](#copying-a-learner-under-conflict) · [Recover from a shortcut](#slow-votes-and-fast-warnings) · [Check visual drift](#visual-drift-with-a-frozen-predictor)
 
 On the research machine, open `~/data/00-START-HERE.html` for the interactive collection.
 The [December 28 guide](/home/user/data/research/2026-12-28/morning.html) follows a new specialist through training and tests what it remembers.
@@ -2149,7 +2149,11 @@ open panel passed strict story and overlap controls, but “cat food”
 and “fake rabbit” passed too. Freeze a blinded sensitivity subset
 before testing any summary.
 
-[F269] will test spontaneous animal neighbors in the F268 story panel and a preregistered sensitivity subset.
+[F269] **Separate retrieval and decoding.** In natural stories a vector
+could reproduce every animal marker while selecting a related word
+only 25.59% of the time. The stricter blinded subset reached
+23.75% against 25% chance. Use uniform choice and report decoded
+success independently of the chosen address.
 
 [F270] will train through a 64-byte root to quantify how much of the frozen sign loss the model can learn to repair.
 
@@ -4221,11 +4225,11 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-29 the toolbox links all **916 numbered reports**. The 371 recent records include replications,
+As of 2026-12-30 the toolbox links all **916 numbered reports**. The 371 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
-| Series | Reports | December 27–29 additions | Numbering |
+| Series | Reports | December 27–30 additions | Numbering |
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
 | Columns | 121 | [C17]–[C121] | Includes the earlier [C1]–[C16] baselines |
