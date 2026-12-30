@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-30)** · 451 experiments listed. [F00448](00448-recsa-accept/README.md). Recent suffix likelihood restored 85 intact wins but cut interrupted 4K wins from 60 to 16. Equal blending reached 82 and 48.
+**State (2026-12-30)** · 451 experiments listed. [F00447](00447-subword-padfold/README.md). On all 1,396 long histories, full batches restored identical query-only forecasts. Regroup beat Wide by .004822 bits. Missing-source safety passed by .000057 on the lower bound.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -621,7 +621,7 @@ pip install torch numpy
 | [00444-recsa-index](./00444-recsa-index/) | Both gates missed | The 16K content index solved 12/128 interrupted pairs for 18.83% of scan comparisons versus 17 with a scan. Time solved eight and shuffled grouping ten. |
 | [00445-recsa-reread](./00445-recsa-reread/) | Copy missed retention, neighbors helped | Reading the 49-token passage raised 4K interrupted recall from 26 to 60 and 16K from 17 to 38. At 4K intact recall fell from 85 with recent text to 62, missing retention. |
 | [00446-recsa-resume](./00446-recsa-resume/) | Planned | Can next-token training on interrupted text recover distant names while preserving ordinary text? |
-| [00447-subword-padfold](./00447-subword-padfold/) | Planned | Does the long-gap prediction result keep the missing-source guard with identical full batch shapes? |
+| [00447-subword-padfold](./00447-subword-padfold/) | Prediction, paired controls and both missing-source limits passed | Full batches on all 1,396 stories left all source choices unchanged. Regroup gained .004822 bits at gap 96. The missing-source lower bound stayed above −.001 at −.000943. |
 | [00448-recsa-accept](./00448-recsa-accept/) | Both blending goals missed | The adaptive gate put just 13.58% mean weight on retrieval at interrupted 4K queries. It solved 85 intact and 16 interrupted pairs against 82 and 48 for a fixed blend. |
 | [00449-subword-chain](./00449-subword-chain/) | Planned | Appending earlier summaries gives more useful continuation evidence than the latest summary, literal positions or recent-weighted summaries. |
 | [00450-recsa-near](./00450-recsa-near/) | Planned | Does comparing near and remote relevance outperform fixed trust in retrieved text? |

@@ -2507,7 +2507,7 @@ with a one-to-one constraint got 99.77%, a different task.
 
 ### Training a search key on paired text
 
-[F447] will retain all 1,396 longer histories while padding both banks to full batches. Check identical paired Recent predictions and the original missing-source guards.
+[F447] kept all 1,396 long histories in full batches. No selected source changed. One correct selection crossed the weight threshold. Regroup gained .004822 bits over Wide with the source and .000310 without it.
 
 [F443] repeated both improvements on different open stories. Regroup won 608 more short trials and 115 more at gap 96. A sensitivity check removing partial batches left the long missing-source lower bound just below the limit.
 

@@ -12,17 +12,15 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-[F450](llm-fundamentals/00450-recsa-near/README.md) · Does comparing near and remote relevance outperform fixed trust in retrieved text?
-
 **30 December · [Recursive attention](RECSA_STUDY.md) until 22:02 Chicago.**
-[F448](llm-fundamentals/00448-recsa-accept/README.md) · The adaptive gate put just 13.58% mean weight on retrieval at interrupted 4K queries. It solved 85 intact and 16 interrupted pairs against 82 and 48 for a fixed blend.
+[F447](llm-fundamentals/00447-subword-padfold/README.md) · Full batches on all 1,396 stories left all source choices unchanged. Regroup gained .004822 bits at gap 96. The missing-source lower bound stayed above −.001 at −.000943.
 
-Evaluate selective use of search by matching against near and far mentions. Keep F446 training independent of this gate.
+Check the gap-96 result on disjoint histories. Keep full batches and require identical recent-only and supplied-address controls in both banks.
 
 Open work in `/tmp/recsa-1230`
 
-[F442](llm-fundamentals/00442-subword-lifespan/README.md) · [F446](llm-fundamentals/00446-recsa-resume/README.md) · [F447](llm-fundamentals/00447-subword-padfold/README.md)
-[F449](llm-fundamentals/00449-subword-chain/README.md)
+[F442](llm-fundamentals/00442-subword-lifespan/README.md) · [F446](llm-fundamentals/00446-recsa-resume/README.md) · [F449](llm-fundamentals/00449-subword-chain/README.md)
+[F450](llm-fundamentals/00450-recsa-near/README.md)
 
 Keep the closed exam sealed. Count positions and bits separately.
 

@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00448 · Recent suffix likelihood restored 85 intact wins but cut interrupted 4K wins from 60 to 16. Equal blending reached 82 and 48. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00447 · On all 1,396 long histories, full batches restored identical query-only forecasts. Regroup beat Wide by .004822 bits. Missing-source safety passed by .000057 on the lower bound. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 
@@ -684,6 +684,8 @@ count direct errors for both sets of phrases. Stop before report edits.
 [F440](00440-subword-courier/README.md) Train a writer with a separate language model. Freeze it and teach an independent listener to predict continuations and reconstruct ordered source IDs.
 
 [F448](00448-recsa-accept/README.md) Measure the likelihood of a shared observed suffix under two candidate contexts, and check the result against a fixed probability blend.
+
+[F447](00447-subword-padfold/README.md) Keep every story and pad both banks to the same full query batch shape. Reorder the queries and vary duplicate rows to verify equal forecasts and zero duplicate weight.
 
 ## Build & Test Commands
 

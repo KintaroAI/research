@@ -93,3 +93,5 @@ includes stable IDs with trainable embeddings.
 * [F440](llm-fundamentals/00440-subword-courier/README.md) · On two panels a second language model reading Joint saved .1988 and .2028 bits over a recency-weighted mean. Predict gained .0123 and .0111 more but lost about 30 points of ordered readback.
 
 * [F448](llm-fundamentals/00448-recsa-accept/README.md) · The adaptive gate put just 13.58% mean weight on retrieval at interrupted 4K queries. It solved 85 intact and 16 interrupted pairs against 82 and 48 for a fixed blend.
+
+* [F447](llm-fundamentals/00447-subword-padfold/README.md) · Full batches on all 1,396 stories left all source choices unchanged. Regroup gained .004822 bits at gap 96. The missing-source lower bound stayed above −.001 at −.000943.
