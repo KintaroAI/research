@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-30)** · 324 experiments listed. [F00319](00319-subword-tight/README.md). A better initial tree raised 96-byte token recovery by just 0.49 points to 86.55%. Whole passages fell from 14 to 12 of 2,048.
+**State (2026-12-30)** · 324 experiments listed. [F00322](00322-subword-backread/README.md). Dual read 8,733/8,747 old phrases absent from the training stream. The original decoder read 8,477. Reading in reverse failed entirely.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -494,7 +494,7 @@ pip install torch numpy
 | [00319-subword-tight](./00319-subword-tight/) | 96-byte target missed | Eight improved 96-byte root recovery from 86.06% to 86.55%. Only 12 of 2,048 passages were exact. |
 | [00320-subword-tworeaders](./00320-subword-tworeaders/) | Old markers restored | Old markers rose from 36 to 7,727 of 7,808 with original writes on current data. Clean passage recovery fell 2.73 points. |
 | [00321-subword-repeat](./00321-subword-repeat/) | Planned | Does eight-symbol practice add 20 points of exact passage recovery on a second seed and different open offsets? |
-| [00322-subword-backread](./00322-subword-backread/) | Planned | Does Dual recover at least 90% of complete old phrases absent from the original training stream? |
+| [00322-subword-backread](./00322-subword-backread/) | Old phrases restored | Dual decoded 8,733 of 8,747 absent old phrases, fixing 258 and breaking two. The original reader decoded none of Dual’s. |
 | [00323-subword-deploy](./00323-subword-deploy/) | Planned | Can better copying recover the full reader's name choices after unpacking earlier text? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization

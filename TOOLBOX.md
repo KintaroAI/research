@@ -2424,7 +2424,12 @@ extra training work and 56 fewer exact passages were costs.
 
 [F321] will repeat the largest copying gain with a second training order, initialization and report offsets.
 
-[F322] will test complete old leaf messages against newly learned readers, including absent phrases.
+[F322] **Cross old and new writers in both directions.**
+On 8,747 eight-ID phrases absent from the original training
+stream, Dual decoded 8,733 original recordings. Old decoded
+8,477 of those but zero from Dual. Eight read none from Old.
+A versatile newer reader need not preserve the old coordinate
+system.
 
 [F323] will check whether copying arbitrary subwords improves actual predictions on earlier edits.
 

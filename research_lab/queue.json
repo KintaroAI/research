@@ -18,23 +18,6 @@
     ]
   },
   {
-    "id": "subword-backread",
-    "track": "integration",
-    "title": "Does Dual recover at least 90% of complete old phrases absent from the original training stream?",
-    "hypothesis": "Test complete old leaf messages against newly learned readers, including absent phrases.",
-    "test": "Cross the frozen F259, F314 and F320 leaf interfaces. Open the real F259 bytes on the same 3090. Stratify by F311 phrase overlap.",
-    "prerequisite": "Require qualified F259, F311, F314 and F320 archives.",
-    "stop": "Stop if any prior packet or qualification fails.",
-    "cost": "One frozen reading cross on the 3090.",
-    "evidence": [
-      "F257",
-      "F259",
-      "F311",
-      "F314",
-      "F320"
-    ]
-  },
-  {
     "id": "subword-repeat",
     "track": "integration",
     "title": "Does eight-symbol practice add 20 points of exact passage recovery on a second seed and different open offsets?",

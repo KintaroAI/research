@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00319 · A better initial tree raised 96-byte token recovery by just 0.49 points to 86.55%. Whole passages fell from 14 to 12 of 2,048. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00322 · Dual read 8,733/8,747 old phrases absent from the training stream. The original decoder read 8,477. Reading in reverse failed entirely. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 
@@ -434,6 +434,8 @@ count direct errors for both sets of phrases. Stop before report edits.
 [F320](00320-subword-tworeaders/README.md) practices reading original leaf messages while learning to merge.
 
 [F319](00319-subword-tight/README.md) repeats F291 with a stronger continuous starting point.
+
+[F322](00322-subword-backread/README.md) crosses old and current leaf readers on whole phrases, split by prior exposure.
 
 ## Build & Test Commands
 

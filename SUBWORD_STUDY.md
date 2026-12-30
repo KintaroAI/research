@@ -157,3 +157,5 @@ vocabulary. Recheck each baseline before drawing conclusions.
 * [F320](llm-fundamentals/00320-subword-tworeaders/README.md) · Old markers rose from 36 to 7,727 of 7,808 with original writes on current data. Clean passage recovery fell 2.73 points.
 
 * [F319](llm-fundamentals/00319-subword-tight/README.md) · Eight improved 96-byte root recovery from 86.06% to 86.55%. Only 12 of 2,048 passages were exact.
+
+* [F322](llm-fundamentals/00322-subword-backread/README.md) · Dual decoded 8,733 of 8,747 absent old phrases, fixing 258 and breaking two. The original reader decoded none of Dual’s.

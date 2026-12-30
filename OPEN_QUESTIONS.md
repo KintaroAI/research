@@ -1201,3 +1201,8 @@ persistent keys and values at 8K still needs a measured counterpart.
 
 **29 December 2026.** [F260](llm-fundamentals/00260-subword-events/README.md)
 showed that reconstruction and ordinary cosine come apart. Starting with language weights is one test. Compare a separate role-sensitive readout with the original vectors, then transfer to unseen names and predicates.
+
+## How long does preserving a reader last?
+
+**30 December 2026.** [F322](llm-fundamentals/00322-subword-backread/README.md)
+Keep real recordings from each of several model versions and check them separately at every depth. Test whether practicing only the immediately preceding writer leaves still older messages readable.
