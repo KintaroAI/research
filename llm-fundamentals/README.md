@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-30)** · 303 experiments listed. [F00300](00300-subword-unfold/README.md). Expanding four child summaries lifted role access at unfamiliar positions from 50.23% to 68.49%. Overall accuracy changed from 68.97% to 68.46%.
+**State (2026-12-30)** · 303 experiments listed. [F00293](00293-subword-prefix/README.md). Direct Mean followed zero of 512 name edits in both directions. Decoding those same messages first followed 333.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -465,7 +465,7 @@ pip install torch numpy
 | [00290-subword-neighbors](./00290-subword-neighbors/) | Family test passed | Four-way cross-word animal retrieval reached 60.42% with Next and 47.92% with Synopsis. Only the 48-byte Synopsis fit met all discrete requirements. |
 | [00291-subword-dictionary](./00291-subword-dictionary/) | Planned | Do 64 learned symbols preserve more text than fixed scalar rounding or fixed dictionaries at the same 96 bytes? |
 | [00292-subword-integrity](./00292-subword-integrity/) | Regression confirmed | F263 Mean lost 810 of 5,281 eligible IDs at the leaf. First natural occurrences confirmed 763 of 776 represented losses. |
-| [00293-subword-prefix](./00293-subword-prefix/) | Planned | Can sixteen direct summary positions preserve context value and earlier names for a frozen subword reader? |
+| [00293-subword-prefix](./00293-subword-prefix/) | Direct prefixes failed | Each direct prefix lost to 48 recent IDs. Mean as a prefix followed 0/512 name edits in both directions and its reopened text followed 333. |
 | [00294-subword-reopen](./00294-subword-reopen/) | Routing pass | Opening the least certain quarter scored 79.60%, beating random at 78.01%. Two halves from the outset reached 92.46% at equal read cost. |
 | [00295-subword-rowrepair](./00295-subword-rowrepair/) | Rollback failed | Restoring the old word table broke 4,348 of the 4,356 correct Mean markers. Restoring only input lengths helped 22 and damaged 68. |
 | [00296-subword-prevention](./00296-subword-prevention/) | Planned | Does one uniform replacement per block prevent at least 80% of primary losses while keeping natural leaves and ordinary 64-ID reading? |

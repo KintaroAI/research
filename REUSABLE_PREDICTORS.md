@@ -12,19 +12,16 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-[F302](llm-fundamentals/00302-subword-roletransfer/README.md) · Does uniform subword practice restore both explicit handoff arguments and access to roles from a single expanded passage root?
-
-[F301](llm-fundamentals/00301-subword-retrieve/README.md) · Can a 16-subword query select older detail for a frozen reader, improving prediction and name recall over the same number of recent positions?
-
 **29–30 December · [Subword tree](SUBWORD_STUDY.md) until 04:50 Chicago.**
-[F300](llm-fundamentals/00300-subword-unfold/README.md) · Predicting four child messages raised held-location roles from 50.23% to 68.49%, with no overall gain. Four stored children reached 86.04%.
+[F293](llm-fundamentals/00293-subword-prefix/README.md) · Each direct prefix lost to 48 recent IDs. Mean as a prefix followed 0/512 name edits in both directions and its reopened text followed 333.
 
-Check F289 message retention, F293 direct use and F296 vocabulary prevention. Follow F291, F298 and F299 as training completes.
+Use F301 to test limited reopening. Check reader compatibility in F289 and recursive rate in F298.
 
 Open work in `/tmp/subtree-1230`
 
-[F289](llm-fundamentals/00289-subword-preserve/README.md) · [F291](llm-fundamentals/00291-subword-dictionary/README.md) · [F293](llm-fundamentals/00293-subword-prefix/README.md)
-[F296](llm-fundamentals/00296-subword-prevention/README.md) · [F298](llm-fundamentals/00298-subword-edges/README.md) · [F299](llm-fundamentals/00299-subword-adjacent/README.md)
+[F289](llm-fundamentals/00289-subword-preserve/README.md) · [F291](llm-fundamentals/00291-subword-dictionary/README.md) · [F296](llm-fundamentals/00296-subword-prevention/README.md)
+[F298](llm-fundamentals/00298-subword-edges/README.md) · [F299](llm-fundamentals/00299-subword-adjacent/README.md) · [F301](llm-fundamentals/00301-subword-retrieve/README.md)
+[F302](llm-fundamentals/00302-subword-roletransfer/README.md)
 
 Keep the closed exam sealed. Count positions and bits separately.
 

@@ -2269,7 +2269,10 @@ Mean lost 810 of 5,281 eligible IDs completely. Real stories
 confirmed 763 of 776 represented losses. Test at the original
 leaf before blaming the deeper decoder.
 
-[F293] will use sixteen summary positions directly in a frozen language model and look for real benefits on later predictions and name recall.
+[F293] **Check a compressed prefix with paired edits.** A change in
+every single message gave zero of 512 correct two-way name changes
+through a trained adapter. Reopening the same messages as text gave
+333. Compare recent real text at equal positions and at equal bytes.
 
 [F294] **Rank optional detail by expected mistakes.** After an existing
 root read, fetching the least certain quarter won 1.59 points over

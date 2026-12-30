@@ -105,3 +105,5 @@ vocabulary. Recheck each baseline before drawing conclusions.
 * [F297](llm-fundamentals/00297-subword-roleprobe/README.md) · The supervised role probe reached 49.81% on the Synopsis search key, 68.97% on the F263 root and 97.00% on isolated F263 events.
 
 * [F300](llm-fundamentals/00300-subword-unfold/README.md) · Predicting four child messages raised held-location roles from 50.23% to 68.49%, with no overall gain. Four stored children reached 86.04%.
+
+* [F293](llm-fundamentals/00293-subword-prefix/README.md) · Each direct prefix lost to 48 recent IDs. Mean as a prefix followed 0/512 name edits in both directions and its reopened text followed 333.

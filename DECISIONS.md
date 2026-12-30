@@ -1996,3 +1996,8 @@ An updated reader may fail on its old archive even as it becomes better at match
 
 **30 December 2026.** [F290](llm-fundamentals/00290-subword-neighbors/README.md)
 A better key for finding a supplied synopsis can be worse at finding a related animal in another story. Include shifted training, neutral markers and a collision count. Score complete text separately.
+
+## Test the whole path from a written detail to a changed answer
+
+**30 December 2026.** [F293](llm-fundamentals/00293-subword-prefix/README.md)
+A packet can change under each of 512 edits and still fail to move the answer in the desired direction even once. Score paired changes as well as average target loss.
