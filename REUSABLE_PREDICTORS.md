@@ -12,6 +12,8 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+[F368](llm-fundamentals/00368-subword-attachments/README.md) · Does an ordinary Paired search key match the same actor-to-meaning assignment even when the first actor changes position?
+
 [F367](llm-fundamentals/00367-subword-shortbits/README.md) · Can four 64-ID roots recover at least two points more than two 128-ID roots at both byte budgets?
 
 **30 December · [Tree memory](TREE_MEMORY_STUDY.md) until 12:43 Chicago.**

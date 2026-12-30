@@ -1,0 +1,77 @@
+{
+  "id": "subword-attachments",
+  "plan": "llm-fundamentals/tasks/00356-subword-attachments.md",
+  "plan_sha256": "298864b9f4a0f50c73ab7db9d0bc31a39d5b1e0042e13c5cac45fa01c1483a64",
+  "setup": "Controlled F363 noun meanings in two complete sentences per passage. Both topics and token counts are identical across alternatives. Swap only names and counterbalance sentence order.",
+  "claim": "Does an ordinary Paired search key match the same actor-to-meaning assignment even when the first actor changes position?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "readable",
+      "op": "==",
+      "limit": 0,
+      "min_count": 64,
+      "reason": "Check authored meanings, grammatical rendering and fixed word boundaries."
+    },
+    {
+      "metric": "errors",
+      "group": "texts",
+      "op": "==",
+      "limit": 0,
+      "min_count": 256,
+      "reason": "Require all passages unique, free of training repeats and correct across both names and orders."
+    },
+    {
+      "metric": "errors",
+      "group": "choices",
+      "op": "==",
+      "limit": 0,
+      "min_count": 512,
+      "reason": "Check disjoint cues and two balanced, equal-bag options in every comparison."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "prior",
+      "op": "==",
+      "limit": 0,
+      "min_count": 6,
+      "reason": "Reproduce F363 on both panels for each frozen model."
+    },
+    {
+      "metric": "errors",
+      "group": "exact",
+      "op": "==",
+      "limit": 0,
+      "min_count": 768,
+      "reason": "Check both assignments and read back all original IDs per model."
+    },
+    {
+      "metric": "errors",
+      "group": "reencode",
+      "op": "==",
+      "limit": 0,
+      "min_count": 256,
+      "reason": "Verify that re-encoding the decoded text reproduces the original Paired keys."
+    },
+    {
+      "metric": "errors",
+      "group": "mechanism",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Recover a known assignment and detect destruction, ties and an absolute name shortcut."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "decision",
+      "op": "==",
+      "limit": 0,
+      "min_count": 8,
+      "reason": "Test both order and direction gates, control margins, coverage and exact permutation decisions."
+    }
+  ]
+}

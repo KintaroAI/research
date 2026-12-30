@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-30)** · 368 experiments listed. [F00363](00363-subword-homographs/README.md). A paired key matched the same sense of a noun in 94/128 choices. Replacing each ambiguous noun still gave 89 and the preceding subword beat the key 107 to 67 on grammatical role.
+**State (2026-12-30)** · 369 experiments listed. [F00363](00363-subword-homographs/README.md). A paired key matched the same sense of a noun in 94/128 choices. Replacing each ambiguous noun still gave 89 and the preceding subword beat the key 107 to 67 on grammatical role.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -542,6 +542,7 @@ pip install torch numpy
 | [00365-subword-prekeys](./00365-subword-prekeys/) | Planned | Does adding a tree of averaged Paired keys improve prediction over Rare alone after a 96-ID interruption? |
 | [00366-subword-distance](./00366-subword-distance/) | Planned | Will mixed adjacent and gapped practice transfer to story order across gaps while keeping adjacent order and exact records? |
 | [00367-subword-shortbits](./00367-subword-shortbits/) | Planned | Can four 64-ID roots recover at least two points more than two 128-ID roots at both byte budgets? |
+| [00368-subword-attachments](./00368-subword-attachments/) | Planned | Does an ordinary Paired search key match the same actor-to-meaning assignment even when the first actor changes position? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 
