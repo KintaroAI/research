@@ -391,8 +391,16 @@ explains how to rebuild it from the archived data. The package includes
 the guide, a TSV, [tagged source](/home/user/data/research/2026-12-30-tree/sources.zip),
 source hashes, test logs and audit logs. The 521 Python files include
 the code named in each setup, the scripts in each tagged Makefile and
-their local imports. All 91 unit test targets also ran from an extracted
-copy of the source. Models, raw arrays and the runtime are separate.
+their local imports. Models, raw arrays and the runtime are separate.
+
+[Independent source checks](/home/user/data/research/2026-12-30-tree-source-checks.zip)
+ran all 91 unit test targets and CPU audits from an extracted copy
+against the archived measurements. Fourteen audits initially lacked
+the original TinyStories JSON directory. Linking that directory
+alongside the byte cache resolved them. Every audit reproduced its
+recorded outcome, including the blocked setup. The logs preserve the
+initial failures. All 885 experiment files matched the distributed
+source. No new training was needed.
 
 The [F333](llm-fundamentals/00333-subword-wordindex/README.md) recount
 now handles empty subgroups. [F342](llm-fundamentals/00342-subword-resume/README.md)
