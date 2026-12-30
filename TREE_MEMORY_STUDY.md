@@ -115,3 +115,5 @@ plans define their own decision thresholds and tests before implementation.
 * [F362](llm-fundamentals/00362-subword-separate/README.md) · Separate projections preserved 87–88% direction and gained four to five points on both word sets. Private missed one word floor. Isolated lost over five points of direction on the second run.
 
 * [F370](llm-fundamentals/00370-subword-offset/README.md) · Training with lexical distractors gave 389 hits against Rare’s 387, costing .00251 extra bits per prediction. Random distractors raised hits to 442, but the gain in prediction was uncertain.
+
+* [F375](llm-fundamentals/00375-subword-actors/README.md) · Matching synthetic pairs let a new readout align all 5,120 actor pairs on two main panels. Choice accuracy reached 81–83%. The required ten-point advantage over controls failed.

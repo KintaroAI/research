@@ -12,17 +12,15 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-[F376](llm-fundamentals/00376-subword-width/README.md) · Does width 64 improve both exact passage recovery and guarded prediction over Rare on independent 24,576-record banks?
-
 **30 December · [Tree memory](TREE_MEMORY_STUDY.md) until 12:43 Chicago.**
-[F370](llm-fundamentals/00370-subword-offset/README.md) · Training with lexical distractors gave 389 hits against Rare’s 387, costing .00251 extra bits per prediction. Random distractors raised hits to 442, but the gain in prediction was uncertain.
+[F375](llm-fundamentals/00375-subword-actors/README.md) · Matching synthetic pairs let a new readout align all 5,120 actor pairs on two main panels. Choice accuracy reached 81–83%. The required ten-point advantage over controls failed.
 
-Use a fresh bank to compare learned and literal retrieval at several beam widths. Measure prediction and harmful insertions.
+Separate mention matching from true transfer of who did what to whom. Verify retrieval gains on fresh stories.
 
 Open work in `/tmp/tree2-1230`
 
 [F366](llm-fundamentals/00366-subword-distance/README.md) · [F367](llm-fundamentals/00367-subword-shortbits/README.md) · [F373](llm-fundamentals/00373-subword-scales/README.md)
-[F374](llm-fundamentals/00374-subword-usefulbits/README.md) · [F375](llm-fundamentals/00375-subword-actors/README.md)
+[F374](llm-fundamentals/00374-subword-usefulbits/README.md) · [F376](llm-fundamentals/00376-subword-width/README.md)
 
 Keep the closed exam sealed. Count positions and bits separately.
 

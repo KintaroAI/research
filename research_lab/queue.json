@@ -16,21 +16,6 @@
     ]
   },
   {
-    "id": "subword-actors",
-    "track": "integration",
-    "title": "Can shared learned addresses align intact actor IDs on Original and Fresh and retain the advantage after removing the damaged group?",
-    "hypothesis": "Learn alignment from synthetic matches while retaining the two observed damaged reads and separately measuring their entire block.",
-    "test": "Frozen Paired child messages with every name and target noun intact. Keep both F372 damaged reads and audit the complete matched block separately.",
-    "prerequisite": "Verify the exact F372 error and intact actor and noun IDs. Require at least 99% of each panel intact.",
-    "stop": "Get 90% of alignments, 75% of choices, at least 70% under each ordering and ten points over both controls.",
-    "cost": "Two readouts on CPU after short GPU 0 checks.",
-    "evidence": [
-      "F372",
-      "F368",
-      "F363"
-    ]
-  },
-  {
     "id": "subword-usefulbits",
     "track": "integration",
     "title": "At 824 bytes can Hybrid keep the F323 name and story margins versus full text?",

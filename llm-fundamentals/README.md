@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-30)** · 377 experiments listed. [F00370](00370-subword-offset/README.md). Learning retrieval across a gap helped search. Random distractors found 442 stories versus Rare’s 387, with uncertain cost improvement. Lexical distractors gave 389 and cost more.
+**State (2026-12-30)** · 377 experiments listed. [F00375](00375-subword-actors/README.md). Learning to align opaque child messages gave 5,120/5,120 correct actor matches and 81.25% and 83.01% correct choices. Gains of 7.81 and 7.23 points missed ten.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -549,7 +549,7 @@ pip install torch numpy
 | [00372-subword-binding](./00372-subword-binding/) | Blocked | Two of 4,608 child reads failed the required exact reconstruction. They were one sentence in two orders. No actor training ran. |
 | [00373-subword-scales](./00373-subword-scales/) | Planned | Can one prediction head per direction serve two levels of the tree while retaining accurate copying? |
 | [00374-subword-usefulbits](./00374-subword-usefulbits/) | Planned | At 824 bytes can Hybrid keep the F323 name and story margins versus full text? |
-| [00375-subword-actors](./00375-subword-actors/) | Planned | Can shared learned addresses align intact actor IDs on Original and Fresh and retain the advantage after removing the damaged group? |
+| [00375-subword-actors](./00375-subword-actors/) | Negative | Matching synthetic pairs let a new readout align all 5,120 actor pairs on two main panels. Choice accuracy reached 81–83%. The required ten-point advantage over controls failed. |
 | [00376-subword-width](./00376-subword-width/) | Planned | Does width 64 improve both exact passage recovery and guarded prediction over Rare on independent 24,576-record banks? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization

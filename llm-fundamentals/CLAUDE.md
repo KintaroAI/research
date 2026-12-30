@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00370 · Learning retrieval across a gap helped search. Random distractors found 442 stories versus Rare’s 387, with uncertain cost improvement. Lexical distractors gave 389 and cost more. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00375 · Learning to align opaque child messages gave 5,120/5,120 correct actor matches and 81.25% and 83.01% correct choices. Gains of 7.81 and 7.23 points missed ten. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 
@@ -534,6 +534,8 @@ count direct errors for both sets of phrases. Stop before report edits.
 [F362](00362-subword-separate/README.md) Use make test preflight, run and verify. Compare the six fitted states including the reproduced F354 Split. Keep both orders and old reads separate.
 
 [F370](00370-subword-offset/README.md) Use make test, prepare the disjoint source windows and preflight, run and verify. Inspect full scores, beam losses, refused true hits and future loss separately.
+
+[F375](00375-subword-actors/README.md) Use make test preflight, run and verify. Carry the exact F372 errors into the intact-name test and compare with its sensitivity check.
 
 ## Build & Test Commands
 
