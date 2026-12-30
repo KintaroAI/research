@@ -12,24 +12,17 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-[F232](llm-fundamentals/00232-forest-stream/README.md) · Can Recent stream with one merge per retired block and only the active K/V pages?
-
-[F231](llm-fundamentals/00231-fold-tune/README.md) · Can 5,000 ordinary updates rescue Fold128 recall on both placements and preserve byte prediction?
-
-[F230](llm-fundamentals/00230-forest-frontier/README.md) · Can an immutable tree preserve Fold128 quality by opening recent branches?
-
-[F229](llm-fundamentals/00229-forest-replay/README.md) · Can opening high-mass branches beat matched choices after binary carries?
-
-[F228](llm-fundamentals/00228-fold-scatter/README.md) · Can Fold128 retain paired name choices on fresh scattered pages?
-
-[F227](llm-fundamentals/00227-fold-placement/README.md) · Does Fold128 keep at least 80% of Dense paired recall at both gaps and both starts?
-
 **29 December · [Fold and tree study](FOLD_STUDY.md) until 03:51 UTC.**
-Check [F223](llm-fundamentals/00223-fold-front/README.md) after a real
-prefix and on fresh page placements. Test [immutable summaries](LEARNED_SUMMARIES.md#an-append-only-tree-with-a-learning-reader)
-and budgeted reopening. Keep duplicate occurrences separate and the
-closed exam sealed. Working logs in `/tmp/ftree-1229`. The RAG
-indexing question stays deferred.
+[F227](llm-fundamentals/00227-fold-placement/README.md) · Fold128 kept 122 and 118 medium pairs and 83 and 78 far pairs at 1.26× Dense prompt speed. Front64 saved 22 and 31 more far pairs than Fold64 at equal slots.
+
+Check far recall on fresh stories and test the write-once tree with a matched read budget.
+
+Open work in `/tmp/ftree-1229`
+
+[F228](llm-fundamentals/00228-fold-scatter/README.md) · [F229](llm-fundamentals/00229-forest-replay/README.md) · [F230](llm-fundamentals/00230-forest-frontier/README.md)
+[F231](llm-fundamentals/00231-fold-tune/README.md) · [F232](llm-fundamentals/00232-forest-stream/README.md)
+
+Keep duplicate addresses, the closed exam sealed and the RAG index idea deferred.
 
 ## Earlier evidence and lab notes
 

@@ -1126,6 +1126,8 @@ improved from 26 to 67 strict answers with four disjoint reads and 77 with eight
 **29 December 2026.** [F223](llm-fundamentals/00223-fold-front/README.md)
 recovered 30 and 38 far pairs with Fold128 against Dense 33 and 41 near the start. Check shifted placements before accepting the cost of training with this operator. Measure the working buffers and reduce their peak.
 
+[F227](llm-fundamentals/00227-fold-placement/README.md) answers the placement part. On late prompts Fold128 missed the threshold twice. Peak working memory remains open.
+
 ## Can a query add distant evidence without rewriting the local answer?
 
 **29 December 2026.** [F225](llm-fundamentals/00225-bridge-retry/README.md)

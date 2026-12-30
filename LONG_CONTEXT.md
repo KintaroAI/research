@@ -318,3 +318,12 @@ trained weights gave one pair each. Removing the lower remote summaries left
 separate test of the summaries fell short. Both Bridge readers
 scored zero at gaps of 640 bytes and above on the original
 stories. Keep a test beyond the maximum direct window.
+
+## Does an age-band reader retain remote names?
+
+Follow the [Fold and tree study](FOLD_STUDY.md) for the placement,
+adaptation and incremental cache comparisons. Moving the same stories
+6,144 bytes later retained the medium-distance result. At long distances
+[F227](llm-fundamentals/00227-fold-placement/README.md) kept 83 and
+78 correct pairs against 106 and 103 for Dense. The short prompt gave
+a more optimistic picture.

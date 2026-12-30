@@ -1837,7 +1837,11 @@ full read preserved 121 and 119 medium answers but recovered
 only two and one far pairs. Swapping the earlier source lowered
 average correct cost too, despite zero far wins.
 
-[F227] will measure how Fold128 transfers to the same stories after 6,144 real bytes.
+[F227] **Move the same stories deep into the prompt.** Adding 6,144 bytes
+kept gaps and block offsets fixed. Fold128 got 83 and 78 far pairs
+against 106 and 103 for Dense. Its 1.26× prompt speed used 773 MiB
+at peak against 262 MiB for Dense. Front64 gained 22 and 31 far
+pairs over Fold64 at identical slots.
 
 [F228] will check fresh stories with the first mention at unpredictable pages.
 

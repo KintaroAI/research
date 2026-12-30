@@ -25,3 +25,5 @@ The [general RAG indexing question](OPEN_QUESTIONS.md#can-rag-index-and-retrieve
 is for later.
 
 ## Findings
+
+* [F227](llm-fundamentals/00227-fold-placement/README.md) · Fold128 kept 122 and 118 medium pairs and 83 and 78 far pairs at 1.26× Dense prompt speed. Front64 saved 22 and 31 more far pairs than Fold64 at equal slots.
