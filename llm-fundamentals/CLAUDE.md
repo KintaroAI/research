@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00328 · Counts found 27.21% in eight choices. Pooled precision at ten was 28.28% against 9.68% at chance. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00331 · Literal sets found 35.27% among eight fresh choices and 35.94% top-ten precision. Dictionary geometry gave 41.41% and 45.77%. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 
@@ -446,6 +446,8 @@ count direct errors for both sets of phrases. Stop before report edits.
 [F326](00326-subword-lexicon/README.md) Use make test, preflight, run and verify in the experiment directory. CPU only. Train and read the 18-byte set with the same literal intersection. The separate payload pays for reopening.
 
 [F328](00328-subword-fresh/README.md) Use make test preflight, run and verify with the CPU environment. One panel of 768. Check the F257 and F281 exclusions including the seam. Treat pooled neighbors as descriptive.
+
+[F331](00331-subword-neighborhood/README.md) Use make test preflight, run and verify. Replay F310 on a 3090 and F326 on CPU. Compare the 18-byte literal set with dictionary geometry and corresponding-field equality before interpreting symbols.
 
 ## Build & Test Commands
 

@@ -2046,3 +2046,8 @@ The frozen reader used supplied cues well. A stricter similarity threshold still
 
 **30 December 2026.** [F326](llm-fundamentals/00326-subword-lexicon/README.md)
 Search can work with plain intersections of an 18-byte set. Compare against both a rotated fit and word co-occurrence. Keep the exact payload separate and break ties fractionally.
+
+## Separate symbols from distances between symbols
+
+**30 December 2026.** [F331](llm-fundamentals/00331-subword-neighborhood/README.md)
+Both literal overlap and similarity between dictionary entries transferred across groups. Preserve these baselines when testing a learned tree. Check individual groups and noun replacement.

@@ -2331,7 +2331,7 @@ Knowing the relevant position raised count accuracy to 65.89%.
 
 [F330] will test whether one symbol follows new group members and whether deleting that symbol harms matching.
 
-[F331] will test 18-byte literal sets and 48-byte dictionary geometry on fresh words and pooled neighborhoods.
+[F331] confirmed [F326] on 32 new words. Literal 18-byte intersection found 35.27% among eight vs 27.21% for counts. Among 372 choices, precision in the nearest ten was 35.94%, versus 45.77% for [F312] dictionary geometry and 19.82% for dictionary ID matches alone. Averaging contexts revealed several clean groups but toys and plants were weak. Aggregation uses known word identities.
 
 ### Testing who did what to whom
 

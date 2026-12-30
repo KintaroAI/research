@@ -12,18 +12,15 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-[F331](llm-fundamentals/00331-subword-neighborhood/README.md) · Do literal learned symbol sets still compete with counts in new categories and larger neighborhoods?
-
-[F330](llm-fundamentals/00330-subword-referent/README.md) · Do individual F326 symbols follow new words in the same groups and matter for retrieval?
-
 **30 December · [Tree memory](TREE_MEMORY_STUDY.md) until 12:43 Chicago.**
-[F328](llm-fundamentals/00328-subword-fresh/README.md) · With 32 fresh nouns, counts found 27.21% in eight choices and 28.28% related in the nearest ten among 372, excluding same words.
+[F331](llm-fundamentals/00331-subword-neighborhood/README.md) · Fixed learned addresses transfer. The 18-byte symbol set reached 35.94% top-ten precision among 372 excerpts and 48-byte dictionary geometry gave 45.77%.
 
-Evaluate both distributed symbol sets and dictionary geometry against this panel. Keep the matched sibling and depth studies running.
+Test whether a tree predicts missing text well enough to improve its search key without sacrificing exact recovery. Check new words before trusting a label assigned to one ID.
 
 Open work in `/tmp/tree2-1230`
 
 [F324](llm-fundamentals/00324-subword-deepcopy/README.md) · [F327](llm-fundamentals/00327-subword-sibling/README.md) · [F329](llm-fundamentals/00329-subword-recall/README.md)
+[F330](llm-fundamentals/00330-subword-referent/README.md)
 
 Keep the closed exam sealed. Count positions and bits separately.
 

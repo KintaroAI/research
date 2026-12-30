@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-30)** · 332 experiments listed. [F00328](00328-subword-fresh/README.md). Counts found 27.21% in eight choices. Pooled precision at ten was 28.28% against 9.68% at chance.
+**State (2026-12-30)** · 332 experiments listed. [F00331](00331-subword-neighborhood/README.md). Literal sets found 35.27% among eight fresh choices and 35.94% top-ten precision. Dictionary geometry gave 41.41% and 45.77%.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -505,7 +505,7 @@ pip install torch numpy
 | [00328-subword-fresh](./00328-subword-fresh/) | Positive | With 32 fresh nouns, counts found 27.21% in eight choices and 28.28% related in the nearest ten among 372, excluding same words. |
 | [00329-subword-recall](./00329-subword-recall/) | Planned | Can a reader's own forecast find a unique earlier word and improve next-token loss without a visible story boundary? |
 | [00330-subword-referent](./00330-subword-referent/) | Planned | Do individual F326 symbols follow new words in the same groups and matter for retrieval? |
-| [00331-subword-neighborhood](./00331-subword-neighborhood/) | Planned | Do literal learned symbol sets still compete with counts in new categories and larger neighborhoods? |
+| [00331-subword-neighborhood](./00331-subword-neighborhood/) | Positive | Fixed learned addresses transfer. The 18-byte symbol set reached 35.94% top-ten precision among 372 excerpts and 48-byte dictionary geometry gave 45.77%. |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 

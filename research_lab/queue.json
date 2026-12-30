@@ -1,20 +1,5 @@
 [
   {
-    "id": "subword-neighborhood",
-    "track": "integration",
-    "title": "Do literal learned symbol sets still compete with counts in new categories and larger neighborhoods?",
-    "hypothesis": "Test 18-byte literal sets and 48-byte dictionary geometry on fresh words and pooled neighborhoods.",
-    "test": "Keep learned addresses frozen. Test literal sets and dictionary geometry on 768 new excerpts and 32 cross-context averages.",
-    "prerequisite": "The F326 checkpoints and F328 control panel must match exactly.",
-    "stop": "Meet local and pooled breadth criteria and stay within five points of word counts.",
-    "cost": "CPU plus frozen GPU reads and independent recount.",
-    "evidence": [
-      "F326",
-      "F328",
-      "F312"
-    ]
-  },
-  {
     "id": "subword-referent",
     "track": "integration",
     "title": "Do individual F326 symbols follow new words in the same groups and matter for retrieval?",
