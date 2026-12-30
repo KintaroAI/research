@@ -2036,3 +2036,8 @@ Keep a frozen writer available for training when earlier messages must remain re
 
 **30 December 2026.** [F323](llm-fundamentals/00323-subword-deploy/README.md)
 A more reliable writer preserved most decisions once every older passage was opened. Search still failed the comparison with a recent suffix. Keep the original text when feasible and evaluate the index at a fixed total cost before increasing the size of the writer.
+
+## Separate choosing an older passage from reading it
+
+**30 December 2026.** [F325](llm-fundamentals/00325-subword-suffix/README.md)
+The frozen reader used supplied cues well. A stricter similarity threshold still lost on names and ordinary prediction. Compare future selectors to recent text, simple anchors and full access.

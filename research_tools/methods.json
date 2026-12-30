@@ -2594,9 +2594,9 @@
     ],
     "inputs": "A language reader, fixed total costs and paired examples whose earlier name changes the expected completion.",
     "outputs": "Paired preference flips, natural prediction loss, address accuracy and the gap to a supplied address.",
-    "evidence": "F293 Mean directly as a prefix gave zero of 512 name changes, opening it to text gave 333. F301 learned retrieval tied a recent window at 127/512 and trailed it on natural text. F323 opening all eight improved messages reached 372/512. Opening only two selected messages reached 146 versus 414 with a supplied location.",
+    "evidence": "F293 Mean directly as a prefix gave zero of 512 name changes, opening it to text gave 333. F301 learned retrieval tied a recent window at 127/512 and trailed it on natural text. F323 opening all eight improved messages reached 372/512. Opening only two selected messages reached 146 versus 414 with a supplied location. F325 Protect 96 positions and reopen one 64-ID block. Supplied cues won 329/384 paired edits against 116 with recent context.",
     "limits": "Supplying the address or knowing the culprit block can remove the main difficulty. Compare exact recent tokens and the full available source.",
-    "next": "Test automatically selected historical blocks on independent name changes with an equal recent-token budget.",
+    "next": "Learn to predict the location of a needed fact and compare to story boundaries and capitalized-word shortcuts.",
     "related": {
       "searching-and-reopening-compact-records": "Locate and read before scoring the continuation.",
       "packing-subwords-into-learned-summaries": "Recheck the uncompressed text model."
@@ -2606,7 +2606,8 @@
       "F293": "Every direct adapter lost on natural text to a matched recent window. Reader remained frozen.",
       "F294": "No adaptive budget beat direct fixed coverage. Stored root plus four quarters cost 5,120 bytes versus 448 for the exact source.",
       "F301": "Selected context lost to 160 recent real IDs on natural text and tied them on names. Report cues were position-skewed.",
-      "F323": "The two learned choices lost against exact recent text on ordinary loss. Addresses are precomputed, the reader is frozen and the examples are reused."
+      "F323": "The two learned choices lost against exact recent text on ordinary loss. Addresses are precomputed, the reader is frozen and the examples are reused.",
+      "F325": "Guard won 108/384 and cost 0.006 extra bits on ordinary targets. Most name histories include an explicit story boundary."
     },
     "code": [
       "llm-fundamentals/dev/subword_deploy.py:open_blocks",
@@ -2623,7 +2624,10 @@
       "llm-fundamentals/dev/audit293.py",
       "llm-fundamentals/dev/audit294.py",
       "llm-fundamentals/dev/audit301.py",
-      "llm-fundamentals/dev/audit323.py"
+      "llm-fundamentals/dev/audit323.py",
+      "llm-fundamentals/dev/subword_suffix.py",
+      "llm-fundamentals/dev/suffix_panel.py",
+      "llm-fundamentals/dev/suffix_probe.py"
     ]
   }
 }

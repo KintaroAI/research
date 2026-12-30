@@ -2485,7 +2485,7 @@ location gave 414. Even exact text at the selected locations
 got just 149. Two recent exact blocks cost 0.141 fewer bits
 per target than the selected two read via Eight.
 
-[F325] will test selective retrieval while protecting recent exact tokens.
+[F325] tested one exact 64-ID passage beside 96 protected recent IDs. Switching only at a 20-bit match advantage found 108/384 paired name wins, below 116 for recent text. It added 0.006 bits per ordinary target and 0.014 with unrelated history. Supplying the cue won 329. Keep the balanced location and unrelated-story checks. A boundary detector could exploit the unrelated prefix in most name cases.
 
 ### Offline attention replay
 

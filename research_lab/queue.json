@@ -45,21 +45,6 @@
     ]
   },
   {
-    "id": "subword-suffix",
-    "track": "integration",
-    "title": "Can a short learned address raise balanced paired name wins at 160 text positions while preserving ordinary prediction and unrelated-history controls?",
-    "hypothesis": "Test selective retrieval while protecting recent exact tokens.",
-    "test": "Fresh TinyStories and the frozen F258 terminal model. Three older 64-ID records, 96 exact recent IDs. Select one record with the F289 Both reader, 384 signs and a 20-match margin over recency.",
-    "prerequisite": "Qualify balanced source positions and reader behavior on real passages.",
-    "stop": "Reject gains that damage natural prediction or require the clue address.",
-    "cost": "Frozen reader and selector checks",
-    "evidence": [
-      "F301",
-      "F323",
-      "F289"
-    ]
-  },
-  {
     "id": "subword-deepcopy",
     "track": "integration",
     "title": "Does one-eighth substitution practice gain two points on the 256-ID root over clean continuation?",

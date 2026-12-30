@@ -12,19 +12,17 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-[F328](llm-fundamentals/00328-subword-fresh/README.md) · Can co-occurrence alone find cross-word neighborhoods in a new panel?
+**30 December · [Tree memory](TREE_MEMORY_STUDY.md) until 12:43 Chicago.**
+[F325](llm-fundamentals/00325-subword-suffix/README.md) · Protecting 96 recent positions left 108/384 paired wins versus 116 for Recent and 329 with the cue supplied. Ordinary cost rose 0.006 bits.
 
-[F327](llm-fundamentals/00327-subword-sibling/README.md) · Can a predictive objective improve eight-way related-word retrieval while preserving at least 85% exact 64-ID passages?
+Test what a simple story-boundary or word cue can recover before trusting a learned address. Continue testing deeper copying, symbols and prediction.
 
-[F326](llm-fundamentals/00326-subword-lexicon/README.md) · Can literal intersections transfer across words and approach the performance of simple counts?
+Open work in `/tmp/tree2-1230`
 
-[F325](llm-fundamentals/00325-subword-suffix/README.md) · Can a short learned address raise balanced paired name wins at 160 text positions while preserving ordinary prediction and unrelated-history controls?
+[F324](llm-fundamentals/00324-subword-deepcopy/README.md) · [F326](llm-fundamentals/00326-subword-lexicon/README.md) · [F327](llm-fundamentals/00327-subword-sibling/README.md)
+[F328](llm-fundamentals/00328-subword-fresh/README.md)
 
-[F324](llm-fundamentals/00324-subword-deepcopy/README.md) · Does one-eighth substitution practice gain two points on the 256-ID root over clean continuation?
-
-**30 December · [Tree memory study](TREE_MEMORY_STUDY.md) in progress until 18:43 UTC.**
-Check the active plans below and the per-study logs in `/tmp/tree2-1230/<number>`.
-Run `./lab status tree2<number>` before resuming. Preserve the original archives.
+Keep the closed exam sealed. Count positions and bits separately.
 
 ## Earlier subword results
 
