@@ -10,7 +10,13 @@
 10 to 53 out of 384.** The increase was real on this sample, but
 13.80% missed the target. Simply preserving an extra 64 recent
 subwords got 116 wins, all on the closest names. The longer walk
-got 46 that this recency rule missed while losing 109 nearby wins.
+kept six of those 116. It gained 46 distant wins and one nearby
+win while losing 110 nearby wins.
+
+**Report correction in `exp/00400-r1`.** The initial comparison
+assumed all seven nearby wins overlapped with Recent. Row 63
+was new. Recounting the paired responses changed the overlap,
+leaving all totals, scores, intervals and decisions unchanged.
 
 ## What the reader could see
 

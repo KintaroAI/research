@@ -56,6 +56,11 @@ def render(source,folder,commit,published):
     return md.renderer.render(tree,md.options,{})
 
 
+def release(n):
+    # F400's first report miscounted the overlap with Recent by one.
+    return 'exp/00400-r1' if n==400 else f'exp/{n:05d}'
+
+
 def collect(data,numbers):
     topics={}
     methods=read(ROOT/'research_tools/methods.json')
@@ -64,7 +69,7 @@ def collect(data,numbers):
     for k,name in FAMILIES.items():
         for code in methods[k]['negative']:
             if code.startswith('F') and code[1:].isdigit():topics[int(code[1:])]=name
-    published={n:git('rev-parse',f'refs/tags/exp/{n:05d}^{{commit}}') for n in numbers}
+    published={n:git('rev-parse',f'refs/tags/{release(n)}^{{commit}}') for n in numbers}
     for n,rev in published.items():
         key=f'F{n}'
         folder,=TOP.glob(f'{n:05d}-subword-*')
@@ -90,7 +95,7 @@ def collect(data,numbers):
         title=md.read_text().splitlines()[0].removeprefix('# ').strip()
         url='https://github.com/KintaroAI/research/tree/'+rev+'/'+str(folder.relative_to(ROOT))
         yield dict(id=key,title=title,topic=topics[n],result=state,summary=recap[n],finding=verdict,
-                   tag=f'exp/{n:05d}',commit=rev,file=str(score.relative_to(data)),sha256=digest,url=url,
+                   tag=release(n),commit=rev,file=str(score.relative_to(data)),sha256=digest,url=url,
                    report=render(md.read_text(),folder,rev,published),
                    plan=render(plan.read_text(),plan.parent,rev,published))
 
