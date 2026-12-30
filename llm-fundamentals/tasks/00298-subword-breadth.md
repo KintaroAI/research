@@ -7,6 +7,16 @@ The groups are new to this evaluation. No category labels, word list,
 positions or answers enter encoders or similarity search. Keep all
 weights frozen. No closed exam.
 
+## Input amendment before any inference
+
+F309 found 25 exact training matches in 768 snippets and failed
+its gate. Do not run on that panel. Require the first fully eligible
+[F313](../00313-subword-filtered/README.md) panel, built with
+deterministic training exclusions, the identical pairs, positions
+and thresholds. Block on any remaining overlap. The original task
+is preserved at commit `05f31f20`. All model comparisons, statistics
+and decision criteria remain unchanged.
+
 ## Compare learning signals
 
 Test [F299](../00299-subword-adjacent/README.md) **Adjacent** as
@@ -71,7 +81,7 @@ without a correction for the optional comparisons.
 Use F299's 3090 with F303's inference shape. Require exact F299
 animal key replay and F303 reference choices on at least 98%
 of the original animal queries across cards. Bind all weights and
-F309's verified panel. Check counts, permutations, ties, chance,
+F313's verified panel. Check counts, permutations, ties, chance,
 label rotations, known marker matches, donor behavior and source
 erasure. Save physical keys, predictions, examples, edited IDs
 and all scores. Require exact same-card replay and an independent

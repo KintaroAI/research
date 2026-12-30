@@ -1,8 +1,8 @@
 {
   "id": "subword-breadth",
   "plan": "llm-fundamentals/tasks/00298-subword-breadth.md",
-  "plan_sha256": "5e4a484612cb25b2ca60bd64161c0c7371b0d698323bf1663fc04fbe450054d8",
-  "setup": "Rank eight unrelated snippets by cross-word family in F309. Compare raw adjacency training to shuffled pairs, synopsis training and fixed representations. Read from the chosen packet.",
+  "plan_sha256": "9153bc320c794f6493268c1adc1b236da740bf289095ea759823feaed91122d4",
+  "setup": "Rank eight unrelated snippets by cross-word family in F313. Compare raw adjacency training to shuffled pairs, synopsis training and fixed representations. Read from the chosen packet.",
   "claim": "Does matching adjacent raw story text recover broad noun groups on a separate 32-word panel?",
   "input": [
     {
@@ -11,7 +11,7 @@
       "op": "==",
       "limit": 0,
       "min_count": 9,
-      "reason": "Bind verified F257 F258 F263 F284 F289 F290 F299 F303 and F309 sources."
+      "reason": "Bind verified F257 F258 F263 F284 F289 F290 F299 F303 and F313 sources."
     },
     {
       "metric": "errors",
