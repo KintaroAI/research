@@ -12,6 +12,8 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+[F267](llm-fundamentals/00267-subword-animals/README.md) · Do untreated vector summaries retrieve the right animal across passive voice and switched halves?
+
 [F266](llm-fundamentals/00266-subword-precision/README.md) · Can we preserve most of the recursive result at less storage than the original IDs?
 
 **29–30 December · [Subword tree](SUBWORD_STUDY.md) until 04:50 Chicago.**

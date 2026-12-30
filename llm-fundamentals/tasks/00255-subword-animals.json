@@ -1,0 +1,85 @@
+{
+  "id": "subword-animals",
+  "plan": "llm-fundamentals/tasks/00255-subword-animals.md",
+  "plan_sha256": "b212bfc3b91ec3610040493079bbb2771dfd30f51443c3d8f9966f5e477c8cae",
+  "setup": "Frozen four-way animal and action retrieval across different words, actors, voice and positions with separate theme probes.",
+  "claim": "Do untreated vector summaries retrieve the right animal across passive voice and switched halves?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "tokens",
+      "op": "==",
+      "limit": 0,
+      "min_count": 1792,
+      "reason": "Exact eight-token synthetic strings."
+    },
+    {
+      "metric": "errors",
+      "group": "split",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "No cross-side words or training clauses."
+    },
+    {
+      "metric": "errors",
+      "group": "weights",
+      "op": "==",
+      "limit": 0,
+      "min_count": 5,
+      "reason": "Bind all frozen models."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "oracle",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Animal and action oracle retrieves every valid label."
+    },
+    {
+      "metric": "errors",
+      "group": "ties",
+      "op": "==",
+      "limit": 0,
+      "min_count": 1,
+      "reason": "Tied messages score one quarter."
+    },
+    {
+      "metric": "errors",
+      "group": "derange",
+      "op": "==",
+      "limit": 0,
+      "min_count": 1,
+      "reason": "Permuted labels fail."
+    },
+    {
+      "metric": "errors",
+      "group": "decode",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Detect invalid, missing or ambiguous markers."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "wire",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Only serialized messages enter the reader."
+    },
+    {
+      "metric": "errors",
+      "group": "isolation",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Erase inputs and check independent replay."
+    }
+  ]
+}

@@ -2122,6 +2122,8 @@ tokens at 24 bits, yet only 6.25% of complete spans.
 
 [F266] will round recursive messages to a fixed number of bits and compare the root with all edges.
 
+[F267] will compare animals across aliases, name and verb swaps, word order and passive voice.
+
 ### Offline attention replay
 
 [F178] **Try new selectors without reloading the model.**
@@ -4186,7 +4188,7 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-29 the toolbox links all **910 numbered reports**. The 365 recent records include replications,
+As of 2026-12-29 the toolbox links all **911 numbered reports**. The 366 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
@@ -4194,7 +4196,7 @@ used open tests and left the closed exam sealed.
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
 | Columns | 121 | [C17]–[C121] | Includes the earlier [C1]–[C16] baselines |
-| LLM fundamentals | 267 | [F22]–[F266] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
+| LLM fundamentals | 268 | [F22]–[F267] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 488 | [V482]–[V489] | Skips 00048 |
 
 A link under *Related* points to a variant, baseline, diagnostic or implementation in the same family. Some earlier
@@ -4627,6 +4629,7 @@ Run `./research check` after editing.
 [F264]: llm-fundamentals/00264-subword-rate/README.md
 [F265]: llm-fundamentals/00265-subword-consequence/README.md
 [F266]: llm-fundamentals/00266-subword-precision/README.md
+[F267]: llm-fundamentals/00267-subword-animals/README.md
 
 [V1]: visual-motor-agent/00001-pixel-agent-and-babbling/README.md
 [V2]: visual-motor-agent/00002-acting-without-reward/README.md
