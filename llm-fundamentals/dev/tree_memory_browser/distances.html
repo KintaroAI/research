@@ -1,0 +1,37 @@
+<p class="lead">Give the reader four shuffled pieces of one story. Ask for the original
+order using just the messages stored by the tree. What if some of the story is missing?</p>
+<h2>Training for different distances</h2>
+<div class="controls">
+<label>Layout <select id="placement"><option>Touching</option><option>8 missing</option>
+<option selected>16 missing</option><option>32 missing</option><option>Sentence openings</option></select></label>
+<label>Score <select id="score"><option>All four in order</option><option>Correct directed links</option></select></label>
+</div>
+<div id="track" style="display:flex;gap:4px;align-items:center" aria-hidden="true"></div>
+<p class="sub" id="meaning"></p>
+<div class="block" id="bars" aria-live="polite"></div>
+<p>Each piece contains 16 subwords. <b>Local</b> predicts the next and previous pieces.
+The next three rows continue training that same tree with different distances between pieces.
+<b>Stage</b> and <b>Link</b> instead keep the original tree frozen and learn to sort.
+Stage estimates where each piece belongs individually. Link also compares adjacent pairs.</p>
+<p><a href="ordering.html">Try a shuffled story yourself →</a></p>
+<h2>Try choosing a reader on a second set of stories</h2>
+<p>The next 3,840 stories came from longer windows. Test each twice, with touching
+pieces and with 16 missing subwords at each join. Use Local when the strongest
+path through the pieces scores at least the threshold. Otherwise use Link.</p>
+<div class="block">
+<div class="controls"><label for="limit">Threshold</label>
+<input type="range" id="limit" min="-0.1" max="3.5" step=".001" style="width:min(340px,100%)">
+<output id="value" for="limit"></output>
+<button id="reset">Pilot threshold</button></div>
+<div class="grid" id="cards" aria-live="polite"></div>
+<div class="scroll"><table><thead><tr><th>Layout</th><th>Local chosen</th>
+<th>Right orders</th><th>Always local</th><th>Always Link</th></tr></thead>
+<tbody></tbody></table></div></div>
+<p class="sub">A higher threshold relies more on Link. The pilot used 512 other stories
+to set the threshold. Changing it here only replays saved decisions.
+Any apparent improvement selected here would need its own confirmation.</p>
+<p>On the second set, even knowing which layout was used gave only 33.72%
+complete orders when the reader always used Local for adjacent pieces and Link
+for separated pieces. Several orders can sound reasonable. Only the original counts.</p>
+<p><a href="reports.html#F366">F366 distance</a> · <a href="reports.html#F379">F379 readers</a> ·
+<a href="reports.html#F384">F384 switching</a></p>

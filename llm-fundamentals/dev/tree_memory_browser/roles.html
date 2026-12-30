@@ -1,0 +1,120 @@
+<style>
+#mode{display:flex;flex-wrap:wrap;gap:.4rem;margin:1.2rem 0}
+#mode button{flex:1 1 auto}
+.story{border:1px solid var(--line);background:var(--paper);border-radius:12px;overflow:hidden}
+#given{display:flex;align-items:center;justify-content:space-between;padding:1.1rem 1.3rem;background:#eaf0ef;gap:.6rem;flex-wrap:wrap}
+#given blockquote{font-size:clamp(1.23rem,2.5vw,1.68rem);margin:.12rem 0}
+#given p{margin:0}
+#given b,.tag,.tick,.key{font:600 .78rem/1.55 ui-monospace,monospace;letter-spacing:.035em;text-transform:uppercase}
+#prompt{font-weight:600;margin:.95rem 1.3rem .4rem}
+#answers{padding:.25rem 1.25rem .95rem}
+.option{border:2px solid var(--line);border-radius:9px;padding:.75rem .85rem;display:flex;flex-direction:column;align-items:start}
+.option.good{background:var(--soft);border-color:var(--green)}
+.option blockquote{margin:.45rem 0;line-height:1.35;font-size:clamp(1.16rem,2vw,1.35rem)}
+.tag{display:flex;align-items:center;gap:.55rem;color:var(--faint)}
+.good .tag,.won{color:var(--green)}
+.key{font-size:.86rem;display:inline-block;width:1.65rem;text-align:center;background:var(--ink);color:white;border-radius:4px}
+.chosen{margin-top:auto;font-size:.9rem;font-weight:600;min-height:1.4rem}
+.lost{color:#a1371f}
+.role{color:var(--blue);font-weight:bold}
+#feedback{padding:0 1.25rem 1rem}
+#feedback p:last-child,.block p:last-child{margin:0}
+#storyControls{margin:.55rem 0 0;padding-top:.85rem;border-top:1px solid var(--line)}
+#storyControls button{border-color:var(--green);color:var(--green);font-weight:600}
+#storyControls button:hover{background:var(--soft)}
+#feedback .sub{margin-top:.7rem}
+#modelBox{margin-left:auto}
+#facts{margin:1rem 0}
+#facts summary{cursor:pointer;color:var(--green);font-weight:600}
+#facts .controls{margin-bottom:.25rem}
+#link{margin-left:auto}
+#growth{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:.9rem 0 .7rem;gap:.8rem}
+#growth p{margin-bottom:.3rem}
+#growth .block{display:flex;flex-direction:column}
+#growth h3{margin:0 0 .15rem}
+#growth .plot{margin-top:auto;padding-top:.4rem}
+.gain{font:normal 1.85rem/1.2 Georgia,serif;white-space:nowrap;margin:.8rem 0 .15rem}
+.line{display:flex;justify-content:space-between;font-size:.875rem;gap:.4rem;align-items:center;font-variant-numeric:tabular-nums}
+.bar{background:#edf0ef;border-radius:3px;overflow:hidden;position:relative;height:.67rem;margin:.32rem 0 .62rem}
+.bar::after{height:100%;width:1px;content:"";background:var(--ink);position:absolute;left:50%;top:0}
+.bar div{height:100%;background:#789595}
+.bar .trained{background:var(--green)}
+#bench td:first-child{white-space:nowrap}
+#bench tbody tr.chosenLine{background:var(--soft)}
+#bench th{white-space:nowrap}
+#bench td button{min-height:0;background:transparent;border:0;padding:0;color:var(--blue);text-decoration:underline;text-underline-offset:.18em;font-size:.96rem}
+#bench td button:hover{color:var(--green)}
+#bench td.on{font-weight:bold;box-shadow:inset 0 -3px 0 var(--green)}
+.tip{padding:.9rem 1.1rem;border-left:3px solid var(--green);background:#eaf0ef}
+#given blockquote,#given p,#answers blockquote,#feedback p{overflow-wrap:anywhere}
+#again{border:0;background:transparent;padding:0 .2rem;font-size:.9rem;color:var(--blue);text-decoration:underline}
+button:disabled{cursor:default;color:var(--faint)}
+@media(max-width:850px){#growth{grid-template-columns:1fr}#modelBox{margin-left:0}#answers{gap:.5rem}.option{padding:.65rem .7rem}.chosen:empty{display:none}#feedback,#answers{padding:0 .85rem .85rem}#given{padding:.95rem}#prompt{margin:.72rem .85rem}.gain{font-size:1.65rem}}
+@media(max-width:540px){header b{display:none}#mode{margin:.7rem 0}.lead{font-size:1rem;margin-bottom:.5rem}#given{display:block}#swap{margin-top:.4rem}#given blockquote{font-size:1.13rem}.option blockquote{font-size:1.08rem}.option{padding:.4rem .65rem}#answers{gap:.4rem}#mode button{flex:1 1 38%;font-size:.9rem;padding:.3rem .4rem}#mode button:last-child{flex-basis:96%}#storyControls button{font-size:.93rem}#bench td,#bench th{font-size:.85rem;padding:.45rem .25rem}#bench th{white-space:normal}.chosen{min-height:0}#bench td button{font-size:.87rem}}
+</style>
+<p class="lead">“Jack gave Bob a ball” and “Bob received it from Jack” tell the same story.
+Can a model recognize the match when the first name changes?</p>
+<div id="mode" role="group" aria-label="Choose a test"></div>
+<div class="story">
+  <div id="given"><div><b>Original · recovered exactly</b><blockquote id="query"></blockquote>
+    <p id="route" class="sub"></p></div><button id="swap">Swap actors</button></div>
+  <p id="prompt">Which sentence describes the same event?</p>
+  <div id="answers" class="grid"></div>
+  <div id="feedback">
+    <p id="reaction" aria-live="polite"></p>
+    <p id="pair" class="sub"></p>
+    <div class="controls" id="storyControls">
+      <button id="flip">Reverse answer verb</button>
+      <button id="frame">Reverse original verb</button>
+      <label id="modelBox">Method <select id="model"></select></label>
+    </div>
+    <p class="sub" id="method"></p>
+  </div>
+</div>
+<details id="facts"><summary>Try other names, objects and word positions</summary>
+  <div class="controls">
+    <label>Names <select id="names"></select></label>
+    <label>Object <select id="item"></select></label>
+    <label><input type="checkbox" id="qp"> Original starts with “Today”</label>
+    <label><input type="checkbox" id="rp"> Answers start with “Today”</label>
+    <button id="again">Reset example</button>
+  </div>
+  <p class="sub" id="record"></p>
+</details>
+<h2>Three different tests</h2>
+<p><strong>Preserve the text.</strong> The tree decoded every subword of all 2,304 English sentences
+on this page. The viewer shows those recovered words. The role labels and colors were added for readers.</p>
+<p><strong>Recognize one person.</strong> Try “One name” above. The model trained to match roles
+picked the right person in <span id="recognition"></span> choices. Tracking just one name solves these examples.</p>
+<p><strong>Transfer a relationship.</strong> With two people, both alternatives contain exactly the same words.
+If the question uses “gave” and the answers use “received”, the person who got the ball has to come first.
+For “charged” and “paid”, assume one completed sale. The same person charged for the item and received payment.</p>
+<h2>Which improvement carried over?</h2>
+<p>Two small networks saw the same generated scenes. <strong>Directed</strong> learned to match two descriptions
+of the same transfer. <strong>Displaced</strong> received reversed partner labels for half the examples.
+The gap below measures what consistent role labels added.</p>
+<div id="growth"></div>
+<p class="sub">Each line marks 50%, the expected score for guessing. Gaps are percentage points from the unrounded counts.</p>
+<p class="tip">In familiar patterns like “X handed a cup to Y yesterday” and “Y took a cup from X yesterday”,
+the model handled new symbols for X and Y from a set of 512 reserved for this check. Its lead vanished when the language changed.
+The new tests changed verbs, objects, names and time words together. They cannot isolate which change mattered.</p>
+<h2>Check all 4,352 choices</h2>
+<div class="controls">
+  <label>Measure <select id="measure"><option value="single">Individual choices</option>
+    <option value="strict">Both actor orders correct</option></select></label>
+  <button id="example">Find a correct reversal</button>
+</div>
+<div class="scroll" tabindex="0" aria-label="Method scores">
+  <table id="bench"><thead><tr><th>Show method</th><th>One name</th><th>Same verb</th><th>Reverse verb</th>
+    <th>Sale · same</th><th>Sale · reverse</th></tr></thead><tbody></tbody></table>
+</div>
+<p id="sample" class="sub"></p>
+<p id="strictText"></p>
+<p>Use the method names to compare answers above. The first two verb columns combine gifts, purchases and loans.
+The sale columns isolate “charged” and “paid”, where both descriptions use “for”. A rule based on “from” alone
+solves the first reversal test and misses every sale reversal.</p>
+<p class="sub">F377 and F378 · Saved measurements on authored English examples. The frozen writer already knew the vocabulary.
+The change in supervision affected only a small network reading its messages. The pilot used random symbols for people
+and both verb directions. The two transfer comparisons use opposite directions only. All examples reuse a few forms
+and names, so the counts describe these tasks and one training run. The language model was tested only on F377.
+A dash means no saved result.</p>

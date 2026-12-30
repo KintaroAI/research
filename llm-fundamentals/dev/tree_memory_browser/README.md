@@ -152,3 +152,29 @@ cases per outcome in trial order. Only the width-64 study used all six rules.
 ../venv/bin/python -B admission.py "$D" "$P/admission.html"
 NODE_PATH="$HOME/node_modules" node qa-admission.js "$P/admission.html"
 ```
+
+## Who gave what?
+
+Use the F257 vocabulary and the saved F377 and F378 scores. Check the
+2,304 decoded English sentences, each pair of actor swaps, the two pilot
+comparisons and all 4,352 choices. Choose “Charged / paid” to keep
+the preposition fixed. Links such as
+`roles.html#panel=Charge&case=9&method=Directed` reopen the selected example.
+
+```sh
+../venv/bin/python -B roles.py "$D" "$P/roles.html"
+NODE_PATH="$HOME/node_modules" node qa-roles.js "$P/roles.html"
+../venv/bin/python -B overview.py "$P"
+```
+
+## Changing the distance between pieces
+
+F366 and F379 use the same shuffles. F384 uses a separate group
+for ordering, with two tasks for each of 3,840 stories. The slider
+replays each question's saved path scores. The pilot threshold
+is the only one used to judge the experiment.
+
+```sh
+../venv/bin/python -B distances.py "$D" "$P/distances.html"
+NODE_PATH="$HOME/node_modules" node qa-distances.js "$P/distances.html"
+```
