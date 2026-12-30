@@ -1,5 +1,19 @@
 [
   {
+    "id": "subword-tinyindex",
+    "track": "integration",
+    "title": "Can smaller internal packets preserve at least 90% of F336 recall and precision within three points while reading fewer address bytes than all 384 leaves?",
+    "hypothesis": "Compare physically packed parent summaries and exact dictionary scans.",
+    "test": "Keep F336 topology and search widths. Pack interior messages with product codes, projected signs and scalar levels. Compare exact scans and corrupted controls.",
+    "prerequisite": "Match F336 grouped topology, leaves and query vectors.",
+    "stop": "Keep 90% of recall, precision within three points and address reads below the flat scan.",
+    "cost": "Frozen CPU test of nine parent formats.",
+    "evidence": [
+      "F336",
+      "F331"
+    ]
+  },
+  {
     "id": "subword-mentor",
     "track": "integration",
     "title": "Can a learned word-association teacher produce a search key that groups different words during masked prediction?",

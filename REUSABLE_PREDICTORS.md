@@ -12,6 +12,8 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+[F338](llm-fundamentals/00338-subword-tinyindex/README.md) · Can smaller internal packets preserve at least 90% of F336 recall and precision within three points while reading fewer address bytes than all 384 leaves?
+
 **30 December · [Tree memory](TREE_MEMORY_STUDY.md) until 12:43 Chicago.**
 [F336](llm-fundamentals/00336-subword-beam/README.md) · Grouping boosted top-ten recall to 64.19% at 102/384 comparisons. FP16 parents made the address store over 15 times larger.
 

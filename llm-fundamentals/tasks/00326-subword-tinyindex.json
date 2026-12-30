@@ -1,0 +1,77 @@
+{
+  "id": "subword-tinyindex",
+  "plan": "llm-fundamentals/tasks/00326-subword-tinyindex.md",
+  "plan_sha256": "47fccea684289ec077a608ea25308c477d1de25ea0ee9df90a57fc21f8776310",
+  "setup": "Keep F336 topology and search widths. Pack interior messages with product codes, projected signs and scalar levels. Compare exact scans and corrupted controls.",
+  "claim": "Can smaller internal packets preserve at least 90% of F336 recall and precision within three points while reading fewer address bytes than all 384 leaves?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "archives",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Require F286, F328, F331 and F336 and all referenced hashes."
+    },
+    {
+      "metric": "errors",
+      "group": "layout",
+      "op": "==",
+      "limit": 0,
+      "min_count": 768,
+      "reason": "Verify markers, bank positions, tree connectivity and source order."
+    },
+    {
+      "metric": "errors",
+      "group": "replay",
+      "op": "==",
+      "limit": 0,
+      "min_count": 768,
+      "reason": "Reproduce Half at width eight including all recorded visits and scores."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "bits",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4096,
+      "reason": "Exercise all 12-bit IDs, scalar thresholds and sign prefixes."
+    },
+    {
+      "metric": "errors",
+      "group": "damaged",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Require selective synthetic search and a failure after corrupting routing."
+    },
+    {
+      "metric": "errors",
+      "group": "exhaustive",
+      "op": "==",
+      "limit": 0,
+      "min_count": 7680,
+      "reason": "Check all ten full-width searches against exact scores and precision."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "lookup",
+      "op": "==",
+      "limit": 0,
+      "min_count": 294912,
+      "reason": "Match every cosine with dense and occupied-only inner product tables."
+    },
+    {
+      "metric": "errors",
+      "group": "gates",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Cover ties, interval decisions and budget counting."
+    }
+  ]
+}

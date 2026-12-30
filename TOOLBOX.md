@@ -2467,6 +2467,8 @@ kept 34.24% but only 567 distinct addresses in 768 excerpts.
 
 [F336] grouped 384 [F331] addresses offline. At 78 interior scores plus 24 leaf scores it recovered 64.19% of the full top ten, versus 27.41% in source order and 26.16% for 102 random leaves. Precision was 46.80% versus 45.77% full. FP16 interior vectors cost over 14 times the packed leaves by themselves. Do not infer a speedup.
 
+[F338] will compare physically packed parent summaries and exact dictionary scans.
+
 ### Reading compressed history for prediction
 
 [Study](SUBWORD_STUDY.md#reading-compressed-history-for-prediction) · Supplying the address or knowing the culprit block can remove the main difficulty. Compare exact recent tokens and the full available source.
@@ -4569,7 +4571,7 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-30 the toolbox links all **981 numbered reports**. The 436 recent records include replications,
+As of 2026-12-30 the toolbox links all **982 numbered reports**. The 437 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
@@ -4577,7 +4579,7 @@ used open tests and left the closed exam sealed.
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
 | Columns | 121 | [C17]–[C121] | Includes the earlier [C1]–[C16] baselines |
-| LLM fundamentals | 338 | [F22]–[F337] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
+| LLM fundamentals | 339 | [F22]–[F338] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 488 | [V482]–[V489] | Skips 00048 |
 
 A link under *Related* points to a variant, baseline, diagnostic or implementation in the same family. Some earlier
@@ -5081,6 +5083,7 @@ Run `./research check` after editing.
 [F335]: llm-fundamentals/00335-subword-multistep/README.md
 [F336]: llm-fundamentals/00336-subword-beam/README.md
 [F337]: llm-fundamentals/00337-subword-mentor/README.md
+[F338]: llm-fundamentals/00338-subword-tinyindex/README.md
 
 [V1]: visual-motor-agent/00001-pixel-agent-and-babbling/README.md
 [V2]: visual-motor-agent/00002-acting-without-reward/README.md
