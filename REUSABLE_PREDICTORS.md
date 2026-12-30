@@ -12,6 +12,8 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+[F317](llm-fundamentals/00317-subword-borrow/README.md) · Can the F259 Mean edit direction replace a noun on F296 Uniform within five points of its own direction?
+
 **29–30 December · [Subword tree](SUBWORD_STUDY.md) until 04:50 Chicago.**
 [F304](llm-fundamentals/00304-subword-compact/README.md) · A 96-byte record reached 61.33% on hard pairs. Counting wrong addresses as zero, it returned 53.74% of target passage IDs vs 43.48% uniform.
 

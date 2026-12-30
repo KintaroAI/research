@@ -1,0 +1,69 @@
+{
+  "id": "subword-borrow",
+  "plan": "llm-fundamentals/tasks/00305-subword-borrow.md",
+  "plan_sha256": "cbc62ef21939a8a118c3e67eb10aef98438af2782e9d99eca00ae5985243a6a0",
+  "setup": "Borrow directions from the F259 Mean leaf on the 3090 after recursive training. Compare matched private directions and old packet reads on the F288 panel.",
+  "claim": "Can the F259 Mean edit direction replace a noun on F296 Uniform within five points of its own direction?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "prior",
+      "op": "==",
+      "limit": 0,
+      "min_count": 5,
+      "reason": "Bind five verified archives."
+    },
+    {
+      "metric": "errors",
+      "group": "panel",
+      "op": "==",
+      "limit": 0,
+      "min_count": 5120,
+      "reason": "All F288 sentences and positions."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "archive",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Exact replay on the original card, cross-card F296 controls."
+    },
+    {
+      "metric": "errors",
+      "group": "known",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Known noun changes and damaged rows."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "eligible",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Check both positions on both splits."
+    },
+    {
+      "metric": "errors",
+      "group": "reversal",
+      "op": "==",
+      "limit": 0,
+      "min_count": 40,
+      "reason": "Signed changes and intact slots."
+    },
+    {
+      "metric": "errors",
+      "group": "decision",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Test decision boundaries."
+    }
+  ]
+}

@@ -1,5 +1,21 @@
 [
   {
+    "id": "subword-borrow",
+    "track": "integration",
+    "title": "Can the F259 Mean edit direction replace a noun on F296 Uniform within five points of its own direction?",
+    "hypothesis": "Check whether the same literal edit still works after training the reader to merge messages.",
+    "test": "Borrow directions from the F259 Mean leaf on the 3090 after recursive training. Compare matched private directions and old packet reads on the F288 panel.",
+    "prerequisite": "Verified F296 and prerecursion F259 Mean. Exact F288 command reproduction.",
+    "stop": "Block on calibration failure. Inconclusive on failed intact and own-edit gates.",
+    "cost": "Frozen inference on the 3090, 30 minutes per command.",
+    "evidence": [
+      "F259",
+      "F263",
+      "F288",
+      "F296"
+    ]
+  },
+  {
     "id": "subword-doseroles",
     "track": "integration",
     "title": "Do four random replacements per 64 training IDs improve both handoff arguments and ordinary matching over one replacement?",

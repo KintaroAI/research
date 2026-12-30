@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-30)** · 317 experiments listed. [F00304](00304-subword-compact/README.md). The same 96-byte summary found 61.33% of hard matches and returned 53.74% of target IDs in forward retrieval, below the larger memory.
+**State (2026-12-30)** · 318 experiments listed. [F00304](00304-subword-compact/README.md). The same 96-byte summary found 61.33% of hard matches and returned 53.74% of target IDs in forward retrieval, below the larger memory.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -489,6 +489,7 @@ pip install torch numpy
 | [00314-subword-dose](./00314-subword-dose/) | Planned | Do four random subwords per 64 meet all vocabulary and reading gates, and improve on one substitution? |
 | [00315-subword-countwords](./00315-subword-countwords/) | Planned | Do raw paired token counts recover lexical categories above chance and controls, within five points of the learned Adjacent key? |
 | [00316-subword-doseroles](./00316-subword-doseroles/) | Planned | Do four random replacements per 64 training IDs improve both handoff arguments and ordinary matching over one replacement? |
+| [00317-subword-borrow](./00317-subword-borrow/) | Planned | Can the F259 Mean edit direction replace a noun on F296 Uniform within five points of its own direction? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 
