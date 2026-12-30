@@ -12,6 +12,8 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+[F239](llm-fundamentals/00239-path-fidelity/README.md) · Do four paths approximate a full last-layer read outside all recent windows?
+
 **29 December · [Fold and tree study](FOLD_STUDY.md) until 03:51 UTC.**
 [F236](llm-fundamentals/00236-forest-paths/README.md) · Key32 lifted 85 and 87 pairs to 109 and 110. Four paths per head alone got 108 on both starts against 109 and 114 Dense.
 

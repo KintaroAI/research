@@ -1,0 +1,77 @@
+{
+  "id": "path-fidelity",
+  "plan": "llm-fundamentals/tasks/00227-path-fidelity.md",
+  "plan_sha256": "ccfa1060643ea4aac287fa5129dc008e8d76fa0e8fc1623f34cae1e0ebd5845b",
+  "setup": "Use both versions of the original context up to one query, compare complete probability distributions to a full fourth-layer read. No name scoring.",
+  "claim": "Do four paths approximate a full last-layer read outside all recent windows?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "identities",
+      "op": "==",
+      "limit": 0,
+      "min_count": 104,
+      "reason": "Match F235 report and pilot streams."
+    },
+    {
+      "metric": "errors",
+      "group": "hidden",
+      "op": "==",
+      "limit": 0,
+      "min_count": 104,
+      "reason": "The first spelling is fully pooled at every tested query."
+    },
+    {
+      "metric": "min",
+      "group": "signal",
+      "op": ">=",
+      "limit": 1e-06,
+      "min_count": 2,
+      "reason": "Base divergence is measurable on each pilot set."
+    }
+  ],
+  "control": [
+    {
+      "metric": "max",
+      "group": "native",
+      "op": "<=",
+      "limit": 0.001,
+      "min_count": 64,
+      "reason": "Reproduce Base and Full native logits on pilots."
+    },
+    {
+      "metric": "max",
+      "group": "future",
+      "op": "<=",
+      "limit": 1e-05,
+      "min_count": 14,
+      "reason": "Changing unseen inputs preserves the scored distribution."
+    },
+    {
+      "metric": "min",
+      "group": "visible",
+      "op": ">=",
+      "limit": 0.001,
+      "min_count": 2,
+      "reason": "Changing the latest visible byte alters logits."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "cost",
+      "op": "==",
+      "limit": 0,
+      "min_count": 64,
+      "reason": "Shifted choices use identical budgets."
+    },
+    {
+      "metric": "max",
+      "group": "direct",
+      "op": "<=",
+      "limit": 0.001,
+      "min_count": 28,
+      "reason": "Recheck disjoint intervals with raw FP64 attention."
+    }
+  ]
+}

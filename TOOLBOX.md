@@ -1899,6 +1899,8 @@ this open story set.
 
 [F238] will adapt the recent-first tree on matched story streams and check full final reads before and after training.
 
+[F239] will test whether four paths approximate full final-layer probabilities on all long contexts. Keep the original name test blocked.
+
 [F145] **separate finding a digit from choosing by order.** When two
 remote digits differed, Dense chose the first 582 times and the second
 583 times in 1,344 conflicts. Both Dense pilots missed the 90% gate.
@@ -3991,7 +3993,7 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-29 the toolbox links all **882 numbered reports**. The 333 recent records include replications,
+As of 2026-12-29 the toolbox links all **883 numbered reports**. The 334 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
@@ -3999,7 +4001,7 @@ used open tests and left the closed exam sealed.
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
 | Columns | 121 | [C17]–[C121] | Includes the earlier [C1]–[C16] baselines |
-| LLM fundamentals | 239 | [F22]–[F238] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
+| LLM fundamentals | 240 | [F22]–[F239] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 488 | [V482]–[V489] | Skips 00048 |
 
 A link under *Related* points to a variant, baseline, diagnostic or implementation in the same family. Some earlier
@@ -4404,6 +4406,7 @@ Run `./research check` after editing.
 [F236]: llm-fundamentals/00236-forest-paths/README.md
 [F237]: llm-fundamentals/00237-forest-archive/README.md
 [F238]: llm-fundamentals/00238-recent-tune/README.md
+[F239]: llm-fundamentals/00239-path-fidelity/README.md
 
 [V1]: visual-motor-agent/00001-pixel-agent-and-babbling/README.md
 [V2]: visual-motor-agent/00002-acting-without-reward/README.md

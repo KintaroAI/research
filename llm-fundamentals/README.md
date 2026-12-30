@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-29)** · 239 experiments listed. [F00236](00236-forest-paths/README.md). Searching a few individual summary paths recovered most distant details on the scattered test.
+**State (2026-12-29)** · 240 experiments listed. [F00236](00236-forest-paths/README.md). Searching a few individual summary paths recovered most distant details on the scattered test.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -411,6 +411,7 @@ pip install torch numpy
 | [00236-forest-paths](./00236-forest-paths/) | Passed bounded search on scattered stories | Key32 lifted 85 and 87 pairs to 109 and 110. Four paths per head alone got 108 on both starts against 109 and 114 Dense. |
 | [00237-forest-archive](./00237-forest-archive/) | Planned | Can a bounded live reader preserve every archived leaf and parent for arbitrary later reads? |
 | [00238-recent-tune](./00238-recent-tune/) | Planned | Can Recent improve ordinary loss and keep both Dense recall targets on both starts? |
+| [00239-path-fidelity](./00239-path-fidelity/) | Planned | Do four paths approximate a full last-layer read outside all recent windows? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 
