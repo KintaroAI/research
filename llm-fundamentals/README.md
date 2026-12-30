@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-30)** · 440 experiments listed. [F00436](00436-subword-backoff/README.md). Strict refusal kept 94.50–94.57% of present savings and hurt only 4–6 of 2,048 missing cases. Causal blending kept 99.96–101.36% with a two-bit loss cap but harmed over 1,700 cases slightly.
+**State (2026-12-30)** · 440 experiments listed. [F00432](00432-subword-neighbor/README.md). Checking 96 predecessors instead of 96 more anchors brought 204 more true records to the reader and saved an extra .002055 bits per new subword. The uncertainty switch trailed always checking.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -606,7 +606,7 @@ pip install torch numpy
 | [00429-recsa-scale](./00429-recsa-scale/) | Speed passed from 65,536 | The fused tree beat dense prefill by 1.31× at 65,536 and 4.47–4.49× at 262,144 after losing at 32,768. It used 22% more temporary memory on a 3090. |
 | [00430-subword-trust](./00430-subword-trust/) | Both criteria missed | Compared with Recent, gating six lexical plus two learned candidates saved .15710 bits per predicted subword on adjacent continuations. Missing cost .00685, over .005. Gated lexical alone saved .16069. |
 | [00431-recsa-distance](./00431-recsa-distance/) | Distant recall failed | At 65,536 the tree won 76/128 when the extra stories preceded the name and zero when they interrupted the passage. Dense scored one and zero. The tree never opened the distant name in Gap. |
-| [00432-subword-neighbor](./00432-subword-neighbor/) | Planned | Does checking chronological neighbors on uncertain matches improve the next 32 subwords? |
+| [00432-subword-neighbor](./00432-subword-neighbor/) | Adaptive missed. Checking predecessors passed | Back saved .031568 bits per new subword against .029514 for Wide and .031054 for a margin switch. Checking predecessors costs 6 MiB extra per bank. A broken supplied reference stopped the first attempt. |
 | [00433-recsa-backward](./00433-recsa-backward/) | Training fidelity and speed passed | Fused differentiation reduced 800 updates from 187.53 to 20.66–20.82 seconds, with .79 GiB peak against 8.80. Dense still led at 9.56 seconds. |
 | [00434-subword-lexmap](./00434-subword-lexmap/) | Planned | A small linear dictionary can repair prediction after a frozen swap and identify unseen word rows. |
 | [00435-recsa-length](./00435-recsa-length/) | Planned | Does a longer context during ordinary language training improve the interrupted story test? |

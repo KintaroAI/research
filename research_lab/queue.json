@@ -78,23 +78,6 @@
     ]
   },
   {
-    "id": "subword-neighbor",
-    "track": "integration",
-    "title": "Does checking chronological neighbors on uncertain matches improve the next 32 subwords?",
-    "hypothesis": "Compare extra search breadth with checking the preceding passage, switching by the gap between anchor scores. Score ordinary words against recent text, random switching and scrambled chronology.",
-    "test": "Spend 96 of 1,214 comparisons on additional anchors or their predecessors by query confidence, using open paired banks, ordinary text prediction, fixed choices, shuffled keys and an equal-rate control.",
-    "prerequisite": "Require separate calibration, natural contiguous records, exact budget, source and damage controls at both gaps.",
-    "stop": "Require .001 bits over Wide, positive paired gains against Back, Random and Broken, and bounded missing losses.",
-    "cost": "Two open banks at two gaps. GPU 1 for setup, matched reading and fresh verification. No fitting of model weights.",
-    "evidence": [
-      "F386",
-      "F395",
-      "F416",
-      "F421",
-      "F426"
-    ]
-  },
-  {
     "id": "compact-clock",
     "track": "integration",
     "title": "Can compact Dense beat Cycle in the same training time?",

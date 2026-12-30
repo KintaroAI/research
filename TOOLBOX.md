@@ -2495,7 +2495,7 @@ with a one-to-one constraint got 99.77%, a different task.
 
 [F439] will compare a single summed key with F432 separate scores, keeping search, pricing and the entire passage read fixed. Check the effect of rebuilding the hierarchy separately.
 
-[F432] will compare extra search breadth with checking the preceding passage, switching by the gap between anchor scores. Score ordinary words against recent text, random switching and scrambled chronology.
+[F432] used the same 1,214 scores for wider search or checking chronological predecessors. The second choice added 204 true winners and .002055 bits saved per new subword but cost 6 MiB extra per bank. A switch by anchor confidence trailed always checking.
 
 [F426] batched balanced splits at each depth on GPU and matched all 576 paired predictions. The build took 4.15% of serial time and the full test 21.74%. Ordering by time alone saved 62 ms overall but lost 21 older wins. This measures two fixed banks.
 

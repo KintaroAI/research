@@ -2691,9 +2691,9 @@
     ],
     "inputs": "Groups of passages paired with synopses or continuations and unrelated alternatives, with controlled lexical overlap.",
     "outputs": "Passage lookup, paired hard choices, changed-reader fidelity and a simple lexical reference.",
-    "evidence": "F278 character triples reached 61.04% on hard pairs. F283 a projection on a frozen root reached 59.67%. F284 joint adaptation reached 67.29% with supplied synopses, losing readback. F327 39.49% eight-way sibling forecasts against 12.59% displaced, retaining 94.14% fresh whole passages. F332 Paired keys reached 22.53% and 25.39%. Combining objectives recognized 52.23% of neighbors while copying 90.92% of roots. F337 Neighbor improved both panels over F327 Sibling. Visible copying of the target reached 30.34% on F328. F341 Before the final cascade of merges grouped search beat joining by 44.83 points. At 794 comparisons it recovered 71.18%. F347 Protection for three rounds gained 6.69 points on late records. The gap control gained 5.16 with little average change. F405 Hybrid top 16 reached 61.53% against 46.25% for Three and 31.85% after partially shuffled training. Only 36 of 16,575 correct first choices lost the final address. F410 Rescoring doubled passage accuracy from 25.24% to 50.10%. It added 5.17 points [4.99, 5.34] to joint recovery from one path. F412 At 382 comparisons the gain over chronological grouping was 3.56 points [3.40, 3.73]. Widening the beam to 64 recovered 69.83% of the dense count. F414 Four-bit keys kept 1,278 of 3,840 sources on the shortlist versus 1,283 full. Two-bit keys kept 86.70% of the prediction benefit and saved 86.69% of index bytes. F416 Similarity beat arrival order by .01198 bits on the rolling bank with 1,022 summary and 192 record checks. Rebuilding 36 times cost 101.3 versus 2.7 seconds. F421 The chronological walk after Grouped search gained 17.19 points over unrelated text on 384 older name pairs. The cue was in the winning passage itself on only five of the 71 wins. F426 The five-projection GPU builder reproduced all F421 layouts and paired scores. On two banks of 24,576 records, median paired speedup was 24.1× for construction and 4.60× overall. CPU batching gave a 2.50× build speedup.",
+    "evidence": "F278 character triples reached 61.04% on hard pairs. F283 a projection on a frozen root reached 59.67%. F284 joint adaptation reached 67.29% with supplied synopses, losing readback. F327 39.49% eight-way sibling forecasts against 12.59% displaced, retaining 94.14% fresh whole passages. F332 Paired keys reached 22.53% and 25.39%. Combining objectives recognized 52.23% of neighbors while copying 90.92% of roots. F337 Neighbor improved both panels over F327 Sibling. Visible copying of the target reached 30.34% on F328. F341 Before the final cascade of merges grouped search beat joining by 44.83 points. At 794 comparisons it recovered 71.18%. F347 Protection for three rounds gained 6.69 points on late records. The gap control gained 5.16 with little average change. F405 Hybrid top 16 reached 61.53% against 46.25% for Three and 31.85% after partially shuffled training. Only 36 of 16,575 correct first choices lost the final address. F410 Rescoring doubled passage accuracy from 25.24% to 50.10%. It added 5.17 points [4.99, 5.34] to joint recovery from one path. F412 At 382 comparisons the gain over chronological grouping was 3.56 points [3.40, 3.73]. Widening the beam to 64 recovered 69.83% of the dense count. F414 Four-bit keys kept 1,278 of 3,840 sources on the shortlist versus 1,283 full. Two-bit keys kept 86.70% of the prediction benefit and saved 86.69% of index bytes. F416 Similarity beat arrival order by .01198 bits on the rolling bank with 1,022 summary and 192 record checks. Rebuilding 36 times cost 101.3 versus 2.7 seconds. F421 The chronological walk after Grouped search gained 17.19 points over unrelated text on 384 older name pairs. The cue was in the winning passage itself on only five of the 71 wins. F426 The five-projection GPU builder reproduced all F421 layouts and paired scores. On two banks of 24,576 records, median paired speedup was 24.1× for construction and 4.60× overall. CPU batching gave a 2.50× build speedup. F432 Back chose 2,769 true sources versus 2,565 for Wide among 7,680 present trials. Checking predecessors gained .002055 bits [.000726, .003378] at matched comparison and reader counts.",
     "limits": "Teacher-written synopses and curated pairs supply information unavailable on a raw stream.",
-    "next": "Charge the cost of two full reader prices. With fixed finalists, test whether a causal uncertainty signal can skip one price while preserving the same older and nearby successes.",
+    "next": "Try combining the two keys at construction time, matching the smaller byte budget. Keep true coverage and final text costs separate at each gap.",
     "related": {
       "reading-messages-after-the-writer-changes": "Protect the old reader while fitting search.",
       "finding-related-words-across-stories": "Try raw adjacency and count controls."
@@ -2716,7 +2716,8 @@
       "F414": "Four changed 1,078 winners in 7,680 trials. Two lost 3.02 points of source coverage. Fixed layouts, dense unpacking and reused stories limit claims about deployment.",
       "F416": "Two trees cost 31.3% more bytes overall, lost .00191 bits versus similarity, and had no clear lead over a shuffled second tree. Only one passage per story was present.",
       "F421": "Adding a second time index gained only three net older wins against both Grouped and Shuffle, with intervals spanning zero. Same two panels and frozen routes across edits.",
-      "F426": "Two projections saved just 10.49% over five on GPU. It won 73 older pairs but kept only 55 of the original 71. No measurement of incremental updates or asymptotic speed."
+      "F426": "Two projections saved just 10.49% over five on GPU. It won 73 older pairs but kept only 55 of the original 71. No measurement of incremental updates or asymptotic speed.",
+      "F432": "The switch trailed Back by .000514 bits and had an uncertain lead over random allocation. Both high and low confidence groups favored Back on this panel. An incorrect reference included hidden words and was fixed before full replay."
     },
     "code": [
       "llm-fundamentals/dev/adapt_writer.py:Writer",
@@ -2765,7 +2766,11 @@
       "llm-fundamentals/dev/timeread_probe.py",
       "llm-fundamentals/dev/indexbatch_tree.py",
       "llm-fundamentals/dev/indexbatch_probe.py",
-      "llm-fundamentals/dev/subword_indexbatch.py"
+      "llm-fundamentals/dev/subword_indexbatch.py",
+      "llm-fundamentals/dev/timecheck_index.py",
+      "llm-fundamentals/dev/timecheck_probe.py",
+      "llm-fundamentals/dev/timecheck_panel.py",
+      "llm-fundamentals/dev/subword_neighbor.py"
     ]
   },
   "searching-and-reopening-compact-records": {
