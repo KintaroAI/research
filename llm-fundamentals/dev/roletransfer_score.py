@@ -125,7 +125,15 @@ def canonical(a,side):
     which = a['oq' if side=='q' else 'op']
     index = np.take_along_axis(a[side+'i'],which.argsort(1),axis=1)
     count = np.bincount(index.ravel())
-    assert len(count)==len(a[side]) and count.min()==count.max()
+    assert len(count)==len(a[side])
+    if side=='e':
+        # An initial event starts with 'At'. The other three slots
+        # share the same event starting with ' At' (handoff_panel.texts).
+        np.testing.assert_array_equal(count[index],np.broadcast_to(
+            np.where(a['cells'][:,4:5]==0,2,6),index.shape))
+        assert np.count_nonzero(count==2)==np.count_nonzero(count==6)==768
+    else:
+        assert count.min()==count.max()
     return index
 
 

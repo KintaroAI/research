@@ -107,6 +107,8 @@ def galleries():
     for s,n in [('q',768),('e',1536),('p',3072)]:
         order = a['oq' if s=='q' else 'op']
         a[s+'i'] = np.arange(len(order))[:,None]*4%n+order
+        if s=='e':
+            a['ei'] = (np.arange(1536)//4*4%768)[:,None]+order+768*(cells[:,4:5]!=0)
         i = 1 if s=='q' else 4
         fragment = np.zeros((n,16),dtype='u2')
         first = np.arange(n)//2%2
@@ -282,6 +284,20 @@ class TestTransfer(unittest.TestCase):
             for j in (0,1,2,4):
                 self.assertFalse(sent[j].any())
             run.donor(None,rows)
+
+
+class Multiplicity(unittest.TestCase):
+    def test_isolated_initial_event(self):
+        cells = np.zeros((1536,5),int)
+        cells[:,4] = np.arange(1536)%4
+        a = dict(cells=cells,op=np.tile(np.arange(4),(1536,1)),e=np.arange(1536))
+        # Each event occurs twice initially and six times with the leading space.
+        a['ei'] = np.arange(768).repeat(2).reshape(-1,4)
+        a['ei'] = np.repeat(a['ei'],4,axis=0) + 768*(cells[:,4:5]!=0)
+        eq(score.canonical(a,'e'),a['ei'])
+        a['ei'][0,0] = 768
+        with self.assertRaises(AssertionError):
+            score.canonical(a,'e')
 
 
 if __name__=='__main__':
