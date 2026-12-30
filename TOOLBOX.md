@@ -2327,6 +2327,8 @@ all equal-field cosine contributions retained 50.30%.
 
 [F307] will recover neighbors by descending into one merged root, with early or late branch choice.
 
+[F308] will test whether a small gap between branches predicts when another expansion helps.
+
 ### Offline attention replay
 
 [F178] **Try new selectors without reloading the model.**
@@ -4391,7 +4393,7 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-30 the toolbox links all **951 numbered reports**. The 406 recent records include replications,
+As of 2026-12-30 the toolbox links all **952 numbered reports**. The 407 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
@@ -4399,7 +4401,7 @@ used open tests and left the closed exam sealed.
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
 | Columns | 121 | [C17]–[C121] | Includes the earlier [C1]–[C16] baselines |
-| LLM fundamentals | 308 | [F22]–[F307] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
+| LLM fundamentals | 309 | [F22]–[F308] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 488 | [V482]–[V489] | Skips 00048 |
 
 A link under *Related* points to a variant, baseline, diagnostic or implementation in the same family. Some earlier
@@ -4873,6 +4875,7 @@ Run `./research check` after editing.
 [F305]: llm-fundamentals/00305-subword-roundtrip/README.md
 [F306]: llm-fundamentals/00306-subword-symbols/README.md
 [F307]: llm-fundamentals/00307-subword-descent/README.md
+[F308]: llm-fundamentals/00308-subword-second/README.md
 
 [V1]: visual-motor-agent/00001-pixel-agent-and-babbling/README.md
 [V2]: visual-motor-agent/00002-acting-without-reward/README.md

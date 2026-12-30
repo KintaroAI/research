@@ -12,6 +12,8 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+[F308](llm-fundamentals/00308-subword-second/README.md) · Does the first score gap identify enough worthwhile second reads to beat equal-work random openings?
+
 **29–30 December · [Subword tree](SUBWORD_STUDY.md) until 04:50 Chicago.**
 [F306](llm-fundamentals/00306-subword-symbols/README.md) · Literal ID overlap gave 26.12%. Keeping just the contributions from unequal fields retained 50.30% on related animal words.
 

@@ -1,0 +1,61 @@
+{
+  "id": "subword-second",
+  "plan": "llm-fundamentals/tasks/00296-subword-second.md",
+  "plan_sha256": "0d4c8c328167e4796a9c67c8541f19bb7b525fa173a0c03c37c94159f5e728dd",
+  "setup": "Replay F307 per-query decisions with label-free thresholds and compare reopening the second branch against equal-rate lotteries and full expansion.",
+  "claim": "Does the first score gap identify enough worthwhile second reads to beat equal-work random openings?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "prior",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Verified packets and panel from F307 and F290."
+    },
+    {
+      "metric": "errors",
+      "group": "split",
+      "op": "==",
+      "limit": 0,
+      "min_count": 42,
+      "reason": "Balanced 14 calibration and 28 evaluation galleries."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "known",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Tied, right, wrong and harmful openings."
+    },
+    {
+      "metric": "errors",
+      "group": "earlier",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3,
+      "reason": "Recover both F307 policies and joint readings."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "causal",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3,
+      "reason": "Altering unseen children cannot change any gate."
+    },
+    {
+      "metric": "errors",
+      "group": "budget",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3,
+      "reason": "Equal expected lottery exposure."
+    }
+  ]
+}

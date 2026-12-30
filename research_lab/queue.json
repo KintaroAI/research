@@ -1,5 +1,19 @@
 [
   {
+    "id": "subword-second",
+    "track": "integration",
+    "title": "Does the first score gap identify enough worthwhile second reads to beat equal-work random openings?",
+    "hypothesis": "Test whether a small gap between branches predicts when another expansion helps.",
+    "test": "Replay F307 per-query decisions with label-free thresholds and compare reopening the second branch against equal-rate lotteries and full expansion.",
+    "prerequisite": "F307 branch checks and F290 snippet panel.",
+    "stop": "Stop on replay drift, hidden score leakage or failed budget checks.",
+    "cost": "CPU-only analysis of logged votes. Ten minutes per command.",
+    "evidence": [
+      "F307",
+      "F303"
+    ]
+  },
+  {
     "id": "subword-descent",
     "track": "integration",
     "title": "Can one merged message still support locating and reading a related animal snippet among its four predicted children?",

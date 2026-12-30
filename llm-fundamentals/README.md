@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-30)** · 308 experiments listed. [F00306](00306-subword-symbols/README.md). The 48-byte key worked through different dictionary entries. Equal IDs alone got 26.12% versus 50.30% full and 25.07% scrambled.
+**State (2026-12-30)** · 309 experiments listed. [F00306](00306-subword-symbols/README.md). The 48-byte key worked through different dictionary entries. Equal IDs alone got 26.12% versus 50.30% full and 25.07% scrambled.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -480,6 +480,7 @@ pip install torch numpy
 | [00305-subword-roundtrip](./00305-subword-roundtrip/) | Planned | Can F263 Mean keep additional damage within one point over 16 text round trips while preserving at least 95% of the original IDs? |
 | [00306-subword-symbols](./00306-subword-symbols/) | Literal matches failed | Literal ID overlap gave 26.12%. Keeping just the contributions from unequal fields retained 50.30% on related animal words. |
 | [00307-subword-descent](./00307-subword-descent/) | Planned | Can one merged message still support locating and reading a related animal snippet among its four predicted children? |
+| [00308-subword-second](./00308-subword-second/) | Planned | Does the first score gap identify enough worthwhile second reads to beat equal-work random openings? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 
