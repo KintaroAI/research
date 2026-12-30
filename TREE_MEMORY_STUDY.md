@@ -111,3 +111,5 @@ plans define their own decision thresholds and tests before implementation.
 * [F357](llm-fundamentals/00357-subword-bitdepth/README.md) · A pair of 128-ID messages recovered 76.04% in 384 bytes versus 25.59% without precision training. No 128-ID span was intact. Lossless Huffman averaged 291.04 bytes per passage.
 
 * [F372](llm-fundamentals/00372-subword-binding/README.md) · Two of 4,608 child reads failed the required exact reconstruction. They were one sentence in two orders. No actor training ran.
+
+* [F362](llm-fundamentals/00362-subword-separate/README.md) · Separate projections preserved 87–88% direction and gained four to five points on both word sets. Private missed one word floor. Isolated lost over five points of direction on the second run.

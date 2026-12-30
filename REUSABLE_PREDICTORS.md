@@ -13,15 +13,14 @@ do this without task names, announced switches or a human specifying how to divi
 ## Where to resume
 
 **30 December · [Tree memory](TREE_MEMORY_STUDY.md) until 12:43 Chicago.**
-[F372](llm-fundamentals/00372-subword-binding/README.md) · Two of 4,608 child reads failed the required exact reconstruction. They were one sentence in two orders. No actor training ran.
+[F362](llm-fundamentals/00362-subword-separate/README.md) · Separate projections preserved 87–88% direction and gained four to five points on both word sets. Private missed one word floor. Isolated lost over five points of direction on the second run.
 
-Check intact-name alignment separately while keeping the error visible. Finish the multi-level prediction and matched budget tests.
+Test shared predictions on parent and child summaries, and check which hidden intervals still break direction.
 
 Open work in `/tmp/tree2-1230`
 
-[F362](llm-fundamentals/00362-subword-separate/README.md) · [F366](llm-fundamentals/00366-subword-distance/README.md) · [F367](llm-fundamentals/00367-subword-shortbits/README.md)
-[F370](llm-fundamentals/00370-subword-offset/README.md) · [F373](llm-fundamentals/00373-subword-scales/README.md) · [F374](llm-fundamentals/00374-subword-usefulbits/README.md)
-[F375](llm-fundamentals/00375-subword-actors/README.md)
+[F366](llm-fundamentals/00366-subword-distance/README.md) · [F367](llm-fundamentals/00367-subword-shortbits/README.md) · [F370](llm-fundamentals/00370-subword-offset/README.md)
+[F373](llm-fundamentals/00373-subword-scales/README.md) · [F374](llm-fundamentals/00374-subword-usefulbits/README.md) · [F375](llm-fundamentals/00375-subword-actors/README.md)
 
 Keep the closed exam sealed. Count positions and bits separately.
 

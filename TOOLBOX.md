@@ -2367,7 +2367,7 @@ Knowing the relevant position raised count accuracy to 65.89%.
 
 [F361] trained a direct predictor of the mean key from four reopened pieces. Parent retrieval rose from 2.37% to 17.48% over 1,024 records, comparing well with 16.81% after expanding. The original child keys averaged at write time gave 58.08%. These differences were hidden by matched-context word averaging.
 
-[F362] will separate gradients for ordering and search across two training orders.
+[F362] separated search and directional projections. Private raised both word scores by four to five points with 87–88% direction, missing the 20% word floor once. Isolated gained six to seven points on words but lost over five points in direction on one run.
 
 [F363] matched 94/128 noun meanings with the paired key, 78 with bags and 89 even after replacing the word. A preceding subword got 107/128 grammatical roles against 67 for the key. Situation matching can dominate interpretation of the word.
 

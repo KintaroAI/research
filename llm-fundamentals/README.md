@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-30)** · 376 experiments listed. [F00372](00372-subword-binding/README.md). One sentence with a new name failed twice under different orderings. The 4,606/4,608 exact reads failed a required 100% before training. Actors and nouns were intact.
+**State (2026-12-30)** · 376 experiments listed. [F00362](00362-subword-separate/README.md). A private projection improved both search panels by four to five points, keeping direction at 87–88%, but missed the 20% word floor once. Isolating the writer improved search further at a cost in direction.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -536,7 +536,7 @@ pip install torch numpy
 | [00359-subword-ordering](./00359-subword-ordering/) | Positive | Split got 56.73% of four shuffled fragments in order when touching. With gaps that fell to 6.15%, near the 4.17% chance rate. Student-only scoring was similar. |
 | [00360-subword-longrecall](./00360-subword-longrecall/) | Positive | With 96 missing subwords and 24,576 candidates, combining the tree with rare text matches found 24.09% in four. Rare text alone found 25.20% and cost less. |
 | [00361-subword-shortcut](./00361-subword-shortcut/) | Positive | A shortcut recovered the reopened search quality and passed the group screen. Computing the average from original children at write time still lifted individual retrieval from 17.48% to 58.08%. |
-| [00362-subword-separate](./00362-subword-separate/) | Planned | Can separating forecast gradients preserve word lookup without giving up direction and whole-record copying on two orders? |
+| [00362-subword-separate](./00362-subword-separate/) | Negative | Separate projections preserved 87–88% direction and gained four to five points on both word sets. Private missed one word floor. Isolated lost over five points of direction on the second run. |
 | [00363-subword-homographs](./00363-subword-homographs/) | Mixed | Paired matched 94/128 uses of ambiguous nouns versus 78 with subword counts. It still got 89 with those nouns replaced. Grammar fell to 67 against a simple 107. |
 | [00364-subword-reencode](./00364-subword-reencode/) | Positive | With 99.805% of subwords recovered, re-encoding lifted parent retrieval from 16.81% to 57.82%, near 58.08% at write time. Predicting the original key from a closed parent gave 43.33%. |
 | [00365-subword-prekeys](./00365-subword-prekeys/) | Negative | The tree of original child keys added seven correct distant passages and displaced 89 of Rare’s 387. Prediction savings fell from .00591 to .00513 bits per ID, with an uncertain difference. |

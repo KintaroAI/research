@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00372 · One sentence with a new name failed twice under different orderings. The 4,606/4,608 exact reads failed a required 100% before training. Actors and nouns were intact. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00362 · A private projection improved both search panels by four to five points, keeping direction at 87–88%, but missed the 20% word floor once. Isolating the writer improved search further at a cost in direction. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 
@@ -530,6 +530,8 @@ count direct errors for both sets of phrases. Stop before report edits.
 [F357](00357-subword-bitdepth/README.md) Use both original devices for make test preflight, run and verify. Reconstruct byte payloads and compare each training and read precision.
 
 [F372](00372-subword-binding/README.md) Run make test preflight audit. Reproduce the failed child reads and stop. There is no fitted model.
+
+[F362](00362-subword-separate/README.md) Use make test preflight, run and verify. Compare the six fitted states including the reproduced F354 Split. Keep both orders and old reads separate.
 
 ## Build & Test Commands
 
