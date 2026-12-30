@@ -2339,7 +2339,10 @@ close calls 54.56% of the time gave 30.47% joint retrieval against
 30.67% full. It beat a matched lottery on exact returns. The
 location advantage remained uncertain. Count extra comparisons.
 
-[F309] will broaden the word-family test beyond the four animal pairs.
+[F309] **Search actual training windows.** Distinct stories and
+disjoint content stems still admitted 25/768 exact 16-ID
+matches. Two also matched the adaptation passages. Reject
+the panel before scoring and resample without model feedback.
 
 [F310] will measure generality on new word groups and distinguish search from reading.
 

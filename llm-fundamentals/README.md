@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-30)** · 314 experiments listed. [F00311](00311-subword-recheck/README.md). Of 16,384 short test phrases, 7,637 occurred in training. G4 recovered 51.26% of absent phrases exactly and Mean recovered 96.91%.
+**State (2026-12-30)** · 314 experiments listed. [F00309](00309-subword-categories/README.md). The 768 excerpts passed story and stem checks but 25 matched training verbatim. No model ran on this panel.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -481,7 +481,7 @@ pip install torch numpy
 | [00306-subword-symbols](./00306-subword-symbols/) | Literal matches failed | Literal ID overlap gave 26.12%. Keeping just the contributions from unequal fields retained 50.30% on related animal words. |
 | [00307-subword-descent](./00307-subword-descent/) | Expansion passed | One merged root still located 50.31% but returned 31.72% exactly. Choosing one half early scored 44.16% and 27.48%. |
 | [00308-subword-second](./00308-subword-second/) | Selective gate missed | At 54.56% second openings the half gap gave 30.47% joint versus 30.67% full. The location advantage over random remained uncertain. |
-| [00309-subword-categories](./00309-subword-categories/) | Planned | Can 768 fresh excerpts support eight-way cross-word comparisons under changed marker positions and disjoint content stems? |
+| [00309-subword-categories](./00309-subword-categories/) | Panel rejected | Twenty-five of 768 excerpts from different stories matched 16-ID training windows. The eight-way panel failed before scoring. |
 | [00310-subword-breadth](./00310-subword-breadth/) | Planned | Does matching adjacent raw story text recover broad noun groups on a separate 32-word panel? |
 | [00311-subword-recheck](./00311-subword-recheck/) | Recount passed | G4 recovered 51.26% of absent phrases vs 67.59% overall. Replacing one Mean slot spliced the two intact decodes in 99.82% of positions. |
 | [00312-subword-widerate](./00312-subword-widerate/) | Planned | Does a 48-byte fitted Synopsis address retain eight-way word grouping within five percentage points and beat neutral and literal overlap? |

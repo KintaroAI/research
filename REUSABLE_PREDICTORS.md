@@ -12,18 +12,16 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-[F313](llm-fundamentals/00313-subword-filtered/README.md) · Can the frozen schedule supply 768 valid windows with no exact training matches in at most seven replacement rounds?
-
 **29–30 December · [Subword tree](SUBWORD_STUDY.md) until 04:50 Chicago.**
-[F311](llm-fundamentals/00311-subword-recheck/README.md) · G4 recovered 51.26% of absent phrases vs 67.59% overall. Replacing one Mean slot spliced the two intact decodes in 99.82% of positions.
+[F309](llm-fundamentals/00309-subword-categories/README.md) · Twenty-five of 768 excerpts from different stories matched 16-ID training windows. The eight-way panel failed before scoring.
 
-Check prevention in F296, then compare F299 and F310 on the F309 open panel. Keep F312 as a discrete address test.
+F309 blocked F310 before evaluation. Build a clean eight-group panel with deterministic exclusions and the same positions. F296, F298 and F299 are running.
 
 Open work in `/tmp/subtree-1230`
 
 [F296](llm-fundamentals/00296-subword-prevention/README.md) · [F298](llm-fundamentals/00298-subword-edges/README.md) · [F299](llm-fundamentals/00299-subword-adjacent/README.md)
 [F302](llm-fundamentals/00302-subword-roletransfer/README.md) · [F304](llm-fundamentals/00304-subword-compact/README.md) · [F305](llm-fundamentals/00305-subword-roundtrip/README.md)
-[F309](llm-fundamentals/00309-subword-categories/README.md) · [F310](llm-fundamentals/00310-subword-breadth/README.md) · [F312](llm-fundamentals/00312-subword-widerate/README.md)
+[F310](llm-fundamentals/00310-subword-breadth/README.md) · [F312](llm-fundamentals/00312-subword-widerate/README.md) · [F313](llm-fundamentals/00313-subword-filtered/README.md)
 
 Keep the closed exam sealed. Count positions and bits separately.
 

@@ -123,3 +123,5 @@ vocabulary. Recheck each baseline before drawing conclusions.
 * [F291](llm-fundamentals/00291-subword-dictionary/README.md) · At 96 bytes Learned reached 86.06%, Fixed 85.57% and Hybrid 85.51%. Only 14/2,048 Learned passages survived intact.
 
 * [F311](llm-fundamentals/00311-subword-recheck/README.md) · G4 recovered 51.26% of absent phrases vs 67.59% overall. Replacing one Mean slot spliced the two intact decodes in 99.82% of positions.
+
+* [F309](llm-fundamentals/00309-subword-categories/README.md) · Twenty-five of 768 excerpts from different stories matched 16-ID training windows. The eight-way panel failed before scoring.

@@ -48,21 +48,6 @@
     ]
   },
   {
-    "id": "subword-categories",
-    "track": "integration",
-    "title": "Can 768 fresh excerpts support eight-way cross-word comparisons under changed marker positions and disjoint content stems?",
-    "hypothesis": "Broaden the word-family test beyond the four animal pairs.",
-    "test": "Build a balanced 32-word panel from disjoint open TinyStories excerpts for eight-way search. No model scoring.",
-    "prerequisite": "Verified F257, F268, F278 and F281 corpora and candidate lists.",
-    "stop": "Stop on incomplete balance, exact training matches or overlap.",
-    "cost": "CPU only, 35 minutes per command.",
-    "evidence": [
-      "F268",
-      "F290",
-      "F303"
-    ]
-  },
-  {
     "id": "subword-roundtrip",
     "track": "integration",
     "title": "Can F263 Mean keep additional damage within one point over 16 text round trips while preserving at least 95% of the original IDs?",
