@@ -12,19 +12,15 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-[F433](llm-fundamentals/00433-recsa-backward/README.md) · Can fused training preserve the F420 Learned outcome at twice the speed and 30% less memory?
-
-[F432](llm-fundamentals/00432-subword-neighbor/README.md) · Does checking chronological neighbors on uncertain matches improve the next 32 subwords?
-
 **30 December · [Recursive attention](RECSA_STUDY.md) until 22:02 Chicago.**
-[F426](llm-fundamentals/00426-subword-indexbatch/README.md) · Batched splits by depth reproduced all F421 probabilities and gave a 24.1× build speedup, 4.60× overall. Two projections saved only 10.49% over five and changed 235 paired results.
+[F427](llm-fundamentals/00427-recsa-local/README.md) · Near4 saved .01996 bits per subword and fell from 377 to 352 paired wins. Near2 saved .01352 and kept 366. Neither cleared both requirements.
 
-Use the fast builder for matched open-bank comparisons. Test adaptive use of a second source and its value for ordinary text prediction.
+Check F429 speed and F431 recall before changing the training distribution. Retain unrestricted Search as the long-context reference.
 
 Open work in `/tmp/recsa-1230`
 
-[F427](llm-fundamentals/00427-recsa-local/README.md) · [F428](llm-fundamentals/00428-subword-peer/README.md) · [F429](llm-fundamentals/00429-recsa-scale/README.md)
-[F430](llm-fundamentals/00430-subword-trust/README.md) · [F431](llm-fundamentals/00431-recsa-distance/README.md)
+[F428](llm-fundamentals/00428-subword-peer/README.md) · [F429](llm-fundamentals/00429-recsa-scale/README.md) · [F430](llm-fundamentals/00430-subword-trust/README.md)
+[F431](llm-fundamentals/00431-recsa-distance/README.md) · [F432](llm-fundamentals/00432-subword-neighbor/README.md) · [F433](llm-fundamentals/00433-recsa-backward/README.md)
 
 Keep the closed exam sealed. Count positions and bits separately.
 

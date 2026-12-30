@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00426 · GPU batching rebuilt both similarity trees in 0.231 s against 5.580 s and cut total time from 6.831 to 1.489 s. All 576 paired predictions matched. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00427 · Forcing nearby exact branches at the same total cost saved .01996 bits per ID but cost 25 of 512 paired name wins net. Two nearby slots saved less and lost 11 wins. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 
@@ -646,6 +646,8 @@ count direct errors for both sets of phrases. Stop before report edits.
 [F425](00425-subword-indirect/README.md) Use disjoint continuations of stored passages. Check coverage, visible-query pricing and actual next-word costs against a lexical index, a supplied address and recent text alone.
 
 [F426](00426-subword-indexbatch/README.md) Batch independent groups at each depth. Compare every placement, finalist and probability, then rotate the order of timed builds with all transfers and encoding included.
+
+[F427](00427-recsa-local/README.md) Change priority within a fixed search budget. Include an early-branch control, compare exposure to actual use and report losses by position within a group.
 
 ## Build & Test Commands
 

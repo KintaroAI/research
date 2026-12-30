@@ -1876,7 +1876,7 @@ pilot to 50% on the first main start. This stopped that comparison.
 
 [F429] will check whether the near tie at 32K becomes a speed advantage at 128K and 256K.
 
-[F427] will force earlier or recent branches to open alongside the best scoring candidates.
+[F427] reserved four recent branches at each level, saving .01996 bits at the cost of 25 wins net. Reserving two kept 366 but saved only .01352. Early4 worsened both.
 
 [F423] fused the walk and reduced prefill from 82.82 to 7.07 ms at 1,024. Dense took 3.00 ms. The gap narrowed to about 7% at 32,768, where Dense still won twice.
 

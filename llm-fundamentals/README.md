@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-30)** · 434 experiments listed. [F00426](00426-subword-indexbatch/README.md). GPU batching rebuilt both similarity trees in 0.231 s against 5.580 s and cut total time from 6.831 to 1.489 s. All 576 paired predictions matched.
+**State (2026-12-30)** · 434 experiments listed. [F00427](00427-recsa-local/README.md). Forcing nearby exact branches at the same total cost saved .01996 bits per ID but cost 25 of 512 paired name wins net. Two nearby slots saved less and lost 11 wins.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -601,7 +601,7 @@ pip install torch numpy
 | [00424-subword-anchor](./00424-subword-anchor/) | Tree and direct missed | Ten adapters on 8,192 stories. Permuting the reader’s axes stayed within .02 bits. Separating the first ID instead of the last cost .4229. Tree with the last ID lost .2978 to pooling. |
 | [00425-subword-indirect](./00425-subword-indirect/) | Search passed, prediction failed | For later passages with no four-ID source overlap, reindexing gave 124 of 531 original targets among eight from zero. Using the winner cost .11590 bits over Recent. Lexical found 320 and saved .08964. |
 | [00426-subword-indexbatch](./00426-subword-indexbatch/) | Exact batching passed. Fewer refinements missed | Batched splits by depth reproduced all F421 probabilities and gave a 24.1× build speedup, 4.60× overall. Two projections saved only 10.49% over five and changed 235 paired results. |
-| [00427-recsa-local](./00427-recsa-local/) | Planned | Can opening the latest four branches per level save .02 bits over score-only search while retaining 95% of its name wins? |
+| [00427-recsa-local](./00427-recsa-local/) | Joint target missed | Near4 saved .01996 bits per subword and fell from 377 to 352 paired wins. Near2 saved .01352 and kept 366. Neither cleared both requirements. |
 | [00428-subword-peer](./00428-subword-peer/) | Planned | A new adapter can use a peer language model’s summary with little loss relative to the recipient’s own. |
 | [00429-recsa-scale](./00429-recsa-scale/) | Planned | Does sparse prefill overtake FlashAttention by at least 10% at 131,072 and 262,144 positions? |
 | [00430-subword-trust](./00430-subword-trust/) | Planned | Can a six-plus-two list and the option to decline an uncertain result improve prediction at fixed reader cost? |

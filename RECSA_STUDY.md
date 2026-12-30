@@ -55,3 +55,5 @@ includes stable IDs with trainable embeddings.
 * [F425](llm-fundamentals/00425-subword-indirect/README.md) · For later passages with no four-ID source overlap, reindexing gave 124 of 531 original targets among eight from zero. Using the winner cost .11590 bits over Recent. Lexical found 320 and saved .08964.
 
 * [F426](llm-fundamentals/00426-subword-indexbatch/README.md) · Batched splits by depth reproduced all F421 probabilities and gave a 24.1× build speedup, 4.60× overall. Two projections saved only 10.49% over five and changed 235 paired results.
+
+* [F427](llm-fundamentals/00427-recsa-local/README.md) · Near4 saved .01996 bits per subword and fell from 377 to 352 paired wins. Near2 saved .01352 and kept 366. Neither cleared both requirements.
