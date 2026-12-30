@@ -1,0 +1,61 @@
+{
+  "id": "subword-symbols",
+  "plan": "llm-fundamentals/tasks/00294-subword-symbols.md",
+  "plan_sha256": "92025d105eb172af8e2e081494800af089b2fec79206c0f5249abb1f30807e2e",
+  "setup": "Split cosine into equal and unequal field contributions on F290 animal pairs. Erase the dictionary for literal matching or permute it with equality preserved.",
+  "claim": "Can literal matches of the stored 12-bit symbols recover the animal family without using dictionary values?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "prior",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Verified F286 and F290 inputs."
+    },
+    {
+      "metric": "errors",
+      "group": "packets",
+      "op": "==",
+      "limit": 0,
+      "min_count": 6,
+      "reason": "Reproduce all six intact and neutral cosine panels."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "known",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Shared IDs, distinct synonyms, ties and reversed labels."
+    },
+    {
+      "metric": "errors",
+      "group": "invariance",
+      "op": "==",
+      "limit": 0,
+      "min_count": 6,
+      "reason": "Same-field bijections preserve literal matches."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "decomposition",
+      "op": "==",
+      "limit": 0,
+      "min_count": 12,
+      "reason": "Exact sum of matched and unmatched contributions."
+    },
+    {
+      "metric": "errors",
+      "group": "bits",
+      "op": "==",
+      "limit": 0,
+      "min_count": 6,
+      "reason": "Check bit ordering independently."
+    }
+  ]
+}

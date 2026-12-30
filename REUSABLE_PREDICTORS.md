@@ -12,6 +12,8 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+[F306](llm-fundamentals/00306-subword-symbols/README.md) · Can literal matches of the stored 12-bit symbols recover the animal family without using dictionary values?
+
 **29–30 December · [Subword tree](SUBWORD_STUDY.md) until 04:50 Chicago.**
 [F301](llm-fundamentals/00301-subword-retrieve/README.md) · Two learned reads and 160 recent real IDs each followed 127/512 paired edits. Recent predicted stories better. Known locations gave 352 wins.
 

@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-30)** · 306 experiments listed. [F00301](00301-subword-retrieve/README.md). Selecting two blocks with a synopsis key tied 160 recent IDs at 127 name wins and lost on natural text. Supplying the cue address raised wins to 352.
+**State (2026-12-30)** · 307 experiments listed. [F00301](00301-subword-retrieve/README.md). Selecting two blocks with a synopsis key tied 160 recent IDs at 127 name wins and lost on natural text. Supplying the cue address raised wins to 352.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -478,6 +478,7 @@ pip install torch numpy
 | [00303-subword-samepacket](./00303-subword-samepacket/) | Planned | Can one F289 Both packet support cross-word family matching and exact recovery of the chosen text? |
 | [00304-subword-compact](./00304-subword-compact/) | Planned | Can one frozen 96-byte root retain useful story matching and readable subwords together after fitting only a search projection? |
 | [00305-subword-roundtrip](./00305-subword-roundtrip/) | Planned | Can F263 Mean keep additional damage within one point over 16 text round trips while preserving at least 95% of the original IDs? |
+| [00306-subword-symbols](./00306-subword-symbols/) | Planned | Can literal matches of the stored 12-bit symbols recover the animal family without using dictionary values? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 

@@ -1,5 +1,19 @@
 [
   {
+    "id": "subword-symbols",
+    "track": "integration",
+    "title": "Can literal matches of the stored 12-bit symbols recover the animal family without using dictionary values?",
+    "hypothesis": "Distinguish shared symbol identity from dictionary geometry in animal retrieval.",
+    "test": "Split cosine into equal and unequal field contributions on F290 animal pairs. Erase the dictionary for literal matching or permute it with equality preserved.",
+    "prerequisite": "Verified F286 and F290 dictionary and packet files.",
+    "stop": "Stop for a reference or integrity failure, nonfinite score or timeout.",
+    "cost": "CPU-only analysis, ten minutes per command.",
+    "evidence": [
+      "F286",
+      "F290"
+    ]
+  },
+  {
     "id": "subword-roundtrip",
     "track": "integration",
     "title": "Can F263 Mean keep additional damage within one point over 16 text round trips while preserving at least 95% of the original IDs?",
