@@ -12,18 +12,14 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-[F254](llm-fundamentals/00254-path-learn/README.md) · Can 1,000 native 16K updates recover Dense, preserve 8K text and enable matched Key4 recall?
-
-[F253](llm-fundamentals/00253-path-descend/README.md) · Can restricting search to the first 32 subtrees retain broad search decisions at a fifth of the ranking inputs?
-
 **29 December · [Fold and tree study](FOLD_STUDY.md) until 03:51 UTC.**
-[F250](llm-fundamentals/00250-path-order/README.md) · At 8× group width and 128 splits, Broad won 199 and 204 pairs vs Late 182 and 189. At 16× Broad retained 190 and 197.
+[F251](llm-fundamentals/00251-path-hit/README.md) · Opening only intervals touching the name preserved 123 of 124 and 119 of 121 rescues. Omitting them lost 117 rescues on each start.
 
-Check overlap with the actual spelling, repair longer position controls and test whether the first choices alone suffice for deeper search.
+Check whether restricting later rounds to chosen subtrees preserves precision. Test whether 16K training repairs the longer reader.
 
 Open work in `/tmp/ftree-1229`
 
-[F251](llm-fundamentals/00251-path-hit/README.md) · [F252](llm-fundamentals/00252-path-position/README.md)
+[F252](llm-fundamentals/00252-path-position/README.md) · [F253](llm-fundamentals/00253-path-descend/README.md) · [F254](llm-fundamentals/00254-path-learn/README.md)
 
 Keep duplicate addresses, the closed exam sealed and the RAG index idea deferred.
 

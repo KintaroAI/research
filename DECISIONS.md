@@ -1912,3 +1912,8 @@ cleared ordinary prediction, difficult spelling, throughput and memory goals wit
 
 **29 December 2026.** [F250](llm-fundamentals/00250-path-order/README.md)
 found that reranking with a wide first round beat the reversed order on both starts at a fixed budget. At eightfold width about 32 initial groups were ever opened. Check whether later rounds can be confined to these groups.
+
+## Separate selecting an address from testing its contribution
+
+**29 December 2026.** [F251](llm-fundamentals/00251-path-hit/README.md)
+retained the original four choices and varied which selected parents could reveal their children. The subset touching the earlier spelling was sufficient for almost all recovered pairs. Preserve second and later answer queries when tracing an entire spelling.

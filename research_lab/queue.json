@@ -45,20 +45,6 @@
     ]
   },
   {
-    "id": "path-hit",
-    "track": "integration",
-    "title": "Are paths touching the name sufficient and necessary for at least four in five Key4 rescues on both starts?",
-    "hypothesis": "Test whether opening the pooled entries containing the earlier spelling explains the gain from four paths.",
-    "test": "Hold the F242 Key4 choices fixed and selectively restore parent means according to whether each original interval intersected the earlier name or its preceding span.",
-    "prerequisite": "Match Base and Key4, check partition, span membership, negative controls and independent direct reductions.",
-    "stop": "Stop on failed admission or failed checks.",
-    "cost": "Both starts, all F242 stories in FP32 on one 3090.",
-    "evidence": [
-      "F242",
-      "F246"
-    ]
-  },
-  {
     "id": "compact-clock",
     "track": "integration",
     "title": "Can compact Dense beat Cycle in the same training time?",

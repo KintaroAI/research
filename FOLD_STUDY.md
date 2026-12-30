@@ -73,3 +73,5 @@ is for later.
 * [F249](llm-fundamentals/00249-path-length/README.md) · On 128 matched stories trained Dense fell from 84 and 104 wins at 8K to zero and one at both 16K and 32K. Longer tree comparisons were withheld.
 
 * [F250](llm-fundamentals/00250-path-order/README.md) · At 8× group width and 128 splits, Broad won 199 and 204 pairs vs Late 182 and 189. At 16× Broad retained 190 and 197.
+
+* [F251](llm-fundamentals/00251-path-hit/README.md) · Opening only intervals touching the name preserved 123 of 124 and 119 of 121 rescues. Omitting them lost 117 rescues on each start.

@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-29)** · 255 experiments listed. [F00250](00250-path-order/README.md). Allowing either child to compete again and spending more splits early retained most of the recall even with much coarser initial groups.
+**State (2026-12-29)** · 255 experiments listed. [F00251](00251-path-hit/README.md). Keeping only the selected paths that touched the hidden name retained almost all of the rescued choices.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -423,7 +423,7 @@ pip install torch numpy
 | [00248-path-deploy](./00248-path-deploy/) | Passed joint trained BF16 checks | Key4 won 184 and 222 of 256 vs Dense 168 and 212. It cost 0.00437 and 0.00372 fewer bits/byte at 1.26× Flash Dense throughput. Graph pools were 256 vs 174 MiB. |
 | [00249-path-length](./00249-path-length/) | Inconclusive beyond 8K | On 128 matched stories trained Dense fell from 84 and 104 wins at 8K to zero and one at both 16K and 32K. Longer tree comparisons were withheld. |
 | [00250-path-order](./00250-path-order/) | Passed early breadth at equal split budgets | At 8× group width and 128 splits, Broad won 199 and 204 pairs vs Late 182 and 189. At 16× Broad retained 190 and 197. |
-| [00251-path-hit](./00251-path-hit/) | Planned | Are paths touching the name sufficient and necessary for at least four in five Key4 rescues on both starts? |
+| [00251-path-hit](./00251-path-hit/) | Passed interval interventions | Opening only intervals touching the name preserved 123 of 124 and 119 of 121 rescues. Omitting them lost 117 rescues on each start. |
 | [00252-path-position](./00252-path-position/) | Planned | Can an unchanged BF16 reader with adjusted sinusoidal positions pass the longer F249 tests? |
 | [00253-path-descend](./00253-path-descend/) | Planned | Can restricting search to the first 32 subtrees retain broad search decisions at a fifth of the ranking inputs? |
 | [00254-path-learn](./00254-path-learn/) | Planned | Can 1,000 native 16K updates recover Dense, preserve 8K text and enable matched Key4 recall? |

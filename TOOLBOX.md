@@ -1990,7 +1990,12 @@ in successive rounds gave 199 and 204 wins versus 182 and
 votes. Charge for ranking too, about 6,438 padded input
 entries per head in this implementation.
 
-[F251] will test whether opening the pooled entries containing the earlier spelling explains the gain from four paths.
+[F251] **Test the intervals the reader actually chose.** Retain
+only the paths whose starting means include a byte of the
+earlier name. They preserved 123 of 124 and 119 of 121 rescued
+pairs. Restoring those parents lost 117 rescues on each start.
+These are privileged diagnostic interventions. The original
+query selects its four paths without earlier address hints.
 
 [F252] will isolate position extrapolation and test a fixed position rule before comparing long reads.
 
