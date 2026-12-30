@@ -1,0 +1,66 @@
+<style>
+#tiles{display:grid;gap:.7rem;margin:1rem 0;list-style:none;padding:0}
+#tiles li{display:grid;grid-template-columns:1.7rem 1fr auto;gap:.6rem;align-items:center;padding:.6rem 1rem}
+#tiles li b{font:1.65rem Georgia,serif;color:var(--green)}
+#tiles blockquote{margin:.2rem 0;font-size:1.14rem;white-space:pre-wrap}
+#tiles li button{margin:.12rem}
+#tiles li button:disabled{opacity:.35;cursor:auto}
+#tiles li.right,#compare .active{background:var(--soft)}
+#tiles li.off{background:#fff4de}
+#bars{display:flex;flex-wrap:wrap;gap:1rem}
+#bars>div{min-width:110px}
+#bars small{display:block}
+#solution{margin-top:.6rem}
+#chart{font-variant-numeric:tabular-nums}
+#chart .num{padding-left:.55rem}
+#chart .selected{background:var(--soft)}
+#chart .name{min-width:10em}
+#chart .bar{display:inline-block;height:.54em;vertical-align:middle;background:#138972}
+#solutions button{min-width:5rem}
+#trace{font-family:ui-monospace,monospace}
+@media(max-width:600px){#tiles li{grid-template-columns:1.2rem 1fr 2.7rem;padding:.5rem}#tiles blockquote{font-size:1rem}}
+</style>
+<p class="lead">We shuffled four pieces of the same story. Each was reduced to two vectors.
+The model scored how well each piece follows each other piece using only those vectors.
+Try the order yourself or reveal the model’s choice.</p>
+<div class="controls">
+<label>Pieces <select id="panel"><option value="Contiguous">Touching</option>
+<option value="Gap">Gaps of 16</option><option value="Sentence">Sentence openings</option></select></label>
+<button id="prev" aria-label="Previous story">←</button><span id="row"></span>
+<button id="next" aria-label="Next story">→</button>
+</div>
+<p id="details" class="sub"></p>
+<ol id="tiles"></ol>
+<div class="controls" id="solutions">
+<button id="check">Check my order</button>
+<button id="predict">Show model</button>
+<button id="real">Show original</button>
+<button id="shuffle">Reset</button>
+</div>
+<div id="solution" class="block" aria-live="polite"></div>
+<h2>What the model used</h2>
+<div class="controls">
+<label>Model <select id="model"><option>Ordered</option><option>Split</option><option>Mixed</option>
+<option>Sibling</option><option>Coin</option><option>Noise</option></select></label>
+<label>Candidate vectors <select id="vectors"><option>Teacher</option><option>Student</option></select></label>
+<label>Scoring <select id="policy"><option value="">Both predictions</option><option value="Delta">Direction only</option></select></label>
+</div>
+<div id="bars"></div>
+<div class="controls"><span>Find a model result</span><button id="correct">All four in order</button>
+<button id="incorrect">Different order</button></div>
+<p id="note"></p>
+<div class="scroll" id="chart"></div>
+<p class="sub">A random order gets all four right 4.17% of the time. It recovers 25% of the directed
+links on average. The table uses every eligible story. The explorer shows the first 192 per condition.</p>
+<h2>Why the gaps matter</h2>
+<p>When the pieces touch, a sentence or even a word can continue in the next piece.
+Taking away a stretch of text makes these clues much less useful. The last panel tries
+to keep four sentence beginnings. Its punctuation rule is approximate. Several orders
+can make sense. Only the original text scores as an exact match.</p>
+<p>The model predicts a future and a past vector from each fragment. We score a proposed
+link using the first fragment's future and the second fragment's past against the opposing
+target. “Direction only” subtracts the opposite request from each forecast. We compare
+the totals for all 24 possible orders, without using the text or the true order for scoring.</p>
+<p>Teacher uses a second encoder to produce target vectors. Student reuses the same encoder
+for predictions and targets. <a href="direction.html">Compare the training methods</a>
+on two simpler questions.</p>

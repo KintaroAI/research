@@ -6,6 +6,8 @@ import sys
 from site_core import layout,require
 
 CARDS=[
+    ('ordering','F359 · Shuffled text','Can you put a story back in order?',
+     'Try four shuffled passages yourself. Compare the model’s choice with the original, then hide the text between pieces.'),
     ('recall','F342, F348 and F352 · Story recall','When should memory stay closed?',
      'Try the same story with its past available or missing. Inspect helpful and harmful openings one subword at a time.'),
     ('clusters','F350, F351 and F353 · Categories','Explore the word tree',

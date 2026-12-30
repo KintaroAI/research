@@ -84,3 +84,15 @@ probabilities.
 NODE_PATH="$HOME/node_modules" node qa-recall.js "$P/recall.html"
 ../venv/bin/python -B overview.py "$P"
 ```
+
+## Put the pieces back in order
+
+Recount all 24 candidate orders on three panels. The browser lets you
+reorder the first 192 examples for each panel, then reveal the answer
+or compare model forecasts. The scores use all eligible passages.
+
+```sh
+../venv/bin/python -B ordering.py "$D" "$P/ordering.html"
+NODE_PATH="$HOME/node_modules" node qa-ordering.js "$P/ordering.html"
+../venv/bin/python -B overview.py "$P"
+```
