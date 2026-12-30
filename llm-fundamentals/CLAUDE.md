@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00385 · A fixed mix got 127/384 against 118 for TF-IDF. The word interval for the gain covered zero. Learned placement tied shuffled placement in practice. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00384 · A threshold on local forecast strength recognized 66.94% of placements. Switching averaged 28.74% exact against 29.79% for always using the local predictor. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 
@@ -558,6 +558,8 @@ count direct errors for both sets of phrases. Stop before report edits.
 [F383](00383-subword-finalists/README.md) Use make test preflight, run and verify. Reproduce F380 controls and compare equal queries with calibrated acceptance, varying only the number priced.
 
 [F385](00385-subword-fusion/README.md) Use make test preflight, run and verify. Compare mixture and switch to the stronger base, keeping hierarchy shape and branch computation fixed for shuffled placement.
+
+[F384](00384-subword-switchboard/README.md) Use make test preflight, run and verify. Recreate F379 forecasts, calibrate only on F348 pilot stories and hold all thresholds fixed.
 
 ## Build & Test Commands
 

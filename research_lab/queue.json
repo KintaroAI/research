@@ -46,22 +46,6 @@
     ]
   },
   {
-    "id": "subword-switchboard",
-    "track": "integration",
-    "title": "A single threshold from local forecast strength allows the same system to recognize and serve both kinds of inputs.",
-    "hypothesis": "Try a confidence switch and a fixed mixture of two readers at known and unknown distances.",
-    "test": "Use the F379 writer with the original local reader and the gapped reader on F376 stories.",
-    "prerequisite": "Require F379 replay, separate calibration, and 99% exact primary readback.",
-    "stop": "Require 50% touching and 15% gap-16 order and a two-point benefit over either reader and shuffled routing.",
-    "cost": "Frozen readers, 512 calibration and 3,840 independent open stories for ordering on GPU 0.",
-    "evidence": [
-      "F379",
-      "F354",
-      "F376",
-      "F366"
-    ]
-  },
-  {
     "id": "subword-traverse",
     "track": "integration",
     "title": "Can a 192-byte root find 60% of addresses and retain 70% of exact answer opportunities by following one path?",

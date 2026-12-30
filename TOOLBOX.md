@@ -2395,7 +2395,7 @@ Knowing the relevant position raised count accuracy to 65.89%.
 
 [F382] used hidden verbs and adjectives to retrieve a new instruction. Four contexts gave 8.99% correct from 64 possibilities against 1.56% chance, but TF-IDF gave 9.84%.
 
-[F384] will try a confidence switch and a fixed mixture of two readers at known and unknown distances.
+[F384] used the best local path score to choose a reader for new ordering questions. The switch averaged 28.74%, below local forecasts at 29.79%.
 
 [F385] tested a fixed combination on previously used nouns. With four contexts the mixture led TF-IDF by 2.34 points [−1.30, 6.25]. Switching on ambiguous literal cues lost eight choices.
 

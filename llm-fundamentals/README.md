@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-30)** · 389 experiments listed. [F00385](00385-subword-fusion/README.md). A fixed mix got 127/384 against 118 for TF-IDF. The word interval for the gain covered zero. Learned placement tied shuffled placement in practice.
+**State (2026-12-30)** · 389 experiments listed. [F00384](00384-subword-switchboard/README.md). A threshold on local forecast strength recognized 66.94% of placements. Switching averaged 28.74% exact against 29.79% for always using the local predictor.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -558,7 +558,7 @@ pip install torch numpy
 | [00381-subword-traverse](./00381-subword-traverse/) | Planned | Can a 192-byte root find 60% of addresses and retain 70% of exact answer opportunities by following one path? |
 | [00382-subword-alias](./00382-subword-alias/) | Negative | With the words hidden, four contexts produced 31.77% verb and 28.65% adjective classification. Combining them located 8.99% of 64 new instructions. TF-IDF reached 9.84%. |
 | [00383-subword-finalists](./00383-subword-finalists/) | Passed | Checking two of four candidates preserved 93.75% of continuation savings with 41.92% fewer reader positions. The paired lower bound barely cleared the target. Median retention across 24 alternative splits was 88.32%. |
-| [00384-subword-switchboard](./00384-subword-switchboard/) | Planned | A single threshold from local forecast strength allows the same system to recognize and serve both kinds of inputs. |
+| [00384-subword-switchboard](./00384-subword-switchboard/) | Negative | The local score often looked strong on interrupted fragments. Switching lost 1.05 points to the original predictor. The alternative fixed mixture reached 30.22%, against 33.72% told the distance. |
 | [00385-subword-fusion](./00385-subword-fusion/) | Negative | Combining literal and learned scores gave 33.07% against 30.73% for literal alone. The interval covered zero. The placement of 16 support words gave 18.75% versus 18.72% for random placements. |
 | [00386-subword-confirm](./00386-subword-confirm/) | Planned | Do two reader checks preserve over 85% of the four-check benefit while saving 40% of reader work on independent stories? |
 | [00387-subword-sidecue](./00387-subword-sidecue/) | Planned | Can the supplied quote recover more exact continuations than an equally trained denoiser after sparse lookup? |

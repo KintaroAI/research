@@ -12,17 +12,15 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-[F388](llm-fundamentals/00388-subword-transferread/README.md) · Predictive practice makes a message more useful for ordering with a different reader.
-
 **30 December · [Tree memory](TREE_MEMORY_STUDY.md) until 12:43 Chicago.**
-[F385](llm-fundamentals/00385-subword-fusion/README.md) · Combining literal and learned scores gave 33.07% against 30.73% for literal alone. The interval covered zero. The placement of 16 support words gave 18.75% versus 18.72% for random placements.
+[F384](llm-fundamentals/00384-subword-switchboard/README.md) · The local score often looked strong on interrupted fragments. Switching lost 1.05 points to the original predictor. The alternative fixed mixture reached 30.22%, against 33.72% told the distance.
 
-Check a confidence switch for ordering and a fresh confirmation for passage retrieval. Keep open word panels as diagnostics.
+Compare copying and hidden prediction writers under a new reader trained on both distances.
 
 Open work in `/tmp/tree2-1230`
 
-[F373](llm-fundamentals/00373-subword-scales/README.md) · [F381](llm-fundamentals/00381-subword-traverse/README.md) · [F384](llm-fundamentals/00384-subword-switchboard/README.md)
-[F386](llm-fundamentals/00386-subword-confirm/README.md) · [F387](llm-fundamentals/00387-subword-sidecue/README.md)
+[F373](llm-fundamentals/00373-subword-scales/README.md) · [F381](llm-fundamentals/00381-subword-traverse/README.md) · [F386](llm-fundamentals/00386-subword-confirm/README.md)
+[F387](llm-fundamentals/00387-subword-sidecue/README.md) · [F388](llm-fundamentals/00388-subword-transferread/README.md)
 
 Keep the closed exam sealed. Count positions and bits separately.
 
