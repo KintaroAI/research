@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00274 · Protecting G4 retained 93.90% at the leaf but the parent read only 17.00%. No regenerated child packets were exact. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00276 · Mean recovered 98.85% of story IDs but opened children matched only 53.42% of equally overlapping rivals. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 
@@ -348,6 +348,8 @@ count direct errors for both sets of phrases. Stop before report edits.
 [F270](00270-subword-binary/README.md) trains through compact root rounding and reopens from bytes.
 
 [F274](00274-subword-protected/README.md) preserves an entire leaf codec and allocates private capacity to its parents.
+
+[F276](00276-subword-open/README.md) compares root, predicted children, real children and unpacked text for matching different lengths.
 
 ## Build & Test Commands
 

@@ -71,3 +71,5 @@ vocabulary. Recheck each baseline before drawing conclusions.
 * [F270](llm-fundamentals/00270-subword-binary/README.md) · Learning through a 64-byte root recovered 69.86% of tokens and no full passages. Two-bit roots restored 91.78% at 128 bytes.
 
 * [F274](llm-fundamentals/00274-subword-protected/README.md) · The protected leaf stayed at 93.90%, but the 12-byte root restored 8.00% of 64 tokens versus 18.04% from one retained leaf and common guesses.
+
+* [F276](llm-fundamentals/00276-subword-open/README.md) · Mean root 50.10%, opening to the query depth 53.42%, real children 53.91%. Character trigrams got 61.04%.

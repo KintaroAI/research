@@ -13,14 +13,14 @@ do this without task names, announced switches or a human specifying how to divi
 ## Where to resume
 
 **29–30 December · [Subword tree](SUBWORD_STUDY.md) until 04:50 Chicago.**
-[F274](llm-fundamentals/00274-subword-protected/README.md) · The protected leaf stayed at 93.90%, but the 12-byte root restored 8.00% of 64 tokens versus 18.04% from one retained leaf and common guesses.
+[F276](llm-fundamentals/00276-subword-open/README.md) · Mean root 50.10%, opening to the query depth 53.42%, real children 53.91%. Character trigrams got 61.04%.
 
-Review F276 and F281 before F283. Track F279 and F280, then measure actual repair costs in F282.
+Proceed with F283 using F281 and the verified F276 gallery. Monitor F279 depth and F280 precision, then F282 repair.
 
 Open work in `/tmp/subtree-1230`
 
-[F276](llm-fundamentals/00276-subword-open/README.md) · [F279](llm-fundamentals/00279-subword-depth/README.md) · [F280](llm-fundamentals/00280-subword-trits/README.md)
-[F281](llm-fundamentals/00281-subword-matched/README.md) · [F282](llm-fundamentals/00282-subword-repair/README.md) · [F283](llm-fundamentals/00283-subword-bridge/README.md)
+[F279](llm-fundamentals/00279-subword-depth/README.md) · [F280](llm-fundamentals/00280-subword-trits/README.md) · [F281](llm-fundamentals/00281-subword-matched/README.md)
+[F282](llm-fundamentals/00282-subword-repair/README.md) · [F283](llm-fundamentals/00283-subword-bridge/README.md)
 
 Keep the closed exam sealed. Count positions and bits separately.
 

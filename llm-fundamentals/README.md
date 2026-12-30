@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-30)** · 284 experiments listed. [F00274](00274-subword-protected/README.md). Protecting G4 retained 93.90% at the leaf but the parent read only 17.00%. No regenerated child packets were exact.
+**State (2026-12-30)** · 284 experiments listed. [F00276](00276-subword-open/README.md). Mean recovered 98.85% of story IDs but opened children matched only 53.42% of equally overlapping rivals.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -448,7 +448,7 @@ pip install torch numpy
 | [00273-subword-future](./00273-subword-future/) | Forecast passed, search negative | Future found 4,663 of 8,192 true successors among four choices. Natural animal search tied Raw at 25.59%. Shift nearly collapsed despite 8,113 unique keys. |
 | [00274-subword-protected](./00274-subword-protected/) | Negative | The protected leaf stayed at 93.90%, but the 12-byte root restored 8.00% of 64 tokens versus 18.04% from one retained leaf and common guesses. |
 | [00275-subword-synopsis](./00275-subword-synopsis/) | Insufficient sample | Only 56 of 64 required hard synopsis groups survived. Character trigrams got 60.27% on tied-stem pairs. |
-| [00276-subword-open](./00276-subword-open/) | Planned | Does expanding a 64-ID message improve retrieval against equally overlapping alternatives? |
+| [00276-subword-open](./00276-subword-open/) | Search failed | Mean root 50.10%, opening to the query depth 53.42%, real children 53.91%. Character trigrams got 61.04%. |
 | [00277-subword-contrast](./00277-subword-contrast/) | Transfer failed | Contrast reached 75.98% four-way successor choice versus 56.92% for MSE. Natural animal transfer still failed at 24.61%. |
 | [00278-subword-expanded](./00278-subword-expanded/) | Qualified | The six-shard sample passed. Character trigrams alone won 61.04% against equally overlapping rivals in 128 hard episodes. |
 | [00279-subword-depth](./00279-subword-depth/) | Planned | Can one recursively merged message recover at least 90% of 256 subwords while retaining shorter spans? |

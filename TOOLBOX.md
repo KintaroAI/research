@@ -2188,7 +2188,10 @@ alone solved 98.37% of ordinary four-way synopsis searches. Against
 an equally overlapping rival, character trigrams still got 60.27%.
 Check that the excerpt can reveal the synopsis in the first place.
 
-[F276] will test cross-level retrieval by expanding a root to the depth of the query and comparing the best child.
+[F276] **Compare opened and stored children.** On matched synopses,
+Mean recovered 98.85% of passage IDs but opened search got 53.42%.
+Original children got 53.91%. Reconstructing the text for lexical
+search worked on ordinary episodes where exact words sufficed.
 
 [F277] **Separate temporal discrimination from meaning.** Symmetric
 contrast lifted four-way successor choice to 75.98%, including
