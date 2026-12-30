@@ -31,3 +31,5 @@ plans define their own decision thresholds and tests before implementation.
 * [F331](llm-fundamentals/00331-subword-neighborhood/README.md) · Fixed learned addresses transfer. The 18-byte symbol set reached 35.94% top-ten precision among 372 excerpts and 48-byte dictionary geometry gave 45.77%.
 
 * [F329](llm-fundamentals/00329-subword-recall/README.md) · Forecast mass located 87.89% of earlier mentions on eligible repetitions, saving 0.221 bits vs capitalization. Unrelated histories cost 0.023 extra bits.
+
+* [F330](llm-fundamentals/00330-subword-referent/README.md) · Only three of eight symbols transferred broadly. Removing 304 reduced instrument retrieval from 26.21% to 17.74%.

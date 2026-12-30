@@ -2329,7 +2329,7 @@ Knowing the relevant position raised count accuracy to 65.89%.
 
 [F328] added 32 fresh words from eight groups. Each query competes with 372 opposite-position passages after removing exact-word matches. Word co-occurrence alone gave 28.28% related in the nearest ten against 9.68% at chance and 17.08% after noun replacement. The original eight-choice task gave 27.21% against 18.75% for rotating partners. Keep the neutral and count references for learned keys.
 
-[F330] will test whether one symbol follows new group members and whether deleting that symbol harms matching.
+[F330] froze one symbol per group on familiar words and tested four new ones per group. Correct classification reached 26.15% in natural excerpts and 20.57% with equal contexts, versus 12.50% by chance. Only three groups met transfer criteria. Deleting the eight IDs hurt matching by 1.92 points more than matched deletion. Removing 304 lowered instrument retrieval by 8.47 points, but that ID also responded to unrelated words.
 
 [F331] confirmed [F326] on 32 new words. Literal 18-byte intersection found 35.27% among eight vs 27.21% for counts. Among 372 choices, precision in the nearest ten was 35.94%, versus 45.77% for [F312] dictionary geometry and 19.82% for dictionary ID matches alone. Averaging contexts revealed several clean groups but toys and plants were weak. Aggregation uses known word identities.
 

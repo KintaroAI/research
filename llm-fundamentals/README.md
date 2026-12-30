@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-30)** · 333 experiments listed. [F00329](00329-subword-recall/README.md). Frozen forecast mass found 675 of 768 unique repetitions in one story. Unnecessary reads still hurt on unrelated histories.
+**State (2026-12-30)** · 333 experiments listed. [F00330](00330-subword-referent/README.md). Single symbols followed new words in three of eight groups, below four required. Removing symbol 304 cut instrument matching by 8.47 points.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -504,7 +504,7 @@ pip install torch numpy
 | [00327-subword-sibling](./00327-subword-sibling/) | Planned | Can a predictive objective improve eight-way related-word retrieval while preserving at least 85% exact 64-ID passages? |
 | [00328-subword-fresh](./00328-subword-fresh/) | Positive | With 32 fresh nouns, counts found 27.21% in eight choices and 28.28% related in the nearest ten among 372, excluding same words. |
 | [00329-subword-recall](./00329-subword-recall/) | Positive | Forecast mass located 87.89% of earlier mentions on eligible repetitions, saving 0.221 bits vs capitalization. Unrelated histories cost 0.023 extra bits. |
-| [00330-subword-referent](./00330-subword-referent/) | Planned | Do individual F326 symbols follow new words in the same groups and matter for retrieval? |
+| [00330-subword-referent](./00330-subword-referent/) | Negative | Only three of eight symbols transferred broadly. Removing 304 reduced instrument retrieval from 26.21% to 17.74%. |
 | [00331-subword-neighborhood](./00331-subword-neighborhood/) | Positive | Fixed learned addresses transfer. The 18-byte symbol set reached 35.94% top-ten precision among 372 excerpts and 48-byte dictionary geometry gave 45.77%. |
 | [00332-subword-align](./00332-subword-align/) | Planned | Can direct contrastive alignment help a copying tree organize two galleries of related words while retaining whole passages? |
 

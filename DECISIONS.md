@@ -2056,3 +2056,8 @@ Both literal overlap and similarity between dictionary entries transferred acros
 
 **30 December 2026.** [F329](llm-fundamentals/00329-subword-recall/README.md)
 Treat the next-token distribution from the suffix as a retrieval query. Keep the guaranteed-repeat test separate from unfiltered stories and price a second reader pass.
+
+## Separate causal use of an ID from a dictionary definition
+
+**30 December 2026.** [F330](llm-fundamentals/00330-subword-referent/README.md)
+An ID can affect retrieval and transfer to new examples while still appearing in unrelated contexts. Use counterfactual insertion and frequency-matched deletion to measure both.

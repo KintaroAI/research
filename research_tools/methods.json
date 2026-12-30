@@ -2380,9 +2380,9 @@
     ],
     "inputs": "Different words in unrelated stories, balanced gallery orientation, exact training exclusions and neutral or moved markers.",
     "outputs": "Cross-word retrieval, collision rates, control gaps, lexical counts and per-family choices.",
-    "evidence": "F290 Next picked the right partner in 60.42% of four-way animal choices. F299 raw adjacency got 49.70%. On eight groups F310 Adjacent reached 26.30% against 12.50% chance. F315 simple counts scored 27.86%. F326 16 learned 9-bit symbols found 29.30% against 10.88% after rotating partners. 25.91% included exact return from another payload. F328 Fresh gallery, 27.21% among eight and 28.28% pooled top-ten precision on 372 choices for co-occurrence. F331 On fresh groups 18-byte sets gave 35.27% among eight and 35.94% pooled precision. Dictionary geometry gave 41.41% and 45.77%.",
+    "evidence": "F290 Next picked the right partner in 60.42% of four-way animal choices. F299 raw adjacency got 49.70%. On eight groups F310 Adjacent reached 26.30% against 12.50% chance. F315 simple counts scored 27.86%. F326 16 learned 9-bit symbols found 29.30% against 10.88% after rotating partners. 25.91% included exact return from another payload. F328 Fresh gallery, 27.21% among eight and 28.28% pooled top-ten precision on 372 choices for co-occurrence. F331 On fresh groups 18-byte sets gave 35.27% among eight and 35.94% pooled precision. Dictionary geometry gave 41.41% and 45.77%. F330 One-ID probes on 32 new words gave 26.15% natural, 20.57% identical context. ID 304 mattered for instrument matching.",
     "limits": "Familiar words can give high accuracy without event understanding. Check exact excerpt overlap as well as document overlap.",
-    "next": "Compare aggregation learned within a tree against an explicit union or mean, then reopen exact text after routing.",
+    "next": "Test distributed probes and whether removing a group of IDs selectively changes retrieval.",
     "related": {
       "testing-who-did-what-to-whom": "Hold vocabulary fixed and change relations.",
       "searching-and-reopening-compact-records": "Count matches between literal IDs separately from distances."
@@ -2401,7 +2401,8 @@
       "F315": "Matching overall rates does not identify how a key works. The feature vector costs 80,000 bytes per snippet.",
       "F326": "Familiar words, one fit, 283 ties. No established win over a count matrix or evidence that the address reconstructs text alone.",
       "F328": "Even neutral phrases gave 17.08% pooled precision. Shared cues and hand-picked groups complicate semantic interpretations.",
-      "F331": "Some groups barely exceeded chance for literal sets. Context and word averages can carry signal even with the noun removed. No evidence of grammatical understanding."
+      "F331": "Some groups barely exceeded chance for literal sets. Context and word averages can carry signal even with the noun removed. No evidence of grammatical understanding.",
+      "F330": "Three of eight groups met the transfer rule. ID 304 also activated on uncle. Single IDs lack stable unique referents."
     },
     "code": [
       "llm-fundamentals/dev/subword_adjacent.py:pair",
@@ -2440,7 +2441,9 @@
       "llm-fundamentals/dev/subword_fresh.py",
       "llm-fundamentals/dev/fresh_gallery.py",
       "llm-fundamentals/dev/subword_neighborhood.py",
-      "llm-fundamentals/dev/neighborhood_probe.py"
+      "llm-fundamentals/dev/neighborhood_probe.py",
+      "llm-fundamentals/dev/subword_referent.py",
+      "llm-fundamentals/dev/referent_probe.py"
     ]
   },
   "testing-who-did-what-to-whom": {
