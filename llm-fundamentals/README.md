@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-30)** · 341 experiments listed. [F00338](00338-subword-tinyindex/README.md). 48-byte parent messages retained 98.76% of the previous recall. Direct signs retained 96.02% at 64 bytes with no parent dictionary.
+**State (2026-12-30)** · 342 experiments listed. [F00338](00338-subword-tinyindex/README.md). 48-byte parent messages retained 98.76% of the previous recall. Direct signs retained 96.02% at 64 bytes with no parent dictionary.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -515,6 +515,7 @@ pip install torch numpy
 | [00338-subword-tinyindex](./00338-subword-tinyindex/) | Positive | At 384 records, 48-byte parent keys retained 98.76% of F336 recall. Direct signs kept 96.02% with 64 bytes. |
 | [00339-subword-indexscale](./00339-subword-indexscale/) | Positive | Grouped search retained 72.34% of ten nearest neighbors with 430 scores for 98,304 records. Original order retained 10.68%. |
 | [00340-subword-fork](./00340-subword-fork/) | Planned | Can two projections preserve retrieval and missing-neighbor prediction in one tree? |
+| [00341-subword-forest](./00341-subword-forest/) | Planned | Can append-only search between merges retain 90% of full Grouped recall within 430 comparisons on 98,304 records? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 

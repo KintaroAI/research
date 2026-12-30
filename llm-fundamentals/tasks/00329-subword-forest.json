@@ -1,0 +1,77 @@
+{
+  "id": "subword-forest",
+  "plan": "llm-fundamentals/tasks/00329-subword-forest.md",
+  "plan_sha256": "cb1b711478cb13cfbf8cc641c3768f31c27ad797e6d6df392947a10320b20bcc",
+  "setup": "Replay 256 batches of 384 frozen F339 packets. Compare immutable joins with background regrouping at nine concurrent runs under one width-16 beam.",
+  "claim": "Can append-only search between merges retain 90% of full Grouped recall within 430 comparisons on 98,304 records?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "archives",
+      "op": "==",
+      "limit": 0,
+      "min_count": 5,
+      "reason": "Bind F286, F328, F331, F338 and F339 with the original packet and lookup dependencies."
+    },
+    {
+      "metric": "errors",
+      "group": "packets",
+      "op": "==",
+      "limit": 0,
+      "min_count": 98304,
+      "reason": "No edit to the candidate stream and no missing query."
+    },
+    {
+      "metric": "errors",
+      "group": "oracle",
+      "op": "==",
+      "limit": 0,
+      "min_count": 768,
+      "reason": "Match exact top tens including ties and the original F339 retrieval methods."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "prefix",
+      "op": "==",
+      "limit": 0,
+      "min_count": 384,
+      "reason": "Rebuild and search the original prefix under source order and grouping."
+    },
+    {
+      "metric": "errors",
+      "group": "schedule",
+      "op": "==",
+      "limit": 0,
+      "min_count": 256,
+      "reason": "Validate every batch and merge boundary, disallow append gaps and omitted leaves."
+    },
+    {
+      "metric": "errors",
+      "group": "delayed",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Verify a correct route to a new run and a deliberately wrong route."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "exhaustive",
+      "op": "==",
+      "limit": 0,
+      "min_count": 768,
+      "reason": "Exhaust a small unequal forest, requiring all positions once only."
+    },
+    {
+      "metric": "errors",
+      "group": "bounds",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3,
+      "reason": "Check counts, stable tie membership and decision thresholds."
+    }
+  ]
+}

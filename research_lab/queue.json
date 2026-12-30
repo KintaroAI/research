@@ -1,5 +1,19 @@
 [
   {
+    "id": "subword-forest",
+    "track": "integration",
+    "title": "Can append-only search between merges retain 90% of full Grouped recall within 430 comparisons on 98,304 records?",
+    "hypothesis": "Test grouped lookup while older runs are sealed and the next large merge has not happened.",
+    "test": "Replay 256 batches of 384 frozen F339 packets. Compare immutable joins with background regrouping at nine concurrent runs under one width-16 beam.",
+    "prerequisite": "Match F339, preserve the packets and recheck old runs after publication.",
+    "stop": "Keep 90 percent of grouped recall over Order and Join within 430 comparisons.",
+    "cost": "One CPU thread, frozen addresses, 120 minutes",
+    "evidence": [
+      "F339",
+      "F338"
+    ]
+  },
+  {
     "id": "subword-fork",
     "track": "integration",
     "title": "Can two projections preserve retrieval and missing-neighbor prediction in one tree?",
