@@ -1,0 +1,85 @@
+{
+  "id": "subword-roleprobe",
+  "plan": "llm-fundamentals/tasks/00285-subword-roleprobe.md",
+  "plan_sha256": "e1dfe5bde6e483acda43c25edd9e63d4801924c29d25a97524ea44a45b9748f9",
+  "setup": "Learn linear and factorized quadratic comparisons on disjoint auxiliary strings and apply them to frozen F285 test keys. Never fit either held actor.",
+  "claim": "Can supervised compatibility between frozen F284 Synopsis keys distinguish handoff roles for actors and objects absent from fitting?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "sources",
+      "op": "==",
+      "limit": 0,
+      "min_count": 6,
+      "reason": "Bind F257, F258, F263, F283, F284 and F285."
+    },
+    {
+      "metric": "errors",
+      "group": "fit",
+      "op": "==",
+      "limit": 0,
+      "min_count": 17920,
+      "reason": "Balanced fit strings, novel nouns, actor pairs and disjoint bytes."
+    },
+    {
+      "metric": "errors",
+      "group": "folds",
+      "op": "==",
+      "limit": 0,
+      "min_count": 8,
+      "reason": "Both test names absent from all fit rows in each primary fold."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "writers",
+      "op": "==",
+      "limit": 0,
+      "min_count": 11,
+      "reason": "Replay the frozen F285 keys."
+    },
+    {
+      "metric": "errors",
+      "group": "isolation",
+      "op": "==",
+      "limit": 0,
+      "min_count": 8,
+      "reason": "Check orientation cancellation, gallery permutations and fit-only transforms."
+    },
+    {
+      "metric": "errors",
+      "group": "shuffle",
+      "op": "==",
+      "limit": 0,
+      "min_count": 8,
+      "reason": "Balanced polarity flips preserving mention order."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "oracle",
+      "op": "==",
+      "limit": 0,
+      "min_count": 1536,
+      "reason": "Perfect, tied, inverted and mention-only decisions."
+    },
+    {
+      "metric": "errors",
+      "group": "artificial",
+      "op": "==",
+      "limit": 0,
+      "min_count": 8,
+      "reason": "Known actor geometry on all eight held pairs."
+    },
+    {
+      "metric": "errors",
+      "group": "decision",
+      "op": "==",
+      "limit": 0,
+      "min_count": 7,
+      "reason": "Role thresholds, sensitivity, both orders and withheld slots."
+    }
+  ]
+}

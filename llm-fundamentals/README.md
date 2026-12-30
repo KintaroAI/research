@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-30)** · 297 experiments listed. [F00286](00286-subword-keyrate/README.md). A 48-byte search address passed at 65.23% hard retrieval versus 67.29% for FP16. Random signs reached 66.94%.
+**State (2026-12-30)** · 298 experiments listed. [F00286](00286-subword-keyrate/README.md). A 48-byte search address passed at 65.23% hard retrieval versus 67.29% for FP16. Random signs reached 66.94%.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -469,6 +469,7 @@ pip install torch numpy
 | [00294-subword-reopen](./00294-subword-reopen/) | Routing pass | Opening the least certain quarter scored 79.60%, beating random at 78.01%. Two halves from the outset reached 92.46% at equal read cost. |
 | [00295-subword-rowrepair](./00295-subword-rowrepair/) | Rollback failed | Restoring the old word table broke 4,348 of the 4,356 correct Mean markers. Restoring only input lengths helped 22 and damaged 68. |
 | [00296-subword-prevention](./00296-subword-prevention/) | Planned | Does one uniform replacement per block prevent at least 80% of primary losses while keeping natural leaves and ordinary 64-ID reading? |
+| [00297-subword-roleprobe](./00297-subword-roleprobe/) | Planned | Can supervised compatibility between frozen F284 Synopsis keys distinguish handoff roles for actors and objects absent from fitting? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 

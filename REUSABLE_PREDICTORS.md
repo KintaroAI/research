@@ -12,6 +12,8 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+[F297](llm-fundamentals/00297-subword-roleprobe/README.md) · Can supervised compatibility between frozen F284 Synopsis keys distinguish handoff roles for actors and objects absent from fitting?
+
 **29–30 December · [Subword tree](SUBWORD_STUDY.md) until 04:50 Chicago.**
 [F286](llm-fundamentals/00286-subword-keyrate/README.md) · Fitted 48-byte addresses retained hard retrieval within five points. The random 48-byte sign control scored 66.94% versus 65.23% fitted.
 

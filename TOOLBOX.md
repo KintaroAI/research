@@ -2280,6 +2280,8 @@ during training is a different intervention.
 
 [F296] will test whether one uniform token per training passage preserves more vocabulary than a locked text table or the original run.
 
+[F297] will test if a trained comparison reveals role direction in the existing F285 keys.
+
 ### Offline attention replay
 
 [F178] **Try new selectors without reloading the model.**
@@ -4344,7 +4346,7 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-30 the toolbox links all **940 numbered reports**. The 395 recent records include replications,
+As of 2026-12-30 the toolbox links all **941 numbered reports**. The 396 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
@@ -4352,7 +4354,7 @@ used open tests and left the closed exam sealed.
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
 | Columns | 121 | [C17]–[C121] | Includes the earlier [C1]–[C16] baselines |
-| LLM fundamentals | 297 | [F22]–[F296] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
+| LLM fundamentals | 298 | [F22]–[F297] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 488 | [V482]–[V489] | Skips 00048 |
 
 A link under *Related* points to a variant, baseline, diagnostic or implementation in the same family. Some earlier
@@ -4815,6 +4817,7 @@ Run `./research check` after editing.
 [F294]: llm-fundamentals/00294-subword-reopen/README.md
 [F295]: llm-fundamentals/00295-subword-rowrepair/README.md
 [F296]: llm-fundamentals/00296-subword-prevention/README.md
+[F297]: llm-fundamentals/00297-subword-roleprobe/README.md
 
 [V1]: visual-motor-agent/00001-pixel-agent-and-babbling/README.md
 [V2]: visual-motor-agent/00002-acting-without-reward/README.md
