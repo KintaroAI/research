@@ -2389,7 +2389,7 @@ Knowing the relevant position raised count accuracy to 65.89%.
 
 [F377] found that the matcher from F375 followed name order on a transfer task. Reversing the relation dropped fixed-position choices from 768/768 to 0/768 with perfect text recovery. F258 reached 25.33% across inverse cases.
 
-[F378] will test paired supervision on artificial roles against new actors and verbs with and without the preposition cue.
+[F378] trained directly on role-preserving pairs. The readout scored 99.71% with new symbols and familiar patterns. On inverse cases with new verbs it scored 33.20% and 19.53% with the preposition fixed.
 
 [F379] will test whether predicting story order from pairs of frozen messages beats estimating story position from each independently.
 

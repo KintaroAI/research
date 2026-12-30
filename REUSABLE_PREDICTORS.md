@@ -12,17 +12,15 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-[F381](llm-fundamentals/00381-subword-traverse/README.md) · Can a 192-byte root find 60% of addresses and retain 70% of exact answer opportunities by following one path?
-
 **30 December · [Tree memory](TREE_MEMORY_STUDY.md) until 12:43 Chicago.**
-[F367](llm-fundamentals/00367-subword-shortbits/README.md) · Four shorter roots beat two longer roots by 5.70 points at 384 bytes and 6.21 at 512. The best matched accuracy was 90.75%. Lossless Huffman needed 291.04 bytes on average.
+[F378](llm-fundamentals/00378-subword-seller/README.md) · An explicitly taught role matcher got 99.71% on new symbols in familiar constructions. Inverse transfers reached 33.20% on new verbs and 19.53% on charged versus paid.
 
-Test whether approximate stored passages help prediction enough to justify the bytes and reader cost.
+Test a limited use of learned categories on new words. Keep the verb reversal as a counterexample to general role understanding.
 
 Open work in `/tmp/tree2-1230`
 
 [F366](llm-fundamentals/00366-subword-distance/README.md) · [F373](llm-fundamentals/00373-subword-scales/README.md) · [F374](llm-fundamentals/00374-subword-usefulbits/README.md)
-[F378](llm-fundamentals/00378-subword-seller/README.md) · [F379](llm-fundamentals/00379-subword-arrange/README.md) · [F380](llm-fundamentals/00380-subword-accept/README.md)
+[F379](llm-fundamentals/00379-subword-arrange/README.md) · [F380](llm-fundamentals/00380-subword-accept/README.md) · [F381](llm-fundamentals/00381-subword-traverse/README.md)
 
 Keep the closed exam sealed. Count positions and bits separately.
 
