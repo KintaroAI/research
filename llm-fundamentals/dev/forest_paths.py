@@ -93,7 +93,7 @@ def metrics(bank,a,l,hints,arm):
     result = dict(zip(names,stats.sum(0).tolist()))
     result.update(any_head=int(whole.any(1).sum()),all_heads=int(whole.all(1).sum()),
                   heads=n*h,queries=n)
-    return result,splits
+    return result,splits,whole.cpu().numpy()
 
 
 def reduce_scores(z,labels,batch,count,verify):
@@ -110,18 +110,26 @@ def reduce_scores(z,labels,batch,count,verify):
 
 def evaluate(model,rows,ids,verify=False,check=None):
     values = defaultdict(list)
+    coverage = defaultdict(list)
     costs = {arm:defaultdict(int) for arm in ARMS}
     for i in range(0,len(rows),2):
         few = rows[i:i+2]
         tokens = ids[i:i+2].flatten(0,2).long().cuda()
-        batch,positions,hints,_ = requests(few)
+        batch,positions,hints,owner = requests(few)
         label = tokens[batch,np.asarray(positions)+1]
         bank,x,z = setup_bank(model,tokens,batch,positions)
         for arm,logits,y,a,l in per_query(model,x,bank,hints):
             raw = reduce_scores(logits,label,batch,len(few),verify)
             assert np.isfinite(raw).all()
             values[arm].append(raw)
-            stats,splits = metrics(bank,a,l,hints,arm)
+            stats,splits,whole = metrics(bank,a,l,hints,arm)
+            for j in range(len(few)):
+                # Each head's discoveries at the query immediately before the
+                # spelling, and any time over the four candidate sequences.
+                hit = whole[np.array(owner)==j].reshape(4,-1,bank.h)
+                coverage[arm].append(dict(first=hit[:,0].sum(0).tolist(),
+                                          ever=hit.any(1).sum(0).tolist(),
+                                          complete=int(hit.any(2).all(1).sum())))
             if arm=='Key32':
                 matched = splits
             if arm=='Shift':
@@ -138,6 +146,8 @@ def evaluate(model,rows,ids,verify=False,check=None):
                     check['layout'].extend([0]*4)
                     check['row'].append(float(abs(y[j].cpu().numpy()-out).max()))
         del bank,x,z,y,a,l
+    for arm in ARMS:
+        costs[arm]['stories'] = coverage[arm]
     return {a:np.concatenate(values[a]) for a in ARMS},costs
 
 
@@ -185,6 +195,17 @@ def analyze(rows,raw,costs,seed=236):
         r = results[a] = dict(shift.describe(x,rows),vs=vs,scores=x.tolist())
         if a in costs:
             r['cost'] = dict(costs[a])
+    exposed = np.array([r['complete']==4 for r in costs['Base']['stories']])
+    for a,x in raw.items():
+        wins = window.src.pairs(x)
+        results[a]['base_pooled'] = dict(count=int(sum(~exposed)),both=int(wins[~exposed].sum()))
+        if a in costs:
+            early = np.array([r['first'] for r in costs[a]['stories']])
+            ever = np.array([r['ever'] for r in costs[a]['stories']])
+            results[a]['base_pooled'].update(
+                early=early[~exposed].sum(0).tolist(),ever=ever[~exposed].sum(0).tolist(),
+                found_early=int((early[~exposed].sum(1)>0).sum()),
+                found_ever=int((ever[~exposed].sum(1)>0).sum()))
     r = results['Key32']
     passed = (all(r['vs'][b]['gain']>=.05 and r['vs'][b]['ci'][0]>0 for b in ('Base','Shift'))
               and r['correct_bits']<results['Base']['correct_bits'])
