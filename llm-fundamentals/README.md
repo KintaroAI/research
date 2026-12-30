@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-30)** · 321 experiments listed. [F00315](00315-subword-countwords/README.md). Word counts scored 27.86% versus 26.30% for Adjacent, a paired gap of +1.56 points [−3.52, 6.90].
+**State (2026-12-30)** · 322 experiments listed. [F00315](00315-subword-countwords/README.md). Word counts scored 27.86% versus 26.30% for Adjacent, a paired gap of +1.56 points [−3.52, 6.90].
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -493,6 +493,7 @@ pip install torch numpy
 | [00318-subword-align](./00318-subword-align/) | Planned | Can a linear map from 16,384 unrelated paired packets transfer noun edits into Uniform within five points of its own edits? |
 | [00319-subword-tight](./00319-subword-tight/) | Planned | Can the F314 Eight start carry the F291 learned 96-byte root above 90% with a paired gain? |
 | [00320-subword-tworeaders](./00320-subword-tworeaders/) | Planned | Does a quarter-weight old leaf loss retain 95% of old markers without losing the benefit of F314 Eight? |
+| [00321-subword-repeat](./00321-subword-repeat/) | Planned | Does eight-symbol practice add 20 points of exact passage recovery on a second seed and different open offsets? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 

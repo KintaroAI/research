@@ -1,5 +1,21 @@
 [
   {
+    "id": "subword-repeat",
+    "track": "integration",
+    "title": "Does eight-symbol practice add 20 points of exact passage recovery on a second seed and different open offsets?",
+    "hypothesis": "Repeat the largest copying gain with a second training order, initialization and report offsets.",
+    "test": "Start paired trees from F259 on a new schedule. Compare zero and eight substitutions and the original checkpoints at 2,048 offset blocks.",
+    "prerequisite": "Require F259, F263 and F314 archives and exact same-card choices.",
+    "stop": "Stop for control, prior replay or schedule disagreements.",
+    "cost": "Two fresh paired 30k fits on one 4090.",
+    "evidence": [
+      "F257",
+      "F259",
+      "F263",
+      "F314"
+    ]
+  },
+  {
     "id": "subword-tworeaders",
     "track": "integration",
     "title": "Does a quarter-weight old leaf loss retain 95% of old markers without losing the benefit of F314 Eight?",

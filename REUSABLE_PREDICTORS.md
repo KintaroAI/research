@@ -12,6 +12,8 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+[F321](llm-fundamentals/00321-subword-repeat/README.md) · Does eight-symbol practice add 20 points of exact passage recovery on a second seed and different open offsets?
+
 **29–30 December · [Subword tree](SUBWORD_STUDY.md) until 04:50 Chicago.**
 [F315](llm-fundamentals/00315-subword-countwords/README.md) · Co-occurrence counts got 27.86% vs 26.30% for Adjacent. Supplying the relevant word position lifted the count score to 65.89%.
 
