@@ -1,0 +1,55 @@
+<style>
+#stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:.8rem}
+#stats .block{padding:.9rem 1.1rem}
+#stats small{display:block}
+#slider{max-width:16rem;width:38vw}
+.track{height:11px;background:#e6ebe8;border-radius:5px;overflow:hidden;min-width:54px}
+.track div{height:100%;background:var(--green)}
+.track.order div{background:#617896}
+.selected{background:var(--soft)}
+th:nth-child(3),th:nth-child(5){width:25%}
+td button{min-width:3rem;padding:.05em .4em}
+#results>div{display:grid;grid-template-columns:4.2rem 1fr;align-items:baseline;border-top:1px solid var(--line);padding:.4rem 0}
+#results small{font-variant-numeric:tabular-nums}
+#results p{margin:0;overflow-wrap:anywhere}
+#results p span{display:inline-block;margin-right:.5rem}
+#case{margin:0}
+</style>
+<p class="lead">Search for passages with similar 48-byte addresses. A full scan compares every
+passage. The tree uses a small set of promising branches to choose which passages to read.</p>
+<div class="controls">
+<label>Stored passages <select id="size"></select></label>
+<label>Branches kept per level <input id="slider" type="range" min="0" max="5" step="1" value="3"><b id="beam"></b></label>
+</div>
+<div id="stats" aria-live="polite">
+<div class="block"><small>Comparisons per query</small><span class="big" id="work"></span><small id="split"></small></div>
+<div class="block"><small>Nearest ten found · grouped</small><span class="big" id="kept"></span><small id="range"></small></div>
+<div class="block"><small>Index storage</small><span class="big" id="bytes"></span><small id="inside"></small></div>
+</div>
+<h2>Same budget, different grouping</h2>
+<p>Keep text in reading order or group similar addresses before building the tree.
+The bars show how much of a full search’s top ten we recovered on average, across 768 queries.
+Choose a width to change the examples below.</p>
+<div class="scroll"><table><thead><tr><th>Width</th><th>Comparisons</th><th colspan="2">Grouped</th><th colspan="2">Reading order</th></tr></thead><tbody id="comparison"></tbody></table></div>
+<p class="sub" id="random"></p>
+<h2>Read what the tree found</h2>
+<div class="controls">
+<label>Query <select id="query"></select></label>
+<label>Grouping <select id="group"><option value="Grouped">By similarity</option><option value="Order">Reading order</option></select></label>
+</div>
+<div class="block">
+<blockquote id="input"></blockquote>
+<p id="case"></p>
+<div id="results"></div>
+</div>
+<p class="sub">First eight queries in their original order. Each row shows cosine similarity
+and a returned 16-subword passage. A green mark means the passage also belongs to the
+full top ten. Ties divide credit, with up to ten examples shown. The fixed cuts can start
+or end mid-word. The search can return a passage using the same noun.</p>
+<h2>Where the costs go</h2>
+<p>The tree scores two children under each retained branch. Each terminal group holds three
+passages. The stored index counts 1,024 bytes per internal message, 48 bytes per passage
+address and 4 bytes per location. It excludes the original text, shared dictionary,
+model weights and temporary work. The comparison count excludes construction.</p>
+<p>Getting the same results as a full scan is only a test of the search.
+Whether the reader can use those results to predict the next word is a separate question.</p>

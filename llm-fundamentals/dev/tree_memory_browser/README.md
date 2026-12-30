@@ -37,3 +37,15 @@ TREE_DATA="$D" ../venv/bin/python -B test_deep_guide.py
 ../venv/bin/python -B deep_guide.py --data "$D" -o "$P/deep.html"
 NODE_PATH="$HOME/node_modules" node qa-deep.js "$P/deep.html"
 ```
+
+## Varying the search budget
+
+Use F257, F328 and F339. The builder checks the raw paths against
+the study counts and recalculates recall for every condition. Run the
+overview generator after building all pages.
+
+```sh
+../venv/bin/python -B search.py "$D" "$P/search.html"
+NODE_PATH="$HOME/node_modules" node qa-search.js "$P/search.html"
+../venv/bin/python -B overview.py "$P"
+```
