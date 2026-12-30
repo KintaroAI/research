@@ -75,7 +75,8 @@ def pilot(lm, paths):
     pilot = dict(recent=float(recent.mean()))
     for gap in panel.GAPS:
         earlier = active[:, 32-gap:160-gap]
-        context = np.column_stack((earlier, q))
+        context = panel.known_context(active, gap)
+        eq(context, np.column_stack((earlier, q)))
         true = story(lm, context, target)['cost']
         wrong = story(lm, np.column_stack((np.roll(earlier, 1, axis=0), q)), target)['cost']
         assert min(wrong.mean(), recent.mean()) - true.mean() >= .02
@@ -96,6 +97,7 @@ def qualify(paths, cfg, models, data):
     from test_subword_neighbor import TestCase
     lm, model = models
     tests = TestCase()
+    tests.test_hidden_gap()
     tests.test_conflicts()
     tests.test_gates()
     tests.test_rates()
@@ -153,7 +155,9 @@ def forecast(models, plan, active, fill, gap, b, threshold, rule, save, t):
     # Only after committing all routes may we reveal labels and continuation.
     y = panel.visibility(plan)[0].reshape(2, panel.N)[b]
     target = active[plan['query'][b], 256:]
-    supplied = active[plan['query'][b], 32-gap:256]
+    supplied = panel.known_context(active[plan['query'][b]], gap)
+    kept = y >= 0
+    eq(supplied[kept], material(x, q[kept], y[kept]))
     located = clock('located', t, story, lm, supplied, target)['cost']
     recent = clock('recent', common, story, lm, q, target)['cost']
     reads = dict(located=located, recent=recent)

@@ -5,11 +5,22 @@ import numpy as np
 
 import timecheck_index as search
 import timecheck_probe as score
+import timecheck_panel as panel
 
 eq = np.testing.assert_array_equal
 
 
 class TestCase(unittest.TestCase):
+    def test_hidden_gap(self):
+        active = np.arange(288)[None]
+        for gap in (0, 32):
+            changed = active.copy()
+            changed[:, 160-gap:160] = -1
+            changed[:, 256:] = -2
+            expected = np.r_[np.arange(32-gap, 160-gap), np.arange(160, 256)]
+            eq(panel.known_context(active, gap)[0], expected)
+            eq(panel.known_context(changed, gap)[0], expected)
+
     def test_conflicts(self):
         # All key coordinates have unit length. Record 100 is an excellent
         # direct match but inaccessible to Back. Record 3 has a good predecessor.

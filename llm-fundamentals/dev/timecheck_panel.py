@@ -78,3 +78,12 @@ def visibility(plan):
         eq(k[ix], np.arange(N))
         indices.append(ix)
     return label, *indices
+
+
+def known_context(active, gap):
+    """Give the oracle the right address while keeping the interruption hidden."""
+    assert gap in GAPS
+    earlier = active[:, 32-gap:160-gap]
+    context = np.column_stack((earlier, active[:, 160:256]))
+    assert context.shape == (len(active), 224)
+    return context
