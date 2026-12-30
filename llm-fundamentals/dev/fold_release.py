@@ -6,6 +6,7 @@ Use fold_guide.py alone for a single HTML page or for incomplete studies.
 from argparse import ArgumentParser
 from hashlib import sha256
 from io import BytesIO
+import json
 from pathlib import Path
 from subprocess import check_output
 from tempfile import TemporaryDirectory
@@ -27,6 +28,11 @@ To check all files on Linux, run this in the extracted directory
 To regenerate the page from the saved measurements with Python 3.10 or newer
     python3 llm-fundamentals/dev/fold_guide.py --data . -o {NAME}/rebuilt.html
 
+To recount both headline results with NumPy and Make, from this directory
+    make -C llm-fundamentals/00248-path-deploy audit DATA="$PWD/llm-fundamentals" PYTHON=python3
+    make -C llm-fundamentals/00256-path-detail audit DATA="$PWD/llm-fundamentals" PYTHON=python3
+
+These CPU checks use saved scores and the original timing records.
 The original corpus, model checkpoints, runtime environment and full Git
 history are separate. See the individual Makefiles to rerun model inference.
 The included source manifests record files as they appeared at each tag.
@@ -82,6 +88,11 @@ def collect(root):
         evidence = {manifest, remote, record['file'], folder/'setup.json'}
         if record['file'].name=='verified.json':
             evidence.add(folder/'scores.json')
+        if n==248:
+            control = folder/'dense.json'
+            expected = json.loads((folder/'setup.json').read_bytes())['dense']
+            guide.require(guide.digest(control)==expected, 'F248 Dense control hash mismatch')
+            evidence.add(control)
         for key in ('trace','pilots'):
             if key in record:
                 evidence.add(record[key])

@@ -284,6 +284,8 @@ from the repository root.
 The ZIP includes its own rebuild command in `OPEN.txt`. Extracting it,
 checking `SHA256SUMS` and rebuilding the guide using only the included
 measurements and Python standard library reproduced the HTML exactly.
+The same instructions include independent CPU recounts of F248 and F256
+using NumPy and Make. Both passed with the files from the ZIP alone.
 The corpus, environment and training checkpoints stay outside the ZIP.
 
 ### Recheck model scores from a tag
