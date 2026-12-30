@@ -1,82 +1,71 @@
-"""CPU checks for F343 fixed budgets, contiguous grouping, byte packing and counts."""
+from itertools import permutations
 import unittest
 
 import numpy as np
-import torch
 
-import audit343
-from audit266 import pack_reference,unpack_reference
-import subword_breadth as study
+import breadth_probe as probe
 
 
-class BreadthTests(unittest.TestCase):
-    def test_layouts(self):
-        for n,total in ((256,5),(512,9)):
-            expected = set(audit343.definitions(n))
-            layouts = study.layouts(n)
-            actual = {(study.key(n,w,b),w,b,n//w*64*b) for w,b in layouts}
-            self.assertEqual(actual,expected)
-            self.assertEqual(len(actual),total)
-            self.assertEqual(layouts[0],(256,16))
-            self.assertEqual({y[-1] for y in actual},{1024} if n==256 else {1024,2048})
+def fixture():
+    markers = np.arange(32).reshape(8,4)
+    pos = np.full(probe.SHAPE,4)
+    pos[::2,1] = pos[1::2,0] = 11
+    ids = np.full((*probe.SHAPE,16),50,dtype='<u2')
+    schedule = np.repeat(np.array(list(permutations(range(4),2))),4,axis=0)
+    np.put_along_axis(ids,pos[...,None],(4*np.arange(8)+schedule[:,:,None])[...,None],3)
+    return dict(ids=ids,markers=markers,pos=pos,neutral=np.array(49))
 
-    def test_interleave(self):
-        for width in (16,32,64,128,256):
-            m = 256//width
-            values = np.arange(3*2*m*1024,dtype='i4').reshape(3,2,m,1024)
-            first,following = [values[:,j].reshape(-1,1024) for j in (0,1)]
-            np.testing.assert_array_equal(study.join(first,None,width),first)
-            np.testing.assert_array_equal(study.join(first,following,width),values.reshape(-1,1024))
 
-    def test_bins(self):
-        x = np.random.default_rng(44).normal(scale=1/16,size=(512,2,256)).astype('<f2')
-        x[0] = 0
-        for bits in (8,4,2,1):
-            wire = study.pack(torch.from_numpy(x).float(),bits)
-            np.testing.assert_array_equal(wire,pack_reference(x,bits))
-            decoded = study.unpack(wire,bits,'cpu').numpy()
-            np.testing.assert_allclose(decoded,unpack_reference(wire,bits),rtol=.00051,atol=1e-7)
+def controls():
+    data = fixture()
+    x = probe.edit(data)
+    c = np.take_along_axis(x,data['pos'][None,...,None],4)[...,0]//4
+    c[1] = 0
+    sim = probe.cross(np.eye(8)[c],np.zeros(8))
+    scores = probe.performance(sim,source=x[0],decoded=x[0],pos=data['pos'])
+    for k in ('intact','rotated','fixed','joint','marker_return'):
+        assert scores[k]['estimate']==1
+    assert scores['neutral']['estimate']==.125
+    assert probe.performance(sim[...,::-1])['intact']['estimate']==0
+    assert probe.performance(sim*0)['intact']['estimate']==.125
 
-    def test_scores(self):
-        rng = np.random.default_rng(336)
-        ids = rng.integers(0,200,size=(512,256),dtype='<u2')
-        top = np.arange(100)
-        got = ids.copy()
-        got[19,127:130]+=1
-        cost = rng.random(ids.shape)
-        donor = np.roll(got,256,axis=0)
-        wire = rng.integers(0,256,size=(512,1024),dtype='u1')
-        item = study.measure(ids,top,128,8,got,cost,donor,wire)
-        self.assertEqual((item['whole'],item['exact'],item['slots']),(511,1022,4))
-        record = dict(wire=wire,pred=got,donor=donor,loss=cost)
-        check = lambda:audit343.recount(record,item,ids,top,wire,256,128,8,1024)
-        self.assertEqual(check().sum(),3)
-        item['exact']+=1
+
+class Breadth(unittest.TestCase):
+    def test_choices(self):
+        controls()
+
+    def test_family_shift(self):
+        data = fixture()
+        data['ids'][:,1] = np.roll(data['ids'][:,1],1,axis=1)
         with self.assertRaises(AssertionError):
-            check()
+            probe.edit(data)
 
-    def test_interval(self):
-        a = np.ones((64,256),dtype=bool)
-        b = a.copy()
-        a[:4,:16] = False
-        change = study.paired(a,b)
-        self.assertEqual(change['estimate'],-1/256)
-        audit343.interval((~b).sum(1),(~a).sum(1),256,change)
-        with self.assertRaises(AssertionError):
-            audit343.interval((~a).sum(1),(~b).sum(1),256,change)
+    def test_donor(self):
+        x = fixture()
+        sim = np.tile(np.eye(8),(9,48,2,1,1))
+        s = probe.performance(sim,None,x['ids'],np.roll(x['ids'],1,axis=2),x['pos'])
+        self.assertEqual(s['intact']['estimate'],1.)
+        self.assertEqual(s['marker_return']['estimate'],0.)
+        self.assertEqual(s['joint']['estimate'],0.)
 
-    def test_gate(self):
-        a = dict(acc=.9,shuffle=.5)
-        pair = dict(estimate=.10,ci95=[.01,.2])
-        check = lambda:study.criteria(a,pair,.95)['decision']
-        self.assertEqual(check(),'success')
-        for d,k,v in ((a,'acc',.899),(a,'shuffle',.61),(pair,'estimate',.099),(pair,'ci95',[0.,.2])):
-            prior = d[k]
-            d[k] = v
-            self.assertEqual(check(),'negative')
-            d[k] = prior
-        self.assertEqual(study.criteria(a,pair,.96)['decision'],'negative')
-        self.assertEqual(study.criteria(a,pair)['decision'],'success')
+    def test_lexical(self):
+        x = fixture()
+        pieces = [(' term'+str(i)).encode() for i in range(51)]
+        scores = probe.lexical(probe.edit(x),pieces,np.ones(51),x['pos'])
+        self.assertEqual(scores['Trigram'].shape,(9,48,2,8,8))
+        self.assertEqual(probe.performance(scores['Frequency'])['intact']['estimate'],.125)
+
+    def test_differences(self):
+        x = np.tile(np.eye(8),(9,48,2,1,1))
+        x[1] = 0
+        ids = fixture()
+        vectors = np.arange(9*768).reshape(9,48,2,8,1)
+        correct = probe.performance(x,vectors,ids['ids'],ids['ids'],ids['pos'])
+        chance = probe.performance(x*0)
+        a = dict(Adjacent=correct,Protected=correct,Rotate=chance,Mean=chance,Trigram=chance)
+        self.assertEqual(probe.decide(a)[1],dict(Adjacent=True,Protected=True,combined=False))
+        correct['variance'] = 0
+        self.assertFalse(probe.decide(a)[1]['Adjacent'])
 
 
 if __name__=='__main__':
