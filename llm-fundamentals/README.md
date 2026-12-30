@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-30)** · 424 experiments listed. [F00421](00421-subword-timeread/README.md). Among 384 older paired names, following chronological neighbors after similarity search won 71 against 5 with unrelated context. A second time tree reached 74 with no clear gain.
+**State (2026-12-30)** · 425 experiments listed. [F00421](00421-subword-timeread/README.md). Among 384 older paired names, following chronological neighbors after similarity search won 71 against 5 with unrelated context. A second time tree reached 74 with no clear gain.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -598,6 +598,7 @@ pip install torch numpy
 | [00421-subword-timeread](./00421-subword-timeread/) | Dual missed. Predecessor replication passed | On F407 and F413, Grouped Walk won 71/384 older pairs. The time index added three wins net and missed its twelve-win target. Replacing predecessors with unrelated context cost 66 wins. |
 | [00422-subword-openquota](./00422-subword-openquota/) | Negative | Four refreshed candidates per date reached 1,989 original hits against 3,688 with a full rebuild. Even picking perfectly could reach only 2,630. Reopening 128 cost a full rebuild every eight queries. |
 | [00423-recsa-kernel](./00423-recsa-kernel/) | Planned | Can a fused recursive walk double 1K reference throughput with at most five changed name outcomes, and when does it beat Dense? |
+| [00424-subword-anchor](./00424-subword-anchor/) | Planned | Giving a learned tree the final literal lets it rival averaging the reader’s embeddings. |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 

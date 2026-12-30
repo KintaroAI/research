@@ -1,5 +1,22 @@
 [
   {
+    "id": "subword-anchor",
+    "track": "integration",
+    "title": "Giving a learned tree the final literal lets it rival averaging the reader’s embeddings.",
+    "hypothesis": "Isolate the embedding table and the last literal ID across two-position messages.",
+    "test": "Separate the last literal from the earlier summary and compare the writer and reader embedding tables.",
+    "prerequisite": "Reproduce F418 Pool, its control counts and both overlapping leaf readouts.",
+    "stop": "Save .02 bits against Split, Last and ending exchanges. Rival Pool within .02 bits.",
+    "cost": "Ten matched adapters on an RTX 4090.",
+    "evidence": [
+      "F418",
+      "F388",
+      "F354",
+      "F327",
+      "F258"
+    ]
+  },
+  {
     "id": "recsa-kernel",
     "track": "integration",
     "title": "Can a fused recursive walk double 1K reference throughput with at most five changed name outcomes, and when does it beat Dense?",

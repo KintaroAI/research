@@ -1,0 +1,117 @@
+{
+  "id": "subword-anchor",
+  "plan": "llm-fundamentals/tasks/00412-subword-anchor.md",
+  "plan_sha256": "9aff1bfa4b59315199be99d06a16d83b941f77250b8e972a3cb522166075b582",
+  "setup": "Separate the last literal from the earlier summary and compare the writer and reader embedding tables.",
+  "claim": "Giving a learned tree the final literal lets it rival averaging the reader’s embeddings.",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "training",
+      "op": "==",
+      "limit": 0,
+      "min_count": 262144,
+      "reason": "Reuse F379 training windows and four passes."
+    },
+    {
+      "metric": "errors",
+      "group": "stories",
+      "op": "==",
+      "limit": 0,
+      "min_count": 8192,
+      "reason": "Read distinct aligned records in report order."
+    },
+    {
+      "metric": "errors",
+      "group": "exclusive",
+      "op": "==",
+      "limit": 0,
+      "min_count": 1000,
+      "reason": "Test stories with no IDs shared across the join."
+    },
+    {
+      "metric": "errors",
+      "group": "pairs",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4000,
+      "reason": "Compare donors with identical final two IDs."
+    },
+    {
+      "metric": "errors",
+      "group": "endings",
+      "op": "==",
+      "limit": 0,
+      "min_count": 1000,
+      "reason": "Retain enough distinct ending groups for paired analysis."
+    },
+    {
+      "metric": "errors",
+      "group": "absent",
+      "op": "==",
+      "limit": 0,
+      "min_count": 16000,
+      "reason": "Exclude targets seen in either source on the matched exchanges."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "replay",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3,
+      "reason": "Regenerate all F418 Pool arrays."
+    },
+    {
+      "metric": "errors",
+      "group": "decode",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Read the overlapping leaves before averaging."
+    },
+    {
+      "metric": "errors",
+      "group": "fits",
+      "op": "==",
+      "limit": 0,
+      "min_count": 10,
+      "reason": "Match initial states and verify disposable updates."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "positions",
+      "op": "==",
+      "limit": 0,
+      "min_count": 10,
+      "reason": "Isolate the literal, anchor inputs and forecast timing."
+    },
+    {
+      "metric": "errors",
+      "group": "direct",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Match exact frozen embeddings in direct variants."
+    },
+    {
+      "metric": "errors",
+      "group": "scales",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4096,
+      "reason": "Use the same training-only scale calibration."
+    },
+    {
+      "metric": "errors",
+      "group": "rules",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3,
+      "reason": "Detect all outcomes at the declared boundaries."
+    }
+  ]
+}

@@ -2578,6 +2578,8 @@ kept 34.24% but only 567 distinct addresses in 768 excerpts.
 
 ### Reading compressed history for prediction
 
+[F424] will isolate the embedding table and the last literal ID across two-position messages.
+
 [F418] found a forecast-trained tree saved .1673 bits per subword over copying when read by a separate frozen Transformer. With no target ID in the source it saved .1512. A mean of 15 reader embeddings plus the last one separately beat even the strongest tree by .4055.
 
 [Study](SUBWORD_STUDY.md#reading-compressed-history-for-prediction) · Supplying the address or knowing the culprit block can remove the main difficulty. Compare exact recent tokens and the full available source.
@@ -4744,7 +4746,7 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-30 the toolbox links all **1067 numbered reports**. The 522 recent records include replications,
+As of 2026-12-30 the toolbox links all **1068 numbered reports**. The 523 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
@@ -4752,7 +4754,7 @@ used open tests and left the closed exam sealed.
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
 | Columns | 121 | [C17]–[C121] | Includes the earlier [C1]–[C16] baselines |
-| LLM fundamentals | 424 | [F22]–[F423] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
+| LLM fundamentals | 425 | [F22]–[F424] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 488 | [V482]–[V489] | Skips 00048 |
 
 A link under *Related* points to a variant, baseline, diagnostic or implementation in the same family. Some earlier
@@ -5342,6 +5344,7 @@ Run `./research check` after editing.
 [F421]: llm-fundamentals/00421-subword-timeread/README.md
 [F422]: llm-fundamentals/00422-subword-openquota/README.md
 [F423]: llm-fundamentals/00423-recsa-kernel/README.md
+[F424]: llm-fundamentals/00424-subword-anchor/README.md
 
 [V1]: visual-motor-agent/00001-pixel-agent-and-babbling/README.md
 [V2]: visual-motor-agent/00002-acting-without-reward/README.md
