@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-30)** · 277 experiments listed. [F00273](00273-subword-future/README.md). Prediction of the real next eight subwords won 56.92% of four-way choices. Related animal search stayed at 25.59%.
+**State (2026-12-30)** · 278 experiments listed. [F00273](00273-subword-future/README.md). Prediction of the real next eight subwords won 56.92% of four-way choices. Related animal search stayed at 25.59%.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -449,6 +449,7 @@ pip install torch numpy
 | [00274-subword-protected](./00274-subword-protected/) | Planned | Can a fixed leaf codec support useful recursive hard messages without loss of the starting code? |
 | [00275-subword-synopsis](./00275-subword-synopsis/) | Planned | Can we assemble held-out synopsis searches where shared content stems cannot distinguish the matched rival? |
 | [00276-subword-open](./00276-subword-open/) | Planned | Does expanding a 64-ID message improve retrieval against equally overlapping alternatives? |
+| [00277-subword-contrast](./00277-subword-contrast/) | Planned | Does contrast between adjacent spans improve natural word-family search? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 

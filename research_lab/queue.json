@@ -1,5 +1,22 @@
 [
   {
+    "id": "subword-contrast",
+    "track": "integration",
+    "title": "Does contrast between adjacent spans improve natural word-family search?",
+    "hypothesis": "Test symmetric contrast between adjacent frozen messages for transfer to natural search.",
+    "test": "Train one shared projection per arm by symmetric contrast between adjacent frozen F259 messages. Keep F273's pairs and rotated control. Compare unchanged Raw and F273 MSE.",
+    "prerequisite": "F273 replay and F269 probes, known contrast scores and fresh optimizer.",
+    "stop": "Stop for failed preflight, nonfinite values or >30 minutes per command.",
+    "cost": "Two 16,384-step projections with the F273 encoder on the 3090.",
+    "evidence": [
+      "F259",
+      "F260",
+      "F267",
+      "F269",
+      "F273"
+    ]
+  },
+  {
     "id": "subword-open",
     "track": "integration",
     "title": "Does expanding a 64-ID message improve retrieval against equally overlapping alternatives?",

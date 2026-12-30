@@ -1,0 +1,101 @@
+{
+  "id": "subword-contrast",
+  "plan": "llm-fundamentals/tasks/00265-subword-contrast.md",
+  "plan_sha256": "481d20608b72ff972dc89d7cf278e28aa52155c123a0991f5f95477ce5d1421c",
+  "setup": "Train one shared projection per arm by symmetric contrast between adjacent frozen F259 messages. Keep F273's pairs and rotated control. Compare unchanged Raw and F273 MSE.",
+  "claim": "Does contrast between adjacent spans improve natural word-family search?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "train",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4194304,
+      "reason": "Same disjoint locations, IDs and batch order as F273."
+    },
+    {
+      "metric": "errors",
+      "group": "held",
+      "op": "==",
+      "limit": 0,
+      "min_count": 9216,
+      "reason": "Same validation and report starts and messages."
+    },
+    {
+      "metric": "errors",
+      "group": "bound",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3,
+      "reason": "Match F260, F267 replay and F269 Vector archives."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "references",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Reproduce Raw and F273 MSE search and temporal scores."
+    },
+    {
+      "metric": "errors",
+      "group": "oracle",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3,
+      "reason": "Perfect, tied and wrong four-way cosine choices."
+    },
+    {
+      "metric": "errors",
+      "group": "shift",
+      "op": "==",
+      "limit": 0,
+      "min_count": 256,
+      "reason": "Cyclic correspondence within each training batch."
+    },
+    {
+      "metric": "errors",
+      "group": "source",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Erasing the future cannot change the current key."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "contrast",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3,
+      "reason": "Analytic identity, rotated and constant loss."
+    },
+    {
+      "metric": "errors",
+      "group": "gradients",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Both projected sides receive a gradient."
+    },
+    {
+      "metric": "errors",
+      "group": "wire",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Frozen and projected FP16 wire integrity."
+    },
+    {
+      "metric": "errors",
+      "group": "updates",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Fresh moments and zero and positive rates in each arm."
+    }
+  ]
+}

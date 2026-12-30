@@ -12,6 +12,8 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+[F277](llm-fundamentals/00277-subword-contrast/README.md) · Does contrast between adjacent spans improve natural word-family search?
+
 **29–30 December · [Subword tree](SUBWORD_STUDY.md) until 04:50 Chicago.**
 [F273](llm-fundamentals/00273-subword-future/README.md) · Future found 4,663 of 8,192 true successors among four choices. Natural animal search tied Raw at 25.59%. Shift nearly collapsed despite 8,113 unique keys.
 

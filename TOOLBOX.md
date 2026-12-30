@@ -2181,6 +2181,8 @@ distinct keys but only 0.0000066 centered variance.
 
 [F276] will test cross-level retrieval by expanding a root to the depth of the query and comparing the best child.
 
+[F277] will test symmetric contrast between adjacent frozen messages for transfer to natural search.
+
 ### Offline attention replay
 
 [F178] **Try new selectors without reloading the model.**
@@ -4245,7 +4247,7 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-30 the toolbox links all **920 numbered reports**. The 375 recent records include replications,
+As of 2026-12-30 the toolbox links all **921 numbered reports**. The 376 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
@@ -4253,7 +4255,7 @@ used open tests and left the closed exam sealed.
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
 | Columns | 121 | [C17]–[C121] | Includes the earlier [C1]–[C16] baselines |
-| LLM fundamentals | 277 | [F22]–[F276] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
+| LLM fundamentals | 278 | [F22]–[F277] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 488 | [V482]–[V489] | Skips 00048 |
 
 A link under *Related* points to a variant, baseline, diagnostic or implementation in the same family. Some earlier
@@ -4696,6 +4698,7 @@ Run `./research check` after editing.
 [F274]: llm-fundamentals/00274-subword-protected/README.md
 [F275]: llm-fundamentals/00275-subword-synopsis/README.md
 [F276]: llm-fundamentals/00276-subword-open/README.md
+[F277]: llm-fundamentals/00277-subword-contrast/README.md
 
 [V1]: visual-motor-agent/00001-pixel-agent-and-babbling/README.md
 [V2]: visual-motor-agent/00002-acting-without-reward/README.md
