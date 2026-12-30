@@ -12,17 +12,15 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-[F401](llm-fundamentals/00401-subword-weightupdate/README.md) · Does updating the two prediction weights beat a fixed mixture on both banks at every gap?
-
 **30 December · [Tree memory](TREE_MEMORY_STUDY.md) until 12:43 Chicago.**
-[F395](llm-fundamentals/00395-subword-streammix/README.md) · With 96 subwords missing, mixing the two views raised savings from .01353 to .02041 bits per subword. The tree beat matched literal retrieval at gaps 32 and 96. Its advantage at zero was uncertain.
+[F397](llm-fundamentals/00397-subword-unitread/README.md) · Normalizing hidden-only predictions left 101 complete answers, down from 102. Undoing a synthetic stretch recovered 1,800 answers. Length mattered but could not explain the failure.
 
-Separate changing the weights from keeping both views, and check whether temporal neighbors help follow specific name edits.
+Compare recursive depths at matched storage. Check name edits and earlier message retention.
 
 Open work in `/tmp/tree2-1230`
 
-[F394](llm-fundamentals/00394-subword-gaptransfer/README.md) · [F396](llm-fundamentals/00396-subword-stableforecast/README.md) · [F397](llm-fundamentals/00397-subword-unitread/README.md)
-[F398](llm-fundamentals/00398-subword-twinroots/README.md) · [F400](llm-fundamentals/00400-subword-backtrack/README.md)
+[F394](llm-fundamentals/00394-subword-gaptransfer/README.md) · [F396](llm-fundamentals/00396-subword-stableforecast/README.md) · [F398](llm-fundamentals/00398-subword-twinroots/README.md)
+[F400](llm-fundamentals/00400-subword-backtrack/README.md) · [F401](llm-fundamentals/00401-subword-weightupdate/README.md)
 
 Keep the closed exam sealed. Count positions and bits separately.
 

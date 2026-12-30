@@ -2623,7 +2623,7 @@ per target than the selected two read via Eight.
 
 [F395] found that keeping both predictions helped across all three gaps. A 96-subword gap raised the extra gain over hard decisions to .00688 bits per subword.
 
-[F397] will check whether restoring unit length explains half the latent-only penalty.
+[F397] found that restoring unit length failed to rescue the hidden-only predictor. The decoder responded strongly to the explicit scale control.
 
 [F398] will compare two 96-byte F367 roots with the original 192-byte F381 read.
 

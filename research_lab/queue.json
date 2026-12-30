@@ -45,20 +45,6 @@
     ]
   },
   {
-    "id": "subword-unitread",
-    "track": "integration",
-    "title": "Does restoring unit length recover half the loss in both whole answers and subword accuracy for the stopped hidden-only head?",
-    "hypothesis": "Check whether restoring unit length explains half the latent-only penalty.",
-    "test": "Apply independent unit normalization to both slot vectors at every F393 checkpoint including the early stop. Damage and undo the magnitude of the original leaf.",
-    "prerequisite": "Verify F393, original stopping points and decoded agreement after undoing the scale change.",
-    "stop": "Positive paired lower margins over half-recovery for joint and ID rates.",
-    "cost": "Frozen, up to 900 s per pass.",
-    "evidence": [
-      "F393",
-      "F387"
-    ]
-  },
-  {
     "id": "subword-stableforecast",
     "track": "integration",
     "title": "Can two-level training keep 85% of both old and new whole roots and stay within five points of live forecasts?",
