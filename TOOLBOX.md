@@ -1997,7 +1997,11 @@ pairs. Restoring those parents lost 117 rescues on each start.
 These are privileged diagnostic interventions. The original
 query selects its four paths without earlier address hints.
 
-[F252] will isolate position extrapolation and test a fixed position rule before comparing long reads.
+[F252] **Move positions without adding keys.** Reassigning
+8K bytes the next 8K of position codes erased all Dense pilot
+wins and raised loss to 4.27 and 4.29 bits/byte. Wrap, Uniform
+and Selective all missed the longer pilot conditions. A code
+offset alone suffices to induce failure in these starts.
 
 [F253] will limit re-ranking to the initially selected subtrees while preserving the response from the full cover.
 

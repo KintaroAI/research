@@ -13,13 +13,13 @@ do this without task names, announced switches or a human specifying how to divi
 ## Where to resume
 
 **29 December · [Fold and tree study](FOLD_STUDY.md) until 03:51 UTC.**
-[F251](llm-fundamentals/00251-path-hit/README.md) · Opening only intervals touching the name preserved 123 of 124 and 119 of 121 rescues. Omitting them lost 117 rescues on each start.
+[F252](llm-fundamentals/00252-path-position/README.md) · Giving the original 8K bytes codes for positions 8K–16K raised loss from about 0.78 to 4.27 and 4.29 bits/byte. All three longer code repairs failed.
 
-Check whether restricting later rounds to chosen subtrees preserves precision. Test whether 16K training repairs the longer reader.
+Continue both native readers at 16K, requalify Dense on the longer prompts and check original 8K loss. Also verify compact ranking queues.
 
 Open work in `/tmp/ftree-1229`
 
-[F252](llm-fundamentals/00252-path-position/README.md) · [F253](llm-fundamentals/00253-path-descend/README.md) · [F254](llm-fundamentals/00254-path-learn/README.md)
+[F253](llm-fundamentals/00253-path-descend/README.md) · [F254](llm-fundamentals/00254-path-learn/README.md)
 
 Keep duplicate addresses, the closed exam sealed and the RAG index idea deferred.
 

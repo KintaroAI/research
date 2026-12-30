@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-29)** · 255 experiments listed. [F00251](00251-path-hit/README.md). Keeping only the selected paths that touched the hidden name retained almost all of the rescued choices.
+**State (2026-12-29)** · 255 experiments listed. [F00252](00252-path-position/README.md). Changing position codes alone broke the 8K baseline. No candidate rule passed both longer Dense pilots.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -424,7 +424,7 @@ pip install torch numpy
 | [00249-path-length](./00249-path-length/) | Inconclusive beyond 8K | On 128 matched stories trained Dense fell from 84 and 104 wins at 8K to zero and one at both 16K and 32K. Longer tree comparisons were withheld. |
 | [00250-path-order](./00250-path-order/) | Passed early breadth at equal split budgets | At 8× group width and 128 splits, Broad won 199 and 204 pairs vs Late 182 and 189. At 16× Broad retained 190 and 197. |
 | [00251-path-hit](./00251-path-hit/) | Passed interval interventions | Opening only intervals touching the name preserved 123 of 124 and 119 of 121 rescues. Omitting them lost 117 rescues on each start. |
-| [00252-path-position](./00252-path-position/) | Planned | Can an unchanged BF16 reader with adjusted sinusoidal positions pass the longer F249 tests? |
+| [00252-path-position](./00252-path-position/) | Blocked before the longer comparison | Giving the original 8K bytes codes for positions 8K–16K raised loss from about 0.78 to 4.27 and 4.29 bits/byte. All three longer code repairs failed. |
 | [00253-path-descend](./00253-path-descend/) | Planned | Can restricting search to the first 32 subtrees retain broad search decisions at a fifth of the ranking inputs? |
 | [00254-path-learn](./00254-path-learn/) | Planned | Can 1,000 native 16K updates recover Dense, preserve 8K text and enable matched Key4 recall? |
 
