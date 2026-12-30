@@ -1,0 +1,61 @@
+{
+  "id": "subword-backoff",
+  "plan": "llm-fundamentals/tasks/00424-subword-backoff.md",
+  "plan_sha256": "996cbb3d6e710045af96d7751189bb872b0d45ba70af1c07fa3975696264c768",
+  "setup": "Replay F430 lexical and mixed lists with 5% and 1% calibrated refusal, fixed prior blend and causal posterior updates. Charge both reads and measure missing harms as well as present gains.",
+  "claim": "Can stricter refusal or mixing predictions cut absent-source costs without losing more than 10% of the savings when present?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "archive",
+      "op": "==",
+      "limit": 0,
+      "min_count": 8,
+      "reason": "Recheck the pinned F430 evidence, bank and date qualifications and population split."
+    },
+    {
+      "metric": "errors",
+      "group": "prizes",
+      "op": "==",
+      "limit": 0,
+      "min_count": 12288,
+      "reason": "Recover both lists, observed winners and margins on every calibration and evaluation query."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "hard",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Recreate Hard on both lists and conditions. Require over .10 present savings and over .005 missing cost."
+    },
+    {
+      "metric": "errors",
+      "group": "causal",
+      "op": "==",
+      "limit": 0,
+      "min_count": 32,
+      "reason": "Check real trajectories after perturbing current and later evidence, normalization and reset."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "bounds",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Verify strict cutoffs, evidence identity, loss bound and read positions."
+    },
+    {
+      "metric": "errors",
+      "group": "decision",
+      "op": "==",
+      "limit": 0,
+      "min_count": 6,
+      "reason": "Check policy conditions, ties and failed bounds."
+    }
+  ]
+}

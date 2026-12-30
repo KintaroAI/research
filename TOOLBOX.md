@@ -2257,6 +2257,8 @@ corpus and tokenizer were shared with the earlier experiment.
 
 ### Reading messages after the writer changes
 
+[F436] will compare stricter refusal with fixed and causal mixtures on two eight-way retrieval lists.
+
 [F430] found that refusing weak matches raised savings on adjacent passages from .07687 to .15710 bits per target. Missing cost .00685 against a .005 limit. Two learned slots recovered 51 targets and displaced 71 lexical hits.
 
 [F425] removed exact quotes. Reindexing brought older coverage among eight back to 124 of 531 against Fresh’s 125. Always using that winner cost .11590 bits per target over Recent. A lexical index reached 320 and saved .08964.
@@ -4768,7 +4770,7 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-30 the toolbox links all **1079 numbered reports**. The 534 recent records include replications,
+As of 2026-12-30 the toolbox links all **1080 numbered reports**. The 535 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
@@ -4776,7 +4778,7 @@ used open tests and left the closed exam sealed.
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
 | Columns | 121 | [C17]–[C121] | Includes the earlier [C1]–[C16] baselines |
-| LLM fundamentals | 436 | [F22]–[F435] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
+| LLM fundamentals | 437 | [F22]–[F436] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 488 | [V482]–[V489] | Skips 00048 |
 
 A link under *Related* points to a variant, baseline, diagnostic or implementation in the same family. Some earlier
@@ -5378,6 +5380,7 @@ Run `./research check` after editing.
 [F433]: llm-fundamentals/00433-recsa-backward/README.md
 [F434]: llm-fundamentals/00434-subword-lexmap/README.md
 [F435]: llm-fundamentals/00435-recsa-length/README.md
+[F436]: llm-fundamentals/00436-subword-backoff/README.md
 
 [V1]: visual-motor-agent/00001-pixel-agent-and-babbling/README.md
 [V2]: visual-motor-agent/00002-acting-without-reward/README.md

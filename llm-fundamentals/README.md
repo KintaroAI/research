@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-30)** · 436 experiments listed. [F00430](00430-subword-trust/README.md). Refusing weak mixed matches more than doubled savings to .15710 bits per subword, yet still cost .00685 without the source. Two learned slots recovered 51 hits and displaced 71 from the lexical list.
+**State (2026-12-30)** · 437 experiments listed. [F00430](00430-subword-trust/README.md). Refusing weak mixed matches more than doubled savings to .15710 bits per subword, yet still cost .00685 without the source. Two learned slots recovered 51 hits and displaced 71 from the lexical list.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -610,6 +610,7 @@ pip install torch numpy
 | [00433-recsa-backward](./00433-recsa-backward/) | Planned | Can fused training preserve the F420 Learned outcome at twice the speed and 30% less memory? |
 | [00434-subword-lexmap](./00434-subword-lexmap/) | Planned | A small linear dictionary can repair prediction after a frozen swap and identify unseen word rows. |
 | [00435-recsa-length](./00435-recsa-length/) | Planned | Does a longer context during ordinary language training improve the interrupted story test? |
+| [00436-subword-backoff](./00436-subword-backoff/) | Planned | Can stricter refusal or mixing predictions cut absent-source costs without losing more than 10% of the savings when present? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 
