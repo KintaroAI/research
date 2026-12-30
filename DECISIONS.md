@@ -1986,3 +1986,8 @@ beat the temporal controls without improving related-word search. Keep centered 
 
 **30 December 2026.** [F292](llm-fundamentals/00292-subword-integrity/README.md)
 A running-token score can hide complete loss of individually common words. Include an equal-type panel and report before-to-after changes on natural examples. Keep the score on ordinary running text as a separate measure.
+
+## Recheck both halves of a stored-message interface
+
+**30 December 2026.** [F284](llm-fundamentals/00284-subword-adapt/README.md)
+An updated reader may fail on its old archive even as it becomes better at matching. Evaluate old and new messages with each reader, record the exact serialized bytes and compare to the originally frozen path.

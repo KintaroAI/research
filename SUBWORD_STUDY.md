@@ -93,3 +93,5 @@ vocabulary. Recheck each baseline before drawing conclusions.
 * [F294](llm-fundamentals/00294-subword-reopen/README.md) · Opening the least certain quarter scored 79.60%, beating random at 78.01%. Two halves from the outset reached 92.46% at equal read cost.
 
 * [F295](llm-fundamentals/00295-subword-rowrepair/README.md) · Restoring the old word table broke 4,348 of the 4,356 correct Mean markers. Restoring only input lengths helped 22 and damaged 68.
+
+* [F284](llm-fundamentals/00284-subword-adapt/README.md) · The adapted Synopsis key passed at 67.29%, but its reader recovered 0.58% of new and 14.41% of old text. Next scored 56.64% on hard pairs.

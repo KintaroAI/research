@@ -118,23 +118,6 @@
     ]
   },
   {
-    "id": "subword-adapt",
-    "track": "integration",
-    "title": "Can a trainable recursive writer improve synopsis matching while retaining old and new root readability?",
-    "hypothesis": "Let the actual tree adapt during retrieval training and test reading old roots.",
-    "test": "Unfreeze the F263 Mean writer during F283 contrastive learning and test old and new root decoding in both directions.",
-    "prerequisite": "F263 archive, both writer batch sizes, F283 keys and first projection update.",
-    "stop": "Stop on loss of correspondence, nonfinite values or commands over 100 minutes.",
-    "cost": "Three 8,192-step end-to-end fits on 4090.",
-    "evidence": [
-      "F263",
-      "F276",
-      "F278",
-      "F281",
-      "F283"
-    ]
-  },
-  {
     "id": "compact-clock",
     "track": "integration",
     "title": "Can compact Dense beat Cycle in the same training time?",

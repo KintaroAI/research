@@ -2229,7 +2229,10 @@ key gained 9.57 points over Raw and 6.64 over the next-span key.
 It found 59.67% of close rivals and opened the right text intact
 34.08% of the time. Trigrams got 61.04% on address alone.
 
-[F284] will let the actual tree adapt during retrieval training and test reading old roots.
+[F284] **Check both interfaces after learning search.** Supplied
+synopses pushed hard matching to 67.29% versus trigrams at 61.04%.
+New roots recovered 0.58% of IDs, old ones 14.41% in the updated
+reader. Even shifted training destroyed detail.
 
 [F285] will test paraphrased objects and reversed actor roles on a balanced grid of explicit events.
 

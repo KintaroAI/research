@@ -13,15 +13,15 @@ do this without task names, announced switches or a human specifying how to divi
 ## Where to resume
 
 **29–30 December · [Subword tree](SUBWORD_STUDY.md) until 04:50 Chicago.**
-[F295](llm-fundamentals/00295-subword-rowrepair/README.md) · Restoring the old word table broke 4,348 of the 4,356 correct Mean markers. Restoring only input lengths helped 22 and damaged 68.
+[F284](llm-fundamentals/00284-subword-adapt/README.md) · The adapted Synopsis key passed at 67.29%, but its reader recovered 0.58% of new and 14.41% of old text. Next scored 56.64% on hard pairs.
 
-Run the matched F296 prevention study. Follow F284, F289 and F293 to separate useful search, forecast value and recoverable detail.
+F289 tests retaining the old and new interface. Check F285 for roles, F286 for discrete search cost and F290 for actual animal vocabulary.
 
 Open work in `/tmp/subtree-1230`
 
-[F284](llm-fundamentals/00284-subword-adapt/README.md) · [F285](llm-fundamentals/00285-subword-handoff/README.md) · [F286](llm-fundamentals/00286-subword-keyrate/README.md)
-[F289](llm-fundamentals/00289-subword-preserve/README.md) · [F290](llm-fundamentals/00290-subword-neighbors/README.md) · [F291](llm-fundamentals/00291-subword-dictionary/README.md)
-[F293](llm-fundamentals/00293-subword-prefix/README.md) · [F296](llm-fundamentals/00296-subword-prevention/README.md)
+[F285](llm-fundamentals/00285-subword-handoff/README.md) · [F286](llm-fundamentals/00286-subword-keyrate/README.md) · [F289](llm-fundamentals/00289-subword-preserve/README.md)
+[F290](llm-fundamentals/00290-subword-neighbors/README.md) · [F291](llm-fundamentals/00291-subword-dictionary/README.md) · [F293](llm-fundamentals/00293-subword-prefix/README.md)
+[F296](llm-fundamentals/00296-subword-prevention/README.md)
 
 Keep the closed exam sealed. Count positions and bits separately.
 

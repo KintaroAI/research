@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00295 · Restoring the full old Mean text table repaired none of the 870 natural regressions and damaged 4,348 previously correct first occurrences. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00284 · Synopsis keys reached 67.29% versus 61.04% for trigrams. Reading its own new roots fell to 0.58% and old roots to 14.41%. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 
@@ -370,6 +370,8 @@ count direct errors for both sets of phrases. Stop before report edits.
 [F294](00294-subword-reopen/README.md) uses expected mistakes to select a true subtree before opening any original detail.
 
 [F295](00295-subword-rowrepair/README.md) separates row length and direction changes on the two sides of a tied text table.
+
+[F284](00284-subword-adapt/README.md) tests both directions of compatibility between old and updated writers and readers.
 
 ## Build & Test Commands
 

@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-30)** · 297 experiments listed. [F00295](00295-subword-rowrepair/README.md). Restoring the full old Mean text table repaired none of the 870 natural regressions and damaged 4,348 previously correct first occurrences.
+**State (2026-12-30)** · 297 experiments listed. [F00284](00284-subword-adapt/README.md). Synopsis keys reached 67.29% versus 61.04% for trigrams. Reading its own new roots fell to 0.58% and old roots to 14.41%.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -456,7 +456,7 @@ pip install torch numpy
 | [00281-subword-matched](./00281-subword-matched/) | Qualified | The matched set passed. On 4,096 reserved stories lexical search reached 52.06% with the next span and 78.60% with the synopsis. |
 | [00282-subword-repair](./00282-subword-repair/) | Fixed-width pass | Sign plus exact corrections beat bare 14-bit IDs. Simpler radix and Huffman files beat it even without charging its learned reader. |
 | [00283-subword-bridge](./00283-subword-bridge/) | Search below target | Fitting a projection to synopses raised hard pair search from 50.10% to 59.67%. Next got 53.03%. Trigrams still scored 61.04%. |
-| [00284-subword-adapt](./00284-subword-adapt/) | Planned | Can a trainable recursive writer improve synopsis matching while retaining old and new root readability? |
+| [00284-subword-adapt](./00284-subword-adapt/) | Search only | The adapted Synopsis key passed at 67.29%, but its reader recovered 0.58% of new and 14.41% of old text. Next scored 56.64% on hard pairs. |
 | [00285-subword-handoff](./00285-subword-handoff/) | Planned | Can a frozen synopsis key recognize both paraphrased objects and transfer roles when mention order reverses? |
 | [00286-subword-keyrate](./00286-subword-keyrate/) | Planned | How few discrete symbols preserve a useful F284 projected search key on F278? |
 | [00287-subword-context](./00287-subword-context/) | Below target | Adding eight exact IDs to Hybrid helped but cost 2.241 bits per future ID against 2.083 for a slightly cheaper real suffix. |
