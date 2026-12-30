@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-30)** · 315 experiments listed. [F00302](00302-subword-roletransfer/README.md). Uniform raised correct handoff arguments from 15.07% to 34.93%. Role matching moved from 68.46% to 67.90%.
+**State (2026-12-30)** · 316 experiments listed. [F00302](00302-subword-roletransfer/README.md). Uniform raised correct handoff arguments from 15.07% to 34.93%. Role matching moved from 68.46% to 67.90%.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -487,6 +487,7 @@ pip install torch numpy
 | [00312-subword-widerate](./00312-subword-widerate/) | Planned | Does a 48-byte fitted Synopsis address retain eight-way word grouping within five percentage points and beat neutral and literal overlap? |
 | [00313-subword-filtered](./00313-subword-filtered/) | Panel qualified | Excluding exact matches and resampling found another two matches, then one, then zero. All 768 excerpts qualified for eight-way search. |
 | [00314-subword-dose](./00314-subword-dose/) | Planned | Do four random subwords per 64 meet all vocabulary and reading gates, and improve on one substitution? |
+| [00315-subword-countwords](./00315-subword-countwords/) | Planned | Do raw paired token counts recover lexical categories above chance and controls, within five points of the learned Adjacent key? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 

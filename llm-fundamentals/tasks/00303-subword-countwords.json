@@ -1,0 +1,69 @@
+{
+  "id": "subword-countwords",
+  "plan": "llm-fundamentals/tasks/00303-subword-countwords.md",
+  "plan_sha256": "ce70485eec8bfc159a8683c9c0269c107d911de2f133c322232598e508d054c2",
+  "setup": "Use F299 adjacent and rotated fields for a positive PMI baseline, with fixed field document frequencies and the F310 intact and neutral galleries.",
+  "claim": "Do raw paired token counts recover lexical categories above chance and controls, within five points of the learned Adjacent key?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "prior",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Bind verified F257, F299, F310 and positive F313."
+    },
+    {
+      "metric": "errors",
+      "group": "offsets",
+      "op": "==",
+      "limit": 0,
+      "min_count": 262144,
+      "reason": "Confirm offsets, unique continuation and prefix groups, and source bytes."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "multiplicity",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Exact repeated counts including diagonal, rotation and conserved marginals."
+    },
+    {
+      "metric": "errors",
+      "group": "known",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Known, reversed, tied and marker-neutral ranks."
+    },
+    {
+      "metric": "errors",
+      "group": "features",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Positive PMI, zero rows, unit norm and field document frequencies."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "edits",
+      "op": "==",
+      "limit": 0,
+      "min_count": 768,
+      "reason": "All intact and neutral assignments and gallery orientations match F310."
+    },
+    {
+      "metric": "errors",
+      "group": "references",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3,
+      "reason": "Recount Adjacent, Rotate and Trigram on both intact and neutral inputs."
+    }
+  ]
+}

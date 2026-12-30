@@ -1,5 +1,20 @@
 [
   {
+    "id": "subword-countwords",
+    "track": "integration",
+    "title": "Do raw paired token counts recover lexical categories above chance and controls, within five points of the learned Adjacent key?",
+    "hypothesis": "Compare regular word co-occurrences against the trained adjacency keys under the same exposure and lexical test.",
+    "test": "Use F299 adjacent and rotated fields for a positive PMI baseline, with fixed field document frequencies and the F310 intact and neutral galleries.",
+    "prerequisite": "Require F299 training offsets, F310 keys and qualified F313 story sets.",
+    "stop": "Stop for failed counts, controls or audit.",
+    "cost": "CPU only, 20 minutes per command.",
+    "evidence": [
+      "F299",
+      "F310",
+      "F313"
+    ]
+  },
+  {
     "id": "subword-dose",
     "track": "integration",
     "title": "Do four random subwords per 64 meet all vocabulary and reading gates, and improve on one substitution?",

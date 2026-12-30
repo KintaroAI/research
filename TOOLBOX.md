@@ -2371,6 +2371,8 @@ candidates. Keep all selection independent of reader scores.
 
 [F314] will increase arbitrary-ID practice to four and eight replacements per 64 while retaining the same supervised task.
 
+[F315] will compare regular word co-occurrences against the trained adjacency keys under the same exposure and lexical test.
+
 ### Offline attention replay
 
 [F178] **Try new selectors without reloading the model.**
@@ -4435,7 +4437,7 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-30 the toolbox links all **958 numbered reports**. The 413 recent records include replications,
+As of 2026-12-30 the toolbox links all **959 numbered reports**. The 414 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
@@ -4443,7 +4445,7 @@ used open tests and left the closed exam sealed.
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
 | Columns | 121 | [C17]–[C121] | Includes the earlier [C1]–[C16] baselines |
-| LLM fundamentals | 315 | [F22]–[F314] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
+| LLM fundamentals | 316 | [F22]–[F315] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 488 | [V482]–[V489] | Skips 00048 |
 
 A link under *Related* points to a variant, baseline, diagnostic or implementation in the same family. Some earlier
@@ -4924,6 +4926,7 @@ Run `./research check` after editing.
 [F312]: llm-fundamentals/00312-subword-widerate/README.md
 [F313]: llm-fundamentals/00313-subword-filtered/README.md
 [F314]: llm-fundamentals/00314-subword-dose/README.md
+[F315]: llm-fundamentals/00315-subword-countwords/README.md
 
 [V1]: visual-motor-agent/00001-pixel-agent-and-babbling/README.md
 [V2]: visual-motor-agent/00002-acting-without-reward/README.md
