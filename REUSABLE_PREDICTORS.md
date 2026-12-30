@@ -12,16 +12,14 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-[F410](llm-fundamentals/00410-subword-rerank/README.md) · Can a second score from each closed packet add five points of passage accuracy and half a point of joint recall over F405?
-
 **30 December · [Tree memory](TREE_MEMORY_STUDY.md) until 12:43 Chicago.**
-[F405](llm-fundamentals/00405-subword-bankread/README.md) · With all 16,384 halves in competition, first choice found 25.29%, top 16 found 61.53%. Correct location plus complete answer fell to 5.55%.
+[F408](llm-fundamentals/00408-subword-payload/README.md) · A 96-byte learned root kept 45.65% of the prediction benefit. A literal 95-byte tail kept 85.66%. All 64 IDs fit in about 76 bytes on average with variable-length coding.
 
-Check whether reranking improves the first choice. Compare learned and literal payloads in next-subword prediction.
+Test archive compatibility across generations and limit the overhead of searching compressed records.
 
 Open work in `/tmp/tree2-1230`
 
-[F403](llm-fundamentals/00403-subword-generations/README.md) · [F408](llm-fundamentals/00408-subword-payload/README.md) · [F409](llm-fundamentals/00409-subword-keymap/README.md)
+[F403](llm-fundamentals/00403-subword-generations/README.md) · [F409](llm-fundamentals/00409-subword-keymap/README.md) · [F410](llm-fundamentals/00410-subword-rerank/README.md)
 
 Keep the closed exam sealed. Count positions and bits separately.
 

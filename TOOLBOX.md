@@ -2647,7 +2647,7 @@ per target than the selected two read via Eight.
 
 [F407] kept search fixed and extended only the fallback from 96 to 160 subwords. The reader kept 114 nearby and 45 older wins. It beat Recent by 12.24 points.
 
-[F408] will measure what survives when a retrieved passage comes from a low-precision learned root.
+[F408] found a literal tail retained 85.66% of the original predictive gain against 45.65% for a learned root. Exact variable-length storage averaged 76 bytes per passage including direct offsets.
 
 [F409] will test whether paired training text can restore access to earlier keys without reopening the roots.
 
