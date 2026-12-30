@@ -9,9 +9,9 @@ export OMP_NUM_THREADS := 3
 export MKL_NUM_THREADS := 3
 .PHONY: test preflight run verify audit
 test:
-	CUDA_VISIBLE_DEVICES="" $(PYTHON) -B ../dev/test_subword_protected.py
+	CUDA_VISIBLE_DEVICES="" $(PYTHON) -B ../dev/test_subword_protectrecent.py
 preflight run verify:
-	timeout 1200 $(PYTHON) -Bu ../dev/subword_protected.py $@ $(ARGS)
+	timeout 1200 $(PYTHON) -Bu ../dev/subword_protectrecent.py $@ $(ARGS)
 	$(if $(filter verify,$@),$(MAKE) --no-print-directory audit)
 audit:
 	CUDA_VISIBLE_DEVICES="" timeout 1200 $(PYTHON) -B ../dev/audit404.py $(ARGS)
