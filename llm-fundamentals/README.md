@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-30)** · 405 experiments listed. [F00401](00401-subword-weightupdate/README.md). Updating the fixed mix added .00189 bits of savings at gap 96 but had no clear benefit at gap zero or in any missing bank.
+**State (2026-12-30)** · 405 experiments listed. [F00396](00396-subword-stableforecast/README.md). A frozen writer on current text kept 1,920 of 2,048 old reads exact against zero for the live control. Touching order at 32 IDs reached 50.38% against 38.16% for a frozen tree.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -570,7 +570,7 @@ pip install torch numpy
 | [00393-subword-repairloss](./00393-subword-repairloss/) | Negative | Text-only correction recovered 9,553 whole answers. Adding a hidden target lost 505 on net. The latent-only checkpoint stopped at 4,000 updates. |
 | [00394-subword-gaptransfer](./00394-subword-gaptransfer/) | Negative transfer | Giving a writer equal practice at both distances yielded 9.51% ordering across gaps, against 9.66% on Near. Accuracy on touching pieces fell from 74.38% to 67.01%. |
 | [00395-subword-streammix](./00395-subword-streammix/) | Mixed transfer | With 96 subwords missing, mixing the two views raised savings from .01353 to .02041 bits per subword. The tree beat matched literal retrieval at gaps 32 and 96. Its advantage at zero was uncertain. |
-| [00396-subword-stableforecast](./00396-subword-stableforecast/) | Planned | Can two-level training keep 85% of both old and new whole roots and stay within five points of live forecasts? |
+| [00396-subword-stableforecast](./00396-subword-stableforecast/) | Passed one update | Practicing the old format on current text restored 1,920/2,048 earlier roots against zero for ordinary two-level training. Of 1,870 correct earlier reads, 26 broke. Parent order reached 50.38%. |
 | [00397-subword-unitread](./00397-subword-unitread/) | Negative scale repair | Normalizing hidden-only predictions left 101 complete answers, down from 102. Undoing a synthetic stretch recovered 1,800 answers. Length mattered but could not explain the failure. |
 | [00398-subword-twinroots](./00398-subword-twinroots/) | Planned | Can two shorter messages win two points on both sparse exact return and individual subwords at equal storage? |
 | [00399-subword-ordercost](./00399-subword-ordercost/) | Passed continuation | Putting the predicted final piece last captured 93.84% of the ordering gain. Just 16 true recent subwords beat all 128 in predicted order by .10606 bits per subword. |

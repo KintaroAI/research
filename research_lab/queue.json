@@ -59,21 +59,6 @@
     ]
   },
   {
-    "id": "subword-stableforecast",
-    "track": "integration",
-    "title": "Can two-level training keep 85% of both old and new whole roots and stay within five points of live forecasts?",
-    "hypothesis": "Test old-format practice and a frozen tree while learning forecasts of child and parent messages.",
-    "test": "Reuse F373 Both. Add original-root practice or freeze the writer and test archive recovery and direct forecast accuracy.",
-    "prerequisite": "Require F373 Both, matching arrays and archive fingerprint, teacher isolation and objective checks.",
-    "stop": "Retain 85% fresh and earlier whole roots and stay within five points of Both on touching order at two resolutions.",
-    "cost": "Two continuations of 12,288 updates on GPU 0.",
-    "evidence": [
-      "F320",
-      "F354",
-      "F373"
-    ]
-  },
-  {
     "id": "compact-clock",
     "track": "integration",
     "title": "Can compact Dense beat Cycle in the same training time?",

@@ -173,3 +173,5 @@ plans define their own decision thresholds and tests before implementation.
 * [F400](llm-fundamentals/00400-subword-backtrack/README.md) · Two preceding records raised Tree Soft name wins from 10 to 53 of 384. They recovered 46 distant cues but gave up 109 near wins relative to the recent window.
 
 * [F401](llm-fundamentals/00401-subword-weightupdate/README.md) · A fixed mix captured most of the gain from two views. At gap 96, savings rose from .01353 to .01852 bits per ID, then to .02041 with online updates.
+
+* [F396](llm-fundamentals/00396-subword-stableforecast/README.md) · Practicing the old format on current text restored 1,920/2,048 earlier roots against zero for ordinary two-level training. Of 1,870 correct earlier reads, 26 broke. Parent order reached 50.38%.

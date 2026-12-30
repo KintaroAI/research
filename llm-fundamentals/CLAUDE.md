@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00401 · Updating the fixed mix added .00189 bits of savings at gap 96 but had no clear benefit at gap zero or in any missing bank. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00396 · A frozen writer on current text kept 1,920 of 2,048 old reads exact against zero for the live control. Touching order at 32 IDs reached 50.38% against 38.16% for a frozen tree. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 
@@ -592,6 +592,8 @@ count direct errors for both sets of phrases. Stop before report edits.
 [F400](00400-subword-backtrack/README.md) Change one earlier name while holding addresses fixed. Compare temporal neighbors, unrelated filler, reversed neighbors and two live index builds.
 
 [F401](00401-subword-weightupdate/README.md) Separate mixing from updating with identical likelihoods, starting weights and reader costs. Compare declining, accepting and always averaging.
+
+[F396](00396-subword-stableforecast/README.md) Compare ordinary two-level prediction, adding a second read with the original frozen writer on current text, and freezing the entire tree.
 
 ## Build & Test Commands
 

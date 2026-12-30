@@ -2233,7 +2233,7 @@ corpus and tokenizer were shared with the earlier experiment.
 
 [F367] kept storage fixed and doubled the number of roots. Four 64s beat two 128s by 5.70 and 6.21 points at 384 and 512 bytes per 256 IDs.
 
-[F396] will test old-format practice and a frozen tree while learning forecasts of child and parent messages.
+[F396] kept old messages readable while learning forecasts at two resolutions. The old writer encoded current text for the changing decoder. Complete old reads rose from zero to 1,920 of 2,048.
 
 [F403] will test whether one snapshot preserves three consecutive message formats when prediction learning continues.
 

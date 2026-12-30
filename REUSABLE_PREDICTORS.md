@@ -12,18 +12,15 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-[F404](llm-fundamentals/00404-subword-protected/README.md) · Does fixed Tree Soft Walk preserve 111 near wins and regain 23 previous older wins with a clear five-point net gain over Recent?
-
-[F403](llm-fundamentals/00403-subword-generations/README.md) · Will practicing only the most recent format preserve three generations of messages and direct ordering at both resolutions?
-
 **30 December · [Tree memory](TREE_MEMORY_STUDY.md) until 12:43 Chicago.**
-[F401](llm-fundamentals/00401-subword-weightupdate/README.md) · A fixed mix captured most of the gain from two views. At gap 96, savings rose from .01353 to .01852 bits per ID, then to .02041 with online updates.
+[F396](llm-fundamentals/00396-subword-stableforecast/README.md) · Practicing the old format on current text restored 1,920/2,048 earlier roots against zero for ordinary two-level training. Of 1,870 correct earlier reads, 26 broke. Parent order reached 50.38%.
 
-Check protected recent text in the name task and compatibility with older versions of the writer.
+Check retention across three generations and retrieval with protected recent text. Separate gains from using two predictions and gains from online updates.
 
 Open work in `/tmp/tree2-1230`
 
-[F396](llm-fundamentals/00396-subword-stableforecast/README.md) · [F398](llm-fundamentals/00398-subword-twinroots/README.md) · [F402](llm-fundamentals/00402-subword-pinned/README.md)
+[F398](llm-fundamentals/00398-subword-twinroots/README.md) · [F402](llm-fundamentals/00402-subword-pinned/README.md) · [F403](llm-fundamentals/00403-subword-generations/README.md)
+[F404](llm-fundamentals/00404-subword-protected/README.md)
 
 Keep the closed exam sealed. Count positions and bits separately.
 
