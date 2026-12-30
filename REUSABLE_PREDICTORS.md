@@ -12,16 +12,14 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-[F239](llm-fundamentals/00239-path-fidelity/README.md) · Do four paths approximate a full last-layer read outside all recent windows?
-
 **29 December · [Fold and tree study](FOLD_STUDY.md) until 03:51 UTC.**
-[F236](llm-fundamentals/00236-forest-paths/README.md) · Key32 lifted 85 and 87 pairs to 109 and 110. Four paths per head alone got 108 on both starts against 109 and 114 Dense.
+[F237](llm-fundamentals/00237-forest-archive/README.md) · At 8K the host archive added 0.14% median streaming time. Fetching a leaf took 26 µs and gathering the full last layer plus one read took 2.23 ms.
 
-Time four paths at every token and check new prompts. For very long gaps separate full-read fidelity from the reliability of the full model itself.
+Verify tree training, test four paths on new long prompts and measure a real implementation that searches at every position.
 
 Open work in `/tmp/ftree-1229`
 
-[F237](llm-fundamentals/00237-forest-archive/README.md) · [F238](llm-fundamentals/00238-recent-tune/README.md)
+[F238](llm-fundamentals/00238-recent-tune/README.md) · [F239](llm-fundamentals/00239-path-fidelity/README.md)
 
 Keep duplicate addresses, the closed exam sealed and the RAG index idea deferred.
 

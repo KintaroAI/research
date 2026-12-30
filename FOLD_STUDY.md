@@ -45,3 +45,5 @@ is for later.
 * [F235](llm-fundamentals/00235-deep-names/README.md) · Dense won 47 and 56 of 96 names beyond direct reads. One start missed the 48-win floor, so no tree comparison ran.
 
 * [F236](llm-fundamentals/00236-forest-paths/README.md) · Key32 lifted 85 and 87 pairs to 109 and 110. Four paths per head alone got 108 on both starts against 109 and 114 Dense.
+
+* [F237](llm-fundamentals/00237-forest-archive/README.md) · At 8K the host archive added 0.14% median streaming time. Fetching a leaf took 26 µs and gathering the full last layer plus one read took 2.23 ms.

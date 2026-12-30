@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-29)** · 240 experiments listed. [F00236](00236-forest-paths/README.md). Searching a few individual summary paths recovered most distant details on the scattered test.
+**State (2026-12-29)** · 240 experiments listed. [F00237](00237-forest-archive/README.md). Archiving evicted children kept every leaf available with an 8.75 MiB GPU cache and 110.5 MiB of host memory.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -409,7 +409,7 @@ pip install torch numpy
 | [00234-forest-window](./00234-forest-window/) | Negative on distant names | Recent kept 85 and 87 far pairs versus Dense 109 and 114. For the 46 names compressed during scoring it kept just 12 and 14. Window cost 0.702 and 0.556 extra bits per byte. |
 | [00235-deep-names](./00235-deep-names/) | Blocked at setup | Dense won 47 and 56 of 96 names beyond direct reads. One start missed the 48-win floor, so no tree comparison ran. |
 | [00236-forest-paths](./00236-forest-paths/) | Passed bounded search on scattered stories | Key32 lifted 85 and 87 pairs to 109 and 110. Four paths per head alone got 108 on both starts against 109 and 114 Dense. |
-| [00237-forest-archive](./00237-forest-archive/) | Planned | Can a bounded live reader preserve every archived leaf and parent for arbitrary later reads? |
+| [00237-forest-archive](./00237-forest-archive/) | Passed archive and write checks | At 8K the host archive added 0.14% median streaming time. Fetching a leaf took 26 µs and gathering the full last layer plus one read took 2.23 ms. |
 | [00238-recent-tune](./00238-recent-tune/) | Planned | Can Recent improve ordinary loss and keep both Dense recall targets on both starts? |
 | [00239-path-fidelity](./00239-path-fidelity/) | Planned | Do four paths approximate a full last-layer read outside all recent windows? |
 

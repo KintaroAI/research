@@ -1895,7 +1895,11 @@ raised 85 and 87 pairs to 109 and 110. Displacing the starts gave
 starts. Check runtime on ordinary queries and transfer beyond
 this open story set.
 
-[F237] will archive every evicted child in pinned host memory and verify exact leaf and branch reads while the active cache stays small.
+[F237] **Keep the cold children addressable.** Archiving evicted siblings
+retained all 256 original leaves and 221 parents, at 0.14% median
+write overhead. One leaf cost 26 µs to fetch. Count 110.5 MiB of
+pinned host storage plus 8.75 MiB of GPU history. The 2.23 ms
+full last-layer read exceeds one ordinary streamed byte.
 
 [F238] will adapt the recent-first tree on matched story streams and check full final reads before and after training.
 

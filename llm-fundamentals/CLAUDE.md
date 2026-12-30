@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-29) · F00236 · Searching a few individual summary paths recovered most distant details on the scattered test. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-29) · F00237 · Archiving evicted children kept every leaf available with an 8.75 MiB GPU cache and 110.5 MiB of host memory. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 
@@ -266,6 +266,8 @@ count direct errors for both sets of phrases. Stop before report edits.
 [F235](00235-deep-names/README.md) builds new long-gap prompts with no individual first-name keys and checks the Dense prerequisite before testing compression.
 
 [F236](00236-forest-paths/README.md) descends inside individual summary entries using the last-layer query, with shifted paths and full reads as controls.
+
+[F237](00237-forest-archive/README.md) backs the compact live cache with a separate store and verifies every path, leaf, parent and last-layer read.
 
 ## Build & Test Commands
 

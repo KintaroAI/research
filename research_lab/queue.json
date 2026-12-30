@@ -31,20 +31,6 @@
     ]
   },
   {
-    "id": "forest-archive",
-    "track": "integration",
-    "title": "Can a bounded live reader preserve every archived leaf and parent for arbitrary later reads?",
-    "hypothesis": "Archive every evicted child in pinned host memory and verify exact leaf and branch reads while the active cache stays small.",
-    "test": "Retain consumed Recent pages in pinned memory. Compare ordinary streaming and separate exact reads against F232 and an untimed witness.",
-    "prerequisite": "Check cache, source, address and full-read agreement.",
-    "stop": "Stop on incomplete or corrupted history, failed setup or verification.",
-    "cost": "One open passage per phase and repeated streaming and retrieval on the RTX 3090.",
-    "evidence": [
-      "F230",
-      "F232"
-    ]
-  },
-  {
     "id": "compact-clock",
     "track": "integration",
     "title": "Can compact Dense beat Cycle in the same training time?",
