@@ -1,0 +1,77 @@
+{
+  "id": "subword-unfold",
+  "plan": "llm-fundamentals/tasks/00288-subword-unfold.md",
+  "plan_sha256": "ac5e3aad3126925c8f3d3ad9d059729c64ad63dc787eee3b2ad847f65dc269b3",
+  "setup": "Reuse F297 held-name event readouts on all four regenerated 16-ID children of F285 passages and average compatibility before choosing.",
+  "claim": "Can expanding one actual F263 root make the direction of a handoff accessible regardless of its location?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "archive",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Check F257, F263, F285 and F297 including the exact key archives."
+    },
+    {
+      "metric": "errors",
+      "group": "identity",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3072,
+      "reason": "Reproduce 64-ID packets, original event keys and final reads."
+    },
+    {
+      "metric": "errors",
+      "group": "folds",
+      "op": "==",
+      "limit": 0,
+      "min_count": 8,
+      "reason": "Identical held-out weights and reproduced isolated-event choices."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "untouched",
+      "op": "==",
+      "limit": 0,
+      "min_count": 1536,
+      "reason": "Match forward isolated-event choices by averaging over true children."
+    },
+    {
+      "metric": "errors",
+      "group": "order",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Permutation and duplicated-child invariances."
+    },
+    {
+      "metric": "errors",
+      "group": "erased",
+      "op": "==",
+      "limit": 0,
+      "min_count": 32,
+      "reason": "Donor and erased-source checks."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "negative",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Tied and reversed direction scorer."
+    },
+    {
+      "metric": "errors",
+      "group": "positions",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Check that event locations stay hidden from blind readouts."
+    }
+  ]
+}

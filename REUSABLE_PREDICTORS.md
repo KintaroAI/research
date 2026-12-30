@@ -12,6 +12,8 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+[F300](llm-fundamentals/00300-subword-unfold/README.md) · Can expanding one actual F263 root make the direction of a handoff accessible regardless of its location?
+
 [F299](llm-fundamentals/00299-subword-adjacent/README.md) · Do unfiltered adjacent text fragments teach cross-story animal neighborhoods without training on synopses or their metadata?
 
 **29–30 December · [Subword tree](SUBWORD_STUDY.md) until 04:50 Chicago.**

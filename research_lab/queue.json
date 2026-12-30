@@ -1,5 +1,20 @@
 [
   {
+    "id": "subword-unfold",
+    "track": "integration",
+    "title": "Can expanding one actual F263 root make the direction of a handoff accessible regardless of its location?",
+    "hypothesis": "Recover role information by scoring the four children expanded from one 64-ID root.",
+    "test": "Reuse F297 held-name event readouts on all four regenerated 16-ID children of F285 passages and average compatibility before choosing.",
+    "prerequisite": "F297 isolated event readout reproduced strictly on both held names.",
+    "stop": "Stop for packet drift, leaked positions or failed controls.",
+    "cost": "Frozen 4090 inference and CPU readout replay.",
+    "evidence": [
+      "F263",
+      "F285",
+      "F297"
+    ]
+  },
+  {
     "id": "subword-adjacent",
     "track": "integration",
     "title": "Do unfiltered adjacent text fragments teach cross-story animal neighborhoods without training on synopses or their metadata?",
