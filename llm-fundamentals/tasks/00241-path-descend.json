@@ -1,0 +1,61 @@
+{
+  "id": "path-descend",
+  "plan": "llm-fundamentals/tasks/00241-path-descend.md",
+  "plan_sha256": "d12799df5db411eaf2cfd1f78cc3a0c0260691b102098f82cb6b5e2daccf331d",
+  "setup": "Compare the full eight-round search with ranking its selected subtrees or only the newest children at 8\u00d7 and 16\u00d7 pooling.",
+  "claim": "Can restricting search to the first 32 subtrees retain broad search decisions at a fifth of the ranking inputs?",
+  "input": [
+    {
+      "metric": "max",
+      "group": "restore",
+      "op": "<=",
+      "limit": 0.001,
+      "min_count": 4096,
+      "reason": "Reproduce F250 scores for the two resolutions."
+    },
+    {
+      "metric": "errors",
+      "group": "decisions",
+      "op": "==",
+      "limit": 0,
+      "min_count": 1024,
+      "reason": "All Broad paired decisions agree."
+    }
+  ],
+  "control": [
+    {
+      "metric": "max",
+      "group": "suffix",
+      "op": "<=",
+      "limit": 1e-05,
+      "min_count": 8,
+      "reason": "Future content cannot alter the read."
+    },
+    {
+      "metric": "min",
+      "group": "visible",
+      "op": ">=",
+      "limit": 0.001,
+      "min_count": 8,
+      "reason": "Changing a visible byte changes predictions."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "max",
+      "group": "direct",
+      "op": "<=",
+      "limit": 0.001,
+      "min_count": 64,
+      "reason": "Check the raw interval read against FP64."
+    },
+    {
+      "metric": "errors",
+      "group": "cost",
+      "op": "==",
+      "limit": 0,
+      "min_count": 64,
+      "reason": "Exact spend for Family and no overspend in Wave."
+    }
+  ]
+}

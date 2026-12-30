@@ -1,5 +1,19 @@
 [
   {
+    "id": "path-descend",
+    "track": "integration",
+    "title": "Can restricting search to the first 32 subtrees retain broad search decisions at a fifth of the ranking inputs?",
+    "hypothesis": "Limit re-ranking to the initially selected subtrees while preserving the response from the full cover.",
+    "test": "Compare the full eight-round search with ranking its selected subtrees or only the newest children at 8× and 16× pooling.",
+    "prerequisite": "Reproduce Broad, check intervals and FP64 costs on separate pilots.",
+    "stop": "Stop on failed setup, audit or time limit.",
+    "cost": "Two starts and two widths on a 3090.",
+    "evidence": [
+      "F250",
+      "F246"
+    ]
+  },
+  {
     "id": "path-position",
     "track": "integration",
     "title": "Can an unchanged BF16 reader with adjusted sinusoidal positions pass the longer F249 tests?",

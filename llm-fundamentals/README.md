@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-29)** · 253 experiments listed. [F00250](00250-path-order/README.md). Allowing either child to compete again and spending more splits early retained most of the recall even with much coarser initial groups.
+**State (2026-12-29)** · 254 experiments listed. [F00250](00250-path-order/README.md). Allowing either child to compete again and spending more splits early retained most of the recall even with much coarser initial groups.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -425,6 +425,7 @@ pip install torch numpy
 | [00250-path-order](./00250-path-order/) | Passed early breadth at equal split budgets | At 8× group width and 128 splits, Broad won 199 and 204 pairs vs Late 182 and 189. At 16× Broad retained 190 and 197. |
 | [00251-path-hit](./00251-path-hit/) | Planned | Are paths touching the name sufficient and necessary for at least four in five Key4 rescues on both starts? |
 | [00252-path-position](./00252-path-position/) | Planned | Can an unchanged BF16 reader with adjusted sinusoidal positions pass the longer F249 tests? |
+| [00253-path-descend](./00253-path-descend/) | Planned | Can restricting search to the first 32 subtrees retain broad search decisions at a fifth of the ranking inputs? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 
