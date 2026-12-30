@@ -117,3 +117,5 @@ plans define their own decision thresholds and tests before implementation.
 * [F370](llm-fundamentals/00370-subword-offset/README.md) · Training with lexical distractors gave 389 hits against Rare’s 387, costing .00251 extra bits per prediction. Random distractors raised hits to 442, but the gain in prediction was uncertain.
 
 * [F375](llm-fundamentals/00375-subword-actors/README.md) · Matching synthetic pairs let a new readout align all 5,120 actor pairs on two main panels. Choice accuracy reached 81–83%. The required ten-point advantage over controls failed.
+
+* [F377](llm-fundamentals/00377-subword-handoff/README.md) · The matcher picked 84.64% correctly in matching forms but 16.08% on reversed roles. No inverse pair was correct in both directions. All 1,792 sentences decoded exactly.

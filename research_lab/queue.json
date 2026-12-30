@@ -1,20 +1,5 @@
 [
   {
-    "id": "subword-handoff",
-    "track": "integration",
-    "title": "Does F375 match the same direction of transfer when the people must reverse their order of mention?",
-    "hypothesis": "Check the trained child address on paraphrases that swap the order of two actors and keep the direction of a transfer.",
-    "test": "Balanced eight-ID transfers. Cross both name positions with the direction of the verb. No training.",
-    "prerequisite": "Reproduce F375, require intact groups, balance both roles and check the single-person opportunity.",
-    "stop": "Keep 90% single person, 70% both directions and pass the crossing and individual verb floors.",
-    "cost": "Frozen reads of F375 and F258 with a 3090.",
-    "evidence": [
-      "F375",
-      "F368",
-      "F258"
-    ]
-  },
-  {
     "id": "subword-width",
     "track": "integration",
     "title": "Does width 64 improve both exact passage recovery and guarded prediction over Rare on independent 24,576-record banks?",

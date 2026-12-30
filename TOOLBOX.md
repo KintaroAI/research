@@ -2387,7 +2387,7 @@ Knowing the relevant position raised count accuracy to 65.89%.
 
 [F375] learned to align stored child messages from artificial pairs sharing their leading symbol. It got all 5,120 actor matches and 81.25% and 83.01% choices, matching supplied actor slots. A deterministic first-ID read did as well on these panels.
 
-[F377] will check the trained child address on paraphrases that swap the order of two actors and keep the direction of a transfer.
+[F377] found that the matcher from F375 followed name order on a transfer task. Reversing the relation dropped fixed-position choices from 768/768 to 0/768 with perfect text recovery. F258 reached 25.33% across inverse cases.
 
 ### Testing who did what to whom
 

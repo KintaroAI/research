@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00375 · Learning to align opaque child messages gave 5,120/5,120 correct actor matches and 81.25% and 83.01% correct choices. Gains of 7.81 and 7.23 points missed ten. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00377 · With name positions fixed, changing the relation gave 0/768 instead of 768/768. All 1,792 messages decoded exactly. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 
@@ -536,6 +536,8 @@ count direct errors for both sets of phrases. Stop before report edits.
 [F370](00370-subword-offset/README.md) Use make test, prepare the disjoint source windows and preflight, run and verify. Inspect full scores, beam losses, refused true hits and future loss separately.
 
 [F375](00375-subword-actors/README.md) Use make test preflight, run and verify. Carry the exact F372 errors into the intact-name test and compare with its sensitivity check.
+
+[F377](00377-subword-handoff/README.md) Run make test preflight, run and verify. Cross mention placement and relational direction and score both orientations of each event.
 
 ## Build & Test Commands
 

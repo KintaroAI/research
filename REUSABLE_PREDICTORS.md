@@ -12,12 +12,10 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-[F377](llm-fundamentals/00377-subword-handoff/README.md) · Does F375 match the same direction of transfer when the people must reverse their order of mention?
-
 **30 December · [Tree memory](TREE_MEMORY_STUDY.md) until 12:43 Chicago.**
-[F375](llm-fundamentals/00375-subword-actors/README.md) · Matching synthetic pairs let a new readout align all 5,120 actor pairs on two main panels. Choice accuracy reached 81–83%. The required ten-point advantage over controls failed.
+[F377](llm-fundamentals/00377-subword-handoff/README.md) · The matcher picked 84.64% correctly in matching forms but 16.08% on reversed roles. No inverse pair was correct in both directions. All 1,792 sentences decoded exactly.
 
-Separate mention matching from true transfer of who did what to whom. Verify retrieval gains on fresh stories.
+Test whether teaching a role distinction generalizes to unfamiliar forms. Check how much of each useful older passage the tree retrieves.
 
 Open work in `/tmp/tree2-1230`
 

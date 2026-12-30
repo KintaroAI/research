@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-30)** · 378 experiments listed. [F00375](00375-subword-actors/README.md). Learning to align opaque child messages gave 5,120/5,120 correct actor matches and 81.25% and 83.01% correct choices. Gains of 7.81 and 7.23 points missed ten.
+**State (2026-12-30)** · 378 experiments listed. [F00377](00377-subword-handoff/README.md). With name positions fixed, changing the relation gave 0/768 instead of 768/768. All 1,792 messages decoded exactly.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -551,7 +551,7 @@ pip install torch numpy
 | [00374-subword-usefulbits](./00374-subword-usefulbits/) | Planned | At 824 bytes can Hybrid keep the F323 name and story margins versus full text? |
 | [00375-subword-actors](./00375-subword-actors/) | Negative | Matching synthetic pairs let a new readout align all 5,120 actor pairs on two main panels. Choice accuracy reached 81–83%. The required ten-point advantage over controls failed. |
 | [00376-subword-width](./00376-subword-width/) | Planned | Does width 64 improve both exact passage recovery and guarded prediction over Rare on independent 24,576-record banks? |
-| [00377-subword-handoff](./00377-subword-handoff/) | Planned | Does F375 match the same direction of transfer when the people must reverse their order of mention? |
+| [00377-subword-handoff](./00377-subword-handoff/) | Negative | The matcher picked 84.64% correctly in matching forms but 16.08% on reversed roles. No inverse pair was correct in both directions. All 1,792 sentences decoded exactly. |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 
