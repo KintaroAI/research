@@ -208,6 +208,89 @@ class GuideTests(unittest.TestCase):
         rows['Shift32']['cost']['padded']+=1
         self.assertRaises(ValueError,g.coarse,rows)
 
+    def test_online_cache_and_trained_graph_have_different_memory_measures(self):
+        quality=dict(changed=0,exceptions=1,counts=dict(kv=9<<20,archive=32<<20))
+        timing=dict(relative=dict(Dense=1.15),us=177.)
+        src={s:dict(quality=dict(Key4=quality),timing=dict(Key4=timing)) for s in g.STARTS}
+        stream=g.extract(247,dict(results=src))['1461']['Key4']
+        self.assertEqual((stream['live'],stream['archive'],stream['exceptions']),(9,32,1))
+        records={a:dict(**names(256,184),text=dict(bpb=.76)) for a in ('Dense','Recent','Key4')}
+        memory={a:dict(pool=256<<20,peak=299<<20) for a in records}
+        clock={a:dict(speedup=1,low=.98,high=1.30,seconds=.13) for a in records}
+        clock['Key4']['speedup']=1.26
+        row=dict(records=records,memory=memory,timing=dict(summary=clock))
+        result=g.prefill(row,248)
+        self.assertEqual(result['timing']['8192']['Key4']['mib'],256)
+        self.assertEqual(result['timing']['8192']['Key4']['range'],[.98,1.30])
+        self.assertEqual(result['readers']['Key4']['wins'],184)
+
+    def test_long_prompts_distinguish_blocked_from_zero_wins(self):
+        eligible=dict(**names(128,64),median=1.,windows=[.8]*32,bpb=.8)
+        miss=dict(**names(128,0),median=-1.,windows=[4.5]*32,bpb=4.5)
+        both={s:dict(Dense=eligible,Recent=eligible,Key4=eligible) for s in g.STARTS}
+        blocked={'1461':dict(Dense=miss),'1462':dict(Dense=eligible)}
+        rows={'8192':dict(eligible=True,readers=both),
+              '16384':dict(eligible=False,readers=blocked),'32768':dict(eligible=False,readers=blocked)}
+        data=g.native_lengths(rows)
+        self.assertEqual(data['1461']['16384']['Dense']['wins'],0)
+        self.assertNotIn('Key4',data['1462']['16384'])
+        blocked['1462']['Key4']=miss
+        self.assertRaises(ValueError,g.native_lengths,rows)
+        del blocked['1462']['Key4']
+        rows['32768']['eligible']=True
+        self.assertRaises(ValueError,g.native_lengths,rows)
+
+    def test_schedule_matches_all_split_and_ranking_budgets(self):
+        rows={arm:dict(**names(256,wins),cost=dict(heads=16,queries=4,splits=2048,dots=13824,
+                 padded=14336,rank_inputs=96000,initial=512,complete=250))
+              for arm,wins in [('Broad',199),('Late',182),('Even',189),('Reverse',2)]}
+        rows['Broad']['vs']=dict(Late=dict(won=20,lost=3))
+        out=g.split_order(rows)
+        self.assertEqual((out['rank'],out['Broad']['initial'],out['Late']['wins']),(6000,32,182))
+        for key in ('splits','rank_inputs','dots','padded'):
+            rows['Even']['cost'][key]+=1
+            self.assertRaises(ValueError,g.split_order,rows)
+            rows['Even']['cost'][key]-=1
+
+    def test_rescues_require_the_same_story(self):
+        records={a:dict(**names(256,k),cost=dict(kept=paths)) for a,k,paths in
+                 [('Base',1,0),('Key4',4,100),('Hit',3,20),('Miss',1,80),('Before',2,5),('BeforeOnly',1,4)]}
+        study=dict(records=records,mechanism=dict(indices=[1,2,3],n=3,
+                   sufficient=dict(n=2),necessary=dict(n=3),unique=2))
+        result=g.hit_results(study)
+        self.assertEqual(result['kept']['Hit'],2)
+        self.assertEqual(result['hitShare'],.2)
+        hit=records['Hit']['scores']
+        hit[0],hit[3]=hit[3],hit[0]  # Same total, one more rescued pair.
+        self.assertRaises(ValueError,g.hit_results,study)
+
+    def test_path_interval_partition_and_digest(self):
+        path=dict(start=16,end=24,depth=3,leaf=21,parts=[[16,20],[20,21],[21,22],[22,24]],
+                  hit=True,before=True)
+        self.assertEqual(g.trace_path(path,18,2,64),[16,24,21,True,True])
+        self.assertRaises(ValueError,g.trace_path,path,24,2,64)  # End is exclusive.
+        self.assertRaises(ValueError,g.trace_path,path,18,2,20)  # No future access.
+        self.assertRaises(ValueError,g.trace_path,dict(path,leaf=22),18,2,64)
+        self.assertRaises(ValueError,g.trace_path,dict(path,parts=path['parts'][:-1]),18,2,64)
+        with TemporaryDirectory() as tmp:
+            file=Path(tmp)/'traces.json'
+            file.write_text('{}')
+            self.assertRaisesRegex(ValueError,'unverified',g.read_traces,file,dict(traces='0'*64))
+
+    def test_trace_spelling_labels_and_scores_are_bound(self):
+        head=[dict(start=a,end=a+2,depth=1,leaf=a,parts=[[a,a+1],[a+1,a+2]],
+                   hit=a in (12,14),before=a in (8,10)) for a in (8,10,12,14)]
+        pair=['Lily','Lucy']
+        records={a:names(1,1) for a in g.TRACE_ARMS}
+        item=dict(index=0,pair=pair,query=815,target=816,first=12,gap=800,
+                  presentations=[dict(spelling=n,heads=[head]*4) for n in pair],
+                  scores={a:r['scores'][0] for a,r in records.items()})
+        parsed=g.trace_example(item,records)
+        self.assertEqual(parsed['choices'][1][10],[12,14,12,True,False])
+        self.assertRaises(ValueError,g.trace_example,dict(item,pair=pair[::-1]),records)
+        item['scores']['Hit']=names(1,0)['scores'][0]
+        self.assertRaises(ValueError,g.trace_example,item,records)
+
     def test_isolated_document(self):
         with TemporaryDirectory() as tmp:
             root=Path(tmp)
