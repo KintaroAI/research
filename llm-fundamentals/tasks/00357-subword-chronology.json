@@ -1,7 +1,7 @@
 {
   "id": "subword-chronology",
   "plan": "llm-fundamentals/tasks/00357-subword-chronology.md",
-  "plan_sha256": "54f060c951cff1af0bb17f114f0fa67d1bc213799940a3212172f6d373b911dd",
+  "plan_sha256": "44b45c759cc5f8c24b81a645d5d32d2d55afc52d735ed7026aa1e2d9eb86dfc2",
   "setup": "Match F359 source IDs, Split selections and F258 dense predictions. Compare identical shuffled pieces with every order scored.",
   "claim": "How much order can a dense reader recover when 16 words or subwords between fragments are hidden?",
   "input": [

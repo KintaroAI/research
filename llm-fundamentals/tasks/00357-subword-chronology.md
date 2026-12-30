@@ -50,7 +50,7 @@ and recount F359 Split for each panel. Confirm the 24 synthetic
 correct paths, all ties, arithmetic, effects of changing later
 words on early predictions and unchanged evaluation weights.
 Use the first eight separate F348 pilot windows as a rehearsal.
-Use 3090 inference, a 90-minute ceiling per stage and no training.
+Use 4090 inference, a 90-minute ceiling per stage and no training.
 
 Primary screen at gap 16. Require Full to get at least 10% complete
 orders, at least 30% of links, at least three points above Split
@@ -65,3 +65,13 @@ on sentence openings as diagnostics. Use 5,000 F359 paired story
 draws. Save raw costs, replay on the same device, and independently
 check all selected paths, source permutations, rates and intervals
 on CPU. Stop on nonfinite values or failed qualification.
+
+
+## Setup repair before scoring
+
+The planned 3090 failed to reproduce the dense reference within
+tolerance. On 8,192 open IDs its top prediction matched 99.6582%
+and mean cost differed by .01247 bits. Stop there on this device.
+Use the original F258 device, the 4090, for both qualification and
+measurement. The same checkpoint, numerical requirements, open
+inputs, scoring, tests and time limits apply. Keep the failed check.

@@ -7,7 +7,7 @@
     "test": "Match F359 source IDs, Split selections and F258 dense predictions. Compare identical shuffled pieces with every order scored.",
     "prerequisite": "Require exact F359 sources and Split selections plus F258 cost and causality checks.",
     "stop": "At least 10% of gapped orders with 30% of links, 3 points over Split and a positive lower bound. Require 45% of touching orders.",
-    "cost": "Frozen F258 on GPU 0.",
+    "cost": "Frozen F258 on the original GPU 1.",
     "evidence": [
       "F359",
       "F258",
