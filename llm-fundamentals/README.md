@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-30)** · 294 experiments listed. [F00288](00288-subword-edits/README.md). The F259 readers edited every same-position noun in 2,560 examples. No analogies transferred. Both F263 readers missed Kate throughout.
+**State (2026-12-30)** · 295 experiments listed. [F00288](00288-subword-edits/README.md). The F259 readers edited every same-position noun in 2,560 examples. No analogies transferred. Both F263 readers missed Kate throughout.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -466,6 +466,7 @@ pip install torch numpy
 | [00291-subword-dictionary](./00291-subword-dictionary/) | Planned | Do 64 learned symbols preserve more text than fixed scalar rounding or fixed dictionaries at the same 96 bytes? |
 | [00292-subword-integrity](./00292-subword-integrity/) | Planned | Beyond the original Kate clue, do previously readable frequent IDs fail both inserted and natural markers after recursive training? |
 | [00293-subword-prefix](./00293-subword-prefix/) | Planned | Can sixteen direct summary positions preserve context value and earlier names for a frozen subword reader? |
+| [00294-subword-reopen](./00294-subword-reopen/) | Planned | Does a 256-ID root predict the most useful 64-ID packet to reopen? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 

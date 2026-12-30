@@ -1,0 +1,77 @@
+{
+  "id": "subword-reopen",
+  "plan": "llm-fundamentals/tasks/00282-subword-reopen.md",
+  "plan_sha256": "085bf9c3ff38296e3d67986039e74dd53644068501fa7ab96537af1bb96e522d",
+  "setup": "Rank quarters from the frozen F279 decoder before opening any original detail, then compare expected mistakes, entropy, fixed and random fetches at matched costs.",
+  "claim": "Does a 256-ID root predict the most useful 64-ID packet to reopen?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "prior",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3,
+      "reason": "Bind F257, F263 and the verified F279 Trained checkpoint and archived packets."
+    },
+    {
+      "metric": "errors",
+      "group": "replay",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Reproduce original 256, 128, 64 and 32-ID greedy outputs."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "isolation",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Plans for both starting depths precede detail and target access."
+    },
+    {
+      "metric": "errors",
+      "group": "donor",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Verify ordered and half-panel substituted quarter packets."
+    },
+    {
+      "metric": "errors",
+      "group": "policy",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Ties, negative gains, zero and full fetch endpoints."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "probability",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Known softmax and entropy and alternate reductions."
+    },
+    {
+      "metric": "errors",
+      "group": "coverage",
+      "op": "==",
+      "limit": 0,
+      "min_count": 5,
+      "reason": "Static frontiers for one to five packets."
+    },
+    {
+      "metric": "errors",
+      "group": "exact",
+      "op": "==",
+      "limit": 0,
+      "min_count": 512,
+      "reason": "Every 448-byte record reproduces the original 256 IDs."
+    }
+  ]
+}

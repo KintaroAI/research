@@ -12,6 +12,8 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+[F294](llm-fundamentals/00294-subword-reopen/README.md) · Does a 256-ID root predict the most useful 64-ID packet to reopen?
+
 [F293](llm-fundamentals/00293-subword-prefix/README.md) · Can sixteen direct summary positions preserve context value and earlier names for a frozen subword reader?
 
 [F292](llm-fundamentals/00292-subword-integrity/README.md) · Beyond the original Kate clue, do previously readable frequent IDs fail both inserted and natural markers after recursive training?
