@@ -2483,6 +2483,8 @@ with a one-to-one constraint got 99.77%, a different task.
 
 ### Training a search key on paired text
 
+[F432] will compare extra search breadth with checking the preceding passage, switching by the gap between anchor scores. Score ordinary words against recent text, random switching and scrambled chronology.
+
 [F426] batched balanced splits at each depth on GPU and matched all 576 paired predictions. The build took 4.15% of serial time and the full test 21.74%. Ordering by time alone saved 62 ms overall but lost 21 older wins. This measures two fixed banks.
 
 [F421] used genuine neighboring passages after similarity search. This gave 71 older paired wins against five with unrelated predecessors. Splitting search between similarity and time gave 74, an uncertain three-win gain on the same F407 and F413 panels.
@@ -4760,7 +4762,7 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-30 the toolbox links all **1075 numbered reports**. The 530 recent records include replications,
+As of 2026-12-30 the toolbox links all **1076 numbered reports**. The 531 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
@@ -4768,7 +4770,7 @@ used open tests and left the closed exam sealed.
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
 | Columns | 121 | [C17]–[C121] | Includes the earlier [C1]–[C16] baselines |
-| LLM fundamentals | 432 | [F22]–[F431] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
+| LLM fundamentals | 433 | [F22]–[F432] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 488 | [V482]–[V489] | Skips 00048 |
 
 A link under *Related* points to a variant, baseline, diagnostic or implementation in the same family. Some earlier
@@ -5366,6 +5368,7 @@ Run `./research check` after editing.
 [F429]: llm-fundamentals/00429-recsa-scale/README.md
 [F430]: llm-fundamentals/00430-subword-trust/README.md
 [F431]: llm-fundamentals/00431-recsa-distance/README.md
+[F432]: llm-fundamentals/00432-subword-neighbor/README.md
 
 [V1]: visual-motor-agent/00001-pixel-agent-and-babbling/README.md
 [V2]: visual-motor-agent/00002-acting-without-reward/README.md

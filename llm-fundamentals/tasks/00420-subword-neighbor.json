@@ -1,0 +1,93 @@
+{
+  "id": "subword-neighbor",
+  "plan": "llm-fundamentals/tasks/00420-subword-neighbor.md",
+  "plan_sha256": "cfef2a528cc5017c60eb156a436e03cd2df7cde9627daf2a5c0dc67caba4687b",
+  "setup": "Spend 96 of 1,214 comparisons on additional anchors or their predecessors by query confidence, using open paired banks, ordinary text prediction, fixed choices, shuffled keys and an equal-rate control.",
+  "claim": "Does checking chronological neighbors on uncertain matches improve the next 32 subwords?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "sources",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Verify F376 and F386 archives, document hashes, models and plans."
+    },
+    {
+      "metric": "errors",
+      "group": "queries",
+      "op": "==",
+      "limit": 0,
+      "min_count": 15360,
+      "reason": "Verify complete active stories and paired bank eligibility over both panels and gaps."
+    },
+    {
+      "metric": "errors",
+      "group": "fill",
+      "op": "==",
+      "limit": 0,
+      "min_count": 45312,
+      "reason": "Reconstruct original fillers inside contiguous 128-ID documents."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "supplied",
+      "op": "==",
+      "limit": 0,
+      "min_count": 512,
+      "reason": "Match Recent and recover the expected advantage over wrong and missing records at each interruption."
+    },
+    {
+      "metric": "errors",
+      "group": "candidates",
+      "op": "==",
+      "limit": 0,
+      "min_count": 16,
+      "reason": "Check direct scan and all branches on real keys."
+    },
+    {
+      "metric": "errors",
+      "group": "damaged",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Test ties, competing directions and predecessor damage."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "median",
+      "op": "==",
+      "limit": 0,
+      "min_count": 15360,
+      "reason": "Verify independent calibration and occupancy across both gaps."
+    },
+    {
+      "metric": "errors",
+      "group": "budget",
+      "op": "==",
+      "limit": 0,
+      "min_count": 64,
+      "reason": "Confirm initial rankings and matched query costs."
+    },
+    {
+      "metric": "errors",
+      "group": "causal",
+      "op": "==",
+      "limit": 0,
+      "min_count": 32,
+      "reason": "Check first predictions after later words change."
+    },
+    {
+      "metric": "errors",
+      "group": "outcomes",
+      "op": "==",
+      "limit": 0,
+      "min_count": 5,
+      "reason": "Verify rate controls, harm margins and decision boundaries."
+    }
+  ]
+}
