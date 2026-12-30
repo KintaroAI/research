@@ -219,5 +219,5 @@ def audit(out, f257, f258, f259, f261, f262, cache):
 
 
 if __name__ == '__main__':
-    assert __debug__ and len(sys.argv) == 7
+    assert __debug__ and len(sys.argv) == 8
     audit(*map(Path,sys.argv[1:]))
