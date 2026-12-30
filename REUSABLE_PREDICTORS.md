@@ -12,18 +12,16 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-[F318](llm-fundamentals/00318-subword-align/README.md) · Can a linear map from 16,384 unrelated paired packets transfer noun edits into Uniform within five points of its own edits?
-
 **29–30 December · [Subword tree](SUBWORD_STUDY.md) until 04:50 Chicago.**
-[F305](llm-fundamentals/00305-subword-roundtrip/README.md) · Mean stayed at 98.00% correct after 16 rewrites, with 1,025 wrong fixed points. Hybrid fell to 73.65% and Edges to 22.28%.
+[F317](llm-fundamentals/00317-subword-borrow/README.md) · Own edits worked in 99.57% for Uniform and 97.97% for Freeze. Borrowed edits gave 3.20% and 48.83%. Analogies still failed.
 
-F299, F310, F312 and F315 check cross-word grouping and controls. F314 and F316 test increased practice. F317 revisits edit transfer.
+F318 tests alignment without the twenty nouns. F299 feeds F310 on the qualified F313 panel, then F312 and F315. F314 feeds F316.
 
 Open work in `/tmp/subtree-1230`
 
 [F299](llm-fundamentals/00299-subword-adjacent/README.md) · [F310](llm-fundamentals/00310-subword-breadth/README.md) · [F312](llm-fundamentals/00312-subword-widerate/README.md)
 [F314](llm-fundamentals/00314-subword-dose/README.md) · [F315](llm-fundamentals/00315-subword-countwords/README.md) · [F316](llm-fundamentals/00316-subword-doseroles/README.md)
-[F317](llm-fundamentals/00317-subword-borrow/README.md)
+[F318](llm-fundamentals/00318-subword-align/README.md)
 
 Keep the closed exam sealed. Count positions and bits separately.
 

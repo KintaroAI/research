@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00305 · All Mean passages stabilized, 1,025 incorrectly. Over 16 writes Hybrid went from 85.45% to 73.65% and Edges from 60.20% to 22.28%. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00317 · With stronger copying the Uniform reader changed the requested noun in 99.57% of sentences with its own edit. Borrowing F259 edits gave 3.20%. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 
@@ -414,6 +414,8 @@ count direct errors for both sets of phrases. Stop before report edits.
 [F304](00304-subword-compact/README.md) uses the same 96-byte root as both search input and text source.
 
 [F305](00305-subword-roundtrip/README.md) tests accuracy and convergence through 16 rounds of readback and rewriting.
+
+[F317](00317-subword-borrow/README.md) tests carrying the same literal noun edit across readers after vocabulary protection.
 
 ## Build & Test Commands
 

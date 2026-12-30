@@ -137,3 +137,5 @@ vocabulary. Recheck each baseline before drawing conclusions.
 * [F304](llm-fundamentals/00304-subword-compact/README.md) · A 96-byte record reached 61.33% on hard pairs. Counting wrong addresses as zero, it returned 53.74% of target passage IDs vs 43.48% uniform.
 
 * [F305](llm-fundamentals/00305-subword-roundtrip/README.md) · Mean stayed at 98.00% correct after 16 rewrites, with 1,025 wrong fixed points. Hybrid fell to 73.65% and Edges to 22.28%.
+
+* [F317](llm-fundamentals/00317-subword-borrow/README.md) · Own edits worked in 99.57% for Uniform and 97.97% for Freeze. Borrowed edits gave 3.20% and 48.83%. Analogies still failed.

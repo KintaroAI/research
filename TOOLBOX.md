@@ -2381,7 +2381,10 @@ candidates. Keep all selection independent of reader scores.
 
 [F316] will check how well four and eight substitutions teach meaningful direction versus explicit words on the frozen writers.
 
-[F317] will check whether the same literal edit still works after training the reader to merge messages.
+[F317] **Recheck edits across versions.** After fixing F288’s
+missing-name problem, Uniform accepted 99.57% of its own
+noun changes but 3.20% of old changes. Freeze kept 48.83%
+of old changes. Neither read any entire old sentence.
 
 [F318] will translate messages across frozen readers by pairing unrelated fragments and holding all test nouns out of the map fit.
 

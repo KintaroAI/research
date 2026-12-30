@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-30)** · 319 experiments listed. [F00305](00305-subword-roundtrip/README.md). All Mean passages stabilized, 1,025 incorrectly. Over 16 writes Hybrid went from 85.45% to 73.65% and Edges from 60.20% to 22.28%.
+**State (2026-12-30)** · 319 experiments listed. [F00317](00317-subword-borrow/README.md). With stronger copying the Uniform reader changed the requested noun in 99.57% of sentences with its own edit. Borrowing F259 edits gave 3.20%.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -489,7 +489,7 @@ pip install torch numpy
 | [00314-subword-dose](./00314-subword-dose/) | Planned | Do four random subwords per 64 meet all vocabulary and reading gates, and improve on one substitution? |
 | [00315-subword-countwords](./00315-subword-countwords/) | Planned | Do raw paired token counts recover lexical categories above chance and controls, within five points of the learned Adjacent key? |
 | [00316-subword-doseroles](./00316-subword-doseroles/) | Planned | Do four random replacements per 64 training IDs improve both handoff arguments and ordinary matching over one replacement? |
-| [00317-subword-borrow](./00317-subword-borrow/) | Planned | Can the F259 Mean edit direction replace a noun on F296 Uniform within five points of its own direction? |
+| [00317-subword-borrow](./00317-subword-borrow/) | Old edits failed | Own edits worked in 99.57% for Uniform and 97.97% for Freeze. Borrowed edits gave 3.20% and 48.83%. Analogies still failed. |
 | [00318-subword-align](./00318-subword-align/) | Planned | Can a linear map from 16,384 unrelated paired packets transfer noun edits into Uniform within five points of its own edits? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
