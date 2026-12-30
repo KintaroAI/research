@@ -13,15 +13,15 @@ do this without task names, announced switches or a human specifying how to divi
 ## Where to resume
 
 **29–30 December · [Subword tree](SUBWORD_STUDY.md) until 04:50 Chicago.**
-[F287](llm-fundamentals/00287-subword-context/README.md) · Adding eight exact IDs to Hybrid helped but cost 2.241 bits per future ID against 2.083 for a slightly cheaper real suffix.
+[F294](llm-fundamentals/00294-subword-reopen/README.md) · Opening the least certain quarter scored 79.60%, beating random at 78.01%. Two halves from the outset reached 92.46% at equal read cost.
 
-Check F294 routing against static coverage and F284 retention. F293 will feed summaries directly to the reader.
+Check F284, F289 and F293 for utility of summary inputs. F295 probes vocabulary loss found in F292.
 
 Open work in `/tmp/subtree-1230`
 
 [F284](llm-fundamentals/00284-subword-adapt/README.md) · [F285](llm-fundamentals/00285-subword-handoff/README.md) · [F286](llm-fundamentals/00286-subword-keyrate/README.md)
 [F289](llm-fundamentals/00289-subword-preserve/README.md) · [F290](llm-fundamentals/00290-subword-neighbors/README.md) · [F291](llm-fundamentals/00291-subword-dictionary/README.md)
-[F293](llm-fundamentals/00293-subword-prefix/README.md) · [F294](llm-fundamentals/00294-subword-reopen/README.md) · [F295](llm-fundamentals/00295-subword-rowrepair/README.md)
+[F293](llm-fundamentals/00293-subword-prefix/README.md) · [F295](llm-fundamentals/00295-subword-rowrepair/README.md)
 
 Keep the closed exam sealed. Count positions and bits separately.
 

@@ -16,20 +16,6 @@
     ]
   },
   {
-    "id": "subword-reopen",
-    "track": "integration",
-    "title": "Does a 256-ID root predict the most useful 64-ID packet to reopen?",
-    "hypothesis": "Use estimated mistakes in a decoded passage to choose which original branch to reopen.",
-    "test": "Rank quarters from the frozen F279 decoder before opening any original detail, then compare expected mistakes, entropy, fixed and random fetches at matched costs.",
-    "prerequisite": "Reproduce F279 at all required heights.",
-    "stop": "Stop for target leakage, corrupt archives or invalid controls.",
-    "cost": "Frozen tree replay and fixed-budget frontiers.",
-    "evidence": [
-      "F263",
-      "F279"
-    ]
-  },
-  {
     "id": "subword-prefix",
     "track": "integration",
     "title": "Can sixteen direct summary positions preserve context value and earlier names for a frozen subword reader?",

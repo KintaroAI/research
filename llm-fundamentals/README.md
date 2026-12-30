@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-30)** · 296 experiments listed. [F00287](00287-subword-context/README.md). An exact eight-ID tail improved a Hybrid history to 2.241 bits per future subword. Spending fewer bytes on the real 62-ID suffix got 2.083.
+**State (2026-12-30)** · 296 experiments listed. [F00294](00294-subword-reopen/README.md). Uncertainty selected a better quarter, 79.60% versus 78.01% random. Two fixed halves with the same two reads reached 92.46%.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -466,7 +466,7 @@ pip install torch numpy
 | [00291-subword-dictionary](./00291-subword-dictionary/) | Planned | Do 64 learned symbols preserve more text than fixed scalar rounding or fixed dictionaries at the same 96 bytes? |
 | [00292-subword-integrity](./00292-subword-integrity/) | Regression confirmed | F263 Mean lost 810 of 5,281 eligible IDs at the leaf. First natural occurrences confirmed 763 of 776 represented losses. |
 | [00293-subword-prefix](./00293-subword-prefix/) | Planned | Can sixteen direct summary positions preserve context value and earlier names for a frozen subword reader? |
-| [00294-subword-reopen](./00294-subword-reopen/) | Planned | Does a 256-ID root predict the most useful 64-ID packet to reopen? |
+| [00294-subword-reopen](./00294-subword-reopen/) | Routing pass | Opening the least certain quarter scored 79.60%, beating random at 78.01%. Two halves from the outset reached 92.46% at equal read cost. |
 | [00295-subword-rowrepair](./00295-subword-rowrepair/) | Planned | Does a full F259 text-table rollback restore natural Mean leaf regressions and preserve ordinary F263 reading? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization

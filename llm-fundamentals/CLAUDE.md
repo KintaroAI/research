@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00287 · An exact eight-ID tail improved a Hybrid history to 2.241 bits per future subword. Spending fewer bytes on the real 62-ID suffix got 2.083. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00294 · Uncertainty selected a better quarter, 79.60% versus 78.01% random. Two fixed halves with the same two reads reached 92.46%. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 
@@ -366,6 +366,8 @@ count direct errors for both sets of phrases. Stop before report edits.
 [F282](00282-subword-repair/README.md) counts corrections, headers, index costs and per-passage fallback in actual files.
 
 [F287](00287-subword-context/README.md) tests future likelihood on reconstructed context with an exact tail and matched suffixes.
+
+[F294](00294-subword-reopen/README.md) uses expected mistakes to select a true subtree before opening any original detail.
 
 ## Build & Test Commands
 

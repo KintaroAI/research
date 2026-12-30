@@ -2259,7 +2259,10 @@ leaf before blaming the deeper decoder.
 
 [F293] will use sixteen summary positions directly in a frozen language model and look for real benefits on later predictions and name recall.
 
-[F294] will use estimated mistakes in a decoded passage to choose which original branch to reopen.
+[F294] **Rank optional detail by expected mistakes.** After an existing
+root read, fetching the least certain quarter won 1.59 points over
+uniform. From scratch two half packets gave 92.46% against 79.60%
+for root plus quarter. Charge the initial read.
 
 [F295] will check whether changing the shared text table helped cause the discovered subword losses.
 
