@@ -6,6 +6,10 @@ import sys
 from site_core import layout,require
 
 CARDS=[
+    ('drift','F361 and F364 · Search keys','Same text, different search results',
+     'Pick one of four pieces. Compare retrieving it from the original words, the reopened tree and two shortcuts.'),
+    ('homographs','F363 · Ambiguous words','Which kind of bow?',
+     'Choose the example with the same meaning. See what changes when we replace the ambiguous word in every passage.'),
     ('ordering','F359 · Shuffled text','Can you put a story back in order?',
      'Try four shuffled passages yourself. Compare the model’s choice with the original, then hide the text between pieces.'),
     ('recall','F342, F348 and F352 · Story recall','When should memory stay closed?',

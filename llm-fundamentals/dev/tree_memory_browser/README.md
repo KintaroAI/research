@@ -96,3 +96,16 @@ or compare model forecasts. The scores use all eligible passages.
 NODE_PATH="$HOME/node_modules" node qa-ordering.js "$P/ordering.html"
 ../venv/bin/python -B overview.py "$P"
 ```
+
+## Search and ambiguous words
+
+Recompute all six first-place scores on F364 and inspect all 4,096
+questions in its first bank. The spelling examples come directly from
+[F363](../../00363-subword-homographs/README.md)'s own checked page.
+
+```sh
+../venv/bin/python -B drift.py "$D" "$P/drift.html"
+NODE_PATH="$HOME/node_modules" node qa-drift.js "$P/drift.html"
+cp "$D/llm-fundamentals/exp_00363/001_homographs/examples.html" "$P/homographs.html"
+../venv/bin/python -B overview.py "$P"
+```

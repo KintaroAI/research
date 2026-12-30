@@ -1,0 +1,45 @@
+<style>
+#match{white-space:pre-wrap;font:1.15rem/1.5 Georgia,serif;overflow-wrap:anywhere;margin:.65rem 0}
+#summary{display:flex;gap:.8rem 2rem;flex-wrap:wrap}
+#summary small{display:block}
+#stats tbody tr.chosen{background:var(--soft)}
+#stats button{min-height:28px;text-align:left;border:none;color:var(--green);background:transparent;padding:.2rem .15rem}
+#stats button:hover{text-decoration:underline}
+#stats td:first-child{min-width:11rem}
+#stats td{font-variant-numeric:tabular-nums}
+#stats .bar{display:inline-block;height:.5rem;background:var(--green);margin-right:.35rem}
+#stats td:nth-child(3){min-width:130px}
+.inside{font:1.15rem/1.5 Georgia,serif;margin-top:.7rem;white-space:pre-wrap;overflow-wrap:anywhere}
+</style>
+<p class="lead">Each passage was compressed into a single parent. Choose a 16-subword
+fragment and try to find its parent among 1,024 records. Does the search key still work
+after the tree has recovered the text?</p>
+<div class="controls"><button id="previous">←</button>
+<label>Record <input type="number" id="row" min="1" max="1024"></label><button id="next">→</button>
+<span id="segment">Piece </span></div>
+<div class="grid">
+<div class="block"><small>Original · query highlighted</small><div class="inside" id="input"></div></div>
+<div class="block"><small id="survived"></small><div class="inside" id="copy"></div></div>
+</div>
+<div class="controls"><button id="lost">Intact but missed</button><button id="restore">Found by the new head</button>
+<button id="broken">Damaged text</button><button id="failed">Original key also fails</button></div>
+<h2>Which passage won?</h2>
+<p class="sub">Choose a method in the table. Rank 1 is a correct match. Scores at right
+use all 8,192 passages, each tested four times.</p>
+<div id="summary"></div>
+<div class="block" style="margin-top:1rem"><small id="winner"></small><div id="match"></div></div>
+<div class="scroll"><table id="stats"><thead><tr><th>Method</th><th>This rank</th>
+<th>First overall</th><th>Top ten</th><th>First if intact</th></tr></thead><tbody></tbody></table></div>
+<p class="sub">Here you can inspect every question from the first bank.
+“First if intact” keeps only parents whose 64 subwords all survived. Competing records
+are still in play, including those with damaged text.</p>
+<h2>Why search can change</h2>
+<p>Original keys come from the four pieces before packing. The tree learns to predict
+the original words from the messages it unpacks. Many different messages can give the
+same answer. The search projection is sensitive to some of those differences.</p>
+<p>The recovered-key predictor learns to reproduce the average key after unpacking.
+The original-key predictor learns from the average before packing. Neither needs to open
+the parent at search time. Re-encoding does extra work to recover the text first.</p>
+<p class="sub">All methods compare the same query with one average or projected key per
+parent. A rank uses a full search by cosine similarity. The two cosine measurements above
+compare the chosen piece’s key to its own original, independent of ranking.</p>
