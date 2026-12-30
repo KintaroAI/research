@@ -42,7 +42,7 @@ NEUTRAL=('did','good')
 SOURCES=(43,44,45)
 POS=np.repeat([4,11],12)
 DONORS=np.r_[:384,768:1152]
-CAP=64
+CAP=512
 ARCHIVES={
     257:('corpus','3b37f8b44f39fb6dbdca7bf8cd12cef60cc5f3bc0d63ba89aa79bff6596d971b'),
     313:('filtered','620fc9ef11d10677dce731a84580920924bd793738cfe0b9efaae11a2a33d508'),
