@@ -78,9 +78,10 @@ def provenance(repo,row,logs):
         require(len(content)>0,key+' empty '+step)
         evidence[key+'/'+step+'.log']=content
     extra={}
-    if n==381:
+    if n in (381,411):
         # Separate independent audit repair after capturing the original manifest.
-        path='llm-fundamentals/dev/audit381_paths.py'
+        module={381:'audit381_paths',411:'audit411_chain'}[n]
+        path='llm-fundamentals/dev/'+module+'.py'
         extra[path]=git_digest(entries[path])
         checked(ROOT/path,extra[path])
     details=dict(tag=row['tag'],commit=rev,result=row['result'],report=folder,

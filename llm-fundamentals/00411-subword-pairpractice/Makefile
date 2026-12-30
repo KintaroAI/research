@@ -14,4 +14,4 @@ preflight run verify:
 	timeout 2550 $(PYTHON) -Bu ../dev/subword_pairpractice.py $@ $(ARGS)
 	$(if $(filter verify,$@),$(MAKE) --no-print-directory audit)
 audit:
-	CUDA_VISIBLE_DEVICES="" timeout 2550 $(PYTHON) -B ../dev/audit411.py $(ARGS)
+	CUDA_VISIBLE_DEVICES="" timeout 2550 $(PYTHON) -B ../dev/audit411_chain.py $(ARGS)
