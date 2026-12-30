@@ -1,0 +1,61 @@
+{
+  "id": "subword-chronology",
+  "plan": "llm-fundamentals/tasks/00357-subword-chronology.md",
+  "plan_sha256": "54f060c951cff1af0bb17f114f0fa67d1bc213799940a3212172f6d373b911dd",
+  "setup": "Match F359 source IDs, Split selections and F258 dense predictions. Compare identical shuffled pieces with every order scored.",
+  "claim": "How much order can a dense reader recover when 16 words or subwords between fragments are hidden?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "panels",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3,
+      "reason": "Restore all three sets of shuffled fragments from F348"
+    },
+    {
+      "metric": "errors",
+      "group": "model",
+      "op": "==",
+      "limit": 0,
+      "min_count": 8192,
+      "reason": "Check F258 held-out scores without fitting"
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "paths",
+      "op": "==",
+      "limit": 0,
+      "min_count": 24,
+      "reason": "Verify all possible correct orders, constant costs and tie handling"
+    },
+    {
+      "metric": "errors",
+      "group": "causal",
+      "op": "==",
+      "limit": 0,
+      "min_count": 8,
+      "reason": "Require identical shared prefixes and no test leakage"
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "methods",
+      "op": "==",
+      "limit": 0,
+      "min_count": 5,
+      "reason": "Check full and adjacent pricing at both boundaries and interiors"
+    },
+    {
+      "metric": "errors",
+      "group": "tests",
+      "op": "==",
+      "limit": 0,
+      "min_count": 7,
+      "reason": "Verify floors and interval decisions"
+    }
+  ]
+}

@@ -12,6 +12,8 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+[F369](llm-fundamentals/00369-subword-chronology/README.md) · How much order can a dense reader recover when 16 words or subwords between fragments are hidden?
+
 [F368](llm-fundamentals/00368-subword-attachments/README.md) · Does an ordinary Paired search key match the same actor-to-meaning assignment even when the first actor changes position?
 
 [F367](llm-fundamentals/00367-subword-shortbits/README.md) · Can four 64-ID roots recover at least two points more than two 128-ID roots at both byte budgets?
