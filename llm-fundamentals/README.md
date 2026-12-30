@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-29)** · 231 experiments listed. [F00214](00214-bridge-long/README.md). The wider final layer kept 112 and 107 medium names but zero beyond its reach on the original placements.
+**State (2026-12-29)** · 232 experiments listed. [F00214](00214-bridge-long/README.md). The wider final layer kept 112 and 107 medium names but zero beyond its reach on the original placements.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -403,6 +403,7 @@ pip install torch numpy
 | [00228-fold-scatter](./00228-fold-scatter/) | Planned | Can Fold128 retain paired name choices on fresh scattered pages? |
 | [00229-forest-replay](./00229-forest-replay/) | Planned | Can opening high-mass branches beat matched choices after binary carries? |
 | [00230-forest-frontier](./00230-forest-frontier/) | Planned | Can an immutable tree preserve Fold128 quality by opening recent branches? |
+| [00231-fold-tune](./00231-fold-tune/) | Planned | Can 5,000 ordinary updates rescue Fold128 recall on both placements and preserve byte prediction? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 

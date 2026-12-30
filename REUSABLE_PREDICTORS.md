@@ -12,6 +12,8 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+[F231](llm-fundamentals/00231-fold-tune/README.md) · Can 5,000 ordinary updates rescue Fold128 recall on both placements and preserve byte prediction?
+
 [F230](llm-fundamentals/00230-forest-frontier/README.md) · Can an immutable tree preserve Fold128 quality by opening recent branches?
 
 [F229](llm-fundamentals/00229-forest-replay/README.md) · Can opening high-mass branches beat matched choices after binary carries?

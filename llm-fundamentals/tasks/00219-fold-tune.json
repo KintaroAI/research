@@ -1,0 +1,117 @@
+{
+  "id": "fold-tune",
+  "plan": "llm-fundamentals/tasks/00219-fold-tune.md",
+  "plan_sha256": "1152a1c0993944c758fad6f772596ee4e3953cb24c990f0c15ebf6c51b64aaba",
+  "setup": "Reproduce both native 8K name probes and ordinary losses. Check true gradients, causal edits and matching update schedules.",
+  "claim": "Can 5,000 ordinary updates rescue Fold128 recall on both placements and preserve byte prediction?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "training",
+      "op": "==",
+      "limit": 0,
+      "min_count": 20000,
+      "reason": "Use only distinct rows within each F146 training schedule and verify stream and fixture hashes."
+    },
+    {
+      "metric": "max",
+      "group": "text",
+      "op": "<=",
+      "limit": 1e-06,
+      "min_count": 128,
+      "reason": "Reproduce F223 ordinary losses per passage."
+    },
+    {
+      "metric": "max",
+      "group": "shift",
+      "op": "<=",
+      "limit": 1e-06,
+      "min_count": 4096,
+      "reason": "Reproduce Dense and Fold128 scores on F227."
+    },
+    {
+      "metric": "max",
+      "group": "scatter",
+      "op": "<=",
+      "limit": 0.01,
+      "min_count": 4096,
+      "reason": "Reproduce F228 candidate scores across GPU types."
+    },
+    {
+      "metric": "max",
+      "group": "wins",
+      "op": "<=",
+      "limit": 1,
+      "min_count": 16,
+      "reason": "At most one paired count difference per initial gap and reader."
+    },
+    {
+      "metric": "min",
+      "group": "dense",
+      "op": ">=",
+      "limit": 80,
+      "min_count": 8,
+      "reason": "Dense must qualify on both gaps, starts and placements."
+    },
+    {
+      "metric": "min",
+      "group": "effect",
+      "op": ">",
+      "limit": 0,
+      "min_count": 8,
+      "reason": "The first mention influences Dense in the correct direction."
+    }
+  ],
+  "control": [
+    {
+      "metric": "max",
+      "group": "future",
+      "op": "<=",
+      "limit": 1e-05,
+      "min_count": 4,
+      "reason": "BF16 edits preserve earlier logits in both training paths."
+    },
+    {
+      "metric": "min",
+      "group": "visible",
+      "op": ">=",
+      "limit": 0.001,
+      "min_count": 4,
+      "reason": "Each edit changes visible logits."
+    },
+    {
+      "metric": "errors",
+      "group": "optimizer",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Fresh moments, changing parameters and correct step count in disposable checks."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "max",
+      "group": "output",
+      "op": "<=",
+      "limit": 0.05,
+      "min_count": 2,
+      "reason": "BF16 Fold attention versus direct FP64, relative L2 error at both window sizes."
+    },
+    {
+      "metric": "max",
+      "group": "gradient",
+      "op": "<=",
+      "limit": 0.05,
+      "min_count": 2,
+      "reason": "BF16 Fold gradient versus direct FP64, relative L2 error at both window sizes."
+    },
+    {
+      "metric": "max",
+      "group": "audit",
+      "op": "<=",
+      "limit": 1e-06,
+      "min_count": 32,
+      "reason": "Check real candidate likelihoods independently before continuing."
+    }
+  ]
+}
