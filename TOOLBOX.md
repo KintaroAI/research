@@ -2465,7 +2465,7 @@ location advantage remained uncertain. Count extra comparisons.
 fields kept 37.37%. Counting literal matches gave 14.99%. 3 bytes
 kept 34.24% but only 567 distinct addresses in 768 excerpts.
 
-[F336] will compare grouped trees with chronological wiring on the same frozen addresses and the same search budget.
+[F336] grouped 384 [F331] addresses offline. At 78 interior scores plus 24 leaf scores it recovered 64.19% of the full top ten, versus 27.41% in source order and 26.16% for 102 random leaves. Precision was 46.80% versus 45.77% full. FP16 interior vectors cost over 14 times the packed leaves by themselves. Do not infer a speedup.
 
 ### Reading compressed history for prediction
 

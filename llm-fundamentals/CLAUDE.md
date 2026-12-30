@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00334 · Four IDs per group classified 38.16% versus 26.15% with one. Weighting consistency added no clear benefit. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00336 · 102 comparisons in a grouped tree recovered 64.19% of the nearest ten, against 27.41% in source order. Interior storage dominates. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 
@@ -456,6 +456,8 @@ count direct errors for both sets of phrases. Stop before report edits.
 [F327](00327-subword-sibling/README.md) Use make test preflight, run and verify. Preserve the 3090 and F314 IDs for replay. Score missing neighbors, cross-word retrieval and old versus new packets separately.
 
 [F334](00334-subword-signatures/README.md) Use make test preflight, run and verify on CPU. Choose signatures on the F313 side and score F330 natural and identical-context pairs separately.
+
+[F336](00336-subword-beam/README.md) Run make test preflight, run and verify on CPU. Count internal scores, leaf reads, stored bytes and offline sorting. Apply the word exclusion only after routing.
 
 ## Build & Test Commands
 

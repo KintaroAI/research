@@ -2071,3 +2071,8 @@ Predicting a missing branch can work without learning an address that transfers 
 
 **30 December 2026.** [F334](llm-fundamentals/00334-subword-signatures/README.md)
 A few IDs transfer more reliably than one. Keep the full prototype, neutral text, frequency-matched deletion and labeled versus label-free distinctions.
+
+## Price parent vectors before claiming efficient search
+
+**30 December 2026.** [F336](llm-fundamentals/00336-subword-beam/README.md)
+Grouping similar keys improves selective search on the frozen F331 bank. Full precision is possible without returning identical passages. Count internal memory, offline grouping, vector comparisons and payloads separately.
