@@ -72,3 +72,15 @@ the tree with the word selector or click on a leaf.
 NODE_PATH="$HOME/node_modules" node qa-clusters.js "$P/clusters.html"
 ../venv/bin/python -B overview.py "$P"
 ```
+
+## Story recall
+
+Recounts 8,192 observed starts per panel and all F352 openings. Select
+a false alarm or a refused record, then compare banks and per-subword
+probabilities.
+
+```sh
+../venv/bin/python -B recall.py "$D" "$P/recall.html"
+NODE_PATH="$HOME/node_modules" node qa-recall.js "$P/recall.html"
+../venv/bin/python -B overview.py "$P"
+```

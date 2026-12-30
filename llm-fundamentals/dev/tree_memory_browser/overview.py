@@ -6,6 +6,8 @@ import sys
 from site_core import layout,require
 
 CARDS=[
+    ('recall','F342, F348 and F352 · Story recall','When should memory stay closed?',
+     'Try the same story with its past available or missing. Inspect helpful and harmful openings one subword at a time.'),
     ('clusters','F350, F351 and F353 · Categories','Explore the word tree',
      'Follow a word through all its branches. Remove the noun or switch to simple counts and see whether the groups change.'),
     ('direction','F344 and F345 · Prediction','Ask for the past or future',
