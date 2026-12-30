@@ -1,5 +1,23 @@
 [
   {
+    "id": "subword-roundtrip",
+    "track": "integration",
+    "title": "Can F263 Mean keep additional damage within one point over 16 text round trips while preserving at least 95% of the original IDs?",
+    "hypothesis": "Measure what survives sixteen successive copies through the tree.",
+    "test": "Freeze F263 Mean, F289 Both, F280 Hybrid, F296 Uniform and F298 Both if verified. Re-encode only greedy output IDs for 16 passes on the report and separate paired handoffs.",
+    "prerequisite": "Verified checkpoints and known pass-one predictions.",
+    "stop": "Stop on changed inputs, failed admission, drift or 30-minute timeout.",
+    "cost": "Five frozen models on the 4090. Sixteen successive rounds on stories and handoffs.",
+    "evidence": [
+      "F263",
+      "F280",
+      "F285",
+      "F289",
+      "F296",
+      "F298"
+    ]
+  },
+  {
     "id": "subword-compact",
     "track": "integration",
     "title": "Can one frozen 96-byte root retain useful story matching and readable subwords together after fitting only a search projection?",

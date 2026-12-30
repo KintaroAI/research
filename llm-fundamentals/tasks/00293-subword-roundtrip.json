@@ -1,0 +1,93 @@
+{
+  "id": "subword-roundtrip",
+  "plan": "llm-fundamentals/tasks/00293-subword-roundtrip.md",
+  "plan_sha256": "aa1d7e0b8543dfcaa55f9fc4657e855a0471095ad2a43190c3c9754a23770df2",
+  "setup": "Freeze F263 Mean, F289 Both, F280 Hybrid, F296 Uniform and F298 Both if verified. Re-encode only greedy output IDs for 16 passes on the report and separate paired handoffs.",
+  "claim": "Can F263 Mean keep additional damage within one point over 16 text round trips while preserving at least 95% of the original IDs?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "sources",
+      "op": "==",
+      "limit": 0,
+      "min_count": 6,
+      "reason": "Bind F257, F263, F280, F285, F289 and F296. Lock the availability of F298."
+    },
+    {
+      "metric": "errors",
+      "group": "rows",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2048,
+      "reason": "Reconstruct the full F263 report with the exact stride and IDs."
+    },
+    {
+      "metric": "errors",
+      "group": "masks",
+      "op": "==",
+      "limit": 0,
+      "min_count": 24,
+      "reason": "Validate name IDs and source-defined frequency and neighbor groups."
+    },
+    {
+      "metric": "errors",
+      "group": "events",
+      "op": "==",
+      "limit": 0,
+      "min_count": 384,
+      "reason": "Select distinct actor-reversal pairs with balanced event locations."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "writers",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Reproduce all 2,048 archived packets and first predictions per writer and F285 Mean handoffs."
+    },
+    {
+      "metric": "errors",
+      "group": "wire",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Verify 96-byte transport independently and lossless 112-byte reference."
+    },
+    {
+      "metric": "errors",
+      "group": "erased",
+      "op": "==",
+      "limit": 0,
+      "min_count": 32,
+      "reason": "Delete the source and check half-panel donor response with saved packets."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "histories",
+      "op": "==",
+      "limit": 0,
+      "min_count": 8,
+      "reason": "Identity, global collapse, distinct fixed errors, cycles, transients, repairs, switches and erasures."
+    },
+    {
+      "metric": "errors",
+      "group": "parser",
+      "op": "==",
+      "limit": 0,
+      "min_count": 768,
+      "reason": "Exact event labels and planted reversals, missing nouns and invalid verbs."
+    },
+    {
+      "metric": "errors",
+      "group": "decision",
+      "op": "==",
+      "limit": 0,
+      "min_count": 5,
+      "reason": "Check cumulative damage, interval boundary, fidelity, donor separation and concentration."
+    }
+  ]
+}

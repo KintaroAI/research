@@ -12,6 +12,8 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+[F305](llm-fundamentals/00305-subword-roundtrip/README.md) · Can F263 Mean keep additional damage within one point over 16 text round trips while preserving at least 95% of the original IDs?
+
 [F304](llm-fundamentals/00304-subword-compact/README.md) · Can one frozen 96-byte root retain useful story matching and readable subwords together after fitting only a search projection?
 
 **29–30 December · [Subword tree](SUBWORD_STUDY.md) until 04:50 Chicago.**

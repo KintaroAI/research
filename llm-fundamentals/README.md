@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-30)** · 305 experiments listed. [F00289](00289-subword-preserve/README.md). Practicing the old writer on current training text preserved 98.63% old-packet accuracy and 97.23% on new packets while learning synopsis search.
+**State (2026-12-30)** · 306 experiments listed. [F00289](00289-subword-preserve/README.md). Practicing the old writer on current training text preserved 98.63% old-packet accuracy and 97.23% on new packets while learning synopsis search.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -477,6 +477,7 @@ pip install torch numpy
 | [00302-subword-roletransfer](./00302-subword-roletransfer/) | Planned | Does uniform subword practice restore both explicit handoff arguments and access to roles from a single expanded passage root? |
 | [00303-subword-samepacket](./00303-subword-samepacket/) | Planned | Can one F289 Both packet support cross-word family matching and exact recovery of the chosen text? |
 | [00304-subword-compact](./00304-subword-compact/) | Planned | Can one frozen 96-byte root retain useful story matching and readable subwords together after fitting only a search projection? |
+| [00305-subword-roundtrip](./00305-subword-roundtrip/) | Planned | Can F263 Mean keep additional damage within one point over 16 text round trips while preserving at least 95% of the original IDs? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 
