@@ -83,3 +83,5 @@ vocabulary. Recheck each baseline before drawing conclusions.
 * [F279](llm-fundamentals/00279-subword-depth/README.md) · The trained tree reached 98.31%, 92.46% and 71.24% at 64, 128 and 256. Only 40.71% of IDs outside the frequent 100 survived at 256.
 
 * [F280](llm-fundamentals/00280-subword-trits/README.md) · Hard 96 and 103-byte roots restored 85.45% and 85.94% of 64 IDs. Only 6 and 11 whole passages survived out of 2,048.
+
+* [F292](llm-fundamentals/00292-subword-integrity/README.md) · F263 Mean lost 810 of 5,281 eligible IDs at the leaf. First natural occurrences confirmed 763 of 776 represented losses.

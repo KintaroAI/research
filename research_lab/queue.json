@@ -47,23 +47,6 @@
     ]
   },
   {
-    "id": "subword-integrity",
-    "track": "integration",
-    "title": "Beyond the original Kate clue, do previously readable frequent IDs fail both inserted and natural markers after recursive training?",
-    "hypothesis": "Measure which tokens become inaccessible when a working leaf learns to merge.",
-    "test": "Compare all 10,000 IDs in four contexts and eight positions across F259, F263 and F279, then open real story packets through the available depths.",
-    "prerequisite": "Reproduce F259, F263 and the extended F279 reader.",
-    "stop": "Stop on incorrect readings of archived controls.",
-    "cost": "Five saved readers and balanced carrier and natural panels.",
-    "evidence": [
-      "F257",
-      "F259",
-      "F263",
-      "F279",
-      "F288"
-    ]
-  },
-  {
     "id": "subword-dictionary",
     "track": "integration",
     "title": "Do 64 learned symbols preserve more text than fixed scalar rounding or fixed dictionaries at the same 96 bytes?",

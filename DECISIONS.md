@@ -1981,3 +1981,8 @@ found matching predicted consequences could identify an event despite errors in 
 
 **30 December 2026.** [F273](llm-fundamentals/00273-subword-future/README.md)
 beat the temporal controls without improving related-word search. Keep centered variance as well as rank and usage to identify almost constant keys.
+
+## Require vocabulary checks for a readable tree
+
+**30 December 2026.** [F292](llm-fundamentals/00292-subword-integrity/README.md)
+A running-token score can hide complete loss of individually common words. Include an equal-type panel and report before-to-after changes on natural examples. Keep the score on ordinary running text as a separate measure.

@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-30)** · 296 experiments listed. [F00280](00280-subword-trits/README.md). Hybrid and Trit recovered 85.45% and 85.94% at 96 and 103 bytes. Only 6 and 11 whole blocks survived among 2,048.
+**State (2026-12-30)** · 296 experiments listed. [F00292](00292-subword-integrity/README.md). F263 Mean lost 810 of 5,281 eligible IDs at the leaf. Of the 776 represented in stories, 763 regressed there too.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -464,7 +464,7 @@ pip install torch numpy
 | [00289-subword-preserve](./00289-subword-preserve/) | Planned | Does restoring active examples while fitting synopsis search preserve both existing and newly written packets? |
 | [00290-subword-neighbors](./00290-subword-neighbors/) | Planned | Does a projected Synopsis key reliably find another expression for the same animal family across stories and positions? |
 | [00291-subword-dictionary](./00291-subword-dictionary/) | Planned | Do 64 learned symbols preserve more text than fixed scalar rounding or fixed dictionaries at the same 96 bytes? |
-| [00292-subword-integrity](./00292-subword-integrity/) | Planned | Beyond the original Kate clue, do previously readable frequent IDs fail both inserted and natural markers after recursive training? |
+| [00292-subword-integrity](./00292-subword-integrity/) | Regression confirmed | F263 Mean lost 810 of 5,281 eligible IDs at the leaf. First natural occurrences confirmed 763 of 776 represented losses. |
 | [00293-subword-prefix](./00293-subword-prefix/) | Planned | Can sixteen direct summary positions preserve context value and earlier names for a frozen subword reader? |
 | [00294-subword-reopen](./00294-subword-reopen/) | Planned | Does a 256-ID root predict the most useful 64-ID packet to reopen? |
 | [00295-subword-rowrepair](./00295-subword-rowrepair/) | Planned | Does a full F259 text-table rollback restore natural Mean leaf regressions and preserve ordinary F263 reading? |

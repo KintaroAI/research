@@ -2245,7 +2245,11 @@ eliminated the effect. F263 lost Kate on every example before editing.
 
 [F291] will compare learned symbol dictionaries with fixed dictionaries and scalar quantization at 96 bytes.
 
-[F292] will measure which tokens become inaccessible when a working leaf learns to merge.
+[F292] **Count types as well as tokens.** Test whether familiar IDs
+are still readable in at least 24 of 32 fixed placements. F263
+Mean lost 810 of 5,281 eligible IDs completely. Real stories
+confirmed 763 of 776 represented losses. Test at the original
+leaf before blaming the deeper decoder.
 
 [F293] will use sixteen summary positions directly in a frozen language model and look for real benefits on later predictions and name recall.
 
