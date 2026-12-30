@@ -1,0 +1,83 @@
+<style>
+.controls{display:flex;gap:.75rem;align-items:center;flex-wrap:wrap}
+.controls label{flex-wrap:wrap}
+#story{width:5.5rem;border:1px solid #a8bcb8;border-radius:5px;padding:.48rem}
+#bankCount{font-weight:700}
+#scale{width:min(28rem,100%);accent-color:var(--green)}
+#size{display:flex;gap:.5rem 1rem;align-items:center;flex-wrap:wrap}
+#chart{margin:.8rem 0}
+.metric{display:grid;grid-template-columns:8rem minmax(50px,1fr) 4.5rem;gap:.7rem;align-items:center;margin:.52rem 0;font-variant-numeric:tabular-nums}
+.rail{height:1rem;background:#eef2f2;border-radius:3px;overflow:hidden}
+.rail span{display:block;height:100%;background:var(--green)}
+.metric:nth-child(2) .rail span{background:var(--blue)}
+.metric:nth-child(3) .rail span{background:#b5711a}
+.metric b{text-align:right}
+#signal{display:flex;gap:.7rem;align-items:center;margin:.75rem 0;flex-wrap:wrap}
+.badge{font-size:.86rem;background:#eff2f2;border-radius:4px;display:inline-block;padding:.28rem .52rem}
+.good{background:var(--soft);color:#005244}.bad{background:#fff0d5;color:#794407}
+.phrase{font:1.24rem/1.44 Georgia,serif;white-space:pre-wrap;overflow-wrap:anywhere;margin:.15rem 0 .66rem}
+.focus{font-size:1.42rem}
+.eyebrow{font-weight:bold;letter-spacing:.06em;text-transform:uppercase;font-size:.8rem;color:var(--faint)}
+#cue{color:var(--blue)}
+#context{border-top:1px solid var(--line);padding-top:.84rem;margin-top:.95rem}
+#position{font-variant-numeric:tabular-nums;margin:.5rem 0}
+#patch{background:var(--soft);border-left:3px solid var(--green);padding:.6rem .88rem;margin:1.05rem 0;max-width:none}
+#decision{font-weight:600}
+tr.live{background:var(--soft);font-weight:600}
+td button{padding:.28rem .45rem;font-size:.85rem;min-height:32px;white-space:nowrap}
+table th{white-space:nowrap}
+@media(max-width:620px){header b{display:none}.metric{grid-template-columns:5rem 1fr 3.55rem;gap:.4rem;font-size:.86rem}.controls{gap:.48rem}.phrase{font-size:1.15rem}.controls button{font-size:.88rem}}
+</style>
+<p class="lead">Start with a quote of eight consecutive subwords. Find where they appeared and recall the next eight. Each story fragment is stored in two 96-byte messages. Can a small search find the right one among 16,384?</p>
+<h2>What happens as the bank grows?</h2>
+<div class="block">
+<div id="size"><label for="scale" id="bankCount"></label><input id="scale" type="range" min="0" max="4" value="4" step="1"></div>
+<div class="controls" id="cuts" aria-label="How many winners to count">
+<button data-cut="1" aria-pressed="true">First choice</button>
+<button data-cut="16" aria-pressed="false">Top 16</button>
+<button data-cut="128" aria-pressed="false">Top 128</button>
+</div>
+<p class="sub">Share of 65,536 questions with the original half among the chosen candidates.</p>
+<div id="chart" aria-live="polite"></div>
+<p class="sub" id="offer"></p>
+</div>
+<p>F405 scores every half in the bank. Hybrid uses independent messages. Three predicts both keys from a shared 192-byte root. Shuffled uses Hybrid’s packets with a reader trained on reassigned quotes within the same story. The slider changes the size of this first search. The examples below always use the full bank.</p>
+<h2>Read one answer</h2>
+<p>Dense scans every key. It can rerank candidates by projecting a second pair of keys for their children. Sum adds each packet’s score to its stronger child’s score. Child decides by the child score alone after shortlisting. Damaged keeps each packet’s own score but adds a different packet’s child score.</p>
+<p>For a cheaper search, Grouped puts similar keys together in a balanced tree. Arrival keeps the original story order. Width limits how many branches survive each level. At the bottom, the 16 best packets enter the same reranking step at every width. A joint hit needs the correct passage and all eight continuation IDs. Each ID identifies one subword.</p>
+<div class="block">
+<div class="controls">
+<label>Reader <select id="reader"></select></label>
+<label>Story <input type="number" min="1" max="512" value="1" id="story"></label>
+<label>Quote <select id="slot"></select></label>
+<button id="prev" aria-label="Previous quote">←</button><button id="next" aria-label="Next quote">→</button>
+</div>
+<div class="controls" id="jump">
+<button id="restored">Reranking restores all</button><button id="lost">Sparse search loses it</button>
+<button id="new">Sparse restores a dense miss</button><button id="copied">Right place, wrong words</button>
+</div>
+<p id="position" class="sub" role="status"></p>
+<div class="grid">
+<div><span class="eyebrow">Supplied quote</span><div id="cue" class="phrase focus"></div></div>
+<div><span class="eyebrow">Expected continuation</span><div id="target" class="phrase focus"></div></div>
+</div>
+<div id="signal"></div>
+<div class="grid" id="context">
+<div><span class="eyebrow">Quote where the reader landed</span><div id="chosen" class="phrase"></div>
+<p id="source" class="sub"></p></div>
+<div><span class="eyebrow">Answer from stored message</span><div id="answer" class="phrase"></div>
+<p id="count" class="sub"></p></div>
+</div>
+<p id="patch" role="status"></p>
+<p class="sub">Gold marks changed subword IDs. The quote at the selected address comes from the original story for checking. The reader receives only the supplied quote, the index and the stored messages. The answer is a decoded continuation. It can start or end inside a word.</p>
+</div>
+<h2>Where did answers go missing?</h2>
+<p>Select a row to try that reader above. Offered means the original half survived shortlisting. The Scores column counts search dot products including the extra child votes. Every choice then uses the same four local scores and one answer decode.</p>
+<div class="scroll"><table>
+<thead><tr><th>Reader</th><th>Scores</th><th>Offered</th><th>Passage</th><th>IDs right</th><th>Joint</th><th>Joint rate</th></tr></thead>
+<tbody id="totals"></tbody>
+</table></div>
+<p id="decision"></p>
+<p id="literally"></p>
+<p class="sub">F405, F410 and F412. The examples cover 4,096 questions from the first 512 report stories. Totals use all 65,536. The experiment keeps repeated quotes. Queries match exact text at known boundaries. These numbers measure one static bank. Fewer comparisons do not establish a wall-time speedup.</p>
+<p class="sub"><a href="traverse.html">See the three decisions inside one story</a></p>

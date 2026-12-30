@@ -244,7 +244,7 @@ remain separate.
 
 ## Reading messages after a writer update
 
-Use F257 and F396. The browser recounts the lost and repaired
+Use F257, F396 and F403. The browser recounts the lost and repaired
 records from every saved read. Switch between archive and fresh
 examples for all 2,048 passages. Rebuild the overview after
 generating the new page.
@@ -252,5 +252,20 @@ generating the new page.
 ```sh
 ../venv/bin/python -B versions.py "$D" "$P/versions.html"
 NODE_PATH="$HOME/node_modules" node qa-versions.js "$P/versions.html"
+../venv/bin/python -B overview.py "$P"
+```
+
+## Finding a quote across 8,192 stories
+
+Use F257, F348, F398, F405, F410 and F412. Change the bank size
+and see how often an exact quote gets into a shortlist.
+Compare 14 readers on the same 4,096 example queries, then
+inspect the totals for all 65,536 questions. The generator
+checks every scored address, answer and shortlist count
+against the saved reports.
+
+```sh
+../venv/bin/python -B bank.py "$D" "$P/bank.html"
+NODE_PATH="$HOME/node_modules" node qa-bank.js "$P/bank.html"
 ../venv/bin/python -B overview.py "$P"
 ```
