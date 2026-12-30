@@ -2403,6 +2403,8 @@ Knowing the relevant position raised count accuracy to 65.89%.
 
 [F390] will test whether forecasts on hypothetical parents improve the arrangement of eight shuffled messages.
 
+[F394] will test whether training at mixed distances leaves more useful information in the message when a new reader must judge both gaps.
+
 ### Testing who did what to whom
 
 [Study](SUBWORD_STUDY.md#testing-who-did-what-to-whom) · Scripted cases, supervised readouts and the promise of different answers can inflate apparent understanding.
@@ -4681,7 +4683,7 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-30 the toolbox links all **1037 numbered reports**. The 492 recent records include replications,
+As of 2026-12-30 the toolbox links all **1038 numbered reports**. The 493 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
@@ -4689,7 +4691,7 @@ used open tests and left the closed exam sealed.
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
 | Columns | 121 | [C17]–[C121] | Includes the earlier [C1]–[C16] baselines |
-| LLM fundamentals | 394 | [F22]–[F393] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
+| LLM fundamentals | 395 | [F22]–[F394] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 488 | [V482]–[V489] | Skips 00048 |
 
 A link under *Related* points to a variant, baseline, diagnostic or implementation in the same family. Some earlier
@@ -5249,6 +5251,7 @@ Run `./research check` after editing.
 [F391]: llm-fundamentals/00391-subword-hedge/README.md
 [F392]: llm-fundamentals/00392-subword-donor/README.md
 [F393]: llm-fundamentals/00393-subword-repairloss/README.md
+[F394]: llm-fundamentals/00394-subword-gaptransfer/README.md
 
 [V1]: visual-motor-agent/00001-pixel-agent-and-babbling/README.md
 [V2]: visual-motor-agent/00002-acting-without-reward/README.md

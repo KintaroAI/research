@@ -12,6 +12,8 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+[F394](llm-fundamentals/00394-subword-gaptransfer/README.md) · Does forecasting both close and distant neighbors improve interrupted order by three points without losing five points on touching pieces?
+
 **30 December · [Tree memory](TREE_MEMORY_STUDY.md) until 12:43 Chicago.**
 [F392](llm-fundamentals/00392-subword-donor/README.md) · Tree Soft saved .01876 bits per subword when present, .00385 more than literal retrieval. Swapping the same winners among questions cost .00561. Rotating the two halves preserved most of the gain.
 

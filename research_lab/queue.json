@@ -1,5 +1,20 @@
 [
   {
+    "id": "subword-gaptransfer",
+    "track": "integration",
+    "title": "Does forecasting both close and distant neighbors improve interrupted order by three points without losing five points on touching pieces?",
+    "hypothesis": "Test whether training at mixed distances leaves more useful information in the message when a new reader must judge both gaps.",
+    "test": "Use held-out ordering stories to test equal new readers on F366 writers trained at different forecast distances.",
+    "prerequisite": "Verify F388, copy accuracy, probabilities and training order before fitting.",
+    "stop": "Gain three points with gaps and preserve touching order within five over Near.",
+    "cost": "Three new matched readers on frozen trees on GPU 0.",
+    "evidence": [
+      "F366",
+      "F388",
+      "F386"
+    ]
+  },
+  {
     "id": "subword-repairloss",
     "track": "integration",
     "title": "Does matching the true hidden answer improve both whole answers and individual subwords beyond text loss alone?",

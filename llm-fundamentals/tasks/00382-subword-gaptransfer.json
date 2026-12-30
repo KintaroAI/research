@@ -1,0 +1,69 @@
+{
+  "id": "subword-gaptransfer",
+  "plan": "llm-fundamentals/tasks/00382-subword-gaptransfer.md",
+  "plan_sha256": "8743ee5fd40f67757062f668bc9ce20cd0cdfc4793bea6a13e0431ad99aae579",
+  "setup": "Use held-out ordering stories to test equal new readers on F366 writers trained at different forecast distances.",
+  "claim": "Does forecasting both close and distant neighbors improve interrupted order by three points without losing five points on touching pieces?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "archives",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3,
+      "reason": "F366, F388 and F386 use the same vocabulary and have complete verified sources."
+    },
+    {
+      "metric": "errors",
+      "group": "training",
+      "op": "==",
+      "limit": 0,
+      "min_count": 262144,
+      "reason": "Inputs and reader schedules match."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "copy",
+      "op": "==",
+      "limit": 0,
+      "min_count": 8,
+      "reason": "Check both primary readbacks per writer."
+    },
+    {
+      "metric": "errors",
+      "group": "original",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Reproduce Split Joint decisions."
+    },
+    {
+      "metric": "errors",
+      "group": "frozen",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3,
+      "reason": "Match initial parameters, gradients and frozen writers."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "mix",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Equal posterior mixture and permutation checks."
+    },
+    {
+      "metric": "errors",
+      "group": "rules",
+      "op": "==",
+      "limit": 0,
+      "min_count": 5,
+      "reason": "Verify both thresholds and boundaries."
+    }
+  ]
+}

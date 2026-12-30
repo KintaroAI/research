@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-30)** · 394 experiments listed. [F00392](00392-subword-donor/README.md). Soft saved .01876 bits per new subword with the source present versus .01491 for Rare. Matched displaced prefixes cost .00561. A small benefit remained on missing trials.
+**State (2026-12-30)** · 395 experiments listed. [F00392](00392-subword-donor/README.md). Soft saved .01876 bits per new subword with the source present versus .01491 for Rare. Matched displaced prefixes cost .00561. A small benefit remained on missing trials.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -568,6 +568,7 @@ pip install torch numpy
 | [00391-subword-hedge](./00391-subword-hedge/) | Passed | When a passage was accepted, averaging its predictions with recent text kept 99.00% and 97.20% of savings. Abstaining on the rest limited the extra reader positions to under 1.7%. |
 | [00392-subword-donor](./00392-subword-donor/) | Passed | Tree Soft saved .01876 bits per subword when present, .00385 more than literal retrieval. Swapping the same winners among questions cost .00561. Rotating the two halves preserved most of the gain. |
 | [00393-subword-repairloss](./00393-subword-repairloss/) | Planned | Does matching the true hidden answer improve both whole answers and individual subwords beyond text loss alone? |
+| [00394-subword-gaptransfer](./00394-subword-gaptransfer/) | Planned | Does forecasting both close and distant neighbors improve interrupted order by three points without losing five points on touching pieces? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 
