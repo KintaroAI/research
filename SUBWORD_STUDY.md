@@ -29,3 +29,5 @@ sealed. The previous byte reader and its 8K throughput apply to a different
 vocabulary. Recheck each baseline before drawing conclusions.
 
 ## Findings
+
+* [F257](llm-fundamentals/00257-subword-corpus/README.md) · 10,000 text IDs restored all 1,647,312,899 open bytes. The uint16 payload occupied 48.42% of the original file size.

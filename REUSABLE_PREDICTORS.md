@@ -12,15 +12,16 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-[F258](llm-fundamentals/00258-subword-dense/README.md) · Does a tied subword reader use changed names and beat unigram text cost?
+**29–30 December · [Subword tree](SUBWORD_STUDY.md) until 04:50 Chicago.**
+[F257](llm-fundamentals/00257-subword-corpus/README.md) · 10,000 text IDs restored all 1,647,312,899 open bytes. The uint16 payload occupied 48.42% of the original file size.
 
-[F257](llm-fundamentals/00257-subword-corpus/README.md) · Can 10,000 text IDs preserve every byte of all three open streams and halve the number of positions?
+Qualify the uncompressed reader on names and ordinary text. Then try one-level packing and unpacking with the same subword vocabulary.
 
-**In progress · [Subword tree](SUBWORD_STUDY.md) through 04:50 Chicago
-on 30 December.** Use a tied 10,000 + 2 + 4,096 table. Qualify tokenization
-and paired-name recall, then compare mean, continuous and hard discrete
-messages. Test recursive unpacking, collapse, and meaning after decoding.
-Temporary work is in `/tmp/subtree-1230`. Keep the closed exam sealed.
+Open work in `/tmp/subtree-1230`
+
+[F258](llm-fundamentals/00258-subword-dense/README.md)
+
+Keep the closed exam sealed. Count positions and bits separately.
 
 ## Context for the subword study
 

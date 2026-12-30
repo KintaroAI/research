@@ -16,20 +16,6 @@
     ]
   },
   {
-    "id": "subword-corpus",
-    "track": "integration",
-    "title": "Can 10,000 text IDs preserve every byte of all three open streams and halve the number of positions?",
-    "hypothesis": "Verify the complete train-only subword conversion and text ID boundaries.",
-    "test": "ByteLevel BPE on 16 MiB of open F146 training text. Verify the saved IDs on every split.",
-    "prerequisite": "Freeze F146 stream identities and tokenization rules.",
-    "stop": "Stop on lost bytes, reserved IDs or unstable fitting.",
-    "cost": "CPU tokenizer and corpus passes only.",
-    "evidence": [
-      "F146",
-      "F248"
-    ]
-  },
-  {
     "id": "compact-clock",
     "track": "integration",
     "title": "Can compact Dense beat Cycle in the same training time?",

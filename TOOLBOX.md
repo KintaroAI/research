@@ -2076,7 +2076,10 @@ tokenization. Use a separate decoder invocation with no access to
 source tokens when testing what the summary carries. Compare the
 number of positions and the actual bits in the message separately.
 
-[F257] will verify the complete train-only subword conversion and text ID boundaries.
+[F257] **Verify the text interface first.** A training-only 10,000-piece
+tokenizer needed 24.21% as many positions. All 1.65 billion open bytes
+round-tripped exactly. Record byte and token distances after conversion.
+A fixed window sees about four times as much text on average.
 
 [F258] will establish name sensitivity before studying subword compression.
 
@@ -4144,7 +4147,7 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-29 the toolbox links all **898 numbered reports**. The 353 recent records include replications,
+As of 2026-12-29 the toolbox links all **902 numbered reports**. The 357 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 

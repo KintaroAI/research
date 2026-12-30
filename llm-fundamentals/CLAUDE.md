@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-29) · F00256 · One quantized half-difference per sibling pair kept every paired decision with 13.28% of retired value bytes. Exact keys still cost the same. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-29) · F00257 · A train-only subword tokenizer restored every byte at 24.21% of the original sequence length. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 
@@ -306,6 +306,8 @@ count direct errors for both sets of phrases. Stop before report edits.
 [F255](00255-path-values/README.md) separates changes to a parent’s voting weight from the contents returned by its children.
 
 [F256](00256-path-detail/README.md) reconstructs children recursively from the live value and an int8 half-difference with one FP32 scale per 64 entries.
+
+[F257](00257-subword-corpus/README.md) fits a ByteLevel BPE, saves byte spellings and verifies the packed streams independently.
 
 ## Build & Test Commands
 
