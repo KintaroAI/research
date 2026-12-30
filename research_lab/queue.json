@@ -70,23 +70,6 @@
     ]
   },
   {
-    "id": "subword-bridge",
-    "track": "integration",
-    "title": "Can a shared map learned from paired synopses and passages beat frozen roots and trigrams on held-out matched rivals?",
-    "hypothesis": "Contrast natural synopses and actual continuations as guides to the same tree messages.",
-    "test": "Three F277 contrastive maps on matched F281 passage roots and Next, Synopsis or shifted synopsis roots.",
-    "prerequisite": "F276 and F281 frozen fields and episode controls reproduced.",
-    "stop": "Stop on any failed preflight, numerical disagreement or command over 40 minutes.",
-    "cost": "Three 8192-step maps over the same 262144 passages on the 4090.",
-    "evidence": [
-      "F263",
-      "F276",
-      "F277",
-      "F278",
-      "F281"
-    ]
-  },
-  {
     "id": "subword-repair",
     "track": "integration",
     "title": "Can any indexed repair or repair/direct file restore every report ID below 112 bytes per block?",

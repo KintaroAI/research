@@ -12,23 +12,16 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-[F287](llm-fundamentals/00287-subword-context/README.md) · Does a 96-byte root plus an exact eight-ID tail preserve future likelihood within 0.05 bits and improve on local evidence?
-
-[F286](llm-fundamentals/00286-subword-keyrate/README.md) · How few discrete symbols preserve a useful F284 projected search key on F278?
-
-[F285](llm-fundamentals/00285-subword-handoff/README.md) · Can a frozen synopsis key recognize both paraphrased objects and transfer roles when mention order reverses?
-
-[F284](llm-fundamentals/00284-subword-adapt/README.md) · Can a trainable recursive writer improve synopsis matching while retaining old and new root readability?
-
 **29–30 December · [Subword tree](SUBWORD_STUDY.md) until 04:50 Chicago.**
-[F281](llm-fundamentals/00281-subword-matched/README.md) · The matched set passed. On 4,096 reserved stories lexical search reached 52.06% with the next span and 78.60% with the synopsis.
+[F283](llm-fundamentals/00283-subword-bridge/README.md) · Fitting a projection to synopses raised hard pair search from 50.10% to 59.67%. Next got 53.03%. Trigrams still scored 61.04%.
 
-F276 and F281 are ready for F283. F279 and F280 are training. Verify correction costs in F282 after F280.
+F284 is fitting both writer and search key after matching the F276 batch arithmetic. Check old root readback. Track F279/280 and queued F282/285/287.
 
 Open work in `/tmp/subtree-1230`
 
 [F279](llm-fundamentals/00279-subword-depth/README.md) · [F280](llm-fundamentals/00280-subword-trits/README.md) · [F282](llm-fundamentals/00282-subword-repair/README.md)
-[F283](llm-fundamentals/00283-subword-bridge/README.md)
+[F284](llm-fundamentals/00284-subword-adapt/README.md) · [F285](llm-fundamentals/00285-subword-handoff/README.md) · [F286](llm-fundamentals/00286-subword-keyrate/README.md)
+[F287](llm-fundamentals/00287-subword-context/README.md)
 
 Keep the closed exam sealed. Count positions and bits separately.
 

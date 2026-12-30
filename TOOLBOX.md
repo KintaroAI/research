@@ -2215,7 +2215,10 @@ Every batch shares a hero. Word-ID cosine alone got 52.06% versus
 
 [F282] will measure exact storage after correcting root errors and charging for the full file layout.
 
-[F283] will contrast natural synopses and actual continuations as guides to the same tree messages.
+[F283] **Separate search and restoration.** On frozen roots a synopsis
+key gained 9.57 points over Raw and 6.64 over the next-span key.
+It found 59.67% of close rivals and opened the right text intact
+34.08% of the time. Trigrams got 61.04% on address alone.
 
 [F284] will let the actual tree adapt during retrieval training and test reading old roots.
 

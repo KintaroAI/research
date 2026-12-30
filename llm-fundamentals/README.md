@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-30)** · 288 experiments listed. [F00281](00281-subword-matched/README.md). Matched 262,144 passages with their continuations and synopses. Word-ID cosine got 52.06% versus 78.60% on reserved rows.
+**State (2026-12-30)** · 288 experiments listed. [F00283](00283-subword-bridge/README.md). Synopsis keys improved hard matching from 50.10% to 59.67% versus 53.03% from continuations. Trigrams reached 61.04%.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -455,7 +455,7 @@ pip install torch numpy
 | [00280-subword-trits](./00280-subword-trits/) | Planned | Can a learned 64-ID root meet the F270 recovery threshold below 112 bytes? |
 | [00281-subword-matched](./00281-subword-matched/) | Qualified | The matched set passed. On 4,096 reserved stories lexical search reached 52.06% with the next span and 78.60% with the synopsis. |
 | [00282-subword-repair](./00282-subword-repair/) | Planned | Can any indexed repair or repair/direct file restore every report ID below 112 bytes per block? |
-| [00283-subword-bridge](./00283-subword-bridge/) | Planned | Can a shared map learned from paired synopses and passages beat frozen roots and trigrams on held-out matched rivals? |
+| [00283-subword-bridge](./00283-subword-bridge/) | Search below target | Fitting a projection to synopses raised hard pair search from 50.10% to 59.67%. Next got 53.03%. Trigrams still scored 61.04%. |
 | [00284-subword-adapt](./00284-subword-adapt/) | Planned | Can a trainable recursive writer improve synopsis matching while retaining old and new root readability? |
 | [00285-subword-handoff](./00285-subword-handoff/) | Planned | Can a frozen synopsis key recognize both paraphrased objects and transfer roles when mention order reverses? |
 | [00286-subword-keyrate](./00286-subword-keyrate/) | Planned | How few discrete symbols preserve a useful F284 projected search key on F278? |

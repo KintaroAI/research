@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00281 · Matched 262,144 passages with their continuations and synopses. Word-ID cosine got 52.06% versus 78.60% on reserved rows. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00283 · Synopsis keys improved hard matching from 50.10% to 59.67% versus 53.03% from continuations. Trigrams reached 61.04%. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 
@@ -352,6 +352,8 @@ count direct errors for both sets of phrases. Stop before report edits.
 [F276](00276-subword-open/README.md) compares root, predicted children, real children and unpacked text for matching different lengths.
 
 [F281](00281-subword-matched/README.md) provides the same 64-ID passages with two different 16-ID queries.
+
+[F283](00283-subword-bridge/README.md) compares a shared matching function trained on different views of a passage.
 
 ## Build & Test Commands
 
