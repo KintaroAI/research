@@ -1,0 +1,53 @@
+{
+  "id": "recsa-reread",
+  "plan": "llm-fundamentals/tasks/00433-recsa-reread.md",
+  "plan_sha256": "043594de38b2d63c3f30e6845a17820f44eaecc70cfb3370e83528c985be7d5d",
+  "setup": "Reuse the F441 scan and final F420 Learned reader. Compare forcing an attention group with copying a local passage into a fixed-size context.",
+  "claim": "Does reading retrieved words again rescue paired predictions that failed with direct access?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "archives",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3,
+      "reason": "Bind F441 and its evidence."
+    },
+    {
+      "metric": "errors",
+      "group": "prompts",
+      "op": "==",
+      "limit": 0,
+      "min_count": 512,
+      "reason": "Confirm question locations, identical edits for search and truncation."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "anchor",
+      "op": "==",
+      "limit": 0,
+      "min_count": 128,
+      "reason": "Reproduce the original F431 short-prompt scores."
+    },
+    {
+      "metric": "errors",
+      "group": "splice",
+      "op": "==",
+      "limit": 0,
+      "min_count": 512,
+      "reason": "Check current token, answer isolation, precise placement and visibility."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "pilot",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Check paired scoring and thresholds."
+    }
+  ]
+}

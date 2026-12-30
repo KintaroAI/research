@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-30)** · 445 experiments listed. [F00441](00441-recsa-locate/README.md). Learned lookup solved 26/128 interrupted pairs at 4K versus one freely, six with weighted word counts and 55 with a supplied address. It lost eight intact wins.
+**State (2026-12-30)** · 446 experiments listed. [F00441](00441-recsa-locate/README.md). Learned lookup solved 26/128 interrupted pairs at 4K versus one freely, six with weighted word counts and 55 with a supplied address. It lost eight intact wins.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -619,6 +619,7 @@ pip install torch numpy
 | [00442-subword-lifespan](./00442-subword-lifespan/) | Planned | Can the first and most recent writers preserve unpracticed intermediate archives as well as rotating all previous writers through two slots? |
 | [00443-subword-repfold](./00443-subword-repfold/) | Planned | Does summing adjacent keys before grouping replicate on different stories and at longer interruptions? |
 | [00444-recsa-index](./00444-recsa-index/) | Planned | Can a bounded content tree recover the full locator's interrupted recall on 16K histories? |
+| [00445-recsa-reread](./00445-recsa-reread/) | Planned | Does reading retrieved words again rescue paired predictions that failed with direct access? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 

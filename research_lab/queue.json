@@ -1,5 +1,20 @@
 [
   {
+    "id": "recsa-reread",
+    "track": "integration",
+    "title": "Does reading retrieved words again rescue paired predictions that failed with direct access?",
+    "hypothesis": "Compare opening one address with reading its surrounding words in a short context.",
+    "test": "Reuse the F441 scan and final F420 Learned reader. Compare forcing an attention group with copying a local passage into a fixed-size context.",
+    "prerequisite": "Recover the F431 anchor and verify F441 splices before scoring.",
+    "stop": "Require eight new pairs over forced access, ten over Wrong, intact retention and 16K replication.",
+    "cost": "Frozen shared GPU 0. No training.",
+    "evidence": [
+      "F431",
+      "F438",
+      "F441"
+    ]
+  },
+  {
     "id": "recsa-index",
     "track": "integration",
     "title": "Can a bounded content tree recover the full locator's interrupted recall on 16K histories?",
