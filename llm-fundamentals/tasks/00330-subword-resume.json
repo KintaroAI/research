@@ -1,0 +1,101 @@
+{
+  "id": "subword-resume",
+  "plan": "llm-fundamentals/tasks/00330-subword-resume.md",
+  "plan_sha256": "dab541cb351284b7e3e3fb4cda9351fb54522f7b58badd663bd8c7291347fab4",
+  "setup": "Interrupt four natural stories, hide query order, keep 96 protected IDs and reopen one exact 64-ID record. Compare character trigrams, compact learned keys and frozen probability controls.",
+  "claim": "Can an observed suffix select the right interrupted story and improve prediction at 160 reader positions?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "archives",
+      "op": "==",
+      "limit": 0,
+      "min_count": 9,
+      "reason": "Verify frozen checkpoints, corpus, tokenizer and source identities."
+    },
+    {
+      "metric": "errors",
+      "group": "pilots",
+      "op": "==",
+      "limit": 0,
+      "min_count": 512,
+      "reason": "Verify all separate pilot histories, addresses and targets."
+    },
+    {
+      "metric": "errors",
+      "group": "report",
+      "op": "==",
+      "limit": 0,
+      "min_count": 8192,
+      "reason": "Verify report inputs, disjoint documents and no exact training hits."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "opportunity",
+      "op": "==",
+      "limit": 0,
+      "min_count": 128,
+      "reason": "Require 0.02 bits saved by uninterrupted 160 versus Recent and positive savings versus Suffix over all pilot quartets."
+    },
+    {
+      "metric": "errors",
+      "group": "prior",
+      "op": "==",
+      "limit": 0,
+      "min_count": 32,
+      "reason": "Verify F325 forecasts and compact key references."
+    },
+    {
+      "metric": "errors",
+      "group": "order",
+      "op": "==",
+      "limit": 0,
+      "min_count": 512,
+      "reason": "Ensure permuting trials changes no score after undoing the permutation."
+    },
+    {
+      "metric": "errors",
+      "group": "independence",
+      "op": "==",
+      "limit": 0,
+      "min_count": 32,
+      "reason": "Replacing other histories must leave protected selections fixed."
+    },
+    {
+      "metric": "errors",
+      "group": "causal",
+      "op": "==",
+      "limit": 0,
+      "min_count": 32,
+      "reason": "Require first target estimates unchanged after later inputs change."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "mixed",
+      "op": "==",
+      "limit": 0,
+      "min_count": 32,
+      "reason": "Check direct reader scores against the selected fixed bank outputs."
+    },
+    {
+      "metric": "errors",
+      "group": "positions",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Verify full supplied-location input recovery at every position."
+    },
+    {
+      "metric": "errors",
+      "group": "thresholds",
+      "op": "==",
+      "limit": 0,
+      "min_count": 6,
+      "reason": "Test all conjunctive decision boundaries including strict comparisons."
+    }
+  ]
+}

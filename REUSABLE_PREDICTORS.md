@@ -12,6 +12,8 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+[F342](llm-fundamentals/00342-subword-resume/README.md) · Can an observed suffix select the right interrupted story and improve prediction at 160 reader positions?
+
 [F341](llm-fundamentals/00341-subword-forest/README.md) · Can append-only search between merges retain 90% of full Grouped recall within 430 comparisons on 98,304 records?
 
 **30 December · [Tree memory](TREE_MEMORY_STUDY.md) until 12:43 Chicago.**

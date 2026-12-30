@@ -2513,6 +2513,8 @@ per target than the selected two read via Eight.
 
 [F333] will bound index probes and permit declining to retrieve when a forecast gives weak evidence.
 
+[F342] will test the value of retrieval for four interleaved stories, preserving the same recent text.
+
 ### Offline attention replay
 
 [F178] **Try new selectors without reloading the model.**
@@ -4577,7 +4579,7 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-30 the toolbox links all **985 numbered reports**. The 440 recent records include replications,
+As of 2026-12-30 the toolbox links all **987 numbered reports**. The 442 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
@@ -4585,7 +4587,7 @@ used open tests and left the closed exam sealed.
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
 | Columns | 121 | [C17]–[C121] | Includes the earlier [C1]–[C16] baselines |
-| LLM fundamentals | 342 | [F22]–[F341] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
+| LLM fundamentals | 344 | [F22]–[F343] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 488 | [V482]–[V489] | Skips 00048 |
 
 A link under *Related* points to a variant, baseline, diagnostic or implementation in the same family. Some earlier
@@ -5093,6 +5095,8 @@ Run `./research check` after editing.
 [F339]: llm-fundamentals/00339-subword-indexscale/README.md
 [F340]: llm-fundamentals/00340-subword-fork/README.md
 [F341]: llm-fundamentals/00341-subword-forest/README.md
+[F342]: llm-fundamentals/00342-subword-resume/README.md
+[F343]: llm-fundamentals/00343-subword-breadth/README.md
 
 [V1]: visual-motor-agent/00001-pixel-agent-and-babbling/README.md
 [V2]: visual-motor-agent/00002-acting-without-reward/README.md
