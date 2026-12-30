@@ -12,6 +12,8 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+[F323](llm-fundamentals/00323-subword-deploy/README.md) · Can better copying recover the full reader's name choices after unpacking earlier text?
+
 **29–30 December · [Subword tree](SUBWORD_STUDY.md) until 04:50 Chicago.**
 [F320](llm-fundamentals/00320-subword-tworeaders/README.md) · Old markers rose from 36 to 7,727 of 7,808 with original writes on current data. Clean passage recovery fell 2.73 points.
 

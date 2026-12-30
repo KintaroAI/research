@@ -1,5 +1,23 @@
 [
   {
+    "id": "subword-deploy",
+    "track": "integration",
+    "title": "Can better copying recover the full reader's name choices after unpacking earlier text?",
+    "hypothesis": "Check whether copying arbitrary subwords improves actual predictions on earlier edits.",
+    "test": "With the same F301 locations and frozen F258 reader, compare Mean, Eight and Dual on all earlier blocks, two selected blocks, two recent blocks and a supplied cue location.",
+    "prerequisite": "Require qualified F258 reader, F293 examples, F301 ranks and completed F314 and F320.",
+    "stop": "Stop if replay, causality or payload checks fail.",
+    "cost": "One fixed reader and three writers on the 4090.",
+    "evidence": [
+      "F258",
+      "F263",
+      "F293",
+      "F301",
+      "F314",
+      "F320"
+    ]
+  },
+  {
     "id": "subword-backread",
     "track": "integration",
     "title": "Does Dual recover at least 90% of complete old phrases absent from the original training stream?",

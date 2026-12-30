@@ -1,0 +1,61 @@
+{
+  "id": "subword-deploy",
+  "plan": "llm-fundamentals/tasks/00311-subword-deploy.md",
+  "plan_sha256": "a3ecb4734ab4a555725469df937e72b1039e75fe99c7ee531e10d9267e4560b6",
+  "setup": "With the same F301 locations and frozen F258 reader, compare Mean, Eight and Dual on all earlier blocks, two selected blocks, two recent blocks and a supplied cue location.",
+  "claim": "Can better copying recover the full reader's name choices after unpacking earlier text?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "prior",
+      "op": "==",
+      "limit": 0,
+      "min_count": 9,
+      "reason": "Verify the shared source, language model, writer, selector and archived prediction versions."
+    },
+    {
+      "metric": "errors",
+      "group": "cases",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2560,
+      "reason": "Check positions and only one cue edit per pair."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "replay",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3072,
+      "reason": "Reproduce F293 Mean root-only predictions and reader baselines."
+    },
+    {
+      "metric": "errors",
+      "group": "causal",
+      "op": "==",
+      "limit": 0,
+      "min_count": 32,
+      "reason": "Future corruption cannot affect first target prediction."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "isolation",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3,
+      "reason": "Reopen saved messages on their own and reverse order."
+    },
+    {
+      "metric": "errors",
+      "group": "decision",
+      "op": "==",
+      "limit": 0,
+      "min_count": 7,
+      "reason": "Check the thresholds on synthetic margins."
+    }
+  ]
+}

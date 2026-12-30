@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-30)** · 323 experiments listed. [F00320](00320-subword-tworeaders/README.md). With a frozen original writer on current training text the new decoder read 7,727/7,808 old markers. Exact passage recovery fell from 89.99% to 87.26%.
+**State (2026-12-30)** · 324 experiments listed. [F00320](00320-subword-tworeaders/README.md). With a frozen original writer on current training text the new decoder read 7,727/7,808 old markers. Exact passage recovery fell from 89.99% to 87.26%.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -495,6 +495,7 @@ pip install torch numpy
 | [00320-subword-tworeaders](./00320-subword-tworeaders/) | Old markers restored | Old markers rose from 36 to 7,727 of 7,808 with original writes on current data. Clean passage recovery fell 2.73 points. |
 | [00321-subword-repeat](./00321-subword-repeat/) | Planned | Does eight-symbol practice add 20 points of exact passage recovery on a second seed and different open offsets? |
 | [00322-subword-backread](./00322-subword-backread/) | Planned | Does Dual recover at least 90% of complete old phrases absent from the original training stream? |
+| [00323-subword-deploy](./00323-subword-deploy/) | Planned | Can better copying recover the full reader's name choices after unpacking earlier text? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 
