@@ -12,19 +12,15 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-[F298](llm-fundamentals/00298-subword-edges/README.md) · Can the same discrete format carry every recursive message with less than five points lost versus rounding only the stored root?
-
-[F297](llm-fundamentals/00297-subword-roleprobe/README.md) · Can supervised compatibility between frozen F284 Synopsis keys distinguish handoff roles for actors and objects absent from fitting?
-
 **29–30 December · [Subword tree](SUBWORD_STUDY.md) until 04:50 Chicago.**
-[F286](llm-fundamentals/00286-subword-keyrate/README.md) · Fitted 48-byte addresses retained hard retrieval within five points. The random 48-byte sign control scored 66.94% versus 65.23% fitted.
+[F290](llm-fundamentals/00290-subword-neighbors/README.md) · Four-way cross-word animal retrieval reached 60.42% with Next and 47.92% with Synopsis. Only the 48-byte Synopsis fit met all discrete requirements.
 
-Compare F290 natural animal families. Check F289 old-packet readback and F293 predictive context.
+Measure F289 retention and F293 direct use. F297 probes access to roles. F298 compares discrete writer and reader boundaries.
 
 Open work in `/tmp/subtree-1230`
 
-[F289](llm-fundamentals/00289-subword-preserve/README.md) · [F290](llm-fundamentals/00290-subword-neighbors/README.md) · [F291](llm-fundamentals/00291-subword-dictionary/README.md)
-[F293](llm-fundamentals/00293-subword-prefix/README.md) · [F296](llm-fundamentals/00296-subword-prevention/README.md)
+[F289](llm-fundamentals/00289-subword-preserve/README.md) · [F291](llm-fundamentals/00291-subword-dictionary/README.md) · [F293](llm-fundamentals/00293-subword-prefix/README.md)
+[F296](llm-fundamentals/00296-subword-prevention/README.md) · [F297](llm-fundamentals/00297-subword-roleprobe/README.md) · [F298](llm-fundamentals/00298-subword-edges/README.md)
 
 Keep the closed exam sealed. Count positions and bits separately.
 

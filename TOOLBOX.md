@@ -2256,7 +2256,10 @@ eliminated the effect. F263 lost Kate on every example before editing.
 
 [F289] will test whether reconstructing current examples while learning search protects previous messages.
 
-[F290] will test whether learned keys group related animals across natural contexts and across discrete rates.
+[F290] **Find related words across changed contexts.** Move the
+target, remove shared stems and require a different animal word. Next
+got 60.42% against 25% chance on four word pairs. Check concentration
+too. A 3-byte key got 50.89% but gave 11.01% the same packet.
 
 [F291] will compare learned symbol dictionaries with fixed dictionaries and scalar quantization at 96 bytes.
 

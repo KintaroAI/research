@@ -78,24 +78,6 @@
     ]
   },
   {
-    "id": "subword-neighbors",
-    "track": "integration",
-    "title": "Does a projected Synopsis key reliably find another expression for the same animal family across stories and positions?",
-    "hypothesis": "Test whether learned keys group related animals across natural contexts and across discrete rates.",
-    "test": "Extend 336 independent F268 report occurrences to 16 intact IDs and compare frozen, adapted and F286 product keys on cross-word animal families.",
-    "prerequisite": "Verify held fragments and frozen search keys.",
-    "stop": "Stop on data overlap, collapsed primary or failed packet checks as specified.",
-    "cost": "Frozen retrieval on 336 fragments and controls.",
-    "evidence": [
-      "F263",
-      "F268",
-      "F269",
-      "F283",
-      "F284",
-      "F286"
-    ]
-  },
-  {
     "id": "subword-preserve",
     "track": "integration",
     "title": "Does restoring active examples while fitting synopsis search preserve both existing and newly written packets?",

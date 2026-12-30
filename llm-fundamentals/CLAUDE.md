@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00286 · A 48-byte search address passed at 65.23% hard retrieval versus 67.29% for FP16. Random signs reached 66.94%. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00290 · Next found the same animal family in another story 60.42% of the time. Synopsis got 47.92% and its 48-byte version got 50.30%. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 
@@ -376,6 +376,8 @@ count direct errors for both sets of phrases. Stop before report edits.
 [F285](00285-subword-handoff/README.md) separates recognizing the object from identifying who gave it to whom.
 
 [F286](00286-subword-keyrate/README.md) compares packed search keys with random projections and the same untrained centers.
+
+[F290](00290-subword-neighbors/README.md) checks matching related animal words across 336 stories with separate detail packets.
 
 ## Build & Test Commands
 

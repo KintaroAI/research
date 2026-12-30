@@ -1991,3 +1991,8 @@ A running-token score can hide complete loss of individually common words. Inclu
 
 **30 December 2026.** [F284](llm-fundamentals/00284-subword-adapt/README.md)
 An updated reader may fail on its old archive even as it becomes better at matching. Evaluate old and new messages with each reader, record the exact serialized bytes and compare to the originally frozen path.
+
+## Keep a separate cross-context category test
+
+**30 December 2026.** [F290](llm-fundamentals/00290-subword-neighbors/README.md)
+A better key for finding a supplied synopsis can be worse at finding a related animal in another story. Include shifted training, neutral markers and a collision count. Score complete text separately.

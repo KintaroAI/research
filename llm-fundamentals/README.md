@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-30)** · 299 experiments listed. [F00286](00286-subword-keyrate/README.md). A 48-byte search address passed at 65.23% hard retrieval versus 67.29% for FP16. Random signs reached 66.94%.
+**State (2026-12-30)** · 299 experiments listed. [F00290](00290-subword-neighbors/README.md). Next found the same animal family in another story 60.42% of the time. Synopsis got 47.92% and its 48-byte version got 50.30%.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -462,7 +462,7 @@ pip install torch numpy
 | [00287-subword-context](./00287-subword-context/) | Below target | Adding eight exact IDs to Hybrid helped but cost 2.241 bits per future ID against 2.083 for a slightly cheaper real suffix. |
 | [00288-subword-edits](./00288-subword-edits/) | Inconclusive | Both F259 readers edited 2,560 of 2,560 nouns without collateral damage. No analogy worked. Both recursive readers lost Kate throughout. |
 | [00289-subword-preserve](./00289-subword-preserve/) | Planned | Does restoring active examples while fitting synopsis search preserve both existing and newly written packets? |
-| [00290-subword-neighbors](./00290-subword-neighbors/) | Planned | Does a projected Synopsis key reliably find another expression for the same animal family across stories and positions? |
+| [00290-subword-neighbors](./00290-subword-neighbors/) | Family test passed | Four-way cross-word animal retrieval reached 60.42% with Next and 47.92% with Synopsis. Only the 48-byte Synopsis fit met all discrete requirements. |
 | [00291-subword-dictionary](./00291-subword-dictionary/) | Planned | Do 64 learned symbols preserve more text than fixed scalar rounding or fixed dictionaries at the same 96 bytes? |
 | [00292-subword-integrity](./00292-subword-integrity/) | Regression confirmed | F263 Mean lost 810 of 5,281 eligible IDs at the leaf. First natural occurrences confirmed 763 of 776 represented losses. |
 | [00293-subword-prefix](./00293-subword-prefix/) | Planned | Can sixteen direct summary positions preserve context value and earlier names for a frozen subword reader? |
