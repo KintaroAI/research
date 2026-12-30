@@ -2611,7 +2611,7 @@ per target than the selected two read via Eight.
 
 [F389] will test a fixed two-passage rule at three unannounced distances with intervening writes.
 
-[F391] will test whether mixing accepted memory predictions with a second view of recent text reduces the harm of wrong passages.
+[F391] averaged accepted predictions with the suffix, retaining 97–99% of savings. Missing costs turned into small average gains for under 1.7% extra logical positions.
 
 ### Offline attention replay
 

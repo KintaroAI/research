@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-30)** · 392 experiments listed. [F00381](00381-subword-traverse/README.md). A 192-byte root and an eight-ID quote located 97.45% of the passages. Exact answers reached 12.24% or 12.53% at the supplied address.
+**State (2026-12-30)** · 392 experiments listed. [F00391](00391-subword-hedge/README.md). An equal mixture on accepted trials kept 99.00% and 97.20% of savings. It turned small missing costs into gains with under 1.7% extra logical reader work.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -565,7 +565,7 @@ pip install torch numpy
 | [00388-subword-transferread](./00388-subword-transferread/) | Planned | Predictive practice makes a message more useful for ordering with a different reader. |
 | [00389-subword-streambank](./00389-subword-streambank/) | Planned | Does Two save at least 0.010 bits per new subword with missing harm below 0.005 at every gap? |
 | [00390-subword-reassemble](./00390-subword-reassemble/) | Planned | Can combining child and parent forecasts add two points to exact eight-piece order? |
-| [00391-subword-hedge](./00391-subword-hedge/) | Planned | Can mixing predictions retain 90% of retrieval savings and halve absent-source harm on both panels? |
+| [00391-subword-hedge](./00391-subword-hedge/) | Passed | When a passage was accepted, averaging its predictions with recent text kept 99.00% and 97.20% of savings. Abstaining on the rest limited the extra reader positions to under 1.7%. |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 

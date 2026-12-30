@@ -145,3 +145,5 @@ plans define their own decision thresholds and tests before implementation.
 * [F386](llm-fundamentals/00386-subword-confirm/README.md) · Two checks retained 95.21% of the four-check benefit on 3,840 new stories. The smaller reader budget helped again. The learned search advantage over literal matching remained uncertain.
 
 * [F381](llm-fundamentals/00381-subword-traverse/README.md) · With an exact quote, opening one path found 97.45% of the locations in a 192-byte root. Exact eight-ID answers reached 12.24% versus 12.53% with the address supplied.
+
+* [F391](llm-fundamentals/00391-subword-hedge/README.md) · When a passage was accepted, averaging its predictions with recent text kept 99.00% and 97.20% of savings. Abstaining on the rest limited the extra reader positions to under 1.7%.

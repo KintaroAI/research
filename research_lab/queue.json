@@ -1,20 +1,5 @@
 [
   {
-    "id": "subword-hedge",
-    "track": "integration",
-    "title": "Can mixing predictions retain 90% of retrieval savings and halve absent-source harm on both panels?",
-    "hypothesis": "Test whether mixing accepted memory predictions with a second view of recent text reduces the harm of wrong passages.",
-    "test": "Use two verified history banks and per-target probabilities to compare a fixed half mixture with hard memory on accepted trials.",
-    "prerequisite": "Verify the original decisions, evidence timing and bounds on story loss.",
-    "stop": "Keep 90% of savings, halve missing harm and add at most 5% reader positions on each of two panels.",
-    "cost": "CPU replay of fixed scores on 7,680 paired questions.",
-    "evidence": [
-      "F383",
-      "F386",
-      "F380"
-    ]
-  },
-  {
     "id": "subword-reassemble",
     "track": "integration",
     "title": "Can combining child and parent forecasts add two points to exact eight-piece order?",

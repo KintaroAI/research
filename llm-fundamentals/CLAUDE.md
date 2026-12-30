@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00381 · A 192-byte root and an eight-ID quote located 97.45% of the passages. Exact answers reached 12.24% or 12.53% at the supplied address. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00391 · An equal mixture on accepted trials kept 99.00% and 97.20% of savings. It turned small missing costs into gains with under 1.7% extra logical reader work. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 
@@ -564,6 +564,8 @@ count direct errors for both sets of phrases. Stop before report edits.
 [F386](00386-subword-confirm/README.md) Run make test, prepare, preflight, run and verify. Check source exclusions, exact replay of fixed acceptance policies and both missing and supported trials.
 
 [F381](00381-subword-traverse/README.md) Run make test preflight and check setup. Replay the router, audit the branch scores and count exact replies separately from location.
+
+[F391](00391-subword-hedge/README.md) From F383 and F386 replay the two views before each answer. Check the sequence likelihood identity, previous hard choices and cost including both views.
 
 ## Build & Test Commands
 

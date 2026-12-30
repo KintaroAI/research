@@ -12,19 +12,15 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-[F391](llm-fundamentals/00391-subword-hedge/README.md) · Can mixing predictions retain 90% of retrieval savings and halve absent-source harm on both panels?
-
-[F390](llm-fundamentals/00390-subword-reassemble/README.md) · Can combining child and parent forecasts add two points to exact eight-piece order?
-
 **30 December · [Tree memory](TREE_MEMORY_STUDY.md) until 12:43 Chicago.**
-[F381](llm-fundamentals/00381-subword-traverse/README.md) · With an exact quote, opening one path found 97.45% of the locations in a 192-byte root. Exact eight-ID answers reached 12.24% versus 12.53% with the address supplied.
+[F391](llm-fundamentals/00391-subword-hedge/README.md) · When a passage was accepted, averaging its predictions with recent text kept 99.00% and 97.20% of savings. Abstaining on the rest limited the extra reader positions to under 1.7%.
 
-Use the known quote for recovery, test different distances for memory lookup and check both levels of the forecasting tree.
+Check how much of the mixture benefit comes from relevant content. Continue the multiple-level forecasts and the unannounced memory gaps.
 
 Open work in `/tmp/tree2-1230`
 
 [F373](llm-fundamentals/00373-subword-scales/README.md) · [F387](llm-fundamentals/00387-subword-sidecue/README.md) · [F388](llm-fundamentals/00388-subword-transferread/README.md)
-[F389](llm-fundamentals/00389-subword-streambank/README.md)
+[F389](llm-fundamentals/00389-subword-streambank/README.md) · [F390](llm-fundamentals/00390-subword-reassemble/README.md)
 
 Keep the closed exam sealed. Count positions and bits separately.
 
