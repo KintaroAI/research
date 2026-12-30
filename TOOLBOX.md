@@ -2381,6 +2381,8 @@ Knowing the relevant position raised count accuracy to 65.89%.
 
 [F371] will try forecasting across 32-ID boundaries using the parent, children, recovered messages and restored text.
 
+[F372] will learn to align actors in fixed child packets from artificial pairs that contain none of the test symbols.
+
 ### Testing who did what to whom
 
 [Study](SUBWORD_STUDY.md#testing-who-did-what-to-whom) · Scripted cases, supervised readouts and the promise of different answers can inflate apparent understanding.
@@ -4637,7 +4639,7 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-30 the toolbox links all **1015 numbered reports**. The 470 recent records include replications,
+As of 2026-12-30 the toolbox links all **1016 numbered reports**. The 471 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
@@ -4645,7 +4647,7 @@ used open tests and left the closed exam sealed.
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
 | Columns | 121 | [C17]–[C121] | Includes the earlier [C1]–[C16] baselines |
-| LLM fundamentals | 372 | [F22]–[F371] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
+| LLM fundamentals | 373 | [F22]–[F372] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 488 | [V482]–[V489] | Skips 00048 |
 
 A link under *Related* points to a variant, baseline, diagnostic or implementation in the same family. Some earlier
@@ -5183,6 +5185,7 @@ Run `./research check` after editing.
 [F369]: llm-fundamentals/00369-subword-chronology/README.md
 [F370]: llm-fundamentals/00370-subword-offset/README.md
 [F371]: llm-fundamentals/00371-subword-longpieces/README.md
+[F372]: llm-fundamentals/00372-subword-binding/README.md
 
 [V1]: visual-motor-agent/00001-pixel-agent-and-babbling/README.md
 [V2]: visual-motor-agent/00002-acting-without-reward/README.md

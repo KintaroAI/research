@@ -1,0 +1,69 @@
+{
+  "id": "subword-binding",
+  "plan": "llm-fundamentals/tasks/00360-subword-binding.md",
+  "plan_sha256": "28eb77634b831d40965977aa1cfd3d43b9c300de209457d74bfae0abb13924d8",
+  "setup": "Frozen 8-ID Paired child messages. Learn to associate artificial symbol pairs and align unseen actor names without token access.",
+  "claim": "Can learned child alignment recover F368 on both original and fresh names?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "texts",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2304,
+      "reason": "Verify names, topic structure and original and shifted passages."
+    },
+    {
+      "metric": "errors",
+      "group": "choices",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4608,
+      "reason": "Require exact role swaps, equal bags and order balance."
+    },
+    {
+      "metric": "errors",
+      "group": "pairs",
+      "op": "==",
+      "limit": 0,
+      "min_count": 32768,
+      "reason": "Verify artificial pair generation with all evaluation IDs held out."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "prior",
+      "op": "==",
+      "limit": 0,
+      "min_count": 512,
+      "reason": "Reproduce F368 local keys and centered choices."
+    },
+    {
+      "metric": "errors",
+      "group": "exact",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4608,
+      "reason": "Decode every evaluated child exactly."
+    },
+    {
+      "metric": "errors",
+      "group": "mechanism",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Check alignment, inversion, ties and a damaged position shortcut."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "decision",
+      "op": "==",
+      "limit": 0,
+      "min_count": 8,
+      "reason": "Test all thresholds and controls on both panels."
+    }
+  ]
+}
