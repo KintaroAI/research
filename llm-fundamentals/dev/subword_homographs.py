@@ -60,6 +60,18 @@ def inspect_cases(out,root,rows,ids):
         assert not (a|b)&(c|d)
 
 
+@torch.no_grad()
+def send(m,x):
+    # The 3090 rounds a few keys differently with a smaller GEMM. Keep the
+    # original F358 projection shape. Only requested rows are encoded or used.
+    wire,_=old.base.reader.send(m.tree,x,16)
+    raw=old.base.values(wire)
+    padded=np.zeros((52224,512),dtype=raw.dtype)
+    padded[:len(raw)]=raw
+    key=m.key(old.base.gpu(padded))[:len(raw)].half().cpu().numpy()
+    return raw.astype('<f2'),key,wire
+
+
 def reference(p,f):
     s=load(f/'verified.json')
     for name,body in s['panels'].items():
@@ -69,7 +81,7 @@ def reference(p,f):
         x=np.load(f/(name+'-inputs.npz'))['ids'][:1536]
         for arm in probe.ARMS:
             m=old.reopen(p,arm)
-            raw,key,wire=old.send(m,x)
+            raw,key,wire=send(m,x)
             read=old.base.reader.receive(m.tree,wire,16,1)[1]
             stem=name+'-'+arm
             path=f/(stem+'.npz')
@@ -83,7 +95,7 @@ def reference(p,f):
 def encode(p,arm,x,order):
     m=old.reopen(p,arm)
     before=old.base.state(m)
-    raw,key,wire=old.send(m,x[order])
+    raw,key,wire=send(m,x[order])
     read=old.base.reader.receive(m.tree,wire,16,1)[1]
     assert old.base.state(m)==before
     idx=np.argsort(order)
