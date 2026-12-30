@@ -22,6 +22,8 @@ CARDS=[
      'Pick one of four pieces. Compare retrieving it from the original words, the reopened tree and two shortcuts.'),
     ('homographs','F363 · Ambiguous words','Which kind of bow?',
      'Choose the example with the same meaning. See what changes when we replace the ambiguous word in every passage.'),
+    ('scales','F373 and F388 · Hidden prediction','What does prediction add to copying?',
+     'Compare fresh readers, missing words and two levels of the tree. Find a story where a forecast helped or hurt the order.'),
     ('ordering','F359 and F369 · Shuffled text','Can you put a story back in order?',
      'Try four shuffled passages yourself. Compare the original, the tree and the dense reader when the pieces touch or have gaps.'),
     ('distances','F366, F379 and F384 · Choosing a reader','When do the pieces fit together?',

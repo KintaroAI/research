@@ -1,0 +1,219 @@
+<style>
+:root{--rust:#a33e1c;--indigo:#324f90;--washed:#ecf0ef;--dark:#123337}
+h1{font-size:clamp(2rem,4.4vw,3.5rem);letter-spacing:-.035em;text-wrap:balance}
+h2{margin:.5rem 0 .68rem}
+section{scroll-margin-top:1rem}
+div[hidden],section[hidden],span[hidden],label[hidden]{display:none!important}
+#views{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem;margin:1rem 0 1.55rem}
+#views button{text-align:left;padding:.72rem 1rem;border-radius:10px}
+#views small{display:block;color:inherit;font-size:.8rem;letter-spacing:.025em;margin-bottom:.16rem}
+#views b{display:block;font-size:1.07rem}
+#views button[aria-pressed=true]{background:var(--dark);border-color:var(--dark)}
+.tag{font:600 .79rem/1.5 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.045em;color:var(--green)}
+.intro{display:grid;grid-template-columns:1fr minmax(13rem,20rem);gap:1.2rem;align-items:center}
+.intro p{margin-bottom:.35rem}
+.diagram{padding:.65rem .85rem;border-radius:8px;background:#ebefed}
+.diagram p{font-size:.87rem;line-height:1.4;color:#354e53;margin-bottom:0}
+.diagram b{display:block;font-size:.92rem;margin-bottom:.2rem}
+#wire{display:flex;align-items:center;gap:.36rem;margin:.1rem 0 .45rem;font-size:.78rem;font-weight:650}
+#wire span{text-align:center;flex:auto;background:white;color:var(--green);padding:.36rem .35rem;border-radius:.27rem;border:1px solid #a4c8b9}
+#archive[hidden]{display:none}#archive p{font-size:.9rem}#archive th[scope=row]{white-space:normal}
+#wire span.blind{border-style:dashed;background:none;color:var(--ink);border-color:var(--faint)}
+#wire span.output{color:var(--indigo);border-color:#afbdd8}
+.controls{margin:.9rem 0;align-items:center}
+.controls label{font-size:.89rem;font-weight:550}
+.controls select{font-weight:450}
+.controls .tail{margin-left:auto}
+.controls a{font-size:.92rem}
+#chart{margin-top:.6rem}
+#chart .block{padding:.9rem 1.05rem}
+#chartCaption{margin:.52rem .1rem .75rem;font-size:.875rem;color:var(--faint)}
+.bars{table-layout:fixed;font-size:.97rem}
+.bars thead th{padding-top:.3rem}
+.bars th,.bars td{padding:.46rem .7rem}
+.bars th{text-align:left}
+.bars td{vertical-align:middle}
+.bars th[scope=row]{font-size:.95rem;color:var(--ink);font-weight:600;line-height:1.26}
+.bars th:first-child{width:21%}
+.bars th small{display:block;font-size:.77rem;font-weight:400;line-height:1.36;margin-top:.1rem}
+.bars tbody tr:last-child th,.bars tbody tr:last-child td{border-bottom:0}
+.bars th[scope=col]:last-child{width:15%;text-align:right}
+.bars tbody tr.featured{background:#eff8f4}
+.bars .mainvalue{font-weight:650;font-size:1.03rem}
+.slot{display:grid;grid-template-columns:minmax(0,1fr) 4.65rem;align-items:center;gap:.38rem}
+.rail{height:.83rem;border-radius:.22rem;background:#e8edec;position:relative}
+.rail .fill{height:100%;border-radius:.22rem;background:var(--green)}
+.rail .fill.b{background:var(--indigo)}
+.rail .marker{height:calc(100% + 4px);top:-2px;position:absolute;width:1px;background:#233943;box-shadow:0 0 0 1px #fff9}
+.legend{display:flex;align-items:center;flex-wrap:wrap;gap:.7rem;margin-top:.6rem}
+.legend span{display:inline-flex;align-items:center;gap:.37rem}
+.legend .pin{height:.85rem;width:1px;background:#233943;box-shadow:0 0 0 1px #fff9}
+.legend .dot{height:.58rem;width:.86rem;border-radius:2px;background:var(--green)}
+.legend .dot.b{background:var(--indigo)}
+#measure{font-weight:500}
+#outcome{font-size:1.06rem;margin:.8rem 0;padding:.8rem 1rem;border-left:3px solid var(--green);background:#e9eeec;max-width:none}
+#outcome b{color:var(--green)}
+#compare{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.85rem;margin:.68rem 0}
+#compare .block{padding:.8rem 1rem}
+#compare h3{font-size:.95rem;font-weight:600;margin:0}
+#compare .big{font-size:1.85rem;margin:.18rem 0}
+#compare .big.loss{color:var(--rust)}
+#compare p{margin:0}
+#compare small{display:block;font-size:.86rem}
+#decision{margin:.6rem 0 1rem}
+details{border-bottom:1px solid var(--line)}
+summary{font-size:.99rem;font-weight:600;cursor:pointer;padding:.86rem .1rem;color:var(--green)}
+summary:hover{text-decoration:underline;text-underline-offset:.2em}
+details .scroll{margin-bottom:1rem}
+details h3{margin:1.1rem 0 .45rem}
+details th,details td{white-space:nowrap}
+details th[scope=row]{text-align:left;color:var(--ink);font-weight:550;font-size:.93rem}
+details p{font-size:.935rem}
+details .sub{font-size:.86rem}
+#example{margin-top:1.65rem}
+#example h2{margin-top:.3rem}
+#example .controls{gap:.5rem}
+#number{width:4.3rem;padding:.35rem .35rem .35rem .5rem;background:white;border:1px solid #a8bcb8;border-radius:6px;font-weight:500}
+#walk{display:flex;align-items:center;gap:.45rem;flex-wrap:wrap;margin:0}
+#passage{margin:.72rem 0 .5rem}
+#passage .block{padding:1rem}
+#orders{display:grid;gap:.62rem}
+.line{display:grid;grid-template-columns:minmax(130px,1fr) minmax(150px,2fr) minmax(125px,1fr);align-items:center;gap:.55rem}
+.line h3{font-size:.93rem;margin:0;font-weight:600}
+.line .state{font-size:.9rem;text-align:right}
+.line .won{color:var(--green);font-weight:600}
+.line .lost{color:var(--rust)}
+.line .path{display:flex;align-items:center;justify-content:center;gap:.46rem}
+.line .path span{background:#eef1f1;color:var(--ink);border-radius:4px;width:2.15rem;text-align:center;padding:.27rem .2rem;font:600 1rem/1.2 ui-monospace,monospace}
+.line .path span.right{background:var(--soft);color:var(--green)}
+.line .path span.truth{background:var(--dark);color:white}
+.line .path strong{color:var(--green)}
+.line .path i{font-style:normal;color:#99a6a4}
+#story{display:flex;flex-direction:column;gap:.2rem;margin-top:.75rem}
+#story .piece{display:grid;grid-template-columns:2.15rem minmax(0,1fr);gap:.85rem;padding:.38rem 0;align-items:start;line-height:1.4}
+#story .piece span{font:600 .92rem/1.45 ui-monospace,monospace;background:#e6edeb;border-radius:3px;text-align:center;padding:.12rem .2rem;color:#315349}
+#story .piece p{font:normal 1.1rem/1.5 Georgia,serif;margin:0;max-width:none;overflow-wrap:anywhere}
+#story .gap{color:var(--faint);font-size:.82rem;display:flex;align-items:center;gap:.8rem;margin:.05rem 0 .05rem 3rem}
+#story .gap::after{content:'';border-top:1px dashed #b9c9c4;flex:1}
+#example button:disabled{cursor:default;background:#eef0ef;color:var(--faint)}
+#sample{color:var(--faint);font-size:.87rem}
+#draws{font-size:.91rem}
+#jump{margin-left:auto}
+#footnote{margin-top:1.35rem}
+@media(max-width:805px){
+ .intro{grid-template-columns:1fr;gap:.5rem}.diagram{display:grid;grid-template-columns:minmax(210px,1fr) 1fr;gap:1rem;align-items:center}
+ #wire{margin:0}.slot{display:flex;flex-direction:column-reverse;align-items:flex-start;gap:.12rem}
+ .rail{width:100%;height:.53rem;margin-bottom:.2rem}.bars th:first-child{width:24%}
+ .bars th[scope=col]:last-child{width:18%}.controls .tail{margin-left:0}
+}
+@media(max-width:590px){
+ header b{display:none}h1{font-size:2.13rem;margin-top:1rem}.lead{font-size:.97rem;margin:.65rem 0}
+ #views{gap:.45rem;margin:.85rem 0 1.2rem}#views button{padding:.56rem .67rem}
+ #views b{font-size:.96rem;line-height:1.32}#views small{font-size:.77rem;margin-bottom:.18rem}
+ .tag{font-size:.75rem}h2{font-size:1.47rem}p{font-size:.945rem}.intro p{font-size:.93rem}
+ .diagram{display:block}.diagram p{font-size:.84rem;margin-top:.36rem}
+ .controls label{font-size:.85rem}#settings{gap:.45rem;align-items:flex-start}
+ #settings label{display:grid;gap:.1rem;max-width:100%}#settings select{font-size:.87rem;padding:.35rem .32rem}
+ #jump{margin:0 .5rem 0 0}.bars,.bars th[scope=row],.bars .mainvalue{font-size:.84rem}
+ .bars th,.bars td{padding:.49rem .23rem}.bars th[scope=col]{font-size:.77rem;line-height:1.22}
+ .bars th:first-child{width:26%}.bars th[scope=col]:last-child{width:21%}.bars th small{display:none}
+ #chart .block{padding:.4rem .5rem .6rem}.legend{gap:.4rem .9rem;font-size:.83rem}
+ .legend .shade{display:none}#outcome{font-size:.95rem;margin:.6rem 0}
+ #compare{grid-template-columns:1fr;gap:.52rem}#compare .big{font-size:1.6rem}
+ #compare .block{padding:.62rem .83rem}.line{grid-template-columns:1fr 1fr;gap:.27rem .32rem}
+ .line .path{grid-area:2/1/3/3;justify-content:start}.line h3,.line .state{font-size:.875rem}
+ #orders{gap:.7rem}#passage .block{padding:.78rem}
+ #example button{font-size:.89rem;padding:.4rem .56rem}
+ #story .piece{grid-template-columns:1.64rem minmax(0,1fr);gap:.54rem}
+ #story .piece p{font-size:1.04rem}#story .gap{margin-left:2.16rem}
+}
+@media(max-width:375px){.bars th,.bars td{font-size:.77rem;padding:.46rem .12rem}
+ .bars th[scope=row],.bars .mainvalue{font-size:.78rem}#chart .block{padding:.32rem .27rem}
+ .bars th[scope=col]{font-size:.72rem}.bars th:first-child{width:25%}}
+</style>
+<p class="lead">Four pieces of one story arrive in a random order. There are 24 ways to arrange them.
+What helps a model recover the original sequence?</p>
+<div id="views" role="group" aria-label="Comparison">
+  <button id="transfer" aria-controls="lesson example"><small>F388 · New reader</small><b>Copy or predict too?</b></button>
+  <button id="scale" aria-controls="lesson example"><small>F373 · Two levels</small><b>Train on 16 or 32 subwords?</b></button>
+</div>
+<section id="lesson" aria-labelledby="heading">
+  <div class="intro">
+    <div>
+      <span class="tag" id="tag"></span><h2 id="heading"></h2>
+      <p id="intro"></p>
+    </div>
+    <div class="diagram"><div id="wire" aria-hidden="true"></div><p id="caption"></p></div>
+  </div>
+  <div class="controls" id="settings">
+    <label id="readerLabel">New reader <select id="reader">
+      <option value="Joint">Order + distance</option><option value="One">Order alone</option></select></label>
+    <label id="bankLabel">Stories <select id="bank">
+      <option value="Main">3,840 · primary</option><option value="Old">8,192 · secondary</option></select></label>
+    <label id="spaceLabel">Between pieces <select id="space">
+      <option value="Contiguous">No gaps</option><option value="Gap">Skip 16</option></select></label>
+    <label id="routeLabel">Read 32 subwords <select id="route"><option value="Direct">One parent</option>
+      <option value="Original">Original halves</option><option value="Reopen">Reopen halves</option>
+      <option value="Reencode">Rebuild from text</option><option value="Displaced">Wrong story</option></select></label>
+    <label>Score <select id="metric"><option value="wins">Exact order</option>
+      <option value="links">Links correct</option></select></label>
+    <a href="#example" id="jump">See one story ↓</a>
+  </div>
+  <figure id="chart">
+    <div class="block">
+      <table id="plot" class="bars" aria-label="Study scores" aria-describedby="chartCaption"></table>
+      <div id="legend" class="legend sub"></div>
+    </div>
+    <figcaption id="chartCaption"></figcaption>
+  </figure>
+  <p id="outcome" aria-live="polite"></p>
+  <div id="compare"></div>
+  <p id="decision" class="sub"></p>
+  <details hidden id="archive"><summary id="readback"></summary>
+    <div class="controls">
+      <label>Measure <select id="recUnit"><option value="exact">Whole messages</option>
+        <option value="tokens">Individual subwords</option></select></label>
+      <label>Earlier writer <select id="recWriter"><option value="split">Starting Split</option>
+        <option value="old">F314 Eight</option></select></label>
+    </div>
+    <div id="recResult"></div>
+    <p id="recText" aria-live="polite"></p>
+    <p class="sub">Every decoder read 2,048 passages of 64 subwords, written either with its current weights
+    or with an earlier writer. One changed subword breaks an exact match. Only fresh messages count toward
+    the 85% requirement. Older messages reveal how much the encoding changed.</p>
+  </details>
+  <details id="settingsDetail"><summary>What each model learned</summary><div id="training"></div></details>
+  <details id="numbers"><summary>Counts, tradeoffs and uncertainty</summary><div id="counts"></div></details>
+</section>
+<section id="example" aria-labelledby="exampleTitle">
+  <div class="tag" id="panel"></div>
+  <h2 id="exampleTitle">Where did the order change?</h2>
+  <div class="controls">
+    <label id="pickLabel">Writer <select id="pick"><option value="Split">Split</option><option value="Sibling">Sibling</option></select></label>
+    <label id="pickScaleLabel">Training <select id="pickScale"><option value="Both">Both</option><option value="Parent">Parent</option><option value="Start">Start</option></select></label>
+    <label id="sizeLabel">Each piece <select id="size"><option value="Long">32 subwords</option><option value="Short">16 subwords</option></select></label>
+    <label id="placeLabel">Between pieces <select id="place"><option value="Contiguous">No gaps</option><option value="Gap">Skip 16</option></select></label>
+    <a href="#lesson">Change settings ↑</a>
+  </div>
+  <div class="controls" id="walk">
+    <label>Story <input type="number" id="number" min="1" value="1" step="1"></label>
+    <button id="prev" aria-label="Previous story">←</button><button id="next" aria-label="Next story">→</button>
+    <button id="fix">Find a gain</button><button id="cost">Find a loss</button>
+  </div>
+  <p id="sample"></p>
+  <div id="passage" class="block">
+    <div id="orders" aria-live="polite"></div>
+    <div class="controls">
+      <label>Show text in <select id="arrange">
+        <option value="0">Source order</option><option value="1">Baseline order</option>
+        <option value="2">Comparison order</option><option value="3">Shuffled order</option>
+      </select></label>
+    </div>
+    <div id="story"></div>
+  </div>
+  <p class="sub" id="note"></p>
+</section>
+<p id="footnote" class="sub">Open TinyStories samples · One training seed. A subword may be part of a word,
+a whole word or punctuation. Only the exact published order counts, even when other arrangements make sense.
+Intervals use 5,000 paired resamples of stories. These tests measure sorting and recovery.
+They leave causal understanding, savings in storage and transfer to unfamiliar text open.</p>

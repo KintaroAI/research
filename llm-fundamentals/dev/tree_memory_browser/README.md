@@ -205,6 +205,20 @@ NODE_PATH="$HOME/node_modules" node qa-mixture.js "$P/mixture.html"
 ../venv/bin/python -B overview.py "$P"
 ```
 
+## Hidden prediction and two scales
+
+Build the F388 and F373 views from the verified scores plus F257, F359, F371,
+F379 and F384. The guide recounts orders, links, readback and paired intervals.
+`scales.html#transfer` opens the reader comparison. `scales.html#scale` opens
+the two levels. For a matched example, select the secondary sample on F388
+and 16 subwords on F373. Select the same story number and spacing in both.
+
+```sh
+../venv/bin/python -B scales.py "$D" "$P/scales.html"
+NODE_PATH="$HOME/node_modules" node qa-scales.js "$P/scales.html"
+../venv/bin/python -B overview.py "$P"
+```
+
 ## Verify tagged code and make the offline package
 
 Run after the tests and audits above. Pass the root of the CPU recheck
