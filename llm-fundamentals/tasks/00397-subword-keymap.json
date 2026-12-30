@@ -1,0 +1,69 @@
+{
+  "id": "subword-keymap",
+  "plan": "llm-fundamentals/tasks/00397-subword-keymap.md",
+  "plan_sha256": "a8cc00abfb509fc823bf5187319adda469a2e04dbfcc05b4464c2b2862338214",
+  "setup": "Fit fixed linear maps from paired training passages, then use F406 to test current quotes against older search keys.",
+  "claim": "Can a linear map from current training text restore old search keys without reopening the archive?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "anchors",
+      "op": "==",
+      "limit": 0,
+      "min_count": 16384,
+      "reason": "Regenerate F373 starts and frozen writer outputs for both versions."
+    },
+    {
+      "metric": "errors",
+      "group": "quotes",
+      "op": "==",
+      "limit": 0,
+      "min_count": 8192,
+      "reason": "Reproduce all F406 quotes and reads on the same full candidate banks."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "references",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Match all four reference scans and confirm an initial loss of at least five points."
+    },
+    {
+      "metric": "errors",
+      "group": "absent",
+      "op": "==",
+      "limit": 0,
+      "min_count": 7500,
+      "reason": "Count quotes with no exact match in the paired anchors after fitting."
+    },
+    {
+      "metric": "errors",
+      "group": "shuffle",
+      "op": "==",
+      "limit": 0,
+      "min_count": 16384,
+      "reason": "The wrong-key control displaces every fit anchor and preserves the marginals."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "maps",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3,
+      "reason": "Check orthogonal, ridge and mean-preservation behavior on known examples."
+    },
+    {
+      "metric": "errors",
+      "group": "rules",
+      "op": "==",
+      "limit": 0,
+      "min_count": 8,
+      "reason": "Test outcome boundaries and subgroup reporting."
+    }
+  ]
+}

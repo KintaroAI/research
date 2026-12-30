@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-30)** · 409 experiments listed. [F00406](00406-subword-keydrift/README.md). Practice kept the old texts readable, but new queries against the old index fell from 24.80% to 11.58% top one. Index refresh recovered 39.38%, near 39.51% from fresh text.
+**State (2026-12-30)** · 410 experiments listed. [F00406](00406-subword-keydrift/README.md). Practice kept the old texts readable, but new queries against the old index fell from 24.80% to 11.58% top one. Index refresh recovered 39.38%, near 39.51% from fresh text.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -583,6 +583,7 @@ pip install torch numpy
 | [00406-subword-keydrift](./00406-subword-keydrift/) | Negative on old keys | Practice read 1,920 old records exactly but retrieval fell from 24.80% to 11.58%. Rebuilding the keys from those roots restored 39.38%, near 39.51% from fresh originals. |
 | [00407-subword-fallback](./00407-subword-fallback/) | Passed on matched names | Extending only the recent fallback raised Tree Soft wins from 53 to 163 of 384. It kept 114/116 near wins and 45/46 earlier distant wins. Rare scored 157. |
 | [00408-subword-payload](./00408-subword-payload/) | Planned | Do 96-byte learned records retain at least 80% of the prediction gain of reading exact retrieved text? |
+| [00409-subword-keymap](./00409-subword-keymap/) | Planned | Can a linear map from current training text restore old search keys without reopening the archive? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 

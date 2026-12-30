@@ -2647,6 +2647,8 @@ per target than the selected two read via Eight.
 
 [F408] will measure what survives when a retrieved passage comes from a low-precision learned root.
 
+[F409] will test whether paired training text can restore access to earlier keys without reopening the roots.
+
 ### Offline attention replay
 
 [F178] **Try new selectors without reloading the model.**
@@ -4711,7 +4713,7 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-30 the toolbox links all **1052 numbered reports**. The 507 recent records include replications,
+As of 2026-12-30 the toolbox links all **1053 numbered reports**. The 508 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
@@ -4719,7 +4721,7 @@ used open tests and left the closed exam sealed.
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
 | Columns | 121 | [C17]–[C121] | Includes the earlier [C1]–[C16] baselines |
-| LLM fundamentals | 409 | [F22]–[F408] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
+| LLM fundamentals | 410 | [F22]–[F409] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 488 | [V482]–[V489] | Skips 00048 |
 
 A link under *Related* points to a variant, baseline, diagnostic or implementation in the same family. Some earlier
@@ -5294,6 +5296,7 @@ Run `./research check` after editing.
 [F406]: llm-fundamentals/00406-subword-keydrift/README.md
 [F407]: llm-fundamentals/00407-subword-fallback/README.md
 [F408]: llm-fundamentals/00408-subword-payload/README.md
+[F409]: llm-fundamentals/00409-subword-keymap/README.md
 
 [V1]: visual-motor-agent/00001-pixel-agent-and-babbling/README.md
 [V2]: visual-motor-agent/00002-acting-without-reward/README.md
