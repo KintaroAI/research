@@ -45,3 +45,5 @@ vocabulary. Recheck each baseline before drawing conclusions.
 * [F265](llm-fundamentals/00265-subword-consequence/README.md) · Predicting a scripted return fixed 4,216/4,216 reversed-order choices with frozen detail. The name-order control fixed zero.
 
 * [F268](llm-fundamentals/00268-subword-holdout/README.md) · 64 disjoint episodes passed the automated word screen. A blinded reading flagged 21 for possible indirect mentions and reserved a balanced 40 for sensitivity.
+
+* [F263](llm-fundamentals/00263-subword-recursion/README.md) · Mean recovered 1,023/2,048 complete 64-ID spans, Vector recovered 301. Both roots cost 1,024 bytes versus 128 in the input.

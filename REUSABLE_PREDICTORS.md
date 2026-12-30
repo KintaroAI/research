@@ -13,14 +13,13 @@ do this without task names, announced switches or a human specifying how to divi
 ## Where to resume
 
 **29–30 December · [Subword tree](SUBWORD_STUDY.md) until 04:50 Chicago.**
-[F268](llm-fundamentals/00268-subword-holdout/README.md) · 64 disjoint episodes passed the automated word screen. A blinded reading flagged 21 for possible indirect mentions and reserved a balanced 40 for sensitivity.
+[F263](llm-fundamentals/00263-subword-recursion/README.md) · Mean recovered 1,023/2,048 complete 64-ID spans, Vector recovered 301. Both roots cost 1,024 bytes versus 128 in the input.
 
-Use the complete F268 word panel and its frozen 40-episode sensitivity subset. Finish F263 and F266, then train with a constrained root if rounding loses too much.
+Check F266 precision and F264 discrete rates. If signs lose detail, train at that rate before concluding the bottleneck is too small.
 
 Open work in `/tmp/subtree-1230`
 
-[F263](llm-fundamentals/00263-subword-recursion/README.md) · [F264](llm-fundamentals/00264-subword-rate/README.md) · [F266](llm-fundamentals/00266-subword-precision/README.md)
-[F267](llm-fundamentals/00267-subword-animals/README.md)
+[F264](llm-fundamentals/00264-subword-rate/README.md) · [F266](llm-fundamentals/00266-subword-precision/README.md) · [F267](llm-fundamentals/00267-subword-animals/README.md)
 
 Keep the closed exam sealed. Count positions and bits separately.
 

@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-29)** · 269 experiments listed. [F00268](00268-subword-holdout/README.md). Selected 64 eight-story episodes and fixed a stricter 40-episode sensitivity check before scoring.
+**State (2026-12-29)** · 269 experiments listed. [F00263](00263-subword-recursion/README.md). Contextual averaging recovered 98.28% of 64-ID root tokens and 49.95% of whole spans. Learned requests got 95.38% and 14.70%.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -435,7 +435,7 @@ pip install torch numpy
 | [00260-subword-events](./00260-subword-events/) | Negative on event retrieval | Every clause unpacked exactly in both continuous arms, yet cosine picked the reversed transfer on all 4,216 changed-order trials per arm. |
 | [00261-subword-prior](./00261-subword-prior/) | Negative on role transfer | Vector recovered 97.52% of eight-ID spans and repeated every reversed-order mistake. Hard used 8,909 pairs against one from scratch. |
 | [00262-subword-bits](./00262-subword-bits/) | Passed at three bytes | Spread used 4,080/4,096 symbols and recovered 52.81% of subwords, 6.25% of whole spans. Matched interventions passed for all three remedies. |
-| [00263-subword-recursion](./00263-subword-recursion/) | Planned | Can a two-slot root recover its descendants through three binary merges? |
+| [00263-subword-recursion](./00263-subword-recursion/) | Both passed | Mean recovered 1,023/2,048 complete 64-ID spans, Vector recovered 301. Both roots cost 1,024 bytes versus 128 in the input. |
 | [00264-subword-rate](./00264-subword-rate/) | Planned | Can a payload smaller than 16 bytes recover most complete eight-subword spans? |
 | [00265-subword-consequence](./00265-subword-consequence/) | Passed on designed transfers | Predicting a scripted return fixed 4,216/4,216 reversed-order choices with frozen detail. The name-order control fixed zero. |
 | [00266-subword-precision](./00266-subword-precision/) | Planned | Can we preserve most of the recursive result at less storage than the original IDs? |

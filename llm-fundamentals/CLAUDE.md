@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-29) · F00268 · Selected 64 eight-story episodes and fixed a stricter 40-episode sensitivity check before scoring. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-29) · F00263 · Contextual averaging recovered 98.28% of 64-ID root tokens and 49.95% of whole spans. Learned requests got 95.38% and 14.70%. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 
@@ -322,6 +322,8 @@ count direct errors for both sets of phrases. Stop before report edits.
 [F265](00265-subword-consequence/README.md) tests whether a predicted return changes the geometry of frozen transfer messages.
 
 [F268](00268-subword-holdout/README.md) reserves independent stories with four pairs of related animal words at opposite positions.
+
+[F263](00263-subword-recursion/README.md) checks source-free expansion after three recursive merges.
 
 ## Build & Test Commands
 

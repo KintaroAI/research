@@ -1961,3 +1961,8 @@ repeated the name-order shortcut in both continuous arms. Test role-relevant pre
 
 **29 December 2026.** [F265](llm-fundamentals/00265-subword-consequence/README.md)
 kept every original vector fixed. Predicting who would return an object was sufficient to retrieve paraphrases. Keep a matched future control and require natural transfer before claiming that an analogous relation emerges in stories.
+
+## Keep contextual averaging as a control
+
+**29 December 2026.** [F263](llm-fundamentals/00263-subword-recursion/README.md)
+found that a learned reader of contextual half-means retained more exact passages than request outputs at equal size. Always include free expansion, whole-span counts and physical bytes.

@@ -2114,7 +2114,11 @@ Adding a mild penalty on uneven soft usage raised 5k validation
 accuracy from 35.38% to 50.41%. Spread recovered 52.81% of report
 tokens at 24 bits, yet only 6.25% of complete spans.
 
-[F263] will merge and expand two-slot messages through three binary levels.
+[F263] **Unpack the whole tree.** One shared writer and reader per arm
+recovered 98.28% of IDs from 64 via contextual averaging, against
+95.38% with learned requests. Both chose the correct sibling almost
+perfectly. Whole spans separated them more clearly, 49.95% vs
+14.70%. Both FP16 roots cost eight times the original IDs.
 
 [F264] will estimate recovery at 24, 48 and 96 bits with equal-size tables.
 
