@@ -13,14 +13,13 @@ do this without task names, announced switches or a human specifying how to divi
 ## Where to resume
 
 **29–30 December · [Subword tree](SUBWORD_STUDY.md) until 04:50 Chicago.**
-[F266](llm-fundamentals/00266-subword-precision/README.md) · Mean kept 93.56% of tokens at 256 bytes, 36.35% at 128 and 10.05% at 64. All packets remained distinct at every rate.
+[F267](llm-fundamentals/00267-subword-animals/README.md) · Vector recovered every tested animal and action label. Searching across voice and position scored 25.26% against 25% chance. Dense contextual features reached 37.47%.
 
-Check F270 learned precision and F264 grouped codes. Contrast F267 designed probes with F269 natural galleries and test predicted search keys.
+Finish F269 natural cross-word retrieval, F264 rate and F270 binary training. Test predictive keys on ordinary story continuations.
 
 Open work in `/tmp/subtree-1230`
 
-[F264](llm-fundamentals/00264-subword-rate/README.md) · [F267](llm-fundamentals/00267-subword-animals/README.md) · [F269](llm-fundamentals/00269-subword-natural/README.md)
-[F270](llm-fundamentals/00270-subword-binary/README.md)
+[F264](llm-fundamentals/00264-subword-rate/README.md) · [F269](llm-fundamentals/00269-subword-natural/README.md) · [F270](llm-fundamentals/00270-subword-binary/README.md)
 
 Keep the closed exam sealed. Count positions and bits separately.
 

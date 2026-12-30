@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-29) · F00266 · At 64 bytes Mean fell to 10.05% correct subwords. Four bits per value kept 93.56% using twice the size of the source. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-29) · F00267 · Vector recovered every animal and action label but only 25.26% of four-way changed-voice and changed-position lookups. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 
@@ -326,6 +326,8 @@ count direct errors for both sets of phrases. Stop before report edits.
 [F263](00263-subword-recursion/README.md) checks source-free expansion after three recursive merges.
 
 [F266](00266-subword-precision/README.md) separates rounding at a stored root from compounding errors on the way down and up.
+
+[F267](00267-subword-animals/README.md) tests whether nearby messages preserve related animals, actions and themes across different words and positions.
 
 ## Build & Test Commands
 

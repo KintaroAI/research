@@ -2133,7 +2133,11 @@ number kept 93.56% of subwords. Rounding every edge left 60.73%.
 All 2,048 one-bit roots were distinct, yet only 10.05% of tokens
 survived root rounding. Train through the deployed channel.
 
-[F267] will compare animals across aliases, name and verb swaps, word order and passive voice.
+[F267] **Test neighborhoods across words and positions.** All continuous
+models unpacked every animal and action in a designed gallery.
+Searching Vector for related animals across voice and position
+scored 25.26% against 25% chance. Dense contextual means reached
+37.47%. Report direct recovery and changed-position search separately.
 
 [F268] **Check what your probe labels actually denote.** A 64-episode
 open panel passed strict story and overlap controls, but “cat food”
