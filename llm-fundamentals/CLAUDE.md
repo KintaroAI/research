@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00292 · F263 Mean lost 810 of 5,281 eligible IDs at the leaf. Of the 776 represented in stories, 763 regressed there too. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00282 · Exact Sign with repairs used 221,042 bytes, below bare 14-bit IDs but above radix at 219,152 and Huffman at 157,084. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 
@@ -362,6 +362,8 @@ count direct errors for both sets of phrases. Stop before report edits.
 [F280](00280-subword-trits/README.md) compares 96-byte mixed and 103-byte ternary roots with matched training.
 
 [F292](00292-subword-integrity/README.md) compares equal-token marker tests against first natural occurrences for every reader.
+
+[F282](00282-subword-repair/README.md) counts corrections, headers, index costs and per-passage fallback in actual files.
 
 ## Build & Test Commands
 

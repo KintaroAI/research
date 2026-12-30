@@ -85,3 +85,5 @@ vocabulary. Recheck each baseline before drawing conclusions.
 * [F280](llm-fundamentals/00280-subword-trits/README.md) · Hard 96 and 103-byte roots restored 85.45% and 85.94% of 64 IDs. Only 6 and 11 whole passages survived out of 2,048.
 
 * [F292](llm-fundamentals/00292-subword-integrity/README.md) · F263 Mean lost 810 of 5,281 eligible IDs at the leaf. First natural occurrences confirmed 763 of 776 represented losses.
+
+* [F282](llm-fundamentals/00282-subword-repair/README.md) · Sign plus exact corrections beat bare 14-bit IDs. Simpler radix and Huffman files beat it even without charging its learned reader.

@@ -2219,7 +2219,10 @@ passages for comparing continuation and explicit synopsis supervision.
 Every batch shares a hero. Word-ID cosine alone got 52.06% versus
 78.60% on the reserved pairs. Compare on a common downstream test.
 
-[F282] will measure exact storage after correcting root errors and charging for the full file layout.
+[F282] **Charge for repair.** The 64-byte sign root with a mismatch mask,
+corrections and direct fallback used 107.93 bytes per passage.
+Base-10,000 took 107.01 and Huffman 76.70. Corrections assume
+exact replay of the original reader.
 
 [F283] **Separate search and restoration.** On frozen roots a synopsis
 key gained 9.57 points over Raw and 6.64 over the next-span key.

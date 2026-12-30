@@ -13,16 +13,16 @@ do this without task names, announced switches or a human specifying how to divi
 ## Where to resume
 
 **29–30 December · [Subword tree](SUBWORD_STUDY.md) until 04:50 Chicago.**
-[F292](llm-fundamentals/00292-subword-integrity/README.md) · F263 Mean lost 810 of 5,281 eligible IDs at the leaf. First natural occurrences confirmed 763 of 776 represented losses.
+[F282](llm-fundamentals/00282-subword-repair/README.md) · Sign plus exact corrections beat bare 14-bit IDs. Simpler radix and Huffman files beat it even without charging its learned reader.
 
-Test the word table by intervention in F295. Follow with controlled prevention from F259. Review the F282, F287 and F294 utility controls.
+Review F287 context use and F294 selective opening. Check F284 for improvement in natural search and loss of detail.
 
 Open work in `/tmp/subtree-1230`
 
-[F282](llm-fundamentals/00282-subword-repair/README.md) · [F284](llm-fundamentals/00284-subword-adapt/README.md) · [F285](llm-fundamentals/00285-subword-handoff/README.md)
-[F286](llm-fundamentals/00286-subword-keyrate/README.md) · [F287](llm-fundamentals/00287-subword-context/README.md) · [F289](llm-fundamentals/00289-subword-preserve/README.md)
-[F290](llm-fundamentals/00290-subword-neighbors/README.md) · [F291](llm-fundamentals/00291-subword-dictionary/README.md) · [F293](llm-fundamentals/00293-subword-prefix/README.md)
-[F294](llm-fundamentals/00294-subword-reopen/README.md) · [F295](llm-fundamentals/00295-subword-rowrepair/README.md)
+[F284](llm-fundamentals/00284-subword-adapt/README.md) · [F285](llm-fundamentals/00285-subword-handoff/README.md) · [F286](llm-fundamentals/00286-subword-keyrate/README.md)
+[F287](llm-fundamentals/00287-subword-context/README.md) · [F289](llm-fundamentals/00289-subword-preserve/README.md) · [F290](llm-fundamentals/00290-subword-neighbors/README.md)
+[F291](llm-fundamentals/00291-subword-dictionary/README.md) · [F293](llm-fundamentals/00293-subword-prefix/README.md) · [F294](llm-fundamentals/00294-subword-reopen/README.md)
+[F295](llm-fundamentals/00295-subword-rowrepair/README.md)
 
 Keep the closed exam sealed. Count positions and bits separately.
 

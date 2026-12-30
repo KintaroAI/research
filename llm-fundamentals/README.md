@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-30)** · 296 experiments listed. [F00292](00292-subword-integrity/README.md). F263 Mean lost 810 of 5,281 eligible IDs at the leaf. Of the 776 represented in stories, 763 regressed there too.
+**State (2026-12-30)** · 296 experiments listed. [F00282](00282-subword-repair/README.md). Exact Sign with repairs used 221,042 bytes, below bare 14-bit IDs but above radix at 219,152 and Huffman at 157,084.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -454,7 +454,7 @@ pip install torch numpy
 | [00279-subword-depth](./00279-subword-depth/) | Depth limit | The trained tree reached 98.31%, 92.46% and 71.24% at 64, 128 and 256. Only 40.71% of IDs outside the frequent 100 survived at 256. |
 | [00280-subword-trits](./00280-subword-trits/) | Below target | Hard 96 and 103-byte roots restored 85.45% and 85.94% of 64 IDs. Only 6 and 11 whole passages survived out of 2,048. |
 | [00281-subword-matched](./00281-subword-matched/) | Qualified | The matched set passed. On 4,096 reserved stories lexical search reached 52.06% with the next span and 78.60% with the synopsis. |
-| [00282-subword-repair](./00282-subword-repair/) | Planned | Can any indexed repair or repair/direct file restore every report ID below 112 bytes per block? |
+| [00282-subword-repair](./00282-subword-repair/) | Fixed-width pass | Sign plus exact corrections beat bare 14-bit IDs. Simpler radix and Huffman files beat it even without charging its learned reader. |
 | [00283-subword-bridge](./00283-subword-bridge/) | Search below target | Fitting a projection to synopses raised hard pair search from 50.10% to 59.67%. Next got 53.03%. Trigrams still scored 61.04%. |
 | [00284-subword-adapt](./00284-subword-adapt/) | Planned | Can a trainable recursive writer improve synopsis matching while retaining old and new root readability? |
 | [00285-subword-handoff](./00285-subword-handoff/) | Planned | Can a frozen synopsis key recognize both paraphrased objects and transfer roles when mention order reverses? |
