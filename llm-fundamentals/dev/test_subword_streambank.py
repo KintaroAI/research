@@ -80,6 +80,14 @@ class Streambank(unittest.TestCase):
             self.assertEqual(len(padded),512*((n+511)//512))
             eq(padded[-1],x[-1])
 
+    def test_nested_budgets(self):
+        a = dict(budgets=[dict(visits=12,lexical=[[1,2,3]]),dict(visits=22,lexical=[[1,2,4]])])
+        audit389.compare(a,a)
+        b = dict(budgets=list(reversed(a['budgets'])))
+        with self.assertRaises(AssertionError):
+            audit389.compare(a,b)
+        self.assertEqual(len(a['budgets']),2)
+
     def test_counts(self):
         rows = []
         for r in (0,1,2):

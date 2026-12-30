@@ -330,11 +330,19 @@ def report(table,positions,usage):
     return dict(decision=overall,gaps=panels,age=age,positions=positions,budgets=usage)
 
 
+def compare(saved,expected):
+    # Each wave has its own nested search counters. Check them one at a time.
+    a,b = saved.copy(),expected.copy()
+    for x,y in zip(a.pop('budgets'),b.pop('budgets'),strict=True):
+        equal_summary(x,y)
+    equal_summary(a,b)
+
+
 def main(out,data,cache):
     p,rules,saved = pins(out,data,cache)
     report_data = replay(out,p,rules)
     expected = report(*report_data)
-    equal_summary(saved,expected)
+    compare(saved,expected)
     timing = load(out/'timings.json')
     assert len(timing)==18
     for step in timing:
