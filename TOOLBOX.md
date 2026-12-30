@@ -2435,7 +2435,7 @@ reader. Even shifted training destroyed detail.
 
 [F337] used frozen [F326] scores as the branch target. Forecasting a hidden neighbor reached 16.41% and 23.70% on the two panels with 93.55% exact current roots. Directly imitating the visible target did better at 20.70% and 30.34%. Even it missed the first panel and lost 5.03 points of copying. Hidden prediction was unnecessary for this particular transfer.
 
-[F341] will test grouped lookup while older runs are sealed and the next large merge has not happened.
+[F341] kept original [F339] keys unchanged across 256 sealed batches of 384. With eight merges pending, a global search over nine grouped runs found 58.32% of ten nearest neighbors at 430 comparisons. Cheap chronological joins found 13.49%. The fully grouped tree reached 72.34%. The latest small runs missed many matches. Check snapshot timing and run sizes.
 
 [F347] will test temporary places for late entrances with disjoint tails and rotated placements.
 

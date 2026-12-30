@@ -2524,9 +2524,9 @@
     ],
     "inputs": "Groups of passages paired with synopses or continuations and unrelated alternatives, with controlled lexical overlap.",
     "outputs": "Passage lookup, paired hard choices, changed-reader fidelity and a simple lexical reference.",
-    "evidence": "F278 character triples reached 61.04% on hard pairs. F283 a projection on a frozen root reached 59.67%. F284 joint adaptation reached 67.29% with supplied synopses, losing readback. F327 39.49% eight-way sibling forecasts against 12.59% displaced, retaining 94.14% fresh whole passages. F332 Paired keys reached 22.53% and 25.39%. Combining objectives recognized 52.23% of neighbors while copying 90.92% of roots. F337 Neighbor improved both panels over F327 Sibling. Visible copying of the target reached 30.34% on F328.",
+    "evidence": "F278 character triples reached 61.04% on hard pairs. F283 a projection on a frozen root reached 59.67%. F284 joint adaptation reached 67.29% with supplied synopses, losing readback. F327 39.49% eight-way sibling forecasts against 12.59% displaced, retaining 94.14% fresh whole passages. F332 Paired keys reached 22.53% and 25.39%. Combining objectives recognized 52.23% of neighbors while copying 90.92% of roots. F337 Neighbor improved both panels over F327 Sibling. Visible copying of the target reached 30.34% on F328. F341 Before the final cascade of merges grouped search beat joining by 44.83 points. At 794 comparisons it recovered 71.18%.",
     "limits": "Teacher-written synopses and curated pairs supply information unavailable on a raw stream.",
-    "next": "Use a directional test with both neighbors present before interpreting forecast gains.",
+    "next": "Rotate runs to test the age effect. Protect late entrants while holding comparisons fixed.",
     "related": {
       "reading-messages-after-the-writer-changes": "Protect the old reader while fitting search.",
       "finding-related-words-across-stories": "Try raw adjacency and count controls."
@@ -2540,7 +2540,8 @@
       "F284": "New root recovery collapsed from 98.28% to 0.58%. Using an old packet with the updated reader got only 14.41%.",
       "F327": "No cross-word transfer. The 128-coordinate key had effective dimension 6.9. Zero old passages were read exactly.",
       "F332": "The 25% gate failed. Prediction at weight one hurt both related-word panels and did not restore old messages.",
-      "F337": "Neither reached 25% on F313, no full old root survived and high forecast recognition also appeared with no training on that task."
+      "F337": "Neither reached 25% on F313, no full old root survived and high forecast recognition also appeared with no training on that task.",
+      "F341": "At 430 comparisons it kept 80.62% of whole-bank recall against a 90% target. Small recently published runs were underrepresented."
     },
     "code": [
       "llm-fundamentals/dev/adapt_writer.py:Writer",
@@ -2567,7 +2568,10 @@
       "llm-fundamentals/dev/align_probe.py",
       "llm-fundamentals/dev/subword_mentor.py",
       "llm-fundamentals/dev/mentor_teacher.py",
-      "llm-fundamentals/dev/mentor_probe.py"
+      "llm-fundamentals/dev/mentor_probe.py",
+      "llm-fundamentals/dev/subword_forest.py",
+      "llm-fundamentals/dev/forest_runs.py",
+      "llm-fundamentals/dev/forest_probe.py"
     ]
   },
   "searching-and-reopening-compact-records": {

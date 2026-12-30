@@ -55,3 +55,5 @@ plans define their own decision thresholds and tests before implementation.
 * [F337](llm-fundamentals/00337-subword-mentor/README.md) · Predicting an association teacher reached 16.41% and 23.70%. Visible imitation did better at 20.70% and 30.34%, but missed the first panel and copy tolerance.
 
 * [F343](llm-fundamentals/00343-subword-breadth/README.md) · Two eight-bit messages beat one full-precision root at the same bytes, 91.68% vs 68.97%. Grouping 512 IDs gave 91.54% for twice the budget.
+
+* [F341](llm-fundamentals/00341-subword-forest/README.md) · During background merges recall reached 58.32% with 430 comparisons. Widening to 794 scores recovered 71.18%. Small runs suffered.

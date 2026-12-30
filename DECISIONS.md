@@ -2111,3 +2111,8 @@ Imitating an association teacher on the visible passage yielded higher hidden-pa
 
 **30 December 2026.** [F343](llm-fundamentals/00343-subword-breadth/README.md)
 Do not select by depth alone. Halving precision and saving both children raised mean token accuracy substantially. Check whole passages and give types equal weight.
+
+## Measure search between background merges
+
+**30 December 2026.** [F341](llm-fundamentals/00341-subword-forest/README.md)
+A full power-of-two rebuild flatters an appendable system. Keep a reader open on the previous version and test the version with the most pending merges.

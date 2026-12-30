@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00343 · At 1,024 bytes, two 8-bit 128-ID messages restored 91.68% vs 68.97% from one 256-ID root. Neither restored a whole passage. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00341 · With eight merges pending, grouped runs found 58.32% against 13.49% for cheap joins. Their 80.62% share of full grouping missed the 90% target. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 
@@ -474,6 +474,8 @@ count direct errors for both sets of phrases. Stop before report edits.
 [F337](00337-subword-mentor/README.md) Match F327 and the frozen F326 score projection first. Use make test preflight, run and verify. Keep alignment to the forecast target distinct from search.
 
 [F343](00343-subword-breadth/README.md) Run make test preflight, run and verify. Use the F324 writers. Count bytes, slots, first occurrences, all-token and entire-passage recovery.
+
+[F341](00341-subword-forest/README.md) Use make test preflight, run and verify on CPU. Check old handles after replacement. Evaluate before the last carry at fixed comparisons and price every offline build.
 
 ## Build & Test Commands
 

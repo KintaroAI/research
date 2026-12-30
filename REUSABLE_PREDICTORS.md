@@ -12,19 +12,15 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-[F347](llm-fundamentals/00347-subword-entry/README.md) · Can three rounds of protected entry recover five points of late recall with at most one point of overall loss?
-
-[F346](llm-fundamentals/00346-subword-fourbits/README.md) · Can four-bit training beat both the matched control and the eight-bit F343 pair at 1,024 bytes?
-
 **30 December · [Tree memory](TREE_MEMORY_STUDY.md) until 12:43 Chicago.**
-[F343](llm-fundamentals/00343-subword-breadth/README.md) · Two eight-bit messages beat one full-precision root at the same bytes, 91.68% vs 68.97%. Grouping 512 IDs gave 91.54% for twice the budget.
+[F341](llm-fundamentals/00341-subword-forest/README.md) · During background merges recall reached 58.32% with 430 comparisons. Widening to 794 scores recovered 71.18%. Small runs suffered.
 
-Test learning through a four-bit interface. Continue F335 and the F345 direction-training comparison.
+Measure how much late entrants lose at fixed budget and check the F345 two-sided training test.
 
 Open work in `/tmp/tree2-1230`
 
-[F335](llm-fundamentals/00335-subword-multistep/README.md) · [F340](llm-fundamentals/00340-subword-fork/README.md) · [F341](llm-fundamentals/00341-subword-forest/README.md)
-[F342](llm-fundamentals/00342-subword-resume/README.md) · [F345](llm-fundamentals/00345-subword-twoside/README.md)
+[F335](llm-fundamentals/00335-subword-multistep/README.md) · [F340](llm-fundamentals/00340-subword-fork/README.md) · [F342](llm-fundamentals/00342-subword-resume/README.md)
+[F345](llm-fundamentals/00345-subword-twoside/README.md) · [F346](llm-fundamentals/00346-subword-fourbits/README.md) · [F347](llm-fundamentals/00347-subword-entry/README.md)
 
 Keep the closed exam sealed. Count positions and bits separately.
 
