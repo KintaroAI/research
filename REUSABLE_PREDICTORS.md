@@ -13,15 +13,14 @@ do this without task names, announced switches or a human specifying how to divi
 ## Where to resume
 
 **30 December · [Tree memory](TREE_MEMORY_STUDY.md) until 12:43 Chicago.**
-[F333](llm-fundamentals/00333-subword-wordindex/README.md) · With no repeat filter the guard saved only 0.000063 bits per target. Just 210/65,536 predictions met the repetition criterion.
+[F344](llm-fundamentals/00344-subword-direction/README.md) · With two true neighbors, asking for the opposite direction changed only 4.45% of Mixed choices. Balanced accuracy was 50.70%, below Sibling’s 54.99%.
 
-Check whether natural interleaved stories have enough prediction opportunity. Test direction in the hidden-neighbor forecast.
+Test explicit earlier versus later choices during training. Compare F340 splitting the projection and check opening at fixed byte budgets.
 
 Open work in `/tmp/tree2-1230`
 
 [F335](llm-fundamentals/00335-subword-multistep/README.md) · [F337](llm-fundamentals/00337-subword-mentor/README.md) · [F340](llm-fundamentals/00340-subword-fork/README.md)
 [F341](llm-fundamentals/00341-subword-forest/README.md) · [F342](llm-fundamentals/00342-subword-resume/README.md) · [F343](llm-fundamentals/00343-subword-breadth/README.md)
-[F344](llm-fundamentals/00344-subword-direction/README.md)
 
 Keep the closed exam sealed. Count positions and bits separately.
 

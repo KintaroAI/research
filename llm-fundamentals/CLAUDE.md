@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00333 · At 32 records, the guard saved 41.40 bits on 210 opportunities but lost 37.29 elsewhere across 65,536 predictions. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00344 · F332 Mixed answered 84.79% against another record but only 50.70% against the other side. Changing directions flipped 4.45% of choices. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 
@@ -468,6 +468,8 @@ count direct errors for both sets of phrases. Stop before report edits.
 [F338](00338-subword-tinyindex/README.md) Use make test preflight, run and verify on CPU. Require exact half-precision replay. Count dictionary traffic separately from stored bytes.
 
 [F333](00333-subword-wordindex/README.md) Use make test prepare preflight, run and verify with the F257 cache. Check the causal index, the matched sizes, abstentions and categories including empty subsets.
+
+[F344](00344-subword-direction/README.md) Use make test preflight, run and verify. Replay F332 outputs and check blank-line seams. Reverse the request with identical visible spans.
 
 ## Build & Test Commands
 

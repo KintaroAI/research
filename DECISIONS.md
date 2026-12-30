@@ -2096,3 +2096,8 @@ Keep the last comparisons against a full scan and chronological order. Price int
 
 **30 December 2026.** [F333](llm-fundamentals/00333-subword-wordindex/README.md)
 A selected-repetition advantage can vanish when scored on every target. Include the cost of disrupting recent context even when a remembered word is plausible.
+
+## Reverse the question before claiming prediction
+
+**30 December 2026.** [F344](llm-fundamentals/00344-subword-direction/README.md)
+Give the exact same span and candidates to both requests. A predictor can find a matching topic and still have no reliable signal for what comes next.

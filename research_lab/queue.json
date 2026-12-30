@@ -1,19 +1,5 @@
 [
   {
-    "id": "subword-direction",
-    "track": "integration",
-    "title": "Does the forecast recognize the right side of the same passage?",
-    "hypothesis": "Check whether the combined model predicts the correct side among two equally near neighbors.",
-    "test": "Compare earlier and later neighbors at equal distance from a visible fragment, flipping the direction request.",
-    "prerequisite": "Reproduce F332 forecasts, hold the text fixed and reverse the requested direction.",
-    "stop": "Reach 60 percent averaged over requests, including more than 20 percent right both ways.",
-    "cost": "3090 inference and CPU audit",
-    "evidence": [
-      "F327",
-      "F332"
-    ]
-  },
-  {
     "id": "subword-breadth",
     "track": "integration",
     "title": "Can two eight-bit 128-ID messages exceed one 256-ID FP16 root by ten points at 90% or better?",

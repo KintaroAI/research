@@ -2341,7 +2341,7 @@ Knowing the relevant position raised count accuracy to 65.89%.
 
 [F340] will check whether separate prediction and retrieval heads reduce interference in one copying tree.
 
-[F344] will check whether the combined model predicts the correct side among two equally near neighbors.
+[F344] asked for the past and future of the same passage. With equally near alternatives [F332] Mixed scored 50.70% and got both right 2.93% of the time, despite 84.79% against another record. Sibling did better at 54.99%. Keep the reversed request and both same-story neighbors.
 
 ### Testing who did what to whom
 

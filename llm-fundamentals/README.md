@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-30)** · 345 experiments listed. [F00333](00333-subword-wordindex/README.md). At 32 records, the guard saved 41.40 bits on 210 opportunities but lost 37.29 elsewhere across 65,536 predictions.
+**State (2026-12-30)** · 345 experiments listed. [F00344](00344-subword-direction/README.md). F332 Mixed answered 84.79% against another record but only 50.70% against the other side. Changing directions flipped 4.45% of choices.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -518,7 +518,7 @@ pip install torch numpy
 | [00341-subword-forest](./00341-subword-forest/) | Planned | Can append-only search between merges retain 90% of full Grouped recall within 430 comparisons on 98,304 records? |
 | [00342-subword-resume](./00342-subword-resume/) | Planned | Can an observed suffix select the right interrupted story and improve prediction at 160 reader positions? |
 | [00343-subword-breadth](./00343-subword-breadth/) | Planned | Can two eight-bit 128-ID messages exceed one 256-ID FP16 root by ten points at 90% or better? |
-| [00344-subword-direction](./00344-subword-direction/) | Planned | Does the forecast recognize the right side of the same passage? |
+| [00344-subword-direction](./00344-subword-direction/) | Negative | With two true neighbors, asking for the opposite direction changed only 4.45% of Mixed choices. Balanced accuracy was 50.70%, below Sibling’s 54.99%. |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 
